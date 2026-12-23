@@ -1,246 +1,307 @@
 ---
-title: Firmware Updates
-parent: User Guide
+title: Firmware Güncellemeleri
+parent: Kullanım Kılavuzu
 nav_order: 13
 last_updated: 2026-12-18
-description: Update your node's firmware over Bluetooth, Wi-Fi, or USB — OTA process, version channels, pre-flight checks, and recovery.
+description: Düğümünüzün firmware'ini Bluetooth, Wi-Fi ya da USB üzerinden güncelleyin — OTA süreci, sürüm kanalları, güncelleme öncesi kontroller ve kurtarma.
 aliases:
   - firmware
   - update
-  - Kablosuz Güncelleme
+  - ota
   - flash
 ---
 
-# Firmware Updates
+# Firmware Güncellemeleri
 
-Keep your MT_SW node up to date with the latest firmware for new features, bug fixes, and security improvements.
+Yeni özellikler, hata düzeltmeleri ve güvenlik iyileştirmeleri için ağ düğümünüzü en son firmware ile güncel tutun.
 
-## Checking for Updates
+## Güncellemeleri kontrol etme
 
-1. Open **Settings** for the connected node and, under **Advanced**, tap **Firmware Update**. The entry appears only for OTA-capable nodes.
-2. The screen opens with a card for your radio: its picture and name, the firmware it runs, and how the selected release compares: **Up to date**, **Version X is available**, or **Version X is older than this firmware** when installing it would downgrade the radio. **Advanced** on the card shows the PlatformIO target and architecture, for support.
-3. Below the card, pick a release channel. The selected release's notes sit under the **Update** button.
+1. Bağlı düğüm için **Ayarlar**'ı açın ve **Gelişmiş** altında **Firmware güncellemesi** öğesine dokunun. Bu öğe yalnızca OTA destekleyen düğümlerde görünür.
+2. Ekran, cihazınız için bir kartla açılır: resmi ve adı, çalıştırdığı firmware ve seçilen sürümün nasıl karşılaştırıldığı: **Güncel**, **Sürüm X mevcut** ya da kurulum cihazı eski bir sürüme düşürecekse **Sürüm X, bu firmware'den daha eski**. Karttaki **Gelişmiş**, destek için PlatformIO hedefini ve mimariyi gösterir.
+3. Kartın altından bir sürüm kanalı seçin. Seçilen sürümün notları **Güncelle** düğmesinin altında yer alır.
 
-![The radio card with an update available](../../assets/screenshots/firmware_radio_card.png)
+![Güncelleme mevcut olan cihaz kartı](../../assets/screenshots/firmware_radio_card.png)
 
-The app also tells you when the connected node is behind the latest stable release. The **Connect** tab shows a **Firmware update available** card naming the installed and the stable version, and a notification says the same once per node and release. Its button reads **Update** when the app can update the node over the current connection, and opens the Firmware Update screen with the stable release selected. It reads **Open MT_SW_APP Flasher** when the app can't.
+Uygulama, bağlı düğümün en son kararlı sürümün gerisinde kaldığını da size söyler. **Bağlan** sekmesi, kurulu ve kararlı sürüm numaralarını gösteren bir **Firmware güncellemesi mevcut** kartı gösterir; bir bildirim de düğüm ve sürüm başına bir kez aynı şeyi söyler. Düğmesi, uygulama düğümü mevcut bağlantı üzerinden güncelleyebiliyorsa **Güncelle** yazar ve kararlı sürümün seçili olduğu Firmware Güncelleme ekranını açar. Uygulama bunu yapamıyorsa **MT_SW_APP Flasher'ı aç** yazar.
 
-## Update Methods
+## Güncelleme yöntemleri
 
-The Firmware Update screen picks the method from how the node is connected. Its **Update** button carries the method's icon: Bluetooth, Wi-Fi or USB.
+Firmware Güncelleme ekranı yöntemi düğümün bağlantısına göre seçer. **Güncelle** düğmesi yöntemin simgesini taşır: Bluetooth, Wi-Fi ya da USB.
 
-| Connection | nRF52             | ESP32     | RP2040            |
-| ---------- | ----------------- | --------- | ----------------- |
-| Bluetooth  | BLE OTA           | BLE OTA   | —                 |
-| Ağ         | —                 | Wi-Fi OTA | —                 |
-| USB        | USB File Transfer | —         | USB File Transfer |
+| Bağlantı | nRF52 | ESP32 | RP2040 |
+|---|---|---|---|
+| Bluetooth | BLE OTA | BLE OTA | — |
+| Ağ | — | Wi-Fi OTA | — |
+| USB | USB dosya aktarımı | — | USB dosya aktarımı |
 
-Where the table has no method, the screen says firmware updates are not supported over this connection. Connect another way, or use the [Web Flasher](https://flasher.meshtastic.org).
+Tabloda yöntem yoksa ekran, bu bağlantıda firmware güncellemelerinin desteklenmediğini söyler. Başka bir yolla bağlanın ya da [Web Flasher](https://flasher.meshtastic.org) kullanın.
 
-### OTA (Over-The-Air) via Bluetooth
+### Bluetooth üzerinden OTA (Havadan)
 
-The most common update method for Android users:
+Android kullanıcıları için en yaygın güncelleme yöntemi:
 
-> ⚠️ **Warning:** Interrupting a firmware update can leave the node unable to boot. Keep the phone nearby and both devices powered until the update completes.
+> ⚠️ **Uyarı:** Bir firmware güncellemesini kesmek düğümün açılamamasına yol açabilir. Güncelleme bitene kadar telefonu ya da bilgisayarı yakında tutun ve iki cihazı da açık bırakın.
 
-1. Ensure your node is connected via Bluetooth.
-2. Navigate to the Firmware Update screen.
-3. Pick **Stable**, **Alpha**, **Nightly** or **Local File**, then select the desired firmware version.
-4. Check the **Before you update** list above the button: the radio is charged or plugged in, this device stays close to it, and the app stays open until it finishes. Over Wi-Fi the second line reads "This device and the radio stay on the same network", over USB "The cable stays plugged in".
-5. Tap **Update**. The update starts right away. With **Erase device during update** on, **Erase and update?** asks first. For **Local File** the button reads **Select Local File** and opens the file picker.
-6. Wait for the update to complete. The screen names the step it is on: **Getting your radio ready**, **Sending firmware**, then **Restarting your radio**. While the app is talking to the radio, **Details** shows what it is doing at that moment.
+1. Düğümünüzün Bluetooth ile bağlı olduğundan emin olun.
+2. Firmware Güncelleme ekranına gidin.
+3. **Kararlı**, **Alfa**, **Gecelik** ya da **Yerel dosya** seçeneğinden birini seçin, sonra istediğiniz firmware sürümünü belirleyin.
+4. **Güncellemeden önce şunlardan emin olun:** düğmenin üstündeki listeyi kontrol edin: cihazın şarjlı ya da takılı olması, telefonunuzun ya da bilgisayarınızın ona yakın durması ve uygulamanın bitene kadar açık kalması. Wi-Fi üzerinden ikinci satır "telefonunuz ya da bilgisayarınız ve cihaz aynı ağda kalmalı" der, USB üzerinden ise "kablo takılı kalmalı".
+5. **Güncelle** öğesine dokunun. Güncelleme hemen başlar. **Güncellemede cihazı sil** açıksa, önce **Silinsin ve güncellensin mi?** sorulur. **Yerel dosya** için düğme **Yerel dosya seç** yazar ve dosya seçiciyi açar.
+6. Güncellemenin bitmesini bekleyin. Ekran hangi adımda olduğunu söyler: **Cihazınız hazırlanıyor**, sonra **Firmware gönderiliyor**, ardından **Cihazınız yeniden başlatılıyor**. Uygulama cihazla konuşurken **Ayrıntılar**, o anda ne yaptığını gösterir.
 
-![The checklist above the Update button](../../assets/screenshots/firmware_checklist.png)
+![Güncelle düğmesinin üstündeki kontrol listesi](../../assets/screenshots/firmware_checklist.png)
 
-![Sending firmware, with the transfer's progress](../../assets/screenshots/firmware_sending.png)
+![Aktarımın ilerlemesiyle birlikte firmware gönderiliyor](../../assets/screenshots/firmware_sending.png)
 
-While the update downloads, processes, uploads or verifies, the screen stays on. During an update, including the bootloader review, the system back button or gesture and the arrow in the top bar ask **Stop update?** with **Stop** and **Keep going**. A node that is mid-update stays in update mode until you finish or recover it. You can also tap **Play Chirpy Hop** to play a short runner game: tap to jump, swipe down to crouch. The update's progress stays visible above the game, and back returns to the update screen. When the update finishes or fails, the game stops and offers **Back to update**. Your best score is kept on this device.
+Güncelleme indirilirken, işlenirken, yüklenirken ya da doğrulanırken ekran açık kalır. Güncelleme sırasında, önyükleyici incelemesi dahil, sistemin geri tuşu ya da hareketi ve üst çubuktaki ok **Güncelleme durdurulsun mu?** diye sorar; **Durdur** ve **Devam et** seçenekleri sunulur. Güncelleme halindeki bir düğüm, siz bitirene ya da kurtarana kadar güncelleme modunda kalır. Ayrıca **Chirpy Hop'u oynat** öğesine dokunarak kısa bir koşu oyunu açabilirsiniz: zıplamak için dokunun, eğilmek için aşağı kaydırın. Güncellemenin ilerlemesi oyunun üstünde görünür kalır ve geri tuşu güncelleme ekranına döndürür. Güncelleme bittiğinde ya da başarısız olduğunda oyun durur ve **Güncellemeye dön** sunar. En yüksek puanınız bu cihazda saklanır.
 
-![Firmware checking for updates](../../assets/screenshots/firmware_checking.png)
+![Firmware güncellemeleri kontrol ediyor](../../assets/screenshots/firmware_checking.png)
 
-Some boards ship with a bootloader that cannot take a Bluetooth update. For these, the screen shows a warning card before you start, with a hint for the board where one exists. **Don't show again for this device** hides it for that node. When a stock nRF bootloader limits how fast the upload can run, the screen says so during the upload, and again on the success screen, with a link to the MT_SW nRF52 Bootloader, which makes Bluetooth updates much faster.
+Bazı kartlar Bluetooth güncellemesini kabul etmeyen bir önyükleyiciyle gelir. Bunlar için ekran, başlamadan önce bir uyarı kartı gösterir; kart varsa o kart için bir ipucu içerir. **Bu cihaz için bir daha gösterme** o düğüm için kartı gizler. Stok bir nRF önyükleyici yüklemenin hızını sınırladığında ekran bunu yüklemeler sırasında ve başarı ekranında söyler; ayrıca Bluetooth güncellemelerini çok daha hızlı yapan Meshtastic nRF52 Önyükleyici'ye bir bağlantı verir.
 
-#### Erase device during update
+#### Güncellemede cihazı sil
 
-Where the app offers it, an **Erase device during update** switch appears above the update button. It is a per-update opt-in and is never remembered.
+Uygulamanın sunduğu yerlerde, güncelleme düğmesinin üstünde bir **Güncellemede cihazı sil** anahtarı görünür. Bu, her güncelleme için ayrı bir onaydır ve asla hatırlanmaz.
 
-| Method          | What erasing does                                                                                                                      |
-| --------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| BLE / Wi-Fi OTA | Factory-resets the device once the update is verified. All settings and Bluetooth pairing are removed. |
-| USB             | Wipes the device's flash completely, then installs the selected firmware from scratch.                                 |
+| Yöntem | Silmenin yaptığı |
+|---|---|
+| BLE / Wi-Fi OTA | Güncelleme doğrulandıktan sonra cihazı fabrika ayarlarına döndürür. Tüm ayarlar ve Bluetooth eşleştirmesi kaldırılır. |
+| USB | Cihazın flash belleğini tamamen siler, ardından seçilen firmware'i baştan kurar. |
 
-It is not offered for a local firmware file, during a recovery update, or over USB in the desktop app — the USB erase runs the Android-only maintenance sequence below. Over USB it is offered for nRF52 and RP2040 nodes only, and when the app can't erase one safely, the switch is shown disabled with the reason. Afterwards the device needs setting up — and pairing — again.
+Yerel bir firmware dosyası için ya da bir kurtarma güncellemesi sırasında bu sunulmaz; USB silme işlemi aşağıdaki bakım dizisini çalıştırır (Android ve masaüstü). USB üzerinden yalnızca nRF52 ve RP2040 düğümlerinde sunulur; uygulama bir cihazı güvenle silemiyorsa anahtar, nedeniyle birlikte devre dışı görünür. Sonrasında cihazın yeniden kurulması ve eşleştirilmesi gerekir.
 
-### OTA via Wi-Fi (network-connected ESP32)
+### Bilinmeyen donanım: türü seçmek
 
-When an ESP32 node is connected over the network rather than Bluetooth, the app offers **Wi-Fi OTA**, which pushes the same update over TCP:
+Uygulama donanımın ne olduğunu anlayamadığında (ev yapımı bir kart / PRIVATE_HW ya da bağlantı olmadan seçilen bir bağlantı noktası ya da cihaz), güncelleme ekranı **ESP32**, **nRF52** ve **RP2040** düğmelerini gösterir. Seçim hangi yükleyicinin kullanılacağını belirler; ardından kendi dosyanızı seçersiniz. Mevcut bağlantı üzerinden yüklenemeyen bir tür soluk görünür. Tüm sürümler (sistemin desteklediği yerde kablo ile). Bağlantı olmadan bu düğmeler yalnızca model listesinin sonundaki **Listede yok (DIY veya diğer)** seçeneği seçildikten sonra görünür. Soru ve bu seçenek yalnızca yerel dosyayla görünür, çünkü böyle bir kart için indirilecek bir şey yoktur.
 
-1. Connect to the node over the network (see [Connections](connections)).
-2. Open the Firmware Update screen and pick a version.
-3. Tap **Update**. Keep the node and phone on the same network for the whole transfer.
+### Bağlantı olmayan ESP32 için Bluetooth üzerinden
 
-Wi-Fi OTA installs the ESP32 app image, a `.bin` file, rather than the `.uf2` a USB update uses. The app selects the right file from the release for you.
+Uygulamaya bağlı olmayan çalışır durumdaki bir ESP32, Bluetooth cihaz listesinde ("Diğer cihaz" sekmesi) seçilebilir, modeli girilir ve bir dosyayla yüklenebilir. Uygulama, cihaza OTA modu komutunu doğrudan gönderir ve dosyayı Bluetooth üzerinden yazar.
 
-### In-App USB Update
+Bu yalnızca cihazda zaten bir OTA bölümü varsa çalışır (bu, nasıl kurulduğuna bağlıdır; uygulama bunu değiştiremez). Bölüm yoksa cihaz reddeder ve hiçbir şey değişmez. Yönetilen mod açık bir cihazda da çalışmaz. OTA bölümü yoksa cihazı kabloyla bağlayın ve uygulamada tam kurulum yapın (fabrika / tam dosya; dağıtımımızdaki kendi tam dosyanız da olur). Tam kurulum ayarları, kanalları ve anahtarları siler; bu yüzden önce verilerinizin yedeğini alın. Kurulumdan sonra OTA bölümü hazır olur.
 
-When your nRF52 or RP2040 node is connected over **USB/serial** (rather than Bluetooth), the Firmware Update screen offers **USB File Transfer**. The app restarts the device into update mode, then shows **Update over USB** as numbered steps: the first, putting the radio in update mode, is already done, and **Choose drive** asks for the device's drive, then the app writes the `.uf2` file onto it. On desktop that step reads **Save firmware** and saves the file through a file picker. This option appears only on a USB/serial connection. It is not available over Bluetooth, and ESP32 nodes have no USB update path in the app.
+### Wi-Fi üzerinden OTA (ağa bağlı ESP32)
 
-![Update over USB as numbered steps, as desktop shows them](../../assets/screenshots/firmware_usb_steps.png)
+Bir ESP32 düğümü Bluetooth yerine ağ üzerinden bağlıyken, uygulama aynı güncellemeyi TCP üzerinden gönderen **Wi-Fi OTA** seçeneğini sunar:
 
-The web app runs the same update over Web Serial: it reboots the node into DFU mode and saves the `.uf2` through the browser's save dialog; pick the node's DFU drive there. Where the browser has no save dialog the file arrives as a download instead, and the update finishes only once you copy it to that drive. It is the only update the web app offers; Bluetooth updates and ESP32 nodes need the Android or desktop app, or the [Web Flasher](https://flasher.meshtastic.org). The release list downloads only on sites the firmware host allows, so a self-hosted copy of the web app updates from a local file.
+1. Düğüme ağ üzerinden bağlanın (bkz. [Bağlantılar](connections)).
+2. Firmware Güncelleme ekranını açın ve bir sürüm seçin.
+3. **Güncelle** öğesine dokunun. Tüm aktarım boyunca düğümü ve telefonunuzu ya da bilgisayarınızı aynı ağda tutun.
 
-A vendor nRF bootloader supplied as a `.zip` (e.g. RAK WisBlock RAK4631) can't be copied to the drive. Use the app's bootloader upgrade, or flash the `.zip` with a serial DFU tool such as `adafruit-nrfutil`. A bootloader supplied as an `update-....uf2` **can** be installed by copying it to the drive; that is how the app's own bootloader upgrade works. The app surfaces a hint when the serial-only route applies.
+Wi-Fi OTA, USB güncellemesinin kullandığı `.uf2` yerine ESP32 uygulama görüntüsünü, yani bir `.bin` dosyasını yükler. Uygulama doğru dosyayı sürümden sizin yerinize seçer.
 
-### Factory Erase and Bootloader Upgrade
+#### ESP32 ile ilk kez MT_SW firmware: tam dosya (`-full.bin`)
 
-On a **USB/serial** connection, nRF52 and RP2040 devices can be wiped as part of an update — that is the **Erase device during update** opt-in described earlier on this page. nRF52 devices additionally offer **Upgrade bootloader** where an upgraded bootloader is published for the board; RP2040 devices run no Adafruit bootloader, so they never see it. The upgrade installs the [MT_SW nRF52 Bootloader](https://github.com/meshtastic/nRF52_Bootloader) release named on the card.
+Bu uygulamadan ESP32 üzerinde havadan (OTA) güncelleme yalnızca özel bir tam dosyayı (`-full.bin`) bir kez yükledikten sonra çalışır.
 
-Both are Android-only. They depend on Android's update-drive checks, so the desktop app does not show them — use the [Web Flasher](https://flasher.meshtastic.org) there instead.
+- Bu dosyayı bir web sayfasından yükleyin: özgün web yükleyicisi ya da başka bir yükleyici. Bu uygulamadan yüklemek işe yaramaz.
+- **Uyarı:** Dosya cihazın tüm ayarlarını siler. Önce ayarların yedeğini alın, sonra dosyayı yükleyin, ardından ayarları geri yükleyin.
+- Bundan sonra Wi-Fi üzerinden yapılan her güncelleme bu uygulamadan çalışır.
+- Özgün firmware'i web yükleyicisiyle zaten yüklediyseniz ve silme seçeneğini kullandıysanız, bu konu hallolmuştur ve hemen güncelleyebilirsiniz.
+- Cihazınız için bir `-full.bin` gerekiyorsa MT_SW ekibine sorun ve hangi donanıma sahip olduğunuzu söyleyin.
 
-Select a firmware version before either one: the app hides both until a release is chosen, because the firmware is reinstalled after the device is wiped or the new bootloader is written.
+Aynı bilgi, ESP32 için **Yerel dosya** seçtiğinizde Firmware Güncelleme ekranında da gösterilir.
 
-Both a USB erase and a bootloader upgrade write two files in turn, so you are asked to choose the device's update drive twice: once for the erase or bootloader image, then again for the firmware. Each pass shows its numbered steps. An erase starts as soon as you tap **Choose drive** and pick the drive; a bootloader upgrade first shows the installed and latest versions, and nothing is written until you tap **Install bootloader**. **Skip** reinstalls the firmware without it.
+### USB üzerinden ESP32 (Android ve masaüstü)
 
-The app reads `INFO_UF2.TXT` from the drive you select to confirm it really is the device's update drive and to identify the board before writing anything.
+**Seçim ve araçlar:** "Yazılım güncellemesi" ya da "Tam kurulum"; gelişmiş ayarlar dişlinin arkasındadır.
 
-For a bootloader upgrade, the app also reads the installed bootloader version from `INFO_UF2.TXT` and shows it next to the latest release before writing anything. When the running firmware doesn't report its bootloader, the installed version appears only once the device has restarted into update mode. If the two match, the bootloader is left as it is: tap **Next** to reinstall the firmware. Otherwise choose **Install bootloader** to write it, or **Skip** to reinstall the firmware without changing it.
+**ESP32 araçları (Android ve masaüstü).** Yüklemeden önce otomatik ayar yedeği (kapatılabilir), dosyanın bölüme sığdığının kontrolü, bir dosyaya tam bellek yedeği, çip bilgisi ve bir seri monitör. Bir cihazda denenmedi. Yedekler cihazın anahtarlarını içerir; paylaşmayın.
 
-![The installed and latest bootloader before anything is written](../../assets/screenshots/firmware_bootloader_review.png)
+**Ek ESP32 USB seçenekleri.** ESP32 dişlisinin arkasında: sıkıştırılmış yükleme (varsayılan olarak açık), 921600'e kadar hız, ek dosyalar için hazır adresler ve onaylı bellek silme. Flash boyutu çipten okunur. Bir cihazda denenmedi.
 
-On nRF52 the app must already know which Bluetooth stack your device uses before it starts, because it can't read the bootloader until the device has rebooted. If it can't confirm the stack, it refuses to erase and points you at the [Web Flasher](https://flasher.meshtastic.org) instead. In the Web Flasher, choosing the wrong Bluetooth stack can leave the node recoverable only with a hardware programmer.
+**USB üzerinden bir sürümden temiz kurulum.** Tam kurulum açıkken uygulama cihazın .factory.bin dosyasını kendisi indirir. Bir cihazda denenmedi.
 
-Once the drive is readable, how an nRF52 device is erased depends on its bootloader:
+Cihazı bir kabloyla bağlayın ve USB üzerinden bağlanın. Sıradan bir uygulama dosyası yalnızca uygulamayı yazar. Fabrika ve tam dosyalar için "Tam kurulum" gerekir. Gelişmiş modda bir adres, ek dosyalar, flash'ın silinmesi (yalnızca tam kurulum) ve daha hızlı yazma seçilebilir. iPhone/iPad bunu desteklemez.
 
-- **Newer bootloaders erase themselves.** A bootloader that advertises factory-erase support in `INFO_UF2.TXT` (OTAFIX 2.4 and later) takes a single, board-agnostic erase file. The bootloader wipes your settings, channels, keys and the stored node list itself, leaves the installed firmware in place, and comes back as an update drive a second or two later for the firmware file. There is no Bluetooth-stack choice to get wrong on this path.
-- **Older bootloaders need a Bluetooth-stack-specific erase.** On these the app writes a small erase program matched to your device's Bluetooth stack, then starts it over the serial port. If the drive reports a different stack than expected, the app refuses rather than guessing.
+### Uygulama içinde USB güncellemesi
 
-The app picks the path from what the drive reports; you don't choose it.
+Ağ düğümünüz Bluetooth yerine **USB/seri** üzerinden bağlıyken (nRF52 ya da RP2040), Firmware Güncelleme ekranı **USB dosya aktarımı** seçeneğini sunar. Uygulama cihazı güncelleme moduna yeniden başlatır, sonra **USB üzerinden güncelle** başlığını numaralı adımlar olarak gösterir: ilki, cihazı güncelleme moduna almak, zaten tamamlanmıştır ve **Sürücüyü seç** cihazın sürücüsünü ister; ardından uygulama `.uf2` dosyasını o sürücüye yazar. Masaüstünde bu adım **Firmware'i kaydet** yazar ve dosyayı bir dosya seçici üzerinden kaydeder. Bu seçenek yalnızca USB/seri bağlantıda görünür. Bluetooth üzerinden kullanılamaz ve ESP32 düğümlerinin uygulamada USB güncelleme yolu yoktur.
 
-### Bootloader version and upgrade over Bluetooth
+![Masaüstünün gösterdiği biçimde numaralı adımlar olarak USB üzerinden güncelleme](../../assets/screenshots/firmware_usb_steps.png)
 
-An nRF52 node on firmware that reports its bootloader version shows it while it runs. The device card on the firmware screen then shows a **Bootloader** row with the latest release beside it, on any connection. Every bootloader before 2.6.0 reports the same value, so those read **Bootloader: older than 2.6.0**. A node that reports no version shows no row. A node that reports the latest release isn't offered an upgrade.
+Web uygulaması aynı güncellemeyi Web Serial üzerinden yapar: düğümü DFU moduna yeniden başlatır ve `.uf2` dosyasını tarayıcının kaydetme penceresi üzerinden kaydeder; orada düğümün DFU sürücüsünü seçin. Tarayıcının kaydetme penceresi yoksa dosya bunun yerine indirme olarak gelir ve güncelleme yalnızca dosyayı o sürücüye kopyaladığınızda biter. Web uygulamasının sunduğu tek güncelleme budur; Bluetooth güncellemeleri ve ESP32 düğümleri için Android ya da masaüstü uygulamasına ihtiyaç vardır ya da [Web Flasher](https://flasher.meshtastic.org) kullanılır. Sürüm listesi yalnızca firmware sunucusunun izin verdiği sitelerde indirilir; bu yüzden web uygulamasının kendi barındırdığınız bir kopyası yerel bir dosyadan güncellenir.
 
-The screen offers **Upgrade bootloader** over Bluetooth when all of these hold:
+`.zip` olarak sunulan bir satıcı nRF önyükleyicisi (ör. RAK WisBlock RAK4631) sürücüye kopyalanamaz. Uygulamanın önyükleyici yükseltmesini kullanın ya da `.zip` dosyasını `adafruit-nrfutil` gibi seri bir DFU aracıyla yükleyin. `update-....uf2` olarak sunulan bir önyükleyici sürücüye kopyalanarak **yüklenebilir**; uygulamanın kendi önyükleyici yükseltmesi de bu yolla çalışır. Yalnızca seri yolun geçerli olduğu durumda uygulama bir ipucu gösterir.
 
-- the node is connected over Bluetooth
-- it reports a bootloader older than the latest release
-- a firmware version is selected
+### Fabrika silme ve önyükleyici yükseltmesi
 
-Unplug the USB cable before starting. With a cable attached, the new bootloader comes up as an update drive, not over Bluetooth, and the app cannot send the firmware.
+**USB/seri** bağlantıda nRF52 ve RP2040 cihazlar bir güncellemenin parçası olarak silinebilir; bu, bu sayfada daha önce anlatılan **Güncellemede cihazı sil** seçeneğidir. nRF52 cihazları ayrıca, kart için yükseltilmiş bir önyükleyici yayınlandığında **Önyükleyiciyi yükselt** seçeneğini sunar. RP2040 cihazları Adafruit önyükleyici çalıştırmaz, bu yüzden bunu hiç görmez. Yükseltme, kartta adı geçen [Meshtastic nRF52 Önyükleyici](https://github.com/meshtastic/nRF52_Bootloader) sürümünü yükler.
 
-The app sends the new bootloader over Bluetooth, then reinstalls the selected firmware, because writing the bootloader erases it. The whole upgrade takes about 10 minutes. Afterward the **Bootloader** row shows the latest release.
+Her ikisi de Android ve masaüstünde çalışır (masaüstünde cihazın sürücü klasörünü seçersiniz). iPhone/iPad'de bunlar yoktur — bir bilgisayarda [Web Flasher](https://flasher.meshtastic.org) kullanın.
 
-Before writing, the app verifies the download and reads the board name from the bootloader. If the package fails verification, nothing is written. Over Bluetooth the upgrade works only on a bootloader that uses Legacy DFU. On any other the update stops with nothing written and the app tries to return the node to its firmware. If it stays in update mode, see [Update Stuck](#update-stuck). If the bootloader names a different board or none, nothing is written and the node restarts into its firmware.
+Her ikisinden önce bir firmware sürümü seçin: cihaz silindikten ya da yeni önyükleyici yazıldıktan sonra firmware yeniden kurulduğu için uygulama, bir sürüm seçilene kadar ikisini de gizler.
 
-A node that doesn't come back over Bluetooth after the bootloader is written can be finished either way: install the firmware from its update drive over USB, or unplug it, reset it, and use **Resume firmware update** on the **Connect** tab.
+USB silme ve önyükleyici yükseltmesi birbiri ardına iki dosya yazar; bu yüzden cihazın güncelleme sürücüsünü iki kez seçmeniz istenir: önce silme ya da önyükleyici görüntüsü için, sonra firmware için. Her geçiş kendi numaralı adımlarını gösterir. Silme, **Sürücüyü seç** öğesine dokunup sürücüyü seçer seçmez başlar; önyükleyici yükseltmesi önce yüklü ve en son sürümleri gösterir ve siz **Önyükleyiciyi yükle** öğesine dokunana kadar hiçbir şey yazılmaz. **Atla**, önyükleyici olmadan firmware'i yeniden yükler.
 
-### What the nRF52 bootloader does
+Uygulama, yazmadan önce seçtiğiniz sürücüde gerçekten cihazın güncelleme sürücüsü olduğunu ve kartı tanımlamak için `INFO_UF2.TXT` dosyasını okur.
 
-Version 2.6.0 and later of the MT_SW nRF52 Bootloader does the following while the update drive is up.
+Önyükleyici yükseltmesi için uygulama, yüklü önyükleyici sürümünü de `INFO_UF2.TXT` dosyasından okur ve hiçbir şey yazmadan önce bunu en son sürümün yanında gösterir. Çalışan firmware önyükleyicisini bildirmiyorsa, yüklü sürüm ancak cihaz güncelleme moduna yeniden başlatıldıktan sonra görünür. İkisi aynıysa önyükleyici olduğu gibi bırakılır: firmware'i yeniden yüklemek için **İleri** öğesine dokunun. Aksi halde önyükleyiciyi yazmak için **Önyükleyiciyi yükle**, onu değiştirmeden firmware'i yeniden yüklemek için **Atla** seçin.
 
-- **Backup.** `CURRENT.UF2` on the drive is a copy of the installed firmware. Copy it off to back up, or back onto the drive to reinstall.
-- **Screen.** On a node with a screen, the title reads BOOTLOADER, ERASE, WRONG FILE or NO FIRMWARE, and a progress bar shows the copy.
-- **Fault report.** After a fault the bootloader records it once, and the app shows **Bootloader reported a fault:** with the `id`, `pc` and `info` values the first time it reads the drive during a USB update.
-- **Wrong file.** A firmware file the board cannot take is refused as WRONG FILE.
-- **Interrupted copy.** If the cable is pulled mid-copy, the node has no firmware. Plug it in again and copy the firmware once more.
-- **Idle.** After 6 minutes with no update activity, a node with firmware boots it. A node with no firmware keeps waiting.
-- **Single-button boards.** The T1000-E and the MeshTracker X1 have no reset button. Hold the button for about 3 seconds while the node powers on to enter update mode. Eject the drive from the computer to leave without copying a file. The app's USB update needs no button.
+![Hiçbir şey yazılmadan önce yüklü ve en son önyükleyici](../../assets/screenshots/firmware_bootloader_review.png)
 
-### Other Flashing Options
+nRF52'de uygulama, başlamadan önce cihazın hangi Bluetooth yığınını kullandığını bilmelidir; çünkü cihaz yeniden başlatılana kadar önyükleyiciyi okuyamaz. Yığını doğrulayamazsa silmeyi reddeder ve bunun yerine [Web Flasher](https://flasher.meshtastic.org) kullanmanızı söyler. Web Flasher'da yanlış Bluetooth yığınını seçmek, düğümü yalnızca bir donanım programlayıcısıyla kurtarılabilir hale getirebilir.
 
-For recovery or when neither OTA nor in-app USB is available:
+Sürücü okunabilir olduğunda bir nRF52 cihazının nasıl silineceği önyükleyicisine bağlıdır:
 
-- Use the [Meshtastic Web Flasher](https://flasher.meshtastic.org)
-- Or the [Meshtastic CLI tool](https://meshtastic.org/docs/getting-started/flashing-firmware) on desktop
+- **Yeni önyükleyiciler kendini siler.** `INFO_UF2.TXT` dosyasında fabrika silme desteğini bildiren bir önyükleyici (OTAFIX 2.4 ve sonrası) kart bağımsız tek bir silme dosyası alır. Önyükleyici ayarlarınızı, kanallarınızı, anahtarlarınızı ve kayıtlı düğüm listesini kendisi siler, yüklü firmware'i yerinde bırakır ve bir-iki saniye sonra firmware dosyası için bir güncelleme sürücüsü olarak geri gelir. Bu yolda yanlış yapılabilecek bir Bluetooth yığını seçimi yoktur.
+- **Eski önyükleyiciler Bluetooth yığınına özel silme ister.** Bunlarda uygulama, cihazınızın Bluetooth yığınına uygun küçük bir silme programı yazar, sonra onu seri bağlantı noktası üzerinden başlatır. Sürücü beklenenden farklı bir yığın bildirirse uygulama tahmin etmek yerine reddeder.
 
-## Version Channels
+Yolu, sürücünün bildirdiğine göre uygulama seçer; siz seçmezsiniz.
 
-| Kanal      | Açıklaması                                                                                                                                                                                        |
-| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Stable     | Recommended for most users; tested releases                                                                                                                                                       |
-| Alpha      | Preview releases; may contain bugs                                                                                                                                                                |
-| Local File | Flash a firmware file you select yourself, instead of a downloaded release. The button reads **Select Local File**, and the app asks you to confirm the file name before flashing |
+Bluetooth'ta olduğu gibi, **Önyükleyiciyi yükselt** hangi önyükleyicinin yükleneceğini (aşağıya bakın) ve geri konacak şeyi sorar: **kendi .uf2 dosyanız** ya da resmi sürüm; resmi sürüm yalnızca bir uyarıdan sonra siz seçtiğinizde yazılır.
 
-## Pre-Update Checklist
+### Bluetooth üzerinden önyükleyici sürümü ve yükseltmesi
 
-Before updating:
+Sürüm bilgisini bildiren bir nRF52 düğümü çalışırken bunu gösterir. Firmware ekranındaki cihaz kartı, her bağlantıda, en son sürümün yanında bir **Önyükleyici** satırı gösterir. 2.6.0'dan önceki her önyükleyici aynı değeri bildirir; bu yüzden bunlar **Önyükleyici: 2.6.0'dan eski** yazar. Sürüm bildirmeyen bir düğüm satır göstermez.
 
-- [ ] Battery above 50%, recommended. The app itself refuses to start an update only when the node reports 10% or less
-- [ ] A stable connection over the method you're updating with: Bluetooth, Wi-Fi, or USB
-- [ ] Note your current settings (they may reset on major version changes)
-- [ ] Check the release notes for breaking changes
-- [ ] Update the MT_SW app itself, before or alongside firmware updates, to ensure compatibility
+Aşağıdakilerin hepsi doğruysa ekran Bluetooth üzerinden **Önyükleyiciyi yükselt** seçeneğini sunar:
 
-## Post-Update
+- düğüm Bluetooth üzerinden bağlıdır
 
-After the firmware is written, the app verifies the update and waits for the device to come back online:
+Düğmeye dokunduktan sonra, yüklenecek **önyükleyiciyi** seçersiniz:
 
-![Restarting your radio while the app waits for it to reconnect](../../assets/screenshots/firmware_verifying.png)
+- **En son sürüm** (varsayılan). Cihazda zaten varsa hiçbir şey yazılmaz.
+- **Başka sürüm**, daha eskileri de dahil, internetten okunan sürüm listesinden; indirme sağlama toplamına göre kontrol edilir.
+- **Kendi önyükleyici dosyanız**: Bluetooth üzerinden `.zip`, USB üzerinden `.uf2`.
 
-Once the update succeeds:
+Son indirilen önyükleyici paketi uygulamada kalır: aynısı internet olmadan yeniden yüklenebilir ve son indirmedeki sürüm listesi kullanılabilir kalır. Özgün firmware yine internetten indirilir.
 
-- The node reboots automatically
-- The Bluetooth connection re-establishes
-- Verify your settings are intact
-- Confirm the new version on the radio card at the top of the Firmware Update screen — it's also shown on the node's detail page and the Connections screen
+Güncelleme ekranında **Kayıtlı önyükleyiciler**, internet olmayan yerler için en fazla 5 modelin paketini (model başına bir sürüm) saklar. Kayıtlı bir paket otomatik kullanılır. Daha yeni bir sürüm çıktığında **Güncelle** kayıtlı modeller için onu indirir, **Değiştir** bir modeli başka biriyle değiştirir, **Sil** yer açar. Kendi firmware dosyanızı getirin.
 
-![Firmware update success](../../assets/screenshots/firmware_success.png)
+Kaydederken **model ve sürümü** seçersiniz. Daha yeni bir sürüm çıktığında güncelleme ekranı, bunu tüm kayıtlı modeller için mi, yalnızca birinin için mi indireceğinizi ya da şimdi istemediğinizi sorar. **Elle önyükleyici** (ev yapımı bir nRF52 kartı ya da bilinen bir modeli olmayan kart) bir model ve sürüm seçmenize izin verir; bir kez indirip ya da kaydedip kendi firmware dosyanızla yükleyebilirsiniz. Bu durumda model adı kontrol edilmez: yanlış bir seçim cihazı kullanılmaz hale getirebilir.
 
-## Troubleshooting
+**Kabloyla nRF** (Android ve masaüstü): Bağlı ya da listeden seçilmiş bir nRF52 cihazında güncelleme ekranı **Önyükleyiciyi güncelle** ve **Sil** (yalnızca silme ya da silip firmware'i yükleme) seçeneklerini sunar. Uygulama cihazı kendi başına güncelleme moduna yeniden başlatır (bağlı ya da bağlantı noktası listesinden seçilmiş); sürücü görünmezse RESET'e iki kez basın. Sonra sürücüyü seçin. Bluetooth üzerinden, bağlantısız seçilmiş bir cihaza da önyükleyici yüklenebilir (**Önyükleyiciyi güncelle**).
 
-### Update Stuck
+**nRF52 Bluetooth üzerinden silme (tüm sürümler).** **Sil** düğmesi Bluetooth üzerinden de çalışır; iPhone/iPad'de ve internet olmadan da. Uygulama kendi küçük programını gönderir; bu program nRF52840'ta ayarları, kanalları, anahtarları, düğüm listesini ve eşleştirmeleri siler, ardından firmware'i yükler ya da cihazı güncelleme modunda bırakır. Önyükleyiciye dokunulmaz; harici bellek silinmez. Herhangi bir silmeden önce (kabloyla da) uygulama bir kez daha sorar ve bir kutucuğu işaretlemeniz gerekir. Bir cihazda denenmedi.
 
-If the update appears frozen:
+Güncelleme: Bir sürücü yazımı sırasında yeniden başlayan cihaz artık hata olarak bildirilmez; önyükleyici güncellemesi sırasında USB'yi çıkarmamanız için bir ipucu gösterilir. Hava kalitesi: VOC ve NOx indeksleri.
 
-- Give it a minute. After writing the image the app waits up to **60 seconds** for the node to come back and report its new version, so a pause at the verify step is expected.
-- If it is still stuck after that, power-cycle the node.
-- Attempt the update again.
+Ekranda ayrıca 5 resmi firmware sürümü saha kullanımı için dişlinin altında kaydedilebilir; kabloyla yapılan işlemde uygulama önyükleyiciden sonra firmware'in yüklenmesini önerir.
 
-The message **Verification timed out. Device did not reconnect in time.** means the image was written but the node did not come back within that window. **Try again** waits for the node again without writing anything, and **Done** leaves the screen. If the node still doesn't return, power-cycle it, then reopen the Firmware Update screen and check the version on the radio card before re-running the update.
+Silme dosyaları, dişlinin altında önyükleyicilerle birlikte kaydedilir.
 
-### The update didn't finish
+Ekranda tek bir **Önyükleyiciyi güncelle** düğmesi vardır; modeli ve sürümü elle seçmek bu düğmenin penceresinden açılır (Bluetooth üzerinden hemen). **Sil** kullanılamadığında soluk görünür.
 
-When an update stops, the screen reads **The update didn't finish** with what to do next. Where the only explanation is a technical error, it says the update stopped before it finished, and **Details** shows that error. **Try again** checks the node again; when a Bluetooth update left it waiting in update mode, the screen offers the recovery update instead.
+Bluetooth üzerinden **Önyükleyiciyi güncelle** düğmesi, cihazı kendi başına güncelleme moduna yeniden başlatır (tüm sürümler).
 
-![Firmware update error](../../assets/screenshots/firmware_error.png)
+Kayıtlı önyükleyiciler, güncelleme ekranının üst çubuğundaki **dişli** simgesinden açılır; bağlı herhangi bir cihazla (ESP32 de dahil) ya da cihazsız.
 
-### Your radio didn't go into update mode
+**Uyarı:** Yanlış, hasarlı ya da eski bir önyükleyici cihazı kalıcı olarak kullanılmaz hale getirebilir. Başka bir sürüm ya da kendi dosyanız "Riski anlıyorum" seçeneğini gerektirir. Uygulama, kendi dosyanızın kartınıza uyup uymadığını kontrol edemez.
 
-An nRF52 radio on a bootloader older than 2.6.0 often restarts straight back into its firmware when a Bluetooth update asks it to wait in update mode. The screen says so when all of these hold: the radio took the Bluetooth update's restart request, no scan then found it in update mode, its bootloader is older than 2.6.0 or unreported, and the app has a newer bootloader for that board. Update the bootloader over USB, then try the Bluetooth update again: on Android, connect the radio to the app with a cable and tap **Upgrade bootloader** on **Firmware Updates**; from a computer, follow [Update the nRF52 bootloader](https://meshtastic.org/docs/getting-started/flashing-firmware/nrf52/update-nrf52-bootloader/), the guide **Learn more** opens. If the bootloader is already current, forget the radio in the phone's Bluetooth settings, pair it again and retry: a stale pairing can also keep it from going into update mode.
+Uygulama ayrıca önyükleyiciden sonra neyin yükleneceğini de sorar: **kendi OTA .zip dosyanız** ya da resmi sürüm. Resmi sürüm yalnızca siz seçtiğinizde ve diğer firmware'lerin (ör. MT_SW_FIRMWARE) bazı işlevlerini kaybedeceği uyarısından sonra yüklenir. Cihaz resmi sürümlerden daha yeni bir firmware çalıştırıyorsa yalnızca kendi dosyanız sunulur.
 
-### Radio Won't Boot After Update
+Başlamadan önce USB kablosunu çıkarın. Kablo takılıyken yeni önyükleyici Bluetooth üzerinden değil, bir güncelleme sürücüsü olarak görünür ve uygulama firmware'i gönderemez.
 
-A Bluetooth update that stops partway can leave the node waiting in bootloader mode. While the app is disconnected, the **Connect** tab then shows a **Finish updating** card naming the node. Tap **Resume firmware update** and keep the node nearby so the app can re-flash it, or dismiss the card if the update can't be finished from the phone.
+Uygulama yeni önyükleyiciyi Bluetooth üzerinden gönderir, sonra kendi dosyanızı ya da resmi sürümü yükler; çünkü önyükleyiciyi yazmak onu siler. Tüm yükseltme yaklaşık 10 dakika sürer. Sonrasında **Önyükleyici** satırı en son sürümü gösterir.
 
-If the app told you the Bluetooth update could not be finished, follow the instruction it gave: connect the node over USB and save the firmware onto its update drive. A serial DFU tool such as `adafruit-nrfutil` also works from a computer. A stock nRF bootloader cannot reliably complete an interrupted over-the-air update.
+Yazmadan önce uygulama indirmeyi doğrular ve önyükleyicideki kart adını okur. Paket doğrulamayı geçemezse hiçbir şey yazılmaz. Bluetooth üzerinden yükseltme yalnızca Legacy DFU kullanan bir önyükleyicide çalışır. Başka her önyükleyicide güncelleme, hiçbir şey yazılmadan durur ve uygulama düğümü firmware'ine döndürmeye çalışır. Düğüm güncelleme modunda kalırsa bkz. [Güncelleme takıldı](#update-stuck). Önyükleyici farklı bir kart adı ya da hiç ad bildirirse hiçbir şey yazılmaz ve düğüm firmware'ine yeniden başlar.
 
-On the MT_SW nRF52 Bootloader 2.6.0 and later, a dropped Bluetooth update can start over, and where the node waits depends on its power:
+Önyükleyici yazıldıktan sonra Bluetooth üzerinden geri dönmeyen bir düğüm iki yoldan biriyle tamamlanabilir: güncelleme sürücüsünden USB ile firmware'i yükleyin ya da düğümün fişini çekip sıfırlayın ve **Bağlan** sekmesindeki **Firmware güncellemesini sürdür** seçeneğini kullanın.
 
-- On battery, it waits for the Bluetooth update, so **Resume firmware update** can reach it.
-- Plugged into a computer, it shows NO FIRMWARE and comes up as its update drive, not over Bluetooth. Copy your board's firmware `.uf2` onto the drive, or use the [Web Flasher](https://flasher.meshtastic.org). Unplug it to resume over Bluetooth. The app's USB update cannot start here.
+### nRF52 önyükleyicisinin yaptıkları
 
-Otherwise, if your node fails to boot:
+Meshtastic nRF52 Önyükleyici'nin 2.6.0 ve sonrası sürümleri, güncelleme sürücüsü açıkken şunları yapar.
 
-1. Try connecting via USB to a computer
-2. Use the web flasher in recovery/DFU mode
-3. Flash a known-good firmware version
-4. Check the MT_SW Discord for device-specific recovery steps
+- **Yedekleme.** Sürücüdeki `CURRENT.UF2`, yüklü firmware'in bir kopyasıdır. Yedeklemek için bilgisayara kopyalayın ya da yeniden yüklemek için sürücüye geri kopyalayın.
+- **Ekran.** Ekranı olan bir düğümde başlık BOOTLOADER, ERASE, WRONG FILE ya da NO FIRMWARE yazar ve bir ilerleme çubuğu kopyayı gösterir.
+- **Hata raporu.** Bir hatadan sonra önyükleyici bunu bir kez kaydeder ve uygulama, bir USB güncellemesi sırasında sürücüyü ilk okuduğunda, `id`, `pc` ve `info` değerleriyle birlikte **Önyükleyici bir hata bildirdi:** mesajını gösterir.
+- **Yanlış dosya.** Kartın alamayacağı bir firmware dosyası WRONG FILE olarak reddedilir.
+- **Kesintiye uğrayan kopyalama.** Kopyalama sırasında kablo çekilirse düğümde firmware kalmaz. Kabloyu yeniden takın ve firmware'i bir kez daha kopyalayın.
+- **Boşta.** 6 dakika güncelleme etkinliği olmazsa, firmware'i olan bir düğüm onu başlatır. Firmware'i olmayan bir düğüm beklemeye devam eder.
+- **Tek düğmeli kartlar.** T1000-E ve MeshTracker X1'in sıfırlama düğmesi yoktur. Düğüm açılırken güncelleme moduna girmek için düğmeyi yaklaşık 3 saniye basılı tutun. Bir dosya kopyalamadan çıkmak için sürücüyü bilgisayardan çıkarın. Uygulamanın USB güncellemesi bir düğme gerektirmez.
 
-### Compatibility Warnings
+### Diğer yükleme seçenekleri
 
-On connecting, the app compares the node's firmware against two thresholds and reacts differently to each:
+Kurtarma için ya da hem OTA hem uygulama içi USB kullanılamadığında:
+- [Meshtastic Web Flasher](https://flasher.meshtastic.org) kullanın
+- Ya da bilgisayarda [Meshtastic CLI aracı](https://meshtastic.org/docs/getting-started/flashing-firmware)
 
-| Yazılım sürümü                                                                                                  | What you see                                  | What happens                                                                                                                                                                                                                                                                                         |
-| --------------------------------------------------------------------------------------------------------------- | --------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Below **2.3.15**                                                                | **Firmware update required.** | The app disconnects from the node. It does not operate against firmware this old.                                                                                                                                                                                    |
-| **2.3.15** up to, but not including, **2.5.14** | **Firmware update required**                  | The node stays connected, but the dialog blocks the rest of the app until the firmware is updated. It names the installed, minimum, and latest stable versions. **Update firmware** opens the Firmware Update screen; **Disconnect** drops the node. |
-| **2.5.14** or newer                                                             | Nothing                                       | —                                                                                                                                                                                                                                                                                                    |
+## Sürüm kanalları
 
-A version string the app cannot parse is ignored rather than treated as too old, so a transient read never disconnects a working node.
+| Kanal | Açıklama |
+|---------|-------------|
+| Kararlı | Çoğu kullanıcı için önerilir; test edilmiş sürümler |
+| Alfa | Önizleme sürümleri; hatalar içerebilir |
+| Yerel dosya | İndirilen bir sürüm yerine, kendi seçtiğiniz bir firmware dosyasını yükleyin. Düğme **Yerel dosya seç** yazar ve uygulama yüklemeden önce dosya adını onaylamanızı ister |
 
-## Related Topics
+## Güncelleme öncesi kontrol listesi
 
-- [Connections](connections) — reconnecting after a firmware update
-- [Flashing firmware guide](https://meshtastic.org/docs/getting-started/flashing-firmware) — full firmware flashing walkthrough on meshtastic.org
-- [Supported devices](https://meshtastic.org/docs/hardware/devices) — check firmware compatibility by device
-- [FAQ](https://meshtastic.org/docs/faq/) — common questions on meshtastic.org
+Güncellemeden önce:
+- [ ] Pil yüzde 50'nin üzerinde olmalı, önerilir. Uygulama, güncellemeyi yalnızca düğüm yüzde 10 ya da daha az bildirdiğinde başlatmayı reddeder
+- [ ] Güncellediğiniz yöntem üzerinden kararlı bir bağlantı: Bluetooth, Wi-Fi ya da USB
+- [ ] Mevcut ayarlarınızı not edin (büyük sürüm değişikliklerinde sıfırlanabilirler)
+- [ ] Kırıcı değişiklikler için sürüm notlarını kontrol edin
+- [ ] Uyumluluk için, firmware güncellemelerinden önce ya da onlarla birlikte MT_SW uygulamasını da güncelleyin
+
+## Güncelleme sonrası
+
+Firmware yazıldıktan sonra uygulama güncellemeyi doğrular ve cihazın yeniden çevrimiçi olmasını bekler:
+
+![Uygulama yeniden bağlanmasını beklerken cihazınızın yeniden başlatılması](../../assets/screenshots/firmware_verifying.png)
+
+Güncelleme başarılı olduğunda:
+- Düğüm kendiliğinden yeniden başlar
+- Bluetooth bağlantısı yeniden kurulur
+- Ayarlarınızın yerinde olduğunu kontrol edin
+- Firmware Güncelleme ekranının üstündeki cihaz kartında yeni sürümü doğrulayın — düğümün ayrıntı sayfasında ve Bağlantılar ekranında da gösterilir
+
+![Firmware güncellemesinin başarılı olması](../../assets/screenshots/firmware_success.png)
+
+## Sorun giderme
+
+### Güncelleme takıldı
+
+Güncelleme donmuş görünüyorsa:
+- Bir dakika bekleyin. Görüntüyü yazdıktan sonra uygulama, düğümün geri dönüp yeni sürümünü bildirmesi için **60 saniye** bekler; doğrulama adımındaki duraklama beklenen bir durumdur.
+- Hâlâ takılı kalırsa düğümü kapatıp açın.
+- Güncellemeyi yeniden deneyin.
+
+**Doğrulama zaman aşımına uğradı. Cihaz zamanında yeniden bağlanmadı.** mesajı, görüntünün yazıldığını ama düğümün bu süre içinde geri dönmediğini gösterir. **Yeniden dene** hiçbir şey yazmadan düğümü yeniden bekler, **Bitti** ekrandan çıkar. Düğüm yine geri dönmezse kapatıp açın, sonra Firmware Güncelleme ekranını yeniden açın ve güncellemeyi tekrar çalıştırmadan önce cihaz kartındaki sürümü kontrol edin.
+
+### Güncelleme tamamlanmadı
+
+Bir güncelleme durduğunda ekran **Güncelleme tamamlanmadı** yazar ve sonraki adımı söyler. Tek açıklama teknik bir hataysa, güncellemenin bitmeden durduğunu söyler ve **Ayrıntılar** o hatayı gösterir. **Yeniden dene** düğümü yeniden kontrol eder; bir Bluetooth güncellemesi onu güncelleme modunda beklemede bırakmışsa, ekran bunun yerine kurtarma güncellemesini sunar.
+
+![Firmware güncelleme hatası](../../assets/screenshots/firmware_error.png)
+
+### Cihazınız güncelleme moduna girmedi
+
+2.6.0'dan eski bir önyükleyiciye sahip bir nRF52 cihazı, bir Bluetooth güncellemesi onu güncelleme modunda beklemesini istediğinde genellikle doğrudan firmware'ine geri döner. Ekran bunu şu koşulların hepsi doğru olduğunda söyler: cihaz Bluetooth güncellemesinin yeniden başlatma isteğini aldı, hiçbir tarama onu güncelleme modunda bulamadı, önyükleyicisi 2.6.0'dan eski ya da bildirilmemiş ve uygulamanın o kart için daha yeni bir önyükleyicisi var. Önyükleyiciyi USB üzerinden güncelleyin, sonra Bluetooth güncellemesini yeniden deneyin: Android'de cihazı kabloyla uygulamaya bağlayın ve **Firmware Güncellemeleri** ekranında **Önyükleyiciyi yükselt** öğesine dokunun; bilgisayardan ise [nRF52 önyükleyicisini güncelleme](https://meshtastic.org/docs/getting-started/flashing-firmware/nrf52/update-nrf52-bootloader/) kılavuzunu izleyin; kılavuzdaki **Daha fazla bilgi** bağlantısı açılır. Önyükleyici zaten güncelse, cihazı telefonun Bluetooth ayarlarından unutun, yeniden eşleştirin ve tekrar deneyin: eski bir eşleştirme de cihazın güncelleme moduna girmesini engelleyebilir.
+
+### Güncellemeden sonra cihaz açılmıyor
+
+Bir Bluetooth güncellemesi yarıda kalırsa düğüm önyükleyici modunda beklemede kalabilir. Uygulama bağlı değilken **Bağlan** sekmesinde düğümün adını taşıyan bir **Güncellemeyi tamamla** kartı gösterilir. **Firmware güncellemesini sürdür** öğesine dokunun ve uygulamanın firmware'i yeniden yükleyebilmesi için düğümü yakında tutun; ya da güncelleme telefondan tamamlanamıyorsa kartı kapatın.
+
+Uygulama Bluetooth güncellemesinin bitirilemediğini söylediyse, verdiği talimatı izleyin: düğümü USB ile bilgisayara bağlayın ve firmware'i güncelleme sürücüsüne kaydedin. Bilgisayardan `adafruit-nrfutil` gibi seri bir DFU aracı da çalışır. Stok bir nRF önyükleyici, kesintiye uğramış bir havadan güncellemeyi güvenilir biçimde tamamlayamaz.
+
+Meshtastic nRF52 Önyükleyici 2.6.0 ve sonrasında, kesintiye uğramış bir Bluetooth güncellemesi baştan başlayabilir ve düğümün bekleyeceği yer gücüne bağlıdır:
+
+- Pilde, Bluetooth güncellemesini bekler; böylece **Firmware güncellemesini sürdür** ona ulaşabilir.
+- Bir bilgisayara takılıysa NO FIRMWARE gösterir ve Bluetooth üzerinden değil, güncelleme sürücüsü olarak görünür. Kartınızın firmware `.uf2` dosyasını sürücüye kopyalayın ya da [Web Flasher](https://flasher.meshtastic.org) kullanın. Bluetooth üzerinden devam etmek için fişini çekin. Uygulamanın USB güncellemesi burada başlayamaz.
+
+Aksi halde düğümünüz açılmıyorsa:
+1. Bir bilgisayara USB ile bağlamayı deneyin
+2. Kurtarma/DFU modunda web flasher kullanın
+3. Bilinen iyi bir firmware sürümünü yükleyin
+4. Cihaza özgü kurtarma adımları için özgün projenin Discord'una bakın
+
+### Uyumluluk uyarıları
+
+Bağlandığınızda uygulama, düğümün firmware'ini iki eşiğe karşı karşılaştırır ve her birine farklı tepki verir:
+
+| Firmware sürümü | Ne görürsünüz | Ne olur |
+|---|---|---|
+| **2.3.15**'in altında | **Firmware güncellemesi gerekli.** | Uygulama düğümle bağlantıyı keser. Bu kadar eski bir firmware ile çalışmaz. |
+| **2.3.15** ile **2.5.14** arasında (2.5.14 dahil değil) | **Firmware güncellemesi gerekli** | Düğüm bağlı kalır, ancak firmware güncellenene kadar iletişim kutusu uygulamanın geri kalanını engeller. Yüklü, en düşük ve en son kararlı sürümleri gösterir. **Firmware'i güncelle** Firmware Güncelleme ekranını açar; **Bağlantıyı kes** düğümü düşürür. |
+| **2.5.14** ya da daha yeni | Hiçbir şey | — |
+
+Uygulamanın ayrıştıramadığı bir sürüm metni yok sayılır, eski kabul edilmez; bu sayede geçici bir okuma çalışan bir düğümün bağlantısını kesmez.
+
+## İlgili konular
+
+- [Bağlantılar](connections) — firmware güncellemesinden sonra yeniden bağlanma
+- [Firmware yükleme rehberi](https://meshtastic.org/docs/getting-started/flashing-firmware) — meshtastic.org üzerinde tam firmware yükleme anlatımı
+- [Desteklenen cihazlar](https://meshtastic.org/docs/hardware/devices) — cihaza göre firmware uyumluluğunu kontrol edin
+- [SSS](https://meshtastic.org/docs/faq/) — meshtastic.org üzerinde sık sorulan sorular

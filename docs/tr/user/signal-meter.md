@@ -1,9 +1,9 @@
 ---
-title: How the MT_SW Signal Meter Works
-parent: User Guide
+title: MT_SW sinyal ölçerinin çalışma biçimi
+parent: Kullanım Kılavuzu
 nav_order: 15
-last_updated: 2026-12-02
-description: How the signal meter rates quality from SNR relative to the LoRa modem preset — spread spectrum, presets, and what the bars really mean.
+last_updated: 2026-10-21
+description: How the Signal Meter rates quality from SNR relative to the LoRa modem preset — spread spectrum, presets, and what the bars really mean.
 aliases:
   - signal
   - signal-meter
@@ -11,59 +11,61 @@ aliases:
   - rssi
 ---
 
-# How the MT_SW Signal Meter Works
+# MT_SW sinyal ölçerinin çalışma biçimi
 
-The MT_SW signal meter — the bars or status color next to a node — is calculated differently from the bars on a cell phone or Wi-Fi router. This page explains what it measures and why the same reading can mean something different on another preset.
+Sinyal ölçer — bir düğümün yanındaki çubuklar ya da durum rengi — bir hücresel telefonun ya da Wi-Fi yönlendiricisinin çubuklarından farklı hesaplanır. Bu sayfa neyi ölçtüğünü ve aynı okumanın başka bir önayarda neden farklı bir anlama gelebileceğini açıklar.
 
-## RSSI and SNR
+## RSSI ve SNR
 
-Every time the LoRa radio receives a message, it reports two measurements:
+LoRa radyosu bir mesaj her aldığında iki ölçüm bildirir:
 
-- **RSSI (Received Signal Strength Indicator)** — the raw power hitting the antenna.
-- **SNR (Signal-to-Noise Ratio)** — how far the signal stands above the background noise.
+- **RSSI (Alınan Sinyal Gücü Göstergesi)** — anten üzerine düşen ham güç.
+- **SNR (Sinyal-Gürültü Oranı)** — sinyalin arka plan gürültüsünün ne kadar üstünde olduğu.
 
-> 💡 **Tip:** Think of RSSI as how loud a friend is talking and SNR as how easily you can pick their voice out of the noise in the room. A friend shouting at a rock concert can be loud (high RSSI) yet unintelligible (bad SNR), while a whisper in a quiet library is faint (low RSSI) yet perfectly clear (great SNR).
+> 💡 **İpucu:** RSSI'yi bir arkadaşınızın ne kadar yüksek sesle konuştuğu, SNR'yi ise odadaki gürültünün içinden onun sesini ne kadar kolay ayırt edebildiğiniz olarak düşünün. Bir rock konserinde bağıran bir arkadaş yüksek sesli (yüksek RSSI) ama anlaşılmaz olabilir (kötü SNR), sessiz bir kütüphanede bir fısıltı ise cılızdır (düşük RSSI) ama tamamen net olabilir (harika SNR).
 
-## Decoding Below the Noise Floor
+## Gürültü tabanının altında çözme
 
-Standard radios such as FM or Wi-Fi lose a signal to static once the background noise is louder than it (a negative SNR). LoRa's spread spectrum modulation lets the radio pull a signal out of the noise even when the noise is louder, so negative SNR values are common and expected in MT_SW — for example, −10 dB means the signal is 10 decibels weaker than the background noise.
+FM ya da Wi-Fi gibi standart radyolar, arka plan gürültüsü sinyalden yüksek olduğunda (negatif SNR) sinyali statik içinde kaybeder. LoRa'nın yayılmış spektrum modülasyonu, gürültü daha yüksek olsa bile radyonun sinyali gürültüden çekip çıkarmasına izin verir; bu yüzden LoRa'da negatif SNR değerleri yaygın ve beklenendir — örneğin −10 dB, sinyalin arka plan gürültüsünden 10 desibel zayıf olduğu anlamına gelir.
 
-Each modem preset has an SNR limit: the lowest SNR at which that preset can still decode a message. Slower presets tolerate a weaker, noisier signal (a more negative limit, longer range); faster presets need a stronger signal (a less negative limit, shorter range). The limit is set by the spreading factor alone, from −7.5 dB at SF7 to −20 dB at SF12. With custom LoRa settings (**Use modem preset** off), the limit is the one for the spreading factor you set.
+Her modem önayarının bir SNR sınırı vardır: o önayarın hâlâ bir mesajı çözebildiği en düşük SNR. Daha yavaş önayarlar daha zayıf, daha gürültülü bir sinyali tolere eder (daha negatif bir sınır, daha uzun menzil); daha hızlı önayarlar daha güçlü bir sinyal gerektirir (daha az negatif bir sınır, daha kısa menzil).
 
-## Rating Signal Quality
+## Sinyal kalitesini değerlendirme
 
-The app rates signal quality (None, Bad, Fair, or Good) from SNR relative to your radio's SNR limit: its preset's, or its spreading factor's on custom LoRa settings. When RSSI and a noise-floor reading are both available, it also rates the difference between them against that limit and uses the worse rating. Otherwise, it uses SNR alone.
+Uygulama, sinyal kalitesini (Yok, Kötü, Orta ya da İyi) etkin önayarın SNR sınırına göre SNR'den değerlendirir. Hem RSSI hem de bir gürültü tabanı okuması mevcut olduğunda, bunların farkını da sınıra göre değerlendirir ve iki değerlendirmeden kötü olanını kullanır. Aksi halde yalnızca SNR'yi kullanır.
 
-Because the rating is relative to the preset, the same SNR rates differently on different presets. An SNR of −16 dB rates Good on Long Fast (SNR limit −17.5 dB) but None on Short Fast (SNR limit −7.5 dB). Let `limit` be your radio's SNR limit:
+Elle bir LoRa yapılandırmasıyla (önayar yok) taban, o yapılandırmanın yayılma faktöründen (SF) gelir; aynı SF'li önayar gibi. Dar ve lite bantların kendi sınırları vardır (SF7'de dar bant −3/−7/−12 dB, SF9'da lite bant −5/−10/−15 dB) ve her daha yüksek SF için 2,5 dB düşürülür.
 
-| Level      | Bars | Criteria                                                       | Meaning                                                                                             |
-| ---------- | ---- | -------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
-| İyi        | Full | SNR above `limit`                                              | Comfortably above the demodulation floor — a healthy connection.                    |
-| İdare Eder | 3    | less than 5.5 dB below `limit`                 | Decodable, but approaching the floor.                                               |
-| Kötü       | 2    | 5.5 dB to 7.5 dB below `limit` | At the edge of what the preset can recover.                                         |
-| Yok        | 1    | more than 7.5 dB below `limit`                 | Far below the preset's floor; further packets from this node are likely to be lost. |
+Değerlendirme önayara göre yapıldığından, aynı SNR farklı önayarlarda farklı değerlendirilir. −16 dB'lik bir SNR, Long Fast'te (SNR sınırı −17,5 dB) İyi olarak değerlendirilir, ama Short Fast'te (SNR sınırı −7,5 dB) Yok olarak. `limit` etkin önayarın SNR sınırı olsun:
 
-The icon never goes blank, so count the bars carefully: a single bar means None, not a weak but usable link, and Good is a solid wedge rather than a set of bars. A gray three-bar icon labeled Unknown is a different state again — the packet carried no SNR measurement at all, which is not the same as measuring one and finding it too weak.
+| Düzey | Çubuklar | Ölçüt | Anlamı |
+|-------|----------|---------|---------|
+| İyi | Tam | SNR, `limit` değerinin üstünde | Demodülasyon tabanının rahatça üzerinde — sağlıklı bir bağlantı. |
+| Orta | 3 | `limit` değerinin 5,5 dB altından az | Çözülebilir, ama tabana yaklaşıyor. |
+| Kötü | 2 | `limit` değerinin 5,5 dB ile 7,5 dB altı arası | Önayarın toparlayabileceğinin sınırında. |
+| Yok | 1 | `limit` değerinin 7,5 dB'den fazla altında | Önayarın tabanının çok altında; bu düğümden gelen sonraki paketler büyük olasılıkla kaybolur. |
 
-> ℹ️ **Note:** Traceroute and neighbor-info SNR colors use the same limit. RSSI text has separate strength colors: green above −115 dBm, yellow above −120 dBm, orange above −126 dBm, and red at or below −126 dBm.
+Simge asla boş görünmez, bu yüzden çubukları dikkatle sayın: tek çubuk Yok anlamına gelir, zayıf ama kullanılabilir bir bağlantı değil; İyi ise dağınık çubuklar değil, sağlam bir kama şeklidir. Bilinmeyen olarak etiketlenmiş gri üç çubuklu bir simge ise başka bir durumdur — paket hiç SNR ölçümü taşımadı, bu da bir ölçüm yapılıp çok zayıf bulunmasıyla aynı şey değildir.
 
-## Diagnosing Local Interference
+> ℹ️ **Not:** Traceroute ve komşu bilgisi SNR renkleri de etkin önayarın sınırlarını kullanır. RSSI metninin ayrı güç renkleri vardır: −115 dBm'in üstünde yeşil, −120 dBm'in üstünde sarı, −126 dBm'in üstünde turuncu, −126 dBm ya da daha düşükte kırmızı.
 
-A great RSSI paired with a one- or two-bar rating (None or Bad) points to local interference, not distance. A cheap power supply, a noisy computer, or a nearby transmitter can create enough static to drown out an otherwise strong signal.
+## Yerel girişimi teşhis etme
 
-## Where Signal Information Appears
+Çok iyi bir RSSI ile bir ya da iki çubuklu bir değerlendirme (Yok ya da Kötü) yan yana geliyorsa, bu mesafeyi değil yerel girişimi işaret eder. Ucuz bir güç kaynağı, gürültülü bir bilgisayar ya da yakındaki bir verici, aksi halde güçlü bir sinyali bastıracak kadar statik üretebilir.
 
-In the app, signal data appears in several places:
+## Sinyal bilgisinin göründüğü yerler
 
-- **Node list** — a signal-bars icon, shown only for nodes your node heard directly over LoRa. A node reached through a relay shows its hop count instead, because the SNR your node measured describes the last hop, not the whole path
-- **Node detail** — SNR, RSSI, and the quality word in the **Details** card at the top of the screen
-- **Traceroute** — per-hop signal quality for each relay node
-- **Signal Quality** — historical SNR and RSSI data in the metrics charts
+Uygulamada sinyal verisi birkaç yerde görünür:
 
-![Node list entry showing a Good signal rating: 12.5 dB SNR, −42 dBm RSSI, and the green signal-strength icon](../../assets/screenshots/nodes_signal_info.png)
+- **Düğüm listesi** — bir sinyal çubukları simgesi, yalnızca düğümünüzün doğrudan LoRa üzerinden duyduğu düğümler için gösterilir. Bir atlama üzerinden ulaşılan düğüm bunun yerine atlama sayısını gösterir, çünkü düğümünüzün ölçtüğü SNR, tüm yolu değil son atlamayı tanımlar
+- **Düğüm ayrıntısı** — ekranın üstündeki **Ayrıntılar** kartında SNR, RSSI ve kalite sözcüğü
+- **Traceroute** — her atlama düğümü için atlama başına sinyal kalitesi
+- **Sinyal kalitesi** — ölçüm grafiklerindeki geçmiş SNR ve RSSI verisi
 
-## Related Topics
+![Düğüm listesi girdisi, İyi sinyal değerlendirmesiyle: 12,5 dB SNR, −42 dBm RSSI ve yeşil sinyal gücü simgesi](../../assets/screenshots/nodes_signal_info.png)
 
-- [Nodes](nodes) — where signal bars appear in the node list
-- [Node Metrics](node-metrics) — SNR/RSSI history and the per-node signal quality reference
-- [Settings — Radio & User](settings-radio-user) — modem presets and their SNR limits
+## İlgili konular
+
+- [Düğümler](nodes) — sinyal çubuklarının düğüm listesinde nerede göründüğü
+- [Düğüm ölçümleri](node-metrics) — SNR/RSSI geçmişi ve düğüm başına sinyal kalitesi başvurusu
+- [Ayarlar — Cihaz ve Kullanıcı](settings-radio-user) — modem önayarları ve SNR sınırları

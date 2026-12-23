@@ -1,6 +1,6 @@
 ---
-title: Translate the App
-parent: User Guide
+title: Uygulamayı Çevirme
+parent: Kullanım Kılavuzu
 nav_order: 17
 last_updated: 2026-10-21
 description: How the app and its documentation are translated via Crowdin, and guidelines for contributing translations.
@@ -10,41 +10,41 @@ aliases:
   - localization
 ---
 
-# Translate the App
+# Uygulamayı Çevirme
 
-The app and its in-app docs are translated on Crowdin — this page shows how to contribute. The app uses [Crowdin](https://crowdin.com/) to manage community translations for both the user interface and in-app documentation.
+Uygulama ve uygulama içi belgeleri Crowdin üzerinde çevrilir — bu sayfa nasıl katkıda bulunacağınızı gösterir. Uygulama hem kullanıcı arayüzü hem de uygulama içi belgeler için topluluk çevirilerini yönetmek üzere [Crowdin](https://crowdin.com/) kullanır.
 
-## What Gets Translated
+## Neler çevriliyor
 
-| Resource          | Source Location                                             | Notes                                                                                  |
-| ----------------- | ----------------------------------------------------------- | -------------------------------------------------------------------------------------- |
-| UI strings        | `core/resources/composeResources/values/strings.xml`        | Buttons, labels, messages, and all user-visible text                                   |
-| Setting names     | `core/resources/composeResources/values/schema_strings.xml` | Names and descriptions of the node's settings, generated from the MT_SW protobufs |
-| User Guide pages  | `docs/en/user/*.md`                                         | In-app documentation shown in Help & Documentation                 |
-| Fastlane metadata | `fastlane/metadata/android/en-US/`                          | Google Play listing title, description, and changelogs                                 |
+| Kaynak | Kaynak konumu | Notlar |
+|---|---|---|
+| Arayüz metinleri | `core/resources/composeResources/values/strings.xml` | Düğmeler, etiketler, mesajlar ve kullanıcıya görünen tüm metinler |
+| Ayar adları | `core/resources/composeResources/values/schema_strings.xml` | Düğümün ayarlarının adları ve açıklamaları; mesh protobuf'larından üretilir |
+| Kullanım Kılavuzu sayfaları | `docs/en/user/*.md` | Yardım ve Belgeler'de gösterilen uygulama içi belgeler |
+| Fastlane meta verileri | `fastlane/metadata/android/en-US/` | Google Play listesi başlığı, açıklaması ve sürüm notları |
 
-> ℹ️ **Note:** Developer Guide pages are English-only. Code-focused documentation targeting contributors is not translated.
+> ℹ️ **Not:** Geliştirici Kılavuzu sayfaları yalnızca İngilizcedir. Katkıda bulunanlara yönelik kod odaklı belgeler çevrilmez.
 
-## Nasıl Katkıda Bulunulur
+## Nasıl katkıda bulunulur
 
-1. **Visit the Crowdin project.** Open the [MT_SW Android Crowdin project](https://crowdin.com/project/meshtastic-android) and sign in or create a free account.
-2. **Choose your language.** Select an existing language or request a new one by opening a [GitHub issue](https://github.com/meshtastic/Meshtastic-Android/issues/new).
-3. **Translate strings.** Crowdin shows the English source on the left and your translation on the right. Translate each string and save.
-4. **Review context.** Many strings include screenshots or context comments — check these to understand where the text appears in the app. A scheduled job pulls translations from Crowdin and opens a pull request; they ship once a maintainer merges it and a new build goes out.
+1. **Crowdin projesini ziyaret edin.** [Orijinal uygulamanın Crowdin projesini](https://crowdin.com/project/meshtastic-android) açın ve oturum açın ya da ücretsiz bir hesap oluşturun.
+2. **Dilinizi seçin.** Var olan bir dili seçin ya da [GitHub](https://github.com/meshtastic/Meshtastic-Android/issues/new) üzerinde orijinal projede bir konu açarak yeni bir dil isteyin (çeviriler orijinal uygulamanın projesinde yürütülür; MT_SW'nin kendisi hakkında ise bize bildirin: Ayarlar → Hata veya fikir bildir).
+3. **Metinleri çevirin.** Crowdin solda İngilizce kaynağı, sağda çevirinizi gösterir. Her metni çevirin ve kaydedin.
+4. **Bağlamı inceleyin.** Birçok metinde ekran görüntüsü veya bağlam yorumu bulunur — metnin uygulamada nerede göründüğünü anlamak için bunlara bakın. Zamanlanmış bir iş çevirileri Crowdin'den çeker ve bir çekme isteği açar; bir bakımcı onu birleştirip yeni bir sürüm çıkardığında yayımlanırlar.
 
-> 💡 **Tip:** Keep translations short. UI strings often appear in buttons, chips, or narrow columns. If a translation is significantly longer than the English original, consider abbreviating where the meaning stays clear.
+> 💡 **İpucu:** Çevirileri kısa tutun. Arayüz metinleri çoğu zaman düğmelerde, çiplerde veya dar sütunlarda görünür. Bir çeviri İngilizce orijinalinden belirgin şekilde uzunsa, anlam açık kaldığı sürece kısaltmayı düşünün.
 
-## Adding a New Language
+## Yeni dil ekleme
 
-If your language is not listed on Crowdin:
+Diliniz Crowdin'de listelenmiyorsa:
 
-1. Open an issue on [GitHub](https://github.com/meshtastic/Meshtastic-Android/issues/new) requesting the new locale.
-2. A maintainer adds the language to the Crowdin project.
-3. Once added, you can begin translating. The app offers every language that has a strings folder, so the first sync that brings yours in adds it to the app.
+1. [GitHub](https://github.com/meshtastic/Meshtastic-Android/issues/new) üzerinde orijinal projede yeni yerel ayarı isteyen bir konu açın.
+2. Bir bakımcı dili Crowdin projesine ekler.
+3. Eklendikten sonra çevirmeye başlayabilirsiniz. Uygulama metin klasörü olan her dili sunar; bu yüzden dilinizi getiren ilk eşitleme uygulamaya dili de ekler.
 
-## How Translations Are Organized
+## Çeviriler nasıl düzenlenir
 
-The Android app uses **Compose Multiplatform resources** for all user-visible strings:
+Android uygulaması kullanıcıya görünen tüm metinler için **Compose Multiplatform kaynaklarını** kullanır:
 
 ```text
 core/resources/composeResources/
@@ -57,7 +57,7 @@ core/resources/composeResources/
 └── ...
 ```
 
-In-app documentation follows a similar pattern under `docs/`:
+Uygulama içi belgeler `docs/` altında benzer bir düzeni izler:
 
 ```text
 docs/
@@ -72,27 +72,27 @@ docs/
 └── ...
 ```
 
-App strings and doc pages use the same locale names, so `values-de` and `docs/de` hold the same language. Most are a bare language code, which covers every region of that language. A few name a region or script where the language needs it: `pt-rBR` (Portuguese, Brazil), `zh-rTW` (Chinese, Traditional, where plain `zh` is Simplified), and `b+sr+Latn` for Serbian in Latin script, where plain `sr` is Cyrillic. Serbian Latin app strings are on hold for now; its doc pages are translated as usual. Norwegian Bokmål is `nb`.
+Uygulama metinleri ve belge sayfaları aynı yerel ayar adlarını kullanır; bu yüzden `values-de` ve `docs/de` aynı dili tutar. Çoğu, bir dilin her bölgesini kapsayan çıplak bir dil kodudur. Dilin ihtiyaç duyduğu yerlerde bölge veya yazı sistemi adlandıran birkaç istisna vardır: `pt-rBR` (Brezilya Portekizcesi), `zh-rTW` (Geleneksel Çince; düz `zh` Basitleştirilmiş Çincedir) ve Latin yazısındaki Sırpça için `b+sr+Latn` (düz `sr` Kiril yazısıdır). Latin yazısındaki Sırpça uygulama metinleri şimdilik beklemededir; belge sayfaları ise her zamanki gibi çevrilir. Norveççe Bokmål `nb`'dir.
 
-The app follows your phone's language unless you pick one under **Language** in the app's settings.
+Uygulama telefonunuzun dilini izler; uygulamanın ayarlarında **Dil** altından bir dil seçmediğiniz sürece.
 
-A page that came from Crowdin is labeled **Community translated** under its title in the app. If a page has no Crowdin translation for your language, the Google-flavor Android build machine-translates the English source on the fly and labels it **Auto-translated** instead; FOSS and desktop builds show the English page. Your Crowdin translation replaces the machine one as soon as it lands.
+Crowdin'den gelen bir sayfa, başlığının altında **Topluluk çevirisi** olarak etiketlenir. Sayfanın dilinizde Crowdin çevirisi yoksa, Google sürümü Android derlemesi İngilizce kaynağı anında makine çevirisiyle çevirir ve bunun yerine **Otomatik çeviri** olarak etiketler; FOSS ve masaüstü sürümleri İngilizce sayfayı gösterir. Crowdin çeviriniz yayımlanır yayımlanmaz makine çevirisinin yerini alır.
 
-## Translation Guidelines
+## Çeviri kuralları
 
-- **Do not translate** technical terms like "LoRa", "MQTT", "BLE", "TAK", "SNR", or "RSSI" — these are universal.
-- **Keep placeholders intact.** Strings like `%1$s` or `%d` are filled in at runtime. Do not remove or reorder them unless the grammar of your language requires it.
-- **Match tone.** The app uses a friendly, direct voice. Avoid overly formal language.
-- **Test if possible.** Switch your phone's language and open the app to see how translations look in context.
+- **Çevirmeyin.** "LoRa", "MQTT", "BLE", "TAK", "SNR" veya "RSSI" gibi teknik terimler evrenseldir.
+- **Yer tutucuları bozmayın.** `%1$s` veya `%d` gibi metinler çalışma zamanında doldurulur. Dilinizin dilbilgisi gerektirmedikçe bunları kaldırmayın veya yerlerini değiştirmeyin.
+- **Tonu eşleştirin.** Uygulama samimi ve doğrudan bir dil kullanır. Aşırı resmî dilden kaçının.
+- **Mümkünse test edin.** Telefonunuzun dilini değiştirip uygulamayı açın; çevirilerin bağlam içinde nasıl göründüğünü görün.
 
-## Questions?
+## Sorularınız mı var?
 
-If you have questions about a specific string's context or need help getting started, open a discussion on the [MT_SW GitHub Discussions](https://github.com/orgs/meshtastic/discussions) page.
+Belirli bir metnin bağlamı hakkında sorunuz varsa veya başlamak için yardıma ihtiyacınız varsa, [orijinal projenin GitHub Discussions](https://github.com/orgs/meshtastic/discussions) sayfasında bir tartışma açın.
 
-Thank you for helping expand the reach of MT_SW.
+MT_SW'nin erişimini genişletmeye yardım ettiğiniz için teşekkürler.
 
-## Related Topics
+## İlgili konular
 
-- [Units & Locale](units-and-locale) — how the app picks number, date, and unit formats for your region
-- [Help & Documentation](help-and-docs) — the in-app docs browser these pages are published to
-- [Onboarding](onboarding) — where a new user first meets the translated strings
+- [Birimler ve yerel ayar](units-and-locale) — uygulamanın bölgeniz için sayı, tarih ve birim biçimlerini nasıl seçtiği
+- [Yardım ve Belgeler](help-and-docs) — bu sayfaların yayımlandığı uygulama içi belge tarayıcısı
+- [Kurulum](onboarding) — yeni bir kullanıcının çevrilmiş metinlerle ilk karşılaştığı yer

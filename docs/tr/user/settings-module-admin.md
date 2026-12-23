@@ -1,8 +1,8 @@
 ---
-title: Settings — Modules & Admin
-parent: User Guide
+title: Ayarlar — Modüller ve Yönetim
+parent: Kullanım Kılavuzu
 nav_order: 8
-last_updated: 2026-11-25
+last_updated: 2026-11-20
 description: Configure optional feature modules (MQTT, telemetry, canned messages, TAK, and more) and perform device administration.
 aliases:
   - modules
@@ -10,402 +10,336 @@ aliases:
   - administration
 ---
 
-# Settings — Modules & Admin
+# Ayarlar — Modüller ve Yönetim
 
-Configure optional feature modules and perform device administration. Modules extend MT_SW with specialized capabilities — each can be independently enabled or disabled.
+İsteğe bağlı özellik modüllerini yapılandırın ve cihaz yönetimini yapın. Modüller MT_SW'nin yeteneklerini özelleştirilmiş işlevlerle genişletir — her biri ayrı ayrı açılıp kapatılabilir.
 
-Enable only the modules you use. Disabling unused modules reduces airtime, saves battery, and simplifies your configuration. A module you expect can be missing for three reasons: your node's role doesn't enable it, your firmware is older than the release that added it, or the firmware build excludes it for this hardware.
+Yalnızca kullandığınız modülleri açın. Kullanılmayan modülleri kapatmak hava süresini azaltır, pili korur ve yapılandırmanızı sadeleştirir. Beklediğiniz bir modül görünmüyorsa bunun üç nedeni olabilir: düğümünüzün rolü modülü etkinleştirmiyordur, yazılımınız modülü ekleyen sürümden eski olabilir ya da yazılım derlemesi bu donanım için modülü dışarıda bırakmıştır.
 
-Module settings use a card-based layout with toggle switches, dropdowns, text fields, and sliders:
+Modül ayarları; geçiş anahtarları, açılır listeler, metin alanları ve kaydırıcılar içeren kart düzeninde gösterilir:
 
-![A toggle setting in the on position](../../assets/screenshots/settings_switch.png)
+![Açık konumda bir geçiş anahtarı ayarı](../../assets/screenshots/settings_switch.png)
 
-![A dropdown setting, expanded to show its list of options](../../assets/screenshots/settings_dropdown.png)
+![Seçenek listesi genişletilmiş bir açılır liste ayarı](../../assets/screenshots/settings_dropdown.png)
 
-![A text field setting with a value entered](../../assets/screenshots/settings_text_field.png)
+![Bir değer girilmiş metin alanı ayarı](../../assets/screenshots/settings_text_field.png)
 
-![A module settings card with its title and grouped controls](../../assets/screenshots/settings_titled_card.png)
+![Başlığı ve gruplanmış denetimleri olan bir modül ayar kartı](../../assets/screenshots/settings_titled_card.png)
 
-## Modül ayarları
+## Modül yapılandırması
 
-Every module lives under **Settings → Module configuration**.
+Her modül **Ayarlar → Modül yapılandırması** altında bulunur.
 
-Saving a module screen restarts the node: the button reads **Save & restart**, and the node is unreachable for a few seconds afterwards. External Notification and Mesh Beacon are the exceptions: their button reads **Save**. External Notification may still restart the node for some changes, while a Mesh Beacon change applies without a restart.
+Bir modül ekranını kaydetmek düğümü yeniden başlatır: düğme **Kaydet ve yeniden başlat** yazar ve düğüm sonrasında birkaç saniye erişilemez olur. Harici bildirim ve Mesh işareti istisnadır: düğmeleri **Kaydet** yazar. Harici bildirim bazı değişikliklerde yine de düğümü yeniden başlatabilir; Mesh işareti değişikliği ise yeniden başlatma olmadan uygulanır.
 
-### MQTT module
+### MQTT modülü
 
-Bridges mesh messages to and from an MQTT broker for internet connectivity. This is how you extend your mesh beyond LoRa range or integrate with home automation systems.
+Mesh mesajlarını internet bağlantısı için bir MQTT sunucusuyla iki yönlü iletir. Mesh'inizi LoRa menzilinin ötesine genişletmenin ya da ev otomasyon sistemleriyle bütünleşmenin yolu budur.
 
-| Setting                  | Açıklaması                                                                                                                                                                                                                                                                       | Varsayılan            |
-| ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------- |
-| Adres                    | MQTT broker address                                                                                                                                                                                                                                                              | `mqtt.meshtastic.org` |
-| Şifreleme etkin          | Publish packets still encrypted with the channel key                                                                                                                                                                                                                             | On                    |
-| JSON Output Enabled      | Publish and consume MQTT messages as JSON. Shown only for a node on firmware older than 2.8, which removed JSON support, or while the setting is still on                                                                                        | Off                   |
-| Map Reporting            | Publish position to the public map — see the map reporting card that follows                                                                                                                                                                                                     | Off                   |
-| Vekilden istemciye etkin | Let the connected app carry the node's MQTT traffic, instead of the node reaching the broker itself                                                                                                                                                                              | Off                   |
-| MQTT etkin               | Turn the MQTT bridge on                                                                                                                                                                                                                                                          | Off                   |
-| MQTT proxy in this app   | The app-side half of **MQTT Client Proxy**: whether this app acts as that relay. It shows whether the relay is running, and can be turned on only while **MQTT Enabled** and **MQTT Client Proxy** are both on. See [MQTT](mqtt) | —                     |
-| Şifre                    | Authentication password                                                                                                                                                                                                                                                          | The public broker's   |
-| Ana konu                 | Base MQTT topic path                                                                                                                                                                                                                                                             | `msh`                 |
-| TLS Enabled              | Use a secure connection                                                                                                                                                                                                                                                          | Off                   |
-| Kullanıcı adı            | Authentication username                                                                                                                                                                                                                                                          | The public broker's   |
-
-Turning **Map Reporting** on reveals a consent card headed _Consent to Share Unencrypted Node Data
-via MQTT_, with an **I agree.** switch under it. The rest of the card doesn't exist on screen
-until you agree:
+| Ayar | Açıklama | Varsayılan |
+|------|----------|------------|
+| Adres | MQTT sunucusunun adresi | `mqtt.meshtastic.org` |
+| Şifreleme etkin | Kanal anahtarıyla hâlâ şifreli gönderilen paketler | Açık |
+| JSON çıkışı etkin | MQTT mesajlarını JSON olarak yayımlar ve alır. Yalnızca JSON desteğini kaldıran 2.8 öncesi yazılımdaki bir düğüm için ya da ayar hâlâ açıksa gösterilir | Kapalı |
+| Harita bildirimi | Konumu herkese açık haritaya yayımlar — bunun için aşağıdaki harita bildirimi kartına bakın | Kapalı |
+| MQTT istemci vekili | Bağlı uygulamanın düğümün MQTT trafiğini taşımasına izin verir; düğümün sunucuya kendisi bağlanması yerine | Kapalı |
+| MQTT etkin | MQTT köprüsünü açar | Kapalı |
+| Bu uygulamada MQTT vekili | **MQTT istemci vekili** ayarının uygulama tarafı: bu uygulamanın bu aktarıcıyı çalıştırıp çalıştırmadığı. Aktarıcının çalışıp çalışmadığını gösterir ve yalnızca **MQTT etkin** ile **MQTT istemci vekili** ikisi de açıkken açılabilir. Bkz. [MQTT](mqtt) | — |
+| Parola | Kimlik doğrulama parolası | Genel sunucununki |
+| Kök konu | Temel MQTT konu yolu | `msh` |
+| TLS etkin | Güvenli bağlantı kullan | Kapalı |
+| Kullanıcı adı | Kimlik doğrulama kullanıcı adı | Genel sunucununki |
 
-| Setting                      | Açıklaması                                                                                                                                                                               |
-| ---------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Katılıyorum. | Explicit consent to transmit your node data, including an approximate position, unencrypted. Map reporting doesn't start without it                                      |
-| Map Publish Interval         | How often to report. A dropdown of fixed intervals from 1 hour to 72 hours — nothing shorter is offered                                                                  |
-| Precision slider             | The slider has no label of its own. It sets how coarsely your position is published, from 12 to 15; the line beneath reads _±_ the resulting distance, in your own units |
+**Harita bildirimi** açıldığında *MQTT üzerinden şifrelenmemiş düğüm verisi paylaşımına onay* başlıklı bir onay kartı görünür; altında **Kabul ediyorum.** geçiş anahtarı bulunur. Kartın geri kalanı siz kabul edene kadar ekranda görünmez:
 
-See [MQTT](mqtt) for a detailed usage guide including encryption, privacy, and broker setup.
+| Ayar | Açıklama |
+|------|----------|
+| Kabul ediyorum. | Yaklaşık konum dahil düğüm verilerinizin şifrelenmeden gönderilmesine açık onay. Bu onay olmadan harita bildirimi başlamaz |
+| Harita yayımlama aralığı | Ne sıklıkla bildirim yapılacağı. 1 saatten 72 saate kadar sabit aralıkların açılır listesi — daha kısa bir aralık sunulmaz |
+| Hassasiyet kaydırıcısı | Kaydırıcının kendi etiketi yoktur. Konumunuzun ne kadar kaba yayımlanacağını 12 ile 15 arasında belirler; altındaki satır, ortaya çıkan mesafeyi *±* ile kendi birimlerinizde gösterir |
 
-### Serial module
-
-Enables serial port communication for external device integrations (GPS modules, sensors, or custom hardware). When enabled, the node's serial port can send and receive protobuf or text data, allowing external microcontrollers or computers to interact with the mesh.
+Şifreleme, gizlilik ve sunucu kurulumu dahil ayrıntılı kullanım kılavuzu için [MQTT](mqtt) sayfasına bakın.
 
-| Setting                                                                                          | Açıklaması                                                                                                                                                                                                                          | Varsayılan |
-| ------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- |
-| Seri baud hızı                                                                                   | Port speed, from **110 Baud** to **921600 Baud**                                                                                                                                                                                    | Varsayılan |
-| Eko etkin                                                                                        | Echo packets you send back over the serial port                                                                                                                                                                                     | Off        |
-| Seri modu                                                                                        | Which protocol the port speaks: **Default**, **Simple**, **Protobufs**, **Text Message**, **NMEA Positions**, or **CalTopo**, plus `WS85`, `VE_DIRECT`, `MS_CONFIG`, `LOG` and `LOGTEXT` under their firmware names | Varsayılan |
-| Konsol Seri Portunu Geçersiz Kıl                                                                 | Take over the port the debug console normally uses                                                                                                                                                                                  | Off        |
-| Receive data (rxd) GPIO pin / Transmit data (txd) GPIO pin | GPIO pins for the serial connection                                                                                                                                                                                                 | 0          |
-| Seri etkin                                                                                       | Turn serial communication on                                                                                                                                                                                                        | Off        |
-| Zaman Aşımı                                                                                      | How long to wait before treating received data as a complete packet. 0 uses 250 ms                                                                                                                                  | 0          |
+### Seri modülü
 
-### External Notification module
+Harici cihaz bağlantıları için (GPS modülleri, sensörler ya da özel donanım) seri port iletişimini etkinleştirir. Açıkken düğümün seri portu protobuf ya da metin verisi gönderip alabilir; böylece harici mikrodenetleyiciler ya da bilgisayarlar mesh ile etkileşebilir.
 
-Controls buzzer, LED, or vibration alerts on your node hardware. Useful for devices that need to physically signal when a message arrives — particularly helpful for unattended or outdoor installations.
-
-There are two independent triggers — an incoming **message**, and a received **bell** character —
-and each can drive the LED, the buzzer and the vibration motor separately, giving six toggles. The
-firmware turns the module on, and picks the outputs, on hardware that has a buzzer, vibration motor
-or notification LED; elsewhere everything starts off.
-
-| Setting                                                                                                              | Açıklaması                                                                                                                             |
-| -------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| Çıktı LED aktif yüksek                                                                                               | Whether the LED pin is active high or low. Shown once **Output pin GPIO** is set                                       |
-| Alert when receiving a bell / Alert GPIO buzzer when receiving a bell / Alert GPIO vibra motor when receiving a bell | Which outputs fire on a received bell character                                                                                        |
-| Alert when receiving a message / Alert GPIO buzzer when receiving a message / Vibra Motor Alert                      | Which outputs fire on an incoming message                                                                                              |
-| Harici bildirim etkin                                                                                                | Master toggle for the module                                                                                                           |
-| GPIO Output Duration                                                                                                 | How long a single alert lasts                                                                                                          |
-| Nag Timeout                                                                                                          | Keep repeating the alert for this long until it is acknowledged. **Unset** disables nagging                            |
-| Çıktı LED (GPIO)                                                                                  | Pin the LED is wired to                                                                                                                |
-| Çıktı zırnı (GPIO)                                                                                | Pin the buzzer is wired to                                                                                                             |
-| Çıktı titreşim (GPIO)                                                                             | Pin the vibration motor is wired to                                                                                                    |
-| Zil tipi                                                                                                             | The tone played on a PWM buzzer, in RTTTL. Can be imported from a file                                                 |
-| I2S'yi zırnı olarak kullan                                                                                           | Send the alert through an I2S audio output instead                                                                                     |
-| PWM zırnı kullan                                                                                                     | Drive the buzzer with PWM, which allows tones rather than a single pitch. Shown once **Output pin buzzer GPIO** is set |
+| Ayar | Açıklama | Varsayılan |
+|------|----------|------------|
+| Baud | Port hızı, **110 Baud** ile **921600 Baud** arası | Varsayılan |
+| Yankı | Gönderdiğiniz paketleri seri port üzerinden geri gönderir | Kapalı |
+| Mod | Portun hangi protokolü konuştuğu: **Varsayılan**, **Basit**, **Protobufs**, **Metin mesajı**, **NMEA konumları** ya da **CalTopo**; ayrıca `WS85`, `VE_DIRECT`, `MS_CONFIG`, `LOG` ve `LOGTEXT` yazılım adlarıyla | Varsayılan |
+| Konsol seri portunu geçersiz kıl | Hata ayıklama konsolunun normalde kullandığı portu devralır | Kapalı |
+| Veri alma (rxd) GPIO pini / Veri gönderme (txd) GPIO pini | Seri bağlantı için GPIO pinleri | 0 |
+| Seri etkin | Seri iletişimi açar | Kapalı |
+| Zaman aşımı | Alınan veriyi tam bir paket saymadan önce ne kadar bekleneceği. 0, 250 ms kullanır | 0 |
 
-### Store & Forward module
+### Harici bildirim modülü
 
-Buffers messages for nodes that were temporarily offline, then replays them when those nodes reconnect. Essential for meshes where nodes go in and out of range regularly — ensures messages aren't lost during brief disconnections. A server needs an ESP32 with PSRAM or a Linux `meshtasticd` node. A node in the Router or Router Late role acts as a server even with the server setting off.
+Düğüm donanımınızdaki buzzer, LED ya da titreşim uyarılarını kontrol eder. Bir mesaj geldiğinde fiziksel olarak sinyal vermesi gereken cihazlar için kullanışlıdır — özellikle gözetimsiz ya da açık hava kurulumlarında.
 
-| Setting                     | Açıklaması                                                                         | Varsayılan |
-| --------------------------- | ---------------------------------------------------------------------------------- | ---------- |
-| Geçmiş geri dönüş maksimum  | Most stored messages returned per request. 0 uses 25               | 0          |
-| Geçmiş geri dönüş penceresi | How far back, in minutes, stored messages are returned. 0 uses 240 | 0          |
-| Kayıt sayısı                | Most messages to store. 0 uses three quarters of the free PSRAM    | 0          |
-| Kalp atışı                  | Periodically announce that this node is a store-and-forward server                 | Off        |
-| Sunucu                      | Act as a store-and-forward server for the mesh                                     | Off        |
-| Store and Forward Enabled   | Turn store and forward on                                                          | Off        |
+İki bağımsız tetikleyici vardır — gelen **mesaj** ve alınan **zil karakteri** — ve her biri LED'i, buzzer'ı ve titreşim motorunu ayrı ayrı sürebilir; bu da altı geçiş anahtarı eder. Yazılım, buzzer, titreşim motoru ya da bildirim LED'i olan donanımda modülü açar ve çıkışları seçer; diğer yerlerde her şey kapalı başlar.
 
-### Range Test module
+| Ayar | Açıklama |
+|------|----------|
+| Etkin | LED pininin yüksek mi düşük mü aktif olduğu. **Çıkış pini GPIO** ayarlandığında gösterilir |
+| Zil karakteri alınca uyar / Zil karakteri alınca GPIO buzzer'ı uyar / Zil karakteri alınca GPIO titreşim motorunu uyar | Alınan bir zil karakterinde hangi çıkışların çalışacağı |
+| Mesaj alınca uyar / Mesaj alınca GPIO buzzer'ı uyar / Titreşim uyarısı | Gelen bir mesajda hangi çıkışların çalışacağı |
+| Harici bildirim etkin | Modülün ana anahtarı |
+| GPIO çıkış süresi | Tek bir uyarının ne kadar sürdüğü |
+| Tekrar zaman aşımı | Uyarı onaylanana kadar bu süre boyunca tekrarlanır. **Ayarsız** tekrarlamayı kapatır |
+| Çıkış pini GPIO | LED'in bağlı olduğu pin |
+| Çıkış pini buzzer GPIO | Buzzer'ın bağlı olduğu pin |
+| Çıkış pini titreşim GPIO | Titreşim motorunun bağlı olduğu pin |
+| Zil sesi | PWM buzzer'da çalınan ton, RTTTL biçiminde. Bir dosyadan içe aktarılabilir |
+| I2S'yi buzzer olarak kullan | Uyarıyı bunun yerine bir I2S ses çıkışı üzerinden gönderir |
+| PWM buzzer kullan | Buzzer'ı PWM ile sürer; tek bir perde yerine tonlara izin verir. **Çıkış pini buzzer GPIO** ayarlandığında gösterilir |
 
-Automated range testing tool for evaluating link quality between nodes. When enabled, the node periodically transmits test messages with incrementing counters. A receiver node logs these messages, allowing you to walk or drive away and later analyze at what distance messages stopped arriving.
+### Sakla ve İlet modülü
 
-Range Test only works on a secured primary channel. As long as your primary channel still uses the
-default channel key, the interval and CSV controls stay disabled — you can still switch an
-already-enabled module off — and saving force-disables the module if the channel has reverted to
-public.
+Geçici olarak çevrimdışı kalan düğümler için mesajları tamponlar, bu düğümler yeniden bağlandığında onları tekrar gönderir. Düğümlerin menzile sık girip çıktığı mesh'ler için vazgeçilmezdir — kısa kopmalarda mesajların kaybolmamasını sağlar. Sunucu için PSRAM'li bir ESP32 ya da bir Linux `meshtasticd` düğümü gerekir. Router ya da Router Late rolündeki bir düğüm, sunucu ayarı kapalı olsa bile sunucu gibi davranır.
 
-| Setting                                                                     | Açıklaması                                                                                                          | Varsayılan   |
-| --------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- | ------------ |
-| Menzi testi etkin                                                           | Turn range testing on                                                                                               | Off          |
-| .CSV'yi depolamada kaydet (sadece ESP32) | Log received test data as a CSV on the node's own filesystem. ESP32 nodes only                      | Off          |
-| Sender Interval                                                             | Time between test transmissions, chosen from a dropdown of fixed intervals. **Unset** stops sending | Ayarlanmamış |
+| Ayar | Açıklama | Varsayılan |
+|------|----------|------------|
+| Geçmiş dönüş üst sınırı | İstek başına döndürülen en fazla saklanan mesaj. 0, 25 kullanır | 0 |
+| Geçmiş dönüş penceresi | Saklanan mesajların kaç dakika geriye kadar döndürüleceği. 0, 240 kullanır | 0 |
+| Kayıt sayısı | Saklanacak en fazla mesaj. 0, boş PSRAM'in dörtte üçünü kullanır | 0 |
+| Kalp atışı gönder | Bu düğümün bir sakla ve ilet sunucusu olduğunu periyodik olarak duyurur | Kapalı |
+| Sunucu | Mesh için sakla ve ilet sunucusu olarak çalışır | Kapalı |
+| Sakla ve ilet etkin | Sakla ve iletmeyi açar | Kapalı |
 
-### Telemetry module
+### Menzil testi modülü
 
-Controls what telemetry data your node shares with the mesh. Telemetry includes device health (battery, uptime) and environmental sensor data (temperature, humidity, pressure).
+Düğümler arasındaki bağlantı kalitesini değerlendirmek için otomatik bir menzil testi aracı. Açıkken düğüm, artan sayaçlı test mesajlarını periyodik olarak gönderir. Bir alıcı düğüm bunları kaydeder; böylece yürüyerek ya da araçla uzaklaşıp mesajların hangi mesafede gelmeyi kestiğini sonradan inceleyebilirsiniz.
 
-Each of the four metric groups has its own enable toggle and its own interval, so you can report
-battery health often and sensors rarely. The intervals run from 30 minutes to 72 hours.
+Menzil testi yalnızca güvenli bir birincil kanalda çalışır. Birincil kanalınız hâlâ varsayılan kanal anahtarını kullanıyorsa aralık ve CSV denetimleri devre dışı kalır — açık olan modülü yine de kapatabilirsiniz — ve kanal yeniden herkese açık hâle gelmişse kaydetme, modülü zorla kapatır.
 
-| Setting                               | Açıklaması                                                                                                                                                                                  | Varsayılan |
-| ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- |
-| Hava kalitesi metrikleri modülü etkin | Report particulate and CO₂ sensor data                                                                                                                                                      | Off        |
-| Air Quality Metrics Interval          | How often to report them                                                                                                                                                                    | —          |
-| Broadcast Device Metrics              | Send device metrics to the mesh. When it is off, they go only to connected clients. Only shown on firmware 2.7.13 and newer | Off        |
-| Device Metrics Interval               | How often to report battery, uptime and channel utilization                                                                                                                                 | —          |
-| Çevre metrikleri Fahrenheit kullan    | Use °F on the device's display. This is the node's screen only — the app follows your phone's locale, see [Units & Locale](units-and-locale)            | Off        |
-| Çevre metrikleri modülü etkin         | Report the attached environment sensors                                                                                                                                                     | Off        |
-| Environment Metrics Interval          | How often to report them                                                                                                                                                                    | —          |
-| Güç metrikleri modülü etkin           | Report the per-channel voltage and current readings                                                                                                                                         | Off        |
-| Power Metrics Interval                | How often to report them                                                                                                                                                                    | —          |
-| Güç metrikleri ekran üzerinde etkin   | Also show power readings on the device's display                                                                                                                                            | Off        |
-| Show air quality on device screen     | Also show air quality readings on the device's display. Shown for firmware 2.7.18 and later                                                 | Off        |
-| Show environment on device screen     | Also show environment readings on the device's display                                                                                                                                      | Off        |
+| Ayar | Açıklama | Varsayılan |
+|------|----------|------------|
+| Menzil testi etkin | Menzil testini açar | Kapalı |
+| Kaydet | Alınan test verisini düğümün kendi dosya sisteminde CSV olarak kaydeder. Yalnızca ESP32 düğümler | Kapalı |
+| Gönderici aralığı | Test gönderimleri arasındaki süre; sabit aralıkların açılır listesinden seçilir. **Ayarsız** göndermeyi durdurur | Ayarsız |
 
-See [Telemetry & Sensors](telemetry-and-sensors) for supported sensors and configuration recommendations.
+### Telemetri modülü
 
-### Canned Message module
+Düğümünüzün mesh ile hangi telemetri verisini paylaşacağını kontrol eder. Telemetri; cihaz sağlığını (pil, çalışma süresi) ve çevre sensörü verilerini (sıcaklık, nem, basınç) içerir.
 
-Pre-configured messages accessible from the node's physical buttons (for nodes with rotary encoders, keypads, or similar input hardware). Define a list of quick-send messages that can be transmitted without a phone connected — ideal for field use.
+Dört metrik grubunun her birinin kendi açma/kapama anahtarı ve kendi aralığı vardır; böylece pil sağlığını sık, sensörleri seyrek bildirebilirsiniz. Aralıklar 30 dakikadan 72 saate kadar uzanır.
 
-| Setting                                                                      | Açıklaması                                                                                                                                         | Varsayılan |
-| ---------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- |
-| Clockwise Rotary Event / Counterclockwise Rotary Event / Encoder Press Event | Which key event each encoder action produces: **None**, **Up**, **Down**, **Left**, **Right**, **Select**, **Back**, or **Cancel** | Yok        |
-| Mesajlar                                                                     | Newline-separated list of messages                                                                                                                 | Boş        |
-| Pin A / Pin B / Press Pin                                                    | The three pins the rotary encoder is wired to                                                                                                      | 0          |
-| Rotary Encoder                                                               | Use a rotary encoder as the input device                                                                                                           | Off        |
-| Zil gönder                                                                   | Send a bell character alongside the message, so a receiving node's External Notification module can sound                                          | Off        |
-| Up/Down/Select Input                                                         | A separate, simpler input scheme using up/down/select buttons rather than an encoder                                                               | Off        |
+| Ayar | Açıklama | Varsayılan |
+|------|----------|------------|
+| Hava kalitesi ölçümleri etkin | Partikül ve CO₂ sensörü verilerini bildirir | Kapalı |
+| Hava kalitesi ölçüm aralığı | Bunların ne sıklıkla bildirileceği | — |
+| Cihaz ölçümlerini yayımla | Cihaz ölçümlerini mesh'e gönderir. Kapalıyken yalnızca bağlı istemcilere gider. Yalnızca yazılım 2.7.13 ve sonrasında gösterilir | Kapalı |
+| Cihaz ölçüm aralığı | Pilin, çalışma süresinin ve kanal kullanımının ne sıklıkla bildirileceği | — |
+| Fahrenheit göster | Cihazın ekranında °F kullanır. Yalnızca düğümün ekranı için geçerlidir — uygulama telefonunuzun yerel ayarlarını izler, bkz. [Birimler ve yerel ayar](units-and-locale) | Kapalı |
+| Çevre ölçümleri etkin | Takılı çevre sensörlerini bildirir | Kapalı |
+| Çevre ölçüm aralığı | Ne sıklıkla bildirileceği | — |
+| Güç ölçümü etkin | Kanal başına gerilim ve akım değerlerini bildirir | Kapalı |
+| Güç ölçüm aralığı | Ne sıklıkla bildirileceği | — |
+| Güç ekranı | Güç değerlerini cihazın ekranında da gösterir | Kapalı |
+| Hava kalitesini cihaz ekranında göster | Hava kalitesi değerlerini cihazın ekranında da gösterir. Yazılım 2.7.18 ve sonrası için gösterilir | Kapalı |
+| Çevreyi cihaz ekranında göster | Çevre değerlerini cihazın ekranında da gösterir | Kapalı |
 
-Some boards with built-in encoders or keys come with the input settings filled in. Two older
-fields, **Canned message enabled** and **Allow input source**, appear only for a node on firmware
-older than 2.7, or while they still hold a value.
+Desteklenen sensörler ve yapılandırma önerileri için [Telemetri ve sensörler](telemetry-and-sensors) sayfasına bakın.
 
-### Audio module
+### Hazır mesaj modülü
 
-Codec2 audio support for low-bandwidth voice communication over the mesh. This is an **experimental** feature that encodes voice into very small data packets using the Codec2 codec. It needs specific hardware, an I2S microphone and speaker, and the voice quality is low.
+Düğümün fiziksel düğmelerinden erişilen önceden yapılandırılmış mesajlar (döner kodlayıcılı, tuş takımlı ya da benzer giriş donanımına sahip düğümler için). Telefon bağlı olmadan gönderilebilen hızlı mesaj listesi tanımlayın — saha kullanımı için idealdir.
 
-| Setting                 | Açıklaması                                                                                                             | Varsayılan |
-| ----------------------- | ---------------------------------------------------------------------------------------------------------------------- | ---------- |
-| CODEC2 örnekleme hızı   | Codec2 bitrate, from **450 bps** to **3200 bps**. Lower rates use less bandwidth and give poorer audio | Varsayılan |
-| CODEC 2 etkinleştirildi | Turn the audio module on                                                                                               | Off        |
-| I2S Clock Pin           | GPIO pin for the I2S bit clock                                                                                         | 0          |
-| I2S Data In Pin         | GPIO pin for I2S data in                                                                                               | 0          |
-| I2S Data Out Pin        | GPIO pin for I2S data out                                                                                              | 0          |
-| I2S Word Select Pin     | GPIO pin for I2S word select                                                                                           | 0          |
-| PTT pini                | GPIO pin for the push-to-talk button. 0 uses GPIO 39                                                   | 0          |
+| Ayar | Açıklama | Varsayılan |
+|------|----------|------------|
+| Saat yönünde döndürme olayı / Saat yönünün tersine döndürme olayı / Kodlayıcı basma olayı | Kodlayıcının her eyleminin ürettiği tuş olayı: **Yok**, **Yukarı**, **Aşağı**, **Sol**, **Sağ**, **Seç**, **Geri** ya da **İptal** | Yok |
+| Mesajlar | Satır sonuyla ayrılmış mesaj listesi | Boş |
+| Pin A / Pin B / Basma pini | Döner kodlayıcının bağlı olduğu üç pin | 0 |
+| Döner kodlayıcı | Giriş aygıtı olarak döner kodlayıcı kullan | Kapalı |
+| Zil karakteri gönder | Mesajın yanında bir zil karakteri de gönderir; böylece alan düğümün Harici bildirim modülü ötebilir | Kapalı |
+| Yukarı/Aşağı/Seç girişi | Kodlayıcı yerine yukarı, aşağı ve seç düğmelerini kullanan ayrı ve daha basit bir giriş şeması | Kapalı |
 
-### Remote Hardware module
+Yerleşik kodlayıcı ya da tuşları olan bazı kartlar giriş ayarlarıyla birlikte gelir. İki eski alan, **Hazır mesaj etkin** ve **Giriş kaynağına izin ver**, yalnızca yazılımı 2.7'den eski bir düğümde ya da bu alanlarda hâlâ bir değer varsa görünür.
 
-GPIO control over the mesh network. Allows a remote node to read or write GPIO pins on another node — useful for activating relays, reading switches, or controlling external hardware from a distance.
+### Ses modülü
 
-> ⚠️ **Warning:** Turning on **Allow undefined pin access** gives remote nodes access to all GPIO pins, which could interfere with the node's own hardware. Turn it on only on dedicated GPIO nodes.
+Düşük bant genişlikli sesli iletişim için mesh üzerinde Codec2 ses desteği. Bu **deneysel** bir özelliktir: sesi Codec2 kodekiyle çok küçük veri paketlerine çevirir. Belirli donanım, bir I2S mikrofon ve hoparlör gerektirir ve ses kalitesi düşüktür.
 
-| Setting                              | Açıklaması                                                      | Varsayılan |
-| ------------------------------------ | --------------------------------------------------------------- | ---------- |
-| Tanımlanmamış pin erişimine izin ver | Allow access to any GPIO pin (security risk) | Off        |
-| Mevcut pinler                        | Up to 4 GPIO pins this node exposes for remote read/write       | Yok        |
-| Uzak Donanım etkin                   | Turn remote GPIO access on                                      | Off        |
+| Ayar | Açıklama | Varsayılan |
+|------|----------|------------|
+| Bit hızı | Codec2 bit hızı, **450 bps** ile **3200 bps** arası. Düşük hızlar daha az bant genişliği kullanır ama ses daha kötü olur | Varsayılan |
+| Codec2 etkin | Ses modülünü açar | Kapalı |
+| I2S saat pini | I2S bit saati için GPIO pini | 0 |
+| I2S veri girişi pini | I2S veri girişi için GPIO pini | 0 |
+| I2S veri çıkışı pini | I2S veri çıkışı için GPIO pini | 0 |
+| I2S kelime seçimi pini | I2S kelime seçimi için GPIO pini | 0 |
+| PTT pini | Konuşma (push-to-talk) düğmesi için GPIO pini. 0, GPIO 39'u kullanır | 0 |
 
-### Neighbor Info module
+### Uzak donanım modülü
 
-Broadcasts information about directly heard neighbors, enabling mesh topology mapping. Each enabled node periodically shares a list of the other nodes it can hear and their signal quality.
+Mesh ağı üzerinden GPIO kontrolü. Uzak bir düğümün başka bir düğümdeki GPIO pinlerini okumasına ya da yazmasına izin verir — röle çalıştırmak, anahtarları okumak ya da harici donanımı uzaktan kontrol etmek için kullanışlıdır.
 
-| Setting             | Açıklaması                                                                                                                                           | Varsayılan                              |
-| ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------- |
-| Komşu Bilgisi etkin | Turn neighbor broadcasting on                                                                                                                        | Off                                     |
-| LoRa üzerinden ilet | Also broadcast neighbor info over LoRa, not just MQTT and the connected app. Unavailable on a channel using the default key and name | Off                                     |
-| Update Interval     | How often to broadcast the neighbor list, in seconds. Minimum 4 hours                                                                | 0 (firmware default) |
+> ⚠️ **Uyarı:** **Tanımsız pin erişimine izin ver** seçeneğini açmak uzak düğümlere tüm GPIO pinlerine erişim verir; bu da düğümün kendi donanımına müdahale edebilir. Yalnızca özel GPIO düğümlerinde açın.
 
-See [Local Mesh Discovery](discovery) for how to use neighbor data for mesh topology exploration.
+| Ayar | Açıklama | Varsayılan |
+|------|----------|------------|
+| Tanımsız pin erişimine izin ver | Herhangi bir GPIO pinine erişime izin verir (güvenlik riski) | Kapalı |
+| Kullanılabilir pinler | Bu düğümün uzaktan okuma/yazma için açtığı en fazla 4 GPIO pini | Yok |
+| Uzak donanım etkin | Uzaktan GPIO erişimini açar | Kapalı |
 
-### Ambient Lighting module
+### Komşu bilgisi modülü
 
-Controls onboard NeoPixel or other addressable RGB LEDs on supported hardware. Can be used for visual status indicators, notification lights, or decorative effects.
+Her düğümün doğrudan duyduğu düğümlerin listesini yayımlamasını sağlar; böylece mesh topolojisi çıkarılabilir. Açık olan her düğüm, duyduğu diğer düğümlerin ve sinyal kalitelerinin listesini periyodik olarak paylaşır.
 
-Pick the color with the swatch's **Preset colors** row or the **Red**, **Green** and **Blue** sliders.
-**Advanced** opens number fields for the same three values.
+| Ayar | Açıklama | Varsayılan |
+|------|----------|------------|
+| Komşu bilgisi etkin | Komşu yayınını açar | Kapalı |
+| LoRa üzerinden gönder | Komşu bilgisini yalnızca MQTT ve bağlı uygulamaya değil, LoRa üzerinden de yayımlar. Varsayılan anahtarı ve adı kullanan bir kanalda kullanılamaz | Kapalı |
+| Güncelleme aralığı | Komşu listesinin ne sıklıkla yayımlanacağı, saniye cinsinden. En az 4 saat | 0 (yazılımın varsayılanı) |
 
-| Setting            | Açıklaması                                | Varsayılan                   |
-| ------------------ | ----------------------------------------- | ---------------------------- |
-| Akım               | LED drive current, 0 to 31                | 10                           |
-| LED durumu         | Turn the LED on or off                    | Off                          |
-| Red / Green / Blue | Individual color channel values, 0 to 255 | Derived from the node number |
+Komşu verisinin mesh topolojisini keşfetmek için nasıl kullanılacağı için [Yerel mesh keşfi](discovery) sayfasına bakın.
 
-### Detection Sensor module
+### Ortam aydınlatma modülü
 
-Turns your node into a motion or door sensor alert system. When a GPIO pin detects a state change (motion detected, door opened), the node broadcasts an alert message over the mesh.
+Desteklenen donanımda yerleşik NeoPixel ya da diğer adreslenebilir RGB LED'leri kontrol eder. Görsel durum göstergeleri, bildirim ışıkları ya da dekoratif efektler için kullanılabilir.
 
-| Setting                                   | Açıklaması                                                                                                                                                        | Varsayılan                                                                           |
-| ----------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
-| Algılama Sensörü etkinleştirildi          | Turn the detection sensor on. It also has to be on for nodes that receive its alerts or chart its log                                             | Off                                                                                  |
-| İzlenecek GPIO pini                       | GPIO pin connected to the sensor. 0 disables the module                                                                                           | 0                                                                                    |
-| Minimum time between detection broadcasts | Minimum time between alert broadcasts                                                                                                                             | 0, which the firmware treats as 1 hour (12 hours on Router roles) |
-| Arkadaşça isim                            | Custom name for this sensor, used in its messages                                                                                                                 | Boş                                                                                  |
-| Zil gönder                                | Include a bell character in alerts                                                                                                                                | Off                                                                                  |
-| State Broadcast Interval                  | How often to send the sensor's state whether or not anything was detected. **Unset** sends only on detection                                      | Ayarlanmamış                                                                         |
-| Trigger Type                              | How the pin's state maps to a detection event: **High**, **Low**, **Rising Edge**, **Falling Edge**, **Either Edge High**, or **Either Edge Low** | High                                                                                 |
-| Use Internal Pull-up                      | Enable the pin's internal pull-up resistor                                                                                                                        | Off                                                                                  |
+Rengi, renk örneğinin **Hazır renkler** satırından ya da **Kırmızı**, **Yeşil** ve **Mavi** kaydırıcılarından seçin. **Gelişmiş**, aynı üç değer için sayı alanlarını açar.
 
-### Paxcounter module
+| Ayar | Açıklama | Varsayılan |
+|------|----------|------------|
+| Akım | LED sürüş akımı, 0 ile 31 arası | 10 |
+| LED durumu | LED'i açar ya da kapatır | Kapalı |
+| Kırmızı / Yeşil / Mavi | Tek tek renk kanalı değerleri, 0 ile 255 arası | Düğüm numarasından türetilir |
 
-People counter using Wi-Fi and BLE probe requests. Counts nearby devices by passively listening for probe requests that phones and laptops emit when scanning for networks. Available only on ESP32 devices. Counts are approximate, since one person may carry several devices, so the module suits estimating foot traffic at trailheads or event venues.
+### Algılama sensörü modülü
 
-| Setting                                 | Açıklaması                                                                                               | Varsayılan                              |
-| --------------------------------------- | -------------------------------------------------------------------------------------------------------- | --------------------------------------- |
-| BLE Threshold (dBm)  | The same cut-off for BLE advertisements                                                                  | 0, which the firmware treats as −80 dBm |
-| Pax sayacı etkin                        | Turn people counting on. Wi-Fi and Bluetooth must both be off on the node for it to work | Off                                     |
-| Update Interval                         | How often to report counts                                                                               | —                                       |
-| WiFi Threshold (dBm) | Ignore Wi-Fi probes weaker than this, so distant devices aren't counted                                  | 0, which the firmware treats as −80 dBm |
+Düğümünüzü bir hareket ya da kapı sensörü uyarı sistemine dönüştürür. Bir GPIO pini durum değişikliği algıladığında (hareket algılandı, kapı açıldı) düğüm mesh üzerinden bir uyarı mesajı yayımlar.
 
-### Status Message module
+| Ayar | Açıklama | Varsayılan |
+|------|----------|------------|
+| Algılama sensörü etkin | Algılama sensörünü açar. Uyarılarını alan ya da günlüğünü grafiğe döken düğümlerde de açık olmalıdır | Kapalı |
+| İzlenecek GPIO pini | Sensöre bağlı GPIO pini. 0 modülü devre dışı bırakır | 0 |
+| Algılama yayınları arasındaki en kısa süre | Uyarı yayınları arasındaki en kısa süre | 0; yazılım bunu 1 saat sayar (Router rollerinde 12 saat) |
+| Ad | Bu sensör için, mesajlarında kullanılan özel ad | Boş |
+| Zil karakteri gönder | Uyarılara bir zil karakteri ekler | Kapalı |
+| Durum yayın aralığı | Bir şey algılansın ya da algılanmasın sensör durumunun ne sıklıkla gönderileceği. **Ayarsız** yalnızca algılamada gönderir | Ayarsız |
+| Tetikleme türü | Pin durumunun bir algılama olayına nasıl karşılık geldiği: **Yüksek**, **Düşük**, **Yükselen kenar**, **Düşen kenar**, **Her iki kenar, yüksek** ya da **Her iki kenar, düşük** | Yüksek |
+| Dahili çekme direncini kullan | Pinin dahili pull-up direncini etkinleştirir | Kapalı |
 
-The status message has no module screen. It is edited with the rest of the node's identity, on
-[Settings — Radio & User](settings-radio-user#user-profile).
+### Paxcounter modülü
 
-### Mesh Beacon module
+Wi-Fi ve BLE sonda isteklerini kullanan kişi sayacı. Telefonların ve dizüstü bilgisayarların ağ ararken yaydığı sonda isteklerini pasif olarak dinleyerek yakındaki cihazları sayar. Yalnızca ESP32 cihazlarda kullanılabilir. Sayılar yaklaşıktır, çünkü bir kişi birden fazla cihaz taşıyabilir; bu nedenle modül, patika başlarında ya da etkinlik alanlarında yaya trafiğini tahmin etmek için uygundur.
 
-Broadcasts an invitation to your mesh, and receives invitations from others. The entry appears only
-on nodes running firmware 2.8.0 or newer. See [Local Mesh Discovery](discovery) for the full
-walkthrough.
+| Ayar | Açıklama | Varsayılan |
+|------|----------|------------|
+| BLE eşiği (dBm) | BLE reklamları için aynı sınır | 0; yazılım bunu −80 dBm sayar |
+| PAX sayacı etkin | Kişi saymayı açar. Çalışması için düğümde Wi-Fi ve Bluetooth ikisi de kapalı olmalıdır | Kapalı |
+| Güncelleme aralığı | Sayıların ne sıklıkla bildirileceği | — |
+| Wi-Fi eşiği (dBm) | Bundan zayıf Wi-Fi sondalarını yok sayar; böylece uzaktaki cihazlar sayılmaz | 0; yazılım bunu −80 dBm sayar |
 
-### TAK module
+### Durum mesajı modülü
 
-Team Awareness Kit integration for interoperability with ATAK and WinTAK. The entry is labeled
-**TAK (ATAK)**. Two things have to be true before it appears in the module list: the node runs
-firmware 2.8.0 or newer, and its **Device Role** on **Settings → Device configuration → Device** is
-set to **TAK** or **TAK Tracker**. See [TAK Integration](tak) for detailed setup and usage.
+Durum mesajının bir modül ekranı yoktur. Düğümün kimliğinin geri kalanıyla birlikte, [Ayarlar — Radyo ve Kullanıcı](settings-radio-user#user-profile) ekranında düzenlenir.
+
+### Mesh işareti modülü
+
+Mesh'inize bir davet yayımlar ve başkalarından gelen davetleri alır. Giriş yalnızca yazılımı 2.8.0 ya da daha yeni olan düğümlerde görünür. Tüm anlatım için [Yerel mesh keşfi](discovery) sayfasına bakın.
+
+### TAK modülü
+
+Team Awareness Kit entegrasyonu; ATAK ve WinTAK ile birlikte çalışmak için. Giriş **TAK (ATAK)** olarak adlandırılır. Modül listesinde görünmesi için iki koşulun sağlanması gerekir: düğüm yazılımı 2.8.0 ya da daha yeni olmalı ve **Ayarlar → Cihaz yapılandırması → Cihaz** altındaki **Cihaz rolü**, **TAK** ya da **TAK Tracker** olarak ayarlanmış olmalıdır. Ayrıntılı kurulum ve kullanım için [TAK entegrasyonu](tak) sayfasına bakın.
 
 ## Yönetim
 
-### Uzaktan Yönetim
+### Uzaktan yönetim
 
-Remote administration changes another node's settings over the mesh. The target node must list your node's public key as one of its **Admin Key** entries, set on its **Settings → Security** screen.
+Uzaktan yönetim, başka bir düğümün ayarlarını mesh üzerinden değiştirir. Hedef düğüm, sizin düğümünüzün genel anahtarını **Yönetici anahtarı** girişlerinden biri olarak listelemelidir; bu, hedef düğümün **Ayarlar → Güvenlik** ekranında ayarlanır.
 
-1. Tap the target node in the node list to open its detail screen.
-2. In the **Administration** card, tap **Remote Administration**. The app first establishes a session with the node, showing _Establishing remote session…_, then opens its **Settings**.
-3. Modify configuration.
-4. Tap **Save** or **Save & restart**. The changes are sent over the mesh.
+1. Ayrıntı ekranını açmak için düğüm listesinde hedef düğüme dokunun.
+2. **Yönetim** kartında **Uzaktan yönetim** düğmesine dokunun. Uygulama önce düğümle bir oturum kurar, ekranda *Uzak oturum kuruluyor…* yazar, sonra **Ayarlar** ekranını açar.
+3. Yapılandırmayı değiştirin.
+4. **Kaydet** ya da **Kaydet ve yeniden başlat** düğmesine dokunun. Değişiklikler mesh üzerinden gönderilir.
 
-#### Contacts and favorites on a remote node
+### Cihaz işlemleri
 
-A remote node's **Settings** has a **Contacts and favorites** row that edits that node's own node database, not your radio's. It lists the nodes your radio knows, with your own node first, then your favorites, then the most recently heard. Each has buttons for **Send contact & favorite**, **Unfavorite**, **Ignore**, **Unignore** and **Remove**. **Ignore** and **Remove** ask before sending. To send a node your radio doesn't know, paste its contact URL and use the same button there.
+**Ayarlar → Yönetim** tek seferlik işlemleri içerir; her biri bir onay penceresinin arkasındadır:
 
-- **Send contact & favorite** gives the remote node that node's public key, so the two can exchange direct messages, and favorites it there. It is the only way to favorite a node on the remote node, because a favorite sent on its own does nothing for a node the remote node doesn't know.
-- On a **Client Base** remote node, **Send contact & favorite** sends the contact, waits for the remote node to confirm it, then sends the favorite. If the contact isn't confirmed, the favorite isn't sent. Favorites change what a Client Base rebroadcasts.
-- A node your radio has no trusted public key for stays in the list, but its **Send contact & favorite** button is disabled. It can still be unfavorited, ignored, unignored and removed.
-- **Ignore** makes the remote node drop that node's packets and delete what it stored from it. **Unignore** lifts the block.
-- **Remove** deletes the node from the remote node's database until it hears from it again.
-- The remote node can't report which favorites or contacts it already holds, so the list shows your radio's nodes, not its.
+| İşlem | Ne yapar |
+|---|---|
+| Saati ayarla | Telefonunuzun saatini düğüme gönderir |
+| Yeniden başlat | Düğümü yeniden başlatır |
+| DFU moduna yeniden başlat | Bir nRF52 düğümünü önyükleyicisine yeniden başlatır; yeni yazılım yüklenene ya da sıfırlanana kadar mesh'in dışında kalır. Önyükleyici 2.6.0 ve sonrasında, güncelleme etkinliği olmadan 6 dakika geçerse kurulu yazılımı başlatır. Yalnızca nRF52 düğümlerde gösterilir |
+| Kapat | Düğümü kapatır |
+| Fabrika ayarlarına döndür | Her ayarı fabrika varsayılanına döndürür |
+| NodeDB sıfırla | Düğüm veritabanını temizler. Bu pencerede bir **Favoriler korunsun mu?** geçiş anahtarı bulunur |
 
-Each button shows the result under the node: acknowledged, or no confirmation.
+> ⚠️ **Uyarı:** Fabrika ayarlarına döndürme tüm ayarları, kanalları ve anahtarları siler; geri alınamaz. Sıfırlamadan önce **Yapılandırmayı dışa aktar** ile düğümün ayarlarını, Güvenlik ekranındaki **Anahtarları yedekle** ile de anahtarlarını kaydedin; böylece ikisini de sonradan geri yükleyebilirsiniz.
 
-### Device Actions
+### Yedekleme ve geri yükleme
 
-**Settings → Administration** holds one-shot actions, each behind a confirmation dialog:
+**Ayarlar → Yedekleme ve geri yükleme**, bağlı düğümün tüm yapılandırmasını **Yapılandırmayı dışa aktar** ile bir dosyaya yazar ve kayıtlı bir dosyayı **Yapılandırmayı içe aktar** ile geri okur. Trafik yönetimi ayarları dışa aktarılır ama içe aktarmada uygulanmaz. Fabrika sıfırlamasından önce ya da bir düğümün kurulumunu başka birine kopyalamak için dışa aktarın. Bu bölüm yalnızca kendi düğümünüz için gösterilir, uzaktan yönetimde gösterilmez.
 
-| Action               | What it does                                                                                                                                                                                                                                                                                                            |
-| -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Set time             | Sends your phone's clock to the node                                                                                                                                                                                                                                                                                    |
-| Yeniden başlat       | Restarts the node                                                                                                                                                                                                                                                                                                       |
-| Reboot into DFU mode | Restarts an nRF52 node into its bootloader, where it stays off the mesh until new firmware is flashed or it is reset. On bootloader 2.6.0 and later it boots the installed firmware after 6 minutes with no update activity. Shown only for nRF52 nodes |
-| Kapat                | Powers the node down                                                                                                                                                                                                                                                                                                    |
-| Fabrika ayarları     | Returns every setting to its factory default                                                                                                                                                                                                                                                                            |
-| NodeDB sıfırla       | Clears the node database. This dialog carries a **Preserve Favorites?** switch                                                                                                                                                                                                                          |
+Aynı bölüm, uygulamanın bu düğüm için kendi verilerini de yedekler: uygulamada saklanan mesajlar ve düğümler, düğümün ayarları değil.
 
-> ⚠️ **Warning:** Factory reset erases all settings, channels, and keys, and cannot be undone. Before you reset, use **Export configuration** to save the node's settings and **Backup Keys** on the Security screen to save its keys, so you can put both back afterwards.
+- **Uygulama verilerini yedekle** bu verileri, düğümün adı ve tarihiyle adlandırılmış bir dosyaya kaydeder.
+- **Uygulama verilerini geri yükle** onayınızdan sonra bu düğüm için uygulamanın mesajlarını ve düğümlerini bir yedekle değiştirir. Yalnızca bozulmamış ve aynı veritabanı sürümüne sahip bir uygulamayla alınmış yedeği kabul eder. Geri yükleme, uygulamayı yeniden başlatıp o düğüme tekrar bağlandığınızda etkili olur.
 
-### Yedekleme & Geri yükleme
-
-**Settings → Backup & Restore** writes the connected node's whole configuration to a file with
-**Export configuration**, and reads a saved file back in with **Import configuration**.
-Traffic Management settings are exported but not applied on import. Export before a factory
-reset, or to copy one node's setup onto another. The section is shown for your
-own node only, not over remote admin.
-
-The same section backs up the app's own data for a node: its messages and nodes as stored in the
-app, not the node's settings.
-
-- **Back up app data** saves that data to a file named after the node and the date.
-- **Restore app data** replaces the app's messages and nodes for that node with a backup, after a
-  confirmation. It accepts only an undamaged backup made by an app with the same database version.
-  The restore takes effect after you restart the app and reconnect to that node.
-
-Both disconnect the node first, after asking, and act on the data of the node that was connected.
-With no node connected they act on the most recently connected node. They stay disabled, with
-the line _Connect to a radio first. There is no app data to back up or restore yet._, until the
-app has stored data for some node.
+Her ikisi de sorulduktan sonra önce düğümün bağlantısını keser ve bağlı olan düğümün verisi üzerinde işlem yapar. Hiçbir düğüm bağlı değilse en son bağlanan düğüm üzerinde işlem yaparlar. Uygulama bir düğüm için veri saklayana kadar devre dışı kalırlar; o zamana kadar şu satır görünür: *Önce bir cihaza bağlanın. Yedeklenecek ya da geri yüklenecek uygulama verisi henüz yok.*
 
 ### Gelişmiş
 
-**Settings → Advanced** collects the tools that read or rewrite local state, and is likewise shown
-for your own node only: **Firmware Update** on OTA-capable hardware, **Clean Node Database**,
-**TAK Server**, **Local Mesh Discovery**, and the **Debug Panel**.
+**Ayarlar → Gelişmiş**, yerel durumu okuyan ya da yeniden yazan araçları toplar; bunlar da yalnızca kendi düğümünüz için gösterilir: OTA destekli donanımda **Yazılım güncelleme**, **Düğüm veritabanını temizle**, **TAK sunucusu**, **Yerel mesh keşfi** ve **Hata ayıklama paneli**.
 
-#### Clean Node Database
+#### Düğüm veritabanını temizle
 
-Prunes nodes from your node database — from the app's copy _and_ from the node's own, so this is
-not a display-only cleanup. The two filters combine rather than acting separately; the screen puts
-it as _Selections are additive_.
+Düğüm veritabanınızdan düğümleri budar — hem uygulamanın kopyasından *hem de* düğümün kendisinden; bu nedenle yalnızca görüntüyü temizleyen bir işlem değildir. İki filtre birbirinden bağımsız değil, birlikte çalışır; ekran bunu *Seçimler eklemelidir* diye belirtir.
 
-- **Clean up nodes last seen older than N days** — always applied. The slider runs from 7 days to
-  365 and starts at 30; with **Clean up only unknown nodes** turned on, its floor drops to 0.
-- **Clean up only unknown nodes** — narrows the same purge to nodes that never sent their user
-  info. The age limit still applies on top of it.
+- **Son görülme tarihi N günden eski düğümleri temizle** — her zaman uygulanır. Kaydırıcı 7 günden 365 güne uzanır ve 30'dan başlar; **Yalnızca bilinmeyen düğümleri temizle** açıkken alt sınır 0'a düşer.
+- **Yalnızca bilinmeyen düğümleri temizle** — aynı temizliği hiç kullanıcı bilgisi göndermemiş düğümlerle sınırlar. Yaş sınırı bunun üzerine yine uygulanır.
 
-The screen lists the nodes queued for deletion as you move the filters. **Clean Now** carries the
-purge out, after one more confirmation, and it can't be undone. Favorited nodes, ignored nodes,
-and nodes with a public key heard in the last seven days are never removed, whatever the filters
-say — that is why the queued list can be shorter than you expect.
+Ekran, filtreleri değiştirdikçe silinmek üzere sıraya alınmış düğümleri listeler. **Şimdi temizle**, bir onay daha sorduktan sonra temizliği yapar ve geri alınamaz. Favori düğümler, yok sayılan düğümler ve son yedi günde genel anahtarı duyulmuş düğümler filtreler ne derse desin asla silinmez — bu nedenle sıradaki liste beklediğinizden kısa olabilir.
 
-#### Hata Ayıklama Paneli
+#### Hata ayıklama paneli
 
-Opens the **Packets** and **App logs** tabs for viewing, filtering, and exporting diagnostic output. See [Debug Logs](debug-logs) for the full walkthrough.
+**Paketler** ve **Uygulama günlükleri** sekmelerini açar; tanılama çıktısını görüntülemek, filtrelemek ve dışa aktarmak için. Tüm anlatım için [Hata ayıklama günlükleri](debug-logs) sayfasına bakın.
 
-### App Settings
+### Uygulama ayarları
 
-The **App** section of the **Settings** screen configures the app rather than the node, and
-appears only when your own node is selected. It holds, in order:
+**Ayarlar** ekranındaki **Uygulama** bölümü düğümü değil uygulamayı yapılandırır ve yalnızca kendi düğümünüz seçiliyken görünür. Sırasıyla şunları içerir:
 
-- **Allow analytics and crash reporting.** — opt in or out of diagnostics. Google Play build only.
-- **Provide phone location to mesh** — share this phone's position when the node has no GPS fix.
-  It needs precise location: with approximate location allowed, turning it on asks for precise.
-  While the phone lies still its GPS rests: after three fixes in a row in the same area, at the precision your node shares its position at, the app stops asking for location until the phone moves, and the node keeps broadcasting the last position. The GPS stays on when no channel shares a position, at full precision, on the Lost and Found role, or on a phone with no motion sensor.
-- **Compact encoding for Cyrillic** — how look-alike characters in names are handled.
-- **Language**, **Theme**, and **Units**. **Units** is metric, imperial, or follow the system, and
-  is the entry [Units & Locale](units-and-locale) sends you to.
-- **Show full message timestamps**.
-- **Device DB cache limit**, which sets how much history is kept.
-- **Export rangetest packets**, **Export all packets** and **Export node database**.
-- **Node Layout** — how much detail each row of the node list shows.
-- **Wi-Fi Provisioning for mPWRD-OS** — see [Connections](connections).
-- **Message Filter** — hides incoming messages that contain words you list. With no words
-  configured it does nothing.
-- **System AI** — appears only where app functions are available; see
-  [App Functions](app-functions).
+- **Analiz ve çökme raporlamasına izin ver.** — tanılama için katılın ya da çıkın. Yalnızca Google Play sürümünde.
+- **Telefon konumunu mesh'e sağla** — düğümün GPS konumu yokken bu telefonun konumunu paylaşın. Kesin konum gerektirir: yaklaşık konuma izin verilmişken bunu açarsanız uygulama kesin konum ister. Telefon hareketsiz dururken GPS'i dinlenmeye alınır: aynı bölgede üst üste üç konum alındıktan sonra, düğümün konumunu paylaştığı hassasiyette, uygulama telefon hareket edene kadar konum istemeyi bırakır ve düğüm son konumu yayımlamaya devam eder. GPS, hiçbir kanal konum paylaşmadığında, tam hassasiyette, Kayıp ve Bulundu rolünde ya da hareket sensörü olmayan bir telefonda açık kalır.
+- **Kiril harfleri için sıkıştırılmış kodlama** — isimlerdeki benzer görünümlü karakterlerin nasıl ele alındığı.
+- **Dil**, **Tema** ve **Birimler**. Açık, koyu ve dinamik temaların yanında **Tema** iki **siyah-beyaz** tema sunar (açık: beyaz arka plan ve koyu metin, koyu: siyah arka plan ve açık metin). Bu temalarda uygulamanın içi tamamen gri tonlarındadır; sinyal, grafikler, düğüm renkleri ve harita dahil. İletişim kutuları ve menüler yine de birkaç renk gösterebilir. **Birimler** metrik, İngiliz (imperial) ya da sistemi izleyen seçeneklerden birini alır ve [Birimler ve yerel ayar](units-and-locale) sayfasına yönlendirir.
+- **Tam mesaj zaman damgalarını göster**.
+- **Cihaz veritabanı önbellek sınırı**, ne kadar geçmişin tutulacağını belirler.
+- **Menzil testi paketlerini dışa aktar**, **Tüm paketleri dışa aktar** ve **Düğüm veritabanını dışa aktar**.
+- **Düğüm düzeni** — düğüm listesindeki her satırın ne kadar ayrıntı göstereceği.
+- **mPWRD-OS için Wi-Fi kurulumu** — bkz. [Bağlantılar](connections).
+- **Mesaj filtresi** — içinde sizin listelediğiniz kelimeler bulunan gelen mesajları gizler. Hiç kelime yapılandırılmamışsa hiçbir şey yapmaz.
+- **Sistem yapay zekâsı** — yalnızca uygulama işlevlerinin kullanılabildiği yerlerde görünür; bkz. [Uygulama işlevleri](app-functions).
 
-A **Permissions** section sits above **App**, so a user who skipped a permission during
-onboarding can get back to it. **Information** sits below it, with **Show Introduction**,
-**App Notifications**, **System Settings**, **About**, the app version, and **Chirpy Hop**,
-the runner game. **Help & Documentation** closes the screen.
+Ekranın üstünde yer alan **İzinler** bölümü, kurulum sırasında bir izni atlayan kullanıcının ona geri dönebilmesini sağlar. **Bilgi** bölümü altta yer alır; **Tanıtımı göster**, **Uygulama bildirimleri**, **Sistem ayarları**, **Hakkında**, uygulama sürümü ve koşu oyunu **Chirpy Hop** bu bölümdedir. **Yardım ve belgeler** ekranı kapatır.
 
 ### Hakkında
 
-**Settings → About** carries the app's own identity rather than the node's, in three sections:
+**Ayarlar → Hakkında**, düğümün değil uygulamanın kendi kimliğini üç bölümde gösterir:
 
-- **What is MT_SW?** — a short description of the project.
-- **Apps** — opens with **Need Hardware?**, a rotating carousel of popular devices that links out
-  to where to buy one. It also lists the GitHub repository, the running app version, and
-  **Acknowledgements** (see the next section).
-- **Project information** — links to the website, to this documentation, and to the GNU GPL v3
-  license the app is released under.
+- **MT_SW nedir?** — projenin kısa bir tanımı.
+- **Uygulamalar** — **Cihaza mı ihtiyacınız var?** ile açılır; bu, popüler cihazların dönen bir karuselidir ve birinin nereden alınabileceğine bağlanır. Ayrıca GitHub deposunu, çalışan uygulama sürümünü ve **Teşekkürler** (bir sonraki bölüme bakın) bağlantısını listeler.
+- **Proje bilgisi** — web sitesine, bu belgelere ve uygulamanın yayımlandığı GNU GPL v3 lisansına bağlantılar.
 
-The footer states the copyright and that the app is free software with no warranty, which you
-may redistribute under the same license.
+Alt bilgi telif hakkını ve uygulamanın garantisiz, özgür bir yazılım olduğunu, aynı lisans altında yeniden dağıtılabileceğini belirtir.
 
-### Acknowledgements
+### Teşekkürler
 
-Reached from **About**, this lists every open-source library the app ships, with its license,
-generated at build time by AboutLibraries.
+**Hakkında** ekranından açılır; uygulamanın içerdiği her açık kaynaklı kitaplığı, lisansıyla birlikte listeler. Liste derleme sırasında AboutLibraries tarafından üretilir.
 
-### Troubleshooting remote admin
+### Uzaktan yönetim sorun giderme
 
-- **"Could not reach node — try again or move closer."** The target may be out of range or offline, or it doesn't list your node's public key as an admin key. Check the **Admin Key** entries on the target node.
-- **"Connect to a radio to administer remote nodes."** Your own node isn't connected. Reconnect it from the [Connections](connections) screen.
-- **Changes not applying** — some settings require a reboot to take effect. Try the Reboot action after saving.
-- **"No confirmation from …"** on **Contacts and favorites.** The acknowledgement can be lost on a busy mesh even when the change applied. These changes are safe to send again.
-- **A node removed from a remote node still shows in an app connected to it.** The remote node's firmware doesn't tell its connected clients about the removal, so they keep showing the removed node.
+- **"Düğüme ulaşılamadı — tekrar deneyin ya da yaklaşın."** Hedef menzil dışında ya da çevrimdışı olabilir ya da sizin düğümünüzün genel anahtarını yönetici anahtarı olarak listelemiyor olabilir. Hedef düğümdeki **Yönetici anahtarı** girişlerini kontrol edin.
+- **"Uzak düğümleri yönetmek için bir cihaza bağlanın."** Kendi düğümünüz bağlı değil. [Bağlantılar](connections) ekranından yeniden bağlayın.
+- **Değişiklikler uygulanmıyor** — bazı ayarların etkili olması için yeniden başlatma gerekir. Kaydettikten sonra Yeniden başlat işlemini deneyin.
 
-## Related Topics
+## İlgili konular
 
-- [Settings — Radio & User](settings-radio-user) — core node and user profile settings
-- [Module configuration reference](https://meshtastic.org/docs/configuration/module) — detailed module docs on meshtastic.org
-- [FAQ](https://meshtastic.org/docs/faq/) — common questions on meshtastic.org
+- [Ayarlar — Radyo ve Kullanıcı](settings-radio-user) — çekirdek düğüm ve kullanıcı profili ayarları
+- [Modül yapılandırma başvurusu](https://meshtastic.org/docs/configuration/module) — meshtastic.org üzerindeki ayrıntılı modül belgeleri
+- [SSS](https://meshtastic.org/docs/faq/) — meshtastic.org üzerindeki sık sorulan sorular

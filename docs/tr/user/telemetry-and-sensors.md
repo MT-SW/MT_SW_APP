@@ -1,6 +1,6 @@
 ---
-title: Telemetry & Sensors
-parent: User Guide
+title: Telemetri ve sensörler
+parent: Kullanım Kılavuzu
 nav_order: 9
 last_updated: 2026-11-15
 description: Sensor data on the mesh — supported environment, air quality, and power sensors, plus configuration and viewing guides.
@@ -11,147 +11,143 @@ aliases:
   - power-metrics
 ---
 
-# Telemetry & Sensors
+# Telemetri ve sensörler
 
-MT_SW nodes can collect and share sensor data across the mesh network. Telemetry allows nodes equipped with sensors to broadcast environmental, power, and device health information, visible on the node detail screen and logged over time.
+Mesh düğümleri, sensör verilerini mesh ağı üzerinde toplayıp paylaşabilir. Telemetri, sensörlü düğümlerin çevresel, güç ve cihaz sağlığı bilgilerini yayımlamasına izin verir; bu bilgiler düğüm ayrıntı ekranında görünür ve zaman içinde günlüğe kaydedilir.
 
-## Device Telemetry
+## Cihaz telemetrisi
 
-All MT_SW nodes report basic device telemetry:
+Tüm mesh düğümleri temel cihaz telemetrisi bildirir:
 
-| Metric         | Açıklaması                                      | Typical Range                                                      |
-| -------------- | ----------------------------------------------- | ------------------------------------------------------------------ |
-| Battery Level  | Charge percentage                               | 0–100%                                                             |
-| Voltaj         | Battery voltage                                 | 3.0–4.2V (LiPo) |
-| ChUtil         | % of local airtime in use                       | 0–100%                                                             |
-| AirUtil        | % of the last hour this node spent transmitting | 0–100%                                                             |
-| Çalışma Süresi | Seconds since last boot                         | Varies                                                             |
+| Ölçüm | Açıklama | Tipik aralık |
+|--------|-------------|---------------|
+| Pil seviyesi | Şarj yüzdesi | 0–100% |
+| Gerilim | Pil gerilimi | 3.0–4.2 V (LiPo) |
+| ChUtil | Yerel hava süresinin kullanım yüzdesi | 0–100% |
+| AirUtil | Bu düğümün son bir saatin ne kadarını iletimde geçirdiğinin yüzdesi | 0–100% |
+| Çalışma süresi | Son açılıştan bu yana geçen saniye | Değişken |
 
-## Environment Sensors
+## Ortam sensörleri
 
-Supported environmental sensors:
+Desteklenen çevre sensörleri:
 
-### Temperature & Humidity
+### Sıcaklık ve nem
 
-| Sensor  | Sıcaklık | Nem | Basınç | Notes                   |
-| ------- | -------- | --- | ------ | ----------------------- |
-| BME280  | ✓        | ✓   | ✓      | Recommended all-in-one  |
-| BME680  | ✓        | ✓   | ✓      | Adds gas resistance/IAQ |
-| SHT31   | ✓        | ✓   | —      | High accuracy           |
-| MCP9808 | ✓        | —   | —      | Precision temperature   |
-| LPS22   | —        | —   | ✓      | Pressure only           |
+| Sensör | Sıcaklık | Nem | Basınç | Notlar |
+|--------|-------------|----------|----------|-------|
+| BME280 | ✓ | ✓ | ✓ | Önerilen hepsi bir arada |
+| BME680 | ✓ | ✓ | ✓ | Gaz direnci/IAQ ekler |
+| SHT31 | ✓ | ✓ | — | Yüksek doğruluk |
+| MCP9808 | ✓ | — | — | Hassas sıcaklık |
+| LPS22 | — | — | ✓ | Yalnızca basınç |
 
-### Air Quality
+### Hava kalitesi
 
-| Sensor   | Metric                                             | Notes                                                                                                                                                                                                                      |
-| -------- | -------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| BME680   | Gas Resistance / IAQ                               | Volatile organic compounds                                                                                                                                                                                                 |
-| PMSA003I | PM1.0, PM2.5, PM10 | See [Air Quality Metrics](#air-quality-metrics)                                                                                                                                                                            |
-| SEN55    | PM, VOC, NOx, Temp, Humidity                       | Multi-sensor. Its VOC and NOx indexes show as cards and chart series                                                                                                                                       |
-| SEN6x    | PM, CO₂, Temp, Humidity                            | Its status register is always exported; when it reports a fault (fan, RH&T, gas, CO₂, HCHO or PM), the fault names appear as a Sensor Status card and on each Air Quality log entry |
+| Sensör | Ölçüm | Notlar |
+|--------|--------|-------|
+| BME680 | Gaz direnci / IAQ | Uçucu organik bileşikler |
+| PMSA003I | PM1.0, PM2.5, PM10 | Bkz. [Hava kalitesi ölçümleri](#air-quality-metrics) |
+| SEN55 | PM, VOC, NOx, Sıcaklık, Nem | Çoklu sensör. VOC ve NOx indeksleri kart ve grafik serisi olarak görünür |
+| SEN6x | PM, CO₂, Sıcaklık, Nem | Durum kaydı her zaman dışa aktarılır; bir arıza bildirdiğinde (fan, RH&T, gaz, CO₂, HCHO ya da PM), arıza adları bir Sensör durumu kartı olarak ve her Hava kalitesi günlük girişinde görünür |
 
-### Soil
+### Toprak
 
-| Metric     | Unit    | Notes                                           |
-| ---------- | ------- | ----------------------------------------------- |
-| Soil Temp  | °C / °F | Reported alongside soil moisture by soil probes |
-| Soil Moist | %       | Volumetric water content                        |
+| Ölçüm | Birim | Notlar |
+|--------|------|-------|
+| Toprak sıcaklığı | °C / °F | Toprak nemiyle birlikte toprak sondaları tarafından bildirilir |
+| Toprak nemi | % | Hacimsel su içeriği |
 
-Both appear as info cards on the node detail screen, next to the other environment readings.
+İkisi de düğüm ayrıntı ekranında, diğer çevre okumalarının yanında bilgi kartları olarak görünür.
 
-Soil probe and water-quality sonde chemistry (pH, conductivity, salinity, NPK, dissolved oxygen, ORP, turbidity, nitrate, ammonium, oxygen demand, solar irradiance) appears as a **Soil & Water** row of info cards on the node detail screen once a node reports any of it, and is included in the node database export. It has no chart or log screen, and the row has no request button.
+Toprak sondası ve su kalitesi sondası kimyası (pH, iletkenlik, tuzluluk, NPK, çözünmüş oksijen, ORP, bulanıklık, nitrat, amonyum, oksijen talebi, güneş ışınımı), bir düğüm bunlardan herhangi birini bildirdiğinde ayrıntı ekranında bir **Toprak ve su** satırı altında bilgi kartları olarak görünür ve düğüm veritabanı dışa aktarımına dahil edilir. Bu satırın grafik ya da günlük ekranı yoktur ve satırda istek düğmesi bulunmaz.
 
-### Light & UV
+### Işık ve UV
 
-| Sensor   | Metric                                 |
-| -------- | -------------------------------------- |
-| OPT3001  | Ambient light (lux) |
-| VEML7700 | Ambient light (lux) |
-| LTR390   | UV index                               |
+| Sensör | Ölçüm |
+|--------|--------|
+| OPT3001 | Ortam ışığı (lüks) |
+| VEML7700 | Ortam ışığı (lüks) |
+| LTR390 | UV indeksi |
 
-### Weather and Other Readings
+### Hava durumu ve diğer okumalar
 
-| Metric                                                 | Unit                 | Where it appears                                                                                                                                                                                                              |
-| ------------------------------------------------------ | -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Wind speed                                             | km/h or mph          | Card and chart. Sensors report meters per second; the app converts to match your unit setting, and the chart uses the same unit as the card                                                                   |
-| Wind direction, gust, and lull                         | degrees, km/h or mph | Listed with each reading on the Environment Metrics screen; not charted                                                                                                                                                       |
-| Rainfall, last hour and last 24 hours                  | mm or in             | Listed with each reading on the Environment Metrics screen; not charted                                                                                                                                                       |
-| Lightning, strikes in the last hour and storm distance | count, km or mi      | Card and listed with each reading on the Environment Metrics screen; not charted. From an AS3935 detector. Storm distance is always in km or mi, since the detector resolves whole kilometers |
-| Radyasyon                                              | µR/h                 | Card and chart                                                                                                                                                                                                                |
-| Ağırlık                                                | kg or lb             | Card only — load cells, such as a beehive scale                                                                                                                                                                               |
-| Mesafe                                                 | mm or in             | Card only — water level, from a distance sensor                                                                                                                                                                               |
-| Dew point                                              | °C or °F             | Card only — computed from temperature and humidity                                                                                                                                                                            |
-| 1-Wire temperature                                     | °C or °F             | Card and chart, up to eight DS18B20-style probes                                                                                                                                                                              |
-| ADC voltage                                            | V                    | Card and chart, up to eight raw analog channels                                                                                                                                                                               |
+| Ölçüm | Birim | Nerede görünür |
+|--------|------|------------------|
+| Rüzgâr hızı | km/h ya da mph | Kart ve grafik. Sensörler metre/saniye bildirir; uygulama bunu birim ayarınıza uyacak şekilde çevirir ve grafik karttaki birimi kullanır |
+| Rüzgâr yönü, ani rüzgâr ve sakinlik | derece, km/h ya da mph | Ortam ölçümleri ekranında her okumayla birlikte listelenir; grafiğe dökülmez |
+| Yağış, son bir saat ve son 24 saat | mm ya da in | Ortam ölçümleri ekranında her okumayla birlikte listelenir; grafiğe dökülmez |
+| Şimşek, son bir saatteki çarpmalar ve fırtına mesafesi | sayı, km ya da mi | Kart ve Ortam ölçümleri ekranında her okumayla birlikte listelenir; grafiğe dökülmez. Bir AS3935 dedektöründen gelir. Fırtına mesafesi her zaman km ya da mi cinsindendir, çünkü dedektör tam kilometreleri çözer |
+| Radyasyon | µR/h | Kart ve grafik |
+| Ağırlık | kg ya da lb | Yalnızca kart — yük hücreleri, örneğin bir arı kovanı tartısı |
+| Mesafe | mm ya da in | Yalnızca kart — su seviyesi, bir mesafe sensöründen |
+| Çiy noktası | °C ya da °F | Yalnızca kart — sıcaklık ve nemden hesaplanır |
+| 1-Wire sıcaklık | °C ya da °F | Kart ve grafik, en fazla sekiz DS18B20 benzeri sonda |
+| ADC gerilimi | V | Kart ve grafik, en fazla sekiz ham analog kanal |
 
-## Power Metrics
+## Güç ölçümleri
 
-Nodes with INA-series power sensors can report:
+INA serisi güç sensörü olan düğümler şunları bildirebilir:
 
-| Metric | Açıklaması                      |
-| ------ | ------------------------------- |
-| Voltaj | Per-channel voltage reading     |
-| Akım   | Per-channel current draw, in mA |
+| Ölçüm | Açıklama |
+|--------|-------------|
+| Gerilim | Kanal başına gerilim okuması |
+| Akım | Kanal başına akım çekişi, mA cinsinden |
 
-The node detail screen shows read-only cards for every channel that reported data, up to eight. Use the chart button on the **Power Metrics** row to open the chart screen, which lists a chip for every channel that reported data — up to eight — and charts the one you select. Rename a channel there, in the label field under the chips, to something like Solar or Battery. There is no separate wattage reading; the app charts voltage and current, and does not compute power from them.
+Düğüm ayrıntı ekranı, veri bildiren her kanal için — en fazla sekiz — yalnızca okunabilir kartlar gösterir. **Güç ölçümleri** satırındaki grafik düğmesini kullanarak grafik ekranını açın; bu ekran veri bildiren her kanal için bir çip listeler — en fazla sekiz — ve seçtiğiniz kanalı çizer. Çiplerin altındaki etiket alanında kanalı Güneş ya da Pil gibi bir adla yeniden adlandırın. Ayrı bir watt okuması yoktur; uygulama gerilimi ve akımı çizer, bunlardan güç hesaplamaz.
 
-Useful for monitoring solar charging or battery health on remote nodes.
+Güneş şarjını ya da uzak düğümlerdeki pil sağlığını izlemek için kullanışlıdır.
 
-## Configuring Telemetry
+## Telemetriyi yapılandırma
 
-1. Navigate to **Settings → Module configuration → Telemetry**.
-2. Each metric group has its own enable toggle and its own interval:
+1. **Ayarlar → Modül yapılandırması → Telemetri** bölümüne gidin.
+2. Her ölçüm grubunun kendi açma/kapama anahtarı ve kendi aralığı vardır:
+   - **Cihaz ölçümleri** — pil, gerilim, çalışma süresi, ChUtil ve AirUtil. Anahtarı **Cihaz ölçümlerini yayımla** yalnızca yazılım 2.7.13 ve sonrasında görünür. Kapalıyken düğüm bu ölçümleri mesh'e yayımlamayı durdurur, ama yine de bağlı uygulamaya gönderir; daha eski yazılımda aralığı değiştirebilirsiniz ama yayını durduramazsınız
+   - **Ortam ölçümleri** — sıcaklık, nem, basınç ve diğer sensör okumaları
+   - **Hava kalitesi ölçümleri** — partikül ve CO₂ okumaları
+   - **Güç ölçümleri** — kanal başına gerilim ve akım okumaları
 
-   - **Device Metrics** — battery, voltage, uptime, ChUtil, and AirUtil. Its toggle, **Broadcast Device Metrics**, appears only on firmware 2.7.13 and later. Turned off, the node stops broadcasting these metrics to the mesh but still sends them to the connected app; on older firmware you can change the interval but not stop the broadcast
-   - **Environment Metrics** — temperature, humidity, pressure and the other sensor readings
-   - **Air Quality Metrics** — particulate and CO₂ readings
-   - **Power Metrics** — the per-channel voltage and current readings
+   Ortamda, sensör okumalarını düğümün kendi ekranında göstermek için ek bir **Ekranda göster** anahtarı ve sıcaklıklarını orada Fahrenheit olarak göstermek için **Fahrenheit göster** anahtarı vardır. Güçte aynı amaç için **Güç ekranı** bulunur.
 
-   Environment has an extra toggle, **Show on device screen**, to show its readings on the node's own
-   screen, and **Display Fahrenheit** to show its temperatures there in Fahrenheit. Power has
-   **Power Screen** for the same purpose.
+### Aralık seçimi
 
-### Choosing an Interval
+Bunlar nominal değerlerdir, sabit zamanlamalar değildir. Yoğun bir mesh'te yazılım, çevrimiçi düğüm sayısına göre aralıkları otomatik olarak daha uzun aralıklara geri çeker; bu nedenle mesh boyutuna göre elle ayar yapmanız gerekmez. Bu aralıkları yalnızca pil tasarrufu için bilinçli olarak uzatın.
 
-These are nominal values, not hard schedules. On a congested mesh the firmware automatically
-backs off to longer intervals based on how many nodes are online, so you do not need to
-hand-tune them for mesh size. Lengthen them deliberately only to save battery.
 
-## Air Quality Metrics
+## Hava kalitesi ölçümleri
 
-Nodes with particulate matter or CO₂ sensors report air quality data:
+Partikül madde ya da CO₂ sensörü olan düğümler hava kalitesi verisi bildirir:
 
-| Metric                | Unit  | Açıklaması                                                         |
-| --------------------- | ----- | ------------------------------------------------------------------ |
-| PM1.0 | µg/m³ | Ultrafine particulate matter                                       |
-| PM2.5 | µg/m³ | Fine particulate matter                                            |
-| PM10                  | µg/m³ | Coarse particulate matter                                          |
-| VOC Index             | 1–500 | Volatile organic compounds, from a Sensirion SGP40, SGP41 or SEN5x |
-| NOx Index             | 1–500 | Nitrogen oxides, from a Sensirion SGP41 or SEN5x                   |
-| CO₂                   | ppm   | Carbon dioxide concentration                                       |
+| Ölçüm | Birim | Açıklama |
+|--------|------|-------------|
+| PM1.0 | µg/m³ | Ultra ince partikül madde |
+| PM2.5 | µg/m³ | İnce partikül madde |
+| PM10 | µg/m³ | Kaba partikül madde |
+| VOC İndeksi | 1–500 | Uçucu organik bileşikler; bir Sensirion SGP40, SGP41 ya da SEN5x'ten |
+| NOx İndeksi | 1–500 | Azot oksitleri; bir Sensirion SGP41 ya da SEN5x'ten |
+| CO₂ | ppm | Karbondioksit konsantrasyonu |
 
-CO₂ sensors such as the SCD4x also report their own temperature and humidity, which appear alongside the readings above. From PM2.5 history the app additionally derives an **EPA NowCast AQI** value.
+SCD4x gibi CO₂ sensörleri kendi sıcaklık ve nem değerlerini de bildirir; bunlar yukarıdaki okumaların yanında görünür. PM2.5 geçmişinden uygulama ek olarak bir **EPA NowCast AQI** değeri de türetir.
 
-The CO₂ reading is color-coded by severity (Good → Stuffy → Poor → Unsafe → Evacuate). See [Node Metrics — Air Quality](node-metrics#air-quality-metrics) for the exact ppm bands, colors, and AQI detail.
+CO₂ okuması önem derecesine göre renklendirilir (İyi → Havasız → Kötü → Güvensiz → Tahliye). Tam ppm aralıkları, renkler ve AQI ayrıntıları için [Düğüm ölçümleri — Hava kalitesi](node-metrics#air-quality-metrics) sayfasına bakın.
 
-Air quality data can be viewed as info cards on the node detail screen, charted over time, and exported to CSV.
+Hava kalitesi verisi düğüm ayrıntı ekranında bilgi kartları olarak görüntülenebilir, zaman içinde grafiğe dökülebilir ve CSV olarak dışa aktarılabilir.
 
-## Viewing Telemetry
+## Telemetriyi görüntüleme
 
-1. Navigate to **Nodes** and select a node.
-2. The **Telemetry** section lists a row for each metric type — Device, Environment, Air Quality, Power, Host, PAX, and the rest — whether or not this node has reported it. A row fills in with readings, and grows a chart button, once that node has sent that kind of telemetry. An empty row means nothing has arrived, not that the sensor is missing. **Soil & Water** is the exception: its row appears only after the node reports soil or water readings.
-3. Use the chart button on a row to open that metric's history, where you can pick a time frame. The Device, Environment, Air Quality, Power, Signal Quality, and Position screens also export their readings as CSV.
+1. **Düğümler** bölümüne gidin ve bir düğüm seçin.
+2. **Telemetri** bölümü her ölçüm türü için bir satır listeler — Cihaz, Ortam, Hava kalitesi, Güç, Ana bilgisayar, PAX ve diğerleri — bu düğüm bunu bildirmiş olsun ya da olmasın. Satır okumalarla dolar ve bu düğüm o türden telemetri gönderdikten sonra bir grafik düğmesi kazanır. Boş bir satır, hiçbir şeyin ulaşmadığı anlamına gelir; sensörün eksik olduğu anlamına gelmez. **Toprak ve su** istisnadır: satırı yalnızca düğüm toprak ya da su okumaları bildirdikten sonra görünür.
+3. Bir satırdaki grafik düğmesini kullanarak o ölçümün geçmişini açın ve bir zaman aralığı seçin. Cihaz, Ortam, Hava kalitesi, Güç, Sinyal kalitesi ve Konum ekranları okumalarını CSV olarak da dışa aktarır.
 
-![Node detail screen with the telemetry chart action menu open](../../assets/screenshots/node-metrics_telemetric_actions.png)
+![Grafik eylem menüsü açık düğüm ayrıntı ekranı](../../assets/screenshots/node-metrics_telemetric_actions.png)
 
-## Troubleshooting
+## Sorun giderme
 
-- **No environment data showing?** The remote node needs a physical sensor connected (e.g., BME280 on I2C). Device telemetry (battery, uptime) is always available, but environment metrics require hardware.
-- **Stale readings?** Check the reporting interval — very long intervals (7200s+) mean data updates infrequently. Also verify the remote node is still online.
-- **Sensor conflict on I2C bus?** Some sensors share I2C addresses. If you have multiple sensors on the same bus, check for address collisions in the node's serial debug output.
+- **Ortam verisi görünmüyor mu?** Uzak düğüme fiziksel bir sensör bağlı olmalı (örneğin I2C üzerinde bir BME280). Cihaz telemetrisi (pil, çalışma süresi) her zaman kullanılabilirdir, ama ortam ölçümleri donanım gerektirir.
+- **Okumalar eski mi?** Bildirim aralığını kontrol edin — çok uzun aralıklar (7200 sn ve üzeri) verinin seyrek güncellendiği anlamına gelir. Ayrıca uzak düğümün hâlâ çevrimiçi olduğunu doğrulayın.
+- **I2C veriyolunda sensör çakışması mı var?** Bazı sensörler aynı I2C adreslerini paylaşır. Aynı veriyolunda birden fazla sensörünüz varsa, düğümün seri hata ayıklama çıktısında adres çakışmalarını kontrol edin.
 
-## Related Topics
+## İlgili konular
 
-- [Node Metrics](node-metrics) — view telemetry data on the node detail screen
-- [Settings — Modules & Admin](settings-module-admin) — telemetry module configuration
-- [Units & Locale](units-and-locale) — temperature and pressure display units
+- [Düğüm ölçümleri](node-metrics) — düğüm ayrıntı ekranında telemetri verisini görüntüleyin
+- [Ayarlar — Modüller ve Yönetim](settings-module-admin) — telemetri modülü yapılandırması
+- [Birimler ve yerel ayar](units-and-locale) — sıcaklık ve basınç gösterim birimleri

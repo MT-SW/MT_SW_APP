@@ -1,6 +1,6 @@
 ---
-title: Help & In-App Docs
-parent: User Guide
+title: Yardım ve Uygulama İçi Belgeler
+parent: Kullanım Kılavuzu
 nav_order: 21
 last_updated: 2026-10-21
 description: Browse this documentation inside the app, search it, and ask Chirpy — the on-device AI assistant — questions about MT_SW.
@@ -11,41 +11,41 @@ aliases:
   - assistant
 ---
 
-# Help & In-App Docs
+# Yardım ve Uygulama İçi Belgeler
 
-This same user documentation ships **inside the app**, so you can read it offline without leaving MT_SW. Open it from **Settings → Help & Documentation**.
+Bu kullanım belgesinin aynısı **uygulamanın içinde** gelir; böylece MT_SW'den çıkmadan çevrimdışı okuyabilirsiniz. **Ayarlar → Yardım ve Belgeler** yolundan açın.
 
-## Browsing
+## Gezinme
 
-The docs browser lists every user-guide page. Tap a page to read it; images and cross-links work as they do here.
+Belge tarayıcısı her kullanım kılavuzu sayfasını listeler. Okumak için bir sayfaya dokunun; görseller ve sayfalar arası bağlantılar burada olduğu gibi çalışır.
 
-![In-app documentation browser table of contents](../../assets/screenshots/docs-browser_toc.png)
+![Uygulama içi belge tarayıcısının içindekiler tablosu](../../assets/screenshots/docs-browser_toc.png)
 
-### Search
+### Arama
 
-Tap the search field at the top of the docs browser to open a full-screen search view. Type to filter pages by title and keywords — results update as you type, under the same field. The back arrow, or the keyboard's search action, closes the view. The field hides while you scroll down the page list and comes back when you scroll up.
+Belge tarayıcısının üstündeki arama alanına dokunarak tam ekran bir arama görünümü açın. Sayfaları başlıklarına ve anahtar kelimelerine göre filtrelemek için yazın — sonuçlar yazdıkça aynı alanın altında güncellenir. Geri oku veya klavyedeki arama tuşu görünümü kapatır. Sayfa listesinde aşağı kaydırdığınızda alan gizlenir, yukarı kaydırdığınızda geri gelir.
 
-![Searching the in-app documentation](../../assets/screenshots/docs-browser_search.png)
+![Uygulama içi belgelerde arama](../../assets/screenshots/docs-browser_search.png)
 
-A page open in the browser:
+Tarayıcıda açık bir sayfa:
 
-![A documentation page rendered in the app](../../assets/screenshots/docs-browser_page.png)
+![Uygulamada gösterilen bir belge sayfası](../../assets/screenshots/docs-browser_page.png)
 
-### Pages in your language
+### Kendi dilinizdeki sayfalar
 
-With the app set to a language other than English, a page that has a community translation opens in that language, labeled **Community translated** under its title. On the Google-flavor Android build, a page with no community translation opens in English and is then machine-translated on the phone, labeled **Auto-translated**. FOSS and desktop builds show such a page in English.
+Uygulama İngilizce dışında bir dile ayarlıysa, topluluk çevirisi olan bir sayfa o dilde açılır; başlığın altında **Topluluk çevirisi** yazar. Yalnızca Google sürümü Android'de, topluluk çevirisi olmayan bir sayfa İngilizce açılır ve sonra telefonda makine çevirisiyle çevrilir; bu durumda **Otomatik çeviri** yazar. FOSS ve masaüstü sürümleri böyle bir sayfayı İngilizce gösterir.
 
-## Chirpy — the AI Assistant
+## Chirpy — yapay zekâ asistanı
 
-**Chirpy** answers plain-language questions about MT_SW using this bundled documentation as its source. Tap the Chirpy button in the docs browser, type a question, and it replies with an answer and links to the relevant pages.
+**Chirpy**, MT_SW hakkındaki sade dilde sorulara, bu içerdiği belgeleri kaynak olarak kullanarak yanıt verir. Belge tarayıcısındaki Chirpy düğmesine dokunun, sorunuzu yazın; bir yanıt ve ilgili sayfaların bağlantılarını alırsınız.
 
-![Chirpy AI assistant answering a question with page links](../../assets/screenshots/docs-browser_chirpy.png)
+![Chirpy yapay zekâ asistanı, bir soruyu sayfa bağlantılarıyla yanıtlıyor](../../assets/screenshots/docs-browser_chirpy.png)
 
-Chirpy is Google-flavor Android only. On FOSS and desktop builds the assistant button does not appear at all — the same is true on a phone whose hardware cannot run the on-device model. Browsing and the docs browser's own search work normally on every platform.
+Chirpy yalnızca Google sürümü Android'de çalışır. FOSS ve masaüstü sürümlerinde asistan düğmesi hiç görünmez — cihaz içi modeli çalıştıramayan bir telefonda da aynıdır. Gezinme ve belge tarayıcısının kendi araması her platformda normal çalışır.
 
-> 🔒 **Privacy:** On supported phones running the Google-flavor build, Chirpy runs **on-device** using Gemini Nano — your questions never leave your phone. A small model downloads on first use.
+> 🔒 **Gizlilik:** Google sürümünü çalıştıran desteklenen telefonlarda Chirpy, Gemini Nano kullanarak **cihaz içinde** çalışır — sorularınız telefonunuzdan çıkmaz. Küçük bir model ilk kullanımda indirilir.
 
-## Related Topics
+## İlgili konular
 
-- [Translate the App](translate) — how these pages get localized into other languages
-- [App Functions](app-functions) — the separate system-AI integration (distinct from Chirpy)
+- [Uygulamayı Çevirme](translate) — bu sayfaların diğer dillere nasıl çevrildiği
+- [Uygulama İşlevleri](app-functions) — ayrı sistem yapay zekâsı entegrasyonu (Chirpy'den farklı)

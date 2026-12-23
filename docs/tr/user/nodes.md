@@ -1,6 +1,6 @@
 ---
-title: Nodelar
-parent: User Guide
+title: Düğümler
+parent: Kullanım Kılavuzu
 nav_order: 4
 last_updated: 2026-12-22
 description: Browse, filter, and sort mesh nodes — view details, signal quality, roles, and quick actions.
@@ -13,281 +13,324 @@ aliases:
   - terminal
 ---
 
-# Nodelar
+# Düğümler
 
-The Nodes screen lists every node visible on your mesh.
+Düğümler ekranında ağınızda görünen her düğüm listelenir.
 
-## Node list
+## Düğüm listesi
 
-The node list shows every node your node has heard, including:
+Düğüm listesinde düğümünüzün duyduğu her düğüm görünür, şunlar dahil:
+- **Düğüm adı** — düğümün uzun adı ya da ona verdiğiniz görünen ad (bkz. [Görünen adlar](#display-names))
+- **Kısa ad** — 4 karakterlik tanımlayıcı
+- **Sinyal kalitesi** — SNR, RSSI ve kalite sözcüğü; yalnızca düğümünüzün doğrudan duyduğu düğümlerde gösterilir. Tam düzende, bir atlama üzerinden ulaşılan düğüm burada atlama sayısını gösterir; yalnızca MQTT üzerinden duyulan düğüm ikisini de göstermez
+- **Son duyulma** — son iletişimden bu yana geçen süre
+- **Mesafe** — tahmini mesafe (konumlar paylaşılıyorsa)
+- **Yükseklik** — düğümün son konumundan alınan yükseklik; yalnızca o konum yükseklik içeriyorsa gösterilir
+- **Pil** — uzak düğümün pil seviyesi (telemetri açıksa)
 
-- **Node name** — the node's long name, or the display name you gave it (see [Display names](#display-names))
-- **Short name** — 4-character identifier
-- **Signal quality** — SNR, RSSI, and a quality word, shown only for nodes your node heard directly. In the Complete layout a node reached through a relay shows its hop count here instead; a node heard only over MQTT shows neither
-- **Last heard** — time since last communication
-- **Distance** — estimated distance (if positions are shared)
-- **Elevation** — altitude from the node's last position, shown only when that position carries one
-- **Battery** — remote node battery level (if telemetry is enabled)
+### Listede neyin görüneceğini seçme
 
-### Choosing what the list shows
+Listenin iki yoğunluğu vardır; bunu **Ayarlar → Düğüm Düzeni** bölümünde seçersiniz. **Tam** düğümün bildirdiği her alanı gösterir ve bildirmediklerini gizler. **Kompakt** ekrana daha fazla düğüm sığdırır ve alanları siz seçersiniz — **Güç**, **Son Duyulma Zamanı**, **Göreli Son Duyulma Zamanı**, **Mesafe ve Yön**, **Atlama Sayısı**, **Sinyal (Yalnızca Doğrudan)**, **Kanal** ve **Cihaz ve Rol**. **Çevre Ölçümleri** anahtarı iki yoğunlukta da geçerlidir. Anahtarların üstündeki önizleme, ekrandan çıkmadan önce etkisini gösterir.
 
-The list has two densities, set at **Settings → Node Layout**. **Complete** shows every field a node has reported and hides the ones it hasn't. **Compact** fits more nodes on screen and lets you pick the fields yourself — **Power**, **Last Heard Time**, **Relative Last Heard Time**, **Distance and Bearing**, **Hops Away**, **Signal (Direct Only)**, **Channel**, and **Device & Role**. The **Environment Metrics** toggle applies to both densities. A preview above the toggles shows the effect before you leave the screen.
+### Her düğümün altındaki ek veriler
 
-### Node Status indicators
+Her düğümün altındaki ek satır üç parçadan oluşur; bunları **Ayarlar → Düğüm düzeni** bölümünde açarsınız:
 
-| Indicator                                             | Meaning                                                                             |
-| ----------------------------------------------------- | ----------------------------------------------------------------------------------- |
-| Green last-heard time                                 | Node heard within the last 2 hours                                                  |
-| Plain last-heard time                                 | Node not heard for over 2 hours                                                     |
-| Orange last-heard time with a crossed-out signal icon | Not heard since your node's LoRa settings changed, so it can't be reached from here |
-| Struck-through name                                   | Node you have ignored                                                               |
-| ⭐ Favorite                                            | Node you marked as a favorite.                                      |
+- **Çevre ölçümleri** — sensörden gelen gerilim ve akım (çevre ya da güç telemetri paketinden; pil yüzdesinin yanındaki gerilim tekrarlanmaz) en üstte, altında da tüm hava durumu sensörleri (sıcaklık, nem, basınç, rüzgâr, yağmur, ışık, UV ve diğerleri). Gerektiği kadar satır alır.
+- **Ek istatistikler → Eter** — kısa etiketlerle (**Yalnızca simgeler** açıksa etiketsiz). Atlama sayısı olan düğümde bunlar yalnızca simge olarak, "Atlama" satırının sağ tarafında, ek satır açmadan gösterilir: kanal kullanımı ve hava süresi (sizin düğümünüz bunları zaten daha yukarıda gösterdiği için diğer düğümler için) ve gürültü tabanı (ayarlandıysa LNA düzeltmesiyle).
+- **Ek istatistikler → Paketler** — sağ kenarda ayrı bir satır: TX, RX, B (hatalı), D (yinelenen) ve Yönl. (yönlendirilen).
+- **Ek istatistikler → Donanım** — sağ kenarda ayrı bir satır: CPU, kullanılan bellek (RAM), flash ve PSRAM ile düğümün Wi-Fi sinyal gücü.
 
-There is no separate "away" tier, but the orange unreachable state takes precedence over the
-green one: a node can be online and still be unreachable on your current settings. Nodes known
-only over MQTT are never shown as unreachable. The orange state needs your node on firmware 2.8.1
-or newer, the first release that reports which nodes it has heard on its current LoRa settings.
+Üç istatistik seçeneğinin hepsi varsayılan olarak açıktır. Yalnızca düğümün paketlerindeki en yeni veri gösterilir; geçmiş ya da canlı ölçüm yoktur. Son pakette bir değer yoksa, değer önceki bir paketten alınır. Düğümün göndermediği alanlar gizlenir.
 
-### Node roles
+Görünüm: **Sayfalar** (her seferinde bir sayfa; sayfalar kendiliğinden değişir, sağa ya da sola kaydırarak elle değiştirebilirsiniz ve bu, otomatik değişimi bir süre durdurur) ya da **Hepsi birden**. **Yalnızca simgeler (etiket yok)** anahtarı düzenden bağımsız çalışır; yanındaki (i) düğmesi simgeleri açıklar. Ayarlardaki önizleme tüm anahtarların etkisini aynı anda gösterir.
 
-Nodes can be configured with different roles that affect their mesh behavior:
+### Düğüm durumu göstergeleri
 
-| Rol               | Açıklaması                                                                                                                                             |
-| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Client            | Standard end-user node                                                                                                                                 |
-| Client Base       | Treats favorited-node traffic as Router Late priority; all other traffic as Client                                                                     |
-| Client Mute       | Receives but doesn't retransmit                                                                                                                        |
-| Client Hidden     | Like Client Mute, plus hides from node list                                                                                                            |
-| Router            | Prioritizes message forwarding; stays awake to relay                                                                                                   |
-| Router Late       | Infrastructure node that rebroadcasts once, but only after all other modes (provides supplemental coverage)                         |
-| ~~Router Client~~ | ⚠️ **Deprecated** (removed in firmware 2.3.15) — no longer selectable; use Router or Client instead |
-| ~~Repeater~~      | ⚠️ **Deprecated** (removed in firmware 2.7.11) — no longer selectable; use Router instead           |
-| Tracker           | Optimized for position reporting at regular intervals                                                                                                  |
-| Sensor            | Optimized for telemetry reporting                                                                                                                      |
-| TAK               | Interoperates with TAK systems (sends/receives CoT)                                                                                 |
-| TAK Tracker       | TAK position reporting only                                                                                                                            |
-| Lost and Found    | Sends its position to the default channel as a text message at regular intervals, to help recover a lost node                                          |
+| Gösterge | Anlamı |
+|-------|---------|
+| Yeşil son duyulma zamanı | Düğüm son 2 saat içinde duyuldu |
+| Düz son duyulma zamanı | Düğüm 2 saatten uzun süredir duyulmadı |
+| Turuncu son duyulma zamanı ve üstü çizili sinyal simgesi | Düğümünüzün LoRa ayarları değiştiğinden beri duyulmadı, bu yüzden buradan ulaşılamaz |
+| Üstü çizili ad | Yok saydığınız düğüm |
+| ⭐ Favori | Favori olarak işaretlediğiniz düğüm. |
 
-### Choosing a role
+Ayrı bir "uzakta" kademesi yoktur, ancak turuncu ulaşılamaz durum yeşil durumdan önce gelir: düğüm çevrimiçi
+olabilir ama mevcut ayarlarınızda yine de ulaşılamaz olabilir. Yalnızca MQTT üzerinden bilinen düğümler asla
+ulaşılamaz olarak gösterilmez. Turuncu durum, düğümünüzün 2.8.1 ya da daha yeni bir firmware sürümünde
+çalışmasını gerektirir; bu, düğümlerin mevcut LoRa ayarlarında hangilerini duyduğunu ilk bildiren sürümdür.
 
-Most users should keep the default **Client** role. Consider a different role when:
+### Listedeki pil renkleri
 
-- **Router** — You have a node in a fixed, elevated location with reliable power (rooftop, hilltop). Routers stay awake continuously to relay messages for others and are essential for extending mesh coverage. Don't use Router on battery-powered handheld nodes.
-- **Router Late** — An infrastructure node that always rebroadcasts packets once but only after all other routing modes have had their turn. Provides supplemental coverage for local clusters without competing with primary routers.
-- **Client Base** — Treats traffic from/to your favorited nodes with Router Late priority (ensuring those messages get extra relay coverage) while handling everything else as a normal Client.
-- **Client Mute** — You want to receive mesh traffic but not contribute to relaying. Useful for monitoring-only nodes or to reduce congestion in dense areas.
-- **Tracker** — An unattended node whose sole purpose is broadcasting its GPS position (e.g., a vehicle, pet, or asset). Sleeps between broadcasts to conserve battery.
-- **Sensor** — An unattended node reporting environmental telemetry (temperature, humidity, air quality). Similar power profile to Tracker.
-- **TAK / TAK Tracker** — Only needed if interoperating with ATAK/WinTAK systems. See [TAK Integration](tak) for details.
+Düğüm listesindeki pil seviyesi renklidir, böylece güç durumunu bir bakışta görürsünüz. Renkler uygulamanın her yerindekiyle aynıdır:
 
-> 💡 **Tip:** The mesh works best when most nodes are **Client** or **Router**. Too many Client Mute nodes reduce mesh resilience; too many Routers in a dense area can cause congestion. A good rule of thumb: one Router per 5–10 Clients in your area.
+| Renk | Pil seviyesi | Anlamı |
+|-------|---------------|---------|
+| Altın | %50 ve üzeri (ya da harici güç) | İyi |
+| Kırmızı | %20 ile %49 arası | Orta: şarj etmeyi düşünme zamanı |
+| Mor | %20'nin altında | Düşük: düğüm yakında ağdan düşebilir |
 
-### Security indicators
+Harici güçte (adaptör, güneş paneli) olan düğüm tam şarjlı görünür.
 
-Each node carries one security icon beside its name in the node list. Tap it to read what it means, and choose **Show All Meanings** in that dialog for the full legend. The detail screen shows the same state in words, as a **Security** row that opens the same dialog.
+### Ağ sağlığı ve renkler
 
-| Icon                                                      | Meaning                                                                                                                                                                                                                                                                                     | Shown for                                                                                         |
-| --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
-| Person with a shield check (green)     | **Verified contact** — you verified this node's key in person by exchanging contact QR codes, so its identity is confirmed. The strongest trust the list shows. Your own connected node carries it too                                                      | Any firmware version                                                                              |
-| Nodes icon with a shield check (green) | **Signed node** — this node signs its broadcasts with its identity key, so its identity is consistent over time, but you haven't verified it in person. On firmware 2.8 the icon appears from the version alone, before any signed broadcast has been heard | Firmware 2.8 or newer, and any node whose signed broadcast your node has verified |
-| 🔒 Closed lock (green)                 | **Public Key Encryption**: a public key is on file and matches, so direct messages to this node are encrypted, unless your own node is licensed                                                                                                                             | Firmware before 2.8, or no reported version                                       |
-| 🔓 Open lock (yellow)                  | **No public key**: no public key has been received for this node, so it can't be direct messaged unless your own node is licensed. Use **Request User Info** on the node detail page to ask for one                                                         | Firmware before 2.8, or no reported version                                       |
-| Crossed-out key (red)                  | **Public key mismatch** — a different key arrived for this node after one was stored. Investigate before trusting                                                                                                                                                           | Any firmware version                                                                              |
+**Ağ sağlığı** ekranı tüm düğümlerin durumunu birlikte gösterir. En üstte, iyi durumdaki düğümlerin payını gösteren bir halka, her durumdaki düğüm sayısını ve kaçının çevrimiçi olduğunu gösteren bilgiler bulunur. Her sekmenin (Güç, Sinyal, Eter, Çevre, Kaynaklar, Trafik, Komşular) simgesi, o sekmedeki en kötü düğümün renginde görünür.
 
-Every node on firmware 2.8 or newer signs its broadcasts, so on that firmware the signed state is the baseline and the locks aren't shown.
+| Renk | Anlamı |
+|-------|---------|
+| Altın | İyi |
+| Kırmızı | Orta |
+| Mor | Zayıf |
+| Beyaz (açık temada siyah) | Çok zayıf |
+| Gri | Değerlendirmek için veri yok |
 
-Direct messages use public-key encryption, so your node needs the other node's public key before it can send one. It refuses the send rather than falling back to channel encryption. A licensed (Ham) node needs no key: it never encrypts, so its direct messages go out unencrypted, and only a licensed node accepts them. Keys arrive inside node info, which is why an open lock usually clears itself once that node is heard from properly.
+Her sekmedeki sınırlar:
 
-A mismatch never replaces the key you already hold. The app keeps the first key it recorded and refuses the new one, as the firmware does, so a stray or hostile node info can't silently break encrypted messaging to a contact. The node's detail page shows both keys, **Public Key on File** and **New Public Key**; touch & hold either one to copy it.
+- **Güç**: iyi: %50 ya da üzeri, ya da harici güç; orta: %20-49; zayıf: %5-19; çok zayıf: %5'in altı.
+- **Sinyal**: renk, son doğrudan alımın SNR değerinden gelir: 0 dB'den itibaren iyi; -7,5 ile 0 dB arası orta; -15 ile -7,5 dB arası zayıf; -15 dB'nin altı çok zayıf. Hiç SNR'si olmayan düğüm (örneğin sizin düğümünüz) gürültü tabanına göre değerlendirilir: -110 dBm'e kadar iyi, -100'e kadar orta, -90'a kadar zayıf, bunun üstü çok zayıf. Listedeki büyük sayı gürültü tabanıdır; ayarlandıysa LNA düzeltmesinden sonra gösterilir.
+- **Eter** (kanal kullanımı): iyi: %15'in altı; orta: %15-25; zayıf: %25-40; çok zayıf: %40 ve üzeri.
+- **Komşular**: iyi: 3 ya da daha fazla; orta: 2; zayıf: 1; çok zayıf: 0.
+- **Çevre, Kaynaklar, Trafik**: renkli bir değerlendirme yoktur; kart veri bildiren düğüm sayısını gösterir.
 
-On firmware 2.8 the node number is derived from the public key, but a key that produces a chosen number is easy to generate, so a matching number proves nothing. When both keys produce the node number, the warning says so.
+**Yalnızca sorunlar** düğmesi yalnızca zayıf ya da çok zayıf değerlendirilen düğümleri tutar. Üst çubuktaki (i) düğmesi, seçili sekme için bu renkleri ve sınırları hatırlatır.
 
-Compare both keys with the owner before trusting either. Only once the owner confirms the new key, for example after resetting a node on firmware older than 2.8, touch & hold the node while connected to your radio, choose **Remove**, and let the two nodes exchange keys again. Removing it any sooner means your node trusts whichever key it hears first, which may not be the owner's key.
+Bir düğüme dokunmak onun ayrıntılarını açar. Orada aynı verileri dört biçimde görebilirsiniz: **Çizgi** (renkli bölgelerle), **Gösterge**, **Çubuklar** ve **Isı haritası**. Pil, SNR ve kanal kullanımı için ayrıca bir **Her durumda geçirilen süre** şeridi vardır. Üst çubuktaki **Özet** simgesi, grafiklerle birlikte genel bir ağ özeti açar; bunu paylaşabilir ya da PDF, HTML sayfası, Markdown, metin ya da CSV olarak kaydedebilirsiniz.
 
-## Quick Actions
+### Düğüm rolleri
 
-From the node list, you can:
+Düğümler, ağdaki davranışını etkileyen farklı rollerle yapılandırılabilir:
 
-- **Tap** a node to view its detail page
-- **Touch & hold** for quick actions:
-  - **Message**, to open a direct message
-  - **Set display name**, to give the node a [local name](#display-names)
-  - **Add to favorites** or **Remove from favorites**
-  - **Mute notifications** or **Unmute**, shown only once your own node has reported firmware 2.7.18 or newer
-  - **Trace Route**, which reads **Trace Route in** _N_ **s** and stays disabled for 30 seconds after any traceroute request
-  - **Open Compass**, for a node with a position
-  - **Open mesh view**, for a node with a position on a phone that supports the [AR mesh view](map-and-waypoints#ar-mesh-view)
-  - **Ignore** or **Remove from ignored**
-  - **Remove**
+| Rol | Açıklama |
+|------|-------------|
+| Client (İstemci) | Standart son kullanıcı düğümü |
+| Client Base (İstemci Temel) | Favori düğümlerin trafiğini Router Late önceliğiyle, diğer tüm trafiği İstemci gibi işler |
+| Client Mute (Sessiz İstemci) | Alır ama yeniden iletmez |
+| Client Hidden (Gizli İstemci) | Client Mute gibi, ayrıca düğüm listesinden gizlenir |
+| Router (Yönlendirici) | Mesaj iletmeye öncelik verir; yönlendirmek için uyanık kalır |
+| Router Late (Geç Yönlendirici) | Altyapı düğümü; diğer tüm modlardan sonra yalnızca bir kez yeniden yayınlar (ek kapsama sağlar) |
+| ~~Router Client~~ | ⚠️ **Kullanımdan kaldırıldı** (firmware 2.3.15'te kaldırıldı) — artık seçilemez; bunun yerine Router ya da Client kullanın |
+| ~~Repeater~~ | ⚠️ **Kullanımdan kaldırıldı** (firmware 2.7.11'de kaldırıldı) — artık seçilemez; bunun yerine Router kullanın |
+| Tracker (İzleyici) | Düzenli aralıklarla konum bildirmek için optimize edilmiş |
+| Sensor (Sensör) | Telemetri bildirmek için optimize edilmiş |
+| TAK | TAK sistemleriyle çalışır (CoT gönderir/alır) |
+| TAK Tracker (TAK İzleyici) | Yalnızca TAK konum bildirimi |
+| Lost and Found (Kayıp ve Bulunan) | Kayıp bir düğümü bulmaya yardımcı olmak için, düzenli aralıklarla konumunu varsayılan kanalda metin mesajı olarak gönderir |
 
-While a node is ignored, its favorite, message, trace route, and remove actions are disabled.
+### Rol seçme
 
-Touch & hold **your own node** instead and you get a menu of its own, with only these actions, each shown only while the node is connected:
+Çoğu kullanıcı varsayılan **Client** rolünde kalmalıdır. Başka bir rol düşünün:
 
-- **Update status** opens the User settings screen with the cursor already in the Status Message field. It needs firmware 2.7.20 or newer with the Status Message module included. See [Settings — Radio & User](settings-radio-user) for the field itself.
-- **Edit name** opens [Settings - Radio & User](settings-radio-user), where you change the name your node broadcasts to everyone.
-- **Share Contact** opens the [contact dialog](#sharing-a-contact), on firmware 2.6.8 or newer.
+- **Router** — Sabit, yüksek ve güvenilir güce sahip bir yerde (çatı, tepe) bir düğümünüz varsa. Yönlendiriciler, başkaları için mesajları iletmek üzere sürekli uyanık kalır ve ağ kapsamını genişletmek için şarttır. Pilli el cihazlarında Router kullanmayın.
+- **Router Late** — Her paketi yalnızca bir kez yeniden yayınlayan, ama bunu yalnızca diğer tüm yönlendirme modları sırasını aldıktan sonra yapan bir altyapı düğümü. Birincil yönlendiricilerle yarışmadan yerel kümelere ek kapsama sağlar.
+- **Client Base** — Favori düğümlerinizden gelen ve giden trafiği Router Late önceliğiyle işler (bu mesajların ek iletim kapsamı almasını sağlar), diğer her şeyi normal bir İstemci gibi işler.
+- **Client Mute** — Ağ trafiğini almak ama iletime katkıda bulunmamak istediğinizde. Yalnızca izleme yapan düğümler için ya da yoğun bölgelerde tıkanıklığı azaltmak için kullanışlıdır.
+- **Tracker** — Tek amacı GPS konumunu yayınlamak olan (örneğin bir araç, evcil hayvan ya da varlık) gözetimsiz bir düğüm. Pili korumak için yayınlar arasında uyur.
+- **Sensor** — Çevresel telemetri (sıcaklık, nem, hava kalitesi) bildiren gözetimsiz bir düğüm. Güç profili Tracker'a benzer.
+- **TAK / TAK Tracker** — Yalnızca ATAK/WinTAK sistemleriyle çalışmak gerekiyorsa. Ayrıntılar için bkz. [TAK entegrasyonu](tak).
 
-## Sharing a contact
+> 💡 **İpucu:** Ağ en iyi, düğümlerin çoğu **Client** ya da **Router** olduğunda çalışır. Çok fazla Client Mute düğümü ağın dayanıklılığını azaltır; yoğun bir bölgede çok fazla Router ise tıkanıklığa yol açabilir. Pratik bir kural: bölgenizdeki her 5-10 İstemci için bir Yönlendirici.
 
-On a node's detail screen, tap **Share Contact** to produce a link and a QR code for that node. From the same dialog, **Share link** opens the Android share sheet with the QR code attached as an image, so the person you send it to can scan it from another screen (on desktop, **Save QR code** saves the code as a PNG instead), **Write to NFC tag** saves it to a writable NFC tag, and **Copy** puts it on the clipboard. While that dialog is open and in front of you, the phone also offers the same link to any NFC reader, so someone can take the contact by tapping their phone against yours with no tag involved.
+### Güvenlik göstergeleri
 
-Sharing your own contact this way marks it as verified in person, so whoever imports it sees the **Verified contact** icon rather than the signed one. Relaying someone else's contact passes on only what your app had already recorded about them.
+Her düğümün adının yanında, düğüm listesinde tek bir güvenlik simgesi bulunur. Ne anlama geldiğini öğrenmek için dokunun ve o pencerede tam açıklama için **Tüm anlamları göster** seçeneğini seçin. Ayrıntı ekranı aynı durumu kelimelerle gösterir: aynı pencereyi açan bir **Güvenlik** satırı olarak.
 
-### Printing a name tag
+| Simge | Anlamı | Gösterildiği durum |
+|------|-----------|-----------|
+| Yeşil onay kalkanlı kişi | **Doğrulanmış kişi** — bu düğümün anahtarını, kişi QR kodlarını değiştirerek yüz yüze doğruladınız; kimliği onaylanmıştır. Listedeki en güçlü güven. Bağlı düğümünüz de bu simgeyi taşır | Her firmware sürümünde |
+| Yeşil onay kalkanlı düğümler simgesi | **İmzalı düğüm** — bu düğüm yayınlarını kimlik anahtarıyla imzalar; kimliği zaman içinde tutarlıdır, ama siz onu yüz yüze doğrulamadınız. Firmware 2.8'de simge, imzalı bir yayın duyulmadan önce yalnızca sürüm numarasından görünür | Firmware 2.8 ya da daha yeni, ve düğümünüzün imzalı yayınını doğruladığı her düğüm |
+| 🔒 Yeşil kilit | **Açık anahtar şifrelemesi**: bu düğüm için bir açık anahtar kayıtlı ve eşleşiyor; bu nedenle bu düğüme doğrudan mesajlar şifrelidir, düğümünüz lisanslı değilse | Firmware 2.8'den önce ya da bildirilmiş sürüm yoksa |
+| 🔓 Sarı açık kilit | **Açık anahtar yok**: bu düğüm için açık anahtar alınmadı; bu nedenle düğümünüz lisanslı değilse ona doğrudan mesaj gönderilemez. Bir tane istemek için düğüm ayrıntı sayfasında **Kullanıcı bilgisi iste** seçeneğini kullanın | Firmware 2.8'den önce ya da bildirilmiş sürüm yoksa |
+| Üstü çizili anahtar (kırmızı) | **Açık anahtar uyuşmazlığı** — bir anahtar kaydedildikten sonra bu düğüm için farklı bir anahtar geldi. Güvenmeden önce inceleyin | Her firmware sürümünde |
 
-On an Android phone with Bluetooth, **Print label** in the same dialog prints the contact as a name tag on a Niimbot D110 label printer loaded with 12 mm die-cut labels, or on a Niimbot B1 loaded with 50 mm wide die-cut labels. The tag carries the contact's QR code, its short and long name, and its node ID. On a D110, a short name that is a single emoji sits on the right like a pin, and the long name becomes the big line.
+Firmware 2.8 ya da daha yeni çalışan her düğüm yayınlarını imzalar; bu nedenle bu firmware'de imzalı durum temel durumdur ve kilitler gösterilmez.
 
-The print sheet shows the label as it will print. Pick **Label length** to match the roll: 30 mm or 40 mm on a D110, where a 40 mm label adds a header band, and 30 mm, 50 mm round or 80 mm on a B1. A B1 prints a card with a header band across the top, the names and node ID on the left and the QR code on the right; the 80 mm card is the same one, larger. A round label has the band across its top, the short name over the QR code, and the long name and node ID under it. The sheet lays the label out for the D110 until a B1 has been connected, and from then on for the printer used last. Turn the printer on, close the Niimbot app if it is open, and tap the printer when it appears under **Printer**, then tap **Print**. The app remembers the length and the printer, and connects to that printer again the next time it is on and the sheet is open. The printer has its own Bluetooth connection, so your node stays connected.
+Doğrudan mesajlar açık anahtar şifrelemesi kullanır; bu yüzden düğümünüzün bir mesaj gönderebilmesi için karşı düğümün açık anahtarına ihtiyacı vardır. Kanal şifrelemesine geri dönmek yerine gönderimi reddeder. Lisanslı (Ham) bir düğümün anahtara ihtiyacı yoktur: hiç şifrelemez, bu nedenle doğrudan mesajları şifresiz gider ve yalnızca lisanslı bir düğüm bunları kabul eder. Anahtarlar düğüm bilgisinin içinde gelir; bu yüzden açık kilit genellikle o düğüm düzgün şekilde duyulduğunda kendiliğinden kaybolur.
 
-A long name that would make the QR code too dense to scan is shortened inside the code only, not on the label. A name too long to fit the label is cut with an ellipsis (…). When the printer stops, the sheet says why, such as an open cover or no labels.
+Uyuşmazlık, zaten sahip olduğunuz anahtarın yerine geçmez. Uygulama kaydettiği ilk anahtarı tutar ve yeni olanı firmware'in yaptığı gibi reddeder; böylece yanlış ya da kötü niyetli bir düğüm bilgisi, bir kişiyle şifreli mesajlaşmayı sessizce bozamaz. Düğümün ayrıntı sayfası her iki anahtarı da gösterir: **Kayıtlı açık anahtar** ve **Yeni açık anahtar**; birine dokunup basılı tutarak kopyalayabilirsiniz.
 
-To add someone else's contact, use the import button on the node list and choose **Scan Shared Contact QR Code**, **Scan Shared Contact NFC**, or **Input Shared Contact URL**. The app asks you to confirm with **Import Shared Contact?**, and warns you when the contact is one you already have.
+Firmware 2.8'de düğüm numarası açık anahtardan türetilir, ama belirli bir numara üreten bir anahtarı üretmek kolaydır; bu yüzden eşleşen bir numara hiçbir şeyi kanıtlamaz. İki anahtar da aynı düğüm numarasını üretiyorsa, uyarı bunu belirtir.
 
-## Display names
+Herhangi birine güvenmeden önce iki anahtarı da düğümün sahibiyle karşılaştırın. Sahip yeni anahtarı onayladıktan sonra — örneğin 2.8 öncesi bir firmware'de düğümü sıfırladıktan sonra — cihazınıza bağlıyken düğüme dokunup basılı tutun, **Kaldır** seçin ve iki düğümün anahtarları yeniden değiştirmesine izin verin. Bunu daha erken yaparsanız, düğümünüz hangi anahtarı önce duyarsa ona güvenir; bu da sahibinin anahtarı olmayabilir.
 
-You can give any node a local display name that replaces its long name in the node list, node details, messages, notifications, maps and the node tracker widget. Set it from the node's long-press menu (**Set display name**) or from the **Display name** card in node details. Saving an empty name clears it. Names are limited to 36 bytes of UTF-8, the same limit as the Apple app.
+## Hızlı işlemler
 
-The avatar always shows the node's broadcast short name. While a display name is set, node details shows the node's broadcast long name in a **Long Name** row under the name, so the real name stays readable.
+Düğüm listesinden şunları yapabilirsiniz:
+- Ayrıntı sayfasını görmek için bir düğüme **dokunun**
+- Hızlı işlemler için **dokunup basılı tutun**:
+  - **Mesaj**, doğrudan mesaj açmak için
+  - **Görünen adı ayarla**, düğüme [yerel bir ad](#display-names) vermek için
+  - **Favorilere ekle** ya da **Favorilerden çıkar**
+  - **Bildirimleri sessize al** ya da **Sesi aç**; yalnızca kendi düğümünüz firmware 2.7.18 ya da daha yeni bildirdiğinde görünür
+  - **Rota izleme**, bu **N s içinde Rota izleme** olarak okunur ve herhangi bir rota izleme isteğinden sonra 10 saniye boyunca devre dışı kalır
+  - **Pusulayı aç**, konumu olan bir düğüm için
+  - **Ağ görünümünü aç**, konumu olan bir düğüm için, [AR ağ görünümünü](map-and-waypoints#ar-mesh-view) destekleyen bir telefonda
+  - **Yok say** ya da **Yok sayılanlardan çıkar**
+  - **Kaldır**
 
-Display names are stored only on this device. They are never sent over the mesh or handed to another app, so QR codes, contact sharing, opening a position in a maps app, and the message, node database and GPX exports all use the node's real name. App backups do include display names, the same as notes. Removing a node also removes its display name.
+Bir düğüm yok sayıldığında, favori, mesaj, rota izleme ve kaldırma işlemleri devre dışıdır.
 
-Your own node can have a display name too, from its **Display name** card. The **Edit name** item in your own node's long-press menu does something different: it changes the name your node broadcasts to everyone.
+Bunun yerine **kendi düğümünüze** dokunup basılı tutarsanız, yalnızca şu işlemleri içeren kendi menüsünü görürsünüz; her biri yalnızca düğüm bağlıyken görünür:
 
-## Filtering & sorting
+- **Durumu güncelle**, Durum Mesajı alanına imleç yerleştirilmiş olarak Kullanıcı ayarları ekranını açar. Durum Mesajı modülü dahil firmware 2.7.20 ya da daha yeni bir sürüm gerektirir. Alanın kendisi için bkz. [Ayarlar — Cihaz ve Kullanıcı](settings-radio-user).
+- **Adı düzenle**, [Ayarlar - Cihaz ve Kullanıcı](settings-radio-user) ekranını açar; burada düğümünüzün herkese yayınladığı adı değiştirirsiniz.
+- **Kişiyi paylaş**, firmware 2.6.8 ya da daha yeni bir sürümde [kişi penceresini](#sharing-a-contact) açar.
 
-### Text search
+## Kişi paylaşma
 
-Type in the **Filter** field to filter nodes by long name, short name, node ID (in hex or decimal), or status message. The list updates as you type, and the line above the field counts the nodes online, shown, and in total.
+Bir düğümün ayrıntı ekranında, o düğüm için bir bağlantı ve QR kodu oluşturmak üzere **Kişiyi paylaş** seçeneğine dokunun. Aynı penceredeki **Bağlantıyı paylaş**, QR kodunu resim olarak ekleyen Android paylaşım sayfasını açar; böylece gönderdiğiniz kişi kodu başka bir ekrandan okutabilir (bilgisayarda bunun yerine **QR kodunu kaydet** kodu PNG olarak kaydeder). **NFC etiketine yaz** kişiyi yazılabilir bir NFC etiketine kaydeder, **Kopyala** ise panoya koyar. Bu pencere açık ve önünüzdeyken telefon aynı bağlantıyı herhangi bir NFC okuyucuya da sunar; böylece biri etiket kullanmadan, telefonunu sizinkine dokundurarak kişiyi alabilir.
 
-### Filter toggles
+Kendi kişinizi bu şekilde paylaşmak, onu yüz yüze doğrulanmış olarak işaretler; bu nedenle onu içe aktaran kişi imzalı simge yerine **Doğrulanmış kişi** simgesini görür. Başkasının kişisini aktarmak yalnızca uygulamanızın onlar hakkında zaten kaydettiği bilgileri iletir.
 
-The sort button at the end of the search field opens a menu with the sort options under **Sort by** and these toggles under **Filter by**.
+### Ad etiketi yazdırma
 
-| Filtre                      | Açıklaması                                                                                                                                                                                                                                                                                                                                     |
-| --------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Hide offline nodes**      | Show only nodes heard within the last 2 hours                                                                                                                                                                                                                                                                                                  |
-| **Only show direct nodes**  | Show only nodes your node heard directly over LoRa, with no relay in between. Nodes heard over MQTT are left out                                                                                                                                                                                                               |
-| **Include unknown**         | Show nodes that haven't sent user info yet. **On by default**, so a node heard before its info arrives stays visible; these carry a badge marking them incomplete, and can't be direct messaged until their user info brings a public key, unless your own node is licensed, and then only a licensed node accepts the message |
-| **Exclude infrastructure**  | Hide infrastructure-role nodes (Router, Router Late, Client Base, and legacy Repeater nodes) and any node that can't be messaged, whatever its role                                                                                                                                                                         |
-| **Exclude MQTT**            | Hide nodes heard only via MQTT internet bridge                                                                                                                                                                                                                                                                                                 |
-| **Hide unheard nodes**      | Hide nodes your own node hasn't heard since its LoRa settings changed. Off by default, and it does nothing unless your node runs firmware 2.8.1 or newer                                                                                                                                       |
-| **Signed only**             | Show only nodes whose signed broadcasts your node has actually heard and verified. Stricter than the icon: a node on 2.8 shows as signed by its firmware version before any signed broadcast arrives, and a contact verified in person on older firmware isn't signed at all                   |
-| **Encrypted only**          | Show nodes with a matching public key on file, the key an encrypted direct message needs. A node with a key mismatch is excluded                                                                                                                                                                                               |
-| **Only show ignored Nodes** | Replace the list with the nodes you have ignored. Every other node is hidden while this is on, and a banner appears at the top of the list to take you back                                                                                                                                                                    |
+Bluetooth'lu bir Android telefonda aynı penceredeki **Etiket yazdır** seçeneği, kişiyi 12 mm kesim etiketleri yüklü bir Niimbot D110 etiket yazıcısında ya da 50 mm genişliğinde kesim etiketleri yüklü bir Niimbot B1'de ad etiketi olarak yazdırır. Etiket, kişinin QR kodunu, kısa ve uzun adını ve düğüm kimliğini taşır. D110'da tek emojiden oluşan kısa ad sağda bir iğne gibi durur ve uzun ad büyük satır olur.
 
-### Nodes not heard on your current Settings
+Yazdırma sayfası etiketin nasıl basılacağını gösterir. Rulonuza uyması için **Etiket uzunluğu** seçin: D110'da 30 mm ya da 40 mm (40 mm etikette bir başlık şeridi eklenir), B1'de 30 mm, 50 mm yuvarlak ya da 80 mm. B1, üst kenarında bir başlık şeridi bulunan bir kart basar; sol tarafta adlar ve düğüm kimliği, sağda QR kodu bulunur; 80 mm kart aynısıdır, yalnızca daha büyüktür. Yuvarlak etiketin üst kenarında şerit, şerit altında kısa ad ile QR kodu, onların altında da uzun ad ve düğüm kimliği bulunur. B1 bağlanana kadar sayfa etiketi D110 için düzenler; bundan sonra en son kullanılan yazıcıya göre düzenler. Yazıcıyı açın, açıksa Niimbot uygulamasını kapatın, ortaya çıktığında yazıcıya **Yazıcı** altında dokunun ve sonra **Yazdır**'a dokunun. Uygulama uzunluğu ve yazıcıyı hatırlar; sayfa açıkken yazıcı bir sonraki sefer açıldığında ona yeniden bağlanır. Yazıcının kendi Bluetooth bağlantısı vardır, bu yüzden düğümünüz bağlı kalır.
 
-When your node's LoRa settings change — a different preset, region or frequency slot — nodes heard
-under the old settings are still in the list but can no longer be reached. On firmware 2.8.1 or
-newer, the app marks them with an orange last-heard time and a crossed-out signal icon, and shows a
-banner at the top of the list: **N nodes not heard on your current LoRa settings**. The count leaves
-out your favorites, your own node, and nodes heard only over MQTT.
+QR kodunu okunamayacak kadar yoğunlaştıracak uzun bir ad yalnızca kodun içinde kısaltılır, etikette değil. Etikete sığmayacak bir ad üç nokta (…) ile kesilir. Yazıcı durduğunda sayfa nedenini gösterir; örneğin kapak açık ya da etiket yok.
 
-The banner offers two actions:
+Başkasının kişisini eklemek için düğüm listesindeki içe aktarma düğmesini kullanın ve **Paylaşılan kişi QR kodunu tara**, **Paylaşılan kişiyi NFC ile tara** ya da **Paylaşılan kişi bağlantısını gir** seçeneğini seçin. Uygulama **Paylaşılan kişi içe aktarılsın mı?** diye sorarak onay ister ve kişi zaten listenizde varsa uyarır.
 
-- **Keep** dismisses the banner and leaves every node in place. The app remembers the choice for
-  each of those nodes, so the banner returns only for nodes you haven't kept. A kept node that your
-  node hears again is forgotten, and is counted again after a later settings change.
-- **Remove** asks you to confirm, then deletes every node the banner counted.
+## Görünen adlar
 
-**Remove** is a bulk delete and there is no undo, so use **Keep** if you expect to switch back to
-the old settings. Removed nodes reappear if your node hears them again.
+Herhangi bir düğüme, düğüm listesinde, düğüm ayrıntılarında, mesajlarda, bildirimlerde, haritalarda ve düğüm izleyici widget'ında uzun adının yerine geçen yerel bir görünen ad verebilirsiniz. Bunu düğümün basılı tutma menüsünden (**Görünen adı ayarla**) ya da düğüm ayrıntılarındaki **Görünen ad** kartından ayarlayın. Boş bir ad kaydetmek adı temizler. Adlar en fazla 36 bayt UTF-8 olabilir; bu, Apple uygulamasıyla aynı sınırdır.
 
-The **Hide unheard nodes** filter does the same hiding without deleting anything.
+Avatar her zaman düğümün yayınladığı kısa adı gösterir. Görünen ad ayarlıyken, düğüm ayrıntıları adın altındaki **Uzun ad** satırında düğümün yayınladığı uzun adı gösterir; böylece gerçek ad okunabilir kalır.
 
-### Sort options
+Görünen adlar yalnızca bu cihazda saklanır. Asla ağa gönderilmez ya da başka bir uygulamaya verilmez; bu nedenle QR kodları, kişi paylaşımı, haritalı uygulamada bir konumu açma ve mesaj, düğüm veritabanı ve GPX dışa aktarımları her zaman düğümün gerçek adını kullanır. Uygulama yedeklerine görünen adlar dahildir, notlarla aynı şekilde. Bir düğümü kaldırmak, onun görünen adını da kaldırır.
 
-| Sort                                          | Açıklaması                                                         |
-| --------------------------------------------- | ------------------------------------------------------------------ |
-| **Last heard**                                | Most recently heard nodes first                                    |
-| **A-Z**                                       | Sorted by node long name                                           |
-| **Distance**                                  | Nearest nodes first (requires position sharing) |
-| **Hops away**                                 | Fewest relay hops first                                            |
-| **Channel**                                   | Grouped by channel index                                           |
-| **via MQTT**                                  | Grouped by MQTT vs. node-heard                     |
-| **via Favorite** (default) | Favorited nodes first, then the rest                               |
+Kendi düğümünüze de bir görünen ad verebilirsiniz; bunu **Görünen ad** kartından yaparsınız. Kendi düğümünüzün basılı tutma menüsündeki **Adı düzenle** öğesi ise farklı bir şey yapar: düğümünüzün herkese yayınladığı adı değiştirir.
 
-## Nodes per hop
+## Filtreleme ve sıralama
 
-Tap the hop-histogram icon in the node list's app bar to open **Nodes per Hop**, a bar chart of how many nodes sit at each hop distance (0 = direct, 1 = one relay away, and so on). Filter the chart to a last-heard window — **All**, **1 Hour**, **8 Hours** or **24H** — to compare the last hour with a longer period and gauge how busy and spread out your local mesh is.
+### Metin arama
 
-## Node detail
+Düğümleri uzun ada, kısa ada, düğüm kimliğine (onaltılık ya da onluk) ya da durum mesajına göre süzmek için **Filtre** alanına yazın. Liste yazdıkça güncellenir ve alanın üstündeki satır çevrimiçi, gösterilen ve toplam düğüm sayısını sayar.
 
-Tapping a node opens the detail view with comprehensive information. See [Node Metrics](node-metrics) for full details on metrics and telemetry.
+### Filtre anahtarları
 
-Signal quality is rated against your radio's demodulation floor: its modem preset's, or its spreading factor's on custom LoRa settings. The same SNR can be good on a long-range preset and poor on a faster one. Traceroute and neighbor-info SNR colors use that floor too. RSSI text has its own strength colors; it affects the quality rating only when a noise-floor reading is also available.
+Arama alanının sonundaki sıralama düğmesi, **Sırala** altında sıralama seçeneklerini ve **Filtrele** altında bu anahtarları içeren bir menü açar.
 
-The Details card carries the node's short name, role, status message, IDs, last heard time, hops away, uptime, SNR and RSSI, the transport it was last heard over, its **Security** state, and its public key:
+| Filtre | Açıklama |
+|--------|-------------|
+| **Çevrimdışı düğümleri gizle** | Yalnızca son 2 saat içinde duyulan düğümleri gösterir |
+| **Yalnızca doğrudan düğümleri göster** | Yalnızca düğümünüzün LoRa üzerinden doğrudan duyduğu, aralarında hiç atlama olmayan düğümleri gösterir. MQTT üzerinden duyulan düğümler hariç tutulur |
+| **Bilinmeyenleri dahil et** | Henüz kullanıcı bilgisi göndermemiş düğümleri gösterir. **Varsayılan olarak açıktır**, böylece bilgisi gelmeden önce duyulan bir düğüm görünür kalır; bunlar eksik olduğunu belirten bir rozet taşır ve kullanıcı bilgisi açık anahtar getirene kadar doğrudan mesaj alamaz; düğümünüz lisanslı değilse. Lisanslı bir düğüm ancak bu durumda mesajı kabul eder |
+| **Altyapıyı hariç tut** | Altyapı rolündeki düğümleri gizler (Router, Router Late, Client Base ve eski Repeater düğümleri) ve rolü ne olursa olsun mesaj alamayan her düğümü |
+| **MQTT'yi hariç tut** | Yalnızca MQTT internet köprüsü üzerinden duyulan düğümleri gizler |
+| **Duyulmamış düğümleri gizle** | Düğümünüzün LoRa ayarları değiştiğinden beri duymadığı düğümleri gizler. Varsayılan olarak kapalıdır ve düğümünüz firmware 2.8.1 ya da daha yeni çalışmadıkça bir etkisi yoktur |
+| **Yalnızca imzalı** | Yalnızca düğümünüzün imzalı yayınlarını gerçekten duyduğu ve doğruladığı düğümleri gösterir. Simgeden daha katıdır: 2.8 üzerindeki bir düğüm, imzalı bir yayın gelmeden önce firmware sürümüne göre imzalı görünür; eski firmware'de yüz yüze doğrulanmış bir kişi ise hiç imzalı değildir |
+| **Yalnızca şifreli** | Şifreli doğrudan mesajın ihtiyaç duyduğu, eşleşen açık anahtarı kayıtlı düğümleri gösterir. Anahtar uyuşmazlığı olan düğüm hariç tutulur |
+| **Yalnızca yok sayılan düğümleri göster** | Listeyi yok saydığınız düğümlerle değiştirir. Bu açıkken diğer tüm düğümler gizlenir ve listenin üstünde sizi geri götüren bir şerit görünür |
 
-![Node detail section](../../assets/screenshots/nodes_detail_section.png)
+### Mevcut ayarlarınızda duyulmayan düğümler
 
-Inline status indicators show key metrics at a glance:
+Düğümünüzün LoRa ayarları değiştiğinde — farklı bir önayar, bölge ya da frekans aralığı — eski ayarlarla
+duyulan düğümler listede kalır ama artık ulaşılamaz. Firmware 2.8.1 ya da daha yenisinde
+uygulama bu düğümleri turuncu son duyulma zamanı ve üstü çizili sinyal simgesiyle işaretler; listenin
+üstünde ise şu şeridi gösterir: **N düğüm mevcut LoRa ayarlarınızda duyulmadı**. Bu sayı
+favorilerinizi, kendi düğümünüzü ve yalnızca MQTT üzerinden duyulan düğümleri dışarıda bırakır.
 
-| Indicator      | Screenshot                                                    |
-| -------------- | ------------------------------------------------------------- |
-| Signal quality | ![Signal](../../assets/screenshots/nodes_signal_info.png)     |
-| Battery level  | ![Battery](../../assets/screenshots/nodes_battery_info.png)   |
-| Hop count      | ![Hops](../../assets/screenshots/nodes_hops_info.png)         |
-| Son duyulma    | ![Last heard](../../assets/screenshots/nodes_last_heard.png)  |
-| Mesafe         | ![Distance](../../assets/screenshots/nodes_distance_info.png) |
+Şerit iki işlem sunar:
 
-### Hardware support status
+- **Koru** şeridi kapatır ve her düğümü yerinde bırakır. Uygulama bu düğümlerin her biri için seçimi
+  hatırlar, bu yüzden şerit yalnızca korunmamış düğümler için geri gelir. Korunan bir düğüm düğümünüz
+  tarafından yeniden duyulursa unutulur ve ayarlar sonra yeniden değiştiğinde yeniden sayılır.
+- **Kaldır** onay ister, sonra şeridin saydığı her düğümü siler.
 
-When a node's hardware is recognized, the detail view names the device and marks its support status, taken from the MT_SW device registry rather than the app:
+**Kaldır** toplu bir silme işlemidir ve geri alınamaz; bu nedenle eski ayarlara dönmeyi düşünüyorsanız
+**Koru**'yu kullanın. Kaldırılan düğümler, düğümünüz onları yeniden duyarsa tekrar görünür.
 
-| Mark                                 | Meaning                                                                                                                                         |
-| ------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| Rosette (green)   | **Supported** — hardware the MT_SW project actively supports                                                                               |
-| Wrench (sky blue) | **Independent maker hardware** — built and tested by an independent maker, shown as its own rung whether or not the project has promoted it yet |
-| Unverified (red)  | **Supported by the community** — hardware the project does not actively support, including legacy boards                                 |
+**Duyulmamış düğümleri gizle** filtresi, hiçbir şeyi silmeden aynı gizlemeyi yapar.
 
-The label always accompanies the mark, so the status is never conveyed by color alone.
+### Sıralama seçenekleri
 
-### 3D device model
+| Sıralama | Açıklama |
+|------|-------------|
+| **Son duyulma** | En son duyulan düğümler önce |
+| **A-Z** | Düğümün uzun adına göre |
+| **Mesafe** | En yakın düğümler önce (konum paylaşımı gerektirir) |
+| **Atlama sayısı** | En az yönlendirme atlaması olanlar önce |
+| **Kanal** | Kanal dizinine göre gruplanmış |
+| **MQTT üzerinden** | MQTT ile düğüm tarafından duyulanlara göre gruplanmış |
+| **Favori üzerinden** (varsayılan) | Önce favori düğümler, sonra diğerleri |
 
-When the Meshtastic web flasher has a 3D model of the node's hardware, the device picture on the detail screen carries a 3D badge. Tap it to open the model full screen, where a drag turns it. On Google Play builds, **View in your space** places the model on a real surface at real size through ARCore, and on Android 10 and later the shutter button saves the view to Pictures/MT_SW. FOSS and desktop builds show the model without the AR view.
+## Atlama başına düğümler
 
-The banana button (**Banana for scale**) stands a real-size banana beside the device, in the model viewer and in the AR view. The banana is 185 mm (7.3 in) tall, so it shows how big the device is. It is off each time you open the model.
+Düğüm listesi uygulama çubuğundaki atlama histogramı simgesine dokunarak **Atlama başına düğümler** grafiğini açın; bu, her atlama mesafesinde kaç düğüm olduğunu gösteren bir çubuk grafiktir (0 = doğrudan, 1 = bir yönlendirici uzakta, vb.). Grafiği son duyulma aralığına göre süzün — **Tümü**, **1 Saat**, **8 Saat** ya da **24 Saat** — böylece son bir saati daha uzun bir dönemle karşılaştırabilir ve yerel ağınızın ne kadar yoğun ve yayılmış olduğunu ölçebilirsiniz.
 
-On an Android XR headset, the Google Play build's **View in your space** stands the model in the room beside the app, at real size. The banana comes with it when it is on. Pinch and drag the model to move it.
+## Düğüm ayrıntısı
 
-On Android, the model of the node you are connected to shows that node's live screen on its display, in the model viewer, in the AR view and on an Android XR headset. It is the same picture as the [Mirror](debug-logs#mirror) tab, so it needs the same firmware.
+Bir düğüme dokunmak, kapsamlı bilgilerin olduğu ayrıntı görünümünü açar. Ölçümler ve telemetri hakkında tam bilgi için bkz. [Düğüm ölçümleri](node-metrics).
 
-### Device links ("I want one")
+Sinyal kalitesi, modem önayarınıza göre değerlendirilir. Aynı SNR, uzun menzilli bir önayarda iyi, daha hızlı bir önayarda zayıf olabilir. Traceroute ve komşu bilgisi SNR renkleri de bu önayarı kullanır. RSSI metni kendi güç renklerine sahiptir; kalite değerlendirmesini yalnızca gürültü tabanı ölçümü de mevcutsa etkiler.
 
-When a node's hardware is recognized, the detail view shows a collapsible **"I want one"** section linking to places to buy or learn more about that device: the vendor's product page, product variants, and regional marketplace listings (such as AliExpress, Amazon, and supported retailers), filtered to your country. Each link opens through the `msh.to` redirect service. Devices with no matching links don't show the section.
+Ayrıntılar kartında düğümün kısa adı, rolü, durum mesajı, kimlikleri, son duyulma zamanı, atlama sayısı, çalışma süresi, SNR ve RSSI, en son hangi taşıyıcıyla duyulduğu, **Güvenlik** durumu ve açık anahtarı bulunur:
 
-A full, browsable directory of every link is also available at **Settings → Device Links**. The item is hidden while you have Settings open for a remote node.
+![Düğüm ayrıntı bölümü](../../assets/screenshots/nodes_detail_section.png)
 
-Some of these are affiliate links. Both places say so above the links: product links may be affiliate links, and purchases may earn Meshtastic a commission.
+Satır içi durum göstergeleri temel ölçümleri bir bakışta gösterir:
 
-### Remote shell
+| Gösterge | Ekran görüntüsü |
+|-----------|------------|
+| Sinyal kalitesi | ![Sinyal](../../assets/screenshots/nodes_signal_info.png) |
+| Pil seviyesi | ![Pil](../../assets/screenshots/nodes_battery_info.png) |
+| Atlama sayısı | ![Atlamalar](../../assets/screenshots/nodes_hops_info.png) |
+| Son duyulma | ![Son duyulma](../../assets/screenshots/nodes_last_heard.png) |
+| Mesafe | ![Mesafe](../../assets/screenshots/nodes_distance_info.png) |
 
-**Open terminal**, in the node's **Administration** card, opens a shell on a Linux node running `meshtasticd` 2.8.2 or later, carried over the mesh. The node accepts it only from a node whose public key is in its **Security → Admin key** list, the same list remote administration uses. The shell is off unless the node's operator turns it on, with `DMShell: true` under `Security` in its `config.yaml`. The app starts that admin session first if there isn't one, and the card's title shows whether it is active. The row can appear on any `meshtasticd` node before the app knows its firmware version; an older node refuses the shell when it opens. The terminal takes the whole window. If the node never answers, the screen says so after a minute; a node with the shell off answers nothing.
+### Donanım desteği durumu
 
-The mesh carries a few hundred bytes a second, and the terminal is built around that:
+Düğümün donanımı tanındığında, ayrıntı görünümü cihazın adını gösterir ve destek durumunu işaretler. Bu bilgi uygulamadan değil, orijinal projenin cihaz kaydından alınır:
 
-- Once the node has echoed the first character of a line, what you type appears **underlined** at the cursor until the node echoes it back. At a prompt that doesn't echo, such as a password, nothing you type is shown; in line mode the command box masks its text and keeps it out of history.
-- The subtitle shows the measured round trip. When the node stops answering, a line at the top of the terminal says how long ago it was last heard.
-- The two rows of extra keys give **ESC**, **TAB**, arrows, **HOME**, **END**, **PGUP** and **PGDN**. **CTRL** and **ALT** are sticky: tap once to apply to the next key, twice to lock, a third time to release. **CTRL** then **c** interrupts a running command. A hardware keyboard's Ctrl and Alt work as usual.
-- **Line mode**, in the **⋮** menu, gives you a command box: each command goes out in one transmission, **↑** and **↓** recall earlier commands without asking the node, and chips offer common commands for a `meshtasticd` host. It is the cheapest way to use the shell on a busy mesh.
-- The **⋮** menu also pastes from the clipboard and changes the text size.
+| İşaret | Anlamı |
+| --- | --- |
+| Rozet (yeşil) | **Desteklenen** — orijinal projenin aktif olarak desteklediği donanım |
+| Anahtar (gök mavisi) | **Bağımsız üretici donanımı** — bağımsız bir üretici tarafından yapılmış ve test edilmiş; proje onu henüz öne çıkarmış olsun ya da olmasın kendi basamağında gösterilir |
+| Doğrulanmamış (kırmızı) | **Topluluk tarafından desteklenen** — projenin aktif olarak desteklemediği donanım, eski kartlar dahil |
 
-Color, progress lines and `clear` display as they would in a desktop terminal. Full-screen programs such as `vi` or `top` redraw the whole screen for each key, which the mesh cannot carry, so the terminal shows a notice instead.
+Etiket her zaman işaretin yanında durur; böylece durum yalnızca renkle aktarılmaz.
 
-## When no nodes appear
+### 3B cihaz modeli
 
-The list stays empty until your node hears another node.
+Meshtastic web yükleyicisinde düğümün donanımının 3B modeli olduğunda, ayrıntı ekranındaki cihaz resmi bir 3B rozeti taşır. Modeli tam ekran açmak için dokunun; burada sürükleyerek döndürebilirsiniz. Google Play sürümlerinde **Kendi alanında görüntüle** modeli ARCore ile gerçek bir yüzeye, gerçek boyutta yerleştirir; Android 10 ve üzerinde deklanşör düğmesi görünümü Resimler/MT_SW klasörüne kaydeder. FOSS ve masaüstü sürümleri modeli AR görünümü olmadan gösterir.
 
-- **No device connected** — the app isn't connected to a node. See [Connections](connections).
-- **Searching for nodes** — the node is connected and listening, but nothing has arrived yet. Check that its region and modem preset match the mesh around you, and leave **Include unknown** on so a node that hasn't yet sent its name still appears. See [Settings — Radio & User](settings-radio-user).
-- A node you expect is missing — check the filter toggles. **Only show direct nodes**, **Exclude MQTT**, and **Exclude infrastructure** each hide a whole category of node.
+Muz düğmesi (**Ölçek için muz**), cihazın yanına gerçek boyutta bir muz koyar; hem model görüntüleyicide hem AR görünümünde. Muz 185 mm (7,3 inç) yüksekliğindedir, böylece cihazın ne kadar büyük olduğunu gösterir. Modeli her açtığınızda kapalıdır.
 
-## Related Topics
+### Cihaz bağlantıları ("Bir tane istiyorum")
 
-- [Node Metrics](node-metrics) — detailed telemetry dashboards for each node
-- [Messages & Channels](messages-and-channels) — send a direct message to a node
-- [Map & Waypoints](map-and-waypoints) — view node positions geographically
-- [Local Mesh Discovery](discovery) — traceroute and neighbor info for topology exploration
-- [Signal Meter](signal-meter) — understand what the signal bars mean
+Düğümün donanımı tanındığında, ayrıntı görünümünde daraltılabilir bir **"Bir tane istiyorum"** bölümü görünür; bu bölüm o cihazı satın alabileceğiniz ya da hakkında daha fazla bilgi edinebileceğiniz yerlere bağlantı verir: satıcının ürün sayfası, ürün çeşitleri ve ülkenize göre süzülmüş bölgesel pazar yeri ilanları (AliExpress, Amazon ve desteklenen satıcılar gibi). Her bağlantı `msh.to` yönlendirme servisi üzerinden açılır. Eşleşen bağlantısı olmayan cihazlarda bu bölüm görünmez.
+
+Her bağlantının tam ve taranabilir dizini **Ayarlar → Cihaz bağlantıları** altında da bulunur. Bu öğe, uzak bir düğüm için Ayarlar açıkken gizlenir.
+
+Bazı bağlantılar ortaklık (affiliate) bağlantılarıdır. Bunu her iki yer de bağlantıların üstünde belirtir: ürün bağlantıları ortaklık bağlantısı olabilir ve satın alımlar Meshtastic'e komisyon kazandırabilir.
+
+### Uzak kabuk
+
+Düğümün **Yönetim** kartındaki **Terminali aç**, `meshtasticd` 2.8.2 ya da daha yeni çalışan bir Linux düğümünde, ağ üzerinden taşınan bir kabuk açar. Düğüm bunu yalnızca **Güvenlik → Yönetici anahtarı** listesinde açık anahtarı bulunan bir düğümden kabul eder; uzak yönetimin kullandığı liste de budur. Kabuk, düğümün işletmecisi `config.yaml` dosyasında `Security` altında `DMShell: true` ile açmadıkça kapalıdır. Uygulama, yoksa önce bir yönetici oturumu başlatır ve kartın başlığı bunun etkin olup olmadığını gösterir. Satır, uygulama düğümün firmware sürümünü bilmeden önce herhangi bir `meshtasticd` düğümünde görünebilir; eski bir düğüm kabuğu açılırken reddeder. Terminal pencerenin tamamını kaplar. Düğüm hiç yanıt vermezse, ekran bir dakika sonra bunu söyler; kabuğu kapalı olan düğüm hiç yanıt vermez.
+
+Ağ saniyede birkaç yüz bayt taşır ve terminal buna göre tasarlanmıştır:
+
+- Düğüm bir satırın ilk karakterini yankıladıktan sonra, yazdıklarınız imlecin yanında düğüm onları geri yankılayana kadar **altı çizili** görünür. Yankı yapmayan bir istemde, örneğin parolada, yazdığınız hiçbir şey gösterilmez; satır modunda komut kutusu metnini gizler ve geçmişe kaydetmez.
+- Alt başlık ölçülen gidiş-dönüş süresini gösterir. Düğüm yanıt vermeyi bıraktığında, terminalin üstündeki bir satır son duyulduğu zamanı söyler.
+- İki satır ek tuş, **ESC**, **TAB**, oklar, **HOME**, **END**, **PGUP** ve **PGDN** sunar. **CTRL** ve **ALT** yapışkandır: bir kez dokunursanız bir sonraki tuşa uygulanır, iki kez dokunursanız kilitlenir, üçüncü kez dokunursanız bırakılır. Çalışan bir komutu kesmek için **CTRL** ardından **c**'ye basın. Donanım klavyesinin Ctrl ve Alt tuşları normal çalışır.
+- **⋮** menüsündeki **Satır modu** size bir komut kutusu verir: her komut tek bir iletimle gönderilir, **↑** ve **↓** düğüme sormadan önceki komutları geri çağırır ve çipler bir `meshtasticd` sunucusu için yaygın komutları önerir. Yoğun bir ağda kabuğu kullanmanın en ucuz yoludur.
+- **⋮** menüsü ayrıca panodan yapıştırmayı ve yazı boyutunu değiştirmeyi sağlar.
+
+Renkler, ilerleme satırları ve `clear` masaüstü terminalindeki gibi görünür. `vi` ya da `top` gibi tam ekran programlar her tuşta tüm ekranı yeniden çizer; ağ bunu taşıyamaz, bu yüzden terminal bunun yerine bir uyarı gösterir.
+
+## Hiç düğüm görünmüyorsa
+
+Düğümünüz başka bir düğümü duyana kadar liste boş kalır.
+
+- **Cihaz bağlı değil** — uygulama bir düğüme bağlı değil. Bkz. [Bağlantılar](connections).
+- **Düğümler aranıyor** — düğüm bağlı ve dinliyor, ama henüz bir şey gelmedi. Bölgesinin ve modem önayarının çevrenizdeki ağla eşleştiğini kontrol edin ve **Bilinmeyenleri dahil et** seçeneğini açık bırakın; böylece adını henüz göndermemiş bir düğüm yine görünür. Bkz. [Ayarlar — Cihaz ve Kullanıcı](settings-radio-user).
+- Beklediğiniz bir düğüm eksik — filtre anahtarlarını kontrol edin. **Yalnızca doğrudan düğümleri göster**, **MQTT'yi hariç tut** ve **Altyapıyı hariç tut** her biri bir düğüm kategorisinin tamamını gizler.
+
+## İlgili konular
+
+- [Düğüm ölçümleri](node-metrics) — her düğüm için ayrıntılı telemetri panoları
+- [Mesajlar ve kanallar](messages-and-channels) — bir düğüme doğrudan mesaj gönderme
+- [Harita ve noktalar](map-and-waypoints) — düğüm konumlarını coğrafi olarak görme
+- [Yerel ağ keşfi](discovery) — topoloji keşfi için rota izleme ve komşu bilgisi
+- [Sinyal ölçer](signal-meter) — sinyal çubuklarının ne anlama geldiğini anlama

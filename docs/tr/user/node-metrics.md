@@ -1,8 +1,8 @@
 ---
-title: Node Metrics
-parent: User Guide
+title: Düğüm ölçümleri
+parent: Kullanım Kılavuzu
 nav_order: 5
-last_updated: 2026-12-03
+last_updated: 2026-11-20
 description: Telemetry dashboards for each mesh node — device health, environment sensors, air quality, signal quality, power, traceroute, and position history.
 aliases:
   - metrics
@@ -11,203 +11,203 @@ aliases:
   - signal
 ---
 
-# Node Metrics
+# Düğüm ölçümleri
 
-The node detail screen provides comprehensive telemetry and metrics for each node on your mesh.
+Düğüm ayrıntı ekranı, mesh'inizdeki her düğüm için kapsamlı telemetri ve ölçümler sunar.
 
-## Viewing Metrics
+## Ölçümleri görüntüleme
 
-1. Navigate to **Nodes**.
-2. Tap the node you want to inspect.
-3. Scroll to the **Telemetry** section and find the category you want — **Signal Quality**, **Device Metrics**, **Environment Metrics**, **Air-Quality Metrics**, **Power Metrics**, **Position**, and the rest.
-4. Tap the refresh button on a row to ask the node for a fresh reading. The chart button beside it opens that category's history, and appears once the node has reported that kind of telemetry.
+1. **Düğümler** bölümüne gidin.
+2. İncelemek istediğiniz düğüme dokunun.
+3. **Telemetri** bölümüne kaydırın ve istediğiniz kategoriyi bulun — **Sinyal kalitesi**, **Cihaz ölçümleri**, **Çevre ölçümleri**, **Hava kalitesi ölçümleri**, **Güç ölçümleri**, **Konum** ve diğerleri.
+4. Bir satırdaki yenileme düğmesine dokunarak düğümden taze bir okuma isteyin. Yanındaki grafik düğmesi, o kategorinin geçmişini açar ve düğüm o tür telemetriyi bildirdikten sonra görünür.
 
-![Node detail — local device](../../assets/screenshots/nodes_detail_local.png)
+![Düğüm ayrıntısı — yerel cihaz](../../assets/screenshots/nodes_detail_local.png)
 
-The **Position** row expands to show location data for nodes that share GPS:
+**Konum** satırı, GPS paylaşan düğümler için konum verisini açar:
 
-![Position inline content](../../assets/screenshots/nodes_position.png)
+![Konum satır içi içerik](../../assets/screenshots/nodes_position.png)
 
-> ℹ️ **Note:** Metrics are only available when they have been reported by the remote node. Metrics update at intervals configured on each node's telemetry settings.
+> ℹ️ **Not:** Ölçümler yalnızca uzak düğüm tarafından bildirildiğinde kullanılabilir. Ölçümler, her düğümün telemetri ayarlarında yapılandırılmış aralıklarla güncellenir.
 
-## Device Metrics
+## Cihaz ölçümleri
 
-Basic operating information reported by each node:
+Her düğümün bildirdiği temel çalışma bilgileri:
 
-| Metric         | Açıklaması                                               |
-| -------------- | -------------------------------------------------------- |
-| Battery Level  | Current battery percentage                               |
-| Voltaj         | Battery voltage reading                                  |
-| ChUtil         | Percentage of local airtime in use                       |
-| AirUtil        | Percentage of the last hour this node spent transmitting |
-| Çalışma Süresi | Time since last reboot                                   |
+| Ölçüm | Açıklama |
+|--------|-------------|
+| Pil seviyesi | Geçerli pil yüzdesi |
+| Gerilim | Pil gerilim okuması |
+| ChUtil | Yerel hava süresinin kullanım yüzdesi |
+| AirUtil | Bu düğümün son bir saatin ne kadarını iletimde geçirdiğinin yüzdesi |
+| Çalışma süresi | Son yeniden başlatmadan bu yana geçen süre |
 
-Device Metrics has no cards on the node detail screen. Use the chart button on its row to open the Device Metrics screen, where battery level, voltage, ChUtil, and AirUtil are plotted over time and every reading — uptime included — is listed with its timestamp underneath. Pick a time frame at the top of the screen, and use the save icon in the app bar to export the visible history as CSV.
+Cihaz ölçümlerinin düğüm ayrıntı ekranında kartı yoktur. Satırındaki grafik düğmesini kullanarak Cihaz ölçümleri ekranını açın; burada pil seviyesi, gerilim, ChUtil ve AirUtil zaman içinde çizilir ve her okuma — çalışma süresi dahil — altında zaman damgasıyla listelenir. Ekranın üstünden bir zaman aralığı seçin ve görünür geçmişi CSV olarak dışa aktarmak için uygulama çubuğundaki kaydet simgesini kullanın.
 
-> 💡 **Tip:** Where a category does show cards — Environment, Air Quality, and Power — touch & hold a card to copy its value to the clipboard. On a chart screen, pinch to zoom the time axis.
+> 💡 **İpucu:** Ortam, Hava kalitesi ve Güç gibi kartların gösterildiği kategorilerde, bir kartın değerini panoya kopyalamak için kartı basılı tutun. Bir grafik ekranında zaman eksenini yakınlaştırmak için iki parmakla çimdikleyin.
 
-## Environment Metrics
+## Ortam ölçümleri
 
-Environmental sensor data (requires compatible hardware):
+Çevre sensörü verileri (uyumlu donanım gerektirir):
 
-| Metric                               | Sensor Examples       |
-| ------------------------------------ | --------------------- |
-| Sıcaklık                             | BME280, BME680, SHT31 |
-| Nem                                  | BME280, BME680, SHT31 |
-| Barometrik Basınç                    | BME280, BMP280        |
-| Gaz Direnci                          | BME680                |
-| IAQ (Air Quality) | BME680                |
+| Ölçüm | Örnek sensörler |
+|--------|-----------------|
+| Sıcaklık | BME280, BME680, SHT31 |
+| Nem | BME280, BME680, SHT31 |
+| Barometrik basınç | BME280, BMP280 |
+| Gaz direnci | BME680 |
+| IAQ (Hava kalitesi) | BME680 |
 
-Environment metrics are charted over time, one chart per unit, stacked: temperature, humidity, pressure, and each other reading the node reports get their own chart with the unit on the Y axis. Humidity and soil moisture run from 0 to 100%. A unit with no data gets no chart.
+Ortam ölçümleri zaman içinde grafiğe dökülür; birim başına bir grafik, üst üste yığılmış olarak: sıcaklık, nem, basınç ve düğümün bildirdiği her diğer okuma kendi grafiğini alır ve Y ekseninde birimi gösterir. Nem ve toprak nemi 0 ile 100% arasında çalışır. Verisi olmayan bir birim için grafik oluşturulmaz.
 
-The BME680 **IAQ (Indoor Air Quality)** index is a single 0–500+ value derived from gas resistance, shown against a seven-band scale. Each band has a color and a label:
+BME680 **IAQ (İç Hava Kalitesi)** indeksi, gaz direncinden türetilen tek bir 0–500+ değeridir ve yedi bantlık bir ölçekte gösterilir. Her bandın bir rengi ve bir etiketi vardır:
 
-| IAQ        | Label               |
-| ---------- | ------------------- |
-| 0–50       | Excellent           |
-| 51–100     | İyi                 |
-| 101–150    | Lightly Polluted    |
-| 151–200    | Moderately Polluted |
-| 201–250    | Heavily Polluted    |
-| 251–350    | Severely Polluted   |
-| 351 and up | Extremely Polluted  |
+| IAQ | Etiket |
+|-----|-------|
+| 0–50 | Mükemmel |
+| 51–100 | İyi |
+| 101–150 | Hafif kirli |
+| 151–200 | Orta derecede kirli |
+| 201–250 | Yoğun kirli |
+| 251–350 | Ciddi derecede kirli |
+| 351 ve üzeri | Aşırı derecede kirli |
 
-On a node's detail screen the **IAQ** tile leads the environment readings. It shows the value with its band label, such as **120 (Lightly Polluted)**, in the band's color, with a gradient bar marking where the value falls on the scale. Tap it to open the legend.
+Düğümün ayrıntı ekranında **IAQ** kutucuğu, ortam okumalarının başında yer alır. Değeri bandının etiketiyle birlikte gösterir, örneğin **120 (Hafif kirli)**, bandın renginde; değerin ölçekte nerede durduğunu gösteren bir gradyan çubuğuyla birlikte. Açıklamayı görmek için dokunun.
 
-![IAQ legend listing the seven bands with their colors](../../assets/screenshots/node-metrics_iaq_scale.png)
+![Yedi bandı renkleriyle listeleyen IAQ açıklaması](../../assets/screenshots/node-metrics_iaq_scale.png)
 
-> 💡 **Tip:** Environment metrics require a sensor connected to the remote node. Not all nodes report environmental data. See [Telemetry & Sensors](telemetry-and-sensors) for a full list of supported sensors.
+> 💡 **İpucu:** Ortam ölçümleri, uzak düğüme bağlı bir sensör gerektirir. Her düğüm çevre verisi bildirmez. Desteklenen sensörlerin tam listesi için [Telemetri ve sensörler](telemetry-and-sensors) sayfasına bakın.
 
-## Air Quality Metrics
+## Hava kalitesi ölçümleri
 
-Air Quality is a dedicated metrics view for nodes equipped with a particulate-matter, gas index or CO₂ sensor. It is **separate from the BME680 IAQ reading** listed under Environment Metrics — IAQ is a single gas-resistance-derived index, while the Air Quality view charts the particulate, VOC, NOx and CO₂ measurements.
+Hava kalitesi, partikül maddesi, gaz indeksi ya da CO₂ sensörü takılı düğümler için ayrılmış bir ölçüm görünümüdür. Ortam ölçümleri altında listelenen BME680 IAQ okumasından **ayrıdır** — IAQ tek bir gaz direncinden türetilmiş indekstir, Hava kalitesi görünümü ise partikül, VOC, NOx ve CO₂ ölçümlerini çizer.
 
-The indexes come first, then CO₂, then the raw particulate readings: AQI, VOC Index, NOx Index, CO₂, PM2.5, PM1.0, PM10.
+İndeksler önce gelir, sonra CO₂, ardından ham partikül okumaları: AQI, VOC İndeksi, NOx İndeksi, CO₂, PM2.5, PM1.0, PM10.
 
-| Metric                | Unit      | Açıklaması                                                                                                                                                                                                                                                                                      |
-| --------------------- | --------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| AQI                   | EPA index | EPA **NowCast** AQI computed from the node's recent PM2.5 history, with a color-coded severity label and a gradient bar. Readings are averaged per clock hour, as EPA does, and the AQI shows while 2 of the last 3 clock hours have a reading. |
-| VOC Index             | 1–500     | Sensirion VOC index (SGP40, SGP41, SEN5x): **Normal** up to 100, **Moderate** up to 250, **High** up to 400, **Very High** above, with a gradient bar                                                                                                        |
-| NOx Index             | 1–500     | Sensirion NOx index (SGP41, SEN5x): **Normal** up to 20, **Moderate** up to 150, **High** up to 300, **Very High** above, with a gradient bar                                                                                                                |
-| CO₂                   | ppm       | Carbon dioxide concentration                                                                                                                                                                                                                                                                    |
-| PM2.5 | µg/m³     | Particulate matter up to 2.5 microns                                                                                                                                                                                                                                            |
-| PM1.0 | µg/m³     | Particulate matter up to 1.0 micron                                                                                                                                                                                                                                             |
-| PM10                  | µg/m³     | Particulate matter up to 10 microns                                                                                                                                                                                                                                                             |
-| CO₂ temperature       | °C / °F   | Temperature reported by the CO₂ sensor itself (e.g. SCD4x)                                                                                                                                                                                   |
-| CO₂ humidity          | %         | Relative humidity reported by the CO₂ sensor                                                                                                                                                                                                                                                    |
+| Ölçüm | Birim | Açıklama |
+|--------|------|-------------|
+| AQI | EPA indeksi | Düğümün son PM2.5 geçmişinden hesaplanan EPA **NowCast** AQI; renk kodlu önem etiketi ve gradyan çubukla birlikte. Okumalar EPA'nın yaptığı gibi saat başına ortalanır ve AQI, son 3 saatin 2'sinde okuma olduğunda gösterilir. |
+| VOC İndeksi | 1–500 | Sensirion VOC indeksi (SGP40, SGP41, SEN5x): 100'e kadar **Normal**, 250'ye kadar **Orta**, 400'e kadar **Yüksek**, bunun üzeri **Çok yüksek**, gradyan çubukla birlikte |
+| NOx İndeksi | 1–500 | Sensirion NOx indeksi (SGP41, SEN5x): 20'ye kadar **Normal**, 150'ye kadar **Orta**, 300'e kadar **Yüksek**, bunun üzeri **Çok yüksek**, gradyan çubukla birlikte |
+| CO₂ | ppm | Karbondioksit konsantrasyonu |
+| PM2.5 | µg/m³ | 2,5 mikrona kadar partikül maddesi |
+| PM1.0 | µg/m³ | 1,0 mikrona kadar partikül maddesi |
+| PM10 | µg/m³ | 10 mikrona kadar partikül maddesi |
+| CO₂ sıcaklığı | °C / °F | CO₂ sensörünün kendisinin bildirdiği sıcaklık (ör. SCD4x) |
+| CO₂ nemi | % | CO₂ sensörünün bildirdiği bağıl nem |
 
-CO₂ readings are color-coded by severity so you can read air quality at a glance:
+CO₂ okumaları, hava kalitesini bir bakışta okuyabilmeniz için önem derecesine göre renklendirilir:
 
-| Band     | CO₂ Range (ppm) | Color    |
-| -------- | ---------------------------------- | -------- |
-| İyi      | < 1000    | Yeşil    |
-| Stuffy   | < 2000    | Amber    |
-| Poor     | < 5000    | Orange   |
-| Unsafe   | < 30000   | Kırmızı  |
-| Evacuate | ≥ 30000                            | Dark red |
+| Bant | CO₂ aralığı (ppm) | Renk |
+|------|-----------------|-------|
+| İyi | < 1000 | Yeşil |
+| Havasız | < 2000 | Kehribar |
+| Kötü | < 5000 | Turuncu |
+| Güvensiz | < 30000 | Kırmızı |
+| Tahliye | ≥ 30000 | Koyu kırmızı |
 
-![Air quality readings with color-coded CO₂ severity](../../assets/screenshots/node-metrics_air_quality.png)
+![CO₂ önem derecesi renk kodlu hava kalitesi okumaları](../../assets/screenshots/node-metrics_air_quality.png)
 
-The **Air-Quality Metrics** row is always listed on the node detail screen; its chart button appears once the node has reported air-quality telemetry. From the Air Quality view you can:
+**Hava kalitesi ölçümleri** satırı, düğüm ayrıntı ekranında her zaman listelenir; grafik düğmesi, düğüm hava kalitesi telemetrisi bildirdikten sonra görünür. Hava kalitesi görünümünden şunları yapabilirsiniz:
 
-- Select a **time frame** for the charts. Particulate readings share one axis scaled so zero readings stay visible, and CO₂ has its own axis on the right so it can't flatten them.
-- Filter with **metric chips** — only metrics that have data are shown. While the log has an AQI, the chart starts on the indexes and CO₂, and the particulate readings stay off the chart and out of the log entries that have an AQI. A chip you turn on or off stays that way the next time you open the view; the Environment chart's legend chips work the same way.
-- Tap the **AQI**, **VOC Index** or **NOx Index** tile on the node's detail screen to open its legend.
-- **Refresh / request** the latest air-quality telemetry.
-- **Export to CSV** for analysis in a spreadsheet.
+- Grafikler için bir **zaman aralığı** seçin. Partikül okumaları, sıfır değerlerin görünür kalması için ölçeklenmiş tek bir eksen paylaşır; CO₂ ise onları düzleştirmemesi için sağdaki kendi ekseninde yer alır.
+- **Metrik çiplerle** filtreleyin — yalnızca verisi olan metrikler gösterilir. Günlükte bir AQI olduğunda grafik indekslerle ve CO₂ ile başlar; partikül okumaları grafikte ve AQI içeren günlük girişlerinin dışında kalır. Açtığınız ya da kapattığınız bir çip, bir sonraki açışınızda da aynı şekilde kalır; Ortam grafiğinin açıklama çipleri de aynı şekilde çalışır.
+- Düğüm ayrıntı ekranındaki **AQI**, **VOC İndeksi** ya da **NOx İndeksi** kutucuğuna dokunarak açıklamasını açın.
+- En son hava kalitesi telemetrisini **yenileyin / isteyin**.
+- Bir elektronik tabloda analiz için **CSV olarak dışa aktarın**.
 
-See [Telemetry & Sensors](telemetry-and-sensors) for supported air-quality hardware.
+Desteklenen hava kalitesi donanımı için [Telemetri ve sensörler](telemetry-and-sensors) sayfasına bakın.
 
-## Sinyal Kalitesi
+## Sinyal kalitesi
 
-Radio signal quality information:
+Radyo sinyal kalitesi bilgisi:
 
-| Metric      | Açıklaması                                                                     |
-| ----------- | ------------------------------------------------------------------------------ |
-| SNR         | Signal-to-Noise Ratio (higher is better)                    |
-| RSSI        | Received Signal Strength Indicator (closer to 0 is better)  |
-| Noise Floor | Local background RF noise in dBm (more negative is quieter) |
+| Ölçüm | Açıklama |
+|--------|-------------|
+| SNR | Sinyal-gürültü oranı (yüksek olması daha iyi) |
+| RSSI | Alınan sinyal gücü göstergesi (0'a yakın olması daha iyi) |
+| Gürültü tabanı | dBm cinsinden yerel arka plan RF gürültüsü (daha negatif olması daha sessiz) |
 
-### Signal Quality Reference
+### Sinyal kalitesi referansı
 
-Signal quality is rated from **SNR relative to your radio's demodulation floor** (its modem preset's, or its spreading factor's on custom LoRa settings), not from fixed thresholds — a given SNR means different things on different presets (for example, −16 dB rates Good on Long Fast but None on Short Fast). When RSSI and a noise-floor reading are both available, the app also rates their difference against the same limit and uses the worse rating. Otherwise, RSSI is display-only. In the table, _limit_ is that SNR limit.
+Sinyal kalitesi, sabit eşiklere göre değil, **etkin LoRa modem ön ayarının demodülasyon tabanına göre SNR'den** derecelendirilir — aynı SNR, farklı ön ayarlarda farklı anlamlara gelir (örneğin −16 dB, Long Fast'te İyi, Short Fast'te ise Yok olarak derecelendirilir). RSSI ve bir gürültü tabanı okuması ikisi de mevcutsa, uygulama ayrıca bunların farkını ön ayar sınırına göre derecelendirir ve daha kötü derecelendirmeyi kullanır. Aksi hâlde RSSI yalnızca görüntüleme amaçlıdır. Tabloda *sınır*, ön ayarın SNR sınırıdır.
 
-| Quality    | Criteria                                                         |
-| ---------- | ---------------------------------------------------------------- |
-| İyi        | SNR above the limit                                              |
-| İdare Eder | less than 5.5 dB below the limit                 |
-| Kötü       | 5.5 dB to 7.5 dB below the limit |
-| Yok        | more than 7.5 dB below the limit                 |
+| Kalite | Ölçüt |
+|---------|----------|
+| İyi | SNR, ön ayarın sınırının üzerinde |
+| Orta | Sınırın 5,5 dB altından az |
+| Kötü | Sınırın 5,5 dB ile 7,5 dB altı arası |
+| Yok | Sınırın 7,5 dB'den fazla altında |
 
-See [Understanding the Signal Meter](signal-meter) for the full explanation.
+Tüm açıklama için [Sinyal ölçerin anlaşılması](signal-meter) sayfasına bakın.
 
-Local Stats from your connected node are also shown in Signal Quality when available. These logs include noise floor, traffic counters, relay counters, online node counts, and uptime. The noise floor chart uses a dashed reference line at −85 dBm to help identify a busy RF environment.
+Bağlı düğümünüzden gelen Yerel İstatistikler de mevcut olduğunda Sinyal kalitesi bölümünde gösterilir. Bu günlükler gürültü tabanını, trafik sayaçlarını, aktarma sayaçlarını, çevrimiçi düğüm sayılarını ve çalışma süresini içerir. Gürültü tabanı grafiği, yoğun bir RF ortamını belirlemeye yardımcı olmak için −85 dBm'de kesik çizgili bir referans çizgisi kullanır.
 
-- **Request** — ask the connected node for a fresh Local Stats telemetry report
-- **Clear** — remove Local Stats logs for that node
-- **Save** — export the visible Local Stats history as CSV
+- **İste** — bağlı düğümden taze bir Yerel İstatistikler telemetri raporu isteyin
+- **Temizle** — o düğüm için Yerel İstatistikler günlüklerini kaldırın
+- **Kaydet** — görünür Yerel İstatistikler geçmişini CSV olarak dışa aktarın
 
-## Power Metrics
+## Güç ölçümleri
 
-Power management telemetry (requires INA sensor or compatible hardware):
+Güç yönetimi telemetrisi (INA sensörü ya da uyumlu donanım gerektirir):
 
-| Metric | Açıklaması                     |
-| ------ | ------------------------------ |
-| Voltaj | Per-channel voltage reading    |
-| Akım   | Per-channel draw, in milliamps |
+| Ölçüm | Açıklama |
+|--------|-------------|
+| Gerilim | Kanal başına gerilim okuması |
+| Akım | Kanal başına çekilen akım, miliamper cinsinden |
 
-The node detail screen shows a card for every channel that reported data, up to eight, under the name you gave the channel or **Channel** _N_. A channel that reported only voltage or only current shows only that reading. The chart button on the **Power Metrics** row opens the chart screen. It lists a chip for every channel that reported data, up to eight, and charts the one you select. Use the label field under the chips to give a channel a name of your own, such as Solar or Battery. The app does not derive a wattage figure from voltage and current.
+Düğüm ayrıntı ekranı, veri bildiren her kanal için — en fazla sekiz — bir kart gösterir; kanala verdiğiniz adla ya da **Kanal** *N* olarak. Yalnızca gerilim ya da yalnızca akım bildiren bir kanal, yalnızca o okumayı gösterir. **Güç ölçümleri** satırındaki grafik düğmesi grafik ekranını açar. Bu ekran, veri bildiren her kanal için bir çip listeler — en fazla sekiz — ve seçtiğiniz kanalı çizer. Çiplerin altındaki etiket alanını kullanarak kanala Güneş ya da Pil gibi kendi adınızı verin. Uygulama gerilim ve akımdan bir watt değeri türetmez.
 
-## Yol izle
+## Traceroute
 
-Traceroute shows the path a message takes through the mesh:
+Traceroute, bir mesajın mesh üzerinden izlediği yolu gösterir:
 
-1. From the node detail screen's **Telemetry** section, tap the refresh button on the **Traceroute** row. You cannot traceroute your own node. The app sends at most one traceroute every 30 seconds, to any node, and **Trace Route** in the node list's touch & hold menu shares that cooldown.
-2. The app sends a traceroute request to the target node. The request reads **Waiting for response** in the history until it settles.
-3. Results show each hop with its SNR.
+1. Düğüm ayrıntı ekranının **Telemetri** bölümünde, **Traceroute** satırındaki yenileme düğmesine dokunun. Kendi düğümünüzü izleyemezsiniz. Uygulama, herhangi bir düğüme en fazla 10 saniyede bir traceroute gönderir; düğüm listesinin basılı tutma menüsündeki **Trace Route** de aynı bekleme süresini paylaşır.
+2. Uygulama, hedef düğüme bir traceroute isteği gönderir. İstek, sonuçlanana kadar geçmişte **Yanıt bekleniyor** olarak görünür.
+3. Sonuçlar, her atlamayı SNR'siyle birlikte gösterir.
 
-The ring on the traceroute button shows the seconds left until the next request is allowed, and the node list's **Trace Route** reads **Trace Route in** _N_ **s** over the same wait.
+Traceroute düğmesindeki halka, bir sonraki isteğe izin verilene kadar kalan saniyeleri gösterir; düğüm listesindeki **Trace Route** aynı bekleme süresi boyunca **Trace Route, N sn içinde** olarak okunur.
 
-### Reading Traceroute Results
+### Traceroute sonuçlarını okuma
 
-A traceroute is a round trip, so each saved result carries a hop count in each direction, **Forward Hops** and **Return Hops**, plus the **Round Trip** time in seconds. A result marked **Direct** reached the target with no relay in between. Tap a result to read the route traced toward the destination and the route traced back to you, with the SNR of every hop. That view offers **View on map**, which draws the same path with the route toward the destination solid and the route back to you dashed, as long as the start and destination nodes have both shared a position.
+Traceroute gidiş-dönüş bir işlemdir; bu nedenle kaydedilen her sonuç, her yön için bir atlama sayısı — **İleri atlamalar** ve **Dönüş atlamaları** — ile saniye cinsinden **Gidiş-dönüş** süresini taşır. **Doğrudan** işaretli bir sonuç, hedefe arada hiçbir aktarıcı olmadan ulaşmıştır. Bir sonuca dokunarak hedefe doğru izlenen yolu ve size dönen yolu, her atlamanın SNR'siyle birlikte okuyabilirsiniz. Bu görünüm **Haritada göster** seçeneğini sunar; başlangıç ve hedef düğümler ikisi de bir konum paylaşmışsa, hedefe giden yolu düz, size dönen yolu kesikli çizgiyle gösterir.
 
-A relay that didn't record itself in the route shows as **Unknown hop**, and a relay your node has no record of shows as its node ID, such as `!a1b2c3d4`. A hop whose node was last heard over MQTT is marked `(MQTT)`.
+Rotaya kendini kaydetmemiş bir aktarıcı **Bilinmeyen atlama** olarak görünür; bu uygulamanın hiç kaydını tutmadığı bir aktarıcı ise düğüm kimliği olarak görünür, örneğin `!a1b2c3d4`. Son görüldüğü MQTT üzerinden olan bir atlama `(MQTT)` ile işaretlenir.
 
-The history also keeps traceroutes this app didn't request:
+Geçmiş, bu uygulamanın istemediği traceroute'ları da tutar:
 
-- **Observed** marks a response from this node to a request made elsewhere, such as one started from your node's own screen. It has hop counts but no round-trip time, and its points on the chart are hollow rings.
-- **Traced by** _node_ marks a traceroute that node ran to yours. It shows the inbound route with the SNR of each hop, but no return route, no round-trip time, and no map, and it stays off the chart.
+- **Gözlemlendi** bu düğümden, başka bir yerde yapılan bir isteğe verilen yanıtı işaretler — örneğin düğümünüzün kendi ekranından başlatılan bir istek. Atlama sayıları vardır ama gidiş-dönüş süresi yoktur ve grafikteki noktaları içi boş halkalardır.
+- **İzleyen: *düğüm*** o düğümün sizinkine yaptığı bir traceroute'u işaretler. Her atlamanın SNR'siyle birlikte gelen rotayı gösterir, ama dönüş rotası, gidiş-dönüş süresi ve harita yoktur ve grafikte yer almaz.
 
-A result marked **No Response** means the target didn't answer within two minutes, or the mesh reported that the request couldn't be delivered. The target may be out of range, asleep, or configured not to reply. Wait for the 30-second cooldown to clear and try again; if it keeps failing, send a direct message first to confirm the node is reachable at all.
+**Yanıt yok** işaretli bir sonuç, hedefin iki dakika içinde yanıt vermediğini ya da mesh'in isteğin iletilemediğini bildirdiği anlamına gelir. Hedef menzil dışında, uykuda ya da yanıt vermeyecek şekilde yapılandırılmış olabilir. 10 saniyelik bekleme süresinin geçmesini bekleyin ve yeniden deneyin; hâlâ başarısız oluyorsa, önce düğümün gerçekten ulaşılabilir olduğunu doğrulamak için doğrudan bir mesaj gönderin.
 
-A result marked **Rate limited** means your node refused the request because it sends one traceroute every 30 seconds. Wait for the cooldown and try again.
+**Hız sınırlı** işaretli bir sonuç, düğümünüzün isteği reddettiği anlamına gelir, çünkü her 10 saniyede yalnızca bir traceroute gönderir. Bekleme süresinin geçmesini bekleyip yeniden deneyin.
 
-## Konum Kayıtları
+## Konum günlüğü
 
-The chart button on the **Position** row opens the node's position history: its track on a map, and a list of every position report with latitude, longitude, satellites in view, altitude, speed, heading, and timestamp. From the app bar you can:
+**Konum** satırındaki grafik düğmesi, düğümün konum geçmişini açar: haritadaki izi ve her konum raporunun enlem, boylam, görünen uydu sayısı, yükseklik, hız, yön ve zaman damgasını içeren bir listesi. Uygulama çubuğundan şunları yapabilirsiniz:
 
-- **Export GPX** to save the track as a GPX file. Reports without a GPS fix are left out.
-- Save the list as CSV.
-- **Clear** the recorded track, after a confirmation. This can't be undone.
-- Ask a remote node for a fresh position.
+- İzi GPX dosyası olarak kaydetmek için **GPX dışa aktar**. GPS sinyali olmayan raporlar dışarıda bırakılır.
+- Listeyi CSV olarak kaydedin.
+- Kaydedilen izi **Temizle** — onaydan sonra. Bu işlem geri alınamaz.
+- Uzak bir düğümden taze bir konum isteyin.
 
-## Komşu Bilgisi
+## Komşu bilgisi
 
-Shows which nodes a given node can directly hear, useful for understanding mesh topology. The **Neighbor Info** row appears once that node's neighbor list has reached the app, or while the module is on for your connected node. Its log charts the neighbor count and mean SNR of each report, and lists each report and each request that got no answer. See [Local Mesh Discovery](discovery#neighbor-info) for turning the module on.
+Belirli bir düğümün doğrudan neleri duyabildiğini gösterir; mesh topolojisini anlamak için faydalıdır. **Komşu bilgisi** satırı, o düğümün komşu listesi uygulamaya ulaştığında ya da modül bağlı düğümünüzde açık olduğunda görünür. Günlüğü, her raporun komşu sayısını ve ortalama SNR'sini grafiğe döker ve her raporu ile yanıt gelmeyen her isteği listeler. Modülü açmak için [Yerel Mesh Keşfi](discovery#neighbor-info) sayfasına bakın.
 
-## Sunucu Ölçümleri
+## Ana bilgisayar ölçümleri
 
-Nodes that run MT_SW on a Linux host, such as a Raspberry Pi, report the host's own health — free memory, free disk space, one-, five-, and fifteen-minute load averages, and how long the host has been up. The **Host Metrics** row is always listed; its chart button appears once a node has reported them.
+Linux ana bilgisayarında, örneğin bir Raspberry Pi'de MT_SW çalıştıran düğümler, ana bilgisayarın kendi sağlığını bildirir — boş bellek, boş disk alanı, bir, beş ve on beş dakikalık yük ortalamaları ve ana bilgisayarın ne kadardır açık olduğu. **Ana bilgisayar ölçümleri** satırı her zaman listelenir; grafik düğmesi, bir düğüm bunları bildirdikten sonra görünür.
 
-## PAX Metrics
+## PAX ölçümleri
 
-A node running the PAX counter module reports how many Wi-Fi and Bluetooth devices it saw nearby, as a crowd-size estimate, and charts the two counts alongside their total. The **PAX Metrics** row is always listed; its chart button appears once a node has reported them. The counts are of devices, not people.
+PAX sayacı modülü çalıştıran bir düğüm, yakınında gördüğü Wi-Fi ve Bluetooth cihazlarının sayısını kalabalık büyüklüğü tahmini olarak bildirir ve iki sayıyı toplamlarıyla birlikte grafiğe döker. **PAX ölçümleri** satırı her zaman listelenir; grafik düğmesi, bir düğüm bunları bildirdikten sonra görünür. Sayılar cihazların sayısıdır, kişilerin değil.
 
-## Related Topics
+## İlgili konular
 
-- [Nodes](nodes) — node list, filtering, and sorting
-- [Telemetry & Sensors](telemetry-and-sensors) — supported sensors and configuration
-- [Signal Meter](signal-meter) — how signal quality is calculated from SNR and RSSI
-- [Local Mesh Discovery](discovery) — traceroute details and neighbor info
-- [Units & Locale](units-and-locale) — temperature, distance, and speed display formats
+- [Düğümler](nodes) — düğüm listesi, filtreleme ve sıralama
+- [Telemetri ve sensörler](telemetry-and-sensors) — desteklenen sensörler ve yapılandırma
+- [Sinyal ölçer](signal-meter) — sinyal kalitesinin SNR ve RSSI'dan nasıl hesaplandığı
+- [Yerel Mesh Keşfi](discovery) — traceroute ayrıntıları ve komşu bilgisi
+- [Birimler ve yerel ayar](units-and-locale) — sıcaklık, mesafe ve hız gösterim biçimleri

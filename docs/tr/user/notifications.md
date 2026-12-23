@@ -1,9 +1,9 @@
 ---
-title: Notifications
-parent: User Guide
+title: Bildirimler
+parent: Kullanım Kılavuzu
 nav_order: 18
 last_updated: 2026-12-22
-description: What each MT_SW notification is for, how to silence one kind without the others, and what you can do from a message notification or a watch.
+description: Her MT_SW bildiriminin ne için olduğunu, yalnızca birini diğerlerini susturmadan nasıl kapatacağınızı ve bir mesaj bildiriminden ya da saatten neler yapabileceğinizi öğrenin.
 aliases:
   - notifications
   - notification-channels
@@ -11,68 +11,75 @@ aliases:
   - smartwatch
 ---
 
-# Notifications
+# Bildirimler
 
-MT_SW posts a notification when something on the mesh needs you while the app is out of sight: a message, a new node, a low battery, or a notice from your node. Each kind is its own Android notification category, so you can silence one and keep the rest.
+MT_SW, uygulama görüş alanınızda değilken ağda bir şey sizi bekliyorsa bildirim gönderir: bir mesaj, yeni bir düğüm, düşük pil ya da düğümünüzden bir uyarı. Her tür ayrı bir Android bildirim kategorisidir; bu yüzden birini susturup diğerlerini açık tutabilirsiniz.
 
-## Notification categories
+## Bildirim kategorileri
 
-To see the categories, tap **App Notifications** in the **Information** section of **Settings**. It opens Android's notification settings for MT_SW, where the categories sit in three groups.
+Kategorileri görmek için **Ayarlar** içindeki **Bilgi** bölümünde **Uygulama bildirimleri** öğesine dokunun. Bu, MT_SW için Android bildirim ayarlarını açar; kategoriler üç grup halinde görünür.
 
-| Group         | Category                                                    | Posted for                                                                      | Tapping it opens                                          |
-| ------------- | ----------------------------------------------------------- | ------------------------------------------------------------------------------- | --------------------------------------------------------- |
-| Mesajlar      | Direct message notifications                                | A message sent directly to you                                                  | The conversation                                          |
-| Mesajlar      | Broadcast message notifications                             | A message on one of your channels                                               | The channel                                               |
-| Mesajlar      | Reaction notifications                                      | An emoji reaction to a message in one of your conversations                     | The conversation                                          |
-| Mesajlar      | Waypoint notifications                                      | A waypoint shared on the mesh, or a geofence crossing                           | The waypoint on the map                                   |
-| Mesajlar      | Uyarı bildirimleri                                          | A critical alert from a node                                                    | The conversation                                          |
-| Amatör Telsiz | Yeni düğüm bildirimleri                                     | A node heard for the first time                                                 | The node's details, or the node list when several are new |
-| Amatör Telsiz | Mesh invitation notifications                               | An invitation to join a nearby mesh                                             | Local Mesh Discovery                                      |
-| Amatör Telsiz | Düşük pil bildirimleri (favori düğümler) | A favorite node's battery running low                                           | The node's details                                        |
-| Cihaz         | Servis bildirimleri                                         | The connection to your node while the app runs in the background                | The app                                                   |
-| Cihaz         | Düşük pil bildirimleri                                      | Your node's battery running low                                                 | The node's details                                        |
-| Cihaz         | Radio notifications                                         | Notices from your node, such as key verification requests and security warnings | The app                                                   |
-| Cihaz         | Update and connection notifications                         | A firmware update for your node, or a problem reconnecting to it                | Firmware update, or Connections                           |
+iPhone/iPad'de bu satır **Bildirimler (iPhone ayarlarında)** adını taşır ve uygulama sayfasını iPhone Ayarlarında açar. Burada sistem bildirim ayarları (ses, afişler, rozet, kilit ekranı) ve hangi olayların bildirim göstereceğini belirleyen anahtarlar bulunur: doğrudan mesaj, yeni düğümler, düşük pil, tepkiler, yer işaretleri ve uygulama açıkken çalan ses. iPhone ayarlarındaki bir değişiklik hemen geçerli olur; uygulamanın kendisinin yaptığı değişiklikler (örneğin bir etkinlikte yeni düğüm bildirimlerinin otomatik kapanması) da orada görünür.
 
-By default, direct messages, alerts and notices from your node pop up on screen, mesh invitations and the service notification arrive without a sound, and the rest make a sound. Android keeps whatever you change on a category, and the app cannot change it back.
+| Grup | Kategori | Ne için gönderilir | Dokunulunca açılan |
+|---|---|---|---|
+| Mesajlar | Doğrudan mesaj bildirimleri | Doğrudan size gönderilen bir mesaj | Sohbet |
+| Mesajlar | Yayın mesajı bildirimleri | Kanallarınızdan birindeki bir mesaj | Kanal |
+| Mesajlar | Tepki bildirimleri | Sohbetlerinizden birindeki bir mesaja verilen emoji tepkisi | Sohbet |
+| Mesajlar | Yer işareti bildirimleri | Ağda paylaşılan bir yer işareti ya da coğrafi çit geçişi | Haritadaki yer işareti |
+| Mesajlar | Uyarı bildirimleri | Bir düğümden gelen kritik uyarı | Sohbet |
+| Ağ | Yeni düğüm bildirimleri | İlk kez duyulan bir düğüm | Düğümün ayrıntıları ya da birkaç yeni düğüm varsa düğüm listesi |
+| Ağ | Düğüm bekçisi | Bekçide ona ayarlanandan uzun süre sessiz kalan bir düğüm | Düğümün ayrıntıları |
+| Ağ | Ağ davetiyesi bildirimleri | Yakındaki bir ağa katılma daveti | Yerel Ağ Keşfi |
+| Ağ | Düşük pil bildirimleri (favori düğümler) | Favori bir düğümün pili azalıyor | Düğümün ayrıntıları |
+| Cihaz | Hizmet bildirimleri | Uygulama arka plandayken düğümünüzle bağlantı | Uygulama |
+| Cihaz | Düşük pil bildirimleri | Düğümünüzün pili azalıyor | Düğümün ayrıntıları |
+| Cihaz | Cihaz bildirimleri | Anahtar doğrulama istekleri ve güvenlik uyarıları gibi düğümünüzden gelen uyarılar | Uygulama |
+| Cihaz | Güncelleme ve bağlantı bildirimleri | Düğümünüz için bir firmware güncellemesi ya da ona yeniden bağlanırken bir sorun | Firmware güncellemesi ya da Bağlantılar |
 
-Alert notifications play an alarm sound. To let them through Do Not Disturb as well, open the category and allow it to override Do Not Disturb, which is the step [Getting Started](onboarding#critical-alerts-permission) offers during setup.
+Varsayılan olarak doğrudan mesajlar, uyarılar ve düğümünüzden gelen uyarılar ekranda açılır; ağ davetiyeleri ve hizmet bildirimi sessiz gelir; diğerleri ses çıkarır. Android, bir kategoride yaptığınız değişikliği korur; uygulama bunu geri alamaz.
 
-New nodes share one notification, which counts them and lists the newest five. It alerts at most once every 15 minutes and updates without a sound in between.
+Uyarı bildirimleri alarm sesi çalar. Bunların Rahatsız Etmeyin modunu da geçmesini istiyorsanız kategoriyi açıp Rahatsız Etmeyin modunu geçersiz kılmasına izin verin. Bu, kurulum sırasında [Başlarken](onboarding#critical-alerts-permission) bölümünün önerdiği adımdır.
 
-The service notification stays in the shade while MT_SW is connected in the background. It shows the connection state, and also shows progress while a firmware update or a preset scan runs. On Android 16 and newer you can turn it into a [Live Update](connections#live-update) that shows your mesh or one node in the status bar and in this notification, with a **Stop Live Update** action to end it.
+Yeni düğümler tek bir bildirimi paylaşır; bu bildirim sayıyı gösterir ve en yeni beş düğümü listeler. En fazla 15 dakikada bir uyarır, aradaki güncellemeler sessizdir.
 
-On a TV the app disconnects from your node when you leave it, once any firmware update or preset scan has finished, and reconnects when you open it again.
+Hizmet bildirimi, MT_SW arka planda bağlıyken bildirim gölgesinde kalır. Bağlantı durumunu gösterir; firmware güncellemesi ya da ön ayar taraması çalışırken ilerlemeyi de gösterir. Android 16 ve daha yenisinde bunu, durum çubuğunda ağınızı ya da tek bir düğümü gösteren bir [uyarlanabilir bildirime](connections#adaptive-notifications) çevirebilirsiniz.
 
-> ℹ️ **Note:** The Desktop app has no notification categories. It switches notifications from its own settings instead, described in [Notification Preferences](desktop#notification-preferences).
+TV'de uygulama, ayrıldığınızda düğümünüzle bağlantıyı keser (firmware güncellemesi ya da ön ayar taraması bittiyse) ve uygulamayı tekrar açtığınızda yeniden bağlanır.
 
-## When a message notifies you
+> ℹ️ **Not:** Masaüstü uygulamasında bildirim kategorisi yoktur. Bunun yerine bildirimleri kendi ayarlarından açıp kapatır; bkz. [Bildirim tercihleri](desktop#notification-preferences).
 
-One notification collects each conversation's recent messages. Whether a new message adds to it depends on where you are:
+## Bir mesaj sizi ne zaman bildirir
 
-- **Reading that conversation:** nothing is posted, since the message is already on screen.
-- **In the app, on another screen:** the notification updates without a sound.
-- **Anywhere else:** the notification updates and alerts you as its category is set to.
+Her sohbetin son mesajlarını tek bir bildirim toplar. Yeni bir mesajın bu bildirime eklenip eklenmeyeceği bulunduğunuz yere bağlıdır:
 
-Muting a conversation or a channel stops its notifications, except for a message that mentions you. Muting a node stops its notifications even when it mentions you. How to mute is in [Messages & Channels](messages-and-channels). A critical alert still alerts you while you are reading its conversation, and only muting silences it. A channel muted on the radio is silenced on the phone too, except for a critical alert or a message that mentions you.
+- **O sohbeti okuyorsanız:** hiçbir şey gönderilmez; mesaj zaten ekrandadır.
+- **Uygulamada, başka bir ekrandaysanız:** bildirim sessizce güncellenir.
+- **Başka bir yerdeyseniz:** bildirim güncellenir ve kategorisi nasıl ayarlıysa sizi uyarır.
 
-## Acting from a notification
+Bir sohbeti ya da kanalı sessize almak bildirimlerini durdurur; ancak sizden bahseden mesaj bunun dışındadır. Bir düğümü sessize almak, sizden bahsetse bile bildirimlerini durdurur. Sessize alma yöntemi [Mesajlar ve kanallar](messages-and-channels) bölümünde anlatılmıştır. Kritik bir uyarı, sohbetini okurken bile sizi uyarır; yalnızca sessize almak onu susturur. Cihazda sessize alınmış bir kanal telefonda da susturulur; kritik uyarı ya da sizden bahseden mesaj hariç.
 
-A message notification has three actions:
+## Bir bildirimden işlem yapmak
 
-- **Reply** sends a message to that conversation without opening the app. The notification then updates to show your reply.
-- **Mark as read** clears the conversation's unread count and dismisses the notification.
-- **👍** reacts to the newest message with a thumbs-up.
+Bir mesaj bildiriminin üç işlemi vardır:
 
-On Android 11 and newer, a message notification can also open as a floating bubble, described in [Conversation Bubbles](messages-and-channels#conversation-bubbles).
+- **Yanıtla** uygulamayı açmadan o sohbete mesaj gönderir. Bildirim daha sonra yanıtınızı gösterecek şekilde güncellenir.
+- **Okundu olarak işaretle** sohbetin okunmamış sayısını temizler ve bildirimi kapatır.
+- **👍** en yeni mesaja başparmak tepkisi verir.
 
-## On a watch
+Android 11 ve daha yenisinde bir mesaj bildirimi, [Sohbet balonları](messages-and-channels#conversation-bubbles) bölümünde anlatıldığı gibi yüzen bir balon olarak da açılabilir.
 
-A Wear OS watch paired with your phone shows every MT_SW notification except the service notification, which Android keeps on the phone because it never goes away. A message notification keeps its actions on the watch, and **Reply** there can offer suggested replies. The watch's own notification settings decide whether MT_SW appears on it at all.
+## Saatte
 
-## Related Topics
+Telefonunuzla eşleşmiş bir Wear OS saati, hizmet bildirimi dışındaki her MT_SW bildirimini gösterir; hizmet bildirimi telefonda kalır çünkü hiç kaybolmaz. Bir mesaj bildirimi saatte de işlemlerini korur ve saatteki **Yanıtla**, önerilen yanıtlar sunabilir. MT_SW'nin saatte görünüp görünmeyeceğini ise saatin kendi bildirim ayarları belirler.
 
-- [Messages & Channels](messages-and-channels) — muting conversations and nodes, bubbles, and message states
-- [Getting Started](onboarding) — the notification and critical alert steps of setup
-- [Firmware Updates](firmware) — the screen an update notification opens
-- [Local Mesh Discovery](discovery) — what a mesh invitation offers
+## Test bildirimleri
+
+**Ayarlar**'da (masaüstü ve telefon) üç test düğmesi vardır: "Alarm testi (SOS)", "Cihazdan uyarı testi" ve "Yeni düğüm bildirimi testi". Gerçek bir olay beklemeden bu bildirimlerin nasıl göründüğünü ve hiç ulaşıp ulaşmadığını hemen gösterirler. Ayarlarda kapalı olan bir tür test olarak da gelmez. Düğüm bekçisi testi düğüm ayrıntılarındadır.
+
+## İlgili konular
+
+- [Mesajlar ve kanallar](messages-and-channels) — sohbetleri ve düğümleri sessize alma, balonlar ve mesaj durumları
+- [Başlarken](onboarding) — kurulumdaki bildirim ve kritik uyarı adımları
+- [Firmware güncellemeleri](firmware) — bir güncelleme bildiriminin açtığı ekran
+- [Yerel Ağ Keşfi](discovery) — bir ağ davetiyesinin sunduğu seçenekler

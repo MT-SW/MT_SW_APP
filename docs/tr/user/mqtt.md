@@ -1,6 +1,6 @@
 ---
 title: MQTT
-parent: User Guide
+parent: Kullanım Kılavuzu
 nav_order: 11
 last_updated: 2026-12-22
 description: Bridge your mesh to the internet — MQTT broker setup, encryption layers, and map reporting.
@@ -12,181 +12,179 @@ aliases:
 
 # MQTT
 
-MQTT bridges your mesh network to the internet, enabling long-range communication beyond radio range.
+MQTT, mesh ağınızı internete bağlar; böylece radyo menzilinin ötesinde uzun menzilli iletişim sağlanır.
 
-## Genel Bakış
+## Genel bakış
 
-The MQTT module connects your node to an MQTT broker, allowing:
+MQTT modülü düğümünüzü bir MQTT sunucusuna (broker) bağlar ve şunlara izin verir:
+- Mesajların internet üzerinden farklı fiziksel ağlardaki düğümlere ulaşması
+- Ev otomasyonu ve izleme sistemleriyle entegrasyon
+- Düğüm konumlarını herkese açık mesh haritasında yayınlamak
+- Günlükleme ve uyarılar için özel veri akışları
 
-- Messages to reach nodes on different physical meshes via the internet
-- Integration with home automation and monitoring systems
-- Publishing node positions to the public MT_SW map
-- Custom data pipelines for logging and alerting
-
-## How It Works
+## Nasıl çalışır
 
 ```text
 [Your Node] → Radio → [Gateway Node with Wi-Fi] → MQTT Broker → [Remote Gateway] → Radio → [Remote Node]
 ```
 
-A gateway node with internet access (Wi-Fi or Ethernet) publishes mesh messages to an MQTT topic. Remote gateways subscribed to the same topic inject those messages into their local mesh.
+İnternet erişimi olan bir ağ geçidi düğümü (Wi-Fi ya da Ethernet) mesh mesajlarını bir MQTT konusuna yayınlar. Aynı konuya abone olan uzak ağ geçitleri bu mesajları kendi yerel ağlarına aktarır.
 
 ## Yapılandırma
 
-### Enabling MQTT
+### MQTT'yi etkinleştirme
 
-1. Navigate to **Settings → Module configuration → MQTT**.
-2. Turn on **MQTT Enabled**.
-3. Configure the broker connection:
+1. **Ayarlar → Modül yapılandırması → MQTT** yoluna gidin.
+2. **MQTT etkin** seçeneğini açın.
+3. Sunucu bağlantısını yapılandırın:
 
-| Setting                 | Açıklaması                                                                                                                                                  | Varsayılan                                                                                             |
-| ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
-| **Address**             | MQTT broker hostname. Empty means the public broker                                                                                         | mqtt.meshtastic.org                                                    |
-| **Username**            | Broker authentication                                                                                                                                       | meshdev                                                                                                |
-| **Password**            | Broker authentication                                                                                                                                       | large4cats                                                                                             |
-| **Encryption Enabled**  | Publish packets still encrypted with the channel key                                                                                                        | Açık                                                                                                   |
-| **JSON Output Enabled** | Shown only for a node on firmware older than 2.8, or while the setting is still on. See [Message Formats](#message-formats) | Disabled                                                                                               |
-| **TLS Enabled**         | Secure connection to broker                                                                                                                                 | Disabled                                                                                               |
-| **Root Topic**          | Base topic for messages. Letters in any script are accepted. An empty field uses the firmware default                       | `msh`, which the node rewrites to `msh/<REGION>` when you set a region while it uses the public broker |
-| **MQTT Client Proxy**   | Relay MQTT through the connected app                                                                                                                        | Disabled                                                                                               |
-| **Map Reporting**       | Report position to public map                                                                                                                               | Disabled                                                                                               |
+| Ayar | Açıklama | Varsayılan |
+|---------|-------------|---------|
+| **Adres** | MQTT sunucusunun ana bilgisayar adı. Boş bırakılırsa genel sunucu kullanılır | mqtt.meshtastic.org |
+| **Kullanıcı adı** | Sunucu kimlik doğrulaması | meshdev |
+| **Parola** | Sunucu kimlik doğrulaması | large4cats |
+| **Şifreleme etkin** | Yayınlanan paketler yine kanal anahtarıyla şifrelenmiş kalır | Etkin |
+| **JSON çıktısı etkin** | Yalnızca firmware 2.8'den eski bir düğümde ya da ayar hâlâ açıksa gösterilir. Bkz. [Mesaj biçimleri](#message-formats) | Devre dışı |
+| **TLS etkin** | Sunucuya güvenli bağlantı | Devre dışı |
+| **Kök konu** | Mesajlar için temel konu. Her dildeki harfler kabul edilir. Alan boşsa firmware varsayılanı kullanılır | `msh`; genel sunucuyu kullanırken bir bölge ayarladığınızda düğüm bunu `msh/<REGION>` olarak yeniden yazar |
+| **MQTT istemci vekili** | MQTT trafiğini bağlı uygulama üzerinden aktarır | Devre dışı |
+| **Harita raporlama** | Konumu herkese açık haritaya bildirir | Devre dışı |
 
-A root the node would reject turns the field red and blocks **Save**: spaces or control characters, `+` or `#`, a trailing slash, two slashes in a row, or a last segment of `2`. The field takes at most 31 bytes (æ, ø and å count as two) and ignores typing past that.
+Düğümün reddedeceği bir kök konu alanı kırmızıya döndürür ve **Kaydet**'i engeller: boşluklar ya da denetim karakterleri, `+` ya da `#`, sondaki bir eğik çizgi, arka arkaya iki eğik çizgi ya da son bölümün `2` olması. Alan en fazla 31 bayt alır (æ, ø ve å ikişer sayılır) ve bunun ötesindeki yazılanları yok sayar.
 
-### Connection Status and Test Connection
+### Bağlantı durumu ve bağlantı testi
 
-The top of the MQTT settings screen shows the status of the relay this app runs:
-**Connected**, **Connecting…**, **Reconnecting…**, **Disconnected**, or **Inactive**. It reads
-**Inactive** whenever the app is not relaying, which includes the normal case of a node
-reaching the broker over its own Wi-Fi or Ethernet. The node's own connection to the broker is
-not reported here.
+MQTT ayarlar ekranının üstünde, bu uygulamanın çalıştırdığı aktarıcının durumu
+gösterilir: **Bağlı**, **Bağlanıyor…**, **Yeniden bağlanıyor…**, **Bağlı değil**
+ya da **Etkin değil**. Uygulama aktarım yapmadığında **Etkin değil** yazar;
+buna, düğümün kendi Wi-Fi ya da Ethernet bağlantısıyla sunucuya ulaştığı olağan
+durum da dahildir. Düğümün sunucuyla kendi bağlantısı burada gösterilmez.
 
-When the broker accepts the connection but refuses a subscription, the status names the refused
-topics and the broker's reason: _Connected, but the broker refused every topic_ when nothing was
-granted, or _Connected, but the broker refused_ followed by the topics when only some were. A
-broker's access-control list is the usual cause.
+Sunucu bağlantıyı kabul edip bir aboneliği reddederse, durum reddedilen konuları
+ve sunucunun nedenini gösterir: hiçbiri verilmediğinde *Bağlandı, ama sunucu her
+konuyu reddetti*, yalnızca bazıları reddedildiğinde *Bağlandı, ama sunucu reddetti*
+ve ardından konular. Sunucunun erişim denetim listesi bunun olağan nedenidir.
 
-**Test connection** probes the broker before you commit the settings to the node, and
-distinguishes the failure modes: the hostname not resolving, the TCP connection being refused,
-TLS failing, the attempt timing out, or the broker rejecting your credentials with a reason.
+**Bağlantıyı test et**, ayarları düğüme kaydetmeden önce sunucuyu yoklar ve hata türlerini ayırt
+eder: ana bilgisayar adının çözülememesi, TCP bağlantısının reddedilmesi, TLS'nin başarısız olması,
+denemenin zaman aşımına uğraması ya da sunucunun kimlik bilgilerinizi bir nedenle reddetmesi.
 
-On desktop, a broker whose certificate comes from a private certificate authority works once that
-authority is trusted by the operating system. Restart the app after adding the authority.
+Masaüstünde, sertifikası özel bir sertifika yetkilisinden gelen bir sunucu, bu yetkili işletim sistemi
+tarafından güvenilir kabul edildiğinde çalışır. Yetkiliyi ekledikten sonra uygulamayı yeniden başlatın.
 
-In the web app, the browser reaches a broker only over WebSocket. With a bare broker address,
-the default `mqtt.meshtastic.org` included, **Test connection** and **Find topics near you** stop
-with "A browser reaches MQTT only over WebSocket. Set the broker address to its wss:// URL.", and
-so does the status once **MQTT Client Proxy** has the app relay; without it the status stays
-**Inactive**. This covers only what the app itself connects to; a node reaching the broker over
-its own Wi-Fi is unaffected.
+Web uygulamasında tarayıcı sunuculara yalnızca WebSocket üzerinden ulaşabilir. Çıplak bir sunucu
+adresiyle — varsayılan `mqtt.meshtastic.org` dahil — **Bağlantıyı test et** ve **Yakınındaki konuları
+bul** "Tarayıcı MQTT'ye yalnızca WebSocket üzerinden ulaşır. Sunucu adresini wss:// URL'si olarak
+ayarlayın." mesajıyla durur; **MQTT istemci vekili** uygulamanın aktarım yapmasını sağlamışsa
+durum da aynı şekilde durur. Bu olmadan durum **Etkin değil** olarak kalır. Bu yalnızca uygulamanın
+kendisinin bağlandığı yeri kapsar; düğümün kendi Wi-Fi'siyle sunucuya ulaşması etkilenmez.
 
-### Find Topics Near You
+### Yakınındaki konuları bul
 
-The region topic (`msh/US`) carries every gateway in the region. **Find topics near you**, under
-the root topic field, listens to the broker for one minute and lists the narrower roots in use
-around you, with the number of nodes heard on each.
+Bölge konusu (`msh/US`) bölgedeki her ağ geçidini taşır. Kök konu alanının altındaki
+**Yakınındaki konuları bul** bir dakika boyunca sunucuyu dinler ve çevrenizde kullanılan
+daha dar kökleri, her birinde duyulan düğüm sayısıyla birlikte listeler.
 
-- **Near you** lists the region, then the country when the broker shows it in use (`msh/EU_868/DE`),
-  then your state or province and city, named from the node's position or, failing that, the
-  location of the phone or computer you use. Place names come from that device's geocoder where it has
-  one (Android), which may look them up online; the location itself never reaches the broker. Community roots whose names don't say where they are (`msh/US/DMV`)
-  follow when they serve your area, from a directory the app refreshes from the Meshtastic API.
-- **Active topics** lists every other root heard. Roots under your state or city come first, then
-  roots in neighboring states, then the rest.
-- **Custom topic** takes any root the node accepts: up to 31 bytes (letters like æ, ø and å take
-  two), no trailing slash, no `+` or `#`. Suggestions keep your place's own letters, so
-  a root like `msh/EU_868/NO/Østlandet` is offered and saved as written.
+- **Yakınımda** önce bölgeyi listeler; sunucu ülkeyi kullanımda gösteriyorsa ülkeyi de ekler (`msh/EU_868/DE`), ardından
+  eyaletiniz ya da ilçeniz ve şehriniz gelir. Bunlar düğümün konumundan ya da bu bir işe yaramazsa kullandığınız telefon
+  ya da bilgisayarın konumundan adlandırılır. Yer adları, o cihazın coğrafi kodlayıcısı varsa (Android) oradan gelir;
+  bu kodlayıcı çevrimiçi arama yapabilir, ama konumunuz sunucuya asla gitmez. Adları bölgesini söylemeyen topluluk kökleri
+  (`msh/US/DMV`), alanınıza hizmet ettiklerinde uygulamanın Meshtastic API'sinden yenilediği bir dizinden gelir.
+- **Etkin konular** duyulan diğer tüm kökleri listeler. Eyaletinizin ya da şehrinizin
+  altındaki kökler önce gelir, sonra komşu eyaletlerdeki kökler, ardından diğerleri.
+- **Özel konu** düğümün kabul ettiği her kökü alır: en fazla 31 bayt (æ, ø ve å gibi harfler ikişer
+  sayılır), sondaki eğik çizgi yok, `+` ya da `#` yok. Öneriler kendi yerinizin harflerini
+  korur; bu yüzden `msh/EU_868/NO/Østlandet` gibi bir kök yazıldığı gibi önerilir ve kaydedilir.
 
-The finder only subscribes and publishes nothing. Picking a topic fills in the root topic field,
-and nothing reaches the node until you save. It needs the LoRa region to be set. Without a
-location, or on desktop, it still lists the region and every root it hears.
+Arayıcı yalnızca abone olur ve hiçbir şey yayınlamaz. Bir konu seçmek kök konu alanını doldurur,
+ama siz kaydedene kadar düğüme hiçbir şey gitmez. LoRa bölgesinin ayarlanmış olmasını
+gerektirir. Konum olmadan ya da masaüstünde, yine de bölgeyi ve duyduğu her kökü listeler.
 
-### MQTT Proxy in This App
+### Bu uygulamada MQTT vekili
 
-If your node has no internet access of its own, it can use the app as its MQTT gateway. Turn on **MQTT Enabled** and **MQTT Client Proxy** in the module config. The app then relays MQTT traffic between the node and the broker over your phone's or computer's internet connection.
+Düğümünüzün kendi internet erişimi yoksa, bu uygulamayı MQTT ağ geçidi olarak kullanabilir. Modül yapılandırmasında **MQTT etkin** ve **MQTT istemci vekili** seçeneklerini açın. Uygulama, düğümle sunucu arasındaki MQTT trafiğini telefonunuzun ya da bilgisayarınızın internet bağlantısı üzerinden aktarır.
 
-The **MQTT proxy in this app** toggle at the top of the MQTT settings screen shows whether this relay is running and lets you cut it off (or restart it) immediately, without editing and re-saving the node's MQTT configuration. A root topic containing `+` or `#` stops the relay with **MQTT stopped: the root topic contains + or #. Remove it in MQTT settings.** Remove the character, save the MQTT settings, and turn the relay back on once the node reconnects.
+MQTT ayarlar ekranının üstündeki **Bu uygulamadaki MQTT vekili** anahtarı, bu aktarıcının çalışıp çalışmadığını gösterir ve düğümün MQTT yapılandırmasını düzenleyip yeniden kaydetmeden hemen kapatmanıza (ya da yeniden başlatmanıza) izin verir. `+` ya da `#` içeren bir kök konu aktarıcıyı **MQTT durduruldu: kök konu + ya da # içeriyor. MQTT ayarlarında kaldırın.** mesajıyla durdurur. Karakteri kaldırın, MQTT ayarlarını kaydedin ve düğüm yeniden bağlandığında aktarıcıyı tekrar açın.
 
-### Default MT_SW Broker
+### Varsayılan genel sunucu
 
-The community maintains a public broker at `mqtt.meshtastic.org`. This is intended for general use and testing.
+Topluluk, `mqtt.meshtastic.org` adresinde genel bir sunucu işletir. Genel kullanım ve denemeler içindir.
 
-When this app relays MQTT for the node, connections to that broker always use TLS on port 8883 even if **TLS Enabled** is off. That upgrade is the app's own, and the switch says so. A node that reaches the broker over its own Wi-Fi or Ethernet forces nothing: it uses **TLS Enabled** as stored, so turn it on yourself or the node connects in the clear on port 1883. For any other broker the toggle decides in both cases. A port written in the address, as in `broker.example.com:8884`, is kept; without one, TLS uses port 8883 and plain connections use 1883.
+Bu uygulama bir düğüm için MQTT aktardığında, bu sunucuya bağlantılar **TLS etkin** kapalı olsa bile her zaman 8883 numaralı bağlantı noktasında TLS kullanır. Bu yükseltme uygulamanındır ve anahtar bunu belirtir. Düğüm sunucuya kendi Wi-Fi ya da Ethernet bağlantısıyla ulaşıyorsa hiçbir şeyi zorlamaz: kayıtlı **TLS etkin** ayarını kullanır; bu yüzden onu kendiniz açın, yoksa düğüm 1883 numaralı bağlantı noktasında şifresiz bağlanır. Diğer tüm sunucularda anahtar her iki durumda da kararı verir. `broker.example.com:8884` gibi adreste yazılmış bir bağlantı noktası korunur; yazılmazsa TLS 8883'ü, şifresiz bağlantılar ise 1883'ü kullanır.
 
-> 🔒 **Privacy:** Messages on the public broker are readable by anyone subscribed. Always use channel encryption for private communications.
+> 🔒 **Gizlilik:** Genel sunucudaki mesajları abone olan herkes okuyabilir. Özel iletişim için her zaman kanal şifrelemesi kullanın.
 
-### Private Broker
+### Özel sunucu
 
-For better privacy and control, you can run your own MQTT broker:
-
-- Mosquitto (lightweight, open-source)
+Daha iyi gizlilik ve denetim için kendi MQTT sunucunuzu çalıştırabilirsiniz:
+- Mosquitto (hafif, açık kaynak)
 - HiveMQ
 - EMQX
 
-Configure your node to point to your private broker with appropriate credentials.
+Düğümünüzü uygun kimlik bilgileriyle özel sunucunuza yönlendirin.
 
-## Map Reporting
+## Harita raporlama
 
-When **Map Reporting** is on, your node periodically publishes a map report to the broker. The report goes out unencrypted, whatever keys your channels use, and carries your node id, long and short name, approximate location, hardware model, role, firmware version, LoRa region, modem preset, and primary channel name.
+**Harita raporlama** açıkken düğümünüz periyodik olarak sunucuya bir harita raporu yayınlar. Rapor, kanallarınızda hangi anahtarların kullanıldığına bakılmaksızın şifresiz gider; düğüm kimliğinizi, uzun ve kısa adınızı, yaklaşık konumunuzu, donanım modelinizi, rolünüzü, firmware sürümünüzü, LoRa bölgenizi, modem önayarınızı ve birincil kanal adınızı taşır.
 
-Turning it on opens a consent card. Turn on **I agree.** and choose a **Map Publish Interval** of one hour or more — the screen will not save until you do. A slider, with no label of its own, sets the position precision from 12 to 15, and the app shows the resulting accuracy as a ± distance, so you can publish an approximate location rather than an exact one.
+Bunu açmak bir onay kartı getirir. **Kabul ediyorum.** seçeneğini açın ve en az bir saatlik bir **Harita yayın aralığı** seçin — kabul etmeden ekran kaydetmez. Kendi etiketi olmayan bir kaydırıcı, konum hassasiyetini 12 ile 15 arasında ayarlar; uygulama sonucu bir ± mesafe olarak gösterir. Böylece tam konum yerine yaklaşık bir konum yayınlayabilirsiniz.
 
-Reports appear at [meshmap.net](https://meshmap.net) and similar community map services.
+Raporlar [meshmap.net](https://meshmap.net) ve benzeri topluluk harita servislerinde görünür.
 
-> 🔒 **Privacy:** A map report is readable by anyone subscribed to the broker. Leave **Map Reporting** off if you do not want your approximate location published.
+> 🔒 **Gizlilik:** Harita raporunu sunucuya abone olan herkes okuyabilir. Yaklaşık konumunuzun yayınlanmasını istemiyorsanız **Harita raporlama** seçeneğini kapalı tutun.
 
-## Uplink vs Downlink
+## Yukarı akış ve aşağı akış
 
-| Direction    | Açıklaması                       |
-| ------------ | -------------------------------- |
-| **Uplink**   | Messages from mesh → MQTT broker |
-| **Downlink** | Messages from MQTT broker → mesh |
+| Yön | Açıklama |
+|-----------|-------------|
+| **Yukarı akış** | Mesh'ten MQTT sunucusuna giden mesajlar |
+| **Aşağı akış** | MQTT sunucusundan mesh'e gelen mesajlar |
 
-Uplink and downlink are per-channel settings, not MQTT module settings. Open **Settings → Channels**, tap the channel, and use **MQTT Uplink Enabled** and **MQTT Downlink Enabled**. Every channel you want bridged out needs uplink on, and every channel you want MQTT traffic injected into needs downlink on.
+Yukarı ve aşağı akış MQTT modülü ayarları değil, kanal başına ayarlardır. **Ayarlar → Kanallar** yolunu açın, kanala dokunun ve **MQTT yukarı akış etkin** ile **MQTT aşağı akış etkin** seçeneklerini kullanın. Dışarı köprülenmesini istediğiniz her kanalda yukarı akış, MQTT trafiğinin içeri alınmasını istediğiniz her kanalda aşağı akış açık olmalıdır.
 
-## Message Formats
+## Mesaj biçimleri
 
-Gateways publish packets as binary MT_SW protobufs on the `/2/e/` topic, which is what node-to-node mesh bridging uses.
+Ağ geçitleri paketleri `/2/e/` konusunda ikili mesh protobuf'ları olarak yayınlar; düğümler arası mesh köprülemesinin kullandığı biçim budur.
 
-Firmware 2.7 and older can also publish human-readable JSON on the `/2/json/` topic for consumers outside the mesh, such as dashboards and home automation, when `json_enabled` is on. Firmware 2.8 removed JSON support and ignores the field. The app shows **JSON Output Enabled** only for a node on older firmware, or while the setting is still on, and while it is on the app's own MQTT proxy also subscribes to the `/2/json/` topic and decodes those payloads.
+Firmware 2.7 ve daha eskileri, `json_enabled` açıkken, panolar ve ev otomasyonu gibi mesh dışındaki tüketiciler için `/2/json/` konusunda insanın okuyabileceği JSON da yayınlayabilir. Firmware 2.8 JSON desteğini kaldırdı ve bu alanı yok sayar. Uygulama **JSON çıktısı etkin** seçeneğini yalnızca eski firmware'li bir düğümde ya da ayar hâlâ açıkken gösterir; açıkken uygulamanın kendi MQTT vekili de `/2/json/` konusuna abone olur ve bu yükleri çözer.
 
-## Encryption & Privacy
+## Şifreleme ve gizlilik
 
-Understanding the layered encryption model:
+Katmanlı şifreleme modelini anlamak için:
 
-1. **Channel encryption** happens on the mesh _before_ MQTT. If your channel has a PSK, the MQTT payload is already encrypted — the broker and any subscribers see only the ciphertext.
-2. **Encryption Enabled** (the module setting) decides which copy of the packet the gateway publishes — it is not an extra layer. Leave it on and the broker receives the packet still encrypted with your channel key. Turn it off and the gateway publishes the decrypted packet, so anyone subscribed to the topic reads your messages in the clear. Turn it off only when you own the broker and want plain payloads for a dashboard.
-3. **TLS** encrypts the TCP connection to the broker itself, preventing network-level eavesdropping.
+1. **Kanal şifrelemesi** MQTT'den *önce* mesh üzerinde gerçekleşir. Kanalınızda bir PSK varsa MQTT yükü zaten şifrelidir — sunucu ve aboneler yalnızca şifreli metni görür.
+2. **Şifreleme etkin** (modül ayarı) ağ geçidinin paketin hangi kopyasını yayınlayacağını belirler — ek bir katman değildir. Açık bırakırsanız sunucu paketi hâlâ kanal anahtarınızla şifreli alır. Kapatırsanız ağ geçidi çözülmüş paketi yayınlar ve konuyu izleyen herkes mesajlarınızı şifresiz okur. Bunu yalnızca sunucuya sahipseniz ve bir pano için düz yükler istiyorsanız kapatın.
+3. **TLS** sunucuya giden TCP bağlantısının kendisini şifreler ve ağ düzeyinde dinlenmeyi önler.
 
-> 🔒 **Security:** The default public channel has a well-known key. Messages on the default channel sent via MQTT are effectively **unencrypted** — anyone can decode them. Always use a custom PSK for private communications.
+> 🔒 **Güvenlik:** Genel kanalın anahtarı bilinmektedir. MQTT üzerinden genel kanalda gönderilen mesajlar fiilen **şifresizdir** — herkes onları çözebilir. Özel iletişim için her zaman özel bir PSK kullanın.
 
-## Best Practices
+## En iyi uygulamalar
 
-- Use channel-level encryption (PSK) on channels that bridge to MQTT
-- Don't enable MQTT on a node with no internet access of its own unless **MQTT Client Proxy** is on (the node queues messages it can't send and wastes memory)
-- Use a private broker for sensitive deployments
-- Be mindful of airtime when downlinking messages from busy MQTT topics — every downlinked message consumes radio airtime on your local mesh
-- Consider enabling uplink-only if you only need to monitor your mesh remotely without injecting messages back
+- MQTT'ye köprülenen kanallarda kanal düzeyinde şifreleme (PSK) kullanın
+- Kendi internet erişimi olmayan bir düğümde, **MQTT istemci vekili** açık değilse MQTT'yi etkinleştirmeyin (düğüm gönderemediği mesajları kuyruğa alır ve bellek harcar)
+- Hassas kurulumlarda özel bir sunucu kullanın
+- Yoğun MQTT konularından aşağı akış yaparken hava süresine dikkat edin — aşağı akışa alınan her mesaj yerel mesh'inizde radyo süresi harcar
+- Ağınızı yalnızca uzaktan izlemeniz gerekiyorsa ve mesajları geri enjekte etmeden, yalnızca yukarı akışı etkinleştirmeyi düşünün
 
-## Troubleshooting
+## Sorun giderme
 
-### MQTT Not Connecting
+### MQTT bağlanmıyor
 
-- **Check Wi-Fi** — the gateway node must have an active internet connection (Wi-Fi or Ethernet). MQTT does not work over the LoRa radio link itself.
-- **Verify credentials** — with incorrect credentials, most brokers fail silently — double-check for trailing spaces.
-- **Firewall** — port 1883 (MQTT) or 8883 (MQTT over TLS) must be reachable. Some networks allow only web traffic (ports 80 and 443).
-- **DNS resolution** — if using a custom broker hostname, verify the node can resolve it. Try the broker's IP address directly.
+- **Wi-Fi'yi kontrol edin** — ağ geçidi düğümünün etkin bir internet bağlantısı olmalıdır (Wi-Fi ya da Ethernet). MQTT, LoRa radyo bağlantısının kendisi üzerinden çalışmaz.
+- **Kimlik bilgilerini doğrulayın** — yanlış kimlik bilgileriyle çoğu sunucu sessizce başarısız olur — sonda boşluk olup olmadığını iki kez kontrol edin.
+- **Güvenlik duvarı** — 1883 (MQTT) ya da 8883 (TLS üzerinden MQTT) numaralı bağlantı noktalarına erişilebilir olmalıdır. Bazı ağlar yalnızca web trafiğine (80 ve 443 numaralı bağlantı noktaları) izin verir.
+- **DNS çözümlemesi** — özel bir sunucu ana bilgisayar adı kullanıyorsanız düğümün bunu çözebildiğini doğrulayın. Sunucunun IP adresini doğrudan deneyin.
 
-### Messages Not Bridging
+### Mesajlar köprülenmiyor
 
-- **Check uplink/downlink settings** — if only uplink is enabled, messages flow from mesh to MQTT but not back. Enable downlink on the receiving gateway.
-- **Channel mismatch** — both gateways must share the same channel with the same PSK. A mismatch means messages are encrypted with different keys and appear as garbage.
-- **Topic mismatch** — both gateways must use exactly the same root topic. On the public broker, setting a region rewrites a default root to `msh/<REGION>` (for example `msh/US`), so gateways in different regions do not meet until you give both the same explicit root. Firmware 2.8.0 and older also rewrite a root starting with `msh` on a private broker.
-- **Ignore MQTT is on** — in a region with a duty-cycle limit, the node turns on **Ignore MQTT** (LoRa config, **Advanced**) when you set the region, and then drops every packet that reached it via MQTT. Turn it off on the receiving nodes, not only on the gateway.
-- **OK to MQTT is off** — on a public broker a gateway uplinks other nodes' packets only when the sending node has **OK to MQTT** (LoRa config, **Advanced**) on. Your own traffic bridges either way; your neighbors' does not until they opt in.
+- **Yukarı/aşağı akış ayarlarını kontrol edin** — yalnızca yukarı akış etkinse mesajlar mesh'ten MQTT'ye gider ama geri gelmez. Alıcı ağ geçidinde aşağı akışı açın.
+- **Kanal uyuşmazlığı** — iki ağ geçidi de aynı PSK'ya sahip aynı kanalı paylaşmalıdır. Uyuşmazlık, mesajların farklı anahtarlarla şifrelendiği ve anlamsız göründüğü anlamına gelir.
+- **Konu uyuşmazlığı** — iki ağ geçidi de tam olarak aynı kök konuyu kullanmalıdır. Genel sunucuda bir bölge ayarlamak varsayılan kökü `msh/<REGION>` olarak yeniden yazar (örneğin `msh/US`); bu yüzden farklı bölgelerdeki ağ geçitleri ikisine de aynı açık kökü verene kadar buluşmaz. Firmware 2.8.0 ve daha eskileri, özel bir sunucuda `msh` ile başlayan bir kökü de yeniden yazar.
+- **MQTT yok sayılıyor** — görev döngüsü sınırı olan bir bölgede düğüm, bölgeyi ayarladığınızda **MQTT'yi yok say** seçeneğini (LoRa yapılandırması, **Gelişmiş**) açar ve sonra MQTT üzerinden kendisine ulaşan her paketi düşürür. Bunu yalnızca ağ geçidinde değil, alıcı düğümlerde de kapatın.
+- **MQTT'ye izin ver kapalı** — genel bir sunucuda bir ağ geçidi, diğer düğümlerin paketlerini yalnızca o gönderen düğümde **MQTT'ye izin ver** (LoRa yapılandırması, **Gelişmiş**) açıksa yukarı akışa alır. Kendi trafiğiniz her durumda köprülenir; komşularınınki, onlar kabul edene kadar köprülenmez.
 
-## Related Topics
+## İlgili konular
 
-- [Settings — Modules & Admin](settings-module-admin) — MQTT module configuration reference
-- [Messages & Channels](messages-and-channels) — channel encryption and PSK setup
-- [MQTT integration guide](https://meshtastic.org/docs/software/integrations/mqtt) — detailed MQTT documentation on meshtastic.org
+- [Ayarlar — Modüller ve Yönetim](settings-module-admin) — MQTT modül yapılandırma başvurusu
+- [Mesajlar ve kanallar](messages-and-channels) — kanal şifrelemesi ve PSK kurulumu
+- [MQTT entegrasyon rehberi](https://meshtastic.org/docs/software/integrations/mqtt) — meshtastic.org üzerinde ayrıntılı MQTT belgeleri

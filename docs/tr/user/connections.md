@@ -1,9 +1,9 @@
 ---
 title: Bağlantılar
-parent: User Guide
+parent: Kullanım Kılavuzu
 nav_order: 2
 last_updated: 2026-12-18
-description: Connect your phone, desktop or browser to a MT_SW node over Bluetooth, USB, TCP/IP or WebSocket.
+description: Telefonunuzu, masaüstünüzü ya da tarayıcınızı Bluetooth, USB, TCP/IP veya WebSocket üzerinden bir düğüme bağlayın.
 aliases:
   - bluetooth
   - usb
@@ -14,256 +14,255 @@ aliases:
 
 # Bağlantılar
 
-MT_SW supports multiple transport methods to communicate between your phone or desktop and a node.
+MT_SW, telefonunuz ya da masaüstünüz ile bir düğüm arasında iletişim kurmak için birden fazla bağlantı yöntemini destekler.
 
 ## Bluetooth (BLE)
 
-Bluetooth Low Energy is the default and most common connection method on Android.
+Bluetooth Low Energy, Android'de varsayılan ve en yaygın bağlantı yöntemidir.
 
-### Pairing a Radio
+### Bir cihazı eşleştirme
 
-1. Power on your node. Most nodes advertise over Bluetooth as soon as they boot, so there is no pairing mode to enter. Nodes with a color touchscreen ship with Bluetooth switched off, so turn it on from the node's own on-screen menu first.
-2. Open the app and navigate to the **Connect** tab.
-3. Tap **Scan for Bluetooth devices**. Nearby MT_SW nodes appear in the list.
-4. Select your node from the list.
-5. Android asks you to pair. If your node has a screen, it shows a six-digit PIN. Type that into the Android dialog. If your node has no screen, the PIN is `123456`.
+1. Düğümünüzü açın. Çoğu düğüm açılır açılmaz Bluetooth üzerinden yayın yapar; bu yüzden girilecek bir eşleştirme modu yoktur. Renkli dokunmatik ekranı olan düğümler Bluetooth kapalı olarak gelir; bu yüzden önce düğümün kendi ekran menüsünden açın.
+2. Uygulamayı açın ve **Bağlan** sekmesine gidin.
+3. **Bluetooth cihazlarını tara** düğmesine dokunun. Yakındaki ağ düğümleri listede görünür.
+4. Düğümünüzü listeden seçin.
+5. Android sizden eşleşmenizi ister. Düğümünüzün ekranı varsa altı haneli bir PIN gösterir. Bunu Android penceresine yazın. Düğümünüzün ekranı yoksa PIN `123456`'dır.
 
-![Scanning for Bluetooth devices, with a discovered node in the list](../../assets/screenshots/connections_bluetooth_scan.png)
+![Bulunan bir düğümün listede göründüğü Bluetooth cihaz taraması](../../assets/screenshots/connections_bluetooth_scan.png)
 
-### Connecting from a QR code or NFC tag
+### QR kod ya da NFC etiketinden bağlanma
 
-Some nodes come with a connect code, printed on a label or shown on the node's screen. Scan it with your phone's camera, or open the floating button on the **Connect** tab, tap **Scan Connect Code QR Code** and point it at the code. The same button takes the link pasted as a URL. A code can also come from an NFC tag: hold the phone to a tag holding the `meshtastic://meshtastic/connections` form of the link, or pick **Scan Connect Code NFC** from the button first. The app asks whether to connect and shows the node's address, plus its pairing PIN when the code has one. Tap **Connect** and the app copies the PIN and pairs. Up to Android 16 the app enters the PIN for you, and if Android refuses that, the pairing dialog asks instead; on Android 17 the pairing dialog asks, and you paste it.
+Bazı düğümler, etiket üzerinde basılı ya da düğümün ekranında gösterilen bir bağlantı kodu ile gelir. Telefonunuzun kamerasıyla tarayın ya da **Bağlan** sekmesindeki yüzen düğmeyi açın, **Bağlantı kodu QR kodunu tara** öğesine dokunun ve kodu gösterin. Aynı düğme, URL olarak yapıştırılan bağlantıyı da kabul eder. Kod bir NFC etiketinden de gelebilir: telefonunuzu, bağlantının `meshtastic://meshtastic/connections` biçimini taşıyan bir etikete tutun ya da önce düğmeden **Bağlantı kodunu NFC ile tara** öğesini seçin. Uygulama bağlanıp bağlanmayacağınızı sorar ve düğümün adresini gösterir; kodda varsa eşleştirme PIN'ini de gösterir. **Bağlan** öğesine dokunun; uygulama PIN'i kopyalar ve eşleştirir. Android 16'ya kadar uygulama PIN'i sizin yerinize girer; Android bunu reddederse eşleştirme penceresi sizden ister. Android 17'de eşleştirme penceresi sorar ve siz PIN'i yapıştırırsınız. MT_SW seçeneği: Ayarlar'daki MT_SW özellikleri bölümünde üst çubuktaki içe aktarma menüsünü açtıysanız, aynı menü yüzen düğme yerine **Bağlan** sekmesinin üstündeki artı düğmesidir. iPhone/iPad'de menü kamerayla tarar (iOS kamera izni ister) ya da bağlantıyı URL olarak alır; NFC etiketleri orada yoktur.
 
-A scanned code that isn't a MT_SW connect code, or one with an address the app can't use, shows "That code isn't a MT_SW connect code." and connects to nothing. A network address needs a host, and a USB address needs a port name. A PIN in the code that isn't six digits from 100000 to 999999 (so no leading zero) is ignored, and pairing asks for it as usual.
+Taranan kod bir ağ bağlantı kodu değilse ya da uygulamanın kullanamayacağı bir adres içeriyorsa, "Bu kod bir ağ bağlantı kodu değil." yazar ve hiçbir şeye bağlanmaz. Ağ adresi bir sunucu ister, USB adresi ise bir bağlantı noktası adı ister. Koddaki PIN altı haneli ve 100000 ile 999999 arasında değilse (baştaki sıfır olmadan) yok sayılır ve eşleştirme bunu her zamanki gibi ister.
 
-To make a connect code for the node you are connected to, tap **Print label** on the connection card. It prints a connect label on a Niimbot D110 or B1 label printer, the same way a [contact prints as a name tag](nodes#printing-a-name-tag), with the node's names beside the code under a SCAN TO CONNECT band on every label length. The bottom line says how scanning connects (Bluetooth, Wi-Fi or Ethernet, with "PIN" when the code carries one) and adds the node ID where it fits; a B1's card has the node ID on a line of its own. The button appears on an Android phone with Bluetooth, for a node connected over Bluetooth or the network; a USB connection has no code to share.
+Bağlı olduğunuz düğüm için bir bağlantı kodu oluşturmak amacıyla bağlantı kartındaki **Etiket yazdır** öğesine dokunun. Bu, bir Niimbot D110 ya da B1 etiket yazıcısında bir bağlantı etiketi yazdırır; bir [kişinin isim etiketinin yazdırılma biçimi](nodes#printing-a-name-tag) ile aynıdır. Düğümün adları, her etiket uzunluğunda SCAN TO CONNECT (BAĞLANMAK İÇİN TARAYIN) bandının altında kodun yanında yer alır. En alt satır taramanın nasıl bağlandığını gösterir (Bluetooth, Wi-Fi ya da Ethernet; kodda PIN varsa "PIN" ile birlikte) ve uygun olduğu yerde düğüm kimliğini ekler; B1 kartında düğüm kimliği kendi satırındadır. Düğme, Bluetooth'lu bir Android telefonda, Bluetooth ya da ağ üzerinden bağlı bir düğüm için görünür; USB bağlantısının paylaşılacak bir kodu yoktur.
 
-> 🔒 **Security:** When the node is connected over Bluetooth and pairs with a fixed PIN from 100000 to 999999, the code carries that PIN, and anyone who scans the label can pair with the node. Turn off **Include the pairing PIN** in the print sheet to print the address alone. The PIN is never printed as text, and the app never sets or changes it. A node connected over the network, or one that pairs with a random PIN or none, gets a code with no PIN.
+> 🔒 **Güvenlik:** Düğüm Bluetooth üzerinden bağlıysa ve 100000 ile 999999 arasında sabit bir PIN ile eşleşiyorsa, kod bu PIN'i taşır ve etiketi tarayan herkes düğümle eşleşebilir. Yalnızca adresi yazdırmak için yazdırma sayfasındaki **PIN'i ekle** seçeneğini kapatın. PIN hiçbir zaman metin olarak yazdırılmaz ve uygulama PIN'i asla ayarlamaz ya da değiştirmez. Ağ üzerinden bağlı bir düğüm ya da rastgele PIN ile ya da hiç PIN olmadan eşleşen bir düğüm PIN'siz bir kod alır.
 
-To change the pairing method, or to turn Bluetooth on for a node that ships with it off, open **Settings → Device configuration → Bluetooth**. See [Settings — Radio & User](settings-radio-user). For more information, see [Bluetooth configuration](https://meshtastic.org/docs/configuration/radio/bluetooth) on meshtastic.org.
+Eşleştirme yöntemini değiştirmek ya da Bluetooth'u kapalı gelen bir düğüm için açmak amacıyla **Ayarlar → Cihaz yapılandırması → Bluetooth** yolunu açın. Bkz. [Ayarlar — Cihaz ve kullanıcı](settings-radio-user). Daha fazla bilgi için meshtastic.org üzerindeki [Bluetooth yapılandırması](https://meshtastic.org/docs/configuration/radio/bluetooth) sayfasına bakın.
 
-Use the transport selector — a segmented button row below the connection card — to switch between the Bluetooth, Network, and USB transports (one is active at a time):
+Bağlantı kartının altındaki bölümlü düğme satırı olan bağlantı türü seçicisini kullanarak Bluetooth, Ağ ve USB arasında geçiş yapın (aynı anda yalnızca biri etkindir):
 
-![Connections screen with the transport selector showing Bluetooth, Network, and USB](../../assets/screenshots/connections_transport_filters.png)
+![Bluetooth, Ağ ve USB gösteren bağlantı türü seçicisiyle Bağlantılar ekranı](../../assets/screenshots/connections_transport_filters.png)
 
-On hardware with no Bluetooth LE the selector leaves out **Bluetooth**, and on hardware with no USB host it leaves out **USB**. With **Network** as the only transport left, the selector is hidden.
+Bluetooth LE olmayan donanımda seçici **Bluetooth** seçeneğini gizler; USB ana bilgisayarı olmayan donanımda ise **USB** seçeneğini gizler. Geriye yalnızca **Ağ** kalırsa seçici gizlenir.
 
-> 💡 **Tip:** If your node doesn't appear, check that it isn't already connected to another phone, or out of range.
+> 💡 **İpucu:** Düğümünüz görünmüyorsa, başka bir telefona bağlı olmadığından ya da menzil dışında olmadığından emin olun.
 
-The screen names anything on the app's side that is blocking a scan, with the fix attached:
+Ekran, uygulama tarafında taramayı engelleyen her şeyi, çözüm önerisiyle birlikte gösterir:
 
-| What you see                                                | What it means                                                                                                                                                              |
-| ----------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| A card asking for **Nearby devices**                        | The permission has not been granted. **Grant permission** requests it; once Android stops prompting, the button becomes **Open settings**. |
-| **Bluetooth is off**                                        | The adapter is disabled — the card opens Bluetooth settings.                                                                                               |
-| **Bluetooth scanning also needs location services**         | Android 11 and older only: the permission is held but the system location toggle is off.                                                   |
-| No card, and **No Bluetooth devices seen** under the header | Nothing on this side is blocking the scan. The node is out of range, off, or already connected elsewhere.                                  |
+| Ne görürsünüz | Ne anlama gelir |
+|---|---|
+| **Yakındaki cihazlar** isteyen bir kart | İzin verilmemiş. **İzin ver** onu ister; Android artık sormayı bıraktığında düğme **Ayarları aç** olur. |
+| **Bluetooth kapalı** | Adaptör devre dışı — kart Bluetooth ayarlarını açar. |
+| **Bluetooth taraması için konum hizmetleri de gerekli** | Yalnızca Android 11 ve eskisi: izin verilmiş ama sistemdeki konum düğmesi kapalı. |
+| Kart yok ve başlığın altında **Bluetooth cihazı görülmedi** | Bu tarafta taramayı engelleyen bir şey yok. Düğüm menzil dışında, kapalı ya da başka yerde bağlı. |
 
-The explanation lives in that card, not in the scan control: tapping **Scan for Bluetooth devices** after you have declined once asks Android again directly.
+Açıklama tarama denetiminde değil, o karttadır: bir kez reddettikten sonra **Bluetooth cihazlarını tara** öğesine dokunmak Android'e doğrudan yeniden sorar.
 
-### Connection Status
+### Bağlantı durumu
 
-The **Connect** tab icon in the navigation bar shows the connection state by color:
+Gezinme çubuğundaki **Bağlan** sekmesinin simgesi bağlantı durumunu renkle gösterir:
 
-| Icon | State                | Açıklaması                                                                                                                            |
-| ---- | -------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| 🟢   | Bağlandı             | Active link to the node. The badge shows the transport in use: Bluetooth, Wi-Fi, or USB               |
-| 🟠   | Bağlanıyor           | Connecting, loading the node's config and node list, or reconnecting after a drop with a countdown to the next attempt                |
-| 🔴   | Bağlantı kesildi     | No active connection, or the app stopped trying after a failure. Tap **Connect** to try again                         |
-| 🟡   | Cihaz uyku durumunda | A power-saving node dropped its Bluetooth link to sleep. The app is waiting for it to wake and reconnect, not failing |
+| Simge | Durum | Açıklama |
+|------|-------|-------------|
+| 🟢 | Bağlı | Düğüme etkin bağlantı. Rozet kullanılan bağlantı türünü gösterir: Bluetooth, Wi-Fi ya da USB |
+| 🟠 | Bağlanıyor | Bağlanıyor, düğümün yapılandırmasını ve düğüm listesini yüklüyor ya da bir kopmadan sonra bir sonraki denemeye geri sayımla yeniden bağlanıyor |
+| 🔴 | Bağlı değil | Etkin bağlantı yok ya da uygulama bir hatadan sonra denemeyi bıraktı. Yeniden denemek için **Bağlan** öğesine dokunun |
+| 🟡 | Cihaz uyku modunda | Güç tasarrufu yapan bir düğüm uykuya geçmek için Bluetooth bağlantısını kesti. Uygulama düğümün uyanıp yeniden bağlanmasını bekliyor, hata vermiyor |
 
-These are the four states the app models. "Device sleeping" is normal on power-saving configurations and needs no action.
+Uygulamanın modellediği dört durum bunlardır. "Cihaz uyku modunda" güç tasarrufu yapılandırmalarında normaldir ve bir işlem gerektirmez.
 
-When connecting, a status indicator shows the current connection state — tap **Stop Connecting** to abandon the attempt:
+Bağlanırken bir durum göstergesi mevcut bağlantı durumunu gösterir — denemeyi bırakmak için **Bağlanmayı durdur** öğesine dokunun:
 
-![Connecting status](../../assets/screenshots/connections_connecting.png)
+![Bağlanma durumu](../../assets/screenshots/connections_connecting.png)
 
-The status line names the step in progress: connecting to the radio, then loading its config and its node list. A step that lasts under half a second is skipped rather than flashed. After a drop it counts down to the next attempt. When an attempt fails, a line under it says why:
+Durum satırı devam eden adımı gösterir: önce cihaza bağlanma, ardından yapılandırmanın ve düğüm listesinin yüklenmesi. Yarım saniyeden kısa süren bir adım atlanır, göz kırpma gibi görünmez. Bir kopmadan sonra bir sonraki denemeye kadar geri sayım yapar. Bir deneme başarısız olduğunda altındaki satır nedenini söyler:
 
-| Mesaj                                | What to do                                                                                                                                                             |
-| ------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Radio not found                      | Turn the node on and move closer.                                                                                                                      |
-| Could not connect                    | Disconnect the node from any other app or device. Otherwise move closer, or forget the node in your Bluetooth settings and pair again. |
-| The radio needs pairing              | Pair when the system asks, with the PIN on the node's screen, or its fixed PIN if one is set.                                                          |
-| The radio turned the connection down | Usually a missing pairing: try again and enter the PIN when asked.                                                                     |
-| Pairing failed                       | Check the PIN and pair again.                                                                                                                          |
-| The connection dropped               | Move closer. The app keeps retrying.                                                                                                   |
-| Bluetooth is off                     | Turn it on. On Android 11 and older the message also names location services, which scanning needs there.                              |
+| Mesaj | Ne yapmalısınız |
+|---|---|
+| Cihaz bulunamadı | Düğümü açın ve yaklaşın. |
+| Bağlanılamadı | Düğümü başka bir uygulamadan ya da cihazdan ayırın. Aksi halde yaklaşın ya da Bluetooth ayarlarınızdan düğümü unutup yeniden eşleştirin. |
+| Cihaz eşleştirme istiyor | Sistem sorduğunda eşleştirin; PIN'i düğümün ekranında ya da varsa sabit PIN'i girin. |
+| Cihaz bağlantıyı reddetti | Genellikle eşleştirme eksiktir: yeniden deneyin ve istendiğinde PIN'i girin. |
+| Eşleştirme başarısız | PIN'i kontrol edin ve yeniden eşleştirin. |
+| Bağlantı koptu | Yaklaşın. Uygulama denemeye devam eder. |
+| Bluetooth kapalı | Açın. Android 11 ve eskisinde mesaj, taramanın orada gerektirdiği konum hizmetlerini de adıyla anar. |
 
-The platform's own error text goes to the app log, not the card.
+Platformun kendi hata metni karta değil, uygulama günlüğüne gider.
 
-Once connected, the connection card shows the node's name and firmware version, its signal strength over Bluetooth, and its LoRa modem preset and region, for example "Long Range - Fast · United States". A node on custom modem settings shows **Custom** in place of the preset. Tap the preset row to open the LoRa screen.
+Bağlandığınızda bağlantı kartı düğümün adını ve firmware sürümünü, Bluetooth üzerinden sinyal gücünü ve LoRa modem ön ayarını ile bölgesini gösterir; örneğin "Uzun menzil - Hızlı · Türkiye". Özel modem ayarları olan bir düğüm, ön ayar yerine **Özel** gösterir. Ön ayar satırına dokunarak LoRa ekranını açın.
 
-With no node chosen yet, the connection card reads **No device selected**. A pane with nothing to list says so under its header, with a hint:
+Henüz bir düğüm seçilmediyse bağlantı kartında **Cihaz seçilmedi** yazar. Listelenecek bir şeyi olmayan bir bölüm, başlığının altında bunu bir ipucuyla söyler:
 
-| Pane      | What it shows                                                                                                                                                                                                                                                                |
-| --------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Bluetooth | **No Bluetooth devices seen**, and "Ensure you're within range of the device." Start a scan from the header.                                                                                                                                 |
-| Ağ        | **No network devices seen**, and "Ensure you're connected to the same network as the device." Shown only while nothing has been discovered and **Recent Network Devices** is empty. **Add device manually…** stays below it. |
-| USB       | **No USB devices detected**, and "Connect a device with a USB data cable to use serial." In a browser, **No serial devices added**, pointing at **Add serial device…**.                                                                      |
+| Bölüm | Gösterdiği |
+|---|---|
+| Bluetooth | **Bluetooth cihazı görülmedi** ve "Cihazın menzilinde olduğunuzdan emin olun." Başlıktan bir tarama başlatın. |
+| Ağ | **Ağ cihazı görülmedi** ve "Cihazla aynı ağa bağlı olduğunuzdan emin olun." Yalnızca hiçbir şey keşfedilmemişse ve **Son ağ cihazları** boşsa gösterilir. **Cihazı elle ekle…** altında kalır. |
+| USB | **USB cihazı algılanmadı** ve "Seri iletişim için USB veri kablosuyla bir cihaz bağlayın." Tarayıcıda **Seri cihaz eklenmedi**, **Seri cihaz ekle…** öğesine işaret eder. |
 
-### Troubleshooting Bluetooth
+### Bluetooth sorun giderme
 
-- **Node not found:** Turn Bluetooth off and back on. On Android 11 and older, also check that system location services are switched on. Those releases do not return scan results without them.
-- **Bluetooth scan couldn't start:** Try again, and toggle Bluetooth off and on if it repeats.
-- **Connection drops:** Move closer to the node; check for interference.
-- **Pairing failed, or pairing did not complete:** Check that the **Nearby devices** permission is granted, then pair again.
-- **Pairing rejected:** Forget the device in Android Bluetooth settings and retry.
-- **Could not establish a stable connection after repeated attempts:** The app stopped retrying after three failed handshakes. A node that keeps failing here is usually crashing on reconnect. Power-cycle the node, then tap it again on the **Connect** tab to start a fresh attempt.
+- **Düğüm bulunamadı:** Bluetooth'u kapatıp açın. Android 11 ve eskisinde sistemin konum hizmetlerinin de açık olduğunu kontrol edin. Bu sürümler, bunlar olmadan tarama sonucu döndürmez.
+- **Bluetooth taraması başlatılamadı:** Yeniden deneyin; tekrarlarsa Bluetooth'u kapatıp açın.
+- **Bağlantı kopuyor:** Düğüme yaklaşın; parazitleri kontrol edin.
+- **Eşleştirme başarısız ya da tamamlanmadı:** **Yakındaki cihazlar** izninin verildiğini kontrol edin, sonra yeniden eşleştirin.
+- **Eşleştirme reddedildi:** Cihazı Android Bluetooth ayarlarında unutun ve yeniden deneyin.
+- **Tekrarlanan denemelerden sonra kararlı bağlantı kurulamadı:** Uygulama üç başarısız el sıkışmadan sonra denemeyi durdurdu. Burada sürekli hata veren bir düğüm genellikle yeniden bağlanırken çöküyordur. Düğümü kapatıp açın, sonra yeni bir deneme için **Bağlan** sekmesinde ona dokunun.
 
-## USB Serial
+## USB seri
 
-USB connections provide a wired alternative, useful for desktop or when Bluetooth is unavailable.
+USB bağlantısı kablolu bir alternatiftir; masaüstünde ya da Bluetooth yokken kullanışlıdır.
 
-### Setup
+### Kurulum
 
-1. Connect your node to your phone with a USB data cable. Charge-only cables carry no data lines, and a node on one never appears in the list.
-2. The app prompts for USB permission. Tap **Allow**.
-3. The connection is established automatically.
+1. Düğümünüzü telefonunuza USB veri kablosuyla bağlayın. Yalnızca şarj kablosu veri hatlarını taşımaz ve böyle bir kabloyla bağlı düğüm listede hiç görünmez.
+2. Uygulama USB izni ister. **İzin ver** öğesine dokunun.
+3. Bağlantı otomatik olarak kurulur.
 
-> ℹ️ **Note:** USB connections require OTG support on Android devices.
+> ℹ️ **Not:** USB bağlantıları Android cihazlarda OTG desteği gerektirir.
 
-### Troubleshooting USB
+### USB sorun giderme
 
-- **USB permission denied:** Unplug the node and plug it back in. Android asks again on reconnect.
-- **No node in the list:** Check that the cable carries data rather than only power, and that the phone supports OTG.
+- **USB izni reddedildi:** Düğümü çıkarıp yeniden takın. Android yeniden bağlanırken tekrar sorar.
+- **Listede düğüm yok:** Kablonun yalnızca güç değil veri taşıdığını ve telefonun OTG desteklediğini kontrol edin.
 
-## TCP/IP (Network)
+## TCP/IP (Ağ)
 
-Some MT_SW nodes support Wi-Fi/Ethernet connectivity, allowing TCP-based connections over your local network. Get the node onto your network first. Connect to it over Bluetooth or USB, open **Settings → Device configuration → Network**, and under **Wi-Fi Options** turn on **WiFi Enabled** and enter the **SSID** and **Password**. The Network screen appears only for nodes whose hardware supports Wi-Fi or Ethernet. Once the node has an address, come back and connect to it over the network.
+Bazı ağ düğümleri Wi-Fi/Ethernet bağlantısını destekler; yerel ağınız üzerinden TCP tabanlı bağlantılara izin verir. Önce düğümü ağınıza bağlayın. Düğüme Bluetooth ya da USB ile bağlanın, **Ayarlar → Cihaz yapılandırması → Ağ** bölümünü açın ve **Wi-Fi seçenekleri** altında **WiFi etkin** seçeneğini açıp **SSID** ve **Parola** alanlarını doldurun. Ağ ekranı yalnızca donanımı Wi-Fi ya da Ethernet destekleyen düğümlerde görünür. Düğüm bir adres aldığında geri dönüp ağ üzerinden bağlanın.
 
-### Connecting over the Network
+### Ağ üzerinden bağlanma
 
-1. Make sure the node is on the same local network as your phone or desktop.
-2. On the **Connect** tab, select **Network** in the transport selector.
-3. Choose the node one of two ways:
-   - **Scan for network devices**: toggle this on to auto-discover nodes that advertise themselves on the local network (mDNS / `_meshtastic._tcp`). Discovered devices appear in the list; tap one to connect.
-   - **Add device manually…**: enter the node's IP address (or hostname) and port (default: `4403`), or a `ws://` or `wss://` URL to reach it over WebSocket (below).
-4. Previously used network addresses are remembered under **Recent Network Devices** for reconnection (touch & hold to remove one).
+1. Düğümün telefonunuz ya da masaüstünüzle aynı yerel ağda olduğundan emin olun.
+2. **Bağlan** sekmesinde bağlantı türü seçicisinden **Ağ** seçin.
+3. Düğümü iki yoldan biriyle seçin:
+   - **Ağ cihazlarını tara**: Yerel ağda kendini duyuran düğümleri (mDNS / `_meshtastic._tcp`) otomatik bulmak için bunu açın. Bulunan cihazlar listede görünür; bağlanmak için birine dokunun.
+   - **Cihazı elle ekle…**: Düğümün IP adresini (ya da ana bilgisayar adını) ve bağlantı noktasını (varsayılan: `4403`) girin ya da aşağıda anlatıldığı gibi WebSocket üzerinden erişmek için bir `ws://` ya da `wss://` URL'si girin.
+4. Daha önce kullanılan ağ adresleri, yeniden bağlanmak için **Son ağ cihazları** altında hatırlanır (birini kaldırmak için basılı tutun).
 
 ### WebSocket
 
-A node whose firmware serves the WebSocket phone API answers at `/api/v1/ws`. Released firmware does not serve it yet. Enter its address as a URL, such as `ws://192.168.1.50` or `wss://meshtastic.local:9443`. The path defaults to `/api/v1/ws`, and the port goes in the URL, so the port field is not used. Nodes use a self-signed certificate that the app doesn't trust, so on Android and desktop connect with `ws://`.
+Yazılımı WebSocket telefon API'sini sunan bir düğüm `/api/v1/ws` adresinde yanıt verir. Yayınlanmış firmware bunu henüz sunmaz. Adresini `ws://192.168.1.50` ya da `wss://meshtastic.local:9443` gibi bir URL olarak girin. Yol varsayılan olarak `/api/v1/ws` olur ve bağlantı noktası URL'nin içine yazılır, bu yüzden bağlantı noktası alanı kullanılmaz. Düğümler uygulamanın güvenmediği kendinden imzalı bir sertifika kullanır; bu yüzden Android'de ve masaüstünde `ws://` ile bağlanın.
 
-If the node has nothing at `/api/v1/ws`, the app says its firmware doesn't support WebSocket connections yet and to update the firmware or connect over TCP. If it refuses the connection for another reason, or the address has a different path, the app says to check that the path is `/api/v1/ws` and that the node's firmware has the WebSocket API. The app refuses a WebSocket address on port `4403`, the node's TCP API, and one whose scheme doesn't fit the port: `ws://` on `443` or `9443`, the ports firmware serves TLS on. Addresses that differ only in the letter case of the scheme or host, or in a default port (`80` for `ws://`, `443` for `wss://`) are the same device.
+Düğümün `/api/v1/ws` adresinde hiçbir şey yoksa uygulama, firmware'inin WebSocket bağlantılarını henüz desteklemediğini ve firmware'i güncellemeniz ya da TCP üzerinden bağlanmanız gerektiğini söyler. Düğüm bağlantıyı başka bir nedenle reddederse ya da adresin yolu farklıysa, uygulama yolun `/api/v1/ws` olduğunu ve düğümün firmware'inde WebSocket API'sinin bulunduğunu kontrol etmenizi söyler. Uygulama, düğümün TCP API'si olan `4403` bağlantı noktasındaki bir WebSocket adresini ve şeması bağlantı noktasına uymayan adresi reddeder: TLS'in firmware tarafından sunulduğu `443` ya da `9443` bağlantı noktalarında `ws://` kullanılamaz. Yalnızca şemanın ya da ana bilgisayarın harf büyüklüğü farklı olan ya da varsayılan bir bağlantı noktası (`ws://` için `80`, `wss://` için `443`) kullanan adresler aynı cihazdır.
 
-Network discovery uses mDNS, which only works when both your phone and the node are on the same subnet. If the phone is not on Wi-Fi at all, the app warns that a network scan may find nothing. On Android 17 and newer, the app needs the **Local network permission** to reach a node on your own Wi-Fi at all, not only to discover it, so typing the address by hand does not work around a denied permission. Grant it from the card on the Network pane, or from the **Permissions** section of **Settings**. A node on a public address, or one reached over a VPN, needs no permission.
+Ağ keşfi mDNS kullanır; bu yalnızca telefonunuz ve düğüm aynı alt ağdayken çalışır. Telefon hiç Wi-Fi'da değilse uygulama, ağ taramasının hiçbir şey bulamayabileceği konusunda uyarır. Android 17 ve daha yenisinde uygulama, yalnızca keşfetmek için değil, kendi Wi-Fi'nizdeki bir düğüme ulaşmak için bile **Yerel ağ izni** ister; bu yüzden adresi elle yazmak, reddedilmiş bir izni aşmaz. İzni Ağ bölümündeki karttan ya da **Ayarlar** içindeki **İzinler** bölümünden verin. Genel bir adresteki ya da bir VPN üzerinden erişilen düğüm izin gerektirmez.
 
-### When to Use TCP
+### TCP ne zaman kullanılır
 
-- Node is on the same local network
-- Testing with a simulated node
-- Environments where Bluetooth has interference issues
+- Düğüm aynı yerel ağdaysa
+- Simüle edilmiş bir düğümle test ediyorsanız
+- Bluetooth'un parazit sorunları olduğu ortamlarda
 
-### Wi-Fi Provisioning for mPWRD-OS
+### mPWRD-OS için Wi-Fi kurulumu
 
-**Settings → Wi-Fi Provisioning for mPWRD-OS** is a separate, narrower tool. It sends Wi-Fi credentials over Bluetooth to **mPWRD-OS** devices only, using their own protocol. It does not configure Wi-Fi on an ordinary MT_SW node. It is available on Android, desktop and web.
+**Ayarlar → mPWRD-OS için Wi-Fi kurulumu** ayrı ve daha dar kapsamlı bir araçtır. Wi-Fi kimlik bilgilerini Bluetooth üzerinden yalnızca **mPWRD-OS** cihazlarına, kendi protokolleriyle gönderir. Sıradan bir ağ düğümünde Wi-Fi'yi yapılandırmaz. Android, masaüstü ve web'de kullanılabilir.
 
-1. Open the screen and wait while the app searches over Bluetooth, then tap your device in the list. Each row shows the device's name and signal strength, and its Bluetooth address where the platform reports one (Android, and desktop on Linux). On macOS, iOS and in the browser the platform hides the address, so choose by name. Tap **Scan again** if the device is not listed. In a browser, **Choose device** opens the browser's own list.
-2. A link that names a device by address shows that address and **Connect** and **Cancel** buttons first. Compare the address with the one on the device, then tap **Connect**. Where the platform does not report addresses, the link can't be used: the screen says so and you choose the device yourself.
-3. Tap **Scan for networks**, then pick a network from **Available networks**, or turn on **Hidden network** and type the name into **Network name (SSID)**.
-4. Enter the **Password** and tap **Apply**.
-When the device joins the network, the screen shows **Device Connected** with its **IP Address** (**IP unavailable** when it didn't report one), and a **Complete Device Setup** card with the default sign-in and an **Open SSH Client** button. Sign in over SSH to change the default username and password.
+1. Ekranı açın ve uygulama Bluetooth üzerinden arama yaparken bekleyin, ardından listedeki cihazınıza dokunun. Her satırda cihazın adı ve sinyal gücü, platformun bildirdiği yerlerde Bluetooth adresi gösterilir (Android ve Linux'taki masaüstü). macOS, iOS ve tarayıcıda platform adresi gizler, bu yüzden adına göre seçin. Cihaz listede yoksa **Yeniden tara** öğesine dokunun. Tarayıcıda **Cihaz seç** tarayıcının kendi listesini açar.
+2. Bir cihazı adresiyle belirten bir bağlantı önce o adresi ve **Bağlan** ile **İptal** düğmelerini gösterir. Adresi cihazdaki adresle karşılaştırın, sonra **Bağlan** öğesine dokunun. Platform adresleri bildirmiyorsa bağlantı kullanılamaz: ekran bunu söyler ve cihazı siz seçersiniz.
+3. **Ağları tara** öğesine dokunun, ardından **Kullanılabilir ağlar** listesinden bir ağ seçin ya da **Gizli ağ** seçeneğini açıp adı **Ağ adı (SSID)** alanına yazın.
+4. **Parola** alanını doldurun ve **Uygula** öğesine dokunun.
+Cihaz ağa katıldığında ekran **Cihaz bağlandı** ve **IP adresi** (cihaz bildirmediyse **IP kullanılamıyor**) gösterir; ayrıca varsayılan oturum açma bilgileri ve bir **SSH istemcisini aç** düğmesi içeren **Cihaz kurulumunu tamamla** kartı çıkar. Varsayılan kullanıcı adını ve parolayı değiştirmek için SSH ile oturum açın.
 
-If the scan reports **No networks found** or fails outright, move the phone closer to the device and scan again. If **Failed to apply Wi-Fi configuration** comes back, check the password and try again.
+Tarama **Ağ bulunamadı** derse ya da tamamen başarısız olursa, telefonu cihaza yaklaştırın ve yeniden tarayın. **Wi-Fi yapılandırması uygulanamadı** görünürse parolayı kontrol edip yeniden deneyin.
 
-## After Your First Connection
+## İlk bağlantıdan sonra
 
-Being connected is not the same as being able to transmit.
+Bağlı olmak, iletim yapabilmek anlamına gelmez.
 
-A node leaves the factory with no LoRa region set, and it does not transmit until you set one. The first time you connect such a node, the app opens a guided setup, and the **Connect** tab shows a **Set your region** card that reopens it. The setup opens on an introduction (**Next**, or **Not now** to leave) and takes you through four choices before a summary:
+Düğüm fabrikadan LoRa bölgesi ayarlanmadan çıkar ve siz ayarlayana kadar iletim yapmaz. Böyle bir düğüme ilk bağlandığınızda uygulama adım adım bir kurulum açar; **Bağlan** sekmesi ise bunu yeniden açan **Bölgenizi ayarlayın** kartını gösterir. Kurulum bir tanıtım sayfasıyla açılır (**İleri**, ya da çıkmak için **Şimdi değil**) ve bir özetten önce dört seçimde sizi yönlendirir:
 
-1. **Region.** Search the list for the region you are in. The app suggests the one that matches your language and region settings; confirm it or pick another. **Next** stays unavailable until a region is chosen.
-2. **Preset.** The modem preset sets the range and speed of the mesh, and everyone on a mesh uses the same one. **Save** writes the region and the preset together. On firmware older than 2.8 the node restarts after saving, and the setup continues once it reconnects.
-3. **Name.** Enter the names other people see in their node lists and on their maps. On firmware that offers it, the page also has a **Status Message**. **Save** writes the names, and **Skip** moves on without saving. Licensed operators skip this page.
-4. **Nearby meshes.** On a node with the [Mesh Beacon](discovery#mesh-beacon) module, turn on **Listen for beacons** to keep invitations from nearby meshes, then tap **Join** or **Add channel** on one you have heard.
+1. **Bölge.** Bulunduğunuz bölgeyi listede arayın. Uygulama, dil ve bölge ayarlarınıza uyan bölgeyi önerir; onaylayın ya da başka birini seçin. Bir bölge seçilene kadar **İleri** kullanılamaz.
+2. **Ön ayar.** Modem ön ayarı ağın menzilini ve hızını belirler; bir ağdaki herkes aynısını kullanır. **Kaydet** bölgeyi ve ön ayarı birlikte yazar. Firmware 2.8'den eski ise düğüm kaydettikten sonra yeniden başlar ve kurulum, yeniden bağlandığında devam eder.
+3. **Ad.** Diğer kişilerin düğüm listelerinde ve haritalarında gördüğü adları girin. Bunu sunan firmware'de sayfada ayrıca bir **Durum mesajı** bulunur. **Kaydet** adları yazar; **Atla** kaydetmeden ilerler. Lisanslı operatörler bu sayfayı atlar.
+4. **Yakındaki ağlar.** [Ağ işareti](discovery#mesh-beacon) modülü olan bir düğümde, yakındaki ağlardan gelen davetleri almak için **Işaretleri dinle** seçeneğini açın, ardından duyduğunuz birinde **Katıl** ya da **Kanal ekle** öğesine dokunun.
 
-The setup writes only to the node you are connected to, and only while that connection holds. If you close the setup, the app doesn't open it for that node again on its own. Once the region is set, the card reads **Edit radio settings**. The **Settings** screen has a row for your own node that reads **Set up radio** until the region is set and **Edit radio settings** after.
+Kurulum yalnızca bağlı olduğunuz düğüme yazar ve yalnızca o bağlantı sürdüğü sürece yazar. Kurulumu kapatırsanız uygulama o düğüm için kendiliğinden bir daha açmaz. Bölge ayarlandığında kart artık gösterilmez. **Ayarlar** ekranında kendi düğümünüz için bir satır vardır: bölge ayarlanana kadar **Cihazı kurun**, sonrasında **Cihaz ayarlarını düzenle** yazar.
 
-Once the region is set, the tab also warns you if the node is receive-only: a **Transmit is disabled** card, reading "This device can receive but will not send anything over LoRa." Tap it to open the LoRa screen and turn **Transmit Enabled** back on. An unset region already stops the node transmitting, so the app names that first and holds the transmit card back until you have set a region.
+Bölge ayarlandıktan sonra sekme, düğümün yalnızca alabildiğini de uyarır: **İletim kapalı** kartı "Bu cihaz alabilir ancak LoRa üzerinden hiçbir şey göndermez." yazar. Bu karta dokunarak LoRa ekranını açın ve **İletim etkin** seçeneğini yeniden açın. Ayarlanmamış bir bölge düğümün zaten iletim yapmasını durdurur; bu yüzden uygulama önce onu söyler ve bölge ayarlanana kadar iletim kartını göstermez.
 
-These cards appear only for the node you are connected to when it is not in managed mode and its settings are writable.
+Bu kartlar yalnızca bağlı olduğunuz düğüm için, yönetilen modda değilken ve ayarları yazılabilirken görünür.
 
-For more information, see [Settings — Radio & User](settings-radio-user#lora-config).
+Daha fazla bilgi için bkz. [Ayarlar — Cihaz ve kullanıcı](settings-radio-user#lora-config).
 
-### Transparent mode
+### Şeffaf mod
 
-A node in transparent mode is the radio for another program, such as meshtasticd. It passes raw LoRa frames to that program and does nothing else, so messaging, positions, node updates and remote admin do not work from the app.
+Şeffaf moddaki bir düğüm, meshtasticd gibi başka bir programın radyosudur. Ham LoRa çerçevelerini o programa iletir ve başka hiçbir şey yapmaz; bu yüzden mesajlaşma, konumlar, düğüm güncellemeleri ve uzaktan yönetim uygulamadan çalışmaz.
 
-When you connect to a node that has transparent mode on, the app shows a notice with two choices:
+Şeffaf modu açık olan bir düğüme bağlandığınızda uygulama iki seçenekli bir bildirim gösterir:
 
-- **Turn off** clears transparent mode and leaves every other LoRa setting as it was. This stops any host that is using the node as its radio. The app reports success once the node confirms the setting is off. If the node still reports it on, or does not answer, the notice says so and offers **Retry**.
-- **Leave on** closes the notice. A **Transparent mode is on** card stays on the **Connections** tab for the rest of the connection; tap it to open the notice again. The notice also returns the next time you connect to the node.
+- **Kapat** şeffaf modu temizler ve diğer tüm LoRa ayarlarını olduğu gibi bırakır. Bu, düğümü radyosu olarak kullanan her ana bilgisayarı durdurur. Düğüm ayarın kapalı olduğunu onayladığında uygulama başarılı olduğunu bildirir. Düğüm hâlâ açık olduğunu bildirirse ya da yanıt vermezse bildirim bunu söyler ve **Yeniden dene** seçeneğini sunar.
+- **Açık bırak** bildirimi kapatır. Bağlantı sürdüğü müddetçe **Bağlantılar** sekmesinde **Şeffaf mod açık** kartı kalır; bildirimi yeniden açmak için buna dokunun. Bildirim, düğüme bir sonraki bağlandığınızda da tekrar gelir.
 
-While transparent mode is on, the message composer is replaced by a line saying that sending is off, and a resend or a reaction is refused with the same reason. A reply typed into a message notification is refused too, and a notification says why.
+Şeffaf mod açıkken mesaj yazma alanı, gönderimin kapalı olduğunu söyleyen bir satırla değiştirilir; yeniden gönderme ya da tepki aynı nedenle reddedilir. Bir bildirime yazdığınız yanıt da reddedilir ve bildirim nedenini gösterir.
 
-You can also change the setting on **Settings → LoRa**, on the **Advanced** card, for the node you are connected to. Turning it off there is confirmed the same way: the notice reads the setting back and reports the result. Turning it on is confirmed too: the save finishes once the node reports transparent mode on. Firmware that does not support transparent mode ignores the setting, and the save then says so.
+Ayarı **Ayarlar → LoRa** ekranında, bağlı olduğunuz düğüm için **Gelişmiş** kartından da değiştirebilirsiniz. Orada kapatmak da aynı şekilde onaylanır: bildirim ayarı geri okur ve sonucu bildirir. Açmak da onaylanır: kayıt, düğüm şeffaf modun açık olduğunu bildirdiğinde tamamlanır. Şeffaf modu desteklemeyen firmware ayarı yok sayar ve kayıt bunu söyler.
 
-## Live Update
+## Uyarlanabilir bildirimler
 
-On Android 16 and newer, the **Connect** tab has a **Live Update** row while you are connected. It puts one thing you choose in the status bar and in the MT_SW notification in the notification shade; nothing changes inside the app:
+Android 16 ve daha yenisinde **Ayarlar**'da bilgi bölümünün hemen üstünde bir **Uyarlanabilir bildirimler** satırı bulunur (uygulamanın bildirim yönetiminin yanında). Durum çubuğuna ve hizmet bildirimine seçtiğiniz tek bir şeyi koyar:
 
-- **Mesh status:** the connection, how many nodes are online, your unread messages and your node's battery. The status bar shows the nodes online, such as `5/12`.
-- **Track a node:** one node's battery, signal, when it was last heard, its hops and its distance from your node. The status bar shows its battery, or how long ago it was heard when it reports no battery. Pick the node from a list with favorites first, then the most recently heard, or search it by name.
+- **Ağ durumu:** düğümünüzle ilgili her şey — bağlantı, çevrimiçi düğüm sayısı, okunmamış mesajlar, pil, çalışma süresi, kanal yükü ve hava süresi, trafik (gönderilen, alınan, hatalı, yinelenen, iletilen), gürültü seviyesi ve donanım yükü: işlemci (CPU), RAM, flash, PSRAM ve Wi-Fi sinyal gücü (düğümün bildirdiği ne varsa). Durum çubuğu çevrimiçi düğümleri gösterir, örneğin `5/12`.
+- **Bir düğümü izle:** seçtiğiniz düğümün pili, sinyali, rolü, kanal yükü ve hava süresi, trafiği, işlemci ve bellek yükü (son gönderdikleri), en son ne zaman duyulduğu, atlamaları ve düğümünüze uzaklığı. Durum çubuğu pilini gösterir ya da pil bildirmiyorsa en son ne zaman duyulduğunu gösterir. Düğümü, önce favoriler, sonra en son duyulanlar olacak şekilde bir listeden seçin ya da adına göre arayın.
 
-Tap the row to start one or switch to the other. Only one runs at a time, and it is off until you start it. On a node's details, **Track in Live Update** starts tracking that node directly.
+Başlatmak, diğerine geçmek ya da durdurmak için satıra dokunun. Aynı anda yalnızca biri çalışır ve siz başlatana kadar kapalıdır. Bir düğümün ayrıntılarında **Uyarlanabilir bildirimlerde izle** öğesi o düğümü doğrudan izlemeye başlatır.
 
-While one runs, the row says what it shows and has a **Stop** button, and the notification itself has a **Stop Live Update** action. Either ends it and leaves the radio connected; the notification goes back to its usual connection state and mesh statistics.
+Biri çalışırken satır neyi gösterdiğini söyler ve bir **Durdur** düğmesi taşır; hizmet bildirimi de bir **Uyarlanabilir bildirimleri durdur** eylemi taşır. İkisi de onu bitirir ve radyoyu bağlı bırakır; bildirim normal bağlantı durumuna ve ağ istatistiklerine döner.
 
-A dropped link keeps it running and shows the connection state until the node is back. Disconnecting, switching nodes, or deleting or ignoring the tracked node stops it. If the row says Live Updates are turned off for MT_SW, Android shows it as an ordinary notification until you allow them in system settings.
+Bağlantı koptuğunda, düğüm geri gelene kadar çalışmaya devam eder ve bağlantı durumunu gösterir. Bağlantıyı kesmek, düğüm değiştirmek ya da izlenen düğümü silmek ya da yok saymak bunu durdurur. Satır uygulama için uyarlanabilir bildirimlerin kapalı olduğunu söylerse, Android sistem ayarlarında izin verene kadar bunu sıradan bir bildirim olarak gösterir.
 
-## Reconnection Behavior
+## Yeniden bağlanma davranışı
 
-The app reconnects to the last selected node on startup. You can switch transports from the **Connect** tab at any time.
+Uygulama açıldığında son seçtiğiniz düğüme yeniden bağlanır. Bağlantı türünü istediğiniz zaman **Bağlan** sekmesinden değiştirebilirsiniz.
 
-A node serves one WebSocket connection at a time. When another app takes it ("Another app took this radio's WebSocket connection"), or the node closes it over a message that was too large, the app does not reconnect on its own, even when the network comes back. Connect again from the **Connect** tab to take it back.
+Bir düğüm aynı anda tek bir WebSocket bağlantısına hizmet eder. Başka bir uygulama onu alırsa ("Bu cihazın WebSocket bağlantısını başka bir uygulama aldı") ya da düğüm çok büyük bir mesaj yüzünden bağlantıyı kapatırsa, uygulama ağ geri geldiğinde bile kendiliğinden yeniden bağlanmaz. Geri almak için **Bağlan** sekmesinden yeniden bağlanın.
 
-To disconnect, tap the disconnect button on the **Connect** tab:
+Bağlantıyı kesmek için **Bağlan** sekmesindeki bağlantı kesme düğmesine dokunun:
 
-![Disconnect from the node](../../assets/screenshots/connections_disconnect.png)
+![Düğümün bağlantısını kesme](../../assets/screenshots/connections_disconnect.png)
 
-## Quick Settings Tile
+## Hızlı Ayarlar kutucuğu
 
-On Android you can add a **MT_SW** tile to Quick Settings: pull down the notification shade, tap the edit (pencil) button, and drag the tile into place.
+Android'de Hızlı Ayarlar'a bir **MT_SW_APP** kutucuğu ekleyebilirsiniz: bildirim gölgesini aşağı çekin, düzenle (kalem) düğmesine dokunun ve kutucuğu yerine sürükleyin.
 
-- **Connected** - the tile is on and shows your node's short name. Tap it to disconnect, the same as the disconnect button on the **Connect** tab.
-- **Connecting** - the tile is on and reads "Connecting". Tap it to cancel.
-- **Disconnected** or **Device sleeping** - the tile is off. Tap it to reconnect to the node you last selected.
-- **No device selected** - tap the tile to open the **Connect** tab and pick a node.
+- **Bağlı** — kutucuk açıktır ve düğümünüzün kısa adını gösterir. Bağlantıyı kesmek için dokunun; bu, **Bağlan** sekmesindeki bağlantı kesme düğmesiyle aynıdır.
+- **Bağlanıyor** — kutucuk açıktır ve "Bağlanıyor" yazar. İptal etmek için dokunun.
+- **Bağlı değil** ya da **Cihaz uyku modunda** — kutucuk kapalıdır. Son seçtiğiniz düğüme yeniden bağlanmak için dokunun.
+- **Cihaz seçilmedi** — bir düğüm seçmek için kutucuğa dokunun; bu **Bağlan** sekmesini açar.
 
-Disconnecting forgets the selected node, so after a disconnect the tile opens the **Connect** tab. If Android does not let the app reconnect in the background, the tile opens the app instead and the connection starts from there. On a locked phone the tile asks you to unlock first.
+Bağlantıyı kesmek seçili düğümü unutur; bu yüzden bağlantı kesildikten sonra kutucuk **Bağlan** sekmesini açar. Android uygulamanın arka planda yeniden bağlanmasına izin vermezse, kutucuk bunun yerine uygulamayı açar ve bağlantı oradan başlar. Telefon kilitliyse kutucuk önce kilidi açmanızı ister.
 
-## Desktop Connections
+## Masaüstü bağlantıları
 
-On Desktop (Linux/macOS/Windows), the app supports:
+Masaüstünde (Linux/macOS/Windows) uygulama şunları destekler:
+- **Bluetooth (BLE)** — Kable kitaplığı üzerinden; macOS, Linux ve Windows'ta çalışır
+- **USB seri** — birincil kablolu bağlantı yöntemi
+- **TCP/IP** — ağa bağlı düğümler için ya da `ws://` URL'si ile [WebSocket](#websocket)
 
-- **Bluetooth (BLE)** — via the Kable library; works on macOS, Linux, and Windows
-- **USB Serial** — primary wired connection method
-- **TCP/IP** — for network-connected nodes, or [WebSocket](#websocket) with a `ws://` URL
+Platforma özgü ayrıntılar ve klavye kısayolları için [Masaüstü uygulaması](desktop) sayfasına bakın.
 
-See [Desktop App](desktop) for platform-specific details and keyboard shortcuts.
+## Web bağlantıları
 
-## Web Connections
+Web uygulaması cihaza tarayıcının kendi Bluetooth ve seri API'leri üzerinden, ağda ise [WebSocket](#websocket) ile ulaşır; bu yüzden sunduğu şey tarayıcıya bağlıdır:
 
-The web app reaches a radio through the browser's own Bluetooth and serial APIs, and over [WebSocket](#websocket) on the network, so what it offers depends on the browser:
+| Bağlantı türü | Çalıştığı yerler |
+|---|---|
+| Bluetooth | Windows, macOS, ChromeOS ve Android'de Chrome, Edge ve Opera. Linux'ta Chrome için `chrome://flags/#enable-experimental-web-platform-features` gerekir. |
+| USB seri | Bilgisayarda Chrome, Edge ve Opera. |
+| Ağ | Her tarayıcı; WebSocket telefon API'sini sunan bir düğüme. Tarayıcı `4403` bağlantı noktasında TCP bağlantısı açamaz. |
 
-| Transport  | Works in                                                                                                                                                                           |
-| ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Bluetooth  | Chrome, Edge and Opera on Windows, macOS, ChromeOS and Android. Chrome on Linux needs `chrome://flags/#enable-experimental-web-platform-features`. |
-| USB serial | Chrome, Edge and Opera on a computer.                                                                                                                              |
-| Ağ         | Every browser, to a node that serves the WebSocket phone API. A browser cannot open the TCP connection on port `4403`.                             |
+Seçici yalnızca bu tarayıcının sahip olduğu bağlantı türlerini gösterir; bir kart neyin eksik olduğunu ve hangi tarayıcılarda bulunduğunu söyler. Firefox ve Safari'de ne Bluetooth ne de seri vardır; bu yüzden yalnızca **Ağ** sunarlar.
 
-The selector shows only the transports this browser has, and a card names what is missing and which browsers have it. Firefox and Safari have neither Bluetooth nor serial, so they offer only **Network**.
+- **Bluetooth:** **Bluetooth cihazlarını tara** tarayıcının cihaz seçicisini açar. Orada bir düğüm seçmek seçimin kendisidir ve uygulama hemen bağlanır. Eşleştirme isteyen bir düğüm, sistemin düğümün ekranındaki ya da sabit PIN'i sormasına yol açar.
+- **USB seri:** Tarayıcı, bu sitenin kullanmasına izin verdiğiniz bağlantı noktalarını listeler; bu yüzden takılı bir düğüm kendiliğinden görünmez. **Seri cihaz ekle…** tarayıcının bağlantı noktası seçicisini açar; seçici, düğümlerin kullandığı USB seri çiplerine ve kartlarına göre filtrelenir ve seçtiğiniz bağlantı noktasına bağlanır. **Tüm seri bağlantı noktalarını göster…** aynı seçiciyi filtresiz açar. Tanınan bir kart RAK4631 gibi adıyla, diğer bağlantı noktaları ise çip ya da USB kimliğiyle gösterilir.
+- **Ağ:** **Cihazı elle ekle…** bir `ws://` ya da `wss://` URL'si ya da çıplak bir ana bilgisayar adı alır. TLS'in firmware tarafından sunulduğu `443` ya da `9443` bağlantı noktasındaki çıplak bir ana bilgisayar `wss://` ile, `80` bağlantı noktasındakiler `ws://` ile bağlanır; diğer bağlantı noktalarında sayfa `https://` ile açıldıysa `wss://`, aksi halde `ws://` kullanılır. meshtasticd'de düz `HTTPPort` yalnızca düğümün kendisinde dinler, `HTTPBindAll` ayarlanmadıkça; bu yüzden `9443` bağlantı noktasını kullanın. IPv6 adresi köşeli parantez içine yazılır, örneğin `[fd00::1]`. Tarayıcıda ağ taraması yoktur. `wss://` adresi için önce düğümün sertifikasını kabul etmeniz gerekir: bir sekmede `https://` ve düğümün adresini ve bağlantı noktasını açın, örneğin `https://192.168.1.50:9443`, ve uyarıyı kabul edin. `https://` ile açılan bir sayfa bir düğüme ilk kez ulaştığında Chrome yerel ağ erişimine izin vermeyi ister; bazı tarayıcılar böyle bir sayfadan `ws://` adresini engeller, bu yüzden orada `wss://` kullanın. Tarayıcı bir WebSocket'in neden başarısız olduğunu sayfaya söylemez; bu yüzden uygulamanın mesajı denediği adres için neyi kontrol etmeniz gerektiğini listeler.
 
-- **Bluetooth:** **Scan for Bluetooth devices** opens the browser's device chooser. Picking a node there is the selection, and the app connects at once. A node that needs pairing makes the system ask for its PIN, the one on the node's screen or its fixed PIN.
-- **USB serial:** the browser lists only the ports you have allowed this site to use, so a plugged-in node does not appear on its own. **Add serial device…** opens the browser's port chooser, filtered to the USB serial chips and boards MT_SW nodes use, and connects to the port you pick. **Show all serial ports…** opens it unfiltered. A known board shows by name, such as RAK4631, and other ports by their chip or USB ID.
-- **Network:** **Add device manually…** takes a `ws://` or `wss://` URL, or a bare host. A bare host on port `443` or `9443`, the ports firmware serves TLS on, connects with `wss://`, and on port `80` with `ws://`; on any other port it uses `wss://` when the page itself was opened over `https://` and `ws://` otherwise. On meshtasticd use port `9443`: its plain `HTTPPort` listens only on the node itself unless `HTTPBindAll` is set. An IPv6 address goes in brackets, such as `[fd00::1]`. There is no network scan in a browser. A `wss://` address needs the node's certificate accepted first: open `https://` and the node's address and port in a tab, such as `https://192.168.1.50:9443`, and accept the warning. Chrome asks to allow local network access the first time a page opened over `https://` reaches a node; some browsers block a `ws://` address from such a page, so use `wss://` there. A browser does not tell the page why a WebSocket failed, so the app's message lists what to check for the address it tried.
+## İlgili konular
 
-## Related Topics
-
-- [Getting Started](onboarding) — first-launch setup and permissions
-- [Settings — Radio & User](settings-radio-user) — Bluetooth, region, and network configuration
-- [Messages & Channels](messages-and-channels) — send your first message once the node is connected
-- [Nodes](nodes) — see who else is on your mesh
-- [Desktop App](desktop) — desktop-specific connection details
-- [Supported devices](https://meshtastic.org/docs/hardware/devices) — full list of compatible nodes on meshtastic.org
+- [Başlarken](onboarding) — ilk açılış kurulumu ve izinler
+- [Ayarlar — Cihaz ve kullanıcı](settings-radio-user) — Bluetooth, bölge ve ağ yapılandırması
+- [Mesajlar ve kanallar](messages-and-channels) — düğüm bağlandıktan sonra ilk mesajınızı gönderin
+- [Düğümler](nodes) — ağınızda kimlerin olduğunu görün
+- [Masaüstü uygulaması](desktop) — masaüstüne özgü bağlantı ayrıntıları
+- [Desteklenen cihazlar](https://meshtastic.org/docs/hardware/devices) — meshtastic.org üzerinde uyumlu düğümlerin tam listesi

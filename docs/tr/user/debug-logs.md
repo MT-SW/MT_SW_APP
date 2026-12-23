@@ -1,9 +1,9 @@
 ---
-title: Debug Logs
-parent: User Guide
+title: Hata Ayıklama Günlükleri
+parent: Kullanım Kılavuzu
 nav_order: 22
-last_updated: 2026-11-15
-description: View and export the app's own debug logs from inside the app, and attach a capture to a GitHub issue to help diagnose bugs — no adb required.
+last_updated: 2026-11-16
+description: Uygulamanın kendi hata ayıklama günlüklerini uygulama içinden görüntüleyin ve dışa aktarın; hata raporuna bir kayıt ekleyerek sorunları teşhis etmeye yardımcı olun — adb gerekmez.
 aliases:
   - debug-logs
   - logcat
@@ -11,68 +11,69 @@ aliases:
   - bug-report
 ---
 
-# Debug Logs
+# Hata Ayıklama Günlükleri
 
-When something misbehaves, the app's debug logs are the single most useful thing you can attach to a bug report. MT_SW can capture them **for you, from inside the app** — you don't need `adb` or any desktop tooling to collect them.
+Bir şey düzgün çalışmadığında, hata raporuna ekleyebileceğiniz en faydalı şey uygulamanın hata ayıklama günlükleridir. MT_SW bunları **sizin için, uygulamanın içinden** kaydedebilir; bunları toplamak için `adb` ya da masaüstü bir araca ihtiyacınız yoktur.
 
-Open the **Debug Panel** from **Settings → Advanced → Debug Panel**.
+Hata Ayıklama Panelini **Ayarlar → Gelişmiş → Hata Ayıklama Paneli** yolunu izleyerek açın.
 
-If you're filing an issue, export your logs (see [Exporting](#exporting)) and attach the `.txt` file to your report on the [Meshtastic-Android issue tracker](https://github.com/meshtastic/Meshtastic-Android/issues). A log capture that covers the moment the problem happened turns "it doesn't work" into something a developer can actually track down.
+Bir sorun bildirecekseniz günlüklerinizi dışa aktarın (bkz. [Dışa aktarma](#exporting)) ve `.txt` dosyasını raporunuza ekleyin: MT_SW hatalarını **Ayarlar → Hata veya fikir bildir** üzerinden bildirin (Discord'umuz, gruplarımız ve ağ üzerinden); hata yalnızca orijinal uygulamada da oluşuyorsa [Meshtastic-Android sorun takipçisinde](https://github.com/meshtastic/Meshtastic-Android/issues) bildirebilirsiniz. Sorunun yaşandığı anı kapsayan bir günlük kaydı, "çalışmıyor" şikayetini bir geliştiricinin gerçekten izleyebileceği bir soruna dönüştürür.
 
-## The two tabs
+## İki sekme
 
-The Debug Panel has three tabs:
+Hata Ayıklama Panelinde dört sekme vardır (**Cihaz günlükleri** MT_SW'nin eklentisidir):
 
-- **Packets** — the decoded mesh traffic your node has sent and received (protocol-level messages). Useful for diagnosing mesh and routing behavior.
-- **App logs** — the app's own diagnostic log (Android _logcat_), including warnings, errors, and stack traces from the app itself. This is usually what a bug report needs.
-- **Mirror** — a live view of the connected node's screen with remote controls; see [Mirror](#mirror).
+- **Paketler** — düğümünüzün gönderip aldığı çözümlenmiş ağ trafiği (protokol düzeyinde mesajlar). Ağ ve yönlendirme davranışını teşhis etmek için kullanışlıdır.
+- **Uygulama günlükleri** — uygulamanın kendi tanılama günlüğü (Android *logcat*), uygulamanın kendisinden gelen uyarılar, hatalar ve yığın izleri dahil. Bir hata raporunda genellikle ihtiyaç duyulan budur.
+- **Cihaz günlükleri** — cihazın kendisinin gönderdiği canlı günlükler (seri portundakiyle aynı); arama, düzey renkleri ve dışa aktarma özellikleri vardır. Önce cihazın güvenlik ayarlarında "Hata ayıklama günlükleri" seçeneğini açın. Bluetooth üzerinden her firmware ile çalışır; Wi-Fi ve USB üzerinden yalnızca MT_SW firmware ile çalışır.
+- **Yansıtma** — bağlı düğümün ekranının canlı görünümü ve uzaktan kontroller; bkz. [Yansıtma](#mirror).
 
-The **Packets** and **App logs** tabs each have their own **export** button and produce their own file, so you can grab whichever is relevant — or both.
+**Paketler** ve **Uygulama günlükleri** sekmelerinin her birinin kendi **dışa aktar** düğmesi vardır ve kendi dosyasını üretir; istediğinizi ya da ikisini birden alabilirsiniz.
 
-## Viewing packets
+## Paketleri görüntüleme
 
-The **Packets** tab lists each logged packet; tap one to expand it, including its decoded payload where there is one.
+**Paketler** sekmesi kaydedilen her paketi listeler; açmak için birine dokunun, çözümlenmiş içeriği varsa onu da görürsünüz.
 
-- **Search** — type in **Search in logs…** to highlight matches, and step between them with the arrows.
-- **Filters** — add your own text filters, or pick from **Preset Filters**: your own node ID, the broadcast address `!ffffffff`, `decoded`, today's date, and each port name. The match toggle switches between matching any filter and matching all of them.
-- **Settings** — the gear icon shows **Store mesh logs**, which turns writing packets to the log on or off, and **MeshLog retention period**, from one hour to a year, or **Never delete logs**.
-- **Clear Logs** — the delete icon removes every stored packet, after you confirm.
+- **Arama** — eşleşmeleri vurgulamak için **Günlüklerde ara…** alanına yazın ve oklarla eşleşmeler arasında gezinin.
+- **Filtreler** — kendi metin filtrelerinizi ekleyin ya da **Hazır filtreler** arasından seçin: kendi düğüm kimliğiniz, yayın adresi `!ffffffff`, `decoded`, bugünün tarihi ve her bağlantı noktası adı. Eşleşme düğmesi, filtrelerden herhangi birine uymak ile hepsine uymak arasında geçiş yapar.
+- **Ayarlar** — dişli simgesi, paketlerin günlüğe yazılmasını açıp kapatan **Ağ günlüklerini kaydet** ve bir saatten bir yıla kadar bir süre ya da **Günlükleri hiçbir zaman silme** seçeneğini içeren **MeshLog saklama süresi** seçeneklerini gösterir.
+- **Günlükleri temizle** — çöp kutusu simgesi, onaylamanızdan sonra kayıtlı tüm paketleri siler.
 
-## Viewing app logs
+## Uygulama günlüklerini görüntüleme
 
-The **App logs** tab shows the most recent log lines from **this app only** — never other apps on your phone.
+**Uygulama günlükleri** sekmesi yalnızca **bu uygulamanın** en son günlük satırlarını gösterir; telefonunuzdaki başka uygulamalarınkini asla göstermez.
 
-- **Search** — type in the search box to filter to matching lines.
-- **Level filter** — the **V / D / I / W / E** chips toggle Verbose, Debug, Info, Warn, and Error lines. Tap a level to hide it; tap again to bring it back. Fatal lines are always shown.
-- **Refresh** — the refresh icon re-reads the latest logs.
+- **Arama** — arama kutusuna yazarak yalnızca eşleşen satırları gösterin.
+- **Düzey filtresi** — **V / D / I / W / E** çipleri Verbose, Debug, Info, Warn ve Error satırlarını açıp kapatır. Bir düzeyi gizlemek için dokunun; geri getirmek için yeniden dokunun. Fatal satırları her zaman gösterilir.
+- **Yenile** — yenile simgesi en son günlükleri yeniden okur.
 
-Error and warning lines are tinted so problems stand out.
+Hata ve uyarı satırları renklendirilir; böylece sorunlar öne çıkar.
 
-## Mirror
+## Yansıtma
 
-The **Mirror** tab shows the screen of the connected node. It reads **Not connected to a device.** with no connection, and **Screen mirroring needs newer firmware** when the node does not report a display; the D-pad still sends keys in that case.
+**Yansıtma** sekmesi bağlı düğümün ekranını gösterir. Bağlantı yoksa **Bir cihaza bağlı değil.** yazar; düğüm bir ekran bildirmiyorsa **Ekran yansıtma daha yeni firmware gerektirir** yazar. Bu durumda yön tuşları yine de tuş gönderir.
 
-- **Mirror off / Mirroring** — the switch streams the screen continuously, and **Refresh** fetches one frame. On an e-ink display prefer **Refresh**, since the screen updates slowly.
-- **D-pad** — arrow keys, **OK**, and **Back** press the node's buttons.
-- **Keyboard** — the **Keyboard** chip captures keys: arrows navigate, Enter is OK, Esc is back, and typed text reaches the node. On a node without a touch panel, tapping the mirrored screen toggles it too. On a touch-capable node, a tap or touch & hold on the image sends a touch, and a swipe sends one direction.
+- **Yansıtma kapalı / Yansıtılıyor** — anahtar ekranı sürekli akıtır, **Yenile** ise tek bir kare getirir. E-mürekkep ekranda ekran yavaş güncellendiği için **Yenile** tercih edin.
+- **Yön tuşları** — ok tuşları, **Tamam** ve **Geri** düğümün düğmelerine basar.
+- **Klavye** — **Klavye** çipi tuşları yakalar: oklar gezinir, Enter Tamam'dır, Esc geridir ve yazdığınız metin düğüme gider. Dokunmatik paneli olmayan bir düğümde yansıtılan ekrana dokunmak da onu açıp kapatır. Dokunmatik ekranlı bir düğümde görüntüye dokunmak ya da basılı tutmak dokunma gönderir, kaydırmak ise tek bir yön gönderir.
 
-Mirroring stops when you leave the tab, and the controls are off on a managed node.
+Sekmeden çıktığınızda yansıtma durur ve yönetilen bir düğümde kontroller kapalıdır.
 
-Mirroring needs firmware newer than 2.8.2 on a node running BaseUI. InkHUD nodes can't be mirrored, and Meshtastic UI (MUI) nodes only on firmware built with MUI mirroring, which no release enables, and only on boards that can also run BaseUI. An MUI node streams to one connection at a time, so a second app gets no picture until the first stops.
+Yansıtma, BaseUI çalıştıran bir düğümde 2.8.2'den yeni firmware gerektirir. InkHUD düğümleri yansıtılamaz; Meshtastic UI (MUI) düğümleri ise yalnızca MUI yansıtmasıyla derlenmiş firmware'de ve BaseUI'yi de çalıştırabilen kartlarda yansıtılabilir. Hiçbir sürüm bunu etkinleştirmez. MUI düğümü aynı anda tek bağlantıya akış yapar; bu yüzden ilk uygulama durmadan ikinci uygulama görüntü alamaz.
 
-## Exporting
+## Dışa aktarma
 
-Tap the **download** icon to save the current logs to a file. The app first shows a warning about what the file contains — confirm it, then choose where the file goes through the system file picker. The file is named with a timestamp (for example `meshtastic_logcat_20260701_143312.txt`) so repeated exports never overwrite each other. The same warning guards the **Packets** tab export.
+Mevcut günlükleri bir dosyaya kaydetmek için **indir** simgesine dokunun. Uygulama önce dosyanın içeriği hakkında bir uyarı gösterir; onaylayın, ardından sistem dosya seçicisinden dosyanın nereye kaydedileceğini seçin. Dosya bir zaman damgasıyla adlandırılır (ör. `meshtastic_logcat_20260701_143312.txt`), böylece tekrarlanan dışa aktarmalar birbirinin üzerine yazmaz. Aynı uyarı **Paketler** sekmesinin dışa aktarmasını da korur. Uyarıdan sonra uygulama biçim sorar: metin ya da JSON (aynı veriler, anahtarlar ve parolalar olmadan, yapılandırılmış biçimde). Bu, paket günlükleri, cihaz günlükleri ve logcat için geçerlidir.
 
-Attach that file to your GitHub issue.
+Dosyayı raporunuza ekleyin (nereye göndereceğiniz yukarıda yazılı).
 
-> 🔒 **Privacy:** Exports automatically **redact** private keys, admin keys, session passkeys, and channel PSKs, and suppress raw packet bytes. Everything else stays — the file can contain your message text, precise locations, and node details. Read it before sharing it publicly, and share privately if you have any doubt.
+> 🔒 **Gizlilik:** Dışa aktarmalar özel anahtarları, yönetici anahtarlarını, oturum parolalarını ve kanal PSK'lerini otomatik olarak **gizler** ve ham paket baytlarını bastırır. Diğer her şey kalır — dosya mesaj metinlerinizi, kesin konumlarınızı ve düğüm ayrıntılarınızı içerebilir. Herkese açık paylaşmadan önce okuyun; şüpheniz varsa özel olarak paylaşın.
 
-## Desktop
+## Masaüstü
 
-The desktop app has no system logcat, so the **App logs** tab shows the app's own captured log output instead. Search, filtering, and export work the same way. Release builds capture Info, Warn, and Error lines; Verbose and Debug lines appear only in development builds.
+Masaüstü uygulamasının sistem logcat'i yoktur, bu yüzden **Uygulama günlükleri** sekmesi bunun yerine uygulamanın kendi yakaladığı günlük çıktısını gösterir. Arama, filtreleme ve dışa aktarma aynı şekilde çalışır. Yayın sürümleri Info, Warn ve Error satırlarını yakalar; Verbose ve Debug satırları yalnızca geliştirme sürümlerinde görünür.
 
-## Related Topics
+## İlgili konular
 
-- [Help & In-App Docs](help-and-docs) — reading this documentation offline inside the app
-- [Connections](connections) — if the problem is getting connected to your node in the first place
+- [Yardım ve uygulama içi belgeler](help-and-docs) — bu belgeleri uygulamanın içinde çevrimdışı okuyun
+- [Bağlantılar](connections) — sorun düğümünüze bağlanmakta ise

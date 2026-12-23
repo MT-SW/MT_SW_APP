@@ -1,6 +1,6 @@
 ---
-title: Getting Started
-parent: User Guide
+title: Başlarken
+parent: Kullanım Kılavuzu
 nav_order: 1
 last_updated: 2026-12-18
 description: First-launch setup — permissions, onboarding flow, and next steps after connecting your node.
@@ -10,108 +10,105 @@ aliases:
   - intro
 ---
 
-# Getting Started
+# Başlarken
 
-This page covers the first-launch flow of the MT_SW Android app, what each permission is for, and how to revisit them later.
+Bu sayfa, MT_SW Android uygulamasının ilk açılış akışını, her iznin ne işe yaradığını ve bunları daha sonra nasıl yeniden gözden geçirebileceğinizi anlatır.
 
-## First Launch
+## İlk açılış
 
-When you open the app for the first time, the app guides you through an introductory flow that configures essential permissions and settings. Complete each step in order or skip it — nothing here is a one-time offer. Every permission can be reviewed and granted later from the **Permissions** section of **Settings** inside the app.
+Uygulamayı ilk kez açtığınızda, uygulama temel izinleri ve ayarları yapılandıran bir tanıtım akışından sizi geçirir. Adımları sırayla tamamlayın ya da atlayın — burada hiçbir şey tek seferlik bir teklif değildir. Her izin, uygulama içindeki **Ayarlar** bölümündeki **İzinler** kısmından daha sonra gözden geçirilebilir ve verilebilir.
 
-### Welcome Screen
+### Karşılama ekranı
 
-The welcome screen introduces MT_SW with three feature rows:
+Karşılama ekranı MT_SW'yi üç özellik satırıyla tanıtır:
 
-|                               |                                                                                                                |
-| ----------------------------- | -------------------------------------------------------------------------------------------------------------- |
-| **Stay Connected Anywhere**   | Communicate off-the-grid with your friends and community without cell service.                 |
-| **Create Your Own Networks**  | Easily set up private mesh networks for secure and reliable communication in remote areas.     |
-| **Track and Share Locations** | Share your location in real-time and keep your group coordinated with integrated GPS features. |
+| | |
+|---|---|
+| **Her Yerde Bağlı Kalın** | Hücresel servis olmadan, arkadaşlarınız ve topluluğunuzla şebekeden bağımsız iletişim kurun. |
+| **Kendi Ağlarınızı Kurun** | Uzak bölgelerde güvenli ve güvenilir iletişim için özel mesh ağları kolayca kurun. |
+| **Konumları İzleyin ve Paylaşın** | Konumunuzu gerçek zamanlı paylaşın ve entegre GPS özellikleriyle grubunuzu koordineli tutun. |
 
-Tap **Get started** to proceed through the setup flow.
+Kurulum akışında ilerlemek için **Başla** düğmesine dokunun.
 
-![Welcome screen](../../assets/screenshots/onboarding_welcome.png)
+![Karşılama ekranı](../../assets/screenshots/onboarding_welcome.png)
 
-## Permissions
+## İzinler
 
-The app requests several permissions during setup. Each one serves a specific purpose, and some are required for core functionality.
+Uygulama kurulum sırasında birkaç izin ister. Her biri belirli bir amaca hizmet eder ve bazıları temel işlevsellik için gereklidir.
 
-### Bluetooth Permission
+### Bluetooth izni
 
-Bluetooth is the primary connection method between your phone and a MT_SW node. The **Bluetooth** screen shows what the permission buys you:
+Bluetooth, telefonunuz ile bir mesh düğümü arasındaki birincil bağlantı yöntemidir. **Bluetooth** ekranı, bu iznin size neler sağladığını gösterir:
+- **Keşif** — yakınınızdaki MT_SW cihazlarını bulun ve tanımlayın.
+- **Yapılandırma** — cihaz ayarlarınızı ve kanallarınızı kablosuz olarak yönetin.
 
-- **Discovery** — find and identify MT_SW devices near you.
-- **Configuration** — wirelessly manage your device settings and channels.
+Android 12 ve sonrasında Android, **Yakındaki cihazlar** için bir kez sorar ve bu tek onay hem tarama hem bağlanma için yeterlidir. Bu izin olmadan USB ya da TCP bağlantılarını kullanmanız gerekir. Bluetooth LE desteği olmayan donanımda kurulum bu ekranı atlar.
 
-On Android 12 and newer, Android asks once, for **Nearby devices**, and that one grant covers both scanning and connecting. Without it, you'll need to use USB or TCP connections instead. On hardware with no Bluetooth LE, setup skips this screen.
+### Konum izni
 
-### Location Permission
+> ℹ️ **Not:** Android 12 ve sonrasında Bluetooth için konum gerekmez. **Android 11 ve daha eski sürümler** iki değil, Bluetooth ekranında tek bir konum adımı gösterir — bu sürümler Bluetooth taramasını bir konum yeteneği saydığı için uygulama "Yakındaki cihazlar" yerine Konum ister. İkinci kez sormak, Android'in iletişim kutusunu hiç göstermeyi bıraktığı noktaya yaklaştırır (Android 11'de ikinci bir reddetme; Android 10 ve daha eski sürümlerde "Bir daha sorma" kutusu). **Android 12 ve sonrasında** ikisi ayrıdır: "Yakındaki cihazlar" `neverForLocation` olarak bildirilir ve Konumu reddetmek, bir düğümü bulmanızı ya da bağlanmanızı engellemez.
 
-> ℹ️ **Note:** Location is not required for Bluetooth on Android 12 and newer. **Android 11 and older** show one location step, on the Bluetooth screen, rather than two — those releases treat a Bluetooth scan as a location capability, so the app asks for Location instead of "Nearby devices". Asking twice would push you toward the point where Android stops offering the dialog at all (a second denial on Android 11; the "Don't ask again" checkbox on Android 10 and older). On **Android 12 and newer** the two are separate: "Nearby devices" is declared `neverForLocation`, and declining Location does not stop you finding or connecting to a node.
+MT_SW konumunuzu ayrıca şunlar için kullanır:
+- Mesh haritasında konumunuzu göstermek
+- Diğer düğümlere olan mesafeleri hesaplamak
+- GPS koordinatlarınızı diğer mesh üyeleriyle paylaşmak (etkinse)
 
-MT_SW also uses your location for:
+Android 12 ve sonrasında konumunuzu mesh ile paylaşmak için **Kesin** seçeneğini seçin: yaklaşık bir izin sizi yine haritada gösterir, ama konum paylaşımı kesin konum gerektirir.
 
-- Showing your position on the mesh map
-- Calculating distances to other nodes
-- Sharing your GPS coordinates with other mesh members (if enabled)
+**"Uygulamayı kullanırken"** iznini verin. Uygulama arka plan konumu istemez — `ACCESS_BACKGROUND_LOCATION` manifestinde yoktur — bu nedenle Android "Her zaman" seçeneğini sunmaz ve konum güncellemeleri uygulama ön plandayken ya da ön plan hizmetini çalıştırırken gerçekleşir.
 
-On Android 12 and newer, choose **Precise** to share your position with the mesh: an approximate grant still shows you on the map, but position sharing needs precise location.
+Reddetmeniz uygulamanın geri kalanını çalışır durumda bırakır: Android 12 ve sonrasında Bluetooth etkilenmez; yalnızca harita konumu ve konum paylaşımı devre dışı kalır. Android 11 ve daha eski sürümlerde Bluetooth taraması da durur, çünkü Android onu bu izne bağlar — ayrıca bir taramanın sonuç döndürmesi için sistemdeki **Konum Servisleri** de açık olmalıdır.
 
-Grant **"While using the app"**. The app does not request background location — `ACCESS_BACKGROUND_LOCATION` is not in its manifest — so Android will not offer an "Always" option, and position updates happen while the app is in the foreground or running its foreground service.
+### Bildirim izni
 
-Declining leaves the rest of the app working: on Android 12 and newer, Bluetooth is unaffected and only the map position and position sharing are disabled. On Android 11 and older, Bluetooth scanning also stops, because that is the permission Android gates it behind — and system **Location Services** must also be switched on for a scan to return anything.
+Bildirimler sizi şunlar konusunda uyarır:
+- Kanallardan ve doğrudan mesajlardan gelen mesajlar
+- Mesh'e katılan yeni düğümler
+- Uzak bir düğümde düşük pil
 
-### Notifications Permission
+Bildirim tercihlerini daha sonra Android sistem ayarlarından ince ayarlayabilirsiniz — uygulama her kategori için ayrı bir bildirim kanalı oluşturur (arka plan hizmeti gibi birkaç dahili kanal da vardır), böylece her birini ayrı ayrı açabilir ya da sessize alabilirsiniz.
 
-Notifications alert you to:
+### Kritik uyarılar izni
 
-- Incoming messages from channels and direct messages
-- New nodes joining the mesh
-- Low battery on a remote node
+Kritik uyarılar, Rahatsız Etmeyin modunu aşan yüksek öncelikli bildirimlerdir — acil mesh uyarıları ve acil mesajlar için.
 
-Notification preferences can be fine-tuned later in Android system settings — the app creates a separate notification channel per category (plus a few internal ones, like the background service), so you can enable or silence them individually.
+Bu adım bir çalışma zamanı izin istemi değildir. Onay ya da ret iletişim kutusu yoktur: düğme, uygulamanın **Uyarı bildirimleri** kanalının Android sistem ayarları sayfasını açar; aşmayı kendiniz orada açarsınız. Bu sayfayı açmak için **Kritik uyarıları yapılandır** dokunun, ya da geçmek için **Atla** dokunun — aynı sayfaya daha sonra MT_SW için Android'in bildirim ayarlarından da ulaşabilirsiniz. Bu adım yalnızca önceki ekranda bildirimlere izin verdiyseniz görünür; bildirimleri atlar ya da reddederseniz kurulum orada biter.
 
-### Critical Alerts Permission
+### İzinleri daha sonra gözden geçirme
 
-Critical alerts are high-priority notifications that break through Do Not Disturb — for emergency mesh alerts and urgent messages.
+**Ayarlar** bölümündeki **İzinler**, her çalışma zamanı izninin durumunu özetler. Android 12 ve sonrasında beş tane listeler: **Yakındaki cihazlar izni** (Bluetooth), **Konum izni**, **Uygulama bildirimleri**, **Kamera izni** (kanal, kişi ve bağlantı kodu QR'larını taramak için) ve **Yerel ağ izni** (Wi-Fi ağınızdaki düğümleri bulmak ve onlara ulaşmak için). Bluetooth LE olmayan donanımda **Yakındaki cihazlar izni** satırı yoktur. Android 11 ve daha eski sürümlerde tek bir **Konum izni** satırı hem Bluetooth'u hem konumu kapsar, bu nedenle dört tane olur. Son iki izin kurulum sırasında hiçbir zaman sorulmaz; yalnızca bir özellik ilk kez ihtiyaç duyduğunda sorulur.
 
-This step is not a runtime permission prompt. There is no grant/deny dialog: the button opens the Android system settings page for the app's **Alert notifications** channel, where you turn the breakthrough behavior on yourself. Tap **Configure Critical Alerts** to open that page, or **Skip** to move on — you can reach the same page later from Android's notification settings for MT_SW. This step appears only if you granted notifications on the previous screen — skip or decline them and setup ends there.
+Her izin hakkında bölüm, tüm izin durumunu ve ne yapılacağını şöyle gösterir: hepsi izinliyse *Hepsine izin verildi*, bazıları hiç sorulmadıysa *Dikkat gerektiren bir şey yok* yazar, biri reddedildiyse sayısı belirtilir ve bölüm kendiliğinden açılır. Her zaman satıra dokunarak açabilir ya da kapatabilirsiniz:
 
-### Reviewing permissions later
+| Durum | Satıra dokunmanın yaptığı |
+|---|---|
+| **İzinli** | Gözden geçirebilmeniz ya da geri alabilmeniz için sistem sayfasını açar |
+| **Henüz sorulmadı** | İzni ister |
+| **Reddedildi — izin vermek için seçin** | Bunun ne için olduğunu açıklar, kabul ederseniz yeniden sorar |
+| **Engellendi — sistem ayarlarını açmak için seçin** | Android artık iletişim kutusunu göstermeyeceği için, izni yeniden açabileceğiniz sayfayı açar |
+| **Bu Android sürümünde gerekli değil** | Hiçbir şey — izin cihazınızda mevcut değildir |
+| **Yalnızca yaklaşık** | Konum paylaşımı açıkken ve Android yalnızca yaklaşık konum verdiğinde konum satırında gösterilir. Paylaşım kesin konum gerektirir |
 
-The **Permissions** section of **Settings** summarizes where every runtime permission stands. On Android 12 and newer it lists five: **Nearby devices permission** (Bluetooth), **Location permission**, **App Notifications**, **Camera permission** (scanning channel, contact and connect-code QR codes) and **Local network permission** (finding and reaching nodes on your Wi-Fi network). On hardware with no Bluetooth LE the **Nearby devices permission** row is left out. On Android 11 and older a single **Location permission** row covers both Bluetooth and location, so there are four. The last two are never asked for during setup, only when a feature first needs them.
+Bu en çok bildirimler için önemlidir. Kurulum sırasında reddederseniz bu satır geri dönüş yoludur: Android, kesin bir reddetmeden (ikinci kez reddetme) sonra iletişim kutusunu göstermeyi bırakır ve bu satır **Engellendi** durumuna geçerek sizi sistem ayarları sayfasına gönderir. Bildirim istemi yalnızca Android 13 ve sonrasında vardır — eski sürümlerde bildirimler varsayılan olarak açıktır ve Android'in kendi ayarlarından yönetilir.
 
-The section reads _All allowed_ when every permission is granted, _Nothing needs your attention_ when some have never been asked for, and names a count when one is denied — in which case it expands itself. Tap the row to expand or collapse it at any time:
+## Kurulumdan sonra
 
-| State                                        | What tapping the row does                                                                                                                           |
-| -------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Allowed**                                  | Opens the system page, so you can review or revoke it                                                                                               |
-| **Not asked yet**                            | Requests it                                                                                                                                         |
-| **Denied — select to allow**                 | Explains what the permission is for, then asks again if you agree                                                                                   |
-| **Blocked — select to open system settings** | Android will no longer show its dialog, so this opens the page where you can turn it back on                                                        |
-| **Not required on this version of Android**  | Nothing — the permission does not exist on your device                                                                                              |
-| **Approximate only**                         | Shown on the location row while position sharing is on and Android grants only approximate location. Sharing needs precise location |
+İzinleri verdikten sonra uygulama ana arayüzü açar. İlk işleminiz bir mesh düğümüne bağlanmak olmalıdır — ayrıntılı talimatlar için [Bağlantılar](connections) sayfasına bakın. LoRa bölgesi henüz olmayan bir düğüm, ilk kez bağlandığında size yönlendirilmiş bir kurulum açar — bkz. [İlk bağlantıdan sonra](connections#after-your-first-connection).
 
-This matters most for notifications. If you decline them during setup, this row is the way back: Android stops showing the dialog once you have declined firmly (a second denial), at which point this row switches to **Blocked** and sends you to the system settings page instead. The notification prompt exists only on Android 13 and newer — on older versions notifications are on by default and managed from Android's own settings.
+> 💡 **İpucu:** Kurulum sırasında herhangi bir izni atladıysanız, uygulamada **Ayarlar** bölümündeki **İzinler**'i açın. Her çalışma zamanı izni, geçerli durumu ve geri dönüş yoluyla orada listelenir — sistemin kendiliğinden bir kez daha sormayacağı bildirimler dahil.
 
-## After Setup
+Özellikler de bağlama uygun şekilde izin ister. **Bağlan** sekmesinde, cihaz listesinin üstündeki bir kart Bluetooth izninin ne işe yaradığını açıklar ve **İzin ver** düğmesini sunar; Android artık istem göstermediğinde bu düğme **Ayarları aç** olur.
 
-After you grant permissions, the app opens the main interface. Your first action should be connecting to a MT_SW node — see [Connections](connections) for detailed instructions. A node that has no LoRa region yet opens a guided setup the first time you connect it — see [After your first connection](connections#after-your-first-connection).
+## Google TV'de
 
-> 💡 **Tip:** If you skipped any permissions during setup, open the **Permissions** section of **Settings** in the app. Every runtime permission is listed there with its current state and a way back to it — including notifications, which the system will not prompt for a second time on its own.
+Uygulama Google TV'ye kurulur ve yalnızca kumandayla çalışır. Kurulum, Bluetooth adımından sonra biter. Odak bir halka olarak gösterilir; düğüm ve kişi listeleri ilk satırlarında açılır. Bir ekranın içeriğinden **Geri**, etkin sekmeye götürür; ikinci **Geri** ana ekrana döndürür. Haritada **Seç** yön tuşlarıyla kaydırmayı başlatır, **Seç** bir kez daha yakınlaştırır, basılı tutmak uzaklaştırır ve **Geri** çıkar. **Kanallar** bölümünde her kanalın yanında **Yukarı taşı**, **Aşağı taşı** ve **Sil** bulunur.
 
-Features also ask in context. On the **Connect** tab, a card above the device list explains what the Bluetooth permission is for and offers **Grant permission**; once Android stops prompting, that button becomes **Open settings**.
+Mesh ağlarına yeni misiniz? meshtastic.org üzerindeki [başlangıç kılavuzu](https://meshtastic.org/docs/getting-started), donanım seçimini, ilk düğüm yapılandırmasını ve ilk mesh kurulumunuzu anlatır.
 
-## On Google TV
+## İlgili konular
 
-The app installs on Google TV and works with only the remote. Setup ends after the Bluetooth step. Focus shows as a ring, and the node and contact lists open on their first row; **Back** from a screen's content moves to the active tab, and a second **Back** goes home. On the map, **Select** starts panning with the D-pad, **Select** again zooms in, holding it zooms out, and **Back** leaves. In **Channels**, each channel has **Move up**, **Move down** and **Delete** beside it.
-
-New to MT_SW? The [getting started guide](https://meshtastic.org/docs/getting-started) on meshtastic.org covers hardware selection, initial node configuration, and your first mesh setup.
-
-## Related Topics
-
-- [Connections](connections) — pair your first node
-- [Messages & Channels](messages-and-channels) — send your first message
-- [Nodes](nodes) — see who else is on your mesh
-- [Map & Waypoints](map-and-waypoints) — view node positions
-- [Settings — Radio & User](settings-radio-user) — configure your node and user profile
+- [Bağlantılar](connections) — ilk düğümünüzü eşleştirin
+- [Mesajlar ve kanallar](messages-and-channels) — ilk mesajınızı gönderin
+- [Düğümler](nodes) — mesh'inizde kimlerin olduğunu görün
+- [Harita ve yer işaretleri](map-and-waypoints) — düğüm konumlarını görüntüleyin
+- [Ayarlar — Radyo ve Kullanıcı](settings-radio-user) — düğümünüzü ve kullanıcı profilinizi yapılandırın

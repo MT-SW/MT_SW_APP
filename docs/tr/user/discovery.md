@@ -1,8 +1,8 @@
 ---
-title: Local Mesh Discovery
-parent: User Guide
+title: Yerel Mesh Keşfi
+parent: Kullanım Kılavuzu
 nav_order: 12
-last_updated: 2026-12-03
+last_updated: 2026-11-20
 description: Explore your mesh network — the Local Mesh Discovery scanner, traceroute paths, neighbor maps, and node discovery tools.
 aliases:
   - discovery
@@ -14,125 +14,125 @@ aliases:
   - neighbor-info
 ---
 
-# Local Mesh Discovery
+# Yerel Mesh Keşfi
 
-Discovery tools help you understand **how** your mesh network is connected — which nodes can hear each other, what paths messages take, and where bottlenecks or weak links exist.
+Keşif araçları, mesh ağınızın **nasıl** bağlı olduğunu anlamanıza yardımcı olur — hangi düğümlerin birbirini duyabildiğini, mesajların hangi yollardan geçtiğini ve nerede darboğazlar ya da zayıf bağlantılar olduğunu.
 
-The app offers two complementary approaches:
+Uygulama iki birbirini tamamlayan yaklaşım sunar:
 
-- **Local Mesh Discovery (Scanner)** — an automated mode that cycles your connected node through different LoRa presets, listens on each, and ranks which preset performs best at your location.
-- **Manual exploration** — traceroute, Neighbor Info, and the node list, which you can use at any time to investigate specific paths and topology.
+- **Yerel Mesh Keşfi (Tarayıcı)** — bağlı düğümünüzü seçtiğiniz LoRa ön ayarları arasında döndüren, her birinde dinleyen ve konumunuzda hangi ön ayarın en iyi performansı verdiğini sıralayan otomatik bir mod.
+- **Elle keşif** — izleme yolu (traceroute), Komşu bilgisi ve düğüm listesi; belirli yolları ve topolojiyi incelemek için istediğiniz zaman kullanabilirsiniz.
 
-## Local Mesh Discovery (Scanner)
+## Yerel Mesh Keşfi (Tarayıcı)
 
-Local Mesh Discovery is a dedicated scanning mode that helps you find the best LoRa modem preset for your location and see which nodes are active on each preset. It cycles your connected node through one or more presets you choose, dwells on each one — listens for a set time — to collect packets, then analyzes and ranks the results.
+Yerel Mesh Keşfi, konumunuz için en iyi LoRa modem ön ayarını bulmanıza ve her ön ayarda hangi düğümlerin etkin olduğunu görmenize yardımcı olan özel bir tarama modudur. Bağlı düğümünüzü seçtiğiniz bir ya da daha fazla ön ayar arasında döndürür, her birinde belirli bir süre dinler — paket toplamak için dinleme yapar — ve sonuçları çözümleyip sıralar.
 
-Connect your node, then open **Settings → Advanced → Local Mesh Discovery**. On Android the **Advanced** section appears only for a locally connected node, never over remote admin, and stays grayed out until the app has finished reading the node's configuration. On a managed device its entries are disabled, except **Debug Panel**, which reads app-local logs and stays available. On desktop, Local Mesh Discovery has its own entry on the Settings screen, with no such gate.
+Düğümünüzü bağlayın, ardından **Ayarlar → Gelişmiş → Yerel Mesh Keşfi** bölümünü açın. Android'de **Gelişmiş** bölümü yalnızca yerel olarak bağlı bir düğüm için görünür, uzaktan yönetimde hiçbir zaman görünmez ve uygulama düğümün yapılandırmasını okumayı bitirene kadar soluk kalır. Yönetilen bir cihazda, **Hata ayıklama paneli** hariç girişleri devre dışıdır; hata ayıklama paneli yalnızca uygulamanın yerel günlüklerini okuduğu için açık kalır. Masaüstünde Yerel Mesh Keşfi'nin Ayarlar ekranında kendi girişi vardır ve bu tür bir kısıtlama yoktur.
 
-Discovery changes your node's LoRa settings while it scans, then restores your original configuration when it finishes.
+Keşif, tarama sırasında düğümünüzün LoRa ayarlarını değiştirir, tarama bittiğinde de özgün yapılandırmanızı geri yükler.
 
-Each preset is scanned on the public mesh: the default frequency slot for that preset, decoded with the default public channel. If your node uses a custom frequency slot, the scan uses the default slot and puts your slot back when it finishes. If your primary channel has a custom name or key, the scan switches it to the default public channel before the first preset change and restores your channel when the scan ends, whether it completes, you stop it, or it fails. Channel changes don't reboot the node, so this happens at once at the start and end of the scan.
+Her ön ayar, genel mesh üzerinde taranır: o ön ayarın varsayılan frekans yuvası, varsayılan genel kanal ile çözülür. Düğümünüz özel bir frekans yuvası kullanıyorsa tarama varsayılan yuvayı kullanır ve tarama bittiğinde sizin yuvanızı geri koyar. Birincil kanalınızın özel bir adı ya da anahtarı varsa tarama, ilk ön ayar değişikliğinden önce onu varsayılan genel kanala geçirir ve tarama bittiğinde — tamamlansın, siz durdurun ya da hata versin — kanalınızı geri yükler. Kanal değişiklikleri düğümü yeniden başlatmaz; bu nedenle bu işlem taramanın başında ve sonunda hemen gerçekleşir.
 
-### Setting up a scan
+### Taramayı kurma
 
-Before starting, configure these controls:
+Başlamadan önce bu denetimleri ayarlayın:
 
-| Control               | Açıklaması                                                                                                                                                                                                                                               |
-| --------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **LoRa Presets**      | Select one or more presets to scan. Discovery dwells on each selected preset in turn.                                                                                                                                    |
-| **Dwell Time**        | Time to listen on each preset. Choose from 1, 5, 15, 30, 45, 60, 90, 120, or 180 minutes. Longer dwell times collect more packets and give a clearer picture, but take longer.                           |
-| **Keep screen awake** | Keeps the display on for the scan. The scan itself holds a CPU wake lock for its whole run and posts a **Scanning LoRa presets…** notification, so it keeps collecting with the screen off or the app in the background. |
+| Denetim | Açıklama |
+|---------|----------|
+| **LoRa ön ayarları** | Taranacak bir ya da daha fazla ön ayarı seçin. Keşif, seçili her ön ayarda sırayla bekler. |
+| **Bekleme süresi** | Her ön ayarda dinleme süresi. 1, 5, 15, 30, 45, 60, 90, 120 ya da 180 dakika arasından seçin. Daha uzun bekleme süreleri daha fazla paket toplar ve daha net bir tablo verir, ama daha uzun sürer. |
+| **Ekranı açık tut** | Tarama süresince ekranı açık tutar. Tarama, tüm çalışması boyunca bir CPU uyanık kilidi tutar ve **LoRa ön ayarları taranıyor…** bildirimi gönderir; böylece ekran kapalıyken ya da uygulama arka plandayken de paket toplamaya devam eder. |
 
-The **Start Scan** button stays disabled — with an explanation of why — until the scan can run. Common reasons it's disabled:
+**Taramayı başlat** düğmesi, tarama çalışabilene kadar devre dışı kalır. Yaygın nedenler:
 
-- The node is **not connected**.
-- **No presets** have been selected to scan.
-- The selected preset uses **2.4 GHz**, which your hardware doesn't support.
+- Düğüm **bağlı değil**.
+- Taranacak **ön ayar seçilmedi**.
+- Seçili ön ayar **2,4 GHz** kullanıyor ve donanımınız bunu desteklemiyor.
 
-### Live progress
+### Canlı ilerleme
 
-While a scan runs, Discovery shows its current stage:
+Bir tarama çalışırken Keşif geçerli aşamasını gösterir:
 
-| Stage                                                                  | What's happening                                                                                                                                                                                                                  |
-| ---------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Preparing scan**                                                     | Saving your current LoRa configuration and primary channel and getting ready to scan.                                                                                                                             |
-| **Shifting to \<preset\>**                  | Switching the node to the next preset to test.                                                                                                                                                                    |
-| **Reconnecting on \<preset\>**              | Re-establishing the connection after the preset change.                                                                                                                                                           |
-| **Dwelling on \<preset\>**                  | Listening on the current preset to collect packets, with a countdown to the next step.                                                                                                                            |
-| **Analyzing results**                                                  | Processing the collected packets and ranking the presets.                                                                                                                                                         |
-| **Restoring home preset**                                              | Putting your original LoRa configuration back.                                                                                                                                                                    |
-| **Cancelling scan**                                                    | You tapped **Stop Scan**; partial results are saved before the original preset is restored.                                                                                                                       |
-| **Scan failed: \<reason\>** | The scan could not continue — most often the node didn't come back within a minute of a preset change. The results collected so far are saved, and the original preset is restored automatically. |
+| Aşama | Ne oluyor |
+|-------|-----------|
+| **Tarama hazırlanıyor** | Mevcut LoRa yapılandırmanızı ve birincil kanalınızı kaydediyor ve taramaya hazırlanıyor. |
+| **\<ön ayar\> ön ayarına geçiliyor** | Düğümü test edilecek bir sonraki ön ayara geçiriyor. |
+| **\<ön ayar\> üzerinde yeniden bağlanılıyor** | Ön ayar değişikliğinden sonra bağlantıyı yeniden kuruyor. |
+| **\<ön ayar\> üzerinde bekleniyor** | Paket toplamak için geçerli ön ayarda dinliyor; bir sonraki adıma kadar geri sayım gösterir. |
+| **Sonuçlar çözümleniyor** | Toplanan paketleri işleyip ön ayarları sıralıyor. |
+| **Ana ön ayar geri yükleniyor** | Özgün LoRa yapılandırmanızı geri koyuyor. |
+| **Tarama iptal ediliyor** | **Taramayı durdur** düğmesine dokundunuz; özgün ön ayar geri yüklenmeden önce kısmi sonuçlar kaydedilir. |
+| **Tarama başarısız: \<neden\>** | Tarama devam edemedi — en sık neden, düğümün bir ön ayar değişikliğinden sonra bir dakika içinde geri dönmemesidir. Şimdiye kadar toplanan sonuçlar kaydedilir ve özgün ön ayar otomatik olarak geri yüklenir. |
 
-![Dwell countdown showing time remaining on the current preset](../../assets/screenshots/discovery_dwell_progress.png)
+![Geçerli ön ayarda kalan süreyi gösteren bekleme geri sayımı](../../assets/screenshots/discovery_dwell_progress.png)
 
-If a scan is interrupted — the app is closed, or the node goes away — the app restores your original preset and primary channel the next time it reconnects to that node, and tells you it has done so. Reconnect the same node to let that happen; until you do, the node stays on whichever preset and channel the scan left it on.
+Bir tarama kesintiye uğrarsa — uygulama kapanırsa ya da düğüm giderse — uygulama, o düğüme tekrar bağlandığınızda özgün ön ayarınızı ve birincil kanalınızı geri yükler ve bunu yaptığını size bildirir. Bunun olması için aynı düğüme yeniden bağlanın; bunu yapana kadar düğüm, taramanın bıraktığı ön ayar ve kanalda kalır.
 
-### Reading the results
+### Sonuçları okumak
 
-When the scan completes, Discovery presents a per-preset result card for each preset it tested, plus an overall summary.
+Tarama tamamlandığında Keşif, test edilen her ön ayar için bir ön ayar sonuç kartı ve genel bir özet sunar.
 
-![Per-preset result card with ranking and collected metrics](../../assets/screenshots/discovery_preset_result.png)
+![Sıralama ve toplanan ölçümlerle ön ayar sonuç kartı](../../assets/screenshots/discovery_preset_result.png)
 
-Metrics include:
+Ölçümler şunları içerir:
 
-| Metric                                   | What it tells you                                                                              |
-| ---------------------------------------- | ---------------------------------------------------------------------------------------------- |
-| RF health                                | Overall quality of the radio environment on that preset.                       |
-| Channel utilization                      | How busy the airwaves were during the dwell.                                   |
-| Airtime                                  | Transmission time observed.                                                    |
-| Direct vs. relayed nodes | How many mesh nodes were heard directly versus via a relay.                    |
-| Bad / duplicate packets                  | Counts of corrupt and repeated packets, indicating congestion or interference. |
+| Ölçüm | Size ne söyler |
+|--------|-------------------|
+| RF sağlığı | O ön ayardaki radyo ortamının genel kalitesi. |
+| Kanal kullanımı | Bekleme süresi boyunca havanın ne kadar yoğun olduğu. |
+| Hava süresi | Gözlemlenen iletim süresi. |
+| Doğrudan ve aktarılan düğümler | Kaç mesh düğümünün doğrudan, kaçının bir aktarıcı üzerinden duyulduğu. |
+| Bozuk / yinelenen paketler | Bozuk ve tekrarlanan paketlerin sayısı; tıkanıklığı ya da girişimi gösterir. |
 
-Additional features available from the results:
+Sonuçlardan ulaşılabilen ek özellikler:
 
-- **Scan History** — saved sessions you can revisit; view or delete past scans.
-- **Discovery Map** — a map of the nodes found during the scan.
-- **Report export** — export a report as a PDF on Android, or as text on other platforms.
+- **Tarama geçmişi** — yeniden bakabileceğiniz kayıtlı oturumlar; geçmiş taramaları görüntüleyebilir ya da silebilirsiniz.
+- **Keşif haritası** — tarama sırasında bulunan düğümlerin haritası.
+- **Rapor dışa aktarma** — Android'de raporu PDF olarak, diğer platformlarda metin olarak dışa aktarın.
 
-On **Google Play** builds, Discovery can generate an on-device AI summary (Gemini Nano) of your results. FOSS builds always use the algorithmic summary, because that flavor leaves out the proprietary ML Kit dependency, so every build gives a readable interpretation of the scan.
+**Google Play** sürümlerinde Keşif, sonuçlarınızın cihaz üzerinde bir yapay zekâ özetini (Gemini Nano) üretebilir. FOSS sürümleri her zaman algoritmik özeti kullanır, çünkü bu sürüm tescilli ML Kit bağımlılığını içermez; böylece her sürüm taramanın okunabilir bir yorumunu verir.
 
-## Mesh Beacon
+## Mesh İşareti
 
-Mesh Beacon lets nodes invite others to join their mesh. A beaconing node periodically broadcasts an invitation — optionally advertising a channel, region, and modem preset — that nearby nodes can hear even before they share a configuration.
+Mesh İşareti, düğümlerin başkalarını mesh'lerine katılmaya davet etmesini sağlar. İşaret veren bir düğüm, isteğe bağlı olarak bir kanal, bölge ve modem ön ayarı da duyurarak periyodik olarak bir davet yayımlar; yakındaki düğümler yapılandırmayı paylaşmadan önce bile bunu duyabilir.
 
-Configure it under **Settings → Module configuration → Mesh Beacon**. The entry appears only on nodes running firmware 2.8.0 or newer. A read-only **Region** row at the top of the screen shows the region the beacon advertises: that region, and the preset, are always the ones the node itself uses, so a beacon can't invite anyone onto settings your node isn't running.
+**Ayarlar → Modül yapılandırması → Mesh İşareti** altında yapılandırın. Giriş yalnızca yazılımı 2.8.0 ya da daha yeni olan düğümlerde görünür. Ekranın üstündeki salt okunur **Bölge** satırı, işaretin duyurduğu bölgeyi gösterir: bu bölge ve ön ayar her zaman düğümün kendi kullandığı olanlardır; böylece işaret, düğümünüzün çalıştırmadığı ayarlara kimseyi davet edemez.
 
-- **Listen for beacons** — receive invitations broadcast by other nodes.
-- **Broadcast a beacon** — periodically advertise this mesh to nearby nodes, with an optional **Message** of up to 60 bytes, a **Broadcast interval** picked from fixed intervals between 1 hour and 72 hours, and an **Offered channel** chosen from your node's own channels. The offered channel is required, and defaults to your primary channel. Over remote admin the picker offers the primary channel only.
-- **Broadcast targets** — where the beacon actually transmits. The list always holds at least one row: the first is the beacon's own transmission, not an extra. Each row picks a **Channel** and a **Transmit preset**. **Add target** appends a row, and **Remove target** deletes one — removing the last row replaces it with a fresh default rather than emptying the list.
+- **İşaretleri dinle** — diğer düğümlerin yayımladığı davetleri alır.
+- **İşaret yayınla** — bu mesh'i yakındaki düğümlere periyodik olarak duyurur; isteğe bağlı en fazla 60 bayt **Mesaj**, 1 saat ile 72 saat arasında sabit aralıklardan seçilen bir **Yayın aralığı** ve düğümünüzün kendi kanallarından seçilen bir **Sunulan kanal** ile. Sunulan kanal zorunludur ve varsayılan olarak birincil kanalınızdır. Uzaktan yönetim üzerinden seçici yalnızca birincil kanalı sunar.
+- **Yayın hedefleri** — işaretin gerçekte nerede iletildiği. Liste her zaman en az bir satır içerir: ilk satır işaretin kendi iletimidir, fazladan bir satır değildir. Her satır bir **Kanal** ve bir **İletim ön ayarı** seçer. **Hedef ekle** bir satır ekler, **Hedefi kaldır** bir satır siler — son satırı kaldırmak, listeyi boşaltmak yerine onu yeni bir varsayılanla değiştirir.
 
-Two conditions block beacon setup:
+Mesh İşareti kurulumunu engelleyen iki koşul vardır:
 
-- **The node has no region set.** The screen shows nothing but _Set your radio's region before setting up a beacon._ Set the region on **Settings → LoRa** first.
-- **The node uses custom LoRa settings.** A beacon advertises a modem preset for others to join, so a node with **Use Preset** turned off has no standard preset to offer. In that state **Broadcast a beacon** can be turned off but not on, and the broadcast settings are read-only. Listening for beacons is unaffected.
+- **Düğümün bir bölgesi ayarlı değil.** Ekranda yalnızca *İşaret kurmadan önce radyonuzun bölgesini ayarlayın.* yazısı görünür. Önce **Ayarlar → LoRa** ekranında bölgeyi ayarlayın.
+- **Düğüm özel LoRa ayarları kullanıyor.** Bir işaret, başkalarının katılması için bir modem ön ayarı duyurur; bu nedenle **Ön ayar kullan** kapalı olan bir düğümde standart bir ön ayar yoktur. Bu durumda **İşaret yayınla** kapatılabilir ama açılamaz ve yayın ayarları salt okunurdur. Dinleme etkilenmez.
 
-Received invitations appear as **Mesh invitations** cards on the Discovery screen. Each card shows the sender's message plus the offered channel, region, preset, and signal quality, with these actions:
+Alınan davetler, Keşif ekranında **Mesh davetleri** kartları olarak görünür. Her kart, gönderenin mesajını ve sunulan kanalı, bölgeyi, ön ayarı ve sinyal kalitesini gösterir. Kartlarda şu eylemler bulunur:
 
-- **Join** — switch to the offered channel and preset (retunes the node and reboots). When the offer matches your current frequency slot, an **Add channel** action adds it without a reboot.
-- **Discover** — seed a Discovery scan with the offered preset so you can survey that mesh before joining (shown only when the beacon offers a preset).
-- **Dismiss** — ignore the invitation.
+- **Katıl** — sunulan kanala ve ön ayara geçer (düğümün frekansını değiştirir ve yeniden başlatır). Sunulan frekans, mevcut frekans yuvanızla eşleşiyorsa, **Kanal ekle** eylemi yeniden başlatma olmadan onu ekler.
+- **Keşfet** — katılmadan önce o mesh'i inceleyebilmeniz için bir Keşif taramasını sunulan ön ayarla başlatır (yalnızca işaret bir ön ayar sunuyorsa gösterilir).
+- **Yoksay** — daveti görmezden gelir.
 
-Channels advertised by beacons also show up in the scan setup as **Beacon channels** — select one to include it as a scan target.
+İşaretlerin duyurduğu kanallar, tarama kurulumunda **İşaret kanalları** olarak da görünür — bunlardan birini seçerek tarama hedefi olarak ekleyebilirsiniz.
 
-An invitation to a mesh your node is already on is suppressed: no card, no notification, and no **Beacon channels** entry. A channel counts as one you already have only when both its name and its key match a channel on your node — the same name with a different key is a different mesh, so that invitation still reaches you.
+Düğümünüzün zaten üyesi olduğu bir mesh'e gelen davet bastırılır: kart yok, bildirim yok ve **İşaret kanalları** girişi yok. Bir kanal, yalnızca hem adı hem anahtarı düğümünüzdeki bir kanalla eşleşiyorsa zaten sahip olduğunuz kanal sayılır — aynı ad ama farklı anahtar, farklı bir mesh demektir; bu nedenle o davet size ulaşmaya devam eder.
 
-## Manual exploration
+## Elle keşif
 
-The following tools are available at any time from the node list and node detail screens. Use them to investigate specific paths and build a topology picture, alongside or instead of a full scan.
+Aşağıdaki araçlar düğüm listesinden ve düğüm ayrıntı ekranlarından istediğiniz zaman kullanılabilir. Belirli yolları incelemek ve topoloji resmini oluşturmak için, tam bir taramayla birlikte ya da onun yerine kullanın.
 
-### Yol izle
+### Traceroute
 
-Traceroute reveals the exact path a message takes from your node to any other node on the mesh, which makes it the first tool to reach for when debugging connectivity problems.
+Traceroute, mesajın düğümünüzden mesh üzerindeki herhangi bir düğüme giderken izlediği tam yolu ortaya çıkarır; bu da bağlantı sorunlarını ayıklarken ilk başvuracağınız araçtır.
 
-#### Running a Traceroute
+#### Traceroute çalıştırma
 
-1. Navigate to **Nodes** and tap the node you want to trace.
-2. On the node detail screen, find **Traceroute** in the **Telemetry** section and tap its request button. Once a result arrives, a second button on the same row opens the traceroute log, where each hop is listed with its signal quality.
+1. **Düğümler** bölümüne gidin ve izlemek istediğiniz düğüme dokunun.
+2. Düğüm ayrıntı ekranında **Telemetri** bölümündeki **Traceroute** satırını bulun ve istek düğmesine dokunun. Bir sonuç geldiğinde aynı satırdaki ikinci düğme, her atlamanın sinyal kalitesiyle listelendiği traceroute günlüğünü açar.
 
-#### Reading the results
+#### Sonuçları okumak
 
-A traceroute result looks like this:
+Bir traceroute sonucu şöyle görünür:
 
 ```text
 Route traced toward destination:
@@ -144,79 +144,79 @@ Route traced toward destination:
 ■ Target Node (TGT1)
 ```
 
-Each `⇊` line between two nodes is one relay hop, and the SNR on that line is the quality of that segment alone. The app colors it against your radio's demodulation floor (its preset's, or its spreading factor's on custom LoRa settings), not a fixed number: green above the floor, yellow within 5.5 dB below it, orange within 7.5 dB, and red beyond that. The floor is −7.5 dB on Short Fast and improves 2.5 dB per spreading-factor step, so it is −17.5 dB on Long Fast — the same SNR reads differently on different presets. See [Signal Meter](signal-meter). A request that also gets a reply adds a second block under **Route traced back to us:**.
+İki düğüm arasındaki her `⇊` satırı bir aktarıcı atlamasıdır ve o satırdaki SNR yalnızca o bölümün kalitesidir. Uygulama bunu sabit bir sayıya değil, kullanılan ön ayarın demodülasyon tabanına göre renklendirir: taban üzerinde yeşil, tabanın 5,5 dB altına kadar sarı, 7,5 dB'ye kadar turuncu ve bunun ötesinde kırmızı. Taban, Short Fast'te −7,5 dB'dir ve yayılma faktörü her adımda 2,5 dB iyileşir; bu nedenle Long Fast'te −17,5 dB'dir — aynı SNR farklı ön ayarlarda farklı okunur. Bkz. [Sinyal ölçer](signal-meter). İsteğe bir yanıt da gelirse **Yol hedefe doğru izlendi:** başlığının altına ikinci bir blok ekler.
 
-| What to look for                                            | What it means                                                  |
-| ----------------------------------------------------------- | -------------------------------------------------------------- |
-| All hops show Good SNR (green)           | Healthy path — messages flow reliably                          |
-| One hop shows a poor SNR (orange or red) | Weak link — this relay segment is fragile                      |
-| Many hops (4+)                           | Long path — consider repositioning a node to shorten it        |
-| Different path on retry                                     | Mesh is adapting — multiple routes exist, a sign of redundancy |
+| Neye bakmalı | Ne anlama gelir |
+|------------------|---------------|
+| Tüm atlamalar iyi SNR gösteriyor (yeşil) | Sağlıklı yol — mesajlar güvenilir şekilde akıyor |
+| Bir atlama zayıf SNR gösteriyor (turuncu ya da kırmızı) | Zayıf bağlantı — bu aktarıcı bölümü kırılgan |
+| Çok sayıda atlama (4+) | Uzun yol — yolu kısaltmak için bir düğümü yeniden konumlandırmayı düşünün |
+| Yeniden denemede farklı yol | Mesh uyum sağlıyor — birden fazla rota var, bu da yedeklilik işareti |
 
-Run traceroute several times over a few minutes, waiting out the 30-second cooldown between requests. If the path changes, your mesh has redundant routes, a sign of a well-connected network. A relay that didn't record itself in the route shows as **Unknown hop**.
+Birkaç dakika boyunca traceroute'u birkaç kez çalıştırın ve istekler arasındaki 10 saniyelik bekleme süresini bekleyin. Yol değişirse mesh'inizde yedek rotalar var demektir; bu iyi bağlı bir ağın işaretidir. Rotaya kendini kaydetmemiş bir aktarıcı **Bilinmeyen atlama** olarak görünür.
 
-#### Troubleshooting with Traceroute
+#### Traceroute ile sorun giderme
 
-- **No Response** — The traceroute got nothing back. The target node may be offline, out of range, or on a different channel. Check that both nodes share at least one channel with the same encryption key.
-- **Rate limited** — Your node refused the request because it sends one traceroute every 30 seconds. The ring on the traceroute button counts down until the next one is allowed.
-- **Traceroute times out** — The path may be too long (exceeds hop limit) or a relay node is congested. Try increasing the hop limit in **Settings → LoRa**.
-- **Cannot show traceroute map because the start or destination node has no position information** — The path was traced, but one end has never shared a position.
-- **Asymmetric paths** — A traceroute from A→B may take a different path than B→A. This is normal — radio propagation isn't always symmetric.
+- **Yanıt yok** — Traceroute hiçbir yanıt alamadı. Hedef düğüm çevrimdışı, menzil dışında ya da farklı bir kanalda olabilir. İki düğümün de aynı şifreleme anahtarına sahip en az bir ortak kanalı paylaştığını kontrol edin.
+- **Hız sınırlı** — Düğümünüz isteği reddetti, çünkü her 10 saniyede yalnızca bir traceroute gönderir. Traceroute düğmesindeki halka bir sonrakine izin verilene kadar geri sayar.
+- **Traceroute zaman aşımına uğradı** — Yol çok uzun olabilir (atlama sınırını aşar) ya da bir aktarıcı düğüm tıkanmış olabilir. **Ayarlar → LoRa** altında atlama sınırını artırmayı deneyin.
+- **Traceroute haritası gösterilemiyor, çünkü başlangıç ya da hedef düğümün konum bilgisi yok** — Yol izlendi, ancak uçlardan biri hiç konum paylaşmadı.
+- **Asimetrik yollar** — A→B yönündeki bir traceroute, B→A yönünden farklı bir yol izleyebilir. Bu normaldir — radyo yayılımı her zaman simetrik değildir.
 
-### Komşu Bilgisi
+### Komşu bilgisi
 
-The Neighbor Info module lets each node broadcast a list of the nodes it can **directly hear** (single-hop). When multiple nodes share their neighbor lists, you can piece together a topology map of the entire mesh.
+Komşu bilgisi modülü, her düğümün doğrudan **duyabildiği** (tek atlamalı) düğümlerin listesini yayımlamasını sağlar. Birden fazla düğüm komşu listelerini paylaştığında, tüm mesh'in bir topoloji haritasını bir araya getirebilirsiniz.
 
-#### Enabling Neighbor Info
+#### Komşu bilgisini etkinleştirme
 
-1. Navigate to **Settings → Module configuration → Neighbor Info**.
-2. Enable the module.
-3. Set **Update Interval**. The app accepts whatever you type; the firmware enforces its own minimum and resets a value below it.
-4. Turn on **Transmit over LoRa**. Without it, your neighbor list goes only to MQTT and to this app, never over the air.
+1. **Ayarlar → Modül yapılandırması → Komşu bilgisi** bölümüne gidin.
+2. Modülü etkinleştirin.
+3. **Güncelleme aralığı** değerini ayarlayın. Uygulama yazdığınız her değeri kabul eder; yazılım kendi en düşük değerini uygular ve bunun altındaki bir değeri sıfırlar.
+4. **LoRa üzerinden gönder** seçeneğini açın. Bu olmadan komşu listeniz yalnızca MQTT'ye ve bu uygulamaya gider, asla havadan iletilmez.
 
-Once enabled and transmitting over LoRa, your node periodically broadcasts its neighbor list. Other nodes with Neighbor Info enabled do the same.
+Etkinleştirildikten ve LoRa üzerinden gönderilmeye başlandıktan sonra düğümünüz komşu listesini periyodik olarak yayımlar. Komşu bilgisi etkin olan diğer düğümler de aynısını yapar.
 
-#### Viewing neighbor data
+#### Komşu verisini görüntüleme
 
-- Open a node's detail screen and find **Neighbor Info** in the **Telemetry** section. The row appears once the app has received that node's neighbor list, or while the Neighbor Info module is on for your connected node. Its request button asks the node for a fresh list, and appears only while your connected node has the module on, because firmware drops neighbor info on a node that has it off. Its log button opens the node's [Neighbor Info log](node-metrics#neighbor-info).
-- Each neighbor entry shows the node that was directly heard and its signal quality.
-- Combine neighbor data from multiple nodes to understand the full mesh topology.
+- Bir düğümün ayrıntı ekranını açın ve **Telemetri** bölümünde **Komşu bilgisi** satırını bulun. Bu satır, uygulama o düğümün komşu listesini aldığında ya da bağlı düğümünüzde modül açıkken görünür. İstek düğmesi, düğümden taze bir liste ister ve yalnızca bağlı düğümünüzde modül açıkken görünür; çünkü yazılım, kapalı olan bir düğümdeki komşu bilgisini düşürür. Günlük düğmesi, düğümün [Komşu bilgisi günlüğünü](node-metrics#neighbor-info) açar.
+- Her komşu girişi, doğrudan duyulan düğümü ve sinyal kalitesini gösterir.
+- Tüm mesh topolojisini anlamak için birden fazla düğümden gelen komşu verisini birleştirin.
 
-> ℹ️ **Note:** Neighbor Info increases airtime usage because every enabled node periodically broadcasts its neighbor list. The firmware doesn't accept an interval shorter than 14400 seconds (4 hours) for this reason; on busy meshes, leave it at the 21600-second default or raise it further.
+> ℹ️ **Not:** Komşu bilgisi, etkin her düğümün komşu listesini periyodik olarak yayımlaması nedeniyle hava süresi kullanımını artırır. Yazılım bu nedenle bu değer için 14400 saniyeden (4 saat) kısa bir aralık kabul etmez; yoğun mesh'lerde 21600 saniyelik varsayılanı bırakın ya da daha da artırın.
 
-### Node list as a discovery tool
+### Keşif aracı olarak düğüm listesi
 
-The node list's filtering and sorting make it a discovery tool of its own.
+Düğüm listesinin filtreleme ve sıralama özellikleri, onu kendi başına bir keşif aracına dönüştürür.
 
-#### Finding new nodes
+#### Yeni düğümleri bulma
 
-- Sort by **Last heard** to see the most recently active nodes at the top.
-- Enable **Include unknown** to see nodes that have appeared on the mesh but haven't sent user info yet — these are often newly powered-on nodes.
+- En son görülen düğümleri en üstte görmek için **Son görülme** ile sıralayın.
+- Mesh'te belirmiş ama henüz kullanıcı bilgisi göndermemiş düğümleri görmek için **Bilinmeyenleri dahil et** seçeneğini açın — bunlar çoğu zaman yeni açılmış düğümlerdir.
 
-#### Assessing connectivity
+#### Bağlantıyı değerlendirme
 
-- Sort by **Hops away** to see which nodes are directly reachable (0 hops) versus relayed.
-- Sort by **Distance** to find nearby nodes and verify they're reachable.
-- Use **Exclude MQTT** to focus on nodes reachable over LoRa (not via internet bridge).
+- Hangi düğümlere doğrudan ulaşılabildiğini (0 atlama) ve hangilerinin aktarıldığını görmek için **Uzaklık (atlama)** ile sıralayın.
+- Yakındaki düğümleri bulmak ve erişilebilir olduklarını doğrulamak için **Uzaklık** ile sıralayın.
+- LoRa üzerinden erişilen düğümlere odaklanmak (internet köprüsü üzerinden değil) için **MQTT'yi hariç tut** seçeneğini kullanın.
 
-#### Infrastructure audit
+#### Altyapı denetimi
 
-- Disable **Exclude infrastructure** to see Router, Router Late, and Client Base nodes.
-- Check their signal quality and last-heard times to verify your infrastructure nodes are healthy.
+- Router, Router Late ve Client Base düğümlerini görmek için **Altyapıyı hariç tut** seçeneğini kapatın.
+- Altyapı düğümlerinizin sağlıklı olduğunu doğrulamak için sinyal kalitelerini ve son görülme zamanlarını kontrol edin.
 
-See [Nodes](nodes) for full details on filtering and sorting options.
+Filtreleme ve sıralama seçenekleri hakkında tüm ayrıntılar için [Düğümler](nodes) sayfasına bakın.
 
-## Tips for Mesh exploration
+## Mesh keşfi için ipuçları
 
-- **Start with traceroute** — it gives you immediate, actionable information about a specific path.
-- **Enable Neighbor Info on key nodes** — especially routers, to build a picture of the backbone.
-- **Check the map** — node positions on the [Map](map-and-waypoints) combined with signal data help you understand why some links are strong and others are weak.
-- **Compare signal over time** — use the [Signal Meter](signal-meter) guide to interpret SNR and RSSI values correctly.
+- **Traceroute ile başlayın** — belirli bir yol hakkında hemen uygulanabilir bilgi verir.
+- **Önemli düğümlerde Komşu bilgisini açın** — özellikle yönlendiricilerde, omurgayı görmek için.
+- **Haritayı kontrol edin** — [Harita](map-and-waypoints) üzerindeki düğüm konumları, sinyal verisiyle birlikte bazı bağlantıların neden güçlü, bazılarının neden zayıf olduğunu anlamanıza yardımcı olur.
+- **Sinyali zaman içinde karşılaştırın** — SNR ve RSSI değerlerini doğru yorumlamak için [Sinyal ölçer](signal-meter) kılavuzunu kullanın.
 
-## Related Topics
+## İlgili konular
 
-- [Nodes](nodes) — the node list these scans populate
-- [Map & Waypoints](map-and-waypoints) — see discovered nodes geographically
-- [Signal Meter](signal-meter) — interpret the SNR and RSSI a scan reports
-- [Settings — Modules & Admin](settings-module-admin) — configure the Mesh Beacon and Neighbor Info modules
-- [Messages & Channels](messages-and-channels) — join a mesh you found and start talking
+- [Düğümler](nodes) — bu taramaların doldurduğu düğüm listesi
+- [Harita ve yer işaretleri](map-and-waypoints) — keşfedilen düğümleri coğrafi olarak görün
+- [Sinyal ölçer](signal-meter) — bir taramanın bildirdiği SNR ve RSSI değerlerini yorumlayın
+- [Ayarlar — Modüller ve Yönetim](settings-module-admin) — Mesh İşareti ve Komşu bilgisi modüllerini yapılandırın
+- [Mesajlar ve kanallar](messages-and-channels) — bulduğunuz bir mesh'e katılın ve konuşmaya başlayın

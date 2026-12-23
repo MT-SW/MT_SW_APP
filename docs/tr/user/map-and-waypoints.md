@@ -1,6 +1,6 @@
 ---
-title: Map & Waypoints
-parent: User Guide
+title: Harita ve İşaretçiler
+parent: Kullanım Kılavuzu
 nav_order: 6
 last_updated: 2026-12-22
 description: View node positions on the map, create and share waypoints, manage map layers, Site Planner and signal surveys, and control position sharing and privacy.
@@ -16,264 +16,207 @@ aliases:
   - kml
 ---
 
-# Map & Waypoints
+# Harita ve İşaretçiler
 
-The Map screen shows the geographic positions of nodes on your mesh, along with shared waypoints.
+Harita ekranı, ağınızdaki düğümlerin coğrafi konumlarını ve paylaşılan işaretçileri gösterir.
 
-In the web app the map, node maps, tracks, the traceroute map and the discovery map work on MapLibre, and the [Site Planner](#site-planner) and [map layers](#map-layers) work there too. Imported files and coverage estimates last until you reload or close the browser tab, and `.kmz` files can't be imported. Offline terrain downloads are in the Android and desktop apps only, and offline maps and the AR mesh view on Android only.
+Web uygulamasında harita, düğüm haritaları, izler, atlama haritası ve keşif haritası MapLibre üzerinde çalışır; [Saha Planlayıcı](#site-planner) ve [harita katmanları](#map-layers) de orada çalışır. İçe aktarılan dosyalar ve kapsama tahminleri tarayıcı sekmesini yeniden yükleyene veya kapatana kadar kalır, `.kmz` dosyaları içe aktarılamaz. Çevrimdışı haritalar ve arazi indirmeleri yalnızca Android ve masaüstü uygulamalarında kullanılabilir.
 
-## Map View
+## Harita görünümü
 
-The map displays:
+Harita şunları gösterir:
+- **Düğüm konumları** — konumunu bildiren her düğüm için renkli işaretçiler
+- **İşaretçiler** — paylaşılan ilgi noktaları
+- **Sizin konumunuz** — şu anki GPS konumunuz
 
-- **Node positions** — colored markers for each node reporting location
-- **Waypoints** — shared points of interest
-- **Your position** — your current GPS location
+### Düğüm işaretçileri
 
-### Node Markers
+Konumunu bildiren her düğüm, düğümün kısa adını gösteren bir **düğüm çipi** işaretçisi olarak görünür. Çip, düğümün kendi kimlik rengiyle boyanır (düğüm numarasından türetilen sabit bir renk). Bu, düğüm listesinde kullanılan çiptir; bu yüzden bir düğüm her yerde aynı görünür. İşaretçinin rengi çevrimiçi veya çevrimdışı durumunu **göstermez**. Bir düğümün konumu canlı güncellendiğinde işaretçisi kısa süre yanıp söner. Çipe dokunmak o düğümün ayrıntılarını açar.
 
-Each node that reports a position is shown as a **node chip** marker displaying the node's short name. The chip is colored by the node's own identity color (a stable color derived from its node number) — the same chip used in the node list, so a node looks the same everywhere. Marker color does **not** encode online/offline status. When a node's position updates live, its marker briefly pulses. Tapping a chip opens that node's details.
+### Harita denetimleri
 
-Nodes within 5 m of each other, which is common when they share a reduced position precision or sit at one site, are drawn as one chip with a count on its corner, showing a favorite or your own node when one is there. Tapping it lists every node at that spot, favorites first. Nearby markers are clustered as you zoom out. Tapping a cluster zooms in to fit its nodes, and a cluster whose nodes all share one spot lists them instead. With **Show Precision Circles** on, each spot's circle stays visible inside a cluster too.
+- **Yakınlaştırma** — iki parmakla çimdikleyin veya +/- düğmelerini kullanın
+- **Kaydırma** — keşfetmek için sürükleyin
+- **Ortala** — konumunuzu izlemek için konum düğmesine dokunun
+- **Düğüm dokunuşu** — ayrıntıları görmek için düğüm işaretçisine dokunun
 
-### Map Controls
+Yüzen araç çubuğu pusula, harita türü ve katman seçicileri, düğüm filtreleri, Saha Planlayıcı ve konum izleme için hızlı erişim sağlar. Kuzeyi yukarı getirmek için pusulaya, şu anki konumunuzu izlemek için konum düğmesine dokunun. Harita sizi izlerken pusula bunun yerine yön kilidini açıp kapatır, böylece harita telefonla birlikte döner. **Google Play** sürümlerinde bir ağ katmanı gösterilirken araç çubuğuna yenileme düğmesi de eklenir; **FOSS** ve **Masaüstü** sürümlerinde ise ağ katmanını katmanlar penceresindeki kendi satırından yenileyin.
 
-- **Zoom** — pinch or use +/- buttons
-- **Pan** — drag to explore
-- **Center** — tap the location button to follow your position
-- **Node tap** — tap a node marker to view details
+![Pusula, filtre, yenileme ve konum denetimleri olan harita yüzen araç çubuğu](../../assets/screenshots/map_controls_overlay.png)
 
-The floating toolbar provides quick access to the compass, the map type and layers pickers, node filters, Site Planner, and location tracking. Tap the compass to reorient north-up, or tap the location button to follow your current position. While the map follows you, the compass instead turns heading lock on and off, so the map rotates with the phone. On **Google Play** builds a refresh button joins them while a network layer is showing; on **FOSS** and **Desktop**, refresh a network layer from its own row in the layers sheet instead.
+### Haritayı filtreleme
 
-![Map floating toolbar with compass, filter, refresh, and location controls](../../assets/screenshots/map_controls_overlay.png)
+Yüzen araç çubuğundaki filtre düğmesine dokunarak **Haritayı filtrele** penceresini açın. **Görüntüleme** neyin çizileceğini belirler: **Yalnızca favoriler**, **İşaretçileri göster**, **Hassasiyet dairelerini göster** ve son zamanlarda duyulmayan düğümleri gizleyen bir kaydırıcı. **Düğüm rolleri** her cihaz rolü için bir çip içerir, ayrıca her rolü göstermek için **Tümü** vardır; seçili çip o rolün gösterildiği anlamına gelir. **Düğümler** kümeyi daha da daraltır: **Çevrimdışı düğümleri gizle**, **Yalnızca doğrudan düğümleri göster**, **Yalnızca imzalılar**, **Yalnızca şifreliler**, **MQTT'yi hariç tut**, **Yoksayılan düğümleri göster** ve **Bilinmeyenleri dahil et**. Bunlar düğüm listesindeki [filtre anahtarlarıyla](nodes) aynı kurallardır.
 
-### Filtering the Map
+Filtre düğmesindeki nokta, en az bir filtrenin düğümleri gizlediği anlamına gelir; ağın sessiz olduğu sonucuna varmadan önce bunu kontrol edin. **İşaretçileri göster** kapalıyken, sizinkiler dahil, tüm işaretçiler gizlenir. **Yoksayılan düğümleri göster** onları haritaya ekler; yalnızca onları gösteren düğüm listesindeki **Yalnızca yoksayılan düğümleri göster** seçeneğinden farklıdır.
 
-Tap the filter button in the floating toolbar to open **Filter map**. **Display** controls what is drawn: **Only Favorites**, **Show Waypoints**, **Show Precision Circles**, and a slider that hides nodes not heard from recently. **Node roles** is a chip per device role, plus **All** to show every role; a selected chip means that role is shown. **Nodes** narrows the set further with **Hide offline nodes**, **Only show direct nodes**, **Signed only**, **Encrypted only**, **Exclude MQTT**, **Show ignored nodes**, and **Include unknown** — the same rules as the node list's [filter toggles](nodes).
+## AR mesh görünümü
 
-A dot on the filter button means at least one filter is hiding nodes — check it before concluding the mesh is quiet. Turning **Show Waypoints** off hides every waypoint, including your own. **Show ignored nodes** adds them to the map rather than showing only them — unlike the node list's **Only show ignored Nodes**.
+Mesh görünümü düğümleri ve işaretçileri telefonun kamerasının üzerine çizer; her biri bulunduğu yönde ve yükseklikte, mesafesi ve konumunun yaşıyla birlikte görünür. Arka kamera ve yönelim sensörü gerekir; bu yüzden yalnızca ikisine de sahip Android telefonlarda görünür, hem Google Play hem FOSS sürümlerinde. Masaüstünde kullanılamaz. Açılınca önce kamera izni, sonra konum ister.
 
-## AR mesh view
+Haritadaki düğmelerin arasında, planlayıcının yanındaki mesh görünümü düğmesine (**Mesh görünümünü aç**) dokunarak tüm mesh'i görün. Görünüm önce **arazi panoraması** olarak açılır: bağlı düğümünüzün bulunduğu yerden (konumu ve yüksekliği) her yöne bakıldığında görülen tepe hattı, düğümler bu hattın önüne yerleştirilmiş olarak. Yeri "Kimden" düğmesiyle değiştirirsiniz: kendi düğümünüz (varsayılan), bu telefon, konumu olan başka bir düğüm veya elle yazılan bir konum. Anten yüksekliği varsayılan olarak düğümün rakımından ("Düğümden") hesaplanır ve elle ayarlanabilir (2, 5, 10, 20, 30 m). Düğümler haritadaki gibi çizilir (kısa adlı renkli rozet). Önündeki sırtın üstünde duruyorlarsa **yeşil**, bir sırt görüşü kapatıyorsa **kırmızı** çerçeveyle gösterilirler. Görünümü çevirmek için sürükleyin; arazi aralığını (2, 5, 15, 25, 40, 80 veya 100 km; yalnızca arazi yüklenir) ve ayrıca "Düğümler şu mesafeye kadar" (25, 50, 100, 200, 500 veya 1000 km; varsayılan 100 km) seçin. Arazi aralığının dışındaki düğümler de çizilir; yalnızca yüklü arazideki tepeler tarafından gizlenebilirler. Bir düğüme dokunarak ayrıntılarını açın. "Seçenekler" gösterilen düğümlerin anten yüksekliğini, radyo ufuk çarpanını (4/3, ya da tamamen geometrik için 1), görüş alanını (60°–360°) ve yalnızca görüşteki düğümleri ve adları gösterme ayarını belirler. "Seçenekler"de ayrıca **Binalar** (varsayılan kapalı) açılabilir: tepe hattı OpenStreetMap binalarıyla yükseltilir. Binaları bir kez indirirsiniz ("Binaları indir", bağlı cihazınızın çevresinde: 15 km'ye kadar her bina, yalnızca yüksek olanlar, yani sekiz kat veya 20 m ve üstü, 25, 50 veya 100 km'de) ve cihazdan okunurlar; böylece panorama hızlı açılır. "Kayıtlı binaları sil" bunları kaldırır. Bu yalnızca geometridir: görüşte olan bir düğüm yine de radyo menzilinin dışında olabilir; bunu planlayıcıdaki bağlantı profili belirler. Arazi, planlayıcıyla aynı kaynaktan gelir (internet gerekir), yöntem ise MeshRF'nin Horizon görünümünden alınmıştır (GPL-3.0). Üstteki kamera simgesi aşağıda anlatılan kamera görünümüne geçirir; kameradan geri dönmek panoramaya götürür. İz veya atlama rotası doğrudan kamera görünümünde açılır. Görünüm, haritayla aynı **Haritayı filtrele** ayarlarıyla süzülür. Düğüm listesindeki basılı tutma menüsü, düğümün ayrıntı sayfası, pusula penceresi, konum günlüğü ve atlama haritası da görünümü açar. Bir düğümden açılınca yalnızca o düğümü ve geldiğiniz iz veya rotayı gösterir. Panorama telefonla birlikte döner (**Pusula** düğmesi; görünüme dokunmak pusulayı kapatır, böylece etrafa elle bakabilirsiniz). **Taşı** düğmesi ana haritayla aynı haritayı gösterir (altlık, yakınlaştırma, renkli rozetli düğümler) ve ortasında bir artı işareti vardır: onu taşıyıp bırakın; panorama alanın herhangi bir yerinde yeni konumdan yeniden çizilir (**Düğümüme geri dön** varsayılan yeri geri getirir). "Seçenekler"deki **Yalnızca favoriler** anahtarı yalnızca favori düğümleri gösterir. Tam konum bildirmeyen düğümler **doğruluk daireleri** alır: taşıma haritasında yer dairesi, panoramada belirsizlik kadar bir oval; bunları "Seçenekler"de kapatabilirsiniz. Aralık, anten yükseklikleri, radyo ufuk çarpanı ve düğüm aralığı hatırlanır. Görünüm uygulamanın geri kalanıyla aynı renkleri kullanır. "Seçenekler"de ayrıca **Çevrimdışı arazi** vardır: "Araziyi kaydet" düğmesi, "Ne kadar arazi kaydedilsin" altında seçilen aralığa kadar (2, 5, 15, 25, 40, 80 veya 100 km; varsayılan 100 km), bakılan yerin çevresindeki araziyi cihaza kaydeder (yaklaşık on ile birkaç düzine MB arası; boyut gösterilir). Kaydedilen arazi internet olmadan çalışır; panorama ve bağlantı planlayıcısı ikisi de onu kullanır. "Kayıtlı araziyi sil" onu kaldırır. Arazinin görünümü (yumuşatılmış sırtlar, vadi sisi, kaya dokusu, ormanlar, sıcak alçak güneş ışığı) "Daha fazla seçenek" altındaki **Panorama kalitesi** ayarına bağlıdır: _Otomatik_ (varsayılan: en iyiden başlar, görüntü takılınca kendiliğinden düşer), _En iyi_, _Çok iyi_ veya _İyi_ (hafif). Elle seçim otomatik modu kapatır. Sırtlar hafif bir çerçeveyle cam gibi bir geçişe sahiptir; kaya ve orman dokusu (eğimlerdeki tane ve koyu orman) ayrı **Kaya ve orman dokusu** ayarıyla açılır (varsayılan kapalı).
 
-The mesh view draws nodes and waypoints over the phone's camera, each in the direction and at the height where it stands, with its distance and the age of its position. It needs a back camera and an orientation sensor, so it appears only on Android phones that have both, on Google Play and FOSS builds alike. It isn't available on Desktop. On opening, it asks for camera access and then location.
+- **Dokunun** düğüme, detay sayfasını açmak için; işaretçiye ise bilgisini açmak için.
+- Bir düğüme veya işaretçiye **basılı tutun**, onu bulmak için. Görünüm ne kadar döneceğinizi ve eğileceğinizi söyler, yaklaştıkça telefon tık sesi verir ve hedefe ulaşınca bir kez yanar.
+- Konum belirsizliği kendi noktanızı kapsayan düğümün anlamlı bir yönü yoktur; bu yüzden alttaki radara konur. Radarı büyütmek için telefonu aşağı tutun.
+- Işaretçi coğrafi çitleri (geofence) çerçeveyle gösterilir ve içinde olduğunuzda görünüm bunu söyler.
+- Haritada gösterilen [sinyal taraması](#signal-survey) oturumları, aynı renklerle, yaklaşık 300 m'ye kadar çevrenizdeki zemine boyanır. Bir tarama kaydederken görünüm bunu okuma sayısıyla belirtir; böylece bir rotada yürüyüp kapsamanın nasıl dolduğunu izleyebilirsiniz.
 
-Tap the mesh view button (**Open mesh view**) in the map's top bar to see the whole mesh, filtered by the same **Filter map** settings as the map. The node list's touch & hold menu, a node's detail page, its compass sheet, its position log, and a traceroute map open the view too. Opened from a node, it shows only that node, plus the track or route you came from.
+Telefonunuzun konumunda rakım yoksa hedefler sizinle aynı seviyede görünür ve görünüm yüksekliğin yaklaşık olduğunu belirtir. Kamera izni yoksa veya telefon çok ısındıysa görünüm pusula olarak çalışmaya devam eder.
 
-- **Tap** a node to open its detail page, or a waypoint to open its info.
-- **Touch & hold** a node or waypoint to find it. The view says how far to turn and tilt, the phone ticks as you turn closer, and it pulses once you are on target.
-- A node whose position uncertainty covers your own spot has no meaningful direction, so it goes on the radar at the bottom instead. Point the phone down to enlarge the radar.
-- Waypoint geofences are outlined, and the view says when you are inside one.
-- [Signal survey](#signal-survey) sessions shown on the map are painted on the ground around you, in the same colors, out to about 300 m. While a survey records, the view says so with its reading count, so you can walk a route and watch coverage fill in.
+## İşaretçiler
 
-When your phone's position has no altitude, targets sit level with you and the view says elevation is approximate. Without camera access, or while the phone is too hot, the view carries on as a compass.
+İşaretçiler paylaşılan ilgi noktalarıdır; mesh'inizdeki herkes görür.
 
-## 3D map on Android XR
+### İşaretçi oluşturma
 
-On an Android XR headset, the Google Play build adds a **Full Space** button. Full Space is the headset mode in which the app shares the room with 3D content. There the app stays as its own panel and gains a row of controls:
+Düğümünüz bağlı olmalıdır; bağlı değilken harita basılı tutmayı yok sayar, çünkü işaretçiyi kaydetmek onu yayınlamak demektir.
 
-- **Home Space** leaves Full Space, and **3D map** opens or closes the terrain table.
-- **Map panel** docks the 2D map beside the app. **Open in panel**, at the top of a conversation or a node's details, docks that screen too, up to three at once. In Home Space it opens a separate window instead.
-- **MT_SW Hardware Showcase** puts your mesh's nodes on a wall rack and device models on a table, at real size.
-- **Passthrough** steps between the headset's own setting, a dimmed room and a hidden room, on headsets that let apps change it.
+1. Haritada istediğiniz konuma basılı tutun.
+2. Bir ad ve isteğe bağlı açıklama yazın.
+3. İşaretçi için bir simge veya emoji seçin.
+4. Mesh ile paylaşmak için **Gönder** düğmesine dokunun.
 
-Turn a palm up to see a card with your node's name, connection, battery level and unread messages. Chirpy stands beside the app and reacts to messages, alerts and lost connections, and a new message plays a sound.
+İşaretçiler her zaman ana kanaldan tüm mesh'e yayınlanır. Mesajın aksine, bir işaretçi tek bir kanala yönlendirilemez veya doğrudan mesaj olarak gönderilemez.
 
-Full Space asks for head tracking, and for hand tracking for the palm card. The showcase, setting the table on a desk and scanning QR codes ask for access to the room's surfaces. Everything else works if you refuse. FOSS builds run on a headset as the flat app only.
+### İşaretçi özellikleri
 
-**3D map** stands a terrain table beside the app, built from the positions your nodes have shared and centered on your connected node when it has a position. **Show in 3D** in a node's details opens the table centered on that node. The table shows:
+| Özellik | Açıklama |
+|----------|-------------|
+| Ad | Kısa tanımlayıcı (en fazla 29 karakter) |
+| Açıklama | İsteğe bağlı daha uzun açıklama |
+| Simge | Haritadaki görsel işaret emojisi |
+| Kilitli | Kilitliyse yalnızca oluşturan düzenleyebilir veya silebilir |
+| Son kullanma | İsteğe bağlı otomatik kaldırma tarihi ve saati |
+| Coğrafi çit | İsteğe bağlı giriş/çıkış uyarı alanı — bkz. [İşaretçi coğrafi çitleri](#waypoint-geofences) |
 
-- the terrain in relief, with any of the 2D map's raster base maps draped over it, satellite first, or in elevation colors when you pick **Elevation**
-- elevation contours when you turn on **Contours**, in meters or feet by your [units setting](units-and-locale)
-- buildings, where a downloaded offline region reaches zoom 13 or closer
-- nodes as chips like the 2D map's, with routers and other infrastructure nodes standing as towers
-- comets that fly along the links from each node your node hears, colored by signal quality, and along both directions of the last traceroute that had a route
+### İşaretçi süresi
 
-The table's control panel holds the base map and **Elevation** chips, **Contours**, **Buildings** and a **Zoom** slider, plus the credits for what is on the table. **Buildings** appears only when a downloaded region has them. The terrain downloads as the table builds, so it needs a network connection; if that fails the app says the terrain could not be loaded. With no positioned nodes there is no area to show. Where no terrain data exists, the ground is drawn flat.
+İşaretçi, işaretçi düzenleyicisinde **Sona erer** seçeneğini açmazsanız silinene kadar kalır. Anahtar süreyi sekiz saat sonrası olarak başlatır; bunu **Tarih** ve **Saat** seçicileriyle değiştirebilirsiniz. Bu zaman geçtiğinde işaretçi kaldırılır; bu, buluşma yerleri, tehlikeler veya toplanma noktaları gibi geçici işaretler için uygundur.
 
-## Waypoints
+Süresi dolan işaretçiler haritayı karıştırmamak için otomatik olarak gizlenir. Geri sayım, işaretçinin oluşturulduğu veya alındığı andan itibaren bir süre değil, sizin seçtiğiniz mutlak zamana dayanır.
 
-Waypoints are shared points of interest, visible to everyone on your mesh.
+### Yol noktası sanal çitleri
 
-### Creating a Waypoint
+Her işaretçi bir **coğrafi çit** (geofence), yani bir uyarı alanı da tanımlayabilir; böylece bir düğüm içine girdiğinde veya çıktığında siz ya da başkaları bildirim alır:
 
-Your node must be connected — the map ignores a touch & hold while it is not, because saving a waypoint means broadcasting it.
+1. Hazır çiplerden bir **coğrafi çit yarıçapı** seçin (kapatmak için **Kapalı**), ya da bunun yerine özel bir dikdörtgen alan çizmek için **Alanı haritada belirle** düğmesine dokunun.
+2. Bir bölge belirlendikten sonra **Girişte bildir** ve/veya **Çıkışta bildir** anahtarlarını açın.
+3. İsteğe bağlı olarak uyarıları yalnızca favori düğümleriniz için sınırlamak üzere **Yalnızca favoriler** seçeneğini açın.
 
-1. Touch & hold the map at the desired location.
-2. Enter a name and optional description.
-3. Choose an icon/emoji for the waypoint.
-4. Tap **Send** to share with the mesh.
+İşaretçiler (ve coğrafi çitleri) tüm mesh'e yayınlandığı için varsayılan olarak yalnızca **oluşturan** uyarılır. Başkası coğrafi çitli bir işaretçiyi sizinle paylaşırsa, ayrıntı görünümünde ona da giriş/çıkış uyarısı alabilmeniz için **Geçişlerini bana bildir** seçeneği bulunur.
 
-Waypoints always broadcast to the whole mesh on the primary channel. Unlike a message, a waypoint cannot be addressed to one channel or sent as a direct message.
+### İşaretçi yönetimi
 
-### Waypoint Properties
+- Adını, açıklamasını ve coğrafi çit yarıçapını görmek için işaretçiye dokunun. **Google Play** sürümlerinde ilk dokunuş işaretçinin bilgi balonunu açar; işaretçinin kendisini açmak için balona dokunun.
+- **Kilitli işaretçileri** yalnızca onları kilitleyen düğüm mesh'te değiştirebilir.
+- Kilitli olmayan işaretçileri bir düğüme bağlıyken mesh'teki her üye düzenleyebilir; kaydetmek işaretçiyi yeniden yayınlar.
+- Silme onayı yalnızca sizin kopyanızı kaldırır. Başkalarının haritasından da kaldırmak için silme penceresinde **Herkes için sil** seçin; bu kutu yalnızca değiştirebileceğiniz bir işaretçi için (kilitli değilse veya sizin kilitlediyseniz) ve yalnızca bağlıyken görünür.
 
-| Property   | Açıklaması                                                                     |
-| ---------- | ------------------------------------------------------------------------------ |
-| İsmi       | Short identifier (max 29 characters)                        |
-| Açıklaması | Optional longer description                                                    |
-| Icon       | Visual marker emoji on the map                                                 |
-| Kilitli    | If locked, only the creator can edit or delete                                 |
-| Expiration | Optional auto-remove date and time                                             |
-| Geofence   | Optional enter/exit alert area — see [Waypoint Geofences](#waypoint-geofences) |
+## Harita katmanları
 
-### Waypoint Expiration
+Haritadaki katmanlar simgesine dokunarak **Harita katmanlarını yönet** penceresini açın. Kendi kaplamalarınızı `.kml`, `.kmz` veya GeoJSON biçiminde içe aktarır; buna, sınırları belli yerlere yerleştirilen KMZ yer kaplamaları (örneğin dışa aktarılmış topografik veya hava fotoğrafı karoları) da dahildir. Bir tane eklemek için **Katman ekle** ile dosya seçin, MT_SW ile bir dosya açın veya başka bir uygulamadan uygulamaya paylaşın. Bu yolla açılan veya paylaşılan 50 MB'dan büyük bir dosya reddedilir (GeoJSON için 10 MB). **Ağ katmanı ekle** ise bir ad ve bir KML veya GeoJSON dosyasını gösteren bir `https://` adresi ister (`http://` masaüstünde de çalışır, ancak Android'de yalnızca `localhost` için). Bu katman penceredeki kendi yenileme düğmesini taşır. Pencere tek bir sayfa gibi kayar; böylece indirilen çok sayıda bölgenin altında bile katman listesine ulaşabilirsiniz. **Google Play** sürümlerinde araç çubuğundaki yenileme düğmesi görünen tüm ağ katmanlarını aynı anda yeniden alır.
 
-A waypoint stays until it is deleted unless you turn on **Expires** in the waypoint editor. The switch starts the expiry eight hours out; change it with the **Date** and **Time** pickers. Once that time passes, the waypoint is removed, which suits temporary markers such as rally points, hazards, or meeting locations.
+Bellek korunsun diye bir katmanın boyutu sınırlıdır: 10 MB'dan büyük bir GeoJSON katmanı ile 50 MB'dan büyük bir KML veya KMZ katmanı içe aktarılırken reddedilir ve çizilmez; GeoJSON olmayan bir `.json` dosyası da reddedilir. **Google Play** sürümlerinde haritanın çizmek için yeri olmayandan daha ayrıntılı bir katman çizilmez ve bir mesaj katmanın adını söyler.
 
-Expired waypoints are automatically hidden from the map so they don't clutter the display. The expiration countdown is based on the absolute time you picked, not a duration from when the waypoint was created or received.
-
-### Waypoint Geofences
-
-Any waypoint can also define a **geofence** — an alert area — so you or others get notified when a node enters or leaves it:
-
-1. Set a **geofence radius** from the preset chips (or **Off** to disable), or tap **Set area on map** to draw a custom rectangular area instead.
-2. Once a region is set, toggle **Notify on enter** and/or **Notify on exit**.
-3. Optionally enable **Favorites only** to limit alerts to your favorited nodes.
-
-Since waypoints (and their geofences) are broadcast to the whole mesh, only the **creator** is alerted by default. If someone else shares a geofenced waypoint with you, its detail view offers a **Notify me of crossings** opt-in so you can also receive enter/exit alerts for it.
-
-### Managing Waypoints
-
-- Tap a waypoint to see its name, description, and geofence radius. On **Google Play** builds the first tap opens the marker's info bubble — tap the bubble to open the waypoint itself
-- **Locked waypoints** can only be changed on the mesh by the node that locked them
-- Unlocked waypoints can be edited by any mesh member while connected to a node — saving re-broadcasts the waypoint
-- Confirming a delete removes your own copy. To remove it from everyone else's map too, select **Delete for everyone** in the delete dialog; that box appears only for a waypoint you may change (unlocked, or locked by you) and only while you are connected
-
-## Map Layers
-
-Tap the layers icon on the map to open **Manage Map Layers**. It imports your own overlays in `.kml`, `.kmz`, or GeoJSON format, including KMZ ground overlays (georeferenced images, such as exported topo or aerial tiles), which drape at their stated bounds. Add one by picking a file with **Add Layer**, opening a file with MT_SW, or sharing it into the app from another app. A file opened or shared this way is refused if it is over 50 MB (10 MB for GeoJSON). **Add Network Layer** instead takes a name and an `https://` URL pointing at a KML or GeoJSON file (`http://` also works on Desktop, but on Android only for `localhost`); that layer then carries its own refresh button in the sheet. The sheet scrolls as one page, so the layer list stays reachable under a long list of downloaded regions. On **Google Play** builds the toolbar's refresh button re-fetches every visible network layer at once.
-
-A layer's size is capped to protect memory: a GeoJSON layer over 10 MB and a KML or KMZ over 50 MB are refused at import and not drawn, and a `.json` file that isn't GeoJSON is refused. On **Google Play** builds, a layer with more detail than the map has room to draw is left undrawn, and a message names the layer.
-
-Imported layers are listed with a toggle to show/hide each one and an option to remove it. Each layer — imported or built-in overlay — carries its own opacity slider while it is switched on, so an overlay can be faded back rather than only switched off. This works on the Google Play build, the FOSS build, and **Desktop**, which shares the same layer store and file picker.
+İçe aktarılan katmanlar, her birini göstermek veya gizlemek için bir anahtarla ve kaldırma seçeneğiyle listelenir. Her katmanın (içe aktarılan veya hazır kaplama) açıkken kendi saydamlık kaydırıcısı vardır; böylece bir kaplama yalnızca kapatılmakla kalmaz, solgunlaştırılabilir de. Bu, **Google Play**, FOSS ve aynı katman deposunu ve dosya seçiciyi paylaşan **Masaüstü** sürümlerinde çalışır.
 
 ### Site Planner
 
-**Site Planner** estimates RF coverage for a transmitter and draws it on the map as a color-coded overlay. Open it from the Site Planner button in the map toolbar, or from a node's detail page with **Estimate coverage** (shown only for nodes with a known position). The form has four sections:
+**Saha Planlayıcı** bir verici için RF kapsamasını tahmin eder ve bunu haritada renk kodlu bir kaplama olarak çizer. Haritanın araç çubuğundaki Saha Planlayıcı düğmesinden veya bir düğümün ayrıntı sayfasındaki **Kapsamayı tahmin et** seçeneğinden açın (yalnızca bilinen konumu olan düğümlerde görünür). Form dört bölümden oluşur:
 
-- **Site / Transmitter**: name, latitude and longitude, **TX power (W)**, **Frequency (MHz)**, **Antenna height (m)**, and **Antenna gain (dBi)**. Chips such as **Use current node location** and **Use map center** fill in the coordinates.
-- **Receiver**: **Receiver sensitivity (dBm)** and **Receiver height (m)**.
-- **Simulation Options**: **Max range (km)**, from 1 to 150.
-- **Display**: **Color palette**.
+- **Saha / Verici**: ad, enlem ve boylam, **TX gücü (W)**, **Frekans (MHz)**, **Anten yüksekliği (m)** ve **Anten kazancı (dBi)**. **Geçerli düğüm konumunu kullan** ve **Harita merkezini kullan** gibi çipler koordinatları doldurur.
+- **Alıcı**: **Alıcı hassasiyeti (dBm)** ve **Alıcı yüksekliği (m)**.
+- **Simülasyon seçenekleri**: **En büyük menzil (km)**, 1 ile 150 arası.
+- **Görünüm**: **Renk paleti**.
 
-Tap **Estimate coverage** to run it. The app computes the estimate itself, using the ITU-R P.1812 propagation model over Mapterhorn terrain, on Google Play, FOSS, Desktop, and the web app alike. The terrain downloads the first time an area is estimated, so that step needs a network connection; if it fails, the form comes back with a note to check your connection. The finished estimate is added under **Manage Map Layers** as a coverage estimate layer, and the map moves to it.
+Çalıştırmak için **Kapsamayı tahmin et** düğmesine dokunun. Uygulama tahmini kendisi hesaplar; ITU-R P.1812 yayılım modelini Mapterhorn arazisi üzerinde kullanır, bunu Google Play, FOSS, Masaüstü ve web uygulamasında aynı şekilde yapar. Arazi bir alan ilk kez tahmin edildiğinde indirilir, bu adım bu yüzden ağ bağlantısı gerektirir; başarısız olursa form bağlantınızı kontrol etmenizi söyleyen bir notla geri gelir. Biten tahmin **Harita katmanlarını yönet** altına bir kapsama tahmini katmanı olarak eklenir ve harita ona kayar.
 
-### Signal Survey
+### Sinyal taraması
 
-Site Planner predicts coverage; **Signal survey** measures it. Turn on **Record** at the bottom of the layers sheet, then walk or drive with your radio. Each packet the radio hears over LoRa is logged with its signal strength (RSSI and SNR) and your phone's location at that moment. The survey only listens: it sends nothing onto the mesh.
+Saha Planlayıcı kapsamayı tahmin eder; **Sinyal taraması** ise onu ölçer. Katmanlar penceresinin altındaki **Kaydet** seçeneğini açın, sonra cihazınızla yürüyün veya sürün. Cihazınızın LoRa üzerinden duyduğu her paket, sinyal gücü (RSSI ve SNR) ve o andaki telefon konumunuzla kaydedilir. Tarama yalnızca dinler; mesh'e hiçbir şey göndermez.
 
-![Signal survey controls recording a session, with the color legend, the heatmap switch, and two sessions listed](../../assets/screenshots/map_signal_survey.png)
+![Sinyal taraması denetimleri bir oturumu kaydediyor; renk açıklaması, ısı haritası anahtarı ve iki oturum listelenmiş](../../assets/screenshots/map_signal_survey.png)
 
-Each time you turn **Record** on starts a new session, and turning it off ends it. The session draws on the map as it records: colored squares along your route, each standing for the clearest reading taken inside it. Squares are about 50 m across at street level and grow as you zoom out, so a survey stays visible at city scale.
+**Kaydet** seçeneğini her açışınızda yeni bir oturum başlar; kapatınca oturum biter. Oturum kaydedilirken haritada görünür: rotanız boyunca renkli kareler, her biri içindeki en net okumayı temsil eder. Kareler sokak düzeyinde yaklaşık 50 m genişliğindedir ve uzaklaştıkça büyür; böylece tarama şehir ölçeğinde de görünür kalır.
 
-- **Colors** rate the square's best SNR against the modem preset the session was recorded on, the same rating the signal meter uses: green is good, yellow fair, orange bad, and red too weak to rely on. See [How the Signal Meter Works](signal-meter).
-- **Tap a square** for its SNR and RSSI, how many readings it holds, how many nodes were heard there, and when the last one arrived. Lines run from the square to each node heard there directly, in the color of that node's signal, so you can see which node covers which street. A line ends where the node reports its position, at the precision it shares; a node that shares no position gets no line.
-- **Show as heatmap** swaps the squares for a smooth glow in the same colors. Each color glows where the route passed through squares of that rating, so a spot you stood at for a while glows no brighter than one you drove past. Squares cannot be tapped while the heatmap shows.
-- **In the [AR mesh view](#ar-mesh-view)** the visible sessions are painted on the ground around you.
-- **Sessions** are listed under the switch, newest first. The eye shows or hides a session on the map, the download button exports its readings as CSV to a file you choose, and the trash deletes it.
+- **Renkler** karenin en iyi SNR değerini, oturumun kaydedildiği modem ön ayarına göre derecelendirir; sinyal ölçerin kullandığı aynı derecelendirmedir: yeşil iyi, sarı orta, turuncu zayıf, kırmızı ise güvenilmeyecek kadar zayıf. Bkz. [Sinyal ölçer nasıl çalışır](signal-meter).
+- **Bir kareye dokunun**: SNR ve RSSI değerleri, kaç okuma içerdiği, orada kaç düğüm duyulduğu ve son okumanın ne zaman geldiği görünür. Karenin üzerinden orada doğrudan duyulan her düğüme, o düğümün sinyal rengiyle çizgiler çıkar; böylece hangi düğümün hangi sokağı kapsadığını görebilirsiniz. Çizgi, düğümün konumunu bildirdiği noktada, paylaştığı hassasiyetle biter; konum paylaşmayan düğüme çizgi çekilmez.
+- **Isı haritası olarak göster** kareleri aynı renklerde yumuşak bir parıltıyla değiştirir. Her renk, rotanın o derecelendirmedeki karelerden geçtiği yerlerde parlar; bu yüzden uzun süre durduğunuz bir nokta, yalnızca geçtiğiniz bir noktadan daha parlak görünmez. Isı haritası görünürken kareye dokunulamaz.
+- **[Artırılmış gerçeklik (AR) mesh görünümünde](#ar-mesh-view)** görünen oturumlar çevrenizdeki zemine boyanır.
+- **Oturumlar** anahtarın altında, en yenisi üstte olacak şekilde listelenir. Göz simgesi bir oturumu haritada gösterir veya gizler; indirme düğmesi okumalarını seçtiğiniz bir dosyaya CSV olarak dışa aktarır; çöp kutusu oturumu siler.
 
-Recording is off until you turn it on, and stays on until you turn it off or the app shuts down, so it keeps using location while the app runs in the background. Readings are kept per radio. They stay on your device unless you export them, and they are included in a database backup. A reading is placed where the radio is: by the radio's own GPS while its last fix is under 15 seconds old, otherwise by your phone's fix if that is under 15 seconds old and accurate to 50 m, or reports no accuracy at all. A radio with a fixed position, or a GPS reporting it is standing still, is placed at that position. For a radio connected over the network the phone's location is used only while the radio reports no position of its own, since the radio may be somewhere else. With neither, nothing is logged; the line under **Record** says what is missing, with a button to grant access or open location settings. Recording is also paused while no radio is connected and for the first 15 seconds after connecting. Signal survey is on Android only.
+Kayıt, siz açana kadar kapalıdır ve siz kapatana veya uygulama kapanana kadar açık kalır; bu yüzden uygulama arka planda çalışırken de konum kullanmaya devam eder. Okumalar cihaz başına tutulur. Dışa aktarmadığınız sürece cihazınızda kalır ve bir veritabanı yedeğine dahil edilirler. Bir okuma, cihazın bulunduğu yere kaydedilir: cihazın kendi GPS'inin son konumu 15 saniyeden yeniyse onunla; değilse, 15 saniyeden yeni ve 50 m doğruluğunda olan ya da hiç doğruluk bildirmeyen telefon konumunuzla. Sabit konumu olan bir cihaz veya GPS'i olduğu yerde durduğunu bildiren bir cihaz o konumda kaydedilir. Ağ üzerinden bağlı bir cihaz için telefonun konumu yalnızca cihaz kendi konumunu bildirmiyorsa kullanılır, çünkü cihaz başka bir yerde olabilir. İkisi de yoksa hiçbir şey kaydedilmez; **Kaydet** altındaki satır neyin eksik olduğunu söyler ve erişim vermek veya konum ayarlarını açmak için bir düğme gösterir. Kayıt, hiçbir cihaz bağlı değilken ve bağlandıktan sonraki ilk 15 saniye boyunca da duraklatılır. Sinyal taraması Android, iPhone/iPad ve masaüstünde çalışır. Bilgisayarın kendi konumu yoktur; bu yüzden yalnızca bağlı cihazın GPS konumunu kullanır. Cihaz bir konum bildirene kadar **Kaydet** altındaki satır onu beklediğini söyler.
 
-## Position Sharing
+## Konum paylaşımı
 
-### Enabling Position Sharing
+### Konum paylaşımını açma
 
-Your node shares its GPS position based on:
+Düğümünüz GPS konumunu şunlara göre paylaşır:
+- **Yayın aralığı** — konumu sabit bir zamanlayıcıyla paylaşır
+- **Akıllı konum** — yalnızca yeterince uzağa gittiğinizde paylaşır; **En kısa aralık** iki yayın arasındaki en kısa süreyi, **En kısa mesafe** ise ne kadar uzaklaşmanız gerektiğini belirler
+- **Sabit konum** — GPS okuması yerine elle girdiğiniz enlemi, boylamı ve rakımı yayınlar
+- **GPS modu** — **Etkin**, **Devre dışı** veya bu donanımda **Yok**; yalnızca **Sabit konum** kapalıyken sunulur
 
-- **Broadcast Interval** — share the position on a fixed timer
-- **Smart Position** — share only once you have moved far enough; **Minimum Interval** sets the shortest gap between broadcasts and **Minimum Distance** how far you must move
-- **Fixed Position** — publish a latitude, longitude, and altitude you enter by hand instead of the GPS reading
-- **GPS Mode** — **Enabled**, **Disabled**, or **Not Present** on this hardware; offered only while **Fixed Position** is off
+Konum davranışını **Ayarlar → Cihaz yapılandırması → Konum** bölümünden yapılandırın; kaydetmek düğümü yeniden başlatır. Bağlantı yokken ekran salt okunur açılır ve değişiklik yapmadan önce bağlanmanız istenir. Tüm alan listesi için bkz. [Ayarlar — Radyo ve kullanıcı](settings-radio-user).
 
-Configure position behavior in **Settings → Device configuration → Position**, and saving it reboots the node. Without a connection the screen opens read-only, with a prompt to connect before changing anything. For the full field list, see [Settings — Radio & User](settings-radio-user).
+### Gizlilik
 
-### Privacy Considerations
+> 🔒 **Gizlilik:** Konum verisi kanalınızdaki tüm düğümlere yayınlanır. Konumunuzun paylaşılmasını istemiyorsanız **GPS modunu** **Devre dışı** yapın veya başka bir yerde bir **Sabit konum** kullanın. Konumu tam olarak belirtmeden paylaşmaya devam etmek için **Ayarlar → Kanallar** bölümünde kanalı düzenleyin, **Hassas konum** seçeneğini kapatın ve altındaki kaydırıcıyı ayarlayın; kanal bundan sonra kesin bir nokta yerine ± bir mesafeyle gösterilen yaklaşık bir alan yayınlar. Güvenli şifrelenmemiş bir kanal (bir baytlık anahtar, varsayılan anahtar veya ana kanalda ya da ana kanalı bunlardan biri olan ikincil kanalda hiç anahtar yok) hassas konum taşıyamaz: anahtar "Güvenli şekilde şifrelenmemiş kanalda kullanılamaz" yazısıyla devre dışı kalır ve kaydırıcı 15 bitte durur.
 
-> 🔒 **Privacy:** Position data is broadcast to all nodes on your channel. If you don't want your location shared, set **GPS Mode** to **Disabled**, or use a **Fixed Position** somewhere else. To keep sharing a position without pinpointing yourself, edit the channel in **Settings → Channels**, turn **Precise location** off, and set the slider beneath it — the channel then publishes an approximate area, shown as ± a distance, instead of an exact point. A channel that is not securely encrypted (a one-byte key, the default key, or no key on the primary channel or on a secondary whose primary is one of these) cannot carry precise location: the switch is disabled with "Not available on a channel that is not securely encrypted", and the slider stops at 15 bits.
+## Harita kaynakları
 
-## Map Sources
+Her sürüm, harita araç çubuğundan bir altlık seçici sunar. **Google Play** sürümleri Google'ın kendi harita türleriyle açılır; **FOSS** ve **Masaüstü** sürümleri MapLibre'nin vektör stilleriyle açılır. Altlık seçicinin aşağısında üçü de aynı raster altlıkları sunar:
 
-Every build offers a base map picker from the map toolbar. **Google Play** builds open on Google's own
-map types; **FOSS** and **Desktop** builds open on MapLibre's vector styles. Further down the base map
-picker, all three offer the same raster base maps:
+| Altlık | Notlar |
+| --- | --- |
+| Normal / Uydu / Arazi / Karma | Yalnızca Google Play — Google'ın kendi harita türleri |
+| Liberty | FOSS ve Masaüstünde varsayılan. Vektör sokak haritası |
+| Positron | Yalnızca FOSS ve Masaüstü. Düşük kontrastlı vektör harita; üzerindeki düğüm işaretçilerini okunaklı tutar |
+| Dark | Yalnızca FOSS ve Masaüstü. Koyu temalara uygun vektör harita |
+| OpenStreetMap | Klasik raster sokak karoları |
+| OpenTopoMap | Raster topografik |
+| USGS Topo / USGS Imagery | Yalnızca ABD kapsamı |
+| Esri Topo / Esri Imagery | Topografik ve uydu görüntüleri |
 
-| Base map                              | Notes                                                                                              |
-| ------------------------------------- | -------------------------------------------------------------------------------------------------- |
-| Normal / Satellite / Terrain / Hybrid | Google Play only — Google's own map types                                                          |
-| Liberty                               | Default on FOSS and Desktop. Vector street map                                     |
-| Positron                              | FOSS and Desktop only. Low-contrast vector map; keeps node markers legible over it |
-| Koyu                                  | FOSS and Desktop only. Vector map suited to dark themes                            |
-| OpenStreetMap                         | Classic raster street tiles                                                                        |
-| OpenTopoMap                           | Raster topographic                                                                                 |
-| USGS Topo / USGS Imagery              | US coverage only                                                                                   |
-| Esri Topo / Esri Imagery              | Topographic and satellite imagery                                                                  |
+Katmanlar penceresinden, herhangi bir altlığın üstünde kaplamalar açılıp kapatılabilir:
 
-Overlays can be toggled on top of any base map, from the layers sheet:
+- **Hava durumu radarı** — NOAA NEXRAD yansıtma (ABD kapsamı)
+- **Gölgeli kabartma** — çevrimiçi bir karo kaynağından arazi kabartısı, yalnızca **FOSS** ve **Masaüstü** sürümlerinde; Google Play gölgeli kabartmayı çevrimdışı indirilen araziden çizer. Bir bağlantının neden çalışmadığını anlamak için yararlıdır, çünkü LoRa menzili araziyle sınırlıdır
 
-- **Weather radar** — NOAA NEXRAD reflectivity (US coverage)
-- **Hillshade** — terrain relief from an online tile source, on **FOSS** and **Desktop** only; Google
-  Play draws hillshade from downloaded offline terrain instead. Useful for understanding why a link
-  fails, since LoRa range is limited by terrain
+### Kendi döşeme kaynağınızı ekleme
 
-### Adding your own tile source
-
-Any XYZ tile endpoint can be added as a base map, on every flavor and on desktop. Open **Manage Custom
-Tile Sources** at the foot of the base map picker and paste a URL template using `{z}`, `{x}` and `{y}`
-— plus `{s}` if the provider uses rotating subdomains. A national mapping service, for example:
+Her XYZ karo adresi bir altlık olarak eklenebilir; her sürümde ve masaüstünde. Altlık seçicinin en altındaki **Özel karo kaynaklarını yönet** penceresini açın ve `{z}`, `{x}` ve `{y}` kullanan bir URL şablonu yapıştırın; sağlayıcı dönen alt alan adları kullanıyorsa `{s}` de ekleyin. Örneğin ulusal bir harita hizmeti:
 
 ```text
 https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.pixelkarte-farbe/default/current/3857/{z}/{x}/{y}.jpeg
 ```
 
-On **Android** the template must use `https://`; plain `http://` works only for `localhost`.
+**Android**'de şablon `https://` kullanmalıdır; düz `http://` yalnızca `localhost` için çalışır.
 
-Tiles are cached on disk, so panning does not re-download what you were just looking at.
+Karolar cihazda önbelleğe alınır; bu yüzden kaydırdığınızda az önce baktığınız yerleri yeniden indirmez.
 
-On **Android**, the same screen also imports a local `.mbtiles` archive for fully offline use.
+Android'de aynı ekran, tamamen çevrimdışı kullanım için yerel bir `.mbtiles` arşivini de içe aktarır.
 
-On **FOSS** builds, select a vector base map first — Liberty, Positron, or Dark — since a download is defined
-against a vector style and **Start Download** stays disabled over a raster one. Frame the area you want on
-screen, then tap **Start Download** in the layers sheet's **Cache Manager** section: that creates a paused pack
-covering the current zoom plus two levels deeper. Press play on the pack's row to download it. While the offline
-database opens, the section shows a progress bar. If it cannot be opened, the section reads **Offline maps are
-unavailable on this device** and **Start Download** stays disabled. If the area cannot be saved, the section
-reads **Couldn't save this area for offline use**.
+**FOSS** sürümlerinde önce bir vektör altlık seçin (Liberty, Positron veya Dark); çünkü bir indirme bir vektör stiline göre tanımlanır ve raster bir altlığın üstündeyken **İndirmeyi başlat** devre dışı kalır. İstediğiniz alanı ekranda çerçeveleyin, sonra katmanlar penceresinin **Önbellek yöneticisi** bölümündeki **İndirmeyi başlat** düğmesine dokunun: bu, geçerli yakınlaştırmayı ve iki seviye daha ayrıntılıyı kapsayan duraklatılmış bir paket oluşturur. Paketin satırındaki oynat düğmesine basarak indirin. Çevrimdışı veritabanı açılırken bölüm bir ilerleme çubuğu gösterir. Açılamazsa bölüm **Çevrimdışı haritalar bu cihazda kullanılamıyor** yazar ve **İndirmeyi başlat** devre dışı kalır. Alan kaydedilemezse bölüm **Bu alan çevrimdışı kullanım için kaydedilemedi** yazar.
 
-On **Google Play**, the layers sheet's **Offline Manager** section downloads its own offline regions instead
-— water, roads and administrative boundaries extracted from the public Protomaps basemap dataset, drawn
-directly as map shapes rather than raster tiles. Frame the area you want, tap **Start Download**, and once
-it finishes turn on **Show on map** to draw it. The switch is off by default, so a download never covers up the
-live map unasked. With no network it also names the places and bodies of water in view. **Desktop** has no offline base map downloads, though the offline terrain described next
-does work there.
+**Google Play** sürümünde katmanlar penceresinin **Çevrimdışı yönetici** bölümü kendi çevrimdışı bölgelerini indirir: açık Protomaps altlık veri kümesinden alınan su, yollar ve idari sınırlar, raster karo yerine doğrudan harita şekilleri olarak çizilir. İstediğiniz alanı çerçeveleyin, **İndirmeyi başlat** düğmesine dokunun ve bittiğinde çizmek için **Haritada göster** seçeneğini açın. Anahtar varsayılan olarak kapalıdır; böylece bir indirme canlı haritayı izniniz olmadan kapatmaz. Ağ yokken de görünen yerlerin ve su kütlelerinin adlarını gösterir. **Masaüstü**'nde çevrimdışı altlık indirmeleri yoktur, ancak aşağıda anlatılan çevrimdışı arazi orada çalışır.
 
-### Offline terrain
+### Çevrimdışı arazi
 
-Hillshade and elevation contours can be downloaded for offline use as well, so a downloaded area still
-shows why a link fails when there is no network. The terrain data comes from Mapterhorn and is credited on
-the map. On **Google Play**, each downloaded region in the **Offline Manager** list has a **Download Terrain**
-button. Terrain attaches to that region and shares its storage limit, and an area too large for terrain asks
-you to zoom in or pick a smaller region. Once the terrain is downloaded, the button gives way to **Hillshade**
-and **Contours** switches, both off until you turn them on. Hillshade draws at full strength to one zoom level past
-the deepest terrain downloaded for that spot, fades to half strength at two levels past and is gone at three; contours keep drawing.
-On **Google Play**, turning on **Hillshade** also offers **Shade Valleys**, off by default, which darkens valleys and
-gorges by how little sky they see, whichever way they face the light. On **FOSS** and **Desktop** builds, the layers sheet
-has an **Offline Terrain** section of its own: frame the area, tap **Start Download**, and the hillshade and
-contours draw automatically from then on, whenever the downloaded area is in view.
+Gölgeli kabartma ve yükseklik eşi çizgileri de çevrimdışı kullanım için indirilebilir; böylece indirilen bir alan ağ olmadığında bile bir bağlantının neden çalışmadığını gösterir. Arazi verisi Mapterhorn'dan gelir ve haritada belirtilir. **Google Play** sürümünde **Çevrimdışı yönetici** listesindeki her indirilmiş bölgenin bir **Araziyi indir** düğmesi vardır. Arazi o bölgeye bağlanır ve onun depolama sınırını paylaşır; arazi için fazla büyük bir alan sizden yakınlaştırmanızı veya daha küçük bir bölge seçmenizi ister. Arazi indirildikten sonra düğme yerini **Gölgeli kabartma** ve **Eş yükselti eğrileri** anahtarlarına bırakır; ikisi de siz açana kadar kapalıdır. Gölgeli kabartma, o nokta için indirilen en derin araziden bir yakınlaştırma seviyesi ötesine kadar tam güçte çizilir, iki seviye ötesinde yarıya iner ve üç seviyede kaybolur; eş yükselti eğrileri çizilmeye devam eder. **Google Play** sürümünde **Gölgeli kabartma** açıldığında **Vadileri gölgelendir** seçeneği de sunulur (varsayılan kapalı); bu, vadileri ve geçitleri ışığın hangi yöne düştüğüne bakmadan, gökyüzünü ne kadar az gördüklerine göre karartır. **FOSS** ve **Masaüstü** sürümlerinde katmanlar penceresinin kendi **Çevrimdışı arazi** bölümü vardır: alanı çerçeveleyin, **İndirmeyi başlat** düğmesine dokunun; bundan sonra indirilen alan ekranda göründüğünde gölgeli kabartma ve eş yükselti eğrileri kendiliğinden çizilir.
 
-On **Google Play**, the **Offline Manager** section also has **Download Terrain Automatically**, on by default. Once you have opened the 3D map or the terrain table on a phone, it keeps terrain for your mesh's area, listed as **3D map area**, and grows it while the app is open. It downloads over mobile data too, so turn it off on a metered plan.
+### Çevrimdışıyken kullanım
 
-### Going offline
+Cihazın ağ bağlantısı olmadığında harita üzerinde **Çevrimdışı — önbelleğe alınmış harita verisi gösteriliyor** yazan bir hap belirir. **Google Play** sürümlerinde, bir yerel `.mbtiles` arşivi içe aktarmışsanız, ağ kesildiği anda harita ona kendiliğinden geçer; hatırlamanız gereken bir anahtar yoktur. Yeniden bağlandığınızda, bu arada kendiniz başka bir altlık seçmediyseniz, haritaya geri döner. **FOSS** sürümlerinde indirilmiş bir çevrimdışı alan kendi başına çizilmeye devam eder; hap orada yalnızca bilgi amaçlıdır. **Masaüstü** çevrimdışı arazi indirir ama altlık paketi indirmez; bu yüzden hap orada da yalnızca bilgi amaçlıdır.
 
-A pill reading **Offline — showing cached map data** appears over the map whenever the device has no network connection. On **Google Play**
-builds, if you've imported a local `.mbtiles` archive, the map switches to it automatically the moment the
-network drops — no toggle to remember — and switches back once you're reconnected, as long as you haven't
-picked a different base map yourself in between. On **FOSS** builds, a downloaded offline area keeps rendering on
-its own; the pill is purely informational there. **Desktop** downloads offline terrain but no base-map
-packs, so the pill is informational there too.
+## İlgili konular
 
-## Related Topics
+- [Düğümler](nodes) — düğüm listenizi görüntüleyin ve süzün
+- [Düğüm ölçümleri](node-metrics) — tek tek düğümler için sinyal kalitesi ve konum geçmişi
+- [Yerel mesh keşfi](discovery) — mesh yapısını anlamak için atlama izleme ve komşu bilgisi
+- [Birimler ve yerel ayar](units-and-locale) — mesafe ve koordinat gösterim biçimleri
 
-- [Nodes](nodes) — view and filter your node list
-- [Node Metrics](node-metrics) — signal quality and position history for individual nodes
-- [Local Mesh Discovery](discovery) — traceroute and neighbor info for understanding mesh topology
-- [Units & Locale](units-and-locale) — distance and coordinate display formats
+## Yayılım katmanı
+
+Harita katmanları ayarlarında bir **Yayılım (hava durumu tahmini)** bölümü vardır: renkli bir katman, hava durumunun radyo bandınızın menzilini nerede uzattığını gösterir. Tür seçimi, saydamlık kaydırıcısı, bir saat kaydırıcısı (24 saatlik tahmin) ve otomatik yenileme içerir. Açıklama: [MT_SW özellikleri](mt-sw-features). Veri: Open-Meteo.com (CC BY 4.0). Tahmin **alanlar** için indirilir: birkaç tane ekleyebilirsiniz (en fazla 8), daha küçük, daha büyük, daha çok veya daha az ayrıntılı (**Bu görünüm için alan ekle**, ayrıntı seçeneğiyle: normal, ayrıntılı, çok ayrıntılı). Alanlar üst üste gelebilir; geldiklerinde daha ince ızgaraya sahip olan üstte çizilir. Her alana bir ad verilebilir (eklerken bir ad alanı; adsızlar "Alan 1, 2…" olarak anılır) ve birkaçı varsa ana hatları haritada çizilir. Her alan kendi çöp kutusu düğmesiyle ayrı ayrı kaldırılır; **Tüm alanları güncelle** hepsini aynı anda, her biri kendi sınırları içinde indirir. Alanlar cihazda kaydedilir; otomatik yenileme, en eski tahmin birkaç saat olduğunda hepsini birlikte günceller.

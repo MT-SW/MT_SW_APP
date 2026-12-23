@@ -1,6 +1,6 @@
 ---
-title: Desktop App
-parent: User Guide
+title: Masaüstü Uygulaması
+parent: Kullanım Kılavuzu
 nav_order: 14
 last_updated: 2026-12-22
 description: Install and use the MT_SW Desktop app on Linux, macOS, and Windows — connections, feature parity, and keyboard shortcuts.
@@ -12,124 +12,124 @@ aliases:
   - jvm
 ---
 
-# Desktop App
+# Masaüstü Uygulaması
 
-This page covers installing the MT_SW desktop app, connecting a node, and how it differs from Android. The desktop app shares its core codebase with Android via Kotlin Multiplatform, so most features work identically across Linux, macOS, and Windows.
+Bu sayfa MT_SW masaüstü uygulamasının kurulumunu, bir düğüme bağlanmayı ve uygulamanın Android'den nasıl farklı olduğunu anlatır. Masaüstü uygulaması çekirdek kodunu Kotlin Multiplatform üzerinden Android ile paylaşır; bu yüzden çoğu özellik Linux, macOS ve Windows'ta aynı çalışır.
 
-## Installation
+## Kurulum
 
 ### Linux
 
-- Download the `.deb`, `.rpm`, or `.AppImage` package from the [releases page](https://github.com/meshtastic/Meshtastic-Android/releases). Each comes in an x86_64 and an arm64 (aarch64) build.
-- The `.deb` recommends the `fonts-noto-color-emoji` package. Emoji are drawn from the system's fonts, so on a minimal desktop without a color emoji font, such as Raspberry Pi OS, install it or emoji show as boxes. The `.rpm` and `.AppImage` carry no such recommendation.
-- The AppImage carries its own update information, so AppImageUpdate and other zsync-based updaters can update it in place to the latest production release.
-- Or install from Flathub: `flatpak install flathub org.meshtastic.MeshtasticDesktop`
-- Or build from source using `./kotlin run -m desktopApp`
+- `.deb`, `.rpm` veya `.AppImage` paketini [sürüm sayfasından](https://github.com/meshtastic/Meshtastic-Android/releases) indirin. Her biri x86_64 ve arm64 (aarch64) sürümleriyle gelir.
+- `.deb` paketi `fonts-noto-color-emoji` paketini önerir. Emoji'ler sistemin yazı tiplerinden çizilir; bu yüzden renkli emoji yazı tipi olmayan sade bir masaüstünde (ör. Raspberry Pi OS) onu kurun, yoksa emoji'ler kutu olarak görünür. `.rpm` ve `.AppImage` böyle bir öneri taşımaz.
+- AppImage kendi güncelleme bilgisini taşır; böylece AppImageUpdate ve zsync tabanlı diğer güncelleyiciler onu en son üretim sürümüne yerinde güncelleyebilir.
+- Veya Flathub'dan kurun: `flatpak install flathub org.meshtastic.MeshtasticDesktop`
+- Veya kaynak kodundan derleyin: `./kotlin run -m desktopApp`
 
 ### macOS
 
-- Download the `.dmg` package from the [releases page](https://github.com/meshtastic/Meshtastic-Android/releases). It is built for Apple silicon only.
-- Or build from source
+- `.dmg` paketini [sürüm sayfasından](https://github.com/meshtastic/Meshtastic-Android/releases) indirin. Yalnızca Apple silikon için derlenmiştir.
+- Veya kaynak kodundan derleyin
 
 ### Windows
 
-- Download the `.msi` or `.exe` installer from the [releases page](https://github.com/meshtastic/Meshtastic-Android/releases). Both are x64 builds.
-- Or build from source
+- `.msi` veya `.exe` kurulum dosyasını [sürüm sayfasından](https://github.com/meshtastic/Meshtastic-Android/releases) indirin. İkisi de x64 sürümüdür.
+- Veya kaynak kodundan derleyin
 
-## Connecting your node
+## Düğümünüzü bağlama
 
-All three transports live on the **Connect** tab, the same as on Android. Pick one with the transport selector. See [Connections](connections) for the full walkthrough.
+Üç bağlantı türünün hepsi, Android'deki gibi **Bağlan** sekmesinde bulunur. Taşıma seçiciyle birini seçin. Tam anlatım için bkz. [Bağlantılar](connections).
 
-### USB Serial (Primary)
+### USB seri (birincil)
 
-The most reliable connection method on desktop:
+Masaüstünde en güvenilir bağlantı yöntemi:
 
-Connect your node by USB, select **USB** in the transport selector, and click the node's serial port in the list. The list refreshes on its own as ports appear and disappear.
+Düğümünüzü USB ile bağlayın, taşıma seçicide **USB**'yi seçin ve listedeki düğümün seri bağlantı noktasına tıklayın. Liste, bağlantı noktaları göründükçe ve kaybolduklarında kendiliğinden yenilenir.
 
 ### TCP/IP
 
-For network-connected nodes, select **Network** in the transport selector, then either:
+Ağa bağlı düğümler için taşıma seçicide **Ağ**'ı seçin, sonra şunlardan birini yapın:
 
-1. Turn on **Scan for network devices** and click a node the scan finds, or
-2. Click **Add device manually…** and enter the node's IP address or hostname and port (default: `4403`).
+1. **Ağ cihazlarını tara**'yı açın ve tarama bulduğu bir düğüme tıklayın veya
+2. **Cihazı elle ekle…** düğmesine tıklayın ve düğümün IP adresini ya da ana bilgisayar adını ve bağlantı noktasını girin (varsayılan: `4403`).
 
 ### Bluetooth (BLE)
 
-Bluetooth Low Energy is supported on desktop via the [Kable](https://github.com/JuulLabs/kable) library:
+Bluetooth Low Energy masaüstünde [Kable](https://github.com/JuulLabs/kable) kütüphanesi üzerinden desteklenir:
 
-1. Ensure your system has a Bluetooth adapter, and select **Bluetooth** in the transport selector.
-2. Click **Scan for Bluetooth devices**, then select your node from the list.
+1. Sisteminizde bir Bluetooth adaptörü olduğundan emin olun ve taşıma seçicide **Bluetooth**'u seçin.
+2. **Bluetooth cihazlarını tara**'ya tıklayın, sonra listeden düğümünüzü seçin.
 
-## Feature Parity
+## Özellik eşdeğerliği
 
-| Feature                                               | Android | Desktop | Notes                                                                                                                                                                                                                                           |
-| ----------------------------------------------------- | ------- | ------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Messaging                                             | ✓       | ✓       | Full parity                                                                                                                                                                                                                                     |
-| Node List                                             | ✓       | ✓       | Full parity                                                                                                                                                                                                                                     |
-| Harita                                                | ✓       | ✓       | Interactive MapLibre map, with base map and overlay pickers and custom tile sources. Offline terrain (hillshade and contours) can be downloaded; offline base-map packs and local `.mbtiles` archives cannot |
-| Map layers (`.kml`/`.kmz`/GeoJSON) | ✓       | ✓       | Same layer store and sheet as Android; imported files draw on the desktop map                                                                                                                                                                   |
-| Site Planner                                          | ✓       | ✓       | Computes the coverage estimate in the app and adds it to the map as a layer, as on Android                                                                                                                                                      |
-| Ayarlar                                               | ✓       | ✓       | Full parity                                                                                                                                                                                                                                     |
-| Bluetooth (BLE)                    | ✓       | ✓       | Via Kable on desktop                                                                                                                                                                                                                            |
-| Firmware Update                                       | ✓       | ✓       | In-app USB, BLE, and Wi-Fi (ESP32) update work the same as Android. The USB maintenance flow — nRF52/RP2040 factory erase and bootloader upgrade — is Android-only                                           |
-| Notifications                                         | ✓       | ✓       | Native OS notifications                                                                                                                                                                                                                         |
-| Widgets                                               | ✓       | ✗       | Android-only                                                                                                                                                                                                                                    |
-| AI Assistant (Chirpy)              | ✓\*     | ✗       | Google flavor Android only                                                                                                                                                                                                                      |
-| App Functions (system AI)          | ✓†      | ✗       | Google flavor Android only                                                                                                                                                                                                                      |
+| Özellik | Android | Masaüstü | Notlar |
+|---------|---------|---------|-------|
+| Mesajlaşma | ✓ | ✓ | Tam eşdeğerlik |
+| Düğüm listesi | ✓ | ✓ | Tam eşdeğerlik |
+| Harita | ✓ | ✓ | Altlık ve kaplama seçicileri ile özel karo kaynakları olan etkileşimli MapLibre haritası. Çevrimdışı arazi (gölgeli kabartma ve eş yükselti eğrileri) indirilebilir; çevrimdışı altlık paketleri ve yerel `.mbtiles` arşivleri indirilemez |
+| Harita katmanları (`.kml`/`.kmz`/GeoJSON) | ✓ | ✓ | Android ile aynı katman deposu ve pencere; içe aktarılan dosyalar masaüstü haritasında çizilir |
+| Saha Planlayıcı | ✓ | ✓ | Kapsama tahminini uygulama içinde hesaplar ve Android'deki gibi haritaya bir katman olarak ekler |
+| Ayarlar | ✓ | ✓ | Tam eşdeğerlik |
+| Bluetooth (BLE) | ✓ | ✓ | Masaüstünde Kable üzerinden |
+| Firmware güncellemesi | ✓ | ✓ | Uygulama içi USB, BLE ve Wi-Fi (ESP32) güncellemesi Android ile aynı çalışır. USB bakım akışı — nRF52/RP2040 fabrika silme ve önyükleyici yükseltmesi — yalnızca Android'de vardır |
+| Bildirimler | ✓ | ✓ | Yerel işletim sistemi bildirimleri |
+| Pencere öğeleri (widget) | ✓ | ✗ | Yalnızca Android |
+| Yapay zekâ asistanı (Chirpy) | ✓* | ✗ | Yalnızca Google sürümü Android |
+| Uygulama İşlevleri (sistem yapay zekâsı) | ✓† | ✗ | Yalnızca Google sürümü Android |
 
-\*Chirpy AI requires Android 14+ on Google flavor builds with supported hardware.
+*Chirpy yapay zekâsı, desteklenen donanımlı Google sürüm yapılarında Android 14 veya üzerini gerektirir.
 
-†App Functions exposes app actions to the Android system AI on Google flavor builds. See [App Functions](app-functions).
+†Uygulama İşlevleri, Google sürüm yapılarında uygulama eylemlerini Android sistem yapay zekâsına açar. Bkz. [Uygulama İşlevleri](app-functions).
 
-## UI Differences
+## Arayüz farkları
 
-The desktop app uses the same Compose Multiplatform UI with adaptations for larger screens and desktop interaction.
+Masaüstü uygulaması aynı Compose Multiplatform arayüzünü kullanır; daha büyük ekranlara ve masaüstü etkileşimine uyarlanmıştır.
 
-### Keyboard Shortcuts
+### Klavye kısayolları
 
-Shortcuts use **⌘** (Command) on macOS and **Ctrl** on Windows and Linux. (The Super / Windows key is not bound.)
+Kısayollarda macOS'ta **⌘** (Command), Windows ve Linux'ta **Ctrl** kullanılır. (Super / Windows tuşu atanmamıştır.)
 
-| Shortcut     | Action                 |
-| ------------ | ---------------------- |
-| **⌘/Ctrl+Q** | Quit the app           |
-| **⌘/Ctrl+,** | Open Settings          |
-| **⌘/Ctrl+1** | Switch to Messages tab |
-| **⌘/Ctrl+2** | Switch to Nodes tab    |
-| **⌘/Ctrl+3** | Switch to Map tab      |
-| **⌘/Ctrl+4** | Switch to Connect tab  |
-| **⌘/Ctrl+/** | Open About             |
+| Kısayol | Eylem |
+|----------|--------|
+| **⌘/Ctrl+Q** | Uygulamadan çık |
+| **⌘/Ctrl+,** | Ayarlar'ı aç |
+| **⌘/Ctrl+1** | Mesajlar sekmesine geç |
+| **⌘/Ctrl+2** | Düğümler sekmesine geç |
+| **⌘/Ctrl+3** | Harita sekmesine geç |
+| **⌘/Ctrl+4** | Bağlan sekmesine geç |
+| **⌘/Ctrl+/** | Hakkında'yı aç |
 
-### Window & System Tray
+### Pencere ve sistem tepsisi
 
-- **Window resizing** — responsive layout adapts to window dimensions
-- **System tray** — closing the window minimizes to the system tray for background mesh operation, provided the tray icon can be clicked to bring the window back. On Linux that needs a desktop environment with a StatusNotifierItem tray. Where there is no such tray, closing quits the app instead
-- **Tray menu** — right-click the tray icon for **Show MT_SW** or **Quit**. While a node is connected, the menu also shows its name, unread messages and battery level
-- **Unread count** — on macOS, the Dock icon shows how many messages are unread
-- **More windows** — **Window → Open Map in New Window** opens the map in a window of its own, and **Open in panel** at the top of a conversation or a node's details does the same for that screen
-- **Pinned boards** — **Window → Pin board** pins **Telemetry**, **Node Tracker** or **Trace Route** as a small window that stays on top of other apps. Buttons along its top turn **Always on top** off, step the opacity down to 40%, and close it
-- **Remembered layout** — windows and boards that are open when you quit come back where they were at the next start
-- **Sleep** — the computer stays awake during a firmware update, and during a mesh discovery scan that is set to keep the device awake, for as long as the scan screen stays open
-- **Mouse interaction** — hover states and standard desktop navigation
+- **Pencere boyutlandırma** — duyarlı düzen pencere boyutuna uyum sağlar
+- **Sistem tepsisi** — pencereyi kapatmak, mesh işlemlerinin arka planda sürmesi için sistem tepsisine küçültür; tepsi simgesine tıklanarak pencerenin geri getirilebilmesi şartıyla. Linux'ta bunun için bir StatusNotifierItem tepsisi olan bir masaüstü ortamı gerekir. Böyle bir tepsi yoksa kapatma uygulamadan çıkar
+- **Tepsi menüsü** — **MT_SW'yi göster** veya **Çık** için tepsi simgesine sağ tıklayın. Bir düğüm bağlıyken menüde ayrıca onun adı, okunmamış mesajları ve pil seviyesi görünür
+- **Okunmamış sayısı** — macOS'ta Dock simgesi kaç mesajın okunmadığını gösterir
+- **Daha fazla pencere** — **Pencere → Haritayı yeni pencerede aç** haritayı kendi penceresinde açar; bir sohbetin veya düğümün ayrıntılarının üstündeki **Panelde aç** aynısını o ekran için yapar
+- **Sabitlenmiş panolar** — **Pencere → Pano sabitle**, **Telemetri**, **Düğüm izleyici** veya **Rota izleme**'yi diğer uygulamaların üstünde kalan küçük bir pencere olarak sabitler. Üstündeki düğmeler **Her zaman üstte** seçeneğini kapatır, saydamlığı %40'a kadar düşürür ve pencereyi kapatır
+- **Hatırlanan düzen** — uygulamayı kapattığınızda açık olan pencereler ve panolar bir sonraki açılışta kaldıkları yerde geri gelir
+- **Uyku** — bilgisayar bir firmware güncellemesi sırasında ve cihazı uyanık tutmak üzere ayarlanmış bir mesh keşif taramasında, tarama ekranı açık kaldığı sürece uyanık kalır
+- **Fare etkileşimi** — üzerine gelme durumları ve standart masaüstü gezinmesi
 
-### Notification Preferences
+### Bildirim tercihleri
 
-The desktop app provides in-app toggles for controlling which notifications are shown. Find them in the **App Notifications** section of the Settings screen: **Direct message notifications**, **New node notifications**, **Low battery notifications**, **Reaction notifications**, and **Waypoint notifications**.
+Masaüstü uygulaması hangi bildirimlerin gösterileceğini denetlemek için uygulama içi anahtarlar sunar. Bunları Ayarlar ekranındaki **Uygulama bildirimleri** bölümünde bulursunuz: **Doğrudan mesaj bildirimleri**, **Yeni düğüm bildirimleri**, **Düşük pil bildirimleri**, **Tepki bildirimleri**, **İşaretçi bildirimleri**, **Düğüm bekçisi (bir düğüm sessiz)**, **Alarm bildirimleri** (zilli mesajlar), **Radyodan bildirimler** ve **Güncelleme bildirimleri**.
 
-## Built-in Documentation Browser
+## Yerleşik belge tarayıcısı
 
-The desktop app includes a built-in documentation browser for quick access to help content without leaving the app.
+Masaüstü uygulaması, yardım içeriğine uygulamadan çıkmadan hızlıca bakmak için yerleşik bir belge tarayıcısı içerir.
 
-![Docs browser with table of contents](../../assets/screenshots/docs-browser_toc.png)
+![İçindekiler tablosu olan belge tarayıcısı](../../assets/screenshots/docs-browser_toc.png)
 
-The browser searches page titles and keywords across all documentation:
+Tarayıcı, tüm belgelerdeki sayfa başlıklarında ve anahtar kelimelerde arama yapar:
 
-![Searching the docs browser](../../assets/screenshots/docs-browser_search.png)
+![Belge tarayıcısında arama](../../assets/screenshots/docs-browser_search.png)
 
-Individual doc pages render with full formatting:
+Tek tek belge sayfaları tam biçimlendirmeyle gösterilir:
 
-![A documentation page](../../assets/screenshots/docs-browser_page.png)
+![Bir belge sayfası](../../assets/screenshots/docs-browser_page.png)
 
-## Building from Source
+## Kaynak koddan derleme
 
 ```shell
 git clone https://github.com/meshtastic/Meshtastic-Android.git
@@ -137,25 +137,23 @@ cd Meshtastic-Android
 ./kotlin run -m desktopApp
 ```
 
-Requirements:
+Gereksinimler:
+- JDK için kurulacak bir şey yok: `./kotlin` sarmalayıcısı Kotlin Toolchain'i indirir ve kendi JDK'sını hazırlar
+- Yalnızca masaüstü derlemeleri için Android SDK gerekmez
 
-- Nothing to install for the JDK: the `./kotlin` wrapper downloads the Kotlin Toolchain and provisions its own JDK
-- No Android SDK required for desktop-only builds
+## Bilinen sınırlamalar
 
-## Known Limitations
+- Çevrimdışı altlık indirmeleri ve yerel `.mbtiles` arşivleri masaüstünde kullanılamaz. Çevrimdışı arazi kullanılabilir — bkz. [Harita ve İşaretçiler](map-and-waypoints).
+- `.kml`/`.kmz`/GeoJSON katmanı içe aktarma çalışır — bkz.
+  [Harita ve İşaretçiler](map-and-waypoints#map-layers). Özel ağ karo kaynakları da çalışır —
+  bkz. [Harita ve İşaretçiler](map-and-waypoints#adding-your-own-tile-source)
+- USB bakım akışı — nRF52/RP2040 fabrika silme ve önyükleyici yükseltmesi — yalnızca Android'dedir; masaüstü uygulaması bunu sunmaz. Bunun yerine [Web Flasher](https://flasher.meshtastic.org) kullanın
+- Bazı Android'e özgü özellikler (pencere öğeleri, belirli bildirim kanalları) kullanılamaz
+- Düşük donanımlı makinelerde Compose Desktop'ta performans değişebilir. Uygulama, makinenin RAM'inin %90'ına kadar yığın belleği kullanabilir (asistanın modeli ve haritalar yer ister); JVM yalnızca gerçekten kullandığını alır
+- Masaüstünde BLE eşleştirmesi (bağlama) desteklenmez (eşleştirme bağlama olmadan çalışır)
 
-- Offline base-map downloads and local `.mbtiles` archives are not available on desktop. Offline terrain is — see [Map & Waypoints](map-and-waypoints).
-- `.kml`/`.kmz`/GeoJSON layer import works — see
-  [Map & Waypoints](map-and-waypoints#map-layers). Custom network tile sources work
-  too — see [Map & Waypoints](map-and-waypoints#adding-your-own-tile-source)
-- The USB maintenance flow — nRF52/RP2040 factory erase and bootloader upgrade — is Android-only, and the
-  desktop app does not offer it. Use the [Web Flasher](https://flasher.meshtastic.org) instead
-- Some Android-specific features (widgets, specific notification channels) are unavailable
-- Performance may vary on low-spec hardware running Compose Desktop. The JVM sizes the heap itself, at most a quarter of the machine's RAM, so a small board gets a small heap and a large mesh slows it down
-- BLE bonding is not supported on desktop (pairing works without bonding)
+## İlgili konular
 
-## Related Topics
-
-- [Connections](connections) — connection methods overview
-- [Firmware Updates](firmware) — in-app USB, BLE, and Wi-Fi update all work the same as on Android
-- [Map & Waypoints](map-and-waypoints) — base maps, layers, custom tile sources, and what the desktop map does not do
+- [Bağlantılar](connections) — bağlantı yöntemlerine genel bakış
+- [Firmware güncellemeleri](firmware) — uygulama içi USB, BLE ve Wi-Fi güncellemesi Android'deki gibi çalışır
+- [Harita ve İşaretçiler](map-and-waypoints) — altlıklar, katmanlar, özel karo kaynakları ve masaüstü haritasının yapmadıkları

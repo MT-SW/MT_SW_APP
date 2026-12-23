@@ -1,6 +1,6 @@
 ---
-title: Units, Measurement & Locale
-parent: User Guide
+title: Birimler, ölçüler ve yerel ayar
+parent: Kullanım Kılavuzu
 nav_order: 16
 last_updated: 2026-10-21
 description: How the app formats temperature, distance, speed, and other measurements based on your device locale.
@@ -12,155 +12,155 @@ aliases:
   - imperial
 ---
 
-# Units, Measurement & Locale
+# Birimler, ölçüler ve yerel ayar
 
-The MT_SW app automatically displays temperatures, distances, speeds, and times in the units your device is configured to use. If your device's settings can't express the units you want, an in-app **Units** setting overrides them.
+MT_SW uygulaması sıcaklıkları, mesafeleri, hızları ve zamanları, cihazınızın kullanmak üzere ayarlandığı birimlerle otomatik olarak gösterir. Cihazınızın ayarları istediğiniz birimleri ifade edemiyorsa, uygulama içindeki **Birimler** ayarı bunların yerini alır.
 
-## How It Works
+## Nasıl çalışır
 
-MT_SW nodes always transmit data in **metric units** (meters, °C, m/s, hPa, etc.). When the app receives this data, it converts and displays values in whatever unit system your device's locale specifies.
+Mesh düğümleri verileri her zaman **metrik birimlerle** (metre, °C, m/s, hPa vb.) iletir. Uygulama bu verileri aldığında, değerleri cihazınızın yerel ayarının belirlediği birim sisteminde dönüştürüp gösterir.
 
-On Android, your measurement preferences are determined by your system **Language & Region** settings. On Desktop (JVM), the app uses the JVM's default `Locale`.
+Android'de ölçü tercihleriniz sistemin **Dil ve bölge** ayarlarına göre belirlenir. Masaüstünde (JVM) uygulama JVM'nin varsayılan `Locale` değerini kullanır.
 
-Units follow your device's **region**, not the display language. Plain languages — like **English** in the app's own Language setting or Android's per-app language — keep the region your device is set to. A choice that names a region of its own, like **English (Canada)**, overrides it and brings that region's units with it. On Android 16+, the system-wide **Measurement system** preference overrides the region for distance, speed, and the other measurements — but not for temperature, which keeps following the region.
+Birimler uygulamanın görüntüleme dilini değil, cihazınızın **bölgesini** izler. Uygulamanın kendi Dil ayarındaki **İngilizce** ya da Android'in uygulama başına dil seçimi gibi düz diller, cihazınızda ayarlı olan bölgeyi korur. **İngilizce (Kanada)** gibi kendi bölgesini adlandıran bir seçim ise bunun yerine geçer ve o bölgenin birimlerini de beraberinde getirir. Android 16 ve üzerinde, sistem genelindeki **Ölçü sistemi** tercihi mesafe, hız ve diğer ölçümler için bölgenin yerine geçer — ama sıcaklık için geçmez; sıcaklık bölgeyi izlemeye devam eder.
 
-> 💡 **Tip:** By default there is nothing to configure — change your system measurement preferences and every screen in MT_SW updates automatically. If your device offers no working region or measurement setting (some manufacturer builds don't), set **Settings → Units** in the app instead.
+> 💡 **İpucu:** Varsayılan olarak yapılandırılacak bir şey yoktur — sistem ölçü tercihlerinizi değiştirin, MT_SW'deki her ekran otomatik olarak güncellenir. Cihazınız çalışan bir bölge ya da ölçü ayarı sunmuyorsa (bazı üretici sürümlerinde böyledir), bunun yerine uygulamada **Ayarlar → Birimler** seçeneğini ayarlayın.
 
-## The node's own screen is separate
+## Düğümün kendi ekranı ayrıdır
 
-**Settings → Device configuration → Display → Display Units** configures the screen on the node, not the app. The **12 Hour Clock** setting does too, and both apply to the node's display only. Temperature on that screen has its own setting, **Display Fahrenheit**, on the node's Telemetry module. See the [Telemetry module reference](https://meshtastic.org/docs/configuration/module/telemetry#display-fahrenheit) on meshtastic.org.
+**Ayarlar → Cihaz yapılandırması → Ekran → Ekran birimleri**, uygulamayı değil düğümün ekranını yapılandırır. **12 saat saat** ayarı da aynısını yapar ve ikisi de yalnızca düğümün ekranına uygulanır. Bu ekrandaki sıcaklığın kendi ayarı vardır, **Fahrenheit göster**, düğümün Telemetri modülünde. Bkz. meshtastic.org üzerindeki [Telemetri modülü başvurusu](https://meshtastic.org/docs/configuration/module/telemetry#display-fahrenheit).
 
-If your node list shows miles while the node's screen shows kilometers, this is why: the two are set in different places. Changing the node's setting never alters what the app displays. See the [Display Config](https://meshtastic.org/docs/configuration/radio/display) guide on meshtastic.org for the device-side options.
+Düğüm listeniz mil gösterirken düğümün ekranı kilometre gösteriyorsa, nedeni budur: ikisi farklı yerlerde ayarlanır. Düğümün ayarını değiştirmek uygulamanın gösterdiklerini asla değiştirmez. Cihaz tarafındaki seçenekler için meshtastic.org üzerindeki [Ekran yapılandırması](https://meshtastic.org/docs/configuration/radio/display) rehberine bakın.
 
 ## Sıcaklık
 
-Temperature values from environment sensors are transmitted as **°C** and displayed based on your device's temperature unit preference.
+Çevre sensörlerinden gelen sıcaklık değerleri **°C** olarak iletilir ve cihazınızın sıcaklık birimi tercihine göre gösterilir.
 
-![Environment metrics with temperature](../../assets/screenshots/nodes_environment_metrics.png)
+![Sıcaklık içeren çevre ölçümleri](../../assets/screenshots/nodes_environment_metrics.png)
 
-| Your Setting | You See |
-| ------------ | ------- |
-| Celsius      | 22°C    |
-| Fahrenheit   | 72°F    |
+| Ayarınız | Gördüğünüz |
+|---|---|
+| Santigrat | 22°C |
+| Fahrenheit | 72°F |
 
-This affects all temperature displays throughout the app: node environment telemetry, soil temperature, dew point, and telemetry chart axes.
+Bu, uygulamanın her yerindeki tüm sıcaklık gösterimlerini etkiler: düğümün çevre telemetrisi, toprak sıcaklığı, çiğ noktası ve telemetri grafiklerinin eksenleri.
 
-Temperature follows your locale's **temperature preference**, independent of the distance system. Locales that mix systems work correctly — a UK phone shows miles for distance but **°C** for temperature. On Android 14+, the **Temperature** regional preference (Settings → System → Languages → Regional preferences) overrides the locale default.
+Sıcaklık, yerel ayarınızın **sıcaklık tercihini** izler; mesafe sisteminden bağımsızdır. Karışık sistemler kullanan yerel ayarlar doğru çalışır — bir İngiltere telefonu mesafe için mil, sıcaklık için **°C** gösterir. Android 14 ve üzerinde, **Sıcaklık** bölgesel tercihi (Ayarlar → Sistem → Diller → Bölgesel tercihler) yerel ayarın varsayılanının yerine geçer.
 
-## Distance & Altitude
+## Mesafe ve yükseklik
 
-Distances between nodes and GPS altitudes are transmitted as **meters** and automatically scaled and converted.
+Düğümler arasındaki mesafeler ve GPS yükseklikleri **metre** olarak iletilir ve otomatik olarak ölçeklenir ve dönüştürülür.
 
-![Distance info display](../../assets/screenshots/nodes_distance_info.png)
+![Mesafe bilgisi gösterimi](../../assets/screenshots/nodes_distance_info.png)
 
-| Your Setting                     | Small Distance | Large Distance         | Rakım    |
-| -------------------------------- | -------------- | ---------------------- | -------- |
-| Metric                           | 350 m          | 2.5 km | 1,200 m  |
-| Imperial (US) | 1,148 ft       | 1.6 mi | 3,937 ft |
+| Ayarınız | Kısa mesafe | Uzun mesafe | Yükseklik |
+|---|---|---|---|
+| Metrik | 350 m | 2,5 km | 1.200 m |
+| Emperyal (ABD) | 1.148 ft | 1,6 mi | 3.937 ft |
 
-The app uses natural scaling — short distances stay in meters or feet, while longer distances switch to kilometers or miles automatically.
+Uygulama doğal ölçeklendirme kullanır — kısa mesafeler metre ya da feet olarak kalır, uzun mesafeler otomatik olarak kilometreye ya da mile geçer.
 
-### Where these appear
+### Bunların göründüğü yerler
 
-- **Node list** — distance and bearing to each node
-- **Node detail** — altitude, distance from your position
-- **Map** — waypoint distances, traceroute hop distances
-- **Compass** — distance to selected node
+- **Düğüm listesi** — her düğüme olan mesafe ve yön
+- **Düğüm ayrıntısı** — yükseklik, konumunuza olan mesafe
+- **Harita** — nokta mesafeleri, rota izleme atlama mesafeleri
+- **Pusula** — seçili düğüme olan mesafe
 
-## Speed
+## Hız
 
-GPS ground speed is displayed in your locale's preferred speed unit.
+GPS yer hızı, yerel ayarınızın tercih ettiği hız biriminde gösterilir.
 
-| Your Setting                     | You See |
-| -------------------------------- | ------- |
-| Metric                           | 12 km/h |
-| Imperial (US) | 7 mph   |
+| Ayarınız | Gördüğünüz |
+|---|---|
+| Metrik | 12 km/s |
+| Emperyal (ABD) | 7 mph |
 
-## Rüzgar
+## Rüzgâr
 
-Wind speed, gust and lull are transmitted by the sensor as **m/s** and converted for display — the app shows the unit weather forecasts use in your region, not the raw sensor unit.
+Rüzgâr hızı, savrulma ve durulma sensör tarafından **m/s** olarak iletilir ve gösterim için dönüştürülür — uygulama, hava tahminlerinin bölgenizde kullandığı birimi gösterir, sensörün ham birimini değil.
 
-| Your Setting                     | You See                   |
-| -------------------------------- | ------------------------- |
-| Metric                           | 18.0 km/h |
-| Imperial (US) | 11.2 mph  |
+| Ayarınız | Gördüğünüz |
+|---|---|
+| Metrik | 18,0 km/s |
+| Emperyal (ABD) | 11,2 mph |
 
-All three read in the same unit wherever they appear: the Node Detail environment section, the Environment Telemetry log, and the charts.
+Üçü de göründükleri her yerde aynı birimle okunur: Düğüm ayrıntısındaki çevre bölümü, Çevre telemetri günlüğü ve grafikler.
 
 ## Ağırlık
 
-Readings from a connected scale are transmitted in **kg** and converted for display.
+Bağlı bir tartıdan gelen okumalar **kg** olarak iletilir ve gösterim için dönüştürülür.
 
-| Your Setting                     | You See                 |
-| -------------------------------- | ----------------------- |
-| Metric                           | 1.50 kg |
-| Imperial (US) | 3.31 lb |
+| Ayarınız | Gördüğünüz |
+|---|---|
+| Metrik | 1,50 kg |
+| Emperyal (ABD) | 3,31 lb |
 
-## Rainfall
+## Yağış
 
-Rainfall measurements (1-hour and 24-hour totals) are transmitted as **mm** and converted for display.
+Yağış ölçümleri (1 saatlik ve 24 saatlik toplamlar) **mm** olarak iletilir ve gösterim için dönüştürülür.
 
-| Your Setting                     | You See                 |
-| -------------------------------- | ----------------------- |
-| Metric                           | 12.0 mm |
-| Imperial (US) | 0.47 in |
+| Ayarınız | Gördüğünüz |
+|---|---|
+| Metrik | 12,0 mm |
+| Emperyal (ABD) | 0,47 in |
 
-## Units That Never Change
+## Asla değişmeyen birimler
 
-Some units are international standards and are displayed the same way regardless of your locale:
+Bazı birimler uluslararası standartlardır ve yerel ayarınızdan bağımsız olarak aynı şekilde gösterilir:
 
-| Measurement                      | Unit                                                                                | Why                                                                                           |
-| -------------------------------- | ----------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
-| Barometric pressure              | hPa                                                                                 | International meteorological standard                                                         |
-| Heading / bearing                | ° (degrees)                                                      | Universal navigation convention                                                               |
-| Radyasyon                        | µR/h                                                                                | Standard dosimetry unit                                                                       |
-| GPS coordinates                  | decimal degrees                                                                     | Universal geographic standard                                                                 |
-| Humidity, battery, soil moisture | %                                                                                   | Universal                                                                                     |
-| Data sizes and transfer rates    | B, kB, MB, GB (decimal: 1 MB is 1,000,000 bytes) | Matches the storage figures Android shows; the number itself follows your locale's formatting |
+| Ölçüm | Birim | Neden |
+|---|---|---|
+| Barometrik basınç | hPa | Uluslararası meteorolojik standart |
+| Yön / azimut | ° (derece) | Evrensel navigasyon kuralı |
+| Radyasyon | µR/s | Standart dozimetri birimi |
+| GPS koordinatları | ondalık derece | Evrensel coğrafi standart |
+| Nem, pil, toprak nemi | % | Evrensel |
+| Veri boyutları ve aktarım hızları | B, kB, MB, GB (ondalık: 1 MB, 1.000.000 bayttır) | Android'in gösterdiği depolama değerleriyle eşleşir; sayının kendisi yerel ayarınızın biçimlendirmesini izler |
 
-## Date & Time
+## Tarih ve saat
 
-All timestamps throughout the app — last heard, message times, telemetry logs, chart axes — follow your device's date and time preferences.
+Uygulamadaki tüm zaman damgaları — son duyulma, mesaj zamanları, telemetri günlükleri, grafik eksenleri — cihazınızın tarih ve saat tercihlerini izler.
 
-| Setting          | What It Controls | Example                                          |
-| ---------------- | ---------------- | ------------------------------------------------ |
-| **24-Hour Time** | Clock format     | 14:30 vs 2:30 PM |
-| **Date Format**  | Date ordering    | 09/05/2026 vs 05/09/2026                         |
+| Ayar | Ne kontrol eder | Örnek |
+|---|---|---|
+| **24 saatlik saat** | Saat biçimi | 14:30 ya da 2:30 PM |
+| **Tarih biçimi** | Tarih sıralaması | 09/05/2026 ya da 05/09/2026 |
 
-The app also uses **relative time** where it makes sense — for example, "5 min ago" or "2 hours ago" in the node list — which is automatically localized into your device language.
+Uygulama, mantıklı olduğu yerlerde **göreli zaman** da kullanır — örneğin düğüm listesinde "5 dk önce" ya da "2 saat önce" — ve bu, cihaz dilinize otomatik olarak çevrilir.
 
-## Changing Your Measurement System
+## Ölçü sisteminizi değiştirme
 
-By default the app follows your device, and your measurement system (metric vs imperial) is tied to your region setting:
+Varsayılan olarak uygulama cihazınızı izler ve ölçü sisteminiz (metrik ya da emperyal) bölge ayarınıza bağlıdır:
 
-1. Open **Android Settings → System → Language & Region**
-2. Change your **Region**
-3. Return to MT_SW — values update immediately
+1. **Android Ayarları → Sistem → Dil ve bölge** yolunu açın
+2. **Bölge** ayarını değiştirin
+3. MT_SW'ye dönün — değerler hemen güncellenir
 
-On Android 16+, the system-wide **Measurement system** preference overrides the region for distance, speed, and the other measurements — but not for temperature. Temperature is resolved separately, and on Android 14+ you override it on its own under **Regional preferences → Temperature**.
+Android 16 ve üzerinde, sistem genelindeki **Ölçü sistemi** tercihi mesafe, hız ve diğer ölçümler için bölgenin yerine geçer — ama sıcaklık için geçmez. Sıcaklık ayrıca çözülür; Android 14 ve üzerinde onu **Bölgesel tercihler → Sıcaklık** altında tek başına değiştirirsiniz.
 
-Not every English region is fully metric. **English (United Kingdom)** uses miles and feet for distance, so the node list shows miles and altitude in feet. For metric distances, set the app's **Units** setting to Metric (see [Overriding the Units in the App](#overriding-the-units-in-the-app)), or choose a fully metric region such as English (Canada), English (Ireland), or English (New Zealand).
+Her İngilizce bölge tamamen metrik değildir. **İngilizce (Birleşik Krallık)** mesafe için mil ve feet kullanır, bu yüzden düğüm listesi mil ve yüksekliği feet olarak gösterir. Metrik mesafeler için uygulamanın **Birimler** ayarını Metrik olarak yapın (bkz. [Uygulamada birimleri geçersiz kılma](#overriding-the-units-in-the-app)) ya da İngilizce (Kanada), İngilizce (İrlanda) ya da İngilizce (Yeni Zelanda) gibi tamamen metrik bir bölge seçin.
 
-Some phones do not offer the **Regional preferences** menu at all and list only English (United States). On those devices, use the app's **Units** setting (see [Overriding the Units in the App](#overriding-the-units-in-the-app)).
+Bazı telefonlarda **Bölgesel tercihler** menüsü hiç yoktur ve yalnızca İngilizce (Amerika Birleşik Devletleri) listelenir. Bu cihazlarda uygulamanın **Birimler** ayarını kullanın (bkz. [Uygulamada birimleri geçersiz kılma](#overriding-the-units-in-the-app)).
 
-### Overriding the units in the app
+### Uygulamada birimleri geçersiz kılma
 
-Not every device can express every preference — some manufacturer builds ship no regional preferences at all, some
-offer only one English variant, and UK regions are imperial for distance even if you'd rather read altitude in
-meters. For those cases the app has its own switch:
+Her cihaz her tercihi ifade edemez — bazı üretici sürümleri hiç bölgesel tercih sunmaz, bazıları yalnızca
+tek bir İngilizce varyantı sunar ve İngiliz bölgeleri mesafe için emperyaldir, siz yükseklikleri
+metre olarak okumayı tercih etseniz bile. Bu durumlar için uygulamanın kendi anahtarı vardır:
 
-1. In MT_SW, open **Settings → Units**
-2. Choose **System default**, **Metric**, or **Imperial**
-3. Every screen updates immediately — no restart needed
+1. MT_SW içinde **Ayarlar → Birimler** yolunu açın
+2. **Sistem varsayılanı**, **Metrik** ya da **Emperyal** seçin
+3. Her ekran hemen güncellenir — yeniden başlatma gerekmez
 
-**System default** follows your phone's or computer's region and measurement settings. Forcing **Metric** or **Imperial** applies to
-everything, temperature included (metric → °C, imperial → °F), even where the system's own regional preferences say
-otherwise. The setting exists on Android and Desktop alike.
+**Sistem varsayılanı**, telefonunuzun ya da bilgisayarınızın bölge ve ölçü ayarlarını izler. **Metrik**
+ya da **Emperyal**'i zorlamak her şeye uygulanır, sıcaklık dahil (metrik → °C, emperyal → °F); sistemin
+kendi bölgesel tercihleri başka bir şey söylese bile. Bu ayar hem Android'de hem masaüstünde mevcuttur.
 
-## Related Topics
+## İlgili konular
 
-- [Node Metrics](node-metrics) — where temperature, distance, and sensor values are displayed
-- [Telemetry & Sensors](telemetry-and-sensors) — the sensors that produce these measurements
-- [Measurement & Formatting](../developer/measurement) — developer reference for the formatting utilities
-- [Settings — Radio & User](settings-radio-user) — the Display config that sets units on the node's own screen
-- [Display Config](https://meshtastic.org/docs/configuration/radio/display) — units, clock, and compass settings for the node's own screen, on meshtastic.org
+- [Düğüm ölçümleri](node-metrics) — sıcaklığın, mesafenin ve sensör değerlerinin nerede gösterildiği
+- [Telemetri ve sensörler](telemetry-and-sensors) — bu ölçümleri üreten sensörler
+- [Ölçü ve biçimlendirme](../developer/measurement) — biçimlendirme yardımcıları için geliştirici başvurusu
+- [Ayarlar — Cihaz ve Kullanıcı](settings-radio-user) — düğümün kendi ekranında birimleri ayarlayan Ekran yapılandırması
+- [Ekran yapılandırması](https://meshtastic.org/docs/configuration/radio/display) — düğümün kendi ekranı için birimler, saat ve pusula ayarları, meshtastic.org üzerinde

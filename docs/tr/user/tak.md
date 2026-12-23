@@ -1,6 +1,6 @@
 ---
-title: TAK Integration
-parent: User Guide
+title: TAK entegrasyonu
+parent: Kullanım Kılavuzu
 nav_order: 10
 last_updated: 2026-11-15
 description: Interoperate with ATAK and WinTAK — CoT position sharing, TAK roles, and plugin setup.
@@ -10,125 +10,112 @@ aliases:
   - team-awareness-kit
 ---
 
-# TAK Integration
+# TAK entegrasyonu
 
-MT_SW integrates with the Team Awareness Kit (TAK) ecosystem, enabling interoperability between MT_SW nodes and TAK applications like ATAK and WinTAK.
+MT_SW, Team Awareness Kit (TAK) ekosistemiyle bütünleşir; mesh düğümleri ile ATAK ve WinTAK gibi TAK uygulamaları arasında birlikte çalışabilirlik sağlar.
 
-## Genel Bakış
+## Genel bakış
 
-The TAK module allows MT_SW nodes to:
+TAK modülü, mesh düğümlerinin şunları yapmasına izin verir:
+- Konum verisini TAK uyumlu CoT (Cursor on Target) biçiminde paylaşmak
+- TAK harita ekranlarında ekip üyesi olarak görünmek
+- TAK PLI (Position Location Information, konum bilgisi) mesajlarını almak
 
-- Share position data in TAK-compatible CoT (Cursor on Target) format
-- Appear as team members on TAK map displays
-- Receive TAK PLI (Position Location Information) messages
+## Kurulum
 
-## Setup
+### Ön koşullar
 
-### Prerequisites
+- ATAK (Android Team Awareness Kit), iTAK ya da WinTAK kurulu olmalı
+- Düğümünüzün **Cihaz rolü** (Cihaz yapılandırması) **TAK** ya da **TAK Tracker** olarak ayarlı olmalı — TAK modülünün Modül yapılandırmasında görünmesini sağlayan budur
+- Düğümde yazılım 2.8.0 ya da daha yeni olmalı. Daha eski yazılım bir TAK yapılandırma yazımını kabul eder ama hiç saklamaz; bu yüzden rol doğru ayarlansa bile uygulama bu sürümün altında TAK modülü girişini gizler. Bkz. [Yazılım güncellemeleri](firmware)
 
-- ATAK (Android Team Awareness Kit), iTAK, or WinTAK installed
-- Your node's **Device Role** (Device configuration) set to **TAK** or **TAK Tracker** — this is what makes the
-  TAK module appear in Module configuration at all
-- Firmware 2.8.0 or newer on the node. Earlier firmware accepts a TAK config write and never
-  stores it, so the app hides the TAK module entry below that version even when the role is set
-  correctly. See [Firmware Updates](firmware)
-
-> ⚠️ **Warning:** The old **MT_SW ATAK Plugin** is no longer part of this path and cannot
-> work. It bridged through the cross-process AIDL API, which was removed in app 2.8.0; the mesh
-> service runs in-process only. Do not install it. Interop runs over the app's own local
-> TAK server plus the Mesh to CoT Converter, both described in the following sections, with stock ATAK on the same phone or WinTAK on the same computer.
+> ⚠️ **Uyarı:** **Eski ATAK eklentisi** bu yolun parçası değildir ve çalışamaz. Eklenti, uygulama 2.8.0'da kaldırılan süreçler arası AIDL API'si üzerinden köprü kuruyordu;
+> mesh servisi yalnızca süreç içi çalışır. Bunu kurmayın.
+> Birlikte çalışma, uygulamanın kendi yerel TAK sunucusu ve Mesh'ten CoT'ye Dönüştürücü ile sağlanır; ikisi de sonraki bölümlerde anlatılmıştır.
+> Bunun için aynı telefonda standart ATAK ya da aynı bilgisayarda WinTAK kullanılır.
 
 ### Yapılandırma
 
-Navigate to **Settings → Module configuration → TAK (ATAK)**. The module's own settings are your TAK identity —
-there is no separate enable switch here, because the **Device Role** setting in Device configuration is what
-turns TAK on. Your node broadcasts this identity, which appears on TAK maps.
+**Ayarlar → Modül yapılandırması → TAK (ATAK)** bölümüne gidin. Modülün kendi ayarları TAK kimliğinizdir — burada ayrı bir açma/kapama anahtarı yoktur, çünkü TAK'ı açan şey Cihaz yapılandırmasındaki **Cihaz rolü** ayarıdır. Düğümünüz bu kimliği yayımlar; bu kimlik TAK haritalarında görünür.
 
-| Setting | Açıklaması                                                                                                                     | Varsayılan                               |
-| ------- | ------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------- |
-| Rol     | Your operational role within the team: Team Member, Team Lead, HQ, Sniper, Medic, Forward Observer, RTO, or K9 | Default (Team Member) |
-| Team    | Your team color on the TAK map, one of the 14 standard TAK team colors such as Blue, Red, Cyan, or Green                       | Default (Cyan)        |
+| Ayar | Açıklama | Varsayılan |
+|------|----------|------------|
+| Rol | Ekip içindeki operasyonel rolünüz: Ekip Üyesi, Ekip Lideri, Karargâh, Keskin Nişancı, Sağlık Görevlisi, İleri Gözlemci, RTO veya K9 | Varsayılan (Ekip Üyesi) |
+| Ekip | TAK haritasındaki ekip renginiz; Mavi, Kırmızı, Turkuaz veya Yeşil gibi 14 standart TAK ekip renginden biri | Varsayılan (Turkuaz) |
 
-Your TAK callsign isn't a separate setting. The firmware uses your node's long name.
+TAK çağrı adınız ayrı bir ayar değildir. Yazılım, düğümünüzün uzun adını kullanır.
 
-Team colors are the standard TAK team colors, so coordinate with your TAK team to use consistent team assignments.
+Ekip renkleri standart TAK ekip renkleridir; bu nedenle tutarlı ekip atamaları için TAK ekibinizle koordine olun.
 
-### Local TAK Server
+### Yerel TAK sunucusu
 
-The app can also run a **local TAK server** so ATAK on the **same phone**, or WinTAK on the same computer running the desktop app, can connect directly without a remote TAK server. The server binds to localhost only (`127.0.0.1:8089`) and uses TLS with mutual certificate authentication (mTLS), so it is not reachable from other devices on the network.
+Uygulama ayrıca bir **yerel TAK sunucusu** çalıştırabilir; böylece **aynı telefondaki** ATAK, bu masaüstü uygulamasını çalıştıran **aynı bilgisayardaki** WinTAK ya da **aynı iPhone veya iPad üzerindeki** ATAK/iTAK, uzak bir TAK sunucusu olmadan doğrudan bağlanabilir. Sunucu yalnızca yerel ağa (`127.0.0.1:8089`) bağlanır ve karşılıklı sertifika doğrulamalı (mTLS) TLS kullanır; bu nedenle ağdaki diğer cihazlardan erişilemez.
 
-Open **Settings → Advanced → TAK Server**. These are app settings stored on this phone, which is why they sit next to **Firmware Update** and **Debug Panel** rather than under the TAK module config — and why they need neither a TAK role nor firmware 2.8.0. On Android 17 and newer, turning the server on asks for the local network permission it needs to open its socket, and explains why first if you declined once. If Android will not ask again, the app turns the server back off and offers to open app settings:
+**Ayarlar → Gelişmiş → TAK sunucusu** bölümünü açın. Bunlar bu telefonda saklanan uygulama ayarlarıdır; bu yüzden TAK modül yapılandırması altında değil, **Yazılım güncelleme** ve **Hata ayıklama paneli** ile yan yanadırlar — ve bu nedenle bir TAK rolüne ya da yazılım 2.8.0'a ihtiyaç duymazlar. Android 17 ve sonrasında sunucuyu açtığınızda, soketini açabilmesi için gereken yerel ağ iznini ister ve bir kez reddettiyseniz önce nedenini açıklar. Android bir daha sormayacaksa uygulama sunucuyu yeniden kapatır ve uygulama ayarlarını açmayı önerir:
 
-![Local TAK Server settings with enable toggle and export option](../../assets/screenshots/tak_server_enabled.png)
+![Geçiş anahtarı ve dışa aktarma seçeneğiyle yerel TAK sunucusu ayarları](../../assets/screenshots/tak_server_enabled.png)
 
-- **Enable Local TAK Server** — starts the loopback-only mTLS server on port **8089** for ATAK connections from the same device. **Mesh to CoT Converter**, **TAK Mesh Channel**, **Export** and **Regenerate Certificates** appear only while it is on.
-- **Status** — under the toggle: _Off_, _Starting TAK Server_, _Listening on 127.0.0.1:8089 — waiting for ATAK_, the count of local client connections, _TAK Server is not running_, or _Unable to start TAK Server. Turn it off and on to retry._ If a client is turned away because its certificate does not belong to this install, a warning appears under the status; export the data package again and import it in ATAK.
-- **Mesh to CoT Converter** — off by default. With the server
-  running, this synthesizes a CoT contact for every node in your node database, so ordinary
-  MT_SW nodes appear on the ATAK map as contacts. **This is what replaced the old plugin's
-  node visibility** — without it, only TAK-role nodes show up. When the connected node runs
-  firmware older than 2.8.0 and the switch is on, a notice under it says that only location and chat messages
-  bridge to ATAK.
-- **TAK Mesh Channel** — selects which MT_SW channel outgoing TAK traffic is sent on (default: the primary channel, index 0). Incoming TAK traffic is accepted from any channel. Matches the equivalent setting on iOS and in the legacy ATAK plugin.
-- **Export TAK Data Package** — generates a `.zip` data package that ATAK can import to connect to this server. The share icon in the top bar does the same. The certificates in the package are unique to this install.
-- **Regenerate Certificates** — issues a new server and client identity after you confirm. Every package you exported before stops working, so export it again and re-import it in ATAK.
+- **Yerel TAK sunucusunu etkinleştir** — aynı cihazdan gelen ATAK bağlantıları için yalnızca döngü arayüzünde (loopback) çalışan, **8089** numaralı bağlantı noktasında bir mTLS sunucusu başlatır. **Mesh'ten CoT'ye Dönüştürücü**, **TAK mesh kanalı**, **Dışa aktar** ve **Sertifikaları yeniden oluştur** yalnızca bu açıkken görünür.
+- **Durum** — anahtarın altında: *Kapalı*, *TAK sunucusu başlatılıyor*, *127.0.0.1:8089 üzerinde dinleniyor — ATAK bekleniyor*, yerel istemci bağlantılarının sayısı, *TAK sunucusu çalışmıyor* ya da *TAK sunucusu başlatılamadı. Yeniden denemek için kapatıp açın.* Bir istemci, sertifikası bu kuruluma ait olmadığı için geri çevrilirse durumun altında bir uyarı belirir; veri paketini yeniden dışa aktarın ve ATAK'a yeniden içe aktarın.
+- **Mesh'ten CoT'ye Dönüştürücü** — varsayılan olarak kapalıdır. Sunucu çalışırken, düğüm veritabanınızdaki her düğüm için bir CoT kişisi oluşturur; böylece sıradan mesh düğümleri ATAK haritasında kişi olarak görünür. **Eski eklentinin düğüm görünürlüğünün yerini alan budur** — bu olmadan yalnızca TAK rolündeki düğümler görünür. Bağlı düğüm 2.8.0'dan eski bir yazılım çalıştırıyorsa ve bu anahtar açıksa, altında yalnızca konum ve sohbet mesajlarının ATAK'a aktarıldığını belirten bir not çıkar.
+- **TAK mesh kanalı** — giden TAK trafiğinin hangi mesh kanalında gönderileceğini seçer (varsayılan: birincil kanal, dizin 0). Gelen TAK trafiği herhangi bir kanaldan kabul edilir. iOS'taki ve eski ATAK eklentisindeki karşılık gelen ayarla aynıdır.
+- **TAK veri paketini dışa aktar** — ATAK'ın bu sunucuya bağlanmak için içe aktarabileceği bir `.zip` veri paketi üretir. Üst çubuktaki paylaşım simgesi de aynısını yapar. Paketteki sertifikalar bu kuruluma özeldir.
+- **Sertifikaları yeniden oluştur** — onayınızdan sonra yeni bir sunucu ve istemci kimliği üretir. Daha önce dışa aktardığınız her paket çalışmayı durdurur; bu yüzden yeniden dışa aktarın ve ATAK'a yeniden içe aktarın.
+## TAK rolleri
 
-## TAK Roles
+TAK ile ilgili rollere atanmış düğümler, standart istemcilerden farklı davranır:
 
-Nodes configured with TAK-related roles behave differently from standard clients:
+| Rol | Açıklama |
+|------|----------|
+| **TAK** | Bir ATAK cihazıyla eşleştirilmiş düğüm için. CoT paket akışını öne çıkarmak amacıyla birçok rutin yayını kapatır. |
+| **TAK Tracker** | Konum ayarının belirlediği aralıkta TAK PLI'yi otomatik olarak yayımlar ve birçok rutin yayını kapatır. Araç ve ekipman gibi gözetimsiz konum işaretçileri için uygundur. |
 
-| Rol             | Açıklaması                                                                                                                                                                                                                        |
-| --------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **TAK**         | For a node paired with an ATAK device. Turns off many routine broadcasts to favor the CoT packet stream.                                                                                          |
-| **TAK Tracker** | Broadcasts TAK PLI automatically, at the interval set by the position configuration, and turns off many routine broadcasts. Suited to unattended position beacons such as vehicles and equipment. |
+> 💡 **İpucu:** Yalnızca konum bildirmesi gereken cihazlar için **TAK Tracker** kullanın (ör. bir araca monte edilmiş düğüm). Kullanıcıların TAK operasyonlarına aktif olarak katıldığı cihazlar için **TAK** kullanın.
 
-> 💡 **Tip:** Use **TAK Tracker** for devices that only need to report position (e.g., a node mounted in a vehicle). Use **TAK** for devices where users actively participate in TAK operations.
+### CoT (Cursor on Target) biçimi
 
-### CoT (Cursor on Target) Format
+TAK mesajları Cursor on Target XML biçimini kullanır — durumsal farkındalık verilerini paylaşmak için bir askeri standarttır. MT_SW, TAK sistemlerine köprü kurarken kendi iç protobuf mesajlarını CoT biçimine dönüştürür; bu nedenle elle bir biçim dönüşümü gerekmez.
 
-TAK messages use the Cursor on Target XML format — a military standard for sharing situational awareness data. MT_SW converts its internal protobuf messages to CoT format when bridging to TAK systems, so no manual format conversion is needed.
+## Kablo biçimi (V1 / V2)
 
-## Wire Format (V1 / V2)
+MT_SW iki TAK kablo biçimini destekler; hangisinin kullanılacağı bağlı düğümün yazılımına göre otomatik seçilir — elle bir yapılandırma gerekmez:
 
-MT_SW supports two TAK wire formats, chosen automatically based on the connected node's firmware — no manual configuration needed:
+| Biçim | Uyumluluk | Özellikler |
+|--------|--------------|----------|
+| V1 (Eski) | Yazılım 2.7.x ve daha eski | 72 numaralı bağlantı noktasında ham protobuf kodlaması. Yalnızca konum paylaşımını (PLI) ve sohbeti (GeoChat) destekler — şekiller, işaretçiler, rotalar ve diğer türlenmiş CoT olayları düşürülür |
+| V2 (Güncel) | Yazılım 2.8.0+ | 78 numaralı bağlantı noktasında kompakt, zstd sıkıştırmalı kodlama. V1'in desteklediği her şeyin üstüne şekiller, işaretçiler, rotalar, uçaklar, casevac, acil durum ve görev CoT türlerini ekler |
 
-| Format                          | Compatibility                                            | Özellikler                                                                                                                                                                                                         |
-| ------------------------------- | -------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| V1 (Legacy)  | Firmware 2.7.x and older | Bare protobuf encoding on port 72. Supports position sharing (PLI) and chat (GeoChat) only — shapes, markers, routes, and other typed CoT events are dropped |
-| V2 (Current) | Firmware 2.8.0+          | Compact, zstd-compressed encoding on port 78. Adds shapes, markers, routes, aircraft, casevac, emergency, and task CoT types on top of everything V1 supports                                      |
+Bir düğüm kendisi V2 çalıştırırken bile eski düğümlerden gelen V1 paketlerini aktarmaya devam eder; böylece karma yazılımlı mesh'ler çalışmaya devam eder.
 
-A node still relays legacy V1 packets from older nodes even while running V2 itself, so mixed-firmware meshes keep working.
+## ATAK ile kullanım
 
-## Usage with ATAK
+Yapılandırdıktan sonra:
+- Mesh düğümleri ATAK haritasında çağrı adı etiketleriyle işaretçi olarak görünür
+- Sohbet mesajları mesh ve TAK ağları arasında köprülenebilir
+- Konum güncellemeleri MT_SW ile TAK arasında iki yönlü akar
+- TAK Tracker düğümleri PLI'yi otomatik olarak yayımlar — konumları ATAK tarafında herhangi bir yapılandırma olmadan haritalarda görünür
+- Android'de, mesh'ten alınan rotalar da **İndirilenler** klasöründe bir veri paketi (`.zip`) olarak kaydedilir; rotayı eklemek için bunu ATAK'a içe aktarın. Aynı rotadaki bir güncelleme dosyasının üzerine yazar, kopya eklemez. Uygulama yeniden kurulduktan sonra bir rotadaki ilk güncelleme, yeniden adlandırılmış bir kopya kaydeder; sonrakiler bunun üzerine yazar. Android 9 ve daha eski sürümlerde dosya bunun yerine `Android/data` altındaki uygulama klasörüne gider. Masaüstü uygulaması rota dosyası kaydetmez
 
-Once configured:
+> ℹ️ **Not:** TAK entegrasyonu belirli düğüm rolleri gerektirir. Standart istemci düğümleri TAK operasyonlarına otomatik olarak katılmaz — ancak **Mesh'ten CoT'ye Dönüştürücü** açıkken yine de ATAK haritasında kişi olarak görünürler.
 
-- MT_SW nodes appear as markers on the ATAK map with callsign labels
-- Chat messages can bridge between mesh and TAK networks
-- Position updates flow bidirectionally between MT_SW and TAK
-- TAK Tracker nodes broadcast PLI automatically — their positions appear on ATAK maps without any ATAK-side configuration
-- On Android, routes received from the mesh are also saved as a data package (`.zip`) in **Downloads**; import it in ATAK to add the route. An update to the same route overwrites its file rather than adding a copy. After the app is reinstalled, the first update to a route saves one renamed copy, and later updates overwrite that. On Android 9 and older the file goes to the app's own folder under `Android/data` instead. The desktop app doesn't save route files
+## Sorun giderme
 
-> ℹ️ **Note:** TAK integration requires specific node roles. Standard client nodes don't automatically participate in TAK operations — though with **Mesh to CoT Converter** enabled they still appear on the ATAK map as contacts.
+| Sorun | Neden | Çözüm |
+|---------|-------|----------|
+| Düğüm ATAK haritasında görünmüyor | Yanlış Cihaz rolü ayarı ya da Mesh'ten CoT'ye Dönüştürücü kapalı | Düğümün **Cihaz rolünü** TAK ya da TAK Tracker olarak ayarlayın. Sıradan (TAK olmayan rollerdeki) düğümlerin görünmesi için ayrıca **Ayarlar → Gelişmiş → TAK sunucusu** altında **Mesh'ten CoT'ye Dönüştürücü**'yü etkinleştirin |
+| Konum güncellemeleri eski | GPS sinyali kayboldu ya da aralık çok uzun | GPS durumunu kontrol edin; Konum yapılandırmasında konum yayın aralığını azaltın |
+| ATAK "bağlantı kesildi" gösteriyor | Yerel TAK sunucusu kapalı ya da ATAK başka bir yere yönlendirilmiş | **Yerel TAK sunucusunu etkinleştir** açık mı kontrol edin ve ATAK'ın `127.0.0.1:8089` adresine bağlandığından emin olun — emin değilseniz dışa aktarılan veri paketini yeniden içe aktarın |
+| Şekiller, işaretçiler ya da rotalar köprülenmiyor | Gönderen düğüm eski V1'de (yazılım 2.7.x ya da daha eski) | V2 kablo biçimi için gönderen düğümün yazılımını 2.8.0+ sürümüne güncelleyin |
+| CoT verisi akmıyor | Kanal uyuşmazlığı | Tüm TAK düğümleri aynı kanalda ve eşleşen şifrelemeyle olmalı |
 
-## Troubleshooting
+## Güvenlik değerlendirmeleri
 
-| Problem                                 | Cause                                                                                                     | Solution                                                                                                                                                                                                               |
-| --------------------------------------- | --------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Node doesn't appear on ATAK map         | Wrong Device Role setting, or Mesh to CoT Converter off                                                   | Set the node's **Device Role** to TAK or TAK Tracker. For ordinary (non-TAK-role) nodes to appear, also enable **Mesh to CoT Converter** under **Settings → Advanced → TAK Server** |
-| Position updates are stale              | GPS fix lost or interval too long                                                                         | Check GPS status; reduce position broadcast interval in Position Config                                                                                                                                                |
-| ATAK shows "disconnected"               | The local TAK server is off, or ATAK is pointed elsewhere                                                 | Check **Enable Local TAK Server** is on, and that ATAK is connecting to `127.0.0.1:8089` — re-import the exported data package if unsure                                                                               |
-| Shapes, markers, or routes not bridging | Sending node is on legacy V1 (firmware 2.7.x or older) | Update the sending node's firmware to 2.8.0+ for V2 wire format                                                                                                                        |
-| CoT data not flowing                    | Channel mismatch                                                                                          | All TAK nodes must be on the same channel with matching encryption                                                                                                                                                     |
+> 🔒 **Gizlilik:** TAK verileri konumunuzu ve çağrı adı bilgilerinizi paylaşır. TAK modülü,
+> diğer mesh mesajlarıyla aynı kanal şifrelemesine uyar — hassas ortamlarda
+> varsayılan olmayan bir anahtarlı kanal kullanın.
 
-## Security Considerations
+## İlgili konular
 
-> 🔒 **Privacy:** TAK data shares your position and callsign information. The TAK module respects
-> the same channel encryption as other MT_SW messages — in sensitive environments, use a
-> channel with a non-default key.
-
-## Related Topics
-
-- [Settings — Modules & Admin](settings-module-admin) — TAK module configuration
-- [Nodes](nodes) — TAK and TAK Tracker roles in the node list
-- [Map & Waypoints](map-and-waypoints) — node positions on the map
+- [Ayarlar — Modüller ve Yönetim](settings-module-admin) — TAK modül yapılandırması
+- [Düğümler](nodes) — düğüm listesindeki TAK ve TAK Tracker rolleri
+- [Harita ve yer işaretleri](map-and-waypoints) — harita üzerindeki düğüm konumları

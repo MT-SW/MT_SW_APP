@@ -1,9 +1,9 @@
 ---
-title: App Functions
-parent: User Guide
+title: Uygulama İşlevleri
+parent: Kullanım Kılavuzu
 nav_order: 19
 last_updated: 2026-10-21
-description: Expose mesh capabilities to the Android system and on-device AI assistants such as Gemini, so they can run mesh workflows without opening the app.
+description: MT_SW özelliklerini Android sistemine ve Gemini gibi cihaz üzerindeki yapay zekâ asistanlarına açın; uygulamayı açmadan ağ iş akışlarını çalıştırabilsinler.
 aliases:
   - app-functions
   - system-ai
@@ -11,52 +11,52 @@ aliases:
   - assistant
 ---
 
-# App Functions
+# Uygulama İşlevleri
 
-App Functions expose MT_SW capabilities to the Android system and to on-device AI assistants (such as Gemini) through the Android App Functions API. With them enabled, an assistant can discover and trigger mesh workflows for you — for example sending a message or checking your mesh status — without you opening the app. App Functions are available on **Google-flavor Android builds only**.
+Uygulama işlevleri, MT_SW özelliklerini Android App Functions API üzerinden Android sistemine ve Gemini gibi cihaz üzerindeki yapay zekâ asistanlarına açar. Bunlar açıkken asistan sizin yerinize ağ iş akışlarını bulup çalıştırabilir; örneğin mesaj göndermek ya da ağ durumunuzu kontrol etmek gibi. Uygulamayı açmanız gerekmez. Uygulama işlevleri **yalnızca Google sürümündeki Android yapılarında** kullanılabilir.
 
-> ℹ️ **Note:** This is separate from the in-app **Chirpy** assistant. App Functions let the _system_ AI assistant act on your mesh; Chirpy is a conversational assistant inside the MT_SW app itself.
+> ℹ️ **Not:** Bu, uygulama içindeki **Chirpy** asistanından ayrıdır. Uygulama işlevleri *sistemin* yapay zekâ asistanının ağınızda işlem yapmasına izin verir; Chirpy ise MT_SW uygulamasının içindeki sohbet asistanıdır.
 
-## Enabling App Functions
+## Uygulama işlevlerini açma
 
-Control App Functions from **Settings → System AI**. The screen has:
+Uygulama işlevlerini **Ayarlar → Sistem yapay zekâsı** bölümünden yönetin. Ekranda şunlar bulunur:
 
-- A **master toggle** labeled **"Allow AI access"**, with the subtitle _"Let system AI assistants (e.g. Gemini) discover and use mesh functions"_. When off, no functions are exposed to the system.
-- An **individual toggle for each function**, so you can expose only the capabilities you want.
+- **"Yapay zekâya erişime izin ver"** etiketli bir **ana anahtar**, altyazısı *"Sistem yapay zekâ asistanlarının (ör. Gemini) ağ işlevlerini bulmasına ve kullanmasına izin verin"*. Kapalıyken sisteme hiçbir işlev açılmaz.
+- **Her işlev için ayrı bir anahtar**; böylece yalnızca istediğiniz özellikleri açabilirsiniz.
 
-> ⚠️ **Important:** App Functions ship switched on. On a Google-flavor build the master toggle and every individual function, **Send message** included, start enabled — so an assistant can read your mesh data and send messages to your mesh until you turn **Allow AI access** off.
+> ⚠️ **Önemli:** Uygulama işlevleri açık olarak gelir. Google sürümündeki Android yapısında ana anahtar ve her işlev, **Mesaj gönder** dahil, baştan açık başlar. Bu yüzden **Yapay zekâya erişime izin ver** seçeneğini kapatana kadar asistan ağ verilerinizi okuyabilir ve ağınıza mesaj gönderebilir.
 
-The functions are grouped into a **Write functions** section (functions that change something or send data to your mesh) and a **Read functions** section (functions that only return information).
+İşlevler iki bölümde gruplanmıştır: ağınızda bir şeyi değiştiren ya da ağa veri gönderen **Yazma işlevleri** ve yalnızca bilgi döndüren **Okuma işlevleri**.
 
-![App Functions screen with master and per-function toggles](../../assets/screenshots/app-functions_settings.png)
+![Ana ve işlev anahtarlarını gösteren uygulama işlevleri ekranı](../../assets/screenshots/app-functions_settings.png)
 
-The screenshot has **Send message** and **Get recent messages** switched off to illustrate per-function control; a fresh install shows every switch on.
+Ekran görüntüsünde işlev başına denetimi göstermek için **Mesaj gönder** ve **Son mesajları al** kapalıdır; temiz kurulumda tüm anahtarlar açık görünür.
 
-### Write Functions
+### Yazma işlevleri
 
-| Function         | What it does                                                                                                                                                                                                                                |
-| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Send message** | Sends a text message to a contact (direct message) or to a channel. It refuses text over 228 bytes, and sends at most five messages a minute, so keep assistant-composed messages short. |
+| İşlev | Ne yapar |
+|----------|--------------|
+| **Mesaj gönder** | Bir kişiye (doğrudan mesaj) ya da bir kanala metin mesajı gönderir. 228 bayttan uzun metni reddeder ve dakikada en fazla beş mesaj gönderir; bu yüzden asistanın yazdığı mesajları kısa tutun. |
 
-### Read Functions
+### Okuma işlevleri
 
-| Function                | What it returns                                                                    |
-| ----------------------- | ---------------------------------------------------------------------------------- |
-| **Get mesh status**     | Whether you're connected to a node, and how many nodes are online. |
-| **Get node list**       | The list of nodes on your mesh.                                    |
-| **Get channel info**    | Information about your channels.                                   |
-| **Get device status**   | Status of your connected node.                                     |
-| **Get node details**    | Detailed information about a specific node.                        |
-| **Get mesh metrics**    | Telemetry and metrics from your mesh.                              |
-| **Get recent messages** | Recent messages from your conversations.                           |
-| **Get unread summary**  | A summary of unread messages.                                      |
+| İşlev | Ne döndürür |
+|-----------------|-----------------|
+| **Ağ durumunu al** | Bir düğüme bağlı olup olmadığınız ve kaç düğümün çevrimiçi olduğu. |
+| **Düğüm listesini al** | Ağınızdaki düğümlerin listesi. |
+| **Kanal bilgisini al** | Kanallarınız hakkında bilgi. |
+| **Cihaz durumunu al** | Bağlı düğümünüzün durumu. |
+| **Düğüm ayrıntılarını al** | Belirli bir düğüm hakkında ayrıntılı bilgi. |
+| **Ağ ölçümlerini al** | Ağınızdan gelen telemetri ve ölçümler. |
+| **Son mesajları al** | Sohbetlerinizdeki son mesajlar. |
+| **Okunmamış özetini al** | Okunmamış mesajların özeti. |
 
-## Privacy
+## Gizlilik
 
-> 🔒 **Privacy:** The **Send message** function lets an assistant send messages to your mesh on your behalf, and the read functions expose node, message, and metric data to it. Because all of them start enabled, the choice you make here is what to turn off rather than what to turn on. Each function has its own toggle, and **Allow AI access** turns all of them off at once.
+> 🔒 **Gizlilik:** **Mesaj gönder** işlevi, asistanın sizin adınıza ağınıza mesaj göndermesine izin verir; okuma işlevleri ise düğüm, mesaj ve ölçüm verilerini asistana açar. Hepsi baştan açık başladığı için burada yapacağınız seçim, neyi açacağınızdan çok neyi kapatacağınızdır. Her işlevin kendi anahtarı vardır ve **Yapay zekâya erişime izin ver** hepsini bir anda kapatır.
 
-## Related Topics
+## İlgili konular
 
-- [Messages & Channels](messages-and-channels) — sending messages directly in the app
-- [Nodes](nodes) — the node list the read functions draw from
-- [Node Metrics](node-metrics) — the telemetry behind Get mesh metrics
+- [Mesajlar ve kanallar](messages-and-channels) — uygulamada doğrudan mesaj gönderme
+- [Düğümler](nodes) — okuma işlevlerinin kullandığı düğüm listesi
+- [Düğüm ölçümleri](node-metrics) — "Ağ ölçümlerini al" işlevinin arkasındaki telemetri
