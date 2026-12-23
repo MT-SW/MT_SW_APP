@@ -1,6 +1,6 @@
 ---
-title: Map & Waypoints
-parent: User Guide
+title: מפה ונקודות ציון
+parent: מדריך למשתמש
 nav_order: 6
 last_updated: 2026-12-22
 description: View node positions on the map, create and share waypoints, manage map layers, Site Planner and signal surveys, and control position sharing and privacy.
@@ -16,264 +16,239 @@ aliases:
   - kml
 ---
 
-# Map & Waypoints
+# מפה ונקודות ציון
 
-The Map screen shows the geographic positions of nodes on your mesh, along with shared waypoints.
+מסך המפה מציג את המיקומים הגאוגרפיים של הצמתים ב-mesh שלך, יחד עם נקודות ציון ששותפו.
 
-In the web app the map, node maps, tracks, the traceroute map and the discovery map work on MapLibre, and the [Site Planner](#site-planner) and [map layers](#map-layers) work there too. Imported files and coverage estimates last until you reload or close the browser tab, and `.kmz` files can't be imported. Offline terrain downloads are in the Android and desktop apps only, and offline maps and the AR mesh view on Android only.
+באפליקציית האינטרנט המפה, מפות הצמתים, המסלולים, מפת ה-traceroute ומפת הגילוי עובדות על MapLibre, וגם [מתכנן האתרים](#site-planner) ו[שכבות המפה](#map-layers) עובדים שם. קבצים מיובאים ותחזיות כיסוי נשמרים עד שתטען מחדש או תסגור את לשונית הדפדפן, ואי אפשר לייבא קבצי `.kmz`. מפות לא מקוונות והורדות שטח זמינות רק באפליקציות Android ובמחשב.
 
-## Map View
+## תצוגת המפה
 
-The map displays:
+המפה מציגה:
+- **מיקומי צמתים** — סמנים צבעוניים לכל צומת שמדווח על מיקום
+- **נקודות ציון** — נקודות עניין ששותפו
+- **המיקום שלך** — מיקום ה-GPS הנוכחי שלך
 
-- **Node positions** — colored markers for each node reporting location
-- **Waypoints** — shared points of interest
-- **Your position** — your current GPS location
+### סמני צמתים
 
-### Node Markers
+כל צומת שמדווח על מיקום מוצג כסמן **שבב צומת** שמציג את השם הקצר של הצומת. השבב צבוע לפי צבע הזהות של הצומת עצמו (צבע קבוע שנגזר ממספר הצומת) — אותו שבב שמופיע ברשימת הצמתים, כך שצומת נראה אותו דבר בכל מקום. צבע הסמן **לא** מציין אם הצומת מקוון או לא. כשמיקום של צומת מתעדכן בזמן אמת, הסמן שלו מהבהב לרגע. הקשה על שבב פותחת את הפרטים של אותו צומת.
 
-Each node that reports a position is shown as a **node chip** marker displaying the node's short name. The chip is colored by the node's own identity color (a stable color derived from its node number) — the same chip used in the node list, so a node looks the same everywhere. Marker color does **not** encode online/offline status. When a node's position updates live, its marker briefly pulses. Tapping a chip opens that node's details.
+### פקדי המפה
 
-Nodes within 5 m of each other, which is common when they share a reduced position precision or sit at one site, are drawn as one chip with a count on its corner, showing a favorite or your own node when one is there. Tapping it lists every node at that spot, favorites first. Nearby markers are clustered as you zoom out. Tapping a cluster zooms in to fit its nodes, and a cluster whose nodes all share one spot lists them instead. With **Show Precision Circles** on, each spot's circle stays visible inside a cluster too.
+- **זום** — צביטה או כפתורי +/-
+- **הזזה** — גרור כדי לחקור
+- **מרכוז** — הקש על כפתור המיקום כדי לעקוב אחרי המיקום שלך
+- **הקשה על צומת** — הקש על סמן צומת כדי לראות פרטים
 
-### Map Controls
+סרגל הכלים הצף נותן גישה מהירה למצפן, לבוררי סוג המפה והשכבות, למסנני צמתים, למתכנן האתרים ולמעקב מיקום. הקש על המצפן כדי לכוון את הצפון למעלה, או על כפתור המיקום כדי לעקוב אחרי המיקום הנוכחי שלך. כשהמפה עוקבת אחריך, המצפן מפעיל ומכבה במקום זאת נעילת כיוון, כך שהמפה מסתובבת יחד עם הטלפון. בבניות **Google Play** מצטרף אליהם כפתור רענון כשמוצגת שכבת רשת; ב**FOSS** וב**מחשב**, רענן שכבת רשת מהשורה שלה בגיליון השכבות.
 
-- **Zoom** — pinch or use +/- buttons
-- **Pan** — drag to explore
-- **Center** — tap the location button to follow your position
-- **Node tap** — tap a node marker to view details
+![סרגל הכלים הצף של המפה עם מצפן, מסנן, רענון ופקדי מיקום](../../assets/screenshots/map_controls_overlay.png)
 
-The floating toolbar provides quick access to the compass, the map type and layers pickers, node filters, Site Planner, and location tracking. Tap the compass to reorient north-up, or tap the location button to follow your current position. While the map follows you, the compass instead turns heading lock on and off, so the map rotates with the phone. On **Google Play** builds a refresh button joins them while a network layer is showing; on **FOSS** and **Desktop**, refresh a network layer from its own row in the layers sheet instead.
+### סינון המפה
 
-![Map floating toolbar with compass, filter, refresh, and location controls](../../assets/screenshots/map_controls_overlay.png)
+הקש על כפתור המסנן בסרגל הכלים הצף כדי לפתוח את **סנן מפה**. **תצוגה** שולטת במה שמצויר: **רק מועדפים**, **הצג נקודות ציון**, **הצג עיגולי דיוק**, וסרגל שמסתיר צמתים שלא נשמעו לאחרונה. **תפקידי צמתים** הוא שבב לכל תפקיד מכשיר, בתוספת **הכול** להצגת כל התפקידים; שבב נבחר פירושו שהתפקיד מוצג. **צמתים** מצמצם את הקבוצה עוד יותר עם **הסתר צמתים לא מקוונים**, **הצג רק צמתים ישירים**, **רק חתומים**, **רק מוצפנים**, **החרג MQTT**, **הצג צמתים שהתעלמת מהם**, ו**כלול לא ידועים** — אותם כללים כמו [מסנני הרשימה](nodes) של רשימת הצמתים.
 
-### Filtering the Map
+נקודה על כפתור המסנן פירושה שלפחות מסנן אחד מסתיר צמתים — בדוק אותה לפני שאתה מסיק שה-mesh שקט. כיבוי **הצג נקודות ציון** מסתיר כל נקודת ציון, כולל שלך. **הצג צמתים שהתעלמת מהם** מוסיף אותם למפה ולא מציג רק אותם — בניגוד ל**הצג רק צמתים שהתעלמת מהם** ברשימת הצמתים.
 
-Tap the filter button in the floating toolbar to open **Filter map**. **Display** controls what is drawn: **Only Favorites**, **Show Waypoints**, **Show Precision Circles**, and a slider that hides nodes not heard from recently. **Node roles** is a chip per device role, plus **All** to show every role; a selected chip means that role is shown. **Nodes** narrows the set further with **Hide offline nodes**, **Only show direct nodes**, **Signed only**, **Encrypted only**, **Exclude MQTT**, **Show ignored nodes**, and **Include unknown** — the same rules as the node list's [filter toggles](nodes).
+## תצוגת mesh מוגברת במציאות
 
-A dot on the filter button means at least one filter is hiding nodes — check it before concluding the mesh is quiet. Turning **Show Waypoints** off hides every waypoint, including your own. **Show ignored nodes** adds them to the map rather than showing only them — unlike the node list's **Only show ignored Nodes**.
+תצוגת ה-mesh מציירת צמתים ונקודות ציון מעל מצלמת הטלפון, כל אחד בכיוון ובגובה שבו הוא נמצא, עם המרחק שלו וגיל המיקום שלו. היא דורשת מצלמה אחורית וחיישן כיוון, ולכן מופיעה רק בטלפונים Android שיש בהם את שניהם, בבניות Google Play וFOSS כאחד. היא לא זמינה במחשב. בפתיחה היא מבקשת גישה למצלמה ואחר כך למיקום.
 
-## AR mesh view
+הקש על כפתור תצוגת ה-mesh (**פתח תצוגת mesh**) בין כפתורי המפה, ליד המתכנן, כדי לראות את כל ה-mesh. התצוגה נפתחת קודם כ**פנורמת שטח**: קו הרקיע מסביב כפי שהוא נראה ממקום הצומת שלך (המיקום והגובה שלו), עם הצמתים מוצבים מולו. משנים את המקום בעזרת הכפתור "מ-": הצומת שלך (ברירת המחדל), הטלפון הזה, כל צומת אחר עם מיקום, או מיקום שמקלידים ידנית. גובה האנטנה מחושב כברירת מחדל מגובה הצומת ("מצומת") ואפשר לקבוע אותו ידנית (2, 5, 10, 20, 30 מ'). צמתים מצוירים כמו במפה (תג צבעוני עם השם הקצר) עם קו מתאר **ירוק** כשהם עולים מעל הרכס שלפניהם, ו**אדום** כשרכס מסתיר אותם. גרור כדי לסובב את התצוגה, בחר את טווח השטח (2, 5, 15, 25, 40, 80 או 100 ק"מ; הוא רק טוען שטח) ובנפרד "צמתים עד" (25, 50, 100, 200, 500 או 1000 ק"מ; ברירת מחדל 100 ק"מ; צמתים מעבר לטווח השטח עדיין מצוירים, ומוסתרים רק על ידי גבעות בתוך השטח הטעון), והקש על צומת כדי לפתוח את הפרטים שלו. "אפשרויות" קובע את גובה האנטנות של הצמתים המוצגים, מקדם האופק הרדיו (4/3, או 1 לחישוב גיאומטרי טהור), שדה הראייה (60°–360°), והצגה של צמתים בטווח הראייה בלבד ושל השמות. ב"אפשרויות" אפשר גם להפעיל את **מבנים** (כבוי כברירת מחדל): קו הרקיע מוגבה על ידי המבנים של OpenStreetMap. מורידים אותם פעם אחת ("הורד מבנים", סביב המכשיר המחובר שלך: כל מבנה עד 15 ק"מ, רק הגבוהים — שמונה קומות או 20 מ' ומעלה — ב-25, 50 או 100 ק"מ), והם נקראים מהמכשיר, כך שפתיחת הפנורמה נשארת מהירה; "מחק מבנים שמורים" מסיר אותם. זו גיאומטריה בלבד: צומת בטווח הראייה עדיין יכול להיות מחוץ לטווח הרדיו, וזה מוכרע על ידי פרופיל הקישור במתכנן. השטח מגיע מאותו מקור כמו המתכנן (נדרש אינטרנט), והשיטה מ-Horizon view של MeshRF (GPL-3.0). סמל המצלמה למעלה מחליף לתצוגת המצלמה המתוארת למטה, וחזרה ממצלמה מחזירה לפנורמה. מסלול או traceroute נפתחים ישר בתצוגת המצלמה. התצוגה מסוננת לפי אותן הגדרות **סנן מפה** כמו המפה. התפריט בלחיצה ארוכה ברשימת הצמתים, דף הפרטים של צומת, גיליון המצפן שלו, יומן המיקומים שלו ומפת traceroute גם הם פותחים את התצוגה. כשהיא נפתחת מצומת, היא מציגה רק אותו צומת, בתוספת המסלול או הנתיב שממנו הגעת. הפנורמה מסתובבת יחד עם הטלפון (כפתור **מצפן**; נגיעה בתצוגה מכבה את המצפן כדי שתוכל להסתכל סביב ביד). כפתור **הזז** מציג את אותה מפה כמו המפה הראשית (מפת בסיס, זום, צמתים כתגים צבעוניים) עם צלב באמצע: הזז אותו ושחרר, והפנורמה מצוירת מחדש מהמקום החדש, בכל מקום באזור (**חזור לצומת שלי** משחזר את המקום ברירת המחדל). המתג **רק מועדפים** ב"אפשרויות" מציג רק צמתים מועדפים. צמתים שאינם מדווחים על מיקום מדויק מקבלים **עיגולי דיוק**: עיגול על הקרקע במפת ההזזה, סגלגל בגודל הספק בפנורמה; כבה אותם ב"אפשרויות". הטווח, גובה האנטנות, מקדם האופק הרדיו וטווח הצמתים נזכרים. התצוגה משתמשת באותם צבעים כמו שאר האפליקציה. ב"אפשרויות" נמצא גם **שטח לא מקוון**: הכפתור "שמור שטח" שומר במכשיר את השטח סביב המקום שממנו אתה מסתכל, לכל הטווחים עד לזה שנבחר ב"כמה שטח לשמור" (2, 5, 15, 25, 40, 80 או 100 ק"מ; ברירת מחדל 100 ק"מ) (זה לוקח בערך עשרה עד כמה עשרות MB, והגודל מוצג). השטח השמור עובד בלי אינטרנט, והפנורמה והמתכנן לקישור משתמשים בו שניהם; "מחק שטח שמור" מסיר אותו. המראה של השטח (רכסים מוחלקים, אדי עמק, מרקם סלע, יערות, אור שמש נמוכה וחמים) תלוי בהגדרה **איכות פנורמה** ב"אפשרויות נוספות": _אוטומטי_ (ברירת מחדל: מתחיל בטוב ביותר ויורד בעצמו כשהתמונה מתקתקת), _הטובה ביותר_, _טובה מאוד_ או _טובה_ (קל). בחירה ידנית מכבה את המצב האוטומטי. לרכסים יש מעבר זכוכית עם קו מתאר בהיר; מרקם הסלע והיער (גרעין ויער כהה במדרונות) מופעל בנפרד על ידי ההגדרה **מרקם סלע ויער** (כבוי כברירת מחדל).
 
-The mesh view draws nodes and waypoints over the phone's camera, each in the direction and at the height where it stands, with its distance and the age of its position. It needs a back camera and an orientation sensor, so it appears only on Android phones that have both, on Google Play and FOSS builds alike. It isn't available on Desktop. On opening, it asks for camera access and then location.
+- **הקשה** על צומת פותחת את דף הפרטים שלו, או על נקודת ציון פותחת את המידע שלה.
+- **לחיצה ארוכה** על צומת או נקודת ציון כדי למצוא אותו. התצוגה אומרת כמה לסובב ולהטות, הטלפון מתקתק ככל שאתה מתקרב, והיא מהבהבת פעם אחת כשאתה על המטרה.
+- צומת שאי-הוודאות במיקומו מכסה את המקום שלך לא מקבל כיוון משמעותי, ולכן הוא עולה על המכ"ם שבתחתית. כוון את הטלפון למטה כדי להגדיל את המכ"ם.
+- גבולות גיאופנס של נקודות ציון מסומנים בקו מתאר, והתצוגה אומרת מתי אתה בתוך אחד מהם.
+- הפעלות [סקר אותות](#signal-survey) שמוצגות במפה מצוירות על הקרקע סביבך, באותם צבעים, עד לכ-300 מ'. בזמן שסקר מקליט, התצוגה אומרת זאת עם מספר הקריאות, כך שאפשר ללכת במסלול ולראות את הכיסוי מתמלא.
 
-Tap the mesh view button (**Open mesh view**) in the map's top bar to see the whole mesh, filtered by the same **Filter map** settings as the map. The node list's touch & hold menu, a node's detail page, its compass sheet, its position log, and a traceroute map open the view too. Opened from a node, it shows only that node, plus the track or route you came from.
+כשלטלפון שלך אין גובה מיקום, המטרות נמצאות בגובה שלך והתצוגה אומרת שהגובה משוער. בלי גישה למצלמה, או כשהטלפון חם מדי, התצוגה ממשיכה כמצפן.
 
-- **Tap** a node to open its detail page, or a waypoint to open its info.
-- **Touch & hold** a node or waypoint to find it. The view says how far to turn and tilt, the phone ticks as you turn closer, and it pulses once you are on target.
-- A node whose position uncertainty covers your own spot has no meaningful direction, so it goes on the radar at the bottom instead. Point the phone down to enlarge the radar.
-- Waypoint geofences are outlined, and the view says when you are inside one.
-- [Signal survey](#signal-survey) sessions shown on the map are painted on the ground around you, in the same colors, out to about 300 m. While a survey records, the view says so with its reading count, so you can walk a route and watch coverage fill in.
+## נקודות ציון
 
-When your phone's position has no altitude, targets sit level with you and the view says elevation is approximate. Without camera access, or while the phone is too hot, the view carries on as a compass.
+נקודות ציון הן נקודות עניין ששותפו, גלויות לכל מי שב-mesh שלך.
 
-## 3D map on Android XR
+### יצירת נקודת ציון
 
-On an Android XR headset, the Google Play build adds a **Full Space** button. Full Space is the headset mode in which the app shares the room with 3D content. There the app stays as its own panel and gains a row of controls:
+הצומת שלך חייב להיות מחובר — המפה מתעלמת מלחיצה ארוכה כשהוא לא מחובר, כי שמירת נקודת ציון פירושה שידורה.
 
-- **Home Space** leaves Full Space, and **3D map** opens or closes the terrain table.
-- **Map panel** docks the 2D map beside the app. **Open in panel**, at the top of a conversation or a node's details, docks that screen too, up to three at once. In Home Space it opens a separate window instead.
-- **MT_SW Hardware Showcase** puts your mesh's nodes on a wall rack and device models on a table, at real size.
-- **Passthrough** steps between the headset's own setting, a dimmed room and a hidden room, on headsets that let apps change it.
+1. לחץ לחיצה ארוכה על המפה במקום הרצוי.
+2. הזן שם ותיאור אופציונלי.
+3. בחר סמל/אמוג'י לנקודת הציון.
+4. הקש על **שלח** כדי לשתף עם ה-mesh.
 
-Turn a palm up to see a card with your node's name, connection, battery level and unread messages. Chirpy stands beside the app and reacts to messages, alerts and lost connections, and a new message plays a sound.
+נקודות ציון תמיד משודרות לכל ה-mesh בערוץ הראשי. בניגוד להודעה, אי אפשר להפנות נקודת ציון לערוץ אחד או לשלוח אותה כהודעה ישירה.
 
-Full Space asks for head tracking, and for hand tracking for the palm card. The showcase, setting the table on a desk and scanning QR codes ask for access to the room's surfaces. Everything else works if you refuse. FOSS builds run on a headset as the flat app only.
+### מאפייני נקודת ציון
 
-**3D map** stands a terrain table beside the app, built from the positions your nodes have shared and centered on your connected node when it has a position. **Show in 3D** in a node's details opens the table centered on that node. The table shows:
+| מאפיין | תיאור |
+|----------|-------------|
+| שם | מזהה קצר (עד 29 תווים) |
+| תיאור | תיאור ארוך יותר, אופציונלי |
+| סמל | אמוג'י סמן על המפה |
+| נעול | אם נעול, רק היוצר יכול לערוך או למחוק |
+| תפוגה | תאריך ושעה אופציונליים להסרה אוטומטית |
+| גיאופנס | אזור התראה אופציונלי לכניסה/יציאה — ראה [גבולות גיאופנס לנקודות ציון](#waypoint-geofences) |
 
-- the terrain in relief, with any of the 2D map's raster base maps draped over it, satellite first, or in elevation colors when you pick **Elevation**
-- elevation contours when you turn on **Contours**, in meters or feet by your [units setting](units-and-locale)
-- buildings, where a downloaded offline region reaches zoom 13 or closer
-- nodes as chips like the 2D map's, with routers and other infrastructure nodes standing as towers
-- comets that fly along the links from each node your node hears, colored by signal quality, and along both directions of the last traceroute that had a route
+### תפוגת נקודת ציון
 
-The table's control panel holds the base map and **Elevation** chips, **Contours**, **Buildings** and a **Zoom** slider, plus the credits for what is on the table. **Buildings** appears only when a downloaded region has them. The terrain downloads as the table builds, so it needs a network connection; if that fails the app says the terrain could not be loaded. With no positioned nodes there is no area to show. Where no terrain data exists, the ground is drawn flat.
+נקודת ציון נשארת עד שמוחקים אותה, אלא אם כן מפעילים את **פג תוקף** בעורך נקודות הציון. המתג מתחיל את התפוגה שמונה שעות קדימה; שנה אותה בעזרת הבוררים **תאריך** ו**שעה**. כשהזמן הזה עובר, נקודת הציון מוסרת, וזה מתאים לסמנים זמניים כמו נקודות התכנסות, סכנות או מקומות פגישה.
 
-## Waypoints
+נקודות ציון שפג תוקפן מוסתרות אוטומטית מהמפה כדי שלא יעמיסו על התצוגה. ספירת התפוגה מבוססת על הזמן המוחלט שבחרת, ולא על משך זמן מרגע שנוצרה נקודת הציון או התקבלה.
 
-Waypoints are shared points of interest, visible to everyone on your mesh.
+### גבולות גיאופנס לנקודות ציון
 
-### Creating a Waypoint
+כל נקודת ציון יכולה גם להגדיר **גיאופנס** — אזור התראה — כדי שאתה או אחרים תקבלו התראה כשצומת נכנס אליו או יוצא ממנו:
 
-Your node must be connected — the map ignores a touch & hold while it is not, because saving a waypoint means broadcasting it.
+1. קבע **רדיוס גיאופנס** משבבי ההגדרות המוכנות (או **כבוי** כדי לבטל), או הקש על **קבע אזור במפה** כדי לצייר אזור מלבני מותאם אישית.
+2. כשאזור מוגדר, הפעל **הודע בכניסה** ו/או **הודע ביציאה**.
+3. לחלופין הפעל **רק מועדפים** כדי להגביל את ההתראות לצמתים המועדפים שלך.
 
-1. Touch & hold the map at the desired location.
-2. Enter a name and optional description.
-3. Choose an icon/emoji for the waypoint.
-4. Tap **Send** to share with the mesh.
+מאחר שנקודות ציון (והגיאופנסים שלהן) משודרות לכל ה-mesh, רק ה**יוצר** מקבל התראה כברירת מחדל. אם מישהו אחר שיתף איתך נקודת ציון עם גיאופנס, תצוגת הפרטים שלה מציעה אפשרות **הודע לי על חציות** כדי שתוכל לקבל גם התראות כניסה/יציאה עבורה.
 
-Waypoints always broadcast to the whole mesh on the primary channel. Unlike a message, a waypoint cannot be addressed to one channel or sent as a direct message.
+### ניהול נקודות ציון
 
-### Waypoint Properties
+- הקש על נקודת ציון כדי לראות את השם, התיאור ורדיוס הגיאופנס שלה. בבניות **Google Play** ההקשה הראשונה פותחת את בועת המידע של הסמן — הקש על הבועה כדי לפתוח את נקודת הציון עצמה
+- **נקודות ציון נעולות** אפשר לשנות ב-mesh רק על ידי הצומת שנעל אותן
+- נקודות ציון לא נעולות יכולות להיערך על ידי כל חבר mesh בזמן שהוא מחובר לצומת — שמירה משדרת את נקודת הציון מחדש
+- אישור מחיקה מסיר את העותק שלך. כדי להסיר אותה גם מהמפה של כולם, בחר **מחק לכולם** בחלון המחיקה; התיבה הזו מופיעה רק לנקודת ציון שמותר לך לשנות (לא נעולה, או נעולה על ידיך) ורק כשאתה מחובר
 
-| Property   | תיאור                                                                          |
-| ---------- | ------------------------------------------------------------------------------ |
-| שם         | Short identifier (max 29 characters)                        |
-| תיאור      | Optional longer description                                                    |
-| Icon       | Visual marker emoji on the map                                                 |
-| נעול       | If locked, only the creator can edit or delete                                 |
-| Expiration | Optional auto-remove date and time                                             |
-| Geofence   | Optional enter/exit alert area — see [Waypoint Geofences](#waypoint-geofences) |
+## שכבות מפה
 
-### Waypoint Expiration
+הקש על סמל השכבות במפה כדי לפתוח את **נהל שכבות מפה**. אפשר לייבא שכבות משלך בפורמט `.kml`, `.kmz` או GeoJSON, כולל שכבות קרקע של KMZ (תמונות עם קואורדינטות, כמו אריחי טופוגרפיה או צילום אוויר מיוצאים), שמונחות לפי הגבולות שהוגדרו להן. מוסיפים שכבה על ידי בחירת קובץ עם **הוסף שכבה**, פתיחת קובץ עם MT_SW, או שיתוף אליה מאפליקציה אחרת. קובץ שנפתח או שותף כך נדחה אם הוא מעל 50 MB (10 MB עבור GeoJSON). **הוסף שכבת רשת** במקום זאת מקבל שם וכתובת `https://` שמצביעה על קובץ KML או GeoJSON (גם `http://` עובד במחשב, אבל ב-Android רק עבור `localhost`); אותה שכבה נושאת אחר כך כפתור רענון משלה בגיליון. הגיליון נגלל כעמוד אחד, כך ששורת השכבות נשארת נגישה מתחת לרשימה ארוכה של אזורים שהורדו. בבניות **Google Play** כפתור הרענון של סרגל הכלים מביא מחדש בבת אחת כל שכבת רשת גלויה.
 
-A waypoint stays until it is deleted unless you turn on **Expires** in the waypoint editor. The switch starts the expiry eight hours out; change it with the **Date** and **Time** pickers. Once that time passes, the waypoint is removed, which suits temporary markers such as rally points, hazards, or meeting locations.
+גודל השכבה מוגבל כדי להגן על הזיכרון: שכבת GeoJSON מעל 10 MB ושכבת KML או KMZ מעל 50 MB נדחות בייבוא ואינן מצוירות, וקובץ `.json` שאינו GeoJSON נדחה. בבניות **Google Play**, שכבה עם יותר פרטים ממה שהמפה יכולה לצייר נשארת לא מצוירת, והודעה מציינת את שם השכבה.
 
-Expired waypoints are automatically hidden from the map so they don't clutter the display. The expiration countdown is based on the absolute time you picked, not a duration from when the waypoint was created or received.
+שכבות מיובאות מופיעות ברשימה עם מתג להצגה/הסתרה של כל אחת ואפשרות להסיר אותה. לכל שכבה — מיובאת או כיסוי מובנה — יש מחוון שקיפות משלה כשהיא דלוקה, כך שאפשר להחליש כיסוי במקום רק לכבות אותו. זה עובד בבנייה של Google Play, בבנייה של FOSS וב**מחשב**, שחולק את אותו מאגר שכבות ואת אותו בורר קבצים.
 
-### Waypoint Geofences
+### מתכנן אתרים
 
-Any waypoint can also define a **geofence** — an alert area — so you or others get notified when a node enters or leaves it:
+**מתכנן אתרים** מעריך כיסוי RF עבור משדר ומצייר אותו על המפה כשכבה צבעונית. פתח אותו מכפתור מתכנן האתרים בסרגל הכלים של המפה, או מדף הפרטים של צומת עם **הערך כיסוי** (מוצג רק לצמתים עם מיקום ידוע). הטופס מכיל ארבעה חלקים:
 
-1. Set a **geofence radius** from the preset chips (or **Off** to disable), or tap **Set area on map** to draw a custom rectangular area instead.
-2. Once a region is set, toggle **Notify on enter** and/or **Notify on exit**.
-3. Optionally enable **Favorites only** to limit alerts to your favorited nodes.
+- **אתר / משדר**: שם, קו רוחב ואורך, **הספק שידור (W)**, **תדר (MHz)**, **גובה אנטנה (מ')**, ו**הגבר אנטנה (dBi)**. שבבים כמו **השתמש במיקום הצומת הנוכחי** ו**השתמש במרכז המפה** ממלאים את הקואורדינטות.
+- **מקלט**: **רגישות מקלט (dBm)** ו**גובה מקלט (מ')**.
+- **אפשרויות סימולציה**: **טווח מקסימלי (ק"מ)**, מ-1 עד 150.
+- **תצוגה**: **פלטת צבעים**.
 
-Since waypoints (and their geofences) are broadcast to the whole mesh, only the **creator** is alerted by default. If someone else shares a geofenced waypoint with you, its detail view offers a **Notify me of crossings** opt-in so you can also receive enter/exit alerts for it.
+הקש על **הערך כיסוי** כדי להריץ אותו. האפליקציה מחשבת את ההערכה בעצמה, לפי מודל ההתפשטות ITU-R P.1812 מעל שטח Mapterhorn, בבניות Google Play, FOSS, במחשב ובאפליקציית האינטרנט באותה מידה. השטח יורד בפעם הראשונה שמעריכים אזור, לכן השלב הזה דורש חיבור לרשת; אם הוא נכשל, הטופס חוזר עם הערה לבדוק את החיבור. ההערכה המוכנה מתווספת תחת **נהל שכבות מפה** כשכבת הערכת כיסוי, והמפה עוברת אליה.
 
-### Managing Waypoints
+### סקר אותות
 
-- Tap a waypoint to see its name, description, and geofence radius. On **Google Play** builds the first tap opens the marker's info bubble — tap the bubble to open the waypoint itself
-- **Locked waypoints** can only be changed on the mesh by the node that locked them
-- Unlocked waypoints can be edited by any mesh member while connected to a node — saving re-broadcasts the waypoint
-- Confirming a delete removes your own copy. To remove it from everyone else's map too, select **Delete for everyone** in the delete dialog; that box appears only for a waypoint you may change (unlocked, or locked by you) and only while you are connected
+מתכנן האתרים מנבא כיסוי; **סקר אותות** מודד אותו. הפעל את **הקלט** בתחתית גיליון השכבות, ואז לך או נסע עם המכשיר שלך. כל חבילה שהמכשיר שומע דרך LoRa נרשמת עם עוצמת האות שלה (RSSI ו-SNR) והמיקום של הטלפון באותו רגע. הסקר רק מקשיב: הוא לא שולח כלום ל-mesh.
 
-## Map Layers
+![פקדי סקר אותות שמקליטים הפעלה, עם מקרא הצבעים, מתג מפת החום ושתי הפעלות ברשימה](../../assets/screenshots/map_signal_survey.png)
 
-Tap the layers icon on the map to open **Manage Map Layers**. It imports your own overlays in `.kml`, `.kmz`, or GeoJSON format, including KMZ ground overlays (georeferenced images, such as exported topo or aerial tiles), which drape at their stated bounds. Add one by picking a file with **Add Layer**, opening a file with MT_SW, or sharing it into the app from another app. A file opened or shared this way is refused if it is over 50 MB (10 MB for GeoJSON). **Add Network Layer** instead takes a name and an `https://` URL pointing at a KML or GeoJSON file (`http://` also works on Desktop, but on Android only for `localhost`); that layer then carries its own refresh button in the sheet. The sheet scrolls as one page, so the layer list stays reachable under a long list of downloaded regions. On **Google Play** builds the toolbar's refresh button re-fetches every visible network layer at once.
+כל פעם שמפעילים את **הקלט** מתחילה הפעלה חדשה, וכיבוי שלו מסיים אותה. ההפעלה מצוירת על המפה בזמן ההקלטה: ריבועים צבעוניים לאורך המסלול שלך, כשכל ריבוע מייצג את הקריאה הברורה ביותר שנלקחה בתוכו. הריבועים רחבים בערך 50 מ' ברמת רחוב, ומתרחבים כשמתרחקים בזום, כך שהסקר נשאר גלוי בקנה מידה של עיר.
 
-A layer's size is capped to protect memory: a GeoJSON layer over 10 MB and a KML or KMZ over 50 MB are refused at import and not drawn, and a `.json` file that isn't GeoJSON is refused. On **Google Play** builds, a layer with more detail than the map has room to draw is left undrawn, and a message names the layer.
+- **הצבעים** מדרגים את ה-SNR הטוב ביותר של הריבוע מול הגדרת המודם שבה הופעלה ההקלטה, אותו דירוג שמד האות משתמש בו: ירוק טוב, צהוב סביר, כתום גרוע, ואדום חלש מכדי להסתמך עליו. ראה [איך מד האות עובד](signal-meter).
+- **הקש על ריבוע** כדי לראות את ה-SNR וה-RSSI שלו, כמה קריאות הוא מחזיק, כמה צמתים נשמעו שם, ומתי הגיעה האחרונה. קווים יוצאים מהריבוע לכל צומת שנשמע שם ישירות, בצבע האות של אותו צומת, כך שאפשר לראות איזה צומת מכסה איזה רחוב. קו מסתיים במקום שבו הצומת מדווח על מיקומו, ברמת הדיוק שהוא משתף; צומת שלא משתף מיקום לא מקבל קו.
+- **הצג כמפת חום** מחליף את הריבועים בזוהר חלק באותם צבעים. כל צבע זורח במקומות שבהם המסלול עבר דרך ריבועים באותו דירוג, כך שנקודה שעמדת בה זמן רב לא זורחת חזק יותר מנקודה שרק נסעת דרכה. לא ניתן להקיש על ריבועים כשמפת החום מוצגת.
+- **בתוך [תצוגת ה-mesh המוגברת במציאות](#ar-mesh-view)** ההפעלות הגלויות מצוירות על הקרקע סביבך.
+- **ההפעלות** מופיעות מתחת למתג, החדשה ביותר קודם. העין מציגה או מסתירה הפעלה במפה, כפתור ההורדה מייצא את הקריאות שלה כקובץ CSV לקובץ שתבחר, והפח מוחק אותה.
 
-Imported layers are listed with a toggle to show/hide each one and an option to remove it. Each layer — imported or built-in overlay — carries its own opacity slider while it is switched on, so an overlay can be faded back rather than only switched off. This works on the Google Play build, the FOSS build, and **Desktop**, which shares the same layer store and file picker.
+ההקלטה כבויה עד שמפעילים אותה, ונשארת דלוקה עד שמכבים אותה או שהאפליקציה נסגרת, כך שהיא ממשיכה להשתמש במיקום כשהאפליקציה רצה ברקע. הקריאות נשמרות לפי מכשיר. הן נשארות במכשיר שלך אלא אם כן תייצא אותן, והן נכללות בגיבוי מסד הנתונים. קריאה ממוקמת במקום שבו המכשיר נמצא: לפי ה-GPS של המכשיר עצמו כל עוד הקביעה האחרונה שלו בת פחות מ-15 שניות, אחרת לפי קביעת הטלפון שלך אם היא בת פחות מ-15 שניות ומדויקת ל-50 מ', או אם היא לא מדווחת על דיוק כלל. מכשיר עם מיקום קבוע, או GPS שמדווח שהוא עומד במקומו, ממוקם במיקום הזה. למכשיר שמחובר דרך הרשת, מיקום הטלפון משמש רק כשהמכשיר לא מדווח מיקום משלו, כי המכשיר עשוי להימצא במקום אחר. בלי שניהם לא נרשם כלום; השורה מתחת ל**הקלט** אומרת מה חסר, עם כפתור לאישור גישה או לפתיחת הגדרות מיקום. ההקלטה גם מושהית כשאין מכשיר מחובר ובשניות ה-15 הראשונות אחרי החיבור. סקר אותות עובד ב-Android, ב-iPhone/iPad ובמחשב. למחשב אין מיקום משלו, לכן הוא משתמש רק במיקום ה-GPS של המכשיר המחובר; עד שהמכשיר מדווח עליו, השורה מתחת ל**הקלט** אומרת שהיא ממתינה לו.
 
-### Site Planner
+## שיתוף מיקום
 
-**Site Planner** estimates RF coverage for a transmitter and draws it on the map as a color-coded overlay. Open it from the Site Planner button in the map toolbar, or from a node's detail page with **Estimate coverage** (shown only for nodes with a known position). The form has four sections:
+### הפעלת שיתוף מיקום
 
-- **Site / Transmitter**: name, latitude and longitude, **TX power (W)**, **Frequency (MHz)**, **Antenna height (m)**, and **Antenna gain (dBi)**. Chips such as **Use current node location** and **Use map center** fill in the coordinates.
-- **Receiver**: **Receiver sensitivity (dBm)** and **Receiver height (m)**.
-- **Simulation Options**: **Max range (km)**, from 1 to 150.
-- **Display**: **Color palette**.
+הצומת שלך משתף את מיקום ה-GPS שלו לפי:
+- **מרווח שידור** — שיתוף המיקום בטיימר קבוע
+- **מיקום חכם** — שיתוף רק אחרי שזזת מספיק; **מרווח מינימלי** קובע את הפער הקצר ביותר בין שידורים, ו**מרחק מינימלי** קובע כמה עליך לזוז
+- **מיקום קבוע** — פרסום קו רוחב, קו אורך וגובה שאתה מזין ידנית, במקום קריאת ה-GPS
+- **מצב GPS** — **מופעל**, **מכובה**, או **לא קיים** בחומרה הזו; מוצע רק כש**מיקום קבוע** כבוי
 
-Tap **Estimate coverage** to run it. The app computes the estimate itself, using the ITU-R P.1812 propagation model over Mapterhorn terrain, on Google Play, FOSS, Desktop, and the web app alike. The terrain downloads the first time an area is estimated, so that step needs a network connection; if it fails, the form comes back with a note to check your connection. The finished estimate is added under **Manage Map Layers** as a coverage estimate layer, and the map moves to it.
+הגדר את התנהגות המיקום ב-**הגדרות → תצורת מכשיר → מיקום**, ושמירה שלה מפעילה מחדש את הצומת. בלי חיבור המסך נפתח לקריאה בלבד, עם הנחיה להתחבר לפני שינוי כלשהו. לרשימה המלאה של השדות, ראה [הגדרות — מכשיר ומשתמש](settings-radio-user).
 
-### Signal Survey
+### שיקולי פרטיות
 
-Site Planner predicts coverage; **Signal survey** measures it. Turn on **Record** at the bottom of the layers sheet, then walk or drive with your radio. Each packet the radio hears over LoRa is logged with its signal strength (RSSI and SNR) and your phone's location at that moment. The survey only listens: it sends nothing onto the mesh.
+> 🔒 **פרטיות:** נתוני מיקום משודרים לכל הצמתים בערוץ שלך. אם אינך רוצה ששיתוף המיקום שלך, הגדר **מצב GPS** ל**מכובה**, או השתמש ב**מיקום קבוע** במקום אחר. כדי להמשיך לשתף מיקום בלי לציין את מקומך המדויק, ערוך את הערוץ ב-**הגדרות → ערוצים**, כבה **מיקום מדויק**, והגדר את המחוון שמתחתיו — אז הערוץ מפרסם אזור משוער, שמוצג כ-± מרחק, במקום נקודה מדויקת. ערוץ שאינו מוצפן באופן מאובטח (מפתח של בייט אחד, המפתח הברירת מחדל, או אין מפתח בערוץ הראשי או בערוץ משני שהראשי שלו הוא אחד מאלה) לא יכול לשאת מיקום מדויק: המתג מושבת עם "לא זמין בערוץ שאינו מוצפן באופן מאובטח", והמחוון נעצר ב-15 סיביות.
 
-![Signal survey controls recording a session, with the color legend, the heatmap switch, and two sessions listed](../../assets/screenshots/map_signal_survey.png)
+## מקורות מפה
 
-Each time you turn **Record** on starts a new session, and turning it off ends it. The session draws on the map as it records: colored squares along your route, each standing for the clearest reading taken inside it. Squares are about 50 m across at street level and grow as you zoom out, so a survey stays visible at city scale.
+כל בנייה מציעה בורר מפת בסיס מסרגל הכלים של המפה. בבניות **Google Play** המפה נפתחת
+על סוגי המפה של Google עצמה; בבניות **FOSS** וב**מחשב** המפה נפתחת על סגנונות הווקטור של
+MapLibre. נוסף למטה בבורר מפת הבסיס, כל שלוש הבניות מציעות את אותן מפות בסיס רסטר:
 
-- **Colors** rate the square's best SNR against the modem preset the session was recorded on, the same rating the signal meter uses: green is good, yellow fair, orange bad, and red too weak to rely on. See [How the Signal Meter Works](signal-meter).
-- **Tap a square** for its SNR and RSSI, how many readings it holds, how many nodes were heard there, and when the last one arrived. Lines run from the square to each node heard there directly, in the color of that node's signal, so you can see which node covers which street. A line ends where the node reports its position, at the precision it shares; a node that shares no position gets no line.
-- **Show as heatmap** swaps the squares for a smooth glow in the same colors. Each color glows where the route passed through squares of that rating, so a spot you stood at for a while glows no brighter than one you drove past. Squares cannot be tapped while the heatmap shows.
-- **In the [AR mesh view](#ar-mesh-view)** the visible sessions are painted on the ground around you.
-- **Sessions** are listed under the switch, newest first. The eye shows or hides a session on the map, the download button exports its readings as CSV to a file you choose, and the trash deletes it.
+| מפת בסיס | הערות |
+| --- | --- |
+| רגיל / לוויין / טופוגרפי / היברידי | רק ב-Google Play — סוגי המפה של Google עצמה |
+| Liberty | ברירת מחדל ב-FOSS ובמחשב. מפת רחובות וקטורית |
+| Positron | רק ב-FOSS ובמחשב. מפה וקטורית בניגודיות נמוכה; שומרת על סמני הצמתים קריאים עליה |
+| Dark | רק ב-FOSS ובמחשב. מפה וקטורית מתאימה לנושאים כהים |
+| OpenStreetMap | אריחי רחובות רסטר קלאסיים |
+| OpenTopoMap | טופוגרפי רסטר |
+| USGS Topo / USGS Imagery | כיסוי ארה"ב בלבד |
+| Esri Topo / Esri Imagery | טופוגרפי ותמונות לוויין |
 
-Recording is off until you turn it on, and stays on until you turn it off or the app shuts down, so it keeps using location while the app runs in the background. Readings are kept per radio. They stay on your device unless you export them, and they are included in a database backup. A reading is placed where the radio is: by the radio's own GPS while its last fix is under 15 seconds old, otherwise by your phone's fix if that is under 15 seconds old and accurate to 50 m, or reports no accuracy at all. A radio with a fixed position, or a GPS reporting it is standing still, is placed at that position. For a radio connected over the network the phone's location is used only while the radio reports no position of its own, since the radio may be somewhere else. With neither, nothing is logged; the line under **Record** says what is missing, with a button to grant access or open location settings. Recording is also paused while no radio is connected and for the first 15 seconds after connecting. Signal survey is on Android only.
+שכבות כיסוי אפשר להדליק ולכבות מעל כל מפת בסיס, מגיליון השכבות:
 
-## Position Sharing
+- **מכ"ם מזג אוויר** — החזרת NOAA NEXRAD (כיסוי ארה"ב)
+- **צללית הרים** — הקלה טופוגרפית ממקור אריחים מקוון, רק ב-**FOSS** וב**מחשב**; Google
+  Play מציירת צללית הרים משטח לא מקוון שהורד. שימושי להבנה
+  למה קישור נכשל, כי טווח LoRa מוגבל על ידי השטח
 
-### Enabling Position Sharing
+### הוספת מקור אריחים משלך
 
-Your node shares its GPS position based on:
-
-- **Broadcast Interval** — share the position on a fixed timer
-- **Smart Position** — share only once you have moved far enough; **Minimum Interval** sets the shortest gap between broadcasts and **Minimum Distance** how far you must move
-- **Fixed Position** — publish a latitude, longitude, and altitude you enter by hand instead of the GPS reading
-- **GPS Mode** — **Enabled**, **Disabled**, or **Not Present** on this hardware; offered only while **Fixed Position** is off
-
-Configure position behavior in **Settings → Device configuration → Position**, and saving it reboots the node. Without a connection the screen opens read-only, with a prompt to connect before changing anything. For the full field list, see [Settings — Radio & User](settings-radio-user).
-
-### Privacy Considerations
-
-> 🔒 **Privacy:** Position data is broadcast to all nodes on your channel. If you don't want your location shared, set **GPS Mode** to **Disabled**, or use a **Fixed Position** somewhere else. To keep sharing a position without pinpointing yourself, edit the channel in **Settings → Channels**, turn **Precise location** off, and set the slider beneath it — the channel then publishes an approximate area, shown as ± a distance, instead of an exact point. A channel that is not securely encrypted (a one-byte key, the default key, or no key on the primary channel or on a secondary whose primary is one of these) cannot carry precise location: the switch is disabled with "Not available on a channel that is not securely encrypted", and the slider stops at 15 bits.
-
-## Map Sources
-
-Every build offers a base map picker from the map toolbar. **Google Play** builds open on Google's own
-map types; **FOSS** and **Desktop** builds open on MapLibre's vector styles. Further down the base map
-picker, all three offer the same raster base maps:
-
-| Base map                              | Notes                                                                                              |
-| ------------------------------------- | -------------------------------------------------------------------------------------------------- |
-| Normal / Satellite / Terrain / Hybrid | Google Play only — Google's own map types                                                          |
-| Liberty                               | Default on FOSS and Desktop. Vector street map                                     |
-| Positron                              | FOSS and Desktop only. Low-contrast vector map; keeps node markers legible over it |
-| כהה                                   | FOSS and Desktop only. Vector map suited to dark themes                            |
-| OpenStreetMap                         | Classic raster street tiles                                                                        |
-| OpenTopoMap                           | Raster topographic                                                                                 |
-| USGS Topo / USGS Imagery              | US coverage only                                                                                   |
-| Esri Topo / Esri Imagery              | Topographic and satellite imagery                                                                  |
-
-Overlays can be toggled on top of any base map, from the layers sheet:
-
-- **Weather radar** — NOAA NEXRAD reflectivity (US coverage)
-- **Hillshade** — terrain relief from an online tile source, on **FOSS** and **Desktop** only; Google
-  Play draws hillshade from downloaded offline terrain instead. Useful for understanding why a link
-  fails, since LoRa range is limited by terrain
-
-### Adding your own tile source
-
-Any XYZ tile endpoint can be added as a base map, on every flavor and on desktop. Open **Manage Custom
-Tile Sources** at the foot of the base map picker and paste a URL template using `{z}`, `{x}` and `{y}`
-— plus `{s}` if the provider uses rotating subdomains. A national mapping service, for example:
+כל נקודת קצה של אריחי XYZ אפשר להוסיף כמפת בסיס, בכל גרסה ובמחשב. פתח
+את **נהל מקורות אריחים מותאמים** בתחתית בורר מפת הבסיס, והדבק תבנית כתובת עם `{z}`,
+`{x}` ו-`{y}` — ועוד `{s}` אם הספק משתמש בתת-דומיינים מתחלפים. לדוגמה, שירות מיפוי לאומי:
 
 ```text
 https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.pixelkarte-farbe/default/current/3857/{z}/{x}/{y}.jpeg
 ```
 
-On **Android** the template must use `https://`; plain `http://` works only for `localhost`.
+ב-**Android** התבנית חייבת להשתמש ב-`https://`; `http://` רגיל עובד רק עבור `localhost`.
 
-Tiles are cached on disk, so panning does not re-download what you were just looking at.
+אריחים נשמרים במטמון על הדיסק, כך שגלילה לא מורידה שוב את מה שהסתכלת עליו זה עתה.
 
-On **Android**, the same screen also imports a local `.mbtiles` archive for fully offline use.
+ב-**Android**, אותו מסך מייבא גם ארכיון `.mbtiles` מקומי לשימוש מלא ללא אינטרנט.
 
-On **FOSS** builds, select a vector base map first — Liberty, Positron, or Dark — since a download is defined
-against a vector style and **Start Download** stays disabled over a raster one. Frame the area you want on
-screen, then tap **Start Download** in the layers sheet's **Cache Manager** section: that creates a paused pack
-covering the current zoom plus two levels deeper. Press play on the pack's row to download it. While the offline
-database opens, the section shows a progress bar. If it cannot be opened, the section reads **Offline maps are
-unavailable on this device** and **Start Download** stays disabled. If the area cannot be saved, the section
-reads **Couldn't save this area for offline use**.
+ב-**FOSS**, בחר קודם מפת בסיס וקטורית — Liberty, Positron או Dark — כי הורדה מוגדרת
+מול סגנון וקטורי, ו**התחל הורדה** נשאר מושבת מעל רסטר. מקד את האזור שאתה רוצה על המסך,
+ואז הקש על **התחל הורדה** בסעיף **מנהל מטמון** בגיליון השכבות: זה יוצר חבילה מושהית שמכסה
+את הזום הנוכחי ועוד שתי רמות עמוקות יותר. לחץ על ההפעלה בשורת החבילה כדי להוריד
+אותה. בזמן שמסד הנתונים הלא מקוון נפתח, הסעיף מציג סרגל התקדמות. אם אי אפשר לפתוח
+אותו, הסעיף אומר **מפות לא מקוונות אינן זמינות במכשיר הזה** ו**התחל הורדה** נשאר מושבת. אם אי
+אפשר לשמור את האזור, הסעיף אומר **לא ניתן לשמור את האזור הזה לשימוש לא מקוון**.
 
-On **Google Play**, the layers sheet's **Offline Manager** section downloads its own offline regions instead
-— water, roads and administrative boundaries extracted from the public Protomaps basemap dataset, drawn
-directly as map shapes rather than raster tiles. Frame the area you want, tap **Start Download**, and once
-it finishes turn on **Show on map** to draw it. The switch is off by default, so a download never covers up the
-live map unasked. With no network it also names the places and bodies of water in view. **Desktop** has no offline base map downloads, though the offline terrain described next
-does work there.
+ב-**Google Play**, סעיף **מנהל לא מקוון** בגיליון השכבות מוריד אזורים לא מקוונים משלו — מים, כבישים
+וגבולות מנהליים שנחלצו ממערך הנתונים הציבורי של מפת הבסיס של Protomaps, ומצוירים ישירות כצורות מפה
+ולא כאריחי רסטר. מקד את האזור שאתה רוצה, הקש על **התחל הורדה**, וכשההורדה מסתיימת הדלק את
+**הצג על המפה** כדי לצייר אותו. המתג כבוי כברירת מחדל, כך שהורדה לעולם לא מכסה את
+המפה החיה בלי שביקשת. בלי רשת הוא גם מציין את המקומות והמקורות המים שבתצוגה. ב-**מחשב**
+אין הורדות של מפות בסיס לא מקוונות, אם כי שטח לא מקוון שמתואר בהמשך עובד שם.
 
-### Offline terrain
+### שטח לא מקוון
 
-Hillshade and elevation contours can be downloaded for offline use as well, so a downloaded area still
-shows why a link fails when there is no network. The terrain data comes from Mapterhorn and is credited on
-the map. On **Google Play**, each downloaded region in the **Offline Manager** list has a **Download Terrain**
-button. Terrain attaches to that region and shares its storage limit, and an area too large for terrain asks
-you to zoom in or pick a smaller region. Once the terrain is downloaded, the button gives way to **Hillshade**
-and **Contours** switches, both off until you turn them on. Hillshade draws at full strength to one zoom level past
-the deepest terrain downloaded for that spot, fades to half strength at two levels past and is gone at three; contours keep drawing.
-On **Google Play**, turning on **Hillshade** also offers **Shade Valleys**, off by default, which darkens valleys and
-gorges by how little sky they see, whichever way they face the light. On **FOSS** and **Desktop** builds, the layers sheet
-has an **Offline Terrain** section of its own: frame the area, tap **Start Download**, and the hillshade and
-contours draw automatically from then on, whenever the downloaded area is in view.
+צללית הרים וקווי גובה אפשר להוריד גם לשימוש לא מקוון, כך שאזור שהורד עדיין מראה
+למה קישור נכשל כשאין רשת. נתוני השטח מגיעים מ-Mapterhorn ומצוינים במפה. ב-**Google Play**, לכל אזור
+שהורד ברשימת **מנהל לא מקוון** יש כפתור **הורד שטח**. השטח מחובר לאותו אזור וחולק
+את מגבלת האחסון שלו, ואזור גדול מדי לשטח מבקש ממך להתקרב או לבחור אזור קטן
+יותר. אחרי שהשטח הורד, הכפתור מפנה את מקומו למתגים **צללית הרים** ו**קווי גובה**, שניהם כבויים
+עד שתדליק אותם. צללית הרים מצוירת בעוצמה מלאה עד רמת זום אחת מעבר לשטח העמוק
+ביותר שהורד לאותו מקום, דוהה לחצי עוצמה בשתי רמות מעבר לו ונעלמת בשלוש; קווי הגובה
+ממשיכים להצטייר. ב-**Google Play**, הדלקת **צללית הרים** מציעה גם **הצל עמקים**, כבוי כברירת מחדל, שמכהה
+עמקים וגיאיות לפי כמות השמיים שהם רואים, לא משנה לאן הם פונים לאור. ב-**FOSS**
+וב-**מחשב** לגיליון השכבות יש סעיף **שטח לא מקוון** משלו: מקד את האזור, הקש על **התחל
+הורדה**, וצללית ההרים וקווי הגובה מצוירים אוטומטית מאז, בכל פעם שהאזור שהורד נמצא על המסך.
 
-On **Google Play**, the **Offline Manager** section also has **Download Terrain Automatically**, on by default. Once you have opened the 3D map or the terrain table on a phone, it keeps terrain for your mesh's area, listed as **3D map area**, and grows it while the app is open. It downloads over mobile data too, so turn it off on a metered plan.
+### מעבר ללא מקוון
 
-### Going offline
+הכתובת **לא מקוון — מוצג מידע מפה שבמטמון** מופיעה מעל המפה בכל פעם
+שאין למכשיר חיבור לרשת. בבניות **Google Play**, אם ייבאת ארכיון `.mbtiles` מקומי, המפה
+עוברת אליו אוטומטית ברגע שהרשת נופלת — בלי מתג לזכור — וחוזרת כשהחיבור
+חוזר, כל עוד לא בחרת בינתיים מפת בסיס אחרת בעצמך. בבניות **FOSS**, אזור
+לא מקוון שהורד ממשיך להירנדר בעצמו; הכתובת שם רק מידע. **מחשב** מוריד שטח
+לא מקוון אבל לא חבילות מפת בסיס, ולכן גם שם הכתובת רק מידע.
 
-A pill reading **Offline — showing cached map data** appears over the map whenever the device has no network connection. On **Google Play**
-builds, if you've imported a local `.mbtiles` archive, the map switches to it automatically the moment the
-network drops — no toggle to remember — and switches back once you're reconnected, as long as you haven't
-picked a different base map yourself in between. On **FOSS** builds, a downloaded offline area keeps rendering on
-its own; the pill is purely informational there. **Desktop** downloads offline terrain but no base-map
-packs, so the pill is informational there too.
+## נושאים קשורים
 
-## Related Topics
+- [צמתים](nodes) — צפייה וסינון של רשימת הצמתים שלך
+- [מדדי צומת](node-metrics) — איכות אות והיסטוריית מיקום לכל צומת בנפרד
+- [גילוי mesh מקומי](discovery) — traceroute ומידע על שכנים להבנת טופולוגיית ה-mesh
+- [יחידות ואזור](units-and-locale) — פורמטים של תצוגת מרחק וקואורדינטות
 
-- [Nodes](nodes) — view and filter your node list
-- [Node Metrics](node-metrics) — signal quality and position history for individual nodes
-- [Local Mesh Discovery](discovery) — traceroute and neighbor info for understanding mesh topology
-- [Units & Locale](units-and-locale) — distance and coordinate display formats
+## שכבת התפשטות
+
+להגדרות שכבות המפה יש סעיף **התפשטות (תחזית מזג אוויר)**: שכבה צבעונית מראה איפה מזג האוויר מאריך את הטווח של פס הרדיו שלך. יש בחירה של סוג, מחוון שקיפות, מחוון שעה (תחזית של 24 שעות) ורענון אוטומטי. תיאור: [תכונות MT_SW](mt-sw-features). נתונים: Open-Meteo.com (CC BY 4.0). התחזית מורדת עבור **אזורים**: אפשר להוסיף כמה (עד 8), קטנים, גדולים, מפורטים יותר או פחות (**הוסף אזור לתצוגה הזו**, עם בחירת פירוט: רגיל, מפורט, מפורט מאוד). אזורים יכולים לחפוף; כשהם חופפים, זה עם הרשת הדקה יותר מצויר למעלה. לכל אזור אפשר לתת שם (שדה שם בעת ההוספה; אזורים בלי שם הם "אזור 1, 2…"), וכשיש כמה מהם, קווי המתאר שלהם מצוירים על המפה. כל אזור מוסר בנפרד בעזרת כפתור הפח שלו, ו**עדכן את כל האזורים** מוריד את כולם בבת אחת, כל אחד בגבולותיו. האזורים נשמרים במכשיר; רענון אוטומטי מעדכן את כולם יחד ברגע שהתחזית הישנה ביותר בת כמה שעות.

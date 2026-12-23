@@ -1,8 +1,8 @@
 ---
-title: Node Metrics
-parent: User Guide
+title: מדדי צומת
+parent: מדריך למשתמש
 nav_order: 5
-last_updated: 2026-12-03
+last_updated: 2026-11-20
 description: Telemetry dashboards for each mesh node — device health, environment sensors, air quality, signal quality, power, traceroute, and position history.
 aliases:
   - metrics
@@ -11,203 +11,203 @@ aliases:
   - signal
 ---
 
-# Node Metrics
+# מדדי צומת
 
-The node detail screen provides comprehensive telemetry and metrics for each node on your mesh.
+מסך פרטי הצומת מספק טלמטריה ומדדים מלאים לכל צומת ב-mesh שלכם.
 
-## Viewing Metrics
+## צפייה במדדים
 
-1. Navigate to **Nodes**.
-2. Tap the node you want to inspect.
-3. Scroll to the **Telemetry** section and find the category you want — **Signal Quality**, **Device Metrics**, **Environment Metrics**, **Air-Quality Metrics**, **Power Metrics**, **Position**, and the rest.
-4. Tap the refresh button on a row to ask the node for a fresh reading. The chart button beside it opens that category's history, and appears once the node has reported that kind of telemetry.
+1. עברו אל **צמתים**.
+2. הקישו על הצומת שאתם רוצים לבדוק.
+3. גללו אל קטע **טלמטריה** ומצאו את הקטגוריה שאתם רוצים — **איכות אות**, **מדדי מכשיר**, **מדדי סביבה**, **מדדי איכות אוויר**, **מדדי הספק**, **מיקום**, ושאר הקטגוריות.
+4. הקישו על כפתור הרענון בשורה כדי לבקש מהצומת קריאה חדשה. כפתור הגרף לידו פותח את ההיסטוריה של אותה קטגוריה, ומופיע ברגע שהצומת דיווח על אותו סוג של טלמטריה.
 
-![Node detail — local device](../../assets/screenshots/nodes_detail_local.png)
+![פרטי צומת — מכשיר מקומי](../../assets/screenshots/nodes_detail_local.png)
 
-The **Position** row expands to show location data for nodes that share GPS:
+השורה **מיקום** מתרחבת ומציגה נתוני מיקום לצמתים ששותפים GPS:
 
-![Position inline content](../../assets/screenshots/nodes_position.png)
+![תוכן מיקום מוטמע](../../assets/screenshots/nodes_position.png)
 
-> ℹ️ **Note:** Metrics are only available when they have been reported by the remote node. Metrics update at intervals configured on each node's telemetry settings.
+> ℹ️ **הערה:** מדדים זמינים רק כשהצומת המרוחק דיווח עליהם. המדדים מתעדכנים במרווחים שמוגדרים בהגדרות הטלמטריה של כל צומת.
 
-## Device Metrics
+## מדדי מכשיר
 
-Basic operating information reported by each node:
+מידע תפעולי בסיסי שכל צומת מדווח עליו:
 
-| Metric        | תיאור                                                    |
-| ------------- | -------------------------------------------------------- |
-| Battery Level | Current battery percentage                               |
-| Voltage       | Battery voltage reading                                  |
-| ChUtil        | Percentage of local airtime in use                       |
-| AirUtil       | Percentage of the last hour this node spent transmitting |
-| Uptime        | Time since last reboot                                   |
+| מדד | תיאור |
+|--------|-------------|
+| רמת סוללה | אחוז הסוללה הנוכחי |
+| מתח | קריאת מתח הסוללה |
+| ChUtil | אחוז זמן השידור המקומי שבשימוש |
+| AirUtil | אחוז משעה אחרונה שהצומת הזה בילה בשידור |
+| זמן פעולה | הזמן מאז ההפעלה מחדש האחרונה |
 
-Device Metrics has no cards on the node detail screen. Use the chart button on its row to open the Device Metrics screen, where battery level, voltage, ChUtil, and AirUtil are plotted over time and every reading — uptime included — is listed with its timestamp underneath. Pick a time frame at the top of the screen, and use the save icon in the app bar to export the visible history as CSV.
+למדדי מכשיר אין כרטיסים במסך פרטי הצומת. השתמשו בכפתור הגרף בשורה שלהם כדי לפתוח את מסך מדדי המכשיר, שבו רמת הסוללה, המתח, ChUtil ו-AirUtil מוצגים בגרף לאורך זמן, וכל קריאה — כולל זמן הפעולה — מופיעה ברשימה עם חותמת הזמן שלה מתחתיה. בחרו טווח זמן בראש המסך, והשתמשו בסמל השמירה בסרגל העליון כדי לייצא את ההיסטוריה הנראית כ-CSV.
 
-> 💡 **Tip:** Where a category does show cards — Environment, Air Quality, and Power — touch & hold a card to copy its value to the clipboard. On a chart screen, pinch to zoom the time axis.
+> 💡 **טיפ:** בקטגוריות שכן מציגות כרטיסים — סביבה, איכות אוויר והספק — לחצו לחיצה ארוכה על כרטיס כדי להעתיק את הערך שלו ללוח. במסך גרף, צבטו כדי להגדיל את ציר הזמן.
 
-## Environment Metrics
+## מדדי סביבה
 
-Environmental sensor data (requires compatible hardware):
+נתוני חיישני סביבה (דורשים חומרה תואמת):
 
-| Metric                               | Sensor Examples       |
-| ------------------------------------ | --------------------- |
-| Temperature                          | BME280, BME680, SHT31 |
-| Humidity                             | BME280, BME680, SHT31 |
-| Barometric Pressure                  | BME280, BMP280        |
-| Gas Resistance                       | BME680                |
-| IAQ (Air Quality) | BME680                |
+| מדד | דוגמאות לחיישנים |
+|--------|-----------------|
+| טמפרטורה | BME280, BME680, SHT31 |
+| לחות | BME280, BME680, SHT31 |
+| לחץ אטמוספרי | BME280, BMP280 |
+| התנגדות גז | BME680 |
+| IAQ (איכות אוויר) | BME680 |
 
-Environment metrics are charted over time, one chart per unit, stacked: temperature, humidity, pressure, and each other reading the node reports get their own chart with the unit on the Y axis. Humidity and soil moisture run from 0 to 100%. A unit with no data gets no chart.
+מדדי הסביבה מוצגים בגרפים לאורך זמן, גרף אחד לכל יחידה, מוערמים: טמפרטורה, לחות, לחץ, וכל קריאה אחרת שהצומת מדווח עליה מקבלת גרף משלה עם היחידה על ציר ה-Y. לחות ולחות קרקע נעות מ-0 עד 100%. יחידה בלי נתונים לא מקבלת גרף.
 
-The BME680 **IAQ (Indoor Air Quality)** index is a single 0–500+ value derived from gas resistance, shown against a seven-band scale. Each band has a color and a label:
+מדד **IAQ (איכות אוויר פנימית)** של BME680 הוא ערך בודד בין 0 ל-500+, שנגזר מהתנגדות הגז, ומוצג על סולם של שבעה דרגות. לכל דרגה יש צבע ותווית:
 
-| IAQ        | Label               |
-| ---------- | ------------------- |
-| 0–50       | Excellent           |
-| 51–100     | Good                |
-| 101–150    | Lightly Polluted    |
-| 151–200    | Moderately Polluted |
-| 201–250    | Heavily Polluted    |
-| 251–350    | Severely Polluted   |
-| 351 and up | Extremely Polluted  |
+| IAQ | תווית |
+|-----|-------|
+| 0–50 | מצוין |
+| 51–100 | טוב |
+| 101–150 | מזוהם מעט |
+| 151–200 | מזוהם במידה |
+| 201–250 | מזוהם מאוד |
+| 251–350 | מזוהם קשה |
+| 351 ומעלה | מזוהם קיצוני |
 
-On a node's detail screen the **IAQ** tile leads the environment readings. It shows the value with its band label, such as **120 (Lightly Polluted)**, in the band's color, with a gradient bar marking where the value falls on the scale. Tap it to open the legend.
+במסך פרטי הצומת, הריבוע **IAQ** מוביל את קריאות הסביבה. הוא מציג את הערך עם תווית הדרגה שלו, כמו **120 (מזוהם מעט)**, בצבע הדרגה, עם פס מדורג שמסמן איפה הערך נופל על הסולם. הקישו עליו כדי לפתוח את המקרא.
 
-![IAQ legend listing the seven bands with their colors](../../assets/screenshots/node-metrics_iaq_scale.png)
+![מקרא IAQ שמפרט את שבע הדרגות עם הצבעים שלהן](../../assets/screenshots/node-metrics_iaq_scale.png)
 
-> 💡 **Tip:** Environment metrics require a sensor connected to the remote node. Not all nodes report environmental data. See [Telemetry & Sensors](telemetry-and-sensors) for a full list of supported sensors.
+> 💡 **טיפ:** מדדי סביבה דורשים חיישן מחובר לצומת המרוחק. לא כל הצמתים מדווחים על נתוני סביבה. לרשימה מלאה של החיישנים הנתמכים ראו [טלמטריה וחיישנים](telemetry-and-sensors).
 
-## Air Quality Metrics
+## מדדי איכות אוויר
 
-Air Quality is a dedicated metrics view for nodes equipped with a particulate-matter, gas index or CO₂ sensor. It is **separate from the BME680 IAQ reading** listed under Environment Metrics — IAQ is a single gas-resistance-derived index, while the Air Quality view charts the particulate, VOC, NOx and CO₂ measurements.
+איכות אוויר היא תצוגת מדדים ייעודית לצמתים שמצוידים בחיישן חלקיקים, אינדקס גזים או CO₂. היא **נפרדת מקריאת IAQ של BME680** שמופיעה תחת מדדי סביבה — IAQ הוא אינדקס בודד שנגזר מהתנגדות הגז, בעוד שתצוגת איכות האוויר מציירת את מדידות החלקיקים, ה-VOC, ה-NOx וה-CO₂.
 
-The indexes come first, then CO₂, then the raw particulate readings: AQI, VOC Index, NOx Index, CO₂, PM2.5, PM1.0, PM10.
+האינדקסים מופיעים ראשונים, אחריהם CO₂, ואחר כך קריאות החלקיקים הגולמיות: AQI, מדד VOC, מדד NOx, CO₂, PM2.5, PM1.0, PM10.
 
-| Metric                | Unit      | תיאור                                                                                                                                                                                                                                                                                           |
-| --------------------- | --------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| AQI                   | EPA index | EPA **NowCast** AQI computed from the node's recent PM2.5 history, with a color-coded severity label and a gradient bar. Readings are averaged per clock hour, as EPA does, and the AQI shows while 2 of the last 3 clock hours have a reading. |
-| VOC Index             | 1–500     | Sensirion VOC index (SGP40, SGP41, SEN5x): **Normal** up to 100, **Moderate** up to 250, **High** up to 400, **Very High** above, with a gradient bar                                                                                                        |
-| NOx Index             | 1–500     | Sensirion NOx index (SGP41, SEN5x): **Normal** up to 20, **Moderate** up to 150, **High** up to 300, **Very High** above, with a gradient bar                                                                                                                |
-| CO₂                   | ppm       | Carbon dioxide concentration                                                                                                                                                                                                                                                                    |
-| PM2.5 | µg/m³     | Particulate matter up to 2.5 microns                                                                                                                                                                                                                                            |
-| PM1.0 | µg/m³     | Particulate matter up to 1.0 micron                                                                                                                                                                                                                                             |
-| PM10                  | µg/m³     | Particulate matter up to 10 microns                                                                                                                                                                                                                                                             |
-| CO₂ temperature       | °C / °F   | Temperature reported by the CO₂ sensor itself (e.g. SCD4x)                                                                                                                                                                                   |
-| CO₂ humidity          | %         | Relative humidity reported by the CO₂ sensor                                                                                                                                                                                                                                                    |
+| מדד | יחידה | תיאור |
+|--------|------|-------------|
+| AQI | אינדקס EPA | AQI של EPA **NowCast** שמחושב מהיסטוריית PM2.5 האחרונה של הצומת, עם תווית חומרה צבעונית ופס מדורג. הקריאות ממוצעות לפי שעה שעונית, כמו ש-EPA עושה, וה-AQI מוצג כשל-2 מתוך 3 השעות השעוניות האחרונות יש קריאה |
+| מדד VOC | 1–500 | מדד VOC של Sensirion (SGP40, SGP41, SEN5x): **רגיל** עד 100, **בינוני** עד 250, **גבוה** עד 400, **גבוה מאוד** מעל לכך, עם פס מדורג |
+| מדד NOx | 1–500 | מדד NOx של Sensirion (SGP41, SEN5x): **רגיל** עד 20, **בינוני** עד 150, **גבוה** עד 300, **גבוה מאוד** מעל לכך, עם פס מדורג |
+| CO₂ | ppm | ריכוז פחמן דו-חמצני |
+| PM2.5 | µg/m³ | חלקיקים עד 2.5 מיקרון |
+| PM1.0 | µg/m³ | חלקיקים עד 1.0 מיקרון |
+| PM10 | µg/m³ | חלקיקים עד 10 מיקרון |
+| טמפרטורת CO₂ | °C / °F | טמפרטורה שמדווחת מחיישן ה-CO₂ עצמו (למשל SCD4x) |
+| לחות CO₂ | % | לחות יחסית שמדווחת מחיישן ה-CO₂ |
 
-CO₂ readings are color-coded by severity so you can read air quality at a glance:
+קריאות CO₂ מסומנות בצבעים לפי חומרה, כדי שתוכלו לקרוא את איכות האוויר במבט אחד:
 
-| Band     | CO₂ Range (ppm) | Color    |
-| -------- | ---------------------------------- | -------- |
-| Good     | < 1000    | Green    |
-| Stuffy   | < 2000    | Amber    |
-| Poor     | < 5000    | Orange   |
-| Unsafe   | < 30000   | Red      |
-| Evacuate | ≥ 30000                            | Dark red |
+| דרגה | טווח CO₂ (ppm) | צבע |
+|------|-----------------|-------|
+| טוב | < 1000 | ירוק |
+| חנוק | < 2000 | ענבר |
+| גרוע | < 5000 | כתום |
+| לא בטוח | < 30000 | אדום |
+| פינוי | ≥ 30000 | אדום כהה |
 
-![Air quality readings with color-coded CO₂ severity](../../assets/screenshots/node-metrics_air_quality.png)
+![קריאות איכות אוויר עם חומרת CO₂ מסומנת בצבעים](../../assets/screenshots/node-metrics_air_quality.png)
 
-The **Air-Quality Metrics** row is always listed on the node detail screen; its chart button appears once the node has reported air-quality telemetry. From the Air Quality view you can:
+השורה **מדדי איכות אוויר** מופיעה תמיד במסך פרטי הצומת; כפתור הגרף שלה מופיע ברגע שהצומת דיווח על טלמטריית איכות אוויר. ממסך איכות האוויר תוכלו:
 
-- Select a **time frame** for the charts. Particulate readings share one axis scaled so zero readings stay visible, and CO₂ has its own axis on the right so it can't flatten them.
-- Filter with **metric chips** — only metrics that have data are shown. While the log has an AQI, the chart starts on the indexes and CO₂, and the particulate readings stay off the chart and out of the log entries that have an AQI. A chip you turn on or off stays that way the next time you open the view; the Environment chart's legend chips work the same way.
-- Tap the **AQI**, **VOC Index** or **NOx Index** tile on the node's detail screen to open its legend.
-- **Refresh / request** the latest air-quality telemetry.
-- **Export to CSV** for analysis in a spreadsheet.
+- לבחור **טווח זמן** לגרפים. קריאות החלקיקים חולקות ציר אחד שמותאם כך שקריאות אפס נשארות גלויות, ול-CO₂ יש ציר משלו מימין כדי שלא ישטח אותן.
+- לסנן עם **שבבי מדדים** — מוצגים רק מדדים שיש להם נתונים. כשביומן יש AQI, הגרף מתחיל באינדקסים וב-CO₂, וקריאות החלקיקים נשארות מחוץ לגרף ומחוץ לרשומות היומן שיש להן AQI. שבב שהפעלתם או כיביתם נשאר כך בפעם הבאה שתפתחו את התצוגה; שבבי המקרא של גרף הסביבה פועלים באותו אופן.
+- להקיש על הריבוע **AQI**, **מדד VOC** או **מדד NOx** במסך פרטי הצומת כדי לפתוח את המקרא שלו.
+- **לרענן / לבקש** את טלמטריית איכות האוויר האחרונה.
+- **לייצא ל-CSV** לניתוח בגיליון אלקטרוני.
 
-See [Telemetry & Sensors](telemetry-and-sensors) for supported air-quality hardware.
+ראו [טלמטריה וחיישנים](telemetry-and-sensors) לחומרת איכות אוויר נתמכת.
 
-## Signal Quality
+## איכות אות
 
-Radio signal quality information:
+מידע על איכות אות הרדיו:
 
-| Metric      | תיאור                                                                          |
-| ----------- | ------------------------------------------------------------------------------ |
-| SNR         | Signal-to-Noise Ratio (higher is better)                    |
-| RSSI        | Received Signal Strength Indicator (closer to 0 is better)  |
-| Noise Floor | Local background RF noise in dBm (more negative is quieter) |
+| מדד | תיאור |
+|--------|-------------|
+| SNR | יחס אות לרעש (גבוה יותר טוב יותר) |
+| RSSI | אינדיקטור עוצמת אות שהתקבל (קרוב יותר ל-0 טוב יותר) |
+| רמת רעש | רעש RF מקומי ברקע ב-dBm (שלילי יותר = שקט יותר) |
 
-### Signal Quality Reference
+### מדריך איכות אות
 
-Signal quality is rated from **SNR relative to your radio's demodulation floor** (its modem preset's, or its spreading factor's on custom LoRa settings), not from fixed thresholds — a given SNR means different things on different presets (for example, −16 dB rates Good on Long Fast but None on Short Fast). When RSSI and a noise-floor reading are both available, the app also rates their difference against the same limit and uses the worse rating. Otherwise, RSSI is display-only. In the table, _limit_ is that SNR limit.
+איכות האות מדורגת לפי **SNR ביחס לרף הפענוח של פריסט מודם ה-LoRa הפעיל**, ולא לפי רמות קבועות — אותו SNR משמעו דבר שונה בפריסטים שונים (למשל, −16 dB מדורג כטוב ב-Long Fast אבל כאין ב-Short Fast). כש-RSSI וקריאת רמת רעש זמינים שניהם, האפליקציה מדרגת גם את ההפרש ביניהם מול מגבלת הפריסט ומשתמשת בדירוג הגרוע יותר. אחרת, RSSI משמש לתצוגה בלבד. בטבלה, *מגבלה* היא מגבלת ה-SNR של הפריסט.
 
-| Quality | Criteria                                                         |
-| ------- | ---------------------------------------------------------------- |
-| Good    | SNR above the limit                                              |
-| Fair    | less than 5.5 dB below the limit                 |
-| Bad     | 5.5 dB to 7.5 dB below the limit |
-| None    | more than 7.5 dB below the limit                 |
+| איכות | קריטריון |
+|---------|----------|
+| טובה | SNR מעל המגבלה של הפריסט |
+| סבירה | פחות מ-5.5 dB מתחת למגבלה |
+| גרועה | 5.5 dB עד 7.5 dB מתחת למגבלה |
+| אין | יותר מ-7.5 dB מתחת למגבלה |
 
-See [Understanding the Signal Meter](signal-meter) for the full explanation.
+ראו [הבנת מד האות](signal-meter) להסבר המלא.
 
-Local Stats from your connected node are also shown in Signal Quality when available. These logs include noise floor, traffic counters, relay counters, online node counts, and uptime. The noise floor chart uses a dashed reference line at −85 dBm to help identify a busy RF environment.
+גם מידע מקומי מהצומת המחובר שלכם מוצג באיכות אות כשהוא זמין. היומנים האלה כוללים רמת רעש, מוני תעבורה, מוני ממסרים, ספירת צמתים מקוונים וזמן פעולה. גרף רמת הרעש משתמש בקו ייחוס מקווקו ב-−85 dBm כדי לעזור לזהות סביבת RF עמוסה.
 
-- **Request** — ask the connected node for a fresh Local Stats telemetry report
-- **Clear** — remove Local Stats logs for that node
-- **Save** — export the visible Local Stats history as CSV
+- **בקשה** — לבקש מהצומת המחובר דוח טלמטריה חדש של מידע מקומי
+- **ניקוי** — להסיר את יומני המידע המקומי של אותו צומת
+- **שמירה** — לייצא את ההיסטוריה הנראית של המידע המקומי כ-CSV
 
-## Power Metrics
+## מדדי הספק
 
-Power management telemetry (requires INA sensor or compatible hardware):
+טלמטריית ניהול הספק (דורשת חיישן INA או חומרה תואמת):
 
-| Metric  | תיאור                          |
-| ------- | ------------------------------ |
-| Voltage | Per-channel voltage reading    |
-| Current | Per-channel draw, in milliamps |
+| מדד | תיאור |
+|--------|-------------|
+| מתח | קריאת מתח לכל ערוץ |
+| זרם | צריכה לכל ערוץ, במיליאמפר |
 
-The node detail screen shows a card for every channel that reported data, up to eight, under the name you gave the channel or **Channel** _N_. A channel that reported only voltage or only current shows only that reading. The chart button on the **Power Metrics** row opens the chart screen. It lists a chip for every channel that reported data, up to eight, and charts the one you select. Use the label field under the chips to give a channel a name of your own, such as Solar or Battery. The app does not derive a wattage figure from voltage and current.
+מסך פרטי הצומת מציג כרטיס לכל ערוץ שדיווח על נתונים, עד שמונה, תחת השם שנתתם לערוץ או תחת **ערוץ** *N*. ערוץ שדיווח רק על מתח או רק על זרם מציג רק את הקריאה הזו. כפתור הגרף בשורה **מדדי הספק** פותח את מסך הגרפים. הוא מציג שבב לכל ערוץ שדיווח על נתונים, עד שמונה, ומציג בגרף את הערוץ שתבחרו. השתמשו בשדה התווית מתחת לשבבים כדי לתת לערוץ שם משלכם, כמו Solar או Battery. האפליקציה לא מחשבת הספק בוואטים מתוך מתח וזרם.
 
-## בדיקת מסלול
+## מעקב מסלול
 
-Traceroute shows the path a message takes through the mesh:
+מעקב מסלול מציג את הנתיב שהודעה עוברת דרך ה-mesh:
 
-1. From the node detail screen's **Telemetry** section, tap the refresh button on the **Traceroute** row. You cannot traceroute your own node. The app sends at most one traceroute every 30 seconds, to any node, and **Trace Route** in the node list's touch & hold menu shares that cooldown.
-2. The app sends a traceroute request to the target node. The request reads **Waiting for response** in the history until it settles.
-3. Results show each hop with its SNR.
+1. מהקטע **טלמטריה** במסך פרטי הצומת, הקישו על כפתור הרענון בשורה **מעקב מסלול**. אי אפשר לבצע מעקב מסלול לצומת שלכם. האפליקציה שולחת לכל היותר מעקב מסלול אחד כל 10 שניות, לכל צומת, ו**מעקב מסלול** בתפריט הלחיצה הארוכה של רשימת הצמתים חולק את תקופת ההמתנה הזו.
+2. האפליקציה שולחת בקשת מעקב מסלול לצומת היעד. הבקשה מציגה **ממתין לתגובה** בהיסטוריה עד שהיא מתייצבת.
+3. התוצאות מציגות כל קפיצה עם ה-SNR שלה.
 
-The ring on the traceroute button shows the seconds left until the next request is allowed, and the node list's **Trace Route** reads **Trace Route in** _N_ **s** over the same wait.
+הטבעת על כפתור מעקב המסלול מראה את השניות שנותרו עד שמותר לשלוח בקשה נוספת, ו**מעקב מסלול** ברשימת הצמתים מציג **מעקב מסלול בעוד** *N* **שנ'** על אותה המתנה.
 
-### Reading Traceroute Results
+### קריאת תוצאות מעקב מסלול
 
-A traceroute is a round trip, so each saved result carries a hop count in each direction, **Forward Hops** and **Return Hops**, plus the **Round Trip** time in seconds. A result marked **Direct** reached the target with no relay in between. Tap a result to read the route traced toward the destination and the route traced back to you, with the SNR of every hop. That view offers **View on map**, which draws the same path with the route toward the destination solid and the route back to you dashed, as long as the start and destination nodes have both shared a position.
+מעקב מסלול הוא נסיעה הלוך ושוב, ולכן כל תוצאה שמורה נושאת ספירת קפיצות בכל כיוון, **קפיצות הלוך** ו**קפיצות חזרה**, בתוספת זמן **הלוך ושוב** בשניות. תוצאה שמסומנת **ישיר** הגיעה ליעד בלי ממסר באמצע. הקישו על תוצאה כדי לקרוא את הנתיב שנעקב לכיוון היעד ואת הנתיב שנעקב חזרה אליכם, עם ה-SNR של כל קפיצה. התצוגה הזו מציעה **הצג על המפה**, שמצייר את אותו נתיב כשהנתיב לכיוון היעד מלא והנתיב חזרה אליכם מקווקו, כל עוד לצומת ההתחלה ולצומת היעד יש מיקום משותף.
 
-A relay that didn't record itself in the route shows as **Unknown hop**, and a relay your node has no record of shows as its node ID, such as `!a1b2c3d4`. A hop whose node was last heard over MQTT is marked `(MQTT)`.
+ממסר שלא רשם את עצמו בנתיב מופיע כ-**קפיצה לא ידועה**, וממסר שהצומת שלכם לא מכיר מופיע כמזהה הצומת שלו, כמו `!a1b2c3d4`. קפיצה שהצומת שלה נשמע לאחרונה דרך MQTT מסומנת `(MQTT)`.
 
-The history also keeps traceroutes this app didn't request:
+ההיסטוריה שומרת גם מעקבי מסלול שהאפליקציה הזו לא ביקשה:
 
-- **Observed** marks a response from this node to a request made elsewhere, such as one started from your node's own screen. It has hop counts but no round-trip time, and its points on the chart are hollow rings.
-- **Traced by** _node_ marks a traceroute that node ran to yours. It shows the inbound route with the SNR of each hop, but no return route, no round-trip time, and no map, and it stays off the chart.
+- **נצפה** מסמן תגובה מהצומת הזה לבקשה שנעשתה במקום אחר, כמו בקשה שהתחילה מהמסך של הצומת שלכם עצמו. יש לה ספירת קפיצות אבל לא זמן הלוך ושוב, והנקודות שלה בגרף הן טבעות חלולות.
+- **נעקב על ידי** *צומת* מסמן מעקב מסלול שהצומת הזה ביצע לצומת שלכם. הוא מציג את הנתיב הנכנס עם ה-SNR של כל קפיצה, אבל בלי נתיב חזרה, בלי זמן הלוך ושוב ובלי מפה, והוא נשאר מחוץ לגרף.
 
-A result marked **No Response** means the target didn't answer within two minutes, or the mesh reported that the request couldn't be delivered. The target may be out of range, asleep, or configured not to reply. Wait for the 30-second cooldown to clear and try again; if it keeps failing, send a direct message first to confirm the node is reachable at all.
+תוצאה שמסומנת **אין תגובה** משמעה שצומת היעד לא ענה תוך שתי דקות, או שה-mesh דיווח שהבקשה לא יכלה להימסר. ייתכן שהיעד מחוץ לטווח, ישן, או מוגדר לא להשיב. המתינו עד שתקופת ההמתנה של 10 השניות תסתיים ונסו שוב; אם זה ממשיך להיכשל, שלחו קודם הודעה ישירה כדי לוודא שהצומת נגיש בכלל.
 
-A result marked **Rate limited** means your node refused the request because it sends one traceroute every 30 seconds. Wait for the cooldown and try again.
+תוצאה שמסומנת **הגבלת קצב** משמעה שהצומת שלכם דחה את הבקשה, כי הוא שולח מעקב מסלול אחד כל 10 שניות. המתינו עד שתקופת ההמתנה תסתיים ונסו שוב.
 
-## Position Log
+## יומן מיקום
 
-The chart button on the **Position** row opens the node's position history: its track on a map, and a list of every position report with latitude, longitude, satellites in view, altitude, speed, heading, and timestamp. From the app bar you can:
+כפתור הגרף בשורה **מיקום** פותח את היסטוריית המיקום של הצומת: המסלול שלו על מפה, ורשימה של כל דיווח מיקום עם קו רוחב, קו אורך, לוויינים בטווח, גובה, מהירות, כיוון וחותמת זמן. מהסרגל העליון תוכלו:
 
-- **Export GPX** to save the track as a GPX file. Reports without a GPS fix are left out.
-- Save the list as CSV.
-- **Clear** the recorded track, after a confirmation. This can't be undone.
-- Ask a remote node for a fresh position.
+- **ייצוא GPX** לשמירת המסלול כקובץ GPX. דיווחים בלי קביעת GPS מושמטים.
+- לשמור את הרשימה כ-CSV.
+- **ניקוי** של המסלול שנרשם, אחרי אישור. אי אפשר לבטל את זה.
+- לבקש מצומת מרוחק מיקום חדש.
 
-## Neighbor Info
+## מידע שכנים
 
-Shows which nodes a given node can directly hear, useful for understanding mesh topology. The **Neighbor Info** row appears once that node's neighbor list has reached the app, or while the module is on for your connected node. Its log charts the neighbor count and mean SNR of each report, and lists each report and each request that got no answer. See [Local Mesh Discovery](discovery#neighbor-info) for turning the module on.
+מציג אילו צמתים צומת נתון יכול לשמוע ישירות, שימושי להבנת טופולוגיית ה-mesh. השורה **מידע שכנים** מופיעה ברגע שרשימת השכנים של הצומת הגיעה לאפליקציה, או בזמן שהמודול פעיל לצומת המחובר שלכם. היומן שלה מציג בגרף את מספר השכנים ואת ה-SNR הממוצע של כל דיווח, ומפרט כל דיווח וכל בקשה שלא קיבלה תשובה. ראו [גילוי רשת מקומית](discovery#neighbor-info) להפעלת המודול.
 
-## Host Metrics
+## מדדי מארח
 
-Nodes that run MT_SW on a Linux host, such as a Raspberry Pi, report the host's own health — free memory, free disk space, one-, five-, and fifteen-minute load averages, and how long the host has been up. The **Host Metrics** row is always listed; its chart button appears once a node has reported them.
+צמתים שמריצים MT_SW על מארח Linux, כמו Raspberry Pi, מדווחים על בריאות המארח עצמו — זיכרון פנוי, שטח דיסק פנוי, ממוצעי עומס של דקה אחת, חמש דקות וחמש־עשרה דקות, וכמה זמן המארח פועל. השורה **מדדי מארח** מופיעה תמיד; כפתור הגרף שלה מופיע ברגע שצומת דיווח עליהם.
 
-## PAX Metrics
+## מדדי PAX
 
-A node running the PAX counter module reports how many Wi-Fi and Bluetooth devices it saw nearby, as a crowd-size estimate, and charts the two counts alongside their total. The **PAX Metrics** row is always listed; its chart button appears once a node has reported them. The counts are of devices, not people.
+צומת שמריץ את מודול מונה ה-PAX מדווח כמה מכשירי Wi-Fi ו-Bluetooth הוא ראה בסביבה, כהערכה של גודל קהל, ומציג בגרף את שני המספרים יחד עם הסכום שלהם. השורה **מדדי PAX** מופיעה תמיד; כפתור הגרף שלה מופיע ברגע שצומת דיווח עליהם. הספירות הן של מכשירים, לא של אנשים.
 
-## Related Topics
+## נושאים קשורים
 
-- [Nodes](nodes) — node list, filtering, and sorting
-- [Telemetry & Sensors](telemetry-and-sensors) — supported sensors and configuration
-- [Signal Meter](signal-meter) — how signal quality is calculated from SNR and RSSI
-- [Local Mesh Discovery](discovery) — traceroute details and neighbor info
-- [Units & Locale](units-and-locale) — temperature, distance, and speed display formats
+- [צמתים](nodes) — רשימת הצמתים, סינון ומיון
+- [טלמטריה וחיישנים](telemetry-and-sensors) — חיישנים נתמכים והגדרה
+- [מד האות](signal-meter) — איך איכות האות מחושבת מ-SNR ו-RSSI
+- [גילוי רשת מקומית](discovery) — פרטי מעקב מסלול ומידע שכנים
+- [יחידות ואזור](units-and-locale) — פורמטי תצוגה של טמפרטורה, מרחק ומהירות

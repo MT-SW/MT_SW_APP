@@ -1,6 +1,6 @@
 ---
-title: Units, Measurement & Locale
-parent: User Guide
+title: יחידות, מדידה ואזור
+parent: מדריך למשתמש
 nav_order: 16
 last_updated: 2026-10-21
 description: How the app formats temperature, distance, speed, and other measurements based on your device locale.
@@ -12,155 +12,151 @@ aliases:
   - imperial
 ---
 
-# Units, Measurement & Locale
+# יחידות, מדידה ואזור
 
-The MT_SW app automatically displays temperatures, distances, speeds, and times in the units your device is configured to use. If your device's settings can't express the units you want, an in-app **Units** setting overrides them.
+אפליקציית MT_SW מציגה אוטומטית טמפרטורות, מרחקים, מהירויות וזמנים ביחידות שהמכשיר שלכם מוגדר להן. אם הגדרות המכשיר לא יכולות לבטא את היחידות שאתם רוצים, הגדרת **יחידות** בתוך האפליקציה דורסת אותן.
 
-## How It Works
+## איך זה עובד
 
-MT_SW nodes always transmit data in **metric units** (meters, °C, m/s, hPa, etc.). When the app receives this data, it converts and displays values in whatever unit system your device's locale specifies.
+צמתי mesh תמיד שולחים נתונים ב**יחידות מטריות** (מטרים, °C, מ/ש, hPa וכו'). כשהאפליקציה מקבלת את הנתונים האלה, היא ממירה ומציגה את הערכים במערכת היחידות שמציין האזור של המכשיר שלכם.
 
-On Android, your measurement preferences are determined by your system **Language & Region** settings. On Desktop (JVM), the app uses the JVM's default `Locale`.
+באנדרואיד, העדפות המדידה נקבעות לפי הגדרות **שפה ואזור** של המערכת. בשולחן העבודה (JVM), האפליקציה משתמשת ב-`Locale` ברירת המחדל של ה-JVM.
 
-Units follow your device's **region**, not the display language. Plain languages — like **English** in the app's own Language setting or Android's per-app language — keep the region your device is set to. A choice that names a region of its own, like **English (Canada)**, overrides it and brings that region's units with it. On Android 16+, the system-wide **Measurement system** preference overrides the region for distance, speed, and the other measurements — but not for temperature, which keeps following the region.
+היחידות תלויות ב**אזור** של המכשיר, ולא בשפת התצוגה. שפות פשוטות — כמו **English** בהגדרת השפה של האפליקציה או בשפה לכל אפליקציה של אנדרואיד — שומרות על האזור שהמכשיר מוגדר לו. בחירה שמציינת אזור משלה, כמו **English (Canada)**, דורסת אותו ומביאה איתה את היחידות של אותו אזור. באנדרואיד 16 ומעלה, העדפת **מערכת המדידה** ברמת המערכת דורסת את האזור עבור מרחק, מהירות ושאר המדידות — אבל לא עבור טמפרטורה, שממשיכה לעקוב אחר האזור.
 
-> 💡 **Tip:** By default there is nothing to configure — change your system measurement preferences and every screen in MT_SW updates automatically. If your device offers no working region or measurement setting (some manufacturer builds don't), set **Settings → Units** in the app instead.
+> 💡 **טיפ:** כברירת מחדל אין מה להגדיר — שנו את העדפות המדידה של המערכת, וכל מסך ב-MT_SW מתעדכן אוטומטית. אם המכשיר שלכם לא מציע הגדרת אזור או מדידה שעובדת (בחלק מגרסאות היצרנים זה כך), הגדירו במקום זאת את **הגדרות ← יחידות** באפליקציה.
 
-## The node's own screen is separate
+## המסך של הצומת עצמו הוא נפרד
 
-**Settings → Device configuration → Display → Display Units** configures the screen on the node, not the app. The **12 Hour Clock** setting does too, and both apply to the node's display only. Temperature on that screen has its own setting, **Display Fahrenheit**, on the node's Telemetry module. See the [Telemetry module reference](https://meshtastic.org/docs/configuration/module/telemetry#display-fahrenheit) on meshtastic.org.
+**הגדרות ← תצורת מכשיר ← תצוגה ← יחידות תצוגה** מגדירה את המסך של הצומת, ולא את האפליקציה. גם ההגדרה **שעון 12 שעות** עושה זאת, ושתיהן חלות רק על התצוגה של הצומת. לטמפרטורה במסך הזה יש הגדרה משלה, **הצג פרנהייט**, במודול הטלמטריה של הצומת. ראו את [מדריך מודול הטלמטריה](https://meshtastic.org/docs/configuration/module/telemetry#display-fahrenheit) באתר meshtastic.org.
 
-If your node list shows miles while the node's screen shows kilometers, this is why: the two are set in different places. Changing the node's setting never alters what the app displays. See the [Display Config](https://meshtastic.org/docs/configuration/radio/display) guide on meshtastic.org for the device-side options.
+אם רשימת הצמתים שלכם מציגה מייל בזמן שמסך הצומת מציג קילומטרים, זו הסיבה: שני הדברים מוגדרים במקומות שונים. שינוי ההגדרה של הצומת לעולם לא משנה את מה שהאפליקציה מציגה. לאפשרויות בצד המכשיר ראו את מדריך [תצורת תצוגה](https://meshtastic.org/docs/configuration/radio/display) באתר meshtastic.org.
 
-## Temperature
+## טמפרטורה
 
-Temperature values from environment sensors are transmitted as **°C** and displayed based on your device's temperature unit preference.
+ערכי טמפרטורה מחיישני סביבה נשלחים כ-**°C** ומוצגים לפי העדפת יחידת הטמפרטורה של המכשיר שלכם.
 
-![Environment metrics with temperature](../../assets/screenshots/nodes_environment_metrics.png)
+![מדדי סביבה עם טמפרטורה](../../assets/screenshots/nodes_environment_metrics.png)
 
-| Your Setting | You See |
-| ------------ | ------- |
-| Celsius      | 22°C    |
-| Fahrenheit   | 72°F    |
+| ההגדרה שלכם | מה אתם רואים |
+|---|---|
+| צלזיוס | 22°C |
+| פרנהייט | 72°F |
 
-This affects all temperature displays throughout the app: node environment telemetry, soil temperature, dew point, and telemetry chart axes.
+זה משפיע על כל תצוגות הטמפרטורה באפליקציה: טלמטריית הסביבה של הצומת, טמפרטורת קרקע, נקודת טל וצירי גרפי הטלמטריה.
 
-Temperature follows your locale's **temperature preference**, independent of the distance system. Locales that mix systems work correctly — a UK phone shows miles for distance but **°C** for temperature. On Android 14+, the **Temperature** regional preference (Settings → System → Languages → Regional preferences) overrides the locale default.
+הטמפרטורה עוקבת אחר **העדפת הטמפרטורה** של האזור שלכם, ללא קשר למערכת המרחקים. אזורים שמערבבים מערכות עובדים נכון — טלפון מבריטניה מציג מייל למרחק אבל **°C** לטמפרטורה. באנדרואיד 14 ומעלה, העדפת **טמפרטורה** האזורית (הגדרות ← מערכת ← שפות ← העדפות אזוריות) דורסת את ברירת המחדל של האזור.
 
-## Distance & Altitude
+## מרחק וגובה
 
-Distances between nodes and GPS altitudes are transmitted as **meters** and automatically scaled and converted.
+מרחקים בין צמתים וגבהי GPS נשלחים כ-**מטרים** ומוקטנים או מומרים אוטומטית.
 
-![Distance info display](../../assets/screenshots/nodes_distance_info.png)
+![תצוגת מידע מרחק](../../assets/screenshots/nodes_distance_info.png)
 
-| Your Setting                     | Small Distance | Large Distance         | Altitude |
-| -------------------------------- | -------------- | ---------------------- | -------- |
-| Metric                           | 350 m          | 2.5 km | 1,200 m  |
-| Imperial (US) | 1,148 ft       | 1.6 mi | 3,937 ft |
+| ההגדרה שלכם | מרחק קטן | מרחק גדול | גובה |
+|---|---|---|---|
+| מטרי | 350 מ׳ | 2.5 ק״מ | 1,200 מ׳ |
+| אימפריאלי (ארה״ב) | 1,148 רגל | 1.6 מייל | 3,937 רגל |
 
-The app uses natural scaling — short distances stay in meters or feet, while longer distances switch to kilometers or miles automatically.
+האפליקציה משתמשת בשינוי קנה מידה טבעי — מרחקים קצרים נשארים במטרים או ברגלים, ומרחקים ארוכים עוברים אוטומטית לקילומטרים או למיילים.
 
-### Where these appear
+### איפה אלה מופיעים
 
-- **Node list** — distance and bearing to each node
-- **Node detail** — altitude, distance from your position
-- **Map** — waypoint distances, traceroute hop distances
-- **Compass** — distance to selected node
+- **רשימת הצמתים** — מרחק וכיוון לכל צומת
+- **פרטי הצומת** — גובה, מרחק ממיקומכם
+- **מפה** — מרחקים לנקודות ציון, מרחקי קפיצות במעקב מסלול
+- **מצפן** — מרחק לצומת שנבחר
 
-## Speed
+## מהירות
 
-GPS ground speed is displayed in your locale's preferred speed unit.
+מהירות קרקע מ-GPS מוצגת ביחידת המהירות המועדפת של האזור שלכם.
 
-| Your Setting                     | You See |
-| -------------------------------- | ------- |
-| Metric                           | 12 km/h |
-| Imperial (US) | 7 mph   |
+| ההגדרה שלכם | מה אתם רואים |
+|---|---|
+| מטרי | 12 ק״מ/ש |
+| אימפריאלי (ארה״ב) | 7 מייל/ש |
 
-## Wind
+## רוח
 
-Wind speed, gust and lull are transmitted by the sensor as **m/s** and converted for display — the app shows the unit weather forecasts use in your region, not the raw sensor unit.
+מהירות הרוח, הרוחות החזקות והשקטות נשלחות על ידי החיישן כ-**מ/ש** ומומרות לתצוגה — האפליקציה מציגה את היחידה שתחזיות מזג האוויר משתמשות בה באזור שלכם, ולא את יחידת החיישן הגולמית.
 
-| Your Setting                     | You See                   |
-| -------------------------------- | ------------------------- |
-| Metric                           | 18.0 km/h |
-| Imperial (US) | 11.2 mph  |
+| ההגדרה שלכם | מה אתם רואים |
+|---|---|
+| מטרי | 18.0 קמ״ש |
+| אימפריאלי (ארה״ב) | 11.2 מייל/ש |
 
-All three read in the same unit wherever they appear: the Node Detail environment section, the Environment Telemetry log, and the charts.
+כל שלושתם נקראים באותה יחידה בכל מקום שבו הם מופיעים: בקטע הסביבה של פרטי הצומת, ביומן טלמטריית הסביבה, ובגרפים.
 
-## Weight
+## משקל
 
-Readings from a connected scale are transmitted in **kg** and converted for display.
+קריאות ממשקל מחובר נשלחות ב-**ק״ג** ומומרות לתצוגה.
 
-| Your Setting                     | You See                 |
-| -------------------------------- | ----------------------- |
-| Metric                           | 1.50 kg |
-| Imperial (US) | 3.31 lb |
+| ההגדרה שלכם | מה אתם רואים |
+|---|---|
+| מטרי | 1.50 ק״ג |
+| אימפריאלי (ארה״ב) | 3.31 ליברות |
 
-## Rainfall
+## גשם
 
-Rainfall measurements (1-hour and 24-hour totals) are transmitted as **mm** and converted for display.
+מדידות גשם (סכומים של שעה אחת ו-24 שעות) נשלחות ב-**מ״מ** ומומרות לתצוגה.
 
-| Your Setting                     | You See                 |
-| -------------------------------- | ----------------------- |
-| Metric                           | 12.0 mm |
-| Imperial (US) | 0.47 in |
+| ההגדרה שלכם | מה אתם רואים |
+|---|---|
+| מטרי | 12.0 מ״מ |
+| אימפריאלי (ארה״ב) | 0.47 אינץ׳ |
 
-## Units That Never Change
+## יחידות שלא משתנות לעולם
 
-Some units are international standards and are displayed the same way regardless of your locale:
+חלק מהיחידות הן תקנים בינלאומיים ומוצגות באותו אופן ללא קשר לאזור שלכם:
 
-| Measurement                      | Unit                                                                                | Why                                                                                           |
-| -------------------------------- | ----------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
-| Barometric pressure              | hPa                                                                                 | International meteorological standard                                                         |
-| Heading / bearing                | ° (degrees)                                                      | Universal navigation convention                                                               |
-| Radiation                        | µR/h                                                                                | Standard dosimetry unit                                                                       |
-| GPS coordinates                  | decimal degrees                                                                     | Universal geographic standard                                                                 |
-| Humidity, battery, soil moisture | %                                                                                   | Universal                                                                                     |
-| Data sizes and transfer rates    | B, kB, MB, GB (decimal: 1 MB is 1,000,000 bytes) | Matches the storage figures Android shows; the number itself follows your locale's formatting |
+| מדידה | יחידה | למה |
+|---|---|---|
+| לחץ אטמוספרי | hPa | תקן מטאורולוגי בינלאומי |
+| כיוון / מסלול | ° (מעלות) | מוסכמת ניווט אוניברסלית |
+| קרינה | µR/h | יחידת דוזימטריה סטנדרטית |
+| קואורדינטות GPS | מעלות עשרוניות | תקן גאוגרפי אוניברסלי |
+| לחות, סוללה, לחות קרקע | % | אוניברסלי |
+| גדלי נתונים ומהירויות העברה | B, kB, MB, GB (עשרוני: 1 MB הוא 1,000,000 בייטים) | תואם לנתוני האחסון שאנדרואיד מציג; המספר עצמו מעוצב לפי האזור שלכם |
 
-## Date & Time
+## תאריך ושעה
 
-All timestamps throughout the app — last heard, message times, telemetry logs, chart axes — follow your device's date and time preferences.
+כל חותמות הזמן באפליקציה — נשמע לאחרונה, זמני הודעות, יומני טלמטריה, צירי גרפים — עוקבות אחר העדפות התאריך והשעה של המכשיר שלכם.
 
-| Setting          | What It Controls | Example                                          |
-| ---------------- | ---------------- | ------------------------------------------------ |
-| **24-Hour Time** | Clock format     | 14:30 vs 2:30 PM |
-| **Date Format**  | Date ordering    | 09/05/2026 vs 05/09/2026                         |
+| הגדרה | מה היא שולטת בו | דוגמה |
+|---|---|---|
+| **שעון 24 שעות** | פורמט השעון | 14:30 לעומת 2:30 PM |
+| **פורמט תאריך** | סדר התאריך | 09/05/2026 לעומת 05/09/2026 |
 
-The app also uses **relative time** where it makes sense — for example, "5 min ago" or "2 hours ago" in the node list — which is automatically localized into your device language.
+האפליקציה משתמשת גם ב**זמן יחסי** היכן שזה הגיוני — למשל "לפני 5 דק׳" או "לפני שעתיים" ברשימת הצמתים — וזה מתורגם אוטומטית לשפת המכשיר שלכם.
 
-## Changing Your Measurement System
+## שינוי מערכת המדידה שלכם
 
-By default the app follows your device, and your measurement system (metric vs imperial) is tied to your region setting:
+כברירת מחדל האפליקציה עוקבת אחר המכשיר שלכם, ומערכת המדידה שלכם (מטרית לעומת אימפריאלית) קשורה להגדרת האזור שלכם:
 
-1. Open **Android Settings → System → Language & Region**
-2. Change your **Region**
-3. Return to MT_SW — values update immediately
+1. פתחו **הגדרות אנדרואיד ← מערכת ← שפה ואזור**
+2. שנו את ה**אזור** שלכם
+3. חזרו ל-MT_SW — הערכים מתעדכנים מיד
 
-On Android 16+, the system-wide **Measurement system** preference overrides the region for distance, speed, and the other measurements — but not for temperature. Temperature is resolved separately, and on Android 14+ you override it on its own under **Regional preferences → Temperature**.
+באנדרואיד 16 ומעלה, העדפת **מערכת המדידה** ברמת המערכת דורסת את האזור עבור מרחק, מהירות ושאר המדידות — אבל לא עבור טמפרטורה. הטמפרטורה נקבעת בנפרד, ובאנדרואיד 14 ומעלה דורסים אותה בנפרד תחת **העדפות אזוריות ← טמפרטורה**.
 
-Not every English region is fully metric. **English (United Kingdom)** uses miles and feet for distance, so the node list shows miles and altitude in feet. For metric distances, set the app's **Units** setting to Metric (see [Overriding the Units in the App](#overriding-the-units-in-the-app)), or choose a fully metric region such as English (Canada), English (Ireland), or English (New Zealand).
+לא כל אזור באנגלית הוא מטרי לחלוטין. **English (United Kingdom)** משתמש במיילים וברגליים למרחק, ולכן רשימת הצמתים מציגה מייל וגובה ברגליים. למרחקים מטריים, הגדירו את הגדרת **יחידות** של האפליקציה למטרי (ראו [דריסת היחידות באפליקציה](#overriding-the-units-in-the-app)), או בחרו אזור מטרי לחלוטין, כמו English (Canada), English (Ireland) או English (New Zealand).
 
-Some phones do not offer the **Regional preferences** menu at all and list only English (United States). On those devices, use the app's **Units** setting (see [Overriding the Units in the App](#overriding-the-units-in-the-app)).
+בחלק מהטלפונים אין בכלל תפריט **העדפות אזוריות**, והם מציגים רק English (United States). במכשירים כאלה, השתמשו בהגדרת **יחידות** של האפליקציה (ראו [דריסת היחידות באפליקציה](#overriding-the-units-in-the-app)).
 
-### Overriding the units in the app
+### דריסת היחידות באפליקציה
 
-Not every device can express every preference — some manufacturer builds ship no regional preferences at all, some
-offer only one English variant, and UK regions are imperial for distance even if you'd rather read altitude in
-meters. For those cases the app has its own switch:
+לא כל מכשיר יכול לבטא כל העדפה — בחלק מגרסאות היצרנים אין בכלל העדפות אזוריות, בחלק מוצעת רק וריאנט אחד של אנגלית, ואזורים של בריטניה הם אימפריאליים למרחק גם אם הייתם רוצים לקרוא את הגובה במטרים. למקרים האלה יש לאפליקציה מתג משלה:
 
-1. In MT_SW, open **Settings → Units**
-2. Choose **System default**, **Metric**, or **Imperial**
-3. Every screen updates immediately — no restart needed
+1. ב-MT_SW, פתחו **הגדרות ← יחידות**
+2. בחרו **ברירת מחדל של המערכת**, **מטרי**, או **אימפריאלי**
+3. כל מסך מתעדכן מיד — בלי צורך בהפעלה מחדש
 
-**System default** follows your phone's or computer's region and measurement settings. Forcing **Metric** or **Imperial** applies to
-everything, temperature included (metric → °C, imperial → °F), even where the system's own regional preferences say
-otherwise. The setting exists on Android and Desktop alike.
+**ברירת מחדל של המערכת** עוקבת אחר ההגדרות של אזור ומדידה של הטלפון או המחשב שלכם. כשכופים **מטרי** או **אימפריאלי**, זה חל על הכול, כולל טמפרטורה (מטרי ← °C, אימפריאלי ← °F), גם כשההעדפות האזוריות של המערכת אומרות אחרת. ההגדרה קיימת גם באנדרואיד וגם בשולחן העבודה.
 
-## Related Topics
+## נושאים קשורים
 
-- [Node Metrics](node-metrics) — where temperature, distance, and sensor values are displayed
-- [Telemetry & Sensors](telemetry-and-sensors) — the sensors that produce these measurements
-- [Measurement & Formatting](../developer/measurement) — developer reference for the formatting utilities
-- [Settings — Radio & User](settings-radio-user) — the Display config that sets units on the node's own screen
-- [Display Config](https://meshtastic.org/docs/configuration/radio/display) — units, clock, and compass settings for the node's own screen, on meshtastic.org
+- [מדדי צומת](node-metrics) — היכן מוצגים ערכי טמפרטורה, מרחק וחיישנים
+- [טלמטריה וחיישנים](telemetry-and-sensors) — החיישנים שמייצרים את המדידות האלה
+- [מדידה ועיצוב](../developer/measurement) — מדריך למפתחים לכלי העיצוב
+- [הגדרות — מכשיר ומשתמש](settings-radio-user) — תצורת התצוגה שקובעת יחידות במסך של הצומת עצמו
+- [תצורת תצוגה](https://meshtastic.org/docs/configuration/radio/display) — הגדרות יחידות, שעון ומצפן למסך של הצומת, באתר meshtastic.org

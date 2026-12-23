@@ -1,6 +1,6 @@
 ---
-title: Help & In-App Docs
-parent: User Guide
+title: עזרה ותיעוד באפליקציה
+parent: מדריך למשתמש
 nav_order: 21
 last_updated: 2026-10-21
 description: Browse this documentation inside the app, search it, and ask Chirpy — the on-device AI assistant — questions about MT_SW.
@@ -11,41 +11,41 @@ aliases:
   - assistant
 ---
 
-# Help & In-App Docs
+# עזרה ותיעוד באפליקציה
 
-This same user documentation ships **inside the app**, so you can read it offline without leaving MT_SW. Open it from **Settings → Help & Documentation**.
+אותו תיעוד משתמש בדיוק ארוז **בתוך האפליקציה**, כך שאפשר לקרוא אותו בלי רשת ובלי לצאת מ-MT_SW. פתח אותו מ-**הגדרות → עזרה ותיעוד**.
 
-## Browsing
+## עיון
 
-The docs browser lists every user-guide page. Tap a page to read it; images and cross-links work as they do here.
+דפדפן התיעוד מציג את כל עמודי מדריך המשתמש. הקש על עמוד כדי לקרוא אותו; תמונות וקישורים פנימיים עובדים כמו כאן.
 
-![In-app documentation browser table of contents](../../assets/screenshots/docs-browser_toc.png)
+![דפדפן התיעוד שבאפליקציה, תוכן עניינים](../../assets/screenshots/docs-browser_toc.png)
 
-### Search
+### חיפוש
 
-Tap the search field at the top of the docs browser to open a full-screen search view. Type to filter pages by title and keywords — results update as you type, under the same field. The back arrow, or the keyboard's search action, closes the view. The field hides while you scroll down the page list and comes back when you scroll up.
+הקש על שדה החיפוש שבראש דפדפן התיעוד כדי לפתוח תצוגת חיפוש במסך מלא. הקלד כדי לסנן עמודים לפי כותרת ומילות מפתח — התוצאות מתעדכנות תוך כדי הקלדה, מתחת לאותו שדה. חץ החזרה, או פעולת החיפוש במקלדת, סוגרים את התצוגה. השדה מוסתר כשאתה גולל כלפי מטה ברשימת העמודים, וחוזר כשאתה גולל כלפי מעלה.
 
-![Searching the in-app documentation](../../assets/screenshots/docs-browser_search.png)
+![חיפוש בתיעוד שבאפליקציה](../../assets/screenshots/docs-browser_search.png)
 
-A page open in the browser:
+עמוד שפתוח בדפדפן:
 
-![A documentation page rendered in the app](../../assets/screenshots/docs-browser_page.png)
+![עמוד תיעוד שמוצג באפליקציה](../../assets/screenshots/docs-browser_page.png)
 
-### Pages in your language
+### עמודים בשפה שלך
 
-With the app set to a language other than English, a page that has a community translation opens in that language, labeled **Community translated** under its title. On the Google-flavor Android build, a page with no community translation opens in English and is then machine-translated on the phone, labeled **Auto-translated**. FOSS and desktop builds show such a page in English.
+כשהאפליקציה מוגדרת לשפה אחרת מאנגלית, עמוד שיש לו תרגום קהילתי נפתח באותה שפה, עם הסימון **תרגום קהילתי** מתחת לכותרת. בבנייה של Android מסוג Google, עמוד בלי תרגום קהילתי נפתח באנגלית ואז מתורגם אוטומטית בטלפון, עם הסימון **תרגום אוטומטי**. בבניות FOSS ושולחן עבודה עמוד כזה מוצג באנגלית.
 
-## Chirpy — the AI Assistant
+## Chirpy — עוזר ה-AI
 
-**Chirpy** answers plain-language questions about MT_SW using this bundled documentation as its source. Tap the Chirpy button in the docs browser, type a question, and it replies with an answer and links to the relevant pages.
+**Chirpy** עונה על שאלות בשפה פשוטה על MT_SW, ומקור התשובות שלו הוא התיעוד הארוז הזה. הקש על כפתור Chirpy בדפדפן התיעוד, הקלד שאלה, והוא עונה עם תשובה וקישורים לעמודים הרלוונטיים.
 
-![Chirpy AI assistant answering a question with page links](../../assets/screenshots/docs-browser_chirpy.png)
+![עוזר ה-AI Chirpy עונה על שאלה עם קישורים לעמודים](../../assets/screenshots/docs-browser_chirpy.png)
 
-Chirpy is Google-flavor Android only. On FOSS and desktop builds the assistant button does not appear at all — the same is true on a phone whose hardware cannot run the on-device model. Browsing and the docs browser's own search work normally on every platform.
+Chirpy זמין רק ב-Android בבנייה של Google. בבניות FOSS ושולחן עבודה כפתור העוזר לא מופיע כלל — וכך גם בטלפון שהחומרה שלו לא יכולה להריץ את המודל במכשיר. עיון וחיפוש בדפדפן התיעוד עצמו עובדים כרגיל בכל הפלטפורמות.
 
-> 🔒 **Privacy:** On supported phones running the Google-flavor build, Chirpy runs **on-device** using Gemini Nano — your questions never leave your phone. A small model downloads on first use.
+> 🔒 **פרטיות:** בטלפונים נתמכים עם הבנייה של Google, Chirpy פועל **במכשיר** באמצעות Gemini Nano — השאלות שלך לעולם לא יוצאות מהטלפון. מודל קטן יורד בשימוש הראשון.
 
-## Related Topics
+## נושאים קשורים
 
-- [Translate the App](translate) — how these pages get localized into other languages
-- [App Functions](app-functions) — the separate system-AI integration (distinct from Chirpy)
+- [תרגום האפליקציה](translate) — איך עמודים אלה מתורגמים לשפות אחרות
+- [פונקציות האפליקציה](app-functions) — השילוב הנפרד עם AI של המערכת (שונה מ-Chirpy)

@@ -1,6 +1,6 @@
 ---
-title: Telemetry & Sensors
-parent: User Guide
+title: טלמטריה וחיישנים
+parent: מדריך למשתמש
 nav_order: 9
 last_updated: 2026-11-15
 description: Sensor data on the mesh — supported environment, air quality, and power sensors, plus configuration and viewing guides.
@@ -11,147 +11,143 @@ aliases:
   - power-metrics
 ---
 
-# Telemetry & Sensors
+# טלמטריה וחיישנים
 
-MT_SW nodes can collect and share sensor data across the mesh network. Telemetry allows nodes equipped with sensors to broadcast environmental, power, and device health information, visible on the node detail screen and logged over time.
+צמתי mesh יכולים לאסוף ולשתף נתוני חיישנים ברשת ה-mesh. טלמטריה מאפשרת לצמתים שמצוידים בחיישנים לשדר מידע על סביבה, הספק ובריאות המכשיר, שנראה במסך פרטי הצומת ונרשם לאורך זמן.
 
-## Device Telemetry
+## טלמטריית מכשיר
 
-All MT_SW nodes report basic device telemetry:
+כל צמתי ה-mesh מדווחים על טלמטריית מכשיר בסיסית:
 
-| Metric        | תיאור                                           | Typical Range                                                      |
-| ------------- | ----------------------------------------------- | ------------------------------------------------------------------ |
-| Battery Level | Charge percentage                               | 0–100%                                                             |
-| Voltage       | Battery voltage                                 | 3.0–4.2V (LiPo) |
-| ChUtil        | % of local airtime in use                       | 0–100%                                                             |
-| AirUtil       | % of the last hour this node spent transmitting | 0–100%                                                             |
-| Uptime        | Seconds since last boot                         | Varies                                                             |
+| מדד | תיאור | טווח טיפוסי |
+|--------|-------------|---------------|
+| רמת סוללה | אחוז טעינה | 0–100% |
+| מתח | מתח הסוללה | 3.0–4.2V (LiPo) |
+| ChUtil | % מזמן השידור המקומי שבשימוש | 0–100% |
+| AirUtil | % מהשעה האחרונה שהצומת הזה בילה בשידור | 0–100% |
+| זמן פעולה | שניות מאז ההפעלה האחרונה | משתנה |
 
-## Environment Sensors
+## חיישני סביבה
 
-Supported environmental sensors:
+חיישני סביבה נתמכים:
 
-### Temperature & Humidity
+### טמפרטורה ולחות
 
-| Sensor  | Temperature | Humidity | Pressure | Notes                   |
-| ------- | ----------- | -------- | -------- | ----------------------- |
-| BME280  | ✓           | ✓        | ✓        | Recommended all-in-one  |
-| BME680  | ✓           | ✓        | ✓        | Adds gas resistance/IAQ |
-| SHT31   | ✓           | ✓        | —        | High accuracy           |
-| MCP9808 | ✓           | —        | —        | Precision temperature   |
-| LPS22   | —           | —        | ✓        | Pressure only           |
+| חיישן | טמפרטורה | לחות | לחץ | הערות |
+|--------|-------------|----------|----------|-------|
+| BME280 | ✓ | ✓ | ✓ | מומלץ, הכול באחד |
+| BME680 | ✓ | ✓ | ✓ | מוסיף התנגדות גז / IAQ |
+| SHT31 | ✓ | ✓ | — | דיוק גבוה |
+| MCP9808 | ✓ | — | — | טמפרטורה מדויקת |
+| LPS22 | — | — | ✓ | לחץ בלבד |
 
-### Air Quality
+### איכות אוויר
 
-| Sensor   | Metric                                             | Notes                                                                                                                                                                                                                      |
-| -------- | -------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| BME680   | Gas Resistance / IAQ                               | Volatile organic compounds                                                                                                                                                                                                 |
-| PMSA003I | PM1.0, PM2.5, PM10 | See [Air Quality Metrics](#air-quality-metrics)                                                                                                                                                                            |
-| SEN55    | PM, VOC, NOx, Temp, Humidity                       | Multi-sensor. Its VOC and NOx indexes show as cards and chart series                                                                                                                                       |
-| SEN6x    | PM, CO₂, Temp, Humidity                            | Its status register is always exported; when it reports a fault (fan, RH&T, gas, CO₂, HCHO or PM), the fault names appear as a Sensor Status card and on each Air Quality log entry |
+| חיישן | מדד | הערות |
+|--------|--------|-------|
+| BME680 | התנגדות גז / IAQ | תרכובות אורגניות נדיפות |
+| PMSA003I | PM1.0, PM2.5, PM10 | ראו [מדדי איכות אוויר](#air-quality-metrics) |
+| SEN55 | PM, VOC, NOx, טמפרטורה, לחות | חיישן מרובה. מדדי ה-VOC וה-NOx שלו מוצגים ככרטיסים וכסדרות בגרף |
+| SEN6x | PM, CO₂, טמפרטורה, לחות | רשם המצב שלו מיוצא תמיד; כשהוא מדווח על תקלה (מניפה, RH&T, גז, CO₂, HCHO או PM), שמות התקלות מופיעים ככרטיס מצב חיישן ובכל רשומת יומן של איכות אוויר |
 
-### Soil
+### קרקע
 
-| Metric     | Unit    | Notes                                           |
-| ---------- | ------- | ----------------------------------------------- |
-| Soil Temp  | °C / °F | Reported alongside soil moisture by soil probes |
-| Soil Moist | %       | Volumetric water content                        |
+| מדד | יחידה | הערות |
+|--------|------|-------|
+| טמפרטורת קרקע | °C / °F | מדווחת יחד עם לחות הקרקע על ידי גשושיות קרקע |
+| לחות קרקע | % | תכולת מים נפחית |
 
-Both appear as info cards on the node detail screen, next to the other environment readings.
+שניהם מופיעים ככרטיסי מידע במסך פרטי הצומת, לצד שאר קריאות הסביבה.
 
-Soil probe and water-quality sonde chemistry (pH, conductivity, salinity, NPK, dissolved oxygen, ORP, turbidity, nitrate, ammonium, oxygen demand, solar irradiance) appears as a **Soil & Water** row of info cards on the node detail screen once a node reports any of it, and is included in the node database export. It has no chart or log screen, and the row has no request button.
+כימיית גשושיות קרקע וסונדות איכות מים (pH, מוליכות, מליחות, NPK, חמצן מומס, ORP, עכירות, ניטרט, אמוניום, דרישת חמצן, קרינה סולארית) מופיעה כשורה **קרקע ומים** של כרטיסי מידע במסך פרטי הצומת, ברגע שצומת מדווח על אחד מהם, וכלולה בייצוא מסד נתוני הצמתים. אין לה מסך גרף או יומן, ולשורה אין כפתור בקשה.
 
-### Light & UV
+### אור ו-UV
 
-| Sensor   | Metric                                 |
-| -------- | -------------------------------------- |
-| OPT3001  | Ambient light (lux) |
-| VEML7700 | Ambient light (lux) |
-| LTR390   | UV index                               |
+| חיישן | מדד |
+|--------|--------|
+| OPT3001 | אור סביבה (lux) |
+| VEML7700 | אור סביבה (lux) |
+| LTR390 | מדד UV |
 
-### Weather and Other Readings
+### מזג אוויר וקריאות אחרות
 
-| Metric                                                 | Unit                 | Where it appears                                                                                                                                                                                                              |
-| ------------------------------------------------------ | -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Wind speed                                             | km/h or mph          | Card and chart. Sensors report meters per second; the app converts to match your unit setting, and the chart uses the same unit as the card                                                                   |
-| Wind direction, gust, and lull                         | degrees, km/h or mph | Listed with each reading on the Environment Metrics screen; not charted                                                                                                                                                       |
-| Rainfall, last hour and last 24 hours                  | mm or in             | Listed with each reading on the Environment Metrics screen; not charted                                                                                                                                                       |
-| Lightning, strikes in the last hour and storm distance | count, km or mi      | Card and listed with each reading on the Environment Metrics screen; not charted. From an AS3935 detector. Storm distance is always in km or mi, since the detector resolves whole kilometers |
-| Radiation                                              | µR/h                 | Card and chart                                                                                                                                                                                                                |
-| Weight                                                 | kg or lb             | Card only — load cells, such as a beehive scale                                                                                                                                                                               |
-| מרחק                                                   | mm or in             | Card only — water level, from a distance sensor                                                                                                                                                                               |
-| Dew point                                              | °C or °F             | Card only — computed from temperature and humidity                                                                                                                                                                            |
-| 1-Wire temperature                                     | °C or °F             | Card and chart, up to eight DS18B20-style probes                                                                                                                                                                              |
-| ADC voltage                                            | V                    | Card and chart, up to eight raw analog channels                                                                                                                                                                               |
+| מדד | יחידה | איפה הוא מופיע |
+|--------|------|------------------|
+| מהירות רוח | קמ״ש או מייל/ש | כרטיס וגרף. חיישנים מדווחים במטרים לשנייה; האפליקציה ממירה כדי להתאים להגדרת היחידות שלכם, והגרף משתמש באותה יחידה כמו הכרטיס |
+| כיוון רוח, משבים ושקט | מעלות, קמ״ש או מייל/ש | מופיעים עם כל קריאה במסך מדדי הסביבה; לא בגרף |
+| גשם, בשעה האחרונה וב-24 השעות האחרונות | מ״מ או אינץ׳ | מופיעים עם כל קריאה במסך מדדי הסביבה; לא בגרף |
+| ברק, פגיעות בשעה האחרונה ומרחק סופה | ספירה, ק״מ או מייל | כרטיס ומופיעים עם כל קריאה במסך מדדי הסביבה; לא בגרף. מגלאי AS3935. מרחק הסופה תמיד בק״מ או במייל, כי הגלאי מזהה קילומטרים שלמים |
+| קרינה | µR/h | כרטיס וגרף |
+| משקל | ק״ג או ליברות | כרטיס בלבד — תאי עומס, כמו משקל כוורת |
+| מרחק | מ״מ או אינץ׳ | כרטיס בלבד — מפלס מים, מחיישן מרחק |
+| נקודת טל | °C או °F | כרטיס בלבד — מחושבת מטמפרטורה ולחות |
+| טמפרטורת 1-Wire | °C או °F | כרטיס וגרף, עד שמונה גשושיות בסגנון DS18B20 |
+| מתח ADC | V | כרטיס וגרף, עד שמונה ערוצים אנלוגיים גולמיים |
 
-## Power Metrics
+## מדדי הספק
 
-Nodes with INA-series power sensors can report:
+צמתים עם חיישני הספק מסדרת INA יכולים לדווח על:
 
-| Metric  | תיאור                           |
-| ------- | ------------------------------- |
-| Voltage | Per-channel voltage reading     |
-| Current | Per-channel current draw, in mA |
+| מדד | תיאור |
+|--------|-------------|
+| מתח | קריאת מתח לכל ערוץ |
+| זרם | צריכת זרם לכל ערוץ, ב-mA |
 
-The node detail screen shows read-only cards for every channel that reported data, up to eight. Use the chart button on the **Power Metrics** row to open the chart screen, which lists a chip for every channel that reported data — up to eight — and charts the one you select. Rename a channel there, in the label field under the chips, to something like Solar or Battery. There is no separate wattage reading; the app charts voltage and current, and does not compute power from them.
+מסך פרטי הצומת מציג כרטיסים לקריאה בלבד לכל ערוץ שדיווח על נתונים, עד שמונה. השתמשו בכפתור הגרף בשורה **מדדי הספק** כדי לפתוח את מסך הגרפים, שמציג שבב לכל ערוץ שדיווח על נתונים — עד שמונה — ומציג בגרף את הערוץ שתבחרו. שנו שם לערוץ שם, בשדה התווית מתחת לשבבים, למשהו כמו Solar או Battery. אין קריאת וואט נפרדת; האפליקציה מציירת מתח וזרם, ולא מחשבת הספק מהם.
 
-Useful for monitoring solar charging or battery health on remote nodes.
+שימושי לניטור טעינה סולארית או בריאות סוללה בצמתים מרוחקים.
 
-## Configuring Telemetry
+## הגדרת טלמטריה
 
-1. Navigate to **Settings → Module configuration → Telemetry**.
-2. Each metric group has its own enable toggle and its own interval:
+1. עברו אל **הגדרות ← תצורת מודולים ← טלמטריה**.
+2. לכל קבוצת מדדים יש מתג הפעלה משלה ומרווח משלה:
+   - **מדדי מכשיר** — סוללה, מתח, זמן פעולה, ChUtil ו-AirUtil. המתג שלו, **שידור מדדי מכשיר**, מופיע רק ב-firmware 2.7.13 ומעלה. כשהוא כבוי, הצומת מפסיק לשדר את המדדים האלה לרשת ה-mesh, אבל עדיין שולח אותם לאפליקציה המחוברת; בגרסאות ישנות יותר של firmware אפשר לשנות את המרווח אבל לא לעצור את השידור
+   - **מדדי סביבה** — טמפרטורה, לחות, לחץ וקריאות חיישנים אחרות
+   - **מדדי איכות אוויר** — קריאות חלקיקים ו-CO₂
+   - **מדדי הספק** — קריאות המתח והזרם לכל ערוץ
 
-   - **Device Metrics** — battery, voltage, uptime, ChUtil, and AirUtil. Its toggle, **Broadcast Device Metrics**, appears only on firmware 2.7.13 and later. Turned off, the node stops broadcasting these metrics to the mesh but still sends them to the connected app; on older firmware you can change the interval but not stop the broadcast
-   - **Environment Metrics** — temperature, humidity, pressure and the other sensor readings
-   - **Air Quality Metrics** — particulate and CO₂ readings
-   - **Power Metrics** — the per-channel voltage and current readings
+   לסביבה יש מתג נוסף, **הצג במסך המכשיר**, להצגת הקריאות על המסך של הצומת עצמו, ו**הצג פרנהייט** להצגת הטמפרטורות שלו שם בפרנהייט. להספק יש **מסך הספק** לאותה מטרה.
 
-   Environment has an extra toggle, **Show on device screen**, to show its readings on the node's own
-   screen, and **Display Fahrenheit** to show its temperatures there in Fahrenheit. Power has
-   **Power Screen** for the same purpose.
+### בחירת מרווח
 
-### Choosing an Interval
+אלה ערכים נומינליים, לא לוחות זמנים קשיחים. ברשת עמוסה ה-firmware מאט אוטומטית למרווחים ארוכים יותר לפי מספר הצמתים המחוברים, ולכן אינכם צריכים לכוונן אותם ידנית לפי גודל הרשת. האריכו אותם בכוונה רק כדי לחסוך בסוללה.
 
-These are nominal values, not hard schedules. On a congested mesh the firmware automatically
-backs off to longer intervals based on how many nodes are online, so you do not need to
-hand-tune them for mesh size. Lengthen them deliberately only to save battery.
 
-## Air Quality Metrics
+## מדדי איכות אוויר
 
-Nodes with particulate matter or CO₂ sensors report air quality data:
+צמתים עם חיישני חלקיקים או CO₂ מדווחים על נתוני איכות אוויר:
 
-| Metric                | Unit  | תיאור                                                              |
-| --------------------- | ----- | ------------------------------------------------------------------ |
-| PM1.0 | µg/m³ | Ultrafine particulate matter                                       |
-| PM2.5 | µg/m³ | Fine particulate matter                                            |
-| PM10                  | µg/m³ | Coarse particulate matter                                          |
-| VOC Index             | 1–500 | Volatile organic compounds, from a Sensirion SGP40, SGP41 or SEN5x |
-| NOx Index             | 1–500 | Nitrogen oxides, from a Sensirion SGP41 or SEN5x                   |
-| CO₂                   | ppm   | Carbon dioxide concentration                                       |
+| מדד | יחידה | תיאור |
+|--------|------|-------------|
+| PM1.0 | µg/m³ | חלקיקים אולטרה-דקים |
+| PM2.5 | µg/m³ | חלקיקים דקים |
+| PM10 | µg/m³ | חלקיקים גסים |
+| מדד VOC | 1–500 | תרכובות אורגניות נדיפות, מ-Sensirion SGP40, SGP41 או SEN5x |
+| מדד NOx | 1–500 | תחמוצות חנקן, מ-Sensirion SGP41 או SEN5x |
+| CO₂ | ppm | ריכוז פחמן דו-חמצני |
 
-CO₂ sensors such as the SCD4x also report their own temperature and humidity, which appear alongside the readings above. From PM2.5 history the app additionally derives an **EPA NowCast AQI** value.
+חיישני CO₂ כמו SCD4x מדווחים גם על הטמפרטורה והלחות שלהם, שמופיעות לצד הקריאות שלמעלה. מהיסטוריית PM2.5 האפליקציה מחשבת גם ערך **EPA NowCast AQI**.
 
-The CO₂ reading is color-coded by severity (Good → Stuffy → Poor → Unsafe → Evacuate). See [Node Metrics — Air Quality](node-metrics#air-quality-metrics) for the exact ppm bands, colors, and AQI detail.
+קריאת ה-CO₂ מסומנת בצבעים לפי חומרה (טוב ← חנוק ← גרוע ← לא בטוח ← פינוי). ראו [מדדי צומת — איכות אוויר](node-metrics#air-quality-metrics) לטווחי ה-ppm המדויקים, הצבעים ופרטי ה-AQI.
 
-Air quality data can be viewed as info cards on the node detail screen, charted over time, and exported to CSV.
+נתוני איכות אוויר מוצגים ככרטיסי מידע במסך פרטי הצומת, נרשמים בגרף לאורך זמן, וניתנים לייצוא ל-CSV.
 
-## Viewing Telemetry
+## צפייה בטלמטריה
 
-1. Navigate to **Nodes** and select a node.
-2. The **Telemetry** section lists a row for each metric type — Device, Environment, Air Quality, Power, Host, PAX, and the rest — whether or not this node has reported it. A row fills in with readings, and grows a chart button, once that node has sent that kind of telemetry. An empty row means nothing has arrived, not that the sensor is missing. **Soil & Water** is the exception: its row appears only after the node reports soil or water readings.
-3. Use the chart button on a row to open that metric's history, where you can pick a time frame. The Device, Environment, Air Quality, Power, Signal Quality, and Position screens also export their readings as CSV.
+1. עברו אל **צמתים** ובחרו צומת.
+2. הקטע **טלמטריה** מציג שורה לכל סוג מדד — מכשיר, סביבה, איכות אוויר, הספק, מארח, PAX ושאר הסוגים — בין אם הצומת הזה דיווח עליו ובין אם לא. שורה מתמלאת בקריאות, ומקבלת כפתור גרף, ברגע שהצומת שלח סוג טלמטריה כזה. שורה ריקה משמעה שלא הגיע כלום, ולא שהחיישן חסר. **קרקע ומים** הוא החריג: השורה שלו מופיעה רק אחרי שהצומת מדווח על קריאות קרקע או מים.
+3. השתמשו בכפתור הגרף בשורה כדי לפתוח את ההיסטוריה של אותו מדד, שם תוכלו לבחור טווח זמן. מסכי מכשיר, סביבה, איכות אוויר, הספק, איכות אות ומיקום מייצאים גם הם את הקריאות שלהם ל-CSV.
 
-![Node detail screen with the telemetry chart action menu open](../../assets/screenshots/node-metrics_telemetric_actions.png)
+![מסך פרטי הצומת עם תפריט פעולות הגרף של הטלמטריה פתוח](../../assets/screenshots/node-metrics_telemetric_actions.png)
 
-## Troubleshooting
+## פתרון תקלות
 
-- **No environment data showing?** The remote node needs a physical sensor connected (e.g., BME280 on I2C). Device telemetry (battery, uptime) is always available, but environment metrics require hardware.
-- **Stale readings?** Check the reporting interval — very long intervals (7200s+) mean data updates infrequently. Also verify the remote node is still online.
-- **Sensor conflict on I2C bus?** Some sensors share I2C addresses. If you have multiple sensors on the same bus, check for address collisions in the node's serial debug output.
+- **לא מוצגים נתוני סביבה?** הצומת המרוחק צריך חיישן פיזי מחובר (למשל BME280 דרך I2C). טלמטריית המכשיר (סוללה, זמן פעולה) זמינה תמיד, אבל מדדי סביבה דורשים חומרה.
+- **קריאות לא מעודכנות?** בדקו את מרווח הדיווח — מרווחים ארוכים מאוד (7200 שניות ומעלה) אומרים שהנתונים מתעדכנים לעיתים רחוקות. ודאו גם שהצומת המרוחק עדיין מחובר לרשת.
+- **התנגשות חיישנים בפס I2C?** לחלק מהחיישנים יש כתובות I2C משותפות. אם יש לכם כמה חיישנים באותו פס, בדקו התנגשויות כתובות בפלט הניפוי הסידורי של הצומת.
 
-## Related Topics
+## נושאים קשורים
 
-- [Node Metrics](node-metrics) — view telemetry data on the node detail screen
-- [Settings — Modules & Admin](settings-module-admin) — telemetry module configuration
-- [Units & Locale](units-and-locale) — temperature and pressure display units
+- [מדדי צומת](node-metrics) — צפייה בנתוני טלמטריה במסך פרטי הצומת
+- [הגדרות — מודולים וניהול](settings-module-admin) — תצורת מודול הטלמטריה
+- [יחידות ואזור](units-and-locale) — יחידות התצוגה של טמפרטורה ולחץ

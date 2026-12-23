@@ -1,9 +1,9 @@
 ---
-title: How the MT_SW Signal Meter Works
-parent: User Guide
+title: איך מד האות של MT_SW עובד
+parent: מדריך למשתמש
 nav_order: 15
-last_updated: 2026-12-02
-description: How the signal meter rates quality from SNR relative to the LoRa modem preset — spread spectrum, presets, and what the bars really mean.
+last_updated: 2026-10-21
+description: How the Signal Meter rates quality from SNR relative to the LoRa modem preset — spread spectrum, presets, and what the bars really mean.
 aliases:
   - signal
   - signal-meter
@@ -11,59 +11,61 @@ aliases:
   - rssi
 ---
 
-# How the MT_SW Signal Meter Works
+# איך מד האות של MT_SW עובד
 
-The MT_SW signal meter — the bars or status color next to a node — is calculated differently from the bars on a cell phone or Wi-Fi router. This page explains what it measures and why the same reading can mean something different on another preset.
+מד האות — העמודות או צבע הסטטוס ליד צומת — מחושב אחרת מהעמודות בטלפון סלולרי או בנתב Wi-Fi. הדף הזה מסביר מה הוא מודד, ולמה אותה קריאה יכולה להתפרש אחרת בפריסט אחר.
 
-## RSSI and SNR
+## RSSI ו-SNR
 
-Every time the LoRa radio receives a message, it reports two measurements:
+בכל פעם שרדיו LoRa מקבל הודעה, הוא מדווח על שתי מדידות:
 
-- **RSSI (Received Signal Strength Indicator)** — the raw power hitting the antenna.
-- **SNR (Signal-to-Noise Ratio)** — how far the signal stands above the background noise.
+- **RSSI (Received Signal Strength Indicator)** — העוצמה הגולמית שפוגעת באנטנה.
+- **SNR (Signal-to-Noise Ratio)** — כמה האות בולט מעל רעש הרקע.
 
-> 💡 **Tip:** Think of RSSI as how loud a friend is talking and SNR as how easily you can pick their voice out of the noise in the room. A friend shouting at a rock concert can be loud (high RSSI) yet unintelligible (bad SNR), while a whisper in a quiet library is faint (low RSSI) yet perfectly clear (great SNR).
+> 💡 **טיפ:** חשבו על RSSI כעל עוצמת הקול של חבר שמדבר, ועל SNR כעל הקלות שבה אתם מזהים את הקול שלו מתוך הרעש בחדר. חבר שצועק בקונצרט רוק יכול להיות חזק (RSSI גבוה) ובכל זאת לא מובן (SNR גרוע), בעוד לחישה בספרייה שקטה חלשה (RSSI נמוך) ובכל זאת ברורה לגמרי (SNR מצוין).
 
-## Decoding Below the Noise Floor
+## פענוח מתחת לרמת הרעש
 
-Standard radios such as FM or Wi-Fi lose a signal to static once the background noise is louder than it (a negative SNR). LoRa's spread spectrum modulation lets the radio pull a signal out of the noise even when the noise is louder, so negative SNR values are common and expected in MT_SW — for example, −10 dB means the signal is 10 decibels weaker than the background noise.
+רדיואים רגילים כמו FM או Wi-Fi מאבדים אות לרעש ברגע שרעש הרקע חזק ממנו (SNR שלילי). האפנון של ספקטרום מפוזר ב-LoRa מאפשר לרדיו לשלוף אות מתוך הרעש גם כשהרעש חזק יותר, ולכן ערכי SNR שליליים נפוצים וצפויים ב-LoRa — למשל, −10 dB פירושו שהאות חלש ב-10 דציבלים מרעש הרקע.
 
-Each modem preset has an SNR limit: the lowest SNR at which that preset can still decode a message. Slower presets tolerate a weaker, noisier signal (a more negative limit, longer range); faster presets need a stronger signal (a less negative limit, shorter range). The limit is set by the spreading factor alone, from −7.5 dB at SF7 to −20 dB at SF12. With custom LoRa settings (**Use modem preset** off), the limit is the one for the spreading factor you set.
+לכל פריסט מודם יש מגבלת SNR: ה-SNR הנמוך ביותר שבו הפריסט עדיין יכול לפענח הודעה. פריסטים איטיים סובלים אות חלש ורועש יותר (מגבלה שלילית יותר, טווח ארוך יותר); פריסטים מהירים צריכים אות חזק יותר (מגבלה פחות שלילית, טווח קצר יותר).
 
-## Rating Signal Quality
+## דירוג איכות האות
 
-The app rates signal quality (None, Bad, Fair, or Good) from SNR relative to your radio's SNR limit: its preset's, or its spreading factor's on custom LoRa settings. When RSSI and a noise-floor reading are both available, it also rates the difference between them against that limit and uses the worse rating. Otherwise, it uses SNR alone.
+האפליקציה מדרגת את איכות האות (אין, גרועה, סבירה או טובה) לפי ה-SNR ביחס למגבלת ה-SNR של הפריסט הפעיל. כש-RSSI וקריאת רמת רעש זמינים שניהם, היא מדרגת גם את ההפרש ביניהם מול המגבלה הזו, ומשתמשת בדירוג הגרוע יותר. אחרת, היא משתמשת ב-SNR בלבד.
 
-Because the rating is relative to the preset, the same SNR rates differently on different presets. An SNR of −16 dB rates Good on Long Fast (SNR limit −17.5 dB) but None on Short Fast (SNR limit −7.5 dB). Let `limit` be your radio's SNR limit:
+בתצורת LoRa ידנית (בלי פריסט) הרף נגזר מגורם ההתפשטות (SF) של התצורה, כמו לפריסט עם אותו SF. לרצועות הצרות והקלות יש מגבלות משלהן (הצרה מ-‎-3/-7/-12 dB ב-SF7, הקלה מ-‎-5/-10/-15 dB ב-SF9), ומופחתות ב-2.5 dB לכל SF גבוה יותר.
 
-| Level | Bars | Criteria                                                       | Meaning                                                                                             |
-| ----- | ---- | -------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
-| Good  | Full | SNR above `limit`                                              | Comfortably above the demodulation floor — a healthy connection.                    |
-| Fair  | 3    | less than 5.5 dB below `limit`                 | Decodable, but approaching the floor.                                               |
-| Bad   | 2    | 5.5 dB to 7.5 dB below `limit` | At the edge of what the preset can recover.                                         |
-| None  | 1    | more than 7.5 dB below `limit`                 | Far below the preset's floor; further packets from this node are likely to be lost. |
+מכיוון שהדירוג יחסי לפריסט, אותו SNR מדורג אחרת בפריסטים שונים. SNR של −16 dB מדורג כטוב ב-Long Fast (מגבלת SNR של −17.5 dB) אבל כאין ב-Short Fast (מגבלת SNR של −7.5 dB). נסמן `limit` כמגבלת ה-SNR של הפריסט הפעיל:
 
-The icon never goes blank, so count the bars carefully: a single bar means None, not a weak but usable link, and Good is a solid wedge rather than a set of bars. A gray three-bar icon labeled Unknown is a different state again — the packet carried no SNR measurement at all, which is not the same as measuring one and finding it too weak.
+| רמה | עמודות | קריטריון | משמעות |
+|-------|------|----------|---------|
+| טובה | מלאה | SNR מעל `limit` | מעל רף הפענוח בנוחות — קישור בריא. |
+| סבירה | 3 | פחות מ-5.5 dB מתחת ל-`limit` | ניתן לפענוח, אבל מתקרב לרף. |
+| גרועה | 2 | 5.5 dB עד 7.5 dB מתחת ל-`limit` | בקצה של מה שהפריסט מסוגל להתאושש ממנו. |
+| אין | 1 | יותר מ-7.5 dB מתחת ל-`limit` | רחוק מאוד מתחת לרף של הפריסט; חבילות נוספות מהצומת הזה צפויות ללכת לאיבוד. |
 
-> ℹ️ **Note:** Traceroute and neighbor-info SNR colors use the same limit. RSSI text has separate strength colors: green above −115 dBm, yellow above −120 dBm, orange above −126 dBm, and red at or below −126 dBm.
+הסמל לעולם לא מתרוקן לגמרי, לכן ספרו את העמודות בזהירות: עמודה אחת פירושה אין, לא קישור חלש אבל שמיש, וטובה היא טריז מלא ולא קבוצה של עמודות. סמל אפור של שלוש עמודות עם התווית לא ידוע הוא מצב שונה שוב — לחבילה לא הייתה מדידת SNR בכלל, וזה לא הדבר כמו למדוד ולמצוא שהיא חלשה מדי.
 
-## Diagnosing Local Interference
+> ℹ️ **הערה:** גם צבעי ה-SNR במעקב מסלול ובמידע שכנים משתמשים במגבלות של הפריסט הפעיל. לטקסט RSSI יש צבעי עוצמה נפרדים: ירוק מעל −115 dBm, צהוב מעל −120 dBm, כתום מעל −126 dBm, ואדום ב-−126 dBm או פחות.
 
-A great RSSI paired with a one- or two-bar rating (None or Bad) points to local interference, not distance. A cheap power supply, a noisy computer, or a nearby transmitter can create enough static to drown out an otherwise strong signal.
+## אבחון הפרעות מקומיות
 
-## Where Signal Information Appears
+RSSI מצוין בשילוב עם דירוג של עמודה אחת או שתיים (אין או גרועה) מצביע על הפרעה מקומית, ולא על מרחק. ספק כוח זול, מחשב רועש או משדר קרוב יכולים ליצור רעש מספיק כדי להטביע אות חזק אחרת.
 
-In the app, signal data appears in several places:
+## היכן מופיע מידע על האות
 
-- **Node list** — a signal-bars icon, shown only for nodes your node heard directly over LoRa. A node reached through a relay shows its hop count instead, because the SNR your node measured describes the last hop, not the whole path
-- **Node detail** — SNR, RSSI, and the quality word in the **Details** card at the top of the screen
-- **Traceroute** — per-hop signal quality for each relay node
-- **Signal Quality** — historical SNR and RSSI data in the metrics charts
+באפליקציה, נתוני אות מופיעים במספר מקומות:
 
-![Node list entry showing a Good signal rating: 12.5 dB SNR, −42 dBm RSSI, and the green signal-strength icon](../../assets/screenshots/nodes_signal_info.png)
+- **רשימת הצמתים** — סמל עמודות אות, מוצג רק לצמתים ששמע הצומת שלכם ישירות דרך LoRa. צומת שמגיע דרך ממסר מציג במקום זאת את מספר הקפיצות שלו, כי ה-SNR שהצומת שלכם מדד מתאר את הקפיצה האחרונה, לא את כל הנתיב
+- **פרטי הצומת** — SNR, RSSI ומילת האיכות בכרטיס **פרטים** שבראש המסך
+- **מעקב מסלול** — איכות אות לכל קפיצה עבור כל צומת ממסר
+- **איכות אות** — נתונים היסטוריים של SNR ו-RSSI בגרפי המדדים
 
-## Related Topics
+![ערך ברשימת הצמתים שמציג דירוג אות טוב: SNR של 12.5 dB, RSSI של −42 dBm, וסמל עוצמת האות הירוק](../../assets/screenshots/nodes_signal_info.png)
 
-- [Nodes](nodes) — where signal bars appear in the node list
-- [Node Metrics](node-metrics) — SNR/RSSI history and the per-node signal quality reference
-- [Settings — Radio & User](settings-radio-user) — modem presets and their SNR limits
+## נושאים קשורים
+
+- [צמתים](nodes) — היכן עמודות האות מופיעות ברשימת הצמתים
+- [מדדי צומת](node-metrics) — היסטוריית SNR/RSSI ומדריך איכות האות לכל צומת
+- [הגדרות — מכשיר ומשתמש](settings-radio-user) — פריסטי מודם ומגבלות ה-SNR שלהם

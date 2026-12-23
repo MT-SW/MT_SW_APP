@@ -1,9 +1,9 @@
 ---
-title: Debug Logs
-parent: User Guide
+title: יומני ניפוי שגיאות
+parent: מדריך למשתמש
 nav_order: 22
-last_updated: 2026-11-15
-description: View and export the app's own debug logs from inside the app, and attach a capture to a GitHub issue to help diagnose bugs — no adb required.
+last_updated: 2026-11-16
+description: View and export the app's own debug logs from inside the app, and attach a capture to a bug report to help diagnose bugs — no adb required.
 aliases:
   - debug-logs
   - logcat
@@ -11,68 +11,69 @@ aliases:
   - bug-report
 ---
 
-# Debug Logs
+# יומני ניפוי שגיאות
 
-When something misbehaves, the app's debug logs are the single most useful thing you can attach to a bug report. MT_SW can capture them **for you, from inside the app** — you don't need `adb` or any desktop tooling to collect them.
+כשמשהו מתנהג לא נכון, יומני הניפוי של האפליקציה הם הדבר השימושי ביותר שאפשר לצרף לדיווח על שגיאה. MT_SW יכול לאסוף אותם **בשבילך, מתוך האפליקציה** — אינך צריך `adb` או כלי מחשב כלשהו כדי לאסוף אותם.
 
-Open the **Debug Panel** from **Settings → Advanced → Debug Panel**.
+פתח את **לוח הניפוי** מ-**הגדרות → מתקדם → לוח ניפוי**.
 
-If you're filing an issue, export your logs (see [Exporting](#exporting)) and attach the `.txt` file to your report on the [Meshtastic-Android issue tracker](https://github.com/meshtastic/Meshtastic-Android/issues). A log capture that covers the moment the problem happened turns "it doesn't work" into something a developer can actually track down.
+אם אתה פותח דיווח, ייצא את היומנים שלך (ראה [ייצוא](#exporting)) וצרף את קובץ ה-`.txt` לדיווח: דווח על תקלות MT_SW דרך **הגדרות → דווח על תקלה או רעיון** (ה-Discord שלנו, הקבוצות והמש); רק כשהתקלה קורית גם באפליקציה המקורית אפשר לדווח עליה ב[מעקב הבעיות של Meshtastic-Android](https://github.com/meshtastic/Meshtastic-Android/issues). לכידת יומן שמכסה את הרגע שבו הבעיה קרתה הופכת "זה לא עובד" למשהו שמפתח באמת יכול לאתר.
 
-## The two tabs
+## שתי הלשוניות
 
-The Debug Panel has three tabs:
+לוח הניפוי מכיל ארבע לשוניות (**יומני מכשיר** היא תוספת של MT_SW):
 
-- **Packets** — the decoded mesh traffic your node has sent and received (protocol-level messages). Useful for diagnosing mesh and routing behavior.
-- **App logs** — the app's own diagnostic log (Android _logcat_), including warnings, errors, and stack traces from the app itself. This is usually what a bug report needs.
-- **Mirror** — a live view of the connected node's screen with remote controls; see [Mirror](#mirror).
+- **חבילות** — תעבורת ה-mesh המפוענחת שהצומת שלך שלח וקיבל (הודעות ברמת הפרוטוקול). שימושי לאבחון התנהגות של mesh וניתוב.
+- **יומני אפליקציה** — יומן האבחון של האפליקציה עצמה (*logcat* של Android), כולל אזהרות, שגיאות ועקבות מחסנית מהאפליקציה עצמה. זה בדרך כלל מה שדיווח על שגיאה צריך.
+- **יומני מכשיר** — יומנים חיים שהמכשיר עצמו שולח (אותו דבר כמו ביציאה הסריאלית שלו), עם חיפוש, צבעים לפי רמה וייצוא. הפעל קודם את "יומני ניפוי" בהגדרות האבטחה של המכשיר. דרך Bluetooth זה עובד עם כל קושחה; דרך Wi-Fi ו-USB רק עם קושחת MT_SW.
+- **מראה** — תצוגה חיה של מסך הצומת המחובר עם שלט; ראה [מראה](#mirror).
 
-The **Packets** and **App logs** tabs each have their own **export** button and produce their own file, so you can grab whichever is relevant — or both.
+לשוניות **חבילות** ו**יומני אפליקציה** מכילות כל אחת כפתור **ייצוא** משלה ומפיקה קובץ משלה, כך שאפשר לקחת את הרלוונטי — או את שניהם.
 
-## Viewing packets
+## צפייה בחבילות
 
-The **Packets** tab lists each logged packet; tap one to expand it, including its decoded payload where there is one.
+הלשונית **חבילות** מציגה כל חבילה שנרשמה; הקש על אחת כדי להרחיב אותה, כולל המטען המפוענח שלה כשיש כזה.
 
-- **Search** — type in **Search in logs…** to highlight matches, and step between them with the arrows.
-- **Filters** — add your own text filters, or pick from **Preset Filters**: your own node ID, the broadcast address `!ffffffff`, `decoded`, today's date, and each port name. The match toggle switches between matching any filter and matching all of them.
-- **Settings** — the gear icon shows **Store mesh logs**, which turns writing packets to the log on or off, and **MeshLog retention period**, from one hour to a year, or **Never delete logs**.
-- **Clear Logs** — the delete icon removes every stored packet, after you confirm.
+- **חיפוש** — הקלד ב-**חפש ביומנים…** כדי להדגיש התאמות, ועבור ביניהן בעזרת החיצים.
+- **מסננים** — הוסף מסנני טקסט משלך, או בחר מ-**מסננים מוכנים**: מזהה הצומת שלך, כתובת השידור `!ffffffff`, `decoded`, תאריך היום, וכל שם יציאה. מתג ההתאמה מחליף בין התאמה לכל מסנן אחד לבין התאמה לכולם.
+- **הגדרות** — סמל הגלגל מציג את **שמור יומני mesh**, שמדליק או מכבה כתיבת חבילות ליומן, ואת **תקופת שמירה של יומן MeshLog**, משעה אחת עד שנה, או **אל תמחק יומנים לעולם**.
+- **נקה יומנים** — סמל המחיקה מסיר כל חבילה שנשמרה, אחרי אישור.
 
-## Viewing app logs
+## צפייה ביומני אפליקציה
 
-The **App logs** tab shows the most recent log lines from **this app only** — never other apps on your phone.
+הלשונית **יומני אפליקציה** מציגה את שורות היומן האחרונות של **האפליקציה הזו בלבד** — לעולם לא של אפליקציות אחרות בטלפון שלך.
 
-- **Search** — type in the search box to filter to matching lines.
-- **Level filter** — the **V / D / I / W / E** chips toggle Verbose, Debug, Info, Warn, and Error lines. Tap a level to hide it; tap again to bring it back. Fatal lines are always shown.
-- **Refresh** — the refresh icon re-reads the latest logs.
+- **חיפוש** — הקלד בתיבת החיפוש כדי לסנן לשורות תואמות.
+- **סינון לפי רמה** — השבבים **V / D / I / W / E** מחליפים בין שורות Verbose, Debug, Info, Warn ו-Error. הקש על רמה כדי להסתיר אותה; הקש שוב כדי להחזיר. שורות Fatal מוצגות תמיד.
+- **רענון** — סמל הרענון קורא מחדש את היומנים האחרונים.
 
-Error and warning lines are tinted so problems stand out.
+שורות שגיאה ואזהרה מסומנות בצבע כדי שהבעיות יבלטו.
 
-## Mirror
+## מראה
 
-The **Mirror** tab shows the screen of the connected node. It reads **Not connected to a device.** with no connection, and **Screen mirroring needs newer firmware** when the node does not report a display; the D-pad still sends keys in that case.
+הלשונית **מראה** מציגה את המסך של הצומת המחובר. היא מציגה **לא מחובר למכשיר.** כשאין חיבור, ו-**שיקוף מסך דורש קושחה חדשה יותר** כשהצומת לא מדווח על תצוגה; במקרה כזה שלט הכיוונים עדיין שולח מקשים.
 
-- **Mirror off / Mirroring** — the switch streams the screen continuously, and **Refresh** fetches one frame. On an e-ink display prefer **Refresh**, since the screen updates slowly.
-- **D-pad** — arrow keys, **OK**, and **Back** press the node's buttons.
-- **Keyboard** — the **Keyboard** chip captures keys: arrows navigate, Enter is OK, Esc is back, and typed text reaches the node. On a node without a touch panel, tapping the mirrored screen toggles it too. On a touch-capable node, a tap or touch & hold on the image sends a touch, and a swipe sends one direction.
+- **מראה כבויה / משקף** — המתג משדר את המסך ברציפות, ו-**רענן** מביא מסגרת אחת. במסך e-ink עדיף **רענן**, כי המסך מתעדכן לאט.
+- **שלט כיוונים** — מקשי החצים, **OK** ו-**חזרה** לוחצים על הכפתורים של הצומת.
+- **מקלדת** — השבב **מקלדת** לוכד מקשים: החצים מנווטים, Enter הוא OK, Esc הוא חזרה, וטקסט שמוקלד מגיע לצומת. בצומת בלי מסך מגע, הקשה על המסך המשוקף מחליפה גם היא. בצומת עם מסך מגע, הקשה או לחיצה ארוכה על התמונה שולחת מגע, והחלקה שולחת כיוון אחד.
 
-Mirroring stops when you leave the tab, and the controls are off on a managed node.
+השיקוף נעצר כשאתה יוצא מהלשונית, והפקדים כבויים בצומת במצב ניהול.
 
-Mirroring needs firmware newer than 2.8.2 on a node running BaseUI. InkHUD nodes can't be mirrored, and Meshtastic UI (MUI) nodes only on firmware built with MUI mirroring, which no release enables, and only on boards that can also run BaseUI. An MUI node streams to one connection at a time, so a second app gets no picture until the first stops.
+שיקוף דורש קושחה חדשה מ-2.8.2 בצומת שמריץ BaseUI. צמתי InkHUD לא ניתנים לשיקוף, וצמתי Meshtastic UI (MUI) רק עם קושחה שנבנתה עם שיקוף MUI, שאף שחרור לא מפעיל, ורק בלוחות שיכולים להריץ גם BaseUI. צומת MUI משדר לחיבור אחד בכל פעם, לכן אפליקציה שנייה לא מקבלת תמונה עד שהראשונה נעצרת.
 
-## Exporting
+## ייצוא
 
-Tap the **download** icon to save the current logs to a file. The app first shows a warning about what the file contains — confirm it, then choose where the file goes through the system file picker. The file is named with a timestamp (for example `meshtastic_logcat_20260701_143312.txt`) so repeated exports never overwrite each other. The same warning guards the **Packets** tab export.
+הקש על סמל **ההורדה** כדי לשמור את היומנים הנוכחיים לקובץ. האפליקציה מציגה קודם אזהרה על מה שיש בקובץ — אשר אותה, ואז בחר איפה הקובץ נשמר דרך בורר הקבצים של המערכת. הקובץ נקרא לפי חותמת זמן (למשל `meshtastic_logcat_20260701_143312.txt`), כך שייצואים חוזרים לא דורסים זה את זה. אותה אזהרה שומרת גם על ייצוא של הלשונית **חבילות**. אחרי האזהרה האפליקציה שואלת על הפורמט: טקסט או JSON (אותם נתונים, בלי מפתחות וסיסמאות, בצורה מובנית), עבור יומני החבילות, יומני המכשיר ו-logcat.
 
-Attach that file to your GitHub issue.
+צרף את הקובץ לדיווח שלך (ראה למעלה לאן לשלוח אותו).
 
-> 🔒 **Privacy:** Exports automatically **redact** private keys, admin keys, session passkeys, and channel PSKs, and suppress raw packet bytes. Everything else stays — the file can contain your message text, precise locations, and node details. Read it before sharing it publicly, and share privately if you have any doubt.
+> 🔒 **פרטיות:** ייצואים **מסתירים** אוטומטית מפתחות פרטיים, מפתחות ניהול, מפתחות סשן וקודי PSK של ערוצים, ומדכאים בייטים גולמיים של חבילות. כל השאר נשאר — הקובץ יכול להכיל את טקסט ההודעות שלך, מיקומים מדויקים ופרטי צמתים. קרא אותו לפני ששיתוף ציבורי, ושתף בפרטיות אם יש לך ספק.
 
-## Desktop
+## שולחן עבודה
 
-The desktop app has no system logcat, so the **App logs** tab shows the app's own captured log output instead. Search, filtering, and export work the same way. Release builds capture Info, Warn, and Error lines; Verbose and Debug lines appear only in development builds.
+לאפליקציית המחשב אין logcat של המערכת, לכן הלשונית **יומני אפליקציה** מציגה במקום זאת את פלט היומן שהאפליקציה לכדה בעצמה. חיפוש, סינון וייצוא עובדים באותו אופן. גרסאות שחרור לוכדות שורות Info, Warn ו-Error; שורות Verbose ו-Debug מופיעות רק בגרסאות פיתוח.
 
-## Related Topics
+## נושאים קשורים
 
-- [Help & In-App Docs](help-and-docs) — reading this documentation offline inside the app
-- [Connections](connections) — if the problem is getting connected to your node in the first place
+- [עזרה ותיעוד באפליקציה](help-and-docs) — קריאת התיעוד הזה מחוץ לרשת, בתוך האפליקציה
+- [חיבורים](connections) — אם הבעיה היא עצם ההתחברות לצומת שלך

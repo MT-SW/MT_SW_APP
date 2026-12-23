@@ -1,6 +1,6 @@
 ---
-title: Nodes
-parent: User Guide
+title: צמתים
+parent: מדריך למשתמש
 nav_order: 4
 last_updated: 2026-12-22
 description: Browse, filter, and sort mesh nodes — view details, signal quality, roles, and quick actions.
@@ -13,281 +13,314 @@ aliases:
   - terminal
 ---
 
-# Nodes
+# צמתים
 
-The Nodes screen lists every node visible on your mesh.
+מסך הצמתים מציג כל צומת הנראה ברשת MT_SW שלך.
 
-## Node list
+## רשימת הצמתים
 
-The node list shows every node your node has heard, including:
+רשימת הצמתים מציגה כל צומת ששמע הצומת שלך, כולל:
+- **שם הצומת** — השם הארוך של הצומת, או שם התצוגה שנתת לו (ראה [שמות תצוגה](#display-names))
+- **שם קצר** — מזהה בן 4 תווים
+- **איכות האות** — SNR, RSSI ומילה שמתארת את האיכות, מוצגים רק לצמתים ששמע הצומת שלך ישירות. בתצוגה המלאה צומת שמגיע דרך ממסר מציג כאן במקום זאת את מספר הקפיצות שלו; צומת ששמע רק דרך MQTT לא מציג אף אחד מהם
+- **נשמע לאחרונה** — הזמן שעבר מאז התקשורת האחרונה
+- **מרחק** — מרחק משוער (אם משתפים מיקומים)
+- **גובה** — גובה מהמיקום האחרון של הצומת, מוצג רק כשהמיקום כולל גובה
+- **סוללה** — רמת הסוללה של הצומת המרוחק (אם טלמטריה מופעלת)
 
-- **Node name** — the node's long name, or the display name you gave it (see [Display names](#display-names))
-- **Short name** — 4-character identifier
-- **Signal quality** — SNR, RSSI, and a quality word, shown only for nodes your node heard directly. In the Complete layout a node reached through a relay shows its hop count here instead; a node heard only over MQTT shows neither
-- **Last heard** — time since last communication
-- **Distance** — estimated distance (if positions are shared)
-- **Elevation** — altitude from the node's last position, shown only when that position carries one
-- **Battery** — remote node battery level (if telemetry is enabled)
+### בחירת מה שהרשימה מציגה
 
-### Choosing what the list shows
+לרשימה יש שתי צפיפויות, שמוגדרות ב-**הגדרות ← פריסת צמתים**. **מלאה** מציגה כל שדה שהצומת דיווח עליו ומסתירה את השדות שהוא לא שלח. **קומפקטית** מכניסה יותר צמתים למסך ומאפשרת לבחור את השדות בעצמכם — **הספק**, **זמן האזנה אחרון**, **זמן האזנה יחסי אחרון**, **מרחק וכיוון**, **קפיצות ממך**, **אות (ישיר בלבד)**, **ערוץ** ו-**מכשיר ותפקיד**. המתג **מדדי סביבה** פועל על שתי הצפיפויות. תצוגה מקדימה מעל המתגים מראה את התוצאה לפני שיוצאים מהמסך.
 
-The list has two densities, set at **Settings → Node Layout**. **Complete** shows every field a node has reported and hides the ones it hasn't. **Compact** fits more nodes on screen and lets you pick the fields yourself — **Power**, **Last Heard Time**, **Relative Last Heard Time**, **Distance and Bearing**, **Hops Away**, **Signal (Direct Only)**, **Channel**, and **Device & Role**. The **Environment Metrics** toggle applies to both densities. A preview above the toggles shows the effect before you leave the screen.
+### נתונים נוספים מתחת לצומת
 
-### Node Status indicators
+השורה הנוספת מתחת לכל צומת מורכבת משלושה חלקים, והם מופעלים ב-**הגדרות ← פריסת צמתים**:
 
-| Indicator                                             | Meaning                                                                             |
-| ----------------------------------------------------- | ----------------------------------------------------------------------------------- |
-| Green last-heard time                                 | Node heard within the last 2 hours                                                  |
-| Plain last-heard time                                 | Node not heard for over 2 hours                                                     |
-| Orange last-heard time with a crossed-out signal icon | Not heard since your node's LoRa settings changed, so it can't be reached from here |
-| Struck-through name                                   | Node you have ignored                                                               |
-| ⭐ Favorite                                            | Node you marked as a favorite.                                      |
+- **מדדי סביבה** — מתח וזרם מהחיישן (מחבילת טלמטריה של סביבה או הספק; המתח שליד אחוז הסוללה לא מופיע שוב) בחלק העליון, ומתחתיו כל חיישני מזג האוויר (טמפרטורה, לחות, לחץ, רוח, גשם, אור, UV ועוד). הם תופסים כמה שורות שצריך.
+- **סטטיסטיקה נוספת ← אוויר** — עם תוויות קצרות (בלעדיהן כשהמתג **רק סמלים (בלי תוויות)** פעיל). לצומת עם מספר קפיצות הנתונים מוצגים רק כסמלים, מצד ימין של השורה "קפיצות", בלי שורה נוספת: ניצול ערוץ וזמן שידור באוויר (לצמתים אחרים משלכם, כי הצומת שלכם כבר מציג אותם למעלה) ורמת הרעש (עם תיקון LNA, אם הוגדר).
+- **סטטיסטיקה נוספת ← חבילות** — שורה נפרדת בקצה הימני: TX, RX, B (פגומות), D (כפילויות) ו-Przek. (הועברו הלאה).
+- **סטטיסטיקה נוספת ← חומרה** — שורה נפרדת בקצה הימני: מעבד (CPU), זיכרון בשימוש (RAM), פלאש ו-PSRAM, וחוזק האות של ה-Wi-Fi של הצומת.
 
-There is no separate "away" tier, but the orange unreachable state takes precedence over the
-green one: a node can be online and still be unreachable on your current settings. Nodes known
-only over MQTT are never shown as unreachable. The orange state needs your node on firmware 2.8.1
-or newer, the first release that reports which nodes it has heard on its current LoRa settings.
+שלוש אפשרויות הסטטיסטיקה פעילות כברירת מחדל. מוצג רק המידע העדכני ביותר מהחבילות של הצומת, בלי היסטוריה ובלי מדידות חיות; אם בחבילה האחרונה חסר ערך, הוא נלקח מחבילה קודמת. שדות שצומת לא שולח מוסתרים.
 
-### Node roles
+תצוגה: **עמודים** (עמוד אחד בכל פעם; העמודים מתחלפים לבד, והחלקה שמאלה או ימינה מחליפה אותם ידנית ועוצרת לרגע את ההחלפה האוטומטית) או **הכול יחד**. המתג **רק סמלים (בלי תוויות)** פועל בנפרד מהפריסה; הכפתור (i) לידו מסביר את הסמלים. התצוגה המקדימה בהגדרות משקפת את כל המתגים יחד.
 
-Nodes can be configured with different roles that affect their mesh behavior:
+### סימני מצב צומת
 
-| Role              | תיאור                                                                                                                                                  |
-| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Client            | Standard end-user node                                                                                                                                 |
-| Client Base       | Treats favorited-node traffic as Router Late priority; all other traffic as Client                                                                     |
-| Client Mute       | Receives but doesn't retransmit                                                                                                                        |
-| Client Hidden     | Like Client Mute, plus hides from node list                                                                                                            |
-| Router            | Prioritizes message forwarding; stays awake to relay                                                                                                   |
-| Router Late       | Infrastructure node that rebroadcasts once, but only after all other modes (provides supplemental coverage)                         |
-| ~~Router Client~~ | ⚠️ **Deprecated** (removed in firmware 2.3.15) — no longer selectable; use Router or Client instead |
-| ~~Repeater~~      | ⚠️ **Deprecated** (removed in firmware 2.7.11) — no longer selectable; use Router instead           |
-| Tracker           | Optimized for position reporting at regular intervals                                                                                                  |
-| Sensor            | Optimized for telemetry reporting                                                                                                                      |
-| TAK               | Interoperates with TAK systems (sends/receives CoT)                                                                                 |
-| TAK Tracker       | TAK position reporting only                                                                                                                            |
-| Lost and Found    | Sends its position to the default channel as a text message at regular intervals, to help recover a lost node                                          |
+| סימן | משמעות |
+|-------|---------|
+| זמן האזנה אחרון בירוק | הצומת נשמע בשעתיים האחרונות |
+| זמן האזנה אחרון רגיל | הצומת לא נשמע יותר משעתיים |
+| זמן האזנה אחרון בכתום עם סמל אות מחוק | לא נשמע מאז ששונו הגדרות ה-LoRa של הצומת שלך, ולכן אי אפשר להגיע אליו מכאן |
+| שם מחוק | צומת שהתעלמת ממנו |
+| ⭐ מועדף | צומת שסימנת כמועדף. |
 
-### Choosing a role
+אין דרגה נפרדת של "היעדר", אבל מצב הכתום של "לא ניתן להגיע" גובר על הירוק: צומת יכול להיות מחובר ועדיין לא ניתן להגיע אליו בהגדרות הנוכחיות שלך. צמתים שידועים רק דרך MQTT לעולם לא מוצגים כלא ניתנים להגעה. מצב הכתום דורש שהצומת שלך יפעיל MT_SW_FIRMWARE מגרסה 2.8.1 ומעלה, הגרסה הראשונה שמדווחת אילו צמתים שמעה בהגדרות ה-LoRa הנוכחיות שלה.
 
-Most users should keep the default **Client** role. Consider a different role when:
+### צבעי הסוללה ברשימה
 
-- **Router** — You have a node in a fixed, elevated location with reliable power (rooftop, hilltop). Routers stay awake continuously to relay messages for others and are essential for extending mesh coverage. Don't use Router on battery-powered handheld nodes.
-- **Router Late** — An infrastructure node that always rebroadcasts packets once but only after all other routing modes have had their turn. Provides supplemental coverage for local clusters without competing with primary routers.
-- **Client Base** — Treats traffic from/to your favorited nodes with Router Late priority (ensuring those messages get extra relay coverage) while handling everything else as a normal Client.
-- **Client Mute** — You want to receive mesh traffic but not contribute to relaying. Useful for monitoring-only nodes or to reduce congestion in dense areas.
-- **Tracker** — An unattended node whose sole purpose is broadcasting its GPS position (e.g., a vehicle, pet, or asset). Sleeps between broadcasts to conserve battery.
-- **Sensor** — An unattended node reporting environmental telemetry (temperature, humidity, air quality). Similar power profile to Tracker.
-- **TAK / TAK Tracker** — Only needed if interoperating with ATAK/WinTAK systems. See [TAK Integration](tak) for details.
+רמת הסוללה ברשימת הצמתים צבועה, כדי שתראו את מצב החשמל במבט אחד. הצבעים זהים לכל מקום אחר באפליקציה:
 
-> 💡 **Tip:** The mesh works best when most nodes are **Client** or **Router**. Too many Client Mute nodes reduce mesh resilience; too many Routers in a dense area can cause congestion. A good rule of thumb: one Router per 5–10 Clients in your area.
+| צבע | רמת סוללה | משמעות |
+|-------|---------------|---------|
+| זהב | 50% ומעלה (וחשמל חיצוני) | טוב |
+| אדום | 20% עד 49% | סביר: הגיע הזמן לחשוב על טעינה |
+| סגול | מתחת ל-20% | נמוך: הצומת עלול בקרוב לצאת מהרשת |
 
-### Security indicators
+צומת שמחובר לחשמל חיצוני (מתאם, פאנל סולארי) מוצג כטעון במלואו.
 
-Each node carries one security icon beside its name in the node list. Tap it to read what it means, and choose **Show All Meanings** in that dialog for the full legend. The detail screen shows the same state in words, as a **Security** row that opens the same dialog.
+### בריאות הרשת והצבעים
 
-| Icon                                                      | Meaning                                                                                                                                                                                                                                                                                     | Shown for                                                                                         |
-| --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
-| Person with a shield check (green)     | **Verified contact** — you verified this node's key in person by exchanging contact QR codes, so its identity is confirmed. The strongest trust the list shows. Your own connected node carries it too                                                      | Any firmware version                                                                              |
-| Nodes icon with a shield check (green) | **Signed node** — this node signs its broadcasts with its identity key, so its identity is consistent over time, but you haven't verified it in person. On firmware 2.8 the icon appears from the version alone, before any signed broadcast has been heard | Firmware 2.8 or newer, and any node whose signed broadcast your node has verified |
-| 🔒 Closed lock (green)                 | **Public Key Encryption**: a public key is on file and matches, so direct messages to this node are encrypted, unless your own node is licensed                                                                                                                             | Firmware before 2.8, or no reported version                                       |
-| 🔓 Open lock (yellow)                  | **No public key**: no public key has been received for this node, so it can't be direct messaged unless your own node is licensed. Use **Request User Info** on the node detail page to ask for one                                                         | Firmware before 2.8, or no reported version                                       |
-| Crossed-out key (red)                  | **Public key mismatch** — a different key arrived for this node after one was stored. Investigate before trusting                                                                                                                                                           | Any firmware version                                                                              |
+מסך **בריאות הרשת** מראה איך כל הצמתים מסתדרים יחד. בחלק העליון יש טבעת עם אחוז הצמתים במצב טוב, מספר הצמתים בכל מצב וכמה מהם מחוברים. לכל לשונית (הספק, אות, אוויר, סביבה, משאבים, תעבורה, שכנים) יש סמל בצבע של הצומת הגרוע ביותר באותה לשונית.
 
-Every node on firmware 2.8 or newer signs its broadcasts, so on that firmware the signed state is the baseline and the locks aren't shown.
+| צבע | משמעות |
+|-------|---------|
+| זהב | טוב |
+| אדום | סביר |
+| סגול | חלש |
+| לבן (שחור בנושא בהיר) | חלש מאוד |
+| אפור | אין נתונים לשיפוט |
 
-Direct messages use public-key encryption, so your node needs the other node's public key before it can send one. It refuses the send rather than falling back to channel encryption. A licensed (Ham) node needs no key: it never encrypts, so its direct messages go out unencrypted, and only a licensed node accepts them. Keys arrive inside node info, which is why an open lock usually clears itself once that node is heard from properly.
+גבולות בכל לשונית:
 
-A mismatch never replaces the key you already hold. The app keeps the first key it recorded and refuses the new one, as the firmware does, so a stray or hostile node info can't silently break encrypted messaging to a contact. The node's detail page shows both keys, **Public Key on File** and **New Public Key**; touch & hold either one to copy it.
+- **הספק**: טוב: 50% ומעלה, או חשמל חיצוני; סביר: 20-49%; חלש: 5-19%; חלש מאוד: מתחת ל-5%.
+- **אות**: הצבע נקבע לפי ה-SNR של הקליטה הישירה האחרונה: טוב מ-0 dB; סביר מ-7.5- עד 0 dB; חלש מ-15- עד 7.5- dB; חלש מאוד מתחת ל-15- dB. צומת בלי SNR בכלל (למשל הצומת שלכם) נשפט לפי רמת הרעש שלו: עד 110- dBm טוב, עד 100- סביר, עד 90- חלש, ומעל זה חלש מאוד. המספר הגדול ברשימה הוא רמת הרעש, אחרי תיקון LNA אם הוגדר.
+- **אוויר** (ניצול ערוץ): טוב: מתחת ל-15%; סביר: 15-25%; חלש: 25-40%; חלש מאוד: 40% ומעלה.
+- **שכנים**: טוב: 3 ומעלה; סביר: 2; חלש: 1; חלש מאוד: 0.
+- **סביבה, משאבים, תעבורה**: אין שיפוט בצבע; הכרטיס מראה כמה צמתים מדווחים על נתונים.
 
-On firmware 2.8 the node number is derived from the public key, but a key that produces a chosen number is easy to generate, so a matching number proves nothing. When both keys produce the node number, the warning says so.
+הכפתור **רק בעיות** משאיר רק את הצמתים שנשפטו כחלשים או חלשים מאוד. הכפתור (i) בסרגל העליון מזכיר את הצבעים והגבולות של הלשונית שנבחרה.
 
-Compare both keys with the owner before trusting either. Only once the owner confirms the new key, for example after resetting a node on firmware older than 2.8, touch & hold the node while connected to your radio, choose **Remove**, and let the two nodes exchange keys again. Removing it any sooner means your node trusts whichever key it hears first, which may not be the owner's key.
+הקשה על צומת פותחת את פרטיו. שם אפשר לראות את אותם נתונים בארבע דרכים: **קו** (עם אזורים צבעוניים), **מד**, **עמודות** ו**מפת חום**, ובשביל סוללה, SNR וניצול ערוץ גם רצועת **זמן בכל מצב**. סמל **סיכום** בסרגל העליון פותח סיכום כולל של הרשת עם גרפים; אפשר לשתף אותו או לשמור אותו כ-PDF, דף HTML, Markdown, טקסט או CSV.
 
-## Quick Actions
+### תפקידי צמתים
 
-From the node list, you can:
+אפשר להגדיר לצמתים תפקידים שונים, שמשפיעים על התנהגותם ברשת:
 
-- **Tap** a node to view its detail page
-- **Touch & hold** for quick actions:
-  - **Message**, to open a direct message
-  - **Set display name**, to give the node a [local name](#display-names)
-  - **Add to favorites** or **Remove from favorites**
-  - **Mute notifications** or **Unmute**, shown only once your own node has reported firmware 2.7.18 or newer
-  - **Trace Route**, which reads **Trace Route in** _N_ **s** and stays disabled for 30 seconds after any traceroute request
-  - **Open Compass**, for a node with a position
-  - **Open mesh view**, for a node with a position on a phone that supports the [AR mesh view](map-and-waypoints#ar-mesh-view)
-  - **Ignore** or **Remove from ignored**
-  - **Remove**
+| תפקיד | תיאור |
+|------|-------------|
+| Client | צומת משתמש רגיל |
+| Client Base | מטפל בתעבורה של צמתים מועדפים בעדיפות Router Late; כל שאר התעבורה כ-Client |
+| Client Mute | מקבל אבל לא משדר מחדש |
+| Client Hidden | כמו Client Mute, ובנוסף מוסתר מרשימת הצמתים |
+| Router | נותן עדיפות להעברת הודעות; נשאר ער כדי להעביר |
+| Router Late | צומת תשתית ששידר מחדש פעם אחת, אבל רק אחרי כל שאר המצבים (מספק כיסוי משלים) |
+| ~~Router Client~~ | ⚠️ **הוצא משימוש** (הוסר ב-firmware 2.3.15) — כבר לא ניתן לבחור; השתמשו ב-Router או ב-Client |
+| ~~Repeater~~ | ⚠️ **הוצא משימוש** (הוסר ב-firmware 2.7.11) — כבר לא ניתן לבחור; השתמשו ב-Router |
+| Tracker | מותאם לדיווח מיקום במרווחים קבועים |
+| Sensor | מותאם לדיווח טלמטריה |
+| TAK | עובד עם מערכות TAK (שולח ומקבל CoT) |
+| TAK Tracker | דיווח מיקום ל-TAK בלבד |
+| Lost and Found | שולח את מיקומו לערוץ ברירת המחדל כהודעת טקסט במרווחים קבועים, כדי לעזור למצוא צומת שאבד |
 
-While a node is ignored, its favorite, message, trace route, and remove actions are disabled.
+### בחירת תפקיד
 
-Touch & hold **your own node** instead and you get a menu of its own, with only these actions, each shown only while the node is connected:
+רוב המשתמשים צריכים להשאיר את התפקיד ברירת המחדל **Client**. שקלו תפקיד אחר כש:
 
-- **Update status** opens the User settings screen with the cursor already in the Status Message field. It needs firmware 2.7.20 or newer with the Status Message module included. See [Settings — Radio & User](settings-radio-user) for the field itself.
-- **Edit name** opens [Settings - Radio & User](settings-radio-user), where you change the name your node broadcasts to everyone.
-- **Share Contact** opens the [contact dialog](#sharing-a-contact), on firmware 2.6.8 or newer.
+- **Router** — יש לכם צומת במיקום קבוע וגבוה עם חשמל אמין (גג, גבעה). Routers נשארים ערים ברציפות כדי להעביר הודעות לאחרים, והם חיוניים להרחבת הכיסוי של הרשת. אל תשתמשו ב-Router בצמתים נישאים שעובדים על סוללה.
+- **Router Late** — צומת תשתית ששידר מחדש חבילות פעם אחת, אבל רק אחרי שכל שאר מצבי הניתוב קיבלו את התור שלהם. מספק כיסוי משלים לאשכולות מקומיים בלי להתחרות ב-Routers הראשיים.
+- **Client Base** — מטפל בתעבורה מ/אל הצמתים המועדפים שלכם בעדיפות Router Late (כך ההודעות האלה מקבלות כיסוי העברה נוסף), ומטפל בכל השאר כ-Client רגיל.
+- **Client Mute** — אתם רוצים לקבל תעבורה מהרשת בלי לתרום להעברה. שימושי לצמתים שרק מנטרים, או להפחתת עומס באזורים צפופים.
+- **Tracker** — צומת ללא השגחה שתפקידו היחיד לשדר את מיקום ה-GPS שלו (למשל רכב, חיית מחמד או נכס). ישן בין השידורים כדי לחסוך בסוללה.
+- **Sensor** — צומת ללא השגחה שמדווח על טלמטריה סביבתית (טמפרטורה, לחות, איכות אוויר). פרופיל צריכת חשמל דומה ל-Tracker.
+- **TAK / TAK Tracker** — נחוץ רק אם עובדים עם מערכות ATAK/WinTAK. פרטים ב-[אינטגרציית TAK](tak).
 
-## Sharing a contact
+> 💡 **טיפ:** הרשת עובדת הכי טוב כשרוב הצמתים הם **Client** או **Router**. יותר מדי צמתים מסוג Client Mute מפחיתים את חוסנה של הרשת; יותר מדי Routers באזור צפוף עלולים ליצור עומס. כלל אצבע טוב: Router אחד לכל 5–10 Clients באזור שלכם.
 
-On a node's detail screen, tap **Share Contact** to produce a link and a QR code for that node. From the same dialog, **Share link** opens the Android share sheet with the QR code attached as an image, so the person you send it to can scan it from another screen (on desktop, **Save QR code** saves the code as a PNG instead), **Write to NFC tag** saves it to a writable NFC tag, and **Copy** puts it on the clipboard. While that dialog is open and in front of you, the phone also offers the same link to any NFC reader, so someone can take the contact by tapping their phone against yours with no tag involved.
+### סימני אבטחה
 
-Sharing your own contact this way marks it as verified in person, so whoever imports it sees the **Verified contact** icon rather than the signed one. Relaying someone else's contact passes on only what your app had already recorded about them.
+לכל צומת יש סמל אבטחה אחד ליד שמו ברשימת הצמתים. הקשו עליו כדי לקרוא מה הוא אומר, ובחרו **הצג את כל המשמעויות** בחלון כדי לראות את המקרא המלא. מסך הפרטים מציג את אותו מצב במילים, כשורה **אבטחה** שפותחת את אותו חלון.
 
-### Printing a name tag
+| סמל | משמעות | מוצג עבור |
+|------|---------|-----------|
+| אדם עם מגן ו-V (ירוק) | **איש קשר מאומת** — אימתתם את המפתח של הצומת פנים אל פנים, על ידי החלפת קודי QR של אנשי קשר, ולכן הזהות שלו מאושרת. זו האמינות החזקה ביותר שהרשימה מציגה. גם הצומת המחובר שלכם נושא סימן זה | כל גרסת firmware |
+| סמל צמתים עם מגן ו-V (ירוק) | **צומת חתום** — הצומת חותם את השידורים שלו במפתח הזהות שלו, ולכן זהותו עקבית לאורך זמן, אבל לא אימתתם אותו פנים אל פנים. ב-firmware 2.8 הסמל מופיע לפי הגרסה בלבד, לפני ששמעתם שידור חתום כלשהו | firmware 2.8 ומעלה, וכל צומת ששידור חתום שלו אומת על ידי הצומת שלכם |
+| 🔒 מנעול סגור (ירוק) | **הצפנת מפתח ציבורי**: מפתח ציבורי שמור ותואם, ולכן הודעות ישירות לצומת הזה מוצפנות, אלא אם הצומת שלכם הוא בעל רישיון | firmware לפני 2.8, או בלי גרסה מדווחת |
+| 🔓 מנעול פתוח (צהוב) | **אין מפתח ציבורי**: לא התקבל מפתח ציבורי לצומת הזה, ולכן אי אפשר לשלוח לו הודעה ישירה, אלא אם הצומת שלכם בעל רישיון. כדי לבקש מפתח השתמשו ב-**בקש מידע משתמש** בדף הפרטים של הצומת | firmware לפני 2.8, או בלי גרסה מדווחת |
+| מפתח מחוק (אדום) | **אי התאמה של מפתח ציבורי** — הגיע מפתח אחר לצומת הזה, אחרי שכבר נשמר מפתח. בדקו לפני שאתם סומכים עליו | כל גרסת firmware |
 
-On an Android phone with Bluetooth, **Print label** in the same dialog prints the contact as a name tag on a Niimbot D110 label printer loaded with 12 mm die-cut labels, or on a Niimbot B1 loaded with 50 mm wide die-cut labels. The tag carries the contact's QR code, its short and long name, and its node ID. On a D110, a short name that is a single emoji sits on the right like a pin, and the long name becomes the big line.
+כל צומת שמריץ firmware 2.8 ומעלה חותם את השידורים שלו, ולכן במערכת הזו המצב החתום הוא הבסיס, והמנעולים לא מוצגים.
 
-The print sheet shows the label as it will print. Pick **Label length** to match the roll: 30 mm or 40 mm on a D110, where a 40 mm label adds a header band, and 30 mm, 50 mm round or 80 mm on a B1. A B1 prints a card with a header band across the top, the names and node ID on the left and the QR code on the right; the 80 mm card is the same one, larger. A round label has the band across its top, the short name over the QR code, and the long name and node ID under it. The sheet lays the label out for the D110 until a B1 has been connected, and from then on for the printer used last. Turn the printer on, close the Niimbot app if it is open, and tap the printer when it appears under **Printer**, then tap **Print**. The app remembers the length and the printer, and connects to that printer again the next time it is on and the sheet is open. The printer has its own Bluetooth connection, so your node stays connected.
+הודעות ישירות משתמשות בהצפנת מפתח ציבורי, ולכן הצומת שלכם צריך את המפתח הציבורי של הצומת השני לפני ששולחים הודעה. הוא מסרב לשליחה ולא חוזר להצפנת ערוץ. צומת מורשה (Ham) לא צריך מפתח: הוא לעולם לא מצפין, ולכן הודעות ישירות שלו יוצאות בלי הצפנה, ורק צומת מורשה מקבל אותן. המפתחות מגיעים בתוך מידע הצומת, ולכן מנעול פתוח בדרך כלל נעלם מעצמו אחרי שמשמעים את הצומת הזה כראוי.
 
-A long name that would make the QR code too dense to scan is shortened inside the code only, not on the label. A name too long to fit the label is cut with an ellipsis (…). When the printer stops, the sheet says why, such as an open cover or no labels.
+אי התאמה לעולם לא מחליפה את המפתח שכבר יש לכם. האפליקציה שומרת את המפתח הראשון שנרשם ודוחה את החדש, כמו ה-firmware, כך שמידע צומת מקרי או עוין לא יכול לשבור בשקט את ההצפנה להודעות לאיש קשר. בדף הפרטים של הצומת מוצגים שני המפתחות, **מפתח ציבורי שמור** ו-**מפתח ציבורי חדש**; לחצו ארוך על כל אחד מהם כדי להעתיק אותו.
 
-To add someone else's contact, use the import button on the node list and choose **Scan Shared Contact QR Code**, **Scan Shared Contact NFC**, or **Input Shared Contact URL**. The app asks you to confirm with **Import Shared Contact?**, and warns you when the contact is one you already have.
+ב-firmware 2.8 מספר הצומת נגזר מהמפתח הציבורי, אבל מפתח שמייצר מספר שנבחר בכוונה קל ליצור, ולכן התאמה של מספר לא מוכיחה כלום. כששני המפתחות מייצרים את מספר הצומת, האזהרה אומרת זאת.
 
-## Display names
+השוו את שני המפתחות עם הבעלים לפני שאתם סומכים על אחד מהם. רק אחרי שהבעלים מאשר את המפתח החדש, למשל לאחר איפוס צומת עם firmware ישן מ-2.8, לחצו לחיצה ארוכה על הצומת בזמן שהמכשיר שלכם מחובר, בחרו **הסר**, ותנו לשני הצמתים להחליף מפתחות שוב. הסרה מוקדמת יותר פירושה שהצומת שלכם סומך על המפתח שהגיע אליו ראשון, וזה לא בהכרח המפתח של הבעלים.
 
-You can give any node a local display name that replaces its long name in the node list, node details, messages, notifications, maps and the node tracker widget. Set it from the node's long-press menu (**Set display name**) or from the **Display name** card in node details. Saving an empty name clears it. Names are limited to 36 bytes of UTF-8, the same limit as the Apple app.
+## פעולות מהירות
 
-The avatar always shows the node's broadcast short name. While a display name is set, node details shows the node's broadcast long name in a **Long Name** row under the name, so the real name stays readable.
+מרשימת הצמתים אפשר:
+- **להקיש** על צומת כדי לראות את דף הפרטים שלו
+- **ללחוץ לחיצה ארוכה** לפעולות מהירות:
+  - **הודעה**, לפתיחת הודעה ישירה
+  - **קבע שם תצוגה**, כדי לתת לצומת [שם מקומי](#display-names)
+  - **הוסף למועדפים** או **הסר ממועדפים**
+  - **השתק התראות** או **בטל השתקה**, מוצגים רק אחרי שהצומת שלכם דיווח על firmware 2.7.18 ומעלה
+  - **מעקב מסלול**, שכתוב בו **מעקב מסלול בעוד** *N* **שנ'** ונשאר לא פעיל 10 שניות אחרי כל בקשת מעקב מסלול
+  - **פתח מצפן**, לצומת עם מיקום
+  - **פתח תצוגת רשת**, לצומת עם מיקום, במכשיר שתומך ב[תצוגת רשת AR](map-and-waypoints#ar-mesh-view)
+  - **התעלם** או **הסר מהתעלמות**
+  - **הסר**
 
-Display names are stored only on this device. They are never sent over the mesh or handed to another app, so QR codes, contact sharing, opening a position in a maps app, and the message, node database and GPX exports all use the node's real name. App backups do include display names, the same as notes. Removing a node also removes its display name.
+כשצומת מוגדר כמתעלם, פעולות המועדפים, ההודעה, מעקב המסלול וההסרה מושבתות.
 
-Your own node can have a display name too, from its **Display name** card. The **Edit name** item in your own node's long-press menu does something different: it changes the name your node broadcasts to everyone.
+לחיצה ארוכה על **הצומת שלכם** פותחת תפריט משלו, עם הפעולות האלה בלבד, וכל אחת מוצגת רק כשהצומת מחובר:
 
-## Filtering & sorting
+- **עדכן סטטוס** פותח את מסך הגדרות המשתמש עם הסמן כבר בשדה הודעת הסטטוס. נדרש firmware 2.7.20 ומעלה עם מודול הודעת הסטטוס. את השדה עצמו ראו ב[הגדרות — מכשיר ומשתמש](settings-radio-user).
+- **ערוך שם** פותח את [הגדרות — מכשיר ומשתמש](settings-radio-user), שם משנים את השם שהצומת משדר לכולם.
+- **שתף איש קשר** פותח את [חלון איש הקשר](#sharing-a-contact), בהתקנת firmware 2.6.8 ומעלה.
 
-### Text search
+## שיתוף איש קשר
 
-Type in the **Filter** field to filter nodes by long name, short name, node ID (in hex or decimal), or status message. The list updates as you type, and the line above the field counts the nodes online, shown, and in total.
+במסך הפרטים של צומת, הקישו על **שתף איש קשר** כדי ליצור קישור וקוד QR לאותו צומת. מאותו חלון, **שתף קישור** פותח את חלון השיתוף של Android עם קוד ה-QR מצורף כתמונה, כך שהאדם שאתם שולחים לו יכול לסרוק אותו ממסך אחר (במחשב, **שמור קוד QR** שומר את הקוד כקובץ PNG במקום); **כתוב לתג NFC** שומר אותו על תג NFC שניתן לכתיבה; ו**העתק** מעתיק אותו ללוח. כשהחלון הזה פתוח ומול העיניים, הטלפון מציע את אותו קישור גם לכל קורא NFC, כך שמישהו יכול לקבל את איש הקשר בכך שהוא מצמיד את הטלפון שלו לשלכם, בלי תג בכלל.
 
-### Filter toggles
+שיתוף איש הקשר שלכם בדרך הזו מסמן אותו כמאומת פנים אל פנים, כך שמי שמייבא אותו רואה את הסמל **איש קשר מאומת** ולא את הסמל החתום. העברת איש קשר של מישהו אחר מעבירה רק את מה שהאפליקציה שלכם כבר רשמה עליו.
 
-The sort button at the end of the search field opens a menu with the sort options under **Sort by** and these toggles under **Filter by**.
+### הדפסת תג שם
 
-| פילטר                       | תיאור                                                                                                                                                                                                                                                                                                                                          |
-| --------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Hide offline nodes**      | Show only nodes heard within the last 2 hours                                                                                                                                                                                                                                                                                                  |
-| **Only show direct nodes**  | Show only nodes your node heard directly over LoRa, with no relay in between. Nodes heard over MQTT are left out                                                                                                                                                                                                               |
-| **Include unknown**         | Show nodes that haven't sent user info yet. **On by default**, so a node heard before its info arrives stays visible; these carry a badge marking them incomplete, and can't be direct messaged until their user info brings a public key, unless your own node is licensed, and then only a licensed node accepts the message |
-| **Exclude infrastructure**  | Hide infrastructure-role nodes (Router, Router Late, Client Base, and legacy Repeater nodes) and any node that can't be messaged, whatever its role                                                                                                                                                                         |
-| **Exclude MQTT**            | Hide nodes heard only via MQTT internet bridge                                                                                                                                                                                                                                                                                                 |
-| **Hide unheard nodes**      | Hide nodes your own node hasn't heard since its LoRa settings changed. Off by default, and it does nothing unless your node runs firmware 2.8.1 or newer                                                                                                                                       |
-| **Signed only**             | Show only nodes whose signed broadcasts your node has actually heard and verified. Stricter than the icon: a node on 2.8 shows as signed by its firmware version before any signed broadcast arrives, and a contact verified in person on older firmware isn't signed at all                   |
-| **Encrypted only**          | Show nodes with a matching public key on file, the key an encrypted direct message needs. A node with a key mismatch is excluded                                                                                                                                                                                               |
-| **Only show ignored Nodes** | Replace the list with the nodes you have ignored. Every other node is hidden while this is on, and a banner appears at the top of the list to take you back                                                                                                                                                                    |
+בטלפון Android עם Bluetooth, **הדפס תווית** באותו חלון מדפיס את איש הקשר כתג שם במדפסת התוויות Niimbot D110 עם תוויות חיתוך של 12 מ״מ, או במדפסת Niimbot B1 עם תוויות חיתוך ברוחב 50 מ״מ. התג נושא את קוד ה-QR של איש הקשר, השם הקצר והארוך שלו ומזהה הצומת שלו. ב-D110, שם קצר שהוא אימוג׳י בודד יושב בצד ימין כמו סיכה, והשם הארוך הופך לשורה הגדולה.
 
-### Nodes not heard on your current Settings
+חלון ההדפסה מראה את התווית כפי שתודפס. בחרו **אורך תווית** שמתאים לגליל: 30 מ״מ או 40 מ״מ ב-D110, כאשר תווית של 40 מ״מ מוסיפה רצועת כותרת, ו-30 מ״מ, 50 מ״מ עגולה או 80 מ״מ ב-B1. B1 מדפיס כרטיס עם רצועת כותרת לאורך החלק העליון, השמות ומזהה הצומת בצד שמאל וקוד ה-QR בצד ימין; כרטיס 80 מ״מ הוא אותו כרטיס, בגודל גדול יותר. תווית עגולה מציגה את הרצועה לאורך החלק העליון שלה, השם הקצר מעל קוד ה-QR, והשם הארוך ומזהה הצומת מתחתיו. החלון מסדר את התווית בפריסה של D110 עד שמחברים B1, ומאותו רגע בפריסה של המדפסת שנעשה בה שימוש לאחרונה. הפעילו את המדפסת, סגרו את אפליקציית Niimbot אם היא פתוחה, והקישו על המדפסת כשהיא מופיעה תחת **מדפסת**, ואז הקישו **הדפס**. האפליקציה זוכרת את האורך ואת המדפסת, ומתחברת שוב למדפסת הזו בפעם הבאה שהיא פועלת והחלון פתוח. למדפסת יש חיבור Bluetooth משלה, כך שהצומת שלכם נשאר מחובר.
 
-When your node's LoRa settings change — a different preset, region or frequency slot — nodes heard
-under the old settings are still in the list but can no longer be reached. On firmware 2.8.1 or
-newer, the app marks them with an orange last-heard time and a crossed-out signal icon, and shows a
-banner at the top of the list: **N nodes not heard on your current LoRa settings**. The count leaves
-out your favorites, your own node, and nodes heard only over MQTT.
+שם ארוך שהיה הופך את קוד ה-QR לצפוף מדי לסריקה מקוצר רק בתוך הקוד, לא על התווית. שם ארוך מדי לתווית נחתך עם שלוש נקודות (…). כשהמדפסת נעצרת, החלון מסביר למה, למשל מכסה פתוחה או אין תוויות.
 
-The banner offers two actions:
+כדי להוסיף איש קשר של מישהו אחר, השתמשו בכפתור הייבוא ברשימת הצמתים ובחרו **סרוק קוד QR של איש קשר משותף**, **סרוק NFC של איש קשר משותף** או **הזן כתובת URL של איש קשר משותף**. האפליקציה מבקשת אישור עם **לייבא את איש הקשר המשותף?**, ומזהירה כשמדובר באיש קשר שכבר יש לכם.
 
-- **Keep** dismisses the banner and leaves every node in place. The app remembers the choice for
-  each of those nodes, so the banner returns only for nodes you haven't kept. A kept node that your
-  node hears again is forgotten, and is counted again after a later settings change.
-- **Remove** asks you to confirm, then deletes every node the banner counted.
+## שמות תצוגה
 
-**Remove** is a bulk delete and there is no undo, so use **Keep** if you expect to switch back to
-the old settings. Removed nodes reappear if your node hears them again.
+אפשר לתת לכל צומת שם תצוגה מקומי, שמחליף את השם הארוך שלו ברשימת הצמתים, בפרטי הצומת, בהודעות, בהתראות, במפות ובווידג'ט מעקב הצמתים. קבעו אותו מתפריט הלחיצה הארוכה של הצומת (**קבע שם תצוגה**) או מהכרטיס **שם תצוגה** בפרטי הצומת. שמירה של שם ריק מוחקת אותו. שמות מוגבלים ל-36 בייטים של UTF-8, אותה מגבלה כמו באפליקציה של Apple.
 
-The **Hide unheard nodes** filter does the same hiding without deleting anything.
+האווטאר תמיד מציג את השם הקצר ששודר. כשמוגדר שם תצוגה, פרטי הצומת מציגים את השם הארוך ששודר בשורה **שם ארוך** מתחת לשם, כך שהשם האמיתי נשאר קריא.
 
-### Sort options
+שמות תצוגה נשמרים רק במכשיר הזה. הם לעולם לא נשלחים ברשת ה-mesh או לאפליקציה אחרת, ולכן קודי QR, שיתוף איש קשר, פתיחת מיקום באפליקציית מפות, וייצוא של הודעות, מסד הצמתים ו-GPX כולם משתמשים בשם האמיתי של הצומת. גיבויי האפליקציה כוללים שמות תצוגה, כמו הערות. הסרת צומת מסירה גם את שם התצוגה שלו.
 
-| Sort                                          | תיאור                                                              |
-| --------------------------------------------- | ------------------------------------------------------------------ |
-| **Last heard**                                | Most recently heard nodes first                                    |
-| **A-Z**                                       | Sorted by node long name                                           |
-| **Distance**                                  | Nearest nodes first (requires position sharing) |
-| **Hops away**                                 | Fewest relay hops first                                            |
-| **Channel**                                   | Grouped by channel index                                           |
-| **via MQTT**                                  | Grouped by MQTT vs. node-heard                     |
-| **via Favorite** (default) | Favorited nodes first, then the rest                               |
+לצומת שלכם יכול להיות שם תצוגה גם כן, מהכרטיס **שם תצוגה**. הפריט **ערוך שם** בתפריט הלחיצה הארוכה של הצומת שלכם עושה דבר אחר: הוא משנה את השם שהצומת משדר לכולם.
 
-## Nodes per hop
+## סינון ומיון
 
-Tap the hop-histogram icon in the node list's app bar to open **Nodes per Hop**, a bar chart of how many nodes sit at each hop distance (0 = direct, 1 = one relay away, and so on). Filter the chart to a last-heard window — **All**, **1 Hour**, **8 Hours** or **24H** — to compare the last hour with a longer period and gauge how busy and spread out your local mesh is.
+### חיפוש טקסט
 
-## Node detail
+הקלידו בשדה **סינון** כדי לסנן צמתים לפי שם ארוך, שם קצר, מזהה צומת (בהקסדצימלי או בעשרוני) או הודעת סטטוס. הרשימה מתעדכנת תוך כדי הקלדה, והשורה מעל השדה סופרת את הצמתים המחוברים, המוצגים וכלל הצמתים.
 
-Tapping a node opens the detail view with comprehensive information. See [Node Metrics](node-metrics) for full details on metrics and telemetry.
+### מתגי סינון
 
-Signal quality is rated against your radio's demodulation floor: its modem preset's, or its spreading factor's on custom LoRa settings. The same SNR can be good on a long-range preset and poor on a faster one. Traceroute and neighbor-info SNR colors use that floor too. RSSI text has its own strength colors; it affects the quality rating only when a noise-floor reading is also available.
+כפתור המיון בקצה שדה החיפוש פותח תפריט עם אפשרויות המיון תחת **מיין לפי** והמתגים האלה תחת **סנן לפי**.
 
-The Details card carries the node's short name, role, status message, IDs, last heard time, hops away, uptime, SNR and RSSI, the transport it was last heard over, its **Security** state, and its public key:
+| סינון | תיאור |
+|--------|-------------|
+| **הסתר צמתים לא מחוברים** | הצג רק צמתים שנשמעו בשעתיים האחרונות |
+| **הצג רק צמתים ישירים** | הצג רק צמתים ששמע הצומת שלכם ישירות דרך LoRa, בלי ממסר באמצע. צמתים שנשמעו דרך MQTT לא כלולים |
+| **כלול לא ידועים** | הצג צמתים שעדיין לא שלחו מידע משתמש. **פעיל כברירת מחדל**, כך שצומת שנשמע לפני שהמידע שלו הגיע נשאר גלוי; לצמתים האלה יש תג שמסמן אותם כלא שלמים, ואי אפשר לשלוח להם הודעה ישירה עד שמידע המשתמש שלהם מביא מפתח ציבורי, אלא אם הצומת שלכם בעל רישיון, ואז רק צומת מורשה מקבל את ההודעה |
+| **החרג תשתית** | הסתר צמתים בתפקיד תשתית (Router, Router Late, Client Base וצמתי Repeater ישנים) וכל צומת שאי אפשר לשלוח לו הודעה, בלי קשר לתפקידו |
+| **החרג MQTT** | הסתר צמתים שנשמעו רק דרך גשר האינטרנט של MQTT |
+| **הסתר צמתים שלא נשמעו** | הסתר צמתים שהצומת שלכם לא שמע מאז ששונו הגדרות ה-LoRa שלו. כבוי כברירת מחדל, והוא לא עושה דבר אלא אם הצומת שלכם מריץ firmware 2.8.1 ומעלה |
+| **חתומים בלבד** | הצג רק צמתים ששידוריהם החתומים הצומת שלכם באמת שמע ואימת. מחמיר יותר מהסמל: צומת ב-2.8 מוצג כחתום לפי גרסת ה-firmware שלו לפני שמגיע שידור חתום, וטביעת איש קשר שאומתה פנים אל פנים ב-firmware ישן יותר לא חתומה כלל |
+| **מוצפנים בלבד** | הצג צמתים שיש עליהם מפתח ציבורי תואם, המפתח שהודעה ישירה מוצפנת צריכה. צומת עם אי התאמה במפתח מוחרג |
+| **הצג רק צמתים מתעלמים** | החלף את הרשימה בצמתים שהתעלמת מהם. כל צומת אחר מוסתר כשזה פעיל, ובראש הרשימה מופיע באנר שמחזיר אתכם |
 
-![Node detail section](../../assets/screenshots/nodes_detail_section.png)
+### צמתים שלא נשמעו בהגדרות הנוכחיות שלכם
 
-Inline status indicators show key metrics at a glance:
+כשהגדרות ה-LoRa של הצומת שלכם משתנות — פריסט, אזור או חריץ תדר אחר — צמתים שנשמעו בהגדרות הישנות עדיין ברשימה, אבל אי אפשר להגיע אליהם יותר. ב-firmware 2.8.1 ומעלה האפליקציה מסמנת אותם בזמן האזנה אחרון בכתום ובסמל אות מחוק, ומציגה באנר בראש הרשימה: **N צמתים לא נשמעו בהגדרות ה-LoRa הנוכחיות שלכם**. הספירה לא כוללת את המועדפים שלכם, את הצומת שלכם, ואת הצמתים שנשמעו רק דרך MQTT.
 
-| Indicator      | Screenshot                                                    |
-| -------------- | ------------------------------------------------------------- |
-| Signal quality | ![Signal](../../assets/screenshots/nodes_signal_info.png)     |
-| Battery level  | ![Battery](../../assets/screenshots/nodes_battery_info.png)   |
-| Hop count      | ![Hops](../../assets/screenshots/nodes_hops_info.png)         |
-| Last heard     | ![Last heard](../../assets/screenshots/nodes_last_heard.png)  |
-| מרחק           | ![Distance](../../assets/screenshots/nodes_distance_info.png) |
+הבאנר מציע שתי פעולות:
 
-### Hardware support status
+- **שמור** סוגר את הבאנר ומשאיר כל צומת במקומו. האפליקציה זוכרת את הבחירה לכל אחד מהצמתים האלה, כך שהבאנר חוזר רק לצמתים שלא שמרתם. צומת ששמרתם ושהצומת שלכם שומע שוב נשכח, ונספר מחדש אחרי שינוי הגדרות בעתיד.
+- **הסר** מבקש אישור, ואז מוחק כל צומת שהבאנר ספר.
 
-When a node's hardware is recognized, the detail view names the device and marks its support status, taken from the MT_SW device registry rather than the app:
+**הסר** הוא מחיקה המונית ואין ביטול, ולכן השתמשו ב-**שמור** אם אתם מצפים לחזור להגדרות הישנות. צמתים שהוסרו מופיעים שוב אם הצומת שלכם שומע אותם.
 
-| Mark                                 | Meaning                                                                                                                                         |
-| ------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| Rosette (green)   | **Supported** — hardware the MT_SW project actively supports                                                                               |
-| Wrench (sky blue) | **Independent maker hardware** — built and tested by an independent maker, shown as its own rung whether or not the project has promoted it yet |
-| Unverified (red)  | **Supported by the community** — hardware the project does not actively support, including legacy boards                                 |
+מתג **הסתר צמתים שלא נשמעו** מסתיר את אותם צמתים בלי למחוק אף אחד.
 
-The label always accompanies the mark, so the status is never conveyed by color alone.
+### אפשרויות מיון
 
-### 3D device model
+| מיון | תיאור |
+|------|-------------|
+| **נשמע לאחרונה** | קודם הצמתים שנשמעו לאחרונה |
+| **א-ת** | מסודר לפי השם הארוך של הצומת |
+| **מרחק** | קודם הצמתים הקרובים ביותר (דורש שיתוף מיקומים) |
+| **קפיצות ממך** | קודם הצמתים עם מספר הקפיצות הקטן ביותר |
+| **ערוץ** | מקובץ לפי מספר הערוץ |
+| **דרך MQTT** | מקובץ לפי MQTT לעומת צומת ששמע |
+| **דרך מועדפים** (ברירת מחדל) | קודם הצמתים המועדפים, ואחריהם השאר |
 
-When the Meshtastic web flasher has a 3D model of the node's hardware, the device picture on the detail screen carries a 3D badge. Tap it to open the model full screen, where a drag turns it. On Google Play builds, **View in your space** places the model on a real surface at real size through ARCore, and on Android 10 and later the shutter button saves the view to Pictures/MT_SW. FOSS and desktop builds show the model without the AR view.
+## צמתים לפי קפיצה
 
-The banana button (**Banana for scale**) stands a real-size banana beside the device, in the model viewer and in the AR view. The banana is 185 mm (7.3 in) tall, so it shows how big the device is. It is off each time you open the model.
+הקישו על סמל היסטוגרמת הקפיצות בסרגל העליון של רשימת הצמתים כדי לפתוח את **צמתים לפי קפיצה**, גרף עמודות שמראה כמה צמתים נמצאים בכל מרחק קפיצות (0 = ישיר, 1 = ממסר אחד, וכן הלאה). סננו את הגרף לחלון של זמן האזנה אחרון — **הכול**, **שעה**, **8 שעות** או **24 שעות** — כדי להשוות את השעה האחרונה לתקופה ארוכה יותר, ולהעריך כמה הרשת המקומית שלכם עמוסה ומפוזרת.
 
-On an Android XR headset, the Google Play build's **View in your space** stands the model in the room beside the app, at real size. The banana comes with it when it is on. Pinch and drag the model to move it.
+## פרטי צומת
 
-On Android, the model of the node you are connected to shows that node's live screen on its display, in the model viewer, in the AR view and on an Android XR headset. It is the same picture as the [Mirror](debug-logs#mirror) tab, so it needs the same firmware.
+הקשה על צומת פותחת את תצוגת הפרטים עם מידע מלא. למידע מלא על מדדים וטלמטריה ראו [מדדי צומת](node-metrics).
 
-### Device links ("I want one")
+איכות האות מדורגת לפי מודם הפריסט שלכם. אותו SNR יכול להיות טוב בפריסט לטווח ארוך וחלש בפריסט מהיר יותר. גם הצבעים של SNR במעקב מסלול ובמידע שכנים משתמשים באותו פריסט. לטקסט RSSI יש צבעי עוצמה משלו; הוא משפיע על דירוג האיכות רק כשגם קריאת רמת רעש זמינה.
 
-When a node's hardware is recognized, the detail view shows a collapsible **"I want one"** section linking to places to buy or learn more about that device: the vendor's product page, product variants, and regional marketplace listings (such as AliExpress, Amazon, and supported retailers), filtered to your country. Each link opens through the `msh.to` redirect service. Devices with no matching links don't show the section.
+הכרטיס **פרטים** כולל את השם הקצר של הצומת, תפקידו, הודעת הסטטוס שלו, המזהים, זמן האזנה אחרון, מספר הקפיצות, זמן פעולה, SNR ו-RSSI, אמצעי התקשורת שדרכו נשמע לאחרונה, מצב **אבטחה** שלו, והמפתח הציבורי שלו:
 
-A full, browsable directory of every link is also available at **Settings → Device Links**. The item is hidden while you have Settings open for a remote node.
+![קטע פרטי צומת](../../assets/screenshots/nodes_detail_section.png)
 
-Some of these are affiliate links. Both places say so above the links: product links may be affiliate links, and purchases may earn Meshtastic a commission.
+סימני מצב בשורה מראים מדדים מרכזיים במבט אחד:
 
-### Remote shell
+| סימן | צילום מסך |
+|-----------|------------|
+| איכות אות | ![אות](../../assets/screenshots/nodes_signal_info.png) |
+| רמת סוללה | ![סוללה](../../assets/screenshots/nodes_battery_info.png) |
+| מספר קפיצות | ![קפיצות](../../assets/screenshots/nodes_hops_info.png) |
+| נשמע לאחרונה | ![נשמע לאחרונה](../../assets/screenshots/nodes_last_heard.png) |
+| מרחק | ![מרחק](../../assets/screenshots/nodes_distance_info.png) |
 
-**Open terminal**, in the node's **Administration** card, opens a shell on a Linux node running `meshtasticd` 2.8.2 or later, carried over the mesh. The node accepts it only from a node whose public key is in its **Security → Admin key** list, the same list remote administration uses. The shell is off unless the node's operator turns it on, with `DMShell: true` under `Security` in its `config.yaml`. The app starts that admin session first if there isn't one, and the card's title shows whether it is active. The row can appear on any `meshtasticd` node before the app knows its firmware version; an older node refuses the shell when it opens. The terminal takes the whole window. If the node never answers, the screen says so after a minute; a node with the shell off answers nothing.
+### מצב תמיכה בחומרה
 
-The mesh carries a few hundred bytes a second, and the terminal is built around that:
+כשהחומרה של צומת מזוהה, תצוגת הפרטים מציגה את שם המכשיר ומסמנת את מצב התמיכה שלו, לפי רישום המכשירים של הפרויקט המקורי ולא לפי האפליקציה:
 
-- Once the node has echoed the first character of a line, what you type appears **underlined** at the cursor until the node echoes it back. At a prompt that doesn't echo, such as a password, nothing you type is shown; in line mode the command box masks its text and keeps it out of history.
-- The subtitle shows the measured round trip. When the node stops answering, a line at the top of the terminal says how long ago it was last heard.
-- The two rows of extra keys give **ESC**, **TAB**, arrows, **HOME**, **END**, **PGUP** and **PGDN**. **CTRL** and **ALT** are sticky: tap once to apply to the next key, twice to lock, a third time to release. **CTRL** then **c** interrupts a running command. A hardware keyboard's Ctrl and Alt work as usual.
-- **Line mode**, in the **⋮** menu, gives you a command box: each command goes out in one transmission, **↑** and **↓** recall earlier commands without asking the node, and chips offer common commands for a `meshtasticd` host. It is the cheapest way to use the shell on a busy mesh.
-- The **⋮** menu also pastes from the clipboard and changes the text size.
+| סימן | משמעות |
+|---|---|
+| רוזטה (ירוק) | **נתמך** — חומרה שהפרויקט המקורי תומך בה באופן פעיל |
+| מפתח (כחול שמיים) | **חומרה של יצרן עצמאי** — נבנתה ונבדקה על ידי יצרן עצמאי, ומוצגת כדרגה נפרדת בין אם הפרויקט קידם אותה ובין אם לא |
+| לא מאומת (אדום) | **נתמך על ידי הקהילה** — חומרה שהפרויקט לא תומך בה באופן פעיל, כולל לוחות ישנים |
 
-Color, progress lines and `clear` display as they would in a desktop terminal. Full-screen programs such as `vi` or `top` redraw the whole screen for each key, which the mesh cannot carry, so the terminal shows a notice instead.
+התווית מלווה תמיד את הסימן, כך שהמצב לעולם לא מועבר רק בצבע.
 
-## When no nodes appear
+### מודל מכשיר תלת-ממדי
 
-The list stays empty until your node hears another node.
+כשלמתקין הווב של Meshtastic יש מודל תלת-ממדי של החומרה של הצומת, תמונת המכשיר במסך הפרטים נושאת תג 3D. הקישו עליו כדי לפתוח את המודל במסך מלא, שם גרירה מסובבת אותו. בגרסאות Google Play, **הצג במרחב שלך** מציב את המודל על משטח אמיתי בגודל אמיתי דרך ARCore, ובאנדרואיד 10 ומעלה כפתור התריס שומר את התצוגה לתיקיית Pictures/MT_SW. גרסאות FOSS ושולחן עבודה מציגות את המודל בלי תצוגת AR.
 
-- **No device connected** — the app isn't connected to a node. See [Connections](connections).
-- **Searching for nodes** — the node is connected and listening, but nothing has arrived yet. Check that its region and modem preset match the mesh around you, and leave **Include unknown** on so a node that hasn't yet sent its name still appears. See [Settings — Radio & User](settings-radio-user).
-- A node you expect is missing — check the filter toggles. **Only show direct nodes**, **Exclude MQTT**, and **Exclude infrastructure** each hide a whole category of node.
+כפתור הבננה (**בננה להשוואת גודל**) מעמיד בננה בגודל אמיתי לצד המכשיר, בתצוגת המודל ובתצוגת ה-AR. הבננה גבוהה 185 מ״מ (7.3 אינץ'), כך שהיא מראה כמה המכשיר גדול. היא כבויה בכל פעם שפותחים את המודל.
 
-## Related Topics
+### קישורי מכשיר ("אני רוצה אחד")
 
-- [Node Metrics](node-metrics) — detailed telemetry dashboards for each node
-- [Messages & Channels](messages-and-channels) — send a direct message to a node
-- [Map & Waypoints](map-and-waypoints) — view node positions geographically
-- [Local Mesh Discovery](discovery) — traceroute and neighbor info for topology exploration
-- [Signal Meter](signal-meter) — understand what the signal bars mean
+כשחומרת הצומת מזוהה, תצוגת הפרטים מציגה קטע מתקפל **"אני רוצה אחד"** עם קישורים למקומות שבהם אפשר לקנות את המכשיר או ללמוד עליו: דף המוצר של היצרן, גרסאות המוצר, ומודעות של שווקים אזוריים (כמו AliExpress, Amazon וקמעונאים נתמכים), מסוננות למדינה שלכם. כל קישור נפתח דרך שירות ההפניה `msh.to`. למכשירים בלי קישורים מתאימים הקטע לא מוצג.
+
+רשימה מלאה וניתנת לעיון של כל הקישורים זמינה גם ב-**הגדרות ← קישורי מכשירים**. הפריט מוסתר בזמן שההגדרות פתוחות לצומת מרוחק.
+
+חלק מהקישורים הם קישורי שותפים. שני המקומות מציינים זאת מעל הקישורים: קישורי מוצר עשויים להיות קישורי שותפים, ורכישות עשויות להכניס ל-Meshtastic עמלה.
+
+### מעטפת מרוחקת
+
+**פתח טרמינל**, בכרטיס **ניהול** של הצומת, פותח מעטפת (shell) בצומת Linux שמריץ `meshtasticd` בגרסה 2.8.2 ומעלה, שמועברת דרך הרשת. הצומת מקבל אותה רק מצומת שהמפתח הציבורי שלו נמצא ברשימת **אבטחה ← מפתח מנהל** שלו, אותה רשימה שבה משתמשת הניהול המרוחק. המעטפת כבויה אלא אם מפעיל הצומת מפעיל אותה, עם `DMShell: true` תחת `Security` ב-`config.yaml` שלו. האפליקציה מתחילה קודם את סשן המנהל אם אין כזה, וכותרת הכרטיס מראה אם הוא פעיל. השורה יכולה להופיע בכל צומת `meshtasticd` לפני שהאפליקציה יודעת את גרסת ה-firmware שלו; צומת ישן יותר מסרב למעטפת כשהיא נפתחת. הטרמינל תופס את כל החלון. אם הצומת לא עונה לעולם, המסך מודיע על כך אחרי דקה; צומת שהמעטפת שלו כבויה לא עונה בכלל.
+
+הרשת מעבירה כמה מאות בייטים בשנייה, והטרמינל בנוי סביב זה:
+
+- אחרי שהצומת הד את התו הראשון של שורה, מה שאתם מקלידים מופיע **בקו תחתון** במיקום הסמן עד שהצומת מחזיר אותו בהד. בהנחיה שלא מחזירה הד, כמו סיסמה, לא מוצג שום דבר מה שמקלידים; במצב שורה, תיבת הפקודה מסתירה את הטקסט ולא שומרת אותו בהיסטוריה.
+- הכותרת המשנה מציגה את זמן ההלוך-חזור שנמדד. כשהצומת מפסיק לענות, שורה בראש הטרמינל אומרת לפני כמה זמן נשמע לאחרונה.
+- שתי השורות של מקשים נוספים נותנות **ESC**, **TAB**, חצים, **HOME**, **END**, **PGUP** ו-**PGDN**. **CTRL** ו-**ALT** נשארים דבוקים: הקשה אחת להחלה על המקש הבא, שתיים לנעילה, שלישית לשחרור. **CTRL** ואז **c** עוצר פקודה שרצה. ה-Ctrl וה-Alt של מקלדת חומרה פועלים כרגיל.
+- **מצב שורה**, בתפריט **⋮**, נותן תיבת פקודה: כל פקודה יוצאת בשידור אחד, **↑** ו-**↓** מחזירים פקודות קודמות בלי לשאול את הצומת, ושבבים מציעים פקודות נפוצות למארח `meshtasticd`. זו הדרך הזולה ביותר להשתמש במעטפת ברשת עמוסה.
+- תפריט **⋮** גם מדביק מהלוח ומשנה את גודל הטקסט.
+
+צבעים, שורות התקדמות ו-`clear` מוצגים כמו בטרמינל של מחשב שולחני. תוכניות מסך מלא כמו `vi` או `top` מציירות מחדש את כל המסך לכל מקש, וזה לא נכנס ברשת, ולכן הטרמינל מציג הודעה במקום.
+
+## כשלא מופיעים צמתים
+
+הרשימה נשארת ריקה עד שהצומת שלכם שומע צומת אחר.
+
+- **אין מכשיר מחובר** — האפליקציה לא מחוברת לצומת. ראו [חיבורים](connections).
+- **מחפשים צמתים** — הצומת מחובר ומאזין, אבל עדיין לא הגיע שום דבר. בדקו שהאזור והפריסט של הצומת תואמים לרשת שסביבכם, והשאירו את **כלול לא ידועים** פעיל, כדי שצומת שעדיין לא שלח את שמו יופיע. ראו [הגדרות — מכשיר ומשתמש](settings-radio-user).
+- צומת שאתם מצפים לו חסר — בדקו את מתגי הסינון. **הצג רק צמתים ישירים**, **החרג MQTT** ו-**החרג תשתית** מסתירים כל אחד קטגוריה שלמה של צמתים.
+
+## נושאים קשורים
+
+- [מדדי צומת](node-metrics) — לוחות טלמטריה מפורטים לכל צומת
+- [הודעות וערוצים](messages-and-channels) — שליחת הודעה ישירה לצומת
+- [מפה ונקודות ציון](map-and-waypoints) — צפייה במיקומי צמתים על המפה
+- [גילוי רשת מקומית](discovery) — מעקב מסלול ומידע שכנים לחקירת הטופולוגיה
+- [מד אות](signal-meter) — הבנת משמעות עמודות האות

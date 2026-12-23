@@ -1,8 +1,8 @@
 ---
-title: Settings — Modules & Admin
-parent: User Guide
+title: הגדרות — מודולים וניהול
+parent: מדריך למשתמש
 nav_order: 8
-last_updated: 2026-11-25
+last_updated: 2026-11-20
 description: Configure optional feature modules (MQTT, telemetry, canned messages, TAK, and more) and perform device administration.
 aliases:
   - modules
@@ -10,402 +10,336 @@ aliases:
   - administration
 ---
 
-# Settings — Modules & Admin
+# הגדרות — מודולים וניהול
 
-Configure optional feature modules and perform device administration. Modules extend MT_SW with specialized capabilities — each can be independently enabled or disabled.
+הגדירו מודולי תכונה אופציונליים ובצעו ניהול מכשיר. מודולים מרחיבים את MT_SW ביכולות מיוחדות — כל אחד מהם ניתן להפעלה או כיבוי בנפרד.
 
-Enable only the modules you use. Disabling unused modules reduces airtime, saves battery, and simplifies your configuration. A module you expect can be missing for three reasons: your node's role doesn't enable it, your firmware is older than the release that added it, or the firmware build excludes it for this hardware.
+הפעילו רק את המודולים שאתם משתמשים בהם. כיבוי מודולים לא בשימוש חוסך זמן שידור, חוסך סוללה ומפשט את התצורה. מודול שאתם מצפים לו יכול להיות חסר מסיבות שלוש: תפקיד הצומת שלכם לא מפעיל אותו, ה-firmware שלכם ישן מהגרסה שהוסיפה אותו, או שבנייית ה-firmware מוציאה אותו לחומרה הזו.
 
-Module settings use a card-based layout with toggle switches, dropdowns, text fields, and sliders:
+הגדרות המודולים משתמשות בפריסה של כרטיסים עם מתגים, רשימות נפתחות, שדות טקסט ומחוונים:
 
-![A toggle setting in the on position](../../assets/screenshots/settings_switch.png)
+![הגדרה של מתג במצב פעיל](../../assets/screenshots/settings_switch.png)
 
-![A dropdown setting, expanded to show its list of options](../../assets/screenshots/settings_dropdown.png)
+![הגדרה של רשימה נפתחת, פתוחה כדי להראות את רשימת האפשרויות](../../assets/screenshots/settings_dropdown.png)
 
-![A text field setting with a value entered](../../assets/screenshots/settings_text_field.png)
+![הגדרה של שדה טקסט עם ערך שהוזן](../../assets/screenshots/settings_text_field.png)
 
-![A module settings card with its title and grouped controls](../../assets/screenshots/settings_titled_card.png)
+![כרטיס הגדרות מודול עם הכותרת שלו ופקדים מקובצים](../../assets/screenshots/settings_titled_card.png)
 
-## הגדרות מודולות
+## תצורת מודולים
 
-Every module lives under **Settings → Module configuration**.
+כל מודול נמצא תחת **הגדרות ← תצורת מודולים**.
 
-Saving a module screen restarts the node: the button reads **Save & restart**, and the node is unreachable for a few seconds afterwards. External Notification and Mesh Beacon are the exceptions: their button reads **Save**. External Notification may still restart the node for some changes, while a Mesh Beacon change applies without a restart.
+שמירת מסך מודול מפעילה את הצומת מחדש: הכפתור נקרא **שמור והפעל מחדש**, והצומת לא זמין לכמה שניות אחר כך. התראה חיצונית ו-Mesh Beacon הם היוצאים מן הכלל: הכפתור שלהם נקרא **שמור**. התראה חיצונית עדיין עלולה להפעיל את הצומת מחדש בשינויים מסוימים, ושינוי של Mesh Beacon חל בלי הפעלה מחדש.
 
-### MQTT module
+### מודול MQTT
 
-Bridges mesh messages to and from an MQTT broker for internet connectivity. This is how you extend your mesh beyond LoRa range or integrate with home automation systems.
+מגשר הודעות mesh אל ומברוקר MQTT לחיבור לאינטרנט. כך מרחיבים את הרשת מעבר לטווח LoRa או משלבים מערכות בית חכם.
 
-| Setting                | תיאור                                                                                                                                                                                                                                                                            | Default               |
-| ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------- |
-| Address                | MQTT broker address                                                                                                                                                                                                                                                              | `mqtt.meshtastic.org` |
-| Encryption Enabled     | Publish packets still encrypted with the channel key                                                                                                                                                                                                                             | On                    |
-| JSON Output Enabled    | Publish and consume MQTT messages as JSON. Shown only for a node on firmware older than 2.8, which removed JSON support, or while the setting is still on                                                                                        | Off                   |
-| Map Reporting          | Publish position to the public map — see the map reporting card that follows                                                                                                                                                                                                     | Off                   |
-| MQTT Client Proxy      | Let the connected app carry the node's MQTT traffic, instead of the node reaching the broker itself                                                                                                                                                                              | Off                   |
-| MQTT Enabled           | Turn the MQTT bridge on                                                                                                                                                                                                                                                          | Off                   |
-| MQTT proxy in this app | The app-side half of **MQTT Client Proxy**: whether this app acts as that relay. It shows whether the relay is running, and can be turned on only while **MQTT Enabled** and **MQTT Client Proxy** are both on. See [MQTT](mqtt) | —                     |
-| Password               | Authentication password                                                                                                                                                                                                                                                          | The public broker's   |
-| Root Topic             | Base MQTT topic path                                                                                                                                                                                                                                                             | `msh`                 |
-| TLS Enabled            | Use a secure connection                                                                                                                                                                                                                                                          | Off                   |
-| Username               | Authentication username                                                                                                                                                                                                                                                          | The public broker's   |
-
-Turning **Map Reporting** on reveals a consent card headed _Consent to Share Unencrypted Node Data
-via MQTT_, with an **I agree.** switch under it. The rest of the card doesn't exist on screen
-until you agree:
+| הגדרה | תיאור | ברירת מחדל |
+|---------|-------------|---------|
+| כתובת | כתובת ברוקר MQTT | `mqtt.meshtastic.org` |
+| הצפנה מופעלת | חבילות מפורסמות עדיין מוצפנות במפתח הערוץ | פעיל |
+| פלט JSON מופעל | פרסום וקבלה של הודעות MQTT כ-JSON. מוצג רק לצומת עם firmware ישן מ-2.8, שהסיר את תמיכת ה-JSON, או כשההגדרה עדיין פעילה | כבוי |
+| דיווח למפה | פרסום המיקום למפה הציבורית — ראו את כרטיס דיווח המפה שאחריו | כבוי |
+| פרוקסי לקוח MQTT | מאפשר לאפליקציה המחוברת לשאת את תעבורת MQTT של הצומת, במקום שהצומת מגיע לברוקר בעצמו | כבוי |
+| MQTT מופעל | הפעלת גשר ה-MQTT | כבוי |
+| פרוקסי MQTT באפליקציה הזו | החלק שבאפליקציה של **פרוקסי לקוח MQTT**: האם האפליקציה הזו פועלת כממסר הזה. מציג אם הממסר פועל, ואפשר להפעיל אותו רק כש**MQTT מופעל** ו**פרוקסי לקוח MQTT** שניהם פעילים. ראו [MQTT](mqtt) | — |
+| סיסמה | סיסמת אימות | של הברוקר הציבורי |
+| נושא שורש | נתיב נושא הבסיס של MQTT | `msh` |
+| TLS מופעל | שימוש בחיבור מאובטח | כבוי |
+| שם משתמש | שם המשתמש לאימות | של הברוקר הציבורי |
 
-| Setting                  | תיאור                                                                                                                                                                                    |
-| ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| I agree. | Explicit consent to transmit your node data, including an approximate position, unencrypted. Map reporting doesn't start without it                                      |
-| Map Publish Interval     | How often to report. A dropdown of fixed intervals from 1 hour to 72 hours — nothing shorter is offered                                                                  |
-| Precision slider         | The slider has no label of its own. It sets how coarsely your position is published, from 12 to 15; the line beneath reads _±_ the resulting distance, in your own units |
+הפעלת **דיווח למפה** חושפת כרטיס הסכמה עם הכותרת *הסכמה לשיתוף נתוני צומת לא מוצפנים דרך MQTT*, ומתחתיו מתג **אני מסכים.**. שאר הכרטיס לא מופיע על המסך עד שמסכימים:
 
-See [MQTT](mqtt) for a detailed usage guide including encryption, privacy, and broker setup.
+| הגדרה | תיאור |
+|---------|-------------|
+| אני מסכים. | הסכמה מפורשת לשידור נתוני הצומת שלכם, כולל מיקום משוער, בלי הצפנה. דיווח המפה לא מתחיל בלעדיה |
+| מרווח פרסום למפה | כל כמה זמן לדווח. רשימה נפתחת של מרווחים קבועים מ-1 שעה עד 72 שעות — לא מוצע שום דבר קצר יותר |
+| מחוון דיוק | למחוון אין תווית משלו. הוא קובע כמה גס יתפרסם המיקום שלכם, מ-12 עד 15; השורה שמתחתיו מציגה *±* המרחק שנוצר, ביחידות שלכם |
 
-### Serial module
-
-Enables serial port communication for external device integrations (GPS modules, sensors, or custom hardware). When enabled, the node's serial port can send and receive protobuf or text data, allowing external microcontrollers or computers to interact with the mesh.
+ראו [MQTT](mqtt) למדריך שימוש מפורט הכולל הצפנה, פרטיות והגדרת ברוקר.
 
-| Setting                                                                                          | תיאור                                                                                                                                                                                                                               | Default |
-| ------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
-| Baud                                                                                             | Port speed, from **110 Baud** to **921600 Baud**                                                                                                                                                                                    | Default |
-| Echo                                                                                             | Echo packets you send back over the serial port                                                                                                                                                                                     | Off     |
-| Mode                                                                                             | Which protocol the port speaks: **Default**, **Simple**, **Protobufs**, **Text Message**, **NMEA Positions**, or **CalTopo**, plus `WS85`, `VE_DIRECT`, `MS_CONFIG`, `LOG` and `LOGTEXT` under their firmware names | Default |
-| Override Console Serial Port                                                                     | Take over the port the debug console normally uses                                                                                                                                                                                  | Off     |
-| Receive data (rxd) GPIO pin / Transmit data (txd) GPIO pin | GPIO pins for the serial connection                                                                                                                                                                                                 | 0       |
-| Serial Enabled                                                                                   | Turn serial communication on                                                                                                                                                                                                        | Off     |
-| Timeout                                                                                          | How long to wait before treating received data as a complete packet. 0 uses 250 ms                                                                                                                                  | 0       |
+### מודול Serial
 
-### External Notification module
+מאפשר תקשורת דרך יציאה סדרתית לשילוב עם מכשירים חיצוניים (מודולי GPS, חיישנים או חומרה מותאמת אישית). כשהוא פעיל, היציאה הסדרתית של הצומת יכולה לשלוח ולקבל נתוני protobuf או טקסט, וכך בקרי מיקרו או מחשבים חיצוניים יכולים לתקשר עם ה-mesh.
 
-Controls buzzer, LED, or vibration alerts on your node hardware. Useful for devices that need to physically signal when a message arrives — particularly helpful for unattended or outdoor installations.
-
-There are two independent triggers — an incoming **message**, and a received **bell** character —
-and each can drive the LED, the buzzer and the vibration motor separately, giving six toggles. The
-firmware turns the module on, and picks the outputs, on hardware that has a buzzer, vibration motor
-or notification LED; elsewhere everything starts off.
-
-| Setting                                                                                                              | תיאור                                                                                                                                  |
-| -------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| Active                                                                                                               | Whether the LED pin is active high or low. Shown once **Output pin GPIO** is set                                       |
-| Alert when receiving a bell / Alert GPIO buzzer when receiving a bell / Alert GPIO vibra motor when receiving a bell | Which outputs fire on a received bell character                                                                                        |
-| Alert when receiving a message / Alert GPIO buzzer when receiving a message / Vibra Motor Alert                      | Which outputs fire on an incoming message                                                                                              |
-| External Notification Enabled                                                                                        | Master toggle for the module                                                                                                           |
-| GPIO Output Duration                                                                                                 | How long a single alert lasts                                                                                                          |
-| Nag Timeout                                                                                                          | Keep repeating the alert for this long until it is acknowledged. **Unset** disables nagging                            |
-| Output pin GPIO                                                                                                      | Pin the LED is wired to                                                                                                                |
-| Output pin buzzer GPIO                                                                                               | Pin the buzzer is wired to                                                                                                             |
-| Output pin vibra GPIO                                                                                                | Pin the vibration motor is wired to                                                                                                    |
-| Ringtone                                                                                                             | The tone played on a PWM buzzer, in RTTTL. Can be imported from a file                                                 |
-| Use I2S As Buzzer                                                                                                    | Send the alert through an I2S audio output instead                                                                                     |
-| Use PWM Buzzer                                                                                                       | Drive the buzzer with PWM, which allows tones rather than a single pitch. Shown once **Output pin buzzer GPIO** is set |
+| הגדרה | תיאור | ברירת מחדל |
+|---------|-------------|---------|
+| קצב (Baud) | מהירות היציאה, מ-**110 Baud** עד **921600 Baud** | ברירת מחדל |
+| הד | החזרת חבילות שאתם שולחים בחזרה דרך היציאה הסדרתית | כבוי |
+| מצב | איזה פרוטוקול היציאה מדברת: **ברירת מחדל**, **פשוט**, **Protobufs**, **הודעת טקסט**, **מיקומי NMEA**, או **CalTopo**, וכן `WS85`, `VE_DIRECT`, `MS_CONFIG`, `LOG` ו-`LOGTEXT` לפי שמות ה-firmware שלהם | ברירת מחדל |
+| עקיפת יציאת הקונסולה הסדרתית | השתלטות על היציאה שקונסולת הניפוי משתמשת בה בדרך כלל | כבוי |
+| פין GPIO לקבלת נתונים (rxd) / פין GPIO לשליחת נתונים (txd) | פיני GPIO לחיבור הסדרתי | 0 |
+| Serial מופעל | הפעלת תקשורת סדרתית | כבוי |
+| זמן המתנה | כמה זמן לחכות לפני שנתונים שהתקבלו נחשבים לחבילה שלמה. 0 משתמש ב-250 ms | 0 |
 
-### Store & Forward module
+### מודול התראה חיצונית
 
-Buffers messages for nodes that were temporarily offline, then replays them when those nodes reconnect. Essential for meshes where nodes go in and out of range regularly — ensures messages aren't lost during brief disconnections. A server needs an ESP32 with PSRAM or a Linux `meshtasticd` node. A node in the Router or Router Late role acts as a server even with the server setting off.
+שולט בזמזם, בנורית או ברטט התראה על חומרת הצומת. שימושי למכשירים שצריכים לאותת פיזית כשהודעה מגיעה — במיוחד בהתקנות ללא השגחה או מחוץ לבית.
 
-| Setting                   | תיאור                                                                              | Default |
-| ------------------------- | ---------------------------------------------------------------------------------- | ------- |
-| History Return Max        | Most stored messages returned per request. 0 uses 25               | 0       |
-| History Return Window     | How far back, in minutes, stored messages are returned. 0 uses 240 | 0       |
-| Number of records         | Most messages to store. 0 uses three quarters of the free PSRAM    | 0       |
-| Send Heartbeat            | Periodically announce that this node is a store-and-forward server                 | Off     |
-| Server                    | Act as a store-and-forward server for the mesh                                     | Off     |
-| Store and Forward Enabled | Turn store and forward on                                                          | Off     |
+יש שני טריגרים עצמאיים — **הודעה** נכנסת, ותו **פעמון** שהתקבל — וכל אחד יכול להפעיל בנפרד את הנורית, את הזמזם ואת מנוע הרטט, וזה נותן שישה מתגים. ה-firmware מפעיל את המודול ובוחר את היציאות בחומרה שיש בה זמזם, מנוע רטט או נורית התראה; בשאר המקרים הכול מתחיל כבוי.
 
-### Range Test module
+| הגדרה | תיאור |
+|---------|-------------|
+| פעיל | האם פין הנורית פעיל בערך גבוה או נמוך. מוצג אחרי שמוגדר **פין GPIO של יציאה** |
+| להתריע בקבלת פעמון / זמזם GPIO להתראה בקבלת פעמון / מנוע רטט GPIO להתראה בקבלת פעמון | אילו יציאות מופעלות בקבלת תו פעמון |
+| להתריע בקבלת הודעה / זמזם GPIO להתראה בקבלת הודעה / התראת מנוע רטט | אילו יציאות מופעלות בהודעה נכנסת |
+| התראה חיצונית מופעלת | מתג ראשי למודול |
+| משך פלט GPIO | כמה זמן כל התראה נמשכת |
+| זמן מטרד | המשך לחזור על ההתראה כל עוד היא לא אושרה. **לא מוגדר** מכבה את החזרה |
+| פין GPIO של יציאה | הפין שאליו מחוברת הנורית |
+| פין GPIO של זמזם יציאה | הפין שאליו מחובר הזמזם |
+| פין GPIO של רטט יציאה | הפין שאליו מחובר מנוע הרטט |
+| צליל רינגטון | הצליל שמושמע בזמזם PWM, בפורמט RTTTL. אפשר לייבא מקובץ |
+| שימוש ב-I2S כזמזם | שליחת ההתראה דרך יציאת שמע I2S במקום |
+| שימוש בזמזם PWM | הנעת הזמזם ב-PWM, שמאפשר צלילים ולא רק גובה אחד. מוצג אחרי שמוגדר **פין GPIO של זמזם יציאה** |
 
-Automated range testing tool for evaluating link quality between nodes. When enabled, the node periodically transmits test messages with incrementing counters. A receiver node logs these messages, allowing you to walk or drive away and later analyze at what distance messages stopped arriving.
+### מודול Store & Forward
 
-Range Test only works on a secured primary channel. As long as your primary channel still uses the
-default channel key, the interval and CSV controls stay disabled — you can still switch an
-already-enabled module off — and saving force-disables the module if the channel has reverted to
-public.
+שומר הודעות לצמתים שהיו זמנית לא מחוברים, ואז משדר אותן מחדש כשהצמתים האלה מתחברים שוב. חיוני ברשתות שבהן צמתים נכנסים לטווח ויוצאים ממנו באופן קבוע — מבטיח שהודעות לא יאבדו בניתוקים קצרים. שרת דורש ESP32 עם PSRAM או צומת `meshtasticd` על Linux. צומת בתפקיד Router או Router Late פועל כשרת גם כשההגדרה של השרת כבויה.
 
-| Setting            | תיאור                                                                                                               | Default  |
-| ------------------ | ------------------------------------------------------------------------------------------------------------------- | -------- |
-| Range Test Enabled | Turn range testing on                                                                                               | Off      |
-| שמור               | Log received test data as a CSV on the node's own filesystem. ESP32 nodes only                      | Off      |
-| Sender Interval    | Time between test transmissions, chosen from a dropdown of fixed intervals. **Unset** stops sending | לא מוגדר |
+| הגדרה | תיאור | ברירת מחדל |
+|---------|-------------|---------|
+| מקסימום החזרת היסטוריה | מספר ההודעות השמורות המרבי שמוחזר לכל בקשה. 0 משתמש ב-25 | 0 |
+| חלון החזרת היסטוריה | כמה רחוק אחורה, בדקות, מוחזרות הודעות שמורות. 0 משתמש ב-240 | 0 |
+| מספר רשומות | המספר המרבי של הודעות לשמירה. 0 משתמש בשלושה רבעים מה-PSRAM הפנוי | 0 |
+| שליחת פעימת לב | הכרזה תקופתית שהצומת הזה הוא שרת store-and-forward | כבוי |
+| שרת | פעולה כשרת store-and-forward עבור ה-mesh | כבוי |
+| Store and Forward מופעל | הפעלת store and forward | כבוי |
 
-### Telemetry module
+### מודול בדיקת טווח
 
-Controls what telemetry data your node shares with the mesh. Telemetry includes device health (battery, uptime) and environmental sensor data (temperature, humidity, pressure).
+כלי אוטומטי לבדיקת טווח להערכת איכות הקישור בין צמתים. כשהוא פעיל, הצומת משדר מדי פעם הודעות בדיקה עם מונים עולים. צומת מקבל רושם את ההודעות האלה, ואתם יכולים ללכת או לנסוע משם ואחר כך לנתח באיזה מרחק הודעות הפסיקו להגיע.
 
-Each of the four metric groups has its own enable toggle and its own interval, so you can report
-battery health often and sensors rarely. The intervals run from 30 minutes to 72 hours.
+בדיקת טווח עובדת רק בערוץ ראשי מאובטח. כל עוד הערוץ הראשי שלכם משתמש עדיין במפתח הערוץ ברירת המחדל, בקרות המרווח וה-CSV נשארות מושבתות — אפשר עדיין לכבות מודול שכבר פעיל — ושמירה מכבה בכוח את המודול אם הערוץ חזר להיות ציבורי.
 
-| Setting                           | תיאור                                                                                                                                                                                       | Default |
-| --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
-| Air Quality Metrics Enabled       | Report particulate and CO₂ sensor data                                                                                                                                                      | Off     |
-| Air Quality Metrics Interval      | How often to report them                                                                                                                                                                    | —       |
-| Broadcast Device Metrics          | Send device metrics to the mesh. When it is off, they go only to connected clients. Only shown on firmware 2.7.13 and newer | Off     |
-| Device Metrics Interval           | How often to report battery, uptime and channel utilization                                                                                                                                 | —       |
-| Display Fahrenheit                | Use °F on the device's display. This is the node's screen only — the app follows your phone's locale, see [Units & Locale](units-and-locale)            | Off     |
-| Environment Metrics Enabled       | Report the attached environment sensors                                                                                                                                                     | Off     |
-| Environment Metrics Interval      | How often to report them                                                                                                                                                                    | —       |
-| Power Measurement Enabled         | Report the per-channel voltage and current readings                                                                                                                                         | Off     |
-| Power Metrics Interval            | How often to report them                                                                                                                                                                    | —       |
-| Power Screen                      | Also show power readings on the device's display                                                                                                                                            | Off     |
-| Show air quality on device screen | Also show air quality readings on the device's display. Shown for firmware 2.7.18 and later                                                 | Off     |
-| Show environment on device screen | Also show environment readings on the device's display                                                                                                                                      | Off     |
+| הגדרה | תיאור | ברירת מחדל |
+|---------|-------------|---------|
+| בדיקת טווח מופעלת | הפעלת בדיקת טווח | כבוי |
+| שמירה | רישום נתוני הבדיקה שהתקבלו כקובץ CSV במערכת הקבצים של הצומת עצמו. רק בצמתי ESP32 | כבוי |
+| מרווח שולח | הזמן בין שידורי הבדיקה, נבחר מרשימה נפתחת של מרווחים קבועים. **לא מוגדר** עוצר את השליחה | לא מוגדר |
 
-See [Telemetry & Sensors](telemetry-and-sensors) for supported sensors and configuration recommendations.
+### מודול טלמטריה
 
-### Canned Message module
+שולט באילו נתוני טלמטריה הצומת שלכם משתף עם ה-mesh. הטלמטריה כוללת בריאות מכשיר (סוללה, זמן פעולה) ונתוני חיישני סביבה (טמפרטורה, לחות, לחץ).
 
-Pre-configured messages accessible from the node's physical buttons (for nodes with rotary encoders, keypads, or similar input hardware). Define a list of quick-send messages that can be transmitted without a phone connected — ideal for field use.
+לכל אחת מארבע קבוצות המדדים יש מתג הפעלה משלה ומרווח משלה, כך שאפשר לדווח על בריאות הסוללה לעתים קרובות ועל החיישנים לעתים רחוקות. המרווחים נעים בין 30 דקות ל-72 שעות.
 
-| Setting                                                                      | תיאור                                                                                                                                              | Default |
-| ---------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
-| Clockwise Rotary Event / Counterclockwise Rotary Event / Encoder Press Event | Which key event each encoder action produces: **None**, **Up**, **Down**, **Left**, **Right**, **Select**, **Back**, or **Cancel** | None    |
-| הודעות                                                                       | Newline-separated list of messages                                                                                                                 | Empty   |
-| Pin A / Pin B / Press Pin                                                    | The three pins the rotary encoder is wired to                                                                                                      | 0       |
-| Rotary Encoder                                                               | Use a rotary encoder as the input device                                                                                                           | Off     |
-| Send Bell                                                                    | Send a bell character alongside the message, so a receiving node's External Notification module can sound                                          | Off     |
-| Up/Down/Select Input                                                         | A separate, simpler input scheme using up/down/select buttons rather than an encoder                                                               | Off     |
+| הגדרה | תיאור | ברירת מחדל |
+|---------|-------------|---------|
+| מדדי איכות אוויר מופעלים | דיווח על נתוני חיישן חלקיקים ו-CO₂ | כבוי |
+| מרווח מדדי איכות אוויר | כל כמה זמן לדווח עליהם | — |
+| שידור מדדי מכשיר | שליחת מדדי מכשיר ל-mesh. כשכבוי, הם נשלחים רק ללקוחות מחוברים. מוצג רק ב-firmware 2.7.13 ומעלה | כבוי |
+| מרווח מדדי מכשיר | כל כמה זמן לדווח על סוללה, זמן פעולה וניצול ערוץ | — |
+| הצג פרנהייט | שימוש ב-°F במסך המכשיר. זה רק המסך של הצומת — האפליקציה עוקבת אחר האזור של הטלפון, ראו [יחידות ואזור](units-and-locale) | כבוי |
+| מדדי סביבה מופעלים | דיווח על חיישני הסביבה המחוברים | כבוי |
+| מרווח מדדי סביבה | כל כמה זמן לדווח עליהם | — |
+| מדידת הספק מופעלת | דיווח על קריאות המתח והזרם לכל ערוץ | כבוי |
+| מרווח מדדי הספק | כל כמה זמן לדווח עליהם | — |
+| מסך הספק | הצגת קריאות ההספק גם על התצוגה של המכשיר | כבוי |
+| הצג איכות אוויר במסך המכשיר | הצגת קריאות איכות האוויר גם על התצוגה של המכשיר. מוצג ב-firmware 2.7.18 ומעלה | כבוי |
+| הצג סביבה במסך המכשיר | הצגת קריאות הסביבה גם על התצוגה של המכשיר | כבוי |
 
-Some boards with built-in encoders or keys come with the input settings filled in. Two older
-fields, **Canned message enabled** and **Allow input source**, appear only for a node on firmware
-older than 2.7, or while they still hold a value.
+ראו [טלמטריה וחיישנים](telemetry-and-sensors) לחיישנים הנתמכים ולהמלצות תצורה.
 
-### Audio module
+### מודול הודעות מוכנות
 
-Codec2 audio support for low-bandwidth voice communication over the mesh. This is an **experimental** feature that encodes voice into very small data packets using the Codec2 codec. It needs specific hardware, an I2S microphone and speaker, and the voice quality is low.
+הודעות מוגדרות מראש שנגישות מהכפתורים הפיזיים של הצומת (לצמתים עם מקודדים מסתובבים, מקלדות או חומרת קלט דומה). הגדירו רשימה של הודעות לשליחה מהירה שאפשר לשדר בלי טלפון מחובר — אידיאלי לשטח.
 
-| Setting             | תיאור                                                                                                                  | Default |
-| ------------------- | ---------------------------------------------------------------------------------------------------------------------- | ------- |
-| Bitrate             | Codec2 bitrate, from **450 bps** to **3200 bps**. Lower rates use less bandwidth and give poorer audio | Default |
-| Codec2 Enabled      | Turn the audio module on                                                                                               | Off     |
-| I2S Clock Pin       | GPIO pin for the I2S bit clock                                                                                         | 0       |
-| I2S Data In Pin     | GPIO pin for I2S data in                                                                                               | 0       |
-| I2S Data Out Pin    | GPIO pin for I2S data out                                                                                              | 0       |
-| I2S Word Select Pin | GPIO pin for I2S word select                                                                                           | 0       |
-| PTT Pin             | GPIO pin for the push-to-talk button. 0 uses GPIO 39                                                   | 0       |
+| הגדרה | תיאור | ברירת מחדל |
+|---------|-------------|---------|
+| אירוע סיבוב עם כיוון השעון / אירוע סיבוב נגד כיוון השעון / אירוע לחיצה על מקודד | איזה אירוע מקש כל פעולת מקודד יוצרת: **אין**, **למעלה**, **למטה**, **שמאלה**, **ימינה**, **בחירה**, **חזרה**, או **ביטול** | אין |
+| הודעות | רשימה של הודעות, מופרדת בשורות חדשות | ריק |
+| פין A / פין B / פין לחיצה | שלושת הפינים שאליהם מחובר המקודד המסתובב | 0 |
+| מקודד מסתובב | שימוש במקודד מסתובב כהתקן קלט | כבוי |
+| שליחת פעמון | שליחת תו פעמון יחד עם ההודעה, כדי שמודול ההתראה החיצונית של הצומת המקבל יצלצל | כבוי |
+| קלט למעלה/למטה/בחירה | תכנית קלט נפרדת ופשוטה יותר, עם כפתורי למעלה/למטה/בחירה במקום מקודד | כבוי |
 
-### Remote Hardware module
+בחלק מהלוחות עם מקודדים או מקשים מובנים, הגדרות הקלט כבר מלאות. שני שדות ישנים יותר, **הודעות מוכנות מופעלות** ו**אפשר מקור קלט**, מופיעים רק לצומת עם firmware ישן מ-2.7, או כשהם עדיין מחזיקים ערך.
 
-GPIO control over the mesh network. Allows a remote node to read or write GPIO pins on another node — useful for activating relays, reading switches, or controlling external hardware from a distance.
+### מודול שמע
 
-> ⚠️ **Warning:** Turning on **Allow undefined pin access** gives remote nodes access to all GPIO pins, which could interfere with the node's own hardware. Turn it on only on dedicated GPIO nodes.
+תמיכת Codec2 בשמע לתקשורת קולית ברוחב פס נמוך דרך ה-mesh. זו תכונה **ניסיונית**: היא מקודדת קול לחבילות נתונים קטנות מאוד באמצעות קודק Codec2. היא דורשת חומרה מסוימת, מיקרופון ורמקול I2S, ואיכות הקול נמוכה.
 
-| Setting                    | תיאור                                                           | Default |
-| -------------------------- | --------------------------------------------------------------- | ------- |
-| Allow undefined pin access | Allow access to any GPIO pin (security risk) | Off     |
-| Available pins             | Up to 4 GPIO pins this node exposes for remote read/write       | None    |
-| Remote Hardware enabled    | Turn remote GPIO access on                                      | Off     |
+| הגדרה | תיאור | ברירת מחדל |
+|---------|-------------|---------|
+| קצב סיביות | קצב הסיביות של Codec2, מ-**450 bps** עד **3200 bps**. קצבים נמוכים צורכים פחות רוחב פס ונותנים שמע גרוע יותר | ברירת מחדל |
+| Codec2 מופעל | הפעלת מודול השמע | כבוי |
+| פין שעון I2S | פין GPIO לשעון הביטים של I2S | 0 |
+| פין נתונים נכנסים I2S | פין GPIO לנתונים נכנסים של I2S | 0 |
+| פין נתונים יוצאים I2S | פין GPIO לנתונים יוצאים של I2S | 0 |
+| פין בחירת מילה I2S | פין GPIO לבחירת מילה של I2S | 0 |
+| פין PTT | פין GPIO לכפתור דיבור (לחיצה לדיבור). 0 משתמש ב-GPIO 39 | 0 |
 
-### Neighbor Info module
+### מודול חומרה מרוחקת
 
-Broadcasts information about directly heard neighbors, enabling mesh topology mapping. Each enabled node periodically shares a list of the other nodes it can hear and their signal quality.
+שליטה ב-GPIO דרך רשת ה-mesh. מאפשרת לצומת מרוחק לקרוא או לכתוב פיני GPIO בצומת אחר — שימושי להפעלת ממסרים, קריאת מתגים או שליטה בחומרה חיצונית ממרחק.
 
-| Setting               | תיאור                                                                                                                                                | Default                                 |
-| --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------- |
-| Neighbor Info Enabled | Turn neighbor broadcasting on                                                                                                                        | Off                                     |
-| Transmit over LoRa    | Also broadcast neighbor info over LoRa, not just MQTT and the connected app. Unavailable on a channel using the default key and name | Off                                     |
-| Update Interval       | How often to broadcast the neighbor list, in seconds. Minimum 4 hours                                                                | 0 (firmware default) |
+> ⚠️ **אזהרה:** הפעלת **אפשר גישה לפין לא מוגדר** נותנת לצמתים מרוחקים גישה לכל פיני ה-GPIO, מה שעלול להפריע לחומרה של הצומת עצמו. הפעילו זאת רק בצמתי GPIO ייעודיים.
 
-See [Local Mesh Discovery](discovery) for how to use neighbor data for mesh topology exploration.
+| הגדרה | תיאור | ברירת מחדל |
+|---------|-------------|---------|
+| אפשר גישה לפין לא מוגדר | מאפשר גישה לכל פין GPIO (סיכון אבטחה) | כבוי |
+| פינים זמינים | עד 4 פיני GPIO שהצומת הזה חושף לקריאה/כתיבה מרוחקת | אין |
+| חומרה מרוחקת מופעלת | הפעלת גישה מרוחקת ל-GPIO | כבוי |
 
-### Ambient Lighting module
+### מודול מידע שכנים
 
-Controls onboard NeoPixel or other addressable RGB LEDs on supported hardware. Can be used for visual status indicators, notification lights, or decorative effects.
+משדר מידע על שכנים שנשמעו ישירות, ומאפשר מיפוי טופולוגיית mesh. כל צומת פעיל משתף מדי פעם רשימה של הצמתים האחרים שהוא יכול לשמוע ואת איכות האות שלהם.
 
-Pick the color with the swatch's **Preset colors** row or the **Red**, **Green** and **Blue** sliders.
-**Advanced** opens number fields for the same three values.
+| הגדרה | תיאור | ברירת מחדל |
+|---------|-------------|---------|
+| מידע שכנים מופעל | הפעלת שידור השכנים | כבוי |
+| שידור דרך LoRa | שידור מידע השכנים גם דרך LoRa, לא רק דרך MQTT והאפליקציה המחוברת. לא זמין בערוץ שמשתמש במפתח ובשם ברירת המחדל | כבוי |
+| מרווח עדכון | כל כמה זמן לשדר את רשימת השכנים, בשניות. מינימום 4 שעות | 0 (ברירת מחדל של ה-firmware) |
 
-| Setting            | תיאור                                     | Default                      |
-| ------------------ | ----------------------------------------- | ---------------------------- |
-| Current            | LED drive current, 0 to 31                | 10                           |
-| LED State          | Turn the LED on or off                    | Off                          |
-| Red / Green / Blue | Individual color channel values, 0 to 255 | Derived from the node number |
+ראו [גילוי רשת מקומית](discovery) לאופן השימוש בנתוני שכנים לחקירת טופולוגיית ה-mesh.
 
-### Detection Sensor module
+### מודול תאורה סביבתית
 
-Turns your node into a motion or door sensor alert system. When a GPIO pin detects a state change (motion detected, door opened), the node broadcasts an alert message over the mesh.
+שולט ב-NeoPixel שעל הלוח או בנוריות RGB הניתנות לכתובת אחרות בחומרה נתמכת. אפשר להשתמש בו לאינדיקציות סטטוס, נורות התראה או אפקטים דקורטיביים.
 
-| Setting                                   | תיאור                                                                                                                                                             | Default                                                                              |
-| ----------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
-| Detection Sensor Enabled                  | Turn the detection sensor on. It also has to be on for nodes that receive its alerts or chart its log                                             | Off                                                                                  |
-| GPIO Pin to monitor                       | GPIO pin connected to the sensor. 0 disables the module                                                                                           | 0                                                                                    |
-| Minimum time between detection broadcasts | Minimum time between alert broadcasts                                                                                                                             | 0, which the firmware treats as 1 hour (12 hours on Router roles) |
-| שם                                        | Custom name for this sensor, used in its messages                                                                                                                 | Empty                                                                                |
-| Send Bell                                 | Include a bell character in alerts                                                                                                                                | Off                                                                                  |
-| State Broadcast Interval                  | How often to send the sensor's state whether or not anything was detected. **Unset** sends only on detection                                      | לא מוגדר                                                                             |
-| Trigger Type                              | How the pin's state maps to a detection event: **High**, **Low**, **Rising Edge**, **Falling Edge**, **Either Edge High**, or **Either Edge Low** | High                                                                                 |
-| Use Internal Pull-up                      | Enable the pin's internal pull-up resistor                                                                                                                        | Off                                                                                  |
+בחרו את הצבע בשורת **צבעים מוגדרים מראש** של הדגימה, או במחווני **אדום**, **ירוק** וכחול. **מתקדם** פותח שדות מספריים לאותם שלושה ערכים.
 
-### Paxcounter module
+| הגדרה | תיאור | ברירת מחדל |
+|---------|-------------|---------|
+| זרם | זרם הפעלת הנורית, מ-0 עד 31 | 10 |
+| מצב נורית | הדלקה או כיבוי של הנורית | כבוי |
+| אדום / ירוק / כחול | ערכי ערוצי הצבע הבודדים, מ-0 עד 255 | נגזר ממספר הצומת |
 
-People counter using Wi-Fi and BLE probe requests. Counts nearby devices by passively listening for probe requests that phones and laptops emit when scanning for networks. Available only on ESP32 devices. Counts are approximate, since one person may carry several devices, so the module suits estimating foot traffic at trailheads or event venues.
+### מודול חיישן זיהוי
 
-| Setting                                 | תיאור                                                                                                    | Default                                 |
-| --------------------------------------- | -------------------------------------------------------------------------------------------------------- | --------------------------------------- |
-| BLE Threshold (dBm)  | The same cut-off for BLE advertisements                                                                  | 0, which the firmware treats as −80 dBm |
-| PAX Counter Enabled                     | Turn people counting on. Wi-Fi and Bluetooth must both be off on the node for it to work | Off                                     |
-| Update Interval                         | How often to report counts                                                                               | —                                       |
-| WiFi Threshold (dBm) | Ignore Wi-Fi probes weaker than this, so distant devices aren't counted                                  | 0, which the firmware treats as −80 dBm |
+הופך את הצומת שלכם למערכת התראה של חיישן תנועה או דלת. כש-GPIO מזהה שינוי מצב (זוהתה תנועה, נפתחה דלת), הצומת משדר הודעת התראה דרך ה-mesh.
 
-### Status Message module
+| הגדרה | תיאור | ברירת מחדל |
+|---------|-------------|---------|
+| חיישן זיהוי מופעל | הפעלת חיישן הזיהוי. הוא צריך להיות פעיל גם בצמתים שמקבלים את ההתראות שלו או מציירים את היומן שלו | כבוי |
+| פין GPIO לניטור | פין GPIO שמחובר לחיישן. 0 מכבה את המודול | 0 |
+| זמן מינימלי בין שידורי זיהוי | הזמן המינימלי בין שידורי התראה | 0, שה-firmware מתייחס אליו כשעה אחת (12 שעות בתפקידי Router) |
+| שם | שם מותאם לחיישן הזה, שמשמש בהודעות שלו | ריק |
+| שליחת פעמון | הכללת תו פעמון בהתראות | כבוי |
+| מרווח שידור מצב | כל כמה זמן לשלוח את מצב החיישן, בין אם זוהה משהו ובין אם לא. **לא מוגדר** שולח רק בזיהוי | לא מוגדר |
+| סוג טריגר | איך מצב הפין ממופה לאירוע זיהוי: **גבוה**, **נמוך**, **קצה עולה**, **קצה יורד**, **שני קצוות — גבוה**, או **שני קצוות — נמוך** | גבוה |
+| שימוש במשיכה פנימית למעלה | הפעלת נגד המשיכה הפנימי של הפין | כבוי |
 
-The status message has no module screen. It is edited with the rest of the node's identity, on
-[Settings — Radio & User](settings-radio-user#user-profile).
+### מודול Paxcounter
 
-### Mesh Beacon module
+מונה אנשים באמצעות בקשות probe של Wi-Fi ו-BLE. סופר מכשירים בסביבה על ידי האזנה פסיבית לבקשות probe שטלפונים ומחשבים נייחים שולחים בזמן סריקת רשתות. זמין רק במכשירי ESP32. הספירות משוערות, כי אדם אחד יכול לשאת כמה מכשירים, ולכן המודול מתאים להערכת תנועת הולכי רגל בנקודות התחלה של מסלולים או באירועים.
 
-Broadcasts an invitation to your mesh, and receives invitations from others. The entry appears only
-on nodes running firmware 2.8.0 or newer. See [Local Mesh Discovery](discovery) for the full
-walkthrough.
+| הגדרה | תיאור | ברירת מחדל |
+|---------|-------------|---------|
+| סף BLE (dBm) | אותו גבול חיתוך לפרסומי BLE | 0, שה-firmware מתייחס אליו כ-−80 dBm |
+| מונה PAX מופעל | הפעלת ספירת אנשים. Wi-Fi ו-Bluetooth חייבים להיות שניהם כבויים בצומת כדי שזה יעבוד | כבוי |
+| מרווח עדכון | כל כמה זמן לדווח על הספירות | — |
+| סף WiFi (dBm) | התעלמות מבקשות Wi-Fi חלשות מהערך הזה, כדי שמכשירים רחוקים לא ייספרו | 0, שה-firmware מתייחס אליו כ-−80 dBm |
 
-### TAK module
+### מודול הודעת סטטוס
 
-Team Awareness Kit integration for interoperability with ATAK and WinTAK. The entry is labeled
-**TAK (ATAK)**. Two things have to be true before it appears in the module list: the node runs
-firmware 2.8.0 or newer, and its **Device Role** on **Settings → Device configuration → Device** is
-set to **TAK** or **TAK Tracker**. See [TAK Integration](tak) for detailed setup and usage.
+להודעת הסטטוס אין מסך מודול. עורכים אותה יחד עם שאר זהות הצומת, ב-[הגדרות — מכשיר ומשתמש](settings-radio-user#user-profile).
 
-## Administration
+### מודול Mesh Beacon
 
-### Remote Administration
+משדר הזמנה ל-mesh שלכם, ומקבל הזמנות מאחרים. הכניסה מופיעה רק בצמתים שמריצים firmware 2.8.0 ומעלה. ראו [גילוי רשת מקומית](discovery) לתיאור המלא.
 
-Remote administration changes another node's settings over the mesh. The target node must list your node's public key as one of its **Admin Key** entries, set on its **Settings → Security** screen.
+### מודול TAK
 
-1. Tap the target node in the node list to open its detail screen.
-2. In the **Administration** card, tap **Remote Administration**. The app first establishes a session with the node, showing _Establishing remote session…_, then opens its **Settings**.
-3. Modify configuration.
-4. Tap **Save** or **Save & restart**. The changes are sent over the mesh.
+שילוב Team Awareness Kit לתאימות עם ATAK ו-WinTAK. הכניסה מסומנת **TAK (ATAK)**. שני דברים חייבים להתקיים לפני שהיא מופיעה ברשימת המודולים: הצומת מריץ firmware 2.8.0 ומעלה, ו**תפקיד מכשיר** שלו תחת **הגדרות ← תצורת מכשיר ← מכשיר** מוגדר ל-**TAK** או ל-**TAK Tracker**. ראו [אינטגרציית TAK](tak) להגדרה ושימוש מפורטים.
 
-#### Contacts and favorites on a remote node
+## ניהול
 
-A remote node's **Settings** has a **Contacts and favorites** row that edits that node's own node database, not your radio's. It lists the nodes your radio knows, with your own node first, then your favorites, then the most recently heard. Each has buttons for **Send contact & favorite**, **Unfavorite**, **Ignore**, **Unignore** and **Remove**. **Ignore** and **Remove** ask before sending. To send a node your radio doesn't know, paste its contact URL and use the same button there.
+### ניהול מרוחק
 
-- **Send contact & favorite** gives the remote node that node's public key, so the two can exchange direct messages, and favorites it there. It is the only way to favorite a node on the remote node, because a favorite sent on its own does nothing for a node the remote node doesn't know.
-- On a **Client Base** remote node, **Send contact & favorite** sends the contact, waits for the remote node to confirm it, then sends the favorite. If the contact isn't confirmed, the favorite isn't sent. Favorites change what a Client Base rebroadcasts.
-- A node your radio has no trusted public key for stays in the list, but its **Send contact & favorite** button is disabled. It can still be unfavorited, ignored, unignored and removed.
-- **Ignore** makes the remote node drop that node's packets and delete what it stored from it. **Unignore** lifts the block.
-- **Remove** deletes the node from the remote node's database until it hears from it again.
-- The remote node can't report which favorites or contacts it already holds, so the list shows your radio's nodes, not its.
+ניהול מרוחק משנה הגדרות של צומת אחר דרך ה-mesh. לצומת היעד חייב להיות המפתח הציבורי של הצומת שלכם ברשימת **מפתח מנהל** שלו, שמוגדרת במסך **הגדרות ← אבטחה** שלו.
 
-Each button shows the result under the node: acknowledged, or no confirmation.
+1. הקישו על הצומת היעד ברשימת הצמתים כדי לפתוח את מסך הפרטים שלו.
+2. בכרטיס **ניהול**, הקישו על **ניהול מרוחק**. האפליקציה קודם יוצרת סשן עם הצומת, ומציגה *יוצר סשן מרוחק…*, ואז פותחת את ה-**הגדרות** שלו.
+3. ערכו את התצורה.
+4. הקישו על **שמור** או **שמור והפעל מחדש**. השינויים נשלחים דרך ה-mesh.
 
-### Device Actions
+### פעולות מכשיר
 
-**Settings → Administration** holds one-shot actions, each behind a confirmation dialog:
+**הגדרות ← ניהול** מכיל פעולות חד-פעמיות, וכל אחת מאחורי חלון אישור:
 
-| Action               | What it does                                                                                                                                                                                                                                                                                                            |
-| -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Set time             | Sends your phone's clock to the node                                                                                                                                                                                                                                                                                    |
-| אתחול מחדש           | Restarts the node                                                                                                                                                                                                                                                                                                       |
-| Reboot into DFU mode | Restarts an nRF52 node into its bootloader, where it stays off the mesh until new firmware is flashed or it is reset. On bootloader 2.6.0 and later it boots the installed firmware after 6 minutes with no update activity. Shown only for nRF52 nodes |
-| כיבוי                | Powers the node down                                                                                                                                                                                                                                                                                                    |
-| איפוס להגדרות היצרן  | Returns every setting to its factory default                                                                                                                                                                                                                                                                            |
-| איפוס NodeDB         | Clears the node database. This dialog carries a **Preserve Favorites?** switch                                                                                                                                                                                                                          |
+| פעולה | מה היא עושה |
+|---|---|
+| קביעת שעון | שולחת את השעון של הטלפון שלכם לצומת |
+| הפעלה מחדש | מפעילה את הצומת מחדש |
+| הפעלה מחדש למצב DFU | מפעילה צומת nRF52 מחדש לתוכנת האתחול שלו, שם הוא נשאר מחוץ ל-mesh עד שמעלים firmware חדש או מאפסים אותו. בתוכנת אתחול 2.6.0 ומעלה הוא מפעיל את ה-firmware המותקן אחרי 6 דקות בלי פעילות עדכון. מוצג רק לצמתי nRF52 |
+| כיבוי | מכבה את הצומת |
+| איפוס להגדרות יצרן | מחזיר כל הגדרה לברירת המחדל של היצרן |
+| איפוס מסד נתוני צמתים | מנקה את מסד נתוני הצמתים. החלון הזה כולל מתג **לשמור על מועדפים?** |
 
-> ⚠️ **Warning:** Factory reset erases all settings, channels, and keys, and cannot be undone. Before you reset, use **Export configuration** to save the node's settings and **Backup Keys** on the Security screen to save its keys, so you can put both back afterwards.
+> ⚠️ **אזהרה:** איפוס להגדרות יצרן מוחק את כל ההגדרות, הערוצים והמפתחות, ואי אפשר לבטל אותו. לפני האיפוס השתמשו ב-**ייצוא תצורה** כדי לשמור את הגדרות הצומת, וב-**מפתחות גיבוי** במסך האבטחה כדי לשמור את המפתחות שלו, כדי שתוכלו להחזיר את שניהם אחר כך.
 
-### Backup & Restore
+### גיבוי ושחזור
 
-**Settings → Backup & Restore** writes the connected node's whole configuration to a file with
-**Export configuration**, and reads a saved file back in with **Import configuration**.
-Traffic Management settings are exported but not applied on import. Export before a factory
-reset, or to copy one node's setup onto another. The section is shown for your
-own node only, not over remote admin.
+**הגדרות ← גיבוי ושחזור** כותב את כל התצורה של הצומת המחובר לקובץ עם **ייצוא תצורה**, וקורא קובץ שמור בחזרה עם **ייבוא תצורה**. הגדרות ניהול תעבורה מיוצאות, אבל לא מוחלות בייבוא. ייצאו לפני איפוס להגדרות יצרן, או כדי להעתיק את ההגדרות של צומת אחד לצומת אחר. הקטע מוצג לצומת שלכם בלבד, ולא בניהול מרוחק.
 
-The same section backs up the app's own data for a node: its messages and nodes as stored in the
-app, not the node's settings.
+הקטע הזה מגבה גם את הנתונים של האפליקציה עצמה עבור צומת: ההודעות והצמתים כפי שהם שמורים באפליקציה, ולא ההגדרות של הצומת.
 
-- **Back up app data** saves that data to a file named after the node and the date.
-- **Restore app data** replaces the app's messages and nodes for that node with a backup, after a
-  confirmation. It accepts only an undamaged backup made by an app with the same database version.
-  The restore takes effect after you restart the app and reconnect to that node.
+- **גיבוי נתוני אפליקציה** שומר את הנתונים האלה לקובץ ששמו הוא שם הצומת והתאריך.
+- **שחזור נתוני אפליקציה** מחליף את ההודעות והצמתים של האפליקציה עבור הצומת הזה בגיבוי, אחרי אישור. הוא מקבל רק גיבוי תקין שנוצר על ידי אפליקציה עם אותה גרסת מסד נתונים. השחזור נכנס לתוקף אחרי שמפעילים את האפליקציה מחדש ומתחברים שוב לצומת הזה.
 
-Both disconnect the node first, after asking, and act on the data of the node that was connected.
-With no node connected they act on the most recently connected node. They stay disabled, with
-the line _Connect to a radio first. There is no app data to back up or restore yet._, until the
-app has stored data for some node.
+שניהם מנתקים קודם את הצומת, אחרי שאלה, ופועלים על הנתונים של הצומת שהיה מחובר. בלי צומת מחובר הם פועלים על הצומת שהתחבר לאחרונה. הם נשארים מושבתים, עם השורה *התחברו למכשיר קודם. עדיין אין נתוני אפליקציה לגיבוי או לשחזור.*, עד שהאפליקציה שמרה נתונים של צומת כלשהו.
 
-### Advanced
+### מתקדם
 
-**Settings → Advanced** collects the tools that read or rewrite local state, and is likewise shown
-for your own node only: **Firmware Update** on OTA-capable hardware, **Clean Node Database**,
-**TAK Server**, **Local Mesh Discovery**, and the **Debug Panel**.
+**הגדרות ← מתקדם** מרכז את הכלים שקוראים או כותבים מחדש מצב מקומי, ונראה גם הוא רק לצומת שלכם: **עדכון firmware** בחומרה שתומכת ב-OTA, **ניקוי מסד נתוני צמתים**, **שרת TAK**, **גילוי רשת מקומית**, ו**לוח ניפוי**.
 
-#### Clean Node Database
+#### ניקוי מסד נתוני צמתים
 
-Prunes nodes from your node database — from the app's copy _and_ from the node's own, so this is
-not a display-only cleanup. The two filters combine rather than acting separately; the screen puts
-it as _Selections are additive_.
+מסיר צמתים ממסד נתוני הצמתים שלכם — מהעותק של האפליקציה *וגם* מהעותק של הצומת עצמו, כך שזה לא ניקוי לתצוגה בלבד. שני המסננים משתלבים ולא פועלים בנפרד; המסך מציג זאת כ*הבחירות מצטברות*.
 
-- **Clean up nodes last seen older than N days** — always applied. The slider runs from 7 days to
-  365 and starts at 30; with **Clean up only unknown nodes** turned on, its floor drops to 0.
-- **Clean up only unknown nodes** — narrows the same purge to nodes that never sent their user
-  info. The age limit still applies on top of it.
+- **נקה צמתים שנראו לאחרונה לפני יותר מ-N ימים** — חל תמיד. המחוון נע מ-7 ימים עד 365 ומתחיל ב-30; כשמפעילים **נקה רק צמתים לא ידועים**, הרף שלו יורד ל-0.
+- **נקה רק צמתים לא ידועים** — מצמצם את אותו ניקוי לצמתים שמעולם לא שלחו את מידע המשתמש שלהם. מגבלת הגיל ממשיכה לחול גם עליהם.
 
-The screen lists the nodes queued for deletion as you move the filters. **Clean Now** carries the
-purge out, after one more confirmation, and it can't be undone. Favorited nodes, ignored nodes,
-and nodes with a public key heard in the last seven days are never removed, whatever the filters
-say — that is why the queued list can be shorter than you expect.
+המסך מציג את הצמתים שממתינים למחיקה כשמזיזים את המסננים. **נקה עכשיו** מבצע את הניקוי, אחרי אישור נוסף, ואי אפשר לבטל אותו. צמתים מועדפים, צמתים מתעלמים, וצמתים עם מפתח ציבורי ששמעתם בשבעת הימים האחרונים לעולם לא מוסרים, לא משנה מה המסננים אומרים — וזו הסיבה שהרשימה הממתינה יכולה להיות קצרה ממה שציפיתם.
 
-#### פאנל דיבאג
+#### לוח ניפוי
 
-Opens the **Packets** and **App logs** tabs for viewing, filtering, and exporting diagnostic output. See [Debug Logs](debug-logs) for the full walkthrough.
+פותח את הכרטיסיות **חבילות** ו**יומני אפליקציה** לצפייה, סינון וייצוא של פלט אבחון. ראו [יומני ניפוי](debug-logs) למדריך המלא.
 
-### App Settings
+### הגדרות אפליקציה
 
-The **App** section of the **Settings** screen configures the app rather than the node, and
-appears only when your own node is selected. It holds, in order:
+הקטע **אפליקציה** של מסך **הגדרות** מגדיר את האפליקציה ולא את הצומת, ומופיע רק כשהצומת שלכם נבחר. הוא מכיל, לפי הסדר:
 
-- **Allow analytics and crash reporting.** — opt in or out of diagnostics. Google Play build only.
-- **Provide phone location to mesh** — share this phone's position when the node has no GPS fix.
-  It needs precise location: with approximate location allowed, turning it on asks for precise.
-  While the phone lies still its GPS rests: after three fixes in a row in the same area, at the precision your node shares its position at, the app stops asking for location until the phone moves, and the node keeps broadcasting the last position. The GPS stays on when no channel shares a position, at full precision, on the Lost and Found role, or on a phone with no motion sensor.
-- **Compact encoding for Cyrillic** — how look-alike characters in names are handled.
-- **Language**, **Theme**, and **Units**. **Units** is metric, imperial, or follow the system, and
-  is the entry [Units & Locale](units-and-locale) sends you to.
-- **Show full message timestamps**.
-- **Device DB cache limit**, which sets how much history is kept.
-- **Export rangetest packets**, **Export all packets** and **Export node database**.
-- **Node Layout** — how much detail each row of the node list shows.
-- **Wi-Fi Provisioning for mPWRD-OS** — see [Connections](connections).
-- **Message Filter** — hides incoming messages that contain words you list. With no words
-  configured it does nothing.
-- **System AI** — appears only where app functions are available; see
-  [App Functions](app-functions).
+- **אפשר אנליטיקה ודיווחי קריסות.** — הצטרפות או ביטול הצטרפות לאבחון. רק בגרסת Google Play.
+- **שתף מיקום טלפון עם ה-mesh** — שיתוף המיקום של הטלפון הזה כשלצומת אין קביעת GPS. זה דורש מיקום מדויק: כשמיקום משוער מותר, הפעלה שלו מבקשת מיקום מדויק. כשהטלפון עומד במקום, ה-GPS שלו נח: אחרי שלוש קביעות ברצף באותו אזור, ברמת הדיוק שבה הצומת שלכם משתף את מיקומו, האפליקציה מפסיקה לבקש מיקום עד שהטלפון זז, והצומת ממשיך לשדר את המיקום האחרון. ה-GPS נשאר פעיל כשאף ערוץ לא משתף מיקום, ברמת דיוק מלאה, בתפקיד מצאו ואבדו, או בטלפון בלי חיישן תנועה.
+- **קידוד קומפקטי לקירילית** — איך מטופלות אותיות הדומות זו לזו בשמות.
+- **שפה**, **ערכת נושא** ו**יחידות**. מלבד בהיר, כהה ודינמי, **ערכת נושא** כוללת שתי ערכות **שחור ולבן** (בהיר: רקע לבן וטקסט כהה, כהה: רקע שחור וטקסט בהיר). בהן כל הפנים של האפליקציה בגווני אפור, כולל אות, גרפים, צבעי צמתים ומפה. תיבות דו-שיח ותפריטים עשויים עדיין להציג כמה צבעים. **יחידות** הן מטריות, אימפריאליות, או לפי המערכת, והן הכניסה שאליה [יחידות ואזור](units-and-locale) מפנה אתכם.
+- **הצג חותמות זמן מלאות להודעות**.
+- **מגבלת מטמון מסד נתוני המכשיר**, שקובעת כמה היסטוריה נשמרת.
+- **ייצוא חבילות בדיקת טווח**, **ייצוא כל החבילות** ו**ייצוא מסד נתוני צמתים**.
+- **פריסת צמתים** — כמה פרטים כל שורה ברשימת הצמתים מציגה.
+- **הגדרת Wi-Fi עבור mPWRD-OS** — ראו [חיבורים](connections).
+- **סינון הודעות** — מסתיר הודעות נכנסות שמכילות מילים שרשמתם. בלי מילים מוגדרות הוא לא עושה דבר.
+- **AI של המערכת** — מופיע רק במקומות שבהם פונקציות האפליקציה זמינות; ראו [פונקציות האפליקציה](app-functions).
 
-A **Permissions** section sits above **App**, so a user who skipped a permission during
-onboarding can get back to it. **Information** sits below it, with **Show Introduction**,
-**App Notifications**, **System Settings**, **About**, the app version, and **Chirpy Hop**,
-the runner game. **Help & Documentation** closes the screen.
+קטע **הרשאות** נמצא מעל **אפליקציה**, כך שמשתמש שדילג על הרשאה במהלך ההיכרות יכול לחזור אליה. **מידע** נמצא מתחתיו, עם **הצג הכרות**, **התראות אפליקציה**, **הגדרות מערכת**, **אודות**, גרסת האפליקציה, ו-**Chirpy Hop**, משחק הריצה. **עזרה ותיעוד** סוגר את המסך.
 
 ### אודות
 
-**Settings → About** carries the app's own identity rather than the node's, in three sections:
+**הגדרות ← אודות** מציג את הזהות של האפליקציה עצמה ולא של הצומת, בשלושה קטעים:
 
-- **What is MT_SW?** — a short description of the project.
-- **Apps** — opens with **Need Hardware?**, a rotating carousel of popular devices that links out
-  to where to buy one. It also lists the GitHub repository, the running app version, and
-  **Acknowledgements** (see the next section).
-- **Project information** — links to the website, to this documentation, and to the GNU GPL v3
-  license the app is released under.
+- **מה זה MT_SW?** — תיאור קצר של הפרויקט.
+- **אפליקציות** — נפתח עם **צריכים חומרה?**, קרוסלה מתחלפת של מכשירים פופולריים שמקשרת למקום שבו אפשר לקנות אחד. הוא גם מציג את מאגר ה-GitHub, גרסת האפליקציה הפועלת, ו**הכרות** (ראו את הקטע הבא).
+- **מידע על הפרויקט** — קישורים לאתר, לתיעוד הזה, ולרישיון GNU GPL v3 שתחתיו האפליקציה משוחררת.
 
-The footer states the copyright and that the app is free software with no warranty, which you
-may redistribute under the same license.
+הכותרת התחתונה מציינת את זכויות היוצרים ושהאפליקציה היא תוכנה חופשית ללא אחריות, שאפשר להפיץ מחדש לפי אותו רישיון.
 
-### Acknowledgements
+### הכרות
 
-Reached from **About**, this lists every open-source library the app ships, with its license,
-generated at build time by AboutLibraries.
+נפתח מ-**אודות**, ומציג כל ספרייה בקוד פתוח שהאפליקציה כוללת, עם הרישיון שלה, שנוצר בזמן הבנייה על ידי AboutLibraries.
 
-### Troubleshooting remote admin
+### פתרון תקלות בניהול מרוחק
 
-- **"Could not reach node — try again or move closer."** The target may be out of range or offline, or it doesn't list your node's public key as an admin key. Check the **Admin Key** entries on the target node.
-- **"Connect to a radio to administer remote nodes."** Your own node isn't connected. Reconnect it from the [Connections](connections) screen.
-- **Changes not applying** — some settings require a reboot to take effect. Try the Reboot action after saving.
-- **"No confirmation from …"** on **Contacts and favorites.** The acknowledgement can be lost on a busy mesh even when the change applied. These changes are safe to send again.
-- **A node removed from a remote node still shows in an app connected to it.** The remote node's firmware doesn't tell its connected clients about the removal, so they keep showing the removed node.
+- **"לא ניתן להגיע לצומת — נסו שוב או התקרבו."** היעד אולי מחוץ לטווח או לא מחובר, או שהוא לא מציג את המפתח הציבורי של הצומת שלכם כמפתח מנהל. בדקו את הכניסות **מפתח מנהל** בצומת היעד.
+- **"התחברו למכשיר כדי לנהל צמתים מרוחקים."** הצומת שלכם לא מחובר. חברו אותו מחדש ממסך [חיבורים](connections).
+- **השינויים לא נכנסים לתוקף** — חלק מההגדרות דורשות הפעלה מחדש כדי לכנס. נסו את פעולת ההפעלה מחדש אחרי השמירה.
 
-## Related Topics
+## נושאים קשורים
 
-- [Settings — Radio & User](settings-radio-user) — core node and user profile settings
-- [Module configuration reference](https://meshtastic.org/docs/configuration/module) — detailed module docs on meshtastic.org
-- [FAQ](https://meshtastic.org/docs/faq/) — common questions on meshtastic.org
+- [הגדרות — מכשיר ומשתמש](settings-radio-user) — הגדרות הליבה של הצומת ופרופיל המשתמש
+- [מדריך תצורת מודולים](https://meshtastic.org/docs/configuration/module) — תיעוד מפורט למודולים באתר meshtastic.org
+- [שאלות נפוצות](https://meshtastic.org/docs/faq/) — שאלות נפוצות באתר meshtastic.org

@@ -1,6 +1,6 @@
 ---
-title: Getting Started
-parent: User Guide
+title: תחילת העבודה
+parent: מדריך למשתמש
 nav_order: 1
 last_updated: 2026-12-18
 description: First-launch setup — permissions, onboarding flow, and next steps after connecting your node.
@@ -10,108 +10,105 @@ aliases:
   - intro
 ---
 
-# Getting Started
+# תחילת העבודה
 
-This page covers the first-launch flow of the MT_SW Android app, what each permission is for, and how to revisit them later.
+הדף הזה מכסה את זרימת ההפעלה הראשונה של אפליקציית MT_SW לאנדרואיד, מה כל הרשאה מיועדת לו, ואיך לחזור אליהן מאוחר יותר.
 
-## First Launch
+## הפעלה ראשונה
 
-When you open the app for the first time, the app guides you through an introductory flow that configures essential permissions and settings. Complete each step in order or skip it — nothing here is a one-time offer. Every permission can be reviewed and granted later from the **Permissions** section of **Settings** inside the app.
+כשפותחים את האפליקציה בפעם הראשונה, היא מנחה אתכם בזרימת היכרות שמגדירה הרשאות והגדרות חיוניות. השלימו כל שלב לפי הסדר או דלגו עליו — שום דבר כאן אינו הצעה חד-פעמית. כל הרשאה אפשר לבדוק ולאשר מאוחר יותר מהקטע **הרשאות** של **הגדרות** בתוך האפליקציה.
 
-### Welcome Screen
+### מסך ברוכים הבאים
 
-The welcome screen introduces MT_SW with three feature rows:
+מסך ברוכים הבאים מציג את MT_SW בשלוש שורות תכונות:
 
-|                               |                                                                                                                |
-| ----------------------------- | -------------------------------------------------------------------------------------------------------------- |
-| **Stay Connected Anywhere**   | Communicate off-the-grid with your friends and community without cell service.                 |
-| **Create Your Own Networks**  | Easily set up private mesh networks for secure and reliable communication in remote areas.     |
-| **Track and Share Locations** | Share your location in real-time and keep your group coordinated with integrated GPS features. |
+| | |
+|---|---|
+| **הישארו מחוברים בכל מקום** | תקשרו מחוץ לרשת עם חברים וקהילה ללא שירות סלולרי. |
+| **צרו רשתות משלכם** | הקימו בקלות רשתות mesh פרטיות לתקשורת מאובטחת ואמינה באזורים מרוחקים. |
+| **עקבו ושתפו מיקומים** | שתפו את מיקומכם בזמן אמת ושמרו על התיאום של הקבוצה בעזרת תכונות GPS משולבות. |
 
-Tap **Get started** to proceed through the setup flow.
+הקישו על **התחל** כדי להמשיך דרך זרימת ההגדרה.
 
-![Welcome screen](../../assets/screenshots/onboarding_welcome.png)
+![מסך ברוכים הבאים](../../assets/screenshots/onboarding_welcome.png)
 
-## Permissions
+## הרשאות
 
-The app requests several permissions during setup. Each one serves a specific purpose, and some are required for core functionality.
+האפליקציה מבקשת כמה הרשאות במהלך ההגדרה. לכל אחת מטרה מסוימת, וחלקן נדרשות לתפקוד הליבה.
 
-### Bluetooth Permission
+### הרשאת Bluetooth
 
-Bluetooth is the primary connection method between your phone and a MT_SW node. The **Bluetooth** screen shows what the permission buys you:
+Bluetooth היא שיטת החיבור העיקרית בין הטלפון שלכם לצומת mesh. מסך **Bluetooth** מציג מה ההרשאה נותנת לכם:
+- **גילוי** — מציאה וזיהוי של מכשירי MT_SW בסביבתכם.
+- **תצורה** — ניהול אלחוטי של הגדרות המכשיר והערוצים שלכם.
 
-- **Discovery** — find and identify MT_SW devices near you.
-- **Configuration** — wirelessly manage your device settings and channels.
+באנדרואיד 12 ומעלה, אנדרואיד שואל פעם אחת, על **מכשירים בקרבת מקום**, והאישור הזה אחד מכסה גם סריקה וגם חיבור. בלעדיו תצטרכו להשתמש בחיבור USB או TCP במקום. בחומרה בלי Bluetooth LE, ההגדרה מדלגת על המסך הזה.
 
-On Android 12 and newer, Android asks once, for **Nearby devices**, and that one grant covers both scanning and connecting. Without it, you'll need to use USB or TCP connections instead. On hardware with no Bluetooth LE, setup skips this screen.
+### הרשאת מיקום
 
-### Location Permission
+> ℹ️ **הערה:** מיקום אינו נדרש ל-Bluetooth באנדרואיד 12 ומעלה. **אנדרואיד 11 ומטה** מציגים שלב מיקום אחד, במסך Bluetooth, ולא שניים — הגרסאות האלה מתייחסות לסריקת Bluetooth כאל יכולת מיקום, ולכן האפליקציה מבקשת מיקום במקום "מכשירים בקרבת מקום". בקשה כפולה הייתה דוחפת אתכם לנקודה שבה אנדרואיד מפסיק להציג את החלון בכלל (סירוב שני באנדרואיד 11; תיבת "אל תשאל שוב" באנדרואיד 10 ומטה). ב**אנדרואיד 12 ומעלה** השניים נפרדים: "מכשירים בקרבת מקום" מוצהר כ-`neverForLocation`, וסירוב למיקום לא מונע מכם למצוא צומת או להתחבר אליו.
 
-> ℹ️ **Note:** Location is not required for Bluetooth on Android 12 and newer. **Android 11 and older** show one location step, on the Bluetooth screen, rather than two — those releases treat a Bluetooth scan as a location capability, so the app asks for Location instead of "Nearby devices". Asking twice would push you toward the point where Android stops offering the dialog at all (a second denial on Android 11; the "Don't ask again" checkbox on Android 10 and older). On **Android 12 and newer** the two are separate: "Nearby devices" is declared `neverForLocation`, and declining Location does not stop you finding or connecting to a node.
+MT_SW משתמש במיקום שלכם גם ל:
+- הצגת המיקום שלכם במפת ה-mesh
+- חישוב מרחקים לצמתים אחרים
+- שיתוף הקואורדינטות GPS שלכם עם חברי mesh אחרים (אם הופעל)
 
-MT_SW also uses your location for:
+באנדרואיד 12 ומעלה, בחרו **מדויק** כדי לשתף את המיקום שלכם ברשת: הרשאה משוערת עדיין מציגה אתכם במפה, אבל שיתוף מיקום דורש מיקום מדויק.
 
-- Showing your position on the mesh map
-- Calculating distances to other nodes
-- Sharing your GPS coordinates with other mesh members (if enabled)
+אשרו **"בזמן השימוש באפליקציה"**. האפליקציה לא מבקשת מיקום ברקע — `ACCESS_BACKGROUND_LOCATION` לא נמצא במניפסט שלה — ולכן אנדרואיד לא יציע אפשרות "תמיד", ועדכוני המיקום מתרחשים בזמן שהאפליקציה בחזית או מפעילה את השירות שלה בחזית.
 
-On Android 12 and newer, choose **Precise** to share your position with the mesh: an approximate grant still shows you on the map, but position sharing needs precise location.
+סירוב משאיר את שאר האפליקציה פועלת: באנדרואיד 12 ומעלה, Bluetooth לא מושפע ורק מיקום המפה ושיתוף המיקום מבוטלים. באנדרואיד 11 ומטה, סריקת Bluetooth נעצרת גם כן, כי זו ההרשאה שאנדרואיד מגביל אותה אליה — וגם **שירותי מיקום** של המערכת חייבים להיות פעילים כדי שסריקה תחזיר משהו.
 
-Grant **"While using the app"**. The app does not request background location — `ACCESS_BACKGROUND_LOCATION` is not in its manifest — so Android will not offer an "Always" option, and position updates happen while the app is in the foreground or running its foreground service.
+### הרשאת התראות
 
-Declining leaves the rest of the app working: on Android 12 and newer, Bluetooth is unaffected and only the map position and position sharing are disabled. On Android 11 and older, Bluetooth scanning also stops, because that is the permission Android gates it behind — and system **Location Services** must also be switched on for a scan to return anything.
+התראות מעדכנות אתכם על:
+- הודעות נכנסות מערוצים והודעות ישירות
+- צמתים חדשים שמצטרפים ל-mesh
+- סוללה נמוכה בצומת מרוחק
 
-### Notifications Permission
+את העדפות ההתראות אפשר לכוונן מאוחר יותר בהגדרות המערכת של אנדרואיד — האפליקציה יוצרת ערוץ התראות נפרד לכל קטגוריה (ועוד כמה פנימיים, כמו שירות הרקע), כך שאפשר להפעיל או להשתיק כל אחד בנפרד.
 
-Notifications alert you to:
+### הרשאת התראות קריטיות
 
-- Incoming messages from channels and direct messages
-- New nodes joining the mesh
-- Low battery on a remote node
+התראות קריטיות הן התראות בעדיפות גבוהה שעוברות דרך מצב "נא לא להפריע" — להתראות חירום של mesh ולהודעות דחופות.
 
-Notification preferences can be fine-tuned later in Android system settings — the app creates a separate notification channel per category (plus a few internal ones, like the background service), so you can enable or silence them individually.
+שלב זה אינו חלון הרשאה בזמן ריצה. אין חלון אישור/דחייה: הכפתור פותח את דף הגדרות המערכת של אנדרואיד עבור ערוץ **התראות דחופות** של האפליקציה, ושם מפעילים בעצמכם את ההתנהגות שעוברת. הקישו על **הגדר התראות קריטיות** כדי לפתוח את הדף, או על **דלג** כדי להמשיך — אפשר להגיע לאותו דף מאוחר יותר מהגדרות ההתראות של אנדרואיד עבור MT_SW. שלב זה מופיע רק אם אישרתם התראות במסך הקודם — אם דילגתם עליהן או סירבתם להן, ההגדרה מסתיימת שם.
 
-### Critical Alerts Permission
+### בדיקת הרשאות מאוחר יותר
 
-Critical alerts are high-priority notifications that break through Do Not Disturb — for emergency mesh alerts and urgent messages.
+הקטע **הרשאות** של **הגדרות** מסכם איפה כל הרשאה בזמן ריצה עומדת. באנדרואיד 12 ומעלה הוא מציג חמש: **הרשאת מכשירים בקרבת מקום** (Bluetooth), **הרשאת מיקום**, **התראות אפליקציה**, **הרשאת מצלמה** (לסריקת קודי QR של ערוצים, אנשי קשר וקודי חיבור) ו**הרשאת רשת מקומית** (מציאה והגעה לצמתים ברשת ה-Wi-Fi שלכם). בחומרה בלי Bluetooth LE השורה **הרשאת מכשירים בקרבת מקום** לא מוצגת. באנדרואיד 11 ומטה שורה אחת של **הרשאת מיקום** מכסה גם Bluetooth וגם מיקום, כך שיש ארבע. שתי האחרונות לעולם לא מתבקשות בזמן ההגדרה, רק כשתכונה צריכה אותן לראשונה.
 
-This step is not a runtime permission prompt. There is no grant/deny dialog: the button opens the Android system settings page for the app's **Alert notifications** channel, where you turn the breakthrough behavior on yourself. Tap **Configure Critical Alerts** to open that page, or **Skip** to move on — you can reach the same page later from Android's notification settings for MT_SW. This step appears only if you granted notifications on the previous screen — skip or decline them and setup ends there.
+הקטע מציג *הכול מאושר* כשכל ההרשאות ניתנו, *שום דבר לא דורש את תשומת לבכם* כששחלקן מעולם לא התבקשו, ומציין מספר כשאחת נדחתה — ואז הוא מתרחב מעצמו. הקישו על השורה כדי להרחיב או לכווץ אותה בכל עת:
 
-### Reviewing permissions later
+| מצב | מה קורה כשמקישים על השורה |
+|---|---|
+| **מאושר** | פותח את דף המערכת, כדי שתוכלו לבדוק או לבטל |
+| **לא התבקש עדיין** | מבקש אותה |
+| **נדחה — בחרו כדי לאשר** | מסביר לאיזו מטרה ההרשאה, ואז שואל שוב אם מסכימים |
+| **חסום — בחרו כדי לפתוח הגדרות מערכת** | אנדרואיד כבר לא יציג את החלון שלו, ולכן זה פותח את הדף שבו אפשר להפעיל אותה שוב |
+| **לא נדרש בגרסה הזו של אנדרואיד** | כלום — ההרשאה לא קיימת במכשיר שלכם |
+| **משוערת בלבד** | מוצג בשורת המיקום כששיתוף המיקום פעיל ואנדרואיד נותן רק מיקום משוער. שיתוף דורש מיקום מדויק |
 
-The **Permissions** section of **Settings** summarizes where every runtime permission stands. On Android 12 and newer it lists five: **Nearby devices permission** (Bluetooth), **Location permission**, **App Notifications**, **Camera permission** (scanning channel, contact and connect-code QR codes) and **Local network permission** (finding and reaching nodes on your Wi-Fi network). On hardware with no Bluetooth LE the **Nearby devices permission** row is left out. On Android 11 and older a single **Location permission** row covers both Bluetooth and location, so there are four. The last two are never asked for during setup, only when a feature first needs them.
+זה חשוב במיוחד להתראות. אם דחיתם אותן בזמן ההגדרה, השורה הזו היא הדרך חזרה: אנדרואיד מפסיק להציג את החלון אחרי שדחיתם בתקיפות (סירוב שני), ואז השורה הזו עוברת ל**חסום** ושולחת אתכם לדף הגדרות המערכת. חלון ההתראות קיים רק באנדרואיד 13 ומעלה — בגרסאות ישנות יותר ההתראות פעילות כברירת מחדל ומנוהלות מהגדרות אנדרואיד עצמן.
 
-The section reads _All allowed_ when every permission is granted, _Nothing needs your attention_ when some have never been asked for, and names a count when one is denied — in which case it expands itself. Tap the row to expand or collapse it at any time:
+## אחרי ההגדרה
 
-| State                                        | What tapping the row does                                                                                                                           |
-| -------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Allowed**                                  | Opens the system page, so you can review or revoke it                                                                                               |
-| **Not asked yet**                            | Requests it                                                                                                                                         |
-| **Denied — select to allow**                 | Explains what the permission is for, then asks again if you agree                                                                                   |
-| **Blocked — select to open system settings** | Android will no longer show its dialog, so this opens the page where you can turn it back on                                                        |
-| **Not required on this version of Android**  | Nothing — the permission does not exist on your device                                                                                              |
-| **Approximate only**                         | Shown on the location row while position sharing is on and Android grants only approximate location. Sharing needs precise location |
+אחרי שנותנים הרשאות, האפליקציה פותחת את הממשק הראשי. הפעולה הראשונה שלכם צריכה להיות התחברות לצומת mesh — ראו [חיבורים](connections) להוראות מפורטות. צומת שעדיין אין לו אזור LoRa פותח הגדרה מודרכת בפעם הראשונה שמחברים אותו — ראו [אחרי החיבור הראשון](connections#after-your-first-connection).
 
-This matters most for notifications. If you decline them during setup, this row is the way back: Android stops showing the dialog once you have declined firmly (a second denial), at which point this row switches to **Blocked** and sends you to the system settings page instead. The notification prompt exists only on Android 13 and newer — on older versions notifications are on by default and managed from Android's own settings.
+> 💡 **טיפ:** אם דילגתם על הרשאות כלשהן במהלך ההגדרה, פתחו את הקטע **הרשאות** של **הגדרות** באפליקציה. כל הרשאה בזמן ריצה מופיעה שם עם המצב הנוכחי שלה ודרך חזרה אליה — כולל התראות, שהמערכת לא תבקש שוב בעצמה.
 
-## After Setup
+התכונות שואלות גם בהקשר. בלשונית **התחברות**, כרטיס מעל רשימת המכשירים מסביר לאיזו מטרה הרשאת Bluetooth ומציע **הענק הרשאה**; ברגע שאנדרואיד מפסיק לבקש, הכפתור הזה הופך ל**פתח הגדרות**.
 
-After you grant permissions, the app opens the main interface. Your first action should be connecting to a MT_SW node — see [Connections](connections) for detailed instructions. A node that has no LoRa region yet opens a guided setup the first time you connect it — see [After your first connection](connections#after-your-first-connection).
+## ב-Google TV
 
-> 💡 **Tip:** If you skipped any permissions during setup, open the **Permissions** section of **Settings** in the app. Every runtime permission is listed there with its current state and a way back to it — including notifications, which the system will not prompt for a second time on its own.
+האפליקציה מותקנת ב-Google TV ועובדת עם השלט בלבד. ההגדרה מסתיימת אחרי שלב Bluetooth. המיקוד מוצג כטבעת, ורשימות הצמתים וה-אנשי הקשר נפתחות בשורה הראשונה שלהן; **חזור** מתוכן מסך מעביר ללשונית הפעילה, ו**חזור** שני חוזר הביתה. במפה, **בחר** מתחיל לגלול עם ה-D-pad, **בחר** שוב מגדיל, החזקה שלו מקטינה, ו**חזור** יוצא. ב**ערוצים**, לכל ערוץ יש **העבר למעלה**, **העבר למטה** ו**מחק** לצדו.
 
-Features also ask in context. On the **Connect** tab, a card above the device list explains what the Bluetooth permission is for and offers **Grant permission**; once Android stops prompting, that button becomes **Open settings**.
+חדשים לרשתות mesh? [מדריך תחילת העבודה](https://meshtastic.org/docs/getting-started) באתר meshtastic.org מכסה בחירת חומרה, תצורת צומת ראשונית והקמת ה-mesh הראשון שלכם.
 
-## On Google TV
+## נושאים קשורים
 
-The app installs on Google TV and works with only the remote. Setup ends after the Bluetooth step. Focus shows as a ring, and the node and contact lists open on their first row; **Back** from a screen's content moves to the active tab, and a second **Back** goes home. On the map, **Select** starts panning with the D-pad, **Select** again zooms in, holding it zooms out, and **Back** leaves. In **Channels**, each channel has **Move up**, **Move down** and **Delete** beside it.
-
-New to MT_SW? The [getting started guide](https://meshtastic.org/docs/getting-started) on meshtastic.org covers hardware selection, initial node configuration, and your first mesh setup.
-
-## Related Topics
-
-- [Connections](connections) — pair your first node
-- [Messages & Channels](messages-and-channels) — send your first message
-- [Nodes](nodes) — see who else is on your mesh
-- [Map & Waypoints](map-and-waypoints) — view node positions
-- [Settings — Radio & User](settings-radio-user) — configure your node and user profile
+- [חיבורים](connections) — חיבור הצומת הראשון שלכם
+- [הודעות וערוצים](messages-and-channels) — שליחת ההודעה הראשונה שלכם
+- [צמתים](nodes) — לראות מי נוסף נמצא ב-mesh שלכם
+- [מפה ונקודות ציון](map-and-waypoints) — צפייה במיקומי צמתים
+- [הגדרות — מכשיר ומשתמש](settings-radio-user) — הגדרת הצומת ופרופיל המשתמש שלכם

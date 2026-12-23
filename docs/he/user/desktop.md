@@ -1,6 +1,6 @@
 ---
-title: Desktop App
-parent: User Guide
+title: אפליקציית שולחן עבודה
+parent: מדריך למשתמש
 nav_order: 14
 last_updated: 2026-12-22
 description: Install and use the MT_SW Desktop app on Linux, macOS, and Windows — connections, feature parity, and keyboard shortcuts.
@@ -12,124 +12,124 @@ aliases:
   - jvm
 ---
 
-# Desktop App
+# אפליקציית שולחן עבודה
 
-This page covers installing the MT_SW desktop app, connecting a node, and how it differs from Android. The desktop app shares its core codebase with Android via Kotlin Multiplatform, so most features work identically across Linux, macOS, and Windows.
+הדף הזה עוסק בהתקנת אפליקציית שולחן העבודה של MT_SW, בחיבור צומת, ובאופן שבו היא שונה מ-Android. אפליקציית שולחן העבודה חולקת את בסיס הקוד שלה עם Android דרך Kotlin Multiplatform, ולכן רוב התכונות עובדות באותו אופן ב-Linux, ב-macOS וב-Windows.
 
-## Installation
+## התקנה
 
 ### Linux
 
-- Download the `.deb`, `.rpm`, or `.AppImage` package from the [releases page](https://github.com/meshtastic/Meshtastic-Android/releases). Each comes in an x86_64 and an arm64 (aarch64) build.
-- The `.deb` recommends the `fonts-noto-color-emoji` package. Emoji are drawn from the system's fonts, so on a minimal desktop without a color emoji font, such as Raspberry Pi OS, install it or emoji show as boxes. The `.rpm` and `.AppImage` carry no such recommendation.
-- The AppImage carries its own update information, so AppImageUpdate and other zsync-based updaters can update it in place to the latest production release.
-- Or install from Flathub: `flatpak install flathub org.meshtastic.MeshtasticDesktop`
-- Or build from source using `./kotlin run -m desktopApp`
+- הורד את חבילת `.deb`, `.rpm` או `.AppImage` מ[דף השחרורים](https://github.com/meshtastic/Meshtastic-Android/releases). לכל אחת יש בניה ל-x86_64 ול-arm64 (aarch64).
+- חבילת `.deb` ממליצה על החבילה `fonts-noto-color-emoji`. אמוג'י מצוירים מהגופנים של המערכת, ולכן בשולחן עבודה מינימלי בלי גופן אמוג'י צבעוני, כמו Raspberry Pi OS, התקן אותה, אחרת האמוג'י יופיעו כריבועים. ל-`.rpm` ול-`.AppImage` אין המלצה כזו.
+- ל-AppImage יש מידע עדכון משלו, כך ש-AppImageUpdate ומעדכנים אחרים מבוססי zsync יכולים לעדכן אותו במקום לשחרור הייצור האחרון.
+- או התקן מ-Flathub: `flatpak install flathub org.meshtastic.MeshtasticDesktop`
+- או בנה מהקוד המקור באמצעות `./kotlin run -m desktopApp`
 
 ### macOS
 
-- Download the `.dmg` package from the [releases page](https://github.com/meshtastic/Meshtastic-Android/releases). It is built for Apple silicon only.
-- Or build from source
+- הורד את חבילת `.dmg` מ[דף השחרורים](https://github.com/meshtastic/Meshtastic-Android/releases). היא בנויה רק עבור Apple silicon.
+- או בנה מהקוד המקור
 
 ### Windows
 
-- Download the `.msi` or `.exe` installer from the [releases page](https://github.com/meshtastic/Meshtastic-Android/releases). Both are x64 builds.
-- Or build from source
+- הורד את מתקין `.msi` או `.exe` מ[דף השחרורים](https://github.com/meshtastic/Meshtastic-Android/releases). שניהם בניות x64.
+- או בנה מהקוד המקור
 
-## Connecting your node
+## חיבור הצומת שלך
 
-All three transports live on the **Connect** tab, the same as on Android. Pick one with the transport selector. See [Connections](connections) for the full walkthrough.
+שלושת השידורים נמצאים בלשונית **התחברות**, כמו ב-Android. בחר אחד מהם עם בורר השידור. ראה [חיבורים](connections) להסבר המלא.
 
-### USB Serial (Primary)
+### USB סריאלי (עיקרי)
 
-The most reliable connection method on desktop:
+שיטת החיבור האמינה ביותר בשולחן העבודה:
 
-Connect your node by USB, select **USB** in the transport selector, and click the node's serial port in the list. The list refreshes on its own as ports appear and disappear.
+חבר את הצומת שלך ב-USB, בחר **USB** בבורר השידור, ולחץ על יציאה הסריאלית של הצומת ברשימה. הרשימה מתרעננת לבד כשיציאות מופיעות ונעלמות.
 
 ### TCP/IP
 
-For network-connected nodes, select **Network** in the transport selector, then either:
+לצמתים מחוברים לרשת, בחר **רשת** בבורר השידור, ואז אחת מהאפשרויות:
 
-1. Turn on **Scan for network devices** and click a node the scan finds, or
-2. Click **Add device manually…** and enter the node's IP address or hostname and port (default: `4403`).
+1. הפעל **חפש מכשירי רשת** ולחץ על צומת שהסריקה מוצאת, או
+2. לחץ על **הוסף מכשיר ידנית…** והזן את כתובת ה-IP או שם המארח של הצומת ואת היציאה (ברירת מחדל: `4403`).
 
 ### Bluetooth (BLE)
 
-Bluetooth Low Energy is supported on desktop via the [Kable](https://github.com/JuulLabs/kable) library:
+Bluetooth Low Energy נתמך בשולחן העבודה דרך ספריית [Kable](https://github.com/JuulLabs/kable):
 
-1. Ensure your system has a Bluetooth adapter, and select **Bluetooth** in the transport selector.
-2. Click **Scan for Bluetooth devices**, then select your node from the list.
+1. ודא שלמערכת שלך יש מתאם Bluetooth, ובחר **Bluetooth** בבורר השידור.
+2. לחץ על **חפש מכשירי Bluetooth**, ואז בחר את הצומת שלך מהרשימה.
 
-## Feature Parity
+## שוויון תכונות
 
-| Feature                                               | Android | Desktop | Notes                                                                                                                                                                                                                                           |
-| ----------------------------------------------------- | ------- | ------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Messaging                                             | ✓       | ✓       | Full parity                                                                                                                                                                                                                                     |
-| Node List                                             | ✓       | ✓       | Full parity                                                                                                                                                                                                                                     |
-| מפה                                                   | ✓       | ✓       | Interactive MapLibre map, with base map and overlay pickers and custom tile sources. Offline terrain (hillshade and contours) can be downloaded; offline base-map packs and local `.mbtiles` archives cannot |
-| Map layers (`.kml`/`.kmz`/GeoJSON) | ✓       | ✓       | Same layer store and sheet as Android; imported files draw on the desktop map                                                                                                                                                                   |
-| Site Planner                                          | ✓       | ✓       | Computes the coverage estimate in the app and adds it to the map as a layer, as on Android                                                                                                                                                      |
-| הגדרות                                                | ✓       | ✓       | Full parity                                                                                                                                                                                                                                     |
-| Bluetooth (BLE)                    | ✓       | ✓       | Via Kable on desktop                                                                                                                                                                                                                            |
-| Firmware Update                                       | ✓       | ✓       | In-app USB, BLE, and Wi-Fi (ESP32) update work the same as Android. The USB maintenance flow — nRF52/RP2040 factory erase and bootloader upgrade — is Android-only                                           |
-| Notifications                                         | ✓       | ✓       | Native OS notifications                                                                                                                                                                                                                         |
-| Widgets                                               | ✓       | ✗       | Android-only                                                                                                                                                                                                                                    |
-| AI Assistant (Chirpy)              | ✓\*     | ✗       | Google flavor Android only                                                                                                                                                                                                                      |
-| App Functions (system AI)          | ✓†      | ✗       | Google flavor Android only                                                                                                                                                                                                                      |
+| תכונה | Android | שולחן עבודה | הערות |
+|---------|---------|---------|-------|
+| הודעות | ✓ | ✓ | שוויון מלא |
+| רשימת צמתים | ✓ | ✓ | שוויון מלא |
+| מפה | ✓ | ✓ | מפת MapLibre אינטראקטיבית, עם בוררי מפת בסיס ושכבות ומקורות אריחים מותאמים. ניתן להוריד שטח לא מקוון (צללית הרים וקווי גובה); חבילות מפת בסיס לא מקוונות וארכיוני `.mbtiles` מקומיים לא |
+| שכבות מפה (`.kml`/`.kmz`/GeoJSON) | ✓ | ✓ | אותו מאגר שכבות וגיליון כמו ב-Android; קבצים מיובאים מצוירים על מפת שולחן העבודה |
+| מתכנן אתרים | ✓ | ✓ | מחשב את הערכת הכיסוי באפליקציה ומוסיף אותה למפה כשכבה, כמו ב-Android |
+| הגדרות | ✓ | ✓ | שוויון מלא |
+| Bluetooth (BLE) | ✓ | ✓ | דרך Kable בשולחן העבודה |
+| עדכון קושחה | ✓ | ✓ | עדכון USB, BLE ו-Wi-Fi (ESP32) בתוך האפליקציה עובדים באותו אופן כמו ב-Android. תהליך התחזוקה דרך USB — מחיקת מפעל ושדרוג מטען אתחול ל-nRF52/RP2040 — הוא ב-Android בלבד |
+| התראות | ✓ | ✓ | התראות מקוריות של מערכת ההפעלה |
+| ווידג'טים | ✓ | ✗ | ב-Android בלבד |
+| עוזר AI (Chirpy) | ✓* | ✗ | ב-Android בבנייה של Google בלבד |
+| פונקציות האפליקציה (AI של המערכת) | ✓† | ✗ | ב-Android בבנייה של Google בלבד |
 
-\*Chirpy AI requires Android 14+ on Google flavor builds with supported hardware.
+*עוזר Chirpy AI דורש Android 14 ומעלה בבניות Google עם חומרה נתמכת.
 
-†App Functions exposes app actions to the Android system AI on Google flavor builds. See [App Functions](app-functions).
+†פונקציות האפליקציה חושפות פעולות של האפליקציה ל-AI של מערכת Android בבניות Google. ראה [פונקציות האפליקציה](app-functions).
 
-## UI Differences
+## הבדלים בממשק
 
-The desktop app uses the same Compose Multiplatform UI with adaptations for larger screens and desktop interaction.
+אפליקציית שולחן העבודה משתמשת באותו ממשק Compose Multiplatform, עם התאמות למסכים גדולים יותר ולאינטראקציה של שולחן עבודה.
 
-### Keyboard Shortcuts
+### קיצורי מקלדת
 
-Shortcuts use **⌘** (Command) on macOS and **Ctrl** on Windows and Linux. (The Super / Windows key is not bound.)
+הקיצורים משתמשים ב-**⌘** (Command) ב-macOS וב-**Ctrl** ב-Windows וב-Linux. (מקש Super / Windows לא מוגדר.)
 
-| Shortcut     | Action                 |
-| ------------ | ---------------------- |
-| **⌘/Ctrl+Q** | Quit the app           |
-| **⌘/Ctrl+,** | Open Settings          |
-| **⌘/Ctrl+1** | Switch to Messages tab |
-| **⌘/Ctrl+2** | Switch to Nodes tab    |
-| **⌘/Ctrl+3** | Switch to Map tab      |
-| **⌘/Ctrl+4** | Switch to Connect tab  |
-| **⌘/Ctrl+/** | Open About             |
+| קיצור | פעולה |
+|----------|--------|
+| **⌘/Ctrl+Q** | יציאה מהאפליקציה |
+| **⌘/Ctrl+,** | פתיחת הגדרות |
+| **⌘/Ctrl+1** | מעבר ללשונית הודעות |
+| **⌘/Ctrl+2** | מעבר ללשונית צמתים |
+| **⌘/Ctrl+3** | מעבר ללשונית מפה |
+| **⌘/Ctrl+4** | מעבר ללשונית התחברות |
+| **⌘/Ctrl+/** | פתיחת אודות |
 
-### Window & System Tray
+### חלון ומגש המערכת
 
-- **Window resizing** — responsive layout adapts to window dimensions
-- **System tray** — closing the window minimizes to the system tray for background mesh operation, provided the tray icon can be clicked to bring the window back. On Linux that needs a desktop environment with a StatusNotifierItem tray. Where there is no such tray, closing quits the app instead
-- **Tray menu** — right-click the tray icon for **Show MT_SW** or **Quit**. While a node is connected, the menu also shows its name, unread messages and battery level
-- **Unread count** — on macOS, the Dock icon shows how many messages are unread
-- **More windows** — **Window → Open Map in New Window** opens the map in a window of its own, and **Open in panel** at the top of a conversation or a node's details does the same for that screen
-- **Pinned boards** — **Window → Pin board** pins **Telemetry**, **Node Tracker** or **Trace Route** as a small window that stays on top of other apps. Buttons along its top turn **Always on top** off, step the opacity down to 40%, and close it
-- **Remembered layout** — windows and boards that are open when you quit come back where they were at the next start
-- **Sleep** — the computer stays awake during a firmware update, and during a mesh discovery scan that is set to keep the device awake, for as long as the scan screen stays open
-- **Mouse interaction** — hover states and standard desktop navigation
+- **שינוי גודל חלון** — הפריסה הרספונסיבית מתאימה את עצמה למידות החלון
+- **מגש המערכת** — סגירת החלון ממזערת אותו למגש המערכת לפעולת mesh ברקע, בתנאי שאפשר ללחוץ על סמל המגש כדי להחזיר את החלון. ב-Linux זה דורש סביבת שולחן עבודה עם מגש StatusNotifierItem. במקום בלי מגש כזה, סגירה יוצאת מהאפליקציה
+- **תפריט המגש** — לחיצה ימנית על סמל המגש מציגה **הצג את MT_SW** או **יציאה**. כשצומת מחובר, התפריט מציג גם את השם שלו, את ההודעות שלא נקראו ואת רמת הסוללה
+- **מספר לא נקראו** — ב-macOS, סמל ה-Dock מציג כמה הודעות לא נקראו
+- **חלונות נוספים** — **חלון → פתח מפה בחלון חדש** פותח את המפה בחלון משלה, ו**פתח בלוח** בראש שיחה או בפרטי צומת עושה זאת למסך הזה
+- **לוחות מוצמדים** — **חלון → הצמד לוח** מצמיד את **טלמטריה**, **מעקב צמתים** או **מסלול** כחלון קטן שנשאר מעל אפליקציות אחרות. כפתורים לאורך החלק העליון שלו מכבים את **תמיד מעל**, מורידים את האטימות עד 40%, וסוגרים אותו
+- **פריסה שנשמרת** — חלונות ולוחות שפתוחים כשיוצאים חוזרים למקומם בהפעלה הבאה
+- **שינה** — המחשב נשאר ער במהלך עדכון קושחה, ובמהלך סריקת גילוי mesh שמוגדרת לשמור את המכשיר ער, כל עוד מסך הסריקה פתוח
+- **אינטראקציה עם עכבר** — מצבי ריחוף וניווט סטנדרטי של שולחן עבודה
 
-### Notification Preferences
+### העדפות התראות
 
-The desktop app provides in-app toggles for controlling which notifications are shown. Find them in the **App Notifications** section of the Settings screen: **Direct message notifications**, **New node notifications**, **Low battery notifications**, **Reaction notifications**, and **Waypoint notifications**.
+אפליקציית שולחן העבודה מספקת מתגים בתוך האפליקציה לשליטה במה שמוצג בהתראות. מצא אותם בקטע **התראות של האפליקציה** במסך ההגדרות: **התראות הודעה ישירה**, **התראות צומת חדש**, **התראות סוללה חלשה**, **התראות תגובה**, **התראות נקודת ציון**, **שומר הצמתים (צומת שותק)**, **התראות התרעה** (הודעות עם הפעמון), **הודעות מהמכשיר** ו**התראות עדכון**.
 
-## Built-in Documentation Browser
+## דפדפן התיעוד המובנה
 
-The desktop app includes a built-in documentation browser for quick access to help content without leaving the app.
+אפליקציית שולחן העבודה כוללת דפדפן תיעוד מובנה, לגישה מהירה לתוכן עזרה בלי לצאת מהאפליקציה.
 
-![Docs browser with table of contents](../../assets/screenshots/docs-browser_toc.png)
+![דפדפן התיעוד עם תוכן עניינים](../../assets/screenshots/docs-browser_toc.png)
 
-The browser searches page titles and keywords across all documentation:
+הדפדפן מחפש בכותרות העמודים ובמילות המפתח בכל התיעוד:
 
-![Searching the docs browser](../../assets/screenshots/docs-browser_search.png)
+![חיפוש בדפדפן התיעוד](../../assets/screenshots/docs-browser_search.png)
 
-Individual doc pages render with full formatting:
+עמודי תיעוד בודדים מוצגים עם עיצוב מלא:
 
-![A documentation page](../../assets/screenshots/docs-browser_page.png)
+![עמוד תיעוד](../../assets/screenshots/docs-browser_page.png)
 
-## Building from Source
+## בנייה מהקוד המקור
 
 ```shell
 git clone https://github.com/meshtastic/Meshtastic-Android.git
@@ -137,25 +137,24 @@ cd Meshtastic-Android
 ./kotlin run -m desktopApp
 ```
 
-Requirements:
+דרישות:
+- אין מה להתקין עבור ה-JDK: עטיפת `./kotlin` מורידה את Kotlin Toolchain ומספקת JDK משלה
+- אין צורך ב-Android SDK לבניות של שולחן עבודה בלבד
 
-- Nothing to install for the JDK: the `./kotlin` wrapper downloads the Kotlin Toolchain and provisions its own JDK
-- No Android SDK required for desktop-only builds
+## מגבלות ידועות
 
-## Known Limitations
+- הורדות חבילות מפת בסיס לא מקוונות וארכיוני `.mbtiles` מקומיים לא זמינות בשולחן העבודה. שטח לא מקוון זמין — ראה [מפה ונקודות ציון](map-and-waypoints).
+- ייבוא שכבות `.kml`/`.kmz`/GeoJSON עובד — ראה [מפה
+  ונקודות ציון](map-and-waypoints#map-layers). מקורות אריחי רשת מותאמים עובדים
+  גם הם — ראה [מפה ונקודות ציון](map-and-waypoints#adding-your-own-tile-source)
+- תהליך התחזוקה דרך USB — מחיקת מפעל ושדרוג מטען אתחול ל-nRF52/RP2040 —
+  הוא ב-Android בלבד, ואפליקציית שולחן העבודה לא מציעה אותו. השתמש ב-[Web Flasher](https://flasher.meshtastic.org) במקום
+- חלק מהתכונות הייחודיות ל-Android (ווידג'טים, ערוצי התראות מסוימים) לא זמינות
+- הביצועים עשויים להשתנות בחומרה חלשה שמריצה Compose Desktop. האפליקציה עשויה להשתמש עד 90% מזיכרון ה-RAM של המחשב לערימה שלה (המודל של העוזר והמפות צריכים מקום); ה-JVM לוקח רק את מה שהוא באמת משתמש בו
+- קשירת BLE (bonding) לא נתמכת בשולחן העבודה (הצימוד עובד בלי קשירה)
 
-- Offline base-map downloads and local `.mbtiles` archives are not available on desktop. Offline terrain is — see [Map & Waypoints](map-and-waypoints).
-- `.kml`/`.kmz`/GeoJSON layer import works — see
-  [Map & Waypoints](map-and-waypoints#map-layers). Custom network tile sources work
-  too — see [Map & Waypoints](map-and-waypoints#adding-your-own-tile-source)
-- The USB maintenance flow — nRF52/RP2040 factory erase and bootloader upgrade — is Android-only, and the
-  desktop app does not offer it. Use the [Web Flasher](https://flasher.meshtastic.org) instead
-- Some Android-specific features (widgets, specific notification channels) are unavailable
-- Performance may vary on low-spec hardware running Compose Desktop. The JVM sizes the heap itself, at most a quarter of the machine's RAM, so a small board gets a small heap and a large mesh slows it down
-- BLE bonding is not supported on desktop (pairing works without bonding)
+## נושאים קשורים
 
-## Related Topics
-
-- [Connections](connections) — connection methods overview
-- [Firmware Updates](firmware) — in-app USB, BLE, and Wi-Fi update all work the same as on Android
-- [Map & Waypoints](map-and-waypoints) — base maps, layers, custom tile sources, and what the desktop map does not do
+- [חיבורים](connections) — סקירת שיטות החיבור
+- [עדכוני קושחה](firmware) — עדכון USB, BLE ו-Wi-Fi בתוך האפליקציה עובדים כמו ב-Android
+- [מפה ונקודות ציון](map-and-waypoints) — מפות בסיס, שכבות, מקורות אריחים מותאמים, ומה מפת שולחן העבודה לא עושה

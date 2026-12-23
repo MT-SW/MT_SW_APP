@@ -1,6 +1,6 @@
 ---
-title: Notifications
-parent: User Guide
+title: התראות
+parent: מדריך למשתמש
 nav_order: 18
 last_updated: 2026-12-22
 description: What each MT_SW notification is for, how to silence one kind without the others, and what you can do from a message notification or a watch.
@@ -11,68 +11,75 @@ aliases:
   - smartwatch
 ---
 
-# Notifications
+# התראות
 
-MT_SW posts a notification when something on the mesh needs you while the app is out of sight: a message, a new node, a low battery, or a notice from your node. Each kind is its own Android notification category, so you can silence one and keep the rest.
+MT_SW שולח התראה כשמשהו ב-mesh דורש את תשומת ליבך בזמן שהאפליקציה לא בעין: הודעה, צומת חדש, סוללה חלשה, או הודעה מהצומת שלך. כל סוג הוא קטגוריית התראה נפרדת ב-Android, כך שאפשר להשתיק אחד ולהשאיר את השאר.
 
-## Notification categories
+## קטגוריות התראות
 
-To see the categories, tap **App Notifications** in the **Information** section of **Settings**. It opens Android's notification settings for MT_SW, where the categories sit in three groups.
+כדי לראות את הקטגוריות, הקש על **התראות של האפליקציה** בקטע **מידע** של **הגדרות**. הוא פותח את הגדרות ההתראות של Android עבור MT_SW, שבהן הקטגוריות מסודרות בשלוש קבוצות.
 
-| Group  | Category                                                      | Posted for                                                                      | Tapping it opens                                          |
-| ------ | ------------------------------------------------------------- | ------------------------------------------------------------------------------- | --------------------------------------------------------- |
-| הודעות | Direct message notifications                                  | A message sent directly to you                                                  | The conversation                                          |
-| הודעות | Broadcast message notifications                               | A message on one of your channels                                               | The channel                                               |
-| הודעות | Reaction notifications                                        | An emoji reaction to a message in one of your conversations                     | The conversation                                          |
-| הודעות | Waypoint notifications                                        | A waypoint shared on the mesh, or a geofence crossing                           | The waypoint on the map                                   |
-| הודעות | התראות                                                        | A critical alert from a node                                                    | The conversation                                          |
-| Mesh   | New node notifications                                        | A node heard for the first time                                                 | The node's details, or the node list when several are new |
-| Mesh   | Mesh invitation notifications                                 | An invitation to join a nearby mesh                                             | Local Mesh Discovery                                      |
-| Mesh   | Low battery notifications (favorite nodes) | A favorite node's battery running low                                           | The node's details                                        |
-| Device | התראות שירות                                                  | The connection to your node while the app runs in the background                | The app                                                   |
-| Device | Low battery notifications                                     | Your node's battery running low                                                 | The node's details                                        |
-| Device | Radio notifications                                           | Notices from your node, such as key verification requests and security warnings | The app                                                   |
-| Device | Update and connection notifications                           | A firmware update for your node, or a problem reconnecting to it                | Firmware update, or Connections                           |
+ב-iPhone/iPad השורה הזו נקראת **התראות (בהגדרות iPhone)** ופותחת את דף האפליקציה בהגדרות ה-iPhone. שם יש את הגדרות ההתראות של המערכת (צליל, באנרים, תג, מסך נעילה) ואת המתגים לקביעה אילו אירועים מציגים התראה: הודעה ישירה, צמתים חדשים, סוללה חלשה, תגובות, נקודות ציון וצליל כשהאפליקציה פתוחה. שינוי בהגדרות ה-iPhone פועל מיד, ושינויים שהאפליקציה עצמה עושה (למשל כיבוי אוטומטי של התראות צמתים חדשים באירוע) מופיעים שם.
 
-By default, direct messages, alerts and notices from your node pop up on screen, mesh invitations and the service notification arrive without a sound, and the rest make a sound. Android keeps whatever you change on a category, and the app cannot change it back.
+| קבוצה | קטגוריה | נשלחת עבור | לחיצה עליה פותחת |
+|---|---|---|---|
+| הודעות | התראות הודעה ישירה | הודעה שנשלחה אליך ישירות | השיחה |
+| הודעות | התראות הודעת שידור | הודעה באחד הערוצים שלך | הערוץ |
+| הודעות | התראות תגובה | תגובת אמוג'י להודעה באחת מהשיחות שלך | השיחה |
+| הודעות | התראות נקודת ציון | נקודת ציון ששותפה ב-mesh, או חציית גבול גיאופנס | נקודת הציון במפה |
+| הודעות | התראות התרעה | התרעה קריטית מצומת | השיחה |
+| Mesh | התראות צומת חדש | צומת שנשמע לראשונה | הפרטים של הצומת, או רשימת הצמתים כשכמה חדשים |
+| Mesh | שומר הצמתים | צומת ששותק יותר מהזמן שהוגדר לו בשומר | הפרטים של הצומת |
+| Mesh | התראות הזמנה ל-mesh | הזמנה להצטרף ל-mesh סמוך | גילוי mesh מקומי |
+| Mesh | התראות סוללה חלשה (צמתים מועדפים) | סוללה חלשה של צומת מועדף | הפרטים של הצומת |
+| מכשיר | התראות שירות | החיבור לצומת שלך כשהאפליקציה רצה ברקע | האפליקציה |
+| מכשיר | התראות סוללה חלשה | סוללה חלשה בצומת שלך | הפרטים של הצומת |
+| מכשיר | התראות מכשיר | הודעות מהצומת שלך, כמו בקשות לאימות מפתח ואזהרות אבטחה | האפליקציה |
+| מכשיר | התראות עדכון וחיבור | עדכון קושחה לצומת שלך, או בעיה בחיבור מחדש אליו | עדכון קושחה, או חיבורים |
 
-Alert notifications play an alarm sound. To let them through Do Not Disturb as well, open the category and allow it to override Do Not Disturb, which is the step [Getting Started](onboarding#critical-alerts-permission) offers during setup.
+כברירת מחדל, הודעות ישירות, התרעות והודעות מהצומת שלך קופצות על המסך, הזמנות mesh וההתראה של השירות מגיעות בלי צליל, והשאר משמיעות צליל. Android שומר כל שינוי שתעשה בקטגוריה, והאפליקציה לא יכולה להחזיר אותו.
 
-New nodes share one notification, which counts them and lists the newest five. It alerts at most once every 15 minutes and updates without a sound in between.
+התראות התרעה משמיעות צליל אזעקה. כדי שיעברו גם במצב "אל תפריע", פתח את הקטגוריה ואשר לה לעקוף את "אל תפריע", וזה השלב ש[התחלה](onboarding#critical-alerts-permission) מציעה בהגדרה הראשונית.
 
-The service notification stays in the shade while MT_SW is connected in the background. It shows the connection state, and also shows progress while a firmware update or a preset scan runs. On Android 16 and newer you can turn it into a [Live Update](connections#live-update) that shows your mesh or one node in the status bar and in this notification, with a **Stop Live Update** action to end it.
+צמתים חדשים חולקים התראה אחת, שסופרת אותם ומציגה את החמישה החדשים ביותר. היא מתריעה לכל היותר פעם ב-15 דקות, ומתעדכנת בלי צליל בין לבין.
 
-On a TV the app disconnects from your node when you leave it, once any firmware update or preset scan has finished, and reconnects when you open it again.
+התראת השירות נשארת במגירת ההתראות כל זמן ש-MT_SW מחובר ברקע. היא מציגה את מצב החיבור, וגם את ההתקדמות בזמן עדכון קושחה או סריקת הגדרות מוכנות. ב-Android 16 ומעלה אפשר להפוך אותה ל[התראה מותאמת](connections#adaptive-notifications) שמציגה את ה-mesh שלך או צומת אחד בשורת המצב.
 
-> ℹ️ **Note:** The Desktop app has no notification categories. It switches notifications from its own settings instead, described in [Notification Preferences](desktop#notification-preferences).
+בטלוויזיה האפליקציה מתנתקת מהצומת שלך כשיוצאים ממנה, אחרי שכל עדכון קושחה או סריקת הגדרות מוכנות הסתיים, ומתחברת מחדש כשפותחים אותה שוב.
 
-## When a message notifies you
+> ℹ️ **הערה:** לאפליקציית המחשב אין קטגוריות התראות. במקום זה היא מפעילה ומכבה התראות מההגדרות שלה, כמתואר ב[העדפות התראות](desktop#notification-preferences).
 
-One notification collects each conversation's recent messages. Whether a new message adds to it depends on where you are:
+## מתי הודעה מתריעה לך
 
-- **Reading that conversation:** nothing is posted, since the message is already on screen.
-- **In the app, on another screen:** the notification updates without a sound.
-- **Anywhere else:** the notification updates and alerts you as its category is set to.
+התראה אחת אוספת את ההודעות האחרונות של כל שיחה. האם הודעה חדשה מוסיפה לה תלוי איפה אתה נמצא:
 
-Muting a conversation or a channel stops its notifications, except for a message that mentions you. Muting a node stops its notifications even when it mentions you. How to mute is in [Messages & Channels](messages-and-channels). A critical alert still alerts you while you are reading its conversation, and only muting silences it. A channel muted on the radio is silenced on the phone too, except for a critical alert or a message that mentions you.
+- **קורא את השיחה הזו:** לא נשלח כלום, כי ההודעה כבר על המסך.
+- **באפליקציה, במסך אחר:** ההתראה מתעדכנת בלי צליל.
+- **בכל מקום אחר:** ההתראה מתעדכנת ומתריעה לך לפי הגדרת הקטגוריה.
 
-## Acting from a notification
+השתקת שיחה או ערוץ עוצרת את ההתראות שלו, חוץ מהודעה שמזכירה אותך. השתקת צומת עוצרת את ההתראות שלו גם כשהוא מזכיר אותך. איך להשתיק מוסבר ב[הודעות וערוצים](messages-and-channels). התרעה קריטית עדיין מתריעה לך כשאתה קורא את השיחה שלה, ורק השתקה משתיקה אותה. ערוץ שהושתק במכשיר מושתק גם בטלפון, חוץ מהתרעה קריטית או הודעה שמזכירה אותך.
 
-A message notification has three actions:
+## פעולות מתוך התראה
 
-- **Reply** sends a message to that conversation without opening the app. The notification then updates to show your reply.
-- **Mark as read** clears the conversation's unread count and dismisses the notification.
-- **👍** reacts to the newest message with a thumbs-up.
+להודעה יש שלוש פעולות:
 
-On Android 11 and newer, a message notification can also open as a floating bubble, described in [Conversation Bubbles](messages-and-channels#conversation-bubbles).
+- **השב** שולח הודעה לאותה שיחה בלי לפתוח את האפליקציה. ההתראה מתעדכנת ומציגה את התשובה שלך.
+- **סמן כנקרא** מאפס את מספר ההודעות שלא נקראו בשיחה ומסיר את ההתראה.
+- **👍** מגיב להודעה החדשה ביותר באגודל כלפי מעלה.
 
-## On a watch
+ב-Android 11 ומעלה, התראת הודעה יכולה גם להיפתח כבועה צפה, כמתואר ב[בועות שיחה](messages-and-channels#conversation-bubbles).
 
-A Wear OS watch paired with your phone shows every MT_SW notification except the service notification, which Android keeps on the phone because it never goes away. A message notification keeps its actions on the watch, and **Reply** there can offer suggested replies. The watch's own notification settings decide whether MT_SW appears on it at all.
+## בשעון
 
-## Related Topics
+שעון Wear OS שמחובר לטלפון שלך מציג כל התראה של MT_SW, חוץ מהתראת השירות, שאנדרואיד משאיר בטלפון כי היא לעולם לא נעלמת. התראת הודעה שומרת את הפעולות שלה בשעון, וה**השב** שם יכול להציע תשובות מוצעות. הגדרות ההתראות של השעון עצמו קובעות אם MT_SW מופיע עליו בכלל.
 
-- [Messages & Channels](messages-and-channels) — muting conversations and nodes, bubbles, and message states
-- [Getting Started](onboarding) — the notification and critical alert steps of setup
-- [Firmware Updates](firmware) — the screen an update notification opens
-- [Local Mesh Discovery](discovery) — what a mesh invitation offers
+## התראות בדיקה
+
+בהגדרות (במחשב ובטלפון) יש שלושה כפתורי בדיקה: "בדיקת אזעקה (SOS)", "בדיקת הודעה מהמכשיר" ו"בדיקת התראה לצומת חדש". הם מציגים מיד איך ההתראות האלה נראות ואם הן מגיעות בכלל, בלי לחכות לאירוע אמיתי. סוג שכבוי בהגדרות לא מגיע גם כבדיקה. בדיקת שומר הצמתים נמצאת בפרטי הצומת.
+
+## נושאים קשורים
+
+- [הודעות וערוצים](messages-and-channels) — השתקת שיחות וצמתים, בועות ומצבי הודעה
+- [התחלה](onboarding) — שלבי ההתראות וההתרעות הקריטיות בהגדרה
+- [עדכוני קושחה](firmware) — המסך שפותחת התראת עדכון
+- [גילוי mesh מקומי](discovery) — מה הזמנת mesh מציעה

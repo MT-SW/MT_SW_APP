@@ -1,9 +1,9 @@
 ---
-title: Connections
-parent: User Guide
+title: חיבורים
+parent: מדריך למשתמש
 nav_order: 2
 last_updated: 2026-12-18
-description: Connect your phone, desktop or browser to a MT_SW node over Bluetooth, USB, TCP/IP or WebSocket.
+description: Connect your phone, desktop or browser to a mesh node over Bluetooth, USB, TCP/IP or WebSocket.
 aliases:
   - bluetooth
   - usb
@@ -12,258 +12,257 @@ aliases:
   - pairing
 ---
 
-# Connections
+# חיבורים
 
-MT_SW supports multiple transport methods to communicate between your phone or desktop and a node.
+MT_SW תומך בכמה שיטות תקשורת, כדי שהטלפון או המחשב שלך יוכלו לתקשר עם צומת.
 
 ## Bluetooth (BLE)
 
-Bluetooth Low Energy is the default and most common connection method on Android.
+Bluetooth Low Energy היא שיטת החיבור ברירת המחדל והנפוצה ביותר ב-Android.
 
-### Pairing a Radio
+### צימוד מכשיר
 
-1. Power on your node. Most nodes advertise over Bluetooth as soon as they boot, so there is no pairing mode to enter. Nodes with a color touchscreen ship with Bluetooth switched off, so turn it on from the node's own on-screen menu first.
-2. Open the app and navigate to the **Connect** tab.
-3. Tap **Scan for Bluetooth devices**. Nearby MT_SW nodes appear in the list.
-4. Select your node from the list.
-5. Android asks you to pair. If your node has a screen, it shows a six-digit PIN. Type that into the Android dialog. If your node has no screen, the PIN is `123456`.
+1. הפעל את הצומת שלך. רוב הצמתים מפרסמים את עצמם דרך Bluetooth ברגע שהם עולים, כך שאין מצב צימוד שצריך להפעיל. צמתים עם מסך מגע צבעוני נשלחים עם Bluetooth כבוי, לכן הפעל אותו תחילה מתפריט המסך של הצומת עצמו.
+2. פתח את האפליקציה ועבור ללשונית **התחברות**.
+3. הקש על **חפש מכשירי Bluetooth**. צמתים סמוכים מופיעים ברשימה.
+4. בחר את הצומת שלך מהרשימה.
+5. Android יבקש ממך לצמד. אם לצומת שלך יש מסך, הוא יציג קוד PIN בן שש ספרות. הקלד אותו בחלון של Android. אם לצומת אין מסך, קוד ה-PIN הוא `123456`.
 
-![Scanning for Bluetooth devices, with a discovered node in the list](../../assets/screenshots/connections_bluetooth_scan.png)
+![סריקת מכשירי Bluetooth, עם צומת שנמצא ברשימה](../../assets/screenshots/connections_bluetooth_scan.png)
 
-### Connecting from a QR code or NFC tag
+### התחברות מקוד QR או מתג NFC
 
-Some nodes come with a connect code, printed on a label or shown on the node's screen. Scan it with your phone's camera, or open the floating button on the **Connect** tab, tap **Scan Connect Code QR Code** and point it at the code. The same button takes the link pasted as a URL. A code can also come from an NFC tag: hold the phone to a tag holding the `meshtastic://meshtastic/connections` form of the link, or pick **Scan Connect Code NFC** from the button first. The app asks whether to connect and shows the node's address, plus its pairing PIN when the code has one. Tap **Connect** and the app copies the PIN and pairs. Up to Android 16 the app enters the PIN for you, and if Android refuses that, the pairing dialog asks instead; on Android 17 the pairing dialog asks, and you paste it.
+לחלק מהצמתים יש קוד חיבור, מודפס על מדבקה או מוצג על מסך הצומת. סרוק אותו במצלמת הטלפון, או פתח את הכפתור הצף בלשונית **התחברות**, הקש על **סרוק קוד QR לחיבור** וכוון אותו לקוד. אותו כפתור מקבל גם קישור שהודבק ככתובת URL. קוד יכול להגיע גם מתג NFC: החזק את הטלפון לתג שמכיל את הקישור בצורה `meshtastic://meshtastic/connections`, או בחר קודם **סרוק קוד חיבור NFC** מהכפתור. האפליקציה שואלת אם להתחבר ומציגה את כתובת הצומת, וגם את קוד ה-PIN לצימוד, אם יש כזה בקוד. הקש על **התחבר** והאפליקציה מעתיקה את קוד ה-PIN ומבצעת צימוד. עד Android 16 האפליקציה מזינה את קוד ה-PIN בעצמה, ואם Android מסרב לכך, חלון הצימוד יבקש אותו במקום. ב-Android 17 חלון הצימוד מבקש את הקוד, ואתה מדביק אותו. אפשרות של MT_SW: אם הפעלת את תפריט הייבוא בשורה העליונה (הגדרות, תכונות MT_SW), אותו תפריט מופיע ככפתור הפלוס בראש הלשונית **התחברות**, במקום הכפתור הצף. ב-iPhone/iPad התפריט סורק עם המצלמה (iOS מבקש הרשאה למצלמה) או מקבל את הקישור ככתובת URL; תגי NFC אינם זמינים שם.
 
-A scanned code that isn't a MT_SW connect code, or one with an address the app can't use, shows "That code isn't a MT_SW connect code." and connects to nothing. A network address needs a host, and a USB address needs a port name. A PIN in the code that isn't six digits from 100000 to 999999 (so no leading zero) is ignored, and pairing asks for it as usual.
+קוד סרוק שאינו קוד חיבור של רשת mesh, או קוד עם כתובת שהאפליקציה לא יכולה להשתמש בה, מציג את ההודעה "הקוד הזה אינו קוד חיבור של mesh." ולא מתחבר לשום דבר. כתובת רשת צריכה מארח, וכתובת USB צריכה שם יציאה. קוד PIN בקוד שאינו שש ספרות בין 100000 ל-999999 (כלומר בלי אפס מוביל) מתעלם ממנו, והצימוד מבקש אותו כרגיל.
 
-To make a connect code for the node you are connected to, tap **Print label** on the connection card. It prints a connect label on a Niimbot D110 or B1 label printer, the same way a [contact prints as a name tag](nodes#printing-a-name-tag), with the node's names beside the code under a SCAN TO CONNECT band on every label length. The bottom line says how scanning connects (Bluetooth, Wi-Fi or Ethernet, with "PIN" when the code carries one) and adds the node ID where it fits; a B1's card has the node ID on a line of its own. The button appears on an Android phone with Bluetooth, for a node connected over Bluetooth or the network; a USB connection has no code to share.
+כדי ליצור קוד חיבור לצומת שאתה מחובר אליו, הקש על **הדפס מדבקה** בכרטיס החיבור. הוא מדפיס מדבקת חיבור במדפסת מדבקות Niimbot D110 או B1, באותו אופן שבו [איש קשר מודפס כתג שם](nodes#printing-a-name-tag), עם שמות הצומת ליד הקוד, תחת פס SCAN TO CONNECT בכל אורך מדבקה. השורה התחתונה מסבירה איך הסריקה מתחברת (Bluetooth, Wi-Fi או Ethernet, עם "PIN" כשיש בקוד קוד PIN) ומוסיפה את מזהה הצומת במקום שמתאים; בכרטיס של B1 מזהה הצומת נמצא בשורה משלו. הכפתור מופיע בטלפון Android עם Bluetooth, עבור צומת מחובר דרך Bluetooth או רשת; לחיבור USB אין קוד לשתף.
 
-> 🔒 **Security:** When the node is connected over Bluetooth and pairs with a fixed PIN from 100000 to 999999, the code carries that PIN, and anyone who scans the label can pair with the node. Turn off **Include the pairing PIN** in the print sheet to print the address alone. The PIN is never printed as text, and the app never sets or changes it. A node connected over the network, or one that pairs with a random PIN or none, gets a code with no PIN.
+> 🔒 **אבטחה:** כאשר הצומת מחובר דרך Bluetooth ומצמיד עם קוד PIN קבוע בין 100000 ל-999999, הקוד נושא את ה-PIN הזה, וכל מי שסורק את המדבקה יכול לצמד עם הצומת. כבה את **כלול את קוד ה-PIN לצימוד** בגיליון ההדפסה, כדי להדפיס את הכתובת בלבד. ה-PIN לעולם לא מודפס כטקסט, והאפליקציה לעולם לא מגדירה או משנה אותו. צומת מחובר דרך הרשת, או צומת שמצמד עם קוד PIN אקראי או בלי קוד, מקבל קוד בלי PIN.
 
-To change the pairing method, or to turn Bluetooth on for a node that ships with it off, open **Settings → Device configuration → Bluetooth**. See [Settings — Radio & User](settings-radio-user). For more information, see [Bluetooth configuration](https://meshtastic.org/docs/configuration/radio/bluetooth) on meshtastic.org.
+כדי לשנות את שיטת הצימוד, או להפעיל Bluetooth לצומת שמגיע עם הפונקציה כבויה, פתח **הגדרות → תצורת מכשיר → Bluetooth**. ראה [הגדרות — מכשיר ומשתמש](settings-radio-user). למידע נוסף, ראה [הגדרות Bluetooth](https://meshtastic.org/docs/configuration/radio/bluetooth) באתר meshtastic.org.
 
-Use the transport selector — a segmented button row below the connection card — to switch between the Bluetooth, Network, and USB transports (one is active at a time):
+השתמש בבורר השידור — שורת כפתורים מחולקת מתחת לכרטיס החיבור — כדי לעבור בין השידורים Bluetooth, רשת ו-USB (פעיל אחד בכל רגע):
 
-![Connections screen with the transport selector showing Bluetooth, Network, and USB](../../assets/screenshots/connections_transport_filters.png)
+![מסך החיבורים עם בורר השידור שמציג Bluetooth, רשת ו-USB](../../assets/screenshots/connections_transport_filters.png)
 
-On hardware with no Bluetooth LE the selector leaves out **Bluetooth**, and on hardware with no USB host it leaves out **USB**. With **Network** as the only transport left, the selector is hidden.
+בחומרה בלי Bluetooth LE הבורר משמיט את **Bluetooth**, ובחומרה בלי מארח USB הוא משמיט את **USB**. כשנשאר רק **רשת** כשידור זמין, הבורר מוסתר.
 
-> 💡 **Tip:** If your node doesn't appear, check that it isn't already connected to another phone, or out of range.
+> 💡 **טיפ:** אם הצומת שלך לא מופיע, בדוק שהוא לא מחובר כבר לטלפון אחר, ושהוא נמצא בטווח.
 
-The screen names anything on the app's side that is blocking a scan, with the fix attached:
+המסך מציין כל דבר בצד האפליקציה שחוסם סריקה, יחד עם הפתרון:
 
-| What you see                                                | What it means                                                                                                                                                              |
-| ----------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| A card asking for **Nearby devices**                        | The permission has not been granted. **Grant permission** requests it; once Android stops prompting, the button becomes **Open settings**. |
-| **Bluetooth is off**                                        | The adapter is disabled — the card opens Bluetooth settings.                                                                                               |
-| **Bluetooth scanning also needs location services**         | Android 11 and older only: the permission is held but the system location toggle is off.                                                   |
-| No card, and **No Bluetooth devices seen** under the header | Nothing on this side is blocking the scan. The node is out of range, off, or already connected elsewhere.                                  |
+| מה אתה רואה | מה זה אומר |
+|---|---|
+| כרטיס שמבקש **מכשירים קרובים** | ההרשאה לא ניתנה. **הענק הרשאה** מבקש אותה; כש-Android מפסיק לשאול, הכפתור הופך ל-**פתח הגדרות**. |
+| **Bluetooth כבוי** | המתאם כבוי — הכרטיס פותח את הגדרות Bluetooth. |
+| **סריקת Bluetooth דורשת גם שירותי מיקום** | רק Android 11 ומטה: ההרשאה ניתנה, אבל מתג המיקום של המערכת כבוי. |
+| אין כרטיס, ו-**לא נראו מכשירי Bluetooth** מתחת לכותרת | שום דבר בצד הזה לא חוסם את הסריקה. הצומת מחוץ לטווח, כבוי, או מחובר כבר למקום אחר. |
 
-The explanation lives in that card, not in the scan control: tapping **Scan for Bluetooth devices** after you have declined once asks Android again directly.
+ההסבר נמצא בכרטיס הזה, לא בכפתור הסריקה: הקשה על **חפש מכשירי Bluetooth** אחרי שסירבת פעם אחת שואלת את Android שוב ישירות.
 
-### Connection Status
+### מצב החיבור
 
-The **Connect** tab icon in the navigation bar shows the connection state by color:
+הסמל של הלשונית **התחברות** בשורת הניווט מראה את מצב החיבור לפי צבע:
 
-| Icon | State           | תיאור                                                                                                                                 |
-| ---- | --------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| 🟢   | Connected       | Active link to the node. The badge shows the transport in use: Bluetooth, Wi-Fi, or USB               |
-| 🟠   | Connecting      | Connecting, loading the node's config and node list, or reconnecting after a drop with a countdown to the next attempt                |
-| 🔴   | מנותק           | No active connection, or the app stopped trying after a failure. Tap **Connect** to try again                         |
-| 🟡   | מכשיר במצב שינה | A power-saving node dropped its Bluetooth link to sleep. The app is waiting for it to wake and reconnect, not failing |
+| סמל | מצב | תיאור |
+|------|-------|-------------|
+| 🟢 | מחובר | קישור פעיל לצומת. התג מראה את השידור בשימוש: Bluetooth, Wi-Fi או USB |
+| 🟠 | מתחבר | מתחבר, טוען את הגדרות הצומת ואת רשימת הצמתים, או מתחבר מחדש אחרי ניתוק עם ספירה לאחור עד הניסיון הבא |
+| 🔴 | מנותק | אין חיבור פעיל, או שהאפליקציה הפסיקה לנסות אחרי כשל. הקש על **התחבר** כדי לנסות שוב |
+| 🟡 | המכשיר ישן | צומת שחוסך אנרגיה ניתק את קישור ה-Bluetooth שלו כדי לישון. האפליקציה ממתינה שיתעורר ויתחבר מחדש, היא לא נכשלת |
 
-These are the four states the app models. "Device sleeping" is normal on power-saving configurations and needs no action.
+אלה ארבעת המצבים שהאפליקציה מודלת. "המכשיר ישן" הוא מצב רגיל בהגדרות חיסכון באנרגיה ואינו דורש פעולה.
 
-When connecting, a status indicator shows the current connection state — tap **Stop Connecting** to abandon the attempt:
+בזמן החיבור, מציין מצב מראה את מצב החיבור הנוכחי — הקש על **הפסק התחברות** כדי לוותר על הניסיון:
 
-![Connecting status](../../assets/screenshots/connections_connecting.png)
+![מצב התחברות](../../assets/screenshots/connections_connecting.png)
 
-The status line names the step in progress: connecting to the radio, then loading its config and its node list. A step that lasts under half a second is skipped rather than flashed. After a drop it counts down to the next attempt. When an attempt fails, a line under it says why:
+שורת המצב מציינת את השלב הנוכחי: התחברות למכשיר, ואז טעינת ההגדרות ורשימת הצמתים שלו. שלב שנמשך פחות מחצי שנייה מדולג ולא מוצג לרגע. אחרי ניתוק היא סופרת לאחור עד הניסיון הבא. כשניסיון נכשל, שורה מתחתיו מסבירה למה:
 
-| הודעה                                | What to do                                                                                                                                                             |
-| ------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Radio not found                      | Turn the node on and move closer.                                                                                                                      |
-| Could not connect                    | Disconnect the node from any other app or device. Otherwise move closer, or forget the node in your Bluetooth settings and pair again. |
-| The radio needs pairing              | Pair when the system asks, with the PIN on the node's screen, or its fixed PIN if one is set.                                                          |
-| The radio turned the connection down | Usually a missing pairing: try again and enter the PIN when asked.                                                                     |
-| Pairing failed                       | Check the PIN and pair again.                                                                                                                          |
-| The connection dropped               | Move closer. The app keeps retrying.                                                                                                   |
-| Bluetooth is off                     | Turn it on. On Android 11 and older the message also names location services, which scanning needs there.                              |
+| הודעה | מה לעשות |
+|---|---|
+| המכשיר לא נמצא | הדלק את הצומת והתקרב אליו. |
+| לא הצלחנו להתחבר | נתק את הצומת מכל אפליקציה או מכשיר אחר. אחרת, התקרב, או שכח את הצומת בהגדרות Bluetooth וצמד מחדש. |
+| המכשיר דורש צימוד | צמד כשהמערכת מבקשת, עם קוד ה-PIN שעל מסך הצומת, או עם קוד PIN קבוע אם הוא מוגדר. |
+| המכשיר ביטל את החיבור | בדרך כלל חסר צימוד: נסה שוב והזן את קוד ה-PIN כשתתבקש. |
+| הצימוד נכשל | בדוק את קוד ה-PIN וצמד שוב. |
+| החיבור נותק | התקרב. האפליקציה ממשיכה לנסות. |
+| Bluetooth כבוי | הפעל אותו. ב-Android 11 ומטה ההודעה מציינת גם את שירותי המיקום, שהסריקה דורשת שם. |
 
-The platform's own error text goes to the app log, not the card.
+טקסט השגיאה של המערכת נכתב ליומן האפליקציה, לא לכרטיס.
 
-Once connected, the connection card shows the node's name and firmware version, its signal strength over Bluetooth, and its LoRa modem preset and region, for example "Long Range - Fast · United States". A node on custom modem settings shows **Custom** in place of the preset. Tap the preset row to open the LoRa screen.
+אחרי החיבור, כרטיס החיבור מראה את שם הצומת וגרסת הקושחה שלו, את עוצמת האות שלו דרך Bluetooth, ואת הגדרות המודם וה-LoRa שלו, למשל "טווח ארוך - מהיר · ארצות הברית". צומת עם הגדרות מודם מותאמות מציג **מותאם** במקום שם ההגדרה. הקשה על שורת ההגדרה פותחת את מסך LoRa.
 
-With no node chosen yet, the connection card reads **No device selected**. A pane with nothing to list says so under its header, with a hint:
+כשעוד לא נבחר צומת, כרטיס החיבור מציג **לא נבחר מכשיר**. חלונית שאין בה מה להציג אומרת זאת מתחת לכותרת שלה, עם רמז:
 
-| Pane      | What it shows                                                                                                                                                                                                                                                                |
-| --------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Bluetooth | **No Bluetooth devices seen**, and "Ensure you're within range of the device." Start a scan from the header.                                                                                                                                 |
-| Network   | **No network devices seen**, and "Ensure you're connected to the same network as the device." Shown only while nothing has been discovered and **Recent Network Devices** is empty. **Add device manually…** stays below it. |
-| USB       | **No USB devices detected**, and "Connect a device with a USB data cable to use serial." In a browser, **No serial devices added**, pointing at **Add serial device…**.                                                                      |
+| חלונית | מה מוצג |
+|---|---|
+| Bluetooth | **לא נראו מכשירי Bluetooth**, ו-"ודא שאתה בטווח של המכשיר." התחל סריקה מהכותרת. |
+| רשת | **לא נראו מכשירי רשת**, ו-"ודא שאתה מחובר לאותה רשת כמו המכשיר." מוצג רק כשעוד לא נמצא שום דבר ו-**מכשירי רשת אחרונים** ריק. **הוסף מכשיר ידנית…** נשאר מתחתיו. |
+| USB | **לא זוהו מכשירי USB**, ו-"חבר מכשיר עם כבל USB לנתונים כדי להשתמש בסריאלי." בדפדפן, **לא נוספו מכשירים סריאליים**, עם הפניה ל-**הוסף מכשיר סריאלי…**. |
 
-### Troubleshooting Bluetooth
+### פתרון בעיות Bluetooth
 
-- **Node not found:** Turn Bluetooth off and back on. On Android 11 and older, also check that system location services are switched on. Those releases do not return scan results without them.
-- **Bluetooth scan couldn't start:** Try again, and toggle Bluetooth off and on if it repeats.
-- **Connection drops:** Move closer to the node; check for interference.
-- **Pairing failed, or pairing did not complete:** Check that the **Nearby devices** permission is granted, then pair again.
-- **Pairing rejected:** Forget the device in Android Bluetooth settings and retry.
-- **Could not establish a stable connection after repeated attempts:** The app stopped retrying after three failed handshakes. A node that keeps failing here is usually crashing on reconnect. Power-cycle the node, then tap it again on the **Connect** tab to start a fresh attempt.
+- **הצומת לא נמצא:** כבה את Bluetooth והדלק אותו שוב. ב-Android 11 ומטה, בדוק גם שהמיקום של המערכת דלוק. הגרסאות האלה לא מחזירות תוצאות סריקה בלעדיו.
+- **הסריקה לא הצליחה להתחיל:** נסה שוב, ואם זה חוזר, כבה והדלק את Bluetooth.
+- **החיבור נופל:** התקרב לצומת; בדוק הפרעות.
+- **הצימוד נכשל, או שלא הושלם:** בדוק שההרשאה **מכשירים קרובים** ניתנה, ואז צמד שוב.
+- **הצימוד נדחה:** שכח את המכשיר בהגדרות Bluetooth של Android ונסה שוב.
+- **לא הצלחנו להקים חיבור יציב אחרי ניסיונות חוזרים:** האפליקציה הפסיקה לנסות אחרי שלושה לחיצות יד שנכשלו. צומת שממשיך להיכשל כאן בדרך כלל קורס בזמן ההתחברות מחדש. כבה והדלק את הצומת, ואז הקש עליו שוב בלשונית **התחברות** כדי להתחיל ניסיון חדש.
 
 ## USB Serial
 
-USB connections provide a wired alternative, useful for desktop or when Bluetooth is unavailable.
+חיבורי USB הם חלופה קווית, שימושית למחשב או כשאין Bluetooth.
 
-### Setup
+### הגדרה
 
-1. Connect your node to your phone with a USB data cable. Charge-only cables carry no data lines, and a node on one never appears in the list.
-2. The app prompts for USB permission. Tap **Allow**.
-3. The connection is established automatically.
+1. חבר את הצומת לטלפון שלך בכבל USB לנתונים. כבלי טעינה בלבד אינם מעבירים קווי נתונים, וצומת על כבל כזה לעולם לא מופיע ברשימה.
+2. האפליקציה מבקשת הרשאת USB. הקש על **אפשר**.
+3. החיבור נוצר אוטומטית.
 
-> ℹ️ **Note:** USB connections require OTG support on Android devices.
+> ℹ️ **הערה:** חיבורי USB דורשים תמיכה ב-OTG במכשירי Android.
 
-### Troubleshooting USB
+### פתרון בעיות USB
 
-- **USB permission denied:** Unplug the node and plug it back in. Android asks again on reconnect.
-- **No node in the list:** Check that the cable carries data rather than only power, and that the phone supports OTG.
+- **הרשאת USB נדחתה:** נתק את הצומת וחבר אותו שוב. Android שואל שוב בחיבור מחדש.
+- **אין צומת ברשימה:** בדוק שהכבל מעביר נתונים ולא רק חשמל, ושהטלפון תומך ב-OTG.
 
-## TCP/IP (Network)
+## TCP/IP (רשת)
 
-Some MT_SW nodes support Wi-Fi/Ethernet connectivity, allowing TCP-based connections over your local network. Get the node onto your network first. Connect to it over Bluetooth or USB, open **Settings → Device configuration → Network**, and under **Wi-Fi Options** turn on **WiFi Enabled** and enter the **SSID** and **Password**. The Network screen appears only for nodes whose hardware supports Wi-Fi or Ethernet. Once the node has an address, come back and connect to it over the network.
+לחלק מצמתי mesh יש תמיכה בחיבור Wi-Fi/Ethernet, שמאפשרת חיבורים מבוססי TCP דרך הרשת המקומית שלך. קודם חבר את הצומת לרשת. התחבר אליו דרך Bluetooth או USB, פתח **הגדרות → תצורת מכשיר → רשת**, ותחת **אפשרויות Wi-Fi** הפעל את **WiFi מופעל** והזן את **SSID** ואת **סיסמה**. מסך הרשת מופיע רק לצמתים שהחומרה שלהם תומכת ב-Wi-Fi או ב-Ethernet. ברגע שלצומת יש כתובת, חזור והתחבר אליו דרך הרשת.
 
-### Connecting over the Network
+### התחברות דרך הרשת
 
-1. Make sure the node is on the same local network as your phone or desktop.
-2. On the **Connect** tab, select **Network** in the transport selector.
-3. Choose the node one of two ways:
-   - **Scan for network devices**: toggle this on to auto-discover nodes that advertise themselves on the local network (mDNS / `_meshtastic._tcp`). Discovered devices appear in the list; tap one to connect.
-   - **Add device manually…**: enter the node's IP address (or hostname) and port (default: `4403`), or a `ws://` or `wss://` URL to reach it over WebSocket (below).
-4. Previously used network addresses are remembered under **Recent Network Devices** for reconnection (touch & hold to remove one).
+1. ודא שהצומת נמצא באותה רשת מקומית כמו הטלפון או המחשב שלך.
+2. בלשונית **התחברות**, בחר **רשת** בבורר השידור.
+3. בחר צומת באחת משתי דרכים:
+   - **חפש מכשירי רשת**: הפעל כדי לגלות אוטומטית צמתים שמפרסמים את עצמם ברשת המקומית (mDNS / `_meshtastic._tcp`). מכשירים שנמצאו מופיעים ברשימה; הקש על אחד כדי להתחבר.
+   - **הוסף מכשיר ידנית…**: הזן את כתובת ה-IP (או שם המארח) של הצומת ואת היציאה (ברירת מחדל: `4403`), או כתובת `ws://` או `wss://` כדי להגיע אליו דרך WebSocket (למטה).
+4. כתובות רשת שנעשה בהן שימוש בעבר נשמרות תחת **מכשירי רשת אחרונים** לחיבור מחדש (לחיצה ארוכה מסירה אחת).
 
 ### WebSocket
 
-A node whose firmware serves the WebSocket phone API answers at `/api/v1/ws`. Released firmware does not serve it yet. Enter its address as a URL, such as `ws://192.168.1.50` or `wss://meshtastic.local:9443`. The path defaults to `/api/v1/ws`, and the port goes in the URL, so the port field is not used. Nodes use a self-signed certificate that the app doesn't trust, so on Android and desktop connect with `ws://`.
+צומת שהקושחה שלו משרתת את ה-API של הטלפון דרך WebSocket עונה בכתובת `/api/v1/ws`. קושחה שיצאה עדיין לא משרתת אותו. הזן את הכתובת שלו כ-URL, למשל `ws://192.168.1.50` או `wss://meshtastic.local:9443`. הנתיב ברירת המחדל הוא `/api/v1/ws`, והיציאה נכנסת ל-URL, ולכן שדה היציאה לא בשימוש. צמתים משתמשים באישור חתום עצמית שהאפליקציה לא סומכת עליו, לכן ב-Android ובמחשב התחבר עם `ws://`.
 
-If the node has nothing at `/api/v1/ws`, the app says its firmware doesn't support WebSocket connections yet and to update the firmware or connect over TCP. If it refuses the connection for another reason, or the address has a different path, the app says to check that the path is `/api/v1/ws` and that the node's firmware has the WebSocket API. The app refuses a WebSocket address on port `4403`, the node's TCP API, and one whose scheme doesn't fit the port: `ws://` on `443` or `9443`, the ports firmware serves TLS on. Addresses that differ only in the letter case of the scheme or host, or in a default port (`80` for `ws://`, `443` for `wss://`) are the same device.
+אם הצומת לא מחזיק דבר בכתובת `/api/v1/ws`, האפליקציה מודיעה שהקושחה שלו עדיין לא תומכת בחיבורי WebSocket, ושכדאי לעדכן את הקושחה או להתחבר דרך TCP. אם הוא מסרב לחיבור מסיבה אחרת, או שלכתובת יש נתיב אחר, האפליקציה מבקשת לבדוק שהנתיב הוא `/api/v1/ws` ושלקושחה של הצומת יש את ה-API של WebSocket. האפליקציה מסרבת לכתובת WebSocket ביציאה `4403`, ה-API של TCP של הצומת, ולכתובת שהסכימה שלה לא מתאימה ליציאה: `ws://` ביציאות `443` או `9443`, היציאות שבהן הקושחה מגישה TLS. כתובות שנבדלות רק באותיות גדולות/קטנות בסכימה או במארח, או ביציאת ברירת מחדל (`80` ל-`ws://`, `443` ל-`wss://`), הן אותו מכשיר.
 
-Network discovery uses mDNS, which only works when both your phone and the node are on the same subnet. If the phone is not on Wi-Fi at all, the app warns that a network scan may find nothing. On Android 17 and newer, the app needs the **Local network permission** to reach a node on your own Wi-Fi at all, not only to discover it, so typing the address by hand does not work around a denied permission. Grant it from the card on the Network pane, or from the **Permissions** section of **Settings**. A node on a public address, or one reached over a VPN, needs no permission.
+גילוי רשת משתמש ב-mDNS, שעובד רק כשגם הטלפון וגם הצומת נמצאים באותה תת-רשת. אם הטלפון לא מחובר ל-Wi-Fi בכלל, האפליקציה מזהירה שסריקת רשת עשויה לא למצוא כלום. ב-Android 17 ומעלה, האפליקציה צריכה את **הרשאת רשת מקומית** כדי להגיע לצומת ברשת ה-Wi-Fi הפרטית שלך בכלל, לא רק כדי לגלות אותו, ולכן הזנה ידנית של הכתובת לא עוקפת הרשאה שנדחתה. הענק אותה מהכרטיס בחלונית הרשת, או מהחלק **הרשאות** ב**הגדרות**. צומת עם כתובת ציבורית, או כזה שמגיעים אליו דרך VPN, לא צריך הרשאה.
 
-### When to Use TCP
+### מתי להשתמש ב-TCP
 
-- Node is on the same local network
-- Testing with a simulated node
-- Environments where Bluetooth has interference issues
+- הצומת נמצא באותה רשת מקומית
+- בדיקה עם צומת מדומה
+- סביבות שבהן ל-Bluetooth יש בעיות הפרעה
 
-### Wi-Fi Provisioning for mPWRD-OS
+### הגדרת Wi-Fi עבור mPWRD-OS
 
-**Settings → Wi-Fi Provisioning for mPWRD-OS** is a separate, narrower tool. It sends Wi-Fi credentials over Bluetooth to **mPWRD-OS** devices only, using their own protocol. It does not configure Wi-Fi on an ordinary MT_SW node. It is available on Android, desktop and web.
+**הגדרות → הגדרת Wi-Fi עבור mPWRD-OS** הוא כלי נפרד וצר יותר. הוא שולח פרטי Wi-Fi דרך Bluetooth למכשירי **mPWRD-OS** בלבד, בפרוטוקול שלהם. הוא לא מגדיר Wi-Fi לצומת mesh רגיל. הוא זמין ב-Android, במחשב ובאינטרנט.
 
-1. Open the screen and wait while the app searches over Bluetooth, then tap your device in the list. Each row shows the device's name and signal strength, and its Bluetooth address where the platform reports one (Android, and desktop on Linux). On macOS, iOS and in the browser the platform hides the address, so choose by name. Tap **Scan again** if the device is not listed. In a browser, **Choose device** opens the browser's own list.
-2. A link that names a device by address shows that address and **Connect** and **Cancel** buttons first. Compare the address with the one on the device, then tap **Connect**. Where the platform does not report addresses, the link can't be used: the screen says so and you choose the device yourself.
-3. Tap **Scan for networks**, then pick a network from **Available networks**, or turn on **Hidden network** and type the name into **Network name (SSID)**.
-4. Enter the **Password** and tap **Apply**.
-When the device joins the network, the screen shows **Device Connected** with its **IP Address** (**IP unavailable** when it didn't report one), and a **Complete Device Setup** card with the default sign-in and an **Open SSH Client** button. Sign in over SSH to change the default username and password.
+1. פתח את המסך והמתן בזמן שהאפליקציה מחפשת דרך Bluetooth, ואז הקש על המכשיר שלך ברשימה. כל שורה מציגה את שם המכשיר ואת עוצמת האות שלו, ואת כתובת ה-Bluetooth שלו במקום שבו המערכת מדווחת עליה (Android, ומחשב Linux). ב-macOS, iOS ובדפדפן המערכת מסתירה את הכתובת, לכן בחר לפי שם. הקש **סרוק שוב** אם המכשיר לא מופיע. בדפדפן, **בחר מכשיר** פותח את הרשימה של הדפדפן.
+2. קישור שמציין מכשיר לפי כתובת מציג קודם את הכתובת ואת הכפתורים **התחבר** ו-**ביטול**. השווה את הכתובת לזו שעל המכשיר, ואז הקש **התחבר**. במקום שבו המערכת לא מדווחת כתובות, לא ניתן להשתמש בקישור: המסך מציין זאת ואתה בוחר את המכשיר בעצמך.
+3. הקש **חפש רשתות**, ואז בחר רשת מתוך **רשתות זמינות**, או הפעל **רשת מוסתרת** והקלד את השם ב-**שם רשת (SSID)**.
+4. הזן את **סיסמה** והקש **החל**.
+כשהמכשיר מצטרף לרשת, המסך מציג **המכשיר מחובר** עם **כתובת IP** שלו (**IP לא זמין** כשלא דיווח עליה), וכרטיס **השלם הגדרת מכשיר** עם פרטי הכניסה ברירת המחדל והכפתור **פתח לקוח SSH**. התחבר ב-SSH כדי לשנות את שם המשתמש והסיסמה ברירת המחדל.
 
-If the scan reports **No networks found** or fails outright, move the phone closer to the device and scan again. If **Failed to apply Wi-Fi configuration** comes back, check the password and try again.
+אם הסריקה מדווחת **לא נמצאו רשתות** או נכשלת לגמרי, קרב את הטלפון למכשיר וסרוק שוב. אם מופיעה **החלת הגדרות Wi-Fi נכשלה**, בדוק את הסיסמה ונסה שוב.
 
-## After Your First Connection
+## אחרי החיבור הראשון
 
-Being connected is not the same as being able to transmit.
+להיות מחובר זה לא אותו דבר כמו להיות מסוגל לשדר.
 
-A node leaves the factory with no LoRa region set, and it does not transmit until you set one. The first time you connect such a node, the app opens a guided setup, and the **Connect** tab shows a **Set your region** card that reopens it. The setup opens on an introduction (**Next**, or **Not now** to leave) and takes you through four choices before a summary:
+צומת יוצא מהמפעל בלי אזור LoRa מוגדר, והוא לא משדר עד שתגדיר אחד. בפעם הראשונה שאתה מתחבר לצומת כזה, האפליקציה פותחת הגדרה מודרכת, ולשונית **התחברות** מציגה כרטיס **הגדר את האזור שלך** שפותח אותה שוב. ההגדרה נפתחת במסך פתיחה (**הבא**, או **לא עכשיו** כדי לצאת) ומובילה אותך דרך ארבע בחירות לפני סיכום:
 
-1. **Region.** Search the list for the region you are in. The app suggests the one that matches your language and region settings; confirm it or pick another. **Next** stays unavailable until a region is chosen.
-2. **Preset.** The modem preset sets the range and speed of the mesh, and everyone on a mesh uses the same one. **Save** writes the region and the preset together. On firmware older than 2.8 the node restarts after saving, and the setup continues once it reconnects.
-3. **Name.** Enter the names other people see in their node lists and on their maps. On firmware that offers it, the page also has a **Status Message**. **Save** writes the names, and **Skip** moves on without saving. Licensed operators skip this page.
-4. **Nearby meshes.** On a node with the [Mesh Beacon](discovery#mesh-beacon) module, turn on **Listen for beacons** to keep invitations from nearby meshes, then tap **Join** or **Add channel** on one you have heard.
+1. **אזור.** חפש ברשימה את האזור שבו אתה נמצא. האפליקציה מציעה את האזור שמתאים להגדרות השפה והאזור שלך; אשר אותו או בחר אחר. **הבא** נשאר לא זמין עד שנבחר אזור.
+2. **הגדרה מוקדמת.** הגדרת המודם קובעת את הטווח ואת המהירות של ה-mesh, וכולם ברשת משתמשים באותה הגדרה. **שמור** כותב יחד את האזור וההגדרה המוקדמת. בקושחה ישנה מגרסה 2.8, הצומת מופעל מחדש אחרי השמירה, וההגדרה ממשיכה כשהוא מתחבר שוב.
+3. **שם.** הזן את השמות שאחרים רואים ברשימות הצמתים ובמפות שלהם. בקושחה שמציעה זאת, לעמוד יש גם **הודעת סטטוס**. **שמור** כותב את השמות, ו-**דלג** ממשיך בלי לשמור. מפעילים מורשים מדלגים על העמוד הזה.
+4. **רשתות mesh בקרבת מקום.** בצומת עם מודול [מיתוג Mesh](discovery#mesh-beacon), הפעל **האזן למיתוגים** כדי לשמור הזמנות מרשתות mesh סמוכות, ואז הקש **הצטרף** או **הוסף ערוץ** באחת ששמעת עליה.
 
-The setup writes only to the node you are connected to, and only while that connection holds. If you close the setup, the app doesn't open it for that node again on its own. Once the region is set, the card reads **Edit radio settings**. The **Settings** screen has a row for your own node that reads **Set up radio** until the region is set and **Edit radio settings** after.
+ההגדרה כותבת רק לצומת שאתה מחובר אליו, ורק כל עוד החיבור נשמר. אם תסגור את ההגדרה, האפליקציה לא תפתח אותה שוב לאותו צומת מיוזמתה. ברגע שהאזור מוגדר, הכרטיס כבר לא מוצג. למסך **הגדרות** יש שורה לצומת שלך שכתוב בה **הגדר מכשיר** עד שהאזור מוגדר ו**ערוך הגדרות מכשיר** אחר כך.
 
-Once the region is set, the tab also warns you if the node is receive-only: a **Transmit is disabled** card, reading "This device can receive but will not send anything over LoRa." Tap it to open the LoRa screen and turn **Transmit Enabled** back on. An unset region already stops the node transmitting, so the app names that first and holds the transmit card back until you have set a region.
+ברגע שהאזור מוגדר, הלשונית גם מזהירה אותך אם הצומת הוא לקליטה בלבד: כרטיס **השידור כבוי**, שכתוב בו "המכשיר הזה יכול לקלוט, אבל לא ישלח שום דבר דרך LoRa." הקש עליו כדי לפתוח את מסך LoRa ולהפעיל שוב את **שידור מופעל**. אזור שלא הוגדר כבר עוצר את השידור של הצומת, ולכן האפליקציה מציינת אותו קודם ומשהה את כרטיס השידור עד שתגדיר אזור.
 
-These cards appear only for the node you are connected to when it is not in managed mode and its settings are writable.
+הכרטיסים האלה מופיעים רק לצומת שאתה מחובר אליו, כשהוא לא במצב ניהול ואפשר לכתוב להגדרות שלו.
 
-For more information, see [Settings — Radio & User](settings-radio-user#lora-config).
+למידע נוסף, ראה [הגדרות — מכשיר ומשתמש](settings-radio-user#lora-config).
 
-### Transparent mode
+### מצב שקוף
 
-A node in transparent mode is the radio for another program, such as meshtasticd. It passes raw LoRa frames to that program and does nothing else, so messaging, positions, node updates and remote admin do not work from the app.
+צומת במצב שקוף הוא המכשיר של תוכנה אחרת, כמו meshtasticd. הוא מעביר מסגרות LoRa גולמיות לתוכנה הזאת ולא עושה שום דבר אחר, לכן הודעות, מיקומים, עדכוני צמתים וניהול מרחוק לא עובדים מהאפליקציה.
 
-When you connect to a node that has transparent mode on, the app shows a notice with two choices:
+כשאתה מתחבר לצומת שבו מצב שקוף דלוק, האפליקציה מציגה הודעה עם שתי בחירות:
 
-- **Turn off** clears transparent mode and leaves every other LoRa setting as it was. This stops any host that is using the node as its radio. The app reports success once the node confirms the setting is off. If the node still reports it on, or does not answer, the notice says so and offers **Retry**.
-- **Leave on** closes the notice. A **Transparent mode is on** card stays on the **Connections** tab for the rest of the connection; tap it to open the notice again. The notice also returns the next time you connect to the node.
+- **כבה** מנקה את מצב השקוף ומשאיר כל הגדרת LoRa אחרת כמו שהייתה. זה עוצר כל מארח שמשתמש בצומת כמכשיר שלו. האפליקציה מדווחת על הצלחה כשהצומת מאשר שההגדרה כבויה. אם הצומת עדיין מדווח שהיא דלוקה, או שהוא לא עונה, ההודעה אומרת זאת ומציעה **נסה שוב**.
+- **השאר דלוק** סוגר את ההודעה. כרטיס **מצב שקוף דלוק** נשאר בלשונית **חיבורים** כל זמן החיבור; הקש עליו כדי לפתוח את ההודעה שוב. ההודעה גם חוזרת בפעם הבאה שאתה מתחבר לצומת.
 
-While transparent mode is on, the message composer is replaced by a line saying that sending is off, and a resend or a reaction is refused with the same reason. A reply typed into a message notification is refused too, and a notification says why.
+כשמצב שקוף דלוק, מעצב ההודעות מוחלף בשורה שאומרת ששליחה כבויה, וניסיון שליחה חוזר או תגובה נדחים באותה סיבה. תשובה שמוקלדת בהתראת הודעה נדחית גם כן, וההתראה אומרת למה.
 
-You can also change the setting on **Settings → LoRa**, on the **Advanced** card, for the node you are connected to. Turning it off there is confirmed the same way: the notice reads the setting back and reports the result. Turning it on is confirmed too: the save finishes once the node reports transparent mode on. Firmware that does not support transparent mode ignores the setting, and the save then says so.
+אפשר גם לשנות את ההגדרה ב-**הגדרות → LoRa**, בכרטיס **מתקדם**, עבור הצומת שאתה מחובר אליו. כיבוי שם מאושר באותו אופן: ההודעה קוראת את ההגדרה בחזרה ומדווחת על התוצאה. הדלקה מאושרת גם כן: השמירה מסתיימת כשהצומת מדווח שמצב שקוף דלוק. קושחה שלא תומכת במצב שקוף מתעלמת מההגדרה, והשמירה מציינת זאת.
 
-## Live Update
+## התראות מותאמות
 
-On Android 16 and newer, the **Connect** tab has a **Live Update** row while you are connected. It puts one thing you choose in the status bar and in the MT_SW notification in the notification shade; nothing changes inside the app:
+ב-Android 16 ומעלה, ב-**הגדרות** יש שורה **התראות מותאמות** מעל מקטע המידע (ליד ניהול ההתראות של האפליקציה). היא שמה דבר אחד שאתה בוחר בשורת המצב ובהתראת השירות:
 
-- **Mesh status:** the connection, how many nodes are online, your unread messages and your node's battery. The status bar shows the nodes online, such as `5/12`.
-- **Track a node:** one node's battery, signal, when it was last heard, its hops and its distance from your node. The status bar shows its battery, or how long ago it was heard when it reports no battery. Pick the node from a list with favorites first, then the most recently heard, or search it by name.
+- **מצב mesh:** הכול על הצומת שלך — החיבור, כמה צמתים מחוברים, הודעות שלא נקראו, סוללה, זמן פעילות, עומס ערוץ וזמן שידור, תעבורה (שנשלחה, שהתקבלה, פגומה, כפולה, ממוחזרת), רמת רעש ועומס החומרה: מעבד (CPU), RAM, flash, PSRAM ועוצמת אות Wi-Fi (כל מה שהצומת מדווח). שורת המצב מציגה את הצמתים המחוברים, למשל `5/12`.
+- **עקוב אחרי צומת:** הסוללה, האות, התפקיד, עומס הערוץ וזמן השידור, התעבורה ועומס המעבד והזיכרון של הצומת שבחרת (מה שהוא שלח לאחרונה), מתי שמעו אותו לאחרונה, הקפיצות שלו והמרחק שלו מהצומת שלך. שורת המצב מציגה את הסוללה שלו, או כמה זמן עבר מאז ששמעו אותו כשהוא לא מדווח על סוללה. בחר צומת מרשימה, עם המועדפים קודם, ואחריהם מי ששמעו לאחרונה, או חפש אותו לפי שם.
 
-Tap the row to start one or switch to the other. Only one runs at a time, and it is off until you start it. On a node's details, **Track in Live Update** starts tracking that node directly.
+הקש על השורה כדי להתחיל אחד, לעבור לאחר, או לעצור. רק אחד פועל בכל רגע, והוא כבוי עד שמתחילים אותו. בפרטי צומת, **עקוב בהתראות מותאמות** מתחיל לעקוב אחרי אותו צומת ישירות.
 
-While one runs, the row says what it shows and has a **Stop** button, and the notification itself has a **Stop Live Update** action. Either ends it and leaves the radio connected; the notification goes back to its usual connection state and mesh statistics.
+כשאחד פועל, השורה מציגה מה הוא מציג ויש בה כפתור **עצור**, וגם לפעולה של התראת השירות עצמה יש **עצור התראות מותאמות**. כל אחד מהם מסיים את המעקב ומשאיר את המכשיר מחובר; ההתראה חוזרת למצב החיבור הרגיל ולנתוני ה-mesh הרגילים.
 
-A dropped link keeps it running and shows the connection state until the node is back. Disconnecting, switching nodes, or deleting or ignoring the tracked node stops it. If the row says Live Updates are turned off for MT_SW, Android shows it as an ordinary notification until you allow them in system settings.
+קישור שנפל ממשיך לרוץ ומציג את מצב החיבור עד שהצומת חוזר. ניתוק, מעבר לצומת אחר, או מחיקה או התעלמות מהצומת שנעקב אחריו עוצרים אותו. אם השורה אומרת שהתראות מותאמות כבויות לאפליקציה, Android מציג אותן כהתראה רגילה, עד שתאשר אותן בהגדרות המערכת.
 
-## Reconnection Behavior
+## התנהגות חיבור מחדש
 
-The app reconnects to the last selected node on startup. You can switch transports from the **Connect** tab at any time.
+האפליקציה מתחברת מחדש לצומת שנבחר לאחרונה בעת ההפעלה. אתה יכול לעבור בין שידורים מהלשונית **התחברות** בכל עת.
 
-A node serves one WebSocket connection at a time. When another app takes it ("Another app took this radio's WebSocket connection"), or the node closes it over a message that was too large, the app does not reconnect on its own, even when the network comes back. Connect again from the **Connect** tab to take it back.
+צומת משרת חיבור WebSocket אחד בכל פעם. כשאפליקציה אחרת תופסת אותו ("אפליקציה אחרת השתלטה על חיבור ה-WebSocket של המכשיר הזה"), או כשהצומת סוגר אותו בגלל הודעה גדולה מדי, האפליקציה לא מתחברת מחדש מעצמה, גם כשהרשת חוזרת. התחבר שוב מהלשונית **התחברות** כדי לקחת אותו בחזרה.
 
-To disconnect, tap the disconnect button on the **Connect** tab:
+כדי להתנתק, הקש על כפתור הניתוק בלשונית **התחברות**:
 
-![Disconnect from the node](../../assets/screenshots/connections_disconnect.png)
+![ניתוק מהצומת](../../assets/screenshots/connections_disconnect.png)
 
-## Quick Settings Tile
+## אריח הגדרות מהירות
 
-On Android you can add a **MT_SW** tile to Quick Settings: pull down the notification shade, tap the edit (pencil) button, and drag the tile into place.
+ב-Android אפשר להוסיף אריח **MT_SW_APP** להגדרות המהירות: משוך את מגירת ההתראות למטה, הקש על כפתור העריכה (העיפרון), וגרור את האריח למקומו.
 
-- **Connected** - the tile is on and shows your node's short name. Tap it to disconnect, the same as the disconnect button on the **Connect** tab.
-- **Connecting** - the tile is on and reads "Connecting". Tap it to cancel.
-- **Disconnected** or **Device sleeping** - the tile is off. Tap it to reconnect to the node you last selected.
-- **No device selected** - tap the tile to open the **Connect** tab and pick a node.
+- **מחובר** - האריח דלוק ומציג את השם הקצר של הצומת שלך. הקש עליו כדי להתנתק, בדיוק כמו כפתור הניתוק בלשונית **התחברות**.
+- **מתחבר** - האריח דלוק ומציג "מתחבר". הקש עליו כדי לבטל.
+- **מנותק** או **המכשיר ישן** - האריח כבוי. הקש עליו כדי להתחבר שוב לצומת שבחרת לאחרונה.
+- **לא נבחר מכשיר** - הקש על האריח כדי לפתוח את הלשונית **התחברות** ולבחור צומת.
 
-Disconnecting forgets the selected node, so after a disconnect the tile opens the **Connect** tab. If Android does not let the app reconnect in the background, the tile opens the app instead and the connection starts from there. On a locked phone the tile asks you to unlock first.
+ניתוק שוכח את הצומת שנבחר, ולכן אחרי ניתוק האריח פותח את הלשונית **התחברות**. אם Android לא מאפשר לאפליקציה להתחבר מחדש ברקע, האריח פותח את האפליקציה במקום זאת, והחיבור מתחיל משם. בטלפון נעול האריח מבקש ממך לבטל את הנעילה קודם.
 
-## Desktop Connections
+## חיבורים במחשב
 
-On Desktop (Linux/macOS/Windows), the app supports:
+במחשב (Linux/macOS/Windows), האפליקציה תומכת ב:
+- **Bluetooth (BLE)** — דרך ספריית Kable; עובד ב-macOS, Linux ו-Windows
+- **USB Serial** — שיטת החיבור הקווית העיקרית
+- **TCP/IP** — לצמתים מחוברים לרשת, או [WebSocket](#websocket) עם כתובת `ws://`
 
-- **Bluetooth (BLE)** — via the Kable library; works on macOS, Linux, and Windows
-- **USB Serial** — primary wired connection method
-- **TCP/IP** — for network-connected nodes, or [WebSocket](#websocket) with a `ws://` URL
+ראה [אפליקציית המחשב](desktop) לפרטים לפי פלטפורמה ולקיצורי מקלדת.
 
-See [Desktop App](desktop) for platform-specific details and keyboard shortcuts.
+## חיבורים באינטרנט
 
-## Web Connections
+אפליקציית האינטרנט מגיעה למכשיר דרך ממשקי Bluetooth וסריאלי של הדפדפן עצמו, ודרך [WebSocket](#websocket) ברשת, ולכן מה שהיא מציעה תלוי בדפדפן:
 
-The web app reaches a radio through the browser's own Bluetooth and serial APIs, and over [WebSocket](#websocket) on the network, so what it offers depends on the browser:
+| שידור | עובד ב- |
+|---|---|
+| Bluetooth | Chrome, Edge ו-Opera ב-Windows, macOS, ChromeOS ו-Android. Chrome ב-Linux צריך את `chrome://flags/#enable-experimental-web-platform-features`. |
+| USB סריאלי | Chrome, Edge ו-Opera במחשב. |
+| רשת | כל דפדפן, לצומת שמשרת את ה-API של הטלפון דרך WebSocket. דפדפן לא יכול לפתוח חיבור TCP ביציאה `4403`. |
 
-| Transport  | Works in                                                                                                                                                                           |
-| ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Bluetooth  | Chrome, Edge and Opera on Windows, macOS, ChromeOS and Android. Chrome on Linux needs `chrome://flags/#enable-experimental-web-platform-features`. |
-| USB serial | Chrome, Edge and Opera on a computer.                                                                                                                              |
-| Network    | Every browser, to a node that serves the WebSocket phone API. A browser cannot open the TCP connection on port `4403`.                             |
+הבורר מציג רק את השידורים שיש לדפדפן הזה, וכרטיס מציין מה חסר ואילו דפדפנים יש בהם. Firefox ו-Safari אין להם לא Bluetooth ולא סריאלי, ולכן הם מציעים רק **רשת**.
 
-The selector shows only the transports this browser has, and a card names what is missing and which browsers have it. Firefox and Safari have neither Bluetooth nor serial, so they offer only **Network**.
+- **Bluetooth:** **חפש מכשירי Bluetooth** פותח את בורר המכשירים של הדפדפן. בחירת צומת שם היא הבחירה עצמה, והאפליקציה מתחברת מיד. צומת שדורש צימוד גורם למערכת לבקש את קוד ה-PIN שלו, זה שעל מסך הצומת או קוד ה-PIN הקבוע שלו.
+- **USB סריאלי:** הדפדפן מציג רק את היציאות שאישרת לאתר הזה להשתמש בהן, כך שצומת שחובר לא מופיע לבד. **הוסף מכשיר סריאלי…** פותח את בורר היציאות של הדפדפן, מסונן לשבבי ולוחות USB סריאליים שצמתי mesh משתמשים בהם, ומתחבר ליציאה שתבחר. **הצג את כל היציאות הסריאליות…** פותח אותו בלי סינון. לוח מוכר מוצג לפי שם, למשל RAK4631, ויציאות אחרות לפי השבב או מזהה ה-USB שלהן.
+- **רשת:** **הוסף מכשיר ידנית…** מקבל כתובת `ws://` או `wss://`, או מארח בלבד. מארח בלבד ביציאה `443` או `9443`, היציאות שבהן הקושחה מגישה TLS, מתחבר עם `wss://`, וביציאה `80` עם `ws://`; בכל יציאה אחרת הוא משתמש ב-`wss://` כשהדף עצמו נפתח דרך `https://`, וב-`ws://` אחרת. ב-meshtasticd השתמש ביציאה `9443`: ה-`HTTPPort` הרגיל שלו מאזין רק על הצומת עצמו, אלא אם `HTTPBindAll` מופעל. כתובת IPv6 נכתבת בסוגריים מרובעים, למשל `[fd00::1]`. אין סריקת רשת בדפדפן. כתובת `wss://` דורשת קודם לקבל את האישור של הצומת: פתח בלשונית `https://` ואת כתובת הצומת והיציאה שלו, למשל `https://192.168.1.50:9443`, וקבל את האזהרה. Chrome שואל אם לאפשר גישה לרשת המקומית בפעם הראשונה שדף שנפתח דרך `https://` מגיע לצומת; חלק מהדפדפנים חוסמים כתובת `ws://` מדף כזה, ולכן השתמש שם ב-`wss://`. דפדפן לא אומר לדף למה WebSocket נכשל, לכן ההודעה של האפליקציה מפרטת מה לבדוק עבור הכתובת שניסתה.
 
-- **Bluetooth:** **Scan for Bluetooth devices** opens the browser's device chooser. Picking a node there is the selection, and the app connects at once. A node that needs pairing makes the system ask for its PIN, the one on the node's screen or its fixed PIN.
-- **USB serial:** the browser lists only the ports you have allowed this site to use, so a plugged-in node does not appear on its own. **Add serial device…** opens the browser's port chooser, filtered to the USB serial chips and boards MT_SW nodes use, and connects to the port you pick. **Show all serial ports…** opens it unfiltered. A known board shows by name, such as RAK4631, and other ports by their chip or USB ID.
-- **Network:** **Add device manually…** takes a `ws://` or `wss://` URL, or a bare host. A bare host on port `443` or `9443`, the ports firmware serves TLS on, connects with `wss://`, and on port `80` with `ws://`; on any other port it uses `wss://` when the page itself was opened over `https://` and `ws://` otherwise. On meshtasticd use port `9443`: its plain `HTTPPort` listens only on the node itself unless `HTTPBindAll` is set. An IPv6 address goes in brackets, such as `[fd00::1]`. There is no network scan in a browser. A `wss://` address needs the node's certificate accepted first: open `https://` and the node's address and port in a tab, such as `https://192.168.1.50:9443`, and accept the warning. Chrome asks to allow local network access the first time a page opened over `https://` reaches a node; some browsers block a `ws://` address from such a page, so use `wss://` there. A browser does not tell the page why a WebSocket failed, so the app's message lists what to check for the address it tried.
+## נושאים קשורים
 
-## Related Topics
-
-- [Getting Started](onboarding) — first-launch setup and permissions
-- [Settings — Radio & User](settings-radio-user) — Bluetooth, region, and network configuration
-- [Messages & Channels](messages-and-channels) — send your first message once the node is connected
-- [Nodes](nodes) — see who else is on your mesh
-- [Desktop App](desktop) — desktop-specific connection details
-- [Supported devices](https://meshtastic.org/docs/hardware/devices) — full list of compatible nodes on meshtastic.org
+- [התחלה](onboarding) — הגדרה ראשונית והרשאות בהפעלה הראשונה
+- [הגדרות — מכשיר ומשתמש](settings-radio-user) — הגדרות Bluetooth, אזור ורשת
+- [הודעות וערוצים](messages-and-channels) — שליחת ההודעה הראשונה שלך אחרי שהצומת מחובר
+- [צמתים](nodes) — לראות מי עוד נמצא ב-mesh שלך
+- [אפליקציית המחשב](desktop) — פרטי חיבור ספציפיים למחשב
+- [מכשירים נתמכים](https://meshtastic.org/docs/hardware/devices) — רשימה מלאה של צמתים תואמים באתר meshtastic.org

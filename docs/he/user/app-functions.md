@@ -1,6 +1,6 @@
 ---
-title: App Functions
-parent: User Guide
+title: פונקציות האפליקציה
+parent: מדריך למשתמש
 nav_order: 19
 last_updated: 2026-10-21
 description: Expose mesh capabilities to the Android system and on-device AI assistants such as Gemini, so they can run mesh workflows without opening the app.
@@ -11,52 +11,52 @@ aliases:
   - assistant
 ---
 
-# App Functions
+# פונקציות האפליקציה
 
-App Functions expose MT_SW capabilities to the Android system and to on-device AI assistants (such as Gemini) through the Android App Functions API. With them enabled, an assistant can discover and trigger mesh workflows for you — for example sending a message or checking your mesh status — without you opening the app. App Functions are available on **Google-flavor Android builds only**.
+פונקציות האפליקציה חושפות את היכולות של MT_SW למערכת Android ולעוזרי AI במכשיר, כמו Gemini, דרך ה-API של פונקציות האפליקציה של Android. כשהן מופעלות, עוזר יכול לגלות ולהפעיל תהליכי mesh בשבילך — למשל לשלוח הודעה או לבדוק את מצב ה-mesh שלך — בלי שתפתח את האפליקציה. פונקציות האפליקציה זמינות ב-**בניות Android מסוג Google בלבד**.
 
-> ℹ️ **Note:** This is separate from the in-app **Chirpy** assistant. App Functions let the _system_ AI assistant act on your mesh; Chirpy is a conversational assistant inside the MT_SW app itself.
+> ℹ️ **הערה:** זה נפרד מהעוזר **Chirpy** שבתוך האפליקציה. פונקציות האפליקציה מאפשרות לעוזר ה-AI של *המערכת* לפעול על ה-mesh שלך; Chirpy הוא עוזר שיחה בתוך אפליקציית MT_SW עצמה.
 
-## Enabling App Functions
+## הפעלת פונקציות האפליקציה
 
-Control App Functions from **Settings → System AI**. The screen has:
+שלוט בפונקציות האפליקציה מ-**הגדרות → AI של המערכת**. במסך יש:
 
-- A **master toggle** labeled **"Allow AI access"**, with the subtitle _"Let system AI assistants (e.g. Gemini) discover and use mesh functions"_. When off, no functions are exposed to the system.
-- An **individual toggle for each function**, so you can expose only the capabilities you want.
+- **מתג ראשי** בשם **"אפשר גישת AI"**, עם הכתובית *"אפשר לעוזרי AI של המערכת (למשל Gemini) לגלות ולהשתמש בפונקציות ה-mesh"*. כשהוא כבוי, אף פונקציה לא נחשפת למערכת.
+- **מתג נפרד לכל פונקציה**, כדי שתחשוף רק את היכולות שאתה רוצה.
 
-> ⚠️ **Important:** App Functions ship switched on. On a Google-flavor build the master toggle and every individual function, **Send message** included, start enabled — so an assistant can read your mesh data and send messages to your mesh until you turn **Allow AI access** off.
+> ⚠️ **חשוב:** פונקציות האפליקציה נשלחות דלוקות. בבנייה מסוג Google המתג הראשי וכל פונקציה בנפרד, כולל **שלח הודעה**, מתחילים דלוקים — כך שעוזר יכול לקרוא את נתוני ה-mesh שלך ולשלוח הודעות ל-mesh שלך, עד שתכבה את **אפשר גישת AI**.
 
-The functions are grouped into a **Write functions** section (functions that change something or send data to your mesh) and a **Read functions** section (functions that only return information).
+הפונקציות מחולקות לקטע **פונקציות כתיבה** (פונקציות שמשנות משהו או שולחות נתונים ל-mesh שלך) ולקטע **פונקציות קריאה** (פונקציות שרק מחזירות מידע).
 
-![App Functions screen with master and per-function toggles](../../assets/screenshots/app-functions_settings.png)
+![מסך פונקציות האפליקציה עם מתג ראשי ומתגים לכל פונקציה](../../assets/screenshots/app-functions_settings.png)
 
-The screenshot has **Send message** and **Get recent messages** switched off to illustrate per-function control; a fresh install shows every switch on.
+בצילום מסך **שלח הודעה** ו**קבל הודעות אחרונות** כבויות כדי להמחיש שליטה לכל פונקציה בנפרד; התקנה חדשה מציגה את כל המתגים דלוקים.
 
-### Write Functions
+### פונקציות כתיבה
 
-| Function         | What it does                                                                                                                                                                                                                                |
-| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Send message** | Sends a text message to a contact (direct message) or to a channel. It refuses text over 228 bytes, and sends at most five messages a minute, so keep assistant-composed messages short. |
+| פונקציה | מה היא עושה |
+|----------|--------------|
+| **שלח הודעה** | שולחת הודעת טקסט לאיש קשר (הודעה ישירה) או לערוץ. היא מסרבת לטקסט מעל 228 בתים, ושולחת לכל היותר חמש הודעות בדקה, לכן שמור על הודעות שהעוזר כותב קצרות. |
 
-### Read Functions
+### פונקציות קריאה
 
-| Function                | What it returns                                                                    |
-| ----------------------- | ---------------------------------------------------------------------------------- |
-| **Get mesh status**     | Whether you're connected to a node, and how many nodes are online. |
-| **Get node list**       | The list of nodes on your mesh.                                    |
-| **Get channel info**    | Information about your channels.                                   |
-| **Get device status**   | Status of your connected node.                                     |
-| **Get node details**    | Detailed information about a specific node.                        |
-| **Get mesh metrics**    | Telemetry and metrics from your mesh.                              |
-| **Get recent messages** | Recent messages from your conversations.                           |
-| **Get unread summary**  | A summary of unread messages.                                      |
+| פונקציה | מה היא מחזירה |
+|----------|-----------------|
+| **קבל מצב mesh** | האם אתה מחובר לצומת, וכמה צמתים מחוברים. |
+| **קבל רשימת צמתים** | הרשימה של הצמתים ב-mesh שלך. |
+| **קבל פרטי ערוץ** | מידע על הערוצים שלך. |
+| **קבל מצב מכשיר** | מצבו של הצומת המחובר שלך. |
+| **קבל פרטי צומת** | מידע מפורט על צומת מסוים. |
+| **קבל מדדי mesh** | נתוני טלמטריה ומדדים מה-mesh שלך. |
+| **קבל הודעות אחרונות** | הודעות אחרונות מהשיחות שלך. |
+| **קבל סיכום לא נקראו** | סיכום של הודעות שלא נקראו. |
 
-## Privacy
+## פרטיות
 
-> 🔒 **Privacy:** The **Send message** function lets an assistant send messages to your mesh on your behalf, and the read functions expose node, message, and metric data to it. Because all of them start enabled, the choice you make here is what to turn off rather than what to turn on. Each function has its own toggle, and **Allow AI access** turns all of them off at once.
+> 🔒 **פרטיות:** הפונקציה **שלח הודעה** מאפשרת לעוזר לשלוח הודעות ל-mesh שלך בשמך, והפונקציות לקריאה חושפות לו נתוני צמתים, הודעות ומדדים. מאחר שכולן מתחילות דלוקות, הבחירה שאתה עושה כאן היא מה לכבות ולא מה להדליק. לכל פונקציה יש מתג משלה, ו**אפשר גישת AI** מכבה את כולן בבת אחת.
 
-## Related Topics
+## נושאים קשורים
 
-- [Messages & Channels](messages-and-channels) — sending messages directly in the app
-- [Nodes](nodes) — the node list the read functions draw from
-- [Node Metrics](node-metrics) — the telemetry behind Get mesh metrics
+- [הודעות וערוצים](messages-and-channels) — שליחת הודעות ישירות באפליקציה
+- [צמתים](nodes) — רשימת הצמתים שהפונקציות לקריאה שואבות ממנה
+- [מדדי צומת](node-metrics) — הטלמטריה שמאחורי קבל מדדי mesh

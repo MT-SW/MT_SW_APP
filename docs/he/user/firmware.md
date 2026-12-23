@@ -1,6 +1,6 @@
 ---
-title: Firmware Updates
-parent: User Guide
+title: עדכוני קושחה
+parent: מדריך למשתמש
 nav_order: 13
 last_updated: 2026-12-18
 description: Update your node's firmware over Bluetooth, Wi-Fi, or USB — OTA process, version channels, pre-flight checks, and recovery.
@@ -11,236 +11,297 @@ aliases:
   - flash
 ---
 
-# Firmware Updates
+# עדכוני קושחה
 
-Keep your MT_SW node up to date with the latest firmware for new features, bug fixes, and security improvements.
+שמור על צומת ה-mesh שלך מעודכן עם הקושחה האחרונה, לתכונות חדשות, תיקוני שגיאות ושיפורי אבטחה.
 
-## Checking for Updates
+## בדיקת עדכונים
 
-1. Open **Settings** for the connected node and, under **Advanced**, tap **Firmware Update**. The entry appears only for OTA-capable nodes.
-2. The screen opens with a card for your radio: its picture and name, the firmware it runs, and how the selected release compares: **Up to date**, **Version X is available**, or **Version X is older than this firmware** when installing it would downgrade the radio. **Advanced** on the card shows the PlatformIO target and architecture, for support.
-3. Below the card, pick a release channel. The selected release's notes sit under the **Update** button.
+1. פתח את **הגדרות** של הצומת המחובר, ותחת **מתקדם** הקש על **עדכון קושחה**. הפריט מופיע רק בצמתים שתומכים ב-OTA.
+2. המסך נפתח עם כרטיס למכשיר שלך: התמונה והשם שלו, הקושחה שהוא מריץ, ואיך הגרסה הנבחרת משתווה אליו: **מעודכן**, **גרסה X זמינה**, או **גרסה X ישנה מהקושחה הזו** כשההתקנה תחזיר את המכשיר לגרסה ישנה יותר. **מתקדם** בכרטיס מציג את יעד ה-PlatformIO ואת הארכיטקטורה, לצורך תמיכה.
+3. מתחת לכרטיס בחר ערוץ שחרור. ההערות של הגרסה הנבחרת נמצאות מתחת לכפתור **עדכן**.
 
-![The radio card with an update available](../../assets/screenshots/firmware_radio_card.png)
+![כרטיס המכשיר עם עדכון זמין](../../assets/screenshots/firmware_radio_card.png)
 
-The app also tells you when the connected node is behind the latest stable release. The **Connect** tab shows a **Firmware update available** card naming the installed and the stable version, and a notification says the same once per node and release. Its button reads **Update** when the app can update the node over the current connection, and opens the Firmware Update screen with the stable release selected. It reads **Open MT_SW_APP Flasher** when the app can't.
+האפליקציה גם מודיעה לך כשהצומת המחובר מאחור אחרי הגרסה היציבה האחרונה. הלשונית **התחברות** מציגה כרטיס **עדכון קושחה זמין** שמציין את הגרסה המותקנת ואת הגרסה היציבה, והתראה אומרת את אותו דבר פעם אחת לכל צומת ולכל שחרור. הכפתור שעליו כתוב **עדכן** כשהאפליקציה יכולה לעדכן את הצומת דרך החיבור הנוכחי, והוא פותח את מסך עדכון הקושחה עם השחרור היציב נבחר. הוא מציג **פתח את MT_SW_APP Flasher** כשהאפליקציה לא יכולה.
 
-## Update Methods
+## שיטות עדכון
 
-The Firmware Update screen picks the method from how the node is connected. Its **Update** button carries the method's icon: Bluetooth, Wi-Fi or USB.
+מסך עדכון הקושחה בוחר את השיטה לפי אופן החיבור של הצומת. לכפתור **עדכן** יש את הסמל של השיטה: Bluetooth, Wi-Fi או USB.
 
-| Connection | nRF52             | ESP32     | RP2040            |
-| ---------- | ----------------- | --------- | ----------------- |
-| Bluetooth  | BLE OTA           | BLE OTA   | —                 |
-| Network    | —                 | Wi-Fi OTA | —                 |
-| USB        | USB File Transfer | —         | USB File Transfer |
+| חיבור | nRF52 | ESP32 | RP2040 |
+|---|---|---|---|
+| Bluetooth | BLE OTA | BLE OTA | — |
+| רשת | — | Wi-Fi OTA | — |
+| USB | USB File Transfer | — | USB File Transfer |
 
-Where the table has no method, the screen says firmware updates are not supported over this connection. Connect another way, or use the [Web Flasher](https://flasher.meshtastic.org).
+במקום שבטבלה אין שיטה, המסך מציין שעדכוני קושחה אינם נתמכים בחיבור הזה. התחבר בדרך אחרת, או השתמש ב-[Web Flasher](https://flasher.meshtastic.org).
 
-### OTA (Over-The-Air) via Bluetooth
+### OTA (Over-The-Air) דרך Bluetooth
 
-The most common update method for Android users:
+שיטת העדכון הנפוצה ביותר למשתמשי Android:
 
-> ⚠️ **Warning:** Interrupting a firmware update can leave the node unable to boot. Keep the phone nearby and both devices powered until the update completes.
+> ⚠️ **אזהרה:** הפסקת עדכון קושחה עלולה להשאיר את הצומת בלי יכולת לעלות. השאר את הטלפון או המחשב בקרבת מקום ושני המכשירים מחוברים לחשמל עד שהעדכון מסתיים.
 
-1. Ensure your node is connected via Bluetooth.
-2. Navigate to the Firmware Update screen.
-3. Pick **Stable**, **Alpha**, **Nightly** or **Local File**, then select the desired firmware version.
-4. Check the **Before you update** list above the button: the radio is charged or plugged in, this device stays close to it, and the app stays open until it finishes. Over Wi-Fi the second line reads "This device and the radio stay on the same network", over USB "The cable stays plugged in".
-5. Tap **Update**. The update starts right away. With **Erase device during update** on, **Erase and update?** asks first. For **Local File** the button reads **Select Local File** and opens the file picker.
-6. Wait for the update to complete. The screen names the step it is on: **Getting your radio ready**, **Sending firmware**, then **Restarting your radio**. While the app is talking to the radio, **Details** shows what it is doing at that moment.
+1. ודא שהצומת שלך מחובר דרך Bluetooth.
+2. עבור למסך עדכון הקושחה.
+3. בחר **יציב**, **Alpha**, **Nightly** או **קובץ מקומי**, ואז בחר את גרסת הקושחה הרצויה.
+4. בדוק את הרשימה **לפני העדכון, ודא ש:** שמעל הכפתור: המכשיר טעון או מחובר לחשמל, הטלפון או המחשב נשארים קרובים אליו, והאפליקציה נשארת פתוחה עד שהיא מסתיימת. דרך Wi-Fi השורה השנייה אומרת "הטלפון או המחשב והמכשיר נשארים באותה רשת", ודרך USB "הכבל נשאר מחובר".
+5. הקש על **עדכן**. העדכון מתחיל מיד. כשהמתג **מחק מכשיר בזמן העדכון** דלוק, **למחוק ולעדכן?** שואל קודם. עבור **קובץ מקומי** הכפתור כתוב **בחר קובץ מקומי** ופותח את בורר הקבצים.
+6. המתן עד שהעדכון מסתיים. המסך מציין את השלב שבו הוא נמצא: **מכין את המכשיר**, אחר כך **שולח קושחה**, ואז **מפעיל מחדש את המכשיר**. בזמן שהאפליקציה מדברת עם המכשיר, **פרטים** מציג מה היא עושה באותו רגע.
 
-![The checklist above the Update button](../../assets/screenshots/firmware_checklist.png)
+![רשימת הבדיקה מעל כפתור העדכון](../../assets/screenshots/firmware_checklist.png)
 
-![Sending firmware, with the transfer's progress](../../assets/screenshots/firmware_sending.png)
+![שליחת קושחה, עם התקדמות ההעברה](../../assets/screenshots/firmware_sending.png)
 
-While the update downloads, processes, uploads or verifies, the screen stays on. During an update, including the bootloader review, the system back button or gesture and the arrow in the top bar ask **Stop update?** with **Stop** and **Keep going**. A node that is mid-update stays in update mode until you finish or recover it. You can also tap **Play Chirpy Hop** to play a short runner game: tap to jump, swipe down to crouch. The update's progress stays visible above the game, and back returns to the update screen. When the update finishes or fails, the game stops and offers **Back to update**. Your best score is kept on this device.
+בזמן שהעדכון מוריד, מעבד, מעלה או מאמת, המסך נשאר דלוק. במהלך עדכון, כולל בדיקת מטען האתחול, כפתור החזרה של המערכת או תנועת החזרה, והחץ בשורה העליונה שואלים **לעצור את העדכון?** עם **עצור** ו-**המשך**. צומת שנמצא באמצע עדכון נשאר במצב עדכון עד שתסיים או תשחזר אותו. אפשר גם להקיש על **הפעל את Chirpy Hop** כדי לשחק משחק ריצה קצר: הקש כדי לקפוץ, והחלק למטה כדי להתכופף. ההתקדמות של העדכון נשארת מוצגת מעל המשחק, וחזרה מחזירה למסך העדכון. כשהעדכון מסתיים או נכשל, המשחק נעצר ומציע **חזרה לעדכון**. התוצאה הטובה ביותר שלך נשמרת במכשיר הזה.
 
-![Firmware checking for updates](../../assets/screenshots/firmware_checking.png)
+![הקושחה בודקת אם יש עדכונים](../../assets/screenshots/firmware_checking.png)
 
-Some boards ship with a bootloader that cannot take a Bluetooth update. For these, the screen shows a warning card before you start, with a hint for the board where one exists. **Don't show again for this device** hides it for that node. When a stock nRF bootloader limits how fast the upload can run, the screen says so during the upload, and again on the success screen, with a link to the MT_SW nRF52 Bootloader, which makes Bluetooth updates much faster.
+חלק מהלוחות מגיעים עם מטען אתחול שלא יכול לקבל עדכון דרך Bluetooth. עבורם, המסך מציג כרטיס אזהרה לפני ההתחלה, עם רמז ללוח כשיש כזה. **אל תציג שוב למכשיר הזה** מסתיר אותו לצומת הזה. כשמטען אתחול nRF מקורי מגביל את מהירות ההעלאה, המסך אומר זאת במהלך ההעלאה, ושוב במסך ההצלחה, עם קישור ל-Meshtastic nRF52 Bootloader, שמזרז מאוד עדכוני Bluetooth.
 
-#### Erase device during update
+#### מחק מכשיר בזמן העדכון
 
-Where the app offers it, an **Erase device during update** switch appears above the update button. It is a per-update opt-in and is never remembered.
+במקום שהאפליקציה מציעה זאת, מופיע מתג **מחק מכשיר בזמן העדכון** מעל כפתור העדכון. זו בחירה לעדכון אחד בלבד, והיא לעולם לא נזכרת.
 
-| Method          | What erasing does                                                                                                                      |
-| --------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| BLE / Wi-Fi OTA | Factory-resets the device once the update is verified. All settings and Bluetooth pairing are removed. |
-| USB             | Wipes the device's flash completely, then installs the selected firmware from scratch.                                 |
+| שיטה | מה המחיקה עושה |
+|---|---|
+| BLE / Wi-Fi OTA | מאפס את היצרן לאחר שהעדכון מאומת. כל ההגדרות וצימוד ה-Bluetooth נמחקים. |
+| USB | מוחק לגמרי את הזיכרון של המכשיר, ואז מתקין את הקושחה שנבחרה מההתחלה. |
 
-It is not offered for a local firmware file, during a recovery update, or over USB in the desktop app — the USB erase runs the Android-only maintenance sequence below. Over USB it is offered for nRF52 and RP2040 nodes only, and when the app can't erase one safely, the switch is shown disabled with the reason. Afterwards the device needs setting up — and pairing — again.
+זה לא מוצע לקובץ קושחה מקומי או במהלך עדכון שחזור; מחיקת USB מריצה את רצף התחזוקה שלהלן (Android ומחשב). דרך USB זה מוצע רק לצמתים עם nRF52 ו-RP2040, וכשהאפליקציה לא יכולה למחוק אחד בבטחה, המתג מוצג כבוי עם הסיבה. אחר כך המכשיר צריך הגדרה מחדש — וצימוד — מההתחלה.
 
-### OTA via Wi-Fi (network-connected ESP32)
+### חומרה לא ידועה: בחירת הסוג
 
-When an ESP32 node is connected over the network rather than Bluetooth, the app offers **Wi-Fi OTA**, which pushes the same update over TCP:
+כשהאפליקציה לא יכולה לזהות מה החומרה (לוח תוצרת בית / PRIVATE_HW, או יציאה או מכשיר שנבחרו בלי חיבור), מסך העדכון מציג כפתורים **ESP32**, **nRF52** ו-**RP2040**. הבחירה קובעת איזה מתקין נעשה בו שימוש; אחר כך בוחרים את הקובץ שלך. סוג שאי אפשר להעלות דרך החיבור הנוכחי מסומן באפור. כל הגרסאות (כבל במקום שהמערכת תומכת בו). בלי חיבור הכפתורים מופיעים רק אחרי בחירה ב-**לא ברשימה (DIY או אחר)** בסוף רשימת הדגמים. השאלה והפריט הזה מופיעים רק עם הקובץ המקומי, כי אין מה להוריד ללוח כזה.
 
-1. Connect to the node over the network (see [Connections](connections)).
-2. Open the Firmware Update screen and pick a version.
-3. Tap **Update**. Keep the node and phone on the same network for the whole transfer.
+### ESP32 דרך Bluetooth בלי חיבור לאפליקציה
 
-Wi-Fi OTA installs the ESP32 app image, a `.bin` file, rather than the `.uf2` a USB update uses. The app selects the right file from the release for you.
+ESP32 תקין שאינו מחובר לאפליקציה אפשר לבחור ברשימת מכשירי Bluetooth (הלשונית "מכשיר אחר"), לתת לו דגם, ולהעלות אליו קובץ. האפליקציה שולחת למכשיר את פקודת מצב ה-OTA ישירות, וכותבת את הקובץ דרך Bluetooth.
 
-### In-App USB Update
+זה עובד רק אם למכשיר כבר יש מחיצת OTA (זה תלוי באופן ההתקנה; האפליקציה לא יכולה לשנות את זה). בלעדיה המכשיר מסרב ושום דבר לא משתנה. זה גם לא עובד במכשיר שבו מצב ניהול דלוק. אם אין מחיצת OTA, חבר את המכשיר בכבל והתקן התקנה מלאה באפליקציה (קובץ מפעל / מלא, וגם קובץ מלא משלך מההפצה שלנו). התקנה מלאה מוחקת הגדרות, ערוצים ומפתחות, לכן שמור קודם גיבוי של הנתונים שלך. אחריה מחיצת ה-OTA קיימת.
 
-When your nRF52 or RP2040 node is connected over **USB/serial** (rather than Bluetooth), the Firmware Update screen offers **USB File Transfer**. The app restarts the device into update mode, then shows **Update over USB** as numbered steps: the first, putting the radio in update mode, is already done, and **Choose drive** asks for the device's drive, then the app writes the `.uf2` file onto it. On desktop that step reads **Save firmware** and saves the file through a file picker. This option appears only on a USB/serial connection. It is not available over Bluetooth, and ESP32 nodes have no USB update path in the app.
+### OTA דרך Wi-Fi (ESP32 מחובר לרשת)
 
-![Update over USB as numbered steps, as desktop shows them](../../assets/screenshots/firmware_usb_steps.png)
+כשצומת ESP32 מחובר דרך הרשת ולא דרך Bluetooth, האפליקציה מציעה **Wi-Fi OTA**, שדוחף את אותו עדכון דרך TCP:
 
-The web app runs the same update over Web Serial: it reboots the node into DFU mode and saves the `.uf2` through the browser's save dialog; pick the node's DFU drive there. Where the browser has no save dialog the file arrives as a download instead, and the update finishes only once you copy it to that drive. It is the only update the web app offers; Bluetooth updates and ESP32 nodes need the Android or desktop app, or the [Web Flasher](https://flasher.meshtastic.org). The release list downloads only on sites the firmware host allows, so a self-hosted copy of the web app updates from a local file.
+1. התחבר לצומת דרך הרשת (ראה [חיבורים](connections)).
+2. פתח את מסך עדכון הקושחה ובחר גרסה.
+3. הקש על **עדכן**. שמור את הצומת ואת הטלפון או המחשב שלך באותה רשת לאורך כל ההעברה.
 
-A vendor nRF bootloader supplied as a `.zip` (e.g. RAK WisBlock RAK4631) can't be copied to the drive. Use the app's bootloader upgrade, or flash the `.zip` with a serial DFU tool such as `adafruit-nrfutil`. A bootloader supplied as an `update-....uf2` **can** be installed by copying it to the drive; that is how the app's own bootloader upgrade works. The app surfaces a hint when the serial-only route applies.
+Wi-Fi OTA מתקין את תמונת האפליקציה של ESP32, קובץ `.bin`, ולא את ה-`.uf2` שבו משתמש עדכון USB. האפליקציה בוחרת בשבילך את הקובץ הנכון מהשחרור.
 
-### Factory Erase and Bootloader Upgrade
+#### פעם ראשונה ב-ESP32 עם קושחת MT_SW: הקובץ המלא (`-full.bin`)
 
-On a **USB/serial** connection, nRF52 and RP2040 devices can be wiped as part of an update — that is the **Erase device during update** opt-in described earlier on this page. nRF52 devices additionally offer **Upgrade bootloader** where an upgraded bootloader is published for the board; RP2040 devices run no Adafruit bootloader, so they never see it. The upgrade installs the [MT_SW nRF52 Bootloader](https://github.com/meshtastic/nRF52_Bootloader) release named on the card.
+עדכון באוויר (OTA) מהאפליקציה הזו עובד ב-ESP32 רק אחרי שהעלית פעם אחת קובץ מלא מיוחד (`-full.bin`).
 
-Both are Android-only. They depend on Android's update-drive checks, so the desktop app does not show them — use the [Web Flasher](https://flasher.meshtastic.org) there instead.
+- העלה את הקובץ מדף אינטרנט: מה-web flasher המקורי או מאחר. העלאה שלו מהאפליקציה הזו לא תעבוד.
+- **אזהרה:** הקובץ מוחק את כל ההגדרות של המכשיר. קודם צור גיבוי של ההגדרות, אחר כך העלה את הקובץ, ואז שחזר את ההגדרות.
+- אחר כך, כל עדכון הבא דרך Wi-Fi עובד מהאפליקציה הזו.
+- אם כבר העלית את הקושחה המקורית עם ה-web flasher והשתמשת באפשרות המחיקה, אתה מכוסה ויכול לעדכן מיד.
+- אם אתה צריך `-full.bin` למכשיר שלך, בקש מצוות MT_SW וספר להם איזו חומרה יש לך.
 
-Select a firmware version before either one: the app hides both until a release is chosen, because the firmware is reinstalled after the device is wiped or the new bootloader is written.
+אותו מידע מופיע במסך עדכון הקושחה כשבוחרים **קובץ מקומי** עבור ESP32.
 
-Both a USB erase and a bootloader upgrade write two files in turn, so you are asked to choose the device's update drive twice: once for the erase or bootloader image, then again for the firmware. Each pass shows its numbered steps. An erase starts as soon as you tap **Choose drive** and pick the drive; a bootloader upgrade first shows the installed and latest versions, and nothing is written until you tap **Install bootloader**. **Skip** reinstalls the firmware without it.
+### ESP32 דרך USB (Android ומחשב)
 
-The app reads `INFO_UF2.TXT` from the drive you select to confirm it really is the device's update drive and to identify the board before writing anything.
+**בחירה וכלים:** "עדכון תוכנה" או "התקנה מלאה"; הגדרות מתקדמות מאחורי גלגל השיניים.
 
-For a bootloader upgrade, the app also reads the installed bootloader version from `INFO_UF2.TXT` and shows it next to the latest release before writing anything. When the running firmware doesn't report its bootloader, the installed version appears only once the device has restarted into update mode. If the two match, the bootloader is left as it is: tap **Next** to reinstall the firmware. Otherwise choose **Install bootloader** to write it, or **Skip** to reinstall the firmware without changing it.
+**כלי ESP32 (Android ומחשב).** גיבוי אוטומטי של ההגדרות לפני ההעלאה (אפשר לכבות), בדיקה שהקובץ מתאים למחיצה, גיבוי מלא של הזיכרון לקובץ, מידע על השבב וצג סריאלי. לא נבדק על מכשיר. גיבויים מכילים את מפתחות המכשיר, אל תשתף אותם.
 
-![The installed and latest bootloader before anything is written](../../assets/screenshots/firmware_bootloader_review.png)
+**אפשרויות USB נוספות ל-ESP32.** מאחורי גלגל השיניים של ESP32: העלאה דחוסה (דלוקה כברירת מחדל), מהירות עד 921600, כתובות מוכנות לקבצים נוספים ומחיקת זיכרון עם אישור. גודל הפלאש נקרא מהשבב. לא נבדק על מכשיר.
 
-On nRF52 the app must already know which Bluetooth stack your device uses before it starts, because it can't read the bootloader until the device has rebooted. If it can't confirm the stack, it refuses to erase and points you at the [Web Flasher](https://flasher.meshtastic.org) instead. In the Web Flasher, choosing the wrong Bluetooth stack can leave the node recoverable only with a hardware programmer.
+**התקנה נקייה משחרור דרך USB.** כשהתקנה מלאה דלוקה, האפליקציה מורידה בעצמה את קובץ ה-.factory.bin של המכשיר. לא נבדק על מכשיר.
 
-Once the drive is readable, how an nRF52 device is erased depends on its bootloader:
+חבר את המכשיר בכבל והתחבר אליו דרך USB. קובץ יישום רגיל כותב רק את היישום. קבצי מפעל ומלאים דורשים "התקנה מלאה". מצב מתקדם מאפשר כתובת, קבצים נוספים, מחיקת הזיכרון (רק בהתקנה מלאה) וכתיבה מהירה יותר. iPhone/iPad לא מאפשרים את זה.
 
-- **Newer bootloaders erase themselves.** A bootloader that advertises factory-erase support in `INFO_UF2.TXT` (OTAFIX 2.4 and later) takes a single, board-agnostic erase file. The bootloader wipes your settings, channels, keys and the stored node list itself, leaves the installed firmware in place, and comes back as an update drive a second or two later for the firmware file. There is no Bluetooth-stack choice to get wrong on this path.
-- **Older bootloaders need a Bluetooth-stack-specific erase.** On these the app writes a small erase program matched to your device's Bluetooth stack, then starts it over the serial port. If the drive reports a different stack than expected, the app refuses rather than guessing.
+### עדכון USB בתוך האפליקציה
 
-The app picks the path from what the drive reports; you don't choose it.
+כשהצומת nRF52 או RP2040 שלך מחובר דרך **USB/סריאלי** (ולא דרך Bluetooth), מסך עדכון הקושחה מציע **USB File Transfer**. האפליקציה מפעילה מחדש את המכשיר במצב עדכון, ואז מציגה את **עדכון דרך USB** כשלבים ממוספרים: הראשון, הכנסת המכשיר למצב עדכון, כבר בוצע, ו-**בחר כונן** מבקש את הכונן של המכשיר, ואז האפליקציה כותבת עליו את קובץ `.uf2`. במחשב השלב הזה כתוב **שמור קושחה**, והוא שומר את הקובץ דרך בורר קבצים. האפשרות הזו מופיעה רק בחיבור USB/סריאלי. היא לא זמינה דרך Bluetooth, ולצמתי ESP32 אין נתיב עדכון USB באפליקציה.
 
-### Bootloader version and upgrade over Bluetooth
+![עדכון דרך USB כשלבים ממוספרים, כפי שהמחשב מציג אותם](../../assets/screenshots/firmware_usb_steps.png)
 
-An nRF52 node on firmware that reports its bootloader version shows it while it runs. The device card on the firmware screen then shows a **Bootloader** row with the latest release beside it, on any connection. Every bootloader before 2.6.0 reports the same value, so those read **Bootloader: older than 2.6.0**. A node that reports no version shows no row. A node that reports the latest release isn't offered an upgrade.
+אפליקציית האינטרנט מריצה את אותו עדכון דרך Web Serial: היא מאתחלת את הצומת למצב DFU ושומרת את ה-`.uf2` דרך חלון השמירה של הדפדפן; שם בחר את כונן ה-DFU של הצומת. כשלדפדפן אין חלון שמירה, הקובץ מגיע כהורדה, והעדכון מסתיים רק אחרי שתעתיק אותו לכונן הזה. זה העדכון היחיד שאפליקציית האינטרנט מציעה; עדכוני Bluetooth וצמתי ESP32 דורשים את אפליקציית Android או המחשב, או את [Web Flasher](https://flasher.meshtastic.org). רשימת השחרורים נטענת רק באתרים שמארח הקושחה מאשר, לכן עותק מקומי של אפליקציית האינטרנט מתעדכן מקובץ מקומי.
 
-The screen offers **Upgrade bootloader** over Bluetooth when all of these hold:
+מטען אתחול nRF של ספק שמגיע כקובץ `.zip` (למשל RAK WisBlock RAK4631) לא ניתן להעתקה לכונן. השתמש בעדכון מטען האתחול של האפליקציה, או העלה את ה-`.zip` עם כלי DFU סריאלי כמו `adafruit-nrfutil`. מטען אתחול שמגיע כ-`update-....uf2` **אפשר** להתקין על ידי העתקה לכונן; כך עובד עדכון מטען האתחול של האפליקציה עצמה. האפליקציה מציגה רמז כשנתיב הסריאלי בלבד חל.
 
-- the node is connected over Bluetooth
-- it reports a bootloader older than the latest release
-- a firmware version is selected
+### מחיקת מפעל ועדכון מטען אתחול
 
-Unplug the USB cable before starting. With a cable attached, the new bootloader comes up as an update drive, not over Bluetooth, and the app cannot send the firmware.
+בחיבור **USB/סריאלי** אפשר למחוק מכשירי nRF52 ו-RP2040 כחלק מעדכון — זו בחירת **מחק מכשיר בזמן העדכון** שתוארה קודם בדף הזה. מכשירי nRF52 מציעים בנוסף **שדרג מטען אתחול** במקום שבו פורסם מטען אתחול משודרג ללוח; למכשירי RP2040 אין מטען אתחול של Adafruit, ולכן הם לעולם לא רואים אותו. השדרוג מתקין את [Meshtastic nRF52 Bootloader](https://github.com/meshtastic/nRF52_Bootloader) בשחרור שמופיע בכרטיס.
 
-The app sends the new bootloader over Bluetooth, then reinstalls the selected firmware, because writing the bootloader erases it. The whole upgrade takes about 10 minutes. Afterward the **Bootloader** row shows the latest release.
+שני אלה עובדים ב-Android ובמחשב (במחשב בוחרים את תיקיית כונן המכשיר). ב-iPhone/iPad אין אותם — השתמש ב-[Web Flasher](https://flasher.meshtastic.org) במחשב.
 
-Before writing, the app verifies the download and reads the board name from the bootloader. If the package fails verification, nothing is written. Over Bluetooth the upgrade works only on a bootloader that uses Legacy DFU. On any other the update stops with nothing written and the app tries to return the node to its firmware. If it stays in update mode, see [Update Stuck](#update-stuck). If the bootloader names a different board or none, nothing is written and the node restarts into its firmware.
+בחר גרסת קושחה לפני אחד מהם: האפליקציה מסתירה את שניהם עד שנבחר שחרור, כי הקושחה מותקנת מחדש אחרי שהמכשיר נמחק או אחרי שמטען האתחול החדש נכתב.
 
-A node that doesn't come back over Bluetooth after the bootloader is written can be finished either way: install the firmware from its update drive over USB, or unplug it, reset it, and use **Resume firmware update** on the **Connect** tab.
+מחיקת USB ושדרוג מטען אתחול כותבים שני קבצים בזה אחר זה, ולכן מבקשים ממך לבחור את כונן העדכון של המכשיר פעמיים: פעם אחת למחיקה או לתמונת מטען האתחול, ואז שוב לקושחה. כל מעבר מציג את השלבים הממוספרים שלו. מחיקה מתחילה ברגע שתקיש על **בחר כונן** ותבחר את הכונן; שדרוג מטען אתחול מציג קודם את הגרסה המותקנת והאחרונה, ולא נכתב כלום עד שתקיש על **התקן מטען אתחול**. **דלג** מתקין מחדש את הקושחה בלי זה.
 
-### What the nRF52 bootloader does
+האפליקציה קוראת את `INFO_UF2.TXT` מהכונן שבחרת כדי לוודא שזה באמת כונן העדכון של המכשיר ולזהות את הלוח לפני שכותבים משהו.
 
-Version 2.6.0 and later of the MT_SW nRF52 Bootloader does the following while the update drive is up.
+לשדרוג מטען אתחול, האפליקציה קוראת גם את גרסת מטען האתחול המותקנת מ-`INFO_UF2.TXT` ומציגה אותה ליד השחרור האחרון לפני שכותבים משהו. כשהקושחה שרצה לא מדווחת על מטען האתחול שלה, הגרסה המותקנת מופיעה רק אחרי שהמכשיר עלה מחדש למצב עדכון. אם שתיהן זהות, מטען האתחול נשאר כמו שהוא: הקש **הבא** כדי להתקין מחדש את הקושחה. אחרת בחר **התקן מטען אתחול** כדי לכתוב אותו, או **דלג** כדי להתקין מחדש את הקושחה בלי לשנות אותו.
 
-- **Backup.** `CURRENT.UF2` on the drive is a copy of the installed firmware. Copy it off to back up, or back onto the drive to reinstall.
-- **Screen.** On a node with a screen, the title reads BOOTLOADER, ERASE, WRONG FILE or NO FIRMWARE, and a progress bar shows the copy.
-- **Fault report.** After a fault the bootloader records it once, and the app shows **Bootloader reported a fault:** with the `id`, `pc` and `info` values the first time it reads the drive during a USB update.
-- **Wrong file.** A firmware file the board cannot take is refused as WRONG FILE.
-- **Interrupted copy.** If the cable is pulled mid-copy, the node has no firmware. Plug it in again and copy the firmware once more.
-- **Idle.** After 6 minutes with no update activity, a node with firmware boots it. A node with no firmware keeps waiting.
-- **Single-button boards.** The T1000-E and the MeshTracker X1 have no reset button. Hold the button for about 3 seconds while the node powers on to enter update mode. Eject the drive from the computer to leave without copying a file. The app's USB update needs no button.
+![מטען האתחול המותקן והאחרון לפני שנכתב משהו](../../assets/screenshots/firmware_bootloader_review.png)
 
-### Other Flashing Options
+ב-nRF52 האפליקציה חייבת לדעת כבר לפני ההתחלה איזה מחסנית Bluetooth המכשיר שלך משתמש בה, כי היא לא יכולה לקרוא את מטען האתחול לפני שהמכשיר הופעל מחדש. אם היא לא יכולה לאשר את המחסנית, היא מסרבת למחוק ומפנה אותך ל-[Web Flasher](https://flasher.meshtastic.org). ב-Web Flasher, בחירה של מחסנית Bluetooth שגויה יכולה להשאיר את הצומת ברמה שאפשר לשחזר רק עם מתכנת חומרה.
 
-For recovery or when neither OTA nor in-app USB is available:
+כשהכונן קריא, אופן המחיקה של מכשיר nRF52 תלוי במטען האתחול שלו:
 
-- Use the [Meshtastic Web Flasher](https://flasher.meshtastic.org)
-- Or the [Meshtastic CLI tool](https://meshtastic.org/docs/getting-started/flashing-firmware) on desktop
+- **מטעני אתחול חדשים מוחקים את עצמם.** מטען אתחול שמכריז על תמיכה במחיקת מפעל ב-`INFO_UF2.TXT` (OTAFIX 2.4 ומעלה) מקבל קובץ מחיקה אחד, שלא תלוי בלוח. מטען האתחול מוחק בעצמו את ההגדרות, הערוצים, המפתחות ורשימת הצמתים השמורה, משאיר את הקושחה המותקנת במקומה, וחוזר ככונן עדכון אחרי שנייה או שתיים לקובץ הקושחה. בנתיב הזה אין בחירת מחסנית Bluetooth שאפשר לטעות בה.
+- **מטעני אתחול ישנים צריכים מחיקה ספציפית למחסנית Bluetooth.** בהם האפליקציה כותבת תוכנית מחיקה קטנה שמתאימה למחסנית Bluetooth של המכשיר שלך, ואז מפעילה אותה דרך יציאה סריאלית. אם הכונן מדווח על מחסנית אחרת מהצפוי, האפליקציה מסרבת במקום לנחש.
 
-## Version Channels
+האפליקציה בוחרת את הנתיב לפי מה שהכונן מדווח; אתה לא בוחר אותו.
 
-| ערוץ       | תיאור                                                                                                                                                                                             |
-| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Stable     | Recommended for most users; tested releases                                                                                                                                                       |
-| Alpha      | Preview releases; may contain bugs                                                                                                                                                                |
-| Local File | Flash a firmware file you select yourself, instead of a downloaded release. The button reads **Select Local File**, and the app asks you to confirm the file name before flashing |
+כמו ב-Bluetooth, **שדרג מטען אתחול** שואל איזה מטען אתחול להתקין (ראה למטה) ומה להחזיר: **קובץ .uf2 משלך** או השחרור הרשמי, שנכתב רק כשבוחרים בו, אחרי אזהרה.
 
-## Pre-Update Checklist
+### גרסת מטען אתחול ועדכון דרך Bluetooth
 
-Before updating:
+צומת nRF52 על קושחה שמדווחת על גרסת מטען האתחול שלה מציג אותה בזמן ההרצה. כרטיס המכשיר במסך הקושחה מציג אז שורה **מטען אתחול** עם השחרור האחרון לידה, בכל חיבור. כל מטען אתחול לפני 2.6.0 מדווח את אותו ערך, לכן הם מוצגים כ-**מטען אתחול: ישן מ-2.6.0**. צומת שלא מדווח על גרסה לא מציג שורה.
 
-- [ ] Battery above 50%, recommended. The app itself refuses to start an update only when the node reports 10% or less
-- [ ] A stable connection over the method you're updating with: Bluetooth, Wi-Fi, or USB
-- [ ] Note your current settings (they may reset on major version changes)
-- [ ] Check the release notes for breaking changes
-- [ ] Update the MT_SW app itself, before or alongside firmware updates, to ensure compatibility
+המסך מציע **שדרג מטען אתחול** דרך Bluetooth כשכל אלה מתקיימים:
 
-## Post-Update
+- הצומת מחובר דרך Bluetooth
 
-After the firmware is written, the app verifies the update and waits for the device to come back online:
+אחרי הקשה על הכפתור בוחרים **איזה מטען אתחול** להתקין:
 
-![Restarting your radio while the app waits for it to reconnect](../../assets/screenshots/firmware_verifying.png)
+- **הגרסה האחרונה** (ברירת מחדל). אם למכשיר כבר יש אותה, לא נכתב כלום.
+- **גרסה אחרת**, גם ישנות יותר, מרשימת השחרורים שנקראת מהאינטרנט; ההורדה נבדקת מול הסכום שלה.
+- **קובץ מטען אתחול משלך**: `.zip` דרך Bluetooth, `.uf2` דרך USB.
 
-Once the update succeeds:
+חבילת מטען האתחול האחרונה שהורדה נשארת באפליקציה: אפשר להתקין את אותה חבילה שוב בלי אינטרנט, ורשימת הגרסאות מההורדה האחרונה נשארת זמינה. קושחת המקור עדיין מורדת מהאינטרנט.
 
-- The node reboots automatically
-- The Bluetooth connection re-establishes
-- Verify your settings are intact
-- Confirm the new version on the radio card at the top of the Firmware Update screen — it's also shown on the node's detail page and the Connections screen
+במסך העדכון, **מטעני אתחול שמורים** שומר חבילות לעד 5 דגמים (גרסה אחת לכל דגם) למקומות בלי אינטרנט. חבילה שמורה נמצאת בשימוש אוטומטית. כשיוצאת גרסה חדשה יותר, **עדכן** מוריד אותה לדגמים השמורים, **החלף** מחליף דגם בדגם אחר, ו-**מחק** מפנה מקום. הבא את קובץ הקושחה שלך.
 
-![Firmware update success](../../assets/screenshots/firmware_success.png)
+כשמשמרים בוחרים את **הדגם והגרסה**. כשיוצאת חדשה יותר, מסך העדכון שואל אם להוריד אותה לכל הדגמים השמורים, לאחד, או לא עכשיו. **מטען אתחול ידנית** (לוח nRF52 תוצרת בית או בלי דגם ידוע) מאפשר לבחור דגם וגרסה, להוריד פעם אחת או לשמור, ולהתקין עם קובץ הקושחה שלך. שם הדגם לא נבדק אז: בחירה שגויה עלולה להפוך את המכשיר ללא שמיש.
 
-## Troubleshooting
+**nRF בכבל** (Android ומחשב): עם מכשיר nRF52, מחובר או שנבחר מהרשימה, מסך העדכון מציע **עדכן מטען אתחול** ו-**מחק** (מחיקה בלבד, או מחיקה והתקנת הקושחה). האפליקציה מפעילה מחדש את המכשיר במצב עדכון בעצמה (מחובר, או שנבחר מרשימת היציאות); אם לא מופיע כונן, לחץ RESET פעמיים. אחר כך בחר את הכונן. דרך Bluetooth אפשר גם להתקין מטען אתחול על מכשיר שנבחר בלי חיבור (**עדכן מטען אתחול**).
 
-### Update Stuck
+**מחיקת nRF52 דרך Bluetooth (כל הגרסאות).** הכפתור **מחק** עובד גם דרך Bluetooth, גם ב-iPhone/iPad וגם בלי אינטרנט: האפליקציה שולחת תוכנית קטנה משלה, שמוחקת הגדרות, ערוצים, מפתחות, רשימת הצמתים והצימודים ב-nRF52840, ואז מתקינה את הקושחה או משאירה את המכשיר במצב עדכון. מטען האתחול לא נגעים בו; זיכרון חיצוני לא נמחק. לפני כל מחיקה (גם בכבל) האפליקציה שואלת שוב, וצריך לסמן תיבה. לא נבדק על מכשיר.
 
-If the update appears frozen:
+עדכון: מכשיר שמופעל מחדש במהלך כתיבה לכונן כבר לא מדווח ככישלון; רמז לנתק את ה-USB במהלך עדכון מטען אתחול. איכות אוויר: מדדי VOC ו-NOx.
 
-- Give it a minute. After writing the image the app waits up to **60 seconds** for the node to come back and report its new version, so a pause at the verify step is expected.
-- If it is still stuck after that, power-cycle the node.
-- Attempt the update again.
+עד 5 שחרורי קושחה רשמיים אפשר לשמור לשטח מתחת לגלגל השיניים במסך העדכון; בכבל האפליקציה מציעה להתקין את הקושחה אחרי מטען האתחול.
 
-The message **Verification timed out. Device did not reconnect in time.** means the image was written but the node did not come back within that window. **Try again** waits for the node again without writing anything, and **Done** leaves the screen. If the node still doesn't return, power-cycle it, then reopen the Firmware Update screen and check the version on the radio card before re-running the update.
+קבצי מחיקה נשמרים יחד עם מטעני האתחול מתחת לגלגל השיניים.
 
-### The update didn't finish
+למסך יש כפתור אחד, **עדכן מטען אתחול**; בחירת דגם וגרסה ידנית נפתחת מהחלון שלו (מיד דרך Bluetooth). **מחק** מאופר כשאי אפשר להשתמש בו.
 
-When an update stops, the screen reads **The update didn't finish** with what to do next. Where the only explanation is a technical error, it says the update stopped before it finished, and **Details** shows that error. **Try again** checks the node again; when a Bluetooth update left it waiting in update mode, the screen offers the recovery update instead.
+דרך Bluetooth הכפתור **עדכן מטען אתחול** מפעיל את המכשיר מחדש במצב עדכון בעצמו (כל הגרסאות).
 
-![Firmware update error](../../assets/screenshots/firmware_error.png)
+מטעני אתחול שמורים נפתחים מה**גלגל השיניים** בשורה העליונה של מסך העדכון, עם כל מכשיר (גם ESP32) או בלי מכשיר.
 
-### Your radio didn't go into update mode
+**אזהרה:** מטען אתחול שגוי, פגום או ישן עלול להפוך את המכשיר ללא שמיש לצמיתות. גרסה אחרת או קובץ משלך דורשים "אני מבין את הסיכון". האפליקציה לא יכולה לבדוק שהקובץ שלך מתאים ללוח.
 
-An nRF52 radio on a bootloader older than 2.6.0 often restarts straight back into its firmware when a Bluetooth update asks it to wait in update mode. The screen says so when all of these hold: the radio took the Bluetooth update's restart request, no scan then found it in update mode, its bootloader is older than 2.6.0 or unreported, and the app has a newer bootloader for that board. Update the bootloader over USB, then try the Bluetooth update again: on Android, connect the radio to the app with a cable and tap **Upgrade bootloader** on **Firmware Updates**; from a computer, follow [Update the nRF52 bootloader](https://meshtastic.org/docs/getting-started/flashing-firmware/nrf52/update-nrf52-bootloader/), the guide **Learn more** opens. If the bootloader is already current, forget the radio in the phone's Bluetooth settings, pair it again and retry: a stale pairing can also keep it from going into update mode.
+האפליקציה שואלת גם מה להתקין אחרי מטען האתחול: **קובץ OTA .zip משלך** או השחרור המקורי. המקורי מותקן רק כשבוחרים בו, אחרי אזהרה שקושחה אחרת (למשל MT_SW_FIRMWARE) תאבד חלק מהפונקציות. כשהמכשיר מריץ קושחה חדשה יותר מהרשמיות, מוצע רק קובץ משלך.
 
-### Radio Won't Boot After Update
+נתק את כבל ה-USB לפני ההתחלה. כשכבל מחובר, מטען האתחול החדש עולה ככונן עדכון, לא דרך Bluetooth, והאפליקציה לא יכולה לשלוח את הקושחה.
 
-A Bluetooth update that stops partway can leave the node waiting in bootloader mode. While the app is disconnected, the **Connect** tab then shows a **Finish updating** card naming the node. Tap **Resume firmware update** and keep the node nearby so the app can re-flash it, or dismiss the card if the update can't be finished from the phone.
+האפליקציה שולחת את מטען האתחול החדש דרך Bluetooth, ואז מתקינה את הקובץ שלך או את השחרור המקורי, כי כתיבת מטען האתחול מוחקת אותו. כל השדרוג לוקח כ-10 דקות. אחר כך השורה **מטען אתחול** מציגה את השחרור האחרון.
 
-If the app told you the Bluetooth update could not be finished, follow the instruction it gave: connect the node over USB and save the firmware onto its update drive. A serial DFU tool such as `adafruit-nrfutil` also works from a computer. A stock nRF bootloader cannot reliably complete an interrupted over-the-air update.
+לפני הכתיבה האפליקציה מאמתת את ההורדה וקוראת את שם הלוח ממטען האתחול. אם חבילה נכשלת באימות, לא נכתב כלום. דרך Bluetooth השדרוג עובד רק על מטען אתחול שמשתמש ב-Legacy DFU. בכל אחר העדכון נעצר בלי לכתוב כלום והאפליקציה מנסה להחזיר את הצומת לקושחה שלו. אם הוא נשאר במצב עדכון, ראה [עדכון תקוע](#update-stuck). אם מטען האתחול מציין לוח אחר או אף לוח, לא נכתב כלום והצומת מופעל מחדש לקושחה שלו.
 
-On the MT_SW nRF52 Bootloader 2.6.0 and later, a dropped Bluetooth update can start over, and where the node waits depends on its power:
+צומת שלא חוזר דרך Bluetooth אחרי שמטען האתחול נכתב אפשר לסיים בכל אחת משתי דרכים: להתקין את הקושחה מכונן העדכון שלו דרך USB, או לנתק אותו, לאפס אותו, ולהשתמש ב-**המשך עדכון קושחה** בלשונית **התחברות**.
 
-- On battery, it waits for the Bluetooth update, so **Resume firmware update** can reach it.
-- Plugged into a computer, it shows NO FIRMWARE and comes up as its update drive, not over Bluetooth. Copy your board's firmware `.uf2` onto the drive, or use the [Web Flasher](https://flasher.meshtastic.org). Unplug it to resume over Bluetooth. The app's USB update cannot start here.
+### מה מטען האתחול של nRF52 עושה
 
-Otherwise, if your node fails to boot:
+הגרסה 2.6.0 ומעלה של Meshtastic nRF52 Bootloader עושה את הדברים הבאים בזמן שכונן העדכון פעיל.
 
-1. Try connecting via USB to a computer
-2. Use the web flasher in recovery/DFU mode
-3. Flash a known-good firmware version
-4. Check the MT_SW Discord for device-specific recovery steps
+- **גיבוי.** `CURRENT.UF2` בכונן הוא עותק של הקושחה המותקנת. העתק אותו החוצה כדי לגבות, או חזרה לכונן כדי להתקין מחדש.
+- **מסך.** בצומת עם מסך, הכותרת מציגה BOOTLOADER, ERASE, WRONG FILE או NO FIRMWARE, ושורת התקדמות מציגה את ההעתקה.
+- **דוח תקלה.** אחרי תקלה מטען האתחול רושם אותה פעם אחת, והאפליקציה מציגה **מטען האתחול דיווח על תקלה:** עם הערכים `id`, `pc` ו-`info` בפעם הראשונה שהיא קוראת את הכונן במהלך עדכון USB.
+- **קובץ שגוי.** קובץ קושחה שהלוח לא יכול לקבל נדחה כ-WRONG FILE.
+- **העתקה שנקטעה.** אם הכבל נשלף באמצע העתקה, לצומת אין קושחה. חבר אותו שוב והעתק את הקושחה פעם נוספת.
+- **חוסר פעילות.** אחרי 6 דקות בלי פעילות עדכון, צומת עם קושחה עולה עליה. צומת בלי קושחה ממתין.
+- **לוחות עם כפתור אחד.** ל-T1000-E ול-MeshTracker X1 אין כפתור איפוס. החזק את הכפתור כ-3 שניות בזמן שהצומת נדלק כדי להיכנס למצב עדכון. הוצא את הכונן מהמחשב כדי לצאת בלי להעתיק קובץ. עדכון ה-USB של האפליקציה לא צריך כפתור.
 
-### Compatibility Warnings
+### אפשרויות העלאה אחרות
 
-On connecting, the app compares the node's firmware against two thresholds and reacts differently to each:
+לשחזור, או כשאין OTA ולא עדכון USB באפליקציה:
+- השתמש ב-[Meshtastic Web Flasher](https://flasher.meshtastic.org)
+- או ב-[כלי CLI של Meshtastic](https://meshtastic.org/docs/getting-started/flashing-firmware) במחשב
 
-| Firmware version                                                                                                | What you see                                  | What happens                                                                                                                                                                                                                                                                                         |
-| --------------------------------------------------------------------------------------------------------------- | --------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Below **2.3.15**                                                                | **Firmware update required.** | The app disconnects from the node. It does not operate against firmware this old.                                                                                                                                                                                    |
-| **2.3.15** up to, but not including, **2.5.14** | **Firmware update required**                  | The node stays connected, but the dialog blocks the rest of the app until the firmware is updated. It names the installed, minimum, and latest stable versions. **Update firmware** opens the Firmware Update screen; **Disconnect** drops the node. |
-| **2.5.14** or newer                                                             | Nothing                                       | —                                                                                                                                                                                                                                                                                                    |
+## ערוצי גרסאות
 
-A version string the app cannot parse is ignored rather than treated as too old, so a transient read never disconnects a working node.
+| ערוץ | תיאור |
+|---------|-------------|
+| יציב | מומלץ לרוב המשתמשים; שחרורים שנבדקו |
+| Alpha | שחרורי תצוגה מקדימה; עשויים להכיל שגיאות |
+| קובץ מקומי | העלאת קובץ קושחה שאתה בוחר בעצמך, במקום שחרור שהורד. הכפתור כתוב **בחר קובץ מקומי**, והאפליקציה מבקשת אישור לשם הקובץ לפני ההעלאה |
 
-## Related Topics
+## רשימת בדיקה לפני עדכון
 
-- [Connections](connections) — reconnecting after a firmware update
-- [Flashing firmware guide](https://meshtastic.org/docs/getting-started/flashing-firmware) — full firmware flashing walkthrough on meshtastic.org
-- [Supported devices](https://meshtastic.org/docs/hardware/devices) — check firmware compatibility by device
-- [FAQ](https://meshtastic.org/docs/faq/) — common questions on meshtastic.org
+לפני העדכון:
+- [ ] סוללה מעל 50%, מומלץ. האפליקציה עצמה מסרבת להתחיל עדכון רק כשהצומת מדווח 10% או פחות
+- [ ] חיבור יציב בשיטה שבה אתה מעדכן: Bluetooth, Wi-Fi או USB
+- [ ] רשום את ההגדרות הנוכחיות שלך (הן עשויות להתאפס בשינויי גרסה מרכזיים)
+- [ ] בדוק את הערות השחרור לשינויים שוברים
+- [ ] עדכן את אפליקציית MT_SW עצמה, לפני עדכוני הקושחה או יחד איתם, כדי לשמור על תאימות
+
+## אחרי העדכון
+
+אחרי שהקושחה נכתבה, האפליקציה מאמתת את העדכון ומחכה שהמכשיר יחזור לאינטרנט:
+
+![המכשיר מופעל מחדש בזמן שהאפליקציה ממתינה להתחברות מחדש](../../assets/screenshots/firmware_verifying.png)
+
+אחרי שהעדכון מצליח:
+- הצומת מופעל מחדש אוטומטית
+- חיבור ה-Bluetooth נוצר מחדש
+- ודא שההגדרות שלך נשמרו
+- אשר את הגרסה החדשה בכרטיס המכשיר שבראש מסך עדכון הקושחה — היא מוצגת גם בעמוד הפרטים של הצומת ובמסך החיבורים
+
+![עדכון הקושחה הצליח](../../assets/screenshots/firmware_success.png)
+
+## פתרון בעיות
+
+### עדכון תקוע
+
+אם העדכון נראה קפוא:
+- תן לו דקה. אחרי כתיבת התמונה האפליקציה מחכה עד **60 שניות** שהצומת יחזור וידווח על הגרסה החדשה שלו, לכן הפסקה בשלב האימות צפויה.
+- אם הוא עדיין תקוע אחרי זה, כבה והדלק את הצומת.
+- נסה לעדכן שוב.
+
+ההודעה **אימות נכשל בזמן. המכשיר לא התחבר מחדש בזמן.** פירושה שהתמונה נכתבה אבל הצומת לא חזר בתוך החלון הזה. **נסה שוב** מחכה לצומת שוב בלי לכתוב כלום, ו-**סיום** יוצא מהמסך. אם הצומת עדיין לא חוזר, כבה והדלק אותו, ואז פתח מחדש את מסך עדכון הקושחה ובדוק את הגרסה בכרטיס המכשיר לפני שמריצים שוב את העדכון.
+
+### העדכון לא הסתיים
+
+כשעדכון נעצר, המסך מציג **העדכון לא הסתיים** עם מה לעשות הלאה. כשההסבר היחיד הוא שגיאה טכנית, הוא אומר שהעדכון נעצר לפני שהסתיים, ו-**פרטים** מציג את השגיאה. **נסה שוב** בודק את הצומת שוב; כש-עדכון Bluetooth השאיר אותו ממתין במצב עדכון, המסך מציע במקום זאת את עדכון השחזור.
+
+![שגיאת עדכון קושחה](../../assets/screenshots/firmware_error.png)
+
+### המכשיר שלך לא נכנס למצב עדכון
+
+מכשיר nRF52 על מטען אתחול ישן מ-2.6.0 לרוב מופעל מחדש ישר לתוך הקושחה שלו, כשעדכון Bluetooth מבקש ממנו להמתין במצב עדכון. המסך אומר זאת כששכל אלה מתקיימים: המכשיר קיבל את בקשת ההפעלה מחדש של עדכון ה-Bluetooth, אף סריקה לא מצאה אותו אחר כך במצב עדכון, מטען האתחול שלו ישן מ-2.6.0 או לא מדווח, ולאפליקציה יש מטען אתחול חדש יותר ללוח הזה. עדכן את מטען האתחול דרך USB, ואז נסה את עדכון ה-Bluetooth שוב: ב-Android, חבר את המכשיר לאפליקציה בכבל והקש על **שדרג מטען אתחול** בלשונית **עדכוני קושחה**; ממחשב, פעל לפי [עדכון מטען האתחול של nRF52](https://meshtastic.org/docs/getting-started/flashing-firmware/nrf52/update-nrf52-bootloader/), המדריך שנפתח עם **למד עוד**. אם מטען האתחול כבר עדכני, שכח את המכשיר בהגדרות Bluetooth של הטלפון, צמד אותו שוב ונסה שוב: צימוד ישן עלול למנוע ממנו להיכנס למצב עדכון.
+
+### המכשיר לא עולה אחרי העדכון
+
+עדכון Bluetooth שנעצר באמצע עלול להשאיר את הצומת ממתין במצב מטען אתחול. כשהאפליקציה מנותקת, לשונית **התחברות** מציגה אז כרטיס **סיים עדכון** עם שם הצומת. הקש על **המשך עדכון קושחה** והשאר את הצומת בקרבת מקום כדי שהאפליקציה תוכל להעלות אותו מחדש, או סגור את הכרטיס אם אי אפשר לסיים את העדכון מהטלפון.
+
+אם האפליקציה אמרה לך שעדכון ה-Bluetooth לא הסתיים, בצע את ההוראה שנתנה: חבר את הצומת דרך USB ושמור את הקושחה לכונן העדכון שלו. כלי DFU סריאלי כמו `adafruit-nrfutil` עובד גם הוא ממחשב. מטען אתחול nRF מקורי לא יכול לסיים בצורה אמינה עדכון אוויר שנקטע.
+
+ב-Meshtastic nRF52 Bootloader בגרסה 2.6.0 ומעלה, עדכון Bluetooth שנפל יכול להתחיל מחדש, והמקום שבו הצומת ממתין תלוי בהספק שלו:
+
+- על סוללה, הוא ממתין לעדכון ה-Bluetooth, לכן **המשך עדכון קושחה** יכול להגיע אליו.
+- מחובר למחשב, הוא מציג NO FIRMWARE ועולה ככונן העדכון שלו, לא דרך Bluetooth. העתק את קובץ `.uf2` של הקושחה ללוח שלך לכונן, או השתמש ב-[Web Flasher](https://flasher.meshtastic.org). נתק אותו כדי להמשיך דרך Bluetooth. עדכון ה-USB של האפליקציה לא יכול להתחיל כאן.
+
+אחרת, אם הצומת שלך לא עולה:
+1. נסה להתחבר דרך USB למחשב
+2. השתמש ב-web flasher במצב שחזור/DFU
+3. העלה גרסת קושחה שידוע שהיא תקינה
+4. בדוק את ה-Discord של הפרויקט המקורי לשלבי שחזור ספציפיים למכשיר
+
+### אזהרות תאימות
+
+בחיבור, האפליקציה משווה את הקושחה של הצומת מול שני סף ומגיבה אחרת לכל אחד:
+
+| גרסת קושחה | מה אתה רואה | מה קורה |
+|---|---|---|
+| מתחת ל-**2.3.15** | **נדרש עדכון קושחה.** | האפליקציה מתנתקת מהצומת. היא לא פועלת מול קושחה ישנה כל כך. |
+| מ-**2.3.15** ועד, לא כולל, **2.5.14** | **נדרש עדכון קושחה** | הצומת נשאר מחובר, אבל החלון חוסם את שאר האפליקציה עד שהקושחה מתעדכנת. הוא מציין את הגרסה המותקנת, המינימלית והיציבה האחרונה. **עדכן קושחה** פותח את מסך עדכון הקושחה; **נתק** מנתק את הצומת. |
+| **2.5.14** או חדש יותר | כלום | — |
+
+מחרוזת גרסה שהאפליקציה לא יכולה לפרש מתעלמים ממנה ולא מתייחסים אליה כישנה מדי, כך שקריאה חולפת לעולם לא מנתקת צומת שעובד.
+
+## נושאים קשורים
+
+- [חיבורים](connections) — התחברות מחדש אחרי עדכון קושחה
+- [מדריך העלאת קושחה](https://meshtastic.org/docs/getting-started/flashing-firmware) — מדריך מלא להעלאת קושחה באתר meshtastic.org
+- [מכשירים נתמכים](https://meshtastic.org/docs/hardware/devices) — בדיקת תאימות קושחה לפי מכשיר
+- [שאלות נפוצות](https://meshtastic.org/docs/faq/) — שאלות נפוצות באתר meshtastic.org
