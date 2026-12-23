@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="report_done_browser">レポート（%1$s KB）を %2$s としてダウンロードしました（通常は「ダウンロード」フォルダ）。グループを開きます。そこにファイルを添付してください。開かない場合は、ご自身でグループに移動してください。</string>
+</resources>

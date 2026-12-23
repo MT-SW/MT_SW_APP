@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="report_done_browser">Raportul (%1$s KB) a fost descărcat ca %2$s (de obicei în Descărcări). Se deschide grupul: atașați acolo fișierul. Dacă nu s-a deschis, intrați singur în grup.</string>
+</resources>

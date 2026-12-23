@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="report_done_browser">Poročilo (%1$s KB) je bilo preneseno kot %2$s (običajno v Prenose). Odpira se skupina: tja priložite datoteko. Če se ni odprla, pojdite v skupino sami.</string>
+</resources>

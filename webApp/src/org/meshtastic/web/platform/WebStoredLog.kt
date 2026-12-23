@@ -63,6 +63,9 @@ object WebStoredLog : LogWriter() {
         }
     }
 
+    /** The kept lines, for a report. */
+    fun text(): String = lines.joinToString("\n")
+
     override fun isLoggable(tag: String, severity: Severity): Boolean = severity >= Severity.Info
 
     override fun log(severity: Severity, message: String, tag: String, throwable: Throwable?) {

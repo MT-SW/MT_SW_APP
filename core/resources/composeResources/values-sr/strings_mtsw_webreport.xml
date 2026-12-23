@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="report_done_browser">Пријава (%1$s KB) је преузета као %2$s (обично у Преузимања). Отвара се група: приложите датотеку тамо. Ако се није отворила, сами уђите у групу.</string>
+</resources>

@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="report_done_browser">Hlásenie (%1$s KB) bolo stiahnuté ako %2$s (zvyčajne do Stiahnutých súborov). Otvára sa skupina: priložte tam tento súbor. Ak sa neotvorila, prejdite do skupiny sami.</string>
+</resources>

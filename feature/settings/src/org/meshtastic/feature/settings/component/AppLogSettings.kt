@@ -54,7 +54,7 @@ import org.meshtastic.core.ui.icon.MeshtasticIcons
  */
 @Composable
 fun AppLogSettings() {
-    val control = AppLogControls.current ?: return
+    val control = AppLogControls.current?.takeIf { it.hasLogSwitches } ?: return
     val level by control.level.collectAsStateWithLifecycle()
     var failed by remember { mutableStateOf(false) }
 

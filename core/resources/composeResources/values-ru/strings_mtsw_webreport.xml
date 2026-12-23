@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="report_done_browser">Отчёт (%1$s КБ) скачан как %2$s (обычно в «Загрузки»). Открывается группа: прикрепите туда этот файл. Если она не открылась, зайдите в группу сами.</string>
+</resources>

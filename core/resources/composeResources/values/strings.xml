@@ -4396,6 +4396,7 @@
     <string name="replying_to">Replying to %1$s</string>
     <!-- REPORT -->
     <string name="report">Report</string>
+    <string name="report_done_browser">The report (%1$s KB) was downloaded as %2$s (usually to Downloads). The group is opening: attach the file there. If it did not open, go to the group yourself.</string>
     <string name="report_done_computer">The package (%1$s KB) is saved in: %2$s (usually in Downloads). The folder with the file selected and the group have opened: drag the file there or attach it yourself.</string>
     <string name="report_done_phone">The package (%1$s KB) is ready and open in the chosen app: pick the group chat there and send the file. A copy is in: %2$s.</string>
     <string name="report_failed">The log package could not be prepared. The group is opening, describe the problem there in words.</string>

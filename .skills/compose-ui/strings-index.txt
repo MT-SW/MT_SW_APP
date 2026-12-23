@@ -4309,6 +4309,7 @@ reply
 replying_to
 ### REPORT ###
 report
+report_done_browser
 report_done_computer
 report_done_phone
 report_failed

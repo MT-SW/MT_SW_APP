@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="report_done_browser">تم تنزيل التقرير (%1$s كيلوبايت) باسم %2$s (عادة في مجلد التنزيلات). يتم فتح المجموعة: أرفق الملف فيها. إذا لم تُفتح، فانتقل إلى المجموعة بنفسك.</string>
+</resources>

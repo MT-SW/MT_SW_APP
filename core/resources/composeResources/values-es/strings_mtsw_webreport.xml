@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="report_done_browser">El informe (%1$s KB) se ha descargado como %2$s (normalmente en Descargas). Se está abriendo el grupo: adjunta allí el archivo. Si no se ha abierto, entra tú mismo en el grupo.</string>
+</resources>

@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="report_done_browser">L’informe (%1$s KB) s’ha baixat com a %2$s (normalment a Baixades). S’obre el grup: adjunteu-hi el fitxer. Si no s’ha obert, aneu al grup vosaltres mateixos.</string>
+</resources>

@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="report_done_browser">Teade (%1$s KB) laaditi alla nimega %2$s (tavaliselt kausta Allalaadimised). Avaneb grupp: lisa fail sinna. Kui see ei avanenud, mine gruppi ise.</string>
+</resources>

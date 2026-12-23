@@ -65,6 +65,14 @@ interface AppLogControl {
 
     fun setRecent(on: Boolean) {}
 
+    /** False where there are no log files to switch on or open (the browser), only the report. */
+    val hasLogSwitches: Boolean
+        get() = true
+
+    /** True where [buildReport] ends as a download of the browser, which the person attaches themself. */
+    val reportIsDownload: Boolean
+        get() = false
+
     /** True where a report package can be made ([buildReport]). */
     val canMakeReport: Boolean
         get() = false

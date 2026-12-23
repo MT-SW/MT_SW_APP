@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="report_done_browser">Zgłoszenie (%1$s KB) zostało pobrane jako %2$s (zwykle do Pobranych). Otwiera się grupa: dołącz tam ten plik. Jeśli się nie otworzyła, wejdź na grupę sam.</string>
+</resources>

@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="report_done_browser">Raportti (%1$s kt) ladattiin nimellä %2$s (yleensä Lataukset-kansioon). Ryhmä avautuu: liitä tiedosto sinne. Jos se ei avautunut, siirry ryhmään itse.</string>
+</resources>

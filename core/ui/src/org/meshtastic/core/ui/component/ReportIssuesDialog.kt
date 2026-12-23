@@ -46,6 +46,7 @@ import org.meshtastic.core.common.log.ReportTarget
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.close
 import org.meshtastic.core.resources.getStringSuspend
+import org.meshtastic.core.resources.report_done_browser
 import org.meshtastic.core.resources.report_done_computer
 import org.meshtastic.core.resources.report_done_phone
 import org.meshtastic.core.resources.report_failed
@@ -126,7 +127,13 @@ fun ReportIssuesDialog(
                         val handed = control.shareReport(report, target, text)
                         if (!control.sharesFileToApp || !handed) openUrl(target.url())
                         result =
-                            if (control.sharesFileToApp && handed) {
+                            if (control.reportIsDownload) {
+                                getStringSuspend(
+                                    Res.string.report_done_browser,
+                                    report.sizeKb.toString(),
+                                    report.shownPath,
+                                )
+                            } else if (control.sharesFileToApp && handed) {
                                 getStringSuspend(
                                     Res.string.report_done_phone,
                                     report.sizeKb.toString(),

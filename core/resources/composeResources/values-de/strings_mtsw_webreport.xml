@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="report_done_browser">Der Bericht (%1$s KB) wurde als %2$s heruntergeladen (meist in „Downloads“). Die Gruppe wird geöffnet: Hänge die Datei dort an. Falls sie sich nicht geöffnet hat, gehe selbst in die Gruppe.</string>
+</resources>

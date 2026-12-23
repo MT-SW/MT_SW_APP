@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="report_done_browser">O relatório (%1$s KB) foi transferido como %2$s (normalmente para Transferências). O grupo está a abrir: anexe lá o ficheiro. Se não abriu, entre no grupo manualmente.</string>
+</resources>

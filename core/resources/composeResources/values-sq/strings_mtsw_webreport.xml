@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="report_done_browser">Raporti (%1$s KB) u shkarkua si %2$s (zakonisht te Shkarkimet). Po hapet grupi: bashkëngjiteni skedarin atje. Nëse nuk u hap, hyni vetë në grup.</string>
+</resources>

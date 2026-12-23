@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="report_done_browser">Докладът (%1$s KB) беше изтеглен като %2$s (обикновено в „Изтегляния“). Отваря се групата: прикачете файла там. Ако не се отвори, влезте в групата сами.</string>
+</resources>

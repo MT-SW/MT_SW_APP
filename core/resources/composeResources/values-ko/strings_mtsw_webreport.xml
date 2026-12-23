@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="report_done_browser">보고서(%1$s KB)를 %2$s(으)로 다운로드했습니다(보통 다운로드 폴더). 그룹이 열립니다. 거기에 파일을 첨부하세요. 열리지 않으면 직접 그룹에 들어가세요.</string>
+</resources>

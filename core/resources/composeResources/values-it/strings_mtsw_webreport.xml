@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="report_done_browser">La segnalazione (%1$s KB) è stata scaricata come %2$s (di solito in Download). Si sta aprendo il gruppo: allega lì il file. Se non si è aperto, entra tu nel gruppo.</string>
+</resources>

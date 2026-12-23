@@ -34,6 +34,7 @@ import dev.zacsweers.metro.createGraph
 import dev.zacsweers.metrox.viewmodel.metroViewModel
 import org.meshtastic.appshell.MeshServiceLifecycle
 import org.meshtastic.core.common.di.AppGraphHolder
+import org.meshtastic.core.common.log.AppLogControls
 import org.meshtastic.core.common.log.InMemoryLogBuffer
 import org.meshtastic.core.common.util.CommonUri
 import org.meshtastic.core.database.WebDatabaseAccess
@@ -63,6 +64,7 @@ import org.meshtastic.web.navigation.isWebDeepLink
 import org.meshtastic.web.platform.NotificationClicks
 import org.meshtastic.web.platform.SetUpWebImages
 import org.meshtastic.web.platform.WebDiagnostics
+import org.meshtastic.web.platform.WebLogControl
 import org.meshtastic.web.platform.WebStoredLog
 import org.meshtastic.web.platform.cacheLoadedResources
 import org.meshtastic.web.platform.requestPersistentStorage
@@ -140,6 +142,7 @@ fun main() {
     AppGraphHolder.graph = appGraph
     // The console, the buffer the Debug screen views and exports, and the copy kept across reloads.
     WebStoredLog.start()
+    AppLogControls.current = WebLogControl
     Logger.setLogWriters(listOf(platformLogWriter(), InMemoryLogBuffer, WebStoredLog, WebDiagnostics))
     WebDiagnostics.start()
     Logger.i { "Meshtastic Web — Starting" }

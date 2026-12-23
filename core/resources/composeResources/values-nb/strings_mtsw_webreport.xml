@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="report_done_browser">Rapporten (%1$s KB) ble lastet ned som %2$s (vanligvis til Nedlastinger). Gruppen åpnes: legg ved filen der. Hvis den ikke åpnet seg, gå til gruppen selv.</string>
+</resources>

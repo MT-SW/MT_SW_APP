@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="report_done_browser">Le rapport (%1$s Ko) a été téléchargé sous le nom %2$s (généralement dans Téléchargements). Le groupe s’ouvre : joignez-y le fichier. S’il ne s’est pas ouvert, rendez-vous vous-même dans le groupe.</string>
+</resources>

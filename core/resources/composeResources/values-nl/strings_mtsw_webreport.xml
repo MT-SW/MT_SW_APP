@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="report_done_browser">Het rapport (%1$s kB) is gedownload als %2$s (meestal in Downloads). De groep wordt geopend: voeg het bestand daar toe. Is ze niet geopend, ga dan zelf naar de groep.</string>
+</resources>

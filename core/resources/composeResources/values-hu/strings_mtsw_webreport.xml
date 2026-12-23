@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="report_done_browser">A jelentés (%1$s KB) %2$s néven letöltődött (általában a Letöltések mappába). Megnyílik a csoport: csatold oda a fájlt. Ha nem nyílt meg, lépj be a csoportba magad.</string>
+</resources>

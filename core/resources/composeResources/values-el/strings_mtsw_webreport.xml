@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="report_done_browser">Η αναφορά (%1$s KB) λήφθηκε ως %2$s (συνήθως στις Λήψεις). Ανοίγει η ομάδα: επισυνάψτε εκεί το αρχείο. Αν δεν άνοιξε, μπείτε στην ομάδα μόνοι σας.</string>
+</resources>

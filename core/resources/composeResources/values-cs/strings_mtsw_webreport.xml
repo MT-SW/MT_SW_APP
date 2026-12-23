@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="report_done_browser">Hlášení (%1$s KB) bylo staženo jako %2$s (obvykle do Stažených souborů). Otevírá se skupina: přiložte tam tento soubor. Pokud se neotevřela, přejděte do skupiny sami.</string>
+</resources>

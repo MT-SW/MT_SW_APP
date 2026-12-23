@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="report_done_browser">Rapor (%1$s KB) %2$s adıyla indirildi (genellikle İndirilenler klasörüne). Grup açılıyor: dosyayı oraya ekleyin. Açılmadıysa gruba kendiniz girin.</string>
+</resources>

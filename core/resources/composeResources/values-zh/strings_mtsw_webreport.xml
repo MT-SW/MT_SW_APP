@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="report_done_browser">报告（%1$s KB）已下载为 %2$s（通常在“下载”文件夹）。正在打开群组：请在那里附上该文件。如果没有打开，请自行进入群组。</string>
+</resources>

@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="report_done_browser">Rapporten (%1$s kB) laddades ned som %2$s (oftast till Hämtade filer). Gruppen öppnas: bifoga filen där. Om den inte öppnades, gå till gruppen själv.</string>
+</resources>
