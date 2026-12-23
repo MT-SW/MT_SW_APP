@@ -16,7 +16,9 @@
  */
 package org.meshtastic.feature.map.maplibre.component
 
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxScope
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.derivedStateOf
@@ -25,13 +27,27 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
 import co.touchlab.kermit.Logger
 import kotlinx.coroutines.launch
+import org.jetbrains.compose.resources.stringResource
 import org.maplibre.compose.camera.CameraAnimation
 import org.maplibre.compose.camera.CameraUpdate
 import org.maplibre.compose.map.MapState
+import org.meshtastic.core.resources.Res
+import org.meshtastic.core.resources.mirror_key_down
+import org.meshtastic.core.resources.mirror_key_left
+import org.meshtastic.core.resources.mirror_key_right
+import org.meshtastic.core.resources.mirror_key_up
 import org.meshtastic.core.ui.component.LocalFloatingBarInset
+import org.meshtastic.core.ui.icon.KeyboardArrowDown
+import org.meshtastic.core.ui.icon.KeyboardArrowLeft
+import org.meshtastic.core.ui.icon.KeyboardArrowRight
+import org.meshtastic.core.ui.icon.KeyboardArrowUp
+import org.meshtastic.core.ui.icon.MeshtasticIcons
+import org.meshtastic.core.ui.util.LocalTvMode
+import org.meshtastic.feature.map.component.MapButton
 import org.meshtastic.feature.map.component.MapZoomControls
 import org.meshtastic.feature.map.maplibre.ZOOM_STEP
 import org.meshtastic.feature.map.maplibre.style.Basemap
@@ -79,6 +95,9 @@ internal fun BoxScope.MapZoom(
     // derivedStateOf: the buttons change only when the map goes between flat and tilted, not on every frame.
     val tilted by remember(mapState) { derivedStateOf { mapState.cameraPosition.pitch > TILTED_ABOVE_DEGREES } }
 
+    // A remote cannot drag the map: arrows next to the zoom buttons move it.
+    if (LocalTvMode.current && !centered) MapPanButtons(mapState)
+
     MapZoomControls(
         compact = centered,
         onZoomIn = { scope.launch { mapState.zoomBy(ZOOM_STEP, zoomRange) } },
@@ -106,3 +125,40 @@ internal fun BoxScope.MapZoom(
         },
     )
 }
+
+/** How far one press of an arrow moves the map, as a part of what is shown. */
+private const val PAN_PART = 0.3f
+
+/** Inset of the arrows from the trailing edge: left of the zoom buttons. */
+private const val PAN_END_INSET = 72
+
+@Composable
+private fun BoxScope.MapPanButtons(mapState: MapState) {
+    val scope = rememberCoroutineScope()
+
+    fun move(right: Float, down: Float) {
+        val viewport = mapState.viewport ?: return
+        val shown = viewport.size
+        val spot =
+            DpOffset(
+                shown.width * (HALF + right * PAN_PART),
+                shown.height * (HALF + down * PAN_PART),
+            )
+        val target = viewport.positionFromScreenLocation(spot) ?: return
+        scope.launch { mapState.animateCamera(CameraUpdate(target = target), CameraAnimation.Ease.Standard) }
+    }
+
+    Row(
+        modifier =
+        Modifier.align(Alignment.BottomEnd)
+            .padding(end = PAN_END_INSET.dp, bottom = ZOOM_BOTTOM_INSET.dp + LocalFloatingBarInset.current),
+        horizontalArrangement = Arrangement.spacedBy(4.dp),
+    ) {
+        MapButton(MeshtasticIcons.KeyboardArrowLeft, stringResource(Res.string.mirror_key_left), { move(-1f, 0f) })
+        MapButton(MeshtasticIcons.KeyboardArrowUp, stringResource(Res.string.mirror_key_up), { move(0f, -1f) })
+        MapButton(MeshtasticIcons.KeyboardArrowDown, stringResource(Res.string.mirror_key_down), { move(0f, 1f) })
+        MapButton(MeshtasticIcons.KeyboardArrowRight, stringResource(Res.string.mirror_key_right), { move(1f, 0f) })
+    }
+}
+
+private const val HALF = 0.5f
