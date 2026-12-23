@@ -28,7 +28,9 @@ package org.meshtastic.feature.map.horizon
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.focusable
 import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.gestures.detectTapGestures
@@ -64,6 +66,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
@@ -82,6 +85,11 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.KeyEventType
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.onKeyEvent
+import androidx.compose.ui.input.key.type
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.text.TextMeasurer
 import androidx.compose.ui.text.TextStyle
@@ -196,6 +204,7 @@ import org.meshtastic.core.ui.icon.PhotoCamera
 import org.meshtastic.core.ui.icon.Settings
 import org.meshtastic.core.ui.util.HorizonMapNode
 import org.meshtastic.core.ui.util.LocalHorizonPickMapProvider
+import org.meshtastic.core.ui.util.LocalTvMode
 import org.meshtastic.feature.map.di.FeatureMapCommonMainMtswAccessors
 import org.meshtastic.feature.map.planner.Geodesy
 import kotlin.math.PI
@@ -215,6 +224,9 @@ private val BandShares = listOf(0.5f, 0.38f, 0.26f, 0.15f)
 private val BuildingColor = Color(0xFF9AA5B1)
 
 // MT_SW: glass look of the buildings (wall gradient, outline, sheen on the roof).
+/** How far one press of a remote arrow turns the view. */
+private const val REMOTE_TURN_DEG = 15
+
 private const val BUILDING_GLASS_TOP = 0.22f
 private const val BUILDING_GLASS_FOOT = 0.18f
 private const val BUILDING_GLASS_RIM_ALPHA = 0.45f
@@ -817,9 +829,34 @@ private fun Panorama(
                     .padding(horizontal = 10.dp, vertical = 4.dp),
             )
         }
+        // A remote: with the view focused, Left and Right turn it; Up and Down leave it.
+        val tv = LocalTvMode.current
+        var viewFocused by remember { mutableStateOf(false) }
+        val remote =
+            if (tv) {
+                Modifier.onFocusChanged { viewFocused = it.isFocused }
+                    .onKeyEvent { event ->
+                        val turn =
+                            when (event.key) {
+                                Key.DirectionLeft -> -REMOTE_TURN_DEG
+                                Key.DirectionRight -> REMOTE_TURN_DEG
+                                else -> return@onKeyEvent false
+                            }
+                        if (event.type == KeyEventType.KeyDown) {
+                            onManualTurn()
+                            centre = ((currentCentre + turn) % FULL_TURN + FULL_TURN) % FULL_TURN
+                        }
+                        true
+                    }
+                    .focusable()
+                    .border(2.dp, if (viewFocused) MaterialTheme.colorScheme.primary else Color.Transparent)
+            } else {
+                Modifier
+            }
         Canvas(
             modifier =
             Modifier.fillMaxSize()
+                .then(remote)
                 .pointerInput(Unit) {
                     detectHorizontalDragGestures { _, dx ->
                         onManualTurn()
