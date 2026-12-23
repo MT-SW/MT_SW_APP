@@ -178,7 +178,7 @@ Yon fwa aktive epi li transmèt sou LoRa, node ou a difize lis vwazen li yo pery
 
 #### Gade done vwazen yo
 
-- Louvri ekran detay yon node epi jwenn **Enfòmasyon Vwazen** nan seksyon **Telemetri**. Liy lan parèt yon fwa aplikasyon an resevwa lis vwazen node sa a, oswa pandan modil Enfòmasyon Vwazen limen pou node ou konekte a. Bouton demann li mande node a yon nouvo lis, epi li parèt sèlman pandan node ou konekte a gen modil la limen, paske mikwojisyèl retire enfòmasyon vwazen sou yon node ki etenn li. Bouton jounal li louvri [jounal Enfòmasyon Vwazen](node-metrics#neighbor-info) node a.
+- Louvri ekran detay yon node epi jwenn **Enfòmasyon Vwazen** nan seksyon **Telemetri**. Liy lan parèt yon fwa aplikasyon an resevwa lis vwazen node sa a, oswa pandan modil Enfòmasyon Vwazen limen pou node ou konekte a. Bouton demann li mande node a yon nouvo lis, epi li parèt sèlman pandan node ou konekte a gen modil la limen, paske mikwojisyèl retire enfòmasyon vwazen sou yon node ki etenn li. Bouton jounal li louvri [jounal Enfòmasyon Vwazen](node-metrics#enfòmasyon-vwazen) node a.
 - Chak antre vwazen montre node ki te tande dirèkteman ak kalite siyal li.
 - Konbine done vwazen soti nan plizyè node pou konprann tout topoloji mesh la.
 

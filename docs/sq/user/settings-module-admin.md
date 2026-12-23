@@ -236,7 +236,7 @@ Numërues njerëzish me kërkesa probe Wi-Fi dhe BLE. Numëron pajisjet afër du
 
 ### Moduli i mesazhit të statusit
 
-Mesazhi i statusit nuk ka ekran moduli. Redaktohet së bashku me pjesën tjetër të identitetit të nyjës, te [Cilësimet — Pajisja dhe përdoruesi](settings-radio-user#user-profile).
+Mesazhi i statusit nuk ka ekran moduli. Redaktohet së bashku me pjesën tjetër të identitetit të nyjës, te [Cilësimet — Pajisja dhe përdoruesi](settings-radio-user#profili-i-përdoruesit).
 
 ### Moduli i Beacon-it të rrjetit mesh
 

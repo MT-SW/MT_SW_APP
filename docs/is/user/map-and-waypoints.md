@@ -20,7 +20,7 @@ aliases:
 
 Kortsýnin sýnir landfræðilegar staðsetningar hnúta á netinu þínu, ásamt deildum leiðarpunktum.
 
-Í vefforritinu virka kortið, hnútakort, slóðir, leiðarrakningarkortið og uppgötvunarkortið á MapLibre, og [Svæðisskipuleggjandinn](#site-planner) og [kortlögin](#map-layers) virka þar líka. Innfluttar skrár og þekjumat endast þar til þú endurhleður eða lokar vafraflipanum, og `.kmz`-skrár er ekki hægt að flytja inn. Kort án nets og niðurhal landslags eru aðeins í Android- og tölvuforritunum.
+Í vefforritinu virka kortið, hnútakort, slóðir, leiðarrakningarkortið og uppgötvunarkortið á MapLibre, og [Svæðisskipuleggjandinn](#svæðisskipuleggjandi) og [kortlögin](#kortlög) virka þar líka. Innfluttar skrár og þekjumat endast þar til þú endurhleður eða lokar vafraflipanum, og `.kmz`-skrár er ekki hægt að flytja inn. Kort án nets og niðurhal landslags eru aðeins í Android- og tölvuforritunum.
 
 ## Kortsýn
 
@@ -60,7 +60,7 @@ Netsýnin teiknar hnúta og leiðarpunkta yfir myndavél símans, hvern í þeir
 - **Haltu inni** hnút eða leiðarpunkti til að finna hann. Sýnin segir hversu langt á að snúa og halla, síminn smellir þegar þú snýrð nær, og hann blikkar einu sinni þegar þú ert á markmiðinu.
 - Hnútur sem óvissa staðsetningar hans nær yfir eigin stað þinn hefur enga marktæka stefnu, svo hann fer á ratsjána neðst í staðinn. Beindu símanum niður til að stækka ratsjána.
 - Girðingar leiðarpunkta eru dregnar útlínur og sýnin segir þegar þú ert innan einnar.
-- [Merkjakannanir](#signal-survey) sem sýndar eru á kortinu eru málaðar á jörðina í kringum þig, í sömu litum, allt að um 300 m. Meðan könnun skráir segir sýnin það með fjölda mælinga, svo þú getir gengið leið og horft á þekjuna fyllast.
+- [Merkjakannanir](#merkjakönnun) sem sýndar eru á kortinu eru málaðar á jörðina í kringum þig, í sömu litum, allt að um 300 m. Meðan könnun skráir segir sýnin það með fjölda mælinga, svo þú getir gengið leið og horft á þekjuna fyllast.
 
 Þegar staðsetning símans þíns hefur enga hæð eru markmið í sömu hæð og þú og sýnin segir að hæðin sé áætluð. Án aðgangs að myndavél, eða meðan síminn er of heitur, heldur sýnin áfram sem áttaviti.
 
@@ -88,7 +88,7 @@ Leiðarpunktar eru alltaf sendir út á allt netið á aðalrásinni. Ólíkt sk
 | Tákn | Sjónræn merking emoji á kortinu |
 | Læst | Ef hann er læstur getur aðeins höfundurinn breytt eða eytt honum |
 | Gildistími | Valfrjáls dagsetning og tími fyrir sjálfvirka eyðingu |
-| Girðing | Valfrjálst svæði fyrir viðvörun um inngöngu/útgöngu — sjá [Girðingar leiðarpunkta](#waypoint-geofences) |
+| Girðing | Valfrjálst svæði fyrir viðvörun um inngöngu/útgöngu — sjá [Girðingar leiðarpunkta](#girðingar-leiðarpunkta) |
 
 ### Gildistími leiðarpunkta
 
@@ -143,7 +143,7 @@ Svæðisskipuleggjandinn spáir fyrir um þekju; **merkjakönnun** mælir hana. 
 - **Litir** meta besta SNR reitsins miðað við mótaldsforstillinguna sem lotan var skráð á, sama mat og merkjamælirinn notar: grænt er gott, gult sæmilegt, appelsínugult slæmt, og rautt of veikt til að treysta á. Sjá [Hvernig merkjamælirinn virkar](signal-meter).
 - **Ýttu á reit** fyrir SNR og RSSI hans, hversu margar mælingar hann hefur, hversu marga hnúta mátti heyra þar, og hvenær sú síðasta barst. Línur liggja frá reitnum að hverjum hnút sem heyrðist þar beint, í lit merkis þess hnúts, svo þú sjáir hvaða hnútur þekur hvaða götu. Lína endar þar sem hnúturinn tilkynnir staðsetningu sína, með þeirri nákvæmni sem hann deilir; hnútur sem deilir engri staðsetningu fær enga línu.
 - **Sýna sem hitakort** skiptir reitunum út fyrir mjúkan ljóma í sömu litum. Hver litur glóir þar sem leiðin fór yfir reiti með því mati, svo staður sem þú stóðst lengi á glóir ekki skærar en einn sem þú keyrðir framhjá. Ekki er hægt að ýta á reiti meðan hitakortið er sýnt.
-- **Í [sýn AR-nets](#ar-mesh-view)** eru sýnilegu lotur málaðar á jörðina í kringum þig.
+- **Í [sýn AR-nets](#sýn-ar-nets)** eru sýnilegu lotur málaðar á jörðina í kringum þig.
 - **Lotur** eru á lista undir rofanum, nýjustu fyrst. Augað sýnir eða felur lotu á kortinu, niðurhalstáknið flytur mælingar hennar út sem CSV í skrá sem þú velur, og ruslafatan eyðir henni.
 
 Skráning er slökkt þar til þú kveikir á henni, og helst kveikt þar til þú slekkur á henni eða forritið lokast, svo hún notar staðsetningu meðan forritið keyrir í bakgrunni. Mælingar eru geymdar eftir tæki. Þær eru áfram á tækinu þínu nema þú flytjir þær út, og þær fylgja með í gagnagrunnsafriti. Mæling er staðsett þar sem tækið er: af GPS tækisins sjálfs meðan síðasta staðsetning þess er yngri en 15 sekúndur, annars af staðsetningu símans þíns ef hún er yngri en 15 sekúndur og nákvæm innan 50 m, eða sem ekki gefur upp nákvæmni yfirleitt. Tæki með fasta staðsetningu, eða GPS sem tilkynnir að það standi kyrrt, er staðsett á þeirri staðsetningu. Fyrir tæki sem er tengt um netið er staðsetning símans aðeins notuð meðan tækið tilkynnir enga eigin staðsetningu, þar sem tækið gæti verið annars staðar. Án hvors tveggja er ekkert skráð; línan undir **Skrá** segir hvað vantar, með hnappi til að veita aðgang eða opna staðsetningarstillingar. Skráning er líka í bið meðan ekkert tæki er tengt og fyrstu 15 sekúndurnar eftir tengingu. Merkjakönnun virkar á Android, iPhone/iPad og tölvu. Tölva hefur enga eigin staðsetningu, svo hún notar aðeins GPS-staðsetningu tengda tækisins; þar til tækið hefur tilkynnt eina segir línan undir **Skrá** að það bíði eftir henni.

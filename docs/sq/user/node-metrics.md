@@ -194,7 +194,7 @@ Butoni i grafikut te rreshti **Pozicioni** hap historikun e pozicionit të nyjë
 
 ## Informacioni i fqinjëve
 
-Tregon cilat nyje mund t'i dëgjojë drejtpërdrejt një nyjë e caktuar, gjë që është e dobishme për të kuptuar topologjinë e rrjetit mesh. Rreshti **Informacioni i fqinjëve** shfaqet pasi lista e fqinjëve të asaj nyjeje ka arritur te aplikacioni, ose ndërsa moduli është i ndezur për nyjën tuaj të lidhur. Regjistri i tij vizaton numrin e fqinjëve dhe SNR-in mesatar të çdo raporti, dhe liston çdo raport dhe çdo kërkesë që nuk mori përgjigje. Shih [Zbulimin lokal të rrjetit mesh](discovery#neighbor-info) për ndezjen e modulit.
+Tregon cilat nyje mund t'i dëgjojë drejtpërdrejt një nyjë e caktuar, gjë që është e dobishme për të kuptuar topologjinë e rrjetit mesh. Rreshti **Informacioni i fqinjëve** shfaqet pasi lista e fqinjëve të asaj nyjeje ka arritur te aplikacioni, ose ndërsa moduli është i ndezur për nyjën tuaj të lidhur. Regjistri i tij vizaton numrin e fqinjëve dhe SNR-in mesatar të çdo raporti, dhe liston çdo raport dhe çdo kërkesë që nuk mori përgjigje. Shih [Zbulimin lokal të rrjetit mesh](discovery#informacioni-i-fqinjëve) për ndezjen e modulit.
 
 ## Metrikat e hostit
 

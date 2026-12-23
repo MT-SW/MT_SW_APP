@@ -46,7 +46,7 @@ Sensorët mjedisorë të mbështetur:
 | Sensori | Metrika | Shënime |
 |--------|--------|-------|
 | BME680 | Rezistenca e gazit / IAQ | Përbërës organikë të paqëndrueshëm |
-| PMSA003I | PM1.0, PM2.5, PM10 | Shih [Metrikat e cilësisë së ajrit](#air-quality-metrics) |
+| PMSA003I | PM1.0, PM2.5, PM10 | Shih [Metrikat e cilësisë së ajrit](#metrikat-e-cilësisë-së-ajrit) |
 | SEN55 | PM, VOC, NOx, Temp, Lagështia | Sensor me shumë funksione. Indekset e tij VOC dhe NOx shfaqen si kartela dhe seri grafiku |
 | SEN6x | PM, CO₂, Temp, Lagështia | Regjistri i tij i statusit eksportohet gjithmonë; kur raporton një defekt (ventilatori, RH&T, gazi, CO₂, HCHO ose PM), emrat e defekteve shfaqen si kartelë Statusi i sensorit dhe te çdo hyrje e regjistrit të Cilësisë së ajrit |
 
@@ -128,7 +128,7 @@ Nyjat me sensorë të lëndës grimcore ose CO₂ raportojnë të dhëna të cil
 
 Sensorët e CO₂ si SCD4x raportojnë edhe temperaturën dhe lagështinë e tyre, që shfaqen pranë leximeve më sipër. Nga historiku i PM2.5 aplikacioni nxjerr edhe një vlerë **EPA NowCast AQI**.
 
-Leximi i CO₂ ka ngjyra sipas ashpërsisë (Mirë → I mbyllur → I dobët → I pasigurt → Evakuo). Shih [Metrikat e nyjës — Cilësia e ajrit](node-metrics#air-quality-metrics) për brezat e saktë të ppm, ngjyrat dhe detajet e AQI.
+Leximi i CO₂ ka ngjyra sipas ashpërsisë (Mirë → I mbyllur → I dobët → I pasigurt → Evakuo). Shih [Metrikat e nyjës — Cilësia e ajrit](node-metrics#metrikat-e-cilësisë-së-ajrit) për brezat e saktë të ppm, ngjyrat dhe detajet e AQI.
 
 Të dhënat e cilësisë së ajrit mund të shikohen si kartela informacioni te ekrani i detajeve të nyjës, të vizatohen në kohë dhe të eksportohen në CSV.
 

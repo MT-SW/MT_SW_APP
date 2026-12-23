@@ -93,7 +93,7 @@ Is é fógraí an rud is tábhachtaí. Má dhiúltaíonn tú dóibh le linn na s
 
 ## Tar éis na socraithe
 
-Tar éis duit ceadanna a dheonú, osclaíonn an aip an príomh-chomhéadan. Is é an chéad ghníomh ba cheart duit a dhéanamh nasc le nód mogaill — féach [Naisc](connections) le haghaidh treoracha mionsonraithe. Osclaíonn nód nach bhfuil réigiún LoRa aige fós socrú treoraithe an chéad uair a nascann tú é — féach [Tar éis do chéad nasc](connections#after-your-first-connection).
+Tar éis duit ceadanna a dheonú, osclaíonn an aip an príomh-chomhéadan. Is é an chéad ghníomh ba cheart duit a dhéanamh nasc le nód mogaill — féach [Naisc](connections) le haghaidh treoracha mionsonraithe. Osclaíonn nód nach bhfuil réigiún LoRa aige fós socrú treoraithe an chéad uair a nascann tú é — féach [Tar éis do chéad nasc](connections#tar-éis-do-chéad-nasc).
 
 > 💡 **Leid:** Mura ndearna tú ceadanna a scipeáil le linn na socraithe, oscail rannóg **Ceadanna** de **Socruithe** san aip. Liostaítear gach cead rith-ama ann lena staid reatha agus bealach ar ais chuige — lena n-áirítear fógraí, nach n-iarrfaidh an córas air arís ar a chuid féin.
 

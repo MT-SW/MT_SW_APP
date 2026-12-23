@@ -93,7 +93,7 @@ Kaflinn sýnir *All allowed* þegar allar heimildir hafa verið veittar, *Nothin
 
 ## Eftir uppsetningu
 
-Eftir að þú veitir heimildir opnar appið aðalviðmótið. Fyrsta aðgerðin ætti að vera að tengjast mesh-hnúti — sjá [Tengingar](connections) til að fá nákvæmar leiðbeiningar. Hnútur sem hefur ekkert LoRa-svæði enn opnar leiðsagða uppsetningu í fyrsta skipti sem þú tengir hann — sjá [Eftir fyrstu tengingu](connections#after-your-first-connection).
+Eftir að þú veitir heimildir opnar appið aðalviðmótið. Fyrsta aðgerðin ætti að vera að tengjast mesh-hnúti — sjá [Tengingar](connections) til að fá nákvæmar leiðbeiningar. Hnútur sem hefur ekkert LoRa-svæði enn opnar leiðsagða uppsetningu í fyrsta skipti sem þú tengir hann — sjá [Eftir fyrstu tengingu](connections#eftir-fyrstu-tengingu).
 
 > 💡 **Ábending:** Ef þú slepptir einhverjum heimildum við uppsetningu skaltu opna kaflann **Permissions** á **Stillingar** í appinu. Sérhver keyrsluheimild er skráð þar með núverandi stöðu og leið til baka — þar með talin tilkynningar, sem kerfið biður ekki aftur um af sjálfu sér.
 

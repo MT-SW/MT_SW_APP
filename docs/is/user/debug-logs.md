@@ -17,7 +17,7 @@ aliases:
 
 Opnaðu **Villuspjaldið** úr **Stillingar → Ítarlegt → Villuspjald**.
 
-Ef þú ert að skrá mál, fluttu út skrárnar þínar (sjá [Útflutningur](#exporting)) og festu `.txt`-skrána við tilkynninguna: tilkynntu MT_SW-villur í gegnum **Stillingar → Tilkynna villu eða hugmynd** (Discord okkar, hópar og mesh); aðeins þegar villan kemur líka fram í upprunalega forritinu má tilkynna hana í [Meshtastic-Android málaskránni](https://github.com/meshtastic/Meshtastic-Android/issues). Skráning sem nær yfir augnablikið þegar vandamálið kom upp breytir „virkar ekki“ í eitthvað sem forritari getur raunverulega rakið.
+Ef þú ert að skrá mál, fluttu út skrárnar þínar (sjá [Útflutningur](#útflutningur)) og festu `.txt`-skrána við tilkynninguna: tilkynntu MT_SW-villur í gegnum **Stillingar → Tilkynna villu eða hugmynd** (Discord okkar, hópar og mesh); aðeins þegar villan kemur líka fram í upprunalega forritinu má tilkynna hana í [Meshtastic-Android málaskránni](https://github.com/meshtastic/Meshtastic-Android/issues). Skráning sem nær yfir augnablikið þegar vandamálið kom upp breytir „virkar ekki“ í eitthvað sem forritari getur raunverulega rakið.
 
 ## Flipana tvo
 
@@ -26,7 +26,7 @@ Villuspjaldið hefur fjóra flipa (**Skrár tækis** er viðbót frá MT_SW):
 - **Pakkar** — afkóðuð mesh-umferð sem hnúturinn þinn hefur sent og tekið á móti (skilaboð á samskiptareglustigi). Gagnlegt til að greina hegðun mesh og leiðingar.
 - **Forritsskrár** — eigin greiningarskrá forritsins (Android *logcat*), þar með talin aðvörun, villur og slóðir villna frá forritinu sjálfu. Þetta er venjulega það sem villutilkynning þarf.
 - **Skrár tækis** — lifandi skrár sem tækið sjálft sendir (það sama og á raðtenginu þess), með leit, litum eftir stigi og útflutningi. Kveiktu fyrst á „Villuskrár“ í öryggisstillingum tækisins. Um Bluetooth virkar það með hvaða fastbúnaði sem er; um Wi-Fi og USB aðeins með MT_SW-fastbúnaði.
-- **Spegill** — lifandi sýn á skjá tengda hnútsins með fjarstýringum; sjá [Spegill](#mirror).
+- **Spegill** — lifandi sýn á skjá tengda hnútsins með fjarstýringum; sjá [Spegill](#spegill).
 
 Flipinn **Pakkar** og **Forritsskrár** hafa hvor sinn hnapp **útflutningur** og búa til sína eigin skrá, svo þú getur náð í það sem á við — eða bæði.
 

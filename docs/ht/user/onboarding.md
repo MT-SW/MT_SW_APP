@@ -93,7 +93,7 @@ Sa gen plis enpòtans pou notifikasyon yo. Si ou refize yo pandan konfigirasyon 
 
 ## Apre konfigirasyon an
 
-Apre ou akòde pèmisyon yo, aplikasyon an louvri antèfas prensipal la. Premye aksyon ou ta dwe konekte ak yon node mesh — gade [Koneksyon yo](connections) pou detay enstriksyon yo. Yon node ki poko gen rejyon LoRa louvri yon konfigirasyon ki gide premye fwa ou konekte li — gade [Apre premye koneksyon ou an](connections#after-your-first-connection).
+Apre ou akòde pèmisyon yo, aplikasyon an louvri antèfas prensipal la. Premye aksyon ou ta dwe konekte ak yon node mesh — gade [Koneksyon yo](connections) pou detay enstriksyon yo. Yon node ki poko gen rejyon LoRa louvri yon konfigirasyon ki gide premye fwa ou konekte li — gade [Apre premye koneksyon ou an](connections#apre-premye-koneksyon-ou).
 
 > 💡 **Konsèy:** Si ou sote nenpòt pèmisyon pandan konfigirasyon an, louvri seksyon **Pèmisyon** nan **Paramèt** andedan aplikasyon an. Chak pèmisyon lè l ap mache lis la ak eta aktyèl li ak yon chemen pou retounen l — notifikasyon yo tou, ke sistèm nan pa pral mande ankò poukont li.
 

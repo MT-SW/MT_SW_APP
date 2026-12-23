@@ -238,7 +238,7 @@ Konteur moun ki itilize demann sonde Wi-Fi ak BLE. Li konte aparèy ki tou pre y
 ### Modil Mesaj Estati
 
 Mesaj estati a pa gen ekran modil. Yo modifye l ansanm ak rès idantite node a, sou
-[Paramèt — Aparèy & Itilizatè](settings-radio-user#user-profile).
+[Paramèt — Aparèy & Itilizatè](settings-radio-user#pwofil-itilizatè).
 
 ### Modil Baliz Mesh
 

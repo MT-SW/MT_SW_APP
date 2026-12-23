@@ -44,7 +44,7 @@ Një nyjë-portë me qasje në internet (Wi-Fi ose Ethernet) publikon mesazhet e
 | **Përdoruesi** | Vërtetimi në broker | meshdev |
 | **Fjalëkalimi** | Vërtetimi në broker | large4cats |
 | **Enkriptimi i aktivizuar** | Paketat e publikuara mbeten të enkriptuara me çelësin e kanalit | Aktivizuar |
-| **Dalja JSON e aktivizuar** | Shfaqet vetëm për një nyjë me firmware më të vjetër se 2.8, ose kur cilësimi është ende i ndezur. Shih [Formatet e mesazheve](#message-formats) | Çaktivizuar |
+| **Dalja JSON e aktivizuar** | Shfaqet vetëm për një nyjë me firmware më të vjetër se 2.8, ose kur cilësimi është ende i ndezur. Shih [Formatet e mesazheve](#formatet-e-mesazheve) | Çaktivizuar |
 | **TLS Enabled** | Lidhje e sigurt me brokerin | Çaktivizuar |
 | **Tema rrënjë** | Tema bazë për mesazhet. Shkronjat e çdo alfabeti pranohen. Fusha bosh përdor parazgjedhjen e firmware-it | `msh`, që nyja e shkruan si `msh/<REGION>` kur vendosni një rajon ndërsa përdor brokerin publik |
 | **Përfaqësuesi MQTT i klientit** | Përcjell MQTT përmes aplikacionit të lidhur | Çaktivizuar |

@@ -145,8 +145,8 @@ Riachtanais:
 
 - Níl íoslódálacha bunléarscáile as líne agus cartlanna `.mbtiles` áitiúla ar fáil ar dheasc. Tá fearann as líne ar fáil — féach [Léarscáil & Pointí Bealaigh](map-and-waypoints).
 - Oibríonn allmhairiú sraitheanna `.kml`/`.kmz`/GeoJSON — féach
-  [Léarscáil & Pointí Bealaigh](map-and-waypoints#map-layers). Oibríonn foinsí tíleanna líonra saincheaptha
-  freisin — féach [Léarscáil & Pointí Bealaigh](map-and-waypoints#adding-your-own-tile-source)
+  [Léarscáil & Pointí Bealaigh](map-and-waypoints#sraitheanna-léarscáile). Oibríonn foinsí tíleanna líonra saincheaptha
+  freisin — féach [Léarscáil & Pointí Bealaigh](map-and-waypoints#foinse-tíle-saincheaptha-a-chur-leat)
 - Is é an sreafa cothabhála USB — athshocrú monarchana nRF52/RP2040 agus uasghrádú bootloader — ar Android amháin, agus
   ní thairgeann an aip deisce é. Úsáid an [Web Flasher](https://flasher.meshtastic.org) ina ionad
 - Níl roinnt gnéithe ar leith d'Android ar fáil (giuirléidí, cainéil fógraí áirithe)

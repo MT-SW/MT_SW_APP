@@ -44,7 +44,7 @@ Yon node pòtay ki gen aksè entènèt (Wi-Fi oswa Ethernet) pibliye mesaj mesh 
 | **Non itilizatè** | Otantifikasyon kourtye a | meshdev |
 | **Modpas** | Otantifikasyon kourtye a | large4cats |
 | **Chifreman aktive** | Pake pibliye yo rete chifre ak kle kanal la | Aktive |
-| **Sòti JSON aktive** | Montre sèlman pou yon node sou mikwojisyèl ki pi ansyen pase 2.8, oswa pandan paramèt la toujou limen. Gade [Fòma mesaj yo](#message-formats) | Dezaktive |
+| **Sòti JSON aktive** | Montre sèlman pou yon node sou mikwojisyèl ki pi ansyen pase 2.8, oswa pandan paramèt la toujou limen. Gade [Fòma mesaj yo](#fòma-mesaj-yo) | Dezaktive |
 | **TLS Aktive** | Koneksyon sekirize ak kourtye a | Dezaktive |
 | **Sijè Rasin** | Sijè debaz pou mesaj yo. Lèt nan nenpòt script yo aksepte. Yon chan vid itilize defo mikwojisyèl la | `msh`, node a rekri l kòm `msh/<REGION>` lè ou mete yon rejyon pandan li itilize kourtye piblik la |
 | **Pwoksi kliyan MQTT** | Relè MQTT atravè aplikasyon konekte a | Dezaktive |

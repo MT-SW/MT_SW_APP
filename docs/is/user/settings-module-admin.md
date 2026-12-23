@@ -241,7 +241,7 @@ Fólksteljari sem notar Wi-Fi- og BLE-rannsóknarbeiðnir. Telur nálæg tæki m
 ### Status Message-eining
 
 Stöðuskilaboðin hafa enga skjá í einingum. Þau eru breytt með restinni af auðkenni hnútsins, á
-[Stillingar — Tæki og notandi](settings-radio-user#user-profile).
+[Stillingar — Tæki og notandi](settings-radio-user#notandasnið).
 
 ### Mesh Beacon-eining
 

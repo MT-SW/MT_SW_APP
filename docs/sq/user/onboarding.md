@@ -93,7 +93,7 @@ Kjo ka rëndësi më së shumti për njoftimet. Nëse i refuzoni gjatë konfigur
 
 ## Pas konfigurimit
 
-Pasi të jepni lejet, aplikacioni hap ndërfaqen kryesore. Veprimi juaj i parë duhet të jetë lidhja me një nyjë mesh — shih [Lidhjet](connections) për udhëzime të detajuara. Një nyjë që nuk ka ende rajon LoRa hap një konfigurim të udhëzuar herën e parë që e lidhni — shih [Pas lidhjes së parë](connections#after-your-first-connection).
+Pasi të jepni lejet, aplikacioni hap ndërfaqen kryesore. Veprimi juaj i parë duhet të jetë lidhja me një nyjë mesh — shih [Lidhjet](connections) për udhëzime të detajuara. Një nyjë që nuk ka ende rajon LoRa hap një konfigurim të udhëzuar herën e parë që e lidhni — shih [Pas lidhjes së parë](connections#pas-lidhjes-së-parë).
 
 > 💡 **Këshillë:** Nëse keni kaluar ndonjë leje gjatë konfigurimit, hapni seksionin **Lejet** të **Cilësimeve** në aplikacion. Çdo leje gjatë punës listohet atje me gjendjen e saj aktuale dhe një rrugë kthimi — përfshirë njoftimet, për të cilat sistemi nuk do t'ju pyesë përsëri vetë.
 

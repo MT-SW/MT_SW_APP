@@ -20,7 +20,7 @@ Skjárinn Hnútar sýnir alla hnúta sem sjást á mesh-netinu þínu.
 ## Listi yfir hnúta
 
 Listinn yfir hnúta sýnir alla hnúta sem hnúturinn þinn hefur heyrt í, þar á meðal:
-- **Nafn hnúts** — langa nafn hnútsins, eða birtingarnafnið sem þú gafst honum (sjá [Birtingarnöfn](#display-names))
+- **Nafn hnúts** — langa nafn hnútsins, eða birtingarnafnið sem þú gafst honum (sjá [Birtingarnöfn](#birtingarnöfn))
 - **Stutt nafn** — 4 stafa auðkenni
 - **Gæði merkis** — SNR, RSSI og lýsingarorð um gæðin, sýnt aðeins fyrir hnúta sem hnúturinn þinn heyrði beint. Í heildarútlitinu sýnir hnútur sem náðst er í gegnum endurvarpa hér fjölda stökka í staðinn; hnútur sem heyrst hefur aðeins um MQTT sýnir hvorugt
 - **Síðast heyrður** — tími frá síðustu samskiptum
@@ -158,12 +158,12 @@ Af hnútalistanum getur þú:
 - **Ýtt** á hnút til að sjá upplýsingasíðu hans
 - **Haldið inni** fyrir flýtiaðgerðir:
   - **Skilaboð**, til að opna bein skilaboð
-  - **Stilla birtingarnafn**, til að gefa hnútnum [staðbundið nafn](#display-names)
+  - **Stilla birtingarnafn**, til að gefa hnútnum [staðbundið nafn](#birtingarnöfn)
   - **Bæta í uppáhald** eða **Fjarlægja úr uppáhaldi**
   - **Þagga tilkynningar** eða **Hætta þöggun**, sem birtist aðeins þegar hnútur þinn hefur tilkynnt fastbúnað 2.7.18 eða nýrri
   - **Rekja leið**, sem sýnir **Rekja leið eftir** *N* **s** og er óvirkt í 10 sekúndur eftir hverja beiðni um rakningu leiðar
   - **Opna áttavita**, fyrir hnút með staðsetningu
-  - **Opna mesh-sýn**, fyrir hnút með staðsetningu í síma sem styður [AR mesh-sýn](map-and-waypoints#ar-mesh-view)
+  - **Opna mesh-sýn**, fyrir hnút með staðsetningu í síma sem styður [AR mesh-sýn](map-and-waypoints#sýn-ar-nets)
   - **Hunsa** eða **Fjarlægja úr hunsuðum**
   - **Fjarlægja**
 
@@ -173,7 +173,7 @@ Ef þú heldur inni **þínum eigin hnúti** færð þú þess í stað sérvalm
 
 - **Uppfæra stöðu** opnar skjá Notandastillinga með bendilinn þegar í reitnum Staðastexti. Það krefst fastbúnaðar 2.7.20 eða nýrri með Status Message einingunni með. Sjá [Stillingar — Tæki og notandi](settings-radio-user) fyrir reitinn sjálfan.
 - **Breyta nafni** opnar [Stillingar — Tæki og notandi](settings-radio-user), þar sem þú breytir nafninu sem hnúturinn þinn sendir öllum.
-- **Deila tengilið** opnar [tengiliðagluggann](#sharing-a-contact), á fastbúnaði 2.6.8 eða nýrri.
+- **Deila tengilið** opnar [tengiliðagluggann](#að-deila-tengilið), á fastbúnaði 2.6.8 eða nýrri.
 
 ## Að deila tengilið
 

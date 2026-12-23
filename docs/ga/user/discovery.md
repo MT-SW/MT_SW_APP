@@ -178,7 +178,7 @@ Nuair a bhíonn sé cumasaithe agus ag seoladh thar LoRa, craolann do nód a lio
 
 #### Sonraí comharsan a fheiceáil
 
-- Oscail scáileán mionsonraí nóid agus faigh **Eolas Comharsan** sa rannóg **Telemetry**. Nochtar an líne a luaithe a fhaigheann an aip liosta comharsan an nóid sin, nó fad a bhíonn modúl Eolas Comharsan ar siúl do do nód nasctha. Iarrann a cnaipe iarratais liosta úr ón nód, agus ní thaispeántar é ach fad a bhíonn an modúl ar siúl ag do nód nasctha, mar scaoileann an firmware eolas comharsan ar nód a bhfuil sé múchta air. Osclaíonn a cnaipe logála [logáil Eolas Comharsan](node-metrics#neighbor-info) an nóid.
+- Oscail scáileán mionsonraí nóid agus faigh **Eolas Comharsan** sa rannóg **Telemetry**. Nochtar an líne a luaithe a fhaigheann an aip liosta comharsan an nóid sin, nó fad a bhíonn modúl Eolas Comharsan ar siúl do do nód nasctha. Iarrann a cnaipe iarratais liosta úr ón nód, agus ní thaispeántar é ach fad a bhíonn an modúl ar siúl ag do nód nasctha, mar scaoileann an firmware eolas comharsan ar nód a bhfuil sé múchta air. Osclaíonn a cnaipe logála [logáil Eolas Comharsan](node-metrics#eolas-comharsan) an nóid.
 - Taispeánann gach iontráil comharsan an nód a cloisteadh go díreach agus a cháilíocht comhartha.
 - Déan sonraí comharsan ó go leor nód a chur le chéile chun topology iomlán an mhogaill a thuiscint.
 

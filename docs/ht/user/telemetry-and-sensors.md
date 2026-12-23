@@ -46,7 +46,7 @@ Kapteur anviwònman ki sipòte yo:
 | Kapteur | Metrik | Nòt |
 |--------|--------|-------|
 | BME680 | Rezistans gaz / IAQ | Konpoze òganik vole |
-| PMSA003I | PM1.0, PM2.5, PM10 | Gade [Metrik Kalite Lè](#air-quality-metrics) |
+| PMSA003I | PM1.0, PM2.5, PM10 | Gade [Metrik Kalite Lè](#metrik-kalite-lè) |
 | SEN55 | PM, VOC, NOx, Tanperati, Imidite | Miltikapteur. Endèks VOC ak NOx li yo parèt kòm kat ak seri graf |
 | SEN6x | PM, CO₂, Tanperati, Imidite | Rejis estati li toujou ekspòte; lè li rapòte yon pànn (vantilatè, RH&T, gaz, CO₂, HCHO oswa PM), non pànn yo parèt kòm yon kat Estati Kapteur ak sou chak antre jounal Kalite Lè |
 
@@ -128,7 +128,7 @@ Node ki gen kapteur patikil matyè oswa CO₂ rapòte done kalite lè:
 
 Kapteur CO₂ tankou SCD4x rapòte tou pwòp tanperati ak imidite yo, ki parèt akote lekti ki anwo yo. Soti nan istorik PM2.5 aplikasyon an fè plis pase sa epi li kalkile yon valè **EPA NowCast AQI**.
 
-Lekti CO₂ a gen koulè selon gravite (Bon → Fatige → Pòv → Danjere → Evakye). Gade [Metrik Node — Kalite Lè](node-metrics#air-quality-metrics) pou bann ppm egzak yo, koulè yo, ak detay AQI yo.
+Lekti CO₂ a gen koulè selon gravite (Bon → Fatige → Pòv → Danjere → Evakye). Gade [Metrik Node — Kalite Lè](node-metrics#metrik-kalite-lè) pou bann ppm egzak yo, koulè yo, ak detay AQI yo.
 
 Done kalite lè ka wè kou kat enfòmasyon sou ekran detay node a, trase sou tan, epi ekspòte nan CSV.
 

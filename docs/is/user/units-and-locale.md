@@ -139,9 +139,9 @@ Sjálfgefið fylgir appið tækinu, og mælikerfið þitt (metrakerfi eða bresk
 
 Á Android 16+ yfirskrifar stillingin **Measurement system** fyrir allt kerfið svæðið fyrir vegalengdir, hraða og aðrar mælingar — en ekki fyrir hitastig. Hitastig er ákvarðað sérstaklega, og á Android 14+ yfirskrifar þú það á eigin spýtur undir **Svæðisstillingar → Temperature**.
 
-Ekki er hvert enskt svæði alveg metrískt. **English (United Kingdom)** notar mílur og fet fyrir vegalengdir, þannig að hnútalistinn sýnir mílur og hæð í fetum. Fyrir metrískar vegalengdir skaltu stilla **Mælieiningar** í appinu á Metric (sjá [Yfirskrift eininga í appinu](#overriding-the-units-in-the-app)), eða velja svæði sem er alveg metrískt, svo sem English (Canada), English (Ireland) eða English (New Zealand).
+Ekki er hvert enskt svæði alveg metrískt. **English (United Kingdom)** notar mílur og fet fyrir vegalengdir, þannig að hnútalistinn sýnir mílur og hæð í fetum. Fyrir metrískar vegalengdir skaltu stilla **Mælieiningar** í appinu á Metric (sjá [Yfirskrift eininga í appinu](#yfirskrift-eininga-í-appinu)), eða velja svæði sem er alveg metrískt, svo sem English (Canada), English (Ireland) eða English (New Zealand).
 
-Sumir símar bjóða alls ekki valmyndina **Svæðisstillingar** og sýna aðeins English (United States). Á þeim tækjum skaltu nota stillingu **Mælieiningar** í appinu (sjá [Yfirskrift eininga í appinu](#overriding-the-units-in-the-app)).
+Sumir símar bjóða alls ekki valmyndina **Svæðisstillingar** og sýna aðeins English (United States). Á þeim tækjum skaltu nota stillingu **Mælieiningar** í appinu (sjá [Yfirskrift eininga í appinu](#yfirskrift-eininga-í-appinu)).
 
 ### Yfirskrift eininga í appinu
 

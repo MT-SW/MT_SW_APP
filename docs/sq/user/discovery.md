@@ -178,7 +178,7 @@ Pasi të aktivizohet dhe të transmetojë përmes LoRa, nyja juaj transmeton per
 
 #### Shikimi i të dhënave të fqinjëve
 
-- Hapni ekranin e detajeve të një nyjeje dhe gjeni **Informacioni i fqinjëve** te seksioni **Telemetria**. Rreshti shfaqet pasi aplikacioni të ketë marrë listën e fqinjëve të asaj nyjeje, ose ndërsa moduli i Informacionit të fqinjëve është i ndezur për nyjën tuaj të lidhur. Butoni i tij i kërkesës i kërkon nyjës një listë të re, dhe shfaqet vetëm ndërsa nyja juaj e lidhur e ka modulin të ndezur, sepse firmware-i e heq informacionin e fqinjëve te një nyjë që e ka të fikur. Butoni i regjistrit hap [regjistrin e Informacionit të fqinjëve](node-metrics#neighbor-info) të nyjës.
+- Hapni ekranin e detajeve të një nyjeje dhe gjeni **Informacioni i fqinjëve** te seksioni **Telemetria**. Rreshti shfaqet pasi aplikacioni të ketë marrë listën e fqinjëve të asaj nyjeje, ose ndërsa moduli i Informacionit të fqinjëve është i ndezur për nyjën tuaj të lidhur. Butoni i tij i kërkesës i kërkon nyjës një listë të re, dhe shfaqet vetëm ndërsa nyja juaj e lidhur e ka modulin të ndezur, sepse firmware-i e heq informacionin e fqinjëve te një nyjë që e ka të fikur. Butoni i regjistrit hap [regjistrin e Informacionit të fqinjëve](node-metrics#informacioni-i-fqinjëve) të nyjës.
 - Çdo hyrje fqinji tregon nyjën që u dëgjua drejtpërdrejt dhe cilësinë e sinjalit të saj.
 - Kombinoni të dhënat e fqinjëve nga disa nyje për të kuptuar topologjinë e plotë të rrjetit mesh.
 

@@ -39,15 +39,15 @@ Në iPhone/iPad ky rresht quhet **Njoftimet (te cilësimet e iPhone)** dhe hap f
 
 Si parazgjedhje, mesazhet direkte, alarmet dhe njoftimet nga nyja juaj shfaqen me kërcim në ekran, ndërsa ftesat në mesh dhe njoftimi i shërbimit vijnë pa tingull, dhe të tjerat bëjnë tingull. Android i mban ndryshimet që bëni në një kategori, dhe aplikacioni nuk mund t'i kthejë ato mbrapsht.
 
-Njoftimet e alarmeve luajnë një tingull alarmi. Për t'i lejuar të kalojnë edhe te Mos shqetëso, hapni kategorinë dhe lejoni që ajo të anashkalojë Mos shqetëso, që është hapi që [Fillimi](onboarding#critical-alerts-permission) ju ofron gjatë konfigurimit.
+Njoftimet e alarmeve luajnë një tingull alarmi. Për t'i lejuar të kalojnë edhe te Mos shqetëso, hapni kategorinë dhe lejoni që ajo të anashkalojë Mos shqetëso, që është hapi që [Fillimi](onboarding#leja-e-alarmeve-kritike) ju ofron gjatë konfigurimit.
 
 Nyjet e reja ndajnë një njoftim të vetëm, që i numëron dhe liston pesë më të rejat. Alarmon më së shumti një herë në 15 minuta, dhe përditësohet pa tingull në mes.
 
-Njoftimi i shërbimit qëndron në paneli ndërsa MT_SW është i lidhur në sfond. Shfaq gjendjen e lidhjes, dhe tregon edhe progresin kur po zhvillohet një përditësim firmware-i ose një skanim i presetit. Në Android 16 dhe më të reja mund ta ktheni në një [njoftim adaptiv](connections#adaptive-notifications) që shfaq mesh-in tuaj ose një nyje në shiritin e statusit.
+Njoftimi i shërbimit qëndron në paneli ndërsa MT_SW është i lidhur në sfond. Shfaq gjendjen e lidhjes, dhe tregon edhe progresin kur po zhvillohet një përditësim firmware-i ose një skanim i presetit. Në Android 16 dhe më të reja mund ta ktheni në një [njoftim adaptiv](connections#njoftimet-adaptive) që shfaq mesh-in tuaj ose një nyje në shiritin e statusit.
 
 Në një TV aplikacioni shkëputet nga nyja juaj kur largoheni prej tij, pasi të ketë përfunduar çdo përditësim firmware-i ose skanim presetit, dhe rilidhet kur e hapni sërish.
 
-> ℹ️ **Shënim:** Aplikacioni për kompjuter nuk ka kategori njoftimesh. Në vend të kësaj i ndërron njoftimet nga cilësimet e veta, të përshkruara te [Preferencat e njoftimeve](desktop#notification-preferences).
+> ℹ️ **Shënim:** Aplikacioni për kompjuter nuk ka kategori njoftimesh. Në vend të kësaj i ndërron njoftimet nga cilësimet e veta, të përshkruara te [Preferencat e njoftimeve](desktop#preferencat-e-njoftimeve).
 
 ## Kur një mesazh ju njofton
 
@@ -67,7 +67,7 @@ Një njoftim mesazhi ka tri veprime:
 - **Shëno si të lexuar** pastron numrin e mesazheve të palexuara të bisedës dhe e mbyll njoftimin.
 - **👍** i reagon mesazhit më të ri me një gisht lart.
 
-Në Android 11 dhe më të reja, një njoftim mesazhi mund të hapet edhe si flluskë lundruese, e përshkruar te [Flluskat e bisedave](messages-and-channels#conversation-bubbles).
+Në Android 11 dhe më të reja, një njoftim mesazhi mund të hapet edhe si flluskë lundruese, e përshkruar te [Flluskat e bisedave](messages-and-channels#flluskat-e-bisedave).
 
 ## Në një orë
 

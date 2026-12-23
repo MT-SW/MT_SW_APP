@@ -194,7 +194,7 @@ Línuritshnappurinn á línunni **Position** opnar staðsetningarsögu hnútsins
 
 ## Neighbor Info
 
-Sýnir hvaða hnútar tiltekinn hnútur getur heyrt beint, sem er gagnlegt til að skilja uppbyggingu mesh-netsins. Línan **Neighbor Info** birtist þegar nágrannalisti þess hnúts hefur borist appinu, eða meðan einingin er kveikt á tengda hnútnum þínum. Skrá hennar sýnir línurit yfir fjölda nágranna og meðal-SNR hverrar skýrslu, og listar hverja skýrslu og hverja beiðni sem fékk ekkert svar. Sjá [Staðbundin uppgötvun mesh-nets](discovery#neighbor-info) til að kveikja á einingunni.
+Sýnir hvaða hnútar tiltekinn hnútur getur heyrt beint, sem er gagnlegt til að skilja uppbyggingu mesh-netsins. Línan **Neighbor Info** birtist þegar nágrannalisti þess hnúts hefur borist appinu, eða meðan einingin er kveikt á tengda hnútnum þínum. Skrá hennar sýnir línurit yfir fjölda nágranna og meðal-SNR hverrar skýrslu, og listar hverja skýrslu og hverja beiðni sem fékk ekkert svar. Sjá [Staðbundin uppgötvun mesh-nets](discovery#upplýsingar-um-nágranna) til að kveikja á einingunni.
 
 ## Host Metrics
 

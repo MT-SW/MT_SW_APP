@@ -46,7 +46,7 @@ Lengd lykilsins eitt og sér breytir ekki tákninu: 128 bita lykill og 256 bita 
 4. Stilltu heiti rásarinnar og **PSK**, og veldu hvort rásin notar MQTT-upphleðslu og -niðurhal. Þegar þú nefnir nýja rás býr forritið til nýjan 256 bita lykil fyrir þig; endurnýjunartáknið við hliðina á **PSK** býr til annan.
 5. Ýttu á **Vista** til að loka ritlinum. Breytingin er enn aðeins í símanum þínum.
 6. Ýttu á **Senda** neðst á rásalistanum til að skrifa breytingarnar í hnútinn. **Hætta við**, eða að fara af skjánum án þess að ýta á **Senda**, hendir þeim.
-7. Valfrjálst: deildu rásunum með þeim sem þurfa aðgang — sjá [Deila og flytja inn rásir](#sharing-and-importing-channels).
+7. Valfrjálst: deildu rásunum með þeim sem þurfa aðgang — sjá [Deila og flytja inn rásir](#deila-og-flytja-inn-rásir).
 
 Með því að ýta á rás sem er til opnast sami ritill, þar sem þú getur breytt heitinu, PSK, MQTT-upphleðslu og -niðurhali, og nákvæmni staðsetningar. Á rás sem er ekki örugglega dulkóðuð er **Nákvæm staðsetning** óvirk og nákvæmnisrennan stoppar við 15 bita. Á fastbúnaði 2.7.13 eða nýrri hefur ritillinn líka **Þagga á tæki**, fyrir þinn eigin hnút og um fjarstjórnun stjórnanda. Það þaggar hljóðmerki rásarinnar, ljósdíóðu og skjáviðvaranir á tækinu, og tilkynningar hennar í öllum forritum sem eru tengd við það, nema mikilvæga viðvörun eða skilaboð sem nefna þig. Skilaboð með bjöllutákni kveikja samt á bjölluviðvörunum tækisins, ef þær eru kveiktar. Á flipanum **Skilaboð** sýnir slík rás þöggunartáknið, og valmyndin **Þagga tilkynningar** segir að hún sé þögguð á tækinu. Deilt rásarkóði flytur aldrei þöggun, og innflutningur heldur þöggunum sem forritið las síðast af hnútnum þínum. Sérhver breyting á þessum skjá — að bæta við, breyta, eyða eða draga rás í nýja röð — bíður eftir **Senda** á sama hátt.
 
@@ -57,7 +57,7 @@ Með því að ýta á rás sem er til opnast sami ritill, þar sem þú getur b
 - **Skipta út** yfirskrifar hverja rás á hnútnum hennar með þínum og setur þínar LoRa-stillingar.
 - **Bæta við** heldur rásum og LoRa-stillingum hennar og bætir þínum við.
 
-Á Android-síma með Bluetooth prentar **Prenta miða** í þeim glugga kóðann sem rásarmiða á Niimbot D110 eða B1 merkjaprentara, á sama hátt og [tengiliður er prentaður sem nafnspjald](nodes#printing-a-name-tag). Miðinn nefnir fyrstu rásina, svæði hennar og forstillingu, og segir hvort skönnun hans bætir við rásum eða skiptir þeim út. Ef QR-kóði fyrir sett af rásum er of þéttur til að skanna af miðanum er hann ekki prentaður; deildu færri rásum til að prenta.
+Á Android-síma með Bluetooth prentar **Prenta miða** í þeim glugga kóðann sem rásarmiða á Niimbot D110 eða B1 merkjaprentara, á sama hátt og [tengiliður er prentaður sem nafnspjald](nodes#prentun-nafnmiða). Miðinn nefnir fyrstu rásina, svæði hennar og forstillingu, og segir hvort skönnun hans bætir við rásum eða skiptir þeim út. Ef QR-kóði fyrir sett af rásum er of þéttur til að skanna af miðanum er hann ekki prentaður; deildu færri rásum til að prenta.
 
 Til að taka á móti rásum annars fólks notarðu innflutningshnappinn á sama skjá: **Skanna deildan rásar-QR-kóða**, **Setja inn vefslóð deildra rása**, eða, á síma með NFC, **Skanna deilda rás um NFC**. Glugginn **Flytja inn rásir** listar rásirnar sem koma inn. Kóði sem gerður var með **Skipta út** opnast með **Skipta út** valið, kóði sem gerður var með **Bæta við** býður aðeins **Bæta við**, og valið **Skipta út** og **Bæta við** velur aðeins ham: ekkert breytist á hnútnum þínum fyrr en þú ýtir á **Skipta út rásum** eða **Bæta við rásum**. Rás sem sendir skilaboð til eða frá MQTT, eða deilir staðsetningunni þinni, segir það á línunni sinni.
 
@@ -104,7 +104,7 @@ Flipinn **Skilaboð** listar samtölin þín. Hver lína sýnir það sem þú �
 
 - **Ósent drög lifa áfram.** Skrifaðu í samtal og farðu án þess að senda, og textinn er ennþá þar þegar þú kemur aftur. Línan sýnir hann sem `Draft: …` í stað síðasta skilaboðs — ósent drög er það sem línan bíður eftir *þér* með.
 - **Ólesið merki.** Fjöldi situr á línunni þar til þú opnar samtalið.
-- **Strjúktu til hægri til að þagga** (strjúktu aftur til að hætta þögn) og **strjúktu til vinstri til að eyða**. Strok þaggar þar til þú hættir þögn. Eyðing spyr fyrst; þögn sýnir smáskilaboð með **Afturkalla**. Þessar þagganir eru símans eigin; rás sem er þögguð á tækinu helst þögguð þar til þú slekkur á **Þagga á tæki** í [ritli rásarinnar](#adding-a-channel).
+- **Strjúktu til hægri til að þagga** (strjúktu aftur til að hætta þögn) og **strjúktu til vinstri til að eyða**. Strok þaggar þar til þú hættir þögn. Eyðing spyr fyrst; þögn sýnir smáskilaboð með **Afturkalla**. Þessar þagganir eru símans eigin; rás sem er þögguð á tækinu helst þögguð þar til þú slekkur á **Þagga á tæki** í [ritli rásarinnar](#bæta-við-rás).
 - **Haltu inni til að velja** eitt eða fleiri samtöl, og notaðu síðan aðgerðastikuna til að **Festa**, **Merkja ólesið**, þagga eða eyða þeim saman. Þögnin á aðgerðastikunni opnar **Þagga tilkynningar**, þar sem þú velur **8 klukkustundir**, **1 viku**, eða **Alltaf**, eða **Hætta þögn**. Þegar öll völdu samtölin eru þegar fest verður **Festa** að **Losa**. Fest samtöl bera festingarmerki og færast efst í **sinn eigin hluta**.
 - **(i)-táknið efst á listanum** opnar stutta leiðbeiningu: hvað ýtt, haldið inni og strok gera, hvernig á að þagga, og hvað merkin um afhendingu þýða.
 - **Lengdir þagnar eru eins alls staðar:** 1 klukkustund, 24 klukkustundir, 2 dagar, 1 vika, 2 vikur, 1 mánuður eða alltaf (einkaspjall, rásir og tæki á rás). Eldri 8 klukkustunda þagnir virka þar til þær renna út. Þögguð skilaboð eru samt vistuð; það er aðeins tilkynningum og hljóði sem er slökkt á.
@@ -128,7 +128,7 @@ Stöðumerki birtist aðeins undir **þínum eigin** útsendum skilaboðum (innk
 | Endursent, ekki staðfest af viðtakanda | Fyrir bein skilaboð, sýnt í viðvörunarlit — skilaboðin voru endursend en engin staðfesting hefur borist til baka enn |
 | Beini um SF++-keðju… | Verið er að beina/buffera í gegnum Store & Forward Plus Plus-keðjuna |
 | Staðfest á SF++-keðju | Staðfest afhent um SF++-keðjuna |
-| Villa | Afhending mistókst — ýttu á stöðuna fyrir nákvæma ástæðu (sjá [Villur við afhendingu](#delivery-errors)) |
+| Villa | Afhending mistókst — ýttu á stöðuna fyrir nákvæma ástæðu (sjá [Villur við afhendingu](#villur-við-afhendingu)) |
 
 Ýttu á stöðuna undir hverjum skilaboðum sem þú sendir til að opna upplýsingar um afhendingu. Fyrir skilaboð sem mistókust, eða bein skilaboð merkt **Endursent, ekki staðfest af viðtakanda**, veldu **Senda aftur** til að senda þau aftur. Skilaboðin halda sínum stað í samtalinu og staðan byrjar upp á nýtt. **Senda aftur** er ekki boðið fyrir **Rás/lykill passar ekki** eða **Skilaboðin eru of stór til að senda**, sem önnur tilraun getur ekki lagað, né í geymdu samtali.
 

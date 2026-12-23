@@ -20,7 +20,7 @@ Ekrani Nyjat liston çdo nyjë që është e dukshme në rrjetin tuaj.
 ## Lista e nyjave
 
 Lista e nyjave shfaq çdo nyjë që nyja juaj ka dëgjuar, përfshirë:
-- **Emri i nyjës** — emri i gjatë i nyjës, ose emri i shfaqjes që i keni vënë (shih [Emrat e shfaqjes](#display-names))
+- **Emri i nyjës** — emri i gjatë i nyjës, ose emri i shfaqjes që i keni vënë (shih [Emrat e shfaqjes](#emrat-e-shfaqjes))
 - **Emri i shkurtër** — identifikues me 4 karaktere
 - **Cilësia e sinjalit** — SNR, RSSI dhe një fjalë për cilësinë, shfaqet vetëm për nyjat që nyja juaj i ka dëgjuar drejtpërdrejt. Në paraqitjen e plotë, një nyjë e arritur përmes një përcjellësi tregon këtu numrin e saj të hop-eve; një nyjë e dëgjuar vetëm përmes MQTT nuk tregon asnjërin
 - **Dëgjuar për herë të fundit** — koha që ka kaluar nga komunikimi i fundit
@@ -156,12 +156,12 @@ Nga lista e nyjave, mund të:
 - **Prekni** një nyjë për të parë faqen e saj të detajeve
 - **Mbajeni shtypur** për veprime të shpejta:
   - **Mesazh**, për të hapur një mesazh të drejtpërdrejtë
-  - **Vendos emrin e shfaqjes**, për t'i dhënë nyjës një [emër lokal](#display-names)
+  - **Vendos emrin e shfaqjes**, për t'i dhënë nyjës një [emër lokal](#emrat-e-shfaqjes)
   - **Shto te të preferuarat** ose **Hiq nga të preferuarat**
   - **Ndal njoftimet** ose **Lejo njoftimet**, që shfaqen vetëm kur nyja juaj ka raportuar firmware 2.7.18 ose më të ri
   - **Gjurmo rrugën**, që lexon **Gjurmo rrugën pas** *N* **s** dhe mbetet joaktive për 10 sekonda pas çdo kërkese traceroute
   - **Hap busullën**, për një nyjë me pozicion
-  - **Hap pamjen e rrjetit**, për një nyjë me pozicion në një telefon që mbështet [pamjen AR të rrjetit](map-and-waypoints#ar-mesh-view)
+  - **Hap pamjen e rrjetit**, për një nyjë me pozicion në një telefon që mbështet [pamjen AR të rrjetit](map-and-waypoints#pamja-ar-e-mesh-it)
   - **Injoro** ose **Hiq nga të injoruarat**
   - **Hiq**
 
@@ -171,7 +171,7 @@ Mbajeni shtypur **nyjën tuaj** në vend të kësaj dhe do të merrni një menu 
 
 - **Përditëso statusin** hap ekranin e cilësimeve të Përdoruesit me kursorin tashmë në fushën e Mesazhit të statusit. Kërkon firmware 2.7.20 ose më të ri me modulin e Statusit të mesazhit të përfshirë. Shih [Cilësimet — Pajisja dhe përdoruesi](settings-radio-user) për vetë fushën.
 - **Ndrysho emrin** hap [Cilësimet — Pajisja dhe përdoruesi](settings-radio-user), ku ndryshoni emrin që nyja juaj transmeton për të gjithë.
-- **Ndaj kontaktin** hap [dritaren e kontaktit](#sharing-a-contact), në firmware 2.6.8 ose më të ri.
+- **Ndaj kontaktin** hap [dritaren e kontaktit](#ndarja-e-një-kontakti), në firmware 2.6.8 ose më të ri.
 
 ## Ndarja e një kontakti
 

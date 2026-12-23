@@ -36,7 +36,7 @@ Gen kèk nœud ki vini ak yon kòd koneksyon, enprime sou yon etikèt oswa montr
 
 Yon kòd eskane ki pa yon kòd koneksyon mesh, oswa ki gen yon adrès aplikasyon an pa ka itilize, montre "Kod sa a pa yon kòd koneksyon mesh." epi li pa konekte ak anyen. Yon adrès rezo bezwen yon host, e yon adrès USB bezwen yon non pò. Yon PIN nan kòd la ki pa sis chif soti 100000 rive 999999 (kidonk pa gen zewo devan) inyore, epi jimelaj mande l jan li konn fè.
 
-Pou fè yon kòd koneksyon pou nœud ou konekte ak li, tape **Enprime etikèt** sou kat koneksyon an. Li enprime yon etikèt koneksyon sou enprimant etikèt Niimbot D110 oswa B1, menm jan ak [yon kontak ki enprime kòm badj non](nodes#printing-a-name-tag), ak non nœud la bò kòd la anba yon bann SCAN TO CONNECT sou chak longè etikèt. Liy anba a di ki jan eskanaj konekte (Bluetooth, Wi-Fi oswa Ethernet, ak "PIN" lè kòd la pote youn) e ajoute ID nœud la kote li kapab; kat B1 la gen ID nœud la sou yon liy pa l. Bouton an parèt sou telefòn Android ki gen Bluetooth, pou yon nœud konekte pa Bluetooth oswa rezo; yon koneksyon USB pa gen kòd pou pataje.
+Pou fè yon kòd koneksyon pou nœud ou konekte ak li, tape **Enprime etikèt** sou kat koneksyon an. Li enprime yon etikèt koneksyon sou enprimant etikèt Niimbot D110 oswa B1, menm jan ak [yon kontak ki enprime kòm badj non](nodes#enprime-yon-etikèt-non), ak non nœud la bò kòd la anba yon bann SCAN TO CONNECT sou chak longè etikèt. Liy anba a di ki jan eskanaj konekte (Bluetooth, Wi-Fi oswa Ethernet, ak "PIN" lè kòd la pote youn) e ajoute ID nœud la kote li kapab; kat B1 la gen ID nœud la sou yon liy pa l. Bouton an parèt sou telefòn Android ki gen Bluetooth, pou yon nœud konekte pa Bluetooth oswa rezo; yon koneksyon USB pa gen kòd pou pataje.
 
 > 🔒 **Sekirite:** Lè nœud la konekte pa Bluetooth epi li jimele ak yon PIN fiks soti 100000 rive 999999, kòd la pote PIN sa a, epi nenpòt moun ki eskane etikèt la ka jimele ak nœud la. Etenn **Mete PIN jimelaj la** nan fèy enprime a pou enprime adrès sèlman. PIN an pa janm enprime kòm tèks, e aplikasyon an pa janm mete l oswa chanje l. Yon nœud ki konekte sou rezo, oswa ki jimele ak yon PIN o aza oswa pa gen PIN, jwenn yon kòd san PIN.
 
@@ -176,7 +176,7 @@ Yon nœud ki sòti nan faktori a pa gen rejyon LoRa mete, e li pa transmèt jisk
 1. **Rejyon.** Chèche rejyon ou ye a nan lis la. Aplikasyon an sijere sa ki koresponn ak paramèt lang ak rejyon ou; konfime l oswa chwazi yon lòt. **Swivan** rete pa disponib jiskaske yon rejyon chwazi.
 2. **Preset.** Preset modem lan detèmine pòte ak vitès mesh la, epi tout moun sou yon mesh itilize menm sa a. **Sove** ekri rejyon an ak preset la ansanm. Sou firmware ki pi ansyen pase 2.8, nœud la rekòmanse apre sovgad, epi konfigirasyon an kontinye lè l rekonekte.
 3. **Non.** Antre non ki pral parèt nan lis nœud yo ak sou kat lòt moun yo. Sou firmware ki ofri li, paj la gen tou yon **Mesaj estati**. **Sove** ekri non yo, e **Sote** kontinye san sove. Operatè ki gen lisans sote paj sa a.
-4. **Mesh toupre yo.** Sou yon nœud ki gen modil [Mesh Beacon](discovery#mesh-beacon), limen **Koute baliz yo** pou resevwa envitasyon ki soti nan mesh toupre yo, epi tape **Jwenn** oswa **Ajoute kanal** sou youn ou tande.
+4. **Mesh toupre yo.** Sou yon nœud ki gen modil [Mesh Beacon](discovery#balis-mesh), limen **Koute baliz yo** pou resevwa envitasyon ki soti nan mesh toupre yo, epi tape **Jwenn** oswa **Ajoute kanal** sou youn ou tande.
 
 Konfigirasyon an ekri sèlman nan nœud ou konekte a, e sèlman pandan koneksyon sa a kenbe. Si ou fèmen konfigirasyon an, aplikasyon an pa louvri l ankò pou nœud sa a poukont li. Lè rejyon an fin mete, kat la pa montre ankò. Ekran **Paramèt** a gen yon liy pou pwòp nœud ou ki di **Konfigire aparèy** jiskaske rejyon an mete, epi **Modifye paramèt aparèy** apre sa.
 
@@ -184,7 +184,7 @@ Lè rejyon an fin mete, onglet la avèti ou tou si nœud la se resevwa sèlman: 
 
 Kat sa yo parèt sèlman pou nœud ou konekte a lè li pa nan mòd jere e paramèt li yo ka modifye.
 
-Pou plis enfòmasyon, gade [Paramèt — Aparèy ak Itilizatè](settings-radio-user#lora-config).
+Pou plis enfòmasyon, gade [Paramèt — Aparèy ak Itilizatè](settings-radio-user#konfig-lora).
 
 ### Mòd transparan
 

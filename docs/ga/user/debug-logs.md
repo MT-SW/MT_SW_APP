@@ -17,7 +17,7 @@ Nuair a bhíonn rud ag dul mícheart, is iad loganna dífhabhtaithe na haipe an 
 
 Oscail an **Painéal Dífhabhtaithe** ó **Socruithe → Casta ar leith → Painéal Dífhabhtaithe**.
 
-Má tá tú ag cur eagrán isteach, easpórtáil do loganna (féach [Easpórtáil](#exporting)) agus cuir an comhad `.txt` leis an tuairisc: tuairiscigh fabhtaí MT_SW trí **Socruithe → Tuairisc fabhtaí nó smaointe** (ár Discord, grúpaí agus an mesh); ní féidir leat é a thuairisciú ar [rianaitheoir saincheisteanna Meshtastic-Android](https://github.com/meshtastic/Meshtastic-Android/issues) ach amháin nuair a tharlaíonn an fabhta freisin san aip bhunaidh. Déanann gabháil logála a chlúdaíonn an nóiméad a tharla an fhadhb "nach n-oibríonn sé" a athrú go rud is féidir le forbróir a rianú i ndáiríre.
+Má tá tú ag cur eagrán isteach, easpórtáil do loganna (féach [Easpórtáil](#easpórtáil)) agus cuir an comhad `.txt` leis an tuairisc: tuairiscigh fabhtaí MT_SW trí **Socruithe → Tuairisc fabhtaí nó smaointe** (ár Discord, grúpaí agus an mesh); ní féidir leat é a thuairisciú ar [rianaitheoir saincheisteanna Meshtastic-Android](https://github.com/meshtastic/Meshtastic-Android/issues) ach amháin nuair a tharlaíonn an fabhta freisin san aip bhunaidh. Déanann gabháil logála a chlúdaíonn an nóiméad a tharla an fhadhb "nach n-oibríonn sé" a athrú go rud is féidir le forbróir a rianú i ndáiríre.
 
 ## An dá chluaisín
 
@@ -26,7 +26,7 @@ Tá ceithre chluaisín ag an Painéal Dífhabhtaithe (is breiseán de MT_SW é *
 - **Paicéid** — an trácht mesh dhíchódaithe a sheol agus a fuair do nód (teachtaireachtaí ar leibhéal an phrótacail). Úsáideach chun iompar an mesh agus na conairí a dhífhabhtú.
 - **Loganna aipe** — log dhiagnóiseach na haipe féin (*logcat* Android), lena n-áirítear rabhaidh, earráidí agus rian glaonna ón aip féin. Is iad seo de ghnáth na nithe a theastaíonn i dtuairisc fabhtaí.
 - **Loganna gléis** — loganna beo a sheolann an gléas féin (an rud céanna ar a phort sraitheach), le cuardach, dathanna leibhéil agus easpórtáil. Cumasaigh "Loganna dífhabhtaithe" i socruithe slándála an ghléis ar dtús. Thar Bluetooth oibríonn sé le haon firmware; thar Wi-Fi agus USB ní oibríonn sé ach le firmware MT_SW.
-- **Scátháin** — radharc beo ar scáileán an nóid nasctha le rialuithe iargúlta; féach [Scáthán](#mirror).
+- **Scátháin** — radharc beo ar scáileán an nóid nasctha le rialuithe iargúlta; féach [Scáthán](#scáthán).
 
 Tá **easpórtáil** ag cluaisíní **Paicéid** agus **Loganna aipe** agus cruthaíonn siad comhad acu féin, mar sin is féidir leat an ceann ábhartha a fháil — nó an dá cheann.
 

@@ -39,15 +39,15 @@ Til að sjá flokkana, ýttu á **Tilkynningar forritsins** í hlutanum **Upplý
 
 Sjálfgefið birtast bein skilaboð, viðvaranir og tilkynningar frá hnútnum þínum á skjánum, boð um mesh-net og þjónustutilkynningin koma án hljóðs, og það sem eftir er gefur frá sér hljóð. Android geymir það sem þú breytir á flokki, og forritið getur ekki breytt því til baka.
 
-Viðvörunartilkynningar spila hljóð viðvörunar. Til að þær komist líka í gegnum Ónáðið ekki, opnaðu flokkinn og leyfðu honum að ganga framar Ónáðið ekki, en það er skrefið sem [Byrjun](onboarding#critical-alerts-permission) býður við uppsetningu.
+Viðvörunartilkynningar spila hljóð viðvörunar. Til að þær komist líka í gegnum Ónáðið ekki, opnaðu flokkinn og leyfðu honum að ganga framar Ónáðið ekki, en það er skrefið sem [Byrjun](onboarding#heimild-fyrir-mikilvægum-viðvörunum) býður við uppsetningu.
 
 Nýir hnútar deila einni tilkynningu, sem telur þá og sýnir þá fimm nýjustu. Hún gefur hljóðmerki í mesta lagi einu sinni á 15 mínútna fresti og uppfærist án hljóðs þar á milli.
 
-Þjónustutilkynningin er áfram í tilkynningaskugganum meðan MT_SW er tengt í bakgrunni. Hún sýnir tengistöðuna, og sýnir líka framvindu meðan fastbúnaðaruppfærsla eða forskönnun stillinga er í gangi. Á Android 16 og nýrra má gera hana að [aðlagandi tilkynningu](connections#adaptive-notifications) sem sýnir netið þitt eða einn hnút á stöðustikunni.
+Þjónustutilkynningin er áfram í tilkynningaskugganum meðan MT_SW er tengt í bakgrunni. Hún sýnir tengistöðuna, og sýnir líka framvindu meðan fastbúnaðaruppfærsla eða forskönnun stillinga er í gangi. Á Android 16 og nýrra má gera hana að [aðlagandi tilkynningu](connections#aðlagandi-tilkynningar) sem sýnir netið þitt eða einn hnút á stöðustikunni.
 
 Í sjónvarpi aftengist forritið hnútnum þínum þegar þú ferð úr því, þegar fastbúnaðaruppfærslu eða forskönnun stillinga er lokið, og tengist aftur þegar þú opnar það.
 
-> ℹ️ **Athugasemd:** Skjáforritið hefur engan tilkynningaflokka. Það kveikir og slekkur á tilkynningum í eigin stillingum í staðinn, sem lýst er í [Tilkynningastillingum](desktop#notification-preferences).
+> ℹ️ **Athugasemd:** Skjáforritið hefur engan tilkynningaflokka. Það kveikir og slekkur á tilkynningum í eigin stillingum í staðinn, sem lýst er í [Tilkynningastillingum](desktop#tilkynningastillingar).
 
 ## Hvenær skilaboð senda þér tilkynningu
 
@@ -67,7 +67,7 @@ Skilaboðatilkynning hefur þrjár aðgerðir:
 - **Merkja sem lesið** hreinsar ólesna fjölda samtalsins og fjarlægir tilkynninguna.
 - **👍** bregst við nýjasta skilaboðinu með þumli upp.
 
-Á Android 11 og nýrra getur skilaboðatilkynning líka opnast sem fljótandi kúla, sem lýst er í [Samtalskúlum](messages-and-channels#conversation-bubbles).
+Á Android 11 og nýrra getur skilaboðatilkynning líka opnast sem fljótandi kúla, sem lýst er í [Samtalskúlum](messages-and-channels#samtalsbólur).
 
 ## Á úri
 

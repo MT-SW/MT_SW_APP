@@ -139,9 +139,9 @@ De ghnáth leanann an aip do ghléas, agus tá do chóras tomhais (méadrach vs 
 
 Ar Android 16+, sáraíonn an socrú córasúil **Córas tomhais** an réigiún maidir le fad, luas agus na tomhais eile — ach ní maidir le teocht. Réitítear teocht ar leith, agus ar Android 14+ sáraíonn tú í ar leith faoi **Roghanna réigiúnacha → Teocht**.
 
-Níl gach réigiún Béarla lán-mhéadrach. Taispeánann **Béarla (An Ríocht Aontaithe)** mílte agus troithe maidir le fad, mar sin taispeánann liosta na nód mílte agus airde i troithe. Le haghaidh fad méadrach, socraigh socrú **Aonaid** na haipe go Méadrach (féach [Ag sárú na n-aonad san aip](#overriding-the-units-in-the-app)), nó roghnaigh réigiún lán-mhéadrach cosúil le Béarla (Ceanada), Béarla (Éire), nó Béarla (An Nua-Shéalainn).
+Níl gach réigiún Béarla lán-mhéadrach. Taispeánann **Béarla (An Ríocht Aontaithe)** mílte agus troithe maidir le fad, mar sin taispeánann liosta na nód mílte agus airde i troithe. Le haghaidh fad méadrach, socraigh socrú **Aonaid** na haipe go Méadrach (féach [Ag sárú na n-aonad san aip](#ag-sárú-na-n-aonad-san-aip)), nó roghnaigh réigiún lán-mhéadrach cosúil le Béarla (Ceanada), Béarla (Éire), nó Béarla (An Nua-Shéalainn).
 
-Níl roghchlár **Roghanna réigiúnacha** ag roinnt fón ar chor ar bith agus liostaíonn siad Béarla (SAM) amháin. Ar na gléasanna sin, úsáid socrú **Aonaid** na haipe (féach [Ag sárú na n-aonad san aip](#overriding-the-units-in-the-app)).
+Níl roghchlár **Roghanna réigiúnacha** ag roinnt fón ar chor ar bith agus liostaíonn siad Béarla (SAM) amháin. Ar na gléasanna sin, úsáid socrú **Aonaid** na haipe (féach [Ag sárú na n-aonad san aip](#ag-sárú-na-n-aonad-san-aip)).
 
 ### Ag sárú na n-aonad san aip
 

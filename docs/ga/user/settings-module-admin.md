@@ -236,7 +236,7 @@ Comhaireamh daoine ag úsáid iarratais probe Wi-Fi agus BLE. Comhaireann sé gl
 
 ### Modúl Teachtaireacht Stádais
 
-Níl scáileán modúil ag an teachtaireacht stádais. Cuirtear in eagar é leis an gcuid eile de aitheantas an nóid, ar [Socruithe — Gléas & Úsáideoir](settings-radio-user#user-profile).
+Níl scáileán modúil ag an teachtaireacht stádais. Cuirtear in eagar é leis an gcuid eile de aitheantas an nóid, ar [Socruithe — Gléas & Úsáideoir](settings-radio-user#próifíl-an-úsáideora).
 
 ### Modúl Beacon Mogaill
 

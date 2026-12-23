@@ -196,7 +196,7 @@ Taktu USB-snúruna úr sambandi áður en þú byrjar. Með snúru í sambandi b
 
 Forritið sendir nýju ræsihleðsluna um Bluetooth, og setur síðan upp skrána þína eða upprunalegu útgáfuna, því að skrifa ræsihleðsluna eyðir henni. Öll uppfærslan tekur um 10 mínútur. Eftir það sýnir línan **Ræsihleðsla** nýjustu útgáfuna.
 
-Áður en skrifað er sannreynir forritið niðurhalið og les heiti borðsins úr ræsihleðslunni. Ef pakkinn stenst ekki sannprófun er ekkert skrifað. Um Bluetooth virkar uppfærslan aðeins á ræsihleðslu sem notar Legacy DFU. Á öðrum stöðvast uppfærslan án þess að nokkuð sé skrifað og forritið reynir að skila hnútnum í fastbúnaðinn sinn. Ef hann er áfram í uppfærsluham, sjá [Uppfærsla föst](#update-stuck). Ef ræsihleðslan nefnir annað borð eða ekkert, er ekkert skrifað og hnúturinn endurræsir sig í fastbúnaðinn sinn.
+Áður en skrifað er sannreynir forritið niðurhalið og les heiti borðsins úr ræsihleðslunni. Ef pakkinn stenst ekki sannprófun er ekkert skrifað. Um Bluetooth virkar uppfærslan aðeins á ræsihleðslu sem notar Legacy DFU. Á öðrum stöðvast uppfærslan án þess að nokkuð sé skrifað og forritið reynir að skila hnútnum í fastbúnaðinn sinn. Ef hann er áfram í uppfærsluham, sjá [Uppfærsla föst](#uppfærsla-föst). Ef ræsihleðslan nefnir annað borð eða ekkert, er ekkert skrifað og hnúturinn endurræsir sig í fastbúnaðinn sinn.
 
 Hnútur sem kemur ekki aftur um Bluetooth eftir að ræsihleðslan er skrifuð má klára á hvorn veginn sem er: settu upp fastbúnaðinn af uppfærsludrifinu sínu um USB, eða taktu hann úr sambandi, endurstilltu hann, og notaðu **Halda áfram uppfærslu fastbúnaðar** á flipanum **Tengjast**.
 

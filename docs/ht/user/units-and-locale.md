@@ -139,9 +139,9 @@ Pa defo aplikasyon an swiv aparèy ou a, epi sistèm mezi ou (metrik oswa enpery
 
 Sou Android 16+, preferans **Sistèm mezi** nan tout sistèm nan ranplase rejyon an pou distans, vitès ak lòt mezi yo — men pa pou tanperati. Tanperati deside separe, epi sou Android 14+ ou ranplase l pou kont li anba **Preferans rejyonal → Tanperati**.
 
-Se pa tout rejyon Anglè ki antyèman metrik. **Anglè (Wayòm Ini)** itilize mil ak pye pou distans, kidonk lis node a montre mil ak altitid nan pye. Pou distans metrik, mete paramèt **Inite** aplikasyon an sou Metrik (gade [Ranplase inite yo nan aplikasyon an](#overriding-the-units-in-the-app)), oswa chwazi yon rejyon ki antyèman metrik tankou Anglè (Kanada), Anglè (Iland), oswa Anglè (Nouvèl Zelann).
+Se pa tout rejyon Anglè ki antyèman metrik. **Anglè (Wayòm Ini)** itilize mil ak pye pou distans, kidonk lis node a montre mil ak altitid nan pye. Pou distans metrik, mete paramèt **Inite** aplikasyon an sou Metrik (gade [Ranplase inite yo nan aplikasyon an](#ranplase-inite-yo-nan-aplikasyon-an)), oswa chwazi yon rejyon ki antyèman metrik tankou Anglè (Kanada), Anglè (Iland), oswa Anglè (Nouvèl Zelann).
 
-Gen kèk telefòn ki pa ofri meni **Preferans rejyonal** nan tout epi yo montre sèlman Anglè (Etazini). Sou aparèy sa yo, itilize paramèt **Inite** aplikasyon an (gade [Ranplase inite yo nan aplikasyon an](#overriding-the-units-in-the-app)).
+Gen kèk telefòn ki pa ofri meni **Preferans rejyonal** nan tout epi yo montre sèlman Anglè (Etazini). Sou aparèy sa yo, itilize paramèt **Inite** aplikasyon an (gade [Ranplase inite yo nan aplikasyon an](#ranplase-inite-yo-nan-aplikasyon-an)).
 
 ### Ranplase inite yo nan aplikasyon an
 

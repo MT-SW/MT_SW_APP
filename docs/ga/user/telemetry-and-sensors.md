@@ -46,7 +46,7 @@ Braiteoirí timpeallachta tacaithe:
 | Braiteoir | Méadracht | Nótaí |
 |--------|--------|-------|
 | BME680 | Friotaíocht Gháis / IAQ | Comhdhúile orgánacha luaineacha |
-| PMSA003I | PM1.0, PM2.5, PM10 | Féach [Meadracha cáilíochta aeir](#air-quality-metrics) |
+| PMSA003I | PM1.0, PM2.5, PM10 | Féach [Meadracha cáilíochta aeir](#meadracha-cáilíochta-aeir) |
 | SEN55 | PM, VOC, NOx, Teocht, Taise | Il-bhraiteoir. Taispeántar a innéacsanna VOC agus NOx mar chártaí agus mar shraitheanna cairte |
 | SEN6x | PM, CO₂, Teocht, Taise | Easpórtáiltear a chlár stádais i gcónaí; nuair a thuairiscíonn sé fabhta (fionnaire, RH&T, gás, CO₂, HCHO nó PM), tagann ainmneacha na bhfabhtaí chun cinn mar chárta Stádas Braiteora agus ar gach iontráil logála Cáilíochta Aeir |
 
@@ -128,7 +128,7 @@ Tuairiscíonn nóid a bhfuil braiteoirí mais cháithníneach nó CO₂ acu sonr
 
 Tuairiscíonn braiteoirí CO₂ cosúil leis an SCD4x a dteocht agus a dtaise féin freisin, a thagann chun cinn i dteannta na léamh thuas. Ó stair PM2.5 faigheann an aip luach **EPA NowCast AQI** freisin.
 
-Tá dath ar léamh CO₂ de réir tromchúise (Maith → Stuama → Lag → Neamhshábháilte → Eacaigh). Féach [Meadracha Nóid — Cáilíocht aeir](node-metrics#air-quality-metrics) le haghaidh na mbanda ppm cruinne, na ndathanna, agus mhionsonraí an AQI.
+Tá dath ar léamh CO₂ de réir tromchúise (Maith → Stuama → Lag → Neamhshábháilte → Eacaigh). Féach [Meadracha Nóid — Cáilíocht aeir](node-metrics#meadracha-cáilíochta-aeir) le haghaidh na mbanda ppm cruinne, na ndathanna, agus mhionsonraí an AQI.
 
 Is féidir sonraí cáilíochta aeir a fheiceáil mar chártaí faisnéise ar scáileán mionsonraí an nóid, a chairtiú thar am, agus a easpórtáil go CSV.
 

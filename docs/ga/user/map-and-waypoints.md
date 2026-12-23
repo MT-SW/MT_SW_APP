@@ -20,7 +20,7 @@ aliases:
 
 Taispeánann scáileán na Léarscáile suíomhanna geografacha na nód ar do mesh, agus na pointí bealaigh roinnte.
 
-Sa aip ghréasáin oibríonn an léarscáil, léarscáileanna nód, rianta, léarscáil an traceroute agus léarscáil na fionnachtana ar MapLibre, agus oibríonn an [Pleanálaí Láithreach](#site-planner) agus [sraitheanna léarscáile](#map-layers) ann freisin. Maireann comhaid allmhairithe agus meastacháin clúdaigh go dtí go nuashonraíonn tú an leathanach nó go ndúnann tú cluaisín an bhrabhsálaí, agus ní féidir comhaid `.kmz` a allmhairiú. Níl léarscáileanna as líne agus íoslódálacha fearainn ar fáil ach san aip Android agus san aip deisce.
+Sa aip ghréasáin oibríonn an léarscáil, léarscáileanna nód, rianta, léarscáil an traceroute agus léarscáil na fionnachtana ar MapLibre, agus oibríonn an [Pleanálaí Láithreach](#pleanálaí-láithreach) agus [sraitheanna léarscáile](#sraitheanna-léarscáile) ann freisin. Maireann comhaid allmhairithe agus meastacháin clúdaigh go dtí go nuashonraíonn tú an leathanach nó go ndúnann tú cluaisín an bhrabhsálaí, agus ní féidir comhaid `.kmz` a allmhairiú. Níl léarscáileanna as líne agus íoslódálacha fearainn ar fáil ach san aip Android agus san aip deisce.
 
 ## Radharc na Léarscáile
 
@@ -60,7 +60,7 @@ Tapáil cnaipe an radhairc mesh (**Oscail radharc an mesh**) i measc chnaipí na
 - **Tadhall agus coinnigh** nód nó pointe bealaigh chun é a aimsiú. Deir an radharc cé chomh fada agus is gá a chasadh agus a chlaonadh, cliceálann an fón agus tú ag casadh níos gaire, agus pleascann sé uair amháin nuair a bhíonn tú ar an sprioc.
 - Níl treo bríoch ag nód a bhfuil a éiginnteacht suíomhe ag clúdach do shuímh féin, mar sin téann sé ar an radar ag bun na scáileáin ina ionad. Cuir an fón síos chun an radar a mhéadú.
 - Tá imlíne ar gheofenceanna pointe bealaigh, agus deir an radharc nuair a bhíonn tú laistigh de cheann.
-- Taispeántar seisiúin [suirbhé comhartha](#signal-survey) ar an léarscáil ar an talamh timpeall ort, sna dathanna céanna, suas go timpeall 300 m. Agus suirbhé á thaifeadadh, deir an radharc é sin lena líon léitheoireachtaí, ionas gur féidir leat bealach a shiúl agus breathnú ar an gclúdach ag líonadh isteach.
+- Taispeántar seisiúin [suirbhé comhartha](#suirbhé-comhartha) ar an léarscáil ar an talamh timpeall ort, sna dathanna céanna, suas go timpeall 300 m. Agus suirbhé á thaifeadadh, deir an radharc é sin lena líon léitheoireachtaí, ionas gur féidir leat bealach a shiúl agus breathnú ar an gclúdach ag líonadh isteach.
 
 Nuair nach bhfuil airde ag suíomh an fhóin, bíonn spriocanna ar do leibhéal agus deir an radharc go bhfuil an airde measta. Gan rochtain ar cheamara, nó nuair a bhíonn an fón ró-the, leanann an radharc ar aghaidh mar chompás.
 
@@ -88,7 +88,7 @@ Craolann pointí bealaigh i gcónaí chuig an mesh iomlán ar an bpríomhchainé
 | Deilbhín | Emoji marcóra amhairc ar an léarscáil |
 | Faoi ghlas | Mura bhfuil sé faoi ghlas, ní féidir ach leis an gcruthaitheoir é a chur in eagar nó a scriosadh |
 | Dul in éag | Dáta agus am roghnach le baint go huathoibríoch |
-| Geofence | Limistéar roghnach rabhaidh isteach/amach — féach [Geofences Pointí Bealaigh](#waypoint-geofences) |
+| Geofence | Limistéar roghnach rabhaidh isteach/amach — féach [Geofences Pointí Bealaigh](#geofences-pointí-bealaigh) |
 
 ### Dul in éag pointe bealaigh
 
@@ -143,7 +143,7 @@ Tosaíonn gach uair a chasann tú **Taifead** ar siúl seisiún nua, agus críoc
 - **Dathanna** rátálann SNR is fearr na cearnóige i gcoinne an réamhshocraithe modem ar taifeadadh an seisiún air, an rátáil chéanna a úsáideann an tomhaiseoir comhartha: is maith an glas, meánach an buí, lag an oráiste, agus róshoiléir an dearg le brath air. Féach [Conas a oibríonn an tomhaiseoir comhartha](signal-meter).
 - **Tapáil cearnóg** chun a SNR agus RSSI a fheiceáil, cé mhéad léitheoireachta atá inti, cé mhéad nód a cloisteadh ann, agus cathain a tháinig an ceann is déanaí. Ritheann línte ón gcearnóg go gach nód a cloisteadh ann go díreach, sa dath de chomhartha an nóid sin, ionas gur féidir leat a fheiceáil cén nód a chlúdaíonn cén tsráid. Críochnaíonn líne san áit a dtuairisceoidh an nód a shuíomh, ag an mbeachtas a roinneann sé; ní fhaigheann nód nach roinneann suíomh líne ar bith.
 - **Taispeáin mar theasleabhar** cuireann sé ionad na gcearnóg le lonradh réidh sna dathanna céanna. Lonraíonn gach dath san áit a ndeachaigh an bealach tríd na cearnóga den rátáil sin, ionas nach lonraíonn spota ar sheas tú ann tamall níos gile ná ceann a chaith tú tiomáint tríd. Ní féidir cearnóga a thapáil agus an teasleabhar ar taispeáint.
-- **Sa [radharc mesh AR](#ar-mesh-view)** péintéiltear na seisiúin infheicthe ar an talamh timpeall ort.
+- **Sa [radharc mesh AR](#radharc-mesh-ar)** péintéiltear na seisiúin infheicthe ar an talamh timpeall ort.
 - **Liostaítear seisiúin** faoin lasc, is nuaí ar dtús. Taispeánann nó ceilteann an tsúil seisiún ar an léarscáil, easpórtálann an cnaipe íoslódála a léitheoireachtaí mar CSV go comhad a roghnaíonn tú, agus scriosann an bosca bruscair é.
 
 Tá an taifeadadh as go dtí go gcasann tú air, agus fanann sé ar siúl go dtí go gcasann tú as é nó go múchtar an aip, mar sin leanann sé ag úsáid suímh le linn don aip a ritheann sa chúlra. Coinnítear léitheoireachtaí do gach gléas. Fanann siad ar do ghléas mura n-easpórtálann tú iad, agus cuirtear san áireamh iad i gcúltaca bunachar sonraí. Cuirtear léitheoireacht ar an áit a bhfuil an gléas: ag GPS an ghléis féin nuair a bhíonn a sheasamh deireanach faoi 15 soicind d'aois, nó ag seasamh do fhóin muna bhfuil sé faoi 15 soicind d'aois agus cruinn go 50 m, nó nuair nach dtuairiscíonn sé beachtas ar chor ar bith. Cuirtear gléas a bhfuil seasamh seasta aige, nó GPS a thuairiscíonn go bhfuil sé ina staid, ag an seasamh sin. Do ghléas nasctha thar an líonra úsáidtear suíomh an fhóin ach amháin nuair nach dtuairiscíonn an gléas suíomh dó féin, ó d'fhéadfadh sé a bheith in áit eile. Gan ceachtar, ní logáiltear aon rud; deir an líne faoi **Taifead** cad atá ar iarraidh, le cnaipe chun rochtain a dheonú nó socruithe suímh a oscailt. Cuirtear taifeadadh ar sos freisin nuair nach bhfuil gléas nasctha agus ar feadh 15 soicind tar éis nascadh. Oibríonn suirbhé comhartha ar Android, iPhone/iPad agus ar dheasc. Níl suíomh ag ríomhaire leis féin, mar sin úsáideann sé suíomh GPS an ghléis nasctha amháin; go dtí go dtuairiscíonn an gléas ceann, deir an líne faoi **Taifead** go bhfuil sé ag fanacht air.

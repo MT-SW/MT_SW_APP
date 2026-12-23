@@ -194,7 +194,7 @@ Bouton tablo sou liy **Pozisyon** a louvri istorik pozisyon node a: chemen li so
 
 ## Enfòmasyon Vwazen
 
-Montre ki node yon node bay ka tande dirèkteman, sa ki itil pou konprann topoloji mesh la. Liy **Enfòmasyon Vwazen** a parèt yon fwa lis vwazen node sa a rive nan aplikasyon an, oswa pandan modil la limen pou node ou konekte a. Jounal li trase kantite vwazen ak SNR mwayen chak rapò, epi li lis chak rapò ak chak demann ki pa t resevwa repons. Gade [Dekouvèt Mesh Lokal](discovery#neighbor-info) pou limen modil la.
+Montre ki node yon node bay ka tande dirèkteman, sa ki itil pou konprann topoloji mesh la. Liy **Enfòmasyon Vwazen** a parèt yon fwa lis vwazen node sa a rive nan aplikasyon an, oswa pandan modil la limen pou node ou konekte a. Jounal li trase kantite vwazen ak SNR mwayen chak rapò, epi li lis chak rapò ak chak demann ki pa t resevwa repons. Gade [Dekouvèt Mesh Lokal](discovery#enfòmasyon-vwazen) pou limen modil la.
 
 ## Metrik Lame
 

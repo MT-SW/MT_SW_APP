@@ -44,7 +44,7 @@ Gátthnútur með aðgang að internetinu (Wi-Fi eða Ethernet) birtir skilaboð
 | **Username** | Auðkenning hjá miðlaranum | meshdev |
 | **Password** | Auðkenning hjá miðlaranum | large4cats |
 | **Encryption Enabled** | Birta pakka sem eru enn dulkóðaðir með rásarlyklinum | Enabled |
-| **JSON Output Enabled** | Birtist aðeins fyrir hnút á fastbúnaði eldri en 2.8, eða meðan stillingin er enn kveikt. Sjá [Skilaboðasnið](#message-formats) | Disabled |
+| **JSON Output Enabled** | Birtist aðeins fyrir hnút á fastbúnaði eldri en 2.8, eða meðan stillingin er enn kveikt. Sjá [Skilaboðasnið](#skilaboðasnið) | Disabled |
 | **TLS Enabled** | Öruggt samband við miðlarann | Disabled |
 | **Root Topic** | Grunnefni fyrir skilaboð. Stafir í hvaða letri sem er eru samþykktir. Tómur reitur notar sjálfgefið gildi fastbúnaðarins | `msh`, sem hnúturinn skrifar yfir sem `msh/<REGION>` þegar þú velur svæði meðan hann notar opinn miðlara |
 | **MQTT Client Proxy** | Endurvarpa MQTT í gegnum tengda appið | Disabled |

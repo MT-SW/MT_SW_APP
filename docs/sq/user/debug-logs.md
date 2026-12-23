@@ -17,7 +17,7 @@ Kur diçka nuk punon siç duhet, regjistrat e debugimit të aplikacionit janë g
 
 Hapni **Panelin e debugimit** nga **Cilësimet → Të avancuara → Paneli i debugimit**.
 
-Nëse po dërgoni një problem, eksportoni regjistrat tuaj (shihni [Eksportimi](#exporting)) dhe bashkëngjitni skedarin `.txt` te raporti juaj: raportoni gabimet e MT_SW përmes **Cilësimet → Raporto një gabim ose ide** (Discord-i ynë, grupet dhe mesh-i); vetëm kur gabimi ndodh edhe në aplikacionin origjinal, mund ta raportoni te [gjurmuesi i problemeve të Meshtastic-Android](https://github.com/meshtastic/Meshtastic-Android/issues). Një regjistrim që mbulon momentin kur ndodhi problemi e kthen "nuk punon" në diçka që një zhvillues realisht mund ta gjurmojë.
+Nëse po dërgoni një problem, eksportoni regjistrat tuaj (shihni [Eksportimi](#eksportimi)) dhe bashkëngjitni skedarin `.txt` te raporti juaj: raportoni gabimet e MT_SW përmes **Cilësimet → Raporto një gabim ose ide** (Discord-i ynë, grupet dhe mesh-i); vetëm kur gabimi ndodh edhe në aplikacionin origjinal, mund ta raportoni te [gjurmuesi i problemeve të Meshtastic-Android](https://github.com/meshtastic/Meshtastic-Android/issues). Një regjistrim që mbulon momentin kur ndodhi problemi e kthen "nuk punon" në diçka që një zhvillues realisht mund ta gjurmojë.
 
 ## Dy skedat
 
@@ -26,7 +26,7 @@ Paneli i debugimit ka katër skeda (**Regjistrat e pajisjes** është shtesë e 
 - **Paketat** — trafiku i dekoduar i mesh-it që nyja juaj ka dërguar dhe marrë (mesazhe në nivel protokolli). Është e dobishme për diagnostikimin e sjelljes së mesh-it dhe të drejtimit.
 - **Regjistrat e aplikacionit** — regjistri diagnostikues i vetë aplikacionit (Android *logcat*), përfshirë paralajmërimet, gabimet dhe gjurmët e gabimeve nga vetë aplikacioni. Zakonisht kjo është ajo që i duhet një raporti gabimi.
 - **Regjistrat e pajisjes** — regjistra të drejtpërdrejtë që dërgon vetë pajisja (njëlloj si në portën e saj serike), me kërkim, ngjyra sipas nivelit dhe eksport. Së pari aktivizoni "Regjistrat e debugimit" te cilësimet e sigurisë së pajisjes. Përmes Bluetooth punon me çdo firmware; përmes Wi-Fi dhe USB vetëm me firmware të MT_SW.
-- **Pasqyrimi** — pamje e drejtpërdrejtë e ekranit të nyjes së lidhur me kontrolle nga larg; shihni [Pasqyrimi](#mirror).
+- **Pasqyrimi** — pamje e drejtpërdrejtë e ekranit të nyjes së lidhur me kontrolle nga larg; shihni [Pasqyrimi](#pasqyrimi).
 
 Skedat **Paketat** dhe **Regjistrat e aplikacionit** kanë secila butonin e vet **eksporto** dhe krijojnë skedarin e tyre, kështu që mund të merrni atë që ju intereson — ose të dyja.
 

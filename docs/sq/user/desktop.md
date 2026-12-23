@@ -145,8 +145,8 @@ Kërkesat:
 
 - Shkarkimet e hartës bazë jashtë linje dhe arkivat lokale `.mbtiles` nuk janë të disponueshme në kompjuter. Terreni jashtë linje është — shihni [Harta dhe pikat e referimit](map-and-waypoints).
 - Importimi i shtresave `.kml`/`.kmz`/GeoJSON punon — shihni
-  [Harta dhe pikat e referimit](map-and-waypoints#map-layers). Burimet personale të pllakave të rrjetit punojnë
-  gjithashtu — shihni [Harta dhe pikat e referimit](map-and-waypoints#adding-your-own-tile-source)
+  [Harta dhe pikat e referimit](map-and-waypoints#shtresat-e-hartës). Burimet personale të pllakave të rrjetit punojnë
+  gjithashtu — shihni [Harta dhe pikat e referimit](map-and-waypoints#shtimi-i-burimit-tuaj-të-pllakave)
 - Rrjedha e mirëmbajtjes USB — fshirja e fabrikës dhe përmirësimi i bootloader-it për nRF52/RP2040 — është vetëm në Android, dhe
   aplikacioni për kompjuter nuk e ofron. Përdorni [Flasher-in në web](https://flasher.meshtastic.org) në vend të kësaj
 - Disa veçori të Android-it (miniaplikacionet, kanale të caktuara njoftimesh) nuk janë të disponueshme

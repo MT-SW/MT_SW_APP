@@ -39,15 +39,15 @@ Ar iPhone/iPad tugtar **Fógraí (i socruithe iPhone)** ar an líne seo agus osc
 
 De réir réamhshocraithe, léiríonn teachtaireachtaí díreacha, foláirimh agus fógraí ó do nód iad féin ar an scáileán, sroicheann cuireadh mesh agus fógra na seirbhíse gan fuaim, agus déanann an chuid eile fuaim. Coinníonn Android an rud a athraíonn tú ar chatagóir, agus ní féidir leis an aip é a athrú ar ais.
 
-Seinneann fógraí foláirimh fuaim fógartha. Chun iad a fháil fiú amháin ar Ná Cuir Isteach, oscail an chatagóir agus ceadaigh dó sárú Ná Cuir Isteach, an chéim a thairgeann [Tús an Phointe](onboarding#critical-alerts-permission) le linn an tsocraithe.
+Seinneann fógraí foláirimh fuaim fógartha. Chun iad a fháil fiú amháin ar Ná Cuir Isteach, oscail an chatagóir agus ceadaigh dó sárú Ná Cuir Isteach, an chéim a thairgeann [Tús an Phointe](onboarding#cead-foláireamh-criticiúil) le linn an tsocraithe.
 
 Roinneann nóid nua fógra amháin, a chomhaireann iad agus a liostálann an cúig is nuaí. Tugann sé foláireamh ar a mhéad uair gach 15 nóiméad, agus nuashonraítear é gan fuaim idir an dá linn.
 
-Fanann fógra na seirbhíse sa scáth agus MT_SW nasctha sa chúlra. Taispeánann sé stádas an nasctha, agus taispeánann sé dul chun cinn freisin le linn nuashonraithe firmware nó scanadh réamhshocraithe. Ar Android 16 agus níos nuaí is féidir leat é a dhéanamh ina [fhógra oiriúnach](connections#adaptive-notifications) a thaispeánann do mesh nó nód amháin sa bharra stádais.
+Fanann fógra na seirbhíse sa scáth agus MT_SW nasctha sa chúlra. Taispeánann sé stádas an nasctha, agus taispeánann sé dul chun cinn freisin le linn nuashonraithe firmware nó scanadh réamhshocraithe. Ar Android 16 agus níos nuaí is féidir leat é a dhéanamh ina [fhógra oiriúnach](connections#fógraí-oiriúnacha) a thaispeánann do mesh nó nód amháin sa bharra stádais.
 
 Ar theilifís scoireann an aip de do nód nuair a fhágann tú é, tar éis do nuashonrú firmware nó scanadh réamhshocraithe a bheith críochnaithe, agus athnascann sé nuair a osclaíonn tú arís é.
 
-> ℹ️ **Nóta:** Níl catagóirí fógraí ag an aip deisce. Athraíonn sí fógraí ó a socruithe féin ina ionad sin, mar a cuireadh síos i [Sainroghanna Fógraí](desktop#notification-preferences).
+> ℹ️ **Nóta:** Níl catagóirí fógraí ag an aip deisce. Athraíonn sí fógraí ó a socruithe féin ina ionad sin, mar a cuireadh síos i [Sainroghanna Fógraí](desktop#sainroghanna-fógraí).
 
 ## Cathain a thugann teachtaireacht fógra duit
 
@@ -67,7 +67,7 @@ Tá trí ghníomh ag fógra teachtaireachta:
 - **Marcáil mar léite** glanann líon neamhléite an chomhrá agus cuireann an fógra ar ceal.
 - **👍** imoibríonn sé leis an teachtaireacht is nuaí le ordóg suas.
 
-Ar Android 11 agus níos nuaí, is féidir teachtaireacht fógra a oscailt freisin mar bholgán snámha, mar a cuireadh síos i [Boilgéid Comhrá](messages-and-channels#conversation-bubbles).
+Ar Android 11 agus níos nuaí, is féidir teachtaireacht fógra a oscailt freisin mar bholgán snámha, mar a cuireadh síos i [Boilgéid Comhrá](messages-and-channels#boilgéid-chomhrá).
 
 ## Ar uaireadóir
 

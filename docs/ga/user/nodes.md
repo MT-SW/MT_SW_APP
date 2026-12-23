@@ -20,7 +20,7 @@ Liostaíonn an scáileán Nóid gach nód atá infheicthe ar do mhogall.
 ## Liosta na nód
 
 Taispeánann liosta na nód gach nód a chuala do nód, ina measc:
-- **Ainm an nóid** — an t-ainm fada atá ag an nód, nó an t-ainm taispeána a thug tú dó (féach [Ainmneacha taispeána](#display-names))
+- **Ainm an nóid** — an t-ainm fada atá ag an nód, nó an t-ainm taispeána a thug tú dó (féach [Ainmneacha taispeána](#ainmneacha-taispeána))
 - **Gearrainm** — aitheantóir 4 charachtar
 - **Cáilíocht comhartha** — SNR, RSSI agus focal cáilíochta, ach amháin do nóid a chuala do nód go díreach. I gcruth Iomlán taispeántar anseo líon na hop do nód a shroich trí athsheachadán; ní thaispeántar aon cheann do nód nach gcuala ach tríd an MQTT
 - **Chuala go deireanach** — an t-am ó chumarsáid dheireanach
@@ -155,12 +155,12 @@ Déan comparáid idir an dá eochair leis an úinéir sula gcreideann tú ceann 
 - **Tapáil** nód chun a leathanach mionsonraí a fheiceáil
 - **Brúigh agus coinnigh** le haghaidh gníomhartha tapa:
   - **Teachtaireacht**, chun teachtaireacht dhíreach a oscailt
-  - **Socraigh ainm taispeána**, chun [ainm áitiúil](#display-names) a thabhairt don nód
+  - **Socraigh ainm taispeána**, chun [ainm áitiúil](#ainmneacha-taispeána) a thabhairt don nód
   - **Cuir le ceanáin** nó **Bain as ceanáin**
   - **Balbhaigh fógraí** nó **Ná balbhaigh**, ní thaispeántar iad ach nuair a thuairisc do nód féin firmware 2.7.18 nó níos nuaí
   - **Conair Trace**, a léann **Trace Route in** *N* **s** agus a fhanann díchumasaithe ar feadh 10 soicind tar éis aon iarratas traceroute
   - **Oscail Compás**, do nód a bhfuil suíomh aige
-  - **Oscail radharc an mhogaill**, do nód a bhfuil suíomh aige ar fhón a thacaíonn le [radharc AR an mhogaill](map-and-waypoints#ar-mesh-view)
+  - **Oscail radharc an mhogaill**, do nód a bhfuil suíomh aige ar fhón a thacaíonn le [radharc AR an mhogaill](map-and-waypoints#radharc-mesh-ar)
   - **Déan neamhaird** nó **Bain ón liosta neamhairde**
   - **Bain**
 
@@ -170,7 +170,7 @@ Brúigh agus coinnigh **do nód féin** ina ionad, agus gheobhaidh tú roghchlá
 
 - **Nuashonraigh stádas** osclaíonn scáileán Socruithe an Úsáideora leis an gcúrsóir cheana sa réimse Teachtaireacht Stádais. Teastaíonn firmware 2.7.20 nó níos nuaí uaidh leis an modúl Teachtaireacht Stádais san áireamh. Féach [Socruithe — Gléas & Úsáideoir](settings-radio-user) don réimse féin.
 - **Cuir an t-ainm in eagar** osclaíonn [Socruithe - Gléas & Úsáideoir](settings-radio-user), áit a n-athraíonn tú an t-ainm a chraolann do nód do chách.
-- **Roinn Teagmháil** osclaíonn an [bosca teagmhála](#sharing-a-contact), ar firmware 2.6.8 nó níos nuaí.
+- **Roinn Teagmháil** osclaíonn an [bosca teagmhála](#teagmháil-a-roinnt), ar firmware 2.6.8 nó níos nuaí.
 
 ## Teagmháil a roinnt
 

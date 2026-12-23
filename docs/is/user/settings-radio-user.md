@@ -44,7 +44,7 @@ Stillingar nota venjulegar stillingarstýringar — fellivalmyndir, rofa og sle�
 | Stilling | Lýsing | Sjálfgefið |
 |---------|-------------|---------|
 | Licensed amateur radio (Ham) | Kveiktu ef þú ert með leyfi til áhugamannafjarskipta. Kveikingin fer fram á bak við staðfestingarglugga, því leyfisskyldur hamur fjarlægir dulkóðunarlykla rásarinnar og sendir alla umferð sem ódulkóðaðan texta. Á fastbúnaði sem undirritar pakka bætir samantektin við að undirritaður NodeInfo tengi kallmerkið þitt við lykil hnútsins án þess að sanna að þú hafir leyfið, og að undirritun greini breytingar en geri umferð ekki einkamál né stöðvi endursendingu. Á þínum eigin hnút breytir þetta **Long Name** í **Call sign** (allt að 7 stafir) og bætir við sérstöku, valfrjálsu **Long Name** sem er bætt aftan við kallmerkið. Í fjarstjórnun helst reiturinn **Long Name** | Slökkt |
-| Long Name | Nafnið sem hnúturinn þinn sendir út. Allt að 24 bæti á fastbúnaði 2.8 eða nýrri, og 39 á eldri fastbúnaði. Til að endurnefna annan hnút aðeins á þessu tæki, sjá [Birtingarnöfn](nodes#display-names) | Stillt af fastbúnaðinum |
+| Long Name | Nafnið sem hnúturinn þinn sendir út. Allt að 24 bæti á fastbúnaði 2.8 eða nýrri, og 39 á eldri fastbúnaði. Til að endurnefna annan hnút aðeins á þessu tæki, sjá [Birtingarnöfn](nodes#birtingarnöfn) | Stillt af fastbúnaðinum |
 | Short Name | Allt að fjórir stafir | Stillt af fastbúnaðinum |
 | Status Message | Stuttur, opinber frjáls texti um stöðu sem aðrir hnútar birta ásamt þínum hnút, allt að 80 bæti, hreinsaður með **✕** í reitnum. Hnúturinn sendir hann út á mesh-netið þegar þú breytir honum og aftur á 12 klukkustunda fresti. Krefst fastbúnaðar 2.7.20 eða nýrri, og er annars ekki til staðar | Tómt |
 | Unmessageable | Merkir hnútinn sem óvaktaðan eða innviði, hnút sem enginn ætti að reyna að senda skilaboð til. Þetta app sýnir það með tákni á hnútalistanum. Fastbúnaður 2.6.9 eða nýrri þarf til að breyta því | Slökkt |
@@ -89,13 +89,13 @@ Stöðuskilaboðin eru vistuð með sama **Save**, en þau endurræsa aldrei hn�
 | OK to MQTT | Leyfa að pakkarnir þínir séu sendir áfram á MQTT af gáttum | Slökkt |
 | Override Duty Cycle | Hunsar takmörkun svæðisins á vinnulotu. Ólöglegt á flestum svæðum; kveiktu aðeins þar sem leyfið þitt heimilar það | Slökkt |
 | PA Fan Disabled | Slökkva á viftu magnarans. Birtist aðeins á vélbúnaði sem hefur hana | Slökkt |
-| Presets | Málamiðlun milli hraða og drægni, skráð undir fullu nafni svo sem **Long Range - Fast**. Sjá [Mótaldsforstillingar](#modem-presets) | Long Fast. Þegar hnútur á fastbúnaði 2.8 eða nýrri er fyrst stilltur á svæðið United States velur appið Long Turbo |
+| Presets | Málamiðlun milli hraða og drægni, skráð undir fullu nafni svo sem **Long Range - Fast**. Sjá [Mótaldsforstillingar](#mótaldsforstillingar) | Long Fast. Þegar hnútur á fastbúnaði 2.8 eða nýrri er fyrst stilltur á svæðið United States velur appið Long Turbo |
 | Region | Lagalegt svæði fyrir tíðnisvið. Þú verður að stilla þetta áður en sent er. Á fastbúnaði 2.8 eða nýrri býr fyrsta svæðið sem er stillt einnig til auðkennislykil hnútsins og gefur honum nýtt hnútanúmer | Ekki stillt (verður að stilla) |
 | RX Boosted Gain | Aukinn móttökuábati á SX126x-útvörpum; kostar örlítinn straum | Kveikt |
 | Spread Factor | Aðeins handvirkur hamur: 5 til 12. Hærri dreifing nær lengra en er hægari. Á SX127x (RF95) útvörpum tekur fastbúnaðurinn ekki við 5 eða 6 og notar 11 í staðinn | Frá forstillingu |
 | Transmit Enabled | Ef þetta er slökkt verður hnúturinn eingöngu móttakandi | Kveikt |
 | Transmit Power | Í dBm. 0 notar hæsta afl sem er löglegt á svæðinu, sem hentar flestum hnútum | 0 (hámark svæðis) |
-| Transparent Mode | Gerir hnútinn að hráu LoRa-mótaldi fyrir annað forrit, svo sem meshtasticd. Appið biður þig að staðfesta áður en kveikt er, því skilaboð, staðsetningar, uppfærslur hnúta og fjarstjórnun hætta að virka úr appinu meðan það er kveikt. Þú getur breytt því aðeins á hnútnum sem þú ert tengd(ur) við; fjarhnútur sem hefur það kveikt sýnir það aðeins til lestrar, því fjarstjórnun nær ekki til hnúts í gegnsæjum ham. Fastbúnaður sem styður það ekki hunsar stillinguna, og vistunin segir þér það. Sjá [Gegnsær ham](connections#transparent-mode) | Slökkt |
+| Transparent Mode | Gerir hnútinn að hráu LoRa-mótaldi fyrir annað forrit, svo sem meshtasticd. Appið biður þig að staðfesta áður en kveikt er, því skilaboð, staðsetningar, uppfærslur hnúta og fjarstjórnun hætta að virka úr appinu meðan það er kveikt. Þú getur breytt því aðeins á hnútnum sem þú ert tengd(ur) við; fjarhnútur sem hefur það kveikt sýnir það aðeins til lestrar, því fjarstjórnun nær ekki til hnúts í gegnsæjum ham. Fastbúnaður sem styður það ekki hunsar stillinguna, og vistunin segir þér það. Sjá [Gegnsær ham](connections#gegnsæ-stilling) | Slökkt |
 | Use Preset | Slökktu á þessu til að stilla **Spread Factor**, **Coding Rate** og **Bandwidth** sjálf(ur) í stað þess að taka þau úr mótaldsforstillingunni | Kveikt |
 
 Listinn yfir forstillingar er einnig síaður eftir því sem lög svæðisins leyfa, þannig að forstilling sem er leyfð á einu svæði birtist ekki á öðru. Ef þú skiptir um svæði getur núverandi forstilling því orðið ólögleg — appið lagar það fyrir þig og skiptir yfir í sjálfgefna forstillingu svæðisins í stað þess að skilja eftir ónothæfa stillingu. Listi svæðanna sjálfur er síaður eftir því sem fastbúnaðurinn styður, þannig að svæðin sem bætast við í 2.8 birtast aðeins á 2.8 eða nýrra, ásamt því svæði sem hnúturinn er þegar stilltur á.
@@ -147,7 +147,7 @@ Mótaldsforstillingin stjórnar grundvallarmálamiðluninni milli **drægni** og
 
 Allir hnútar á sömu rás verða að nota sömu mótaldsforstillingu. Hnútar með ósamstæðar forstillingar geta ekki átt samskipti, jafnvel þótt þeir deili sömu tíðni og dulkóðunarlykli.
 
-Drægnisáætlanirnar í töflunni [Mótaldsforstillingar](#modem-presets) gera ráð fyrir sléttu landslagi og hóflegum loftnetum. Hæðarkostur (hæðarbrún, þak) eykur virka drægni mikið. Vel staðsettur Router með Long Fast getur oft staðið sig betur en hnútur við jörð með Long Slow.
+Drægnisáætlanirnar í töflunni [Mótaldsforstillingar](#mótaldsforstillingar) gera ráð fyrir sléttu landslagi og hóflegum loftnetum. Hæðarkostur (hæðarbrún, þak) eykur virka drægni mikið. Vel staðsettur Router með Long Fast getur oft staðið sig betur en hnútur við jörð með Long Slow.
 
 ## Display Config
 

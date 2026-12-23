@@ -20,7 +20,7 @@ Ekran Node yo montre tout node ki vizib sou mesh ou an.
 ## Lis node yo
 
 Lis node yo montre tout node ke node ou a tande, ki gen ladan:
-- **Non node a** — long non node a, oswa non ou te bay li (gade [Non afichaj yo](#display-names))
+- **Non node a** — long non node a, oswa non ou te bay li (gade [Non afichaj yo](#non-afichaj-yo))
 - **Kout non** — idantifyan 4 karaktè
 - **Kalite siyal** — SNR, RSSI, ak yon mo kalite, yo montre sèlman pou node ke node ou a tande dirèkteman. Nan disposisyon Konplè, yon node ki rive pa yon relè montre kantite hop li isit la; yon node ke yo tande sèlman sou MQTT pa montre ni youn ni lòt
 - **Dènyèman tande** — tan depi dènye kominikasyon
@@ -158,12 +158,12 @@ Nan lis node yo, ou ka:
 - **Tape** yon node pou wè paj detay li
 - **Tape epi kenbe** pou aksyon rapid:
   - **Mesaj**, pou louvri yon mesaj dirèk
-  - **Mete non afichaj**, pou bay node a yon [non lokal](#display-names)
+  - **Mete non afichaj**, pou bay node a yon [non lokal](#non-afichaj-yo)
   - **Ajoute nan favori** oswa **Retire nan favori**
   - **Bare notifikasyon** oswa **Debare**, montre sèlman lè node ou te rapòte mikwojisyèl 2.7.18 oswa pi resan
   - **Trace Route**, ki li **Trace Route nan** *N* **s** epi rete dezaktive pandan 10 segonn apre nenpòt demann traceroute
   - **Louvri Konpas**, pou yon node ki gen yon pozisyon
-  - **Louvri vi mesh**, pou yon node ki gen yon pozisyon sou yon telefòn ki sipòte [vi mesh AR](map-and-waypoints#ar-mesh-view)
+  - **Louvri vi mesh**, pou yon node ki gen yon pozisyon sou yon telefòn ki sipòte [vi mesh AR](map-and-waypoints#gade-mesh-ar)
   - **Ignore** oswa **Retire nan ignore**
   - **Retire**
 
@@ -173,7 +173,7 @@ Olye tape epi kenbe **node pa ou**, ou jwenn yon meni pa li, ak sèlman aksyon s
 
 - **Mete estati ajou** louvri ekran paramèt Itilizatè a ak kursè a deja nan chan Mesaj Estati a. Li mande mikwojisyèl 2.7.20 oswa pi resan ak modil Mesaj Estati a. Gade [Paramèt — Aparèy & Itilizatè](settings-radio-user) pou chan an tèt li.
 - **Modifye non** louvri [Paramèt - Aparèy & Itilizatè](settings-radio-user), kote ou chanje non node ou a difize bay tout moun.
-- **Pataje Kontak** louvri [fenèt kontak la](#sharing-a-contact), sou mikwojisyèl 2.6.8 oswa pi resan.
+- **Pataje Kontak** louvri [fenèt kontak la](#pataje-yon-kontak), sou mikwojisyèl 2.6.8 oswa pi resan.
 
 ## Pataje yon kontak
 

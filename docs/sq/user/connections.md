@@ -36,7 +36,7 @@ Disa nyje vijnë me një kod lidhjeje, të shtypur në etiketë ose të shfaqur 
 
 Një kod i skanuar që nuk është kod lidhjeje mesh, ose që ka një adresë që aplikacioni nuk mund ta përdorë, shfaq "Ai kod nuk është kod lidhjeje mesh." dhe nuk lidh me asgjë. Një adresë rrjeti kërkon një strehues, ndërsa një adresë USB kërkon emrin e portës. Një PIN në kod që nuk është gjashtë shifra nga 100000 deri në 999999 (pra pa zero në fillim) injorohet, dhe çiftimi e kërkon atë si zakonisht.
 
-Për të bërë një kod lidhjeje për nyjen me të cilën jeni lidhur, prekni **Shtyp etiketën** në kartelën e lidhjes. Ajo shtyp një etiketë lidhjeje në printerin e etiketave Niimbot D110 ose B1, në të njëjtën mënyrë si [kontakti shtypet si etiketë emri](nodes#printing-a-name-tag), me emrat e nyjes pranë kodit nën një shirit SCAN TO CONNECT në çdo gjatësi etikete. Rreshti i fundit tregon si lidhet skanimi (Bluetooth, Wi-Fi ose Ethernet, me "PIN" kur kodi e mban) dhe shton ID-në e nyjes aty ku përshtatet; kartela e B1 ka ID-në e nyjes në një rresht të veçantë. Butoni shfaqet në telefon Android me Bluetooth, për një nyje të lidhur përmes Bluetooth ose rrjetit; një lidhje USB nuk ka kod për të ndarë.
+Për të bërë një kod lidhjeje për nyjen me të cilën jeni lidhur, prekni **Shtyp etiketën** në kartelën e lidhjes. Ajo shtyp një etiketë lidhjeje në printerin e etiketave Niimbot D110 ose B1, në të njëjtën mënyrë si [kontakti shtypet si etiketë emri](nodes#shtypja-e-një-etikete-emri), me emrat e nyjes pranë kodit nën një shirit SCAN TO CONNECT në çdo gjatësi etikete. Rreshti i fundit tregon si lidhet skanimi (Bluetooth, Wi-Fi ose Ethernet, me "PIN" kur kodi e mban) dhe shton ID-në e nyjes aty ku përshtatet; kartela e B1 ka ID-në e nyjes në një rresht të veçantë. Butoni shfaqet në telefon Android me Bluetooth, për një nyje të lidhur përmes Bluetooth ose rrjetit; një lidhje USB nuk ka kod për të ndarë.
 
 > 🔒 **Siguria:** Kur nyja është e lidhur përmes Bluetooth dhe çiftohet me një PIN fiks nga 100000 deri në 999999, kodi e mban atë PIN, dhe kushdo që skanon etiketën mund të çiftohet me nyjen. Fikni **Përfshi PIN-in e çiftimit** në fletën e shtypjes për të shtypur vetëm adresën. PIN-i nuk shtypet kurrë si tekst, dhe aplikacioni nuk e cakton apo ndryshon kurrë atë. Një nyje e lidhur përmes rrjetit, ose një që çiftohet me PIN të rastësishëm ose pa PIN, merr kod pa PIN.
 
@@ -176,7 +176,7 @@ Një nyje del nga fabrika pa rajon LoRa të caktuar, dhe nuk transmeton derisa t
 1. **Rajoni.** Kërkoni në listë rajonin ku jeni. Aplikacioni sugjeron atë që përputhet me cilësimet tuaja të gjuhës dhe rajonit; konfirmojeni ose zgjidhni një tjetër. **Tjetër** mbetet e padisponueshme derisa të zgjidhet një rajon.
 2. **Preseti.** Presetit i modemit cakton rrezen dhe shpejtësinë e mesh-it, dhe të gjithë në një mesh përdorin të njëjtin. **Ruaj** shkruan rajonin dhe presetin së bashku. Në firmware më të vjetër se 2.8, nyja rinisët pas ruajtjes, dhe konfigurimi vazhdon kur rilidhet.
 3. **Emri.** Shkruani emrat që të tjerët i shohin në listat e nyjeve dhe në hartat e tyre. Në firmware që e ofron, faqja ka edhe një **Mesazh statusi**. **Ruaj** shkruan emrat, dhe **Kalo** kalon tutje pa ruajtur. Operatorët e licencuar e kalojnë këtë faqe.
-4. **Mesh-et afër.** Te një nyje me modulin [Mesh Beacon](discovery#mesh-beacon), ndizni **Dëgjo sinjalet** për të mbajtur ftesat nga mesh-et afër, pastaj prekni **Bashkohu** ose **Shto kanal** te një prej atyre që keni dëgjuar.
+4. **Mesh-et afër.** Te një nyje me modulin [Mesh Beacon](discovery#beacon-i-i-rrjetit-mesh), ndizni **Dëgjo sinjalet** për të mbajtur ftesat nga mesh-et afër, pastaj prekni **Bashkohu** ose **Shto kanal** te një prej atyre që keni dëgjuar.
 
 Konfigurimi shkruan vetëm te nyja me të cilën jeni lidhur, dhe vetëm për aq sa lidhja mbahet. Nëse e mbyllni konfigurimin, aplikacioni nuk e hap sërish për atë nyje vetë. Pasi të caktohet rajoni, kartela nuk shfaqet më. Ekrani i **Cilësimeve** ka një rresht për nyjen tuaj që thotë **Konfiguro pajisjen** derisa të caktohet rajoni, dhe **Ndrysho cilësimet e pajisjes** pas tij.
 
@@ -184,7 +184,7 @@ Pasi të caktohet rajoni, skeda gjithashtu ju paralajmëron nëse nyja është v
 
 Këto kartela shfaqen vetëm për nyjen me të cilën jeni lidhur kur ajo nuk është në modalitetin e menaxhuar dhe cilësimet e saj janë të shkrueshme.
 
-Për më shumë informacion, shihni [Cilësimet — Pajisja dhe përdoruesi](settings-radio-user#lora-config).
+Për më shumë informacion, shihni [Cilësimet — Pajisja dhe përdoruesi](settings-radio-user#konfigurimi-lora).
 
 ### Modaliteti transparent
 

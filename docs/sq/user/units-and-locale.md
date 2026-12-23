@@ -139,9 +139,9 @@ Si parazgjedhje, aplikacioni ndjek pajisjen tuaj, dhe sistemi juaj i matjes (met
 
 Në Android 16+, preferenca e sistemit **Sistemi i matjes** mbivendos rajonin për distancën, shpejtësinë dhe matjet e tjera — por jo për temperaturën. Temperatura caktohet veçmas, dhe në Android 14+ e mbivendosni vetë te **Preferencat rajonale → Temperatura**.
 
-Jo çdo rajon anglisht është plotësisht metrik. **Anglisht (Mbretëria e Bashkuar)** përdor milje dhe këmbë për distancën, kështu që lista e nyjave tregon milje dhe lartësinë në këmbë. Për distanca metrike, vendosni cilësimin **Njësitë** të aplikacionit në Metrike (shih [Mbivendosja e njësive në aplikacion](#overriding-the-units-in-the-app)), ose zgjidhni një rajon plotësisht metrik, si Anglisht (Kanada), Anglisht (Irlandë) ose Anglisht (Zelanda e Re).
+Jo çdo rajon anglisht është plotësisht metrik. **Anglisht (Mbretëria e Bashkuar)** përdor milje dhe këmbë për distancën, kështu që lista e nyjave tregon milje dhe lartësinë në këmbë. Për distanca metrike, vendosni cilësimin **Njësitë** të aplikacionit në Metrike (shih [Mbivendosja e njësive në aplikacion](#mbivendosja-e-njësive-në-aplikacion)), ose zgjidhni një rajon plotësisht metrik, si Anglisht (Kanada), Anglisht (Irlandë) ose Anglisht (Zelanda e Re).
 
-Disa telefona nuk ofrojnë aspak menunë **Preferencat rajonale** dhe listojnë vetëm Anglisht (Shtetet e Bashkuara). Në ato pajisje, përdorni cilësimin **Njësitë** të aplikacionit (shih [Mbivendosja e njësive në aplikacion](#overriding-the-units-in-the-app)).
+Disa telefona nuk ofrojnë aspak menunë **Preferencat rajonale** dhe listojnë vetëm Anglisht (Shtetet e Bashkuara). Në ato pajisje, përdorni cilësimin **Njësitë** të aplikacionit (shih [Mbivendosja e njësive në aplikacion](#mbivendosja-e-njësive-në-aplikacion)).
 
 ### Mbivendosja e njësive në aplikacion
 

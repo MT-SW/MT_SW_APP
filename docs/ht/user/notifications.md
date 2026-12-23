@@ -39,7 +39,7 @@ Sou iPhone/iPad liy sa a rele **Notifikasyon (nan paramèt iPhone)** e li louvri
 
 Nan default, mesaj dirèk, alèt ak avi ki soti nan nœud ou a parèt sou ekran, envitasyon mesh yo ak notifikasyon sèvis la rive san son, e rès yo fè yon son. Android kenbe nenpòt chanjman ou fè sou yon kategori, epi aplikasyon an pa kapab remete l jan li te ye.
 
-Notifikasyon alèt yo jwe yon son alam. Pou lete yo pase tou nan Pa dewe deranje, louvri kategori a epi pèmèt li ranvèse Pa dewe deranje, ki se etap [Kòmanse](onboarding#critical-alerts-permission) ofri pandan konfigirasyon an.
+Notifikasyon alèt yo jwe yon son alam. Pou lete yo pase tou nan Pa dewe deranje, louvri kategori a epi pèmèt li ranvèse Pa dewe deranje, ki se etap [Kòmanse](onboarding#alèt-kritik-pèmisyon) ofri pandan konfigirasyon an.
 
 Nouvo nœud yo pataje yon sèl notifikasyon, ki konte yo epi ki bay lis senk pi resan yo. Li voye yon alèt nan maksimòm yon fwa chak 15 minit, e li mete ajou san son ant de fwa yo.
 

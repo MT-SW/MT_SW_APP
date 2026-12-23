@@ -36,7 +36,7 @@ Tagann roinnt nód le cód nasctha, clóite ar lipéad nó taispeánta ar scáil
 
 Ní oibríonn cód a scanadh nach cód nasctha MT_SW é, nó cód a bhfuil seoladh ann nach féidir leis an aip a úsáid, agus taispeánann sé "Ní cód nasctha MT_SW é an cód sin." agus ní nascann sé le haon rud. Teastaíonn óstach ó sheoladh líonra agus ainm calafoirt ó sheoladh USB. Déantar neamhaird de PIN sa chód nach sé dhigit é ó 100000 go 999999 (gan náid tosaigh), agus iarrann an péireáil air mar is gnách.
 
-Chun cód nasctha a dhéanamh don nód a bhfuil tú nasctha leis, tapáil **Priontáil lipéad** ar chárta an nasctha. Priontálann sé lipéad nasctha ar phriontóir lipéad Niimbot D110 nó B1, mar a phriontáiltear [teagmháil mar chlib ainm](nodes#printing-a-name-tag), agus ainmneacha an nóid in aice leis an gcód faoi bhanda SCAN TO CONNECT ar gach fad lipéid. Deir an líne is ísle conas a nascann an scanadh (Bluetooth, Wi-Fi nó Eathernet, agus "PIN" nuair a bhíonn an cód ann) agus cuireann sí aitheantas an nóid leis san áit a oireann; tá aitheantas an nóid ar líne ar leith ar chárta B1. Taispeánann an cnaipe ar fhón Android le Bluetooth, do nód atá nasctha thar Bluetooth nó thar an líonra; níl cód le roinnt ag nasc USB.
+Chun cód nasctha a dhéanamh don nód a bhfuil tú nasctha leis, tapáil **Priontáil lipéad** ar chárta an nasctha. Priontálann sé lipéad nasctha ar phriontóir lipéad Niimbot D110 nó B1, mar a phriontáiltear [teagmháil mar chlib ainm](nodes#clib-ainm-a-phriontáil), agus ainmneacha an nóid in aice leis an gcód faoi bhanda SCAN TO CONNECT ar gach fad lipéid. Deir an líne is ísle conas a nascann an scanadh (Bluetooth, Wi-Fi nó Eathernet, agus "PIN" nuair a bhíonn an cód ann) agus cuireann sí aitheantas an nóid leis san áit a oireann; tá aitheantas an nóid ar líne ar leith ar chárta B1. Taispeánann an cnaipe ar fhón Android le Bluetooth, do nód atá nasctha thar Bluetooth nó thar an líonra; níl cód le roinnt ag nasc USB.
 
 > 🔒 **Slándáil:** Nuair a bhíonn an nód nasctha thar Bluetooth agus go mbaineann sé péireáil amach le PIN seasta idir 100000 agus 999999, tá an PIN sin sa chód, agus is féidir le duine ar bith a scanann an lipéad péireáil leis an nód. Cas as **Cuir PIN na péireála san áireamh** sa leathanach priontála chun an seoladh amháin a phriontáil. Ní phriontáiltear an PIN mar théacs riamh, agus ní shocraíonn an aip ná ní athraíonn sí é riamh. Faigheann nód atá nasctha thar an líonra, nó nód a bhaineann péireáil amach le PIN randamach nó gan PIN, cód gan PIN.
 
@@ -176,7 +176,7 @@ Tagann nód ón monarcha gan réigiún LoRa socraithe, agus ní chraoltar aon ru
 1. **Réigiún.** Cuardaigh an liosta don réigiún ina bhfuil tú. Molann an aip an ceann a mheaitseálann le do shocruithe teanga agus réigiúin; deimhnigh é nó roghnaigh ceann eile. Fanann **Ar aghaidh** ar fáil go dtí go roghnófar réigiún.
 2. **Réamhshocrú.** Socraíonn an réamhshocrú modem raon agus luas an mesh, agus úsáideann gach duine ar mesh an ceann céanna. Scríobhann **Sábháil** an réigiún agus an réamhshocrú le chéile. Ar firmware níos sine ná 2.8 atosaíonn an nód tar éis sábhála, agus leanann an socrú ar aghaidh nuair a athnascann sé.
 3. **Ainm.** Iontráil na hainmneacha a fheiceann daoine eile ina liostaí nód agus ar a léarscáileanna. Ar firmware a thairgeann é, tá **Teachtaireacht Stádais** ar an leathanach freisin. Scríobhann **Sábháil** na hainmneacha, agus téann **Scipeáil** ar aghaidh gan sábháil. Scipeálann oibreoirí ceadúnaithe an leathanach seo.
-4. **Mesh in aice láimhe.** Ar nód leis an modúl [Mesh Beacon](discovery#mesh-beacon), cas air **Éist le beacons** chun cuireadh ó mesh in aice láimhe a choinneáil, ansin tapáil **Glac páirt** nó **Cuir cainéal leis** ar cheann a chuala tú.
+4. **Mesh in aice láimhe.** Ar nód leis an modúl [Mesh Beacon](discovery#beacon-mogaill), cas air **Éist le beacons** chun cuireadh ó mesh in aice láimhe a choinneáil, ansin tapáil **Glac páirt** nó **Cuir cainéal leis** ar cheann a chuala tú.
 
 Scríobhann an socrú chuig an nód a bhfuil tú nasctha leis amháin, agus ach fad a mhaireann an nasc sin. Má dhúnann tú an socrú, ní oscailfaidh an aip arís é don nód sin ar a thoil féin. Nuair a bhíonn an réigiún socraithe, ní thaispeántar an cárta a thuilleadh. Tá líne ag an scáileán **Socruithe** don nód féin a deir **Socraigh an gléas** go dtí go socraítear an réigiún agus **Cuir socruithe gléis in eagar** ina dhiaidh sin.
 
@@ -184,7 +184,7 @@ Nuair a bhíonn an réigiún socraithe, tugann an dtab rabhadh freisin má tá a
 
 Ní thaispeántar na cártaí seo ach don nód a bhfuil tú nasctha leis nuair nach bhfuil sé i mód bainistithe agus go bhfuil a shocruithe in-scríofa.
 
-Chun tuilleadh eolais a fháil, féach [Socruithe — Gléas & Úsáideoir](settings-radio-user#lora-config).
+Chun tuilleadh eolais a fháil, féach [Socruithe — Gléas & Úsáideoir](settings-radio-user#cumraíocht-lora).
 
 ### Mód trédhearcach
 

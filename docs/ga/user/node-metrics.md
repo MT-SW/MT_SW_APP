@@ -194,7 +194,7 @@ Osclaíonn an cnaipe cairte ar líne **Suíomh** stair suímh an nóid: a rian a
 
 ## Eolas Comharsan
 
-Taispeánann sé na nóid ar féidir le nód áirithe a chloisteáil go díreach, úsáideach chun topology an mhogaill a thuiscint. Tagann an líne **Eolas Comharsan** le feiceáil nuair a shroich liosta comharsan an nóid sin an aip, nó fad a bhíonn an modúl ar siúl do do nód nasctha. Cairtíonn a logáil comhaireamh comharsan agus SNR meán gach tuairisc, agus liostaíonn sí gach tuairisc agus gach iarratas nár fhreagair. Féach [Aimsiú Mogaill Áitiúil](discovery#neighbor-info) chun an modúl a chasadh air.
+Taispeánann sé na nóid ar féidir le nód áirithe a chloisteáil go díreach, úsáideach chun topology an mhogaill a thuiscint. Tagann an líne **Eolas Comharsan** le feiceáil nuair a shroich liosta comharsan an nóid sin an aip, nó fad a bhíonn an modúl ar siúl do do nód nasctha. Cairtíonn a logáil comhaireamh comharsan agus SNR meán gach tuairisc, agus liostaíonn sí gach tuairisc agus gach iarratas nár fhreagair. Féach [Aimsiú Mogaill Áitiúil](discovery#eolas-comharsan) chun an modúl a chasadh air.
 
 ## Meadracha Óstach
 

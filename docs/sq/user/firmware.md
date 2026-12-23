@@ -196,7 +196,7 @@ Hiqeni kablloin USB para se të nisni. Me kabllon të lidhur, bootloader-i i ri 
 
 Aplikacioni e dërgon bootloader-in e ri përmes Bluetooth, pastaj instalon skedarin tuaj ose publikimin origjinal, sepse shkrimi i bootloader-it e fshin atë. E gjithë përmirësimi zgjat rreth 10 minuta. Më pas rreshti **Bootloader** tregon publikimin më të fundit.
 
-Para shkrimit, aplikacioni verifikon shkarkimin dhe lexon emrin e pllakës nga bootloader-i. Nëse paketa dështon verifikimin, asgjë nuk shkruhet. Përmes Bluetooth përmirësimi punon vetëm në një bootloader që përdor DFU të Trashëgimisë. Në çdo tjetër përditësimi ndalet pa shkruar asgjë, dhe aplikacioni tenton ta kthejë nyjen te firmware-i i saj. Nëse qëndron në modalitetin e përditësimit, shihni [Përditësimi u ngec](#update-stuck). Nëse bootloader-i emëron një pllakë tjetër ose asnjë, asgjë nuk shkruhet dhe nyja rinisët në firmware-in e vet.
+Para shkrimit, aplikacioni verifikon shkarkimin dhe lexon emrin e pllakës nga bootloader-i. Nëse paketa dështon verifikimin, asgjë nuk shkruhet. Përmes Bluetooth përmirësimi punon vetëm në një bootloader që përdor DFU të Trashëgimisë. Në çdo tjetër përditësimi ndalet pa shkruar asgjë, dhe aplikacioni tenton ta kthejë nyjen te firmware-i i saj. Nëse qëndron në modalitetin e përditësimit, shihni [Përditësimi u ngec](#përditësimi-u-ngec). Nëse bootloader-i emëron një pllakë tjetër ose asnjë, asgjë nuk shkruhet dhe nyja rinisët në firmware-in e vet.
 
 Një nyje që nuk kthehet përmes Bluetooth pasi shkruhet bootloader-i mund të përfundohet në njërën nga dy mënyrat: instaloni firmware-in nga disku i saj i përditësimit përmes USB, ose hiqeni, rivendoseni, dhe përdorni **Vazhdo përditësimin e firmware-it** te skeda **Lidh**.
 

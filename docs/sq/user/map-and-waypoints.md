@@ -20,7 +20,7 @@ aliases:
 
 Ekrani i Hartës shfaq pozicionet gjeografike të nyjeve në mesh-in tuaj, bashkë me pikat e referimit të ndara.
 
-Në aplikacionin web harta, hartat e nyjeve, gjurmët, harta e traceroute dhe harta e zbulimit punojnë mbi MapLibre, dhe [Planifikuesi i vendit](#site-planner) dhe [shtresat e hartës](#map-layers) punojnë edhe ato atje. Skedarët e importuar dhe vlerësimet e mbulimit zgjasin deri sa të rifreskoni ose mbyllni skedën e shfletuesit, dhe skedarët `.kmz` nuk mund të importohen. Hartat jashtë linje dhe shkarkimet e terrenit janë vetëm në aplikacionet Android dhe për kompjuter.
+Në aplikacionin web harta, hartat e nyjeve, gjurmët, harta e traceroute dhe harta e zbulimit punojnë mbi MapLibre, dhe [Planifikuesi i vendit](#planifikuesi-i-vendit) dhe [shtresat e hartës](#shtresat-e-hartës) punojnë edhe ato atje. Skedarët e importuar dhe vlerësimet e mbulimit zgjasin deri sa të rifreskoni ose mbyllni skedën e shfletuesit, dhe skedarët `.kmz` nuk mund të importohen. Hartat jashtë linje dhe shkarkimet e terrenit janë vetëm në aplikacionet Android dhe për kompjuter.
 
 ## Pamja e hartës
 
@@ -60,7 +60,7 @@ Prekni butonin e pamjes së mesh-it (**Hap pamjen e mesh-it**) mes butonave të 
 - **Prekja e gjatë** e një nyjeje ose pike referimi për ta gjetur. Pamja tregon sa të kthehet dhe të ngrihet, telefoni bën zë kur i afroheni më shumë, dhe pulson një herë kur jeni në objektiv.
 - Një nyje, pozicioni i së cilës ka pasiguri që mbulon vendin tuaj, nuk ka drejtim të qartë, prandaj shkon në radarin në fund. Drejtoni telefonin poshtë për ta zmadhuar radarin.
 - Gardhet gjeografike të pikave të referimit kanë kontur, dhe pamja thotë kur jeni brenda njërit.
-- Sesionet e [matjes së sinjalit](#signal-survey) që shfaqen në hartë vizatohen në tokë rreth jush, me të njëjtat ngjyra, deri në rreth 300 m. Ndërsa një matje regjistron, pamja e thotë këtë me numrin e leximeve, që të ecni një rrugë dhe të shihni mbulimin duke u mbushur.
+- Sesionet e [matjes së sinjalit](#matja-e-sinjalit) që shfaqen në hartë vizatohen në tokë rreth jush, me të njëjtat ngjyra, deri në rreth 300 m. Ndërsa një matje regjistron, pamja e thotë këtë me numrin e leximeve, që të ecni një rrugë dhe të shihni mbulimin duke u mbushur.
 
 Kur pozicioni i telefonit tuaj nuk ka lartësi mbi nivelin e detit, objektivat qëndrojnë në të njëjtin nivel me ju, dhe pamja thotë se lartësia është e përafërt. Pa qasje në kamerë, ose kur telefoni është tepër i nxehtë, pamja vazhdon si busull.
 
@@ -88,7 +88,7 @@ Pikat e referimit transmetohen gjithmonë te i gjithë mesh-i në kanalin kryeso
 | Ikona | Emoji shenjë vizuale në hartë |
 | I kyçur | Nëse është i kyçur, vetëm krijuesi mund ta ndryshojë ose fshijë |
 | Skadimi | Datë dhe orë opsionale për heqje automatike |
-| Gardhi gjeografik | Zonë opsionale alarmi për hyrje/dalje — shihni [Gardhet gjeografike të pikave](#waypoint-geofences) |
+| Gardhi gjeografik | Zonë opsionale alarmi për hyrje/dalje — shihni [Gardhet gjeografike të pikave](#gardhet-gjeografike-të-pikave-të-referimit) |
 
 ### Skadimi i pikës së referimit
 
@@ -143,7 +143,7 @@ Planifikuesi i vendit parashikon mbulimin; **Matja e sinjalit** e mat atë. Ndiz
 - **Ngjyrat** vlerësojnë SNR-in më të mirë të katrorit krahasuar me presetin e modemit ku u regjistrua sesioni, e njëjta vlerësim që përdor matësi i sinjalit: jeshile do të thotë e mirë, e verdhë e mesme, portokalli e dobët, dhe e kuqe shumë e dobët për t'u mbështetur. Shihni [Si punon matësi i sinjalit](signal-meter).
 - **Prekni një katror** për SNR-in dhe RSSI-n e tij, sa lexime përmban, sa nyje janë dëgjuar aty, dhe kur mbërriti i fundit. Vija shkojnë nga katrori te çdo nyje e dëgjuar drejtpërdrejt aty, me ngjyrën e sinjalit të asaj nyjeje, që të shihni cila nyje mbulon cilën rrugë. Një vijë përfundon aty ku nyja raporton pozicionin e vet, me saktësinë që ndan; një nyje që nuk ndan pozicion nuk merr vijë.
 - **Shfaq si hartë termike** i zëvendëson katrorët me një shkëlqim të butë në të njëjtat ngjyra. Çdo ngjyrë shkëlqen aty ku rruga kaloi nëpër katrorë me atë vlerësim, kështu që një vend ku qëndruat për një kohë nuk shkëlqen më fort se një ku kaluat me makinë. Katrorët nuk mund të preken ndërsa shfaqet harta termike.
-- **Te [pamja AR e mesh-it](#ar-mesh-view)** sesionet e dukshme vizatohen në tokë rreth jush.
+- **Te [pamja AR e mesh-it](#pamja-ar-e-mesh-it)** sesionet e dukshme vizatohen në tokë rreth jush.
 - **Sesionet** listohen nën ndërrues, më të rejat e para. Syri shfaq ose fsheh një sesion në hartë, butoni i shkarkimit eksporton leximet e tij si CSV në një skedar që zgjidhni, dhe koshi e fshin atë.
 
 Regjistrimi është i fikur deri sa ta ndizni, dhe mbetet i ndezur deri sa ta fikni ose deri sa mbyllet aplikacioni, kështu që vazhdon të përdorë vendndodhjen ndërsa aplikacioni punon në sfond. Leximet mbahen për çdo pajisje. Ato mbeten në pajisjen tuaj përveç nëse i eksportoni, dhe përfshihen në kopjen rezervë të bazës së të dhënave. Një lexim vendoset aty ku është pajisja: nga GPS-i i vet pajisjes kur fiksimi i fundit i saj është më i ri se 15 sekonda, përndryshe nga fiksimi i telefonit tuaj nëse është më i ri se 15 sekonda dhe i saktë deri në 50 m, ose nuk raporton fare saktësi. Një pajisje me pozicion fiks, ose një GPS që raporton se është e palëvizur, vendoset te ai pozicion. Për një pajisje të lidhur përmes rrjetit, vendndodhja e telefonit përdoret vetëm kur pajisja nuk raporton pozicion të vet, sepse pajisja mund të jetë diku tjetër. Me asnjërin, asgjë nuk regjistrohet; rreshti nën **Regjistro** thotë çfarë mungon, me një buton për të dhënë qasje ose për të hapur cilësimet e vendndodhjes. Regjistrimi pauzohet edhe kur asnjë pajisje nuk është e lidhur dhe për 15 sekondat e para pas lidhjes. Matja e sinjalit punon në Android, iPhone/iPad dhe kompjuter. Një kompjuter nuk ka vendndodhje të vet, prandaj përdor vetëm pozicionin GPS të pajisjes së lidhur; deri sa pajisja të ketë raportuar një, rreshti nën **Regjistro** thotë se po pret.

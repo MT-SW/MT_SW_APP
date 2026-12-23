@@ -41,7 +41,7 @@ Sou **Paramèt → Itilizatè**. Ekran an montre tou **ID Node** ak **Modèl mat
 | Paramèt | Deskripsyon | Defo |
 |---------|-------------|---------|
 | Lisans radyo amatè (Ham) | Limen si ou gen yon lisans radyo amatè. Limen li pase dabò nan yon fenèt konfimasyon, paske mòd ak lisans retire kle chifreman kanal yo epi voye tout trafik kòm tèks klè. Sou mikwojisyèl ki siyen pake yo, rezime an ajoute ke yon NodeInfo siyen mare apèl ou ak kle node ou a san prouve ke ou gen lisans la, epi ke siyen detekte chanjman men li pa fè trafik prive ni arete repetisyon. Sou node pa ou a, apre sa li chanje etikèt **Non long** an **Apèl** (jiska 7 karaktè) epi ajoute yon **Non long** separe, opsyonèl, ki mete dèyè apèl la. Sou administrasyon lwen, chan an rete **Non long** | Etenn |
-| Non long | Non node ou a difize. Jiska 24 bayt sou mikwojisyèl 2.8 oswa pi resan, ak 39 sou ansyen mikwojisyèl. Pou chanje non yon lòt node sèlman sou aparèy sa a, gade [Non afichaj yo](nodes#display-names) | Mete pa mikwojisyèl la |
+| Non long | Non node ou a difize. Jiska 24 bayt sou mikwojisyèl 2.8 oswa pi resan, ak 39 sou ansyen mikwojisyèl. Pou chanje non yon lòt node sèlman sou aparèy sa a, gade [Non afichaj yo](nodes#non-afichaj-yo) | Mete pa mikwojisyèl la |
 | Kout non | Jiska kat karaktè | Mete pa mikwojisyèl la |
 | Mesaj Estati | Yon kout estati piblik an tèks lib ke lòt node yo montre akote node ou a, jiska 80 bayt, efase ak **✕** nan chan an. Node a difize li sou mesh la lè ou chanje li epi ankò chak 12 èdtan. Mande mikwojisyèl 2.7.20 oswa pi resan, epi li absan sou lòt yo | Vid |
 | Pa ka resevwa mesaj | Make node a kòm san sipèvizyon oswa enfrastrikti, yon sèl ke pesonn pa dwe eseye voye mesaj. Aplikasyon sa a montre li ak yon ikòn nan lis node yo. Mande mikwojisyèl 2.6.9 oswa pi resan pou chanje li | Etenn |
@@ -85,13 +85,13 @@ Sou **Paramèt → LoRa**. Paramèt sa yo deside kote ak kijan node a transmèt.
 | OK pou MQTT | Pèmèt pake ou yo transmèt sou MQTT pa pòtay yo | Etenn |
 | Ranplase Sik Devwa | Inyore limit sik devwa rejyon an. Ilegal nan pifò rejyon; limen l sèlman kote lisans ou pèmèt | Etenn |
 | Vantilatè PA dezaktive | Etenn vantilatè amplifikatè pouvwa a. Montre sèlman sou materyèl ki gen youn | Etenn |
-| Preset yo | Konpwomi ant vitès ak distans, lis pa non konplè tankou **Long Range - Fast**. Gade [Preset modem yo](#modem-presets) | Long Fast. Lè yon node sou mikwojisyèl 2.8 oswa pi resan mete premye fwa nan rejyon Etazini, aplikasyon an chwazi Long Turbo |
+| Preset yo | Konpwomi ant vitès ak distans, lis pa non konplè tankou **Long Range - Fast**. Gade [Preset modem yo](#preset-modem-yo) | Long Fast. Lè yon node sou mikwojisyèl 2.8 oswa pi resan mete premye fwa nan rejyon Etazini, aplikasyon an chwazi Long Turbo |
 | Rejyon | Rejyon règleman pou bann frekans yo. Ou dwe mete sa anvan transmisyon. Sou mikwojisyèl 2.8 oswa pi resan, premye rejyon ou mete a kreye tou kle idantite node a epi bay li yon nouvo nimewo node | Pa mete (dwe konfigire) |
 | Gain RX ranfòse | Gain resepsyon siplemantè sou radyo SX126x; li koute yon ti kouran | Limen |
 | Faktè Gwoupe | Sèlman mòd manyèl: 5 a 12. Pi wo gwoupe pi lwen men pi dousman. Sou radyo SX127x (RF95) mikwojisyèl la pa aksepte 5 oswa 6 epi li itilize 11 olye | Soti nan preset |
 | Transmisyon aktive | Etenn sa fè node a resevwa sèlman | Limen |
 | Pouvwa transmisyon | An dBm. 0 itilize pi gwo pouvwa legal pou rejyon an, sa ki konvni pou pifò node yo | 0 (maksimòm rejyon) |
-| Mòd transparan | Fè node a yon modem LoRa brit pou yon lòt pwogram tankou meshtasticd. Aplikasyon an mande ou konfime anvan ou limen l, paske mesaj, pozisyon, mizajou node ak administrasyon lwen sispann mache nan aplikasyon an pandan li limen. Ou ka chanje l sèlman sou node ou konekte a; yon node lwen ki limen l montre l sèlman pou li, paske administrasyon lwen pa rive jouk yon node nan mòd transparan. Mikwojisyèl ki pa sipòte l inyore paramèt la, epi sove a di sa. Gade [Mòd transparan](connections#transparent-mode) | Etenn |
+| Mòd transparan | Fè node a yon modem LoRa brit pou yon lòt pwogram tankou meshtasticd. Aplikasyon an mande ou konfime anvan ou limen l, paske mesaj, pozisyon, mizajou node ak administrasyon lwen sispann mache nan aplikasyon an pandan li limen. Ou ka chanje l sèlman sou node ou konekte a; yon node lwen ki limen l montre l sèlman pou li, paske administrasyon lwen pa rive jouk yon node nan mòd transparan. Mikwojisyèl ki pa sipòte l inyore paramèt la, epi sove a di sa. Gade [Mòd transparan](connections#mòd-transparan) | Etenn |
 | Itilize Preset | Etenn li pou mete **Faktè Gwoupe**, **To kodaj** ak **Lajè bann** ak men olye pou pran yo nan preset modem lan | Limen |
 
 Lis preset yo filtre tou pa sa rejyon ou pèmèt legalman, kidonk yon preset ki pèmèt nan yon rejyon pa parèt nan yon lòt. Chanje rejyon kapab konsa fè preset aktyèl ou vin ilegal — aplikasyon an repare l pou ou, li chanje pou defo pwòp rejyon an olye pou li kite yon paramèt ki pa itilizab nan plas. Lis rejyon yo menm filtre dapre sa mikwojisyèl ou a sipòte, kidonk rejyon ki ajoute nan 2.8 parèt sèlman sou 2.8 oswa pi ta, ansanm ak nenpòt rejyon node a deja mete.
@@ -143,7 +143,7 @@ Preset modem kontwole konpwomi fondamantal ant **distans** ak **to done**:
 
 Tout node sou menm kanal la dwe itilize menm preset modem lan. Node ak preset ki pa matche pa ka kominike menm si yo pataje menm frekans ak menm kle chifreman.
 
-Estimasyon distans nan tablo [Preset Modem yo](#modem-presets) sipoze teren plat ak antèn modès. Avantaj wotè (sou tèt yon mòn, sou do kay) ogmante distans efikas la anpil. Yon Routeur byen plase ak Long Fast souvan ka pi bon pase yon node nan nivo tè ak Long Slow.
+Estimasyon distans nan tablo [Preset Modem yo](#preset-modem-yo) sipoze teren plat ak antèn modès. Avantaj wotè (sou tèt yon mòn, sou do kay) ogmante distans efikas la anpil. Yon Routeur byen plase ak Long Fast souvan ka pi bon pase yon node nan nivo tè ak Long Slow.
 
 ## Konfig Ekran
 

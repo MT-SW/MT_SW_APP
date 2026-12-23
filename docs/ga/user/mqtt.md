@@ -44,7 +44,7 @@ Foilsíonn geata-nód a bhfuil rochtain idirlín aige (Wi-Fi nó Ethernet) teach
 | **Ainm úsáideora** | Fíordheimhniú an bhróicéara | meshdev |
 | **Pasfhocal** | Fíordheimhniú an bhróicéara | large4cats |
 | **Criptiú cumasaithe** | Foilsíonn pacáistí fós criptithe leis an eochair chainéil | Cumasaithe |
-| **Aschur JSON cumasaithe** | Ní thaispeántar ach do nód ar firmware níos sine ná 2.8, nó fad a bhíonn an socrú fós ar siúl. Féach [Formáidí teachtaireachta](#message-formats) | Díchumasaithe |
+| **Aschur JSON cumasaithe** | Ní thaispeántar ach do nód ar firmware níos sine ná 2.8, nó fad a bhíonn an socrú fós ar siúl. Féach [Formáidí teachtaireachta](#formáidí-teachtaireachta) | Díchumasaithe |
 | **TLS cumasaithe** | Nasc slán leis an mbróicéir | Díchumasaithe |
 | **Ábhar fréimhe** | Ábhar bunúsach do theachtaireachtaí. Glactar le litreacha in aon script. Réimse folamh úsáideann réamhshocrú an firmware | `msh`, a athscríobhann an nód go `msh/<REGION>` nuair a shocraíonn tú réigiún fad a úsáideann sé an bróicéir phoiblí |
 | **Seachfhreastalaí MQTT** | Athsheol MQTT tríd an aip nasctha | Díchumasaithe |

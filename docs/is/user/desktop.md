@@ -145,8 +145,8 @@ Kröfur:
 
 - Niðurhal grunnkorta án nets og staðbundin `.mbtiles`-söfn eru ekki í boði á tölvu. Landslag án nets er í boði — sjá [Kort og leiðarpunktar](map-and-waypoints).
 - Innflutningur `.kml`/`.kmz`/GeoJSON-laga virkar — sjá
-  [Kort og leiðarpunktar](map-and-waypoints#map-layers). Sérsniðnar kortagjafar á neti virka
-  líka — sjá [Kort og leiðarpunktar](map-and-waypoints#adding-your-own-tile-source)
+  [Kort og leiðarpunktar](map-and-waypoints#kortlög). Sérsniðnar kortagjafar á neti virka
+  líka — sjá [Kort og leiðarpunktar](map-and-waypoints#bæta-við-þinni-eigin-flísauppsprettu)
 - Viðhaldsferli USB — verksmiðjueyðing og uppfærsla ræsihleðslu fyrir nRF52/RP2040 — er aðeins á Android, og
   skjáforritið býður það ekki. Notaðu [Vefflassarann](https://flasher.meshtastic.org) í staðinn
 - Sumir eiginleikar sem eru aðeins fyrir Android (græjur, sérstakar tilkynningarrásir) eru ekki í boði
