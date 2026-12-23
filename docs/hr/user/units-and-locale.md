@@ -139,9 +139,9 @@ Zadano aplikacija slijedi Vaš uređaj, a Vaš sustav mjera (metrički ili imper
 
 Na Androidu 16+ sustavna postavka **Sustav mjera** nadjačava regiju za udaljenost, brzinu i ostala mjerenja — ali ne za temperaturu. Temperatura se određuje zasebno, a na Androidu 14+ je možete nadjačati samostalno pod **Regionalne postavke → Temperatura**.
 
-Nisu sve engleske regije u potpunosti metričke. **Engleski (Ujedinjeno Kraljevstvo)** za udaljenost koristi milje i stope, pa popis čvorova prikazuje milje, a nadmorsku visinu u stopama. Za metričke udaljenosti postavite postavku **Jedinice** u aplikaciji na Metrički (pogledajte [Nadjačavanje jedinica u aplikaciji](#overriding-the-units-in-the-app)), ili odaberite potpuno metričku regiju kao Engleski (Kanada), Engleski (Irska) ili Engleski (Novi Zeland).
+Nisu sve engleske regije u potpunosti metričke. **Engleski (Ujedinjeno Kraljevstvo)** za udaljenost koristi milje i stope, pa popis čvorova prikazuje milje, a nadmorsku visinu u stopama. Za metričke udaljenosti postavite postavku **Jedinice** u aplikaciji na Metrički (pogledajte [Nadjačavanje jedinica u aplikaciji](#nadjačavanje-jedinica-u-aplikaciji)), ili odaberite potpuno metričku regiju kao Engleski (Kanada), Engleski (Irska) ili Engleski (Novi Zeland).
 
-Neki telefoni uopće ne nude izbornik **Regionalne postavke** i navode samo engleski (Sjedinjene Američke Države). Na takvim uređajima koristite postavku **Jedinice** u aplikaciji (pogledajte [Nadjačavanje jedinica u aplikaciji](#overriding-the-units-in-the-app)).
+Neki telefoni uopće ne nude izbornik **Regionalne postavke** i navode samo engleski (Sjedinjene Američke Države). Na takvim uređajima koristite postavku **Jedinice** u aplikaciji (pogledajte [Nadjačavanje jedinica u aplikaciji](#nadjačavanje-jedinica-u-aplikaciji)).
 
 ### Nadjačavanje jedinica u aplikaciji
 

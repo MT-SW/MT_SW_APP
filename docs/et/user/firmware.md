@@ -196,7 +196,7 @@ Rakendus küsib ka, mida paigaldada pärast käivituslaadurit: **sinu oma OTA .z
 
 Rakendus saadab uue käivituslaaduri Bluetoothi kaudu, seejärel paigaldab sinu faili või algse väljalaske, sest käivituslaaduri kirjutamine kustutab selle. Kogu uuendus võtab umbes 10 minutit. Pärast seda näitab rida **Käivituslaadur** uusimat väljalaset.
 
-Enne kirjutamist kontrollib rakendus allalaadimist ja loeb käivituslaaduri järgi plaadi nime. Kui pakett kontrollimisest läbi ei kuku, ei kirjutata midagi. Bluetoothi kaudu töötab uuendus ainult käivituslaaduril, mis kasutab Legacy DFU-d. Igal muul katkeb uuendus, midagi ei kirjutata ja rakendus proovib seadme püsivarasse tagasi viia. Kui see jääb uuenduse režiimi, vaata [Uuendus on kinni jäänud](#update-stuck). Kui käivituslaadur nimetab teise plaadi või ei nimeta ühtegi, ei kirjutata midagi ja sõlm taaskäivitub oma püsivarasse.
+Enne kirjutamist kontrollib rakendus allalaadimist ja loeb käivituslaaduri järgi plaadi nime. Kui pakett kontrollimisest läbi ei kuku, ei kirjutata midagi. Bluetoothi kaudu töötab uuendus ainult käivituslaaduril, mis kasutab Legacy DFU-d. Igal muul katkeb uuendus, midagi ei kirjutata ja rakendus proovib seadme püsivarasse tagasi viia. Kui see jääb uuenduse režiimi, vaata [Uuendus on kinni jäänud](#uuendus-on-kinni-jäänud). Kui käivituslaadur nimetab teise plaadi või ei nimeta ühtegi, ei kirjutata midagi ja sõlm taaskäivitub oma püsivarasse.
 
 Sõlm, mis ei tule Bluetoothi kaudu tagasi pärast käivituslaaduri kirjutamist, saab lõpetada kummagi viisiga: paigalda püsivara selle uuenduse draivilt USB kaudu või ühenda lahti, lähtesta ja kasuta vahekaardil **Ühendus** nuppu **Jätka püsivara uuendust**.
 

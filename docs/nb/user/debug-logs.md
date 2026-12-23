@@ -17,7 +17,7 @@ Når noe oppfører seg feil, er appens feilsøkingslogger det mest nyttige du ka
 
 Åpne **Feilsøkingspanelet** fra **Innstillinger → Avansert → Feilsøkingspanel**.
 
-Hvis du sender inn en sak, eksporter loggene dine (se [Eksportere](#exporting)) og legg den vedlagte `.txt`-filen til rapporten din: rapporter MT_SW-feil via **Innstillinger → Rapporter feil eller idé** (vår Discord, grupper og meshnettet); bare når feilen også skjer i den opprinnelige appen, kan du rapportere den i [Meshtastic-Android-feilsporeren](https://github.com/meshtastic/Meshtastic-Android/issues). En loggopptak som dekker øyeblikket problemet oppstod, gjør «det fungerer ikke» om til noe en utvikler faktisk kan spore.
+Hvis du sender inn en sak, eksporter loggene dine (se [Eksportere](#eksportere)) og legg den vedlagte `.txt`-filen til rapporten din: rapporter MT_SW-feil via **Innstillinger → Rapporter feil eller idé** (vår Discord, grupper og meshnettet); bare når feilen også skjer i den opprinnelige appen, kan du rapportere den i [Meshtastic-Android-feilsporeren](https://github.com/meshtastic/Meshtastic-Android/issues). En loggopptak som dekker øyeblikket problemet oppstod, gjør «det fungerer ikke» om til noe en utvikler faktisk kan spore.
 
 ## De to fanene
 
@@ -26,7 +26,7 @@ Feilsøkingspanelet har fire faner (**Enhetslogger** er et tillegg fra MT_SW):
 - **Pakker** — den dekodede meshtrafikken noden din har sendt og mottatt (meldinger på protokollnivå). Nyttig for å feilsøke mesh- og rutingoppførsel.
 - **Applogger** — appens egen diagnostikklogg (Android *logcat*), inkludert advarsler, feil og stakkspor fra selve appen. Dette er vanligvis det en feilrapport trenger.
 - **Enhetslogger** — direkte logger sendt av radioen selv (det samme som på den serielle porten), med søk, nivåfarger og eksport. Slå først på «Feilsøkingslogger» i sikkerhetsinnstillingene for enheten. Over Bluetooth fungerer den med all fastvare; over Wi-Fi og USB bare med MT_SW-fastvare.
-- **Speil** — en direkte visning av den tilkoblede nodens skjerm med fjernkontroller; se [Speil](#mirror).
+- **Speil** — en direkte visning av den tilkoblede nodens skjerm med fjernkontroller; se [Speil](#speil).
 
 Fanene **Pakker** og **Applogger** har hver sin egen **eksportknapp** og lager sin egen fil, så du kan ta den som er relevant — eller begge.
 

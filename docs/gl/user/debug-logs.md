@@ -17,7 +17,7 @@ Cando algo non funciona ben, os rexistros de depuración da aplicación son o qu
 
 Abre o **Panel de depuración** desde **Axustes → Avanzado → Panel de depuración**.
 
-Se vas abrir unha incidencia, exporta os teus rexistros (consulta [Exportación](#exporting)) e adxunta o ficheiro `.txt` ao informe: comunica os erros de MT_SW a través de **Axustes → Informar dun erro ou idea** (o noso Discord, grupos e a malla); só cando o erro tamén ocorre na aplicación orixinal podes comunicalo no [rastrexador de incidencias de Meshtastic-Android](https://github.com/meshtastic/Meshtastic-Android/issues). Unha captura de rexistro que cubra o momento do problema fai que «non funciona» se converta en algo que un desenvolvedor pode seguir de verdade.
+Se vas abrir unha incidencia, exporta os teus rexistros (consulta [Exportación](#exportación)) e adxunta o ficheiro `.txt` ao informe: comunica os erros de MT_SW a través de **Axustes → Informar dun erro ou idea** (o noso Discord, grupos e a malla); só cando o erro tamén ocorre na aplicación orixinal podes comunicalo no [rastrexador de incidencias de Meshtastic-Android](https://github.com/meshtastic/Meshtastic-Android/issues). Unha captura de rexistro que cubra o momento do problema fai que «non funciona» se converta en algo que un desenvolvedor pode seguir de verdade.
 
 ## As dúas pestanas
 
@@ -26,7 +26,7 @@ O Panel de depuración ten catro pestanas (**Rexistros do dispositivo** é unha 
 - **Paquetes** — o tráfico da malla decodificado que o teu nodo enviou e recibiu (mensaxes a nivel de protocolo). Útil para diagnosticar o comportamento da malla e do encamiñamento.
 - **Rexistros da aplicación** — o rexistro de diagnóstico propio da aplicación (*logcat* de Android), incluídos avisos, erros e trazas de pila da propia aplicación. Normalmente isto é o que necesita un informe de erro.
 - **Rexistros do dispositivo** — rexistros en directo que envía o propio dispositivo (os mesmos que pola súa porta serie), con busca, cores por nivel e exportación. Antes activa «Rexistros de depuración» nos axustes de seguridade do dispositivo. Por Bluetooth funciona con calquera firmware; por Wi-Fi e USB só co firmware MT_SW.
-- **Espello** — vista en directo da pantalla do nodo conectado con controis remotos; consulta [Espello](#mirror).
+- **Espello** — vista en directo da pantalla do nodo conectado con controis remotos; consulta [Espello](#espello).
 
 As pestanas **Paquetes** e **Rexistros da aplicación** teñen cada unha o seu propio botón de **exportar** e xeran o seu propio ficheiro, así que podes coller o que interese, ou os dous.
 

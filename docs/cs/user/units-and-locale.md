@@ -139,9 +139,9 @@ Ve výchozím stavu aplikace sleduje vaše zařízení a soustava měření (met
 
 Na Androidu 16+ systémová předvolba **Systém měření** přepíše oblast u vzdálenosti, rychlosti a dalších veličin — ale ne u teploty. Teplota se řeší zvlášť a na Androidu 14+ ji přepíšete samostatně v **Regionální předvolby → Teplota**.
 
-Ne každá anglická oblast je zcela metrická. **English (United Kingdom)** používá pro vzdálenosti míle a stopy, takže seznam uzlů ukazuje míle a nadmořskou výšku ve stopách. Pro metrické vzdálenosti nastavte v aplikaci **Jednotky** na Metrické (viz [Přepsání jednotek v aplikaci](#overriding-the-units-in-the-app)), nebo zvolte plně metrickou oblast, například English (Canada), English (Ireland) nebo English (New Zealand).
+Ne každá anglická oblast je zcela metrická. **English (United Kingdom)** používá pro vzdálenosti míle a stopy, takže seznam uzlů ukazuje míle a nadmořskou výšku ve stopách. Pro metrické vzdálenosti nastavte v aplikaci **Jednotky** na Metrické (viz [Přepsání jednotek v aplikaci](#přepsání-jednotek-v-aplikaci)), nebo zvolte plně metrickou oblast, například English (Canada), English (Ireland) nebo English (New Zealand).
 
-Některé telefony nenabízejí nabídku **Regionální předvolby** vůbec a uvádějí jen English (United States). Na těchto zařízeních použijte nastavení **Jednotky** v aplikaci (viz [Přepsání jednotek v aplikaci](#overriding-the-units-in-the-app)).
+Některé telefony nenabízejí nabídku **Regionální předvolby** vůbec a uvádějí jen English (United States). Na těchto zařízeních použijte nastavení **Jednotky** v aplikaci (viz [Přepsání jednotek v aplikaci](#přepsání-jednotek-v-aplikaci)).
 
 ### Přepsání jednotek v aplikaci
 

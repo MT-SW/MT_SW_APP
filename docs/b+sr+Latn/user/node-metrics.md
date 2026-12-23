@@ -194,7 +194,7 @@ Dugme grafikona u redu **Položaj** otvara istoriju položaja čvora: njegovu pu
 
 ## Podaci o susedima
 
-Prikazuje koje čvorove dati čvor može direktno da čuje, što je korisno za razumevanje topologije mreže. Red **Neighbor Info** se pojavljuje kad je lista suseda tog čvora stigla do aplikacije, ili dok je modul uključen za vaš povezani čvor. Njegov dnevnik iscrtava broj suseda i srednji SNR svakog izveštaja, i navodi svaki izveštaj i svaki zahtev na koji nije stigao odgovor. Vidite [Lokalno otkrivanje mreže](discovery#neighbor-info) za uključivanje modula.
+Prikazuje koje čvorove dati čvor može direktno da čuje, što je korisno za razumevanje topologije mreže. Red **Neighbor Info** se pojavljuje kad je lista suseda tog čvora stigla do aplikacije, ili dok je modul uključen za vaš povezani čvor. Njegov dnevnik iscrtava broj suseda i srednji SNR svakog izveštaja, i navodi svaki izveštaj i svaki zahtev na koji nije stigao odgovor. Vidite [Lokalno otkrivanje mreže](discovery#podaci-o-susedima) za uključivanje modula.
 
 ## Metrike domaćina
 

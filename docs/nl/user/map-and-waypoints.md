@@ -20,7 +20,7 @@ aliases:
 
 Het kaartscherm toont de geografische posities van nodes op je mesh, samen met gedeelde waypoints.
 
-In de webapp werken de kaart, nodekaarten, tracks, de traceroute-kaart en de ontdekkingskaart op MapLibre, en werken de [Site Planner](#site-planner) en [kaartlagen](#map-layers) daar ook. Geïmporteerde bestanden en dekkingsschattingen blijven tot je de browsertab herlaadt of sluit, en `.kmz`-bestanden kun je niet importeren. Offline kaarten en terreindownloads zijn alleen beschikbaar in de Android- en desktopapp.
+In de webapp werken de kaart, nodekaarten, tracks, de traceroute-kaart en de ontdekkingskaart op MapLibre, en werken de [Site Planner](#site-planner) en [kaartlagen](#kaartlagen) daar ook. Geïmporteerde bestanden en dekkingsschattingen blijven tot je de browsertab herlaadt of sluit, en `.kmz`-bestanden kun je niet importeren. Offline kaarten en terreindownloads zijn alleen beschikbaar in de Android- en desktopapp.
 
 ## Kaartweergave
 
@@ -60,7 +60,7 @@ Tik op de knop van de meshweergave (**Meshweergave openen**) tussen de knoppen v
 - **Houd een node of waypoint ingedrukt** om het te vinden. De weergave zegt hoe ver je moet draaien en kantelen, de telefoon tikt als je dichterbij komt, en hij pulseert zodra je op het doel bent.
 - Een node waarvan de positieonzekerheid jouw eigen plek omvat, heeft geen zinvolle richting, dus komt hij onderin op de radar te staan. Houd de telefoon naar beneden om de radar te vergroten.
 - Geofences van waypoints worden omlijnd, en de weergave zegt wanneer je binnen één bent.
-- [Signaalmetingen](#signal-survey) die op de kaart staan, worden op de grond rond je geschilderd, in dezelfde kleuren, tot ongeveer 300 m. Terwijl een meting opneemt, zegt de weergave dat met het aantal metingen, zodat je een route kunt lopen en kunt zien hoe de dekking zich vult.
+- [Signaalmetingen](#signaalmeting) die op de kaart staan, worden op de grond rond je geschilderd, in dezelfde kleuren, tot ongeveer 300 m. Terwijl een meting opneemt, zegt de weergave dat met het aantal metingen, zodat je een route kunt lopen en kunt zien hoe de dekking zich vult.
 
 Als de positie van je telefoon geen hoogte heeft, staan doelen gelijk met jou en zegt de weergave dat de hoogte benaderend is. Zonder cameratoegang, of wanneer de telefoon te heet is, werkt de weergave gewoon als kompas verder.
 
@@ -88,7 +88,7 @@ Waypoints worden altijd naar het hele mesh op het primaire kanaal uitgezonden. A
 | Pictogram | Visuele markeringsemoji op de kaart |
 | Vergrendeld | Als het is vergrendeld, kan alleen de maker het bewerken of verwijderen |
 | Verlooptijd | Optioneel tijdstip en datum waarop het automatisch verdwijnt |
-| Geofence | Optioneel gebied voor een melding bij binnenkomst of vertrek — zie [Geofences van waypoints](#waypoint-geofences) |
+| Geofence | Optioneel gebied voor een melding bij binnenkomst of vertrek — zie [Geofences van waypoints](#geofences-van-waypoints) |
 
 ### Verlooptijd van een waypoint
 
@@ -143,7 +143,7 @@ Elke keer dat je **Opnemen** aanzet, begint een nieuwe sessie, en wanneer je het
 - **Kleuren** beoordelen de beste SNR van het vierkant tegen de modemvoorinstelling waarop de sessie werd opgenomen, dezelfde beoordeling als de signaalmeter: groen is goed, geel redelijk, oranje slecht en rood te zwak om op te vertrouwen. Zie [Hoe de signaalmeter werkt](signal-meter).
 - **Tik op een vierkant** voor de SNR en RSSI, hoeveel metingen het bevat, hoeveel nodes er daar zijn gehoord, en wanneer de laatste binnenkwam. Lijnen lopen van het vierkant naar elke node die daar rechtstreeks werd gehoord, in de kleur van het signaal van die node, zodat je ziet welke node welke straat dekt. Een lijn eindigt waar de node zijn positie doorgeeft, met de nauwkeurigheid die hij deelt; een node die geen positie deelt krijgt geen lijn.
 - **Als heatmap tonen** vervangt de vierkanten door een zachte gloed in dezelfde kleuren. Elke kleur gloeit waar de route door vierkanten van die beoordeling ging, dus een plek waar je lang stond, gloeit niet feller dan een plek waar je alleen langs reed. Vierkanten kunnen niet worden aangetikt terwijl de heatmap wordt getoond.
-- **In de [AR-meshweergave](#ar-mesh-view)** worden de zichtbare sessies op de grond rond je geschilderd.
+- **In de [AR-meshweergave](#ar-meshweergave)** worden de zichtbare sessies op de grond rond je geschilderd.
 - **Sessies** staan onder de schakelaar, het nieuwste eerst. Het oogje toont of verbergt een sessie op de kaart, de downloadknop exporteert de metingen als CSV naar een bestand dat je kiest, en de prullenbak verwijdert haar.
 
 Opnemen staat uit tot je het aanzet, en blijft aan tot je het uitzet of de app sluit, dus het gebruikt de locatie ook terwijl de app op de achtergrond draait. Metingen worden per radio bewaard. Ze blijven op je apparaat tenzij je ze exporteert, en ze zijn opgenomen in een databaseback-up. Een meting wordt geplaatst waar de radio is: door de eigen GPS van de radio zolang diens laatste fix minder dan 15 seconden oud is, anders door de fix van je telefoon als die minder dan 15 seconden oud is en nauwkeurig tot 50 m, of geen nauwkeurigheid opgeeft. Een radio met een vaste positie, of een GPS die meldt dat hij stilstaat, wordt op die positie geplaatst. Voor een radio die via het netwerk is verbonden, wordt de locatie van de telefoon alleen gebruikt zolang de radio geen eigen positie doorgeeft, omdat de radio ergens anders kan staan. Zonder een van beide wordt niets gelogd; de regel onder **Opnemen** zegt wat ontbreekt, met een knop om toegang te geven of de locatie-instellingen te openen. Opnemen wordt ook gepauzeerd zolang geen radio is verbonden en de eerste 15 seconden na het verbinden. Signaalmeting werkt op Android, iPhone/iPad en desktop. Een computer heeft geen eigen locatie, dus die gebruikt alleen de GPS-positie van de verbonden radio; totdat de radio er een heeft doorgegeven, zegt de regel onder **Opnemen** dat hij daarop wacht.

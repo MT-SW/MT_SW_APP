@@ -178,7 +178,7 @@ Etkinleştirildikten ve LoRa üzerinden gönderilmeye başlandıktan sonra düğ
 
 #### Komşu verisini görüntüleme
 
-- Bir düğümün ayrıntı ekranını açın ve **Telemetri** bölümünde **Komşu bilgisi** satırını bulun. Bu satır, uygulama o düğümün komşu listesini aldığında ya da bağlı düğümünüzde modül açıkken görünür. İstek düğmesi, düğümden taze bir liste ister ve yalnızca bağlı düğümünüzde modül açıkken görünür; çünkü yazılım, kapalı olan bir düğümdeki komşu bilgisini düşürür. Günlük düğmesi, düğümün [Komşu bilgisi günlüğünü](node-metrics#neighbor-info) açar.
+- Bir düğümün ayrıntı ekranını açın ve **Telemetri** bölümünde **Komşu bilgisi** satırını bulun. Bu satır, uygulama o düğümün komşu listesini aldığında ya da bağlı düğümünüzde modül açıkken görünür. İstek düğmesi, düğümden taze bir liste ister ve yalnızca bağlı düğümünüzde modül açıkken görünür; çünkü yazılım, kapalı olan bir düğümdeki komşu bilgisini düşürür. Günlük düğmesi, düğümün [Komşu bilgisi günlüğünü](node-metrics#komşu-bilgisi) açar.
 - Her komşu girişi, doğrudan duyulan düğümü ve sinyal kalitesini gösterir.
 - Tüm mesh topolojisini anlamak için birden fazla düğümden gelen komşu verisini birleştirin.
 

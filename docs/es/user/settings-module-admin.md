@@ -249,7 +249,7 @@ Contador de personas que usa las solicitudes de sondeo Wi-Fi y BLE. Cuenta los d
 ### Módulo de mensaje de estado
 
 El mensaje de estado no tiene pantalla de módulo. Se edita junto con el resto de la identidad del nodo, en
-[Ajustes — Radio y usuario](settings-radio-user#user-profile).
+[Ajustes — Radio y usuario](settings-radio-user#perfil-de-usuario).
 
 ### Módulo Baliza de malla
 

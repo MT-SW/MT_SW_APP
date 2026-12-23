@@ -46,7 +46,7 @@ Samotná dĺžka kľúča ikonu nemení: kľúč s 128 bitmi aj kľúč s 256 bi
 4. Nastavte názov kanála a **PSK** a vyberte, či kanál používa uplink a downlink cez MQTT. Pri pomenovaní nového kanála sa za vás vygeneruje čerstvý 256-bitový kľúč; ikona obnovenia vedľa **PSK** vygeneruje ďalší.
 5. Klepnite na **Uložiť**, aby sa editor zavrel. Zmena je zatiaľ len vo vašom telefóne.
 6. Klepnite na **Odoslať** na spodku zoznamu kanálov, aby sa zmeny zapísali do uzla. **Zrušiť** alebo odchod z obrazovky bez klepnutia na **Odoslať** zmeny zahodí.
-7. Voliteľné: zdieľajte kanály s ľuďmi, ktorí potrebujú prístup — pozri [Zdieľanie a import kanálov](#sharing-and-importing-channels).
+7. Voliteľné: zdieľajte kanály s ľuďmi, ktorí potrebujú prístup — pozri [Zdieľanie a import kanálov](#zdieľanie-a-import-kanálov).
 
 Klepnutie na existujúci kanál otvorí rovnaký editor, kde môžete zmeniť názov, PSK, uplink a downlink MQTT a presnosť polohy. Na kanáli, ktorý nie je bezpečne šifrovaný, je **Presná poloha** vypnutá a posuvník presnosti sa zastaví na 15 bitoch. Vo firmvéri 2.7.13 alebo novšom editor obsahuje aj **Stlmiť v rádiu** pre váš vlastný uzol a cez vzdialenú správu. Umlčí bzučiak, LED a upozornenia obrazovky kanála na rádiu a jeho oznámenia vo všetkých aplikáciách pripojených k nemu, okrem kritického upozornenia alebo správy, ktorá sa týka vás. Správa so zvončekovým znakom stále spustí zvonkové upozornenia rádia, ak sú zapnuté. Na karte **Správy** takýto kanál zobrazí ikonu stlmenia a jeho dialóg **Stlmiť oznámenia** uvedie, že je stlmený v rádiu. Zdieľaný kód kanála nikdy nenesie stlmenie a import ponechá stlmenia, ktoré aplikácia naposledy načítala z vášho uzla. Každá úprava na tejto obrazovke — pridanie, úprava, mazanie alebo presúvanie kanála do nového poradia — čaká na **Odoslať** rovnako.
 
@@ -57,7 +57,7 @@ Na obrazovke **Kanály** klepnite na **Zdieľať kanály**, aby sa zobrazil QR k
 - **Nahradiť** prepíše každý kanál na ich uzle vašimi a použije vaše nastavenia LoRa.
 - **Pridať** ponechá ich kanály a nastavenia LoRa a pripojí k nim vaše.
 
-Na telefóne Android s Bluetooth **Tlačiť štítok** v tomto dialógu vytlačí kód ako štítok kanála na tlačiarni štítkov Niimbot D110 alebo B1, rovnako ako sa [kontakt tlačí ako menovka](nodes#printing-a-name-tag). Štítok uvádza prvý kanál, jeho región a predvoľbu a hovorí, či skenovanie pridá kanály alebo ich nahradí. Sada kanálov, ktorej QR kód by bol zo štítka príliš hustý na skenovanie, sa netlačí; na vytlačenie zdieľajte menej kanálov.
+Na telefóne Android s Bluetooth **Tlačiť štítok** v tomto dialógu vytlačí kód ako štítok kanála na tlačiarni štítkov Niimbot D110 alebo B1, rovnako ako sa [kontakt tlačí ako menovka](nodes#tlač-menovky). Štítok uvádza prvý kanál, jeho región a predvoľbu a hovorí, či skenovanie pridá kanály alebo ich nahradí. Sada kanálov, ktorej QR kód by bol zo štítka príliš hustý na skenovanie, sa netlačí; na vytlačenie zdieľajte menej kanálov.
 
 Na prevzatie cudzích kanálov použite tlačidlo importu na tej istej obrazovke: **Skenovať QR kód zdieľaných kanálov**, **Zadať URL zdieľaných kanálov** alebo na telefóne s NFC **Skenovať zdieľané kanály cez NFC**. Dialóg **Importovať kanály** vypíše prichádzajúce kanály. Kód vytvorený s **Nahradiť** sa otvorí s vybraným **Nahradiť**, kód vytvorený s **Pridať** ponúka len **Pridať**, a ovládanie **Nahradiť** a **Pridať** iba vyberá režim: na vašom uzle sa nič nezmení, kým neklepnete na **Nahradiť kanály** alebo **Pridať kanály**. Kanál, ktorý preposiela správy do alebo z MQTT alebo zdieľa vašu polohu, to uvedie na svojom riadku.
 
@@ -104,7 +104,7 @@ Karta **Správy** vypisuje vaše konverzácie. Každý riadok ukazuje, čo potre
 
 - **Neodoslané koncepty ostávajú.** Napíšte niečo do konverzácie a odídite bez odoslania; text tam bude, keď sa vrátite. Riadok ho zobrazí ako `Koncept: …` namiesto poslednej správy — neodoslaný koncept je to, na čo riadok čaká *od vás*.
 - **Odznak neprečítaného.** Počet sa zobrazí na riadku, kým konverzáciu neotvoríte.
-- **Potiahnite doprava pre stlmenie** (znovu potiahnite pre zrušenie) a **potiahnite doľava pre zmazanie**. Potiahnutie stlmí, kým ho nezrušíte. Zmazanie sa najprv opýta; stlmenie zobrazí lištu s **Späť**. Tieto stlmenia sú telefónu; kanál stlmený v rádiu zostane stlmený, kým nevypnete **Stlmiť v rádiu** v [editore kanála](#adding-a-channel).
+- **Potiahnite doprava pre stlmenie** (znovu potiahnite pre zrušenie) a **potiahnite doľava pre zmazanie**. Potiahnutie stlmí, kým ho nezrušíte. Zmazanie sa najprv opýta; stlmenie zobrazí lištu s **Späť**. Tieto stlmenia sú telefónu; kanál stlmený v rádiu zostane stlmený, kým nevypnete **Stlmiť v rádiu** v [editore kanála](#pridanie-kanála).
 - **Podržte dotykom, aby ste vybrali** jednu alebo viac konverzácií a potom v paneli akcií ich **pripnete**, **označíte ako neprečítané**, stlmíte alebo zmažete naraz. Stlmenie v paneli akcií otvorí **Stlmiť oznámenia**, kde vyberiete **8 hodín**, **1 týždeň** alebo **Navždy**, alebo **Zrušiť stlmenie**. Keď sú všetky vybrané konverzácie už pripnuté, **Pripnúť** sa zmení na **Odopnúť**. Pripnuté konverzácie majú značku špendlíka a stúpajú na vrch **svojej vlastnej sekcie**.
 - **Ikona (i) na vrchu zoznamu** otvorí krátky návod: čo robí klepnutie, podržanie dotykom a potiahnutie, ako stlmiť a čo znamenajú štítky doručenia.
 - **Dĺžky stlmenia sú všade rovnaké:** 1 hodina, 24 hodín, 2 dni, 1 týždeň, 2 týždne, 1 mesiac alebo navždy (súkromné chaty, kanály a zariadenie na kanáli). Staršie 8-hodinové stlmenia fungujú, kým nevypršia. Stlmené správy sa aj tak ukladajú; vypnuté sú len oznámenia a zvuk.
@@ -128,7 +128,7 @@ Stavový štítok sa zobrazí pod **vašimi vlastnými** odchádzajúcimi správ
 | Preposlané, príjemcom nepotvrdené | Pri priamej správe, zobrazené vo výstražnej farbe — správa bola preposlaná, ale ešte neprišlo žiadne potvrdenie |
 | Smerovanie cez reťaz SF++… | Smerovaná alebo ukladaná reťazcom Store & Forward Plus Plus |
 | Potvrdené na reťazi SF++ | Doručenie potvrdené cez reťaz SF++ |
-| Chyba | Doručenie zlyhalo — klepnite na stav a zistíte konkrétny dôvod (pozri [Chyby doručenia](#delivery-errors)) |
+| Chyba | Doručenie zlyhalo — klepnite na stav a zistíte konkrétny dôvod (pozri [Chyby doručenia](#chyby-doručenia)) |
 
 Klepnite na stav pod ľubovoľnou správou, ktorú ste odoslali, a otvorte jej podrobnosti doručenia. Pri neúspešnej správe alebo pri priamej správe označenej **Preposlané, príjemcom nepotvrdené** vyberte **Odoslať znova**, aby sa poslala znova. Správa si zachová svoje miesto v konverzácii a jej stav začne odznova. **Odoslať znova** sa neponúka pri **Nesúlad kanála/kľúča** alebo **Správa je príliš veľká na odoslanie**, ktoré druhý pokus nevyrieši, ani v archivovanej konverzácii.
 

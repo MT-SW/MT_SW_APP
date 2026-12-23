@@ -46,7 +46,7 @@ Sama duljina ključa ne mijenja ikonu: ključ od 128 bita i ključ od 256 bita o
 4. Postavite naziv kanala i **PSK**, te odaberite koristi li kanal MQTT uplink i downlink. Pri imenovanju novog kanala aplikacija sama stvara novi ključ od 256 bita; ikona osvježavanja pored **PSK** stvara još jedan.
 5. Dodirnite **Spremi** za zatvaranje uređivača. Promjena je još samo na vašem telefonu.
 6. Dodirnite **Pošalji** na dnu popisa kanala za upis promjena na čvor. **Odustani**, ili napuštanje zaslona bez dodira na **Pošalji**, odbacuje promjene.
-7. Po želji: podijelite kanale s osobama kojima treba pristup — pogledajte [Dijeljenje i uvoz kanala](#sharing-and-importing-channels).
+7. Po želji: podijelite kanale s osobama kojima treba pristup — pogledajte [Dijeljenje i uvoz kanala](#dijeljenje-i-uvoz-kanala).
 
 Dodirom na postojeći kanal otvara se isti uređivač, u kojem možete promijeniti naziv, PSK, MQTT uplink i downlink te preciznost položaja. Na kanalu koji nije sigurno šifriran **Precizna lokacija** je onemogućena, a klizač preciznosti staje na 15 bitova. Na firmveru 2.7.13 ili novijem uređivač ima i **Utišaj na uređaju**, za vaš čvor i daljinsku administraciju. Utišava zvučnik, LED i upozorenja na zaslonu kanala na uređaju te njegove obavijesti u svakoj aplikaciji povezanoj s njim, osim kritičnog upozorenja ili poruke koja vas spominje. Poruka sa znakom zvona i dalje aktivira zvonjava upozorenja uređaja, ako su uključena. Na kartici **Poruke** takav kanal prikazuje ikonu utišavanja, a njegov dijaloški okvir **Utišaj obavijesti** kaže da je utišan na uređaju. Dijeljeni kod kanala nikad ne nosi utišavanje, a uvoz zadržava utišavanja koja je aplikacija zadnji put očitala s vašeg čvora. Svaka izmjena na ovom zaslonu — dodavanje, uređivanje, brisanje ili povlačenje kanala u novi poredak — čeka **Pošalji** na isti način.
 
@@ -57,7 +57,7 @@ Na zaslonu **Kanali** dodirnite **Podijeli kanale** za prikaz QR koda i poveznic
 - **Zamijeni** prepisuje svaki kanal na njihovom čvoru vašima i primjenjuje vaše LoRa postavke.
 - **Dodaj** zadržava njihove kanale i LoRa postavke te dodaje vaše na kraj.
 
-Na Android telefonu s Bluetoothom **Ispiši naljepnicu** u tom dijaloškom okviru ispisuje kod kao naljepnicu kanala na pisaču naljepnica Niimbot D110 ili B1, na isti način na koji se [kontakt ispisuje kao oznaka za ime](nodes#printing-a-name-tag). Naljepnica navodi prvi kanal, njegovu regiju i unaprijed postavku, te kaže dodaje li skeniranje kanale ili ih zamjenjuje. Skup kanala čiji bi QR kod bio pregust za skeniranje s naljepnice ne ispisuje se; podijelite manje kanala da ispišete jedan.
+Na Android telefonu s Bluetoothom **Ispiši naljepnicu** u tom dijaloškom okviru ispisuje kod kao naljepnicu kanala na pisaču naljepnica Niimbot D110 ili B1, na isti način na koji se [kontakt ispisuje kao oznaka za ime](nodes#ispis-oznake-s-imenom). Naljepnica navodi prvi kanal, njegovu regiju i unaprijed postavku, te kaže dodaje li skeniranje kanale ili ih zamjenjuje. Skup kanala čiji bi QR kod bio pregust za skeniranje s naljepnice ne ispisuje se; podijelite manje kanala da ispišete jedan.
 
 Za preuzimanje tuđih kanala koristite gumb za uvoz na istom zaslonu: **Skeniraj QR kod dijeljenih kanala**, **Unesi URL dijeljenih kanala** ili, na telefonu s NFC-om, **Skeniraj dijeljene kanale putem NFC-a**. Dijaloški okvir **Uvezi kanale** navodi dolazne kanale. Kod napravljen s **Zamijeni** otvara se s odabranim **Zamijeni**, kod napravljen s **Dodaj** nudi samo **Dodaj**, a kontrola **Zamijeni** i **Dodaj** samo bira način: na vašem čvoru ništa se ne mijenja dok ne dodirnete **Zamijeni kanale** ili **Dodaj kanale**. Kanal koji prosljeđuje poruke prema MQTT-u ili od njega, ili dijeli vašu lokaciju, to navodi u svom retku.
 
@@ -100,24 +100,34 @@ Na fizičkoj tipkovnici Enter šalje poruku, a Shift+Enter počinje novi red. Ti
 
 ### Upravljanje popisom razgovora
 
-Kartica **Poruke** navodi vaše razgovore. Svaki redak pokazuje ono što trebate na prvi pogled, a na njemu možete odmah djelovati:
+Kartica **Poruke** navodi vaše razgovore. Svaki redak pokazuje ono što trebate na prvi pogled, a
+na njemu možete odmah djelovati:
 
-- **Neposlani nacrti ostaju.** Upišite nešto u razgovor i izađite bez slanja, a tekst je još tu kad se vratite. Redak ga prikazuje kao `Draft: …` umjesto zadnje poruke —
+- **Neposlani nacrti ostaju.** Upišite nešto u razgovor i izađite bez slanja, a tekst je i dalje tu kad se vratite.
+  Redak ga prikazuje kao `Draft: …` umjesto zadnje poruke —
   neposlani nacrt je ono što redak čeka *od vas*.
 - **Značka nepročitanog.** Broj stoji na retku dok ne otvorite razgovor.
-- **Prevucite udesno za utišavanje** (ponovno prevucite za uključivanje) i **prevucite ulijevo za brisanje**. Prevlačenje utišava dok ga ne uključite. Brisanje prvo pita; utišavanje prikazuje traku s **Poništi**. Ta utišavanja su telefonova vlastita; kanal utišan na uređaju ostaje utišan dok ne isključite **Utišaj na uređaju** u
-  [uređivaču kanala](#adding-a-channel).
+- **Prevucite udesno za utišavanje** (ponovno prevucite za uključivanje) i **prevucite ulijevo za brisanje**. Prevlačenje utišava dok ga ne uključite.
+  Brisanje prvo pita; utišavanje prikazuje traku s **Poništi**. Ta utišavanja su telefonova vlastita;
+  kanal utišan na uređaju ostaje utišan dok ne isključite **Utišaj na uređaju** u
+  [uređivaču kanala](#dodavanje-kanala).
 - **Držite dodirom za odabir** jednog ili više razgovora, zatim trakom radnji **prikvačite**,
-  **označite kao nepročitano**, utišajte ili obrišite ih zajedno. Utišavanje na traci radnji otvara **Utišaj obavijesti**, gdje birate
-  **8 sati**, **1 tjedan** ili **Uvijek**, ili **Uključi**. Kad su svi odabrani razgovori već prikvačeni, **Prikvači** postaje **Otkvači**. Prikvačeni razgovori imaju oznaku za prikvačivanje i podižu se na vrh
+  **označite kao nepročitano**, utišajte ili obrišite ih zajedno. Utišavanje na traci radnji otvara **Utišaj obavijesti**,
+  gdje birate **8 sati**, **1 tjedan** ili **Uvijek**, ili **Uključi**. Kad su svi odabrani razgovori već prikvačeni, **Prikvači** postaje **Otkvači**.
+  Prikvačeni razgovori imaju oznaku za prikvačivanje i podižu se na vrh
   **svog odjeljka**.
 - **Ikona (i) na vrhu popisa** otvara kratki vodič: što rade dodir, držanje dodirom i prevlačenje, kako se utišava i što znače oznake dostave.
 - **Duljine utišavanja su iste svugdje:** 1 sat, 24 sata, 2 dana, 1 tjedan, 2 tjedna, 1 mjesec ili zauvijek (privatni razgovori, kanali i uređaj na kanalu). Stariji 8-satni tišine rade dok ne isteknu. Utišane poruke i dalje se spremaju; isključeni su samo obavijesti i zvuk.
-- **Popis je podijeljen na Kanale i Izravne poruke**, svaki sa sklopivim zaglavljem i svaki sortiran neovisno — pa se prikvačena izravna poruka podiže unutar svog odjeljka, a ne iznad odjeljka Kanali.
+- **Popis je podijeljen na Kanale i Izravne poruke**, svaki sa sklopivim zaglavljem i svaki sortiran neovisno —
+  pa se prikvačena izravna poruka podiže unutar svog odjeljka, a ne iznad odjeljka
+  Kanali.
 
 ### Balončići razgovora
 
-Na Androidu 11 i novijem obavijest o poruci može se otvoriti kao plutajući **balončić** koji ostaje iznad svega što radite. Dodirnite ikonu balončića na obavijesti za pretvaranje razgovora u balončić; Android pamti izbor za svaki razgovor, a postavke sustava za balončiće određuju hoće li se uopće nuditi.
+Na Androidu 11 i novijem obavijest o poruci može se otvoriti kao plutajući **balončić** koji
+ostaje iznad svega što radite. Dodirnite ikonu balončića na obavijesti za pretvaranje razgovora u balončić;
+Android pamti izbor za svaki razgovor, a postavke sustava za balončiće određuju hoće li se
+uopće nuditi.
 
 ### Stanja poruke
 
@@ -133,7 +143,7 @@ Oznaka stanja pojavljuje se samo ispod **vaših** odlaznih poruka (dolazne poruk
 | Preneseno, primatelj nije potvrdio | Za izravnu poruku, prikazano u boji upozorenja — poruka je prosljeđena, ali potvrda još nije stigla |
 | Usmjeravanje preko SF++ lanca… | Poruku usmjerava/privremeno sprema lanac Store & Forward Plus Plus |
 | Potvrđeno na SF++ lancu | Dostava potvrđena preko SF++ lanca |
-| Greška | Dostava nije uspjela — dodirnite stanje za određeni razlog (vidi [Greške dostave](#delivery-errors)) |
+| Greška | Dostava nije uspjela — dodirnite stanje za određeni razlog (vidi [Greške dostave](#greške-dostave)) |
 
 Dodirnite stanje ispod bilo koje poruke koju ste poslali za otvaranje detalja dostave. Za neuspjelu poruku ili izravnu poruku označenu **Preneseno, primatelj nije potvrdio**, odaberite **Pošalji ponovno** za ponovno slanje. Poruka zadržava svoje mjesto u razgovoru, a njezino stanje kreće ispočetka. **Pošalji ponovno** se ne nudi za **Kanal/ključ se ne podudara** ili **Poruka je prevelika za slanje**, što drugi pokušaj ne može popraviti, niti u arhiviranom razgovoru.
 
@@ -225,8 +235,9 @@ Upišite `@` dok sastavljate da spomenete čvor — izbornik predlaže odgovaraj
 Reagirajte na poruke emojijem:
 - **Držite dodirom** poruku — ili je dvaput dodirnite — za prikaz trake brze reakcije iznad balončića. Otvaranje trake ne šalje ništa.
 - Traka se čita s lijeva: **Više radnji s porukom** (tri točke), **Više reakcija** (dodaj), zatim vaši najčešće korišteni emoji, najčešći odmah uz gumb dodavanja.
-- Dodirnite emoji na traci za slanje; dodirnite **Više reakcija** za otvaranje punog birača, ili bilo gdje izvan trake za zatvaranje bez slanja.
-  Reakcija je pravi mesh paket, pa odlazi tek kad odaberete emoji.
+- Dodirnite emoji na traci da ga pošaljete; dodirnite **Više reakcija** za otvaranje punog birača, ili bilo gdje izvan
+  trake za odbacivanje bez slanja. Reakcija je pravi mesh paket, pa odlazi
+  tek kad odaberete emoji.
 - Reakcije se pojavljuju ispod balončića poruke
 - Više korisnika može reagirati na istu poruku
 - Reagirajte na vlastite poruke ili na tuđe
@@ -244,15 +255,28 @@ Odgovor je također u listu radnji, do kojeg se dolazi držanjem dodirom pa dodi
 
 ### Razdjelnici dana
 
-Poruke su grupirane po danu. Razdjelnik iznad prve poruke svakog dana glasi **Danas** ili **Jučer** za dva najnovija dana, a za starije sam datum.
+Poruke su grupirane po danu. Razdjelnik iznad prve poruke svakog dana glasi **Danas** ili **Jučer** za dva najnovija dana,
+a za starije sam datum.
 
 ### Skok na najnovije
 
-Pomicanje unatrag kroz razgovor pojavljuje kontrolu za skok na najnovije. Kad poruke stignu dok ste pomaknuti prema gore, imenuje zadnjeg pošiljatelja i dodaje broj ostalih nepročitanih poruka. Taj broj su poruke, a ne osobe: pet nepročitanih od jedne osobe čita se kao njezino ime **+4**.
+Pomicanje unatrag kroz razgovor pojavljuje kontrolu za skok na najnovije. Kad poruke stignu dok ste pomaknuti prema gore,
+imenuje zadnjeg pošiljatelja i dodaje broj ostalih nepročitanih poruka.
+Taj broj su poruke, a ne osobe: pet nepročitanih od jedne osobe
+čita se kao njezino ime **+4**.
 
 ### Radnje s porukom
 
-Držite dodirom ili dvaput dodirnite poruku za otvaranje trake brze reakcije, zatim dodirnite **Više radnji s porukom** (ikona s tri točke na traci) za otvaranje lista radnji. Red emojija ide preko vrha lista — tu žive reakcije. Ispod njega, **Potpisano · provjereno** pojavljuje se na poruci čiji je potpis vaš čvor provjerio prema ključu pošiljatelja, a **Dostava dokazana**, **Dokaz dostave nije uspio** ili **Dokaz dostave nije provjeren** pojavljuje se kad potvrda vaše poruke nosi dokaz dostave. Slijede vremenska oznaka poruke i stanje dostave, a za primljenu poruku čvor koji ju je prosljedio do vas, kao što je **Prosljeđeno preko Grebena (0x5A)**. Nijedan prosljeditelj se ne prikazuje za poruku koju ste čuli izravno od pošiljatelja ili onu koju je vaš čvor dobio preko MQTT-a. Poruka koja je prešla MQTT most, a zatim do vašeg čvora stigla preko LoRa-e, prikazuje svoj zadnji LoRa prosljeditelj, ako vaš čvor ima firmver 2.7.5 ili noviji. Zatim slijede ove radnje:
+Držite dodirom ili dvaput dodirnite poruku za otvaranje trake brze reakcije, zatim dodirnite **Više radnji s porukom**
+(ikona s tri točke na traci) za otvaranje lista radnji. Red emojija ide preko vrha lista — tu žive reakcije. Ispod njega,
+**Potpisano · provjereno** pojavljuje se na poruci čiji je potpis vaš čvor provjerio prema ključu pošiljatelja, a
+**Dostava dokazana**, **Dokaz dostave nije uspio** ili **Dokaz dostave nije provjeren**
+pojavljuje se kad potvrda vaše poruke nosi dokaz dostave. Slijede vremenska oznaka poruke i stanje dostave,
+a za primljenu poruku čvor koji ju je prosljedio do vas, kao što je **Prosljeđeno preko Grebena (0x5A)**.
+Nijedan prosljeditelj se ne prikazuje za poruku koju ste čuli izravno od pošiljatelja ili onu koju je vaš čvor dobio preko MQTT-a.
+Poruka koja je prešla MQTT most, a zatim do vašeg čvora stigla preko LoRa-e,
+prikazuje svoj zadnji LoRa prosljeditelj, ako vaš čvor ima firmver 2.7.5 ili noviji.
+Zatim slijede ove radnje:
 
 - **Odgovori** — citiraj poruku u svom odgovoru
 - **Kopiraj** — kopiraj tekst poruke u međuspremnik
@@ -263,8 +287,11 @@ Držite dodirom ili dvaput dodirnite poruku za otvaranje trake brze reakcije, za
 
 ### Prioritet poruka
 
-Aplikacija šalje svaku poruku koju sastavite istim, zadanim prioritetom — nema razine za hitnost ili upozorenje koju biste birali, a ništa u aplikaciji ne podiže izravnu poruku iznad emitiranja na kanal.
-Eventualno određivanje prioriteta među njima odvija se u firmveru, a ne ovdje. (Aplikacija ipak označava neki vlastiti interni promet, poput administratorskih paketa i paketa traceroutea, kao pouzdan ili u pozadini, ali to nije nešto što kontrolirate iz sastavljača poruka.)
+Aplikacija šalje svaku poruku koju sastavite istim, zadanim prioritetom —
+nema razine za hitnost ili upozorenje koju biste birali, a ništa u aplikaciji ne podiže izravnu poruku
+iznad emitiranja na kanal. Eventualno određivanje prioriteta među njima odvija se u firmveru, a ne ovdje.
+(Aplikacija ipak označava neki vlastiti interni promet, poput administratorskih paketa i paketa traceroutea,
+kao pouzdan ili u pozadini, ali to nije nešto što kontrolirate iz sastavljača poruka.)
 
 ### Ograničenja poruka
 

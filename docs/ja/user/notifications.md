@@ -36,7 +36,7 @@ aliases:
 
 デフォルトでは、ダイレクトメッセージ、アラート、自分のノードからのお知らせは画面にポップアップ表示され、メッシュの招待とサービスの通知は音を鳴らさずに届き、それ以外は音が鳴ります。カテゴリーに加えた変更は Android が保持し、アプリが元に戻すことはできません。
 
-アラートの通知では、アラーム音が鳴ります。サイレントモードでも通知させるには、カテゴリーを開いてサイレントモードの無視を許可します。これは、セットアップ中に[はじめに](onboarding#critical-alerts-permission)で案内される手順です。
+アラートの通知では、アラーム音が鳴ります。サイレントモードでも通知させるには、カテゴリーを開いてサイレントモードの無視を許可します。これは、セットアップ中に[はじめに](onboarding#重要なアラートの権限)で案内される手順です。
 
 New nodes share one notification, which counts them and lists the newest five. It alerts at most once every 15 minutes and updates without a sound in between.
 
@@ -44,7 +44,7 @@ MT_SW がバックグラウンドで接続している間は、サービスの�
 
 On a TV the app disconnects from your node when you leave it, once any firmware update or preset scan has finished, and reconnects when you open it again.
 
-> ℹ️ **注意：** デスクトップ版のアプリには、通知カテゴリーはありません。代わりに、アプリ自体の設定で通知を切り替えます。[通知の設定](desktop#notification-preferences)を参照してください。
+> ℹ️ **注意：** デスクトップ版のアプリには、通知カテゴリーはありません。代わりに、アプリ自体の設定で通知を切り替えます。[通知の設定](desktop#通知の設定)を参照してください。
 
 ## メッセージが通知されるとき
 
@@ -64,7 +64,7 @@ On a TV the app disconnects from your node when you leave it, once any firmware 
 - 「**既読にする**」は、会話の未読の数を消して、通知を閉じます。
 - **👍** は、最新のメッセージに「いいね」のリアクションをします。
 
-Android 11 以降では、メッセージの通知をフローティングのバブルとして開くこともできます。[会話のバブル](messages-and-channels#conversation-bubbles)を参照してください。
+Android 11 以降では、メッセージの通知をフローティングのバブルとして開くこともできます。[会話のバブル](messages-and-channels#会話のバブル)を参照してください。
 
 ## ウォッチで
 

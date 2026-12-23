@@ -17,7 +17,7 @@ Kun jokin toimii väärin, sovelluksen vianetsintälokit ovat yksittäin hyödyl
 
 Avaa **Vianetsintäpaneeli** kohdasta **Asetukset → Lisäasetukset → Vianetsintäpaneeli**.
 
-Jos teet ilmoituksen, vie lokit (katso [Vienti](#exporting)) ja liitä `.txt`-tiedosto ilmoitukseesi: raportoi MT_SW:n virheet kohdasta **Asetukset → Ilmoita virheestä tai ideasta** (Discord, ryhmät ja mesh); Meshtastic-Android-ongelmaseurantaan [Meshtastic-Android-ongelmat](https://github.com/meshtastic/Meshtastic-Android/issues) voi ilmoittaa vain silloin, kun virhe esiintyy myös alkuperäisessä sovelluksessa. Lokitallenne, joka kattaa hetken, jolloin ongelma tapahtui, muuttaa "ei toimi" -ilmoituksen asiaksi, jonka kehittäjä voi oikeasti jäljittää.
+Jos teet ilmoituksen, vie lokit (katso [Vienti](#vienti)) ja liitä `.txt`-tiedosto ilmoitukseesi: raportoi MT_SW:n virheet kohdasta **Asetukset → Ilmoita virheestä tai ideasta** (Discord, ryhmät ja mesh); Meshtastic-Android-ongelmaseurantaan [Meshtastic-Android-ongelmat](https://github.com/meshtastic/Meshtastic-Android/issues) voi ilmoittaa vain silloin, kun virhe esiintyy myös alkuperäisessä sovelluksessa. Lokitallenne, joka kattaa hetken, jolloin ongelma tapahtui, muuttaa "ei toimi" -ilmoituksen asiaksi, jonka kehittäjä voi oikeasti jäljittää.
 
 ## Kaksi välilehteä
 
@@ -26,7 +26,7 @@ Vianetsintäpaneelissa on neljä välilehteä (**Laitelokit** on MT_SW:n lisäys
 - **Paketit** — solmusi lähettämät ja vastaanottamat dekoodatut mesh-liikenteen paketit (protokollatason viestit). Hyödyllinen mesh- ja reititysongelmien selvittämiseen.
 - **Sovelluslokit** — sovelluksen oma diagnostiikkaloki (Android *logcat*), mukaan lukien varoitukset, virheet ja pinojäljet itse sovelluksesta. Tämä on yleensä se, mitä virheilmoitus tarvitsee.
 - **Laitelokit** — radion itsensä lähettämät reaaliaikaiset lokit (sama kuin sen sarjaportissa), haulla, tasovärein ja viennillä. Ota ensin käyttöön „Vianetsintälokit” laitteen tietoturva-asetuksista. Bluetoothin yli se toimii minkä tahansa laiteohjelmiston kanssa; Wi-Fi:n ja USB:n yli vain MT_SW-laiteohjelmistolla.
-- **Peili** — yhdistetyn solmun näytön reaaliaikainen näkymä kaukosäätimillä; katso [Peili](#mirror).
+- **Peili** — yhdistetyn solmun näytön reaaliaikainen näkymä kaukosäätimillä; katso [Peili](#peili).
 
 Välilehdillä **Paketit** ja **Sovelluslokit** on kummallakin oma **vienti**-painike ja oma tiedosto, joten voit ottaa kumman tahansa tarvitset — tai molemmat.
 

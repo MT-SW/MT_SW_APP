@@ -93,7 +93,7 @@ Questo conta soprattutto per le notifiche. Se le rifiuti durante la configurazio
 
 ## Dopo la configurazione
 
-Dopo aver concesso i permessi, l'app apre la schermata principale. La tua prima azione dovrebbe essere collegarti a un nodo della mesh — vedi [Connessioni](connections) per le istruzioni dettagliate. Un nodo che non ha ancora una regione LoRa apre una configurazione guidata la prima volta che lo colleghi — vedi [Dopo il primo collegamento](connections#after-your-first-connection).
+Dopo aver concesso i permessi, l'app apre la schermata principale. La tua prima azione dovrebbe essere collegarti a un nodo della mesh — vedi [Connessioni](connections) per le istruzioni dettagliate. Un nodo che non ha ancora una regione LoRa apre una configurazione guidata la prima volta che lo colleghi — vedi [Dopo il primo collegamento](connections#dopo-la-prima-connessione).
 
 > 💡 **Suggerimento:** Se hai saltato qualche permesso durante la configurazione, apri la sezione **Permessi** delle **Impostazioni** nell'app. Ogni permesso è elencato lì con il suo stato attuale e un modo per tornarci — compreso quello delle notifiche, che il sistema non chiederà di nuovo da solo.
 

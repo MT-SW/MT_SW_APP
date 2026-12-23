@@ -46,7 +46,7 @@ Tuetut ympäristöanturit:
 | Sensor   | Metrijärjestelmä                                   | Viestit                                                                                                                                                                                                                    |
 | -------- | -------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | BME680   | Kaasuvastus ja IAQ                                 | Haihtuvat orgaaniset yhdisteet                                                                                                                                                                                             |
-| PMSA003I | PM1.0, PM2.5, PM10 | Katso [Ilmanlaatumittaukset](#air-quality-metrics)                                                                                                                                                                         |
+| PMSA003I | PM1.0, PM2.5, PM10 | Katso [Ilmanlaatumittaukset](#ilmanlaatumittarit)                                                                                                                                                                         |
 | SEN55    | PM, VOC, NOx, Temp, Humidity                       | Monianturi. Its VOC and NOx indexes show as cards and chart series                                                                                                                                         |
 | SEN6x    | PM, CO₂, Temp, Humidity                            | Its status register is always exported; when it reports a fault (fan, RH&T, gas, CO₂, HCHO or PM), the fault names appear as a Sensor Status card and on each Air Quality log entry |
 
@@ -130,7 +130,7 @@ Hiukkas- tai CO₂-antureilla varustetut radiot raportoivat ilmanlaatutietoja:
 
 Myös CO₂ anturit, kuten SCD4x, ilmoittavat oman lämpötilansa ja ilmankosteutensa, jotka näytetään edellä olevien mittausten yhteydessä. PM2.5-historiasta sovellus laskee lisäksi **EPA NowCast AQI** -arvon.
 
-CO₂-arvo on värikoodattu vakavuuden mukaan (Hyvä → Tunkkainen → Huono → Epäturvallinen → Evakuoi). Katso [Radion mittarit — Ilmanlaatu](node-metrics#air-quality-metrics), josta löytyvät tarkat ppm-arvot, värit ja AQI-luokituksen tiedot.
+CO₂-arvo on värikoodattu vakavuuden mukaan (Hyvä → Tunkkainen → Huono → Epäturvallinen → Evakuoi). Katso [Radion mittarit — Ilmanlaatu](node-metrics#ilmanlaatumittarit), josta löytyvät tarkat ppm-arvot, värit ja AQI-luokituksen tiedot.
 
 Ilmanlaatutiedot voidaan näyttää tietokortteina radion tietonäytössä, esittää kaavioina ajan kuluessa ja viedä CSV-tiedostoon.
 

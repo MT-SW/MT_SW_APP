@@ -39,15 +39,15 @@ Sur iPhone/iPad, cette ligne s'appelle **Notifications (dans les réglages de l'
 
 Par défaut, les messages directs, les alertes et les avis de votre nœud s'affichent à l'écran, les invitations au mesh et la notification de service arrivent sans son, et les autres émettent un son. Android conserve ce que vous modifiez pour une catégorie, et l'application ne peut pas le rétablir.
 
-Les notifications d'alerte jouent un son d'alarme. Pour qu'elles passent aussi le mode Ne pas déranger, ouvrez la catégorie et autorisez-la à passer outre le mode Ne pas déranger, étape que propose [Mise en route](onboarding#critical-alerts-permission) pendant la configuration.
+Les notifications d'alerte jouent un son d'alarme. Pour qu'elles passent aussi le mode Ne pas déranger, ouvrez la catégorie et autorisez-la à passer outre le mode Ne pas déranger, étape que propose [Mise en route](onboarding#alertes-critiques) pendant la configuration.
 
 Les nouveaux nœuds partagent une seule notification, qui les compte et affiche les cinq plus récents. Elle ne vous alerte qu'au maximum toutes les 15 minutes et se met à jour sans son entre-temps.
 
-La notification de service reste dans le volet tant que MT_SW est connecté en arrière-plan. Elle indique l'état de la connexion, et affiche aussi la progression pendant une mise à jour du micrologiciel ou une recherche de préréglages. Sur Android 16 et plus récent, vous pouvez la transformer en une [notification adaptative](connections#adaptive-notifications) qui affiche votre mesh ou un seul nœud dans la barre d'état.
+La notification de service reste dans le volet tant que MT_SW est connecté en arrière-plan. Elle indique l'état de la connexion, et affiche aussi la progression pendant une mise à jour du micrologiciel ou une recherche de préréglages. Sur Android 16 et plus récent, vous pouvez la transformer en une [notification adaptative](connections#notifications-adaptatives) qui affiche votre mesh ou un seul nœud dans la barre d'état.
 
 Sur un téléviseur, l'application se déconnecte de votre nœud quand vous la quittez, une fois la mise à jour du micrologiciel ou la recherche de préréglages terminée, et se reconnecte lorsque vous la rouvrez.
 
-> ℹ️ **Remarque :** L'application Bureau n'a pas de catégories de notifications. Elle règle les notifications depuis ses propres réglages, décrits dans [Préférences de notification](desktop#notification-preferences).
+> ℹ️ **Remarque :** L'application Bureau n'a pas de catégories de notifications. Elle règle les notifications depuis ses propres réglages, décrits dans [Préférences de notification](desktop#préférences-de-notification).
 
 ## Quand un message vous notifie
 
@@ -67,7 +67,7 @@ Une notification de message propose trois actions :
 - **Marquer comme lu** efface le nombre de messages non lus de la conversation et ferme la notification.
 - **👍** réagit au message le plus récent avec un pouce levé.
 
-Sur Android 11 et plus récent, une notification de message peut aussi s'ouvrir sous forme de bulle flottante, décrite dans [Bulles de conversation](messages-and-channels#conversation-bubbles).
+Sur Android 11 et plus récent, une notification de message peut aussi s'ouvrir sous forme de bulle flottante, décrite dans [Bulles de conversation](messages-and-channels#bulles-de-conversation).
 
 ## Sur une montre
 

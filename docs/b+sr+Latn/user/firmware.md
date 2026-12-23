@@ -196,7 +196,7 @@ Pre početka isključite USB kabl. Sa priključenim kablom novi pokretač se poj
 
 Aplikacija šalje novi pokretač preko Bluetooth-a, zatim instalira vašu datoteku ili originalno izdanje, jer upisivanje pokretača briše firmver. Celo ažuriranje traje oko 10 minuta. Posle toga red **Pokretač** prikazuje najnovije izdanje.
 
-Pre upisivanja aplikacija proverava preuzimanje i iz pokretača čita naziv ploče. Ako paket ne prođe proveru, ništa se ne upisuje. Preko Bluetooth-a ažuriranje radi samo na pokretaču koji koristi Legacy DFU. Na bilo kom drugom ažuriranje se zaustavlja bez upisivanja, a aplikacija pokušava da vrati čvor na njegov firmver. Ako ostane u režimu ažuriranja, vidite [Ažuriranje zaglavilo](#update-stuck). Ako pokretač navodi drugu ploču ili nijednu, ništa se ne upisuje i čvor se ponovo pokreće u svom firmveru.
+Pre upisivanja aplikacija proverava preuzimanje i iz pokretača čita naziv ploče. Ako paket ne prođe proveru, ništa se ne upisuje. Preko Bluetooth-a ažuriranje radi samo na pokretaču koji koristi Legacy DFU. Na bilo kom drugom ažuriranje se zaustavlja bez upisivanja, a aplikacija pokušava da vrati čvor na njegov firmver. Ako ostane u režimu ažuriranja, vidite [Ažuriranje zaglavilo](#ažuriranje-zaglavilo). Ako pokretač navodi drugu ploču ili nijednu, ništa se ne upisuje i čvor se ponovo pokreće u svom firmveru.
 
 Čvor koji se ne vrati preko Bluetooth-a posle upisivanja pokretača može se dovršiti na bilo koji način: instalirajte firmver sa njegovog diska za ažuriranje preko USB-a, ili ga isključite, resetujte i koristite **Nastavi ažuriranje firmvera** na kartici **Poveži**.
 

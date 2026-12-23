@@ -145,8 +145,8 @@ cd Meshtastic-Android
 
 - 電腦版不提供離線底圖下載與本機 `.mbtiles` 壓縮檔。離線地形則可用，請參閱[地圖與路標](map-and-waypoints)。
 - `.kml`/`.kmz`/GeoJSON 圖層匯入可用，請參閱
-  [地圖與路標](map-and-waypoints#map-layers)。自訂網路圖塊來源同樣可用，請參閱
-  [地圖與路標](map-and-waypoints#adding-your-own-tile-source)。
+  [地圖與路標](map-and-waypoints#地圖圖層)。自訂網路圖塊來源同樣可用，請參閱
+  [地圖與路標](map-and-waypoints#新增您自己的圖塊來源)。
 - USB 維護流程（nRF52/RP2040 原廠清除與開機載入程式升級）僅限 Android，電腦版不提供此功能。請改用[網頁燒錄工具](https://flasher.meshtastic.org)
 - 部分 Android 專屬功能（小工具、特定的通知頻道）無法使用
 - 在低規格硬體上執行 Compose Desktop 時，效能可能有所不同。應用程式的堆積最多可使用機器 RAM 的 90%（助理的模型與地圖需要空間）；JVM 只會取用它實際需要的部分

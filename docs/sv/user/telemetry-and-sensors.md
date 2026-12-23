@@ -46,7 +46,7 @@ Stödda miljösensorer:
 | Sensor | Mätvärde | Anmärkning |
 |--------|--------|-------|
 | BME680 | Gasmotstånd / IAQ | Flyktiga organiska ämnen |
-| PMSA003I | PM1.0, PM2.5, PM10 | Se [Mätvärden för luftkvalitet](#air-quality-metrics) |
+| PMSA003I | PM1.0, PM2.5, PM10 | Se [Mätvärden för luftkvalitet](#mätvärden-för-luftkvalitet) |
 | SEN55 | PM, VOC, NOx, temp, luftfuktighet | Flersensor. Dess index för VOC och NOx visas som kort och diagramserier |
 | SEN6x | PM, CO₂, temp, luftfuktighet | Dess statusregister exporteras alltid; när det rapporterar ett fel (fläkt, RH&T, gas, CO₂, HCHO eller PM) visas felnamnen som ett kort för Sensorstatus och på varje loggpost för luftkvalitet |
 
@@ -132,7 +132,7 @@ Noder med partikel- eller CO₂-sensorer rapporterar data om luftkvalitet:
 
 CO₂-sensorer som SCD4x rapporterar också sin egen temperatur och luftfuktighet, som visas bredvid avläsningarna ovan. Från historik för PM2.5 härleder appen dessutom ett värde för **EPA NowCast AQI**.
 
-CO₂-avläsningen färgkodas efter allvarlighetsgrad (Bra → Instängt → Dåligt → Osäkert → Utrymm). Se [Nodmätvärden — Luftkvalitet](node-metrics#air-quality-metrics) för de exakta ppm-intervallen, färgerna och AQI-detaljerna.
+CO₂-avläsningen färgkodas efter allvarlighetsgrad (Bra → Instängt → Dåligt → Osäkert → Utrymm). Se [Nodmätvärden — Luftkvalitet](node-metrics#luftkvalitetsmätvärden) för de exakta ppm-intervallen, färgerna och AQI-detaljerna.
 
 Luftkvalitetsdata kan visas som informationskort på nodens detaljskärm, ritas som diagram över tid och exporteras till CSV.
 

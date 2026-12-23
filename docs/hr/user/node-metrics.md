@@ -194,7 +194,7 @@ Gumb s grafikonom na retku **Položaj** otvara povijest položaja čvora: njegov
 
 ## Informacije o susjedima
 
-Prikazuje koje čvorove dani čvor može izravno čuti, što je korisno za razumijevanje topologije mreže. Redak **Informacije o susjedima** pojavljuje se kad je popis susjeda tog čvora stigao do aplikacije ili dok je modul uključen za Vaš povezani čvor. Njegov dnevnik crta broj susjeda i prosječni SNR svakog izvještaja te navodi svaki izvještaj i svaki zahtjev na koji nije bilo odgovora. Pogledajte [Otkrivanje lokalne mreže](discovery#neighbor-info) za uključivanje modula.
+Prikazuje koje čvorove dani čvor može izravno čuti, što je korisno za razumijevanje topologije mreže. Redak **Informacije o susjedima** pojavljuje se kad je popis susjeda tog čvora stigao do aplikacije ili dok je modul uključen za Vaš povezani čvor. Njegov dnevnik crta broj susjeda i prosječni SNR svakog izvještaja te navodi svaki izvještaj i svaki zahtjev na koji nije bilo odgovora. Pogledajte [Otkrivanje lokalne mreže](discovery#informacije-o-susjedima) za uključivanje modula.
 
 ## Mjerenja hosta
 

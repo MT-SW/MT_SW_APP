@@ -93,7 +93,7 @@ Ovo je najvažnije za obaveštenja. Ako ih odbacite tokom podešavanja, ovaj red
 
 ## Posle podešavanja
 
-Nakon što odobrite dozvole, aplikacija otvara glavni interfejs. Vaša prva radnja treba da bude povezivanje sa čvorom mreže — vidite [Veze](connections) za detaljna uputstva. Čvor koji još nema LoRa region pri prvom povezivanju otvara vođeno podešavanje — vidite [Posle prvog povezivanja](connections#after-your-first-connection).
+Nakon što odobrite dozvole, aplikacija otvara glavni interfejs. Vaša prva radnja treba da bude povezivanje sa čvorom mreže — vidite [Veze](connections) za detaljna uputstva. Čvor koji još nema LoRa region pri prvom povezivanju otvara vođeno podešavanje — vidite [Posle prvog povezivanja](connections#posle-prve-veze).
 
 > 💡 **Savet:** Ako ste preskočili neke dozvole tokom podešavanja, otvorite odeljak **Dozvole** na ekranu **Podešavanja** u aplikaciji. Sve dozvole tokom rada su navedene tamo sa svojim trenutnim stanjem i načinom da se vratite na njih — uključujući obaveštenja, za koja sistem sam neće ponovo tražiti dozvolu.
 

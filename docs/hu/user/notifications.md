@@ -39,15 +39,15 @@ iPhone/iPad-en ez a sor **Értesítések (iPhone-beállításokban)** néven sze
 
 Alapból a közvetlen üzenetek, a riasztások és a csomópontodtól érkező értesítések felugranak a képernyőn, a mesh-meghívók és a szolgáltatási értesítés hang nélkül érkezik, a többi pedig hangot ad. Az Android megjegyzi, amit egy kategórián változtatsz, az alkalmazás pedig nem tudja visszaállítani.
 
-A riasztás értesítések riasztóhangot játszanak. Ha a „Ne zavarjanak” módban is át akarod engedni őket, nyisd meg a kategóriát, és engedélyezd, hogy felülírja a „Ne zavarjanak” módot — ezt a lépést a beállításnál a [Első lépések](onboarding#critical-alerts-permission) ajánlja fel.
+A riasztás értesítések riasztóhangot játszanak. Ha a „Ne zavarjanak” módban is át akarod engedni őket, nyisd meg a kategóriát, és engedélyezd, hogy felülírja a „Ne zavarjanak” módot — ezt a lépést a beállításnál a [Első lépések](onboarding#kritikus-riasztások-engedélye) ajánlja fel.
 
 Az új csomópontok egyetlen közös értesítést kapnak, amely megszámolja őket, és az legfrissebb ötöt listázza. Legfeljebb 15 percenként egyszer riaszt, a köztes frissítések hang nélkül jönnek.
 
-A szolgáltatási értesítés a sávban marad, amíg az MT_SW a háttérben csatlakoztatva van. Mutatja a kapcsolat állapotát, és a folyamatot is, amíg firmware-frissítés vagy előbeállítás-keresés fut. Android 16-tól kezdve [adaptív értesítéssé](connections#adaptive-notifications) alakíthatod, amely a meshedet vagy egy csomópontot mutatja az állapotsávban.
+A szolgáltatási értesítés a sávban marad, amíg az MT_SW a háttérben csatlakoztatva van. Mutatja a kapcsolat állapotát, és a folyamatot is, amíg firmware-frissítés vagy előbeállítás-keresés fut. Android 16-tól kezdve [adaptív értesítéssé](connections#adaptív-értesítések) alakíthatod, amely a meshedet vagy egy csomópontot mutatja az állapotsávban.
 
 TV-n az alkalmazás kilépéskor lekapcsolódik a csomópontodról, miután bármilyen firmware-frissítés vagy előbeállítás-keresés befejeződött, és amikor újra megnyitod, újracsatlakozik.
 
-> ℹ️ **Megjegyzés:** Az asztali alkalmazásnak nincsenek értesítési kategóriái. Helyette a saját beállításaiból kapcsolja az értesítéseket, amit a [Értesítési beállítások](desktop#notification-preferences) fejezet ír le.
+> ℹ️ **Megjegyzés:** Az asztali alkalmazásnak nincsenek értesítési kategóriái. Helyette a saját beállításaiból kapcsolja az értesítéseket, amit a [Értesítési beállítások](desktop#értesítési-beállítások) fejezet ír le.
 
 ## Amikor egy üzenet értesít
 
@@ -67,7 +67,7 @@ Az üzenetértesítésnek három művelete van:
 - **Olvasottnak jelölés** törli a beszélgetés olvasatlan számlálóját, és elveti az értesítést.
 - **👍** a legújabb üzenetre hüvelykujjas reakciót ad.
 
-Android 11-től kezdve egy üzenetértesítés lebegő buborékként is megnyitható, amelyet a [Beszélgetési buborékok](messages-and-channels#conversation-bubbles) ír le.
+Android 11-től kezdve egy üzenetértesítés lebegő buborékként is megnyitható, amelyet a [Beszélgetési buborékok](messages-and-channels#beszélgetési-buborékok) ír le.
 
 ## Órán
 

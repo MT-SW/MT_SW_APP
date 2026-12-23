@@ -17,7 +17,7 @@ Kad nešto ne radi kako treba, dnevnici za otklanjanje grešaka aplikacije su na
 
 Otvorite **Panel za otklanjanje grešaka** iz **Postavke → Napredno → Panel za otklanjanje grešaka**.
 
-Ako šaljete prijavu problema, izvezite svoje dnevnike (vidi [Izvoz](#exporting)) i priložite datoteku `.txt` uz prijavu: greške MT_SW prijavljujte preko **Postavke → Prijavi grešku ili ideju** (naš Discord, grupe i mesh); samo ako se greška javlja i u izvornoj aplikaciji, možete je prijaviti na [popisu problema Meshtastic-Android](https://github.com/meshtastic/Meshtastic-Android/issues). Snimka dnevnika koja obuhvaća trenutak kad se problem dogodio pretvara "ne radi" u nešto što programer stvarno može pratiti.
+Ako šaljete prijavu problema, izvezite svoje dnevnike (vidi [Izvoz](#izvoz)) i priložite datoteku `.txt` uz prijavu: greške MT_SW prijavljujte preko **Postavke → Prijavi grešku ili ideju** (naš Discord, grupe i mesh); samo ako se greška javlja i u izvornoj aplikaciji, možete je prijaviti na [popisu problema Meshtastic-Android](https://github.com/meshtastic/Meshtastic-Android/issues). Snimka dnevnika koja obuhvaća trenutak kad se problem dogodio pretvara "ne radi" u nešto što programer stvarno može pratiti.
 
 ## Dvije kartice
 
@@ -26,7 +26,7 @@ Panel za otklanjanje grešaka ima četiri kartice (**Dnevnici uređaja** su doda
 - **Paketi** — dekodirani mesh promet koji je vaš čvor poslao i primio (poruke na razini protokola). Korisno za dijagnozu ponašanja mesh mreže i usmjeravanja.
 - **Dnevnici aplikacije** — vlastiti dijagnostički dnevnik aplikacije (Android *logcat*), uključujući upozorenja, greške i tragove poziva same aplikacije. Obično ovo treba prijava greške.
 - **Dnevnici uređaja** — uživo dnevnici koje šalje sam uređaj (isto kao na njegovom serijskom priključku), uz pretraživanje, boje razina i izvoz. Prvo uključite "Dnevnike za otklanjanje grešaka" u sigurnosnim postavkama uređaja. Preko Bluetootha radi s bilo kojim firmverom; preko Wi-Fi-ja i USB-a samo s MT_SW firmverom.
-- **Zrcalo** — prikaz uživo zaslona povezanog čvora s daljinskim upravljanjem; vidi [Zrcalo](#mirror).
+- **Zrcalo** — prikaz uživo zaslona povezanog čvora s daljinskim upravljanjem; vidi [Zrcalo](#zrcalo).
 
 Kartice **Paketi** i **Dnevnici aplikacije** imaju svaka svoj gumb **izvoz** i stvaraju svoju datoteku, pa uzmete onu koja vam treba — ili obje.
 

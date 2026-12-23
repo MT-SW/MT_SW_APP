@@ -145,8 +145,8 @@ Zahteve:
 
 - Prenosi brezpovezavnih osnovnih zemljevidov in lokalni arhivi `.mbtiles` na namizju niso na voljo. Brezpovezavni teren je na voljo — glejte [Zemljevid in točke poti](map-and-waypoints).
 - Uvoz plasti `.kml`/`.kmz`/GeoJSON deluje — glejte
-  [Zemljevid in točke poti](map-and-waypoints#map-layers). Lastni omrežni viri ploščic delujejo
-  prav tako — glejte [Zemljevid in točke poti](map-and-waypoints#adding-your-own-tile-source)
+  [Zemljevid in točke poti](map-and-waypoints#plasti-zemljevida). Lastni omrežni viri ploščic delujejo
+  prav tako — glejte [Zemljevid in točke poti](map-and-waypoints#dodajanje-lastnega-vira-ploščic)
 - Postopek vzdrževanja prek USB — tovarniško brisanje nRF52/RP2040 in nadgradnja zagonskega nalagalnika — je samo na Androidu, namizna aplikacija ga ne ponuja. Namesto tega uporabite [spletni flasher](https://flasher.meshtastic.org)
 - Nekatere funkcije, značilne za Android (pripomočki, posebni kanali obvestil), niso na voljo
 - Zmogljivost je lahko na šibkejši strojni opremi s Compose Desktop drugačna. Aplikacija lahko za svoj heap porabi do 90 % pomnilnika RAM računalnika (model pomočnika in zemljevidi potrebujejo prostor); JVM vzame samo tisto, kar dejansko uporablja

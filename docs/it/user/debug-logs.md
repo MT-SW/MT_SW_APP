@@ -17,7 +17,7 @@ Quando qualcosa non funziona, i log di debug dell'app sono la cosa più utile da
 
 Apri il **Pannello di debug** da **Impostazioni → Avanzate → Pannello di debug**.
 
-Se stai inviando una segnalazione, esporta i tuoi log (vedi [Esportazione](#exporting)) e allega il file `.txt` alla segnalazione: segnala i bug di MT_SW tramite **Impostazioni → Segnala un errore o un'idea** (il nostro Discord, i gruppi e la mesh); solo quando il bug accade anche nell'app originale puoi segnalarlo sul [tracker dei problemi di Meshtastic-Android](https://github.com/meshtastic/Meshtastic-Android/issues). Una registrazione dei log che copre il momento in cui è successo il problema trasforma "non funziona" in qualcosa che uno sviluppatore può davvero rintracciare.
+Se stai inviando una segnalazione, esporta i tuoi log (vedi [Esportazione](#esportazione)) e allega il file `.txt` alla segnalazione: segnala i bug di MT_SW tramite **Impostazioni → Segnala un errore o un'idea** (il nostro Discord, i gruppi e la mesh); solo quando il bug accade anche nell'app originale puoi segnalarlo sul [tracker dei problemi di Meshtastic-Android](https://github.com/meshtastic/Meshtastic-Android/issues). Una registrazione dei log che copre il momento in cui è successo il problema trasforma "non funziona" in qualcosa che uno sviluppatore può davvero rintracciare.
 
 ## Le due schede
 
@@ -26,7 +26,7 @@ Il Pannello di debug ha quattro schede (**Log del dispositivo** è un'aggiunta d
 - **Pacchetti** — il traffico della mesh decodificato che il tuo nodo ha inviato e ricevuto (messaggi a livello di protocollo). Utile per diagnosticare il comportamento della mesh e dell'instradamento.
 - **Log dell'app** — il log diagnostico dell'app (*logcat* di Android), compresi avvisi, errori e tracce dello stack dell'app stessa. Di solito è ciò che serve a una segnalazione di errore.
 - **Log del dispositivo** — log in tempo reale inviati dalla radio stessa (come sulla sua porta seriale), con ricerca, colori per livello ed esportazione. Attiva prima "Log di debug" nelle impostazioni di sicurezza del dispositivo. Via Bluetooth funziona con qualsiasi firmware; via Wi-Fi e USB solo con il firmware MT_SW.
-- **Specchio** — una vista in tempo reale dello schermo del nodo collegato con comandi a distanza; vedi [Specchio](#mirror).
+- **Specchio** — una vista in tempo reale dello schermo del nodo collegato con comandi a distanza; vedi [Specchio](#specchio).
 
 Le schede **Pacchetti** e **Log dell'app** hanno ciascuna il proprio pulsante **esporta** e producono un file proprio, così puoi prendere quello che ti serve — o entrambi.
 

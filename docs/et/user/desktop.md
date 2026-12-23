@@ -145,8 +145,8 @@ Nõuded:
 
 - Võrguvabad taustkaardi allalaadimised ja kohalikud `.mbtiles`-arhiivid pole töölaual saadaval. Võrguvaline maastik on — vt [Kaart ja teekonnapunktid](map-and-waypoints).
 - `.kml`/`.kmz`/GeoJSON kihtide import töötab — vt
-  [Kaart ja teekonnapunktid](map-and-waypoints#map-layers). Kohandatud võrgu plaadiallikad töötavad
-  samuti — vt [Kaart ja teekonnapunktid](map-and-waypoints#adding-your-own-tile-source)
+  [Kaart ja teekonnapunktid](map-and-waypoints#kaardikihid). Kohandatud võrgu plaadiallikad töötavad
+  samuti — vt [Kaart ja teekonnapunktid](map-and-waypoints#oma-plaadiallika-lisamine)
 - USB hooldusvoog — nRF52/RP2040 tehase kustutus ja käivituslaaduri uuendus — on ainult Androidis ega ole töölaual pakutav. Kasuta selle asemel [veebikirjutajat](https://flasher.meshtastic.org)
 - Mõned Androidile omased funktsioonid (vidinad, teatud teavituskanalid) pole saadaval
 - Jõudlus võib erineda madala tasemega riistvaral, mis käitab Compose Desktopi. Rakendus võib kasutada kuni 90% masina RAM-ist oma mälu jaoks (assistendi mudelile ja kaartidele on vaja ruumi); JVM võtab ainult selle, mida tegelikult kasutab

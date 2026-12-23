@@ -139,9 +139,9 @@ Di norma l'app segue il tuo dispositivo, e il sistema di misura (metrico o imper
 
 Su Android 16 e successivi, la preferenza di sistema **Sistema di misura** sostituisce la regione per distanza, velocità e le altre misure, ma non per la temperatura. La temperatura viene risolta a parte, e su Android 14 e successivi la sostituisci da sola in **Preferenze regionali → Temperatura**.
 
-Non tutte le regioni inglesi sono completamente metriche. **Inglese (Regno Unito)** usa miglia e piedi per la distanza, quindi l'elenco dei nodi mostra le miglia e l'altitudine in piedi. Per le distanze metriche, imposta l'impostazione **Unità** dell'app su Metrico (vedi [Sostituire le unità nell'app](#overriding-the-units-in-the-app)), oppure scegli una regione completamente metrica come Inglese (Canada), Inglese (Irlanda) o Inglese (Nuova Zelanda).
+Non tutte le regioni inglesi sono completamente metriche. **Inglese (Regno Unito)** usa miglia e piedi per la distanza, quindi l'elenco dei nodi mostra le miglia e l'altitudine in piedi. Per le distanze metriche, imposta l'impostazione **Unità** dell'app su Metrico (vedi [Sostituire le unità nell'app](#sostituire-le-unità-nellapp-overriding-the-units-in-the-app)), oppure scegli una regione completamente metrica come Inglese (Canada), Inglese (Irlanda) o Inglese (Nuova Zelanda).
 
-Alcuni telefoni non offrono affatto il menu **Preferenze regionali** e elencano solo Inglese (Stati Uniti). Su quei dispositivi, usa l'impostazione **Unità** dell'app (vedi [Sostituire le unità nell'app](#overriding-the-units-in-the-app)).
+Alcuni telefoni non offrono affatto il menu **Preferenze regionali** e elencano solo Inglese (Stati Uniti). Su quei dispositivi, usa l'impostazione **Unità** dell'app (vedi [Sostituire le unità nell'app](#sostituire-le-unità-nellapp-overriding-the-units-in-the-app)).
 
 ### Sostituire le unità nell'app {#overriding-the-units-in-the-app}
 

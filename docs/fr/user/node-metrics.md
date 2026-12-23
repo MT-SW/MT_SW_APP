@@ -194,7 +194,7 @@ Le bouton graphique de la ligne **Position** ouvre l'historique de position du n
 
 ## Informations de voisins
 
-Indique quels nœuds un nœud donné peut entendre directement, utile pour comprendre la topologie du mesh. La ligne **Informations de voisins** apparaît dès que la liste de voisins de ce nœud est parvenue à l'application, ou pendant que le module est activé sur votre nœud connecté. Son journal trace le nombre de voisins et le SNR moyen de chaque rapport, et liste chaque rapport ainsi que chaque demande restée sans réponse. Voir [Découverte locale du mesh](discovery#neighbor-info) pour activer le module.
+Indique quels nœuds un nœud donné peut entendre directement, utile pour comprendre la topologie du mesh. La ligne **Informations de voisins** apparaît dès que la liste de voisins de ce nœud est parvenue à l'application, ou pendant que le module est activé sur votre nœud connecté. Son journal trace le nombre de voisins et le SNR moyen de chaque rapport, et liste chaque rapport ainsi que chaque demande restée sans réponse. Voir [Découverte locale du mesh](discovery#informations-de-voisins) pour activer le module.
 
 ## Métriques de l'hôte
 

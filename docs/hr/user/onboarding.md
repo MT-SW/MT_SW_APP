@@ -93,7 +93,7 @@ Ovo je najvažnije za obavijesti. Ako ih odbijete tijekom postavljanja, ovaj red
 
 ## Nakon postavljanja
 
-Nakon što dodijelite dopuštenja, aplikacija otvara glavno sučelje. Vaša prva radnja treba biti povezivanje s mesh čvorom — detaljne upute potražite u [Veze](connections). Čvor koji još nema LoRa regiju pri prvom povezivanju otvara vođeno postavljanje — pogledajte [Nakon prvog povezivanja](connections#after-your-first-connection).
+Nakon što dodijelite dopuštenja, aplikacija otvara glavno sučelje. Vaša prva radnja treba biti povezivanje s mesh čvorom — detaljne upute potražite u [Veze](connections). Čvor koji još nema LoRa regiju pri prvom povezivanju otvara vođeno postavljanje — pogledajte [Nakon prvog povezivanja](connections#nakon-prve-veze).
 
 > 💡 **Savjet:** Ako ste tijekom postavljanja preskočili neka dopuštenja, otvorite odjeljak **Dopuštenja** u **Postavkama** aplikacije. Tamo je navedeno svako dopuštenje tijekom rada s njegovim trenutačnim stanjem i putom natrag — uključujući obavijesti, za koje sustav sam od sebe neće ponovno pitati.
 

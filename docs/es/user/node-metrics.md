@@ -194,7 +194,7 @@ El botón de gráfico de la fila **Posición** abre el historial de posiciones d
 
 ## Info de vecinos
 
-Muestra qué nodos puede oír directamente un nodo dado, lo que resulta útil para entender la topología de la malla. La fila **Info de vecinos** aparece cuando la lista de vecinos de ese nodo ha llegado a la app, o mientras el módulo está activado en tu nodo conectado. Su registro representa en un gráfico el número de vecinos y el SNR medio de cada informe, y enumera cada informe y cada solicitud que no obtuvo respuesta. Consulta [Descubrimiento de la malla local](discovery#neighbor-info) para activar el módulo.
+Muestra qué nodos puede oír directamente un nodo dado, lo que resulta útil para entender la topología de la malla. La fila **Info de vecinos** aparece cuando la lista de vecinos de ese nodo ha llegado a la app, o mientras el módulo está activado en tu nodo conectado. Su registro representa en un gráfico el número de vecinos y el SNR medio de cada informe, y enumera cada informe y cada solicitud que no obtuvo respuesta. Consulta [Descubrimiento de la malla local](discovery#info-de-vecinos) para activar el módulo.
 
 ## Métricas del host
 

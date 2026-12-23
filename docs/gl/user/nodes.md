@@ -20,7 +20,7 @@ A pantalla Nodos enumera todos os nodos visibles na túa malla.
 ## Lista de nodos
 
 A lista de nodos mostra todos os nodos que o teu nodo escoitou, incluíndo:
-- **Nome do nodo** — o nome longo do nodo, ou o nome visible que lle deches (ver [Nomes visibles](#display-names))
+- **Nome do nodo** — o nome longo do nodo, ou o nome visible que lle deches (ver [Nomes visibles](#nomes-visibles))
 - **Nome curto** — identificador de 4 caracteres
 - **Calidade do sinal** — SNR, RSSI e unha palabra de calidade, mostrados só para os nodos que o teu nodo escoitou directamente. Na disposición Completa, un nodo alcanzado a través dun repetidor mostra aquí o seu número de saltos; un nodo escoitado só por MQTT non mostra ningún dos dous
 - **Último escoitado** — tempo desde a última comunicación
@@ -158,12 +158,12 @@ Desde a lista de nodos, podes:
 - **Tocar** un nodo para ver a súa páxina de detalles
 - **Manter premido** para accións rápidas:
   - **Mensaxe**, para abrir unha mensaxe directa
-  - **Definir nome visible**, para dar ao nodo un [nome local](#display-names)
+  - **Definir nome visible**, para dar ao nodo un [nome local](#nomes-visibles)
   - **Engadir a favoritos** ou **Quitar de favoritos**
   - **Silenciar notificacións** ou **Reactivar**, mostrado só cando o teu propio nodo informou firmware 2.7.18 ou posterior
   - **Traza de ruta**, que di **Traza de ruta en** *N* **s** e queda desactivado durante 10 segundos despois de calquera petición de traza de ruta
   - **Abrir brúxula**, para un nodo con posición
-  - **Abrir vista da malla**, para un nodo con posición nun teléfono que admite a [vista AR da malla](map-and-waypoints#ar-mesh-view)
+  - **Abrir vista da malla**, para un nodo con posición nun teléfono que admite a [vista AR da malla](map-and-waypoints#vista-de-malla-ar)
   - **Ignorar** ou **Quitar de ignorados**
   - **Eliminar**
 
@@ -173,7 +173,7 @@ Se mantés premido **o teu propio nodo**, obtés un menú propio, só con estas 
 
 - **Actualizar estado** abre a pantalla de axustes do usuario co cursor xa no campo Mensaxe de estado. Necesita firmware 2.7.20 ou posterior con incluído o módulo de Mensaxe de estado. Ver [Axustes — Dispositivo e usuario](settings-radio-user) para o propio campo.
 - **Editar nome** abre [Axustes — Dispositivo e usuario](settings-radio-user), onde cambias o nome que o teu nodo emite a todos.
-- **Compartir contacto** abre o [diálogo de contacto](#sharing-a-contact), con firmware 2.6.8 ou posterior.
+- **Compartir contacto** abre o [diálogo de contacto](#compartir-un-contacto), con firmware 2.6.8 ou posterior.
 
 ## Compartir un contacto
 

@@ -139,9 +139,9 @@ Vaikimisi järgib rakendus sinu seadet ja mõõtühikute süsteem (meetriline v�
 
 Androidis 16+ alistab kogu süsteemi seade **Mõõtühikute süsteem** piirkonna vahemaa, kiiruse ja muude mõõtmiste puhul — aga mitte temperatuuri puhul. Temperatuur lahendatakse eraldi ja Androidis 14+ alistad selle ise jaotises **Piirkondlikud eelistused → Temperatuur**.
 
-Mitte iga inglise piirkond pole täielikult meetriline. **Inglise (Suurbritannia)** kasutab vahemaa jaoks miile ja jalgu, seega sõlmede loend näitab miile ja kõrgust jalgades. Meetrilise vahemaa jaoks sea rakenduse seade **Ühikud** väärtusele Meetriline (vt [Ühikute alistamine rakenduses](#overriding-the-units-in-the-app)) või vali täielikult meetriline piirkond, näiteks inglise (Kanada), inglise (Iirimaa) või inglise (Uus-Meremaa).
+Mitte iga inglise piirkond pole täielikult meetriline. **Inglise (Suurbritannia)** kasutab vahemaa jaoks miile ja jalgu, seega sõlmede loend näitab miile ja kõrgust jalgades. Meetrilise vahemaa jaoks sea rakenduse seade **Ühikud** väärtusele Meetriline (vt [Ühikute alistamine rakenduses](#ühikute-alistamine-rakenduses)) või vali täielikult meetriline piirkond, näiteks inglise (Kanada), inglise (Iirimaa) või inglise (Uus-Meremaa).
 
-Mõned telefonid ei paku menüüd **Piirkondlikud eelistused** üldse ning loetlevad ainult inglise (USA). Neil seadmetel kasuta rakenduse seadet **Ühikud** (vt [Ühikute alistamine rakenduses](#overriding-the-units-in-the-app)).
+Mõned telefonid ei paku menüüd **Piirkondlikud eelistused** üldse ning loetlevad ainult inglise (USA). Neil seadmetel kasuta rakenduse seadet **Ühikud** (vt [Ühikute alistamine rakenduses](#ühikute-alistamine-rakenduses)).
 
 ### Ühikute alistamine rakenduses
 

@@ -196,7 +196,7 @@ Dra ur USB-kabeln innan du startar. Med kabel inkopplad kommer den nya bootloade
 
 Appen skickar den nya bootloadern över Bluetooth och installerar sedan din fil eller den ursprungliga versionen, eftersom skrivning av bootloadern raderar den. Hela uppgraderingen tar cirka 10 minuter. Därefter visar raden **Bootloader** den senaste versionen.
 
-Före skrivning verifierar appen hämtningen och läser kretskortets namn från bootloadern. Om paketet inte klarar verifieringen skrivs ingenting. Över Bluetooth fungerar uppgraderingen bara på en bootloader som använder Legacy DFU. På alla andra avbryts uppdateringen utan att något skrivs och appen försöker föra tillbaka noden till sin firmware. Om den står kvar i uppdateringsläge, se [Uppdateringen fastnade](#update-stuck). Om bootloadern anger ett annat kretskort eller inget, skrivs ingenting och noden startar om till sin firmware.
+Före skrivning verifierar appen hämtningen och läser kretskortets namn från bootloadern. Om paketet inte klarar verifieringen skrivs ingenting. Över Bluetooth fungerar uppgraderingen bara på en bootloader som använder Legacy DFU. På alla andra avbryts uppdateringen utan att något skrivs och appen försöker föra tillbaka noden till sin firmware. Om den står kvar i uppdateringsläge, se [Uppdateringen fastnade](#uppdateringen-fastnade). Om bootloadern anger ett annat kretskort eller inget, skrivs ingenting och noden startar om till sin firmware.
 
 En nod som inte kommer tillbaka över Bluetooth efter att bootloadern skrivits kan färdigställas på något av två sätt: installera firmware från dess uppdateringsenhet över USB, eller dra ur den, återställ den och använd **Återuppta firmware-uppdatering** på fliken **Anslut**.
 

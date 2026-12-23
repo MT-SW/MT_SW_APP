@@ -36,7 +36,7 @@ Alcuni nodi hanno un codice di connessione, stampato su un'etichetta o mostrato 
 
 Un codice letto che non è un codice di connessione della mesh, oppure che ha un indirizzo che l'app non può usare, mostra "Questo codice non è un codice di connessione della mesh." e non collega nulla. Un indirizzo di rete richiede un host, e un indirizzo USB richiede un nome di porta. Un PIN nel codice che non sia di sei cifre da 100000 a 999999 (quindi senza zero iniziale) viene ignorato, e l'abbinamento lo chiede come al solito.
 
-Per creare un codice di connessione per il nodo a cui sei collegato, tocca **Stampa etichetta** nella scheda della connessione. Stampa un'etichetta di connessione su una stampante di etichette Niimbot D110 o B1, nello stesso modo in cui un [contatto viene stampato come cartellino](nodes#printing-a-name-tag), con i nomi del nodo accanto al codice sotto una fascia SCAN TO CONNECT su ogni formato di etichetta. La riga in basso spiega come la scansione collega (Bluetooth, Wi-Fi o Ethernet, con "PIN" quando il codice lo contiene) e aggiunge l'ID del nodo dove ci sta; la scheda di una B1 ha l'ID del nodo su una riga propria. Il pulsante compare su un telefono Android con Bluetooth, per un nodo collegato via Bluetooth o rete; una connessione USB non ha alcun codice da condividere.
+Per creare un codice di connessione per il nodo a cui sei collegato, tocca **Stampa etichetta** nella scheda della connessione. Stampa un'etichetta di connessione su una stampante di etichette Niimbot D110 o B1, nello stesso modo in cui un [contatto viene stampato come cartellino](nodes#stampa-di-un-cartellino-con-il-nome), con i nomi del nodo accanto al codice sotto una fascia SCAN TO CONNECT su ogni formato di etichetta. La riga in basso spiega come la scansione collega (Bluetooth, Wi-Fi o Ethernet, con "PIN" quando il codice lo contiene) e aggiunge l'ID del nodo dove ci sta; la scheda di una B1 ha l'ID del nodo su una riga propria. Il pulsante compare su un telefono Android con Bluetooth, per un nodo collegato via Bluetooth o rete; una connessione USB non ha alcun codice da condividere.
 
 > 🔒 **Sicurezza:** Quando il nodo è collegato via Bluetooth e abbina con un PIN fisso da 100000 a 999999, il codice contiene quel PIN, e chiunque scansiona l'etichetta può abbinarsi al nodo. Disattiva **Includi il PIN di abbinamento** nel foglio di stampa per stampare solo l'indirizzo. Il PIN non viene mai stampato come testo, e l'app non lo imposta né lo cambia mai. Un nodo collegato via rete, oppure uno che abbina con un PIN casuale o senza PIN, riceve un codice senza PIN.
 
@@ -184,7 +184,7 @@ Una volta impostata la regione, la scheda avvisa anche se il nodo è solo in ric
 
 Queste schede compaiono solo per il nodo a cui sei collegato, quando non è in modalità gestita e le sue impostazioni sono modificabili.
 
-Per maggiori informazioni, vedi [Impostazioni — Radio e utente](settings-radio-user#lora-config).
+Per maggiori informazioni, vedi [Impostazioni — Radio e utente](settings-radio-user#configurazione-lora).
 
 ### Modalità trasparente
 

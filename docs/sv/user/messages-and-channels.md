@@ -46,7 +46,7 @@ Nyckelns längd ensam ändrar inte ikonen: en 128-bitars nyckel och en 256-bitar
 4. Ange kanalnamnet och **PSK**, och välj om kanalen ska använda MQTT-uplink och -downlink. När du namnger en ny kanal skapas automatiskt en ny 256-bitars nyckel; uppdateringsikonen bredvid **PSK** skapar en ny.
 5. Tryck på **Spara** för att stänga redigeraren. Ändringen finns då bara i din telefon.
 6. Tryck på **Skicka** längst ned i kanallistan för att skriva ändringarna till noden. **Avbryt**, eller att lämna skärmen utan att trycka på **Skicka**, kasserar dem.
-7. Valfritt: dela kanalerna med de personer som behöver åtkomst – se [Dela och importera kanaler](#sharing-and-importing-channels).
+7. Valfritt: dela kanalerna med de personer som behöver åtkomst – se [Dela och importera kanaler](#dela-och-importera-kanaler).
 
 Om du trycker på en befintlig kanal öppnas samma redigerare, där du kan ändra namn, PSK, MQTT-uplink och -downlink samt positionsprecision. På en kanal som inte är säkert krypterad är **Exakt position** avstängd och precisionsreglaget stannar vid 15 bitar. Från firmware 2.7.13 har redigeraren även **Tysta på radion**, för din egen nod och via fjärradministration. Den tystar kanalens summer, LED och skärmvarningar på radion samt dess aviseringar i alla appar som är anslutna till den, utom en kritisk varning eller ett meddelande som nämner dig. Ett meddelande med ett klockatecken utlöser fortfarande radions klocklarm, om de är på. På fliken **Meddelanden** visar en sådan kanal tyst-ikonen, och dialogen **Tysta aviseringar** säger att den är tystad på radion. En delad kanalkod innehåller aldrig någon tystning, och vid import behålls de tystningar som appen senast läste från din nod. Varje ändring på den här skärmen – att lägga till, redigera, ta bort eller dra en kanal till en ny ordning – väntar på **Skicka** på samma sätt.
 
@@ -57,7 +57,7 @@ På skärmen **Kanaler** trycker du på **Dela kanaler** för att visa en QR-kod
 - **Ersätt** skriver över alla kanaler på deras nod med dina och tillämpar dina LoRa-inställningar.
 - **Lägg till** behåller deras kanaler och LoRa-inställningar och lägger till dina.
 
-På en Android-telefon med Bluetooth skriver **Skriv ut etikett** i dialogen ut koden som en kanaletikett på en Niimbot D110 eller B1 etikettskrivare, på samma sätt som en [kontakt skrivs ut som namnbricka](nodes#printing-a-name-tag). Etiketten anger den första kanalen, dess region och preset, och säger om en skanning lägger till kanaler eller ersätter dem. En uppsättning kanaler vars QR-kod skulle vara för tät för att skannas från etiketten skrivs inte ut; dela färre kanaler för att skriva ut en.
+På en Android-telefon med Bluetooth skriver **Skriv ut etikett** i dialogen ut koden som en kanaletikett på en Niimbot D110 eller B1 etikettskrivare, på samma sätt som en [kontakt skrivs ut som namnbricka](nodes#skriva-ut-ett-namnskylt). Etiketten anger den första kanalen, dess region och preset, och säger om en skanning lägger till kanaler eller ersätter dem. En uppsättning kanaler vars QR-kod skulle vara för tät för att skannas från etiketten skrivs inte ut; dela färre kanaler för att skriva ut en.
 
 För att ta emot någon annans kanaler använder du importknappen på samma skärm: **Skanna QR-kod för delade kanaler**, **Ange URL för delade kanaler** eller, på en telefon med NFC, **Skanna delade kanaler via NFC**. Dialogen **Importera kanaler** listar de inkommande kanalerna. En kod skapad med **Ersätt** öppnas med **Ersätt** valt, en kod skapad med **Lägg till** erbjuder bara **Lägg till**, och knapparna **Ersätt** och **Lägg till** väljer bara läget: ingenting ändras på din nod förrän du trycker på **Ersätt kanaler** eller **Lägg till kanaler**. En kanal som vidarebefordrar meddelanden till eller från MQTT, eller delar din position, anger det på sin rad.
 
@@ -104,7 +104,7 @@ Fliken **Meddelanden** listar dina konversationer. Varje rad visar det du behöv
 
 - **Osända utkast finns kvar.** Skriv i en konversation och lämna utan att skicka, så finns texten kvar när du kommer tillbaka. Raden visar den som `Utkast: …` i stället för det sista meddelandet – ett osänt utkast är det raden väntar på *dig* för.
 - **Märke för olästa.** En siffra visas på raden tills du öppnar konversationen.
-- **Dra åt höger för att tysta** (dra igen för att slå på ljudet) och **dra åt vänster för att ta bort**. Ett svep tystar tills du slår på ljudet igen. Borttagning frågar först; tystning visar en notis med **Ångra**. Dessa tystningar är telefonens egna; en kanal som är tystad på radion förblir tyst tills du stänger av **Tysta på radion** i [kanalredigeraren](#adding-a-channel).
+- **Dra åt höger för att tysta** (dra igen för att slå på ljudet) och **dra åt vänster för att ta bort**. Ett svep tystar tills du slår på ljudet igen. Borttagning frågar först; tystning visar en notis med **Ångra**. Dessa tystningar är telefonens egna; en kanal som är tystad på radion förblir tyst tills du stänger av **Tysta på radion** i [kanalredigeraren](#lägga-till-en-kanal).
 - **Tryck och håll för att markera** en eller flera konversationer och använd sedan åtgärdsfältet för att **Fäst**, **Markera som olästa**, tysta eller ta bort dem tillsammans. Tysta-knappen i åtgärdsfältet öppnar **Tysta aviseringar**, där du väljer **8 timmar**, **1 vecka** eller **Alltid**, eller **Slå på ljud**. När alla markerade konversationer redan är fästa blir **Fäst** till **Lossa**. Fästa konversationer har en fästmarkering och stiger till toppen av **sin egen sektion**.
 - **(i)-ikonen högst upp i listan** öppnar en kort guide: vad tryck, tryck och håll och svep gör, hur man tystar och vad leveransetiketterna betyder.
 - **Tystnadstiderna är desamma överallt:** 1 timme, 24 timmar, 2 dagar, 1 vecka, 2 veckor, 1 månad eller alltid (privata chattar, kanaler och en enhet på en kanal). Äldre 8-timmarstystningar fungerar fram till de går ut. Tystade meddelanden sparas fortfarande; det är bara aviseringar och ljud som är avstängda.
@@ -128,7 +128,7 @@ En statusetikett visas endast under **dina egna** utgående meddelanden (inkomma
 | Vidarebefordrat, ej bekräftat av mottagare | För ett direktmeddelande, visat i en varningsfärg – meddelandet vidarebefordrades men inget kvitto har kommit tillbaka än |
 | Dirigeras via SF++-kedjan… | Dirigeras/buffras av kedjan Store & Forward Plus Plus |
 | Bekräftat på SF++-kedjan | Bekräftat levererat via SF++-kedjan |
-| Fel | Leveransen misslyckades – tryck på statusen för den specifika orsaken (se [Leveransfel](#delivery-errors)) |
+| Fel | Leveransen misslyckades – tryck på statusen för den specifika orsaken (se [Leveransfel](#leveransfel)) |
 
 Tryck på statusen under ett meddelande du skickat för att öppna dess leveransdetaljer. För ett misslyckat meddelande, eller ett direktmeddelande markerat **Vidarebefordrat, ej bekräftat av mottagare**, välj **Skicka om** för att skicka det igen. Meddelandet behåller sin plats i konversationen och statusen börjar om. **Skicka om** erbjuds inte vid **Kanal/nyckel stämmer inte** eller **Meddelandet är för stort för att skickas**, som ett nytt försök inte kan åtgärda, eller i en arkiverad konversation.
 

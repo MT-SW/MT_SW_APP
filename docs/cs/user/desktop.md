@@ -145,8 +145,8 @@ Požadavky:
 
 - Stahování offline podkladových map a místní archivy `.mbtiles` na počítači nejsou k dispozici. Offline terén ano — viz [Mapa a body zájmu](map-and-waypoints).
 - Import vrstev `.kml`/`.kmz`/GeoJSON funguje — viz
-  [Mapa a body zájmu](map-and-waypoints#map-layers). Vlastní síťové zdroje dlaždic fungují
-  také — viz [Mapa a body zájmu](map-and-waypoints#adding-your-own-tile-source)
+  [Mapa a body zájmu](map-and-waypoints#vrstvy-mapy). Vlastní síťové zdroje dlaždic fungují
+  také — viz [Mapa a body zájmu](map-and-waypoints#přidání-vlastního-zdroje-dlaždic)
 - Postup údržby přes USB — výmaz továrního nastavení a aktualizace bootloaderu pro nRF52/RP2040 — je jen na Androidu
   a desktopová aplikace ho nenabízí. Použijte místo něj [Web Flasher](https://flasher.meshtastic.org)
 - Některé funkce specifické pro Android (widgety, konkrétní kanály oznámení) nejsou dostupné

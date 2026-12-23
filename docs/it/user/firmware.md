@@ -196,7 +196,7 @@ Scollega il cavo USB prima di iniziare. Con un cavo collegato, il nuovo bootload
 
 L'app invia il nuovo bootloader via Bluetooth, poi installa il tuo file o la versione originale, perché scrivere il bootloader lo cancella. L'intero aggiornamento richiede circa 10 minuti. Dopo, la riga **Bootloader** mostra l'ultima versione.
 
-Prima di scrivere, l'app verifica il download e legge il nome della scheda dal bootloader. Se il pacchetto non supera la verifica, non viene scritto nulla. Via Bluetooth l'aggiornamento funziona solo su un bootloader che usa il DFU Legacy. Su qualsiasi altro, l'aggiornamento si interrompe senza scrivere nulla e l'app cerca di riportare il nodo al suo firmware. Se resta in modalità aggiornamento, vedi [Aggiornamento bloccato](#update-stuck). Se il bootloader indica una scheda diversa o nessuna, non viene scritto nulla e il nodo si riavvia nel suo firmware.
+Prima di scrivere, l'app verifica il download e legge il nome della scheda dal bootloader. Se il pacchetto non supera la verifica, non viene scritto nulla. Via Bluetooth l'aggiornamento funziona solo su un bootloader che usa il DFU Legacy. Su qualsiasi altro, l'aggiornamento si interrompe senza scrivere nulla e l'app cerca di riportare il nodo al suo firmware. Se resta in modalità aggiornamento, vedi [Aggiornamento bloccato](#aggiornamento-bloccato-update-stuck). Se il bootloader indica una scheda diversa o nessuna, non viene scritto nulla e il nodo si riavvia nel suo firmware.
 
 Un nodo che non torna su via Bluetooth dopo la scrittura del bootloader può essere completato in entrambi i modi: installa il firmware dalla sua unità di aggiornamento via USB, oppure scollegalo, resettalo e usa **Riprendi aggiornamento firmware** nella scheda **Connessione**.
 

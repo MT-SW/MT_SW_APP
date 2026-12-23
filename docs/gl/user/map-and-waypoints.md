@@ -20,7 +20,7 @@ aliases:
 
 A pantalla do mapa mostra as posicións xeográficas dos nodos da túa malla, xunto cos puntos de referencia compartidos.
 
-Na aplicación web, o mapa, os mapas dos nodos, as rutas, o mapa de traza de ruta e o mapa de descubrimento funcionan con MapLibre, e o [Planificador de emprazamentos](#site-planner) e as [capas do mapa](#map-layers) tamén funcionan alí. Os ficheiros importados e as estimacións de cobertura duran ata que recargues ou peches a pestaña do navegador, e os ficheiros `.kmz` non se poden importar. Os mapas sen conexión e as descargas de terreo só están nas aplicacións de Android e de escritorio.
+Na aplicación web, o mapa, os mapas dos nodos, as rutas, o mapa de traza de ruta e o mapa de descubrimento funcionan con MapLibre, e o [Planificador de emprazamentos](#planificador-de-emprazamentos) e as [capas do mapa](#capas-do-mapa) tamén funcionan alí. Os ficheiros importados e as estimacións de cobertura duran ata que recargues ou peches a pestaña do navegador, e os ficheiros `.kmz` non se poden importar. Os mapas sen conexión e as descargas de terreo só están nas aplicacións de Android e de escritorio.
 
 ## Vista do mapa
 
@@ -60,7 +60,7 @@ Toca o botón da vista de malla (**Abrir vista de malla**) entre os botóns do m
 - **Mantén premido** un nodo ou un punto de referencia para localizalo. A vista di canto xirar e inclinar, o teléfono fai tic mentres te achegas, e pulsa unha vez cando estás no obxectivo.
 - Un nodo cuxa incerteza de posición cobre o teu propio lugar non ten unha dirección con sentido, así que vai ao radar da parte inferior. Apunta o teléfono cara abaixo para agrandar o radar.
 - Os xeovallados dos puntos de referencia aparecen delineados, e a vista di cando estás dentro dun deles.
-- As sesións de [estudo de sinal](#signal-survey) mostradas no mapa pintanse no chan arredor de ti, coas mesmas cores, ata uns 300 m. Mentres un estudo está gravando, a vista di isto co seu número de lecturas, para que poidas percorrer unha ruta e ver como se enche a cobertura.
+- As sesións de [estudo de sinal](#estudo-de-sinal) mostradas no mapa pintanse no chan arredor de ti, coas mesmas cores, ata uns 300 m. Mentres un estudo está gravando, a vista di isto co seu número de lecturas, para que poidas percorrer unha ruta e ver como se enche a cobertura.
 
 Cando a posición do teléfono non ten altitude, os obxectivos quedan ao mesmo nivel que ti e a vista di que a elevación é aproximada. Sen acceso á cámara, ou mentres o teléfono está demasiado quente, a vista segue como brúxula.
 
@@ -88,7 +88,7 @@ Os puntos de referencia difúndense sempre a toda a malla no canle principal. A 
 | Icona | Emoji visual do marcador no mapa |
 | Bloqueado | Se está bloqueado, só quen o creou pode editalo ou borralo |
 | Caducidade | Data e hora opcionais de eliminación automática |
-| Xeovalla | Zona opcional de alerta ao entrar ou saír — consulta [Xeovallas dos puntos de referencia](#waypoint-geofences) |
+| Xeovalla | Zona opcional de alerta ao entrar ou saír — consulta [Xeovallas dos puntos de referencia](#xeovallas-dos-puntos-de-referencia) |
 
 ### Caducidade do punto de referencia
 
@@ -143,7 +143,7 @@ Cada vez que activas **Gravar** comeza unha nova sesión, e desactivalo a termin
 - **As cores** valoran o mellor SNR do cadrado fronte ao predefinido de modem coa que se gravou a sesión, a mesma valoración que usa o medidor de sinal: verde é bo, amarelo regular, laranxa malo, e vermello demasiado débil para fiarse. Consulta [Como funciona o medidor de sinal](signal-meter).
 - **Toca un cadrado** para ver o seu SNR e RSSI, cantas lecturas contén, cantos nodos se escoitaron alí, e cando chegou a última. Hai liñas que van desde o cadrado a cada nodo escoitado alí directamente, na cor do sinal dese nodo, así que podes ver que nodo cubre cada rúa. Unha liña remata onde o nodo informa da súa posición, coa precisión que comparte; un nodo que non comparte posición non recibe liña.
 - **Mostrar como mapa de calor** cambia os cadrados por un brillo suave nas mesmas cores. Cada cor brilla onde a ruta pasou por cadrados desa valoración, así que un lugar onde estiveches un tempo non brilla máis que outro por onde só pasaches en coche. Non se pode tocar os cadrados mentres se ve o mapa de calor.
-- **Na [vista de malla AR](#ar-mesh-view)** as sesións visibles pintanse no chan arredor de ti.
+- **Na [vista de malla AR](#vista-de-malla-ar)** as sesións visibles pintanse no chan arredor de ti.
 - **As sesións** listanse debaixo do interruptor, a máis recente primeiro. O ollo mostra ou oculta unha sesión no mapa, o botón de descargar exporta as súas lecturas como CSV a un ficheiro que escolles, e o cesto a borra.
 
 A gravación está desactivada ata que a actives, e mantense activa ata que a desactives ou a aplicación se peche, así que segue usando a localización mentres a aplicación funciona en segundo plano. As lecturas gárdanse por dispositivo. Quedan no teu dispositivo a non ser que as exportes, e inclúense nunha copia de seguridade da base de datos. Unha lectura sitúase onde está o dispositivo: pola propia localización GPS do dispositivo mentres a súa última posición teña menos de 15 segundos, si non pola localización do teléfono se esta ten menos de 15 segundos e unha precisión de 50 m, ou se non indica precisión. Un dispositivo cunha posición fixa, ou un GPS que informa de que está parado, sitúase nesa posición. Para un dispositivo conectado pola rede, úsase a localización do teléfono só mentres o dispositivo non informa dunha posición propia, porque pode estar noutro lugar. Sen ningunha das dúas, non se rexistra nada; a liña debaixo de **Gravar** di que falta, cun botón para dar acceso ou abrir os axustes de localización. A gravación tamén se pausa mentres non hai ningún dispositivo conectado e durante os primeiros 15 segundos despois de conectar. O estudo de sinal funciona en Android, iPhone/iPad e escritorio. Un ordenador non ten localización propia, así que usa só a posición GPS do dispositivo conectado; ata que o dispositivo informe dunha, a liña debaixo de **Gravar** indica que está esperándoa.

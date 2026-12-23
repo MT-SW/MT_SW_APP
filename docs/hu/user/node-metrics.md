@@ -194,7 +194,7 @@ A **Pozíció** sor diagram-gombja a csomópont pozícióelőzményeit nyitja me
 
 ## Szomszéd-információ
 
-Megmutatja, mely csomópontokat hallhatja közvetlenül egy adott csomópont, ami hasznos a mesh topológiájának megértéséhez. A **Szomszéd-információ** sor akkor jelenik meg, amikor az adott csomópont szomszédlistája eljutott az alkalmazáshoz, vagy amikor a modul be van kapcsolva a csatlakoztatott csomópontodon. Naplója jelentésenként ábrázolja a szomszédok számát és az átlagos SNR-t, és felsorolja minden jelentést, valamint minden olyan kérést, amelyre nem érkezett válasz. A modul bekapcsolásáról lásd a [Helyi mesh-felderítés](discovery#neighbor-info) oldalt.
+Megmutatja, mely csomópontokat hallhatja közvetlenül egy adott csomópont, ami hasznos a mesh topológiájának megértéséhez. A **Szomszéd-információ** sor akkor jelenik meg, amikor az adott csomópont szomszédlistája eljutott az alkalmazáshoz, vagy amikor a modul be van kapcsolva a csatlakoztatott csomópontodon. Naplója jelentésenként ábrázolja a szomszédok számát és az átlagos SNR-t, és felsorolja minden jelentést, valamint minden olyan kérést, amelyre nem érkezett válasz. A modul bekapcsolásáról lásd a [Helyi mesh-felderítés](discovery#szomszéd-információ) oldalt.
 
 ## Gazdagép-mérések
 

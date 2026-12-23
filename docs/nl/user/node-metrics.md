@@ -194,7 +194,7 @@ De grafiekknop op de rij **Positie** opent de positiegeschiedenis van de node: z
 
 ## Buurinfo
 
-Toont welke nodes een bepaalde node rechtstreeks kan horen, handig om de topologie van het mesh te begrijpen. De rij **Buurinfo** verschijnt zodra de buurlijst van die node de app heeft bereikt, of terwijl de module aan staat voor je verbonden node. De grafiek toont het aantal buren en de gemiddelde SNR van elk rapport, en de lijst toont elk rapport en elk verzoek dat geen antwoord kreeg. Zie [Lokale mesh-ontdekking](discovery#neighbor-info) voor het inschakelen van de module.
+Toont welke nodes een bepaalde node rechtstreeks kan horen, handig om de topologie van het mesh te begrijpen. De rij **Buurinfo** verschijnt zodra de buurlijst van die node de app heeft bereikt, of terwijl de module aan staat voor je verbonden node. De grafiek toont het aantal buren en de gemiddelde SNR van elk rapport, en de lijst toont elk rapport en elk verzoek dat geen antwoord kreeg. Zie [Lokale mesh-ontdekking](discovery#buurinfo) voor het inschakelen van de module.
 
 ## Hostmetingen
 

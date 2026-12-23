@@ -93,7 +93,7 @@ To je najpomembneje za obvestila. Če jih med nastavitvijo zavrnete, je ta vrsti
 
 ## Po nastavitvi
 
-Ko odobrite dovoljenja, aplikacija odpre glavni vmesnik. Vaše prvo dejanje naj bo povezava z vozliščem mesh — podrobna navodila najdete na strani [Povezave](connections). Vozlišče, ki še nima regije LoRa, ob prvi povezavi odpre vodeno nastavitev — glejte [Po prvi povezavi](connections#after-your-first-connection).
+Ko odobrite dovoljenja, aplikacija odpre glavni vmesnik. Vaše prvo dejanje naj bo povezava z vozliščem mesh — podrobna navodila najdete na strani [Povezave](connections). Vozlišče, ki še nima regije LoRa, ob prvi povezavi odpre vodeno nastavitev — glejte [Po prvi povezavi](connections#po-prvi-povezavi).
 
 > 💡 **Nasvet:** Če ste med nastavitvijo preskočili katero koli dovoljenje, odprite razdelek **Dovoljenja** v **Nastavitvah** znotraj aplikacije. Vsako dovoljenje je tam navedeno z njegovim trenutnim stanjem in potjo do njega — vključno z obvestili, za katera sistem sam ne bo več vprašal.
 

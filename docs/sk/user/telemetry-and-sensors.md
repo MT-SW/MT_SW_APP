@@ -46,7 +46,7 @@ Podporované senzory prostredia:
 | Senzor | Metrika | Poznámky |
 |--------|-------|-------|
 | BME680 | Odpor plynu / IAQ | Prchavé organické látky |
-| PMSA003I | PM1.0, PM2.5, PM10 | Pozri [Metriky kvality vzduchu](#air-quality-metrics) |
+| PMSA003I | PM1.0, PM2.5, PM10 | Pozri [Metriky kvality vzduchu](#metriky-kvality-vzduchu) |
 | SEN55 | PM, VOC, NOx, teplota, vlhkosť | Viacsenzorový. Jeho indexy VOC a NOx sa zobrazujú ako karty a série v grafe |
 | SEN6x | PM, CO₂, teplota, vlhkosť | Jeho stavový register sa vždy exportuje; ak nahlási chybu (ventilátor, RH&T, plyn, CO₂, HCHO alebo PM), názvy chýb sa zobrazia ako karta Stav senzora a pri každom zázname kvality vzduchu |
 
@@ -129,7 +129,7 @@ Uzly so senzormi prachových častíc alebo CO₂ hlásia údaje o kvalite vzduc
 
 Senzory CO₂ ako SCD4x hlásia aj vlastnú teplotu a vlhkosť, ktoré sa zobrazujú spolu s údajmi vyššie. Z histórie PM2.5 aplikácia navyše odvodí hodnotu **EPA NowCast AQI**.
 
-Údaj CO₂ je farebne odlíšený podľa závažnosti (Dobré → Dusno → Zlé → Nebezpečné → Evakuovať). Presné pásma ppm, farby a podrobnosti o AQI pozri v [Metriky uzla — Kvalita vzduchu](node-metrics#air-quality-metrics).
+Údaj CO₂ je farebne odlíšený podľa závažnosti (Dobré → Dusno → Zlé → Nebezpečné → Evakuovať). Presné pásma ppm, farby a podrobnosti o AQI pozri v [Metriky uzla — Kvalita vzduchu](node-metrics#metriky-kvality-vzduchu).
 
 Údaje o kvalite vzduchu možno zobraziť ako informačné karty na obrazovke detailu uzla, vykresliť v čase a exportovať do CSV.
 

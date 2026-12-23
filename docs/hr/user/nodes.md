@@ -20,7 +20,7 @@ Zaslon Čvorovi prikazuje svaki čvor vidljiv u Vašoj mreži.
 ## Popis čvorova
 
 Popis čvorova prikazuje svaki čvor koji je Vaš čvor čuo, uključujući:
-- **Naziv čvora** — dugi naziv čvora ili prikazni naziv koji ste mu dali (vidi [Prikazni nazivi](#display-names))
+- **Naziv čvora** — dugi naziv čvora ili prikazni naziv koji ste mu dali (vidi [Prikazni nazivi](#prikazni-nazivi))
 - **Kratki naziv** — 4-znakovni identifikator
 - **Kvaliteta signala** — SNR, RSSI i riječ o kvaliteti, prikazano samo za čvorove koje je Vaš čvor čuo izravno. U rasporedu Potpuno čvor koji je dosegnut preko posrednika ovdje prikazuje broj skokova; čvor koji je čuo samo preko MQTT-a ne prikazuje ništa od toga
 - **Zadnje viđen** — vrijeme od zadnje komunikacije
@@ -155,12 +155,12 @@ S popisa čvorova možete:
 - **Dodirnuti** čvor da vidite stranicu pojedinosti
 - **Dodirnuti i držati** za brze radnje:
   - **Poruka**, za otvaranje izravne poruke
-  - **Postavi prikazni naziv**, za davanje čvoru [lokalnog naziva](#display-names)
+  - **Postavi prikazni naziv**, za davanje čvoru [lokalnog naziva](#prikazni-nazivi)
   - **Dodaj u favorite** ili **Ukloni iz favorita**
   - **Isključi obavijesti** ili **Uključi**, prikazano tek kad Vaš čvor javi firmware 2.7.18 ili noviji
   - **Praćenje rute**, koje glasi **Praćenje rute za** *N* **s** i ostaje onemogućeno 10 sekundi nakon svakog zahtjeva za praćenjem rute
   - **Otvori kompas**, za čvor s položajem
-  - **Otvori prikaz mreže**, za čvor s položajem na telefonu koji podržava [AR prikaz mreže](map-and-waypoints#ar-mesh-view)
+  - **Otvori prikaz mreže**, za čvor s položajem na telefonu koji podržava [AR prikaz mreže](map-and-waypoints#pogled-ar-mesh-mreže)
   - **Zanemari** ili **Ukloni iz zanemarenih**
   - **Ukloni**
 
@@ -170,7 +170,7 @@ Dodirnite i držite **Vaš vlastiti čvor** i dobit ćete njegov izbornik, s ovi
 
 - **Ažuriraj status** otvara zaslon Korisnik s kursorom već u polju Poruka statusa. Treba firmware 2.7.20 ili noviji s uključenim modulom Poruka statusa. Za samo polje pogledajte [Postavke — Uređaj i korisnik](settings-radio-user).
 - **Uredi naziv** otvara [Postavke — Uređaj i korisnik](settings-radio-user), gdje mijenjate naziv koji Vaš čvor emitira svima.
-- **Dijeli kontakt** otvara [dijaloški okvir kontakta](#sharing-a-contact), na firmwareu 2.6.8 ili novijem.
+- **Dijeli kontakt** otvara [dijaloški okvir kontakta](#dijeljenje-kontakta), na firmwareu 2.6.8 ili novijem.
 
 ## Dijeljenje kontakta
 

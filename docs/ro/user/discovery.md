@@ -178,7 +178,7 @@ Odată activat și transmițând prin LoRa, nodul dvs. transmite periodic lista 
 
 #### Vizualizarea datelor despre vecini
 
-- Deschideți ecranul de detalii al unui nod și găsiți **Informații despre vecini** în secțiunea **Telemetrie**. Rândul apare odată ce aplicația a primit lista de vecini a acelui nod sau cât timp modulul este activat pentru nodul dvs. conectat. Butonul său de solicitare cere nodului o listă nouă și apare doar cât timp nodul dvs. conectat are modulul activat, pentru că firmware-ul elimină informațiile despre vecini de pe un nod care le are dezactivate. Butonul său de jurnal deschide [jurnalul Informațiilor despre vecini](node-metrics#neighbor-info) al nodului.
+- Deschideți ecranul de detalii al unui nod și găsiți **Informații despre vecini** în secțiunea **Telemetrie**. Rândul apare odată ce aplicația a primit lista de vecini a acelui nod sau cât timp modulul este activat pentru nodul dvs. conectat. Butonul său de solicitare cere nodului o listă nouă și apare doar cât timp nodul dvs. conectat are modulul activat, pentru că firmware-ul elimină informațiile despre vecini de pe un nod care le are dezactivate. Butonul său de jurnal deschide [jurnalul Informațiilor despre vecini](node-metrics#informații-despre-vecini) al nodului.
 - Fiecare intrare de vecin arată nodul auzit direct și calitatea semnalului său.
 - Combinați datele despre vecini de la mai multe noduri pentru a înțelege topologia completă a mesh-ului.
 

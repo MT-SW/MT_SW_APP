@@ -178,7 +178,7 @@ Keď je modul zapnutý a vysiela cez LoRa, váš uzol pravidelne vysiela svoj zo
 
 #### Zobrazenie údajov o susedoch
 
-- Otvorte obrazovku podrobností uzla a v sekcii **Telemetria** nájdite **Informácie o susedoch**. Riadok sa zobrazí, keď aplikácia dostane zoznam susedov tohto uzla, alebo keď je modul Informácie o susedoch zapnutý na vašom pripojenom uzle. Jeho tlačidlo žiadosti požiada uzol o čerstvý zoznam a zobrazí sa iba vtedy, keď má váš pripojený uzol modul zapnutý, pretože firmvér zahodí informácie o susedoch na uzle, ktorý ho má vypnutý. Jeho tlačidlo záznamu otvorí [záznam Informácií o susedoch](node-metrics#neighbor-info) daného uzla.
+- Otvorte obrazovku podrobností uzla a v sekcii **Telemetria** nájdite **Informácie o susedoch**. Riadok sa zobrazí, keď aplikácia dostane zoznam susedov tohto uzla, alebo keď je modul Informácie o susedoch zapnutý na vašom pripojenom uzle. Jeho tlačidlo žiadosti požiada uzol o čerstvý zoznam a zobrazí sa iba vtedy, keď má váš pripojený uzol modul zapnutý, pretože firmvér zahodí informácie o susedoch na uzle, ktorý ho má vypnutý. Jeho tlačidlo záznamu otvorí [záznam Informácií o susedoch](node-metrics#informácie-o-susedoch) daného uzla.
 - Každá položka suseda ukazuje uzol, ktorý bol priamo počutý, a jeho kvalitu signálu.
 - Spojte údaje o susedoch z viacerých uzlov, aby ste pochopili celú topológiu mesh siete.
 

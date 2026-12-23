@@ -196,7 +196,7 @@ Pred začetkom odklopite kabel USB. Ko je kabel priključen, se novi nalagalnik 
 
 Aplikacija novi nalagalnik pošlje prek Bluetootha, nato namesti vašo datoteko ali izvirno izdajo, ker zapis nalagalnika izbriše prejšnjega. Celotna posodobitev traja približno 10 minut. Nato vrstica **Nalagalnik** prikaže najnovejšo izdajo.
 
-Pred zapisom aplikacija preveri prenos in iz nalagalnika prebere ime plošče. Če paket ne uspe preverjanja, nič se ne zapiše. Prek Bluetootha posodobitev deluje samo na nalagalniku, ki uporablja Legacy DFU. Pri katerem koli drugem se posodobitev ustavi, nič se ne zapiše, aplikacija pa poskuša vrniti vozlišče na njegov firmware. Če ostane v načinu posodabljanja, glejte [Posodobitev obstala](#update-stuck). Če nalagalnik navede drugo ploščo ali nobene, se nič ne zapiše in vozlišče se ponovno zažene s svojim firmwareom.
+Pred zapisom aplikacija preveri prenos in iz nalagalnika prebere ime plošče. Če paket ne uspe preverjanja, nič se ne zapiše. Prek Bluetootha posodobitev deluje samo na nalagalniku, ki uporablja Legacy DFU. Pri katerem koli drugem se posodobitev ustavi, nič se ne zapiše, aplikacija pa poskuša vrniti vozlišče na njegov firmware. Če ostane v načinu posodabljanja, glejte [Posodobitev obstala](#posodobitev-obstala). Če nalagalnik navede drugo ploščo ali nobene, se nič ne zapiše in vozlišče se ponovno zažene s svojim firmwareom.
 
 Vozlišče, ki se po zapisu nalagalnika ne vrne prek Bluetootha, lahko dokončate na enega od dveh načinov: namestite firmware z njegovega pogona posodobitve prek USB ali pa ga odklopite, ponastavite in v zavihku **Povezava** uporabite **Nadaljuj posodobitev firmwarea**.
 

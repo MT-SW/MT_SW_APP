@@ -93,7 +93,7 @@ Tai svarbiausia pranešimams. Jei paruošimo metu juos atsisakėte, ši eilutė 
 
 ## Po paruošimo
 
-Suteikus leidimus, programa atveria pagrindinę sąsają. Pirmas veiksmas turėtų būti prisijungimas prie mesh mazgo — išsamias instrukcijas žr. [Ryšiai](connections). Mazgas, kuriam dar nenustatytas LoRa regionas, pirmą kartą prisijungus atveria vedamąjį paruošimą — žr. [Po pirmo prisijungimo](connections#after-your-first-connection).
+Suteikus leidimus, programa atveria pagrindinę sąsają. Pirmas veiksmas turėtų būti prisijungimas prie mesh mazgo — išsamias instrukcijas žr. [Ryšiai](connections). Mazgas, kuriam dar nenustatytas LoRa regionas, pirmą kartą prisijungus atveria vedamąjį paruošimą — žr. [Po pirmo prisijungimo](connections#po-pirmo-prisijungimo).
 
 > 💡 **Patarimas:** jei paruošimo metu praleidote kai kuriuos leidimus, programoje atverkite skiltį **Leidimai** programos **Nustatymai**. Ten išvardytas kiekvienas vykdymo metu prašomas leidimas su dabartine būkle ir keliu atgal — įskaitant pranešimus, dėl kurių sistema pati daugiau neklaus.
 

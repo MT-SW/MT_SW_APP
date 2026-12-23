@@ -36,7 +36,7 @@ Bazı düğümler, etiket üzerinde basılı ya da düğümün ekranında göste
 
 Taranan kod bir ağ bağlantı kodu değilse ya da uygulamanın kullanamayacağı bir adres içeriyorsa, "Bu kod bir ağ bağlantı kodu değil." yazar ve hiçbir şeye bağlanmaz. Ağ adresi bir sunucu ister, USB adresi ise bir bağlantı noktası adı ister. Koddaki PIN altı haneli ve 100000 ile 999999 arasında değilse (baştaki sıfır olmadan) yok sayılır ve eşleştirme bunu her zamanki gibi ister.
 
-Bağlı olduğunuz düğüm için bir bağlantı kodu oluşturmak amacıyla bağlantı kartındaki **Etiket yazdır** öğesine dokunun. Bu, bir Niimbot D110 ya da B1 etiket yazıcısında bir bağlantı etiketi yazdırır; bir [kişinin isim etiketinin yazdırılma biçimi](nodes#printing-a-name-tag) ile aynıdır. Düğümün adları, her etiket uzunluğunda SCAN TO CONNECT (BAĞLANMAK İÇİN TARAYIN) bandının altında kodun yanında yer alır. En alt satır taramanın nasıl bağlandığını gösterir (Bluetooth, Wi-Fi ya da Ethernet; kodda PIN varsa "PIN" ile birlikte) ve uygun olduğu yerde düğüm kimliğini ekler; B1 kartında düğüm kimliği kendi satırındadır. Düğme, Bluetooth'lu bir Android telefonda, Bluetooth ya da ağ üzerinden bağlı bir düğüm için görünür; USB bağlantısının paylaşılacak bir kodu yoktur.
+Bağlı olduğunuz düğüm için bir bağlantı kodu oluşturmak amacıyla bağlantı kartındaki **Etiket yazdır** öğesine dokunun. Bu, bir Niimbot D110 ya da B1 etiket yazıcısında bir bağlantı etiketi yazdırır; bir [kişinin isim etiketinin yazdırılma biçimi](nodes#ad-etiketi-yazdırma) ile aynıdır. Düğümün adları, her etiket uzunluğunda SCAN TO CONNECT (BAĞLANMAK İÇİN TARAYIN) bandının altında kodun yanında yer alır. En alt satır taramanın nasıl bağlandığını gösterir (Bluetooth, Wi-Fi ya da Ethernet; kodda PIN varsa "PIN" ile birlikte) ve uygun olduğu yerde düğüm kimliğini ekler; B1 kartında düğüm kimliği kendi satırındadır. Düğme, Bluetooth'lu bir Android telefonda, Bluetooth ya da ağ üzerinden bağlı bir düğüm için görünür; USB bağlantısının paylaşılacak bir kodu yoktur.
 
 > 🔒 **Güvenlik:** Düğüm Bluetooth üzerinden bağlıysa ve 100000 ile 999999 arasında sabit bir PIN ile eşleşiyorsa, kod bu PIN'i taşır ve etiketi tarayan herkes düğümle eşleşebilir. Yalnızca adresi yazdırmak için yazdırma sayfasındaki **PIN'i ekle** seçeneğini kapatın. PIN hiçbir zaman metin olarak yazdırılmaz ve uygulama PIN'i asla ayarlamaz ya da değiştirmez. Ağ üzerinden bağlı bir düğüm ya da rastgele PIN ile ya da hiç PIN olmadan eşleşen bir düğüm PIN'siz bir kod alır.
 
@@ -176,7 +176,7 @@ Düğüm fabrikadan LoRa bölgesi ayarlanmadan çıkar ve siz ayarlayana kadar i
 1. **Bölge.** Bulunduğunuz bölgeyi listede arayın. Uygulama, dil ve bölge ayarlarınıza uyan bölgeyi önerir; onaylayın ya da başka birini seçin. Bir bölge seçilene kadar **İleri** kullanılamaz.
 2. **Ön ayar.** Modem ön ayarı ağın menzilini ve hızını belirler; bir ağdaki herkes aynısını kullanır. **Kaydet** bölgeyi ve ön ayarı birlikte yazar. Firmware 2.8'den eski ise düğüm kaydettikten sonra yeniden başlar ve kurulum, yeniden bağlandığında devam eder.
 3. **Ad.** Diğer kişilerin düğüm listelerinde ve haritalarında gördüğü adları girin. Bunu sunan firmware'de sayfada ayrıca bir **Durum mesajı** bulunur. **Kaydet** adları yazar; **Atla** kaydetmeden ilerler. Lisanslı operatörler bu sayfayı atlar.
-4. **Yakındaki ağlar.** [Ağ işareti](discovery#mesh-beacon) modülü olan bir düğümde, yakındaki ağlardan gelen davetleri almak için **Işaretleri dinle** seçeneğini açın, ardından duyduğunuz birinde **Katıl** ya da **Kanal ekle** öğesine dokunun.
+4. **Yakındaki ağlar.** [Ağ işareti](discovery#mesh-i̇şareti) modülü olan bir düğümde, yakındaki ağlardan gelen davetleri almak için **Işaretleri dinle** seçeneğini açın, ardından duyduğunuz birinde **Katıl** ya da **Kanal ekle** öğesine dokunun.
 
 Kurulum yalnızca bağlı olduğunuz düğüme yazar ve yalnızca o bağlantı sürdüğü sürece yazar. Kurulumu kapatırsanız uygulama o düğüm için kendiliğinden bir daha açmaz. Bölge ayarlandığında kart artık gösterilmez. **Ayarlar** ekranında kendi düğümünüz için bir satır vardır: bölge ayarlanana kadar **Cihazı kurun**, sonrasında **Cihaz ayarlarını düzenle** yazar.
 
@@ -184,7 +184,7 @@ Bölge ayarlandıktan sonra sekme, düğümün yalnızca alabildiğini de uyarı
 
 Bu kartlar yalnızca bağlı olduğunuz düğüm için, yönetilen modda değilken ve ayarları yazılabilirken görünür.
 
-Daha fazla bilgi için bkz. [Ayarlar — Cihaz ve kullanıcı](settings-radio-user#lora-config).
+Daha fazla bilgi için bkz. [Ayarlar — Cihaz ve kullanıcı](settings-radio-user#lora-yapılandırması).
 
 ### Şeffaf mod
 

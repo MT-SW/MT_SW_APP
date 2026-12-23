@@ -41,7 +41,7 @@ Na **Nastavenia → Používateľ**. Obrazovka tiež zobrazuje len na čítanie 
 | Nastavenie | Popis | Predvolené |
 |---------|-------------|---------|
 | Licencovaný rádioamatér (Ham) | Zapnite, ak máte licenciu rádioamatéra. Zapnutie sa potvrdzuje v dialógu, pretože licencovaný režim odstráni šifrovacie kľúče kanálov a všetku komunikáciu posiela ako nešifrovanú. Na firmvéri, ktorý podpisuje pakety, súhrn doplní, že podpísaný NodeInfo spája vašu volaciu značku s kľúčom uzla, ale nedokazuje, že máte licenciu, a že podpis zistí zmeny, no neurobí komunikáciu súkromnou ani nezabráni opakovaniu. Na vašom uzle potom premenuje **Dlhý názov** na **Volacia značka** (až 7 znakov) a pridá samostatný, voliteľný **Dlhý názov**, ktorý sa pripojí k volacej značke. Pri vzdialenej správe pole ostane **Dlhý názov** | Vypnuté |
-| Dlhý názov | Názov, ktorý váš uzol vysiela. Až 24 bajtov na firmvéri 2.8 alebo novšom a 39 na starších. Ak chcete iný uzol premenovať len na tomto zariadení, pozrite [Zobrazované názvy](nodes#display-names) | Nastaví firmvér |
+| Dlhý názov | Názov, ktorý váš uzol vysiela. Až 24 bajtov na firmvéri 2.8 alebo novšom a 39 na starších. Ak chcete iný uzol premenovať len na tomto zariadení, pozrite [Zobrazované názvy](nodes#zobrazované-názvy) | Nastaví firmvér |
 | Krátky názov | Až štyri znaky | Nastaví firmvér |
 | Stavová správa | Krátky verejný voľný text o stave, ktorý iné uzly zobrazia pri vašom uzle, až 80 bajtov. Vymaže sa tlačidlom **✕** v poli. Uzol ju vysiela do siete, keď ju zmeníte, a potom znova každých 12 hodín. Potrebuje firmvér 2.7.20 alebo novší, inak sa nezobrazí | Prázdne |
 | Nedá sa osloviť | Označí uzol ako nemonitorovaný alebo infraštruktúrny, ktorému by nikto nemal posielať správy. Táto aplikácia ho v zozname uzlov zobrazuje ikonou. Na zmenu treba firmvér 2.6.9 alebo novší | Vypnuté |
@@ -85,13 +85,13 @@ Na **Nastavenia → LoRa**. Tieto nastavenia určujú, kde a ako uzol vysiela. R
 | Môže ísť na MQTT | Povoliť, aby brány preposielali vaše pakety na MQTT | Vypnuté |
 | Prepísať cyklus vysielania | Ignoruje obmedzenie cyklu vysielania regiónu. V väčšine regiónov je to nezákonné; zapnite to len vtedy, ak to dovoľuje vaša licencia | Vypnuté |
 | Ventilátor zosilňovača vypnutý | Vypne ventilátor výkonového zosilňovača. Zobrazí sa len na hardvéri, ktorý ho má | Vypnuté |
-| Predvoľby | Kompromis medzi rýchlosťou a dosahom, uvedený celým názvom, napríklad **Long Range - Fast**. Pozri [Modemové predvoľby](#modem-presets) | Long Fast. Keď sa uzlu s firmvérom 2.8 alebo novším prvýkrát nastaví región Spojené štáty, aplikácia vyberie Long Turbo |
+| Predvoľby | Kompromis medzi rýchlosťou a dosahom, uvedený celým názvom, napríklad **Long Range - Fast**. Pozri [Modemové predvoľby](#modemové-predvoľby) | Long Fast. Keď sa uzlu s firmvérom 2.8 alebo novším prvýkrát nastaví región Spojené štáty, aplikácia vyberie Long Turbo |
 | Región | Regulačný región pre frekvenčné pásma. Musíte ho nastaviť pred vysielaním. Na firmvéri 2.8 alebo novšom prvý nastavený región vytvorí aj identifikačný kľúč uzla a dá mu nové číslo uzla | Nenastavené (treba nakonfigurovať) |
 | Zosilnenie príjmu (RX Boosted) | Dodatočné zosilnenie príjmu na rádiách SX126x; mierne zvýši spotrebu prúdu | Zapnuté |
 | Rozprestieracie číslo | Len ručný režim: 5 až 12. Vyššie číslo dosiahne ďalej, ale pomalšie. Na rádiách SX127x (RF95) firmvér nepríjme 5 ani 6 a namiesto nich použije 11 | Podľa predvoľby |
 | Vysielanie povolené | Keď to vypnete, uzol bude len prijímať | Zapnuté |
 | Výkon vysielania | V dBm. 0 použije najvyšší výkon povolený v regióne, čo vyhovuje väčšine uzlov | 0 (maximum regiónu) |
-| Transparentný režim | Urobí z uzla surový LoRa modem pre iný program, napríklad meshtasticd. Pred zapnutím aplikácia žiada potvrdenie, pretože kým je zapnutý, z aplikácie prestanú fungovať správy, polohy, aktualizácie uzlov a vzdialená správa. Môžete ho meniť len na uzle, ku ktorému ste pripojení; vzdialený uzol, ktorý ho má zapnutý, ho zobrazuje len na čítanie, lebo vzdialená správa k uzlu v transparentnom režime nedosiahne. Firmvér, ktorý ho nepodporuje, nastavenie ignoruje a uloženie to oznámi. Pozri [Transparentný režim](connections#transparent-mode) | Vypnuté |
+| Transparentný režim | Urobí z uzla surový LoRa modem pre iný program, napríklad meshtasticd. Pred zapnutím aplikácia žiada potvrdenie, pretože kým je zapnutý, z aplikácie prestanú fungovať správy, polohy, aktualizácie uzlov a vzdialená správa. Môžete ho meniť len na uzle, ku ktorému ste pripojení; vzdialený uzol, ktorý ho má zapnutý, ho zobrazuje len na čítanie, lebo vzdialená správa k uzlu v transparentnom režime nedosiahne. Firmvér, ktorý ho nepodporuje, nastavenie ignoruje a uloženie to oznámi. Pozri [Transparentný režim](connections#transparentný-režim) | Vypnuté |
 | Použiť predvoľbu | Vypnite, ak chcete **Rozprestieracie číslo**, **Kódovací pomer** a **Šírku pásma** nastaviť ručne namiesto prevzatia z predvoľby modemu | Zapnuté |
 
 Zoznam predvolieb je tiež filtrovaný podľa toho, čo váš región legálne dovoľuje, takže predvoľba povolená v jednom regióne sa v inom nezobrazí. Zmena regiónu preto môže urobiť vašu aktuálnu predvoľbu nelegálnou — aplikácia ju opraví a prepne na predvolenú predvoľbu regiónu, namiesto aby nechala nepoužiteľné nastavenie. Samotný zoznam regiónov filtruje podľa toho, čo podporuje váš firmvér, takže regióny pridané vo verzii 2.8 sa zobrazia len na verzii 2.8 alebo novšej, spolu s tým regiónom, ktorý už uzol má nastavený.
@@ -143,7 +143,7 @@ Modemová predvoľba riadi základný kompromis medzi **dosahom** a **prenosovou
 
 Všetky uzly na rovnakom kanáli musia používať rovnakú modemovú predvoľbu. Uzly s nesúladnými predvoľbami sa nemôžu navzájom dorozumieť, aj keď majú rovnakú frekvenciu a šifrovací kľúč.
 
-Odhady dosahu v tabuľke [Modemové predvoľby](#modem-presets) predpokladajú rovinatý terén a skromné antény. Výhoda nadmorskej výšky (kopec, strecha) dosah výrazne zvyšuje. Dobre umiestnený Smerovač s Long Fast môže často prekonať uzol pri zemi s Long Slow.
+Odhady dosahu v tabuľke [Modemové predvoľby](#modemové-predvoľby) predpokladajú rovinatý terén a skromné antény. Výhoda nadmorskej výšky (kopec, strecha) dosah výrazne zvyšuje. Dobre umiestnený Smerovač s Long Fast môže často prekonať uzol pri zemi s Long Slow.
 
 ## Nastavenia displeja
 

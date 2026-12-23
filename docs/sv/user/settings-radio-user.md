@@ -48,7 +48,7 @@ Under **Inställningar → Användare**. Skärmen visar också det skrivskyddade
 | Inställning | Beskrivning | Standard |
 |---------|-------------|---------|
 | Licensierad amatörradio (Ham) | Slå på om du har en licens för amatörradio. Att slå på det kräver en bekräftelsedialog först, eftersom det licensierade läget tar bort kanalkrypteringsnycklarna och skickar all trafik som okrypterad text. På firmware som signerar paket visar sammanfattningen att en signerad NodeInfo kopplar ditt anropstecken till din nodnyckel utan att bevisa att du har licensen, och att signeringen upptäcker ändringar men inte gör trafiken privat eller stoppar upprepning. På din egen nod döps **Långt namn** då om till **Anropstecken** (upp till 7 tecken), och ett separat, valfritt **Långt namn** läggs till och fogas efter anropstecknet. Via fjärradministration är fältet kvar som **Långt namn** | Av |
-| Långt namn | Namnet din nod sänder ut. Upp till 24 byte på firmware 2.8 eller nyare, och 39 på äldre firmware. För att byta namn på en annan nod bara på den här enheten, se [Visningsnamn](nodes#display-names) | Satt av firmware |
+| Långt namn | Namnet din nod sänder ut. Upp till 24 byte på firmware 2.8 eller nyare, och 39 på äldre firmware. För att byta namn på en annan nod bara på den här enheten, se [Visningsnamn](nodes#visningsnamn) | Satt av firmware |
 | Kort namn | Upp till fyra tecken | Satt av firmware |
 | Statusmeddelande | En kort, offentlig fri text som andra noder visar bredvid din nod, upp till 80 byte, rensas med **✕** i fältet. Noden sänder det till mesh när du ändrar det och igen var 12:e timme. Kräver firmware 2.7.20 eller nyare, och finns inte på äldre firmware | Tomt |
 | Ej meddelbar | Markerar noden som obevakad eller infrastruktur, en som ingen ska försöka skicka meddelanden till. Appen visar den med en ikon i nodlistan. Firmware 2.6.9 eller nyare krävs för att ändra den | Av |
@@ -96,13 +96,13 @@ Under **Inställningar → LoRa**. Dessa inställningar avgör var och hur noden
 | OK för MQTT | Tillåt att dina paket vidarebefordras till MQTT av gateways | Av |
 | Åsidosätt arbetscykel | Ignorerar regionens gräns för arbetscykel. Olagligt i de flesta regioner; slå bara på det där din licens tillåter det | Av |
 | PA-fläkt avstängd | Stäng av effektförstärkarens fläkt. Visas bara på hårdvara som har en | Av |
-| Förinställningar | Avvägning mellan hastighet och räckvidd, listade med fullt namn, till exempel **Long Range - Fast**. Se [Modemförinställningar](#modem-presets) | Long Fast. När en nod med firmware 2.8 eller nyare först ställs in på regionen Förenta staterna väljer appen Long Turbo |
+| Förinställningar | Avvägning mellan hastighet och räckvidd, listade med fullt namn, till exempel **Long Range - Fast**. Se [Modemförinställningar](#modemförinställningar) | Long Fast. När en nod med firmware 2.8 eller nyare först ställs in på regionen Förenta staterna väljer appen Long Turbo |
 | Region | Regulatorisk region för frekvensband. Du måste ställa in den innan du sänder. På firmware 2.8 eller nyare skapar den första regionen som ställs in även nodens identitetsnyckel och ger den ett nytt nodnummer | Ej satt (måste konfigureras) |
 | RX-förstärkning | Extra mottagningsförstärkning på SX126x-radios; kostar lite ström | På |
 | Spridningsfaktor | Endast manuellt läge: 5 till 12. Högre sprider längre men långsammare. På SX127x (RF95)-radios accepterar firmware inte 5 eller 6 och använder 11 i stället | Från förinställning |
 | Sändning aktiverad | Stänger du av detta blir noden enbart mottagande | På |
 | Sändningseffekt | I dBm. 0 använder den högsta effekt som är tillåten i regionen, vilket passar de flesta noder | 0 (regionens max) |
-| Transparent läge | Gör noden till ett rått LoRa-modem för ett annat program, till exempel meshtasticd. Appen ber dig bekräfta innan du slår på det, eftersom meddelanden, positioner, noduppdateringar och fjärradministration slutar fungera från appen medan det är på. Du kan bara ändra det på noden du är ansluten till. En fjärrnod där det är på visas skrivskyddad, eftersom fjärradministration inte når en nod i transparent läge. Firmware som inte stöder det ignorerar inställningen, och sparandet säger det. Se [Transparent läge](connections#transparent-mode) | Av |
+| Transparent läge | Gör noden till ett rått LoRa-modem för ett annat program, till exempel meshtasticd. Appen ber dig bekräfta innan du slår på det, eftersom meddelanden, positioner, noduppdateringar och fjärradministration slutar fungera från appen medan det är på. Du kan bara ändra det på noden du är ansluten till. En fjärrnod där det är på visas skrivskyddad, eftersom fjärradministration inte når en nod i transparent läge. Firmware som inte stöder det ignorerar inställningen, och sparandet säger det. Se [Transparent läge](connections#transparent-läge) | Av |
 | Använd förinställning | Stäng av för att ställa in **Spridningsfaktor**, **Kodningshastighet** och **Bandbredd** för hand i stället för att ta dem från modemförinställningen | På |
 
 Listan över förinställningar filtreras också efter vad din region lagligen tillåter,
@@ -158,7 +158,7 @@ Modemförinställningen styr den grundläggande avvägningen mellan **räckvidd*
 
 Alla noder på samma kanal måste använda samma modemförinställning. Noder med olika förinställningar kan inte kommunicera, även om de delar samma frekvens och krypteringsnyckel.
 
-Räckviddsuppskattningarna i tabellen [Modemförinställningar](#modem-presets) förutsätter platt terräng och måttliga antenner. En höjdfördel (kulle, tak) ökar den effektiva räckvidden kraftigt. En väl placerad router med Long Fast kan ofta överträffa en nod på marknivå med Long Slow.
+Räckviddsuppskattningarna i tabellen [Modemförinställningar](#modemförinställningar) förutsätter platt terräng och måttliga antenner. En höjdfördel (kulle, tak) ökar den effektiva räckvidden kraftigt. En väl placerad router med Long Fast kan ofta överträffa en nod på marknivå med Long Slow.
 
 ## Skärmkonfiguration
 

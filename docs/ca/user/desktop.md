@@ -145,8 +145,8 @@ Requisits:
 
 - Les descàrregues de mapa base sense connexió i els arxius `.mbtiles` locals no estan disponibles a l'escriptori. El terreny sense connexió sí — vegeu [Mapa i punts de ruta](map-and-waypoints).
 - La importació de `.kml`/`.kmz`/GeoJSON funciona — vegeu
-  [Mapa i punts de ruta](map-and-waypoints#map-layers). Les fonts de rajoles de xarxa pròpies també funcionen —
-  vegeu [Mapa i punts de ruta](map-and-waypoints#adding-your-own-tile-source)
+  [Mapa i punts de ruta](map-and-waypoints#capes-del-mapa). Les fonts de rajoles de xarxa pròpies també funcionen —
+  vegeu [Mapa i punts de ruta](map-and-waypoints#afegir-la-vostra-pròpia-font-de-rajoles)
 - El flux de manteniment per USB — esborrat de fàbrica i actualització del carregador d'arrencada de nRF52/RP2040 — és només d'Android, i l'aplicació d'escriptori no l'ofereix. Useu el [Flasher web](https://flasher.meshtastic.org) en lloc seu
 - Algunes funcions específiques d'Android (ginys, canals de notificació concrets) no estan disponibles
 - El rendiment pot variar en maquinari de baixes prestacions que executi Compose Desktop. L'aplicació pot fer servir fins al 90 % de la RAM de la màquina per a la seva memòria dinàmica (el model de l'assistent i els mapes necessiten espai); la JVM només agafa el que realment fa servir

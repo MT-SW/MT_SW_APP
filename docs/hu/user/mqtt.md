@@ -44,7 +44,7 @@ Az internet-hozzáféréssel (Wi-Fi vagy Ethernet) rendelkező átjáró csomóp
 | **Felhasználónév** | Bróker-hitelesítés | meshdev |
 | **Jelszó** | Bróker-hitelesítés | large4cats |
 | **Titkosítás engedélyezve** | A csatornakulccsal továbbra is titkosított csomagok közzététele | Engedélyezve |
-| **JSON-kimenet engedélyezve** | Csak 2.8-nál régebbi firmware-es csomóponton látszik, vagy amíg a beállítás még be van kapcsolva. Lásd: [Üzenetformátumok](#message-formats) | Letiltva |
+| **JSON-kimenet engedélyezve** | Csak 2.8-nál régebbi firmware-es csomóponton látszik, vagy amíg a beállítás még be van kapcsolva. Lásd: [Üzenetformátumok](#üzenetformátumok) | Letiltva |
 | **TLS engedélyezve** | Biztonságos kapcsolat a brókerhez | Letiltva |
 | **Gyökértéma** | Az üzenetek alaptémája. Bármely írásrendszer betűi elfogadottak. Üres mező esetén a firmware alapértelmezését használja | `msh`, amelyet a csomópont `msh/<REGION>`-ra ír át, amikor régiót állítasz be, miközben a nyilvános brókert használja |
 | **MQTT-kliens proxy** | Az MQTT továbbítása a csatlakoztatott alkalmazáson keresztül | Letiltva |

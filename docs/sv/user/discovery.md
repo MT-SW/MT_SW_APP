@@ -178,7 +178,7 @@ När den är aktiverad och sänder över LoRa sänder din nod regelbundet sin gr
 
 #### Visa grannenlistor
 
-- Öppna en nods detaljskärm och hitta **Grannhämtning** i avsnittet **Telemetri**. Raden visas när appen har tagit emot nodens grannlista, eller medan modulen är på för din anslutna nod. Dess begärandeknapp ber noden om en färsk lista och visas bara medan din anslutna nod har modulen på, eftersom firmware tar bort grannhämtningsdata från en nod som har den av. Dess loggknapp öppnar nodens [loggen för grannhämtning](node-metrics#neighbor-info).
+- Öppna en nods detaljskärm och hitta **Grannhämtning** i avsnittet **Telemetri**. Raden visas när appen har tagit emot nodens grannlista, eller medan modulen är på för din anslutna nod. Dess begärandeknapp ber noden om en färsk lista och visas bara medan din anslutna nod har modulen på, eftersom firmware tar bort grannhämtningsdata från en nod som har den av. Dess loggknapp öppnar nodens [loggen för grannhämtning](node-metrics#grannhämtning).
 - Varje grannpost visar noden som hördes direkt och dess signalkvalitet.
 - Kombinera grannlistor från flera noder för att förstå hela meshets topologi.
 

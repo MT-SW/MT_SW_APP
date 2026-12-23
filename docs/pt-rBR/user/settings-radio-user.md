@@ -48,7 +48,7 @@ Em **Configurações → Usuário**. A tela também mostra o **ID do nó** e o *
 | Configuração | Descrição | Padrão |
 |---------|-------------|---------|
 | Radioamador licenciado (Ham) | Ative se você tem uma licença de radioamador. Ativar esta opção passa por uma janela de confirmação, porque o modo licenciado remove as chaves de criptografia do canal e envia todo o tráfego em texto puro. Em firmwares que assinam pacotes, o resumo informa que um NodeInfo assinado liga o seu indicativo à chave do seu nó sem comprovar que você tem a licença, e que a assinatura detecta alterações, mas não torna o tráfego privado nem impede repetição. No seu próprio nó, ela então troca o rótulo de **Nome longo** para **Indicativo** (até 7 caracteres) e adiciona um **Nome longo** separado e opcional, acrescentado ao indicativo. Por administração remota, o campo continua como **Nome longo** | Desligado |
-| Nome longo | O nome que o seu nó transmite. Até 24 bytes no firmware 2.8 ou mais recente, e 39 em firmwares anteriores. Para renomear outro nó somente neste dispositivo, veja [Nomes de exibição](nodes#display-names) | Definido pelo firmware |
+| Nome longo | O nome que o seu nó transmite. Até 24 bytes no firmware 2.8 ou mais recente, e 39 em firmwares anteriores. Para renomear outro nó somente neste dispositivo, veja [Nomes de exibição](nodes#nomes-de-exibição) | Definido pelo firmware |
 | Nome curto | Até quatro caracteres | Definido pelo firmware |
 | Mensagem de status | Um status curto e público, em texto livre, que outros nós exibem junto com o seu nó, de até 80 bytes; limpe com o **✕** no campo. O nó transmite a mensagem para a mesh quando você a altera e de novo a cada 12 horas. Exige firmware 2.7.20 ou mais recente; em firmwares anteriores ela não aparece | Vazio |
 | Não recebe mensagens | Marca o nó como não monitorado ou de infraestrutura, um que ninguém deve tentar mensagear. Este aplicativo mostra isso com um ícone na lista de nós. É preciso firmware 2.6.9 ou mais recente para alterá-lo | Desligado |
@@ -96,13 +96,13 @@ Em **Configurações → LoRa**. Estas configurações definem onde e como o nó
 | OK para MQTT | Permite que os seus pacotes sejam repassados ao MQTT pelos gateways | Desligado |
 | Substituir ciclo de trabalho | Ignora o limite de ciclo de trabalho da região. Ilegal na maioria das regiões; ligue-o somente onde a sua licença permitir | Desligado |
 | Ventilador do PA desativado | Desliga o ventilador do amplificador de potência. Aparece somente em hardware que tem um | Desligado |
-| Predefinições | Equilíbrio entre velocidade e alcance, listado pelo nome completo, como **Long Range - Fast**. Veja [Predefinições de modem](#modem-presets) | Long Fast. Quando um nó com firmware 2.8 ou mais recente é definido pela primeira vez para a região dos Estados Unidos, o aplicativo escolhe Long Turbo |
+| Predefinições | Equilíbrio entre velocidade e alcance, listado pelo nome completo, como **Long Range - Fast**. Veja [Predefinições de modem](#predefinições-de-modem) | Long Fast. Quando um nó com firmware 2.8 ou mais recente é definido pela primeira vez para a região dos Estados Unidos, o aplicativo escolhe Long Turbo |
 | Região | Região regulatória para as faixas de frequência. Você precisa defini-la antes de transmitir. No firmware 2.8 ou mais recente, a primeira região definida também cria a chave de identidade do nó e lhe dá um novo número de nó | Não definida (precisa configurar) |
 | Ganho RX aumentado | Ganho extra de recepção nos rádios SX126x; consome um pouco mais de corrente | Ligado |
 | Fator de espalhamento | Somente no modo manual: de 5 a 12. Um valor maior alcança mais longe, mas é mais lento. Nos rádios SX127x (RF95), o firmware não aceita 5 nem 6 e usa 11 no lugar | Da predefinição |
 | Transmissão ativada | Desligar esta opção torna o nó somente de recepção | Ligado |
 | Potência de transmissão | Em dBm. 0 usa a potência mais alta permitida pela região, o que serve para a maioria dos nós | 0 (máximo da região) |
-| Modo transparente | Transforma o nó em um modem LoRa bruto para outro programa, como o meshtasticd. O aplicativo pede confirmação antes de ligá-lo, porque mensagens, posições, atualizações de nós e a administração remota param de funcionar pelo aplicativo enquanto ele estiver ligado. Você só pode alterá-lo no nó ao qual está conectado; um nó remoto com essa opção ligada aparece somente para leitura, porque a administração remota não alcança um nó em modo transparente. Firmwares que não suportam o modo ignoram a configuração, e o salvamento informa isso. Veja [Modo transparente](connections#transparent-mode) | Desligado |
+| Modo transparente | Transforma o nó em um modem LoRa bruto para outro programa, como o meshtasticd. O aplicativo pede confirmação antes de ligá-lo, porque mensagens, posições, atualizações de nós e a administração remota param de funcionar pelo aplicativo enquanto ele estiver ligado. Você só pode alterá-lo no nó ao qual está conectado; um nó remoto com essa opção ligada aparece somente para leitura, porque a administração remota não alcança um nó em modo transparente. Firmwares que não suportam o modo ignoram a configuração, e o salvamento informa isso. Veja [Modo transparente](connections#modo-transparente) | Desligado |
 | Usar predefinição | Desligue para definir o **Fator de espalhamento**, a **Taxa de codificação** e a **Largura de banda** manualmente, em vez de usar os valores da predefinição do modem | Ligado |
 
 A lista de predefinições também é filtrada pelo que a sua região permite legalmente, então uma predefinição
@@ -158,7 +158,7 @@ A predefinição de modem controla o equilíbrio fundamental entre **alcance** e
 
 Todos os nós no mesmo canal precisam usar a mesma predefinição de modem. Nós com predefinições diferentes não se comunicam, mesmo que compartilhem a mesma frequência e a mesma chave de criptografia.
 
-As estimativas de alcance na tabela de [Predefinições de modem](#modem-presets) supõem terreno plano e antenas modestas. Uma vantagem de altitude (topo de morro, telhado) aumenta muito o alcance efetivo. Um Roteador bem posicionado com Long Fast costuma superar um nó no nível do chão com Long Slow.
+As estimativas de alcance na tabela de [Predefinições de modem](#predefinições-de-modem) supõem terreno plano e antenas modestas. Uma vantagem de altitude (topo de morro, telhado) aumenta muito o alcance efetivo. Um Roteador bem posicionado com Long Fast costuma superar um nó no nível do chão com Long Slow.
 
 ## Configuração da tela
 

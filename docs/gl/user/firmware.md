@@ -196,7 +196,7 @@ Desconecta o cable USB antes de comezar. Con cable conectado, o novo cargador ap
 
 A aplicación envía o novo cargador por Bluetooth, despois instala o teu ficheiro ou a versión orixinal, porque ao escribir o cargador o firmware bórrase. A actualización completa tarda uns 10 minutos. Despois, a fila **Cargador de arranque** mostra a última versión.
 
-Antes de escribir, a aplicación comproba a descarga e le o nome da placa do cargador. Se o paquete non supera a comprobación, non se escribe nada. Por Bluetooth a actualización só funciona cun cargador que use DFU Legacy. En calquera outro a actualización para sen escribir nada e a aplicación intenta devolver o nodo ao seu firmware. Se queda en modo de actualización, consulta [Actualización bloqueada](#update-stuck). Se o cargador indica outra placa ou ningunha, non se escribe nada e o nodo reinicia co seu firmware.
+Antes de escribir, a aplicación comproba a descarga e le o nome da placa do cargador. Se o paquete non supera a comprobación, non se escribe nada. Por Bluetooth a actualización só funciona cun cargador que use DFU Legacy. En calquera outro a actualización para sen escribir nada e a aplicación intenta devolver o nodo ao seu firmware. Se queda en modo de actualización, consulta [Actualización bloqueada](#actualización-bloqueada). Se o cargador indica outra placa ou ningunha, non se escribe nada e o nodo reinicia co seu firmware.
 
 Un nodo que non volve por Bluetooth despois de escribir o cargador pódese rematar de dous xeitos: instala o firmware desde a súa unidade de actualización por USB, ou desconéctao, reinícialo, e usa **Reanudar a actualización de firmware** na pestana **Conectar**.
 

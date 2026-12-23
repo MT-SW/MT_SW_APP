@@ -46,7 +46,7 @@ La longitud de la clave por sí sola no cambia el icono: una clave de 128 bits y
 4. Escribe el nombre del canal y la **PSK**, y elige si el canal usa enlace de subida y de bajada de MQTT. Al poner nombre a un canal nuevo se genera una clave nueva de 256 bits; el icono de actualizar junto a **PSK** genera otra.
 5. Toca **Guardar** para cerrar el editor. El cambio solo está en tu teléfono por ahora.
 6. Toca **Enviar** al final de la lista de canales para escribir los cambios en el nodo. **Cancelar**, o salir de la pantalla sin tocar **Enviar**, descarta los cambios.
-7. Opcional: comparte los canales con las personas que necesiten acceso; consulta [Compartir e importar canales](#sharing-and-importing-channels).
+7. Opcional: comparte los canales con las personas que necesiten acceso; consulta [Compartir e importar canales](#compartir-e-importar-canales).
 
 Al tocar un canal existente se abre el mismo editor, donde puedes cambiar el nombre, la PSK, el enlace de subida y de bajada de MQTT, y la precisión de la posición. En un canal que no está cifrado de forma segura, **Ubicación precisa** está desactivada y el control deslizante de precisión se detiene en 15 bits. En firmware 2.7.13 o posterior, el editor también tiene **Silenciar en la radio**, para tu propio nodo y mediante administración remota. Silencia el zumbador, el LED y las alertas en pantalla del canal en la radio, y sus notificaciones en todas las aplicaciones conectadas a él, salvo una alerta crítica o un mensaje que te mencione. Un mensaje con el carácter de campana sigue activando las alertas de campana de la radio, si están activadas. En la pestaña **Mensajes**, un canal así muestra el icono de silencio, y su diálogo **Silenciar notificaciones** indica que está silenciado en la radio. Un código de canal compartido nunca incluye un silencio, y una importación conserva los silencios que la aplicación leyó por última vez de tu nodo. Cada cambio en esta pantalla —añadir, editar, eliminar o arrastrar un canal a un nuevo orden— espera a **Enviar** de la misma forma.
 
@@ -57,7 +57,7 @@ En la pantalla **Canales**, toca **Compartir canales** para mostrar un código Q
 - **Reemplazar** sobrescribe todos los canales de su nodo con los tuyos y aplica tus ajustes de LoRa.
 - **Añadir** conserva sus canales y ajustes de LoRa y añade los tuyos.
 
-En un teléfono Android con Bluetooth, **Imprimir etiqueta** en ese diálogo imprime el código como etiqueta de canal en una impresora de etiquetas Niimbot D110 o B1, de la misma forma que un [contacto se imprime como etiqueta con nombre](nodes#printing-a-name-tag). La etiqueta muestra el nombre del primer canal, su región y preajuste, e indica si escanearla añade canales o los reemplaza. Un conjunto de canales cuyo código QR sea demasiado denso para escanearse desde la etiqueta no se imprime; comparte menos canales para imprimirlo.
+En un teléfono Android con Bluetooth, **Imprimir etiqueta** en ese diálogo imprime el código como etiqueta de canal en una impresora de etiquetas Niimbot D110 o B1, de la misma forma que un [contacto se imprime como etiqueta con nombre](nodes#imprimir-una-etiqueta-con-el-nombre). La etiqueta muestra el nombre del primer canal, su región y preajuste, e indica si escanearla añade canales o los reemplaza. Un conjunto de canales cuyo código QR sea demasiado denso para escanearse desde la etiqueta no se imprime; comparte menos canales para imprimirlo.
 
 Para recibir los canales de otra persona, usa el botón de importar de la misma pantalla: **Escanear código QR de canales compartidos**, **Introducir URL de canales compartidos** o, en un teléfono con NFC, **Escanear canales compartidos por NFC**. El diálogo **Importar canales** muestra los canales entrantes. Un código creado con **Reemplazar** se abre con **Reemplazar** seleccionado, y un código creado con **Añadir** solo ofrece **Añadir**. Los controles **Reemplazar** y **Añadir** solo eligen el modo: no cambia nada en tu nodo hasta que toques **Reemplazar canales** o **Añadir canales**. Un canal que reenvía mensajes hacia o desde MQTT, o que comparte tu ubicación, lo indica en su fila.
 
@@ -110,7 +110,7 @@ actuar directamente sobre ella:
 - **Desliza a la derecha para silenciar** (desliza de nuevo para reactivar) y **desliza a la izquierda para eliminar**.
   Un deslizamiento silencia hasta que lo reactives. Eliminar pide confirmación; silenciar muestra una barra con **Deshacer**.
   Estos silencios son los del teléfono; un canal silenciado en la radio sigue silenciado
-  hasta que desactives **Silenciar en la radio** en el [editor de canales](#adding-a-channel).
+  hasta que desactives **Silenciar en la radio** en el [editor de canales](#añadir-un-canal).
 - **Mantén pulsado para seleccionar** una o varias conversaciones, y luego usa la barra de acciones para
   **Fijar**, **Marcar como no leído**, silenciarlas o eliminarlas a la vez. El silencio de la barra de acciones
   abre **Silenciar notificaciones**, donde eliges **8 horas**, **1 semana** o **Siempre**, o **Reactivar**.
@@ -143,7 +143,7 @@ Una etiqueta de estado aparece solo debajo de **tus propios** mensajes salientes
 | Retransmitido, sin confirmar por el destinatario | En un mensaje directo, se muestra en un color de advertencia: el mensaje fue retransmitido, pero aún no ha llegado ningún acuse |
 | Enrutando por la cadena SF++... | Enrutado o almacenado en búfer por la cadena Store & Forward Plus Plus |
 | Confirmado en la cadena SF++ | Entrega confirmada mediante la cadena SF++ |
-| Error | La entrega falló: toca el estado para ver el motivo concreto (consulta [Errores de entrega](#delivery-errors)) |
+| Error | La entrega falló: toca el estado para ver el motivo concreto (consulta [Errores de entrega](#errores-de-entrega)) |
 
 Toca el estado bajo cualquier mensaje que hayas enviado para abrir sus detalles de entrega. Para un mensaje fallido, o un mensaje directo marcado como **Retransmitido, sin confirmar por el destinatario**, elige **Reenviar** para enviarlo de nuevo. El mensaje conserva su lugar en la conversación y su estado vuelve a empezar. **Reenviar** no se ofrece para **Canal/clave no coinciden** o **El mensaje es demasiado grande para enviarse**, que un segundo intento no puede arreglar, ni en una conversación archivada.
 

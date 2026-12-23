@@ -46,7 +46,7 @@ Sama dolžina ključa ne spremeni ikone: 128-bitni in 256-bitni ključ prikazuje
 4. Nastavite ime kanala in **PSK** ter izberite, ali kanal uporablja uplink in downlink MQTT. Ko poimenujete nov kanal, aplikacija zanj ustvari nov 256-bitni ključ; ikona za osvežitev poleg **PSK** ustvari novega.
 5. Tapnite **Shrani**, da zaprete urejevalnik. Sprememba je še vedno samo v vašem telefonu.
 6. Tapnite **Pošlji** na dnu seznama kanalov, da spremembe zapišete v vozlišče. **Prekliči** ali zapustitev zaslona brez tapa na **Pošlji** jih zavrže.
-7. Po želji delite kanale z ljudmi, ki potrebujejo dostop — glejte [Deljenje in uvoz kanalov](#sharing-and-importing-channels).
+7. Po želji delite kanale z ljudmi, ki potrebujejo dostop — glejte [Deljenje in uvoz kanalov](#deljenje-in-uvoz-kanalov).
 
 Tap na obstoječi kanal odpre isti urejevalnik, kjer lahko spremenite ime, PSK, uplink in downlink MQTT ter natančnost položaja. Pri kanalu, ki ni varno šifriran, je **Natančna lokacija** onemogočena, drsnik natančnosti pa se ustavi pri 15 bitih. Pri programski opremi 2.7.13 ali novejši urejevalnik ima tudi **Utišaj na radiu** za vaše vozlišče in prek oddaljenega skrbništva. Utiša zvočne, LED in zaslonske opozorila kanala na radiu ter njegova obvestila v vseh aplikacijah, povezanih z njim, razen kritičnega opozorila ali sporočila, ki vas omenja. Sporočilo z znakom zvonca še vedno sproži opozorila zvonca na radiu, če so ta vklopljena. Na zavihku **Sporočila** tak kanal prikazuje ikono utišanja, njegovo pogovorno okno **Utišaj obvestila** pa pove, da je na radiu utišan. Skupna koda kanala utišanja nikoli ne prenese, uvoz pa ohrani utišanja, ki jih je aplikacija nazadnje prebrala z vašega vozlišča. Vsaka sprememba na tem zaslonu — dodajanje, urejanje, brisanje ali vlečenje kanala v nov vrstni red — na enak način čaka na **Pošlji**.
 
@@ -57,7 +57,7 @@ Na zaslonu **Kanali** tapnite **Deli kanale**, da prikažete QR kodo in povezavo
 - **Zamenjaj** prepiše vse kanale na njihovem vozlišču z vašimi in uporabi vaše nastavitve LoRa.
 - **Dodaj** ohrani njihove kanale in nastavitve LoRa ter dodane vaše.
 
-Na telefonu Android z Bluetooth **Natisni nalepko** v tem pogovornem oknu natisne kodo kot nalepko kanala na tiskalniku nalepk Niimbot D110 ali B1, enako kot se [stik natisne kot ime značke](nodes#printing-a-name-tag). Nalepka navaja prvi kanal, njegovo regijo in prednastavitev ter pove, ali skeniranje doda kanale ali jih zamenja. Niz kanalov, katerega QR koda je za branje z nalepke pregosta, se ne natisne; za tisk delite manj kanalov.
+Na telefonu Android z Bluetooth **Natisni nalepko** v tem pogovornem oknu natisne kodo kot nalepko kanala na tiskalniku nalepk Niimbot D110 ali B1, enako kot se [stik natisne kot ime značke](nodes#tiskanje-imenske-značke). Nalepka navaja prvi kanal, njegovo regijo in prednastavitev ter pove, ali skeniranje doda kanale ali jih zamenja. Niz kanalov, katerega QR koda je za branje z nalepke pregosta, se ne natisne; za tisk delite manj kanalov.
 
 Za sprejem tujih kanalov uporabite gumb za uvoz na istem zaslonu: **Skeniraj QR kodo deljenih kanalov**, **Vnesi URL deljenih kanalov** ali, na telefonu z NFC, **Skeniraj deljene kanale NFC**. Pogovorno okno **Uvozi kanale** našteje prihajajoče kanale. Koda, narejena z **Zamenjaj**, se odpre z izbranim **Zamenjaj**, koda, narejena z **Dodaj**, pa ponudi samo **Dodaj**. Kontrola **Zamenjaj** in **Dodaj** samo izbere način: na vašem vozlišču se nič ne spremeni, dokler ne tapnete **Zamenjaj kanale** ali **Dodaj kanale**. Kanal, ki posreduje sporočila v MQTT ali iz njega ali deli vašo lokacijo, to pove v svoji vrstici.
 
@@ -104,7 +104,7 @@ Zavihek **Sporočila** navaja vaše pogovore. Vsaka vrstica pokaže, kar potrebu
 
 - **Neposlani osnutki ostanejo.** Vpišite v pogovor in odidite brez pošiljanja, besedilo bo še tam, ko se vrnete. Vrstica ga prikaže kot `Draft: …` namesto zadnjega sporočila — neposlani osnutek je tisto, na kar vrstica čaka *vas*.
 - **Značka neprebranih.** Število sedi na vrstici, dokler ne odprete pogovora.
-- **Povlecite v desno za utišanje** (ponovno povlecite za vklop obvestil) in **povlecite v levo za brisanje**. Potezo utišanja velja, dokler ga ne prekličete. Brisanje najprej vpraša; utišanje prikaže vrstico **Razveljavi**. Ta utišanja so telefonova; kanal, utišan na radiu, ostane utišan, dokler ne izklopite **Utišaj na radiu** v [urejevalniku kanalov](#adding-a-channel).
+- **Povlecite v desno za utišanje** (ponovno povlecite za vklop obvestil) in **povlecite v levo za brisanje**. Potezo utišanja velja, dokler ga ne prekličete. Brisanje najprej vpraša; utišanje prikaže vrstico **Razveljavi**. Ta utišanja so telefonova; kanal, utišan na radiu, ostane utišan, dokler ne izklopite **Utišaj na radiu** v [urejevalniku kanalov](#dodajanje-kanala).
 - **Pridržite dotik za izbiro** enega ali več pogovorov, nato z vrstico dejanj **Pripni**, **Označi kot neprebrano**, utišajte ali izbrišite skupaj. Gumb za utišanje v vrstici dejanj odpre **Utišaj obvestila**, kjer izberete **8 ur**, **1 teden** ali **Vedno**, ali **Vklopi obvestila**. Ko so vsi izbrani pogovori že pripeti, se **Pripni** spremeni v **Odpni**. Pripeti pogovori imajo oznako pripetja in se dvignejo na vrh **svojega** razdelka.
 - **Ikona (i) na vrhu seznama** odpre kratek vodič: kaj naredijo tap, pridržanje dotika in poteza, kako utišati in kaj pomenijo oznake dostave.
 - **Dolžine utišanja so povsod enake:** 1 ura, 24 ur, 2 dni, 1 teden, 2 tedna, 1 mesec ali vedno (zasebni klepeti, kanali in naprava v kanalu). Starejša utišanja za 8 ur delujejo, dokler ne potečejo. Utišana sporočila se še vedno shranijo; izključeni so samo obvestila in zvok.
@@ -128,7 +128,7 @@ Oznaka stanja se prikaže pod **vašimi lastnimi** odhodnimi sporočili samo (do
 | Posredovano, prejemnik ni potrdil | Pri neposrednem sporočilu, prikazano v opozorilni barvi — sporočilo je bilo posredovano, potrditev pa še ni prišla |
 | Usmerjanje prek verige SF++… | Verižni sistem Store & Forward Plus Plus ga usmerja ali začasno hrani |
 | Potrjeno na verigi SF++ | Dostava potrjena prek verige SF++ |
-| Napaka | Dostava ni uspela — tapnite stanje za določen razlog (glejte [Napake dostave](#delivery-errors)) |
+| Napaka | Dostava ni uspela — tapnite stanje za določen razlog (glejte [Napake dostave](#napake-dostave)) |
 
 Tapnite stanje pod katerim koli sporočilom, ki ste ga poslali, da odprete podrobnosti dostave. Za neuspelo sporočilo ali neposredno sporočilo, označeno z **Posredovano, prejemnik ni potrdil**, izberite **Pošlji znova**, da ga pošljete še enkrat. Sporočilo ohrani svoje mesto v pogovoru, njegovo stanje pa se začne znova. **Pošlji znova** ni ponujeno pri **Neskladje kanala/ključa** ali **Sporočilo je preveliko za pošiljanje**, ki drugega poskusa ne moreta popraviti, in ne v arhiviranem pogovoru.
 

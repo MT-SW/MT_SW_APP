@@ -36,7 +36,7 @@ Vissa noder levereras med en anslutningskod, tryckt på en etikett eller visad p
 
 En skannad kod som inte är en mesh-anslutningskod, eller som har en adress appen inte kan använda, visar "Den koden är inte en mesh-anslutningskod." och ansluter ingenstans. En nätverksadress behöver ett värdnamn, och en USB-adress behöver ett portnamn. En PIN-kod i koden som inte är sex siffror från 100000 till 999999 (alltså utan inledande nolla) ignoreras, och parkopplingen frågar efter den som vanligt.
 
-För att skapa en anslutningskod för noden du är ansluten till trycker du på **Skriv ut etikett** på anslutningskortet. Den skriver ut en anslutningsetikett på en Niimbot D110- eller B1-etikettskrivare, på samma sätt som [en kontakt skrivs ut som namnskylt](nodes#printing-a-name-tag). Nodens namn visas bredvid koden, under ett band med texten SKANNA FÖR ANSLUTNING på alla etikettlängder. Nedersta raden säger hur skanningen ansluter (Bluetooth, Wi-Fi eller Ethernet, med "PIN" när koden bär en) och lägger till nod-ID där det får plats. En B1-etikett har nod-ID på en egen rad. Knappen visas på en Android-telefon med Bluetooth, för en nod som är ansluten via Bluetooth eller nätverket. En USB-anslutning har ingen kod att dela.
+För att skapa en anslutningskod för noden du är ansluten till trycker du på **Skriv ut etikett** på anslutningskortet. Den skriver ut en anslutningsetikett på en Niimbot D110- eller B1-etikettskrivare, på samma sätt som [en kontakt skrivs ut som namnskylt](nodes#skriva-ut-ett-namnskylt). Nodens namn visas bredvid koden, under ett band med texten SKANNA FÖR ANSLUTNING på alla etikettlängder. Nedersta raden säger hur skanningen ansluter (Bluetooth, Wi-Fi eller Ethernet, med "PIN" när koden bär en) och lägger till nod-ID där det får plats. En B1-etikett har nod-ID på en egen rad. Knappen visas på en Android-telefon med Bluetooth, för en nod som är ansluten via Bluetooth eller nätverket. En USB-anslutning har ingen kod att dela.
 
 > 🔒 **Säkerhet:** När noden är ansluten via Bluetooth och parkopplas med en fast PIN-kod från 100000 till 999999, bär koden den PIN-koden, och vem som helst som skannar etiketten kan para ihop sig med noden. Stäng av **Inkludera parkopplings-PIN-kod** i utskriftsbladet för att skriva ut enbart adressen. PIN-koden skrivs aldrig ut som text, och appen ställer aldrig in eller ändrar den. En nod som är ansluten via nätverket, eller som parkopplas med en slumpad PIN-kod eller ingen alls, får en kod utan PIN-kod.
 
@@ -176,7 +176,7 @@ En nod lämnar fabriken utan LoRa-region inställd, och den sänder inte förrä
 1. **Region.** Sök i listan efter den region du befinner dig i. Appen föreslår den som stämmer med dina språk- och regioninställningar. Bekräfta den eller välj en annan. **Nästa** förblir otillgänglig tills en region har valts.
 2. **Förinställning.** Modemförinställningen styr meshens räckvidd och hastighet, och alla i ett mesh använder samma. **Spara** skriver regionen och förinställningen tillsammans. På firmware äldre än 2.8 startar noden om efter sparandet, och installationen fortsätter när den återansluter.
 3. **Namn.** Ange de namn som andra ser i sina nodlistor och på sina kartor. På firmware som erbjuder det har sidan också ett **Statusmeddelande**. **Spara** skriver namnen, och **Hoppa över** går vidare utan att spara. Licensierade operatörer hoppar över den här sidan.
-4. **Närliggande mesh-nät.** På en nod med modulen [Mesh-fyr](discovery#mesh-beacon) slår du på **Lyssna efter fyrar** för att ta emot inbjudningar från närliggande mesh-nät, och trycker sedan på **Gå med** eller **Lägg till kanal** för ett du har hört.
+4. **Närliggande mesh-nät.** På en nod med modulen [Mesh-fyr](discovery#mesh-fyr) slår du på **Lyssna efter fyrar** för att ta emot inbjudningar från närliggande mesh-nät, och trycker sedan på **Gå med** eller **Lägg till kanal** för ett du har hört.
 
 Installationen skriver bara till noden du är ansluten till, och bara medan den anslutningen håller. Om du stänger installationen öppnar appen den inte igen för den noden av egen kraft. När regionen är inställd visas kortet inte längre. Skärmen **Inställningar** har en rad för din egen nod som lyder **Ställ in radio** tills regionen är satt, och **Redigera radioinställningar** efter det.
 
@@ -184,7 +184,7 @@ När regionen är inställd varnar fliken dig också om noden bara tar emot: ett
 
 Dessa kort visas bara för noden du är ansluten till när den inte är i hanterat läge och dess inställningar går att skriva till.
 
-För mer information, se [Inställningar — radio och användare](settings-radio-user#lora-config).
+För mer information, se [Inställningar — radio och användare](settings-radio-user#lora-konfiguration).
 
 ### Transparent läge
 

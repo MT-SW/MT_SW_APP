@@ -39,15 +39,15 @@ Op iPhone/iPad heet deze rij **Meldingen (in iPhone-instellingen)** en opent hij
 
 Standaard verschijnen directe berichten, alarmen en mededelingen van je node in beeld, verschijnen meshuitnodigingen en de servicemelding zonder geluid, en maken de rest geluid. Android onthoudt wat je bij een categorie wijzigt, en de app kan dat niet terugzetten.
 
-Alarmmeldingen spelen een alarmgeluid af. Wil je dat ze ook door Niet storen heen komen, open dan de categorie en sta toe dat ze Niet storen overschrijven; dat is de stap die [Aan de slag](onboarding#critical-alerts-permission) tijdens de installatie aanbiedt.
+Alarmmeldingen spelen een alarmgeluid af. Wil je dat ze ook door Niet storen heen komen, open dan de categorie en sta toe dat ze Niet storen overschrijven; dat is de stap die [Aan de slag](onboarding#recht-voor-kritieke-waarschuwingen) tijdens de installatie aanbiedt.
 
 Nieuwe nodes delen één melding, die ze telt en de vijf nieuwste toont. Die meldt zich hooguit één keer per 15 minuten en wordt daartussen zonder geluid bijgewerkt.
 
-De servicemelding blijft in het meldingenpaneel staan zolang MT_SW op de achtergrond verbonden is. Ze toont de verbindingsstatus, en ook de voortgang terwijl een firmware-update of een presetscan draait. Op Android 16 en nieuwer kun je haar omzetten in een [adaptieve melding](connections#adaptive-notifications) die je mesh of één node in de statusbalk toont.
+De servicemelding blijft in het meldingenpaneel staan zolang MT_SW op de achtergrond verbonden is. Ze toont de verbindingsstatus, en ook de voortgang terwijl een firmware-update of een presetscan draait. Op Android 16 en nieuwer kun je haar omzetten in een [adaptieve melding](connections#adaptieve-meldingen) die je mesh of één node in de statusbalk toont.
 
 Op een tv koppelt de app zich los van je node zodra je hem verlaat, nadat een firmware-update of presetscan is afgerond, en maakt weer verbinding wanneer je de app opnieuw opent.
 
-> ℹ️ **Opmerking:** De desktopapp heeft geen meldingscategorieën. Hij schakelt meldingen in via zijn eigen instellingen, beschreven in [Meldingsvoorkeuren](desktop#notification-preferences).
+> ℹ️ **Opmerking:** De desktopapp heeft geen meldingscategorieën. Hij schakelt meldingen in via zijn eigen instellingen, beschreven in [Meldingsvoorkeuren](desktop#voorkeuren-voor-meldingen).
 
 ## Wanneer een bericht je meldt
 
@@ -67,7 +67,7 @@ Een berichtmelding heeft drie acties:
 - **Als gelezen markeren** wist het aantal ongelezen berichten van het gesprek en verwijdert de melding.
 - **👍** reageert op het nieuwste bericht met een duim omhoog.
 
-Op Android 11 en nieuwer kan een berichtmelding ook openen als een zwevende bubbel, beschreven in [Gespreksbubbels](messages-and-channels#conversation-bubbles).
+Op Android 11 en nieuwer kan een berichtmelding ook openen als een zwevende bubbel, beschreven in [Gespreksbubbels](messages-and-channels#gespreksbubbels).
 
 ## Op een horloge
 

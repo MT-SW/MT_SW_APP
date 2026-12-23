@@ -17,7 +17,7 @@ Quando algo funciona mal, os registos de depuração da aplicação são a coisa
 
 Abra o **Painel de depuração** em **Definições → Avançado → Painel de depuração**.
 
-Se estiver a abrir um pedido, exporte os seus registos (ver [Exportar](#exporting)) e anexe o ficheiro `.txt` ao seu relatório: os erros do MT_SW reportam-se em **Definições → Reportar um erro ou ideia** (o nosso Discord, os grupos e a mesh); só quando o erro também acontece na aplicação original pode ser reportado no [registo de problemas do Meshtastic-Android](https://github.com/meshtastic/Meshtastic-Android/issues). Uma captura de registos que cubra o momento em que o problema aconteceu transforma "não funciona" numa coisa que um programador consegue de facto seguir.
+Se estiver a abrir um pedido, exporte os seus registos (ver [Exportar](#exportar)) e anexe o ficheiro `.txt` ao seu relatório: os erros do MT_SW reportam-se em **Definições → Reportar um erro ou ideia** (o nosso Discord, os grupos e a mesh); só quando o erro também acontece na aplicação original pode ser reportado no [registo de problemas do Meshtastic-Android](https://github.com/meshtastic/Meshtastic-Android/issues). Uma captura de registos que cubra o momento em que o problema aconteceu transforma "não funciona" numa coisa que um programador consegue de facto seguir.
 
 ## Os dois separadores
 
@@ -26,7 +26,7 @@ O Painel de depuração tem quatro separadores (**Registos do dispositivo** é u
 - **Pacotes** — o tráfego da mesh descodificado que o seu nó enviou e recebeu (mensagens ao nível do protocolo). Útil para diagnosticar o comportamento da mesh e do encaminhamento.
 - **Registos da aplicação** — o registo de diagnóstico da própria aplicação (*logcat* do Android), incluindo avisos, erros e rastreios de pilha da própria aplicação. Normalmente é isto que um relatório de erro precisa.
 - **Registos do dispositivo** — registos em direto enviados pelo próprio rádio (o mesmo da sua porta série), com pesquisa, cores por nível e exportação. Ative primeiro "Registos de depuração" nas definições de segurança do dispositivo. Por Bluetooth funciona com qualquer firmware; por Wi-Fi e USB só com o firmware MT_SW.
-- **Espelho** — uma vista em direto do ecrã do nó ligado com comandos remotos; ver [Espelho](#mirror).
+- **Espelho** — uma vista em direto do ecrã do nó ligado com comandos remotos; ver [Espelho](#espelho).
 
 Os separadores **Pacotes** e **Registos da aplicação** têm cada um o seu próprio botão de **exportação** e produzem o seu próprio ficheiro, por isso pode levar o que for relevante — ou ambos.
 

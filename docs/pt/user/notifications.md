@@ -39,15 +39,15 @@ No iPhone/iPad, esta linha chama-se **Notificações (nas definições do iPhone
 
 Por predefinição, as mensagens diretas, os alertas e os avisos do seu nó aparecem no ecrã, os convites para a rede e a notificação de serviço chegam sem som, e as restantes fazem som. O Android guarda tudo o que alterar numa categoria, e a aplicação não o pode repor.
 
-As notificações de alerta tocam um som de alarme. Para que passem também pelo Não Incomodar, abra a categoria e permita que ignore o Não Incomodar, passo que o [Primeiros passos](onboarding#critical-alerts-permission) oferece durante a configuração.
+As notificações de alerta tocam um som de alarme. Para que passem também pelo Não Incomodar, abra a categoria e permita que ignore o Não Incomodar, passo que o [Primeiros passos](onboarding#permissão-de-alertas-críticos) oferece durante a configuração.
 
 Os nós novos partilham uma notificação, que os conta e lista os cinco mais recentes. Avisa no máximo uma vez a cada 15 minutos e, entre avisos, atualiza-se sem som.
 
-A notificação de serviço fica na barra de estado enquanto a MT_SW está ligada em segundo plano. Mostra o estado da ligação e também o progresso durante uma atualização de firmware ou uma pesquisa de predefinições. No Android 16 ou mais recente pode transformá-la numa [notificação adaptativa](connections#adaptive-notifications) que mostra a sua rede ou um nó na barra de estado.
+A notificação de serviço fica na barra de estado enquanto a MT_SW está ligada em segundo plano. Mostra o estado da ligação e também o progresso durante uma atualização de firmware ou uma pesquisa de predefinições. No Android 16 ou mais recente pode transformá-la numa [notificação adaptativa](connections#notificações-adaptativas) que mostra a sua rede ou um nó na barra de estado.
 
 Numa TV, a aplicação desliga-se do seu nó quando a deixa, depois de terminar qualquer atualização de firmware ou pesquisa de predefinições, e volta a ligar-se quando a abre de novo.
 
-> ℹ️ **Nota:** A aplicação de computador não tem categorias de notificações. Em vez disso, liga e desliga as notificações nas suas próprias definições, descritas em [Preferências de notificações](desktop#notification-preferences).
+> ℹ️ **Nota:** A aplicação de computador não tem categorias de notificações. Em vez disso, liga e desliga as notificações nas suas próprias definições, descritas em [Preferências de notificações](desktop#preferências-de-notificação).
 
 ## Quando uma mensagem o avisa
 
@@ -67,7 +67,7 @@ Uma notificação de mensagem tem três ações:
 - **Marcar como lida** limpa a contagem de não lidas da conversa e fecha a notificação.
 - **👍** reage à mensagem mais recente com um polegar para cima.
 
-No Android 11 e mais recente, uma notificação de mensagem também pode abrir-se como uma **bolha** flutuante, descrita em [Bolhas de conversa](messages-and-channels#conversation-bubbles).
+No Android 11 e mais recente, uma notificação de mensagem também pode abrir-se como uma **bolha** flutuante, descrita em [Bolhas de conversa](messages-and-channels#bolhas-de-conversa).
 
 ## Num relógio
 

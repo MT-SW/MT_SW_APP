@@ -20,7 +20,7 @@ Ecranul Noduri listează fiecare nod vizibil în rețeaua dvs. mesh.
 ## Lista nodurilor
 
 Lista nodurilor arată fiecare nod pe care nodul dvs. l-a auzit, inclusiv:
-- **Numele nodului** — numele lung al nodului sau numele afișat pe care i l-ați dat (vezi [Nume afișate](#display-names))
+- **Numele nodului** — numele lung al nodului sau numele afișat pe care i l-ați dat (vezi [Nume afișate](#nume-afișate))
 - **Nume scurt** — identificator de 4 caractere
 - **Calitatea semnalului** — SNR, RSSI și un cuvânt despre calitate, afișate doar pentru nodurile auzite direct de nodul dvs. În aspectul Complet, un nod atins printr-un releu arată aici numărul de hopuri; un nod auzit doar prin MQTT nu arată niciuna dintre acestea
 - **Ultima auzire** — timpul trecut de la ultima comunicare
@@ -155,12 +155,12 @@ Din lista nodurilor, puteți:
 - **Atingeți** un nod ca să vedeți pagina sa de detalii
 - **Apăsați și țineți** pentru acțiuni rapide:
   - **Mesaj**, ca să deschideți un mesaj direct
-  - **Setează numele afișat**, ca să dați nodului un [nume local](#display-names)
+  - **Setează numele afișat**, ca să dați nodului un [nume local](#nume-afișate)
   - **Adaugă la favorite** sau **Scoate din favorite**
   - **Dezactivează notificările** sau **Activează notificările**, afișate doar când nodul dvs. a raportat firmware 2.7.18 sau mai nou
   - **Trasare rută**, care scrie **Trasare rută în** *N* **s** și rămâne dezactivată timp de 10 secunde după orice cerere de trasare a rutei
   - **Deschide busola**, pentru un nod cu poziție
-  - **Deschide vederea mesh**, pentru un nod cu poziție, pe un telefon care acceptă [vederea mesh AR](map-and-waypoints#ar-mesh-view)
+  - **Deschide vederea mesh**, pentru un nod cu poziție, pe un telefon care acceptă [vederea mesh AR](map-and-waypoints#vizualizarea-mesh-ar)
   - **Ignoră** sau **Scoate din ignorate**
   - **Șterge**
 
@@ -170,7 +170,7 @@ Dacă apăsați și țineți **propriul nod**, primiți un meniu al său, cu doa
 
 - **Actualizează starea** deschide ecranul de setări Utilizator cu cursorul deja în câmpul Mesajul de stare. Necesită firmware 2.7.20 sau mai nou, cu modulul Mesaj de stare inclus. Vezi [Setări — Dispozitiv și utilizator](settings-radio-user) pentru câmpul în sine.
 - **Modifică numele** deschide [Setări — Dispozitiv și utilizator](settings-radio-user), unde schimbați numele pe care nodul dvs. îl difuzează tuturor.
-- **Trimite contactul** deschide [fereastra contactului](#sharing-a-contact), pe firmware 2.6.8 sau mai nou.
+- **Trimite contactul** deschide [fereastra contactului](#trimiterea-unui-contact), pe firmware 2.6.8 sau mai nou.
 
 ## Trimiterea unui contact
 

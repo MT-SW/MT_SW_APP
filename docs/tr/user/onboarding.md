@@ -93,7 +93,7 @@ Bu en çok bildirimler için önemlidir. Kurulum sırasında reddederseniz bu sa
 
 ## Kurulumdan sonra
 
-İzinleri verdikten sonra uygulama ana arayüzü açar. İlk işleminiz bir mesh düğümüne bağlanmak olmalıdır — ayrıntılı talimatlar için [Bağlantılar](connections) sayfasına bakın. LoRa bölgesi henüz olmayan bir düğüm, ilk kez bağlandığında size yönlendirilmiş bir kurulum açar — bkz. [İlk bağlantıdan sonra](connections#after-your-first-connection).
+İzinleri verdikten sonra uygulama ana arayüzü açar. İlk işleminiz bir mesh düğümüne bağlanmak olmalıdır — ayrıntılı talimatlar için [Bağlantılar](connections) sayfasına bakın. LoRa bölgesi henüz olmayan bir düğüm, ilk kez bağlandığında size yönlendirilmiş bir kurulum açar — bkz. [İlk bağlantıdan sonra](connections#i̇lk-bağlantıdan-sonra).
 
 > 💡 **İpucu:** Kurulum sırasında herhangi bir izni atladıysanız, uygulamada **Ayarlar** bölümündeki **İzinler**'i açın. Her çalışma zamanı izni, geçerli durumu ve geri dönüş yoluyla orada listelenir — sistemin kendiliğinden bir kez daha sormayacağı bildirimler dahil.
 

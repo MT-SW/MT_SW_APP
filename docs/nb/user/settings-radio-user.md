@@ -40,7 +40,7 @@ På **Innstillinger → Bruker**. Skjermen viser også den skrivebeskyttede **No
 | Innstilling | Beskrivelse | Standard |
 |---------|-------------|---------|
 | Lisensiert radioamatør (Ham) | Slå på hvis du har en lisens for amatørradio. Å slå den på vises først i en bekreftelsesdialog, fordi lisensiert modus fjerner krypteringsnøklene for kanalene og sender all trafikk som klartekst. På fastvare som signerer pakker, oppsummeringen at en signert NodeInfo kobler kallesignalet ditt til nodens nøkkel uten å bevise at du har lisensen, og at signering oppdager endringer, men ikke gjør trafikken privat og heller ikke stopper gjentakelse. På din egen node endrer den deretter **Langt navn** til **Kallesignal** (opptil 7 tegn), og legger til et eget, valgfritt **Langt navn** som settes etter kallesignalet. Via fjernadministrasjon forblir feltet **Langt navn** | Av |
-| Langt navn | Navnet noden sender ut. Opptil 24 byte på fastvare 2.8 eller nyere, og 39 på eldre fastvare. For å gi en annen node nytt navn bare på denne enheten, se [Visningsnavn](nodes#display-names) | Satt av fastvaren |
+| Langt navn | Navnet noden sender ut. Opptil 24 byte på fastvare 2.8 eller nyere, og 39 på eldre fastvare. For å gi en annen node nytt navn bare på denne enheten, se [Visningsnavn](nodes#visningsnavn) | Satt av fastvaren |
 | Kort navn | Opptil fire tegn | Satt av fastvaren |
 | Statusmelding | En kort, offentlig fritekst-status som andre noder viser sammen med din node, opptil 80 byte. Tøm den med **✕** i feltet. Noden sender den ut på mesh når du endrer den, og igjen hver 12. time. Krever fastvare 2.7.20 eller nyere, og finnes ikke på eldre fastvare | Tom |
 | Ikke kan få meldinger | Markerer noden som ikke overvåket eller som infrastruktur, en node ingen bør prøve å sende melding til. Appen viser dette med et ikon i nodelisten. Fastvare 2.6.9 eller nyere kreves for å endre det | Av |
@@ -84,13 +84,13 @@ På **Innstillinger → LoRa**. Disse innstillingene avgjør hvor og hvordan nod
 | OK for MQTT | Tillat at pakkene dine videresendes til MQTT av gatewayer | Av |
 | Overstyr driftssyklus | Ignorerer regionens grense for driftssyklus. Ulovlig i de fleste regioner; slå den bare på der lisensen din tillater det | Av |
 | PA-vifte av | Slå av effektforsterkerens vifte. Vises bare på maskinvare som har en | Av |
-| Forhåndsinnstillinger | Fart og rekkevidde, listet med fullt navn, for eksempel **Long Range - Fast**. Se [Modem-forhåndsinnstillinger](#modem-presets) | Long Fast. Når en node på fastvare 2.8 eller nyere først settes til regionen USA, velger appen Long Turbo |
+| Forhåndsinnstillinger | Fart og rekkevidde, listet med fullt navn, for eksempel **Long Range - Fast**. Se [Modem-forhåndsinnstillinger](#modem-forhåndsinnstillinger) | Long Fast. Når en node på fastvare 2.8 eller nyere først settes til regionen USA, velger appen Long Turbo |
 | Region | Regulatorisk region for frekvensbånd. Du må sette denne før du kan sende. På fastvare 2.8 eller nyere lager den første regionen som settes også nodens identitetsnøkkel og gir den et nytt nodenummer | Ikke satt (må konfigureres) |
 | RX-forsterkning | Ekstra mottaksforsterkning på SX126x-radioer; koster litt strøm | På |
 | Spredningsfaktor | Bare manuell modus: 5 til 12. Høyere sprer seg lenger, men er tregere. På SX127x (RF95)-radioer godtar ikke fastvaren 5 eller 6 og bruker 11 i stedet | Fra forhåndsinnstilling |
 | Sending aktivert | Slår du dette av, blir noden bare mottakende | På |
 | Sendeeffekt | I dBm. 0 bruker høyeste lovlige effekt for regionen, noe som passer de fleste noder | 0 (regionens maks) |
-| Transparent modus | Gjør noden til et rent LoRa-modem for et annet program, for eksempel meshtasticd. Appen ber deg bekrefte før du slår den på, fordi meldinger, posisjoner, nodeoppdateringer og fjernadministrasjon slutter å virke fra appen mens den er på. Du kan bare endre den på noden du er tilkoblet; en fjernnode som har den på vises som skrivebeskyttet, fordi fjernadministrasjon ikke når en node i transparent modus. Fastvare som ikke støtter den ignorerer innstillingen, og lagringen sier fra om det. Se [Transparent modus](connections#transparent-mode) | Av |
+| Transparent modus | Gjør noden til et rent LoRa-modem for et annet program, for eksempel meshtasticd. Appen ber deg bekrefte før du slår den på, fordi meldinger, posisjoner, nodeoppdateringer og fjernadministrasjon slutter å virke fra appen mens den er på. Du kan bare endre den på noden du er tilkoblet; en fjernnode som har den på vises som skrivebeskyttet, fordi fjernadministrasjon ikke når en node i transparent modus. Fastvare som ikke støtter den ignorerer innstillingen, og lagringen sier fra om det. Se [Transparent modus](connections#transparent-modus) | Av |
 | Bruk forhåndsinnstilling | Slå av for å sette **Spredningsfaktor**, **Kodingsrate** og **Båndbredde** for hånd i stedet for å hente dem fra modem-forhåndsinnstillingen | På |
 
 Listen over forhåndsinnstillinger er også filtrert etter det regionen din lovlig tillater, så en forhåndsinnstilling som er tillatt i én region vises ikke i en annen. Å bytte region kan derfor gjøre den gjeldende forhåndsinnstillingen ulovlig — appen retter det for deg ved å bytte til regionens egen standard, i stedet for å la en ubrukelig innstilling stå. Listen over regioner filtreres etter hva fastvaren støtter, så regionene som er lagt til i 2.8 vises bare på 2.8 eller nyere, sammen med den regionen noden allerede har satt.
@@ -142,7 +142,7 @@ Modem-forhåndsinnstillingen styrer den grunnleggende avveiningen mellom **rekke
 
 Alle noder på samme kanal må bruke samme modem-forhåndsinnstilling. Noder med ulike forhåndsinnstillinger kan ikke kommunisere, selv om de deler samme frekvens og krypteringsnøkkel.
 
-Rekkeviddeanslagene i tabellen [Modem-forhåndsinnstillinger](#modem-presets) forutsetter flatt terreng og moderate antenner. Høydefordel (åsetopp, tak) øker den effektive rekkevidden kraftig. En godt plassert ruter med Long Fast kan ofte prestere bedre enn en node på bakkenivå med Long Slow.
+Rekkeviddeanslagene i tabellen [Modem-forhåndsinnstillinger](#modem-forhåndsinnstillinger) forutsetter flatt terreng og moderate antenner. Høydefordel (åsetopp, tak) øker den effektive rekkevidden kraftig. En godt plassert ruter med Long Fast kan ofte prestere bedre enn en node på bakkenivå med Long Slow.
 
 ## Skjermkonfigurasjon
 

@@ -139,9 +139,9 @@ Par défaut, l'application suit votre appareil, et votre système de mesure (mé
 
 Sur Android 16 et plus récent, la préférence **Système de mesure** à l'échelle du système remplace la région pour la distance, la vitesse et les autres mesures — mais pas pour la température. La température est déterminée séparément, et sur Android 14 et plus récent vous la remplacez seule dans **Préférences régionales → Température**.
 
-Toutes les régions anglophones ne sont pas entièrement métriques. **Anglais (Royaume-Uni)** utilise les miles et les pieds pour la distance, donc la liste des nœuds affiche des miles et l'altitude en pieds. Pour des distances métriques, réglez le paramètre **Unités** de l'application sur Métrique (voir [Remplacer les unités dans l'application](#overriding-the-units-in-the-app)), ou choisissez une région entièrement métrique comme Anglais (Canada), Anglais (Irlande) ou Anglais (Nouvelle-Zélande).
+Toutes les régions anglophones ne sont pas entièrement métriques. **Anglais (Royaume-Uni)** utilise les miles et les pieds pour la distance, donc la liste des nœuds affiche des miles et l'altitude en pieds. Pour des distances métriques, réglez le paramètre **Unités** de l'application sur Métrique (voir [Remplacer les unités dans l'application](#remplacer-les-unités-dans-lapplication)), ou choisissez une région entièrement métrique comme Anglais (Canada), Anglais (Irlande) ou Anglais (Nouvelle-Zélande).
 
-Certains téléphones n'offrent pas du tout le menu **Préférences régionales** et ne listent que l'anglais (États-Unis). Sur ces appareils, utilisez le réglage **Unités** de l'application (voir [Remplacer les unités dans l'application](#overriding-the-units-in-the-app)).
+Certains téléphones n'offrent pas du tout le menu **Préférences régionales** et ne listent que l'anglais (États-Unis). Sur ces appareils, utilisez le réglage **Unités** de l'application (voir [Remplacer les unités dans l'application](#remplacer-les-unités-dans-lapplication)).
 
 ### Remplacer les unités dans l'application
 

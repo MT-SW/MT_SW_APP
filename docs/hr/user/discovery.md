@@ -178,7 +178,7 @@ Kad je uključen i odašilje preko LoRa-e, Vaš čvor povremeno emitira svoj pop
 
 #### Pregled podataka o susjedima
 
-- Otvorite zaslon pojedinosti čvora i pronađite **Informacije o susjedima** u odjeljku **Telemetrija**. Redak se pojavljuje kad aplikacija primi popis susjeda tog čvora, ili dok je modul Informacije o susjedima uključen za Vaš povezani čvor. Njegov gumb za zahtjev traži od čvora svjež popis i pojavljuje se samo dok Vaš povezani čvor ima uključen modul, jer firmware briše informacije o susjedima s čvora koji ih ima isključene. Njegov gumb za dnevnik otvara [dnevnik Informacija o susjedima](node-metrics#neighbor-info) čvora.
+- Otvorite zaslon pojedinosti čvora i pronađite **Informacije o susjedima** u odjeljku **Telemetrija**. Redak se pojavljuje kad aplikacija primi popis susjeda tog čvora, ili dok je modul Informacije o susjedima uključen za Vaš povezani čvor. Njegov gumb za zahtjev traži od čvora svjež popis i pojavljuje se samo dok Vaš povezani čvor ima uključen modul, jer firmware briše informacije o susjedima s čvora koji ih ima isključene. Njegov gumb za dnevnik otvara [dnevnik Informacija o susjedima](node-metrics#informacije-o-susjedima) čvora.
 - Svaki unos susjeda prikazuje čvor koji je čut izravno i njegovu kvalitetu signala.
 - Spojite podatke o susjedima s više čvorova da razumijete cijelu topologiju mreže.
 

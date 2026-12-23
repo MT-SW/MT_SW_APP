@@ -40,7 +40,7 @@ Kohdassa **Asetukset → Käyttäjä**. Näytössä näkyvät myös vain luettav
 | Asetus | Kuvaus | Oletus |
 |---------|-------------|---------|
 | Lisensoitu radioamatööri (Ham) | Käytä, jos sinulla on radioamatöörilupa. Päälle kytkeminen tehdään vahvistusikkunan kautta, koska lisensoitu tila poistaa kanavien salausavaimet ja lähettää kaiken liikenteen selkotekstinä. Laiteohjelmassa, joka allekirjoittaa paketit, yhteenveto kertoo lisäksi, että allekirjoitettu NodeInfo sitoo kutsumerkkisi solmun avaimeen ilman, että se todistaa luvan olemassaolon, ja että allekirjoitus huomaa muutokset mutta ei tee liikenteestä yksityistä eikä estä toistoa. Omassa solmussasi kenttä **Pitkä nimi** nimetään uudelleen nimeksi **Kutsumerkki** (enintään 7 merkkiä), ja lisäksi tulee erillinen, valinnainen **Pitkä nimi**, joka liitetään kutsumerkin perään. Etähallinnassa kenttä pysyy nimellä **Pitkä nimi** | Pois |
-| Pitkä nimi | Nimi, jonka solmusi lähettää. Enintään 24 tavua laiteohjelmassa 2.8 tai uudemmassa, ja 39 vanhemmassa. Muun solmun nimeäminen uudelleen vain tällä laitteella: katso [Näyttönimet](nodes#display-names) | Laiteohjelman asettama |
+| Pitkä nimi | Nimi, jonka solmusi lähettää. Enintään 24 tavua laiteohjelmassa 2.8 tai uudemmassa, ja 39 vanhemmassa. Muun solmun nimeäminen uudelleen vain tällä laitteella: katso [Näyttönimet](nodes#näyttönimet) | Laiteohjelman asettama |
 | Lyhyt nimi | Enintään neljä merkkiä | Laiteohjelman asettama |
 | Tilaviesti | Lyhyt, julkinen vapaatekstinen tila, jonka muut solmut näyttävät solmusi rinnalla, enintään 80 tavua, tyhjennetään kentän **✕**-merkillä. Solmu lähettää sen verkkoon, kun muutat sitä, ja uudelleen 12 tunnin välein. Vaatii laiteohjelman 2.7.20 tai uudemman; muuten kenttää ei ole | Tyhjä |
 | Ei viestitettävissä | Merkitsee solmun valvomattomaksi tai infrastruktuuriksi, jolle ei pidä yrittää lähettää viestiä. Tämä sovellus näyttää sen kuvakkeella solmuluettelossa. Muuttamiseen tarvitaan laiteohjelma 2.6.9 tai uudempi | Pois |
@@ -84,13 +84,13 @@ Kohdassa **Asetukset → LoRa**. Nämä asetukset päättävät, missä ja miten
 | OK MQTT:lle | Sallii yhdyskäytävien välittää paketteja MQTT:hen | Pois |
 | Ohita toimintajaksorajoitus | Ohittaa alueen toimintajaksorajoituksen. Useimmilla alueilla laitonta; kytke päälle vain, jos lupasi sallii sen | Pois |
 | PA-tuuletin pois käytöstä | Kytkee tehovahvistimen tuulettimen pois päältä. Näkyy vain laitteistossa, jossa sellainen on | Pois |
-| Esiasetukset | Nopeuden ja kantaman kompromissi, listattuna koko nimellä, kuten **Pitkä kantama - nopea**. Katso [Modeemin esiasetukset](#modem-presets) | Long Fast. Kun laiteohjelmaa 2.8 tai uudempaa käyttävä solmu asetetaan ensimmäisen kerran Yhdysvaltojen alueelle, sovellus valitsee Long Turbo |
+| Esiasetukset | Nopeuden ja kantaman kompromissi, listattuna koko nimellä, kuten **Pitkä kantama - nopea**. Katso [Modeemin esiasetukset](#modeemin-esiasetukset) | Long Fast. Kun laiteohjelmaa 2.8 tai uudempaa käyttävä solmu asetetaan ensimmäisen kerran Yhdysvaltojen alueelle, sovellus valitsee Long Turbo |
 | Alue | Taajuuskaistojen sääntelyalue. Sinun on asetettava tämä ennen lähettämistä. Laiteohjelmassa 2.8 tai uudemmassa ensimmäinen asetettu alue luo myös solmun tunnisteavaimen ja antaa sille uuden solmunumeron | Asettamaton (pakko määrittää) |
 | RX-vahvistus | Lisävastaanottovahvistus SX126x-radioilla; kuluttaa hieman virtaa | Päällä |
 | Levitystekijä | Vain manuaalitila: 5–12. Suurempi ulottuu pidemmälle mutta on hitaampi. SX127x (RF95) -radioilla laiteohjelma ei hyväksy 5:tä tai 6:ta ja käyttää sen sijaan 11:tä | Esiasetuksesta |
 | Lähetys käytössä | Tämän pois kytkeminen tekee solmusta pelkän vastaanottajan | Päällä |
 | Lähetysteho | dBm:nä. 0 käyttää alueen suurinta laillista tehoa, mikä sopii useimmille solmuille | 0 (alueen enimmäisteho) |
-| Läpinäkyvä tila | Tekee solmusta raa'an LoRa-modeemin toiselle ohjelmalle, kuten meshtasticd. Sovellus pyytää vahvistuksen ennen päälle kytkemistä, koska viestintä, sijainnit, solmupäivitykset ja etähallinta lakkaavat sovelluksesta sen ollessa päällä. Voit muuttaa sitä vain solmulla, johon olet yhteydessä; etäsolmu, jolla se on päällä, näyttää sen vain luettavana, koska etähallinta ei tavoita solmua läpinäkyvässä tilassa. Laiteohjelma, joka ei tue tätä, ohittaa asetuksen, ja tallennus kertoo siitä. Katso [Läpinäkyvä tila](connections#transparent-mode) | Pois |
+| Läpinäkyvä tila | Tekee solmusta raa'an LoRa-modeemin toiselle ohjelmalle, kuten meshtasticd. Sovellus pyytää vahvistuksen ennen päälle kytkemistä, koska viestintä, sijainnit, solmupäivitykset ja etähallinta lakkaavat sovelluksesta sen ollessa päällä. Voit muuttaa sitä vain solmulla, johon olet yhteydessä; etäsolmu, jolla se on päällä, näyttää sen vain luettavana, koska etähallinta ei tavoita solmua läpinäkyvässä tilassa. Laiteohjelma, joka ei tue tätä, ohittaa asetuksen, ja tallennus kertoo siitä. Katso [Läpinäkyvä tila](connections#läpinäkyvä-tila) | Pois |
 | Käytä esiasetusta | Kytke pois, jos haluat asettaa **Levitystekijän**, **Koodauskertoimen** ja **Kaistanleveyden** käsin modeemiesiasetuksen sijaan | Päällä |
 
 Esiasetusluettelo on myös suodatettu sen mukaan, mitä alue lain mukaan sallii, joten yhdellä alueella sallittu esiasetus ei näy toisella. Alueen vaihtaminen voi siis tehdä nykyisestä esiasetuksesta laittoman — sovellus korjaa sen puolestasi vaihtamalla alueen oman oletuksen, eikä jätä käyttökelvotonta asetusta paikalleen. Alueluettelo itsessään suodatetaan laiteohjelman tukemien mukaan, joten laiteohjelmaan 2.8 lisätyt alueet näkyvät vain versiossa 2.8 tai uudemmassa, yhdessä sen alueen kanssa, joka solmulla on jo asetettuna.
@@ -142,7 +142,7 @@ Modeemin esiasetus säätelee perustavanlaatuista kompromissia **kantaman** ja *
 
 Kaikkien saman kanavan solmujen on käytettävä samaa modeemin esiasetusta. Eri esiasetuksilla olevat solmut eivät voi viestiä keskenään, vaikka ne jakaisivat saman taajuuden ja salausavaimen.
 
-[Modeemin esiasetukset](#modem-presets) -taulukon kantamaarviot olettavat tasaisen maaston ja kohtuulliset antennit. Korkeusetu (mäen laki, katto) parantaa tehokasta kantamaa rajusti. Hyvin sijoitettu Router Long Fastilla voi usein ylittää maantasolla olevan solmun Long Slowlla.
+[Modeemin esiasetukset](#modeemin-esiasetukset) -taulukon kantamaarviot olettavat tasaisen maaston ja kohtuulliset antennit. Korkeusetu (mäen laki, katto) parantaa tehokasta kantamaa rajusti. Hyvin sijoitettu Router Long Fastilla voi usein ylittää maantasolla olevan solmun Long Slowlla.
 
 ## Näyttöasetukset
 

@@ -44,7 +44,7 @@ Prehajalno vozlišče z dostopom do interneta (Wi-Fi ali Ethernet) objavlja spor
 | **Uporabniško ime** | Overitev pri posredniku | meshdev |
 | **Geslo** | Overitev pri posredniku | large4cats |
 | **Šifriranje omogočeno** | Objavljeni paketi so še vedno šifrirani s ključem kanala | Omogočeno |
-| **Izhod JSON omogočen** | Prikazano samo za vozlišče s firmwareom, starejšim od 2.8, ali medtem ko je nastavitev še vklopljena. Glejte [Oblike sporočil](#message-formats) | Onemogočeno |
+| **Izhod JSON omogočen** | Prikazano samo za vozlišče s firmwareom, starejšim od 2.8, ali medtem ko je nastavitev še vklopljena. Glejte [Oblike sporočil](#oblike-sporočil) | Onemogočeno |
 | **TLS omogočen** | Varna povezava s posrednikom | Onemogočeno |
 | **Korenska tema** | Osnovna tema za sporočila. Sprejete so črke vseh pisav. Prazno polje uporabi privzeto vrednost firmwarea | `msh`, ki ga vozlišče prepiše v `msh/<REGION>`, ko nastavite regijo, medtem ko uporablja javni posrednik |
 | **Posrednik MQTT odjemalca** | Posreduje MQTT prek povezane aplikacije | Onemogočeno |

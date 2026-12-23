@@ -145,8 +145,8 @@ Krav:
 
 - Nedladdning av offline-grundkartor och lokala `.mbtiles`-arkiv finns inte på skrivbordet. Offline-terräng finns — se [Karta och vägpunkter](map-and-waypoints).
 - Import av `.kml`/`.kmz`/GeoJSON-lager fungerar — se
-  [Karta och vägpunkter](map-and-waypoints#map-layers). Egna nätverkskällor för kakel fungerar också — se
-  [Karta och vägpunkter](map-and-waypoints#adding-your-own-tile-source)
+  [Karta och vägpunkter](map-and-waypoints#kartlager). Egna nätverkskällor för kakel fungerar också — se
+  [Karta och vägpunkter](map-and-waypoints#lägga-till-din-egen-kartkälla)
 - Flödet för USB-underhåll — fabriksåterställning och uppgradering av bootloader för nRF52/RP2040 — finns bara på Android, och
   skrivbordsappen erbjuder det inte. Använd i stället [Web Flasher](https://flasher.meshtastic.org)
 - Vissa Android-specifika funktioner (widgetar, vissa aviseringskanaler) finns inte

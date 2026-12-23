@@ -39,15 +39,15 @@ På iPhone/iPad heter raden **Aviseringar (i iPhone-inställningarna)** och öpp
 
 Som standard visas direktmeddelanden, larm och besked från din nod som popup på skärmen, meshinbjudningar och tjänsteaviseringen kommer utan ljud, och resten låter. Android behåller det du ändrar på en kategori, och appen kan inte ändra tillbaka det.
 
-Larmaviseringar spelar upp ett alarmljud. För att de även ska släppas igenom Stör ej, öppna kategorin och tillåt den att åsidosätta Stör ej – steget som [Kom igång](onboarding#critical-alerts-permission) erbjuder under installationen.
+Larmaviseringar spelar upp ett alarmljud. För att de även ska släppas igenom Stör ej, öppna kategorin och tillåt den att åsidosätta Stör ej – steget som [Kom igång](onboarding#behörighet-för-kritiska-larm) erbjuder under installationen.
 
 Nya noder delar en avisering, som räknar dem och listar de fem senaste. Den larmar högst en gång var 15:e minut och uppdateras utan ljud mellan dessa.
 
-Tjänsteaviseringen stannar i skuggan medan MT_SW är ansluten i bakgrunden. Den visar anslutningsstatus, och visar även framsteg medan en firmwareuppdatering eller en förinställningsskanning körs. På Android 16 och nyare kan du göra den till en [adaptiv avisering](connections#adaptive-notifications) som visar din mesh eller en nod i statusfältet.
+Tjänsteaviseringen stannar i skuggan medan MT_SW är ansluten i bakgrunden. Den visar anslutningsstatus, och visar även framsteg medan en firmwareuppdatering eller en förinställningsskanning körs. På Android 16 och nyare kan du göra den till en [adaptiv avisering](connections#adaptiva-aviseringar) som visar din mesh eller en nod i statusfältet.
 
 På en TV kopplar appen från din nod när du lämnar den, när eventuell firmwareuppdatering eller förinställningsskanning är klar, och återansluter när du öppnar den igen.
 
-> ℹ️ **Obs:** Skrivbordsappen har inga aviseringskategorier. Den slår av och på aviseringar från sina egna inställningar i stället, beskrivna i [Aviseringsinställningar](desktop#notification-preferences).
+> ℹ️ **Obs:** Skrivbordsappen har inga aviseringskategorier. Den slår av och på aviseringar från sina egna inställningar i stället, beskrivna i [Aviseringsinställningar](desktop#aviseringsinställningar).
 
 ## När ett meddelande aviserar dig
 
@@ -67,7 +67,7 @@ En meddelandeavisering har tre åtgärder:
 - **Markera som läst** rensar konversationens antal olästa och avfärdar aviseringen.
 - **👍** reagerar på det senaste meddelandet med tumme upp.
 
-På Android 11 och nyare kan en meddelandeavisering också öppnas som en flytande bubbla, beskriven i [Konversationsbubblor](messages-and-channels#conversation-bubbles).
+På Android 11 och nyare kan en meddelandeavisering också öppnas som en flytande bubbla, beskriven i [Konversationsbubblor](messages-and-channels#konversationsbubblor).
 
 ## På en klocka
 

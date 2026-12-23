@@ -44,7 +44,7 @@ Internetiühendusega (WiFi või Ethernet) lüüsisõlm avaldab kärgvõrgu sõnu
 | **Kasutajanimi** | Vahendaja autentimine | meshdev |
 | **Parool** | Vahendaja autentimine | large4cats |
 | **Krüpteerimine lubatud** | Avaldatavad paketid on endiselt krüpteeritud kanali võtmega | Lubatud |
-| **JSON-väljund lubatud** | Näidatakse ainult sõlmele püsivaraga vanem kui 2.8 või kui seade on veel sees. Vt [Sõnumivormingud](#message-formats) | Keelatud |
+| **JSON-väljund lubatud** | Näidatakse ainult sõlmele püsivaraga vanem kui 2.8 või kui seade on veel sees. Vt [Sõnumivormingud](#sõnumivormingud) | Keelatud |
 | **TLS lubatud** | Turvaline ühendus vahendajaga | Keelatud |
 | **Juurteema** | Sõnumite põhiteema. Igas kirjasüsteemis tähed on lubatud. Tühi väli kasutab püsivara vaikeväärtust | `msh`, mille sõlm kirjutab ümber `msh/<REGION>`-iks, kui seadistad piirkonna avaliku vahendaja kasutamisel |
 | **MQTT kliendi puhverserver** | Edasta MQTT ühendatud rakenduse kaudu | Keelatud |

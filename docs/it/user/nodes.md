@@ -20,7 +20,7 @@ La schermata Nodi elenca tutti i nodi visibili nella tua mesh.
 ## Elenco dei nodi
 
 L'elenco dei nodi mostra tutti i nodi che il tuo nodo ha sentito, con:
-- **Nome del nodo** — il nome lungo del nodo, oppure il nome visualizzato che gli hai dato (vedi [Nomi visualizzati](#display-names))
+- **Nome del nodo** — il nome lungo del nodo, oppure il nome visualizzato che gli hai dato (vedi [Nomi visualizzati](#nomi-visualizzati))
 - **Nome breve** — identificativo di 4 caratteri
 - **Qualità del segnale** — SNR, RSSI e una parola che descrive la qualità, mostrati solo per i nodi che il tuo nodo ha sentito direttamente. Nel layout Completo un nodo raggiunto tramite un ripetitore mostra qui invece il numero di salti; un nodo sentito solo tramite MQTT non mostra nessuno dei due
 - **Ultimo ascolto** — tempo trascorso dall'ultima comunicazione
@@ -158,12 +158,12 @@ Dall'elenco dei nodi puoi:
 - **Toccare** un nodo per vedere la sua pagina di dettaglio
 - **Tenere premuto** per le azioni rapide:
   - **Messaggio**, per aprire un messaggio diretto
-  - **Imposta nome visualizzato**, per dare al nodo un [nome locale](#display-names)
+  - **Imposta nome visualizzato**, per dare al nodo un [nome locale](#nomi-visualizzati)
   - **Aggiungi ai preferiti** oppure **Rimuovi dai preferiti**
   - **Disattiva notifiche** oppure **Riattiva**, mostrate solo quando il tuo nodo ha segnalato il firmware 2.7.18 o più recente
   - **Traccia percorso**, che legge **Traccia percorso tra** *N* **s** e resta disattivato per 10 secondi dopo qualsiasi richiesta di traccia percorso
   - **Apri bussola**, per un nodo con una posizione
-  - **Apri vista mesh**, per un nodo con una posizione su un telefono che supporta la [vista mesh AR](map-and-waypoints#ar-mesh-view)
+  - **Apri vista mesh**, per un nodo con una posizione su un telefono che supporta la [vista mesh AR](map-and-waypoints#vista-mesh-ar)
   - **Ignora** oppure **Rimuovi dagli ignorati**
   - **Rimuovi**
 
@@ -173,7 +173,7 @@ Tenendo premuto **il tuo nodo** ottieni invece un menu tutto suo, con solo quest
 
 - **Aggiorna stato** apre la schermata Impostazioni utente con il cursore già nel campo Messaggio di stato. Richiede il firmware 2.7.20 o più recente con il modulo Messaggio di stato incluso. Vedi [Impostazioni — Radio e utente](settings-radio-user) per il campo stesso.
 - **Modifica nome** apre [Impostazioni - Radio e utente](settings-radio-user), dove cambi il nome che il tuo nodo trasmette a tutti.
-- **Condividi contatto** apre la [finestra del contatto](#sharing-a-contact), sul firmware 2.6.8 o più recente.
+- **Condividi contatto** apre la [finestra del contatto](#condivisione-di-un-contatto), sul firmware 2.6.8 o più recente.
 
 ## Condivisione di un contatto
 

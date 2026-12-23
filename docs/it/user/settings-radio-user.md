@@ -48,7 +48,7 @@ In **Impostazioni → Utente**. La schermata mostra anche l'**ID nodo** e il **M
 | Impostazione | Descrizione | Predefinito |
 |---------|-------------|---------|
 | Radioamatore con licenza (Ham) | Attivalo se possiedi una licenza di radioamatore. Attivarlo passa da una finestra di conferma, perché la modalità con licenza rimuove le chiavi di crittografia dei canali e invia tutto il traffico in chiaro. Sul firmware che firma i pacchetti, il riepilogo aggiunge che un NodeInfo firmato collega il tuo nominativo alla chiave del tuo nodo senza dimostrare che possiedi la licenza, e che la firma rileva le modifiche ma non rende il traffico privato né blocca il replay. Sul tuo nodo, poi, rinomina **Nome lungo** in **Nominativo** (fino a 7 caratteri) e aggiunge un **Nome lungo** separato e facoltativo, accodato al nominativo. Tramite amministrazione remota il campo resta **Nome lungo** | Disattivato |
-| Nome lungo | Il nome che il tuo nodo trasmette. Fino a 24 byte con firmware 2.8 o successivo, e 39 con firmware più vecchio. Per rinominare un altro nodo solo su questo dispositivo, vedi [Nomi visualizzati](nodes#display-names) | Impostato dal firmware |
+| Nome lungo | Il nome che il tuo nodo trasmette. Fino a 24 byte con firmware 2.8 o successivo, e 39 con firmware più vecchio. Per rinominare un altro nodo solo su questo dispositivo, vedi [Nomi visualizzati](nodes#nomi-visualizzati) | Impostato dal firmware |
 | Nome breve | Fino a quattro caratteri | Impostato dal firmware |
 | Messaggio di stato | Un breve testo libero pubblico che gli altri nodi mostrano accanto al tuo, fino a 80 byte, cancellato con la **✕** nel campo. Il nodo lo trasmette alla mesh quando lo cambi e di nuovo ogni 12 ore. Richiede firmware 2.7.20 o successivo, e manca su quelli precedenti | Vuoto |
 | Non messaggiabile | Segna il nodo come non monitorato o di infrastruttura, uno a cui nessuno dovrebbe provare a scrivere. Questa app lo mostra con un'icona nell'elenco dei nodi. Per cambiarlo serve il firmware 2.6.9 o successivo | Disattivato |
@@ -96,13 +96,13 @@ In **Impostazioni → LoRa**. Queste impostazioni decidono dove e come il nodo t
 | OK per MQTT | Consenti che i tuoi pacchetti vengano inoltrati a MQTT dai gateway | Disattivato |
 | Sovrascrivi ciclo di lavoro | Ignora il limite del ciclo di lavoro della regione. Illegale nella maggior parte delle regioni; attivalo solo dove la tua licenza lo consente | Disattivato |
 | Ventola PA disattivata | Spegne la ventola dell'amplificatore di potenza. Mostrata solo sull'hardware che ne ha una | Disattivato |
-| Preimpostazioni | Compromesso tra velocità e portata, elencato con il nome completo come **Long Range - Fast**. Vedi [Preimpostazioni del modem](#modem-presets) | Long Fast. Quando un nodo con firmware 2.8 o successivo viene impostato per la prima volta sulla regione Stati Uniti, l'app sceglie Long Turbo |
+| Preimpostazioni | Compromesso tra velocità e portata, elencato con il nome completo come **Long Range - Fast**. Vedi [Preimpostazioni del modem](#preimpostazioni-del-modem) | Long Fast. Quando un nodo con firmware 2.8 o successivo viene impostato per la prima volta sulla regione Stati Uniti, l'app sceglie Long Turbo |
 | Regione | Regione normativa per le bande di frequenza. Devi impostarla prima di trasmettere. Con firmware 2.8 o successivo, la prima regione impostata crea anche la chiave di identità del nodo e gli assegna un nuovo numero di nodo | Non impostata (da configurare) |
 | Guadagno RX potenziato | Guadagno di ricezione extra sulle radio SX126x; consuma un po' più di corrente | Acceso |
 | Fattore di diffusione | Solo modalità manuale: da 5 a 12. Più alto si diffonde più lontano ma più lentamente. Sulle radio SX127x (RF95) il firmware non accetta 5 o 6 e usa 11 al loro posto | Dalla preimpostazione |
 | Trasmissione attivata | Spegnerla rende il nodo solo in ricezione | Acceso |
 | Potenza di trasmissione | In dBm. 0 usa la potenza più alta consentita nella regione, adatta alla maggior parte dei nodi | 0 (massimo della regione) |
-| Modalità trasparente | Rende il nodo un semplice modem LoRa per un altro programma come meshtasticd. L'app chiede conferma prima di attivarla, perché messaggi, posizioni, aggiornamenti dei nodi e amministrazione remota smettono di funzionare dall'app mentre è accesa. Puoi cambiarla solo sul nodo a cui sei collegato; un nodo remoto che l'ha accesa la mostra in sola lettura, perché l'amministrazione remota non raggiunge un nodo in modalità trasparente. Il firmware che non la supporta ignora l'impostazione, e il salvataggio lo dice. Vedi [Modalità trasparente](connections#transparent-mode) | Disattivato |
+| Modalità trasparente | Rende il nodo un semplice modem LoRa per un altro programma come meshtasticd. L'app chiede conferma prima di attivarla, perché messaggi, posizioni, aggiornamenti dei nodi e amministrazione remota smettono di funzionare dall'app mentre è accesa. Puoi cambiarla solo sul nodo a cui sei collegato; un nodo remoto che l'ha accesa la mostra in sola lettura, perché l'amministrazione remota non raggiunge un nodo in modalità trasparente. Il firmware che non la supporta ignora l'impostazione, e il salvataggio lo dice. Vedi [Modalità trasparente](connections#modalità-trasparente) | Disattivato |
 | Usa preimpostazione | Spegnilo per impostare a mano **Fattore di diffusione**, **Rapporto di codifica** e **Larghezza di banda** invece di prenderli dalla preimpostazione del modem | Acceso |
 
 L'elenco delle preimpostazioni è anche filtrato in base a ciò che la tua regione consente per legge, quindi una preimpostazione
@@ -158,7 +158,7 @@ La preimpostazione del modem controlla il compromesso fondamentale tra **portata
 
 Tutti i nodi sullo stesso canale devono usare la stessa preimpostazione del modem. Nodi con preimpostazioni diverse non possono comunicare, anche se condividono la stessa frequenza e la stessa chiave di crittografia.
 
-Le stime di portata nella tabella [Preimpostazioni del modem](#modem-presets) presuppongono terreno piatto e antenne modeste. Un vantaggio di altezza (collina, tetto) aumenta molto la portata effettiva. Un Router ben posizionato con Long Fast può spesso superare un nodo a livello del suolo con Long Slow.
+Le stime di portata nella tabella [Preimpostazioni del modem](#preimpostazioni-del-modem) presuppongono terreno piatto e antenne modeste. Un vantaggio di altezza (collina, tetto) aumenta molto la portata effettiva. Un Router ben posizionato con Long Fast può spesso superare un nodo a livello del suolo con Long Slow.
 
 ## Configurazione schermo
 

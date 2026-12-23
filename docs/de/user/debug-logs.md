@@ -17,7 +17,7 @@ Wenn etwas nicht richtig funktioniert, sind die Debug-Protokolle der App das Nü
 
 Öffne das **Debug-Panel** unter **Einstellungen → Erweitert → Debug-Panel**.
 
-Wenn du ein Problem meldest, exportiere deine Protokolle (siehe [Exportieren](#exporting)) und hänge die `.txt`-Datei an deinen Bericht an: MT_SW-Fehler meldest du über **Einstellungen → Fehler oder Idee melden** (unser Discord, Gruppen und das Mesh). Nur wenn der Fehler auch in der Originalapp auftritt, kannst du ihn im [Problem-Tracker von Meshtastic-Android](https://github.com/meshtastic/Meshtastic-Android/issues) melden. Ein Mitschnitt, der den Moment des Problems abdeckt, macht aus „es funktioniert nicht" etwas, dem ein Entwickler tatsächlich nachgehen kann.
+Wenn du ein Problem meldest, exportiere deine Protokolle (siehe [Exportieren](#exportieren)) und hänge die `.txt`-Datei an deinen Bericht an: MT_SW-Fehler meldest du über **Einstellungen → Fehler oder Idee melden** (unser Discord, Gruppen und das Mesh). Nur wenn der Fehler auch in der Originalapp auftritt, kannst du ihn im [Problem-Tracker von Meshtastic-Android](https://github.com/meshtastic/Meshtastic-Android/issues) melden. Ein Mitschnitt, der den Moment des Problems abdeckt, macht aus „es funktioniert nicht" etwas, dem ein Entwickler tatsächlich nachgehen kann.
 
 ## Die zwei Reiter
 
@@ -26,7 +26,7 @@ Das Debug-Panel hat vier Reiter (**Gerätelogs** ist eine Ergänzung von MT_SW):
 - **Pakete** — der dekodierte Mesh-Verkehr, den dein Knoten gesendet und empfangen hat (Nachrichten auf Protokollebene). Nützlich, um Verhalten bei Mesh und Routing zu diagnostizieren.
 - **App-Logs** — das eigene Diagnoseprotokoll der App (Android-*Logcat*), einschließlich Warnungen, Fehlern und Stack-Traces der App selbst. Das braucht ein Fehlerbericht meist.
 - **Gerätelogs** — Live-Protokolle, die das Funkgerät selbst sendet (dasselbe wie an seinem seriellen Anschluss), mit Suche, Stufenfarben und Export. Aktiviere zuerst „Debug-Logs" in den Sicherheitseinstellungen des Geräts. Über Bluetooth funktioniert es mit jeder Firmware; über WLAN und USB nur mit MT_SW-Firmware.
-- **Spiegel** — eine Live-Ansicht des Bildschirms des verbundenen Knotens mit Fernsteuerung; siehe [Spiegel](#mirror).
+- **Spiegel** — eine Live-Ansicht des Bildschirms des verbundenen Knotens mit Fernsteuerung; siehe [Spiegel](#spiegel).
 
 Die Reiter **Pakete** und **App-Logs** haben jeweils eine eigene **Export**-Schaltfläche und erzeugen eine eigene Datei, du kannst also wählen, was relevant ist — oder beides.
 

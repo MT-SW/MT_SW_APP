@@ -36,7 +36,7 @@ Certains nœuds sont livrés avec un code de connexion, imprimé sur une étique
 
 Un code scanné qui n'est pas un code de connexion mesh, ou dont l'adresse n'est pas utilisable par l'application, affiche « Ce code n'est pas un code de connexion mesh. » et ne connecte à rien. Une adresse réseau doit avoir un hôte, et une adresse USB doit avoir un nom de port. Un code PIN présent dans le code qui n'est pas composé de six chiffres entre 100000 et 999999 (donc sans zéro en tête) est ignoré, et l'appairage le demande normalement.
 
-Pour créer un code de connexion pour le nœud auquel vous êtes connecté, touchez **Imprimer l'étiquette** sur la carte de connexion. Elle imprime une étiquette de connexion sur une imprimante d'étiquettes Niimbot D110 ou B1, de la même façon qu'un [contact s'imprime comme badge](nodes#printing-a-name-tag), avec les noms du nœud à côté du code, sous une bande SCAN TO CONNECT (scanner pour se connecter) sur toutes les longueurs d'étiquette. La ligne du bas indique comment le scan connecte (Bluetooth, Wi-Fi ou Ethernet, avec « PIN » lorsque le code en contient un) et ajoute l'identifiant du nœud lorsque cela tient ; sur une carte B1, l'identifiant du nœud occupe une ligne à part. Le bouton apparaît sur un téléphone Android disposant du Bluetooth, pour un nœud connecté en Bluetooth ou au réseau ; une connexion USB n'a pas de code à partager.
+Pour créer un code de connexion pour le nœud auquel vous êtes connecté, touchez **Imprimer l'étiquette** sur la carte de connexion. Elle imprime une étiquette de connexion sur une imprimante d'étiquettes Niimbot D110 ou B1, de la même façon qu'un [contact s'imprime comme badge](nodes#imprimer-une-étiquette-de-nom), avec les noms du nœud à côté du code, sous une bande SCAN TO CONNECT (scanner pour se connecter) sur toutes les longueurs d'étiquette. La ligne du bas indique comment le scan connecte (Bluetooth, Wi-Fi ou Ethernet, avec « PIN » lorsque le code en contient un) et ajoute l'identifiant du nœud lorsque cela tient ; sur une carte B1, l'identifiant du nœud occupe une ligne à part. Le bouton apparaît sur un téléphone Android disposant du Bluetooth, pour un nœud connecté en Bluetooth ou au réseau ; une connexion USB n'a pas de code à partager.
 
 > 🔒 **Sécurité :** Lorsque le nœud est connecté en Bluetooth et s'appaire avec un code PIN fixe entre 100000 et 999999, le code contient ce PIN, et quiconque scanne l'étiquette peut s'appairer avec le nœud. Désactivez **Inclure le code PIN d'appairage** dans la feuille d'impression pour n'imprimer que l'adresse. Le PIN n'est jamais imprimé en clair, et l'application ne le définit ni ne le modifie jamais. Un nœud connecté par le réseau, ou qui s'appaire avec un PIN aléatoire ou sans PIN, reçoit un code sans PIN.
 
@@ -176,7 +176,7 @@ Un nœud sort d'usine sans région LoRa définie, et il n'émet pas tant que vou
 1. **Région.** Recherchez dans la liste la région où vous vous trouvez. L'application propose celle qui correspond à vos paramètres de langue et de région ; confirmez-la ou choisissez-en une autre. **Suivant** reste indisponible tant qu'aucune région n'est choisie.
 2. **Préréglage.** Le préréglage de modem définit la portée et le débit du mesh, et tous les membres d'un mesh utilisent le même. **Enregistrer** écrit la région et le préréglage ensemble. Sur un firmware plus ancien que 2.8, le nœud redémarre après l'enregistrement, et la configuration reprend dès qu'il se reconnecte.
 3. **Nom.** Saisissez les noms que les autres voient dans leurs listes de nœuds et sur leurs cartes. Sur un firmware qui le propose, la page comporte aussi un **Message d'état**. **Enregistrer** écrit les noms, et **Passer** continue sans rien enregistrer. Les opérateurs radioamateurs titulaires d'une licence passent cette page.
-4. **Mesh à proximité.** Sur un nœud disposant du module [Balise mesh](discovery#mesh-beacon), activez **Écouter les balises** pour recevoir les invitations des mesh voisins, puis touchez **Rejoindre** ou **Ajouter le canal** sur l'un de ceux que vous avez entendus.
+4. **Mesh à proximité.** Sur un nœud disposant du module [Balise mesh](discovery#balise-mesh), activez **Écouter les balises** pour recevoir les invitations des mesh voisins, puis touchez **Rejoindre** ou **Ajouter le canal** sur l'un de ceux que vous avez entendus.
 
 La configuration n'écrit que sur le nœud auquel vous êtes connecté, et seulement tant que cette connexion tient. Si vous fermez la configuration, l'application ne la rouvre pas d'elle-même pour ce nœud. Une fois la région définie, la carte n'est plus affichée. L'écran **Paramètres** comporte une ligne pour votre propre nœud, qui affiche **Configurer la radio** tant que la région n'est pas définie, puis **Modifier les réglages radio**.
 
@@ -184,7 +184,7 @@ Une fois la région définie, l'onglet vous avertit aussi si le nœud est en ré
 
 Ces cartes n'apparaissent que pour le nœud auquel vous êtes connecté, lorsqu'il n'est pas en mode géré et que ses réglages sont modifiables.
 
-Pour plus d'informations, voir [Paramètres : radio et utilisateur](settings-radio-user#lora-config).
+Pour plus d'informations, voir [Paramètres : radio et utilisateur](settings-radio-user#configuration-lora).
 
 ### Mode transparent
 

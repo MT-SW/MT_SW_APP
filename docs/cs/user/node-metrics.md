@@ -194,7 +194,7 @@ Tlačítko grafu na řádku **Poloha** otevře historii polohy uzlu: jeho stopu 
 
 ## Informace o sousedech
 
-Ukazuje, které uzly může daný uzel přímo slyšet, což je užitečné pro pochopení topologie mesh. Řádek **Informace o sousedech** se objeví, jakmile seznam sousedů tohoto uzlu dorazí do aplikace, nebo zatímco je modul zapnutý pro váš připojený uzel. Jeho záznam graficky ukazuje počet sousedů a průměrné SNR každého hlášení a vypisuje každé hlášení i každou žádost, na kterou nepřišla odpověď. Zapnutí modulu popisuje [Místní objevování mesh](discovery#neighbor-info).
+Ukazuje, které uzly může daný uzel přímo slyšet, což je užitečné pro pochopení topologie mesh. Řádek **Informace o sousedech** se objeví, jakmile seznam sousedů tohoto uzlu dorazí do aplikace, nebo zatímco je modul zapnutý pro váš připojený uzel. Jeho záznam graficky ukazuje počet sousedů a průměrné SNR každého hlášení a vypisuje každé hlášení i každou žádost, na kterou nepřišla odpověď. Zapnutí modulu popisuje [Místní objevování mesh](discovery#informace-o-sousedech).
 
 ## Metriky hostitele
 

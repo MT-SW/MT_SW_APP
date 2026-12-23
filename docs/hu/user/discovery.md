@@ -178,7 +178,7 @@ Ha be van kapcsolva és LoRa-n is adja, a csomópontod rendszeresen sugározza a
 
 #### Szomszédadatok megtekintése
 
-- Nyisd meg egy csomópont részletező képernyőjét, és keresd meg a **Szomszéd-információ** sort a **Telemetria** részben. A sor akkor jelenik meg, amikor az alkalmazás megkapta azon csomópont szomszédlistáját, vagy amikor a modul be van kapcsolva a csatlakoztatott csomópontodon. A kérés gombja friss listát kér a csomóponttól, és csak akkor látszik, ha a csatlakoztatott csomópontodon be van kapcsolva a modul, mert a firmware eldobja a szomszéd-információt olyan csomóponton, ahol ki van kapcsolva. A naplógomb a csomópont [Szomszéd-információ naplóját](node-metrics#neighbor-info) nyitja meg.
+- Nyisd meg egy csomópont részletező képernyőjét, és keresd meg a **Szomszéd-információ** sort a **Telemetria** részben. A sor akkor jelenik meg, amikor az alkalmazás megkapta azon csomópont szomszédlistáját, vagy amikor a modul be van kapcsolva a csatlakoztatott csomópontodon. A kérés gombja friss listát kér a csomóponttól, és csak akkor látszik, ha a csatlakoztatott csomópontodon be van kapcsolva a modul, mert a firmware eldobja a szomszéd-információt olyan csomóponton, ahol ki van kapcsolva. A naplógomb a csomópont [Szomszéd-információ naplóját](node-metrics#szomszéd-információ) nyitja meg.
 - Minden szomszédbejegyzés megmutatja a közvetlenül hallott csomópontot és annak jelminőségét.
 - Több csomópont szomszédadatait összevetve értheted meg a teljes mesh topológiáját.
 

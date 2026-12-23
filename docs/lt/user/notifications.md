@@ -39,15 +39,15 @@ iPhone/iPad įrenginiuose ši eilutė vadinasi **Pranešimai (iPhone nustatymuos
 
 Pagal numatytuosius nustatymus tiesioginės žinutės, signalai ir pranešimai iš jūsų mazgo iššoka ekrane, mesh kvietimai ir tarnybos pranešimas ateina be garso, o likę skleidžia garsą. Android išsaugo tai, ką pakeičiate kategorijoje, o programa to atstatyti negali.
 
-Signalų pranešimai groja signalinį garsą. Kad jie praeitų ir per Netrikdyti, atverkite kategoriją ir leiskite jai perrašyti Netrikdyti – tai žingsnis, kurį [Pradžia](onboarding#critical-alerts-permission) siūlo sąrankos metu.
+Signalų pranešimai groja signalinį garsą. Kad jie praeitų ir per Netrikdyti, atverkite kategoriją ir leiskite jai perrašyti Netrikdyti – tai žingsnis, kurį [Pradžia](onboarding#kritinių-įspėjimų-leidimas) siūlo sąrankos metu.
 
 Nauji mazgai turi vieną pranešimą, kuris juos suskaičiuoja ir išvardija penkis naujausius. Jis įspėja ne dažniau kaip kartą per 15 minučių, o tarp tų kartų atsinaujina be garso.
 
-Tarnybos pranešimas lieka pranešimų skydelyje, kol MT_SW prijungta fone. Jame rodoma ryšio būsena, o vykstant programinės įrangos atnaujinimui arba išankstinių nustatymų nuskaitymui – ir eiga. Android 16 ir naujesnėse versijose galite jį paversti [adaptyviu pranešimu](connections#adaptive-notifications), kuris būsenos juostoje rodo jūsų mesh arba vieną mazgą.
+Tarnybos pranešimas lieka pranešimų skydelyje, kol MT_SW prijungta fone. Jame rodoma ryšio būsena, o vykstant programinės įrangos atnaujinimui arba išankstinių nustatymų nuskaitymui – ir eiga. Android 16 ir naujesnėse versijose galite jį paversti [adaptyviu pranešimu](connections#adaptyvūs-pranešimai), kuris būsenos juostoje rodo jūsų mesh arba vieną mazgą.
 
 Televizoriuje programa atsijungia nuo jūsų mazgo, kai ją palikote, kai baigiasi bet koks programinės įrangos atnaujinimas ar išankstinių nustatymų nuskaitymas, ir vėl prisijungia, kai ją atidarote.
 
-> ℹ️ **Pastaba:** Darbalaukio programoje nėra pranešimų kategorijų. Ji pranešimus jungia savo nustatymuose, aprašytuose [Pranešimų nuostatos](desktop#notification-preferences).
+> ℹ️ **Pastaba:** Darbalaukio programoje nėra pranešimų kategorijų. Ji pranešimus jungia savo nustatymuose, aprašytuose [Pranešimų nuostatos](desktop#pranešimų-nuostatos).
 
 ## Kada žinutė jums praneša
 
@@ -67,7 +67,7 @@ Pokalbio ar kanalo nutildymas sustabdo jo pranešimus, išskyrus žinutę, kurio
 - **Pažymėti kaip perskaitytą** panaikina pokalbio neskaitytų žinučių skaičių ir paslepia pranešimą.
 - **👍** reaguoja į naujausią žinutę pakeltu nykščiu.
 
-Android 11 ir naujesnėse versijose žinutės pranešimas taip pat gali atsidaryti kaip plaukiojantis burbulas, aprašytas [Pokalbių burbuluose](messages-and-channels#conversation-bubbles).
+Android 11 ir naujesnėse versijose žinutės pranešimas taip pat gali atsidaryti kaip plaukiojantis burbulas, aprašytas [Pokalbių burbuluose](messages-and-channels#pokalbių-burbulai).
 
 ## Laikrodyje
 

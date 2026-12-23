@@ -20,7 +20,7 @@ Obrazovka Uzly zobrazuje všetky uzly viditeľné vo vašom meshi.
 ## Zoznam uzlov
 
 Zoznam uzlov zobrazuje každý uzol, ktorý váš uzol počul, vrátane:
-- **Názov uzla** — dlhý názov uzla alebo zobrazovaný názov, ktorý ste mu dali (pozri [Zobrazované názvy](#display-names))
+- **Názov uzla** — dlhý názov uzla alebo zobrazovaný názov, ktorý ste mu dali (pozri [Zobrazované názvy](#zobrazované-názvy))
 - **Krátky názov** — 4-znakový identifikátor
 - **Kvalita signálu** — SNR, RSSI a slovné hodnotenie, zobrazené len pri uzloch, ktoré váš uzol počul priamo. V rozložení Complete tu uzol prijatý cez relé ukazuje namiesto toho počet skokov; uzol počutý len cez MQTT nezobrazuje ani jedno
 - **Naposledy počutý** — čas od poslednej komunikácie
@@ -155,12 +155,12 @@ Zo zoznamu uzlov môžete:
 - **Ťuknúť** na uzol, aby ste zobrazili jeho stránku podrobností
 - **Podržať dlhším dotykom** pre rýchle akcie:
   - **Správa**, na otvorenie priamej správy
-  - **Nastaviť zobrazovaný názov**, ak chcete uzlu dať [miestny názov](#display-names)
+  - **Nastaviť zobrazovaný názov**, ak chcete uzlu dať [miestny názov](#zobrazované-názvy)
   - **Pridať k obľúbeným** alebo **Odstrániť z obľúbených**
   - **Stlmiť upozornenia** alebo **Zrušiť stlmenie**, zobrazené len vtedy, keď váš uzol nahlásil firmvér 2.7.18 alebo novší
   - **Sledovanie trasy**, ktoré číta **Sledovanie trasy o** *N* **s** a po každej žiadosti o sledovanie trasy zostane 10 sekúnd neaktívne
   - **Otvoriť kompas**, pri uzle s polohou
-  - **Otvoriť pohľad mesh**, pri uzle s polohou na telefóne, ktorý podporuje [AR pohľad mesh](map-and-waypoints#ar-mesh-view)
+  - **Otvoriť pohľad mesh**, pri uzle s polohou na telefóne, ktorý podporuje [AR pohľad mesh](map-and-waypoints#zobrazenie-ar-siete)
   - **Ignorovať** alebo **Odstrániť z ignorovaných**
   - **Odstrániť**
 
@@ -170,7 +170,7 @@ Ak podržíte dlhším dotykom **váš vlastný uzol**, dostanete jeho vlastnú 
 
 - **Aktualizovať stav** otvorí obrazovku Používateľ s kurzorom už v poli Stavová správa. Vyžaduje firmvér 2.7.20 alebo novší so zahrnutým modulom Stavová správa. Samotné pole pozri v [Nastavenia — Rádio a používateľ](settings-radio-user).
 - **Upraviť názov** otvorí [Nastavenia — Rádio a používateľ](settings-radio-user), kde zmeníte názov, ktorý váš uzol vysiela všetkým.
-- **Zdieľať kontakt** otvorí [dialóg kontaktu](#sharing-a-contact), vo firmvéri 2.6.8 alebo novšom.
+- **Zdieľať kontakt** otvorí [dialóg kontaktu](#zdieľanie-kontaktu), vo firmvéri 2.6.8 alebo novšom.
 
 ## Zdieľanie kontaktu
 

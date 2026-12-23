@@ -46,7 +46,7 @@ Allein die Schlüssellänge ändert das Symbol nicht: Ein 128-Bit- und ein 256-B
 4. Lege den Kanalnamen und den **PSK** fest und wähle, ob der Kanal MQTT-Uplink und -Downlink nutzt. Beim Benennen eines neuen Kanals erzeugt die App für dich einen frischen 256-Bit-Schlüssel. Das Aktualisierungssymbol neben **PSK** erzeugt einen weiteren.
 5. Tippe auf **Speichern**, um den Editor zu schließen. Die Änderung existiert bis dahin nur auf deinem Telefon.
 6. Tippe unten in der Kanalliste auf **Senden**, um die Änderungen auf den Knoten zu schreiben. **Abbrechen** oder das Verlassen des Bildschirms ohne Tippen auf **Senden** verwirft sie.
-7. Optional: Teile die Kanäle mit den Personen, die Zugriff brauchen — siehe [Kanäle teilen und importieren](#sharing-and-importing-channels).
+7. Optional: Teile die Kanäle mit den Personen, die Zugriff brauchen — siehe [Kanäle teilen und importieren](#kanäle-teilen-und-importieren).
 
 Tippst du auf einen bestehenden Kanal, öffnet sich derselbe Editor. Dort kannst du den Namen, den PSK, MQTT-Uplink und -Downlink sowie die Genauigkeit der Position ändern. Bei einem Kanal, der nicht sicher verschlüsselt ist, ist **Genauer Standort** deaktiviert, und der Genauigkeitsschieber stoppt bei 15 Bit. Ab Firmware 2.7.13 hat der Editor außerdem **Am Funkgerät stummschalten** für deinen eigenen Knoten und über Fernadministration. Dadurch werden die Summer-, LED- und Bildschirmwarnungen des Kanals am Funkgerät stummgeschaltet, ebenso seine Benachrichtigungen in jeder verbundenen App, außer bei einer kritischen Warnung oder einer Nachricht, die dich erwähnt. Eine Nachricht mit einem Glockenzeichen löst trotzdem die Glockenwarnungen des Funkgeräts aus, wenn diese aktiv sind. Auf dem Tab **Nachrichten** zeigt so ein Kanal das Stummschalt-Symbol, und sein Dialog **Benachrichtigungen stummschalten** sagt, dass er am Funkgerät stummgeschaltet ist. Ein geteilter Kanalcode überträgt nie eine Stummschaltung, und ein Import behält die Stummschaltungen, die die App zuletzt von deinem Knoten gelesen hat. Jede Änderung auf diesem Bildschirm — Hinzufügen, Bearbeiten, Löschen oder das Verschieben eines Kanals in eine neue Reihenfolge — wartet wie bei den anderen Änderungen auf **Senden**.
 
@@ -57,7 +57,7 @@ Tippe auf dem Bildschirm **Kanäle** auf **Kanäle teilen**, um einen QR-Code un
 - **Ersetzen** überschreibt jeden Kanal auf ihrem Knoten mit deinen und übernimmt deine LoRa-Einstellungen.
 - **Hinzufügen** behält ihre Kanäle und LoRa-Einstellungen und hängt deine an.
 
-Auf einem Android-Telefon mit Bluetooth druckt **Etikett drucken** in diesem Dialog den Code als Kanaletikett auf einem Etikettendrucker Niimbot D110 oder B1. Das funktioniert genauso wie ein [Kontakt, der als Namensschild gedruckt wird](nodes#printing-a-name-tag). Das Etikett nennt den ersten Kanal, dessen Region und Preset und sagt, ob das Scannen Kanäle hinzufügt oder ersetzt. Eine Gruppe von Kanälen, deren QR-Code für das Scannen vom Etikett zu dicht wäre, wird nicht gedruckt. Teile dann weniger Kanäle, um ein Etikett zu drucken.
+Auf einem Android-Telefon mit Bluetooth druckt **Etikett drucken** in diesem Dialog den Code als Kanaletikett auf einem Etikettendrucker Niimbot D110 oder B1. Das funktioniert genauso wie ein [Kontakt, der als Namensschild gedruckt wird](nodes#namensschild-drucken). Das Etikett nennt den ersten Kanal, dessen Region und Preset und sagt, ob das Scannen Kanäle hinzufügt oder ersetzt. Eine Gruppe von Kanälen, deren QR-Code für das Scannen vom Etikett zu dicht wäre, wird nicht gedruckt. Teile dann weniger Kanäle, um ein Etikett zu drucken.
 
 Um die Kanäle einer anderen Person zu übernehmen, nutze die Importschaltfläche auf demselben Bildschirm: **Geteilten Kanal-QR-Code scannen**, **Geteilte Kanal-URL eingeben** oder auf einem Telefon mit NFC **Geteilte Kanäle per NFC scannen**. Der Dialog **Kanäle importieren** listet die eingehenden Kanäle. Ein Code, der mit **Ersetzen** erstellt wurde, öffnet sich mit ausgewähltem **Ersetzen**, ein mit **Hinzufügen** erstellter Code bietet nur **Hinzufügen** an. Die Steuerung **Ersetzen** und **Hinzufügen** wählt nur den Modus. Auf deinem Knoten ändert sich erst etwas, wenn du auf **Kanäle ersetzen** oder **Kanäle hinzufügen** tippst. Ein Kanal, der Nachrichten von oder zu MQTT weiterleitet oder deinen Standort teilt, sagt das in seiner Zeile.
 
@@ -110,7 +110,7 @@ direkt darauf reagieren:
 - **Nach rechts wischen, um stummzuschalten** (nochmals wischen, um die Stummschaltung aufzuheben), und **nach links wischen, um zu löschen**.
   Ein Wischen schaltet stumm, bis du es aufhebst. Beim Löschen wird vorher nachgefragt, beim Stummschalten erscheint eine Meldung mit **Rückgängig**.
   Diese Stummschaltungen gehören zum Telefon. Ein am Funkgerät stummgeschalteter Kanal bleibt stumm, bis du **Am Funkgerät stummschalten**
-  im [Kanaleditor](#adding-a-channel) ausschaltest.
+  im [Kanaleditor](#kanal-hinzufügen) ausschaltest.
 - **Gedrückt halten, um eine oder mehrere Unterhaltungen auszuwählen**, und dann in der Aktionsleiste **Anheften**, **Als ungelesen markieren**,
   stummschalten oder gemeinsam löschen. Das Stummschalten in der Aktionsleiste öffnet **Benachrichtigungen stummschalten**.
   Dort wählst du **8 Stunden**, **1 Woche** oder **Immer** oder **Stummschaltung aufheben**. Sind alle ausgewählten Unterhaltungen bereits angeheftet,
@@ -143,7 +143,7 @@ Eine Statusbezeichnung erscheint nur unter **deinen eigenen** gesendeten Nachric
 | Weitergeleitet, nicht vom Empfänger bestätigt | Bei einer Direktnachricht, angezeigt in einer Warnfarbe: Die Nachricht wurde weitergeleitet, aber es ist noch keine Bestätigung zurückgekommen |
 | Routing über SF++-Kette… | Wird über die Store-&-Forward-Plus-Plus-Kette weitergeleitet oder zwischengespeichert |
 | Auf SF++-Kette bestätigt | Über die SF++-Kette als zugestellt bestätigt |
-| Fehler | Zustellung fehlgeschlagen — tippe auf den Status für den genauen Grund (siehe [Zustellfehler](#delivery-errors)) |
+| Fehler | Zustellung fehlgeschlagen — tippe auf den Status für den genauen Grund (siehe [Zustellfehler](#zustellfehler)) |
 
 Tippe auf den Status unter einer gesendeten Nachricht, um ihre Zustellungsdetails zu öffnen. Bei einer fehlgeschlagenen Nachricht oder einer Direktnachricht mit der Markierung **Weitergeleitet, nicht vom Empfänger bestätigt** wählst du **Erneut senden**, um sie noch einmal zu senden. Die Nachricht behält ihren Platz in der Unterhaltung, und ihr Status beginnt von vorn. **Erneut senden** wird bei **Kanal/Schlüssel stimmt nicht überein** oder **Nachricht ist zu groß zum Senden** nicht angeboten, weil ein zweiter Versuch dort nichts ändert. Auch in einer archivierten Unterhaltung wird es nicht angeboten.
 

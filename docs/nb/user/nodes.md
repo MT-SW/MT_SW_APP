@@ -20,7 +20,7 @@ Skjermbildet Noder viser alle noder som er synlige i meshnettet ditt.
 ## Nodeliste
 
 Nodelisten viser alle noder som noden din har hørt, inkludert:
-- **Nodenavn** — nodens lange navn, eller visningsnavnet du ga den (se [Visningsnavn](#display-names))
+- **Nodenavn** — nodens lange navn, eller visningsnavnet du ga den (se [Visningsnavn](#visningsnavn))
 - **Kortnavn** — 4-tegns identifikator
 - **Signalkvalitet** — SNR, RSSI og et kvalitetsord, vises bare for noder som din node hørte direkte. I layouten Fullstendig vises i stedet antall hopp for en node som nås via en repeater; en node som bare er hørt over MQTT viser ingen av delene
 - **Sist hørt** — tid siden siste kommunikasjon
@@ -158,12 +158,12 @@ Fra nodelisten kan du:
 - **Trykke** på en node for å se detaljsiden
 - **Trykke og holde** for hurtighandlinger:
   - **Melding**, for å åpne en direktemelding
-  - **Angi visningsnavn**, for å gi noden et [lokalt navn](#display-names)
+  - **Angi visningsnavn**, for å gi noden et [lokalt navn](#visningsnavn)
   - **Legg til i favoritter** eller **Fjern fra favoritter**
   - **Slå av varsler** eller **Slå på**, vises bare når noden din har rapportert fastvare 2.7.18 eller nyere
   - **Ruteporing**, som viser **Ruteporing om** *N* **s** og er deaktivert i 10 sekunder etter enhver forespørsel om ruteporing
   - **Åpne kompass**, for en node med posisjon
-  - **Åpne mesh-visning**, for en node med posisjon på en telefon som støtter [AR-meshvisningen](map-and-waypoints#ar-mesh-view)
+  - **Åpne mesh-visning**, for en node med posisjon på en telefon som støtter [AR-meshvisningen](map-and-waypoints#mesh-visning-i-ar)
   - **Ignorer** eller **Fjern fra ignorerte**
   - **Fjern**
 
@@ -173,7 +173,7 @@ Trykk og hold på **din egen node** i stedet, så får du en egen meny med bare 
 
 - **Oppdater status** åpner skjermbildet Brukerinnstillinger med markøren allerede i feltet Statusmelding. Det krever fastvare 2.7.20 eller nyere med statusmelding-modulen. Se [Innstillinger — Radio og bruker](settings-radio-user) for selve feltet.
 - **Rediger navn** åpner [Innstillinger – Radio og bruker](settings-radio-user), der du endrer navnet noden din kringkaster til alle.
-- **Del kontakt** åpner [kontaktdialogen](#sharing-a-contact), på fastvare 2.6.8 eller nyere.
+- **Del kontakt** åpner [kontaktdialogen](#dele-en-kontakt), på fastvare 2.6.8 eller nyere.
 
 ## Dele en kontakt
 

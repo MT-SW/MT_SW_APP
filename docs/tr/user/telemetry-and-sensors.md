@@ -46,7 +46,7 @@ Desteklenen çevre sensörleri:
 | Sensör | Ölçüm | Notlar |
 |--------|--------|-------|
 | BME680 | Gaz direnci / IAQ | Uçucu organik bileşikler |
-| PMSA003I | PM1.0, PM2.5, PM10 | Bkz. [Hava kalitesi ölçümleri](#air-quality-metrics) |
+| PMSA003I | PM1.0, PM2.5, PM10 | Bkz. [Hava kalitesi ölçümleri](#hava-kalitesi-ölçümleri) |
 | SEN55 | PM, VOC, NOx, Sıcaklık, Nem | Çoklu sensör. VOC ve NOx indeksleri kart ve grafik serisi olarak görünür |
 | SEN6x | PM, CO₂, Sıcaklık, Nem | Durum kaydı her zaman dışa aktarılır; bir arıza bildirdiğinde (fan, RH&T, gaz, CO₂, HCHO ya da PM), arıza adları bir Sensör durumu kartı olarak ve her Hava kalitesi günlük girişinde görünür |
 
@@ -128,7 +128,7 @@ Partikül madde ya da CO₂ sensörü olan düğümler hava kalitesi verisi bild
 
 SCD4x gibi CO₂ sensörleri kendi sıcaklık ve nem değerlerini de bildirir; bunlar yukarıdaki okumaların yanında görünür. PM2.5 geçmişinden uygulama ek olarak bir **EPA NowCast AQI** değeri de türetir.
 
-CO₂ okuması önem derecesine göre renklendirilir (İyi → Havasız → Kötü → Güvensiz → Tahliye). Tam ppm aralıkları, renkler ve AQI ayrıntıları için [Düğüm ölçümleri — Hava kalitesi](node-metrics#air-quality-metrics) sayfasına bakın.
+CO₂ okuması önem derecesine göre renklendirilir (İyi → Havasız → Kötü → Güvensiz → Tahliye). Tam ppm aralıkları, renkler ve AQI ayrıntıları için [Düğüm ölçümleri — Hava kalitesi](node-metrics#hava-kalitesi-ölçümleri) sayfasına bakın.
 
 Hava kalitesi verisi düğüm ayrıntı ekranında bilgi kartları olarak görüntülenebilir, zaman içinde grafiğe dökülebilir ve CSV olarak dışa aktarılabilir.
 

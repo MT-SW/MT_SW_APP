@@ -17,7 +17,7 @@ Když se něco chová špatně, jsou ladicí logy aplikace tím nejužitečněj�
 
 Otevřete **Panel ladění** v **Nastavení → Pokročilé → Panel ladění**.
 
-Pokud zakládáte hlášení problému, exportujte své logy (viz [Export](#exporting)) a soubor `.txt` připojte ke svému hlášení: chyby MT_SW hlaste přes **Nastavení → Nahlásit chybu nebo nápad** (náš Discord, skupiny a mesh); na [sledovači problémů Meshtastic-Android](https://github.com/meshtastic/Meshtastic-Android/issues) můžete nahlásit jen případy, kdy se chyba vyskytuje i v původní aplikaci. Záznam logu, který pokrývá okamžik, kdy problém nastal, změní „nefunguje to“ na něco, co vývojář může skutečně dohledat.
+Pokud zakládáte hlášení problému, exportujte své logy (viz [Export](#export)) a soubor `.txt` připojte ke svému hlášení: chyby MT_SW hlaste přes **Nastavení → Nahlásit chybu nebo nápad** (náš Discord, skupiny a mesh); na [sledovači problémů Meshtastic-Android](https://github.com/meshtastic/Meshtastic-Android/issues) můžete nahlásit jen případy, kdy se chyba vyskytuje i v původní aplikaci. Záznam logu, který pokrývá okamžik, kdy problém nastal, změní „nefunguje to“ na něco, co vývojář může skutečně dohledat.
 
 ## Dvě záložky
 
@@ -26,7 +26,7 @@ Panel ladění má čtyři záložky (**Logy zařízení** je přídavek MT_SW):
 - **Pakety** — dekódovaný provoz mesh, který váš uzel odeslal a přijal (zprávy na úrovni protokolu). Užitečné při diagnostice chování mesh a směrování.
 - **Logy aplikace** — vlastní diagnostický log aplikace (Android *logcat*), včetně varování, chyb a výpisů zásobníku z aplikace samotné. Obvykle to je to, co hlášení chyby potřebuje.
 - **Logy zařízení** — živé logy, které posílá samotné rádio (stejné jako na jeho sériovém portu), s hledáním, barvami úrovní a exportem. Nejdřív zapněte „Ladicí logy“ v nastavení zabezpečení zařízení. Přes Bluetooth funguje s jakýmkoli firmwarem; přes Wi-Fi a USB jen s firmwarem MT_SW.
-- **Zrcadlo** — živý pohled na obrazovku připojeného uzlu s dálkovým ovládáním; viz [Zrcadlo](#mirror).
+- **Zrcadlo** — živý pohled na obrazovku připojeného uzlu s dálkovým ovládáním; viz [Zrcadlo](#zrcadlo).
 
 Záložky **Pakety** a **Logy aplikace** mají každá vlastní tlačítko **exportu** a vytváří vlastní soubor, takže můžete vzít tu, která je relevantní, nebo obě.
 

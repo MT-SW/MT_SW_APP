@@ -40,7 +40,7 @@ Na **Nastavitve → Uporabnik**. Zaslon prikaže tudi samo za branje **ID vozli�
 | Nastavitev | Opis | Privzeto |
 |---------|-------------|---------|
 | Licenciran radioamater (Ham) | Vklopite, če imate licenco za radioamaterje. Vklop je zadržan za potrditveno okno, ker licenciran način odstrani ključe za šifriranje kanala in pošlje ves promet kot čisto besedilo. Na firmwareu, ki podpisuje pakete, povzetek doda, da podpisani NodeInfo veže vaš klicni znak na ključ vozlišča, vendar ne dokazuje, da imate licenco, in da podpisovanje zazna spremembe, vendar promet ne naredi zasebnega in ne preprečuje ponovne predvajanja. Na vašem vozlišču nato preimenuje **Dolgo ime** v **Klicni znak** (do 7 znakov) in doda ločeno, neobvezno **Dolgo ime**, ki se doda h klicnemu znaku. Pri oddaljeni administraciji polje ostane **Dolgo ime** | Izključeno |
-| Dolgo ime | Ime, ki ga vaše vozlišče oddaja. Do 24 bajtov na firmwareu 2.8 ali novejšem in 39 na starejšem. Če želite preimenovati drugo vozlišče samo na tej napravi, glejte [Prikazna imena](nodes#display-names) | Nastavi firmware |
+| Dolgo ime | Ime, ki ga vaše vozlišče oddaja. Do 24 bajtov na firmwareu 2.8 ali novejšem in 39 na starejšem. Če želite preimenovati drugo vozlišče samo na tej napravi, glejte [Prikazna imena](nodes#prikazna-imena) | Nastavi firmware |
 | Kratko ime | Do štirje znaki | Nastavi firmware |
 | Sporočilo stanja | Kratko, javno besedilo stanja, ki ga drugi vozlišči prikažejo poleg vašega vozlišča, do 80 bajtov, počisti se s **✕** v polju. Vozlišče ga ob vsaki spremembi oddaja mesh mreži in nato še vsakih 12 ur. Potrebuje firmware 2.7.20 ali novejši, sicer ni prikazano | Prazno |
 | Ni sprejemljivo za sporočila | Označi vozlišče kot nenadzorovano ali infrastrukturo, ki ji nihče ne bi smel pošiljati sporočil. Ta aplikacija to prikaže z ikono na seznamu vozlišč. Za spremembo je potreben firmware 2.6.9 ali novejši | Izključeno |
@@ -84,13 +84,13 @@ Na **Nastavitve → LoRa**. Te nastavitve odločajo, kje in kako vozlišče odda
 | V redu za MQTT | Dovoli prehajalnikom, da vaše pakete posredujejo na MQTT | Izključeno |
 | Preglasi cikel zasedenosti | Prezre omejitev cikla zasedenosti regije. V večini regij je nezakonito; vklopite le tam, kjer to dovoljuje vaša licenca | Izključeno |
 | Ventilator PA onemogočen | Izklopi ventilator ojačevalnika moči. Prikazano samo na strojni opremi, ki ga ima | Izključeno |
-| Prednastavitve | Kompromis med hitrostjo in dosegom, naveden s polnim imenom, na primer **Long Range - Fast**. Glejte [Modemske prednastavitve](#modem-presets) | Long Fast. Ko je vozlišče z firmwareom 2.8 ali novejšim prvič nastavljeno na regijo Združene države, aplikacija izbere Long Turbo |
+| Prednastavitve | Kompromis med hitrostjo in dosegom, naveden s polnim imenom, na primer **Long Range - Fast**. Glejte [Modemske prednastavitve](#modemske-prednastavitve) | Long Fast. Ko je vozlišče z firmwareom 2.8 ali novejšim prvič nastavljeno na regijo Združene države, aplikacija izbere Long Turbo |
 | Regija | Regulativna regija za frekvenčne pasove. To morate nastaviti pred oddajanjem. Na firmwareu 2.8 ali novejšem prva nastavljena regija ustvari tudi identitetni ključ vozlišča in mu dodeli novo številko vozlišča | Nedoločeno (treba nastaviti) |
 | Ojačanje sprejemnika | Dodatno ojačanje sprejema na radijih SX126x; malo več toka | Vklopljeno |
 | Faktor razprševanja | Samo ročni način: od 5 do 12. Višje se širi dlje, a počasneje. Na radijih SX127x (RF95) firmware ne sprejme 5 ali 6 in uporabi 11 | Iz prednastavitve |
 | Oddajanje omogočeno | Če to izklopite, vozlišče samo sprejema | Vklopljeno |
 | Moč oddajnika | V dBm. 0 uporabi največjo moč, dovoljeno v regiji, kar ustreza večini vozlišč | 0 (največ v regiji) |
-| Prosojni način | Naredi vozlišče za surov modem LoRa za drug program, kot je meshtasticd. Aplikacija pred vklopom zahteva potrditev, ker sporočanje, položaji, posodobitve vozlišč in oddaljena administracija iz aplikacije medtem ne delujejo. To lahko spremenite samo na vozlišču, s katerim ste povezani; oddaljeno vozlišče, ki ga ima vklopljenega, je prikazano samo za branje, ker oddaljena administracija ne doseže vozlišča v prosojnem načinu. Firmware, ki tega ne podpira, nastavitev ignorira, shranjevanje pa to pove. Glejte [Prosojni način](connections#transparent-mode) | Izključeno |
+| Prosojni način | Naredi vozlišče za surov modem LoRa za drug program, kot je meshtasticd. Aplikacija pred vklopom zahteva potrditev, ker sporočanje, položaji, posodobitve vozlišč in oddaljena administracija iz aplikacije medtem ne delujejo. To lahko spremenite samo na vozlišču, s katerim ste povezani; oddaljeno vozlišče, ki ga ima vklopljenega, je prikazano samo za branje, ker oddaljena administracija ne doseže vozlišča v prosojnem načinu. Firmware, ki tega ne podpira, nastavitev ignorira, shranjevanje pa to pove. Glejte [Prosojni način](connections#prosojni-način) | Izključeno |
 | Uporabi prednastavitev | Izklopite, če želite **Faktor razprševanja**, **Stopnjo kodiranja** in **Pasovno širino** nastaviti ročno namesto iz modemske prednastavitve | Vklopljeno |
 
 Seznam prednastavitev je tudi filtriran glede na to, kar regija zakonito dovoljuje, zato prednastavitev, dovoljena v eni regiji, ne prikaže v drugi. Ob spremembi regije lahko vaša trenutna prednastavitev postane nezakonita — aplikacija jo popravi sama in preklopi na privzeto prednastavitev regije, namesto da pusti neuporabno nastavitev. Seznam regij je prav tako filtriran glede na to, kaj firmware podpira, zato se regije, dodane v 2.8, prikažejo samo na 2.8 ali novejšem, poleg tiste regije, ki jo vozlišče že ima nastavljeno.
@@ -142,7 +142,7 @@ Modemska prednastavitev nadzoruje temeljni kompromis med **dosegom** in **hitros
 
 Vsa vozlišča na istem kanalu morajo uporabljati isto modemsko prednastavitev. Vozlišča z neujemajočimi prednastavitvami ne morejo komunicirati, tudi če delijo isto frekvenco in šifrirni ključ.
 
-Ocene dosega v tabeli [Modemske prednastavitve](#modem-presets) predpostavljajo ravan teren in skromne antene. Prednost nadmorske višine (vrh hriba, streha) močno poveča učinkovit doseg. Dobro postavljen Router z Long Fast lahko pogosto prekaša vozlišče na tleh z Long Slow.
+Ocene dosega v tabeli [Modemske prednastavitve](#modemske-prednastavitve) predpostavljajo ravan teren in skromne antene. Prednost nadmorske višine (vrh hriba, streha) močno poveča učinkovit doseg. Dobro postavljen Router z Long Fast lahko pogosto prekaša vozlišče na tleh z Long Slow.
 
 ## Konfiguracija zaslona
 

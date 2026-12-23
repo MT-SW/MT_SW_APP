@@ -20,7 +20,7 @@ aliases:
 
 Ekran Mapa prikazuje geografske položaje čvorova u vašoj mreži, zajedno sa podeljenim tačkama puta.
 
-U veb aplikaciji mapa, mape čvorova, putanje, mapa praćenja rute i mapa otkrivanja rade na MapLibre-u, a [Planer lokacije](#site-planner) i [slojevi mape](#map-layers) rade i tu. Uvezene datoteke i procene pokrivenosti traju dok ne osvežite ili ne zatvorite karticu pregledača, a datoteke `.kmz` se ne mogu uvesti. Mape van mreže i preuzimanja terena su samo u Android i aplikaciji za računar.
+U veb aplikaciji mapa, mape čvorova, putanje, mapa praćenja rute i mapa otkrivanja rade na MapLibre-u, a [Planer lokacije](#planer-lokacije) i [slojevi mape](#slojevi-mape) rade i tu. Uvezene datoteke i procene pokrivenosti traju dok ne osvežite ili ne zatvorite karticu pregledača, a datoteke `.kmz` se ne mogu uvesti. Mape van mreže i preuzimanja terena su samo u Android i aplikaciji za računar.
 
 ## Prikaz mape
 
@@ -60,7 +60,7 @@ Dodirnite dugme prikaza mreže (**Otvori prikaz mreže**) među dugmadima mape, 
 - **Zadržite dodir** na čvoru ili tački puta da ga pronađete. Prikaz kaže koliko da okrenete i nagnete, telefon otkucava dok se približavate, a pulsira jednom kada ste na cilju.
 - Čvor čija nesigurnost položaja obuhvata vaše mesto nema smislen pravac, pa se umesto toga prikazuje na radaru pri dnu. Usmerite telefon nadole da uvećate radar.
 - Ograde geoograde tačaka puta su ocrtane, a prikaz kaže kada ste unutar njih.
-- [Sesije merenja signala](#signal-survey) prikazane na mapi iscrtavaju se na zemlji oko vas, u istim bojama, do otprilike 300 m. Dok merenje snima, prikaz to pokazuje brojačem očitavanja, pa možete ići trasom i gledati kako se pokrivenost popunjava.
+- [Sesije merenja signala](#merenje-signala) prikazane na mapi iscrtavaju se na zemlji oko vas, u istim bojama, do otprilike 300 m. Dok merenje snima, prikaz to pokazuje brojačem očitavanja, pa možete ići trasom i gledati kako se pokrivenost popunjava.
 
 Kada položaj vašeg telefona nema nadmorsku visinu, ciljevi su u nivou sa vama i prikaz kaže da je visina približna. Bez pristupa kameri, ili dok je telefon pregrejan, prikaz se nastavlja kao kompas.
 
@@ -88,7 +88,7 @@ Tačke puta se uvek šalju celoj mreži na glavnom kanalu. Za razliku od poruke,
 | Ikona | Emotikon vizuelnog markera na mapi |
 | Zaključano | Ako je zaključano, samo tvorac može da menja ili briše |
 | Istek | Neobavezan datum i vreme automatskog uklanjanja |
-| Ograda | Neobavezna zona upozorenja pri ulasku/izlasku — vidite [Ograde tačaka puta](#waypoint-geofences) |
+| Ograda | Neobavezna zona upozorenja pri ulasku/izlasku — vidite [Ograde tačaka puta](#ograde-tačaka-puta) |
 
 ### Istek tačke puta
 
@@ -143,7 +143,7 @@ Svaki put kada uključite **Snimaj** počinje nova sesija, a isključivanje je z
 - **Boje** ocenjuju najbolji SNR kvadrata u odnosu na preset modema na kojem je sesija snimljena, istom ocenom koju koristi merač signala: zeleno je dobro, žuto zadovoljavajuće, narandžasto loše, a crveno suviše slabo da bi se na njega oslanjalo. Vidite [Kako radi merač signala](signal-meter).
 - **Dodirnite kvadrat** za njegov SNR i RSSI, koliko očitavanja sadrži, koliko čvorova je tamo čuto i kada je stiglo poslednje. Linije vode od kvadrata do svakog čvora čutog tamo direktno, u boji signala tog čvora, pa vidite koji čvor pokriva koju ulicu. Linija se završava tamo gde čvor javlja svoj položaj, s preciznošću koju deli; čvor koji ne deli položaj dobija bez linije.
 - **Prikaži kao toplotnu mapu** menja kvadrate za glatki sjaj u istim bojama. Svaka boja svetli tamo gde je ruta prošla kroz kvadrate te ocene, pa mesto na kojem ste duže stajali ne svetli jače od onog kraj kojeg ste samo prošli. Kvadrati se ne mogu dodirnuti dok je prikazana toplotna mapa.
-- **U [prikazu AR mreže](#ar-mesh-view)** vidljive sesije se iscrtavaju na zemlji oko vas.
+- **U [prikazu AR mreže](#prikaz-ar-mreže)** vidljive sesije se iscrtavaju na zemlji oko vas.
 - **Sesije** su navedene ispod prekidača, najnovije prve. Oko prikazuje ili sakriva sesiju na mapi, dugme za preuzimanje izvozi očitavanja kao CSV u datoteku koju izaberete, a kanta je briše.
 
 Snimanje je isključeno dok ga ne uključite, i ostaje uključeno dok ga ne isključite ili se aplikacija ne ugasi, pa i dalje koristi lokaciju dok aplikacija radi u pozadini. Očitavanja se čuvaju po uređaju. Ostaju na vašem uređaju dok ih ne izvezete, a uključena su u rezervnu kopiju baze podataka. Očitavanje se smešta tamo gde je uređaj: po sopstvenom GPS-u uređaja dok je njegov poslednji fiksni položaj stariji od 15 sekundi, inače po fiksnom položaju vašeg telefona ako je mlađi od 15 sekundi i tačan do 50 m, ili ako ne javlja tačnost uopšte. Uređaj sa fiksnim položajem, ili GPS koji javlja da stoji mirno, smešta se na taj položaj. Za uređaj povezan preko mreže koristi se položaj telefona samo dok uređaj sam ne javlja položaj, jer uređaj može biti negde drugde. Bez oboje ništa se ne beleži; red ispod **Snimaj** kaže šta nedostaje, uz dugme za davanje pristupa ili otvaranje podešavanja lokacije. Snimanje je takođe pauzirano dok nijedan uređaj nije povezan i prvih 15 sekundi posle povezivanja. Merenje signala radi na Android-u, iPhone/iPad-u i računaru. Računar nema sopstvenu lokaciju, pa koristi samo GPS položaj povezanog uređaja; dok uređaj ne javi položaj, red ispod **Snimaj** kaže da ga čeka.

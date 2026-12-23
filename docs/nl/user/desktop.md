@@ -145,7 +145,7 @@ Vereisten:
 
 - Offline downloads van de basiskaart en lokale `.mbtiles`-archieven zijn op de desktop niet beschikbaar. Offline
 terrein wel — zie [Kaart & waypoints](map-and-waypoints). - Import van `.kml`/`.kmz`/GeoJSON-lagen werkt — zie  
-[Kaart & waypoints](map-and-waypoints#map-layers). Aangepaste tegelbronnen op het netwerk werken ook —   zie [Kaart & waypoints](map-and-waypoints#adding-your-own-tile-source)
+[Kaart & waypoints](map-and-waypoints#kaartlagen). Aangepaste tegelbronnen op het netwerk werken ook —   zie [Kaart & waypoints](map-and-waypoints#je-eigen-tilebron-toevoegen)
 - De USB-onderhoudsstroom — nRF52/RP2040 fabriekswissing en bootloader-upgrade — is alleen op Android, en de desktop-app
 biedt die niet aan. Gebruik in plaats daarvan de [Web Flasher](https://flasher.meshtastic.org) - Sommige Android-specifieke functies (widgets,
 specifieke meldingskanalen) zijn niet beschikbaar - De prestaties kunnen verschillen op hardware met weinig capaciteit die

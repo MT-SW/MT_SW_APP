@@ -20,7 +20,7 @@ Obrazovka Uzly zobrazuje každý uzel viditelný ve vaší mesh síti.
 ## Seznam uzlů
 
 Seznam uzlů zobrazuje každý uzel, o kterém váš uzel něco zjistil, včetně:
-- **Název uzlu** — dlouhý název uzlu nebo zobrazovaný název, který jste mu dali (viz [Zobrazované názvy](#display-names))
+- **Název uzlu** — dlouhý název uzlu nebo zobrazovaný název, který jste mu dali (viz [Zobrazované názvy](#zobrazované-názvy))
 - **Krátký název** — 4znakový identifikátor
 - **Kvalita signálu** — SNR, RSSI a slovní hodnocení, zobrazené jen u uzlů, které váš uzel slyšel přímo. V rozložení Úplné se u uzlu, do kterého se dostanete přes převaděč, místo toho ukazuje počet skoků; uzel slyšený jen přes MQTT neukazuje nic z toho
 - **Naposledy slyšen** — čas od poslední komunikace
@@ -158,12 +158,12 @@ Ze seznamu uzlů můžete:
 - **Klepnout** na uzel a zobrazit jeho stránku s podrobnostmi
 - **Dlouze stisknout** pro rychlé akce:
   - **Zpráva**, otevře přímou zprávu
-  - **Nastavit zobrazovaný název**, dá uzlu [místní název](#display-names)
+  - **Nastavit zobrazovaný název**, dá uzlu [místní název](#zobrazované-názvy)
   - **Přidat k oblíbeným** nebo **Odebrat z oblíbených**
   - **Ztlumit oznámení** nebo **Zrušit ztlumení**, zobrazí se jen tehdy, když váš uzel nahlásil firmware 2.7.18 nebo novější
   - **Trasování trasy**, zobrazí se jako **Trasování trasy za** *N* **s** a po každém požadavku na trasování zůstane 10 sekund neaktivní
   - **Otevřít kompas**, pro uzel s polohou
-  - **Otevřít mesh pohled**, pro uzel s polohou v telefonu, který podporuje [AR mesh pohled](map-and-waypoints#ar-mesh-view)
+  - **Otevřít mesh pohled**, pro uzel s polohou v telefonu, který podporuje [AR mesh pohled](map-and-waypoints#zobrazení-ar-mesh)
   - **Ignorovat** nebo **Odebrat z ignorovaných**
   - **Odebrat**
 
@@ -173,7 +173,7 @@ Dlouhý stisk **vlastního uzlu** místo toho nabídne jeho vlastní nabídku je
 
 - **Aktualizovat stav** otevře obrazovku Nastavení uživatele s kurzorem už ve poli Stavová zpráva. Vyžaduje firmware 2.7.20 nebo novější se zahrnutým modulem Stavová zpráva. Samotné pole najdete v [Nastavení — Rádio a uživatel](settings-radio-user).
 - **Upravit jméno** otevře [Nastavení — Rádio a uživatel](settings-radio-user), kde změníte jméno, které váš uzel vysílá všem.
-- **Sdílet kontakt** otevře [dialog kontaktu](#sharing-a-contact), na firmwaru 2.6.8 nebo novějším.
+- **Sdílet kontakt** otevře [dialog kontaktu](#sdílení-kontaktu), na firmwaru 2.6.8 nebo novějším.
 
 ## Sdílení kontaktu
 

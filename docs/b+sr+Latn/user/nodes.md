@@ -20,7 +20,7 @@ Ekran Čvorovi prikazuje svaki čvor koji je vidljiv u vašoj mreži.
 ## Spisak čvorova
 
 Spisak čvorova prikazuje svaki čvor koji je vaš čvor čuo, uključujući:
-- **Naziv čvora** — dugo ime čvora ili prikazno ime koje ste mu dali (vidite [Prikazna imena](#display-names))
+- **Naziv čvora** — dugo ime čvora ili prikazno ime koje ste mu dali (vidite [Prikazna imena](#prikazna-imena))
 - **Kratko ime** — identifikator od 4 znaka
 - **Kvalitet signala** — SNR, RSSI i reč o kvalitetu, prikazani samo za čvorove koje je vaš čvor čuo direktno. U potpunom rasporedu čvor do kojeg se dolazi preko releja ovde umesto toga prikazuje svoj broj skokova; čvor koji je čut samo preko MQTT-a ne prikazuje ni jedno ni drugo
 - **Poslednje čuo** — vreme od poslednje komunikacije
@@ -155,12 +155,12 @@ Sa spiska čvorova možete:
 - **Dodirnuti** čvor da biste videli njegovu stranicu sa detaljima
 - **Dodirnuti i zadržati** za brze radnje:
   - **Poruka**, za otvaranje direktne poruke
-  - **Podesi prikazno ime**, da biste čvoru dali [lokalno ime](#display-names)
+  - **Podesi prikazno ime**, da biste čvoru dali [lokalno ime](#prikazna-imena)
   - **Dodaj u omiljene** ili **Ukloni iz omiljenih**
   - **Isključi obaveštenja** ili **Uključi**, prikazano tek kada je vaš sopstveni čvor prijavio firmver 2.7.18 ili noviji
   - **Trasiranje putanje**, koje glasi **Trasiranje putanje za** *N* **s** i ostaje onemogućeno 10 sekundi posle svakog zahteva za trasiranje
   - **Otvori kompas**, za čvor sa položajem
-  - **Otvori prikaz mreže**, za čvor sa položajem na telefonu koji podržava [AR prikaz mreže](map-and-waypoints#ar-mesh-view)
+  - **Otvori prikaz mreže**, za čvor sa položajem na telefonu koji podržava [AR prikaz mreže](map-and-waypoints#prikaz-ar-mreže)
   - **Ignoriši** ili **Ukloni iz ignorisanih**
   - **Ukloni**
 
@@ -170,7 +170,7 @@ Ako dodirnete i zadržite **svoj čvor**, dobijate poseban meni, sa samo ovim ra
 
 - **Ažuriraj status** otvara ekran Korisnička podešavanja sa kursorom već u polju Poruka statusa. Potreban je firmver 2.7.20 ili noviji sa uključenim modulom Poruka statusa. Vidite [Podešavanja — Uređaj i korisnik](settings-radio-user) za samo polje.
 - **Izmeni ime** otvara [Podešavanja — Uređaj i korisnik](settings-radio-user), gde menjate ime koje vaš čvor emituje svima.
-- **Deli kontakt** otvara [prozor kontakta](#sharing-a-contact), na firmveru 2.6.8 ili novijem.
+- **Deli kontakt** otvara [prozor kontakta](#deljenje-kontakta), na firmveru 2.6.8 ili novijem.
 
 ## Deljenje kontakta
 

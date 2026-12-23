@@ -39,15 +39,15 @@ Pe iPhone/iPad, acest rând se numește **Notificări (în setările iPhone-ului
 
 Implicit, mesajele directe, alertele și înștiințările de la nodul dvs. apar pe ecran, invitațiile în rețea mesh și notificarea de serviciu sosesc fără sunet, iar celelalte scot sunet. Android păstrează orice modificați la o categorie, iar aplicația nu o poate readuce la valoarea inițială.
 
-Notificările de alertă redau un sunet de alarmă. Ca să treacă prin Nu deranja și în acest caz, deschideți categoria și permiteți-i să treacă peste Nu deranja; acesta este pasul pe care îl propune [Începerea utilizării](onboarding#critical-alerts-permission) în timpul configurării.
+Notificările de alertă redau un sunet de alarmă. Ca să treacă prin Nu deranja și în acest caz, deschideți categoria și permiteți-i să treacă peste Nu deranja; acesta este pasul pe care îl propune [Începerea utilizării](onboarding#permisiunea-pentru-alerte-critice) în timpul configurării.
 
 Nodurile noi împart o singură notificare, care le numără și listează cele mai noi cinci. Ea sună cel mult o dată la 15 minute și se actualizează fără sunet între timp.
 
-Notificarea de serviciu rămâne în bara de notificări cât timp MT_SW este conectat în fundal. Arată starea conexiunii și arată progresul cât timp rulează o actualizare de firmware sau o scanare de presetări. Pe Android 16 și mai nou, o puteți transforma într-o [notificare adaptivă](connections#adaptive-notifications) care arată rețeaua mesh sau un nod în bara de stare.
+Notificarea de serviciu rămâne în bara de notificări cât timp MT_SW este conectat în fundal. Arată starea conexiunii și arată progresul cât timp rulează o actualizare de firmware sau o scanare de presetări. Pe Android 16 și mai nou, o puteți transforma într-o [notificare adaptivă](connections#notificări-adaptive) care arată rețeaua mesh sau un nod în bara de stare.
 
 Pe un televizor, aplicația se deconectează de la nodul dvs. când îl părăsiți, după ce s-a încheiat orice actualizare de firmware sau scanare de presetări, și se reconectează când o deschideți din nou.
 
-> ℹ️ **Notă:** Aplicația pentru computer nu are categorii de notificări. În schimb, comută notificările din propriile setări, descrise în [Preferințele de notificare](desktop#notification-preferences).
+> ℹ️ **Notă:** Aplicația pentru computer nu are categorii de notificări. În schimb, comută notificările din propriile setări, descrise în [Preferințele de notificare](desktop#preferințele-de-notificare).
 
 ## Când un mesaj vă notifică
 
@@ -67,7 +67,7 @@ O notificare de mesaj are trei acțiuni:
 - **Marcați ca citit** șterge numărul de necitite al conversației și închide notificarea.
 - **👍** reacționează la cel mai nou mesaj cu un deget mare în sus.
 
-Pe Android 11 și mai nou, o notificare de mesaj se poate deschide și ca un balon plutitor, descris în [Baloanele de conversație](messages-and-channels#conversation-bubbles).
+Pe Android 11 și mai nou, o notificare de mesaj se poate deschide și ca un balon plutitor, descris în [Baloanele de conversație](messages-and-channels#bulele-conversațiilor).
 
 ## Pe un ceas
 

@@ -178,7 +178,7 @@ Zodra het is ingeschakeld en via LoRa wordt verzonden, zendt je node periodiek z
 
 #### Buurgegevens bekijken
 
-- Open het detailscherm van een node en zoek **Buurinfo** in de sectie **Telemetrie**. De rij verschijnt zodra de app de buurlijst van die node heeft ontvangen, of terwijl de module Buurinfo aan staat voor je verbonden node. De verzoekknop vraagt de node om een nieuwe lijst, en verschijnt alleen terwijl je verbonden node de module aan heeft, omdat de firmware buurinfo laat vallen op een node die hem uit heeft. De logknop opent het [Buurinfo-logboek](node-metrics#neighbor-info) van de node.
+- Open het detailscherm van een node en zoek **Buurinfo** in de sectie **Telemetrie**. De rij verschijnt zodra de app de buurlijst van die node heeft ontvangen, of terwijl de module Buurinfo aan staat voor je verbonden node. De verzoekknop vraagt de node om een nieuwe lijst, en verschijnt alleen terwijl je verbonden node de module aan heeft, omdat de firmware buurinfo laat vallen op een node die hem uit heeft. De logknop opent het [Buurinfo-logboek](node-metrics#buurinfo) van de node.
 - Elk buurtitem toont de node die rechtstreeks werd gehoord en zijn signaalkwaliteit.
 - Combineer buurgegevens van meerdere nodes om de volledige meshtopologie te begrijpen.
 

@@ -93,7 +93,7 @@ Acest lucru contează mai ales pentru notificări. Dacă le refuzați în timpul
 
 ## După configurare
 
-După ce acordați permisiunile, aplicația deschide interfața principală. Prima acțiune ar trebui să fie conectarea la un nod mesh — consultați [Conexiuni](connections) pentru instrucțiuni detaliate. Un nod care nu are încă o regiune LoRa deschide la prima conectare o configurare ghidată — consultați [După prima conexiune](connections#after-your-first-connection).
+După ce acordați permisiunile, aplicația deschide interfața principală. Prima acțiune ar trebui să fie conectarea la un nod mesh — consultați [Conexiuni](connections) pentru instrucțiuni detaliate. Un nod care nu are încă o regiune LoRa deschide la prima conectare o configurare ghidată — consultați [După prima conexiune](connections#după-prima-conectare).
 
 > 💡 **Sfat:** Dacă ați omis unele permisiuni în timpul configurării, deschideți secțiunea **Permisiuni** din **Setări**, din aplicație. Fiecare permisiune la rulare este listată acolo, cu starea actuală și o cale de revenire — inclusiv notificările, pentru care sistemul nu va mai întreba din nou singur.
 

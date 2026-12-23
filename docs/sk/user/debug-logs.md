@@ -17,7 +17,7 @@ Keď sa niečo správa chybne, ladiace protokoly aplikácie sú najužitočnejš
 
 Otvorte **Ladiaci panel** cez **Nastavenia → Rozšírené → Ladiaci panel**.
 
-Ak zakladáte hlásenie, exportujte si protokoly (pozri [Export](#exporting)) a priložte súbor `.txt` k hláseniu: chyby MT_SW hláste cez **Nastavenia → Nahlásiť chybu alebo nápad** (náš Discord, skupiny a mesh); iba keď sa chyba vyskytne aj v pôvodnej aplikácii, môžete ju nahlásiť v [zozname problémov Meshtastic-Android](https://github.com/meshtastic/Meshtastic-Android/issues). Zachytený záznam, ktorý pokrýva moment, keď problém nastal, premení „nefunguje to“ na niečo, čo vývojár naozaj dokáže vysledovať.
+Ak zakladáte hlásenie, exportujte si protokoly (pozri [Export](#export)) a priložte súbor `.txt` k hláseniu: chyby MT_SW hláste cez **Nastavenia → Nahlásiť chybu alebo nápad** (náš Discord, skupiny a mesh); iba keď sa chyba vyskytne aj v pôvodnej aplikácii, môžete ju nahlásiť v [zozname problémov Meshtastic-Android](https://github.com/meshtastic/Meshtastic-Android/issues). Zachytený záznam, ktorý pokrýva moment, keď problém nastal, premení „nefunguje to“ na niečo, čo vývojár naozaj dokáže vysledovať.
 
 ## Dve záložky
 
@@ -26,7 +26,7 @@ Ladiaci panel má štyri záložky (**Protokoly zariadenia** je doplnok MT_SW):
 - **Pakety** — dekódovaná sieťová komunikácia mesh, ktorú váš uzol odoslal a prijal (správy na úrovni protokolu). Užitočné na diagnostiku správania mesh a smerovania.
 - **Protokoly aplikácie** — diagnostický protokol samotnej aplikácie (Androidový _logcat_), vrátane varovaní, chýb a výpisov zásobníka z aplikácie. Zvyčajne to hlásenie chyby potrebuje.
 - **Protokoly zariadenia** — živé protokoly, ktoré posiela samotné rádio (rovnaké ako na jeho sériovom porte), s hľadaním, farbami úrovní a exportom. Najprv zapnite „Ladiace protokoly“ v bezpečnostných nastaveniach zariadenia. Cez Bluetooth funguje s ľubovoľným firmvérom; cez Wi-Fi a USB iba s firmvérom MT_SW.
-- **Zrkadlo** — živý pohľad na displej pripojeného uzla s diaľkovým ovládaním; pozri [Zrkadlo](#mirror).
+- **Zrkadlo** — živý pohľad na displej pripojeného uzla s diaľkovým ovládaním; pozri [Zrkadlo](#zrkadlo).
 
 Záložky **Pakety** a **Protokoly aplikácie** majú každá vlastné tlačidlo **export** a vytvárajú vlastný súbor, takže si môžete vziať, ktorý je relevantný — alebo oba.
 

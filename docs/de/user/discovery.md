@@ -178,7 +178,7 @@ Ist das Modul aktiv und sendet über LoRa, sendet dein Knoten regelmäßig seine
 
 #### Nachbardaten ansehen
 
-- Öffne die Detailseite eines Knotens und suche **Nachbarinfo** im Abschnitt **Telemetrie**. Die Zeile erscheint, sobald die App die Nachbarliste dieses Knotens empfangen hat, oder solange das Modul Nachbarinfo für deinen verbundenen Knoten aktiv ist. Ihre Anfrage-Schaltfläche bittet den Knoten um eine frische Liste und erscheint nur, solange dein verbundener Knoten das Modul aktiv hat, weil die Firmware Nachbarinfo auf einem Knoten mit ausgeschaltetem Modul verwirft. Ihre Protokoll-Schaltfläche öffnet das [Nachbarinfo-Protokoll](node-metrics#neighbor-info) des Knotens.
+- Öffne die Detailseite eines Knotens und suche **Nachbarinfo** im Abschnitt **Telemetrie**. Die Zeile erscheint, sobald die App die Nachbarliste dieses Knotens empfangen hat, oder solange das Modul Nachbarinfo für deinen verbundenen Knoten aktiv ist. Ihre Anfrage-Schaltfläche bittet den Knoten um eine frische Liste und erscheint nur, solange dein verbundener Knoten das Modul aktiv hat, weil die Firmware Nachbarinfo auf einem Knoten mit ausgeschaltetem Modul verwirft. Ihre Protokoll-Schaltfläche öffnet das [Nachbarinfo-Protokoll](node-metrics#nachbarinfo) des Knotens.
 - Jeder Nachbareintrag zeigt den Knoten, der direkt gehört wurde, und seine Signalqualität.
 - Kombiniere Nachbardaten mehrerer Knoten, um die gesamte Mesh-Topologie zu verstehen.
 

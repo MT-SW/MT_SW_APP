@@ -44,7 +44,7 @@ Um nó gateway com acesso à internet (Wi-Fi ou Ethernet) publica as mensagens d
 | **Usuário** | Autenticação no broker | meshdev |
 | **Senha** | Autenticação no broker | large4cats |
 | **Criptografia ativada** | Os pacotes publicados continuam criptografados com a chave do canal | Ativada |
-| **Saída em JSON ativada** | Mostrada apenas para um nó com firmware anterior à versão 2.8, ou enquanto a configuração ainda estiver ligada. Veja [Formatos de mensagem](#message-formats) | Desativada |
+| **Saída em JSON ativada** | Mostrada apenas para um nó com firmware anterior à versão 2.8, ou enquanto a configuração ainda estiver ligada. Veja [Formatos de mensagem](#formatos-de-mensagem) | Desativada |
 | **TLS ativado** | Conexão segura com o broker | Desativado |
 | **Tópico raiz** | Tópico base das mensagens. Letras de qualquer alfabeto são aceitas. Um campo vazio usa o padrão do firmware | `msh`, que o nó reescreve como `msh/<REGIÃO>` quando você define uma região enquanto ele usa o broker público |
 | **Proxy de cliente MQTT** | Retransmite o MQTT pelo aplicativo conectado | Desativado |

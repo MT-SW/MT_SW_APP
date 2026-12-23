@@ -46,7 +46,7 @@ Samotná délka klíče ikonu nemění: klíč 128 bitů i klíč 256 bitů zobr
 4. Nastavte název kanálu a **PSK** a zvolte, zda kanál používá odesílání a příjem přes MQTT. Po zadání názvu nového kanálu se pro vás vygeneruje nový 256bitový klíč; ikona obnovení vedle **PSK** vygeneruje další.
 5. Klepnutím na **Uložit** zavřete editor. Změna je zatím jen v telefonu.
 6. Klepnutím na **Odeslat** dole v seznamu kanálů zapíšete změny do uzlu. **Zrušit** nebo odchod z obrazovky bez klepnutí na **Odeslat** změny zahodí.
-7. Volitelně: sdílejte kanály s lidmi, kteří potřebují přístup — viz [Sdílení a import kanálů](#sharing-and-importing-channels).
+7. Volitelně: sdílejte kanály s lidmi, kteří potřebují přístup — viz [Sdílení a import kanálů](#sdílení-a-import-kanálů).
 
 Klepnutím na existující kanál otevřete stejný editor, kde můžete změnit název, PSK, odesílání a příjem přes MQTT a přesnost polohy. U kanálu, který není bezpečně zašifrován, je **Přesná poloha** vypnutá a posuvník přesnosti se zastaví na 15 bitech. Ve firmwaru 2.7.13 nebo novějším má editor také **Ztlumit na rádiu** — pro váš vlastní uzel a při vzdálené správě. Ztlumí zvuk bzučáku, LED a upozornění na obrazovce na rádiu a oznámení ve všech aplikacích připojených k němu, kromě kritického upozornění nebo zprávy, která vás zmiňuje. Zpráva se znakem zvonku stále spustí upozornění zvonkem na rádiu, pokud jsou zapnutá. Na záložce **Zprávy** takový kanál ukazuje ikonu ztlumení a dialog **Ztlumit oznámení** říká, že je ztlumen na rádiu. Sdílený kód kanálu ztlumení nenese a import si zachová ztlumení, která aplikace naposledy přečetla z vašeho uzlu. Každá úprava na této obrazovce — přidání, úprava, smazání nebo přetažení kanálu do nového pořadí — čeká na **Odeslat** stejným způsobem.
 
@@ -57,7 +57,7 @@ Na obrazovce **Kanály** klepněte na **Sdílet kanály**, zobrazí se QR kód a
 - **Nahradit** přepíše na jejich uzlu všechny kanály vašimi a použije vaše nastavení LoRa.
 - **Přidat** ponechá jejich kanály a nastavení LoRa a připojí vaše.
 
-Na Androidu s Bluetooth **Tisk štítku** v tomto dialogu vytiskne kód jako štítek kanálu na štítkové tiskárně Niimbot D110 nebo B1, stejně jako [kontakt se tiskne jako jmenovka](nodes#printing-a-name-tag). Štítek uvádí první kanál, jeho region a preset a říká, zda naskenování kanály přidá, nebo nahradí. Sadu kanálů, jejíž QR kód by se z útržku nedal naskenovat, nelze vytisknout; pro tisk sdílejte méně kanálů.
+Na Androidu s Bluetooth **Tisk štítku** v tomto dialogu vytiskne kód jako štítek kanálu na štítkové tiskárně Niimbot D110 nebo B1, stejně jako [kontakt se tiskne jako jmenovka](nodes#tisk-jmenovky). Štítek uvádí první kanál, jeho region a preset a říká, zda naskenování kanály přidá, nebo nahradí. Sadu kanálů, jejíž QR kód by se z útržku nedal naskenovat, nelze vytisknout; pro tisk sdílejte méně kanálů.
 
 Chcete-li převzít kanály někoho jiného, použijte tlačítko importu na stejné obrazovce: **Naskenovat QR kód sdílených kanálů**, **Zadat URL sdílených kanálů** nebo na telefonu s NFC **Naskenovat sdílené kanály přes NFC**. Dialog **Importovat kanály** vypíše příchozí kanály. Kód vytvořený s **Nahradit** se otevře s vybraným **Nahradit**, kód vytvořený s **Přidat** nabídne jen **Přidat**. Volba **Nahradit** a **Přidat** jen určuje režim: na vašem uzlu se nic nezmění, dokud neklepnete na **Nahradit kanály** nebo **Přidat kanály**. Kanál, který přeposílá zprávy do MQTT nebo z něj, nebo sdílí vaši polohu, to uvádí na svém řádku.
 
@@ -109,7 +109,7 @@ hned jednat:
 - **Odznak nepřečtených.** Na řádku zůstává počet, dokud konverzaci neotevřete.
 - **Přejetí doprava ztlumí** (dalším přejetím ztlumení zrušíte) a **přejetí doleva smaže**. Ztlumení platí,
   dokud je nezrušíte. Smazání se nejprve zeptá; ztlumení ukáže krátkou lištu s **Vrátit**. Tato ztlumení
-  jsou telefonní; kanál ztlumený na rádiu zůstane ztlumen, dokud v [editoru kanálu](#adding-a-channel)
+  jsou telefonní; kanál ztlumený na rádiu zůstane ztlumen, dokud v [editoru kanálu](#přidání-kanálu)
   nevypnete **Ztlumit na rádiu**.
 - **Podržte pro výběr** jedné nebo více konverzací, pak v liště akcí použijte **Připnout**,
   **Označit jako nepřečtené**, ztlumit nebo smazat je najednou. Ztlumení v liště akcí otevře **Ztlumit oznámení**,
@@ -143,7 +143,7 @@ Stavový štítek se zobrazí pod **vašimi vlastními** odchozími zprávami (p
 | Předáno, příjemce nepotvrdil | U přímé zprávy, zobrazeno ve varovné barvě — zpráva byla předána, ale potvrzení zatím nepřišlo |
 | Směrování přes řetěz SF++… | Směrováno a ukládáno řetězcem Store & Forward Plus Plus |
 | Potvrzeno na řetězci SF++ | Doručení potvrzeno přes řetěz SF++ |
-| Chyba | Doručení selhalo — klepněte na stav a zjistíte konkrétní důvod (viz [Chyby doručení](#delivery-errors)) |
+| Chyba | Doručení selhalo — klepněte na stav a zjistíte konkrétní důvod (viz [Chyby doručení](#chyby-doručení)) |
 
 Klepnutím na stav pod kteroukoli zprávou, kterou jste odeslali, otevřete podrobnosti doručení. U neúspěšné zprávy nebo u přímé zprávy označené **Předáno, příjemce nepotvrdil** zvolte **Odeslat znovu**, aby se odeslala znovu. Zpráva si zachová své místo v konverzaci a stav začne od začátku. **Odeslat znovu** se nenabízí u **Nesoulad kanálu/klíče** nebo **Zpráva je příliš velká na odeslání**, které druhý pokus neopraví, ani v archivované konverzaci.
 

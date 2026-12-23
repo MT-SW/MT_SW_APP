@@ -20,7 +20,7 @@ aliases:
 
 Obrazovka Mapa zobrazuje zeměpisné polohy uzlů ve vaší mesh síti spolu se sdílenými body trasy.
 
-Ve webové aplikaci fungují mapa, mapy uzlů, stopy, mapa traceroute a mapa objevování na MapLibre a také [Site Planner](#site-planner) a [vrstvy mapy](#map-layers). Importované soubory a odhady pokrytí vydrží, dokud neobnovíte stránku nebo nezavřete kartu prohlížeče, a soubory `.kmz` nejde importovat. Offline mapy a stahování terénu jsou jen v aplikacích pro Android a počítač.
+Ve webové aplikaci fungují mapa, mapy uzlů, stopy, mapa traceroute a mapa objevování na MapLibre a také [Site Planner](#site-planner) a [vrstvy mapy](#vrstvy-mapy). Importované soubory a odhady pokrytí vydrží, dokud neobnovíte stránku nebo nezavřete kartu prohlížeče, a soubory `.kmz` nejde importovat. Offline mapy a stahování terénu jsou jen v aplikacích pro Android a počítač.
 
 ## Zobrazení mapy
 
@@ -60,7 +60,7 @@ Klepněte na tlačítko zobrazení mesh (**Otevřít zobrazení mesh**) mezi tla
 - **Podržení** uzlu nebo bodu trasy jej najde. Zobrazení říká, o kolik se otočit a naklonit, telefon cvakne, jak se blížíte k cíli, a jednou pulzuje, když jste na něm.
 - Uzel, jehož nejistota polohy pokrývá vaše místo, nemá smysluplný směr, proto se místo toho zobrazí na radaru dole. Namiřte telefon dolů, abyste radar zvětšili.
 - Geofence bodů trasy jsou obrysovány a zobrazení oznámí, když jste uvnitř.
-- Relace [průzkumu signálu](#signal-survey) zobrazené na mapě jsou vykresleny na zemi kolem vás ve stejných barvách, až zhruba na 300 m. Když průzkum nahrává, zobrazení to oznámí počtem měření, takže můžete projít trasu a sledovat, jak se pokrytí zaplňuje.
+- Relace [průzkumu signálu](#průzkum-signálu) zobrazené na mapě jsou vykresleny na zemi kolem vás ve stejných barvách, až zhruba na 300 m. Když průzkum nahrává, zobrazení to oznámí počtem měření, takže můžete projít trasu a sledovat, jak se pokrytí zaplňuje.
 
 Když poloha vašeho telefonu nemá nadmořskou výšku, cíle jsou ve stejné výšce jako vy a zobrazení uvede, že výška je přibližná. Bez přístupu ke kameře nebo když je telefon příliš horký, zobrazení pokračuje jako kompas.
 
@@ -88,7 +88,7 @@ Body trasy se vždy vysílají celé mesh síti na primárním kanálu. Na rozd�
 | Ikona | Značka emoji na mapě |
 | Zamčeno | Je-li zamčeno, upravit nebo smazat může jen tvůrce |
 | Vypršení | Volitelné datum a čas automatického odstranění |
-| Geofence | Volitelná oblast upozornění na vstup a opuštění — viz [Geofence bodů trasy](#waypoint-geofences) |
+| Geofence | Volitelná oblast upozornění na vstup a opuštění — viz [Geofence bodů trasy](#geofence-bodů-trasy) |
 
 ### Vypršení bodu trasy
 
@@ -143,7 +143,7 @@ Pokaždé, když zapnete **Nahrávat**, začne nová relace, a vypnutí ji ukon�
 - **Barvy** hodnotí nejlepší SNR čtverce vůči presetu modemu, na kterém byla relace nahrána; je to stejné hodnocení jako u měřiče signálu: zelená je dobrá, žlutá přijatelná, oranžová špatná a červená příliš slabá, aby se na ni dalo spolehnout. Viz [Jak funguje měřič signálu](signal-meter).
 - **Klepněte na čtverec** pro jeho SNR a RSSI, kolik měření obsahuje, kolik uzlů tam bylo slyšet a kdy dorazilo poslední. Z čtverce vedou čáry ke každému uzlu, který tam byl slyšet přímo, v barvě signálu daného uzlu, takže vidíte, který uzel pokrývá kterou ulici. Čára končí tam, kde uzel hlásí svou polohu, s přesností, kterou sdílí; uzel, který žádnou polohu nesdílí, čáru nedostane.
 - **Zobrazit jako tepelnou mapu** nahradí čtverce hladkou září ve stejných barvách. Každá barva září tam, kde trasa prošla čtverci s tímto hodnocením, takže místo, kde jste stáli dlouho, nesvítí jasněji než místo, kolem něhož jste jen projeli. Čtverce nelze klepnutím vybrat, dokud je zobrazena tepelná mapa.
-- **V [zobrazení AR mesh](#ar-mesh-view)** se viditelné relace malují na zem kolem vás.
+- **V [zobrazení AR mesh](#zobrazení-ar-mesh)** se viditelné relace malují na zem kolem vás.
 - **Relace** jsou vypsány pod přepínačem, nejnovější nahoře. Oko zobrazí nebo skryje relaci na mapě, tlačítko stažení vyexportuje její měření jako CSV do souboru, který vyberete, a koš ji smaže.
 
 Nahrávání je vypnuté, dokud je nezapnete, a zůstává zapnuté, dokud jej nevypnete nebo se aplikace neukončí, takže dál používá polohu, i když aplikace běží na pozadí. Měření se uchovávají pro každé rádio. Zůstávají v zařízení, pokud je nevyexportujete, a jsou zahrnuta do zálohy databáze. Měření se umístí tam, kde je rádio: podle vlastního GPS rádia, pokud je jeho poslední zaměření mladší než 15 sekund, jinak podle polohy telefonu, pokud je mladší než 15 sekund a přesná na 50 m, nebo pokud neudává žádnou přesnost. Rádio s pevnou polohou, nebo GPS hlásící, že stojí na místě, se umístí na tuto polohu. U rádia připojeného přes síť se poloha telefonu použije jen tehdy, když rádio nehlásí vlastní polohu, protože rádio může být jinde. Bez obojího se nezaznamená nic; řádek pod **Nahrávat** říká, co chybí, a má tlačítko k udělení přístupu nebo otevření nastavení polohy. Nahrávání je také pozastaveno, když není připojeno žádné rádio, a prvních 15 sekund po připojení. Průzkum signálu funguje na Androidu, iPhonu/iPadu i na počítači. Počítač nemá vlastní polohu, takže používá jen GPS polohu připojeného rádia; dokud ji rádio nenahlásí, řádek pod **Nahrávat** říká, že na ni čeká.

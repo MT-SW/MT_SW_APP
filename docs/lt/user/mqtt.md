@@ -44,7 +44,7 @@ MQTT modulis prijungia jūsų mazgą prie MQTT brokerio, leisdamas:
 | **Naudotojo vardas** | Brokerio autentifikavimas | meshdev |
 | **Slaptažodis** | Brokerio autentifikavimas | large4cats |
 | **Šifravimas įjungtas** | Siunčiami paketai vis dar šifruojami kanalo raktu | Įjungta |
-| **JSON išvestis įjungta** | Rodoma tik mazgui su programine įranga senesne nei 2.8, arba kol nustatymas dar įjungtas. Žr. [Žinučių formatai](#message-formats) | Išjungta |
+| **JSON išvestis įjungta** | Rodoma tik mazgui su programine įranga senesne nei 2.8, arba kol nustatymas dar įjungtas. Žr. [Žinučių formatai](#žinučių-formatai) | Išjungta |
 | **TLS įjungtas** | Saugus ryšys su brokeriu | Išjungta |
 | **Šakninė tema** | Pagrindinė žinučių tema. Bet kurio rašto raidės priimamos. Tuščias laukas naudoja programinės įrangos numatytąją reikšmę | `msh`, kurią mazgas perrašo į `msh/<REGION>`, kai nustatote regioną naudodami viešąjį brokerį |
 | **MQTT kliento tarpinis serveris** | Perduoti MQTT per prijungtą programą | Išjungta |

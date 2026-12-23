@@ -46,7 +46,7 @@ Sensores ambientais suportados:
 | Sensor | Métrica | Notas |
 |--------|--------|-------|
 | BME680 | Resistência a gases / IAQ | Compostos orgânicos voláteis |
-| PMSA003I | PM1.0, PM2.5, PM10 | Veja [Métricas de qualidade do ar](#air-quality-metrics) |
+| PMSA003I | PM1.0, PM2.5, PM10 | Veja [Métricas de qualidade do ar](#métricas-de-qualidade-do-ar) |
 | SEN55 | PM, VOC, NOx, temperatura, humidade | Multissensor. Os seus índices de VOC e NOx aparecem como cartões e séries de gráfico |
 | SEN6x | PM, CO₂, temperatura, humidade | O seu registo de estado é sempre exportado; quando reporta uma avaria (ventoinha, RH&T, gás, CO₂, HCHO ou PM), os nomes das avarias aparecem como um cartão de Estado do sensor e em cada entrada do registo de qualidade do ar |
 
@@ -132,7 +132,7 @@ Os nós com sensores de partículas ou de CO₂ reportam dados de qualidade do a
 
 Os sensores de CO₂, como o SCD4x, também reportam a sua própria temperatura e humidade, que aparecem junto às leituras acima. A partir do histórico de PM2.5, a aplicação calcula ainda um valor de **AQI EPA NowCast**.
 
-A leitura de CO₂ tem código de cores segundo a gravidade (Bom → Abafado → Mau → Inseguro → Evacuar). Veja [Métricas do nó — Qualidade do ar](node-metrics#air-quality-metrics) para as faixas exatas de ppm, as cores e o detalhe do AQI.
+A leitura de CO₂ tem código de cores segundo a gravidade (Bom → Abafado → Mau → Inseguro → Evacuar). Veja [Métricas do nó — Qualidade do ar](node-metrics#métricas-da-qualidade-do-ar) para as faixas exatas de ppm, as cores e o detalhe do AQI.
 
 Os dados de qualidade do ar podem ser vistos como cartões de informação no ecrã de detalhes do nó, representados em gráfico ao longo do tempo e exportados para CSV.
 

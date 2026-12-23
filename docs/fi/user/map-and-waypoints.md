@@ -20,7 +20,7 @@ aliases:
 
 Karttanäkymä näyttää verkkosi solmujen maantieteelliset sijainnit sekä jaetut reittipisteet.
 
-Web-sovelluksessa kartta, solmukartat, jäljet, reitityskartta ja löytökartta toimivat MapLibre-kirjastolla, ja [Site Planner](#site-planner) sekä [karttatasot](#map-layers) toimivat siellä myös. Tuodut tiedostot ja peittoarviot säilyvät, kunnes lataat sivun uudelleen tai suljet selainvälilehden, eikä `.kmz`-tiedostoja voi tuoda. Offline-kartat ja maastolataukset ovat vain Android- ja työpöytäsovelluksissa.
+Web-sovelluksessa kartta, solmukartat, jäljet, reitityskartta ja löytökartta toimivat MapLibre-kirjastolla, ja [Site Planner](#site-planner) sekä [karttatasot](#karttatasot) toimivat siellä myös. Tuodut tiedostot ja peittoarviot säilyvät, kunnes lataat sivun uudelleen tai suljet selainvälilehden, eikä `.kmz`-tiedostoja voi tuoda. Offline-kartat ja maastolataukset ovat vain Android- ja työpöytäsovelluksissa.
 
 ## Karttanäkymä
 
@@ -60,7 +60,7 @@ Napauta verkkonäkymän painiketta (**Avaa verkkonäkymä**) kartan painikkeiden
 - **Paina ja pidä** solmua tai reittipistettä löytääksesi sen. Näkymä kertoo, kuinka paljon pitää kääntyä ja kallistua, puhelin naksahtaa lähestyessäsi, ja se sykähtää kerran, kun olet kohteessa.
 - Solmu, jonka sijainnin epävarmuus peittää oman paikkasi, ei anna mielekästä suuntaa, joten se menee sen sijaan alareunan tutkaan. Osoita puhelinta alaspäin suurentaaksesi tutkaa.
 - Reittipisteiden geoaidat on piirretty ääriviivoin, ja näkymä kertoo, kun olet jonkin sisällä.
-- [Signaalikartoituksen](#signal-survey) istunnot, jotka näkyvät kartalla, piirretään ympärillesi maahan samoilla väreillä noin 300 m:n säteelle. Kun kartoitus tallentaa, näkymä kertoo sen lukemien määrällä, joten voit kävellä reitin ja seurata, kuinka peitto täyttyy.
+- [Signaalikartoituksen](#signaalikartoitus) istunnot, jotka näkyvät kartalla, piirretään ympärillesi maahan samoilla väreillä noin 300 m:n säteelle. Kun kartoitus tallentaa, näkymä kertoo sen lukemien määrällä, joten voit kävellä reitin ja seurata, kuinka peitto täyttyy.
 
 Kun puhelimen sijainnissa ei ole korkeutta, kohteet ovat tasolla kanssasi, ja näkymä kertoo, että korkeus on likimääräinen. Ilman kameran lupaa tai kun puhelin on liian kuuma, näkymä jatkaa kompassina.
 
@@ -88,7 +88,7 @@ Reittipisteet lähetetään aina koko verkolle pääkanavalla. Toisin kuin viest
 | Kuvake | Kartalla näkyvä merkkiemoji |
 | Lukittu | Kun lukittu, vain luoja voi muokata tai poistaa |
 | Vanheneminen | Valinnainen automaattisen poiston päivämäärä ja aika |
-| Geoaita | Valinnainen sisään- ja ulosmenoilmoitusalue — katso [Reittipisteen geoaidat](#waypoint-geofences) |
+| Geoaita | Valinnainen sisään- ja ulosmenoilmoitusalue — katso [Reittipisteen geoaidat](#reittipisteen-geoaidat) |
 
 ### Reittipisteen vanheneminen
 
@@ -143,7 +143,7 @@ Jokainen kerta, kun kytket **Tallennus** päälle, aloittaa uuden istunnon, ja s
 - **Värit** arvioivat neliön parhaan SNR-arvon suhteessa modeemin esiasetukseen, jolla istunto tallennettiin — sama arvio kuin signaalimittarissa: vihreä on hyvä, keltainen kohtalainen, oranssi heikko ja punainen liian heikko luotettavaan käyttöön. Katso [Signaalimittarin toiminta](signal-meter).
 - **Napauta neliötä** nähdäksesi sen SNR- ja RSSI-arvot, kuinka monta lukemaa se sisältää, kuinka monta solmua siellä kuultiin ja milloin viimeinen saapui. Viivat kulkevat neliöstä jokaiseen siellä suoraan kuultuun solmuun, solmun signaalin värillä, jolloin näet, mikä solmu peittää minkä kadun. Viiva päättyy siihen, missä solmu ilmoittaa sijaintinsa, jaetulla tarkkuudella; solmu, joka ei jaa sijaintiaan, ei saa viivaa.
 - **Näytä lämpökarttana** korvaa neliöt sujuvalla hehkulla samoilla väreillä. Kukin väri hehkuu siellä, missä reitti kulki tuon arvion neliöiden läpi, joten paikka, jossa seisoit pitkään, ei hehku kirkkaammin kuin ohi ajettu paikka. Neliöitä ei voi napauttaa, kun lämpökartta näkyy.
-- **[AR-verkkonäkymässä](#ar-mesh-view)** näkyvät istunnot maalataan ympärillesi maahan.
+- **[AR-verkkonäkymässä](#ar-verkkonäkymä)** näkyvät istunnot maalataan ympärillesi maahan.
 - **Istunnot** luetellaan kytkimen alla, uusimmat ensin. Silmä näyttää tai piilottaa istunnon kartalta, latauspainike vie sen lukemat CSV-tiedostoksi valitsemaasi paikkaan, ja roskakori poistaa sen.
 
 Tallennus on pois päältä, kunnes kytket sen päälle, ja pysyy päällä, kunnes kytket sen pois tai sovellus sulkeutuu, joten se käyttää sijaintia myös sovelluksen ollessa taustalla. Lukemat säilytetään radiokohtaisesti. Ne pysyvät laitteellasi, ellet vie niitä, ja ne sisältyvät tietokannan varmuuskopioon. Lukema sijoitetaan siihen, missä radio on: radion oman GPS:n mukaan, kun sen viimeisin kiintopiste on alle 15 sekunnin vanha; muuten puhelimen kiintopisteen mukaan, jos se on alle 15 sekunnin vanha ja tarkka 50 m:n tarkkuudella tai jos siinä ei ole tarkkuustietoa. Kiinteällä sijainnilla olevan radion, tai GPS:n, joka ilmoittaa sen olevan paikallaan, lukemat sijoitetaan siihen sijaintiin. Verkon kautta yhdistetylle radiolle puhelimen sijaintia käytetään vain silloin, kun radio ei ilmoita omaa sijaintiaan, koska radio voi olla muualla. Jos kumpaakaan ei ole, mitään ei kirjata; rivi **Tallennus**-kytkimen alla kertoo, mikä puuttuu, ja siinä on painike luvan antamiseen tai sijaintiasetusten avaamiseen. Tallennus on myös keskeytetty, kun mikään radio ei ole yhdistettynä, ja 15 ensimmäistä sekuntia yhdistämisen jälkeen. Signaalikartoitus toimii Androidilla, iPhone/iPad-laitteilla ja työpöydällä. Tietokoneella ei ole omaa sijaintia, joten se käyttää vain yhdistetyn radion GPS-sijaintia; ennen kuin radio on ilmoittanut sen, rivi **Tallennus**-kytkimen alla kertoo odottavansa sitä.

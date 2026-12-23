@@ -20,7 +20,7 @@ Düğümler ekranında ağınızda görünen her düğüm listelenir.
 ## Düğüm listesi
 
 Düğüm listesinde düğümünüzün duyduğu her düğüm görünür, şunlar dahil:
-- **Düğüm adı** — düğümün uzun adı ya da ona verdiğiniz görünen ad (bkz. [Görünen adlar](#display-names))
+- **Düğüm adı** — düğümün uzun adı ya da ona verdiğiniz görünen ad (bkz. [Görünen adlar](#görünen-adlar))
 - **Kısa ad** — 4 karakterlik tanımlayıcı
 - **Sinyal kalitesi** — SNR, RSSI ve kalite sözcüğü; yalnızca düğümünüzün doğrudan duyduğu düğümlerde gösterilir. Tam düzende, bir atlama üzerinden ulaşılan düğüm burada atlama sayısını gösterir; yalnızca MQTT üzerinden duyulan düğüm ikisini de göstermez
 - **Son duyulma** — son iletişimden bu yana geçen süre
@@ -158,12 +158,12 @@ Düğüm listesinden şunları yapabilirsiniz:
 - Ayrıntı sayfasını görmek için bir düğüme **dokunun**
 - Hızlı işlemler için **dokunup basılı tutun**:
   - **Mesaj**, doğrudan mesaj açmak için
-  - **Görünen adı ayarla**, düğüme [yerel bir ad](#display-names) vermek için
+  - **Görünen adı ayarla**, düğüme [yerel bir ad](#görünen-adlar) vermek için
   - **Favorilere ekle** ya da **Favorilerden çıkar**
   - **Bildirimleri sessize al** ya da **Sesi aç**; yalnızca kendi düğümünüz firmware 2.7.18 ya da daha yeni bildirdiğinde görünür
   - **Rota izleme**, bu **N s içinde Rota izleme** olarak okunur ve herhangi bir rota izleme isteğinden sonra 10 saniye boyunca devre dışı kalır
   - **Pusulayı aç**, konumu olan bir düğüm için
-  - **Ağ görünümünü aç**, konumu olan bir düğüm için, [AR ağ görünümünü](map-and-waypoints#ar-mesh-view) destekleyen bir telefonda
+  - **Ağ görünümünü aç**, konumu olan bir düğüm için, [AR ağ görünümünü](map-and-waypoints#ar-mesh-görünümü) destekleyen bir telefonda
   - **Yok say** ya da **Yok sayılanlardan çıkar**
   - **Kaldır**
 
@@ -173,7 +173,7 @@ Bunun yerine **kendi düğümünüze** dokunup basılı tutarsanız, yalnızca �
 
 - **Durumu güncelle**, Durum Mesajı alanına imleç yerleştirilmiş olarak Kullanıcı ayarları ekranını açar. Durum Mesajı modülü dahil firmware 2.7.20 ya da daha yeni bir sürüm gerektirir. Alanın kendisi için bkz. [Ayarlar — Cihaz ve Kullanıcı](settings-radio-user).
 - **Adı düzenle**, [Ayarlar - Cihaz ve Kullanıcı](settings-radio-user) ekranını açar; burada düğümünüzün herkese yayınladığı adı değiştirirsiniz.
-- **Kişiyi paylaş**, firmware 2.6.8 ya da daha yeni bir sürümde [kişi penceresini](#sharing-a-contact) açar.
+- **Kişiyi paylaş**, firmware 2.6.8 ya da daha yeni bir sürümde [kişi penceresini](#kişi-paylaşma) açar.
 
 ## Kişi paylaşma
 

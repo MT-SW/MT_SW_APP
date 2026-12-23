@@ -44,7 +44,7 @@ Brána s prístupom na internet (Wi-Fi alebo Ethernet) zverejňuje správy siete
 | **Používateľské meno** | Overenie u brokera | meshdev |
 | **Heslo** | Overenie u brokera | large4cats |
 | **Šifrovanie zapnuté** | Zverejnené pakety sú stále šifrované kľúčom kanála | Zapnuté |
-| **Výstup JSON zapnutý** | Zobrazí sa iba pre uzol s firmvérom staršim ako 2.8 alebo keď je nastavenie ešte zapnuté. Pozri [Formáty správ](#message-formats) | Vypnuté |
+| **Výstup JSON zapnutý** | Zobrazí sa iba pre uzol s firmvérom staršim ako 2.8 alebo keď je nastavenie ešte zapnuté. Pozri [Formáty správ](#formáty-správ) | Vypnuté |
 | **TLS zapnuté** | Zabezpečené pripojenie k brokerovi | Vypnuté |
 | **Koreňová téma** | Základná téma správ. Písmená v ľubovoľnom písme sú povolené. Prázdne pole použije predvolenú hodnotu firmvéru | `msh`, ktorú uzol prepíše na `msh/<REGION>`, keď nastavíte región a používa verejného brokera |
 | **Proxy klienta MQTT** | Preposielanie MQTT cez pripojenú aplikáciu | Vypnuté |

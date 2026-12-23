@@ -17,7 +17,7 @@ Wanneer iets niet goed werkt, zijn de foutopsporingslogboeken van de app het nut
 
 Open het **Foutopsporingspaneel** via **Instellingen → Geavanceerd → Foutopsporingspaneel**.
 
-Meld je een probleem, exporteer dan je logboeken (zie [Exporteren](#exporting)) en voeg het `.txt`-bestand toe aan je melding: meld MT_SW-fouten via **Instellingen → Fout of idee melden** (onze Discord, groepen en het mesh); alleen als de fout ook in de originele app voorkomt, kun je hem melden op de [issuetracker van Meshtastic-Android](https://github.com/meshtastic/Meshtastic-Android/issues). Een logopname die het moment van het probleem omvat, maakt van "het werkt niet" iets waarmee een ontwikkelaar echt aan de slag kan.
+Meld je een probleem, exporteer dan je logboeken (zie [Exporteren](#exporteren)) en voeg het `.txt`-bestand toe aan je melding: meld MT_SW-fouten via **Instellingen → Fout of idee melden** (onze Discord, groepen en het mesh); alleen als de fout ook in de originele app voorkomt, kun je hem melden op de [issuetracker van Meshtastic-Android](https://github.com/meshtastic/Meshtastic-Android/issues). Een logopname die het moment van het probleem omvat, maakt van "het werkt niet" iets waarmee een ontwikkelaar echt aan de slag kan.
 
 ## De twee tabbladen
 
@@ -26,7 +26,7 @@ Het foutopsporingspaneel heeft vier tabbladen (**Apparaatlogboeken** is een MT_S
 - **Pakketten** — het gedecodeerde meshverkeer dat je node heeft verstuurd en ontvangen (berichten op protocolniveau). Nuttig om mesh- en routeringsgedrag te diagnosticeren.
 - **App-logboeken** — het eigen diagnostische logboek van de app (Android *logcat*), inclusief waarschuwingen, fouten en stacktraces van de app zelf. Dit is meestal wat een foutmelding nodig heeft.
 - **Apparaatlogboeken** — live logboeken die de radio zelf verstuurt (hetzelfde als op zijn seriële poort), met zoeken, kleuren per niveau en exporteren. Schakel eerst "Foutopsporingslogboeken" in bij de beveiligingsinstellingen van het apparaat. Via Bluetooth werkt het met elke firmware; via wifi en USB alleen met MT_SW-firmware.
-- **Spiegel** — een live beeld van het scherm van de verbonden node met afstandsbediening; zie [Spiegel](#mirror).
+- **Spiegel** — een live beeld van het scherm van de verbonden node met afstandsbediening; zie [Spiegel](#spiegel).
 
 De tabbladen **Pakketten** en **App-logboeken** hebben elk hun eigen exportknop en maken elk een eigen bestand, zodat je pakt wat relevant is — of beide.
 

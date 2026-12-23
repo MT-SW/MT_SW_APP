@@ -245,7 +245,7 @@ Brojač ljudi pomoću Wi-Fi i BLE zahtjeva za sondiranje. Broji obližnje uređa
 ### Modul Poruka statusa
 
 Poruka statusa nema zaslon modula. Uređuje se zajedno s ostatkom identiteta čvora, na
-[Postavke — Uređaj i korisnik](settings-radio-user#user-profile).
+[Postavke — Uređaj i korisnik](settings-radio-user#korisnički-profil).
 
 ### Modul Mesh Beacon
 

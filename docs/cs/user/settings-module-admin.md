@@ -249,7 +249,7 @@ Počítadlo lidí pomocí sond Wi-Fi a BLE. Počítá okolní zařízení pasivn
 ### Modul stavové zprávy
 
 Stavová zpráva nemá obrazovku modulu. Upravuje se spolu se zbytkem identity uzlu v části
-[Nastavení — Rádio a uživatel](settings-radio-user#user-profile).
+[Nastavení — Rádio a uživatel](settings-radio-user#profil-uživatele).
 
 ### Modul Mesh maják
 

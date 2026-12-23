@@ -44,7 +44,7 @@ Internet-yhteydellä varustettu yhdyskäytävä-solmu (Wi-Fi tai Ethernet) julka
 | **Käyttäjätunnus** | Välittäjän tunnistautuminen | meshdev |
 | **Salasana** | Välittäjän tunnistautuminen | large4cats |
 | **Salaus käytössä** | Julkaistut paketit ovat yhä salattuja kanavan avaimella | Käytössä |
-| **JSON-tulostus käytössä** | Näkyy vain solmulle, jossa on laiteohjelma vanhempi kuin 2.8, tai kun asetus on yhä päällä. Katso [Viestimuodot](#message-formats) | Pois käytöstä |
+| **JSON-tulostus käytössä** | Näkyy vain solmulle, jossa on laiteohjelma vanhempi kuin 2.8, tai kun asetus on yhä päällä. Katso [Viestimuodot](#viestimuodot) | Pois käytöstä |
 | **TLS käytössä** | Suojattu yhteys välittäjään | Pois käytöstä |
 | **Juuriaihe** | Viestien perusaihe. Kaikkien kielten kirjaimet hyväksytään. Tyhjä kenttä käyttää laiteohjelman oletusta | `msh`, jonka solmu kirjoittaa uudelleen muotoon `msh/<REGION>`, kun asetat alueen julkisen välittäjän ollessa käytössä |
 | **MQTT-asiakaspalvelin** | Välitä MQTT yhdistetyn sovelluksen kautta | Pois käytöstä |

@@ -249,7 +249,7 @@ Personräknare som använder Wi-Fi- och BLE-probförfrågningar. Räknar närlig
 ### Modul för statusmeddelande
 
 Statusmeddelandet har ingen modulskärm. Det redigeras tillsammans med resten av nodens identitet, under
-[Inställningar — Radio & användare](settings-radio-user#user-profile).
+[Inställningar — Radio & användare](settings-radio-user#användarprofil).
 
 ### Modul för Mesh-fyr
 

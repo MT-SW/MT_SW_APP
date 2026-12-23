@@ -46,7 +46,7 @@ Toetatud keskkonnaandurid:
 | Andur | Mõõdik | Märkused |
 |--------|--------|-------|
 | BME680 | Gaasitakistus / IAQ | Lenduvad orgaanilised ühendid |
-| PMSA003I | PM1.0, PM2.5, PM10 | Vt [Õhukvaliteedi mõõdikud](#air-quality-metrics) |
+| PMSA003I | PM1.0, PM2.5, PM10 | Vt [Õhukvaliteedi mõõdikud](#õhukvaliteedi-mõõdikud) |
 | SEN55 | PM, VOC, NOx, temperatuur, õhuniiskus | Mitme anduriga. Tema VOC ja NOx indeksid kuvatakse kaartidena ja graafiku sarjadena |
 | SEN6x | PM, CO₂, temperatuur, õhuniiskus | Tema olekuregister eksporditakse alati; kui see teatab veast (ventilaator, RH&T, gaas, CO₂, HCHO või PM), ilmuvad vea nimed kaardina Anduri olek ja iga õhukvaliteedi logikirje juures |
 
@@ -128,7 +128,7 @@ Tahkete osakeste või CO₂ anduritega sõlmed edastavad õhukvaliteedi andmeid:
 
 CO₂ andurid nagu SCD4x edastavad ka oma temperatuuri ja õhuniiskuse, mis ilmuvad ülaltoodud näitude kõrval. PM2.5 ajaloost tuletab rakendus lisaks väärtuse **EPA NowCast AQI**.
 
-CO₂ näit on raskusastme järgi värvikoodiga (Hea → Umbne → Halb → Ohtlik → Evakueeru). Täpsed ppm-vahemikud, värvid ja AQI üksikasjad leiad lehelt [Sõlme mõõdikud — Õhukvaliteet](node-metrics#air-quality-metrics).
+CO₂ näit on raskusastme järgi värvikoodiga (Hea → Umbne → Halb → Ohtlik → Evakueeru). Täpsed ppm-vahemikud, värvid ja AQI üksikasjad leiad lehelt [Sõlme mõõdikud — Õhukvaliteet](node-metrics#õhukvaliteedi-mõõdikud).
 
 Õhukvaliteedi andmeid saab vaadata sõlme üksikasjade ekraanil infokaartidena, jälgida aja jooksul graafikul ja eksportida CSV-na.
 

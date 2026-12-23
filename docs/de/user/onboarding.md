@@ -93,7 +93,7 @@ Das ist vor allem bei Benachrichtigungen wichtig. Wenn du sie bei der Einrichtun
 
 ## Nach der Einrichtung
 
-Nachdem du die Berechtigungen erteilt hast, öffnet die App die Hauptoberfläche. Deine erste Aktion sollte eine Verbindung zu einem Mesh-Knoten sein — eine ausführliche Anleitung findest du unter [Verbindungen](connections). Ein Knoten ohne LoRa-Region öffnet beim ersten Verbinden eine geführte Einrichtung — siehe [Nach deiner ersten Verbindung](connections#after-your-first-connection).
+Nachdem du die Berechtigungen erteilt hast, öffnet die App die Hauptoberfläche. Deine erste Aktion sollte eine Verbindung zu einem Mesh-Knoten sein — eine ausführliche Anleitung findest du unter [Verbindungen](connections). Ein Knoten ohne LoRa-Region öffnet beim ersten Verbinden eine geführte Einrichtung — siehe [Nach deiner ersten Verbindung](connections#nach-deiner-ersten-verbindung).
 
 > 💡 **Tipp:** Hast du bei der Einrichtung Berechtigungen übersprungen, öffne im Bereich **Berechtigungen** unter **Einstellungen** der App. Dort ist jede Laufzeitberechtigung mit ihrem aktuellen Zustand und einem Weg zurück aufgeführt — auch die Benachrichtigungen, nach denen das System nicht von selbst ein zweites Mal fragt.
 

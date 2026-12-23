@@ -20,7 +20,7 @@ aliases:
 
 O ecrã do Mapa mostra as posições geográficas dos nós da sua rede, juntamente com os waypoints partilhados.
 
-Na aplicação web, o mapa, os mapas dos nós, os percursos, o mapa de traceroute e o mapa de descoberta funcionam com o MapLibre, e o [Planeador de locais](#site-planner) e as [camadas do mapa](#map-layers) também funcionam aí. Os ficheiros importados e as estimativas de cobertura duram até recarregar ou fechar o separador do navegador, e os ficheiros `.kmz` não podem ser importados. Os mapas offline e os descarregamentos de terreno só existem nas aplicações Android e de computador.
+Na aplicação web, o mapa, os mapas dos nós, os percursos, o mapa de traceroute e o mapa de descoberta funcionam com o MapLibre, e o [Planeador de locais](#planeador-de-locais) e as [camadas do mapa](#camadas-do-mapa) também funcionam aí. Os ficheiros importados e as estimativas de cobertura duram até recarregar ou fechar o separador do navegador, e os ficheiros `.kmz` não podem ser importados. Os mapas offline e os descarregamentos de terreno só existem nas aplicações Android e de computador.
 
 ## Vista do mapa
 
@@ -60,7 +60,7 @@ Toque no botão da vista de rede (**Abrir vista de rede**) entre os botões do m
 - **Toque e mantenha premido** um nó ou um waypoint para o encontrar. A vista indica quanto rodar e inclinar, o telemóvel dá cliques à medida que se aproxima, e pulsa quando estiver no alvo.
 - Um nó cuja incerteza de posição cobre o seu próprio sítio não tem direção útil, por isso vai para o radar no fundo. Aponte o telemóvel para baixo para aumentar o radar.
 - As geocercas dos waypoints são desenhadas em contorno, e a vista indica quando está dentro de uma.
-- As sessões de [levantamento de sinal](#signal-survey) mostradas no mapa são pintadas no chão à sua volta, com as mesmas cores, até cerca de 300 m. Enquanto um levantamento regista, a vista indica-o com a sua contagem de leituras, para que possa percorrer um trajeto e ver a cobertura a preencher-se.
+- As sessões de [levantamento de sinal](#levantamento-de-sinal) mostradas no mapa são pintadas no chão à sua volta, com as mesmas cores, até cerca de 300 m. Enquanto um levantamento regista, a vista indica-o com a sua contagem de leituras, para que possa percorrer um trajeto e ver a cobertura a preencher-se.
 
 Quando a posição do telemóvel não tem altitude, os alvos ficam ao seu nível e a vista indica que a elevação é aproximada. Sem acesso à câmara, ou quando o telemóvel está demasiado quente, a vista continua como bússola.
 
@@ -88,7 +88,7 @@ Os waypoints são sempre difundidos para toda a rede no canal principal. Ao cont
 | Ícone | Emoji de marcação visual no mapa |
 | Bloqueado | Se estiver bloqueado, só o criador o pode editar ou apagar |
 | Expiração | Data e hora opcionais de remoção automática |
-| Geocerca | Área opcional de alerta de entrada/saída — veja [Geocercas de waypoints](#waypoint-geofences) |
+| Geocerca | Área opcional de alerta de entrada/saída — veja [Geocercas de waypoints](#geocercas-de-waypoints) |
 
 ### Expiração do waypoint
 
@@ -143,7 +143,7 @@ Cada vez que liga **Registar** começa uma nova sessão, e desligá-lo termina-a
 - **As cores** avaliam o melhor SNR do quadrado contra a predefinição do modem em que a sessão foi registada, a mesma avaliação usada pelo medidor de sinal: verde é bom, amarelo razoável, laranja mau, e vermelho demasiado fraco para confiar. Veja [Como funciona o medidor de sinal](signal-meter).
 - **Toque num quadrado** para ver o seu SNR e RSSI, quantas leituras contém, quantos nós foram ouvidos ali, e quando chegou a última. Linhas partem do quadrado até cada nó ouvido ali diretamente, na cor do sinal desse nó, para ver que nó cobre que rua. Uma linha termina onde o nó comunica a sua posição, com a precisão que partilha; um nó que não partilha posição não recebe linha.
 - **Mostrar como mapa de calor** troca os quadrados por um brilho suave nas mesmas cores. Cada cor brilha onde o percurso passou por quadrados dessa avaliação, por isso um sítio onde esteve parado muito tempo não brilha mais do que um por onde apenas passou de carro. Os quadrados não podem ser tocados enquanto o mapa de calor estiver ativo.
-- **No [modo de vista de rede em RA](#ar-mesh-view)** as sessões visíveis são pintadas no chão à sua volta.
+- **No [modo de vista de rede em RA](#vista-de-rede-em-ra)** as sessões visíveis são pintadas no chão à sua volta.
 - **As sessões** são listadas por baixo do interruptor, das mais recentes para as mais antigas. O olho mostra ou oculta uma sessão no mapa, o botão de descarregar exporta as suas leituras como CSV para um ficheiro que escolher, e o caixote do lixo apaga-a.
 
 O registo fica desligado até o ligar, e mantém-se ligado até o desligar ou a aplicação fechar, por isso continua a usar a localização enquanto a aplicação corre em segundo plano. As leituras são guardadas por rádio. Ficam no seu dispositivo a não ser que as exporte, e estão incluídas numa cópia de segurança da base de dados. Uma leitura é colocada onde está o rádio: pelo próprio GPS do rádio enquanto a sua última correção tiver menos de 15 segundos, caso contrário pela correção do seu telemóvel se tiver menos de 15 segundos e precisão de 50 m, ou se não indicar precisão nenhuma. Um rádio com posição fixa, ou um GPS que indique que está parado, é colocado nessa posição. Para um rádio ligado pela rede, a localização do telemóvel só é usada enquanto o rádio não comunicar posição própria, porque o rádio pode estar noutro sítio. Sem nenhuma das duas, nada é registado; a linha por baixo de **Registar** diz o que falta, com um botão para dar acesso ou abrir as definições de localização. O registo também fica em pausa enquanto nenhum rádio estiver ligado e durante os primeiros 15 segundos após a ligação. O levantamento de sinal funciona no Android, no iPhone/iPad e no computador. Um computador não tem localização própria, por isso usa apenas a posição GPS do rádio ligado; até o rádio comunicar uma, a linha por baixo de **Registar** indica que está a aguardá-la.

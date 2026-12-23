@@ -93,7 +93,7 @@ See on kõige olulisem teavituste puhul. Kui keeldud neist seadistamise ajal, on
 
 ## Pärast seadistamist
 
-Kui oled load andnud, avab rakendus põhiliidese. Sinu esimene tegevus peaks olema ühendumine kärgvõrgu sõlmega — täpsed juhised leiad lehelt [Ühendused](connections). Sõlm, millel pole veel LoRa piirkonda, avab esimesel ühendamisel juhendatud seadistuse — vt [Pärast esimest ühendust](connections#after-your-first-connection).
+Kui oled load andnud, avab rakendus põhiliidese. Sinu esimene tegevus peaks olema ühendumine kärgvõrgu sõlmega — täpsed juhised leiad lehelt [Ühendused](connections). Sõlm, millel pole veel LoRa piirkonda, avab esimesel ühendamisel juhendatud seadistuse — vt [Pärast esimest ühendust](connections#pärast-esimest-ühendust).
 
 > 💡 **Nipp:** Kui jätsid seadistamise ajal mõned load vahele, ava rakenduses jaotis **Load** jaotisest **Seaded**. Iga käitusaegne luba on seal loetletud oma praeguse olekuga ja teega tagasi — sealhulgas teavitused, mille süsteem ei küsi uuesti omal algatusel.
 

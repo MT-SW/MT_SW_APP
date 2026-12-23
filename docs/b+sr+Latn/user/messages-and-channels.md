@@ -46,7 +46,7 @@ Sama dužina ključa ne menja ikonu: ključ od 128 bita i ključ od 256 bita oba
 4. Postavite naziv kanala i **PSK**, pa izaberite da li kanal koristi MQTT slanje i primanje. Kada imenujete novi kanal, aplikacija sama stvara novi ključ od 256 bita; ikonica osvežavanja pored **PSK** stvara drugi.
 5. Dodirnite **Sačuvaj** da zatvorite uređivač. Promena je i dalje samo na vašem telefonu.
 6. Dodirnite **Pošalji** na dnu spiska kanala da zapišete izmene na čvor. **Otkaži**, ili napuštanje ekrana bez dodirivanja **Pošalji**, ih odbacuje.
-7. Po želji: podelite kanale sa ljudima kojima treba pristup — vidite [Deljenje i uvoz kanala](#sharing-and-importing-channels).
+7. Po želji: podelite kanale sa ljudima kojima treba pristup — vidite [Deljenje i uvoz kanala](#deljenje-i-uvoz-kanala).
 
 Dodirivanje postojećeg kanala otvara isti uređivač, gde možete promeniti naziv, PSK, MQTT slanje i primanje i preciznost položaja. Na kanalu koji nije bezbedno šifrovan, **Precizna lokacija** je onemogućena, a klizač preciznosti staje na 15 bita. Na firmveru 2.7.13 ili novijem uređivač ima i **Utišaj na uređaju**, za vaš čvor i za daljinsku administraciju. Utišava zvučnik, LED i upozorenja na ekranu kanala na uređaju, kao i njegova obaveštenja u svakoj aplikaciji povezanoj sa njim, osim kritičnog upozorenja ili poruke koja vas pominje. Poruka sa znakom zvona i dalje aktivira zvono uređaja, ako je ono uključeno. Na kartici **Poruke** takav kanal prikazuje ikonicu utišavanja, a njegov prozor **Utišaj obaveštenja** kaže da je utišan na uređaju. Šifra deljenog kanala nikad ne nosi utišavanje, a uvoz zadržava utišavanja koja je aplikacija poslednje očitala sa vašeg čvora. Svaka izmena na ovom ekranu — dodavanje, uređivanje, brisanje ili prevlačenje kanala u novi redosled — čeka **Pošalji** na isti način.
 
@@ -57,7 +57,7 @@ Na ekranu **Kanali** dodirnite **Podeli kanale** da prikažete QR kod i vezu za 
 - **Zameni** prepisuje svaki kanal na njihovom čvoru vašim i primenjuje vaša LoRa podešavanja.
 - **Dodaj** zadržava njihove kanale i LoRa podešavanja i dodaje vaše.
 
-Na Android telefonu sa Bluetooth-om, **Štampaj nalepnicu** u tom prozoru štampa kod kao nalepnicu kanala na štampaču nalepnica Niimbot D110 ili B1, na isti način na koji se [kontakt štampa kao značka sa imenom](nodes#printing-a-name-tag). Nalepnica imenuje prvi kanal, njegov region i preset, i kaže da li skeniranje dodaje kanale ili ih zamenjuje. Skup kanala čiji bi QR kod bio previše gust da se skenira sa nalepnice se ne štampa; podelite manje kanala da biste štampali.
+Na Android telefonu sa Bluetooth-om, **Štampaj nalepnicu** u tom prozoru štampa kod kao nalepnicu kanala na štampaču nalepnica Niimbot D110 ili B1, na isti način na koji se [kontakt štampa kao značka sa imenom](nodes#štampanje-oznake-sa-imenom). Nalepnica imenuje prvi kanal, njegov region i preset, i kaže da li skeniranje dodaje kanale ili ih zamenjuje. Skup kanala čiji bi QR kod bio previše gust da se skenira sa nalepnice se ne štampa; podelite manje kanala da biste štampali.
 
 Da primite tuđe kanale, koristite dugme za uvoz na istom ekranu: **Skeniraj QR kod deljenih kanala**, **Unesi URL deljenih kanala**, ili, na telefonu sa NFC-om, **Skeniraj NFC deljenih kanala**. Prozor **Uvezi kanale** navodi dolazne kanale. Kod napravljen sa **Zameni** se otvara sa izabranim **Zameni**, kod napravljen sa **Dodaj** nudi samo **Dodaj**, a kontrola **Zameni** i **Dodaj** samo bira režim: ništa se ne menja na vašem čvoru dok ne dodirnete **Zameni kanale** ili **Dodaj kanale**. Kanal koji prosleđuje poruke ka ili iz MQTT-a, ili deli vaš položaj, to naznačava u svom redu.
 
@@ -104,7 +104,7 @@ Kartica **Poruke** navodi vaše razgovore. Svaki red pokazuje šta vam treba na 
 
 - **Nacrti se čuvaju.** Ukucajte u razgovor i izađite bez slanja, a tekst je i dalje tu kad se vratite. Red ga prikazuje kao `Draft: …` umesto poslednje poruke — neposlani nacrt je ono što red čeka od *vas*.
 - **Značka nepročitanih.** Broj stoji na redu dok ne otvorite razgovor.
-- **Prevucite udesno za utišavanje** (ponovo prevucite za ukidanje) i **prevucite ulevo za brisanje**. Prevlačenje utišava dok ga ne ukinete. Brisanje prvo pita; utišavanje prikazuje traku sa **Poništi**. Ova utišavanja su samog telefona; kanal utišan na uređaju ostaje utišan dok ne isključite **Utišaj na uređaju** u [uređivaču kanala](#adding-a-channel).
+- **Prevucite udesno za utišavanje** (ponovo prevucite za ukidanje) i **prevucite ulevo za brisanje**. Prevlačenje utišava dok ga ne ukinete. Brisanje prvo pita; utišavanje prikazuje traku sa **Poništi**. Ova utišavanja su samog telefona; kanal utišan na uređaju ostaje utišan dok ne isključite **Utišaj na uređaju** u [uređivaču kanala](#dodavanje-kanala).
 - **Zadržite dodir za izbor** jednog ili više razgovora, pa koristite traku radnji da ih zajedno **Zakačite**, **Označite kao nepročitano**, utišate ili izbrišete. Utišavanje u traci radnji otvara **Utišaj obaveštenja**, gde birate **8 sati**, **1 nedelju**, ili **Uvek**, ili **Ukini utišavanje**. Kada su svi izabrani razgovori već zakačeni, **Zakači** postaje **Otkači**. Zakačeni razgovori imaju znak za zakačeno i uzdižu se na vrh **svog odeljka**.
 - **Ikonica (i) na vrhu spiska** otvara kratak vodič: šta rade dodir, zadržavanje dodirom i prevlačenje, kako se utišava, i šta znače oznake isporuke.
 - **Trajanja utišavanja su ista svuda:** 1 sat, 24 sata, 2 dana, 1 nedelja, 2 nedelje, 1 mesec ili uvek (privatni razgovori, kanali i uređaj na kanalu). Starija utišavanja od 8 sati rade do isteka. Utišane poruke se i dalje čuvaju; isključena su samo obaveštenja i zvuk.
@@ -128,7 +128,7 @@ Oznaka stanja se pojavljuje ispod **vaših** odlaznih poruka samo (dolazne poruk
 | Prosleđeno, primalac nije potvrdio | Za direktnu poruku, prikazano u boji upozorenja — poruka je prosleđena, ali potvrda još nije stigla |
 | Usmeravanje preko SF++ lanca… | Usmerava se/baferuje preko lanca Store & Forward Plus Plus |
 | Potvrđeno na SF++ lancu | Isporučeno i potvrđeno preko SF++ lanca |
-| Greška | Isporuka nije uspela — dodirnite stanje za tačan razlog (vidite [Greške isporuke](#delivery-errors)) |
+| Greška | Isporuka nije uspela — dodirnite stanje za tačan razlog (vidite [Greške isporuke](#greške-isporuke)) |
 
 Dodirnite stanje ispod bilo koje poruke koju ste poslali da otvorite detalje isporuke. Za neuspelu poruku, ili direktnu poruku označenu **Prosleđeno, primalac nije potvrdio**, izaberite **Pošalji ponovo** da je pošaljete još jednom. Poruka zadržava svoje mesto u razgovoru, a njeno stanje počinje ispočetka. **Pošalji ponovo** se ne nudi za **Neusklađen kanal/ključ** ili **Poruka je prevelika za slanje**, koje drugi pokušaj ne može da popravi, niti u arhiviranom razgovoru.
 

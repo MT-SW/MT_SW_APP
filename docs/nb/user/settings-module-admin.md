@@ -249,7 +249,7 @@ Personteller som bruker Wi-Fi- og BLE-probeforespørsler. Teller enheter i nærh
 ### Status Message-modul
 
 Statusmeldingen har ingen modulskjerm. Den redigeres sammen med resten av nodens identitet, på
-[Settings — Radio & User](settings-radio-user#user-profile).
+[Settings — Radio & User](settings-radio-user#brukerprofil).
 
 ### Mesh Beacon-modul
 

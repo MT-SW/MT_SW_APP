@@ -93,7 +93,7 @@ Cela compte surtout pour les notifications. Si vous les refusez pendant la confi
 
 ## Après la configuration
 
-Une fois les autorisations accordées, l'application ouvre l'interface principale. Votre première action doit être la connexion à un nœud du mesh — voir [Connexions](connections) pour les instructions détaillées. Un nœud qui n'a pas encore de région LoRa ouvre une configuration guidée la première fois que vous le connectez — voir [Après votre première connexion](connections#after-your-first-connection).
+Une fois les autorisations accordées, l'application ouvre l'interface principale. Votre première action doit être la connexion à un nœud du mesh — voir [Connexions](connections) pour les instructions détaillées. Un nœud qui n'a pas encore de région LoRa ouvre une configuration guidée la première fois que vous le connectez — voir [Après votre première connexion](connections#après-votre-première-connexion).
 
 > 💡 **Astuce :** Si vous avez passé certaines autorisations pendant la configuration, ouvrez la section **Autorisations** des **Réglages** de l'application. Chaque autorisation à l'exécution y figure avec son état actuel et un moyen d'y revenir — y compris les notifications, que le système ne redemandera pas tout seul une seconde fois.
 

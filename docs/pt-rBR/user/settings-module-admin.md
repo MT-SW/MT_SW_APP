@@ -249,7 +249,7 @@ Contador de pessoas que usa requisições de sondagem Wi-Fi e BLE. Conta os disp
 ### Módulo de mensagem de status
 
 A mensagem de status não tem uma tela de módulo. Ela é editada junto com o restante da identidade do nó,
-em [Configurações — Rádio e usuário](settings-radio-user#user-profile).
+em [Configurações — Rádio e usuário](settings-radio-user#perfil-do-usuário).
 
 ### Módulo Beacon da malha
 

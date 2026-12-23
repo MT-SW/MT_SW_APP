@@ -44,7 +44,7 @@ Een gatewaynode met internettoegang (Wi-Fi of Ethernet) publiceert meshberichten
 | **Gebruikersnaam** | Authenticatie bij de broker | meshdev |
 | **Wachtwoord** | Authenticatie bij de broker | large4cats |
 | **Versleuteling ingeschakeld** | Gepubliceerde pakketten blijven versleuteld met de kanaalsleutel | Ingeschakeld |
-| **JSON-uitvoer ingeschakeld** | Alleen zichtbaar voor een node met firmware ouder dan 2.8, of zolang de instelling nog aan staat. Zie [Berichtformaten](#message-formats) | Uitgeschakeld |
+| **JSON-uitvoer ingeschakeld** | Alleen zichtbaar voor een node met firmware ouder dan 2.8, of zolang de instelling nog aan staat. Zie [Berichtformaten](#berichtformaten) | Uitgeschakeld |
 | **TLS ingeschakeld** | Beveiligde verbinding met de broker | Uitgeschakeld |
 | **Hoofdonderwerp** | Basisonderwerp voor berichten. Letters uit elk schrift worden geaccepteerd. Een leeg veld gebruikt de standaard van de firmware | `msh`, dat de node herschrijft naar `msh/<REGIO>` wanneer je een regio instelt terwijl hij de openbare broker gebruikt |
 | **MQTT-clientproxy** | Stuur MQTT via de verbonden app | Uitgeschakeld |

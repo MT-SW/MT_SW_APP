@@ -139,9 +139,9 @@ Implicit, aplicația urmează dispozitivul dvs., iar sistemul de măsurare (metr
 
 Pe Android 16+, preferința de sistem **Sistemul de măsurare** înlocuiește regiunea pentru distanță, viteză și celelalte măsurători — dar nu pentru temperatură. Temperatura se stabilește separat, iar pe Android 14+ o înlocuiți singur, la **Preferințe regionale → Temperatura**.
 
-Nu fiecare regiune engleză este complet metrică. **Engleză (Regatul Unit)** folosește mile și picioare pentru distanță, deci lista nodurilor arată mile, iar altitudinea în picioare. Pentru distanțe metrice, setați **Unități** din aplicație pe Metric (vezi [Înlocuirea unităților în aplicație](#overriding-the-units-in-the-app)), sau alegeți o regiune complet metrică, precum Engleză (Canada), Engleză (Irlanda) sau Engleză (Noua Zeelandă).
+Nu fiecare regiune engleză este complet metrică. **Engleză (Regatul Unit)** folosește mile și picioare pentru distanță, deci lista nodurilor arată mile, iar altitudinea în picioare. Pentru distanțe metrice, setați **Unități** din aplicație pe Metric (vezi [Înlocuirea unităților în aplicație](#înlocuirea-unităților-în-aplicație)), sau alegeți o regiune complet metrică, precum Engleză (Canada), Engleză (Irlanda) sau Engleză (Noua Zeelandă).
 
-Unele telefoane nu oferă deloc meniul **Preferințe regionale** și listează doar Engleză (Statele Unite). Pe aceste dispozitive, folosiți setarea **Unități** a aplicației (vezi [Înlocuirea unităților în aplicație](#overriding-the-units-in-the-app)).
+Unele telefoane nu oferă deloc meniul **Preferințe regionale** și listează doar Engleză (Statele Unite). Pe aceste dispozitive, folosiți setarea **Unități** a aplicației (vezi [Înlocuirea unităților în aplicație](#înlocuirea-unităților-în-aplicație)).
 
 ### Înlocuirea unităților în aplicație
 

@@ -17,7 +17,7 @@ Ha valami nem úgy működik, ahogy kellene, az alkalmazás hibakereső naplói 
 
 Nyisd meg a **Hibakereső panelt** a **Beállítások → Speciális → Hibakereső panel** menüpontból.
 
-Ha hibát jelentesz, exportáld a naplóidat (lásd [Exportálás](#exporting)), és csatold a `.txt` fájlt a jelentésedhez: az MT_SW hibáit a **Beállítások → Hiba vagy ötlet jelentése** menüpontján keresztül jelezd (a Discordunkon, a csoportokban és a meshen); csak akkor jelentheted a [Meshtastic-Android hibakövetőjében](https://github.com/meshtastic/Meshtastic-Android/issues), ha a hiba az eredeti alkalmazásban is előfordul. Egy olyan naplórögzítés, amely lefedi a probléma pillanatát, a „nem működik” üzenetből olyan dolgot csinál, amit a fejlesztő valóban nyomon tud követni.
+Ha hibát jelentesz, exportáld a naplóidat (lásd [Exportálás](#exportálás)), és csatold a `.txt` fájlt a jelentésedhez: az MT_SW hibáit a **Beállítások → Hiba vagy ötlet jelentése** menüpontján keresztül jelezd (a Discordunkon, a csoportokban és a meshen); csak akkor jelentheted a [Meshtastic-Android hibakövetőjében](https://github.com/meshtastic/Meshtastic-Android/issues), ha a hiba az eredeti alkalmazásban is előfordul. Egy olyan naplórögzítés, amely lefedi a probléma pillanatát, a „nem működik” üzenetből olyan dolgot csinál, amit a fejlesztő valóban nyomon tud követni.
 
 ## A két fül
 
@@ -26,7 +26,7 @@ A Hibakereső panelnek négy füle van (az **Eszközök naplói** az MT_SW sajá
 - **Csomagok** — a csomópontodnak küldött és tőle kapott dekódolt mesh-forgalom (protokollszintű üzenetek). Hasznos a mesh- és útvonalazási viselkedés hibáinak felderítéséhez.
 - **Alkalmazásnaplók** — az alkalmazás saját diagnosztikai naplója (Android *logcat*), beleértve az alkalmazás figyelmeztetéseit, hibáit és veremkiíratásait. Ez általában az, amire egy hibajelentéshez szükség van.
 - **Eszközök naplói** — az eszköz által küldött élő naplók (ugyanazok, mint a soros portján), kereséssel, szintszínekkel és exporttal. Először engedélyezd a „Hibakeresési naplók” opciót az eszköz biztonsági beállításaiban. Bluetoothon bármilyen firmware-rel működik; Wi-Fi-n és USB-n csak MT_SW firmware-rel.
-- **Tükör** — a csatlakoztatott csomópont képernyőjének élő nézete távirányítással; lásd [Tükör](#mirror).
+- **Tükör** — a csatlakoztatott csomópont képernyőjének élő nézete távirányítással; lásd [Tükör](#tükör).
 
 A **Csomagok** és az **Alkalmazásnaplók** fülnek saját **exportáló** gombjuk van, és külön fájlt készítenek, így azt töltheted le, ami fontos — vagy mindkettőt.
 

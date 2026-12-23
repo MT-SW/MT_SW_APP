@@ -139,9 +139,9 @@ Standardmäßig folgt die App deinem Gerät, und dein Maßsystem (metrisch oder 
 
 Unter Android 16+ überschreibt die systemweite Einstellung **Maßsystem** die Region für Entfernung, Geschwindigkeit und die übrigen Maße — aber nicht für Temperatur. Die Temperatur wird separat ermittelt, und unter Android 14+ stellst du sie gesondert unter **Regionale Einstellungen → Temperatur** ein.
 
-Nicht jede englische Region ist vollständig metrisch. **Englisch (Vereinigtes Königreich)** nutzt Meilen und Fuß für Entfernungen, daher zeigt die Knotenliste Meilen und die Höhe in Fuß. Für metrische Entfernungen stelle in der App die Einstellung **Einheiten** auf Metrisch ein (siehe [Einheiten in der App überschreiben](#overriding-the-units-in-the-app)), oder wähle eine vollständig metrische Region wie Englisch (Kanada), Englisch (Irland) oder Englisch (Neuseeland).
+Nicht jede englische Region ist vollständig metrisch. **Englisch (Vereinigtes Königreich)** nutzt Meilen und Fuß für Entfernungen, daher zeigt die Knotenliste Meilen und die Höhe in Fuß. Für metrische Entfernungen stelle in der App die Einstellung **Einheiten** auf Metrisch ein (siehe [Einheiten in der App überschreiben](#einheiten-in-der-app-überschreiben)), oder wähle eine vollständig metrische Region wie Englisch (Kanada), Englisch (Irland) oder Englisch (Neuseeland).
 
-Manche Telefone bieten das Menü **Regionale Einstellungen** gar nicht an und listen nur Englisch (USA) auf. Auf diesen Geräten nutze die Einstellung **Einheiten** der App (siehe [Einheiten in der App überschreiben](#overriding-the-units-in-the-app)).
+Manche Telefone bieten das Menü **Regionale Einstellungen** gar nicht an und listen nur Englisch (USA) auf. Auf diesen Geräten nutze die Einstellung **Einheiten** der App (siehe [Einheiten in der App überschreiben](#einheiten-in-der-app-überschreiben)).
 
 ### Einheiten in der App überschreiben
 

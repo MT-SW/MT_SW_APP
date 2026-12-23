@@ -20,7 +20,7 @@ Ekrane Mazgai rodomi visi mazgai, matomi jūsų tinkle.
 ## Mazgų sąrašas
 
 Mazgų sąraše rodomi visi mazgai, kuriuos girdi jūsų mazgas, įskaitant:
-- **Mazgo pavadinimas** — ilgas mazgo pavadinimas arba rodomas vardas, kurį jam suteikėte (žr. [Rodomi vardai](#display-names))
+- **Mazgo pavadinimas** — ilgas mazgo pavadinimas arba rodomas vardas, kurį jam suteikėte (žr. [Rodomi vardai](#rodomi-vardai))
 - **Trumpas pavadinimas** — 4 simbolių identifikatorius
 - **Signalo kokybė** — SNR, RSSI ir kokybės žodis, rodomi tik mazgams, kuriuos jūsų mazgas girdi tiesiogiai. Pilnajame išdėstyme mazgas, pasiekiamas per tarpinį mazgą, čia rodo savo šuolių skaičių; mazgas, girdimas tik per MQTT, nerodo nei vieno, nei kito
 - **Paskutinį kartą girdėta** — laikas nuo paskutinio ryšio
@@ -155,12 +155,12 @@ Mazgų sąraše galite:
 - **Palieskite** mazgą, kad pamatytumėte jo informacijos puslapį
 - **Palieskite ir laikykite** greitiems veiksmams:
   - **Žinutė**, kad atvertumėte tiesioginę žinutę
-  - **Nustatyti rodomą vardą**, kad mazgui suteiktumėte [vietinį vardą](#display-names)
+  - **Nustatyti rodomą vardą**, kad mazgui suteiktumėte [vietinį vardą](#rodomi-vardai)
   - **Pridėti į mėgstamus** arba **Pašalinti iš mėgstamų**
   - **Nutildyti pranešimus** arba **Įjungti pranešimus**, rodoma tik tada, kai jūsų mazgas pranešė apie programinę įrangą 2.7.18 ar naujesnę
   - **Maršruto sekimas**, rodo **Maršruto sekimas po** *N* **s** ir 10 sekundžių po bet kurios maršruto užklausos lieka neaktyvus
   - **Atidaryti kompasą**, mazgui su pozicija
-  - **Atidaryti tinklo vaizdą**, mazgui su pozicija telefone, palaikančiame [AR tinklo vaizdą](map-and-waypoints#ar-mesh-view)
+  - **Atidaryti tinklo vaizdą**, mazgui su pozicija telefone, palaikančiame [AR tinklo vaizdą](map-and-waypoints#ar-tinklo-rodinys)
   - **Ignoruoti** arba **Pašalinti iš ignoruojamų**
   - **Pašalinti**
 
@@ -170,7 +170,7 @@ Palietę ir laikydami **savo mazgą**, gausite atskirą meniu tik su šiais veik
 
 - **Atnaujinti būseną** atveria naudotojo nustatymų ekraną su žymekliu jau Būsenos pranešimo lauke. Reikia programinės įrangos 2.7.20 ar naujesnės su įtrauktu Būsenos pranešimo moduliu. Patį lauką žr. [Nustatymai — Įrenginys ir naudotojas](settings-radio-user).
 - **Redaguoti vardą** atveria [Nustatymai — Įrenginys ir naudotojas](settings-radio-user), kur keičiate vardą, kurį jūsų mazgas transliuoja visiems.
-- **Bendrinti kontaktą** atveria [kontakto langą](#sharing-a-contact), programinėje įrangoje 2.6.8 ar naujesnėje.
+- **Bendrinti kontaktą** atveria [kontakto langą](#kontakto-bendrinimas), programinėje įrangoje 2.6.8 ar naujesnėje.
 
 ## Kontakto bendrinimas
 

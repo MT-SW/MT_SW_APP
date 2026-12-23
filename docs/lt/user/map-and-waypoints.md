@@ -20,7 +20,7 @@ aliases:
 
 Žemėlapio ekrane rodomos jūsų mesh tinklo mazgų geografinės pozicijos kartu su bendrinamomis žymėmis.
 
-Žiniatinklio programoje žemėlapis, mazgų žemėlapiai, takai, maršruto žymėjimo žemėlapis ir aptikimo žemėlapis veikia MapLibre pagrindu, o [Vietos planuotojas](#site-planner) ir [žemėlapio sluoksniai](#map-layers) veikia ir čia. Importuoti failai ir padengimo įvertinimai išlieka tol, kol perkraunate arba uždarote naršyklės skirtuką, o `.kmz` failų importuoti negalima. Neprisijungus veikiantys žemėlapiai ir reljefo atsisiuntimai yra tik Android ir darbalaukio programose.
+Žiniatinklio programoje žemėlapis, mazgų žemėlapiai, takai, maršruto žymėjimo žemėlapis ir aptikimo žemėlapis veikia MapLibre pagrindu, o [Vietos planuotojas](#vietos-planuotojas) ir [žemėlapio sluoksniai](#žemėlapio-sluoksniai) veikia ir čia. Importuoti failai ir padengimo įvertinimai išlieka tol, kol perkraunate arba uždarote naršyklės skirtuką, o `.kmz` failų importuoti negalima. Neprisijungus veikiantys žemėlapiai ir reljefo atsisiuntimai yra tik Android ir darbalaukio programose.
 
 ## Žemėlapio rodinys
 
@@ -60,7 +60,7 @@ Palieskite tinklo rodinio mygtuką (**Atverti tinklo rodinį**) tarp žemėlapio
 - **Palaikykite** mazgą arba žymę, kad ją surastumėte. Rodinys parodo, kiek pasukti ir pakreipti, telefonas spragteli artėjant, o pasiekus tikslą pulsuoja vieną kartą.
 - Mazgas, kurio pozicijos neapibrėžtumas apima jūsų pačių vietą, neturi prasmingos krypties, todėl vietoj to patenka į radarą apačioje. Nukreipkite telefoną žemyn, kad padidintumėte radarą.
 - Žymių geofences apibrėžtos kontūru, o rodinys praneša, kai esate viduje.
-- [Signalo apklausos](#signal-survey) sesijos, rodomos žemėlapyje, nudažomos ant žemės aplink jus tomis pačiomis spalvomis, iki maždaug 300 m. Kol apklausa įrašoma, rodinys tai nurodo įrašų skaičiumi, todėl galite eiti maršrutu ir stebėti, kaip užpildomas padengimas.
+- [Signalo apklausos](#signalo-apklausa) sesijos, rodomos žemėlapyje, nudažomos ant žemės aplink jus tomis pačiomis spalvomis, iki maždaug 300 m. Kol apklausa įrašoma, rodinys tai nurodo įrašų skaičiumi, todėl galite eiti maršrutu ir stebėti, kaip užpildomas padengimas.
 
 Kai jūsų telefono pozicija neturi aukščio, taikiniai rodomi lygiai su jumis ir rodinys praneša, kad kylis yra apytikslis. Jei nėra leidimo naudoti kamerą arba telefonas pernelyg karštas, rodinys tęsiasi kaip kompasas.
 
@@ -88,7 +88,7 @@ Jūsų mazgas turi būti prijungtas – žemėlapis ignoruoja palaikymą, kai ji
 | Piktograma | Žemėlapio vaizdinis žymeklis emodzi |
 | Užrakinta | Jei užrakinta, redaguoti arba ištrinti gali tik kūrėjas |
 | Galiojimo pabaiga | Pasirenkama automatinio pašalinimo data ir laikas |
-| Geofence | Pasirenkama įėjimo / išėjimo įspėjimo sritis – žr. [Žymių geofences](#waypoint-geofences) |
+| Geofence | Pasirenkama įėjimo / išėjimo įspėjimo sritis – žr. [Žymių geofences](#žymių-geofences) |
 
 ### Žymės galiojimo pabaiga
 
@@ -143,7 +143,7 @@ Kiekvienas įjungimas **Įrašyti** pradeda naują sesiją, o išjungimas ją ba
 - **Spalvos** įvertina kvadrato geriausią SNR pagal modemo nustatymą, kuriuo sesija įrašyta, – tą patį vertinimą naudoja signalo matuoklis: žalia – gera, geltona – patenkinama, oranžinė – bloga, o raudona – per silpna, kad į ją būtų galima remtis. Žr. [Kaip veikia signalo matuoklis](signal-meter).
 - **Palieskite kvadratą**, kad pamatytumėte jo SNR ir RSSI, kiek matavimų jame yra, kiek mazgų ten buvo girdėta ir kada gautas paskutinis. Linijos eina nuo kvadrato iki kiekvieno ten tiesiogiai girdėto mazgo, nudažytos to mazgo signalo spalva, todėl matote, kuris mazgas padengia kurią gatvę. Linija baigiasi ten, kur mazgas praneša savo poziciją, su tiksluma, kokia ji bendrinama; mazgas, kuris nebendrina pozicijos, linijos negauna.
 - **Rodyti kaip šilumos žemėlapį** pakeičia kvadratus švelniu švytėjimu tomis pačiomis spalvomis. Kiekviena spalva švyti ten, kur maršrutas ėjo per to įvertinimo kvadratus, todėl vieta, kurioje stovėjote ilgai, nešviečia ryškiau nei ta, pro kurią tik pravažiavote. Kol rodomas šilumos žemėlapis, kvadratų paspausti negalima.
-- **[AR tinklo rodinyje](#ar-mesh-view)** matomos sesijos nudažomos ant žemės aplink jus.
+- **[AR tinklo rodinyje](#ar-tinklo-rodinys)** matomos sesijos nudažomos ant žemės aplink jus.
 - **Sesijos** išvardytos po jungikliu, naujausios pirmos. Akis parodo arba paslepia sesiją žemėlapyje, atsisiuntimo mygtukas eksportuoja jos matavimus kaip CSV į pasirinktą failą, o šiukšliadėžė ją ištrina.
 
 Įrašymas išjungtas, kol jo neįjungiate, ir lieka įjungtas, kol jo neišjungiate arba kol programa neišsijungia, todėl vietą ji naudoja, kol programa veikia fone. Matavimai saugomi pagal įrenginį. Jie lieka jūsų įrenginyje, nebent juos eksportuojate, ir įtraukiami į duomenų bazės atsarginę kopiją. Matavimas įrašomas ten, kur yra įrenginys: pagal paties įrenginio GPS, kol jo paskutinis nustatymas yra senesnis nei 15 sekundžių, kitaip pagal jūsų telefono nustatymą, jei jis yra senesnis nei 15 sekundžių ir tikslus iki 50 m arba visai nepraneša tikslumo. Įrenginys su fiksuota pozicija arba GPS, kuris praneša, kad stovi vietoje, įrašomas toje pozicijoje. Įrenginiui, prijungtam per tinklą, telefono vieta naudojama tik tada, kai pats įrenginys nepraneša savo pozicijos, nes jis gali būti kitoje vietoje. Kai nėra nei vieno, nieko neįrašoma; eilutė po **Įrašyti** nurodo, kas trūksta, su mygtuku suteikti prieigą arba atverti vietos nustatymus. Įrašymas taip pat sustabdomas, kol nėra prijungto įrenginio, ir pirmas 15 sekundžių po prisijungimo. Signalo apklausa veikia Android, iPhone/iPad ir darbalaukyje. Kompiuteris neturi savo vietos, todėl naudoja tik prijungto įrenginio GPS poziciją; kol įrenginys jos nepraneša, eilutė po **Įrašyti** nurodo, kad laukiama.

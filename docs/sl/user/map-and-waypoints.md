@@ -20,7 +20,7 @@ aliases:
 
 Zaslon Zemljevid prikazuje zemljepisne položaje vozlišč v vaši mreži in skupne točke poti.
 
-V spletni aplikaciji zemljevid, zemljevidi vozlišč, sledi, zemljevid poti z usmerjevalnikom (traceroute) in zemljevid odkrivanja delujejo na MapLibre; [Načrtovalnik postaj](#site-planner) in [plasti zemljevida](#map-layers) delujejo tam prav tako. Uvoženi datoteke in ocene pokritosti ostanejo do ponovnega nalaganja ali zaprtja zavihka brskalnika, datoteke `.kmz` pa ni mogoče uvoziti. Zemljevidi brez povezave in prenosi reliefa so na voljo samo v aplikacijah za Android in namizje.
+V spletni aplikaciji zemljevid, zemljevidi vozlišč, sledi, zemljevid poti z usmerjevalnikom (traceroute) in zemljevid odkrivanja delujejo na MapLibre; [Načrtovalnik postaj](#načrtovalnik-postaj) in [plasti zemljevida](#plasti-zemljevida) delujejo tam prav tako. Uvoženi datoteke in ocene pokritosti ostanejo do ponovnega nalaganja ali zaprtja zavihka brskalnika, datoteke `.kmz` pa ni mogoče uvoziti. Zemljevidi brez povezave in prenosi reliefa so na voljo samo v aplikacijah za Android in namizje.
 
 ## Pogled zemljevida
 
@@ -60,7 +60,7 @@ Dotaknite se gumba pogleda mreže (**Odpri pogled mreže**) med gumbi zemljevida
 - **Pridržite dotik** vozlišča ali točke poti, da jo poiščete. Pogled pove, koliko se je treba obrniti in nagniti, telefon ob približevanju zavibrira, ob cilju pa enkrat utripne.
 - Vozlišče, katerega negotovost položaja pokriva vaše mesto, nima smiselne smeri, zato je namesto tega na radarju na dnu. Usmerite telefon navzdol, da povečate radar.
 - Ograje točk poti so obrobljene, pogled pa pove, kdaj ste znotraj ene.
-- [Seje meritve signala](#signal-survey), prikazane na zemljevidu, so narisane na tleh okoli vas, v istih barvah, do približno 300 m. Medtem ko seja snema, pogled to pove s številom meritev, tako da lahko prehodite pot in gledate, kako se pokritost zapolnjuje.
+- [Seje meritve signala](#meritev-signala), prikazane na zemljevidu, so narisane na tleh okoli vas, v istih barvah, do približno 300 m. Medtem ko seja snema, pogled to pove s številom meritev, tako da lahko prehodite pot in gledate, kako se pokritost zapolnjuje.
 
 Kadar položaj vašega telefona nima nadmorske višine, so cilji v isti višini kot vi, pogled pa pove, da je višina približna. Brez dostopa do kamere ali kadar je telefon pregret, pogled deluje naprej kot kompas.
 
@@ -88,7 +88,7 @@ Točke poti se vedno oddajajo vsej mreži na glavnem kanalu. Za razliko od sporo
 | Ikona | Vizualni označevalni emotikon na zemljevidu |
 | Zaklenjeno | Če je zaklenjeno, lahko urejuje ali briše samo ustvarjalec |
 | Iztek | Neobvezen datum in čas samodejne odstranitve |
-| Ograja | Neobvezno območje opozorila ob vstopu/izstopu — glejte [Geografske ograde točk poti](#waypoint-geofences) |
+| Ograja | Neobvezno območje opozorila ob vstopu/izstopu — glejte [Geografske ograde točk poti](#geografske-ograde-točk-poti) |
 
 ### Iztek točke poti
 
@@ -143,7 +143,7 @@ Vsakič, ko vklopite **Snemaj**, se začne nova seja, izklop pa jo konča. Seja 
 - **Barve** ocenijo najboljši SNR kvadratka glede na prednastavitev modema, na kateri je bila seja posneta, enako oceno kot pri merilniku signala: zelena je dobra, rumena zadostna, oranžna slaba in rdeča prešibka za zanesljivo uporabo. Glejte [Kako deluje merilnik signala](signal-meter).
 - **Tapnite kvadratek** za njegov SNR in RSSI, koliko meritev vsebuje, koliko vozlišč je bilo tam slišanih in kdaj je prišla zadnja. Črte potekajo od kvadratka do vsakega vozlišča, ki je bilo tam slišano neposredno, v barvi signala tega vozlišča, tako da vidite, katero vozlišče pokriva katero ulico. Črta se konča tam, kjer vozlišče poroča svoj položaj, z natančnostjo, ki jo deli; vozlišče, ki ne deli položaja, nima črte.
 - **Prikaži kot toplotno karto** zamenja kvadratke z gladkim sijajem v istih barvah. Vsaka barva sveti tam, kjer je pot šla skozi kvadratke s to oceno, zato mesto, kjer ste stali dlje časa, ne sveti močneje od mesta, kjer ste samo peljali mimo. Med prikazom toplotne karte kvadratkov ni mogoče tapniti.
-- **V [pogledu mreže AR](#ar-mesh-view)** so vidne seje naslikane na tla okoli vas.
+- **V [pogledu mreže AR](#pogled-mreže-v-ar)** so vidne seje naslikane na tla okoli vas.
 - **Seje** so navedene pod stikalom, najnovejša najprej. Oko prikaže ali skrije sejo na zemljevidu, gumb za prenos izvozi njene meritve kot CSV v datoteko, ki jo izberete, koš pa jo izbriše.
 
 Snemanje je izklopljeno, dokler ga ne vklopite, in ostane vklopljeno, dokler ga ne izklopite ali se aplikacija ne zapre, zato uporablja lokacijo tudi, ko aplikacija deluje v ozadju. Meritve se hranijo za vsak radio posebej. Ostanejo v vaši napravi, razen če jih izvozite, in so vključene v varnostno kopijo podatkov. Meritev se postavi tam, kjer je radio: z lastnim GPS radia, dokler je njegov zadnji fiks star manj kot 15 sekund, sicer z vašim fiksom telefona, če je ta star manj kot 15 sekund in natančen na 50 m ali pa ne poroča natančnosti. Radio s fiksnim položajem ali GPS, ki poroča, da miruje, se postavi na ta položaj. Za radio, povezan prek omrežja, se položaj telefona uporabi samo, dokler radio sam ne poroča svojega položaja, saj je radio lahko nekje drugje. Če ni nobenega, se ne zabeleži nič; vrstica pod **Snemaj** pove, kaj manjka, z gumbom za dodelitev dostopa ali odprtje nastavitev lokacije. Snemanje je prav tako začasno ustavljeno, dokler noben radio ni priključen, in prvih 15 sekund po povezavi. Meritev signala deluje v Androidu, na iPhone/iPad in na namizju. Računalnik nima lastne lokacije, zato uporablja samo položaj GPS priključenega radia; dokler radio ne poroči svojega položaja, vrstica pod **Snemaj** pove, da na njega čaka.

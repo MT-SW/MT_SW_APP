@@ -178,7 +178,7 @@ Una vez activado y transmitiendo por LoRa, tu nodo difunde periódicamente su li
 
 #### Ver los datos de vecinos
 
-- Abre la pantalla de detalle de un nodo y busca **Info de vecinos** en la sección **Telemetría**. La fila aparece cuando la app ha recibido la lista de vecinos de ese nodo, o mientras el módulo Info de vecinos está activado en tu nodo conectado. Su botón de solicitud pide al nodo una lista nueva, y solo aparece mientras tu nodo conectado tiene el módulo activado, porque el firmware descarta la info de vecinos de un nodo que lo tiene desactivado. Su botón de registro abre el [registro de Info de vecinos](node-metrics#neighbor-info) del nodo.
+- Abre la pantalla de detalle de un nodo y busca **Info de vecinos** en la sección **Telemetría**. La fila aparece cuando la app ha recibido la lista de vecinos de ese nodo, o mientras el módulo Info de vecinos está activado en tu nodo conectado. Su botón de solicitud pide al nodo una lista nueva, y solo aparece mientras tu nodo conectado tiene el módulo activado, porque el firmware descarta la info de vecinos de un nodo que lo tiene desactivado. Su botón de registro abre el [registro de Info de vecinos](node-metrics#info-de-vecinos) del nodo.
 - Cada entrada de vecino muestra el nodo que se oyó directamente y su calidad de señal.
 - Combina los datos de vecinos de varios nodos para entender la topología completa de la malla.
 

@@ -39,15 +39,15 @@ No iPhone/iPad, esta linha se chama **Notificações (nas configurações do iPh
 
 Por padrão, mensagens diretas, alertas e avisos do seu nó aparecem na tela, convites de malha e a notificação de serviço chegam sem som, e as demais tocam um som. O Android mantém o que você mudar em uma categoria, e o aplicativo não consegue desfazer isso.
 
-As notificações de alerta tocam um som de alarme. Para que elas também passem pelo Não Perturbe, abra a categoria e permita que ela sobreponha o Não Perturbe, que é o passo que [Primeiros passos](onboarding#critical-alerts-permission) oferece durante a configuração.
+As notificações de alerta tocam um som de alarme. Para que elas também passem pelo Não Perturbe, abra a categoria e permita que ela sobreponha o Não Perturbe, que é o passo que [Primeiros passos](onboarding#permissão-de-alertas-críticos) oferece durante a configuração.
 
 Novos nós compartilham uma única notificação, que conta quantos são e lista os cinco mais recentes. Ela alerta no máximo uma vez a cada 15 minutos e se atualiza sem som nos intervalos.
 
-A notificação de serviço permanece na barra de notificações enquanto o MT_SW está conectado em segundo plano. Ela mostra o estado da conexão e também mostra o progresso enquanto roda uma atualização de firmware ou uma busca de predefinição. No Android 16 ou mais novo você pode transformá-la em uma [notificação adaptativa](connections#adaptive-notifications) que mostra a sua malha ou um nó na barra de status.
+A notificação de serviço permanece na barra de notificações enquanto o MT_SW está conectado em segundo plano. Ela mostra o estado da conexão e também mostra o progresso enquanto roda uma atualização de firmware ou uma busca de predefinição. No Android 16 ou mais novo você pode transformá-la em uma [notificação adaptativa](connections#notificações-adaptativas) que mostra a sua malha ou um nó na barra de status.
 
 Em uma TV, o aplicativo desconecta do seu nó quando você sai dele, assim que qualquer atualização de firmware ou busca de predefinição tiver terminado, e reconecta quando você o abre de novo.
 
-> ℹ️ **Observação:** O aplicativo para computador não tem categorias de notificação. Ele liga e desliga as notificações pelas próprias configurações, descritas em [Preferências de notificação](desktop#notification-preferences).
+> ℹ️ **Observação:** O aplicativo para computador não tem categorias de notificação. Ele liga e desliga as notificações pelas próprias configurações, descritas em [Preferências de notificação](desktop#preferências-de-notificação).
 
 ## Quando uma mensagem gera notificação
 
@@ -67,7 +67,7 @@ Uma notificação de mensagem tem três ações:
 - **Marcar como lida** zera a contagem de não lidas da conversa e dispensa a notificação.
 - **👍** reage à mensagem mais recente com um joinha.
 
-No Android 11 ou mais novo, uma notificação de mensagem também pode abrir como um balão flutuante, descrito em [Balões de conversa](messages-and-channels#conversation-bubbles).
+No Android 11 ou mais novo, uma notificação de mensagem também pode abrir como um balão flutuante, descrito em [Balões de conversa](messages-and-channels#balões-de-conversa).
 
 ## Em um relógio
 

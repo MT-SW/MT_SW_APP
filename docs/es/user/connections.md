@@ -37,7 +37,7 @@ Escanéalo con la cámara del teléfono, o abre el botón flotante de la pestañ
 
 Si el código escaneado no es un código de conexión de la malla, o tiene una dirección que la app no puede usar, aparece el mensaje «Ese código no es un código de conexión de la malla.» y no se conecta a nada. Una dirección de red necesita un host, y una dirección USB necesita un nombre de puerto. Un PIN del código que no tenga seis dígitos, del 100000 al 999999 (sin cero inicial), se ignora, y el emparejamiento lo pedirá como de costumbre.
 
-Para crear un código de conexión del nodo al que estás conectado, toca **Imprimir etiqueta** en la tarjeta de conexión. Imprime una etiqueta de conexión en una impresora de etiquetas Niimbot D110 o B1, igual que [una tarjeta de contacto se imprime como etiqueta con nombre](nodes#printing-a-name-tag), con los nombres del nodo junto al código bajo una franja ESCANEA PARA CONECTAR en todos los tamaños de etiqueta. La línea inferior indica cómo se conecta al escanear (Bluetooth, Wi-Fi o Ethernet, con «PIN» cuando el código lo lleva) y añade el ID del nodo donde cabe; la tarjeta de una B1 tiene el ID del nodo en una línea propia. El botón aparece en un teléfono Android con Bluetooth, para un nodo conectado por Bluetooth o por red; una conexión USB no tiene código que compartir.
+Para crear un código de conexión del nodo al que estás conectado, toca **Imprimir etiqueta** en la tarjeta de conexión. Imprime una etiqueta de conexión en una impresora de etiquetas Niimbot D110 o B1, igual que [una tarjeta de contacto se imprime como etiqueta con nombre](nodes#imprimir-una-etiqueta-con-el-nombre), con los nombres del nodo junto al código bajo una franja ESCANEA PARA CONECTAR en todos los tamaños de etiqueta. La línea inferior indica cómo se conecta al escanear (Bluetooth, Wi-Fi o Ethernet, con «PIN» cuando el código lo lleva) y añade el ID del nodo donde cabe; la tarjeta de una B1 tiene el ID del nodo en una línea propia. El botón aparece en un teléfono Android con Bluetooth, para un nodo conectado por Bluetooth o por red; una conexión USB no tiene código que compartir.
 
 > 🔒 **Seguridad:** Cuando el nodo está conectado por Bluetooth y empareja con un PIN fijo de 100000 a 999999, el código lleva ese PIN, y cualquiera que escanee la etiqueta puede emparejarse con el nodo. Desactiva **Incluir el PIN de emparejamiento** en la hoja de impresión para imprimir solo la dirección. El PIN nunca se imprime como texto, y la app nunca lo establece ni lo cambia. Un nodo conectado por red, o uno que empareja con un PIN aleatorio o sin PIN, obtiene un código sin PIN.
 
@@ -189,7 +189,7 @@ Una vez establecida la región, la pestaña también te avisa si el nodo solo re
 
 Estas tarjetas solo aparecen para el nodo al que estás conectado cuando no está en modo gestionado y sus ajustes se pueden escribir.
 
-Para más información, consulta [Ajustes — Radio y usuario](settings-radio-user#lora-config).
+Para más información, consulta [Ajustes — Radio y usuario](settings-radio-user#configuración-lora).
 
 ### Modo transparente
 

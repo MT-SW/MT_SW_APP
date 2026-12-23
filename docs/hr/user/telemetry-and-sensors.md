@@ -46,7 +46,7 @@ Podržani senzori okoline:
 | Senzor | Mjerenje | Napomene |
 |--------|--------|-------|
 | BME680 | Otpor plina / IAQ | Hlapljivi organski spojevi |
-| PMSA003I | PM1.0, PM2.5, PM10 | Pogledajte [Mjerenja kvalitete zraka](#air-quality-metrics) |
+| PMSA003I | PM1.0, PM2.5, PM10 | Pogledajte [Mjerenja kvalitete zraka](#mjerenja-kvalitete-zraka) |
 | SEN55 | PM, VOC, NOx, temperatura, vlažnost | Višesenzorski. Njegovi indeksi VOC i NOx prikazuju se kao kartice i serije grafikona |
 | SEN6x | PM, CO₂, temperatura, vlažnost | Njegov registar statusa uvijek se izvozi; kad javi kvar (ventilator, RH&T, plin, CO₂, HCHO ili PM), nazivi kvarova pojavljuju se kao kartica Status senzora i uz svaki zapis dnevnika kvalitete zraka |
 
@@ -128,7 +128,7 @@ Ovo su nazivne vrijednosti, a ne čvrsti rasporedi. Na zakrčenoj mreži firmwar
 
 CO₂ senzori poput SCD4x također javljaju vlastitu temperaturu i vlažnost, koji se pojavljuju uz gore navedena očitanja. Iz povijesti PM2.5 aplikacija dodatno izvodi vrijednost **EPA NowCast AQI**.
 
-Očitanje CO₂ obojeno je prema ozbiljnosti (Dobro → Zagušljivo → Loše → Nesigurno → Evakuirati). Za točne pojaseve ppm, boje i detalje AQI-a pogledajte [Mjerenja čvora — Kvaliteta zraka](node-metrics#air-quality-metrics).
+Očitanje CO₂ obojeno je prema ozbiljnosti (Dobro → Zagušljivo → Loše → Nesigurno → Evakuirati). Za točne pojaseve ppm, boje i detalje AQI-a pogledajte [Mjerenja čvora — Kvaliteta zraka](node-metrics#mjerenja-kvalitete-zraka).
 
 Podaci o kvaliteti zraka mogu se pregledavati kao informativne kartice na zaslonu pojedinosti čvora, crtati kroz vrijeme i izvoziti u CSV.
 

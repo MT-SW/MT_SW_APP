@@ -44,7 +44,7 @@ Une passerelle disposant d'un accès Internet (Wi-Fi ou Ethernet) publie les mes
 | **Nom d'utilisateur** | Authentification auprès du courtier | meshdev |
 | **Mot de passe** | Authentification auprès du courtier | large4cats |
 | **Chiffrement activé** | Les paquets publiés restent chiffrés avec la clé du canal | Activé |
-| **Sortie JSON activée** | Affiché uniquement pour un nœud dont le micrologiciel est plus ancien que 2.8, ou tant que ce réglage est encore actif. Voir [Formats des messages](#message-formats) | Désactivé |
+| **Sortie JSON activée** | Affiché uniquement pour un nœud dont le micrologiciel est plus ancien que 2.8, ou tant que ce réglage est encore actif. Voir [Formats des messages](#formats-des-messages) | Désactivé |
 | **TLS activé** | Connexion sécurisée au courtier | Désactivé |
 | **Sujet racine** | Sujet de base des messages. Les lettres de tous les alphabets sont acceptées. Un champ vide utilise la valeur par défaut du micrologiciel | `msh`, que le nœud réécrit en `msh/<REGION>` lorsque vous choisissez une région alors qu'il utilise le courtier public |
 | **Proxy client MQTT** | Relaie MQTT via l'application connectée | Désactivé |

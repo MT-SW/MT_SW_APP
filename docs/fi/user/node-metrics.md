@@ -194,7 +194,7 @@ Tulos, joka on merkitty **Rate limited**, tarkoittaa, että solmusi hylkäsi pyy
 
 ## Naapritiedot
 
-Näyttää, mitkä solmut tietty solmu voi suoraan kuulla, mikä on hyödyllistä meshin topologian ymmärtämisessä. **Naapritiedot**-rivi ilmestyy, kun solmun naapuriluettelo on saapunut sovellukseen, tai kun moduuli on päällä yhdistetylle solmullesi. Sen loki piirtää naapurimäärän ja keskimääräisen SNR:n kullekin raportille ja listaa jokaisen raportin sekä jokaisen pyynnön, johon ei tullut vastausta. Katso [Paikallinen mesh-haku](discovery#neighbor-info) moduulin käyttöönotosta.
+Näyttää, mitkä solmut tietty solmu voi suoraan kuulla, mikä on hyödyllistä meshin topologian ymmärtämisessä. **Naapritiedot**-rivi ilmestyy, kun solmun naapuriluettelo on saapunut sovellukseen, tai kun moduuli on päällä yhdistetylle solmullesi. Sen loki piirtää naapurimäärän ja keskimääräisen SNR:n kullekin raportille ja listaa jokaisen raportin sekä jokaisen pyynnön, johon ei tullut vastausta. Katso [Paikallinen mesh-haku](discovery#naapritiedot) moduulin käyttöönotosta.
 
 ## Isäntämittarit
 

@@ -39,15 +39,15 @@ iPhone/iPad'de bu satır **Bildirimler (iPhone ayarlarında)** adını taşır v
 
 Varsayılan olarak doğrudan mesajlar, uyarılar ve düğümünüzden gelen uyarılar ekranda açılır; ağ davetiyeleri ve hizmet bildirimi sessiz gelir; diğerleri ses çıkarır. Android, bir kategoride yaptığınız değişikliği korur; uygulama bunu geri alamaz.
 
-Uyarı bildirimleri alarm sesi çalar. Bunların Rahatsız Etmeyin modunu da geçmesini istiyorsanız kategoriyi açıp Rahatsız Etmeyin modunu geçersiz kılmasına izin verin. Bu, kurulum sırasında [Başlarken](onboarding#critical-alerts-permission) bölümünün önerdiği adımdır.
+Uyarı bildirimleri alarm sesi çalar. Bunların Rahatsız Etmeyin modunu da geçmesini istiyorsanız kategoriyi açıp Rahatsız Etmeyin modunu geçersiz kılmasına izin verin. Bu, kurulum sırasında [Başlarken](onboarding#kritik-uyarılar-izni) bölümünün önerdiği adımdır.
 
 Yeni düğümler tek bir bildirimi paylaşır; bu bildirim sayıyı gösterir ve en yeni beş düğümü listeler. En fazla 15 dakikada bir uyarır, aradaki güncellemeler sessizdir.
 
-Hizmet bildirimi, MT_SW arka planda bağlıyken bildirim gölgesinde kalır. Bağlantı durumunu gösterir; firmware güncellemesi ya da ön ayar taraması çalışırken ilerlemeyi de gösterir. Android 16 ve daha yenisinde bunu, durum çubuğunda ağınızı ya da tek bir düğümü gösteren bir [uyarlanabilir bildirime](connections#adaptive-notifications) çevirebilirsiniz.
+Hizmet bildirimi, MT_SW arka planda bağlıyken bildirim gölgesinde kalır. Bağlantı durumunu gösterir; firmware güncellemesi ya da ön ayar taraması çalışırken ilerlemeyi de gösterir. Android 16 ve daha yenisinde bunu, durum çubuğunda ağınızı ya da tek bir düğümü gösteren bir [uyarlanabilir bildirime](connections#uyarlanabilir-bildirimler) çevirebilirsiniz.
 
 TV'de uygulama, ayrıldığınızda düğümünüzle bağlantıyı keser (firmware güncellemesi ya da ön ayar taraması bittiyse) ve uygulamayı tekrar açtığınızda yeniden bağlanır.
 
-> ℹ️ **Not:** Masaüstü uygulamasında bildirim kategorisi yoktur. Bunun yerine bildirimleri kendi ayarlarından açıp kapatır; bkz. [Bildirim tercihleri](desktop#notification-preferences).
+> ℹ️ **Not:** Masaüstü uygulamasında bildirim kategorisi yoktur. Bunun yerine bildirimleri kendi ayarlarından açıp kapatır; bkz. [Bildirim tercihleri](desktop#bildirim-tercihleri).
 
 ## Bir mesaj sizi ne zaman bildirir
 
@@ -67,7 +67,7 @@ Bir mesaj bildiriminin üç işlemi vardır:
 - **Okundu olarak işaretle** sohbetin okunmamış sayısını temizler ve bildirimi kapatır.
 - **👍** en yeni mesaja başparmak tepkisi verir.
 
-Android 11 ve daha yenisinde bir mesaj bildirimi, [Sohbet balonları](messages-and-channels#conversation-bubbles) bölümünde anlatıldığı gibi yüzen bir balon olarak da açılabilir.
+Android 11 ve daha yenisinde bir mesaj bildirimi, [Sohbet balonları](messages-and-channels#sohbet-balonları) bölümünde anlatıldığı gibi yüzen bir balon olarak da açılabilir.
 
 ## Saatte
 

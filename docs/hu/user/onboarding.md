@@ -93,7 +93,7 @@ Ez leginkább az értesítéseknél fontos. Ha a beállítás során elutasítod
 
 ## A beállítás után
 
-Az engedélyek megadása után az alkalmazás megnyitja a fő felületet. Az első lépésed legyen mesh-csomópont csatlakoztatása — részletes útmutatóért lásd a [Csatlakozások](connections) oldalt. Az a csomópont, amelynek még nincs LoRa-régiója, az első csatlakozáskor vezetett beállítást indít — lásd az [Első csatlakozás után](connections#after-your-first-connection) részt.
+Az engedélyek megadása után az alkalmazás megnyitja a fő felületet. Az első lépésed legyen mesh-csomópont csatlakoztatása — részletes útmutatóért lásd a [Csatlakozások](connections) oldalt. Az a csomópont, amelynek még nincs LoRa-régiója, az első csatlakozáskor vezetett beállítást indít — lásd az [Első csatlakozás után](connections#az-első-csatlakozás-után) részt.
 
 > 💡 **Tipp:** Ha a beállítás során kihagytál engedélyeket, nyisd meg az alkalmazás **Beállítások** képernyőjének **Engedélyek** részét. Minden futásidejű engedély ott van felsorolva az aktuális állapotával és egy visszaút-lehetőséggel — beleértve az értesítéseket is, amelyekre a rendszer nem kérdez rá magától másodszor.
 

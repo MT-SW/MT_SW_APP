@@ -144,7 +144,7 @@ Cerințe:
 ## Limitări cunoscute
 
 - Descărcările pachetelor offline pentru harta de bază și arhivele locale `.mbtiles` nu sunt disponibile pe desktop. Terenul offline este disponibil — vezi [Hartă și waypoint-uri](map-and-waypoints).
-- Importul straturilor `.kml`/`.kmz`/GeoJSON funcționează — vezi [Hartă și waypoint-uri](map-and-waypoints#map-layers). Sursele personalizate de dale de rețea funcționează și ele — vezi [Hartă și waypoint-uri](map-and-waypoints#adding-your-own-tile-source)
+- Importul straturilor `.kml`/`.kmz`/GeoJSON funcționează — vezi [Hartă și waypoint-uri](map-and-waypoints#straturile-hărții). Sursele personalizate de dale de rețea funcționează și ele — vezi [Hartă și waypoint-uri](map-and-waypoints#adăugarea-propriei-surse-de-dale)
 - Procedura de întreținere prin USB — ștergerea din fabrică și actualizarea bootloader-ului pentru nRF52/RP2040 — este doar pentru Android, iar aplicația pentru desktop nu o oferă. Folosiți în schimb [Web Flasher](https://flasher.meshtastic.org)
 - Unele funcții specifice Android (widget-uri, anumite canale de notificare) nu sunt disponibile
 - Performanța poate varia pe hardware slab, cu Compose Desktop. Aplicația poate folosi până la 90% din memoria RAM a mașinii pentru heap (modelul asistentului și hărțile au nevoie de spațiu); JVM ia doar ce folosește efectiv

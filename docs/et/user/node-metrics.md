@@ -194,7 +194,7 @@ Rea **Asukoht** graafikunupp avab sõlme asukoha ajaloo: selle rada kaardil ja l
 
 ## Naabriinfo
 
-Näitab, milliseid sõlmi antud sõlm saab otse kuulda, mis aitab mõista kärgvõrgu topoloogiat. Rida **Naabriinfo** ilmub siis, kui selle sõlme naabriloend on jõudnud rakendusse, või kui moodul on sinu ühendatud sõlmel sees. Selle logi joonistab naabrite arvu ja iga aruande keskmise SNR-i ning loetleb iga aruande ja iga päringu, millele ei tulnud vastust. Mooduli sisselülitamiseks vt [Kohalik kärgvõrgu avastamine](discovery#neighbor-info).
+Näitab, milliseid sõlmi antud sõlm saab otse kuulda, mis aitab mõista kärgvõrgu topoloogiat. Rida **Naabriinfo** ilmub siis, kui selle sõlme naabriloend on jõudnud rakendusse, või kui moodul on sinu ühendatud sõlmel sees. Selle logi joonistab naabrite arvu ja iga aruande keskmise SNR-i ning loetleb iga aruande ja iga päringu, millele ei tulnud vastust. Mooduli sisselülitamiseks vt [Kohalik kärgvõrgu avastamine](discovery#naabriinfo).
 
 ## Hosti mõõdikud
 

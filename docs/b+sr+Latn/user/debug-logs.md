@@ -17,7 +17,7 @@ Kada nešto ne radi kako treba, dnevnici grešaka aplikacije su najkorisnija stv
 
 Otvorite **Panel za otklanjanje grešaka** iz **Podešavanja → Napredno → Panel za otklanjanje grešaka**.
 
-Ako prijavljujete problem, izvezite svoje dnevnike (vidite [Izvoz](#exporting)) i priložite `.txt` datoteku uz izveštaj: greške MT_SW-a prijavljujte preko **Podešavanja → Prijavi grešku ili ideju** (naš Discord, grupe i mesh); samo kada se greška javlja i u originalnoj aplikaciji možete je prijaviti na [spisku problema Meshtastic-Android](https://github.com/meshtastic/Meshtastic-Android/issues). Snimak dnevnika koji obuhvata trenutak kada je problem nastao pretvara „ne radi“ u nešto što programer stvarno može da prati.
+Ako prijavljujete problem, izvezite svoje dnevnike (vidite [Izvoz](#izvoz)) i priložite `.txt` datoteku uz izveštaj: greške MT_SW-a prijavljujte preko **Podešavanja → Prijavi grešku ili ideju** (naš Discord, grupe i mesh); samo kada se greška javlja i u originalnoj aplikaciji možete je prijaviti na [spisku problema Meshtastic-Android](https://github.com/meshtastic/Meshtastic-Android/issues). Snimak dnevnika koji obuhvata trenutak kada je problem nastao pretvara „ne radi“ u nešto što programer stvarno može da prati.
 
 ## Dve kartice
 
@@ -26,7 +26,7 @@ Panel za otklanjanje grešaka ima četiri kartice (**Dnevnici uređaja** je doda
 - **Paketi** — dekodovani saobraćaj mreže koji je vaš čvor poslao i primio (poruke na nivou protokola). Korisno za otklanjanje grešaka u ponašanju mreže i rutiranja.
 - **Dnevnici aplikacije** — sopstveni dijagnostički dnevnik aplikacije (Android *logcat*), uključujući upozorenja, greške i tragove steka iz same aplikacije. Obično je to ono što izveštaju o grešci treba.
 - **Dnevnici uređaja** — dnevnici uživo koje šalje sam uređaj (isto kao na njegovom serial portu), sa pretragom, bojama nivoa i izvozom. Prvo uključite „Dnevnici za otklanjanje grešaka“ u podešavanjima bezbednosti uređaja. Preko Bluetooth-a radi sa bilo kojim firmverom; preko Wi-Fi-ja i USB-a samo sa MT_SW firmverom.
-- **Ogledalo** — prikaz uživo ekrana povezanog čvora sa daljinskim kontrolama; vidite [Ogledalo](#mirror).
+- **Ogledalo** — prikaz uživo ekrana povezanog čvora sa daljinskim kontrolama; vidite [Ogledalo](#ogledalo).
 
 Kartice **Paketi** i **Dnevnici aplikacije** imaju svaki svoje dugme **izvezi** i prave sopstvenu datoteku, pa možete uzeti ono što vam treba — ili oboje.
 

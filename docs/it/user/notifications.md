@@ -39,15 +39,15 @@ Su iPhone/iPad questa voce si chiama **Notifiche (nelle impostazioni dell'iPhone
 
 Per impostazione predefinita, messaggi diretti, avvisi e avvisi dal tuo nodo compaiono a schermo, gli inviti alla mesh e la notifica di servizio arrivano senza suono, e le altre emettono un suono. Android mantiene ciò che modifichi su una categoria, e l'app non può ripristinarlo.
 
-Le notifiche di allerta riproducono un suono di allarme. Per farle passare anche in Non disturbare, apri la categoria e consenti di sovrascrivere Non disturbare, il passaggio che [Primi passi](onboarding#critical-alerts-permission) propone durante la configurazione.
+Le notifiche di allerta riproducono un suono di allarme. Per farle passare anche in Non disturbare, apri la categoria e consenti di sovrascrivere Non disturbare, il passaggio che [Primi passi](onboarding#permesso-avvisi-critici) propone durante la configurazione.
 
 I nuovi nodi condividono una sola notifica, che li conta e elenca i cinque più recenti. Avvisa al massimo una volta ogni 15 minuti e si aggiorna senza suono nel frattempo.
 
-La notifica di servizio resta nella barra di stato mentre MT_SW è connesso in background. Mostra lo stato della connessione, e mostra anche l'avanzamento mentre è in corso un aggiornamento del firmware o una scansione delle preimpostazioni. Su Android 16 e versioni successive puoi trasformarla in una [notifica adattiva](connections#adaptive-notifications) che mostra la tua mesh o un solo nodo nella barra di stato.
+La notifica di servizio resta nella barra di stato mentre MT_SW è connesso in background. Mostra lo stato della connessione, e mostra anche l'avanzamento mentre è in corso un aggiornamento del firmware o una scansione delle preimpostazioni. Su Android 16 e versioni successive puoi trasformarla in una [notifica adattiva](connections#notifiche-adattive) che mostra la tua mesh o un solo nodo nella barra di stato.
 
 Su una TV l'app si disconnette dal tuo nodo quando la lasci, una volta terminato eventuale aggiornamento del firmware o scansione delle preimpostazioni, e si riconnette quando la riapri.
 
-> ℹ️ **Nota:** l'app Desktop non ha categorie di notifiche. Attiva o disattiva le notifiche dalle proprie impostazioni, descritte in [Preferenze di notifica](desktop#notification-preferences).
+> ℹ️ **Nota:** l'app Desktop non ha categorie di notifiche. Attiva o disattiva le notifiche dalle proprie impostazioni, descritte in [Preferenze di notifica](desktop#preferenze-delle-notifiche).
 
 ## Quando un messaggio ti avvisa
 
@@ -67,7 +67,7 @@ Una notifica di messaggio ha tre azioni:
 - **Segna come letto** azzera il contatore dei non letti della conversazione e chiude la notifica.
 - **👍** reagisce all'ultimo messaggio con un pollice in su.
 
-Su Android 11 e versioni successive, una notifica di messaggio può anche aprirsi come bolla mobile, descritta in [Bolle di conversazione](messages-and-channels#conversation-bubbles).
+Su Android 11 e versioni successive, una notifica di messaggio può anche aprirsi come bolla mobile, descritta in [Bolle di conversazione](messages-and-channels#bolle-di-conversazione).
 
 ## Su un orologio
 

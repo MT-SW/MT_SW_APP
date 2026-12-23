@@ -145,8 +145,8 @@ Requisiti:
 
 - I download offline della mappa di base e gli archivi `.mbtiles` locali non sono disponibili su desktop. Il terreno offline sì: vedi [Mappa e waypoint](map-and-waypoints).
 - L'importazione di `.kml`/`.kmz`/GeoJSON funziona: vedi
-  [Mappa e waypoint](map-and-waypoints#map-layers). Anche le sorgenti di tile di rete personalizzate
-  funzionano: vedi [Mappa e waypoint](map-and-waypoints#adding-your-own-tile-source)
+  [Mappa e waypoint](map-and-waypoints#livelli-della-mappa). Anche le sorgenti di tile di rete personalizzate
+  funzionano: vedi [Mappa e waypoint](map-and-waypoints#aggiungere-una-tua-fonte-di-tessere)
 - Il flusso di manutenzione USB — cancellazione di fabbrica e aggiornamento del bootloader per nRF52/RP2040 — è solo Android,
   e l'app desktop non lo offre. Usa invece il [Web Flasher](https://flasher.meshtastic.org)
 - Alcune funzioni specifiche di Android (widget, alcuni canali di notifica) non sono disponibili

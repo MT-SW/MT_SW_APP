@@ -93,7 +93,7 @@ Dette betyr mest for varsler. Hvis du avslår dem under oppsettet, er denne rade
 
 ## Etter oppsettet
 
-Når du har gitt tillatelsene, åpner appen hovedgrensesnittet. Din første handling bør være å koble til en mesh-node — se [Tilkoblinger](connections) for detaljerte instruksjoner. En node som ikke har en LoRa-region ennå, åpner et veiledet oppsett første gang du kobler den til — se [Etter din første tilkobling](connections#after-your-first-connection).
+Når du har gitt tillatelsene, åpner appen hovedgrensesnittet. Din første handling bør være å koble til en mesh-node — se [Tilkoblinger](connections) for detaljerte instruksjoner. En node som ikke har en LoRa-region ennå, åpner et veiledet oppsett første gang du kobler den til — se [Etter din første tilkobling](connections#etter-den-første-tilkoblingen).
 
 > 💡 **Tips:** Hvis du hoppet over noen tillatelser under oppsettet, åpner du seksjonen **Tillatelser** i **Innstillinger** i appen. Hver kjøretidstillatelse er listet der med gjeldende tilstand og en vei tilbake — inkludert varsler, som systemet ikke spør om en gang til av seg selv.
 

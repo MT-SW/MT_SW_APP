@@ -36,7 +36,7 @@ Mõnel sõlmel on ühendamiskood, mis on trükitud sildile või kuvatud sõlme e
 
 Skaneeritud kood, mis ei ole mesh-i ühendamiskood, või kood, mille aadressi rakendus ei saa kasutada, näitab teadet "See kood ei ole mesh-i ühendamiskood." ega ühenda kuhugi. Võrguaadress vajab hosti ja USB-aadress vajab pordi nime. PIN-kood koodis, mis ei ole kuus numbrit vahemikus 100000 kuni 999999 (seega ilma alguse nullita), jäetakse arvestamata ja sidumine küsib seda nagu tavaliselt.
 
-Et teha ühendamiskood sõlmele, millega oled ühendatud, puuduta ühenduse kaardil **Prindi silt**. See prindib Niimbot D110 või B1 sildiprinteril ühendamissildi samamoodi, nagu [kontakt prinditakse nimesildina](nodes#printing-a-name-tag), koos sõlme nimedega koodi kõrval rea SKANNI ÜHENDAMISEKS all igal sildi pikkusel. Alumine rida ütleb, kuidas skaneerimine ühendab (Bluetooth, Wi-Fi või Ethernet, koos "PIN-iga", kui kood seda sisaldab), ja lisab sõlme ID sinna, kus see mahub; B1 kaardil on sõlme ID omal real. Nupp ilmub Bluetoothiga Androidi telefonis, Bluetoothi või võrgu kaudu ühendatud sõlme puhul; USB-ühendusel pole jagatavat koodi.
+Et teha ühendamiskood sõlmele, millega oled ühendatud, puuduta ühenduse kaardil **Prindi silt**. See prindib Niimbot D110 või B1 sildiprinteril ühendamissildi samamoodi, nagu [kontakt prinditakse nimesildina](nodes#nimesildi-printimine), koos sõlme nimedega koodi kõrval rea SKANNI ÜHENDAMISEKS all igal sildi pikkusel. Alumine rida ütleb, kuidas skaneerimine ühendab (Bluetooth, Wi-Fi või Ethernet, koos "PIN-iga", kui kood seda sisaldab), ja lisab sõlme ID sinna, kus see mahub; B1 kaardil on sõlme ID omal real. Nupp ilmub Bluetoothiga Androidi telefonis, Bluetoothi või võrgu kaudu ühendatud sõlme puhul; USB-ühendusel pole jagatavat koodi.
 
 > 🔒 **Turvalisus:** Kui sõlm on ühendatud Bluetoothi kaudu ja siduda püsiva PIN-iga vahemikus 100000 kuni 999999, sisaldab kood seda PIN-i ning igaüks, kes sildi skaneerib, saab sõlmega siduda. Lülita prinditavas lehes välja **Lisa sidumise PIN**, et printida ainult aadress. PIN-i ei prindita kunagi tekstina ning rakendus ei sea ega muuda seda kunagi. Võrgu kaudu ühendatud sõlm või sõlm, mis seob juhusliku PIN-iga või ilma PIN-ita, saab koodi ilma PIN-ita.
 
@@ -184,7 +184,7 @@ Kui piirkond on seatud, hoiatab vahekaart ka siis, kui sõlm on ainult vastuvõt
 
 Need kaardid ilmuvad ainult sinuga ühendatud sõlmele, kui see ei ole hallatud režiimis ja selle seaded on muudetavad.
 
-Täpsemat teavet leiad jaotisest [Seaded — seade ja kasutaja](settings-radio-user#lora-config).
+Täpsemat teavet leiad jaotisest [Seaded — seade ja kasutaja](settings-radio-user#lora-seadistus).
 
 ### Läbipaistev režiim
 

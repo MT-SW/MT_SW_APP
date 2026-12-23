@@ -20,7 +20,7 @@ La pantalla de Nodes mostra tots els nodes visibles a la vostra xarxa.
 ## Llista de nodes
 
 La llista de nodes mostra tots els nodes que el vostre node ha escoltat, incloent-hi:
-- **Nom del node** — el nom llarg del node, o el nom visible que li heu posat (vegeu [Noms visibles](#display-names))
+- **Nom del node** — el nom llarg del node, o el nom visible que li heu posat (vegeu [Noms visibles](#noms-visibles))
 - **Nom curt** — identificador de 4 caràcters
 - **Qualitat del senyal** — SNR, RSSI i una paraula de qualitat, que es mostren només per als nodes que el vostre node ha escoltat directament. En la disposició Completa, un node que arriba per un repetidor mostra aquí el nombre de salts; un node escoltat només per MQTT no mostra cap de les dues coses
 - **Escoltat per últim cop** — temps des de l'última comunicació
@@ -155,12 +155,12 @@ Des de la llista de nodes, podeu:
 - **Tocar** un node per veure la seva pàgina de detalls
 - **Mantenir premut** per a accions ràpides:
   - **Missatge**, per obrir un missatge directe
-  - **Defineix el nom visible**, per donar al node un [nom local](#display-names)
+  - **Defineix el nom visible**, per donar al node un [nom local](#noms-visibles)
   - **Afegeix als preferits** o **Treu dels preferits**
   - **Silencia les notificacions** o **Desactiva el silenci**, que només es mostren quan el vostre propi node ha informat del firmware 2.7.18 o posterior
   - **Traça la ruta**, que diu **Traça la ruta d'aquí a** *N* **s** i queda desactivada durant 10 segons després de qualsevol sol·licitud de traça
   - **Obre la brúixola**, per a un node amb posició
-  - **Obre la vista de malla**, per a un node amb posició en un telèfon que admet la [vista de malla AR](map-and-waypoints#ar-mesh-view)
+  - **Obre la vista de malla**, per a un node amb posició en un telèfon que admet la [vista de malla AR](map-and-waypoints#vista-de-malla-ra)
   - **Ignora** o **Treu dels ignorats**
   - **Elimina**
 
@@ -170,7 +170,7 @@ Si manteniu premut **el vostre propi node**, obteniu un menú propi, només amb 
 
 - **Actualitza l'estat** obre la pantalla de configuració d'usuari amb el cursor ja al camp Missatge d'estat. Requereix firmware 2.7.20 o posterior amb el mòdul de missatge d'estat inclòs. Vegeu [Configuració — Dispositiu i usuari](settings-radio-user) per al camp mateix.
 - **Edita el nom** obre [Configuració - Dispositiu i usuari](settings-radio-user), on canvieu el nom que el vostre node emet a tothom.
-- **Comparteix el contacte** obre el [diàleg de contacte](#sharing-a-contact), amb firmware 2.6.8 o posterior.
+- **Comparteix el contacte** obre el [diàleg de contacte](#compartir-un-contacte), amb firmware 2.6.8 o posterior.
 
 ## Compartir un contacte
 

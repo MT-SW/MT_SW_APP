@@ -46,7 +46,7 @@ Ondersteunde omgevingssensoren:
 | Sensor | Meting | Opmerkingen |
 |--------|--------|-------|
 | BME680 | Gasweerstand / IAQ | Vluchtige organische stoffen |
-| PMSA003I | PM1.0, PM2.5, PM10 | Zie [Luchtkwaliteitsmetingen](#air-quality-metrics) |
+| PMSA003I | PM1.0, PM2.5, PM10 | Zie [Luchtkwaliteitsmetingen](#luchtkwaliteitsmetingen) |
 | SEN55 | PM, VOC, NOx, Temp, luchtvochtigheid | Multisensor. De VOC- en NOx-indexen verschijnen als kaarten en grafiekreeksen |
 | SEN6x | PM, CO₂, Temp, luchtvochtigheid | Het statusregister wordt altijd geëxporteerd; meldt het een fout (ventilator, RH&T, gas, CO₂, HCHO of PM), dan verschijnen de foutnamen als Sensorstatuskaart en bij elk luchtkwaliteitslogboekitem |
 
@@ -132,7 +132,7 @@ Knooppunten met deeltjes- of CO₂-sensoren rapporteren luchtkwaliteitsgegevens:
 
 CO₂-sensoren zoals de SCD4x rapporteren ook hun eigen temperatuur en luchtvochtigheid, die naast de hierboven genoemde waarden verschijnen. Op basis van PM2.5-geschiedenis berekent de app daarnaast een **EPA NowCast AQI**-waarde.
 
-De CO₂-waarde wordt kleurgecodeerd naar ernst (Goed → Benauwd → Slecht → Onveilig → Evacueren). Zie [Knooppuntmetingen — Luchtkwaliteit](node-metrics#air-quality-metrics) voor de exacte ppm-bereiken, kleuren en AQI-details.
+De CO₂-waarde wordt kleurgecodeerd naar ernst (Goed → Benauwd → Slecht → Onveilig → Evacueren). Zie [Knooppuntmetingen — Luchtkwaliteit](node-metrics#luchtkwaliteitsmetingen) voor de exacte ppm-bereiken, kleuren en AQI-details.
 
 Luchtkwaliteitsgegevens kunnen als infokaarten op het knooppuntdetailscherm worden bekeken, over tijd in een grafiek worden weergegeven en naar CSV worden geëxporteerd.
 

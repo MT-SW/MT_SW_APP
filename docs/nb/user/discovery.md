@@ -178,7 +178,7 @@ Når den er aktivert og sender over LoRa, kringkaster noden din nabolisten sin m
 
 #### Se nabodata
 
-- Åpne en nodes detaljskjerm og finn **Naboinfo** i seksjonen **Telemetri**. Raden vises når appen har mottatt den nodens nabolisten, eller mens naboinfo-modulen er på for din tilkoblede node. Forespørselsknappen ber noden om en fersk liste, og vises bare mens din tilkoblede node har modulen på, fordi fastvaren kaster naboinfo på en node som har den av. Loggknappen åpner nodens [naboinfologg](node-metrics#neighbor-info).
+- Åpne en nodes detaljskjerm og finn **Naboinfo** i seksjonen **Telemetri**. Raden vises når appen har mottatt den nodens nabolisten, eller mens naboinfo-modulen er på for din tilkoblede node. Forespørselsknappen ber noden om en fersk liste, og vises bare mens din tilkoblede node har modulen på, fordi fastvaren kaster naboinfo på en node som har den av. Loggknappen åpner nodens [naboinfologg](node-metrics#naboinfo).
 - Hver naboopføring viser noden som ble hørt direkte, og signalkvaliteten.
 - Kombiner nabodata fra flere noder for å forstå hele meshtopologien.
 

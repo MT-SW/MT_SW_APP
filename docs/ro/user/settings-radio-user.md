@@ -40,7 +40,7 @@ La **Setări → Utilizator**. Ecranul arată și **ID-ul nodului** și **Modelu
 | Setare | Descriere | Implicit |
 |---------|-------------|---------|
 | Radioamator licențiat (Ham) | Activați dacă dețineți o licență de radioamator. Activarea trece printr-o fereastră de confirmare, deoarece modul licențiat elimină cheile de criptare a canalului și trimite tot traficul în clar. Pe firmware care semnează pachetele, rezumatul adaugă că un NodeInfo semnat leagă indicativul dvs. de cheia nodului, fără să dovedească că dețineți licența, și că semnarea detectează modificările, dar nu face traficul privat și nu oprește reluarea. Pe nodul dvs., apoi, **Nume lung** devine **Indicativ** (până la 7 caractere) și apare un câmp separat, opțional, **Nume lung**, adăugat după indicativ. Prin administrarea de la distanță, câmpul rămâne **Nume lung** | Dezactivat |
-| Nume lung | Numele pe care nodul dvs. îl difuzează. Până la 24 de octeți pe firmware 2.8 sau mai nou și 39 pe firmware mai vechi. Ca să redenumiți un alt nod doar pe acest dispozitiv, vezi [Nume afișate](nodes#display-names) | Setat de firmware |
+| Nume lung | Numele pe care nodul dvs. îl difuzează. Până la 24 de octeți pe firmware 2.8 sau mai nou și 39 pe firmware mai vechi. Ca să redenumiți un alt nod doar pe acest dispozitiv, vezi [Nume afișate](nodes#nume-afișate) | Setat de firmware |
 | Nume scurt | Până la patru caractere | Setat de firmware |
 | Mesaj de stare | O stare scurtă, publică, cu text liber, pe care alte noduri o afișează lângă nodul dvs., până la 80 de octeți, ștearsă cu **✕** din câmp. Nodul o difuzează în mesh când o schimbați și din nou la fiecare 12 ore. Necesită firmware 2.7.20 sau mai nou și lipsește în rest | Gol |
 | Nu se poate trimite mesaj | Marchează nodul ca nemonitorizat sau de infrastructură, unul căruia nimeni nu ar trebui să-i trimită mesaje. Această aplicație îl arată cu o pictogramă în lista nodurilor. Pentru a-l schimba este necesar firmware 2.6.9 sau mai nou | Dezactivat |
@@ -84,13 +84,13 @@ La **Setări → LoRa**. Aceste setări decid unde și cum transmite nodul. Regi
 | OK pentru MQTT | Permite ca pachetele dvs. să fie retransmise către MQTT de către gateway-uri | Dezactivat |
 | Suprascrie ciclul de utilizare | Ignoră limita ciclului de utilizare a regiunii. Ilegal în majoritatea regiunilor; activați-l doar acolo unde licența dvs. o permite | Dezactivat |
 | Ventilatorul PA dezactivat | Oprește ventilatorul amplificatorului de putere. Apare doar pe hardware care are unul | Dezactivat |
-| Presetări | Compromisul dintre viteză și rază, listat cu numele complet, de exemplu **Long Range - Fast**. Vezi [Presetările modemului](#modem-presets) | Long Fast. Când un nod cu firmware 2.8 sau mai nou este setat prima dată la regiunea Statele Unite, aplicația alege Long Turbo |
+| Presetări | Compromisul dintre viteză și rază, listat cu numele complet, de exemplu **Long Range - Fast**. Vezi [Presetările modemului](#presetările-modemului) | Long Fast. Când un nod cu firmware 2.8 sau mai nou este setat prima dată la regiunea Statele Unite, aplicația alege Long Turbo |
 | Regiune | Regiunea de reglementare pentru benzile de frecvență. Trebuie setată înainte de transmitere. Pe firmware 2.8 sau mai nou, prima regiune setată creează și cheia de identitate a nodului și îi dă un număr de nod nou | Nesetată (trebuie configurată) |
 | Câștig RX amplificat | Câștig suplimentar la recepție pe radiourile SX126x; consumă puțin curent | Pornit |
 | Factor de împrăștiere | Doar în modul manual: de la 5 la 12. Un număr mai mare acoperă mai mult, dar mai lent. Pe radiourile SX127x (RF95) firmware-ul nu acceptă 5 sau 6 și folosește 11 în schimb | Din preset |
 | Transmisie activată | Dezactivarea face nodul doar de recepție | Pornit |
 | Putere de transmisie | În dBm. 0 folosește cea mai mare putere legală în regiune, ceea ce se potrivește majorității nodurilor | 0 (maximul regiunii) |
-| Mod transparent | Transformă nodul într-un modem LoRa brut pentru un alt program, cum este meshtasticd. Aplicația cere confirmare înainte de activare, deoarece mesajele, pozițiile, actualizările nodurilor și administrarea de la distanță încetează să funcționeze din aplicație cât timp este pornit. Îl puteți schimba doar pe nodul la care sunteți conectat; un nod de la distanță care îl are pornit se arată doar pentru citire, deoarece administrarea de la distanță nu ajunge la un nod în mod transparent. Firmware-ul care nu îl acceptă ignoră setarea, iar salvarea o spune. Vezi [Modul transparent](connections#transparent-mode) | Dezactivat |
+| Mod transparent | Transformă nodul într-un modem LoRa brut pentru un alt program, cum este meshtasticd. Aplicația cere confirmare înainte de activare, deoarece mesajele, pozițiile, actualizările nodurilor și administrarea de la distanță încetează să funcționeze din aplicație cât timp este pornit. Îl puteți schimba doar pe nodul la care sunteți conectat; un nod de la distanță care îl are pornit se arată doar pentru citire, deoarece administrarea de la distanță nu ajunge la un nod în mod transparent. Firmware-ul care nu îl acceptă ignoră setarea, iar salvarea o spune. Vezi [Modul transparent](connections#mod-transparent) | Dezactivat |
 | Folosește presetul | Dezactivați-l ca să setați manual **Factorul de împrăștiere**, **Rata de codare** și **Lățimea de bandă**, în loc să le luați din presetul modemului | Pornit |
 
 Lista presetărilor este filtrată și după ce permite legal regiunea dvs., deci un preset permis într-o regiune nu apare în alta. Schimbarea regiunii poate face deci presetul actual ilegal — aplicația îl repară pentru dvs., trecând la implicitul regiunii, în loc să lase o setare nefolosibilă. Lista regiunilor în sine este filtrată după ce acceptă firmware-ul dvs., deci regiunile adăugate în 2.8 apar doar pe 2.8 sau mai nou, alături de regiunea pe care nodul o are deja setată.
@@ -142,7 +142,7 @@ Presetul modemului controlează compromisul fundamental dintre **rază** și **d
 
 Toate nodurile de pe același canal trebuie să folosească același preset al modemului. Nodurile cu presetări diferite nu pot comunica, chiar dacă împart aceeași frecvență și aceeași cheie de criptare.
 
-Estimările de rază din tabelul [Presetările modemului](#modem-presets) presupun relief plat și antene modeste. Avantajul altitudinii (deal, acoperiș) crește mult raza efectivă. Un Router bine plasat cu Long Fast poate adesea să depășească un nod de la sol cu Long Slow.
+Estimările de rază din tabelul [Presetările modemului](#presetările-modemului) presupun relief plat și antene modeste. Avantajul altitudinii (deal, acoperiș) crește mult raza efectivă. Un Router bine plasat cu Long Fast poate adesea să depășească un nod de la sol cu Long Slow.
 
 ## Configurația afișajului
 

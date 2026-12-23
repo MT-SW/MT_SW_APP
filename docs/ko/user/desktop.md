@@ -144,7 +144,7 @@ cd Meshtastic-Android
 ## 알려진 제한 사항
 
 - 데스크톱에서는 오프라인 기본 지도 내려받기와 로컬 `.mbtiles` 아카이브를 사용할 수 없습니다. 오프라인 지형은 사용할 수 있습니다. [지도 및 웨이포인트](map-and-waypoints)를 참고하세요.
-- `.kml`/`.kmz`/GeoJSON 레이어 가져오기는 작동합니다. 자세한 내용은 [지도 및 웨이포인트](map-and-waypoints#map-layers)를 참고하세요. 사용자 네트워크 타일 출처도 작동합니다. 자세한 내용은 [지도 및 웨이포인트](map-and-waypoints#adding-your-own-tile-source)를 참고하세요.
+- `.kml`/`.kmz`/GeoJSON 레이어 가져오기는 작동합니다. 자세한 내용은 [지도 및 웨이포인트](map-and-waypoints#지도-레이어)를 참고하세요. 사용자 네트워크 타일 출처도 작동합니다. 자세한 내용은 [지도 및 웨이포인트](map-and-waypoints#나만의-타일-출처-추가하기)를 참고하세요.
 - nRF52/RP2040 공장 초기화와 부트로더 업그레이드를 포함한 USB 점검 절차는 Android에서만 가능하며, 데스크톱 앱은 이를 제공하지 않습니다. 대신 [웹 플래셔](https://flasher.meshtastic.org)를 사용하세요
 - 위젯이나 특정 알림 채널과 같은 일부 Android 전용 기능은 사용할 수 없습니다
 - 사양이 낮은 하드웨어에서 Compose Desktop을 실행하면 성능이 달라질 수 있습니다. 앱은 힙 메모리로 컴퓨터 RAM의 최대 90%까지 쓸 수 있습니다(AI 도우미의 모델과 지도에 공간이 필요합니다). JVM은 실제로 쓰는 만큼만 가져갑니다

@@ -44,7 +44,7 @@ Ein Gateway-Knoten mit Internetzugang (WLAN oder Ethernet) veröffentlicht Mesh-
 | **Benutzername** | Anmeldung am Broker | meshdev |
 | **Passwort** | Anmeldung am Broker | large4cats |
 | **Verschlüsselung aktiviert** | Veröffentlichte Pakete bleiben mit dem Kanalschlüssel verschlüsselt | Aktiviert |
-| **JSON-Ausgabe aktiviert** | Nur sichtbar für einen Knoten mit einer Firmware älter als 2.8 oder solange die Einstellung noch an ist. Siehe [Nachrichtenformate](#message-formats) | Deaktiviert |
+| **JSON-Ausgabe aktiviert** | Nur sichtbar für einen Knoten mit einer Firmware älter als 2.8 oder solange die Einstellung noch an ist. Siehe [Nachrichtenformate](#nachrichtenformate) | Deaktiviert |
 | **TLS aktiviert** | Gesicherte Verbindung zum Broker | Deaktiviert |
 | **Root-Thema** | Basisthema für Nachrichten. Buchstaben aller Schriften sind erlaubt. Ein leeres Feld verwendet den Firmware-Standard | `msh`, das der Knoten zu `msh/<REGION>` umschreibt, sobald du eine Region setzt, während er den öffentlichen Broker verwendet |
 | **MQTT-Client-Proxy** | MQTT über die verbundene App weiterleiten | Deaktiviert |

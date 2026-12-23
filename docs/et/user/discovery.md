@@ -178,7 +178,7 @@ Kui see on lubatud ja edastatakse LoRa kaudu, edastab sinu sõlm perioodiliselt 
 
 #### Naabriandmete vaatamine
 
-- Ava sõlme üksikasjade ekraan ja leia jaotisest **Telemeetria** **Naabriinfo**. Rida ilmub, kui rakendus on sellelt sõlmelt naabriloendi saanud või kui naabriinfo moodul on sinu ühendatud sõlmel sees. Selle päringunupp palub sõlmelt värsket loendit ja ilmub ainult siis, kui sinu ühendatud sõlmel on moodul sees, sest püsivara eemaldab naabriinfo sõlmelt, millel see on väljas. Selle logi nupp avab sõlme [naabriinfo logi](node-metrics#neighbor-info).
+- Ava sõlme üksikasjade ekraan ja leia jaotisest **Telemeetria** **Naabriinfo**. Rida ilmub, kui rakendus on sellelt sõlmelt naabriloendi saanud või kui naabriinfo moodul on sinu ühendatud sõlmel sees. Selle päringunupp palub sõlmelt värsket loendit ja ilmub ainult siis, kui sinu ühendatud sõlmel on moodul sees, sest püsivara eemaldab naabriinfo sõlmelt, millel see on väljas. Selle logi nupp avab sõlme [naabriinfo logi](node-metrics#naabriinfo).
 - Iga naabri kirjes on näidatud otse kuuldud sõlm ja selle signaali kvaliteet.
 - Ühenda mitme sõlme naabriandmed, et mõista kogu kärgvõrgu topoloogiat.
 

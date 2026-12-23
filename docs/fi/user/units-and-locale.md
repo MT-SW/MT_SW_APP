@@ -139,9 +139,9 @@ Oletusarvoisesti sovellus käyttää laitteesi asetuksia, ja mittausjärjestelm�
 
 On Android 16+, the system-wide **Measurement system** preference overrides the region for distance, speed, and the other measurements — but not for temperature. Temperature is resolved separately, and on Android 14+ you override it on its own under **Regional preferences → Temperature**.
 
-Kaikki englanninkieliset alueet eivät käytä täysin metristä järjestelmää. **English (United Kingdom)** käyttää etäisyyksissä maileja ja korkeuksissa jalkoja, joten radioluettelossa näkyvät mailit ja korkeus jaloissa. Jos haluat käyttää metrijärjestelmää, valitse sovelluksen **Yksiköt**-asetukseksi **Metrinen** (katso [Yksiköiden ohittaminen sovelluksessa](#overriding-the-units-in-the-app)) tai valitse täysin metrijärjestelmää käyttävä alue, kuten English (Canada), English (Ireland) tai English (New Zealand).
+Kaikki englanninkieliset alueet eivät käytä täysin metristä järjestelmää. **English (United Kingdom)** käyttää etäisyyksissä maileja ja korkeuksissa jalkoja, joten radioluettelossa näkyvät mailit ja korkeus jaloissa. Jos haluat käyttää metrijärjestelmää, valitse sovelluksen **Yksiköt**-asetukseksi **Metrinen** (katso [Yksiköiden ohittaminen sovelluksessa](#sovelluksen-yksiköiden-ohittaminen)) tai valitse täysin metrijärjestelmää käyttävä alue, kuten English (Canada), English (Ireland) tai English (New Zealand).
 
-Joissakin puhelimissa **Alueasetukset** -valikkoa ei ole lainkaan, vaan tarjolla on vain English (United States). Näillä laitteilla käytä sovelluksen **Yksiköt**-asetusta (katso [Yksiköiden ohittaminen sovelluksessa](#overriding-the-units-in-the-app)).
+Joissakin puhelimissa **Alueasetukset** -valikkoa ei ole lainkaan, vaan tarjolla on vain English (United States). Näillä laitteilla käytä sovelluksen **Yksiköt**-asetusta (katso [Yksiköiden ohittaminen sovelluksessa](#sovelluksen-yksiköiden-ohittaminen)).
 
 ### Sovelluksen yksiköiden ohittaminen
 

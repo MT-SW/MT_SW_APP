@@ -20,7 +20,7 @@ A Csomópontok képernyő felsorolja a meshen látható összes csomópontot.
 ## Csomópontlista
 
 A csomópontlista minden csomópontot megmutat, amelyet a csomópontod hallott, többek között:
-- **Csomópont neve** — a csomópont hosszú neve, vagy az a név, amelyet te adtál neki (lásd: [Megjelenített nevek](#display-names))
+- **Csomópont neve** — a csomópont hosszú neve, vagy az a név, amelyet te adtál neki (lásd: [Megjelenített nevek](#megjelenített-nevek))
 - **Rövid név** — 4 karakteres azonosító
 - **Jelminőség** — SNR, RSSI és egy minőségi szó, csak azoknál a csomópontoknál, amelyeket a csomópontod közvetlenül hallott. A Teljes elrendezésben az átjátszón keresztül elért csomópont helyette az ugrásszámát mutatja; a csak MQTT-n hallott csomópont egyiket sem
 - **Utoljára hallva** — az utolsó kommunikáció óta eltelt idő
@@ -155,12 +155,12 @@ A csomóponttáblából a következőket teheted:
 - **Koppints** egy csomópontra, hogy megnézd a részletek oldalát
 - **Koppints és tartsd lenyomva** a gyors műveletekhez:
   - **Üzenet**, közvetlen üzenet megnyitásához
-  - **Megjelenített név beállítása**, hogy helyi [nevet](#display-names) adj a csomópontnak
+  - **Megjelenített név beállítása**, hogy helyi [nevet](#megjelenített-nevek) adj a csomópontnak
   - **Hozzáadás a kedvencekhez** vagy **Eltávolítás a kedvencekből**
   - **Értesítések némítása** vagy **Némítás feloldása**, csak akkor látszik, ha a saját csomópontod 2.7.18-as vagy újabb firmware-t jelentett
   - **Útvonal követése**, amely így olvasható: **Útvonal követése ennyi után: N s**, és minden útvonalkérés után 10 másodpercig nem használható
   - **Iránytű megnyitása**, pozícióval rendelkező csomópontnál
-  - **Mesh-nézet megnyitása**, pozícióval rendelkező csomópontnál, olyan telefonon, amely támogatja az [AR mesh-nézetet](map-and-waypoints#ar-mesh-view)
+  - **Mesh-nézet megnyitása**, pozícióval rendelkező csomópontnál, olyan telefonon, amely támogatja az [AR mesh-nézetet](map-and-waypoints#ar-mesh-nézet)
   - **Figyelmen kívül hagyás** vagy **Eltávolítás a figyelmen kívül hagyottak közül**
   - **Eltávolítás**
 
@@ -170,7 +170,7 @@ Ha ehelyett a **saját csomópontodon** koppintasz és tartod lenyomva, saját m
 
 - **Állapot frissítése** megnyitja a Felhasználói beállítások képernyőt, a kurzor már az Állapotüzenet mezőben van. Ehhez 2.7.20-as vagy újabb firmware kell, benne az Állapotüzenet modullal. A mezőről lásd: [Beállítások — Eszköz és felhasználó](settings-radio-user).
 - **Név szerkesztése** megnyitja a [Beállítások — Eszköz és felhasználó](settings-radio-user) képernyőt, ahol megváltoztathatod azt a nevet, amelyet a csomópontod mindenkinek sugároz.
-- **Kapcsolat megosztása** megnyitja a [kapcsolat-párbeszédablakot](#sharing-a-contact), 2.6.8-as vagy újabb firmware-en.
+- **Kapcsolat megosztása** megnyitja a [kapcsolat-párbeszédablakot](#kapcsolat-megosztása), 2.6.8-as vagy újabb firmware-en.
 
 ## Kapcsolat megosztása
 

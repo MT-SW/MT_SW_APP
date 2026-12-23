@@ -236,7 +236,7 @@ Emberszámláló Wi-Fi és BLE próbakérések alapján. A közeli eszközöket 
 
 ### Állapotüzenet modul
 
-Az állapotüzenetnek nincs modulképernyője. A csomópont többi azonosítójával együtt szerkesztheted, a [Beállítások — Eszköz és felhasználó](settings-radio-user#user-profile) oldalon.
+Az állapotüzenetnek nincs modulképernyője. A csomópont többi azonosítójával együtt szerkesztheted, a [Beállítások — Eszköz és felhasználó](settings-radio-user#felhasználói-profil) oldalon.
 
 ### Mesh Beacon modul
 

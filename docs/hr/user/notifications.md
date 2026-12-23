@@ -39,15 +39,15 @@ Na iPhoneu/iPadu ovaj redak se zove **Obavijesti (u postavkama iPhonea)** i otva
 
 Prema zadanom, izravne poruke, upozorenja i obavijesti s vašeg čvora iskaču na zaslonu, pozivnice u mesh mrežu i obavijest usluge stižu bez zvuka, a ostale proizvode zvuk. Android zadržava sve što promijenite na kategoriji, a aplikacija to ne može vratiti.
 
-Obavijesti o upozorenjima puštaju alarmni zvuk. Da ih pusti kroz način Ne ometaj, otvorite kategoriju i dopustite joj da nadjača način Ne ometaj; to je korak koji [Početak rada](onboarding#critical-alerts-permission) nudi tijekom postavljanja.
+Obavijesti o upozorenjima puštaju alarmni zvuk. Da ih pusti kroz način Ne ometaj, otvorite kategoriju i dopustite joj da nadjača način Ne ometaj; to je korak koji [Početak rada](onboarding#dopuštenje-za-kritična-upozorenja) nudi tijekom postavljanja.
 
 Nove čvorove dijele jednu obavijest, koja ih broji i navodi pet najnovijih. Oglašava se najviše jednom svakih 15 minuta, a između toga se osvježava bez zvuka.
 
-Obavijest usluge ostaje u sjeni dok je MT_SW povezan u pozadini. Prikazuje stanje veze, a također napredak dok traje ažuriranje firmvera ili skeniranje unaprijed postavki. Na Androidu 16 i novijem možete je pretvoriti u [prilagodljivu obavijest](connections#adaptive-notifications) koja u statusnoj traci prikazuje vašu mesh mrežu ili jedan čvor.
+Obavijest usluge ostaje u sjeni dok je MT_SW povezan u pozadini. Prikazuje stanje veze, a također napredak dok traje ažuriranje firmvera ili skeniranje unaprijed postavki. Na Androidu 16 i novijem možete je pretvoriti u [prilagodljivu obavijest](connections#prilagodljive-obavijesti) koja u statusnoj traci prikazuje vašu mesh mrežu ili jedan čvor.
 
 Na televizoru aplikacija se odspaja od čvora kad ga napustite, nakon što završi ažuriranje firmvera ili skeniranje unaprijed postavki, i ponovno se povezuje kad je ponovno otvorite.
 
-> ℹ️ **Napomena:** Aplikacija za računalo nema kategorije obavijesti. Umjesto toga uključuje i isključuje obavijesti iz vlastitih postavki, opisanih u [Postavke obavijesti](desktop#notification-preferences).
+> ℹ️ **Napomena:** Aplikacija za računalo nema kategorije obavijesti. Umjesto toga uključuje i isključuje obavijesti iz vlastitih postavki, opisanih u [Postavke obavijesti](desktop#postavke-obavijesti).
 
 ## Kad vas poruka obavijesti
 
@@ -67,7 +67,7 @@ Obavijest o poruci ima tri radnje:
 - **Označi kao pročitano** briše broj nepročitanih u razgovoru i zatvara obavijest.
 - **👍** reagira na najnoviju poruku palcem gore.
 
-Na Androidu 11 i novijem obavijest o poruci može se otvoriti i kao plutajući balončić, opisan u [Balončići razgovora](messages-and-channels#conversation-bubbles).
+Na Androidu 11 i novijem obavijest o poruci može se otvoriti i kao plutajući balončić, opisan u [Balončići razgovora](messages-and-channels#balončići-razgovora).
 
 ## Na satu
 

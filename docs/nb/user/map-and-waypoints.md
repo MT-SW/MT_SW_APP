@@ -20,7 +20,7 @@ aliases:
 
 Kartskjermen viser de geografiske posisjonene til nodene i mesh-nettet ditt, sammen med delte veipunkter.
 
-I nettappen kjører kartet, nodekartene, sporene, traceroute-kartet og oppdagelseskartet på MapLibre, og [Site Planner](#site-planner) og [kartlag](#map-layers) fungerer der også. Importerte filer og dekningsestimater varer til du laster inn siden på nytt eller lukker nettleserfanen, og `.kmz`-filer kan ikke importeres. Frakoblede kart og terrengnedlastinger finnes bare i Android- og skrivebordsappene.
+I nettappen kjører kartet, nodekartene, sporene, traceroute-kartet og oppdagelseskartet på MapLibre, og [Site Planner](#site-planner) og [kartlag](#kartlag) fungerer der også. Importerte filer og dekningsestimater varer til du laster inn siden på nytt eller lukker nettleserfanen, og `.kmz`-filer kan ikke importeres. Frakoblede kart og terrengnedlastinger finnes bare i Android- og skrivebordsappene.
 
 ## Kartvisning
 
@@ -60,7 +60,7 @@ Trykk på knappen for mesh-visning (**Åpne mesh-visning**) blant kartknappene, 
 - **Trykk og hold** på en node eller et veipunkt for å finne det. Visningen sier hvor mye du skal dreie og vippe, telefonen tikker etter hvert som du nærmer deg, og den pulserer en gang når du er på målet.
 - En node hvis posisjonsusikkerhet dekker din egen plass har ingen meningsfull retning, så den havner på radaren nederst i stedet. Pek telefonen ned for å forstørre radaren.
 - Geografiske gjerder rundt veipunkter tegnes opp, og visningen sier fra når du er innenfor ett.
-- [Signalmålingsøkter](#signal-survey) som vises på kartet, tegnes på bakken rundt deg, i samme farger, ut til omtrent 300 m. Mens en måling tas opp, sier visningen det med antall målinger, så du kan gå en rute og se dekningen fylles inn.
+- [Signalmålingsøkter](#signalmåling) som vises på kartet, tegnes på bakken rundt deg, i samme farger, ut til omtrent 300 m. Mens en måling tas opp, sier visningen det med antall målinger, så du kan gå en rute og se dekningen fylles inn.
 
 Når telefonens posisjon ikke har høyde, står mål på linje med deg, og visningen sier at høyden er omtrentlig. Uten kameratilgang, eller når telefonen er for varm, fortsetter visningen som et kompass.
 
@@ -88,7 +88,7 @@ Veipunkter kringkastes alltid til hele mesh-nettet på hovedkanalen. Til forskje
 | Ikon | Synlig markør-emoji på kartet |
 | Låst | Hvis det er låst, kan bare skaperen redigere eller slette det |
 | Utløp | Valgfri dato og klokkeslett for automatisk fjerning |
-| Geografisk gjerde | Valgfritt område for varsel ved inn- og utgang — se [Geografiske gjerder for veipunkter](#waypoint-geofences) |
+| Geografisk gjerde | Valgfritt område for varsel ved inn- og utgang — se [Geografiske gjerder for veipunkter](#geografiske-gjerder-for-veipunkter) |
 
 ### Utløp for veipunkter
 
@@ -143,7 +143,7 @@ Hver gang du slår på **Ta opp** starter en ny økt, og når du slår den av, a
 - **Farger** vurderer rutens beste SNR mot modem-presetet økten ble tatt opp på, den samme vurderingen som signalmåleren bruker: grønn er god, gul er grei, oransje er dårlig, og rød er for svak til å stole på. Se [Slik fungerer signalmåleren](signal-meter).
 - **Trykk på en rute** for å se SNR og RSSI, hvor mange målinger den har, hvor mange noder som ble hørt der, og når den siste kom. Linjer går fra ruten til hver node som ble hørt der direkte, i fargen til nodens signal, slik at du ser hvilken node som dekker hvilken gate. En linje ender der noden rapporterer sin posisjon, med den nøyaktigheten den deler; en node som ikke deler noen posisjon får ingen linje.
 - **Vis som varmekart** bytter rutene ut med en jevn glød i de samme fargene. Hver farge gløder der ruten gikk gjennom ruter med den vurderingen, så et sted du sto lenge, gløder ikke sterkere enn et du kjørte forbi. Ruter kan ikke trykkes på mens varmekartet vises.
-- **I [mesh-visningen i AR](#ar-mesh-view)** tegnes de synlige øktene på bakken rundt deg.
+- **I [mesh-visningen i AR](#mesh-visning-i-ar)** tegnes de synlige øktene på bakken rundt deg.
 - **Økter** listes under bryteren, nyeste først. Øyet viser eller skjuler en økt på kartet, nedlastingsknappen eksporterer målingene som CSV til en fil du velger, og søppelbøtta sletter den.
 
 Opptak er av til du slår det på, og forblir på til du slår det av eller appen avsluttes, så det bruker posisjon mens appen kjører i bakgrunnen. Målinger lagres per radio. De blir på enheten din med mindre du eksporterer dem, og de er med i en databasesikkerhetskopi. En måling plasseres der radioen står: av radioens egen GPS så lenge dens siste posisjon er under 15 sekunder gammel, ellers av telefonens posisjon hvis den er under 15 sekunder gammel og nøyaktig innen 50 m, eller ikke oppgir nøyaktighet i det hele tatt. En radio med fast posisjon, eller en GPS som melder at den står stille, plasseres på den posisjonen. For en radio tilkoblet over nettverk brukes telefonens posisjon bare mens radioen ikke rapporterer en posisjon selv, siden radioen kan stå et annet sted. Uten noen av dem logges ingenting; linjen under **Ta opp** sier hva som mangler, med en knapp for å gi tilgang eller åpne posisjonsinnstillingene. Opptaket pauses også mens ingen radio er tilkoblet og de første 15 sekundene etter tilkobling. Signalmåling fungerer på Android, iPhone/iPad og skrivebord. En datamaskin har ingen egen posisjon, så den bruker bare GPS-posisjonen til den tilkoblede radioen; til radioen har rapportert en, sier linjen under **Ta opp** at den venter på den.

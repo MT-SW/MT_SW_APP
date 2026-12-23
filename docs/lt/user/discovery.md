@@ -178,7 +178,7 @@ Kaimynų informacijos modulis leidžia kiekvienam mazgui transliuoti sąrašą m
 
 #### Kaimynų duomenų peržiūra
 
-- Atverkite mazgo informacijos ekraną ir skiltyje **Telemetrija** raskite **Kaimynų informacija**. Eilutė atsiranda, kai programa gavo to mazgo kaimynų sąrašą, arba kol Kaimynų informacijos modulis įjungtas jūsų prijungtam mazgui. Jos užklausos mygtukas prašo mazgo naujo sąrašo ir rodomas tik tada, kai jūsų prijungtas mazgas turi įjungtą modulį, nes programinė įranga išmeta kaimynų informaciją iš mazgo, kuriame modulis išjungtas. Jos žurnalo mygtukas atveria mazgo [Kaimynų informacijos žurnalą](node-metrics#neighbor-info).
+- Atverkite mazgo informacijos ekraną ir skiltyje **Telemetrija** raskite **Kaimynų informacija**. Eilutė atsiranda, kai programa gavo to mazgo kaimynų sąrašą, arba kol Kaimynų informacijos modulis įjungtas jūsų prijungtam mazgui. Jos užklausos mygtukas prašo mazgo naujo sąrašo ir rodomas tik tada, kai jūsų prijungtas mazgas turi įjungtą modulį, nes programinė įranga išmeta kaimynų informaciją iš mazgo, kuriame modulis išjungtas. Jos žurnalo mygtukas atveria mazgo [Kaimynų informacijos žurnalą](node-metrics#kaimynų-informacija).
 - Kiekvienas kaimynų įrašas rodo tiesiogiai girdėtą mazgą ir jo signalo kokybę.
 - Sujunkite kelių mazgų kaimynų duomenis, kad suprastumėte visą mesh tinklo topologiją.
 

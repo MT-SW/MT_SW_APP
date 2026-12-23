@@ -39,15 +39,15 @@ Na iPhone/iPad se ta vrstica imenuje **Obvestila (v nastavitvah iPhone)** in odp
 
 Privzeto se neposredna sporočila, opozorila in obvestila od vašega vozlišča prikažejo na zaslonu, vabila v mesh in storitveno obvestilo pridejo brez zvoka, ostale pa zvenijo. Android ohrani, kar spremenite pri kategoriji, aplikacija pa tega ne more povrniti.
 
-Obvestila o opozorilih predvajajo alarmni zvok. Če jih želite spustiti skozi način Ne moti, odprite kategorijo in dovolite prekrivanje načina Ne moti, to je korak, ki ga med nastavitvijo ponudi [Začetek](onboarding#critical-alerts-permission).
+Obvestila o opozorilih predvajajo alarmni zvok. Če jih želite spustiti skozi način Ne moti, odprite kategorijo in dovolite prekrivanje načina Ne moti, to je korak, ki ga med nastavitvijo ponudi [Začetek](onboarding#dovoljenje-za-kritična-opozorila).
 
 Nova vozlišča delijo eno obvestilo, ki jih šteje in navede pet najnovejših. Opozori največ enkrat na 15 minut, vmes pa se posodablja brez zvoka.
 
-Storitveno obvestilo ostane v senci, medtem ko je MT_SW povezan v ozadju. Prikaže stanje povezave in tudi napredek med posodobitvijo firmwarea ali iskanjem prednastavitve. Na Androidu 16 in novejših ga lahko spremenite v [prilagodljivo obvestilo](connections#adaptive-notifications), ki v vrstici stanja prikaže vaš mesh ali eno vozlišče.
+Storitveno obvestilo ostane v senci, medtem ko je MT_SW povezan v ozadju. Prikaže stanje povezave in tudi napredek med posodobitvijo firmwarea ali iskanjem prednastavitve. Na Androidu 16 in novejših ga lahko spremenite v [prilagodljivo obvestilo](connections#prilagodljiva-obvestila), ki v vrstici stanja prikaže vaš mesh ali eno vozlišče.
 
 Na televizorju aplikacija ob odhodu prekine povezavo z vozliščem, ko je končana morebitna posodobitev firmwarea ali iskanje prednastavitve, in se znova poveže, ko jo spet odprete.
 
-> ℹ️ **Opomba:** Namizna aplikacija nima kategorij obvestil. Obvestila preklaplja iz svojih nastavitev, opisanih v [Nastavitve obvestil](desktop#notification-preferences).
+> ℹ️ **Opomba:** Namizna aplikacija nima kategorij obvestil. Obvestila preklaplja iz svojih nastavitev, opisanih v [Nastavitve obvestil](desktop#nastavitve-obvestil).
 
 ## Kdaj vas sporočilo obvesti
 
@@ -67,7 +67,7 @@ Obvestilo o sporočilu ima tri dejanja:
 - **Označi kot prebrano** počisti število neprebranih v pogovoru in odstrani obvestilo.
 - **👍** odzove se na najnovejše sporočilo s palcem gor.
 
-Na Androidu 11 in novejšem se obvestilo o sporočilu lahko odpre tudi kot lebdeči balonček, opisan v [Balončki pogovorov](messages-and-channels#conversation-bubbles).
+Na Androidu 11 in novejšem se obvestilo o sporočilu lahko odpre tudi kot lebdeči balonček, opisan v [Balončki pogovorov](messages-and-channels#mehurčki-pogovorov).
 
 ## Na uri
 

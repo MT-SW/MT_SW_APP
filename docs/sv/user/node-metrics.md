@@ -194,7 +194,7 @@ Diagramknappen på raden **Position** öppnar nodens positionshistorik: dess sp�
 
 ## Grannhämtning
 
-Visar vilka noder en given nod direkt kan höra, användbart för att förstå meshets topologi. Raden **Grannhämtning** visas när nodens grannlista har nått appen, eller medan modulen är på för din anslutna nod. Dess logg visar antalet grannar och medel-SNR för varje rapport, och listar varje rapport och varje begäran som inte fick något svar. Se [Lokal meshupptäckt](discovery#neighbor-info) för hur du slår på modulen.
+Visar vilka noder en given nod direkt kan höra, användbart för att förstå meshets topologi. Raden **Grannhämtning** visas när nodens grannlista har nått appen, eller medan modulen är på för din anslutna nod. Dess logg visar antalet grannar och medel-SNR för varje rapport, och listar varje rapport och varje begäran som inte fick något svar. Se [Lokal meshupptäckt](discovery#grannhämtning) för hur du slår på modulen.
 
 ## Värdmätvärden
 

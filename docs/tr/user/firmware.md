@@ -196,7 +196,7 @@ Başlamadan önce USB kablosunu çıkarın. Kablo takılıyken yeni önyükleyic
 
 Uygulama yeni önyükleyiciyi Bluetooth üzerinden gönderir, sonra kendi dosyanızı ya da resmi sürümü yükler; çünkü önyükleyiciyi yazmak onu siler. Tüm yükseltme yaklaşık 10 dakika sürer. Sonrasında **Önyükleyici** satırı en son sürümü gösterir.
 
-Yazmadan önce uygulama indirmeyi doğrular ve önyükleyicideki kart adını okur. Paket doğrulamayı geçemezse hiçbir şey yazılmaz. Bluetooth üzerinden yükseltme yalnızca Legacy DFU kullanan bir önyükleyicide çalışır. Başka her önyükleyicide güncelleme, hiçbir şey yazılmadan durur ve uygulama düğümü firmware'ine döndürmeye çalışır. Düğüm güncelleme modunda kalırsa bkz. [Güncelleme takıldı](#update-stuck). Önyükleyici farklı bir kart adı ya da hiç ad bildirirse hiçbir şey yazılmaz ve düğüm firmware'ine yeniden başlar.
+Yazmadan önce uygulama indirmeyi doğrular ve önyükleyicideki kart adını okur. Paket doğrulamayı geçemezse hiçbir şey yazılmaz. Bluetooth üzerinden yükseltme yalnızca Legacy DFU kullanan bir önyükleyicide çalışır. Başka her önyükleyicide güncelleme, hiçbir şey yazılmadan durur ve uygulama düğümü firmware'ine döndürmeye çalışır. Düğüm güncelleme modunda kalırsa bkz. [Güncelleme takıldı](#güncelleme-takıldı). Önyükleyici farklı bir kart adı ya da hiç ad bildirirse hiçbir şey yazılmaz ve düğüm firmware'ine yeniden başlar.
 
 Önyükleyici yazıldıktan sonra Bluetooth üzerinden geri dönmeyen bir düğüm iki yoldan biriyle tamamlanabilir: güncelleme sürücüsünden USB ile firmware'i yükleyin ya da düğümün fişini çekip sıfırlayın ve **Bağlan** sekmesindeki **Firmware güncellemesini sürdür** seçeneğini kullanın.
 

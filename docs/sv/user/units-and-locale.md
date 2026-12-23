@@ -139,9 +139,9 @@ Som standard följer appen din enhet, och ditt måttsystem (metriskt eller imper
 
 På Android 16+ åsidosätter den systemomfattande inställningen **Måttsystem** regionen för avstånd, hastighet och de övriga mått — men inte för temperatur. Temperaturen hanteras separat, och på Android 14+ åsidosätter du den själv under **Regionala inställningar → Temperatur**.
 
-Inte alla engelska regioner är helt metriska. **Engelska (Storbritannien)** använder miles och fot för avstånd, så nodlistan visar miles och höjd i fot. För metriska avstånd, ställ in appens inställning **Enheter** till Metriskt (se [Åsidosätta enheterna i appen](#overriding-the-units-in-the-app)), eller välj en helt metrisk region som Engelska (Kanada), Engelska (Irland) eller Engelska (Nya Zeeland).
+Inte alla engelska regioner är helt metriska. **Engelska (Storbritannien)** använder miles och fot för avstånd, så nodlistan visar miles och höjd i fot. För metriska avstånd, ställ in appens inställning **Enheter** till Metriskt (se [Åsidosätta enheterna i appen](#åsidosätta-enheterna-i-appen)), eller välj en helt metrisk region som Engelska (Kanada), Engelska (Irland) eller Engelska (Nya Zeeland).
 
-Vissa telefoner erbjuder inte menyn **Regionala inställningar** alls och listar bara Engelska (USA). På dem, använd appens inställning **Enheter** (se [Åsidosätta enheterna i appen](#overriding-the-units-in-the-app)).
+Vissa telefoner erbjuder inte menyn **Regionala inställningar** alls och listar bara Engelska (USA). På dem, använd appens inställning **Enheter** (se [Åsidosätta enheterna i appen](#åsidosätta-enheterna-i-appen)).
 
 ### Åsidosätta enheterna i appen
 

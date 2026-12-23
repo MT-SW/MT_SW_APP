@@ -46,7 +46,7 @@ Sensori ambientali supportati:
 | Sensore | Metrica | Note |
 |--------|--------|-------|
 | BME680 | Resistenza al gas / IAQ | Composti organici volatili |
-| PMSA003I | PM1.0, PM2.5, PM10 | Vedi [Metriche della qualità dell'aria](#air-quality-metrics) |
+| PMSA003I | PM1.0, PM2.5, PM10 | Vedi [Metriche della qualità dell'aria](#metriche-della-qualità-dellaria-air-quality-metrics) |
 | SEN55 | PM, VOC, NOx, temperatura, umidità | Sensore multiplo. I suoi indici VOC e NOx compaiono come schede e serie dei grafici |
 | SEN6x | PM, CO₂, temperatura, umidità | Il suo registro di stato viene sempre esportato; quando segnala un guasto (ventola, RH&T, gas, CO₂, HCHO o PM), i nomi dei guasti compaiono come scheda Stato del sensore e in ogni voce del registro della qualità dell'aria |
 
@@ -132,7 +132,7 @@ I nodi con sensori di particolato o di CO₂ riportano i dati sulla qualità del
 
 I sensori di CO₂ come lo SCD4x riportano anche la propria temperatura e umidità, che compaiono accanto alle letture qui sopra. A partire dalla cronologia del PM2.5 l'app ricava inoltre un valore di **AQI EPA NowCast**.
 
-La lettura della CO₂ è colorata in base alla gravità (Buona → Pesante → Scarsa → Pericolosa → Evacuare). Vedi [Metriche del nodo — Qualità dell'aria](node-metrics#air-quality-metrics) per le fasce esatte in ppm, i colori e i dettagli dell'AQI.
+La lettura della CO₂ è colorata in base alla gravità (Buona → Pesante → Scarsa → Pericolosa → Evacuare). Vedi [Metriche del nodo — Qualità dell'aria](node-metrics#metriche-della-qualità-dellaria) per le fasce esatte in ppm, i colori e i dettagli dell'AQI.
 
 I dati sulla qualità dell'aria possono essere visti come schede informative nella schermata dei dettagli del nodo, disegnati nel tempo ed esportati in CSV.
 

@@ -44,7 +44,7 @@ En gateway-nod med internetanslutning (Wi-Fi eller Ethernet) publicerar meshmedd
 | **Användarnamn** | Autentisering mot mäklaren | meshdev |
 | **Lösenord** | Autentisering mot mäklaren | large4cats |
 | **Kryptering aktiverad** | Publicerade paket är fortfarande krypterade med kanalnyckeln | Aktiverad |
-| **JSON-utdata aktiverad** | Visas endast för en nod med firmware äldre än 2.8, eller medan inställningen fortfarande är på. Se [Meddelandeformat](#message-formats) | Inaktiverad |
+| **JSON-utdata aktiverad** | Visas endast för en nod med firmware äldre än 2.8, eller medan inställningen fortfarande är på. Se [Meddelandeformat](#meddelandeformat) | Inaktiverad |
 | **TLS aktiverat** | Säker anslutning till mäklaren | Inaktiverad |
 | **Rotämne** | Basämne för meddelanden. Bokstäver i alla skriftsystem godtas. Ett tomt fält använder firmwarens standard | `msh`, som noden skriver om till `msh/<REGION>` när du anger en region medan den använder den publika mäklaren |
 | **MQTT-klientproxy** | Vidarebefordra MQTT via den anslutna appen | Inaktiverad |

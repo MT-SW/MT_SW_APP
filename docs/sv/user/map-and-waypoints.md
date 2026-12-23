@@ -20,7 +20,7 @@ aliases:
 
 Kartskärmen visar nodernas geografiska positioner i din mesh, tillsammans med delade waypoints.
 
-I webbappen fungerar kartan, nodkartor, spår, traceroute-kartan och upptäcktskartan på MapLibre, och [Site Planner](#site-planner) och [kartlager](#map-layers) fungerar där också. Importerade filer och täckningsuppskattningar gäller tills du laddar om eller stänger webbläsarfliken, och `.kmz`-filer kan inte importeras. Offlinekartor och terrängnedladdningar finns endast i Android- och skrivbordsappen.
+I webbappen fungerar kartan, nodkartor, spår, traceroute-kartan och upptäcktskartan på MapLibre, och [Site Planner](#site-planner) och [kartlager](#kartlager) fungerar där också. Importerade filer och täckningsuppskattningar gäller tills du laddar om eller stänger webbläsarfliken, och `.kmz`-filer kan inte importeras. Offlinekartor och terrängnedladdningar finns endast i Android- och skrivbordsappen.
 
 ## Kartvy
 
@@ -60,7 +60,7 @@ Tryck på meshvyknappen (**Öppna meshvy**) bland kartans knappar, bredvid plane
 - **Tryck och håll** på en nod eller waypoint för att hitta den. Vyn visar hur långt du ska vrida och luta, telefonen tickar när du närmar dig, och den pulserar när du är på målet.
 - En nod vars positionsosäkerhet täcker din egen plats har ingen meningsfull riktning, så den hamnar i stället på radarn längst ned. Peka telefonen nedåt för att förstora radarn.
 - Waypoints geofences ritas upp som kontur, och vyn säger när du är innanför en.
-- [Signalmätnings](#signal-survey)-sessioner som visas på kartan målas på marken runt dig, i samma färger, ut till ungefär 300 m. Medan en mätning spelar in säger vyn det med antalet avläsningar, så att du kan gå en rutt och se täckningen fyllas i.
+- [Signalmätnings](#signalmätning)-sessioner som visas på kartan målas på marken runt dig, i samma färger, ut till ungefär 300 m. Medan en mätning spelar in säger vyn det med antalet avläsningar, så att du kan gå en rutt och se täckningen fyllas i.
 
 När telefonens position saknar höjd står målen i nivå med dig, och vyn anger att höjden är ungefärlig. Utan kameraåtkomst, eller när telefonen är för varm, fortsätter vyn som en kompass.
 
@@ -143,7 +143,7 @@ Varje gång du slår på **Spela in** startar en ny session, och när du stänge
 - **Färger** betygsätter rutans bästa SNR mot modempresetet sessionen spelades in på, samma betyg som signalmätaren använder: grönt är bra, gult godtagbart, orange dåligt och rött för svagt för att lita på. Se [Så fungerar signalmätaren](signal-meter).
 - **Tryck på en ruta** för dess SNR och RSSI, hur många avläsningar den innehåller, hur många noder som hördes där och när den senaste kom. Linjer går från rutan till varje nod som hörts där direkt, i färgen för den nodens signal, så att du kan se vilken nod som täcker vilken gata. En linje slutar där noden rapporterar sin position, med den precision den delar; en nod som inte delar någon position får ingen linje.
 - **Visa som värmekarta** byter rutorna mot en jämn glöd i samma färger. Varje färg glöder där rutten gick genom rutor med det betyget, så en plats där du stod en stund glöder inte starkare än en du körde förbi. Rutor kan inte tryckas på medan värmekartan visas.
-- **I [AR-meshvyn](#ar-mesh-view)** målas de synliga sessionerna på marken runt dig.
+- **I [AR-meshvyn](#ar-meshvy)** målas de synliga sessionerna på marken runt dig.
 - **Sessioner** listas under omkopplaren, nyaste först. Ögat visar eller döljer en session på kartan, nedladdningsknappen exporterar dess avläsningar som CSV till en fil du väljer, och papperskorgen tar bort den.
 
 Inspelningen är av tills du slår på den, och förblir på tills du stänger av den eller appen stängs av, så den fortsätter använda platsen medan appen körs i bakgrunden. Avläsningarna sparas per radio. De stannar på din enhet om du inte exporterar dem, och de ingår i en databassäkerhetskopia. En avläsning placeras där radion är: med radions egen GPS när dess senaste fix är under 15 sekunder gammal, annars med telefonens fix om den är under 15 sekunder gammal och har en noggrannhet på 50 m, eller inte anger någon noggrannhet alls. En radio med fast position, eller en GPS som rapporterar att den står still, placeras på den positionen. För en radio som är ansluten över nätverket används telefonens plats endast medan radion inte rapporterar någon egen position, eftersom radion kan vara någon annanstans. Utan något av dessa loggas ingenting; raden under **Spela in** anger vad som saknas, med en knapp för att ge åtkomst eller öppna platsinställningarna. Inspelningen pausas också medan ingen radio är ansluten och under de första 15 sekunderna efter anslutning. Signalmätning fungerar på Android, iPhone/iPad och dator. En dator har ingen egen plats, så den använder endast GPS-positionen för den anslutna radion; tills radion har rapporterat en, säger raden under **Spela in** att den väntar på den.

@@ -145,8 +145,8 @@ cd Meshtastic-Android
 
 - 桌面端不提供离线底图下载和本地 `.mbtiles` 归档。离线地形可用，请参阅[地图与航点](map-and-waypoints)。
 - `.kml`/`.kmz`/GeoJSON 图层导入可用，请参阅
-  [地图与航点](map-and-waypoints#map-layers)。自定义网络瓦片源也可用，请参阅
-  [地图与航点](map-and-waypoints#adding-your-own-tile-source)
+  [地图与航点](map-and-waypoints#地图图层)。自定义网络瓦片源也可用，请参阅
+  [地图与航点](map-and-waypoints#添加您自己的瓦片源)
 - USB 维护流程（nRF52/RP2040 出厂擦除和引导程序升级）仅限 Android，桌面应用不提供该功能。
   请改用 [Web Flasher](https://flasher.meshtastic.org)
 - 部分 Android 专属功能（小组件、特定通知渠道）不可用

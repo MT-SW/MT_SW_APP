@@ -178,7 +178,7 @@ Une fois activé et en émission via LoRa, votre nœud diffuse périodiquement s
 
 #### Consulter les données de voisins
 
-- Ouvrez l'écran de détails d'un nœud et trouvez **Informations de voisins** dans la section **Télémétrie**. La ligne apparaît dès que l'application a reçu la liste de voisins de ce nœud, ou pendant que le module Informations de voisins est activé sur votre nœud connecté. Son bouton de demande demande au nœud une liste fraîche, et n'apparaît que lorsque votre nœud connecté a le module activé, car le firmware supprime les informations de voisins d'un nœud qui l'a désactivé. Son bouton de journal ouvre le [journal des informations de voisins](node-metrics#neighbor-info) du nœud.
+- Ouvrez l'écran de détails d'un nœud et trouvez **Informations de voisins** dans la section **Télémétrie**. La ligne apparaît dès que l'application a reçu la liste de voisins de ce nœud, ou pendant que le module Informations de voisins est activé sur votre nœud connecté. Son bouton de demande demande au nœud une liste fraîche, et n'apparaît que lorsque votre nœud connecté a le module activé, car le firmware supprime les informations de voisins d'un nœud qui l'a désactivé. Son bouton de journal ouvre le [journal des informations de voisins](node-metrics#informations-de-voisins) du nœud.
 - Chaque entrée de voisin affiche le nœud directement entendu et sa qualité de signal.
 - Combinez les données de voisins de plusieurs nœuds pour comprendre toute la topologie du mesh.
 

@@ -36,7 +36,7 @@ Alguns nós vêm com um código de ligação, impresso numa etiqueta ou mostrado
 
 Um código lido que não seja um código de ligação da mesh, ou que tenha um endereço que a aplicação não consegue usar, mostra "Este código não é um código de ligação da mesh." e não liga a nada. Um endereço de rede precisa de um anfitrião, e um endereço USB precisa de um nome de porta. Um PIN no código que não tenha seis dígitos entre 100000 e 999999 (sem zero à esquerda) é ignorado, e o emparelhamento pede-o como de costume.
 
-Para criar um código de ligação para o nó a que está ligado, toque em **Imprimir etiqueta** no cartão de ligação. Imprime uma etiqueta de ligação numa impressora de etiquetas Niimbot D110 ou B1, da mesma forma que um [contacto é impresso como crachá](nodes#printing-a-name-tag), com os nomes do nó ao lado do código, sob uma faixa LER PARA LIGAR, em todos os tamanhos de etiqueta. A linha inferior indica como a leitura liga (Bluetooth, Wi-Fi ou Ethernet, com "PIN" quando o código o contém) e acrescenta o ID do nó onde couber; o cartão da B1 tem o ID do nó numa linha própria. O botão aparece num telemóvel Android com Bluetooth, para um nó ligado por Bluetooth ou pela rede; uma ligação USB não tem código para partilhar.
+Para criar um código de ligação para o nó a que está ligado, toque em **Imprimir etiqueta** no cartão de ligação. Imprime uma etiqueta de ligação numa impressora de etiquetas Niimbot D110 ou B1, da mesma forma que um [contacto é impresso como crachá](nodes#imprimir-uma-etiqueta-de-nome), com os nomes do nó ao lado do código, sob uma faixa LER PARA LIGAR, em todos os tamanhos de etiqueta. A linha inferior indica como a leitura liga (Bluetooth, Wi-Fi ou Ethernet, com "PIN" quando o código o contém) e acrescenta o ID do nó onde couber; o cartão da B1 tem o ID do nó numa linha própria. O botão aparece num telemóvel Android com Bluetooth, para um nó ligado por Bluetooth ou pela rede; uma ligação USB não tem código para partilhar.
 
 > 🔒 **Segurança:** Quando o nó está ligado por Bluetooth e emparelha com um PIN fixo entre 100000 e 999999, o código contém esse PIN, e quem ler a etiqueta pode emparelhar com o nó. Desligue **Incluir o PIN de emparelhamento** na folha de impressão para imprimir apenas o endereço. O PIN nunca é impresso como texto, e a aplicação nunca define nem altera o PIN. Um nó ligado pela rede, ou um que emparelhe com um PIN aleatório ou sem PIN, recebe um código sem PIN.
 
@@ -176,7 +176,7 @@ Um nó sai de fábrica sem região LoRa definida, e não transmite até definir 
 1. **Região.** Pesquise na lista a região onde se encontra. A aplicação sugere a que corresponde às definições de idioma e região; confirme-a ou escolha outra. **Seguinte** fica indisponível até escolher uma região.
 2. **Predefinição.** A predefinição do modem define o alcance e a velocidade da mesh, e todos os elementos de uma mesh usam a mesma. **Guardar** escreve a região e a predefinição em conjunto. No firmware anterior à 2.8, o nó reinicia depois de guardar, e a configuração continua quando ele voltar a ligar-se.
 3. **Nome.** Introduza os nomes que as outras pessoas veem nas suas listas de nós e nos mapas. No firmware que o oferece, a página tem também uma **Mensagem de estado**. **Guardar** escreve os nomes, e **Ignorar** avança sem guardar. Os operadores com licença saltam esta página.
-4. **Mesh próximas.** Num nó com o módulo [Beacon da mesh](discovery#mesh-beacon), ative **Ouvir beacons** para receber convites de mesh próximas e, depois, toque em **Entrar** ou **Adicionar canal** numa que tenha ouvido.
+4. **Mesh próximas.** Num nó com o módulo [Beacon da mesh](discovery#baliza-da-mesh), ative **Ouvir beacons** para receber convites de mesh próximas e, depois, toque em **Entrar** ou **Adicionar canal** numa que tenha ouvido.
 
 A configuração escreve apenas no nó a que está ligado, e apenas enquanto essa ligação se mantiver. Se fechar a configuração, a aplicação não a volta a abrir sozinha para esse nó. Depois de definida a região, o cartão deixa de aparecer. O ecrã **Definições** tem uma linha para o seu próprio nó que diz **Configurar rádio** até a região estar definida e **Editar definições do rádio** depois.
 
@@ -184,7 +184,7 @@ Depois de definida a região, o separador também avisa se o nó só recebe: um 
 
 Estes cartões aparecem apenas para o nó a que está ligado, quando não está em modo gerido e as suas definições podem ser alteradas.
 
-Para mais informações, consulte [Definições — Rádio e utilizador](settings-radio-user#lora-config).
+Para mais informações, consulte [Definições — Rádio e utilizador](settings-radio-user#configuração-lora).
 
 ### Modo transparente
 

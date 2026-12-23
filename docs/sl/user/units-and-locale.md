@@ -139,9 +139,9 @@ Privzeto aplikacija sledi vaši napravi, sistem merjenja (metrični ali imperial
 
 Na Androidu 16+ sistemska nastavitev **Sistem merjenja** preglasi regijo za razdaljo, hitrost in druge meritve — razen za temperaturo. Temperatura se določi ločeno, na Androidu 14+ pa jo preglasite samo pod **Regijske nastavitve → Temperatura**.
 
-Ne sledi vsaka angleška regija popolnoma metričnemu sistemu. **Angleščina (Združeno kraljestvo)** za razdaljo uporablja milje in čevlje, zato seznam vozlišč prikaže milje, nadmorska višina pa je v čevljih. Za metrične razdalje nastavite nastavitev **Enote** v aplikaciji na Metrično (glejte [Preglasitev enot v aplikaciji](#overriding-the-units-in-the-app)) ali izberite popolnoma metrično regijo, kot so angleščina (Kanada), angleščina (Irska) ali angleščina (Nova Zelandija).
+Ne sledi vsaka angleška regija popolnoma metričnemu sistemu. **Angleščina (Združeno kraljestvo)** za razdaljo uporablja milje in čevlje, zato seznam vozlišč prikaže milje, nadmorska višina pa je v čevljih. Za metrične razdalje nastavite nastavitev **Enote** v aplikaciji na Metrično (glejte [Preglasitev enot v aplikaciji](#preglasitev-enot-v-aplikaciji)) ali izberite popolnoma metrično regijo, kot so angleščina (Kanada), angleščina (Irska) ali angleščina (Nova Zelandija).
 
-Nekateri telefoni ne ponujajo menija **Regijske nastavitve** sploh in navajajo samo angleščino (Združene države). Na teh napravah uporabite nastavitev **Enote** v aplikaciji (glejte [Preglasitev enot v aplikaciji](#overriding-the-units-in-the-app)).
+Nekateri telefoni ne ponujajo menija **Regijske nastavitve** sploh in navajajo samo angleščino (Združene države). Na teh napravah uporabite nastavitev **Enote** v aplikaciji (glejte [Preglasitev enot v aplikaciji](#preglasitev-enot-v-aplikaciji)).
 
 ### Preglasitev enot v aplikaciji
 

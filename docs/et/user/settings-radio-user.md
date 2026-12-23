@@ -40,7 +40,7 @@ Jaotises **Seaded → Kasutaja**. Ekraan näitab ka kirjutuskaitsega **Sõlme ID
 | Seade | Kirjeldus | Vaikimisi |
 |---------|-------------|---------|
 | Litsentsitud raadioamatöör (Ham) | Lülita sisse, kui sul on raadioamatööri luba. Sisselülitamine nõuab kinnitusdialoogi, sest litsentsitud režiim eemaldab kanalite krüpteerimisvõtmed ja saadab kogu liikluse lihtsa tekstina. Püsivaral, mis allkirjastab pakette, lisab kokkuvõte, et allkirjastatud sõlmeteave seob sinu kutsungi sõlme võtmega, kuid ei tõesta, et sul on luba, ning et allkirjastamine tuvastab muudatused, kuid ei muuda liiklust privaatseks ega peata taasesitust. Oma sõlmel muudab see seejärel nime **Pikk nimi** sildi **Kutsung** vastu (kuni 7 märki) ning lisab eraldi, valikulise välja **Pikk nimi**, mis lisatakse kutsungile. Kaugadministreerimisel jääb väli **Pikk nimi** | Väljas |
-| Pikk nimi | Nimi, mida sinu sõlm edastab. Kuni 24 baiti püsivaral 2.8 või uuemal ja 39 vanemal püsivaral. Teise sõlme nime muutmiseks ainult sel seadmel vaata [Kuvanimed](nodes#display-names) | Püsivara määrab |
+| Pikk nimi | Nimi, mida sinu sõlm edastab. Kuni 24 baiti püsivaral 2.8 või uuemal ja 39 vanemal püsivaral. Teise sõlme nime muutmiseks ainult sel seadmel vaata [Kuvanimed](nodes#kuvanimed) | Püsivara määrab |
 | Lühinimi | Kuni neli märki | Püsivara määrab |
 | Olekusõnum | Lühike avalik vabateksti olek, mida teised sõlmed näevad sinu sõlme kõrval; kuni 80 baiti, tühjendatakse väljal oleva **✕**-nupuga. Sõlm edastab selle kärgvõrku, kui muudad seda, ja uuesti iga 12 tunni järel. Vajab püsivara 2.7.20 või uuemat, muidu puudub | Tühi |
 | Sõnumivastuvõtmatu | Märgib sõlme jälgimata või infrastruktuurina, kellele ei tohiks keegi sõnumit saata. Rakendus näitab seda sõlmede loendis ikooniga. Muutmiseks on vaja püsivara 2.6.9 või uuemat | Väljas |
@@ -84,13 +84,13 @@ Jaotises **Seaded → LoRa**. Need seaded määravad, kus ja kuidas sõlm edasta
 | MQTT-le lubatud | Luba lüüsidel edastada sinu paketid MQTT-le | Väljas |
 | Alista töötsükkel | Ignoreerib piirkonna töötsükli piirangu. Enamikus piirkondades on see keelatud; lülita sisse ainult seal, kus sinu luba seda lubab | Väljas |
 | PA ventilaator keelatud | Lülita võimendi ventilaator välja. Näidatakse ainult riistvaral, millel see on | Väljas |
-| Eelseaded | Kiiruse ja ulatuse kompromiss, loetletud täisnimega, näiteks **Long Range - Fast**. Vt [Modemi eelseaded](#modem-presets) | Long Fast. Kui püsivaral 2.8 või uuem sõlm seatakse esmakordselt piirkonnale Ameerika Ühendriigid, valib rakendus Long Turbo |
+| Eelseaded | Kiiruse ja ulatuse kompromiss, loetletud täisnimega, näiteks **Long Range - Fast**. Vt [Modemi eelseaded](#modemi-eelseaded) | Long Fast. Kui püsivaral 2.8 või uuem sõlm seatakse esmakordselt piirkonnale Ameerika Ühendriigid, valib rakendus Long Turbo |
 | Piirkond | Sagedusalade regulatiivne piirkond. Peab seadistama enne edastamist. Püsivaral 2.8 või uuemal loob esimene seatud piirkond ka sõlme identiteedivõtme ja annab sellele uue sõlme numbri | Määramata (tuleb seadistada) |
 | RX võimendus | Lisavõimendus vastuvõtul SX126x raadiotel; maksab natuke voolu | Sees |
 | Hajutustegur | Ainult käsitsi režiim: 5 kuni 12. Suurem hajutab kaugemale, kuid aeglasemalt. SX127x (RF95) raadiotel püsivara ei aktsepteeri 5 ega 6 ja kasutab selle asemel 11 | Eelseadest |
 | Edastus lubatud | Selle väljalülitamine muudab sõlme ainult vastuvõtvaks | Sees |
 | Edastusvõimsus | dBm-ides. 0 kasutab piirkonnale lubatud suurimat võimsust, mis sobib enamikule sõlmedele | 0 (piirkonna maksimum) |
-| Läbipaistev režiim | Muudab sõlme teise programmi, näiteks meshtasticd, jaoks lihtsaks LoRa-modemiks. Rakendus palub enne sisselülitamist kinnitust, sest sõnumid, asukohad, sõlmede uuendused ja kaugadministreerimine rakendusest sel ajal ei tööta. Seda saab muuta ainult sõlmel, millega oled ühendatud; kaugsõlm, millel see on sees, näitab seda ainult lugemiseks, sest kaugadministreerimine ei jõua läbipaistvas režiimis olevale sõlmele. Püsivara, mis seda ei toeta, ignoreerib seadet ja salvestamine teatab sellest. Vt [Läbipaistev režiim](connections#transparent-mode) | Väljas |
+| Läbipaistev režiim | Muudab sõlme teise programmi, näiteks meshtasticd, jaoks lihtsaks LoRa-modemiks. Rakendus palub enne sisselülitamist kinnitust, sest sõnumid, asukohad, sõlmede uuendused ja kaugadministreerimine rakendusest sel ajal ei tööta. Seda saab muuta ainult sõlmel, millega oled ühendatud; kaugsõlm, millel see on sees, näitab seda ainult lugemiseks, sest kaugadministreerimine ei jõua läbipaistvas režiimis olevale sõlmele. Püsivara, mis seda ei toeta, ignoreerib seadet ja salvestamine teatab sellest. Vt [Läbipaistev režiim](connections#läbipaistev-režiim) | Väljas |
 | Kasuta eelseadet | Lülita välja, et seada **Hajutustegur**, **Kodeerimismäär** ja **Ribalaius** käsitsi, mitte võtta neid modemi eelseadest | Sees |
 
 Eelseadete loend on filtreeritud ka vastavalt sellele, mida sinu piirkond seaduslikult lubab, nii et ühes piirkonnas lubatud eelseade ei ilmu teises. Piirkonna muutmine võib seetõttu muuta sinu praeguse eelseade lubamatuks — rakendus parandab selle sinu eest, lülitades piirkonna enda vaikeväärtusele, ega jäta kasutamatut seadet alles. Piirkondade loend ise on filtreeritud sellega, mida sinu püsivara toetab, seega piirkonnad, mis on lisatud versioonis 2.8, ilmuvad ainult versioonil 2.8 või uuemal koos piirkonnaga, mis sõlmel juba on.
@@ -142,7 +142,7 @@ Modemi eelseade juhib põhilist kompromissi **ulatuse** ja **andmekiiruse** vahe
 
 Kõik sama kanali sõlmed peavad kasutama sama modemi eelseadet. Erinevate eelseadetega sõlmed ei saa omavahel suhelda isegi siis, kui neil on sama sagedus ja krüpteerimisvõti.
 
-Vahemiku hinnangud tabelis [Modemi eelseaded](#modem-presets) eeldavad tasast maastikku ja tagasihoidlikke antenne. Kõrgusest saadav eelis (mäetipp, katus) suurendab tõhusat ulatust oluliselt. Hästi paigutatud Router eelseadega Long Fast võib sageli ületada maapinnal oleva sõlme eelseadega Long Slow.
+Vahemiku hinnangud tabelis [Modemi eelseaded](#modemi-eelseaded) eeldavad tasast maastikku ja tagasihoidlikke antenne. Kõrgusest saadav eelis (mäetipp, katus) suurendab tõhusat ulatust oluliselt. Hästi paigutatud Router eelseadega Long Fast võib sageli ületada maapinnal oleva sõlme eelseadega Long Slow.
 
 ## Ekraani seadistus
 

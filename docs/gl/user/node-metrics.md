@@ -194,7 +194,7 @@ O botón do gráfico da fila **Posición** abre o historial de posicións do nod
 
 ## Información de veciños
 
-Mostra que nodos pode escoitar directamente un nodo dado, o que é útil para entender a topoloxía da malla. A fila **Información de veciños** aparece cando a lista de veciños dese nodo chegou á aplicación, ou mentres o módulo está activo no teu nodo conectado. O seu rexistro representa o número de veciños e o SNR medio de cada informe, e lista cada informe e cada petición que non recibiu resposta. Ver [Descubrimento da malla local](discovery#neighbor-info) para activar o módulo.
+Mostra que nodos pode escoitar directamente un nodo dado, o que é útil para entender a topoloxía da malla. A fila **Información de veciños** aparece cando a lista de veciños dese nodo chegou á aplicación, ou mentres o módulo está activo no teu nodo conectado. O seu rexistro representa o número de veciños e o SNR medio de cada informe, e lista cada informe e cada petición que non recibiu resposta. Ver [Descubrimento da malla local](discovery#información-de-veciños) para activar o módulo.
 
 ## Métricas do host
 

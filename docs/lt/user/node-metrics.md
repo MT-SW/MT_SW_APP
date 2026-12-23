@@ -194,7 +194,7 @@ Diagramos mygtukas eilutėje **Pozicija** atveria mazgo pozicijos istoriją: jo 
 
 ## Kaimynų informacija
 
-Rodo, kuriuos mazgus konkretus mazgas gali tiesiogiai girdėti — naudinga suprasti mesh topologiją. Eilutė **Kaimynų informacija** atsiranda, kai to mazgo kaimynų sąrašas pasiekė programą, arba kol modulis įjungtas jūsų prijungtam mazgui. Jos žurnale braižomas kiekvieno pranešimo kaimynų skaičius ir vidutinis SNR, o taip pat išvardijamas kiekvienas pranešimas ir kiekviena užklausa, į kurią neatsakyta. Modulio įjungimą žr. [Vietinio mesh tinklo atradimas](discovery#neighbor-info).
+Rodo, kuriuos mazgus konkretus mazgas gali tiesiogiai girdėti — naudinga suprasti mesh topologiją. Eilutė **Kaimynų informacija** atsiranda, kai to mazgo kaimynų sąrašas pasiekė programą, arba kol modulis įjungtas jūsų prijungtam mazgui. Jos žurnale braižomas kiekvieno pranešimo kaimynų skaičius ir vidutinis SNR, o taip pat išvardijamas kiekvienas pranešimas ir kiekviena užklausa, į kurią neatsakyta. Modulio įjungimą žr. [Vietinio mesh tinklo atradimas](discovery#kaimynų-informacija).
 
 ## Pagrindinio kompiuterio rodikliai
 

@@ -236,7 +236,7 @@ Wi-Fi ve BLE sonda isteklerini kullanan kişi sayacı. Telefonların ve dizüst�
 
 ### Durum mesajı modülü
 
-Durum mesajının bir modül ekranı yoktur. Düğümün kimliğinin geri kalanıyla birlikte, [Ayarlar — Radyo ve Kullanıcı](settings-radio-user#user-profile) ekranında düzenlenir.
+Durum mesajının bir modül ekranı yoktur. Düğümün kimliğinin geri kalanıyla birlikte, [Ayarlar — Radyo ve Kullanıcı](settings-radio-user#kullanıcı-profili) ekranında düzenlenir.
 
 ### Mesh işareti modülü
 

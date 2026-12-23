@@ -178,7 +178,7 @@ Uma vez ativado e transmitindo via LoRa, o seu nó transmite periodicamente a li
 
 #### Vendo os dados de vizinhos
 
-- Abra a tela de detalhes de um nó e encontre **Informações de vizinhos** na seção **Telemetria**. A linha aparece quando o aplicativo recebe a lista de vizinhos desse nó, ou enquanto o módulo estiver ligado no seu nó conectado. O botão de pedido pede ao nó uma lista nova, e só aparece enquanto o seu nó conectado tiver o módulo ligado, porque o firmware descarta as informações de vizinhos de um nó que o tenha desligado. O botão de registro abre o [registro de Informações de vizinhos](node-metrics#neighbor-info) do nó.
+- Abra a tela de detalhes de um nó e encontre **Informações de vizinhos** na seção **Telemetria**. A linha aparece quando o aplicativo recebe a lista de vizinhos desse nó, ou enquanto o módulo estiver ligado no seu nó conectado. O botão de pedido pede ao nó uma lista nova, e só aparece enquanto o seu nó conectado tiver o módulo ligado, porque o firmware descarta as informações de vizinhos de um nó que o tenha desligado. O botão de registro abre o [registro de Informações de vizinhos](node-metrics#informações-de-vizinhos) do nó.
 - Cada entrada de vizinho mostra o nó que foi ouvido diretamente e a qualidade do sinal dele.
 - Combine os dados de vizinhos de vários nós para entender a topologia completa da mesh.
 

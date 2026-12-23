@@ -36,7 +36,7 @@ Algúns nodos traen un código de conexión, impreso nunha etiqueta ou mostrado 
 
 Un código escaneado que non sexa un código de conexión de malla, ou cun enderezo que a aplicación non pode usar, mostra «Ese código non é un código de conexión de malla.» e non conecta con nada. Un enderezo de rede precisa un servidor, e un enderezo USB precisa un nome de porto. Un PIN do código que non sexa de seis díxitos entre 100000 e 999999 (sen cero á esquerda) ignórase, e a vinculación pídeo como de costume.
 
-Para facer un código de conexión para o nodo ao que estás conectado, toca **Imprimir etiqueta** na tarxeta de conexión. Imprime unha etiqueta de conexión nunha impresora de etiquetas Niimbot D110 ou B1, do mesmo xeito que [un contacto se imprime como cartel co nome](nodes#printing-a-name-tag), cos nomes do nodo xunto ao código baixo unha franxa ESCANEAR PARA CONECTAR en todos os tamaños de etiqueta. A liña inferior di como se conecta ao escanear (Bluetooth, Wi-Fi ou Ethernet, con «PIN» cando o código o inclúe) e engade o ID do nodo onde cabe; a tarxeta da B1 ten o ID do nodo nunha liña propia. O botón aparece nun teléfono Android con Bluetooth, para un nodo conectado por Bluetooth ou pola rede; unha conexión USB non ten código que compartir.
+Para facer un código de conexión para o nodo ao que estás conectado, toca **Imprimir etiqueta** na tarxeta de conexión. Imprime unha etiqueta de conexión nunha impresora de etiquetas Niimbot D110 ou B1, do mesmo xeito que [un contacto se imprime como cartel co nome](nodes#imprimir-unha-etiqueta-de-nome), cos nomes do nodo xunto ao código baixo unha franxa ESCANEAR PARA CONECTAR en todos os tamaños de etiqueta. A liña inferior di como se conecta ao escanear (Bluetooth, Wi-Fi ou Ethernet, con «PIN» cando o código o inclúe) e engade o ID do nodo onde cabe; a tarxeta da B1 ten o ID do nodo nunha liña propia. O botón aparece nun teléfono Android con Bluetooth, para un nodo conectado por Bluetooth ou pola rede; unha conexión USB non ten código que compartir.
 
 > 🔒 **Seguridade:** Cando o nodo está conectado por Bluetooth e vincula cun PIN fixo de 100000 a 999999, o código leva ese PIN, e calquera que escanee a etiqueta pode vincularse co nodo. Desactiva **Incluír o PIN de vinculación** na folla de impresión para imprimir só o enderezo. O PIN non se imprime nunca como texto, e a aplicación nunca o establece nin o cambia. Un nodo conectado pola rede, ou un que vincula cun PIN aleatorio ou sen PIN, recibe un código sen PIN.
 
@@ -176,7 +176,7 @@ Un nodo sae de fábrica sen rexión LoRa definida, e non transmite ata que ti a 
 1. **Rexión.** Busca na lista a rexión onde estás. A aplicación suxire a que coincide coa túa lingua e configuración rexional; confírmaa ou escolle outra. **Seguinte** queda desactivado ata que se elixa unha rexión.
 2. **Predefinido.** O predefinido de modem fixa o alcance e a velocidade da malla, e todos na malla usan o mesmo. **Gardar** escribe a rexión e o predefinido xuntos. No firmware anterior á 2.8 o nodo reinicia tras gardar, e a configuración continúa cando reconecta.
 3. **Nome.** Introduce os nomes que outras persoas ven nas súas listas de nodos e nos seus mapas. No firmware que o ofrece, a páxina tamén ten unha **Mensaxe de estado**. **Gardar** escribe os nomes, e **Saltar** pasa á seguinte sen gardar. Os operadores con licenza saltan esta páxina.
-4. **Malla próximas.** Nun nodo co módulo [Mesh Beacon](discovery#mesh-beacon), activa **Escoitar balizas** para manter as invitacións de mallas próximas, despois toca **Unirse** ou **Engadir canle** nunha que escoitaches.
+4. **Malla próximas.** Nun nodo co módulo [Mesh Beacon](discovery#baliza-da-malla), activa **Escoitar balizas** para manter as invitacións de mallas próximas, despois toca **Unirse** ou **Engadir canle** nunha que escoitaches.
 
 A configuración escribe só no nodo ao que estás conectado, e só mentres esa conexión se mantén. Se pechas a configuración, a aplicación non a abre de novo para ese nodo por conta propia. Cando a rexión está definida, a tarxeta deixa de mostrarse. A pantalla **Axustes** ten unha fila para o teu propio nodo que di **Configurar dispositivo** ata que se define a rexión, e **Editar axustes do dispositivo** despois.
 
@@ -184,7 +184,7 @@ Cando a rexión está definida, a pestana tamén avisa se o nodo só recibe: unh
 
 Estas tarxetas aparecen só para o nodo ao que estás conectado cando non está en modo xestionado e os seus axustes se poden escribir.
 
-Para máis información, consulta [Axustes — Dispositivo e usuario](settings-radio-user#lora-config).
+Para máis información, consulta [Axustes — Dispositivo e usuario](settings-radio-user#configuración-lora).
 
 ### Modo transparente
 

@@ -236,7 +236,7 @@ Contor de persoane care folosește cererile de sondare Wi-Fi și BLE. Numără d
 
 ### Modulul Mesaj de stare
 
-Mesajul de stare nu are un ecran de modul. Se editează împreună cu restul identității nodului, în [Setări — Dispozitiv și utilizator](settings-radio-user#user-profile).
+Mesajul de stare nu are un ecran de modul. Se editează împreună cu restul identității nodului, în [Setări — Dispozitiv și utilizator](settings-radio-user#profilul-utilizatorului).
 
 ### Modulul Mesh Beacon
 

@@ -17,7 +17,7 @@ Quan alguna cosa no funciona bé, els registres de depuració de l'aplicació s�
 
 Obriu el **Tauler de depuració** des de **Configuració → Avançat → Tauler de depuració**.
 
-Si esteu obrint una incidència, exporteu els registres (vegeu [Exportació](#exporting)) i adjunteu el fitxer `.txt` a l'informe: els errors de MT_SW els informeu des de **Configuració → Informa d'un error o una idea** (el nostre Discord, grups i la malla); només quan l'error també passa a l'aplicació original el podeu informar al [seguidor d'incidències de Meshtastic-Android](https://github.com/meshtastic/Meshtastic-Android/issues). Una captura de registres que cobreix el moment del problema fa que «no funciona» es converteixi en quelcom que un desenvolupador pugui seguir de debò.
+Si esteu obrint una incidència, exporteu els registres (vegeu [Exportació](#exportació)) i adjunteu el fitxer `.txt` a l'informe: els errors de MT_SW els informeu des de **Configuració → Informa d'un error o una idea** (el nostre Discord, grups i la malla); només quan l'error també passa a l'aplicació original el podeu informar al [seguidor d'incidències de Meshtastic-Android](https://github.com/meshtastic/Meshtastic-Android/issues). Una captura de registres que cobreix el moment del problema fa que «no funciona» es converteixi en quelcom que un desenvolupador pugui seguir de debò.
 
 ## Les dues pestanyes
 
@@ -26,7 +26,7 @@ El Tauler de depuració té quatre pestanyes (**Registres del dispositiu** és u
 - **Paquets** — el trànsit de la malla descodificat que el vostre node ha enviat i rebut (missatges a nivell de protocol). Útil per diagnosticar el comportament de la malla i l'encaminament.
 - **Registres de l'aplicació** — el registre de diagnòstic propi de l'aplicació (*logcat* d'Android), inclosos avisos, errors i traces de pila de la mateixa aplicació. Normalment és el que necessita un informe d'error.
 - **Registres del dispositiu** — registres en directe enviats pel mateix dispositiu de ràdio (els mateixos que pel seu port sèrie), amb cerca, colors per nivell i exportació. Activeu primer «Registres de depuració» a la configuració de seguretat del dispositiu. Per Bluetooth funciona amb qualsevol firmware; per Wi-Fi i USB només amb el firmware de MT_SW.
-- **Mirall** — una vista en directe de la pantalla del node connectat amb controls remots; vegeu [Mirall](#mirror).
+- **Mirall** — una vista en directe de la pantalla del node connectat amb controls remots; vegeu [Mirall](#mirall).
 
 Les pestanyes **Paquets** i **Registres de l'aplicació** tenen cadascuna el seu botó **exporta** i generen el seu propi fitxer, així que podeu agafar el que us interessi, o tots dos.
 

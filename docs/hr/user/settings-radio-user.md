@@ -40,7 +40,7 @@ Na **Postavke → Korisnik**. Zaslon također prikazuje samo za čitanje **ID č
 | Postavka | Opis | Zadano |
 |---------|-------------|---------|
 | Licencirani amaterski radio (Ham) | Uključite ako imate licencu za amaterski radio. Uključivanje se potvrđuje u dijaloškom okviru, jer licencirani način uklanja ključeve šifriranja kanala i sve promet šalje kao običan tekst. Na firmwareu koji potpisuje pakete sažetak dodatno kaže da potpisani NodeInfo povezuje Vaš pozivni znak s ključem čvora, ali ne dokazuje da imate licencu, te da potpisivanje otkriva promjene, ali ne čini promet privatnim niti sprječava ponavljanje. Na Vašem čvoru tada **Dugi naziv** preimenuje u **Pozivni znak** (do 7 znakova) i dodaje zasebni, izborni **Dugi naziv** koji se dodaje uz pozivni znak. Pri udaljenoj administraciji polje ostaje **Dugi naziv** | Isključeno |
-| Dugi naziv | Naziv koji Vaš čvor emitira. Do 24 bajta na firmwareu 2.8 ili novijem, a 39 na starijem firmwareu. Za preimenovanje drugog čvora samo na ovom uređaju pogledajte [Prikazni nazivi](nodes#display-names) | Postavlja firmware |
+| Dugi naziv | Naziv koji Vaš čvor emitira. Do 24 bajta na firmwareu 2.8 ili novijem, a 39 na starijem firmwareu. Za preimenovanje drugog čvora samo na ovom uređaju pogledajte [Prikazni nazivi](nodes#prikazni-nazivi) | Postavlja firmware |
 | Kratki naziv | Do četiri znaka | Postavlja firmware |
 | Poruka statusa | Kratki, javni slobodni tekst statusa koji drugi čvorovi prikazuju uz Vaš čvor, do 80 bajtova, briše se s **✕** u polju. Čvor je emitira mreži kad je promijenite i opet svakih 12 sati. Treba firmware 2.7.20 ili noviji, inače se ne prikazuje | Prazno |
 | Nije moguće slati poruke | Označava čvor kao nenadzirani ili infrastrukturni, onaj kojem nitko ne bi trebao pokušavati slati poruke. Ova aplikacija ga prikazuje ikonom na popisu čvorova. Za promjenu treba firmware 2.6.9 ili noviji | Isključeno |
@@ -84,13 +84,13 @@ Na **Postavke → LoRa**. Ove postavke određuju gdje i kako čvor odašilje. Re
 | U redu za MQTT | Dopusti da se Vaši paketi prosljeđuju na MQTT preko pristupnika | Isključeno |
 | Nadjačaj ciklus rada | Zaobilazi ograničenje ciklusa rada regije. U većini regija nezakonito; uključite ga samo tamo gdje Vaša licenca to dopušta | Isključeno |
 | Ventilator PA isključen | Isključuje ventilator pojačala snage. Prikazuje se samo na hardveru koji ga ima | Isključeno |
-| Presetovi | Kompromis između brzine i dometa, navedeni punim nazivom kao **Long Range - Fast**. Pogledajte [Modemski presetovi](#modem-presets) | Long Fast. Kad se čvor s firmwareom 2.8 ili novijim prvi put postavi na regiju Sjedinjene Države, aplikacija odabire Long Turbo |
+| Presetovi | Kompromis između brzine i dometa, navedeni punim nazivom kao **Long Range - Fast**. Pogledajte [Modemski presetovi](#modemski-presetovi) | Long Fast. Kad se čvor s firmwareom 2.8 ili novijim prvi put postavi na regiju Sjedinjene Države, aplikacija odabire Long Turbo |
 | Regija | Regulatorna regija za frekvencijske pojaseve. Morate je postaviti prije odašiljanja. Na firmwareu 2.8 ili novijem prva postavljena regija također stvara identitetski ključ čvora i daje mu novi broj čvora | Nepostavljeno (morate konfigurirati) |
 | Pojačanje prijema (RX Boosted Gain) | Dodatno pojačanje prijema na SX126x radijima; troši malo struje | Uključeno |
 | Faktor raspršenja | Samo ručni način: 5 do 12. Veća vrijednost seže dalje, ali sporije. Na SX127x (RF95) radijima firmware ne prihvaća 5 ili 6 i umjesto toga koristi 11 | Iz preseta |
 | Odašiljanje omogućeno | Isključivanjem čvor postaje samo prijemnik | Uključeno |
 | Snaga odašiljanja | U dBm. 0 koristi najveću snagu dopuštenu u regiji, što odgovara većini čvorova | 0 (najveća za regiju) |
-| Prozirni način | Čvor postaje sirovi LoRa modem za drugi program, kao što je meshtasticd. Aplikacija traži potvrdu prije uključivanja, jer poruke, položaji, ažuriranja čvorova i udaljena administracija prestaju raditi iz aplikacije dok je uključeno. Može se mijenjati samo na čvoru s kojim ste povezani; udaljeni čvor koji ga ima uključenog prikazuje se samo za čitanje, jer udaljena administracija ne dopire do čvora u prozirnom načinu. Firmware koji ga ne podržava ignorira postavku, a spremanje to kaže. Pogledajte [Prozirni način](connections#transparent-mode) | Isključeno |
+| Prozirni način | Čvor postaje sirovi LoRa modem za drugi program, kao što je meshtasticd. Aplikacija traži potvrdu prije uključivanja, jer poruke, položaji, ažuriranja čvorova i udaljena administracija prestaju raditi iz aplikacije dok je uključeno. Može se mijenjati samo na čvoru s kojim ste povezani; udaljeni čvor koji ga ima uključenog prikazuje se samo za čitanje, jer udaljena administracija ne dopire do čvora u prozirnom načinu. Firmware koji ga ne podržava ignorira postavku, a spremanje to kaže. Pogledajte [Prozirni način](connections#transparentni-način) | Isključeno |
 | Koristi preset | Isključite da biste **Faktor raspršenja**, **Stopu kodiranja** i **Širinu pojasa** postavili ručno umjesto da ih uzmete iz modemskog preseta | Uključeno |
 
 Popis presetova također se filtrira prema onome što regija zakonski dopušta, pa se preset dopušten u jednoj regiji ne pojavljuje u drugoj. Promjena regije zato može učiniti Vaš trenutačni preset nedopuštenim — aplikacija ga popravlja sama i prebacuje na zadani preset regije, umjesto da ostavi neupotrebljivu postavku. Popis regija sam je filtriran prema onome što Vaš firmware podržava, pa se regije dodane u 2.8 pojavljuju samo na 2.8 ili novijem, uz onu regiju koju čvor već ima postavljenu.
@@ -142,7 +142,7 @@ Modemski preset određuje osnovni kompromis između **dometa** i **brzine prijen
 
 Svi čvorovi na istom kanalu moraju koristiti isti modemski preset. Čvorovi s neusklađenim presetovima ne mogu komunicirati, čak i kad dijele istu frekvenciju i ključ šifriranja.
 
-Procjene dometa u tablici [Modemski presetovi](#modem-presets) pretpostavljaju ravan teren i skromne antene. Prednost visine (brdo, krov) znatno povećava stvarni domet. Dobro postavljen Router s Long Fast često može nadmašiti čvor na razini tla s Long Slow.
+Procjene dometa u tablici [Modemski presetovi](#modemski-presetovi) pretpostavljaju ravan teren i skromne antene. Prednost visine (brdo, krov) znatno povećava stvarni domet. Dobro postavljen Router s Long Fast često može nadmašiti čvor na razini tla s Long Slow.
 
 ## Konfiguracija zaslona
 

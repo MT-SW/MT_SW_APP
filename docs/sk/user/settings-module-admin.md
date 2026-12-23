@@ -243,7 +243,7 @@ Počítadlo ľudí pomocou Wi-Fi a BLE probe požiadaviek. Počíta okolité zar
 
 ### Modul stavovej správy
 
-Stavová správa nemá obrazovku modulu. Upravuje sa spolu so zvyškom identity uzla v [Nastavenia — rádio a používateľ](settings-radio-user#user-profile).
+Stavová správa nemá obrazovku modulu. Upravuje sa spolu so zvyškom identity uzla v [Nastavenia — rádio a používateľ](settings-radio-user#profil-používateľa).
 
 ### Modul Mesh maják
 

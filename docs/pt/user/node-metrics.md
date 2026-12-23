@@ -194,7 +194,7 @@ O botão de gráfico da linha **Posição** abre o histórico de posições do n
 
 ## Informação de vizinhos
 
-Mostra quais os nós que um determinado nó consegue ouvir diretamente, útil para perceber a topologia da mesh. A linha **Informação de vizinhos** aparece assim que a lista de vizinhos desse nó chegou à aplicação, ou enquanto o módulo estiver ligado no seu nó ligado. O seu registo representa o número de vizinhos e o SNR médio de cada relatório, e lista cada relatório e cada pedido que não obteve resposta. Ver [Descoberta local da rede mesh](discovery#neighbor-info) para ativar o módulo.
+Mostra quais os nós que um determinado nó consegue ouvir diretamente, útil para perceber a topologia da mesh. A linha **Informação de vizinhos** aparece assim que a lista de vizinhos desse nó chegou à aplicação, ou enquanto o módulo estiver ligado no seu nó ligado. O seu registo representa o número de vizinhos e o SNR médio de cada relatório, e lista cada relatório e cada pedido que não obteve resposta. Ver [Descoberta local da rede mesh](discovery#informação-de-vizinhos) para ativar o módulo.
 
 ## Métricas do anfitrião
 

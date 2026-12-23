@@ -20,7 +20,7 @@ O ecrã Nós mostra todos os nós visíveis na sua mesh.
 ## Lista de nós
 
 A lista de nós mostra todos os nós que o seu nó ouviu, incluindo:
-- **Nome do nó** — o nome longo do nó, ou o nome de apresentação que lhe deu (ver [Nomes de apresentação](#display-names))
+- **Nome do nó** — o nome longo do nó, ou o nome de apresentação que lhe deu (ver [Nomes de apresentação](#nomes-de-apresentação))
 - **Nome curto** — identificador de 4 caracteres
 - **Qualidade do sinal** — SNR, RSSI e uma palavra de qualidade, mostrados apenas para os nós que o seu nó ouviu diretamente. No layout Completo, um nó alcançado através de um repetidor mostra aqui o número de saltos; um nó ouvido apenas por MQTT não mostra nenhum dos dois
 - **Último contacto** — tempo desde a última comunicação
@@ -158,12 +158,12 @@ Na lista de nós, pode:
 - **Tocar** num nó para ver a sua página de detalhes
 - **Tocar e manter** para ações rápidas:
   - **Mensagem**, para abrir uma mensagem direta
-  - **Definir nome de apresentação**, para dar ao nó um [nome local](#display-names)
+  - **Definir nome de apresentação**, para dar ao nó um [nome local](#nomes-de-apresentação)
   - **Adicionar aos favoritos** ou **Remover dos favoritos**
   - **Silenciar notificações** ou **Reativar**, mostrado apenas quando o seu nó já reportou firmware 2.7.18 ou mais recente
   - **Traçar rota**, que mostra **Traçar rota em** *N* **s** e fica desativado durante 10 segundos depois de qualquer pedido de traceroute
   - **Abrir bússola**, para um nó com posição
-  - **Abrir vista AR da mesh**, para um nó com posição num telemóvel que suporte a [vista AR da mesh](map-and-waypoints#ar-mesh-view)
+  - **Abrir vista AR da mesh**, para um nó com posição num telemóvel que suporte a [vista AR da mesh](map-and-waypoints#vista-de-rede-em-ra)
   - **Ignorar** ou **Deixar de ignorar**
   - **Remover**
 
@@ -173,7 +173,7 @@ Se tocar e mantiver **o seu próprio nó**, obtém um menu próprio, só com est
 
 - **Atualizar estado** abre o ecrã Definições do utilizador com o cursor já no campo Mensagem de estado. Precisa de firmware 2.7.20 ou mais recente com o módulo Mensagem de estado incluído. Ver [Definições — Rádio e utilizador](settings-radio-user) para o próprio campo.
 - **Editar nome** abre [Definições - Rádio e utilizador](settings-radio-user), onde altera o nome que o seu nó envia a todos.
-- **Partilhar contacto** abre o [diálogo de contacto](#sharing-a-contact), no firmware 2.6.8 ou mais recente.
+- **Partilhar contacto** abre o [diálogo de contacto](#partilhar-um-contacto), no firmware 2.6.8 ou mais recente.
 
 ## Partilhar um contacto
 

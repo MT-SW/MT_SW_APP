@@ -44,7 +44,7 @@ Una puerta de enlace con acceso a internet (Wi-Fi o Ethernet) publica los mensaj
 | **Usuario** | Autenticación en el broker | meshdev |
 | **Contraseña** | Autenticación en el broker | large4cats |
 | **Cifrado activado** | Los paquetes publicados siguen cifrados con la clave del canal | Activado |
-| **Salida JSON activada** | Solo se muestra para un nodo con firmware anterior a 2.8, o mientras el ajuste sigue activo. Consulta [Formatos de mensaje](#message-formats) | Desactivado |
+| **Salida JSON activada** | Solo se muestra para un nodo con firmware anterior a 2.8, o mientras el ajuste sigue activo. Consulta [Formatos de mensaje](#formatos-de-mensaje) | Desactivado |
 | **TLS activado** | Conexión segura con el broker | Desactivado |
 | **Tema raíz** | Tema base de los mensajes. Se aceptan letras de cualquier escritura. Un campo vacío usa el valor predeterminado del firmware | `msh`, que el nodo reescribe como `msh/<REGIÓN>` cuando eliges una región mientras usa el broker público |
 | **Proxy de cliente MQTT** | Retransmite MQTT a través de la aplicación conectada | Desactivado |

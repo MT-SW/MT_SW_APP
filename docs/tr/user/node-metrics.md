@@ -194,7 +194,7 @@ Geçmiş, bu uygulamanın istemediği traceroute'ları da tutar:
 
 ## Komşu bilgisi
 
-Belirli bir düğümün doğrudan neleri duyabildiğini gösterir; mesh topolojisini anlamak için faydalıdır. **Komşu bilgisi** satırı, o düğümün komşu listesi uygulamaya ulaştığında ya da modül bağlı düğümünüzde açık olduğunda görünür. Günlüğü, her raporun komşu sayısını ve ortalama SNR'sini grafiğe döker ve her raporu ile yanıt gelmeyen her isteği listeler. Modülü açmak için [Yerel Mesh Keşfi](discovery#neighbor-info) sayfasına bakın.
+Belirli bir düğümün doğrudan neleri duyabildiğini gösterir; mesh topolojisini anlamak için faydalıdır. **Komşu bilgisi** satırı, o düğümün komşu listesi uygulamaya ulaştığında ya da modül bağlı düğümünüzde açık olduğunda görünür. Günlüğü, her raporun komşu sayısını ve ortalama SNR'sini grafiğe döker ve her raporu ile yanıt gelmeyen her isteği listeler. Modülü açmak için [Yerel Mesh Keşfi](discovery#komşu-bilgisi) sayfasına bakın.
 
 ## Ana bilgisayar ölçümleri
 

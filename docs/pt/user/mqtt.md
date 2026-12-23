@@ -44,7 +44,7 @@ Um nó de ligação com acesso à Internet (Wi-Fi ou Ethernet) publica as mensag
 | **Nome de utilizador** | Autenticação no broker | meshdev |
 | **Palavra-passe** | Autenticação no broker | large4cats |
 | **Encriptação ativada** | Os pacotes publicados continuam encriptados com a chave do canal | Ativada |
-| **Saída em JSON ativada** | Mostrada apenas para um nó com firmware anterior à versão 2.8, ou enquanto a definição estiver ainda ligada. Veja [Formatos das mensagens](#message-formats) | Desativada |
+| **Saída em JSON ativada** | Mostrada apenas para um nó com firmware anterior à versão 2.8, ou enquanto a definição estiver ainda ligada. Veja [Formatos das mensagens](#formatos-das-mensagens) | Desativada |
 | **TLS ativado** | Ligação segura ao broker | Desativado |
 | **Tópico raiz** | Tópico base das mensagens. São aceites letras de qualquer escrita. Um campo vazio usa a predefinição do firmware | `msh`, que o nó reescreve para `msh/<REGIÃO>` quando define uma região enquanto usa o broker público |
 | **Proxy de cliente MQTT** | Encaminha o MQTT através da aplicação ligada | Desativado |

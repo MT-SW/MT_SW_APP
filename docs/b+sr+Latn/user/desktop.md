@@ -145,8 +145,8 @@ Zahtevi:
 
 - Van mreže preuzimanja osnovne mape i lokalne `.mbtiles` arhive nisu dostupni na računaru. Teren van mreže jeste — vidite [Mapa i tačke puta](map-and-waypoints).
 - Uvoz `.kml`/`.kmz`/GeoJSON slojeva radi — vidite
-  [Mapa i tačke puta](map-and-waypoints#map-layers). Prilagođeni mrežni izvori pločica takođe
-  rade — vidite [Mapa i tačke puta](map-and-waypoints#adding-your-own-tile-source)
+  [Mapa i tačke puta](map-and-waypoints#slojevi-mape). Prilagođeni mrežni izvori pločica takođe
+  rade — vidite [Mapa i tačke puta](map-and-waypoints#dodavanje-sopstvenog-izvora-pločica)
 - USB tok održavanja — fabričko brisanje nRF52/RP2040 i ažuriranje pokretača — je samo na Android-u, a
   aplikacija za računar ga ne nudi. Umesto toga koristite [veb Flasher](https://flasher.meshtastic.org)
 - Neke funkcije specifične za Android (vidžeti, određeni kanali obaveštenja) nisu dostupne

@@ -46,7 +46,7 @@ Senzori de mediu acceptați:
 | Senzor | Metrică | Observații |
 |--------|--------|-------|
 | BME680 | Rezistența la gaze / IAQ | Compuși organici volatili |
-| PMSA003I | PM1.0, PM2.5, PM10 | Consultați [Metricile calității aerului](#air-quality-metrics) |
+| PMSA003I | PM1.0, PM2.5, PM10 | Consultați [Metricile calității aerului](#metricile-calității-aerului) |
 | SEN55 | PM, VOC, NOx, temperatură, umiditate | Senzor multiplu. Indicii săi VOC și NOx apar ca carduri și serii de grafic |
 | SEN6x | PM, CO₂, temperatură, umiditate | Registrul său de stare este exportat mereu; când raportează o defecțiune (ventilator, RH&T, gaz, CO₂, HCHO sau PM), numele defecțiunilor apar ca un card Starea senzorului și la fiecare înregistrare a calității aerului |
 
@@ -128,7 +128,7 @@ Nodurile cu senzori de particule sau de CO₂ raportează date despre calitatea 
 
 Senzorii de CO₂, precum SCD4x, raportează și propria temperatură și umiditate, care apar alături de citirile de mai sus. Din istoricul PM2.5, aplicația derivă în plus o valoare **EPA NowCast AQI**.
 
-Citirea CO₂ este colorată în funcție de gravitate (Bună → Închisă → Slabă → Nesigură → Evacuați). Consultați [Metrici ai nodului — Calitatea aerului](node-metrics#air-quality-metrics) pentru intervalele exacte în ppm, culorile și detaliile AQI.
+Citirea CO₂ este colorată în funcție de gravitate (Bună → Închisă → Slabă → Nesigură → Evacuați). Consultați [Metrici ai nodului — Calitatea aerului](node-metrics#metrici-ai-calității-aerului) pentru intervalele exacte în ppm, culorile și detaliile AQI.
 
 Datele despre calitatea aerului pot fi vizualizate ca cartonașe de informații pe ecranul de detalii al nodului, afișate grafic în timp și exportate în CSV.
 

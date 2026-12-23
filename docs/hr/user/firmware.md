@@ -196,7 +196,7 @@ Prije početka iskopčajte USB kabel. Dok je kabel spojen, novi bootloader se po
 
 Aplikacija šalje novi bootloader preko Bluetootha, zatim instalira vašu datoteku ili izvorno izdanje, jer pisanje bootloadera briše firmver. Cijela nadogradnja traje oko 10 minuta. Nakon toga redak **Bootloader** prikazuje najnovije izdanje.
 
-Prije pisanja aplikacija provjerava preuzimanje i čita naziv ploče iz bootloadera. Ako paket ne prođe provjeru, ništa se ne upisuje. Preko Bluetootha nadogradnja radi samo na bootloaderu koji koristi Legacy DFU. Na bilo kojem drugom ažuriranje staje bez upisa, a aplikacija pokušava vratiti čvor na njegov firmver. Ako ostane u načinu ažuriranja, pogledajte [Ažuriranje zapelo](#update-stuck). Ako bootloader imenuje drugu ploču ili nijednu, ništa se ne upisuje i čvor se ponovno pokreće u svoj firmver.
+Prije pisanja aplikacija provjerava preuzimanje i čita naziv ploče iz bootloadera. Ako paket ne prođe provjeru, ništa se ne upisuje. Preko Bluetootha nadogradnja radi samo na bootloaderu koji koristi Legacy DFU. Na bilo kojem drugom ažuriranje staje bez upisa, a aplikacija pokušava vratiti čvor na njegov firmver. Ako ostane u načinu ažuriranja, pogledajte [Ažuriranje zapelo](#ažuriranje-zapelo). Ako bootloader imenuje drugu ploču ili nijednu, ništa se ne upisuje i čvor se ponovno pokreće u svoj firmver.
 
 Čvor koji se ne vrati preko Bluetootha nakon upisa bootloadera može se dovršiti na jedan od dva načina: instalirajte firmver s njegovog diska za ažuriranje preko USB-a ili ga iskopčajte, resetirajte i koristite **Nastavi ažuriranje firmvera** na kartici **Poveži**.
 

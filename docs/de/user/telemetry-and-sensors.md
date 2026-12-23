@@ -46,7 +46,7 @@ Unterstützte Umweltsensoren:
 | Sensor | Messwert | Hinweise |
 |--------|--------|-------|
 | BME680 | Gaswiderstand / IAQ | Flüchtige organische Verbindungen |
-| PMSA003I | PM1.0, PM2.5, PM10 | Siehe [Luftqualitätsmessung](#air-quality-metrics) |
+| PMSA003I | PM1.0, PM2.5, PM10 | Siehe [Luftqualitätsmessung](#luftqualitätsmessung) |
 | SEN55 | PM, VOC, NOx, Temp, Luftfeuchtigkeit | Mehrfachsensor. Seine VOC- und NOx-Indizes erscheinen als Karten und Diagrammreihen |
 | SEN6x | PM, CO₂, Temp, Luftfeuchtigkeit | Sein Statusregister wird immer exportiert; meldet er einen Fehler (Lüfter, RH&T, Gas, CO₂, HCHO oder PM), erscheinen die Fehlernamen als Karte Sensorstatus und bei jedem Luftqualitätseintrag im Protokoll |
 
@@ -132,7 +132,7 @@ Knoten mit Partikel- oder CO₂-Sensoren melden Luftqualitätsdaten:
 
 CO₂-Sensoren wie der SCD4x melden außerdem ihre eigene Temperatur und Luftfeuchtigkeit, die neben den oben genannten Werten erscheinen. Aus dem PM2.5-Verlauf leitet die App zusätzlich einen Wert **EPA-NowCast-AQI** ab.
 
-Der CO₂-Wert ist nach Schwere farblich markiert (Gut → Stickig → Schlecht → Ungesund → Evakuieren). Die genauen ppm-Bereiche, Farben und den AQI-Hintergrund findest du unter [Knotenmesswerte — Luftqualität](node-metrics#air-quality-metrics).
+Der CO₂-Wert ist nach Schwere farblich markiert (Gut → Stickig → Schlecht → Ungesund → Evakuieren). Die genauen ppm-Bereiche, Farben und den AQI-Hintergrund findest du unter [Knotenmesswerte — Luftqualität](node-metrics#luftqualitätsmesswerte).
 
 Luftqualitätsdaten kannst du als Infokarten auf der Detailseite des Knotens sehen, über die Zeit grafisch darstellen und als CSV exportieren.
 

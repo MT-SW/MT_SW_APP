@@ -178,7 +178,7 @@ Kun moduuli on käytössä ja lähettää LoRa:n kautta, solmusi lähettää ajo
 
 #### Naapridatan katselu
 
-- Avaa solmun tietonäyttö ja etsi **Naapritiedot** **Telemetria**-osiosta. Rivi ilmestyy, kun sovellus on vastaanottanut kyseisen solmun naapuriluettelon, tai kun Naapritiedot-moduuli on päällä yhdistetylle solmullesi. Sen pyyntöpainike pyytää solmulta tuoreen listan ja näkyy vain, kun yhdistetyssä solmussasi moduuli on päällä, koska laiteohjelmisto pudottaa naapritiedot solmulta, jolla moduuli on pois päältä. Lokipainike avaa solmun [Naapritietojen lokin](node-metrics#neighbor-info).
+- Avaa solmun tietonäyttö ja etsi **Naapritiedot** **Telemetria**-osiosta. Rivi ilmestyy, kun sovellus on vastaanottanut kyseisen solmun naapuriluettelon, tai kun Naapritiedot-moduuli on päällä yhdistetylle solmullesi. Sen pyyntöpainike pyytää solmulta tuoreen listan ja näkyy vain, kun yhdistetyssä solmussasi moduuli on päällä, koska laiteohjelmisto pudottaa naapritiedot solmulta, jolla moduuli on pois päältä. Lokipainike avaa solmun [Naapritietojen lokin](node-metrics#naapritiedot).
 - Jokainen naapurimerkintä näyttää suoraan kuullun solmun ja sen signaalin laadun.
 - Yhdistä naapridata useista solmuista ymmärtääksesi koko meshin topologian.
 

@@ -144,7 +144,7 @@ Krav:
 ## Kjente begrensninger
 
 - Nedlasting av offline grunnkart og lokale `.mbtiles`-arkiver er ikke tilgjengelig på skrivebord. Offline terreng er det — se [Kart og veipunkter](map-and-waypoints).
-- Import av `.kml`/`.kmz`/GeoJSON-lag fungerer — se [Kart og veipunkter](map-and-waypoints#map-layers). Egendefinerte nettverksflisekilder fungerer også — se [Kart og veipunkter](map-and-waypoints#adding-your-own-tile-source)
+- Import av `.kml`/`.kmz`/GeoJSON-lag fungerer — se [Kart og veipunkter](map-and-waypoints#kartlag). Egendefinerte nettverksflisekilder fungerer også — se [Kart og veipunkter](map-and-waypoints#legge-til-en-egen-flisekilde)
 - USB-vedlikeholdsflyten — nRF52/RP2040-fabrikkslett og oppgradering av oppstartslaster — er bare på Android, og skrivebordsappen tilbyr den ikke. Bruk [Web Flasher](https://flasher.meshtastic.org) i stedet
 - Noen Android-spesifikke funksjoner (miniprogrammer, bestemte varselkanaler) er ikke tilgjengelige
 - Ytelsen kan variere på maskinvare med lav spesifikasjon som kjører Compose Desktop. Appen kan bruke opptil 90 % av maskinens RAM til heapen (assistentens modell og kartene trenger plass); JVM tar bare det den faktisk bruker

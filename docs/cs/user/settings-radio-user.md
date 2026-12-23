@@ -48,7 +48,7 @@ Na **Nastavení → Uživatel**. Obrazovka také ukazuje jen pro čtení **ID uz
 | Nastavení | Popis | Výchozí |
 |---------|-------------|---------|
 | Licencovaná radioamatérská stanice (Ham) | Zapněte, pokud máte radioamatérskou licenci. Zapnutí se potvrzuje v dialogu, protože licencovaný režim odstraní šifrovací klíče kanálů a všechen provoz odešle jako čitelný text. Na firmwaru, který podepisuje pakety, shrnutí uvádí, že podepsané NodeInfo spojuje vaši volací značku s klíčem uzlu, ale nedokazuje, že licenci máte, a že podpis zjistí změny, ale provoz nezašifruje ani neochrání před opakováním. Na vlastním uzlu pak přejmenuje **Dlouhý název** na **Volací značka** (až 7 znaků) a přidá samostatný, nepovinný **Dlouhý název**, který se připojí k volací značce. Při vzdálené správě pole zůstane **Dlouhý název** | Vypnuto |
-| Dlouhý název | Název, který váš uzel vysílá. Až 24 bajtů na firmwaru 2.8 nebo novějším a 39 na starším firmwaru. Chcete-li jiný uzel přejmenovat jen na tomto zařízení, viz [Zobrazované názvy](nodes#display-names) | Nastaveno firmwarem |
+| Dlouhý název | Název, který váš uzel vysílá. Až 24 bajtů na firmwaru 2.8 nebo novějším a 39 na starším firmwaru. Chcete-li jiný uzel přejmenovat jen na tomto zařízení, viz [Zobrazované názvy](nodes#zobrazované-názvy) | Nastaveno firmwarem |
 | Krátký název | Až čtyři znaky | Nastaveno firmwarem |
 | Stavová zpráva | Krátký veřejný textový stav, který ostatní uzly zobrazují vedle vašeho uzlu, až 80 bajtů, vymažete ho tlačítkem **✕** v poli. Uzel ho vysílá do sítě, když ho změníte, a pak znovu každých 12 hodin. Vyžaduje firmware 2.7.20 nebo novější, jinak se nezobrazuje | Prázdné |
 | Nelze oslovit | Označí uzel jako nesledovaný nebo infrastrukturní, takový, kterému by nikdo neměl psát. Tato aplikace ho v seznamu uzlů zobrazí ikonou. Ke změně je potřeba firmware 2.6.9 nebo novější | Vypnuto |
@@ -96,13 +96,13 @@ Na **Nastavení → LoRa**. Tato nastavení určují, kde a jak uzel vysílá. O
 | OK k MQTT | Povolí, aby brány přeposílaly vaše pakety na MQTT | Vypnuto |
 | Přepsat duty cycle | Ignoruje omezení duty cycle oblasti. Ve většině oblastí je nezákonné; zapněte ho jen tam, kde to dovoluje vaše licence | Vypnuto |
 | Ventilátor PA vypnut | Vypne ventilátor výkonového zesilovače. Zobrazí se jen na hardwaru, který ho má | Vypnuto |
-| Předvolby | Kompromis mezi rychlostí a dosahem, uvedený celým názvem, například **Long Range - Fast**. Viz [Předvolby modemu](#modem-presets) | Long Fast. Když se uzel s firmwarem 2.8 nebo novějším poprvé nastaví na oblast Spojené státy, aplikace zvolí Long Turbo |
+| Předvolby | Kompromis mezi rychlostí a dosahem, uvedený celým názvem, například **Long Range - Fast**. Viz [Předvolby modemu](#předvolby-modemu) | Long Fast. Když se uzel s firmwarem 2.8 nebo novějším poprvé nastaví na oblast Spojené státy, aplikace zvolí Long Turbo |
 | Oblast | Regulační oblast pro frekvenční pásma. Musíte ji nastavit před vysíláním. Na firmwaru 2.8 nebo novějším první nastavená oblast také vytvoří identifikační klíč uzlu a přidělí mu nové číslo uzlu | Nenastaveno (je nutné nastavit) |
 | Zesílení příjmu (RX Boosted Gain) | Dodatečné zesílení příjmu na rádiích SX126x; stojí trochu proudu | Zapnuto |
 | Rozprostírací faktor | Jen ruční režim: 5 až 12. Vyšší dosáhne dál, ale pomaleji. Na rádiích SX127x (RF95) firmware nepřijme 5 ani 6 a místo nich použije 11 | Podle předvolby |
 | Vysílání povoleno | Vypnutím se uzel změní jen na přijímání | Zapnuto |
 | Výkon vysílání | V dBm. 0 použije nejvyšší výkon povolený v oblasti, což vyhovuje většině uzlů | 0 (maximum oblasti) |
-| Transparentní režim | Změní uzel na surový LoRa modem pro jiný program, například meshtasticd. Aplikace před zapnutím žádá o potvrzení, protože zprávy, polohy, aktualizace uzlů a vzdálená správa z aplikace přestanou fungovat, dokud je zapnuto. Změnit ho lze jen na uzlu, ke kterému jste připojeni; vzdálený uzel, který ho má zapnutý, se zobrazí jen pro čtení, protože vzdálená správa do uzlu v transparentním režimu nedosáhne. Firmware, který ho nepodporuje, nastavení ignoruje a uložení to oznámí. Viz [Transparentní režim](connections#transparent-mode) | Vypnuto |
+| Transparentní režim | Změní uzel na surový LoRa modem pro jiný program, například meshtasticd. Aplikace před zapnutím žádá o potvrzení, protože zprávy, polohy, aktualizace uzlů a vzdálená správa z aplikace přestanou fungovat, dokud je zapnuto. Změnit ho lze jen na uzlu, ke kterému jste připojeni; vzdálený uzel, který ho má zapnutý, se zobrazí jen pro čtení, protože vzdálená správa do uzlu v transparentním režimu nedosáhne. Firmware, který ho nepodporuje, nastavení ignoruje a uložení to oznámí. Viz [Transparentní režim](connections#transparentní-režim) | Vypnuto |
 | Použít předvolbu | Vypnutím nastavíte **Rozprostírací faktor**, **Kódovací poměr** a **Šířku pásma** ručně, místo aby se převzaly z předvolby modemu | Zapnuto |
 
 Seznam předvoleb se také filtruje podle toho, co vaše oblast legálně dovoluje, takže předvolba povolená v jedné
@@ -158,7 +158,7 @@ Předvolba modemu řídí základní kompromis mezi **dosahem** a **rychlostí p
 
 Všechny uzly na stejném kanálu musí používat stejnou předvolbu modemu. Uzly s nesouhlasícími předvolbami spolu nemohou komunikovat, i když sdílejí stejnou frekvenci a šifrovací klíč.
 
-Odhady dosahu v tabulce [Předvolby modemu](#modem-presets) počítají s rovinatým terénem a skromnými anténami. Výhoda výšky (kopec, střecha) efektivní dosah výrazně zvyšuje. Dobře umístěný Směrovač s Long Fast může často překonat uzel na zemi s Long Slow.
+Odhady dosahu v tabulce [Předvolby modemu](#předvolby-modemu) počítají s rovinatým terénem a skromnými anténami. Výhoda výšky (kopec, střecha) efektivní dosah výrazně zvyšuje. Dobře umístěný Směrovač s Long Fast může často překonat uzel na zemi s Long Slow.
 
 ## Nastavení displeje
 

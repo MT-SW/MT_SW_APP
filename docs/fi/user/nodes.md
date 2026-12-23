@@ -20,7 +20,7 @@ Solmut-näkymä listaa kaikki verkossasi näkyvät solmut.
 ## Solmuluettelo
 
 Solmuluettelo näyttää kaikki solmut, jotka solmusi on kuullut, mukaan lukien:
-- **Solmun nimi** — solmun pitkä nimi tai antamasi näyttönimi (katso [Näyttönimet](#display-names))
+- **Solmun nimi** — solmun pitkä nimi tai antamasi näyttönimi (katso [Näyttönimet](#näyttönimet))
 - **Lyhyt nimi** — 4-merkkinen tunniste
 - **Signaalin laatu** — SNR, RSSI ja laatusana, näytetään vain solmuille, jotka solmusi kuuli suoraan. Koko-ulkoasussa releen kautta tavoitettu solmu näyttää tässä hyppyjensä määrän; solmu, joka kuultiin vain MQTT:n kautta, ei näytä kumpaakaan
 - **Viimeksi kuultu** — aika viimeisestä viestinnästä
@@ -155,12 +155,12 @@ Solmuluettelosta voit:
 - **Napauttaa** solmua nähdäksesi sen tietosivun
 - **Painaa pitkään** pikatoimintoja varten:
   - **Viesti**, avataksesi suoran viestin
-  - **Aseta näyttönimi**, antaaksesi solmulle [paikallisen nimen](#display-names)
+  - **Aseta näyttönimi**, antaaksesi solmulle [paikallisen nimen](#näyttönimet)
   - **Lisää suosikkeihin** tai **Poista suosikeista**
   - **Mykistä ilmoitukset** tai **Poista mykistys**, näytetään vain, kun oma solmusi on ilmoittanut laiteohjelmasta 2.7.18 tai uudemmasta
   - **Reittijälki**, joka näyttää **Reittijälki N s kuluttua** ja pysyy pois käytöstä 10 sekuntia jokaisen reittijäljityspyynnön jälkeen
   - **Avaa kompassi**, sijainnin omaavalle solmulle
-  - **Avaa verkkonäkymä**, sijainnin omaavalle solmulle puhelimella, joka tukee [AR-verkkonäkymää](map-and-waypoints#ar-mesh-view)
+  - **Avaa verkkonäkymä**, sijainnin omaavalle solmulle puhelimella, joka tukee [AR-verkkonäkymää](map-and-waypoints#ar-verkkonäkymä)
   - **Jätä huomiotta** tai **Poista huomiotta jätetyistä**
   - **Poista**
 
@@ -170,7 +170,7 @@ Kun painat pitkään **omaa solmuasi**, saat sen oman valikon, jossa on vain nä
 
 - **Päivitä tila** avaa Käyttäjä-asetukset-näytön, ja tilakenttä on jo valmiiksi kohdistettuna. Se vaatii laiteohjelman 2.7.20 tai uudemman, jossa Tilaviesti-moduuli on mukana. Katso [Asetukset — Radio ja käyttäjä](settings-radio-user) itse kentästä.
 - **Muokkaa nimeä** avaa [Asetukset – Radio ja käyttäjä](settings-radio-user), jossa muutat nimen, jonka solmusi lähettää kaikille.
-- **Jaa yhteystieto** avaa [yhteystietoikkunan](#sharing-a-contact) laiteohjelmassa 2.6.8 tai uudemmassa.
+- **Jaa yhteystieto** avaa [yhteystietoikkunan](#yhteystiedon-jakaminen) laiteohjelmassa 2.6.8 tai uudemmassa.
 
 ## Yhteystiedon jakaminen
 

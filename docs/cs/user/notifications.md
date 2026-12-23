@@ -39,15 +39,15 @@ Na iPhonu/iPadu se tento řádek jmenuje **Oznámení (v nastavení iPhonu)** a 
 
 Ve výchozím nastavení se přímé zprávy, upozornění a hlášení z vašeho uzlu zobrazují na obrazovce, pozvánky do mesh a oznámení služby přicházejí bez zvuku a ostatní vydávají zvuk. Android si uchová, cokoli na kategorii změníte, a aplikace to nemůže vrátit zpět.
 
-Oznámení upozornění přehrávají alarm. Chcete-li je pustit i přes Nerušit, otevřete kategorii a povolte jí přebít režim Nerušit — tento krok nabízí [Začínáme](onboarding#critical-alerts-permission) při nastavení.
+Oznámení upozornění přehrávají alarm. Chcete-li je pustit i přes Nerušit, otevřete kategorii a povolte jí přebít režim Nerušit — tento krok nabízí [Začínáme](onboarding#oprávnění-kritických-upozornění) při nastavení.
 
 Nové uzly sdílejí jedno oznámení, které je počítá a vypisuje pět nejnovějších. Upozorní nejvýše jednou za 15 minut a mezitím se aktualizuje bez zvuku.
 
-Oznámení služby zůstává v panelu oznámení, dokud je MT_SW připojen na pozadí. Ukazuje stav připojení a také ukazuje průběh, když běží aktualizace firmwaru nebo hledání předvoleb. Na Androidu 16 a novějším jej můžete přepnout na [adaptivní oznámení](connections#adaptive-notifications), které ukazuje vaši mesh síť nebo jeden uzel ve stavovém řádku.
+Oznámení služby zůstává v panelu oznámení, dokud je MT_SW připojen na pozadí. Ukazuje stav připojení a také ukazuje průběh, když běží aktualizace firmwaru nebo hledání předvoleb. Na Androidu 16 a novějším jej můžete přepnout na [adaptivní oznámení](connections#adaptivní-oznámení), které ukazuje vaši mesh síť nebo jeden uzel ve stavovém řádku.
 
 Na TV aplikace při opuštění odpojí váš uzel, jakmile skončí jakákoli aktualizace firmwaru nebo hledání předvoleb, a při opětovném otevření se znovu připojí.
 
-> ℹ️ **Poznámka:** Počítačová aplikace nemá kategorie oznámení. Oznámení nastavuje ve vlastním nastavení, popsaném v [Předvolby oznámení](desktop#notification-preferences).
+> ℹ️ **Poznámka:** Počítačová aplikace nemá kategorie oznámení. Oznámení nastavuje ve vlastním nastavení, popsaném v [Předvolby oznámení](desktop#předvolby-oznámení).
 
 ## Kdy vás zpráva upozorní
 
@@ -67,7 +67,7 @@ Oznámení zprávy má tři akce:
 - **Označit jako přečtené** vynuluje počet nepřečtených v konverzaci a oznámení zavře.
 - **👍** zareaguje na nejnovější zprávu palcem nahoru.
 
-Na Androidu 11 a novějším se oznámení zprávy může také otevřít jako plovoucí bublina, popsaná v [Bubliny konverzace](messages-and-channels#conversation-bubbles).
+Na Androidu 11 a novějším se oznámení zprávy může také otevřít jako plovoucí bublina, popsaná v [Bubliny konverzace](messages-and-channels#bubliny-konverzace).
 
 ## Na hodinkách
 

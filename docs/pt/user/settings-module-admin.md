@@ -247,7 +247,7 @@ Contador de pessoas que usa pedidos de sondagem Wi-Fi e BLE. Conta os dispositiv
 ### Módulo de mensagem de estado
 
 A mensagem de estado não tem ecrã de módulo. É editada com o resto da identidade do nó,
-em [Definições — Rádio e utilizador](settings-radio-user#user-profile).
+em [Definições — Rádio e utilizador](settings-radio-user#perfil-de-utilizador).
 
 ### Módulo Sinal de baliza mesh
 

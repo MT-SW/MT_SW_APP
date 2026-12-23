@@ -17,7 +17,7 @@ Kai kas nors veikia netinkamai, geriausia, ką galite pridėti prie klaidos pran
 
 Derinimo skydelį atverkite per **Nustatymai → Išplėstiniai → Derinimo skydelis**.
 
-Jei teikiate pranešimą, eksportuokite žurnalus (žr. [Eksportavimas](#exporting)) ir pridėkite `.txt` failą prie pranešimo: MT_SW klaidas praneškite per **Nustatymai → Pranešti apie klaidą ar idėją** (mūsų Discord, grupės ir mesh); tik tada, kai klaida pasireiškia ir originalioje programoje, galite ją pranešti [Meshtastic-Android problemų sekimo sistemoje](https://github.com/meshtastic/Meshtastic-Android/issues). Žurnalo įrašas, apimantis problemos momentą, paverčia „neveikia“ į kažką, ką kūrėjas iš tikrųjų gali atsekti.
+Jei teikiate pranešimą, eksportuokite žurnalus (žr. [Eksportavimas](#eksportavimas)) ir pridėkite `.txt` failą prie pranešimo: MT_SW klaidas praneškite per **Nustatymai → Pranešti apie klaidą ar idėją** (mūsų Discord, grupės ir mesh); tik tada, kai klaida pasireiškia ir originalioje programoje, galite ją pranešti [Meshtastic-Android problemų sekimo sistemoje](https://github.com/meshtastic/Meshtastic-Android/issues). Žurnalo įrašas, apimantis problemos momentą, paverčia „neveikia“ į kažką, ką kūrėjas iš tikrųjų gali atsekti.
 
 ## Dvi skiltys
 
@@ -26,7 +26,7 @@ Derinimo skydelyje yra keturios skirtukai (**Įrenginio žurnalai** – MT_SW pa
 - **Paketai** – iššifruotas mesh srautas, kurį jūsų mazgas išsiuntė ir gavo (protokolo lygio pranešimai). Naudinga diagnozuojant mesh ir maršrutizavimo elgesį.
 - **Programos žurnalai** – paties programos diagnostikos žurnalas (Android *logcat*), įskaitant pačios programos įspėjimus, klaidas ir steko pėdsakus. Paprastai būtent to reikia klaidos pranešimui.
 - **Įrenginio žurnalai** – tiesioginiai pačio įrenginio siunčiami žurnalai (tie patys, kaip jo nuoseklioje prievadoje), su paieška, lygių spalvomis ir eksportu. Pirmiausia įjunkite „Derinimo žurnalai“ įrenginio saugumo nustatymuose. Per Bluetooth jie veikia su bet kuria programine įranga; per Wi-Fi ir USB – tik su MT_SW programine įranga.
-- **Veidrodis** – tiesioginis prijungto mazgo ekrano vaizdas su nuotoliniais valdikliais; žr. [Veidrodis](#mirror).
+- **Veidrodis** – tiesioginis prijungto mazgo ekrano vaizdas su nuotoliniais valdikliais; žr. [Veidrodis](#veidrodis).
 
 Skirtukuose **Paketai** ir **Programos žurnalai** yra po savo mygtuką **eksportuoti** ir kiekvienas sukuria savo failą, todėl galite paimti tą, kuris svarbus, – arba abu.
 

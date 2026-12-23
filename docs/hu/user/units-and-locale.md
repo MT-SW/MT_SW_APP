@@ -139,9 +139,9 @@ Alapesetben az alkalmazás követi az eszközödet, és a mérési rendszer (met
 
 Android 16-tól a rendszerszintű **Mértékrendszer** beállítás felülírja a régiót a távolság, a sebesség és a többi mérés esetében — de a hőmérsékletet nem. A hőmérsékletet külön oldják fel: Android 14-től a **Területi beállítások → Hőmérséklet** alatt önállóan felülírható.
 
-Nem minden angol régió teljesen metrikus. Az **angol (Egyesült Királyság)** távolságban mérföldet és lábat használ, így a csomóponttáblában mérföld és láb magasság jelenik meg. Metrikus távolságokhoz állítsd az alkalmazás **Mértékegységek** beállítását metrikusra (lásd: [Mértékegységek felülírása az alkalmazásban](#overriding-the-units-in-the-app)), vagy válassz teljesen metrikus régiót, például az angol (Kanada), angol (Írország) vagy angol (Új-Zéland) lehetőséget.
+Nem minden angol régió teljesen metrikus. Az **angol (Egyesült Királyság)** távolságban mérföldet és lábat használ, így a csomóponttáblában mérföld és láb magasság jelenik meg. Metrikus távolságokhoz állítsd az alkalmazás **Mértékegységek** beállítását metrikusra (lásd: [Mértékegységek felülírása az alkalmazásban](#mértékegységek-felülírása-az-alkalmazásban)), vagy válassz teljesen metrikus régiót, például az angol (Kanada), angol (Írország) vagy angol (Új-Zéland) lehetőséget.
 
-Néhány telefon egyáltalán nem kínálja a **Területi beállítások** menüt, és csak az angol (Egyesült Államok) lehetőséget listázza. Ezeken használd az alkalmazás **Mértékegységek** beállítását (lásd: [Mértékegységek felülírása az alkalmazásban](#overriding-the-units-in-the-app)).
+Néhány telefon egyáltalán nem kínálja a **Területi beállítások** menüt, és csak az angol (Egyesült Államok) lehetőséget listázza. Ezeken használd az alkalmazás **Mértékegységek** beállítását (lásd: [Mértékegységek felülírása az alkalmazásban](#mértékegységek-felülírása-az-alkalmazásban)).
 
 ### Mértékegységek felülírása az alkalmazásban
 

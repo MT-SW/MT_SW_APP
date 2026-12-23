@@ -44,7 +44,7 @@ Prolazni čvor sa pristupom internetu (Wi-Fi ili Ethernet) objavljuje poruke mre
 | **Korisničko ime** | Prijava na broker | meshdev |
 | **Lozinka** | Prijava na broker | large4cats |
 | **Šifrovanje uključeno** | Objavljeni paketi i dalje su šifrovani ključem kanala | Uključeno |
-| **JSON izlaz uključen** | Prikazuje se samo za čvor sa firmverom starijim od 2.8, ili dok je podešavanje još uključeno. Vidite [Formati poruka](#message-formats) | Isključeno |
+| **JSON izlaz uključen** | Prikazuje se samo za čvor sa firmverom starijim od 2.8, ili dok je podešavanje još uključeno. Vidite [Formati poruka](#formati-poruka) | Isključeno |
 | **TLS uključen** | Bezbedna veza sa brokerom | Isključeno |
 | **Osnovna tema** | Osnovna tema poruka. Prihvataju se slova bilo kog pisma. Prazno polje koristi podrazumevanu vrednost firmvera | `msh`, koju čvor prebacuje u `msh/<REGION>` kad postavite region dok koristi javni broker |
 | **MQTT proki klijenta** | Prosleđuje MQTT kroz povezanu aplikaciju | Isključeno |

@@ -20,7 +20,7 @@ aliases:
 
 Obrazovka Mapa zobrazuje geografické polohy uzlov vo vašom meshi spolu so zdieľanými waypointmi.
 
-V webovej aplikácii mapa, mapy uzlov, trasy, mapa traceroute a mapa objavovania fungujú na MapLibre a [Plánovač lokalít](#site-planner) aj [vrstvy mapy](#map-layers) fungujú tam tiež. Importované súbory a odhady pokrytia vydržia, kým obnovíte stránku alebo zatvoríte kartu prehliadača, a súbory `.kmz` sa nedajú importovať. Offline mapy a sťahovanie terénu sú len v aplikáciách pre Android a počítač.
+V webovej aplikácii mapa, mapy uzlov, trasy, mapa traceroute a mapa objavovania fungujú na MapLibre a [Plánovač lokalít](#plánovač-lokalít) aj [vrstvy mapy](#vrstvy-mapy) fungujú tam tiež. Importované súbory a odhady pokrytia vydržia, kým obnovíte stránku alebo zatvoríte kartu prehliadača, a súbory `.kmz` sa nedajú importovať. Offline mapy a sťahovanie terénu sú len v aplikáciách pre Android a počítač.
 
 ## Zobrazenie mapy
 
@@ -60,7 +60,7 @@ Klepnite na tlačidlo zobrazenia siete (**Otvoriť zobrazenie siete**) medzi tla
 - **Podržte dotykom** uzol alebo waypoint a nájdite ho. Zobrazenie ukáže, o koľko sa otočiť a naklonit, telefón cvakne, ako sa približujete, a jednorazovo pulzuje, keď ste na cieli.
 - Uzol, ktorého neistota polohy pokrýva vaše vlastné miesto, nemá zmysluplný smer, preto ide namiesto toho na radar dole. Namierte telefón nadol, aby sa radar zväčšil.
 - Geofencie waypointov sú vyznačené obrysom a zobrazenie oznámi, keď ste vnútri jedného.
-- [Prieskum signálu](#signal-survey) zobrazené na mape sa kreslia na zemi okolo vás, rovnakými farbami, až do asi 300 m. Keď prieskum zaznamenáva, zobrazenie to oznámi počtom odčítaní, takže môžete prejsť trasu a sledovať, ako sa pokrytie dopĺňa.
+- [Prieskum signálu](#prieskum-signálu) zobrazené na mape sa kreslia na zemi okolo vás, rovnakými farbami, až do asi 300 m. Keď prieskum zaznamenáva, zobrazenie to oznámi počtom odčítaní, takže môžete prejsť trasu a sledovať, ako sa pokrytie dopĺňa.
 
 Keď poloha vášho telefónu nemá nadmorskú výšku, ciele sú v rovnej úrovni s vami a zobrazenie uvádza, že výška je približná. Bez prístupu ku kamere alebo keď je telefón príliš horúci, zobrazenie pokračuje ako kompas.
 
@@ -88,7 +88,7 @@ Waypointy sa vždy vysielajú celému meshu na primárnom kanáli. Na rozdiel od
 | Ikona | Emodži ako vizuálna značka na mape |
 | Uzamknutý | Ak je uzamknutý, upraviť alebo zmazať ho môže iba tvorca |
 | Expirácia | Voliteľný dátum a čas automatického odstránenia |
-| Geofencie | Voliteľná oblasť upozornenia na vstup/výstup — pozri [Geofencie waypointov](#waypoint-geofences) |
+| Geofencie | Voliteľná oblasť upozornenia na vstup/výstup — pozri [Geofencie waypointov](#geofencie-waypointov) |
 
 ### Expirácia waypointu
 
@@ -143,7 +143,7 @@ Každé zapnutie **Zaznamenávať** spustí novú reláciu a vypnutie ju ukonč�
 - **Farby** hodnotia najlepší SNR štvorca voči predvoľbe modemu, na ktorej sa relácia zaznamenala, rovnakým hodnotením ako merač signálu: zelená je dobrá, žltá prijateľná, oranžová zlá a červená príliš slabá na spoľahnutie. Pozri [Ako funguje merač signálu](signal-meter).
 - **Klepnite na štvorec** pre jeho SNR a RSSI, koľko odčítaní obsahuje, koľko uzlov tam bolo počutých a kedy prišiel posledný. Čiary vedú od štvorca ku každému uzlu počutému priamo tam, farbou signálu toho uzla, takže vidíte, ktorý uzol pokrýva ktorú ulicu. Čiara končí tam, kde uzol hlási svoju polohu, s presnosťou, ktorú zdieľa; uzol, ktorý nezdieľa polohu, čiaru nedostane.
 - **Zobraziť ako teplotnú mapu** nahradí štvorce hladkou žiarou v rovnakých farbách. Každá farba žiari tam, kde trasa prešla štvorcami s daným hodnotením, takže miesto, kde ste stáli dlhšie, nežiari jasnejšie ako to, okolo ktorého ste len prešli. Štvorce sa nedajú klepnúť, kým je zobrazená teplotná mapa.
-- **V [zobrazení AR siete](#ar-mesh-view)** sa viditeľné relácie kreslia na zem okolo vás.
+- **V [zobrazení AR siete](#zobrazenie-ar-siete)** sa viditeľné relácie kreslia na zem okolo vás.
 - **Relácie** sú vypísané pod prepínačom, najnovšie prvé. Oko zobrazí alebo skryje reláciu na mape, tlačidlo sťahovania exportuje jej odčítania ako CSV do súboru, ktorý zvolíte, a kôš ju zmaže.
 
 Záznam je vypnutý, kým ho nezapnete, a zostáva zapnutý, kým ho nevypnete alebo sa aplikácia neukončí, takže používa polohu aj keď aplikácia beží na pozadí. Odčítania sa ukladajú pre každé rádio. Zostávajú v zariadení, pokiaľ ich nevyexportujete, a sú zahrnuté v zálohe databázy. Odčítanie sa umiestni tam, kde je rádio: podľa vlastnej GPS rádia, kým jeho posledné určenie polohy nemá menej ako 15 sekúnd, inak podľa polohy vášho telefónu, ak má menej ako 15 sekúnd a je presná na 50 m, alebo nehlási žiadnu presnosť. Rádio s pevnou polohou alebo GPS, ktorá hlási, že stojí, sa umiestni na túto polohu. Pri rádiu pripojenom cez sieť sa poloha telefónu používa iba vtedy, keď rádio nehlási vlastnú polohu, lebo rádio môže byť inde. Ak nie je k dispozícii ani jedno, nič sa nezaznamená; riadok pod **Zaznamenávať** uvedie, čo chýba, s tlačidlom na udelenie prístupu alebo otvorenie nastavení polohy. Záznam sa tiež pozastaví, kým nie je pripojené žiadne rádio, a prvých 15 sekúnd po pripojení. Prieskum signálu funguje na Androide, iPhone/iPad a počítači. Počítač nemá vlastnú polohu, takže používa iba GPS polohu pripojeného rádia; kým rádio nehlási polohu, riadok pod **Zaznamenávať** uvádza, že na ňu čaká.

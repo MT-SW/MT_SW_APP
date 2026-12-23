@@ -196,7 +196,7 @@ Prieš pradėdami atjunkite USB kabelį. Kai kabelis prijungtas, naujasis bootlo
 
 Programa naujausią bootloader siunčia per Bluetooth, tada įdiegia jūsų failą arba originalų leidimą, nes bootloader įrašymas jį ištrina. Visas atnaujinimas trunka apie 10 minučių. Po to eilutėje **Bootloader** rodomas naujausias leidimas.
 
-Prieš įrašydama programa patikrina atsisiuntimą ir perskaito plokštės pavadinimą iš bootloader. Jei paketas nepraeina patikrinimo, nieko neįrašoma. Per Bluetooth atnaujinimas veikia tik su bootloader, kuris naudoja Legacy DFU. Bet kuriuo kitu atveju atnaujinimas sustoja, nieko neįrašius, o programa bando grąžinti mazgą į jo programinę įrangą. Jei jis lieka atnaujinimo režime, žr. [Atnaujinimas įstrigo](#update-stuck). Jei bootloader nurodo kitą plokštę arba jokios, nieko neįrašoma, o mazgas perkraunamas į savo programinę įrangą.
+Prieš įrašydama programa patikrina atsisiuntimą ir perskaito plokštės pavadinimą iš bootloader. Jei paketas nepraeina patikrinimo, nieko neįrašoma. Per Bluetooth atnaujinimas veikia tik su bootloader, kuris naudoja Legacy DFU. Bet kuriuo kitu atveju atnaujinimas sustoja, nieko neįrašius, o programa bando grąžinti mazgą į jo programinę įrangą. Jei jis lieka atnaujinimo režime, žr. [Atnaujinimas įstrigo](#atnaujinimas-įstrigo). Jei bootloader nurodo kitą plokštę arba jokios, nieko neįrašoma, o mazgas perkraunamas į savo programinę įrangą.
 
 Mazgas, kuris po bootloader įrašymo negrįžta per Bluetooth, gali būti baigtas bet kuriuo būdu: įdiekite programinę įrangą iš jo atnaujinimo disko per USB arba atjunkite, perkraukite ir naudokite **Tęsti programinės įrangos atnaujinimą** skirtuke **Prisijungti**.
 

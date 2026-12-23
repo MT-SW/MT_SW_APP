@@ -20,7 +20,7 @@ Skärmen Noder listar alla noder som syns i ditt mesh.
 ## Nodlista
 
 Nodlistan visar alla noder din nod har hört, inklusive:
-- **Nodnamn** — nodens långa namn, eller visningsnamnet du gav den (se [Visningsnamn](#display-names))
+- **Nodnamn** — nodens långa namn, eller visningsnamnet du gav den (se [Visningsnamn](#visningsnamn))
 - **Kortnamn** — 4-teckens identifierare
 - **Signalkvalitet** — SNR, RSSI och ett kvalitetsord, visas bara för noder som din nod hörde direkt. I layouten Komplett visas i stället antalet hopp för en nod som nåtts via ett relä; en nod som bara hörts via MQTT visar ingetdera
 - **Senast hörd** — tid sedan senaste kommunikation
@@ -158,12 +158,12 @@ Från nodlistan kan du:
 - **Tryck** på en nod för att visa dess detaljsida
 - **Tryck och håll** för snabbåtgärder:
   - **Meddelande**, för att öppna ett direktmeddelande
-  - **Ange visningsnamn**, för att ge noden ett [lokalt namn](#display-names)
+  - **Ange visningsnamn**, för att ge noden ett [lokalt namn](#visningsnamn)
   - **Lägg till i favoriter** eller **Ta bort från favoriter**
   - **Stäng av aviseringar** eller **Slå på aviseringar**, visas bara när din egen nod har rapporterat firmware 2.7.18 eller nyare
   - **Traceroute**, som visar **Traceroute om** *N* **s** och är avstängd i 10 sekunder efter varje traceroute-begäran
   - **Öppna kompass**, för en nod med position
-  - **Öppna mesh-vy**, för en nod med position på en telefon som stöder [AR-mesh-vyn](map-and-waypoints#ar-mesh-view)
+  - **Öppna mesh-vy**, för en nod med position på en telefon som stöder [AR-mesh-vyn](map-and-waypoints#ar-meshvy)
   - **Ignorera** eller **Ta bort från ignorerade**
   - **Ta bort**
 
@@ -173,7 +173,7 @@ Tryck och håll i stället på **din egen nod** så får du en egen meny, med ba
 
 - **Uppdatera status** öppnar skärmen Användarinställningar med markören redan i fältet Statusmeddelande. Den kräver firmware 2.7.20 eller nyare med statusmeddelandemodulen. Se [Inställningar — Radio och användare](settings-radio-user) för själva fältet.
 - **Redigera namn** öppnar [Inställningar — Radio och användare](settings-radio-user), där du ändrar namnet din nod sänder till alla.
-- **Dela kontakt** öppnar [kontaktdialogen](#sharing-a-contact), på firmware 2.6.8 eller nyare.
+- **Dela kontakt** öppnar [kontaktdialogen](#dela-en-kontakt), på firmware 2.6.8 eller nyare.
 
 ## Dela en kontakt
 

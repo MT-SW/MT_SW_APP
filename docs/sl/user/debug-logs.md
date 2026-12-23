@@ -17,7 +17,7 @@ Ko nekaj ne deluje prav, so dnevniki aplikacije za odpravljanje napak najkoristn
 
 Odprite **Podatkovno ploščo** prek **Nastavitve → Napredno → Podatkovna plošča**.
 
-Če prijavljate težavo, izvozite dnevnike (glejte [Izvoz](#exporting)) in datoteko `.txt` priložite poročilu: napake MT_SW prijavite prek **Nastavitve → Prijavi napako ali idejo** (naš Discord, skupine in mesh); napako prijavite v [sledilniku težav Meshtastic-Android](https://github.com/meshtastic/Meshtastic-Android/issues) samo, kadar se napaka pojavi tudi v izvirni aplikaciji. Zajem dnevnika, ki zajame trenutek, ko je težava nastala, spremeni „ne deluje“ v nekaj, kar razvijalec lahko dejansko sledi.
+Če prijavljate težavo, izvozite dnevnike (glejte [Izvoz](#izvoz)) in datoteko `.txt` priložite poročilu: napake MT_SW prijavite prek **Nastavitve → Prijavi napako ali idejo** (naš Discord, skupine in mesh); napako prijavite v [sledilniku težav Meshtastic-Android](https://github.com/meshtastic/Meshtastic-Android/issues) samo, kadar se napaka pojavi tudi v izvirni aplikaciji. Zajem dnevnika, ki zajame trenutek, ko je težava nastala, spremeni „ne deluje“ v nekaj, kar razvijalec lahko dejansko sledi.
 
 ## Dva zavihka
 
@@ -26,7 +26,7 @@ Podatkovna plošča ima štiri zavihke (**Dnevniki naprave** je dodatek MT_SW):
 - **Paketi** — dekodirani promet mesha, ki ga je vaše vozlišče poslalo in prejelo (sporočila na ravni protokola). Uporabno za odpravljanje težav z mesh in usmerjanjem.
 - **Dnevniki aplikacije** — dnevnik diagnostike same aplikacije (Android *logcat*), vključno z opozorili, napakami in skladi klicev iz same aplikacije. To je običajno tisto, kar poročilo o napaki potrebuje.
 - **Dnevniki naprave** — sprotni dnevniki, ki jih pošilja sam radio (enako kot na njegovih serijskih vratih), z iskanjem, barvami stopenj in izvozom. Najprej vklopite „Dnevnike za odpravljanje napak“ v varnostnih nastavitvah naprave. Prek Bluetootha deluje z vsakim firmwareom; prek Wi-Fi in USB samo z firmwareom MT_SW.
-- **Zrcalo** — sprotni pogled na zaslon povezanega vozlišča z daljinskimi kontrolniki; glejte [Zrcalo](#mirror).
+- **Zrcalo** — sprotni pogled na zaslon povezanega vozlišča z daljinskimi kontrolniki; glejte [Zrcalo](#zrcalo).
 
 Zavihka **Paketi** in **Dnevniki aplikacije** imata vsak svoj gumb **izvozi** in ustvarita vsak svojo datoteko, tako da vzamete tisto, ki je pomembna — ali obe.
 

@@ -20,7 +20,7 @@ Sõlmede ekraan loetleb kõik sinu kärgvõrgus nähtavad sõlmed.
 ## Sõlmede loend
 
 Sõlmede loend näitab kõiki sõlmi, mida sinu sõlm on kuulnud, sealhulgas:
-- **Sõlme nimi** — sõlme pikk nimi või sinu antud kuvanimi (vt [Kuvanimed](#display-names))
+- **Sõlme nimi** — sõlme pikk nimi või sinu antud kuvanimi (vt [Kuvanimed](#kuvanimed))
 - **Lühinimi** — 4-tähemärgiline tunnus
 - **Signaali kvaliteet** — SNR, RSSI ja kvaliteedisõna, näidatakse ainult sõlmede puhul, mida sinu sõlm kuulis otse. Täieliku paigutuse korral näitab edastaja kaudu jõudnud sõlm siin oma hüpete arvu; ainult MQTT kaudu kuuldud sõlm ei näita kumbagi
 - **Viimati kuuldud** — aeg viimasest sidest
@@ -155,12 +155,12 @@ Sõlmede loendist saad:
 - **Puudutada** sõlme, et näha selle üksikasjade lehte
 - **Puudutada ja hoida** kiirtoimingute jaoks:
   - **Sõnum**, et avada otsesõnum
-  - **Määra kuvanimi**, et anda sõlmele [kohalik nimi](#display-names)
+  - **Määra kuvanimi**, et anda sõlmele [kohalik nimi](#kuvanimed)
   - **Lisa lemmikutesse** või **Eemalda lemmikutest**
   - **Vaigista teavitused** või **Tühista vaigistus**, mida näidatakse ainult siis, kui sinu oma sõlm on teatanud püsivara 2.7.18 või uuemast
   - **Marsruudi jälgimine**, mis kuvab **Marsruudi jälgimine N s pärast** ja jääb pärast iga marsruudipäringut 10 sekundiks keelatuks
   - **Ava kompass**, asukohaga sõlme puhul
-  - **Ava kärgvõrgu vaade**, asukohaga sõlme puhul telefonil, mis toetab [AR-kärgvõrgu vaadet](map-and-waypoints#ar-mesh-view)
+  - **Ava kärgvõrgu vaade**, asukohaga sõlme puhul telefonil, mis toetab [AR-kärgvõrgu vaadet](map-and-waypoints#ar-mesh-vaade)
   - **Ignoreeri** või **Eemalda ignoreeritute hulgast**
   - **Eemalda**
 
@@ -170,7 +170,7 @@ Selle asemel puuduta **oma sõlme** ja hoia all, siis avaneb sellele oma menüü
 
 - **Uuenda olekut** avab kasutajaseadete ekraani, kus kursor on juba olekuteksti väljal. Vajab püsivara 2.7.20 või uuemat koos lisatud olekumooduliga. Väljale endale vaata [Seaded — Seade ja kasutaja](settings-radio-user).
 - **Muuda nime** avab [Seaded — Seade ja kasutaja](settings-radio-user), kus muudad nime, mille sinu sõlm kõigile edastab.
-- **Jaga kontakti** avab [kontaktidialoogi](#sharing-a-contact), püsivaral 2.6.8 või uuemal.
+- **Jaga kontakti** avab [kontaktidialoogi](#kontakti-jagamine), püsivaral 2.6.8 või uuemal.
 
 ## Kontakti jagamine
 

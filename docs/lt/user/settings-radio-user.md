@@ -40,7 +40,7 @@ Skiltyje **Nustatymai → Naudotojas**. Ekrane taip pat rodomi tik skaitomi **Ma
 | Nustatymas | Aprašymas | Numatytasis |
 |---------|-------------|---------|
 | Licencijuotas radijo mėgėjas (Ham) | Įjunkite, jei turite radijo mėgėjo licenciją. Įjungimas pirmiausia reikalauja patvirtinimo lange, nes licencijuotas režimas pašalina kanalo šifravimo raktus ir visą srautą siunčia kaip paprastą tekstą. Programinėje įrangoje, kuri pasirašo paketus, santraukoje pridedama, kad pasirašytas NodeInfo sieja jūsų šaukinį su mazgo raktu, bet neįrodo, kad turite licenciją, ir kad parašas aptinka pakeitimus, bet nepadaro srauto privataus ir nesustabdo pakartojimų. Savo mazge tada **Ilgas pavadinimas** pervadinamas į **Šaukinys** (iki 7 simbolių), o atsiranda atskiras, neprivalomas **Ilgas pavadinimas**, pridedamas prie šaukinio. Nuotoliniame administravime laukas lieka **Ilgas pavadinimas** | Išjungta |
-| Ilgas pavadinimas | Vardas, kurį transliuoja jūsų mazgas. Iki 24 baitų programinėje įrangoje 2.8 ar naujesnėje, o senesnėje — 39. Kitam mazgui pervadinti tik šiame įrenginyje žr. [Rodomi vardai](nodes#display-names) | Nustatė programinė įranga |
+| Ilgas pavadinimas | Vardas, kurį transliuoja jūsų mazgas. Iki 24 baitų programinėje įrangoje 2.8 ar naujesnėje, o senesnėje — 39. Kitam mazgui pervadinti tik šiame įrenginyje žr. [Rodomi vardai](nodes#rodomi-vardai) | Nustatė programinė įranga |
 | Trumpas pavadinimas | Iki keturių simbolių | Nustatė programinė įranga |
 | Būsenos pranešimas | Trumpas, viešas laisvo teksto būsenos pranešimas, kurį kiti mazgai rodo šalia jūsų mazgo, iki 80 baitų; išvalomas lauke esančiu **✕**. Mazgas transliuoja jį tinkle, kai jį pakeičiate, ir vėl kas 12 valandų. Reikia programinės įrangos 2.7.20 ar naujesnės, kitaip jo nėra | Tuščias |
 | Nepasiekiamas žinutėms | Pažymi mazgą kaip nestebimą ar infrastruktūros mazgą, kuriam neturėtų būti siunčiamos žinutės. Ši programa jį rodo piktograma mazgų sąraše. Pakeisti reikia programinės įrangos 2.6.9 ar naujesnės | Išjungta |
@@ -84,13 +84,13 @@ Skiltyje **Nustatymai → LoRa**. Šie nustatymai lemia, kur ir kaip mazgas perd
 | Leisti MQTT | Leisti šliuzams persiųsti jūsų paketus į MQTT | Išjungta |
 | Perrašyti darbo ciklą | Ignoruoja regiono darbo ciklo ribą. Daugumoje regionų neteisėta; įjunkite tik ten, kur leidžia jūsų licencija | Išjungta |
 | Išjungti PA ventiliatorių | Išjungti galios stiprintuvo ventiliatorių. Rodoma tik aparatinėje įrangoje, kurią jis turi | Išjungta |
-| Profiliai | Greičio ir nuotolio kompromisas, išvardytas pilnais pavadinimais, pavyzdžiui, **Ilgas nuotolis – greitas**. Žr. [Modemo profiliai](#modem-presets) | Long Fast. Kai mazgas su programine įranga 2.8 ar naujesne pirmą kartą nustatomas JAV regionui, programa parenka Long Turbo |
+| Profiliai | Greičio ir nuotolio kompromisas, išvardytas pilnais pavadinimais, pavyzdžiui, **Ilgas nuotolis – greitas**. Žr. [Modemo profiliai](#modemo-profiliai) | Long Fast. Kai mazgas su programine įranga 2.8 ar naujesne pirmą kartą nustatomas JAV regionui, programa parenka Long Turbo |
 | Regionas | Reguliavimo regionas dažnių juostoms. Prieš siųsdami turite jį nustatyti. Programinėje įrangoje 2.8 ar naujesnėje pirmasis nustatytas regionas taip pat sukuria mazgo tapatybės raktą ir jam suteikia naują mazgo numerį | Nenustatyta (būtina sukonfigūruoti) |
 | RX padidintas stiprinimas | Papildomas priėmimo stiprinimas SX126x radijuose; kainuoja šiek tiek srovės | Įjungta |
 | Sklaidos koeficientas | Tik rankinis režimas: 5–12. Didesnis plinta toliau, bet lėčiau. SX127x (RF95) radijuose programinė įranga nepriima 5 ar 6 ir vietoj jų naudoja 11 | Pagal profilį |
 | Perdavimas įjungtas | Išjungus, mazgas tik priima | Įjungta |
 | Perdavimo galia | dBm. 0 naudoja didžiausią regione leistiną galią, kas tinka daugumai mazgų | 0 (regiono maksimumas) |
-| Skaidrusis režimas | Paverčia mazgą neapdorotu LoRa modemu kitai programai, pavyzdžiui, meshtasticd. Prieš įjungiant programa prašo patvirtinimo, nes žinutės, pozicijos, mazgų atnaujinimai ir nuotolinis administravimas programoje, kol jis įjungtas, nebeveikia. Galite jį keisti tik mazge, prie kurio esate prijungti; nuotolinis mazgas, kuriame jis įjungtas, rodomas tik skaitymui, nes nuotolinis administravimas nepasiekia mazgo skaidriame režime. Programinė įranga, kuri to nepalaiko, nustatymą ignoruoja, o įrašymas apie tai praneša. Žr. [Skaidrusis režimas](connections#transparent-mode) | Išjungta |
+| Skaidrusis režimas | Paverčia mazgą neapdorotu LoRa modemu kitai programai, pavyzdžiui, meshtasticd. Prieš įjungiant programa prašo patvirtinimo, nes žinutės, pozicijos, mazgų atnaujinimai ir nuotolinis administravimas programoje, kol jis įjungtas, nebeveikia. Galite jį keisti tik mazge, prie kurio esate prijungti; nuotolinis mazgas, kuriame jis įjungtas, rodomas tik skaitymui, nes nuotolinis administravimas nepasiekia mazgo skaidriame režime. Programinė įranga, kuri to nepalaiko, nustatymą ignoruoja, o įrašymas apie tai praneša. Žr. [Skaidrusis režimas](connections#skaidrusis-režimas) | Išjungta |
 | Naudoti profilį | Išjunkite, kad **Sklaidos koeficientą**, **Kodavimo spartą** ir **Juostą** nustatytumėte rankiniu būdu, o ne imtumėte iš modemo profilio | Įjungta |
 
 Profilių sąrašas taip pat filtruojamas pagal tai, ką jūsų regionas teisėtai leidžia, todėl profilis, leidžiamas viename regione, kitame nepasirodo. Pakeitus regioną, dabartinis profilis gali tapti neteisėtu — programa jį pataiso, perjungdama į paties regiono numatytąjį, o ne palikdama nenaudojamą nustatymą. Regionų sąrašas taip pat filtruojamas pagal tai, ką palaiko jūsų programinė įranga, todėl 2.8 pridėti regionai rodomi tik nuo 2.8 versijos, kartu su bet kuriuo regionu, kuris jau nustatytas mazge.
@@ -142,7 +142,7 @@ Modemo profilis valdo pagrindinį kompromisą tarp **nuotolio** ir **duomenų sp
 
 Visi mazgai tame pačiame kanale turi naudoti tą patį modemo profilį. Mazgai su nesutampančiais profiliais negali bendrauti, net jei turi tą patį dažnį ir šifravimo raktą.
 
-Nuotolio įverčiai lentelėje [Modemo profiliai](#modem-presets) daro prielaidą, kad reljefas lygus, o antenos kuklios. Aukščio pranašumas (kalva, stogas) gerokai padidina veiksmingą nuotolį. Gerai išdėstytas Maršrutuotojas su Long Fast dažnai gali pranokti žemės lygio mazgą su Long Slow.
+Nuotolio įverčiai lentelėje [Modemo profiliai](#modemo-profiliai) daro prielaidą, kad reljefas lygus, o antenos kuklios. Aukščio pranašumas (kalva, stogas) gerokai padidina veiksmingą nuotolį. Gerai išdėstytas Maršrutuotojas su Long Fast dažnai gali pranokti žemės lygio mazgą su Long Slow.
 
 ## Ekrano konfigūracija
 

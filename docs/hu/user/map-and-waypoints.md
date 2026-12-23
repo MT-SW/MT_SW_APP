@@ -20,7 +20,7 @@ aliases:
 
 A Térkép képernyő a háló csomópontjainak földrajzi helyzetét mutatja, a megosztott útpontokkal együtt.
 
-A webalkalmazásban a térkép, a csomóponttérképek, a nyomvonalak, az ugrásútvonal-térkép és a felderítési térkép MapLibre-on működik, és a [Helyszíntervező](#site-planner) és a [térképrétegek](#map-layers) is ott működnek. Az importált fájlok és a lefedettség-becslések addig maradnak meg, amíg újra nem töltöd vagy be nem zárod a böngészőlapot, a `.kmz` fájlokat pedig nem lehet importálni. Az offline térképek és a terep-letöltések csak az Android- és az asztali alkalmazásban érhetők el.
+A webalkalmazásban a térkép, a csomóponttérképek, a nyomvonalak, az ugrásútvonal-térkép és a felderítési térkép MapLibre-on működik, és a [Helyszíntervező](#helyszíntervező) és a [térképrétegek](#térképrétegek) is ott működnek. Az importált fájlok és a lefedettség-becslések addig maradnak meg, amíg újra nem töltöd vagy be nem zárod a böngészőlapot, a `.kmz` fájlokat pedig nem lehet importálni. Az offline térképek és a terep-letöltések csak az Android- és az asztali alkalmazásban érhetők el.
 
 ## Térképnézet
 
@@ -60,7 +60,7 @@ Koppints a térkép gombjai közül a mesh-nézet gombra (**Mesh-nézet megnyit�
 - **Érintsd és tartsd** egy csomópontot vagy útpontot, hogy megtaláld. A nézet megmondja, merre és mennyit fordulj, és dönts, a telefon kattan, ahogy közelebb fordulsz, és egyszer megpulzál, amint célba értél.
 - Az a csomópont, amelynek helyzetbizonytalansága lefedi a saját helyedet, nem ad értelmes irányt, ezért a lenti radaron jelenik meg. Tartsd a telefont lefelé, hogy a radar nagyobb legyen.
 - Az útpont-geokerítések körvonallal vannak jelölve, a nézet pedig jelzi, ha egy ilyen területen belül vagy.
-- A térképen látszó [jelerősség-felmérési](#signal-survey) munkamenetek a körülötted lévő talajra vannak festve, ugyanazokkal a színekkel, kb. 300 m-ig. Amíg egy felmérés rögzít, a nézet ezt az olvasások számával jelzi, így végigsétálhatsz egy útvonalon, és nézheted, ahogy a lefedettség kitöltődik.
+- A térképen látszó [jelerősség-felmérési](#jelerősség-felmérés) munkamenetek a körülötted lévő talajra vannak festve, ugyanazokkal a színekkel, kb. 300 m-ig. Amíg egy felmérés rögzít, a nézet ezt az olvasások számával jelzi, így végigsétálhatsz egy útvonalon, és nézheted, ahogy a lefedettség kitöltődik.
 
 Ha a telefonod helyzetének nincs magassága, a célok vízszintesen állnak veled szemben, és a nézet jelzi, hogy a magasság csak megközelítő. Kamera-hozzáférés nélkül, vagy ha a telefon túl meleg, a nézet iránytűként működik tovább.
 
@@ -88,7 +88,7 @@ Az útpontok mindig a teljes hálóba mennek ki, az elsődleges csatornán. Az �
 | Ikon | Vizuális jelölő emodzsi a térképen |
 | Zárolt | Zárolt állapotban csak a létrehozó szerkesztheti vagy törölheti |
 | Lejárat | Nem kötelező automatikus törlési dátum és időpont |
-| Geokerítés | Nem kötelező belépési/kilépési riasztási terület — lásd [Útpont-geokerítések](#waypoint-geofences) |
+| Geokerítés | Nem kötelező belépési/kilépési riasztási terület — lásd [Útpont-geokerítések](#útpont-geokerítések) |
 
 ### Az útpont lejárata
 
@@ -143,7 +143,7 @@ Minden alkalommal, amikor bekapcsolod a **Rögzítés** kapcsolót, új munkamen
 - A **színek** a négyzet legjobb SNR-értékét a munkamenet rögzítésekor használt modemprofilhoz mérik, ugyanazzal az értékeléssel, amelyet a jelerősség-mérő használ: a zöld a jó, a sárga a megfelelő, a narancs a gyenge, a piros pedig túl gyenge ahhoz, hogy számítani lehessen rá. Lásd: [Így működik a jelerősség-mérő](signal-meter).
 - **Koppints egy négyzetre** az SNR- és RSSI-értékekért, azért, hogy hány olvasatot tartalmaz, hány csomópontot hallottak ott, és mikor érkezett az utolsó. Vonalak mennek a négyzettől az ott közvetlenül hallott csomópontokig, az adott csomópont jelének színében, így látszik, melyik csomópont melyik utcát fedi le. A vonal ott ér véget, ahol a csomópont megadja a helyzetét, a megosztott pontossággal; az a csomópont, amely nem oszt meg helyzetet, nem kap vonalat.
 - A **Hőtérképként mutatja** a négyzeteket a színeikkel azonos, sima fényre cseréli. Minden szín ott izzik, ahol az útvonal az adott besorolású négyzeteken haladt át, így az a hely, ahol sokáig álltál, nem izzik erősebben, mint az, amelyen csak elhajtottál. Hőtérkép közben a négyzetekre nem lehet koppintani.
-- A **mesh-nézet** (lásd [AR mesh-nézet](#ar-mesh-view)) a látható munkamenetek a körülötted lévő talajra festve látszanak.
+- A **mesh-nézet** (lásd [AR mesh-nézet](#ar-mesh-nézet)) a látható munkamenetek a körülötted lévő talajra festve látszanak.
 - A **munkamenetek** a kapcsoló alatt listázódnak, a legújabb legelöl. A szem ikon megjeleníti vagy elrejti a munkamenetet a térképen, a letöltés gomb az olvasatokat CSV-fájlba exportálja egy általad választott helyre, a kuka pedig törli.
 
 A rögzítés addig ki van kapcsolva, amíg be nem kapcsolod, és addig marad bekapcsolva, amíg ki nem kapcsolod vagy az alkalmazás be nem zárul, így háttérben is használja a helyzetet, amíg az alkalmazás fut. Az olvasatok eszközönként vannak tárolva. Az eszközödön maradnak, hacsak nem exportálod őket, és benne vannak az adatbázis-mentésben. Egy olvasat ott kerül rögzítésre, ahol a rádió van: a rádió saját GPS-ével, amíg az utolsó helymeghatározása 15 másodpercnél frissebb, különben a telefonod helymeghatározásával, ha az 15 másodpercnél frissebb és 50 m pontos, vagy nincs pontosságot jelentve. A rögzített helyzetű rádiót, vagy azt, amelynek a GPS-e mozdulatlanságot jelez, az adott helyzetben rögzíti. Hálózaton csatlakozó rádió esetén a telefon helyzetét csak akkor használja, ha a rádió nem jelent saját helyzetet, mert a rádió máshol is lehet. Ha egyik sincs, semmi nem naplózódik; a **Rögzítés** alatti sor megmondja, mi hiányzik, egy gombbal a hozzáférés megadásához vagy a helybeállítások megnyitásához. A rögzítés szünetel akkor is, ha nincs csatlakoztatott rádió, és az első 15 másodpercben csatlakozás után. A jelerősség-felmérés Androidon, iPhone/iPad-en és asztali gépen működik. A számítógépnek nincs saját helyzete, ezért csak a csatlakoztatott rádió GPS-helyzetét használja; amíg a rádió nem jelentett egyet, a **Rögzítés** alatti sor azt mutatja, hogy erre vár.

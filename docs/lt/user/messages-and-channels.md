@@ -46,7 +46,7 @@ Vien rakto ilgis piktogramos nekeičia: 128 bitų ir 256 bitų raktas abu rodo �
 4. Nustatykite kanalo pavadinimą ir **PSK**, o taip pat pasirinkite, ar kanalas naudoja MQTT siuntimą į internetą ir gavimą iš jo. Pavadinus naują kanalą, programa jums sugeneruoja naują 256 bitų raktą; atnaujinimo piktograma šalia **PSK** sugeneruoja dar vieną.
 5. Palieskite **Išsaugoti**, kad uždarytumėte redaktorių. Pakeitimas kol kas yra tik jūsų telefone.
 6. Palieskite **Siųsti** kanalų sąrašo apačioje, kad įrašytumėte pakeitimus į mazgą. **Atšaukti** arba išėjimas iš ekrano nepalietus **Siųsti** pakeitimus atmeta.
-7. Neprivaloma: bendrinkite kanalus su žmonėmis, kuriems reikia prieigos – žr. [Kanalų bendrinimas ir importavimas](#sharing-and-importing-channels).
+7. Neprivaloma: bendrinkite kanalus su žmonėmis, kuriems reikia prieigos – žr. [Kanalų bendrinimas ir importavimas](#kanalų-bendrinimas-ir-importavimas).
 
 Palietus esamą kanalą atsidaro tas pats redaktorius, kuriame galite pakeisti pavadinimą, PSK, MQTT siuntimą ir gavimą bei pozicijos tikslumą. Kanale, kuris nesaugiai šifruojamas, **Tiksli vieta** išjungta, o tikslumo slankiklis sustoja ties 15 bitų. Nuo 2.7.13 programinės įrangos redaktoriuje taip pat yra **Nutildyti įrenginyje** – tiek savo mazgui, tiek nuotoliniam administravimui. Tai nutildo kanalo signalinį garsą, LED ir ekrano įspėjimus įrenginyje bei jo pranešimus visose prie jo prijungtose programose, išskyrus kritinį signalą ar žinutę, kurioje jus paminėjo. Žinutė su varpelio simboliu vis tiek įjungia įrenginio varpelio įspėjimus, jei jie įjungti. Skirtuke **Žinutės** toks kanalas rodo nutildymo piktogramą, o jo langas **Nutildyti pranešimus** sako, kad jis nutildytas įrenginyje. Bendrinamas kanalo kodas nutildymo niekada neperduoda, o importavimas palieka nutildymus, kuriuos programa paskutinį kartą nuskaitė iš jūsų mazgo. Kiekvienas šio ekrano pakeitimas – pridėjimas, redagavimas, trynimas ar kanalo perkėlimas į naują eilę – laukia **Siųsti** tuo pačiu būdu.
 
@@ -57,7 +57,7 @@ Ekrane **Kanalai** palieskite **Bendrinti kanalus**, kad būtų parodytas QR kod
 - **Pakeisti** perrašo visus kanalus jų mazge jūsų kanalais ir pritaiko jūsų LoRa nustatymus.
 - **Pridėti** palieka jų kanalus ir LoRa nustatymus ir prideda jūsų kanalus prie jų.
 
-Android telefone su Bluetooth tame lange **Spausdinti etiketę** atspausdina kodą kaip kanalo etiketę ant Niimbot D110 arba B1 etikečių spausdintuvo – tiesiog kaip [kontaktas spausdinamas kaip vardo ženklelis](nodes#printing-a-name-tag). Etiketėje nurodomas pirmasis kanalas, jo regionas ir nustatymas bei tai, ar nuskaitymas prideda kanalus, ar juos pakeičia. Kanalų rinkinys, kurio QR kodas etiketėje būtų per tankus nuskaityti, neatspausdinamas; norėdami atspausdinti, bendrinkite mažiau kanalų.
+Android telefone su Bluetooth tame lange **Spausdinti etiketę** atspausdina kodą kaip kanalo etiketę ant Niimbot D110 arba B1 etikečių spausdintuvo – tiesiog kaip [kontaktas spausdinamas kaip vardo ženklelis](nodes#vardo-lipduko-spausdinimas). Etiketėje nurodomas pirmasis kanalas, jo regionas ir nustatymas bei tai, ar nuskaitymas prideda kanalus, ar juos pakeičia. Kanalų rinkinys, kurio QR kodas etiketėje būtų per tankus nuskaityti, neatspausdinamas; norėdami atspausdinti, bendrinkite mažiau kanalų.
 
 Norėdami priimti kito žmogaus kanalus, naudokite importavimo mygtuką tame pačiame ekrane: **Nuskaityti bendrinamų kanalų QR kodą**, **Įvesti bendrinamų kanalų URL** arba, telefone su NFC, **Nuskaityti bendrinamus kanalus NFC**. Langas **Importuoti kanalus** išvardija gaunamus kanalus. Kodas, sukurtas su **Pakeisti**, atsidaro su pažymėtu **Pakeisti**, kodas, sukurtas su **Pridėti**, siūlo tik **Pridėti**, o **Pakeisti** ir **Pridėti** valdiklis tik parenka režimą: jūsų mazge nieko nepasikeičia, kol nepalietę **Pakeisti kanalus** arba **Pridėti kanalus**. Kanalas, kuris perduoda žinutes į MQTT arba iš jo arba bendrina jūsų vietą, tai nurodo savo eilutėje.
 
@@ -110,7 +110,7 @@ matote, ko jums reikia vienu žvilgsniu, ir galite veikti tiesiogiai:
 - **Braukite dešinėn, kad nutildytumėte** (dar kartą braukite, kad įjungtumėte garsą) ir
   **braukite kairėn, kad ištrintumėte**. Braukimas nutildo tol, kol įjungiate garsą. Trynimas pirmiausia klausia; nutildymas
   rodo pranešimą su **Anuliuoti**. Šie nutildymai yra paties telefono; kanalas, nutildytas įrenginyje,
-  lieka nutildytas, kol neišjungiate **Nutildyti įrenginyje** [kanalo redaktoriuje](#adding-a-channel).
+  lieka nutildytas, kol neišjungiate **Nutildyti įrenginyje** [kanalo redaktoriuje](#kanalo-pridėjimas).
 - **Palaikykite, kad pažymėtumėte** vieną ar kelis pokalbius, tada veiksmų juostoje **Prisegti**,
   **Pažymėti kaip neskaitytą**, nutildyti arba ištrinti juos kartu. Veiksmų juostos nutildymas
   atveria **Nutildyti pranešimus**, kur pasirenkate **8 valandas**, **1 savaitę** arba
@@ -143,7 +143,7 @@ Būsenos žyma rodoma tik po **jūsų pačių** siunčiamomis žinutėmis (gauna
 | Perduota, gavėjas nepatvirtino | Tiesioginei žinutei rodoma įspėjimo spalva – žinutė buvo perduota, bet patvirtinimo dar nėra |
 | Maršrutizuojama per SF++ grandinę… | Maršrutizuojama arba buferizuojama Store & Forward Plus Plus grandinės |
 | Patvirtinta SF++ grandinėje | Patvirtinta, kad pristatyta per SF++ grandinę |
-| Klaida | Pristatyti nepavyko – palieskite būseną, kad pamatytumėte konkrečią priežastį (žr. [Siuntimo klaidos](#delivery-errors)) |
+| Klaida | Pristatyti nepavyko – palieskite būseną, kad pamatytumėte konkrečią priežastį (žr. [Siuntimo klaidos](#siuntimo-klaidos)) |
 
 Palieskite būseną po bet kuria jūsų išsiųsta žinute, kad atvertumėte pristatymo išsamią informaciją. Nepavykusiai žinutei arba tiesioginei žinutei, pažymėtai **Perduota, gavėjas nepatvirtino**, pasirinkite **Siųsti iš naujo**, kad ją išsiųstumėte dar kartą. Žinutė išlieka savo vietoje pokalbyje, o jos būsena prasideda iš naujo. **Siųsti iš naujo** nesiūloma **Kanalo / rakto neatitikimui** ar **Žinutė per didelė siuntimui**, kurių antras bandymas neištaisys, arba archyvuotame pokalbyje.
 

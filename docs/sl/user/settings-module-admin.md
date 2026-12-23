@@ -239,7 +239,7 @@ Vaše vozlišče spremeni v sistem opozoril za senzor gibanja ali vrat. Ko GPIO 
 
 ### Modul Statusno sporočilo
 
-Statusno sporočilo nima zaslona modula. Ureja se skupaj z ostalo identiteto vozlišča na zaslonu [Nastavitve — Radio in uporabnik](settings-radio-user#user-profile).
+Statusno sporočilo nima zaslona modula. Ureja se skupaj z ostalo identiteto vozlišča na zaslonu [Nastavitve — Radio in uporabnik](settings-radio-user#uporabniški-profil).
 
 ### Modul Mesh Beacon
 

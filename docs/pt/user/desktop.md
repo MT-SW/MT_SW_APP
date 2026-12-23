@@ -145,8 +145,8 @@ Requisitos:
 
 - Os downloads de mapa base offline e os arquivos `.mbtiles` locais não estão disponíveis no computador. O relevo offline está — consulte [Mapa e pontos de passagem](map-and-waypoints).
 - A importação de `.kml`/`.kmz`/GeoJSON funciona — consulte
-  [Mapa e pontos de passagem](map-and-waypoints#map-layers). As fontes de mosaicos de rede personalizadas também funcionam — consulte
-  [Mapa e pontos de passagem](map-and-waypoints#adding-your-own-tile-source)
+  [Mapa e pontos de passagem](map-and-waypoints#camadas-do-mapa). As fontes de mosaicos de rede personalizadas também funcionam — consulte
+  [Mapa e pontos de passagem](map-and-waypoints#adicionar-a-sua-própria-fonte-de-tiles)
 - O fluxo de manutenção USB — apagar de fábrica e atualizar o bootloader nRF52/RP2040 — é exclusivo do Android, e a aplicação de computador
   não o oferece. Use em alternativa o [Web Flasher](https://flasher.meshtastic.org)
 - Algumas funcionalidades específicas do Android (widgets, determinados canais de notificação) não estão disponíveis

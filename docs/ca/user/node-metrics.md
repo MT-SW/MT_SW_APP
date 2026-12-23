@@ -194,7 +194,7 @@ El botó de gràfic de la fila **Posició** obre l'historial de posicions del no
 
 ## Informació de veïns
 
-Mostra quins nodes pot escoltar directament un node determinat, cosa útil per entendre la topologia de la xarxa mesh. La fila **Informació de veïns** apareix quan la llista de veïns d'aquell node ha arribat a l'aplicació, o mentre el mòdul està activat per al vostre node connectat. El seu registre mostra el recompte de veïns i el SNR mitjà de cada informe, i llista cada informe i cada sol·licitud que no ha tingut resposta. Vegeu [Descobriment de la xarxa local](discovery#neighbor-info) per activar el mòdul.
+Mostra quins nodes pot escoltar directament un node determinat, cosa útil per entendre la topologia de la xarxa mesh. La fila **Informació de veïns** apareix quan la llista de veïns d'aquell node ha arribat a l'aplicació, o mentre el mòdul està activat per al vostre node connectat. El seu registre mostra el recompte de veïns i el SNR mitjà de cada informe, i llista cada informe i cada sol·licitud que no ha tingut resposta. Vegeu [Descobriment de la xarxa local](discovery#informació-de-veïns) per activar el mòdul.
 
 ## Mètriques de l'amfitrió
 

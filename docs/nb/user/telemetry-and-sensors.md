@@ -132,7 +132,7 @@ Noder med partikkel- eller CO₂-sensorer rapporterer luftkvalitetsdata:
 
 CO₂-sensorer som SCD4x rapporterer også sin egen temperatur og luftfuktighet, som vises sammen med avlesningene over. Fra PM2.5-historikken utleder appen i tillegg en **EPA NowCast AQI**-verdi.
 
-CO₂-avlesningen er fargekodet etter alvorlighet (Good → Stuffy → Poor → Unsafe → Evacuate). Se [Node Metrics — Air Quality](node-metrics#air-quality-metrics) for de nøyaktige ppm-områdene, fargene og AQI-detaljene.
+CO₂-avlesningen er fargekodet etter alvorlighet (Good → Stuffy → Poor → Unsafe → Evacuate). Se [Node Metrics — Air Quality](node-metrics#luftkvalitetsmålinger) for de nøyaktige ppm-områdene, fargene og AQI-detaljene.
 
 Luftkvalitetsdata kan vises som infokort på nodedetaljskjermen, tegnes over tid og eksporteres til CSV.
 

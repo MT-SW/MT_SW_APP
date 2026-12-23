@@ -17,7 +17,7 @@ Kui midagi tõrgub, on rakenduse silumislogid kõige kasulikum asi, mille saad v
 
 Ava **Silumispaneel** menüüst **Seaded → Täpsemad → Silumispaneel**.
 
-Kui esitad probleemiteate, ekspordi oma logid (vt [Eksportimine](#exporting)) ja lisa `.txt`-fail oma teatele: MT_SW vigadest teata läbi **Seaded → Teata veast või ideest** (meie Discordi, gruppide ja mesh-i kaudu); Meshtastic-Android probleemide jälgijale [Meshtastic-Android probleemide jälgija](https://github.com/meshtastic/Meshtastic-Android/issues) saab teatada ainult siis, kui viga esineb ka algses rakenduses. Logi, mis katab hetke, mil probleem tekkis, muudab "ei tööta" millekski, mida arendaja tegelikult jälgida saab.
+Kui esitad probleemiteate, ekspordi oma logid (vt [Eksportimine](#eksportimine)) ja lisa `.txt`-fail oma teatele: MT_SW vigadest teata läbi **Seaded → Teata veast või ideest** (meie Discordi, gruppide ja mesh-i kaudu); Meshtastic-Android probleemide jälgijale [Meshtastic-Android probleemide jälgija](https://github.com/meshtastic/Meshtastic-Android/issues) saab teatada ainult siis, kui viga esineb ka algses rakenduses. Logi, mis katab hetke, mil probleem tekkis, muudab "ei tööta" millekski, mida arendaja tegelikult jälgida saab.
 
 ## Kaks vahelehte
 
@@ -26,7 +26,7 @@ Silumispaneelil on neli vahelehte (**Seadme logid** on MT_SW lisand):
 - **Paketid** — dekodeeritud mesh-liiklus, mille sinu sõlm on saatnud ja vastu võtnud (protokollitaseme sõnumid). Kasulik mesh-i ja marsruutimise käitumise uurimiseks.
 - **Rakenduse logid** — rakenduse enda diagnostikalogi (Androidi *logcat*), sealhulgas hoiatused, vead ja rakenduse enda veateated. Tavaliselt on just see, mida veateade vajab.
 - **Seadme logid** — seadme enda saadetud otseloogid (samad, mis tema jadaportil), koos otsingu, taseme värvide ja eksportimisega. Luba kõigepealt "Silumislogid" seadme turvaseadetes. Bluetoothi kaudu töötab see igal püsivaral; Wi-Fi ja USB kaudu ainult MT_SW püsivaraga.
-- **Peegel** — ühendatud sõlme ekraani otsevaade kaugjuhtimisnuppudega; vt [Peegel](#mirror).
+- **Peegel** — ühendatud sõlme ekraani otsevaade kaugjuhtimisnuppudega; vt [Peegel](#peegel).
 
 Vahelehtedel **Paketid** ja **Rakenduse logid** on igaühel oma **ekspordi** nupp ja oma fail, nii et võid võtta kumb vajad — või mõlemad.
 

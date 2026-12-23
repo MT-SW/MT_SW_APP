@@ -249,7 +249,7 @@ Mensentelling via Wi-Fi- en BLE-probe-requests. Telt apparaten in de buurt door 
 ### Statusberichtmodule
 
 Het statusbericht heeft geen modulescherm. Het wordt bewerkt samen met de rest van de identiteit van het knooppunt, op
-[Instellingen — Radio & gebruiker](settings-radio-user#user-profile).
+[Instellingen — Radio & gebruiker](settings-radio-user#gebruikersprofiel).
 
 ### Mesh-baken-module
 

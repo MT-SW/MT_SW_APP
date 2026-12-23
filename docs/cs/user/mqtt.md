@@ -44,7 +44,7 @@ Brána s přístupem k internetu (Wi-Fi nebo Ethernet) publikuje zprávy mesh do
 | **Uživatelské jméno** | Ověření u brokeru | meshdev |
 | **Heslo** | Ověření u brokeru | large4cats |
 | **Šifrování povoleno** | Odesílané pakety jsou stále šifrované klíčem kanálu | Povoleno |
-| **JSON výstup povolen** | Zobrazí se jen u uzlu s firmwarem starším než 2.8, nebo dokud je nastavení zapnuté. Viz [Formáty zpráv](#message-formats) | Zakázáno |
+| **JSON výstup povolen** | Zobrazí se jen u uzlu s firmwarem starším než 2.8, nebo dokud je nastavení zapnuté. Viz [Formáty zpráv](#formáty-zpráv) | Zakázáno |
 | **TLS povoleno** | Zabezpečené připojení k brokeru | Zakázáno |
 | **Kořenové téma** | Základní téma zpráv. Písmena v libovolném písmu jsou přijímána. Prázdné pole použije výchozí hodnotu firmwaru | `msh`, který uzel přepíše na `msh/<REGION>`, když nastavíte region a používáte veřejný broker |
 | **Proxy klienta MQTT** | Přeposílat MQTT přes připojenou aplikaci | Zakázáno |

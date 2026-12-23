@@ -46,7 +46,7 @@ Alleen de lengte van de sleutel verandert het pictogram niet: een sleutel van 12
 4. Stel de kanaalnaam en de **PSK** in, en kies of het kanaal MQTT-uplink en -downlink gebruikt. Als je een nieuw kanaal een naam geeft, maakt de app automatisch een nieuwe sleutel van 256 bit aan; het vernieuwingspictogram naast **PSK** maakt er weer een.
 5. Tik op **Opslaan** om de editor te sluiten. De wijziging staat dan nog alleen op je telefoon.
 6. Tik onderaan de kanaallijst op **Verzenden** om de wijzigingen naar de node te schrijven. Met **Annuleren**, of door het scherm te verlaten zonder op **Verzenden** te tikken, gooi je ze weg.
-7. Optioneel: deel de kanalen met de mensen die toegang nodig hebben — zie [Kanalen delen en importeren](#sharing-and-importing-channels).
+7. Optioneel: deel de kanalen met de mensen die toegang nodig hebben — zie [Kanalen delen en importeren](#kanalen-delen-en-importeren).
 
 Als je op een bestaand kanaal tikt, opent dezelfde editor, waar je de naam, de PSK, MQTT-uplink en -downlink en de positienauwkeurigheid kunt wijzigen. Bij een kanaal dat niet veilig versleuteld is, is **Exacte locatie** uitgeschakeld en stopt de schuifregelaar bij 15 bit. Vanaf firmware 2.7.13 heeft de editor ook **Dempen op radio**, voor je eigen node en via remote admin. Die schakelaar dempt de zoemer, de LED en de schermmeldingen van het kanaal op de radio, en de meldingen in alle apps die met dat kanaal zijn verbonden, behalve een kritieke melding of een bericht dat je noemt. Een bericht met een belteken activeert nog steeds de belmeldingen van de radio, als die aan staan. Op het tabblad **Berichten** toont zo'n kanaal het dempictogram, en het dialoogvenster **Meldingen dempen** zegt dat het op de radio is gedempt. Een gedeelde kanaalcode bevat nooit een demping, en bij een import blijven de dempingen behouden die de app het laatst van je node heeft gelezen. Elke wijziging op dit scherm — toevoegen, bewerken, verwijderen of een kanaal in een nieuwe volgorde slepen — wacht op **Verzenden**, net als hierboven.
 
@@ -57,7 +57,7 @@ Tik op het scherm **Kanalen** op **Kanalen delen** om een QR-code en een link te
 - **Vervangen** overschrijft elk kanaal op hun node met het jouwe en past je LoRa-instellingen toe.
 - **Toevoegen** behoudt hun kanalen en LoRa-instellingen en voegt het jouwe eraan toe.
 
-Op een Android-telefoon met Bluetooth drukt **Label afdrukken** in dat dialoogvenster de code af als kanaallabel op een Niimbot D110- of B1-labelprinter, net zoals een [contact als naambordje wordt afgedrukt](nodes#printing-a-name-tag). Het label noemt het eerste kanaal, de regio en de preset, en zegt of scannen kanalen toevoegt of vervangt. Een set kanalen waarvan de QR-code te dicht is om van het label te scannen, wordt niet afgedrukt; deel dan minder kanalen om wel af te drukken.
+Op een Android-telefoon met Bluetooth drukt **Label afdrukken** in dat dialoogvenster de code af als kanaallabel op een Niimbot D110- of B1-labelprinter, net zoals een [contact als naambordje wordt afgedrukt](nodes#een-naamlabel-afdrukken). Het label noemt het eerste kanaal, de regio en de preset, en zegt of scannen kanalen toevoegt of vervangt. Een set kanalen waarvan de QR-code te dicht is om van het label te scannen, wordt niet afgedrukt; deel dan minder kanalen om wel af te drukken.
 
 Om kanalen van iemand anders over te nemen, gebruik je de importknop op hetzelfde scherm: **Gedeelde kanalen-QR-code scannen**, **Gedeelde kanalen-URL invoeren** of, op een telefoon met NFC, **Gedeelde kanalen via NFC scannen**. Het dialoogvenster **Kanalen importeren** toont de binnenkomende kanalen. Een code die met **Vervangen** is gemaakt, opent met **Vervangen** geselecteerd; een code die met **Toevoegen** is gemaakt, biedt alleen **Toevoegen** aan. De knop **Vervangen** en **Toevoegen** kiest alleen de modus: er verandert niets op je node totdat je op **Kanalen vervangen** of **Kanalen toevoegen** tikt. Een kanaal dat berichten doorstuurt naar of van MQTT, of dat je locatie deelt, zegt dat op zijn rij.
 
@@ -110,7 +110,7 @@ er direct iets mee doen:
 - **Veeg naar rechts om te dempen** (veeg opnieuw om het demping op te heffen) en **veeg naar links om te verwijderen**. Een veeg dempt totdat je het weer aanzet.
   Verwijderen vraagt eerst om bevestiging; dempen toont een balkje met **Ongedaan maken**.
   Deze dempingen horen bij de telefoon; een kanaal dat op de radio is gedempt
-  blijft gedempt tot je **Dempen op radio** uitzet in de [kanaaleditor](#adding-a-channel).
+  blijft gedempt tot je **Dempen op radio** uitzet in de [kanaaleditor](#een-kanaal-toevoegen).
 - **Houd ingedrukt om één of meer gesprekken te selecteren**, en gebruik daarna de actiebalk om ze samen **vast te zetten**,
   als **ongelezen** te markeren, te dempen of te verwijderen. Het dempen in de actiebalk opent **Meldingen dempen**,
   waar je **8 uur**, **1 week** of **Altijd** kiest, of **Dempen opheffen**.
@@ -143,7 +143,7 @@ Een statuslabel verschijnt alleen onder **je eigen** verzonden berichten (binnen
 | Doorgestuurd, niet bevestigd door ontvanger | Voor een direct bericht, in een waarschuwingskleur — het bericht is doorgestuurd, maar er is nog geen bevestiging teruggekomen |
 | Routering via SF++-keten… | Wordt doorgestuurd of gebufferd door de Store & Forward Plus Plus-keten |
 | Bevestigd op SF++-keten | Bevestigd afgeleverd via de SF++-keten |
-| Fout | Aflevering is mislukt — tik op de status voor de specifieke reden (zie [Afleverfouten](#delivery-errors)) |
+| Fout | Aflevering is mislukt — tik op de status voor de specifieke reden (zie [Afleverfouten](#afleverfouten)) |
 
 Tik op de status onder een bericht dat je hebt verstuurd om de afleverdetails te openen. Bij een mislukt bericht, of bij een direct bericht met de markering **Doorgestuurd, niet bevestigd door ontvanger**, kies je **Opnieuw versturen** om het nog eens te sturen. Het bericht behoudt zijn plek in het gesprek en de status begint opnieuw. **Opnieuw versturen** wordt niet aangeboden bij **Kanaal/sleutel komt niet overeen** of **Bericht is te groot om te versturen**, omdat een tweede poging die niet oplost, of in een gearchiveerd gesprek.
 

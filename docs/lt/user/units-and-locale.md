@@ -139,9 +139,9 @@ Pagal numatymą programa seka jūsų įrenginį, o matavimo sistema (metrinė ar
 
 Android 16+ sistemos **Matavimo sistema** nuostata perrašo regioną atstumams, greičiams ir kitiems matavimams — bet ne temperatūrai. Temperatūra nustatoma atskirai, o Android 14+ ją galima perrašyti atskirai skiltyje **Regiono nuostatos → Temperatūra**.
 
-Ne kiekvienas anglų regionas yra visiškai metrinis. **English (United Kingdom)** atstumui naudoja mylias ir pėdas, todėl mazgų sąraše rodomos mylios, o aukštis — pėdomis. Metriniams atstumams nustatykite programos **Vienetai** nuostatą į Metrinė (žr. [Vienetų perrašymas programoje](#overriding-the-units-in-the-app)) arba pasirinkite visiškai metrinį regioną, pavyzdžiui, English (Canada), English (Ireland) ar English (New Zealand).
+Ne kiekvienas anglų regionas yra visiškai metrinis. **English (United Kingdom)** atstumui naudoja mylias ir pėdas, todėl mazgų sąraše rodomos mylios, o aukštis — pėdomis. Metriniams atstumams nustatykite programos **Vienetai** nuostatą į Metrinė (žr. [Vienetų perrašymas programoje](#vienetų-perrašymas-programoje)) arba pasirinkite visiškai metrinį regioną, pavyzdžiui, English (Canada), English (Ireland) ar English (New Zealand).
 
-Kai kurie telefonai visai nesiūlo meniu **Regiono nuostatos** ir išvardija tik English (United States). Tokiuose įrenginiuose naudokite programos nustatymą **Vienetai** (žr. [Vienetų perrašymas programoje](#overriding-the-units-in-the-app)).
+Kai kurie telefonai visai nesiūlo meniu **Regiono nuostatos** ir išvardija tik English (United States). Tokiuose įrenginiuose naudokite programos nustatymą **Vienetai** (žr. [Vienetų perrašymas programoje](#vienetų-perrašymas-programoje)).
 
 ### Vienetų perrašymas programoje
 

@@ -145,8 +145,8 @@ Voraussetzungen:
 
 - Offline-Downloads von Grundkarten und lokale `.mbtiles`-Archive sind am Desktop nicht verfügbar. Offline-Gelände schon – siehe [Karte & Wegpunkte](map-and-waypoints).
 - `.kml`-/`.kmz`-/GeoJSON-Import von Kartenebenen funktioniert – siehe [Karte &
-  Wegpunkte](map-and-waypoints#map-layers). Eigene Netzwerk-Kachelquellen funktionieren
-  ebenfalls – siehe [Karte & Wegpunkte](map-and-waypoints#adding-your-own-tile-source)
+  Wegpunkte](map-and-waypoints#kartenebenen). Eigene Netzwerk-Kachelquellen funktionieren
+  ebenfalls – siehe [Karte & Wegpunkte](map-and-waypoints#eigene-kachelquelle-hinzufügen)
 - Der USB-Wartungsablauf – Werksreset und Bootloader-Upgrade für nRF52/RP2040 – ist nur unter Android verfügbar.
   Die Desktop-App bietet ihn nicht an. Nutze stattdessen den [Web Flasher](https://flasher.meshtastic.org)
 - Einige Android-spezifische Funktionen (Widgets, bestimmte Benachrichtigungskanäle) sind nicht verfügbar

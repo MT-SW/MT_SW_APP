@@ -194,7 +194,7 @@ Diagramknappen på raden **Posisjon** åpner nodens posisjonshistorikk: sporet p
 
 ## Naboinfo
 
-Viser hvilke noder en gitt node kan høre direkte, nyttig for å forstå meshtopologien. Raden **Naboinfo** vises når nodens nabolisten har nådd appen, eller mens modulen er på for din tilkoblede node. Loggen tegner antall naboer og gjennomsnittlig SNR for hver rapport, og lister hver rapport og hver forespørsel som ikke fikk svar. Se [Lokal meshoppdagelse](discovery#neighbor-info) for å slå på modulen.
+Viser hvilke noder en gitt node kan høre direkte, nyttig for å forstå meshtopologien. Raden **Naboinfo** vises når nodens nabolisten har nådd appen, eller mens modulen er på for din tilkoblede node. Loggen tegner antall naboer og gjennomsnittlig SNR for hver rapport, og lister hver rapport og hver forespørsel som ikke fikk svar. Se [Lokal meshoppdagelse](discovery#naboinfo) for å slå på modulen.
 
 ## Vertsmålinger
 

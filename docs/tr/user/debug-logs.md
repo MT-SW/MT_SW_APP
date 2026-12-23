@@ -17,7 +17,7 @@ Bir şey düzgün çalışmadığında, hata raporuna ekleyebileceğiniz en fayd
 
 Hata Ayıklama Panelini **Ayarlar → Gelişmiş → Hata Ayıklama Paneli** yolunu izleyerek açın.
 
-Bir sorun bildirecekseniz günlüklerinizi dışa aktarın (bkz. [Dışa aktarma](#exporting)) ve `.txt` dosyasını raporunuza ekleyin: MT_SW hatalarını **Ayarlar → Hata veya fikir bildir** üzerinden bildirin (Discord'umuz, gruplarımız ve ağ üzerinden); hata yalnızca orijinal uygulamada da oluşuyorsa [Meshtastic-Android sorun takipçisinde](https://github.com/meshtastic/Meshtastic-Android/issues) bildirebilirsiniz. Sorunun yaşandığı anı kapsayan bir günlük kaydı, "çalışmıyor" şikayetini bir geliştiricinin gerçekten izleyebileceği bir soruna dönüştürür.
+Bir sorun bildirecekseniz günlüklerinizi dışa aktarın (bkz. [Dışa aktarma](#dışa-aktarma)) ve `.txt` dosyasını raporunuza ekleyin: MT_SW hatalarını **Ayarlar → Hata veya fikir bildir** üzerinden bildirin (Discord'umuz, gruplarımız ve ağ üzerinden); hata yalnızca orijinal uygulamada da oluşuyorsa [Meshtastic-Android sorun takipçisinde](https://github.com/meshtastic/Meshtastic-Android/issues) bildirebilirsiniz. Sorunun yaşandığı anı kapsayan bir günlük kaydı, "çalışmıyor" şikayetini bir geliştiricinin gerçekten izleyebileceği bir soruna dönüştürür.
 
 ## İki sekme
 
@@ -26,7 +26,7 @@ Hata Ayıklama Panelinde dört sekme vardır (**Cihaz günlükleri** MT_SW'nin e
 - **Paketler** — düğümünüzün gönderip aldığı çözümlenmiş ağ trafiği (protokol düzeyinde mesajlar). Ağ ve yönlendirme davranışını teşhis etmek için kullanışlıdır.
 - **Uygulama günlükleri** — uygulamanın kendi tanılama günlüğü (Android *logcat*), uygulamanın kendisinden gelen uyarılar, hatalar ve yığın izleri dahil. Bir hata raporunda genellikle ihtiyaç duyulan budur.
 - **Cihaz günlükleri** — cihazın kendisinin gönderdiği canlı günlükler (seri portundakiyle aynı); arama, düzey renkleri ve dışa aktarma özellikleri vardır. Önce cihazın güvenlik ayarlarında "Hata ayıklama günlükleri" seçeneğini açın. Bluetooth üzerinden her firmware ile çalışır; Wi-Fi ve USB üzerinden yalnızca MT_SW firmware ile çalışır.
-- **Yansıtma** — bağlı düğümün ekranının canlı görünümü ve uzaktan kontroller; bkz. [Yansıtma](#mirror).
+- **Yansıtma** — bağlı düğümün ekranının canlı görünümü ve uzaktan kontroller; bkz. [Yansıtma](#yansıtma).
 
 **Paketler** ve **Uygulama günlükleri** sekmelerinin her birinin kendi **dışa aktar** düğmesi vardır ve kendi dosyasını üretir; istediğinizi ya da ikisini birden alabilirsiniz.
 

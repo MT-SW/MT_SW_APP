@@ -93,7 +93,7 @@ Dit is vooral belangrijk voor meldingen. Als je ze tijdens het instellen weigert
 
 ## Na het instellen
 
-Nadat je de rechten hebt verleend, opent de app de hoofdinterface. Je eerste actie is verbinding maken met een mesh-node — zie [Verbindingen](connections) voor uitgebreide instructies. Een node die nog geen LoRa-regio heeft, opent de eerste keer dat je hem verbindt een begeleid instelproces — zie [Na je eerste verbinding](connections#after-your-first-connection).
+Nadat je de rechten hebt verleend, opent de app de hoofdinterface. Je eerste actie is verbinding maken met een mesh-node — zie [Verbindingen](connections) voor uitgebreide instructies. Een node die nog geen LoRa-regio heeft, opent de eerste keer dat je hem verbindt een begeleid instelproces — zie [Na je eerste verbinding](connections#na-je-eerste-verbinding).
 
 > 💡 **Tip:** Heb je tijdens het instellen rechten overgeslagen, open dan het onderdeel **Rechten** van **Instellingen** in de app. Elk runtime-recht staat daar met zijn huidige status en een weg terug — ook meldingen, waar het systeem zelf niet opnieuw om vraagt.
 

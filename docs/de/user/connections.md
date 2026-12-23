@@ -36,7 +36,7 @@ Manche Knoten werden mit einem Verbindungscode geliefert, der auf einem Etikett 
 
 Ein gescannter Code, der kein Verbindungscode für ein Mesh ist, oder einer mit einer Adresse, die die App nicht verwenden kann, zeigt „Dieser Code ist kein Mesh-Verbindungscode.“ und verbindet mit nichts. Eine Netzwerkadresse braucht einen Host, eine USB-Adresse braucht einen Portnamen. Eine PIN im Code, die keine sechsstellige Zahl von 100000 bis 999999 ist (also ohne führende Null), wird ignoriert, und die Kopplung fragt wie üblich danach.
 
-Um einen Verbindungscode für den verbundenen Knoten zu erstellen, tippe auf der Verbindungskarte auf **Etikett drucken**. Das druckt ein Verbindungsetikett auf einem Niimbot-D110- oder B1-Etikettendrucker, genauso wie [ein Kontakt als Namensschild gedruckt wird](nodes#printing-a-name-tag). Auf jedem Etikettenformat stehen die Namen des Knotens neben dem Code, unter einem Band mit SCAN TO CONNECT. Die unterste Zeile sagt, wie das Scannen verbindet (Bluetooth, WLAN oder Ethernet, mit „PIN“, wenn der Code eine enthält), und ergänzt die Knoten-ID, wo sie passt. Die Karte eines B1 hat die Knoten-ID in einer eigenen Zeile. Die Schaltfläche erscheint auf einem Android-Telefon mit Bluetooth, bei einem Knoten, der über Bluetooth oder das Netzwerk verbunden ist. Eine USB-Verbindung hat keinen Code zum Teilen.
+Um einen Verbindungscode für den verbundenen Knoten zu erstellen, tippe auf der Verbindungskarte auf **Etikett drucken**. Das druckt ein Verbindungsetikett auf einem Niimbot-D110- oder B1-Etikettendrucker, genauso wie [ein Kontakt als Namensschild gedruckt wird](nodes#namensschild-drucken). Auf jedem Etikettenformat stehen die Namen des Knotens neben dem Code, unter einem Band mit SCAN TO CONNECT. Die unterste Zeile sagt, wie das Scannen verbindet (Bluetooth, WLAN oder Ethernet, mit „PIN“, wenn der Code eine enthält), und ergänzt die Knoten-ID, wo sie passt. Die Karte eines B1 hat die Knoten-ID in einer eigenen Zeile. Die Schaltfläche erscheint auf einem Android-Telefon mit Bluetooth, bei einem Knoten, der über Bluetooth oder das Netzwerk verbunden ist. Eine USB-Verbindung hat keinen Code zum Teilen.
 
 > 🔒 **Sicherheit:** Ist der Knoten über Bluetooth verbunden und koppelt er mit einer festen PIN von 100000 bis 999999, enthält der Code diese PIN. Dann kann jeder, der das Etikett scannt, den Knoten koppeln. Deaktiviere **Kopplungs-PIN einschließen** im Druckblatt, um nur die Adresse zu drucken. Die PIN wird nie als Text gedruckt, und die App setzt oder ändert sie nie. Ein Knoten, der über das Netzwerk verbunden ist oder mit einer Zufalls-PIN oder ganz ohne PIN koppelt, bekommt einen Code ohne PIN.
 
@@ -176,7 +176,7 @@ Ein Knoten verlässt das Werk ohne eingestellte LoRa-Region, und er sendet erst,
 1. **Region.** Suche in der Liste nach der Region, in der du dich befindest. Die App schlägt die vor, die zu deinen Sprach- und Regionseinstellungen passt. Bestätige sie oder wähle eine andere. **Weiter** bleibt gesperrt, bis eine Region gewählt ist.
 2. **Voreinstellung.** Die Modemvoreinstellung legt Reichweite und Geschwindigkeit des Mesh fest, und alle im Mesh verwenden dieselbe. **Speichern** schreibt Region und Voreinstellung zusammen. Mit Firmware älter als 2.8 startet der Knoten nach dem Speichern neu, und die Einrichtung läuft weiter, sobald die Verbindung wieder steht.
 3. **Name.** Gib die Namen ein, die andere in ihren Knotenlisten und auf ihren Karten sehen. Bietet die Firmware es an, hat die Seite außerdem eine **Statusnachricht**. **Speichern** schreibt die Namen, und **Überspringen** geht weiter, ohne etwas zu speichern. Lizenzierte Funkamateure überspringen diese Seite.
-4. **Mesh in der Nähe.** Hat ein Knoten das Modul [Mesh-Leuchtfeuer](discovery#mesh-beacon), aktiviere **Leuchtfeuer abhören**, um Einladungen von Meshes in der Nähe zu empfangen. Tippe dann bei einem, von dem du gehört hast, auf **Beitreten** oder **Kanal hinzufügen**.
+4. **Mesh in der Nähe.** Hat ein Knoten das Modul [Mesh-Leuchtfeuer](discovery#mesh-leuchtfeuer), aktiviere **Leuchtfeuer abhören**, um Einladungen von Meshes in der Nähe zu empfangen. Tippe dann bei einem, von dem du gehört hast, auf **Beitreten** oder **Kanal hinzufügen**.
 
 Die Einrichtung schreibt nur auf den Knoten, mit dem du verbunden bist, und nur solange diese Verbindung besteht. Schließt du die Einrichtung, öffnet die App sie für diesen Knoten nicht von selbst wieder. Ist die Region gesetzt, wird die Karte nicht mehr angezeigt. Der Bereich **Einstellungen** hat eine Zeile für deinen eigenen Knoten. Sie lautet **Funk einrichten**, bis die Region gesetzt ist, danach **Funkeinstellungen bearbeiten**.
 
@@ -184,7 +184,7 @@ Ist die Region gesetzt, warnt dich der Reiter außerdem, wenn der Knoten nur emp
 
 Diese Karten erscheinen nur für den Knoten, mit dem du verbunden bist, wenn er nicht im verwalteten Modus ist und seine Einstellungen beschreibbar sind.
 
-Weitere Informationen findest du unter [Einstellungen – Funk & Benutzer](settings-radio-user#lora-config).
+Weitere Informationen findest du unter [Einstellungen – Funk & Benutzer](settings-radio-user#lora-konfiguration).
 
 ### Transparenter Modus
 

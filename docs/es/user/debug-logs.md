@@ -17,7 +17,7 @@ Cuando algo funciona mal, los registros de depuración de la app son lo más út
 
 Abre el **Panel de depuración** desde **Ajustes → Avanzado → Panel de depuración**.
 
-Si vas a abrir una incidencia, exporta tus registros (consulta [Exportar](#exporting)) y adjunta el archivo `.txt` a tu informe: los errores de MT_SW se notifican desde **Ajustes → Informar de un error o una idea** (nuestro Discord, los grupos y la malla); solo cuando el error también ocurre en la app original puedes informarlo en el [registro de incidencias de Meshtastic-Android](https://github.com/meshtastic/Meshtastic-Android/issues). Una captura de registros que cubra el momento en que ocurrió el problema convierte "no funciona" en algo que un desarrollador puede seguir y localizar.
+Si vas a abrir una incidencia, exporta tus registros (consulta [Exportar](#exportar)) y adjunta el archivo `.txt` a tu informe: los errores de MT_SW se notifican desde **Ajustes → Informar de un error o una idea** (nuestro Discord, los grupos y la malla); solo cuando el error también ocurre en la app original puedes informarlo en el [registro de incidencias de Meshtastic-Android](https://github.com/meshtastic/Meshtastic-Android/issues). Una captura de registros que cubra el momento en que ocurrió el problema convierte "no funciona" en algo que un desarrollador puede seguir y localizar.
 
 ## Las dos pestañas
 
@@ -26,7 +26,7 @@ El Panel de depuración tiene cuatro pestañas (**Registros del dispositivo** es
 - **Paquetes**: el tráfico decodificado de la malla que tu nodo ha enviado y recibido (mensajes a nivel de protocolo). Es útil para diagnosticar el comportamiento de la malla y del enrutamiento.
 - **Registros de la app**: el registro de diagnóstico propio de la app (*logcat* de Android), incluidas las advertencias, los errores y las trazas de error de la propia app. Suele ser lo que necesita un informe de error.
 - **Registros del dispositivo**: registros en directo enviados por la propia radio (los mismos que en su puerto serie), con búsqueda, colores por nivel y exportación. Antes activa "Registros de depuración" en los ajustes de seguridad del dispositivo. Por Bluetooth funciona con cualquier firmware; por Wi-Fi y USB solo con el firmware de MT_SW.
-- **Espejo**: una vista en directo de la pantalla del nodo conectado, con controles remotos; consulta [Espejo](#mirror).
+- **Espejo**: una vista en directo de la pantalla del nodo conectado, con controles remotos; consulta [Espejo](#espejo).
 
 Las pestañas **Paquetes** y **Registros de la app** tienen cada una su propio botón de **exportar** y generan su propio archivo, así que puedes tomar el que te interese o ambos.
 

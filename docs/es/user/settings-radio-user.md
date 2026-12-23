@@ -49,7 +49,7 @@ En **Ajustes → Usuario**. La pantalla también muestra el **ID de nodo** y el 
 | Ajuste | Descripción | Predeterminado |
 |---------|-------------|---------|
 | Radioaficionado con licencia (Ham) | Actívalo si tienes una licencia de radioaficionado. Activarlo requiere confirmar en un cuadro de diálogo, porque el modo con licencia elimina las claves de cifrado de los canales y envía todo el tráfico en texto plano. En firmware que firma paquetes, el resumen añade que una NodeInfo firmada vincula tu indicativo con la clave de tu nodo sin demostrar que tienes la licencia, y que la firma detecta cambios pero no hace privado el tráfico ni evita las repeticiones. En tu propio nodo, cambia **Nombre largo** por **Indicativo** (hasta 7 caracteres) y añade un **Nombre largo** aparte y opcional, que se añade tras el indicativo. Mediante administración remota el campo sigue llamándose **Nombre largo** | Desactivado |
-| Nombre largo | El nombre que difunde tu nodo. Hasta 24 bytes en firmware 2.8 o posterior, y 39 en firmware anterior. Para renombrar otro nodo solo en este dispositivo, consulta [Nombres a mostrar](nodes#display-names) | Lo define el firmware |
+| Nombre largo | El nombre que difunde tu nodo. Hasta 24 bytes en firmware 2.8 o posterior, y 39 en firmware anterior. Para renombrar otro nodo solo en este dispositivo, consulta [Nombres a mostrar](nodes#nombres-visibles) | Lo define el firmware |
 | Nombre corto | Hasta cuatro caracteres | Lo define el firmware |
 | Mensaje de estado | Un texto corto y público de estado que otros nodos muestran junto al tuyo, de hasta 80 bytes; se borra con **✕** en el campo. El nodo lo difunde por la malla al cambiarlo y de nuevo cada 12 horas. Requiere firmware 2.7.20 o posterior; con firmware anterior no aparece | Vacío |
 | Sin mensajes | Marca el nodo como no vigilado o de infraestructura, al que nadie debería escribir. Esta app lo muestra con un icono en la lista de nodos. Cambiarlo requiere firmware 2.6.9 o posterior | Desactivado |
@@ -100,13 +100,13 @@ ajustes manuales del módem están en la tarjeta **Opciones**. Los demás están
 | Permitir MQTT | Permite que las pasarelas reenvíen tus paquetes a MQTT | Desactivado |
 | Ignorar límite de ciclo | Ignora el límite de ciclo de trabajo de la región. Ilegal en la mayoría de regiones; actívalo solo donde lo permita tu licencia | Desactivado |
 | Ventilador PA desactivado | Apaga el ventilador del amplificador de potencia. Solo aparece en hardware que lo tiene | Desactivado |
-| Preajustes | Equilibrio entre velocidad y alcance, por su nombre completo, como **Long Range - Fast**. Consulta [Preajustes de módem](#modem-presets) | Long Fast. Cuando un nodo con firmware 2.8 o posterior se configura por primera vez en la región Estados Unidos, la app elige Long Turbo |
+| Preajustes | Equilibrio entre velocidad y alcance, por su nombre completo, como **Long Range - Fast**. Consulta [Preajustes de módem](#preajustes-de-módem) | Long Fast. Cuando un nodo con firmware 2.8 o posterior se configura por primera vez en la región Estados Unidos, la app elige Long Turbo |
 | Región | Región normativa para las bandas de frecuencia. Debes configurarla antes de transmitir. En firmware 2.8 o posterior, la primera región que configures también crea la clave de identidad del nodo y le asigna un número de nodo nuevo | Sin definir (hay que configurarla) |
 | Ganancia RX reforzada | Ganancia de recepción extra en radios SX126x; consume un poco más de corriente | Activado |
 | Factor de dispersión | Solo modo manual: de 5 a 12. Más alto llega más lejos, pero más despacio. En radios SX127x (RF95) el firmware no acepta 5 ni 6 y usa 11 en su lugar | Del preajuste |
 | Transmisión activada | Desactivarlo convierte el nodo en solo recepción | Activado |
 | Potencia de transmisión | En dBm. 0 usa la potencia máxima legal en la región, lo que sirve para la mayoría de nodos | 0 (máximo de la región) |
-| Modo transparente | Convierte el nodo en un módem LoRa en bruto para otro programa, como meshtasticd. La app pide confirmación antes de activarlo, porque la mensajería, las posiciones, las actualizaciones de nodos y la administración remota dejan de funcionar desde la app mientras esté activo. Solo puedes cambiarlo en el nodo al que estás conectado; un nodo remoto que lo tenga activo se muestra en solo lectura, porque la administración remota no llega a un nodo en modo transparente. El firmware que no lo admite ignora el ajuste, y al guardar se indica. Consulta [Modo transparente](connections#transparent-mode) | Desactivado |
+| Modo transparente | Convierte el nodo en un módem LoRa en bruto para otro programa, como meshtasticd. La app pide confirmación antes de activarlo, porque la mensajería, las posiciones, las actualizaciones de nodos y la administración remota dejan de funcionar desde la app mientras esté activo. Solo puedes cambiarlo en el nodo al que estás conectado; un nodo remoto que lo tenga activo se muestra en solo lectura, porque la administración remota no llega a un nodo en modo transparente. El firmware que no lo admite ignora el ajuste, y al guardar se indica. Consulta [Modo transparente](connections#modo-transparente) | Desactivado |
 | Usar preajuste | Desactívalo para fijar a mano el **Factor de dispersión**, la **Tasa de codificación** y el **Ancho de banda**, en lugar de tomarlos del preajuste del módem | Activado |
 
 La lista de preajustes también se filtra según lo que permite legalmente tu región, así que un preajuste
@@ -166,7 +166,7 @@ El preajuste del módem controla el equilibrio fundamental entre **alcance** y *
 Todos los nodos del mismo canal deben usar el mismo preajuste de módem. Los nodos con preajustes distintos
 no pueden comunicarse aunque compartan frecuencia y clave de cifrado.
 
-Las estimaciones de alcance de la tabla de [Preajustes de módem](#modem-presets) suponen terreno llano y
+Las estimaciones de alcance de la tabla de [Preajustes de módem](#preajustes-de-módem) suponen terreno llano y
 antenas modestas. Una ventaja de altura (colina, azotea) aumenta mucho el alcance efectivo. Un Router bien
 situado con Long Fast puede superar a menudo a un nodo a nivel del suelo con Long Slow.
 

@@ -93,7 +93,7 @@ Això importa sobretot per a les notificacions. Si les rebutgeu durant la config
 
 ## Després de la configuració
 
-Després de concedir els permisos, l'aplicació obre la interfície principal. La primera acció hauria de ser connectar un node de la xarxa mesh — vegeu [Connexions](connections) per a instruccions detallades. Un node que encara no té una regió LoRa obre una configuració guiada la primera vegada que el connecteu — vegeu [Després de la primera connexió](connections#after-your-first-connection).
+Després de concedir els permisos, l'aplicació obre la interfície principal. La primera acció hauria de ser connectar un node de la xarxa mesh — vegeu [Connexions](connections) per a instruccions detallades. Un node que encara no té una regió LoRa obre una configuració guiada la primera vegada que el connecteu — vegeu [Després de la primera connexió](connections#després-de-la-primera-connexió).
 
 > 💡 **Consell:** si heu saltat algun permís durant la configuració, obriu la secció **Permisos** de la **Configuració** a l'aplicació. Hi apareix cada permís en execució amb el seu estat actual i una manera de tornar-hi — incloses les notificacions, per les quals el sistema no tornarà a demanar res per si sol.
 

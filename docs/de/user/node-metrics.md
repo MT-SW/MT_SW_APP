@@ -194,7 +194,7 @@ Die Diagramm-Schaltfläche in der Zeile **Position** öffnet den Positionsverlau
 
 ## Nachbarinfo
 
-Zeigt, welche Knoten ein bestimmter Knoten direkt hören kann, nützlich um die Mesh-Topologie zu verstehen. Die Zeile **Nachbarinfo** erscheint, sobald die Nachbarliste dieses Knotens die App erreicht hat, oder solange das Modul für deinen verbundenen Knoten aktiv ist. Ihr Protokoll zeigt für jeden Bericht die Anzahl der Nachbarn und den mittleren SNR und listet jeden Bericht sowie jede Anfrage ohne Antwort auf. Wie du das Modul einschaltest, siehe [Lokale Mesh-Erkundung](discovery#neighbor-info).
+Zeigt, welche Knoten ein bestimmter Knoten direkt hören kann, nützlich um die Mesh-Topologie zu verstehen. Die Zeile **Nachbarinfo** erscheint, sobald die Nachbarliste dieses Knotens die App erreicht hat, oder solange das Modul für deinen verbundenen Knoten aktiv ist. Ihr Protokoll zeigt für jeden Bericht die Anzahl der Nachbarn und den mittleren SNR und listet jeden Bericht sowie jede Anfrage ohne Antwort auf. Wie du das Modul einschaltest, siehe [Lokale Mesh-Erkundung](discovery#nachbarinfo).
 
 ## Host-Messwerte
 

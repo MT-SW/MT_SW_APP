@@ -36,7 +36,7 @@ Osassa solmuista on yhdistyskoodi, joka on painettu tarraan tai näkyy solmun n�
 
 Skannattu koodi, joka ei ole mesh-yhdistyskoodi, tai jonka osoitetta sovellus ei voi käyttää, näyttää viestin „Tämä koodi ei ole mesh-yhdistyskoodi.” eikä yhdistä mihinkään. Verkko-osoite tarvitsee isäntänimen ja USB-osoite portin nimen. Koodin PIN-koodi, joka ei ole kuusinumeroinen luku väliltä 100000–999999 (eli ei alussa nollaa), jätetään huomiotta, ja parilliuksessa se kysytään tavalliseen tapaan.
 
-Jos haluat tehdä yhdistyskoodin solmulle, johon olet yhdistetty, napauta yhteyskortissa **Tulosta tarra**. Se tulostaa yhdistystarran Niimbot D110- tai B1-tarratulostimella samalla tavalla kuin [yhteystieto tulostetaan nimikylttinä](nodes#printing-a-name-tag). Solmun nimet ovat koodin vieressä otsikon SCAN TO CONNECT alla kaikilla tarranpituuksilla. Alarivi kertoo, miten skannaus yhdistää (Bluetooth, Wi-Fi tai Ethernet, ja „PIN”, jos koodissa on PIN-koodi), ja lisää solmun tunnuksen, jos se mahtuu. B1-kortissa solmun tunnus on omalla rivillään. Painike näkyy Android-puhelimella, jossa on Bluetooth, ja solmulle, joka on yhdistetty Bluetoothilla tai verkon kautta. USB-yhteydessä ei ole koodia jaettavaksi.
+Jos haluat tehdä yhdistyskoodin solmulle, johon olet yhdistetty, napauta yhteyskortissa **Tulosta tarra**. Se tulostaa yhdistystarran Niimbot D110- tai B1-tarratulostimella samalla tavalla kuin [yhteystieto tulostetaan nimikylttinä](nodes#nimikyltin-tulostaminen). Solmun nimet ovat koodin vieressä otsikon SCAN TO CONNECT alla kaikilla tarranpituuksilla. Alarivi kertoo, miten skannaus yhdistää (Bluetooth, Wi-Fi tai Ethernet, ja „PIN”, jos koodissa on PIN-koodi), ja lisää solmun tunnuksen, jos se mahtuu. B1-kortissa solmun tunnus on omalla rivillään. Painike näkyy Android-puhelimella, jossa on Bluetooth, ja solmulle, joka on yhdistetty Bluetoothilla tai verkon kautta. USB-yhteydessä ei ole koodia jaettavaksi.
 
 > 🔒 **Turvallisuus:** Kun solmu on yhdistetty Bluetoothilla ja parittuu kiinteällä PIN-koodilla väliltä 100000–999999, koodi sisältää tämän PIN-koodin, ja kuka tahansa, joka skannaa tarran, voi parittua solmun kanssa. Poista **Sisällytä parilliskoodi** tulostuslomakkeesta, jos haluat tulostaa pelkän osoitteen. PIN-koodia ei koskaan tulosteta tekstinä, eikä sovellus aseta tai muuta sitä. Verkon kautta yhdistetty solmu tai solmu, joka parittuu satunnaisella PIN-koodilla tai ilman sitä, saa koodin ilman PIN-koodia.
 
@@ -184,7 +184,7 @@ Kun alue on asetettu, välilehti varoittaa myös, jos solmu on vain vastaanottav
 
 Nämä kortit näkyvät vain solmulle, johon olet yhdistetty, kun se ei ole hallitussa tilassa ja sen asetukset ovat muokattavissa.
 
-Lisätietoja on kohdassa [Asetukset — Radio ja käyttäjä](settings-radio-user#lora-config).
+Lisätietoja on kohdassa [Asetukset — Radio ja käyttäjä](settings-radio-user#lora-kokoonpano).
 
 ### Läpinäkyvä tila
 

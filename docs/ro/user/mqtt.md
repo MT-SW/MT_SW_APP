@@ -44,7 +44,7 @@ Un nod gateway cu acces la internet (Wi-Fi sau Ethernet) publică mesajele mesh 
 | **Nume de utilizator** | Autentificarea la broker | meshdev |
 | **Parolă** | Autentificarea la broker | large4cats |
 | **Criptare activată** | Pachetele publicate rămân criptate cu cheia canalului | Activat |
-| **Ieșire JSON activată** | Apare doar pentru un nod cu firmware mai vechi de 2.8 sau cât timp setarea este încă pornită. Vezi [Formatele mesajelor](#message-formats) | Dezactivat |
+| **Ieșire JSON activată** | Apare doar pentru un nod cu firmware mai vechi de 2.8 sau cât timp setarea este încă pornită. Vezi [Formatele mesajelor](#formatele-mesajelor) | Dezactivat |
 | **TLS activat** | Conexiune securizată la broker | Dezactivat |
 | **Subiect rădăcină** | Subiectul de bază pentru mesaje. Literele din orice alfabet sunt acceptate. Un câmp gol folosește implicitul firmware-ului | `msh`, pe care nodul îl rescrie ca `msh/<REGION>` când setați o regiune cât timp folosește brokerul public |
 | **Proxy client MQTT** | Retransmite MQTT prin aplicația conectată | Dezactivat |

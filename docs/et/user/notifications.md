@@ -39,15 +39,15 @@ iPhone/iPadis on see rida nimega **Teavitused (iPhone'i seadetes)** ning avab ra
 
 Vaikimisi ilmuvad otsesõnumid, hoiatused ja teated sinu sõlmelt ekraanile, mesh-i kutsed ja teenuseteavitus tulevad ilma helita ning ülejäänud teevad heli. Androidi salvestab kõik, mida kategooria kohta muudad, ja rakendus ei saa seda tagasi muuta.
 
-Hoiatusteavitused mängivad alarmi heli. Selleks, et need läbiksid ka režiimi Mitte segada, ava kategooria ja luba tal režiim Mitte segada tühistada — seda sammu pakub [Alustamine](onboarding#critical-alerts-permission) seadistuse ajal.
+Hoiatusteavitused mängivad alarmi heli. Selleks, et need läbiksid ka režiimi Mitte segada, ava kategooria ja luba tal režiim Mitte segada tühistada — seda sammu pakub [Alustamine](onboarding#kriitiliste-hoiatuste-luba) seadistuse ajal.
 
 Uued sõlmed jagavad ühte teavitust, mis loeb neid ja loetleb viis uuemat. See hoiatab kõige rohkem kord 15 minuti jooksul ja uueneb vahepeal ilma helita.
 
-Teenuseteavitus jääb teavituspaneeli, kui MT_SW on taustal ühendatud. See näitab ühenduse olekut ning näitab edenemist püsivara uuendamise või eelseadistuse skaneerimise ajal. Androidi 16 ja uuemal saad selle muuta [kohanduvaks teavituseks](connections#adaptive-notifications), mis näitab olekuribal sinu mesh-i või ühte sõlme.
+Teenuseteavitus jääb teavituspaneeli, kui MT_SW on taustal ühendatud. See näitab ühenduse olekut ning näitab edenemist püsivara uuendamise või eelseadistuse skaneerimise ajal. Androidi 16 ja uuemal saad selle muuta [kohanduvaks teavituseks](connections#kohanduvad-teavitused), mis näitab olekuribal sinu mesh-i või ühte sõlme.
 
 Teleris lahutab rakendus sinu sõlmest ühenduse, kui lahkud, kui püsivara uuendus või eelseadistuse skaneerimine on lõppenud, ja loob ühenduse uuesti, kui rakenduse uuesti avad.
 
-> ℹ️ **Märkus:** Töölaua rakendusel pole teavituskategooriaid. Selle asemel lülitab ta teavitusi oma seadetest, nagu kirjeldatud jaotises [Teavituste eelistused](desktop#notification-preferences).
+> ℹ️ **Märkus:** Töölaua rakendusel pole teavituskategooriaid. Selle asemel lülitab ta teavitusi oma seadetest, nagu kirjeldatud jaotises [Teavituste eelistused](desktop#teavituste-eelistused).
 
 ## Millal sõnum sind teavitab
 
@@ -67,7 +67,7 @@ Sõnumi teavitusel on kolm tegevust:
 - **Märgi loetuks** tühjendab vestluse lugemata arvu ja sulgeb teavituse.
 - **👍** reageerib uusimale sõnumile pöidla üles.
 
-Androidi 11 ja uuemal võib sõnumi teavitus avaneda ka ujuva mullina, mida kirjeldatakse jaotises [Vestluse mullid](messages-and-channels#conversation-bubbles).
+Androidi 11 ja uuemal võib sõnumi teavitus avaneda ka ujuva mullina, mida kirjeldatakse jaotises [Vestluse mullid](messages-and-channels#vestluse-mullid).
 
 ## Kellas
 

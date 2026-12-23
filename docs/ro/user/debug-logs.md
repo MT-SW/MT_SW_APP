@@ -17,7 +17,7 @@ Când ceva nu funcționează corect, jurnalele de depanare ale aplicației sunt 
 
 Deschideți **Panoul de depanare** din **Setări → Avansate → Panoul de depanare**.
 
-Dacă deschideți o sesizare, exportați jurnalele (consultați [Exportarea](#exporting)) și atașați fișierul `.txt` la raport: raportați erorile MT_SW prin **Setări → Raportați o eroare sau o idee** (serverul nostru Discord, grupurile și rețeaua mesh); doar dacă eroarea apare și în aplicația originală o puteți raporta pe [lista de probleme Meshtastic-Android](https://github.com/meshtastic/Meshtastic-Android/issues). O captură de jurnal care acoperă momentul problemei transformă „nu funcționează” într-o problemă pe care un dezvoltator o poate urmări efectiv.
+Dacă deschideți o sesizare, exportați jurnalele (consultați [Exportarea](#exportarea)) și atașați fișierul `.txt` la raport: raportați erorile MT_SW prin **Setări → Raportați o eroare sau o idee** (serverul nostru Discord, grupurile și rețeaua mesh); doar dacă eroarea apare și în aplicația originală o puteți raporta pe [lista de probleme Meshtastic-Android](https://github.com/meshtastic/Meshtastic-Android/issues). O captură de jurnal care acoperă momentul problemei transformă „nu funcționează” într-o problemă pe care un dezvoltator o poate urmări efectiv.
 
 ## Cele două file
 
@@ -26,7 +26,7 @@ Panoul de depanare are patru file (**Jurnalele dispozitivului** este o adăugire
 - **Pachete** — traficul mesh decodat pe care nodul l-a trimis și primit (mesaje la nivel de protocol). Util pentru depanarea comportamentului rețelei mesh și al rutării.
 - **Jurnalele aplicației** — jurnalul de diagnostic al aplicației (*logcat* pe Android), inclusiv avertismentele, erorile și urmele de stivă ale aplicației. De obicei acesta este ce trebuie unui raport de eroare.
 - **Jurnalele dispozitivului** — jurnale în timp real trimise chiar de dispozitivul radio (aceleași ca pe portul său serial), cu căutare, culori pe niveluri și export. Activați mai întâi „Jurnale de depanare” în setările de securitate ale dispozitivului. Prin Bluetooth funcționează cu orice firmware; prin Wi-Fi și USB doar cu firmware MT_SW.
-- **Oglindă** — o vizualizare în timp real a ecranului nodului conectat, cu comenzi de la distanță; consultați [Oglinda](#mirror).
+- **Oglindă** — o vizualizare în timp real a ecranului nodului conectat, cu comenzi de la distanță; consultați [Oglinda](#oglinda).
 
 Filele **Pachete** și **Jurnalele aplicației** au fiecare propriul buton de **export** și produc fiecare propriul fișier, deci puteți lua oricare este relevant — sau pe amândouă.
 

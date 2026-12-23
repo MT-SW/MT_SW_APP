@@ -20,7 +20,7 @@ aliases:
 
 Ecranul Hartă arată pozițiile geografice ale nodurilor din mesh-ul dvs., împreună cu waypoint-urile partajate.
 
-În aplicația web, harta, hărțile nodurilor, traseele, harta traceroute și harta descoperirii funcționează pe MapLibre, iar [Planificatorul de site-uri](#site-planner) și [straturile hărții](#map-layers) funcționează și ele acolo. Fișierele importate și estimările acoperirii rămân până când reîncărcați sau închideți fila browserului, iar fișierele `.kmz` nu pot fi importate. Hărțile offline și descărcările de teren sunt disponibile doar în aplicațiile Android și desktop.
+În aplicația web, harta, hărțile nodurilor, traseele, harta traceroute și harta descoperirii funcționează pe MapLibre, iar [Planificatorul de site-uri](#planificatorul-de-site-uri) și [straturile hărții](#straturile-hărții) funcționează și ele acolo. Fișierele importate și estimările acoperirii rămân până când reîncărcați sau închideți fila browserului, iar fișierele `.kmz` nu pot fi importate. Hărțile offline și descărcările de teren sunt disponibile doar în aplicațiile Android și desktop.
 
 ## Vizualizarea hărții
 
@@ -60,7 +60,7 @@ Atingeți butonul vizualizării mesh (**Deschide vizualizarea mesh**) printre bu
 - **Țineți apăsat** pe un nod sau un waypoint ca să-l găsiți. Vizualizarea spune cât să întoarceți și să înclinați, telefonul bate din ce în ce mai des pe măsură ce vă apropiați, iar când sunteți pe țintă pulsează o dată.
 - Un nod a cărui incertitudine de poziție acoperă propriul dvs. loc nu are o direcție utilă, deci apare pe radarul de jos. Îndreptați telefonul în jos ca să măriți radarul.
 - Geofence-urile waypoint-urilor sunt conturate, iar vizualizarea spune când vă aflați în interiorul unuia.
-- Sesiunile de [măsurare a semnalului](#signal-survey) afișate pe hartă sunt pictate pe sol în jurul dvs., în aceleași culori, până la circa 300 m. Cât timp o măsurătoare înregistrează, vizualizarea o spune cu numărul de citiri, ca să puteți parcurge un traseu și să urmăriți cum se umple acoperirea.
+- Sesiunile de [măsurare a semnalului](#măsurarea-semnalului) afișate pe hartă sunt pictate pe sol în jurul dvs., în aceleași culori, până la circa 300 m. Cât timp o măsurătoare înregistrează, vizualizarea o spune cu numărul de citiri, ca să puteți parcurge un traseu și să urmăriți cum se umple acoperirea.
 
 Când telefonul dvs. nu are altitudine, țintele sunt la nivelul dvs., iar vizualizarea spune că elevația este aproximativă. Fără acces la cameră sau când telefonul este prea fierbinte, vizualizarea continuă ca o busolă.
 
@@ -88,7 +88,7 @@ Waypoint-urile se difuzează întotdeauna către întregul mesh, pe canalul prin
 | Pictogramă | Emoji-ul marker vizual de pe hartă |
 | Blocat | Dacă este blocat, doar creatorul îl poate edita sau șterge |
 | Expirare | Dată și oră opționale de eliminare automată |
-| Geofence | Zonă opțională de alertă la intrare/ieșire — vezi [Geofence-urile waypoint-urilor](#waypoint-geofences) |
+| Geofence | Zonă opțională de alertă la intrare/ieșire — vezi [Geofence-urile waypoint-urilor](#geofence-urile-waypoint-urilor) |
 
 ### Expirarea waypoint-urilor
 
@@ -143,7 +143,7 @@ Fiecare dată când porniți **Înregistrare** începe o sesiune nouă, iar opri
 - **Culorile** evaluează cel mai bun SNR al pătratului în raport cu presetul modemului pe care a fost înregistrată sesiunea, aceeași evaluare pe care o folosește indicatorul de semnal: verde este bun, galben acceptabil, portocaliu slab și roșu prea slab ca să te bazezi pe el. Vezi [Cum funcționează indicatorul de semnal](signal-meter).
 - **Atingeți un pătrat** pentru SNR-ul și RSSI-ul său, câte citiri conține, câte noduri au fost auzite acolo și când a sosit ultima. Liniile pornesc din pătrat spre fiecare nod auzit direct acolo, în culoarea semnalului acelui nod, ca să vedeți ce nod acoperă ce stradă. O linie se termină acolo unde nodul își raportează poziția, la precizia pe care o partajează; un nod care nu partajează nicio poziție nu primește nicio linie.
 - **Arată ca hartă de căldură** înlocuiește pătratele cu o strălucire netedă, în aceleași culori. Fiecare culoare strălucește acolo unde traseul a trecut prin pătrate de acea evaluare, deci un loc la care ați stat mult nu strălucește mai tare decât unul pe lângă care ați trecut cu mașina. Pătratele nu pot fi atinse cât timp este afișată harta de căldură.
-- **În [vizualizarea mesh AR](#ar-mesh-view)** sesiunile vizibile sunt pictate pe sol în jurul dvs.
+- **În [vizualizarea mesh AR](#vizualizarea-mesh-ar)** sesiunile vizibile sunt pictate pe sol în jurul dvs.
 - **Sesiunile** sunt listate sub comutator, cele mai noi primele. Ochiul arată sau ascunde o sesiune pe hartă, butonul de descărcare exportă citirile ca CSV într-un fișier ales de dvs., iar coșul de gunoi o șterge.
 
 Înregistrarea este oprită până o porniți și rămâne pornită până o opriți sau până se închide aplicația, deci continuă să folosească locația cât timp aplicația rulează în fundal. Citirile se păstrează pe dispozitiv: rămân pe telefonul dvs. dacă nu le exportați și sunt incluse într-o copie de rezervă a bazei de date. O citire se plasează acolo unde este dispozitivul: prin GPS-ul propriu al dispozitivului, cât timp ultima sa poziție are mai puțin de 15 secunde, altfel prin poziția telefonului dvs., dacă aceasta are mai puțin de 15 secunde și este precisă la 50 m sau nu raportează deloc precizie. Un dispozitiv cu poziție fixă, sau un GPS care raportează că stă pe loc, este plasat la acea poziție. Pentru un dispozitiv conectat prin rețea, locația telefonului se folosește doar cât timp dispozitivul nu raportează o poziție proprie, pentru că acesta poate fi în altă parte. Fără niciuna, nimic nu se înregistrează; linia de sub **Înregistrare** spune ce lipsește, cu un buton ca să acordați accesul sau să deschideți setările locației. Înregistrarea este și pusă pe pauză cât timp niciun dispozitiv nu este conectat și în primele 15 secunde după conectare. Măsurarea semnalului funcționează pe Android, iPhone/iPad și desktop. Un calculator nu are locație proprie, deci folosește doar poziția GPS a dispozitivului conectat; până când dispozitivul a raportat una, linia de sub **Înregistrare** spune că o așteaptă.

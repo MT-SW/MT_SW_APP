@@ -236,7 +236,7 @@ Paverčia jūsų mazgą judesio ar durų jutiklio įspėjimų sistema. Kai GPIO 
 
 ### Būsenos pranešimo modulis
 
-Būsenos pranešimas neturi modulio ekrano. Jis redaguojamas kartu su kitu mazgo tapatybės nustatymu, [Nustatymai — Įrenginys ir naudotojas](settings-radio-user#user-profile).
+Būsenos pranešimas neturi modulio ekrano. Jis redaguojamas kartu su kitu mazgo tapatybės nustatymu, [Nustatymai — Įrenginys ir naudotojas](settings-radio-user#naudotojo-profilis).
 
 ### Mesh signalo modulis
 

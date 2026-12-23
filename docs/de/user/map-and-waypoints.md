@@ -20,7 +20,7 @@ aliases:
 
 Der Kartenbildschirm zeigt die geografischen Positionen der Knoten in deinem Mesh zusammen mit geteilten Wegpunkten.
 
-In der Web-App laufen die Karte, die Knotenkarten, die Tracks, die Traceroute-Karte und die Erkennungskarte auf MapLibre. Auch der [Site Planner](#site-planner) und die [Kartenebenen](#map-layers) funktionieren dort. Importierte Dateien und Abdeckungsschätzungen bleiben nur bis zum Neuladen oder Schließen des Browser-Tabs erhalten, und `.kmz`-Dateien lassen sich nicht importieren. Offline-Karten und Gelände-Downloads gibt es nur in der Android- und Desktop-App.
+In der Web-App laufen die Karte, die Knotenkarten, die Tracks, die Traceroute-Karte und die Erkennungskarte auf MapLibre. Auch der [Site Planner](#site-planner) und die [Kartenebenen](#kartenebenen) funktionieren dort. Importierte Dateien und Abdeckungsschätzungen bleiben nur bis zum Neuladen oder Schließen des Browser-Tabs erhalten, und `.kmz`-Dateien lassen sich nicht importieren. Offline-Karten und Gelände-Downloads gibt es nur in der Android- und Desktop-App.
 
 ## Kartenansicht
 
@@ -60,7 +60,7 @@ Tippe auf die Schaltfläche der Mesh-Ansicht (**Mesh-Ansicht öffnen**) unter de
 - **Gedrückt halten** auf einen Knoten oder Wegpunkt, um ihn zu finden. Die Ansicht zeigt, wie weit du drehen und neigen musst. Das Telefon tickt, wenn du näher kommst, und pulsiert einmal, sobald du das Ziel erreicht hast.
 - Ein Knoten, dessen Unsicherheit der Position deinen eigenen Standort abdeckt, hat keine sinnvolle Richtung. Er erscheint deshalb stattdessen auf dem Radar unten. Halte das Telefon nach unten, um das Radar zu vergrößern.
 - Geofences von Wegpunkten sind umrandet, und die Ansicht zeigt an, wenn du in einem liegst.
-- [Signalmessungen](#signal-survey), die auf der Karte angezeigt werden, sind rund um dich am Boden eingezeichnet, in denselben Farben, bis etwa 300 m. Während eine Messung aufzeichnet, zeigt die Ansicht das mit der Anzahl der Messwerte an. So kannst du eine Strecke abgehen und zusehen, wie sich die Abdeckung füllt.
+- [Signalmessungen](#signalmessung), die auf der Karte angezeigt werden, sind rund um dich am Boden eingezeichnet, in denselben Farben, bis etwa 300 m. Während eine Messung aufzeichnet, zeigt die Ansicht das mit der Anzahl der Messwerte an. So kannst du eine Strecke abgehen und zusehen, wie sich die Abdeckung füllt.
 
 Hat die Position deines Telefons keine Höhe, stehen Ziele auf deiner Höhe, und die Ansicht weist darauf hin, dass die Höhe nur ungefähr ist. Ohne Kamerazugriff oder wenn das Telefon zu heiß ist, läuft die Ansicht als Kompass weiter.
 
@@ -88,7 +88,7 @@ Wegpunkte werden immer an das ganze Mesh im Hauptkanal gesendet. Anders als eine
 | Symbol | Emoji als sichtbare Markierung auf der Karte |
 | Gesperrt | Ist er gesperrt, können nur die Ersteller ihn bearbeiten oder löschen |
 | Ablauf | Optionaler Zeitpunkt für das automatische Entfernen |
-| Geofence | Optionaler Bereich für Benachrichtigungen bei Betreten oder Verlassen — siehe [Geofences von Wegpunkten](#waypoint-geofences) |
+| Geofence | Optionaler Bereich für Benachrichtigungen bei Betreten oder Verlassen — siehe [Geofences von Wegpunkten](#geofences-von-wegpunkten) |
 
 ### Ablauf von Wegpunkten
 
@@ -143,7 +143,7 @@ Jedes Einschalten von **Aufnehmen** startet eine neue Messung, und das Ausschalt
 - **Farben** bewerten den besten SNR des Quadrats im Verhältnis zum Modem-Preset, auf dem die Messung aufgenommen wurde. Es ist dieselbe Bewertung wie beim Signalmesser: Grün ist gut, Gelb mittel, Orange schlecht und Rot zu schwach, um sich darauf zu verlassen. Siehe [So funktioniert der Signalmesser](signal-meter).
 - **Tippe auf ein Quadrat** für seinen SNR und RSSI, wie viele Messwerte es enthält, wie viele Knoten dort gehört wurden und wann der letzte eintraf. Von dem Quadrat zu jedem dort direkt gehörten Knoten laufen Linien in der Farbe des Signals dieses Knotens. So siehst du, welcher Knoten welche Straße abdeckt. Eine Linie endet dort, wo der Knoten seine Position meldet, mit der Genauigkeit, die er teilt. Ein Knoten, der keine Position teilt, erhält keine Linie.
 - **Als Heatmap anzeigen** ersetzt die Quadrate durch einen weichen Schein in denselben Farben. Jede Farbe leuchtet dort, wo die Route durch Quadrate dieser Bewertung führte. Ein Ort, an dem du eine Weile gestanden hast, leuchtet daher nicht heller als einer, an dem du nur vorbeigefahren bist. Während die Heatmap angezeigt wird, lassen sich Quadrate nicht antippen.
-- **In der [AR-Mesh-Ansicht](#ar-mesh-view)** werden die sichtbaren Messungen am Boden um dich herum gezeichnet.
+- **In der [AR-Mesh-Ansicht](#ar-mesh-ansicht)** werden die sichtbaren Messungen am Boden um dich herum gezeichnet.
 - **Messungen** sind unter dem Schalter aufgelistet, die neuesten zuerst. Das Auge blendet eine Messung auf der Karte ein oder aus, die Download-Schaltfläche exportiert ihre Messwerte als CSV in eine Datei deiner Wahl, und der Papierkorb löscht sie.
 
 Die Aufnahme ist aus, bis du sie einschaltest. Sie bleibt an, bis du sie ausschaltest oder die App beendet wird. So wird der Standort auch genutzt, während die App im Hintergrund läuft. Messwerte werden pro Funkgerät gespeichert. Sie bleiben auf deinem Gerät, sofern du sie nicht exportierst, und sind in einer Datenbanksicherung enthalten. Ein Messwert wird dort platziert, wo das Funkgerät steht: anhand des eigenen GPS des Funkgeräts, solange dessen letzte Bestimmung weniger als 15 Sekunden alt ist. Andernfalls anhand des Standorts deines Telefons, wenn dieser weniger als 15 Sekunden alt und auf 50 m genau ist oder gar keine Genauigkeit angibt. Ein Funkgerät mit fester Position oder ein GPS, das meldet, still zu stehen, wird an dieser Position platziert. Bei einem Funkgerät, das über das Netzwerk verbunden ist, wird der Standort des Telefons nur verwendet, solange das Funkgerät keine eigene Position meldet, denn das Funkgerät kann woanders stehen. Ohne beides wird nichts protokolliert. Die Zeile unter **Aufnehmen** sagt, was fehlt, mit einer Schaltfläche, um den Zugriff zu erlauben oder die Standorteinstellungen zu öffnen. Die Aufnahme pausiert außerdem, solange kein Funkgerät verbunden ist, und in den ersten 15 Sekunden nach dem Verbinden. Die Signalmessung funktioniert auf Android, iPhone/iPad und dem Desktop. Ein Computer hat keinen eigenen Standort und nutzt deshalb nur die GPS-Position des verbundenen Funkgeräts. Hat das Funkgerät noch keine gemeldet, sagt die Zeile unter **Aufnehmen**, dass sie darauf gewartet wird.

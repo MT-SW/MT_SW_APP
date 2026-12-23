@@ -46,7 +46,7 @@ Támogatott környezeti érzékelők:
 | Érzékelő | Mérőszám | Megjegyzés |
 |--------|--------|-------|
 | BME680 | Gázellenállás / IAQ | Illékony szerves vegyületek |
-| PMSA003I | PM1.0, PM2.5, PM10 | Lásd a [Levegőminőségi mérések](#air-quality-metrics) |
+| PMSA003I | PM1.0, PM2.5, PM10 | Lásd a [Levegőminőségi mérések](#levegőminőségi-mérések) |
 | SEN55 | PM, VOC, NOx, hőmérséklet, páratartalom | Többérzékelős. VOC- és NOx-indexei kártyaként és grafikonsorozatként jelennek meg |
 | SEN6x | PM, CO₂, hőmérséklet, páratartalom | Állapotregisztere mindig exportálódik; ha hibát jelez (ventilátor, RH&T, gáz, CO₂, HCHO vagy PM), a hibák nevei egy Érzékelő-állapot kártyaként és minden Levegőminőségi napló-bejegyzésen megjelennek |
 
@@ -128,7 +128,7 @@ A részecske- vagy CO₂-érzékelővel rendelkező csomópontok levegőminősé
 
 Az SCD4x-hez hasonló CO₂-érzékelők saját hőmérsékletet és páratartalmat is jelentenek, ezek a fenti értékek mellett jelennek meg. A PM2.5-előzményekből az alkalmazás ezen felül egy **EPA NowCast AQI** értéket is származtat.
 
-A CO₂-értéket súlyosság szerint színezzük (Jó → Dohos → Rossz → Veszélyes → Evakuálás). A pontos ppm-sávokért, színekért és az AQI-részletekért lásd a [Csomóponti mérőszámok — Levegőminőség](node-metrics#air-quality-metrics) oldalt.
+A CO₂-értéket súlyosság szerint színezzük (Jó → Dohos → Rossz → Veszélyes → Evakuálás). A pontos ppm-sávokért, színekért és az AQI-részletekért lásd a [Csomóponti mérőszámok — Levegőminőség](node-metrics#levegőminőségi-mérések) oldalt.
 
 A levegőminőségi adatok információs kártyaként tekinthetők meg a csomópont-részletező képernyőn, időben ábrázolhatók, és CSV-be exportálhatók.
 

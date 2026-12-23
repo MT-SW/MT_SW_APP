@@ -178,7 +178,7 @@ Una volta attivato e in trasmissione via LoRa, il tuo nodo trasmette periodicame
 
 #### Visualizzare i dati dei vicini
 
-- Apri la schermata di dettaglio di un nodo e trova **Informazioni sui vicini** nella sezione **Telemetria**. La riga compare quando l'app ha ricevuto l'elenco dei vicini di quel nodo, oppure mentre il modulo Informazioni sui vicini è attivo per il tuo nodo collegato. Il suo pulsante di richiesta chiede al nodo un elenco aggiornato, e compare solo mentre il tuo nodo collegato ha il modulo attivo, perché il firmware scarta le informazioni sui vicini su un nodo che lo ha disattivato. Il suo pulsante del log apre il [log delle Informazioni sui vicini](node-metrics#neighbor-info) del nodo.
+- Apri la schermata di dettaglio di un nodo e trova **Informazioni sui vicini** nella sezione **Telemetria**. La riga compare quando l'app ha ricevuto l'elenco dei vicini di quel nodo, oppure mentre il modulo Informazioni sui vicini è attivo per il tuo nodo collegato. Il suo pulsante di richiesta chiede al nodo un elenco aggiornato, e compare solo mentre il tuo nodo collegato ha il modulo attivo, perché il firmware scarta le informazioni sui vicini su un nodo che lo ha disattivato. Il suo pulsante del log apre il [log delle Informazioni sui vicini](node-metrics#informazioni-sui-vicini) del nodo.
 - Ogni voce di vicino mostra il nodo che è stato sentito direttamente e la sua qualità del segnale.
 - Combina i dati dei vicini di più nodi per capire la topologia completa della mesh.
 

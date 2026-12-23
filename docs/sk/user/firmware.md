@@ -196,7 +196,7 @@ Pred začatím odpojte kábel USB. Keď je pripojený kábel, nový bootloader s
 
 Aplikácia pošle nový bootloader cez Bluetooth a potom nainštaluje váš súbor alebo pôvodné vydanie, lebo zápis bootloadera ho vymaže. Celá aktualizácia trvá asi 10 minút. Potom riadok **Bootloader** zobrazí najnovšie vydanie.
 
-Pred zápisom aplikácia overí stiahnutie a z bootloadera prečíta názov dosky. Ak balík neprejde overením, nič sa nezapíše. Cez Bluetooth aktualizácia funguje iba na bootloaderi, ktorý používa Legacy DFU. Na akomkoľvek inom sa aktualizácia zastaví, nič sa nezapíše a aplikácia sa pokúsi vrátiť uzol k jeho firmvéru. Ak zostane v režime aktualizácie, pozri [Aktualizácia uviazla](#update-stuck). Ak bootloader uvedie inú dosku alebo žiadnu, nič sa nezapíše a uzol sa reštartuje do svojho firmvéru.
+Pred zápisom aplikácia overí stiahnutie a z bootloadera prečíta názov dosky. Ak balík neprejde overením, nič sa nezapíše. Cez Bluetooth aktualizácia funguje iba na bootloaderi, ktorý používa Legacy DFU. Na akomkoľvek inom sa aktualizácia zastaví, nič sa nezapíše a aplikácia sa pokúsi vrátiť uzol k jeho firmvéru. Ak zostane v režime aktualizácie, pozri [Aktualizácia uviazla](#aktualizácia-uviazla). Ak bootloader uvedie inú dosku alebo žiadnu, nič sa nezapíše a uzol sa reštartuje do svojho firmvéru.
 
 Uzol, ktorý sa po zápise bootloadera necvrátí cez Bluetooth, sa dá dokončiť ktorýmkoľvek spôsobom: nainštalovať firmvér z jeho jednotky aktualizácie cez USB, alebo ho odpojiť, resetovať a použiť **Pokračovať v aktualizácii firmvéru** na karte **Pripojiť**.
 

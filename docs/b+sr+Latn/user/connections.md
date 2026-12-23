@@ -36,7 +36,7 @@ Neki čvorovi dolaze sa kodom za povezivanje, odštampanim na nalepnici ili prik
 
 Skenirani kod koji nije kod za povezivanje mreže, ili kod sa adresom koju aplikacija ne može da koristi, prikazuje poruku „Taj kod nije kod za povezivanje mreže.“ i ni na šta se ne povezuje. Mrežna adresa mora imati domaćina, a USB adresa mora imati naziv porta. PIN u kodu koji nije šestocifren broj od 100000 do 999999 (dakle bez nule na početku) se zanemaruje, a uparivanje ga traži kao i obično.
 
-Da napravite kod za povezivanje za čvor sa kojim ste povezani, dodirnite **Štampaj nalepnicu** na kartici veze. Štampa nalepnicu za povezivanje na štampaču nalepnica Niimbot D110 ili B1, na isti način na koji se [kontakt štampa kao značka sa imenom](nodes#printing-a-name-tag), sa nazivima čvora pored koda ispod trake SKENIRAJTE ZA POVEZIVANJE na svakoj dužini nalepnice. Poslednji red govori kako se skeniranjem povezuje (Bluetooth, Wi-Fi ili Ethernet, sa „PIN“ kada kod sadrži PIN) i po potrebi dodaje ID čvora; kartica B1 štampača ima ID čvora u posebnom redu. Dugme se pojavljuje na Android telefonu sa Bluetooth-om, za čvor povezan preko Bluetooth-a ili mreže; USB veza nema kod za deljenje.
+Da napravite kod za povezivanje za čvor sa kojim ste povezani, dodirnite **Štampaj nalepnicu** na kartici veze. Štampa nalepnicu za povezivanje na štampaču nalepnica Niimbot D110 ili B1, na isti način na koji se [kontakt štampa kao značka sa imenom](nodes#štampanje-oznake-sa-imenom), sa nazivima čvora pored koda ispod trake SKENIRAJTE ZA POVEZIVANJE na svakoj dužini nalepnice. Poslednji red govori kako se skeniranjem povezuje (Bluetooth, Wi-Fi ili Ethernet, sa „PIN“ kada kod sadrži PIN) i po potrebi dodaje ID čvora; kartica B1 štampača ima ID čvora u posebnom redu. Dugme se pojavljuje na Android telefonu sa Bluetooth-om, za čvor povezan preko Bluetooth-a ili mreže; USB veza nema kod za deljenje.
 
 > 🔒 **Bezbednost:** Kada je čvor povezan preko Bluetooth-a i uparuje se fiksnim PIN-om od 100000 do 999999, kod sadrži taj PIN i svako ko skenira nalepnicu može da se upari sa čvorom. Isključite **Uključi PIN za uparivanje** u listu za štampanje da biste odštampali samo adresu. PIN se nikad ne štampa kao tekst, a aplikacija ga nikad ne postavlja niti menja. Čvor povezan preko mreže, ili onaj koji se uparuje nasumičnim PIN-om ili bez PIN-a, dobija kod bez PIN-a.
 
@@ -184,7 +184,7 @@ Kada je region postavljen, kartica takođe upozorava ako je čvor samo za prijem
 
 Ove kartice se pojavljuju samo za čvor sa kojim ste povezani kada nije u upravljanom režimu i kada su njegova podešavanja moguća za upis.
 
-Za više informacija pogledajte [Podešavanja — Uređaj i korisnik](settings-radio-user#lora-config).
+Za više informacija pogledajte [Podešavanja — Uređaj i korisnik](settings-radio-user#lora-konfiguracija).
 
 ### Transparentni režim
 

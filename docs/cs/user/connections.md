@@ -36,7 +36,7 @@ Některé uzly mají připojovací kód, který je vytištěný na štítku nebo
 
 Naskenovaný kód, který není připojovacím kódem sítě mesh, nebo má adresu, kterou aplikace nedokáže použít, zobrazí hlášku „Tento kód není připojovací kód sítě mesh.“ a s ničím se nespojí. Síťová adresa potřebuje hostitele a adresa USB potřebuje název portu. PIN v kódu, který nemá šest číslic od 100000 do 999999 (takže bez nuly na začátku), se ignoruje a párování ho bude vyžadovat jako obvykle.
 
-Připojovací kód pro uzel, ke kterému jste připojeni, vytvoříte klepnutím na **Vytisknout štítek** na kartě připojení. Vytiskne připojovací štítek na tiskárně štítků Niimbot D110 nebo B1, stejně jako se [kontakt tiskne jako jmenovka](nodes#printing-a-name-tag), s názvy uzlu vedle kódu pod pruhem SKENUJTE PRO PŘIPOJENÍ na každé délce štítku. Spodní řádek říká, jak se skenováním připojit (Bluetooth, Wi-Fi nebo Ethernet, s „PIN“, pokud kód PIN obsahuje), a tam, kde se vejde, přidá ID uzlu; na kartě B1 je ID uzlu na vlastním řádku. Tlačítko se zobrazí na telefonu s Androidem a Bluetooth, pro uzel připojený přes Bluetooth nebo síť; USB připojení nemá žádný kód ke sdílení.
+Připojovací kód pro uzel, ke kterému jste připojeni, vytvoříte klepnutím na **Vytisknout štítek** na kartě připojení. Vytiskne připojovací štítek na tiskárně štítků Niimbot D110 nebo B1, stejně jako se [kontakt tiskne jako jmenovka](nodes#tisk-jmenovky), s názvy uzlu vedle kódu pod pruhem SKENUJTE PRO PŘIPOJENÍ na každé délce štítku. Spodní řádek říká, jak se skenováním připojit (Bluetooth, Wi-Fi nebo Ethernet, s „PIN“, pokud kód PIN obsahuje), a tam, kde se vejde, přidá ID uzlu; na kartě B1 je ID uzlu na vlastním řádku. Tlačítko se zobrazí na telefonu s Androidem a Bluetooth, pro uzel připojený přes Bluetooth nebo síť; USB připojení nemá žádný kód ke sdílení.
 
 > 🔒 **Zabezpečení:** Když je uzel připojen přes Bluetooth a páruje se pevným PINem od 100000 do 999999, kód ten PIN nese a kdokoli štítek naskenuje, se může s uzlem spárovat. Vypněte **Přidat PIN pro párování** v tiskovém listu, pokud chcete vytisknout jen adresu. PIN se nikdy netiskne jako text a aplikace ho nikdy nenastavuje ani nemění. Uzel připojený přes síť, nebo uzel, který páruje náhodným PINem či vůbec, dostane kód bez PINu.
 
@@ -176,7 +176,7 @@ Uzel z výroby nemá nastavenou oblast LoRa a dokud ji nenastavíte, nevysílá.
 1. **Oblast.** Vyhledejte v seznamu oblast, ve které jste. Aplikace navrhne tu, která odpovídá nastavení jazyka a regionu; potvrďte ji, nebo vyberte jinou. **Další** zůstane nedostupné, dokud není vybrána oblast.
 2. **Předvolba.** Předvolba modemu určuje dosah a rychlost sítě mesh a všichni v síti mesh používají tu samou. **Uložit** zapíše oblast a předvolbu najednou. Na firmwaru starším než 2.8 se uzel po uložení restartuje a nastavení pokračuje, jakmile se znovu připojí.
 3. **Název.** Zadejte názvy, které ostatní vidí v seznamech uzlů a na mapách. Na firmwaru, který to nabízí, stránka má také **Stavovou zprávu**. **Uložit** zapíše názvy a **Přeskočit** pokračuje bez uložení. Licencovaní operátoři tuto stránku přeskočí.
-4. **Sítě v okolí.** Na uzlu s modulem [Maják sítě](discovery#mesh-beacon) zapněte **Poslouchat majáky**, aby se k vám dostávala pozvání z okolních sítí, a pak klepněte na **Připojit** nebo **Přidat kanál** u sítě, kterou jste zaslechli.
+4. **Sítě v okolí.** Na uzlu s modulem [Maják sítě](discovery#mesh-maják) zapněte **Poslouchat majáky**, aby se k vám dostávala pozvání z okolních sítí, a pak klepněte na **Připojit** nebo **Přidat kanál** u sítě, kterou jste zaslechli.
 
 Nastavení zapisuje jen do uzlu, ke kterému jste připojeni, a jen dokud toto připojení trvá. Když nastavení zavřete, aplikace ho pro tento uzel sama znovu neotevře. Jakmile je oblast nastavena, karta se už nezobrazuje. Obrazovka **Nastavení** má řádek pro váš vlastní uzel, který zobrazuje **Nastavit rádio**, dokud není oblast nastavena, a potom **Upravit nastavení rádia**.
 
@@ -184,7 +184,7 @@ Jakmile je oblast nastavena, karta připojení vás také upozorní, pokud uzel 
 
 Tyto karty se zobrazují jen pro uzel, ke kterému jste připojeni, když není ve spravovaném režimu a jeho nastavení jsou zapisovatelná.
 
-Více informací najdete v [Nastavení — rádio a uživatel](settings-radio-user#lora-config).
+Více informací najdete v [Nastavení — rádio a uživatel](settings-radio-user#nastavení-lora).
 
 ### Transparentní režim
 

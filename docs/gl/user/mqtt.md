@@ -44,7 +44,7 @@ Un nodo pasarela con acceso a internet (Wi-Fi ou Ethernet) publica as mensaxes d
 | **Usuario** | Autenticación no broker | meshdev |
 | **Contrasinal** | Autenticación no broker | large4cats |
 | **Cifrado activado** | Os paquetes publicados seguen cifrados coa clave do canal | Activado |
-| **Saída JSON activada** | Móstrase só para un nodo con firmware anterior ao 2.8, ou mentres o axuste segue activo. Ver [Formatos de mensaxe](#message-formats) | Desactivado |
+| **Saída JSON activada** | Móstrase só para un nodo con firmware anterior ao 2.8, ou mentres o axuste segue activo. Ver [Formatos de mensaxe](#formatos-de-mensaxe) | Desactivado |
 | **TLS activado** | Conexión segura co broker | Desactivado |
 | **Tema raíz** | Tema base das mensaxes. Admítense letras de calquera escritura. Un campo baleiro usa o predeterminado do firmware | `msh`, que o nodo reescribe como `msh/<REGION>` cando fixas unha rexión mentres usa o broker público |
 | **Proxy de cliente MQTT** | Retransmite o MQTT a través da aplicación conectada | Desactivado |

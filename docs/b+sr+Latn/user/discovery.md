@@ -178,7 +178,7 @@ Kad je uključen i prenosi preko LoRa-e, vaš čvor periodično emituje svoju li
 
 #### Pregled podataka o susedima
 
-- Otvorite ekran detalja čvora i nađite **Neighbor Info** u odeljku **Telemetrija**. Red se pojavljuje kad aplikacija primi listu suseda tog čvora, ili dok je modul Neighbor Info uključen za vaš povezani čvor. Njegovo dugme za zahtev traži od čvora novu listu, i pojavljuje se samo dok vaš povezani čvor ima uključen modul, jer firmver odbacuje podatke o susedima na čvoru koji ga ima isključen. Njegovo dugme za dnevnik otvara [dnevnik Neighbor Info](node-metrics#neighbor-info) čvora.
+- Otvorite ekran detalja čvora i nađite **Neighbor Info** u odeljku **Telemetrija**. Red se pojavljuje kad aplikacija primi listu suseda tog čvora, ili dok je modul Neighbor Info uključen za vaš povezani čvor. Njegovo dugme za zahtev traži od čvora novu listu, i pojavljuje se samo dok vaš povezani čvor ima uključen modul, jer firmver odbacuje podatke o susedima na čvoru koji ga ima isključen. Njegovo dugme za dnevnik otvara [dnevnik Neighbor Info](node-metrics#podaci-o-susedima) čvora.
 - Svaki unos suseda prikazuje čvor koji je direktno čut i kvalitet njegovog signala.
 - Spojite podatke o susedima sa više čvorova da biste razumeli celu topologiju mreže.
 

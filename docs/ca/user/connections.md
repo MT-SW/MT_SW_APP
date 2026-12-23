@@ -36,7 +36,7 @@ Alguns nodes porten un codi de connexió, imprès en una etiqueta o mostrat a la
 
 Si el codi escanejat no és codi de connexió de la malla, o té una adreça que l'aplicació no pot fer servir, apareix el missatge «Aquest codi no és codi de connexió de la malla.» i no es connecta a res. L'adreça de xarxa necessita un servidor, i l'adreça USB necessita un nom de port. El PIN del codi que no té sis dígits entre 100000 i 999999 (és a dir, sense zero inicial) s'ignora, i la vinculació el demana com de costum.
 
-Per fer un codi de connexió per al node al qual esteu connectats, toqueu **Imprimeix l'etiqueta** a la targeta de connexió. Imprimeix una etiqueta de connexió en una impressora d'etiquetes Niimbot D110 o B1, de la mateixa manera com [un contacte s'imprimeix com a etiqueta amb nom](nodes#printing-a-name-tag), amb els noms del node al costat del codi sota una franja ESCANEJA PER CONNECTAR en totes les mides d'etiqueta. La línia de sota diu com es connecta en escanejar (Bluetooth, Wi-Fi o Ethernet, amb «PIN» quan el codi en porta un) i, quan hi cap, afegeix l'identificador del node; a la targeta de la B1 l'identificador del node té una línia pròpia. El botó apareix a un telèfon Android amb Bluetooth, per a un node connectat per Bluetooth o per xarxa; una connexió USB no té codi per compartir.
+Per fer un codi de connexió per al node al qual esteu connectats, toqueu **Imprimeix l'etiqueta** a la targeta de connexió. Imprimeix una etiqueta de connexió en una impressora d'etiquetes Niimbot D110 o B1, de la mateixa manera com [un contacte s'imprimeix com a etiqueta amb nom](nodes#imprimir-una-etiqueta-amb-el-nom), amb els noms del node al costat del codi sota una franja ESCANEJA PER CONNECTAR en totes les mides d'etiqueta. La línia de sota diu com es connecta en escanejar (Bluetooth, Wi-Fi o Ethernet, amb «PIN» quan el codi en porta un) i, quan hi cap, afegeix l'identificador del node; a la targeta de la B1 l'identificador del node té una línia pròpia. El botó apareix a un telèfon Android amb Bluetooth, per a un node connectat per Bluetooth o per xarxa; una connexió USB no té codi per compartir.
 
 > 🔒 **Seguretat:** Quan el node està connectat per Bluetooth i es vincula amb un PIN fix entre 100000 i 999999, el codi porta aquest PIN, i qui escanegi l'etiqueta pot vincular-se amb el node. Desactiveu **Inclou el PIN de vinculació** a la fulla d'impressió per imprimir només l'adreça. El PIN mai no s'imprimeix com a text, i l'aplicació mai no el estableix ni no el canvia. Un node connectat per xarxa, o un que es vincula amb un PIN aleatori o sense PIN, té codi sense PIN.
 
@@ -176,7 +176,7 @@ Un node surt de fàbrica sense regió LoRa definida, i no transmet fins que n'hi
 1. **Regió.** Cerqueu a la llista la regió on sou. L'aplicació suggereix la que correspon a la configuració d'idioma i regió; confirmeu-la o trieu-ne una altra. **Següent** queda inactiu fins que es triï una regió.
 2. **Preajust.** El preajust del modem defineix l'abast i la velocitat de la malla, i tothom de la malla fa servir el mateix. **Desa** escriu la regió i el preajust junts. Amb un firmware anterior a la versió 2.8, el node es reinicia després de desar, i la configuració continua quan es torna a connectar.
 3. **Nom.** Introduïu els noms que veuran els altres a les seves llistes de nodes i als seus mapes. Amb un firmware que ho ofereix, la pàgina també té un **Missatge d'estat**. **Desa** escriu els noms, i **Omet** continua sense desar. Els operadors amb llicència ometen aquesta pàgina.
-4. **Malles properes.** A un node amb el mòdul [Balisa de malla](discovery#mesh-beacon), activeu **Escolta les balises** per rebre invitacions de malles properes, després toqueu **Uneix-te** o **Afegeix el canal** a una que hàgiu sentit.
+4. **Malles properes.** A un node amb el mòdul [Balisa de malla](discovery#balisa-de-malla), activeu **Escolta les balises** per rebre invitacions de malles properes, després toqueu **Uneix-te** o **Afegeix el canal** a una que hàgiu sentit.
 
 La configuració només escriu al node al qual esteu connectats, i només mentre aquesta connexió es manté. Si tanqueu la configuració, l'aplicació no l'obre de nou per a aquest node per iniciativa pròpia. Un cop definida la regió, la targeta ja no es mostra. La pantalla **Configuració** té una fila per al vostre propi node que diu **Configura el dispositiu** fins que la regió és definida, i **Edita la configuració del dispositiu** després.
 
@@ -184,7 +184,7 @@ Un cop definida la regió, la pestanya també avisa si el node només rep: una t
 
 Aquestes targetes apareixen només per al node al qual esteu connectats quan no és en mode gestionat i la seva configuració es pot escriure.
 
-Per més informació, vegeu [Configuració — Dispositiu i usuari](settings-radio-user#lora-config).
+Per més informació, vegeu [Configuració — Dispositiu i usuari](settings-radio-user#configuració-lora).
 
 ### Mode transparent
 

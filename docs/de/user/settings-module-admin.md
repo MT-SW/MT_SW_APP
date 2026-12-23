@@ -249,7 +249,7 @@ Personenzähler über Wi-Fi- und BLE-Probe-Requests. Zählt Geräte in der Nähe
 ### Statusnachrichten-Modul
 
 Das Statusnachrichten-Modul hat keinen eigenen Modul-Bildschirm. Sie wird zusammen mit der übrigen Identität des Knotens bearbeitet, unter
-[Einstellungen — Funkgerät & Benutzer](settings-radio-user#user-profile).
+[Einstellungen — Funkgerät & Benutzer](settings-radio-user#benutzerprofil).
 
 ### Mesh-Beacon-Modul
 

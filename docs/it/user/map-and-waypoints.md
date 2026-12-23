@@ -20,7 +20,7 @@ aliases:
 
 La schermata Mappa mostra le posizioni geografiche dei nodi della tua mesh, insieme ai punti di riferimento condivisi.
 
-Nell'app web la mappa, le mappe dei nodi, i tracciati, la mappa del traceroute e la mappa di scoperta funzionano su MapLibre, e anche [Site Planner](#site-planner) e i [livelli della mappa](#map-layers) funzionano lì. I file importati e le stime di copertura durano fino a quando ricarichi o chiudi la scheda del browser, e i file `.kmz` non possono essere importati. Le mappe offline e i download del terreno sono disponibili solo nelle app Android e desktop.
+Nell'app web la mappa, le mappe dei nodi, i tracciati, la mappa del traceroute e la mappa di scoperta funzionano su MapLibre, e anche [Site Planner](#site-planner) e i [livelli della mappa](#livelli-della-mappa) funzionano lì. I file importati e le stime di copertura durano fino a quando ricarichi o chiudi la scheda del browser, e i file `.kmz` non possono essere importati. Le mappe offline e i download del terreno sono disponibili solo nelle app Android e desktop.
 
 ## Vista della mappa
 
@@ -60,7 +60,7 @@ Tocca il pulsante della vista mesh (**Apri vista mesh**) tra i pulsanti della ma
 - **Tieni premuto** un nodo o un punto di riferimento per trovarlo. La vista indica di quanto girare e inclinare, il telefono emette un ticchettio man mano che ti avvicini, e pulsa una volta quando sei sul bersaglio.
 - Un nodo la cui incertezza di posizione copre la tua posizione non ha una direzione significativa, quindi finisce sul radar in basso. Punta il telefono verso il basso per ingrandire il radar.
 - I geofence dei punti di riferimento sono delineati, e la vista ti avvisa quando sei dentro uno di essi.
-- Le sessioni di [rilevazione del segnale](#signal-survey) visibili sulla mappa vengono dipinte a terra intorno a te, con gli stessi colori, fino a circa 300 m. Mentre una rilevazione registra, la vista lo indica con il suo conteggio delle letture, così puoi percorrere un tragitto e vedere la copertura riempirsi.
+- Le sessioni di [rilevazione del segnale](#rilevazione-del-segnale) visibili sulla mappa vengono dipinte a terra intorno a te, con gli stessi colori, fino a circa 300 m. Mentre una rilevazione registra, la vista lo indica con il suo conteggio delle letture, così puoi percorrere un tragitto e vedere la copertura riempirsi.
 
 Quando la posizione del telefono non ha altitudine, i bersagli si trovano alla tua stessa altezza e la vista indica che l'elevazione è approssimativa. Senza accesso alla fotocamera, o quando il telefono è troppo caldo, la vista continua a funzionare come bussola.
 
@@ -88,7 +88,7 @@ I punti di riferimento vengono sempre trasmessi a tutta la mesh sul canale prima
 | Icona | Emoji di marcatore visibile sulla mappa |
 | Bloccato | Se bloccato, solo chi l'ha creato può modificarlo o eliminarlo |
 | Scadenza | Data e ora facoltative di rimozione automatica |
-| Geofence | Area facoltativa di allerta per entrata/uscita — vedi [Geofence dei punti di riferimento](#waypoint-geofences) |
+| Geofence | Area facoltativa di allerta per entrata/uscita — vedi [Geofence dei punti di riferimento](#geofence-dei-punti-di-riferimento) |
 
 ### Scadenza dei punti di riferimento
 
@@ -143,7 +143,7 @@ Ogni volta che attivi **Registra** inizia una nuova sessione, e disattivarlo la 
 - I **colori** valutano il miglior SNR del quadrato rispetto alla preimpostazione del modem su cui è stata registrata la sessione, la stessa valutazione usata dal misuratore del segnale: il verde è buono, il giallo discreto, l'arancione scarso e il rosso troppo debole per fidarsene. Vedi [Come funziona il misuratore del segnale](signal-meter).
 - **Tocca un quadrato** per il suo SNR e RSSI, quanti valori contiene, quanti nodi sono stati sentiti lì e quando è arrivato l'ultimo. Dal quadrato partono linee verso ciascun nodo sentito lì direttamente, del colore del segnale di quel nodo, così puoi vedere quale nodo copre quale strada. Una linea termina dove il nodo comunica la sua posizione, alla precisione che condivide; un nodo che non condivide alcuna posizione non riceve alcuna linea.
 - **Mostra come mappa di calore** sostituisce i quadrati con un bagliore morbido dello stesso colore. Ogni colore brilla dove il percorso è passato attraverso quadrati di quella valutazione, quindi un punto dove sei rimasto a lungo non brilla più di uno che hai solo attraversato in auto. I quadrati non possono essere toccati mentre la mappa di calore è visibile.
-- **Nella [vista mesh AR](#ar-mesh-view)** le sessioni visibili vengono dipinte a terra intorno a te.
+- **Nella [vista mesh AR](#vista-mesh-ar)** le sessioni visibili vengono dipinte a terra intorno a te.
 - Le **sessioni** sono elencate sotto l'interruttore, dalla più recente. L'occhio mostra o nasconde una sessione sulla mappa, il pulsante di download esporta le sue letture in CSV su un file che scegli, e il cestino la elimina.
 
 La registrazione è disattivata finché non la attivi, e resta attiva finché non la disattivi o l'app si chiude, quindi continua a usare la posizione mentre l'app gira in background. Le letture vengono conservate per ogni radio. Restano sul tuo dispositivo finché non le esporti, e sono incluse in un backup del database. Una lettura viene posizionata dove si trova la radio: dal GPS della radio stessa se il suo ultimo fix ha meno di 15 secondi, altrimenti dal fix del telefono se ha meno di 15 secondi e una precisione di 50 m, oppure se non dichiara alcuna precisione. Una radio con una posizione fissa, o un GPS che segnala che è ferma, viene posizionata in quella posizione. Per una radio collegata tramite rete viene usata la posizione del telefono solo mentre la radio non comunica una posizione propria, perché la radio potrebbe trovarsi altrove. Senza nessuna delle due, non viene registrato nulla: la riga sotto **Registra** spiega che cosa manca, con un pulsante per concedere l'accesso o aprire le impostazioni della posizione. La registrazione è anche in pausa mentre non è collegata alcuna radio e per i primi 15 secondi dopo la connessione. La rilevazione del segnale funziona su Android, iPhone/iPad e desktop. Un computer non ha una posizione propria, quindi usa solo la posizione GPS della radio collegata; finché la radio non ne ha comunicata una, la riga sotto **Registra** indica che è in attesa.

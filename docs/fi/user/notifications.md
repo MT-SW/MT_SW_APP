@@ -39,15 +39,15 @@ iPhonessa ja iPadissa tämä rivi on nimeltään **Ilmoitukset (iPhonen asetuksi
 
 Oletuksena suorat viestit, hälytykset ja solmusi ilmoitukset ponnahtavat ruudulle, mesh-kutsut ja palveluilmoitus tulevat ilman ääntä, ja muut antavat äänen. Android säilyttää jokaisen luokan muutoksen, eikä sovellus voi palauttaa sitä takaisin.
 
-Hälytysilmoitukset soittavat hälytysäänen. Jos haluat, että ne läpäisevät myös Älä häiritse -tilan, avaa luokka ja salli sen ohittaa Älä häiritse -tila. Sen askeleen tarjoaa [Aloitus](onboarding#critical-alerts-permission) asennuksen aikana.
+Hälytysilmoitukset soittavat hälytysäänen. Jos haluat, että ne läpäisevät myös Älä häiritse -tilan, avaa luokka ja salli sen ohittaa Älä häiritse -tila. Sen askeleen tarjoaa [Aloitus](onboarding#kriittisten-hälytysten-käyttöoikeus) asennuksen aikana.
 
 Uudet solmut jakavat yhden ilmoituksen, joka laskee ne ja listaa uusimmat viisi. Se hälyttää enintään kerran 15 minuutissa ja päivittyy väliaikoina ilman ääntä.
 
-Palveluilmoitus pysyy ilmoitusvarjossa, kun MT_SW on yhdistettynä taustalla. Se näyttää yhteyden tilan, ja se näyttää myös edistymisen laiteohjelmistopäivityksen tai esiasetushaun aikana. Androidilla 16 ja uudemmilla voit muuttaa sen [mukautuvaksi ilmoitukseksi](connections#adaptive-notifications), joka näyttää meshisi tai yhden solmun tilapalkissa.
+Palveluilmoitus pysyy ilmoitusvarjossa, kun MT_SW on yhdistettynä taustalla. Se näyttää yhteyden tilan, ja se näyttää myös edistymisen laiteohjelmistopäivityksen tai esiasetushaun aikana. Androidilla 16 ja uudemmilla voit muuttaa sen [mukautuvaksi ilmoitukseksi](connections#mukautuvat-ilmoitukset), joka näyttää meshisi tai yhden solmun tilapalkissa.
 
 TV:llä sovellus katkaisee yhteyden solmuun, kun poistut siitä, kun mahdollinen laiteohjelmistopäivitys tai esiasetushaku on valmis, ja yhdistää uudelleen, kun avaat sen.
 
-> ℹ️ **Huomio:** Työpöytäsovelluksessa ei ole ilmoitusluokkia. Se kytkee ilmoitukset omista asetuksistaan, kuten kohdassa [Ilmoitusasetukset](desktop#notification-preferences) kuvataan.
+> ℹ️ **Huomio:** Työpöytäsovelluksessa ei ole ilmoitusluokkia. Se kytkee ilmoitukset omista asetuksistaan, kuten kohdassa [Ilmoitusasetukset](desktop#ilmoitusasetukset) kuvataan.
 
 ## Milloin viesti ilmoittaa sinulle
 
@@ -67,7 +67,7 @@ Viesti-ilmoituksessa on kolme toimintoa:
 - **Merkitse luetuksi** tyhjentää keskustelun lukemattomien määrän ja sulkee ilmoituksen.
 - **👍** reagoi uusimpaan viestiin peukalolla.
 
-Androidilla 11 ja uudemmilla viesti-ilmoitus voi avautua myös kelluvana kuplana, josta kerrotaan kohdassa [Keskustelukuplat](messages-and-channels#conversation-bubbles).
+Androidilla 11 ja uudemmilla viesti-ilmoitus voi avautua myös kelluvana kuplana, josta kerrotaan kohdassa [Keskustelukuplat](messages-and-channels#keskustelukuplat).
 
 ## Kellossa
 

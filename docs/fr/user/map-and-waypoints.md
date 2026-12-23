@@ -20,7 +20,7 @@ aliases:
 
 L'écran Carte affiche les positions géographiques des nœuds de votre mesh, ainsi que les waypoints partagés.
 
-Dans l'application web, la carte, les cartes des nœuds, les traces, la carte de traceroute et la carte de découverte fonctionnent avec MapLibre, et le [Planificateur de site](#site-planner) ainsi que les [couches de carte](#map-layers) y fonctionnent aussi. Les fichiers importés et les estimations de couverture restent disponibles jusqu'au rechargement ou à la fermeture de l'onglet du navigateur, et les fichiers `.kmz` ne peuvent pas être importés. Les cartes hors ligne et les téléchargements de terrain n'existent que dans les applications Android et Bureau.
+Dans l'application web, la carte, les cartes des nœuds, les traces, la carte de traceroute et la carte de découverte fonctionnent avec MapLibre, et le [Planificateur de site](#planificateur-de-site) ainsi que les [couches de carte](#couches-de-carte) y fonctionnent aussi. Les fichiers importés et les estimations de couverture restent disponibles jusqu'au rechargement ou à la fermeture de l'onglet du navigateur, et les fichiers `.kmz` ne peuvent pas être importés. Les cartes hors ligne et les téléchargements de terrain n'existent que dans les applications Android et Bureau.
 
 ## Vue de la carte
 
@@ -60,7 +60,7 @@ Appuyez sur le bouton de vue du mesh (**Ouvrir la vue du mesh**) parmi les bouto
 - **Appui prolongé** sur un nœud ou un waypoint pour le trouver. La vue indique de combien tourner et incliner, le téléphone émet des tics à mesure que vous vous rapprochez, et il pulse une fois que vous êtes sur la cible.
 - Un nœud dont l'incertitude de position couvre votre propre emplacement n'a pas de direction utile ; il apparaît donc sur le radar en bas. Pointez le téléphone vers le bas pour agrandir le radar.
 - Les géoclôtures des waypoints sont tracées, et la vue indique quand vous êtes à l'intérieur de l'une d'elles.
-- Les sessions de [relevé de signal](#signal-survey) affichées sur la carte sont peintes au sol autour de vous, dans les mêmes couleurs, sur environ 300 m. Pendant qu'un relevé enregistre, la vue l'indique avec son nombre de mesures, pour que vous puissiez suivre un trajet et voir la couverture se remplir.
+- Les sessions de [relevé de signal](#relevé-de-signal) affichées sur la carte sont peintes au sol autour de vous, dans les mêmes couleurs, sur environ 300 m. Pendant qu'un relevé enregistre, la vue l'indique avec son nombre de mesures, pour que vous puissiez suivre un trajet et voir la couverture se remplir.
 
 Lorsque la position de votre téléphone n'a pas d'altitude, les cibles sont au même niveau que vous et la vue indique que l'élévation est approximative. Sans accès à la caméra, ou lorsque le téléphone est trop chaud, la vue continue en boussole.
 
@@ -88,7 +88,7 @@ Les waypoints sont toujours diffusés à tout le mesh sur le canal principal. Co
 | Icône | Emoji de repère affiché sur la carte |
 | Verrouillé | Si verrouillé, seul le créateur peut le modifier ou le supprimer |
 | Expiration | Date et heure de suppression automatique facultatives |
-| Géoclôture | Zone d'alerte facultative d'entrée et de sortie — voir [Géoclôtures des waypoints](#waypoint-geofences) |
+| Géoclôture | Zone d'alerte facultative d'entrée et de sortie — voir [Géoclôtures des waypoints](#géoclôtures-des-waypoints) |
 
 ### Expiration d'un waypoint
 
@@ -143,7 +143,7 @@ Chaque fois que vous activez **Enregistrer**, une nouvelle session commence, et 
 - **Les couleurs** notent le meilleur SNR du carré par rapport au préréglage de modulation sur lequel la session a été enregistrée, la même notation que le signalemètre : vert est bon, jaune correct, orange mauvais, et rouge trop faible pour s'y fier. Voir [Fonctionnement du signalemètre](signal-meter).
 - **Appuyez sur un carré** pour voir son SNR et son RSSI, combien de mesures il contient, combien de nœuds y ont été entendus et l'heure de la dernière réception. Des lignes partent du carré vers chaque nœud entendu directement à cet endroit, dans la couleur du signal de ce nœud, pour voir quel nœud couvre quelle rue. Une ligne s'arrête là où le nœud signale sa position, à la précision qu'il partage ; un nœud qui ne partage aucune position n'a pas de ligne.
 - **Afficher en carte de chaleur** remplace les carrés par une lueur douce dans les mêmes couleurs. Chaque couleur luit là où le trajet est passé par des carrés de cette note, donc un endroit où vous êtes resté longtemps ne brille pas davantage qu'un endroit que vous avez seulement traversé. Les carrés ne peuvent pas être touchés lorsque la carte de chaleur est affichée.
-- **Dans la [vue réalité augmentée du mesh](#ar-mesh-view)**, les sessions visibles sont peintes au sol autour de vous.
+- **Dans la [vue réalité augmentée du mesh](#vue-réalité-augmentée-du-mesh)**, les sessions visibles sont peintes au sol autour de vous.
 - **Les sessions** sont listées sous l'interrupteur, les plus récentes en premier. L'œil affiche ou masque une session sur la carte, le bouton de téléchargement exporte ses mesures en CSV vers un fichier que vous choisissez, et la corbeille la supprime.
 
 L'enregistrement est désactivé tant que vous ne l'activez pas, et reste actif jusqu'à ce que vous le désactiviez ou que l'application s'arrête, donc il continue d'utiliser la localisation pendant que l'application tourne en arrière-plan. Les mesures sont conservées par radio. Elles restent sur votre appareil sauf si vous les exportez, et elles sont incluses dans une sauvegarde de la base de données. Une mesure est placée là où se trouve la radio : par le GPS de la radio si sa dernière position a moins de 15 secondes, sinon par la position de votre téléphone si elle a moins de 15 secondes et une précision de 50 m, ou si elle n'indique aucune précision. Une radio à position fixe, ou un GPS qui indique qu'elle est immobile, est placée à cette position. Pour une radio connectée par le réseau, la localisation du téléphone n'est utilisée que tant que la radio ne signale aucune position propre, car la radio peut se trouver ailleurs. Sans l'une ni l'autre, rien n'est enregistré ; la ligne sous **Enregistrer** indique ce qui manque, avec un bouton pour accorder l'accès ou ouvrir les réglages de localisation. L'enregistrement est aussi suspendu lorsqu'aucune radio n'est connectée et pendant les 15 premières secondes après la connexion. Le relevé de signal fonctionne sur Android, iPhone/iPad et bureau. Un ordinateur n'a pas de localisation propre : il n'utilise que la position GPS de la radio connectée ; tant que la radio n'en a pas signalé une, la ligne sous **Enregistrer** indique qu'elle est en attente.

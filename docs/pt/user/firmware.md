@@ -196,7 +196,7 @@ Desligue o cabo USB antes de começar. Com um cabo ligado, o novo bootloader apa
 
 A aplicação envia o novo bootloader por Bluetooth e depois instala o seu ficheiro ou a versão original, porque ao escrever o bootloader este é apagado. A atualização completa demora cerca de 10 minutos. Depois disso, a linha **Bootloader** mostra a versão mais recente.
 
-Antes de escrever, a aplicação verifica a transferência e lê o nome da placa a partir do bootloader. Se o pacote falhar a verificação, nada é escrito. Por Bluetooth, a atualização só funciona num bootloader que use o DFU Legacy. Em qualquer outro, a atualização para sem escrever nada e a aplicação tenta devolver o nó ao seu firmware. Se ficar em modo de atualização, veja [Atualização bloqueada](#update-stuck). Se o bootloader indicar outra placa ou nenhuma, nada é escrito e o nó reinicia com o seu firmware.
+Antes de escrever, a aplicação verifica a transferência e lê o nome da placa a partir do bootloader. Se o pacote falhar a verificação, nada é escrito. Por Bluetooth, a atualização só funciona num bootloader que use o DFU Legacy. Em qualquer outro, a atualização para sem escrever nada e a aplicação tenta devolver o nó ao seu firmware. Se ficar em modo de atualização, veja [Atualização bloqueada](#atualização-bloqueada). Se o bootloader indicar outra placa ou nenhuma, nada é escrito e o nó reinicia com o seu firmware.
 
 Um nó que não volta a ligar por Bluetooth depois de o bootloader ser escrito pode ser concluído de qualquer das formas: instale o firmware a partir da sua unidade de atualização por USB, ou desligue-o, reinicie-o e use **Retomar atualização de firmware** no separador **Ligar**.
 

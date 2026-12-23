@@ -194,7 +194,7 @@ Pictograma de grafic de pe rândul **Poziție** deschide istoricul poziției nod
 
 ## Informații despre vecini
 
-Arată ce noduri poate auzi direct un anumit nod, util pentru înțelegerea topologiei mesh-ului. Rândul **Informații despre vecini** apare odată ce lista de vecini a nodului respectiv a ajuns la aplicație sau cât timp modulul este activat pentru nodul dvs. conectat. Jurnalul său reprezintă grafic numărul de vecini și SNR-ul mediu din fiecare raport și listează fiecare raport, precum și fiecare cerere care nu a primit răspuns. Consultați [Descoperirea locală a mesh-ului](discovery#neighbor-info) pentru activarea modulului.
+Arată ce noduri poate auzi direct un anumit nod, util pentru înțelegerea topologiei mesh-ului. Rândul **Informații despre vecini** apare odată ce lista de vecini a nodului respectiv a ajuns la aplicație sau cât timp modulul este activat pentru nodul dvs. conectat. Jurnalul său reprezintă grafic numărul de vecini și SNR-ul mediu din fiecare raport și listează fiecare raport, precum și fiecare cerere care nu a primit răspuns. Consultați [Descoperirea locală a mesh-ului](discovery#informații-despre-vecini) pentru activarea modulului.
 
 ## Metrici ai gazdei
 

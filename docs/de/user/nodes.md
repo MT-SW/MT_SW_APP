@@ -20,7 +20,7 @@ Der Bildschirm Knoten listet jeden Knoten auf, der in deinem Mesh sichtbar ist.
 ## Knotenliste
 
 Die Knotenliste zeigt jeden Knoten, den dein Knoten gehört hat, mit:
-- **Knotenname** — der lange Name des Knotens oder der Anzeigename, den du vergeben hast (siehe [Anzeigenamen](#display-names))
+- **Knotenname** — der lange Name des Knotens oder der Anzeigename, den du vergeben hast (siehe [Anzeigenamen](#anzeigenamen))
 - **Kurzname** — 4-stellige Kennung
 - **Signalqualität** — SNR, RSSI und ein Qualitätswort, nur angezeigt für Knoten, die dein Knoten direkt gehört hat. Im Layout Vollständig zeigt ein Knoten, der über ein Relais erreicht wird, hier stattdessen seine Anzahl an Hops; ein Knoten, der nur über MQTT gehört wurde, zeigt keins von beiden
 - **Zuletzt gehört** — Zeit seit der letzten Kommunikation
@@ -158,12 +158,12 @@ In der Knotenliste kannst du:
 - **Tippen** auf einen Knoten, um seine Detailseite zu sehen
 - **Gedrückt halten** für Schnellaktionen:
   - **Nachricht**, um eine Direktnachricht zu öffnen
-  - **Anzeigename festlegen**, um dem Knoten einen [lokalen Namen](#display-names) zu geben
+  - **Anzeigename festlegen**, um dem Knoten einen [lokalen Namen](#anzeigenamen) zu geben
   - **Zu Favoriten hinzufügen** oder **Aus Favoriten entfernen**
   - **Benachrichtigungen stummschalten** oder **Stummschaltung aufheben**, nur angezeigt, wenn dein eigener Knoten Firmware 2.7.18 oder neuer gemeldet hat
   - **Route verfolgen**, das **Route verfolgen in** *N* **s** liest und nach jeder Traceroute-Anfrage 10 Sekunden deaktiviert bleibt
   - **Kompass öffnen**, für einen Knoten mit Position
-  - **Mesh-Ansicht öffnen**, für einen Knoten mit Position auf einem Telefon, das die [AR-Mesh-Ansicht](map-and-waypoints#ar-mesh-view) unterstützt
+  - **Mesh-Ansicht öffnen**, für einen Knoten mit Position auf einem Telefon, das die [AR-Mesh-Ansicht](map-and-waypoints#ar-mesh-ansicht) unterstützt
   - **Ignorieren** oder **Nicht mehr ignorieren**
   - **Entfernen**
 
@@ -173,7 +173,7 @@ Gedrückt halten auf **deinem eigenen Knoten** öffnet stattdessen ein eigenes M
 
 - **Status aktualisieren** öffnet den Bildschirm Benutzereinstellungen mit dem Cursor schon im Feld Statusnachricht. Dafür werden Firmware 2.7.20 oder neuer mit dem Modul Statusnachricht benötigt. Zum Feld selbst siehe [Einstellungen — Funkgerät & Benutzer](settings-radio-user).
 - **Namen bearbeiten** öffnet [Einstellungen – Funkgerät & Benutzer](settings-radio-user), wo du den Namen änderst, den dein Knoten allen sendet.
-- **Kontakt teilen** öffnet den [Kontaktdialog](#sharing-a-contact), mit Firmware 2.6.8 oder neuer.
+- **Kontakt teilen** öffnet den [Kontaktdialog](#kontakt-teilen), mit Firmware 2.6.8 oder neuer.
 
 ## Kontakt teilen
 

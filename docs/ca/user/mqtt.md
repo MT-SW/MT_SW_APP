@@ -44,7 +44,7 @@ Un node passarel·la amb accés a internet (Wi-Fi o Ethernet) publica els missat
 | **Nom d'usuari** | Autenticació al servidor | meshdev |
 | **Contrasenya** | Autenticació al servidor | large4cats |
 | **Xifratge activat** | Els paquets publicats continuen xifrats amb la clau del canal | Activat |
-| **Sortida JSON activada** | Només es mostra per a un node amb firmware anterior a 2.8, o mentre el paràmetre continuï activat. Vegeu [Formats de missatge](#message-formats) | Desactivat |
+| **Sortida JSON activada** | Només es mostra per a un node amb firmware anterior a 2.8, o mentre el paràmetre continuï activat. Vegeu [Formats de missatge](#formats-de-missatge) | Desactivat |
 | **TLS activat** | Connexió segura amb el servidor | Desactivat |
 | **Tema arrel** | Tema base dels missatges. S'accepten lletres de qualsevol escriptura. Un camp buit usa el valor per defecte del firmware | `msh`, que el node reescriu a `msh/<REGION>` quan definiu una regió mentre usa el servidor públic |
 | **Intermediari client MQTT** | Retransmet MQTT a través de l'aplicació connectada | Desactivat |

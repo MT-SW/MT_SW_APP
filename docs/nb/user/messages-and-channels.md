@@ -46,7 +46,7 @@ Nøkkellengden alene endrer ikke ikonet: både en 128-bits og en 256-bits nøkke
 4. Angi kanalnavnet og **PSK**, og velg om kanalen skal bruke MQTT-uplink og -downlink. Når du gir en ny kanal navn, lages det automatisk en ny 256-bits nøkkel; oppdateringsikonet ved siden av **PSK** lager en ny.
 5. Trykk **Lagre** for å lukke redigeringen. Endringen ligger fortsatt bare på telefonen din.
 6. Trykk **Send** nederst i kanallisten for å skrive endringene til noden. **Avbryt**, eller å forlate skjermen uten å trykke **Send**, kaster dem bort.
-7. Valgfritt: del kanalene med de som trenger tilgang — se [Dele og importere kanaler](#sharing-and-importing-channels).
+7. Valgfritt: del kanalene med de som trenger tilgang — se [Dele og importere kanaler](#dele-og-importere-kanaler).
 
 Å trykke på en eksisterende kanal åpner samme redigering, der du kan endre navnet, PSK, MQTT-uplink og -downlink, og posisjonsnøyaktigheten. På en kanal som ikke er trygt kryptert, er **Presis posisjon** deaktivert, og glidebryteren for nøyaktighet stopper på 15 bit. Fra fastvare 2.7.13 har redigeringen også **Demp på radioen**, for din egen node og via ekstern admin. Den demper kanalens summer, LED og skjermvarsler på radioen, og varslene i alle apper som er koblet til den, unntatt et kritisk varsel eller en melding som nevner deg. En melding med et bjelletegn utløser fortsatt radioens bjellevarsler, hvis de er på. På fanen **Meldinger** viser en slik kanal demp-ikonet, og dialogen **Demp varsler** sier at den er dempet på radioen. En delt kanalkode inneholder aldri en demping, og ved import beholdes dempingene appen sist leste fra noden din. Alle endringer på denne skjermen — legge til, redigere, slette eller dra en kanal i ny rekkefølge — venter på **Send** på samme måte.
 
@@ -57,7 +57,7 @@ På skjermen **Kanaler** trykker du **Del kanaler** for å vise en QR-kode og en
 - **Erstatt** overskriver alle kanaler på deres node med dine og bruker dine LoRa-innstillinger.
 - **Legg til** beholder deres kanaler og LoRa-innstillinger og legger til dine.
 
-På en Android-telefon med Bluetooth skriver **Skriv ut etikett** i denne dialogen koden ut som en kanaletikett på en Niimbot D110- eller B1-etikettskriver, på samme måte som en [kontakt skrives ut som navneskilt](nodes#printing-a-name-tag). Etiketten viser første kanal, dens region og preset, og sier om skanning legger til kanaler eller erstatter dem. Et sett kanaler der QR-koden er for tett til å skannes fra etiketten, skrives ikke ut; del færre kanaler for å skrive ut en.
+På en Android-telefon med Bluetooth skriver **Skriv ut etikett** i denne dialogen koden ut som en kanaletikett på en Niimbot D110- eller B1-etikettskriver, på samme måte som en [kontakt skrives ut som navneskilt](nodes#skrive-ut-en-navnelapp). Etiketten viser første kanal, dens region og preset, og sier om skanning legger til kanaler eller erstatter dem. Et sett kanaler der QR-koden er for tett til å skannes fra etiketten, skrives ikke ut; del færre kanaler for å skrive ut en.
 
 For å ta imot andres kanaler bruker du importknappen på samme skjerm: **Skann QR-kode for delte kanaler**, **Skriv inn lenke til delte kanaler**, eller, på en telefon med NFC, **Skann delte kanaler via NFC**. Dialogen **Importer kanaler** viser de innkommende kanalene. En kode laget med **Erstatt** åpnes med **Erstatt** valgt, en kode laget med **Legg til** tilbyr bare **Legg til**, og knappene **Erstatt** og **Legg til** velger bare modus: ingenting endres på noden din før du trykker **Erstatt kanaler** eller **Legg til kanaler**. En kanal som videresender meldinger til eller fra MQTT, eller deler posisjonen din, sier det på sin rad.
 
@@ -109,7 +109,7 @@ trenger å vite med et blikk, og du kan handle på den direkte:
 - **Sveip til høyre for å dempe** (sveip igjen for å slå på lyden) og **sveip til venstre for
   å slette**. Et sveip demper til du slår på lyden igjen. Sletting spør først; demping viser
   en melding med **Angre**. Disse dempingene er telefonens egne; en kanal dempet på radioen
-forblir dempet til du slår av **Demp på radioen** i [kanalredigeringen](#adding-a-channel).
+forblir dempet til du slår av **Demp på radioen** i [kanalredigeringen](#legge-til-en-kanal).
 - **Trykk og hold for å velge** en eller flere samtaler, og bruk handlingslinjen til å **Fest**, **Merk som
   ulest**, dempe eller slette dem samlet. Dempeknappen på handlingslinjen åpner **Demp varsler**, der du velger
   **8 timer**, **1 uke** eller **Alltid**, eller **Slå på lyd**. Når alle valgte samtaler allerede er festet,
@@ -143,7 +143,7 @@ En statusetikett vises bare under **dine egne** utgående meldinger (innkommende
 | Videresendt, ikke bekreftet av mottaker | For en direktemelding, vist i advarselsfarge — meldingen ble videresendt, men ingen bekreftelse har kommet tilbake ennå |
 | Ruter via SF++-kjede… | Ruting og buffring via Store & Forward Plus Plus-kjeden |
 | Bekreftet på SF++-kjede | Bekreftet levert via SF++-kjeden |
-| Feil | Levering mislyktes — trykk på statusen for den konkrete årsaken (se [Leveringsfeil](#delivery-errors)) |
+| Feil | Levering mislyktes — trykk på statusen for den konkrete årsaken (se [Leveringsfeil](#leveringsfeil)) |
 
 Trykk på statusen under en melding du sendte for å åpne leveringsdetaljene. For en mislykket melding, eller en direktemelding merket **Videresendt, ikke bekreftet av mottaker**, velg **Send på nytt** for å sende den igjen. Meldingen beholder plassen sin i samtalen, og statusen starter på nytt. **Send på nytt** tilbys ikke for **Kanal/nøkkel-mismatch** eller **Meldingen er for stor til å sendes**, som et nytt forsøk ikke løser, eller i en arkivert samtale.
 

@@ -20,7 +20,7 @@ L'écran Nœuds affiche chaque nœud visible sur votre mesh.
 ## Liste des nœuds
 
 La liste des nœuds affiche chaque nœud que votre nœud a entendu, avec :
-- **Nom du nœud** — le nom long du nœud, ou le nom d'affichage que vous lui avez donné (voir [Noms d'affichage](#display-names))
+- **Nom du nœud** — le nom long du nœud, ou le nom d'affichage que vous lui avez donné (voir [Noms d'affichage](#noms-daffichage))
 - **Nom court** — identifiant de 4 caractères
 - **Qualité du signal** — SNR, RSSI et un mot de qualité, affichés uniquement pour les nœuds que votre nœud a entendus directement. Dans la disposition Complète, un nœud reçu via un relais affiche ici son nombre de sauts à la place ; un nœud entendu uniquement via MQTT n'affiche ni l'un ni l'autre
 - **Dernière écoute** — temps écoulé depuis la dernière communication
@@ -158,12 +158,12 @@ Depuis la liste des nœuds, vous pouvez :
 - **Appuyer** sur un nœud pour voir sa page de détails
 - **Rester appuyé** pour les actions rapides :
   - **Message**, pour ouvrir un message direct
-  - **Définir le nom d'affichage**, pour donner au nœud un [nom local](#display-names)
+  - **Définir le nom d'affichage**, pour donner au nœud un [nom local](#noms-daffichage)
   - **Ajouter aux favoris** ou **Retirer des favoris**
   - **Désactiver les notifications** ou **Réactiver**, affiché seulement une fois que votre propre nœud a signalé le firmware 2.7.18 ou plus récent
   - **Tracer la route**, qui affiche **Tracer la route dans** *N* **s** et reste désactivé pendant 10 secondes après toute demande de traçage de route
   - **Ouvrir la boussole**, pour un nœud avec une position
-  - **Ouvrir la vue mesh**, pour un nœud avec une position sur un téléphone prenant en charge la [vue mesh en RA](map-and-waypoints#ar-mesh-view)
+  - **Ouvrir la vue mesh**, pour un nœud avec une position sur un téléphone prenant en charge la [vue mesh en RA](map-and-waypoints#vue-réalité-augmentée-du-mesh)
   - **Ignorer** ou **Retirer des ignorés**
   - **Supprimer**
 
@@ -173,7 +173,7 @@ Restez appuyé sur **votre propre nœud** à la place, et vous obtenez un menu q
 
 - **Mettre à jour le statut** ouvre l'écran Réglages utilisateur avec le curseur déjà dans le champ Message de statut. Il nécessite le firmware 2.7.20 ou plus récent avec le module Message de statut inclus. Voir [Réglages — Radio et utilisateur](settings-radio-user) pour le champ lui-même.
 - **Modifier le nom** ouvre [Réglages — Radio et utilisateur](settings-radio-user), où vous changez le nom que votre nœud diffuse à tous.
-- **Partager le contact** ouvre la [fenêtre de contact](#sharing-a-contact), sur le firmware 2.6.8 ou plus récent.
+- **Partager le contact** ouvre la [fenêtre de contact](#partager-un-contact), sur le firmware 2.6.8 ou plus récent.
 
 ## Partager un contact
 

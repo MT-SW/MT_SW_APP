@@ -39,15 +39,15 @@ Auf iPhone/iPad heißt diese Zeile **Benachrichtigungen (in den iPhone-Einstellu
 
 Standardmäßig erscheinen Direktnachrichten, Warnungen und Hinweise von deinem Knoten als Bildschirmmeldung, Mesh-Einladungen und die Dienstbenachrichtigung kommen ohne Ton, und die übrigen geben einen Ton aus. Android behält, was du an einer Kategorie änderst, und die App kann es nicht zurücksetzen.
 
-Warnbenachrichtigungen spielen einen Alarmton. Damit sie auch den Nicht-stören-Modus durchbrechen, öffne die Kategorie und erlaube, den Nicht-stören-Modus zu überschreiben. Diesen Schritt bietet [Erste Schritte](onboarding#critical-alerts-permission) bei der Einrichtung an.
+Warnbenachrichtigungen spielen einen Alarmton. Damit sie auch den Nicht-stören-Modus durchbrechen, öffne die Kategorie und erlaube, den Nicht-stören-Modus zu überschreiben. Diesen Schritt bietet [Erste Schritte](onboarding#berechtigung-für-kritische-warnungen) bei der Einrichtung an.
 
 Benachrichtigungen für neue Knoten teilen sich eine Benachrichtigung, die sie zählt und die neuesten fünf auflistet. Sie alarmiert höchstens alle 15 Minuten und aktualisiert sich dazwischen ohne Ton.
 
-Die Dienstbenachrichtigung bleibt im Benachrichtigungsbereich, solange MT_SW im Hintergrund mit deinem Knoten verbunden ist. Sie zeigt den Verbindungsstatus und außerdem den Fortschritt, während ein Firmware-Update oder ein Preset-Scan läuft. Unter Android 16 und neuer kannst du sie in eine [adaptive Benachrichtigung](connections#adaptive-notifications) umwandeln, die dein Mesh oder einen einzelnen Knoten in der Statusleiste zeigt.
+Die Dienstbenachrichtigung bleibt im Benachrichtigungsbereich, solange MT_SW im Hintergrund mit deinem Knoten verbunden ist. Sie zeigt den Verbindungsstatus und außerdem den Fortschritt, während ein Firmware-Update oder ein Preset-Scan läuft. Unter Android 16 und neuer kannst du sie in eine [adaptive Benachrichtigung](connections#adaptive-benachrichtigungen) umwandeln, die dein Mesh oder einen einzelnen Knoten in der Statusleiste zeigt.
 
 Auf einem Fernseher trennt die App die Verbindung zu deinem Knoten, sobald du sie verlässt, nachdem ein Firmware-Update oder Preset-Scan abgeschlossen ist, und verbindet sich wieder, wenn du sie erneut öffnest.
 
-> ℹ️ **Hinweis:** Die Desktop-App hat keine Benachrichtigungskategorien. Sie schaltet Benachrichtigungen stattdessen über ihre eigenen Einstellungen, beschrieben unter [Benachrichtigungseinstellungen](desktop#notification-preferences).
+> ℹ️ **Hinweis:** Die Desktop-App hat keine Benachrichtigungskategorien. Sie schaltet Benachrichtigungen stattdessen über ihre eigenen Einstellungen, beschrieben unter [Benachrichtigungseinstellungen](desktop#benachrichtigungseinstellungen).
 
 ## Wann dich eine Nachricht benachrichtigt
 
@@ -67,7 +67,7 @@ Eine Nachrichtenbenachrichtigung hat drei Aktionen:
 - **Als gelesen markieren** setzt den Zähler ungelesener Nachrichten der Unterhaltung zurück und schließt die Benachrichtigung.
 - **👍** reagiert auf die neueste Nachricht mit einem Daumen nach oben.
 
-Unter Android 11 und neuer kann sich eine Nachrichtenbenachrichtigung auch als schwebende **Blase** öffnen, beschrieben unter [Unterhaltungsblasen](messages-and-channels#conversation-bubbles).
+Unter Android 11 und neuer kann sich eine Nachrichtenbenachrichtigung auch als schwebende **Blase** öffnen, beschrieben unter [Unterhaltungsblasen](messages-and-channels#unterhaltungsblasen).
 
 ## Auf der Smartwatch
 

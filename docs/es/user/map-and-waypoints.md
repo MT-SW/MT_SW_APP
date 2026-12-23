@@ -20,7 +20,7 @@ aliases:
 
 La pantalla del mapa muestra las posiciones geográficas de los nodos de tu malla, junto con los waypoints compartidos.
 
-En la aplicación web, el mapa, los mapas de nodos, las rutas, el mapa de traceroute y el mapa de descubrimiento funcionan con MapLibre, y el [Site Planner](#site-planner) y las [capas del mapa](#map-layers) también funcionan ahí. Los archivos importados y las estimaciones de cobertura duran hasta que recargues o cierres la pestaña del navegador, y los archivos `.kmz` no se pueden importar. Los mapas sin conexión y las descargas de terreno solo están disponibles en las aplicaciones de Android y de escritorio.
+En la aplicación web, el mapa, los mapas de nodos, las rutas, el mapa de traceroute y el mapa de descubrimiento funcionan con MapLibre, y el [Site Planner](#site-planner) y las [capas del mapa](#capas-del-mapa) también funcionan ahí. Los archivos importados y las estimaciones de cobertura duran hasta que recargues o cierres la pestaña del navegador, y los archivos `.kmz` no se pueden importar. Los mapas sin conexión y las descargas de terreno solo están disponibles en las aplicaciones de Android y de escritorio.
 
 ## Vista del mapa
 
@@ -60,7 +60,7 @@ Toca el botón de la vista de malla (**Abrir vista de malla**) entre los botones
 - **Mantén pulsado** un nodo o waypoint para encontrarlo. La vista indica cuánto girar e inclinar, el teléfono emite un tic a medida que te acercas, y parpadea una vez cuando estás sobre el objetivo.
 - Un nodo cuya incertidumbre de posición cubre tu propio lugar no tiene una dirección significativa, así que aparece en el radar de la parte inferior. Apunta el teléfono hacia abajo para agrandar el radar.
 - Los perímetros de los waypoints (geovallas) aparecen delineados, y la vista indica cuándo estás dentro de uno.
-- Las sesiones de [estudio de señal](#signal-survey) mostradas en el mapa se pintan en el suelo a tu alrededor, con los mismos colores, hasta unos 300 m. Mientras un estudio está grabando, la vista lo indica con su número de lecturas, para que puedas recorrer una ruta y ver cómo se llena la cobertura.
+- Las sesiones de [estudio de señal](#estudio-de-señal) mostradas en el mapa se pintan en el suelo a tu alrededor, con los mismos colores, hasta unos 300 m. Mientras un estudio está grabando, la vista lo indica con su número de lecturas, para que puedas recorrer una ruta y ver cómo se llena la cobertura.
 
 Cuando la posición de tu teléfono no tiene altitud, los objetivos aparecen a tu mismo nivel y la vista indica que la elevación es aproximada. Sin acceso a la cámara, o cuando el teléfono está demasiado caliente, la vista sigue funcionando como una brújula.
 
@@ -88,7 +88,7 @@ Los waypoints siempre se difunden a toda la malla en el canal principal. A difer
 | Icono | Emoji visual del marcador en el mapa |
 | Bloqueado | Si está bloqueado, solo quien lo creó puede editarlo o eliminarlo |
 | Caducidad | Fecha y hora opcionales de eliminación automática |
-| Geovalla | Zona opcional de alerta de entrada o salida; consulta [Geovallas de waypoints](#waypoint-geofences) |
+| Geovalla | Zona opcional de alerta de entrada o salida; consulta [Geovallas de waypoints](#geovallas-de-waypoints) |
 
 ### Caducidad del waypoint
 
@@ -143,7 +143,7 @@ Cada vez que activas **Grabar** empieza una sesión nueva, y desactivarlo la ter
 - **Los colores** valoran el mejor SNR del cuadrado frente al preajuste de módem con el que se grabó la sesión, la misma valoración que usa el medidor de señal: verde es bueno, amarillo regular, naranja malo y rojo demasiado débil para confiar en él. Consulta [Cómo funciona el medidor de señal](signal-meter).
 - **Toca un cuadrado** para ver su SNR y RSSI, cuántas lecturas contiene, cuántos nodos se escucharon allí y cuándo llegó la última. Desde el cuadrado salen líneas hasta cada nodo escuchado directamente allí, en el color de la señal de ese nodo, para que veas qué nodo cubre cada calle. Una línea termina donde el nodo informa de su posición, con la precisión que comparte; un nodo que no comparte posición no tiene línea.
 - **Mostrar como mapa de calor** sustituye los cuadrados por un resplandor suave en los mismos colores. Cada color brilla donde la ruta pasó por cuadrados de esa valoración, así que un punto en el que te quedaste un rato no brilla más que uno por el que solo pasaste en coche. Los cuadrados no se pueden tocar mientras se muestra el mapa de calor.
-- **En la [vista de malla en RA](#ar-mesh-view)** las sesiones visibles se pintan en el suelo a tu alrededor.
+- **En la [vista de malla en RA](#vista-de-malla-en-ra)** las sesiones visibles se pintan en el suelo a tu alrededor.
 - **Las sesiones** aparecen en una lista debajo del interruptor, de la más reciente a la más antigua. El ojo muestra u oculta una sesión en el mapa, el botón de descarga exporta sus lecturas como CSV a un archivo que eliges, y la papelera la elimina.
 
 La grabación está desactivada hasta que la actives, y sigue activa hasta que la desactives o se cierre la aplicación, así que sigue usando la ubicación mientras la aplicación se ejecuta en segundo plano. Las lecturas se guardan por radio. Permanecen en tu dispositivo a menos que las exportes, y se incluyen en una copia de seguridad de la base de datos. Una lectura se coloca donde está la radio: por el GPS propio de la radio mientras su última posición tenga menos de 15 segundos; si no, por la posición de tu teléfono si tiene menos de 15 segundos y una precisión de 50 m, o si no informa de ninguna precisión. Una radio con posición fija, o un GPS que informa de que está quieto, se coloca en esa posición. Para una radio conectada por red, la ubicación del teléfono solo se usa mientras la radio no informe de una posición propia, ya que la radio puede estar en otro lugar. Si no hay ninguna de las dos, no se registra nada; la línea bajo **Grabar** indica qué falta, con un botón para conceder acceso o abrir los ajustes de ubicación. La grabación también se pausa mientras no hay ninguna radio conectada y durante los primeros 15 segundos tras conectar. El estudio de señal funciona en Android, iPhone/iPad y escritorio. Un ordenador no tiene ubicación propia, así que usa solo la posición GPS de la radio conectada; hasta que la radio informe de una, la línea bajo **Grabar** indica que está esperando.

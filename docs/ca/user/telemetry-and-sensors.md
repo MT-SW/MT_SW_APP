@@ -46,7 +46,7 @@ Sensors ambientals compatibles:
 | Sensor | Mètrica | Observacions |
 |--------|--------|-------|
 | BME680 | Resistència del gas / IAQ | Compostos orgànics volàtils |
-| PMSA003I | PM1.0, PM2.5, PM10 | Vegeu [Mètriques de qualitat de l'aire](#air-quality-metrics) |
+| PMSA003I | PM1.0, PM2.5, PM10 | Vegeu [Mètriques de qualitat de l'aire](#mètriques-de-qualitat-de-laire) |
 | SEN55 | PM, VOC, NOx, temperatura, humitat | Multisensor. Els seus índexs VOC i NOx es mostren com a targetes i sèries de gràfic |
 | SEN6x | PM, CO₂, temperatura, humitat | El seu registre d'estat s'exporta sempre; quan informa d'una fallada (ventilador, RH&T, gas, CO₂, HCHO o PM), els noms de les fallades apareixen com una targeta d'Estat del sensor i a cada entrada del registre de Qualitat de l'aire |
 
@@ -128,7 +128,7 @@ Els nodes amb sensors de partícules o de CO₂ informen de dades de qualitat de
 
 Els sensors de CO₂ com el SCD4x també informen de la seva pròpia temperatura i humitat, que apareixen al costat de les lectures anteriors. A partir de l'historial de PM2.5 l'aplicació deriva a més un valor d'**AQI NowCast de l'EPA**.
 
-La lectura de CO₂ té un codi de colors segons la gravetat (Bo → Carregat → Dolent → Insalubre → Evacuar). Vegeu [Mètriques del node — Qualitat de l'aire](node-metrics#air-quality-metrics) per als rangs exactes de ppm, els colors i el detall de l'AQI.
+La lectura de CO₂ té un codi de colors segons la gravetat (Bo → Carregat → Dolent → Insalubre → Evacuar). Vegeu [Mètriques del node — Qualitat de l'aire](node-metrics#mètriques-de-qualitat-de-laire) per als rangs exactes de ppm, els colors i el detall de l'AQI.
 
 Les dades de qualitat de l'aire es poden veure com a targetes d'informació a la pantalla de detall del node, dibuixar-les al llarg del temps i exportar-les en CSV.
 

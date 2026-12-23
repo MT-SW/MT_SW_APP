@@ -139,9 +139,9 @@ Por padrão, o aplicativo segue o seu dispositivo, e o sistema de medidas (métr
 
 No Android 16+, a preferência do sistema **Sistema de medidas** substitui a região para distância, velocidade e as outras medidas — mas não para a temperatura. A temperatura é resolvida separadamente, e no Android 14+ você a substitui sozinho em **Preferências regionais → Temperatura**.
 
-Nem todas as regiões em inglês são totalmente métricas. **Inglês (Reino Unido)** usa milhas e pés para distância, então a lista de nós mostra milhas e altitude em pés. Para distâncias métricas, defina a configuração **Unidades** do aplicativo como Métrico (veja [Substituindo as unidades no aplicativo](#overriding-the-units-in-the-app)), ou escolha uma região totalmente métrica, como Inglês (Canadá), Inglês (Irlanda) ou Inglês (Nova Zelândia).
+Nem todas as regiões em inglês são totalmente métricas. **Inglês (Reino Unido)** usa milhas e pés para distância, então a lista de nós mostra milhas e altitude em pés. Para distâncias métricas, defina a configuração **Unidades** do aplicativo como Métrico (veja [Substituindo as unidades no aplicativo](#substituindo-as-unidades-no-aplicativo)), ou escolha uma região totalmente métrica, como Inglês (Canadá), Inglês (Irlanda) ou Inglês (Nova Zelândia).
 
-Alguns celulares não oferecem o menu **Preferências regionais** e listam apenas Inglês (Estados Unidos). Nesses dispositivos, use a configuração **Unidades** do aplicativo (veja [Substituindo as unidades no aplicativo](#overriding-the-units-in-the-app)).
+Alguns celulares não oferecem o menu **Preferências regionais** e listam apenas Inglês (Estados Unidos). Nesses dispositivos, use a configuração **Unidades** do aplicativo (veja [Substituindo as unidades no aplicativo](#substituindo-as-unidades-no-aplicativo)).
 
 ### Substituindo as unidades no aplicativo
 

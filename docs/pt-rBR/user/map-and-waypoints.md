@@ -20,7 +20,7 @@ aliases:
 
 A tela do Mapa mostra as posições geográficas dos nós da sua malha, junto com os waypoints compartilhados.
 
-Na versão web, o mapa, os mapas dos nós, as trilhas, o mapa de traceroute e o mapa de descoberta funcionam com MapLibre, e o [Planejador de site](#site-planner) e as [camadas do mapa](#map-layers) também funcionam ali. Arquivos importados e estimativas de cobertura duram até você recarregar ou fechar a aba do navegador, e arquivos `.kmz` não podem ser importados. Mapas offline e downloads de terreno existem apenas nos aplicativos Android e de computador.
+Na versão web, o mapa, os mapas dos nós, as trilhas, o mapa de traceroute e o mapa de descoberta funcionam com MapLibre, e o [Planejador de site](#planejador-de-site) e as [camadas do mapa](#camadas-do-mapa) também funcionam ali. Arquivos importados e estimativas de cobertura duram até você recarregar ou fechar a aba do navegador, e arquivos `.kmz` não podem ser importados. Mapas offline e downloads de terreno existem apenas nos aplicativos Android e de computador.
 
 ## Visão do mapa
 
@@ -60,7 +60,7 @@ Toque no botão da visão da malha (**Abrir visão da malha**) entre os botões 
 - **Toque e segure** um nó ou waypoint para encontrá-lo. A visão diz quanto girar e inclinar, o celular emite cliques conforme você se aproxima, e pulsa uma vez quando você está no alvo.
 - Um nó cuja incerteza de posição cobre o seu próprio ponto não tem direção útil, então vai para o radar na parte de baixo. Aponte o celular para baixo para ampliar o radar.
 - Cercas geográficas de waypoints aparecem com contorno, e a visão avisa quando você está dentro de uma.
-- As sessões de [levantamento de sinal](#signal-survey) mostradas no mapa são pintadas no chão ao seu redor, nas mesmas cores, até cerca de 300 m. Enquanto um levantamento grava, a visão informa isso com a contagem de leituras, para que você possa caminhar por uma rota e ver a cobertura ser preenchida.
+- As sessões de [levantamento de sinal](#levantamento-de-sinal) mostradas no mapa são pintadas no chão ao seu redor, nas mesmas cores, até cerca de 300 m. Enquanto um levantamento grava, a visão informa isso com a contagem de leituras, para que você possa caminhar por uma rota e ver a cobertura ser preenchida.
 
 Quando a posição do celular não tem altitude, os alvos ficam no nível de você e a visão informa que a elevação é aproximada. Sem acesso à câmera, ou enquanto o celular está quente demais, a visão continua como uma bússola.
 
@@ -88,7 +88,7 @@ Waypoints são sempre transmitidos para a malha inteira no canal principal. Dife
 | Ícone | Emoji de marcação visual no mapa |
 | Bloqueado | Se bloqueado, só o criador pode editar ou apagar |
 | Validade | Data e hora opcionais de remoção automática |
-| Cerca geográfica | Área opcional de alerta de entrada/saída — veja [Cercas geográficas de waypoints](#waypoint-geofences) |
+| Cerca geográfica | Área opcional de alerta de entrada/saída — veja [Cercas geográficas de waypoints](#cercas-geográficas-de-waypoints) |
 
 ### Validade do waypoint
 
@@ -143,7 +143,7 @@ Cada vez que você liga **Gravar** começa uma nova sessão, e desligar a encerr
 - **As cores** avaliam o melhor SNR do quadrado em relação à predefinição do modem em que a sessão foi gravada, a mesma avaliação usada pelo medidor de sinal: verde é bom, amarelo razoável, laranja ruim e vermelho fraco demais para confiar. Veja [Como funciona o medidor de sinal](signal-meter).
 - **Toque em um quadrado** para ver o seu SNR e RSSI, quantas leituras ele contém, quantos nós foram ouvidos ali e quando chegou a última. Linhas vão do quadrado até cada nó ouvido ali diretamente, na cor do sinal daquele nó, para que você veja qual nó cobre cada rua. Uma linha termina onde o nó informa a sua posição, na precisão que ele compartilha; um nó que não compartilha posição não recebe linha.
 - **Mostrar como mapa de calor** troca os quadrados por um brilho suave nas mesmas cores. Cada cor brilha onde a rota passou por quadrados dessa avaliação, então um ponto onde você ficou parado por um tempo não brilha mais do que um por onde apenas passou de carro. Os quadrados não podem ser tocados enquanto o mapa de calor está exibido.
-- **Em [visão AR da malha](#ar-mesh-view)** as sessões visíveis são pintadas no chão ao seu redor.
+- **Em [visão AR da malha](#visão-ar-da-malha)** as sessões visíveis são pintadas no chão ao seu redor.
 - **As sessões** são listadas abaixo da chave, as mais recentes primeiro. O olho mostra ou oculta uma sessão no mapa, o botão de download exporta as suas leituras como CSV para um arquivo que você escolhe, e a lixeira a apaga.
 
 A gravação fica desligada até você ligá-la, e continua ligada até você desligá-la ou o aplicativo ser fechado, então continua usando a localização enquanto o aplicativo roda em segundo plano. As leituras são guardadas por rádio. Elas ficam no seu aparelho a menos que você as exporte, e são incluídas em um backup do banco de dados. Uma leitura é colocada onde o rádio está: pelo próprio GPS do rádio enquanto a última posição dele tem menos de 15 segundos, senão pela posição do seu celular, se ela tiver menos de 15 segundos e precisão de 50 m, ou se não informar precisão alguma. Um rádio com posição fixa, ou um GPS que informa que está parado, é colocado nessa posição. Para um rádio conectado pela rede, a localização do celular só é usada enquanto o rádio não informa posição própria, já que o rádio pode estar em outro lugar. Sem nenhuma das duas, nada é registrado; a linha abaixo de **Gravar** diz o que está faltando, com um botão para conceder acesso ou abrir as configurações de localização. A gravação também fica pausada enquanto nenhum rádio está conectado e nos primeiros 15 segundos após a conexão. O levantamento de sinal funciona no Android, no iPhone/iPad e no computador. Um computador não tem localização própria, então usa somente a posição GPS do rádio conectado; até o rádio informar uma, a linha abaixo de **Gravar** diz que está aguardando.

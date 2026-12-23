@@ -36,7 +36,7 @@ Alguns nós vêm com um código de conexão, impresso em uma etiqueta ou exibido
 
 Um código lido que não seja um código de conexão da mesh, ou que tenha um endereço que o aplicativo não consegue usar, mostra "Este código não é um código de conexão da mesh." e não conecta a nada. Um endereço de rede precisa de um host, e um endereço USB precisa de um nome de porta. Um PIN no código que não tenha seis dígitos entre 100000 e 999999 (ou seja, sem zero à esquerda) é ignorado, e o pareamento o pede normalmente.
 
-Para criar um código de conexão para o nó ao qual você está conectado, toque em **Imprimir etiqueta** no cartão de conexão. Ele imprime uma etiqueta de conexão em uma impressora de etiquetas Niimbot D110 ou B1, do mesmo modo que um [contato é impresso como crachá](nodes#printing-a-name-tag), com os nomes do nó ao lado do código, sob uma faixa ESCANEIE PARA CONECTAR, em todos os tamanhos de etiqueta. A linha de baixo informa como a leitura conecta (Bluetooth, Wi-Fi ou Ethernet, com "PIN" quando o código tiver um) e inclui o ID do nó quando cabe; o cartão de uma B1 tem o ID do nó em uma linha própria. O botão aparece em um telefone Android com Bluetooth, para um nó conectado por Bluetooth ou pela rede; uma conexão USB não tem código para compartilhar.
+Para criar um código de conexão para o nó ao qual você está conectado, toque em **Imprimir etiqueta** no cartão de conexão. Ele imprime uma etiqueta de conexão em uma impressora de etiquetas Niimbot D110 ou B1, do mesmo modo que um [contato é impresso como crachá](nodes#imprimindo-uma-etiqueta-de-nome), com os nomes do nó ao lado do código, sob uma faixa ESCANEIE PARA CONECTAR, em todos os tamanhos de etiqueta. A linha de baixo informa como a leitura conecta (Bluetooth, Wi-Fi ou Ethernet, com "PIN" quando o código tiver um) e inclui o ID do nó quando cabe; o cartão de uma B1 tem o ID do nó em uma linha própria. O botão aparece em um telefone Android com Bluetooth, para um nó conectado por Bluetooth ou pela rede; uma conexão USB não tem código para compartilhar.
 
 > 🔒 **Segurança:** quando o nó está conectado por Bluetooth e pareia com um PIN fixo entre 100000 e 999999, o código carrega esse PIN, e quem ler a etiqueta pode parear com o nó. Desligue **Incluir o PIN de pareamento** na folha de impressão para imprimir somente o endereço. O PIN nunca é impresso como texto, e o aplicativo nunca define nem altera esse PIN. Um nó conectado pela rede, ou que pareia com um PIN aleatório ou sem PIN, gera um código sem PIN.
 
@@ -176,7 +176,7 @@ Um nó sai de fábrica sem região LoRa definida, e não transmite até que voc�
 1. **Região.** Pesquise na lista a região onde você está. O aplicativo sugere a que combina com as suas configurações de idioma e região; confirme ou escolha outra. **Avançar** fica indisponível até que uma região seja escolhida.
 2. **Predefinição.** A predefinição de modem define o alcance e a velocidade da mesh, e todos na mesh usam a mesma. **Salvar** grava a região e a predefinição juntas. Em firmwares anteriores a 2.8, o nó reinicia depois de salvar, e a configuração continua quando ele reconectar.
 3. **Nome.** Digite os nomes que outras pessoas verão nas listas de nós e nos mapas delas. Quando o firmware oferece essa opção, a página também tem uma **Mensagem de status**. **Salvar** grava os nomes, e **Pular** avança sem salvar. Operadores licenciados pulam esta página.
-4. **Redes próximas.** Em um nó com o módulo [Beacon da mesh](discovery#mesh-beacon), ative **Escutar beacons** para receber convites de redes próximas, depois toque em **Entrar** ou **Adicionar canal** em uma que você tenha ouvido.
+4. **Redes próximas.** Em um nó com o módulo [Beacon da mesh](discovery#beacon-da-mesh), ative **Escutar beacons** para receber convites de redes próximas, depois toque em **Entrar** ou **Adicionar canal** em uma que você tenha ouvido.
 
 A configuração grava somente no nó ao qual você está conectado, e somente enquanto essa conexão se mantiver. Se você fechar a configuração, o aplicativo não a abre de novo para esse nó por conta própria. Quando a região estiver definida, o cartão deixa de aparecer. A tela **Configurações** tem uma linha para o seu próprio nó que mostra **Configurar rádio** enquanto a região não estiver definida e **Editar configurações do rádio** depois.
 
@@ -184,7 +184,7 @@ Quando a região estiver definida, a aba também avisa se o nó só recebe: um c
 
 Esses cartões aparecem somente para o nó ao qual você está conectado, quando ele não está em modo gerenciado e as suas configurações podem ser alteradas.
 
-Para mais informações, veja [Configurações — Rádio e usuário](settings-radio-user#lora-config).
+Para mais informações, veja [Configurações — Rádio e usuário](settings-radio-user#configuração-do-lora).
 
 ### Modo transparente
 

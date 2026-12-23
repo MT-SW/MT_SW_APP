@@ -46,7 +46,7 @@ Capteurs environnementaux pris en charge :
 | Capteur | Mesure | Remarques |
 |--------|--------|-------|
 | BME680 | Résistance au gaz / IAQ | Composés organiques volatils |
-| PMSA003I | PM1.0, PM2.5, PM10 | Voir [Mesures de qualité de l'air](#air-quality-metrics) |
+| PMSA003I | PM1.0, PM2.5, PM10 | Voir [Mesures de qualité de l'air](#mesures-de-qualité-de-lair) |
 | SEN55 | PM, COV, NOx, Température, Humidité | Multi-capteur. Ses indices COV et NOx apparaissent sous forme de cartes et de séries de graphique |
 | SEN6x | PM, CO₂, Température, Humidité | Son registre d'état est toujours exporté ; lorsqu'il signale une panne (ventilateur, RH&T, gaz, CO₂, HCHO ou PM), les noms des pannes apparaissent sous forme de carte État du capteur et sur chaque entrée du journal de qualité de l'air |
 
@@ -132,7 +132,7 @@ Les nœuds dotés de capteurs de particules ou de CO₂ signalent des données d
 
 Les capteurs de CO₂ comme le SCD4x signalent aussi leur propre température et humidité, qui apparaissent à côté des relevés ci-dessus. À partir de l'historique PM2.5, l'application calcule en plus une valeur **IQA EPA NowCast**.
 
-Le relevé de CO₂ est coloré selon la gravité (Bon → Renfermé → Mauvais → Dangereux → Évacuer). Voir [Métriques du nœud — Qualité de l'air](node-metrics#air-quality-metrics) pour les seuils exacts en ppm, les couleurs et le détail de l'IQA.
+Le relevé de CO₂ est coloré selon la gravité (Bon → Renfermé → Mauvais → Dangereux → Évacuer). Voir [Métriques du nœud — Qualité de l'air](node-metrics#métriques-de-qualité-de-lair) pour les seuils exacts en ppm, les couleurs et le détail de l'IQA.
 
 Les données de qualité de l'air peuvent être consultées sous forme de cartes d'information sur l'écran de détail du nœud, tracées dans le temps et exportées en CSV.
 

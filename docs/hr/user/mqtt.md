@@ -44,7 +44,7 @@ Pristupni čvor s pristupom internetu (Wi-Fi ili Ethernet) objavljuje poruke mre
 | **Korisničko ime** | Prijava kod posrednika | meshdev |
 | **Lozinka** | Prijava kod posrednika | large4cats |
 | **Šifriranje omogućeno** | Objavljeni paketi i dalje su šifrirani ključem kanala | Omogućeno |
-| **JSON izlaz omogućen** | Prikazuje se samo za čvor s firmwareom starijim od 2.8, ili dok je postavka još uključena. Pogledajte [Formati poruka](#message-formats) | Onemogućeno |
+| **JSON izlaz omogućen** | Prikazuje se samo za čvor s firmwareom starijim od 2.8, ili dok je postavka još uključena. Pogledajte [Formati poruka](#formati-poruka) | Onemogućeno |
 | **TLS omogućen** | Sigurna veza s posrednikom | Onemogućeno |
 | **Korijenska tema** | Osnovna tema za poruke. Slova u bilo kojem pismu su prihvatljiva. Prazno polje koristi zadanu vrijednost firmwarea | `msh`, koju čvor prepisuje u `msh/<REGION>` kad postavite regiju dok koristi javnog posrednika |
 | **MQTT proxy klijent** | Prosljeđuj MQTT kroz povezanu aplikaciju | Onemogućeno |

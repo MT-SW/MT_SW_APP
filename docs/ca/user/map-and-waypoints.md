@@ -20,7 +20,7 @@ aliases:
 
 La pantalla del Mapa mostra les posicions geogràfiques dels nodes de la vostra malla, juntament amb els punts de ruta compartits.
 
-A l'aplicació web el mapa, els mapes dels nodes, les traces, el mapa de traceroute i el mapa de descobriment funcionen amb MapLibre, i el [Planificador d'emplaçaments](#site-planner) i les [capes del mapa](#map-layers) també hi funcionen. Els fitxers importats i les estimacions de cobertura duren fins que torneu a carregar o tanqueu la pestanya del navegador, i els fitxers `.kmz` no es poden importar. Els mapes sense connexió i les descàrregues de terreny només són a les aplicacions d'Android i d'ordinador.
+A l'aplicació web el mapa, els mapes dels nodes, les traces, el mapa de traceroute i el mapa de descobriment funcionen amb MapLibre, i el [Planificador d'emplaçaments](#planificador-demplaçaments) i les [capes del mapa](#capes-del-mapa) també hi funcionen. Els fitxers importats i les estimacions de cobertura duren fins que torneu a carregar o tanqueu la pestanya del navegador, i els fitxers `.kmz` no es poden importar. Els mapes sense connexió i les descàrregues de terreny només són a les aplicacions d'Android i d'ordinador.
 
 ## Vista del mapa
 
@@ -60,7 +60,7 @@ Toqueu el botó de la vista de malla (**Obre la vista de malla**) entre els boto
 - **Mantenir premut** un node o un punt de ruta per trobar-lo. La vista indica quant cal girar i inclinar, el telèfon fa un clic quan us hi acosteu, i pulsa una vegada quan esteu a l'objectiu.
 - Un node amb una incertesa de posició que cobreix el vostre propi punt no té una direcció útil, així que es posa al radar de sota. Apunteu el telèfon cap avall per ampliar el radar.
 - Les geovalles dels punts de ruta es dibuixen amb contorn, i la vista indica quan sou dins d'una.
-- Les sessions d'[enquesta de senyal](#signal-survey) que es mostren al mapa es pinten al terra al vostre voltant, amb els mateixos colors, fins a uns 300 m. Mentre una enquesta grava, la vista ho indica amb el seu nombre de lectures, de manera que podeu recórrer una ruta i veure com s'omple la cobertura.
+- Les sessions d'[enquesta de senyal](#enquesta-de-senyal) que es mostren al mapa es pinten al terra al vostre voltant, amb els mateixos colors, fins a uns 300 m. Mentre una enquesta grava, la vista ho indica amb el seu nombre de lectures, de manera que podeu recórrer una ruta i veure com s'omple la cobertura.
 
 Quan la posició del telèfon no té altitud, els objectius es col·loquen al mateix nivell que vosaltres i la vista indica que l'elevació és aproximada. Sense accés a la càmera, o mentre el telèfon és massa calent, la vista continua com a brúixola.
 
@@ -88,7 +88,7 @@ Els punts de ruta sempre es difonen a tota la malla pel canal principal. A difer
 | Icona | Emoji de marcador visual al mapa |
 | Bloquejat | Si està bloquejat, només el creador el pot editar o esborrar |
 | Caducitat | Data i hora opcionals d'eliminació automàtica |
-| Geovalla | Zona opcional d'alerta d'entrada i sortida — vegeu [Geovalles dels punts de ruta](#waypoint-geofences) |
+| Geovalla | Zona opcional d'alerta d'entrada i sortida — vegeu [Geovalles dels punts de ruta](#geovalles-dels-punts-de-ruta) |
 
 ### Caducitat del punt de ruta
 
@@ -143,7 +143,7 @@ Cada vegada que activeu **Grava** comença una sessió nova, i desactivar-lo la 
 - Els **colors** valoren el millor SNR del quadrat contra el preajust del modem amb què es va gravar la sessió, la mateixa valoració que usa el mesurador de senyal: verd és bo, groc acceptable, taronja dolent, i vermell massa feble per confiar-hi. Vegeu [Com funciona el mesurador de senyal](signal-meter).
 - **Toqueu un quadrat** per veure'n el SNR i el RSSI, quantes lectures conté, quants nodes s'hi han sentit i quan va arribar l'última. Les línies van des del quadrat fins a cada node sentit allà directament, del color del senyal d'aquell node, de manera que podeu veure quin node cobreix quin carrer. Una línia acaba on el node informa de la seva posició, a la precisió que comparteix; un node que no comparteix cap posició no té línia.
 - **Mostra com a mapa de calor** canvia els quadrats per un brillantor suau amb els mateixos colors. Cada color brilla on la ruta ha passat per quadrats d'aquella valoració, de manera que un lloc on us vau estar aturats una estona no brilla més que un per on vau passar en cotxe. Els quadrats no es poden tocar mentre es mostra el mapa de calor.
-- **A la [vista de malla RA](#ar-mesh-view)** les sessions visibles es pinten al terra al vostre voltant.
+- **A la [vista de malla RA](#vista-de-malla-ra)** les sessions visibles es pinten al terra al vostre voltant.
 - Les **sessions** es llisten sota l'interruptor, la més recent primer. L'ull mostra o amaga una sessió al mapa, el botó de descàrrega n'exporta les lectures com a CSV a un fitxer que trieu, i la paperera l'elimina.
 
 L'enregistrament està desactivat fins que l'activeu, i continua fins que el desactiveu o l'aplicació es tanca, així que continua fent servir la ubicació mentre l'aplicació corre en segon pla. Les lectures es guarden per dispositiu de ràdio. Es queden al vostre dispositiu tret que les exporteu, i s'inclouen en una còpia de seguretat de la base de dades. Una lectura es col·loca on és el dispositiu de ràdio: pel seu propi GPS mentre la seva última posició té menys de 15 segons, si no pel de la posició del telèfon si té menys de 15 segons i és precisa a 50 m, o si no informa de cap precisió. Un dispositiu de ràdio amb una posició fixa, o un GPS que informa que està quiet, es col·loca en aquesta posició. Per a un dispositiu de ràdio connectat per xarxa, només s'usa la ubicació del telèfon mentre el dispositiu no informa de cap posició pròpia, perquè el dispositiu podria ser en un altre lloc. Si no hi ha cap de les dues, no es registra res; la línia sota **Grava** diu què falta, amb un botó per concedir l'accés o obrir la configuració de ubicació. L'enregistrament també es pausa mentre no hi ha cap dispositiu de ràdio connectat i durant els primers 15 segons després de connectar-se. L'enquesta de senyal funciona a Android, iPhone/iPad i ordinador. Un ordinador no té ubicació pròpia, així que només fa servir la posició GPS del dispositiu de ràdio connectat; fins que el dispositiu no n'informi, la línia sota **Grava** diu que n'espera una.

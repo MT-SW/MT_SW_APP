@@ -39,15 +39,15 @@ På iPhone/iPad heter raden **Varsler (i iPhone-innstillingene)**, og den åpner
 
 Som standard vises direktemeldinger, alarmer og beskjeder fra noden din på skjermen, mesh-invitasjoner og tjenestevarselet kommer uten lyd, og resten lager en lyd. Android beholder det du endrer på en kategori, og appen kan ikke tilbakestille det.
 
-Alarmvarsler spiller en alarmlyd. Vil du at de også skal slippe gjennom Ikke forstyrr, åpner du kategorien og tillater at den overstyrer Ikke forstyrr — det er steget [Kom i gang](onboarding#critical-alerts-permission) tilbyr under oppsettet.
+Alarmvarsler spiller en alarmlyd. Vil du at de også skal slippe gjennom Ikke forstyrr, åpner du kategorien og tillater at den overstyrer Ikke forstyrr — det er steget [Kom i gang](onboarding#kritiske-varsler-tillatelse) tilbyr under oppsettet.
 
 Nye noder deler ett varsel, som teller dem og lister de fem nyeste. Det varsler høyst én gang hvert 15. minutt og oppdateres uten lyd mellom dem.
 
-Tjenestevarselet blir liggende i varselpanelet mens MT_SW er tilkoblet i bakgrunnen. Det viser tilkoblingsstatus, og viser også fremdrift mens en fastvareoppdatering eller en forhåndsvalgsskanning kjører. På Android 16 og nyer kan du gjøre det om til et [adaptivt varsel](connections#adaptive-notifications) som viser mesh-nettet ditt eller én node i statuslinjen.
+Tjenestevarselet blir liggende i varselpanelet mens MT_SW er tilkoblet i bakgrunnen. Det viser tilkoblingsstatus, og viser også fremdrift mens en fastvareoppdatering eller en forhåndsvalgsskanning kjører. På Android 16 og nyer kan du gjøre det om til et [adaptivt varsel](connections#adaptive-varsler) som viser mesh-nettet ditt eller én node i statuslinjen.
 
 På en TV kobler appen fra noden din når du forlater den, når eventuell fastvareoppdatering eller forhåndsvalgsskanning er ferdig, og kobler til igjen når du åpner den.
 
-> ℹ️ **Merk:** Skrivebordsappen har ingen varselkategorier. Den slår varsler av og på fra sine egne innstillinger i stedet, beskrevet i [Varselinnstillinger](desktop#notification-preferences).
+> ℹ️ **Merk:** Skrivebordsappen har ingen varselkategorier. Den slår varsler av og på fra sine egne innstillinger i stedet, beskrevet i [Varselinnstillinger](desktop#varselinnstillinger).
 
 ## Når en melding varsler deg
 
@@ -67,7 +67,7 @@ Et meldingsvarsel har tre handlinger:
 - **Merk som lest** fjerner samtalens antall uleste og lukker varselet.
 - **👍** reagerer på den nyeste meldingen med tommel opp.
 
-På Android 11 og nyer kan et meldingsvarsel også åpnes som en flytende boble, beskrevet i [Samtalebobler](messages-and-channels#conversation-bubbles).
+På Android 11 og nyer kan et meldingsvarsel også åpnes som en flytende boble, beskrevet i [Samtalebobler](messages-and-channels#samtalebobler).
 
 ## På en klokke
 

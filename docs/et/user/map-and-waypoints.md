@@ -20,7 +20,7 @@ aliases:
 
 Kaardi ekraan näitab sinu mesh-i sõlmede geograafilisi asukohti koos jagatud teekonnapunktidega.
 
-Veebirakenduses töötavad kaart, sõlmede kaardid, rajad, marsruudikaart ja avastamiskaart MapLibre peal ning [Asukohaplaneerija](#site-planner) ja [kaardikihid](#map-layers) töötavad seal samuti. Imporditud failid ja levialahinnangud kestavad seni, kuni brauseri vahekaarti uuesti laadid või sulged, ning `.kmz`-faile ei saa importida. Võrguvälised kaardid ja maastiku allalaadimised on ainult Androidi ja töölaua rakendustes.
+Veebirakenduses töötavad kaart, sõlmede kaardid, rajad, marsruudikaart ja avastamiskaart MapLibre peal ning [Asukohaplaneerija](#asukohaplaneerija) ja [kaardikihid](#kaardikihid) töötavad seal samuti. Imporditud failid ja levialahinnangud kestavad seni, kuni brauseri vahekaarti uuesti laadid või sulged, ning `.kmz`-faile ei saa importida. Võrguvälised kaardid ja maastiku allalaadimised on ainult Androidi ja töölaua rakendustes.
 
 ## Kaardivaade
 
@@ -60,7 +60,7 @@ Puuduta kaardi nuppude hulgas planeerija kõrval mesh-vaate nuppu (**Ava mesh-va
 - **Puuduta ja hoia all** sõlme või teekonnapunkti, et seda leida. Vaade ütleb, kui palju pöörata ja kallutada, telefon kriipsutab, kui lähened, ning vibreerib korra, kui oled sihtmärgil.
 - Sõlm, kelle asukoha ebakindlus katab sinu enda koha, ei oma mõttekat suunda, seega läheb see selle asemel radarile all. Suuna telefon allapoole, et radarit suurendada.
 - Teekonnapunkti geoaiad on joonistatud kontuuriga ja vaade ütleb, kui oled ühe sees.
-- [Signaali mõõdistuse](#signal-survey) seansid, mis on kaardil, joonistatakse sinu ümber maapinnale samade värvidega, umbes 300 m raadiuses. Kui mõõdistus salvestab, ütleb vaade seda oma lugemiste arvuga, et saaksid kõndida marsruudil ja jälgida, kuidas levi täitub.
+- [Signaali mõõdistuse](#signaali-mõõdistus) seansid, mis on kaardil, joonistatakse sinu ümber maapinnale samade värvidega, umbes 300 m raadiuses. Kui mõõdistus salvestab, ütleb vaade seda oma lugemiste arvuga, et saaksid kõndida marsruudil ja jälgida, kuidas levi täitub.
 
 Kui sinu telefoni asukohal pole kõrgust, on sihtmärgid sinuga samal tasapinnal ja vaade ütleb, et kõrgus on ligikaudne. Ilma kaameraloata või siis, kui telefon on liiga kuum, jätkab vaade kompassina.
 
@@ -88,7 +88,7 @@ Teekonnapunktid saadetakse alati kogu mesh-ile põhikanalil. Erinevalt sõnumist
 | Ikoon | Kaardil nähtav markeri emoji |
 | Lukustatud | Kui lukustatud, saab muuta või kustutada ainult looja |
 | Aegumine | Valikuline automaatse eemaldamise kuupäev ja kellaaeg |
-| Geoaed | Valikuline sisenemis-/väljumishoiatuse ala — vt [Teekonnapunkti geoaiad](#waypoint-geofences) |
+| Geoaed | Valikuline sisenemis-/väljumishoiatuse ala — vt [Teekonnapunkti geoaiad](#teekonnapunkti-geoaiad) |
 
 ### Teekonnapunkti aegumine
 
@@ -143,7 +143,7 @@ Iga kord, kui **Salvesta** sisse lülitad, algab uus seanss ja selle väljalüli
 - **Värvid** hindavad ruudu parimat SNR-i selle modemi eelseadistuse järgi, millel seanss salvestati, sama hinnang, mida kasutab signaalimõõdik: roheline on hea, kollane rahuldav, oranž halb ja punane liiga nõrk, et sellele loota. Vt [Kuidas signaalimõõdik töötab](signal-meter).
 - **Puuduta ruutu**, et näha selle SNR-i ja RSSI-d, mitu lugemist see sisaldab, mitu sõlme seal kuuldi ja millal viimane saabus. Jooned lähevad ruudust iga sinna otse kuuldud sõlmeni, selle sõlme signaali värvis, nii et näed, milline sõlm millist tänavat katab. Joon lõpeb seal, kus sõlm teatab oma asukoha, jagatud täpsusega; sõlm, mis ei jaga asukohta, ei saa joont.
 - **Näita soojuskaardina** vahetab ruudud sujuva hõõguga samades värvides. Iga värv hõõgub seal, kus marsruut läbis selle hinnangu ruute, seega koht, kus seisid kaua, ei hõõgu heledamalt kui see, mida mööda sõitsid. Ruute ei saa puudutada, kui soojuskaart on näha.
-- **[AR-mesh-vaates](#ar-mesh-view)** joonistatakse nähtavad seansid sinu ümber maapinnale.
+- **[AR-mesh-vaates](#ar-mesh-vaade)** joonistatakse nähtavad seansid sinu ümber maapinnale.
 - **Seansid** on loetletud lüliti all, uusimad esimesena. Silm näitab või peidab seansi kaardil, allalaadimisnupp ekspordib lugemised CSV-failina failile, mille valid, ja prügikast kustutab selle.
 
 Salvestamine on välja lülitatud, kuni sisse lülitad, ning jääb sisse, kuni välja lülitad või rakendus sulgub, seega jätkab asukoha kasutamist ka siis, kui rakendus töötab taustal. Lugemised hoitakse seadme kohta. Need jäävad sinu seadmesse, kui neid ei ekspordi, ja need on kaasatud andmebaasi varukoopiasse. Lugem paigutatakse sinna, kus seade asub: seadme enda GPS-iga, kui selle viimane asukohaparandus on alla 15 sekundi vana; muidu sinu telefoni asukohaga, kui see on alla 15 sekundi vana ja täpne 50 m piires või ei teata üldse täpsust. Kindla asukohaga seade või GPS, mis teatab, et seisab paigal, paigutatakse selle asukohta. Võrgu kaudu ühendatud seadme puhul kasutatakse telefoni asukohta ainult siis, kui seade ei teata enda asukohta, sest seade võib olla mujal. Kui kumbagi pole, ei logita midagi; rea all **Salvesta** ütleb, mis puudu on, nupuga loa andmiseks või asukohaseadete avamiseks. Salvestamine on peatatud ka siis, kui ühtegi seadet pole ühendatud, ja esimesed 15 sekundit pärast ühendumist. Signaali mõõdistus töötab Androidis, iPhone'is/iPadis ja töölaual. Arvutil pole enda asukohta, seega kasutab see ainult ühendatud seadme GPS-asukohta; kuni seade seda pole teatanud, ütleb rea all **Salvesta**, et ootab seda.

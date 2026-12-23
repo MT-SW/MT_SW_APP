@@ -93,7 +93,7 @@ Detta spelar störst roll för aviseringar. Om du nekar dem under installationen
 
 ## Efter installationen
 
-När du har beviljat behörigheter öppnar appen huvudgränssnittet. Din första åtgärd bör vara att ansluta till en mesh-nod — se [Anslutningar](connections) för detaljerade instruktioner. En nod som ännu inte har en LoRa-region öppnar en guidad installation första gången du ansluter den — se [Efter din första anslutning](connections#after-your-first-connection).
+När du har beviljat behörigheter öppnar appen huvudgränssnittet. Din första åtgärd bör vara att ansluta till en mesh-nod — se [Anslutningar](connections) för detaljerade instruktioner. En nod som ännu inte har en LoRa-region öppnar en guidad installation första gången du ansluter den — se [Efter din första anslutning](connections#efter-din-första-anslutning).
 
 > 💡 **Tips:** Om du hoppade över några behörigheter under installationen, öppna avsnittet **Behörigheter** i **Inställningar** i appen. Varje körtidsbehörighet listas där med sitt aktuella tillstånd och en väg tillbaka — inklusive aviseringar, som systemet inte frågar om en andra gång av sig självt.
 

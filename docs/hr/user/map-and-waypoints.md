@@ -20,7 +20,7 @@ aliases:
 
 Zaslon Karta prikazuje zemljopisne položaje čvorova na vašoj mesh mreži, zajedno s podijeljenim točkama.
 
-U web aplikaciji karta, karte čvorova, tragovi, karta traceroutea i karta otkrivanja rade na MapLibreu, a [Planer lokacija](#site-planner) i [slojevi karte](#map-layers) rade i tamo. Uvezene datoteke i procjene pokrivanja traju do ponovnog učitavanja ili zatvaranja kartice preglednika, a datoteke `.kmz` ne mogu se uvesti. Izvanmrežne karte i preuzimanja terena dostupni su samo u aplikacijama za Android i računalo.
+U web aplikaciji karta, karte čvorova, tragovi, karta traceroutea i karta otkrivanja rade na MapLibreu, a [Planer lokacija](#planer-lokacija) i [slojevi karte](#slojevi-karte) rade i tamo. Uvezene datoteke i procjene pokrivanja traju do ponovnog učitavanja ili zatvaranja kartice preglednika, a datoteke `.kmz` ne mogu se uvesti. Izvanmrežne karte i preuzimanja terena dostupni su samo u aplikacijama za Android i računalo.
 
 ## Prikaz karte
 
@@ -60,7 +60,7 @@ Dodirnite gumb pogleda mesh mreže (**Otvori pogled mesh mreže**) među gumbima
 - **Držite dodirom** čvor ili točku za pronalaženje. Pogled kaže koliko treba okrenuti i nagnuti, telefon otkucava dok se približavate, a jednom kad ste na meti pulsira.
 - Čvor čija nesigurnost položaja pokriva vaše vlastito mjesto nema smislen smjer, pa umjesto toga ide na radar pri dnu. Usmjerite telefon prema dolje da povećate radar.
 - Ograde točaka su ocrtane, a pogled kaže kad ste unutar jedne.
-- [Mjerenja signala](#signal-survey) prikazana na karti crtaju se na tlu oko vas, istim bojama, do otprilike 300 m. Dok mjerenje bilježi, pogled to kaže uz broj očitanja, pa možete proći rutu i gledati kako se pokrivanje popunjava.
+- [Mjerenja signala](#mjerenje-signala) prikazana na karti crtaju se na tlu oko vas, istim bojama, do otprilike 300 m. Dok mjerenje bilježi, pogled to kaže uz broj očitanja, pa možete proći rutu i gledati kako se pokrivanje popunjava.
 
 Kad telefon nema nadmorsku visinu, mete su na vašoj razini i pogled kaže da je visina približna. Bez pristupa kameri, ili dok je telefon pregrijan, pogled nastavlja kao kompas.
 
@@ -88,7 +88,7 @@ Točke se uvijek emitiraju cijeloj mesh mreži na primarnom kanalu. Za razliku o
 | Ikona | Emoji vizualne oznake na karti |
 | Zaključano | Ako je zaključano, samo autor može uređivati ili brisati |
 | Istek | Opcionalni datum i vrijeme automatskog uklanjanja |
-| Ograda | Opcionalno područje upozorenja pri ulasku/izlasku — vidi [Ograde točaka](#waypoint-geofences) |
+| Ograda | Opcionalno područje upozorenja pri ulasku/izlasku — vidi [Ograde točaka](#ograde-točaka) |
 
 ### Istek točke
 
@@ -143,7 +143,7 @@ Svaki put kad uključite **Snimaj** počinje nova sesija, a isključivanje je za
 - **Boje** ocjenjuju najbolji SNR kvadrata u odnosu na unaprijed postavku modema na kojoj je sesija snimljena, istom ocjenom koju koristi mjerač signala: zelena je dobra, žuta zadovoljavajuća, narančasta loša, a crvena preslaba da bi se na nju moglo računati. Pogledajte [Kako radi mjerač signala](signal-meter).
 - **Dodirnite kvadrat** za njegov SNR i RSSI, koliko očitanja sadrži, koliko je čvorova tamo čuto i kad je stigao zadnji. Linije idu od kvadrata do svakog čvora čuvenog izravno tamo, u boji signala tog čvora, pa vidite koji čvor pokriva koju ulicu. Linija završava tamo gdje čvor javlja svoj položaj, s preciznošću koju dijeli; čvor koji ne dijeli položaj nema liniju.
 - **Prikaži kao toplinsku kartu** mijenja kvadrate u glatki sjaj istih boja. Svaka boja svijetli tamo gdje je ruta prošla kroz kvadrate te ocjene, pa mjesto na kojem ste dugo stajali ne svijetli jače od onog kroz koje ste samo prošli. Kvadrati se ne mogu dodirivati dok je toplinska karta prikazana.
-- **U [pogledu AR mesh mreže](#ar-mesh-view)** vidljive sesije crtaju se na tlu oko vas.
+- **U [pogledu AR mesh mreže](#pogled-ar-mesh-mreže)** vidljive sesije crtaju se na tlu oko vas.
 - **Sesije** su navedene ispod prekidača, najnovija prva. Oko prikazuje ili skriva sesiju na karti, gumb za preuzimanje izvozi njena očitanja kao CSV u datoteku koju odaberete, a kanta je briše.
 
 Snimanje je isključeno dok ga ne uključite, a ostaje uključeno dok ga ne isključite ili dok se aplikacija ne zatvori, pa i dalje koristi lokaciju dok aplikacija radi u pozadini. Očitanja se čuvaju po uređaju. Ostaju na vašem uređaju dok ih ne izvezete, a uključena su u sigurnosnu kopiju baze podataka. Očitanje se smješta tamo gdje je uređaj: prema vlastitom GPS-u uređaja dok mu je posljednja popravka starija od 15 sekundi, inače prema položaju vašeg telefona ako je mlađi od 15 sekundi i točan na 50 m, ili ako ne javlja nikakvu točnost. Uređaj s fiksnim položajem, ili GPS koji javlja da miruje, smješta se na taj položaj. Za uređaj povezan preko mreže lokacija telefona koristi se samo dok uređaj ne javlja vlastiti položaj, jer uređaj može biti negdje drugdje. Bez ijednog od toga ništa se ne bilježi; redak ispod **Snimaj** kaže što nedostaje, s gumbom za dodjelu pristupa ili otvaranje postavki lokacije. Snimanje je također pauzirano dok nijedan uređaj nije povezan i prvih 15 sekundi nakon povezivanja. Mjerenje signala radi na Androidu, iPhoneu/iPadu i računalu. Računalo nema vlastitu lokaciju, pa koristi samo GPS položaj povezanog uređaja; dok uređaj ne javi položaj, redak ispod **Snimaj** kaže da se čeka.
@@ -235,11 +235,12 @@ a sjenčanje reljefa i izohipse crtaju se automatski od tada, kad god je preuzet
 
 ### Rad izvan mreže
 
-Pilula s natpisom **Izvan mreže — prikazuju se predmemorirani podaci karte** pojavljuje se preko karte kad uređaj nema mrežnu vezu. Na verzijama **Google Play**
-ako ste uvezli lokalni arhiv `.mbtiles`, karta se na njega prebacuje čim mreža nestane — nema prekidača koji treba pamtiti —
-i vraća se kad ste ponovno povezani, sve dok između toga niste sami odabrali drugu osnovnu kartu. Na verziji **FOSS** preuzeto
-izvanmrežno područje nastavlja se prikazivati samostalno; pilula je tamo samo informativna. **Računalo** preuzima izvanmrežni teren,
-ali ne i pakete osnovne karte, pa je i pilula tamo samo informativna.
+Pilula s natpisom **Izvan mreže — prikazuju se predmemorirani podaci karte** pojavljuje se preko karte kad uređaj nema mrežnu vezu.
+Na verzijama **Google Play**, ako ste uvezli lokalni arhiv `.mbtiles`, karta se na njega prebacuje čim mreža nestane —
+nema prekidača koji treba pamtiti — i vraća se kad ste ponovno povezani, sve dok između toga niste sami odabrali drugu osnovnu kartu.
+Na verziji **FOSS** preuzeto izvanmrežno područje nastavlja se prikazivati samostalno;
+pilula je tamo samo informativna. **Računalo** preuzima izvanmrežni teren, ali ne i pakete osnovne karte,
+pa je i pilula tamo samo informativna.
 
 ## Povezane teme
 

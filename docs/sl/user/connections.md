@@ -36,7 +36,7 @@ Nekatera vozlišča imajo povezovalno kodo, natisnjeno na nalepki ali prikazano 
 
 Skenirana koda, ki ni povezovalna koda mesh, ali koda z naslovom, ki ga aplikacija ne more uporabiti, prikaže sporočilo „Ta koda ni povezovalna koda mesh.“ in ne poveže z ničemer. Omrežni naslov potrebuje gostitelja, naslov USB pa ime vrat. Koda PIN v kodi, ki ni šestmestna številka od 100000 do 999999 (torej brez vodilne ničle), se prezre, in seznanjanje jo zahteva kot običajno.
 
-Če želite ustvariti povezovalno kodo za vozlišče, s katerim ste povezani, tapnite **Natisni nalepko** na kartici povezave. Natisne se povezovalna nalepka na tiskalniku nalepk Niimbot D110 ali B1, na enak način kot [stik se natisne kot ime na znački](nodes#printing-a-name-tag), z imeni vozlišča ob kodi pod pasom SKENIRAJ ZA POVEZAVO na vsaki dolžini nalepke. Spodnja vrstica pove, kako skeniranje povezuje (Bluetooth, Wi-Fi ali Ethernet, z oznako „PIN“, če koda vsebuje PIN), in tam, kjer se prilega, doda ID vozlišča; kartica B1 ima ID vozlišča v svoji vrstici. Gumb se prikaže na telefonu Android z Bluetoothom za vozlišče, povezano prek Bluetootha ali omrežja; povezava USB nima kode za deljenje.
+Če želite ustvariti povezovalno kodo za vozlišče, s katerim ste povezani, tapnite **Natisni nalepko** na kartici povezave. Natisne se povezovalna nalepka na tiskalniku nalepk Niimbot D110 ali B1, na enak način kot [stik se natisne kot ime na znački](nodes#tiskanje-imenske-značke), z imeni vozlišča ob kodi pod pasom SKENIRAJ ZA POVEZAVO na vsaki dolžini nalepke. Spodnja vrstica pove, kako skeniranje povezuje (Bluetooth, Wi-Fi ali Ethernet, z oznako „PIN“, če koda vsebuje PIN), in tam, kjer se prilega, doda ID vozlišča; kartica B1 ima ID vozlišča v svoji vrstici. Gumb se prikaže na telefonu Android z Bluetoothom za vozlišče, povezano prek Bluetootha ali omrežja; povezava USB nima kode za deljenje.
 
 > 🔒 **Varnost:** Kadar je vozlišče povezano prek Bluetootha in se seznani s fiksno kodo PIN od 100000 do 999999, koda vsebuje to kodo PIN in kdorkoli jo skenira z nalepke, se lahko seznani z vozliščem. Izklopite **Vključi kodo PIN za seznanjanje** v listu za tiskanje, da natisnete samo naslov. Koda PIN se nikoli ne natisne kot besedilo, aplikacija pa je nikoli ne nastavi ali spremeni. Vozlišče, povezano prek omrežja, ali vozlišče, ki se seznani z naključno kodo PIN ali brez nje, dobi kodo brez kode PIN.
 
@@ -184,7 +184,7 @@ Ko je regija nastavljena, zavihek vas tudi opozori, če je vozlišče samo za sp
 
 Te kartice se prikažejo samo za vozlišče, s katerim ste povezani, kadar ni v upravljanem načinu in so njegove nastavitve nastavljive.
 
-Za več informacij glejte [Nastavitve — Radio in uporabnik](settings-radio-user#lora-config).
+Za več informacij glejte [Nastavitve — Radio in uporabnik](settings-radio-user#nastavitve-lora).
 
 ### Prosojni način
 

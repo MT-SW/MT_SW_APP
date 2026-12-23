@@ -20,7 +20,7 @@ La pantalla de Nodos muestra cada nodo visible en tu malla.
 ## Lista de nodos
 
 La lista de nodos muestra todos los nodos que tu nodo ha oído, incluyendo:
-- **Nombre del nodo**: el nombre largo del nodo, o el nombre visible que le hayas puesto (consulta [Nombres visibles](#display-names))
+- **Nombre del nodo**: el nombre largo del nodo, o el nombre visible que le hayas puesto (consulta [Nombres visibles](#nombres-visibles))
 - **Nombre corto**: identificador de 4 caracteres
 - **Calidad de señal**: SNR, RSSI y una palabra de calidad, que solo aparecen para los nodos que tu nodo oyó directamente. En el diseño Completo, un nodo alcanzado a través de un relé muestra aquí su número de saltos; un nodo oído solo por MQTT no muestra ninguno de los dos
 - **Última escucha**: tiempo desde la última comunicación
@@ -158,12 +158,12 @@ Desde la lista de nodos, puedes:
 - **Tocar** un nodo para ver su página de detalle
 - **Mantener pulsado** para acciones rápidas:
   - **Mensaje**, para abrir un mensaje directo
-  - **Establecer nombre visible**, para dar al nodo un [nombre local](#display-names)
+  - **Establecer nombre visible**, para dar al nodo un [nombre local](#nombres-visibles)
   - **Añadir a favoritos** o **Quitar de favoritos**
   - **Silenciar notificaciones** o **Reactivar**, que solo aparece cuando tu propio nodo ha informado de firmware 2.7.18 o posterior
   - **Trazar ruta**, que muestra **Trazar ruta en** *N* **s** y permanece desactivado durante 10 segundos tras cualquier solicitud de traceroute
   - **Abrir brújula**, para un nodo con posición
-  - **Abrir vista de malla**, para un nodo con posición en un teléfono compatible con la [vista de malla en RA](map-and-waypoints#ar-mesh-view)
+  - **Abrir vista de malla**, para un nodo con posición en un teléfono compatible con la [vista de malla en RA](map-and-waypoints#vista-de-malla-en-ra)
   - **Ignorar** o **Quitar de ignorados**
   - **Eliminar**
 
@@ -173,7 +173,7 @@ Mantén pulsado **tu propio nodo** en su lugar y verás un menú propio, con sol
 
 - **Actualizar estado** abre la pantalla de ajustes de Usuario con el cursor ya en el campo Mensaje de estado. Necesita firmware 2.7.20 o posterior con el módulo de mensaje de estado incluido. Consulta [Ajustes: Radio y usuario](settings-radio-user) para ver el propio campo.
 - **Editar nombre** abre [Ajustes: Radio y usuario](settings-radio-user), donde cambias el nombre que tu nodo difunde a todos.
-- **Compartir contacto** abre el [diálogo de contacto](#sharing-a-contact), en firmware 2.6.8 o posterior.
+- **Compartir contacto** abre el [diálogo de contacto](#compartir-un-contacto), en firmware 2.6.8 o posterior.
 
 ## Compartir un contacto
 

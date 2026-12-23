@@ -20,7 +20,7 @@ aliases:
 
 Harita ekranı, ağınızdaki düğümlerin coğrafi konumlarını ve paylaşılan işaretçileri gösterir.
 
-Web uygulamasında harita, düğüm haritaları, izler, atlama haritası ve keşif haritası MapLibre üzerinde çalışır; [Saha Planlayıcı](#site-planner) ve [harita katmanları](#map-layers) de orada çalışır. İçe aktarılan dosyalar ve kapsama tahminleri tarayıcı sekmesini yeniden yükleyene veya kapatana kadar kalır, `.kmz` dosyaları içe aktarılamaz. Çevrimdışı haritalar ve arazi indirmeleri yalnızca Android ve masaüstü uygulamalarında kullanılabilir.
+Web uygulamasında harita, düğüm haritaları, izler, atlama haritası ve keşif haritası MapLibre üzerinde çalışır; [Saha Planlayıcı](#site-planner) ve [harita katmanları](#harita-katmanları) de orada çalışır. İçe aktarılan dosyalar ve kapsama tahminleri tarayıcı sekmesini yeniden yükleyene veya kapatana kadar kalır, `.kmz` dosyaları içe aktarılamaz. Çevrimdışı haritalar ve arazi indirmeleri yalnızca Android ve masaüstü uygulamalarında kullanılabilir.
 
 ## Harita görünümü
 
@@ -60,7 +60,7 @@ Haritadaki düğmelerin arasında, planlayıcının yanındaki mesh görünümü
 - Bir düğüme veya işaretçiye **basılı tutun**, onu bulmak için. Görünüm ne kadar döneceğinizi ve eğileceğinizi söyler, yaklaştıkça telefon tık sesi verir ve hedefe ulaşınca bir kez yanar.
 - Konum belirsizliği kendi noktanızı kapsayan düğümün anlamlı bir yönü yoktur; bu yüzden alttaki radara konur. Radarı büyütmek için telefonu aşağı tutun.
 - Işaretçi coğrafi çitleri (geofence) çerçeveyle gösterilir ve içinde olduğunuzda görünüm bunu söyler.
-- Haritada gösterilen [sinyal taraması](#signal-survey) oturumları, aynı renklerle, yaklaşık 300 m'ye kadar çevrenizdeki zemine boyanır. Bir tarama kaydederken görünüm bunu okuma sayısıyla belirtir; böylece bir rotada yürüyüp kapsamanın nasıl dolduğunu izleyebilirsiniz.
+- Haritada gösterilen [sinyal taraması](#sinyal-taraması) oturumları, aynı renklerle, yaklaşık 300 m'ye kadar çevrenizdeki zemine boyanır. Bir tarama kaydederken görünüm bunu okuma sayısıyla belirtir; böylece bir rotada yürüyüp kapsamanın nasıl dolduğunu izleyebilirsiniz.
 
 Telefonunuzun konumunda rakım yoksa hedefler sizinle aynı seviyede görünür ve görünüm yüksekliğin yaklaşık olduğunu belirtir. Kamera izni yoksa veya telefon çok ısındıysa görünüm pusula olarak çalışmaya devam eder.
 
@@ -88,7 +88,7 @@ Düğümünüz bağlı olmalıdır; bağlı değilken harita basılı tutmayı y
 | Simge | Haritadaki görsel işaret emojisi |
 | Kilitli | Kilitliyse yalnızca oluşturan düzenleyebilir veya silebilir |
 | Son kullanma | İsteğe bağlı otomatik kaldırma tarihi ve saati |
-| Coğrafi çit | İsteğe bağlı giriş/çıkış uyarı alanı — bkz. [İşaretçi coğrafi çitleri](#waypoint-geofences) |
+| Coğrafi çit | İsteğe bağlı giriş/çıkış uyarı alanı — bkz. [İşaretçi coğrafi çitleri](#yol-noktası-sanal-çitleri) |
 
 ### İşaretçi süresi
 
@@ -143,7 +143,7 @@ Saha Planlayıcı kapsamayı tahmin eder; **Sinyal taraması** ise onu ölçer. 
 - **Renkler** karenin en iyi SNR değerini, oturumun kaydedildiği modem ön ayarına göre derecelendirir; sinyal ölçerin kullandığı aynı derecelendirmedir: yeşil iyi, sarı orta, turuncu zayıf, kırmızı ise güvenilmeyecek kadar zayıf. Bkz. [Sinyal ölçer nasıl çalışır](signal-meter).
 - **Bir kareye dokunun**: SNR ve RSSI değerleri, kaç okuma içerdiği, orada kaç düğüm duyulduğu ve son okumanın ne zaman geldiği görünür. Karenin üzerinden orada doğrudan duyulan her düğüme, o düğümün sinyal rengiyle çizgiler çıkar; böylece hangi düğümün hangi sokağı kapsadığını görebilirsiniz. Çizgi, düğümün konumunu bildirdiği noktada, paylaştığı hassasiyetle biter; konum paylaşmayan düğüme çizgi çekilmez.
 - **Isı haritası olarak göster** kareleri aynı renklerde yumuşak bir parıltıyla değiştirir. Her renk, rotanın o derecelendirmedeki karelerden geçtiği yerlerde parlar; bu yüzden uzun süre durduğunuz bir nokta, yalnızca geçtiğiniz bir noktadan daha parlak görünmez. Isı haritası görünürken kareye dokunulamaz.
-- **[Artırılmış gerçeklik (AR) mesh görünümünde](#ar-mesh-view)** görünen oturumlar çevrenizdeki zemine boyanır.
+- **[Artırılmış gerçeklik (AR) mesh görünümünde](#ar-mesh-görünümü)** görünen oturumlar çevrenizdeki zemine boyanır.
 - **Oturumlar** anahtarın altında, en yenisi üstte olacak şekilde listelenir. Göz simgesi bir oturumu haritada gösterir veya gizler; indirme düğmesi okumalarını seçtiğiniz bir dosyaya CSV olarak dışa aktarır; çöp kutusu oturumu siler.
 
 Kayıt, siz açana kadar kapalıdır ve siz kapatana veya uygulama kapanana kadar açık kalır; bu yüzden uygulama arka planda çalışırken de konum kullanmaya devam eder. Okumalar cihaz başına tutulur. Dışa aktarmadığınız sürece cihazınızda kalır ve bir veritabanı yedeğine dahil edilirler. Bir okuma, cihazın bulunduğu yere kaydedilir: cihazın kendi GPS'inin son konumu 15 saniyeden yeniyse onunla; değilse, 15 saniyeden yeni ve 50 m doğruluğunda olan ya da hiç doğruluk bildirmeyen telefon konumunuzla. Sabit konumu olan bir cihaz veya GPS'i olduğu yerde durduğunu bildiren bir cihaz o konumda kaydedilir. Ağ üzerinden bağlı bir cihaz için telefonun konumu yalnızca cihaz kendi konumunu bildirmiyorsa kullanılır, çünkü cihaz başka bir yerde olabilir. İkisi de yoksa hiçbir şey kaydedilmez; **Kaydet** altındaki satır neyin eksik olduğunu söyler ve erişim vermek veya konum ayarlarını açmak için bir düğme gösterir. Kayıt, hiçbir cihaz bağlı değilken ve bağlandıktan sonraki ilk 15 saniye boyunca da duraklatılır. Sinyal taraması Android, iPhone/iPad ve masaüstünde çalışır. Bilgisayarın kendi konumu yoktur; bu yüzden yalnızca bağlı cihazın GPS konumunu kullanır. Cihaz bir konum bildirene kadar **Kaydet** altındaki satır onu beklediğini söyler.

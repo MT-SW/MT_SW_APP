@@ -44,7 +44,7 @@ MQTT modülü düğümünüzü bir MQTT sunucusuna (broker) bağlar ve şunlara 
 | **Kullanıcı adı** | Sunucu kimlik doğrulaması | meshdev |
 | **Parola** | Sunucu kimlik doğrulaması | large4cats |
 | **Şifreleme etkin** | Yayınlanan paketler yine kanal anahtarıyla şifrelenmiş kalır | Etkin |
-| **JSON çıktısı etkin** | Yalnızca firmware 2.8'den eski bir düğümde ya da ayar hâlâ açıksa gösterilir. Bkz. [Mesaj biçimleri](#message-formats) | Devre dışı |
+| **JSON çıktısı etkin** | Yalnızca firmware 2.8'den eski bir düğümde ya da ayar hâlâ açıksa gösterilir. Bkz. [Mesaj biçimleri](#mesaj-biçimleri) | Devre dışı |
 | **TLS etkin** | Sunucuya güvenli bağlantı | Devre dışı |
 | **Kök konu** | Mesajlar için temel konu. Her dildeki harfler kabul edilir. Alan boşsa firmware varsayılanı kullanılır | `msh`; genel sunucuyu kullanırken bir bölge ayarladığınızda düğüm bunu `msh/<REGION>` olarak yeniden yazar |
 | **MQTT istemci vekili** | MQTT trafiğini bağlı uygulama üzerinden aktarır | Devre dışı |

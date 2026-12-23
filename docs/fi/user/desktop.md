@@ -144,7 +144,7 @@ Vaatimukset:
 ## Tunnetut rajoitukset
 
 - Offline-taustakarttojen lataukset ja paikalliset `.mbtiles`-arkistot eivät ole käytettävissä työpöydällä. Offline-maasto on — katso [Kartta ja reittipisteet](map-and-waypoints).
-- `.kml`/`.kmz`/GeoJSON-tasojen tuonti toimii — katso [Kartta ja reittipisteet](map-and-waypoints#map-layers). Mukautetut verkon laattalähteet toimivat myös — katso [Kartta ja reittipisteet](map-and-waypoints#adding-your-own-tile-source)
+- `.kml`/`.kmz`/GeoJSON-tasojen tuonti toimii — katso [Kartta ja reittipisteet](map-and-waypoints#karttatasot). Mukautetut verkon laattalähteet toimivat myös — katso [Kartta ja reittipisteet](map-and-waypoints#oman-karttalähteen-lisääminen)
 - USB-huoltotoiminto — nRF52/RP2040 tehdasasetusten palautus ja käynnistyslataajan päivitys — on vain Androidilla, eikä työpöytäsovellus tarjoa sitä. Käytä sen sijaan [Web-asentajaa](https://flasher.meshtastic.org)
 - Jotkin Androidille ominaiset toiminnot (widgetit, tietyt ilmoituskanavat) eivät ole käytettävissä
 - Suorituskyky voi vaihdella heikkotehoisilla laitteilla, joissa Compose Desktop ajetaan. Sovellus voi käyttää jopa 90 prosenttia koneen RAM-muistista kasaansa varten (avustajan malli ja kartat tarvitsevat tilaa); JVM ottaa vain sen, mitä se oikeasti käyttää

@@ -237,7 +237,7 @@ Inimeste loendur WiFi- ja BLE-sondpäringute abil. Loeb läheduses olevaid seadm
 
 ### Olekusõnumi moodul
 
-Olekusõnumil ei ole mooduli ekraani. Seda muudetakse koos ülejäänud sõlme identiteediga jaotises [Seaded — Seade ja kasutaja](settings-radio-user#user-profile).
+Olekusõnumil ei ole mooduli ekraani. Seda muudetakse koos ülejäänud sõlme identiteediga jaotises [Seaded — Seade ja kasutaja](settings-radio-user#kasutajaprofiil).
 
 ### Mesh Beacon moodul
 

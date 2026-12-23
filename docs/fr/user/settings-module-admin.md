@@ -249,7 +249,7 @@ Compteur de personnes utilisant les requêtes de sonde Wi-Fi et BLE. Compte les 
 ### Module Message d'état
 
 Le message d'état n'a pas d'écran de module. Il se modifie avec le reste de l'identité du nœud,
-dans [Paramètres — Radio et utilisateur](settings-radio-user#user-profile).
+dans [Paramètres — Radio et utilisateur](settings-radio-user#profil-utilisateur).
 
 ### Module Balise mesh
 

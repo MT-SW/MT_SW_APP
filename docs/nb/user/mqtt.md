@@ -44,7 +44,7 @@ En gateway-node med internettforbindelse (Wi-Fi eller Ethernet) publiserer mesh-
 | **Brukernavn** | Autentisering mot megleren | meshdev |
 | **Passord** | Autentisering mot megleren | large4cats |
 | **Kryptering aktivert** | Publiserte pakker er fortsatt kryptert med kanalnøkkelen | Aktivert |
-| **JSON-utdata aktivert** | Vises bare for en node med fastvare eldre enn 2.8, eller mens innstillingen fortsatt er på. Se [Meldingsformater](#message-formats) | Deaktivert |
+| **JSON-utdata aktivert** | Vises bare for en node med fastvare eldre enn 2.8, eller mens innstillingen fortsatt er på. Se [Meldingsformater](#meldingsformater) | Deaktivert |
 | **TLS aktivert** | Sikker forbindelse til megleren | Deaktivert |
 | **Rotemne** | Grunnemne for meldinger. Bokstaver fra alle skriftsystemer godtas. Et tomt felt bruker fastvarens standard | `msh`, som noden skriver om til `msh/<REGION>` når du setter en region mens den bruker den offentlige megleren |
 | **MQTT-klientproxy** | Videresend MQTT gjennom den tilkoblede appen | Deaktivert |

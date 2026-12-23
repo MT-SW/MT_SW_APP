@@ -196,7 +196,7 @@ Irrota USB-kaapeli ennen aloittamista. Kun kaapeli on kiinni, uusi käynnistysla
 
 Sovellus lähettää uuden käynnistyslataajan Bluetoothin yli ja asentaa sitten tiedostosi tai alkuperäisen julkaisun, koska käynnistyslataajan kirjoittaminen tyhjentää sen. Koko päivitys kestää noin 10 minuuttia. Sen jälkeen **Käynnistyslataaja**-rivi näyttää uusimman julkaisun.
 
-Ennen kirjoittamista sovellus tarkistaa latauksen ja lukee piirilevyn nimen käynnistyslataajasta. Jos paketti ei läpäise tarkistusta, mitään ei kirjoiteta. Bluetoothin yli päivitys toimii vain käynnistyslataajalla, joka käyttää Legacy DFU:ta. Muilla päivitys pysähtyy, mitään ei kirjoiteta, ja sovellus yrittää palauttaa solmun laiteohjelmistoonsa. Jos se jää päivitystilaan, katso [Päivitys jumissa](#update-stuck). Jos käynnistyslataaja nimeää toisen piirilevyn tai ei nimeä mitään, mitään ei kirjoiteta ja solmu käynnistyy uudelleen laiteohjelmistoonsa.
+Ennen kirjoittamista sovellus tarkistaa latauksen ja lukee piirilevyn nimen käynnistyslataajasta. Jos paketti ei läpäise tarkistusta, mitään ei kirjoiteta. Bluetoothin yli päivitys toimii vain käynnistyslataajalla, joka käyttää Legacy DFU:ta. Muilla päivitys pysähtyy, mitään ei kirjoiteta, ja sovellus yrittää palauttaa solmun laiteohjelmistoonsa. Jos se jää päivitystilaan, katso [Päivitys jumissa](#päivitys-jumissa). Jos käynnistyslataaja nimeää toisen piirilevyn tai ei nimeä mitään, mitään ei kirjoiteta ja solmu käynnistyy uudelleen laiteohjelmistoonsa.
 
 Solmun, joka ei palaa Bluetoothiin käynnistyslataajan kirjoittamisen jälkeen, voi viedä loppuun kummin tahansa tavoin: asenna laiteohjelmisto sen päivitysasemalta USB:n kautta tai irrota se, nollaa ja käytä **Jatka laiteohjelmiston päivitystä** -toimintoa välilehdellä **Yhdistä**.
 

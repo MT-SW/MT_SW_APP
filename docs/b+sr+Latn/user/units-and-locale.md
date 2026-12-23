@@ -139,9 +139,9 @@ Podrazumevano aplikacija prati vaš uređaj, a sistem mera (metrički ili imperi
 
 Na Android-u 16+, sistemsko podešavanje **Sistem mera** prepisuje region za rastojanje, brzinu i ostale mere — ali ne za temperaturu. Temperatura se razrešava posebno, a na Android-u 14+ je prepisujete sami pod **Regionalna podešavanja → Temperatura**.
 
-Nije svaki engleski region u potpunosti metričan. **Engleski (Ujedinjeno Kraljevstvo)** koristi milje i stope za rastojanje, pa spisak čvorova prikazuje milje, a nadmorsku visinu u stopama. Za metrička rastojanja podesite u aplikaciji **Jedinice** na Metričke (vidite [Prepisivanje jedinica u aplikaciji](#overriding-the-units-in-the-app)), ili izaberite potpuno metrički region kao engleski (Kanada), engleski (Irska) ili engleski (Novi Zeland).
+Nije svaki engleski region u potpunosti metričan. **Engleski (Ujedinjeno Kraljevstvo)** koristi milje i stope za rastojanje, pa spisak čvorova prikazuje milje, a nadmorsku visinu u stopama. Za metrička rastojanja podesite u aplikaciji **Jedinice** na Metričke (vidite [Prepisivanje jedinica u aplikaciji](#prepisivanje-jedinica-u-aplikaciji)), ili izaberite potpuno metrički region kao engleski (Kanada), engleski (Irska) ili engleski (Novi Zeland).
 
-Neki telefoni uopšte ne nude meni **Regionalna podešavanja** i navode samo engleski (Sjedinjene Države). Na tim uređajima koristite podešavanje **Jedinice** u aplikaciji (vidite [Prepisivanje jedinica u aplikaciji](#overriding-the-units-in-the-app)).
+Neki telefoni uopšte ne nude meni **Regionalna podešavanja** i navode samo engleski (Sjedinjene Države). Na tim uređajima koristite podešavanje **Jedinice** u aplikaciji (vidite [Prepisivanje jedinica u aplikaciji](#prepisivanje-jedinica-u-aplikaciji)).
 
 ### Prepisivanje jedinica u aplikaciji
 

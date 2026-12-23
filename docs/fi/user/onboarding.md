@@ -96,7 +96,7 @@ Tämä koskee erityisesti ilmoituksia. Jos hylkäät ne käyttöönoton aikana, 
 
 ## Määrityksen jälkeen
 
-Kun olet myöntänyt käyttöoikeudet, sovellus avaa pääkäyttöliittymän. Your first action should be connecting to a MT_SW node — see [Connections](connections) for detailed instructions. A node that has no LoRa region yet opens a guided setup the first time you connect it — see [After your first connection](connections#after-your-first-connection).
+Kun olet myöntänyt käyttöoikeudet, sovellus avaa pääkäyttöliittymän. Your first action should be connecting to a MT_SW node — see [Connections](connections) for detailed instructions. A node that has no LoRa region yet opens a guided setup the first time you connect it — see [After your first connection](connections#ensimmäisen-yhteyden-jälkeen).
 
 > 💡 **Tip:** If you skipped any permissions during setup, open the **Permissions** section of **Settings** in the app. Kaikki käyttöaikaiset käyttöoikeudet näkyvät siellä nykyisessä tilassaan sekä linkkinä niiden hallintaan, mukaan lukien ilmoitukset, joita järjestelmä ei pyydä toista kertaa automaattisesti.
 

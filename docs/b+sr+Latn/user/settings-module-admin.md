@@ -245,7 +245,7 @@ Brojač ljudi pomoću Wi-Fi i BLE proba. Broji obližnje uređaje pasivnim sluš
 ### Modul Status Message
 
 Poruka statusa nema ekran modula. Menja se zajedno sa ostalim identitetom čvora, na
-[Podešavanja — Uređaj i korisnik](settings-radio-user#user-profile).
+[Podešavanja — Uređaj i korisnik](settings-radio-user#korisnički-profil).
 
 ### Modul Mesh Beacon
 

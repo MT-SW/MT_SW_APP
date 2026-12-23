@@ -93,7 +93,7 @@ Najviac to platí pre oznámenia. Ak ich počas nastavenia odmietnete, tento ria
 
 ## Po nastavení
 
-Po udelení oprávnení aplikácia otvorí hlavné rozhranie. Vaším prvým krokom by malo byť pripojenie k mesh uzlu — podrobné pokyny nájdete v časti [Pripojenia](connections). Uzol, ktorý ešte nemá región LoRa, pri prvom pripojení otvorí sprievodcu nastavením — pozrite [Po prvom pripojení](connections#after-your-first-connection).
+Po udelení oprávnení aplikácia otvorí hlavné rozhranie. Vaším prvým krokom by malo byť pripojenie k mesh uzlu — podrobné pokyny nájdete v časti [Pripojenia](connections). Uzol, ktorý ešte nemá región LoRa, pri prvom pripojení otvorí sprievodcu nastavením — pozrite [Po prvom pripojení](connections#po-prvom-pripojení).
 
 > 💡 **Tip:** Ak ste počas nastavenia preskočili nejaké oprávnenia, otvorte v aplikácii sekciu **Oprávnenia** v **Nastaveniach**. Každé oprávnenie za behu je tam uvedené s aktuálnym stavom a cestou späť — vrátane oznámení, o ktoré sa systém sám druhýkrát nepýta.
 

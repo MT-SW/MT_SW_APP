@@ -241,7 +241,7 @@ Henkilölaskuri, joka käyttää Wi-Fi- ja BLE-koettelupyyntöjä. Laskee lähel
 
 ### Tilaviesti-moduuli
 
-Tilaviestillä ei ole moduulinäyttöä. Se muokataan solmun identiteetin muiden asetusten yhteydessä kohdassa [Asetukset — Radio ja käyttäjä](settings-radio-user#user-profile).
+Tilaviestillä ei ole moduulinäyttöä. Se muokataan solmun identiteetin muiden asetusten yhteydessä kohdassa [Asetukset — Radio ja käyttäjä](settings-radio-user#käyttäjäprofiili).
 
 ### Mesh Beacon -moduuli
 

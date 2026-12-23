@@ -17,7 +17,7 @@ Lorsque quelque chose ne fonctionne pas correctement, les journaux de débogage 
 
 Ouvrez le **Panneau de débogage** depuis **Réglages → Avancé → Panneau de débogage**.
 
-Si vous signalez un problème, exportez vos journaux (voir [Exporter](#exporting)) et joignez le fichier `.txt` à votre rapport : signalez les bogues de MT_SW via **Réglages → Signaler un bogue ou une idée** (notre Discord, les groupes et le mesh) ; ce n'est que si le bogue se produit aussi dans l'application d'origine que vous pouvez le signaler sur le [gestionnaire de tickets de Meshtastic-Android](https://github.com/meshtastic/Meshtastic-Android/issues). Une capture de journal qui couvre le moment du problème transforme « ça ne marche pas » en quelque chose qu'un développeur peut vraiment suivre.
+Si vous signalez un problème, exportez vos journaux (voir [Exporter](#exporter)) et joignez le fichier `.txt` à votre rapport : signalez les bogues de MT_SW via **Réglages → Signaler un bogue ou une idée** (notre Discord, les groupes et le mesh) ; ce n'est que si le bogue se produit aussi dans l'application d'origine que vous pouvez le signaler sur le [gestionnaire de tickets de Meshtastic-Android](https://github.com/meshtastic/Meshtastic-Android/issues). Une capture de journal qui couvre le moment du problème transforme « ça ne marche pas » en quelque chose qu'un développeur peut vraiment suivre.
 
 ## Les deux onglets
 
@@ -26,7 +26,7 @@ Le Panneau de débogage comporte quatre onglets (**Journaux de l'appareil** est 
 - **Paquets** — le trafic mesh décodé que votre nœud a envoyé et reçu (messages au niveau du protocole). Utile pour diagnostiquer le comportement du mesh et du routage.
 - **Journaux de l'application** — le journal de diagnostic de l'application elle-même (*logcat* Android), avec les avertissements, erreurs et traces de pile de l'application. C'est généralement ce dont a besoin un rapport de bogue.
 - **Journaux de l'appareil** — journaux en direct envoyés par la radio elle-même (comme sur son port série), avec recherche, couleurs par niveau et export. Activez d'abord « Journaux de débogage » dans les réglages de sécurité de l'appareil. Via Bluetooth, cela fonctionne avec n'importe quel firmware ; via Wi-Fi et USB, seulement avec le firmware MT_SW.
-- **Miroir** — une vue en direct de l'écran du nœud connecté, avec des commandes à distance ; voir [Miroir](#mirror).
+- **Miroir** — une vue en direct de l'écran du nœud connecté, avec des commandes à distance ; voir [Miroir](#miroir).
 
 Les onglets **Paquets** et **Journaux de l'application** ont chacun leur propre bouton d'**export** et produisent leur propre fichier, donc vous pouvez prendre celui qui est utile — ou les deux.
 

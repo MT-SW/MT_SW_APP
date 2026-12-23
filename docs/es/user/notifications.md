@@ -39,15 +39,15 @@ En iPhone/iPad esta fila se llama **Notificaciones (en los ajustes del iPhone)**
 
 Por defecto, los mensajes directos, las alertas y los avisos de tu nodo aparecen en pantalla, las invitaciones a la malla y la notificación de servicio llegan sin sonido, y el resto suena. Android conserva lo que cambies en una categoría, y la aplicación no puede revertirlo.
 
-Las notificaciones de alerta reproducen un sonido de alarma. Para que también atraviesen No molestar, abre la categoría y permite que anule No molestar; es el paso que ofrece [Primeros pasos](onboarding#critical-alerts-permission) durante la configuración.
+Las notificaciones de alerta reproducen un sonido de alarma. Para que también atraviesen No molestar, abre la categoría y permite que anule No molestar; es el paso que ofrece [Primeros pasos](onboarding#permiso-de-alertas-críticas) durante la configuración.
 
 Los nodos nuevos comparten una sola notificación, que los cuenta y enumera los cinco más recientes. Alerta como máximo una vez cada 15 minutos, y se actualiza sin sonido entre medias.
 
-La notificación de servicio permanece en el panel de notificaciones mientras MT_SW está conectado en segundo plano. Muestra el estado de la conexión, y también el progreso mientras se ejecuta una actualización de firmware o un escaneo de preajustes. En Android 16 y posteriores puedes convertirla en una [notificación adaptativa](connections#adaptive-notifications) que muestra tu malla o un nodo en la barra de estado.
+La notificación de servicio permanece en el panel de notificaciones mientras MT_SW está conectado en segundo plano. Muestra el estado de la conexión, y también el progreso mientras se ejecuta una actualización de firmware o un escaneo de preajustes. En Android 16 y posteriores puedes convertirla en una [notificación adaptativa](connections#notificaciones-adaptativas) que muestra tu malla o un nodo en la barra de estado.
 
 En un televisor, la aplicación se desconecta de tu nodo cuando sales de ella, una vez terminada cualquier actualización de firmware o escaneo de preajustes, y se reconecta cuando la abres de nuevo.
 
-> ℹ️ **Nota:** La aplicación de escritorio no tiene categorías de notificación. Cambia las notificaciones desde sus propios ajustes, descritos en [Preferencias de notificación](desktop#notification-preferences).
+> ℹ️ **Nota:** La aplicación de escritorio no tiene categorías de notificación. Cambia las notificaciones desde sus propios ajustes, descritos en [Preferencias de notificación](desktop#preferencias-de-notificación).
 
 ## Cuándo te avisa un mensaje
 
@@ -67,7 +67,7 @@ Una notificación de mensaje tiene tres acciones:
 - **Marcar como leído** borra el contador de no leídos de la conversación y descarta la notificación.
 - **👍** reacciona al mensaje más reciente con un pulgar hacia arriba.
 
-En Android 11 y posteriores, una notificación de mensaje también puede abrirse como una burbuja flotante, descrita en [Burbujas de conversación](messages-and-channels#conversation-bubbles).
+En Android 11 y posteriores, una notificación de mensaje también puede abrirse como una burbuja flotante, descrita en [Burbujas de conversación](messages-and-channels#burbujas-de-conversación).
 
 ## En un reloj
 

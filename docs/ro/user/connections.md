@@ -36,7 +36,7 @@ Unele noduri vin cu un cod de conectare, tipărit pe o etichetă sau afișat pe 
 
 Un cod scanat care nu este un cod de conectare MT_SW sau care are o adresă pe care aplicația nu o poate folosi afișează mesajul „Acest cod nu este un cod de conectare mesh.” și nu conectează la nimic. O adresă de rețea are nevoie de un nume de gazdă, iar o adresă USB are nevoie de un nume de port. Un PIN din cod care nu are șase cifre între 100000 și 999999 (deci fără zero în față) este ignorat, iar asocierea îl va cere ca de obicei.
 
-Pentru a crea un cod de conectare pentru nodul la care sunteți conectat, atingeți **Imprimați eticheta** pe cardul conexiunii. Se tipărește o etichetă de conectare pe o imprimantă de etichete Niimbot D110 sau B1, la fel cum [un contact se tipărește ca insignă cu nume](nodes#printing-a-name-tag), cu numele nodului lângă cod, sub o bandă SCAN TO CONNECT, pe fiecare lungime de etichetă. Ultimul rând arată cum se conectează prin scanare (Bluetooth, Wi-Fi sau Ethernet, cu „PIN” când codul îl conține) și adaugă ID-ul nodului acolo unde încape; cardul pentru B1 are ID-ul nodului pe un rând separat. Butonul apare pe un telefon Android cu Bluetooth, pentru un nod conectat prin Bluetooth sau prin rețea; o conexiune USB nu are cod de distribuit.
+Pentru a crea un cod de conectare pentru nodul la care sunteți conectat, atingeți **Imprimați eticheta** pe cardul conexiunii. Se tipărește o etichetă de conectare pe o imprimantă de etichete Niimbot D110 sau B1, la fel cum [un contact se tipărește ca insignă cu nume](nodes#tipărirea-unei-etichete-cu-numele), cu numele nodului lângă cod, sub o bandă SCAN TO CONNECT, pe fiecare lungime de etichetă. Ultimul rând arată cum se conectează prin scanare (Bluetooth, Wi-Fi sau Ethernet, cu „PIN” când codul îl conține) și adaugă ID-ul nodului acolo unde încape; cardul pentru B1 are ID-ul nodului pe un rând separat. Butonul apare pe un telefon Android cu Bluetooth, pentru un nod conectat prin Bluetooth sau prin rețea; o conexiune USB nu are cod de distribuit.
 
 > 🔒 **Securitate:** Când nodul este conectat prin Bluetooth și se asociază cu un PIN fix de la 100000 la 999999, codul conține acest PIN, iar oricine scanează eticheta se poate asocia cu nodul. Dezactivați **Includeți PIN-ul de asociere** în fișa de tipărire pentru a tipări doar adresa. PIN-ul nu se tipărește niciodată ca text, iar aplicația nu îl setează și nu îl schimbă niciodată. Un nod conectat prin rețea sau unul care se asociază cu un PIN aleatoriu ori fără PIN primește un cod fără PIN.
 
@@ -184,7 +184,7 @@ Odată setată regiunea, fila vă avertizează și dacă nodul este doar de rece
 
 Aceste carduri apar doar pentru nodul la care sunteți conectat, când nu este în modul gestionat și când setările sale pot fi modificate.
 
-Pentru mai multe informații, consultați [Setări — Dispozitiv și utilizator](settings-radio-user#lora-config).
+Pentru mai multe informații, consultați [Setări — Dispozitiv și utilizator](settings-radio-user#configurația-lora).
 
 ### Mod transparent
 

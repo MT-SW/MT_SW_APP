@@ -36,7 +36,7 @@ Sommige nodes worden geleverd met een verbindingscode, gedrukt op een label of g
 
 Een gescande code die geen mesh-verbindingscode is, of een code met een adres dat de app niet kan gebruiken, toont "Die code is geen mesh-verbindingscode." en verbindt met niets. Een netwerkadres heeft een host nodig, en een USB-adres een poortnaam. Een pincode in de code die niet uit zes cijfers van 100000 tot 999999 bestaat (dus zonder voorloopnul), wordt genegeerd, en het koppelen vraagt er gewoon om zoals gebruikelijk.
 
-Om een verbindingscode te maken voor de node waarmee je bent verbonden, tik op **Label afdrukken** op de verbindingskaart. Het drukt een verbindingslabel af op een Niimbot D110- of B1-labelprinter, net zoals een [contact als naamkaartje wordt afgedrukt](nodes#printing-a-name-tag), met de namen van de node naast de code onder een band SCAN OM TE VERBINDEN op elke labelgrootte. De onderste regel zegt hoe scannen verbindt (Bluetooth, Wi-Fi of Ethernet, met "PIN" wanneer de code er een bevat) en voegt het node-ID toe waar het past; de kaart van een B1 heeft het node-ID op een eigen regel. De knop verschijnt op een Android-telefoon met Bluetooth, voor een node die via Bluetooth of het netwerk is verbonden; een USB-verbinding heeft geen code om te delen.
+Om een verbindingscode te maken voor de node waarmee je bent verbonden, tik op **Label afdrukken** op de verbindingskaart. Het drukt een verbindingslabel af op een Niimbot D110- of B1-labelprinter, net zoals een [contact als naamkaartje wordt afgedrukt](nodes#een-naamlabel-afdrukken), met de namen van de node naast de code onder een band SCAN OM TE VERBINDEN op elke labelgrootte. De onderste regel zegt hoe scannen verbindt (Bluetooth, Wi-Fi of Ethernet, met "PIN" wanneer de code er een bevat) en voegt het node-ID toe waar het past; de kaart van een B1 heeft het node-ID op een eigen regel. De knop verschijnt op een Android-telefoon met Bluetooth, voor een node die via Bluetooth of het netwerk is verbonden; een USB-verbinding heeft geen code om te delen.
 
 > 🔒 **Beveiliging:** Wanneer de node via Bluetooth is verbonden en koppelt met een vaste pincode van 100000 tot 999999, bevat de code die PIN, en wie het label scant, kan met de node koppelen. Zet **Koppelpincode meenemen** in het afdrukvenster uit om alleen het adres af te drukken. De PIN wordt nooit als tekst afgedrukt, en de app stelt de PIN nooit in of wijzigt hem. Een node die via het netwerk is verbonden, of een node die met een willekeurige PIN of zonder PIN koppelt, krijgt een code zonder PIN.
 
@@ -176,7 +176,7 @@ Een node verlaat de fabriek zonder ingestelde LoRa-regio, en zendt niet totdat j
 1. **Regio.** Zoek in de lijst naar de regio waarin je bent. De app stelt de regio voor die past bij je taal- en regio-instellingen; bevestig hem of kies een andere. **Volgende** blijft niet beschikbaar totdat er een regio is gekozen.
 2. **Preset.** De modem-preset bepaalt het bereik en de snelheid van het mesh, en iedereen in een mesh gebruikt dezelfde. **Opslaan** schrijft de regio en de preset samen weg. Op firmware ouder dan 2.8 herstart de node na het opslaan, en gaat de installatie verder zodra hij opnieuw verbinding maakt.
 3. **Naam.** Voer de namen in die andere mensen zien in hun nodelijsten en op hun kaarten. Op firmware die het aanbiedt, heeft de pagina ook een **Statusbericht**. **Opslaan** schrijft de namen weg, en **Overslaan** gaat verder zonder op te slaan. Vergunde operators slaan deze pagina over.
-4. **Mesh in de buurt.** Op een node met de module [Mesh-baken](discovery#mesh-beacon) zet je **Naar bakens luisteren** aan om uitnodigingen van meshes in de buurt te ontvangen, en tik daarna op **Deelnemen** of **Kanaal toevoegen** bij een mesh die je hebt gehoord.
+4. **Mesh in de buurt.** Op een node met de module [Mesh-baken](discovery#mesh-baken) zet je **Naar bakens luisteren** aan om uitnodigingen van meshes in de buurt te ontvangen, en tik daarna op **Deelnemen** of **Kanaal toevoegen** bij een mesh die je hebt gehoord.
 
 De installatie schrijft alleen naar de node waarmee je verbonden bent, en alleen zolang die verbinding standhoudt. Als je de installatie sluit, opent de app hem voor die node niet opnieuw uit zichzelf. Zodra de regio is ingesteld, wordt de kaart niet meer getoond. Het scherm **Instellingen** heeft een rij voor je eigen node die **Radio instellen** leest zolang de regio niet is ingesteld en daarna **Radio-instellingen bewerken**.
 
@@ -184,7 +184,7 @@ Zodra de regio is ingesteld, waarschuwt het tabblad je ook als de node alleen ka
 
 Deze kaarten verschijnen alleen voor de node waarmee je bent verbonden wanneer die niet in de beheerde modus staat en zijn instellingen schrijfbaar zijn.
 
-Voor meer informatie, zie [Instellingen — Radio & gebruiker](settings-radio-user#lora-config).
+Voor meer informatie, zie [Instellingen — Radio & gebruiker](settings-radio-user#lora-configuratie).
 
 ### Transparante modus
 

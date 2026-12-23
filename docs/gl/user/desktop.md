@@ -144,7 +144,7 @@ Requisitos:
 ## Limitacións coñecidas
 
 - Os paquetes de mapa base sen conexión e os arquivos locais `.mbtiles` non están dispoñibles no escritorio. O terreo sen conexión si —consulta [Mapa e puntos de referencia](map-and-waypoints).
-- A importación de capas `.kml`/`.kmz`/GeoJSON funciona —consulta [Mapa e puntos de referencia](map-and-waypoints#map-layers). As fontes de teselas de rede propias tamén funcionan —consulta [Mapa e puntos de referencia](map-and-waypoints#adding-your-own-tile-source)
+- A importación de capas `.kml`/`.kmz`/GeoJSON funciona —consulta [Mapa e puntos de referencia](map-and-waypoints#capas-do-mapa). As fontes de teselas de rede propias tamén funcionan —consulta [Mapa e puntos de referencia](map-and-waypoints#engadir-a-túa-propia-fonte-de-teselas)
 - O proceso de mantemento por USB —borrado de fábrica e actualización do cargador de arranque para nRF52/RP2040— é só de Android, e a aplicación de escritorio non o ofrece. Usa en cambio o [Web Flasher](https://flasher.meshtastic.org)
 - Algunhas funcións específicas de Android (widgets, canles de notificación concretas) non están dispoñibles
 - O rendemento pode variar en hardware de baixas prestacións que execute Compose Desktop. A aplicación pode usar ata o 90 % da RAM da máquina para o seu montón (o modelo do asistente e os mapas precisan espazo); a JVM só toma o que realmente usa

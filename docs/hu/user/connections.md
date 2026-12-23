@@ -36,7 +36,7 @@ Egyes csomópontok csatlakozási kóddal érkeznek, amely egy címkén van nyomt
 
 A beolvasott kód, ha nem mesh csatlakozási kód, vagy olyan címet tartalmaz, amelyet az alkalmazás nem tud használni, ezt írja ki: „Ez a kód nem mesh csatlakozási kód.”, és nem csatlakozik semmihez. Hálózati címhez kell a gazdagép, USB-címhez pedig a portnév. Az a PIN-kód a kódban, amely nem hatjegyű szám 100000 és 999999 között (így nem kezdődhet nullával), figyelmen kívül marad, és a párosítás a szokásos módon kéri majd.
 
-Ha csatlakozási kódot szeretnél készíteni a csatlakoztatott csomóponthoz, koppints a kapcsolatkártyán a **Címke nyomtatása** gombra. Niimbot D110 vagy B1 címkenyomtatón csatlakozási címkét nyomtat, ugyanúgy, ahogy a [kontakt névcímkeként nyomtatódik](nodes#printing-a-name-tag), a kód mellett a csomópont neveivel, minden címkehosszon a SCAN TO CONNECT (olvasd be a csatlakozáshoz) sávban. Az alsó sor megmondja, hogyan csatlakozik a beolvasás (Bluetooth, Wi-Fi vagy Ethernet, és ha a kód tartalmaz PIN-kódot, a „PIN” szóval), és ahol elfér, hozzáadja a csomópont azonosítóját; a B1 kártyáján a csomópont azonosítója külön sorban áll. A gomb Bluetooth-os Android telefonon jelenik meg, Bluetoothon vagy hálózaton csatlakoztatott csomóponthoz; USB-kapcsolathoz nincs megosztható kód.
+Ha csatlakozási kódot szeretnél készíteni a csatlakoztatott csomóponthoz, koppints a kapcsolatkártyán a **Címke nyomtatása** gombra. Niimbot D110 vagy B1 címkenyomtatón csatlakozási címkét nyomtat, ugyanúgy, ahogy a [kontakt névcímkeként nyomtatódik](nodes#névkártya-nyomtatása), a kód mellett a csomópont neveivel, minden címkehosszon a SCAN TO CONNECT (olvasd be a csatlakozáshoz) sávban. Az alsó sor megmondja, hogyan csatlakozik a beolvasás (Bluetooth, Wi-Fi vagy Ethernet, és ha a kód tartalmaz PIN-kódot, a „PIN” szóval), és ahol elfér, hozzáadja a csomópont azonosítóját; a B1 kártyáján a csomópont azonosítója külön sorban áll. A gomb Bluetooth-os Android telefonon jelenik meg, Bluetoothon vagy hálózaton csatlakoztatott csomóponthoz; USB-kapcsolathoz nincs megosztható kód.
 
 > 🔒 **Biztonság:** Ha a csomópont Bluetoothon van csatlakoztatva, és rögzített, 100000 és 999999 közötti PIN-kóddal párosít, a kód tartalmazza ezt a PIN-kódot, és bárki, aki beolvassa a címkét, párosíthat a csomóponttal. A nyomtatási lapon kapcsold ki az **PIN-kód nyomtatása** lehetőséget, ha csak a címet akarod kinyomtatni. A PIN-kódot sosem nyomtatjuk ki szövegként, és az alkalmazás sosem állítja be és nem változtatja meg. Hálózaton csatlakoztatott csomóponthoz, vagy olyanhoz, amely véletlen PIN-kóddal vagy PIN-kód nélkül párosít, PIN-kód nélküli kód készül.
 
@@ -184,7 +184,7 @@ Ha a régió be van állítva, a fül akkor is figyelmeztet, ha a csomópont csa
 
 Ezek a kártyák csak azon csomópontnál jelennek meg, amelyhez éppen csatlakozol, ha az nincs felügyelt módban, és a beállításai írhatók.
 
-További információ: [Beállítások — Eszköz és felhasználó](settings-radio-user#lora-config).
+További információ: [Beállítások — Eszköz és felhasználó](settings-radio-user#lora-konfiguráció).
 
 ### Átlátszó mód
 

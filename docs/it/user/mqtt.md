@@ -44,7 +44,7 @@ Un nodo gateway con accesso a internet (Wi-Fi o Ethernet) pubblica i messaggi de
 | **Nome utente** | Autenticazione al broker | meshdev |
 | **Password** | Autenticazione al broker | large4cats |
 | **Cifratura abilitata** | I pacchetti pubblicati restano cifrati con la chiave del canale | Abilitata |
-| **Output JSON abilitato** | Mostrato solo per un nodo con firmware precedente alla 2.8, o finché l'impostazione è ancora attiva. Vedi [Formati dei messaggi](#message-formats) | Disabilitato |
+| **Output JSON abilitato** | Mostrato solo per un nodo con firmware precedente alla 2.8, o finché l'impostazione è ancora attiva. Vedi [Formati dei messaggi](#formati-dei-messaggi) | Disabilitato |
 | **TLS abilitato** | Connessione sicura al broker | Disabilitato |
 | **Topic radice** | Topic di base per i messaggi. Sono accettate le lettere di qualsiasi alfabeto. Un campo vuoto usa il valore predefinito del firmware | `msh`, che il nodo riscrive come `msh/<REGIONE>` quando imposti una regione mentre usa il broker pubblico |
 | **Proxy client MQTT** | Inoltra MQTT tramite l'app collegata | Disabilitato |

@@ -39,15 +39,15 @@ Na iPhone/iPad sa tento riadok volá **Upozornenia (v nastaveniach iPhone)** a o
 
 Predvolene sa priame správy, výstrahy a oznámenia z vášho uzla zobrazia na obrazovke, pozvánky do siete a servisné upozornenie prichádzajú bez zvuku a ostatné vydávajú zvuk. Systém Android si zapamätá, čo zmeníte pri kategórii, a aplikácia to nemôže vrátiť späť.
 
-Upozornenia na výstrahy prehrávajú alarmový zvuk. Ak ich chcete prepustiť aj cez režim Nerušiť, otvorte kategóriu a povoľte jej obchádzať režim Nerušiť. Tento krok ponúka [Začíname](onboarding#critical-alerts-permission) pri prvom nastavení.
+Upozornenia na výstrahy prehrávajú alarmový zvuk. Ak ich chcete prepustiť aj cez režim Nerušiť, otvorte kategóriu a povoľte jej obchádzať režim Nerušiť. Tento krok ponúka [Začíname](onboarding#oprávnenie-kritických-upozornení) pri prvom nastavení.
 
 Nové uzly zdieľajú jedno upozornenie, ktoré ich počíta a vypíše najnovších päť. Upozorní najviac raz za 15 minút a medzitým sa aktualizuje bez zvuku.
 
-Servisné upozornenie zostáva v paneli oznámení, kým je MT_SW pripojený na pozadí. Zobrazuje stav pripojenia a tiež priebeh počas aktualizácie firmvéru alebo hľadania predvolieb. Na Androide 16 a novšom z neho môžete urobiť [prispôsobivé upozornenie](connections#adaptive-notifications), ktoré zobrazí vašu sieť alebo jeden uzol v stavovom riadku.
+Servisné upozornenie zostáva v paneli oznámení, kým je MT_SW pripojený na pozadí. Zobrazuje stav pripojenia a tiež priebeh počas aktualizácie firmvéru alebo hľadania predvolieb. Na Androide 16 a novšom z neho môžete urobiť [prispôsobivé upozornenie](connections#adaptívne-upozornenia), ktoré zobrazí vašu sieť alebo jeden uzol v stavovom riadku.
 
 Na televízore sa aplikácia po opustení odpojí od vášho uzla, keď sa dokončí aktualizácia firmvéru alebo hľadanie predvolieb, a pri opätovnom otvorení sa znovu pripojí.
 
-> ℹ️ **Poznámka:** Aplikácia pre počítač nemá kategórie upozornení. Upozornenia zapína a vypína vo vlastnom nastavení, ktoré je opísané v [Predvoľby upozornení](desktop#notification-preferences).
+> ℹ️ **Poznámka:** Aplikácia pre počítač nemá kategórie upozornení. Upozornenia zapína a vypína vo vlastnom nastavení, ktoré je opísané v [Predvoľby upozornení](desktop#nastavenia-upozornení).
 
 ## Kedy vás správa upozorní
 
@@ -67,7 +67,7 @@ Upozornenie na správu má tri akcie:
 - **Označiť ako prečítané** zruší počet neprečítaných v konverzácii a upozornenie zatvorí.
 - **👍** dá najnovšej správe palec nahor.
 
-Na Androide 11 a novšom sa upozornenie na správu môže otvoriť ako plávajúca **bublina**, ktorá je opísaná v [Bubliny konverzácií](messages-and-channels#conversation-bubbles).
+Na Androide 11 a novšom sa upozornenie na správu môže otvoriť ako plávajúca **bublina**, ktorá je opísaná v [Bubliny konverzácií](messages-and-channels#bubliny-konverzácií).
 
 ## Na hodinkách
 

@@ -17,7 +17,7 @@ När något beter sig fel är appens felsökningsloggar det enskilt mest använd
 
 Öppna **Felsökningspanelen** under **Inställningar → Avancerat → Felsökningspanel**.
 
-Om du skapar ett ärende, exportera dina loggar (se [Exportera](#exporting)) och bifoga `.txt`-filen till din rapport: rapportera MT_SW-fel via **Inställningar → Rapportera fel eller idé** (vår Discord, grupper och meshet); bara när felet även uppstår i den ursprungliga appen kan du rapportera det i [Meshtastic-Androids ärendelista](https://github.com/meshtastic/Meshtastic-Android/issues). En loggfångst som täcker ögonblicket då problemet uppstod gör att "det fungerar inte" blir något en utvecklare faktiskt kan spåra.
+Om du skapar ett ärende, exportera dina loggar (se [Exportera](#exportera)) och bifoga `.txt`-filen till din rapport: rapportera MT_SW-fel via **Inställningar → Rapportera fel eller idé** (vår Discord, grupper och meshet); bara när felet även uppstår i den ursprungliga appen kan du rapportera det i [Meshtastic-Androids ärendelista](https://github.com/meshtastic/Meshtastic-Android/issues). En loggfångst som täcker ögonblicket då problemet uppstod gör att "det fungerar inte" blir något en utvecklare faktiskt kan spåra.
 
 ## De två flikarna
 
@@ -26,7 +26,7 @@ Felsökningspanelen har fyra flikar (**Enhetsloggar** är ett tillägg från MT_
 - **Paket** — den avkodade meshtrafiken som din nod har skickat och tagit emot (meddelanden på protokollnivå). Användbart för att diagnostisera mesh- och routingbeteende.
 - **Applogg** — appens egen diagnostiska logg (Android *logcat*), inklusive varningar, fel och stackspårningar från appen själv. Det är oftast vad en felrapport behöver.
 - **Enhetsloggar** — direkta loggar som skickas av radion själv (samma som på dess seriella port), med sökning, nivåfärger och export. Aktivera "Felsökningsloggar" i enhetens säkerhetsinställningar först. Via Bluetooth fungerar det med alla firmwareversioner; via Wi-Fi och USB bara med MT_SW-firmware.
-- **Spegel** — en direktvy av den anslutna nodens skärm med fjärrkontroll; se [Spegel](#mirror).
+- **Spegel** — en direktvy av den anslutna nodens skärm med fjärrkontroll; se [Spegel](#spegel).
 
 Flikarna **Paket** och **Applogg** har var sin exportknapp och skapar var sin fil, så du kan hämta den som är relevant — eller båda.
 

@@ -249,7 +249,7 @@ Conta le persone usando le richieste di probe Wi-Fi e BLE. Conta i dispositivi v
 ### Modulo Messaggio di stato
 
 Il messaggio di stato non ha una schermata del modulo. Si modifica insieme al resto dell'identità del nodo, in
-[Impostazioni — Radio e utente](settings-radio-user#user-profile).
+[Impostazioni — Radio e utente](settings-radio-user#profilo-utente).
 
 ### Modulo Faro mesh
 

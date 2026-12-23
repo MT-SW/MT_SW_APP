@@ -20,7 +20,7 @@ Zaslon Vozlišča prikazuje vsa vozlišča, vidna v vaši mesh mreži.
 ## Seznam vozlišč
 
 Seznam vozlišč prikazuje vsa vozlišča, ki jih je vaše vozlišče slišalo, vključno z:
-- **Ime vozlišča** — dolgo ime vozlišča ali prikazno ime, ki ste ga dodelili (glejte [Prikazna imena](#display-names))
+- **Ime vozlišča** — dolgo ime vozlišča ali prikazno ime, ki ste ga dodelili (glejte [Prikazna imena](#prikazna-imena))
 - **Kratko ime** — 4-znakovni identifikator
 - **Kakovost signala** — SNR, RSSI in beseda o kakovosti, prikazano samo za vozlišča, ki jih je vaše vozlišče slišalo neposredno. V postavitvi Celotno tu vozlišče, dosegljivo preko releja, prikaže število skokov; vozlišče, slišano samo prek MQTT, ne prikaže ničesar
 - **Nazadnje slišano** — čas od zadnje komunikacije
@@ -155,12 +155,12 @@ Na seznamu vozlišč lahko:
 - **Tapnete** vozlišče, da odprete njegovo stran s podrobnostmi
 - **Dolgo pritisnete** za hitra dejanja:
   - **Sporočilo**, da odprete neposredno sporočilo
-  - **Nastavi prikazno ime**, da vozlišču dodelite [lokalno ime](#display-names)
+  - **Nastavi prikazno ime**, da vozlišču dodelite [lokalno ime](#prikazna-imena)
   - **Dodaj med priljubljene** ali **Odstrani iz priljubljenih**
   - **Izklopi obvestila** ali **Vklopi obvestila**, prikazano samo, ko je vaše vozlišče poročalo firmware 2.7.18 ali novejši
   - **Sledi poti**, ki se glasi **Sledi poti čez** *N* **s** in je za 10 sekund onemogočen po vsaki zahtevi za sledenje poti
   - **Odpri kompas**, za vozlišče s položajem
-  - **Odpri mesh pogled**, za vozlišče s položajem na telefonu, ki podpira [pogled AR mesh](map-and-waypoints#ar-mesh-view)
+  - **Odpri mesh pogled**, za vozlišče s položajem na telefonu, ki podpira [pogled AR mesh](map-and-waypoints#pogled-mreže-v-ar)
   - **Prezri** ali **Odstrani iz prezrtih**
   - **Odstrani**
 
@@ -170,7 +170,7 @@ Medtem ko je vozlišče prezrto, so dejanja priljubljeno, sporočilo, sledenje p
 
 - **Posodobi stanje** odpre zaslon Uporabnik z kazalcem že v polju Sporočilo stanja. Potrebuje firmware 2.7.20 ali novejši z vključenim modulom Sporočilo stanja. Za samo polje glejte [Nastavitve — Radio in uporabnik](settings-radio-user).
 - **Uredi ime** odpre [Nastavitve — Radio in uporabnik](settings-radio-user), kjer spremenite ime, ki ga vaše vozlišče oddaja vsem.
-- **Deli stik** odpre [pogovorno okno stika](#sharing-a-contact), na firmwareu 2.6.8 ali novejšem.
+- **Deli stik** odpre [pogovorno okno stika](#deljenje-stika), na firmwareu 2.6.8 ali novejšem.
 
 ## Deljenje stika
 

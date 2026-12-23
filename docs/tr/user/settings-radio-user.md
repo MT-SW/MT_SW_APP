@@ -48,7 +48,7 @@ Ayarlar standart tercih denetimlerini kullanır — açılır listeler, anahtarl
 | Ayar | Açıklama | Varsayılan |
 |---------|-------------|---------|
 | Lisanslı amatör radyo (Ham) | Amatör radyo lisansınız varsa açın. Açmak bir onay penceresinin arkasında bekletilir, çünkü lisanslı mod kanal şifreleme anahtarlarını kaldırır ve tüm trafiği şifresiz gönderir. Paket imzalayan firmware'de özet, imzalı NodeInfo'nun çağrı işaretinizi düğüm anahtarınıza bağladığını, ama lisansa sahip olduğunuzu kanıtlamadığını ekler; imzalama değişiklikleri algılar, ama trafiği özel yapmaz ve tekrar saldırısını durdurmaz. Kendi düğümünüzde **Uzun ad** alanının adını **Çağrı işareti** olarak değiştirir (en fazla 7 karakter) ve çağrı işaretine eklenen, isteğe bağlı ayrı bir **Uzun ad** alanı ekler. Uzaktan yönetimde alan **Uzun ad** olarak kalır | Kapalı |
-| Uzun ad | Düğümünüzün yayınladığı ad. Firmware 2.8 ya da daha yenisinde 24 bayt, daha eski firmware'de 39 bayt. Başka bir düğümü yalnızca bu cihazda yeniden adlandırmak için bkz. [Görünen adlar](nodes#display-names) | Firmware tarafından ayarlanır |
+| Uzun ad | Düğümünüzün yayınladığı ad. Firmware 2.8 ya da daha yenisinde 24 bayt, daha eski firmware'de 39 bayt. Başka bir düğümü yalnızca bu cihazda yeniden adlandırmak için bkz. [Görünen adlar](nodes#görünen-adlar) | Firmware tarafından ayarlanır |
 | Kısa ad | En fazla dört karakter | Firmware tarafından ayarlanır |
 | Durum mesajı | Diğer düğümlerin yanınızda gösterdiği kısa, herkese açık serbest metin durumu; en fazla 80 bayt, alandaki **✕** ile temizlenir. Düğüm, siz değiştirdiğinizde ve sonra her 12 saatte bir bunu ağa yayınlar. Firmware 2.7.20 ya da daha yeni gerektirir; daha eski sürümlerde yoktur | Boş |
 | Mesaj alınamaz | Düğümü izlenmeyen ya da altyapı olarak işaretler; kimsenin mesaj göndermeye çalışmaması gereken bir düğüm. Bu uygulama, düğüm listesinde bunu bir simgeyle gösterir. Değiştirmek için firmware 2.6.9 ya da daha yeni gerekir | Kapalı |
@@ -96,13 +96,13 @@ ve bağlı olmayan düğümde kısayol yoktur — alanın kendisi hâlâ giriş 
 | MQTT'ye izin ver | Ağ geçitlerinin paketlerinizi MQTT'ye iletmesine izin verir | Kapalı |
 | Görev döngüsünü geçersiz kıl | Bölgenin görev döngüsü sınırını yok sayar. Çoğu bölgede yasaktır; yalnızca lisansınızın izin verdiği yerlerde açın | Kapalı |
 | PA fanı devre dışı | Güç amplifikatörü fanını kapatır. Yalnızca fanı olan donanımda görünür | Kapalı |
-| Önayarlar | Hız ve menzil dengesi, **Uzun Menzil - Hızlı** gibi tam adlarıyla listelenir. Bkz. [Modem önayarları](#modem-presets) | Long Fast. Firmware 2.8 ya da daha yeni bir düğüm ilk kez Amerika Birleşik Devletleri bölgesine ayarlandığında uygulama Long Turbo seçer |
+| Önayarlar | Hız ve menzil dengesi, **Uzun Menzil - Hızlı** gibi tam adlarıyla listelenir. Bkz. [Modem önayarları](#modem-önayarları) | Long Fast. Firmware 2.8 ya da daha yeni bir düğüm ilk kez Amerika Birleşik Devletleri bölgesine ayarlandığında uygulama Long Turbo seçer |
 | Bölge | Frekans bantları için düzenleyici bölge. İletmeden önce bunu ayarlamanız gerekir. Firmware 2.8 ya da daha yenisinde ilk ayarlanan bölge düğümün kimlik anahtarını da oluşturur ve ona yeni bir düğüm numarası verir | Ayarlanmadı (yapılandırılmalı) |
 | RX yükseltilmiş kazanç | SX126x radyolarında ekstra alım kazancı; biraz akım harcar | Açık |
 | Yayılma faktörü | Yalnızca elle modda: 5 ile 12 arası. Yükseldikçe daha uzağa yayılır ama daha yavaştır. SX127x (RF95) radyolarda firmware 5 ya da 6'yı kabul etmez ve bunların yerine 11 kullanır | Önayardan |
 | İletim etkin | Bunu kapatmak düğümü yalnızca alıcı yapar | Açık |
 | İletim gücü | dBm cinsinden. 0, bölge için yasal en yüksek gücü kullanır; çoğu düğüm için uygundur | 0 (bölge maksimumu) |
-| Şeffaf mod | Düğümü, meshtasticd gibi başka bir program için ham bir LoRa modemine çevirir. Açmadan önce uygulama onay ister, çünkü açıkken mesajlaşma, konumlar, düğüm güncellemeleri ve uzaktan yönetim uygulamadan çalışmaz. Bunu yalnızca bağlı olduğunuz düğümde değiştirebilirsiniz; bunu açık tutan uzak bir düğüm salt okunur gösterilir, çünkü uzaktan yönetim şeffaf moddaki bir düğüme ulaşamaz. Bunu desteklemeyen firmware ayarı yok sayar ve kayıt bunu söyler. Bkz. [Şeffaf mod](connections#transparent-mode) | Kapalı |
+| Şeffaf mod | Düğümü, meshtasticd gibi başka bir program için ham bir LoRa modemine çevirir. Açmadan önce uygulama onay ister, çünkü açıkken mesajlaşma, konumlar, düğüm güncellemeleri ve uzaktan yönetim uygulamadan çalışmaz. Bunu yalnızca bağlı olduğunuz düğümde değiştirebilirsiniz; bunu açık tutan uzak bir düğüm salt okunur gösterilir, çünkü uzaktan yönetim şeffaf moddaki bir düğüme ulaşamaz. Bunu desteklemeyen firmware ayarı yok sayar ve kayıt bunu söyler. Bkz. [Şeffaf mod](connections#şeffaf-mod) | Kapalı |
 | Önayar kullan | Kapatırsanız **Yayılma faktörü**, **Kodlama oranı** ve **Bant genişliği** modem önayarından alınmak yerine elle ayarlanır | Açık |
 
 Önayar listesi de bölgenizin yasal olarak izin verdiklerine göre süzülür; bu yüzden bir bölgede izinli bir
@@ -158,7 +158,7 @@ Modem önayarı, **menzil** ile **veri hızı** arasındaki temel dengeyi kontro
 
 Aynı kanaldaki tüm düğümler aynı modem önayarını kullanmalıdır. Uyumsuz önayarlı düğümler aynı frekansı ve şifreleme anahtarını paylaşsalar bile birbirleriyle iletişim kuramaz.
 
-[Modem önayarları](#modem-presets) tablosundaki menzil tahminleri düz arazi ve mütevazı antenler varsayar. Yükseklik avantajı (tepe, çatı) etkin menzili büyük ölçüde artırır. Yüksekte yerleştirilmiş, Long Fast kullanan iyi bir Yönlendirici, yerde duran ve Long Slow kullanan bir düğümden genellikle daha iyi performans gösterir.
+[Modem önayarları](#modem-önayarları) tablosundaki menzil tahminleri düz arazi ve mütevazı antenler varsayar. Yükseklik avantajı (tepe, çatı) etkin menzili büyük ölçüde artırır. Yüksekte yerleştirilmiş, Long Fast kullanan iyi bir Yönlendirici, yerde duran ve Long Slow kullanan bir düğümden genellikle daha iyi performans gösterir.
 
 ## Ekran yapılandırması
 

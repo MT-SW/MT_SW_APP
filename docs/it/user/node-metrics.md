@@ -194,7 +194,7 @@ Il pulsante del grafico sulla riga **Posizione** apre la cronologia delle posizi
 
 ## Informazioni sui vicini
 
-Mostra quali nodi un dato nodo può sentire direttamente, utile per capire la topologia della mesh. La riga **Informazioni sui vicini** compare quando l'elenco dei vicini di quel nodo è arrivato all'app, oppure mentre il modulo è attivo per il tuo nodo collegato. Il suo registro traccia il numero di vicini e l'SNR medio di ogni rapporto, ed elenca ogni rapporto e ogni richiesta rimasta senza risposta. Vedi [Discovery della mesh locale](discovery#neighbor-info) per attivare il modulo.
+Mostra quali nodi un dato nodo può sentire direttamente, utile per capire la topologia della mesh. La riga **Informazioni sui vicini** compare quando l'elenco dei vicini di quel nodo è arrivato all'app, oppure mentre il modulo è attivo per il tuo nodo collegato. Il suo registro traccia il numero di vicini e l'SNR medio di ogni rapporto, ed elenca ogni rapporto e ogni richiesta rimasta senza risposta. Vedi [Discovery della mesh locale](discovery#informazioni-sui-vicini) per attivare il modulo.
 
 ## Metriche dell'host
 

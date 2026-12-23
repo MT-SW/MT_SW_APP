@@ -48,7 +48,7 @@ En **Axustes → Usuario**. A pantalla tamén mostra o **ID do nodo** e o **Mode
 | Axuste | Descrición | Predeterminado |
 |---------|-------------|---------|
 | Radioafeccionado con licenza (Ham) | Actívao se tes unha licenza de radioafeccionado. Activalo pasa por un diálogo de confirmación, porque o modo con licenza quita as claves de cifrado do canal e envía todo o tráfico en texto plano. No firmware que asina paquetes, o resumo engade que un NodeInfo asinado vincula o teu indicativo á clave do teu nodo sen demostrar que tes a licenza, e que a asinatura detecta cambios pero non fai o tráfico privado nin evita a repetición. No teu propio nodo, entón, cambia o nome de **Nome longo** a **Indicativo** (ata 7 caracteres) e engade un **Nome longo** aparte e opcional que se achega ao indicativo. Na administración remota o campo segue como **Nome longo** | Desactivado |
-| Nome longo | O nome que emite o teu nodo. Ata 24 bytes no firmware 2.8 ou posterior, e 39 no firmware máis antigo. Para renomear outro nodo só neste dispositivo, ver [Nomes visibles](nodes#display-names) | Definido polo firmware |
+| Nome longo | O nome que emite o teu nodo. Ata 24 bytes no firmware 2.8 ou posterior, e 39 no firmware máis antigo. Para renomear outro nodo só neste dispositivo, ver [Nomes visibles](nodes#nomes-visibles) | Definido polo firmware |
 | Nome curto | Ata catro caracteres | Definido polo firmware |
 | Mensaxe de estado | Un estado breve e público en texto libre que os outros nodos mostran xunto ao teu, ata 80 bytes, borrado co **✕** do campo. O nodo emíteo pola malla cando o cambias e de novo cada 12 horas. Necesita firmware 2.7.20 ou posterior, e en caso contrario non aparece | Baleiro |
 | Non mensaxeable | Marca o nodo como non vixiado ou de infraestrutura, un ao que ninguén debería tentar enviar mensaxes. Esta aplicación mostrao cunha icona na lista de nodos. Para cambialo fai falta firmware 2.6.9 ou posterior | Desactivado |
@@ -96,13 +96,13 @@ En **Axustes → LoRa**. Estes axustes deciden onde e como emite o nodo. A rexi�
 | Permitir MQTT | Permite que os teus paquetes sexan reenviados a MQTT polas pasarelas | Desactivado |
 | Anular o ciclo de traballo | Ignora o límite de ciclo de traballo da rexión. Ilegal na maioría das rexións; actívao só onde a túa licenza o permita | Desactivado |
 | Ventilador do amplificador desactivado | Apaga o ventilador do amplificador de potencia. Móstrase só no hardware que o ten | Desactivado |
-| Presets | Compromiso entre velocidade e alcance, listados co nome completo, por exemplo **Long Range - Fast**. Ver [Presets do módem](#modem-presets) | Long Fast. Cando un nodo con firmware 2.8 ou posterior se fixa por primeira vez na rexión Estados Unidos, a aplicación escolle Long Turbo |
+| Presets | Compromiso entre velocidade e alcance, listados co nome completo, por exemplo **Long Range - Fast**. Ver [Presets do módem](#presets-do-módem) | Long Fast. Cando un nodo con firmware 2.8 ou posterior se fixa por primeira vez na rexión Estados Unidos, a aplicación escolle Long Turbo |
 | Rexión | Rexión regulatoria para as bandas de frecuencia. Debes definila antes de emitir. No firmware 2.8 ou posterior, a primeira rexión definida tamén crea a clave de identidade do nodo e lle dá un novo número de nodo | Sen definir (hai que configurala) |
 | Ganancia de recepción reforzada | Ganancia extra de recepción nos radios SX126x; consume un pouco de corrente | Activado |
 | Factor de dispersión | Só modo manual: de 5 a 12. Máis alto dispersa máis lonxe pero máis lento. Nos radios SX127x (RF95) o firmware non acepta 5 nin 6 e usa 11 no seu lugar | Segundo o preset |
 | Emisión activada | Desactivalo fai que o nodo só reciba | Activado |
 | Potencia de emisión | En dBm. 0 usa a potencia máis alta legal para a rexión, que convén á maioría dos nodos | 0 (máximo da rexión) |
-| Modo transparente | Converte o nodo nun módem LoRa en bruto para outro programa, como meshtasticd. A aplicación pídeche confirmación antes de activalo, porque a mensaxería, as posicións, as actualizacións de nodos e a administración remota deixan de funcionar desde a aplicación mentres está activo. Só o podes cambiar no nodo ao que estás conectado; un nodo remoto que o ten activado móstrao só de lectura, porque a administración remota non chega a un nodo en modo transparente. O firmware que non o admite ignora o axuste, e o gardado indícao. Ver [Modo transparente](connections#transparent-mode) | Desactivado |
+| Modo transparente | Converte o nodo nun módem LoRa en bruto para outro programa, como meshtasticd. A aplicación pídeche confirmación antes de activalo, porque a mensaxería, as posicións, as actualizacións de nodos e a administración remota deixan de funcionar desde a aplicación mentres está activo. Só o podes cambiar no nodo ao que estás conectado; un nodo remoto que o ten activado móstrao só de lectura, porque a administración remota non chega a un nodo en modo transparente. O firmware que non o admite ignora o axuste, e o gardado indícao. Ver [Modo transparente](connections#modo-transparente) | Desactivado |
 | Usar preset | Desactivalo para fixar o **Factor de dispersión**, a **Taxa de codificación** e o **Ancho de banda** a man, en vez de tomalos do preset do módem | Activado |
 
 A lista de presets tamén se filtra segundo o que a túa rexión permite legalmente, así que un
@@ -158,7 +158,7 @@ O preset do módem controla o compromiso fundamental entre **alcance** e **taxa 
 
 Todos os nodos do mesmo canal deben usar o mesmo preset do módem. Os nodos con presets distintos non se poden comunicar aínda que compartan a mesma frecuencia e a mesma clave de cifrado.
 
-As estimacións de alcance da táboa de [Presets do módem](#modem-presets) supoñen terreo plano e antenas modestas. A vantaxe de altitude (outeiro, tellado) aumenta moito o alcance efectivo. Un Router ben colocado con Long Fast adoita superar a un nodo a nivel do chan con Long Slow.
+As estimacións de alcance da táboa de [Presets do módem](#presets-do-módem) supoñen terreo plano e antenas modestas. A vantaxe de altitude (outeiro, tellado) aumenta moito o alcance efectivo. Un Router ben colocado con Long Fast adoita superar a un nodo a nivel do chan con Long Slow.
 
 ## Configuración da pantalla
 

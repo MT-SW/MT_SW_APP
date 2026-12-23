@@ -36,7 +36,7 @@ Noen noder leveres med en tilkoblingskode, skrevet på en etikett eller vist på
 
 En skannet kode som ikke er en mesh-tilkoblingskode, eller en kode med en adresse appen ikke kan bruke, viser «Den koden er ikke en mesh-tilkoblingskode.» og kobler til ingenting. En nettverksadresse må ha en vert, og en USB-adresse må ha et portnavn. En PIN-kode i koden som ikke er seks siffer fra 100000 til 999999 (så ingen ledende null), ignoreres, og paringen spør om den som vanlig.
 
-For å lage en tilkoblingskode for noden du er tilkoblet, trykk på **Skriv ut etikett** på tilkoblingskortet. Den skriver ut en tilkoblingsetikett på en Niimbot D110- eller B1-etikettskriver, på samme måte som [en kontakt skrives ut som et navneskilt](nodes#printing-a-name-tag), med nodens navn ved siden av koden under et bånd med SKANN FOR Å KOBLE TIL på alle etikettlengder. Bunnlinjen forteller hvordan skanning kobler til (Bluetooth, Wi-Fi eller Ethernet, med «PIN» når koden har en), og legger til node-ID der det passer; et B1-kort har node-ID på en egen linje. Knappen vises på en Android-telefon med Bluetooth, for en node tilkoblet over Bluetooth eller nettverket; en USB-tilkobling har ingen kode å dele.
+For å lage en tilkoblingskode for noden du er tilkoblet, trykk på **Skriv ut etikett** på tilkoblingskortet. Den skriver ut en tilkoblingsetikett på en Niimbot D110- eller B1-etikettskriver, på samme måte som [en kontakt skrives ut som et navneskilt](nodes#skrive-ut-en-navnelapp), med nodens navn ved siden av koden under et bånd med SKANN FOR Å KOBLE TIL på alle etikettlengder. Bunnlinjen forteller hvordan skanning kobler til (Bluetooth, Wi-Fi eller Ethernet, med «PIN» når koden har en), og legger til node-ID der det passer; et B1-kort har node-ID på en egen linje. Knappen vises på en Android-telefon med Bluetooth, for en node tilkoblet over Bluetooth eller nettverket; en USB-tilkobling har ingen kode å dele.
 
 > 🔒 **Sikkerhet:** Når noden er tilkoblet over Bluetooth og parer med en fast PIN fra 100000 til 999999, bærer koden den PIN-koden, og alle som skanner etiketten kan pare med noden. Slå av **Ta med paringskoden** i utskriftsarket for å skrive ut bare adressen. PIN-koden skrives aldri ut som tekst, og appen setter eller endrer den aldri. En node tilkoblet over nettverket, eller en som parer med en tilfeldig PIN eller ingen PIN, får en kode uten PIN.
 
@@ -176,7 +176,7 @@ En node forlater fabrikken uten LoRa-region satt, og den sender ikke før du set
 1. **Region.** Søk i listen etter regionen du er i. Appen foreslår den som passer til språk- og regioninnstillingene dine; bekreft den eller velg en annen. **Neste** er utilgjengelig til en region er valgt.
 2. **Forhåndsinnstilling.** Modem-forhåndsinnstillingen setter rekkevidde og hastighet på mesh, og alle på et mesh bruker samme. **Lagre** skriver region og forhåndsinnstilling sammen. På fastvare eldre enn 2.8 starter noden på nytt etter lagring, og oppsettet fortsetter når den kobler til igjen.
 3. **Navn.** Skriv inn navnene andre ser i nodelistene og på kartene sine. På fastvare som tilbyr det, har siden også en **Statusmelding**. **Lagre** skriver navnene, og **Hopp over** går videre uten å lagre. Lisensierte operatører hopper over denne siden.
-4. **Mesh i nærheten.** På en node med [Mesh-fyr](discovery#mesh-beacon)-modulen, slå på **Lytt etter fyr** for å holde invitasjoner fra mesh i nærheten, og trykk deretter på **Bli med** eller **Legg til kanal** på en du har hørt.
+4. **Mesh i nærheten.** På en node med [Mesh-fyr](discovery#mesh-fyr)-modulen, slå på **Lytt etter fyr** for å holde invitasjoner fra mesh i nærheten, og trykk deretter på **Bli med** eller **Legg til kanal** på en du har hørt.
 
 Oppsettet skriver bare til noden du er tilkoblet, og bare mens den tilkoblingen holder. Hvis du lukker oppsettet, åpner appen det ikke igjen for den noden av seg selv. Når regionen er satt, vises ikke kortet lenger. Innstillingsskjermen har en rad for din egen node som sier **Klargjør radio** til regionen er satt, og **Rediger radioinnstillinger** etterpå.
 
@@ -184,7 +184,7 @@ Når regionen er satt, varsler fanen også hvis noden bare kan motta: et kort **
 
 Disse kortene vises bare for noden du er tilkoblet til, når den ikke er i administrert modus og innstillingene kan endres.
 
-For mer informasjon, se [Innstillinger — Radio og bruker](settings-radio-user#lora-config).
+For mer informasjon, se [Innstillinger — Radio og bruker](settings-radio-user#lora-konfigurasjon).
 
 ### Transparent modus
 

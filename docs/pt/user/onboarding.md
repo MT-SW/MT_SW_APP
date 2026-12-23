@@ -93,7 +93,7 @@ Isto importa sobretudo para as notificações. Se as recusar durante a configura
 
 ## Depois da configuração
 
-Depois de conceder as permissões, a aplicação abre a interface principal. A sua primeira ação deve ser ligar-se a um nó da mesh — ver [Ligações](connections) para instruções detalhadas. Um nó que ainda não tem região LoRa abre uma configuração guiada na primeira vez que o liga — ver [Depois da primeira ligação](connections#after-your-first-connection).
+Depois de conceder as permissões, a aplicação abre a interface principal. A sua primeira ação deve ser ligar-se a um nó da mesh — ver [Ligações](connections) para instruções detalhadas. Um nó que ainda não tem região LoRa abre uma configuração guiada na primeira vez que o liga — ver [Depois da primeira ligação](connections#depois-da-primeira-ligação).
 
 > 💡 **Dica:** Se saltou alguma permissão durante a configuração, abra a secção **Permissões** das **Definições** na aplicação. Cada permissão de execução está listada aí com o seu estado atual e um caminho para a ativar — incluindo as notificações, que o sistema não volta a pedir por iniciativa própria.
 

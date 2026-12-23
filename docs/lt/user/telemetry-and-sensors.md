@@ -46,7 +46,7 @@ Palaikomi aplinkos jutikliai:
 | Jutiklis | Rodiklis | Pastabos |
 |--------|--------|-------|
 | BME680 | Dujų varža / IAQ | Lakieji organiniai junginiai |
-| PMSA003I | PM1.0, PM2.5, PM10 | Žr. [Oro kokybės rodikliai](#air-quality-metrics) |
+| PMSA003I | PM1.0, PM2.5, PM10 | Žr. [Oro kokybės rodikliai](#oro-kokybės-rodikliai) |
 | SEN55 | PM, LOJ, NOx, temperatūra, drėgmė | Daugiajutiklis. Jo LOJ ir NOx indeksai rodomi kaip kortelės ir diagramų serijos |
 | SEN6x | PM, CO₂, temperatūra, drėgmė | Jo būsenos registras visada eksportuojamas; kai praneša gedimą (ventiliatorius, RH&T, dujos, CO₂, HCHO ar PM), gedimų pavadinimai rodomi kaip Jutiklio būsenos kortelė ir kiekviename Oro kokybės žurnalo įraše |
 
@@ -128,7 +128,7 @@ Mazgai su kietųjų dalelių ar CO₂ jutikliais pateikia oro kokybės duomenis:
 
 CO₂ jutikliai, pavyzdžiui, SCD4x, taip pat pateikia savo temperatūrą ir drėgmę, kurie rodomi kartu su aukščiau nurodytais rodmenimis. Pagal PM2.5 istoriją programa papildomai apskaičiuoja **EPA NowCast AQI** vertę.
 
-CO₂ rodmuo nuspalvintas pagal rimtumą (Geras → Sunkus oras → Prastas → Nesaugus → Evakuotis). Tikslius ppm intervalus, spalvas ir AQI informaciją žr. [Mazgo rodikliai — Oro kokybė](node-metrics#air-quality-metrics).
+CO₂ rodmuo nuspalvintas pagal rimtumą (Geras → Sunkus oras → Prastas → Nesaugus → Evakuotis). Tikslius ppm intervalus, spalvas ir AQI informaciją žr. [Mazgo rodikliai — Oro kokybė](node-metrics#oro-kokybės-rodikliai).
 
 Oro kokybės duomenis galima peržiūrėti kaip informacijos korteles mazgo informacijos ekrane, braižyti laike ir eksportuoti į CSV.
 

@@ -139,9 +139,9 @@ Varsayılan olarak uygulama cihazınızı izler ve ölçü sisteminiz (metrik ya
 
 Android 16 ve üzerinde, sistem genelindeki **Ölçü sistemi** tercihi mesafe, hız ve diğer ölçümler için bölgenin yerine geçer — ama sıcaklık için geçmez. Sıcaklık ayrıca çözülür; Android 14 ve üzerinde onu **Bölgesel tercihler → Sıcaklık** altında tek başına değiştirirsiniz.
 
-Her İngilizce bölge tamamen metrik değildir. **İngilizce (Birleşik Krallık)** mesafe için mil ve feet kullanır, bu yüzden düğüm listesi mil ve yüksekliği feet olarak gösterir. Metrik mesafeler için uygulamanın **Birimler** ayarını Metrik olarak yapın (bkz. [Uygulamada birimleri geçersiz kılma](#overriding-the-units-in-the-app)) ya da İngilizce (Kanada), İngilizce (İrlanda) ya da İngilizce (Yeni Zelanda) gibi tamamen metrik bir bölge seçin.
+Her İngilizce bölge tamamen metrik değildir. **İngilizce (Birleşik Krallık)** mesafe için mil ve feet kullanır, bu yüzden düğüm listesi mil ve yüksekliği feet olarak gösterir. Metrik mesafeler için uygulamanın **Birimler** ayarını Metrik olarak yapın (bkz. [Uygulamada birimleri geçersiz kılma](#uygulamada-birimleri-geçersiz-kılma)) ya da İngilizce (Kanada), İngilizce (İrlanda) ya da İngilizce (Yeni Zelanda) gibi tamamen metrik bir bölge seçin.
 
-Bazı telefonlarda **Bölgesel tercihler** menüsü hiç yoktur ve yalnızca İngilizce (Amerika Birleşik Devletleri) listelenir. Bu cihazlarda uygulamanın **Birimler** ayarını kullanın (bkz. [Uygulamada birimleri geçersiz kılma](#overriding-the-units-in-the-app)).
+Bazı telefonlarda **Bölgesel tercihler** menüsü hiç yoktur ve yalnızca İngilizce (Amerika Birleşik Devletleri) listelenir. Bu cihazlarda uygulamanın **Birimler** ayarını kullanın (bkz. [Uygulamada birimleri geçersiz kılma](#uygulamada-birimleri-geçersiz-kılma)).
 
 ### Uygulamada birimleri geçersiz kılma
 

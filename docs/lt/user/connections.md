@@ -36,7 +36,7 @@ Kai kurie mazgai turi prijungimo kodą, atspausdintą ant etiketės arba rodomą
 
 Nuskaitytas kodas, kuris nėra mesh prijungimo kodas, arba turi adresą, kurio programa negali naudoti, parodo „Tai nėra mesh prijungimo kodas.“ ir su niekuo nesijungia. Tinklo adresui reikia pagrindinio kompiuterio, o USB adresui – prievado pavadinimo. PIN kodas, kuris kode nėra šeši skaitmenys nuo 100000 iki 999999 (todėl be pirmojo nulio), ignoruojamas, o susiejimas jo prašo įprastai.
 
-Norėdami sukurti prijungimo kodą mazgui, prie kurio esate prisijungę, palieskite **Spausdinti etiketę** ryšio kortelėje. Tai atspausdina prijungimo etiketę ant Niimbot D110 arba B1 etikečių spausdintuvo – taip pat, kaip [kontaktas spausdinamas kaip vardo ženklelis](nodes#printing-a-name-tag), o mazgo vardai rodomi šalia kodo po juosta SCAN TO CONNECT visų ilgių etiketėse. Apatinėje eilutėje nurodoma, kaip nuskaitymas prisijungia (Bluetooth, Wi-Fi arba Ethernet, o jei kode yra PIN kodas – su žodžiu „PIN“), ir prideda mazgo ID, kur tinka; B1 kortelėje mazgo ID yra atskiroje eilutėje. Mygtukas rodomas Android telefone su Bluetooth, mazgui, prijungtam per Bluetooth arba tinklą; USB ryšys bendrinti kodo neturi.
+Norėdami sukurti prijungimo kodą mazgui, prie kurio esate prisijungę, palieskite **Spausdinti etiketę** ryšio kortelėje. Tai atspausdina prijungimo etiketę ant Niimbot D110 arba B1 etikečių spausdintuvo – taip pat, kaip [kontaktas spausdinamas kaip vardo ženklelis](nodes#vardo-lipduko-spausdinimas), o mazgo vardai rodomi šalia kodo po juosta SCAN TO CONNECT visų ilgių etiketėse. Apatinėje eilutėje nurodoma, kaip nuskaitymas prisijungia (Bluetooth, Wi-Fi arba Ethernet, o jei kode yra PIN kodas – su žodžiu „PIN“), ir prideda mazgo ID, kur tinka; B1 kortelėje mazgo ID yra atskiroje eilutėje. Mygtukas rodomas Android telefone su Bluetooth, mazgui, prijungtam per Bluetooth arba tinklą; USB ryšys bendrinti kodo neturi.
 
 > 🔒 **Saugumas:** Kai mazgas prijungtas per Bluetooth ir susiejasi su fiksuotu PIN kodu nuo 100000 iki 999999, kode yra tas PIN kodas, todėl bet kas, nuskaitęs etiketę, gali susieti su mazgu. Išjunkite **Įtraukti susiejimo PIN kodą** spausdinimo lape, kad atspausdintumėte tik adresą. PIN kodas niekada nespausdinamas tekstu, o programa jo niekada nenustato ir nekeičia. Mazgas, prijungtas per tinklą, arba mazgas, kuris susiejasi su atsitiktiniu PIN kodu arba be jo, gauna kodą be PIN kodo.
 
@@ -176,7 +176,7 @@ Mazgas iš gamyklos neturi nustatyto LoRa regiono ir neperduoda, kol jo nenustat
 1. **Regionas.** Sąraše ieškokite regiono, kuriame esate. Programa siūlo tą, kuris atitinka jūsų kalbos ir regiono nustatymus; patvirtinkite arba pasirinkite kitą. **Toliau** lieka neaktyvus, kol nepasirenkamas regionas.
 2. **Nustatymas (preset).** Modemo nustatymas lemia mesh nuotolį ir greitį, o visi tinkle naudoja tą patį. **Išsaugoti** įrašo regioną ir nustatymą kartu. Programinėje įrangoje senesnėje nei 2.8 mazgas po išsaugojimo paleidžiamas iš naujo, o sąranka tęsiasi, kai jis vėl prisijungia.
 3. **Vardas.** Įveskite vardus, kuriuos kiti mato savo mazgų sąrašuose ir žemėlapiuose. Programinėje įrangoje, kuri tai siūlo, puslapyje taip pat yra **Būsenos pranešimas**. **Išsaugoti** įrašo vardus, o **Praleisti** eina toliau neišsaugojus. Licencijuoti operatoriai šį puslapį praleidžia.
-4. **Netoliese esantys mesh tinklai.** Mazge su [Mesh signalo](discovery#mesh-beacon) moduliu įjunkite **Klausytis signalų**, kad gautumėte kvietimus iš netoliese esančių mesh tinklų, tada palieskite **Prisijungti** arba **Pridėti kanalą** pasirinktame, apie kurį girdėjote.
+4. **Netoliese esantys mesh tinklai.** Mazge su [Mesh signalo](discovery#mesh-signalas) moduliu įjunkite **Klausytis signalų**, kad gautumėte kvietimus iš netoliese esančių mesh tinklų, tada palieskite **Prisijungti** arba **Pridėti kanalą** pasirinktame, apie kurį girdėjote.
 
 Sąranka rašo tik į mazgą, prie kurio esate prisijungę, ir tik tol, kol tas ryšys išlieka. Jei sąranką uždarote, programa jos tam mazgui savaime nebeatidaro. Kai regionas nustatytas, kortelė neberodoma. **Nustatymų** ekrane yra eilutė jūsų mazgui, kuri rodo **Nustatyti įrenginį**, kol regionas nenustatytas, ir **Redaguoti įrenginio nustatymus** po to.
 
@@ -184,7 +184,7 @@ Kai regionas nustatytas, skirtukas taip pat įspėja, jei mazgas tik priima: kor
 
 Šios kortelės rodomos tik mazgui, prie kurio esate prisijungę, kai jis nėra valdomame režime ir jo nustatymai gali būti keičiami.
 
-Daugiau informacijos rasite [Nustatymai — įrenginys ir naudotojas](settings-radio-user#lora-config).
+Daugiau informacijos rasite [Nustatymai — įrenginys ir naudotojas](settings-radio-user#lora-konfigūracija).
 
 ### Skaidrusis režimas
 

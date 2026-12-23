@@ -145,8 +145,8 @@ Gereksinimler:
 
 - Çevrimdışı altlık indirmeleri ve yerel `.mbtiles` arşivleri masaüstünde kullanılamaz. Çevrimdışı arazi kullanılabilir — bkz. [Harita ve İşaretçiler](map-and-waypoints).
 - `.kml`/`.kmz`/GeoJSON katmanı içe aktarma çalışır — bkz.
-  [Harita ve İşaretçiler](map-and-waypoints#map-layers). Özel ağ karo kaynakları da çalışır —
-  bkz. [Harita ve İşaretçiler](map-and-waypoints#adding-your-own-tile-source)
+  [Harita ve İşaretçiler](map-and-waypoints#harita-katmanları). Özel ağ karo kaynakları da çalışır —
+  bkz. [Harita ve İşaretçiler](map-and-waypoints#kendi-döşeme-kaynağınızı-ekleme)
 - USB bakım akışı — nRF52/RP2040 fabrika silme ve önyükleyici yükseltmesi — yalnızca Android'dedir; masaüstü uygulaması bunu sunmaz. Bunun yerine [Web Flasher](https://flasher.meshtastic.org) kullanın
 - Bazı Android'e özgü özellikler (pencere öğeleri, belirli bildirim kanalları) kullanılamaz
 - Düşük donanımlı makinelerde Compose Desktop'ta performans değişebilir. Uygulama, makinenin RAM'inin %90'ına kadar yığın belleği kullanabilir (asistanın modeli ve haritalar yer ister); JVM yalnızca gerçekten kullandığını alır

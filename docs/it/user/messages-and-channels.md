@@ -46,7 +46,7 @@ La sola lunghezza della chiave non cambia l'icona: una chiave a 128 bit e una a 
 4. Imposta il nome del canale e la **PSK**, e scegli se il canale usa l'uplink e il downlink MQTT. Dando un nome a un nuovo canale viene generata per te una nuova chiave a 256 bit; l'icona di aggiornamento accanto a **PSK** ne genera un'altra.
 5. Tocca **Salva** per chiudere l'editor. La modifica per ora è solo sul telefono.
 6. Tocca **Invia** in fondo all'elenco dei canali per scrivere le modifiche sul nodo. **Annulla**, oppure uscire dalla schermata senza toccare **Invia**, le elimina.
-7. Facoltativo: condividi i canali con le persone che hanno bisogno di accedervi — vedi [Condivisione e importazione dei canali](#sharing-and-importing-channels).
+7. Facoltativo: condividi i canali con le persone che hanno bisogno di accedervi — vedi [Condivisione e importazione dei canali](#condivisione-e-importazione-dei-canali).
 
 Toccando un canale esistente si apre lo stesso editor, dove puoi cambiare il nome, la PSK, l'uplink e il downlink MQTT e la precisione della posizione. Su un canale non cifrato in modo sicuro, **Posizione precisa** è disattivata e il cursore della precisione si ferma a 15 bit. Con il firmware 2.7.13 o successivo, l'editor include anche **Silenzia sulla radio**, per il tuo nodo e tramite amministrazione remota. Silenzia il cicalino, il LED e gli avvisi a schermo del canale sulla radio, e le sue notifiche in ogni app collegata, tranne un avviso critico o un messaggio che ti menziona. Un messaggio con il carattere campanella fa comunque scattare gli avvisi a campanella della radio, se sono attivi. Nella scheda **Messaggi** un canale del genere mostra l'icona di silenzio, e la sua finestra **Silenzia notifiche** indica che è silenziato sulla radio. Un codice di canale condiviso non porta mai con sé un silenziamento, e un'importazione mantiene i silenziamenti che l'app ha letto per ultimi dal tuo nodo. Ogni modifica in questa schermata — aggiunta, modifica, eliminazione o spostamento di un canale in un nuovo ordine — attende **Invia** allo stesso modo.
 
@@ -57,7 +57,7 @@ Nella schermata **Canali**, tocca **Condividi canali** per mostrare un codice QR
 - **Sostituisci** sovrascrive tutti i canali del suo nodo con i tuoi e applica le tue impostazioni LoRa.
 - **Aggiungi** mantiene i suoi canali e le sue impostazioni LoRa e aggiunge i tuoi.
 
-Su un telefono Android con Bluetooth, **Stampa etichetta** in quella finestra stampa il codice come etichetta del canale su una stampante di etichette Niimbot D110 o B1, allo stesso modo in cui un [contatto viene stampato come cartellino](nodes#printing-a-name-tag). L'etichetta riporta il primo canale, la sua regione e la sua preimpostazione, e indica se la scansione aggiunge canali o li sostituisce. Un insieme di canali il cui codice QR sarebbe troppo denso per essere letto dall'etichetta non viene stampato; per stamparlo, condividi meno canali.
+Su un telefono Android con Bluetooth, **Stampa etichetta** in quella finestra stampa il codice come etichetta del canale su una stampante di etichette Niimbot D110 o B1, allo stesso modo in cui un [contatto viene stampato come cartellino](nodes#stampa-di-un-cartellino-con-il-nome). L'etichetta riporta il primo canale, la sua regione e la sua preimpostazione, e indica se la scansione aggiunge canali o li sostituisce. Un insieme di canali il cui codice QR sarebbe troppo denso per essere letto dall'etichetta non viene stampato; per stamparlo, condividi meno canali.
 
 Per ricevere i canali di un'altra persona, usa il pulsante di importazione nella stessa schermata: **Scansiona codice QR dei canali condivisi**, **Inserisci URL dei canali condivisi** oppure, su un telefono con NFC, **Scansiona canali condivisi via NFC**. La finestra **Importa canali** elenca i canali in arrivo. Un codice creato con **Sostituisci** si apre con **Sostituisci** selezionato, un codice creato con **Aggiungi** offre solo **Aggiungi**, e il controllo **Sostituisci** e **Aggiungi** sceglie soltanto la modalità: non cambia nulla sul tuo nodo finché non tocchi **Sostituisci canali** o **Aggiungi canali**. Un canale che inoltra messaggi verso o da MQTT, oppure condivide la tua posizione, lo indica nella sua riga.
 
@@ -109,7 +109,7 @@ agire direttamente su di essa:
 - **Scorri verso destra per silenziare** (scorri di nuovo per riattivare) e **scorri verso sinistra per eliminare**. Un silenziamento
   dura finché non lo riattivi. Eliminare chiede conferma; silenziare mostra una barra con **Annulla**. Questi silenziamenti sono
   quelli del telefono; un canale silenziato sulla radio resta silenziato finché non disattivi **Silenzia sulla radio** nell'
-  [editor del canale](#adding-a-channel).
+  [editor del canale](#aggiungere-un-canale).
 - **Tieni premuto per selezionare** una o più conversazioni, poi usa la barra delle azioni per **Fissa**, **Segna come non letto**,
   silenziarle o eliminarle insieme. Il silenziamento della barra delle azioni apre **Silenzia notifiche**, dove scegli **8 ore**,
   **1 settimana** o **Sempre**, oppure **Riattiva**. Quando tutte le conversazioni selezionate sono già fissate, **Fissa** diventa
@@ -136,7 +136,7 @@ Un'etichetta di stato compare solo sotto i **tuoi** messaggi in uscita (i messag
 | Inoltrato, non confermato dal destinatario | Per un messaggio diretto, mostrato in colore di avviso — il messaggio è stato inoltrato ma non è ancora tornata una conferma |
 | Instradamento tramite catena SF++… | Instradato/bufferizzato dalla catena Store & Forward Plus Plus |
 | Confermato sulla catena SF++ | Consegnato e confermato tramite la catena SF++ |
-| Errore | Consegna fallita — tocca lo stato per il motivo preciso (vedi [Errori di consegna](#delivery-errors)) |
+| Errore | Consegna fallita — tocca lo stato per il motivo preciso (vedi [Errori di consegna](#errori-di-consegna)) |
 
 Tocca lo stato sotto un messaggio inviato per aprire i dettagli di consegna. Per un messaggio fallito, o per un messaggio diretto contrassegnato **Inoltrato, non confermato dal destinatario**, scegli **Rinvia** per inviarlo di nuovo. Il messaggio mantiene il suo posto nella conversazione e il suo stato ricomincia da capo. **Rinvia** non viene offerto per **Discrepanza canale/chiave** o **Il messaggio è troppo grande per essere inviato**, che un secondo tentativo non può risolvere, né in una conversazione archiviata.
 

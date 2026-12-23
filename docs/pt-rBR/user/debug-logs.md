@@ -17,7 +17,7 @@ Quando algo funciona mal, os logs de depuração do aplicativo são a coisa mais
 
 Abra o **Painel de depuração** em **Configurações → Avançado → Painel de depuração**.
 
-Se você estiver abrindo um relatório, exporte os seus logs (veja [Exportando](#exporting)) e anexe o arquivo `.txt` ao seu relatório: relate os erros do MT_SW por **Configurações → Relatar um erro ou ideia** (o nosso Discord, os grupos e a mesh); somente quando o erro também acontece no aplicativo original você pode relatá-lo no [rastreador de problemas do Meshtastic-Android](https://github.com/meshtastic/Meshtastic-Android/issues). Uma captura de log que cubra o momento do problema transforma "não funciona" em algo que um desenvolvedor realmente consegue rastrear.
+Se você estiver abrindo um relatório, exporte os seus logs (veja [Exportando](#exportando)) e anexe o arquivo `.txt` ao seu relatório: relate os erros do MT_SW por **Configurações → Relatar um erro ou ideia** (o nosso Discord, os grupos e a mesh); somente quando o erro também acontece no aplicativo original você pode relatá-lo no [rastreador de problemas do Meshtastic-Android](https://github.com/meshtastic/Meshtastic-Android/issues). Uma captura de log que cubra o momento do problema transforma "não funciona" em algo que um desenvolvedor realmente consegue rastrear.
 
 ## As duas abas
 
@@ -26,7 +26,7 @@ O Painel de depuração tem quatro abas (**Logs do dispositivo** é uma adição
 - **Pacotes** — o tráfego decodificado da mesh que o seu nó enviou e recebeu (mensagens no nível do protocolo). Útil para diagnosticar o comportamento da mesh e do roteamento.
 - **Logs do app** — o log de diagnóstico do próprio aplicativo (o *logcat* do Android), incluindo avisos, erros e rastros de pilha do próprio aplicativo. Normalmente é isso que um relatório de erro precisa.
 - **Logs do dispositivo** — logs ao vivo enviados pelo próprio rádio (o mesmo que na sua porta serial), com busca, cores por nível e exportação. Ative antes "Logs de depuração" nas configurações de segurança do dispositivo. Pelo Bluetooth funciona com qualquer firmware; pelo Wi-Fi e pelo USB, somente com o firmware MT_SW.
-- **Espelho** — uma visão ao vivo da tela do nó conectado com controles remotos; veja [Espelho](#mirror).
+- **Espelho** — uma visão ao vivo da tela do nó conectado com controles remotos; veja [Espelho](#espelho).
 
 As abas **Pacotes** e **Logs do app** têm cada uma o próprio botão de **exportar** e geram um arquivo próprio, então você pode pegar a que for relevante — ou as duas.
 

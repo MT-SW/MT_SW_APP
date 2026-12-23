@@ -20,7 +20,7 @@ Het scherm Nodes toont elke node die zichtbaar is in je mesh.
 ## Nodelijst
 
 De nodelijst toont elke node die je node heeft gehoord, inclusief:
-- **Nodenaam** — de lange naam van de node, of de weergavenaam die je eraan hebt gegeven (zie [Weergavenamen](#display-names))
+- **Nodenaam** — de lange naam van de node, of de weergavenaam die je eraan hebt gegeven (zie [Weergavenamen](#weergavenamen))
 - **Korte naam** — identificatie van 4 tekens
 - **Signaalkwaliteit** — SNR, RSSI en een kwaliteitswoord, alleen getoond voor nodes die je node rechtstreeks heeft gehoord. In de indeling Compleet toont een node die via een relay wordt bereikt hier in plaats daarvan het aantal hops; een node die alleen via MQTT is gehoord, toont geen van beide
 - **Laatst gehoord** — tijd sinds de laatste communicatie
@@ -158,12 +158,12 @@ Vanuit de nodelijst kun je:
 - **Tikken** op een node om de detailpagina te bekijken
 - **Ingedrukt houden** voor snelle acties:
   - **Bericht**, om een direct bericht te openen
-  - **Weergavenaam instellen**, om de node een [lokale naam](#display-names) te geven
+  - **Weergavenaam instellen**, om de node een [lokale naam](#weergavenamen) te geven
   - **Aan favorieten toevoegen** of **Uit favorieten verwijderen**
   - **Meldingen dempen** of **Dempen opheffen**, alleen getoond zodra je eigen node firmware 2.7.18 of nieuwer heeft gemeld
   - **Route traceren**, die **Route traceren over** *N* **s** leest en na elk traceroute-verzoek 10 seconden uitgeschakeld blijft
   - **Kompas openen**, voor een node met een positie
-  - **Mesh-weergave openen**, voor een node met een positie op een telefoon die de [AR-mesh-weergave](map-and-waypoints#ar-mesh-view) ondersteunt
+  - **Mesh-weergave openen**, voor een node met een positie op een telefoon die de [AR-mesh-weergave](map-and-waypoints#ar-meshweergave) ondersteunt
   - **Negeren** of **Uit genegeerden verwijderen**
   - **Verwijderen**
 
@@ -173,7 +173,7 @@ Houd in plaats daarvan **je eigen node** ingedrukt, dan krijg je een eigen menu 
 
 - **Status bijwerken** opent het scherm Gebruikersinstellingen met de cursor al in het veld Statusbericht. Dit vereist firmware 2.7.20 of nieuwer met de module Statusbericht. Zie [Instellingen — Radio & gebruiker](settings-radio-user) voor het veld zelf.
 - **Naam bewerken** opent [Instellingen - Radio & gebruiker](settings-radio-user), waar je de naam wijzigt die je node aan iedereen uitzendt.
-- **Contact delen** opent het [contactdialoogvenster](#sharing-a-contact), op firmware 2.6.8 of nieuwer.
+- **Contact delen** opent het [contactdialoogvenster](#contact-delen), op firmware 2.6.8 of nieuwer.
 
 ## Contact delen
 

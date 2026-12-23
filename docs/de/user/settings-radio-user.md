@@ -48,7 +48,7 @@ Unter **Einstellungen → Benutzer**. Der Bildschirm zeigt außerdem die nur les
 | Einstellung | Beschreibung | Standard |
 |---------|-------------|---------|
 | Lizenzierter Funkamateur (Ham) | Einschalten, wenn du eine Lizenz für den Amateurfunk hast. Das Einschalten wird erst nach einem Bestätigungsdialog wirksam, weil der lizenzierte Modus die Kanalverschlüsselungsschlüssel entfernt und den gesamten Verkehr unverschlüsselt sendet. Auf Firmware, die Pakete signiert, weist die Zusammenfassung darauf hin, dass ein signiertes NodeInfo dein Rufzeichen an deinen Knotenschlüssel bindet, ohne zu beweisen, dass du die Lizenz hast. Die Signatur erkennt Änderungen, macht den Verkehr aber nicht privat und verhindert keine Wiederholungen. Auf deinem eigenen Knoten benennt das **Langer Name** dann in **Rufzeichen** um (bis zu 7 Zeichen) und fügt einen zusätzlichen, optionalen **Langer Name** hinzu, der an das Rufzeichen angehängt wird. Über die entfernte Administration bleibt das Feld **Langer Name** | Aus |
-| Langer Name | Der Name, den dein Knoten aussendet. Bis zu 24 Byte mit Firmware 2.8 oder neuer, sonst 39 Byte. Um einen anderen Knoten nur auf diesem Gerät umzubenennen, siehe [Anzeigenamen](nodes#display-names) | Von der Firmware festgelegt |
+| Langer Name | Der Name, den dein Knoten aussendet. Bis zu 24 Byte mit Firmware 2.8 oder neuer, sonst 39 Byte. Um einen anderen Knoten nur auf diesem Gerät umzubenennen, siehe [Anzeigenamen](nodes#anzeigenamen) | Von der Firmware festgelegt |
 | Kurzname | Bis zu vier Zeichen | Von der Firmware festgelegt |
 | Statusnachricht | Ein kurzer, öffentlicher Freitext-Status, den andere Knoten neben deinem Knoten anzeigen, bis zu 80 Byte. Löschen mit dem **✕** im Feld. Der Knoten sendet sie beim Ändern ins Mesh und danach alle 12 Stunden erneut. Braucht Firmware 2.7.20 oder neuer, ohne sie fehlt sie | Leer |
 | Nicht erreichbar | Markiert den Knoten als unbeaufsichtigt oder als Infrastruktur, an die niemand Nachrichten schicken sollte. Diese App zeigt das mit einem Symbol in der Knotenliste. Zum Ändern braucht es Firmware 2.6.9 oder neuer | Aus |
@@ -96,13 +96,13 @@ Unter **Einstellungen → LoRa**. Diese Einstellungen legen fest, wo und wie der
 | MQTT erlaubt | Erlaubt, dass deine Pakete von Gateways an MQTT weitergeleitet werden | Aus |
 | Duty-Cycle überschreiben | Ignoriert die Duty-Cycle-Begrenzung der Region. In den meisten Regionen illegal. Schalte es nur ein, wo deine Lizenz es erlaubt | Aus |
 | PA-Lüfter deaktiviert | Schaltet den Lüfter des Leistungsverstärkers aus. Nur bei Hardware mit Lüfter sichtbar | Aus |
-| Voreinstellungen | Abwägung zwischen Geschwindigkeit und Reichweite, aufgeführt mit vollem Namen wie **Long Range - Fast**. Siehe [Modem-Voreinstellungen](#modem-presets) | Long Fast. Wird ein Knoten mit Firmware 2.8 oder neuer erstmals auf die Region Vereinigte Staaten gesetzt, wählt die App Long Turbo |
+| Voreinstellungen | Abwägung zwischen Geschwindigkeit und Reichweite, aufgeführt mit vollem Namen wie **Long Range - Fast**. Siehe [Modem-Voreinstellungen](#modem-voreinstellungen) | Long Fast. Wird ein Knoten mit Firmware 2.8 oder neuer erstmals auf die Region Vereinigte Staaten gesetzt, wählt die App Long Turbo |
 | Region | Regulatorische Region für die Frequenzbänder. Du musst sie setzen, bevor du sendest. Mit Firmware 2.8 oder neuer erzeugt die zuerst gesetzte Region außerdem den Identitätsschlüssel des Knotens und gibt ihm eine neue Knotennummer | Nicht gesetzt (muss konfiguriert werden) |
 | RX-Verstärkung erhöhen | Zusätzliche Empfangsverstärkung bei SX126x-Funkchips, kostet etwas Strom | Ein |
 | Spreizfaktor | Nur im manuellen Modus: 5 bis 12. Höher reicht weiter, ist aber langsamer. Bei SX127x-(RF95-)Funkchips akzeptiert die Firmware 5 und 6 nicht und verwendet stattdessen 11 | Aus der Voreinstellung |
 | Senden aktiviert | Ausschalten macht den Knoten rein zum Empfänger | Ein |
 | Sendeleistung | In dBm. 0 verwendet die höchste für die Region zulässige Leistung, was für die meisten Knoten passt | 0 (Maximum der Region) |
-| Transparenter Modus | Macht den Knoten zu einem reinen LoRa-Modem für ein anderes Programm wie meshtasticd. Die App bittet dich um Bestätigung, bevor sie ihn einschaltet, weil Nachrichten, Positionen, Knotenaktualisierungen und die Fernadministration in der App funktionsunfähig werden, solange er an ist. Du kannst ihn nur auf dem Knoten ändern, mit dem du verbunden bist. Ein entfernter Knoten mit eingeschaltetem Modus zeigt ihn nur lesbar an, weil die Fernadministration einen Knoten im transparenten Modus nicht erreicht. Firmware ohne Unterstützung ignoriert die Einstellung, und das Speichern sagt es dir. Siehe [Transparenter Modus](connections#transparent-mode) | Aus |
+| Transparenter Modus | Macht den Knoten zu einem reinen LoRa-Modem für ein anderes Programm wie meshtasticd. Die App bittet dich um Bestätigung, bevor sie ihn einschaltet, weil Nachrichten, Positionen, Knotenaktualisierungen und die Fernadministration in der App funktionsunfähig werden, solange er an ist. Du kannst ihn nur auf dem Knoten ändern, mit dem du verbunden bist. Ein entfernter Knoten mit eingeschaltetem Modus zeigt ihn nur lesbar an, weil die Fernadministration einen Knoten im transparenten Modus nicht erreicht. Firmware ohne Unterstützung ignoriert die Einstellung, und das Speichern sagt es dir. Siehe [Transparenter Modus](connections#transparenter-modus) | Aus |
 | Voreinstellung verwenden | Ausschalten, um **Spreizfaktor**, **Coding-Rate** und **Bandbreite** von Hand zu setzen, statt sie aus der Modem-Voreinstellung zu übernehmen | Ein |
 
 Die Liste der Voreinstellungen wird außerdem auf das gefiltert, was deine Region rechtlich erlaubt.
@@ -158,7 +158,7 @@ Die Modem-Voreinstellung bestimmt den grundlegenden Kompromiss zwischen **Reichw
 
 Alle Knoten auf demselben Kanal müssen dieselbe Modem-Voreinstellung verwenden. Knoten mit unterschiedlichen Voreinstellungen können nicht miteinander kommunizieren, auch wenn sie dieselbe Frequenz und denselben Verschlüsselungsschlüssel haben.
 
-Die Reichweitenangaben in der Tabelle [Modem-Voreinstellungen](#modem-presets) gelten für flaches Gelände und einfache Antennen. Ein erhöhter Standort (Hügel, Dach) vergrößert die effektive Reichweite stark. Ein gut platzierter Router mit Long Fast kann einen Knoten auf Bodenhöhe mit Long Slow oft übertreffen.
+Die Reichweitenangaben in der Tabelle [Modem-Voreinstellungen](#modem-voreinstellungen) gelten für flaches Gelände und einfache Antennen. Ein erhöhter Standort (Hügel, Dach) vergrößert die effektive Reichweite stark. Ein gut platzierter Router mit Long Fast kann einen Knoten auf Bodenhöhe mit Long Slow oft übertreffen.
 
 ## Anzeige-Konfiguration
 

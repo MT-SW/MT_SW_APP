@@ -46,7 +46,7 @@ Ainuüksi võtme pikkus ikooni ei muuda: 128-bitine ja 256-bitine võti näitava
 4. Määra kanali nimi ja **PSK** ning vali, kas kanal kasutab MQTT üles- ja allsidet. Uue kanali nimetamine loob sulle uue 256-bitise võtme; nupp värskenda **PSK** kõrval loob veel ühe.
 5. Puuduta **Salvesta**, et redaktor sulgeda. Muudatus on veel ainult sinu telefonis.
 6. Puuduta kanalite loendi allosas **Saada**, et muudatused sõlme kirjutada. **Tühista** või ekraanilt lahkumine ilma nuppu **Saada** puudutamata viskab need minema.
-7. Valikuline: jaga kanaleid nendega, kes vajavad ligipääsu — vt [Kanalite jagamine ja importimine](#sharing-and-importing-channels).
+7. Valikuline: jaga kanaleid nendega, kes vajavad ligipääsu — vt [Kanalite jagamine ja importimine](#kanalite-jagamine-ja-importimine).
 
 Olemasoleval kanalil puudutamine avab sama redaktori, kus saad muuta nime, PSK-d, MQTT üles- ja allsidet ning asukoha täpsust. Kanalil, mis pole kindlalt krüpteeritud, on **Täpne asukoht** keelatud ja täpsuse liugur peatub 15 bitis. Püsivara 2.7.13 või uuemal on redaktoril ka **Vaigista seadmes**, sinu enda sõlme ja kaugadministreerimise jaoks. See vaigistab kanali summeri, LED-tuled ja ekraanihoiatused seadmes ning selle teavitused kõigis sellega ühendatud rakendustes, välja arvatud kriitiline hoiatus või sõnum, mis sind mainib. Sõnum kellamärgiga käivitab ikka seadme kellahoiatused, kui need on sisse lülitatud. Vahekaardil **Sõnumid** näitab selline kanal vaigistuse ikooni ja selle dialoog **Vaigista teavitused** ütleb, et see on seadmes vaigistatud. Jagatud kanalikood ei kanna kunagi vaigistust ja import säilitab vaigistused, mida rakendus viimati sinu sõlmest luges. Iga muudatus sellel ekraanil — lisamine, muutmine, kustutamine või kanali lohistamine uude järjekorda — ootab nuppu **Saada** samamoodi.
 
@@ -57,7 +57,7 @@ Ekraanil **Kanalid** puuduta **Jaga kanaleid**, et näha QR-koodi ja linki sinu 
 - **Asenda** kirjutab tema sõlmes kõik kanalid üle sinu omadega ja rakendab sinu LoRa seaded.
 - **Lisa** jätab tema kanalid ja LoRa seaded alles ning lisab sinu omad juurde.
 
-Bluetoothiga Androidi telefonis prindib dialoogi **Prindi silt** koodi kanalisildina Niimbot D110 või B1 sildiprinteril samamoodi, nagu [kontakt prinditakse nimesildina](nodes#printing-a-name-tag). Silt nimetab esimese kanali, selle piirkonna ja eelseadistuse ning ütleb, kas skaneerimine lisab kanaleid või asendab need. Kanalite kogumit, mille QR-kood oleks sildilt skannimiseks liiga tihe, ei prindita; jaga vähem kanaleid, et seda printida.
+Bluetoothiga Androidi telefonis prindib dialoogi **Prindi silt** koodi kanalisildina Niimbot D110 või B1 sildiprinteril samamoodi, nagu [kontakt prinditakse nimesildina](nodes#nimesildi-printimine). Silt nimetab esimese kanali, selle piirkonna ja eelseadistuse ning ütleb, kas skaneerimine lisab kanaleid või asendab need. Kanalite kogumit, mille QR-kood oleks sildilt skannimiseks liiga tihe, ei prindita; jaga vähem kanaleid, et seda printida.
 
 Teiste kanalite vastuvõtmiseks kasuta sama ekraani importimisnuppu: **Skanni jagatud kanalite QR-koodi**, **Sisesta jagatud kanalite URL** või NFC-ga telefonis **Skanni jagatud kanalid NFC-ga**. Dialoog **Impordi kanalid** loetleb saabuvad kanalid. Kood, mis on tehtud valikuga **Asenda**, avaneb valituna **Asenda**, kood, mis on tehtud **Lisa**-ga, pakub ainult **Lisa**, ja valik **Asenda** või **Lisa** määrab ainult režiimi: sinu sõlmes ei muutu midagi enne, kui puudutad **Asenda kanalid** või **Lisa kanalid**. Kanal, mis edastab sõnumeid MQTT-st või MQTT-sse või jagab sinu asukohta, ütleb seda oma real.
 
@@ -104,7 +104,7 @@ Vahekaart **Sõnumid** loetleb sinu vestlused. Iga rida näitab sulle kohe vajal
 
 - **Saatmata mustandid säilivad.** Kirjuta vestlusesse ja lahku saatmata, siis tekst on alles, kui tagasi tuled. Rida näitab seda kui `Mustand: …` eelmise sõnumi asemel — saatmata mustand on see, mida rida *sinult* ootab.
 - **Lugemata märgis.** Arv on real seni, kuni vestluse avad.
-- **Libista paremale vaigistamiseks** (libista uuesti, et vaigistus tühistada) ja **libista vasakule kustutamiseks**. Libistamine vaigistab, kuni vaigistuse tühistad. Kustutamine küsib enne; vaigistamine näitab teadet **Tühista**-nupuga. Need vaigistused on telefoni enda; kanal, mis on seadmes vaigistatud, jääb vaigistatuks, kuni lülitad välja **Vaigista seadmes** [kanali redaktoris](#adding-a-channel).
+- **Libista paremale vaigistamiseks** (libista uuesti, et vaigistus tühistada) ja **libista vasakule kustutamiseks**. Libistamine vaigistab, kuni vaigistuse tühistad. Kustutamine küsib enne; vaigistamine näitab teadet **Tühista**-nupuga. Need vaigistused on telefoni enda; kanal, mis on seadmes vaigistatud, jääb vaigistatuks, kuni lülitad välja **Vaigista seadmes** [kanali redaktoris](#kanali-lisamine).
 - **Puuduta ja hoia all, et valida** üks või mitu vestlust, seejärel kasuta tegevusriba, et neid koos **Kinnitada**, **Märkida lugemata**, vaigistada või kustutada. Tegevusriba vaigistus avab **Vaigista teavitused**, kus valid **8 tundi**, **1 nädal** või **Alati**, või **Tühista vaigistus**. Kui kõik valitud vestlused on juba kinnitatud, muutub **Kinnita** nupuks **Eemalda kinnitus**. Kinnitatud vestlustel on kinnitusmärk ja nad tõusevad oma **enda jaotise** tippu.
 - **Ikoon (i) loendi ülaosas** avab lühikese juhendi: mida teevad puudutus, puudutamine ja hoidmine ning libistamine, kuidas vaigistada ja mida tähendavad kohaletoimetamise sildid.
 - **Vaigistuse pikkused on kõikjal samad:** 1 tund, 24 tundi, 2 päeva, 1 nädal, 2 nädalat, 1 kuu või alati (privaatvestlused, kanalid ja seade kanalil). Vanemad 8-tunnised vaigistused töötavad, kuni need aeguvad. Vaigistatud sõnumid salvestatakse ikka; väljas on ainult teavitused ja heli.
@@ -128,7 +128,7 @@ Olekusilt ilmub ainult **sinu enda** väljuvate sõnumite alla (teistelt saabuva
 | Edastatud, adressaat pole kinnitanud | Otsesõnumi puhul, näidatud hoiatusvärvis — sõnum edastati, aga kinnitust pole veel tulnud |
 | Marsruut läbi SF++ ahela… | Marsruutimine/puhverdamine Store & Forward Plus Plus ahela kaudu |
 | Kinnitatud SF++ ahelal | Kinnitatud kättesaamine SF++ ahela kaudu |
-| Viga | Kohaletoimetamine ebaõnnestus — puuduta olekut täpse põhjuse nägemiseks (vt [Kohaletoimetamise vead](#delivery-errors)) |
+| Viga | Kohaletoimetamine ebaõnnestus — puuduta olekut täpse põhjuse nägemiseks (vt [Kohaletoimetamise vead](#kohaletoimetamise-vead)) |
 
 Puuduta mis tahes saadetud sõnumi all olekut, et avada selle kohaletoimetamise üksikasjad. Ebaõnnestunud sõnumi või otsesõnumi puhul, mis on märgitud **Edastatud, adressaat pole kinnitanud**, vali uuesti saatmiseks **Saada uuesti**. Sõnum jääb oma kohale vestluses ja selle olek algab otsast. **Saada uuesti** ei pakuta valikutele **Kanali/võtme ebasobivus** või **Sõnum on saatmiseks liiga suur**, mida teine katse ei paranda, ega arhiveeritud vestluses.
 

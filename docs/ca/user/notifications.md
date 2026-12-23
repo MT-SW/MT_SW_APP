@@ -39,15 +39,15 @@ A l'iPhone/iPad aquesta fila es diu **Notificacions (a la configuració de l'iPh
 
 Per defecte, els missatges directes, les alertes i els avisos del vostre node apareixen en pantalla, les invitacions a la malla i la notificació del servei arriben sense so, i la resta fa so. Android guarda el que canvieu en una categoria, i l'aplicació no ho pot tornar a posar com estava.
 
-Les notificacions d'alerta reprodueixen un so d'alarma. Per deixar-les passar també en No molestar, obriu la categoria i permeteu-li que passi per sobre de No molestar; és el pas que [Primers passos](onboarding#critical-alerts-permission) ofereix durant la configuració.
+Les notificacions d'alerta reprodueixen un so d'alarma. Per deixar-les passar també en No molestar, obriu la categoria i permeteu-li que passi per sobre de No molestar; és el pas que [Primers passos](onboarding#permís-dalertes-crítiques) ofereix durant la configuració.
 
 Els nodes nous comparteixen una sola notificació, que els compta i llista els cinc més recents. Avisa com a molt una vegada cada 15 minuts, i entre mig s'actualitza sense so.
 
-La notificació del servei es queda al panell mentre MT_SW està connectat en segon pla. Mostra l'estat de la connexió, i també el progrés mentre corre una actualització del firmware o una cerca de preajusts. A Android 16 i posteriors la podeu convertir en una [notificació adaptativa](connections#adaptive-notifications) que mostra la vostra malla o un node a la barra d'estat.
+La notificació del servei es queda al panell mentre MT_SW està connectat en segon pla. Mostra l'estat de la connexió, i també el progrés mentre corre una actualització del firmware o una cerca de preajusts. A Android 16 i posteriors la podeu convertir en una [notificació adaptativa](connections#notificacions-adaptatives) que mostra la vostra malla o un node a la barra d'estat.
 
 A una televisió l'aplicació es desconnecta del vostre node quan en sortiu, quan ha acabat qualsevol actualització del firmware o cerca de preajusts, i torna a connectar-se quan l'obriu de nou.
 
-> ℹ️ **Nota:** L'aplicació d'escriptori no té categories de notificacions. En canvi, gestiona les notificacions des de la seva pròpia configuració, descrita a [Preferències de notificacions](desktop#notification-preferences).
+> ℹ️ **Nota:** L'aplicació d'escriptori no té categories de notificacions. En canvi, gestiona les notificacions des de la seva pròpia configuració, descrita a [Preferències de notificacions](desktop#preferències-de-notificacions).
 
 ## Quan un missatge us notifica
 
@@ -67,7 +67,7 @@ Una notificació de missatge té tres accions:
 - **Marca com a llegit** esborra el comptador de no llegits de la conversa i descarta la notificació.
 - **👍** reacciona al missatge més nou amb un polze amunt.
 
-A Android 11 i posteriors, una notificació de missatge també pot obrir-se com una bombolla flotant, descrita a [Bombolles de converses](messages-and-channels#conversation-bubbles).
+A Android 11 i posteriors, una notificació de missatge també pot obrir-se com una bombolla flotant, descrita a [Bombolles de converses](messages-and-channels#bombolles-de-converses).
 
 ## Al rellotge
 

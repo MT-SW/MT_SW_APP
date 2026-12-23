@@ -247,7 +247,7 @@ Comptador de persones que usa sol·licituds de sondeig Wi-Fi i BLE. Compta els d
 ### Mòdul Missatge d'estat
 
 El missatge d'estat no té pantalla de mòdul. Es edita amb la resta de la identitat del node, a
-[Configuració — Dispositiu i usuari](settings-radio-user#user-profile).
+[Configuració — Dispositiu i usuari](settings-radio-user#perfil-dusuari).
 
 ### Mòdul Balisa de malla
 

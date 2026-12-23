@@ -242,7 +242,7 @@ MT_SW のウェブフラッシャーにノードのハードウェアの 3D モ�
 
 Android XR のヘッドセットでは、Google Play 版の「**空間に表示**」で、モデルがアプリの横の空間に実物大で置かれます。オンにしている場合は、バナナも一緒に表示されます。モデルを動かすには、つまんでドラッグします。
 
-On Android, the model of the node you are connected to shows that node's live screen on its display, in the model viewer, in the AR view and on an Android XR headset. It is the same picture as the [Mirror](debug-logs#mirror) tab, so it needs the same firmware.
+On Android, the model of the node you are connected to shows that node's live screen on its display, in the model viewer, in the AR view and on an Android XR headset. It is the same picture as the [Mirror](debug-logs#ミラー) tab, so it needs the same firmware.
 
 ### デバイスのリンク（「これが欲しい」）
 

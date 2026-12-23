@@ -139,9 +139,9 @@ Standaard volgt de app je apparaat, en is je meetsysteem (metrisch of imperiaal)
 
 Op Android 16+ overschrijft de systeembrede voorkeur **Meetsysteem** de regio voor afstand, snelheid en de andere metingen — maar niet voor temperatuur. Temperatuur wordt apart bepaald, en op Android 14+ overschrijf je die alleen onder **Regionale voorkeuren → Temperatuur**.
 
-Niet elke Engelse regio is volledig metrisch. **Engels (Verenigd Koninkrijk)** gebruikt mijlen en voet voor afstand, dus de knooppuntlijst toont mijl en hoogte in voet. Voor metrische afstanden stel je de instelling **Eenheden** van de app in op Metrisch (zie [De eenheden in de app overschrijven](#overriding-the-units-in-the-app)), of kies je een volledig metrische regio zoals Engels (Canada), Engels (Ierland) of Engels (Nieuw-Zeeland).
+Niet elke Engelse regio is volledig metrisch. **Engels (Verenigd Koninkrijk)** gebruikt mijlen en voet voor afstand, dus de knooppuntlijst toont mijl en hoogte in voet. Voor metrische afstanden stel je de instelling **Eenheden** van de app in op Metrisch (zie [De eenheden in de app overschrijven](#de-eenheden-in-de-app-overschrijven)), of kies je een volledig metrische regio zoals Engels (Canada), Engels (Ierland) of Engels (Nieuw-Zeeland).
 
-Sommige telefoons bieden het menu **Regionale voorkeuren** helemaal niet en tonen alleen Engels (Verenigde Staten). Gebruik op die apparaten de instelling **Eenheden** van de app (zie [De eenheden in de app overschrijven](#overriding-the-units-in-the-app)).
+Sommige telefoons bieden het menu **Regionale voorkeuren** helemaal niet en tonen alleen Engels (Verenigde Staten). Gebruik op die apparaten de instelling **Eenheden** van de app (zie [De eenheden in de app overschrijven](#de-eenheden-in-de-app-overschrijven)).
 
 ### De eenheden in de app overschrijven
 

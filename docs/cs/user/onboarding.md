@@ -93,7 +93,7 @@ To je nejdůležitější u oznámení. Pokud je během nastavení odmítnete, j
 
 ## Po nastavení
 
-Po udělení oprávnění se aplikace otevře na hlavním rozhraní. Vaší první akcí by mělo být připojení k mesh uzlu — podrobné pokyny najdete v [Připojení](connections). Uzel, který ještě nemá oblast LoRa, otevře při prvním připojení průvodce nastavením — viz [Po prvním připojení](connections#after-your-first-connection).
+Po udělení oprávnění se aplikace otevře na hlavním rozhraní. Vaší první akcí by mělo být připojení k mesh uzlu — podrobné pokyny najdete v [Připojení](connections). Uzel, který ještě nemá oblast LoRa, otevře při prvním připojení průvodce nastavením — viz [Po prvním připojení](connections#po-prvním-připojení).
 
 > 💡 **Tip:** Pokud jste některá oprávnění při nastavení přeskočili, otevřete v aplikaci sekci **Oprávnění** v **Nastavení**. Každé oprávnění za běhu je tam uvedeno s aktuálním stavem a cestou zpět — včetně oznámení, u kterých se systém sám znovu nezeptá.
 

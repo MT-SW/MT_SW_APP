@@ -145,8 +145,8 @@ Követelmények:
 
 - Az offline alaptérkép-letöltések és a helyi `.mbtiles` archívumok nem érhetők el asztali gépen. Az offline terep igen — lásd: [Térkép és útpontok](map-and-waypoints).
 - A `.kml`/`.kmz`/GeoJSON rétegimport működik — lásd
-  [Térkép és útpontok](map-and-waypoints#map-layers). Az egyéni hálózati csempeforrások is működnek — lásd
-  [Térkép és útpontok](map-and-waypoints#adding-your-own-tile-source)
+  [Térkép és útpontok](map-and-waypoints#térképrétegek). Az egyéni hálózati csempeforrások is működnek — lásd
+  [Térkép és útpontok](map-and-waypoints#saját-csempeforrás-hozzáadása)
 - Az USB-karbantartási folyamat — nRF52/RP2040 gyári törlés és rendszerbetöltő-frissítés — csak Androidon érhető el, az asztali alkalmazás nem kínálja. Helyette használd a [webes flasher](https://flasher.meshtastic.org) eszközt
 - Néhány Android-specifikus funkció (widgetek, bizonyos értesítési csatornák) nem érhető el
 - A teljesítmény gyengébb hardveren eltérő lehet a Compose Desktopon. Az alkalmazás a gép RAM-jának akár 90%-át használhatja a memóriahalmához (az asszisztens modelljének és a térképeknek hely kell); a JVM csak azt veszi igénybe, amit ténylegesen használ

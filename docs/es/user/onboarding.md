@@ -93,7 +93,7 @@ Esto es lo más importante en las notificaciones. Si las rechazas durante la con
 
 ## Después de la configuración
 
-Cuando concedas los permisos, la app abre la interfaz principal. Tu primera acción debe ser conectar un nodo de la malla; consulta [Conexiones](connections) para las instrucciones detalladas. Un nodo que todavía no tiene región LoRa abre una configuración guiada la primera vez que lo conectas; consulta [Después de tu primera conexión](connections#after-your-first-connection).
+Cuando concedas los permisos, la app abre la interfaz principal. Tu primera acción debe ser conectar un nodo de la malla; consulta [Conexiones](connections) para las instrucciones detalladas. Un nodo que todavía no tiene región LoRa abre una configuración guiada la primera vez que lo conectas; consulta [Después de tu primera conexión](connections#después-de-tu-primera-conexión).
 
 > 💡 **Consejo:** Si omitiste algún permiso durante la configuración, abre la sección **Permisos** de **Ajustes** en la app. Cada permiso en tiempo de ejecución aparece allí con su estado actual y una forma de volver a él, incluidas las notificaciones, que el sistema no volverá a pedir por su cuenta.
 

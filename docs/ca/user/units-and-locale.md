@@ -139,9 +139,9 @@ Per defecte l'aplicació segueix el vostre dispositiu, i el sistema de mesura (m
 
 A Android 16 i posteriors, la preferència de tot el sistema **Sistema de mesura** substitueix la regió per a la distància, la velocitat i les altres mesures — però no per a la temperatura. La temperatura es resol per separat, i a Android 14 i posteriors la podeu substituir sola a **Preferències regionals → Temperatura**.
 
-No totes les regions d'anglès són totalment mètriques. **Anglès (Regne Unit)** usa milles i peus per a la distància, així que la llista de nodes mostra milles i l'altitud en peus. Per a distàncies mètriques, definiu el paràmetre **Unitats** de l'aplicació a Mètric (vegeu [Substituir les unitats a l'aplicació](#overriding-the-units-in-the-app)), o trieu una regió totalment mètrica com Anglès (Canadà), Anglès (Irlanda) o Anglès (Nova Zelanda).
+No totes les regions d'anglès són totalment mètriques. **Anglès (Regne Unit)** usa milles i peus per a la distància, així que la llista de nodes mostra milles i l'altitud en peus. Per a distàncies mètriques, definiu el paràmetre **Unitats** de l'aplicació a Mètric (vegeu [Substituir les unitats a l'aplicació](#substituir-les-unitats-a-laplicació)), o trieu una regió totalment mètrica com Anglès (Canadà), Anglès (Irlanda) o Anglès (Nova Zelanda).
 
-Alguns telèfons no ofereixen el menú **Preferències regionals** i només mostren Anglès (Estats Units). En aquests dispositius, useu el paràmetre **Unitats** de l'aplicació (vegeu [Substituir les unitats a l'aplicació](#overriding-the-units-in-the-app)).
+Alguns telèfons no ofereixen el menú **Preferències regionals** i només mostren Anglès (Estats Units). En aquests dispositius, useu el paràmetre **Unitats** de l'aplicació (vegeu [Substituir les unitats a l'aplicació](#substituir-les-unitats-a-laplicació)).
 
 ### Substituir les unitats a l'aplicació
 

@@ -178,7 +178,7 @@ Quan està activat i transmetent per LoRa, el vostre node emet periòdicament la
 
 #### Veure les dades de veïns
 
-- Obriu la pantalla de detall d'un node i busqueu **Informació de veïns** a la secció **Telemetria**. La fila apareix quan l'aplicació ha rebut la llista de veïns d'aquell node, o mentre el mòdul Informació de veïns està activat per al vostre node connectat. El seu botó de sol·licitud demana al node una llista nova, i només apareix mentre el vostre node connectat té el mòdul activat, perquè el firmware descarta la informació de veïns d'un node que l'ha desactivat. El seu botó de registre obre el [registre d'Informació de veïns](node-metrics#neighbor-info) del node.
+- Obriu la pantalla de detall d'un node i busqueu **Informació de veïns** a la secció **Telemetria**. La fila apareix quan l'aplicació ha rebut la llista de veïns d'aquell node, o mentre el mòdul Informació de veïns està activat per al vostre node connectat. El seu botó de sol·licitud demana al node una llista nova, i només apareix mentre el vostre node connectat té el mòdul activat, perquè el firmware descarta la informació de veïns d'un node que l'ha desactivat. El seu botó de registre obre el [registre d'Informació de veïns](node-metrics#informació-de-veïns) del node.
 - Cada entrada de veí mostra el node que s'ha escoltat directament i la seva qualitat del senyal.
 - Combineu les dades de veïns de diversos nodes per entendre la topologia completa de la xarxa mesh.
 

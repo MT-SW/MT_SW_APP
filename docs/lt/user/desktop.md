@@ -145,8 +145,8 @@ Reikalavimai:
 
 - Atsisiunčiami neprisijungus veikiantys bazinių žemėlapių paketai ir vietiniai `.mbtiles` archyvai darbalaukyje neprieinami. Neprisijungus veikiantis reljefas prieinamas – žr. [Žemėlapis ir žymės](map-and-waypoints).
 - `.kml`/`.kmz`/GeoJSON sluoksnių importas veikia – žr.
-  [Žemėlapis ir žymės](map-and-waypoints#map-layers). Veikia ir savi tinklo plytelių šaltiniai –
-  žr. [Žemėlapis ir žymės](map-and-waypoints#adding-your-own-tile-source)
+  [Žemėlapis ir žymės](map-and-waypoints#žemėlapio-sluoksniai). Veikia ir savi tinklo plytelių šaltiniai –
+  žr. [Žemėlapis ir žymės](map-and-waypoints#savo-plytelių-šaltinio-pridėjimas)
 - USB priežiūros eiga – nRF52/RP2040 gamyklinis trynimas ir įkrovos programos atnaujinimas – tik Android, o darbalaukio programa jos nesiūlo.
   Vietoj jos naudokite [Web Flasher](https://flasher.meshtastic.org) (žiniatinklio įrašymo įrankį)
 - Kai kurios tik Android funkcijos (valdikliai, konkretūs pranešimų kanalai) nepasiekiamos

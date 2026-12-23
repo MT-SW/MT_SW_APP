@@ -144,9 +144,9 @@ Prérequis :
 ## Limites connues
 
 - Les téléchargements de fonds de carte hors ligne et les archives `.mbtiles` locales ne sont pas disponibles sur bureau. Le relief hors ligne l'est : voir [Carte et points de repère](map-and-waypoints).
-- L'import de `.kml`/`.kmz`/GeoJSON fonctionne : voir [Carte et points de repère](map-and-waypoints#map-layers).
+- L'import de `.kml`/`.kmz`/GeoJSON fonctionne : voir [Carte et points de repère](map-and-waypoints#couches-de-carte).
   Les sources de tuiles réseau personnalisées fonctionnent aussi :
-  voir [Carte et points de repère](map-and-waypoints#adding-your-own-tile-source).
+  voir [Carte et points de repère](map-and-waypoints#ajouter-votre-propre-source-de-tuiles).
 - La procédure de maintenance USB — effacement d'usine et mise à jour du bootloader pour nRF52/RP2040 — est réservée à Android,
   et l'application bureau ne la propose pas. Utilisez plutôt le [Web Flasher](https://flasher.meshtastic.org).
 - Certaines fonctions propres à Android (widgets, canaux de notification spécifiques) ne sont pas disponibles.

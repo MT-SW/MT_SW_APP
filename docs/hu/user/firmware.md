@@ -196,7 +196,7 @@ A bootloader-frissítés előtt húzd ki az USB-kábelt. Ha a kábel csatlakozta
 
 Az alkalmazás Bluetoothon küldi el az új bootloadert, majd telepíti a saját fájlodat vagy az eredeti kiadást, mert a bootloader írása törli azt. Az egész frissítés körülbelül 10 percig tart. Utána a **Bootloader** sor a legújabb kiadást mutatja.
 
-Írás előtt az alkalmazás ellenőrzi a letöltést, és a bootloaderből kiolvassa a kártya nevét. Ha a csomag ellenőrzése nem sikerül, semmi nem íródik. Bluetoothon a frissítés csak Legacy DFU-t használó bootloaderen működik. Másnál a frissítés leáll, semmi nem íródik, és az alkalmazás megpróbálja visszaállítani a csomópontot a firmware-re. Ha frissítési módban marad, lásd: [Frissítés elakadt](#update-stuck). Ha a bootloader más kártyát nevez meg, vagy nem nevez meg semmit, semmi nem íródik, és a csomópont a firmware-jével indul újra.
+Írás előtt az alkalmazás ellenőrzi a letöltést, és a bootloaderből kiolvassa a kártya nevét. Ha a csomag ellenőrzése nem sikerül, semmi nem íródik. Bluetoothon a frissítés csak Legacy DFU-t használó bootloaderen működik. Másnál a frissítés leáll, semmi nem íródik, és az alkalmazás megpróbálja visszaállítani a csomópontot a firmware-re. Ha frissítési módban marad, lásd: [Frissítés elakadt](#frissítés-elakadt). Ha a bootloader más kártyát nevez meg, vagy nem nevez meg semmit, semmi nem íródik, és a csomópont a firmware-jével indul újra.
 
 Ha a csomópont a bootloader írása után nem jön vissza Bluetoothon, mindkét úton befejezhető: telepítsd a firmware-t a frissítési meghajtójáról USB-n, vagy húzd ki, indítsd újra, és a **Csatlakozás** fülön használd a **Firmware-frissítés folytatása** lehetőséget.
 
