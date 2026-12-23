@@ -37,7 +37,7 @@ import org.maplibre.compose.map.MapState
 @Composable
 internal fun MapSmoothnessStats(mapState: MapState) {
     LaunchedEffect(mapState) {
-        snapshotFlow { mapState.isCameraMoving }.collectLatest { moving -> if (moving) measureMove(mapState) }
+        snapshotFlow { mapState.cameraMotion.inProgress }.collectLatest { moving -> if (moving) measureMove(mapState) }
     }
 }
 

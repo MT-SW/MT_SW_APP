@@ -55,29 +55,30 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.launch
 import kotlinx.serialization.json.JsonObject
+import org.maplibre.compose.MaplibreComposable
 import org.maplibre.compose.camera.CameraAnimation
+import org.maplibre.compose.camera.CameraConstraints
 import org.maplibre.compose.camera.CameraPosition
 import org.maplibre.compose.camera.CameraUpdate
-import org.maplibre.compose.expressions.dsl.const
+import org.maplibre.compose.expression.dsl.const
 import org.maplibre.compose.interaction.ClickEvent
 import org.maplibre.compose.interaction.ClickResult
 import org.maplibre.compose.interaction.MapInteractions
-import org.maplibre.compose.layers.CircleLayer
+import org.maplibre.compose.layer.CircleLayer
 import org.maplibre.compose.location.BearingUpdate
+import org.maplibre.compose.location.LocationPuckLayer
+import org.maplibre.compose.location.LocationPuckStyle
 import org.maplibre.compose.location.LocationState
 import org.maplibre.compose.location.LocationTrackingEffect
 import org.maplibre.compose.location.updateCamera
-import org.maplibre.compose.map.CameraConstraints
 import org.maplibre.compose.map.LocalMapState
 import org.maplibre.compose.map.MapEvent
 import org.maplibre.compose.map.MapState
 import org.maplibre.compose.map.MapUiOptions
 import org.maplibre.compose.map.MaplibreMap
 import org.maplibre.compose.map.RenderOptions
-import org.maplibre.compose.material3.LocationIndicatorDefaults
-import org.maplibre.compose.material3.LocationIndicatorLayer
+import org.maplibre.compose.map.rememberMapState
 import org.maplibre.compose.overlay.include
-import org.maplibre.compose.util.MaplibreComposable
 import org.maplibre.spatialk.geojson.BoundingBox
 import org.maplibre.spatialk.geojson.Feature
 import org.maplibre.spatialk.geojson.FeatureCollection
@@ -140,7 +141,6 @@ import org.meshtastic.feature.map.maplibre.style.MapColors
 import org.meshtastic.feature.map.maplibre.style.MapOverlay
 import org.meshtastic.feature.map.maplibre.style.toBaseStyle
 import org.meshtastic.feature.map.maplibre.style.zoomRange
-import org.meshtastic.feature.map.maplibre.tiles.InstallRadarSmoothing
 import org.meshtastic.feature.map.propagation.PropagationController
 import org.meshtastic.feature.map.survey.SurveyCellUi
 import org.meshtastic.feature.map.survey.SurveyLink
@@ -148,7 +148,6 @@ import org.meshtastic.feature.map.trip.TripViewRequest
 import kotlin.math.floor
 import kotlin.time.Duration.Companion.seconds
 import kotlin.time.TimeSource
-import org.maplibre.compose.layers.LocationIndicatorDefaults as CoreLocationIndicatorDefaults
 
 /**
  * Everything the mesh map draws, as one [MapState].
@@ -250,7 +249,7 @@ fun rememberMeshMapState(
             MapNodePolicy.visibleNodes(nodes, filterState, nowSeconds, myNodeInfo?.myNodeNum, ourNode, activeNodes)
         }
 
-    InstallRadarSmoothing()
+    InstallMapRuntime()
     val mapState =
         rememberMainMapState(baseStyle = basemap.toBaseStyle(), initialCameraPosition = initialCameraPosition) {
             val state = checkNotNull(LocalMapState.current)
@@ -263,7 +262,7 @@ fun rememberMeshMapState(
             val viewportBounds by
                 remember(state) {
                     val held = StickyBounds()
-                    derivedStateOf { held.update(state.viewport?.visibleBounds?.toBoundingBox()) }
+                    derivedStateOf { held.update(state.viewport?.visibleBounds()?.toBoundingBox()) }
                 }
 
             if (basemap is Basemap.Raster) {
@@ -424,43 +423,34 @@ fun MeshMap(
                     renderOptions = MapRenderOptions,
                     // Honour what the source can actually serve, as the OSMdroid map did.
                     cameraConstraints =
-                    CameraConstraints {
+                    CameraConstraints(CameraConstraints.Fixed) {
                         minZoom = zoomRange.start.toDouble()
                         maxZoom = zoomRange.endInclusive.toDouble()
                     },
                     interactions =
                     MapInteractions {
-                        callbacks {
-                            longClick {
-                                onEvent { event ->
-                                    event.correctedPosition(mapState, shown)?.let(onMapLongClick)
-                                    ClickResult.Consume
-                                }
+                        onLongClick { event ->
+                            event.correctedPosition(mapState, shown)?.wrapped()?.let(onMapLongClick)
+                            ClickResult.Consume
+                        }
+                        // Pass, not Consume: a tap has to keep reaching the layers underneath or nothing is
+                        // selectable.
+                        onClick { event ->
+                            val scale = mapState.displayScale(shown)
+                            val finger = event.screenOffset.dividedBy(scale)
+                            val tap = event.correctedPosition(mapState, shown)
+                            logTap(event, tap, shown, mapState, scale)
+                            // A tap on a node's name bubble belongs to the node, whatever the zoom or rotation; the
+                            // check needs the map's answer, so it runs beside the event and the rest of the tap
+                            // (waypoints, planner) is only given the taps that hit no node.
+                            scope.launch {
+                                val onNode =
+                                    tap != null &&
+                                        onNodeClick != null &&
+                                        nodeTapAt(mapState, tap, finger, onNodeClick, onNodeStack ?: {})
+                                if (!onNode) tap?.let(onMapClick)
                             }
-                            // Pass, not Consume: a tap has to keep reaching the layers underneath or nothing is
-                            // selectable.
-                            click {
-                                onEvent { event ->
-                                    val scale = mapState.displayScale(shown)
-                                    val finger = event.screenOffset.dividedBy(scale)
-                                    val tap = event.correctedPosition(mapState, shown)
-                                    logTap(event, tap, shown, mapState, scale)
-                                    // A tap on a node's name bubble belongs to the node, whatever the zoom or
-                                    // rotation;
-                                    // the
-                                    // check needs the map's answer, so it runs beside the event and the rest of the
-                                    // tap
-                                    // (waypoints, planner) is only given the taps that hit no node.
-                                    scope.launch {
-                                        val onNode =
-                                            tap != null &&
-                                                onNodeClick != null &&
-                                                nodeTapAt(mapState, tap, finger, onNodeClick, onNodeStack ?: {})
-                                        if (!onNode) tap?.let(onMapClick)
-                                    }
-                                    ClickResult.Pass
-                                }
-                            }
+                            ClickResult.Pass
                         }
                     },
                     overlay = { WithFloatingBarInset { include(ornaments) } },
@@ -713,8 +703,8 @@ private fun FollowUserLocation(
         locationState = locationState,
         enabled = followLocation,
         trackBearing = bearingUpdate != BearingUpdate.Ignore,
-    ) {
-        updateCamera(mapState = mapState, updateBearing = bearingUpdate)
+    ) { change ->
+        change.updateCamera(mapState = mapState, updateBearing = bearingUpdate)
     }
 }
 
@@ -724,7 +714,7 @@ private fun FollowUserLocation(
 private fun UserLocationPuck(locationState: LocationState?, visible: Boolean) {
     if (locationState == null) return
 
-    // The indicator has no notion of age, so a fix that stops arriving is greyed and loses its accuracy ring here,
+    // The puck has no notion of age, so a fix that stops arriving is greyed and loses its accuracy ring here,
     // or an old position reads as a current one.
     val mark = locationState.lastLocationMeasurementMark
     var stale by remember(mark) { mutableStateOf(mark != null && mark.elapsedNow() > STALE_LOCATION_AFTER) }
@@ -734,28 +724,30 @@ private fun UserLocationPuck(locationState: LocationState?, visible: Boolean) {
         stale = true
     }
     val colors = MaterialTheme.colorScheme
+    val puckStyle =
+        LocationPuckStyle(
+            color = if (stale) colors.surfaceDim else colors.primary,
+            borderColor = colors.onPrimary,
+            bearingArrowColor = colors.onPrimary,
+            bearingAccuracyColor = if (stale) Color.Transparent else colors.primary.copy(alpha = HEADING_CONE_ALPHA),
+            accuracyColor = if (stale) Color.Transparent else colors.primary.copy(alpha = ACCURACY_FILL_ALPHA),
+            accuracyBorderWidth = 1.dp,
+            accuracyBorderColor = if (stale) Color.Transparent else colors.primary,
+        )
 
     // The state overload, which resolves the latest measurement and its most accurate bearing itself. Hidden rather
     // than unmounted when tracking stops, since layer additions are queued and a quick toggle could lose the re-add.
-    LocationIndicatorLayer(
-        id = "user-location",
-        locationState = locationState,
-        visible = visible,
-        accuracyRadiusColor = if (stale) Color.Transparent else colors.primary.copy(alpha = ACCURACY_FILL_ALPHA),
-        accuracyRadiusBorderColor = if (stale) Color.Transparent else colors.primary,
-        topImage =
-        if (stale) {
-            CoreLocationIndicatorDefaults.topImage(colors.surfaceDim, colors.onPrimary)
-        } else {
-            LocationIndicatorDefaults.topImage()
-        },
-    )
+    LocationPuckLayer(id = "user-location", locationState = locationState) {
+        this.visible = visible
+        style = puckStyle
+    }
 }
 
 /** How long a location fix counts as current, the threshold the library's own puck used before 0.18. */
 private val STALE_LOCATION_AFTER = 30.seconds
 
 private const val ACCURACY_FILL_ALPHA = 0.15f
+private const val HEADING_CONE_ALPHA = 0.3f
 
 /**
  * The first corner tapped while authoring a geofence box.
@@ -772,14 +764,12 @@ private fun BoxCornerMarker(corner: Position?) {
         rememberFeatureSource(corner) {
             FeatureCollection(listOf(Feature<Point, JsonObject?>(geometry = Point(corner), properties = null)))
         }
-    CircleLayer(
-        id = "box-corner",
-        source = source,
-        color = const(MapColors.Highlight),
-        radius = const(8.dp),
-        strokeColor = const(Color.White),
-        strokeWidth = const(2.dp),
-    )
+    CircleLayer(id = "box-corner", source = source) {
+        color = const(MapColors.Highlight)
+        radius = const(8.dp)
+        strokeColor = const(Color.White)
+        strokeWidth = const(2.dp)
+    }
 }
 
 /**
@@ -842,17 +832,9 @@ private fun MapFrameStats(mapState: MapState) {
 
 private const val PITCH_LOG_STEP_DEGREES = 5
 
-/**
- * MT_SW: two fingers moved together up or down tilt the map. The library starts the tilt only after 16 dp of such a
- * move, and a turn of 3 degrees or a change of 7 dp in the gap between the fingers, which two fingers on a phone make
- * easily, start a rotation or a zoom first and then the tilt can no longer begin. A shorter start lets the tilt win.
- */
 private val MeshMapUiOptions = MapUiOptions {
     fadeableSurface()
-    bindings { transform { pitch { startSlop = PITCH_START_DP.dp } } }
 }
-
-private const val PITCH_START_DP = 6
 
 /**
  * MT_SW: the map draws at most this often. Unlimited it follows the screen (120 times a second on many phones), which

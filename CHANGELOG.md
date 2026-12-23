@@ -61,6 +61,7 @@ Najważniejsze rzeczy każdej wersji, podzielone na rodzaje zmian (to samo pokaz
 
 ##### Ulepszenia
 
+* **Nowy silnik mapy.** Mapa korzysta z przebudowanego silnika na wszystkich urządzeniach; wygląd i obsługa zostają takie same.
 - Modele AI na liście są ułożone od najmniejszego do największego.
 * **Listy wyboru rozwijają się spod przycisku (wszystkie wersje).** Lista ma szerokość przycisku i wysuwa się spod niego wolniej, tak że widać rozwijanie; przy zamykaniu zwija się z powrotem. Gdy tekst się nie mieści, lista płynnie rozszerza się z szerokości przycisku. Długie listy się przewijają i nie wychodzą poza ekran.
 * **Spokojniejsze przewijanie list (wszystkie wersje).** Ponowne naciśnięcie zakładki węzłów lub wiadomości przewija listę na górę spokojnie, zamiast przelatywać (z daleka najpierw przeskakuje bliżej). Szybkość ustawisz suwakiem „Szybkość przewijania list” w Funkcje MT_SW → Wygląd.
@@ -1316,6 +1317,7 @@ The main things of every version, split by kind of change (the "What's new in th
 
 ##### Improvements
 
+* **New map engine.** The map uses a rebuilt engine on all devices; its look and controls stay the same.
 - AI models in the list are ordered from the smallest to the biggest.
 * **Lists unroll from under their button (all versions).** A list is as wide as its button and slides out from under it more slowly, so the unrolling is visible; on closing it rolls back. When a text does not fit, the list widens smoothly from the width of the button. Long lists scroll and never leave the screen.
 * **Calmer list scrolling (all versions).** Pressing the node or message tab again now takes the list back to the top calmly instead of rushing (from far down it first steps closer). Set the speed with the “List scrolling speed” slider in MT_SW features → Look.

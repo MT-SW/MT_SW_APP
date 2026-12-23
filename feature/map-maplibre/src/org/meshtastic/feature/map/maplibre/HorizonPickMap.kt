@@ -41,11 +41,11 @@ import kotlinx.serialization.json.put
 import org.maplibre.compose.camera.CameraAnimation
 import org.maplibre.compose.camera.CameraPosition
 import org.maplibre.compose.camera.CameraUpdate
-import org.maplibre.compose.expressions.dsl.const
-import org.maplibre.compose.expressions.dsl.convertToColor
-import org.maplibre.compose.expressions.dsl.feature
-import org.maplibre.compose.layers.CircleLayer
-import org.maplibre.compose.layers.FillLayer
+import org.maplibre.compose.expression.dsl.const
+import org.maplibre.compose.expression.dsl.convertToColor
+import org.maplibre.compose.expression.dsl.feature
+import org.maplibre.compose.layer.CircleLayer
+import org.maplibre.compose.layer.FillLayer
 import org.maplibre.spatialk.geojson.Feature
 import org.maplibre.spatialk.geojson.FeatureCollection
 import org.maplibre.spatialk.geojson.Point
@@ -124,22 +124,18 @@ fun MapLibreHorizonPickMap(
                         },
                     )
                 }
-            FillLayer(
-                id = "horizon-node-precision",
-                source = circleSource,
-                color = feature[NodeFeatureKeys.BACKGROUND].convertToColor(const(Color.Gray)),
-                opacity = const(PRECISION_OPACITY),
-                outlineColor = feature[NodeFeatureKeys.BACKGROUND].convertToColor(const(Color.Gray)),
-            )
+            FillLayer(id = "horizon-node-precision", source = circleSource) {
+                color = feature[NodeFeatureKeys.BACKGROUND].convertToColor(const(Color.Gray))
+                opacity = const(PRECISION_OPACITY)
+                outlineColor = feature[NodeFeatureKeys.BACKGROUND].convertToColor(const(Color.Gray))
+            }
             // As on the main map: the node's own dot under its chip.
-            CircleLayer(
-                id = "horizon-node-dot",
-                source = source,
-                color = feature[NodeFeatureKeys.BACKGROUND].convertToColor(const(Color.Gray)),
-                radius = const(NODE_DOT_RADIUS.dp),
-                strokeColor = const(Color.White),
-                strokeWidth = const(2.dp),
-            )
+            CircleLayer(id = "horizon-node-dot", source = source) {
+                color = feature[NodeFeatureKeys.BACKGROUND].convertToColor(const(Color.Gray))
+                radius = const(NODE_DOT_RADIUS.dp)
+                strokeColor = const(Color.White)
+                strokeWidth = const(2.dp)
+            }
             MapChipLayer(id = "horizon-node-chip", source = source, chips = chips)
         }
 
@@ -147,7 +143,7 @@ fun MapLibreHorizonPickMap(
     val givenCentre by rememberUpdatedState(centerLatitude to centerLongitude)
     // Reports the point under the cross once the camera has stopped, not every frame of a drag.
     LaunchedEffect(mapState) {
-        snapshotFlow { mapState.cameraPosition.takeUnless { mapState.isCameraMoving } }
+        snapshotFlow { mapState.cameraPosition.takeUnless { mapState.cameraMotion.inProgress } }
             .filterNotNull()
             .distinctUntilChanged()
             .collect { position ->

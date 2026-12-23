@@ -105,6 +105,8 @@ W szczegółach zdalnego węzła mamy własny panel zdalnych list (w tej postaci
 
 Silnik mapy (Android i desktop) korzysta teraz ze współdzielonej, natywnie renderowanej biblioteki **MapLibre** — przyjętej z upstreamu zamiast wcześniejszego, własnoręcznie napisanego renderera (osmdroid na Androidzie, autorski renderer kafelków OSM na Compose Canvas na desktopie). Powody tej zmiany: wydajniejsze natywne renderowanie (GPU) i brak konieczności utrzymywania osobnego silnika mapy przy każdej synchronizacji z upstreamem.
 
+Od wersji v6 silnik mapy jest przebudowany na nowo (maplibre-compose 0.22) i jest wspólny dla Androida, telewizora, komputera, iPhone’a/iPada i przeglądarki; nasze warstwy, gesty i wygląd mapy zostały do niego przeniesione.
+
 Co to oznacza w praktyce:
 
 - **Desktop ma teraz mapę "za darmo"** — wcześniej zakładka "Mapa" na desktopie była pustym placeholderem, potem dorobiona jako własny renderer od zera; teraz korzysta z tego samego współdzielonego komponentu co Android, więc funkcje typu import warstw GeoJSON/KML, pobieranie kafelków offline czy filtry mapy pochodzą już ze wspólnego modułu, a nie z osobnej implementacji tylko dla desktopu.
@@ -446,6 +448,8 @@ The node details of a remote node hold our own panel of remote lists (in this fo
 - **Offline maps also work for OpenStreetMap** — in the map layers sheet, downloading the visible area now also works for the default OpenStreetMap and the other raster basemaps (before, only vector styles). Note: the OSM server dislikes bulk downloads, so download small areas.
 
 The map engine (Android and desktop) now uses the shared, natively rendered **MapLibre** library — adopted from upstream in place of the earlier, hand-written renderer (osmdroid on Android, a custom OSM tile renderer on Compose Canvas on desktop). Reasons for the switch: faster native (GPU) rendering, and no longer having to maintain a separate map engine on every sync with upstream.
+
+Since v6 the map engine is rebuilt (maplibre-compose 0.22) and shared by Android, TV, desktop, iPhone/iPad and the web; our map layers, gestures and look were moved onto it.
 
 What this means in practice:
 

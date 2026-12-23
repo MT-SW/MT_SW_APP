@@ -80,7 +80,7 @@ internal fun rememberRestoredCamera(viewModel: SharedMapViewModel = metroViewMod
 @Composable
 internal fun SaveCameraPosition(mapState: MapState, viewModel: SharedMapViewModel = metroViewModel()) {
     LaunchedEffect(mapState, viewModel) {
-        snapshotFlow { mapState.cameraPosition.takeUnless { mapState.isCameraMoving } }
+        snapshotFlow { mapState.cameraPosition.takeUnless { mapState.cameraMotion.inProgress } }
             .filterNotNull()
             .distinctUntilChanged()
             .collect { position ->

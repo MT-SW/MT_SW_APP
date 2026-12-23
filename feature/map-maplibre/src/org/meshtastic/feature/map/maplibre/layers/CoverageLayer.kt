@@ -20,8 +20,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.key
 import androidx.compose.ui.graphics.Color
 import kotlinx.serialization.json.JsonObject
-import org.maplibre.compose.expressions.dsl.const
-import org.maplibre.compose.layers.FillLayer
+import org.maplibre.compose.expression.dsl.const
+import org.maplibre.compose.layer.FillLayer
 import org.maplibre.spatialk.geojson.Feature
 import org.maplibre.spatialk.geojson.FeatureCollection
 import org.maplibre.spatialk.geojson.Polygon
@@ -77,7 +77,10 @@ private fun CoverageLevel(level: Int, color: Color, areas: List<CoverageArea>, o
                 },
             )
         }
-    FillLayer(id = "$COVERAGE_LAYER_ID-level-$level", source = source, color = const(color), opacity = const(opacity))
+    FillLayer(id = "$COVERAGE_LAYER_ID-level-$level", source = source) {
+        color = const(color)
+        opacity = const(opacity)
+    }
 }
 
 /** The outline of how far colour step [level] reaches from the node, or null when it reaches nowhere. */

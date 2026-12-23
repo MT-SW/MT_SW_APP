@@ -25,6 +25,7 @@
 - **Aviso do modo transparente.** Cando o dispositivo só pasa sinais en bruto a outro programa, a aplicación avisa, detén o envío e permite desactivar ese modo.
 - **Candado aberto vermello na conversa.** A resposta cifrada coa chave da canle queda na mesma conversa privada e está marcada.
 ## better | Melloras
+- **Novo motor de mapas.** O mapa usa un motor refeito en todos os dispositivos; o aspecto e o manexo non cambian.
 - Os modelos de IA da lista están ordenados do máis pequeno ao máis grande.
 - **Mapa escuro con tema escuro.** Ata que escolla un mapa da lista, con tema escuro o mapa é escuro; «OpenStreetMap – Mapa máis escuro» tamén está na lista.
 - **Pantalla máis fluída.** O mapa aparece suavemente, as listas de escolla despréganse desde o seu botón e as mensaxes e as pestanas móvense sen saltos.

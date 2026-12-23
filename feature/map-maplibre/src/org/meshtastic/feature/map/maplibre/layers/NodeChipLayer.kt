@@ -50,23 +50,23 @@ import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import co.touchlab.kermit.Logger
 import kotlinx.serialization.json.JsonObject
-import org.maplibre.compose.expressions.ast.Expression
-import org.maplibre.compose.expressions.dsl.asBoolean
-import org.maplibre.compose.expressions.dsl.asString
-import org.maplibre.compose.expressions.dsl.case
-import org.maplibre.compose.expressions.dsl.condition
-import org.maplibre.compose.expressions.dsl.const
-import org.maplibre.compose.expressions.dsl.feature
-import org.maplibre.compose.expressions.dsl.image
-import org.maplibre.compose.expressions.dsl.switch
-import org.maplibre.compose.expressions.value.BooleanValue
-import org.maplibre.compose.expressions.value.FloatValue
-import org.maplibre.compose.expressions.value.SymbolAnchor
+import org.maplibre.compose.expression.Expression
+import org.maplibre.compose.expression.dsl.asBoolean
+import org.maplibre.compose.expression.dsl.asString
+import org.maplibre.compose.expression.dsl.branch
+import org.maplibre.compose.expression.dsl.case
+import org.maplibre.compose.expression.dsl.const
+import org.maplibre.compose.expression.dsl.feature
+import org.maplibre.compose.expression.dsl.image
+import org.maplibre.compose.expression.dsl.match
+import org.maplibre.compose.expression.value.BooleanValue
+import org.maplibre.compose.expression.value.FloatValue
+import org.maplibre.compose.expression.value.SymbolAnchor
 import org.maplibre.compose.interaction.ClickResult
-import org.maplibre.compose.layers.FeaturesClickHandler
-import org.maplibre.compose.layers.SymbolLayer
+import org.maplibre.compose.interaction.FeatureClickHandler
+import org.maplibre.compose.layer.SymbolLayer
 import org.maplibre.compose.map.MapState
-import org.maplibre.compose.sources.VectorSource
+import org.maplibre.compose.source.VectorSource
 import org.maplibre.spatialk.geojson.Feature
 import org.maplibre.spatialk.geojson.Point
 import org.maplibre.spatialk.geojson.Position
@@ -129,10 +129,10 @@ internal fun NodeChipLayer(
     // Already ordered by how likely each node is to be drawn on its own; MapChipLayer keeps as many as it can
     // afford.
     chips = remember(nodes, LocalMonochrome.current) { nodes.map { it.toNodeChip() } },
-    filter = chipFilter,
+    chipFilter = chipFilter,
     onClick =
     onNodeClick?.let { click ->
-        { features -> nodeTap(features, click, onStack) }
+        FeatureClickHandler { event -> nodeTap(event.hits.map { it.feature }, click, onStack) }
     },
 )
 
@@ -181,9 +181,9 @@ internal fun JsonObject?.chipRank(): Int = when {
  * overlap is disallowed, which is what makes this easy to get backwards). Without it the draw order is the source
  * order, so which of two overlapping chips is legible was arbitrary and could change on any data refresh.
  */
-private fun chipSortKey(): Expression<FloatValue> = switch(
-    condition(feature[NodeFeatureKeys.IS_SELF].asBoolean(), const(MapNodePolicy.PRIORITY_PROMINENT.toFloat())),
-    condition(feature[NodeFeatureKeys.IS_FAVORITE].asBoolean(), const(MapNodePolicy.PRIORITY_PROMINENT.toFloat())),
+private fun chipSortKey(): Expression<FloatValue> = case(
+    branch(feature[NodeFeatureKeys.IS_SELF].asBoolean(), const(MapNodePolicy.PRIORITY_PROMINENT.toFloat())),
+    branch(feature[NodeFeatureKeys.IS_FAVORITE].asBoolean(), const(MapNodePolicy.PRIORITY_PROMINENT.toFloat())),
     fallback = const(MapNodePolicy.PRIORITY_ORDINARY.toFloat()),
 )
 
@@ -193,14 +193,13 @@ private fun chipSortKey(): Expression<FloatValue> = switch(
  *
  * Shared by the node maps and the discovery map, which draws differently coloured chips for the same reason.
  */
-@Suppress("SpreadOperator") // switch() only takes its cases as varargs
 @Composable
 internal fun MapChipLayer(
     id: String,
     source: VectorSource,
     chips: List<MapChipKey>,
-    filter: Expression<BooleanValue>? = null,
-    onClick: FeaturesClickHandler? = null,
+    chipFilter: Expression<BooleanValue>? = null,
+    onClick: FeatureClickHandler? = null,
 ) {
     // Only ever grows (until the ceiling): a chip that scrolls out of view stays registered, so panning back does not
     // drop and re-upload its image, and a newly visible node adds one image instead of swapping the whole set.
@@ -215,24 +214,21 @@ internal fun MapChipLayer(
     val images = rememberChipImages(distinct)
     val blank = rememberBlankPainter()
 
-    SymbolLayer(
-        id = id,
-        source = source,
-        filter = filter,
+    SymbolLayer(id = id, source = source) {
+        filter = chipFilter
         iconImage =
-        switch(
-            input = feature[NodeFeatureKeys.CHIP].asString(),
-            *images.map { (key, chip) -> case(key, image(chip.painter, chip.size)) }.toTypedArray(),
-            // Nothing at all for a node past the image ceiling, rather than someone else's chip.
-            fallback = image(blank, DpSize(1.dp, 1.dp)),
-        ),
-        // The bottom of the sprite is the tail's tip, so this — not the sprite's centre — is what lands on
-        // the node's exact coordinate.
-        iconAnchor = const(SymbolAnchor.Bottom),
-        iconAllowOverlap = const(true),
-        sortKey = chipSortKey(),
-        onClick = onClick,
-    )
+            match(
+                input = feature[NodeFeatureKeys.CHIP].asString(),
+                branches = images.map { (key, chip) -> branch(key, image(chip.painter, size = chip.size)) },
+                // Nothing at all for a node past the image ceiling, rather than someone else's chip.
+                fallback = image(blank, size = DpSize(1.dp, 1.dp)),
+            )
+        // The bottom of the sprite is the tail's tip, so this, not the sprite's centre, lands on the node.
+        iconAnchor = const(SymbolAnchor.Bottom)
+        iconAllowOverlap = const(true)
+        sortKey = chipSortKey()
+        interactions { onClick(handler = onClick) }
+    }
 }
 
 /** A rasterized chip and the size MapLibre should draw it at. */
@@ -552,7 +548,7 @@ private class ChipSearch(
  * divided by it. Answers close to 1 are taken as 1, and nonsense is ignored.
  */
 private fun screenScale(state: MapState, tap: Position, at: DpOffset): Float {
-    val metersPerDp = state.viewport?.metersPerDpAtCenter ?: 0.0
+    val metersPerDp = state.viewport?.metersPerDpAtCenter() ?: 0.0
     val probe = if (metersPerDp > 0.0) probeSpotEast(state, tap, metersPerDp) else null
     val east = probe?.let { state.viewport?.screenLocationFromPosition(it) }
     val scale = east?.let { (hypot((it.x - at.x).value, (it.y - at.y).value) / SCALE_PROBE_DP).toFloat() } ?: 1f

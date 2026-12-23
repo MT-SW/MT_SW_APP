@@ -23,10 +23,10 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.serialization.json.JsonObject
-import org.maplibre.compose.expressions.dsl.const
-import org.maplibre.compose.expressions.value.LineCap
-import org.maplibre.compose.expressions.value.LineJoin
-import org.maplibre.compose.layers.LineLayer
+import org.maplibre.compose.expression.dsl.const
+import org.maplibre.compose.expression.value.LineCap
+import org.maplibre.compose.expression.value.LineJoin
+import org.maplibre.compose.layer.LineLayer
 import org.maplibre.spatialk.geojson.Feature
 import org.maplibre.spatialk.geojson.FeatureCollection
 import org.maplibre.spatialk.geojson.LineString
@@ -56,24 +56,20 @@ internal fun TrackLineLayer() {
                 ),
             )
         }
-    LineLayer(
-        id = "own-track-outline",
-        source = source,
-        cap = const(LineCap.Round),
-        join = const(LineJoin.Round),
-        color = const(Color.White),
-        width = const((TRACK_WIDTH_DP + TRACK_OUTLINE_DP).dp),
-        opacity = const(TRACK_OUTLINE_OPACITY),
-    )
-    LineLayer(
-        id = "own-track",
-        source = source,
-        cap = const(LineCap.Round),
-        join = const(LineJoin.Round),
-        color = const(TRACK_COLOR),
-        width = const(TRACK_WIDTH_DP.dp),
-        opacity = const(TRACK_OPACITY),
-    )
+    LineLayer(id = "own-track-outline", source = source) {
+        cap = const(LineCap.Round)
+        join = const(LineJoin.Round)
+        color = const(Color.White)
+        width = const((TRACK_WIDTH_DP + TRACK_OUTLINE_DP).dp)
+        opacity = const(TRACK_OUTLINE_OPACITY)
+    }
+    LineLayer(id = "own-track", source = source) {
+        cap = const(LineCap.Round)
+        join = const(LineJoin.Round)
+        color = const(TRACK_COLOR)
+        width = const(TRACK_WIDTH_DP.dp)
+        opacity = const(TRACK_OPACITY)
+    }
 }
 
 private const val TRACK_WIDTH_DP = 4

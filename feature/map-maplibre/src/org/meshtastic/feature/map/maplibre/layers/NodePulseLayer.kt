@@ -29,9 +29,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.lerp
+import org.maplibre.compose.expression.dsl.const
+import org.maplibre.compose.layer.CircleLayer
 import co.touchlab.kermit.Logger
-import org.maplibre.compose.expressions.dsl.const
-import org.maplibre.compose.layers.CircleLayer
 import org.meshtastic.core.common.di.graphAccessor
 import org.meshtastic.core.common.util.nowMillis
 import org.meshtastic.core.common.util.nowSeconds
@@ -89,13 +89,11 @@ internal fun NodePulseLayer(nodes: List<Node>, unclustered: List<Node>) {
     // The layer stays mounted and idles at zero opacity rather than existing only while a pulse runs. Layer addition
     // is queued onto the map thread, so a layer that lives for a single second can be removed again before it is ever
     // added — which is what the first attempt did, and why nothing drew at all.
-    CircleLayer(
-        id = "node-pulse",
-        source = source,
-        color = const(MapColors.Highlight),
-        opacity = const(if (idle) 0f else (PULSE_FINISHED - fraction) * PULSE_PEAK_OPACITY),
-        radius = const(lerp(PULSE_START_DP.dp, PULSE_END_DP.dp, fraction)),
-    )
+    CircleLayer(id = "node-pulse", source = source) {
+        color = const(MapColors.Highlight)
+        opacity = const(if (idle) 0f else (PULSE_FINISHED - fraction) * PULSE_PEAK_OPACITY)
+        radius = const(lerp(PULSE_START_DP.dp, PULSE_END_DP.dp, fraction))
+    }
 }
 
 /**
@@ -167,16 +165,14 @@ internal fun MessagePulseLayer(unclustered: List<Node>) {
     val fraction = step.toFloat() / PULSE_STEPS
     val idle = ringed.isEmpty() || scale <= 0f || step >= PULSE_STEPS
 
-    CircleLayer(
-        id = "message-pulse",
-        source = source,
-        color = const(Color.Transparent),
-        strokeColor = const(MESSAGE_RING_COLOR),
-        strokeWidth = const(3.dp),
-        opacity = const(if (idle) 0f else (PULSE_FINISHED - fraction)),
-        strokeOpacity = const(if (idle) 0f else (PULSE_FINISHED - fraction)),
-        radius = const(lerp(PULSE_START_DP.dp, MESSAGE_END_DP.dp, fraction)),
-    )
+    CircleLayer(id = "message-pulse", source = source) {
+        color = const(Color.Transparent)
+        strokeColor = const(MESSAGE_RING_COLOR)
+        strokeWidth = const(3.dp)
+        opacity = const(if (idle) 0f else (PULSE_FINISHED - fraction))
+        strokeOpacity = const(if (idle) 0f else (PULSE_FINISHED - fraction))
+        radius = const(lerp(PULSE_START_DP.dp, MESSAGE_END_DP.dp, fraction))
+    }
 }
 
 private const val MESSAGE_PULSE_MILLIS = 1600

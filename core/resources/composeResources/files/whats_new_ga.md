@@ -25,6 +25,7 @@
 - **Rabhadh faoin mód trédhearcach.** Nuair nach ndéanann an gléas ach comharthaí amha a sheachadadh do chlár eile, tugann an aip rabhadh, cuireann sí seoladh ar sos agus ceadaíonn sí an mód sin a mhúchadh.
 - **Glas oscailte dearg sa chomhrá.** Freagra criptithe le heochair an chainéil fanann sé sa chomhrá príobháideach céanna agus tá sé marcáilte.
 ## better | Feabhsuithe
+- **Inneall nua léarscáile.** Úsáideann an léarscáil inneall atógtha ar gach gléas; fanann an chuma agus na rialuithe mar an gcéanna.
 - Tá na samhlacha IS sa liosta in ord ón gceann is lú go dtí an ceann is mó.
 - **Léarscáil dhorcha i dtéama dorcha.** Go dtí go roghnaíonn tú léarscáil ón liosta, tá an léarscáil dorcha i dtéama dorcha; tá „OpenStreetMap – Léarscáil níos dorcha“ ar an liosta freisin.
 - **Scáileán níos réidhe.** Éiríonn an léarscáil go mall, leathnaíonn liostaí roghnúcháin as faoina gcnaipe, agus bogann teachtaireachtaí agus cluaisíní gan tuisle.

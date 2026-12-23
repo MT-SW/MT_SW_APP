@@ -39,15 +39,15 @@ import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.put
-import org.maplibre.compose.expressions.dsl.asString
-import org.maplibre.compose.expressions.dsl.case
-import org.maplibre.compose.expressions.dsl.const
-import org.maplibre.compose.expressions.dsl.feature
-import org.maplibre.compose.expressions.dsl.image
-import org.maplibre.compose.expressions.dsl.switch
-import org.maplibre.compose.expressions.value.SymbolAnchor
+import org.maplibre.compose.expression.dsl.asString
+import org.maplibre.compose.expression.dsl.branch
+import org.maplibre.compose.expression.dsl.const
+import org.maplibre.compose.expression.dsl.feature
+import org.maplibre.compose.expression.dsl.image
+import org.maplibre.compose.expression.dsl.match
+import org.maplibre.compose.expression.value.SymbolAnchor
 import org.maplibre.compose.interaction.ClickResult
-import org.maplibre.compose.layers.SymbolLayer
+import org.maplibre.compose.layer.SymbolLayer
 import org.maplibre.spatialk.geojson.Feature
 import org.maplibre.spatialk.geojson.FeatureCollection
 import org.maplibre.spatialk.geojson.Point
@@ -79,23 +79,23 @@ internal fun SitePinsLayer(ofNode: Int? = null) {
     if (sites.isEmpty()) return
     val measurer = rememberTextMeasurer()
     val pins = remember(sites.size, measurer) { List(sites.size) { PinPainter("${it + 1}", measurer) } }
-    SymbolLayer(
-        id = "site-pins",
-        source = source,
+    SymbolLayer(id = "site-pins", source = source) {
         iconImage =
-        switch(
-            input = feature[NUMBER].asString(const("")),
-            *pins.mapIndexed { index, pin -> case("${index + 1}", image(pin, PIN_SIZE)) }.toTypedArray(),
-            fallback = image(pins.first(), PIN_SIZE),
-        ),
+            match(
+                input = feature[NUMBER].asString(const("")),
+                branches = pins.mapIndexed { index, pin -> branch("${index + 1}", image(pin, size = PIN_SIZE)) },
+                fallback = image(pins.first(), size = PIN_SIZE),
+            )
         // The tip of the pin is the place.
-        iconAnchor = const(SymbolAnchor.Bottom),
-        iconAllowOverlap = const(true),
-        onClick = {
-            SitePins.listOpen.value = true
-            ClickResult.Consume
-        },
-    )
+        iconAnchor = const(SymbolAnchor.Bottom)
+        iconAllowOverlap = const(true)
+        interactions {
+            onClick {
+                SitePins.listOpen.value = true
+                ClickResult.Consume
+            }
+        }
+    }
 }
 
 /** A map pin with the number of the place in its head. */

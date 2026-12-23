@@ -26,16 +26,16 @@ import androidx.compose.ui.unit.sp
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.put
-import org.maplibre.compose.expressions.dsl.asNumber
-import org.maplibre.compose.expressions.dsl.asString
-import org.maplibre.compose.expressions.dsl.const
-import org.maplibre.compose.expressions.dsl.convertToColor
-import org.maplibre.compose.expressions.dsl.feature
-import org.maplibre.compose.expressions.dsl.textOffset
-import org.maplibre.compose.expressions.value.LineCap
-import org.maplibre.compose.expressions.value.LineJoin
-import org.maplibre.compose.layers.LineLayer
-import org.maplibre.compose.layers.SymbolLayer
+import org.maplibre.compose.expression.dsl.asNumber
+import org.maplibre.compose.expression.dsl.asString
+import org.maplibre.compose.expression.dsl.const
+import org.maplibre.compose.expression.dsl.convertToColor
+import org.maplibre.compose.expression.dsl.feature
+import org.maplibre.compose.expression.dsl.textOffset
+import org.maplibre.compose.expression.value.LineCap
+import org.maplibre.compose.expression.value.LineJoin
+import org.maplibre.compose.layer.LineLayer
+import org.maplibre.compose.layer.SymbolLayer
 import org.maplibre.spatialk.geojson.Feature
 import org.maplibre.spatialk.geojson.FeatureCollection
 import org.maplibre.spatialk.geojson.LineString
@@ -110,46 +110,40 @@ private fun DirectionLayers(
     val fade = if (routeStyle == UiOptions.ROUTE_MOTION_THICKEN) 1f else reveal
     val widthFactor =
         if (routeStyle == UiOptions.ROUTE_MOTION_FADE) 1f else ROUTE_THIN_SHARE + (1f - ROUTE_THIN_SHARE) * reveal
-    LineLayer(
-        id = "$id-line",
-        source = lines,
-        cap = const(if (hollow) LineCap.Round else LineCap.Butt),
-        join = const(LineJoin.Round),
-        color = feature[COLOR].convertToColor(const(Color.White)),
-        width = const((if (hollow) HOLLOW_EDGE_DP * 2 + HOLLOW_GAP_DP else LINE_WIDTH_DP.toFloat()).dp * widthFactor),
+    LineLayer(id = "$id-line", source = lines) {
+        cap = const(if (hollow) LineCap.Round else LineCap.Butt)
+        join = const(LineJoin.Round)
+        color = feature[COLOR].convertToColor(const(Color.White))
+        width = const((if (hollow) HOLLOW_EDGE_DP * 2 + HOLLOW_GAP_DP else LINE_WIDTH_DP.toFloat()).dp * widthFactor)
         // Positive offsets are to the right of the line's own direction, so the opposite direction lands on the far
         // side.
-        offset = const(SEPARATION_DP.dp),
-        opacity = const(fade),
-    )
+        offset = const(SEPARATION_DP.dp)
+        opacity = const(fade)
+    }
     if (hollow) {
         // The pale, see-through core of the outline: one capsule with rounded ends, not two separate lines.
-        LineLayer(
-            id = "$id-line-core",
-            source = lines,
-            cap = const(LineCap.Round),
-            join = const(LineJoin.Round),
-            color = const(Color.White),
-            width = const(HOLLOW_GAP_DP.dp * widthFactor),
-            opacity = const(HOLLOW_CORE_OPACITY * fade),
-            offset = const(SEPARATION_DP.dp),
-        )
+        LineLayer(id = "$id-line-core", source = lines) {
+            cap = const(LineCap.Round)
+            join = const(LineJoin.Round)
+            color = const(Color.White)
+            width = const(HOLLOW_GAP_DP.dp * widthFactor)
+            opacity = const(HOLLOW_CORE_OPACITY * fade)
+            offset = const(SEPARATION_DP.dp)
+        }
     }
-    SymbolLayer(
-        id = "$id-arrow",
-        source = arrows,
-        textField = feature[ARROW].asString(),
-        textFont = const(listOf("Noto Sans Regular")),
-        textColor = feature[COLOR].convertToColor(const(Color.White)),
-        textHaloColor = const(Color.Black),
-        textHaloWidth = const(1.dp),
-        textSize = const(ARROW_TEXT_SIZE_SP.sp),
-        textRotate = feature[ROTATION].asNumber(),
+    SymbolLayer(id = "$id-arrow", source = arrows) {
+        textField = feature[ARROW].asString()
+        textFont = const(listOf("Noto Sans Regular"))
+        textColor = feature[COLOR].convertToColor(const(Color.White))
+        textHaloColor = const(Color.Black)
+        textHaloWidth = const(1.dp)
+        textSize = const(ARROW_TEXT_SIZE_SP.sp)
+        textRotate = feature[ROTATION].asNumber()
         // The offset turns with the glyph: back from the node so the tip lands on it, and to the right onto the line.
-        textOffset = textOffset((-ARROW_BACK_EM).em, SEPARATION_EM.em),
-        textAllowOverlap = const(true),
-        textIgnorePlacement = const(true),
-    )
+        textOffset = textOffset((-ARROW_BACK_EM).em, SEPARATION_EM.em)
+        textAllowOverlap = const(true)
+        textIgnorePlacement = const(true)
+    }
     // Text turned half a circle to stay upright has its left and right swapped, so those labels need the opposite side.
     LabelLayer("$id-label", edges.filterNot { it.labelFlipped }, preset, palette, LABEL_SIDE_EM)
     LabelLayer("$id-label-flipped", edges.filter { it.labelFlipped }, preset, palette, -LABEL_SIDE_EM)
@@ -164,21 +158,19 @@ private fun LabelLayer(
     sideEm: Float,
 ) {
     val labels = rememberFeatureSource(edges, preset, palette) { edgesToLabels(edges, preset, palette) }
-    SymbolLayer(
-        id = id,
-        source = labels,
-        textField = feature[LABEL].asString(),
-        textFont = const(listOf("Noto Sans Regular")),
-        textColor = feature[COLOR].convertToColor(const(Color.White)),
-        textHaloColor = const(Color.Black),
-        textHaloWidth = const(LABEL_HALO_DP.dp),
-        textSize = const(LABEL_TEXT_SIZE_SP.sp),
-        textRotate = feature[ROTATION].asNumber(),
+    SymbolLayer(id = id, source = labels) {
+        textField = feature[LABEL].asString()
+        textFont = const(listOf("Noto Sans Regular"))
+        textColor = feature[COLOR].convertToColor(const(Color.White))
+        textHaloColor = const(Color.Black)
+        textHaloWidth = const(LABEL_HALO_DP.dp)
+        textSize = const(LABEL_TEXT_SIZE_SP.sp)
+        textRotate = feature[ROTATION].asNumber()
         // On the outer side of its own line, where the other direction's label cannot reach.
-        textOffset = textOffset(0.em, sideEm.em),
-        textAllowOverlap = const(true),
-        textIgnorePlacement = const(true),
-    )
+        textOffset = textOffset(0.em, sideEm.em)
+        textAllowOverlap = const(true)
+        textIgnorePlacement = const(true)
+    }
 }
 
 private fun edgeColor(edge: TracerouteEdge, preset: ModemPreset?, palette: Map<Quality, String>): String {

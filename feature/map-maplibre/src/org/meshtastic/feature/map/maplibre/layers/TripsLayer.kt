@@ -37,19 +37,19 @@ import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.jsonPrimitive
 import kotlinx.serialization.json.put
 import org.jetbrains.compose.resources.decodeToImageBitmap
-import org.maplibre.compose.expressions.dsl.asString
-import org.maplibre.compose.expressions.dsl.case
-import org.maplibre.compose.expressions.dsl.const
-import org.maplibre.compose.expressions.dsl.feature
-import org.maplibre.compose.expressions.dsl.image
-import org.maplibre.compose.expressions.dsl.switch
-import org.maplibre.compose.expressions.value.LineCap
-import org.maplibre.compose.expressions.value.LineJoin
-import org.maplibre.compose.expressions.value.SymbolAnchor
+import org.maplibre.compose.expression.dsl.asString
+import org.maplibre.compose.expression.dsl.branch
+import org.maplibre.compose.expression.dsl.const
+import org.maplibre.compose.expression.dsl.feature
+import org.maplibre.compose.expression.dsl.image
+import org.maplibre.compose.expression.dsl.match
+import org.maplibre.compose.expression.value.LineCap
+import org.maplibre.compose.expression.value.LineJoin
+import org.maplibre.compose.expression.value.SymbolAnchor
 import org.maplibre.compose.interaction.ClickResult
-import org.maplibre.compose.layers.CircleLayer
-import org.maplibre.compose.layers.LineLayer
-import org.maplibre.compose.layers.SymbolLayer
+import org.maplibre.compose.layer.CircleLayer
+import org.maplibre.compose.layer.LineLayer
+import org.maplibre.compose.layer.SymbolLayer
 import org.maplibre.spatialk.geojson.Feature
 import org.maplibre.spatialk.geojson.FeatureCollection
 import org.maplibre.spatialk.geojson.LineString
@@ -81,19 +81,19 @@ internal fun TripMomentLayer() {
                 ),
             )
         }
-    CircleLayer(
-        id = "trip-moment",
-        source = source,
-        color = const(Color.White),
-        radius = const(MOMENT_RADIUS_DP.dp),
-        strokeColor = const(TRIP_COLOR),
-        strokeWidth = const(TRIP_WIDTH_DP.dp),
-        onClick = {
-            Logger.i { "Wędrówki: znacznik chwili zdjęty z mapy" }
-            TripViewRequest.moment.value = null
-            ClickResult.Consume
-        },
-    )
+    CircleLayer(id = "trip-moment", source = source) {
+        color = const(Color.White)
+        radius = const(MOMENT_RADIUS_DP.dp)
+        strokeColor = const(TRIP_COLOR)
+        strokeWidth = const(TRIP_WIDTH_DP.dp)
+        interactions {
+            onClick {
+                Logger.i { "Wędrówki: znacznik chwili zdjęty z mapy" }
+                TripViewRequest.moment.value = null
+                ClickResult.Consume
+            }
+        }
+    }
 }
 
 /** MT_SW: the saved hikes switched on in the Hikes window: their routes, and a drop with the picture at each stop. */
@@ -116,15 +116,13 @@ internal fun TripsLayer() {
                 },
             )
         }
-    LineLayer(
-        id = "trips-line",
-        source = lines,
-        cap = const(LineCap.Round),
-        join = const(LineJoin.Round),
-        color = const(TRIP_COLOR),
-        width = const(TRIP_WIDTH_DP.dp),
-        opacity = const(TRIP_OPACITY),
-    )
+    LineLayer(id = "trips-line", source = lines) {
+        cap = const(LineCap.Round)
+        join = const(LineJoin.Round)
+        color = const(TRIP_COLOR)
+        width = const(TRIP_WIDTH_DP.dp)
+        opacity = const(TRIP_OPACITY)
+    }
 
     val stops =
         shown.flatMap { trip -> trip.stops.filter { it.photos.isNotEmpty() }.map { trip.id to it } }.take(MAX_DROPS)
@@ -174,29 +172,30 @@ private fun TripDrops(layerId: String, stops: List<Pair<String, org.meshtastic.f
             )
         }
     val owner = stops.associate { it.second.id to it.first }
-    SymbolLayer(
-        id = layerId,
-        source = points,
+    SymbolLayer(id = layerId, source = points) {
         iconImage =
-        switch(
-            input = feature[KEY_STOP].asString(const("")),
-            *painters.map { (id, painter) -> case(id, image(painter, TRIP_DROP_SIZE)) }.toTypedArray(),
-            fallback = image(painters.values.first(), TRIP_DROP_SIZE),
-        ),
+            match(
+                input = feature[KEY_STOP].asString(const("")),
+                branches = painters.map { (id, painter) -> branch(id, image(painter, size = TRIP_DROP_SIZE)) },
+                fallback = image(painters.values.first(), size = TRIP_DROP_SIZE),
+            )
         // The tip of the drop is the place.
-        iconAnchor = const(SymbolAnchor.Bottom),
-        iconAllowOverlap = const(true),
-        onClick = { features ->
-            val id = features.firstOrNull()?.properties?.get(KEY_STOP)?.jsonPrimitive?.content
-            val tripId = id?.let(owner::get)
-            if (id != null && tripId != null) {
-                TripViewRequest.stop.value = tripId to id
-                ClickResult.Consume
-            } else {
-                ClickResult.Pass
+        iconAnchor = const(SymbolAnchor.Bottom)
+        iconAllowOverlap = const(true)
+        interactions {
+            onClick { event ->
+                val features = event.hits.map { it.feature }
+                val id = features.firstOrNull()?.properties?.get(KEY_STOP)?.jsonPrimitive?.content
+                val tripId = id?.let(owner::get)
+                if (id != null && tripId != null) {
+                    TripViewRequest.stop.value = tripId to id
+                    ClickResult.Consume
+                } else {
+                    ClickResult.Pass
+                }
             }
-        },
-    )
+        }
+    }
 }
 
 /** The painter of each drop. A picture arrives a moment after the drop does, and then the painter is replaced. */

@@ -25,6 +25,7 @@
 - **Skaidraus režimo įspėjimas.** Kai įrenginys tik perduoda neapdorotus signalus kitai programai, programa įspėja, sustabdo siuntimą ir leidžia išjungti šį režimą.
 - **Raudona atrakinta spyna pokalbyje.** Atsakymas, užšifruotas kanalo raktu, lieka tame pačiame privačiame pokalbyje ir yra pažymėtas.
 ## better | Patobulinimai
+- **Naujas žemėlapio variklis.** Visuose įrenginiuose žemėlapis naudoja perdarytą variklį; išvaizda ir valdymas nesikeičia.
 - DI modeliai sąraše išdėstyti nuo mažiausio iki didžiausio.
 - **Tamsus žemėlapis tamsioje temoje.** Kol nepasirinksite žemėlapio iš sąrašo, tamsioje temoje žemėlapis yra tamsus; „OpenStreetMap – Tamsesnis žemėlapis“ taip pat yra sąraše.
 - **Sklandesnis ekranas.** Žemėlapis švelniai atsiranda, pasirinkimo sąrašai išsiskleidžia iš po savo mygtuko, o pranešimai ir skirtukai juda be šuolių.

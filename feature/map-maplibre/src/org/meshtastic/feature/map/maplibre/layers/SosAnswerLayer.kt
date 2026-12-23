@@ -22,9 +22,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import org.maplibre.compose.expressions.dsl.const
+import org.maplibre.compose.expression.dsl.const
 import org.maplibre.compose.interaction.ClickResult
-import org.maplibre.compose.layers.CircleLayer
+import org.maplibre.compose.layer.CircleLayer
 import org.meshtastic.core.common.di.graphAccessor
 import org.meshtastic.core.model.Node
 import org.meshtastic.core.repository.SosAck
@@ -54,24 +54,25 @@ internal fun SosAnswerLayer(unclustered: List<Node>, onNodeClick: (Int) -> Unit)
     for (ack in SosAck.entries) {
         val nodes = remember(unclustered, latest) { unclustered.filter { latest[it.num] == ack } }
         val source = rememberFeatureSource(nodes) { nodesToFeatureCollection(nodes) }
-        CircleLayer(
-            id = "sos-answer-${ack.name.lowercase()}",
-            source = source,
-            color = const(Color.Transparent),
-            radius = const(ringRadius(ack).dp),
-            strokeColor = const(ringColor(ack)),
-            strokeWidth = const(RING_WIDTH_DP.dp),
+        CircleLayer(id = "sos-answer-${ack.name.lowercase()}", source = source) {
+            color = const(Color.Transparent)
+            radius = const(ringRadius(ack).dp)
+            strokeColor = const(ringColor(ack))
+            strokeWidth = const(RING_WIDTH_DP.dp)
             // A tap on the ring opens the node like a tap on its chip does.
-            onClick = { features ->
-                val num = features.firstNotNullOfOrNull { it.properties?.get(NodeFeatureKeys.NODE_NUM).lenientInt() }
-                if (num == null) {
-                    ClickResult.Pass
-                } else {
-                    onNodeClick(num)
-                    ClickResult.Consume
+            interactions {
+                onClick { event ->
+                    val features = event.hits.map { it.feature }
+                    val num = features.firstNotNullOfOrNull { it.properties?.get(NodeFeatureKeys.NODE_NUM).lenientInt() }
+                    if (num == null) {
+                        ClickResult.Pass
+                    } else {
+                        onNodeClick(num)
+                        ClickResult.Consume
+                    }
                 }
-            },
-        )
+            }
+        }
     }
 }
 

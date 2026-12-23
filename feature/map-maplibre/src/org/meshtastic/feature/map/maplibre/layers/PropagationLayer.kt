@@ -32,12 +32,12 @@ import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.JsonObject
-import org.maplibre.compose.expressions.dsl.const
-import org.maplibre.compose.layers.LineLayer
-import org.maplibre.compose.layers.RasterLayer
-import org.maplibre.compose.sources.rememberImageSource
-import org.maplibre.compose.util.PositionQuad
-import org.maplibre.compose.util.PreparedImage
+import org.maplibre.compose.expression.dsl.const
+import org.maplibre.compose.layer.LineLayer
+import org.maplibre.compose.layer.RasterLayer
+import org.maplibre.compose.source.PositionQuad
+import org.maplibre.compose.source.rememberImageSource
+import org.maplibre.compose.style.PreparedImage
 import org.maplibre.spatialk.geojson.Feature
 import org.maplibre.spatialk.geojson.FeatureCollection
 import org.maplibre.spatialk.geojson.LineString
@@ -110,12 +110,10 @@ private fun RegionOutlines(regions: List<PropagationRegion>) {
                 },
             )
         }
-    LineLayer(
-        id = "$PROPAGATION_LAYER_ID-outline",
-        source = source,
-        color = const(Color.White.copy(alpha = OUTLINE_ALPHA)),
-        width = const(1.dp),
-    )
+    LineLayer(id = "$PROPAGATION_LAYER_ID-outline", source = source) {
+        color = const(Color.White.copy(alpha = OUTLINE_ALPHA))
+        width = const(1.dp)
+    }
 }
 
 @Suppress("InjectDispatcher")
@@ -148,7 +146,9 @@ private fun RegionLayer(
             )
         }
     val source = rememberImageSource(quad, prepared)
-    RasterLayer(id = "$PROPAGATION_LAYER_ID-${region.id}", source = source, opacity = const(opacity))
+    RasterLayer(id = "$PROPAGATION_LAYER_ID-${region.id}", source = source) {
+        opacity = const(opacity)
+    }
 }
 
 private fun mercatorY(latDeg: Double): Double = ln(tan(PI / 4 + latDeg * PI / 360))

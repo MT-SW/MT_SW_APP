@@ -72,7 +72,6 @@ import org.meshtastic.core.resources.map_offline_unavailable
 import org.meshtastic.core.resources.map_select_download_region
 import org.meshtastic.core.resources.map_start_download
 import org.meshtastic.core.resources.map_tile_download_estimate
-import org.meshtastic.core.resources.map_tile_limit_reached
 import org.meshtastic.core.resources.map_zoom_levels
 import org.meshtastic.core.resources.offline_area_hint
 import org.meshtastic.core.resources.offline_area_radius_km
@@ -426,8 +425,6 @@ private fun DownloadProgress.summary(): String = when (this) {
 
     // Upstream's message, which is not ours to localise, and more useful than a generic failure line.
     is DownloadProgress.Error -> message
-
-    is DownloadProgress.TileLimitExceeded -> stringResource(Res.string.map_tile_limit_reached, limit.toInt())
 
     else -> EM_DASH
 }

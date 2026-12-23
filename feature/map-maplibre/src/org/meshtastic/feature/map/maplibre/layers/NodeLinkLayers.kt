@@ -24,13 +24,13 @@ import androidx.compose.ui.unit.dp
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.put
-import org.maplibre.compose.expressions.dsl.const
-import org.maplibre.compose.expressions.dsl.convertToColor
-import org.maplibre.compose.expressions.dsl.feature
-import org.maplibre.compose.expressions.value.LineCap
-import org.maplibre.compose.expressions.value.LineJoin
-import org.maplibre.compose.layers.LineLayer
-import org.maplibre.compose.sources.GeoJsonSource
+import org.maplibre.compose.expression.dsl.const
+import org.maplibre.compose.expression.dsl.convertToColor
+import org.maplibre.compose.expression.dsl.feature
+import org.maplibre.compose.expression.value.LineCap
+import org.maplibre.compose.expression.value.LineJoin
+import org.maplibre.compose.layer.LineLayer
+import org.maplibre.compose.source.GeoJsonSource
 import org.maplibre.spatialk.geojson.Feature
 import org.maplibre.spatialk.geojson.FeatureCollection
 import org.maplibre.spatialk.geojson.LineString
@@ -79,42 +79,34 @@ internal fun NodeLinkLayers(links: List<MapLink>, nodes: List<Node>) {
         HollowLinkLayer("node-links-reported", reportedSource, REPORTED_OPACITY)
         return
     }
-    LineLayer(
-        id = "node-links-direct-outline",
-        source = heardSource,
-        cap = const(LineCap.Round),
-        join = const(LineJoin.Round),
-        color = const(Color.White),
-        width = const((HEARD_WIDTH_DP + OUTLINE_EXTRA_DP).dp),
-        opacity = const(HEARD_OUTLINE_OPACITY),
-    )
-    LineLayer(
-        id = "node-links-reported-outline",
-        source = reportedSource,
-        cap = const(LineCap.Round),
-        join = const(LineJoin.Round),
-        color = const(Color.White),
-        width = const((REPORTED_WIDTH_DP + OUTLINE_EXTRA_DP).dp),
-        opacity = const(REPORTED_OUTLINE_OPACITY),
-    )
-    LineLayer(
-        id = "node-links-direct",
-        source = heardSource,
-        cap = const(LineCap.Round),
-        join = const(LineJoin.Round),
-        color = feature[COLOR].convertToColor(const(Color.Gray)),
-        width = const(HEARD_WIDTH_DP.dp),
-        opacity = const(HEARD_OPACITY),
-    )
-    LineLayer(
-        id = "node-links-reported",
-        source = reportedSource,
-        cap = const(LineCap.Round),
-        join = const(LineJoin.Round),
-        color = feature[COLOR].convertToColor(const(Color.Gray)),
-        width = const(REPORTED_WIDTH_DP.dp),
-        opacity = const(REPORTED_OPACITY),
-    )
+    LineLayer(id = "node-links-direct-outline", source = heardSource) {
+        cap = const(LineCap.Round)
+        join = const(LineJoin.Round)
+        color = const(Color.White)
+        width = const((HEARD_WIDTH_DP + OUTLINE_EXTRA_DP).dp)
+        opacity = const(HEARD_OUTLINE_OPACITY)
+    }
+    LineLayer(id = "node-links-reported-outline", source = reportedSource) {
+        cap = const(LineCap.Round)
+        join = const(LineJoin.Round)
+        color = const(Color.White)
+        width = const((REPORTED_WIDTH_DP + OUTLINE_EXTRA_DP).dp)
+        opacity = const(REPORTED_OUTLINE_OPACITY)
+    }
+    LineLayer(id = "node-links-direct", source = heardSource) {
+        cap = const(LineCap.Round)
+        join = const(LineJoin.Round)
+        color = feature[COLOR].convertToColor(const(Color.Gray))
+        width = const(HEARD_WIDTH_DP.dp)
+        opacity = const(HEARD_OPACITY)
+    }
+    LineLayer(id = "node-links-reported", source = reportedSource) {
+        cap = const(LineCap.Round)
+        join = const(LineJoin.Round)
+        color = feature[COLOR].convertToColor(const(Color.Gray))
+        width = const(REPORTED_WIDTH_DP.dp)
+        opacity = const(REPORTED_OPACITY)
+    }
 }
 
 /**
@@ -123,24 +115,20 @@ internal fun NodeLinkLayers(links: List<MapLink>, nodes: List<Node>) {
  */
 @Composable
 private fun HollowLinkLayer(id: String, source: GeoJsonSource, opacity: Float) {
-    LineLayer(
-        id = id,
-        source = source,
-        cap = const(LineCap.Round),
-        join = const(LineJoin.Round),
-        color = feature[COLOR].convertToColor(const(Color.Gray)),
-        width = const((HOLLOW_EDGE_DP * 2 + HOLLOW_GAP_DP).dp),
-        opacity = const(opacity),
-    )
-    LineLayer(
-        id = "$id-core",
-        source = source,
-        cap = const(LineCap.Round),
-        join = const(LineJoin.Round),
-        color = const(Color.White),
-        width = const(HOLLOW_GAP_DP.dp),
-        opacity = const(HOLLOW_CORE_OPACITY),
-    )
+    LineLayer(id = id, source = source) {
+        cap = const(LineCap.Round)
+        join = const(LineJoin.Round)
+        color = feature[COLOR].convertToColor(const(Color.Gray))
+        width = const((HOLLOW_EDGE_DP * 2 + HOLLOW_GAP_DP).dp)
+        opacity = const(opacity)
+    }
+    LineLayer(id = "$id-core", source = source) {
+        cap = const(LineCap.Round)
+        join = const(LineJoin.Round)
+        color = const(Color.White)
+        width = const(HOLLOW_GAP_DP.dp)
+        opacity = const(HOLLOW_CORE_OPACITY)
+    }
 }
 
 /** One line per link whose two nodes both have a position; the others cannot be placed on the map. */

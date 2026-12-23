@@ -25,6 +25,7 @@
 - **Şeffaf mod uyarısı.** Cihaz yalnızca ham sinyalleri başka bir programa aktarıyorsa uygulama uyarır, gönderimi durdurur ve bu modu kapatmanıza izin verir.
 - **Sohbette kırmızı açık kilit.** Kanal anahtarıyla şifrelenmiş yanıt aynı özel sohbette kalır ve işaretlenir.
 ## better | İyileştirmeler
+- **Yeni harita motoru.** Harita tüm cihazlarda yeniden yapılmış bir motor kullanır; görünüm ve kullanım aynı kalır.
 - Listedeki yapay zekâ modelleri küçükten büyüğe sıralanmıştır.
 - **Koyu temada koyu harita.** Listeden bir harita seçene kadar koyu temada harita koyudur; „OpenStreetMap – Daha koyu harita“ da listededir.
 - **Daha akıcı ekran.** Harita yavaşça belirir, seçim listeleri düğmelerinin altından açılır, mesajlar ve sekmeler sıçramadan hareket eder.

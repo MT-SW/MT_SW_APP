@@ -22,8 +22,8 @@ import org.maplibre.compose.camera.CameraAnimation
 import org.maplibre.compose.camera.CameraFit
 import org.maplibre.compose.camera.CameraPosition
 import org.maplibre.compose.camera.CameraUpdate
+import org.maplibre.compose.camera.DpPadding
 import org.maplibre.compose.map.MapState
-import org.maplibre.compose.util.DpPadding
 import org.maplibre.spatialk.geojson.BoundingBox
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.milliseconds
@@ -57,7 +57,7 @@ internal suspend fun MapState.frameBounds(
     duration: Duration? = null,
 ) {
     // Null when the padding and insets leave no room to fit anything; the camera stays put.
-    val fitted = cameraForBounds(bounds, CameraFit(fitPadding = padding)) ?: return
+    val fitted = cameraForBounds(bounds, CameraFit(margin = padding)) ?: return
     // A [duration] gives a slower, smoother ease (the opening of the map); without one the standard short ease is used.
     val animation =
         if (duration == null) {

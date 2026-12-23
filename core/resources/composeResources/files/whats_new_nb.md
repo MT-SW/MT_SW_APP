@@ -25,6 +25,7 @@
 - **Advarsel om gjennomsiktig modus.** Når enheten bare videresender rå signaler til et annet program, advarer appen, stanser sendingen og lar deg slå av denne modusen.
 - **Rød åpen hengelås i samtalen.** Et svar kryptert med kanalnøkkelen blir i samme privatsamtale og er merket.
 ## better | Forbedringer
+- **Ny kartmotor.** Kartet bruker en ombygd motor på alle enheter; utseende og betjening er som før.
 - KI-modellene i listen er sortert fra minst til størst.
 - **Mørkt kart i mørkt tema.** Helt til du velger et kart fra listen, er kartet mørkt i mørkt tema; «OpenStreetMap – Mørkere kart» står også på listen.
 - **Jevnere skjerm.** Kartet toner rolig inn, valglister åpnes fra under knappen sin, og meldinger og faner beveger seg uten hopp.

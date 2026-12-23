@@ -407,7 +407,7 @@ private fun BoxScope.BoxAuthoringSlot(editing: WaypointEditing, mapState: MapSta
 
     BoxAuthoringBar(
         onCancel = editing.onCancelBox,
-        onUseVisibleRegion = { mapState.viewport?.visibleBounds?.toBoundingBox()?.let(editing.onUseVisibleRegion) },
+        onUseVisibleRegion = { mapState.viewport?.visibleBounds()?.toBoundingBox()?.let(editing.onUseVisibleRegion) },
         modifier =
         Modifier.align(Alignment.BottomCenter)
             .padding(
@@ -544,7 +544,7 @@ private fun BoxScope.MapToolbar(
                 OfflineMapTarget(
                     styleUrl = (basemaps.current as? Basemap.Vector)?.styleUri,
                     rasterBasemap = basemaps.current as? Basemap.Raster,
-                    bounds = { mapState.viewport?.visibleBounds?.toBoundingBox() },
+                    bounds = { mapState.viewport?.visibleBounds()?.toBoundingBox() },
                     zoom = { mapState.cameraPosition.zoom },
                     showRegion = { box -> scope.launch { mapState.animateCameraToBounds(box) } },
                 ),

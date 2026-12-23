@@ -23,11 +23,11 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.serialization.json.JsonObject
-import org.maplibre.compose.expressions.dsl.const
-import org.maplibre.compose.expressions.value.LineCap
-import org.maplibre.compose.expressions.value.LineJoin
-import org.maplibre.compose.layers.CircleLayer
-import org.maplibre.compose.layers.LineLayer
+import org.maplibre.compose.expression.dsl.const
+import org.maplibre.compose.expression.value.LineCap
+import org.maplibre.compose.expression.value.LineJoin
+import org.maplibre.compose.layer.CircleLayer
+import org.maplibre.compose.layer.LineLayer
 import org.maplibre.spatialk.geojson.Feature
 import org.maplibre.spatialk.geojson.FeatureCollection
 import org.maplibre.spatialk.geojson.LineString
@@ -59,15 +59,13 @@ internal fun RoutePlaybackLayer() {
                     ),
                 )
             }
-        LineLayer(
-            id = "route-playback-trail",
-            source = trail,
-            cap = const(LineCap.Round),
-            join = const(LineJoin.Round),
-            color = const(TRAIL_COLOR),
-            width = const(TRAIL_WIDTH_DP.dp),
-            opacity = const(TRAIL_OPACITY),
-        )
+        LineLayer(id = "route-playback-trail", source = trail) {
+            cap = const(LineCap.Round)
+            join = const(LineJoin.Round)
+            color = const(TRAIL_COLOR)
+            width = const(TRAIL_WIDTH_DP.dp)
+            opacity = const(TRAIL_OPACITY)
+        }
     }
     val dot =
         rememberFeatureSource(now) {
@@ -80,14 +78,12 @@ internal fun RoutePlaybackLayer() {
                 ),
             )
         }
-    CircleLayer(
-        id = "route-playback-dot",
-        source = dot,
-        color = const(TRAIL_COLOR),
-        radius = const(DOT_RADIUS_DP.dp),
-        strokeColor = const(Color.White),
-        strokeWidth = const(3.dp),
-    )
+    CircleLayer(id = "route-playback-dot", source = dot) {
+        color = const(TRAIL_COLOR)
+        radius = const(DOT_RADIUS_DP.dp)
+        strokeColor = const(Color.White)
+        strokeWidth = const(3.dp)
+    }
 }
 
 private const val TRAIL_WIDTH_DP = 5

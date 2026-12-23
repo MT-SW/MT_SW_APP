@@ -39,17 +39,17 @@ import kotlinx.serialization.json.put
 import org.jetbrains.compose.resources.stringResource
 import org.maplibre.compose.camera.CameraAnimation
 import org.maplibre.compose.camera.CameraUpdate
-import org.maplibre.compose.expressions.dsl.asNumber
-import org.maplibre.compose.expressions.dsl.const
-import org.maplibre.compose.expressions.dsl.feature
-import org.maplibre.compose.expressions.dsl.interpolate
-import org.maplibre.compose.expressions.dsl.linear
-import org.maplibre.compose.expressions.value.LineCap
-import org.maplibre.compose.expressions.value.LineJoin
+import org.maplibre.compose.expression.dsl.asNumber
+import org.maplibre.compose.expression.dsl.const
+import org.maplibre.compose.expression.dsl.feature
+import org.maplibre.compose.expression.dsl.interpolate
+import org.maplibre.compose.expression.dsl.linear
+import org.maplibre.compose.expression.value.LineCap
+import org.maplibre.compose.expression.value.LineJoin
 import org.maplibre.compose.interaction.ClickResult
-import org.maplibre.compose.layers.CircleLayer
-import org.maplibre.compose.layers.LineLayer
-import org.maplibre.compose.sources.GeoJsonOptions
+import org.maplibre.compose.layer.CircleLayer
+import org.maplibre.compose.layer.LineLayer
+import org.maplibre.compose.source.GeoJsonOptions
 import org.maplibre.spatialk.geojson.Feature
 import org.maplibre.spatialk.geojson.FeatureCollection
 import org.maplibre.spatialk.geojson.LineString
@@ -428,19 +428,17 @@ private fun TrackLineLayer(points: List<TrackPoint>, color: Color, snrByTime: Ma
                 }
             }
         }
-    LineLayer(
-        id = "track-line",
-        source = source,
-        cap = const(LineCap.Round),
-        join = const(LineJoin.Round),
-        width = const(3.dp),
+    LineLayer(id = "track-line", source = source) {
+        cap = const(LineCap.Round)
+        join = const(LineJoin.Round)
+        width = const(3.dp)
         gradient =
-        interpolate(
-            linear(),
-            feature.lineProgress(),
-            *stops.map { (progress, stopColor) -> progress to const(stopColor) }.toTypedArray(),
-        ),
-    )
+            interpolate(
+                linear(),
+                feature.lineProgress(),
+                *stops.map { (progress, stopColor) -> progress to const(stopColor) }.toTypedArray(),
+            )
+    }
 }
 
 /** Every recorded position, oldest faintest. Tapping one reports it so the caller's list can follow along. */
@@ -453,31 +451,31 @@ private fun TrackPointLayer(
     onPositionSelect: ((Int) -> Unit)?,
 ) {
     val source = rememberFeatureSource(points, snrByTime) { pointFeatures(points, snrByTime) }
-    CircleLayer(
-        id = "track-points",
-        source = source,
+    CircleLayer(id = "track-points", source = source) {
         color =
-        if (snrByTime == null) {
-            const(color)
-        } else {
-            interpolate(linear(), feature[TRACK_SNR_KEY].asNumber(), *snrColorStops())
-        },
-        radius = const(5.dp),
-        strokeColor = const(Color.White),
-        strokeWidth = const(2.dp),
-        opacity = if (snrByTime == null) feature[TRACK_ALPHA_KEY].asNumber() else const(1f),
-        // Where points overlap the newest one wins, rather than whichever the query happened to return first —
-        // the same reason the node chips resolve a stacked tap by rank instead of by query order.
-        onClick = { features ->
-            features
-                .mapNotNull { it.properties?.get(TRACK_POINT_KEY).lenientInt() }
-                .maxOrNull()
-                ?.let { time ->
-                    onPositionSelect?.invoke(time)
-                    ClickResult.Consume
-                } ?: ClickResult.Pass
-        },
-    )
+            if (snrByTime == null) {
+                const(color)
+            } else {
+                interpolate(linear(), feature[TRACK_SNR_KEY].asNumber(), *snrColorStops())
+            }
+        radius = const(5.dp)
+        strokeColor = const(Color.White)
+        strokeWidth = const(2.dp)
+        opacity = if (snrByTime == null) feature[TRACK_ALPHA_KEY].asNumber() else const(1f)
+        interactions {
+            // Where points overlap the newest one wins, rather than whichever the query happened to return first —
+            // the same reason the node chips resolve a stacked tap by rank instead of by query order.
+            onClick { event ->
+                event.hits
+                    .mapNotNull { it.feature.properties?.get(TRACK_POINT_KEY).lenientInt() }
+                    .maxOrNull()
+                    ?.let { time ->
+                        onPositionSelect?.invoke(time)
+                        ClickResult.Consume
+                    } ?: ClickResult.Pass
+            }
+        }
+    }
 }
 
 /** The colour ramp of a point by its SNR: the legend's steps, with a grey tail for points nobody measured. */
@@ -499,37 +497,31 @@ private fun CompareTrackLayer(points: List<TrackPoint>, color: Color) {
                 ),
             )
         }
-    LineLayer(
-        id = "compare-line",
-        source = lineSource,
-        cap = const(LineCap.Round),
-        join = const(LineJoin.Round),
-        color = const(color),
-        width = const(3.dp),
-    )
+    LineLayer(id = "compare-line", source = lineSource) {
+        cap = const(LineCap.Round)
+        join = const(LineJoin.Round)
+        color = const(color)
+        width = const(3.dp)
+    }
     val pointSource = rememberFeatureSource(points, "compare") { pointFeatures(points) }
-    CircleLayer(
-        id = "compare-points",
-        source = pointSource,
-        color = const(color),
-        radius = const(4.dp),
-        strokeColor = const(Color.White),
-        strokeWidth = const(1.dp),
-    )
+    CircleLayer(id = "compare-points", source = pointSource) {
+        color = const(color)
+        radius = const(4.dp)
+        strokeColor = const(Color.White)
+        strokeWidth = const(1.dp)
+    }
 }
 
 @Composable
 private fun SelectedTrackPointLayer(points: List<TrackPoint>, selectedTime: Int) {
     val source =
         rememberFeatureSource(points, selectedTime) { pointFeatures(points.filter { it.second == selectedTime }) }
-    CircleLayer(
-        id = "track-selected",
-        source = source,
-        color = const(MapColors.Highlight),
-        radius = const(8.dp),
-        strokeColor = const(Color.White),
-        strokeWidth = const(2.dp),
-    )
+    CircleLayer(id = "track-selected", source = source) {
+        color = const(MapColors.Highlight)
+        radius = const(8.dp)
+        strokeColor = const(Color.White)
+        strokeWidth = const(2.dp)
+    }
 }
 
 /** The node's own chip, at the head of the track. */

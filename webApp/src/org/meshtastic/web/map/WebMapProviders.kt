@@ -45,7 +45,7 @@ import org.meshtastic.feature.map.maplibre.component.ImportedLayersSlot
 import org.meshtastic.feature.map.maplibre.layers.rememberImportedRenderableLayers
 import org.meshtastic.feature.map.survey.SignalSurveySection
 
-/** The MapLibre map surfaces web renders through MapLibre GL JS, the same set as the desktop host. */
+/** The MapLibre map surfaces web renders through MapLibre's WebAssembly engine, the same set as the desktop host. */
 fun webMapProviders(): Array<ProvidedValue<*>> = arrayOf(
     LocalPlannerAvailable provides true,
     LocalMapViewProvider provides

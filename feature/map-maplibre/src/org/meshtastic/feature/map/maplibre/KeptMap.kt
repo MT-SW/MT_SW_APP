@@ -26,12 +26,12 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import co.touchlab.kermit.Logger
+import org.maplibre.compose.MaplibreComposable
 import org.maplibre.compose.camera.CameraPosition
 import org.maplibre.compose.map.DefaultMapRuntime
 import org.maplibre.compose.map.MapState
 import org.maplibre.compose.map.rememberMapState
 import org.maplibre.compose.style.BaseStyle
-import org.maplibre.compose.util.MaplibreComposable
 
 // ktfmt puts the two annotations on a line of their own, ktlint wants one space: the formatter wins.
 @Suppress("ktlint:standard:function-type-modifier-spacing", "FunctionTypeModifierSpacing")

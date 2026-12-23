@@ -19,13 +19,13 @@ package org.meshtastic.feature.map.maplibre.layers
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
-import org.maplibre.compose.expressions.dsl.const
-import org.maplibre.compose.layers.HillshadeLayer
-import org.maplibre.compose.layers.RasterLayer
-import org.maplibre.compose.sources.RasterDemEncoding
-import org.maplibre.compose.sources.TileSetOptions
-import org.maplibre.compose.sources.rememberRasterDemTileSource
-import org.maplibre.compose.sources.rememberRasterTileSource
+import org.maplibre.compose.expression.dsl.const
+import org.maplibre.compose.layer.HillshadeLayer
+import org.maplibre.compose.layer.RasterLayer
+import org.maplibre.compose.source.RasterDemEncoding
+import org.maplibre.compose.source.TileSetOptions
+import org.maplibre.compose.source.rememberRasterDemTileSource
+import org.maplibre.compose.source.rememberRasterTileSource
 import org.meshtastic.core.ui.theme.LocalMonochrome
 import org.meshtastic.feature.map.layers.opacityOf
 import org.meshtastic.feature.map.maplibre.component.rememberHasPictureMaps
@@ -66,15 +66,13 @@ internal fun RasterBasemapLayer(basemap: Basemap.Raster) {
         )
     val dimmed = basemap.id == Basemaps.OpenStreetMapDark.id
     // In the black-and-white themes the map tiles lose their colour too (-1 = fully desaturated).
-    RasterLayer(
-        id = "basemap-${basemap.id}",
-        source = source,
-        saturation = const(if (LocalMonochrome.current) -1f else 0f),
+    RasterLayer(id = "basemap-${basemap.id}", source = source) {
+        saturation = const(if (LocalMonochrome.current) -1f else 0f)
         // The darker map: light and dark swap places and the colours are turned back to their own side.
-        brightnessMin = const(if (dimmed) DIM_DARKEST else 0f),
-        brightnessMax = const(if (dimmed) DIM_LIGHTEST else 1f),
-        hueRotate = const(if (dimmed) HALF_TURN else 0f),
-    )
+        brightnessMin = const(if (dimmed) DIM_DARKEST else 0f)
+        brightnessMax = const(if (dimmed) DIM_LIGHTEST else 1f)
+        hueRotate = const(if (dimmed) HALF_TURN else 0f)
+    }
 }
 
 /**
@@ -105,13 +103,13 @@ private const val HALF_TURN = 180f
 /**
  * Renders the toggled overlays, in registry order, above the basemap and below the mesh data.
  *
- * @param opacity per-overlay opacity, keyed by [MapOverlay.id]. See
+ * @param layerOpacities per-overlay opacity, keyed by [MapOverlay.id]. See
  *   [org.meshtastic.core.repository.MapPrefs.layerOpacity].
  */
 @Composable
-internal fun MapOverlayLayers(overlays: List<MapOverlay>, opacity: Map<String, Float>) {
+internal fun MapOverlayLayers(overlays: List<MapOverlay>, layerOpacities: Map<String, Float>) {
     overlays.forEach { overlay ->
-        val layerOpacity = opacity.opacityOf(overlay.id)
+        val layerOpacity = layerOpacities.opacityOf(overlay.id)
         when (overlay) {
             is MapOverlay.Hillshade -> HillshadeOverlayLayer(overlay, layerOpacity)
 
@@ -122,12 +120,11 @@ internal fun MapOverlayLayers(overlays: List<MapOverlay>, opacity: Map<String, F
                         from = overlay.spec.toTileSetOptions(),
                         tileSize = overlay.spec.tileSize,
                     )
-                RasterLayer(
-                    id = "overlay-${overlay.id}",
-                    source = source,
-                    opacity = const(layerOpacity),
-                    saturation = const(if (LocalMonochrome.current) -1f else 0f),
-                )
+                val monochrome = LocalMonochrome.current
+                RasterLayer(id = "overlay-${overlay.id}", source = source) {
+                    opacity = const(layerOpacity)
+                    saturation = const(if (monochrome) -1f else 0f)
+                }
             }
         }
     }
@@ -155,11 +152,9 @@ private fun HillshadeOverlayLayer(overlay: MapOverlay.Hillshade, opacity: Float)
                 DemEncoding.MAPBOX -> RasterDemEncoding.Mapbox
             },
         )
-    HillshadeLayer(
-        id = "overlay-${overlay.id}",
-        source = source,
-        shadowColor = const(Color.Black.copy(alpha = opacity)),
-        highlightColor = const(Color.White.copy(alpha = opacity)),
-        accentColor = const(Color.Black.copy(alpha = opacity)),
-    )
+    HillshadeLayer(id = "overlay-${overlay.id}", source = source) {
+        shadowColor = const(Color.Black.copy(alpha = opacity))
+        highlightColor = const(Color.White.copy(alpha = opacity))
+        accentColor = const(Color.Black.copy(alpha = opacity))
+    }
 }
