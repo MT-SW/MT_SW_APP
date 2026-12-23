@@ -1,411 +1,396 @@
 ---
-title: Settings — Modules & Admin
-parent: User Guide
+title: Impostazioni — Moduli e amministrazione
+parent: Guida utente
 nav_order: 8
-last_updated: 2026-11-25
-description: Configure optional feature modules (MQTT, telemetry, canned messages, TAK, and more) and perform device administration.
+last_updated: 2026-11-20
+description: Configura i moduli facoltativi (MQTT, telemetria, messaggi predefiniti, TAK e altri) ed esegui l'amministrazione del dispositivo.
 aliases:
   - modules
   - module-config
   - administration
 ---
 
-# Settings — Modules & Admin
+# Impostazioni — Moduli e amministrazione
 
-Configure optional feature modules and perform device administration. Modules extend MT_SW with specialized capabilities — each can be independently enabled or disabled.
+Configura i moduli facoltativi ed esegui l'amministrazione del dispositivo. I moduli estendono MT_SW con funzioni specializzate — ognuno può essere attivato o disattivato in modo indipendente.
 
-Enable only the modules you use. Disabling unused modules reduces airtime, saves battery, and simplifies your configuration. A module you expect can be missing for three reasons: your node's role doesn't enable it, your firmware is older than the release that added it, or the firmware build excludes it for this hardware.
+Attiva solo i moduli che usi. Disattivare i moduli inutilizzati riduce il tempo di trasmissione, risparmia batteria e semplifica la configurazione. Un modulo che ti aspetti può mancare per tre motivi: il ruolo del tuo nodo non lo attiva, il tuo firmware è più vecchio della versione che lo ha introdotto, oppure la build del firmware lo esclude per questo hardware.
 
-Module settings use a card-based layout with toggle switches, dropdowns, text fields, and sliders:
+Le impostazioni dei moduli usano un layout a schede con interruttori, menu a tendina, campi di testo e cursori:
 
-![A toggle setting in the on position](../../assets/screenshots/settings_switch.png)
+![Un'impostazione a interruttore in posizione attiva](../../assets/screenshots/settings_switch.png)
 
-![A dropdown setting, expanded to show its list of options](../../assets/screenshots/settings_dropdown.png)
+![Un'impostazione a menu a tendina, aperta per mostrare l'elenco delle opzioni](../../assets/screenshots/settings_dropdown.png)
 
-![A text field setting with a value entered](../../assets/screenshots/settings_text_field.png)
+![Un'impostazione a campo di testo con un valore inserito](../../assets/screenshots/settings_text_field.png)
 
-![A module settings card with its title and grouped controls](../../assets/screenshots/settings_titled_card.png)
+![Una scheda delle impostazioni di un modulo con il titolo e i comandi raggruppati](../../assets/screenshots/settings_titled_card.png)
 
-## Impostazioni moduli
+## Configurazione dei moduli
 
-Every module lives under **Settings → Module configuration**.
+Ogni modulo si trova in **Impostazioni → Configurazione moduli**.
 
-Saving a module screen restarts the node: the button reads **Save & restart**, and the node is unreachable for a few seconds afterwards. External Notification and Mesh Beacon are the exceptions: their button reads **Save**. External Notification may still restart the node for some changes, while a Mesh Beacon change applies without a restart.
+Salvando una schermata di modulo il nodo si riavvia: il pulsante dice **Salva e riavvia**, e il nodo non è raggiungibile per alcuni secondi. Notifica esterna e Faro mesh fanno eccezione: il loro pulsante dice **Salva**. Notifica esterna può comunque riavviare il nodo per alcune modifiche, mentre una modifica al Faro mesh si applica senza riavvio.
 
-### MQTT module
+### Modulo MQTT
 
-Bridges mesh messages to and from an MQTT broker for internet connectivity. This is how you extend your mesh beyond LoRa range or integrate with home automation systems.
+Collega i messaggi della mesh a un broker MQTT e viceversa, per la connessione a internet. È così che estendi la tua mesh oltre la portata di LoRa o la integri con i sistemi di domotica.
 
-| Impostazione             | Descrizione                                                                                                                                                                                                                                                                      | Predefinito           |
-| ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------- |
-| Indirizzo                | MQTT broker address                                                                                                                                                                                                                                                              | `mqtt.meshtastic.org` |
-| Crittografia abilitata   | Publish packets still encrypted with the channel key                                                                                                                                                                                                                             | On                    |
-| JSON Output Enabled      | Publish and consume MQTT messages as JSON. Shown only for a node on firmware older than 2.8, which removed JSON support, or while the setting is still on                                                                                        | Disattivato           |
-| Map Reporting            | Publish position to the public map — see the map reporting card that follows                                                                                                                                                                                                     | Disattivato           |
-| Proxy to client attivato | Let the connected app carry the node's MQTT traffic, instead of the node reaching the broker itself                                                                                                                                                                              | Disattivato           |
-| MQTT abilitato           | Turn the MQTT bridge on                                                                                                                                                                                                                                                          | Disattivato           |
-| MQTT proxy in this app   | The app-side half of **MQTT Client Proxy**: whether this app acts as that relay. It shows whether the relay is running, and can be turned on only while **MQTT Enabled** and **MQTT Client Proxy** are both on. See [MQTT](mqtt) | —                     |
-| Password                 | Authentication password                                                                                                                                                                                                                                                          | The public broker's   |
-| Root topic               | Base MQTT topic path                                                                                                                                                                                                                                                             | `msh`                 |
-| TLS abilitato            | Use a secure connection                                                                                                                                                                                                                                                          | Disattivato           |
-| Username                 | Authentication username                                                                                                                                                                                                                                                          | The public broker's   |
-
-Turning **Map Reporting** on reveals a consent card headed _Consent to Share Unencrypted Node Data
-via MQTT_, with an **I agree.** switch under it. The rest of the card doesn't exist on screen
-until you agree:
+| Impostazione | Descrizione | Predefinito |
+|---------|-------------|---------|
+| Indirizzo | Indirizzo del broker MQTT | `mqtt.meshtastic.org` |
+| Crittografia attiva | Pubblica i pacchetti ancora cifrati con la chiave del canale | Attivo |
+| Output JSON attivo | Pubblica e riceve i messaggi MQTT in formato JSON. Visibile solo per un nodo con firmware più vecchio della 2.8, che ha rimosso il supporto JSON, oppure finché l'impostazione è ancora attiva | Disattivato |
+| Segnalazione sulla mappa | Pubblica la posizione sulla mappa pubblica — vedi la scheda di segnalazione sulla mappa che segue | Disattivato |
+| Proxy client MQTT | Lascia che l'app collegata trasporti il traffico MQTT del nodo, invece che il nodo raggiunga da solo il broker | Disattivato |
+| MQTT attivo | Attiva il ponte MQTT | Disattivato |
+| Proxy MQTT in questa app | La parte lato app di **Proxy client MQTT**: indica se questa app fa da ripetitore. Mostra se il ripetitore è in funzione, e può essere attivato solo mentre **MQTT attivo** e **Proxy client MQTT** sono entrambi attivi. Vedi [MQTT](mqtt) | — |
+| Password | Password di autenticazione | Quella del broker pubblico |
+| Topic principale | Percorso base del topic MQTT | `msh` |
+| TLS attivo | Usa una connessione sicura | Disattivato |
+| Nome utente | Nome utente di autenticazione | Quello del broker pubblico |
+
+Attivando **Segnalazione sulla mappa** compare una scheda di consenso intitolata *Consenso alla condivisione dei dati del nodo non cifrati
+via MQTT*, con un interruttore **Accetto.** sotto. Il resto della scheda non esiste sullo schermo
+finché non accetti:
 
-| Impostazione                    | Descrizione                                                                                                                                                                              |
-| ------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Sono d’accordo. | Explicit consent to transmit your node data, including an approximate position, unencrypted. Map reporting doesn't start without it                                      |
-| Map Publish Interval            | How often to report. A dropdown of fixed intervals from 1 hour to 72 hours — nothing shorter is offered                                                                  |
-| Precision slider                | The slider has no label of its own. It sets how coarsely your position is published, from 12 to 15; the line beneath reads _±_ the resulting distance, in your own units |
+| Impostazione | Descrizione |
+|---------|-------------|
+| Accetto. | Consenso esplicito a trasmettere i dati del tuo nodo, inclusa una posizione approssimativa, non cifrati. Senza di esso la segnalazione sulla mappa non parte |
+| Intervallo di pubblicazione sulla mappa | Ogni quanto segnalare. Un menu a tendina di intervalli fissi da 1 ora a 72 ore — non ne viene offerto uno più breve |
+| Cursore di precisione | Il cursore non ha una propria etichetta. Imposta quanto grossolanamente viene pubblicata la tua posizione, da 12 a 15; la riga sotto riporta *±* la distanza risultante, nelle tue unità |
 
-See [MQTT](mqtt) for a detailed usage guide including encryption, privacy, and broker setup.
+Vedi [MQTT](mqtt) per una guida dettagliata all'uso, comprese la crittografia, la privacy e la configurazione del broker.
 
-### Serial module
-
-Enables serial port communication for external device integrations (GPS modules, sensors, or custom hardware). When enabled, the node's serial port can send and receive protobuf or text data, allowing external microcontrollers or computers to interact with the mesh.
+### Modulo seriale
+
+Attiva la comunicazione sulla porta seriale per le integrazioni con dispositivi esterni (moduli GPS, sensori o hardware personalizzato). Quando è attivo, la porta seriale del nodo può inviare e ricevere dati protobuf o di testo, permettendo a microcontrollori o computer esterni di interagire con la mesh.
 
-| Impostazione                                                                                     | Descrizione                                                                                                                                                                                                                         | Predefinito |
-| ------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
-| Velocità della seriale                                                                           | Port speed, from **110 Baud** to **921600 Baud**                                                                                                                                                                                    | Predefinito |
-| Echo abilitato                                                                                   | Echo packets you send back over the serial port                                                                                                                                                                                     | Disattivato |
-| Modalità seriale                                                                                 | Which protocol the port speaks: **Default**, **Simple**, **Protobufs**, **Text Message**, **NMEA Positions**, or **CalTopo**, plus `WS85`, `VE_DIRECT`, `MS_CONFIG`, `LOG` and `LOGTEXT` under their firmware names | Predefinito |
-| Sovrascrivi La Porta Seriale Della Console                                                       | Take over the port the debug console normally uses                                                                                                                                                                                  | Disattivato |
-| Receive data (rxd) GPIO pin / Transmit data (txd) GPIO pin | GPIO pins for the serial connection                                                                                                                                                                                                 | 0           |
-| Seriale abilitata                                                                                | Turn serial communication on                                                                                                                                                                                                        | Disattivato |
-| Timeout                                                                                          | How long to wait before treating received data as a complete packet. 0 uses 250 ms                                                                                                                                  | 0           |
+| Impostazione | Descrizione | Predefinito |
+|---------|-------------|---------|
+| Baud | Velocità della porta, da **110 Baud** a **921600 Baud** | Predefinito |
+| Eco | Rimanda al mittente i pacchetti che invii sulla porta seriale | Disattivato |
+| Modalità | Quale protocollo parla la porta: **Predefinito**, **Semplice**, **Protobuf**, **Messaggio di testo**, **Posizioni NMEA**, oppure **CalTopo**, più `WS85`, `VE_DIRECT`, `MS_CONFIG`, `LOG` e `LOGTEXT` con i nomi del firmware | Predefinito |
+| Sostituisci la porta della console | Prende il controllo della porta che di solito usa la console di debug | Disattivato |
+| Pin GPIO di ricezione dati (rxd) / Pin GPIO di trasmissione dati (txd) | Pin GPIO per la connessione seriale | 0 |
+| Seriale attiva | Attiva la comunicazione seriale | Disattivato |
+| Timeout | Quanto attendere prima di considerare i dati ricevuti un pacchetto completo. 0 usa 250 ms | 0 |
 
-### External Notification module
+### Modulo Notifica esterna
 
-Controls buzzer, LED, or vibration alerts on your node hardware. Useful for devices that need to physically signal when a message arrives — particularly helpful for unattended or outdoor installations.
-
-There are two independent triggers — an incoming **message**, and a received **bell** character —
-and each can drive the LED, the buzzer and the vibration motor separately, giving six toggles. The
-firmware turns the module on, and picks the outputs, on hardware that has a buzzer, vibration motor
-or notification LED; elsewhere everything starts off.
-
-| Impostazione                                                                                                         | Descrizione                                                                                                                            |
-| -------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| Output per LED active high                                                                                           | Whether the LED pin is active high or low. Shown once **Output pin GPIO** is set                                       |
-| Alert when receiving a bell / Alert GPIO buzzer when receiving a bell / Alert GPIO vibra motor when receiving a bell | Which outputs fire on a received bell character                                                                                        |
-| Alert when receiving a message / Alert GPIO buzzer when receiving a message / Vibra Motor Alert                      | Which outputs fire on an incoming message                                                                                              |
-| Notifica esterna attivata                                                                                            | Master toggle for the module                                                                                                           |
-| GPIO Output Duration                                                                                                 | How long a single alert lasts                                                                                                          |
-| Nag Timeout                                                                                                          | Keep repeating the alert for this long until it is acknowledged. **Unset** disables nagging                            |
-| LED Output (GPIO)                                                                                 | Pin the LED is wired to                                                                                                                |
-| Output buzzer (GPIO)                                                                              | Pin the buzzer is wired to                                                                                                             |
-| Output vibrazione (GPIO)                                                                          | Pin the vibration motor is wired to                                                                                                    |
-| Suoneria                                                                                                             | The tone played on a PWM buzzer, in RTTTL. Can be imported from a file                                                 |
-| Usa I2S come buzzer                                                                                                  | Send the alert through an I2S audio output instead                                                                                     |
-| Usa buzzer PWM                                                                                                       | Drive the buzzer with PWM, which allows tones rather than a single pitch. Shown once **Output pin buzzer GPIO** is set |
+Controlla gli avvisi con cicalino, LED o vibrazione sull'hardware del nodo. È utile per i dispositivi che devono segnalare fisicamente l'arrivo di un messaggio — particolarmente utile per installazioni incustodite o all'aperto.
+
+Ci sono due attivazioni indipendenti — un **messaggio** in arrivo e un carattere campanello ricevuto —
+e ciascuna può comandare separatamente il LED, il cicalino e il motorino di vibrazione, dando sei interruttori. Il firmware
+accende il modulo e sceglie le uscite, su hardware che ha un cicalino, un motorino di vibrazione
+o un LED di notifica; altrove tutto parte spento.
+
+| Impostazione | Descrizione |
+|---------|-------------|
+| Attivo | Se il pin del LED è attivo alto o basso. Compare una volta impostato **Pin GPIO di uscita** |
+| Avvisa alla ricezione di un campanello / Avvisa cicalino GPIO alla ricezione di un campanello / Avvisa vibrazione GPIO alla ricezione di un campanello | Quali uscite si attivano alla ricezione di un carattere campanello |
+| Avvisa alla ricezione di un messaggio / Avvisa cicalino GPIO alla ricezione di un messaggio / Avviso vibrazione | Quali uscite si attivano alla ricezione di un messaggio |
+| Notifica esterna attiva | Interruttore generale del modulo |
+| Durata dell'uscita GPIO | Quanto dura un singolo avviso |
+| Timeout di insistenza | Ripete l'avviso per questo tempo finché non viene confermato. **Non impostato** disattiva l'insistenza |
+| Pin GPIO di uscita | Pin a cui è collegato il LED |
+| Pin GPIO del cicalino di uscita | Pin a cui è collegato il cicalino |
+| Pin GPIO della vibrazione di uscita | Pin a cui è collegato il motorino di vibrazione |
+| Suoneria | Il tono riprodotto da un cicalino PWM, in RTTTL. Può essere importato da un file |
+| Usa I2S come cicalino | Invia l'avviso attraverso un'uscita audio I2S |
+| Usa cicalino PWM | Pilota il cicalino con PWM, che consente toni invece di una sola nota. Compare una volta impostato **Pin GPIO del cicalino di uscita** |
 
-### Store & Forward module
+### Modulo Store & Forward
 
-Buffers messages for nodes that were temporarily offline, then replays them when those nodes reconnect. Essential for meshes where nodes go in and out of range regularly — ensures messages aren't lost during brief disconnections. A server needs an ESP32 with PSRAM or a Linux `meshtasticd` node. A node in the Router or Router Late role acts as a server even with the server setting off.
+Conserva i messaggi destinati ai nodi temporaneamente offline, poi li riproduce quando quei nodi si ricollegano. Essenziale per le mesh in cui i nodi entrano e escono dalla portata regolarmente — assicura che i messaggi non vadano persi durante brevi disconnessioni. Un server richiede un ESP32 con PSRAM o un nodo `meshtasticd` su Linux. Un nodo con ruolo Router o Router Late agisce da server anche con l'impostazione server disattivata.
 
-| Impostazione                                      | Descrizione                                                                        | Predefinito |
-| ------------------------------------------------- | ---------------------------------------------------------------------------------- | ----------- |
-| Cronologia ritorno max                            | Most stored messages returned per request. 0 uses 25               | 0           |
-| Finestra di ritorno cronologia                    | How far back, in minutes, stored messages are returned. 0 uses 240 | 0           |
-| Numero di record                                  | Most messages to store. 0 uses three quarters of the free PSRAM    | 0           |
-| Heartbeat                                         | Periodically announce that this node is a store-and-forward server                 | Disattivato |
-| Server                                            | Act as a store-and-forward server for the mesh                                     | Disattivato |
-| Store &amp; Forward abilitato | Turn store and forward on                                                          | Disattivato |
+| Impostazione | Descrizione | Predefinito |
+|---------|-------------|---------|
+| Numero massimo di messaggi restituiti alla richiesta | Il massimo di messaggi memorizzati restituiti per richiesta. 0 usa 25 | 0 |
+| Finestra di restituzione della cronologia | Quanto indietro, in minuti, vengono restituiti i messaggi memorizzati. 0 usa 240 | 0 |
+| Numero di record | Il massimo di messaggi da memorizzare. 0 usa tre quarti della PSRAM libera | 0 |
+| Invia battito | Annuncia periodicamente che questo nodo è un server store-and-forward | Disattivato |
+| Server | Agisce da server store-and-forward per la mesh | Disattivato |
+| Store and Forward attivo | Attiva store and forward | Disattivato |
 
-### Range Test module
+### Modulo Test di portata
 
-Automated range testing tool for evaluating link quality between nodes. When enabled, the node periodically transmits test messages with incrementing counters. A receiver node logs these messages, allowing you to walk or drive away and later analyze at what distance messages stopped arriving.
+Strumento automatico per valutare la qualità del collegamento tra i nodi. Quando è attivo, il nodo trasmette periodicamente messaggi di test con contatori progressivi. Un nodo ricevitore registra questi messaggi, così puoi allontanarti a piedi o in auto e poi analizzare a quale distanza hanno smesso di arrivare.
 
-Range Test only works on a secured primary channel. As long as your primary channel still uses the
-default channel key, the interval and CSV controls stay disabled — you can still switch an
-already-enabled module off — and saving force-disables the module if the channel has reverted to
-public.
+Il test di portata funziona solo su un canale primario protetto. Finché il tuo canale primario usa ancora
+la chiave predefinita, i controlli di intervallo e CSV restano disattivati — puoi comunque spegnere
+un modulo già attivo — e salvando il modulo viene forzatamente disattivato se il canale è tornato
+pubblico.
 
-| Impostazione                                                             | Descrizione                                                                                                         | Predefinito   |
-| ------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------- | ------------- |
-| Test distanza massima abilitato                                          | Turn range testing on                                                                                               | Disattivato   |
-| Salva .CSV nella memoria (solo ESP32) | Log received test data as a CSV on the node's own filesystem. ESP32 nodes only                      | Disattivato   |
-| Intervallo Del Mittente                                                  | Time between test transmissions, chosen from a dropdown of fixed intervals. **Unset** stops sending | Non impostato |
+| Impostazione | Descrizione | Predefinito |
+|---------|-------------|---------|
+| Test di portata attivo | Attiva il test di portata | Disattivato |
+| Salva | Registra i dati di test ricevuti come CSV nel filesystem del nodo. Solo nodi ESP32 | Disattivato |
+| Intervallo di invio | Tempo tra una trasmissione di test e l'altra, scelto da un menu a tendina di intervalli fissi. **Non impostato** interrompe l'invio | Non impostato |
 
-### Telemetry module
+### Modulo Telemetria
 
-Controls what telemetry data your node shares with the mesh. Telemetry includes device health (battery, uptime) and environmental sensor data (temperature, humidity, pressure).
+Controlla quali dati di telemetria il tuo nodo condivide con la mesh. La telemetria comprende lo stato del dispositivo (batteria, tempo di attività) e i dati dei sensori ambientali (temperatura, umidità, pressione).
 
-Each of the four metric groups has its own enable toggle and its own interval, so you can report
-battery health often and sensors rarely. The intervals run from 30 minutes to 72 hours.
+Ognuno dei quattro gruppi di metriche ha il proprio interruttore di attivazione e il proprio intervallo, così puoi segnalare
+lo stato della batteria spesso e i sensori raramente. Gli intervalli vanno da 30 minuti a 72 ore.
 
-| Impostazione                                      | Descrizione                                                                                                                                                                                 | Predefinito |
-| ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
-| Modulo metriche della qualità dell'aria abilitato | Report particulate and CO₂ sensor data                                                                                                                                                      | Disattivato |
-| Intervallo aggiornamento metriche qualità aria    | How often to report them                                                                                                                                                                    | —           |
-| Invia Telemetria Dispositivo                      | Send device metrics to the mesh. When it is off, they go only to connected clients. Only shown on firmware 2.7.13 and newer | Disattivato |
-| Intervallo aggiornamento metriche dispositivo     | How often to report battery, uptime and channel utilization                                                                                                                                 | —           |
-| Usa i gradi Fahrenheit nelle metriche ambientali  | Use °F on the device's display. This is the node's screen only — the app follows your phone's locale, see [Units & Locale](units-and-locale)            | Disattivato |
-| Modulo metriche ambientali abilitato              | Report the attached environment sensors                                                                                                                                                     | Disattivato |
-| Intervallo aggiornamento metriche ambientali      | How often to report them                                                                                                                                                                    | —           |
-| Modulo metriche di alimentazione abilitato        | Report the per-channel voltage and current readings                                                                                                                                         | Disattivato |
-| Intervallo aggiornamento metriche alimentazione   | How often to report them                                                                                                                                                                    | —           |
-| Metriche di alimentazione visualizzate su schermo | Also show power readings on the device's display                                                                                                                                            | Disattivato |
-| Show air quality on device screen                 | Also show air quality readings on the device's display. Shown for firmware 2.7.18 and later                                                 | Disattivato |
-| Show environment on device screen                 | Also show environment readings on the device's display                                                                                                                                      | Disattivato |
+| Impostazione | Descrizione | Predefinito |
+|---------|-------------|---------|
+| Metriche della qualità dell'aria attive | Segnala i dati dei sensori di particolato e CO₂ | Disattivato |
+| Intervallo delle metriche della qualità dell'aria | Ogni quanto segnalarle | — |
+| Trasmetti metriche del dispositivo | Invia le metriche del dispositivo alla mesh. Quando è disattivato, vengono inviate solo ai client collegati. Visibile solo con firmware 2.7.13 e successivi | Disattivato |
+| Intervallo delle metriche del dispositivo | Ogni quanto segnalare batteria, tempo di attività e utilizzo del canale | — |
+| Mostra in Fahrenheit | Usa °F sullo schermo del dispositivo. È solo lo schermo del nodo — l'app segue la lingua e la regione del tuo telefono, vedi [Unità e impostazioni regionali](units-and-locale) | Disattivato |
+| Metriche ambientali attive | Segnala i sensori ambientali collegati | Disattivato |
+| Intervallo delle metriche ambientali | Ogni quanto segnalarle | — |
+| Misura della potenza attiva | Segnala le letture di tensione e corrente per canale | Disattivato |
+| Intervallo delle metriche di potenza | Ogni quanto segnalarle | — |
+| Schermata della potenza | Mostra anche le letture di potenza sullo schermo del dispositivo | Disattivato |
+| Mostra qualità dell'aria sullo schermo del dispositivo | Mostra anche le letture della qualità dell'aria sullo schermo del dispositivo. Visibile per il firmware 2.7.18 e successivi | Disattivato |
+| Mostra ambiente sullo schermo del dispositivo | Mostra anche le letture ambientali sullo schermo del dispositivo | Disattivato |
 
-See [Telemetry & Sensors](telemetry-and-sensors) for supported sensors and configuration recommendations.
+Vedi [Telemetria e sensori](telemetry-and-sensors) per i sensori supportati e le raccomandazioni di configurazione.
 
-### Canned Message module
+### Modulo Messaggi predefiniti
 
-Pre-configured messages accessible from the node's physical buttons (for nodes with rotary encoders, keypads, or similar input hardware). Define a list of quick-send messages that can be transmitted without a phone connected — ideal for field use.
+Messaggi preconfigurati accessibili dai pulsanti fisici del nodo (per i nodi con encoder rotativi, tastierini o hardware di input simile). Definisci un elenco di messaggi di invio rapido che possono essere trasmessi senza un telefono collegato — ideale per l'uso sul campo.
 
-| Impostazione                                                                 | Descrizione                                                                                                                                        | Predefinito |
-| ---------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
-| Clockwise Rotary Event / Counterclockwise Rotary Event / Encoder Press Event | Which key event each encoder action produces: **None**, **Up**, **Down**, **Left**, **Right**, **Select**, **Back**, or **Cancel** | Nessuno     |
-| Messaggi                                                                     | Newline-separated list of messages                                                                                                                 | Vuoto       |
-| Pin A / Pin B / Press Pin                                                    | The three pins the rotary encoder is wired to                                                                                                      | 0           |
-| Rotary Encoder                                                               | Use a rotary encoder as the input device                                                                                                           | Disattivato |
-| Invia campanella                                                             | Send a bell character alongside the message, so a receiving node's External Notification module can sound                                          | Disattivato |
-| Up/Down/Select Input                                                         | A separate, simpler input scheme using up/down/select buttons rather than an encoder                                                               | Disattivato |
+| Impostazione | Descrizione | Predefinito |
+|---------|-------------|---------|
+| Evento rotazione oraria / Evento rotazione antioraria / Evento pressione encoder | Quale evento di tasto produce ogni azione dell'encoder: **Nessuno**, **Su**, **Giù**, **Sinistra**, **Destra**, **Seleziona**, **Indietro**, oppure **Annulla** | Nessuno |
+| Messaggi | Elenco di messaggi separati da a capo | Vuoto |
+| Pin A / Pin B / Pin di pressione | I tre pin a cui è collegato l'encoder rotativo | 0 |
+| Encoder rotativo | Usa un encoder rotativo come dispositivo di input | Disattivato |
+| Invia campanello | Invia un carattere campanello insieme al messaggio, così il modulo Notifica esterno del nodo ricevente può suonare | Disattivato |
+| Input Su/Giù/Seleziona | Uno schema di input separato e più semplice, con pulsanti su/giù/seleziona invece di un encoder | Disattivato |
 
-Some boards with built-in encoders or keys come with the input settings filled in. Two older
-fields, **Canned message enabled** and **Allow input source**, appear only for a node on firmware
-older than 2.7, or while they still hold a value.
+Alcune schede con encoder o tasti integrati arrivano con le impostazioni di input già compilate. Due campi più vecchi,
+**Messaggi predefiniti attivi** e **Consenti sorgente di input**, compaiono solo per un nodo con firmware più vecchio della 2.7,
+oppure finché contengono ancora un valore.
 
-### Audio module
+### Modulo Audio
 
-Codec2 audio support for low-bandwidth voice communication over the mesh. This is an **experimental** feature that encodes voice into very small data packets using the Codec2 codec. It needs specific hardware, an I2S microphone and speaker, and the voice quality is low.
+Supporto audio Codec2 per la comunicazione vocale a bassa larghezza di banda sulla mesh. È una funzione **sperimentale**: codifica la voce in pacchetti di dati molto piccoli usando il codec Codec2. Richiede un hardware specifico, un microfono e un altoparlante I2S, e la qualità vocale è bassa.
 
-| Impostazione                      | Descrizione                                                                                                            | Predefinito |
-| --------------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ----------- |
-| Frequenza di campionamento CODEC2 | Codec2 bitrate, from **450 bps** to **3200 bps**. Lower rates use less bandwidth and give poorer audio | Predefinito |
-| CODEC 2 attivato                  | Turn the audio module on                                                                                               | Disattivato |
-| I2S Clock Pin                     | GPIO pin for the I2S bit clock                                                                                         | 0           |
-| I2S Data In Pin                   | GPIO pin for I2S data in                                                                                               | 0           |
-| I2S Data Out Pin                  | GPIO pin for I2S data out                                                                                              | 0           |
-| I2S Word Select Pin               | GPIO pin for I2S word select                                                                                           | 0           |
-| Pin PTT                           | GPIO pin for the push-to-talk button. 0 uses GPIO 39                                                   | 0           |
+| Impostazione | Descrizione | Predefinito |
+|---------|-------------|---------|
+| Bitrate | Bitrate di Codec2, da **450 bps** a **3200 bps**. Velocità più basse usano meno banda e danno un audio più scarso | Predefinito |
+| Codec2 attivo | Attiva il modulo audio | Disattivato |
+| Pin del clock I2S | Pin GPIO per il clock di bit I2S | 0 |
+| Pin dati in ingresso I2S | Pin GPIO per i dati I2S in ingresso | 0 |
+| Pin dati in uscita I2S | Pin GPIO per i dati I2S in uscita | 0 |
+| Pin di selezione di parola I2S | Pin GPIO per la selezione di parola I2S | 0 |
+| Pin PTT | Pin GPIO del pulsante per parlare (push-to-talk). 0 usa il GPIO 39 | 0 |
 
-### Remote Hardware module
+### Modulo Hardware remoto
 
-GPIO control over the mesh network. Allows a remote node to read or write GPIO pins on another node — useful for activating relays, reading switches, or controlling external hardware from a distance.
+Controllo dei GPIO attraverso la rete mesh. Permette a un nodo remoto di leggere o scrivere i pin GPIO di un altro nodo — utile per attivare relè, leggere interruttori o controllare hardware esterno a distanza.
 
-> ⚠️ **Warning:** Turning on **Allow undefined pin access** gives remote nodes access to all GPIO pins, which could interfere with the node's own hardware. Turn it on only on dedicated GPIO nodes.
+> ⚠️ **Attenzione:** attivando **Consenti accesso a pin non definiti** i nodi remoti ottengono accesso a tutti i pin GPIO, il che può interferire con l'hardware del nodo. Attivalo solo su nodi GPIO dedicati.
 
-| Impostazione                        | Descrizione                                                     | Predefinito |
-| ----------------------------------- | --------------------------------------------------------------- | ----------- |
-| Consenti accesso a pin non definiti | Allow access to any GPIO pin (security risk) | Disattivato |
-| Pin disponibili                     | Up to 4 GPIO pins this node exposes for remote read/write       | Nessuno     |
-| Hardware Remoto abilitato           | Turn remote GPIO access on                                      | Disattivato |
+| Impostazione | Descrizione | Predefinito |
+|---------|-------------|---------|
+| Consenti accesso a pin non definiti | Consente l'accesso a qualsiasi pin GPIO (rischio per la sicurezza) | Disattivato |
+| Pin disponibili | Fino a 4 pin GPIO che questo nodo espone per la lettura/scrittura remota | Nessuno |
+| Hardware remoto attivo | Attiva l'accesso GPIO remoto | Disattivato |
 
-### Neighbor Info module
+### Modulo Informazioni sui vicini
 
-Broadcasts information about directly heard neighbors, enabling mesh topology mapping. Each enabled node periodically shares a list of the other nodes it can hear and their signal quality.
+Trasmette informazioni sui nodi vicini che sente direttamente, permettendo la mappatura della topologia della mesh. Ogni nodo attivo condivide periodicamente un elenco degli altri nodi che può sentire e della loro qualità del segnale.
 
-| Impostazione                  | Descrizione                                                                                                                                          | Predefinito                             |
-| ----------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------- |
-| Info Nodi Vicini abilitato    | Turn neighbor broadcasting on                                                                                                                        | Disattivato                             |
-| Trasmettere su LoRa           | Also broadcast neighbor info over LoRa, not just MQTT and the connected app. Unavailable on a channel using the default key and name | Disattivato                             |
-| Intervallo Interrogazione GPS | How often to broadcast the neighbor list, in seconds. Minimum 4 hours                                                                | 0 (firmware default) |
+| Impostazione | Descrizione | Predefinito |
+|---------|-------------|---------|
+| Informazioni sui vicini attive | Attiva la trasmissione delle informazioni sui vicini | Disattivato |
+| Trasmetti via LoRa | Trasmette le informazioni sui vicini anche via LoRa, non solo via MQTT e l'app collegata. Non disponibile su un canale che usa la chiave e il nome predefiniti | Disattivato |
+| Intervallo di aggiornamento | Ogni quanto trasmettere l'elenco dei vicini, in secondi. Minimo 4 ore | 0 (predefinito del firmware) |
 
-See [Local Mesh Discovery](discovery) for how to use neighbor data for mesh topology exploration.
+Vedi [Scoperta della mesh locale](discovery) per sapere come usare i dati dei vicini per esplorare la topologia della mesh.
 
-### Ambient Lighting module
+### Modulo Luce ambientale
 
-Controls onboard NeoPixel or other addressable RGB LEDs on supported hardware. Can be used for visual status indicators, notification lights, or decorative effects.
+Controlla i NeoPixel o altri LED RGB indirizzabili presenti sull'hardware supportato. Possono servire come indicatori di stato visivi, luci di notifica o effetti decorativi.
 
-Pick the color with the swatch's **Preset colors** row or the **Red**, **Green** and **Blue** sliders.
-**Advanced** opens number fields for the same three values.
+Scegli il colore con la riga **Colori predefiniti** del campione o con i cursori **Rosso**, **Verde** e **Blu**.
+**Avanzate** apre campi numerici per gli stessi tre valori.
 
-| Impostazione       | Descrizione                               | Predefinito                  |
-| ------------------ | ----------------------------------------- | ---------------------------- |
-| Attuale            | LED drive current, 0 to 31                | 10                           |
-| LED di stato       | Turn the LED on or off                    | Disattivato                  |
-| Red / Green / Blue | Individual color channel values, 0 to 255 | Derived from the node number |
+| Impostazione | Descrizione | Predefinito |
+|---------|-------------|---------|
+| Corrente | Corrente di pilotaggio del LED, da 0 a 31 | 10 |
+| Stato del LED | Accende o spegne il LED | Disattivato |
+| Rosso / Verde / Blu | Singoli valori dei canali colore, da 0 a 255 | Derivati dal numero del nodo |
 
-### Detection Sensor module
+### Modulo Sensore di rilevamento
 
-Turns your node into a motion or door sensor alert system. When a GPIO pin detects a state change (motion detected, door opened), the node broadcasts an alert message over the mesh.
+Trasforma il tuo nodo in un sistema di allarme per sensori di movimento o di porta. Quando un pin GPIO rileva un cambio di stato (movimento rilevato, porta aperta), il nodo trasmette un messaggio di allarme sulla mesh.
 
-| Impostazione                              | Descrizione                                                                                                                                                       | Predefinito                                                                          |
-| ----------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
-| Sensore Rilevamento attivo                | Turn the detection sensor on. It also has to be on for nodes that receive its alerts or chart its log                                             | Disattivato                                                                          |
-| Pin GPIO da monitorare                    | GPIO pin connected to the sensor. 0 disables the module                                                                                           | 0                                                                                    |
-| Minimum time between detection broadcasts | Minimum time between alert broadcasts                                                                                                                             | 0, which the firmware treats as 1 hour (12 hours on Router roles) |
-| Nome semplificato                         | Custom name for this sensor, used in its messages                                                                                                                 | Vuoto                                                                                |
-| Invia campanella                          | Include a bell character in alerts                                                                                                                                | Disattivato                                                                          |
-| Intervallo Di Trasmissione                | How often to send the sensor's state whether or not anything was detected. **Unset** sends only on detection                                      | Non impostato                                                                        |
-| Trigger Type                              | How the pin's state maps to a detection event: **High**, **Low**, **Rising Edge**, **Falling Edge**, **Either Edge High**, or **Either Edge Low** | Alto                                                                                 |
-| Use Internal Pull-up                      | Enable the pin's internal pull-up resistor                                                                                                                        | Disattivato                                                                          |
+| Impostazione | Descrizione | Predefinito |
+|---------|-------------|---------|
+| Sensore di rilevamento attivo | Attiva il sensore di rilevamento. Deve essere attivo anche per i nodi che ricevono i suoi allarmi o ne tracciano il registro | Disattivato |
+| Pin GPIO da monitorare | Pin GPIO collegato al sensore. 0 disattiva il modulo | 0 |
+| Tempo minimo tra le trasmissioni di rilevamento | Tempo minimo tra le trasmissioni di allarme | 0, che il firmware tratta come 1 ora (12 ore sui ruoli Router) |
+| Nome | Nome personalizzato di questo sensore, usato nei suoi messaggi | Vuoto |
+| Invia campanello | Include un carattere campanello negli allarmi | Disattivato |
+| Intervallo di trasmissione dello stato | Ogni quanto inviare lo stato del sensore, che sia stato rilevato qualcosa o no. **Non impostato** invia solo al rilevamento | Non impostato |
+| Tipo di innesco | Come lo stato del pin corrisponde a un evento di rilevamento: **Alto**, **Basso**, **Fronte di salita**, **Fronte di discesa**, **Entrambi i fronti alti**, oppure **Entrambi i fronti bassi** | Alto |
+| Usa pull-up interno | Attiva la resistenza di pull-up interna del pin | Disattivato |
 
-### Paxcounter module
+### Modulo Contapersone
 
-People counter using Wi-Fi and BLE probe requests. Counts nearby devices by passively listening for probe requests that phones and laptops emit when scanning for networks. Available only on ESP32 devices. Counts are approximate, since one person may carry several devices, so the module suits estimating foot traffic at trailheads or event venues.
+Conta le persone usando le richieste di probe Wi-Fi e BLE. Conta i dispositivi vicini ascoltando passivamente le richieste di probe che telefoni e computer emettono quando cercano reti. Disponibile solo su dispositivi ESP32. I conteggi sono approssimativi, perché una persona può portare più dispositivi, quindi il modulo è adatto a stimare il passaggio di persone a inizio sentiero o in luoghi di eventi.
 
-| Impostazione                            | Descrizione                                                                                              | Predefinito                             |
-| --------------------------------------- | -------------------------------------------------------------------------------------------------------- | --------------------------------------- |
-| BLE Threshold (dBm)  | The same cut-off for BLE advertisements                                                                  | 0, which the firmware treats as −80 dBm |
-| Paxcounter abilitato                    | Turn people counting on. Wi-Fi and Bluetooth must both be off on the node for it to work | Disattivato                             |
-| Intervallo Interrogazione GPS           | How often to report counts                                                                               | —                                       |
-| WiFi Threshold (dBm) | Ignore Wi-Fi probes weaker than this, so distant devices aren't counted                                  | 0, which the firmware treats as −80 dBm |
+| Impostazione | Descrizione | Predefinito |
+|---------|-------------|---------|
+| Soglia BLE (dBm) | Stessa soglia per gli annunci BLE | 0, che il firmware tratta come −80 dBm |
+| Contapersone attivo | Attiva il conteggio delle persone. Wi-Fi e Bluetooth devono essere entrambi disattivati sul nodo perché funzioni | Disattivato |
+| Intervallo di aggiornamento | Ogni quanto segnalare i conteggi | — |
+| Soglia Wi-Fi (dBm) | Ignora le probe Wi-Fi più deboli di questa soglia, così i dispositivi lontani non vengono contati | 0, che il firmware tratta come −80 dBm |
 
-### Status Message module
+### Modulo Messaggio di stato
 
-The status message has no module screen. It is edited with the rest of the node's identity, on
-[Settings — Radio & User](settings-radio-user#user-profile).
+Il messaggio di stato non ha una schermata del modulo. Si modifica insieme al resto dell'identità del nodo, in
+[Impostazioni — Radio e utente](settings-radio-user#user-profile).
 
-### Mesh Beacon module
+### Modulo Faro mesh
 
-Broadcasts an invitation to your mesh, and receives invitations from others. The entry appears only
-on nodes running firmware 2.8.0 or newer. See [Local Mesh Discovery](discovery) for the full
-walkthrough.
+Trasmette un invito alla tua mesh e riceve gli inviti degli altri. La voce compare solo sui nodi
+con firmware 2.8.0 o successivo. Vedi [Scoperta della mesh locale](discovery) per la
+procedura completa.
 
-### TAK module
+### Modulo TAK
 
-Team Awareness Kit integration for interoperability with ATAK and WinTAK. The entry is labeled
-**TAK (ATAK)**. Two things have to be true before it appears in the module list: the node runs
-firmware 2.8.0 or newer, and its **Device Role** on **Settings → Device configuration → Device** is
-set to **TAK** or **TAK Tracker**. See [TAK Integration](tak) for detailed setup and usage.
+Integrazione con Team Awareness Kit per l'interoperabilità con ATAK e WinTAK. La voce è etichettata
+**TAK (ATAK)**. Prima che compaia nell'elenco dei moduli devono essere vere due condizioni: il nodo usa il firmware 2.8.0 o successivo, e il suo
+**Ruolo del dispositivo** in **Impostazioni → Configurazione dispositivo → Dispositivo** è impostato su **TAK** o **TAK Tracker**. Vedi [Integrazione TAK](tak) per la
+configurazione e l'uso dettagliati.
 
 ## Amministrazione
 
-### Amministrazione Remota
+### Amministrazione remota
 
-Remote administration changes another node's settings over the mesh. The target node must list your node's public key as one of its **Admin Key** entries, set on its **Settings → Security** screen.
+L'amministrazione remota modifica le impostazioni di un altro nodo attraverso la mesh. Il nodo di destinazione deve elencare la chiave pubblica del tuo nodo come una delle sue voci **Chiave amministratore**, impostate nella schermata **Impostazioni → Sicurezza** del nodo.
 
-1. Tap the target node in the node list to open its detail screen.
-2. In the **Administration** card, tap **Remote Administration**. The app first establishes a session with the node, showing _Establishing remote session…_, then opens its **Settings**.
-3. Modify configuration.
-4. Tap **Save** or **Save & restart**. The changes are sent over the mesh.
+1. Tocca il nodo di destinazione nell'elenco dei nodi per aprire la sua pagina dei dettagli.
+2. Nella scheda **Amministrazione**, tocca **Amministrazione remota**. L'app prima stabilisce una sessione con il nodo, mostrando *Connessione remota in corso…*, poi apre le sue **Impostazioni**.
+3. Modifica la configurazione.
+4. Tocca **Salva** o **Salva e riavvia**. Le modifiche vengono inviate attraverso la mesh.
 
-#### Contacts and favorites on a remote node
+### Azioni sul dispositivo
 
-A remote node's **Settings** has a **Contacts and favorites** row that edits that node's own node database, not your radio's. It lists the nodes your radio knows, with your own node first, then your favorites, then the most recently heard. Each has buttons for **Send contact & favorite**, **Unfavorite**, **Ignore**, **Unignore** and **Remove**. **Ignore** and **Remove** ask before sending. To send a node your radio doesn't know, paste its contact URL and use the same button there.
+**Impostazioni → Amministrazione** raccoglie le azioni una tantum, ciascuna dietro una finestra di conferma:
 
-- **Send contact & favorite** gives the remote node that node's public key, so the two can exchange direct messages, and favorites it there. It is the only way to favorite a node on the remote node, because a favorite sent on its own does nothing for a node the remote node doesn't know.
-- On a **Client Base** remote node, **Send contact & favorite** sends the contact, waits for the remote node to confirm it, then sends the favorite. If the contact isn't confirmed, the favorite isn't sent. Favorites change what a Client Base rebroadcasts.
-- A node your radio has no trusted public key for stays in the list, but its **Send contact & favorite** button is disabled. It can still be unfavorited, ignored, unignored and removed.
-- **Ignore** makes the remote node drop that node's packets and delete what it stored from it. **Unignore** lifts the block.
-- **Remove** deletes the node from the remote node's database until it hears from it again.
-- The remote node can't report which favorites or contacts it already holds, so the list shows your radio's nodes, not its.
+| Azione | Che cosa fa |
+|---|---|
+| Imposta l'ora | Invia al nodo l'orologio del tuo telefono |
+| Riavvia | Riavvia il nodo |
+| Riavvia in modalità DFU | Riavvia un nodo nRF52 nel suo bootloader, dove resta fuori dalla mesh finché non viene flashato un nuovo firmware o non viene resettato. Sul bootloader 2.6.0 e successivi avvia il firmware installato dopo 6 minuti senza attività di aggiornamento. Visibile solo sui nodi nRF52 |
+| Spegni | Spegne il nodo |
+| Ripristino di fabbrica | Riporta ogni impostazione al valore predefinito di fabbrica |
+| Ripristino del database dei nodi | Svuota il database dei nodi. Questa finestra contiene un interruttore **Conserva i preferiti?** |
 
-Each button shows the result under the node: acknowledged, or no confirmation.
+> ⚠️ **Attenzione:** il ripristino di fabbrica cancella tutte le impostazioni, i canali e le chiavi, e non può essere annullato. Prima di ripristinare, usa **Esporta configurazione** per salvare le impostazioni del nodo e **Backup chiavi** nella schermata Sicurezza per salvare le sue chiavi, così potrai rimetterle entrambe in seguito.
 
-### Device Actions
+### Backup e ripristino
 
-**Settings → Administration** holds one-shot actions, each behind a confirmation dialog:
+**Impostazioni → Backup e ripristino** scrive l'intera configurazione del nodo collegato in un file con
+**Esporta configurazione**, e legge un file salvato con **Importa configurazione**. Le impostazioni di gestione del traffico
+vengono esportate ma non applicate all'importazione. Esporta prima di un ripristino di fabbrica, oppure per copiare
+la configurazione di un nodo su un altro. La sezione è mostrata solo per il tuo
+nodo, non tramite amministrazione remota.
 
-| Action                              | What it does                                                                                                                                                                                                                                                                                                            |
-| ----------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Imposta l'ora                       | Sends your phone's clock to the node                                                                                                                                                                                                                                                                                    |
-| Riavvia                             | Restarts the node                                                                                                                                                                                                                                                                                                       |
-| Reboot into DFU mode                | Restarts an nRF52 node into its bootloader, where it stays off the mesh until new firmware is flashed or it is reset. On bootloader 2.6.0 and later it boots the installed firmware after 6 minutes with no update activity. Shown only for nRF52 nodes |
-| Spegni                              | Powers the node down                                                                                                                                                                                                                                                                                                    |
-| Ripristina impostazioni di fabbrica | Returns every setting to its factory default                                                                                                                                                                                                                                                                            |
-| NodeDB reset                        | Clears the node database. This dialog carries a **Preserve Favorites?** switch                                                                                                                                                                                                                          |
+La stessa sezione esegue il backup dei dati dell'app per un nodo: i suoi messaggi e nodi così come sono memorizzati
+nell'app, non le impostazioni del nodo.
 
-> ⚠️ **Warning:** Factory reset erases all settings, channels, and keys, and cannot be undone. Before you reset, use **Export configuration** to save the node's settings and **Backup Keys** on the Security screen to save its keys, so you can put both back afterwards.
+- **Backup dei dati dell'app** salva quei dati in un file con il nome del nodo e la data.
+- **Ripristina dati dell'app** sostituisce i messaggi e i nodi dell'app per quel nodo con un backup, dopo una conferma.
+  Accetta solo un backup integro creato da un'app con la stessa versione del database.
+  Il ripristino ha effetto dopo che riavvii l'app e ti riconnetti a quel nodo.
 
-### Backup & Ripristino
-
-**Settings → Backup & Restore** writes the connected node's whole configuration to a file with
-**Export configuration**, and reads a saved file back in with **Import configuration**.
-Traffic Management settings are exported but not applied on import. Export before a factory
-reset, or to copy one node's setup onto another. The section is shown for your
-own node only, not over remote admin.
-
-The same section backs up the app's own data for a node: its messages and nodes as stored in the
-app, not the node's settings.
-
-- **Back up app data** saves that data to a file named after the node and the date.
-- **Restore app data** replaces the app's messages and nodes for that node with a backup, after a
-  confirmation. It accepts only an undamaged backup made by an app with the same database version.
-  The restore takes effect after you restart the app and reconnect to that node.
-
-Both disconnect the node first, after asking, and act on the data of the node that was connected.
-With no node connected they act on the most recently connected node. They stay disabled, with
-the line _Connect to a radio first. There is no app data to back up or restore yet._, until the
-app has stored data for some node.
+Entrambi disconnettono prima il nodo, dopo aver chiesto conferma, e agiscono sui dati del nodo che era collegato.
+Se nessun nodo è collegato, agiscono sul nodo collegato più di recente. Restano disattivati, con la riga
+*Collegati prima a una radio. Non ci sono ancora dati dell'app da salvare o ripristinare.*, finché l'app
+non ha memorizzato dati per qualche nodo.
 
 ### Avanzate
 
-**Settings → Advanced** collects the tools that read or rewrite local state, and is likewise shown
-for your own node only: **Firmware Update** on OTA-capable hardware, **Clean Node Database**,
-**TAK Server**, **Local Mesh Discovery**, and the **Debug Panel**.
+**Impostazioni → Avanzate** raccoglie gli strumenti che leggono o riscrivono lo stato locale, ed è mostrata anch'essa
+solo per il tuo nodo: **Aggiornamento firmware** sull'hardware con supporto OTA, **Pulisci database dei nodi**,
+**Server TAK**, **Scoperta della mesh locale** e il **Pannello di debug**.
 
-#### Azzera il database dei nodi
+#### Pulisci database dei nodi
 
-Prunes nodes from your node database — from the app's copy _and_ from the node's own, so this is
-not a display-only cleanup. The two filters combine rather than acting separately; the screen puts
-it as _Selections are additive_.
+Elimina i nodi dal database dei nodi — dalla copia dell'app *e* da quella del nodo, quindi non è
+una pulizia solo visiva. I due filtri si combinano anziché agire separatamente; la schermata lo indica come
+*Le selezioni si sommano*.
 
-- **Clean up nodes last seen older than N days** — always applied. The slider runs from 7 days to
-  365 and starts at 30; with **Clean up only unknown nodes** turned on, its floor drops to 0.
-- **Clean up only unknown nodes** — narrows the same purge to nodes that never sent their user
-  info. The age limit still applies on top of it.
+- **Pulisci i nodi visti l'ultima volta più di N giorni fa** — sempre applicato. Il cursore va da 7 giorni a 365
+  e parte da 30; con **Pulisci solo i nodi sconosciuti** attivo, il minimo scende a 0.
+- **Pulisci solo i nodi sconosciuti** — restringe la stessa pulizia ai nodi che non hanno mai inviato le loro
+  informazioni utente. Il limite di età si applica comunque sopra di esso.
 
-The screen lists the nodes queued for deletion as you move the filters. **Clean Now** carries the
-purge out, after one more confirmation, and it can't be undone. Favorited nodes, ignored nodes,
-and nodes with a public key heard in the last seven days are never removed, whatever the filters
-say — that is why the queued list can be shorter than you expect.
+La schermata elenca i nodi messi in coda per l'eliminazione mentre sposti i filtri. **Pulisci ora** esegue la pulizia,
+dopo un'ulteriore conferma, e non può essere annullata. I nodi preferiti, i nodi ignorati e i nodi con una chiave pubblica
+sentita negli ultimi sette giorni non vengono mai rimossi, qualunque cosa dicano i filtri — per questo l'elenco in coda
+può essere più corto di quanto ti aspetti.
 
-#### Pannello Di Debug
+#### Pannello di debug
 
-Opens the **Packets** and **App logs** tabs for viewing, filtering, and exporting diagnostic output. See [Debug Logs](debug-logs) for the full walkthrough.
+Apre le schede **Pacchetti** e **Log dell'app** per visualizzare, filtrare ed esportare i dati diagnostici. Vedi [Log di debug](debug-logs) per la guida completa.
 
-### App Settings
+### Impostazioni dell'app
 
-The **App** section of the **Settings** screen configures the app rather than the node, and
-appears only when your own node is selected. It holds, in order:
+La sezione **App** della schermata **Impostazioni** configura l'app anziché il nodo, e
+compare solo quando è selezionato il tuo nodo. Contiene, in ordine:
 
-- **Allow analytics and crash reporting.** — opt in or out of diagnostics. Google Play build only.
-- **Provide phone location to mesh** — share this phone's position when the node has no GPS fix.
-  It needs precise location: with approximate location allowed, turning it on asks for precise.
-  While the phone lies still its GPS rests: after three fixes in a row in the same area, at the precision your node shares its position at, the app stops asking for location until the phone moves, and the node keeps broadcasting the last position. The GPS stays on when no channel shares a position, at full precision, on the Lost and Found role, or on a phone with no motion sensor.
-- **Compact encoding for Cyrillic** — how look-alike characters in names are handled.
-- **Language**, **Theme**, and **Units**. **Units** is metric, imperial, or follow the system, and
-  is the entry [Units & Locale](units-and-locale) sends you to.
-- **Show full message timestamps**.
-- **Device DB cache limit**, which sets how much history is kept.
-- **Export rangetest packets**, **Export all packets** and **Export node database**.
-- **Node Layout** — how much detail each row of the node list shows.
-- **Wi-Fi Provisioning for mPWRD-OS** — see [Connections](connections).
-- **Message Filter** — hides incoming messages that contain words you list. With no words
-  configured it does nothing.
-- **System AI** — appears only where app functions are available; see
-  [App Functions](app-functions).
+- **Consenti analisi e segnalazione degli arresti anomali.** — accetta o rifiuta la diagnostica. Solo per la versione Google Play.
+- **Fornisci la posizione del telefono alla mesh** — condivide la posizione di questo telefono quando il nodo non ha un fix GPS.
+  Richiede la posizione precisa: con la posizione approssimativa consentita, attivarlo chiede quella precisa.
+  Mentre il telefono è fermo il suo GPS riposa: dopo tre fix di seguito nella stessa zona, alla precisione con cui il tuo nodo condivide la sua posizione, l'app smette di chiedere la posizione finché il telefono non si muove, e il nodo continua a trasmettere l'ultima posizione. Il GPS resta acceso quando nessun canale condivide una posizione, a piena precisione, con il ruolo Lost and Found, oppure su un telefono senza sensore di movimento.
+- **Codifica compatta per il cirillico** — come vengono gestiti i caratteri simili nei nomi.
+- **Lingua**, **Tema** e **Unità**. Oltre a chiaro, scuro e dinamico, **Tema** ha due temi **bianco e nero** (chiaro: sfondo bianco e testo scuro, scuro: sfondo nero e testo chiaro). In essi tutto l'interno dell'app è in sfumature di grigio, compresi segnale, grafici, colori dei nodi e mappa. Le finestre e i menu possono mostrare ancora alcuni colori. **Unità** è metrico, imperiale o segue il sistema, ed è
+  la voce a cui ti indirizza [Unità e impostazioni regionali](units-and-locale).
+- **Mostra data e ora complete dei messaggi**.
+- **Limite della cache del database del dispositivo**, che stabilisce quanta cronologia viene conservata.
+- **Esporta pacchetti del test di portata**, **Esporta tutti i pacchetti** ed **Esporta database dei nodi**.
+- **Layout dei nodi** — quanti dettagli mostra ogni riga dell'elenco dei nodi.
+- **Configurazione Wi-Fi per mPWRD-OS** — vedi [Connessioni](connections).
+- **Filtro messaggi** — nasconde i messaggi in arrivo che contengono le parole che elenchi.
+  Senza parole configurate non fa nulla.
+- **IA di sistema** — compare solo dove sono disponibili le funzioni dell'app; vedi
+  [Funzioni dell'app](app-functions).
 
-A **Permissions** section sits above **App**, so a user who skipped a permission during
-onboarding can get back to it. **Information** sits below it, with **Show Introduction**,
-**App Notifications**, **System Settings**, **About**, the app version, and **Chirpy Hop**,
-the runner game. **Help & Documentation** closes the screen.
+Una sezione **Permessi** si trova sopra **App**, così un utente che ha saltato un permesso
+durante l'introduzione può tornarci. **Informazioni** si trova sotto, con **Mostra introduzione**, **Notifiche dell'app**,
+**Impostazioni di sistema**, **Info**, la versione dell'app e **Chirpy Hop**, il gioco di corsa.
+**Guida e documentazione** chiude la schermata.
 
-### Informazioni
+### Info
 
-**Settings → About** carries the app's own identity rather than the node's, in three sections:
+**Impostazioni → Info** riporta l'identità dell'app stessa anziché quella del nodo, in tre sezioni:
 
-- **What is MT_SW?** — a short description of the project.
-- **Apps** — opens with **Need Hardware?**, a rotating carousel of popular devices that links out
-  to where to buy one. It also lists the GitHub repository, the running app version, and
-  **Acknowledgements** (see the next section).
-- **Project information** — links to the website, to this documentation, and to the GNU GPL v3
-  license the app is released under.
+- **Che cos'è MT_SW?** — una breve descrizione del progetto.
+- **App** — si apre con **Ti serve l'hardware?**, un carosello a rotazione di dispositivi popolari che rimanda ai punti di vendita.
+  Elenca anche il repository GitHub, la versione dell'app in esecuzione e
+  **Riconoscimenti** (vedi la sezione successiva).
+- **Informazioni sul progetto** — collegamenti al sito web, a questa documentazione e alla licenza GNU GPL v3
+  con cui l'app viene rilasciata.
 
-The footer states the copyright and that the app is free software with no warranty, which you
-may redistribute under the same license.
+Il piè di pagina riporta il copyright e il fatto che l'app è software libero senza garanzia,
+che puoi ridistribuire con la stessa licenza.
 
-### Ringraziamenti
+### Riconoscimenti
 
-Reached from **About**, this lists every open-source library the app ships, with its license,
-generated at build time by AboutLibraries.
+Raggiunto da **Info**, elenca ogni libreria open source inclusa nell'app, con la sua licenza,
+generata in fase di build da AboutLibraries.
 
-### Troubleshooting remote admin
+### Risoluzione dei problemi dell'amministrazione remota
 
-- **"Could not reach node — try again or move closer."** The target may be out of range or offline, or it doesn't list your node's public key as an admin key. Check the **Admin Key** entries on the target node.
-- **"Connect to a radio to administer remote nodes."** Your own node isn't connected. Reconnect it from the [Connections](connections) screen.
-- **Changes not applying** — some settings require a reboot to take effect. Try the Reboot action after saving.
-- **"No confirmation from …"** on **Contacts and favorites.** The acknowledgement can be lost on a busy mesh even when the change applied. These changes are safe to send again.
-- **A node removed from a remote node still shows in an app connected to it.** The remote node's firmware doesn't tell its connected clients about the removal, so they keep showing the removed node.
+- **«Impossibile raggiungere il nodo — riprova o avvicinati.»** Il nodo di destinazione potrebbe essere fuori portata o offline, oppure non elenca la chiave pubblica del tuo nodo come chiave amministratore. Controlla le voci **Chiave amministratore** sul nodo di destinazione.
+- **«Collegati a una radio per amministrare i nodi remoti.»** Il tuo nodo non è collegato. Ricollegalo dalla schermata [Connessioni](connections).
+- **Modifiche non applicate** — alcune impostazioni richiedono un riavvio per avere effetto. Prova l'azione Riavvia dopo aver salvato.
 
-## Related Topics
+## Argomenti correlati
 
-- [Settings — Radio & User](settings-radio-user) — core node and user profile settings
-- [Module configuration reference](https://meshtastic.org/docs/configuration/module) — detailed module docs on meshtastic.org
-- [FAQ](https://meshtastic.org/docs/faq/) — common questions on meshtastic.org
+- [Impostazioni — Radio e utente](settings-radio-user) — impostazioni principali del nodo e del profilo utente
+- [Riferimento dei moduli](https://meshtastic.org/docs/configuration/module) — documentazione dettagliata dei moduli su meshtastic.org
+- [FAQ](https://meshtastic.org/docs/faq/) — domande frequenti su meshtastic.org

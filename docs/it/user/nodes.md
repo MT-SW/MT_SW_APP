@@ -1,9 +1,9 @@
 ---
 title: Nodi
-parent: User Guide
+parent: Guida utente
 nav_order: 4
 last_updated: 2026-12-22
-description: Browse, filter, and sort mesh nodes — view details, signal quality, roles, and quick actions.
+description: Sfoglia, filtra e ordina i nodi della mesh — visualizza i dettagli, la qualità del segnale, i ruoli e le azioni rapide.
 aliases:
   - node-list
   - mesh-nodes
@@ -15,279 +15,322 @@ aliases:
 
 # Nodi
 
-The Nodes screen lists every node visible on your mesh.
+La schermata Nodi elenca tutti i nodi visibili nella tua mesh.
 
-## Node list
+## Elenco dei nodi
 
-The node list shows every node your node has heard, including:
+L'elenco dei nodi mostra tutti i nodi che il tuo nodo ha sentito, con:
+- **Nome del nodo** — il nome lungo del nodo, oppure il nome visualizzato che gli hai dato (vedi [Nomi visualizzati](#display-names))
+- **Nome breve** — identificativo di 4 caratteri
+- **Qualità del segnale** — SNR, RSSI e una parola che descrive la qualità, mostrati solo per i nodi che il tuo nodo ha sentito direttamente. Nel layout Completo un nodo raggiunto tramite un ripetitore mostra qui invece il numero di salti; un nodo sentito solo tramite MQTT non mostra nessuno dei due
+- **Ultimo ascolto** — tempo trascorso dall'ultima comunicazione
+- **Distanza** — distanza stimata (se le posizioni sono condivise)
+- **Altitudine** — altitudine dall'ultima posizione del nodo, mostrata solo quando quella posizione la contiene
+- **Batteria** — livello della batteria del nodo remoto (se la telemetria è attiva)
 
-- **Node name** — the node's long name, or the display name you gave it (see [Display names](#display-names))
-- **Short name** — 4-character identifier
-- **Signal quality** — SNR, RSSI, and a quality word, shown only for nodes your node heard directly. In the Complete layout a node reached through a relay shows its hop count here instead; a node heard only over MQTT shows neither
-- **Last heard** — time since last communication
-- **Distance** — estimated distance (if positions are shared)
-- **Elevation** — altitude from the node's last position, shown only when that position carries one
-- **Battery** — remote node battery level (if telemetry is enabled)
+### Scelta di cosa mostra l'elenco
 
-### Choosing what the list shows
+L'elenco ha due densità, impostate in **Impostazioni → Layout nodi**. **Completo** mostra ogni campo che un nodo ha comunicato e nasconde quelli che non ha. **Compatto** fa stare più nodi sullo schermo e ti lascia scegliere i campi da mostrare: **Alimentazione**, **Ora ultimo ascolto**, **Ora relativa dell'ultimo ascolto**, **Distanza e direzione**, **Salti di distanza**, **Segnale (solo diretto)**, **Canale** e **Dispositivo e ruolo**. L'interruttore **Metriche ambientali** vale per entrambe le densità. Un'anteprima sopra gli interruttori mostra l'effetto prima di lasciare la schermata.
 
-The list has two densities, set at **Settings → Node Layout**. **Complete** shows every field a node has reported and hides the ones it hasn't. **Compact** fits more nodes on screen and lets you pick the fields yourself — **Power**, **Last Heard Time**, **Relative Last Heard Time**, **Distance and Bearing**, **Hops Away**, **Signal (Direct Only)**, **Channel**, and **Device & Role**. The **Environment Metrics** toggle applies to both densities. A preview above the toggles shows the effect before you leave the screen.
+### Dati extra sotto un nodo
 
-### Node Status indicators
+La riga extra sotto ogni nodo ha tre parti, attivabili in **Impostazioni → Layout nodi**:
 
-| Indicator                                             | Meaning                                                                             |
-| ----------------------------------------------------- | ----------------------------------------------------------------------------------- |
-| Green last-heard time                                 | Node heard within the last 2 hours                                                  |
-| Plain last-heard time                                 | Node not heard for over 2 hours                                                     |
-| Orange last-heard time with a crossed-out signal icon | Not heard since your node's LoRa settings changed, so it can't be reached from here |
-| Struck-through name                                   | Node you have ignored                                                               |
-| ⭐ Favorite                                            | Node you marked as a favorite.                                      |
+- **Metriche ambientali** — tensione e corrente del sensore (dal pacchetto di telemetria ambientale o di alimentazione; la tensione accanto alla percentuale della batteria non viene ripetuta) in alto, e sotto tutti i sensori meteo (temperatura, umidità, pressione, vento, pioggia, luce, UV e altri). Occupa tutte le righe necessarie.
+- **Statistiche extra → Etere** — con etichette brevi (senza di esse quando è attivo "Solo icone"). Un nodo con un numero di salti mostra questi dati solo come icone, a destra della riga "Salti", senza riga extra: utilizzo del canale e tempo di trasmissione (per i nodi diversi dal tuo, perché il tuo è già mostrato più in alto) e il rumore di fondo (con la correzione LNA, se impostata).
+- **Statistiche extra → Pacchetti** — una riga separata sul bordo destro: TX, RX, B (errati), D (duplicati) e Przek. (inoltrati).
+- **Statistiche extra → Hardware** — una riga separata sul bordo destro: CPU, memoria usata (RAM), flash e PSRAM, e la potenza del segnale Wi-Fi del nodo.
 
-There is no separate "away" tier, but the orange unreachable state takes precedence over the
-green one: a node can be online and still be unreachable on your current settings. Nodes known
-only over MQTT are never shown as unreachable. The orange state needs your node on firmware 2.8.1
-or newer, the first release that reports which nodes it has heard on its current LoRa settings.
+Tutte e tre le opzioni statistiche sono attive per impostazione predefinita. Viene mostrato solo il dato più recente dai pacchetti del nodo, senza cronologia e senza misure in tempo reale; se nell'ultimo pacchetto mancava un valore, viene preso da un pacchetto precedente. I campi che un nodo non invia sono nascosti.
 
-### Node roles
+Visualizzazione: **Pagine** (una pagina alla volta; le pagine cambiano da sole, e scorrere a sinistra o a destra le cambia a mano e sospende per un attimo il cambio automatico) oppure **Tutto insieme**. L'interruttore **Solo icone (senza etichette)** funziona indipendentemente dal layout; il pulsante (i) accanto spiega le icone. L'anteprima nelle impostazioni riflette tutti gli interruttori insieme.
 
-Nodes can be configured with different roles that affect their mesh behavior:
+### Indicatori di stato del nodo
 
-| Ruolo             | Descrizione                                                                                                                                            |
-| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Client            | Standard end-user node                                                                                                                                 |
-| Base Client       | Treats favorited-node traffic as Router Late priority; all other traffic as Client                                                                     |
-| Client Mute       | Receives but doesn't retransmit                                                                                                                        |
-| Client Nascosto   | Like Client Mute, plus hides from node list                                                                                                            |
-| Router            | Prioritizes message forwarding; stays awake to relay                                                                                                   |
-| Router Late       | Infrastructure node that rebroadcasts once, but only after all other modes (provides supplemental coverage)                         |
-| ~~Router Client~~ | ⚠️ **Deprecated** (removed in firmware 2.3.15) — no longer selectable; use Router or Client instead |
-| ~~Repeater~~      | ⚠️ **Deprecated** (removed in firmware 2.7.11) — no longer selectable; use Router instead           |
-| Tracker           | Optimized for position reporting at regular intervals                                                                                                  |
-| Sensore           | Optimized for telemetry reporting                                                                                                                      |
-| TAK               | Interoperates with TAK systems (sends/receives CoT)                                                                                 |
-| TAK Tracker       | TAK position reporting only                                                                                                                            |
-| Oggetti Smarriti  | Sends its position to the default channel as a text message at regular intervals, to help recover a lost node                                          |
+| Indicatore | Significato |
+|-------|---------|
+| Ora dell'ultimo ascolto in verde | Nodo sentito nelle ultime 2 ore |
+| Ora dell'ultimo ascolto normale | Nodo non sentito da più di 2 ore |
+| Ora dell'ultimo ascolto in arancione con icona del segnale barrata | Non sentito da quando le impostazioni LoRa del tuo nodo sono cambiate, quindi da qui non è raggiungibile |
+| Nome barrato | Nodo che hai ignorato |
+| ⭐ Preferito | Nodo che hai contrassegnato come preferito. |
 
-### Choosing a role
+Non esiste un livello separato "assente", ma lo stato arancione di non raggiungibile ha la precedenza su quello verde: un nodo può essere
+online e comunque non raggiungibile con le impostazioni attuali.
+I nodi conosciuti solo tramite MQTT non vengono mai mostrati come non raggiungibili.
+Lo stato arancione richiede che il tuo nodo abbia il firmware 2.8.1 o più recente, la prima versione che segnala quali nodi ha sentito con le impostazioni LoRa attuali.
 
-Most users should keep the default **Client** role. Consider a different role when:
+### Colori della batteria nell'elenco
 
-- **Router** — You have a node in a fixed, elevated location with reliable power (rooftop, hilltop). Routers stay awake continuously to relay messages for others and are essential for extending mesh coverage. Don't use Router on battery-powered handheld nodes.
-- **Router Late** — An infrastructure node that always rebroadcasts packets once but only after all other routing modes have had their turn. Provides supplemental coverage for local clusters without competing with primary routers.
-- **Client Base** — Treats traffic from/to your favorited nodes with Router Late priority (ensuring those messages get extra relay coverage) while handling everything else as a normal Client.
-- **Client Mute** — You want to receive mesh traffic but not contribute to relaying. Useful for monitoring-only nodes or to reduce congestion in dense areas.
-- **Tracker** — An unattended node whose sole purpose is broadcasting its GPS position (e.g., a vehicle, pet, or asset). Sleeps between broadcasts to conserve battery.
-- **Sensor** — An unattended node reporting environmental telemetry (temperature, humidity, air quality). Similar power profile to Tracker.
-- **TAK / TAK Tracker** — Only needed if interoperating with ATAK/WinTAK systems. See [TAK Integration](tak) for details.
+Il livello della batteria nell'elenco dei nodi è colorato, così da vedere a colpo d'occhio la situazione dell'energia. I colori sono gli stessi che si usano ovunque nell'app:
 
-> 💡 **Tip:** The mesh works best when most nodes are **Client** or **Router**. Too many Client Mute nodes reduce mesh resilience; too many Routers in a dense area can cause congestion. A good rule of thumb: one Router per 5–10 Clients in your area.
+| Colore | Livello della batteria | Significato |
+|-------|---------------|---------|
+| Oro | 50% e oltre (e alimentazione esterna) | Buono |
+| Rosso | Dal 20% al 49% | Discreto: è ora di pensare alla ricarica |
+| Viola | Sotto il 20% | Basso: il nodo potrebbe presto uscire dalla rete |
 
-### Security indicators
+Un nodo alimentato dall'esterno (alimentatore, pannello solare) appare come completamente carico.
 
-Each node carries one security icon beside its name in the node list. Tap it to read what it means, and choose **Show All Meanings** in that dialog for the full legend. The detail screen shows the same state in words, as a **Security** row that opens the same dialog.
+### Stato della rete e colori
 
-| Icon                                                      | Meaning                                                                                                                                                                                                                                                                                     | Shown for                                                                                         |
-| --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
-| Person with a shield check (green)     | **Verified contact** — you verified this node's key in person by exchanging contact QR codes, so its identity is confirmed. The strongest trust the list shows. Your own connected node carries it too                                                      | Any firmware version                                                                              |
-| Nodes icon with a shield check (green) | **Signed node** — this node signs its broadcasts with its identity key, so its identity is consistent over time, but you haven't verified it in person. On firmware 2.8 the icon appears from the version alone, before any signed broadcast has been heard | Firmware 2.8 or newer, and any node whose signed broadcast your node has verified |
-| 🔒 Closed lock (green)                 | **Public Key Encryption**: a public key is on file and matches, so direct messages to this node are encrypted, unless your own node is licensed                                                                                                                             | Firmware before 2.8, or no reported version                                       |
-| 🔓 Open lock (yellow)                  | **No public key**: no public key has been received for this node, so it can't be direct messaged unless your own node is licensed. Use **Request User Info** on the node detail page to ask for one                                                         | Firmware before 2.8, or no reported version                                       |
-| Crossed-out key (red)                  | **Public key mismatch** — a different key arrived for this node after one was stored. Investigate before trusting                                                                                                                                                           | Any firmware version                                                                              |
+La schermata **Stato della rete** mostra come stanno tutti i nodi insieme. In alto c'è un anello con la quota dei nodi in buone condizioni, il numero di nodi in ogni stato e quanti sono online. Ogni scheda (Alimentazione, Segnale, Etere, Ambiente, Risorse, Traffico, Vicini) ha un'icona del colore del nodo peggiore di quella scheda.
 
-Every node on firmware 2.8 or newer signs its broadcasts, so on that firmware the signed state is the baseline and the locks aren't shown.
+| Colore | Significato |
+|-------|---------|
+| Oro | Buono |
+| Rosso | Discreto |
+| Viola | Scarso |
+| Bianco (nero con tema chiaro) | Molto scarso |
+| Grigio | Nessun dato per giudicare |
 
-Direct messages use public-key encryption, so your node needs the other node's public key before it can send one. It refuses the send rather than falling back to channel encryption. A licensed (Ham) node needs no key: it never encrypts, so its direct messages go out unencrypted, and only a licensed node accepts them. Keys arrive inside node info, which is why an open lock usually clears itself once that node is heard from properly.
+Limiti su ogni scheda:
 
-A mismatch never replaces the key you already hold. The app keeps the first key it recorded and refuses the new one, as the firmware does, so a stray or hostile node info can't silently break encrypted messaging to a contact. The node's detail page shows both keys, **Public Key on File** and **New Public Key**; touch & hold either one to copy it.
+- **Alimentazione**: buono: 50% o più, oppure alimentazione esterna; discreto: 20-49%; scarso: 5-19%; molto scarso: sotto il 5%.
+- **Segnale**: il colore deriva dall'SNR dell'ultima ricezione diretta: buono da 0 dB; discreto da -7,5 a 0 dB; scarso da -15 a -7,5 dB; molto scarso sotto -15 dB. Un nodo senza alcun SNR (per esempio il tuo) viene giudicato in base al rumore di fondo: fino a -110 dBm buono, fino a -100 discreto, fino a -90 scarso, sopra molto scarso. Il numero grande nell'elenco è il rumore di fondo, dopo la correzione LNA se ne è impostata una.
+- **Etere** (utilizzo del canale): buono: sotto il 15%; discreto: 15-25%; scarso: 25-40%; molto scarso: 40% e oltre.
+- **Vicini**: buono: 3 o più; discreto: 2; scarso: 1; molto scarso: 0.
+- **Ambiente, Risorse, Traffico**: nessun giudizio di colore; la scheda mostra quanti nodi inviano dati.
 
-On firmware 2.8 the node number is derived from the public key, but a key that produces a chosen number is easy to generate, so a matching number proves nothing. When both keys produce the node number, the warning says so.
+Il pulsante **Solo problemi** mantiene solo i nodi giudicati scarsi o molto scarsi. Il pulsante (i) nella barra in alto ricorda questi colori e i limiti per la scheda selezionata.
 
-Compare both keys with the owner before trusting either. Only once the owner confirms the new key, for example after resetting a node on firmware older than 2.8, touch & hold the node while connected to your radio, choose **Remove**, and let the two nodes exchange keys again. Removing it any sooner means your node trusts whichever key it hears first, which may not be the owner's key.
+Toccando un nodo si aprono i suoi dettagli. Lì puoi vedere gli stessi dati in quattro modi: **Linea** (con zone colorate), **Indicatore**, **Barre** e **Mappa di calore**, e per la batteria, l'SNR e l'utilizzo del canale anche una striscia **Tempo in ogni stato**. L'icona **Riepilogo** nella barra in alto apre un riepilogo generale della rete con grafici; puoi condividerlo oppure salvarlo come PDF, pagina HTML, Markdown, testo o CSV.
 
-## Quick Actions
+### Ruoli dei nodi
 
-From the node list, you can:
+I nodi possono essere configurati con ruoli diversi che influenzano il loro comportamento nella mesh:
 
-- **Tap** a node to view its detail page
-- **Touch & hold** for quick actions:
-  - **Message**, to open a direct message
-  - **Set display name**, to give the node a [local name](#display-names)
-  - **Add to favorites** or **Remove from favorites**
-  - **Mute notifications** or **Unmute**, shown only once your own node has reported firmware 2.7.18 or newer
-  - **Trace Route**, which reads **Trace Route in** _N_ **s** and stays disabled for 30 seconds after any traceroute request
-  - **Open Compass**, for a node with a position
-  - **Open mesh view**, for a node with a position on a phone that supports the [AR mesh view](map-and-waypoints#ar-mesh-view)
-  - **Ignore** or **Remove from ignored**
-  - **Remove**
+| Ruolo | Descrizione |
+|------|-------------|
+| Client | Nodo standard per l'utente finale |
+| Client Base | Tratta il traffico dei nodi preferiti con priorità Router Late; tutto il resto come Client |
+| Client Mute | Riceve ma non ritrasmette |
+| Client Hidden | Come Client Mute, e in più si nasconde dall'elenco dei nodi |
+| Router | Dà priorità all'inoltro dei messaggi; resta sveglio per ripetere |
+| Router Late | Nodo di infrastruttura che ritrasmette una volta, ma solo dopo tutte le altre modalità (garantisce copertura supplementare) |
+| ~~Router Client~~ | ⚠️ **Obsoleto** (rimosso nel firmware 2.3.15) — non più selezionabile; usa Router o Client |
+| ~~Repeater~~ | ⚠️ **Obsoleto** (rimosso nel firmware 2.7.11) — non più selezionabile; usa Router |
+| Tracker | Ottimizzato per l'invio della posizione a intervalli regolari |
+| Sensor | Ottimizzato per l'invio della telemetria |
+| TAK | Interoperabile con i sistemi TAK (invia/riceve CoT) |
+| TAK Tracker | Solo invio della posizione TAK |
+| Lost and Found | Invia la sua posizione al canale predefinito come messaggio di testo a intervalli regolari, per aiutare a ritrovare un nodo smarrito |
 
-While a node is ignored, its favorite, message, trace route, and remove actions are disabled.
+### Scelta del ruolo
 
-Touch & hold **your own node** instead and you get a menu of its own, with only these actions, each shown only while the node is connected:
+La maggior parte degli utenti dovrebbe tenere il ruolo predefinito **Client**. Valuta un ruolo diverso quando:
 
-- **Update status** opens the User settings screen with the cursor already in the Status Message field. It needs firmware 2.7.20 or newer with the Status Message module included. See [Settings — Radio & User](settings-radio-user) for the field itself.
-- **Edit name** opens [Settings - Radio & User](settings-radio-user), where you change the name your node broadcasts to everyone.
-- **Share Contact** opens the [contact dialog](#sharing-a-contact), on firmware 2.6.8 or newer.
+- **Router** — Hai un nodo in una posizione fissa e alta con alimentazione affidabile (tetto, collina). I Router restano sempre attivi per ritrasmettere i messaggi agli altri e sono essenziali per estendere la copertura della mesh. Non usare Router sui nodi portatili a batteria.
+- **Router Late** — Un nodo di infrastruttura che ritrasmette sempre i pacchetti una sola volta, ma solo dopo che tutte le altre modalità di instradamento hanno avuto il loro turno. Fornisce copertura supplementare per i gruppi locali senza fare concorrenza ai router principali.
+- **Client Base** — Tratta il traffico da/verso i tuoi nodi preferiti con priorità Router Late (così quei messaggi ricevono una copertura di ritrasmissione in più), mentre tutto il resto viene gestito come un normale Client.
+- **Client Mute** — Vuoi ricevere il traffico della mesh senza contribuire a ritrasmetterlo. Utile per nodi solo di monitoraggio o per ridurre la congestione nelle zone densamente popolate.
+- **Tracker** — Un nodo senza sorveglianza il cui unico scopo è trasmettere la sua posizione GPS (per esempio un veicolo, un animale domestico o un bene). Dorme tra una trasmissione e l'altra per risparmiare batteria.
+- **Sensor** — Un nodo senza sorveglianza che invia telemetria ambientale (temperatura, umidità, qualità dell'aria). Ha un profilo di consumo simile a quello del Tracker.
+- **TAK / TAK Tracker** — Serve solo se si interopera con i sistemi ATAK/WinTAK. Vedi [Integrazione TAK](tak) per i dettagli.
 
-## Sharing a contact
+> 💡 **Suggerimento:** La mesh funziona al meglio quando la maggior parte dei nodi è **Client** o **Router**. Troppi nodi Client Mute riducono la resilienza della mesh; troppi Router in una zona densa possono causare congestione. Una buona regola pratica: un Router ogni 5–10 Client nella tua zona.
 
-On a node's detail screen, tap **Share Contact** to produce a link and a QR code for that node. From the same dialog, **Share link** opens the Android share sheet with the QR code attached as an image, so the person you send it to can scan it from another screen (on desktop, **Save QR code** saves the code as a PNG instead), **Write to NFC tag** saves it to a writable NFC tag, and **Copy** puts it on the clipboard. While that dialog is open and in front of you, the phone also offers the same link to any NFC reader, so someone can take the contact by tapping their phone against yours with no tag involved.
+### Indicatori di sicurezza
 
-Sharing your own contact this way marks it as verified in person, so whoever imports it sees the **Verified contact** icon rather than the signed one. Relaying someone else's contact passes on only what your app had already recorded about them.
+Ogni nodo ha un'icona di sicurezza accanto al nome nell'elenco dei nodi. Toccala per leggere che cosa significa, e scegli **Mostra tutti i significati** in quella finestra per la legenda completa. La schermata di dettaglio mostra lo stesso stato a parole, come una riga **Sicurezza** che apre la stessa finestra.
 
-### Printing a name tag
+| Icona | Significato | Mostrata per |
+|------|-----------|-----------|
+| Persona con scudo con segno di spunta (verde) | **Contatto verificato** — hai verificato la chiave di questo nodo di persona scambiando i codici QR dei contatti, quindi la sua identità è confermata. La fiducia più forte mostrata nell'elenco. Anche il tuo nodo collegato la porta | Qualsiasi versione del firmware |
+| Icona dei nodi con scudo con segno di spunta (verde) | **Nodo firmato** — questo nodo firma le sue trasmissioni con la sua chiave di identità, quindi la sua identità è coerente nel tempo, ma non l'hai verificata di persona. Sul firmware 2.8 l'icona compare già dalla sola versione, prima che sia stata sentita una trasmissione firmata | Firmware 2.8 o più recente, e qualsiasi nodo la cui trasmissione firmata il tuo nodo abbia verificato |
+| 🔒 Lucchetto chiuso (verde) | **Cifratura a chiave pubblica**: una chiave pubblica è memorizzata e corrisponde, quindi i messaggi diretti a questo nodo sono cifrati, a meno che il tuo nodo non sia abilitato | Firmware precedente al 2.8, o nessuna versione dichiarata |
+| 🔓 Lucchetto aperto (giallo) | **Nessuna chiave pubblica**: non è arrivata alcuna chiave pubblica per questo nodo, quindi non gli si possono inviare messaggi diretti, a meno che il tuo nodo non sia abilitato. Usa **Richiedi info utente** nella pagina di dettaglio del nodo per chiederne una | Firmware precedente al 2.8, o nessuna versione dichiarata |
+| Chiave barrata (rosso) | **Chiave pubblica non corrispondente** — è arrivata una chiave diversa per questo nodo dopo che ne era stata memorizzata una. Verifica prima di fidarti | Qualsiasi versione del firmware |
 
-On an Android phone with Bluetooth, **Print label** in the same dialog prints the contact as a name tag on a Niimbot D110 label printer loaded with 12 mm die-cut labels, or on a Niimbot B1 loaded with 50 mm wide die-cut labels. The tag carries the contact's QR code, its short and long name, and its node ID. On a D110, a short name that is a single emoji sits on the right like a pin, and the long name becomes the big line.
+Ogni nodo con firmware 2.8 o più recente firma le sue trasmissioni, quindi su quel firmware lo stato firmato è la base e i lucchetti non vengono mostrati.
 
-The print sheet shows the label as it will print. Pick **Label length** to match the roll: 30 mm or 40 mm on a D110, where a 40 mm label adds a header band, and 30 mm, 50 mm round or 80 mm on a B1. A B1 prints a card with a header band across the top, the names and node ID on the left and the QR code on the right; the 80 mm card is the same one, larger. A round label has the band across its top, the short name over the QR code, and the long name and node ID under it. The sheet lays the label out for the D110 until a B1 has been connected, and from then on for the printer used last. Turn the printer on, close the Niimbot app if it is open, and tap the printer when it appears under **Printer**, then tap **Print**. The app remembers the length and the printer, and connects to that printer again the next time it is on and the sheet is open. The printer has its own Bluetooth connection, so your node stays connected.
+I messaggi diretti usano la cifratura a chiave pubblica, quindi il tuo nodo ha bisogno della chiave pubblica dell'altro nodo prima di poterne inviare uno. Rifiuta l'invio invece di ripiegare sulla cifratura del canale. Un nodo abilitato (Ham) non ha bisogno di chiave: non cifra mai, quindi i suoi messaggi diretti partono senza cifratura, e li accetta solo un nodo abilitato. Le chiavi arrivano dentro le informazioni del nodo, ed è per questo che un lucchetto aperto di solito si sblocca da solo quando quel nodo viene sentito di nuovo nel modo corretto.
 
-A long name that would make the QR code too dense to scan is shortened inside the code only, not on the label. A name too long to fit the label is cut with an ellipsis (…). When the printer stops, the sheet says why, such as an open cover or no labels.
+Una mancata corrispondenza non sostituisce mai la chiave che già possiedi. L'app conserva la prima chiave registrata e rifiuta quella nuova, come fa il firmware, così un'informazione di nodo casuale o ostile non può interrompere in silenzio la messaggistica cifrata verso un contatto. La pagina di dettaglio del nodo mostra entrambe le chiavi, **Chiave pubblica registrata** e **Nuova chiave pubblica**; tieni premuto su una delle due per copiarla.
 
-To add someone else's contact, use the import button on the node list and choose **Scan Shared Contact QR Code**, **Scan Shared Contact NFC**, or **Input Shared Contact URL**. The app asks you to confirm with **Import Shared Contact?**, and warns you when the contact is one you already have.
+Sul firmware 2.8 il numero del nodo deriva dalla chiave pubblica, ma una chiave che produce un numero scelto è facile da generare, quindi un numero uguale non dimostra nulla. Quando entrambe le chiavi producono il numero del nodo, l'avviso lo segnala.
 
-## Display names
+Confronta entrambe le chiavi con il proprietario prima di fidarti di una delle due. Solo quando il proprietario conferma la nuova chiave, per esempio dopo aver ripristinato un nodo con firmware precedente al 2.8, tieni premuto sul nodo mentre sei collegato alla tua radio, scegli **Rimuovi** e lascia che i due nodi si scambino di nuovo le chiavi. Rimuoverlo prima significa che il tuo nodo si fiderà della chiave che sente per prima, che potrebbe non essere quella del proprietario.
 
-You can give any node a local display name that replaces its long name in the node list, node details, messages, notifications, maps and the node tracker widget. Set it from the node's long-press menu (**Set display name**) or from the **Display name** card in node details. Saving an empty name clears it. Names are limited to 36 bytes of UTF-8, the same limit as the Apple app.
+## Azioni rapide
 
-The avatar always shows the node's broadcast short name. While a display name is set, node details shows the node's broadcast long name in a **Long Name** row under the name, so the real name stays readable.
+Dall'elenco dei nodi puoi:
+- **Toccare** un nodo per vedere la sua pagina di dettaglio
+- **Tenere premuto** per le azioni rapide:
+  - **Messaggio**, per aprire un messaggio diretto
+  - **Imposta nome visualizzato**, per dare al nodo un [nome locale](#display-names)
+  - **Aggiungi ai preferiti** oppure **Rimuovi dai preferiti**
+  - **Disattiva notifiche** oppure **Riattiva**, mostrate solo quando il tuo nodo ha segnalato il firmware 2.7.18 o più recente
+  - **Traccia percorso**, che legge **Traccia percorso tra** *N* **s** e resta disattivato per 10 secondi dopo qualsiasi richiesta di traccia percorso
+  - **Apri bussola**, per un nodo con una posizione
+  - **Apri vista mesh**, per un nodo con una posizione su un telefono che supporta la [vista mesh AR](map-and-waypoints#ar-mesh-view)
+  - **Ignora** oppure **Rimuovi dagli ignorati**
+  - **Rimuovi**
 
-Display names are stored only on this device. They are never sent over the mesh or handed to another app, so QR codes, contact sharing, opening a position in a maps app, and the message, node database and GPX exports all use the node's real name. App backups do include display names, the same as notes. Removing a node also removes its display name.
+Mentre un nodo è ignorato, le sue azioni di preferito, messaggio, traccia percorso e rimozione sono disattivate.
 
-Your own node can have a display name too, from its **Display name** card. The **Edit name** item in your own node's long-press menu does something different: it changes the name your node broadcasts to everyone.
+Tenendo premuto **il tuo nodo** ottieni invece un menu tutto suo, con solo queste azioni, ciascuna mostrata solo mentre il nodo è collegato:
 
-## Filtering & sorting
+- **Aggiorna stato** apre la schermata Impostazioni utente con il cursore già nel campo Messaggio di stato. Richiede il firmware 2.7.20 o più recente con il modulo Messaggio di stato incluso. Vedi [Impostazioni — Radio e utente](settings-radio-user) per il campo stesso.
+- **Modifica nome** apre [Impostazioni - Radio e utente](settings-radio-user), dove cambi il nome che il tuo nodo trasmette a tutti.
+- **Condividi contatto** apre la [finestra del contatto](#sharing-a-contact), sul firmware 2.6.8 o più recente.
 
-### Text search
+## Condivisione di un contatto
 
-Type in the **Filter** field to filter nodes by long name, short name, node ID (in hex or decimal), or status message. The list updates as you type, and the line above the field counts the nodes online, shown, and in total.
+Nella schermata di dettaglio di un nodo tocca **Condividi contatto** per creare un link e un codice QR per quel nodo. Dalla stessa finestra, **Condividi link** apre il foglio di condivisione di Android con il codice QR allegato come immagine, così chi lo riceve può scansionarlo da un altro schermo (su desktop, **Salva codice QR** salva il codice come PNG); **Scrivi su tag NFC** lo salva su un tag NFC scrivibile, e **Copia** lo mette negli appunti. Mentre quella finestra è aperta e davanti a te, il telefono offre anche lo stesso link a qualsiasi lettore NFC, così qualcuno può prendere il contatto avvicinando il suo telefono al tuo, senza alcun tag.
 
-### Filter toggles
+Condividere così il tuo contatto lo segna come verificato di persona, quindi chi lo importa vede l'icona **Contatto verificato** invece di quella firmata. Inoltrare il contatto di qualcun altro trasmette solo ciò che la tua app aveva già registrato su di lui.
 
-The sort button at the end of the search field opens a menu with the sort options under **Sort by** and these toggles under **Filter by**.
+### Stampa di un cartellino con il nome
 
-| Filtro                      | Descrizione                                                                                                                                                                                                                                                                                                                                    |
-| --------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Hide offline nodes**      | Show only nodes heard within the last 2 hours                                                                                                                                                                                                                                                                                                  |
-| **Only show direct nodes**  | Show only nodes your node heard directly over LoRa, with no relay in between. Nodes heard over MQTT are left out                                                                                                                                                                                                               |
-| **Include unknown**         | Show nodes that haven't sent user info yet. **On by default**, so a node heard before its info arrives stays visible; these carry a badge marking them incomplete, and can't be direct messaged until their user info brings a public key, unless your own node is licensed, and then only a licensed node accepts the message |
-| **Exclude infrastructure**  | Hide infrastructure-role nodes (Router, Router Late, Client Base, and legacy Repeater nodes) and any node that can't be messaged, whatever its role                                                                                                                                                                         |
-| **Exclude MQTT**            | Hide nodes heard only via MQTT internet bridge                                                                                                                                                                                                                                                                                                 |
-| **Hide unheard nodes**      | Hide nodes your own node hasn't heard since its LoRa settings changed. Off by default, and it does nothing unless your node runs firmware 2.8.1 or newer                                                                                                                                       |
-| **Signed only**             | Show only nodes whose signed broadcasts your node has actually heard and verified. Stricter than the icon: a node on 2.8 shows as signed by its firmware version before any signed broadcast arrives, and a contact verified in person on older firmware isn't signed at all                   |
-| **Encrypted only**          | Show nodes with a matching public key on file, the key an encrypted direct message needs. A node with a key mismatch is excluded                                                                                                                                                                                               |
-| **Only show ignored Nodes** | Replace the list with the nodes you have ignored. Every other node is hidden while this is on, and a banner appears at the top of the list to take you back                                                                                                                                                                    |
+Su un telefono Android con Bluetooth, **Stampa etichetta** nella stessa finestra stampa il contatto come cartellino con il nome su una stampante per etichette Niimbot D110 caricata con etichette fustellate da 12 mm, oppure su una Niimbot B1 caricata con etichette fustellate larghe 50 mm. Il cartellino riporta il codice QR del contatto, il suo nome breve e lungo e il suo ID nodo. Sulla D110, un nome breve che è una sola emoji sta a destra come una spilla, e il nome lungo diventa la riga grande.
 
-### Nodes not heard on your current Settings
+Il foglio di stampa mostra l'etichetta come verrà stampata. Scegli **Lunghezza etichetta** in base al rotolo: 30 mm o 40 mm sulla D110, dove un'etichetta da 40 mm aggiunge una fascia d'intestazione, e 30 mm, 50 mm tonda o 80 mm sulla B1. La B1 stampa un cartellino con una fascia d'intestazione in alto, i nomi e l'ID nodo a sinistra e il codice QR a destra; il cartellino da 80 mm è lo stesso, più grande. Un'etichetta tonda ha la fascia in alto, il nome breve sopra il codice QR, e il nome lungo e l'ID nodo sotto. Il foglio dispone l'etichetta per la D110 finché non viene collegata una B1, e da quel momento per la stampante usata per ultima. Accendi la stampante, chiudi l'app Niimbot se è aperta, tocca la stampante quando compare sotto **Stampante**, poi tocca **Stampa**. L'app ricorda la lunghezza e la stampante, e si ricollega a quella stampante la volta successiva che è accesa e il foglio è aperto. La stampante ha una propria connessione Bluetooth, quindi il tuo nodo resta collegato.
 
-When your node's LoRa settings change — a different preset, region or frequency slot — nodes heard
-under the old settings are still in the list but can no longer be reached. On firmware 2.8.1 or
-newer, the app marks them with an orange last-heard time and a crossed-out signal icon, and shows a
-banner at the top of the list: **N nodes not heard on your current LoRa settings**. The count leaves
-out your favorites, your own node, and nodes heard only over MQTT.
+Un nome lungo che renderebbe il codice QR troppo fitto per essere scansionato viene accorciato solo dentro il codice, non sull'etichetta. Un nome troppo lungo per stare sull'etichetta viene tagliato con puntini di sospensione (…). Quando la stampante si ferma, il foglio dice il motivo, per esempio coperchio aperto o nessuna etichetta.
 
-The banner offers two actions:
+Per aggiungere il contatto di qualcun altro, usa il pulsante di importazione nell'elenco dei nodi e scegli **Scansiona codice QR del contatto condiviso**, **Scansiona contatto condiviso via NFC** oppure **Inserisci URL del contatto condiviso**. L'app ti chiede di confermare con **Importare il contatto condiviso?**, e ti avvisa quando il contatto è uno che hai già.
 
-- **Keep** dismisses the banner and leaves every node in place. The app remembers the choice for
-  each of those nodes, so the banner returns only for nodes you haven't kept. A kept node that your
-  node hears again is forgotten, and is counted again after a later settings change.
-- **Remove** asks you to confirm, then deletes every node the banner counted.
+## Nomi visualizzati
 
-**Remove** is a bulk delete and there is no undo, so use **Keep** if you expect to switch back to
-the old settings. Removed nodes reappear if your node hears them again.
+Puoi dare a qualsiasi nodo un nome visualizzato locale che sostituisce il suo nome lungo nell'elenco dei nodi, nei dettagli del nodo, nei messaggi, nelle notifiche, nelle mappe e nel widget del tracker dei nodi. Impostalo dal menu tenendo premuto il nodo (**Imposta nome visualizzato**) oppure dalla scheda **Nome visualizzato** nei dettagli del nodo. Salvare un nome vuoto lo cancella. I nomi sono limitati a 36 byte in UTF-8, lo stesso limite dell'app Apple.
 
-The **Hide unheard nodes** filter does the same hiding without deleting anything.
+L'avatar mostra sempre il nome breve trasmesso dal nodo. Mentre è impostato un nome visualizzato, i dettagli del nodo mostrano il nome lungo trasmesso dal nodo in una riga **Nome lungo** sotto il nome, così il nome reale resta leggibile.
 
-### Sort options
+I nomi visualizzati sono memorizzati solo su questo dispositivo. Non vengono mai inviati sulla mesh né passati a un'altra app, quindi i codici QR, la condivisione dei contatti, l'apertura di una posizione in un'app di mappe, e le esportazioni dei messaggi, del database dei nodi e GPX usano tutti il nome reale del nodo. Le copie di backup dell'app includono i nomi visualizzati, come le note. Rimuovere un nodo rimuove anche il suo nome visualizzato.
 
-| Sort                                          | Descrizione                                                        |
-| --------------------------------------------- | ------------------------------------------------------------------ |
-| **Last heard**                                | Most recently heard nodes first                                    |
-| **A-Z**                                       | Sorted by node long name                                           |
-| **Distance**                                  | Nearest nodes first (requires position sharing) |
-| **Hops away**                                 | Fewest relay hops first                                            |
-| **Channel**                                   | Grouped by channel index                                           |
-| **via MQTT**                                  | Grouped by MQTT vs. node-heard                     |
-| **via Favorite** (default) | Favorited nodes first, then the rest                               |
+Anche il tuo nodo può avere un nome visualizzato, dalla sua scheda **Nome visualizzato**. La voce **Modifica nome** nel menu tenuto premuto del tuo nodo fa invece un'altra cosa: cambia il nome che il tuo nodo trasmette a tutti.
 
-## Nodes per hop
+## Filtri e ordinamento
 
-Tap the hop-histogram icon in the node list's app bar to open **Nodes per Hop**, a bar chart of how many nodes sit at each hop distance (0 = direct, 1 = one relay away, and so on). Filter the chart to a last-heard window — **All**, **1 Hour**, **8 Hours** or **24H** — to compare the last hour with a longer period and gauge how busy and spread out your local mesh is.
+### Ricerca di testo
 
-## Node detail
+Scrivi nel campo **Filtro** per filtrare i nodi per nome lungo, nome breve, ID nodo (in esadecimale o decimale) o messaggio di stato. L'elenco si aggiorna mentre scrivi, e la riga sopra il campo conta i nodi online, mostrati e in totale.
 
-Tapping a node opens the detail view with comprehensive information. See [Node Metrics](node-metrics) for full details on metrics and telemetry.
+### Interruttori dei filtri
 
-Signal quality is rated against your radio's demodulation floor: its modem preset's, or its spreading factor's on custom LoRa settings. The same SNR can be good on a long-range preset and poor on a faster one. Traceroute and neighbor-info SNR colors use that floor too. RSSI text has its own strength colors; it affects the quality rating only when a noise-floor reading is also available.
+Il pulsante di ordinamento alla fine del campo di ricerca apre un menu con le opzioni di ordinamento sotto **Ordina per** e questi interruttori sotto **Filtra per**.
 
-The Details card carries the node's short name, role, status message, IDs, last heard time, hops away, uptime, SNR and RSSI, the transport it was last heard over, its **Security** state, and its public key:
+| Filtro | Descrizione |
+|--------|-------------|
+| **Nascondi nodi offline** | Mostra solo i nodi sentiti negli ultimi 2 ore |
+| **Mostra solo nodi diretti** | Mostra solo i nodi che il tuo nodo ha sentito direttamente via LoRa, senza ripetitori di mezzo. I nodi sentiti via MQTT sono esclusi |
+| **Includi sconosciuti** | Mostra i nodi che non hanno ancora inviato le informazioni utente. **Attivo per impostazione predefinita**, così un nodo sentito prima che arrivino le sue informazioni resta visibile; questi nodi hanno un badge che indica che sono incompleti, e non si possono inviare messaggi diretti finché le loro informazioni utente non portano una chiave pubblica, a meno che il tuo nodo non sia abilitato; in quel caso accetta il messaggio solo un nodo abilitato |
+| **Escludi infrastruttura** | Nasconde i nodi con ruolo di infrastruttura (Router, Router Late, Client Base e nodi Repeater obsoleti) e qualsiasi nodo al quale non si possono inviare messaggi, qualunque sia il suo ruolo |
+| **Escludi MQTT** | Nasconde i nodi sentiti solo tramite il ponte internet MQTT |
+| **Nascondi nodi non sentiti** | Nasconde i nodi che il tuo nodo non ha sentito da quando le sue impostazioni LoRa sono cambiate. Disattivato per impostazione predefinita, e non fa nulla finché il tuo nodo non ha il firmware 2.8.1 o più recente |
+| **Solo firmati** | Mostra solo i nodi le cui trasmissioni firmate il tuo nodo ha effettivamente sentito e verificato. Più rigoroso dell'icona: un nodo 2.8 risulta firmato dalla sua versione del firmware prima che arrivi una trasmissione firmata, e un contatto verificato di persona su un firmware più vecchio non risulta affatto firmato |
+| **Solo cifrati** | Mostra i nodi con una chiave pubblica corrispondente registrata, la chiave di cui ha bisogno un messaggio diretto cifrato. Un nodo con chiave non corrispondente viene escluso |
+| **Mostra solo nodi ignorati** | Sostituisce l'elenco con i nodi che hai ignorato. Mentre questo è attivo ogni altro nodo è nascosto, e in cima all'elenco compare un banner che ti riporta indietro |
 
-![Node detail section](../../assets/screenshots/nodes_detail_section.png)
+### Nodi non sentiti con le tue impostazioni attuali
 
-Inline status indicators show key metrics at a glance:
+Quando le impostazioni LoRa del tuo nodo cambiano — un preset, una regione o uno slot di frequenza diversi — i nodi
+sentiti con le vecchie impostazioni restano nell'elenco ma non sono più raggiungibili. Sul firmware 2.8.1 o più recente l'app li
+contrassegna con un'ora dell'ultimo ascolto arancione e un'icona del segnale barrata, e mostra in cima all'elenco un
+banner: **N nodi non sentiti con le tue impostazioni LoRa attuali**. Il conteggio esclude i tuoi preferiti, il tuo nodo
+e i nodi sentiti solo tramite MQTT.
 
-| Indicator               | Screenshot                                                    |
-| ----------------------- | ------------------------------------------------------------- |
-| Signal quality          | ![Signal](../../assets/screenshots/nodes_signal_info.png)     |
-| Livello batteria        | ![Battery](../../assets/screenshots/nodes_battery_info.png)   |
-| Hop count               | ![Hops](../../assets/screenshots/nodes_hops_info.png)         |
-| Ricevuto più di recente | ![Last heard](../../assets/screenshots/nodes_last_heard.png)  |
-| Distanza                | ![Distance](../../assets/screenshots/nodes_distance_info.png) |
+Il banner offre due azioni:
 
-### Hardware support status
+- **Mantieni** chiude il banner e lascia ogni nodo al suo posto. L'app ricorda la scelta per ciascuno di quei nodi,
+  quindi il banner torna solo per i nodi che non hai mantenuto. Un nodo mantenuto che il tuo nodo sente di nuovo
+  viene dimenticato, e viene contato di nuovo dopo un successivo cambio di impostazioni.
+- **Rimuovi** chiede una conferma, poi elimina ogni nodo conteggiato dal banner.
 
-When a node's hardware is recognized, the detail view names the device and marks its support status, taken from the MT_SW device registry rather than the app:
+**Rimuovi** è un'eliminazione in blocco e non c'è annullamento, quindi usa **Mantieni** se pensi di tornare alle vecchie
+impostazioni. I nodi rimossi ricompaiono se il tuo nodo li sente di nuovo.
 
-| Mark                                 | Meaning                                                                                                                                         |
-| ------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| Rosette (green)   | **Supported** — hardware the MT_SW project actively supports                                                                               |
-| Wrench (sky blue) | **Independent maker hardware** — built and tested by an independent maker, shown as its own rung whether or not the project has promoted it yet |
-| Unverified (red)  | **Supported by the community** — hardware the project does not actively support, including legacy boards                                 |
+Il filtro **Nascondi nodi non sentiti** nasconde gli stessi nodi senza eliminare nulla.
 
-The label always accompanies the mark, so the status is never conveyed by color alone.
+### Opzioni di ordinamento
 
-### 3D device model
+| Ordinamento | Descrizione |
+|------|-------------|
+| **Ultimo ascolto** | Prima i nodi sentiti più di recente |
+| **A-Z** | Ordinati per nome lungo del nodo |
+| **Distanza** | Prima i nodi più vicini (richiede la condivisione della posizione) |
+| **Salti di distanza** | Prima i nodi con meno salti di ripetitore |
+| **Canale** | Raggruppati per indice del canale |
+| **via MQTT** | Raggruppati per MQTT o nodo sentito |
+| **via Preferito** (predefinito) | Prima i nodi preferiti, poi gli altri |
 
-When the Meshtastic web flasher has a 3D model of the node's hardware, the device picture on the detail screen carries a 3D badge. Tap it to open the model full screen, where a drag turns it. On Google Play builds, **View in your space** places the model on a real surface at real size through ARCore, and on Android 10 and later the shutter button saves the view to Pictures/MT_SW. FOSS and desktop builds show the model without the AR view.
+## Nodi per salto
 
-The banana button (**Banana for scale**) stands a real-size banana beside the device, in the model viewer and in the AR view. The banana is 185 mm (7.3 in) tall, so it shows how big the device is. It is off each time you open the model.
+Tocca l'icona dell'istogramma dei salti nella barra in alto dell'elenco dei nodi per aprire **Nodi per salto**, un grafico a barre di quanti nodi si trovano a ogni distanza di salto (0 = diretto, 1 = a un ripetitore di distanza, e così via). Filtra il grafico su una finestra di ultimo ascolto — **Tutti**, **1 ora**, **8 ore** oppure **24 ore** — per confrontare l'ultima ora con un periodo più lungo e farti un'idea di quanto è trafficata e diffusa la tua mesh locale.
 
-On an Android XR headset, the Google Play build's **View in your space** stands the model in the room beside the app, at real size. The banana comes with it when it is on. Pinch and drag the model to move it.
+## Dettaglio del nodo
 
-On Android, the model of the node you are connected to shows that node's live screen on its display, in the model viewer, in the AR view and on an Android XR headset. It is the same picture as the [Mirror](debug-logs#mirror) tab, so it needs the same firmware.
+Toccando un nodo si apre la vista di dettaglio con le informazioni complete. Vedi [Metriche del nodo](node-metrics) per tutti i dettagli su metriche e telemetria.
 
-### Device links ("I want one")
+La qualità del segnale è valutata in base al tuo preset del modem. Lo stesso SNR può essere buono su un preset a lungo raggio e scarso su uno più veloce. Anche i colori dell'SNR della traccia percorso e delle informazioni sui vicini usano quel preset. Il testo dell'RSSI ha i suoi colori di intensità; influisce sulla valutazione della qualità solo quando è disponibile anche una lettura del rumore di fondo.
 
-When a node's hardware is recognized, the detail view shows a collapsible **"I want one"** section linking to places to buy or learn more about that device: the vendor's product page, product variants, and regional marketplace listings (such as AliExpress, Amazon, and supported retailers), filtered to your country. Each link opens through the `msh.to` redirect service. Devices with no matching links don't show the section.
+La scheda Dettagli riporta il nome breve del nodo, il ruolo, il messaggio di stato, gli ID, l'ora dell'ultimo ascolto, i salti di distanza, il tempo di attività, SNR e RSSI, il canale su cui è stato sentito per ultimo, lo stato **Sicurezza** e la sua chiave pubblica:
 
-A full, browsable directory of every link is also available at **Settings → Device Links**. The item is hidden while you have Settings open for a remote node.
+![Sezione dettagli del nodo](../../assets/screenshots/nodes_detail_section.png)
 
-Some of these are affiliate links. Both places say so above the links: product links may be affiliate links, and purchases may earn Meshtastic a commission.
+Gli indicatori di stato in linea mostrano a colpo d'occhio le metriche principali:
 
-### Remote shell
+| Indicatore | Schermata |
+|-----------|------------|
+| Qualità del segnale | ![Segnale](../../assets/screenshots/nodes_signal_info.png) |
+| Livello della batteria | ![Batteria](../../assets/screenshots/nodes_battery_info.png) |
+| Numero di salti | ![Salti](../../assets/screenshots/nodes_hops_info.png) |
+| Ultimo ascolto | ![Ultimo ascolto](../../assets/screenshots/nodes_last_heard.png) |
+| Distanza | ![Distanza](../../assets/screenshots/nodes_distance_info.png) |
 
-**Open terminal**, in the node's **Administration** card, opens a shell on a Linux node running `meshtasticd` 2.8.2 or later, carried over the mesh. The node accepts it only from a node whose public key is in its **Security → Admin key** list, the same list remote administration uses. The shell is off unless the node's operator turns it on, with `DMShell: true` under `Security` in its `config.yaml`. The app starts that admin session first if there isn't one, and the card's title shows whether it is active. The row can appear on any `meshtasticd` node before the app knows its firmware version; an older node refuses the shell when it opens. The terminal takes the whole window. If the node never answers, the screen says so after a minute; a node with the shell off answers nothing.
+### Stato di supporto dell'hardware
 
-The mesh carries a few hundred bytes a second, and the terminal is built around that:
+Quando l'hardware di un nodo viene riconosciuto, la vista di dettaglio ne indica il nome e segna lo stato di supporto, preso dal registro dei dispositivi del progetto originale e non dall'app:
 
-- Once the node has echoed the first character of a line, what you type appears **underlined** at the cursor until the node echoes it back. At a prompt that doesn't echo, such as a password, nothing you type is shown; in line mode the command box masks its text and keeps it out of history.
-- The subtitle shows the measured round trip. When the node stops answering, a line at the top of the terminal says how long ago it was last heard.
-- The two rows of extra keys give **ESC**, **TAB**, arrows, **HOME**, **END**, **PGUP** and **PGDN**. **CTRL** and **ALT** are sticky: tap once to apply to the next key, twice to lock, a third time to release. **CTRL** then **c** interrupts a running command. A hardware keyboard's Ctrl and Alt work as usual.
-- **Line mode**, in the **⋮** menu, gives you a command box: each command goes out in one transmission, **↑** and **↓** recall earlier commands without asking the node, and chips offer common commands for a `meshtasticd` host. It is the cheapest way to use the shell on a busy mesh.
-- The **⋮** menu also pastes from the clipboard and changes the text size.
+| Marchio | Significato |
+| --- | --- |
+| Rosetta (verde) | **Supportato** — hardware che il progetto originale supporta attivamente |
+| Chiave inglese (azzurro) | **Hardware di costruttori indipendenti** — costruito e testato da un costruttore indipendente, mostrato come gradino a sé stante, indipendentemente dal fatto che il progetto lo abbia già promosso |
+| Non verificato (rosso) | **Supportato dalla comunità** — hardware che il progetto non supporta attivamente, comprese le schede obsolete |
 
-Color, progress lines and `clear` display as they would in a desktop terminal. Full-screen programs such as `vi` or `top` redraw the whole screen for each key, which the mesh cannot carry, so the terminal shows a notice instead.
+L'etichetta accompagna sempre il marchio, così lo stato non viene comunicato solo dal colore.
 
-## When no nodes appear
+### Modello 3D del dispositivo
 
-The list stays empty until your node hears another node.
+Quando il flasher web di Meshtastic ha un modello 3D dell'hardware del nodo, l'immagine del dispositivo nella schermata di dettaglio porta un badge 3D. Toccalo per aprire il modello a schermo intero, dove un trascinamento lo fa ruotare. Nelle versioni Google Play, **Vedi nel tuo spazio** posiziona il modello su una superficie reale alla dimensione reale tramite ARCore, e su Android 10 e successivi il pulsante di scatto salva la vista in Immagini/MT_SW. Le versioni FOSS e desktop mostrano il modello senza la vista AR.
 
-- **No device connected** — the app isn't connected to a node. See [Connections](connections).
-- **Searching for nodes** — the node is connected and listening, but nothing has arrived yet. Check that its region and modem preset match the mesh around you, and leave **Include unknown** on so a node that hasn't yet sent its name still appears. See [Settings — Radio & User](settings-radio-user).
-- A node you expect is missing — check the filter toggles. **Only show direct nodes**, **Exclude MQTT**, and **Exclude infrastructure** each hide a whole category of node.
+Il pulsante banana (**Banana per la scala**) mette una banana di dimensioni reali accanto al dispositivo, nel visualizzatore del modello e nella vista AR. La banana è alta 185 mm (7,3 in), quindi mostra quanto è grande il dispositivo. È disattivato ogni volta che apri il modello.
 
-## Related Topics
+### Link al dispositivo ("Lo voglio")
 
-- [Node Metrics](node-metrics) — detailed telemetry dashboards for each node
-- [Messages & Channels](messages-and-channels) — send a direct message to a node
-- [Map & Waypoints](map-and-waypoints) — view node positions geographically
-- [Local Mesh Discovery](discovery) — traceroute and neighbor info for topology exploration
-- [Signal Meter](signal-meter) — understand what the signal bars mean
+Quando l'hardware di un nodo viene riconosciuto, la vista di dettaglio mostra una sezione **"Lo voglio"** comprimibile con i link ai luoghi dove acquistare o saperne di più su quel dispositivo: la pagina del prodotto del produttore, le varianti del prodotto e gli annunci dei mercati regionali (come AliExpress, Amazon e i rivenditori supportati), filtrati per il tuo paese. Ogni link si apre tramite il servizio di reindirizzamento `msh.to`. I dispositivi senza link corrispondenti non mostrano la sezione.
+
+Un elenco completo e consultabile di tutti i link è disponibile anche in **Impostazioni → Link dei dispositivi**. La voce è nascosta mentre hai aperte le Impostazioni di un nodo remoto.
+
+Alcuni di questi sono link di affiliazione. Entrambi i luoghi lo dicono sopra i link: i link ai prodotti possono essere link di affiliazione, e gli acquisti possono far guadagnare a Meshtastic una commissione.
+
+### Shell remota
+
+**Apri terminale**, nella scheda **Amministrazione** del nodo, apre una shell su un nodo Linux che esegue `meshtasticd` 2.8.2 o successivo, trasportata attraverso la mesh. Il nodo l'accetta solo da un nodo la cui chiave pubblica è nell'elenco **Sicurezza → Chiave admin** dello stesso nodo, lo stesso elenco usato dall'amministrazione remota. La shell è disattivata finché l'operatore del nodo non la attiva, con `DMShell: true` sotto `Security` nel suo `config.yaml`. L'app avvia prima quella sessione di amministrazione se non ce n'è una, e il titolo della scheda mostra se è attiva. La riga può comparire su qualsiasi nodo `meshtasticd` prima che l'app conosca la sua versione del firmware; un nodo più vecchio rifiuta la shell quando viene aperta. Il terminale occupa tutta la finestra. Se il nodo non risponde mai, la schermata lo dice dopo un minuto; un nodo con la shell disattivata non risponde affatto.
+
+La mesh trasporta poche centinaia di byte al secondo, e il terminale è costruito attorno a questo:
+
+- Una volta che il nodo ha ripetuto il primo carattere di una riga, ciò che digiti appare **sottolineato** sul cursore finché il nodo non lo ripete. In un prompt che non ripete, come una password, non si mostra nulla di ciò che digiti; in modalità riga la casella dei comandi maschera il testo e lo tiene fuori dalla cronologia.
+- Il sottotitolo mostra il tempo di andata e ritorno misurato. Quando il nodo smette di rispondere, una riga in cima al terminale dice quanto tempo fa è stato sentito l'ultima volta.
+- Le due righe di tasti extra danno **ESC**, **TAB**, frecce, **HOME**, **END**, **PGUP** e **PGDN**. **CTRL** e **ALT** sono bloccanti: tocca una volta per applicarli al tasto successivo, due volte per bloccarli, una terza volta per rilasciarli. **CTRL** poi **c** interrompe un comando in esecuzione. Il Ctrl e l'Alt di una tastiera fisica funzionano come al solito.
+- **Modalità riga**, nel menu **⋮**, ti dà una casella dei comandi: ogni comando parte in una sola trasmissione, **↑** e **↓** richiamano i comandi precedenti senza chiederli al nodo, e i suggerimenti offrono i comandi più comuni per un host `meshtasticd`. È il modo meno costoso di usare la shell su una mesh affollata.
+- Il menu **⋮** incolla anche dagli appunti e cambia la dimensione del testo.
+
+Colori, righe di avanzamento e `clear` si mostrano come in un terminale desktop. I programmi a schermo intero come `vi` o `top` ridisegnano tutto lo schermo per ogni tasto, cosa che la mesh non può trasportare, quindi il terminale mostra invece un avviso.
+
+## Quando non compare nessun nodo
+
+L'elenco resta vuoto finché il tuo nodo non sente un altro nodo.
+
+- **Nessun dispositivo collegato** — l'app non è collegata a un nodo. Vedi [Connessioni](connections).
+- **Ricerca di nodi** — il nodo è collegato e in ascolto, ma non è arrivato ancora nulla. Controlla che la sua regione e il suo preset del modem corrispondano alla mesh intorno a te, e lascia attivo **Includi sconosciuti** così un nodo che non ha ancora inviato il suo nome compare comunque. Vedi [Impostazioni — Radio e utente](settings-radio-user).
+- Un nodo che ti aspetti manca — controlla gli interruttori dei filtri. **Mostra solo nodi diretti**, **Escludi MQTT** ed **Escludi infrastruttura** nascondono ciascuno un'intera categoria di nodi.
+
+## Argomenti correlati
+
+- [Metriche del nodo](node-metrics) — cruscotti di telemetria dettagliati per ogni nodo
+- [Messaggi e canali](messages-and-channels) — invia un messaggio diretto a un nodo
+- [Mappa e waypoint](map-and-waypoints) — vedi geograficamente le posizioni dei nodi
+- [Scoperta della mesh locale](discovery) — traccia percorso e informazioni sui vicini per esplorare la topologia
+- [Misuratore di segnale](signal-meter) — capisci cosa significano le barre del segnale
