@@ -19,6 +19,12 @@ python3 server.py --site test/site --logs test/logs --port 8765
 python3 server.py --site public/site --logs public/logs --port 8766
 ```
 
+## Szybkość i boty
+
+Przy starcie serwer tworzy w folderze strony skompresowane kopie plików (`.gz`); po wgraniu nowej wersji uruchom go ponownie. Folder strony musi być dla niego do zapisu, inaczej wydaje pliki bez kompresji. Połączenia są utrzymywane, więc przeglądarka nie łączy się od nowa dla każdego pliku.
+
+Przeciw botom: naraz pobierane są najwyżej 4 pliki firmware (kolejne dostają błąd i trzeba spróbować za chwilę), inne witryny nie mogą pobierać przez ten serwer, a diagnostyki przyjmowanych jest najwyżej 60 zgłoszeń na minutę.
+
 ## Wymagane: https
 
 USB i Bluetooth działają w przeglądarce tylko przez `https` (albo `localhost`). Przed serwerem postaw serwer pośredniczący z certyfikatem, np. Caddy:

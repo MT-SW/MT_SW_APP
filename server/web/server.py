@@ -3,7 +3,7 @@
 """Serwer wersji przeglądarkowej MT_SW_APP (tylko biblioteka standardowa Pythona).
 
 Robi cztery rzeczy i nic więcej:
-  * wydaje pliki aplikacji,
+  * wydaje pliki aplikacji (skompresowane: kopie .gz tworzy przy starcie obok plików strony),
   * przyjmuje POST /diag (diagnostyka za zgodą użytkownika, bez danych osobowych),
   * przekazuje GET /fw?u=... publiczne pliki firmware z dozwolonych adresów,
   * tylko z opcją --radio-relay i tylko na własnym komputerze: pośredniczy między przeglądarką
@@ -18,10 +18,14 @@ Nie zapisuje adresów IP, ciasteczek ani żadnych danych użytkowników.
 import argparse
 import collections
 import datetime
+import email.utils
 import functools
+import gzip
 import http.server
 import ipaddress
+import os
 import pathlib
+import shutil
 import socket
 import ssl
 import subprocess
@@ -35,6 +39,11 @@ MAX_REPORT = 64 * 1024
 MAX_LOG_PER_DAY = 50 * 1024 * 1024
 KEEP_DAYS = 30
 MAX_RELAY = 300 * 1024 * 1024
+# Boty nie mogą zająć serwera ani zapchać logów. Limity są wspólne: serwer nie zapamiętuje adresów.
+RELAY_SLOTS = threading.BoundedSemaphore(4)
+MAX_REPORTS_PER_MINUTE = 60
+IDLE_SECONDS = 60
+COMPRESSED_TYPES = (".wasm", ".js", ".mjs", ".json", ".html", ".css", ".svg", ".ttf", ".otf", ".cvr", ".glb", ".hdr")
 RELAY_HOSTS = {
     "api.meshtastic.org",
     # Past channel messages ("Uzupełnij z sieci"): the example pages of the app.
@@ -196,7 +205,29 @@ class CheckedRedirect(urllib.request.HTTPRedirectHandler):
         return super().redirect_request(req, fp, code, msg, headers, newurl)
 
 
+def compress(site):
+    """Tworzy brakujące i nieaktualne kopie .gz, żeby nie pakować plików przy każdym wejściu."""
+    for source in sorted(site.rglob("*")):
+        if source.suffix not in COMPRESSED_TYPES or not source.is_file() or source.stat().st_size < 1024:
+            continue
+        target = source.with_name(source.name + ".gz")
+        if target.is_file() and target.stat().st_mtime >= source.stat().st_mtime:
+            continue
+        part = target.with_name(target.name + ".part")
+        try:
+            with source.open("rb") as data, gzip.open(part, "wb", compresslevel=6) as out:
+                shutil.copyfileobj(data, out, 1024 * 1024)
+            part.replace(target)
+        except OSError as error:
+            print(f"MT_SW web: pliki bez kompresji ({error})", flush=True)
+            return
+
+
 class Handler(http.server.SimpleHTTPRequestHandler):
+    # Jedno połączenie na wiele plików; bezczynne jest zamykane.
+    protocol_version = "HTTP/1.1"
+    timeout = IDLE_SECONDS
+    report_times = collections.deque(maxlen=MAX_REPORTS_PER_MINUTE)
     extensions_map = {
         **http.server.SimpleHTTPRequestHandler.extensions_map,
         ".js": "text/javascript",
@@ -223,6 +254,38 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             return None
         address = radio_address(urllib.parse.unquote(parts[1]))
         return (address, parts[4]) if address else None
+
+    def send_head(self):
+        """Gotowa kopia .gz zamiast pliku, gdy przeglądarka ją przyjmuje; inaczej zwykła obsługa."""
+        path = self.translate_path(self.path)
+        if os.path.isdir(path) and urllib.parse.urlsplit(self.path).path.endswith("/"):
+            path = os.path.join(path, "index.html")
+        packed = path + ".gz"
+        if (
+            "gzip" not in self.headers.get("Accept-Encoding", "")
+            or not os.path.isfile(path)
+            or not os.path.isfile(packed)
+            or os.path.getmtime(packed) < os.path.getmtime(path)
+        ):
+            return super().send_head()
+        modified = int(os.path.getmtime(path))
+        try:
+            since = email.utils.parsedate_to_datetime(self.headers.get("If-Modified-Since", "")).timestamp()
+        except (TypeError, ValueError):
+            since = None
+        if since is not None and modified <= since:
+            self.send_response(304)
+            self.end_headers()
+            return None
+        source = open(packed, "rb")
+        self.send_response(200)
+        self.send_header("Content-Type", self.guess_type(path))
+        self.send_header("Content-Encoding", "gzip")
+        self.send_header("Vary", "Accept-Encoding")
+        self.send_header("Content-Length", str(os.fstat(source.fileno()).st_size))
+        self.send_header("Last-Modified", self.date_time_string(modified))
+        self.end_headers()
+        return source
 
     def reply(self, status, body=b""):
         self.send_response(status)
@@ -315,11 +378,23 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             super().do_HEAD()
 
     def relay(self, url, body):
-        if not allowed(url):
+        # Inna witryna nie może pobierać przez nasz serwer.
+        foreign = self.headers.get("Sec-Fetch-Site") not in (None, "same-origin", "none")
+        if foreign or not allowed(url):
             self.send_error(403)
             return
+        if not RELAY_SLOTS.acquire(blocking=False):
+            self.send_error(503)
+            return
+        try:
+            self.download(url, body)
+        finally:
+            RELAY_SLOTS.release()
+
+    def download(self, url, body):
         opener = urllib.request.build_opener(CheckedRedirect)
         request = urllib.request.Request(url, method="GET" if body else "HEAD", headers={"User-Agent": "MT_SW-web"})
+        started = False
         try:
             with opener.open(request, timeout=30) as reply:
                 length = reply.headers.get("Content-Length")
@@ -330,17 +405,26 @@ class Handler(http.server.SimpleHTTPRequestHandler):
                 self.send_header("Content-Type", reply.headers.get("Content-Type", "application/octet-stream"))
                 if length:
                     self.send_header("Content-Length", length)
+                else:
+                    # Bez długości koniec pliku oznacza dopiero zamknięcie połączenia.
+                    self.send_header("Connection", "close")
                 self.end_headers()
+                started = True
                 sent = 0
                 while body and (block := reply.read(64 * 1024)):
                     sent += len(block)
                     if sent > MAX_RELAY:
+                        self.close_connection = True
                         break
                     self.wfile.write(block)
         except urllib.error.HTTPError as error:
             self.send_error(error.code)
         except (urllib.error.URLError, TimeoutError, ConnectionError):
-            self.send_error(502)
+            # Przerwany w połowie: tylko zamknięcie mówi przeglądarce, że plik jest niepełny.
+            if started:
+                self.close_connection = True
+            else:
+                self.send_error(502)
 
     def do_POST(self):
         if not urllib.parse.urlsplit(self.path).path.rstrip("/").endswith("/diag"):
@@ -353,6 +437,12 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         if not 0 < length <= MAX_REPORT:
             self.send_error(413)
             return
+        now = time.monotonic()
+        times = self.report_times
+        if len(times) == times.maxlen and now - times[0] < 60:
+            self.send_error(429)
+            return
+        times.append(now)
         report = self.rfile.read(length).decode("utf-8", "replace").replace("\r", "")
         self.save(report)
         self.send_response(204)
@@ -390,6 +480,7 @@ def main():
         parser.error("folder logów nie może być w folderze strony")
     if args.radio_relay and not args.https and args.host not in LOCAL_NAMES:
         parser.error("--radio-relay działa tylko z --host 127.0.0.1 albo z --https")
+    compress(site)
     Handler.radio_relay = args.radio_relay
     Handler.lan = args.https
     Handler.log_dir = logs
