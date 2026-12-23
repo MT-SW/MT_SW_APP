@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="live_activity_info">Mentre una radio è connessa, iPhone mostra una scheda con i numeri della rete sulla schermata di blocco, nel centro notifiche e nella Dynamic Island. Disattivala per nasconderla. iPhone non permette di impostare questi punti separatamente.</string>
+    <string name="live_activity_switch">Scheda sulla schermata di blocco e Dynamic Island</string>
+</resources>

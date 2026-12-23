@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="live_activity_info">Cât timp un radio este conectat, iPhone afișează un card cu cifre despre rețea pe ecranul de blocare, în centrul de notificări și în Dynamic Island. Dezactivați pentru a-l ascunde. iPhone nu permite setarea separată a acestor locuri.</string>
+    <string name="live_activity_switch">Card pe ecranul de blocare și Dynamic Island</string>
+</resources>

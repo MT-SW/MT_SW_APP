@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="live_activity_info">Lè yon radyo konekte, iPhone montre yon kat ak chif rezo a sou ekran bloke a, nan sant notifikasyon an ak nan Dynamic Island. Etenn li pou kache li. iPhone pa pèmèt regle kote sa yo separeman.</string>
+    <string name="live_activity_switch">Kat sou ekran bloke a ak Dynamic Island</string>
+</resources>

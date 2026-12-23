@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="live_activity_info">Meðan talstöð er tengd sýnir iPhone spjald með tölum um netið á læstum skjá, í tilkynningamiðstöð og á Dynamic Island. Slökktu til að fela það. iPhone leyfir ekki að stilla þessa staði hvern fyrir sig.</string>
+    <string name="live_activity_switch">Spjald á læstum skjá og Dynamic Island</string>
+</resources>

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="live_activity_info">Пакуль радыё падключана, iPhone паказвае картку з лічбамі пра сетку на экране блакіроўкі, у цэнтры апавяшчэнняў і на Dynamic Island. Выключыце, каб схаваць яе. iPhone не дазваляе наладжваць гэтыя месцы асобна.</string>
+    <string name="live_activity_switch">Картка на экране блакіроўкі і Dynamic Island</string>
+</resources>

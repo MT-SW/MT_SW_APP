@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="live_activity_info">Пока рация подключена, iPhone показывает карточку с цифрами о сети на экране блокировки, в центре уведомлений и на Dynamic Island. Выключите, чтобы скрыть её. iPhone не позволяет настраивать эти места по отдельности.</string>
+    <string name="live_activity_switch">Карточка на экране блокировки и Dynamic Island</string>
+</resources>

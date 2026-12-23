@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="live_activity_info">Bir telsiz bağlıyken iPhone, ağ sayılarını gösteren bir kartı kilit ekranında, Bildirim Merkezi’nde ve Dynamic Island’da gösterir. Gizlemek için kapatın. iPhone bu yerlerin ayrı ayrı ayarlanmasına izin vermez.</string>
+    <string name="live_activity_switch">Kilit ekranında ve Dynamic Island’da kart</string>
+</resources>

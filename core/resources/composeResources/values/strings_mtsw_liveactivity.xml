@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="live_activity_info">While a radio is connected, iPhone shows a card with mesh numbers on the lock screen, in Notification Center and in the Dynamic Island. Turn it off to hide it. iPhone does not allow these places to be set separately.</string>
+    <string name="live_activity_switch">Card on the lock screen and Dynamic Island</string>
+</resources>

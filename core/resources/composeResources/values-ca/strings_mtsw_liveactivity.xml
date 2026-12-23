@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="live_activity_info">Mentre hi ha una ràdio connectada, l’iPhone mostra una targeta amb xifres de la xarxa a la pantalla de bloqueig, al centre de notificacions i a la Dynamic Island. Desactiveu-la per amagar-la. L’iPhone no permet configurar aquests llocs per separat.</string>
+    <string name="live_activity_switch">Targeta a la pantalla de bloqueig i Dynamic Island</string>
+</resources>

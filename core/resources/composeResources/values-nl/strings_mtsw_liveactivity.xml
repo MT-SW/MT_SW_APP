@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="live_activity_info">Zolang een radio verbonden is, toont de iPhone een kaart met netwerkcijfers op het toegangsscherm, in het berichtencentrum en in de Dynamic Island. Zet uit om te verbergen. Op de iPhone kun je deze plekken niet apart instellen.</string>
+    <string name="live_activity_switch">Kaart op het toegangsscherm en Dynamic Island</string>
+</resources>

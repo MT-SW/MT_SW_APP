@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="live_activity_info">Mientras hay una radio conectada, el iPhone muestra una tarjeta con cifras de la red en la pantalla de bloqueo, en el centro de notificaciones y en la Dynamic Island. Desactívala para ocultarla. El iPhone no permite ajustar estos lugares por separado.</string>
+    <string name="live_activity_switch">Tarjeta en la pantalla de bloqueo y Dynamic Island</string>
+</resources>

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="live_activity_info">Dok je radio povezan, iPhone prikazuje karticu s brojkama o mreži na zaključanom zaslonu, u centru obavijesti i na Dynamic Islandu. Isključite da je sakrijete. iPhone ne dopušta zasebno podešavanje tih mjesta.</string>
+    <string name="live_activity_switch">Kartica na zaključanom zaslonu i Dynamic Islandu</string>
+</resources>

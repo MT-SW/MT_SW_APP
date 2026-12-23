@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="live_activity_info">Kui raadio on ühendatud, näitab iPhone võrgu arvudega kaarti lukustuskuval, teavituskeskuses ja Dynamic Islandil. Peitmiseks lülita välja. iPhone ei luba neid kohti eraldi seadistada.</string>
+    <string name="live_activity_switch">Kaart lukustuskuval ja Dynamic Islandil</string>
+</resources>

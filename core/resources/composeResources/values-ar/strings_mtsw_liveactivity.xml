@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="live_activity_info">أثناء اتصال الراديو يعرض iPhone بطاقة بأرقام الشبكة على شاشة القفل وفي مركز الإشعارات وفي Dynamic Island. أوقفها لإخفائها. لا يسمح iPhone بضبط هذه الأماكن كل على حدة.</string>
+    <string name="live_activity_switch">بطاقة على شاشة القفل وDynamic Island</string>
+</resources>

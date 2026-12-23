@@ -162,6 +162,7 @@ import org.meshtastic.core.resources.node_color_title
 import org.meshtastic.core.resources.node_layout_neighbors
 import org.meshtastic.core.resources.node_layout_section_title
 import org.meshtastic.core.resources.node_silence_alert
+import org.meshtastic.core.resources.live_activity_switch
 import org.meshtastic.core.resources.notification_test_title
 import org.meshtastic.core.resources.own_interval_chart
 import org.meshtastic.core.resources.own_interval_save
@@ -411,6 +412,7 @@ object SettingsSearchCatalog {
             Res.string.mt_sw_other_title to SettingsRoute.MtSwOtherFeatures,
             Res.string.node_silence_alert to SettingsRoute.MtSwOtherFeatures,
             Res.string.notification_test_title to SettingsRoute.DataAndLogs,
+            Res.string.live_activity_switch to SettingsRoute.DataAndLogs,
             Res.string.whats_new_title to SettingsRoute.MtSwFeatures,
             Res.string.journal_title to SettingsRoute.ReceivedHistory,
             Res.string.nethistory_title to SettingsRoute.InternetHistory,

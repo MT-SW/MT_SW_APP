@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="live_activity_info">Amíg rádió van csatlakoztatva, az iPhone a hálózat számait mutató kártyát jelenít meg a zárolási képernyőn, az értesítési központban és a Dynamic Islanden. Kikapcsolva eltűnik. Az iPhone nem engedi ezeket a helyeket külön beállítani.</string>
+    <string name="live_activity_switch">Kártya a zárolási képernyőn és a Dynamic Islanden</string>
+</resources>

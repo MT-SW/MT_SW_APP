@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="live_activity_info">무전기가 연결되어 있는 동안 iPhone은 네트워크 수치가 담긴 카드를 잠금 화면, 알림 센터, Dynamic Island에 표시합니다. 숨기려면 끄세요. iPhone에서는 이 위치들을 따로 설정할 수 없습니다.</string>
+    <string name="live_activity_switch">잠금 화면과 Dynamic Island 카드</string>
+</resources>

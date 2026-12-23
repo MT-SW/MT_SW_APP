@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="live_activity_info">Поки радіо підключене, iPhone показує картку з числами про мережу на екрані блокування, у центрі сповіщень і на Dynamic Island. Вимкніть, щоб сховати її. iPhone не дає налаштувати ці місця окремо.</string>
+    <string name="live_activity_switch">Картка на екрані блокування та Dynamic Island</string>
+</resources>

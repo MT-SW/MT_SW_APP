@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="live_activity_info">Když je rádio připojeno, iPhone zobrazuje kartu s čísly o síti na zamčené obrazovce, v oznamovacím centru a na Dynamic Island. Vypnutím ji skryjete. iPhone neumožňuje nastavit tato místa zvlášť.</string>
+    <string name="live_activity_switch">Karta na zamčené obrazovce a Dynamic Island</string>
+</resources>

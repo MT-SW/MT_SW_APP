@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="live_activity_info">Mens en radio er tilkoblet, viser iPhone et kort med tall om nettverket på låseskjermen, i varslingssenteret og i Dynamic Island. Slå av for å skjule det. iPhone lar deg ikke stille inn disse stedene hver for seg.</string>
+    <string name="live_activity_switch">Kort på låseskjermen og Dynamic Island</string>
+</resources>

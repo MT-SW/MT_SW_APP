@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="live_activity_info">Fad is atá raidió ceangailte, taispeánann iPhone cárta le figiúirí an líonra ar an scáileán glasála, san ionad fógraí agus sa Dynamic Island. Múch é chun é a cheilt. Ní cheadaíonn iPhone na háiteanna seo a shocrú ar leithligh.</string>
+    <string name="live_activity_switch">Cárta ar an scáileán glasála agus Dynamic Island</string>
+</resources>

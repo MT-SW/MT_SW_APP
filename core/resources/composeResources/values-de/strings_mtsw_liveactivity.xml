@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="live_activity_info">Solange ein Funkgerät verbunden ist, zeigt das iPhone eine Karte mit Netzzahlen auf dem Sperrbildschirm, in der Mitteilungszentrale und in der Dynamic Island. Zum Ausblenden ausschalten. Diese Orte lassen sich auf dem iPhone nicht getrennt einstellen.</string>
+    <string name="live_activity_switch">Karte auf Sperrbildschirm und Dynamic Island</string>
+</resources>

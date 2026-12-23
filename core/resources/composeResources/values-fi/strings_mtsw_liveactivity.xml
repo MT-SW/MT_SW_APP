@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="live_activity_info">Kun radio on yhdistetty, iPhone näyttää verkon lukuja sisältävän kortin lukitulla näytöllä, ilmoituskeskuksessa ja Dynamic Islandissa. Piilota se poistamalla käytöstä. iPhone ei salli näiden paikkojen säätämistä erikseen.</string>
+    <string name="live_activity_switch">Kortti lukitulla näytöllä ja Dynamic Islandissa</string>
+</resources>

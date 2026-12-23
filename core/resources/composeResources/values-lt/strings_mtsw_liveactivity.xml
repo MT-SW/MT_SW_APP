@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="live_activity_info">Kol radijas prijungtas, iPhone rodo kortelę su tinklo skaičiais užrakinimo ekrane, pranešimų centre ir Dynamic Island. Išjunkite, kad paslėptumėte. iPhone neleidžia šių vietų nustatyti atskirai.</string>
+    <string name="live_activity_switch">Kortelė užrakinimo ekrane ir Dynamic Island</string>
+</resources>

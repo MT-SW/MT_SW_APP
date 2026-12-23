@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="live_activity_info">Tant qu’une radio est connectée, l’iPhone affiche une carte avec les chiffres du réseau sur l’écran verrouillé, dans le centre de notifications et dans la Dynamic Island. Désactivez-la pour la masquer. L’iPhone ne permet pas de régler ces emplacements séparément.</string>
+    <string name="live_activity_switch">Carte sur l’écran verrouillé et la Dynamic Island</string>
+</resources>

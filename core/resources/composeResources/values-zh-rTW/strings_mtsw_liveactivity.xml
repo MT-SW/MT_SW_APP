@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="live_activity_info">無線電連線時，iPhone 會在鎖定畫面、通知中心和動態島顯示含網路數據的卡片。關閉即可隱藏。iPhone 不允許分別設定這些位置。</string>
+    <string name="live_activity_switch">鎖定畫面與動態島上的卡片</string>
+</resources>

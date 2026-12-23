@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="live_activity_info">Όσο είναι συνδεδεμένος ένας ασύρματος, το iPhone δείχνει κάρτα με αριθμούς του δικτύου στην οθόνη κλειδώματος, στο κέντρο ειδοποιήσεων και στη Dynamic Island. Απενεργοποιήστε την για να κρυφτεί. Το iPhone δεν επιτρέπει χωριστή ρύθμιση αυτών των θέσεων.</string>
+    <string name="live_activity_switch">Κάρτα στην οθόνη κλειδώματος και στη Dynamic Island</string>
+</resources>

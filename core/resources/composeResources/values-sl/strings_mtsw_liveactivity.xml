@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="live_activity_info">Ko je radio povezan, iPhone prikaže kartico s številkami o omrežju na zaklenjenem zaslonu, v središču za obvestila in na Dynamic Islandu. Izklopite, da jo skrijete. iPhone ne omogoča ločenih nastavitev za ta mesta.</string>
+    <string name="live_activity_switch">Kartica na zaklenjenem zaslonu in Dynamic Islandu</string>
+</resources>

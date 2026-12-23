@@ -471,6 +471,12 @@ class FakeUiPrefs : UiPrefs {
         androidWidgetSmall.value = content
     }
 
+    override val liveActivity = MutableStateFlow<Boolean?>(true)
+
+    override fun setLiveActivity(enabled: Boolean) {
+        liveActivity.value = enabled
+    }
+
     override val androidWidgetSecond = MutableStateFlow(0)
 
     override fun setAndroidWidgetSecond(content: Int) {

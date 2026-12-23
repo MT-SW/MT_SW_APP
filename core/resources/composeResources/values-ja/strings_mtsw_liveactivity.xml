@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="live_activity_info">無線機の接続中、iPhone はネットワークの数値を示すカードをロック画面、通知センター、Dynamic Island に表示します。非表示にするにはオフにします。iPhone ではこれらの場所を個別に設定できません。</string>
+    <string name="live_activity_switch">ロック画面と Dynamic Island のカード</string>
+</resources>

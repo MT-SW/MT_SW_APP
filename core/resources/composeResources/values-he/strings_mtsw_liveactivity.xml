@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="live_activity_info">כשמכשיר קשר מחובר, ה-iPhone מציג כרטיס עם נתוני הרשת במסך הנעילה, במרכז העדכונים וב-Dynamic Island. כבו כדי להסתיר. ה-iPhone לא מאפשר להגדיר את המקומות האלה בנפרד.</string>
+    <string name="live_activity_switch">כרטיס במסך הנעילה וב-Dynamic Island</string>
+</resources>

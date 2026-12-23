@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="live_activity_info">Ndërsa një radio është e lidhur, iPhone shfaq një kartë me shifrat e rrjetit në ekranin e kyçur, në qendrën e njoftimeve dhe në Dynamic Island. Çaktivizojeni për ta fshehur. iPhone nuk lejon rregullimin veçmas të këtyre vendeve.</string>
+    <string name="live_activity_switch">Kartë në ekranin e kyçur dhe Dynamic Island</string>
+</resources>

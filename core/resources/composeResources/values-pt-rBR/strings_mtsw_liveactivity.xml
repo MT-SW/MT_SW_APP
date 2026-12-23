@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="live_activity_info">Enquanto um rádio está conectado, o iPhone mostra um cartão com números da rede na tela bloqueada, na central de notificações e na Dynamic Island. Desative para ocultá-lo. O iPhone não permite ajustar esses locais separadamente.</string>
+    <string name="live_activity_switch">Cartão na tela bloqueada e na Dynamic Island</string>
+</resources>

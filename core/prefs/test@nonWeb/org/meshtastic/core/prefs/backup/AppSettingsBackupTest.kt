@@ -116,6 +116,7 @@ class AppSettingsBackupTest {
             it[intPreferencesKey("ui-option-navbar.look")] = 3
             it[stringPreferencesKey("font-family-name")] = "Inter"
             it[longPreferencesKey("some-long")] = 1_234_567_890_123L
+            it[booleanPreferencesKey("live-activity")] = false
         }
         from.map.edit {
             it[doublePreferencesKey("camera_zoom")] = 12.5
@@ -125,12 +126,13 @@ class AppSettingsBackupTest {
         val to = stores("to")
         val restored = to.backup.import(SettingsBackupScope.All, Buffer().write(from.export(SettingsBackupScope.All)))
 
-        assertEquals(6, restored)
+        assertEquals(7, restored)
         val ui = to.ui.data.first()
         assertEquals(true, ui[booleanPreferencesKey("floating-nav-bar")])
         assertEquals(3, ui[intPreferencesKey("ui-option-navbar.look")])
         assertEquals("Inter", ui[stringPreferencesKey("font-family-name")])
         assertEquals(1_234_567_890_123L, ui[longPreferencesKey("some-long")])
+        assertEquals(false, ui[booleanPreferencesKey("live-activity")])
         val map = to.map.data.first()
         assertEquals(12.5, map[doublePreferencesKey("camera_zoom")])
         assertEquals(setOf("a", "b"), map[stringSetPreferencesKey("map_excluded_roles")])

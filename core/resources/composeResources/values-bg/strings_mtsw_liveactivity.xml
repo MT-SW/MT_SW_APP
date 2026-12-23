@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="live_activity_info">Докато радиото е свързано, iPhone показва карта с числа за мрежата на заключения екран, в центъра за известия и в Dynamic Island. Изключете, за да я скриете. iPhone не позволява тези места да се настройват поотделно.</string>
+    <string name="live_activity_switch">Карта на заключения екран и Dynamic Island</string>
+</resources>

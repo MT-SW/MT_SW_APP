@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="live_activity_info">电台连接时，iPhone 会在锁定屏幕、通知中心和灵动岛上显示带有网络数据的卡片。关闭即可隐藏。iPhone 不允许分别设置这些位置。</string>
+    <string name="live_activity_switch">锁定屏幕和灵动岛上的卡片</string>
+</resources>

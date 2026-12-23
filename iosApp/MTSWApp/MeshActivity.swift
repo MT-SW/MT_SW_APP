@@ -19,7 +19,8 @@ import ActivityKit
 import Foundation
 
 /// Keeps the Live Activity in step with the statistics the app writes for its widgets. It is shown while a radio is
-/// connected. A person turns it off for the app in the system settings (Live Activities).
+/// connected, unless it is
+/// switched off in the app (Settings, notifications) or in the system settings (Live Activities).
 @MainActor
 enum MeshActivity {
     static func refresh() {
@@ -27,7 +28,9 @@ enum MeshActivity {
               let raw = try? Data(contentsOf: folder.appendingPathComponent("widget-stats.json")),
               let json = try? JSONSerialization.jsonObject(with: raw) as? [String: Any] else { return }
         let running = Activity<MeshActivityAttributes>.activities
-        guard json["connected"] as? Bool == true else {
+        // The switch in the app settings (Notifications).
+        let off = UserDefaults.standard.bool(forKey: "MTSWLiveActivityOff")
+        guard !off, json["connected"] as? Bool == true else {
             for activity in running {
                 Task { await activity.end(nil, dismissalPolicy: .immediate) }
             }

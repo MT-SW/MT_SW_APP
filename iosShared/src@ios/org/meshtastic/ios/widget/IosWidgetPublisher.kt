@@ -17,11 +17,17 @@
 package org.meshtastic.ios.widget
 
 import co.touchlab.kermit.Logger
+import kotlin.time.Clock
+import kotlin.time.Duration.Companion.minutes
+import kotlin.time.Duration.Companion.seconds
 import kotlinx.cinterop.BetaInteropApi
 import kotlinx.cinterop.ExperimentalForeignApi
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.conflate
+import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.launch
 import org.meshtastic.core.repository.SosPrefs
 import org.meshtastic.core.repository.UiPrefs
 import org.meshtastic.core.resources.Res
@@ -40,11 +46,9 @@ import platform.Foundation.NSNotificationCenter
 import platform.Foundation.NSString
 import platform.Foundation.NSURL
 import platform.Foundation.NSUTF8StringEncoding
+import platform.Foundation.NSUserDefaults
 import platform.Foundation.create
 import platform.Foundation.writeToURL
-import kotlin.time.Clock
-import kotlin.time.Duration.Companion.minutes
-import kotlin.time.Duration.Companion.seconds
 
 /** The shared folder of the app and its widget (App Group). */
 internal const val WIDGET_APP_GROUP = "group.pl.sw.mt"
@@ -54,6 +58,9 @@ private const val WIDGET_FILE = "widget-stats.json"
 
 /** Name of the in-process notification the Swift side listens to, to reload the widget. */
 private const val WIDGET_REFRESH = "MTSWWidgetRefresh"
+
+/** Read by MeshActivity.swift. */
+private const val LIVE_ACTIVITY_OFF = "MTSWLiveActivityOff"
 
 private val MIN_PUBLISH_INTERVAL = 30.seconds
 
@@ -85,7 +92,8 @@ class IosWidgetPublisher(
     private var folderMissingLogged = false
 
     /** Runs for as long as the caller lives: writes a new file whenever the statistics change (at most every 30 s). */
-    suspend fun run() {
+    suspend fun run(): Unit = coroutineScope {
+        launch { followLiveActivitySwitch() }
         // What the widget shows in its sizes is chosen in the app settings and travels with the statistics.
         combine(
             feed.snapshots(withNodes = true),
@@ -115,6 +123,15 @@ class IosWidgetPublisher(
                     .onFailure { Logger.w(it) { "Could not publish the widget statistics" } }
                 delay(MIN_PUBLISH_INTERVAL)
             }
+    }
+
+    /** The Swift side reads the switch from the user defaults and acts at once, without waiting for new statistics. */
+    private suspend fun followLiveActivitySwitch() {
+        uiPrefs.liveActivity.filterNotNull().collect { enabled ->
+            NSUserDefaults.standardUserDefaults.setBool(!enabled, forKey = LIVE_ACTIVITY_OFF)
+            Logger.i { "Karta na ekranie blokady: ${if (enabled) "włączona" else "wyłączona"}" }
+            NSNotificationCenter.defaultCenter.postNotificationName(WIDGET_REFRESH, null)
+        }
     }
 
     private fun clockTime(): String = NSDateFormatter().apply { dateFormat = "HH:mm" }.stringFromDate(NSDate())
