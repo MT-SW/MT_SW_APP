@@ -67,7 +67,10 @@ internal constructor(
     val progress = Animatable(if (openMs > 0) 0f else 1f)
     private var closing = false
 
-    /** The height of the screen in pixels: a large window slides in from beyond its bottom edge. */
+    /**
+     * The height of the screen in pixels, for a window smaller than the screen and lying in its middle: it slides in from
+     * beyond the bottom edge. Left at 0 for a window that fills the screen, whose own height is the whole way.
+     */
     var screenHeight = 0
 
     suspend fun open() {
@@ -101,7 +104,12 @@ internal constructor(
                 style == UiOptions.POP_MOTION_FADE -> alpha = p
 
                 // Solid all the way: it starts just below the edge of the screen and simply slides out.
-                kind == WindowKind.BOTTOM -> translationY = (screenHeight + size.height) / 2f * left
+                kind == WindowKind.BOTTOM -> {
+                    // Half of the free space under the window and the window itself. Without the fallback a full-screen
+                    // window (the games) went only half the way: it vanished, or showed up, in the middle of the screen.
+                    val screen = if (screenHeight > 0) screenHeight.toFloat() else size.height
+                    translationY = (screen + size.height) / 2f * left
+                }
 
                 // It unfolds out of the middle from almost nothing, and folds back into it.
                 else -> {
