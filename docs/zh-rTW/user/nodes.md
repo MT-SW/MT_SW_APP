@@ -1,6 +1,6 @@
 ---
 title: 節點
-parent: User Guide
+parent: 使用者指南
 nav_order: 4
 last_updated: 2026-12-22
 description: Browse, filter, and sort mesh nodes — view details, signal quality, roles, and quick actions.
@@ -15,279 +15,312 @@ aliases:
 
 # 節點
 
-The Nodes screen lists every node visible on your mesh.
+「節點」畫面會列出您的網狀網路上看得到的每一個節點。
 
-## Node list
+## 節點列表
 
-The node list shows every node your node has heard, including:
+節點列表會顯示您的節點聽到過的每個節點，包括：
+- **節點名稱** — 節點的長名稱，或您為它設定的顯示名稱（見 [顯示名稱](#display-names)）
+- **短名稱** — 4 個字元的識別碼
+- **訊號品質** — SNR、RSSI 及品質等級文字，僅顯示於您的節點直接聽到的節點上。在「完整」版面中，經由中繼轉發的節點會改為在此顯示跳數；只透過 MQTT 聽到的節點則兩者都不顯示
+- **最後聽到** — 距離上次通訊過了多久
+- **距離** — 估計距離（若有分享位置）
+- **海拔** — 取自節點最後一次位置的高度，只有該位置包含高度時才顯示
+- **電量** — 遠端節點的電池電量（若已啟用遙測）
 
-- **Node name** — the node's long name, or the display name you gave it (see [Display names](#display-names))
-- **Short name** — 4-character identifier
-- **Signal quality** — SNR, RSSI, and a quality word, shown only for nodes your node heard directly. In the Complete layout a node reached through a relay shows its hop count here instead; a node heard only over MQTT shows neither
-- **Last heard** — time since last communication
-- **Distance** — estimated distance (if positions are shared)
-- **Elevation** — altitude from the node's last position, shown only when that position carries one
-- **Battery** — remote node battery level (if telemetry is enabled)
+### 選擇列表要顯示的內容
 
-### Choosing what the list shows
+列表有兩種密度，在 **設定 → 節點版面** 中設定。**完整** 會顯示節點回報的所有欄位，並隱藏節點未回報的欄位。**精簡** 能在螢幕上放入更多節點，並讓您自行選擇欄位：**電量**、**最後聽到時間**、**相對最後聽到時間**、**距離與方位**、**相距跳數**、**訊號（僅直連）**、**頻道**，以及 **裝置與角色**。**環境指標** 開關適用於兩種密度。開關上方的預覽會在您離開此畫面前顯示效果。
 
-The list has two densities, set at **Settings → Node Layout**. **Complete** shows every field a node has reported and hides the ones it hasn't. **Compact** fits more nodes on screen and lets you pick the fields yourself — **Power**, **Last Heard Time**, **Relative Last Heard Time**, **Distance and Bearing**, **Hops Away**, **Signal (Direct Only)**, **Channel**, and **Device & Role**. The **Environment Metrics** toggle applies to both densities. A preview above the toggles shows the effect before you leave the screen.
+### 節點下方的額外資料
 
-### Node Status indicators
+每個節點下方的額外一行分為三個部分，在 **設定 → 節點版面** 中開啟：
 
-| Indicator                                             | Meaning                                                                             |
-| ----------------------------------------------------- | ----------------------------------------------------------------------------------- |
-| Green last-heard time                                 | Node heard within the last 2 hours                                                  |
-| Plain last-heard time                                 | Node not heard for over 2 hours                                                     |
-| Orange last-heard time with a crossed-out signal icon | Not heard since your node's LoRa settings changed, so it can't be reached from here |
-| Struck-through name                                   | Node you have ignored                                                               |
-| ⭐ Favorite                                            | Node you marked as a favorite.                                      |
+- **環境指標** — 感測器的電壓與電流（來自環境或電源遙測封包；電池百分比旁的電壓不會重複顯示）位於最上方，所有氣象感測器在其下方（溫度、濕度、氣壓、風、雨量、光照、紫外線等）。需要幾行就佔幾行。
+- **額外統計 → 空中** — 附短標籤（若開啟「僅圖示」則不顯示標籤）。有跳數的節點會以圖示顯示，位於「跳數」行的右側，不佔額外一行：頻道使用率與空中時間（適用於您以外的節點，因為您的節點已在較上方顯示）以及雜訊底線（若有設定 LNA 校正則已校正）。
+- **額外統計 → 封包** — 位於右邊緣的獨立一行：TX、RX、B（壞包）、D（重複）以及 轉發（已中繼）。
+- **額外統計 → 硬體** — 位於右邊緣的獨立一行：CPU、已用記憶體（RAM）、快閃記憶體與 PSRAM，以及節點的 Wi-Fi 訊號強度。
 
-There is no separate "away" tier, but the orange unreachable state takes precedence over the
-green one: a node can be online and still be unreachable on your current settings. Nodes known
-only over MQTT are never shown as unreachable. The orange state needs your node on firmware 2.8.1
-or newer, the first release that reports which nodes it has heard on its current LoRa settings.
+三個額外統計選項預設都開啟。只顯示節點封包中最新的資料，沒有歷史紀錄，也沒有即時測量；若最後一個封包缺少某個值，會改用較早封包的值。節點未傳送的欄位會隱藏。
 
-### Node roles
+顯示方式：**分頁**（一次一頁；頁面會自動切換，您左右滑動可手動切換，並暫停自動切換一段時間）或 **全部一次顯示**。**僅圖示（不顯示文字）** 開關獨立於版面運作；旁邊的 (i) 按鈕會說明圖示的意思。設定中的預覽會同時反映所有開關的變化。
 
-Nodes can be configured with different roles that affect their mesh behavior:
+### 節點狀態指示
 
-| 角色                | 描述說明                                                                                                                                                   |
-| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| 用戶端               | Standard end-user node                                                                                                                                 |
-| 客戶端基礎模式           | Treats favorited-node traffic as Router Late priority; all other traffic as Client                                                                     |
-| Client Mute       | Receives but doesn't retransmit                                                                                                                        |
-| Client Hidden     | Like Client Mute, plus hides from node list                                                                                                            |
-| Router            | Prioritizes message forwarding; stays awake to relay                                                                                                   |
-| Router Late       | Infrastructure node that rebroadcasts once, but only after all other modes (provides supplemental coverage)                         |
-| ~~Router Client~~ | ⚠️ **Deprecated** (removed in firmware 2.3.15) — no longer selectable; use Router or Client instead |
-| ~~Repeater~~      | ⚠️ **Deprecated** (removed in firmware 2.7.11) — no longer selectable; use Router instead           |
-| Repeater          | Optimized for position reporting at regular intervals                                                                                                  |
-| 感測器               | Optimized for telemetry reporting                                                                                                                      |
-| TAK               | Interoperates with TAK systems (sends/receives CoT)                                                                                 |
-| TAK Tracker       | TAK position reporting only                                                                                                                            |
-| Lost and Found    | Sends its position to the default channel as a text message at regular intervals, to help recover a lost node                                          |
+| 指示 | 意義 |
+|-------|---------|
+| 綠色的最後聽到時間 | 節點在過去 2 小時內有聽到 |
+| 一般的最後聽到時間 | 節點超過 2 小時沒有聽到 |
+| 橘色的最後聽到時間，加上劃掉的訊號圖示 | 自您的節點 LoRa 設定變更後就沒有聽到它，因此無法從此處連線 |
+| 名稱加刪除線 | 您已忽略的節點 |
+| ⭐ 最愛 | 您標記為最愛的節點。 |
 
-### Choosing a role
+沒有單獨的「離開」等級，但橘色的無法連線狀態優先於綠色：節點可能在線上，但以您目前的設定仍無法連線。只透過 MQTT 知道的節點永遠不會顯示為無法連線。橘色狀態需要您的節點使用韌體 2.8.1 或更新版本，這是第一個會回報它在目前 LoRa 設定下聽到了哪些節點的版本。
 
-Most users should keep the default **Client** role. Consider a different role when:
+### 列表上的電量顏色
 
-- **Router** — You have a node in a fixed, elevated location with reliable power (rooftop, hilltop). Routers stay awake continuously to relay messages for others and are essential for extending mesh coverage. Don't use Router on battery-powered handheld nodes.
-- **Router Late** — An infrastructure node that always rebroadcasts packets once but only after all other routing modes have had their turn. Provides supplemental coverage for local clusters without competing with primary routers.
-- **Client Base** — Treats traffic from/to your favorited nodes with Router Late priority (ensuring those messages get extra relay coverage) while handling everything else as a normal Client.
-- **Client Mute** — You want to receive mesh traffic but not contribute to relaying. Useful for monitoring-only nodes or to reduce congestion in dense areas.
-- **Tracker** — An unattended node whose sole purpose is broadcasting its GPS position (e.g., a vehicle, pet, or asset). Sleeps between broadcasts to conserve battery.
-- **Sensor** — An unattended node reporting environmental telemetry (temperature, humidity, air quality). Similar power profile to Tracker.
-- **TAK / TAK Tracker** — Only needed if interoperating with ATAK/WinTAK systems. See [TAK Integration](tak) for details.
+節點列表上的電量會上色，讓您一眼看出電力狀況。顏色與 App 其他地方相同：
 
-> 💡 **Tip:** The mesh works best when most nodes are **Client** or **Router**. Too many Client Mute nodes reduce mesh resilience; too many Routers in a dense area can cause congestion. A good rule of thumb: one Router per 5–10 Clients in your area.
+| 顏色 | 電量 | 意義 |
+|-------|---------------|---------|
+| 金色 | 50% 以上（或接外部電源） | 良好 |
+| 紅色 | 20% 至 49% | 尚可：該考慮充電了 |
+| 紫色 | 低於 20% | 偏低：節點可能很快就會離線 |
 
-### Security indicators
+接外部電源（變壓器、太陽能板）的節點會顯示為已充滿。
 
-Each node carries one security icon beside its name in the node list. Tap it to read what it means, and choose **Show All Meanings** in that dialog for the full legend. The detail screen shows the same state in words, as a **Security** row that opens the same dialog.
+### 網路健康與顏色
 
-| Icon                                                      | Meaning                                                                                                                                                                                                                                                                                     | Shown for                                                                                         |
-| --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
-| Person with a shield check (green)     | **Verified contact** — you verified this node's key in person by exchanging contact QR codes, so its identity is confirmed. The strongest trust the list shows. Your own connected node carries it too                                                      | Any firmware version                                                                              |
-| Nodes icon with a shield check (green) | **Signed node** — this node signs its broadcasts with its identity key, so its identity is consistent over time, but you haven't verified it in person. On firmware 2.8 the icon appears from the version alone, before any signed broadcast has been heard | Firmware 2.8 or newer, and any node whose signed broadcast your node has verified |
-| 🔒 Closed lock (green)                 | **Public Key Encryption**: a public key is on file and matches, so direct messages to this node are encrypted, unless your own node is licensed                                                                                                                             | Firmware before 2.8, or no reported version                                       |
-| 🔓 Open lock (yellow)                  | **No public key**: no public key has been received for this node, so it can't be direct messaged unless your own node is licensed. Use **Request User Info** on the node detail page to ask for one                                                         | Firmware before 2.8, or no reported version                                       |
-| Crossed-out key (red)                  | **Public key mismatch** — a different key arrived for this node after one was stored. Investigate before trusting                                                                                                                                                           | Any firmware version                                                                              |
+**網路健康** 畫面一次顯示所有節點的狀況。頂部是一個圓環，顯示狀況良好的節點比例、各狀態的節點數量，以及在線上的節點數。每個分頁（電量、訊號、空中、環境、資源、流量、鄰居）都有一個圖示，顏色取自該分頁中狀況最差的節點。
 
-Every node on firmware 2.8 or newer signs its broadcasts, so on that firmware the signed state is the baseline and the locks aren't shown.
+| 顏色 | 意義 |
+|-------|---------|
+| 金色 | 良好 |
+| 紅色 | 尚可 |
+| 紫色 | 不佳 |
+| 白色（淺色主題下為黑色） | 很差 |
+| 灰色 | 沒有資料可判斷 |
 
-Direct messages use public-key encryption, so your node needs the other node's public key before it can send one. It refuses the send rather than falling back to channel encryption. A licensed (Ham) node needs no key: it never encrypts, so its direct messages go out unencrypted, and only a licensed node accepts them. Keys arrive inside node info, which is why an open lock usually clears itself once that node is heard from properly.
+各分頁的限制：
 
-A mismatch never replaces the key you already hold. The app keeps the first key it recorded and refuses the new one, as the firmware does, so a stray or hostile node info can't silently break encrypted messaging to a contact. The node's detail page shows both keys, **Public Key on File** and **New Public Key**; touch & hold either one to copy it.
+- **電量**：良好：50% 以上或接外部電源；尚可：20–49%；不佳：5–19%；很差：低於 5%。
+- **訊號**：顏色取決於最後一次直接接收的 SNR：0 dB 起為良好；−7.5 至 0 dB 為尚可；−15 至 −7.5 dB 為不佳；低於 −15 dB 為很差。沒有任何 SNR 的節點（例如您自己的節點）則依其雜訊底線判斷：−110 dBm 以內為良好，至 −100 為尚可，至 −90 為不佳，超過則為很差。列表上的大數字是雜訊底線，若有設定 LNA 校正則為校正後的值。
+- **空中**（頻道使用率）：良好：低於 15%；尚可：15–25%；不佳：25–40%；很差：40% 以上。
+- **鄰居**：良好：3 個以上；尚可：2 個；不佳：1 個；很差：0 個。
+- **環境、資源、流量**：沒有顏色判定；卡片只顯示有多少節點回報資料。
 
-On firmware 2.8 the node number is derived from the public key, but a key that produces a chosen number is easy to generate, so a matching number proves nothing. When both keys produce the node number, the warning says so.
+**僅顯示問題** 按鈕只保留判定為不佳或很差的節點。頂部列的 (i) 按鈕會提醒您所選分頁的這些顏色與限制。
 
-Compare both keys with the owner before trusting either. Only once the owner confirms the new key, for example after resetting a node on firmware older than 2.8, touch & hold the node while connected to your radio, choose **Remove**, and let the two nodes exchange keys again. Removing it any sooner means your node trusts whichever key it hears first, which may not be the owner's key.
+點按節點會開啟其詳細資料。在那裡您可以用四種方式看到相同的資料：**折線**（含彩色區段）、**儀表**、**長條**與**熱力圖**；電量、SNR 與頻道使用率還另有**各狀態停留時間**條。頂部列的 **摘要** 圖示會開啟整體網路摘要與圖表；您可以分享，或另存為 PDF、HTML 網頁、Markdown、純文字或 CSV。
 
-## Quick Actions
+### 節點角色
 
-From the node list, you can:
+節點可設定不同角色，影響其網狀網路行為：
 
-- **Tap** a node to view its detail page
-- **Touch & hold** for quick actions:
-  - **Message**, to open a direct message
-  - **Set display name**, to give the node a [local name](#display-names)
-  - **Add to favorites** or **Remove from favorites**
-  - **Mute notifications** or **Unmute**, shown only once your own node has reported firmware 2.7.18 or newer
-  - **Trace Route**, which reads **Trace Route in** _N_ **s** and stays disabled for 30 seconds after any traceroute request
-  - **Open Compass**, for a node with a position
-  - **Open mesh view**, for a node with a position on a phone that supports the [AR mesh view](map-and-waypoints#ar-mesh-view)
-  - **Ignore** or **Remove from ignored**
-  - **Remove**
+| 角色 | 說明 |
+|------|------|
+| 用戶端 | 一般的終端使用者節點 |
+| 用戶端（基礎） | 將最愛節點的流量視為「路由器（延後）」優先順序，其他流量視為用戶端 |
+| 用戶端（靜音） | 接收但不轉送 |
+| 用戶端（隱藏） | 同用戶端（靜音），另外會從節點列表中隱藏 |
+| 路由器 | 優先轉送訊息；保持喚醒以便中繼 |
+| 路由器（延後） | 基礎設施節點，只重新廣播一次，且僅在所有其他模式都處理過之後（提供補充覆蓋） |
+| ~~路由器用戶端~~ | ⚠️ **已淘汰**（韌體 2.3.15 已移除）— 無法再選取；請改用路由器或用戶端 |
+| ~~中繼器~~ | ⚠️ **已淘汰**（韌體 2.7.11 已移除）— 無法再選取；請改用路由器 |
+| 追蹤器 | 針對定期回報位置而最佳化 |
+| 感測器 | 針對遙測回報而最佳化 |
+| TAK | 與 TAK 系統互通（傳送／接收 CoT） |
+| TAK 追蹤器 | 僅限 TAK 位置回報 |
+| 失物尋回 | 定期將其位置以文字訊息傳送到預設頻道，協助找回遺失的節點 |
 
-While a node is ignored, its favorite, message, trace route, and remove actions are disabled.
+### 選擇角色
 
-Touch & hold **your own node** instead and you get a menu of its own, with only these actions, each shown only while the node is connected:
+多數使用者應保留預設的 **用戶端** 角色。以下情況可考慮其他角色：
 
-- **Update status** opens the User settings screen with the cursor already in the Status Message field. It needs firmware 2.7.20 or newer with the Status Message module included. See [Settings — Radio & User](settings-radio-user) for the field itself.
-- **Edit name** opens [Settings - Radio & User](settings-radio-user), where you change the name your node broadcasts to everyone.
-- **Share Contact** opens the [contact dialog](#sharing-a-contact), on firmware 2.6.8 or newer.
+- **路由器** — 您有一個位置固定、位置較高且電源可靠的節點（屋頂、山頂）。路由器會持續保持喚醒，為其他節點中繼訊息，對擴大網狀網路覆蓋範圍至關重要。不要在靠電池供電的手持節點上使用路由器。
+- **路由器（延後）** — 基礎設施節點，總是會將封包重新廣播一次，但只在所有其他路由模式都輪流處理之後才會廣播。為本地群集提供補充覆蓋，又不與主要路由器爭搶。
+- **用戶端（基礎）** — 以路由器（延後）的優先順序處理來自／送往您最愛節點的流量（確保這些訊息獲得額外的中繼覆蓋），其餘流量則如一般用戶端處理。
+- **用戶端（靜音）** — 您想接收網狀網路流量，但不想幫忙中繼。適用於只用來監看的節點，或用來減少密集區域的壅塞。
+- **追蹤器** — 無人值守的節點，唯一目的是廣播其 GPS 位置（例如車輛、寵物或資產）。在兩次廣播之間休眠以節省電力。
+- **感測器** — 無人值守、回報環境遙測（溫度、濕度、空氣品質）的節點。電力設定檔與追蹤器相似。
+- **TAK／TAK 追蹤器** — 僅在需要與 ATAK／WinTAK 系統互通時使用。詳情見 [TAK 整合](tak)。
 
-## Sharing a contact
+> 💡 **提示：** 網狀網路在多數節點為**用戶端**或**路由器**時運作最好。靜音用戶端過多會降低網狀網路的韌性；密集區域中路由器過多則可能造成壅塞。一個粗略的經驗法則：您所在區域每 5–10 個用戶端配一個路由器。
 
-On a node's detail screen, tap **Share Contact** to produce a link and a QR code for that node. From the same dialog, **Share link** opens the Android share sheet with the QR code attached as an image, so the person you send it to can scan it from another screen (on desktop, **Save QR code** saves the code as a PNG instead), **Write to NFC tag** saves it to a writable NFC tag, and **Copy** puts it on the clipboard. While that dialog is open and in front of you, the phone also offers the same link to any NFC reader, so someone can take the contact by tapping their phone against yours with no tag involved.
+### 安全性標示
 
-Sharing your own contact this way marks it as verified in person, so whoever imports it sees the **Verified contact** icon rather than the signed one. Relaying someone else's contact passes on only what your app had already recorded about them.
+每個節點在節點列表中，名稱旁都有一個安全圖示。點按它可以了解意義，並在該對話框中選擇 **顯示所有含義**，即可看到完整圖例。詳細資料畫面會以文字顯示相同的狀態，為一列 **安全性**，點按後會開啟同一個對話框。
 
-### Printing a name tag
+| 圖示 | 意義 | 適用於 |
+|------|-----------|-----------|
+| 人物加盾牌勾（綠色） | **已驗證聯絡人** — 您親自交換聯絡人 QR 碼，驗證過此節點的金鑰，因此其身分已確認。這是列表中顯示的最高信任等級。您自己連線的節點也會有此標示 | 任何韌體版本 |
+| 節點圖示加盾牌勾（綠色） | **已簽章節點** — 此節點以其身分金鑰簽署廣播，因此其身分長期保持一致，但您尚未親自驗證。在韌體 2.8 上，僅憑版本即會出現此圖示，甚至在尚未聽到任何已簽章廣播之前 | 韌體 2.8 或更新版本，以及您的節點已驗證其已簽章廣播的任何節點 |
+| 🔒 鎖上（綠色） | **公開金鑰加密**：已存有公開金鑰且相符，因此發給此節點的直接訊息會加密，除非您自己的節點持有執照 | 韌體 2.8 之前，或未回報版本 |
+| 🔓 開鎖（黃色） | **沒有公開金鑰**：尚未收到此節點的公開金鑰，因此除非您自己的節點持有執照，否則無法傳送直接訊息。在節點詳細資料頁面使用 **要求使用者資訊**，即可要求取得 | 韌體 2.8 之前，或未回報版本 |
+| 劃掉的金鑰（紅色） | **公開金鑰不符** — 在已儲存一把金鑰之後，此節點又收到了另一把不同的金鑰。信任前請先調查 | 任何韌體版本 |
 
-On an Android phone with Bluetooth, **Print label** in the same dialog prints the contact as a name tag on a Niimbot D110 label printer loaded with 12 mm die-cut labels, or on a Niimbot B1 loaded with 50 mm wide die-cut labels. The tag carries the contact's QR code, its short and long name, and its node ID. On a D110, a short name that is a single emoji sits on the right like a pin, and the long name becomes the big line.
+韌體 2.8 或更新版本的每個節點都會簽署其廣播，因此在該韌體上，已簽章狀態就是基準，不會顯示鎖頭圖示。
 
-The print sheet shows the label as it will print. Pick **Label length** to match the roll: 30 mm or 40 mm on a D110, where a 40 mm label adds a header band, and 30 mm, 50 mm round or 80 mm on a B1. A B1 prints a card with a header band across the top, the names and node ID on the left and the QR code on the right; the 80 mm card is the same one, larger. A round label has the band across its top, the short name over the QR code, and the long name and node ID under it. The sheet lays the label out for the D110 until a B1 has been connected, and from then on for the printer used last. Turn the printer on, close the Niimbot app if it is open, and tap the printer when it appears under **Printer**, then tap **Print**. The app remembers the length and the printer, and connects to that printer again the next time it is on and the sheet is open. The printer has its own Bluetooth connection, so your node stays connected.
+直接訊息使用公開金鑰加密，因此您的節點在傳送前需要對方節點的公開金鑰。若沒有，它會拒絕傳送，而不會改用頻道加密。持有執照的（業餘無線電）節點不需要金鑰：它從不加密，因此其直接訊息以未加密方式送出，而且只有持有執照的節點會接受。金鑰會隨節點資訊一起送達，這就是為什麼開鎖通常會在正常聽到該節點後自行消失。
 
-A long name that would make the QR code too dense to scan is shortened inside the code only, not on the label. A name too long to fit the label is cut with an ellipsis (…). When the printer stops, the sheet says why, such as an open cover or no labels.
+金鑰不符絕不會取代您已持有的金鑰。App 保留它第一次記錄的金鑰，並拒絕新的金鑰，與韌體的做法相同，因此來路不明或惡意的節點資訊不能悄悄破壞與聯絡人之間的加密訊息。節點的詳細資料頁面會同時顯示兩把金鑰，**已存放的公開金鑰** 與 **新的公開金鑰**；長按任一把即可複製。
 
-To add someone else's contact, use the import button on the node list and choose **Scan Shared Contact QR Code**, **Scan Shared Contact NFC**, or **Input Shared Contact URL**. The app asks you to confirm with **Import Shared Contact?**, and warns you when the contact is one you already have.
+在韌體 2.8 上，節點編號由公開金鑰衍生，但能產生指定編號的金鑰很容易產生，因此編號相符並不能證明任何事。當兩把金鑰都產生出該節點編號時，警告會說明這一點。
 
-## Display names
+在信任任何一把金鑰之前，請與節點擁有者比對兩把金鑰。只有在擁有者確認新金鑰之後（例如在較舊的 2.8 之前韌體上重設節點後），才在已連線到您的裝置時長按該節點，選擇 **移除**，並讓兩個節點重新交換金鑰。若太早移除，您的節點會信任它最先聽到的那把金鑰，而那可能不是擁有者的金鑰。
 
-You can give any node a local display name that replaces its long name in the node list, node details, messages, notifications, maps and the node tracker widget. Set it from the node's long-press menu (**Set display name**) or from the **Display name** card in node details. Saving an empty name clears it. Names are limited to 36 bytes of UTF-8, the same limit as the Apple app.
+## 快速動作
 
-The avatar always shows the node's broadcast short name. While a display name is set, node details shows the node's broadcast long name in a **Long Name** row under the name, so the real name stays readable.
+在節點列表中，您可以：
+- **點按**節點以檢視其詳細資料頁面
+- **長按**以使用快速動作：
+  - **訊息**，開啟直接訊息
+  - **設定顯示名稱**，為節點指定[本機名稱](#display-names)
+  - **加入最愛** 或 **從最愛移除**
+  - **靜音通知** 或 **取消靜音**，只有在您的節點已回報韌體 2.7.18 或更新版本時才會顯示
+  - **追蹤路由**，顯示為 **N 秒後追蹤路由** 並且在任何追蹤路由請求後的 10 秒內保持停用
+  - **開啟指南針**，適用於有位置的節點
+  - **開啟網狀檢視**，適用於有位置的節點，且手機支援 [AR 網狀檢視](map-and-waypoints#ar-mesh-view)
+  - **忽略** 或 **從已忽略移除**
+  - **移除**
 
-Display names are stored only on this device. They are never sent over the mesh or handed to another app, so QR codes, contact sharing, opening a position in a maps app, and the message, node database and GPX exports all use the node's real name. App backups do include display names, the same as notes. Removing a node also removes its display name.
+忽略某個節點時，其最愛、訊息、追蹤路由與移除動作都會停用。
 
-Your own node can have a display name too, from its **Display name** card. The **Edit name** item in your own node's long-press menu does something different: it changes the name your node broadcasts to everyone.
+改為長按**您自己的節點**，您會看到其專屬選單，只有以下動作，且每項只在節點已連線時顯示：
 
-## Filtering & sorting
+- **更新狀態** 會開啟使用者設定畫面，並將游標已放在狀態訊息欄位中。需要韌體 2.7.20 或更新版本，且包含狀態訊息模組。欄位本身的說明見 [設定 — 裝置與使用者](settings-radio-user)。
+- **編輯名稱** 會開啟 [設定 — 裝置與使用者](settings-radio-user)，您可在其中變更節點向所有人廣播的名稱。
+- **分享聯絡人** 會開啟 [聯絡人對話框](#sharing-a-contact)，需要韌體 2.6.8 或更新版本。
 
-### Text search
+## 分享聯絡人
 
-Type in the **Filter** field to filter nodes by long name, short name, node ID (in hex or decimal), or status message. The list updates as you type, and the line above the field counts the nodes online, shown, and in total.
+在節點的詳細資料畫面，點按 **分享聯絡人** 即可產生該節點的連結與 QR 碼。在同一個對話框中，**分享連結** 會開啟 Android 分享選單，並將 QR 碼以圖片附加在內，讓收件人可以從另一個螢幕掃描（在電腦上，**儲存 QR 碼** 會將其存為 PNG）；**寫入 NFC 標籤** 會將其儲存到可寫入的 NFC 標籤；**複製** 會將其放到剪貼簿。當該對話框開啟並位於您面前時，手機也會把同一個連結提供給任何 NFC 讀取器，因此別人只要將手機靠近您的手機，就能取得聯絡人，不需要任何標籤。
 
-### Filter toggles
+以這種方式分享您自己的聯絡人，會將其標記為親自驗證，因此匯入的人會看到 **已驗證聯絡人** 圖示，而不是已簽章的圖示。轉發他人的聯絡人時，只會傳遞您的 App 已記錄有關他們的資訊。
 
-The sort button at the end of the search field opens a menu with the sort options under **Sort by** and these toggles under **Filter by**.
+### 列印名牌
 
-| 過濾器                         | 描述說明                                                                                                                                                                                                                                                                                                                                           |
-| --------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Hide offline nodes**      | Show only nodes heard within the last 2 hours                                                                                                                                                                                                                                                                                                  |
-| **Only show direct nodes**  | Show only nodes your node heard directly over LoRa, with no relay in between. Nodes heard over MQTT are left out                                                                                                                                                                                                               |
-| **Include unknown**         | Show nodes that haven't sent user info yet. **On by default**, so a node heard before its info arrives stays visible; these carry a badge marking them incomplete, and can't be direct messaged until their user info brings a public key, unless your own node is licensed, and then only a licensed node accepts the message |
-| **Exclude infrastructure**  | Hide infrastructure-role nodes (Router, Router Late, Client Base, and legacy Repeater nodes) and any node that can't be messaged, whatever its role                                                                                                                                                                         |
-| **Exclude MQTT**            | Hide nodes heard only via MQTT internet bridge                                                                                                                                                                                                                                                                                                 |
-| **Hide unheard nodes**      | Hide nodes your own node hasn't heard since its LoRa settings changed. Off by default, and it does nothing unless your node runs firmware 2.8.1 or newer                                                                                                                                       |
-| **Signed only**             | Show only nodes whose signed broadcasts your node has actually heard and verified. Stricter than the icon: a node on 2.8 shows as signed by its firmware version before any signed broadcast arrives, and a contact verified in person on older firmware isn't signed at all                   |
-| **Encrypted only**          | Show nodes with a matching public key on file, the key an encrypted direct message needs. A node with a key mismatch is excluded                                                                                                                                                                                               |
-| **Only show ignored Nodes** | Replace the list with the nodes you have ignored. Every other node is hidden while this is on, and a banner appears at the top of the list to take you back                                                                                                                                                                    |
+在有藍牙的 Android 手機上，同一對話框中的 **列印標籤** 會將聯絡人列印成名牌，印表機可為 Niimbot D110 標籤印表機（裝入 12 mm 模切標籤），或 Niimbot B1（裝入 50 mm 寬模切標籤）。名牌上有聯絡人的 QR 碼、短名稱與長名稱，以及其節點 ID。在 D110 上，若短名稱為單一表情符號，會像圖釘一樣位於右側，而長名稱會成為大字行。
 
-### Nodes not heard on your current Settings
+列印頁面會顯示標籤列印出來的樣子。選擇 **標籤長度** 以配合紙捲：D110 為 30 mm 或 40 mm（40 mm 標籤會加上標題帶），B1 為 30 mm、50 mm 圓形或 80 mm。B1 會列印一張卡片，頂部有標題帶，左側為名稱與節點 ID，右側為 QR 碼；80 mm 卡片與此相同，只是更大。圓形標籤頂部有標題帶，短名稱位於 QR 碼上方，長名稱與節點 ID 位於其下。在連接過 B1 之前，列印頁面會依 D110 排版；之後則依上次使用的印表機排版。開啟印表機，若 Niimbot App 已開啟請將其關閉，然後在出現於 **印表機** 下的項目中點按印表機，再點按 **列印**。App 會記住標籤長度與印表機，並在下次印表機開啟且頁面開啟時再次連線到該印表機。印表機有自己的藍牙連線，因此您的節點會保持連線。
 
-When your node's LoRa settings change — a different preset, region or frequency slot — nodes heard
-under the old settings are still in the list but can no longer be reached. On firmware 2.8.1 or
-newer, the app marks them with an orange last-heard time and a crossed-out signal icon, and shows a
-banner at the top of the list: **N nodes not heard on your current LoRa settings**. The count leaves
-out your favorites, your own node, and nodes heard only over MQTT.
+若長名稱會使 QR 碼密度太高而無法掃描，則只在 QR 碼內縮短，標籤上不會縮短。太長而無法放入標籤的名稱會以省略號（…）截斷。印表機停止時，頁面會說明原因，例如機蓋開啟或沒有標籤。
 
-The banner offers two actions:
+若要加入他人的聯絡人，請使用節點列表上的匯入按鈕，並選擇 **掃描分享的聯絡人 QR 碼**、**掃描分享的聯絡人 NFC**，或 **輸入分享的聯絡人網址**。App 會要求您以 **匯入分享的聯絡人？** 確認，並在該聯絡人已存在時發出警告。
 
-- **Keep** dismisses the banner and leaves every node in place. The app remembers the choice for
-  each of those nodes, so the banner returns only for nodes you haven't kept. A kept node that your
-  node hears again is forgotten, and is counted again after a later settings change.
-- **Remove** asks you to confirm, then deletes every node the banner counted.
+## 顯示名稱
 
-**Remove** is a bulk delete and there is no undo, so use **Keep** if you expect to switch back to
-the old settings. Removed nodes reappear if your node hears them again.
+您可以為任何節點設定一個本機顯示名稱，它會取代節點列表、節點詳細資料、訊息、通知、地圖與節點追蹤器小工具中的長名稱。可從節點的長按選單（**設定顯示名稱**）設定，或從節點詳細資料中的 **顯示名稱** 卡片設定。儲存空白名稱會清除它。名稱上限為 36 個位元組的 UTF-8，與 Apple App 的上限相同。
 
-The **Hide unheard nodes** filter does the same hiding without deleting anything.
+頭像一律顯示節點廣播的短名稱。設定顯示名稱時，節點詳細資料會在名稱下方的 **長名稱** 列中顯示節點廣播的長名稱，因此真實名稱仍可讀取。
 
-### Sort options
+顯示名稱只儲存在此裝置上。它們絕不會經由網狀網路傳送，也不會交給其他 App，因此 QR 碼、聯絡人分享、在地圖 App 中開啟位置、以及訊息、節點資料庫與 GPX 匯出，都使用節點的真實名稱。App 備份會包含顯示名稱，與備註相同。移除節點時也會移除其顯示名稱。
 
-| Sort                                          | 描述說明                                                               |
-| --------------------------------------------- | ------------------------------------------------------------------ |
-| **Last heard**                                | Most recently heard nodes first                                    |
-| **A-Z**                                       | Sorted by node long name                                           |
-| **Distance**                                  | Nearest nodes first (requires position sharing) |
-| **Hops away**                                 | Fewest relay hops first                                            |
-| **Channel**                                   | Grouped by channel index                                           |
-| **via MQTT**                                  | Grouped by MQTT vs. node-heard                     |
-| **via Favorite** (default) | Favorited nodes first, then the rest                               |
+您自己的節點也可以有顯示名稱，請使用其 **顯示名稱** 卡片。您自己節點長按選單中的 **編輯名稱** 則做不同的事：它會變更您的節點向所有人廣播的名稱。
 
-## Nodes per hop
+## 篩選與排序
 
-Tap the hop-histogram icon in the node list's app bar to open **Nodes per Hop**, a bar chart of how many nodes sit at each hop distance (0 = direct, 1 = one relay away, and so on). Filter the chart to a last-heard window — **All**, **1 Hour**, **8 Hours** or **24H** — to compare the last hour with a longer period and gauge how busy and spread out your local mesh is.
+### 文字搜尋
 
-## Node detail
+在 **篩選** 欄位中輸入，即可依長名稱、短名稱、節點 ID（十六進位或十進位），或狀態訊息篩選節點。列表會隨您輸入即時更新，欄位上方的那一行會統計在線、顯示中與總數的節點數。
 
-Tapping a node opens the detail view with comprehensive information. See [Node Metrics](node-metrics) for full details on metrics and telemetry.
+### 篩選開關
 
-Signal quality is rated against your radio's demodulation floor: its modem preset's, or its spreading factor's on custom LoRa settings. The same SNR can be good on a long-range preset and poor on a faster one. Traceroute and neighbor-info SNR colors use that floor too. RSSI text has its own strength colors; it affects the quality rating only when a noise-floor reading is also available.
+搜尋欄位末端的排序按鈕會開啟一個選單，**排序依據** 下是排序選項，**篩選依據** 下是這些開關。
 
-The Details card carries the node's short name, role, status message, IDs, last heard time, hops away, uptime, SNR and RSSI, the transport it was last heard over, its **Security** state, and its public key:
+| 篩選 | 說明 |
+|--------|-------------|
+| **隱藏離線節點** | 只顯示過去 2 小時內聽到過的節點 |
+| **僅顯示直連節點** | 只顯示您的節點直接透過 LoRa 聽到、中間沒有中繼的節點。透過 MQTT 聽到的節點會被排除 |
+| **包含未知** | 顯示尚未傳送使用者資訊的節點。**預設開啟**，因此在其資訊送達前就已聽到的節點會保持可見；這些節點帶有標示為不完整的徽章，在其使用者資訊帶來公開金鑰前無法傳送直接訊息（除非您的節點持有執照，此時只有持有執照的節點會接受訊息） |
+| **排除基礎設施** | 隱藏基礎設施角色的節點（路由器、路由器（延後）、用戶端（基礎），以及舊版中繼器節點），以及任何無法傳送訊息的節點，不論其角色為何 |
+| **排除 MQTT** | 隱藏只透過 MQTT 網際網路橋接聽到的節點 |
+| **隱藏未聽到的節點** | 隱藏您的節點自其 LoRa 設定變更後未聽到的節點。預設關閉，且只有在您的節點使用韌體 2.8.1 或更新版本時才有作用 |
+| **僅已簽章** | 只顯示您的節點確實聽到並驗證過其已簽章廣播的節點。比圖示更嚴格：韌體 2.8 的節點在任何已簽章廣播抵達前，即會依其韌體版本顯示為已簽章，而在舊版韌體上親自驗證的聯絡人則完全不算已簽章 |
+| **僅加密** | 顯示已存有相符公開金鑰的節點，即加密直接訊息所需的金鑰。金鑰不符的節點會被排除 |
+| **僅顯示已忽略的節點** | 以您忽略的節點取代列表。開啟時，其他所有節點都會隱藏，列表頂部會出現一個橫幅，帶您回到原本的列表 |
 
-![Node detail section](../../assets/screenshots/nodes_detail_section.png)
+### 您目前設定下未聽到的節點
 
-Inline status indicators show key metrics at a glance:
+當您的節點 LoRa 設定變更（例如不同的預設、地區或頻率槽）時，在舊設定下聽到的節點仍會留在列表中，但已無法連線。在韌體 2.8.1 或更新版本上，App 會以橘色的最後聽到時間與劃掉的訊號圖示標示它們，並在列表頂部顯示橫幅：**N 個節點在您目前的 LoRa 設定下未聽到**。此計數不包括您的最愛、您自己的節點，以及只透過 MQTT 聽到的節點。
 
-| Indicator      | 螢幕截圖                                                          |
-| -------------- | ------------------------------------------------------------- |
-| Signal quality | ![Signal](../../assets/screenshots/nodes_signal_info.png)     |
-| 電池電量           | ![Battery](../../assets/screenshots/nodes_battery_info.png)   |
-| Hop count      | ![Hops](../../assets/screenshots/nodes_hops_info.png)         |
-| 最近一次收到排序       | ![Last heard](../../assets/screenshots/nodes_last_heard.png)  |
-| 距離             | ![Distance](../../assets/screenshots/nodes_distance_info.png) |
+橫幅提供兩個動作：
 
-### Hardware support status
+- **保留** 會關閉橫幅，並讓每個節點都留在原處。App 會記住每個節點的選擇，因此橫幅只會為您尚未保留的節點再次出現。已保留的節點若您的節點再次聽到它，就會被遺忘，並在之後的設定變更時重新計算。
+- **移除** 會要求您確認，然後刪除橫幅所計算的每個節點。
 
-When a node's hardware is recognized, the detail view names the device and marks its support status, taken from the MT_SW device registry rather than the app:
+**移除** 是批次刪除，無法復原，因此若您預期會切回舊設定，請使用 **保留**。被移除的節點若您的節點再次聽到，就會重新出現。
 
-| Mark                                 | 含義                                                                                                                                              |
-| ------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| Rosette (green)   | **Supported** — hardware the MT_SW project actively supports                                                                               |
-| Wrench (sky blue) | **Independent maker hardware** — built and tested by an independent maker, shown as its own rung whether or not the project has promoted it yet |
-| Unverified (red)  | **Supported by the community** — hardware the project does not actively support, including legacy boards                                 |
+**隱藏未聽到的節點** 篩選會做同樣的隱藏，但不會刪除任何東西。
 
-The label always accompanies the mark, so the status is never conveyed by color alone.
+### 排序選項
 
-### 3D device model
+| 排序 | 說明 |
+|------|-------------|
+| **最後聽到** | 最近聽到的節點優先 |
+| **A-Z** | 依節點長名稱排序 |
+| **距離** | 最近的節點優先（需要分享位置） |
+| **相距跳數** | 中繼跳數最少的節點優先 |
+| **頻道** | 依頻道索引分組 |
+| **經由 MQTT** | 依 MQTT 與節點直接聽到分組 |
+| **經由最愛**（預設） | 最愛的節點優先，其餘在後 |
 
-When the Meshtastic web flasher has a 3D model of the node's hardware, the device picture on the detail screen carries a 3D badge. Tap it to open the model full screen, where a drag turns it. On Google Play builds, **View in your space** places the model on a real surface at real size through ARCore, and on Android 10 and later the shutter button saves the view to Pictures/MT_SW. FOSS and desktop builds show the model without the AR view.
+## 每跳節點數
 
-The banana button (**Banana for scale**) stands a real-size banana beside the device, in the model viewer and in the AR view. The banana is 185 mm (7.3 in) tall, so it shows how big the device is. It is off each time you open the model.
+點按節點列表應用程式列上的跳數直方圖圖示，即可開啟 **每跳節點數**，這是一張長條圖，顯示每個跳數距離有多少節點（0 = 直連，1 = 相距一個中繼，依此類推）。依最後聽到的時間範圍篩選圖表 — **全部**、**1 小時**、**8 小時** 或 **24 小時** — 以比較最近一小時與較長期間，並評估您的本機網狀網路有多忙碌、分布多廣。
 
-On an Android XR headset, the Google Play build's **View in your space** stands the model in the room beside the app, at real size. The banana comes with it when it is on. Pinch and drag the model to move it.
+## 節點詳細資料
 
-On Android, the model of the node you are connected to shows that node's live screen on its display, in the model viewer, in the AR view and on an Android XR headset. It is the same picture as the [Mirror](debug-logs#mirror) tab, so it needs the same firmware.
+點按節點會開啟詳細資料檢視，其中有完整資訊。關於指標與遙測的完整說明，請見 [節點指標](node-metrics)。
 
-### Device links ("I want one")
+訊號品質是依您的數據機預設來評等。同樣的 SNR 在長距離預設下可能是良好，在較快的預設下卻可能是不佳。Traceroute 與鄰居資訊的 SNR 顏色同樣使用該預設。RSSI 文字有自己的強度顏色；只有在同時有雜訊底線讀數時，它才會影響品質評等。
 
-When a node's hardware is recognized, the detail view shows a collapsible **"I want one"** section linking to places to buy or learn more about that device: the vendor's product page, product variants, and regional marketplace listings (such as AliExpress, Amazon, and supported retailers), filtered to your country. Each link opens through the `msh.to` redirect service. Devices with no matching links don't show the section.
+詳細資料卡片包含節點的短名稱、角色、狀態訊息、ID、最後聽到時間、相距跳數、運作時間、SNR 與 RSSI、最後一次聽到它所經的傳輸方式、其 **安全性** 狀態，以及其公開金鑰：
 
-A full, browsable directory of every link is also available at **Settings → Device Links**. The item is hidden while you have Settings open for a remote node.
+![節點詳細資料區段](../../assets/screenshots/nodes_detail_section.png)
 
-Some of these are affiliate links. Both places say so above the links: product links may be affiliate links, and purchases may earn Meshtastic a commission.
+內嵌狀態指示讓您一眼看出關鍵指標：
 
-### Remote shell
+| 指示 | 截圖 |
+|-----------|------------|
+| 訊號品質 | ![訊號](../../assets/screenshots/nodes_signal_info.png) |
+| 電量 | ![電量](../../assets/screenshots/nodes_battery_info.png) |
+| 跳數 | ![跳數](../../assets/screenshots/nodes_hops_info.png) |
+| 最後聽到 | ![最後聽到](../../assets/screenshots/nodes_last_heard.png) |
+| 距離 | ![距離](../../assets/screenshots/nodes_distance_info.png) |
 
-**Open terminal**, in the node's **Administration** card, opens a shell on a Linux node running `meshtasticd` 2.8.2 or later, carried over the mesh. The node accepts it only from a node whose public key is in its **Security → Admin key** list, the same list remote administration uses. The shell is off unless the node's operator turns it on, with `DMShell: true` under `Security` in its `config.yaml`. The app starts that admin session first if there isn't one, and the card's title shows whether it is active. The row can appear on any `meshtasticd` node before the app knows its firmware version; an older node refuses the shell when it opens. The terminal takes the whole window. If the node never answers, the screen says so after a minute; a node with the shell off answers nothing.
+### 硬體支援狀態
 
-The mesh carries a few hundred bytes a second, and the terminal is built around that:
+當節點的硬體被辨識時，詳細資料檢視會命名該裝置，並標示其支援狀態，此狀態取自原始專案的裝置登錄，而非 App：
 
-- Once the node has echoed the first character of a line, what you type appears **underlined** at the cursor until the node echoes it back. At a prompt that doesn't echo, such as a password, nothing you type is shown; in line mode the command box masks its text and keeps it out of history.
-- The subtitle shows the measured round trip. When the node stops answering, a line at the top of the terminal says how long ago it was last heard.
-- The two rows of extra keys give **ESC**, **TAB**, arrows, **HOME**, **END**, **PGUP** and **PGDN**. **CTRL** and **ALT** are sticky: tap once to apply to the next key, twice to lock, a third time to release. **CTRL** then **c** interrupts a running command. A hardware keyboard's Ctrl and Alt work as usual.
-- **Line mode**, in the **⋮** menu, gives you a command box: each command goes out in one transmission, **↑** and **↓** recall earlier commands without asking the node, and chips offer common commands for a `meshtasticd` host. It is the cheapest way to use the shell on a busy mesh.
-- The **⋮** menu also pastes from the clipboard and changes the text size.
+| 標記 | 意義 |
+| --- | --- |
+| 玫瑰花（綠色） | **已支援** — 原始專案積極支援的硬體 |
+| 扳手（天藍色） | **獨立創客硬體** — 由獨立創客製作並測試，無論專案是否已將其升級，都會顯示為獨立的一級 |
+| 未驗證（紅色） | **社群支援** — 專案未積極支援的硬體，包括舊版電路板 |
 
-Color, progress lines and `clear` display as they would in a desktop terminal. Full-screen programs such as `vi` or `top` redraw the whole screen for each key, which the mesh cannot carry, so the terminal shows a notice instead.
+此標籤一律與標記一起出現，因此狀態絕不只靠顏色傳達。
 
-## When no nodes appear
+### 3D 裝置模型
 
-The list stays empty until your node hears another node.
+當 Meshtastic 網頁燒錄工具擁有節點硬體的 3D 模型時，詳細資料畫面上的裝置圖片會帶有 3D 徽章。點按即可全螢幕開啟模型，拖曳即可旋轉。在 Google Play 版本上，**在您的空間中檢視** 會透過 ARCore 將模型以實際大小放置在真實平面上；在 Android 10 及更新版本上，快門按鈕會將檢視儲存到 Pictures/MT_SW。FOSS 與電腦版只顯示模型，不提供 AR 檢視。
 
-- **No device connected** — the app isn't connected to a node. See [Connections](connections).
-- **Searching for nodes** — the node is connected and listening, but nothing has arrived yet. Check that its region and modem preset match the mesh around you, and leave **Include unknown** on so a node that hasn't yet sent its name still appears. See [Settings — Radio & User](settings-radio-user).
-- A node you expect is missing — check the filter toggles. **Only show direct nodes**, **Exclude MQTT**, and **Exclude infrastructure** each hide a whole category of node.
+香蕉按鈕（**香蕉比例尺**）會在模型檢視器與 AR 檢視中，把一根實際大小的香蕉立在裝置旁邊。香蕉高 185 mm（7.3 吋），因此能讓您看出裝置有多大。每次開啟模型時它都是關閉的。
 
-## Related Topics
+### 裝置連結（「我想要一個」）
 
-- [Node Metrics](node-metrics) — detailed telemetry dashboards for each node
-- [Messages & Channels](messages-and-channels) — send a direct message to a node
-- [Map & Waypoints](map-and-waypoints) — view node positions geographically
-- [Local Mesh Discovery](discovery) — traceroute and neighbor info for topology exploration
-- [Signal Meter](signal-meter) — understand what the signal bars mean
+當節點的硬體被辨識時，詳細資料檢視會顯示可摺疊的 **「我想要一個」** 區段，連結到可購買或進一步了解該裝置的地方：廠商的產品頁面、產品變體，以及區域市集的刊登（例如 AliExpress、Amazon 與支援的零售商），並依您所在的國家篩選。每個連結都透過 `msh.to` 重新導向服務開啟。沒有相符連結的裝置不會顯示此區段。
+
+完整、可瀏覽的所有連結目錄，也可在 **設定 → 裝置連結** 找到。當您為遠端節點開啟設定時，此項目會隱藏。
+
+其中一些是聯盟連結。兩個地方都會在連結上方說明：產品連結可能是聯盟連結，購買可能會為 Meshtastic 帶來佣金。
+
+### 遠端 Shell
+
+節點的 **管理** 卡片中的 **開啟終端機**，會在執行 `meshtasticd` 2.8.2 或更新版本的 Linux 節點上開啟 Shell，並經由網狀網路傳輸。節點只接受來自公開金鑰列在其 **安全性 → 管理金鑰** 清單中之節點的連線，該清單與遠端管理所用的清單相同。Shell 預設關閉，除非節點的操作者開啟它，方法是在其 `config.yaml` 的 `Security` 下設定 `DMShell: true`。若尚無管理工作階段，App 會先啟動該工作階段，卡片的標題會顯示它是否作用中。在 App 得知其韌體版本之前，任何 `meshtasticd` 節點都可能出現此列；較舊的節點在開啟 Shell 時會拒絕。終端機會佔滿整個視窗。若節點一直沒有回應，畫面會在一分鐘後說明；Shell 關閉的節點則完全不回應。
+
+網狀網路每秒只能傳送數百個位元組，而終端機就是為此設計的：
+
+- 節點回送一行的第一個字元後，您輸入的內容會以**底線**顯示在游標處，直到節點將其回送為止。在不回送的提示字元（例如密碼）處，您輸入的內容完全不會顯示；在行模式中，指令框會遮蔽其文字，並將其排除在歷史紀錄之外。
+- 副標題會顯示測得的往返時間。當節點停止回應時，終端機頂部會出現一行，說明距離它最後一次聽到已過多久。
+- 兩列額外按鍵提供 **ESC**、**TAB**、方向鍵、**HOME**、**END**、**PGUP** 與 **PGDN**。**CTRL** 與 **ALT** 為黏性按鍵：點按一次套用於下一個按鍵，點兩次鎖定，第三次釋放。**CTRL** 然後按 **c** 會中斷執行中的指令。實體鍵盤的 Ctrl 與 Alt 照常運作。
+- 在 **⋮** 選單中的 **行模式** 會提供一個指令框：每個指令以一次傳輸送出，**↑** 與 **↓** 會叫回先前的指令而不需詢問節點，而晶片會為 `meshtasticd` 主機提供常用指令。這是在繁忙的網狀網路上使用 Shell 最省流量的方式。
+- **⋮** 選單也可以從剪貼簿貼上，並變更文字大小。
+
+顏色、進度列與 `clear` 會如同桌面終端機般顯示。全螢幕程式（例如 `vi` 或 `top`）每按一個鍵都會重繪整個畫面，網狀網路無法承載此流量，因此終端機會改為顯示一則提示。
+
+## 沒有節點出現時
+
+在您的節點聽到另一個節點之前，列表都會是空的。
+
+- **未連接裝置** — App 未連接到節點。請見 [連線](connections)。
+- **正在搜尋節點** — 節點已連線並在聽，但尚未收到任何資料。請檢查其地區與數據機預設是否與您周圍的網狀網路相符，並保持 **包含未知** 開啟，這樣尚未傳送名稱的節點仍會出現。請見 [設定 — 裝置與使用者](settings-radio-user)。
+- 您預期的節點遺失 — 請檢查篩選開關。**僅顯示直連節點**、**排除 MQTT** 與 **排除基礎設施** 各會隱藏整類節點。
+
+## 相關主題
+
+- [節點指標](node-metrics) — 每個節點的詳細遙測儀表板
+- [訊息與頻道](messages-and-channels) — 傳送直接訊息給節點
+- [地圖與路標](map-and-waypoints) — 在地圖上檢視節點位置
+- [本地網狀網路探索](discovery) — 用於拓撲探索的追蹤路由與鄰居資訊
+- [訊號計](signal-meter) — 了解訊號格的意義

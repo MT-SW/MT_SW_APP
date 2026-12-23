@@ -1,6 +1,6 @@
 ---
 title: How the MT_SW Signal Meter Works
-parent: User Guide
+parent: 使用者指南
 nav_order: 15
 last_updated: 2026-12-02
 description: How the signal meter rates quality from SNR relative to the LoRa modem preset — spread spectrum, presets, and what the bars really mean.

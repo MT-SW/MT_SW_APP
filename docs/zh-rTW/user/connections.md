@@ -3,267 +3,266 @@ title: 連線
 parent: 使用者指南
 nav_order: 2
 last_updated: 2026-12-18
-description: Connect your phone, desktop or browser to a MT_SW node over Bluetooth, USB, TCP/IP or WebSocket.
+description: Connect your phone, desktop or browser to a mesh node over Bluetooth, USB, TCP/IP or WebSocket.
 aliases:
-  - 藍牙
+  - bluetooth
   - usb
   - tcp
   - websocket
-  - 配對
+  - pairing
 ---
 
 # 連線
 
-MT_SW supports multiple transport methods to communicate between your phone or desktop and a node.
+MT_SW 支援多種傳輸方式，讓您的手機或電腦與節點之間可以互相通訊。
 
 ## 藍牙（BLE）
 
 藍牙低功耗是 Android 上預設且最常見的連線方式。
 
-### Pairing a Radio
+### 配對裝置
 
-1. Power on your node. Most nodes advertise over Bluetooth as soon as they boot, so there is no pairing mode to enter. Nodes with a color touchscreen ship with Bluetooth switched off, so turn it on from the node's own on-screen menu first.
-2. 開啟應用程式，並前往「連線」頁籤。
-3. Tap **Scan for Bluetooth devices**. Nearby MT_SW nodes appear in the list.
-4. Select your node from the list.
-5. Android asks you to pair. If your node has a screen, it shows a six-digit PIN. Type that into the Android dialog. If your node has no screen, the PIN is `123456`.
+1. 開啟節點電源。大多數節點開機後就會立即透過藍牙廣播，因此不需要進入配對模式。配有彩色觸控螢幕的節點出廠時藍牙是關閉的，請先在節點自己的螢幕選單中將藍牙開啟。
+2. 開啟應用程式，前往 **連線** 頁籤。
+3. 點選 **掃描藍牙裝置**。附近的 mesh 節點會出現在清單中。
+4. 從清單中選擇您的節點。
+5. Android 會要求您配對。如果您的節點有螢幕，螢幕上會顯示六位數的 PIN 碼，請將它輸入到 Android 的對話方塊中。如果節點沒有螢幕，PIN 碼為 `123456`。
 
-![Scanning for Bluetooth devices, with a discovered node in the list](../../assets/screenshots/connections_bluetooth_scan.png)
+![掃描藍牙裝置，清單中出現一個已找到的節點](../../assets/screenshots/connections_bluetooth_scan.png)
 
-### Connecting from a QR code or NFC tag
+### 從 QR code 或 NFC 標籤連線
 
-Some nodes come with a connect code, printed on a label or shown on the node's screen. Scan it with your phone's camera, or open the floating button on the **Connect** tab, tap **Scan Connect Code QR Code** and point it at the code. The same button takes the link pasted as a URL. A code can also come from an NFC tag: hold the phone to a tag holding the `meshtastic://meshtastic/connections` form of the link, or pick **Scan Connect Code NFC** from the button first. The app asks whether to connect and shows the node's address, plus its pairing PIN when the code has one. Tap **Connect** and the app copies the PIN and pairs. Up to Android 16 the app enters the PIN for you, and if Android refuses that, the pairing dialog asks instead; on Android 17 the pairing dialog asks, and you paste it.
+有些節點附有連線代碼，印在標籤上或顯示在節點螢幕上。您可以用手機相機掃描，或是打開 **連線** 頁籤上的浮動按鈕，點選 **掃描連線代碼 QR code**，再將相機對準代碼。同一個按鈕也能接受貼上的網址連結。代碼也可以來自 NFC 標籤：將手機靠近內含 `meshtastic://meshtastic/connections` 格式連結的標籤，或是先從按鈕選擇 **掃描連線代碼 NFC**。應用程式會詢問是否要連線，並顯示節點的位址；如果代碼中含有配對 PIN 碼，也會一併顯示。點選 **連線**，應用程式就會複製 PIN 碼並進行配對。Android 16 以前的版本由應用程式替您輸入 PIN 碼，若 Android 拒絕，配對對話方塊會改為請您輸入；Android 17 上則是配對對話方塊會請您輸入，您再貼上即可。MT_SW 選項：如果您已在頂端列開啟匯入選單（設定、MT_SW 功能），那麼同一個選單會改成 **連線** 頁籤頂端的加號按鈕，而不是浮動按鈕。在 iPhone/iPad 上，選單會用相機掃描（iOS 會要求相機權限），或接受網址形式的連結；這裡無法使用 NFC 標籤。
 
-A scanned code that isn't a MT_SW connect code, or one with an address the app can't use, shows "That code isn't a MT_SW connect code." and connects to nothing. A network address needs a host, and a USB address needs a port name. A PIN in the code that isn't six digits from 100000 to 999999 (so no leading zero) is ignored, and pairing asks for it as usual.
+掃描到的代碼如果不是 mesh 連線代碼，或其中的位址應用程式無法使用，會顯示「這個代碼不是 mesh 連線代碼。」，並且不會連線到任何裝置。網路位址需要主機名稱，USB 位址則需要連接埠名稱。代碼中的 PIN 碼如果不是從 100000 到 999999 的六位數（即不能以 0 開頭），會被忽略，配對時仍會照常要求您輸入。
 
-To make a connect code for the node you are connected to, tap **Print label** on the connection card. It prints a connect label on a Niimbot D110 or B1 label printer, the same way a [contact prints as a name tag](nodes#printing-a-name-tag), with the node's names beside the code under a SCAN TO CONNECT band on every label length. The bottom line says how scanning connects (Bluetooth, Wi-Fi or Ethernet, with "PIN" when the code carries one) and adds the node ID where it fits; a B1's card has the node ID on a line of its own. The button appears on an Android phone with Bluetooth, for a node connected over Bluetooth or the network; a USB connection has no code to share.
+若要為您目前連線的節點製作連線代碼，請點選連線卡片上的 **列印標籤**。它會在 Niimbot D110 或 B1 標籤機上列印連線標籤，做法與[聯絡人列印為名牌](nodes#printing-a-name-tag)相同：節點的名稱會列在代碼旁，每種標籤長度的每張標籤上都有 SCAN TO CONNECT 色帶。最下方一行說明掃描後如何連線（藍牙、Wi-Fi 或乙太網路，若代碼含有 PIN 碼則會標示「PIN」），並在適合的地方加上節點 ID；B1 的卡片會把節點 ID 放在單獨的一行。此按鈕會出現在有藍牙的 Android 手機上，且節點是透過藍牙或網路連線的；USB 連線沒有可分享的代碼。
 
-> 🔒 **Security:** When the node is connected over Bluetooth and pairs with a fixed PIN from 100000 to 999999, the code carries that PIN, and anyone who scans the label can pair with the node. Turn off **Include the pairing PIN** in the print sheet to print the address alone. The PIN is never printed as text, and the app never sets or changes it. A node connected over the network, or one that pairs with a random PIN or none, gets a code with no PIN.
+> 🔒 **安全性：** 當節點透過藍牙連線，並且使用 100000 到 999999 之間的固定 PIN 碼配對時，代碼會包含該 PIN 碼，任何掃描標籤的人都能與節點配對。若只想列印位址，請關閉列印設定頁中的 **包含配對 PIN 碼**。PIN 碼絕不會以文字形式列印，應用程式也從不設定或更改它。透過網路連線的節點，或使用隨機 PIN 碼或沒有 PIN 碼的節點，所取得的代碼都不含 PIN 碼。
 
-To change the pairing method, or to turn Bluetooth on for a node that ships with it off, open **Settings → Device configuration → Bluetooth**. See [Settings — Radio & User](settings-radio-user). For more information, see [Bluetooth configuration](https://meshtastic.org/docs/configuration/radio/bluetooth) on meshtastic.org.
+若要更改配對方式，或為出廠時關閉藍牙的節點開啟藍牙，請開啟 **設定 → 裝置設定 → 藍牙**。請參閱[設定 — 無線電與使用者](settings-radio-user)。更多資訊，請參閱 meshtastic.org 上的[藍牙設定](https://meshtastic.org/docs/configuration/radio/bluetooth)。
 
-Use the transport selector — a segmented button row below the connection card — to switch between the Bluetooth, Network, and USB transports (one is active at a time):
+使用傳輸方式選擇器（連線卡片下方的分段按鈕列）在藍牙、網路與 USB 之間切換（一次只會啟用一種）：
 
-![Connections screen with the transport selector showing Bluetooth, Network, and USB](../../assets/screenshots/connections_transport_filters.png)
+![連線畫面，傳輸方式選擇器顯示藍牙、網路與 USB](../../assets/screenshots/connections_transport_filters.png)
 
-On hardware with no Bluetooth LE the selector leaves out **Bluetooth**, and on hardware with no USB host it leaves out **USB**. With **Network** as the only transport left, the selector is hidden.
+在沒有藍牙 LE 的硬體上，選擇器會省略 **藍牙**；在沒有 USB 主機功能的硬體上，則會省略 **USB**。若只剩 **網路** 一種傳輸方式，選擇器會隱藏。
 
-> 💡 **Tip:** If your node doesn't appear, check that it isn't already connected to another phone, or out of range.
+> 💡 **提示：** 如果您的節點沒有出現，請確認它沒有已連線到另一支手機，也沒有超出範圍。
 
-The screen names anything on the app's side that is blocking a scan, with the fix attached:
+畫面會說明應用程式這一端有什麼東西阻擋了掃描，並附上解決方法：
 
-| What you see                                                | 代表意義                                                                                                                                                                       |
-| ----------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| A card asking for **Nearby devices**                        | The permission has not been granted. **Grant permission** requests it; once Android stops prompting, the button becomes **Open settings**. |
-| **Bluetooth is off**                                        | The adapter is disabled — the card opens Bluetooth settings.                                                                                               |
-| **Bluetooth scanning also needs location services**         | Android 11 and older only: the permission is held but the system location toggle is off.                                                   |
-| No card, and **No Bluetooth devices seen** under the header | Nothing on this side is blocking the scan. The node is out of range, off, or already connected elsewhere.                                  |
+| 您看到的畫面 | 代表的意思 |
+|---|---|
+| 一張要求 **附近的裝置** 權限的卡片 | 尚未授予此權限。點選 **授予權限** 即可請求；若 Android 不再跳出提示，按鈕會變成 **開啟設定**。 |
+| **藍牙已關閉** | 轉接器已停用，此卡片會開啟藍牙設定。 |
+| **藍牙掃描還需要定位服務** | 僅限 Android 11 及更舊的版本：已取得權限，但系統的定位開關是關閉的。 |
+| 沒有卡片，標題下方顯示 **沒有看到藍牙裝置** | 這一端沒有任何東西阻擋掃描。節點可能超出範圍、已關機，或已連線到其他地方。 |
 
-The explanation lives in that card, not in the scan control: tapping **Scan for Bluetooth devices** after you have declined once asks Android again directly.
+說明文字位於該卡片中，而不是掃描按鈕上。如果您先前拒絕過一次權限，之後點選 **掃描藍牙裝置**，應用程式會直接再次向 Android 請求權限。
 
 ### 連線狀態
 
-The **Connect** tab icon in the navigation bar shows the connection state by color:
+導覽列上的 **連線** 頁籤圖示會以顏色顯示連線狀態：
 
-| 圖示 | 狀態    | 描述說明                                                                                                                                  |
-| -- | ----- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| 🟢 | 已連線   | Active link to the node. The badge shows the transport in use: Bluetooth, Wi-Fi, or USB               |
-| 🟠 | 正在連線  | Connecting, loading the node's config and node list, or reconnecting after a drop with a countdown to the next attempt                |
-| 🔴 | 已中斷連線 | No active connection, or the app stopped trying after a failure. Tap **Connect** to try again                         |
-| 🟡 | 設備休眠中 | A power-saving node dropped its Bluetooth link to sleep. The app is waiting for it to wake and reconnect, not failing |
+| 圖示 | 狀態 | 說明 |
+|------|-------|-------|
+| 🟢 | 已連線 | 與節點的連線已啟用。徽章會顯示目前使用的傳輸方式：藍牙、Wi-Fi 或 USB |
+| 🟠 | 連線中 | 正在連線、正在載入節點的設定與節點清單，或在中斷後倒數計時，準備重新連線 |
+| 🔴 | 已中斷連線 | 沒有啟用的連線，或應用程式在失敗後已停止嘗試。點選 **連線** 再試一次 |
+| 🟡 | 裝置休眠中 | 省電的節點已中斷藍牙連線進入休眠。應用程式正在等待它喚醒並重新連線，這不是失敗 |
 
-These are the four states the app models. "Device sleeping" is normal on power-saving configurations and needs no action.
+這四種是應用程式所定義的狀態。「裝置休眠中」在省電設定下屬於正常現象，無需任何處理。
 
-When connecting, a status indicator shows the current connection state — tap **Stop Connecting** to abandon the attempt:
+連線時，狀態指示器會顯示目前的連線狀態。若要放棄嘗試，請點選 **停止連線**：
 
-![Connecting status](../../assets/screenshots/connections_connecting.png)
+![連線狀態](../../assets/screenshots/connections_connecting.png)
 
-The status line names the step in progress: connecting to the radio, then loading its config and its node list. A step that lasts under half a second is skipped rather than flashed. After a drop it counts down to the next attempt. When an attempt fails, a line under it says why:
+狀態列會說明目前進行中的步驟：先連線到無線電，接著載入其設定與節點清單。持續不到半秒的步驟會被略過，不會閃現。中斷後，畫面會倒數計時，直到下一次嘗試。嘗試失敗時，下方會有一行文字說明原因：
 
-| 訊息：                                  | What to do                                                                                                                                                             |
-| ------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Radio not found                      | Turn the node on and move closer.                                                                                                                      |
-| Could not connect                    | Disconnect the node from any other app or device. Otherwise move closer, or forget the node in your Bluetooth settings and pair again. |
-| The radio needs pairing              | Pair when the system asks, with the PIN on the node's screen, or its fixed PIN if one is set.                                                          |
-| The radio turned the connection down | Usually a missing pairing: try again and enter the PIN when asked.                                                                     |
-| Pairing failed                       | Check the PIN and pair again.                                                                                                                          |
-| The connection dropped               | Move closer. The app keeps retrying.                                                                                                   |
-| Bluetooth is off                     | Turn it on. On Android 11 and older the message also names location services, which scanning needs there.                              |
+| 訊息 | 該怎麼做 |
+|---|---|
+| 找不到無線電 | 開啟節點電源，並靠近一點。 |
+| 無法連線 | 將節點與其他應用程式或裝置中斷連線。否則請靠近一點，或在藍牙設定中忘記該節點，然後重新配對。 |
+| 無線電需要配對 | 在系統詢問時配對，輸入節點螢幕上的 PIN 碼；若已設定固定 PIN 碼，則輸入該碼。 |
+| 無線電拒絕了連線 | 通常是缺少配對：請再試一次，並在被要求時輸入 PIN 碼。 |
+| 配對失敗 | 請確認 PIN 碼，然後重新配對。 |
+| 連線已中斷 | 請靠近一點。應用程式會持續重試。 |
+| 藍牙已關閉 | 請將它開啟。在 Android 11 及更舊的版本上，此訊息還會提到定位服務，因為那裡的掃描需要它。 |
 
-The platform's own error text goes to the app log, not the card.
+平台本身的錯誤文字會寫入應用程式記錄，而不會顯示在卡片上。
 
-Once connected, the connection card shows the node's name and firmware version, its signal strength over Bluetooth, and its LoRa modem preset and region, for example "Long Range - Fast · United States". A node on custom modem settings shows **Custom** in place of the preset. Tap the preset row to open the LoRa screen.
+連線後，連線卡片會顯示節點的名稱與韌體版本、藍牙的訊號強度，以及其 LoRa 數據機預設值與區域，例如「遠距離 - 快速 · 美國」。若節點使用自訂的數據機設定，則會以 **自訂** 取代預設值。點選預設值那一列即可開啟 LoRa 畫面。
 
-With no node chosen yet, the connection card reads **No device selected**. A pane with nothing to list says so under its header, with a hint:
+尚未選擇節點時，連線卡片會顯示 **尚未選擇裝置**。若某個分頁沒有可列出的項目，標題下方會說明原因並附上提示：
 
-| Pane | What it shows                                                                                                                                                                                                                                                                |
-| ---- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 藍牙   | **No Bluetooth devices seen**, and "Ensure you're within range of the device." Start a scan from the header.                                                                                                                                 |
-| 網路   | **No network devices seen**, and "Ensure you're connected to the same network as the device." Shown only while nothing has been discovered and **Recent Network Devices** is empty. **Add device manually…** stays below it. |
-| USB  | **No USB devices detected**, and "Connect a device with a USB data cable to use serial." In a browser, **No serial devices added**, pointing at **Add serial device…**.                                                                      |
+| 分頁 | 顯示內容 |
+|---|---|
+| 藍牙 | **沒有看到藍牙裝置**，並提示「請確認您與裝置的距離在範圍內。」請從標題列開始掃描。 |
+| 網路 | **沒有看到網路裝置**，並提示「請確認您與裝置連接的是同一個網路。」只有在尚未發現任何裝置且 **最近使用的網路裝置** 為空時才會顯示。**手動新增裝置…** 會固定在它的下方。 |
+| USB | **未偵測到 USB 裝置**，並提示「請用 USB 資料線連接裝置，以使用序列埠。」在瀏覽器中則顯示 **尚未新增序列埠裝置**，並指向 **新增序列埠裝置…**。 |
 
 ### 藍牙疑難排解
 
-- **Node not found:** Turn Bluetooth off and back on. On Android 11 and older, also check that system location services are switched on. Those releases do not return scan results without them.
-- **Bluetooth scan couldn't start:** Try again, and toggle Bluetooth off and on if it repeats.
-- **Connection drops:** Move closer to the node; check for interference.
-- **Pairing failed, or pairing did not complete:** Check that the **Nearby devices** permission is granted, then pair again.
-- 配對遭拒：請至 Android 藍牙設定中移除該裝置後重新配對。
-- **Could not establish a stable connection after repeated attempts:** The app stopped retrying after three failed handshakes. A node that keeps failing here is usually crashing on reconnect. Power-cycle the node, then tap it again on the **Connect** tab to start a fresh attempt.
+- **找不到節點：** 關閉藍牙再重新開啟。在 Android 11 及更舊的版本上，也請確認系統的定位服務已開啟。這些版本在沒有定位服務時不會回傳掃描結果。
+- **藍牙掃描無法開始：** 再試一次；若仍然發生，請關閉再開啟藍牙。
+- **連線中斷：** 靠近節點，並檢查是否有干擾。
+- **配對失敗，或配對未完成：** 確認已授予 **附近的裝置** 權限，然後重新配對。
+- **配對被拒絕：** 在 Android 藍牙設定中忘記該裝置，然後重試。
+- **多次嘗試後仍無法建立穩定連線：** 應用程式在三次交握失敗後就停止重試。若節點在這裡持續失敗，通常是在重新連線時當機。請將節點斷電再開機，然後在 **連線** 頁籤上再次點選它，以開始新的嘗試。
 
 ## USB 序列埠
 
-USB 連線提供有線替代方案，適用於桌上型電腦或藍牙無法使用的情況。
+USB 連線提供有線的替代方案，適合用在電腦上，或藍牙無法使用時。
 
 ### 設定
 
-1. Connect your node to your phone with a USB data cable. Charge-only cables carry no data lines, and a node on one never appears in the list.
-2. The app prompts for USB permission. Tap **Allow**.
-3. 連線將自動建立。
+1. 用 USB 資料線將節點連接到手機。僅供充電的線材沒有資料線，若使用這種線材，節點永遠不會出現在清單中。
+2. 應用程式會提示您授予 USB 權限。點選 **允許**。
+3. 連線會自動建立。
 
-> ℹ️ **Note:** USB connections require OTG support on Android devices.
+> ℹ️ **注意：** USB 連線需要 Android 裝置支援 OTG。
 
-### Troubleshooting USB
+### USB 疑難排解
 
-- **USB permission denied:** Unplug the node and plug it back in. Android asks again on reconnect.
-- **No node in the list:** Check that the cable carries data rather than only power, and that the phone supports OTG.
+- **USB 權限被拒絕：** 拔除節點再重新插入。Android 會在重新連接時再次詢問。
+- **清單中沒有節點：** 請確認線材能傳輸資料，而不只是供電，並確認手機支援 OTG。
 
-## TCP/IP (Network)
+## TCP/IP（網路）
 
-Some MT_SW nodes support Wi-Fi/Ethernet connectivity, allowing TCP-based connections over your local network. Get the node onto your network first. Connect to it over Bluetooth or USB, open **Settings → Device configuration → Network**, and under **Wi-Fi Options** turn on **WiFi Enabled** and enter the **SSID** and **Password**. The Network screen appears only for nodes whose hardware supports Wi-Fi or Ethernet. Once the node has an address, come back and connect to it over the network.
+部分 mesh 節點支援 Wi-Fi/乙太網路連線，可透過本地網路以 TCP 方式連線。請先將節點連上您的網路。用藍牙或 USB 連接節點，開啟 **設定 → 裝置設定 → 網路**，然後在 **Wi-Fi 選項** 下開啟 **WiFi 已啟用**，並輸入 **SSID** 與 **密碼**。只有硬體支援 Wi-Fi 或乙太網路的節點才會顯示網路畫面。節點取得位址後，請回到這裡，改用網路連線到它。
 
-### Connecting over the Network
+### 透過網路連線
 
-1. Make sure the node is on the same local network as your phone or desktop.
-2. On the **Connect** tab, select **Network** in the transport selector.
-3. Choose the node one of two ways:
-   - **Scan for network devices**: toggle this on to auto-discover nodes that advertise themselves on the local network (mDNS / `_meshtastic._tcp`). Discovered devices appear in the list; tap one to connect.
-   - **Add device manually…**: enter the node's IP address (or hostname) and port (default: `4403`), or a `ws://` or `wss://` URL to reach it over WebSocket (below).
-4. Previously used network addresses are remembered under **Recent Network Devices** for reconnection (touch & hold to remove one).
+1. 確認節點與您的手機或電腦位於同一個本地網路。
+2. 在 **連線** 頁籤的傳輸方式選擇器中選擇 **網路**。
+3. 用以下兩種方式之一選擇節點：
+   - **掃描網路裝置**：開啟此選項，即可自動找出在本地網路上公告自己的節點（mDNS / `_meshtastic._tcp`）。找到的裝置會出現在清單中；點選其中一個即可連線。
+   - **手動新增裝置…**：輸入節點的 IP 位址（或主機名稱）與連接埠（預設：`4403`），或輸入 `ws://` 或 `wss://` 網址以透過 WebSocket 連線（見下文）。
+4. 先前使用過的網路位址會記錄在 **最近使用的網路裝置** 下，以便重新連線（長按即可移除）。
 
 ### WebSocket
 
-A node whose firmware serves the WebSocket phone API answers at `/api/v1/ws`. Released firmware does not serve it yet. Enter its address as a URL, such as `ws://192.168.1.50` or `wss://meshtastic.local:9443`. The path defaults to `/api/v1/ws`, and the port goes in the URL, so the port field is not used. Nodes use a self-signed certificate that the app doesn't trust, so on Android and desktop connect with `ws://`.
+韌體提供 WebSocket 手機 API 的節點，會在 `/api/v1/ws` 回應。已發布的韌體目前還不提供此功能。請將其位址輸入為網址，例如 `ws://192.168.1.50` 或 `wss://meshtastic.local:9443`。路徑預設為 `/api/v1/ws`，連接埠則寫在網址中，因此不會使用連接埠欄位。節點使用應用程式不信任的自簽憑證，所以在 Android 與電腦上請使用 `ws://` 連線。
 
-If the node has nothing at `/api/v1/ws`, the app says its firmware doesn't support WebSocket connections yet and to update the firmware or connect over TCP. If it refuses the connection for another reason, or the address has a different path, the app says to check that the path is `/api/v1/ws` and that the node's firmware has the WebSocket API. The app refuses a WebSocket address on port `4403`, the node's TCP API, and one whose scheme doesn't fit the port: `ws://` on `443` or `9443`, the ports firmware serves TLS on. Addresses that differ only in the letter case of the scheme or host, or in a default port (`80` for `ws://`, `443` for `wss://`) are the same device.
+如果節點在 `/api/v1/ws` 沒有任何回應，應用程式會告訴您，該節點的韌體尚不支援 WebSocket 連線，請更新韌體或改用 TCP 連線。如果節點因其他原因拒絕連線，或位址的路徑不同，應用程式會提示您檢查路徑是否為 `/api/v1/ws`，以及節點韌體是否具備 WebSocket API。應用程式會拒絕連接埠為 `4403`（節點的 TCP API）的 WebSocket 位址，也會拒絕通訊協定與連接埠不相符的位址：`ws://` 搭配 `443` 或 `9443`（韌體提供 TLS 的連接埠）即屬不相符。若通訊協定或主機名稱只有英文字母大小寫不同，或是使用預設連接埠（`ws://` 為 `80`，`wss://` 為 `443`），則視為同一台裝置。
 
-Network discovery uses mDNS, which only works when both your phone and the node are on the same subnet. If the phone is not on Wi-Fi at all, the app warns that a network scan may find nothing. On Android 17 and newer, the app needs the **Local network permission** to reach a node on your own Wi-Fi at all, not only to discover it, so typing the address by hand does not work around a denied permission. Grant it from the card on the Network pane, or from the **Permissions** section of **Settings**. A node on a public address, or one reached over a VPN, needs no permission.
+網路探索使用 mDNS，只有在手機與節點位於同一個子網路時才能運作。如果手機完全沒有連上 Wi-Fi，應用程式會警告網路掃描可能找不到任何東西。在 Android 17 及更新的版本上，應用程式必須具備 **本地網路權限**，才能連到您自家 Wi-Fi 上的節點，而不僅僅是用來探索；因此手動輸入位址無法繞過被拒絕的權限。請從網路畫面的卡片授予此權限，或從 **設定** 的 **權限** 區段授予。位於公開位址、或透過 VPN 連線的節點，不需要此權限。
 
 ### 何時使用 TCP
 
-- Node is on the same local network
-- Testing with a simulated node
-- 藍牙訊號受干擾的環境
+- 節點與您位於同一個本地網路
+- 使用模擬節點進行測試
+- 藍牙干擾嚴重的環境
 
 ### mPWRD-OS 的 Wi-Fi 設定
 
-**Settings → Wi-Fi Provisioning for mPWRD-OS** is a separate, narrower tool. It sends Wi-Fi credentials over Bluetooth to **mPWRD-OS** devices only, using their own protocol. It does not configure Wi-Fi on an ordinary MT_SW node. It is available on Android, desktop and web.
+**設定 → mPWRD-OS 的 Wi-Fi 設定** 是另一個範圍更窄的工具。它會透過藍牙，使用 **mPWRD-OS** 裝置自己的通訊協定，將 Wi-Fi 憑證傳送給這些裝置。它不會設定一般 mesh 節點的 Wi-Fi。此功能可在 Android、電腦與網頁版使用。
 
-1. Open the screen and wait while the app searches over Bluetooth, then tap your device in the list. Each row shows the device's name and signal strength, and its Bluetooth address where the platform reports one (Android, and desktop on Linux). On macOS, iOS and in the browser the platform hides the address, so choose by name. Tap **Scan again** if the device is not listed. In a browser, **Choose device** opens the browser's own list.
-2. A link that names a device by address shows that address and **Connect** and **Cancel** buttons first. Compare the address with the one on the device, then tap **Connect**. Where the platform does not report addresses, the link can't be used: the screen says so and you choose the device yourself.
-3. Tap **Scan for networks**, then pick a network from **Available networks**, or turn on **Hidden network** and type the name into **Network name (SSID)**.
-4. Enter the **Password** and tap **Apply**.
-When the device joins the network, the screen shows **Device Connected** with its **IP Address** (**IP unavailable** when it didn't report one), and a **Complete Device Setup** card with the default sign-in and an **Open SSH Client** button. 請透過 SSH 登入以變更預設的使用者名稱與密碼。
+1. 開啟此畫面並等待，應用程式會透過藍牙搜尋；然後點選清單中的您的裝置。每一列會顯示裝置名稱與訊號強度，若平台有回報，也會顯示其藍牙位址（Android，以及 Linux 上的電腦版）。在 macOS、iOS 與瀏覽器中，平台會隱藏位址，因此請依名稱選擇。若清單中沒有您的裝置，請點選 **重新掃描**。在瀏覽器中，**選擇裝置** 會開啟瀏覽器自己的清單。
+2. 若連結以位址指定裝置，畫面會先顯示該位址，以及 **連線** 與 **取消** 按鈕。請將此位址與裝置上的位址比對，然後點選 **連線**。若平台不回報位址，該連結便無法使用：畫面會說明這一點，您需要自行選擇裝置。
+3. 點選 **掃描網路**，然後從 **可用的網路** 中選擇一個網路，或開啟 **隱藏網路** 並在 **網路名稱（SSID）** 中輸入名稱。
+4. 輸入 **密碼**，然後點選 **套用**。
+裝置加入網路後，畫面會顯示 **裝置已連線** 及其 **IP 位址**（若裝置未回報位址，則顯示 **無法取得 IP**），並出現 **完成裝置設定** 卡片，其中有預設登入資訊與 **開啟 SSH 用戶端** 按鈕。若要變更預設的使用者名稱與密碼，請透過 SSH 登入。
 
-If the scan reports **No networks found** or fails outright, move the phone closer to the device and scan again. If **Failed to apply Wi-Fi configuration** comes back, check the password and try again.
+如果掃描顯示 **找不到網路**，或完全失敗，請將手機靠近裝置後重新掃描。如果出現 **套用 Wi-Fi 設定失敗**，請檢查密碼後再試一次。
 
-## After Your First Connection
+## 首次連線之後
 
-Being connected is not the same as being able to transmit.
+連上節點，並不代表您可以發送訊號。
 
-A node leaves the factory with no LoRa region set, and it does not transmit until you set one. The first time you connect such a node, the app opens a guided setup, and the **Connect** tab shows a **Set your region** card that reopens it. The setup opens on an introduction (**Next**, or **Not now** to leave) and takes you through four choices before a summary:
+出廠時的節點沒有設定 LoRa 區域，在您設定之前不會發送任何訊號。您第一次連上這類節點時，應用程式會開啟引導式設定，而 **連線** 頁籤會顯示一張 **設定您的區域** 卡片，可重新開啟它。設定會先顯示介紹畫面（點選 **下一步**，或點選 **暫不** 離開），接著帶您完成四項選擇，然後顯示摘要：
 
-1. **Region.** Search the list for the region you are in. The app suggests the one that matches your language and region settings; confirm it or pick another. **Next** stays unavailable until a region is chosen.
-2. **Preset.** The modem preset sets the range and speed of the mesh, and everyone on a mesh uses the same one. **Save** writes the region and the preset together. On firmware older than 2.8 the node restarts after saving, and the setup continues once it reconnects.
-3. **Name.** Enter the names other people see in their node lists and on their maps. On firmware that offers it, the page also has a **Status Message**. **Save** writes the names, and **Skip** moves on without saving. Licensed operators skip this page.
-4. **Nearby meshes.** On a node with the [Mesh Beacon](discovery#mesh-beacon) module, turn on **Listen for beacons** to keep invitations from nearby meshes, then tap **Join** or **Add channel** on one you have heard.
+1. **區域。** 在清單中搜尋您所在的區域。應用程式會依您的語言與區域設定建議一個區域；確認即可，或改選其他區域。在選定區域之前，**下一步** 都會呈現無法使用的狀態。
+2. **預設值。** 數據機預設值決定 mesh 的範圍與速度，同一個 mesh 上的所有人都必須使用相同的預設值。點選 **儲存** 會同時寫入區域與預設值。在 2.8 以前的韌體上，儲存後節點會重新啟動，設定會在重新連線後繼續。
+3. **名稱。** 輸入其他人在節點清單與地圖上看到的名稱。若韌體有提供，此頁也會有 **狀態訊息**。點選 **儲存** 會寫入名稱，點選 **略過** 則不儲存而直接前往下一步。持有業餘無線電執照的人可以略過此頁。
+4. **附近的 mesh。** 若節點具備 [Mesh 信標](discovery#mesh-beacon)模組，請開啟 **監聽信標**，以接收附近 mesh 發出的邀請，然後對您聽到的某個 mesh 點選 **加入** 或 **新增頻道**。
 
-The setup writes only to the node you are connected to, and only while that connection holds. If you close the setup, the app doesn't open it for that node again on its own. Once the region is set, the card reads **Edit radio settings**. The **Settings** screen has a row for your own node that reads **Set up radio** until the region is set and **Edit radio settings** after.
+設定只會寫入您目前連線的節點，而且只在該連線保持期間進行。若您關閉設定，應用程式不會自行再次為該節點開啟它。區域設定完成後，此卡片就不再顯示。**設定** 畫面中有一列您自己的節點，在區域設定完成前會顯示 **設定無線電**，完成後則顯示 **編輯無線電設定**。
 
-Once the region is set, the tab also warns you if the node is receive-only: a **Transmit is disabled** card, reading "This device can receive but will not send anything over LoRa." Tap it to open the LoRa screen and turn **Transmit Enabled** back on. An unset region already stops the node transmitting, so the app names that first and holds the transmit card back until you have set a region.
+區域設定完成後，若節點只能接收，頁籤也會發出警告：會出現 **發送已停用** 卡片，內容為「此裝置可以接收，但不會透過 LoRa 發送任何東西。」點選它即可開啟 LoRa 畫面，並重新開啟 **允許發送**。尚未設定區域本身就會讓節點停止發送，因此應用程式會先說明這一點，並在您設定區域之前，暫不顯示發送卡片。
 
-These cards appear only for the node you are connected to when it is not in managed mode and its settings are writable.
+這些卡片只會出現在您目前連線的節點上，而且該節點不在受管模式、其設定可以寫入時。
 
-For more information, see [Settings — Radio & User](settings-radio-user#lora-config).
+更多資訊，請參閱[設定 — 無線電與使用者](settings-radio-user#lora-config)。
 
-### Transparent mode
+### 透明模式
 
-A node in transparent mode is the radio for another program, such as meshtasticd. It passes raw LoRa frames to that program and does nothing else, so messaging, positions, node updates and remote admin do not work from the app.
+處於透明模式的節點，是另一個程式（例如 meshtasticd）的無線電。它會將原始 LoRa 封包轉交給該程式，除此之外不做任何事，因此應用程式中的訊息、位置、節點更新與遠端管理都無法使用。
 
-When you connect to a node that has transparent mode on, the app shows a notice with two choices:
+連線到已開啟透明模式的節點時，應用程式會顯示一則通知，並提供兩個選擇：
 
-- **Turn off** clears transparent mode and leaves every other LoRa setting as it was. This stops any host that is using the node as its radio. The app reports success once the node confirms the setting is off. If the node still reports it on, or does not answer, the notice says so and offers **Retry**.
-- **Leave on** closes the notice. A **Transparent mode is on** card stays on the **Connections** tab for the rest of the connection; tap it to open the notice again. The notice also returns the next time you connect to the node.
+- **關閉** 會清除透明模式，並保留其他所有 LoRa 設定不變。這會停止任何將節點當作無線電使用的主機。節點確認設定已關閉後，應用程式會回報成功。若節點仍回報已開啟，或沒有回應，通知會說明此情況，並提供 **重試**。
+- **保持開啟** 會關閉通知。在整個連線期間，**連線** 頁籤上會保留一張 **透明模式已開啟** 卡片；點選它即可再次開啟通知。下次連線到該節點時，通知也會再次出現。
 
-While transparent mode is on, the message composer is replaced by a line saying that sending is off, and a resend or a reaction is refused with the same reason. A reply typed into a message notification is refused too, and a notification says why.
+透明模式開啟時，訊息輸入框會被一行說明「發送已關閉」的文字取代，重新發送或回應表情符號的操作也會以相同原因被拒絕。在訊息通知中輸入的回覆也會被拒絕，通知會說明原因。
 
-You can also change the setting on **Settings → LoRa**, on the **Advanced** card, for the node you are connected to. Turning it off there is confirmed the same way: the notice reads the setting back and reports the result. Turning it on is confirmed too: the save finishes once the node reports transparent mode on. Firmware that does not support transparent mode ignores the setting, and the save then says so.
+您也可以在 **設定 → LoRa** 的 **進階** 卡片中，為您目前連線的節點更改此設定。在那裡關閉它，同樣會有確認：通知會讀回設定值並回報結果。開啟它也會有確認：只有在節點回報透明模式已開啟後，儲存才會完成。不支援透明模式的韌體會忽略此設定，此時儲存會說明這一點。
 
-## Live Update
+## 自適應通知
 
-On Android 16 and newer, the **Connect** tab has a **Live Update** row while you are connected. It puts one thing you choose in the status bar and in the MT_SW notification in the notification shade; nothing changes inside the app:
+在 Android 16 及更新的版本上，**設定** 中在資訊區段正上方（就在應用程式的通知管理旁邊）有一列 **自適應通知**。它會將您選擇的一項內容放在狀態列與服務通知中：
 
-- **Mesh status:** the connection, how many nodes are online, your unread messages and your node's battery. The status bar shows the nodes online, such as `5/12`.
-- **Track a node:** one node's battery, signal, when it was last heard, its hops and its distance from your node. The status bar shows its battery, or how long ago it was heard when it reports no battery. Pick the node from a list with favorites first, then the most recently heard, or search it by name.
+- **mesh 狀態：** 關於您的節點的一切：連線狀態、上線的節點數、未讀訊息、電量、執行時間、頻道負載與空中時間、流量（已發送、已接收、錯誤、重複、已中繼）、雜訊程度，以及硬體負載：處理器（CPU）、RAM、快閃記憶體、PSRAM，以及 Wi-Fi 訊號強度（以節點所回報的為準）。狀態列會顯示上線的節點數，例如 `5/12`。
+- **追蹤節點：** 所選節點的電量、訊號、角色、頻道負載與空中時間、流量，以及處理器與記憶體負載（即該節點最後發送的內容）、最後一次聽到它的時間、它的跳數，以及它與您的節點之間的距離。若節點有回報電量，狀態列會顯示其電量；若沒有回報，則顯示距離上次聽到它已過多久。從清單中選擇節點，清單會先顯示我的最愛，然後是最近聽到的節點，您也可以依名稱搜尋。
 
-Tap the row to start one or switch to the other. Only one runs at a time, and it is off until you start it. On a node's details, **Track in Live Update** starts tracking that node directly.
+點選此列即可啟動、切換為另一種模式，或停止。同一時間只會執行一種，且在您啟動之前是關閉的。在節點的詳細資料中，**在自適應通知中追蹤** 會直接開始追蹤該節點。
 
-While one runs, the row says what it shows and has a **Stop** button, and the notification itself has a **Stop Live Update** action. Either ends it and leaves the radio connected; the notification goes back to its usual connection state and mesh statistics.
+執行期間，此列會說明它顯示的內容，並帶有 **停止** 按鈕；服務通知本身也有 **停止自適應通知** 動作。兩者都會結束它，並讓無線電保持連線；通知會回到一般的連線狀態與 mesh 統計資料。
 
-A dropped link keeps it running and shows the connection state until the node is back. Disconnecting, switching nodes, or deleting or ignoring the tracked node stops it. If the row says Live Updates are turned off for MT_SW, Android shows it as an ordinary notification until you allow them in system settings.
+連線中斷時，它會繼續執行，並顯示連線狀態，直到節點恢復為止。中斷連線、切換節點，或刪除或忽略被追蹤的節點，都會停止它。若此列顯示自適應通知已被應用程式關閉，Android 會將它顯示為一般通知，直到您在系統設定中允許為止。
 
 ## 重新連線行為
 
-The app reconnects to the last selected node on startup. You can switch transports from the **Connect** tab at any time.
+應用程式會在啟動時重新連線到上次選擇的節點。您隨時可以從 **連線** 頁籤切換傳輸方式。
 
-A node serves one WebSocket connection at a time. When another app takes it ("Another app took this radio's WebSocket connection"), or the node closes it over a message that was too large, the app does not reconnect on its own, even when the network comes back. Connect again from the **Connect** tab to take it back.
+節點一次只能提供一個 WebSocket 連線。當其他應用程式搶走它（「另一個應用程式已取得此無線電的 WebSocket 連線」），或節點因訊息過大而將其關閉時，即使網路恢復，應用程式也不會自行重新連線。請從 **連線** 頁籤再次連線，以重新取得連線。
 
-To disconnect, tap the disconnect button on the **Connect** tab:
+若要中斷連線，請點選 **連線** 頁籤上的中斷連線按鈕：
 
-![Disconnect from the node](../../assets/screenshots/connections_disconnect.png)
+![中斷與節點的連線](../../assets/screenshots/connections_disconnect.png)
 
-## Quick Settings Tile
+## 快速設定磚
 
-On Android you can add a **MT_SW** tile to Quick Settings: pull down the notification shade, tap the edit (pencil) button, and drag the tile into place.
+在 Android 上，您可以將 **MT_SW_APP** 磚加入快速設定：下拉通知面板，點選編輯（鉛筆）按鈕，然後將磚拖曳到定位。
 
-- **Connected** - the tile is on and shows your node's short name. Tap it to disconnect, the same as the disconnect button on the **Connect** tab.
-- **Connecting** - the tile is on and reads "Connecting". Tap it to cancel.
-- **Disconnected** or **Device sleeping** - the tile is off. Tap it to reconnect to the node you last selected.
-- **No device selected** - tap the tile to open the **Connect** tab and pick a node.
+- **已連線** - 磚已開啟，並顯示您節點的短名稱。點選它即可中斷連線，效果與 **連線** 頁籤上的中斷連線按鈕相同。
+- **連線中** - 磚已開啟，並顯示「連線中」。點選它即可取消。
+- **已中斷連線** 或 **裝置休眠中** - 磚已關閉。點選它即可重新連線到您上次選擇的節點。
+- **尚未選擇裝置** - 點選磚即可開啟 **連線** 頁籤，並選擇一個節點。
 
-Disconnecting forgets the selected node, so after a disconnect the tile opens the **Connect** tab. If Android does not let the app reconnect in the background, the tile opens the app instead and the connection starts from there. On a locked phone the tile asks you to unlock first.
+中斷連線會忘記所選的節點，因此中斷後，磚會開啟 **連線** 頁籤。若 Android 不允許應用程式在背景重新連線，磚會改為開啟應用程式，連線會從那裡開始。若手機已鎖定，磚會要求您先解鎖。
 
-## 桌面版連線
+## 電腦版連線
 
-在桌面版（Linux／macOS／Windows）上，應用程式支援：
+在電腦版（Linux/macOS/Windows）上，應用程式支援：
+- **藍牙（BLE）** — 透過 Kable 程式庫；可在 macOS、Linux 與 Windows 上使用
+- **USB 序列埠** — 主要的有線連線方式
+- **TCP/IP** — 用於透過網路連線的節點，或使用 `ws://` 網址的 [WebSocket](#websocket)
 
-- 藍牙（BLE）—— 透過 Kable 函式庫；支援 macOS、Linux 及 Windows
-- USB 序列埠 — 主要的有線連線方式
-- **TCP/IP** — for network-connected nodes, or [WebSocket](#websocket) with a `ws://` URL
+各平台的細節與鍵盤快捷鍵，請參閱[電腦版應用程式](desktop)。
 
-請參閱〔桌面版應用程式〕(desktop) 以了解各平台的詳細說明與鍵盤快速鍵。
+## 網頁版連線
 
-## Web Connections
+網頁版應用程式透過瀏覽器自己的藍牙與序列埠 API 連接無線電，並透過網路上的 [WebSocket](#websocket) 連線，因此可用的功能取決於瀏覽器：
 
-The web app reaches a radio through the browser's own Bluetooth and serial APIs, and over [WebSocket](#websocket) on the network, so what it offers depends on the browser:
+| 傳輸方式 | 可用的瀏覽器 |
+|---|---|
+| 藍牙 | Windows、macOS、ChromeOS 與 Android 上的 Chrome、Edge 與 Opera。Linux 上的 Chrome 需要 `chrome://flags/#enable-experimental-web-platform-features`。 |
+| USB 序列埠 | 電腦上的 Chrome、Edge 與 Opera。 |
+| 網路 | 所有瀏覽器，連到提供 WebSocket 手機 API 的節點。瀏覽器無法開啟連接埠 `4403` 的 TCP 連線。 |
 
-| Transport  | Works in                                                                                                                                                                           |
-| ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 藍牙         | Chrome, Edge and Opera on Windows, macOS, ChromeOS and Android. Chrome on Linux needs `chrome://flags/#enable-experimental-web-platform-features`. |
-| USB serial | Chrome, Edge and Opera on a computer.                                                                                                                              |
-| 網路         | Every browser, to a node that serves the WebSocket phone API. A browser cannot open the TCP connection on port `4403`.                             |
+選擇器只會顯示此瀏覽器支援的傳輸方式；卡片會說明缺少什麼，以及哪些瀏覽器支援。Firefox 與 Safari 既沒有藍牙也沒有序列埠，因此只提供 **網路**。
 
-The selector shows only the transports this browser has, and a card names what is missing and which browsers have it. Firefox and Safari have neither Bluetooth nor serial, so they offer only **Network**.
-
-- **Bluetooth:** **Scan for Bluetooth devices** opens the browser's device chooser. Picking a node there is the selection, and the app connects at once. A node that needs pairing makes the system ask for its PIN, the one on the node's screen or its fixed PIN.
-- **USB serial:** the browser lists only the ports you have allowed this site to use, so a plugged-in node does not appear on its own. **Add serial device…** opens the browser's port chooser, filtered to the USB serial chips and boards MT_SW nodes use, and connects to the port you pick. **Show all serial ports…** opens it unfiltered. A known board shows by name, such as RAK4631, and other ports by their chip or USB ID.
-- **Network:** **Add device manually…** takes a `ws://` or `wss://` URL, or a bare host. A bare host on port `443` or `9443`, the ports firmware serves TLS on, connects with `wss://`, and on port `80` with `ws://`; on any other port it uses `wss://` when the page itself was opened over `https://` and `ws://` otherwise. On meshtasticd use port `9443`: its plain `HTTPPort` listens only on the node itself unless `HTTPBindAll` is set. An IPv6 address goes in brackets, such as `[fd00::1]`. There is no network scan in a browser. A `wss://` address needs the node's certificate accepted first: open `https://` and the node's address and port in a tab, such as `https://192.168.1.50:9443`, and accept the warning. Chrome asks to allow local network access the first time a page opened over `https://` reaches a node; some browsers block a `ws://` address from such a page, so use `wss://` there. A browser does not tell the page why a WebSocket failed, so the app's message lists what to check for the address it tried.
+- **藍牙：** **掃描藍牙裝置** 會開啟瀏覽器的裝置選擇器。在那裡選擇節點即為選定，應用程式會立即連線。若節點需要配對，系統會要求輸入 PIN 碼，也就是節點螢幕上的 PIN 碼或其固定 PIN 碼。
+- **USB 序列埠：** 瀏覽器只會列出您允許此網站使用的連接埠，因此插上的節點不會自動出現。**新增序列埠裝置…** 會開啟瀏覽器的連接埠選擇器，並篩選出 mesh 節點所使用的 USB 序列晶片與開發板，連到您選擇的連接埠。**顯示所有序列埠…** 則會開啟不經篩選的選擇器。已知的開發板會以名稱顯示，例如 RAK4631；其他連接埠則以晶片或 USB ID 顯示。
+- **網路：** **手動新增裝置…** 接受 `ws://` 或 `wss://` 網址，或單純的主機名稱。單純的主機名稱若使用連接埠 `443` 或 `9443`（韌體提供 TLS 的連接埠），會以 `wss://` 連線；若使用連接埠 `80`，則以 `ws://` 連線；使用其他連接埠時，若頁面本身是以 `https://` 開啟，就使用 `wss://`，否則使用 `ws://`。在 meshtasticd 上請使用連接埠 `9443`：其一般的 `HTTPPort` 只會在節點本身上監聽，除非設定了 `HTTPBindAll`。IPv6 位址需要放在方括號中，例如 `[fd00::1]`。瀏覽器中沒有網路掃描功能。`wss://` 位址需要先接受節點的憑證：請在分頁中開啟 `https://` 加上節點的位址與連接埠，例如 `https://192.168.1.50:9443`，然後接受警告。當以 `https://` 開啟的頁面第一次連到節點時，Chrome 會詢問是否允許存取本地網路；某些瀏覽器會阻擋此類頁面連到 `ws://` 位址，因此在這種情況下請使用 `wss://`。瀏覽器不會告訴頁面 WebSocket 失敗的原因，因此應用程式的訊息會列出您所嘗試位址的檢查項目。
 
 ## 相關主題
 
-- 〔快速入門〕(onboarding) — 首次啟動的設定與權限
-- [Settings — Radio & User](settings-radio-user) — Bluetooth, region, and network configuration
-- [Messages & Channels](messages-and-channels) — send your first message once the node is connected
-- [Nodes](nodes) — see who else is on your mesh
-- 〔桌面版應用程式〕(desktop) — 桌面版連線詳細說明
-- [Supported devices](https://meshtastic.org/docs/hardware/devices) — full list of compatible nodes on meshtastic.org
+- [開始使用](onboarding) — 首次啟動的設定與權限
+- [設定 — 無線電與使用者](settings-radio-user) — 藍牙、區域與網路設定
+- [訊息與頻道](messages-and-channels) — 節點連線後，發送您的第一則訊息
+- [節點](nodes) — 查看 mesh 上還有誰
+- [電腦版應用程式](desktop) — 電腦版專屬的連線細節
+- [支援的裝置](https://meshtastic.org/docs/hardware/devices) — meshtastic.org 上相容節點的完整清單

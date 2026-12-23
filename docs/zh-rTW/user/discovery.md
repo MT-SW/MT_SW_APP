@@ -1,138 +1,138 @@
 ---
-title: Local Mesh Discovery
+title: 本機網狀網路探索
 parent: 使用者指南
 nav_order: 12
-last_updated: 2026-12-03
+last_updated: 2026-11-20
 description: Explore your mesh network — the Local Mesh Discovery scanner, traceroute paths, neighbor maps, and node discovery tools.
 aliases:
   - discovery
   - local-mesh-discovery
-  - mesh-探索
-  - 本地-探索
-  - 網路-掃描
+  - mesh-discovery
+  - local-discovery
+  - network-scan
   - traceroute
-  - 鄰居資訊
+  - neighbor-info
 ---
 
-# Local Mesh Discovery
+# 本機網狀網路探索
 
-探索工具可協助您了解 mesh 網路的連線方式——哪些節點彼此可以收到訊號、訊息所經過的路徑，以及哪裡存在瓶頸或訊號薄弱的連結。
+探索工具可協助您了解網狀網路如何連接 — 哪些節點能互相聽到、訊息走過哪些路徑，以及哪裡有瓶頸或薄弱的鏈路。
 
-The app offers two complementary approaches:
+本應用程式提供兩種互補的方式：
 
-- **Local Mesh Discovery (Scanner)** — an automated mode that cycles your connected node through different LoRa presets, listens on each, and ranks which preset performs best at your location.
-- **Manual exploration** — traceroute, Neighbor Info, and the node list, which you can use at any time to investigate specific paths and topology.
+- **本機網狀網路探索（掃描器）** — 一種自動模式，會讓已連線的節點輪流切換到不同的 LoRa 預設值，在每個預設值上監聽，並排出在您所在位置表現最佳的預設值。
+- **手動探索** — 路由追蹤、鄰居資訊與節點清單，您隨時都可以使用，以調查特定路徑與拓撲。
 
-## Local Mesh Discovery (Scanner)
+## 本機網狀網路探索（掃描器）
 
-Local Mesh Discovery is a dedicated scanning mode that helps you find the best LoRa modem preset for your location and see which nodes are active on each preset. It cycles your connected node through one or more presets you choose, dwells on each one — listens for a set time — to collect packets, then analyzes and ranks the results.
+本機網狀網路探索是專用的掃描模式，可協助您為所在位置找出最佳的 LoRa 數據機預設值，並查看每個預設值上有哪些節點活躍。它會讓已連線的節點輪流切換到您選擇的一個或多個預設值，在每個預設值上停留 — 即監聽一段設定好的時間 — 以收集封包，然後分析並排列結果。
 
-Connect your node, then open **Settings → Advanced → Local Mesh Discovery**. On Android the **Advanced** section appears only for a locally connected node, never over remote admin, and stays grayed out until the app has finished reading the node's configuration. On a managed device its entries are disabled, except **Debug Panel**, which reads app-local logs and stays available. On desktop, Local Mesh Discovery has its own entry on the Settings screen, with no such gate.
+連接您的節點，然後開啟 **設定 → 進階 → 本機網狀網路探索**。在 Android 上，**進階** 區段只會在本機連線的節點上出現，遠端管理時從不出現，並且在應用程式讀取完節點設定之前保持灰色不可用。在受管理的裝置上，其項目會被停用，但 **除錯面板** 除外，因為它只讀取應用程式本機的日誌，因此仍可使用。在電腦上，本機網狀網路探索在設定畫面上有自己的項目，沒有這些限制。
 
-Discovery changes your node's LoRa settings while it scans, then restores your original configuration when it finishes.
+探索在掃描期間會變更節點的 LoRa 設定，並在掃描完成後還原您原本的設定。
 
-Each preset is scanned on the public mesh: the default frequency slot for that preset, decoded with the default public channel. If your node uses a custom frequency slot, the scan uses the default slot and puts your slot back when it finishes. If your primary channel has a custom name or key, the scan switches it to the default public channel before the first preset change and restores your channel when the scan ends, whether it completes, you stop it, or it fails. Channel changes don't reboot the node, so this happens at once at the start and end of the scan.
+每個預設值都在公開網狀網路上掃描：即該預設值的預設頻率槽，並以預設的公開頻道解碼。若您的節點使用自訂頻率槽，掃描會使用預設槽，並在結束時還原您的頻率槽。若您的主要頻道有自訂名稱或金鑰，掃描會在第一次切換預設值之前，先切換到預設的公開頻道，並在掃描結束時還原您的頻道，無論掃描是完成、被您停止，還是失敗。變更頻道不會重新啟動節點，因此這會在掃描開始與結束時立即發生。
 
-### Setting up a scan
+### 設定掃描
 
-Before starting, configure these controls:
+開始之前，請設定以下控制項：
 
-| Control               | 描述說明                                                                                                                                                                                                                                                     |
-| --------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **LoRa Presets**      | Select one or more presets to scan. Discovery dwells on each selected preset in turn.                                                                                                                                    |
-| **Dwell Time**        | Time to listen on each preset. Choose from 1, 5, 15, 30, 45, 60, 90, 120, or 180 minutes. Longer dwell times collect more packets and give a clearer picture, but take longer.                           |
-| **Keep screen awake** | Keeps the display on for the scan. The scan itself holds a CPU wake lock for its whole run and posts a **Scanning LoRa presets…** notification, so it keeps collecting with the screen off or the app in the background. |
+| 控制項 | 說明 |
+|---------|-------------|
+| **LoRa 預設值** | 選擇一個或多個要掃描的預設值。探索會依序在每個已選取的預設值上停留。 |
+| **停留時間** | 在每個預設值上監聽的時間。可從 1、5、15、30、45、60、90、120 或 180 分鐘中選擇。停留時間越長收集的封包越多，畫面也越清楚，但耗時也越長。 |
+| **保持螢幕喚醒** | 掃描期間保持螢幕亮著。掃描本身在整個執行期間都會持有 CPU 喚醒鎖，並發出 **正在掃描 LoRa 預設值…** 通知，因此即使螢幕關閉或應用程式在背景，它也會持續收集資料。 |
 
-The **Start Scan** button stays disabled — with an explanation of why — until the scan can run. Common reasons it's disabled:
+在掃描能夠執行之前，**開始掃描** 按鈕會保持停用，並附上停用原因。常見的停用原因如下：
 
-- The node is **not connected**.
-- **No presets** have been selected to scan.
-- The selected preset uses **2.4 GHz**, which your hardware doesn't support.
+- 節點 **未連線**。
+- **沒有選取任何預設值** 可供掃描。
+- 所選的預設值使用 **2.4 GHz**，而您的硬體不支援。
 
-### Live progress
+### 即時進度
 
-While a scan runs, Discovery shows its current stage:
+掃描執行期間，探索會顯示目前的階段：
 
-| Stage                                                                  | What's happening                                                                                                                                                                                                                  |
-| ---------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Preparing scan**                                                     | Saving your current LoRa configuration and primary channel and getting ready to scan.                                                                                                                             |
-| **Shifting to \<preset\>**                  | Switching the node to the next preset to test.                                                                                                                                                                    |
-| **Reconnecting on \<preset\>**              | Re-establishing the connection after the preset change.                                                                                                                                                           |
-| **Dwelling on \<preset\>**                  | Listening on the current preset to collect packets, with a countdown to the next step.                                                                                                                            |
-| **Analyzing results**                                                  | Processing the collected packets and ranking the presets.                                                                                                                                                         |
-| **Restoring home preset**                                              | Putting your original LoRa configuration back.                                                                                                                                                                    |
-| **Cancelling scan**                                                    | You tapped **Stop Scan**; partial results are saved before the original preset is restored.                                                                                                                       |
-| **Scan failed: \<reason\>** | The scan could not continue — most often the node didn't come back within a minute of a preset change. The results collected so far are saved, and the original preset is restored automatically. |
+| 階段 | 正在發生的事 |
+|-------|------------------|
+| **準備掃描** | 儲存您目前的 LoRa 設定與主要頻道，並準備開始掃描。 |
+| **切換到 \<預設值\>** | 將節點切換到下一個要測試的預設值。 |
+| **在 \<預設值\> 上重新連線** | 在預設值變更後重新建立連線。 |
+| **在 \<預設值\> 上停留** | 在目前的預設值上監聽以收集封包，並附上距離下一步的倒數計時。 |
+| **分析結果** | 處理收集到的封包，並為各預設值排名。 |
+| **還原原始預設值** | 將您原本的 LoRa 設定還原。 |
+| **取消掃描** | 您點選了 **停止掃描**；在還原原始預設值之前，會先儲存部分結果。 |
+| **掃描失敗：\<原因\>** | 掃描無法繼續 — 最常見的原因是預設值變更後，節點未能在一分鐘內恢復連線。目前已收集的結果會被儲存，原始預設值會自動還原。 |
 
-![Dwell countdown showing time remaining on the current preset](../../assets/screenshots/discovery_dwell_progress.png)
+![顯示目前預設值剩餘時間的停留倒數](../../assets/screenshots/discovery_dwell_progress.png)
 
-If a scan is interrupted — the app is closed, or the node goes away — the app restores your original preset and primary channel the next time it reconnects to that node, and tells you it has done so. Reconnect the same node to let that happen; until you do, the node stays on whichever preset and channel the scan left it on.
+若掃描被中斷 — 應用程式被關閉，或節點離開 — 應用程式會在下次重新連線該節點時還原您原本的預設值與主要頻道，並告知您已完成還原。請重新連線同一個節點，讓還原得以進行；在您這樣做之前，節點會保持在掃描留下的預設值與頻道上。
 
-### Reading the results
+### 閱讀結果
 
-When the scan completes, Discovery presents a per-preset result card for each preset it tested, plus an overall summary.
+掃描完成時，探索會為它測試過的每個預設值顯示一張各預設值的結果卡片，並附上整體摘要。
 
-![Per-preset result card with ranking and collected metrics](../../assets/screenshots/discovery_preset_result.png)
+![含排名與收集指標的各預設值結果卡片](../../assets/screenshots/discovery_preset_result.png)
 
-Metrics include:
+指標包括：
 
-| 公制（公里/公尺）                                | What it tells you                                                                              |
-| ---------------------------------------- | ---------------------------------------------------------------------------------------------- |
-| RF health                                | Overall quality of the radio environment on that preset.                       |
-| 頻道使用率                                    | How busy the airwaves were during the dwell.                                   |
-| Airtime                                  | Transmission time observed.                                                    |
-| Direct vs. relayed nodes | How many mesh nodes were heard directly versus via a relay.                    |
-| Bad / duplicate packets                  | Counts of corrupt and repeated packets, indicating congestion or interference. |
+| 指標 | 代表的意義 |
+|--------|-------------------|
+| RF 健康度 | 該預設值上無線電環境的整體品質。 |
+| 頻道使用率 | 停留期間空中傳輸有多忙碌。 |
+| 空中時間 | 觀察到的傳輸時間。 |
+| 直接與中繼節點 | 直接聽到的網狀節點數，與透過中繼聽到的節點數。 |
+| 錯誤／重複封包 | 損壞與重複封包的數量，顯示擁塞或干擾的情況。 |
 
-Additional features available from the results:
+結果中還提供以下功能：
 
-- **Scan History** — saved sessions you can revisit; view or delete past scans.
-- **Discovery Map** — a map of the nodes found during the scan.
-- **Report export** — export a report as a PDF on Android, or as text on other platforms.
+- **掃描歷史** — 已儲存的工作階段，可重新查看；可檢視或刪除過去的掃描。
+- **探索地圖** — 掃描期間找到的節點所在地圖。
+- **報告匯出** — 在 Android 上將報告匯出為 PDF，在其他平台上則匯出為文字。
 
-On **Google Play** builds, Discovery can generate an on-device AI summary (Gemini Nano) of your results. FOSS builds always use the algorithmic summary, because that flavor leaves out the proprietary ML Kit dependency, so every build gives a readable interpretation of the scan.
+在 **Google Play** 版本中，探索可以在裝置上以 AI（Gemini Nano）為您的結果產生摘要。FOSS 版本一律使用演算法摘要，因為該版本不含專有的 ML Kit 相依套件，因此每個版本都能提供易讀的掃描解讀。
 
-## Mesh Beacon
+## 網狀信標
 
-Mesh Beacon lets nodes invite others to join their mesh. A beaconing node periodically broadcasts an invitation — optionally advertising a channel, region, and modem preset — that nearby nodes can hear even before they share a configuration.
+網狀信標讓節點邀請其他節點加入它們的網狀網路。發出信標的節點會定期廣播一則邀請，可選擇同時宣傳頻道、區域與數據機預設值，即使附近的節點尚未共用任何設定，也能聽到。
 
-Configure it under **Settings → Module configuration → Mesh Beacon**. The entry appears only on nodes running firmware 2.8.0 or newer. A read-only **Region** row at the top of the screen shows the region the beacon advertises: that region, and the preset, are always the ones the node itself uses, so a beacon can't invite anyone onto settings your node isn't running.
+在 **設定 → 模組設定 → 網狀信標** 下進行設定。此項目只會出現在執行韌體 2.8.0 或更新版本的節點上。畫面頂部有一個唯讀的 **區域** 列，顯示信標宣傳的區域：該區域與預設值一律為節點自身所使用的，因此信標無法邀請任何人加入您的節點並未執行的設定。
 
-- **Listen for beacons** — receive invitations broadcast by other nodes.
-- **Broadcast a beacon** — periodically advertise this mesh to nearby nodes, with an optional **Message** of up to 60 bytes, a **Broadcast interval** picked from fixed intervals between 1 hour and 72 hours, and an **Offered channel** chosen from your node's own channels. The offered channel is required, and defaults to your primary channel. Over remote admin the picker offers the primary channel only.
-- **Broadcast targets** — where the beacon actually transmits. The list always holds at least one row: the first is the beacon's own transmission, not an extra. Each row picks a **Channel** and a **Transmit preset**. **Add target** appends a row, and **Remove target** deletes one — removing the last row replaces it with a fresh default rather than emptying the list.
+- **監聽信標** — 接收其他節點廣播的邀請。
+- **廣播信標** — 定期向附近的節點宣傳此網狀網路，可選擇附上最多 60 位元組的 **訊息**，從 1 小時到 72 小時之間的固定間隔中選擇 **廣播間隔**，並從您節點自身的頻道中選擇 **提供的頻道**。提供的頻道為必填，預設為您的主要頻道。透過遠端管理時，選擇器只提供主要頻道。
+- **廣播目標** — 信標實際發送的位置。此清單一律至少有一列：第一列就是信標自身的傳輸，並非額外的項目。每一列都可選擇 **頻道** 與 **發送預設值**。**新增目標** 會附加一列，**移除目標** 則會刪除一列 — 移除最後一列時，會以新的預設列取代，而不是讓清單變空。
 
-Two conditions block beacon setup:
+有兩種情況會阻止網狀信標設定：
 
-- **The node has no region set.** The screen shows nothing but _Set your radio's region before setting up a beacon._ Set the region on **Settings → LoRa** first.
-- **The node uses custom LoRa settings.** A beacon advertises a modem preset for others to join, so a node with **Use Preset** turned off has no standard preset to offer. In that state **Broadcast a beacon** can be turned off but not on, and the broadcast settings are read-only. Listening for beacons is unaffected.
+- **節點未設定區域。** 畫面上只會顯示 *設定信標前，請先設定您的無線電區域。* 請先在 **設定 → LoRa** 中設定區域。
+- **節點使用自訂的 LoRa 設定。** 信標會宣傳供他人加入的數據機預設值，因此關閉 **使用預設值** 的節點沒有可提供的標準預設值。在這種狀態下，**廣播信標** 可以關閉但無法開啟，且廣播設定為唯讀。監聽信標不受影響。
 
-Received invitations appear as **Mesh invitations** cards on the Discovery screen. Each card shows the sender's message plus the offered channel, region, preset, and signal quality, with these actions:
+收到的邀請會以 **網狀邀請** 卡片出現在探索畫面上。每張卡片都會顯示寄件者的訊息，以及提供的頻道、區域、預設值與訊號品質，並附有以下動作：
 
-- **Join** — switch to the offered channel and preset (retunes the node and reboots). When the offer matches your current frequency slot, an **Add channel** action adds it without a reboot.
-- **Discover** — seed a Discovery scan with the offered preset so you can survey that mesh before joining (shown only when the beacon offers a preset).
-- **Dismiss** — ignore the invitation.
+- **加入** — 切換到提供的頻道與預設值（會重新調整節點並重新開機）。當提供的內容與您目前的頻率槽相符時，**新增頻道** 動作可在不重新開機的情況下新增該頻道。
+- **探索** — 以提供的預設值為起點啟動探索掃描，讓您在加入之前先勘查該網狀網路（僅在信標提供預設值時顯示）。
+- **忽略** — 忽略此邀請。
 
-Channels advertised by beacons also show up in the scan setup as **Beacon channels** — select one to include it as a scan target.
+信標宣傳的頻道也會在掃描設定中以 **信標頻道** 的形式出現 — 選取一個即可將其納入掃描目標。
 
-An invitation to a mesh your node is already on is suppressed: no card, no notification, and no **Beacon channels** entry. A channel counts as one you already have only when both its name and its key match a channel on your node — the same name with a different key is a different mesh, so that invitation still reaches you.
+若邀請的是您的節點已在其中的網狀網路，則會被抑制：不會出現卡片、不會有通知，也不會出現 **信標頻道** 項目。只有當頻道的名稱與金鑰都與您節點上的某個頻道相符時，才算是您已經擁有的頻道 — 名稱相同但金鑰不同代表是另一個網狀網路，因此該邀請仍會送達您。
 
-## Manual exploration
+## 手動探索
 
-The following tools are available at any time from the node list and node detail screens. Use them to investigate specific paths and build a topology picture, alongside or instead of a full scan.
+以下工具隨時可從節點清單與節點詳細資訊畫面使用。您可以用它們調查特定路徑並建立拓撲概況，可單獨使用，也可取代完整掃描。
 
 ### 路由追蹤
 
-Traceroute reveals the exact path a message takes from your node to any other node on the mesh, which makes it the first tool to reach for when debugging connectivity problems.
+路由追蹤會顯示訊息從您的節點到網狀網路上任何其他節點所走的確切路徑，因此在除錯連線問題時，它是首先應該使用的工具。
 
 #### 執行路由追蹤
 
-1. 前往「節點」，並點選您要追蹤的節點。
-2. On the node detail screen, find **Traceroute** in the **Telemetry** section and tap its request button. Once a result arrives, a second button on the same row opens the traceroute log, where each hop is listed with its signal quality.
+1. 前往 **節點**，點選您要追蹤的節點。
+2. 在節點詳細資訊畫面中，找到 **遙測** 區段中的 **路由追蹤**，然後點選其請求按鈕。結果送達後，同一列的第二個按鈕會開啟路由追蹤日誌，其中列出每一跳及其訊號品質。
 
-#### Reading the results
+#### 閱讀結果
 
-路由追蹤結果的顯示方式如下：
+路由追蹤結果如下所示：
 
 ```text
 Route traced toward destination:
@@ -144,79 +144,79 @@ Route traced toward destination:
 ■ Target Node (TGT1)
 ```
 
-Each `⇊` line between two nodes is one relay hop, and the SNR on that line is the quality of that segment alone. The app colors it against your radio's demodulation floor (its preset's, or its spreading factor's on custom LoRa settings), not a fixed number: green above the floor, yellow within 5.5 dB below it, orange within 7.5 dB, and red beyond that. The floor is −7.5 dB on Short Fast and improves 2.5 dB per spreading-factor step, so it is −17.5 dB on Long Fast — the same SNR reads differently on different presets. See [Signal Meter](signal-meter). A request that also gets a reply adds a second block under **Route traced back to us:**.
+兩個節點之間的每一行 `⇊` 都是一個中繼跳，該行上的 SNR 僅代表該段鏈路的品質。應用程式會依所用預設值的解調門檻為其上色，而非使用固定數值：高於門檻為綠色，低於門檻 5.5 dB 以內為黃色，7.5 dB 以內為橘色，超過則為紅色。在 Short Fast 上門檻為 −7.5 dB，每提升一個擴頻係數級別改善 2.5 dB，因此在 Long Fast 上為 −17.5 dB — 同樣的 SNR 在不同預設值上代表的意義不同。參見 [訊號計](signal-meter)。若請求同時獲得回覆，會在 **路由追蹤回到我們：** 下方加入第二個區塊。
 
-| 判讀重點                                                        | 代表意義                                                           |
-| ----------------------------------------------------------- | -------------------------------------------------------------- |
-| All hops show Good SNR (green)           | 路徑狀況良好 — 訊息可穩定傳送                                               |
-| One hop shows a poor SNR (orange or red) | 訊號薄弱 — 此中繼路段不穩定                                                |
-| 跳躍點過多（4 個以上）                                                | 路徑過長 — 建議調整節點位置以縮短路徑                                           |
-| 重試時走不同路徑                                                    | Mesh is adapting — multiple routes exist, a sign of redundancy |
+| 要留意什麼 | 代表的意義 |
+|------------------|---------------|
+| 所有跳都顯示良好的 SNR（綠色） | 路徑健康 — 訊息可穩定傳送 |
+| 有一跳顯示較差的 SNR（橘色或紅色） | 薄弱鏈路 — 此中繼段很脆弱 |
+| 跳數很多（4 跳以上） | 路徑很長 — 考慮重新放置節點以縮短路徑 |
+| 重試時路徑不同 | 網狀網路正在調整 — 存在多條路由，代表有備援 |
 
-Run traceroute several times over a few minutes, waiting out the 30-second cooldown between requests. If the path changes, your mesh has redundant routes, a sign of a well-connected network. A relay that didn't record itself in the route shows as **Unknown hop**.
+在幾分鐘內多次執行路由追蹤，並等待請求之間 10 秒的冷卻時間結束。若路徑有所變化，代表您的網狀網路有備援路由，是連線良好的網路的跡象。未在路由中記錄自己的中繼會顯示為 **未知跳**。
 
 #### 使用路由追蹤進行疑難排解
 
-- **No Response** — The traceroute got nothing back. The target node may be offline, out of range, or on a different channel. 請確認兩個節點至少共用一個使用相同加密金鑰的頻道。
-- **Rate limited** — Your node refused the request because it sends one traceroute every 30 seconds. The ring on the traceroute button counts down until the next one is allowed.
-- 「路由追蹤逾時」— 路徑可能過長（超過跳躍限制），或某中繼節點發生壅塞。 Try increasing the hop limit in **Settings → LoRa**.
-- **Cannot show traceroute map because the start or destination node has no position information** — The path was traced, but one end has never shared a position.
-- 非對稱路徑 — 從 A → B 的路由追蹤路徑，可能與 B → A 不同。 This is normal — radio propagation isn't always symmetric.
+- **無回應** — 路由追蹤未收到任何回覆。目標節點可能離線、超出範圍，或位於不同的頻道上。請確認兩個節點至少共用一個使用相同加密金鑰的頻道。
+- **已達速率限制** — 您的節點拒絕了此請求，因為它每 10 秒只會發送一次路由追蹤。路由追蹤按鈕上的圓環會倒數計時，直到允許下一次追蹤為止。
+- **路由追蹤逾時** — 路徑可能太長（超過跳數上限），或某個中繼節點正在擁塞。請嘗試在 **設定 → LoRa** 中提高跳數上限。
+- **無法顯示路由追蹤地圖，因為起點或目的地節點沒有位置資訊** — 路徑已被追蹤，但路徑的一端從未分享過位置。
+- **不對稱路徑** — 從 A→B 的路由追蹤可能走與 B→A 不同的路徑。這是正常現象 — 無線電傳播不一定是對稱的。
 
-### 鄰近節點資訊
+### 鄰居資訊
 
-鄰近節點資訊模組可讓每個節點廣播其可直接收到訊號的節點清單（單跳躍）。當多個節點共享各自的鄰近節點清單時，您便可拼湊出整個 mesh 網路的拓撲圖。
+鄰居資訊模組讓每個節點廣播一份它能**直接聽到**（單跳）的節點清單。當多個節點分享各自的鄰居清單時，您就能拼湊出整個網狀網路的拓撲圖。
 
-#### 啟用鄰近節點資訊
+#### 啟用鄰居資訊
 
-1. Navigate to **Settings → Module configuration → Neighbor Info**.
+1. 前往 **設定 → 模組設定 → 鄰居資訊**。
 2. 啟用此模組。
-3. Set **Update Interval**. The app accepts whatever you type; the firmware enforces its own minimum and resets a value below it.
-4. Turn on **Transmit over LoRa**. Without it, your neighbor list goes only to MQTT and to this app, never over the air.
+3. 設定 **更新間隔**。應用程式接受您輸入的任何數值；韌體會套用它自己的最小值，並將低於該值的數字重設。
+4. 開啟 **透過 LoRa 傳輸**。若未開啟，您的鄰居清單只會送到 MQTT 與本應用程式，而不會透過無線電發送。
 
-Once enabled and transmitting over LoRa, your node periodically broadcasts its neighbor list. 其他已啟用鄰近節點資訊的節點也會執行相同動作。
+啟用並透過 LoRa 傳輸後，您的節點會定期廣播其鄰居清單。其他啟用鄰居資訊的節點也會這樣做。
 
-#### Viewing neighbor data
+#### 檢視鄰居資料
 
-- Open a node's detail screen and find **Neighbor Info** in the **Telemetry** section. The row appears once the app has received that node's neighbor list, or while the Neighbor Info module is on for your connected node. Its request button asks the node for a fresh list, and appears only while your connected node has the module on, because firmware drops neighbor info on a node that has it off. Its log button opens the node's [Neighbor Info log](node-metrics#neighbor-info).
-- 每筆鄰近節點記錄會顯示可直接收到訊號的節點及其訊號品質。
-- 結合多個節點的鄰近節點資料，以了解完整的 mesh 網路拓撲。
+- 開啟節點的詳細資訊畫面，找到 **遙測** 區段中的 **鄰居資訊**。當應用程式收到該節點的鄰居清單後，或當您已連線的節點開啟了鄰居資訊模組時，此列會出現。其請求按鈕會要求節點提供新的清單，並且只在您已連線的節點開啟此模組時才會出現，因為韌體會在關閉此模組的節點上捨棄鄰居資訊。其日誌按鈕會開啟該節點的[鄰居資訊日誌](node-metrics#neighbor-info)。
+- 每個鄰居項目都會顯示被直接聽到的節點及其訊號品質。
+- 結合多個節點的鄰居資料，以了解完整的網狀拓撲。
 
-> ℹ️ **Note:** Neighbor Info increases airtime usage because every enabled node periodically broadcasts its neighbor list. The firmware doesn't accept an interval shorter than 14400 seconds (4 hours) for this reason; on busy meshes, leave it at the 21600-second default or raise it further.
+> ℹ️ **注意：** 鄰居資訊會增加空中傳輸時間的使用，因為每個啟用的節點都會定期廣播其鄰居清單。韌體不接受短於 14400 秒（4 小時）的間隔，原因正在於此；在忙碌的網狀網路上，請保留 21600 秒的預設值，或將其調得更長。
 
-### Node list as a discovery tool
+### 節點清單作為探索工具
 
-The node list's filtering and sorting make it a discovery tool of its own.
+節點清單的篩選與排序功能，本身就是一個探索工具。
 
-#### Finding new nodes
+#### 尋找新節點
 
-- 依「最後收到訊號」排序，可將最近有活動的節點顯示於頂部。
-- Enable **Include unknown** to see nodes that have appeared on the mesh but haven't sent user info yet — these are often newly powered-on nodes.
+- 依 **最後聽到** 排序，讓最近活躍的節點排在最上方。
+- 開啟 **包含未知** 以查看已出現在網狀網路上、但尚未發送使用者資訊的節點 — 這些通常是剛開機的新節點。
 
-#### Assessing connectivity
+#### 評估連線能力
 
-- 依「跳躍距離」排序，可區分可直接到達的節點（0 個跳躍點）與需中繼轉送的節點。
-- 依「距離」排序，可找出附近的節點並確認是否可到達。
-- Use **Exclude MQTT** to focus on nodes reachable over LoRa (not via internet bridge).
+- 依 **跳數** 排序，查看哪些節點可以直接連到（0 跳），哪些是經由中繼轉送的。
+- 依 **距離** 排序，找出附近的節點並確認它們可以連到。
+- 使用 **排除 MQTT**，專注於可透過 LoRa 連到的節點（而非經由網際網路橋接）。
 
-#### Infrastructure audit
+#### 基礎設施稽核
 
-- Disable **Exclude infrastructure** to see Router, Router Late, and Client Base nodes.
-- 檢查其訊號品質與最後收到訊號的時間，以確認基礎架構節點運作正常。
+- 關閉 **排除基礎設施**，即可看到路由器、延遲路由器與客戶端基地節點。
+- 檢查它們的訊號品質與最後聽到的時間，確認您的基礎設施節點運作正常。
 
-請參閱〔節點〕(nodes) 以了解完整的篩選與排序選項說明。
+詳細的篩選與排序選項，請參見 [節點](nodes)。
 
-## Tips for Mesh exploration
+## 網狀探索的小建議
 
-- 從路由追蹤開始 — 可立即取得特定路徑的具體可行資訊。
-- **Enable Neighbor Info on key nodes** — especially routers, to build a picture of the backbone.
-- 查看地圖 —〔地圖〕(map-and-waypoints) 上的節點位置結合訊號資料，有助於了解為何某些連結訊號強，而其他連結訊號弱。
-- 比較訊號變化趨勢 — 請參閱〔訊號儀表〕(signal-meter) 指南，以正確解讀 SNR 與 RSSI 數值。
+- **先從路由追蹤開始** — 它能立即提供關於特定路徑的可行資訊。
+- **在重要節點上啟用鄰居資訊** — 尤其是路由器，以建立骨幹網路的概況。
+- **查看地圖** — 結合 [地圖](map-and-waypoints) 上的節點位置與訊號資料，有助於理解為什麼某些鏈路強、某些弱。
+- **比較一段時間內的訊號** — 使用 [訊號計](signal-meter) 指南，正確解讀 SNR 與 RSSI 數值。
 
 ## 相關主題
 
-- [Nodes](nodes) — the node list these scans populate
-- [Map & Waypoints](map-and-waypoints) — see discovered nodes geographically
-- [Signal Meter](signal-meter) — interpret the SNR and RSSI a scan reports
-- [Settings — Modules & Admin](settings-module-admin) — configure the Mesh Beacon and Neighbor Info modules
-- [Messages & Channels](messages-and-channels) — join a mesh you found and start talking
+- [節點](nodes) — 這些掃描所填入的節點清單
+- [地圖與路標](map-and-waypoints) — 依地理位置查看探索到的節點
+- [訊號計](signal-meter) — 解讀掃描回報的 SNR 與 RSSI
+- [設定 — 模組與管理](settings-module-admin) — 設定網狀信標與鄰居資訊模組
+- [訊息與頻道](messages-and-channels) — 加入您找到的網狀網路並開始交談

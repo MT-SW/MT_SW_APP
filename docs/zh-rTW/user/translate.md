@@ -1,6 +1,6 @@
 ---
-title: Translate the App
-parent: User Guide
+title: 翻譯應用程式
+parent: 使用者指南
 nav_order: 17
 last_updated: 2026-10-21
 description: How the app and its documentation are translated via Crowdin, and guidelines for contributing translations.
@@ -10,41 +10,41 @@ aliases:
   - localization
 ---
 
-# Translate the App
+# 翻譯應用程式
 
-The app and its in-app docs are translated on Crowdin — this page shows how to contribute. The app uses [Crowdin](https://crowdin.com/) to manage community translations for both the user interface and in-app documentation.
+應用程式及其內建文件都透過 Crowdin 進行翻譯——本頁說明如何參與貢獻。應用程式使用 [Crowdin](https://crowdin.com/) 來管理使用者介面與應用程式內文件的社群翻譯。
 
-## What Gets Translated
+## 哪些內容會被翻譯
 
-| Resource          | Source Location                                             | 備註                                                                                     |
-| ----------------- | ----------------------------------------------------------- | -------------------------------------------------------------------------------------- |
-| UI strings        | `core/resources/composeResources/values/strings.xml`        | Buttons, labels, messages, and all user-visible text                                   |
-| Setting names     | `core/resources/composeResources/values/schema_strings.xml` | Names and descriptions of the node's settings, generated from the MT_SW protobufs |
-| User Guide pages  | `docs/en/user/*.md`                                         | In-app documentation shown in Help & Documentation                 |
-| Fastlane metadata | `fastlane/metadata/android/en-US/`                          | Google Play listing title, description, and changelogs                                 |
+| 資源 | 來源位置 | 說明 |
+|---|---|---|
+| 介面字串 | `core/resources/composeResources/values/strings.xml` | 按鈕、標籤、訊息，以及所有使用者可見的文字 |
+| 設定名稱 | `core/resources/composeResources/values/schema_strings.xml` | 節點設定的名稱與說明，由網狀網路 protobuf 產生 |
+| 使用者指南頁面 | `docs/en/user/*.md` | 顯示於「說明與文件」中的應用程式內文件 |
+| Fastlane 中繼資料 | `fastlane/metadata/android/en-US/` | Google Play 商店的標題、說明與更新紀錄 |
 
-> ℹ️ **Note:** Developer Guide pages are English-only. Code-focused documentation targeting contributors is not translated.
+> ℹ️ **注意：** 開發者指南頁面僅有英文版。針對貢獻者的程式碼導向文件不予翻譯。
 
-## 如何貢獻
+## 如何參與貢獻
 
-1. **Visit the Crowdin project.** Open the [MT_SW Android Crowdin project](https://crowdin.com/project/meshtastic-android) and sign in or create a free account.
-2. **Choose your language.** Select an existing language or request a new one by opening a [GitHub issue](https://github.com/meshtastic/Meshtastic-Android/issues/new).
-3. **Translate strings.** Crowdin shows the English source on the left and your translation on the right. Translate each string and save.
-4. **Review context.** Many strings include screenshots or context comments — check these to understand where the text appears in the app. A scheduled job pulls translations from Crowdin and opens a pull request; they ship once a maintainer merges it and a new build goes out.
+1. **前往 Crowdin 專案。** 開啟[原始應用程式的 Crowdin 專案](https://crowdin.com/project/meshtastic-android)，並登入或建立免費帳號。
+2. **選擇您的語言。** 選取現有的語言，或在 [GitHub](https://github.com/meshtastic/Meshtastic-Android/issues/new) 上的原始專案中開立 issue 來申請新語言（翻譯是在原始應用程式的專案中進行；若是 MT_SW 本身的問題，請回報給我們：設定 → 回報錯誤或建議）。
+3. **翻譯字串。** Crowdin 會在左側顯示英文原文，右側為您的譯文。逐一翻譯每個字串並儲存。
+4. **檢視上下文。** 許多字串附有截圖或上下文說明——請查看這些內容，以了解文字在應用程式中出現的位置。排程任務會從 Crowdin 抓取譯文並開啟 pull request；經維護者合併並發布新建置後，譯文才會上線。
 
-> 💡 **Tip:** Keep translations short. UI strings often appear in buttons, chips, or narrow columns. If a translation is significantly longer than the English original, consider abbreviating where the meaning stays clear.
+> 💡 **提示：** 譯文請保持簡短。介面字串經常出現在按鈕、晶片或狹窄的欄位中。若譯文明顯比英文原文長，在不影響意思的前提下，可考慮縮寫。
 
-## Adding a New Language
+## 新增語言
 
-If your language is not listed on Crowdin:
+若您的語言未列在 Crowdin 上：
 
-1. Open an issue on [GitHub](https://github.com/meshtastic/Meshtastic-Android/issues/new) requesting the new locale.
-2. A maintainer adds the language to the Crowdin project.
-3. Once added, you can begin translating. The app offers every language that has a strings folder, so the first sync that brings yours in adds it to the app.
+1. 在 [GitHub](https://github.com/meshtastic/Meshtastic-Android/issues/new) 上的原始專案中開立 issue，申請新的語系。
+2. 維護者會將該語言加入 Crowdin 專案。
+3. 加入後，您即可開始翻譯。應用程式會提供每個擁有字串資料夾的語言，因此帶入您語言的第一次同步，就會把它加入應用程式中。
 
-## How Translations Are Organized
+## 翻譯檔如何組織
 
-The Android app uses **Compose Multiplatform resources** for all user-visible strings:
+Android 應用程式使用 **Compose Multiplatform 資源**來處理所有使用者可見的字串：
 
 ```text
 core/resources/composeResources/
@@ -57,7 +57,7 @@ core/resources/composeResources/
 └── ...
 ```
 
-In-app documentation follows a similar pattern under `docs/`:
+應用程式內文件則在 `docs/` 下依循類似的模式：
 
 ```text
 docs/
@@ -72,27 +72,27 @@ docs/
 └── ...
 ```
 
-App strings and doc pages use the same locale names, so `values-de` and `docs/de` hold the same language. Most are a bare language code, which covers every region of that language. A few name a region or script where the language needs it: `pt-rBR` (Portuguese, Brazil), `zh-rTW` (Chinese, Traditional, where plain `zh` is Simplified), and `b+sr+Latn` for Serbian in Latin script, where plain `sr` is Cyrillic. Serbian Latin app strings are on hold for now; its doc pages are translated as usual. Norwegian Bokmål is `nb`.
+應用程式字串與文件頁面使用相同的語系名稱，因此 `values-de` 與 `docs/de` 存放的是同一種語言。多數語系僅使用語言代碼，涵蓋該語言的所有地區。少數語系需要指定地區或文字書寫系統：`pt-rBR`（葡萄牙文，巴西）、`zh-rTW`（繁體中文，若只寫 `zh` 則為簡體中文），以及 `b+sr+Latn`（拉丁字母的塞爾維亞文，若只寫 `sr` 則為西里爾字母）。拉丁字母塞爾維亞文的應用程式字串目前暫停；其文件頁面則照常翻譯。挪威文書面語為 `nb`。
 
-The app follows your phone's language unless you pick one under **Language** in the app's settings.
+應用程式會依循您手機的語言，除非您在應用程式的**語言**設定中另行選擇。
 
-A page that came from Crowdin is labeled **Community translated** under its title in the app. If a page has no Crowdin translation for your language, the Google-flavor Android build machine-translates the English source on the fly and labels it **Auto-translated** instead; FOSS and desktop builds show the English page. Your Crowdin translation replaces the machine one as soon as it lands.
+來自 Crowdin 的頁面會在應用程式中於標題下方標示為**社群翻譯**。若某頁沒有您語言的 Crowdin 譯文，Google 版 Android 建置會在顯示時即時機器翻譯英文原文，並改標示為**自動翻譯**；FOSS 與電腦版建置則會顯示英文頁面。您的 Crowdin 譯文一經上線，就會取代機器翻譯。
 
-## Translation Guidelines
+## 翻譯指引
 
-- **Do not translate** technical terms like "LoRa", "MQTT", "BLE", "TAK", "SNR", or "RSSI" — these are universal.
-- **Keep placeholders intact.** Strings like `%1$s` or `%d` are filled in at runtime. Do not remove or reorder them unless the grammar of your language requires it.
-- **Match tone.** The app uses a friendly, direct voice. Avoid overly formal language.
-- **Test if possible.** Switch your phone's language and open the app to see how translations look in context.
+- **請勿翻譯**「LoRa」、「MQTT」、「BLE」、「TAK」、「SNR」或「RSSI」等技術用語——這些是通用術語。
+- **保留佔位符。** `%1$s` 或 `%d` 之類的字串會在執行時填入內容。除非您的語言文法需要，否則請勿移除或調換它們的順序。
+- **語氣一致。** 應用程式採用親切、直接的語氣。請避免過於正式的用語。
+- **可以的話請實際測試。** 切換手機語言並開啟應用程式，確認譯文在實際情境中的呈現效果。
 
-## Questions?
+## 有問題？
 
-If you have questions about a specific string's context or need help getting started, open a discussion on the [MT_SW GitHub Discussions](https://github.com/orgs/meshtastic/discussions) page.
+若您對某個字串的上下文有疑問，或需要協助入門，請在[原始專案的 GitHub Discussions](https://github.com/orgs/meshtastic/discussions) 頁面開啟討論。
 
-Thank you for helping expand the reach of MT_SW.
+感謝您協助擴大 MT_SW 的觸及範圍。
 
 ## 相關主題
 
-- [Units & Locale](units-and-locale) — how the app picks number, date, and unit formats for your region
-- [Help & Documentation](help-and-docs) — the in-app docs browser these pages are published to
-- [Onboarding](onboarding) — where a new user first meets the translated strings
+- [單位與地區設定](units-and-locale)：應用程式如何依您的地區選擇數字、日期與單位格式
+- [說明與文件](help-and-docs)：這些頁面所發布到的應用程式內文件瀏覽器
+- [入門](onboarding)：新使用者首次接觸翻譯字串的地方

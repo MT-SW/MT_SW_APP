@@ -1,6 +1,6 @@
 ---
 title: 通知
-parent: User Guide
+parent: 使用者指南
 nav_order: 18
 last_updated: 2026-12-22
 description: What each MT_SW notification is for, how to silence one kind without the others, and what you can do from a message notification or a watch.
@@ -13,66 +13,73 @@ aliases:
 
 # 通知
 
-MT_SW posts a notification when something on the mesh needs you while the app is out of sight: a message, a new node, a low battery, or a notice from your node. Each kind is its own Android notification category, so you can silence one and keep the rest.
+當 mesh 上有事情需要您處理，而應用程式不在您的視線範圍內時，MT_SW 會發出通知：可能是訊息、新節點、低電量，或來自您節點的通知。每一種通知都是獨立的 Android 通知類別，因此您可以只關閉其中一種，其餘的則保留。
 
-## Notification categories
+## 通知類別
 
-To see the categories, tap **App Notifications** in the **Information** section of **Settings**. It opens Android's notification settings for MT_SW, where the categories sit in three groups.
+若要查看這些類別，請點選 **設定** 中 **資訊** 區段下的 **應用程式通知**。它會開啟 MT_SW 的 Android 通知設定，類別分為三組顯示。
 
-| Group                          | Category                            | Posted for                                                                      | Tapping it opens                                          |
-| ------------------------------ | ----------------------------------- | ------------------------------------------------------------------------------- | --------------------------------------------------------- |
-| 訊息                             | 私訊通知                                | A message sent directly to you                                                  | The conversation                                          |
-| 訊息                             | 廣播訊息通知                              | A message on one of your channels                                               | The channel                                               |
-| 訊息                             | Reaction notifications              | An emoji reaction to a message in one of your conversations                     | The conversation                                          |
-| 訊息                             | 航點通知                                | A waypoint shared on the mesh, or a geofence crossing                           | The waypoint on the map                                   |
-| 訊息                             | 警告信息                                | A critical alert from a node                                                    | The conversation                                          |
-| 網狀網路 (Mesh) | 新節點通知                               | A node heard for the first time                                                 | The node's details, or the node list when several are new |
-| 網狀網路 (Mesh) | Mesh invitation notifications       | An invitation to join a nearby mesh                                             | Local Mesh Discovery                                      |
-| 網狀網路 (Mesh) | 低電量通知(收藏節點)      | A favorite node's battery running low                                           | The node's details                                        |
-| 裝置                             | 服務通知                                | The connection to your node while the app runs in the background                | The app                                                   |
-| 裝置                             | 低電量通知                               | Your node's battery running low                                                 | The node's details                                        |
-| 裝置                             | Radio notifications                 | Notices from your node, such as key verification requests and security warnings | The app                                                   |
-| 裝置                             | Update and connection notifications | A firmware update for your node, or a problem reconnecting to it                | Firmware update, or Connections                           |
+在 iPhone/iPad 上，此列的名稱為 **通知（在 iPhone 設定中）**，會開啟 iPhone 設定中的應用程式頁面。其中包含系統通知設定（聲音、橫幅、標記與鎖定畫面），以及各事件是否顯示通知的開關：直接訊息、新節點、低電量、回應、路標，以及應用程式開啟時的聲音。在 iPhone 設定中的變更會立即生效，而應用程式自己所做的變更（例如在活動中自動關閉新節點通知）也會在那裡顯示。
 
-By default, direct messages, alerts and notices from your node pop up on screen, mesh invitations and the service notification arrive without a sound, and the rest make a sound. Android keeps whatever you change on a category, and the app cannot change it back.
+| 群組 | 類別 | 發出時機 | 點選後開啟 |
+|---|---|---|---|
+| 訊息 | 直接訊息通知 | 直接傳送給您的訊息 | 對話 |
+| 訊息 | 廣播訊息通知 | 您某個頻道上的訊息 | 該頻道 |
+| 訊息 | 回應通知 | 您對話中某則訊息的表情符號回應 | 對話 |
+| 訊息 | 路標通知 | mesh 上分享的路標，或地理圍欄的穿越 | 地圖上的路標 |
+| 訊息 | 警示通知 | 節點發出的緊急警示 | 對話 |
+| mesh | 新節點通知 | 第一次聽到的節點 | 節點的詳細資料；若有多個新節點，則為節點清單 |
+| mesh | 節點看門狗 | 沉默時間超過看門狗為它設定的時間的節點 | 節點的詳細資料 |
+| mesh | mesh 邀請通知 | 加入附近 mesh 的邀請 | 本地 mesh 探索 |
+| mesh | 低電量通知（我的最愛節點） | 我的最愛節點的電量偏低 | 節點的詳細資料 |
+| 裝置 | 服務通知 | 應用程式在背景執行時與您節點的連線 | 應用程式 |
+| 裝置 | 低電量通知 | 您節點的電量偏低 | 節點的詳細資料 |
+| 裝置 | 無線電通知 | 來自您節點的通知，例如金鑰驗證要求與安全性警告 | 應用程式 |
+| 裝置 | 更新與連線通知 | 您節點的韌體更新，或重新連線時發生的問題 | 韌體更新，或連線 |
 
-Alert notifications play an alarm sound. To let them through Do Not Disturb as well, open the category and allow it to override Do Not Disturb, which is the step [Getting Started](onboarding#critical-alerts-permission) offers during setup.
+預設情況下，直接訊息、警示與來自您節點的通知會在畫面上彈出；mesh 邀請與服務通知會無聲送達；其餘的則會發出聲音。Android 會保留您對某個類別所做的任何變更，而應用程式無法將它改回去。
 
-New nodes share one notification, which counts them and lists the newest five. It alerts at most once every 15 minutes and updates without a sound in between.
+警示通知會播放鬧鐘聲。若要讓它們也能在勿擾模式下送達，請開啟該類別並允許它覆寫勿擾模式，這也是[開始使用](onboarding#critical-alerts-permission)在設定期間提供的步驟。
 
-The service notification stays in the shade while MT_SW is connected in the background. It shows the connection state, and also shows progress while a firmware update or a preset scan runs. On Android 16 and newer you can turn it into a [Live Update](connections#live-update) that shows your mesh or one node in the status bar and in this notification, with a **Stop Live Update** action to end it.
+新節點共用一則通知，會計算數量並列出最新的五個。它最多每 15 分鐘響鈴一次，其間的更新則不發出聲音。
 
-On a TV the app disconnects from your node when you leave it, once any firmware update or preset scan has finished, and reconnects when you open it again.
+當 MT_SW 在背景連線時，服務通知會留在通知列中。它會顯示連線狀態，也會在韌體更新或預設掃描進行時顯示進度。在 Android 16 及更新的版本上，您可以將它變成[自適應通知](connections#adaptive-notifications)，在狀態列中顯示您的 mesh 或某個節點。
 
-> ℹ️ **Note:** The Desktop app has no notification categories. It switches notifications from its own settings instead, described in [Notification Preferences](desktop#notification-preferences).
+在電視上，當您離開應用程式時，若韌體更新或預設掃描已完成，應用程式會與您的節點中斷連線，並在您再次開啟時重新連線。
 
-## When a message notifies you
+> ℹ️ **注意：** 電腦版應用程式沒有通知類別。它改為從自己的設定中切換通知，請參閱[通知偏好設定](desktop#notification-preferences)。
 
-One notification collects each conversation's recent messages. Whether a new message adds to it depends on where you are:
+## 訊息何時會通知您
 
-- **Reading that conversation:** nothing is posted, since the message is already on screen.
-- **In the app, on another screen:** the notification updates without a sound.
-- **Anywhere else:** the notification updates and alerts you as its category is set to.
+一則通知會彙整每個對話的近期訊息。新訊息是否會加入該通知，取決於您目前所在的位置：
 
-Muting a conversation or a channel stops its notifications, except for a message that mentions you. Muting a node stops its notifications even when it mentions you. How to mute is in [Messages & Channels](messages-and-channels). A critical alert still alerts you while you are reading its conversation, and only muting silences it. A channel muted on the radio is silenced on the phone too, except for a critical alert or a message that mentions you.
+- **正在閱讀該對話：** 不會發出任何通知，因為訊息已經在螢幕上。
+- **在應用程式中，但位於其他畫面：** 通知會更新，但不發出聲音。
+- **在其他任何地方：** 通知會更新，並依其類別的設定提醒您。
 
-## Acting from a notification
+靜音某個對話或頻道會停止其通知，但提及您的訊息除外。靜音某個節點會停止其通知，即使它提及了您。如何靜音，請參閱[訊息與頻道](messages-and-channels)。即使您正在閱讀某個緊急警示的對話，它仍會提醒您，只有靜音才能讓它安靜下來。在無線電上靜音的頻道，在手機上同樣會被靜音，但緊急警示與提及您的訊息除外。
 
-A message notification has three actions:
+## 從通知採取動作
 
-- **Reply** sends a message to that conversation without opening the app. The notification then updates to show your reply.
-- **Mark as read** clears the conversation's unread count and dismisses the notification.
-- **👍** reacts to the newest message with a thumbs-up.
+訊息通知有三個動作：
 
-On Android 11 and newer, a message notification can also open as a floating bubble, described in [Conversation Bubbles](messages-and-channels#conversation-bubbles).
+- **回覆** 會在不開啟應用程式的情況下，傳送訊息到該對話。通知隨後會更新，顯示您的回覆。
+- **標示為已讀** 會清除該對話的未讀數量，並關閉通知。
+- **👍** 會以豎起大拇指的表情符號回應最新的訊息。
 
-## On a watch
+在 Android 11 及更新的版本上，訊息通知也能以浮動泡泡的形式開啟，請參閱[對話泡泡](messages-and-channels#conversation-bubbles)。
 
-A Wear OS watch paired with your phone shows every MT_SW notification except the service notification, which Android keeps on the phone because it never goes away. A message notification keeps its actions on the watch, and **Reply** there can offer suggested replies. The watch's own notification settings decide whether MT_SW appears on it at all.
+## 在手錶上
+
+與手機配對的 Wear OS 手錶會顯示所有 MT_SW 通知，但服務通知除外，因為它永遠不會消失，所以 Android 會將它保留在手機上。訊息通知在手錶上仍會保留其動作，而在手錶上的 **回覆** 可以提供建議的回覆。手錶本身的通知設定，決定 MT_SW 是否會出現在手錶上。
+
+## 測試通知
+
+在設定中（電腦版與手機）有三個測試按鈕：「測試警報（SOS）」、「測試來自無線電的通知」與「測試新節點通知」。它們會立即顯示這些通知的樣子，以及它們是否能順利送達，無需等待真實的事件。在設定中已關閉的類別，測試時也不會送達。節點看門狗的測試位於節點的詳細資料中。
 
 ## 相關主題
 
-- [Messages & Channels](messages-and-channels) — muting conversations and nodes, bubbles, and message states
-- [Getting Started](onboarding) — the notification and critical alert steps of setup
-- [Firmware Updates](firmware) — the screen an update notification opens
-- [Local Mesh Discovery](discovery) — what a mesh invitation offers
+- [訊息與頻道](messages-and-channels) — 靜音對話與節點、泡泡與訊息狀態
+- [開始使用](onboarding) — 設定中的通知與緊急警示步驟
+- [韌體更新](firmware) — 更新通知所開啟的畫面
+- [本地 mesh 探索](discovery) — mesh 邀請提供的內容

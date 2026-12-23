@@ -1,6 +1,6 @@
 ---
-title: App Functions
-parent: User Guide
+title: 應用程式功能
+parent: 使用者指南
 nav_order: 19
 last_updated: 2026-10-21
 description: Expose mesh capabilities to the Android system and on-device AI assistants such as Gemini, so they can run mesh workflows without opening the app.
@@ -11,52 +11,52 @@ aliases:
   - assistant
 ---
 
-# App Functions
+# 應用程式功能
 
-App Functions expose MT_SW capabilities to the Android system and to on-device AI assistants (such as Gemini) through the Android App Functions API. With them enabled, an assistant can discover and trigger mesh workflows for you — for example sending a message or checking your mesh status — without you opening the app. App Functions are available on **Google-flavor Android builds only**.
+應用程式功能會透過 Android App Functions API，將 MT_SW 的能力開放給 Android 系統以及裝置上的 AI 助理（例如 Gemini）。啟用後，助理可以為您找到並觸發 mesh 工作流程，例如傳送訊息或查看您的 mesh 狀態，而無需您開啟應用程式。應用程式功能**僅適用於 Google 版本的 Android 建置**。
 
-> ℹ️ **Note:** This is separate from the in-app **Chirpy** assistant. App Functions let the _system_ AI assistant act on your mesh; Chirpy is a conversational assistant inside the MT_SW app itself.
+> ℹ️ **注意：** 這與應用程式內的 **Chirpy** 助理是分開的。應用程式功能讓*系統* AI 助理能在您的 mesh 上採取行動；Chirpy 則是 MT_SW 應用程式本身內的對話式助理。
 
-## Enabling App Functions
+## 啟用應用程式功能
 
-Control App Functions from **Settings → System AI**. The screen has:
+在 **設定 → 系統 AI** 中控制應用程式功能。此畫面包含：
 
-- A **master toggle** labeled **"Allow AI access"**, with the subtitle _"Let system AI assistants (e.g. Gemini) discover and use mesh functions"_. When off, no functions are exposed to the system.
-- An **individual toggle for each function**, so you can expose only the capabilities you want.
+- 一個標示為 **「允許 AI 存取」** 的**總開關**，副標題為 *「讓系統 AI 助理（例如 Gemini）探索並使用 mesh 功能」*。關閉時，不會向系統開放任何功能。
+- **每個功能各自的開關**，讓您只開放想要的能力。
 
-> ⚠️ **Important:** App Functions ship switched on. On a Google-flavor build the master toggle and every individual function, **Send message** included, start enabled — so an assistant can read your mesh data and send messages to your mesh until you turn **Allow AI access** off.
+> ⚠️ **重要：** 應用程式功能出廠時是開啟的。在 Google 版本的建置中，總開關與每一項功能（包括 **傳送訊息**）都預設為啟用，因此在您關閉 **允許 AI 存取** 之前，助理可以讀取您的 mesh 資料，並向您的 mesh 傳送訊息。
 
-The functions are grouped into a **Write functions** section (functions that change something or send data to your mesh) and a **Read functions** section (functions that only return information).
+這些功能分為 **寫入功能** 區段（會變更某些內容或向您的 mesh 傳送資料的功能），以及 **讀取功能** 區段（只回傳資訊的功能）。
 
-![App Functions screen with master and per-function toggles](../../assets/screenshots/app-functions_settings.png)
+![應用程式功能畫面，包含總開關與各功能開關](../../assets/screenshots/app-functions_settings.png)
 
-The screenshot has **Send message** and **Get recent messages** switched off to illustrate per-function control; a fresh install shows every switch on.
+截圖中的 **傳送訊息** 與 **取得最近的訊息** 已關閉，以示範逐項控制；全新安裝時，每個開關都會是開啟的。
 
-### Write Functions
+### 寫入功能
 
-| Function         | What it does                                                                                                                                                                                                                                |
-| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Send message** | Sends a text message to a contact (direct message) or to a channel. It refuses text over 228 bytes, and sends at most five messages a minute, so keep assistant-composed messages short. |
+| 功能 | 作用 |
+|----------|--------------|
+| **傳送訊息** | 傳送文字訊息給聯絡人（直接訊息）或頻道。它會拒絕超過 228 位元組的文字，並且每分鐘最多只傳送五則訊息，因此請讓助理撰寫的訊息保持簡短。 |
 
-### Read Functions
+### 讀取功能
 
-| Function                | What it returns                                                                    |
-| ----------------------- | ---------------------------------------------------------------------------------- |
-| **Get mesh status**     | Whether you're connected to a node, and how many nodes are online. |
-| **Get node list**       | The list of nodes on your mesh.                                    |
-| **Get channel info**    | Information about your channels.                                   |
-| **Get device status**   | Status of your connected node.                                     |
-| **Get node details**    | Detailed information about a specific node.                        |
-| **Get mesh metrics**    | Telemetry and metrics from your mesh.                              |
-| **Get recent messages** | Recent messages from your conversations.                           |
-| **Get unread summary**  | A summary of unread messages.                                      |
+| 功能 | 回傳內容 |
+|----------|-----------------|
+| **取得 mesh 狀態** | 您是否已連線到節點，以及有多少節點上線。 |
+| **取得節點清單** | 您 mesh 上的節點清單。 |
+| **取得頻道資訊** | 關於您頻道的資訊。 |
+| **取得裝置狀態** | 您已連線節點的狀態。 |
+| **取得節點詳細資料** | 關於特定節點的詳細資訊。 |
+| **取得 mesh 指標** | 來自您 mesh 的遙測與指標。 |
+| **取得最近的訊息** | 您對話中的近期訊息。 |
+| **取得未讀摘要** | 未讀訊息的摘要。 |
 
 ## 隱私
 
-> 🔒 **Privacy:** The **Send message** function lets an assistant send messages to your mesh on your behalf, and the read functions expose node, message, and metric data to it. Because all of them start enabled, the choice you make here is what to turn off rather than what to turn on. Each function has its own toggle, and **Allow AI access** turns all of them off at once.
+> 🔒 **隱私：** **傳送訊息** 功能讓助理代表您向 mesh 傳送訊息，而讀取功能則會將節點、訊息與指標資料提供給它。由於這些功能全部預設為啟用，您在此所做的選擇，應該是要關閉什麼，而不是要開啟什麼。每項功能都有各自的開關，而 **允許 AI 存取** 會一次關閉所有功能。
 
 ## 相關主題
 
-- [Messages & Channels](messages-and-channels) — sending messages directly in the app
-- [Nodes](nodes) — the node list the read functions draw from
-- [Node Metrics](node-metrics) — the telemetry behind Get mesh metrics
+- [訊息與頻道](messages-and-channels) — 直接在應用程式中傳送訊息
+- [節點](nodes) — 讀取功能所取用的節點清單
+- [節點指標](node-metrics) — 「取得 mesh 指標」背後的遙測資料

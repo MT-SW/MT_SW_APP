@@ -1,6 +1,6 @@
 ---
-title: Units, Measurement & Locale
-parent: User Guide
+title: 單位、度量與地區設定
+parent: 使用者指南
 nav_order: 16
 last_updated: 2026-10-21
 description: How the app formats temperature, distance, speed, and other measurements based on your device locale.
@@ -12,155 +12,151 @@ aliases:
   - imperial
 ---
 
-# Units, Measurement & Locale
+# 單位、度量與地區設定
 
-The MT_SW app automatically displays temperatures, distances, speeds, and times in the units your device is configured to use. If your device's settings can't express the units you want, an in-app **Units** setting overrides them.
+MT_SW App 會自動以您裝置設定的單位顯示溫度、距離、速度與時間。若您的裝置設定無法表達您想要的單位，App 內的 **單位** 設定會覆寫它們。
 
 ## 運作方式
 
-MT_SW nodes always transmit data in **metric units** (meters, °C, m/s, hPa, etc.). When the app receives this data, it converts and displays values in whatever unit system your device's locale specifies.
+網狀網路節點一律以**公制單位**傳送資料（公尺、°C、m/s、hPa 等）。App 收到這些資料時，會依您裝置的地區設定進行換算並顯示。
 
-在 Android 上，量測單位偏好由系統的語言與地區設定決定。在桌面版（JVM）上，應用程式使用 JVM 的預設 Locale。
+在 Android 上，您的度量偏好取決於系統的**語言與地區**設定。在電腦版（JVM）上，App 使用 JVM 的預設 `Locale`。
 
-Units follow your device's **region**, not the display language. Plain languages — like **English** in the app's own Language setting or Android's per-app language — keep the region your device is set to. A choice that names a region of its own, like **English (Canada)**, overrides it and brings that region's units with it. On Android 16+, the system-wide **Measurement system** preference overrides the region for distance, speed, and the other measurements — but not for temperature, which keeps following the region.
+單位依您裝置的**地區**決定，而非顯示語言。一般語言（例如 App 自身語言設定或 Android 的各應用程式語言中的**英文**）會保留您裝置設定的地區。若選項指定了自己的地區，例如**英文（加拿大）**，則會覆寫它，並連同該地區的單位一起套用。在 Android 16 及更新版本上，系統層級的**度量系統**偏好會覆寫距離、速度與其他度量的地區設定，但不會覆寫溫度，溫度仍依地區。
 
-> 💡 **Tip:** By default there is nothing to configure — change your system measurement preferences and every screen in MT_SW updates automatically. If your device offers no working region or measurement setting (some manufacturer builds don't), set **Settings → Units** in the app instead.
+> 💡 **提示：** 預設情況下無需任何設定 — 變更系統的度量偏好，MT_SW 的每個畫面都會自動更新。若您的裝置沒有可用的地區或度量設定（部分廠商版本如此），請改在 App 中設定 **設定 → 單位**。
 
-## The node's own screen is separate
+## 節點自己的螢幕是分開的
 
-**Settings → Device configuration → Display → Display Units** configures the screen on the node, not the app. The **12 Hour Clock** setting does too, and both apply to the node's display only. Temperature on that screen has its own setting, **Display Fahrenheit**, on the node's Telemetry module. See the [Telemetry module reference](https://meshtastic.org/docs/configuration/module/telemetry#display-fahrenheit) on meshtastic.org.
+**設定 → 裝置組態 → 顯示 → 顯示單位** 設定的是節點上的螢幕，而非 App。**12 小時制時鐘** 設定也是如此，兩者都只套用於節點的顯示器。該螢幕上的溫度有自己的設定 **顯示華氏**，位於節點的遙測模組中。請見 meshtastic.org 上的[遙測模組參考](https://meshtastic.org/docs/configuration/module/telemetry#display-fahrenheit)。
 
-If your node list shows miles while the node's screen shows kilometers, this is why: the two are set in different places. Changing the node's setting never alters what the app displays. See the [Display Config](https://meshtastic.org/docs/configuration/radio/display) guide on meshtastic.org for the device-side options.
+若您的節點列表顯示英里，而節點螢幕顯示公里，原因就在這裡：兩者在不同的地方設定。變更節點的設定絕不會改變 App 顯示的內容。裝置端選項請見 meshtastic.org 上的[顯示組態](https://meshtastic.org/docs/configuration/radio/display)指南。
 
 ## 溫度
 
-Temperature values from environment sensors are transmitted as **°C** and displayed based on your device's temperature unit preference.
+環境感測器的溫度值以 **°C** 傳送，並依您裝置的溫度單位偏好顯示。
 
-![Environment metrics with temperature](../../assets/screenshots/nodes_environment_metrics.png)
+![包含溫度的環境指標](../../assets/screenshots/nodes_environment_metrics.png)
 
-| Your Setting | You See |
-| ------------ | ------- |
-| Celsius      | 22°C    |
-| Fahrenheit   | 72°F    |
+| 您的設定 | 您看到的 |
+|---|---|
+| 攝氏 | 22°C |
+| 華氏 | 72°F |
 
-This affects all temperature displays throughout the app: node environment telemetry, soil temperature, dew point, and telemetry chart axes.
+這會影響 App 中所有的溫度顯示：節點環境遙測、土壤溫度、露點與遙測圖表的座標軸。
 
-Temperature follows your locale's **temperature preference**, independent of the distance system. Locales that mix systems work correctly — a UK phone shows miles for distance but **°C** for temperature. On Android 14+, the **Temperature** regional preference (Settings → System → Languages → Regional preferences) overrides the locale default.
+溫度依您地區的**溫度偏好**設定，與距離系統無關。混用不同系統的地區也能正確運作 — 英國手機的距離顯示英里，但溫度顯示 **°C**。在 Android 14 及更新版本上，**溫度**地區偏好（設定 → 系統 → 語言 → 地區偏好）會覆寫地區預設值。
 
-## Distance & Altitude
+## 距離與海拔
 
-Distances between nodes and GPS altitudes are transmitted as **meters** and automatically scaled and converted.
+節點之間的距離與 GPS 海拔以**公尺**傳送，並會自動縮放與換算。
 
-![Distance info display](../../assets/screenshots/nodes_distance_info.png)
+![距離資訊顯示](../../assets/screenshots/nodes_distance_info.png)
 
-| Your Setting                     | Small Distance | Large Distance         | 海拔高度     |
-| -------------------------------- | -------------- | ---------------------- | -------- |
-| 公制（公里/公尺）                        | 350 m          | 2.5 km | 1,200 m  |
-| Imperial (US) | 1,148 ft       | 1.6 mi | 3,937 ft |
+| 您的設定 | 短距離 | 長距離 | 海拔 |
+|---|---|---|---|
+| 公制 | 350 m | 2.5 km | 1,200 m |
+| 英制（美國） | 1,148 ft | 1.6 mi | 3,937 ft |
 
-The app uses natural scaling — short distances stay in meters or feet, while longer distances switch to kilometers or miles automatically.
+App 採用自然縮放 — 短距離保持公尺或英尺，較長距離會自動切換為公里或英里。
 
-### Where these appear
+### 這些會出現在哪裡
 
-- **Node list** — distance and bearing to each node
-- **Node detail** — altitude, distance from your position
-- **Map** — waypoint distances, traceroute hop distances
-- **Compass** — distance to selected node
+- **節點列表** — 到每個節點的距離與方位
+- **節點詳細資料** — 海拔、與您位置的距離
+- **地圖** — 路標距離、追蹤路由跳數距離
+- **指南針** — 到所選節點的距離
 
 ## 速度
 
-GPS ground speed is displayed in your locale's preferred speed unit.
+GPS 地面速度以您地區偏好的速度單位顯示。
 
-| Your Setting                     | You See |
-| -------------------------------- | ------- |
-| 公制（公里/公尺）                        | 12 km/h |
-| Imperial (US) | 7 mph   |
+| 您的設定 | 您看到的 |
+|---|---|
+| 公制 | 12 km/h |
+| 英制（美國） | 7 mph |
 
-## 風速
+## 風
 
-Wind speed, gust and lull are transmitted by the sensor as **m/s** and converted for display — the app shows the unit weather forecasts use in your region, not the raw sensor unit.
+風速、陣風與靜風由感測器以 **m/s** 傳送，並換算後顯示 — App 顯示的是您所在地區天氣預報使用的單位，而非感測器的原始單位。
 
-| Your Setting                     | You See                   |
-| -------------------------------- | ------------------------- |
-| 公制（公里/公尺）                        | 18.0 km/h |
-| Imperial (US) | 11.2 mph  |
+| 您的設定 | 您看到的 |
+|---|---|
+| 公制 | 18.0 km/h |
+| 英制（美國） | 11.2 mph |
 
-All three read in the same unit wherever they appear: the Node Detail environment section, the Environment Telemetry log, and the charts.
+三者在任何出現的地方都使用相同單位：節點詳細資料的環境區段、環境遙測記錄與圖表。
 
 ## 重量
 
-Readings from a connected scale are transmitted in **kg** and converted for display.
+來自已連接磅秤的讀數以 **kg** 傳送，並換算後顯示。
 
-| Your Setting                     | You See                 |
-| -------------------------------- | ----------------------- |
-| 公制（公里/公尺）                        | 1.50 kg |
-| Imperial (US) | 3.31 lb |
+| 您的設定 | 您看到的 |
+|---|---|
+| 公制 | 1.50 kg |
+| 英制（美國） | 3.31 lb |
 
-## Rainfall
+## 雨量
 
-Rainfall measurements (1-hour and 24-hour totals) are transmitted as **mm** and converted for display.
+雨量測量（1 小時與 24 小時總量）以 **mm** 傳送，並換算後顯示。
 
-| 您的設定      | 顯示方式                    |
-| --------- | ----------------------- |
-| 公制（公里/公尺） | 12.0 mm |
-| 英制（美國）    | 0.47 in |
+| 您的設定 | 您看到的 |
+|---|---|
+| 公制 | 12.0 mm |
+| 英制（美國） | 0.47 in |
 
-## Units That Never Change
+## 永遠不變的單位
 
-Some units are international standards and are displayed the same way regardless of your locale:
+有些單位是國際標準，無論您的地區為何，顯示方式都相同：
 
-| Measurement                      | Unit                                                                                | Why                                                                                           |
-| -------------------------------- | ----------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
-| 氣壓                               | hPa                                                                                 | International meteorological standard                                                         |
-| Heading / bearing                | ° (degrees)                                                      | Universal navigation convention                                                               |
-| 輻射                               | µR/h                                                                                | Standard dosimetry unit                                                                       |
-| GPS coordinates                  | decimal degrees                                                                     | Universal geographic standard                                                                 |
-| Humidity, battery, soil moisture | %                                                                                   | Universal                                                                                     |
-| Data sizes and transfer rates    | B, kB, MB, GB (decimal: 1 MB is 1,000,000 bytes) | Matches the storage figures Android shows; the number itself follows your locale's formatting |
+| 度量 | 單位 | 原因 |
+|---|---|---|
+| 大氣壓 | hPa | 國際氣象標準 |
+| 航向／方位 | ° （度） | 通用導航慣例 |
+| 輻射 | µR/h | 標準劑量單位 |
+| GPS 座標 | 十進位度 | 通用地理標準 |
+| 濕度、電量、土壤濕度 | % | 通用 |
+| 資料大小與傳輸速率 | B、kB、MB、GB（十進位：1 MB 為 1,000,000 位元組） | 與 Android 顯示的儲存空間數字相符；數字本身依您地區的格式顯示 |
 
-## Date & Time
+## 日期與時間
 
-All timestamps throughout the app — last heard, message times, telemetry logs, chart axes — follow your device's date and time preferences.
+App 中所有時間戳記 — 最後聽到、訊息時間、遙測記錄、圖表座標軸 — 都依您裝置的日期與時間偏好顯示。
 
-| 設定               | What It Controls | 範例                                               |
-| ---------------- | ---------------- | ------------------------------------------------ |
-| **24-Hour Time** | Clock format     | 14:30 vs 2:30 PM |
-| **Date Format**  | Date ordering    | 09/05/2026 vs 05/09/2026                         |
+| 設定 | 控制內容 | 範例 |
+|---|---|---|
+| **24 小時制** | 時鐘格式 | 14:30 或 2:30 PM |
+| **日期格式** | 日期順序 | 09/05/2026 或 05/09/2026 |
 
-The app also uses **relative time** where it makes sense — for example, "5 min ago" or "2 hours ago" in the node list — which is automatically localized into your device language.
+在合理的地方，App 也會使用**相對時間**，例如節點列表中的「5 分鐘前」或「2 小時前」，它會自動依您的裝置語言在地化。
 
-## Changing Your Measurement System
+## 變更度量系統
 
-By default the app follows your device, and your measurement system (metric vs imperial) is tied to your region setting:
+預設情況下，App 跟隨您的裝置，度量系統（公制或英制）與您的地區設定綁定：
 
-1. Open **Android Settings → System → Language & Region**
-2. Change your **Region**
-3. Return to MT_SW — values update immediately
+1. 開啟 **Android 設定 → 系統 → 語言與地區**
+2. 變更您的**地區**
+3. 返回 MT_SW — 數值立即更新
 
-On Android 16+, the system-wide **Measurement system** preference overrides the region for distance, speed, and the other measurements — but not for temperature. Temperature is resolved separately, and on Android 14+ you override it on its own under **Regional preferences → Temperature**.
+在 Android 16 及更新版本上，系統層級的**度量系統**偏好會覆寫距離、速度與其他度量的地區設定，但不會覆寫溫度。溫度會單獨決定，在 Android 14 及更新版本上，您可以在 **地區偏好 → 溫度** 下單獨覆寫它。
 
-Not every English region is fully metric. **English (United Kingdom)** uses miles and feet for distance, so the node list shows miles and altitude in feet. For metric distances, set the app's **Units** setting to Metric (see [Overriding the Units in the App](#overriding-the-units-in-the-app)), or choose a fully metric region such as English (Canada), English (Ireland), or English (New Zealand).
+並非每個英語地區都完全採用公制。**英文（英國）** 的距離使用英里與英尺，因此節點列表顯示英里，海拔顯示英尺。若要公制距離，請將 App 的**單位**設定為公制（見[在 App 中覆寫單位](#overriding-the-units-in-the-app)），或選擇完全公制的地區，例如英文（加拿大）、英文（愛爾蘭）或英文（紐西蘭）。
 
-Some phones do not offer the **Regional preferences** menu at all and list only English (United States). On those devices, use the app's **Units** setting (see [Overriding the Units in the App](#overriding-the-units-in-the-app)).
+有些手機根本不提供**地區偏好**選單，只列出英文（美國）。在這些裝置上，請使用 App 的**單位**設定（見[在 App 中覆寫單位](#overriding-the-units-in-the-app)）。
 
-### Overriding the units in the app
+### 在 App 中覆寫單位
 
-Not every device can express every preference — some manufacturer builds ship no regional preferences at all, some
-offer only one English variant, and UK regions are imperial for distance even if you'd rather read altitude in
-meters. For those cases the app has its own switch:
+並非每個裝置都能表達每種偏好 — 有些廠商版本完全不提供地區偏好，有些只提供一種英文變體，而英國地區的距離即使您想以公尺讀取海拔，仍是英制。對於這些情況，App 有自己的切換：
 
-1. In MT_SW, open **Settings → Units**
-2. Choose **System default**, **Metric**, or **Imperial**
-3. Every screen updates immediately — no restart needed
+1. 在 MT_SW 中，開啟 **設定 → 單位**
+2. 選擇 **系統預設**、**公制** 或 **英制**
+3. 每個畫面立即更新 — 不需重新啟動
 
-**System default** follows your phone's or computer's region and measurement settings. Forcing **Metric** or **Imperial** applies to
-everything, temperature included (metric → °C, imperial → °F), even where the system's own regional preferences say
-otherwise. The setting exists on Android and Desktop alike.
+**系統預設** 跟隨您手機或電腦的地區與度量設定。強制選擇 **公制** 或 **英制** 會套用於一切，包括溫度（公制 → °C，英制 → °F），即使系統自己的地區偏好另有規定。此設定在 Android 與電腦版上都有。
 
 ## 相關主題
 
-- [Node Metrics](node-metrics) — where temperature, distance, and sensor values are displayed
-- [Telemetry & Sensors](telemetry-and-sensors) — the sensors that produce these measurements
-- [Measurement & Formatting](../developer/measurement) — developer reference for the formatting utilities
-- [Settings — Radio & User](settings-radio-user) — the Display config that sets units on the node's own screen
-- [Display Config](https://meshtastic.org/docs/configuration/radio/display) — units, clock, and compass settings for the node's own screen, on meshtastic.org
+- [節點指標](node-metrics) — 溫度、距離與感測器數值顯示的位置
+- [遙測與感測器](telemetry-and-sensors) — 產生這些度量的感測器
+- [度量與格式化](../developer/measurement) — 格式化工具的開發者參考
+- [設定 — 裝置與使用者](settings-radio-user) — 在節點自己螢幕上設定單位的顯示組態
+- [顯示組態](https://meshtastic.org/docs/configuration/radio/display) — meshtastic.org 上節點自己螢幕的單位、時鐘與指南針設定

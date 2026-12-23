@@ -1,145 +1,7 @@
 ---
-title: 新手入門
-parent: User Guide
-nav_order: |-
-  1.  **Overview**
-
-      MT_SW is a project that allows you to use inexpensive LoRa radios as a long range, off-grid, decentralized communication platform. These radios, combined with readily available and very affordable microcontrollers like the ESP32, nRF52, and RP2040, create a network that can be used to send text messages, share locations, and more without relying on cellular or WiFi infrastructure. It's perfect for hiking, camping, or any situation where you need to stay connected beyond the reach of traditional networks.
-
-  2.  **Key Components**
-
-      *   **LoRa Radios:** These radios provide the long-range communication capabilities. The RAK Wireless modules are a popular choice.
-      *   **Microcontrollers:** The brains of the operation. ESP32, nRF52, and RP2040 are commonly used due to their low cost and capabilities.
-      *   **GPS (Optional):** For location sharing. Many devices, like the T-Beam, have built-in GPS.
-      *   **Battery (Optional):** For portable use.
-      *   **Enclosure (Optional):** To protect the hardware.
-
-  3.  **Popular Devices**
-
-      *   **T-Beam:** A popular board with ESP32, LoRa, and GPS.
-      *   **Heltec WiFi LoRa 32:** Another popular ESP32-based board with LoRa.
-      *   **LilyGo Boards:** LilyGo offers a variety of ESP32 and nRF52 based boards with LoRa.
-
-  4.  **Features**
-
-      *   **Text Messaging:** Send and receive text messages over the LoRa network.
-      *   **Location Sharing:** Share your location with other users on the network (requires GPS).
-      *   **Encryption:** Messages can be encrypted for privacy.
-      *   **Mesh Networking:** The network automatically routes messages through other nodes to reach the destination.
-      *   **Off-Grid Communication:** No cellular or WiFi required.
-      *   **Channel Settings:** Customize channel settings for different regions and use cases (Long Fast, Mid Slow, etc.).
-
-  5.  **Software & Firmware**
-
-      *   **MT_SW Firmware:** The core software that runs on the microcontrollers.
-      *   **MT_SW Mobile App:** For configuring and interacting with the devices. Available on Android and iOS.
-      *   **CLI (Command Line Interface):** For advanced configuration and debugging.
-      *   **API (Application Programming Interface):** For integrating MT_SW with other applications.
-
-  6.  **Hardware Setup**
-
-      *   **Flashing Firmware:** You'll need to flash the MT_SW firmware onto your microcontroller. This is typically done using a USB connection and a flashing tool.
-      *   **Connecting Peripherals:** Connect the LoRa radio and any other peripherals (GPS, battery) to the microcontroller.
-      *   **Antenna:** Attach an appropriate antenna to the LoRa radio.
-
-  7.  **Configuration**
-
-      *   **Region Settings:** Configure the correct region settings for your location.
-      *   **Channel Settings:** Choose a channel or create a custom channel.
-      *   **Encryption:** Enable encryption for secure communication.
-      *   **Power Settings:** Adjust power settings to optimize battery life.
-
-  8.  **Technical Details**
-
-      *   **LoRa Modulation:** Uses LoRa modulation for long-range communication.
-      *   **Frequency Bands:** Operates on various frequency bands depending on the region (e.g., 915 MHz in North America, 868 MHz in Europe).
-      *   **Microcontroller Interfaces:** Uses various interfaces for communication between the microcontroller and peripherals, including GPIO, USB, UART, SPI, and I2C.
-      *   **BLE (Bluetooth Low Energy):** Used for initial configuration and communication with the mobile app.
-      *   **WiFi:** Some devices support WiFi for OTA (Over-The-Air) firmware updates.
-      *   **MQTT:** Supports MQTT for integration with other systems.
-
-  9.  **Use Cases**
-
-      *   **Hiking and Camping:** Stay connected with your group in areas without cellular coverage.
-      *   **Emergency Communication:** Provide a backup communication system in case of emergencies.
-      *   **Disaster Relief:** Establish communication networks in areas affected by disasters.
-      *   **Rural Communication:** Connect communities in remote areas.
-      *   **IoT Applications:** Use MT_SW for various IoT applications that require long-range communication.
-
-  10. **Resources**
-
-      *   **MT_SW Website:** [https://meshtastic.org/](https://meshtastic.org/)
-      *   **MT_SW Documentation:** [https://meshtastic.org/docs/](https://meshtastic.org/docs/)
-      *   **MT_SW Forums:** [https://meshtastic.discourse.group/](https://meshtastic.discourse.group/)
-  1.  **概觀**
-
-      MT_SW 是一個專案，讓你可以使用便宜的 LoRa 無線電作為長距離、離線、去中心化的通訊平台。這些無線電，結合了容易取得且非常實惠的微控制器，像是 ESP32、nRF52 和 RP2040，創建了一個網路，可以用來傳送簡訊、分享位置等等，而不需要依賴行動網路或 WiFi 基礎設施。它非常適合健行、露營，或任何你需要保持連線，但又超出傳統網路覆蓋範圍的情況。
-
-  2.  **主要組件**
-
-      *   **LoRa 無線電:** 提供長距離通訊能力。 RAK Wireless 模組是一個很受歡迎的選擇。
-      *   **微控制器:** 運作的大腦。 ESP32、nRF52 和 RP2040 因為它們的低成本和功能而被廣泛使用。
-      *   **GPS (可選):** 用於位置分享。 許多裝置，像是 T-Beam，都有內建 GPS。
-      *   **電池 (可選):** 用於攜帶型使用。
-      *   **外殼 (可選):** 保護硬體。
-
-  3.  **熱門裝置**
-
-      *   **T-Beam:** 一個受歡迎的板子，具有 ESP32、LoRa 和 GPS。
-      *   **Heltec WiFi LoRa 32:** 另一個受歡迎的基於 ESP32 的板子，具有 LoRa。
-      *   **LilyGo Boards:** LilyGo 提供各種基於 ESP32 和 nRF52 的板子，具有 LoRa。
-
-  4.  **功能**
-
-      *   **簡訊傳輸:** 透過 LoRa 網路傳送和接收簡訊。
-      *   **位置分享:** 與網路上其他使用者分享你的位置 (需要 GPS)。
-      *   **加密:** 可以加密訊息以保護隱私。
-      *   **網狀網路:** 網路會自動透過其他節點路由訊息，以到達目的地。
-      *   **離線通訊:** 不需要行動網路或 WiFi。
-      *   **頻道設定:** 客製化不同地區和使用案例的頻道設定 (Long Fast、Mid Slow 等)。
-
-  5.  **軟體與 Firmware**
-
-      *   **MT_SW Firmware:** 在微控制器上執行的核心軟體。
-      *   **MT_SW Mobile App:** 用於配置和與裝置互動。 可在 Android 和 iOS 上使用。
-      *   **CLI (Command Line Interface):** 用於進階配置和除錯。
-      *   **API (Application Programming Interface):** 用於將 MT_SW 與其他應用程式整合。
-
-  6.  **硬體設定**
-
-      *   **刷入 Firmware:** 你需要將 MT_SW firmware 刷入你的微控制器。 這通常是使用 USB 連線和刷入工具來完成的。
-      *   **連接週邊設備:** 將 LoRa 無線電和任何其他週邊設備 (GPS、電池) 連接到微控制器。
-      *   **天線:** 將適當的天線連接到 LoRa 無線電。
-
-  7.  **配置**
-
-      *   **區域設定:** 為你的位置配置正確的區域設定。
-      *   **頻道設定:** 選擇一個頻道或創建一個自定義頻道。
-      *   **加密:** 啟用加密以進行安全通訊。
-      *   **電源設定:** 調整電源設定以優化電池壽命。
-
-  8.  **技術細節**
-
-      *   **LoRa 調變:** 使用 LoRa 調變進行長距離通訊。
-      *   **頻率範圍:** 根據地區在不同的頻率範圍上運作 (例如，北美為 915 MHz，歐洲為 868 MHz)。
-      *   **微控制器介面:** 使用各種介面在微控制器和週邊設備之間進行通訊，包括 GPIO、USB、UART、SPI 和 I2C。
-      *   **BLE (Bluetooth Low Energy):** 用於初始配置和與行動應用程式的通訊。
-      *   **WiFi:** 某些裝置支援 WiFi 用於 OTA (Over-The-Air) firmware 更新。
-      *   **MQTT:** 支援 MQTT 用於與其他系統整合。
-
-  9.  **使用案例**
-
-      *   **健行和露營:** 在沒有行動網路覆蓋的地區與你的團隊保持聯繫。
-      *   **緊急通訊:** 在緊急情況下提供備份通訊系統。
-      *   **災害救援:** 在受災害影響的地區建立通訊網路。
-      *   **農村通訊:** 連接偏遠地區的社群。
-      *   **IoT 應用:** 將 MT_SW 用於各種需要長距離通訊的 IoT 應用。
-
-  10. **資源**
-
-      *   **MT_SW Website:** [https://meshtastic.org/](https://meshtastic.org/)
-      *   **MT_SW Documentation:** [https://meshtastic.org/docs/](https://meshtastic.org/docs/)
-      *   **MT_SW Forums:** [https://meshtastic.discourse.group/](https://meshtastic.discourse.group/)
+title: 開始使用
+parent: 使用者指南
+nav_order: 1
 last_updated: 2026-12-18
 description: First-launch setup — permissions, onboarding flow, and next steps after connecting your node.
 aliases:
@@ -148,108 +10,105 @@ aliases:
   - intro
 ---
 
-# # 入門指南
+# 開始使用
 
-This page covers the first-launch flow of the MT_SW Android app, what each permission is for, and how to revisit them later.
+本頁說明 MT_SW Android 應用程式的首次啟動流程、每項權限的用途，以及之後如何重新檢視它們。
 
-## First Launch
+## 首次啟動
 
-When you open the app for the first time, the app guides you through an introductory flow that configures essential permissions and settings. Complete each step in order or skip it — nothing here is a one-time offer. Every permission can be reviewed and granted later from the **Permissions** section of **Settings** inside the app.
+第一次開啟應用程式時，應用程式會引導您完成一套介紹流程，設定必要的權限與設定。每個步驟都可以依序完成或跳過 — 這裡沒有任何只出現一次的選項。每項權限都可以之後在應用程式內的 **設定** 中的 **權限** 區段進行檢視與授予。
 
-### Welcome Screen
+### 歡迎畫面
 
-The welcome screen introduces MT_SW with three feature rows:
+歡迎畫面以三列功能介紹 MT_SW：
 
-|                               |                                  |
-| ----------------------------- | -------------------------------- |
-| **Stay Connected Anywhere**   | 無需手機訊號，也能與您的朋友和社群離線通訊。           |
-| **Create Your Own Networks**  | 輕鬆設定私有網狀網絡，以實現偏遠地區安全可靠的通訊。       |
-| **Track and Share Locations** | 透過整合的 GPS 功能，即時分享你的位置，並保持團隊協調一致。 |
+| | |
+|---|---|
+| **隨時保持連線** | 在沒有手機訊號的情況下，與朋友和社群進行離網通訊。 |
+| **建立您自己的網路** | 輕鬆設定私人網狀網路，在偏遠地區安全可靠地通訊。 |
+| **追蹤並分享位置** | 即時分享您的位置，並透過整合的 GPS 功能讓您的團隊保持協調。 |
 
-Tap **Get started** to proceed through the setup flow.
+點選 **開始** 即可進入設定流程。
 
-![Welcome screen](../../assets/screenshots/onboarding_welcome.png)
+![歡迎畫面](../../assets/screenshots/onboarding_welcome.png)
 
-## Permissions
+## 權限
 
-The app requests several permissions during setup. Each one serves a specific purpose, and some are required for core functionality.
+應用程式會在設定期間要求數項權限。每一項都有特定用途，其中部分是核心功能所必需的。
 
-### Bluetooth Permission
+### 藍牙權限
 
-Bluetooth is the primary connection method between your phone and a MT_SW node. The **Bluetooth** screen shows what the permission buys you:
+藍牙是您的手機與網狀節點之間的主要連線方式。**藍牙** 畫面會說明此權限能為您做什麼：
+- **探索** — 尋找並辨識您附近的 MT_SW 裝置。
+- **設定** — 以無線方式管理裝置設定與頻道。
 
-- **Discovery** — find and identify MT_SW devices near you.
-- **Configuration** — wirelessly manage your device settings and channels.
+在 Android 12 及更新版本上，Android 只會詢問一次，即 **附近的裝置**，而此一次授權同時涵蓋掃描與連線。若未授權，您就需要改用 USB 或 TCP 連線。在沒有藍牙 LE 的硬體上，設定會跳過此畫面。
 
-On Android 12 and newer, Android asks once, for **Nearby devices**, and that one grant covers both scanning and connecting. Without it, you'll need to use USB or TCP connections instead. On hardware with no Bluetooth LE, setup skips this screen.
+### 定位權限
 
-### Location Permission
+> ℹ️ **注意：** 在 Android 12 及更新版本上，藍牙不需要定位。**Android 11 及更舊版本**在藍牙畫面上只會顯示一個定位步驟，而不是兩個 — 這些版本將藍牙掃描視為一種定位功能，因此應用程式會改為詢問定位，而不是「附近的裝置」。重複詢問會讓您更接近 Android 完全停止顯示對話框的時候（在 Android 11 上第二次拒絕即是；在 Android 10 及更舊版本上則是「不要再詢問」核取方塊）。在 **Android 12 及更新版本**上，兩者是分開的：「附近的裝置」宣告為 `neverForLocation`，拒絕定位並不會妨礙您尋找或連線到節點。
 
-> ℹ️ **Note:** Location is not required for Bluetooth on Android 12 and newer. **Android 11 and older** show one location step, on the Bluetooth screen, rather than two — those releases treat a Bluetooth scan as a location capability, so the app asks for Location instead of "Nearby devices". Asking twice would push you toward the point where Android stops offering the dialog at all (a second denial on Android 11; the "Don't ask again" checkbox on Android 10 and older). On **Android 12 and newer** the two are separate: "Nearby devices" is declared `neverForLocation`, and declining Location does not stop you finding or connecting to a node.
+MT_SW 也會使用您的位置來：
+- 在網狀地圖上顯示您的位置
+- 計算與其他節點的距離
+- 與其他網狀成員分享您的 GPS 座標（若已啟用）
 
-MT_SW also uses your location for:
+在 Android 12 及更新版本上，請選擇 **精確** 以便與網狀網路分享您的位置：約略權限仍會在地圖上顯示您，但位置分享需要精確定位。
 
-- Showing your position on the mesh map
-- Calculating distances to other nodes
-- Sharing your GPS coordinates with other mesh members (if enabled)
+請授予 **「使用應用程式時」**。本應用程式不會要求背景定位 — `ACCESS_BACKGROUND_LOCATION` 不在其資訊清單中 — 因此 Android 不會提供「一律」選項，位置更新只會在應用程式位於前景或執行其前景服務時發生。
 
-On Android 12 and newer, choose **Precise** to share your position with the mesh: an approximate grant still shows you on the map, but position sharing needs precise location.
+拒絕定位不會影響應用程式其餘功能：在 Android 12 及更新版本上，藍牙不受影響，只會停用地圖位置與位置分享。在 Android 11 及更舊版本上，藍牙掃描也會停止，因為這是 Android 用來限制它的權限；此外，系統的 **定位服務** 也必須開啟，掃描才會有結果。
 
-Grant **"While using the app"**. The app does not request background location — `ACCESS_BACKGROUND_LOCATION` is not in its manifest — so Android will not offer an "Always" option, and position updates happen while the app is in the foreground or running its foreground service.
+### 通知權限
 
-Declining leaves the rest of the app working: on Android 12 and newer, Bluetooth is unaffected and only the map position and position sharing are disabled. On Android 11 and older, Bluetooth scanning also stops, because that is the permission Android gates it behind — and system **Location Services** must also be switched on for a scan to return anything.
+通知會提醒您以下事項：
+- 來自頻道與私訊的新訊息
+- 新節點加入網狀網路
+- 遠端節點電量不足
 
-### Notifications Permission
+之後可以在 Android 系統設定中微調通知偏好 — 應用程式會為每個類別建立獨立的通知頻道（另有一些內部頻道，例如背景服務），因此您可以分別開啟或靜音。
 
-Notifications alert you to:
+### 重要警示權限
 
-- Incoming messages from channels and direct messages
-- New nodes joining the mesh
-- Low battery on a remote node
+重要警示是可以穿透「勿擾」模式的高優先順序通知 — 用於緊急網狀警示與緊急訊息。
 
-Notification preferences can be fine-tuned later in Android system settings — the app creates a separate notification channel per category (plus a few internal ones, like the background service), so you can enable or silence them individually.
+此步驟不是執行時期的權限提示。沒有授予或拒絕的對話框：按鈕會開啟應用程式 **警示通知** 頻道的 Android 系統設定頁面，您可以在那裡自行開啟穿透功能。點選 **設定重要警示** 即可開啟該頁面，或點選 **跳過** 繼續 — 之後也可以從 Android 的 MT_SW 通知設定中找到同一頁面。此步驟只有在您於前一個畫面授予通知權限時才會出現；若您跳過或拒絕通知，設定就會在此結束。
 
-### Critical Alerts Permission
+### 之後重新檢視權限
 
-Critical alerts are high-priority notifications that break through Do Not Disturb — for emergency mesh alerts and urgent messages.
+**設定** 中的 **權限** 區段會總結每項執行時期權限的狀態。在 Android 12 及更新版本上，共列出五項：**附近裝置權限**（藍牙）、**定位權限**、**應用程式通知**、**相機權限**（掃描頻道、聯絡人及連線代碼的 QR Code）與**本機網路權限**（在您的 Wi-Fi 網路上尋找並連到節點）。在沒有藍牙 LE 的硬體上，會省略 **附近裝置權限** 列。在 Android 11 及更舊版本上，單一的 **定位權限** 列同時涵蓋藍牙與定位，因此只有四項。後兩項在設定期間從不會詢問，只有在某項功能第一次需要時才會詢問。
 
-This step is not a runtime permission prompt. There is no grant/deny dialog: the button opens the Android system settings page for the app's **Alert notifications** channel, where you turn the breakthrough behavior on yourself. Tap **Configure Critical Alerts** to open that page, or **Skip** to move on — you can reach the same page later from Android's notification settings for MT_SW. This step appears only if you granted notifications on the previous screen — skip or decline them and setup ends there.
+當每項權限都已授予時，此區段會顯示 *全部已允許*；當有些權限從未被詢問過時，會顯示 *沒有需要您注意的事項*；當有某項權限被拒絕時，則會顯示該數量，且區段會自動展開。隨時點選該列即可展開或收合：
 
-### Reviewing permissions later
+| 狀態 | 點選該列的效果 |
+|---|---|
+| **已允許** | 開啟系統頁面，讓您檢視或撤銷 |
+| **尚未詢問** | 要求授予 |
+| **已拒絕 — 點選以允許** | 說明此權限的用途，若您同意，會再次詢問 |
+| **已封鎖 — 點選以開啟系統設定** | Android 不會再顯示其對話框，因此這會開啟可以重新啟用的頁面 |
+| **此 Android 版本不需要** | 無任何動作 — 您的裝置上不存在此權限 |
+| **僅約略** | 在位置分享開啟、且 Android 只授予約略定位時，顯示在定位列上。位置分享需要精確定位 |
 
-The **Permissions** section of **Settings** summarizes where every runtime permission stands. On Android 12 and newer it lists five: **Nearby devices permission** (Bluetooth), **Location permission**, **App Notifications**, **Camera permission** (scanning channel, contact and connect-code QR codes) and **Local network permission** (finding and reaching nodes on your Wi-Fi network). On hardware with no Bluetooth LE the **Nearby devices permission** row is left out. On Android 11 and older a single **Location permission** row covers both Bluetooth and location, so there are four. The last two are never asked for during setup, only when a feature first needs them.
+這對通知最為重要。若您在設定期間拒絕了通知，此列就是回頭的途徑：在您堅決拒絕過一次（第二次拒絕）後，Android 會停止顯示對話框，此時此列會切換為 **已封鎖**，並將您帶到系統設定頁面。通知提示只存在於 Android 13 及更新版本上 — 在較舊的版本上，通知預設開啟，並由 Android 自身的設定管理。
 
-The section reads _All allowed_ when every permission is granted, _Nothing needs your attention_ when some have never been asked for, and names a count when one is denied — in which case it expands itself. Tap the row to expand or collapse it at any time:
+## 設定完成後
 
-| 狀態                                           | What tapping the row does                                                                                                                           |
-| -------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Allowed**                                  | Opens the system page, so you can review or revoke it                                                                                               |
-| **Not asked yet**                            | Requests it                                                                                                                                         |
-| **Denied — select to allow**                 | Explains what the permission is for, then asks again if you agree                                                                                   |
-| **Blocked — select to open system settings** | Android will no longer show its dialog, so this opens the page where you can turn it back on                                                        |
-| **Not required on this version of Android**  | Nothing — the permission does not exist on your device                                                                                              |
-| **Approximate only**                         | Shown on the location row while position sharing is on and Android grants only approximate location. Sharing needs precise location |
+授予權限後，應用程式會開啟主介面。您的第一個動作應該是連線到網狀節點 — 詳細說明請參見 [連線](connections)。尚未設定 LoRa 區域的節點，在您第一次連線時會開啟引導式設定 — 參見 [第一次連線後](connections#after-your-first-connection)。
 
-This matters most for notifications. If you decline them during setup, this row is the way back: Android stops showing the dialog once you have declined firmly (a second denial), at which point this row switches to **Blocked** and sends you to the system settings page instead. The notification prompt exists only on Android 13 and newer — on older versions notifications are on by default and managed from Android's own settings.
+> 💡 **小建議：** 若您在設定期間跳過了任何權限，請在應用程式中開啟 **設定** 的 **權限** 區段。每項執行時期權限都會列在那裡，並顯示目前狀態以及重新授予的途徑 — 包括通知，因為系統不會自行再次為通知提示。
 
-## After Setup
+功能在使用時也會主動詢問。在 **連線** 標籤上，裝置清單上方的卡片會說明藍牙權限的用途，並提供 **授予權限** 按鈕；一旦 Android 不再提示，此按鈕會變為 **開啟設定**。
 
-After you grant permissions, the app opens the main interface. Your first action should be connecting to a MT_SW node — see [Connections](connections) for detailed instructions. A node that has no LoRa region yet opens a guided setup the first time you connect it — see [After your first connection](connections#after-your-first-connection).
+## 在 Google TV 上
 
-> 💡 **Tip:** If you skipped any permissions during setup, open the **Permissions** section of **Settings** in the app. Every runtime permission is listed there with its current state and a way back to it — including notifications, which the system will not prompt for a second time on its own.
+應用程式可以安裝在 Google TV 上，且只需遙控器即可操作。設定會在藍牙步驟後結束。焦點會以一圈光環顯示，節點與聯絡人清單會開在第一列；從畫面內容按 **返回** 會移到目前的標籤，再按一次 **返回** 則回到主畫面。在地圖上，**選取** 會以方向鍵開始平移，再按一次 **選取** 會放大，長按則縮小，按 **返回** 即可離開。在 **頻道** 中，每個頻道旁都有 **上移**、**下移** 與 **刪除**。
 
-Features also ask in context. On the **Connect** tab, a card above the device list explains what the Bluetooth permission is for and offers **Grant permission**; once Android stops prompting, that button becomes **Open settings**.
-
-## On Google TV
-
-The app installs on Google TV and works with only the remote. Setup ends after the Bluetooth step. Focus shows as a ring, and the node and contact lists open on their first row; **Back** from a screen's content moves to the active tab, and a second **Back** goes home. On the map, **Select** starts panning with the D-pad, **Select** again zooms in, holding it zooms out, and **Back** leaves. In **Channels**, each channel has **Move up**, **Move down** and **Delete** beside it.
-
-New to MT_SW? The [getting started guide](https://meshtastic.org/docs/getting-started) on meshtastic.org covers hardware selection, initial node configuration, and your first mesh setup.
+第一次接觸網狀網路嗎？meshtastic.org 上的[入門指南](https://meshtastic.org/docs/getting-started)涵蓋硬體選擇、節點的初始設定，以及您的第一個網狀網路設定。
 
 ## 相關主題
 
-- [Connections](connections) — pair your first node
-- [Messages & Channels](messages-and-channels) — send your first message
-- [Nodes](nodes) — see who else is on your mesh
-- [Map & Waypoints](map-and-waypoints) — view node positions
-- [Settings — Radio & User](settings-radio-user) — configure your node and user profile
+- [連線](connections) — 配對您的第一個節點
+- [訊息與頻道](messages-and-channels) — 發送您的第一則訊息
+- [節點](nodes) — 查看網狀網路上的其他人
+- [地圖與路標](map-and-waypoints) — 檢視節點位置
+- [設定 — 裝置與使用者](settings-radio-user) — 設定您的節點與使用者資料

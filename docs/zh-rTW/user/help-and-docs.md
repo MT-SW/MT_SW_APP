@@ -1,6 +1,6 @@
 ---
-title: Help & In-App Docs
-parent: User Guide
+title: 說明與應用程式內文件
+parent: 使用者指南
 nav_order: 21
 last_updated: 2026-10-21
 description: Browse this documentation inside the app, search it, and ask Chirpy — the on-device AI assistant — questions about MT_SW.
@@ -11,41 +11,41 @@ aliases:
   - assistant
 ---
 
-# Help & In-App Docs
+# 說明與應用程式內文件
 
-This same user documentation ships **inside the app**, so you can read it offline without leaving MT_SW. Open it from **Settings → Help & Documentation**.
+這份使用者文件同時內建於**應用程式內**，因此您無需離開 MT_SW 即可離線閱讀。請從**設定 → 說明與文件**開啟。
 
-## Browsing
+## 瀏覽
 
-The docs browser lists every user-guide page. Tap a page to read it; images and cross-links work as they do here.
+文件瀏覽器會列出每一頁使用者指南。點按某一頁即可閱讀；圖片與交叉連結的運作方式與此處相同。
 
-![In-app documentation browser table of contents](../../assets/screenshots/docs-browser_toc.png)
+![應用程式內文件瀏覽器的目錄](../../assets/screenshots/docs-browser_toc.png)
 
 ### 搜尋
 
-Tap the search field at the top of the docs browser to open a full-screen search view. Type to filter pages by title and keywords — results update as you type, under the same field. The back arrow, or the keyboard's search action, closes the view. The field hides while you scroll down the page list and comes back when you scroll up.
+點按文件瀏覽器頂端的搜尋欄位，即可開啟全螢幕搜尋畫面。輸入文字即可依標題與關鍵字篩選頁面，結果會在同一欄位下方即時更新。返回箭頭或鍵盤上的搜尋動作會關閉此畫面。當您向下捲動頁面清單時，搜尋欄位會隱藏；向上捲動時則會再次出現。
 
-![Searching the in-app documentation](../../assets/screenshots/docs-browser_search.png)
+![在應用程式內搜尋說明文件](../../assets/screenshots/docs-browser_search.png)
 
-A page open in the browser:
+瀏覽器中開啟的頁面：
 
-![A documentation page rendered in the app](../../assets/screenshots/docs-browser_page.png)
+![在應用程式中呈現的文件頁面](../../assets/screenshots/docs-browser_page.png)
 
-### Pages in your language
+### 您語言的頁面
 
-With the app set to a language other than English, a page that has a community translation opens in that language, labeled **Community translated** under its title. On the Google-flavor Android build, a page with no community translation opens in English and is then machine-translated on the phone, labeled **Auto-translated**. FOSS and desktop builds show such a page in English.
+當應用程式設定為英文以外的語言時，若某頁有社群翻譯，則會以該語言開啟，並在標題下方標示為**社群翻譯**。在 Google 版 Android 建置上，若某頁沒有社群翻譯，會先以英文開啟，接著在手機上進行機器翻譯，並標示為**自動翻譯**。FOSS 與電腦版建置會以英文顯示此類頁面。
 
-## Chirpy — the AI Assistant
+## Chirpy — AI 助理
 
-**Chirpy** answers plain-language questions about MT_SW using this bundled documentation as its source. Tap the Chirpy button in the docs browser, type a question, and it replies with an answer and links to the relevant pages.
+**Chirpy** 會以本應用程式內建的文件為來源，回答您關於 MT_SW 的白話問題。點按文件瀏覽器中的 Chirpy 按鈕，輸入問題，它就會回覆答案並附上相關頁面的連結。
 
-![Chirpy AI assistant answering a question with page links](../../assets/screenshots/docs-browser_chirpy.png)
+![Chirpy AI 助理以頁面連結回答問題](../../assets/screenshots/docs-browser_chirpy.png)
 
-Chirpy is Google-flavor Android only. On FOSS and desktop builds the assistant button does not appear at all — the same is true on a phone whose hardware cannot run the on-device model. Browsing and the docs browser's own search work normally on every platform.
+Chirpy 僅限 Google 版 Android。在 FOSS 與電腦版建置上，助理按鈕完全不會出現；硬體無法執行裝置端模型的手機也是如此。瀏覽以及文件瀏覽器本身的搜尋，在所有平台上都能正常運作。
 
-> 🔒 **Privacy:** On supported phones running the Google-flavor build, Chirpy runs **on-device** using Gemini Nano — your questions never leave your phone. A small model downloads on first use.
+> 🔒 **隱私：** 在支援的手機上執行 Google 版建置時，Chirpy 會使用 Gemini Nano 在**裝置端**執行——您的問題不會離開您的手機。首次使用時會下載一個小型模型。
 
 ## 相關主題
 
-- [Translate the App](translate) — how these pages get localized into other languages
-- [App Functions](app-functions) — the separate system-AI integration (distinct from Chirpy)
+- [翻譯應用程式](translate)：這些頁面如何被翻譯成其他語言
+- [應用程式功能](app-functions)：與 Chirpy 分開的系統 AI 整合功能

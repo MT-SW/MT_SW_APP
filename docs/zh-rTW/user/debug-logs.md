@@ -1,9 +1,9 @@
 ---
-title: Debug Logs
-parent: User Guide
+title: 除錯記錄
+parent: 使用者指南
 nav_order: 22
-last_updated: 2026-11-15
-description: View and export the app's own debug logs from inside the app, and attach a capture to a GitHub issue to help diagnose bugs — no adb required.
+last_updated: 2026-11-16
+description: View and export the app's own debug logs from inside the app, and attach a capture to a bug report to help diagnose bugs — no adb required.
 aliases:
   - debug-logs
   - logcat
@@ -11,68 +11,69 @@ aliases:
   - bug-report
 ---
 
-# Debug Logs
+# 除錯記錄
 
-When something misbehaves, the app's debug logs are the single most useful thing you can attach to a bug report. MT_SW can capture them **for you, from inside the app** — you don't need `adb` or any desktop tooling to collect them.
+當某些功能出現異常時，應用程式的除錯記錄是您能附在錯誤回報中最有用的資料。MT_SW 可以**直接在應用程式內為您擷取**這些記錄，您不需要 `adb` 或任何電腦工具來收集它們。
 
-Open the **Debug Panel** from **Settings → Advanced → Debug Panel**.
+從 **設定 → 進階 → 除錯面板** 開啟 **除錯面板**。
 
-If you're filing an issue, export your logs (see [Exporting](#exporting)) and attach the `.txt` file to your report on the [Meshtastic-Android issue tracker](https://github.com/meshtastic/Meshtastic-Android/issues). A log capture that covers the moment the problem happened turns "it doesn't work" into something a developer can actually track down.
+如果您要提交問題，請匯出您的記錄（請參閱[匯出](#exporting)），並將 `.txt` 檔案附在您的回報中：MT_SW 的錯誤請透過 **設定 → 回報錯誤或建議**（我們的 Discord、群組與 mesh）提交；只有當這個錯誤在原版應用程式中也會發生時，才可以在 [Meshtastic-Android 問題追蹤](https://github.com/meshtastic/Meshtastic-Android/issues)回報。涵蓋問題發生當下的記錄擷取，能讓「無法使用」變成開發人員真正能追查的內容。
 
-## The two tabs
+## 兩個頁籤
 
-The Debug Panel has three tabs:
+除錯面板有四個頁籤（**裝置記錄** 是 MT_SW 新增的）：
 
-- **Packets** — the decoded mesh traffic your node has sent and received (protocol-level messages). Useful for diagnosing mesh and routing behavior.
-- **App logs** — the app's own diagnostic log (Android _logcat_), including warnings, errors, and stack traces from the app itself. This is usually what a bug report needs.
-- **Mirror** — a live view of the connected node's screen with remote controls; see [Mirror](#mirror).
+- **封包** — 您的節點收發的已解碼 mesh 流量（協定層級的訊息）。適合用來診斷 mesh 與路由行為。
+- **應用程式記錄** — 應用程式自身的診斷記錄（Android *logcat*），包括來自應用程式本身的警告、錯誤與堆疊追蹤。這通常是錯誤回報最需要的內容。
+- **裝置記錄** — 無線電本身即時傳送的記錄（與其序列埠相同），提供搜尋、等級顏色與匯出。請先在裝置的安全設定中啟用「除錯記錄」。透過藍牙時，任何韌體都能使用；透過 Wi-Fi 與 USB 時，則只有 MT_SW 韌體才能使用。
+- **鏡像** — 已連線節點螢幕的即時畫面，並附遠端控制；請參閱[鏡像](#mirror)。
 
-The **Packets** and **App logs** tabs each have their own **export** button and produce their own file, so you can grab whichever is relevant — or both.
+**封包** 與 **應用程式記錄** 頁籤各自有 **匯出** 按鈕，並產生各自的檔案，因此您可以只取得相關的那一份，或兩份都取得。
 
-## Viewing packets
+## 查看封包
 
-The **Packets** tab lists each logged packet; tap one to expand it, including its decoded payload where there is one.
+**封包** 頁籤會列出每個已記錄的封包；點選一個即可展開，若有已解碼的內容，也會一併顯示。
 
-- **Search** — type in **Search in logs…** to highlight matches, and step between them with the arrows.
-- **Filters** — add your own text filters, or pick from **Preset Filters**: your own node ID, the broadcast address `!ffffffff`, `decoded`, today's date, and each port name. The match toggle switches between matching any filter and matching all of them.
-- **Settings** — the gear icon shows **Store mesh logs**, which turns writing packets to the log on or off, and **MeshLog retention period**, from one hour to a year, or **Never delete logs**.
-- **Clear Logs** — the delete icon removes every stored packet, after you confirm.
+- **搜尋** — 在 **在記錄中搜尋…** 中輸入文字，即可醒目標示符合的項目，並用箭頭在它們之間切換。
+- **篩選** — 您可以新增自己的文字篩選條件，或從 **預設篩選** 中選擇：您自己的節點 ID、廣播位址 `!ffffffff`、`decoded`、今天的日期，以及每個連接埠名稱。比對開關可在「符合任一篩選條件」與「符合全部篩選條件」之間切換。
+- **設定** — 齒輪圖示會顯示 **儲存 mesh 記錄**，用來開啟或關閉將封包寫入記錄的功能，以及 **MeshLog 保留期限**（從一小時到一年），或 **永不刪除記錄**。
+- **清除記錄** — 垃圾桶圖示會在您確認後，刪除所有已儲存的封包。
 
-## Viewing app logs
+## 查看應用程式記錄
 
-The **App logs** tab shows the most recent log lines from **this app only** — never other apps on your phone.
+**應用程式記錄** 頁籤只顯示**本應用程式**最近的記錄行，絕不會顯示您手機上其他應用程式的記錄。
 
-- **Search** — type in the search box to filter to matching lines.
-- **Level filter** — the **V / D / I / W / E** chips toggle Verbose, Debug, Info, Warn, and Error lines. Tap a level to hide it; tap again to bring it back. Fatal lines are always shown.
-- **Refresh** — the refresh icon re-reads the latest logs.
+- **搜尋** — 在搜尋框中輸入文字，即可篩選出符合的記錄行。
+- **等級篩選** — **V / D / I / W / E** 標籤可切換 Verbose（詳細）、Debug（除錯）、Info（資訊）、Warn（警告）與 Error（錯誤）記錄行。點選某個等級即可隱藏；再點一次即可重新顯示。Fatal（致命）記錄行一律會顯示。
+- **重新整理** — 重新整理圖示會重新讀取最新的記錄。
 
-Error and warning lines are tinted so problems stand out.
+錯誤與警告記錄行會以顏色標示，讓問題一目了然。
 
-## Mirror
+## 鏡像
 
-The **Mirror** tab shows the screen of the connected node. It reads **Not connected to a device.** with no connection, and **Screen mirroring needs newer firmware** when the node does not report a display; the D-pad still sends keys in that case.
+**鏡像** 頁籤會顯示已連線節點的螢幕。沒有連線時會顯示 **尚未連接到裝置。**；當節點未回報顯示器時，則會顯示 **螢幕鏡像需要較新的韌體**，此時方向鍵仍然可以發送按鍵。
 
-- **Mirror off / Mirroring** — the switch streams the screen continuously, and **Refresh** fetches one frame. On an e-ink display prefer **Refresh**, since the screen updates slowly.
-- **D-pad** — arrow keys, **OK**, and **Back** press the node's buttons.
-- **Keyboard** — the **Keyboard** chip captures keys: arrows navigate, Enter is OK, Esc is back, and typed text reaches the node. On a node without a touch panel, tapping the mirrored screen toggles it too. On a touch-capable node, a tap or touch & hold on the image sends a touch, and a swipe sends one direction.
+- **鏡像關閉 / 鏡像中** — 開關會持續串流螢幕畫面，**重新整理** 則只取得一張畫面。若使用電子紙顯示器，建議使用 **重新整理**，因為螢幕更新較慢。
+- **方向鍵** — 方向鍵、**確定** 與 **返回** 會按下節點的按鈕。
+- **鍵盤** — **鍵盤** 標籤會擷取按鍵：方向鍵用來導覽，Enter 為確定，Esc 為返回，輸入的文字會傳送到節點。在沒有觸控面板的節點上，點選鏡像畫面也會切換鍵盤。在支援觸控的節點上，在圖像上點選或長按會送出觸控，滑動則會送出一個方向。
 
-Mirroring stops when you leave the tab, and the controls are off on a managed node.
+離開此頁籤時鏡像會停止，而在受管節點上這些控制項會關閉。
 
-Mirroring needs firmware newer than 2.8.2 on a node running BaseUI. InkHUD nodes can't be mirrored, and Meshtastic UI (MUI) nodes only on firmware built with MUI mirroring, which no release enables, and only on boards that can also run BaseUI. An MUI node streams to one connection at a time, so a second app gets no picture until the first stops.
+鏡像需要在執行 BaseUI 的節點上使用高於 2.8.2 的韌體。InkHUD 節點無法鏡像，而 Meshtastic UI（MUI）節點只有在使用內建 MUI 鏡像的韌體時才能鏡像（目前沒有任何發布版本啟用此功能），而且只限於也能執行 BaseUI 的開發板。MUI 節點一次只會對一個連線串流，因此在第一個應用程式停止之前，第二個應用程式無法取得畫面。
 
-## Exporting
+## 匯出
 
-Tap the **download** icon to save the current logs to a file. The app first shows a warning about what the file contains — confirm it, then choose where the file goes through the system file picker. The file is named with a timestamp (for example `meshtastic_logcat_20260701_143312.txt`) so repeated exports never overwrite each other. The same warning guards the **Packets** tab export.
+點選 **下載** 圖示，即可將目前的記錄儲存到檔案。應用程式會先顯示一則關於檔案內容的警告，確認後，再透過系統檔案選擇器選擇檔案的儲存位置。檔案會以時間戳記命名（例如 `meshtastic_logcat_20260701_143312.txt`），因此重複匯出時不會互相覆蓋。**封包** 頁籤的匯出也會受到同樣的警告保護。確認警告後，應用程式會詢問格式：文字或 JSON（資料相同，但不含金鑰與密碼，並以結構化形式呈現），適用於封包記錄、裝置記錄與 logcat。
 
-Attach that file to your GitHub issue.
+將該檔案附在您的回報中（請參閱上方說明要寄到哪裡）。
 
-> 🔒 **Privacy:** Exports automatically **redact** private keys, admin keys, session passkeys, and channel PSKs, and suppress raw packet bytes. Everything else stays — the file can contain your message text, precise locations, and node details. Read it before sharing it publicly, and share privately if you have any doubt.
+> 🔒 **隱私：** 匯出時會自動**遮蔽**私人金鑰、管理員金鑰、工作階段通行碼與頻道 PSK，並隱藏原始封包位元組。其他內容都會保留——檔案可能包含您的訊息文字、精確位置與節點詳細資料。若您有任何疑慮，請在公開分享前先閱讀內容，並改為私下分享。
 
-## 桌面版
+## 電腦版
 
-The desktop app has no system logcat, so the **App logs** tab shows the app's own captured log output instead. Search, filtering, and export work the same way. Release builds capture Info, Warn, and Error lines; Verbose and Debug lines appear only in development builds.
+電腦版應用程式沒有系統的 logcat，因此 **應用程式記錄** 頁籤會改為顯示應用程式自己擷取的記錄輸出。搜尋、篩選與匯出的運作方式相同。正式版建置會擷取 Info、Warn 與 Error 記錄行；Verbose 與 Debug 記錄行只會出現在開發版建置中。
 
 ## 相關主題
 
-- [Help & In-App Docs](help-and-docs) — reading this documentation offline inside the app
-- [Connections](connections) — if the problem is getting connected to your node in the first place
+- [說明與應用程式內文件](help-and-docs) — 離線在應用程式內閱讀本文件
+- [連線](connections) — 如果問題出在無法連上您的節點

@@ -1,6 +1,6 @@
 ---
-title: Telemetry & Sensors
-parent: User Guide
+title: 遙測與感測器
+parent: 使用者指南
 nav_order: 9
 last_updated: 2026-11-15
 description: Sensor data on the mesh — supported environment, air quality, and power sensors, plus configuration and viewing guides.
@@ -11,147 +11,143 @@ aliases:
   - power-metrics
 ---
 
-# Telemetry & Sensors
+# 遙測與感測器
 
-MT_SW nodes can collect and share sensor data across the mesh network. Telemetry allows nodes equipped with sensors to broadcast environmental, power, and device health information, visible on the node detail screen and logged over time.
+網狀節點可以在整個網狀網路中收集並分享感測器資料。遙測讓配備感測器的節點能廣播環境、功率與裝置健康資訊，這些資訊會顯示在節點詳細資訊畫面上，並隨時間記錄下來。
 
 ## 裝置遙測
 
-All MT_SW nodes report basic device telemetry:
+所有網狀節點都會回報基本的裝置遙測：
 
-| 公制（公里/公尺）     | 描述說明                                            | Typical Range                                                      |
-| ------------- | ----------------------------------------------- | ------------------------------------------------------------------ |
-| Battery Level | Charge percentage                               | 0–100%                                                             |
-| 電壓            | Battery voltage                                 | 3.0–4.2V (LiPo) |
-| 頻道利用率         | % of local airtime in use                       | 0–100%                                                             |
-| 空中時間使用率       | % of the last hour this node spent transmitting | 0–100%                                                             |
-| 運行時間          | Seconds since last boot                         | Varies                                                             |
+| 指標 | 說明 | 典型範圍 |
+|--------|-------------|---------------|
+| 電量 | 充電百分比 | 0–100% |
+| 電壓 | 電池電壓 | 3.0–4.2V（鋰聚合物） |
+| ChUtil | 本機空中時間的使用百分比 | 0–100% |
+| AirUtil | 此節點在過去一小時中用於傳輸的百分比 | 0–100% |
+| 開機時間 | 自上次開機以來的秒數 | 視情況而定 |
 
-## Environment Sensors
+## 環境感測器
 
-Supported environmental sensors:
+支援的環境感測器：
 
-### Temperature & Humidity
+### 溫度與濕度
 
-| 感測器     | 溫度 | 濕度 | 氣壓 | 備註                      |
-| ------- | -- | -- | -- | ----------------------- |
-| BME280  | ✓  | ✓  | ✓  | Recommended all-in-one  |
-| BME680  | ✓  | ✓  | ✓  | Adds gas resistance/IAQ |
-| SHT31   | ✓  | ✓  | —  | High accuracy           |
-| MCP9808 | ✓  | —  | —  | Precision temperature   |
-| LPS22   | —  | —  | ✓  | Pressure only           |
+| 感測器 | 溫度 | 濕度 | 氣壓 | 備註 |
+|--------|-------------|----------|----------|-------|
+| BME280 | ✓ | ✓ | ✓ | 建議的一體式感測器 |
+| BME680 | ✓ | ✓ | ✓ | 另加氣體電阻／IAQ |
+| SHT31 | ✓ | ✓ | — | 高精確度 |
+| MCP9808 | ✓ | — | — | 精密溫度 |
+| LPS22 | — | — | ✓ | 僅氣壓 |
 
-### Air Quality
+### 空氣品質
 
-| 感測器      | 公制（公里/公尺）                                          | 備註                                                                                                                                                                                                                         |
-| -------- | -------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| BME680   | Gas Resistance / IAQ                               | Volatile organic compounds                                                                                                                                                                                                 |
-| PMSA003I | PM1.0, PM2.5, PM10 | See [Air Quality Metrics](#air-quality-metrics)                                                                                                                                                                            |
-| SEN55    | PM, VOC, NOx, Temp, Humidity                       | Multi-sensor. Its VOC and NOx indexes show as cards and chart series                                                                                                                                       |
-| SEN6x    | PM, CO₂, Temp, Humidity                            | Its status register is always exported; when it reports a fault (fan, RH&T, gas, CO₂, HCHO or PM), the fault names appear as a Sensor Status card and on each Air Quality log entry |
+| 感測器 | 指標 | 備註 |
+|--------|--------|-------|
+| BME680 | 氣體電阻／IAQ | 揮發性有機化合物 |
+| PMSA003I | PM1.0、PM2.5、PM10 | 參見 [空氣品質指標](#air-quality-metrics) |
+| SEN55 | PM、VOC、NOx、溫度、濕度 | 多合一感測器。其 VOC 與 NOx 指數會以卡片及圖表系列顯示 |
+| SEN6x | PM、CO₂、溫度、濕度 | 其狀態暫存器一律會匯出；當它回報故障（風扇、RH&T、氣體、CO₂、HCHO 或 PM）時，故障名稱會以感測器狀態卡片顯示，並出現在每一筆空氣品質日誌項目上 |
 
-### Soil
+### 土壤
 
-| 公制（公里/公尺） | 單位      | 備註                                              |
-| --------- | ------- | ----------------------------------------------- |
-| 土壤溫度      | °C / °F | Reported alongside soil moisture by soil probes |
-| 土壤濕度      | %       | Volumetric water content                        |
+| 指標 | 單位 | 備註 |
+|--------|------|-------|
+| 土壤溫度 | °C / °F | 由土壤探針與土壤濕度一併回報 |
+| 土壤濕度 | % | 體積含水量 |
 
-Both appear as info cards on the node detail screen, next to the other environment readings.
+兩者都會以資訊卡片的形式出現在節點詳細資訊畫面上，與其他環境讀數並列。
 
-Soil probe and water-quality sonde chemistry (pH, conductivity, salinity, NPK, dissolved oxygen, ORP, turbidity, nitrate, ammonium, oxygen demand, solar irradiance) appears as a **Soil & Water** row of info cards on the node detail screen once a node reports any of it, and is included in the node database export. It has no chart or log screen, and the row has no request button.
+土壤探針與水質探測器的化學資料（pH、導電度、鹽度、NPK、溶氧、ORP、濁度、硝酸鹽、銨、需氧量、太陽輻照度）會在節點回報其中任何一項後，以 **土壤與水** 列資訊卡片的形式出現在節點詳細資訊畫面上，並包含在節點資料庫匯出中。它沒有圖表或日誌畫面，該列也沒有請求按鈕。
 
-### Light & UV
+### 光線與紫外線
 
-| 感測器      | 公制（公里/公尺）                              |
-| -------- | -------------------------------------- |
-| OPT3001  | Ambient light (lux) |
-| VEML7700 | Ambient light (lux) |
-| LTR390   | UV index                               |
+| 感測器 | 指標 |
+|--------|--------|
+| OPT3001 | 環境光（勒克斯） |
+| VEML7700 | 環境光（勒克斯） |
+| LTR390 | 紫外線指數 |
 
-### Weather and Other Readings
+### 天氣與其他讀數
 
-| 公制（公里/公尺）                                              | 單位                   | Where it appears                                                                                                                                                                                                              |
-| ------------------------------------------------------ | -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Wind speed                                             | km/h or mph          | Card and chart. Sensors report meters per second; the app converts to match your unit setting, and the chart uses the same unit as the card                                                                   |
-| Wind direction, gust, and lull                         | degrees, km/h or mph | Listed with each reading on the Environment Metrics screen; not charted                                                                                                                                                       |
-| Rainfall, last hour and last 24 hours                  | mm or in             | Listed with each reading on the Environment Metrics screen; not charted                                                                                                                                                       |
-| Lightning, strikes in the last hour and storm distance | count, km or mi      | Card and listed with each reading on the Environment Metrics screen; not charted. From an AS3935 detector. Storm distance is always in km or mi, since the detector resolves whole kilometers |
-| 輻射                                                     | µR/h                 | Card and chart                                                                                                                                                                                                                |
-| 重量                                                     | kg or lb             | Card only — load cells, such as a beehive scale                                                                                                                                                                               |
-| 距離                                                     | mm or in             | Card only — water level, from a distance sensor                                                                                                                                                                               |
-| Dew point                                              | °C or °F             | Card only — computed from temperature and humidity                                                                                                                                                                            |
-| 1-Wire temperature                                     | °C or °F             | Card and chart, up to eight DS18B20-style probes                                                                                                                                                                              |
-| ADC voltage                                            | 伏特                   | Card and chart, up to eight raw analog channels                                                                                                                                                                               |
+| 指標 | 單位 | 顯示位置 |
+|--------|------|------------------|
+| 風速 | km/h 或 mph | 卡片與圖表。感測器回報的是公尺每秒；應用程式會依您的單位設定進行換算，圖表使用與卡片相同的單位 |
+| 風向、陣風與風力減弱 | 度、km/h 或 mph | 列在環境指標畫面的各筆讀數中；不繪製圖表 |
+| 降雨量，過去一小時與過去 24 小時 | mm 或 in | 列在環境指標畫面的各筆讀數中；不繪製圖表 |
+| 閃電，過去一小時的閃擊次數與風暴距離 | 次數、km 或 mi | 卡片，並列在環境指標畫面的各筆讀數中；不繪製圖表。來自 AS3935 偵測器。風暴距離一律以 km 或 mi 顯示，因為偵測器的解析度為整公里 |
+| 輻射 | µR/h | 卡片與圖表 |
+| 重量 | kg 或 lb | 僅卡片 — 例如蜂箱秤等稱重感測器 |
+| 距離 | mm 或 in | 僅卡片 — 水位，由距離感測器測得 |
+| 露點 | °C 或 °F | 僅卡片 — 由溫度與濕度計算得出 |
+| 1-Wire 溫度 | °C 或 °F | 卡片與圖表，最多八個 DS18B20 型探針 |
+| ADC 電壓 | V | 卡片與圖表，最多八個原始類比通道 |
 
-## 電源計量資料
+## 功率指標
 
-Nodes with INA-series power sensors can report:
+配備 INA 系列功率感測器的節點可以回報：
 
-| 公制（公里/公尺） | 描述說明                            |
-| --------- | ------------------------------- |
-| 電壓        | Per-channel voltage reading     |
-| 目前        | Per-channel current draw, in mA |
+| 指標 | 說明 |
+|--------|-------------|
+| 電壓 | 各頻道的電壓讀數 |
+| 電流 | 各頻道的電流耗用，單位為 mA |
 
-The node detail screen shows read-only cards for every channel that reported data, up to eight. Use the chart button on the **Power Metrics** row to open the chart screen, which lists a chip for every channel that reported data — up to eight — and charts the one you select. Rename a channel there, in the label field under the chips, to something like Solar or Battery. There is no separate wattage reading; the app charts voltage and current, and does not compute power from them.
+節點詳細資訊畫面會為每個回報了資料的頻道顯示唯讀卡片，最多八個。使用 **功率指標** 列上的圖表按鈕即可開啟圖表畫面，畫面會為每個回報了資料的頻道列出一個標籤（最多八個），並繪製您選擇的那一個。在標籤下方的名稱欄位中，可以為頻道重新命名，例如改為 太陽能 或 電池。此處沒有獨立的瓦數讀數；應用程式會繪製電壓與電流，但不會根據它們計算功率。
 
-Useful for monitoring solar charging or battery health on remote nodes.
+這對於監控遠端節點的太陽能充電或電池健康狀態非常有用。
 
-## Configuring Telemetry
+## 設定遙測
 
-1. Navigate to **Settings → Module configuration → Telemetry**.
-2. Each metric group has its own enable toggle and its own interval:
+1. 前往 **設定 → 模組設定 → 遙測**。
+2. 每個指標群組都有自己的啟用開關與間隔：
+   - **裝置指標** — 電量、電壓、開機時間、ChUtil 與 AirUtil。其開關 **廣播裝置指標** 只在韌體 2.7.13 及更新版本上出現。關閉後，節點會停止向網狀網路廣播這些指標，但仍會將其發送給已連線的應用程式；在較舊的韌體上，您可以更改間隔，但無法停止廣播
+   - **環境指標** — 溫度、濕度、氣壓及其他感測器讀數
+   - **空氣品質指標** — 微粒與 CO₂ 讀數
+   - **功率指標** — 各頻道的電壓與電流讀數
 
-   - **Device Metrics** — battery, voltage, uptime, ChUtil, and AirUtil. Its toggle, **Broadcast Device Metrics**, appears only on firmware 2.7.13 and later. Turned off, the node stops broadcasting these metrics to the mesh but still sends them to the connected app; on older firmware you can change the interval but not stop the broadcast
-   - **Environment Metrics** — temperature, humidity, pressure and the other sensor readings
-   - **Air Quality Metrics** — particulate and CO₂ readings
-   - **Power Metrics** — the per-channel voltage and current readings
+   環境指標另有一個開關 **在裝置螢幕上顯示**，可將其讀數顯示在節點自身的螢幕上，並有 **顯示華氏溫度**，讓其溫度在該螢幕上以華氏顯示。功率指標則有 **功率畫面**，用途相同。
 
-   Environment has an extra toggle, **Show on device screen**, to show its readings on the node's own
-   screen, and **Display Fahrenheit** to show its temperatures there in Fahrenheit. Power has
-   **Power Screen** for the same purpose.
+### 選擇間隔
 
-### Choosing an Interval
+這些都是標稱值，而非嚴格的排程。在擁擠的網狀網路上，韌體會根據線上節點的數量，自動退讓到較長的間隔，因此您無需依網狀網路大小手動調整。只有為了節省電量時，才需要刻意延長間隔。
 
-These are nominal values, not hard schedules. On a congested mesh the firmware automatically
-backs off to longer intervals based on how many nodes are online, so you do not need to
-hand-tune them for mesh size. Lengthen them deliberately only to save battery.
 
-## Air Quality Metrics
+## 空氣品質指標
 
-Nodes with particulate matter or CO₂ sensors report air quality data:
+配備微粒物質或 CO₂ 感測器的節點會回報空氣品質資料：
 
-| 公制（公里/公尺）             | 單位    | 描述說明                                                               |
-| --------------------- | ----- | ------------------------------------------------------------------ |
-| PM1.0 | µg/m³ | Ultrafine particulate matter                                       |
-| PM2.5 | µg/m³ | Fine particulate matter                                            |
-| PM10                  | µg/m³ | Coarse particulate matter                                          |
-| VOC Index             | 1–500 | Volatile organic compounds, from a Sensirion SGP40, SGP41 or SEN5x |
-| NOx Index             | 1–500 | Nitrogen oxides, from a Sensirion SGP41 or SEN5x                   |
-| CO₂                   | ppm   | Carbon dioxide concentration                                       |
+| 指標 | 單位 | 說明 |
+|--------|------|-------------|
+| PM1.0 | µg/m³ | 超細微粒物質 |
+| PM2.5 | µg/m³ | 細微粒物質 |
+| PM10 | µg/m³ | 粗微粒物質 |
+| VOC 指數 | 1–500 | 揮發性有機化合物，來自 Sensirion SGP40、SGP41 或 SEN5x |
+| NOx 指數 | 1–500 | 氮氧化物，來自 Sensirion SGP41 或 SEN5x |
+| CO₂ | ppm | 二氧化碳濃度 |
 
-CO₂ sensors such as the SCD4x also report their own temperature and humidity, which appear alongside the readings above. From PM2.5 history the app additionally derives an **EPA NowCast AQI** value.
+SCD4x 等 CO₂ 感測器也會回報自己的溫度與濕度，這些數值會與上述讀數並列顯示。應用程式還會根據 PM2.5 歷史資料推算出 **EPA NowCast AQI** 數值。
 
-The CO₂ reading is color-coded by severity (Good → Stuffy → Poor → Unsafe → Evacuate). See [Node Metrics — Air Quality](node-metrics#air-quality-metrics) for the exact ppm bands, colors, and AQI detail.
+CO₂ 讀數會依嚴重程度上色（良好 → 悶濁 → 差 → 不安全 → 撤離）。有關確切的 ppm 範圍、顏色與 AQI 細節，參見 [節點指標 — 空氣品質](node-metrics#air-quality-metrics)。
 
-Air quality data can be viewed as info cards on the node detail screen, charted over time, and exported to CSV.
+空氣品質資料可以以資訊卡片的形式在節點詳細資訊畫面上檢視、隨時間繪製成圖表，並匯出為 CSV。
 
-## Viewing Telemetry
+## 檢視遙測
 
-1. Navigate to **Nodes** and select a node.
-2. The **Telemetry** section lists a row for each metric type — Device, Environment, Air Quality, Power, Host, PAX, and the rest — whether or not this node has reported it. A row fills in with readings, and grows a chart button, once that node has sent that kind of telemetry. An empty row means nothing has arrived, not that the sensor is missing. **Soil & Water** is the exception: its row appears only after the node reports soil or water readings.
-3. Use the chart button on a row to open that metric's history, where you can pick a time frame. The Device, Environment, Air Quality, Power, Signal Quality, and Position screens also export their readings as CSV.
+1. 前往 **節點** 並選取一個節點。
+2. **遙測** 區段會為每種指標類型列出一列 — 裝置、環境、空氣品質、功率、主機、PAX 等等 — 無論該節點是否已回報過。一列會在節點傳送過該類型的遙測後填入讀數，並出現圖表按鈕。空的列表示尚未收到任何資料，而不代表感測器不存在。**土壤與水** 是例外：只有在節點回報土壤或水質讀數後，其列才會出現。
+3. 使用某一列上的圖表按鈕，即可開啟該指標的歷史紀錄，並選擇時間範圍。裝置、環境、空氣品質、功率、訊號品質與位置畫面也都可以將其讀數匯出為 CSV。
 
-![Node detail screen with the telemetry chart action menu open](../../assets/screenshots/node-metrics_telemetric_actions.png)
+![開啟了遙測圖表動作選單的節點詳細資訊畫面](../../assets/screenshots/node-metrics_telemetric_actions.png)
 
-## 故障排除
+## 疑難排解
 
-- **No environment data showing?** The remote node needs a physical sensor connected (e.g., BME280 on I2C). Device telemetry (battery, uptime) is always available, but environment metrics require hardware.
-- **Stale readings?** Check the reporting interval — very long intervals (7200s+) mean data updates infrequently. Also verify the remote node is still online.
-- **Sensor conflict on I2C bus?** Some sensors share I2C addresses. If you have multiple sensors on the same bus, check for address collisions in the node's serial debug output.
+- **沒有顯示環境資料？** 遠端節點需要連接實體感測器（例如 I2C 上的 BME280）。裝置遙測（電量、開機時間）隨時可用，但環境指標需要硬體。
+- **讀數過時？** 請檢查回報間隔 — 非常長的間隔（7200 秒以上）代表資料更新並不頻繁。同時確認遠端節點仍在線上。
+- **I2C 匯流排上的感測器衝突？** 有些感測器共用 I2C 位址。若您在同一匯流排上有多個感測器，請在節點的序列除錯輸出中檢查是否有位址衝突。
 
-## Related Topics
+## 相關主題
 
-- [Node Metrics](node-metrics) — view telemetry data on the node detail screen
-- [Settings — Modules & Admin](settings-module-admin) — telemetry module configuration
-- [Units & Locale](units-and-locale) — temperature and pressure display units
+- [節點指標](node-metrics) — 在節點詳細資訊畫面上檢視遙測資料
+- [設定 — 模組與管理](settings-module-admin) — 遙測模組設定
+- [單位與地區格式](units-and-locale) — 溫度與氣壓的顯示單位

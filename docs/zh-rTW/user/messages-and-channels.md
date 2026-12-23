@@ -5,7 +5,7 @@ nav_order: 3
 last_updated: 2026-12-22
 description: Send and receive messages, manage channels, configure encryption, search conversations, and use quick chat, reactions, and message actions.
 aliases:
-  - 頻道
+  - channels
   - direct-messages
   - messaging
   - conversations
@@ -13,300 +13,269 @@ aliases:
 
 # 訊息與頻道
 
-MT_SW 支援兩種通訊模式：頻道廣播與私訊。
+MT_SW 支援兩種通訊模式：**頻道廣播**與**私訊**。
 
 ## 頻道
 
-頻道是共享的通訊群組。所有設定相同頻道金鑰的節點均可在該頻道上讀取與傳送訊息。
+頻道是共用的通訊群組。所有設定相同頻道金鑰的節點，都可以讀取與傳送該頻道上的訊息。
 
 ### 預設頻道
 
-Every MT_SW node comes with a default **LongFast** channel. It is encrypted with a well-known default key, so anyone running MT_SW on the same preset can read it.
+每個網狀網路節點都內建一個預設的 **LongFast** 頻道。它使用眾所周知的預設金鑰加密，因此同一預設下的任何人都能讀取。
 
 ### 頻道安全性
 
-Each channel carries a lock icon that shows how well it is protected. Tap the icon to see the same explanation inside the app.
+每個頻道都有一個鎖頭圖示，顯示其保護程度。點按圖示即可在應用程式內看到相同的說明。
 
-| 圖示                                 | 代表意義                                                                                                                                                  |
-| ---------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Green closed lock                  | The channel is securely encrypted, with either a 128-bit or a 256-bit AES key.                                                        |
-| Yellow open lock                   | The channel is not securely encrypted — it uses no key at all, or a well-known one-byte key — and it does not carry precise location. |
-| Red open lock                      | Not securely encrypted, and the channel carries precise location data.                                                                |
-| Red open lock with a warning badge | Not securely encrypted, carrying precise location data, and uplinking that data to the internet over MQTT.                            |
+| 圖示 | 意義 |
+|------|---------------|
+| 綠色閉鎖 | 頻道已安全加密，使用 128 位元或 256 位元 AES 金鑰。 |
+| 黃色開鎖 | 頻道未安全加密：完全沒有金鑰，或只使用眾所周知的單位元組金鑰；且不承載精確位置。 |
+| 紅色開鎖 | 未安全加密，且頻道承載精確位置資料。 |
+| 紅色開鎖加上警告標章 | 未安全加密、承載精確位置資料，並透過 MQTT 將該資料上傳到網際網路。 |
 
-Key length alone does not change the icon: a 128-bit key and a 256-bit key both show the green lock.
+僅金鑰長度不會改變圖示：128 位元與 256 位元金鑰都會顯示綠色鎖頭。
 
-> 🔒 **Security:** Always configure a unique PSK for private communications. 預設頻道刻意設計為開放，以便新使用者能探索 mesh 網路 — 但對於任何敏感內容，請另行建立獨立的加密頻道。
+> 🔒 **安全性：** 私密通訊請務必設定獨一無二的 PSK。預設頻道刻意保持開放，讓新使用者能發現網狀網路，但任何敏感內容都應建立另一個加密頻道。
 
 ### 新增頻道
 
-1. Connect to your node. The **Channels** row stays grayed out until the app has a connection — see [Connections](connections).
-2. Go to **Settings**, then tap **Channels** under **Configuration**.
-3. Tap the **+** button to add a channel. The editor opens on the new entry.
-4. Set the channel name and the **PSK**, and choose whether the channel uses MQTT uplink and downlink. Naming a new channel generates a fresh 256-bit key for you; the refresh icon beside **PSK** generates another one.
-5. Tap **Save** to close the editor. The change is still only on your phone.
-6. Tap **Send** at the bottom of the channel list to write the changes to the node. **Cancel**, or leaving the screen without tapping **Send**, throws them away.
-7. Optional: share the channels with the people who need access — see [Sharing and importing channels](#sharing-and-importing-channels).
+1. 連線到您的節點。在應用程式連線前，**頻道**列會保持灰色不可用，請參閱[連線](connections)。
+2. 前往**設定**，點按**配置**下的**頻道**。
+3. 點按 **+** 按鈕新增頻道。編輯器會開啟新的項目。
+4. 設定頻道名稱與 **PSK**，並選擇該頻道是否使用 MQTT 上傳與下載。為新頻道命名時會自動產生一組全新的 256 位元金鑰；**PSK** 旁的重新整理圖示會再產生另一組。
+5. 點按**儲存**關閉編輯器。此變更目前只存在於您的手機上。
+6. 點按頻道清單底部的**傳送**，將變更寫入節點。點按**取消**，或未點按**傳送**就離開畫面，都會捨棄這些變更。
+7. 選填：與需要存取權的人分享頻道，請參閱[分享與匯入頻道](#sharing-and-importing-channels)。
 
-Tapping an existing channel opens the same editor, where you can change the name, the PSK, MQTT uplink and downlink, and position precision. On a channel that is not securely encrypted, **Precise location** is disabled and the precision slider stops at 15 bits. On firmware 2.7.13 or newer the editor also has **Mute on radio**, for your own node and over remote admin. It silences the channel's buzzer, LED and screen alerts on the radio, and its notifications in every app connected to it, except a critical alert or a message that mentions you. A message with a bell character still sets off the radio's bell alerts, if those are on. On the **Messages** tab such a channel shows the mute icon, and its **Mute notifications** dialog says it is muted on the radio. A shared channel code never carries a mute, and an import keeps the mutes the app last read from your node. Every edit on this screen — adding, editing, deleting, or dragging a channel into a new order — waits on **Send** the same way.
+點按既有頻道會開啟同一個編輯器，您可以在其中變更名稱、PSK、MQTT 上傳與下載，以及位置精度。若頻道未安全加密，**精確位置**會停用，精度滑桿會停在 15 位元。韌體 2.7.13 或更新版本的編輯器還提供**在裝置上靜音**，適用於您自己的節點與遠端管理。它會關閉裝置上該頻道的蜂鳴器、LED 與螢幕提醒，並關閉所有連線應用程式中該頻道的通知，但緊急提醒或提及您的訊息除外。含有鈴聲字元的訊息仍會觸發裝置的鈴聲提醒（若已開啟）。在**訊息**分頁中，此類頻道會顯示靜音圖示，其**靜音通知**對話框會說明它已在裝置上靜音。分享的頻道代碼永遠不會帶有靜音設定，匯入時會保留應用程式上次從您節點讀取到的靜音設定。此畫面上的每項編輯（新增、編輯、刪除，或拖曳頻道重新排序）都需要點按**傳送**才會生效。
 
-### Sharing and importing channels
+### 分享與匯入頻道
 
-On the **Channels** screen, tap **Share Channels** to show a QR code and a link for the channels on your node. On Android, sharing the link attaches the QR code as an image too. On desktop, **Save QR code** saves the code as a PNG, as it does in a browser that can't share text. Choose what the code does on the other person's node before you hand it out:
+在**頻道**畫面點按**分享頻道**，即可顯示您節點上頻道的 QR 碼與連結。在 Android 上，分享連結時也會附上 QR 碼圖片。在電腦版上，**儲存 QR 碼**會將代碼儲存為 PNG，在無法分享文字的瀏覽器中也是如此。在把代碼交給他人之前，請選擇它在對方節點上的作用：
 
-- **Replace** overwrites every channel on their node with yours and applies your LoRa settings.
-- **Add** keeps their channels and LoRa settings and appends yours.
+- **取代**會以您的頻道覆寫對方節點上的每個頻道，並套用您的 LoRa 設定。
+- **新增**會保留對方的頻道與 LoRa 設定，並附加您的頻道。
 
-On an Android phone with Bluetooth, **Print label** in that dialog prints the code as a channel label on a Niimbot D110 or B1 label printer, the same way a [contact prints as a name tag](nodes#printing-a-name-tag). The label names the first channel, its region and preset, and says whether scanning it adds channels or replaces them. A set of channels whose QR code would be too dense to scan from the label is not printed; share fewer channels to print one.
+在有藍牙的 Android 手機上，該對話框中的**列印標籤**會在 Niimbot D110 或 B1 標籤印表機上，將代碼列印為頻道標籤，方式與[聯絡人列印為名牌](nodes#printing-a-name-tag)相同。標籤會標示第一個頻道、其地區與預設，並說明掃描時是新增頻道還是取代頻道。若一組頻道的 QR 碼密度太高，無法從標籤上掃描，則不會列印；請分享較少的頻道以進行列印。
 
-To take in someone else's channels, use the import button on the same screen: **Scan Shared Channels QR Code**, **Input Shared Channels URL**, or, on a phone with NFC, **Scan Shared Channels NFC**. The **Import channels** dialog lists the incoming channels. A code made with **Replace** opens with **Replace** selected, a code made with **Add** offers only **Add**, and the **Replace** and **Add** control only picks the mode: nothing changes on your node until you tap **Replace channels** or **Add channels**. A channel that forwards messages to or from MQTT, or shares your location, says so on its row.
+要接收他人的頻道，請使用同一畫面上的匯入按鈕：**掃描分享頻道的 QR 碼**、**輸入分享頻道的網址**，或在支援 NFC 的手機上使用**掃描分享頻道的 NFC**。**匯入頻道**對話框會列出傳入的頻道。以**取代**建立的代碼會預先選取**取代**，以**新增**建立的代碼則只提供**新增**。**取代**與**新增**控制項只會選擇模式：在您點按**取代頻道**或**新增頻道**之前，您的節點不會有任何變化。會將訊息轉送到 MQTT 或從 MQTT 轉送，或分享您位置的頻道，會在其列上標示出來。
 
-- **Replace** removes the channels on your node, then lists every LoRa setting that will change. Changes to sending and receiving, such as turning transmit off, come first in their own group.
-- **Add** keeps your node's channels and LoRa settings, lets you select the incoming channels you want, and shows how many channel slots are in use. If the selection doesn't fit, a line says how many new channels to uncheck. Only when your node is full can you uncheck a channel already on it to make room, and a red line then says how many of your channels will be removed. An incoming channel with the same name as one of yours but a different key is marked on its row.
+- **取代**會移除您節點上的頻道，然後列出所有將變更的 LoRa 設定。傳送與接收的變更（例如關閉傳輸）會先出現在各自的群組中。
+- **新增**會保留您節點的頻道與 LoRa 設定，讓您選擇要加入的傳入頻道，並顯示已使用了多少個頻道位置。若所選項目放不下，會有一行文字說明需要取消勾選多少個新頻道。只有當您的節點已滿時，才能取消勾選節點上已有的頻道以騰出空間，此時紅色文字會說明將移除您多少個頻道。若傳入頻道與您的某個頻道同名但金鑰不同，該列會加以標示。
 
-The title and the **Cancel** and confirm buttons stay in view while the list scrolls. If the import fails, for example because the node disconnected, a message says so with a **Retry** button. Until the app has read your node's channels, the dialog says so and neither confirm button can be tapped.
+標題與**取消**及確認按鈕在清單捲動時會保持可見。若匯入失敗（例如節點已斷線），訊息會說明原因並附上**重試**按鈕。在應用程式讀取完您節點的頻道之前，對話框會註明此狀態，且兩個確認按鈕都無法點按。
 
-A channel link shared into MT_SW from another app, on its own, opens the same **Import channels** dialog. Any other shared text opens as a message to send.
+若從其他應用程式分享頻道連結到 MT_SW，且內容只有該連結，會直接開啟同一個**匯入頻道**對話框。任何其他分享的文字則會開啟為待傳送的訊息。
 
-### Archived Channels
+### 封存的頻道
 
-A conversation belongs to the channel it was held on, not to the slot that channel occupied. When a channel leaves your node — you scan a different channel QR, replace a channel's key, or switch the modem preset — its conversation is **archived** rather than deleted or merged into whatever takes the slot.
+對話屬於它所在的頻道，而不是該頻道曾占用的位置。當某個頻道離開您的節點時（例如您掃描了另一個頻道的 QR 碼、取代了某頻道的金鑰，或變更了調變解調器預設值），該對話會被**封存**，而不會被刪除，也不會併入取代它位置的頻道。
 
-An archived conversation:
+被封存的對話：
 
-- stays in the **Channels** list under the name the channel had, below the channels on your node, marked with a history icon;
-- keeps its full message history, searchable as usual;
-- is read-only — you cannot send, reply, or react, because the channel is no longer on the node to send on, and it is not offered as a share target;
-- comes back automatically if you re-add that exact channel, taking its messages back to the live slot.
+- 會保留在**頻道**清單中，名稱為該頻道原本的名稱，位於節點上頻道的下方，並帶有歷史圖示；
+- 保留完整的訊息歷程，且可照常搜尋；
+- 為唯讀：您無法傳送、回覆或回應，因為該頻道已不在節點上可供傳送，也不會被列為分享目標；
+- 若您重新新增完全相同的頻道，它會自動回到即時的位置，並將其訊息帶回。
 
-Changing the modem preset archives the channel too: the preset is part of a default channel's identity, so **LongFast** and **MediumFast** are different channels even though neither the name nor the key changed. Changing only the region does not archive anything.
+變更調變解調器預設值也會封存頻道：預設頻道的識別包含該預設，因此即使名稱與金鑰都沒有改變，**LongFast** 與 **MediumFast** 仍是不同的頻道。只變更地區不會封存任何內容。
 
-To remove an archived conversation for good, swipe it left in the conversation list, or touch & hold it and delete it from the action bar.
+若要永久移除已封存的對話，請在對話清單中向左滑動，或長按後從操作列刪除。
 
 ## 私訊
 
-Direct messages (DMs) go to one specific node. When both nodes hold each other's public keys, your node encrypts the message to the other node's public key, so no one else on the mesh can read it — not even nodes that share your channel. A licensed (Ham) node never encrypts: its direct messages go out unencrypted, readable by anyone in range, and only a licensed node accepts them.
+私訊（DM）會傳送給特定的一個節點。當雙方節點都持有彼此的公開金鑰時，您的節點會以對方的公開金鑰加密訊息，因此網狀網路上沒有其他人能讀取，即使是與您共用頻道的節點也不行。有執照的（業餘無線電）節點從不加密：其私訊會以未加密方式送出，任何在範圍內的人都能讀取，且只有有執照的節點會接受它們。
 
-Unless your node is licensed, it must already hold the other node's public key before it can send a DM. Keys travel inside node info, which nodes broadcast periodically, so the key usually arrives on its own once you have heard from that node. Until it does, a node that has its own key pair — the default — refuses the send rather than falling back to channel encryption, and the message shows **Recipient key unavailable**.
+除非您的節點有執照，否則它必須先持有對方節點的公開金鑰，才能傳送私訊。金鑰會隨節點資訊傳送，而節點會定期廣播節點資訊，因此您一旦收到該節點的訊號，金鑰通常會自行到達。在金鑰到達之前，擁有自己金鑰對（預設）的節點會拒絕傳送，而不會退回使用頻道加密，且訊息會顯示**收件人金鑰無法使用**。
 
-A public-key conversation carries an encryption icon in its top bar. A green closed lock means the direct message is protected by public-key encryption; a red crossed-out key means the node's public key changed and no longer matches the one your node stored. Tap the icon for the details. This icon describes the conversation's encryption, so it keeps the locks at every firmware version rather than showing the signed or verified badges from the node list. A reply that arrives encrypted with a channel key instead of public-key encryption stays in the same conversation and carries a yellow open lock beside its signal details; anyone with that channel key can read it. Long-press the message for the details.
+使用公開金鑰的對話，其頂端列會有一個加密圖示。綠色閉鎖表示該私訊受公開金鑰加密保護；紅色劃掉的金鑰表示該節點的公開金鑰已變更，且不再與您的節點所儲存的金鑰相符。點按圖示即可查看詳細資料。此圖示說明的是對話的加密狀態，因此在每個韌體版本上都保留鎖頭，而不會像節點清單那樣顯示已簽章或已驗證的標章。若回覆是以頻道金鑰而非公開金鑰加密送達，它會留在同一個對話中，並在其訊號詳細資料旁顯示黃色開鎖；任何擁有該頻道金鑰的人都能讀取它。長按訊息即可查看詳細資料。
 
 ### 傳送私訊
 
-1. Open the **Messages** tab and select a conversation, or touch & hold a node in the node list and choose **Message**.
-2. 輸入訊息後點選「傳送」。
+1. 開啟**訊息**分頁並選擇一個對話，或在節點清單中長按某節點並選擇**訊息**。
+2. 輸入您的訊息並點按**傳送**。
 
-On a hardware keyboard, Enter sends the message and Shift+Enter starts a new line. The on-screen keyboard's Enter key always starts a new line.
+使用實體鍵盤時，Enter 會傳送訊息，Shift+Enter 會換行。螢幕鍵盤的 Enter 鍵則一律是換行。
 
-### Managing the Conversation List
+### 管理對話清單
 
-The **Messages** tab lists your conversations. Each row shows what you need at a glance, and you
-can act on it directly:
+**訊息**分頁會列出您的對話。每一列都能讓您一目了然，並可直接操作：
 
-- **Unsent drafts survive.** Type into a conversation and leave without sending, and the text is
-  still there when you come back. The row shows it as `Draft: …` in place of the last message —
-  an unsent draft is the thing the row is waiting on _you_ for.
-- **Unread badge.** A count sits on the row until you open the conversation.
-- **Swipe right to mute** (swipe again to unmute) and **swipe left to delete**. A swipe mutes
-  until you unmute. Deleting asks first; muting shows a snackbar with **Undo**. These mutes are
-  the phone's own; a channel muted on the radio stays muted until you turn off **Mute on radio** in
-  the [channel editor](#adding-a-channel).
-- **Touch & hold to select** one or more conversations, then use the action bar to **Pin**,
-  **Mark unread**, mute or delete them together. The action bar's mute opens **Mute notifications**,
-  where you choose **8 hours**, **1 week**, or **Always**, or **Unmute**. When every selected conversation is already
-  pinned, **Pin** becomes **Unpin**. Pinned conversations carry a pin marker and rise to the top
-  of **their own section**.
-- **The list is split into Channels and Direct Messages**, each with a collapsible header and each
-  sorted independently — so a pinned direct message rises within its own section, not above the
-  Channels one.
+- **未送出的草稿會保留。** 在對話中輸入文字後未送出就離開，回來時文字仍在。該列會以 `Draft: …` 取代最後一則訊息來顯示它。未送出的草稿，正是該列在等待**您**處理的事項。
+- **未讀標記。** 開啟對話之前，列上會顯示未讀數量。
+- **向右滑動即可靜音**（再滑一次即取消靜音），**向左滑動即可刪除**。滑動靜音後會持續靜音，直到您取消。刪除前會先詢問；靜音時會出現附有**復原**的提示。這些靜音屬於手機本身；在裝置上靜音的頻道會持續靜音，直到您在[頻道編輯器](#adding-a-channel)中關閉**在裝置上靜音**。
+- **長按即可選取**一或多個對話，然後使用操作列一起**釘選**、**標示為未讀**、靜音或刪除。操作列上的靜音會開啟**靜音通知**，您可以選擇 **8 小時**、**1 週**或**永久**，或選擇**取消靜音**。當所選對話都已釘選時，**釘選**會變為**取消釘選**。釘選的對話會帶有釘選標記，並排在**各自分類**的最上方。
+- **清單頂端的（i）圖示**會開啟簡短說明：點按、長按與滑動各有什麼作用，如何靜音，以及傳送狀態標籤的意義。
+- **靜音時間在各處都相同：** 1 小時、24 小時、2 天、1 週、2 週、1 個月或永久（私人聊天、頻道，以及頻道上的裝置）。舊的 8 小時靜音在到期前仍然有效。被靜音的訊息仍會儲存，只是通知與聲音會關閉。
+- **清單分為頻道與私訊兩部分**，各自有可收合的標題，並各自獨立排序，因此釘選的私訊只會在其自己的分類中往上排，而不會排到頻道分類之上。
 
-### Conversation Bubbles
+### 對話泡泡
 
-On Android 11 and later, a message notification can be opened as a floating **bubble** that
-stays on top of whatever else you are doing. Tap the bubble icon on the notification to promote
-a conversation; Android remembers the choice per conversation, and the system Bubbles settings
-control whether they are offered at all.
+在 Android 11 及更新版本上，訊息通知可以打開為浮動**泡泡**，它會保持在您正在進行的其他工作之上。點按通知上的泡泡圖示即可將對話提升為泡泡；Android 會記住每個對話的選擇，而系統的泡泡設定則決定是否提供此功能。
 
 ### 訊息狀態
 
-A status label appears under **your own** outgoing messages only (incoming messages from others show no status label):
+只有**您自己**發出的訊息才會顯示狀態標籤（他人傳來的訊息不會顯示）：
 
-| 狀態                                                         | 含義                                                                                                                                                                                                                                       |
-| ---------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Sending... | Queued or already handed to your node, not yet resolved either way. Both stages share this text, but the icon and color change as it progresses — a yellow upload cloud while queued, a blue arrow once your node has it |
-| Delivered to recipient                                     | An acknowledgment came back for a direct message                                                                                                                                                                                         |
-| Delivered to recipient · proven                            | The strongest confirmation. The acknowledgment carried a proof that only the recipient could have produced. Needs firmware 2.8.1 or newer                                |
-| Delivery proof failed                                      | Something acknowledged the message without the key only the recipient holds, so the acknowledgment doesn't show that the recipient received it                                                                                           |
-| 已傳送至 Mesh                                                  | For a channel broadcast, the message reached the mesh (broadcasts have no per-recipient ack)                                                                                                                          |
-| Relayed, not confirmed by recipient                        | For a direct message, shown in a warning color — the message was relayed but no acknowledgment has come back yet                                                                                                                         |
-| 透過 SF++ 鏈路由…                                               | Being routed/buffered by the Store & Forward Plus Plus chain                                                                                                                                                         |
-| 已在 SF++ 鏈上確認                                               | Confirmed delivered via the SF++ chain                                                                                                                                                                                                   |
-| 錯誤                                                         | Delivery failed — tap the status for the specific reason (see [Delivery Errors](#delivery-errors))                                                                                                                    |
+| 狀態 | 意義 |
+|-------|---------|
+| 傳送中... | 已排入佇列，或已交給您的節點，尚未有結果。兩個階段共用此文字，但圖示與顏色會隨進度改變：排入佇列時為黃色上傳雲，節點取得後為藍色箭頭 |
+| 已送達收件人 | 私訊收到了確認回覆 |
+| 已送達收件人・已證明 | 最強的確認。確認回覆附帶只有收件人才能產生的證明。需要韌體 2.8.1 或更新版本 |
+| 送達證明失敗 | 有某者在沒有收件人才持有之金鑰的情況下確認了訊息，因此該確認無法證明收件人已收到 |
+| 已送達網狀網路 | 對於頻道廣播，訊息已抵達網狀網路（廣播沒有逐一收件人的確認） |
+| 已中繼，收件人未確認 | 對於私訊，以警告顏色顯示——訊息已中繼，但尚未收到確認回覆 |
+| 透過 SF++ 鏈路由中... | 正由 Store & Forward Plus Plus 鏈進行路由或暫存 |
+| 已在 SF++ 鏈上確認 | 已透過 SF++ 鏈確認送達 |
+| 錯誤 | 傳送失敗——點按狀態即可查看具體原因（請參閱[傳送錯誤](#delivery-errors)） |
 
-Tap the status under any message you sent to open its delivery details. For a failed message, or a direct message marked **Relayed, not confirmed by recipient**, choose **Resend** to send it again. The message keeps its place in the conversation and its status starts over. **Resend** isn't offered for **Channel/key mismatch** or **Message is too large to send**, which a second attempt can't fix, or in an archived conversation.
+點按您所傳送任何訊息下方的狀態，即可開啟其傳送詳細資料。對於失敗的訊息，或標記為**已中繼，收件人未確認**的私訊，請選擇**重新傳送**以再次傳送。訊息會保留其在對話中的位置，且狀態會重新開始。若是**頻道／金鑰不符**或**訊息太大無法傳送**，**重新傳送**不會提供，因為第二次嘗試無法解決這些問題；在已封存的對話中也不會提供。
 
-The same dialog names the relaying node: for a channel message the node that relayed it, and for a direct message the node that relayed the acknowledgment back, such as **Ack relayed by Ridge (0x5A)**. A packet carries only the last byte of the relay's node ID, so the name is the app's best match among the nodes it knows and can be wrong. No line appears when no relay was recorded, when the acknowledgment came straight back from the recipient, or when your node got it over MQTT. An acknowledgment that crossed an MQTT bridge and then reached your node over LoRa names its last LoRa relay, if your node runs firmware 2.7.5 or later.
+同一對話框還會指出中繼節點：對於頻道訊息，是中繼該訊息的節點；對於私訊，是將確認回傳的中繼節點，例如**確認已由 Ridge (0x5A) 中繼**。封包只攜帶中繼節點 ID 的最後一個位元組，因此該名稱是應用程式在它所知的節點中的最佳比對，可能有誤。當沒有記錄到中繼、確認是直接從收件人送回，或您的節點是透過 MQTT 收到時，就不會顯示此行。若確認曾跨越 MQTT 橋接，之後才透過 LoRa 到達您的節點，且您的節點運行韌體 2.7.5 或更新版本，則會顯示其最後一個 LoRa 中繼。
 
-### 傳遞錯誤
+### 傳送錯誤
 
-當訊息傳遞失敗時，錯誤指示器將顯示問題原因：
+當訊息傳送失敗時，錯誤指示會說明發生了什麼問題：
 
-| 錯誤                               | 含義                                                                                                                                                                                                                                                                                                                                        | 處理方式                                                                                                                                  |
-| -------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| 無路徑                              | 無法找到通往目標節點的路徑                                                                                                                                                                                                                                                                                                                             | 收件者可能已離線或超出 mesh 網路範圍。請稍後再試，或靠近對方後重新傳送。                                                                                               |
-| No radio interface               | 無可用的無線電介面進行傳送                                                                                                                                                                                                                                                                                                                             | Check that your node is connected and available.                                                                      |
-| Failed to deliver to mesh        | Retries exhausted. The same label covers three underlying causes — a relay refusing (NAK), a plain timeout, and running out of retransmits. A message a relay already acknowledged keeps **Delivered to mesh** or **Relayed, not confirmed by recipient** when its retransmits run out | Move closer, improve signal, or wait for conditions to improve. Tap the error for the specific cause. |
-| Rate limited                     | The mesh is throttling you for sending too fast                                                                                                                                                                                                                                                                                           | Wait before sending again.                                                                                            |
-| Not authorized                   | The destination refused the request                                                                                                                                                                                                                                                                                                       | Check you have the right channel and keys for that node.                                                              |
-| Recipient needs your key         | Direct-message encryption could not complete because the other node does not have your public key yet                                                                                                                                                                                                                                     | Exchange node info — the key travels with it. Common on a first DM to a new contact.                  |
-| Recipient key unavailable        | You do not have the recipient's public key                                                                                                                                                                                                                                                                                                | Wait for their node info to arrive, or ask them to broadcast it.                                                      |
-| Could not send encrypted message | Encryption failed for this direct message                                                                                                                                                                                                                                                                                                 | Verify both nodes have exchanged keys and are on compatible firmware.                                                 |
-| Admin session expired            | A remote-admin session timed out                                                                                                                                                                                                                                                                                                          | Reopen the remote node's settings to start a new session.                                                             |
-| Admin key not authorized         | The target node does not accept your admin key                                                                                                                                                                                                                                                                                            | Verify the admin key matches on both nodes.                                                                           |
-| Channel/key mismatch             | Destination channel/key does not match                                                                                                                                                                                                                                                                                                    | Verify both nodes share the same channel and PSK.                                                                     |
-| Message is too large to send     | 訊息超過最大承載大小                                                                                                                                                                                                                                                                                                                                | Shorten the message and try again.                                                                                    |
-| No app response                  | App or plugin did not respond to the request                                                                                                                                                                                                                                                                                              | Retry or check the destination app or module state.                                                                   |
-| Duty cycle limit                 | 已達地區無線電佔用時間上限                                                                                                                                                                                                                                                                                                                             | Wait for the duty cycle window to reset.                                                                              |
-| Invalid request                  | Malformed or invalid request                                                                                                                                                                                                                                                                                                              | Retry after updating or restarting the app if this persists.                                                          |
+| 錯誤 | 意義 | 該怎麼做 |
+|-------|---------|------------|
+| 無路由 | 沒有通往目的節點的路徑 | 收件人可能離線或超出網狀網路範圍。請稍後再試或靠近一些。 |
+| 無無線電介面 | 沒有可用於傳送的無線電介面 | 請確認您的節點已連線且可用。 |
+| 無法傳送至網狀網路 | 重試次數已用盡。同一標籤涵蓋三種底層原因：中繼拒絕（NAK）、單純逾時，以及重傳次數用盡。若中繼已確認某訊息，該訊息在重傳次數用盡時會保留**已送達網狀網路**或**已中繼，收件人未確認** | 靠近一些、改善訊號，或等待條件改善。點按錯誤可查看具體原因。 |
+| 已限速 | 網狀網路因您傳送過快而限制您 | 請等待後再傳送。 |
+| 未授權 | 目的端拒絕了此請求 | 請確認您擁有該節點正確的頻道與金鑰。 |
+| 收件人需要您的金鑰 | 因對方節點尚未持有您的公開金鑰，私訊加密無法完成 | 交換節點資訊——金鑰會隨之傳送。常見於第一次傳私訊給新聯絡人時。 |
+| 收件人金鑰無法使用 | 您沒有收件人的公開金鑰 | 請等待對方的節點資訊抵達，或請對方廣播該資訊。 |
+| 無法傳送加密訊息 | 此私訊的加密失敗 | 請確認雙方節點已交換金鑰，且韌體版本相容。 |
+| 管理工作階段已過期 | 遠端管理工作階段逾時 | 重新開啟遠端節點的設定以開始新的工作階段。 |
+| 管理金鑰未授權 | 目標節點不接受您的管理金鑰 | 請確認雙方節點的管理金鑰相符。 |
+| 頻道／金鑰不符 | 目的頻道／金鑰不相符 | 請確認雙方共用相同的頻道與 PSK。 |
+| 訊息太大無法傳送 | 訊息超過最大承載大小 | 請縮短訊息後再試一次。 |
+| 無應用程式回應 | 應用程式或外掛沒有回應該請求 | 請重試，或檢查目的應用程式或模組的狀態。 |
+| 工作週期限制 | 已達地區的發射時間上限 | 請等待工作週期視窗重設。 |
+| 無效請求 | 請求格式錯誤或無效 | 若問題持續，請更新或重新啟動應用程式後再試。 |
 
-> 💡 提示：大多數傳遞錯誤會自動解決。若節點間歇性可到達，mesh 網路將自動重試。 For persistent **No route** errors, check that intermediate Router nodes are online.
+> 💡 **提示：** 大多數傳送錯誤會自行解決。若某節點時斷時續地可達，網狀網路會自動重試。若持續出現**無路由**錯誤，請檢查中間的路由器節點是否在線上。
 
 ## 訊息功能
 
 ### 快速聊天
 
-Pre-configured messages for rapid communication, useful when typing is impractical (gloves, small screen, urgent):
+預先設定好的訊息，適合在打字不方便時快速溝通（戴手套、螢幕小，或情況緊急）：
 
-- The quick chat row is hidden until you turn it on. Open a conversation, tap the overflow menu in the top bar, then tap **Show quick chat menu**. **Hide quick chat menu** puts the row away again.
-- The row carries one built-in entry, the 🔔 alert bell. It appends an alert message that includes a bell character, which clients that support it flag as an alert. Every other button on the row is one you created.
-- Add, edit, reorder, and delete your own entries from the same overflow menu — tap **Quick chat options**.
+- 快速聊天列預設隱藏，直到您開啟它。開啟對話後，點按頂端列的更多選單，然後點按**顯示快速聊天選單**。**隱藏快速聊天選單**可將該列收起。
+- 該列內建一個項目：🔔 警示鈴。它會附加一則含有鈴聲字元的警示訊息，支援的用戶端會將其標示為警示。列上的其他按鈕都是您自己建立的。
+- 在同一個更多選單中，點按**快速聊天選項**即可新增、編輯、重新排序與刪除您自己的項目。
 
-![Quick chat option](../../assets/screenshots/messages_quick_chat.png)
+![快速聊天選項](../../assets/screenshots/messages_quick_chat.png)
 
-Each quick chat entry has a **Name** — the button label, capped at five characters, forced to uppercase, and filled in for you from the message text — and the **Message** it carries. A switch decides what tapping the button does. A new entry starts on **Instantly send**, so a tap sends the message straight away; turn the switch off and the label changes to **Append to message**, which puts the text in the input field for you to edit first.
+每個快速聊天項目都有**名稱**（按鈕上的標籤，最多五個字元，一律以大寫顯示，並會根據訊息文字自動填入）以及它所帶的**訊息**。一個開關決定點按按鈕時會做什麼。新項目預設為**立即傳送**，因此點按會直接送出訊息；關閉該開關後，標籤會變為**附加到訊息**，會把文字放入輸入欄，讓您先編輯再送出。
 
-![New quick chat dialog with name, message, and instantly-send toggle](../../assets/screenshots/messages_edit_quick_chat.png)
+![新快速聊天對話框，包含名稱、訊息與立即傳送開關](../../assets/screenshots/messages_edit_quick_chat.png)
 
-### Searching Messages
+### 搜尋訊息
 
-Search covers the full history of any conversation, from the chat screen:
+搜尋涵蓋任何對話的完整歷程，可從聊天畫面中進行：
 
-1. Open a conversation (a channel or a direct message).
-2. Tap the **search icon** in the top bar.
-3. Type into the **Search messages…** field. The search runs as you type, across all stored messages in that conversation.
-4. Use the **N / M** result counter and the **previous / next arrows** to jump between matches, which are highlighted in the conversation.
+1. 開啟一個對話（頻道或私訊）。
+2. 點按頂端列的**搜尋圖示**。
+3. 在**搜尋訊息…**欄位中輸入。搜尋會隨您輸入即時進行，涵蓋該對話中所有已儲存的訊息。
+4. 使用 **N / M** 結果計數器與**上一個／下一個箭頭**在符合的結果之間跳轉，這些結果會在對話中被標示出來。
 
-![Message search bar with result counter and previous/next arrows](../../assets/screenshots/messages_search_bar.png)
+![訊息搜尋列，包含結果計數器與上一個／下一個箭頭](../../assets/screenshots/messages_search_bar.png)
 
-Search stays within the conversation you opened it from and doesn't reach other channels or contacts. It matches the messages stored on your phone, so it works offline.
+搜尋只會在您開啟它的對話中進行，不會涵蓋其他頻道或聯絡人。它會比對儲存在您手機上的訊息，因此離線時也能使用。
 
-### Message filter
+### 訊息過濾器
 
-The conversation's overflow menu also reaches the message filter, which hides messages containing words you list. **Message Filter** opens its settings, **Show N filtered** reveals what it hid in this conversation, and **Disable filter here** turns it off for this conversation alone. See [Settings — Modules & Admin](settings-module-admin) for the word list.
+對話的更多選單也能進入訊息過濾器，它會隱藏包含您所列出之字詞的訊息。**訊息過濾器**會開啟其設定，**顯示 N 則已過濾**會顯示此對話中被隱藏的內容，而**在此停用過濾器**則只會為此對話關閉它。字詞清單請參閱[設定 — 模組與管理](settings-module-admin)。
 
 ### 訊息泡泡
 
-訊息以對話泡泡的形式顯示 — 已傳送的訊息在右側，收到的訊息在左側。每個泡泡顯示傳送者、時間戳記及傳遞狀態。含有回覆的訊息，會在回覆內容上方顯示原始訊息的引用預覽。
+訊息會以聊天泡泡顯示：您傳送的訊息在右側，收到的訊息在左側。每個泡泡都顯示寄件人、時間戳記與傳送狀態。帶有回覆的訊息會在回應上方附上原始訊息的引用預覽。
 
-### Text Formatting
+### 文字格式
 
-Messages support lightweight inline **Markdown**. Received messages render the styling with the syntax characters removed:
+訊息支援輕量的行內 **Markdown**。收到的訊息會以樣式呈現，並隱藏語法符號：
 
-| 類型            | Syntax                         | Renders as           |
-| ------------- | ------------------------------ | -------------------- |
-| Bold          | `**bold**`                     | **bold**             |
-| Italic        | `*italic*`                     | _italic_             |
-| Strikethrough | `~~strike~~`                   | ~~strike~~           |
-| Inline code   | `` `code` ``                   | monospace `code`     |
-| Link          | `[label](https://example.com)` | a tappable **label** |
+| 類型 | 語法 | 呈現為 |
+|------|--------|------------|
+| 粗體 | `**bold**` | **粗體** |
+| 斜體 | `*italic*` | *斜體* |
+| 刪除線 | `~~strike~~` | ~~刪除線~~ |
+| 行內程式碼 | `` `code` `` | 等寬 `code` |
+| 連結 | `[label](https://example.com)` | 可點按的 **連結文字** |
 
-When composing, focus the message field and type at least three characters to reveal a **formatting toolbar** below the input. Select text and tap a style to wrap it (tap again to remove it); with no selection, a style inserts an empty pair with the cursor between the markers. The link button opens a dialog to enter a URL. As you type, the field shows the styled text, but the message you send still contains the Markdown characters.
+撰寫時，請點選訊息欄位並輸入至少三個字元，輸入欄下方就會出現**格式工具列**。選取文字後點按樣式即可將其包起來（再點一次即可移除）；若沒有選取文字，點按樣式會插入一組空的標記，游標位於標記之間。連結按鈕會開啟一個對話框讓您輸入網址。您輸入時，欄位會顯示套用樣式後的文字，但您送出的訊息仍包含 Markdown 符號。
 
-Formatting is carried as literal characters on the mesh, the same bytes the Apple client sends. Clients that don't support Markdown (older apps, plain firmware clients) show the raw `**`/`~~` characters. URLs, email addresses, and phone numbers are auto-linked whether or not you use Markdown.
+格式以文字字元的形式在網狀網路上傳送，與 Apple 用戶端傳送的位元組相同。不支援 Markdown 的用戶端（舊版應用程式、純韌體用戶端）會顯示原始的 `**`／`~~` 字元。無論您是否使用 Markdown，網址、電子郵件與電話號碼都會自動加上連結。
 
-### Mentions
+### 提及
 
-Type `@` while composing to mention a node — a picker suggests matching contacts as you type. In a received message, a mention appears as a highlighted chip showing the node's name; tap it to jump straight to that node's detail page.
+撰寫時輸入 `@` 即可提及某節點，選擇器會在您輸入時建議符合的聯絡人。在收到的訊息中，提及會以醒目的晶片顯示該節點的名稱；點按它即可直接跳到該節點的詳細頁面。
 
-### 訊息回應
+### 表情反應
 
-以表情符號對訊息作出回應：
+以表情符號回應訊息：
+- **長按**訊息，或連按兩下，即可在泡泡上方顯示快速反應列。開啟反應列本身不會傳送任何內容。
+- 反應列由左至右依序為：**更多訊息操作**（三個點）、**更多表情反應**（加號），然後是您最常用的表情符號，最常用的緊鄰加號按鈕。
+- 點按列中的表情符號即可傳送；點按**更多表情反應**會開啟完整的選擇器，或點按列以外的任何地方即可關閉而不傳送。表情反應是真正的網狀網路封包，只有在您選擇表情符號時才會送出。
+- 表情反應會顯示在訊息泡泡下方
+- 多位使用者可以對同一則訊息做出反應
+- 您可以對自己的訊息或他人的訊息做出反應
+- 點按表情反應標章即可查看是誰做出的反應。收到的表情反應會顯示轉送它的節點名稱，而您自己表情反應的傳送詳細資料，會以與已傳送訊息相同的方式標示中繼。
 
-- **Touch & hold** a message — or double-tap it — to raise a quick reaction bar above the bubble. Opening the bar sends nothing.
-- Tap an emoji in the bar to send it; tap **More reactions** to open the full picker, or anywhere outside
-  the bar to dismiss it without sending. A reaction is a real mesh packet, so it only goes out
-  when you pick an emoji.
-- 訊息回應顯示於訊息泡泡下方
-- 多位使用者可對同一則訊息作出回應
-- 可對自己或他人的訊息作出回應
-- Tap a reaction badge to see who reacted. A received reaction names the node that relayed it, and the delivery details of your own reaction name the relay the same way a sent message does
+![顯示在訊息下方的表情反應標章](../../assets/screenshots/messages_reaction.png)
 
-![Emoji reaction badges displayed beneath a message](../../assets/screenshots/messages_reaction.png)
+表情反應比完整文字訊息占用的網狀網路頻寬更少。
 
-Reactions use less mesh bandwidth than full text messages.
+### 回覆
 
-### Replying
+**向右滑動訊息**即可回覆——撰寫視窗會開啟並引用該訊息。
+滑過回覆門檻即會啟動此動作；在門檻前放開則會彈回，不會傳送任何內容。
+回覆也可在操作表中找到：長按後點按**更多訊息操作**。
 
-**Swipe a message to the right** to reply to it — the composer opens with that message quoted.
-Swiping past the reply threshold arms the action; releasing before it springs back with nothing sent.
-Reply is also in the actions sheet, reached by touching & holding and then tapping **More message actions**.
+### 日期分隔線
 
-### Day Separators
+訊息會依日期分組。每天第一則訊息上方的分隔線，對最近兩天會顯示**今天**或**昨天**，較早的日期則顯示實際日期。
 
-Messages are grouped by day. The separator above the first message of each day reads **Today**
-or **Yesterday** for the two most recent days, and the date itself for older ones.
+### 跳到最新
 
-### Jump to Latest
+向上捲動對話時，會出現跳到最新的控制項。當您向上捲動時有新訊息抵達，它會顯示最近一位寄件人的名稱，並加上其他未讀訊息的數量。該數量計算的是訊息，而非人數：同一人傳來的五則未讀訊息會顯示為其名稱 **+4**。
 
-Scrolling back through a conversation raises a jump-to-latest control. When messages arrive
-while you are scrolled up, it names the most recent sender and adds a count of the other unread
-messages. That count is messages, not people — five unread from one person reads as their name
-**+4**.
+### 訊息操作
 
-### 訊息動作
+長按或連按兩下訊息以開啟快速反應列，然後點按**更多訊息操作**（該列上的省略圖示）以開啟操作表。表情符號列位於表的頂端，表情反應即在此處。其下方，若您的訊息經過簽章且節點已依寄件人的金鑰驗證，會顯示**已簽章・已驗證**；若您的訊息的確認包含送達證明，則會顯示**已證明送達**、**送達證明失敗**或**送達證明未檢查**。接著是訊息的時間戳記與傳送狀態，而對於收到的訊息，則會顯示轉送給您的節點，例如**由 Ridge (0x5A) 中繼**。若訊息是直接從寄件人收到，或您的節點是透過 MQTT 收到，則不會顯示中繼。跨越 MQTT 橋接、之後才透過 LoRa 到達您節點的訊息，若您的節點運行韌體 2.7.5 或更新版本，會顯示其最後一個 LoRa 中繼。之後還有以下操作：
 
-Touch & hold or double-tap a message to open the quick reaction bar, then tap **More message actions**
-(the overflow icon on that bar) to open the actions sheet. The emoji row runs across the top of the
-sheet — that is where reactions live. Beneath it, **Signed · verified** appears on a message whose
-signature your node checked against the sender's key, and **Delivery proven**, **Delivery proof
-failed**, or **Delivery proof unchecked** appears when the acknowledgment for your message carried
-a delivery proof. The message's timestamp and delivery status follow, and for a received message
-the node that relayed it to you, such as **Relayed by Ridge (0x5A)**. No relay shows for a message
-heard directly from its sender or one your node got over MQTT. A message that crossed an MQTT bridge
-and then reached your node over LoRa shows its last LoRa relay, if your node runs firmware 2.7.5 or
-later. Then these actions:
-
-- 回覆 — 在回覆中引用該訊息
-- **Copy** — copy the message text to the clipboard
-- **Translate** — translate a received message into your device language, and toggle between the original and translated text (Google Play build only; uses on-device translation). The first translation into a language asks to download a one-time language model and tells you its size, then translates once the download finishes. If the download fails, or the message is already in your language, the app says so instead of translating
-- **Select** — start multi-select, so you can act on several messages at once
-- **Delete** — remove the message from this phone. It works on any message in the conversation, yours or not, and does not remove it from anyone else's node or phone
+- **回覆**：在您的回應中引用此訊息
+- **複製**：將訊息文字複製到剪貼簿
+- **翻譯**：將收到的訊息翻譯成您裝置的語言，並可在原文與譯文之間切換（僅限 Google Play 版本；使用裝置端翻譯）。第一次翻譯成某種語言時，會要求下載一次性的語言模型並告知其大小，下載完成後才會進行翻譯。若下載失敗，或訊息已是您的語言，應用程式會告知您，而不會進行翻譯
+- **選取**：開始多選，以便同時對多則訊息操作
+- **靜音此頻道上來自此裝置的訊息**：（僅限頻道，不適用於您自己的訊息）從清單中選擇靜音時間。訊息仍會儲存並可見；只有該頻道上的通知與聲音會關閉。被靜音裝置的名稱旁會出現一個小喇叭圖示，同一選單項目會變為**取消此頻道上此裝置的靜音**。靜音在應用程式重新啟動後仍會保留
+- **刪除**：從此手機移除該訊息。此操作適用於對話中的任何訊息，無論是否為您自己的，且不會從其他人的節點或手機上移除
 
 ### 訊息優先順序
 
-The app sends every message you compose at the same, default priority — there is no
-emergency or alert tier to choose, and nothing in the app raises a direct message above a
-channel broadcast. Any prioritizing between them happens in firmware, not here. (The app
-does mark some of its own internal traffic, such as admin and traceroute packets, as
-reliable or background, but that is not something you control from the message composer.)
+應用程式會以相同的預設優先順序傳送您撰寫的每則訊息——沒有可供選擇的緊急或警示等級，應用程式中也沒有任何功能會把私訊的優先順序排在頻道廣播之上。兩者之間的任何優先排序都發生在韌體中，而不是在這裡。（應用程式確實會把自己的一些內部流量，例如管理與路由追蹤封包，標記為可靠或背景傳輸，但這不是您在訊息撰寫器中能控制的。）
 
 ### 訊息限制
 
-- **Maximum length:** 200 bytes (approximately 200 characters for ASCII text)
-- The 200-byte cap applies to the in-app composer — the mesh payload limit itself is 233 bytes, so messages from other senders (e.g., App Functions) may arrive slightly longer
-- 速率限制：mesh 網路會執行無線電佔用時間公平性管制；大量訊息可能會被節流
-- 傳遞：若未收到確認回應，訊息將自動重試
+- **最大長度：** 200 位元組（ASCII 文字約為 200 個字元）
+- 200 位元組的上限適用於應用程式內的撰寫器——網狀網路的承載上限本身為 233 位元組，因此來自其他寄件人的訊息（例如應用程式功能）可能會略長
+- **限速：** 網狀網路會強制執行公平的空中時間，大量訊息可能會被限速
+- **傳送：** 若未收到確認，訊息會自動重試
 
 ## 最佳實踐
 
 - 群組協調請使用頻道
-- 個人私下通訊請使用私訊
-- 訊息請盡量簡短 — mesh 網路頻寬有限
+- 私人的一對一通訊請使用私訊
+- 訊息請保持簡短——網狀網路頻寬有限
 - 敏感通訊請設定加密
 
 ## 相關主題
 
-- 〔節點〕(nodes) — 點選節點以開始傳送私訊
-- 〔設定——無線電與使用者〕(settings-radio-user) — 設定頻道加密與預設值
-- 〔MQTT〕(mqtt) — 將頻道訊息橋接至網際網路
-- [Channel configuration](https://meshtastic.org/docs/configuration/radio/channels) — detailed channel settings on meshtastic.org
+- [節點](nodes)：點按節點即可開始私訊
+- [設定 — 無線電與使用者](settings-radio-user)：設定頻道加密與預設
+- [MQTT](mqtt)：將頻道訊息橋接到網際網路
+- [頻道設定](https://meshtastic.org/docs/configuration/radio/channels)：meshtastic.org 上的詳細頻道設定
