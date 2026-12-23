@@ -57,8 +57,6 @@ jobs:
     # GitHub Actions nie pozwala odwoływać się do `secrets` bezpośrednio w warunku `if:` --
     # trzeba je najpierw przepuścić przez `env:` na poziomie joba, i sprawdzać `env.*` w `if:`.
     env:
-      # MT_SW: less than the script's 8 GB, the runner was shut down in the middle of a build (memory).
-      _JAVA_OPTIONS: -Xmx6g
       KEYSTORE: ${{ secrets.KEYSTORE }}
       KEYSTORE_FILENAME: ${{ secrets.KEYSTORE_FILENAME }}
       KEYSTORE_PROPERTIES: ${{ secrets.KEYSTORE_PROPERTIES }}
