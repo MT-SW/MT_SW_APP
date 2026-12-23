@@ -1,6 +1,6 @@
 ---
-title: Units, Measurement & Locale
-parent: User Guide
+title: Mælieiningar, mælingar og staðstillingar
+parent: Notendahandbók
 nav_order: 16
 last_updated: 2026-10-21
 description: How the app formats temperature, distance, speed, and other measurements based on your device locale.
@@ -12,155 +12,151 @@ aliases:
   - imperial
 ---
 
-# Units, Measurement & Locale
+# Mælieiningar, mælingar og staðstillingar
 
-The MT_SW app automatically displays temperatures, distances, speeds, and times in the units your device is configured to use. If your device's settings can't express the units you want, an in-app **Units** setting overrides them.
+MT_SW appið birtir hitastig, vegalengdir, hraða og tíma sjálfkrafa í þeim einingum sem tækið þitt er stillt á. Ef stillingar tækisins geta ekki lýst þeim einingum sem þú vilt, yfirskrifar stillingin **Mælieiningar** í appinu þær.
 
-## How It Works
+## Hvernig þetta virkar
 
-MT_SW nodes always transmit data in **metric units** (meters, °C, m/s, hPa, etc.). When the app receives this data, it converts and displays values in whatever unit system your device's locale specifies.
+Mesh-hnútar senda alltaf gögn í **metrakerfinu** (metrar, °C, m/s, hPa o.s.frv.). Þegar appið tekur á móti þessum gögnum breytir það þeim og birtir gildin í því einingakerfi sem staðstillingar tækisins tilgreina.
 
-On Android, your measurement preferences are determined by your system **Language & Region** settings. On Desktop (JVM), the app uses the JVM's default `Locale`.
+Á Android ráðast mælistillingarnar þínar af stillingum kerfisins fyrir **Tungumál og svæði**. Á skjáborði (JVM) notar appið sjálfgefna `Locale` JVM-umhverfisins.
 
-Units follow your device's **region**, not the display language. Plain languages — like **English** in the app's own Language setting or Android's per-app language — keep the region your device is set to. A choice that names a region of its own, like **English (Canada)**, overrides it and brings that region's units with it. On Android 16+, the system-wide **Measurement system** preference overrides the region for distance, speed, and the other measurements — but not for temperature, which keeps following the region.
+Einingarnar fylgja **svæði** tækisins, ekki tungumáli skjásins. Einföld tungumál — til dæmis **English** í stillingu tungumáls appsins eða tungumáli hvers forrits í Android — halda því svæði sem tækið er stillt á. Val sem nefnir sitt eigið svæði, eins og **English (Canada)**, yfirskrifar það og kemur með einingar þess svæðis. Á Android 16+ yfirskrifar stillingin **Measurement system** fyrir allt kerfið svæðið fyrir vegalengdir, hraða og aðrar mælingar — en ekki fyrir hitastig, sem heldur áfram að fylgja svæðinu.
 
-> 💡 **Tip:** By default there is nothing to configure — change your system measurement preferences and every screen in MT_SW updates automatically. If your device offers no working region or measurement setting (some manufacturer builds don't), set **Settings → Units** in the app instead.
+> 💡 **Ábending:** Sjálfgefið er ekkert sem þarf að stilla — breyttu mælistillingum kerfisins og hver skjár í MT_SW uppfærist sjálfkrafa. Ef tækið býður enga virka svæðis- eða mælistillingu (sumar útgáfur framleiðenda gera það ekki), stilltu í staðinn **Stillingar → Mælieiningar** í appinu.
 
-## The node's own screen is separate
+## Skjár hnútsins sjálfs er aðskilinn
 
-**Settings → Device configuration → Display → Display Units** configures the screen on the node, not the app. The **12 Hour Clock** setting does too, and both apply to the node's display only. Temperature on that screen has its own setting, **Display Fahrenheit**, on the node's Telemetry module. See the [Telemetry module reference](https://meshtastic.org/docs/configuration/module/telemetry#display-fahrenheit) on meshtastic.org.
+**Stillingar → Uppsetning tækis → Display → Display Units** stillir skjá hnútsins, ekki appið. Stillingin **12 Hour Clock** gerir það líka, og báðar gilda aðeins fyrir skjá hnútsins. Hitastig á þeim skjá hefur sína eigin stillingu, **Display Fahrenheit**, í Telemetry-einingu hnútsins. Sjá [Telemetry-einingin](https://meshtastic.org/docs/configuration/module/telemetry#display-fahrenheit) á meshtastic.org.
 
-If your node list shows miles while the node's screen shows kilometers, this is why: the two are set in different places. Changing the node's setting never alters what the app displays. See the [Display Config](https://meshtastic.org/docs/configuration/radio/display) guide on meshtastic.org for the device-side options.
+Ef hnútalistinn þinn sýnir mílur en skjár hnútsins sýnir kílómetra, þá er það ástæðan: þessi tvö eru stillt á mismunandi stöðum. Breyting á stillingu hnútsins breytir aldrei því sem appið birtir. Sjá leiðbeiningarnar [Display Config](https://meshtastic.org/docs/configuration/radio/display) á meshtastic.org fyrir valkosti á hliðinni á tækinu.
 
-## Temperature
+## Hitastig
 
-Temperature values from environment sensors are transmitted as **°C** and displayed based on your device's temperature unit preference.
+Hitastigsgildi frá umhverfisskynjurum berast sem **°C** og eru birt út frá hitaeiningarstillingu tækisins þíns.
 
-![Environment metrics with temperature](../../assets/screenshots/nodes_environment_metrics.png)
+![Umhverfismælingar með hitastigi](../../assets/screenshots/nodes_environment_metrics.png)
 
-| Your Setting | You See |
-| ------------ | ------- |
-| Celsius      | 22°C    |
-| Fahrenheit   | 72°F    |
+| Stilling þín | Þú sérð |
+|---|---|
+| Celsius | 22°C |
+| Fahrenheit | 72°F |
 
-This affects all temperature displays throughout the app: node environment telemetry, soil temperature, dew point, and telemetry chart axes.
+Þetta hefur áhrif á allar hitastigsbirtingar í appinu: umhverfis-telemetry hnúta, jarðvegshita, daggarmark og ása telemetry-línurita.
 
-Temperature follows your locale's **temperature preference**, independent of the distance system. Locales that mix systems work correctly — a UK phone shows miles for distance but **°C** for temperature. On Android 14+, the **Temperature** regional preference (Settings → System → Languages → Regional preferences) overrides the locale default.
+Hitastig fylgir **hitastigsstillingu** staðstillingar þinnar, óháð vegalengdarkerfinu. Staðstillingar sem blanda kerfum virka rétt — sími í Bretlandi sýnir mílur fyrir vegalengdir en **°C** fyrir hitastig. Á Android 14+ yfirskrifar stillingin **Temperature** undir svæðisstillingum (Stillingar → Kerfi → Tungumál → Svæðisstillingar) sjálfgildi staðstillingarinnar.
 
-## Distance & Altitude
+## Vegalengdir og hæð
 
-Distances between nodes and GPS altitudes are transmitted as **meters** and automatically scaled and converted.
+Vegalengdir milli hnúta og GPS-hæðir berast sem **metrar** og eru sjálfkrafa kvarðaðar og breytt.
 
-![Distance info display](../../assets/screenshots/nodes_distance_info.png)
+![Birting upplýsinga um vegalengd](../../assets/screenshots/nodes_distance_info.png)
 
-| Your Setting                     | Small Distance | Large Distance         | Altitude |
-| -------------------------------- | -------------- | ---------------------- | -------- |
-| Metric                           | 350 m          | 2.5 km | 1,200 m  |
-| Imperial (US) | 1,148 ft       | 1.6 mi | 3,937 ft |
+| Stilling þín | Stutt vegalengd | Löng vegalengd | Hæð |
+|---|---|---|---|
+| Metric | 350 m | 2.5 km | 1,200 m |
+| Imperial (US) | 1,148 ft | 1.6 mi | 3,937 ft |
 
-The app uses natural scaling — short distances stay in meters or feet, while longer distances switch to kilometers or miles automatically.
+Appið notar eðlilega kvörðun — stuttar vegalengdir haldast í metrum eða fetum, en lengri vegalengdir skipta sjálfkrafa yfir í kílómetra eða mílur.
 
-### Where these appear
+### Hvar þetta birtist
 
-- **Node list** — distance and bearing to each node
-- **Node detail** — altitude, distance from your position
-- **Map** — waypoint distances, traceroute hop distances
-- **Compass** — distance to selected node
+- **Hnútalisti** — vegalengd og stefna að hverjum hnút
+- **Upplýsingar um hnút** — hæð, vegalengd frá staðsetningu þinni
+- **Kort** — vegalengdir vegpunkta, vegalengdir stökka í rakningu leiðar
+- **Áttaviti** — vegalengd að völdum hnút
 
-## Speed
+## Hraði
 
-GPS ground speed is displayed in your locale's preferred speed unit.
+GPS-hraði yfir jörð birtist í þeirri hraðaeiningu sem staðstillingin þín kýs.
 
-| Your Setting                     | You See |
-| -------------------------------- | ------- |
-| Metric                           | 12 km/h |
-| Imperial (US) | 7 mph   |
+| Stilling þín | Þú sérð |
+|---|---|
+| Metric | 12 km/h |
+| Imperial (US) | 7 mph |
 
-## Wind
+## Vindur
 
-Wind speed, gust and lull are transmitted by the sensor as **m/s** and converted for display — the app shows the unit weather forecasts use in your region, not the raw sensor unit.
+Vindhraði, vindhviður og lognið berast frá skynjaranum sem **m/s** og eru breytt til birtingar — appið sýnir þá einingu sem veðurspár nota á þínu svæði, ekki hrá einingu skynjarans.
 
-| Your Setting                     | You See                   |
-| -------------------------------- | ------------------------- |
-| Metric                           | 18.0 km/h |
-| Imperial (US) | 11.2 mph  |
+| Stilling þín | Þú sérð |
+|---|---|
+| Metric | 18.0 km/h |
+| Imperial (US) | 11.2 mph |
 
-All three read in the same unit wherever they appear: the Node Detail environment section, the Environment Telemetry log, and the charts.
+Öll þrjú gildin eru sýnd í sömu einingu hvar sem þau birtast: umhverfishluti upplýsinga um hnút, skrá umhverfis-telemetry og línuritin.
 
-## Weight
+## Þyngd
 
-Readings from a connected scale are transmitted in **kg** and converted for display.
+Mælingar frá tengdri vog berast í **kg** og eru breyttar til birtingar.
 
-| Your Setting                     | You See                 |
-| -------------------------------- | ----------------------- |
-| Metric                           | 1.50 kg |
+| Stilling þín | Þú sérð |
+|---|---|
+| Metric | 1.50 kg |
 | Imperial (US) | 3.31 lb |
 
-## Rainfall
+## Úrkoma
 
-Rainfall measurements (1-hour and 24-hour totals) are transmitted as **mm** and converted for display.
+Úrkomumælingar (heildarsumma fyrir 1 klukkustund og 24 klukkustundir) berast sem **mm** og eru breyttar til birtingar.
 
-| Your Setting                     | You See                 |
-| -------------------------------- | ----------------------- |
-| Metric                           | 12.0 mm |
+| Stilling þín | Þú sérð |
+|---|---|
+| Metric | 12.0 mm |
 | Imperial (US) | 0.47 in |
 
-## Units That Never Change
+## Einingar sem breytast aldrei
 
-Some units are international standards and are displayed the same way regardless of your locale:
+Sumar einingar eru alþjóðlegir staðlar og eru birtar eins óháð staðstillingu:
 
-| Measurement                      | Unit                                                                                | Why                                                                                           |
-| -------------------------------- | ----------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
-| Barometric pressure              | hPa                                                                                 | International meteorological standard                                                         |
-| Heading / bearing                | ° (degrees)                                                      | Universal navigation convention                                                               |
-| Radiation                        | µR/h                                                                                | Standard dosimetry unit                                                                       |
-| GPS coordinates                  | decimal degrees                                                                     | Universal geographic standard                                                                 |
-| Humidity, battery, soil moisture | %                                                                                   | Universal                                                                                     |
-| Data sizes and transfer rates    | B, kB, MB, GB (decimal: 1 MB is 1,000,000 bytes) | Matches the storage figures Android shows; the number itself follows your locale's formatting |
+| Mæling | Eining | Hvers vegna |
+|---|---|---|
+| Loftþrýstingur | hPa | Alþjóðlegur veðurfræðistaðall |
+| Stefna / peiling | ° (gráður) | Almenn leiðsagnarregla |
+| Geislun | µR/h | Staðlaða skammtaeiningin |
+| GPS-hnit | aukastig gráðu | Almennur landfræðilegur staðall |
+| Raki, rafhlaða, jarðvegsraki | % | Almennt |
+| Gagnastærðir og flutningshraði | B, kB, MB, GB (aukastafakerfi: 1 MB er 1.000.000 bæti) | Passar við geymslutölur sem Android sýnir; talan sjálf fylgir sniði staðstillingarinnar |
 
-## Date & Time
+## Dagsetning og tími
 
-All timestamps throughout the app — last heard, message times, telemetry logs, chart axes — follow your device's date and time preferences.
+Allir tímastimplar í appinu — síðast heyrt, tími skilaboða, telemetry-skrár, ásar línurita — fylgja dagsetningar- og tímastillingum tækisins þíns.
 
-| Setting          | What It Controls | Example                                          |
-| ---------------- | ---------------- | ------------------------------------------------ |
-| **24-Hour Time** | Clock format     | 14:30 vs 2:30 PM |
-| **Date Format**  | Date ordering    | 09/05/2026 vs 05/09/2026                         |
+| Stilling | Hvað hún stjórnar | Dæmi |
+|---|---|---|
+| **24-Hour Time** | Klukkusnið | 14:30 eða 2:30 PM |
+| **Date Format** | Röð dagsetningar | 09/05/2026 eða 05/09/2026 |
 
-The app also uses **relative time** where it makes sense — for example, "5 min ago" or "2 hours ago" in the node list — which is automatically localized into your device language.
+Appið notar einnig **afstæðan tíma** þar sem það á við — til dæmis „fyrir 5 mín.“ eða „fyrir 2 klst.“ á hnútalistanum — sem er sjálfkrafa staðfært yfir á tungumál tækisins.
 
-## Changing Your Measurement System
+## Að breyta mælikerfinu
 
-By default the app follows your device, and your measurement system (metric vs imperial) is tied to your region setting:
+Sjálfgefið fylgir appið tækinu, og mælikerfið þitt (metrakerfi eða breskt/bandarískt) er tengt svæðisstillingunni:
 
-1. Open **Android Settings → System → Language & Region**
-2. Change your **Region**
-3. Return to MT_SW — values update immediately
+1. Opnaðu **Stillingar Android → Kerfi → Tungumál og svæði**
+2. Breyttu **Svæði** (Region)
+3. Farðu aftur í MT_SW — gildin uppfærast strax
 
-On Android 16+, the system-wide **Measurement system** preference overrides the region for distance, speed, and the other measurements — but not for temperature. Temperature is resolved separately, and on Android 14+ you override it on its own under **Regional preferences → Temperature**.
+Á Android 16+ yfirskrifar stillingin **Measurement system** fyrir allt kerfið svæðið fyrir vegalengdir, hraða og aðrar mælingar — en ekki fyrir hitastig. Hitastig er ákvarðað sérstaklega, og á Android 14+ yfirskrifar þú það á eigin spýtur undir **Svæðisstillingar → Temperature**.
 
-Not every English region is fully metric. **English (United Kingdom)** uses miles and feet for distance, so the node list shows miles and altitude in feet. For metric distances, set the app's **Units** setting to Metric (see [Overriding the Units in the App](#overriding-the-units-in-the-app)), or choose a fully metric region such as English (Canada), English (Ireland), or English (New Zealand).
+Ekki er hvert enskt svæði alveg metrískt. **English (United Kingdom)** notar mílur og fet fyrir vegalengdir, þannig að hnútalistinn sýnir mílur og hæð í fetum. Fyrir metrískar vegalengdir skaltu stilla **Mælieiningar** í appinu á Metric (sjá [Yfirskrift eininga í appinu](#overriding-the-units-in-the-app)), eða velja svæði sem er alveg metrískt, svo sem English (Canada), English (Ireland) eða English (New Zealand).
 
-Some phones do not offer the **Regional preferences** menu at all and list only English (United States). On those devices, use the app's **Units** setting (see [Overriding the Units in the App](#overriding-the-units-in-the-app)).
+Sumir símar bjóða alls ekki valmyndina **Svæðisstillingar** og sýna aðeins English (United States). Á þeim tækjum skaltu nota stillingu **Mælieiningar** í appinu (sjá [Yfirskrift eininga í appinu](#overriding-the-units-in-the-app)).
 
-### Overriding the units in the app
+### Yfirskrift eininga í appinu
 
-Not every device can express every preference — some manufacturer builds ship no regional preferences at all, some
-offer only one English variant, and UK regions are imperial for distance even if you'd rather read altitude in
-meters. For those cases the app has its own switch:
+Ekki getur hvert tæki lýst hverri stillingu — sumar útgáfur framleiðenda eru alls ekki með svæðisstillingar, sumar bjóða aðeins eitt enskt afbrigði, og svæði í Bretlandi nota breskt mílukerfi fyrir vegalengdir jafnvel þótt þú viljir frekar lesa hæð í metrum. Í þeim tilvikum hefur appið sinn eigin rofa:
 
-1. In MT_SW, open **Settings → Units**
-2. Choose **System default**, **Metric**, or **Imperial**
-3. Every screen updates immediately — no restart needed
+1. Í MT_SW, opnaðu **Stillingar → Mælieiningar**
+2. Veldu **Sjálfgefið kerfi**, **Metric** eða **Imperial**
+3. Hver skjár uppfærist strax — engin endurræsing þarf
 
-**System default** follows your phone's or computer's region and measurement settings. Forcing **Metric** or **Imperial** applies to
-everything, temperature included (metric → °C, imperial → °F), even where the system's own regional preferences say
-otherwise. The setting exists on Android and Desktop alike.
+**Sjálfgefið kerfi** fylgir svæðis- og mælistillingum símans eða tölvunnar. Þegar þú þvingar **Metric** eða **Imperial** gildir það um allt, líka hitastig (metrakerfi → °C, breska/bandaríska → °F), jafnvel þar sem svæðisstillingar kerfisins segja annað. Stillingin er til bæði á Android og skjáborði.
 
-## Related Topics
+## Tengd efni
 
-- [Node Metrics](node-metrics) — where temperature, distance, and sensor values are displayed
-- [Telemetry & Sensors](telemetry-and-sensors) — the sensors that produce these measurements
-- [Measurement & Formatting](../developer/measurement) — developer reference for the formatting utilities
-- [Settings — Radio & User](settings-radio-user) — the Display config that sets units on the node's own screen
-- [Display Config](https://meshtastic.org/docs/configuration/radio/display) — units, clock, and compass settings for the node's own screen, on meshtastic.org
+- [Mælikvarðar hnúta](node-metrics) — hvar hitastig, vegalengdir og gildi skynjara birtast
+- [Telemetry og skynjarar](telemetry-and-sensors) — skynjararnir sem framleiða þessar mælingar
+- [Mæling og snið](../developer/measurement) — handbók forritara um sniðtólin
+- [Stillingar — Tæki og notandi](settings-radio-user) — Display-uppsetningin sem stillir einingar á skjá hnútsins
+- [Display Config](https://meshtastic.org/docs/configuration/radio/display) — einingar, klukka og stillingar áttavita fyrir skjá hnútsins, á meshtastic.org

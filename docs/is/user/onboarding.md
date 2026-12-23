@@ -1,6 +1,6 @@
 ---
-title: Getting Started
-parent: User Guide
+title: Að byrja
+parent: Notendahandbók
 nav_order: 1
 last_updated: 2026-12-18
 description: First-launch setup — permissions, onboarding flow, and next steps after connecting your node.
@@ -10,108 +10,105 @@ aliases:
   - intro
 ---
 
-# Getting Started
+# Að byrja
 
-This page covers the first-launch flow of the MT_SW Android app, what each permission is for, and how to revisit them later.
+Þessi síða fjallar um fyrstu ræsingu Android-appsins MT_SW, til hvers hver heimild er, og hvernig hægt er að skoða þær aftur síðar.
 
-## First Launch
+## Fyrsta ræsing
 
-When you open the app for the first time, the app guides you through an introductory flow that configures essential permissions and settings. Complete each step in order or skip it — nothing here is a one-time offer. Every permission can be reviewed and granted later from the **Permissions** section of **Settings** inside the app.
+Þegar þú opnar appið í fyrsta sinn leiðir það þig í gegnum kynningarferli sem stillir nauðsynlegar heimildir og stillingar. Ljúktu hverju skrefi í röð eða slepptu því — ekkert hér er einskiptis tilboð. Hverja heimild má skoða og veita síðar úr kaflanum **Permissions** á **Stillingar** inni í appinu.
 
-### Welcome Screen
+### Velkomuskjár
 
-The welcome screen introduces MT_SW with three feature rows:
+Velkomuskjárinn kynnir MT_SW með þremur eiginleikalínum:
 
-|                               |                                                                                                                |
-| ----------------------------- | -------------------------------------------------------------------------------------------------------------- |
-| **Stay Connected Anywhere**   | Communicate off-the-grid with your friends and community without cell service.                 |
-| **Create Your Own Networks**  | Easily set up private mesh networks for secure and reliable communication in remote areas.     |
-| **Track and Share Locations** | Share your location in real-time and keep your group coordinated with integrated GPS features. |
+| | |
+|---|---|
+| **Vertu tengd(ur) hvar sem er** | Hafðu samskipti án farsímasambands við vini þína og samfélag. |
+| **Búðu til þín eigin net** | Settu auðveldlega upp einkanet fyrir mesh fyrir örugg og áreiðanleg samskipti á afskekktum svæðum. |
+| **Rekja og deila staðsetningum** | Deildu staðsetningu þinni í rauntíma og haltu hópnum samstilltum með innbyggðum GPS-eiginleikum. |
 
-Tap **Get started** to proceed through the setup flow.
+Ýttu á **Get started** til að halda áfram í gegnum uppsetninguna.
 
-![Welcome screen](../../assets/screenshots/onboarding_welcome.png)
+![Velkomuskjár](../../assets/screenshots/onboarding_welcome.png)
 
-## Permissions
+## Heimildir
 
-The app requests several permissions during setup. Each one serves a specific purpose, and some are required for core functionality.
+Appið biður um nokkrar heimildir við uppsetningu. Hver þeirra þjónar ákveðnum tilgangi og sumar eru nauðsynlegar fyrir kjarnavirknina.
 
-### Bluetooth Permission
+### Bluetooth-heimild
 
-Bluetooth is the primary connection method between your phone and a MT_SW node. The **Bluetooth** screen shows what the permission buys you:
+Bluetooth er aðal tengileiðin milli símans þíns og mesh-hnúts. Skjárinn **Bluetooth** sýnir hvað heimildin gefur þér:
+- **Uppgötvun** — finndu og auðkenndu MT_SW-tæki nálægt þér.
+- **Uppsetning** — stjórnaðu stillingum tækisins og rásum þráðlaust.
 
-- **Discovery** — find and identify MT_SW devices near you.
-- **Configuration** — wirelessly manage your device settings and channels.
+Á Android 12 og nýrri spyr Android einu sinni, um **Nearby devices**, og sú eina heimild nær bæði yfir leit og tengingu. Án hennar þarftu að nota USB eða TCP-tengingar í staðinn. Á vélbúnaði án Bluetooth LE sleppir uppsetningin þessum skjá.
 
-On Android 12 and newer, Android asks once, for **Nearby devices**, and that one grant covers both scanning and connecting. Without it, you'll need to use USB or TCP connections instead. On hardware with no Bluetooth LE, setup skips this screen.
+### Staðsetningarheimild
 
-### Location Permission
+> ℹ️ **Athugið:** Staðsetning er ekki nauðsynleg fyrir Bluetooth á Android 12 og nýrri. **Android 11 og eldri** sýna eitt staðsetningarskref, á Bluetooth-skjánum, í stað tveggja — þessar útgáfur líta á Bluetooth-leit sem staðsetningargetu, þannig að appið biður um Location í stað „Nearby devices“. Að spyrja tvisvar myndi ýta þér að því marki þar sem Android hættir alveg að bjóða valmyndina (önnur synjun á Android 11; gátreiturinn „Don't ask again“ á Android 10 og eldri). Á **Android 12 og nýrri** eru þessar tvær aðskildar: „Nearby devices“ er skilgreint sem `neverForLocation`, og ef þú hafnar Location kemur það ekki í veg fyrir að þú finnir eða tengist hnút.
 
-> ℹ️ **Note:** Location is not required for Bluetooth on Android 12 and newer. **Android 11 and older** show one location step, on the Bluetooth screen, rather than two — those releases treat a Bluetooth scan as a location capability, so the app asks for Location instead of "Nearby devices". Asking twice would push you toward the point where Android stops offering the dialog at all (a second denial on Android 11; the "Don't ask again" checkbox on Android 10 and older). On **Android 12 and newer** the two are separate: "Nearby devices" is declared `neverForLocation`, and declining Location does not stop you finding or connecting to a node.
+MT_SW notar staðsetninguna þína einnig til að:
+- Sýna staðsetningu þína á mesh-kortinu
+- Reikna út vegalengdir að öðrum hnútum
+- Deila GPS-hnitum þínum með öðrum meðlimum mesh-netsins (ef það er virkt)
 
-MT_SW also uses your location for:
+Á Android 12 og nýrri skaltu velja **Precise** til að deila staðsetningu þinni á mesh-netinu: áætluð heimild sýnir þig enn á kortinu, en deiling staðsetningar krefst nákvæmrar staðsetningar.
 
-- Showing your position on the mesh map
-- Calculating distances to other nodes
-- Sharing your GPS coordinates with other mesh members (if enabled)
+Veittu **"While using the app"**. Appið biður ekki um staðsetningu í bakgrunni — `ACCESS_BACKGROUND_LOCATION` er ekki í manifest-skrá þess — þannig að Android býður ekki valkostinn „Always“, og staðsetningaruppfærslur gerast meðan appið er í forgrunni eða keyrir forgrunnsþjónustu sína.
 
-On Android 12 and newer, choose **Precise** to share your position with the mesh: an approximate grant still shows you on the map, but position sharing needs precise location.
+Ef þú hafnar heimildinni virkar restin af appinu áfram: á Android 12 og nýrri hefur það engin áhrif á Bluetooth og aðeins staðsetning á korti og deiling staðsetningar eru óvirk. Á Android 11 og eldri hættir Bluetooth-leit líka, því það er heimildin sem Android skilyrðir hana við — og kerfisstillingin **Location Services** verður einnig að vera kveikt svo leit skili einhverju.
 
-Grant **"While using the app"**. The app does not request background location — `ACCESS_BACKGROUND_LOCATION` is not in its manifest — so Android will not offer an "Always" option, and position updates happen while the app is in the foreground or running its foreground service.
+### Tilkynningaheimild
 
-Declining leaves the rest of the app working: on Android 12 and newer, Bluetooth is unaffected and only the map position and position sharing are disabled. On Android 11 and older, Bluetooth scanning also stops, because that is the permission Android gates it behind — and system **Location Services** must also be switched on for a scan to return anything.
+Tilkynningar vara þig við:
+- Innkomnum skilaboðum frá rásum og beinum skilaboðum
+- Nýjum hnútum sem ganga í mesh-netið
+- Lágri rafhlöðu á fjarhnút
 
-### Notifications Permission
+Stillingar tilkynninga er hægt að fínstilla síðar í kerfisstillingum Android — appið býr til sérstaka tilkynningarás fyrir hvern flokk (auk nokkurra innri, eins og bakgrunnsþjónustunnar), þannig að þú getur kveikt á þeim eða þagað þær hverri fyrir sig.
 
-Notifications alert you to:
+### Heimild fyrir mikilvægum viðvörunum
 
-- Incoming messages from channels and direct messages
-- New nodes joining the mesh
-- Low battery on a remote node
+Mikilvægar viðvaranir eru tilkynningar með háum forgangi sem komast í gegnum Do Not Disturb — fyrir neyðarviðvaranir mesh-nets og áríðandi skilaboð.
 
-Notification preferences can be fine-tuned later in Android system settings — the app creates a separate notification channel per category (plus a few internal ones, like the background service), so you can enable or silence them individually.
+Þetta skref er ekki hefðbundin heimildarbeiðni við keyrslu. Það er enginn glugginn til að samþykkja eða hafna: hnappurinn opnar kerfisstillingasíðu Android fyrir rás appsins **Alert notifications**, þar sem þú kveikir sjálf(ur) á því að viðvaranir komist í gegn. Ýttu á **Configure Critical Alerts** til að opna þá síðu, eða **Skip** til að halda áfram — þú getur náð í sömu síðu síðar úr tilkynningastillingum Android fyrir MT_SW. Þetta skref birtist aðeins ef þú veittir tilkynningar á fyrri skjánum — slepptu þeim eða hafnaðu og uppsetningunni lýkur þar.
 
-### Critical Alerts Permission
+### Að skoða heimildir síðar
 
-Critical alerts are high-priority notifications that break through Do Not Disturb — for emergency mesh alerts and urgent messages.
+Kaflinn **Permissions** á **Stillingar** tekur saman hvar hver keyrsluheimild stendur. Á Android 12 og nýrri eru fimm línur: **Nearby devices permission** (Bluetooth), **Location permission**, **App Notifications**, **Camera permission** (skönnun QR-kóða rása, tengiliða og tengikóða) og **Local network permission** (að finna og ná í hnúta á Wi-Fi-netinu þínu). Á vélbúnaði án Bluetooth LE er línan **Nearby devices permission** sleppt. Á Android 11 og eldri nær ein röð **Location permission** yfir bæði Bluetooth og staðsetningu, þannig að þær eru fjórar. Síðustu tvær er aldrei spurt um við uppsetningu, aðeins þegar eiginleiki þarf þær í fyrsta sinn.
 
-This step is not a runtime permission prompt. There is no grant/deny dialog: the button opens the Android system settings page for the app's **Alert notifications** channel, where you turn the breakthrough behavior on yourself. Tap **Configure Critical Alerts** to open that page, or **Skip** to move on — you can reach the same page later from Android's notification settings for MT_SW. This step appears only if you granted notifications on the previous screen — skip or decline them and setup ends there.
+Kaflinn sýnir *All allowed* þegar allar heimildir hafa verið veittar, *Nothing needs your attention* þegar sumar hefur aldrei verið spurt um, og nefnir fjölda þegar einni hefur verið hafnað — en þá opnast hann sjálfkrafa. Ýttu á línuna til að opna eða loka henni hvenær sem er:
 
-### Reviewing permissions later
+| Staða | Það sem gerist þegar þú ýtir á línuna |
+|---|---|
+| **Allowed** | Opnar kerfissíðuna, svo þú getir skoðað eða afturkallað heimildina |
+| **Not asked yet** | Biður um hana |
+| **Denied — select to allow** | Útskýrir til hvers heimildin er, og spyr aftur ef þú samþykkir |
+| **Blocked — select to open system settings** | Android sýnir ekki gluggann lengur, svo þetta opnar síðuna þar sem þú getur kveikt á henni aftur |
+| **Not required on this version of Android** | Ekkert — heimildin er ekki til á tækinu þínu |
+| **Approximate only** | Birtist á staðsetningarlínunni meðan deiling staðsetningar er kveikt og Android veitir aðeins áætlaða staðsetningu. Deiling krefst nákvæmrar staðsetningar |
 
-The **Permissions** section of **Settings** summarizes where every runtime permission stands. On Android 12 and newer it lists five: **Nearby devices permission** (Bluetooth), **Location permission**, **App Notifications**, **Camera permission** (scanning channel, contact and connect-code QR codes) and **Local network permission** (finding and reaching nodes on your Wi-Fi network). On hardware with no Bluetooth LE the **Nearby devices permission** row is left out. On Android 11 and older a single **Location permission** row covers both Bluetooth and location, so there are four. The last two are never asked for during setup, only when a feature first needs them.
+Þetta skiptir mestu máli fyrir tilkynningar. Ef þú hafnar þeim við uppsetningu er þessi lína leiðin til baka: Android hættir að sýna gluggann þegar þú hefur hafnað þeim ákveðið (önnur synjun), og þá breytist þessi lína í **Blocked** og sendir þig á kerfisstillingasíðuna í staðinn. Tilkynningabeiðnin er aðeins til á Android 13 og nýrri — á eldri útgáfum eru tilkynningar sjálfgefið kveiktar og stýrðar úr stillingum Android sjálfs.
 
-The section reads _All allowed_ when every permission is granted, _Nothing needs your attention_ when some have never been asked for, and names a count when one is denied — in which case it expands itself. Tap the row to expand or collapse it at any time:
+## Eftir uppsetningu
 
-| State                                        | What tapping the row does                                                                                                                           |
-| -------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Allowed**                                  | Opens the system page, so you can review or revoke it                                                                                               |
-| **Not asked yet**                            | Requests it                                                                                                                                         |
-| **Denied — select to allow**                 | Explains what the permission is for, then asks again if you agree                                                                                   |
-| **Blocked — select to open system settings** | Android will no longer show its dialog, so this opens the page where you can turn it back on                                                        |
-| **Not required on this version of Android**  | Nothing — the permission does not exist on your device                                                                                              |
-| **Approximate only**                         | Shown on the location row while position sharing is on and Android grants only approximate location. Sharing needs precise location |
+Eftir að þú veitir heimildir opnar appið aðalviðmótið. Fyrsta aðgerðin ætti að vera að tengjast mesh-hnúti — sjá [Tengingar](connections) til að fá nákvæmar leiðbeiningar. Hnútur sem hefur ekkert LoRa-svæði enn opnar leiðsagða uppsetningu í fyrsta skipti sem þú tengir hann — sjá [Eftir fyrstu tengingu](connections#after-your-first-connection).
 
-This matters most for notifications. If you decline them during setup, this row is the way back: Android stops showing the dialog once you have declined firmly (a second denial), at which point this row switches to **Blocked** and sends you to the system settings page instead. The notification prompt exists only on Android 13 and newer — on older versions notifications are on by default and managed from Android's own settings.
+> 💡 **Ábending:** Ef þú slepptir einhverjum heimildum við uppsetningu skaltu opna kaflann **Permissions** á **Stillingar** í appinu. Sérhver keyrsluheimild er skráð þar með núverandi stöðu og leið til baka — þar með talin tilkynningar, sem kerfið biður ekki aftur um af sjálfu sér.
 
-## After Setup
+Eiginleikar biðja einnig um heimildir í samhengi. Á flipanum **Connect** útskýrir kort fyrir ofan tækjalistann til hvers Bluetooth-heimildin er og býður upp á **Grant permission**; þegar Android hættir að spyrja verður þessi hnappur **Open settings**.
 
-After you grant permissions, the app opens the main interface. Your first action should be connecting to a MT_SW node — see [Connections](connections) for detailed instructions. A node that has no LoRa region yet opens a guided setup the first time you connect it — see [After your first connection](connections#after-your-first-connection).
+## Á Google TV
 
-> 💡 **Tip:** If you skipped any permissions during setup, open the **Permissions** section of **Settings** in the app. Every runtime permission is listed there with its current state and a way back to it — including notifications, which the system will not prompt for a second time on its own.
+Appið setur sig upp á Google TV og virkar með aðeins fjarstýringunni. Uppsetningin endar eftir Bluetooth-skrefið. Fókus sýnist sem hringur, og lista yfir hnúta og tengiliði opnast á fyrstu línu þeirra; **Back** úr efni skjás færir þig á virka flipann, og annað **Back** fer heim. Á kortinu byrjar **Select** að færa kortið með stýrikrossinum, **Select** aftur zoomar inn, að halda því inni zoomar út, og **Back** fer út. Í **Channels** er hjá hverri rás hnapparnir **Move up**, **Move down** og **Delete**.
 
-Features also ask in context. On the **Connect** tab, a card above the device list explains what the Bluetooth permission is for and offers **Grant permission**; once Android stops prompting, that button becomes **Open settings**.
+Ný(ur) í mesh-netum? [Leiðbeiningarnar um byrjun](https://meshtastic.org/docs/getting-started) á meshtastic.org fjalla um val á vélbúnaði, upphafsstillingu hnúta og fyrstu mesh-uppsetninguna þína.
 
-## On Google TV
+## Tengd efni
 
-The app installs on Google TV and works with only the remote. Setup ends after the Bluetooth step. Focus shows as a ring, and the node and contact lists open on their first row; **Back** from a screen's content moves to the active tab, and a second **Back** goes home. On the map, **Select** starts panning with the D-pad, **Select** again zooms in, holding it zooms out, and **Back** leaves. In **Channels**, each channel has **Move up**, **Move down** and **Delete** beside it.
-
-New to MT_SW? The [getting started guide](https://meshtastic.org/docs/getting-started) on meshtastic.org covers hardware selection, initial node configuration, and your first mesh setup.
-
-## Related Topics
-
-- [Connections](connections) — pair your first node
-- [Messages & Channels](messages-and-channels) — send your first message
-- [Nodes](nodes) — see who else is on your mesh
-- [Map & Waypoints](map-and-waypoints) — view node positions
-- [Settings — Radio & User](settings-radio-user) — configure your node and user profile
+- [Tengingar](connections) — paraðu fyrsta hnútinn þinn
+- [Skilaboð og rásir](messages-and-channels) — sendu fyrstu skilaboðin þín
+- [Hnútar](nodes) — sjáðu hverjir aðrir eru á mesh-netinu þínu
+- [Kort og vegpunktar](map-and-waypoints) — skoðaðu staðsetningar hnúta
+- [Stillingar — Tæki og notandi](settings-radio-user) — stilltu hnútinn þinn og notandasniðið

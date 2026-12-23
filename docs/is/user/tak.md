@@ -1,6 +1,6 @@
 ---
-title: TAK Integration
-parent: User Guide
+title: TAK-samþætting
+parent: Notendahandbók
 nav_order: 10
 last_updated: 2026-11-15
 description: Interoperate with ATAK and WinTAK — CoT position sharing, TAK roles, and plugin setup.
@@ -10,125 +10,112 @@ aliases:
   - team-awareness-kit
 ---
 
-# TAK Integration
+# TAK-samþætting
 
-MT_SW integrates with the Team Awareness Kit (TAK) ecosystem, enabling interoperability between MT_SW nodes and TAK applications like ATAK and WinTAK.
+MT_SW tengist vistkerfi Team Awareness Kit (TAK), sem gerir mesh-hnútum og TAK-forritum eins og ATAK og WinTAK kleift að vinna saman.
 
-## Overview
+## Yfirlit
 
-The TAK module allows MT_SW nodes to:
+TAK-einingin gerir mesh-hnútum kleift að:
+- Deila staðsetningargögnum á TAK-samhæfðu CoT-sniði (Cursor on Target)
+- Birtast sem liðsmenn á TAK-kortum
+- Taka á móti TAK PLI-skilaboðum (Position Location Information)
 
-- Share position data in TAK-compatible CoT (Cursor on Target) format
-- Appear as team members on TAK map displays
-- Receive TAK PLI (Position Location Information) messages
+## Uppsetning
 
-## Setup
+### Forsendur
 
-### Prerequisites
+- ATAK (Android Team Awareness Kit), iTAK eða WinTAK uppsett
+- **Device Role** hnútsins þíns (Uppsetning tækis) stillt á **TAK** eða **TAK Tracker** — það er þetta sem gerir að TAK-einingin birtist yfirleitt í uppsetningu eininga
+- Fastbúnaður 2.8.0 eða nýrri á hnútnum. Eldri fastbúnaður tekur við TAK-stillingu og geymir hana aldrei, þannig að appið felur TAK-eininguna fyrir neðan þá útgáfu jafnvel þegar hlutverkið er rétt stillt. Sjá [Uppfærslur fastbúnaðar](firmware)
 
-- ATAK (Android Team Awareness Kit), iTAK, or WinTAK installed
-- Your node's **Device Role** (Device configuration) set to **TAK** or **TAK Tracker** — this is what makes the
-  TAK module appear in Module configuration at all
-- Firmware 2.8.0 or newer on the node. Earlier firmware accepts a TAK config write and never
-  stores it, so the app hides the TAK module entry below that version even when the role is set
-  correctly. See [Firmware Updates](firmware)
+> ⚠️ **Viðvörun:** **Gamla ATAK-viðbótin** er ekki lengur hluti af þessari leið og getur ekki virkað. Hún brúaði í gegnum AIDL-forritaskil milli ferla,
+> sem var fjarlægt í appinu 2.8.0; mesh-þjónustan keyrir aðeins innan eins ferlis. Ekki setja hana upp.
+> Samskipti fara um eigin staðbundna TAK-þjón appsins ásamt Mesh to CoT Converter, sem lýst er í næstu köflum,
+> með venjulegu ATAK í sama síma eða WinTAK í sömu tölvu.
 
-> ⚠️ **Warning:** The old **MT_SW ATAK Plugin** is no longer part of this path and cannot
-> work. It bridged through the cross-process AIDL API, which was removed in app 2.8.0; the mesh
-> service runs in-process only. Do not install it. Interop runs over the app's own local
-> TAK server plus the Mesh to CoT Converter, both described in the following sections, with stock ATAK on the same phone or WinTAK on the same computer.
+### Stillingar
 
-### Configuration
+Farðu í **Stillingar → Uppsetning einingar → TAK (ATAK)**. Stillingar einingarinnar eru TAK-auðkenni þitt — það er enginn sérstakur kveikirofi hér, því stillingin **Device Role** í Uppsetningu tækis er það sem kveikir á TAK. Hnúturinn þinn sendir þetta auðkenni út, og það birtist á TAK-kortum.
 
-Navigate to **Settings → Module configuration → TAK (ATAK)**. The module's own settings are your TAK identity —
-there is no separate enable switch here, because the **Device Role** setting in Device configuration is what
-turns TAK on. Your node broadcasts this identity, which appears on TAK maps.
+| Stilling | Lýsing | Sjálfgefið |
+|---------|-------------|---------|
+| Role | Hlutverk þitt innan teymisins: Team Member, Team Lead, HQ, Sniper, Medic, Forward Observer, RTO eða K9 | Default (Team Member) |
+| Team | Liðslitur þinn á TAK-kortinu, einn af 14 stöðluðum TAK-liðslitum svo sem Blue, Red, Cyan eða Green | Default (Cyan) |
 
-| Setting | Lýsing                                                                                                                         | Default                                  |
-| ------- | ------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------- |
-| Role    | Your operational role within the team: Team Member, Team Lead, HQ, Sniper, Medic, Forward Observer, RTO, or K9 | Default (Team Member) |
-| Team    | Your team color on the TAK map, one of the 14 standard TAK team colors such as Blue, Red, Cyan, or Green                       | Default (Cyan)        |
+TAK-kallmerkið þitt er ekki sérstök stilling. Fastbúnaðurinn notar langt nafn hnútsins þíns.
 
-Your TAK callsign isn't a separate setting. The firmware uses your node's long name.
+Liðslitir eru staðlaðir TAK-liðslitir, svo samræmdu þig við TAK-teymið þitt til að nota sömu liðsskiptingu.
 
-Team colors are the standard TAK team colors, so coordinate with your TAK team to use consistent team assignments.
+### Staðbundinn TAK-þjónn
 
-### Local TAK Server
+Appið getur einnig keyrt **staðbundinn TAK-þjón** svo ATAK á **sama síma**, WinTAK í sömu tölvu og keyrir skjáborðsappið, eða ATAK/iTAK á sama iPhone eða iPad geti tengst beint án fjarlægs TAK-þjóns. Þjónninn bindur sig aðeins við localhost (`127.0.0.1:8089`) og notar TLS með gagnkvæmri skírteinaauðkenningu (mTLS), þannig að ekki er hægt að ná til hans frá öðrum tækjum á netinu.
 
-The app can also run a **local TAK server** so ATAK on the **same phone**, or WinTAK on the same computer running the desktop app, can connect directly without a remote TAK server. The server binds to localhost only (`127.0.0.1:8089`) and uses TLS with mutual certificate authentication (mTLS), so it is not reachable from other devices on the network.
+Opnaðu **Stillingar → Advanced → TAK Server**. Þetta eru stillingar appsins sem eru geymdar í þessum síma, og þess vegna eru þær við hliðina á **Firmware Update** og **Debug Panel** en ekki undir uppsetningu TAK-einingarinnar — og þess vegna þurfa þær hvorki TAK-hlutverk né fastbúnað 2.8.0. Á Android 17 og nýrri biður kveiking á þjóninum um staðarnetsheimildina sem hann þarf til að opna tengi sitt, og útskýrir fyrst af hverju ef þú hafnaðir henni einu sinni. Ef Android biður ekki aftur slekkur appið á þjóninum aftur og býðst til að opna stillingar appsins:
 
-Open **Settings → Advanced → TAK Server**. These are app settings stored on this phone, which is why they sit next to **Firmware Update** and **Debug Panel** rather than under the TAK module config — and why they need neither a TAK role nor firmware 2.8.0. On Android 17 and newer, turning the server on asks for the local network permission it needs to open its socket, and explains why first if you declined once. If Android will not ask again, the app turns the server back off and offers to open app settings:
+![Stillingar staðbundins TAK-þjóns með kveikirofa og útflutningsmöguleika](../../assets/screenshots/tak_server_enabled.png)
 
-![Local TAK Server settings with enable toggle and export option](../../assets/screenshots/tak_server_enabled.png)
+- **Enable Local TAK Server** — ræsir mTLS-þjóninn sem er aðeins á lykkjunni á tengi **8089** fyrir ATAK-tengingar úr sama tæki. **Mesh to CoT Converter**, **TAK Mesh Channel**, **Export** og **Regenerate Certificates** birtast aðeins meðan hann er kveiktur.
+- **Status** — undir rofanum: *Off*, *Starting TAK Server*, *Listening on 127.0.0.1:8089 — waiting for ATAK*, fjöldi staðbundinna viðskiptavinatenginga, *TAK Server is not running* eða *Unable to start TAK Server. Turn it off and on to retry.* Ef viðskiptavini er hafnað því skírteini hans tilheyrir ekki þessari uppsetningu birtist aðvörun undir stöðunni; fluttu gagnapakkann út aftur og fluttu hann inn í ATAK.
+- **Mesh to CoT Converter** — slökkt sjálfgefið. Þegar þjónninn keyrir býr þessi stilling til CoT-tengilið fyrir hvern hnút í gagnagrunni hnútanna þinna, þannig að venjulegir mesh-hnútar birtast á ATAK-kortinu sem tengiliðir. **Þetta kom í stað sýnileika hnúta í gömlu viðbótinni** — án þess sjást aðeins hnútar með TAK-hlutverk. Þegar tengdi hnúturinn keyrir fastbúnað eldri en 2.8.0 og rofinn er kveiktur birtist tilkynning undir honum sem segir að aðeins staðsetning og spjallskilaboð brúist yfir í ATAK.
+- **TAK Mesh Channel** — velur hvaða mesh-rás sendir út TAK-umferð fer um (sjálfgefið: aðalrásin, vísitala 0). Innkomin TAK-umferð er tekin við frá hvaða rás sem er. Samsvarar sambærilegri stillingu á iOS og í eldri ATAK-viðbótinni.
+- **Export TAK Data Package** — býr til `.zip`-gagnapakka sem ATAK getur flutt inn til að tengjast þessum þjóni. Deilitáknið á efstu stikunni gerir það sama. Skírteinin í pakkanum eru einstök fyrir þessa uppsetningu.
+- **Regenerate Certificates** — gefur út nýtt auðkenni þjóns og viðskiptavinar eftir að þú hefur staðfest. Allir pakkar sem þú hefur áður flutt út hætta að virka, svo fluttu þá út aftur og fluttu þá inn í ATAK.
+## TAK-hlutverk
 
-- **Enable Local TAK Server** — starts the loopback-only mTLS server on port **8089** for ATAK connections from the same device. **Mesh to CoT Converter**, **TAK Mesh Channel**, **Export** and **Regenerate Certificates** appear only while it is on.
-- **Status** — under the toggle: _Off_, _Starting TAK Server_, _Listening on 127.0.0.1:8089 — waiting for ATAK_, the count of local client connections, _TAK Server is not running_, or _Unable to start TAK Server. Turn it off and on to retry._ If a client is turned away because its certificate does not belong to this install, a warning appears under the status; export the data package again and import it in ATAK.
-- **Mesh to CoT Converter** — off by default. With the server
-  running, this synthesizes a CoT contact for every node in your node database, so ordinary
-  MT_SW nodes appear on the ATAK map as contacts. **This is what replaced the old plugin's
-  node visibility** — without it, only TAK-role nodes show up. When the connected node runs
-  firmware older than 2.8.0 and the switch is on, a notice under it says that only location and chat messages
-  bridge to ATAK.
-- **TAK Mesh Channel** — selects which MT_SW channel outgoing TAK traffic is sent on (default: the primary channel, index 0). Incoming TAK traffic is accepted from any channel. Matches the equivalent setting on iOS and in the legacy ATAK plugin.
-- **Export TAK Data Package** — generates a `.zip` data package that ATAK can import to connect to this server. The share icon in the top bar does the same. The certificates in the package are unique to this install.
-- **Regenerate Certificates** — issues a new server and client identity after you confirm. Every package you exported before stops working, so export it again and re-import it in ATAK.
+Hnútar sem eru stilltir með TAK-tengdum hlutverkum haga sér öðruvísi en venjulegir viðskiptavinir:
 
-## TAK Roles
+| Hlutverk | Lýsing |
+|------|-------------|
+| **TAK** | Fyrir hnút sem er paraður við ATAK-tæki. Slekkur á mörgum venjubundnum útsendingum til að greiða fyrir CoT-pakkastraumnum. |
+| **TAK Tracker** | Sendir TAK PLI sjálfkrafa, með bilinu sem staðsetningarstillingin setur, og slekkur á mörgum venjubundnum útsendingum. Hentar staðsetningarvitum án eftirlits, svo sem farartækjum og búnaði. |
 
-Nodes configured with TAK-related roles behave differently from standard clients:
+> 💡 **Ábending:** Notaðu **TAK Tracker** fyrir tæki sem þurfa aðeins að tilkynna staðsetningu (til dæmis hnútur festur í farartæki). Notaðu **TAK** fyrir tæki þar sem notendur taka virkan þátt í TAK-aðgerðum.
 
-| Role            | Lýsing                                                                                                                                                                                                                            |
-| --------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **TAK**         | For a node paired with an ATAK device. Turns off many routine broadcasts to favor the CoT packet stream.                                                                                          |
-| **TAK Tracker** | Broadcasts TAK PLI automatically, at the interval set by the position configuration, and turns off many routine broadcasts. Suited to unattended position beacons such as vehicles and equipment. |
+### CoT-snið (Cursor on Target)
 
-> 💡 **Tip:** Use **TAK Tracker** for devices that only need to report position (e.g., a node mounted in a vehicle). Use **TAK** for devices where users actively participate in TAK operations.
+TAK-skilaboð nota Cursor on Target XML-sniðið — herstaðal til að deila gögnum um aðstæður. MT_SW breytir sínum innri protobuf-skilaboðum í CoT-snið þegar brúað er yfir í TAK-kerfi, þannig að engin handvirk sniðbreyting þarf.
 
-### CoT (Cursor on Target) Format
+## Vírsnið (V1 / V2)
 
-TAK messages use the Cursor on Target XML format — a military standard for sharing situational awareness data. MT_SW converts its internal protobuf messages to CoT format when bridging to TAK systems, so no manual format conversion is needed.
+MT_SW styður tvö TAK-vírsnið, sem eru valin sjálfkrafa út frá fastbúnaði tengda hnútsins — engin handvirk uppsetning þarf:
 
-## Wire Format (V1 / V2)
+| Snið | Samhæfni | Eiginleikar |
+|--------|--------------|----------|
+| V1 (eldra) | Fastbúnaður 2.7.x og eldri | Hrá protobuf-kóðun á tengi 72. Styður aðeins staðsetningardeilingu (PLI) og spjall (GeoChat) — form, merki, leiðir og aðrar gerðir CoT-atburða falla niður |
+| V2 (núverandi) | Fastbúnaður 2.8.0+ | Þjöppuð kóðun með zstd á tengi 78. Bætir við formum, merkjum, leiðum, flugvélum, casevac, neyðartilvikum og verkefnum sem CoT-gerðum, ofan á allt sem V1 styður |
 
-MT_SW supports two TAK wire formats, chosen automatically based on the connected node's firmware — no manual configuration needed:
+Hnútur endurvarpar enn eldri V1-pökkum frá eldri hnútum jafnvel þegar hann keyrir V2 sjálfur, þannig að mesh-net með blönduðum fastbúnaði halda áfram að virka.
 
-| Format                          | Compatibility                                            | Features                                                                                                                                                                                                           |
-| ------------------------------- | -------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| V1 (Legacy)  | Firmware 2.7.x and older | Bare protobuf encoding on port 72. Supports position sharing (PLI) and chat (GeoChat) only — shapes, markers, routes, and other typed CoT events are dropped |
-| V2 (Current) | Firmware 2.8.0+          | Compact, zstd-compressed encoding on port 78. Adds shapes, markers, routes, aircraft, casevac, emergency, and task CoT types on top of everything V1 supports                                      |
+## Notkun með ATAK
 
-A node still relays legacy V1 packets from older nodes even while running V2 itself, so mixed-firmware meshes keep working.
+Þegar þetta er stillt:
+- birtast mesh-hnútar sem merki á ATAK-kortinu með kallmerkjamerkimiðum
+- Spjallskilaboð geta brúast milli mesh-nets og TAK-neta
+- Staðsetningaruppfærslur flæða í báðar áttir milli MT_SW og TAK
+- TAK Tracker-hnútar senda PLI sjálfkrafa — staðsetningar þeirra birtast á ATAK-kortum án nokkurrar uppsetningar á ATAK-hliðinni
+- Á Android eru leiðir sem berast af mesh-netinu einnig vistaðar sem gagnapakki (`.zip`) í **Downloads**; fluttu hann inn í ATAK til að bæta leiðinni við. Uppfærsla á sömu leið skrifar yfir skrána hennar í stað þess að bæta við afriti. Eftir að appið er sett upp aftur vistar fyrsta uppfærsla á leið eitt endurnefnt afrit, og síðari uppfærslur skrifa yfir það. Á Android 9 og eldri fer skráin í möppu appsins sjálfs undir `Android/data` í staðinn. Skjáborðsappið vistar ekki leiðarskrár
 
-## Usage with ATAK
+> ℹ️ **Athugið:** TAK-samþætting krefst sérstakra hnútahlutverka. Venjulegir viðskiptavinahnútar taka ekki sjálfkrafa þátt í TAK-aðgerðum — þó birtast þeir enn á ATAK-kortinu sem tengiliðir ef **Mesh to CoT Converter** er virkt.
 
-Once configured:
+## Úrræðaleit
 
-- MT_SW nodes appear as markers on the ATAK map with callsign labels
-- Chat messages can bridge between mesh and TAK networks
-- Position updates flow bidirectionally between MT_SW and TAK
-- TAK Tracker nodes broadcast PLI automatically — their positions appear on ATAK maps without any ATAK-side configuration
-- On Android, routes received from the mesh are also saved as a data package (`.zip`) in **Downloads**; import it in ATAK to add the route. An update to the same route overwrites its file rather than adding a copy. After the app is reinstalled, the first update to a route saves one renamed copy, and later updates overwrite that. On Android 9 and older the file goes to the app's own folder under `Android/data` instead. The desktop app doesn't save route files
+| Vandamál | Orsök | Lausn |
+|---------|-------|-------|
+| Hnútur birtist ekki á ATAK-kortinu | Rangt Device Role-stilling, eða Mesh to CoT Converter er slökkt | Stilltu **Device Role** hnútsins á TAK eða TAK Tracker. Til að venjulegir hnútar (án TAK-hlutverks) birtist skaltu einnig virkja **Mesh to CoT Converter** undir **Stillingar → Advanced → TAK Server** |
+| Staðsetningaruppfærslur eru gamlar | GPS-merki týnt eða bil of langt | Athugaðu GPS-stöðuna; minnkaðu bil staðsetningarútsendinga í Position Config |
+| ATAK sýnir „disconnected“ | Staðbundni TAK-þjónninn er slökktur, eða ATAK er beint annað | Athugaðu hvort **Enable Local TAK Server** sé kveikt, og að ATAK tengist `127.0.0.1:8089` — fluttu útflutta gagnapakkann inn aftur ef þú ert í vafa |
+| Form, merki eða leiðir brúast ekki | Sendandi hnúturinn er á eldra V1 (fastbúnaður 2.7.x eða eldri) | Uppfærðu fastbúnað sendandi hnútsins í 2.8.0+ fyrir V2-vírsniðið |
+| CoT-gögn flæða ekki | Rásarmisræmi | Allir TAK-hnútar verða að vera á sömu rás með samsvarandi dulkóðun |
 
-> ℹ️ **Note:** TAK integration requires specific node roles. Standard client nodes don't automatically participate in TAK operations — though with **Mesh to CoT Converter** enabled they still appear on the ATAK map as contacts.
+## Öryggisatriði
 
-## Troubleshooting
+> 🔒 **Friðhelgi:** TAK-gögn deila staðsetningu þinni og kallmerkjaupplýsingum. TAK-einingin fylgir
+> sömu rásardulkóðun og önnur mesh-skilaboð — í viðkvæmu umhverfi skaltu nota rás með
+> lykli sem er ekki sjálfgefinn.
 
-| Problem                                 | Cause                                                                                                     | Solution                                                                                                                                                                                                               |
-| --------------------------------------- | --------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Node doesn't appear on ATAK map         | Wrong Device Role setting, or Mesh to CoT Converter off                                                   | Set the node's **Device Role** to TAK or TAK Tracker. For ordinary (non-TAK-role) nodes to appear, also enable **Mesh to CoT Converter** under **Settings → Advanced → TAK Server** |
-| Position updates are stale              | GPS fix lost or interval too long                                                                         | Check GPS status; reduce position broadcast interval in Position Config                                                                                                                                                |
-| ATAK shows "disconnected"               | The local TAK server is off, or ATAK is pointed elsewhere                                                 | Check **Enable Local TAK Server** is on, and that ATAK is connecting to `127.0.0.1:8089` — re-import the exported data package if unsure                                                                               |
-| Shapes, markers, or routes not bridging | Sending node is on legacy V1 (firmware 2.7.x or older) | Update the sending node's firmware to 2.8.0+ for V2 wire format                                                                                                                        |
-| CoT data not flowing                    | Channel mismatch                                                                                          | All TAK nodes must be on the same channel with matching encryption                                                                                                                                                     |
+## Tengd efni
 
-## Security Considerations
-
-> 🔒 **Privacy:** TAK data shares your position and callsign information. The TAK module respects
-> the same channel encryption as other MT_SW messages — in sensitive environments, use a
-> channel with a non-default key.
-
-## Related Topics
-
-- [Settings — Modules & Admin](settings-module-admin) — TAK module configuration
-- [Nodes](nodes) — TAK and TAK Tracker roles in the node list
-- [Map & Waypoints](map-and-waypoints) — node positions on the map
+- [Stillingar — Einingar og stjórnun](settings-module-admin) — uppsetning TAK-einingar
+- [Hnútar](nodes) — TAK- og TAK Tracker-hlutverk á hnútalistanum
+- [Kort og vegpunktar](map-and-waypoints) — staðsetningar hnúta á kortinu

@@ -1,8 +1,8 @@
 ---
-title: Settings — Modules & Admin
-parent: User Guide
+title: Stillingar — Einingar og stjórnun
+parent: Notendahandbók
 nav_order: 8
-last_updated: 2026-11-25
+last_updated: 2026-11-20
 description: Configure optional feature modules (MQTT, telemetry, canned messages, TAK, and more) and perform device administration.
 aliases:
   - modules
@@ -10,402 +10,347 @@ aliases:
   - administration
 ---
 
-# Settings — Modules & Admin
+# Stillingar — Einingar og stjórnun
 
-Configure optional feature modules and perform device administration. Modules extend MT_SW with specialized capabilities — each can be independently enabled or disabled.
+Stilltu valfrjálsar eiginleikaeiningar og framkvæmdu stjórnun tækis. Einingar auka getu MT_SW með sérhæfðum virkni — hverja er hægt að kveikja eða slökkva á sjálfstætt.
 
-Enable only the modules you use. Disabling unused modules reduces airtime, saves battery, and simplifies your configuration. A module you expect can be missing for three reasons: your node's role doesn't enable it, your firmware is older than the release that added it, or the firmware build excludes it for this hardware.
+Virkjaðu aðeins þær einingar sem þú notar. Að slökkva á ónotuðum einingum dregur úr loftnotkun, sparar rafhlöðu og einfaldar uppsetninguna. Eining sem þú átt von á getur vantað af þremur ástæðum: hlutverk hnútsins þíns virkjar hana ekki, fastbúnaðurinn þinn er eldri en útgáfan sem bætti henni við, eða fastbúnaðarútgáfan útilokar hana fyrir þennan vélbúnað.
 
-Module settings use a card-based layout with toggle switches, dropdowns, text fields, and sliders:
+Stillingar einingar nota kortaútlit með rofum, fellivalmyndum, textareitum og sleðum:
 
-![A toggle setting in the on position](../../assets/screenshots/settings_switch.png)
+![Rofastilling í kveiktri stöðu](../../assets/screenshots/settings_switch.png)
 
-![A dropdown setting, expanded to show its list of options](../../assets/screenshots/settings_dropdown.png)
+![Fellivalmyndarstilling, opin til að sýna listann yfir valkosti](../../assets/screenshots/settings_dropdown.png)
 
-![A text field setting with a value entered](../../assets/screenshots/settings_text_field.png)
+![Textareitastilling með slegnu inn gildi](../../assets/screenshots/settings_text_field.png)
 
-![A module settings card with its title and grouped controls](../../assets/screenshots/settings_titled_card.png)
+![Stillingakort einingar með heiti sínu og hópuðum stýringum](../../assets/screenshots/settings_titled_card.png)
 
-## Stillingar aukaeininga
+## Uppsetning einingar
 
-Every module lives under **Settings → Module configuration**.
+Allar einingar eru undir **Stillingar → Uppsetning einingar**.
 
-Saving a module screen restarts the node: the button reads **Save & restart**, and the node is unreachable for a few seconds afterwards. External Notification and Mesh Beacon are the exceptions: their button reads **Save**. External Notification may still restart the node for some changes, while a Mesh Beacon change applies without a restart.
+Ef þú vistar skjá einingar endurræsist hnúturinn: hnappurinn segir **Save & restart**, og hnúturinn er óaðgengilegur í nokkrar sekúndur á eftir. External Notification og Mesh Beacon eru undantekningar: hnappurinn þeirra segir **Save**. External Notification getur samt endurræst hnútinn við sumar breytingar, en breyting á Mesh Beacon tekur gildi án endurræsingar.
 
-### MQTT module
+### MQTT-eining
 
-Bridges mesh messages to and from an MQTT broker for internet connectivity. This is how you extend your mesh beyond LoRa range or integrate with home automation systems.
+Brúar skilaboð mesh-netsins til og frá MQTT-miðlara til að tengjast internetinu. Þannig víkkar þú mesh-netið út fyrir drægni LoRa eða tengir það við heimilissjálfvirkni.
 
-| Setting                | Lýsing                                                                                                                                                                                                                                                                           | Default               |
-| ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------- |
-| Address                | MQTT broker address                                                                                                                                                                                                                                                              | `mqtt.meshtastic.org` |
-| Encryption Enabled     | Publish packets still encrypted with the channel key                                                                                                                                                                                                                             | On                    |
-| JSON Output Enabled    | Publish and consume MQTT messages as JSON. Shown only for a node on firmware older than 2.8, which removed JSON support, or while the setting is still on                                                                                        | Off                   |
-| Map Reporting          | Publish position to the public map — see the map reporting card that follows                                                                                                                                                                                                     | Off                   |
-| MQTT Client Proxy      | Let the connected app carry the node's MQTT traffic, instead of the node reaching the broker itself                                                                                                                                                                              | Off                   |
-| MQTT Enabled           | Turn the MQTT bridge on                                                                                                                                                                                                                                                          | Off                   |
-| MQTT proxy in this app | The app-side half of **MQTT Client Proxy**: whether this app acts as that relay. It shows whether the relay is running, and can be turned on only while **MQTT Enabled** and **MQTT Client Proxy** are both on. See [MQTT](mqtt) | —                     |
-| Password               | Authentication password                                                                                                                                                                                                                                                          | The public broker's   |
-| Root Topic             | Base MQTT topic path                                                                                                                                                                                                                                                             | `msh`                 |
-| TLS Enabled            | Use a secure connection                                                                                                                                                                                                                                                          | Off                   |
-| Username               | Authentication username                                                                                                                                                                                                                                                          | The public broker's   |
-
-Turning **Map Reporting** on reveals a consent card headed _Consent to Share Unencrypted Node Data
-via MQTT_, with an **I agree.** switch under it. The rest of the card doesn't exist on screen
-until you agree:
+| Stilling | Lýsing | Sjálfgefið |
+|---------|-------------|---------|
+| Address | Vistfang MQTT-miðlara | `mqtt.meshtastic.org` |
+| Encryption Enabled | Birta pakka sem eru enn dulkóðaðir með rásarlyklinum | Kveikt |
+| JSON Output Enabled | Birta og lesa MQTT-skilaboð sem JSON. Birtist aðeins fyrir hnút á fastbúnaði eldri en 2.8, sem fjarlægði JSON-stuðning, eða meðan stillingin er enn kveikt | Slökkt |
+| Map Reporting | Birta staðsetningu á opinbera kortið — sjá kortið um kortatilkynningar hér á eftir | Slökkt |
+| MQTT Client Proxy | Láta tengda appið bera MQTT-umferð hnútsins, í stað þess að hnúturinn nái sjálfur til miðlarans | Slökkt |
+| MQTT Enabled | Kveikja á MQTT-brúnni | Slökkt |
+| MQTT proxy in this app | Hlutinn í appinu af **MQTT Client Proxy**: hvort þetta app er sá endurvarpi. Sýnir hvort endurvarpinn keyrir og er aðeins hægt að kveikja á honum meðan **MQTT Enabled** og **MQTT Client Proxy** eru bæði kveikt. Sjá [MQTT](mqtt) | — |
+| Password | Auðkenningarlykilorð | Lykilorð opna miðlarans |
+| Root Topic | Grunnslóð MQTT-efnis | `msh` |
+| TLS Enabled | Nota örugga tengingu | Slökkt |
+| Username | Auðkenningarnotandanafn | Notandanafn opna miðlarans |
 
-| Setting                  | Lýsing                                                                                                                                                                                   |
-| ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| I agree. | Explicit consent to transmit your node data, including an approximate position, unencrypted. Map reporting doesn't start without it                                      |
-| Map Publish Interval     | How often to report. A dropdown of fixed intervals from 1 hour to 72 hours — nothing shorter is offered                                                                  |
-| Precision slider         | The slider has no label of its own. It sets how coarsely your position is published, from 12 to 15; the line beneath reads _±_ the resulting distance, in your own units |
+Þegar þú kveikir á **Map Reporting** birtist samþykkiskort með fyrirsögninni *Consent to Share Unencrypted Node Data
+via MQTT*, með rofanum **I agree.** undir. Restin af kortinu er ekki sýnileg á skjánum
+fyrr en þú samþykkir:
 
-See [MQTT](mqtt) for a detailed usage guide including encryption, privacy, and broker setup.
+| Stilling | Lýsing |
+|---------|-------------|
+| I agree. | Skýrt samþykki fyrir því að senda gögn hnútsins þíns, þar á meðal áætlaða staðsetningu, ódulkóðað. Kortatilkynningar byrja ekki án þess |
+| Map Publish Interval | Hversu oft á að tilkynna. Fellivalmynd með föstum bilum frá 1 klukkustund til 72 klukkustunda — styttra er ekki í boði |
+| Precision slider | Sleðinn hefur engan eigin merkimiða. Hann stillir hversu gróflega staðsetning þín er birt, frá 12 til 15; línan fyrir neðan sýnir *±* og fjarlægðina sem af því leiðir, í þínum eigin einingum |
 
-### Serial module
-
-Enables serial port communication for external device integrations (GPS modules, sensors, or custom hardware). When enabled, the node's serial port can send and receive protobuf or text data, allowing external microcontrollers or computers to interact with the mesh.
+Sjá [MQTT](mqtt) fyrir ítarlega notkunarleiðbeiningu, þar á meðal dulkóðun, friðhelgi og uppsetningu miðlara.
 
-| Setting                                                                                          | Lýsing                                                                                                                                                                                                                              | Default |
-| ------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
-| Baud                                                                                             | Port speed, from **110 Baud** to **921600 Baud**                                                                                                                                                                                    | Default |
-| Echo                                                                                             | Echo packets you send back over the serial port                                                                                                                                                                                     | Off     |
-| Mode                                                                                             | Which protocol the port speaks: **Default**, **Simple**, **Protobufs**, **Text Message**, **NMEA Positions**, or **CalTopo**, plus `WS85`, `VE_DIRECT`, `MS_CONFIG`, `LOG` and `LOGTEXT` under their firmware names | Default |
-| Override Console Serial Port                                                                     | Take over the port the debug console normally uses                                                                                                                                                                                  | Off     |
-| Receive data (rxd) GPIO pin / Transmit data (txd) GPIO pin | GPIO pins for the serial connection                                                                                                                                                                                                 | 0       |
-| Serial Enabled                                                                                   | Turn serial communication on                                                                                                                                                                                                        | Off     |
-| Timeout                                                                                          | How long to wait before treating received data as a complete packet. 0 uses 250 ms                                                                                                                                  | 0       |
+### Raðeining
 
-### External Notification module
+Virkjar raðtengisamskipti fyrir ytri tengingar tækja (GPS-einingar, skynjarar eða sérsmíðaður vélbúnaður). Þegar hún er virk getur raðtengi hnútsins sent og tekið á móti protobuf- eða textagögnum, sem gerir ytri örstýringum eða tölvum kleift að eiga samskipti við mesh-netið.
 
-Controls buzzer, LED, or vibration alerts on your node hardware. Useful for devices that need to physically signal when a message arrives — particularly helpful for unattended or outdoor installations.
-
-There are two independent triggers — an incoming **message**, and a received **bell** character —
-and each can drive the LED, the buzzer and the vibration motor separately, giving six toggles. The
-firmware turns the module on, and picks the outputs, on hardware that has a buzzer, vibration motor
-or notification LED; elsewhere everything starts off.
-
-| Setting                                                                                                              | Lýsing                                                                                                                                 |
-| -------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| Active                                                                                                               | Whether the LED pin is active high or low. Shown once **Output pin GPIO** is set                                       |
-| Alert when receiving a bell / Alert GPIO buzzer when receiving a bell / Alert GPIO vibra motor when receiving a bell | Which outputs fire on a received bell character                                                                                        |
-| Alert when receiving a message / Alert GPIO buzzer when receiving a message / Vibra Motor Alert                      | Which outputs fire on an incoming message                                                                                              |
-| External Notification Enabled                                                                                        | Master toggle for the module                                                                                                           |
-| GPIO Output Duration                                                                                                 | How long a single alert lasts                                                                                                          |
-| Nag Timeout                                                                                                          | Keep repeating the alert for this long until it is acknowledged. **Unset** disables nagging                            |
-| Output pin GPIO                                                                                                      | Pin the LED is wired to                                                                                                                |
-| Output pin buzzer GPIO                                                                                               | Pin the buzzer is wired to                                                                                                             |
-| Output pin vibra GPIO                                                                                                | Pin the vibration motor is wired to                                                                                                    |
-| Ringtone                                                                                                             | The tone played on a PWM buzzer, in RTTTL. Can be imported from a file                                                 |
-| Use I2S As Buzzer                                                                                                    | Send the alert through an I2S audio output instead                                                                                     |
-| Use PWM Buzzer                                                                                                       | Drive the buzzer with PWM, which allows tones rather than a single pitch. Shown once **Output pin buzzer GPIO** is set |
+| Stilling | Lýsing | Sjálfgefið |
+|---------|-------------|---------|
+| Baud | Hraði tengisins, frá **110 Baud** til **921600 Baud** | Default |
+| Echo | Endurvarpa pökkunum sem þú sendir til baka um raðtengið | Slökkt |
+| Mode | Hvaða samskiptareglu tengið talar: **Default**, **Simple**, **Protobufs**, **Text Message**, **NMEA Positions** eða **CalTopo**, auk `WS85`, `VE_DIRECT`, `MS_CONFIG`, `LOG` og `LOGTEXT` undir heitum fastbúnaðarins | Default |
+| Override Console Serial Port | Taka yfir tengið sem villuleitarstjórnborðið notar venjulega | Slökkt |
+| Receive data (rxd) GPIO pin / Transmit data (txd) GPIO pin | GPIO-pinnar fyrir raðtenginguna | 0 |
+| Serial Enabled | Kveikja á raðsamskiptum | Slökkt |
+| Timeout | Hversu lengi á að bíða áður en móttekin gögn eru meðhöndluð sem heill pakki. 0 notar 250 ms | 0 |
 
-### Store & Forward module
+### External Notification-eining
 
-Buffers messages for nodes that were temporarily offline, then replays them when those nodes reconnect. Essential for meshes where nodes go in and out of range regularly — ensures messages aren't lost during brief disconnections. A server needs an ESP32 with PSRAM or a Linux `meshtasticd` node. A node in the Router or Router Late role acts as a server even with the server setting off.
+Stjórnar summara, ljósdíóðu eða titringsviðvörunum á vélbúnaði hnútsins. Gagnlegt fyrir tæki sem þurfa að gefa líkamlegt merki þegar skilaboð berast — sérstaklega gagnlegt fyrir uppsetningar án eftirlits eða utandyra.
 
-| Setting                   | Lýsing                                                                             | Default |
-| ------------------------- | ---------------------------------------------------------------------------------- | ------- |
-| History Return Max        | Most stored messages returned per request. 0 uses 25               | 0       |
-| History Return Window     | How far back, in minutes, stored messages are returned. 0 uses 240 | 0       |
-| Number of records         | Most messages to store. 0 uses three quarters of the free PSRAM    | 0       |
-| Send Heartbeat            | Periodically announce that this node is a store-and-forward server                 | Off     |
-| Server                    | Act as a store-and-forward server for the mesh                                     | Off     |
-| Store and Forward Enabled | Turn store and forward on                                                          | Off     |
+Það eru tvær óháðar kveikjur — innkomin **skilaboð**, og móttekið **bjöllu**-tákn —
+og hvor um sig getur stjórnað ljósdíóðunni, summaranum og titringsmótornum sjálfstætt, sem gefur sex rofa. Fastbúnaðurinn kveikir á einingunni og velur úttökin á vélbúnaði sem hefur summara, titringsmótor eða tilkynningaljósdíóðu; annars eru allar stillingar slökktar í upphafi.
 
-### Range Test module
+| Stilling | Lýsing |
+|---------|-------------|
+| Active | Hvort ljósdíóðupinninn er virkur hár eða lágur. Birtist þegar **Output pin GPIO** er stillt |
+| Alert when receiving a bell / Alert GPIO buzzer when receiving a bell / Alert GPIO vibra motor when receiving a bell | Hvaða úttök fara í gang við móttekið bjöllutákn |
+| Alert when receiving a message / Alert GPIO buzzer when receiving a message / Vibra Motor Alert | Hvaða úttök fara í gang við innkomin skilaboð |
+| External Notification Enabled | Aðalrofi einingarinnar |
+| GPIO Output Duration | Hversu lengi ein viðvörun varir |
+| Nag Timeout | Halda áfram að endurtaka viðvörunina í þennan tíma þar til hún er staðfest. **Unset** slekkur á endurtekningu |
+| Output pin GPIO | Pinninn sem ljósdíóðan er tengd við |
+| Output pin buzzer GPIO | Pinninn sem summarinn er tengdur við |
+| Output pin vibra GPIO | Pinninn sem titringsmótorinn er tengdur við |
+| Ringtone | Tónninn sem spilaður er á PWM-summara, á RTTTL-sniði. Hægt er að flytja hann inn úr skrá |
+| Use I2S As Buzzer | Senda viðvörunina í staðinn um I2S-hljóðúttak |
+| Use PWM Buzzer | Stýra summaranum með PWM, sem leyfir tóna í stað einnar tónhæðar. Birtist þegar **Output pin buzzer GPIO** er stillt |
 
-Automated range testing tool for evaluating link quality between nodes. When enabled, the node periodically transmits test messages with incrementing counters. A receiver node logs these messages, allowing you to walk or drive away and later analyze at what distance messages stopped arriving.
+### Store & Forward-eining
 
-Range Test only works on a secured primary channel. As long as your primary channel still uses the
-default channel key, the interval and CSV controls stay disabled — you can still switch an
-already-enabled module off — and saving force-disables the module if the channel has reverted to
-public.
+Geymir skilaboð fyrir hnúta sem voru tímabundið án nettengingar og spilar þau svo aftur þegar þeir tengjast aftur. Nauðsynlegt fyrir mesh-net þar sem hnútar fara reglulega inn og út úr drægni — tryggir að skilaboð týnist ekki í stuttum rofum. Þjónn þarf ESP32 með PSRAM eða Linux-hnút með `meshtasticd`. Hnútur í hlutverkinu Router eða Router Late virkar sem þjónn jafnvel þótt þjónsstillingin sé slökkt.
 
-| Setting            | Lýsing                                                                                                              | Default |
-| ------------------ | ------------------------------------------------------------------------------------------------------------------- | ------- |
-| Range Test Enabled | Turn range testing on                                                                                               | Off     |
-| Vista              | Log received test data as a CSV on the node's own filesystem. ESP32 nodes only                      | Off     |
-| Sender Interval    | Time between test transmissions, chosen from a dropdown of fixed intervals. **Unset** stops sending | Óstillt |
+| Stilling | Lýsing | Sjálfgefið |
+|---------|-------------|---------|
+| History Return Max | Flest geymd skilaboð sem skilað er í hverri beiðni. 0 notar 25 | 0 |
+| History Return Window | Hversu langt aftur í tímann, í mínútum, geymd skilaboð eru send. 0 notar 240 | 0 |
+| Number of records | Flest skilaboð til að geyma. 0 notar þrjá fjórðu af lausu PSRAM | 0 |
+| Send Heartbeat | Kynna reglulega að þessi hnútur sé geymslu- og endursendingarþjónn | Slökkt |
+| Server | Virka sem geymslu- og endursendingarþjónn fyrir mesh-netið | Slökkt |
+| Store and Forward Enabled | Kveikja á geymslu og endursendingu | Slökkt |
 
-### Telemetry module
+### Range Test-eining
 
-Controls what telemetry data your node shares with the mesh. Telemetry includes device health (battery, uptime) and environmental sensor data (temperature, humidity, pressure).
+Sjálfvirkt drægniprófunartæki til að meta gæði tengingar milli hnúta. Þegar hún er virk sendir hnúturinn reglulega prófunarskilaboð með hækkandi teljara. Móttökuhnútur skráir þessi skilaboð, sem gerir þér kleift að ganga eða aka í burtu og greina síðar í hvaða fjarlægð skilaboðin hættu að berast.
 
-Each of the four metric groups has its own enable toggle and its own interval, so you can report
-battery health often and sensors rarely. The intervals run from 30 minutes to 72 hours.
+Range Test virkar aðeins á tryggðri aðalrás. Svo lengi sem aðalrásin notar enn sjálfgefna rásarlykilinn eru stjórntækin fyrir bil og CSV óvirk — þú getur samt slökkt á einingu sem er þegar kveikt — og vistun slekkur á einingunni með valdi ef rásin hefur orðið opinber aftur.
 
-| Setting                           | Lýsing                                                                                                                                                                                      | Default |
-| --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
-| Air Quality Metrics Enabled       | Report particulate and CO₂ sensor data                                                                                                                                                      | Off     |
-| Air Quality Metrics Interval      | How often to report them                                                                                                                                                                    | —       |
-| Broadcast Device Metrics          | Send device metrics to the mesh. When it is off, they go only to connected clients. Only shown on firmware 2.7.13 and newer | Off     |
-| Device Metrics Interval           | How often to report battery, uptime and channel utilization                                                                                                                                 | —       |
-| Display Fahrenheit                | Use °F on the device's display. This is the node's screen only — the app follows your phone's locale, see [Units & Locale](units-and-locale)            | Off     |
-| Environment Metrics Enabled       | Report the attached environment sensors                                                                                                                                                     | Off     |
-| Environment Metrics Interval      | How often to report them                                                                                                                                                                    | —       |
-| Power Measurement Enabled         | Report the per-channel voltage and current readings                                                                                                                                         | Off     |
-| Power Metrics Interval            | How often to report them                                                                                                                                                                    | —       |
-| Power Screen                      | Also show power readings on the device's display                                                                                                                                            | Off     |
-| Show air quality on device screen | Also show air quality readings on the device's display. Shown for firmware 2.7.18 and later                                                 | Off     |
-| Show environment on device screen | Also show environment readings on the device's display                                                                                                                                      | Off     |
+| Stilling | Lýsing | Sjálfgefið |
+|---------|-------------|---------|
+| Range Test Enabled | Kveikja á drægniprófun | Slökkt |
+| Save | Skrá móttekin prófunargögn sem CSV á eigin skráakerfi hnútsins. Aðeins ESP32-hnútar | Slökkt |
+| Sender Interval | Tími á milli prófunarsendinga, valinn úr fellivalmynd með föstum bilum. **Unset** hættir sendingu | Unset |
 
-See [Telemetry & Sensors](telemetry-and-sensors) for supported sensors and configuration recommendations.
+### Telemetry-eining
 
-### Canned Message module
+Stjórnar hvaða fjarmælingagögn hnúturinn þinn deilir á mesh-netinu. Fjarmælingar ná yfir heilsu tækisins (rafhlöðu, keyrslutíma) og umhverfisgögn skynjara (hitastig, raka, þrýsting).
 
-Pre-configured messages accessible from the node's physical buttons (for nodes with rotary encoders, keypads, or similar input hardware). Define a list of quick-send messages that can be transmitted without a phone connected — ideal for field use.
+Hver af fjórum mælingahópum hefur sinn eigin kveikirofa og sitt eigið bil, þannig að þú getur tilkynnt heilsu rafhlöðu oft og skynjara sjaldan. Bilin eru frá 30 mínútum upp í 72 klukkustundir.
 
-| Setting                                                                      | Lýsing                                                                                                                                             | Default |
-| ---------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
-| Clockwise Rotary Event / Counterclockwise Rotary Event / Encoder Press Event | Which key event each encoder action produces: **None**, **Up**, **Down**, **Left**, **Right**, **Select**, **Back**, or **Cancel** | None    |
-| Messages                                                                     | Newline-separated list of messages                                                                                                                 | Empty   |
-| Pin A / Pin B / Press Pin                                                    | The three pins the rotary encoder is wired to                                                                                                      | 0       |
-| Rotary Encoder                                                               | Use a rotary encoder as the input device                                                                                                           | Off     |
-| Send Bell                                                                    | Send a bell character alongside the message, so a receiving node's External Notification module can sound                                          | Off     |
-| Up/Down/Select Input                                                         | A separate, simpler input scheme using up/down/select buttons rather than an encoder                                                               | Off     |
+| Stilling | Lýsing | Sjálfgefið |
+|---------|-------------|---------|
+| Air Quality Metrics Enabled | Tilkynna gögn frá ryk- og CO₂-skynjara | Slökkt |
+| Air Quality Metrics Interval | Hversu oft á að tilkynna þau | — |
+| Broadcast Device Metrics | Senda mælingar tækisins á mesh-netið. Þegar slökkt er fara þær aðeins til tengdra viðskiptavina. Birtist aðeins á fastbúnaði 2.7.13 og nýrri | Slökkt |
+| Device Metrics Interval | Hversu oft á að tilkynna rafhlöðu, keyrslutíma og nýtingu rásar | — |
+| Display Fahrenheit | Nota °F á skjá tækisins. Þetta er aðeins skjár hnútsins — appið fylgir staðstillingu símans þíns, sjá [Mælieiningar og staðstilling](units-and-locale) | Slökkt |
+| Environment Metrics Enabled | Tilkynna tengda umhverfisskynjara | Slökkt |
+| Environment Metrics Interval | Hversu oft á að tilkynna þá | — |
+| Power Measurement Enabled | Tilkynna spennu- og straummælingar fyrir hverja rás | Slökkt |
+| Power Metrics Interval | Hversu oft á að tilkynna þær | — |
+| Power Screen | Sýna aflmælingar einnig á skjá tækisins | Slökkt |
+| Show air quality on device screen | Sýna loftgæðamælingar einnig á skjá tækisins. Birtist fyrir fastbúnað 2.7.18 og nýrri | Slökkt |
+| Show environment on device screen | Sýna umhverfismælingar einnig á skjá tækisins | Slökkt |
 
-Some boards with built-in encoders or keys come with the input settings filled in. Two older
-fields, **Canned message enabled** and **Allow input source**, appear only for a node on firmware
-older than 2.7, or while they still hold a value.
+Sjá [Telemetry og skynjarar](telemetry-and-sensors) fyrir studda skynjara og ráðleggingar um uppsetningu.
 
-### Audio module
+### Canned Message-eining
 
-Codec2 audio support for low-bandwidth voice communication over the mesh. This is an **experimental** feature that encodes voice into very small data packets using the Codec2 codec. It needs specific hardware, an I2S microphone and speaker, and the voice quality is low.
+Fyrirfram stilltur skilaboð sem eru aðgengileg af líkamlegu hnöppunum á hnútnum (fyrir hnúta með snúningsskynjara, talnaborð eða sambærilegan innsláttarvélbúnað). Skilgreindu lista yfir skilaboð til skjótrar sendingar sem hægt er að senda án þess að sími sé tengdur — tilvalið í vettvangsnotkun.
 
-| Setting             | Lýsing                                                                                                                 | Default |
-| ------------------- | ---------------------------------------------------------------------------------------------------------------------- | ------- |
-| Bitrate             | Codec2 bitrate, from **450 bps** to **3200 bps**. Lower rates use less bandwidth and give poorer audio | Default |
-| Codec2 Enabled      | Turn the audio module on                                                                                               | Off     |
-| I2S Clock Pin       | GPIO pin for the I2S bit clock                                                                                         | 0       |
-| I2S Data In Pin     | GPIO pin for I2S data in                                                                                               | 0       |
-| I2S Data Out Pin    | GPIO pin for I2S data out                                                                                              | 0       |
-| I2S Word Select Pin | GPIO pin for I2S word select                                                                                           | 0       |
-| PTT Pin             | GPIO pin for the push-to-talk button. 0 uses GPIO 39                                                   | 0       |
+| Stilling | Lýsing | Sjálfgefið |
+|---------|-------------|---------|
+| Clockwise Rotary Event / Counterclockwise Rotary Event / Encoder Press Event | Hvaða lykilatburð hver aðgerð snúningsskynjarans framkallar: **None**, **Up**, **Down**, **Left**, **Right**, **Select**, **Back** eða **Cancel** | None |
+| Messages | Listi yfir skilaboð, aðskilin með nýjum línum | Tómt |
+| Pin A / Pin B / Press Pin | Pinnarnir þrír sem snúningsskynjarinn er tengdur við | 0 |
+| Rotary Encoder | Nota snúningsskynjara sem innsláttartæki | Slökkt |
+| Send Bell | Senda bjöllutákn með skilaboðunum, svo External Notification-eining móttökuhnútsins geti hljómað | Slökkt |
+| Up/Down/Select Input | Einfaldara sérstakt innsláttarkerfi sem notar upp/niður/veldu-hnappa í stað skynjara | Slökkt |
 
-### Remote Hardware module
+Sumar plötur með innbyggðum skynjurum eða tökkum koma með innsláttarstillingarnar fylltar út. Tveir eldri reitir, **Canned message enabled** og **Allow input source**, birtast aðeins fyrir hnút á fastbúnaði eldri en 2.7, eða meðan þeir halda enn gildi.
 
-GPIO control over the mesh network. Allows a remote node to read or write GPIO pins on another node — useful for activating relays, reading switches, or controlling external hardware from a distance.
+### Audio-eining
 
-> ⚠️ **Warning:** Turning on **Allow undefined pin access** gives remote nodes access to all GPIO pins, which could interfere with the node's own hardware. Turn it on only on dedicated GPIO nodes.
+Codec2-hljóðstuðningur fyrir raddsamskipti með lítilli bandbreidd yfir mesh-netið. Þetta er **tilraunaeiginleiki** sem þjappar rödd niður í mjög litla gagnapakka með Codec2-kóðaranum. Hann þarf sérstakan vélbúnað, I2S-hljóðnema og hátalara, og raddgæðin eru lág.
 
-| Setting                    | Lýsing                                                          | Default |
-| -------------------------- | --------------------------------------------------------------- | ------- |
-| Allow undefined pin access | Allow access to any GPIO pin (security risk) | Off     |
-| Available pins             | Up to 4 GPIO pins this node exposes for remote read/write       | None    |
-| Remote Hardware enabled    | Turn remote GPIO access on                                      | Off     |
+| Stilling | Lýsing | Sjálfgefið |
+|---------|-------------|---------|
+| Bitrate | Codec2-bitahraði, frá **450 bps** til **3200 bps**. Lægri hraði notar minni bandbreidd og gefur lakara hljóð | Default |
+| Codec2 Enabled | Kveikja á hljóðeiningunni | Slökkt |
+| I2S Clock Pin | GPIO-pinni fyrir I2S-bitaklukkuna | 0 |
+| I2S Data In Pin | GPIO-pinni fyrir I2S-gögn inn | 0 |
+| I2S Data Out Pin | GPIO-pinni fyrir I2S-gögn út | 0 |
+| I2S Word Select Pin | GPIO-pinni fyrir I2S-orðaval | 0 |
+| PTT Pin | GPIO-pinni fyrir ýttu-og-talaðu-hnappinn. 0 notar GPIO 39 | 0 |
 
-### Neighbor Info module
+### Remote Hardware-eining
 
-Broadcasts information about directly heard neighbors, enabling mesh topology mapping. Each enabled node periodically shares a list of the other nodes it can hear and their signal quality.
+GPIO-stýring yfir mesh-netið. Gerir fjarhnút kleift að lesa eða skrifa GPIO-pinna á öðrum hnút — gagnlegt til að virkja rofa, lesa takka eða stýra ytri vélbúnaði úr fjarska.
 
-| Setting               | Lýsing                                                                                                                                               | Default                                 |
-| --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------- |
-| Neighbor Info Enabled | Turn neighbor broadcasting on                                                                                                                        | Off                                     |
-| Transmit over LoRa    | Also broadcast neighbor info over LoRa, not just MQTT and the connected app. Unavailable on a channel using the default key and name | Off                                     |
-| Update Interval       | How often to broadcast the neighbor list, in seconds. Minimum 4 hours                                                                | 0 (firmware default) |
+> ⚠️ **Viðvörun:** Ef þú kveikir á **Allow undefined pin access** fá fjarhnútar aðgang að öllum GPIO-pinnum, sem gæti truflað eigin vélbúnað hnútsins. Kveiktu á því aðeins á sérstökum GPIO-hnútum.
 
-See [Local Mesh Discovery](discovery) for how to use neighbor data for mesh topology exploration.
+| Stilling | Lýsing | Sjálfgefið |
+|---------|-------------|---------|
+| Allow undefined pin access | Leyfa aðgang að hvaða GPIO-pinna sem er (öryggisáhætta) | Slökkt |
+| Available pins | Allt að 4 GPIO-pinnar sem þessi hnútur birtir fyrir lestur/skrif úr fjarska | Enginn |
+| Remote Hardware enabled | Kveikja á fjaraðgangi að GPIO | Slökkt |
 
-### Ambient Lighting module
+### Neighbor Info-eining
 
-Controls onboard NeoPixel or other addressable RGB LEDs on supported hardware. Can be used for visual status indicators, notification lights, or decorative effects.
+Sendir upplýsingar um nágranna sem heyrast beint, sem gerir kleift að kortleggja uppbyggingu mesh-netsins. Hver virkur hnútur deilir reglulega lista yfir hina hnútana sem hann heyrir í og gæði merkis þeirra.
 
-Pick the color with the swatch's **Preset colors** row or the **Red**, **Green** and **Blue** sliders.
-**Advanced** opens number fields for the same three values.
+| Stilling | Lýsing | Sjálfgefið |
+|---------|-------------|---------|
+| Neighbor Info Enabled | Kveikja á útsendingu upplýsinga um nágranna | Slökkt |
+| Transmit over LoRa | Senda upplýsingar um nágranna einnig yfir LoRa, ekki aðeins MQTT og tengda appið. Ekki í boði á rás sem notar sjálfgefinn lykil og heiti | Slökkt |
+| Update Interval | Hversu oft nágrannalistinn er sendur út, í sekúndum. Lágmark 4 klukkustundir | 0 (sjálfgefið fyrir fastbúnað) |
 
-| Setting            | Lýsing                                    | Default                      |
-| ------------------ | ----------------------------------------- | ---------------------------- |
-| Current            | LED drive current, 0 to 31                | 10                           |
-| LED State          | Turn the LED on or off                    | Off                          |
-| Red / Green / Blue | Individual color channel values, 0 to 255 | Derived from the node number |
+Sjá [Staðbundin uppgötvun mesh-nets](discovery) til að sjá hvernig nota má gögn um nágranna til að kanna uppbyggingu mesh-netsins.
 
-### Detection Sensor module
+### Ambient Lighting-eining
 
-Turns your node into a motion or door sensor alert system. When a GPIO pin detects a state change (motion detected, door opened), the node broadcasts an alert message over the mesh.
+Stjórnar innbyggðum NeoPixel- eða öðrum RGB-ljósdíóðum með ákveðnu vistfangi á studdum vélbúnaði. Má nota sem sjónræna stöðuvísa, tilkynningaljós eða skreytiáhrif.
 
-| Setting                                   | Lýsing                                                                                                                                                            | Default                                                                              |
-| ----------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
-| Detection Sensor Enabled                  | Turn the detection sensor on. It also has to be on for nodes that receive its alerts or chart its log                                             | Off                                                                                  |
-| GPIO Pin to monitor                       | GPIO pin connected to the sensor. 0 disables the module                                                                                           | 0                                                                                    |
-| Minimum time between detection broadcasts | Minimum time between alert broadcasts                                                                                                                             | 0, which the firmware treats as 1 hour (12 hours on Router roles) |
-| Heiti                                     | Custom name for this sensor, used in its messages                                                                                                                 | Empty                                                                                |
-| Send Bell                                 | Include a bell character in alerts                                                                                                                                | Off                                                                                  |
-| State Broadcast Interval                  | How often to send the sensor's state whether or not anything was detected. **Unset** sends only on detection                                      | Óstillt                                                                              |
-| Trigger Type                              | How the pin's state maps to a detection event: **High**, **Low**, **Rising Edge**, **Falling Edge**, **Either Edge High**, or **Either Edge Low** | High                                                                                 |
-| Use Internal Pull-up                      | Enable the pin's internal pull-up resistor                                                                                                                        | Off                                                                                  |
+Veldu litinn með röðinni **Preset colors** á litasýninu eða með sleðunum **Red**, **Green** og **Blue**.
+**Advanced** opnar talnareiti fyrir sömu þrjú gildi.
 
-### Paxcounter module
+| Stilling | Lýsing | Sjálfgefið |
+|---------|-------------|---------|
+| Current | Straumur ljósdíóðu, 0 til 31 | 10 |
+| LED State | Kveikja eða slökkva á ljósdíóðunni | Slökkt |
+| Red / Green / Blue | Einstök litarásagildi, 0 til 255 | Leidd af númeri hnútsins |
 
-People counter using Wi-Fi and BLE probe requests. Counts nearby devices by passively listening for probe requests that phones and laptops emit when scanning for networks. Available only on ESP32 devices. Counts are approximate, since one person may carry several devices, so the module suits estimating foot traffic at trailheads or event venues.
+### Detection Sensor-eining
 
-| Setting                                 | Lýsing                                                                                                   | Default                                 |
-| --------------------------------------- | -------------------------------------------------------------------------------------------------------- | --------------------------------------- |
-| BLE Threshold (dBm)  | The same cut-off for BLE advertisements                                                                  | 0, which the firmware treats as −80 dBm |
-| PAX Counter Enabled                     | Turn people counting on. Wi-Fi and Bluetooth must both be off on the node for it to work | Off                                     |
-| Update Interval                         | How often to report counts                                                                               | —                                       |
-| WiFi Threshold (dBm) | Ignore Wi-Fi probes weaker than this, so distant devices aren't counted                                  | 0, which the firmware treats as −80 dBm |
+Breytir hnútnum þínum í viðvörunarkerfi fyrir hreyfi- eða hurðarskynjara. Þegar GPIO-pinni greinir breytingu á stöðu (hreyfing greind, hurð opnuð) sendir hnúturinn viðvörunarskilaboð yfir mesh-netið.
 
-### Status Message module
+| Stilling | Lýsing | Sjálfgefið |
+|---------|-------------|---------|
+| Detection Sensor Enabled | Kveikja á greiningarskynjaranum. Hann þarf einnig að vera kveiktur fyrir hnúta sem taka á móti viðvörunum hans eða birta skrá hans á línuriti | Slökkt |
+| GPIO Pin to monitor | GPIO-pinni tengdur skynjaranum. 0 slekkur á einingunni | 0 |
+| Minimum time between detection broadcasts | Lágmarkstími milli viðvörunarsendinga | 0, sem fastbúnaðurinn túlkar sem 1 klukkustund (12 klukkustundir á Router-hlutverkum) |
+| Name | Sérsniðið heiti þessa skynjara, notað í skilaboðunum hans | Tómt |
+| Send Bell | Hafa bjöllutákn með í viðvörunum | Slökkt |
+| State Broadcast Interval | Hversu oft á að senda stöðu skynjarans, hvort sem nokkuð greindist eða ekki. **Unset** sendir aðeins við greiningu | Unset |
+| Trigger Type | Hvernig staða pinnans tengist greiningaratburði: **High**, **Low**, **Rising Edge**, **Falling Edge**, **Either Edge High** eða **Either Edge Low** | High |
+| Use Internal Pull-up | Virkja innbyggt pull-up viðnám pinnans | Slökkt |
 
-The status message has no module screen. It is edited with the rest of the node's identity, on
-[Settings — Radio & User](settings-radio-user#user-profile).
+### Paxcounter-eining
 
-### Mesh Beacon module
+Fólksteljari sem notar Wi-Fi- og BLE-rannsóknarbeiðnir. Telur nálæg tæki með því að hlusta óvirkt eftir rannsóknarbeiðnum sem símar og fartölvur senda þegar þau leita að netum. Aðeins í boði á ESP32-tækjum. Talningar eru áætlaðar, því ein manneskja getur borið nokkur tæki, þannig að einingin hentar til að áætla umferð gangandi fólks við upphafsstaði gönguleiða eða viðburðastaði.
 
-Broadcasts an invitation to your mesh, and receives invitations from others. The entry appears only
-on nodes running firmware 2.8.0 or newer. See [Local Mesh Discovery](discovery) for the full
-walkthrough.
+| Stilling | Lýsing | Sjálfgefið |
+|---------|-------------|---------|
+| BLE Threshold (dBm) | Sama mörk fyrir BLE-auglýsingar | 0, sem fastbúnaðurinn túlkar sem −80 dBm |
+| PAX Counter Enabled | Kveikja á fólkstalningu. Wi-Fi og Bluetooth verða bæði að vera slökkt á hnútnum til að hún virki | Slökkt |
+| Update Interval | Hversu oft á að tilkynna talningar | — |
+| WiFi Threshold (dBm) | Hunsa Wi-Fi-rannsóknir sem eru veikari en þetta, svo fjarlæg tæki séu ekki talin | 0, sem fastbúnaðurinn túlkar sem −80 dBm |
 
-### TAK module
+### Status Message-eining
 
-Team Awareness Kit integration for interoperability with ATAK and WinTAK. The entry is labeled
-**TAK (ATAK)**. Two things have to be true before it appears in the module list: the node runs
-firmware 2.8.0 or newer, and its **Device Role** on **Settings → Device configuration → Device** is
-set to **TAK** or **TAK Tracker**. See [TAK Integration](tak) for detailed setup and usage.
+Stöðuskilaboðin hafa enga skjá í einingum. Þau eru breytt með restinni af auðkenni hnútsins, á
+[Stillingar — Tæki og notandi](settings-radio-user#user-profile).
 
-## Administration
+### Mesh Beacon-eining
 
-### Remote Administration
+Sendir boð um mesh-netið þitt og tekur á móti boðum frá öðrum. Atriðið birtist aðeins á hnútum sem keyra fastbúnað 2.8.0 eða nýrri. Sjá [Staðbundin uppgötvun mesh-nets](discovery) til að fá alla skrefin.
 
-Remote administration changes another node's settings over the mesh. The target node must list your node's public key as one of its **Admin Key** entries, set on its **Settings → Security** screen.
+### TAK-eining
 
-1. Tap the target node in the node list to open its detail screen.
-2. In the **Administration** card, tap **Remote Administration**. The app first establishes a session with the node, showing _Establishing remote session…_, then opens its **Settings**.
-3. Modify configuration.
-4. Tap **Save** or **Save & restart**. The changes are sent over the mesh.
+Samþætting við Team Awareness Kit fyrir samvinnu við ATAK og WinTAK. Atriðið er merkt
+**TAK (ATAK)**. Tvennt verður að vera satt áður en það birtist á listanum yfir einingar: hnúturinn keyrir fastbúnað 2.8.0 eða nýrri, og **Device Role** hans undir **Stillingar → Uppsetning tækis → Device** er stillt á **TAK** eða **TAK Tracker**. Sjá [TAK-samþætting](tak) fyrir ítarlega uppsetningu og notkun.
 
-#### Contacts and favorites on a remote node
+## Stjórnun
 
-A remote node's **Settings** has a **Contacts and favorites** row that edits that node's own node database, not your radio's. It lists the nodes your radio knows, with your own node first, then your favorites, then the most recently heard. Each has buttons for **Send contact & favorite**, **Unfavorite**, **Ignore**, **Unignore** and **Remove**. **Ignore** and **Remove** ask before sending. To send a node your radio doesn't know, paste its contact URL and use the same button there.
+### Fjarstjórnun
 
-- **Send contact & favorite** gives the remote node that node's public key, so the two can exchange direct messages, and favorites it there. It is the only way to favorite a node on the remote node, because a favorite sent on its own does nothing for a node the remote node doesn't know.
-- On a **Client Base** remote node, **Send contact & favorite** sends the contact, waits for the remote node to confirm it, then sends the favorite. If the contact isn't confirmed, the favorite isn't sent. Favorites change what a Client Base rebroadcasts.
-- A node your radio has no trusted public key for stays in the list, but its **Send contact & favorite** button is disabled. It can still be unfavorited, ignored, unignored and removed.
-- **Ignore** makes the remote node drop that node's packets and delete what it stored from it. **Unignore** lifts the block.
-- **Remove** deletes the node from the remote node's database until it hears from it again.
-- The remote node can't report which favorites or contacts it already holds, so the list shows your radio's nodes, not its.
+Fjarstjórnun breytir stillingum annars hnúts yfir mesh-netið. Markhnúturinn verður að skrá almenna lykilinn þinn sem eina af **Admin Key**-færslum sínum, stilltum á skjánum **Stillingar → Security** hans.
 
-Each button shows the result under the node: acknowledged, or no confirmation.
+1. Ýttu á markhnútinn á hnútalistanum til að opna upplýsingaskjá hans.
+2. Á kortinu **Administration** ýttu á **Remote Administration**. Appið kemur fyrst á lotu við hnútinn, og sýnir *Establishing remote session…*, og opnar síðan **Stillingar** hans.
+3. Breyttu uppsetningunni.
+4. Ýttu á **Save** eða **Save & restart**. Breytingarnar eru sendar yfir mesh-netið.
 
-### Device Actions
+### Aðgerðir tækis
 
-**Settings → Administration** holds one-shot actions, each behind a confirmation dialog:
+**Stillingar → Administration** geymir einskiptisaðgerðir, sem hver um sig er á bak við staðfestingarglugga:
 
-| Action               | What it does                                                                                                                                                                                                                                                                                                            |
-| -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Set time             | Sends your phone's clock to the node                                                                                                                                                                                                                                                                                    |
-| Endurræsa            | Restarts the node                                                                                                                                                                                                                                                                                                       |
-| Reboot into DFU mode | Restarts an nRF52 node into its bootloader, where it stays off the mesh until new firmware is flashed or it is reset. On bootloader 2.6.0 and later it boots the installed firmware after 6 minutes with no update activity. Shown only for nRF52 nodes |
-| Slökkva              | Powers the node down                                                                                                                                                                                                                                                                                                    |
-| Grunnstilla          | Returns every setting to its factory default                                                                                                                                                                                                                                                                            |
-| Endurræsa NodeDB     | Clears the node database. This dialog carries a **Preserve Favorites?** switch                                                                                                                                                                                                                          |
+| Aðgerð | Hvað hún gerir |
+|---|---|
+| Set time | Sendir klukku símans þíns á hnútinn |
+| Reboot | Endurræsir hnútinn |
+| Reboot into DFU mode | Endurræsir nRF52-hnút í ræsihleðsluna sína, þar sem hann helst utan mesh-netsins þar til nýr fastbúnaður er settur inn eða hann er endurstilltur. Á ræsihleðslu 2.6.0 og nýrri ræsir hann uppsettan fastbúnað eftir 6 mínútur án uppfærsluvirkni. Birtist aðeins fyrir nRF52-hnúta |
+| Shutdown | Slekkur á hnútnum |
+| Factory reset | Skilar öllum stillingum í verksmiðjustillingar |
+| NodeDB reset | Hreinsar gagnagrunn hnúta. Þessi gluggi hefur rofann **Preserve Favorites?** |
 
-> ⚠️ **Warning:** Factory reset erases all settings, channels, and keys, and cannot be undone. Before you reset, use **Export configuration** to save the node's settings and **Backup Keys** on the Security screen to save its keys, so you can put both back afterwards.
+> ⚠️ **Viðvörun:** Factory reset eyðir öllum stillingum, rásum og lyklum og er ekki hægt að afturkalla. Áður en þú endurstillir skaltu nota **Export configuration** til að vista stillingar hnútsins og **Backup Keys** á Security-skjánum til að vista lyklana, svo þú getir sett hvort tveggja aftur inn á eftir.
 
-### Backup & Restore
+### Öryggisafrit og endurheimt
 
-**Settings → Backup & Restore** writes the connected node's whole configuration to a file with
-**Export configuration**, and reads a saved file back in with **Import configuration**.
-Traffic Management settings are exported but not applied on import. Export before a factory
-reset, or to copy one node's setup onto another. The section is shown for your
-own node only, not over remote admin.
+**Stillingar → Backup & Restore** skrifar alla uppsetningu tengda hnútsins í skrá með
+**Export configuration**, og les vistaða skrá aftur inn með **Import configuration**.
+Stillingar Traffic Management eru fluttar út en ekki settar í gildi við innflutning. Fluttu út fyrir verksmiðjuendurstillingu, eða til að afrita uppsetningu eins hnúts yfir á annan. Kaflinn birtist aðeins fyrir þinn eigin hnút, ekki í fjarstjórnun.
 
-The same section backs up the app's own data for a node: its messages and nodes as stored in the
-app, not the node's settings.
+Sami kafli tekur öryggisafrit af gögnum appsins sjálfs fyrir hnút: skilaboðum hans og hnútum eins og þau eru geymd í appinu, en ekki stillingum hnútsins.
 
-- **Back up app data** saves that data to a file named after the node and the date.
-- **Restore app data** replaces the app's messages and nodes for that node with a backup, after a
-  confirmation. It accepts only an undamaged backup made by an app with the same database version.
-  The restore takes effect after you restart the app and reconnect to that node.
+- **Back up app data** vistar þessi gögn í skrá sem er nefnd eftir hnútnum og dagsetningunni.
+- **Restore app data** skiptir skilaboðum og hnútum appsins fyrir þann hnút út fyrir öryggisafrit, eftir staðfestingu. Það tekur aðeins við óskemmdu öryggisafriti sem gert var af appi með sömu gagnagrunnsútgáfu. Endurheimtin tekur gildi eftir að þú endurræsir appið og tengist þeim hnúti aftur.
 
-Both disconnect the node first, after asking, and act on the data of the node that was connected.
-With no node connected they act on the most recently connected node. They stay disabled, with
-the line _Connect to a radio first. There is no app data to back up or restore yet._, until the
-app has stored data for some node.
+Hvort tveggja aftengir fyrst hnútinn, eftir að spurt hefur verið, og vinnur með gögn hnútsins sem var tengdur. Án tengds hnúts vinna þau með þann hnút sem síðast var tengdur. Þau eru óvirk, með línunni *Connect to a radio first. There is no app data to back up or restore yet.*, þar til appið hefur geymt gögn fyrir einhvern hnút.
 
-### Advanced
+### Ítarlegt
 
-**Settings → Advanced** collects the tools that read or rewrite local state, and is likewise shown
-for your own node only: **Firmware Update** on OTA-capable hardware, **Clean Node Database**,
-**TAK Server**, **Local Mesh Discovery**, and the **Debug Panel**.
+**Stillingar → Advanced** geymir verkfærin sem lesa eða endurskrifa staðbundið ástand, og eru einnig aðeins sýnd fyrir þinn eigin hnút: **Firmware Update** á vélbúnaði sem styður OTA, **Clean Node Database**, **TAK Server**, **Local Mesh Discovery** og **Debug Panel**.
 
 #### Clean Node Database
 
-Prunes nodes from your node database — from the app's copy _and_ from the node's own, so this is
-not a display-only cleanup. The two filters combine rather than acting separately; the screen puts
-it as _Selections are additive_.
+Snyrtir hnúta úr gagnagrunni hnúta — bæði úr afriti appsins *og* úr gagnagrunni hnútsins sjálfs, þannig að þetta er ekki aðeins hreinsun á birtingu. Síurnar tvær sameinast í stað þess að vinna hvor í sínu lagi; skjárinn orðar það sem *Selections are additive*.
 
-- **Clean up nodes last seen older than N days** — always applied. The slider runs from 7 days to
-  365 and starts at 30; with **Clean up only unknown nodes** turned on, its floor drops to 0.
-- **Clean up only unknown nodes** — narrows the same purge to nodes that never sent their user
-  info. The age limit still applies on top of it.
+- **Clean up nodes last seen older than N days** — alltaf beitt. Sleðinn nær frá 7 dögum upp í 365 og byrjar í 30; ef **Clean up only unknown nodes** er kveikt lækkar neðri mörkin í 0.
+- **Clean up only unknown nodes** — þrengir sömu hreinsun við hnúta sem hafa aldrei sent notandaupplýsingar sínar. Aldurstakmarkið gildir enn ofan á það.
 
-The screen lists the nodes queued for deletion as you move the filters. **Clean Now** carries the
-purge out, after one more confirmation, and it can't be undone. Favorited nodes, ignored nodes,
-and nodes with a public key heard in the last seven days are never removed, whatever the filters
-say — that is why the queued list can be shorter than you expect.
+Skjárinn listar hnútana sem bíða eyðingar þegar þú breytir síunum. **Clean Now** framkvæmir hreinsunina, eftir eina staðfestingu enn, og ekki er hægt að afturkalla hana. Uppáhaldshnútar, hunsaðir hnútar og hnútar með almennan lykil sem heyrst hefur í síðustu sjö daga eru aldrei fjarlægðir, hvað sem síurnar segja — þess vegna getur listinn yfir biðraðar hnúta verið styttri en þú býst við.
 
-#### Villuleitarborð
+#### Debug Panel
 
-Opens the **Packets** and **App logs** tabs for viewing, filtering, and exporting diagnostic output. See [Debug Logs](debug-logs) for the full walkthrough.
+Opnar flipana **Packets** og **App logs** til að skoða, sía og flytja út greiningarúttak. Sjá [Villuleitarskrár](debug-logs) fyrir alla leiðsögnina.
 
-### App Settings
+### Stillingar appsins
 
-The **App** section of the **Settings** screen configures the app rather than the node, and
-appears only when your own node is selected. It holds, in order:
+Kaflinn **App** á skjánum **Stillingar** stillir appið frekar en hnútinn, og birtist aðeins þegar þinn eigin hnútur er valinn. Hann geymir, í röð:
 
-- **Allow analytics and crash reporting.** — opt in or out of diagnostics. Google Play build only.
-- **Provide phone location to mesh** — share this phone's position when the node has no GPS fix.
-  It needs precise location: with approximate location allowed, turning it on asks for precise.
-  While the phone lies still its GPS rests: after three fixes in a row in the same area, at the precision your node shares its position at, the app stops asking for location until the phone moves, and the node keeps broadcasting the last position. The GPS stays on when no channel shares a position, at full precision, on the Lost and Found role, or on a phone with no motion sensor.
-- **Compact encoding for Cyrillic** — how look-alike characters in names are handled.
-- **Language**, **Theme**, and **Units**. **Units** is metric, imperial, or follow the system, and
-  is the entry [Units & Locale](units-and-locale) sends you to.
+- **Allow analytics and crash reporting.** — velja eða hafna greiningu og hrunskýrslum. Aðeins í Google Play-útgáfunni.
+- **Provide phone location to mesh** — deila staðsetningu þessa síma þegar hnúturinn hefur enga GPS-staðsetningu.
+  Það þarf nákvæma staðsetningu: ef áætluð staðsetning er leyfð biður kveikja á þessu um nákvæma staðsetningu.
+  Meðan síminn liggur kyrr hvílir GPS-ið sitt: eftir þrjár staðsetningar í röð á sama svæði, með þeirri nákvæmni sem hnúturinn þinn deilir staðsetningu sinni með, hættir appið að biðja um staðsetningu þar til síminn hreyfist, og hnúturinn heldur áfram að senda síðustu staðsetningu. GPS helst kveikt þegar engin rás deilir staðsetningu, með fullri nákvæmni, á Lost and Found-hlutverkinu, eða á síma án hreyfiskynjara.
+- **Compact encoding for Cyrillic** — hvernig líkir stafir í heitum eru meðhöndlaðir.
+- **Language**, **Theme** og **Units**. Auk ljóss, dökks og kvikra þema hefur **Theme** tvö **black and white**-þemu (ljóst: hvítur bakgrunnur og dökkur texti, dökkt: svartur bakgrunnur og ljós texti). Í þeim er allt innra byrði appsins í gráum tónum, þar með talin merki, línurit, litir hnúta og kortið. Gluggar og valmyndir geta enn sýnt nokkra liti. **Units** er metrakerfi, breskt/bandarískt eða fylgir kerfinu, og er
+  færslan sem [Mælieiningar og staðstilling](units-and-locale) vísar þér á.
 - **Show full message timestamps**.
-- **Device DB cache limit**, which sets how much history is kept.
-- **Export rangetest packets**, **Export all packets** and **Export node database**.
-- **Node Layout** — how much detail each row of the node list shows.
-- **Wi-Fi Provisioning for mPWRD-OS** — see [Connections](connections).
-- **Message Filter** — hides incoming messages that contain words you list. With no words
-  configured it does nothing.
-- **System AI** — appears only where app functions are available; see
-  [App Functions](app-functions).
+- **Device DB cache limit**, sem stillir hversu mikil saga er geymd.
+- **Export rangetest packets**, **Export all packets** og **Export node database**.
+- **Node Layout** — hversu mikil smáatriði hver röð á hnútalistanum sýnir.
+- **Wi-Fi Provisioning for mPWRD-OS** — sjá [Tengingar](connections).
+- **Message Filter** — felur innkomin skilaboð sem innihalda orð sem þú skráir. Án skráðra orða gerir hún ekkert.
+- **System AI** — birtist aðeins þar sem aðgerðir appsins eru í boði; sjá [Aðgerðir appsins](app-functions).
 
-A **Permissions** section sits above **App**, so a user who skipped a permission during
-onboarding can get back to it. **Information** sits below it, with **Show Introduction**,
-**App Notifications**, **System Settings**, **About**, the app version, and **Chirpy Hop**,
-the runner game. **Help & Documentation** closes the screen.
+Kaflinn **Permissions** er fyrir ofan **App**, svo notandi sem sleppti heimild í upphafsuppsetningunni geti farið aftur í hana. **Information** er fyrir neðan, með **Show Introduction**, **App Notifications**, **System Settings**, **About**, útgáfu appsins og **Chirpy Hop**, hlaupaleiknum. **Help & Documentation** lokar skjánum.
 
-### Um smáforrit
+### Um appið
 
-**Settings → About** carries the app's own identity rather than the node's, in three sections:
+**Stillingar → About** geymir sjálfsmynd appsins sjálfs en ekki hnútsins, í þremur köflum:
 
-- **What is MT_SW?** — a short description of the project.
-- **Apps** — opens with **Need Hardware?**, a rotating carousel of popular devices that links out
-  to where to buy one. It also lists the GitHub repository, the running app version, and
-  **Acknowledgements** (see the next section).
-- **Project information** — links to the website, to this documentation, and to the GNU GPL v3
-  license the app is released under.
+- **What is MT_SW?** — stutt lýsing á verkefninu.
+- **Apps** — opnast með **Need Hardware?**, snúningsrennu vinsælla tækja sem tengist þangað sem hægt er að kaupa eitt. Einnig er listuð GitHub-geymslan, útgáfa appsins sem keyrir, og **Acknowledgements** (sjá næsta kafla).
+- **Project information** — tenglar á vefsíðuna, á þessi skjöl og á GNU GPL v3-leyfið sem appið er gefið út undir.
 
-The footer states the copyright and that the app is free software with no warranty, which you
-may redistribute under the same license.
+Fóturinn lýsir höfundarrétti og að appið sé frjáls hugbúnaður án ábyrgðar, sem þú mátt endurdreifa undir sama leyfi.
 
-### Acknowledgements
+### Þakkir
 
-Reached from **About**, this lists every open-source library the app ships, with its license,
-generated at build time by AboutLibraries.
+Þessi kafli, sem er opnaður frá **About**, listar allt opið hugbúnaðarsafn sem appið inniheldur, með leyfi þess, búið til við smíði með AboutLibraries.
 
-### Troubleshooting remote admin
+### Úrræðaleit á fjarstjórnun
 
-- **"Could not reach node — try again or move closer."** The target may be out of range or offline, or it doesn't list your node's public key as an admin key. Check the **Admin Key** entries on the target node.
-- **"Connect to a radio to administer remote nodes."** Your own node isn't connected. Reconnect it from the [Connections](connections) screen.
-- **Changes not applying** — some settings require a reboot to take effect. Try the Reboot action after saving.
-- **"No confirmation from …"** on **Contacts and favorites.** The acknowledgement can be lost on a busy mesh even when the change applied. These changes are safe to send again.
-- **A node removed from a remote node still shows in an app connected to it.** The remote node's firmware doesn't tell its connected clients about the removal, so they keep showing the removed node.
+- **"Could not reach node — try again or move closer."** Markhnúturinn gæti verið utan drægni eða án nettengingar, eða hann skráir ekki almenna lykilinn þinn sem stjórnunarlykil. Athugaðu **Admin Key**-færslurnar á markhnútnum.
+- **"Connect to a radio to administer remote nodes."** Þinn eigin hnútur er ekki tengdur. Tengdu hann aftur af skjánum [Tengingar](connections).
+- **Breytingar taka ekki gildi** — sumar stillingar þurfa endurræsingu til að taka gildi. Prófaðu aðgerðina Reboot eftir að þú vistar.
 
-## Related Topics
+## Tengd efni
 
-- [Settings — Radio & User](settings-radio-user) — core node and user profile settings
-- [Module configuration reference](https://meshtastic.org/docs/configuration/module) — detailed module docs on meshtastic.org
-- [FAQ](https://meshtastic.org/docs/faq/) — common questions on meshtastic.org
+- [Stillingar — Tæki og notandi](settings-radio-user) — grunnstillingar hnútsins og notandasnið
+- [Viðmiðunarhandbók um einingar](https://meshtastic.org/docs/configuration/module) — ítarleg skjöl um einingar á meshtastic.org
+- [Algengar spurningar](https://meshtastic.org/docs/faq/) — algengar spurningar á meshtastic.org

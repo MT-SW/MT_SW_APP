@@ -1,9 +1,9 @@
 ---
-title: Debug Logs
-parent: User Guide
+title: Villuskrár
+parent: Notendahandbók
 nav_order: 22
-last_updated: 2026-11-15
-description: View and export the app's own debug logs from inside the app, and attach a capture to a GitHub issue to help diagnose bugs — no adb required.
+last_updated: 2026-11-16
+description: Skoðaðu og fluttu út villuskrár forritsins sjálfs úr forritinu, og festu upptöku við villutilkynningu til að greina villur — án adb.
 aliases:
   - debug-logs
   - logcat
@@ -11,68 +11,69 @@ aliases:
   - bug-report
 ---
 
-# Debug Logs
+# Villuskrár
 
-When something misbehaves, the app's debug logs are the single most useful thing you can attach to a bug report. MT_SW can capture them **for you, from inside the app** — you don't need `adb` or any desktop tooling to collect them.
+Þegar eitthvað hegðar sér illa eru villuskrár forritsins það gagnlegasta sem þú getur fest við villutilkynningu. MT_SW getur safnað þeim **fyrir þig, úr forritinu** — þú þarft hvorki `adb` né nein verkfæri á tölvu til að safna þeim.
 
-Open the **Debug Panel** from **Settings → Advanced → Debug Panel**.
+Opnaðu **Villuspjaldið** úr **Stillingar → Ítarlegt → Villuspjald**.
 
-If you're filing an issue, export your logs (see [Exporting](#exporting)) and attach the `.txt` file to your report on the [Meshtastic-Android issue tracker](https://github.com/meshtastic/Meshtastic-Android/issues). A log capture that covers the moment the problem happened turns "it doesn't work" into something a developer can actually track down.
+Ef þú ert að skrá mál, fluttu út skrárnar þínar (sjá [Útflutningur](#exporting)) og festu `.txt`-skrána við tilkynninguna: tilkynntu MT_SW-villur í gegnum **Stillingar → Tilkynna villu eða hugmynd** (Discord okkar, hópar og mesh); aðeins þegar villan kemur líka fram í upprunalega forritinu má tilkynna hana í [Meshtastic-Android málaskránni](https://github.com/meshtastic/Meshtastic-Android/issues). Skráning sem nær yfir augnablikið þegar vandamálið kom upp breytir „virkar ekki“ í eitthvað sem forritari getur raunverulega rakið.
 
-## The two tabs
+## Flipana tvo
 
-The Debug Panel has three tabs:
+Villuspjaldið hefur fjóra flipa (**Skrár tækis** er viðbót frá MT_SW):
 
-- **Packets** — the decoded mesh traffic your node has sent and received (protocol-level messages). Useful for diagnosing mesh and routing behavior.
-- **App logs** — the app's own diagnostic log (Android _logcat_), including warnings, errors, and stack traces from the app itself. This is usually what a bug report needs.
-- **Mirror** — a live view of the connected node's screen with remote controls; see [Mirror](#mirror).
+- **Pakkar** — afkóðuð mesh-umferð sem hnúturinn þinn hefur sent og tekið á móti (skilaboð á samskiptareglustigi). Gagnlegt til að greina hegðun mesh og leiðingar.
+- **Forritsskrár** — eigin greiningarskrá forritsins (Android *logcat*), þar með talin aðvörun, villur og slóðir villna frá forritinu sjálfu. Þetta er venjulega það sem villutilkynning þarf.
+- **Skrár tækis** — lifandi skrár sem tækið sjálft sendir (það sama og á raðtenginu þess), með leit, litum eftir stigi og útflutningi. Kveiktu fyrst á „Villuskrár“ í öryggisstillingum tækisins. Um Bluetooth virkar það með hvaða fastbúnaði sem er; um Wi-Fi og USB aðeins með MT_SW-fastbúnaði.
+- **Spegill** — lifandi sýn á skjá tengda hnútsins með fjarstýringum; sjá [Spegill](#mirror).
 
-The **Packets** and **App logs** tabs each have their own **export** button and produce their own file, so you can grab whichever is relevant — or both.
+Flipinn **Pakkar** og **Forritsskrár** hafa hvor sinn hnapp **útflutningur** og búa til sína eigin skrá, svo þú getur náð í það sem á við — eða bæði.
 
-## Viewing packets
+## Skoða pakka
 
-The **Packets** tab lists each logged packet; tap one to expand it, including its decoded payload where there is one.
+Flipinn **Pakkar** listar hvern skráðan pakka; ýttu á einn til að opna hann, þar með talið afkóðaða innihaldið þar sem það er til.
 
-- **Search** — type in **Search in logs…** to highlight matches, and step between them with the arrows.
-- **Filters** — add your own text filters, or pick from **Preset Filters**: your own node ID, the broadcast address `!ffffffff`, `decoded`, today's date, and each port name. The match toggle switches between matching any filter and matching all of them.
-- **Settings** — the gear icon shows **Store mesh logs**, which turns writing packets to the log on or off, and **MeshLog retention period**, from one hour to a year, or **Never delete logs**.
-- **Clear Logs** — the delete icon removes every stored packet, after you confirm.
+- **Leit** — skrifaðu í **Leita í skrám…** til að draga fram samsvaranir, og farðu á milli þeirra með örvunum.
+- **Síur** — bættu við þínum eigin textasíum, eða veldu úr **Forstilltum síum**: þitt eigið hnútaauðkenni, útsendingarvistfangið `!ffffffff`, `decoded`, dagsetning dagsins og hvert heiti gáttar. Samsvörunarrofinn skiptir á milli þess að samsvara einhverri síu og þess að samsvara öllum.
+- **Stillingar** — tannhjólstáknið sýnir **Geyma mesh-skrár**, sem kveikir eða slekkur á því að skrifa pakka í skrána, og **Varðveislutími MeshLog**, frá einni klukkustund til eins árs, eða **Eyða aldrei skrám**.
+- **Hreinsa skrár** — ruslatáknið eyðir öllum geymdum pökkum, eftir staðfestingu.
 
-## Viewing app logs
+## Skoða forritsskrár
 
-The **App logs** tab shows the most recent log lines from **this app only** — never other apps on your phone.
+Flipinn **Forritsskrár** sýnir nýjustu skráalínurnar frá **þessu forriti eingöngu** — aldrei öðrum forritum í símanum þínum.
 
-- **Search** — type in the search box to filter to matching lines.
-- **Level filter** — the **V / D / I / W / E** chips toggle Verbose, Debug, Info, Warn, and Error lines. Tap a level to hide it; tap again to bring it back. Fatal lines are always shown.
-- **Refresh** — the refresh icon re-reads the latest logs.
+- **Leit** — skrifaðu í leitarreitinn til að sía niður í samsvarandi línur.
+- **Stigasía** — **V / D / I / W / E** flísarnar kveikja og slökkva á Verbose-, Debug-, Info-, Warn- og Error-línum. Ýttu á stig til að fela það; ýttu aftur til að sýna það. Línur af gerðinni Fatal eru alltaf sýndar.
+- **Endurnýja** — endurnýjunartáknið les nýjustu skrárnar aftur.
 
-Error and warning lines are tinted so problems stand out.
+Villu- og aðvörunarlínur eru lituð svo vandamál skeri sig úr.
 
-## Mirror
+## Spegill
 
-The **Mirror** tab shows the screen of the connected node. It reads **Not connected to a device.** with no connection, and **Screen mirroring needs newer firmware** when the node does not report a display; the D-pad still sends keys in that case.
+Flipinn **Spegill** sýnir skjá tengda hnútsins. Hann segir **Ekki tengt við tæki.** án tengingar, og **Skjáspeglun þarf nýrri fastbúnað** þegar hnútur skilar ekki skjá; D-púðinn sendir takkana samt í því tilfelli.
 
-- **Mirror off / Mirroring** — the switch streams the screen continuously, and **Refresh** fetches one frame. On an e-ink display prefer **Refresh**, since the screen updates slowly.
-- **D-pad** — arrow keys, **OK**, and **Back** press the node's buttons.
-- **Keyboard** — the **Keyboard** chip captures keys: arrows navigate, Enter is OK, Esc is back, and typed text reaches the node. On a node without a touch panel, tapping the mirrored screen toggles it too. On a touch-capable node, a tap or touch & hold on the image sends a touch, and a swipe sends one direction.
+- **Spegill slökkt / Speglar** — rofinn streymir skjánum stöðugt, og **Endurnýja** sækir einn ramma. Á e-ink-skjá er betra að nota **Endurnýja**, því skjárinn uppfærist hægt.
+- **D-púði** — örvatakkar, **OK** og **Til baka** ýta á hnappa hnútsins.
+- **Lyklaborð** — **Lyklaborð**-flísin nær í takka: örvarnar fletta, Enter er OK, Esc er til baka, og skrifaður texti berst til hnútsins. Á hnúti án snertiskjás kveikir það líka á skjánum þegar ýtt er á speglaðan skjáinn. Á hnúti sem getur snert, sendir snerting eða ýtt og haldið á myndina snertingu, og strok sendir eina átt.
 
-Mirroring stops when you leave the tab, and the controls are off on a managed node.
+Speglun stöðvast þegar þú ferð úr flipanum, og stýringarnar eru óvirkar á stýrðum hnúti.
 
-Mirroring needs firmware newer than 2.8.2 on a node running BaseUI. InkHUD nodes can't be mirrored, and Meshtastic UI (MUI) nodes only on firmware built with MUI mirroring, which no release enables, and only on boards that can also run BaseUI. An MUI node streams to one connection at a time, so a second app gets no picture until the first stops.
+Speglun þarf fastbúnað nýrri en 2.8.2 á hnúti sem keyrir BaseUI. InkHUD-hnúta er ekki hægt að spegla, og Meshtastic UI (MUI) hnúta aðeins á fastbúnaði sem er smíðaður með MUI-speglun, sem engin útgáfa virkjar, og aðeins á borðum sem geta líka keyrt BaseUI. MUI-hnútur streymir til einnar tengingar í einu, svo annað forrit fær enga mynd fyrr en það fyrsta hættir.
 
-## Exporting
+## Útflutningur
 
-Tap the **download** icon to save the current logs to a file. The app first shows a warning about what the file contains — confirm it, then choose where the file goes through the system file picker. The file is named with a timestamp (for example `meshtastic_logcat_20260701_143312.txt`) so repeated exports never overwrite each other. The same warning guards the **Packets** tab export.
+Ýttu á **niðurhal**-táknið til að vista núverandi skrár í skrá. Forritið sýnir fyrst aðvörun um hvað skráin inniheldur — staðfestu hana, og veldu síðan hvar skráin á að vera í gegnum skráarval kerfisins. Skráin fær nafn með tímastimpli (til dæmis `meshtastic_logcat_20260701_143312.txt`) svo endurteknir útflutningar skrifi aldrei hver yfir annan. Sama aðvörun gætir útflutnings af flipanum **Pakkar**. Eftir aðvörunina spyr forritið um sniðið: texta eða JSON (sömu gögn, án lykla og lykilorða, á skipulögðu formi), fyrir pakkaskrárnar, skrár tækisins og logcat.
 
-Attach that file to your GitHub issue.
+Festu þá skrá við tilkynninguna þína (sjá hér fyrir ofan hvert á að senda hana).
 
-> 🔒 **Privacy:** Exports automatically **redact** private keys, admin keys, session passkeys, and channel PSKs, and suppress raw packet bytes. Everything else stays — the file can contain your message text, precise locations, and node details. Read it before sharing it publicly, and share privately if you have any doubt.
+> 🔒 **Friðhelgi:** Útflutningar **afmá** sjálfkrafa einkalykla, stjórnlykla, setulykilorð og PSK-lykla rása, og fela hrá pakkabæti. Allt annað helst — skráin getur innihaldið textann í skilaboðunum þínum, nákvæmar staðsetningar og upplýsingar um hnúta. Lestu hana áður en þú deilir henni opinberlega, og deildu henni í einrúmi ef þú efast.
 
-## Desktop
+## Tölva
 
-The desktop app has no system logcat, so the **App logs** tab shows the app's own captured log output instead. Search, filtering, and export work the same way. Release builds capture Info, Warn, and Error lines; Verbose and Debug lines appear only in development builds.
+Skjáforrit á tölvu hefur enga logcat í kerfinu, svo flipinn **Forritsskrár** sýnir þess í stað úttak þess eigin skráðra skráa. Leit, síun og útflutningur virka eins. Útgáfur fyrir dreifingu skrá Info-, Warn- og Error-línur; Verbose- og Debug-línur birtast aðeins í þróunarútgáfum.
 
-## Related Topics
+## Tengd efni
 
-- [Help & In-App Docs](help-and-docs) — reading this documentation offline inside the app
-- [Connections](connections) — if the problem is getting connected to your node in the first place
+- [Hjálp og skjöl í forritinu](help-and-docs) — lestu þessi skjöl án nets inni í forritinu
+- [Tengingar](connections) — ef vandamálið er að komast yfirhöfuð í tengingu við hnútinn þinn

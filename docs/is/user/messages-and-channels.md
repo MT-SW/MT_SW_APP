@@ -1,9 +1,9 @@
 ---
-title: Messages & Channels
-parent: User Guide
+title: Skilaboð og rásir
+parent: Notendahandbók
 nav_order: 3
 last_updated: 2026-12-22
-description: Send and receive messages, manage channels, configure encryption, search conversations, and use quick chat, reactions, and message actions.
+description: Sendu og taktu á móti skilaboðum, stjórnaðu rásum, stilltu dulkóðun, leitaðu í samtölum, og notaðu skyndispjall, viðbrögð og aðgerðir skilaboða.
 aliases:
   - channels
   - direct-messages
@@ -11,302 +11,271 @@ aliases:
   - conversations
 ---
 
-# Messages & Channels
+# Skilaboð og rásir
 
-MT_SW supports two communication modes: **channel broadcasts** and **direct messages**.
+MT_SW styður tvo samskiptahætti: **útsend á rásum** og **bein skilaboð**.
 
-## Channels
+## Rásir
 
-Channels are shared communication groups. All nodes configured with the same channel key can read and send messages on that channel.
+Rásir eru sameiginlegir samskiptahópar. Allir hnútar sem eru stilltir með sama rásarlykli geta lesið og sent skilaboð á þeirri rás.
 
-### Default Channel
+### Sjálfgefin rás
 
-Every MT_SW node comes with a default **LongFast** channel. It is encrypted with a well-known default key, so anyone running MT_SW on the same preset can read it.
+Sérhver mesh-hnútur kemur með sjálfgefinni **LongFast**-rás. Hún er dulkóðuð með þekktum sjálfgefnum lykli, svo hver sem er á sömu forstillingu getur lesið hana.
 
-### Channel Security
+### Öryggi rása
 
-Each channel carries a lock icon that shows how well it is protected. Tap the icon to see the same explanation inside the app.
+Hver rás er með lástákn sem sýnir hversu vel hún er vernduð. Ýttu á táknið til að sjá sömu skýringu inni í forritinu.
 
-| Icon                               | What it means                                                                                                                                         |
-| ---------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Green closed lock                  | The channel is securely encrypted, with either a 128-bit or a 256-bit AES key.                                                        |
-| Yellow open lock                   | The channel is not securely encrypted — it uses no key at all, or a well-known one-byte key — and it does not carry precise location. |
-| Red open lock                      | Not securely encrypted, and the channel carries precise location data.                                                                |
-| Red open lock with a warning badge | Not securely encrypted, carrying precise location data, and uplinking that data to the internet over MQTT.                            |
+| Tákn | Hvað það þýðir |
+|------|---------------|
+| Grænn lokaður lás | Rásin er örugglega dulkóðuð, með annaðhvort 128 bita eða 256 bita AES-lykli. |
+| Gulur opinn lás | Rásin er ekki örugglega dulkóðuð — hún notar engan lykil, eða þekktan eins bæts lykil — og hún ber ekki nákvæma staðsetningu. |
+| Rauður opinn lás | Ekki örugglega dulkóðuð, og rásin ber nákvæm staðsetningargögn. |
+| Rauður opinn lás með aðvörunarmerki | Ekki örugglega dulkóðuð, ber nákvæm staðsetningargögn, og sendir þau gögn á netið um MQTT. |
 
-Key length alone does not change the icon: a 128-bit key and a 256-bit key both show the green lock.
+Lengd lykilsins eitt og sér breytir ekki tákninu: 128 bita lykill og 256 bita lykill sýna báðir græna lásinn.
 
-> 🔒 **Security:** Always configure a unique PSK for private communications. The default channel is intentionally open so new users can discover the mesh — but you should create a separate encrypted channel for anything sensitive.
+> 🔒 **Öryggi:** Stilltu alltaf einstakan PSK fyrir einkasamskipti. Sjálfgefna rásin er viljandi opin svo nýir notendur geti fundið netið — en þú ættir að búa til sérstaka dulkóðaða rás fyrir allt viðkvæmt.
 
-### Adding a Channel
+### Bæta við rás
 
-1. Connect to your node. The **Channels** row stays grayed out until the app has a connection — see [Connections](connections).
-2. Go to **Settings**, then tap **Channels** under **Configuration**.
-3. Tap the **+** button to add a channel. The editor opens on the new entry.
-4. Set the channel name and the **PSK**, and choose whether the channel uses MQTT uplink and downlink. Naming a new channel generates a fresh 256-bit key for you; the refresh icon beside **PSK** generates another one.
-5. Tap **Save** to close the editor. The change is still only on your phone.
-6. Tap **Send** at the bottom of the channel list to write the changes to the node. **Cancel**, or leaving the screen without tapping **Send**, throws them away.
-7. Optional: share the channels with the people who need access — see [Sharing and importing channels](#sharing-and-importing-channels).
+1. Tengstu við hnútinn þinn. Línan **Rásir** er áfram grá þar til forritið er tengt — sjá [Tengingar](connections).
+2. Farðu í **Stillingar**, og ýttu síðan á **Rásir** undir **Stillingar**.
+3. Ýttu á **+**-hnappinn til að bæta við rás. Ritillinn opnast á nýju færslunni.
+4. Stilltu heiti rásarinnar og **PSK**, og veldu hvort rásin notar MQTT-upphleðslu og -niðurhal. Þegar þú nefnir nýja rás býr forritið til nýjan 256 bita lykil fyrir þig; endurnýjunartáknið við hliðina á **PSK** býr til annan.
+5. Ýttu á **Vista** til að loka ritlinum. Breytingin er enn aðeins í símanum þínum.
+6. Ýttu á **Senda** neðst á rásalistanum til að skrifa breytingarnar í hnútinn. **Hætta við**, eða að fara af skjánum án þess að ýta á **Senda**, hendir þeim.
+7. Valfrjálst: deildu rásunum með þeim sem þurfa aðgang — sjá [Deila og flytja inn rásir](#sharing-and-importing-channels).
 
-Tapping an existing channel opens the same editor, where you can change the name, the PSK, MQTT uplink and downlink, and position precision. On a channel that is not securely encrypted, **Precise location** is disabled and the precision slider stops at 15 bits. On firmware 2.7.13 or newer the editor also has **Mute on radio**, for your own node and over remote admin. It silences the channel's buzzer, LED and screen alerts on the radio, and its notifications in every app connected to it, except a critical alert or a message that mentions you. A message with a bell character still sets off the radio's bell alerts, if those are on. On the **Messages** tab such a channel shows the mute icon, and its **Mute notifications** dialog says it is muted on the radio. A shared channel code never carries a mute, and an import keeps the mutes the app last read from your node. Every edit on this screen — adding, editing, deleting, or dragging a channel into a new order — waits on **Send** the same way.
+Með því að ýta á rás sem er til opnast sami ritill, þar sem þú getur breytt heitinu, PSK, MQTT-upphleðslu og -niðurhali, og nákvæmni staðsetningar. Á rás sem er ekki örugglega dulkóðuð er **Nákvæm staðsetning** óvirk og nákvæmnisrennan stoppar við 15 bita. Á fastbúnaði 2.7.13 eða nýrri hefur ritillinn líka **Þagga á tæki**, fyrir þinn eigin hnút og um fjarstjórnun stjórnanda. Það þaggar hljóðmerki rásarinnar, ljósdíóðu og skjáviðvaranir á tækinu, og tilkynningar hennar í öllum forritum sem eru tengd við það, nema mikilvæga viðvörun eða skilaboð sem nefna þig. Skilaboð með bjöllutákni kveikja samt á bjölluviðvörunum tækisins, ef þær eru kveiktar. Á flipanum **Skilaboð** sýnir slík rás þöggunartáknið, og valmyndin **Þagga tilkynningar** segir að hún sé þögguð á tækinu. Deilt rásarkóði flytur aldrei þöggun, og innflutningur heldur þöggunum sem forritið las síðast af hnútnum þínum. Sérhver breyting á þessum skjá — að bæta við, breyta, eyða eða draga rás í nýja röð — bíður eftir **Senda** á sama hátt.
 
-### Sharing and importing channels
+### Deila og flytja inn rásir
 
-On the **Channels** screen, tap **Share Channels** to show a QR code and a link for the channels on your node. On Android, sharing the link attaches the QR code as an image too. On desktop, **Save QR code** saves the code as a PNG, as it does in a browser that can't share text. Choose what the code does on the other person's node before you hand it out:
+Á skjánum **Rásir** ýtirðu á **Deila rásum** til að sýna QR-kóða og tengil fyrir rásirnar á hnútnum þínum. Á Android fylgir QR-kóðinn líka sem mynd þegar tengillinn er deildur. Á tölvu vistar **Vista QR-kóða** kóðann sem PNG, eins og gert er í vafra sem getur ekki deilt texta. Veldu hvað kóðinn gerir á hnút hinnar manneskjunnar áður en þú afhendir hann:
 
-- **Replace** overwrites every channel on their node with yours and applies your LoRa settings.
-- **Add** keeps their channels and LoRa settings and appends yours.
+- **Skipta út** yfirskrifar hverja rás á hnútnum hennar með þínum og setur þínar LoRa-stillingar.
+- **Bæta við** heldur rásum og LoRa-stillingum hennar og bætir þínum við.
 
-On an Android phone with Bluetooth, **Print label** in that dialog prints the code as a channel label on a Niimbot D110 or B1 label printer, the same way a [contact prints as a name tag](nodes#printing-a-name-tag). The label names the first channel, its region and preset, and says whether scanning it adds channels or replaces them. A set of channels whose QR code would be too dense to scan from the label is not printed; share fewer channels to print one.
+Á Android-síma með Bluetooth prentar **Prenta miða** í þeim glugga kóðann sem rásarmiða á Niimbot D110 eða B1 merkjaprentara, á sama hátt og [tengiliður er prentaður sem nafnspjald](nodes#printing-a-name-tag). Miðinn nefnir fyrstu rásina, svæði hennar og forstillingu, og segir hvort skönnun hans bætir við rásum eða skiptir þeim út. Ef QR-kóði fyrir sett af rásum er of þéttur til að skanna af miðanum er hann ekki prentaður; deildu færri rásum til að prenta.
 
-To take in someone else's channels, use the import button on the same screen: **Scan Shared Channels QR Code**, **Input Shared Channels URL**, or, on a phone with NFC, **Scan Shared Channels NFC**. The **Import channels** dialog lists the incoming channels. A code made with **Replace** opens with **Replace** selected, a code made with **Add** offers only **Add**, and the **Replace** and **Add** control only picks the mode: nothing changes on your node until you tap **Replace channels** or **Add channels**. A channel that forwards messages to or from MQTT, or shares your location, says so on its row.
+Til að taka á móti rásum annars fólks notarðu innflutningshnappinn á sama skjá: **Skanna deildan rásar-QR-kóða**, **Setja inn vefslóð deildra rása**, eða, á síma með NFC, **Skanna deilda rás um NFC**. Glugginn **Flytja inn rásir** listar rásirnar sem koma inn. Kóði sem gerður var með **Skipta út** opnast með **Skipta út** valið, kóði sem gerður var með **Bæta við** býður aðeins **Bæta við**, og valið **Skipta út** og **Bæta við** velur aðeins ham: ekkert breytist á hnútnum þínum fyrr en þú ýtir á **Skipta út rásum** eða **Bæta við rásum**. Rás sem sendir skilaboð til eða frá MQTT, eða deilir staðsetningunni þinni, segir það á línunni sinni.
 
-- **Replace** removes the channels on your node, then lists every LoRa setting that will change. Changes to sending and receiving, such as turning transmit off, come first in their own group.
-- **Add** keeps your node's channels and LoRa settings, lets you select the incoming channels you want, and shows how many channel slots are in use. If the selection doesn't fit, a line says how many new channels to uncheck. Only when your node is full can you uncheck a channel already on it to make room, and a red line then says how many of your channels will be removed. An incoming channel with the same name as one of yours but a different key is marked on its row.
+- **Skipta út** fjarlægir rásirnar á hnútnum þínum, og listar síðan allar LoRa-stillingar sem breytast. Breytingar á sendingu og móttöku, eins og að slökkva á sendingu, koma fyrst í sínum eigin hópi.
+- **Bæta við** heldur rásum og LoRa-stillingum hnútsins þíns, leyfir þér að velja þær innkomnu rásir sem þú vilt, og sýnir hversu margir rásarpláss eru í notkun. Ef valið passar ekki, segir lína hversu margar nýjar rásir á að afhaka. Aðeins þegar hnúturinn þinn er fullur geturðu afhakað rás sem er þegar á honum til að búa til pláss, og þá segir rauð lína hversu margar af þínum rásum verða fjarlægðar. Innkomin rás sem hefur sama heiti og ein af þínum, en annan lykil, er merkt á línunni sinni.
 
-The title and the **Cancel** and confirm buttons stay in view while the list scrolls. If the import fails, for example because the node disconnected, a message says so with a **Retry** button. Until the app has read your node's channels, the dialog says so and neither confirm button can be tapped.
+Titillinn og hnapparnir **Hætta við** og staðfesting eru áfram sýnilegir meðan listinn flettist. Ef innflutningurinn mistekst, til dæmis vegna þess að hnúturinn aftengdist, segir skilaboð það með hnappinum **Reyna aftur**. Þar til forritið hefur lesið rásir hnútsins þíns segir glugginn það og hvorugur staðfestingarhnappurinn er virkur.
 
-A channel link shared into MT_SW from another app, on its own, opens the same **Import channels** dialog. Any other shared text opens as a message to send.
+Rásartengill sem er deildur í MT_SW úr öðru forriti, einn og sér, opnar sama glugga **Flytja inn rásir**. Annar deilda texti opnast sem skilaboð til að senda.
 
-### Archived Channels
+### Geymdar rásir
 
-A conversation belongs to the channel it was held on, not to the slot that channel occupied. When a channel leaves your node — you scan a different channel QR, replace a channel's key, or switch the modem preset — its conversation is **archived** rather than deleted or merged into whatever takes the slot.
+Samtal tilheyrir rásinni sem það var haldið á, ekki þeirri rauf sem rásin tók. Þegar rás fer af hnútnum þínum — þú skannar aðra rásar-QR, skiptir um lykil rásar, eða skiptir um mótaldsforstillingu — er samtalinu **geymt** í stað þess að vera eytt eða sameinað því sem tekur raufina.
 
-An archived conversation:
+Geymt samtal:
 
-- stays in the **Channels** list under the name the channel had, below the channels on your node, marked with a history icon;
-- keeps its full message history, searchable as usual;
-- is read-only — you cannot send, reply, or react, because the channel is no longer on the node to send on, and it is not offered as a share target;
-- comes back automatically if you re-add that exact channel, taking its messages back to the live slot.
+- er áfram á listanum **Rásir** undir heiti rásarinnar sem hún hafði, fyrir neðan rásirnar á hnútnum þínum, merkt með sögutákni;
+- heldur allri skilaboðasögunni sinni, sem er leitanleg eins og venjulega;
+- er aðeins lesanlegt — þú getur ekki sent, svarað eða brugðist við, því rásin er ekki lengur á hnútnum til að senda á, og hún er ekki boðin sem deilingarmarkmið;
+- kemur sjálfkrafa aftur ef þú bætir þeirri nákvæmu rás aftur við, og færir skilaboðin aftur í lifandi raufina.
 
-Changing the modem preset archives the channel too: the preset is part of a default channel's identity, so **LongFast** and **MediumFast** are different channels even though neither the name nor the key changed. Changing only the region does not archive anything.
+Breyting á mótaldsforstillingu geymir rásina líka: forstillingin er hluti af auðkenni sjálfgefinnar rásar, svo **LongFast** og **MediumFast** eru ólíkar rásir þótt hvorki heiti né lykill hafi breyst. Breyting á svæði eingöngu geymir ekkert.
 
-To remove an archived conversation for good, swipe it left in the conversation list, or touch & hold it and delete it from the action bar.
+Til að eyða geymdu samtali fyrir fullt og allt, strjúktu því til vinstri á samtalalistanum, eða haltu inni og eyddu því úr aðgerðastikunni.
 
-## Direct Messages
+## Bein skilaboð
 
-Direct messages (DMs) go to one specific node. When both nodes hold each other's public keys, your node encrypts the message to the other node's public key, so no one else on the mesh can read it — not even nodes that share your channel. A licensed (Ham) node never encrypts: its direct messages go out unencrypted, readable by anyone in range, and only a licensed node accepts them.
+Bein skilaboð (DM) fara til eins tiltekins hnúts. Þegar báðir hnútar hafa opinberu lyklana hvors annars dulkóðar hnúturinn þinn skilaboðin með opinbera lyklinum hins hnútsins, svo enginn annar á netinu getur lesið þau — ekki einu sinni hnútar sem deila rásinni þinni. Leyfishafa- (Ham) hnútur dulkóðar aldrei: bein skilaboð hans fara út ódulkóðuð, læsileg öllum innan drægis, og aðeins leyfishafa-hnútur tekur við þeim.
 
-Unless your node is licensed, it must already hold the other node's public key before it can send a DM. Keys travel inside node info, which nodes broadcast periodically, so the key usually arrives on its own once you have heard from that node. Until it does, a node that has its own key pair — the default — refuses the send rather than falling back to channel encryption, and the message shows **Recipient key unavailable**.
+Nema hnúturinn þinn sé með leyfi verður hann að hafa opinbera lykil hins hnútsins áður en hann getur sent bein skilaboð. Lyklar berast inni í hnútaupplýsingum, sem hnútar senda út reglulega, svo lykillinn kemur venjulega sjálfur þegar þú hefur heyrt í þeim hnúti. Þar til hann kemur neitar hnútur sem á sitt eigið lyklapar — sjálfgefið — sendingunni í stað þess að falla aftur á rásardulkóðun, og skilaboðið sýnir **Lykill viðtakanda ekki tiltækur**.
 
-A public-key conversation carries an encryption icon in its top bar. A green closed lock means the direct message is protected by public-key encryption; a red crossed-out key means the node's public key changed and no longer matches the one your node stored. Tap the icon for the details. This icon describes the conversation's encryption, so it keeps the locks at every firmware version rather than showing the signed or verified badges from the node list. A reply that arrives encrypted with a channel key instead of public-key encryption stays in the same conversation and carries a yellow open lock beside its signal details; anyone with that channel key can read it. Long-press the message for the details.
+Samtal með opinberum lykli er með dulkóðunartákn í efstu stikunni. Grænn lokaður lás þýðir að beinu skilaboðin eru varin með opinberri dulkóðun; rauður lykill með striki yfir þýðir að opinberi lykill hnútsins breyttist og samsvarar ekki lengur þeim sem hnúturinn þinn geymdi. Ýttu á táknið fyrir nánari upplýsingar. Þetta tákn lýsir dulkóðun samtalsins, svo það heldur læsunum á öllum fastbúnaðarútgáfum í stað þess að sýna undirrituð eða staðfest merki úr hnútalistanum. Svar sem kemur dulkóðað með rásarlykli í stað opinberrar dulkóðunar er áfram í sama samtali og ber gulan opinn lás við hliðina á merkjaupplýsingunum; hver sem hefur þann rásarlykil getur lesið það. Ýttu lengi á skilaboðin til að sjá upplýsingarnar.
 
-### Sending a Direct Message
+### Senda bein skilaboð
 
-1. Open the **Messages** tab and select a conversation, or touch & hold a node in the node list and choose **Message**.
-2. Type your message and tap **Send**.
+1. Opnaðu flipann **Skilaboð** og veldu samtal, eða haltu inni hnúti á hnútalistanum og veldu **Skilaboð**.
+2. Skrifaðu skilaboðin þín og ýttu á **Senda**.
 
-On a hardware keyboard, Enter sends the message and Shift+Enter starts a new line. The on-screen keyboard's Enter key always starts a new line.
+Á lyklaborði tækisins sendir Enter skilaboðin og Shift+Enter byrjar nýja línu. Enter-takkinn á skjályklaborðinu byrjar alltaf nýja línu.
 
-### Managing the Conversation List
+### Stjórna samtalalistanum
 
-The **Messages** tab lists your conversations. Each row shows what you need at a glance, and you
-can act on it directly:
+Flipinn **Skilaboð** listar samtölin þín. Hver lína sýnir það sem þú þarft í fljótu bragði, og þú getur brugðist við henni beint:
 
-- **Unsent drafts survive.** Type into a conversation and leave without sending, and the text is
-  still there when you come back. The row shows it as `Draft: …` in place of the last message —
-  an unsent draft is the thing the row is waiting on _you_ for.
-- **Unread badge.** A count sits on the row until you open the conversation.
-- **Swipe right to mute** (swipe again to unmute) and **swipe left to delete**. A swipe mutes
-  until you unmute. Deleting asks first; muting shows a snackbar with **Undo**. These mutes are
-  the phone's own; a channel muted on the radio stays muted until you turn off **Mute on radio** in
-  the [channel editor](#adding-a-channel).
-- **Touch & hold to select** one or more conversations, then use the action bar to **Pin**,
-  **Mark unread**, mute or delete them together. The action bar's mute opens **Mute notifications**,
-  where you choose **8 hours**, **1 week**, or **Always**, or **Unmute**. When every selected conversation is already
-  pinned, **Pin** becomes **Unpin**. Pinned conversations carry a pin marker and rise to the top
-  of **their own section**.
-- **The list is split into Channels and Direct Messages**, each with a collapsible header and each
-  sorted independently — so a pinned direct message rises within its own section, not above the
-  Channels one.
+- **Ósent drög lifa áfram.** Skrifaðu í samtal og farðu án þess að senda, og textinn er ennþá þar þegar þú kemur aftur. Línan sýnir hann sem `Draft: …` í stað síðasta skilaboðs — ósent drög er það sem línan bíður eftir *þér* með.
+- **Ólesið merki.** Fjöldi situr á línunni þar til þú opnar samtalið.
+- **Strjúktu til hægri til að þagga** (strjúktu aftur til að hætta þögn) og **strjúktu til vinstri til að eyða**. Strok þaggar þar til þú hættir þögn. Eyðing spyr fyrst; þögn sýnir smáskilaboð með **Afturkalla**. Þessar þagganir eru símans eigin; rás sem er þögguð á tækinu helst þögguð þar til þú slekkur á **Þagga á tæki** í [ritli rásarinnar](#adding-a-channel).
+- **Haltu inni til að velja** eitt eða fleiri samtöl, og notaðu síðan aðgerðastikuna til að **Festa**, **Merkja ólesið**, þagga eða eyða þeim saman. Þögnin á aðgerðastikunni opnar **Þagga tilkynningar**, þar sem þú velur **8 klukkustundir**, **1 viku**, eða **Alltaf**, eða **Hætta þögn**. Þegar öll völdu samtölin eru þegar fest verður **Festa** að **Losa**. Fest samtöl bera festingarmerki og færast efst í **sinn eigin hluta**.
+- **(i)-táknið efst á listanum** opnar stutta leiðbeiningu: hvað ýtt, haldið inni og strok gera, hvernig á að þagga, og hvað merkin um afhendingu þýða.
+- **Lengdir þagnar eru eins alls staðar:** 1 klukkustund, 24 klukkustundir, 2 dagar, 1 vika, 2 vikur, 1 mánuður eða alltaf (einkaspjall, rásir og tæki á rás). Eldri 8 klukkustunda þagnir virka þar til þær renna út. Þögguð skilaboð eru samt vistuð; það er aðeins tilkynningum og hljóði sem er slökkt á.
+- **Listinn skiptist í Rásir og Bein skilaboð**, hvor með samanfellanlegum haus og raðað hvor í sínu lagi — svo fest bein skilaboð færist upp innan eigin hluta, ekki fyrir ofan hluta Rása.
 
-### Conversation Bubbles
+### Samtalsbólur
 
-On Android 11 and later, a message notification can be opened as a floating **bubble** that
-stays on top of whatever else you are doing. Tap the bubble icon on the notification to promote
-a conversation; Android remembers the choice per conversation, and the system Bubbles settings
-control whether they are offered at all.
+Á Android 11 og nýrra er hægt að opna skilaboðatilkynningu sem fljótandi **bólu** sem situr ofan á því sem þú ert að gera. Ýttu á bólutáknið á tilkynningunni til að hækka samtal; Android man valið fyrir hvert samtal, og stillingar bóla í kerfinu ráða því hvort þær eru boðnar yfirleitt.
 
-### Message States
+### Stöður skilaboða
 
-A status label appears under **your own** outgoing messages only (incoming messages from others show no status label):
+Stöðumerki birtist aðeins undir **þínum eigin** útsendum skilaboðum (innkomin skilaboð frá öðrum sýna ekkert stöðumerki):
 
-| State                                                      | Meaning                                                                                                                                                                                                                                  |
-| ---------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Sending... | Queued or already handed to your node, not yet resolved either way. Both stages share this text, but the icon and color change as it progresses — a yellow upload cloud while queued, a blue arrow once your node has it |
-| Delivered to recipient                                     | An acknowledgment came back for a direct message                                                                                                                                                                                         |
-| Delivered to recipient · proven                            | The strongest confirmation. The acknowledgment carried a proof that only the recipient could have produced. Needs firmware 2.8.1 or newer                                |
-| Delivery proof failed                                      | Something acknowledged the message without the key only the recipient holds, so the acknowledgment doesn't show that the recipient received it                                                                                           |
-| Delivered to mesh                                          | For a channel broadcast, the message reached the mesh (broadcasts have no per-recipient ack)                                                                                                                          |
-| Relayed, not confirmed by recipient                        | For a direct message, shown in a warning color — the message was relayed but no acknowledgment has come back yet                                                                                                                         |
-| Routing via SF++ chain…                                    | Being routed/buffered by the Store & Forward Plus Plus chain                                                                                                                                                         |
-| Confirmed on SF++ chain                                    | Confirmed delivered via the SF++ chain                                                                                                                                                                                                   |
-| Error                                                      | Delivery failed — tap the status for the specific reason (see [Delivery Errors](#delivery-errors))                                                                                                                    |
+| Staða | Merking |
+|-------|---------|
+| Sendi... | Sett í biðröð eða þegar afhent hnútnum þínum, ekki enn afgreitt á hvorn veg sem er. Báðir áfangar deila þessum texta, en táknið og liturinn breytast eftir framvindu — gult upphleðsluský meðan beðið er í röð, blör ör þegar hnúturinn þinn hefur það |
+| Afhent viðtakanda | Staðfesting barst til baka fyrir bein skilaboð |
+| Afhent viðtakanda · sannað | Sterkasta staðfestingin. Staðfestingin bar sönnun sem aðeins viðtakandinn gat búið til. Krefst fastbúnaðar 2.8.1 eða nýrri |
+| Sönnun afhendingar mistókst | Eitthvað staðfesti skilaboðin án lykilsins sem aðeins viðtakandinn hefur, svo staðfestingin sýnir ekki að viðtakandinn fékk þau |
+| Afhent á netið | Fyrir útsend á rás náðu skilaboðin netinu (útsend hafa enga staðfestingu fyrir hvern viðtakanda) |
+| Endursent, ekki staðfest af viðtakanda | Fyrir bein skilaboð, sýnt í viðvörunarlit — skilaboðin voru endursend en engin staðfesting hefur borist til baka enn |
+| Beini um SF++-keðju… | Verið er að beina/buffera í gegnum Store & Forward Plus Plus-keðjuna |
+| Staðfest á SF++-keðju | Staðfest afhent um SF++-keðjuna |
+| Villa | Afhending mistókst — ýttu á stöðuna fyrir nákvæma ástæðu (sjá [Villur við afhendingu](#delivery-errors)) |
 
-Tap the status under any message you sent to open its delivery details. For a failed message, or a direct message marked **Relayed, not confirmed by recipient**, choose **Resend** to send it again. The message keeps its place in the conversation and its status starts over. **Resend** isn't offered for **Channel/key mismatch** or **Message is too large to send**, which a second attempt can't fix, or in an archived conversation.
+Ýttu á stöðuna undir hverjum skilaboðum sem þú sendir til að opna upplýsingar um afhendingu. Fyrir skilaboð sem mistókust, eða bein skilaboð merkt **Endursent, ekki staðfest af viðtakanda**, veldu **Senda aftur** til að senda þau aftur. Skilaboðin halda sínum stað í samtalinu og staðan byrjar upp á nýtt. **Senda aftur** er ekki boðið fyrir **Rás/lykill passar ekki** eða **Skilaboðin eru of stór til að senda**, sem önnur tilraun getur ekki lagað, né í geymdu samtali.
 
-The same dialog names the relaying node: for a channel message the node that relayed it, and for a direct message the node that relayed the acknowledgment back, such as **Ack relayed by Ridge (0x5A)**. A packet carries only the last byte of the relay's node ID, so the name is the app's best match among the nodes it knows and can be wrong. No line appears when no relay was recorded, when the acknowledgment came straight back from the recipient, or when your node got it over MQTT. An acknowledgment that crossed an MQTT bridge and then reached your node over LoRa names its last LoRa relay, if your node runs firmware 2.7.5 or later.
+Sami gluggi nefnir hnútinn sem endursendi: fyrir skilaboð á rás hnútinn sem endursendi þau, og fyrir bein skilaboð hnútinn sem endursendi staðfestinguna til baka, eins og **Staðfesting endursend af Ridge (0x5A)**. Pakki ber aðeins síðasta bætið af hnútaauðkenni endursendanda, svo nafnið er besta samsvörun forritsins meðal hnútanna sem það þekkir og getur verið rangt. Engin lína birtist þegar enginn endursendandi var skráður, þegar staðfestingin kom beint frá viðtakandanum, eða þegar hnúturinn þinn fékk hana um MQTT. Staðfesting sem fór yfir MQTT-brú og náði síðan hnútnum þínum um LoRa nefnir síðasta LoRa-endursendanda hennar, ef hnúturinn þinn keyrir fastbúnað 2.7.5 eða nýrri.
 
-### Delivery Errors
+### Villur við afhendingu
 
-When a message fails to deliver, the error indicator shows what went wrong:
+Þegar skilaboð ná ekki til skila sýnir villumerkið hvað fór úrskeiðis:
 
-| Error                            | Meaning                                                                                                                                                                                                                                                                                                                                   | What to Do                                                                                                                            |
-| -------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| No route                         | No path exists to the destination node                                                                                                                                                                                                                                                                                                    | The recipient may be offline or out of mesh range. Try later or move closer.                          |
-| No radio interface               | No radio interface available to send                                                                                                                                                                                                                                                                                                      | Check that your node is connected and available.                                                                      |
-| Failed to deliver to mesh        | Retries exhausted. The same label covers three underlying causes — a relay refusing (NAK), a plain timeout, and running out of retransmits. A message a relay already acknowledged keeps **Delivered to mesh** or **Relayed, not confirmed by recipient** when its retransmits run out | Move closer, improve signal, or wait for conditions to improve. Tap the error for the specific cause. |
-| Rate limited                     | The mesh is throttling you for sending too fast                                                                                                                                                                                                                                                                                           | Wait before sending again.                                                                                            |
-| Not authorized                   | The destination refused the request                                                                                                                                                                                                                                                                                                       | Check you have the right channel and keys for that node.                                                              |
-| Recipient needs your key         | Direct-message encryption could not complete because the other node does not have your public key yet                                                                                                                                                                                                                                     | Exchange node info — the key travels with it. Common on a first DM to a new contact.                  |
-| Recipient key unavailable        | You do not have the recipient's public key                                                                                                                                                                                                                                                                                                | Wait for their node info to arrive, or ask them to broadcast it.                                                      |
-| Could not send encrypted message | Encryption failed for this direct message                                                                                                                                                                                                                                                                                                 | Verify both nodes have exchanged keys and are on compatible firmware.                                                 |
-| Admin session expired            | A remote-admin session timed out                                                                                                                                                                                                                                                                                                          | Reopen the remote node's settings to start a new session.                                                             |
-| Admin key not authorized         | The target node does not accept your admin key                                                                                                                                                                                                                                                                                            | Verify the admin key matches on both nodes.                                                                           |
-| Channel/key mismatch             | Destination channel/key does not match                                                                                                                                                                                                                                                                                                    | Verify both nodes share the same channel and PSK.                                                                     |
-| Message is too large to send     | Message exceeds maximum payload size                                                                                                                                                                                                                                                                                                      | Shorten the message and try again.                                                                                    |
-| No app response                  | App or plugin did not respond to the request                                                                                                                                                                                                                                                                                              | Retry or check the destination app or module state.                                                                   |
-| Duty cycle limit                 | Regional airtime limit reached                                                                                                                                                                                                                                                                                                            | Wait for the duty cycle window to reset.                                                                              |
-| Invalid request                  | Malformed or invalid request                                                                                                                                                                                                                                                                                                              | Retry after updating or restarting the app if this persists.                                                          |
+| Villa | Merking | Hvað á að gera |
+|-------|---------|------------|
+| Engin leið | Engin leið er til hnútsins sem á að fá skilaboðin | Viðtakandinn gæti verið án nettengingar eða utan drægis netsins. Reyndu síðar eða færðu þig nær. |
+| Ekkert útvarpstengi | Ekkert útvarpstengi tiltækt til að senda | Athugaðu að hnúturinn þinn sé tengdur og tiltækur. |
+| Tókst ekki að senda á netið | Endurtilraunir búnar. Sami merkimiði nær yfir þrjár undirliggjandi orsakir — endursendandi hafnar (NAK), venjuleg tímamörk og uppgefin endursendingar. Skilaboð sem endursendandi hefur þegar staðfest halda **Afhent á netið** eða **Endursent, ekki staðfest af viðtakanda** þegar endursendingarnar klárast | Færðu þig nær, bættu merkið, eða bíddu eftir betri aðstæðum. Ýttu á villuna fyrir nákvæma orsök. |
+| Takmarkað | Netið hægir á þér vegna þess að þú sendir of hratt | Bíddu áður en þú sendir aftur. |
+| Ekki heimilt | Viðtakandinn hafnaði beiðninni | Athugaðu að þú hafir réttu rásina og lyklana fyrir þann hnút. |
+| Viðtakandinn þarf lykilinn þinn | Dulkóðun beinna skilaboða gat ekki klárast því hinn hnúturinn hefur ekki opinbera lykilinn þinn ennþá | Skiptist á hnútaupplýsingum — lykillinn fylgir með. Algengt í fyrstu beinu skilaboðum til nýs tengiliðar. |
+| Lykill viðtakanda ekki tiltækur | Þú hefur ekki opinbera lykil viðtakandans | Bíddu eftir að hnútaupplýsingar hans berist, eða biddu hann um að senda þær út. |
+| Gat ekki sent dulkóðuð skilaboð | Dulkóðun mistókst fyrir þessi beinu skilaboð | Staðfestu að báðir hnútar hafi skipst á lyklum og séu á samhæfum fastbúnaði. |
+| Stjórnunarlota útrunnin | Fjarstjórnunarlota rann út á tíma | Opnaðu stillingar fjarhnútsins aftur til að byrja nýja lotu. |
+| Stjórnunarlykill ekki heimilaður | Markhnúturinn tekur ekki við stjórnunarlyklinum þínum | Staðfestu að stjórnunarlykillinn passi á báðum hnútum. |
+| Rás/lykill passar ekki | Rás/lykill áfangastaðar passar ekki | Staðfestu að báðir hnútar deili sömu rás og PSK. |
+| Skilaboðin eru of stór til að senda | Skilaboðin fara yfir hámarksstærð hleðslu | Styttu skilaboðin og reyndu aftur. |
+| Ekkert svar frá forriti | Forrit eða viðbót svaraði ekki beiðninni | Reyndu aftur, eða athugaðu stöðu áfangastaðaforritsins eða einingarinnar. |
+| Takmörk lotu sendingar | Svæðisbundin útvarpstímamörk náð | Bíddu þar til lota sendingar endurstillist. |
+| Ógild beiðni | Gölluð eða ógild beiðni | Reyndu aftur eftir að forritið hefur verið uppfært eða endurræst ef þetta heldur áfram. |
 
-> 💡 **Tip:** Most delivery errors resolve themselves. If a node is intermittently reachable, the mesh will retry. For persistent **No route** errors, check that intermediate Router nodes are online.
+> 💡 **Ábending:** Flestar villur við afhendingu leysast af sjálfu sér. Ef hnútur er óstöðugt aðgengilegur mun netið reyna aftur. Fyrir viðvarandi villur **Engin leið** skaltu athuga að milliliðir Router-hnútar séu á netinu.
 
-## Message Features
+## Eiginleikar skilaboða
 
-### Quick Chat
+### Skyndispjall
 
-Pre-configured messages for rapid communication, useful when typing is impractical (gloves, small screen, urgent):
+Fyrirfram stillt skilaboð til hraðra samskipta, gagnleg þegar innsláttur er óhentugur (hanskar, lítill skjár, aðkallandi):
 
-- The quick chat row is hidden until you turn it on. Open a conversation, tap the overflow menu in the top bar, then tap **Show quick chat menu**. **Hide quick chat menu** puts the row away again.
-- The row carries one built-in entry, the 🔔 alert bell. It appends an alert message that includes a bell character, which clients that support it flag as an alert. Every other button on the row is one you created.
-- Add, edit, reorder, and delete your own entries from the same overflow menu — tap **Quick chat options**.
+- Skyndispjallslínan er falin þar til þú kveikir á henni. Opnaðu samtal, ýttu á yfirfallsvalmyndina í efstu stikunni, og ýttu síðan á **Sýna valmynd skyndispjalls**. **Fela valmynd skyndispjalls** leggur línuna aftur frá.
+- Línan ber eitt innbyggt atriði, 🔔-viðvörunarbjölluna. Hún bætir við viðvörunarskilaboðum sem innihalda bjölluklukkustaf, sem forrit sem styðja það merkja sem viðvörun. Hver annar hnappur á línunni er einn sem þú bjóst til.
+- Bættu við, breyttu, raðaðu og eyddu þínum eigin atriðum úr sömu yfirfallsvalmynd — ýttu á **Valkostir skyndispjalls**.
 
-![Quick chat option](../../assets/screenshots/messages_quick_chat.png)
+![Valkostur skyndispjalls](../../assets/screenshots/messages_quick_chat.png)
 
-Each quick chat entry has a **Name** — the button label, capped at five characters, forced to uppercase, and filled in for you from the message text — and the **Message** it carries. A switch decides what tapping the button does. A new entry starts on **Instantly send**, so a tap sends the message straight away; turn the switch off and the label changes to **Append to message**, which puts the text in the input field for you to edit first.
+Hvert atriði í skyndispjalli hefur **Heiti** — texti hnappsins, takmarkaður við fimm stafi, settur í hástafi, og fylltur inn fyrir þig úr skilaboðatextanum — og **Skilaboðin** sem það ber. Rofi ræður hvað ýtt á hnappinn gerir. Nýtt atriði byrjar á **Senda strax**, svo ýting sendir skilaboðin beint; slökktu á rofanum og textinn breytist í **Bæta við skilaboð**, sem setur textann í innsláttarreitinn svo þú getir breytt honum fyrst.
 
-![New quick chat dialog with name, message, and instantly-send toggle](../../assets/screenshots/messages_edit_quick_chat.png)
+![Nýr skyndispjallsgluggi með heiti, skilaboðum og rofa fyrir strax sendingu](../../assets/screenshots/messages_edit_quick_chat.png)
 
-### Searching Messages
+### Leita í skilaboðum
 
-Search covers the full history of any conversation, from the chat screen:
+Leit nær yfir alla sögu hvers samtals, frá spjallskjánum:
 
-1. Open a conversation (a channel or a direct message).
-2. Tap the **search icon** in the top bar.
-3. Type into the **Search messages…** field. The search runs as you type, across all stored messages in that conversation.
-4. Use the **N / M** result counter and the **previous / next arrows** to jump between matches, which are highlighted in the conversation.
+1. Opnaðu samtal (rás eða bein skilaboð).
+2. Ýttu á **leitartáknið** í efstu stikunni.
+3. Skrifaðu í reitinn **Leita í skilaboðum…**. Leitin keyrir meðan þú skrifar, yfir öll geymd skilaboð í samtalinu.
+4. Notaðu teljarann **N / M** og **örvarnar fyrri / næsta** til að hoppa á milli samsvarana, sem eru auðkenndar í samtalinu.
 
-![Message search bar with result counter and previous/next arrows](../../assets/screenshots/messages_search_bar.png)
+![Leitarstika skilaboða með teljara niðurstaðna og örvum fyrri/næsta](../../assets/screenshots/messages_search_bar.png)
 
-Search stays within the conversation you opened it from and doesn't reach other channels or contacts. It matches the messages stored on your phone, so it works offline.
+Leitin helst innan samtalsins sem þú opnaðir hana úr og nær ekki til annarra rása eða tengiliða. Hún leitar í skilaboðunum sem eru geymd í símanum þínum, svo hún virkar án nets.
 
-### Message filter
+### Sía skilaboð
 
-The conversation's overflow menu also reaches the message filter, which hides messages containing words you list. **Message Filter** opens its settings, **Show N filtered** reveals what it hid in this conversation, and **Disable filter here** turns it off for this conversation alone. See [Settings — Modules & Admin](settings-module-admin) for the word list.
+Yfirfallsvalmynd samtalsins nær líka í síuna fyrir skilaboð, sem felur skilaboð sem innihalda orð sem þú skráir. **Sía skilaboð** opnar stillingar hennar, **Sýna N síuð** sýnir það sem hún faldi í þessu samtali, og **Slökkva á síu hér** slekkur á henni fyrir þetta samtal eitt og sér. Sjá [Stillingar — Einingar og stjórnandi](settings-module-admin) fyrir orðalistann.
 
-### Message Bubbles
+### Skilaboðabólur
 
-Messages appear as chat bubbles — sent messages on the right, received messages on the left. Each bubble shows the sender, timestamp, and delivery status. Messages with replies include a quoted preview of the original message above the response.
+Skilaboð birtast sem spjallbólur — útsend skilaboð hægra megin, móttekin vinstra megin. Hver bóla sýnir sendanda, tímastimpil og stöðu afhendingar. Skilaboð sem svara öðru sýna forskoðun af upprunalegu skilaboðunum fyrir ofan svarið.
 
-### Text Formatting
+### Textasnið
 
-Messages support lightweight inline **Markdown**. Received messages render the styling with the syntax characters removed:
+Skilaboð styðja létt innbyggt **Markdown**. Móttekin skilaboð birta sniðið með setningafræðitáknunum fjarlægðum:
 
-| Type          | Syntax                         | Renders as           |
-| ------------- | ------------------------------ | -------------------- |
-| Bold          | `**bold**`                     | **bold**             |
-| Italic        | `*italic*`                     | _italic_             |
-| Strikethrough | `~~strike~~`                   | ~~strike~~           |
-| Inline code   | `` `code` ``                   | monospace `code`     |
-| Link          | `[label](https://example.com)` | a tappable **label** |
+| Tegund | Setningafræði | Birtist sem |
+|------|------------|------------|
+| Feitletrað | `**feitletrað**` | **feitletrað** |
+| Skáletrað | `*skáletrað*` | *skáletrað* |
+| Yfirstrikað | `~~yfirstrikað~~` | ~~yfirstrikað~~ |
+| Innbyggður kóði | `` `kóði` `` | einbilsletur `kóði` |
+| Tengill | `[heiti](https://example.com)` | **heiti** sem ýta má á |
 
-When composing, focus the message field and type at least three characters to reveal a **formatting toolbar** below the input. Select text and tap a style to wrap it (tap again to remove it); with no selection, a style inserts an empty pair with the cursor between the markers. The link button opens a dialog to enter a URL. As you type, the field shows the styled text, but the message you send still contains the Markdown characters.
+Þegar þú skrifar, færðu fókus á skilaboðareitinn og skrifar að minnsta kosti þrjá stafi til að sýna **sniðstiku** undir innsláttinum. Veldu texta og ýttu á snið til að vefja hann inn (ýttu aftur til að fjarlægja það); án valins texta setur snið inn tóman par með bendlinum á milli merkjanna. Tengilshnappurinn opnar glugga til að skrifa inn vefslóð. Meðan þú skrifar sýnir reiturinn sniðinn texta, en skilaboðin sem þú sendir innihalda ennþá Markdown-táknin.
 
-Formatting is carried as literal characters on the mesh, the same bytes the Apple client sends. Clients that don't support Markdown (older apps, plain firmware clients) show the raw `**`/`~~` characters. URLs, email addresses, and phone numbers are auto-linked whether or not you use Markdown.
+Snið berst sem bókstafleg tákn á netinu, sömu bæti og Apple-biðlarinn sendir. Biðlarar sem styðja ekki Markdown (eldri forrit, venjulegir fastbúnaðarbiðlarar) sýna hrá `**`/`~~`-tákn. Vefslóðir, netföng og símanúmer eru tengd sjálfkrafa, hvort sem þú notar Markdown eða ekki.
 
-### Mentions
+### Tilnefningar
 
-Type `@` while composing to mention a node — a picker suggests matching contacts as you type. In a received message, a mention appears as a highlighted chip showing the node's name; tap it to jump straight to that node's detail page.
+Skrifaðu `@` meðan þú skrifar til að nefna hnút — val birtir samsvarandi tengiliði meðan þú skrifar. Í móttekinni skilaboð birtist nefning sem auðkennd flís með nafni hnútsins; ýttu á hana til að fara beint á upplýsingasíðu þess hnúts.
 
-### Reactions
+### Viðbrögð
 
-React to messages with emoji:
+Bregstu við skilaboðum með emoji:
+- **Haltu inni** skilaboðum — eða tvísmelltu á þau — til að lyfta fljótu viðbragðastiku fyrir ofan bóluna. Að opna stikuna sendir ekkert.
+- Stikan segir, frá vinstri: **Fleiri aðgerðir skilaboða** (punktarnir þrír), **Fleiri viðbrögð** (bæta við), og síðan þær emoji sem þú notar mest, mest notaða rétt við hliðina á bæta-við-hnappinum.
+- Ýttu á emoji á stikunni til að senda það; ýttu á **Fleiri viðbrögð** til að opna allan valmann, eða hvar sem er utan stikunnar til að loka henni án þess að senda. Viðbrögð eru raunverulegur netpakki, svo þau fara aðeins út þegar þú velur emoji.
+- Viðbrögð birtast undir skilaboðabólunni
+- Margir notendur geta brugðist við sömu skilaboðunum
+- Þú getur brugðist við þínum eigin skilaboðum eða skilaboðum annarra
+- Ýttu á viðbragðsmerki til að sjá hver brást við. Móttekin viðbrögð nefna hnútinn sem endursendi þau, og afhendingarupplýsingar þinna eigin viðbragða nefna endursendandann á sama hátt og útsend skilaboð gera
 
-- **Touch & hold** a message — or double-tap it — to raise a quick reaction bar above the bubble. Opening the bar sends nothing.
-- Tap an emoji in the bar to send it; tap **More reactions** to open the full picker, or anywhere outside
-  the bar to dismiss it without sending. A reaction is a real mesh packet, so it only goes out
-  when you pick an emoji.
-- Reactions appear below the message bubble
-- Multiple users can react to the same message
-- React to your own messages or others' messages
-- Tap a reaction badge to see who reacted. A received reaction names the node that relayed it, and the delivery details of your own reaction name the relay the same way a sent message does
+![Emoji-viðbragðsmerki sýnd undir skilaboðum](../../assets/screenshots/messages_reaction.png)
 
-![Emoji reaction badges displayed beneath a message](../../assets/screenshots/messages_reaction.png)
+Viðbrögð nota minni netbandbreidd en fullir textaskilaboð.
 
-Reactions use less mesh bandwidth than full text messages.
+### Svara
 
-### Replying
+**Strjúktu skilaboðum til hægri** til að svara þeim — skrifarinn opnast með skilaboðin tilvitnuð.
+Að strjúka yfir svarmörkin virkjar aðgerðina; sleppir þú áður en þau nást fer hún til baka án þess að nokkuð sé sent.
+Svara er líka í aðgerðablaðinu, sem þú nærð með því að halda inni og ýta síðan á **Fleiri aðgerðir skilaboða**.
 
-**Swipe a message to the right** to reply to it — the composer opens with that message quoted.
-Swiping past the reply threshold arms the action; releasing before it springs back with nothing sent.
-Reply is also in the actions sheet, reached by touching & holding and then tapping **More message actions**.
+### Dagaskil
 
-### Day Separators
+Skilaboð eru flokkuð eftir degi. Skilin fyrir ofan fyrstu skilaboð hvers dags segja **Í dag** eða **Í gær** fyrir tvo nýjustu dagana, og dagsetninguna sjálfa fyrir eldri daga.
 
-Messages are grouped by day. The separator above the first message of each day reads **Today**
-or **Yesterday** for the two most recent days, and the date itself for older ones.
+### Fara á nýjustu
 
-### Jump to Latest
+Þegar þú flettir til baka í samtali birtist stjórntæki til að fara á nýjustu skilaboðin. Þegar skilaboð berast meðan þú ert uppflettur, nefnir það nýjasta sendandann og bætir við fjölda hinna ólesnu skilaboðanna. Talan er skilaboð, ekki fólk — fimm ólesin frá einni manneskju birtast sem nafn hennar **+4**.
 
-Scrolling back through a conversation raises a jump-to-latest control. When messages arrive
-while you are scrolled up, it names the most recent sender and adds a count of the other unread
-messages. That count is messages, not people — five unread from one person reads as their name
-**+4**.
+### Aðgerðir skilaboða
 
-### Message Actions
+Haltu inni eða tvísmelltu á skilaboð til að opna fljótu viðbragðastikuna, ýttu síðan á **Fleiri aðgerðir skilaboða** (yfirfallstáknið á þeirri stiku) til að opna aðgerðablaðið. Emoji-röðin liggur þvert yfir efst á blaðinu — þar eru viðbrögðin. Fyrir neðan hana birtist **Undirritað · staðfest** á skilaboðum sem undirskrift þeirra var athuguð fyrir af hnútnum þínum gegn lykli sendandans, og **Afhending sönnuð**, **Sönnun afhendingar mistókst** eða **Sönnun afhendingar óathuguð** birtist þegar staðfestingin fyrir skilaboðin þín bar afhendingarsönnun. Tímastimpill skilaboðanna og staða afhendingar fylgja, og fyrir móttekin skilaboð hnúturinn sem endursendi þau til þín, eins og **Endursent af Ridge (0x5A)**. Engin endursending birtist fyrir skilaboð sem heyrðust beint frá sendanda sínum eða sem hnúturinn þinn fékk um MQTT. Skilaboð sem fóru yfir MQTT-brú og náðu síðan hnútnum þínum um LoRa sýna síðasta LoRa-endursendanda sína, ef hnúturinn þinn keyrir fastbúnað 2.7.5 eða nýrri. Síðan eru þessar aðgerðir:
 
-Touch & hold or double-tap a message to open the quick reaction bar, then tap **More message actions**
-(the overflow icon on that bar) to open the actions sheet. The emoji row runs across the top of the
-sheet — that is where reactions live. Beneath it, **Signed · verified** appears on a message whose
-signature your node checked against the sender's key, and **Delivery proven**, **Delivery proof
-failed**, or **Delivery proof unchecked** appears when the acknowledgment for your message carried
-a delivery proof. The message's timestamp and delivery status follow, and for a received message
-the node that relayed it to you, such as **Relayed by Ridge (0x5A)**. No relay shows for a message
-heard directly from its sender or one your node got over MQTT. A message that crossed an MQTT bridge
-and then reached your node over LoRa shows its last LoRa relay, if your node runs firmware 2.7.5 or
-later. Then these actions:
+- **Svara** — tilvitna skilaboðin í svarinu þínu
+- **Afrita** — afrita texta skilaboðanna á klippiborðið
+- **Þýða** — þýða móttekin skilaboð á tungumál tækisins þíns, og skipta á milli upprunalega og þýdda textans (aðeins Google Play-útgáfan; notar þýðingu í tækinu). Fyrsta þýðing á tungumál biður um einskiptis tungumálalíkan, segir þér stærð þess, og þýðir síðan þegar niðurhalinu er lokið. Ef niðurhalið mistekst, eða skilaboðin eru þegar á þínu tungumáli, segir forritið það í stað þess að þýða
+- **Velja** — hefja fjölvali, svo þú getir unnið með mörg skilaboð í einu
+- **Þagga skilaboð frá þessu tæki á þessari rás** — (aðeins á rásum, ekki á þínum eigin skilaboðum) veldu lengd þagnar af listanum. Skilaboðin eru samt vistuð og sýnileg; aðeins tilkynningum og hljóði er slökkt, og aðeins á þeirri einu rás. Lítið hátalaratákn birtist við hlið nafns þagnaða tækisins, og sama valmyndaratriði breytist í **Hætta þögn á þessu tæki á þessari rás**. Þögnin lifir af endurræsingu forritsins
+- **Eyða** — fjarlægja skilaboðin úr þessum síma. Það virkar á hvaða skilaboð sem er í samtalinu, þín eða ekki, og fjarlægir þau ekki úr hnút eða síma nokkurs annars
 
-- **Reply** — quote the message in your response
-- **Copy** — copy the message text to the clipboard
-- **Translate** — translate a received message into your device language, and toggle between the original and translated text (Google Play build only; uses on-device translation). The first translation into a language asks to download a one-time language model and tells you its size, then translates once the download finishes. If the download fails, or the message is already in your language, the app says so instead of translating
-- **Select** — start multi-select, so you can act on several messages at once
-- **Delete** — remove the message from this phone. It works on any message in the conversation, yours or not, and does not remove it from anyone else's node or phone
+### Forgangur skilaboða
 
-### Message Priority
+Forritið sendir hver skilaboð sem þú skrifar með sama, sjálfgefna forgangi — það er enginn neyðar- eða viðvörunarflokkur til að velja, og ekkert í forritinu hækkar bein skilaboð fram yfir útsend á rás. Forgangsröðun milli þeirra fer fram í fastbúnaðinum, ekki hér. (Forritið merkir sumt af eigin innri umferð, eins og stjórnunar- og leiðarrakningarpakka, sem áreiðanleg eða bakgrunns, en það er ekki eitthvað sem þú stjórnar úr skilaboðaskrifaranum.)
 
-The app sends every message you compose at the same, default priority — there is no
-emergency or alert tier to choose, and nothing in the app raises a direct message above a
-channel broadcast. Any prioritizing between them happens in firmware, not here. (The app
-does mark some of its own internal traffic, such as admin and traceroute packets, as
-reliable or background, but that is not something you control from the message composer.)
+### Takmörk skilaboða
 
-### Message Limits
+- **Hámarkslengd:** 200 bæti (u.þ.b. 200 stafir fyrir ASCII-texta)
+- Takmarkið 200 bæti gildir um skrifarann í forritinu — hleðslumörk netsins sjálfs eru 233 bæti, svo skilaboð frá öðrum sendendum (t.d. Aðgerðir forrits) geta borist aðeins lengri
+- **Hraðatakmörkun:** Netið tryggir sanngjarna notkun útvarpstíma; mikið magn skilaboða getur verið takmarkað
+- **Afhending:** Skilaboð eru endursend sjálfkrafa ef engin staðfesting berst
 
-- **Maximum length:** 200 bytes (approximately 200 characters for ASCII text)
-- The 200-byte cap applies to the in-app composer — the mesh payload limit itself is 233 bytes, so messages from other senders (e.g., App Functions) may arrive slightly longer
-- **Rate limiting:** The mesh enforces airtime fairness; heavy message volume may be throttled
-- **Delivery:** Messages are retried automatically if no acknowledgment is received
+## Bestu starfshættir
 
-## Best Practices
+- Notaðu rásir til að samræma hópa
+- Notaðu bein skilaboð fyrir einkasamskipti milli tveggja manna
+- Haltu skilaboðum stuttum — bandbreidd netsins er takmörkuð
+- Stilltu dulkóðun fyrir viðkvæm samskipti
 
-- Use channels for group coordination
-- Use direct messages for private person-to-person communication
-- Keep messages short — mesh bandwidth is limited
-- Configure encryption for sensitive communications
+## Tengd efni
 
-## Related Topics
-
-- [Nodes](nodes) — tap a node to start a direct message
-- [Settings — Radio & User](settings-radio-user) — configure channel encryption and presets
-- [MQTT](mqtt) — bridge channel messages to the internet
-- [Channel configuration](https://meshtastic.org/docs/configuration/radio/channels) — detailed channel settings on meshtastic.org
+- [Hnútar](nodes) — ýttu á hnút til að hefja bein skilaboð
+- [Stillingar — Tæki og notandi](settings-radio-user) — stilltu rásardulkóðun og forstillingar
+- [MQTT](mqtt) — brúaðu skilaboð rása út á netið
+- [Stillingar rása](https://meshtastic.org/docs/configuration/radio/channels) — ítarlegar stillingar rása á meshtastic.org

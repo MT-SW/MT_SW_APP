@@ -1,6 +1,6 @@
 ---
-title: Telemetry & Sensors
-parent: User Guide
+title: Telemetry og skynjarar
+parent: Notendahandbók
 nav_order: 9
 last_updated: 2026-11-15
 description: Sensor data on the mesh — supported environment, air quality, and power sensors, plus configuration and viewing guides.
@@ -11,147 +11,143 @@ aliases:
   - power-metrics
 ---
 
-# Telemetry & Sensors
+# Telemetry og skynjarar
 
-MT_SW nodes can collect and share sensor data across the mesh network. Telemetry allows nodes equipped with sensors to broadcast environmental, power, and device health information, visible on the node detail screen and logged over time.
+Hnútar á mesh-netinu geta safnað og deilt gögnum frá skynjurum um allt netið. Telemetry gerir hnútum með skynjara kleift að senda út umhverfis-, afl- og heilsuupplýsingar um tækið, sem sjást á upplýsingaskjá hnútsins og eru skráðar yfir tíma.
 
-## Device Telemetry
+## Telemetry tækis
 
-All MT_SW nodes report basic device telemetry:
+Allir mesh-hnútar skila grunn-telemetry tækis:
 
-| Metric        | Lýsing                                          | Typical Range                                                      |
-| ------------- | ----------------------------------------------- | ------------------------------------------------------------------ |
-| Battery Level | Charge percentage                               | 0–100%                                                             |
-| Voltage       | Battery voltage                                 | 3.0–4.2V (LiPo) |
-| ChUtil        | % of local airtime in use                       | 0–100%                                                             |
-| AirUtil       | % of the last hour this node spent transmitting | 0–100%                                                             |
-| Uptime        | Seconds since last boot                         | Varies                                                             |
+| Mælikvarði | Lýsing | Dæmigert svið |
+|--------|-------------|---------------|
+| Battery Level | Hleðsluprósenta | 0–100% |
+| Voltage | Spenna rafhlöðu | 3.0–4.2V (LiPo) |
+| ChUtil | % af staðbundnum loftíma í notkun | 0–100% |
+| AirUtil | % af síðustu klukkustund sem hnúturinn sendi | 0–100% |
+| Uptime | Sekúndur frá síðustu ræsingu | Breytilegt |
 
-## Environment Sensors
+## Umhverfisskynjarar
 
-Supported environmental sensors:
+Studdir umhverfisskynjarar:
 
-### Temperature & Humidity
+### Hitastig og raki
 
-| Sensor  | Temperature | Humidity | Pressure | Notes                   |
-| ------- | ----------- | -------- | -------- | ----------------------- |
-| BME280  | ✓           | ✓        | ✓        | Recommended all-in-one  |
-| BME680  | ✓           | ✓        | ✓        | Adds gas resistance/IAQ |
-| SHT31   | ✓           | ✓        | —        | High accuracy           |
-| MCP9808 | ✓           | —        | —        | Precision temperature   |
-| LPS22   | —           | —        | ✓        | Pressure only           |
+| Skynjari | Hitastig | Raki | Þrýstingur | Athugasemdir |
+|--------|-------------|----------|----------|-------|
+| BME280 | ✓ | ✓ | ✓ | Mælt með sem allt-í-einu |
+| BME680 | ✓ | ✓ | ✓ | Bætir við gasviðnámi/IAQ |
+| SHT31 | ✓ | ✓ | — | Mikil nákvæmni |
+| MCP9808 | ✓ | — | — | Nákvæmt hitastig |
+| LPS22 | — | — | ✓ | Aðeins þrýstingur |
 
-### Air Quality
+### Loftgæði
 
-| Sensor   | Metric                                             | Notes                                                                                                                                                                                                                      |
-| -------- | -------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| BME680   | Gas Resistance / IAQ                               | Volatile organic compounds                                                                                                                                                                                                 |
-| PMSA003I | PM1.0, PM2.5, PM10 | See [Air Quality Metrics](#air-quality-metrics)                                                                                                                                                                            |
-| SEN55    | PM, VOC, NOx, Temp, Humidity                       | Multi-sensor. Its VOC and NOx indexes show as cards and chart series                                                                                                                                       |
-| SEN6x    | PM, CO₂, Temp, Humidity                            | Its status register is always exported; when it reports a fault (fan, RH&T, gas, CO₂, HCHO or PM), the fault names appear as a Sensor Status card and on each Air Quality log entry |
+| Skynjari | Mælikvarði | Athugasemdir |
+|--------|--------|-------|
+| BME680 | Gasviðnám / IAQ | Rokgjörn lífræn efni |
+| PMSA003I | PM1.0, PM2.5, PM10 | Sjá [Air Quality Metrics](#air-quality-metrics) |
+| SEN55 | PM, VOC, NOx, hitastig, raki | Fjölskynjari. VOC- og NOx-vísitölur hans birtast sem kort og línuritsraðir |
+| SEN6x | PM, CO₂, hitastig, raki | Stöðuskrá hans er alltaf flutt út; þegar hann skilar bilun (vifta, RH&T, gas, CO₂, HCHO eða PM) birtast heiti bilananna sem Sensor Status-kort og á hverri færslu Air Quality-skrár |
 
-### Soil
+### Jarðvegur
 
-| Metric     | Unit    | Notes                                           |
-| ---------- | ------- | ----------------------------------------------- |
-| Soil Temp  | °C / °F | Reported alongside soil moisture by soil probes |
-| Soil Moist | %       | Volumetric water content                        |
+| Mælikvarði | Eining | Athugasemdir |
+|--------|------|-------|
+| Soil Temp | °C / °F | Skilað ásamt jarðvegsraka af jarðvegsnemum |
+| Soil Moist | % | Rúmmálsvatnsinnihald |
 
-Both appear as info cards on the node detail screen, next to the other environment readings.
+Báðir birtast sem upplýsingakort á upplýsingaskjá hnútsins, við hliðina á hinum umhverfismælingunum.
 
-Soil probe and water-quality sonde chemistry (pH, conductivity, salinity, NPK, dissolved oxygen, ORP, turbidity, nitrate, ammonium, oxygen demand, solar irradiance) appears as a **Soil & Water** row of info cards on the node detail screen once a node reports any of it, and is included in the node database export. It has no chart or log screen, and the row has no request button.
+Efnamælingar jarðvegsnema og vatnsgæðasonda (pH, leiðni, seltu, NPK, uppleyst súrefni, ORP, grugg, nítrat, ammóníum, súrefnisþörf, sólargeislun) birtast sem röð upplýsingakorta undir **Soil & Water** á upplýsingaskjá hnútsins um leið og hnútur skilar einhverju af þeim, og eru innifaldar í útflutningi gagnagrunns hnútanna. Þau hafa engan línurits- eða skráarskjá og röðin hefur enga beiðnihnapp.
 
-### Light & UV
+### Ljós og UV
 
-| Sensor   | Metric                                 |
-| -------- | -------------------------------------- |
-| OPT3001  | Ambient light (lux) |
-| VEML7700 | Ambient light (lux) |
-| LTR390   | UV index                               |
+| Skynjari | Mælikvarði |
+|--------|--------|
+| OPT3001 | Umhverfisbirta (lux) |
+| VEML7700 | Umhverfisbirta (lux) |
+| LTR390 | UV-vísitala |
 
-### Weather and Other Readings
+### Veður og aðrar mælingar
 
-| Metric                                                 | Unit                 | Where it appears                                                                                                                                                                                                              |
-| ------------------------------------------------------ | -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Wind speed                                             | km/h or mph          | Card and chart. Sensors report meters per second; the app converts to match your unit setting, and the chart uses the same unit as the card                                                                   |
-| Wind direction, gust, and lull                         | degrees, km/h or mph | Listed with each reading on the Environment Metrics screen; not charted                                                                                                                                                       |
-| Rainfall, last hour and last 24 hours                  | mm or in             | Listed with each reading on the Environment Metrics screen; not charted                                                                                                                                                       |
-| Lightning, strikes in the last hour and storm distance | count, km or mi      | Card and listed with each reading on the Environment Metrics screen; not charted. From an AS3935 detector. Storm distance is always in km or mi, since the detector resolves whole kilometers |
-| Radiation                                              | µR/h                 | Card and chart                                                                                                                                                                                                                |
-| Weight                                                 | kg or lb             | Card only — load cells, such as a beehive scale                                                                                                                                                                               |
-| Distance                                               | mm or in             | Card only — water level, from a distance sensor                                                                                                                                                                               |
-| Dew point                                              | °C or °F             | Card only — computed from temperature and humidity                                                                                                                                                                            |
-| 1-Wire temperature                                     | °C or °F             | Card and chart, up to eight DS18B20-style probes                                                                                                                                                                              |
-| ADC voltage                                            | V                    | Card and chart, up to eight raw analog channels                                                                                                                                                                               |
+| Mælikvarði | Eining | Hvar hann birtist |
+|--------|------|------------------|
+| Vindhraði | km/h eða mph | Kort og línurit. Skynjarar skila metrum á sekúndu; appið breytir því þannig að það passi við einingastillinguna þína, og línuritið notar sömu einingu og kortið |
+| Vindátt, vindhviða og logn | gráður, km/h eða mph | Skráð með hverri mælingu á skjá Environment Metrics; ekki á línuriti |
+| Úrkoma, síðasta klukkustund og síðasta 24 klukkustundir | mm eða in | Skráð með hverri mælingu á skjá Environment Metrics; ekki á línuriti |
+| Eldingar, skot á síðustu klukkustund og fjarlægð storms | fjöldi, km eða mi | Kort og skráð með hverri mælingu á skjá Environment Metrics; ekki á línuriti. Frá AS3935-skynjara. Fjarlægð storms er alltaf í km eða mi, því skynjarinn greinir heila kílómetra |
+| Geislun | µR/h | Kort og línurit |
+| Þyngd | kg eða lb | Aðeins kort — álskynjarar, svo sem býflugnavog |
+| Fjarlægð | mm eða in | Aðeins kort — vatnsstaða, frá fjarlægðarskynjara |
+| Daggarmark | °C eða °F | Aðeins kort — reiknað út frá hitastigi og raka |
+| 1-Wire hitastig | °C eða °F | Kort og línurit, allt að átta DS18B20-líkir nemar |
+| ADC-spenna | V | Kort og línurit, allt að átta hráar analog-rásir |
 
-## Power Metrics
+## Aflmælingar
 
-Nodes with INA-series power sensors can report:
+Hnútar með INA-skynjara fyrir afl geta skilað:
 
-| Metric  | Lýsing                          |
-| ------- | ------------------------------- |
-| Voltage | Per-channel voltage reading     |
-| Current | Per-channel current draw, in mA |
+| Mælikvarði | Lýsing |
+|--------|-------------|
+| Voltage | Spennumæling fyrir hverja rás |
+| Current | Straumnotkun fyrir hverja rás, í mA |
 
-The node detail screen shows read-only cards for every channel that reported data, up to eight. Use the chart button on the **Power Metrics** row to open the chart screen, which lists a chip for every channel that reported data — up to eight — and charts the one you select. Rename a channel there, in the label field under the chips, to something like Solar or Battery. There is no separate wattage reading; the app charts voltage and current, and does not compute power from them.
+Upplýsingaskjár hnútsins sýnir kort sem aðeins er hægt að lesa fyrir hverja rás sem skilaði gögnum, allt að átta. Notaðu línuritshnappinn á línunni **Power Metrics** til að opna línuritsskjáinn, sem listar flögu fyrir hverja rás sem skilaði gögnum — allt að átta — og teiknar þá sem þú velur. Endurnefndu rás þar, í reitnum fyrir merkimiða undir flísunum, í eitthvað eins og Solar eða Battery. Það er engin sérstök vattamæling; appið teiknar spennu og straum, og reiknar ekki afl út frá þeim.
 
-Useful for monitoring solar charging or battery health on remote nodes.
+Gagnlegt til að fylgjast með sólarhleðslu eða heilsu rafhlöðu á fjarhnútum.
 
-## Configuring Telemetry
+## Uppsetning telemetry
 
-1. Navigate to **Settings → Module configuration → Telemetry**.
-2. Each metric group has its own enable toggle and its own interval:
+1. Farðu í **Stillingar → Uppsetning einingar → Telemetry**.
+2. Hver mælingahópur hefur sinn eigin kveikirofa og sitt eigið bil:
+   - **Device Metrics** — rafhlaða, spenna, keyrslutími, ChUtil og AirUtil. Rofinn þess, **Broadcast Device Metrics**, birtist aðeins á fastbúnaði 2.7.13 og nýrri. Þegar hann er slökktur hættir hnúturinn að senda þessar mælingar út á mesh-netið en sendir þær enn til tengda appsins; á eldri fastbúnaði er hægt að breyta bilinu en ekki stöðva útsendinguna
+   - **Environment Metrics** — hitastig, raki, þrýstingur og aðrar mælingar skynjara
+   - **Air Quality Metrics** — svifryks- og CO₂-mælingar
+   - **Power Metrics** — spennu- og straummælingar fyrir hverja rás
 
-   - **Device Metrics** — battery, voltage, uptime, ChUtil, and AirUtil. Its toggle, **Broadcast Device Metrics**, appears only on firmware 2.7.13 and later. Turned off, the node stops broadcasting these metrics to the mesh but still sends them to the connected app; on older firmware you can change the interval but not stop the broadcast
-   - **Environment Metrics** — temperature, humidity, pressure and the other sensor readings
-   - **Air Quality Metrics** — particulate and CO₂ readings
-   - **Power Metrics** — the per-channel voltage and current readings
+   Environment hefur aukarofann **Show on device screen** til að sýna mælingar sínar á eigin skjá hnútsins, og **Display Fahrenheit** til að sýna hitastig þar í Fahrenheit. Power hefur **Power Screen** í sama tilgangi.
 
-   Environment has an extra toggle, **Show on device screen**, to show its readings on the node's own
-   screen, and **Display Fahrenheit** to show its temperatures there in Fahrenheit. Power has
-   **Power Screen** for the same purpose.
+### Að velja bil
 
-### Choosing an Interval
+Þetta eru viðmiðunargildi, ekki fastar áætlanir. Á þéttu mesh-neti dregur fastbúnaðurinn sjálfkrafa úr tíðninni og velur lengri bil út frá fjölda hnúta á netinu, þannig að þú þarft ekki að stilla þau sjálf(ur) eftir stærð netsins. Lengdu þau aðeins viljandi til að spara rafhlöðu.
 
-These are nominal values, not hard schedules. On a congested mesh the firmware automatically
-backs off to longer intervals based on how many nodes are online, so you do not need to
-hand-tune them for mesh size. Lengthen them deliberately only to save battery.
 
 ## Air Quality Metrics
 
-Nodes with particulate matter or CO₂ sensors report air quality data:
+Hnútar með svifryks- eða CO₂-skynjara skila loftgæðagögnum:
 
-| Metric                | Unit  | Lýsing                                                             |
-| --------------------- | ----- | ------------------------------------------------------------------ |
-| PM1.0 | µg/m³ | Ultrafine particulate matter                                       |
-| PM2.5 | µg/m³ | Fine particulate matter                                            |
-| PM10                  | µg/m³ | Coarse particulate matter                                          |
-| VOC Index             | 1–500 | Volatile organic compounds, from a Sensirion SGP40, SGP41 or SEN5x |
-| NOx Index             | 1–500 | Nitrogen oxides, from a Sensirion SGP41 or SEN5x                   |
-| CO₂                   | ppm   | Carbon dioxide concentration                                       |
+| Mælikvarði | Eining | Lýsing |
+|--------|------|-------------|
+| PM1.0 | µg/m³ | Mjög fínt svifryk |
+| PM2.5 | µg/m³ | Fínt svifryk |
+| PM10 | µg/m³ | Gróft svifryk |
+| VOC Index | 1–500 | Rokgjörn lífræn efni, frá Sensirion SGP40, SGP41 eða SEN5x |
+| NOx Index | 1–500 | Köfnunarefnisoxíð, frá Sensirion SGP41 eða SEN5x |
+| CO₂ | ppm | Styrkur koltvísýrings |
 
-CO₂ sensors such as the SCD4x also report their own temperature and humidity, which appear alongside the readings above. From PM2.5 history the app additionally derives an **EPA NowCast AQI** value.
+CO₂-skynjarar eins og SCD4x skila einnig eigin hitastigi og raka, sem birtast ásamt mælingunum hér að ofan. Út frá PM2.5-sögu reiknar appið einnig gildi **EPA NowCast AQI**.
 
-The CO₂ reading is color-coded by severity (Good → Stuffy → Poor → Unsafe → Evacuate). See [Node Metrics — Air Quality](node-metrics#air-quality-metrics) for the exact ppm bands, colors, and AQI detail.
+CO₂-mælingin er litmerkt eftir alvarleika (Good → Stuffy → Poor → Unsafe → Evacuate). Sjá [Mælikvarðar hnúta — Air Quality](node-metrics#air-quality-metrics) fyrir nákvæm ppm-bil, liti og AQI-upplýsingar.
 
-Air quality data can be viewed as info cards on the node detail screen, charted over time, and exported to CSV.
+Hægt er að skoða loftgæðagögn sem upplýsingakort á upplýsingaskjá hnútsins, setja þau á línurit yfir tíma og flytja þau út sem CSV.
 
-## Viewing Telemetry
+## Að skoða telemetry
 
-1. Navigate to **Nodes** and select a node.
-2. The **Telemetry** section lists a row for each metric type — Device, Environment, Air Quality, Power, Host, PAX, and the rest — whether or not this node has reported it. A row fills in with readings, and grows a chart button, once that node has sent that kind of telemetry. An empty row means nothing has arrived, not that the sensor is missing. **Soil & Water** is the exception: its row appears only after the node reports soil or water readings.
-3. Use the chart button on a row to open that metric's history, where you can pick a time frame. The Device, Environment, Air Quality, Power, Signal Quality, and Position screens also export their readings as CSV.
+1. Farðu í **Hnútar** og veldu hnút.
+2. Hlutinn **Telemetry** sýnir línu fyrir hverja tegund mælinga — Device, Environment, Air Quality, Power, Host, PAX og hinar — hvort sem þessi hnútur hefur skilað þeim eða ekki. Lína fyllist af mælingum og fær línuritshnapp þegar hnúturinn hefur sent þá tegund telemetry. Tóm lína þýðir að ekkert hefur borist, ekki að skynjarinn vanti. **Soil & Water** er undantekningin: línan þess birtist aðeins eftir að hnúturinn skilar jarðvegs- eða vatnsmælingum.
+3. Notaðu línuritshnappinn á línu til að opna sögu þess mælikvarða, þar sem þú getur valið tímabil. Skjáir Device, Environment, Air Quality, Power, Signal Quality og Position flytja einnig út mælingar sínar sem CSV.
 
-![Node detail screen with the telemetry chart action menu open](../../assets/screenshots/node-metrics_telemetric_actions.png)
+![Upplýsingaskjár hnúts með valmynd aðgerða fyrir telemetry-línurit opna](../../assets/screenshots/node-metrics_telemetric_actions.png)
 
-## Troubleshooting
+## Úrræðaleit
 
-- **No environment data showing?** The remote node needs a physical sensor connected (e.g., BME280 on I2C). Device telemetry (battery, uptime) is always available, but environment metrics require hardware.
-- **Stale readings?** Check the reporting interval — very long intervals (7200s+) mean data updates infrequently. Also verify the remote node is still online.
-- **Sensor conflict on I2C bus?** Some sensors share I2C addresses. If you have multiple sensors on the same bus, check for address collisions in the node's serial debug output.
+- **Sjást engin umhverfisgögn?** Fjarhnúturinn þarf líkamlegan skynjara tengdan (t.d. BME280 á I2C). Telemetry tækis (rafhlaða, keyrslutími) er alltaf aðgengileg, en umhverfismælingar krefjast vélbúnaðar.
+- **Gömul gildi?** Athugaðu skilabilið — mjög löng bil (7200s+) þýða að gögn uppfærast sjaldan. Staðfestu líka að fjarhnúturinn sé enn á netinu.
+- **Árekstur skynjara á I2C-rútunni?** Sumir skynjarar deila I2C-vistföngum. Ef þú ert með marga skynjara á sömu rútu skaltu athuga hvort vistföng rekist á í raðkembiúttaki hnútsins.
 
-## Related Topics
+## Tengd efni
 
-- [Node Metrics](node-metrics) — view telemetry data on the node detail screen
-- [Settings — Modules & Admin](settings-module-admin) — telemetry module configuration
-- [Units & Locale](units-and-locale) — temperature and pressure display units
+- [Mælikvarðar hnúta](node-metrics) — skoða telemetry-gögn á upplýsingaskjá hnútsins
+- [Stillingar — Einingar og stjórnun](settings-module-admin) — uppsetning telemetry-einingar
+- [Mælieiningar og staðstilling](units-and-locale) — einingar fyrir birtingu hitastigs og þrýstings

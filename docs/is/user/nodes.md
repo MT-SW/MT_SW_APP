@@ -1,6 +1,6 @@
 ---
-title: Nodes
-parent: User Guide
+title: Hnútar
+parent: Notendahandbók
 nav_order: 4
 last_updated: 2026-12-22
 description: Browse, filter, and sort mesh nodes — view details, signal quality, roles, and quick actions.
@@ -13,281 +13,324 @@ aliases:
   - terminal
 ---
 
-# Nodes
+# Hnútar
 
-The Nodes screen lists every node visible on your mesh.
+Skjárinn Hnútar sýnir alla hnúta sem sjást á mesh-netinu þínu.
 
-## Node list
+## Listi yfir hnúta
 
-The node list shows every node your node has heard, including:
+Listinn yfir hnúta sýnir alla hnúta sem hnúturinn þinn hefur heyrt í, þar á meðal:
+- **Nafn hnúts** — langa nafn hnútsins, eða birtingarnafnið sem þú gafst honum (sjá [Birtingarnöfn](#display-names))
+- **Stutt nafn** — 4 stafa auðkenni
+- **Gæði merkis** — SNR, RSSI og lýsingarorð um gæðin, sýnt aðeins fyrir hnúta sem hnúturinn þinn heyrði beint. Í heildarútlitinu sýnir hnútur sem náðst er í gegnum endurvarpa hér fjölda stökka í staðinn; hnútur sem heyrst hefur aðeins um MQTT sýnir hvorugt
+- **Síðast heyrður** — tími frá síðustu samskiptum
+- **Fjarlægð** — áætluð fjarlægð (ef staðsetningar eru deildar)
+- **Hæð** — hæð samkvæmt síðustu staðsetningu hnútsins, sýnd aðeins þegar sú staðsetning inniheldur hæð
+- **Rafhlaða** — hleðslustig fjarhnútsins (ef fjarmælingar eru virkar)
 
-- **Node name** — the node's long name, or the display name you gave it (see [Display names](#display-names))
-- **Short name** — 4-character identifier
-- **Signal quality** — SNR, RSSI, and a quality word, shown only for nodes your node heard directly. In the Complete layout a node reached through a relay shows its hop count here instead; a node heard only over MQTT shows neither
-- **Last heard** — time since last communication
-- **Distance** — estimated distance (if positions are shared)
-- **Elevation** — altitude from the node's last position, shown only when that position carries one
-- **Battery** — remote node battery level (if telemetry is enabled)
+### Að velja hvað listinn sýnir
 
-### Choosing what the list shows
+Listinn hefur tvær þéttleikastillingar, stilltar undir **Stillingar → Útlit hnúta**. **Heildarútlit** sýnir alla reiti sem hnútur hefur skilað og felur þá sem hann hefur ekki skilað. **Þjappað** kemur fleiri hnútum á skjáinn og leyfir þér að velja reitina sjálf(ur) — **Rafmagn**, **Síðast heyrt (tími)**, **Síðast heyrt (hlutfallslegur tími)**, **Fjarlægð og stefna**, **Stökk í burtu**, **Merki (aðeins beint)**, **Rás** og **Tæki og hlutverk**. Rofinn **Umhverfismælingar** gildir fyrir báðar þéttleikastillingar. Forskoðun fyrir ofan rofana sýnir áhrifin áður en þú yfirgefur skjáinn.
 
-The list has two densities, set at **Settings → Node Layout**. **Complete** shows every field a node has reported and hides the ones it hasn't. **Compact** fits more nodes on screen and lets you pick the fields yourself — **Power**, **Last Heard Time**, **Relative Last Heard Time**, **Distance and Bearing**, **Hops Away**, **Signal (Direct Only)**, **Channel**, and **Device & Role**. The **Environment Metrics** toggle applies to both densities. A preview above the toggles shows the effect before you leave the screen.
+### Auka gögn undir hnút
 
-### Node Status indicators
+Aukalínan undir hverjum hnút hefur þrjá hluta, kveikt á undir **Stillingar → Útlit hnúta**:
 
-| Indicator                                             | Meaning                                                                             |
-| ----------------------------------------------------- | ----------------------------------------------------------------------------------- |
-| Green last-heard time                                 | Node heard within the last 2 hours                                                  |
-| Plain last-heard time                                 | Node not heard for over 2 hours                                                     |
-| Orange last-heard time with a crossed-out signal icon | Not heard since your node's LoRa settings changed, so it can't be reached from here |
-| Struck-through name                                   | Node you have ignored                                                               |
-| ⭐ Favorite                                            | Node you marked as a favorite.                                      |
+- **Umhverfismælingar** — spenna og straumur frá skynjaranum (úr umhverfis- eða aflmælingarpakka; spennan við hliðina á hleðsluprósentunni er ekki endurtekin) efst, og allir veðurskynjarar fyrir neðan (hitastig, raki, þrýstingur, vindur, regn, birta, UV og fleiri). Hún tekur eins margar línur og þörf er á.
+- **Auka tölfræði → Eter** — með stuttum merkimiðum (án þeirra þegar „Aðeins tákn“ er kveikt). Hnútur með fjölda stökka sýnir þau aðeins sem tákn, hægra megin á línunni „Stökk“, án aukalínu: nýtingu rásar og flutningstíma (fyrir aðra hnúta en þinn, því þinn sýnir þau þegar ofar) og hávaðagólfið (með LNA-leiðréttingu, ef hún er stillt).
+- **Auka tölfræði → Pakkar** — sér lína hægra megin: TX, RX, B (slæmir), D (tvítekningar) og Áfr. (áframsendir).
+- **Auka tölfræði → Vélbúnaður** — sér lína hægra megin: CPU, notað minni (RAM), flash og PSRAM, og styrkur Wi-Fi merkis hnútsins.
 
-There is no separate "away" tier, but the orange unreachable state takes precedence over the
-green one: a node can be online and still be unreachable on your current settings. Nodes known
-only over MQTT are never shown as unreachable. The orange state needs your node on firmware 2.8.1
-or newer, the first release that reports which nodes it has heard on its current LoRa settings.
+Allir þrír valkostir tölfræðinnar eru kveiktir sjálfgefið. Aðeins nýjustu gögnin úr pökkum hnútsins eru sýnd, án sögu og án beinna mælinga; ef síðasti pakki vantaði gildi er það tekið úr eldri pakka. Reitir sem hnútur sendir ekki eru faldir.
 
-### Node roles
+Birting: **Síður** (ein síða í einu; síðurnar skipta sér sjálfkrafa, og strok til vinstri eða hægri skiptir um síðu handvirkt og gerir sjálfvirka skiptingu hlé í smá stund) eða **Allt í einu**. Rofinn **Aðeins tákn (án merkimiða)** virkar óháð útlitinu; hnappurinn (i) við hliðina útskýrir táknin. Forskoðunin í stillingunum endurspeglar alla rofana í einu.
 
-Nodes can be configured with different roles that affect their mesh behavior:
+### Stöðuvísar hnúta
 
-| Role              | Lýsing                                                                                                                                                 |
-| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Client            | Standard end-user node                                                                                                                                 |
-| Client Base       | Treats favorited-node traffic as Router Late priority; all other traffic as Client                                                                     |
-| Client Mute       | Receives but doesn't retransmit                                                                                                                        |
-| Client Hidden     | Like Client Mute, plus hides from node list                                                                                                            |
-| Router            | Prioritizes message forwarding; stays awake to relay                                                                                                   |
-| Router Late       | Infrastructure node that rebroadcasts once, but only after all other modes (provides supplemental coverage)                         |
-| ~~Router Client~~ | ⚠️ **Deprecated** (removed in firmware 2.3.15) — no longer selectable; use Router or Client instead |
-| ~~Repeater~~      | ⚠️ **Deprecated** (removed in firmware 2.7.11) — no longer selectable; use Router instead           |
-| Tracker           | Optimized for position reporting at regular intervals                                                                                                  |
-| Sensor            | Optimized for telemetry reporting                                                                                                                      |
-| TAK               | Interoperates with TAK systems (sends/receives CoT)                                                                                 |
-| TAK Tracker       | TAK position reporting only                                                                                                                            |
-| Lost and Found    | Sends its position to the default channel as a text message at regular intervals, to help recover a lost node                                          |
+| Vísir | Merking |
+|-------|---------|
+| Grænn tími „síðast heyrt“ | Hnúturinn heyrðist innan síðustu 2 klukkustunda |
+| Venjulegur tími „síðast heyrt“ | Hnúturinn hefur ekki heyrst í meira en 2 klukkustundir |
+| Appelsínugulur tími „síðast heyrt“ með yfirstrikuðu merkistákni | Ekki heyrst síðan LoRa-stillingar hnútsins þíns breyttust, svo ekki er hægt að ná í hann héðan |
+| Yfirstrikað nafn | Hnútur sem þú hefur hunsað |
+| ⭐ Uppáhald | Hnútur sem þú merktir sem uppáhald. |
 
-### Choosing a role
+Það er ekkert sérstakt „fjarverandi“ stig, en appelsínugula ástandið „ekki hægt að ná í“ gengur framar því græna: hnútur getur verið á netinu
+og samt ekki verið hægt að ná í hann með núverandi stillingum. Hnútar sem aðeins eru þekktir yfir MQTT eru aldrei sýndir sem óaðgengilegir. Appelsínugula
+ástandið krefst þess að hnútur þinn keyri fastbúnað 2.8.1 eða nýrri, fyrstu útgáfuna sem
+tilkynnir hvaða hnúta hann hefur heyrt á núverandi LoRa-stillingum sínum.
 
-Most users should keep the default **Client** role. Consider a different role when:
+### Litir rafhlöðu á listanum
 
-- **Router** — You have a node in a fixed, elevated location with reliable power (rooftop, hilltop). Routers stay awake continuously to relay messages for others and are essential for extending mesh coverage. Don't use Router on battery-powered handheld nodes.
-- **Router Late** — An infrastructure node that always rebroadcasts packets once but only after all other routing modes have had their turn. Provides supplemental coverage for local clusters without competing with primary routers.
-- **Client Base** — Treats traffic from/to your favorited nodes with Router Late priority (ensuring those messages get extra relay coverage) while handling everything else as a normal Client.
-- **Client Mute** — You want to receive mesh traffic but not contribute to relaying. Useful for monitoring-only nodes or to reduce congestion in dense areas.
-- **Tracker** — An unattended node whose sole purpose is broadcasting its GPS position (e.g., a vehicle, pet, or asset). Sleeps between broadcasts to conserve battery.
-- **Sensor** — An unattended node reporting environmental telemetry (temperature, humidity, air quality). Similar power profile to Tracker.
-- **TAK / TAK Tracker** — Only needed if interoperating with ATAK/WinTAK systems. See [TAK Integration](tak) for details.
+Hleðslustig rafhlöðunnar á hnútalistanum er litað svo þú sjáir stöðu aflsins í fljótu bragði. Litirnir eru þeir sömu og annars staðar í appinu:
 
-> 💡 **Tip:** The mesh works best when most nodes are **Client** or **Router**. Too many Client Mute nodes reduce mesh resilience; too many Routers in a dense area can cause congestion. A good rule of thumb: one Router per 5–10 Clients in your area.
+| Litur | Hleðslustig | Merking |
+|-------|-------------|---------|
+| Gull | 50% og meira (og ytra rafmagn) | Gott |
+| Rauður | 20% til 49% | Sæmilegt: kominn tími til að hugsa um hleðslu |
+| Fjólublár | minna en 20% | Lágt: hnúturinn gæti fljótlega dottið út af netinu |
 
-### Security indicators
+Hnútur á ytra rafmagni (straumbreytir, sólarrafhlaða) birtist sem fullhlaðinn.
 
-Each node carries one security icon beside its name in the node list. Tap it to read what it means, and choose **Show All Meanings** in that dialog for the full legend. The detail screen shows the same state in words, as a **Security** row that opens the same dialog.
+### Heilsa netsins og litir
 
-| Icon                                                      | Meaning                                                                                                                                                                                                                                                                                     | Shown for                                                                                         |
-| --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
-| Person with a shield check (green)     | **Verified contact** — you verified this node's key in person by exchanging contact QR codes, so its identity is confirmed. The strongest trust the list shows. Your own connected node carries it too                                                      | Any firmware version                                                                              |
-| Nodes icon with a shield check (green) | **Signed node** — this node signs its broadcasts with its identity key, so its identity is consistent over time, but you haven't verified it in person. On firmware 2.8 the icon appears from the version alone, before any signed broadcast has been heard | Firmware 2.8 or newer, and any node whose signed broadcast your node has verified |
-| 🔒 Closed lock (green)                 | **Public Key Encryption**: a public key is on file and matches, so direct messages to this node are encrypted, unless your own node is licensed                                                                                                                             | Firmware before 2.8, or no reported version                                       |
-| 🔓 Open lock (yellow)                  | **No public key**: no public key has been received for this node, so it can't be direct messaged unless your own node is licensed. Use **Request User Info** on the node detail page to ask for one                                                         | Firmware before 2.8, or no reported version                                       |
-| Crossed-out key (red)                  | **Public key mismatch** — a different key arrived for this node after one was stored. Investigate before trusting                                                                                                                                                           | Any firmware version                                                                              |
+Skjárinn **Heilsa netsins** sýnir hvernig allir hnútar standa sig í einu. Efst er hringur með hlutfalli hnúta í góðu ástandi, fjölda hnúta í hverju ástandi og hversu margir eru á netinu. Hver flipi (Rafmagn, Merki, Eter, Umhverfi, Tilföng, Umferð, Nágrannar) er með tákn í lit versta hnútsins á þeim flipa.
 
-Every node on firmware 2.8 or newer signs its broadcasts, so on that firmware the signed state is the baseline and the locks aren't shown.
+| Litur | Merking |
+|-------|---------|
+| Gull | Gott |
+| Rauður | Sæmilegt |
+| Fjólublár | Slæmt |
+| Hvítt (svart á ljósu þema) | Mjög slæmt |
+| Grátt | Engin gögn til að meta út frá |
 
-Direct messages use public-key encryption, so your node needs the other node's public key before it can send one. It refuses the send rather than falling back to channel encryption. A licensed (Ham) node needs no key: it never encrypts, so its direct messages go out unencrypted, and only a licensed node accepts them. Keys arrive inside node info, which is why an open lock usually clears itself once that node is heard from properly.
+Mörk á hverjum flipa:
 
-A mismatch never replaces the key you already hold. The app keeps the first key it recorded and refuses the new one, as the firmware does, so a stray or hostile node info can't silently break encrypted messaging to a contact. The node's detail page shows both keys, **Public Key on File** and **New Public Key**; touch & hold either one to copy it.
+- **Rafmagn**: gott: 50% eða meira, eða ytra rafmagn; sæmilegt: 20-49%; slæmt: 5-19%; mjög slæmt: minna en 5%.
+- **Merki**: liturinn kemur af SNR síðustu beinnar móttöku: gott frá 0 dB; sæmilegt frá -7,5 til 0 dB; slæmt frá -15 til -7,5 dB; mjög slæmt undir -15 dB. Hnútur án nokkurs SNR (til dæmis þinn eigin) er metinn eftir hávaðagólfi sínu: allt að -110 dBm gott, allt að -100 sæmilegt, allt að -90 slæmt, og fyrir ofan það mjög slæmt. Stóra talan á listanum er hávaðagólfið, eftir LNA-leiðréttingu ef hún er stillt.
+- **Eter** (nýting rásar): gott: undir 15%; sæmilegt: 15-25%; slæmt: 25-40%; mjög slæmt: 40% og meira.
+- **Nágrannar**: gott: 3 eða fleiri; sæmilegt: 2; slæmt: 1; mjög slæmt: 0.
+- **Umhverfi, tilföng, umferð**: engin litadómur; kortið sýnir hversu margir hnútar skila gögnum.
 
-On firmware 2.8 the node number is derived from the public key, but a key that produces a chosen number is easy to generate, so a matching number proves nothing. When both keys produce the node number, the warning says so.
+Hnappurinn **Aðeins vandamál** heldur aðeins eftir hnútum sem metnir eru slæmir eða mjög slæmir. Hnappurinn (i) í efstu stikunni minnir þig á þessa liti og mörk fyrir valda flipann.
 
-Compare both keys with the owner before trusting either. Only once the owner confirms the new key, for example after resetting a node on firmware older than 2.8, touch & hold the node while connected to your radio, choose **Remove**, and let the two nodes exchange keys again. Removing it any sooner means your node trusts whichever key it hears first, which may not be the owner's key.
+Ef þú ýtir á hnút opnast nánari upplýsingar hans. Þar má sjá sömu gögn á fjóra vegu: **Lína** (með lituðum svæðum), **Mælir**, **Súlur** og **Hitakort**, og fyrir rafhlöðu, SNR og nýtingu rásar einnig rönd **Tími í hverju ástandi**. Táknið **Yfirlit** í efstu stikunni opnar heildaryfirlit netsins með gröfum; þú getur deilt því eða vistað það sem PDF, HTML-síðu, Markdown, texta eða CSV.
 
-## Quick Actions
+### Hlutverk hnúta
 
-From the node list, you can:
+Hnúta má stilla með mismunandi hlutverkum sem hafa áhrif á hegðun þeirra á mesh-netinu:
 
-- **Tap** a node to view its detail page
-- **Touch & hold** for quick actions:
-  - **Message**, to open a direct message
-  - **Set display name**, to give the node a [local name](#display-names)
-  - **Add to favorites** or **Remove from favorites**
-  - **Mute notifications** or **Unmute**, shown only once your own node has reported firmware 2.7.18 or newer
-  - **Trace Route**, which reads **Trace Route in** _N_ **s** and stays disabled for 30 seconds after any traceroute request
-  - **Open Compass**, for a node with a position
-  - **Open mesh view**, for a node with a position on a phone that supports the [AR mesh view](map-and-waypoints#ar-mesh-view)
-  - **Ignore** or **Remove from ignored**
-  - **Remove**
+| Hlutverk | Lýsing |
+|----------|--------|
+| Client | Venjulegur notendahnútur |
+| Client Base | Meðhöndlar umferð frá uppáhaldshnútum sem Router Late forgang; alla aðra umferð sem Client |
+| Client Mute | Tekur á móti en endursendir ekki |
+| Client Hidden | Eins og Client Mute, auk þess að vera falinn á hnútalistanum |
+| Router | Forgangsraðar áframsendingu skilaboða; er vakandi til að endurvarpa |
+| Router Late | Innviðahnútur sem endursendir einu sinni, en aðeins eftir allar aðrar stillingar (veitir viðbótarþekju) |
+| ~~Router Client~~ | ⚠️ **Úrelt** (fjarlægt í fastbúnaði 2.3.15) — ekki lengur hægt að velja; notaðu Router eða Client í staðinn |
+| ~~Repeater~~ | ⚠️ **Úrelt** (fjarlægt í fastbúnaði 2.7.11) — ekki lengur hægt að velja; notaðu Router í staðinn |
+| Tracker | Bjartsýnn fyrir staðsetningarskýrslur með reglulegu millibili |
+| Sensor | Bjartsýnn fyrir skýrslur fjarmælinga |
+| TAK | Vinnur með TAK-kerfum (sendir/tekur á móti CoT) |
+| TAK Tracker | Aðeins staðsetningarskýrslur fyrir TAK |
+| Lost and Found | Sendir staðsetningu sína á sjálfgefnu rásina sem textaskilaboð með reglulegu millibili, til að hjálpa við að endurheimta týndan hnút |
 
-While a node is ignored, its favorite, message, trace route, and remove actions are disabled.
+### Að velja hlutverk
 
-Touch & hold **your own node** instead and you get a menu of its own, with only these actions, each shown only while the node is connected:
+Flestir notendur ættu að halda sjálfgefna hlutverkinu **Client**. Íhugaðu annað hlutverk þegar:
 
-- **Update status** opens the User settings screen with the cursor already in the Status Message field. It needs firmware 2.7.20 or newer with the Status Message module included. See [Settings — Radio & User](settings-radio-user) for the field itself.
-- **Edit name** opens [Settings - Radio & User](settings-radio-user), where you change the name your node broadcasts to everyone.
-- **Share Contact** opens the [contact dialog](#sharing-a-contact), on firmware 2.6.8 or newer.
+- **Router** — Þú ert með hnút á föstum, upphækkuðum stað með áreiðanlegu rafmagni (þakið, hæðarbrún). Routerar haldast vakandi stöðugt til að endurvarpa skilaboðum fyrir aðra og eru nauðsynlegir til að auka þekju mesh-netsins. Ekki nota Router á handhæga hnúta sem keyra á rafhlöðu.
+- **Router Late** — Innviðahnútur sem endursendir pakka alltaf einu sinni en aðeins eftir að allar aðrar leiðingarstillingar hafa fengið sína röð. Veitir viðbótarþekju fyrir staðbundna hópa án þess að keppa við aðalrouterana.
+- **Client Base** — Meðhöndlar umferð til/frá uppáhaldshnútum þínum með Router Late forgangi (svo skilaboðin fái aukna þekju við endursendingu) en annað sem Client.
+- **Client Mute** — Þú vilt taka á móti umferð mesh-netsins en ekki leggja til við endursendingu. Gagnlegt fyrir hnúta sem eingöngu fylgjast með eða til að draga úr álagi á þéttbýlum svæðum.
+- **Tracker** — Hnútur án eftirlits sem hefur þann eina tilgang að senda út GPS-staðsetningu sína (til dæmis farartæki, gæludýr eða eign). Sefur á milli sendinga til að spara rafhlöðu.
+- **Sensor** — Hnútur án eftirlits sem skilar umhverfismælingum (hitastig, raka, loftgæðum). Svipuð orkunotkun og Tracker.
+- **TAK / TAK Tracker** — Aðeins þörf ef unnið er með ATAK/WinTAK kerfum. Sjá [TAK-samþætting](tak) til að fá nánari upplýsingar.
 
-## Sharing a contact
+> 💡 **Ábending:** Mesh-netið virkar best þegar flestir hnútar eru **Client** eða **Router**. Of margir Client Mute hnútar draga úr seiglu netsins; of margir Routerar á þéttu svæði geta valdið álagi. Gróf þumalputtaregla: einn Router fyrir hverja 5–10 Client á þínu svæði.
 
-On a node's detail screen, tap **Share Contact** to produce a link and a QR code for that node. From the same dialog, **Share link** opens the Android share sheet with the QR code attached as an image, so the person you send it to can scan it from another screen (on desktop, **Save QR code** saves the code as a PNG instead), **Write to NFC tag** saves it to a writable NFC tag, and **Copy** puts it on the clipboard. While that dialog is open and in front of you, the phone also offers the same link to any NFC reader, so someone can take the contact by tapping their phone against yours with no tag involved.
+### Öryggisvísar
 
-Sharing your own contact this way marks it as verified in person, so whoever imports it sees the **Verified contact** icon rather than the signed one. Relaying someone else's contact passes on only what your app had already recorded about them.
+Hver hnútur ber eitt öryggistákn við hliðina á nafni sínu á hnútalistanum. Ýttu á það til að lesa hvað það merkir, og veldu **Sýna allar merkingar** í þeim glugga til að fá alla skýringuna. Nánari upplýsingaskjárinn sýnir sama ástand með orðum, sem línu **Öryggi** sem opnar sama glugga.
 
-### Printing a name tag
+| Tákn | Merking | Sýnt fyrir |
+|------|---------|------------|
+| Manneskja með gátað skjöld (grænt) | **Staðfestur tengiliður** — þú staðfestir lykil þessa hnúts persónulega með því að skiptast á QR-kóðum tengiliða, þannig að auðkenni hans er staðfest. Sterkasta traustið sem listinn sýnir. Þinn eigin tengdi hnútur ber það líka | Hvaða útgáfu fastbúnaðar sem er |
+| Hnútatákn með gátaðan skjöld (grænt) | **Undirritaður hnútur** — þessi hnútur undirritar útsendingar sínar með auðkennislykli sínum, þannig að auðkenni hans er samkvæmt yfir tíma, en þú hefur ekki staðfest hann persónulega. Á fastbúnaði 2.8 birtist táknið út frá útgáfunni einni saman, áður en nokkur undirrituð útsending hefur heyrst | Fastbúnaður 2.8 eða nýrri, og hver hnútur sem undirrituð útsending hans hefur verið staðfest af hnútnum þínum |
+| 🔒 Lokaður lás (grænt) | **Almenn lykilsdulkóðun**: almennur lykill er til og passar, þannig að beinu skilaboðin til þessa hnúts eru dulkóðuð, nema þinn eigin hnútur sé með leyfi | Fastbúnaður eldri en 2.8, eða engin útgáfa tilkynnt |
+| 🔓 Opinn lás (gult) | **Enginn almennur lykill**: enginn almennur lykill hefur borist fyrir þennan hnút, svo ekki er hægt að senda honum bein skilaboð nema þinn eigin hnútur sé með leyfi. Notaðu **Biðja um notandaupplýsingar** á síðu hnútsins til að biðja um einn | Fastbúnaður eldri en 2.8, eða engin útgáfa tilkynnt |
+| Yfirstrikaður lykill (rautt) | **Misræmi almennra lykla** — annar lykill barst fyrir þennan hnút eftir að einn var vistaður. Athugaðu málið áður en þú treystir | Hvaða útgáfu fastbúnaðar sem er |
 
-On an Android phone with Bluetooth, **Print label** in the same dialog prints the contact as a name tag on a Niimbot D110 label printer loaded with 12 mm die-cut labels, or on a Niimbot B1 loaded with 50 mm wide die-cut labels. The tag carries the contact's QR code, its short and long name, and its node ID. On a D110, a short name that is a single emoji sits on the right like a pin, and the long name becomes the big line.
+Sérhver hnútur á fastbúnaði 2.8 eða nýrri undirritar útsendingar sínar, þannig að á þeim fastbúnaði er undirritaða ástandið grunnlínan og læsin eru ekki sýnd.
 
-The print sheet shows the label as it will print. Pick **Label length** to match the roll: 30 mm or 40 mm on a D110, where a 40 mm label adds a header band, and 30 mm, 50 mm round or 80 mm on a B1. A B1 prints a card with a header band across the top, the names and node ID on the left and the QR code on the right; the 80 mm card is the same one, larger. A round label has the band across its top, the short name over the QR code, and the long name and node ID under it. The sheet lays the label out for the D110 until a B1 has been connected, and from then on for the printer used last. Turn the printer on, close the Niimbot app if it is open, and tap the printer when it appears under **Printer**, then tap **Print**. The app remembers the length and the printer, and connects to that printer again the next time it is on and the sheet is open. The printer has its own Bluetooth connection, so your node stays connected.
+Bein skilaboð nota lykilsdulkóðun með almennum lykli, þannig að hnúturinn þinn þarf almennan lykil hins hnútsins áður en hann getur sent slík skilaboð. Hann neitar sendingunni í stað þess að falla aftur á rásardulkóðun. Hnútur með leyfi (Ham) þarf engan lykil: hann dulkóðar aldrei, þannig að bein skilaboð hans fara ódulkóðuð, og aðeins hnútur með leyfi tekur við þeim. Lyklar berast innan upplýsinga hnútsins, og þess vegna losnar opni lásinn yfirleitt af sjálfu sér þegar heyrist almennilega frá þeim hnúti.
 
-A long name that would make the QR code too dense to scan is shortened inside the code only, not on the label. A name too long to fit the label is cut with an ellipsis (…). When the printer stops, the sheet says why, such as an open cover or no labels.
+Misræmi skiptir aldrei út lyklinum sem þú átt þegar. Appið heldur fyrsta lyklinum sem var skráður og hafnar þeim nýja, eins og fastbúnaðurinn gerir, þannig að villandi eða óvinveitt upplýsingar hnúts geta ekki þagnarlega rofið dulkóðuð skilaboð til tengiliðar. Upplýsingasíða hnútsins sýnir báða lykla, **Almennur lykill á skrá** og **Nýr almennur lykill**; haltu inni hvorum sem er til að afrita hann.
 
-To add someone else's contact, use the import button on the node list and choose **Scan Shared Contact QR Code**, **Scan Shared Contact NFC**, or **Input Shared Contact URL**. The app asks you to confirm with **Import Shared Contact?**, and warns you when the contact is one you already have.
+Á fastbúnaði 2.8 er hnútanúmerið leitt af almenna lyklinum, en lykill sem gefur valið númer er auðvelt að búa til, þannig að samsvarandi númer sannar ekkert. Þegar báðir lyklar gefa hnútanúmerið segir viðvörunin það.
 
-## Display names
+Berðu báða lyklana saman við eigandann áður en þú treystir öðrum hvorum. Fyrst þegar eigandinn staðfestir nýja lykilinn, til dæmis eftir endurstillingu hnúts á fastbúnaði eldri en 2.8, haltu inni hnútnum á meðan þú ert tengd(ur) við tækið þitt, veldu **Fjarlægja** og láttu hnútana tvo skiptast á lyklum aftur. Ef þú fjarlægir hann fyrr treystir hnúturinn þinn þeim lykli sem hann heyrir fyrst, sem gæti ekki verið lykill eigandans.
 
-You can give any node a local display name that replaces its long name in the node list, node details, messages, notifications, maps and the node tracker widget. Set it from the node's long-press menu (**Set display name**) or from the **Display name** card in node details. Saving an empty name clears it. Names are limited to 36 bytes of UTF-8, the same limit as the Apple app.
+## Flýtiaðgerðir
 
-The avatar always shows the node's broadcast short name. While a display name is set, node details shows the node's broadcast long name in a **Long Name** row under the name, so the real name stays readable.
+Af hnútalistanum getur þú:
+- **Ýtt** á hnút til að sjá upplýsingasíðu hans
+- **Haldið inni** fyrir flýtiaðgerðir:
+  - **Skilaboð**, til að opna bein skilaboð
+  - **Stilla birtingarnafn**, til að gefa hnútnum [staðbundið nafn](#display-names)
+  - **Bæta í uppáhald** eða **Fjarlægja úr uppáhaldi**
+  - **Þagga tilkynningar** eða **Hætta þöggun**, sem birtist aðeins þegar hnútur þinn hefur tilkynnt fastbúnað 2.7.18 eða nýrri
+  - **Rekja leið**, sem sýnir **Rekja leið eftir** *N* **s** og er óvirkt í 10 sekúndur eftir hverja beiðni um rakningu leiðar
+  - **Opna áttavita**, fyrir hnút með staðsetningu
+  - **Opna mesh-sýn**, fyrir hnút með staðsetningu í síma sem styður [AR mesh-sýn](map-and-waypoints#ar-mesh-view)
+  - **Hunsa** eða **Fjarlægja úr hunsuðum**
+  - **Fjarlægja**
 
-Display names are stored only on this device. They are never sent over the mesh or handed to another app, so QR codes, contact sharing, opening a position in a maps app, and the message, node database and GPX exports all use the node's real name. App backups do include display names, the same as notes. Removing a node also removes its display name.
+Meðan hnútur er hunsaður eru aðgerðirnar uppáhald, skilaboð, rekja leið og fjarlægja óvirkar.
 
-Your own node can have a display name too, from its **Display name** card. The **Edit name** item in your own node's long-press menu does something different: it changes the name your node broadcasts to everyone.
+Ef þú heldur inni **þínum eigin hnúti** færð þú þess í stað sérvalmynd með aðeins þessum aðgerðum, og hver þeirra birtist aðeins meðan hnúturinn er tengdur:
 
-## Filtering & sorting
+- **Uppfæra stöðu** opnar skjá Notandastillinga með bendilinn þegar í reitnum Staðastexti. Það krefst fastbúnaðar 2.7.20 eða nýrri með Status Message einingunni með. Sjá [Stillingar — Tæki og notandi](settings-radio-user) fyrir reitinn sjálfan.
+- **Breyta nafni** opnar [Stillingar — Tæki og notandi](settings-radio-user), þar sem þú breytir nafninu sem hnúturinn þinn sendir öllum.
+- **Deila tengilið** opnar [tengiliðagluggann](#sharing-a-contact), á fastbúnaði 2.6.8 eða nýrri.
 
-### Text search
+## Að deila tengilið
 
-Type in the **Filter** field to filter nodes by long name, short name, node ID (in hex or decimal), or status message. The list updates as you type, and the line above the field counts the nodes online, shown, and in total.
+Á upplýsingaskjá hnúts skaltu ýta á **Deila tengilið** til að búa til tengil og QR-kóða fyrir hnútinn. Úr sama glugga opnar **Deila tengli** deilingarvalmynd Android með QR-kóðanum sem mynd, svo sá sem þú sendir hana til geti skannað hana úr öðru tæki (á tölvu vistar **Vista QR-kóða** kóðann sem PNG í staðinn), **Skrifa á NFC-merki** vistar hann á skrifanlegt NFC-merki, og **Afrita** setur hann á klippiborðið. Meðan þessi gluggi er opinn og fyrir framan þig býður síminn líka sama tengil hvaða NFC-lesara sem er, þannig að einhver getur tekið tengiliðinn með því að leggja síma sinn að þínum án nokkurs merkis.
 
-### Filter toggles
+Ef þú deilir þínum eigin tengilið á þennan hátt er hann merktur sem persónulega staðfestur, þannig að sá sem flytur hann inn sér táknið **Staðfestur tengiliður** en ekki undirritaða táknið. Þegar þú deilir tengilið annars manns berst aðeins það sem appið þitt hafði þegar skráð um hann.
 
-The sort button at the end of the search field opens a menu with the sort options under **Sort by** and these toggles under **Filter by**.
+### Prentun nafnmiða
 
-| Filter                      | Lýsing                                                                                                                                                                                                                                                                                                                                         |
-| --------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Hide offline nodes**      | Show only nodes heard within the last 2 hours                                                                                                                                                                                                                                                                                                  |
-| **Only show direct nodes**  | Show only nodes your node heard directly over LoRa, with no relay in between. Nodes heard over MQTT are left out                                                                                                                                                                                                               |
-| **Include unknown**         | Show nodes that haven't sent user info yet. **On by default**, so a node heard before its info arrives stays visible; these carry a badge marking them incomplete, and can't be direct messaged until their user info brings a public key, unless your own node is licensed, and then only a licensed node accepts the message |
-| **Exclude infrastructure**  | Hide infrastructure-role nodes (Router, Router Late, Client Base, and legacy Repeater nodes) and any node that can't be messaged, whatever its role                                                                                                                                                                         |
-| **Exclude MQTT**            | Hide nodes heard only via MQTT internet bridge                                                                                                                                                                                                                                                                                                 |
-| **Hide unheard nodes**      | Hide nodes your own node hasn't heard since its LoRa settings changed. Off by default, and it does nothing unless your node runs firmware 2.8.1 or newer                                                                                                                                       |
-| **Signed only**             | Show only nodes whose signed broadcasts your node has actually heard and verified. Stricter than the icon: a node on 2.8 shows as signed by its firmware version before any signed broadcast arrives, and a contact verified in person on older firmware isn't signed at all                   |
-| **Encrypted only**          | Show nodes with a matching public key on file, the key an encrypted direct message needs. A node with a key mismatch is excluded                                                                                                                                                                                               |
-| **Only show ignored Nodes** | Replace the list with the nodes you have ignored. Every other node is hidden while this is on, and a banner appears at the top of the list to take you back                                                                                                                                                                    |
+Á Android-síma með Bluetooth prentar **Prenta merkimiða** í sama glugga tengiliðinn sem nafnmiða á Niimbot D110 merkimiðaprentara með 12 mm sniðmerkimiðum, eða á Niimbot B1 með 50 mm breiðum sniðmerkimiðum. Miðinn ber QR-kóða tengiliðarins, stutt og langt nafn hans og hnútaauðkenni hans. Á D110 situr stutt nafn sem er eitt emoji hægra megin eins og nál, og langa nafnið verður stóra línan.
 
-### Nodes not heard on your current Settings
+Prentarkið sýnir merkimiðann eins og hann verður prentaður. Veldu **Lengd merkimiða** til að passa við rúlluna: 30 mm eða 40 mm á D110, þar sem 40 mm merkimiði bætir við hausbandi, og 30 mm, 50 mm hringlaga eða 80 mm á B1. B1 prentar kort með hausbandi efst, nöfnin og hnútaauðkennið vinstra megin og QR-kóðann hægra megin; 80 mm kortið er það sama, bara stærra. Hringlaga merkimiði er með bandið efst, stutta nafnið fyrir ofan QR-kóðann og langa nafnið og hnútaauðkennið undir honum. Prentarkið raðar merkimiðanum fyrir D110 þar til B1 hefur verið tengdur, og frá þeim tíma fyrir síðast notaða prentarann. Kveiktu á prentaranum, lokaðu Niimbot appinu ef það er opið, og ýttu á prentarann þegar hann birtist undir **Prentari**, og síðan á **Prenta**. Appið man lengdina og prentarann, og tengist aftur við þann prentara næst þegar hann er kveiktur og prentarkið er opið. Prentarinn er með sína eigin Bluetooth-tengingu, þannig að hnúturinn þinn helst tengdur.
 
-When your node's LoRa settings change — a different preset, region or frequency slot — nodes heard
-under the old settings are still in the list but can no longer be reached. On firmware 2.8.1 or
-newer, the app marks them with an orange last-heard time and a crossed-out signal icon, and shows a
-banner at the top of the list: **N nodes not heard on your current LoRa settings**. The count leaves
-out your favorites, your own node, and nodes heard only over MQTT.
+Langt nafn sem myndi gera QR-kóðann of þéttan til að hægt sé að skanna hann er stytt inni í kóðanum einum, ekki á merkimiðanum sjálfum. Nafn sem er of langt til að passa á merkimiðann er skorið með þremur punktum (…). Þegar prentarinn stöðvast segir prentarkið ástæðuna, til dæmis opið lok eða engir merkimiðar.
 
-The banner offers two actions:
+Til að bæta við tengilið annars manns skaltu nota innflutningshnappinn á hnútalistanum og velja **Skanna QR-kóða deilds tengiliðar**, **Skanna deilt tengilið með NFC** eða **Setja inn slóð deilds tengiliðar**. Appið biður þig að staðfesta með **Flytja inn deildan tengilið?**, og varar þig við þegar tengiliðurinn er þegar til hjá þér.
 
-- **Keep** dismisses the banner and leaves every node in place. The app remembers the choice for
-  each of those nodes, so the banner returns only for nodes you haven't kept. A kept node that your
-  node hears again is forgotten, and is counted again after a later settings change.
-- **Remove** asks you to confirm, then deletes every node the banner counted.
+## Birtingarnöfn
 
-**Remove** is a bulk delete and there is no undo, so use **Keep** if you expect to switch back to
-the old settings. Removed nodes reappear if your node hears them again.
+Þú getur gefið hvaða hnúti sem er staðbundið birtingarnafn sem kemur í stað langa nafnsins á hnútalistanum, upplýsingum hnúta, skilaboðum, tilkynningum, kortum og græjunni fyrir rakningu hnúta. Stilltu það úr valmynd hnútsins sem opnast við langa ýtingu (**Stilla birtingarnafn**) eða úr kortinu **Birtingarnafn** í upplýsingum hnúta. Ef þú vistar tómt nafn er það hreinsað. Nöfn eru takmörkuð við 36 bæti af UTF-8, sama mörk og í Apple-appinu.
 
-The **Hide unheard nodes** filter does the same hiding without deleting anything.
+Auðkennismyndin sýnir alltaf stutta nafn hnútsins eins og það er sent út. Meðan birtingarnafn er stillt sýna upplýsingar hnúts langa nafnið eins og það er sent út í línunni **Langt nafn** undir nafninu, svo raunverulega nafnið sé áfram læsilegt.
 
-### Sort options
+Birtingarnöfn eru aðeins geymd í þessu tæki. Þau eru aldrei send yfir mesh-netið né afhent öðru forriti, þannig að QR-kóðar, deiling tengiliða, opnun staðsetningar í kortaforriti og útflutningur skilaboða, gagnagrunns hnúta og GPX nota allir raunverulega nafn hnútsins. Öryggisafrit forritsins innihalda birtingarnöfn, eins og glósur. Ef þú fjarlægir hnút fjarlægist birtingarnafn hans líka.
 
-| Sort                                          | Lýsing                                                             |
-| --------------------------------------------- | ------------------------------------------------------------------ |
-| **Last heard**                                | Most recently heard nodes first                                    |
-| **A-Z**                                       | Sorted by node long name                                           |
-| **Distance**                                  | Nearest nodes first (requires position sharing) |
-| **Hops away**                                 | Fewest relay hops first                                            |
-| **Channel**                                   | Grouped by channel index                                           |
-| **via MQTT**                                  | Grouped by MQTT vs. node-heard                     |
-| **via Favorite** (default) | Favorited nodes first, then the rest                               |
+Þinn eigin hnútur getur líka haft birtingarnafn, af kortinu **Birtingarnafn**. Atriðið **Breyta nafni** í langri ýtingarvalmynd þíns eigin hnúts gerir hins vegar annað: það breytir nafninu sem hnúturinn þinn sendir öllum.
 
-## Nodes per hop
+## Sía og raða
 
-Tap the hop-histogram icon in the node list's app bar to open **Nodes per Hop**, a bar chart of how many nodes sit at each hop distance (0 = direct, 1 = one relay away, and so on). Filter the chart to a last-heard window — **All**, **1 Hour**, **8 Hours** or **24H** — to compare the last hour with a longer period and gauge how busy and spread out your local mesh is.
+### Textaleit
 
-## Node detail
+Skrifaðu í reitinn **Sía** til að sía hnúta eftir löngu nafni, stuttu nafni, hnútaauðkenni (í hex eða aukastöfum) eða stöðutexta. Listinn uppfærist meðan þú skrifar, og línan fyrir ofan reitinn telur hnúta á netinu, þá sem sýndir eru og alla.
 
-Tapping a node opens the detail view with comprehensive information. See [Node Metrics](node-metrics) for full details on metrics and telemetry.
+### Síurofar
 
-Signal quality is rated against your radio's demodulation floor: its modem preset's, or its spreading factor's on custom LoRa settings. The same SNR can be good on a long-range preset and poor on a faster one. Traceroute and neighbor-info SNR colors use that floor too. RSSI text has its own strength colors; it affects the quality rating only when a noise-floor reading is also available.
+Raðahnappurinn við enda leitarreitsins opnar valmynd með raðavalkostunum undir **Raða eftir** og þessum rofum undir **Sía eftir**.
 
-The Details card carries the node's short name, role, status message, IDs, last heard time, hops away, uptime, SNR and RSSI, the transport it was last heard over, its **Security** state, and its public key:
+| Sía | Lýsing |
+|-----|--------|
+| **Fela hnúta utan nets** | Sýna aðeins hnúta sem heyrðust innan síðustu 2 klukkustunda |
+| **Sýna aðeins beina hnúta** | Sýna aðeins hnúta sem hnúturinn þinn heyrði beint yfir LoRa, án endurvarpa á milli. Hnútar sem heyrðust yfir MQTT eru sleppt |
+| **Hafa með óþekkta** | Sýna hnúta sem hafa ekki sent notandaupplýsingar enn. **Kveikt sjálfgefið**, svo hnútur sem heyrðist áður en upplýsingarnar bárust sé áfram sýnilegur; þeir bera merki sem gefur til kynna að þeir séu ófullkomnir, og ekki er hægt að senda þeim bein skilaboð fyrr en notandaupplýsingar þeirra koma með almennan lykil, nema þinn eigin hnútur sé með leyfi, og þá tekur aðeins hnútur með leyfi við skilaboðunum |
+| **Útiloka innviði** | Fela innviðahnúta með hlutverk (Router, Router Late, Client Base og eldri Repeater-hnúta) og alla hnúta sem ekki er hægt að senda skilaboð til, hvaða hlutverk sem þeir hafa |
+| **Útiloka MQTT** | Fela hnúta sem aðeins heyrðust um MQTT-netbrúna |
+| **Fela hnúta sem ekki hafa heyrst** | Fela hnúta sem hnúturinn þinn hefur ekki heyrt síðan LoRa-stillingar hans breyttust. Slökkt sjálfgefið, og gerir ekkert nema hnúturinn þinn keyri fastbúnað 2.8.1 eða nýrri |
+| **Aðeins undirritaðir** | Sýna aðeins hnúta sem undirrituð útsending þeirra hefur raunverulega heyrst og verið staðfest af hnútnum þínum. Strangari en táknið: hnútur á 2.8 birtist sem undirritaður út frá útgáfu fastbúnaðar áður en undirrituð útsending berst, og tengiliður sem staðfestur var persónulega á eldri fastbúnaði er alls ekki undirritaður |
+| **Aðeins dulkóðaðir** | Sýna hnúta með samsvarandi almennan lykil á skrá, lykilinn sem dulkóðuð bein skilaboð þurfa. Hnútur með misræmi lykla er útilokaður |
+| **Sýna aðeins hunsaða hnúta** | Skipta listanum út fyrir hnútana sem þú hefur hunsað. Allir aðrir hnútar eru faldir meðan þetta er á, og borði birtist efst á listanum til að fara til baka |
 
-![Node detail section](../../assets/screenshots/nodes_detail_section.png)
+### Hnútar sem ekki hafa heyrst á núverandi stillingum þínum
 
-Inline status indicators show key metrics at a glance:
+Þegar LoRa-stillingar hnútsins þíns breytast — önnur forstilling, svæði eða tíðnirauf — eru hnútar sem heyrðust undir gömlu stillingunum
+enn á listanum en ekki er lengur hægt að ná í þá. Á fastbúnaði 2.8.1 eða nýrri merkir appið þá með appelsínugulum tíma „síðast heyrt“
+og yfirstrikuðu merkistákni, og sýnir borða
+efst á listanum: **N hnútar ekki heyrðir á núverandi LoRa-stillingum þínum**.
+Talan sleppir uppáhaldshnútunum þínum, þínum eigin hnút og hnútum sem aðeins heyrðust yfir MQTT.
 
-| Indicator      | Screenshot                                                    |
-| -------------- | ------------------------------------------------------------- |
-| Signal quality | ![Signal](../../assets/screenshots/nodes_signal_info.png)     |
-| Battery level  | ![Battery](../../assets/screenshots/nodes_battery_info.png)   |
-| Hop count      | ![Hops](../../assets/screenshots/nodes_hops_info.png)         |
-| Last heard     | ![Last heard](../../assets/screenshots/nodes_last_heard.png)  |
-| Distance       | ![Distance](../../assets/screenshots/nodes_distance_info.png) |
+Borðinn býður upp á tvær aðgerðir:
 
-### Hardware support status
+- **Halda** lokar borðanum og skilur alla hnúta eftir á sínum stað. Appið man valið fyrir hvern þessara hnúta, þannig að borðinn kemur
+  aðeins aftur fyrir hnúta sem þú hefur ekki haldið eftir. Hnútur sem þú hefur haldið eftir og hnúturinn þinn
+  heyrir aftur er gleymdur, og er talinn aftur eftir síðari breytingu á stillingum.
+- **Fjarlægja** biður þig um staðfestingu, og eyðir síðan öllum hnútunum sem borðinn taldi.
 
-When a node's hardware is recognized, the detail view names the device and marks its support status, taken from the MT_SW device registry rather than the app:
+**Fjarlægja** er fjöldaeyðing og ekki er hægt að afturkalla hana, svo notaðu **Halda** ef þú býst við að skipta aftur yfir í gömlu stillingarnar.
+Fjarlægðir hnútar birtast aftur ef hnúturinn þinn heyrir í þeim aftur.
 
-| Mark                                 | Meaning                                                                                                                                         |
-| ------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| Rosette (green)   | **Supported** — hardware the MT_SW project actively supports                                                                               |
-| Wrench (sky blue) | **Independent maker hardware** — built and tested by an independent maker, shown as its own rung whether or not the project has promoted it yet |
-| Unverified (red)  | **Supported by the community** — hardware the project does not actively support, including legacy boards                                 |
+Rofinn **Fela hnúta sem ekki hafa heyrst** gerir sömu felingu án þess að eyða neinu.
 
-The label always accompanies the mark, so the status is never conveyed by color alone.
+### Raðarvalkostir
 
-### 3D device model
+| Röð | Lýsing |
+|-----|--------|
+| **Síðast heyrt** | Nýlega heyrðir hnútar fyrst |
+| **A-Ö** | Raðað eftir löngu nafni hnúts |
+| **Fjarlægð** | Næstu hnútar fyrst (krefst deilingar staðsetningar) |
+| **Stökk í burtu** | Fæstir endurvarpastökk fyrst |
+| **Rás** | Raðað eftir vísitölu rásar |
+| **um MQTT** | Raðað eftir MQTT og hnúturinn heyrðist |
+| **um uppáhald** (sjálfgefið) | Uppáhaldshnútar fyrst, svo hinir |
 
-When the Meshtastic web flasher has a 3D model of the node's hardware, the device picture on the detail screen carries a 3D badge. Tap it to open the model full screen, where a drag turns it. On Google Play builds, **View in your space** places the model on a real surface at real size through ARCore, and on Android 10 and later the shutter button saves the view to Pictures/MT_SW. FOSS and desktop builds show the model without the AR view.
+## Hnútar eftir stökki
 
-The banana button (**Banana for scale**) stands a real-size banana beside the device, in the model viewer and in the AR view. The banana is 185 mm (7.3 in) tall, so it shows how big the device is. It is off each time you open the model.
+Ýttu á súlurittstáknið fyrir stökk í efri stiku hnútalistans til að opna **Hnútar eftir stökki**, súluríti yfir hversu margir hnútar eru á hverri fjarlægð í stökkum (0 = beint, 1 = einn endurvarpi í burtu, og svo framvegis). Síaðu ritið við tímabil síðast heyrt — **Allt**, **1 klukkustund**, **8 klukkustundir** eða **24 klst** — til að bera síðustu klukkustundina saman við lengra tímabil og meta hversu annasamt og dreift staðbundna mesh-netið þitt er.
 
-On an Android XR headset, the Google Play build's **View in your space** stands the model in the room beside the app, at real size. The banana comes with it when it is on. Pinch and drag the model to move it.
+## Upplýsingar um hnút
 
-On Android, the model of the node you are connected to shows that node's live screen on its display, in the model viewer, in the AR view and on an Android XR headset. It is the same picture as the [Mirror](debug-logs#mirror) tab, so it needs the same firmware.
+Ef þú ýtir á hnút opnast nákvæm sýn með ítarlegum upplýsingum. Sjá [Mælikvarðar hnúta](node-metrics) fyrir allar nánari upplýsingar um mælikvarða og fjarmælingar.
 
-### Device links ("I want one")
+Gæði merkis eru metin út frá mótaldsforstillingunni þinni. Sama SNR getur verið gott á forstillingu með langdrægni og slæmt á hraðari forstillingu. SNR-litir rakningar leiðar og upplýsinga um nágranna nota þá forstillingu líka. RSSI-texti hefur sína eigin styrkliti; hann hefur aðeins áhrif á gæðamatið þegar hávaðagólfsmæling er einnig til staðar.
 
-When a node's hardware is recognized, the detail view shows a collapsible **"I want one"** section linking to places to buy or learn more about that device: the vendor's product page, product variants, and regional marketplace listings (such as AliExpress, Amazon, and supported retailers), filtered to your country. Each link opens through the `msh.to` redirect service. Devices with no matching links don't show the section.
+Kortið Upplýsingar ber stutt nafn hnútsins, hlutverk, stöðutexta, auðkenni, tímann síðast heyrt, stökk í burtu, keyrslutíma, SNR og RSSI, flutningsleiðina sem hann heyrðist síðast um, stöðu sína **Öryggi** og almenna lykil sinn:
 
-A full, browsable directory of every link is also available at **Settings → Device Links**. The item is hidden while you have Settings open for a remote node.
+![Hluti upplýsinga um hnút](../../assets/screenshots/nodes_detail_section.png)
 
-Some of these are affiliate links. Both places say so above the links: product links may be affiliate links, and purchases may earn Meshtastic a commission.
+Innbyggðir stöðuvísar sýna helstu mælikvarða í fljótu bragði:
 
-### Remote shell
+| Vísir | Skjámynd |
+|-----------|------------|
+| Gæði merkis | ![Merki](../../assets/screenshots/nodes_signal_info.png) |
+| Hleðslustig rafhlöðu | ![Rafhlaða](../../assets/screenshots/nodes_battery_info.png) |
+| Fjöldi stökka | ![Stökk](../../assets/screenshots/nodes_hops_info.png) |
+| Síðast heyrt | ![Síðast heyrt](../../assets/screenshots/nodes_last_heard.png) |
+| Fjarlægð | ![Fjarlægð](../../assets/screenshots/nodes_distance_info.png) |
 
-**Open terminal**, in the node's **Administration** card, opens a shell on a Linux node running `meshtasticd` 2.8.2 or later, carried over the mesh. The node accepts it only from a node whose public key is in its **Security → Admin key** list, the same list remote administration uses. The shell is off unless the node's operator turns it on, with `DMShell: true` under `Security` in its `config.yaml`. The app starts that admin session first if there isn't one, and the card's title shows whether it is active. The row can appear on any `meshtasticd` node before the app knows its firmware version; an older node refuses the shell when it opens. The terminal takes the whole window. If the node never answers, the screen says so after a minute; a node with the shell off answers nothing.
+### Staða stuðnings við vélbúnað
 
-The mesh carries a few hundred bytes a second, and the terminal is built around that:
+Þegar vélbúnaður hnúts er þekktur nefnir upplýsingasýnin tækið og merkir stöðu stuðningsins, tekna úr tækjaskrá upprunalega verkefnisins en ekki úr appinu:
 
-- Once the node has echoed the first character of a line, what you type appears **underlined** at the cursor until the node echoes it back. At a prompt that doesn't echo, such as a password, nothing you type is shown; in line mode the command box masks its text and keeps it out of history.
-- The subtitle shows the measured round trip. When the node stops answering, a line at the top of the terminal says how long ago it was last heard.
-- The two rows of extra keys give **ESC**, **TAB**, arrows, **HOME**, **END**, **PGUP** and **PGDN**. **CTRL** and **ALT** are sticky: tap once to apply to the next key, twice to lock, a third time to release. **CTRL** then **c** interrupts a running command. A hardware keyboard's Ctrl and Alt work as usual.
-- **Line mode**, in the **⋮** menu, gives you a command box: each command goes out in one transmission, **↑** and **↓** recall earlier commands without asking the node, and chips offer common commands for a `meshtasticd` host. It is the cheapest way to use the shell on a busy mesh.
-- The **⋮** menu also pastes from the clipboard and changes the text size.
+| Merki | Merking |
+| --- | --- |
+| Rósetta (grænt) | **Stutt** — vélbúnaður sem upprunalega verkefnið styður virkt |
+| Skiptilykill (ljósblátt) | **Óháður vélbúnaður framleiðanda** — smíðaður og prófaður af óháðum framleiðanda, sýndur sem sérstakt þrep hvort sem verkefnið hefur kynnt hann eða ekki |
+| Óstaðfest (rautt) | **Stutt af samfélaginu** — vélbúnaður sem verkefnið styður ekki virkt, þar á meðal eldri borð |
 
-Color, progress lines and `clear` display as they would in a desktop terminal. Full-screen programs such as `vi` or `top` redraw the whole screen for each key, which the mesh cannot carry, so the terminal shows a notice instead.
+Merkimiðinn fylgir alltaf merkinu, þannig að stöðunni er aldrei miðlað með lit einum saman.
 
-## When no nodes appear
+### 3D-líkan af tæki
 
-The list stays empty until your node hears another node.
+Þegar vefsmiðjan Meshtastic er með þrívíddarlíkan af vélbúnaði hnútsins fylgir mynd tækisins á upplýsingaskjánum 3D-merki. Ýttu á það til að opna líkanið á öllum skjánum, þar sem hægt er að snúa því með því að draga. Í Google Play útgáfum setur **Skoða í þínu rými** líkanið á raunverulegan flöt í réttri stærð í gegnum ARCore, og á Android 10 og nýrri vistar lokarahnappurinn sýnina í Pictures/MT_SW. FOSS- og skjáborðsútgáfur sýna líkanið án AR-sýnarinnar.
 
-- **No device connected** — the app isn't connected to a node. See [Connections](connections).
-- **Searching for nodes** — the node is connected and listening, but nothing has arrived yet. Check that its region and modem preset match the mesh around you, and leave **Include unknown** on so a node that hasn't yet sent its name still appears. See [Settings — Radio & User](settings-radio-user).
-- A node you expect is missing — check the filter toggles. **Only show direct nodes**, **Exclude MQTT**, and **Exclude infrastructure** each hide a whole category of node.
+Bananahnappurinn (**Banani til samanburðar**) setur banana í réttri stærð við hlið tækisins, bæði í líkanaskoðaranum og í AR-sýninni. Bananinn er 185 mm (7,3 tommur) á hæð, svo hann sýnir hversu stórt tækið er. Hann er óvirkur í hvert skipti sem þú opnar líkanið.
 
-## Related Topics
+### Tenglar á tæki („Mig langar í eitt“)
 
-- [Node Metrics](node-metrics) — detailed telemetry dashboards for each node
-- [Messages & Channels](messages-and-channels) — send a direct message to a node
-- [Map & Waypoints](map-and-waypoints) — view node positions geographically
-- [Local Mesh Discovery](discovery) — traceroute and neighbor info for topology exploration
-- [Signal Meter](signal-meter) — understand what the signal bars mean
+Þegar vélbúnaður hnúts er þekktur sýnir upplýsingasýnin fellanlegan hluta **„Mig langar í eitt“** með tenglum á staði þar sem hægt er að kaupa tækið eða fræðast meira um það: vörusíðu framleiðandans, afbrigði vörunnar og svæðisbundnar sölusíður (svo sem AliExpress, Amazon og studdir söluaðilar), síaðar eftir landinu þínu. Hver tengill opnast í gegnum endurbeiningarþjónustuna `msh.to`. Tæki án samsvarandi tengla sýna ekki hlutann.
+
+Heildarskrá yfir alla tengla sem hægt er að fletta í er einnig aðgengileg undir **Stillingar → Tenglar á tæki**. Atriðið er falið meðan þú hefur Stillingar opnar fyrir fjarhnút.
+
+Sumir þessara tengla eru samstarfstenglar. Báðir staðir segja það fyrir ofan tenglana: vöru tenglar geta verið samstarfstenglar, og kaup geta fært Meshtastic þóknun.
+
+### Fjarskel
+
+**Opna flugstöð**, á kortinu **Stjórnun** hnútsins, opnar skel á Linux-hnúti sem keyrir `meshtasticd` 2.8.2 eða nýrri, flutta yfir mesh-netið. Hnúturinn tekur aðeins við henni frá hnút sem almenni lykillinn er á listanum **Öryggi → Stjórnunarlykill**, sami listinn og fjarstjórnun notar. Skelin er óvirk nema rekstraraðili hnútsins kveiki á henni, með `DMShell: true` undir `Security` í `config.yaml` hans. Appið ræsir þá stjórnunarlotu fyrst ef hún er ekki til staðar, og titill kortsins sýnir hvort hún er virk. Röðin getur birst á hvaða `meshtasticd` hnút sem er áður en appið þekkir útgáfu fastbúnaðar hans; eldri hnútur hafnar skelinni þegar hún opnast. Flugstöðin tekur allan gluggann. Ef hnúturinn svarar aldrei segir skjárinn það eftir eina mínútu; hnútur með slökkta skel svarar engu.
+
+Mesh-netið flytur nokkur hundruð bæti á sekúndu, og flugstöðin er smíðuð með það í huga:
+
+- Þegar hnúturinn hefur endurvarpað fyrsta stafnum í línu birtist það sem þú skrifar **undirstrikað** við bendilinn þar til hnúturinn endurvarpar því. Í skipun sem endurvarpar ekki, eins og lykilorði, sést ekkert af því sem þú skrifar; í línuham felur skipanareiturinn textann og heldur honum úr sögunni.
+- Undirtitillinn sýnir mælda umferðartímann. Þegar hnúturinn hættir að svara sýnir lína efst í flugstöðinni hversu langt er síðan hann heyrðist síðast.
+- Tvær raðir aukatakka gefa **ESC**, **TAB**, örvar, **HOME**, **END**, **PGUP** og **PGDN**. **CTRL** og **ALT** eru límd: ýttu einu sinni til að beita á næsta takka, tvisvar til að læsa, og í þriðja sinn til að losa. **CTRL** og síðan **c** stöðvar skipun sem er í gangi. Ctrl og Alt á vélrænu lyklaborði virka eins og venjulega.
+- **Línuhamur**, í valmyndinni **⋮**, gefur þér skipanareit: hver skipun er send í einni sendingu, **↑** og **↓** kalla fram fyrri skipanir án þess að spyrja hnútinn, og flísar bjóða algengar skipanir fyrir `meshtasticd` hýsil. Þetta er ódýrasta leiðin til að nota skelina á annasömu mesh-neti.
+- Valmyndin **⋮** límir líka inn úr klippiborðinu og breytir textastærð.
+
+Litir, framvinduræmur og `clear` birtast eins og í venjulegri skjáborðsflugstöð. Forrit á öllum skjánum eins og `vi` eða `top` teikna allan skjáinn upp aftur við hvern takka, sem mesh-netið ber ekki, svo flugstöðin sýnir tilkynningu í staðinn.
+
+## Þegar engir hnútar birtast
+
+Listinn er tómur þar til hnúturinn þinn heyrir í öðrum hnúti.
+
+- **Ekkert tæki tengt** — appið er ekki tengt við hnút. Sjá [Tengingar](connections).
+- **Leit að hnútum** — hnúturinn er tengdur og hlustar, en ekkert hefur borist enn. Athugaðu hvort svæði hans og mótaldsforstilling passa við mesh-netið í kringum þig, og láttu **Hafa með óþekkta** vera kveikt svo hnútur sem hefur ekki enn sent nafnið sitt birtist samt. Sjá [Stillingar — Tæki og notandi](settings-radio-user).
+- Hnútur sem þú átt von á vantar — athugaðu síurofana. **Sýna aðeins beina hnúta**, **Útiloka MQTT** og **Útiloka innviði** fela hver um sig heilan flokk hnúta.
+
+## Tengd efni
+
+- [Mælikvarðar hnúta](node-metrics) — ítarleg fjarmælingamælaborð fyrir hvern hnút
+- [Skilaboð og rásir](messages-and-channels) — sendu beint skilaboð til hnúts
+- [Kort og vegpunktar](map-and-waypoints) — sjáðu staðsetningar hnúta á korti
+- [Staðbundin uppgötvun mesh-nets](discovery) — rakning leiðar og upplýsingar um nágranna til að kanna tengingar netsins
+- [Merkismælir](signal-meter) — skildu hvað merkjastikurnar þýða

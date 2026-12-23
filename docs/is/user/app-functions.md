@@ -1,9 +1,9 @@
 ---
-title: App Functions
-parent: User Guide
+title: Aðgerðir forrits
+parent: Notendahandbók
 nav_order: 19
 last_updated: 2026-10-21
-description: Expose mesh capabilities to the Android system and on-device AI assistants such as Gemini, so they can run mesh workflows without opening the app.
+description: Gerðu mesh-getu sýnilega kerfi Android og gervigreindaraðstoðarmönnum í tækinu, eins og Gemini, svo þeir geti keyrt mesh-verkferla án þess að opna forritið.
 aliases:
   - app-functions
   - system-ai
@@ -11,52 +11,52 @@ aliases:
   - assistant
 ---
 
-# App Functions
+# Aðgerðir forrits
 
-App Functions expose MT_SW capabilities to the Android system and to on-device AI assistants (such as Gemini) through the Android App Functions API. With them enabled, an assistant can discover and trigger mesh workflows for you — for example sending a message or checking your mesh status — without you opening the app. App Functions are available on **Google-flavor Android builds only**.
+Aðgerðir forrits gera getu MT_SW sýnilega kerfi Android og gervigreindaraðstoðarmönnum í tækinu (eins og Gemini) í gegnum API Android fyrir aðgerðir forrita. Þegar þær eru virkar geta aðstoðarmenn fundið og ræst mesh-verkferla fyrir þig — til dæmis að senda skilaboð eða athuga stöðu netsins þíns — án þess að þú opnir forritið. Aðgerðir forrits eru aðeins í boði í **Android-útgáfum fyrir Google**.
 
-> ℹ️ **Note:** This is separate from the in-app **Chirpy** assistant. App Functions let the _system_ AI assistant act on your mesh; Chirpy is a conversational assistant inside the MT_SW app itself.
+> ℹ️ **Athugasemd:** Þetta er aðskilið frá **Chirpy**-aðstoðarmanninum í forritinu. Aðgerðir forrits leyfa *kerfis*-gervigreindinni að starfa á netinu þínu; Chirpy er samtalsaðstoðarmaður inni í MT_SW-forritinu sjálfu.
 
-## Enabling App Functions
+## Virkja aðgerðir forrits
 
-Control App Functions from **Settings → System AI**. The screen has:
+Stjórnaðu aðgerðum forrits úr **Stillingar → Kerfis-gervigreind**. Skjárinn hefur:
 
-- A **master toggle** labeled **"Allow AI access"**, with the subtitle _"Let system AI assistants (e.g. Gemini) discover and use mesh functions"_. When off, no functions are exposed to the system.
-- An **individual toggle for each function**, so you can expose only the capabilities you want.
+- **Aðalrofa** merktan **„Leyfa aðgang gervigreindar“**, með undirtitlinum *„Leyfa kerfis-gervigreindaraðstoðarmönnum (t.d. Gemini) að finna og nota mesh-aðgerðir“*. Þegar hann er slökktur eru engar aðgerðir sýndar kerfinu.
+- **Sérrofa fyrir hverja aðgerð**, svo þú getur aðeins sýnt þá getu sem þú vilt.
 
-> ⚠️ **Important:** App Functions ship switched on. On a Google-flavor build the master toggle and every individual function, **Send message** included, start enabled — so an assistant can read your mesh data and send messages to your mesh until you turn **Allow AI access** off.
+> ⚠️ **Mikilvægt:** Aðgerðir forrits eru afhentar með kveikt á þeim. Í útgáfu fyrir Google eru aðalrofinn og hver einstök aðgerð, þar með talið **Senda skilaboð**, kveikt frá upphafi — þannig að aðstoðarmaður getur lesið mesh-gögnin þín og sent skilaboð á netið þitt þar til þú slekkur á **Leyfa aðgang gervigreindar**.
 
-The functions are grouped into a **Write functions** section (functions that change something or send data to your mesh) and a **Read functions** section (functions that only return information).
+Aðgerðunum er skipt í hlutann **Skrifaaðgerðir** (aðgerðir sem breyta einhverju eða senda gögn á netið þitt) og hlutann **Lesaðgerðir** (aðgerðir sem skila aðeins upplýsingum).
 
-![App Functions screen with master and per-function toggles](../../assets/screenshots/app-functions_settings.png)
+![Skjár Aðgerða forrits með aðal- og aðgerðarrofum](../../assets/screenshots/app-functions_settings.png)
 
-The screenshot has **Send message** and **Get recent messages** switched off to illustrate per-function control; a fresh install shows every switch on.
+Skjámyndin hefur **Senda skilaboð** og **Sækja nýleg skilaboð** slökkt til að sýna stýringu fyrir hverja aðgerð; nýuppsetning sýnir alla rofa kveikta.
 
-### Write Functions
+### Skrifaaðgerðir
 
-| Function         | What it does                                                                                                                                                                                                                                |
-| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Send message** | Sends a text message to a contact (direct message) or to a channel. It refuses text over 228 bytes, and sends at most five messages a minute, so keep assistant-composed messages short. |
+| Aðgerð | Hvað hún gerir |
+|----------|--------------|
+| **Senda skilaboð** | Sendir textaskilaboð til tengiliðar (bein skilaboð) eða á rás. Hún hafnar texta yfir 228 bætum, og sendir mest fimm skilaboð á mínútu, svo haltu skilaboðum sem aðstoðarmaðurinn semur stuttum. |
 
-### Read Functions
+### Lesaðgerðir
 
-| Function                | What it returns                                                                    |
-| ----------------------- | ---------------------------------------------------------------------------------- |
-| **Get mesh status**     | Whether you're connected to a node, and how many nodes are online. |
-| **Get node list**       | The list of nodes on your mesh.                                    |
-| **Get channel info**    | Information about your channels.                                   |
-| **Get device status**   | Status of your connected node.                                     |
-| **Get node details**    | Detailed information about a specific node.                        |
-| **Get mesh metrics**    | Telemetry and metrics from your mesh.                              |
-| **Get recent messages** | Recent messages from your conversations.                           |
-| **Get unread summary**  | A summary of unread messages.                                      |
+| Aðgerð | Það sem hún skilar |
+|----------|-----------------|
+| **Sækja stöðu nets** | Hvort þú ert tengd/ur við hnút, og hversu margir hnútar eru á netinu. |
+| **Sækja hnútalista** | Listi yfir hnúta á netinu þínu. |
+| **Sækja upplýsingar um rás** | Upplýsingar um rásirnar þínar. |
+| **Sækja stöðu tækis** | Staða tengda hnútsins þíns. |
+| **Sækja upplýsingar um hnút** | Ítarlegar upplýsingar um tiltekinn hnút. |
+| **Sækja mælingar netsins** | Fjarmælingar og mælingar frá netinu þínu. |
+| **Sækja nýleg skilaboð** | Nýleg skilaboð úr samtölunum þínum. |
+| **Sækja yfirlit ólesinna** | Yfirlit yfir ólesin skilaboð. |
 
-## Privacy
+## Friðhelgi
 
-> 🔒 **Privacy:** The **Send message** function lets an assistant send messages to your mesh on your behalf, and the read functions expose node, message, and metric data to it. Because all of them start enabled, the choice you make here is what to turn off rather than what to turn on. Each function has its own toggle, and **Allow AI access** turns all of them off at once.
+> 🔒 **Friðhelgi:** Aðgerðin **Senda skilaboð** leyfir aðstoðarmanni að senda skilaboð á netið þitt fyrir þína hönd, og lesaðgerðirnar sýna honum gögn um hnúta, skilaboð og mælingar. Þar sem þær eru allar kveiktar frá upphafi er valið sem þú gerir hér það sem þú slekkur á, frekar en það sem þú kveikir á. Hver aðgerð hefur sinn rofa, og **Leyfa aðgang gervigreindar** slekkur á þeim öllum í einu.
 
-## Related Topics
+## Tengd efni
 
-- [Messages & Channels](messages-and-channels) — sending messages directly in the app
-- [Nodes](nodes) — the node list the read functions draw from
-- [Node Metrics](node-metrics) — the telemetry behind Get mesh metrics
+- [Skilaboð og rásir](messages-and-channels) — senda skilaboð beint í forritinu
+- [Hnútar](nodes) — hnútalistinn sem lesaðgerðirnar sækja úr
+- [Mælingar hnúta](node-metrics) — fjarmælingarnar á bak við Sækja mælingar netsins

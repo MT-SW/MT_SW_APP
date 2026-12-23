@@ -1,6 +1,6 @@
 ---
 title: MQTT
-parent: User Guide
+parent: Notendahandbók
 nav_order: 11
 last_updated: 2026-12-22
 description: Bridge your mesh to the internet — MQTT broker setup, encryption layers, and map reporting.
@@ -12,181 +12,179 @@ aliases:
 
 # MQTT
 
-MQTT bridges your mesh network to the internet, enabling long-range communication beyond radio range.
+MQTT tengir mesh-netið þitt við internetið og gerir langdræg samskipti mögulega umfram drægni útvarpsins.
 
-## Overview
+## Yfirlit
 
-The MQTT module connects your node to an MQTT broker, allowing:
+MQTT-einingin tengir hnútinn þinn við MQTT-miðlara, sem gerir kleift:
+- Að skilaboð nái til hnúta á ólíkum efnislegum mesh-netum í gegnum internetið
+- Samþættingu við heimilissjálfvirkni og eftirlitskerfi
+- Að birta staðsetningar hnúta á opna mesh-kortinu
+- Sérsniðnar gagnaleiðslur fyrir skráningu og viðvaranir
 
-- Messages to reach nodes on different physical meshes via the internet
-- Integration with home automation and monitoring systems
-- Publishing node positions to the public MT_SW map
-- Custom data pipelines for logging and alerting
-
-## How It Works
+## Hvernig það virkar
 
 ```text
 [Your Node] → Radio → [Gateway Node with Wi-Fi] → MQTT Broker → [Remote Gateway] → Radio → [Remote Node]
 ```
 
-A gateway node with internet access (Wi-Fi or Ethernet) publishes mesh messages to an MQTT topic. Remote gateways subscribed to the same topic inject those messages into their local mesh.
+Gátthnútur með aðgang að internetinu (Wi-Fi eða Ethernet) birtir skilaboð mesh-netsins á MQTT-efni. Fjarlægar gáttir sem gerast áskrifendur að sama efni setja þessi skilaboð inn í sitt staðbundna mesh-net.
 
-## Configuration
+## Uppsetning
 
-### Enabling MQTT
+### Að virkja MQTT
 
-1. Navigate to **Settings → Module configuration → MQTT**.
-2. Turn on **MQTT Enabled**.
-3. Configure the broker connection:
+1. Farðu í **Stillingar → Uppsetning einingar → MQTT**.
+2. Kveiktu á **MQTT Enabled**.
+3. Stilltu tenginguna við miðlarann:
 
-| Setting                 | Lýsing                                                                                                                                                      | Default                                                                                                |
-| ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
-| **Address**             | MQTT broker hostname. Empty means the public broker                                                                                         | mqtt.meshtastic.org                                                    |
-| **Username**            | Broker authentication                                                                                                                                       | meshdev                                                                                                |
-| **Password**            | Broker authentication                                                                                                                                       | large4cats                                                                                             |
-| **Encryption Enabled**  | Publish packets still encrypted with the channel key                                                                                                        | Enabled                                                                                                |
-| **JSON Output Enabled** | Shown only for a node on firmware older than 2.8, or while the setting is still on. See [Message Formats](#message-formats) | Disabled                                                                                               |
-| **TLS Enabled**         | Secure connection to broker                                                                                                                                 | Disabled                                                                                               |
-| **Root Topic**          | Base topic for messages. Letters in any script are accepted. An empty field uses the firmware default                       | `msh`, which the node rewrites to `msh/<REGION>` when you set a region while it uses the public broker |
-| **MQTT Client Proxy**   | Relay MQTT through the connected app                                                                                                                        | Disabled                                                                                               |
-| **Map Reporting**       | Report position to public map                                                                                                                               | Disabled                                                                                               |
+| Stilling | Lýsing | Sjálfgefið |
+|---------|-------------|---------|
+| **Address** | Heiti hýsils MQTT-miðlarans. Tómt þýðir opinn miðlari | mqtt.meshtastic.org |
+| **Username** | Auðkenning hjá miðlaranum | meshdev |
+| **Password** | Auðkenning hjá miðlaranum | large4cats |
+| **Encryption Enabled** | Birta pakka sem eru enn dulkóðaðir með rásarlyklinum | Enabled |
+| **JSON Output Enabled** | Birtist aðeins fyrir hnút á fastbúnaði eldri en 2.8, eða meðan stillingin er enn kveikt. Sjá [Skilaboðasnið](#message-formats) | Disabled |
+| **TLS Enabled** | Öruggt samband við miðlarann | Disabled |
+| **Root Topic** | Grunnefni fyrir skilaboð. Stafir í hvaða letri sem er eru samþykktir. Tómur reitur notar sjálfgefið gildi fastbúnaðarins | `msh`, sem hnúturinn skrifar yfir sem `msh/<REGION>` þegar þú velur svæði meðan hann notar opinn miðlara |
+| **MQTT Client Proxy** | Endurvarpa MQTT í gegnum tengda appið | Disabled |
+| **Map Reporting** | Tilkynna staðsetningu á opið kort | Disabled |
 
-A root the node would reject turns the field red and blocks **Save**: spaces or control characters, `+` or `#`, a trailing slash, two slashes in a row, or a last segment of `2`. The field takes at most 31 bytes (æ, ø and å count as two) and ignores typing past that.
+Rótarefni sem hnúturinn myndi hafna gerir reitinn rauðan og hindrar **Save**: bil eða stýristafir, `+` eða `#`, skástrik í lokin, tvö skástrik í röð, eða að síðasti hluti sé `2`. Reiturinn tekur í mesta lagi 31 bæti (æ, ø og å telja sem tveir) og hunsar innslátt umfram það.
 
-### Connection Status and Test Connection
+### Staða tengingar og prófun tengingar
 
-The top of the MQTT settings screen shows the status of the relay this app runs:
-**Connected**, **Connecting…**, **Reconnecting…**, **Disconnected**, or **Inactive**. It reads
-**Inactive** whenever the app is not relaying, which includes the normal case of a node
-reaching the broker over its own Wi-Fi or Ethernet. The node's own connection to the broker is
-not reported here.
+Efst á MQTT-stillingaskjánum birtist staða endurvarpans sem þetta app keyrir:
+**Connected**, **Connecting…**, **Reconnecting…**, **Disconnected** eða **Inactive**. Hann sýnir
+**Inactive** alltaf þegar appið endurvarpar ekki, sem nær einnig yfir venjulega tilvikið þar sem hnútur
+nær til miðlarans í gegnum eigið Wi-Fi eða Ethernet. Tenging hnútsins sjálfs við miðlarann
+birtist ekki hér.
 
-When the broker accepts the connection but refuses a subscription, the status names the refused
-topics and the broker's reason: _Connected, but the broker refused every topic_ when nothing was
-granted, or _Connected, but the broker refused_ followed by the topics when only some were. A
-broker's access-control list is the usual cause.
+Þegar miðlarinn samþykkir tenginguna en hafnar áskrift birtir stöðuna heiti hafnaðra
+efna og ástæðu miðlarans: *Connected, but the broker refused every topic* þegar ekkert var veitt, eða
+*Connected, but the broker refused* og síðan efnin þegar aðeins sum voru það. Aðgangslisti
+miðlarans er venjulega orsökin.
 
-**Test connection** probes the broker before you commit the settings to the node, and
-distinguishes the failure modes: the hostname not resolving, the TCP connection being refused,
-TLS failing, the attempt timing out, or the broker rejecting your credentials with a reason.
+**Test connection** prófar miðlarann áður en þú vistar stillingarnar á hnútinn, og greinir
+bilunarstillingarnar: að heiti hýsils leysist ekki, að TCP-tengingin sé hafnað, að TLS mistekst,
+að tilraunin rennur út á tíma, eða að miðlarinn hafnar auðkenningunni þinni með ástæðu.
 
-On desktop, a broker whose certificate comes from a private certificate authority works once that
-authority is trusted by the operating system. Restart the app after adding the authority.
+Á skjáborði virkar miðlari sem fær skírteini frá einkavottunarvaldi þegar stýrikerfið treystir því
+valdi. Endurræstu appið eftir að þú bætir valdinu við.
 
-In the web app, the browser reaches a broker only over WebSocket. With a bare broker address,
-the default `mqtt.meshtastic.org` included, **Test connection** and **Find topics near you** stop
-with "A browser reaches MQTT only over WebSocket. Set the broker address to its wss:// URL.", and
-so does the status once **MQTT Client Proxy** has the app relay; without it the status stays
-**Inactive**. This covers only what the app itself connects to; a node reaching the broker over
-its own Wi-Fi is unaffected.
+Í vefappinu nær vafrinn aðeins til miðlara um WebSocket. Með venjulegu vistfangi miðlara,
+þar með töldu `mqtt.meshtastic.org`, stöðvast **Test connection** og **Find topics near you** með
+skilaboðunum „A browser reaches MQTT only over WebSocket. Set the broker address to its wss:// URL.“,
+og það gerir staðan líka þegar **MQTT Client Proxy** lætur appið endurvarpa; án þess helst staðan
+**Inactive**. Þetta nær aðeins til þess sem appið sjálft tengist; tenging hnúts við miðlarann í gegnum
+eigið Wi-Fi hefur engin áhrif.
 
-### Find Topics Near You
+### Finndu efni nálægt þér
 
-The region topic (`msh/US`) carries every gateway in the region. **Find topics near you**, under
-the root topic field, listens to the broker for one minute and lists the narrower roots in use
-around you, with the number of nodes heard on each.
+Svæðisefnið (`msh/US`) ber allar gáttir á svæðinu. **Find topics near you**, undir reitnum
+Root Topic, hlustar á miðlarann í eina mínútu og listar þrengri rótarefnin sem eru í notkun
+í kringum þig, ásamt fjölda hnúta sem heyrst hefur í hverju þeirra.
 
-- **Near you** lists the region, then the country when the broker shows it in use (`msh/EU_868/DE`),
-  then your state or province and city, named from the node's position or, failing that, the
-  location of the phone or computer you use. Place names come from that device's geocoder where it has
-  one (Android), which may look them up online; the location itself never reaches the broker. Community roots whose names don't say where they are (`msh/US/DMV`)
-  follow when they serve your area, from a directory the app refreshes from the Meshtastic API.
-- **Active topics** lists every other root heard. Roots under your state or city come first, then
-  roots in neighboring states, then the rest.
-- **Custom topic** takes any root the node accepts: up to 31 bytes (letters like æ, ø and å take
-  two), no trailing slash, no `+` or `#`. Suggestions keep your place's own letters, so
-  a root like `msh/EU_868/NO/Østlandet` is offered and saved as written.
+- **Near you** listar svæðið, síðan landið þegar miðlarinn sýnir það í notkun (`msh/EU_868/DE`),
+  síðan fylki þitt eða hérað og borg, nefnt út frá staðsetningu hnútsins eða, ef hún finnst ekki, út frá
+  staðsetningu símans eða tölvunnar sem þú notar. Staðarheiti koma frá landfræðikóðara tækisins þar sem hann er til staðar
+  (Android), sem getur flett þeim upp á netinu; staðsetningin sjálf berst aldrei til miðlarans. Rótarefni samfélaga sem nöfnin segja ekki hvar eru (`msh/US/DMV`)
+  fylgja á eftir þegar þau þjóna þínu svæði, úr skrá sem appið uppfærir frá Meshtastic API.
+- **Active topics** listar öll önnur rótarefni sem heyrst hafa. Rætur undir fylki þínu eða borg koma fyrst,
+  síðan rætur í nágrannafylkjum, og svo hinar.
+- **Custom topic** tekur við hvaða rót sem hnúturinn samþykkir: allt að 31 bæti (stafir eins og æ, ø og å
+  telja tvo), ekkert skástrik í lokin, ekkert `+` eða `#`. Tillögurnar halda stöfum staðarins þíns, þannig að
+  rót eins og `msh/EU_868/NO/Østlandet` er boðin og vistuð eins og hún er skrifuð.
 
-The finder only subscribes and publishes nothing. Picking a topic fills in the root topic field,
-and nothing reaches the node until you save. It needs the LoRa region to be set. Without a
-location, or on desktop, it still lists the region and every root it hears.
+Leitartækið gerist aðeins áskrifandi og birtir ekkert. Þegar þú velur efni fyllist reiturinn Root Topic,
+og ekkert berst til hnútsins fyrr en þú vistar. Það krefst þess að LoRa-svæði sé stillt. Án
+staðsetningar, eða á skjáborði, listar það samt svæðið og allar rætur sem það heyrir.
 
-### MQTT Proxy in This App
+### MQTT-proxy í þessu appi
 
-If your node has no internet access of its own, it can use the app as its MQTT gateway. Turn on **MQTT Enabled** and **MQTT Client Proxy** in the module config. The app then relays MQTT traffic between the node and the broker over your phone's or computer's internet connection.
+Ef hnúturinn þinn hefur ekki eigin aðgang að internetinu getur hann notað appið sem MQTT-gátt sína. Kveiktu á **MQTT Enabled** og **MQTT Client Proxy** í einingastillingunum. Appið endurvarpar þá MQTT-umferð milli hnútsins og miðlarans í gegnum internettenginguna í símanum eða tölvunni þinni.
 
-The **MQTT proxy in this app** toggle at the top of the MQTT settings screen shows whether this relay is running and lets you cut it off (or restart it) immediately, without editing and re-saving the node's MQTT configuration. A root topic containing `+` or `#` stops the relay with **MQTT stopped: the root topic contains + or #. Remove it in MQTT settings.** Remove the character, save the MQTT settings, and turn the relay back on once the node reconnects.
+Rofinn **MQTT proxy in this app** efst á MQTT-stillingaskjánum sýnir hvort þessi endurvarpi keyrir og leyfir þér að slökkva á honum (eða endurræsa hann) strax, án þess að breyta og vista MQTT-stillingar hnútsins aftur. Rótarefni sem inniheldur `+` eða `#` stöðvar endurvarpann með skilaboðunum **MQTT stopped: the root topic contains + or #. Remove it in MQTT settings.** Fjarlægðu stafinn, vistaðu MQTT-stillingarnar og kveiktu aftur á endurvarpanum þegar hnúturinn hefur tengst aftur.
 
-### Default MT_SW Broker
+### Sjálfgefinn opinn miðlari
 
-The community maintains a public broker at `mqtt.meshtastic.org`. This is intended for general use and testing.
+Samfélagið heldur úti opnum miðlara á `mqtt.meshtastic.org`. Hann er ætlaður almennri notkun og prófunum.
 
-When this app relays MQTT for the node, connections to that broker always use TLS on port 8883 even if **TLS Enabled** is off. That upgrade is the app's own, and the switch says so. A node that reaches the broker over its own Wi-Fi or Ethernet forces nothing: it uses **TLS Enabled** as stored, so turn it on yourself or the node connects in the clear on port 1883. For any other broker the toggle decides in both cases. A port written in the address, as in `broker.example.com:8884`, is kept; without one, TLS uses port 8883 and plain connections use 1883.
+Þegar þetta app endurvarpar MQTT fyrir hnútinn fara tengingar við þann miðlara alltaf um TLS á gátt 8883, jafnvel þótt **TLS Enabled** sé slökkt. Þessi uppfærsla er á ábyrgð appsins sjálfs, og rofinn segir það. Hnútur sem nær til miðlarans í gegnum eigið Wi-Fi eða Ethernet þvingar ekkert: hann notar **TLS Enabled** eins og það er vistað, þannig að kveiktu á því sjálf(ur) annars tengist hnúturinn ódulkóðað á gátt 1883. Fyrir alla aðra miðlara ræður rofinn í báðum tilvikum. Gátt sem skrifuð er í vistfangið, eins og í `broker.example.com:8884`, helst; án hennar notar TLS gátt 8883 og venjulegar tengingar nota 1883.
 
-> 🔒 **Privacy:** Messages on the public broker are readable by anyone subscribed. Always use channel encryption for private communications.
+> 🔒 **Friðhelgi:** Skilaboð á opna miðlaranum eru læsileg hverjum þeim sem gerist áskrifandi. Notaðu alltaf rásardulkóðun fyrir einkasamskipti.
 
-### Private Broker
+### Einkamiðlari
 
-For better privacy and control, you can run your own MQTT broker:
-
-- Mosquitto (lightweight, open-source)
+Fyrir betri friðhelgi og stjórn getur þú keyrt þinn eigin MQTT-miðlara:
+- Mosquitto (léttur, opinn hugbúnaður)
 - HiveMQ
 - EMQX
 
-Configure your node to point to your private broker with appropriate credentials.
+Stilltu hnútinn þinn á að benda á einkamiðlarann þinn með viðeigandi auðkenningu.
 
-## Map Reporting
+## Kortatilkynningar
 
-When **Map Reporting** is on, your node periodically publishes a map report to the broker. The report goes out unencrypted, whatever keys your channels use, and carries your node id, long and short name, approximate location, hardware model, role, firmware version, LoRa region, modem preset, and primary channel name.
+Þegar **Map Reporting** er kveikt birtir hnúturinn þinn reglulega kortaskýrslu til miðlarans. Skýrslan fer ódulkóðuð, hvaða lykla sem rásirnar nota, og ber auðkenni hnútsins, langt og stutt nafn, áætlaða staðsetningu, vélbúnaðargerð, hlutverk, útgáfu fastbúnaðar, LoRa-svæði, mótaldsforstillingu og heiti aðalrásarinnar.
 
-Turning it on opens a consent card. Turn on **I agree.** and choose a **Map Publish Interval** of one hour or more — the screen will not save until you do. A slider, with no label of its own, sets the position precision from 12 to 15, and the app shows the resulting accuracy as a ± distance, so you can publish an approximate location rather than an exact one.
+Þegar þú kveikir á þessu opnast samþykkiskort. Kveiktu á **I agree.** og veldu **Map Publish Interval** upp á eina klukkustund eða meira — skjárinn vistar ekki fyrr en þú gerir það. Sleði, án eigin merkimiða, stillir nákvæmni staðsetningar frá 12 til 15, og appið sýnir af hvaða nákvæmni það leiðir sem fjarlægð ±, svo þú getir birt áætlaða staðsetningu í stað nákvæmrar.
 
-Reports appear at [meshmap.net](https://meshmap.net) and similar community map services.
+Skýrslur birtast á [meshmap.net](https://meshmap.net) og álíka kortaþjónustum samfélagsins.
 
-> 🔒 **Privacy:** A map report is readable by anyone subscribed to the broker. Leave **Map Reporting** off if you do not want your approximate location published.
+> 🔒 **Friðhelgi:** Kortaskýrsla er læsileg hverjum þeim sem gerist áskrifandi að miðlaranum. Láttu **Map Reporting** vera slökkt ef þú vilt ekki að áætluð staðsetning þín sé birt.
 
-## Uplink vs Downlink
+## Upptenging og niðurtenging
 
-| Direction    | Lýsing                           |
-| ------------ | -------------------------------- |
-| **Uplink**   | Messages from mesh → MQTT broker |
-| **Downlink** | Messages from MQTT broker → mesh |
+| Stefna | Lýsing |
+|-----------|-------------|
+| **Uplink** | Skilaboð frá mesh-neti → MQTT-miðlari |
+| **Downlink** | Skilaboð frá MQTT-miðlara → mesh-net |
 
-Uplink and downlink are per-channel settings, not MQTT module settings. Open **Settings → Channels**, tap the channel, and use **MQTT Uplink Enabled** and **MQTT Downlink Enabled**. Every channel you want bridged out needs uplink on, and every channel you want MQTT traffic injected into needs downlink on.
+Upptenging og niðurtenging eru stillingar fyrir hverja rás, ekki stillingar MQTT-einingarinnar. Opnaðu **Stillingar → Rásir**, ýttu á rásina og notaðu **MQTT Uplink Enabled** og **MQTT Downlink Enabled**. Sérhver rás sem þú vilt brúa út þarf upptengingu kveikta, og sérhver rás sem þú vilt að MQTT-umferð sé sett inn á þarf niðurtengingu kveikta.
 
-## Message Formats
+## Skilaboðasnið
 
-Gateways publish packets as binary MT_SW protobufs on the `/2/e/` topic, which is what node-to-node mesh bridging uses.
+Gáttir birta pakka sem tvíundar mesh-protobuf á efninu `/2/e/`, sem er það sem brú milli hnúta í mesh-netinu notar.
 
-Firmware 2.7 and older can also publish human-readable JSON on the `/2/json/` topic for consumers outside the mesh, such as dashboards and home automation, when `json_enabled` is on. Firmware 2.8 removed JSON support and ignores the field. The app shows **JSON Output Enabled** only for a node on older firmware, or while the setting is still on, and while it is on the app's own MQTT proxy also subscribes to the `/2/json/` topic and decodes those payloads.
+Fastbúnaður 2.7 og eldri getur einnig birt læsilegt JSON á efninu `/2/json/` fyrir notendur utan mesh-netsins, svo sem mælaborð og heimilissjálfvirkni, þegar `json_enabled` er kveikt. Fastbúnaður 2.8 fjarlægði JSON-stuðning og hunsar reitinn. Appið sýnir **JSON Output Enabled** aðeins fyrir hnút á eldri fastbúnaði, eða meðan stillingin er enn kveikt, og meðan hún er kveikt gerist eigin MQTT-proxy appsins einnig áskrifandi að efninu `/2/json/` og afkóðar þau gögn.
 
-## Encryption & Privacy
+## Dulkóðun og friðhelgi
 
-Understanding the layered encryption model:
+Skilningur á lagskiptu dulkóðunarlíkaninu:
 
-1. **Channel encryption** happens on the mesh _before_ MQTT. If your channel has a PSK, the MQTT payload is already encrypted — the broker and any subscribers see only the ciphertext.
-2. **Encryption Enabled** (the module setting) decides which copy of the packet the gateway publishes — it is not an extra layer. Leave it on and the broker receives the packet still encrypted with your channel key. Turn it off and the gateway publishes the decrypted packet, so anyone subscribed to the topic reads your messages in the clear. Turn it off only when you own the broker and want plain payloads for a dashboard.
-3. **TLS** encrypts the TCP connection to the broker itself, preventing network-level eavesdropping.
+1. **Rásardulkóðun** fer fram á mesh-netinu *áður en* MQTT kemur til sögunnar. Ef rásin þín er með PSK er MQTT-gagnasvæðið þegar dulkóðað — miðlarinn og allir áskrifendur sjá aðeins dulritaðan texta.
+2. **Encryption Enabled** (stillingin í einingunni) ákveður hvaða eintak pakkans gáttin birtir — það er ekki aukalag. Láttu það vera kveikt og miðlarinn fær pakkann enn dulkóðaðan með rásarlyklinum þínum. Slökktu á því og gáttin birtir afkóðaðan pakka, þannig að hver sem gerist áskrifandi að efninu les skilaboðin þín ódulkóðuð. Slökktu aðeins á því þegar þú átt miðlarann og vilt venjuleg gagnasvæði fyrir mælaborð.
+3. **TLS** dulkóðar TCP-tenginguna við miðlarann sjálfan og kemur í veg fyrir hlerun á netlagi.
 
-> 🔒 **Security:** The default public channel has a well-known key. Messages on the default channel sent via MQTT are effectively **unencrypted** — anyone can decode them. Always use a custom PSK for private communications.
+> 🔒 **Öryggi:** Opna almenna rásin hefur þekktan lykil. Skilaboð á almennu rásinni sem send eru um MQTT eru í raun **ódulkóðuð** — hver sem er getur afkóðað þau. Notaðu alltaf sérsniðinn PSK fyrir einkasamskipti.
 
-## Best Practices
+## Bestu starfshættir
 
-- Use channel-level encryption (PSK) on channels that bridge to MQTT
-- Don't enable MQTT on a node with no internet access of its own unless **MQTT Client Proxy** is on (the node queues messages it can't send and wastes memory)
-- Use a private broker for sensitive deployments
-- Be mindful of airtime when downlinking messages from busy MQTT topics — every downlinked message consumes radio airtime on your local mesh
-- Consider enabling uplink-only if you only need to monitor your mesh remotely without injecting messages back
+- Notaðu dulkóðun á rásarstigi (PSK) á rásum sem brúa yfir í MQTT
+- Ekki kveikja á MQTT á hnút án eigin aðgangs að internetinu nema **MQTT Client Proxy** sé kveikt (hnúturinn setur í biðröð skilaboð sem hann getur ekki sent og sóar minni)
+- Notaðu einkamiðlara fyrir viðkvæmar uppsetningar
+- Gættu að loftnotkun þegar þú niðurtengir skilaboð úr annasömum MQTT-efnum — sérhvert niðurtengt skilaboð notar loftíma á staðbundna mesh-netinu þínu
+- Íhugaðu að kveikja aðeins á upptengingu ef þú þarft bara að fylgjast með mesh-netinu þínu úr fjarska án þess að setja skilaboð til baka inn
 
-## Troubleshooting
+## Úrræðaleit
 
-### MQTT Not Connecting
+### MQTT tengist ekki
 
-- **Check Wi-Fi** — the gateway node must have an active internet connection (Wi-Fi or Ethernet). MQTT does not work over the LoRa radio link itself.
-- **Verify credentials** — with incorrect credentials, most brokers fail silently — double-check for trailing spaces.
-- **Firewall** — port 1883 (MQTT) or 8883 (MQTT over TLS) must be reachable. Some networks allow only web traffic (ports 80 and 443).
-- **DNS resolution** — if using a custom broker hostname, verify the node can resolve it. Try the broker's IP address directly.
+- **Athugaðu Wi-Fi** — gáttahnúturinn verður að hafa virka internettengingu (Wi-Fi eða Ethernet). MQTT virkar ekki yfir LoRa-útvarpstenginguna sjálfa.
+- **Staðfestu auðkenningu** — með röngum auðkenningargögnum mistekst flestum miðlurum þegjandi — athugaðu hvort aukabil séu í lok.
+- **Eldveggur** — gátt 1883 (MQTT) eða 8883 (MQTT yfir TLS) verður að vera aðgengileg. Sum net leyfa aðeins vefumferð (gáttir 80 og 443).
+- **DNS-uppflettingar** — ef þú notar sérsniðið heiti hýsils fyrir miðlara skaltu athuga hvort hnúturinn geti flett því upp. Prófaðu IP-vistfang miðlarans beint.
 
-### Messages Not Bridging
+### Skilaboð brúast ekki
 
-- **Check uplink/downlink settings** — if only uplink is enabled, messages flow from mesh to MQTT but not back. Enable downlink on the receiving gateway.
-- **Channel mismatch** — both gateways must share the same channel with the same PSK. A mismatch means messages are encrypted with different keys and appear as garbage.
-- **Topic mismatch** — both gateways must use exactly the same root topic. On the public broker, setting a region rewrites a default root to `msh/<REGION>` (for example `msh/US`), so gateways in different regions do not meet until you give both the same explicit root. Firmware 2.8.0 and older also rewrite a root starting with `msh` on a private broker.
-- **Ignore MQTT is on** — in a region with a duty-cycle limit, the node turns on **Ignore MQTT** (LoRa config, **Advanced**) when you set the region, and then drops every packet that reached it via MQTT. Turn it off on the receiving nodes, not only on the gateway.
-- **OK to MQTT is off** — on a public broker a gateway uplinks other nodes' packets only when the sending node has **OK to MQTT** (LoRa config, **Advanced**) on. Your own traffic bridges either way; your neighbors' does not until they opt in.
+- **Athugaðu stillingar fyrir upptengingu/niðurtengingu** — ef aðeins upptenging er kveikt flæða skilaboð frá mesh-netinu yfir á MQTT en ekki til baka. Kveiktu á niðurtengingu á móttökugáttinni.
+- **Rásarmisræmi** — báðar gáttir verða að deila sömu rás með sama PSK. Misræmi þýðir að skilaboðin eru dulkóðuð með mismunandi lyklum og birtast sem brak.
+- **Efnismisræmi** — báðar gáttir verða að nota nákvæmlega sama rótarefni. Á opna miðlaranum skrifar stilling svæðis yfir sjálfgefna rót sem `msh/<REGION>` (til dæmis `msh/US`), þannig að gáttir á mismunandi svæðum hittast ekki fyrr en þú gefur báðum sömu skýru rót. Fastbúnaður 2.8.0 og eldri skrifar einnig yfir rót sem byrjar á `msh` á einkamiðlara.
+- **Ignore MQTT er kveikt** — á svæði með takmörkun á vinnulotu kveikir hnúturinn á **Ignore MQTT** (LoRa-stillingar, **Advanced**) þegar þú stillir svæðið, og sleppir síðan öllum pökkum sem bárust honum um MQTT. Slökktu á því á móttökuhnútunum, ekki aðeins á gáttinni.
+- **OK to MQTT er slökkt** — á opnum miðlara sendir gátt upp pakka annarra hnúta aðeins þegar sendandi hnúturinn er með **OK to MQTT** (LoRa-stillingar, **Advanced**) kveikt. Þín eigin umferð brúast hvort sem er; umferð nágranna þinna gerir það ekki fyrr en þeir velja það.
 
-## Related Topics
+## Tengd efni
 
-- [Settings — Modules & Admin](settings-module-admin) — MQTT module configuration reference
-- [Messages & Channels](messages-and-channels) — channel encryption and PSK setup
-- [MQTT integration guide](https://meshtastic.org/docs/software/integrations/mqtt) — detailed MQTT documentation on meshtastic.org
+- [Stillingar — Einingar og stjórnun](settings-module-admin) — viðmiðunarhandbók fyrir MQTT-einingu
+- [Skilaboð og rásir](messages-and-channels) — rásardulkóðun og uppsetning PSK
+- [Leiðbeiningar um samþættingu MQTT](https://meshtastic.org/docs/software/integrations/mqtt) — ítarleg MQTT-skjöl á meshtastic.org

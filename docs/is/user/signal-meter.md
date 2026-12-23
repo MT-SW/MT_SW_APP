@@ -1,9 +1,9 @@
 ---
-title: How the MT_SW Signal Meter Works
-parent: User Guide
+title: Hvernig merkismælir MT_SW virkar
+parent: Notendahandbók
 nav_order: 15
-last_updated: 2026-12-02
-description: How the signal meter rates quality from SNR relative to the LoRa modem preset — spread spectrum, presets, and what the bars really mean.
+last_updated: 2026-10-21
+description: How the Signal Meter rates quality from SNR relative to the LoRa modem preset — spread spectrum, presets, and what the bars really mean.
 aliases:
   - signal
   - signal-meter
@@ -11,59 +11,61 @@ aliases:
   - rssi
 ---
 
-# How the MT_SW Signal Meter Works
+# Hvernig merkismælir MT_SW virkar
 
-The MT_SW signal meter — the bars or status color next to a node — is calculated differently from the bars on a cell phone or Wi-Fi router. This page explains what it measures and why the same reading can mean something different on another preset.
+Merkismælirinn — stikurnar eða stöðulitinn við hliðina á hnút — er reiknaður öðruvísi en stikurnar á farsíma eða Wi-Fi-beini. Þessi síða útskýrir hvað hann mælir og hvers vegna sama mæling getur þýtt eitthvað annað á annarri forstillingu.
 
-## RSSI and SNR
+## RSSI og SNR
 
-Every time the LoRa radio receives a message, it reports two measurements:
+Í hvert skipti sem LoRa-útvarpið tekur á móti skilaboðum skilar það tveimur mælingum:
 
-- **RSSI (Received Signal Strength Indicator)** — the raw power hitting the antenna.
-- **SNR (Signal-to-Noise Ratio)** — how far the signal stands above the background noise.
+- **RSSI (Received Signal Strength Indicator)** — hrátt afl sem berst að loftnetinu.
+- **SNR (Signal-to-Noise Ratio)** — hversu langt merkið er yfir bakgrunnshávaðanum.
 
-> 💡 **Tip:** Think of RSSI as how loud a friend is talking and SNR as how easily you can pick their voice out of the noise in the room. A friend shouting at a rock concert can be loud (high RSSI) yet unintelligible (bad SNR), while a whisper in a quiet library is faint (low RSSI) yet perfectly clear (great SNR).
+> 💡 **Ábending:** Hugsaðu um RSSI sem hversu hátt vinur þinn talar og um SNR sem hversu auðveldlega þú greinir rödd hans frá hávaðanum í herberginu. Vinur sem öskrar á rokktónleikum getur verið háróma (hátt RSSI) en óskiljanlegur (slæmt SNR), en hvísl í hljóðlátu bókasafni er lágt (lágt RSSI) en fullkomlega skýrt (framúrskarandi SNR).
 
-## Decoding Below the Noise Floor
+## Afkóðun undir hávaðagólfinu
 
-Standard radios such as FM or Wi-Fi lose a signal to static once the background noise is louder than it (a negative SNR). LoRa's spread spectrum modulation lets the radio pull a signal out of the noise even when the noise is louder, so negative SNR values are common and expected in MT_SW — for example, −10 dB means the signal is 10 decibels weaker than the background noise.
+Venjuleg útvörp eins og FM eða Wi-Fi tapa merkinu í suði þegar bakgrunnshávaðinn er hærri en það (neikvætt SNR). Dreifiróf-mótun LoRa gerir útvarpinu kleift að draga merki út úr hávaðanum jafnvel þegar hann er hærri, þannig að neikvæð SNR-gildi eru algeng og eðlileg á LoRa — til dæmis þýðir −10 dB að merkið er 10 desíbelum veikara en bakgrunnshávaðinn.
 
-Each modem preset has an SNR limit: the lowest SNR at which that preset can still decode a message. Slower presets tolerate a weaker, noisier signal (a more negative limit, longer range); faster presets need a stronger signal (a less negative limit, shorter range). The limit is set by the spreading factor alone, from −7.5 dB at SF7 to −20 dB at SF12. With custom LoRa settings (**Use modem preset** off), the limit is the one for the spreading factor you set.
+Sérhver mótaldsforstilling hefur SNR-mörk: lægsta SNR þar sem forstillingin getur enn afkóðað skilaboð. Hægari forstillingar þola veikara og hávaðasamara merki (neikvæðari mörk, lengri drægni); hraðari forstillingar þurfa sterkara merki (minna neikvæð mörk, styttri drægni).
 
-## Rating Signal Quality
+## Mat á gæðum merkis
 
-The app rates signal quality (None, Bad, Fair, or Good) from SNR relative to your radio's SNR limit: its preset's, or its spreading factor's on custom LoRa settings. When RSSI and a noise-floor reading are both available, it also rates the difference between them against that limit and uses the worse rating. Otherwise, it uses SNR alone.
+Appið metur gæði merkis (None, Bad, Fair eða Good) út frá SNR miðað við SNR-mörk virku forstillingarinnar. Þegar bæði RSSI og mæling á hávaðagólfi eru til metur það líka mismuninn á þeim gegn þessum mörkum og notar það lakara matið. Annars notar það SNR eitt og sér.
 
-Because the rating is relative to the preset, the same SNR rates differently on different presets. An SNR of −16 dB rates Good on Long Fast (SNR limit −17.5 dB) but None on Short Fast (SNR limit −7.5 dB). Let `limit` be your radio's SNR limit:
+Með handvirkri LoRa-uppsetningu (engin forstilling) kemur gólfið úr dreifistuðli (SF) þeirrar uppsetningar, eins og fyrir forstillingu með sama SF. Þröngu og léttu böndin hafa sín eigin mörk (þröng frá -3/-7/-12 dB við SF7, létt frá -5/-10/-15 dB við SF9), lækkuð um 2,5 dB fyrir hvern hærri SF.
 
-| Level | Bars | Criteria                                                       | Meaning                                                                                             |
-| ----- | ---- | -------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
-| Good  | Full | SNR above `limit`                                              | Comfortably above the demodulation floor — a healthy connection.                    |
-| Fair  | 3    | less than 5.5 dB below `limit`                 | Decodable, but approaching the floor.                                               |
-| Bad   | 2    | 5.5 dB to 7.5 dB below `limit` | At the edge of what the preset can recover.                                         |
-| None  | 1    | more than 7.5 dB below `limit`                 | Far below the preset's floor; further packets from this node are likely to be lost. |
+Þar sem matið miðast við forstillinguna fær sama SNR mismunandi mat á mismunandi forstillingum. SNR upp á −16 dB fær Good á Long Fast (SNR-mörk −17,5 dB) en None á Short Fast (SNR-mörk −7,5 dB). Látum `limit` vera SNR-mörk virku forstillingarinnar:
 
-The icon never goes blank, so count the bars carefully: a single bar means None, not a weak but usable link, and Good is a solid wedge rather than a set of bars. A gray three-bar icon labeled Unknown is a different state again — the packet carried no SNR measurement at all, which is not the same as measuring one and finding it too weak.
+| Stig | Stikur | Viðmið | Merking |
+|-------|------|----------|---------|
+| Good | Fullar | SNR yfir `limit` | Þægilega yfir afkóðunarmörkunum — heilbrigð tenging. |
+| Fair | 3 | minna en 5,5 dB undir `limit` | Hægt að afkóða, en nálgast mörkin. |
+| Bad | 2 | 5,5 dB til 7,5 dB undir `limit` | Á jaðri þess sem forstillingin getur náð til baka. |
+| None | 1 | meira en 7,5 dB undir `limit` | Langt undir mörkum forstillingarinnar; frekari pakkar frá þessum hnúti munu líklega glatast. |
 
-> ℹ️ **Note:** Traceroute and neighbor-info SNR colors use the same limit. RSSI text has separate strength colors: green above −115 dBm, yellow above −120 dBm, orange above −126 dBm, and red at or below −126 dBm.
+Táknið verður aldrei autt, svo teldu stikurnar vandlega: ein stika þýðir None, ekki veik en nothæf tenging, og Good er heill keilulaga kubbur frekar en sett af stikum. Grátt þriggja stika tákn merkt Unknown er enn annað ástand — pakkinn bar enga SNR-mælingu, sem er ekki það sama og að mæla og finna hana of veika.
 
-## Diagnosing Local Interference
+> ℹ️ **Athugið:** Litir SNR fyrir rakningu leiðar og upplýsingar um nágranna nota líka mörk virku forstillingarinnar. RSSI-texti hefur sérstaka styrkliti: grænt yfir −115 dBm, gult yfir −120 dBm, appelsínugult yfir −126 dBm, og rautt við eða undir −126 dBm.
 
-A great RSSI paired with a one- or two-bar rating (None or Bad) points to local interference, not distance. A cheap power supply, a noisy computer, or a nearby transmitter can create enough static to drown out an otherwise strong signal.
+## Greining á staðbundnum truflunum
 
-## Where Signal Information Appears
+Frábært RSSI ásamt einnar eða tveggja stika mati (None eða Bad) bendir til staðbundinna truflana, ekki fjarlægðar. Ódýr aflgjafi, hávaðasöm tölva eða sendir í nágrenninu getur valdið nægu suði til að yfirgnæfa annars sterkt merki.
 
-In the app, signal data appears in several places:
+## Hvar merkjaupplýsingar birtast
 
-- **Node list** — a signal-bars icon, shown only for nodes your node heard directly over LoRa. A node reached through a relay shows its hop count instead, because the SNR your node measured describes the last hop, not the whole path
-- **Node detail** — SNR, RSSI, and the quality word in the **Details** card at the top of the screen
-- **Traceroute** — per-hop signal quality for each relay node
-- **Signal Quality** — historical SNR and RSSI data in the metrics charts
+Í appinu birtast merkjagögn á nokkrum stöðum:
 
-![Node list entry showing a Good signal rating: 12.5 dB SNR, −42 dBm RSSI, and the green signal-strength icon](../../assets/screenshots/nodes_signal_info.png)
+- **Hnútalisti** — stikutákn fyrir merki, sýnt aðeins fyrir hnúta sem hnúturinn þinn heyrði beint yfir LoRa. Hnútur sem náðst er í gegnum endurvarpa sýnir þess í stað fjölda stökka, því SNR sem hnúturinn þinn mældi lýsir síðasta stökkinu, ekki allri leiðinni
+- **Upplýsingar um hnút** — SNR, RSSI og gæðaorðið í kortinu **Details** efst á skjánum
+- **Rakning leiðar** — gæði merkis fyrir hvert stökk fyrir hvern endurvarpahnút
+- **Signal Quality** — söguleg SNR- og RSSI-gögn í mælikvarðalínuritunum
 
-## Related Topics
+![Færsla á hnútalista sem sýnir gott merki: 12,5 dB SNR, −42 dBm RSSI og græna merkistyrkstáknið](../../assets/screenshots/nodes_signal_info.png)
 
-- [Nodes](nodes) — where signal bars appear in the node list
-- [Node Metrics](node-metrics) — SNR/RSSI history and the per-node signal quality reference
-- [Settings — Radio & User](settings-radio-user) — modem presets and their SNR limits
+## Tengd efni
+
+- [Hnútar](nodes) — hvar merkistikurnar birtast á hnútalistanum
+- [Mælikvarðar hnúta](node-metrics) — SNR/RSSI-saga og tilvísun í gæði merkis fyrir hvern hnút
+- [Stillingar — Tæki og notandi](settings-radio-user) — mótaldsforstillingar og SNR-mörk þeirra

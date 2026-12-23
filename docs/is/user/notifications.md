@@ -1,9 +1,9 @@
 ---
-title: Notifications
-parent: User Guide
+title: Tilkynningar
+parent: Notendahandbók
 nav_order: 18
 last_updated: 2026-12-22
-description: What each MT_SW notification is for, how to silence one kind without the others, and what you can do from a message notification or a watch.
+description: Til hvers hver MT_SW-tilkynning er, hvernig þú þaggar eina tegund án hinna, og hvað þú getur gert úr skilaboðatilkynningu eða úr úri.
 aliases:
   - notifications
   - notification-channels
@@ -11,68 +11,75 @@ aliases:
   - smartwatch
 ---
 
-# Notifications
+# Tilkynningar
 
-MT_SW posts a notification when something on the mesh needs you while the app is out of sight: a message, a new node, a low battery, or a notice from your node. Each kind is its own Android notification category, so you can silence one and keep the rest.
+MT_SW sendir tilkynningu þegar eitthvað á netinu þarfnast þín meðan forritið er utan sjónsviðs: skilaboð, nýr hnútur, lág rafhlaða eða tilkynning frá hnútnum þínum. Hver tegund er sinn eigin Android-tilkynningarflokkur, svo þú getur þaggað eina og haldið hinum.
 
-## Notification categories
+## Tilkynningaflokkar
 
-To see the categories, tap **App Notifications** in the **Information** section of **Settings**. It opens Android's notification settings for MT_SW, where the categories sit in three groups.
+Til að sjá flokkana, ýttu á **Tilkynningar forritsins** í hlutanum **Upplýsingar** í **Stillingum**. Það opnar tilkynningastillingar Android fyrir MT_SW, þar sem flokkarnir eru í þremur hópum.
 
-| Group    | Category                                                      | Posted for                                                                      | Tapping it opens                                          |
-| -------- | ------------------------------------------------------------- | ------------------------------------------------------------------------------- | --------------------------------------------------------- |
-| Messages | Direct message notifications                                  | A message sent directly to you                                                  | The conversation                                          |
-| Messages | Broadcast message notifications                               | A message on one of your channels                                               | The channel                                               |
-| Messages | Reaction notifications                                        | An emoji reaction to a message in one of your conversations                     | The conversation                                          |
-| Messages | Waypoint notifications                                        | A waypoint shared on the mesh, or a geofence crossing                           | The waypoint on the map                                   |
-| Messages | Alert notifications                                           | A critical alert from a node                                                    | The conversation                                          |
-| Mesh     | New node notifications                                        | A node heard for the first time                                                 | The node's details, or the node list when several are new |
-| Mesh     | Mesh invitation notifications                                 | An invitation to join a nearby mesh                                             | Local Mesh Discovery                                      |
-| Mesh     | Low battery notifications (favorite nodes) | A favorite node's battery running low                                           | The node's details                                        |
-| Device   | Tilkynningar um þjónustu                                      | The connection to your node while the app runs in the background                | The app                                                   |
-| Device   | Low battery notifications                                     | Your node's battery running low                                                 | The node's details                                        |
-| Device   | Radio notifications                                           | Notices from your node, such as key verification requests and security warnings | The app                                                   |
-| Device   | Update and connection notifications                           | A firmware update for your node, or a problem reconnecting to it                | Firmware update, or Connections                           |
+Á iPhone/iPad heitir þessi lína **Tilkynningar (í stillingum iPhone)** og opnar síðu forritsins í Stillingum iPhone. Þar eru kerfisstillingar tilkynninga (hljóð, borðar, merki, lásskjár) og rofarnir fyrir hvaða atburðir sýna tilkynningu: bein skilaboð, nýir hnútar, lág rafhlaða, viðbrögð, leiðarpunktar og hljóð meðan forritið er opið. Breyting í stillingum iPhone virkar strax, og breytingar sem forritið gerir sjálft (til dæmis sjálfvirk slökkving á tilkynningum um nýja hnúta á viðburði) birtast þar.
 
-By default, direct messages, alerts and notices from your node pop up on screen, mesh invitations and the service notification arrive without a sound, and the rest make a sound. Android keeps whatever you change on a category, and the app cannot change it back.
+| Hópur | Flokkur | Sent fyrir | Að ýta á hann opnar |
+|---|---|---|---|
+| Skilaboð | Tilkynningar um bein skilaboð | Skilaboð send beint til þín | Samtalið |
+| Skilaboð | Tilkynningar um útsend skilaboð | Skilaboð á einni af rásunum þínum | Rásina |
+| Skilaboð | Tilkynningar um viðbrögð | Emoji-viðbrögð við skilaboði í einu samtala þinna | Samtalið |
+| Skilaboð | Tilkynningar um leiðarpunkta | Leiðarpunktur sem deilt er á netinu, eða yfirferð um landgirðingu | Leiðarpunktinn á kortinu |
+| Skilaboð | Viðvörunartilkynningar | Mikilvæg viðvörun frá hnúti | Samtalið |
+| Net | Tilkynningar um nýja hnúta | Hnútur heyrður í fyrsta sinn | Upplýsingar hnútsins, eða hnútalistinn þegar nokkrir eru nýir |
+| Net | Vaktari hnúta | Hnútur þegir lengur en stillt er fyrir hann í vaktaranum | Upplýsingar hnútsins |
+| Net | Boð um mesh-net | Boð um að ganga í mesh-net í nágrenninu | Staðbundna uppgötvun á mesh-netum |
+| Net | Tilkynningar um lága rafhlöðu (uppáhaldshnútar) | Rafhlaða uppáhaldshnúts er að klárast | Upplýsingar hnútsins |
+| Tæki | Þjónustutilkynningar | Tengingin við hnútinn þinn meðan forritið keyrir í bakgrunni | Forritið |
+| Tæki | Tilkynningar um lága rafhlöðu | Rafhlaða hnútsins þíns er að klárast | Upplýsingar hnútsins |
+| Tæki | Tilkynningar tækis | Tilkynningar frá hnútnum þínum, svo sem beiðnir um staðfestingu lykla og öryggisviðvaranir | Forritið |
+| Tæki | Uppfærslu- og tengitilkynningar | Fastbúnaðaruppfærsla fyrir hnútinn þinn, eða vandamál við endurtengingu | Uppfærsla fastbúnaðar, eða Tengingar |
 
-Alert notifications play an alarm sound. To let them through Do Not Disturb as well, open the category and allow it to override Do Not Disturb, which is the step [Getting Started](onboarding#critical-alerts-permission) offers during setup.
+Sjálfgefið birtast bein skilaboð, viðvaranir og tilkynningar frá hnútnum þínum á skjánum, boð um mesh-net og þjónustutilkynningin koma án hljóðs, og það sem eftir er gefur frá sér hljóð. Android geymir það sem þú breytir á flokki, og forritið getur ekki breytt því til baka.
 
-New nodes share one notification, which counts them and lists the newest five. It alerts at most once every 15 minutes and updates without a sound in between.
+Viðvörunartilkynningar spila hljóð viðvörunar. Til að þær komist líka í gegnum Ónáðið ekki, opnaðu flokkinn og leyfðu honum að ganga framar Ónáðið ekki, en það er skrefið sem [Byrjun](onboarding#critical-alerts-permission) býður við uppsetningu.
 
-The service notification stays in the shade while MT_SW is connected in the background. It shows the connection state, and also shows progress while a firmware update or a preset scan runs. On Android 16 and newer you can turn it into a [Live Update](connections#live-update) that shows your mesh or one node in the status bar and in this notification, with a **Stop Live Update** action to end it.
+Nýir hnútar deila einni tilkynningu, sem telur þá og sýnir þá fimm nýjustu. Hún gefur hljóðmerki í mesta lagi einu sinni á 15 mínútna fresti og uppfærist án hljóðs þar á milli.
 
-On a TV the app disconnects from your node when you leave it, once any firmware update or preset scan has finished, and reconnects when you open it again.
+Þjónustutilkynningin er áfram í tilkynningaskugganum meðan MT_SW er tengt í bakgrunni. Hún sýnir tengistöðuna, og sýnir líka framvindu meðan fastbúnaðaruppfærsla eða forskönnun stillinga er í gangi. Á Android 16 og nýrra má gera hana að [aðlagandi tilkynningu](connections#adaptive-notifications) sem sýnir netið þitt eða einn hnút á stöðustikunni.
 
-> ℹ️ **Note:** The Desktop app has no notification categories. It switches notifications from its own settings instead, described in [Notification Preferences](desktop#notification-preferences).
+Í sjónvarpi aftengist forritið hnútnum þínum þegar þú ferð úr því, þegar fastbúnaðaruppfærslu eða forskönnun stillinga er lokið, og tengist aftur þegar þú opnar það.
 
-## When a message notifies you
+> ℹ️ **Athugasemd:** Skjáforritið hefur engan tilkynningaflokka. Það kveikir og slekkur á tilkynningum í eigin stillingum í staðinn, sem lýst er í [Tilkynningastillingum](desktop#notification-preferences).
 
-One notification collects each conversation's recent messages. Whether a new message adds to it depends on where you are:
+## Hvenær skilaboð senda þér tilkynningu
 
-- **Reading that conversation:** nothing is posted, since the message is already on screen.
-- **In the app, on another screen:** the notification updates without a sound.
-- **Anywhere else:** the notification updates and alerts you as its category is set to.
+Ein tilkynning safnar nýlegum skilaboðum hvers samtals. Hvort nýtt skilaboð bætist við hana fer eftir því hvar þú ert:
 
-Muting a conversation or a channel stops its notifications, except for a message that mentions you. Muting a node stops its notifications even when it mentions you. How to mute is in [Messages & Channels](messages-and-channels). A critical alert still alerts you while you are reading its conversation, and only muting silences it. A channel muted on the radio is silenced on the phone too, except for a critical alert or a message that mentions you.
+- **Lesandi það samtal:** ekkert er sent, því skilaboðin eru þegar á skjánum.
+- **Í forritinu, á öðrum skjá:** tilkynningin uppfærist án hljóðs.
+- **Hvar sem er annars staðar:** tilkynningin uppfærist og lætur vita af sér eins og flokkurinn er stilltur.
 
-## Acting from a notification
+Að þagga samtal eða rás stöðvar tilkynningar þess, nema skilaboð sem nefna þig. Að þagga hnút stöðvar tilkynningar hans jafnvel þegar hann nefnir þig. Hvernig þú þaggar er í [Skilaboð og rásir](messages-and-channels). Mikilvæg viðvörun lætur þig samt vita meðan þú lest samtalið hennar, og aðeins þöggun þaggar hana. Rás sem er þögguð á tækinu er líka þögguð í símanum, nema mikilvæg viðvörun eða skilaboð sem nefna þig.
 
-A message notification has three actions:
+## Aðgerðir úr tilkynningu
 
-- **Reply** sends a message to that conversation without opening the app. The notification then updates to show your reply.
-- **Mark as read** clears the conversation's unread count and dismisses the notification.
-- **👍** reacts to the newest message with a thumbs-up.
+Skilaboðatilkynning hefur þrjár aðgerðir:
 
-On Android 11 and newer, a message notification can also open as a floating bubble, described in [Conversation Bubbles](messages-and-channels#conversation-bubbles).
+- **Svara** sendir skilaboð í það samtal án þess að opna forritið. Tilkynningin uppfærist þá til að sýna svarið þitt.
+- **Merkja sem lesið** hreinsar ólesna fjölda samtalsins og fjarlægir tilkynninguna.
+- **👍** bregst við nýjasta skilaboðinu með þumli upp.
 
-## On a watch
+Á Android 11 og nýrra getur skilaboðatilkynning líka opnast sem fljótandi kúla, sem lýst er í [Samtalskúlum](messages-and-channels#conversation-bubbles).
 
-A Wear OS watch paired with your phone shows every MT_SW notification except the service notification, which Android keeps on the phone because it never goes away. A message notification keeps its actions on the watch, and **Reply** there can offer suggested replies. The watch's own notification settings decide whether MT_SW appears on it at all.
+## Á úri
 
-## Related Topics
+Úr með Wear OS sem er parað við símann þinn sýnir allar MT_SW-tilkynningar nema þjónustutilkynninguna, sem Android geymir í símanum því hún fer aldrei. Skilaboðatilkynning heldur aðgerðum sínum á úrinu, og **Svara** þar getur boðið tillögur að svörum. Stillingar úrsins sjálfs ráða því hvort MT_SW birtist á því yfirleitt.
 
-- [Messages & Channels](messages-and-channels) — muting conversations and nodes, bubbles, and message states
-- [Getting Started](onboarding) — the notification and critical alert steps of setup
-- [Firmware Updates](firmware) — the screen an update notification opens
-- [Local Mesh Discovery](discovery) — what a mesh invitation offers
+## Prófunartilkynningar
+
+Í Stillingum (tölvu og síma) eru þrír prófunarhnappar: „Prófunarviðvörun (SOS)“, „Prófunartilkynning frá tækinu“ og „Prófunartilkynning um nýjan hnút“. Þeir sýna strax hvernig þessar tilkynningar líta út og hvort þær berast yfirleitt, án þess að bíða eftir raunverulegum atburði. Tegund sem er slökkt á í stillingunum berst ekki sem prófun heldur. Prófun vaktarans fyrir hnúta er í upplýsingum hnútsins.
+
+## Tengd efni
+
+- [Skilaboð og rásir](messages-and-channels) — þöggun samtala og hnúta, kúlur og stöður skilaboða
+- [Byrjun](onboarding) — skref tilkynninga og mikilvægra viðvarana við uppsetningu
+- [Uppfærslur fastbúnaðar](firmware) — skjárinn sem tilkynning um uppfærslu opnar
+- [Staðbundin uppgötvun á mesh-netum](discovery) — það sem boð um mesh-net býður

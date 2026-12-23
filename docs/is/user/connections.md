@@ -1,9 +1,9 @@
 ---
-title: Connections
-parent: User Guide
+title: Tengingar
+parent: Notendahandbók
 nav_order: 2
 last_updated: 2026-12-18
-description: Connect your phone, desktop or browser to a MT_SW node over Bluetooth, USB, TCP/IP or WebSocket.
+description: Tengdu símanum, tölvunni eða vafranum við mesh-hnút um Bluetooth, USB, TCP/IP eða WebSocket.
 aliases:
   - bluetooth
   - usb
@@ -12,258 +12,257 @@ aliases:
   - pairing
 ---
 
-# Connections
+# Tengingar
 
-MT_SW supports multiple transport methods to communicate between your phone or desktop and a node.
+MT_SW styður margar flutningsaðferðir til að eiga samskipti milli símans eða tölvunnar og hnúts.
 
 ## Bluetooth (BLE)
 
-Bluetooth Low Energy is the default and most common connection method on Android.
+Bluetooth Low Energy er sjálfgefin og algengasta tengiaðferðin á Android.
 
-### Pairing a Radio
+### Para tæki
 
-1. Power on your node. Most nodes advertise over Bluetooth as soon as they boot, so there is no pairing mode to enter. Nodes with a color touchscreen ship with Bluetooth switched off, so turn it on from the node's own on-screen menu first.
-2. Open the app and navigate to the **Connect** tab.
-3. Tap **Scan for Bluetooth devices**. Nearby MT_SW nodes appear in the list.
-4. Select your node from the list.
-5. Android asks you to pair. If your node has a screen, it shows a six-digit PIN. Type that into the Android dialog. If your node has no screen, the PIN is `123456`.
+1. Kveiktu á hnútnum. Flestir hnútar senda út Bluetooth um leið og þeir ræsast, svo engin paringarstilling þarf að virkja. Hnútar með litaskjá eru afhentir með slökkt á Bluetooth, svo kveiktu fyrst á því í valmynd hnútsins á skjánum.
+2. Opnaðu forritið og farðu á flipann **Tengjast**.
+3. Ýttu á **Leita að Bluetooth-tækjum**. Hnútar í nágrenninu birtast á listanum.
+4. Veldu hnútinn þinn af listanum.
+5. Android biður þig um að para. Ef hnúturinn er með skjá sýnir hann sex stafa PIN-númer. Skrifaðu það inn í Android-gluggann. Ef hnúturinn er án skjás er PIN-númerið `123456`.
 
-![Scanning for Bluetooth devices, with a discovered node in the list](../../assets/screenshots/connections_bluetooth_scan.png)
+![Leit að Bluetooth-tækjum, með fundnum hnúti á listanum](../../assets/screenshots/connections_bluetooth_scan.png)
 
-### Connecting from a QR code or NFC tag
+### Tengjast með QR-kóða eða NFC-merki
 
-Some nodes come with a connect code, printed on a label or shown on the node's screen. Scan it with your phone's camera, or open the floating button on the **Connect** tab, tap **Scan Connect Code QR Code** and point it at the code. The same button takes the link pasted as a URL. A code can also come from an NFC tag: hold the phone to a tag holding the `meshtastic://meshtastic/connections` form of the link, or pick **Scan Connect Code NFC** from the button first. The app asks whether to connect and shows the node's address, plus its pairing PIN when the code has one. Tap **Connect** and the app copies the PIN and pairs. Up to Android 16 the app enters the PIN for you, and if Android refuses that, the pairing dialog asks instead; on Android 17 the pairing dialog asks, and you paste it.
+Sumir hnútar fylgja með tengikóða, prentuðum á miða eða sýndum á skjá hnútsins. Skannaðu hann með myndavél símans, eða opnaðu fljótandi hnappinn á flipanum **Tengjast**, ýttu á **Skanna tengikóða QR** og beindu honum að kóðanum. Sami hnappur tekur líka við tengli sem er límdur inn sem vefslóð. Kóði getur líka komið af NFC-merki: haltu símanum við merki sem geymir tengilinn á forminu `meshtastic://meshtastic/connections`, eða veldu fyrst **Skanna tengikóða NFC** í hnappinum. Forritið spyr hvort tengjast eigi og sýnir vistfang hnútsins, ásamt paringar-PIN-númerinu ef kóðinn geymir það. Ýttu á **Tengjast** og forritið afritar PIN-númerið og parar. Upp að Android 16 setur forritið PIN-númerið inn fyrir þig, og ef Android hafnar því spyr paringarglugginn í staðinn; á Android 17 spyr paringarglugginn og þú límir númerið inn.
 
-A scanned code that isn't a MT_SW connect code, or one with an address the app can't use, shows "That code isn't a MT_SW connect code." and connects to nothing. A network address needs a host, and a USB address needs a port name. A PIN in the code that isn't six digits from 100000 to 999999 (so no leading zero) is ignored, and pairing asks for it as usual.
+Kóði sem er ekki tengikóði fyrir MT_SW, eða með vistfang sem forritið getur ekki notað, sýnir „Þessi kóði er ekki tengikóði fyrir MT_SW.“ og tengist ekki neinu. Netvistfang þarf hýsil og USB-vistfang þarf heiti tengis. PIN-númer í kóðanum sem eru ekki sex tölustafir á bilinu 100000 til 999999 (þannig að ekkert núll er fremst) er hunsað og paringin spyr um það eins og venjulega.
 
-To make a connect code for the node you are connected to, tap **Print label** on the connection card. It prints a connect label on a Niimbot D110 or B1 label printer, the same way a [contact prints as a name tag](nodes#printing-a-name-tag), with the node's names beside the code under a SCAN TO CONNECT band on every label length. The bottom line says how scanning connects (Bluetooth, Wi-Fi or Ethernet, with "PIN" when the code carries one) and adds the node ID where it fits; a B1's card has the node ID on a line of its own. The button appears on an Android phone with Bluetooth, for a node connected over Bluetooth or the network; a USB connection has no code to share.
+Til að búa til tengikóða fyrir hnútinn sem þú ert tengd/ur við, ýttu á **Prenta miða** á tengingarkortinu. Það prentar tengimiða á Niimbot D110 eða B1 merkjaprentara, á sama hátt og [tengiliður er prentaður sem nafnspjald](nodes#printing-a-name-tag), með nöfnum hnútsins við hlið kóðans undir SCAN TO CONNECT-borða á öllum lengdum miða. Neðsta línan segir hvernig skönnun tengir (Bluetooth, Wi-Fi eða Ethernet, með „PIN“ þegar kóðinn geymir það) og bætir hnútakenninu við þar sem það passar; kort á B1 hefur hnútakennið á sinni eigin línu. Hnappurinn birtist á Android-síma með Bluetooth, fyrir hnút sem er tengdur með Bluetooth eða neti; USB-tenging hefur engan kóða til að deila.
 
-> 🔒 **Security:** When the node is connected over Bluetooth and pairs with a fixed PIN from 100000 to 999999, the code carries that PIN, and anyone who scans the label can pair with the node. Turn off **Include the pairing PIN** in the print sheet to print the address alone. The PIN is never printed as text, and the app never sets or changes it. A node connected over the network, or one that pairs with a random PIN or none, gets a code with no PIN.
+> 🔒 **Öryggi:** Þegar hnúturinn er tengdur með Bluetooth og parar með föstu PIN-númeri á bilinu 100000 til 999999, geymir kóðinn það PIN-númer, og hver sem skannar miðann getur parað við hnútinn. Slökktu á **Hafa með paringar-PIN** í prentglugganum til að prenta eingöngu vistfangið. PIN-númerið er aldrei prentað sem texti og forritið setur það aldrei og breytir því aldrei. Hnútur sem er tengdur í gegnum net, eða parar með slembnu PIN-númeri eða engu, fær kóða án PIN-númers.
 
-To change the pairing method, or to turn Bluetooth on for a node that ships with it off, open **Settings → Device configuration → Bluetooth**. See [Settings — Radio & User](settings-radio-user). For more information, see [Bluetooth configuration](https://meshtastic.org/docs/configuration/radio/bluetooth) on meshtastic.org.
+Til að breyta paringaraðferðinni, eða kveikja á Bluetooth fyrir hnút sem er afhentur með því slökkt, opnaðu **Stillingar → Stillingar tækis → Bluetooth**. Sjá [Stillingar — Tæki og notandi](settings-radio-user). Frekari upplýsingar eru í [Bluetooth-stillingum](https://meshtastic.org/docs/configuration/radio/bluetooth) á meshtastic.org.
 
-Use the transport selector — a segmented button row below the connection card — to switch between the Bluetooth, Network, and USB transports (one is active at a time):
+Notaðu flutningsvalið, röð hnappa undir tengingarkortinu, til að skipta á milli Bluetooth, Net og USB (aðeins eitt er virkt í einu):
 
-![Connections screen with the transport selector showing Bluetooth, Network, and USB](../../assets/screenshots/connections_transport_filters.png)
+![Tengjaskjárinn með flutningsvalinu sem sýnir Bluetooth, Net og USB](../../assets/screenshots/connections_transport_filters.png)
 
-On hardware with no Bluetooth LE the selector leaves out **Bluetooth**, and on hardware with no USB host it leaves out **USB**. With **Network** as the only transport left, the selector is hidden.
+Á vélbúnaði án Bluetooth LE sleppir valið **Bluetooth**, og á vélbúnaði án USB-hýsils sleppir það **USB**. Þegar **Net** er eini flutningurinn sem eftir er, er valið falið.
 
-> 💡 **Tip:** If your node doesn't appear, check that it isn't already connected to another phone, or out of range.
+> 💡 **Ábending:** Ef hnúturinn þinn birtist ekki, athugaðu hvort hann sé þegar tengdur við annan síma, eða utan drægis.
 
-The screen names anything on the app's side that is blocking a scan, with the fix attached:
+Skjárinn nefnir allt á hlið forritsins sem hindrar leit, ásamt lagfæringunni:
 
-| What you see                                                | What it means                                                                                                                                                              |
-| ----------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| A card asking for **Nearby devices**                        | The permission has not been granted. **Grant permission** requests it; once Android stops prompting, the button becomes **Open settings**. |
-| **Bluetooth is off**                                        | The adapter is disabled — the card opens Bluetooth settings.                                                                                               |
-| **Bluetooth scanning also needs location services**         | Android 11 and older only: the permission is held but the system location toggle is off.                                                   |
-| No card, and **No Bluetooth devices seen** under the header | Nothing on this side is blocking the scan. The node is out of range, off, or already connected elsewhere.                                  |
+| Það sem þú sérð | Hvað það þýðir |
+|---|---|
+| Kort sem biður um **Tæki í nágrenni** | Heimildin hefur ekki verið veitt. **Veita heimild** biður um hana; þegar Android hættir að spyrja verður hnappurinn **Opna stillingar**. |
+| **Bluetooth er slökkt** | Millistykkið er óvirkt — kortið opnar Bluetooth-stillingar. |
+| **Bluetooth-leit þarf líka staðsetningarþjónustu** | Aðeins Android 11 og eldra: heimildin er veitt en kerfisrofinn fyrir staðsetningu er slökktur. |
+| Ekkert kort, og **Engin Bluetooth-tæki fundust** undir fyrirsögninni | Ekkert hér hindrar leitina. Hnúturinn er utan drægis, slökktur eða þegar tengdur annars staðar. |
 
-The explanation lives in that card, not in the scan control: tapping **Scan for Bluetooth devices** after you have declined once asks Android again directly.
+Skýringin er á kortinu, ekki á leitarhnappnum: ef þú hefur hafnað heimildinni einu sinni, spyr það að ýta á **Leita að Bluetooth-tækjum** Android aftur beint.
 
-### Connection Status
+### Staða tengingar
 
-The **Connect** tab icon in the navigation bar shows the connection state by color:
+Táknið **Tengjast** á leiðarstikunni sýnir stöðu tengingarinnar með lit:
 
-| Icon | State               | Lýsing                                                                                                                                |
-| ---- | ------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| 🟢   | Connected           | Active link to the node. The badge shows the transport in use: Bluetooth, Wi-Fi, or USB               |
-| 🟠   | Connecting          | Connecting, loading the node's config and node list, or reconnecting after a drop with a countdown to the next attempt                |
-| 🔴   | Aftengd             | No active connection, or the app stopped trying after a failure. Tap **Connect** to try again                         |
-| 🟡   | Radíó er í svefnham | A power-saving node dropped its Bluetooth link to sleep. The app is waiting for it to wake and reconnect, not failing |
+| Tákn | Staða | Lýsing |
+|------|-------|-------|
+| 🟢 | Tengt | Virkur tengill við hnútinn. Merkið sýnir flutninginn sem er í notkun: Bluetooth, Wi-Fi eða USB |
+| 🟠 | Tengist | Er að tengjast, hleður stillingum hnútsins og hnútalistanum, eða tengist aftur eftir rof með niðurtalningu að næstu tilraun |
+| 🔴 | Ekki tengt | Engin virk tenging, eða forritið hætti að reyna eftir villu. Ýttu á **Tengjast** til að reyna aftur |
+| 🟡 | Tæki í svefni | Hnútur með orkusparnað sleit Bluetooth-tengilinn til að sofa. Forritið bíður eftir að hann vakni og tengist aftur, það er ekki villa |
 
-These are the four states the app models. "Device sleeping" is normal on power-saving configurations and needs no action.
+Þetta eru fjögur ástönd sem forritið notar. „Tæki í svefni“ er eðlilegt við orkusparandi stillingar og krefst engra aðgerða.
 
-When connecting, a status indicator shows the current connection state — tap **Stop Connecting** to abandon the attempt:
+Þegar tengst er sýnir stöðuvísir núverandi stöðu tengingarinnar. Ýttu á **Hætta að tengjast** til að hætta við tilraunina:
 
-![Connecting status](../../assets/screenshots/connections_connecting.png)
+![Staða tengingar](../../assets/screenshots/connections_connecting.png)
 
-The status line names the step in progress: connecting to the radio, then loading its config and its node list. A step that lasts under half a second is skipped rather than flashed. After a drop it counts down to the next attempt. When an attempt fails, a line under it says why:
+Stöðulínan nefnir skrefið sem er í gangi: tengist tækinu, og svo hleðst stillingin og hnútalistinn. Skref sem tekur minna en hálfa sekúndu er sleppt í staðinn fyrir að blikka. Eftir rof telur það niður að næstu tilraun. Þegar tilraun mistekst, segir lína undir henni hvers vegna:
 
-| Skilaboð                             | What to do                                                                                                                                                             |
-| ------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Radio not found                      | Turn the node on and move closer.                                                                                                                      |
-| Could not connect                    | Disconnect the node from any other app or device. Otherwise move closer, or forget the node in your Bluetooth settings and pair again. |
-| The radio needs pairing              | Pair when the system asks, with the PIN on the node's screen, or its fixed PIN if one is set.                                                          |
-| The radio turned the connection down | Usually a missing pairing: try again and enter the PIN when asked.                                                                     |
-| Pairing failed                       | Check the PIN and pair again.                                                                                                                          |
-| The connection dropped               | Move closer. The app keeps retrying.                                                                                                   |
-| Bluetooth is off                     | Turn it on. On Android 11 and older the message also names location services, which scanning needs there.                              |
+| Skilaboð | Hvað á að gera |
+|---|---|
+| Tæki fannst ekki | Kveiktu á hnútnum og færðu þig nær. |
+| Ekki tókst að tengjast | Aftengdu hnútinn frá öðru forriti eða tæki. Annars skaltu færa þig nær, eða gleyma hnútnum í Bluetooth-stillingunum og para aftur. |
+| Tækið þarf pörun | Parðu þegar kerfið biður um það, með PIN-númerinu á skjá hnútsins, eða föstu PIN-númeri ef það er stillt. |
+| Tækið hafnaði tengingunni | Yfirleitt vantar pörun: reyndu aftur og skrifaðu PIN-númerið inn þegar það er beðið um það. |
+| Pörun mistókst | Athugaðu PIN-númerið og paraðu aftur. |
+| Tengingin rofnaði | Færðu þig nær. Forritið heldur áfram að reyna. |
+| Bluetooth er slökkt | Kveiktu á því. Á Android 11 og eldra nefnir skilaboðin líka staðsetningarþjónustu, sem leit þarf þar. |
 
-The platform's own error text goes to the app log, not the card.
+Villutexti stýrikerfisins fer í atburðaskrá forritsins, ekki á kortið.
 
-Once connected, the connection card shows the node's name and firmware version, its signal strength over Bluetooth, and its LoRa modem preset and region, for example "Long Range - Fast · United States". A node on custom modem settings shows **Custom** in place of the preset. Tap the preset row to open the LoRa screen.
+Þegar tenging er komin sýnir tengingarkortið nafn hnútsins og útgáfu fastbúnaðar, styrk merkisins yfir Bluetooth, og LoRa-mótaldsforstillingu og svæði, til dæmis „Long Range - Fast · United States“. Hnútur með sérsniðnar mótaldsstillingar sýnir **Sérsniðið** í stað forstillingar. Ýttu á forstillingarlínuna til að opna LoRa-skjáinn.
 
-With no node chosen yet, the connection card reads **No device selected**. A pane with nothing to list says so under its header, with a hint:
+Ef enginn hnútur hefur verið valinn ennþá, stendur **Ekkert tæki valið** á tengingarkortinu. Rúða sem hefur ekkert að sýna segir það undir fyrirsögninni, með ábendingu:
 
-| Pane      | What it shows                                                                                                                                                                                                                                                                |
-| --------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Bluetooth | **No Bluetooth devices seen**, and "Ensure you're within range of the device." Start a scan from the header.                                                                                                                                 |
-| Network   | **No network devices seen**, and "Ensure you're connected to the same network as the device." Shown only while nothing has been discovered and **Recent Network Devices** is empty. **Add device manually…** stays below it. |
-| USB       | **No USB devices detected**, and "Connect a device with a USB data cable to use serial." In a browser, **No serial devices added**, pointing at **Add serial device…**.                                                                      |
+| Rúða | Það sem hún sýnir |
+|---|---|
+| Bluetooth | **Engin Bluetooth-tæki fundust**, og „Gakktu úr skugga um að þú sért innan drægis tækisins.“ Byrjaðu leit úr fyrirsögninni. |
+| Net | **Engin netfæki fundust**, og „Gakktu úr skugga um að þú sért tengd/ur sama neti og tækið.“ Sýnt aðeins á meðan ekkert hefur fundist og **Nýleg netfæki** er tómt. **Bæta við tæki handvirkt…** er fyrir neðan. |
+| USB | **Engin USB-tæki fundust**, og „Tengdu tæki með USB-gagnastreng til að nota raðtengingu.“ Í vafra stendur **Engin raðtæki bætt við**, sem vísar á **Bæta við raðtæki…**. |
 
-### Troubleshooting Bluetooth
+### Úrræðaleit fyrir Bluetooth
 
-- **Node not found:** Turn Bluetooth off and back on. On Android 11 and older, also check that system location services are switched on. Those releases do not return scan results without them.
-- **Bluetooth scan couldn't start:** Try again, and toggle Bluetooth off and on if it repeats.
-- **Connection drops:** Move closer to the node; check for interference.
-- **Pairing failed, or pairing did not complete:** Check that the **Nearby devices** permission is granted, then pair again.
-- **Pairing rejected:** Forget the device in Android Bluetooth settings and retry.
-- **Could not establish a stable connection after repeated attempts:** The app stopped retrying after three failed handshakes. A node that keeps failing here is usually crashing on reconnect. Power-cycle the node, then tap it again on the **Connect** tab to start a fresh attempt.
+- **Hnútur fannst ekki:** Slökktu á Bluetooth og kveiktu aftur á því. Á Android 11 og eldra skaltu líka athuga að staðsetningarþjónustur kerfisins séu kveiktar. Þær útgáfur skila ekki leitarniðurstöðum án þeirra.
+- **Bluetooth-leit gat ekki hafist:** Reyndu aftur, og slökktu og kveiktu á Bluetooth ef það endurtekur sig.
+- **Tengingin rofnar:** Færðu þig nær hnútnum; athugaðu truflanir.
+- **Pörun mistókst, eða pörun kláraðist ekki:** Athugaðu að heimildin **Tæki í nágrenni** sé veitt, og paraðu síðan aftur.
+- **Pörun hafnað:** Gleymdu tækinu í Bluetooth-stillingum Android og reyndu aftur.
+- **Ekki tókst að koma á stöðugri tengingu eftir endurteknar tilraunir:** Forritið hætti að reyna eftir þrjár misheppnaðar handabandstilraunir. Hnútur sem heldur áfram að mistakast hér hrynur yfirleitt við endurtengingu. Slökktu og kveiktu á hnútnum, og ýttu síðan á hann aftur á flipanum **Tengjast** til að byrja á nýrri tilraun.
 
-## USB Serial
+## USB-raðtenging
 
-USB connections provide a wired alternative, useful for desktop or when Bluetooth is unavailable.
+USB-tengingar eru þráðbundinn valkostur, gagnlegur fyrir tölvu eða þegar Bluetooth er ekki í boði.
 
-### Setup
+### Uppsetning
 
-1. Connect your node to your phone with a USB data cable. Charge-only cables carry no data lines, and a node on one never appears in the list.
-2. The app prompts for USB permission. Tap **Allow**.
-3. The connection is established automatically.
+1. Tengdu hnútinn við símann með USB-gagnastreng. Hleðslustrengir bera engar gagnalínur og hnútur á slíkum streng birtist aldrei á listanum.
+2. Forritið biður um USB-heimild. Ýttu á **Leyfa**.
+3. Tengingin kemst á sjálfkrafa.
 
-> ℹ️ **Note:** USB connections require OTG support on Android devices.
+> ℹ️ **Athugasemd:** USB-tengingar krefjast OTG-stuðnings í Android-tækjum.
 
-### Troubleshooting USB
+### Úrræðaleit fyrir USB
 
-- **USB permission denied:** Unplug the node and plug it back in. Android asks again on reconnect.
-- **No node in the list:** Check that the cable carries data rather than only power, and that the phone supports OTG.
+- **USB-heimild hafnað:** Taktu hnútinn úr sambandi og settu hann aftur í. Android spyr aftur við endurtengingu.
+- **Enginn hnútur á listanum:** Athugaðu að strengurinn beri gögn en ekki bara rafmagn, og að síminn styðji OTG.
 
-## TCP/IP (Network)
+## TCP/IP (Net)
 
-Some MT_SW nodes support Wi-Fi/Ethernet connectivity, allowing TCP-based connections over your local network. Get the node onto your network first. Connect to it over Bluetooth or USB, open **Settings → Device configuration → Network**, and under **Wi-Fi Options** turn on **WiFi Enabled** and enter the **SSID** and **Password**. The Network screen appears only for nodes whose hardware supports Wi-Fi or Ethernet. Once the node has an address, come back and connect to it over the network.
+Sumir mesh-hnútar styðja Wi-Fi/Ethernet, sem gerir TCP-tengingar mögulegar um staðarnetið þitt. Komdu hnútnum fyrst á netið þitt. Tengstu við hann um Bluetooth eða USB, opnaðu **Stillingar → Stillingar tækis → Net**, og undir **Wi-Fi-valkostir** kveiktu á **WiFi virkt** og skrifaðu inn **SSID** og **Lykilorð**. Netskjárinn birtist aðeins fyrir hnúta sem vélbúnaðurinn styður Wi-Fi eða Ethernet fyrir. Þegar hnúturinn hefur vistfang skaltu koma aftur og tengjast honum í gegnum netið.
 
-### Connecting over the Network
+### Tengjast um netið
 
-1. Make sure the node is on the same local network as your phone or desktop.
-2. On the **Connect** tab, select **Network** in the transport selector.
-3. Choose the node one of two ways:
-   - **Scan for network devices**: toggle this on to auto-discover nodes that advertise themselves on the local network (mDNS / `_meshtastic._tcp`). Discovered devices appear in the list; tap one to connect.
-   - **Add device manually…**: enter the node's IP address (or hostname) and port (default: `4403`), or a `ws://` or `wss://` URL to reach it over WebSocket (below).
-4. Previously used network addresses are remembered under **Recent Network Devices** for reconnection (touch & hold to remove one).
+1. Gakktu úr skugga um að hnúturinn sé á sama staðarneti og síminn eða tölvan.
+2. Á flipanum **Tengjast**, veldu **Net** í flutningsvalinu.
+3. Veldu hnútinn á einn af tveimur leiðum:
+   - **Leita að netfæki**: kveiktu á þessu til að finna sjálfkrafa hnúta sem auglýsa sig á staðarnetinu (mDNS / `_meshtastic._tcp`). Fundin tæki birtast á listanum; ýttu á eitt til að tengjast.
+   - **Bæta við tæki handvirkt…**: skrifaðu inn IP-vistfang hnútsins (eða hýsilheiti) og gátt (sjálfgefið: `4403`), eða `ws://` eða `wss://` vefslóð til að ná til hans um WebSocket (sjá hér að neðan).
+4. Áður notuð netvistföng eru munuð undir **Nýleg netfæki** til endurtengingar (ýttu og haltu inni til að fjarlægja eitt).
 
 ### WebSocket
 
-A node whose firmware serves the WebSocket phone API answers at `/api/v1/ws`. Released firmware does not serve it yet. Enter its address as a URL, such as `ws://192.168.1.50` or `wss://meshtastic.local:9443`. The path defaults to `/api/v1/ws`, and the port goes in the URL, so the port field is not used. Nodes use a self-signed certificate that the app doesn't trust, so on Android and desktop connect with `ws://`.
+Hnútur sem fastbúnaðurinn þjónar WebSocket-símaviðmótinu svarar á `/api/v1/ws`. Útgefinn fastbúnaður þjónar því ekki ennþá. Skrifaðu vistfangið inn sem vefslóð, til dæmis `ws://192.168.1.50` eða `wss://meshtastic.local:9443`. Slóðin er sjálfgefið `/api/v1/ws`, og gáttin fer í vefslóðina, svo gáttarreiturinn er ekki notaður. Hnútar nota sjálfundirritað skírteini sem forritið treystir ekki, svo á Android og tölvu tengstu með `ws://`.
 
-If the node has nothing at `/api/v1/ws`, the app says its firmware doesn't support WebSocket connections yet and to update the firmware or connect over TCP. If it refuses the connection for another reason, or the address has a different path, the app says to check that the path is `/api/v1/ws` and that the node's firmware has the WebSocket API. The app refuses a WebSocket address on port `4403`, the node's TCP API, and one whose scheme doesn't fit the port: `ws://` on `443` or `9443`, the ports firmware serves TLS on. Addresses that differ only in the letter case of the scheme or host, or in a default port (`80` for `ws://`, `443` for `wss://`) are the same device.
+Ef hnúturinn hefur ekkert á `/api/v1/ws`, segir forritið að fastbúnaður hans styðji ekki WebSocket-tengingar ennþá og að uppfæra fastbúnaðinn eða tengjast um TCP. Ef hann hafnar tengingunni af öðrum ástæðum, eða vistfangið hefur aðra slóð, segir forritið að athuga að slóðin sé `/api/v1/ws` og að fastbúnaður hnútsins hafi WebSocket-viðmótið. Forritið hafnar WebSocket-vistfangi á gátt `4403`, TCP-viðmóti hnútsins, og einnig vistfangi þar sem tengiðgerðin passar ekki við gáttina: `ws://` á `443` eða `9443`, gáttunum sem fastbúnaðurinn þjónar TLS á. Vistföng sem eru eingöngu ólík í hástöfum í tengiðgerð eða hýsli, eða í sjálfgefinni gátt (`80` fyrir `ws://`, `443` fyrir `wss://`) eru sama tækið.
 
-Network discovery uses mDNS, which only works when both your phone and the node are on the same subnet. If the phone is not on Wi-Fi at all, the app warns that a network scan may find nothing. On Android 17 and newer, the app needs the **Local network permission** to reach a node on your own Wi-Fi at all, not only to discover it, so typing the address by hand does not work around a denied permission. Grant it from the card on the Network pane, or from the **Permissions** section of **Settings**. A node on a public address, or one reached over a VPN, needs no permission.
+Netleit notar mDNS, sem virkar aðeins þegar bæði síminn og hnúturinn eru á sama undirneti. Ef síminn er alls ekki á Wi-Fi, varar forritið við að netleit gæti ekki fundið neitt. Á Android 17 og nýrra þarf forritið **Staðarnets-heimild** til að ná til hnúts á þínu eigin Wi-Fi yfirleitt, ekki bara til að finna hann, svo það virkar ekki að skrifa vistfangið inn handvirkt til að sniðganga hafnaða heimild. Veittu hana af kortinu á Net-rúðunni, eða úr hlutanum **Heimildir** í **Stillingum**. Hnútur á opinberu vistfangi, eða sá sem er náð um VPN, þarf enga heimild.
 
-### When to Use TCP
+### Hvenær á að nota TCP
 
-- Node is on the same local network
-- Testing with a simulated node
-- Environments where Bluetooth has interference issues
+- Hnúturinn er á sama staðarneti
+- Prófun með hermdum hnúti
+- Umhverfi þar sem Bluetooth hefur truflanir
 
-### Wi-Fi Provisioning for mPWRD-OS
+### Wi-Fi-uppsetning fyrir mPWRD-OS
 
-**Settings → Wi-Fi Provisioning for mPWRD-OS** is a separate, narrower tool. It sends Wi-Fi credentials over Bluetooth to **mPWRD-OS** devices only, using their own protocol. It does not configure Wi-Fi on an ordinary MT_SW node. It is available on Android, desktop and web.
+**Stillingar → Wi-Fi-uppsetning fyrir mPWRD-OS** er sérstakt og þrengra verkfæri. Það sendir Wi-Fi-innskráningargögn um Bluetooth til **mPWRD-OS** tækja eingöngu, með þeirra eigin samskiptareglum. Það stillir ekki Wi-Fi á venjulegum mesh-hnút. Það er í boði á Android, tölvu og vef.
 
-1. Open the screen and wait while the app searches over Bluetooth, then tap your device in the list. Each row shows the device's name and signal strength, and its Bluetooth address where the platform reports one (Android, and desktop on Linux). On macOS, iOS and in the browser the platform hides the address, so choose by name. Tap **Scan again** if the device is not listed. In a browser, **Choose device** opens the browser's own list.
-2. A link that names a device by address shows that address and **Connect** and **Cancel** buttons first. Compare the address with the one on the device, then tap **Connect**. Where the platform does not report addresses, the link can't be used: the screen says so and you choose the device yourself.
-3. Tap **Scan for networks**, then pick a network from **Available networks**, or turn on **Hidden network** and type the name into **Network name (SSID)**.
-4. Enter the **Password** and tap **Apply**.
-When the device joins the network, the screen shows **Device Connected** with its **IP Address** (**IP unavailable** when it didn't report one), and a **Complete Device Setup** card with the default sign-in and an **Open SSH Client** button. Sign in over SSH to change the default username and password.
+1. Opnaðu skjáinn og bíddu meðan forritið leitar um Bluetooth, og ýttu síðan á tækið þitt á listanum. Hver lína sýnir heiti tækisins og styrk merkisins, ásamt Bluetooth-vistfangi þess þar sem stýrikerfið gefur það upp (Android, og tölva á Linux). Á macOS, iOS og í vafra felur stýrikerfið vistfangið, svo veldu eftir heiti. Ýttu á **Leita aftur** ef tækið er ekki á listanum. Í vafra opnar **Velja tæki** lista vafrans.
+2. Tengill sem nefnir tæki með vistfangi sýnir það vistfang og hnappana **Tengjast** og **Hætta við** fyrst. Berðu vistfangið saman við það sem er á tækinu, og ýttu síðan á **Tengjast**. Þar sem stýrikerfið gefur ekki upp vistföng er ekki hægt að nota tengilinn: skjárinn segir það og þú velur tækið sjálf/ur.
+3. Ýttu á **Leita að netum**, og veldu síðan net af listanum **Tiltæk net**, eða kveiktu á **Falið net** og skrifaðu heitið inn í **Heiti nets (SSID)**.
+4. Skrifaðu **Lykilorð** inn og ýttu á **Nota**.
+Þegar tækið tengist netinu sýnir skjárinn **Tæki tengt** með **IP-vistfangi** sínu (**IP ekki tiltækt** ef það gaf það ekki upp), og kortið **Ljúka uppsetningu tækis** með sjálfgefinni innskráningu og hnappnum **Opna SSH-biðlara**. Skráðu þig inn um SSH til að breyta sjálfgefnu notandanafni og lykilorði.
 
-If the scan reports **No networks found** or fails outright, move the phone closer to the device and scan again. If **Failed to apply Wi-Fi configuration** comes back, check the password and try again.
+Ef leitin skilar **Engin net fundust** eða mistekst alveg, færðu símann nær tækinu og leitaðu aftur. Ef **Ekki tókst að nota Wi-Fi-stillinguna** birtist, athugaðu lykilorðið og reyndu aftur.
 
-## After Your First Connection
+## Eftir fyrstu tengingu
 
-Being connected is not the same as being able to transmit.
+Að vera tengd/ur er ekki það sama og að geta sent.
 
-A node leaves the factory with no LoRa region set, and it does not transmit until you set one. The first time you connect such a node, the app opens a guided setup, and the **Connect** tab shows a **Set your region** card that reopens it. The setup opens on an introduction (**Next**, or **Not now** to leave) and takes you through four choices before a summary:
+Hnútur fer frá verksmiðju án LoRa-svæðis stilltu, og hann sendir ekki fyrr en þú stillir það. Í fyrsta skipti sem þú tengist slíkum hnút opnar forritið leiðsagða uppsetningu, og flipinn **Tengjast** sýnir kortið **Stilltu svæðið þitt** sem opnar hana aftur. Uppsetningin byrjar á kynningu (**Næst**, eða **Ekki núna** til að hætta) og leiðir þig í gegnum fjögur val áður en samantekt kemur:
 
-1. **Region.** Search the list for the region you are in. The app suggests the one that matches your language and region settings; confirm it or pick another. **Next** stays unavailable until a region is chosen.
-2. **Preset.** The modem preset sets the range and speed of the mesh, and everyone on a mesh uses the same one. **Save** writes the region and the preset together. On firmware older than 2.8 the node restarts after saving, and the setup continues once it reconnects.
-3. **Name.** Enter the names other people see in their node lists and on their maps. On firmware that offers it, the page also has a **Status Message**. **Save** writes the names, and **Skip** moves on without saving. Licensed operators skip this page.
-4. **Nearby meshes.** On a node with the [Mesh Beacon](discovery#mesh-beacon) module, turn on **Listen for beacons** to keep invitations from nearby meshes, then tap **Join** or **Add channel** on one you have heard.
+1. **Svæði.** Leitaðu á listanum að svæðinu þar sem þú ert. Forritið stingur upp á því sem passar við tungumála- og svæðisstillingar þínar; staðfestu það eða veldu annað. **Næst** er óvirkt þar til svæði hefur verið valið.
+2. **Forstilling.** Mótaldsforstillingin ræður drægi og hraða netsins, og allir á netinu nota sömu. **Vista** skrifar svæðið og forstillinguna saman. Á fastbúnaði eldri en 2.8 endurræsist hnúturinn eftir vistun, og uppsetningin heldur áfram þegar hann tengist aftur.
+3. **Heiti.** Skrifaðu inn nöfnin sem aðrir sjá í hnútalistum sínum og á kortum sínum. Á fastbúnaði sem býður það hefur síðan einnig **Stöðuskilaboð**. **Vista** skrifar nöfnin, og **Sleppa** heldur áfram án þess að vista. Leyfishafar sleppa þessari síðu.
+4. **Net í nágrenni.** Á hnúti með [Mesh-merkinu](discovery#mesh-beacon) einingunni, kveiktu á **Hlusta eftir merkjum** til að halda boðum frá netum í nágrenninu, og ýttu síðan á **Taka þátt** eða **Bæta við rás** á því neti sem þú hefur heyrt í.
 
-The setup writes only to the node you are connected to, and only while that connection holds. If you close the setup, the app doesn't open it for that node again on its own. Once the region is set, the card reads **Edit radio settings**. The **Settings** screen has a row for your own node that reads **Set up radio** until the region is set and **Edit radio settings** after.
+Uppsetningin skrifar aðeins á hnútinn sem þú ert tengd/ur við, og aðeins meðan sú tenging helst. Ef þú lokar uppsetningunni opnar forritið hana ekki aftur fyrir þann hnút af sjálfu sér. Þegar svæðið er stillt birtist kortið ekki lengur. Stillingaskjárinn hefur línu fyrir þitt eigið tæki sem segir **Stilla tæki** þar til svæðið er stillt, og **Breyta stillingum tækis** eftir það.
 
-Once the region is set, the tab also warns you if the node is receive-only: a **Transmit is disabled** card, reading "This device can receive but will not send anything over LoRa." Tap it to open the LoRa screen and turn **Transmit Enabled** back on. An unset region already stops the node transmitting, so the app names that first and holds the transmit card back until you have set a region.
+Þegar svæðið er stillt varar flipinn þig líka við ef hnúturinn getur bara tekið á móti: kort **Sending er óvirk**, sem segir „Þetta tæki getur tekið á móti en mun ekki senda neitt yfir LoRa.“ Ýttu á það til að opna LoRa-skjáinn og kveikja aftur á **Sending virk**. Óstillt svæði stöðvar nú þegar sendingu hnútsins, svo forritið nefnir það fyrst og heldur sendikortinu til baka þar til þú hefur stillt svæði.
 
-These cards appear only for the node you are connected to when it is not in managed mode and its settings are writable.
+Þessi kort birtast aðeins fyrir hnútinn sem þú ert tengd/ur við þegar hann er ekki í stýrðri stillingu og stillingar hans er hægt að breyta.
 
-For more information, see [Settings — Radio & User](settings-radio-user#lora-config).
+Frekari upplýsingar eru í [Stillingar — Tæki og notandi](settings-radio-user#lora-config).
 
-### Transparent mode
+### Gegnsæ stilling
 
-A node in transparent mode is the radio for another program, such as meshtasticd. It passes raw LoRa frames to that program and does nothing else, so messaging, positions, node updates and remote admin do not work from the app.
+Hnútur í gegnsærri stillingu er tækið fyrir annað forrit, eins og meshtasticd. Hann sendir hrá LoRa-ramma til þess forrits og gerir ekkert annað, svo skilaboð, staðsetningar, hnútauppfærslur og fjarstjórnun stjórnanda virka ekki úr forritinu.
 
-When you connect to a node that has transparent mode on, the app shows a notice with two choices:
+Þegar þú tengist hnúti þar sem gegnsæ stilling er kveikt, sýnir forritið tilkynningu með tveimur valkostum:
 
-- **Turn off** clears transparent mode and leaves every other LoRa setting as it was. This stops any host that is using the node as its radio. The app reports success once the node confirms the setting is off. If the node still reports it on, or does not answer, the notice says so and offers **Retry**.
-- **Leave on** closes the notice. A **Transparent mode is on** card stays on the **Connections** tab for the rest of the connection; tap it to open the notice again. The notice also returns the next time you connect to the node.
+- **Slökkva** tekur gegnsæju stillinguna af og skilur allar aðrar LoRa-stillingar eftir eins og þær voru. Þetta stöðvar hvern hýsil sem notar hnútinn sem tæki sitt. Forritið tilkynnir árangur þegar hnúturinn staðfestir að stillingin sé slökkt. Ef hnúturinn segir hana enn kveikta, eða svarar ekki, segir tilkynningin það og býður upp á **Reyna aftur**.
+- **Hafa kveikt** lokar tilkynningunni. Kortið **Gegnsæ stilling er kveikt** er áfram á flipanum **Tengingar** út tenginguna; ýttu á það til að opna tilkynninguna aftur. Tilkynningin birtist líka næst þegar þú tengist hnútnum.
 
-While transparent mode is on, the message composer is replaced by a line saying that sending is off, and a resend or a reaction is refused with the same reason. A reply typed into a message notification is refused too, and a notification says why.
+Meðan gegnsæ stilling er kveikt kemur í stað skrifgluggans skilaboð um að sending sé óvirk, og endursending eða viðbrögð eru hafnað með sömu ástæðu. Svar sem er skrifað í skilaboðatilkynningu er líka hafnað, og tilkynning segir hvers vegna.
 
-You can also change the setting on **Settings → LoRa**, on the **Advanced** card, for the node you are connected to. Turning it off there is confirmed the same way: the notice reads the setting back and reports the result. Turning it on is confirmed too: the save finishes once the node reports transparent mode on. Firmware that does not support transparent mode ignores the setting, and the save then says so.
+Þú getur líka breytt stillingunni á **Stillingar → LoRa**, á kortinu **Ítarlegt**, fyrir hnútinn sem þú ert tengd/ur við. Að slökkva þar er staðfest á sama hátt: tilkynningin les stillinguna til baka og tilkynnir niðurstöðuna. Að kveikja er líka staðfest: vistun klárast þegar hnúturinn tilkynnir að gegnsæ stilling sé kveikt. Fastbúnaður sem styður ekki gegnsæja stillingu hunsar stillinguna, og vistunin segir það þá.
 
-## Live Update
+## Aðlagandi tilkynningar
 
-On Android 16 and newer, the **Connect** tab has a **Live Update** row while you are connected. It puts one thing you choose in the status bar and in the MT_SW notification in the notification shade; nothing changes inside the app:
+Á Android 16 og nýrra er **Stillingar** með línunni **Aðlagandi tilkynningar** rétt fyrir ofan upplýsingahlutann (við hlið tilkynningastýringar forritsins). Hún setur eitt atriði sem þú velur í stöðustikuna og þjónustutilkynninguna:
 
-- **Mesh status:** the connection, how many nodes are online, your unread messages and your node's battery. The status bar shows the nodes online, such as `5/12`.
-- **Track a node:** one node's battery, signal, when it was last heard, its hops and its distance from your node. The status bar shows its battery, or how long ago it was heard when it reports no battery. Pick the node from a list with favorites first, then the most recently heard, or search it by name.
+- **Staða netsins:** allt um hnútinn þinn — tenginguna, hversu margir hnútar eru á netinu, ólesin skilaboð, rafhlöðu, keyrslutíma, álag á rás og loftími, umferð (send, móttekin, gölluð, tvítekin, endursend), hávaðastig og vélbúnaðarálag: örgjörvi (CPU), RAM, flass, PSRAM og styrkur Wi-Fi-merkis (hvað sem hnúturinn gefur upp). Stöðustikan sýnir hnúta á netinu, eins og `5/12`.
+- **Fylgstu með hnúti:** valins hnúts rafhlaða, merki, hlutverk, álag á rás og loftími, umferð og álag á örgjörva og minni (það sem hnúturinn sendi síðast), hvenær heyrðist í honum síðast, stökk hans og fjarlægð frá þínum hnúti. Stöðustikan sýnir rafhlöðu hans, eða hversu langt er síðan heyrðist í honum þegar hann gefur ekki upp rafhlöðu. Veldu hnútinn af lista þar sem uppáhald er fyrst, síðan sá sem heyrðist síðast, eða leitaðu að honum eftir heiti.
 
-Tap the row to start one or switch to the other. Only one runs at a time, and it is off until you start it. On a node's details, **Track in Live Update** starts tracking that node directly.
+Ýttu á línuna til að byrja á einni, skipta yfir í hina, eða stöðva. Aðeins ein er í gangi í einu, og hún er slökkt þar til þú byrjar hana. Á upplýsingum hnúts byrjar **Fylgjast með í aðlagandi tilkynningum** að fylgjast beint með þeim hnúti.
 
-While one runs, the row says what it shows and has a **Stop** button, and the notification itself has a **Stop Live Update** action. Either ends it and leaves the radio connected; the notification goes back to its usual connection state and mesh statistics.
+Meðan ein er í gangi segir línan hvað hún sýnir og hefur hnappinn **Stöðva**, og þjónustutilkynningin sjálf hefur aðgerðina **Stöðva aðlagandi tilkynningar**. Hvort tveggja lýkur henni og skilur tækið eftir tengt; tilkynningin fer aftur í venjulegt tengiástand sitt og netsstatistík.
 
-A dropped link keeps it running and shows the connection state until the node is back. Disconnecting, switching nodes, or deleting or ignoring the tracked node stops it. If the row says Live Updates are turned off for MT_SW, Android shows it as an ordinary notification until you allow them in system settings.
+Ef tengingin rofnar heldur hún áfram að ganga og sýnir tengistöðuna þar til hnúturinn er kominn aftur. Aftenging, skipti á hnútum, eða eyðing eða hunsun fylgda hnútsins stöðvar hana. Ef línan segir að aðlagandi tilkynningar séu slökktar fyrir forritið, sýnir Android þær sem venjulega tilkynningu þar til þú leyfir þær í kerfisstillingum.
 
-## Reconnection Behavior
+## Hegðun við endurtengingu
 
-The app reconnects to the last selected node on startup. You can switch transports from the **Connect** tab at any time.
+Forritið tengist aftur við síðasta valda hnútinn við ræsingu. Þú getur skipt um flutning af flipanum **Tengjast** hvenær sem er.
 
-A node serves one WebSocket connection at a time. When another app takes it ("Another app took this radio's WebSocket connection"), or the node closes it over a message that was too large, the app does not reconnect on its own, even when the network comes back. Connect again from the **Connect** tab to take it back.
+Hnútur þjónar einni WebSocket-tengingu í einu. Þegar annað forrit tekur hana („Annað forrit tók WebSocket-tengingu þessa tækis“), eða hnúturinn lokar henni vegna skilaboðs sem var of stórt, tengist forritið ekki sjálft aftur, jafnvel þegar netið kemur aftur. Tengstu aftur af flipanum **Tengjast** til að taka hana til baka.
 
-To disconnect, tap the disconnect button on the **Connect** tab:
+Til að aftengjast, ýttu á aftengingarhnappinn á flipanum **Tengjast**:
 
-![Disconnect from the node](../../assets/screenshots/connections_disconnect.png)
+![Aftengjast hnútnum](../../assets/screenshots/connections_disconnect.png)
 
-## Quick Settings Tile
+## Flýtistillingarreitur
 
-On Android you can add a **MT_SW** tile to Quick Settings: pull down the notification shade, tap the edit (pencil) button, and drag the tile into place.
+Á Android geturðu bætt reit **MT_SW_APP** við Flýtistillingar: dragðu niður tilkynningaskjáinn, ýttu á breytingarhnappinn (blýantinn), og dragðu reitinn á sinn stað.
 
-- **Connected** - the tile is on and shows your node's short name. Tap it to disconnect, the same as the disconnect button on the **Connect** tab.
-- **Connecting** - the tile is on and reads "Connecting". Tap it to cancel.
-- **Disconnected** or **Device sleeping** - the tile is off. Tap it to reconnect to the node you last selected.
-- **No device selected** - tap the tile to open the **Connect** tab and pick a node.
+- **Tengt** - reiturinn er kveiktur og sýnir stutt heiti hnútsins þíns. Ýttu á hann til að aftengjast, eins og aftengingarhnappurinn á flipanum **Tengjast**.
+- **Tengist** - reiturinn er kveiktur og segir „Tengist“. Ýttu á hann til að hætta við.
+- **Ekki tengt** eða **Tæki í svefni** - reiturinn er slökktur. Ýttu á hann til að tengjast aftur við hnútinn sem þú valdir síðast.
+- **Ekkert tæki valið** - ýttu á reitinn til að opna flipann **Tengjast** og velja hnút.
 
-Disconnecting forgets the selected node, so after a disconnect the tile opens the **Connect** tab. If Android does not let the app reconnect in the background, the tile opens the app instead and the connection starts from there. On a locked phone the tile asks you to unlock first.
+Aftenging gleymir valda hnútnum, svo eftir aftengingu opnar reiturinn flipann **Tengjast**. Ef Android leyfir ekki forritinu að tengjast aftur í bakgrunni, opnar reiturinn forritið í staðinn og tengingin hefst þaðan. Á læstum síma biður reiturinn þig fyrst um að opna.
 
-## Desktop Connections
+## Tengingar á tölvu
 
-On Desktop (Linux/macOS/Windows), the app supports:
+Á tölvu (Linux/macOS/Windows) styður forritið:
+- **Bluetooth (BLE)** — um Kable-safnið; virkar á macOS, Linux og Windows
+- **USB-raðtenging** — helsta þráðbundna tengiaðferðin
+- **TCP/IP** — fyrir hnúta á neti, eða [WebSocket](#websocket) með `ws://` vefslóð
 
-- **Bluetooth (BLE)** — via the Kable library; works on macOS, Linux, and Windows
-- **USB Serial** — primary wired connection method
-- **TCP/IP** — for network-connected nodes, or [WebSocket](#websocket) with a `ws://` URL
+Sjá [Skjáforritið](desktop) fyrir upplýsingar um hvert stýrikerfi og flýtilykla.
 
-See [Desktop App](desktop) for platform-specific details and keyboard shortcuts.
+## Tengingar í vafra
 
-## Web Connections
+Vefforritið nær í tæki um Bluetooth- og raðviðmót vafrans sjálfs, og um [WebSocket](#websocket) á netinu, svo það sem er í boði fer eftir vafranum:
 
-The web app reaches a radio through the browser's own Bluetooth and serial APIs, and over [WebSocket](#websocket) on the network, so what it offers depends on the browser:
+| Flutningur | Virkar í |
+|---|---|
+| Bluetooth | Chrome, Edge og Opera á Windows, macOS, ChromeOS og Android. Chrome á Linux þarf `chrome://flags/#enable-experimental-web-platform-features`. |
+| USB-raðtenging | Chrome, Edge og Opera á tölvu. |
+| Net | Allir vafrar, til hnúts sem þjónar WebSocket-símaviðmótinu. Vafri getur ekki opnað TCP-tengingu á gátt `4403`. |
 
-| Transport  | Works in                                                                                                                                                                           |
-| ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Bluetooth  | Chrome, Edge and Opera on Windows, macOS, ChromeOS and Android. Chrome on Linux needs `chrome://flags/#enable-experimental-web-platform-features`. |
-| USB serial | Chrome, Edge and Opera on a computer.                                                                                                                              |
-| Network    | Every browser, to a node that serves the WebSocket phone API. A browser cannot open the TCP connection on port `4403`.                             |
+Valið sýnir aðeins þá flutninga sem þessi vafri hefur, og kort nefnir hvað vantar og hvaða vafrar hafa það. Firefox og Safari hafa hvorki Bluetooth né raðtengingu, svo þeir bjóða aðeins **Net**.
 
-The selector shows only the transports this browser has, and a card names what is missing and which browsers have it. Firefox and Safari have neither Bluetooth nor serial, so they offer only **Network**.
+- **Bluetooth:** **Leita að Bluetooth-tækjum** opnar val vafrans á tækjum. Að velja hnút þar er valið sjálft, og forritið tengist strax. Hnútur sem þarf pörun lætur kerfið biðja um PIN-númer hans, það sem er á skjá hnútsins eða fasta PIN-númerið hans.
+- **USB-raðtenging:** vafrinn sýnir aðeins þau tengi sem þú hefur leyft þessari síðu að nota, svo hnútur sem er tengdur birtist ekki sjálfkrafa. **Bæta við raðtæki…** opnar val vafrans á tengjum, síað að USB-raðflögum og borðum sem hnútar nota, og tengist því tengi sem þú velur. **Sýna öll raðtengi…** opnar það ósíað. Þekkt borð birtist með nafni, eins og RAK4631, og önnur tengi eftir flögu eða USB-auðkenni.
+- **Net:** **Bæta við tæki handvirkt…** tekur `ws://` eða `wss://` vefslóð, eða einfaldan hýsil. Einfaldur hýsill á gátt `443` eða `9443`, gáttunum sem fastbúnaðurinn þjónar TLS á, tengist með `wss://`, og á gátt `80` með `ws://`; á annarri gátt notar hann `wss://` þegar síðan sjálf var opnuð um `https://`, og `ws://` annars. Á meshtasticd notaðu gátt `9443`: venjulega `HTTPPort` hlustar aðeins á hnútinn sjálfan nema `HTTPBindAll` sé stillt. IPv6-vistfang fer í hornklofa, til dæmis `[fd00::1]`. Það er engin netleit í vafra. `wss://` vistfang þarf að samþykkja skírteini hnútsins fyrst: opnaðu `https://` og vistfang og gátt hnútsins í flipa, til dæmis `https://192.168.1.50:9443`, og samþykktu aðvörunina. Chrome spyr um heimild fyrir staðarnetsaðgang í fyrsta skipti sem síða sem var opnuð um `https://` nær í hnút; sumir vafrar loka á `ws://` vistfang frá slíkri síðu, svo notaðu `wss://` þar. Vafri segir ekki síðunni hvers vegna WebSocket mistókst, svo skilaboð forritsins telja upp hvað á að athuga fyrir vistfangið sem það reyndi.
 
-- **Bluetooth:** **Scan for Bluetooth devices** opens the browser's device chooser. Picking a node there is the selection, and the app connects at once. A node that needs pairing makes the system ask for its PIN, the one on the node's screen or its fixed PIN.
-- **USB serial:** the browser lists only the ports you have allowed this site to use, so a plugged-in node does not appear on its own. **Add serial device…** opens the browser's port chooser, filtered to the USB serial chips and boards MT_SW nodes use, and connects to the port you pick. **Show all serial ports…** opens it unfiltered. A known board shows by name, such as RAK4631, and other ports by their chip or USB ID.
-- **Network:** **Add device manually…** takes a `ws://` or `wss://` URL, or a bare host. A bare host on port `443` or `9443`, the ports firmware serves TLS on, connects with `wss://`, and on port `80` with `ws://`; on any other port it uses `wss://` when the page itself was opened over `https://` and `ws://` otherwise. On meshtasticd use port `9443`: its plain `HTTPPort` listens only on the node itself unless `HTTPBindAll` is set. An IPv6 address goes in brackets, such as `[fd00::1]`. There is no network scan in a browser. A `wss://` address needs the node's certificate accepted first: open `https://` and the node's address and port in a tab, such as `https://192.168.1.50:9443`, and accept the warning. Chrome asks to allow local network access the first time a page opened over `https://` reaches a node; some browsers block a `ws://` address from such a page, so use `wss://` there. A browser does not tell the page why a WebSocket failed, so the app's message lists what to check for the address it tried.
+## Tengd efni
 
-## Related Topics
-
-- [Getting Started](onboarding) — first-launch setup and permissions
-- [Settings — Radio & User](settings-radio-user) — Bluetooth, region, and network configuration
-- [Messages & Channels](messages-and-channels) — send your first message once the node is connected
-- [Nodes](nodes) — see who else is on your mesh
-- [Desktop App](desktop) — desktop-specific connection details
-- [Supported devices](https://meshtastic.org/docs/hardware/devices) — full list of compatible nodes on meshtastic.org
+- [Byrjun](onboarding) — uppsetning við fyrstu ræsingu og heimildir
+- [Stillingar — Tæki og notandi](settings-radio-user) — Bluetooth-, svæðis- og netstillingar
+- [Skilaboð og rásir](messages-and-channels) — sendu fyrstu skilaboðin þegar hnúturinn er tengdur
+- [Hnútar](nodes) — sjáðu hverjir aðrir eru á netinu þínu
+- [Skjáforritið](desktop) — upplýsingar um tengingar sem eru sérstakar fyrir tölvu
+- [Studd tæki](https://meshtastic.org/docs/hardware/devices) — full skrá yfir samhæfa hnúta á meshtastic.org

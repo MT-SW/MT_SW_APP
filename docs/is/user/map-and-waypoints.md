@@ -1,9 +1,9 @@
 ---
-title: Map & Waypoints
-parent: User Guide
+title: Kort og leiðarpunktar
+parent: Notendahandbók
 nav_order: 6
 last_updated: 2026-12-22
-description: View node positions on the map, create and share waypoints, manage map layers, Site Planner and signal surveys, and control position sharing and privacy.
+description: Skoðaðu staðsetningar hnúta á korti, búðu til og deildu leiðarpunktum, stjórnaðu kortlögum, Svæðisskipuleggjandanum og merkjakönnunum, og stjórnaðu deilingu staðsetningar og friðhelgi.
 aliases:
   - map
   - waypoints
@@ -16,264 +16,207 @@ aliases:
   - kml
 ---
 
-# Map & Waypoints
+# Kort og leiðarpunktar
 
-The Map screen shows the geographic positions of nodes on your mesh, along with shared waypoints.
+Kortsýnin sýnir landfræðilegar staðsetningar hnúta á netinu þínu, ásamt deildum leiðarpunktum.
 
-In the web app the map, node maps, tracks, the traceroute map and the discovery map work on MapLibre, and the [Site Planner](#site-planner) and [map layers](#map-layers) work there too. Imported files and coverage estimates last until you reload or close the browser tab, and `.kmz` files can't be imported. Offline terrain downloads are in the Android and desktop apps only, and offline maps and the AR mesh view on Android only.
+Í vefforritinu virka kortið, hnútakort, slóðir, leiðarrakningarkortið og uppgötvunarkortið á MapLibre, og [Svæðisskipuleggjandinn](#site-planner) og [kortlögin](#map-layers) virka þar líka. Innfluttar skrár og þekjumat endast þar til þú endurhleður eða lokar vafraflipanum, og `.kmz`-skrár er ekki hægt að flytja inn. Kort án nets og niðurhal landslags eru aðeins í Android- og tölvuforritunum.
 
-## Map View
+## Kortsýn
 
-The map displays:
+Kortið sýnir:
+- **Staðsetningar hnúta** — litaðar merkingar fyrir hvern hnút sem tilkynnir staðsetningu
+- **Leiðarpunkta** — deilda áhugaverða staði
+- **Staðsetning þín** — núverandi GPS-staðsetning þín
 
-- **Node positions** — colored markers for each node reporting location
-- **Waypoints** — shared points of interest
-- **Your position** — your current GPS location
+### Merkingar hnúta
 
-### Node Markers
+Hver hnútur sem tilkynnir staðsetningu birtist sem **hnútaflís** sem sýnir stutt heiti hnútsins. Flísin er lituð eftir auðkennislit hnútsins sjálfs (stöðugum lit sem er leiddur af hnútanúmeri hans) — sama flís og á hnútalistanum, svo hnútur lítur eins út alls staðar. Litur merkingarinnar gefur **ekki** til kynna hvort hnúturinn er á netinu eða ekki. Þegar staðsetning hnúts uppfærist í beinni blikkar merkingin hans stuttlega. Með því að ýta á flís opnast upplýsingar um þann hnút.
 
-Each node that reports a position is shown as a **node chip** marker displaying the node's short name. The chip is colored by the node's own identity color (a stable color derived from its node number) — the same chip used in the node list, so a node looks the same everywhere. Marker color does **not** encode online/offline status. When a node's position updates live, its marker briefly pulses. Tapping a chip opens that node's details.
+### Stjórntæki korts
 
-Nodes within 5 m of each other, which is common when they share a reduced position precision or sit at one site, are drawn as one chip with a count on its corner, showing a favorite or your own node when one is there. Tapping it lists every node at that spot, favorites first. Nearby markers are clustered as you zoom out. Tapping a cluster zooms in to fit its nodes, and a cluster whose nodes all share one spot lists them instead. With **Show Precision Circles** on, each spot's circle stays visible inside a cluster too.
+- **Aðdráttur** — klíptu eða notaðu +/- hnappana
+- **Hreyfa til** — dragðu til að skoða
+- **Miðja** — ýttu á staðsetningarhnappinn til að fylgja staðsetningu þinni
+- **Ýta á hnút** — ýttu á hnútamerkingu til að sjá upplýsingar
 
-### Map Controls
+Fljótandi stikan gefur skjótan aðgang að áttavitanum, valmyndum fyrir korttegund og lög, hnútasíum, Svæðisskipuleggjandanum og staðsetningarrakningu. Ýttu á áttavitann til að stilla norður efst, eða ýttu á staðsetningarhnappinn til að fylgja núverandi staðsetningu þinni. Meðan kortið fylgir þér snýr áttavitinn í staðinn hnitaláshaus á og af, svo kortið snýst með símanum. Á útgáfum fyrir **Google Play** bætist endurnýjunarhnappur í hópinn meðan netlag er sýnilegt; á **FOSS** og **Tölvu** skaltu endurnýja netlag úr eigin línu í lagablaðinu í staðinn.
 
-- **Zoom** — pinch or use +/- buttons
-- **Pan** — drag to explore
-- **Center** — tap the location button to follow your position
-- **Node tap** — tap a node marker to view details
+![Fljótandi stika korts með áttavita, síu, endurnýjun og staðsetningarstýringum](../../assets/screenshots/map_controls_overlay.png)
 
-The floating toolbar provides quick access to the compass, the map type and layers pickers, node filters, Site Planner, and location tracking. Tap the compass to reorient north-up, or tap the location button to follow your current position. While the map follows you, the compass instead turns heading lock on and off, so the map rotates with the phone. On **Google Play** builds a refresh button joins them while a network layer is showing; on **FOSS** and **Desktop**, refresh a network layer from its own row in the layers sheet instead.
+### Sía kortið
 
-![Map floating toolbar with compass, filter, refresh, and location controls](../../assets/screenshots/map_controls_overlay.png)
+Ýttu á síuhnappinn í fljótandi stikunni til að opna **Sía kort**. **Birting** stjórnar því sem er teiknað: **Aðeins uppáhald**, **Sýna leiðarpunkta**, **Sýna nákvæmnishringi**, og renna sem felur hnúta sem ekki hafa heyrst frá nýlega. **Hlutverk hnúta** er flís fyrir hvert tækishlutverk, auk **Allt** til að sýna öll hlutverk; valin flís þýðir að það hlutverk er sýnt. **Hnútar** þrengir mengið enn frekar með **Fela hnúta utan nets**, **Sýna aðeins beina hnúta**, **Aðeins undirritaðir**, **Aðeins dulkóðaðir**, **Undanskilja MQTT**, **Sýna hunsaða hnúta**, og **Hafa með óþekkta** — sömu reglur og [síurofar hnútalistans](nodes).
 
-### Filtering the Map
+Punktur á síuhnappinum þýðir að að minnsta kosti ein sía er að fela hnúta — athugaðu hana áður en þú ályktar að netið sé rólegt. Með því að slökkva á **Sýna leiðarpunkta** felur þú alla leiðarpunkta, þar með talið þína eigin. **Sýna hunsaða hnúta** bætir þeim við kortið í stað þess að sýna aðeins þá — ólíkt **Sýna aðeins hunsaða hnúta** á hnútalistanum.
 
-Tap the filter button in the floating toolbar to open **Filter map**. **Display** controls what is drawn: **Only Favorites**, **Show Waypoints**, **Show Precision Circles**, and a slider that hides nodes not heard from recently. **Node roles** is a chip per device role, plus **All** to show every role; a selected chip means that role is shown. **Nodes** narrows the set further with **Hide offline nodes**, **Only show direct nodes**, **Signed only**, **Encrypted only**, **Exclude MQTT**, **Show ignored nodes**, and **Include unknown** — the same rules as the node list's [filter toggles](nodes).
+## Sýn AR-nets
 
-A dot on the filter button means at least one filter is hiding nodes — check it before concluding the mesh is quiet. Turning **Show Waypoints** off hides every waypoint, including your own. **Show ignored nodes** adds them to the map rather than showing only them — unlike the node list's **Only show ignored Nodes**.
+Netsýnin teiknar hnúta og leiðarpunkta yfir myndavél símans, hvern í þeirri átt og í þeirri hæð þar sem hann stendur, með fjarlægð sinni og aldri staðsetningar sinnar. Hún þarf bakmyndavél og stefnuskynjara, svo hún birtist aðeins á Android-símum sem hafa hvort tveggja, bæði í Google Play- og FOSS-útgáfum. Hún er ekki í boði á tölvu. Við opnun biður hún um aðgang að myndavél og síðan staðsetningu.
 
-## AR mesh view
+Ýttu á hnapp netsýnarinnar (**Opna netsýn**) meðal hnappa kortsins, við hliðina á skipuleggjandanum, til að sjá allt netið. Sýnin opnast fyrst sem **landslagsyfirlit**: sjóndeildarhringurinn í allar áttir eins og hann sést frá þeim stað þar sem hnúturinn þinn stendur (staðsetning hans og hæð), með hnútunum settum við hann. Þú breytir staðnum með hnappinum „Frá“: hnútnum þínum (sjálfgefið), þessum síma, hvaða öðrum hnúti sem hefur staðsetningu, eða staðsetningu sem þú skrifar inn handvirkt. Hæð loftnetsins er sjálfgefið reiknuð út frá hæð hnútsins („Frá hnúti“) og má stilla handvirkt (2, 5, 10, 20, 30 m). Hnútar eru teiknaðir eins og á kortinu (litað merki með stutta heitinu) með **grænni** útlínu þegar þeir standa upp fyrir hryggina fyrir framan þá og **rauðri** þegar hryggur felur þá. Dragðu til að snúa sýninni, veldu landslagsdrægi (2, 5, 15, 25, 40, 80 eða 100 km; það hleður aðeins landslag) og, sér, „Hnútar allt að“ (25, 50, 100, 200, 500 eða 1000 km; sjálfgefið 100 km; hnútar utan landslagsdrægis eru samt teiknaðir og aðeins faldir af hæðum innan hlaðna landslagsins), og ýttu á hnút til að opna upplýsingar hans. „Valkostir“ stillir hæð loftnetanna á hnútunum sem sýndir eru, stuðul sjóndeildarhrings útvarps (4/3, eða 1 fyrir hreinlega rúmfræðilegan), sjónsvið (60°–360°), og að sýna aðeins hnúta í sjónlínu og nöfnin. Í „Valkostir“ getur þú líka kveikt á **Byggingum** (slökkt sjálfgefið): sjóndeildarhringurinn hækkar af byggingum úr OpenStreetMap. Þú sækir þær einu sinni („Sækja byggingar“, í kringum tengda tækið þitt: allar byggingar innan 15 km, aðeins þær háu — átta hæðir eða 20 m og hærri — við 25, 50 eða 100 km) og þær eru lesnar úr tækinu, svo opnun landslagsyfirlitsins helst hröð; „Eyða vistuðum byggingum“ fjarlægir þær. Þetta er eingöngu rúmfræði: hnútur í sjónlínu getur samt verið utan útvarpsdrægis, sem línusnið skipuleggjandans ákvarðar. Landslagið kemur frá sömu uppsprettu og skipuleggjandinn (netið þarf) og aðferðin frá Horizon-sýn MeshRF (GPL-3.0). Myndavélartáknið efst skiptir yfir í myndavélarsýnina sem lýst er hér að neðan, og til baka úr myndavélinni fer aftur í landslagsyfirlitið. Slóð eða leiðarrakning opnast beint í myndavélarsýninni. Sýnin er síuð með sömu stillingum **Sía kort** og kortið. Valmynd haldið-og-ýtt á hnútalistanum, upplýsingasíða hnúts, áttavitablaðið hans, staðsetningarskráin hans og leiðarrakningarkort opna sýnina líka. Opnuð frá hnút sýnir hún aðeins þann hnút, auk slóðarinnar eða leiðarinnar sem þú komst af. Landslagsyfirlitið snýst með símanum (hnappurinn **Áttaviti**; snerting á sýninni slekkur á áttavitanum svo þú getir litið í kringum þig með hendinni). Hnappurinn **Færa** sýnir sama kort og aðalkortið (grunnkort, aðdráttur, hnútar sem litaðar merkingar) með krossi í miðjunni: færðu það og slepptu, og landslagsyfirlitið er teiknað aftur frá nýja staðnum, hvar sem er á svæðinu (**Til baka í hnútinn minn** endurheimtir sjálfgefinn stað). Rofinn **Aðeins uppáhald** í „Valkostir“ sýnir aðeins uppáhaldshnúta. Hnútar sem gefa ekki upp nákvæma staðsetningu fá **nákvæmnishringi**: jarðhring á færslukortinu, sporöskjulaga lögun í stærð óvissunnar í landslagsyfirlitinu; slökktu á þeim í „Valkostir“. Drægi, hæðir loftneta, stuðull sjóndeildarhrings útvarps og hnútadrægi eru munuð. Sýnin notar sömu liti og restin af forritinu. Í „Valkostir“ er líka **Landslag án nets**: hnappurinn „Vista landslag“ vistar á tækinu landslagið í kringum staðinn sem þú horfir frá, fyrir hvert drægi upp að því sem valið er í „Hversu mikið landslag á að vista“ (2, 5, 15, 25, 40, 80 eða 100 km; sjálfgefið 100 km) (það tekur frá um tíu upp í nokkra tugi MB, og stærðin er sýnd). Vistaða landslagið virkar án netsins, og landslagsyfirlitið og tengiskipuleggjandinn nota það báðir; „Eyða vistuðu landslagi“ fjarlægir það. Útlit landslagsins (mýkir hryggir, dalþoka, bergáferð, skógar, hlý lágsólarbirta) fer eftir stillingunni **Gæði landslagsyfirlits** í „Fleiri valkostir“: _Sjálfvirkt_ (sjálfgefið: byrjar á bestu og lækkar sjálft þegar myndin hikstar), _Best_, _Mjög gott_ eða _Gott_ (létt). Handvirkt val slekkur á sjálfvirkri stillingu. Hryggirnir hafa glergradient með ljósri útlínu; berg- og skógaráferðin (korn og dökkur skógur í hlíðunum) er kveikt sérstaklega með stillingunni **Berg- og skógaráferð** (slökkt sjálfgefið).
 
-The mesh view draws nodes and waypoints over the phone's camera, each in the direction and at the height where it stands, with its distance and the age of its position. It needs a back camera and an orientation sensor, so it appears only on Android phones that have both, on Google Play and FOSS builds alike. It isn't available on Desktop. On opening, it asks for camera access and then location.
+- **Ýttu** á hnút til að opna upplýsingasíðu hans, eða á leiðarpunkt til að opna upplýsingar hans.
+- **Haltu inni** hnút eða leiðarpunkti til að finna hann. Sýnin segir hversu langt á að snúa og halla, síminn smellir þegar þú snýrð nær, og hann blikkar einu sinni þegar þú ert á markmiðinu.
+- Hnútur sem óvissa staðsetningar hans nær yfir eigin stað þinn hefur enga marktæka stefnu, svo hann fer á ratsjána neðst í staðinn. Beindu símanum niður til að stækka ratsjána.
+- Girðingar leiðarpunkta eru dregnar útlínur og sýnin segir þegar þú ert innan einnar.
+- [Merkjakannanir](#signal-survey) sem sýndar eru á kortinu eru málaðar á jörðina í kringum þig, í sömu litum, allt að um 300 m. Meðan könnun skráir segir sýnin það með fjölda mælinga, svo þú getir gengið leið og horft á þekjuna fyllast.
 
-Tap the mesh view button (**Open mesh view**) in the map's top bar to see the whole mesh, filtered by the same **Filter map** settings as the map. The node list's touch & hold menu, a node's detail page, its compass sheet, its position log, and a traceroute map open the view too. Opened from a node, it shows only that node, plus the track or route you came from.
+Þegar staðsetning símans þíns hefur enga hæð eru markmið í sömu hæð og þú og sýnin segir að hæðin sé áætluð. Án aðgangs að myndavél, eða meðan síminn er of heitur, heldur sýnin áfram sem áttaviti.
 
-- **Tap** a node to open its detail page, or a waypoint to open its info.
-- **Touch & hold** a node or waypoint to find it. The view says how far to turn and tilt, the phone ticks as you turn closer, and it pulses once you are on target.
-- A node whose position uncertainty covers your own spot has no meaningful direction, so it goes on the radar at the bottom instead. Point the phone down to enlarge the radar.
-- Waypoint geofences are outlined, and the view says when you are inside one.
-- [Signal survey](#signal-survey) sessions shown on the map are painted on the ground around you, in the same colors, out to about 300 m. While a survey records, the view says so with its reading count, so you can walk a route and watch coverage fill in.
+## Leiðarpunktar
 
-When your phone's position has no altitude, targets sit level with you and the view says elevation is approximate. Without camera access, or while the phone is too hot, the view carries on as a compass.
+Leiðarpunktar eru deildir áhugaverðir staðir, sýnilegir öllum á netinu þínu.
 
-## 3D map on Android XR
+### Búa til leiðarpunkt
 
-On an Android XR headset, the Google Play build adds a **Full Space** button. Full Space is the headset mode in which the app shares the room with 3D content. There the app stays as its own panel and gains a row of controls:
+Hnúturinn þinn verður að vera tengdur — kortið hunsar haldið-og-ýtt meðan hann er það ekki, því að vista leiðarpunkt þýðir að senda hann út.
 
-- **Home Space** leaves Full Space, and **3D map** opens or closes the terrain table.
-- **Map panel** docks the 2D map beside the app. **Open in panel**, at the top of a conversation or a node's details, docks that screen too, up to three at once. In Home Space it opens a separate window instead.
-- **MT_SW Hardware Showcase** puts your mesh's nodes on a wall rack and device models on a table, at real size.
-- **Passthrough** steps between the headset's own setting, a dimmed room and a hidden room, on headsets that let apps change it.
+1. Haltu inni á kortinu á þeim stað sem þú vilt.
+2. Skrifaðu heiti og valfrjálsa lýsingu.
+3. Veldu tákn/emoji fyrir leiðarpunktinn.
+4. Ýttu á **Senda** til að deila með netinu.
 
-Turn a palm up to see a card with your node's name, connection, battery level and unread messages. Chirpy stands beside the app and reacts to messages, alerts and lost connections, and a new message plays a sound.
+Leiðarpunktar eru alltaf sendir út á allt netið á aðalrásinni. Ólíkt skilaboðum er ekki hægt að beina leiðarpunkti að einni rás eða senda hann sem bein skilaboð.
 
-Full Space asks for head tracking, and for hand tracking for the palm card. The showcase, setting the table on a desk and scanning QR codes ask for access to the room's surfaces. Everything else works if you refuse. FOSS builds run on a headset as the flat app only.
+### Eiginleikar leiðarpunkts
 
-**3D map** stands a terrain table beside the app, built from the positions your nodes have shared and centered on your connected node when it has a position. **Show in 3D** in a node's details opens the table centered on that node. The table shows:
+| Eiginleiki | Lýsing |
+|----------|-------------|
+| Heiti | Stutt auðkenni (að hámarki 29 stafir) |
+| Lýsing | Valfrjáls lengri lýsing |
+| Tákn | Sjónræn merking emoji á kortinu |
+| Læst | Ef hann er læstur getur aðeins höfundurinn breytt eða eytt honum |
+| Gildistími | Valfrjáls dagsetning og tími fyrir sjálfvirka eyðingu |
+| Girðing | Valfrjálst svæði fyrir viðvörun um inngöngu/útgöngu — sjá [Girðingar leiðarpunkta](#waypoint-geofences) |
 
-- the terrain in relief, with any of the 2D map's raster base maps draped over it, satellite first, or in elevation colors when you pick **Elevation**
-- elevation contours when you turn on **Contours**, in meters or feet by your [units setting](units-and-locale)
-- buildings, where a downloaded offline region reaches zoom 13 or closer
-- nodes as chips like the 2D map's, with routers and other infrastructure nodes standing as towers
-- comets that fly along the links from each node your node hears, colored by signal quality, and along both directions of the last traceroute that had a route
+### Gildistími leiðarpunkta
 
-The table's control panel holds the base map and **Elevation** chips, **Contours**, **Buildings** and a **Zoom** slider, plus the credits for what is on the table. **Buildings** appears only when a downloaded region has them. The terrain downloads as the table builds, so it needs a network connection; if that fails the app says the terrain could not be loaded. With no positioned nodes there is no area to show. Where no terrain data exists, the ground is drawn flat.
+Leiðarpunktur helst þar til hann er eytt nema þú kveikir á **Rennur út** í ritlinum fyrir leiðarpunkta. Rofinn setur gildistímann átta klukkustundir fram í tímann; breyttu honum með valmönnum **Dagsetning** og **Tími**. Þegar sá tími er liðinn er leiðarpunkturinn fjarlægður, sem hentar tímabundnum merkjum eins og samkomustöðum, hættum eða fundarstöðum.
 
-## Waypoints
+Útrunnir leiðarpunktar eru sjálfkrafa faldir af kortinu svo þeir valdi ekki ringulreið á skjánum. Niðurtalningin miðast við þann algilda tíma sem þú valdir, ekki lengd frá því að leiðarpunkturinn var búinn til eða tekinn á móti.
 
-Waypoints are shared points of interest, visible to everyone on your mesh.
+### Girðingar leiðarpunkta
 
-### Creating a Waypoint
+Sérhver leiðarpunktur getur líka skilgreint **girðingu** — viðvörunarsvæði — svo þú eða aðrir fáið tilkynningu þegar hnútur fer inn á það eða út af því:
 
-Your node must be connected — the map ignores a touch & hold while it is not, because saving a waypoint means broadcasting it.
+1. Stilltu **radíus girðingar** úr forstilltu flísunum (eða **Slökkt** til að gera það óvirkt), eða ýttu á **Stilla svæði á korti** til að teikna sérsniðið rétthyrnt svæði í staðinn.
+2. Þegar svæði er stillt skaltu kveikja eða slökkva á **Tilkynna við inngöngu** og/eða **Tilkynna við útgöngu**.
+3. Valfrjálst: kveiktu á **Aðeins uppáhald** til að takmarka viðvaranir við uppáhaldshnúta þína.
 
-1. Touch & hold the map at the desired location.
-2. Enter a name and optional description.
-3. Choose an icon/emoji for the waypoint.
-4. Tap **Send** to share with the mesh.
+Þar sem leiðarpunktar (og girðingar þeirra) eru sendir út á allt netið fær aðeins **höfundurinn** viðvörun sjálfgefið. Ef einhver annar deilir girðingarmerktum leiðarpunkti með þér, býður upplýsingasýn hans **Tilkynna mér um yfirferðir** sem þú getur valið til að fá líka viðvaranir um inngöngu og útgöngu fyrir hann.
 
-Waypoints always broadcast to the whole mesh on the primary channel. Unlike a message, a waypoint cannot be addressed to one channel or sent as a direct message.
+### Stjórna leiðarpunktum
 
-### Waypoint Properties
+- Ýttu á leiðarpunkt til að sjá heiti hans, lýsingu og radíus girðingar. Í útgáfum fyrir **Google Play** opnar fyrsta ýtingin upplýsingabólu merkingarinnar — ýttu á bóluna til að opna leiðarpunktinn sjálfan
+- **Læstum leiðarpunktum** er aðeins hægt að breyta á netinu af hnútnum sem læsti þeim
+- Ólæsta leiðarpunkta getur hver meðlimur netsins breytt meðan hann er tengdur við hnút — vistun sendir leiðarpunktinn út aftur
+- Staðfesting eyðingar fjarlægir þitt eigið afrit. Til að fjarlægja hann líka af korti allra annarra skaltu velja **Eyða fyrir alla** í eyðingarglugganum; sá reitur birtist aðeins fyrir leiðarpunkt sem þú mátt breyta (ólæstur, eða læstur af þér) og aðeins meðan þú ert tengd/ur
 
-| Property   | Lýsing                                                                         |
-| ---------- | ------------------------------------------------------------------------------ |
-| Heiti      | Short identifier (max 29 characters)                        |
-| Lýsing     | Optional longer description                                                    |
-| Icon       | Visual marker emoji on the map                                                 |
-| Læst       | If locked, only the creator can edit or delete                                 |
-| Expiration | Optional auto-remove date and time                                             |
-| Geofence   | Optional enter/exit alert area — see [Waypoint Geofences](#waypoint-geofences) |
+## Kortlög
 
-### Waypoint Expiration
+Ýttu á lagatáknið á kortinu til að opna **Stjórna kortlögum**. Þar flytur þú inn þín eigin yfirlög á sniði `.kml`, `.kmz` eða GeoJSON, þar á meðal KMZ-yfirlög á jörðu (staðsettar myndir, eins og útfluttar topo- eða loftmyndaflísar), sem leggjast yfir á uppgefnum mörkum. Bættu við með því að velja skrá með **Bæta við lagi**, opna skrá með MT_SW, eða deila henni inn í forritið úr öðru forriti. Skrá sem er opnuð eða deild þannig er hafnað ef hún er yfir 50 MB (10 MB fyrir GeoJSON). **Bæta við netlagi** tekur í staðinn heiti og `https://`-vefslóð sem bendir á KML- eða GeoJSON-skrá (`http://` virkar líka á tölvu, en á Android aðeins fyrir `localhost`); það lag er síðan með sinn eigin endurnýjunarhnapp í blaðinu. Blaðið flettist sem ein síða, svo lagalistinn er aðgengilegur undir löngum lista niðurhalaðra svæða. Á útgáfum fyrir **Google Play** endurnær endurnýjunarhnappur stikunnar öllum sýnilegum netlögum í einu.
 
-A waypoint stays until it is deleted unless you turn on **Expires** in the waypoint editor. The switch starts the expiry eight hours out; change it with the **Date** and **Time** pickers. Once that time passes, the waypoint is removed, which suits temporary markers such as rally points, hazards, or meeting locations.
+Stærð lags er takmörkuð til að vernda minni: GeoJSON-lag yfir 10 MB og KML- eða KMZ-lag yfir 50 MB er hafnað við innflutning og ekki teiknað, og `.json`-skrá sem er ekki GeoJSON er hafnað. Á útgáfum fyrir **Google Play** er lag með meiri smáatriðum en kortið hefur pláss til að teikna látið óteiknað, og skilaboð nefna lagið.
 
-Expired waypoints are automatically hidden from the map so they don't clutter the display. The expiration countdown is based on the absolute time you picked, not a duration from when the waypoint was created or received.
+Innflutt lög eru á lista með rofa til að sýna/fela hvert þeirra og valkosti til að fjarlægja það. Hvert lag — innflutt eða innbyggt yfirlag — er með eigin gagnsæisrennu meðan það er kveikt, svo hægt er að dofna yfirlag í stað þess að slökkva bara á því. Þetta virkar á útgáfunni fyrir Google Play, FOSS-útgáfunni og **Tölvu**, sem deilir sömu lagageymslu og skráavali.
 
-### Waypoint Geofences
+### Svæðisskipuleggjandi
 
-Any waypoint can also define a **geofence** — an alert area — so you or others get notified when a node enters or leaves it:
+**Svæðisskipuleggjandinn** áætlar RF-þekju fyrir sendi og teiknar hana á kortið sem litakóðað yfirlag. Opnaðu hann úr hnappi Svæðisskipuleggjandans í kortastikunni, eða úr upplýsingasíðu hnúts með **Áætla þekju** (birtist aðeins fyrir hnúta með þekkta staðsetningu). Formið hefur fjóra hluta:
 
-1. Set a **geofence radius** from the preset chips (or **Off** to disable), or tap **Set area on map** to draw a custom rectangular area instead.
-2. Once a region is set, toggle **Notify on enter** and/or **Notify on exit**.
-3. Optionally enable **Favorites only** to limit alerts to your favorited nodes.
+- **Svæði / sendir**: heiti, breiddar- og lengdargráða, **Sendiafl (W)**, **Tíðni (MHz)**, **Hæð loftnets (m)**, og **Styrkur loftnets (dBi)**. Flísar eins og **Nota staðsetningu núverandi hnúts** og **Nota miðju korts** fylla inn hnitin.
+- **Móttakari**: **Næmni móttakara (dBm)** og **Hæð móttakara (m)**.
+- **Hermivalkostir**: **Hámarksdrægi (km)**, frá 1 til 150.
+- **Birting**: **Litapalletta**.
 
-Since waypoints (and their geofences) are broadcast to the whole mesh, only the **creator** is alerted by default. If someone else shares a geofenced waypoint with you, its detail view offers a **Notify me of crossings** opt-in so you can also receive enter/exit alerts for it.
+Ýttu á **Áætla þekju** til að keyra hana. Forritið reiknar áætlunina sjálft, með ITU-R P.1812 útbreiðslulíkaninu yfir Mapterhorn-landslag, á Google Play, FOSS, Tölvu og vefforritinu jafnt. Landslagið sækist í fyrsta skipti sem svæði er áætlað, svo það skref þarf nettengingu; ef það mistekst kemur formið aftur með athugasemd um að athuga tenginguna. Fullbúna áætlunin bætist við undir **Stjórna kortlögum** sem lag fyrir þekjuáætlun, og kortið færist að henni.
 
-### Managing Waypoints
+### Merkjakönnun
 
-- Tap a waypoint to see its name, description, and geofence radius. On **Google Play** builds the first tap opens the marker's info bubble — tap the bubble to open the waypoint itself
-- **Locked waypoints** can only be changed on the mesh by the node that locked them
-- Unlocked waypoints can be edited by any mesh member while connected to a node — saving re-broadcasts the waypoint
-- Confirming a delete removes your own copy. To remove it from everyone else's map too, select **Delete for everyone** in the delete dialog; that box appears only for a waypoint you may change (unlocked, or locked by you) and only while you are connected
+Svæðisskipuleggjandinn spáir fyrir um þekju; **merkjakönnun** mælir hana. Kveiktu á **Skrá** neðst í lagablaðinu, og gakktu eða keyrðu síðan með tækinu þínu. Sérhver pakki sem tækið heyrir yfir LoRa er skráður með merkisstyrk sínum (RSSI og SNR) og staðsetningu símans þíns á því augnabliki. Könnunin hlustar aðeins: hún sendir ekkert á netið.
 
-## Map Layers
+![Stýringar merkjakönnunar sem skrá lotu, með litaskýringu, rofa fyrir hitakort og tveimur lotum á lista](../../assets/screenshots/map_signal_survey.png)
 
-Tap the layers icon on the map to open **Manage Map Layers**. It imports your own overlays in `.kml`, `.kmz`, or GeoJSON format, including KMZ ground overlays (georeferenced images, such as exported topo or aerial tiles), which drape at their stated bounds. Add one by picking a file with **Add Layer**, opening a file with MT_SW, or sharing it into the app from another app. A file opened or shared this way is refused if it is over 50 MB (10 MB for GeoJSON). **Add Network Layer** instead takes a name and an `https://` URL pointing at a KML or GeoJSON file (`http://` also works on Desktop, but on Android only for `localhost`); that layer then carries its own refresh button in the sheet. The sheet scrolls as one page, so the layer list stays reachable under a long list of downloaded regions. On **Google Play** builds the toolbar's refresh button re-fetches every visible network layer at once.
+Í hvert skipti sem þú kveikir á **Skrá** byrjar ný lota, og slökkt á henni lýkur henni. Lotan teiknast á kortið meðan hún skráir: litaðir reitir meðfram leiðinni þinni, þar sem hver stendur fyrir bestu mælinguna sem tekin var innan hans. Reitir eru um 50 m þvert yfir á götuhæð og stækka þegar þú þysjar út, svo könnun sést áfram á borgarkvarða.
 
-A layer's size is capped to protect memory: a GeoJSON layer over 10 MB and a KML or KMZ over 50 MB are refused at import and not drawn, and a `.json` file that isn't GeoJSON is refused. On **Google Play** builds, a layer with more detail than the map has room to draw is left undrawn, and a message names the layer.
+- **Litir** meta besta SNR reitsins miðað við mótaldsforstillinguna sem lotan var skráð á, sama mat og merkjamælirinn notar: grænt er gott, gult sæmilegt, appelsínugult slæmt, og rautt of veikt til að treysta á. Sjá [Hvernig merkjamælirinn virkar](signal-meter).
+- **Ýttu á reit** fyrir SNR og RSSI hans, hversu margar mælingar hann hefur, hversu marga hnúta mátti heyra þar, og hvenær sú síðasta barst. Línur liggja frá reitnum að hverjum hnút sem heyrðist þar beint, í lit merkis þess hnúts, svo þú sjáir hvaða hnútur þekur hvaða götu. Lína endar þar sem hnúturinn tilkynnir staðsetningu sína, með þeirri nákvæmni sem hann deilir; hnútur sem deilir engri staðsetningu fær enga línu.
+- **Sýna sem hitakort** skiptir reitunum út fyrir mjúkan ljóma í sömu litum. Hver litur glóir þar sem leiðin fór yfir reiti með því mati, svo staður sem þú stóðst lengi á glóir ekki skærar en einn sem þú keyrðir framhjá. Ekki er hægt að ýta á reiti meðan hitakortið er sýnt.
+- **Í [sýn AR-nets](#ar-mesh-view)** eru sýnilegu lotur málaðar á jörðina í kringum þig.
+- **Lotur** eru á lista undir rofanum, nýjustu fyrst. Augað sýnir eða felur lotu á kortinu, niðurhalstáknið flytur mælingar hennar út sem CSV í skrá sem þú velur, og ruslafatan eyðir henni.
 
-Imported layers are listed with a toggle to show/hide each one and an option to remove it. Each layer — imported or built-in overlay — carries its own opacity slider while it is switched on, so an overlay can be faded back rather than only switched off. This works on the Google Play build, the FOSS build, and **Desktop**, which shares the same layer store and file picker.
+Skráning er slökkt þar til þú kveikir á henni, og helst kveikt þar til þú slekkur á henni eða forritið lokast, svo hún notar staðsetningu meðan forritið keyrir í bakgrunni. Mælingar eru geymdar eftir tæki. Þær eru áfram á tækinu þínu nema þú flytjir þær út, og þær fylgja með í gagnagrunnsafriti. Mæling er staðsett þar sem tækið er: af GPS tækisins sjálfs meðan síðasta staðsetning þess er yngri en 15 sekúndur, annars af staðsetningu símans þíns ef hún er yngri en 15 sekúndur og nákvæm innan 50 m, eða sem ekki gefur upp nákvæmni yfirleitt. Tæki með fasta staðsetningu, eða GPS sem tilkynnir að það standi kyrrt, er staðsett á þeirri staðsetningu. Fyrir tæki sem er tengt um netið er staðsetning símans aðeins notuð meðan tækið tilkynnir enga eigin staðsetningu, þar sem tækið gæti verið annars staðar. Án hvors tveggja er ekkert skráð; línan undir **Skrá** segir hvað vantar, með hnappi til að veita aðgang eða opna staðsetningarstillingar. Skráning er líka í bið meðan ekkert tæki er tengt og fyrstu 15 sekúndurnar eftir tengingu. Merkjakönnun virkar á Android, iPhone/iPad og tölvu. Tölva hefur enga eigin staðsetningu, svo hún notar aðeins GPS-staðsetningu tengda tækisins; þar til tækið hefur tilkynnt eina segir línan undir **Skrá** að það bíði eftir henni.
 
-### Site Planner
+## Deiling staðsetningar
 
-**Site Planner** estimates RF coverage for a transmitter and draws it on the map as a color-coded overlay. Open it from the Site Planner button in the map toolbar, or from a node's detail page with **Estimate coverage** (shown only for nodes with a known position). The form has four sections:
+### Virkja deilingu staðsetningar
 
-- **Site / Transmitter**: name, latitude and longitude, **TX power (W)**, **Frequency (MHz)**, **Antenna height (m)**, and **Antenna gain (dBi)**. Chips such as **Use current node location** and **Use map center** fill in the coordinates.
-- **Receiver**: **Receiver sensitivity (dBm)** and **Receiver height (m)**.
-- **Simulation Options**: **Max range (km)**, from 1 to 150.
-- **Display**: **Color palette**.
+Hnúturinn þinn deilir GPS-staðsetningu sinni eftir:
+- **Útsendingartíðni** — deilir staðsetningunni á föstum tímamæli
+- **Snjöll staðsetning** — deilir aðeins þegar þú hefur farið nógu langt; **Lágmarksbil** stillir stystu bilin milli útsendinga og **Lágmarksfjarlægð** hversu langt þú verður að fara
+- **Föst staðsetning** — birtir breiddar-, lengdar- og hæðargráðu sem þú slærð inn handvirkt í stað GPS-lestrar
+- **GPS-hamur** — **Virkt**, **Óvirkt**, eða **Ekki til staðar** á þessum vélbúnaði; boðið aðeins meðan **Föst staðsetning** er slökkt
 
-Tap **Estimate coverage** to run it. The app computes the estimate itself, using the ITU-R P.1812 propagation model over Mapterhorn terrain, on Google Play, FOSS, Desktop, and the web app alike. The terrain downloads the first time an area is estimated, so that step needs a network connection; if it fails, the form comes back with a note to check your connection. The finished estimate is added under **Manage Map Layers** as a coverage estimate layer, and the map moves to it.
+Stilltu hegðun staðsetningar í **Stillingar → Stillingar tækis → Staðsetning**, og vistun hennar endurræsir hnútinn. Án tengingar opnast skjárinn til lestrar eingöngu, með áminningu um að tengjast áður en breytt er einhverju. Fyrir allan listann yfir reiti, sjá [Stillingar — Tæki og notandi](settings-radio-user).
 
-### Signal Survey
+### Atriði um friðhelgi
 
-Site Planner predicts coverage; **Signal survey** measures it. Turn on **Record** at the bottom of the layers sheet, then walk or drive with your radio. Each packet the radio hears over LoRa is logged with its signal strength (RSSI and SNR) and your phone's location at that moment. The survey only listens: it sends nothing onto the mesh.
+> 🔒 **Friðhelgi:** Staðsetningargögn eru send út til allra hnúta á rásinni þinni. Ef þú vilt ekki að staðsetning þín sé deilt skaltu stilla **GPS-hamur** á **Óvirkt**, eða nota **Föst staðsetning** annars staðar. Til að halda áfram að deila staðsetningu án þess að staðsetja þig nákvæmlega skaltu breyta rásinni í **Stillingar → Rásir**, slökkva á **Nákvæm staðsetning**, og stilla rennuna undir henni — rásin birtir þá áætlað svæði, sýnt sem ± fjarlægð, í stað nákvæms punkts. Rás sem er ekki örugglega dulkóðuð (eins bæta lykill, sjálfgefni lykillinn, eða enginn lykill á aðalrásinni eða á aukarás sem aðalrásin er einhver af þessum) getur ekki borið nákvæma staðsetningu: rofinn er óvirkur með „Ekki tiltækt á rás sem er ekki örugglega dulkóðuð“, og rennan stoppar við 15 bita.
 
-![Signal survey controls recording a session, with the color legend, the heatmap switch, and two sessions listed](../../assets/screenshots/map_signal_survey.png)
+## Kortaheimildir
 
-Each time you turn **Record** on starts a new session, and turning it off ends it. The session draws on the map as it records: colored squares along your route, each standing for the clearest reading taken inside it. Squares are about 50 m across at street level and grow as you zoom out, so a survey stays visible at city scale.
+Sérhver útgáfa býður val á grunnkorti úr kortastikunni. Útgáfur fyrir **Google Play** opnast á kortagerðum Google sjálfs; **FOSS** og **Tölva** opnast á vektorstílum MapLibre. Neðar í valmyndinni fyrir grunnkort bjóða allar þrjár sömu rastergrunnkortin:
 
-- **Colors** rate the square's best SNR against the modem preset the session was recorded on, the same rating the signal meter uses: green is good, yellow fair, orange bad, and red too weak to rely on. See [How the Signal Meter Works](signal-meter).
-- **Tap a square** for its SNR and RSSI, how many readings it holds, how many nodes were heard there, and when the last one arrived. Lines run from the square to each node heard there directly, in the color of that node's signal, so you can see which node covers which street. A line ends where the node reports its position, at the precision it shares; a node that shares no position gets no line.
-- **Show as heatmap** swaps the squares for a smooth glow in the same colors. Each color glows where the route passed through squares of that rating, so a spot you stood at for a while glows no brighter than one you drove past. Squares cannot be tapped while the heatmap shows.
-- **In the [AR mesh view](#ar-mesh-view)** the visible sessions are painted on the ground around you.
-- **Sessions** are listed under the switch, newest first. The eye shows or hides a session on the map, the download button exports its readings as CSV to a file you choose, and the trash deletes it.
+| Grunnkort | Athugasemdir |
+| --- | --- |
+| Venjulegt / Gervihnöttur / Landslag / Blandað | Aðeins Google Play — kortagerðir Google sjálfs |
+| Liberty | Sjálfgefið á FOSS og Tölvu. Vektor-götukort |
+| Positron | Aðeins FOSS og Tölva. Vektorkort með lítilli birtuskilum; heldur hnútamerkingum læsilegum ofan á því |
+| Dark | Aðeins FOSS og Tölva. Vektorkort sem hentar dökkum þemum |
+| OpenStreetMap | Klassískar raster-götuflísar |
+| OpenTopoMap | Raster-landfræðikort |
+| USGS Topo / USGS Imagery | Aðeins þekja í Bandaríkjunum |
+| Esri Topo / Esri Imagery | Landfræðikort og gervihnattamyndir |
 
-Recording is off until you turn it on, and stays on until you turn it off or the app shuts down, so it keeps using location while the app runs in the background. Readings are kept per radio. They stay on your device unless you export them, and they are included in a database backup. A reading is placed where the radio is: by the radio's own GPS while its last fix is under 15 seconds old, otherwise by your phone's fix if that is under 15 seconds old and accurate to 50 m, or reports no accuracy at all. A radio with a fixed position, or a GPS reporting it is standing still, is placed at that position. For a radio connected over the network the phone's location is used only while the radio reports no position of its own, since the radio may be somewhere else. With neither, nothing is logged; the line under **Record** says what is missing, with a button to grant access or open location settings. Recording is also paused while no radio is connected and for the first 15 seconds after connecting. Signal survey is on Android only.
+Yfirlög má kveikja og slökkva á ofan á hvaða grunnkorti sem er, úr lagablaðinu:
 
-## Position Sharing
+- **Veðurratsjá** — NOAA NEXRAD-endurkast (þekja í Bandaríkjunum)
+- **Skuggalandslag** — landslagsléttir úr netflísauppsprettu, aðeins á **FOSS** og **Tölvu**; Google Play teiknar skuggalandslag úr niðurhölaðri landslagi án nets í staðinn. Gagnlegt til að skilja hvers vegna tenging mistekst, því drægi LoRa takmarkast af landslagi
 
-### Enabling Position Sharing
+### Bæta við þinni eigin flísauppsprettu
 
-Your node shares its GPS position based on:
-
-- **Broadcast Interval** — share the position on a fixed timer
-- **Smart Position** — share only once you have moved far enough; **Minimum Interval** sets the shortest gap between broadcasts and **Minimum Distance** how far you must move
-- **Fixed Position** — publish a latitude, longitude, and altitude you enter by hand instead of the GPS reading
-- **GPS Mode** — **Enabled**, **Disabled**, or **Not Present** on this hardware; offered only while **Fixed Position** is off
-
-Configure position behavior in **Settings → Device configuration → Position**, and saving it reboots the node. Without a connection the screen opens read-only, with a prompt to connect before changing anything. For the full field list, see [Settings — Radio & User](settings-radio-user).
-
-### Privacy Considerations
-
-> 🔒 **Privacy:** Position data is broadcast to all nodes on your channel. If you don't want your location shared, set **GPS Mode** to **Disabled**, or use a **Fixed Position** somewhere else. To keep sharing a position without pinpointing yourself, edit the channel in **Settings → Channels**, turn **Precise location** off, and set the slider beneath it — the channel then publishes an approximate area, shown as ± a distance, instead of an exact point. A channel that is not securely encrypted (a one-byte key, the default key, or no key on the primary channel or on a secondary whose primary is one of these) cannot carry precise location: the switch is disabled with "Not available on a channel that is not securely encrypted", and the slider stops at 15 bits.
-
-## Map Sources
-
-Every build offers a base map picker from the map toolbar. **Google Play** builds open on Google's own
-map types; **FOSS** and **Desktop** builds open on MapLibre's vector styles. Further down the base map
-picker, all three offer the same raster base maps:
-
-| Base map                              | Notes                                                                                              |
-| ------------------------------------- | -------------------------------------------------------------------------------------------------- |
-| Normal / Satellite / Terrain / Hybrid | Google Play only — Google's own map types                                                          |
-| Liberty                               | Default on FOSS and Desktop. Vector street map                                     |
-| Positron                              | FOSS and Desktop only. Low-contrast vector map; keeps node markers legible over it |
-| Dökkt                                 | FOSS and Desktop only. Vector map suited to dark themes                            |
-| OpenStreetMap                         | Classic raster street tiles                                                                        |
-| OpenTopoMap                           | Raster topographic                                                                                 |
-| USGS Topo / USGS Imagery              | US coverage only                                                                                   |
-| Esri Topo / Esri Imagery              | Topographic and satellite imagery                                                                  |
-
-Overlays can be toggled on top of any base map, from the layers sheet:
-
-- **Weather radar** — NOAA NEXRAD reflectivity (US coverage)
-- **Hillshade** — terrain relief from an online tile source, on **FOSS** and **Desktop** only; Google
-  Play draws hillshade from downloaded offline terrain instead. Useful for understanding why a link
-  fails, since LoRa range is limited by terrain
-
-### Adding your own tile source
-
-Any XYZ tile endpoint can be added as a base map, on every flavor and on desktop. Open **Manage Custom
-Tile Sources** at the foot of the base map picker and paste a URL template using `{z}`, `{x}` and `{y}`
-— plus `{s}` if the provider uses rotating subdomains. A national mapping service, for example:
+Hvaða XYZ-flísaendapunkt sem er má bæta við sem grunnkort, á hverri útgáfu og á tölvu. Opnaðu **Stjórna sérsniðnum flísauppsprettum** neðst í valmynd grunnkorta og límdu inn vefslóðarsniðmát sem notar `{z}`, `{x}` og `{y}` — ásamt `{s}` ef veitan notar snúandi undirlén. Til dæmis þjónusta þjóðkortagerðar:
 
 ```text
 https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.pixelkarte-farbe/default/current/3857/{z}/{x}/{y}.jpeg
 ```
 
-On **Android** the template must use `https://`; plain `http://` works only for `localhost`.
+Á **Android** verður sniðmátið að nota `https://`; venjulegt `http://` virkar aðeins fyrir `localhost`.
 
-Tiles are cached on disk, so panning does not re-download what you were just looking at.
+Flísar eru geymdar í skyndiminni á diski, svo það að hreyfa til sækir ekki aftur það sem þú varst nýbúin/n að skoða.
 
-On **Android**, the same screen also imports a local `.mbtiles` archive for fully offline use.
+Á **Android** flytur sami skjár líka inn staðbundið `.mbtiles`-safn fyrir fulla notkun án nets.
 
-On **FOSS** builds, select a vector base map first — Liberty, Positron, or Dark — since a download is defined
-against a vector style and **Start Download** stays disabled over a raster one. Frame the area you want on
-screen, then tap **Start Download** in the layers sheet's **Cache Manager** section: that creates a paused pack
-covering the current zoom plus two levels deeper. Press play on the pack's row to download it. While the offline
-database opens, the section shows a progress bar. If it cannot be opened, the section reads **Offline maps are
-unavailable on this device** and **Start Download** stays disabled. If the area cannot be saved, the section
-reads **Couldn't save this area for offline use**.
+Á **FOSS**-útgáfum skaltu fyrst velja vektor-grunnkort — Liberty, Positron eða Dark — því niðurhal er skilgreint út frá vektorstíl og **Hefja niðurhal** er óvirkt yfir raster-korti. Rammaðu inn svæðið sem þú vilt á skjánum, ýttu síðan á **Hefja niðurhal** í hlutanum **Skyndiminnisstjóri** í lagablaðinu: þá býr það til hlé-pakka sem nær yfir núverandi aðdrátt og tvö þrep dýpra. Ýttu á spilun á röð pakkans til að sækja hann. Meðan gagnagrunnurinn án nets er opnaður sýnir hlutinn framvindustiku. Ef hann er ekki hægt að opna segir hlutinn **Kort án nets eru ekki tiltæk á þessu tæki** og **Hefja niðurhal** er óvirkt. Ef ekki er hægt að vista svæðið segir hlutinn **Ekki tókst að vista þetta svæði til notkunar án nets**.
 
-On **Google Play**, the layers sheet's **Offline Manager** section downloads its own offline regions instead
-— water, roads and administrative boundaries extracted from the public Protomaps basemap dataset, drawn
-directly as map shapes rather than raster tiles. Frame the area you want, tap **Start Download**, and once
-it finishes turn on **Show on map** to draw it. The switch is off by default, so a download never covers up the
-live map unasked. With no network it also names the places and bodies of water in view. **Desktop** has no offline base map downloads, though the offline terrain described next
-does work there.
+Á **Google Play** sækir hlutinn **Niðurhalsstjóri** í lagablaðinu sín eigin svæði án nets í staðinn — vatn, vegi og stjórnsýslumörk dregin úr opnu Protomaps-grunnkortagagnasettinu, teiknuð beint sem kortaform frekar en rasterflísar. Rammaðu inn svæðið sem þú vilt, ýttu á **Hefja niðurhal**, og þegar því er lokið kveiktu á **Sýna á korti** til að teikna það. Rofinn er slökktur sjálfgefið, svo niðurhal hylur aldrei lifandi kortið án þess að þú biðjir um það. Án nets nefnir það líka staðina og vatnsföllin sem sjást. **Tölva** hefur engin niðurhöl grunnkorta án nets, þó að landslag án nets sem lýst er næst virki þar.
 
-### Offline terrain
+### Landslag án nets
 
-Hillshade and elevation contours can be downloaded for offline use as well, so a downloaded area still
-shows why a link fails when there is no network. The terrain data comes from Mapterhorn and is credited on
-the map. On **Google Play**, each downloaded region in the **Offline Manager** list has a **Download Terrain**
-button. Terrain attaches to that region and shares its storage limit, and an area too large for terrain asks
-you to zoom in or pick a smaller region. Once the terrain is downloaded, the button gives way to **Hillshade**
-and **Contours** switches, both off until you turn them on. Hillshade draws at full strength to one zoom level past
-the deepest terrain downloaded for that spot, fades to half strength at two levels past and is gone at three; contours keep drawing.
-On **Google Play**, turning on **Hillshade** also offers **Shade Valleys**, off by default, which darkens valleys and
-gorges by how little sky they see, whichever way they face the light. On **FOSS** and **Desktop** builds, the layers sheet
-has an **Offline Terrain** section of its own: frame the area, tap **Start Download**, and the hillshade and
-contours draw automatically from then on, whenever the downloaded area is in view.
+Skuggalandslag og hæðarlínur má líka sækja til notkunar án nets, svo svæði sem er sótt sýnir enn hvers vegna tenging mistekst þegar ekkert net er. Landslagsgögnin koma frá Mapterhorn og er getið á kortinu. Á **Google Play** er hver niðurhalað svæði á listanum **Niðurhalsstjóri** með hnappinn **Sækja landslag**. Landslag tengist því svæði og deilir geymslumörkum þess, og svæði sem er of stórt fyrir landslag biður þig um að þysja inn eða velja minna svæði. Þegar landslagið er sótt víkur hnappurinn fyrir rofunum **Skuggalandslag** og **Hæðarlínur**, báðir slökktir þar til þú kveikir á þeim. Skuggalandslag teiknast á fullum styrk einu aðdráttarþrepi dýpra en dýpsta landslag sem er sótt fyrir þann stað, dofnar í hálfan styrk tveimur þrepum dýpra og hverfur við þrjú; hæðarlínur halda áfram að teiknast. Á **Google Play** býður það að kveikja á **Skuggalandslagi** líka **Dökka dali**, slökkt sjálfgefið, sem dekkir dali og gljúfur eftir því hversu lítinn himin þeir sjá, hvaða átt sem þeir snúa við ljósið. Á **FOSS**- og **Tölvu**-útgáfum hefur lagablaðið sinn eigin hluta **Landslag án nets**: rammaðu inn svæðið, ýttu á **Hefja niðurhal**, og skuggalandslagið og hæðarlínurnar teiknast sjálfkrafa eftir það, hvenær sem niðurhalaða svæðið er sýnilegt.
 
-On **Google Play**, the **Offline Manager** section also has **Download Terrain Automatically**, on by default. Once you have opened the 3D map or the terrain table on a phone, it keeps terrain for your mesh's area, listed as **3D map area**, and grows it while the app is open. It downloads over mobile data too, so turn it off on a metered plan.
+### Fara án nets
 
-### Going offline
+Pilla sem segir **Án nets — sýnir vistuð kortagögn** birtist yfir kortinu hvenær sem tækið hefur ekkert nettengingu. Á útgáfum fyrir **Google Play**, ef þú hefur flutt inn staðbundið `.mbtiles`-safn, skiptir kortið yfir í það sjálfkrafa um leið og netið dettur út — engan rofa að muna — og skiptir til baka þegar þú ert tengd/ur aftur, svo framarlega sem þú hefur ekki valið annað grunnkort sjálf/ur á meðan. Á **FOSS**-útgáfum heldur niðurhalað svæði án nets áfram að birtast af sjálfu sér; pillan er þar eingöngu upplýsandi. **Tölva** sækir landslag án nets en engin grunnkortapakka, svo pillan er þar líka eingöngu upplýsandi.
 
-A pill reading **Offline — showing cached map data** appears over the map whenever the device has no network connection. On **Google Play**
-builds, if you've imported a local `.mbtiles` archive, the map switches to it automatically the moment the
-network drops — no toggle to remember — and switches back once you're reconnected, as long as you haven't
-picked a different base map yourself in between. On **FOSS** builds, a downloaded offline area keeps rendering on
-its own; the pill is purely informational there. **Desktop** downloads offline terrain but no base-map
-packs, so the pill is informational there too.
+## Tengd efni
 
-## Related Topics
+- [Hnútar](nodes) — skoðaðu og síaðu hnútalistann þinn
+- [Mælingar hnúta](node-metrics) — merkisgæði og staðsetningarsaga einstakra hnúta
+- [Staðbundin uppgötvun á mesh-netum](discovery) — leiðarrakning og nágrannaupplýsingar til að skilja uppbyggingu netsins
+- [Einingar og staðfærsla](units-and-locale) — snið fyrir vegalengdir og hnit
 
-- [Nodes](nodes) — view and filter your node list
-- [Node Metrics](node-metrics) — signal quality and position history for individual nodes
-- [Local Mesh Discovery](discovery) — traceroute and neighbor info for understanding mesh topology
-- [Units & Locale](units-and-locale) — distance and coordinate display formats
+## Útbreiðslulag
+
+Stillingar kortalaga hafa hlutann **Útbreiðsla (veðurspá)**: litað lag sýnir hvar veðrið lengir drægi útvarpsbands tækisins þíns. Það hefur val um tegund, gagnsæisrennu, klukkustundarrennu (24 tíma spá) og sjálfvirka endurnýjun. Lýsing: [MT_SW-eiginleikar](mt-sw-features). Gögn: Open-Meteo.com (CC BY 4.0). Spáin er sótt fyrir **svæði**: þú getur bætt við nokkrum (allt að 8), minni, stærri, með meiri eða minni smáatriðum (**Bæta við svæði fyrir þessa sýn**, með vali á smáatriðum: venjuleg, nákvæm, mjög nákvæm). Svæði mega skarast; þar sem þau gera það er það með fínna ristinu teiknað efst. Hvert svæði má nefna (nafnareitur við viðbót; ónefnd heita „Svæði 1, 2…“), og þegar þau eru nokkur eru útlínur þeirra teiknaðar á kortið. Hvert svæði er fjarlægt sér með tunnuhnappinum sínum, og **Uppfæra öll svæði** sækir þau öll í einu, hvert innan sinna marka. Svæði eru vistuð á tækinu; sjálfvirk endurnýjun uppfærir þau öll saman þegar elsta spáin er nokkurra klukkustunda gömul.
