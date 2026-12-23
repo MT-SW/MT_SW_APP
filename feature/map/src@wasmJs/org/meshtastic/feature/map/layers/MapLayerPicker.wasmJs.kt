@@ -23,9 +23,7 @@ import org.meshtastic.core.common.util.safeCatchingAll
 import org.meshtastic.core.ui.util.readWebFile
 import org.meshtastic.core.ui.util.rememberOpenFileLauncher
 
-/**
- * The browser's file chooser. KMZ is not offered: unzipping it needs the browser's async inflate, and KML reads sync.
- */
+/** The browser's file chooser. */
 @Composable
 actual fun rememberMapLayerPicker(onPick: (PickedMapFile) -> Unit): MapLayerPickerLauncher {
     val currentOnPick by rememberUpdatedState(onPick)
@@ -46,4 +44,4 @@ actual fun rememberMapLayerPicker(onPick: (PickedMapFile) -> Unit): MapLayerPick
     return MapLayerPickerLauncher { open(WEB_LAYER_ACCEPT) }
 }
 
-private const val WEB_LAYER_ACCEPT = ".geojson,.json,.kml"
+private const val WEB_LAYER_ACCEPT = ".geojson,.json,.kml,.kmz"

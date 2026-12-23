@@ -16,11 +16,39 @@
  */
 package org.meshtastic.feature.map.kml
 
+import co.touchlab.kermit.Logger
 import org.meshtastic.feature.map.layers.isKmzArchive
 
-/** Bare KML only: unpacking a KMZ needs `java.util.zip`. */
-actual fun readKmlDocument(bytes: ByteArray): String? = if (bytes.isKmzArchive()) null else bytes.decodeToString()
+/** The most a single KML entry may grow to when unpacked. */
+private const val MAX_KML_BYTES = 32L * 1024 * 1024
 
-/** Nothing: the KMZ case needs `java.util.zip`. */
-actual fun readKmlArchiveImages(bytes: ByteArray, hrefs: Set<String>, budgetBytes: Long): Map<String, ByteArray> =
-    emptyMap()
+actual fun readKmlDocument(bytes: ByteArray): String? {
+    if (!bytes.isKmzArchive()) return bytes.decodeToString()
+    return guarded {
+        val entry = zipEntries(bytes).firstOrNull { it.name.endsWith(".kml", ignoreCase = true) }
+        entry?.let { unzip(bytes, it, MAX_KML_BYTES)?.decodeToString() }
+    }
+}
+
+actual fun readKmlArchiveImages(bytes: ByteArray, hrefs: Set<String>, budgetBytes: Long): Map<String, ByteArray> {
+    if (!bytes.isKmzArchive()) return emptyMap()
+    return guarded {
+        val images = mutableMapOf<String, ByteArray>()
+        var left = budgetBytes
+        for (entry in zipEntries(bytes)) {
+            if (entry.name !in hrefs) continue
+            val data = unzip(bytes, entry, left) ?: break
+            left -= data.size
+            images[entry.name] = data
+        }
+        images
+    }
+        .orEmpty()
+}
+
+private fun <T> guarded(block: () -> T): T? = try {
+    block()
+} catch (@Suppress("TooGenericExceptionCaught") e: Exception) {
+    Logger.w { "KMZ: the archive could not be read: ${e::class.simpleName}" }
+    null
+}
