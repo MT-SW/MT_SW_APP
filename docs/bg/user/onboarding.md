@@ -1,9 +1,9 @@
 ---
 title: Първи стъпки
-parent: Ръководство за потребители
+parent: Ръководство за потребителя
 nav_order: 1
 last_updated: 2026-12-18
-description: First-launch setup — permissions, onboarding flow, and next steps after connecting your node.
+description: Настройка при първо стартиране – разрешения, ход на въвеждането и следващи стъпки след свързването на Вашия възел.
 aliases:
   - first-launch
   - setup
@@ -12,106 +12,103 @@ aliases:
 
 # Първи стъпки
 
-This page covers the first-launch flow of the MT_SW Android app, what each permission is for, and how to revisit them later.
+Тази страница описва процеса при първо стартиране на Android приложението MT_SW, за какво служи всяко разрешение и как да се върнете към тях по-късно.
 
-## First Launch
+## Първо стартиране
 
-When you open the app for the first time, the app guides you through an introductory flow that configures essential permissions and settings. Complete each step in order or skip it — nothing here is a one-time offer. Every permission can be reviewed and granted later from the **Permissions** section of **Settings** inside the app.
+Когато отворите приложението за първи път, то Ви води през въвеждащ процес, който настройва основните разрешения и настройки. Изпълнявайте всяка стъпка по ред или я пропуснете – нищо тук не е еднократна възможност. Всяко разрешение може да бъде прегледано и предоставено по-късно от раздела **Разрешения** в **Настройки** в приложението.
 
-### Welcome Screen
+### Екран за добре дошли
 
-The welcome screen introduces MT_SW with three feature rows:
+Екранът за добре дошли представя MT_SW с три реда за функции:
 
-|                               |                                                                                                                  |
-| ----------------------------- | ---------------------------------------------------------------------------------------------------------------- |
-| **Stay Connected Anywhere**   | Комуникирайте извън мрежата с вашите приятели и общността без клетъчна услуга.                   |
-| **Create Your Own Networks**  | Настройте лесно частни mesh мрежи за сигурна и надеждна комуникация в отдалечени райони.         |
-| **Track and Share Locations** | Споделяйте местоположението си в реално време и координирайте групата си с вградени GPS функции. |
+| | |
+|---|---|
+| **Оставайте на връзка навсякъде** | Общувайте извън обхвата на мобилната мрежа с приятелите и общността си. |
+| **Създавайте собствени мрежи** | Лесно създавайте частни мрежи от mesh за сигурна и надеждна комуникация в отдалечени райони. |
+| **Следете и споделяйте местоположения** | Споделяйте местоположението си в реално време и дръжте групата си координирана с интегрираните GPS функции. |
 
-Tap **Get started** to proceed through the setup flow.
+Докоснете **Започнете**, за да продължите през процеса на настройка.
 
-![Welcome screen](../../assets/screenshots/onboarding_welcome.png)
+![Екран за добре дошли](../../assets/screenshots/onboarding_welcome.png)
 
-## Permissions
+## Разрешения
 
-The app requests several permissions during setup. Each one serves a specific purpose, and some are required for core functionality.
+Приложението иска няколко разрешения по време на настройката. Всяко служи за конкретна цел, а някои са необходими за основните функции.
 
-### Bluetooth Permission
+### Разрешение за Bluetooth
 
-Bluetooth is the primary connection method between your phone and a MT_SW node. The **Bluetooth** screen shows what the permission buys you:
+Bluetooth е основният начин за връзка между Вашия телефон и възел от мрежата. Екранът **Bluetooth** показва какво Ви дава разрешението:
+- **Откриване** – намиране и разпознаване на устройства MT_SW близо до Вас.
+- **Конфигуриране** – безжично управление на настройките и каналите на Вашето устройство.
 
-- **Discovery** — find and identify MT_SW devices near you.
-- **Configuration** — wirelessly manage your device settings and channels.
+На Android 12 и по-нов Android пита веднъж за **Устройства наблизо** и това едно разрешение покрива както търсенето, така и свързването. Без него ще трябва да използвате връзки през USB или TCP. На хардуер без Bluetooth LE настройката пропуска този екран.
 
-On Android 12 and newer, Android asks once, for **Nearby devices**, and that one grant covers both scanning and connecting. Without it, you'll need to use USB or TCP connections instead. On hardware with no Bluetooth LE, setup skips this screen.
+### Разрешение за местоположение
 
-### Location Permission
+> ℹ️ **Забележка:** Местоположението не е нужно за Bluetooth на Android 12 и по-нов. **Android 11 и по-стар** показва една стъпка за местоположение, на екрана за Bluetooth, вместо две – тези версии третират търсенето по Bluetooth като възможност за местоположение, затова приложението иска Местоположение, а не „Устройства наблизо“. Ако питаме два пъти, щяхме да Ви доближим до точката, в която Android въобще спира да показва диалога (второ отказване на Android 11; отметката „Не питай отново“ на Android 10 и по-стар). На **Android 12 и по-нов** двете са отделни: „Устройства наблизо“ е декларирано като `neverForLocation`, а отказът от Местоположение не Ви пречи да намирате или свързвате възел.
 
-> ℹ️ **Note:** Location is not required for Bluetooth on Android 12 and newer. **Android 11 and older** show one location step, on the Bluetooth screen, rather than two — those releases treat a Bluetooth scan as a location capability, so the app asks for Location instead of "Nearby devices". Asking twice would push you toward the point where Android stops offering the dialog at all (a second denial on Android 11; the "Don't ask again" checkbox on Android 10 and older). On **Android 12 and newer** the two are separate: "Nearby devices" is declared `neverForLocation`, and declining Location does not stop you finding or connecting to a node.
+MT_SW използва местоположението Ви и за:
+- Показване на Вашата позиция в картата на мрежата
+- Изчисляване на разстоянията до другите възли
+- Споделяне на GPS координатите Ви с другите членове на мрежата (ако е включено)
 
-MT_SW also uses your location for:
+На Android 12 и по-нов изберете **Точно**, за да споделите позицията си с мрежата: приблизително разрешение все още Ви показва на картата, но споделянето на позиция изисква точно местоположение.
 
-- Showing your position on the mesh map
-- Calculating distances to other nodes
-- Sharing your GPS coordinates with other mesh members (if enabled)
+Дайте разрешение за **„Докато използвате приложението“**. Приложението не иска местоположение на заден план – `ACCESS_BACKGROUND_LOCATION` липсва в манифеста му – затова Android няма да предложи опция „Винаги“, а обновяванията на позицията се случват, докато приложението е на преден план или работи с услугата си на преден план.
 
-On Android 12 and newer, choose **Precise** to share your position with the mesh: an approximate grant still shows you on the map, but position sharing needs precise location.
+Отказът оставя останалата част от приложението да работи: на Android 12 и по-нов Bluetooth не се засяга, а само позицията на картата и споделянето на позиция се изключват. На Android 11 и по-стар търсенето по Bluetooth също спира, защото това е разрешението, от което Android го поставя в зависимост, а за да върне нещо търсенето, трябва да е включена и системната **Услуга за местоположение**.
 
-Grant **"While using the app"**. The app does not request background location — `ACCESS_BACKGROUND_LOCATION` is not in its manifest — so Android will not offer an "Always" option, and position updates happen while the app is in the foreground or running its foreground service.
+### Разрешение за известия
 
-Declining leaves the rest of the app working: on Android 12 and newer, Bluetooth is unaffected and only the map position and position sharing are disabled. On Android 11 and older, Bluetooth scanning also stops, because that is the permission Android gates it behind — and system **Location Services** must also be switched on for a scan to return anything.
+Известията Ви уведомяват за:
+- Входящи съобщения от канали и директни съобщения
+- Нови възли, които се присъединяват към мрежата
+- Ниска батерия на отдалечен възел
 
-### Notifications Permission
+Настройките за известия могат да се прецизират по-късно в системните настройки на Android – приложението създава отделен канал за известия за всяка категория (плюс няколко вътрешни, например за фоновата услуга), така че можете да ги включвате или заглушавате поотделно.
 
-Notifications alert you to:
+### Разрешение за критични сигнали
 
-- Incoming messages from channels and direct messages
-- New nodes joining the mesh
-- Low battery on a remote node
+Критичните сигнали са известия с висок приоритет, които пробиват режима „Не безпокойте“ – за спешни сигнали от мрежата и неотложни съобщения.
 
-Notification preferences can be fine-tuned later in Android system settings — the app creates a separate notification channel per category (plus a few internal ones, like the background service), so you can enable or silence them individually.
+Тази стъпка не е запитване за разрешение по време на работа. Няма диалог за даване или отказ: бутонът отваря страницата с системните настройки на Android за канала **Сигнали за известия** на приложението, където сами включвате пробиването. Докоснете **Настройте критичните сигнали**, за да отворите тази страница, или **Пропуснете**, за да продължите – до същата страница можете да стигнете по-късно от настройките за известия на Android за MT_SW. Тази стъпка се появява само ако сте разрешили известията на предишния екран – ако ги пропуснете или откажете, настройката свършва там.
 
-### Critical Alerts Permission
+### Преглед на разрешенията по-късно
 
-Critical alerts are high-priority notifications that break through Do Not Disturb — for emergency mesh alerts and urgent messages.
+Разделът **Разрешения** в **Настройки** обобщава състоянието на всяко разрешение по време на работа. На Android 12 и по-нов изброява пет: **Разрешение за устройства наблизо** (Bluetooth), **Разрешение за местоположение**, **Известия на приложението**, **Разрешение за камерата** (сканиране на QR кодове на канали, контакти и кодове за свързване) и **Разрешение за локална мрежа** (намиране и достигане до възли във Вашата Wi-Fi мрежа). На хардуер без Bluetooth LE редът **Разрешение за устройства наблизо** липсва. На Android 11 и по-стар един ред **Разрешение за местоположение** покрива както Bluetooth, така и местоположението, затова са четири. Последните две никога не се искат по време на настройката, а само когато функция за първи път се нуждае от тях.
 
-This step is not a runtime permission prompt. There is no grant/deny dialog: the button opens the Android system settings page for the app's **Alert notifications** channel, where you turn the breakthrough behavior on yourself. Tap **Configure Critical Alerts** to open that page, or **Skip** to move on — you can reach the same page later from Android's notification settings for MT_SW. This step appears only if you granted notifications on the previous screen — skip or decline them and setup ends there.
+Разделът показва *Всичко е разрешено*, когато всяко разрешение е дадено, *Нищо не изисква Вашето внимание*, когато някои никога не са били искани, и посочва брой, когато някое е отказано – в този случай се разгъва сам. Докоснете реда, за да го разгънете или сгънете по всяко време:
 
-### Reviewing permissions later
+| Състояние | Какво става при докосване на реда |
+|---|---|
+| **Разрешено** | Отваря системната страница, за да го прегледате или отмените |
+| **Още не е поискано** | Иска го |
+| **Отказано – докоснете, за да разрешите** | Обяснява за какво служи разрешението и пита отново, ако се съгласите |
+| **Блокирано – докоснете, за да отворите системните настройки** | Android вече не показва диалога си, затова това отваря страницата, където можете да го включите отново |
+| **Не се изисква в тази версия на Android** | Нищо – разрешението не съществува на Вашето устройство |
+| **Само приблизително** | Показва се на реда за местоположение, докато споделянето на позиция е включено и Android дава само приблизително местоположение. Споделянето изисква точно местоположение |
 
-The **Permissions** section of **Settings** summarizes where every runtime permission stands. On Android 12 and newer it lists five: **Nearby devices permission** (Bluetooth), **Location permission**, **App Notifications**, **Camera permission** (scanning channel, contact and connect-code QR codes) and **Local network permission** (finding and reaching nodes on your Wi-Fi network). On hardware with no Bluetooth LE the **Nearby devices permission** row is left out. On Android 11 and older a single **Location permission** row covers both Bluetooth and location, so there are four. The last two are never asked for during setup, only when a feature first needs them.
+Това е най-важно за известията. Ако ги откажете по време на настройката, този ред е пътят назад: Android спира да показва диалога, след като сте отказали категорично (второ отказване), и тогава този ред преминава в **Блокирано** и Ви праща към системната страница с настройки. Запитването за известия съществува само на Android 13 и по-нов – на по-старите версии известията са включени по подразбиране и се управляват от собствените настройки на Android.
 
-The section reads _All allowed_ when every permission is granted, _Nothing needs your attention_ when some have never been asked for, and names a count when one is denied — in which case it expands itself. Tap the row to expand or collapse it at any time:
+## След настройката
 
-| Състояние                                    | What tapping the row does                                                                                                                           |
-| -------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Allowed**                                  | Opens the system page, so you can review or revoke it                                                                                               |
-| **Not asked yet**                            | Requests it                                                                                                                                         |
-| **Denied — select to allow**                 | Explains what the permission is for, then asks again if you agree                                                                                   |
-| **Blocked — select to open system settings** | Android will no longer show its dialog, so this opens the page where you can turn it back on                                                        |
-| **Not required on this version of Android**  | Nothing — the permission does not exist on your device                                                                                              |
-| **Approximate only**                         | Shown on the location row while position sharing is on and Android grants only approximate location. Sharing needs precise location |
+След като дадете разрешенията, приложението отваря основния интерфейс. Първото Ви действие трябва да е свързването с възел от мрежата – вижте [Връзки](connections) за подробни инструкции. Възел, който още няма LoRa регион, отваря насочвана настройка при първото свързване – вижте [След първото свързване](connections#after-your-first-connection).
 
-This matters most for notifications. If you decline them during setup, this row is the way back: Android stops showing the dialog once you have declined firmly (a second denial), at which point this row switches to **Blocked** and sends you to the system settings page instead. The notification prompt exists only on Android 13 and newer — on older versions notifications are on by default and managed from Android's own settings.
+> 💡 **Съвет:** Ако сте пропуснали някои разрешения по време на настройката, отворете раздела **Разрешения** в **Настройки** на приложението. Там е изброено всяко разрешение по време на работа с текущото му състояние и път назад към него – включително известията, за които системата няма да пита втори път сама.
 
-## After Setup
+Функциите питат и в контекста на работата. В раздела **Свързване** картата над списъка с устройства обяснява за какво служи разрешението за Bluetooth и предлага **Дайте разрешение**; след като Android спре да пита, този бутон става **Отворете настройките**.
 
-After you grant permissions, the app opens the main interface. Your first action should be connecting to a MT_SW node — see [Connections](connections) for detailed instructions. A node that has no LoRa region yet opens a guided setup the first time you connect it — see [After your first connection](connections#after-your-first-connection).
+## На Google TV
 
-> 💡 **Tip:** If you skipped any permissions during setup, open the **Permissions** section of **Settings** in the app. Every runtime permission is listed there with its current state and a way back to it — including notifications, which the system will not prompt for a second time on its own.
+Приложението се инсталира на Google TV и работи само с дистанционното. Настройката свършва след стъпката за Bluetooth. Фокусът се показва като пръстен, а списъците с възли и контакти се отварят на първия си ред; **Назад** от съдържанието на екран връща към активния раздел, а второто **Назад** отива в началото. На картата **Избор** започва движение с D-pad, следващото **Избор** приближава, задържането му отдалечава, а **Назад** излиза. В **Канали** всеки канал има **Преместване нагоре**, **Преместване надолу** и **Изтриване** до себе си.
 
-Features also ask in context. On the **Connect** tab, a card above the device list explains what the Bluetooth permission is for and offers **Grant permission**; once Android stops prompting, that button becomes **Open settings**.
-
-## On Google TV
-
-The app installs on Google TV and works with only the remote. Setup ends after the Bluetooth step. Focus shows as a ring, and the node and contact lists open on their first row; **Back** from a screen's content moves to the active tab, and a second **Back** goes home. On the map, **Select** starts panning with the D-pad, **Select** again zooms in, holding it zooms out, and **Back** leaves. In **Channels**, each channel has **Move up**, **Move down** and **Delete** beside it.
-
-New to MT_SW? The [getting started guide](https://meshtastic.org/docs/getting-started) on meshtastic.org covers hardware selection, initial node configuration, and your first mesh setup.
+Нови ли сте в мрежите от mesh? [Ръководството за начало](https://meshtastic.org/docs/getting-started) на meshtastic.org обхваща избора на хардуер, първоначалната конфигурация на възела и първата Ви мрежа.
 
 ## Свързани теми
 
-- [Connections](connections) — pair your first node
-- [Messages & Channels](messages-and-channels) — send your first message
-- [Nodes](nodes) — see who else is on your mesh
-- [Map & Waypoints](map-and-waypoints) — view node positions
-- [Settings — Radio & User](settings-radio-user) — configure your node and user profile
+- [Връзки](connections) – свържете първия си възел
+- [Съобщения и канали](messages-and-channels) – изпратете първото си съобщение
+- [Възли](nodes) – вижте кои други са в мрежата Ви
+- [Карта и пътни точки](map-and-waypoints) – вижте позициите на възлите
+- [Настройки – Устройство и потребител](settings-radio-user) – конфигурирайте възела и профила си

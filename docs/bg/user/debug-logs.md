@@ -1,9 +1,9 @@
 ---
-title: Debug Logs
-parent: Ръководство за потребители
+title: Журнали за отстраняване на грешки
+parent: Ръководство за потребителя
 nav_order: 22
-last_updated: 2026-11-15
-description: View and export the app's own debug logs from inside the app, and attach a capture to a GitHub issue to help diagnose bugs — no adb required.
+last_updated: 2026-11-16
+description: View and export the app's own debug logs from inside the app, and attach a capture to a bug report to help diagnose bugs — no adb required.
 aliases:
   - debug-logs
   - logcat
@@ -11,68 +11,69 @@ aliases:
   - bug-report
 ---
 
-# Debug Logs
+# Журнали за отстраняване на грешки
 
-When something misbehaves, the app's debug logs are the single most useful thing you can attach to a bug report. MT_SW can capture them **for you, from inside the app** — you don't need `adb` or any desktop tooling to collect them.
+Когато нещо не работи както трябва, журналите за отстраняване на грешки на приложението са най-полезното нещо, което можете да прикачите към доклад за грешка. MT_SW може да ги записва **за Вас, вътре в приложението** – не са Ви нужни `adb` или каквито и да е инструменти за компютър, за да ги събирате.
 
-Open the **Debug Panel** from **Settings → Advanced → Debug Panel**.
+Отворете **Панел за отстраняване на грешки** от **Настройки → Разширени → Панел за отстраняване на грешки**.
 
-If you're filing an issue, export your logs (see [Exporting](#exporting)) and attach the `.txt` file to your report on the [Meshtastic-Android issue tracker](https://github.com/meshtastic/Meshtastic-Android/issues). A log capture that covers the moment the problem happened turns "it doesn't work" into something a developer can actually track down.
+Ако подавате сигнал, експортирайте журналите си (вижте [Експортиране](#exporting)) и прикачете файла `.txt` към доклада: докладвайте грешки на MT_SW през **Настройки → Докладвай грешка или идея** (нашия Discord, групите и mesh мрежата); само когато грешката се появява и в оригиналното приложение, можете да я докладвате в [проследяването на проблеми на Meshtastic-Android](https://github.com/meshtastic/Meshtastic-Android/issues). Записът на журнала, който обхваща момента, в който е възникнал проблемът, превръща „не работи“ в нещо, което разработчикът действително може да проследи.
 
-## The two tabs
+## Двата раздела
 
-The Debug Panel has three tabs:
+Панелът за отстраняване на грешки има четири раздела (**Журнали на устройството** е добавка на MT_SW):
 
-- **Packets** — the decoded mesh traffic your node has sent and received (protocol-level messages). Useful for diagnosing mesh and routing behavior.
-- **App logs** — the app's own diagnostic log (Android _logcat_), including warnings, errors, and stack traces from the app itself. This is usually what a bug report needs.
-- **Mirror** — a live view of the connected node's screen with remote controls; see [Mirror](#mirror).
+- **Пакети** – декодираният mesh трафик, който възелът Ви е изпратил и получил (съобщения на ниво протокол). Полезен за откриване на поведението на mesh мрежата и маршрутизацията.
+- **Журнали на приложението** – собственият диагностичен журнал на приложението (Android *logcat*), включително предупреждения, грешки и стек трасета от самото приложение. Обикновено това е нужното за доклад за грешка.
+- **Журнали на устройството** – живи журнали, изпращани от самото устройство (същите като на неговия сериен порт), с търсене, цветове по ниво и експорт. Първо включете „Журнали за отстраняване на грешки“ в настройките за сигурност на устройството. През Bluetooth работи с всеки фърмуер; през Wi-Fi и USB – само с фърмуер MT_SW.
+- **Огледало** – жив изглед на екрана на свързания възел с дистанционно управление; вижте [Огледало](#mirror).
 
-The **Packets** and **App logs** tabs each have their own **export** button and produce their own file, so you can grab whichever is relevant — or both.
+Разделите **Пакети** и **Журнали на приложението** имат всеки свой бутон **експорт** и създават свой файл, така че можете да вземете този, който е важен – или и двата.
 
-## Viewing packets
+## Преглед на пакетите
 
-The **Packets** tab lists each logged packet; tap one to expand it, including its decoded payload where there is one.
+Разделът **Пакети** показва всеки записан пакет; докоснете един, за да се разгъне, включително декодираното му съдържание, когато има такова.
 
-- **Search** — type in **Search in logs…** to highlight matches, and step between them with the arrows.
-- **Filters** — add your own text filters, or pick from **Preset Filters**: your own node ID, the broadcast address `!ffffffff`, `decoded`, today's date, and each port name. The match toggle switches between matching any filter and matching all of them.
-- **Settings** — the gear icon shows **Store mesh logs**, which turns writing packets to the log on or off, and **MeshLog retention period**, from one hour to a year, or **Never delete logs**.
-- **Clear Logs** — the delete icon removes every stored packet, after you confirm.
+- **Търсене** – напишете в **Търси в журналите…**, за да подчертаете съвпаденията, и се придвижвайте между тях със стрелките.
+- **Филтри** – добавете свои текстови филтри или изберете от **Готови филтри**: собствения Ви ID на възел, адреса за излъчване `!ffffffff`, `decoded`, днешната дата и всяко име на порт. Превключвателят за съвпадение избира дали да съвпада някой от филтрите или всички.
+- **Настройки** – иконата със зъбно колело показва **Запазвай mesh журналите**, което включва или изключва записването на пакети в журнала, и **Период на съхранение на MeshLog**, от един час до една година, или **Никога не изтривай журналите**.
+- **Изчисти журналите** – иконата за изтриване премахва всички запазени пакети, след като потвърдите.
 
-## Viewing app logs
+## Преглед на журналите на приложението
 
-The **App logs** tab shows the most recent log lines from **this app only** — never other apps on your phone.
+Разделът **Журнали на приложението** показва най-новите редове от журнала на **само това приложение** – никога други приложения в телефона Ви.
 
-- **Search** — type in the search box to filter to matching lines.
-- **Level filter** — the **V / D / I / W / E** chips toggle Verbose, Debug, Info, Warn, and Error lines. Tap a level to hide it; tap again to bring it back. Fatal lines are always shown.
-- **Refresh** — the refresh icon re-reads the latest logs.
+- **Търсене** – напишете в полето за търсене, за да филтрирате до съвпадащите редове.
+- **Филтър по ниво** – чиповете **V / D / I / W / E** включват или изключват редовете Verbose, Debug, Info, Warn и Error. Докоснете ниво, за да го скриете; докоснете отново, за да го върнете. Редовете Fatal винаги се показват.
+- **Обнови** – иконата за обновяване прочита най-новите журнали отново.
 
-Error and warning lines are tinted so problems stand out.
+Редовете за грешка и предупреждение са оцветени, за да се виждат проблемите.
 
-## Mirror
+## Огледало
 
-The **Mirror** tab shows the screen of the connected node. It reads **Not connected to a device.** with no connection, and **Screen mirroring needs newer firmware** when the node does not report a display; the D-pad still sends keys in that case.
+Разделът **Огледало** показва екрана на свързания възел. Казва **Не е свързано с устройство.**, когато няма връзка, и **Огледалото на екрана изисква по-нов фърмуер**, когато възелът не докладва дисплей; в такъв случай D-pad все пак изпраща клавиши.
 
-- **Mirror off / Mirroring** — the switch streams the screen continuously, and **Refresh** fetches one frame. On an e-ink display prefer **Refresh**, since the screen updates slowly.
-- **D-pad** — arrow keys, **OK**, and **Back** press the node's buttons.
-- **Keyboard** — the **Keyboard** chip captures keys: arrows navigate, Enter is OK, Esc is back, and typed text reaches the node. On a node without a touch panel, tapping the mirrored screen toggles it too. On a touch-capable node, a tap or touch & hold on the image sends a touch, and a swipe sends one direction.
+- **Огледало изключено / Огледално** – превключвателят предава екрана непрекъснато, а **Обнови** взима един кадър. При e-ink дисплей предпочитайте **Обнови**, защото екранът се обновява бавно.
+- **D-pad** – стрелките, **OK** и **Назад** натискат бутоните на възела.
+- **Клавиатура** – чипът **Клавиатура** улавя клавишите: стрелките навигират, Enter е OK, Esc е назад, а написаният текст стига до възела. На възел без сензорен панел докосването на огледалния екран също го превключва. На възел със сензорен екран докосване или задържане върху изображението изпраща докосване, а плъзгане изпраща една посока.
 
-Mirroring stops when you leave the tab, and the controls are off on a managed node.
+Огледалото спира, когато напуснете раздела, а управлението е изключено на управляван възел.
 
-Mirroring needs firmware newer than 2.8.2 on a node running BaseUI. InkHUD nodes can't be mirrored, and Meshtastic UI (MUI) nodes only on firmware built with MUI mirroring, which no release enables, and only on boards that can also run BaseUI. An MUI node streams to one connection at a time, so a second app gets no picture until the first stops.
+Огледалото изисква фърмуер по-нов от 2.8.2 на възел с BaseUI. Възли с InkHUD не могат да се огледалят, а възли с Meshtastic UI (MUI) – само с фърмуер, компилиран с огледало за MUI, което никоя версия не включва, и само на платки, които могат да работят и с BaseUI. Възел с MUI предава към една връзка наведнъж, така че втори приложение не получава картина, докато първото не спре.
 
-## Exporting
+## Експортиране
 
-Tap the **download** icon to save the current logs to a file. The app first shows a warning about what the file contains — confirm it, then choose where the file goes through the system file picker. The file is named with a timestamp (for example `meshtastic_logcat_20260701_143312.txt`) so repeated exports never overwrite each other. The same warning guards the **Packets** tab export.
+Докоснете иконата **изтегляне**, за да запишете текущите журнали във файл. Приложението първо показва предупреждение за това какво съдържа файлът – потвърдете го, после изберете къде да отиде файлът през системния избор на файлове. Файлът се именува с времева марка (например `meshtastic_logcat_20260701_143312.txt`), така че повторните експорти никога не се презаписват. Същото предупреждение пази и експорта на раздела **Пакети**. След предупреждението приложението пита за формата: текст или JSON (същите данни, без ключове и пароли, в структуриран вид), за журналите на пакетите, журналите на устройството и logcat.
 
-Attach that file to your GitHub issue.
+Прикачете този файл към доклада си (вижте по-горе къде да го изпратите).
 
-> 🔒 **Privacy:** Exports automatically **redact** private keys, admin keys, session passkeys, and channel PSKs, and suppress raw packet bytes. Everything else stays — the file can contain your message text, precise locations, and node details. Read it before sharing it publicly, and share privately if you have any doubt.
+> 🔒 **Поверителност:** Експортите автоматично **скриват** личните ключове, административните ключове, сесийните пароли и PSK ключовете на каналите, а суровите байтове на пакетите се потискат. Всичко останало остава – файлът може да съдържа текста на съобщенията Ви, точни местоположения и подробности за възли. Прочетете го, преди да го споделите публично, и споделяйте поверително, ако имате съмнение.
 
-## Desktop
+## Компютър
 
-The desktop app has no system logcat, so the **App logs** tab shows the app's own captured log output instead. Search, filtering, and export work the same way. Release builds capture Info, Warn, and Error lines; Verbose and Debug lines appear only in development builds.
+Приложението за компютър няма системен logcat, затова разделът **Журнали на приложението** показва вместо това записания от приложението журнал. Търсенето, филтрирането и експортът работят по същия начин. Версиите за издаване записват редове Info, Warn и Error; редове Verbose и Debug се появяват само в версиите за разработка.
 
-## Related Topics
+## Свързани теми
 
-- [Help & In-App Docs](help-and-docs) — reading this documentation offline inside the app
-- [Connections](connections) — if the problem is getting connected to your node in the first place
+- [Помощ и документация в приложението](help-and-docs) — четене на тази документация офлайн в приложението
+- [Връзки](connections) — ако проблемът е още при свързването с възела Ви

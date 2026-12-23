@@ -1,6 +1,6 @@
 ---
-title: App Functions
-parent: Ръководство за потребители
+title: Функции на приложението
+parent: Ръководство за потребителя
 nav_order: 19
 last_updated: 2026-10-21
 description: Expose mesh capabilities to the Android system and on-device AI assistants such as Gemini, so they can run mesh workflows without opening the app.
@@ -11,52 +11,52 @@ aliases:
   - assistant
 ---
 
-# App Functions
+# Функции на приложението
 
-App Functions expose MT_SW capabilities to the Android system and to on-device AI assistants (such as Gemini) through the Android App Functions API. With them enabled, an assistant can discover and trigger mesh workflows for you — for example sending a message or checking your mesh status — without you opening the app. App Functions are available on **Google-flavor Android builds only**.
+Функциите на приложението показват възможностите на MT_SW на системата Android и на вградените в устройството AI асистенти (като Gemini) през API-то App Functions на Android. Когато са включени, асистентът може да открива и да пуска mesh процеси вместо Вас – например да изпрати съобщение или да провери състоянието на mesh мрежата Ви – без да отваряте приложението. Функциите на приложението са налични **само във версиите за Android с Google**.
 
-> ℹ️ **Note:** This is separate from the in-app **Chirpy** assistant. App Functions let the _system_ AI assistant act on your mesh; Chirpy is a conversational assistant inside the MT_SW app itself.
+> ℹ️ **Забележка:** Това е отделно от вградения асистент **Chirpy** в приложението. Функциите на приложението позволяват на *системния* AI асистент да работи с Вашата mesh мрежа; Chirpy е разговорен асистент в самото приложение MT_SW.
 
-## Enabling App Functions
+## Включване на функциите на приложението
 
-Control App Functions from **Settings → System AI**. The screen has:
+Управлявайте функциите на приложението от **Настройки → Системен AI**. Екранът има:
 
-- A **master toggle** labeled **"Allow AI access"**, with the subtitle _"Let system AI assistants (e.g. Gemini) discover and use mesh functions"_. When off, no functions are exposed to the system.
-- An **individual toggle for each function**, so you can expose only the capabilities you want.
+- **Главен превключвател** с надпис **„Разреши достъп на AI“**, с подзаглавие *„Позволи на системните AI асистенти (напр. Gemini) да откриват и използват mesh функции“*. Когато е изключен, никоя функция не се показва на системата.
+- **Отделен превключвател за всяка функция**, така че можете да покажете само възможностите, които искате.
 
-> ⚠️ **Important:** App Functions ship switched on. On a Google-flavor build the master toggle and every individual function, **Send message** included, start enabled — so an assistant can read your mesh data and send messages to your mesh until you turn **Allow AI access** off.
+> ⚠️ **Важно:** Функциите на приложението са включени от самото начало. Във версията за Android с Google главният превключвател и всяка отделна функция, включително **Изпращане на съобщение**, започват включени – така че асистентът може да чете данните от Вашата mesh мрежа и да изпраща съобщения в нея, докато не изключите **Разреши достъп на AI**.
 
-The functions are grouped into a **Write functions** section (functions that change something or send data to your mesh) and a **Read functions** section (functions that only return information).
+Функциите са групирани в секция **Функции за запис** (функции, които променят нещо или изпращат данни към Вашата mesh мрежа) и секция **Функции за четене** (функции, които само връщат информация).
 
-![App Functions screen with master and per-function toggles](../../assets/screenshots/app-functions_settings.png)
+![Екран на функциите на приложението с главен и индивидуални превключватели](../../assets/screenshots/app-functions_settings.png)
 
-The screenshot has **Send message** and **Get recent messages** switched off to illustrate per-function control; a fresh install shows every switch on.
+На снимката **Изпращане на съобщение** и **Вземи последните съобщения** са изключени, за да се покаже управлението на всяка функция поотделно; при нова инсталация всички превключватели са включени.
 
-### Write Functions
+### Функции за запис
 
-| Функция          | Какво прави                                                                                                                                                                                                                                 |
-| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Send message** | Sends a text message to a contact (direct message) or to a channel. It refuses text over 228 bytes, and sends at most five messages a minute, so keep assistant-composed messages short. |
+| Функция | Какво прави |
+|----------|--------------|
+| **Изпращане на съобщение** | Изпраща текстово съобщение до контакт (директно съобщение) или до канал. Отказва текст над 228 байта и изпраща най-много пет съобщения в минута, затова пишете кратки съобщения, съставени от асистента. |
 
-### Read Functions
+### Функции за четене
 
-| Функция                 | What it returns                                                                    |
-| ----------------------- | ---------------------------------------------------------------------------------- |
-| **Get mesh status**     | Whether you're connected to a node, and how many nodes are online. |
-| **Get node list**       | The list of nodes on your mesh.                                    |
-| **Get channel info**    | Information about your channels.                                   |
-| **Get device status**   | Status of your connected node.                                     |
-| **Get node details**    | Detailed information about a specific node.                        |
-| **Get mesh metrics**    | Telemetry and metrics from your mesh.                              |
-| **Get recent messages** | Recent messages from your conversations.                           |
-| **Get unread summary**  | A summary of unread messages.                                      |
+| Функция | Какво връща |
+|----------|-----------------|
+| **Вземи състоянието на mesh мрежата** | Дали сте свързани с възел и колко възела са онлайн. |
+| **Вземи списъка с възли** | Списъкът с възлите в mesh мрежата Ви. |
+| **Вземи информация за каналите** | Информация за Вашите канали. |
+| **Вземи състоянието на устройството** | Състоянието на свързания Ви възел. |
+| **Вземи подробности за възел** | Подробна информация за конкретен възел. |
+| **Вземи показателите на mesh мрежата** | Телеметрия и показатели от Вашата mesh мрежа. |
+| **Вземи последните съобщения** | Последните съобщения от Вашите разговори. |
+| **Вземи обобщение на непрочетените** | Обобщение на непрочетените съобщения. |
 
 ## Поверителност
 
-> 🔒 **Privacy:** The **Send message** function lets an assistant send messages to your mesh on your behalf, and the read functions expose node, message, and metric data to it. Because all of them start enabled, the choice you make here is what to turn off rather than what to turn on. Each function has its own toggle, and **Allow AI access** turns all of them off at once.
+> 🔒 **Поверителност:** Функцията **Изпращане на съобщение** позволява на асистента да изпраща съобщения в mesh мрежата Ви от Ваше име, а функциите за четене му показват данни за възли, съобщения и показатели. Тъй като всички започват включени, избора, който правите тук, е какво да изключите, а не какво да включите. Всяка функция има собствен превключвател, а **Разреши достъп на AI** ги изключва всички наведнъж.
 
 ## Свързани теми
 
-- [Messages & Channels](messages-and-channels) — sending messages directly in the app
-- [Nodes](nodes) — the node list the read functions draw from
-- [Node Metrics](node-metrics) — the telemetry behind Get mesh metrics
+- [Съобщения и канали](messages-and-channels) — изпращане на съобщения директно в приложението
+- [Възли](nodes) — списъкът с възли, от който четат функциите за четене
+- [Показатели на възлите](node-metrics) — телеметрията зад „Вземи показателите на mesh мрежата“

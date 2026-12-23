@@ -1,50 +1,50 @@
 ---
-title: Преведете приложението
+title: Превод на приложението
 parent: Ръководство за потребителя
 nav_order: 17
 last_updated: 2026-10-21
-description: Как се превеждат приложението и документацията му чрез Crowdin, както и насоки за принос към преводите.
+description: How the app and its documentation are translated via Crowdin, and guidelines for contributing translations.
 aliases:
   - translate
   - crowdin
   - localization
 ---
 
-# Преведете приложението
+# Превод на приложението
 
-Приложението и придружаващата го документация се превеждат в Crowdin – на тази страница е обяснено как да се включите. Приложението използва [Crowdin](https://crowdin.com/) за управление на преводите, извършвани от общността, както за потребителския интерфейс, така и за документацията в самото приложение.
+Приложението и документацията в него се превеждат в Crowdin – тази страница показва как да допринесете с превод. Приложението използва [Crowdin](https://crowdin.com/), за да управлява преводите от общността както за потребителския интерфейс, така и за документацията в приложението.
 
-## What Gets Translated
+## Какво се превежда
 
-| Resource          | Source Location                                             | Бележки                                                                                |
-| ----------------- | ----------------------------------------------------------- | -------------------------------------------------------------------------------------- |
-| UI strings        | `core/resources/composeResources/values/strings.xml`        | Buttons, labels, messages, and all user-visible text                                   |
-| Setting names     | `core/resources/composeResources/values/schema_strings.xml` | Names and descriptions of the node's settings, generated from the MT_SW protobufs |
-| User Guide pages  | `docs/en/user/*.md`                                         | In-app documentation shown in Help & Documentation                 |
-| Fastlane metadata | `fastlane/metadata/android/en-US/`                          | Google Play listing title, description, and changelogs                                 |
+| Ресурс | Местоположение на източника | Бележки |
+|---|---|---|
+| Текстове на интерфейса | `core/resources/composeResources/values/strings.xml` | Бутони, надписи, съобщения и целият текст, видим за потребителя |
+| Имена на настройки | `core/resources/composeResources/values/schema_strings.xml` | Имена и описания на настройките на възела, генерирани от mesh protobuf файловете |
+| Страници от ръководството за потребителя | `docs/en/user/*.md` | Документация в приложението, показвана в Помощ и документация |
+| Метаданни за Fastlane | `fastlane/metadata/android/en-US/` | Заглавие, описание и промени за списъка в Google Play |
 
-> ℹ️ **Note:** Developer Guide pages are English-only. Code-focused documentation targeting contributors is not translated.
+> ℹ️ **Забележка:** Страниците на ръководството за разработчици са само на английски. Документацията за кода, насочена към сътрудниците, не се превежда.
 
 ## Как да допринесете
 
-1. **Visit the Crowdin project.** Open the [MT_SW Android Crowdin project](https://crowdin.com/project/meshtastic-android) and sign in or create a free account.
-2. **Choose your language.** Select an existing language or request a new one by opening a [GitHub issue](https://github.com/meshtastic/Meshtastic-Android/issues/new).
-3. **Translate strings.** Crowdin shows the English source on the left and your translation on the right. Translate each string and save.
-4. **Review context.** Many strings include screenshots or context comments — check these to understand where the text appears in the app. A scheduled job pulls translations from Crowdin and opens a pull request; they ship once a maintainer merges it and a new build goes out.
+1. **Посетете проекта в Crowdin.** Отворете [проекта на оригиналното приложение в Crowdin](https://crowdin.com/project/meshtastic-android) и влезте или създайте безплатен акаунт.
+2. **Изберете език.** Изберете съществуващ език или поискайте нов, като отворите сигнал в оригиналния проект в [GitHub](https://github.com/meshtastic/Meshtastic-Android/issues/new) (преводите се водят в проекта на оригиналното приложение; за неща, свързани с самия MT_SW, докладвайте при нас: Настройки → Докладвай грешка или идея).
+3. **Превеждайте текстовете.** Crowdin показва английския източник отляво и Вашия превод отдясно. Превеждайте всеки текст и запазвайте.
+4. **Прегледайте контекста.** Много текстове имат снимки или коментари към контекста – проверете ги, за да разберете къде се показва текстът в приложението. Автоматична задача изтегля преводите от Crowdin и отваря заявка за промяна; те излизат, след като поддръжник я приеме и се публикува нова версия.
 
-> 💡 **Tip:** Keep translations short. UI strings often appear in buttons, chips, or narrow columns. If a translation is significantly longer than the English original, consider abbreviating where the meaning stays clear.
+> 💡 **Съвет:** Пишете преводите кратко. Текстовете на интерфейса често се показват в бутони, чипове или тесни колони. Ако преводът е значително по-дълъг от английския оригинал, съкратете го там, където смисълът остава ясен.
 
 ## Добавяне на нов език
 
-If your language is not listed on Crowdin:
+Ако Вашият език го няма в Crowdin:
 
-1. Отворете проблем в [GitHub](https://github.com/meshtastic/Meshtastic-Android/issues/new), като поискате новия език.
-2. A maintainer adds the language to the Crowdin project.
-3. Once added, you can begin translating. The app offers every language that has a strings folder, so the first sync that brings yours in adds it to the app.
+1. Отворете сигнал в оригиналния проект в [GitHub](https://github.com/meshtastic/Meshtastic-Android/issues/new), с искане за новия език.
+2. Поддръжник добавя езика към проекта в Crowdin.
+3. След като бъде добавен, можете да започнете да превеждате. Приложението предлага всеки език, който има папка с текстове, така че първата синхронизация, която донесе Вашия, го добавя в приложението.
 
 ## Как са организирани преводите
 
-The Android app uses **Compose Multiplatform resources** for all user-visible strings:
+Приложението на Android използва **ресурси на Compose Multiplatform** за всички текстове, видими за потребителя:
 
 ```text
 core/resources/composeResources/
@@ -57,7 +57,7 @@ core/resources/composeResources/
 └── ...
 ```
 
-In-app documentation follows a similar pattern under `docs/`:
+Документацията в приложението следва подобен модел под `docs/`:
 
 ```text
 docs/
@@ -72,27 +72,27 @@ docs/
 └── ...
 ```
 
-App strings and doc pages use the same locale names, so `values-de` and `docs/de` hold the same language. Most are a bare language code, which covers every region of that language. A few name a region or script where the language needs it: `pt-rBR` (Portuguese, Brazil), `zh-rTW` (Chinese, Traditional, where plain `zh` is Simplified), and `b+sr+Latn` for Serbian in Latin script, where plain `sr` is Cyrillic. Serbian Latin app strings are on hold for now; its doc pages are translated as usual. Norwegian Bokmål is `nb`.
+Текстовете на приложението и страниците с документация използват едни и същи имена на езици, така че `values-de` и `docs/de` съдържат един и същ език. Повечето са само езиков код, който обхваща всички региони на този език. Някои назовават регион или писменост там, където езикът го изисква: `pt-rBR` (португалски, Бразилия), `zh-rTW` (китайски, традиционен, когато обикновеният `zh` е опростен) и `b+sr+Latn` за сръбски с латиница, когато обикновеният `sr` е кирилица. Текстовете на приложението на сръбски с латиница засега са отложени; страниците му с документация се превеждат както обикновено. Норвежкият букмол е `nb`.
 
-The app follows your phone's language unless you pick one under **Language** in the app's settings.
+Приложението следва езика на телефона Ви, освен ако не изберете друг в **Език** в настройките на приложението.
 
-A page that came from Crowdin is labeled **Community translated** under its title in the app. If a page has no Crowdin translation for your language, the Google-flavor Android build machine-translates the English source on the fly and labels it **Auto-translated** instead; FOSS and desktop builds show the English page. Your Crowdin translation replaces the machine one as soon as it lands.
+Страница, дошла от Crowdin, е с надпис **Преведено от общността** под заглавието си в приложението. Ако страница няма превод в Crowdin за Вашия език, версията за Android с Google превежда английския източник автоматично и го отбелязва с **Автоматичен превод**; версиите FOSS и за компютър показват английската страница. Вашият превод в Crowdin заменя машинния веднага щом бъде публикуван.
 
-## Translation Guidelines
+## Насоки за превод
 
-- **Do not translate** technical terms like "LoRa", "MQTT", "BLE", "TAK", "SNR", or "RSSI" — these are universal.
-- **Keep placeholders intact.** Strings like `%1$s` or `%d` are filled in at runtime. Do not remove or reorder them unless the grammar of your language requires it.
-- **Match tone.** The app uses a friendly, direct voice. Avoid overly formal language.
-- **Test if possible.** Switch your phone's language and open the app to see how translations look in context.
+- **Не превеждайте** технически термини като „LoRa“, „MQTT“, „BLE“, „TAK“, „SNR“ или „RSSI“ – те са общоприети.
+- **Запазвайте местоназначенията.** Текстове като `%1$s` или `%d` се попълват по време на работа. Не ги премахвайте и не ги разменяйте, освен ако граматиката на Вашия език не го изисква.
+- **Съобразявайте тона.** Приложението говори приятелски и директно. Избягвайте прекалено официалния език.
+- **Проверете, ако можете.** Сменете езика на телефона и отворете приложението, за да видите как изглеждат преводите в контекст.
 
 ## Въпроси?
 
-If you have questions about a specific string's context or need help getting started, open a discussion on the [MT_SW GitHub Discussions](https://github.com/orgs/meshtastic/discussions) page.
+Ако имате въпроси за контекста на определен текст или се нуждаете от помощ за започване, отворете дискусия на страницата [GitHub Discussions на оригиналния проект](https://github.com/orgs/meshtastic/discussions).
 
-Thank you for helping expand the reach of MT_SW.
+Благодарим Ви, че помагате за разпространението на MT_SW.
 
 ## Свързани теми
 
-- [Units & Locale](units-and-locale) — how the app picks number, date, and unit formats for your region
-- [Help & Documentation](help-and-docs) — the in-app docs browser these pages are published to
-- [Onboarding](onboarding) — where a new user first meets the translated strings
+- [Единици и локализация](units-and-locale) — как приложението избира формата на числата, датите и единиците за Вашия регион
+- [Помощ и документация](help-and-docs) — прегледът на документацията в приложението, в който се публикуват тези страници
+- [Начало](onboarding) — където новият потребител за първи път среща преведените текстове

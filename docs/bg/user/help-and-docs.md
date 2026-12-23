@@ -1,6 +1,6 @@
 ---
-title: Help & In-App Docs
-parent: Ръководство за потребители
+title: Помощ и документация в приложението
+parent: Ръководство за потребителя
 nav_order: 21
 last_updated: 2026-10-21
 description: Browse this documentation inside the app, search it, and ask Chirpy — the on-device AI assistant — questions about MT_SW.
@@ -11,41 +11,41 @@ aliases:
   - assistant
 ---
 
-# Help & In-App Docs
+# Помощ и документация в приложението
 
-This same user documentation ships **inside the app**, so you can read it offline without leaving MT_SW. Open it from **Settings → Help & Documentation**.
+Същата потребителска документация се съдържа **в самото приложение**, така че можете да я четете офлайн, без да напускате MT_SW. Отворете я от **Настройки → Помощ и документация**.
 
-## Browsing
+## Разглеждане
 
-The docs browser lists every user-guide page. Tap a page to read it; images and cross-links work as they do here.
+Прегледът на документацията показва всяка страница от ръководството за потребителя. Докоснете страница, за да я прочетете; снимките и връзките между страниците работят така, както тук.
 
-![In-app documentation browser table of contents](../../assets/screenshots/docs-browser_toc.png)
+![Съдържание на прегледа на документацията в приложението](../../assets/screenshots/docs-browser_toc.png)
 
 ### Търсене
 
-Tap the search field at the top of the docs browser to open a full-screen search view. Type to filter pages by title and keywords — results update as you type, under the same field. The back arrow, or the keyboard's search action, closes the view. The field hides while you scroll down the page list and comes back when you scroll up.
+Докоснете полето за търсене в горната част на прегледа на документацията, за да отворите търсене на цял екран. Пишете, за да филтрирате страниците по заглавие и ключови думи – резултатите се обновяват, докато пишете, под същото поле. Стрелката назад или бутонът за търсене на клавиатурата затварят изгледа. Полето се скрива, докато превъртате списъка със страници надолу, и се връща, когато превъртите нагоре.
 
-![Searching the in-app documentation](../../assets/screenshots/docs-browser_search.png)
+![Търсене в документацията в приложението](../../assets/screenshots/docs-browser_search.png)
 
-A page open in the browser:
+Страница, отворена в прегледа:
 
-![A documentation page rendered in the app](../../assets/screenshots/docs-browser_page.png)
+![Страница от документацията, показана в приложението](../../assets/screenshots/docs-browser_page.png)
 
-### Pages in your language
+### Страници на Вашия език
 
-With the app set to a language other than English, a page that has a community translation opens in that language, labeled **Community translated** under its title. On the Google-flavor Android build, a page with no community translation opens in English and is then machine-translated on the phone, labeled **Auto-translated**. FOSS and desktop builds show such a page in English.
+Когато приложението е на език, различен от английския, страница, която има общностен превод, се отваря на този език и под заглавието ѝ е надписът **Преведено от общността**. Във версията за Android с Google страница без общностен превод се отваря на английски и след това се превежда автоматично на телефона, с надпис **Автоматичен превод**. Версиите FOSS и за компютър показват такава страница на английски.
 
-## Chirpy — the AI Assistant
+## Chirpy – AI асистентът
 
-**Chirpy** answers plain-language questions about MT_SW using this bundled documentation as its source. Tap the Chirpy button in the docs browser, type a question, and it replies with an answer and links to the relevant pages.
+**Chirpy** отговаря на въпроси на обикновен език за MT_SW, като използва тази вградена документация като източник. Докоснете бутона Chirpy в прегледа на документацията, напишете въпрос, и той отговаря с отговор и връзки към съответните страници.
 
-![Chirpy AI assistant answering a question with page links](../../assets/screenshots/docs-browser_chirpy.png)
+![AI асистентът Chirpy отговаря на въпрос с връзки към страници](../../assets/screenshots/docs-browser_chirpy.png)
 
-Chirpy is Google-flavor Android only. On FOSS and desktop builds the assistant button does not appear at all — the same is true on a phone whose hardware cannot run the on-device model. Browsing and the docs browser's own search work normally on every platform.
+Chirpy е само за Android версията с Google. Във версиите FOSS и за компютър бутонът на асистента изобщо не се показва – същото е и на телефон, чийто хардуер не може да пусне модела в устройството. Разглеждането и собственото търсене в прегледа на документацията работят нормално на всяка платформа.
 
-> 🔒 **Privacy:** On supported phones running the Google-flavor build, Chirpy runs **on-device** using Gemini Nano — your questions never leave your phone. A small model downloads on first use.
+> 🔒 **Поверителност:** На поддържаните телефони с версията за Android с Google Chirpy работи **в самото устройство**, с Gemini Nano – Вашите въпроси никога не напускат телефона Ви. Малък модел се изтегля при първото използване.
 
 ## Свързани теми
 
-- [Превод на приложението](translate) — как тези страници се локализират на други езици
-- [App Functions](app-functions) — the separate system-AI integration (distinct from Chirpy)
+- [Превод на приложението](translate) — как тези страници се превеждат на други езици
+- [Функции на приложението](app-functions) — отделната интеграция със системния AI (различна от Chirpy)

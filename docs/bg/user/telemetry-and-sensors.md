@@ -1,9 +1,9 @@
 ---
-title: Телеметрия & Сензори
+title: Телеметрия и сензори
 parent: Ръководство за потребителя
 nav_order: 9
 last_updated: 2026-11-15
-description: Sensor data on the mesh — supported environment, air quality, and power sensors, plus configuration and viewing guides.
+description: Данни от сензорите в мрежата – поддържани сензори за околна среда, качество на въздуха и захранване, както и ръководства за конфигурация и преглед.
 aliases:
   - sensors
   - environment
@@ -11,147 +11,143 @@ aliases:
   - power-metrics
 ---
 
-# Телеметрия & Сензори
+# Телеметрия и сензори
 
-MT_SW nodes can collect and share sensor data across the mesh network. Telemetry allows nodes equipped with sensors to broadcast environmental, power, and device health information, visible on the node detail screen and logged over time.
+Възлите от мрежата могат да събират и споделят данни от сензори в цялата мрежа. Телеметрията позволява на възлите, оборудвани със сензори, да излъчват информация за околната среда, захранването и здравето на устройството, която се вижда на екрана с подробности за възела и се записва във времето.
 
-## Device Telemetry
+## Телеметрия на устройството
 
-All MT_SW nodes report basic device telemetry:
+Всички възли в мрежата докладват основна телеметрия на устройството:
 
-| Метрични                         | Описание                                        | Типичен диапазон                                                   |
-| -------------------------------- | ----------------------------------------------- | ------------------------------------------------------------------ |
-| Ниво на батерията                | Charge percentage                               | 0–100%                                                             |
-| Напрежение                       | Напрежение на батерията                         | 3.0–4.2V (LiPo) |
-| Изпол. на канала | % of local airtime in use                       | 0–100%                                                             |
-| Изпол. на ефира  | % of the last hour this node spent transmitting | 0–100%                                                             |
-| Време на работа                  | Seconds since last boot                         | Varies                                                             |
+| Показател | Описание | Типичен диапазон |
+|--------|-------------|---------------|
+| Ниво на батерията | Процент на зареждане | 0–100% |
+| Напрежение | Напрежение на батерията | 3,0–4,2 V (LiPo) |
+| ChUtil | % от локалното време в ефира, което се използва | 0–100% |
+| AirUtil | % от последния час, през който този възел е предавал | 0–100% |
+| Време на работа | Секунди от последното стартиране | Варира |
 
-## Сензори за околна среда
+## Сензори за околната среда
 
-Поддържани сензори за околна среда:
+Поддържани сензори за околната среда:
 
-### Температура & Влажност
+### Температура и влажност
 
-| Сензор  | Температура | Влажност | Налягане | Бележки                                     |
-| ------- | ----------- | -------- | -------- | ------------------------------------------- |
-| BME280  | ✓           | ✓        | ✓        | Препоръчително многофункционално устройство |
-| BME680  | ✓           | ✓        | ✓        | Adds gas resistance/IAQ                     |
-| SHT31   | ✓           | ✓        | —        | Висока точност                              |
-| MCP9808 | ✓           | —        | —        | Прецизна температура                        |
-| LPS22   | —           | —        | ✓        | Само налягане                               |
+| Сензор | Температура | Влажност | Налягане | Бележки |
+|--------|-------------|----------|----------|-------|
+| BME280 | ✓ | ✓ | ✓ | Препоръчителен всичко в едно |
+| BME680 | ✓ | ✓ | ✓ | Добавя газово съпротивление/IAQ |
+| SHT31 | ✓ | ✓ | — | Висока точност |
+| MCP9808 | ✓ | — | — | Прецизна температура |
+| LPS22 | — | — | ✓ | Само налягане |
 
 ### Качество на въздуха
 
-| Сензор   | Метрични                                           | Бележки                                                                                                                                                                                                                    |
-| -------- | -------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| BME680   | Gas Resistance / IAQ                               | Volatile organic compounds                                                                                                                                                                                                 |
-| PMSA003I | PM1.0, PM2.5, PM10 | See [Air Quality Metrics](#air-quality-metrics)                                                                                                                                                                            |
-| SEN55    | PM, VOC, NOx, Temp, Humidity                       | Multi-sensor. Its VOC and NOx indexes show as cards and chart series                                                                                                                                       |
-| SEN6x    | PM, CO₂, Temp, Humidity                            | Its status register is always exported; when it reports a fault (fan, RH&T, gas, CO₂, HCHO or PM), the fault names appear as a Sensor Status card and on each Air Quality log entry |
+| Сензор | Показател | Бележки |
+|--------|--------|-------|
+| BME680 | Газово съпротивление / IAQ | Летливи органични съединения |
+| PMSA003I | PM1.0, PM2.5, PM10 | Вижте [Показатели за качеството на въздуха](#air-quality-metrics) |
+| SEN55 | PM, VOC, NOx, температура, влажност | Мултисензор. Неговите индекси VOC и NOx се показват като карти и серии в диаграмата |
+| SEN6x | PM, CO₂, температура, влажност | Регистърът му за състояние винаги се експортира; когато докладва неизправност (вентилатор, RH&T, газ, CO₂, HCHO или PM), имената на неизправностите се показват като карта Състояние на сензора и във всеки запис от Качеството на въздуха |
 
 ### Почва
 
-| Метрични                         | Единица | Бележки                                         |
-| -------------------------------- | ------- | ----------------------------------------------- |
-| Темп. на почвата | °C / °F | Reported alongside soil moisture by soil probes |
-| Soil Moist                       | %       | Volumetric water content                        |
+| Показател | Мерна единица | Бележки |
+|--------|------|-------|
+| Температура на почвата | °C / °F | Докладва се заедно с влажността на почвата от сондите за почва |
+| Влажност на почвата | % | Обемно съдържание на вода |
 
-Both appear as info cards on the node detail screen, next to the other environment readings.
+И двете се показват като информационни карти на екрана с подробности за възела, до другите показания за околната среда.
 
-Soil probe and water-quality sonde chemistry (pH, conductivity, salinity, NPK, dissolved oxygen, ORP, turbidity, nitrate, ammonium, oxygen demand, solar irradiance) appears as a **Soil & Water** row of info cards on the node detail screen once a node reports any of it, and is included in the node database export. It has no chart or log screen, and the row has no request button.
+Химичните показатели на почвените сонди и сондите за качеството на водата (pH, проводимост, соленост, NPK, разтворен кислород, ORP, мътност, нитрат, амоний, потребност от кислород, слънчево греене) се показват като ред **Почва и вода** с информационни карти на екрана с подробности за възела, щом възел докладва някой от тях, и са включени в експорта на базата данни на възлите. Нямат екран с диаграма или дневник, а редът няма бутон за заявка.
 
-### Светлина & UV
+### Светлина и UV
 
-| Сензор   | Метрични                                 |
-| -------- | ---------------------------------------- |
-| OPT3001  | Околна светлина (lux) |
+| Сензор | Показател |
+|--------|--------|
+| OPT3001 | Околна светлина (lux) |
 | VEML7700 | Околна светлина (lux) |
-| LTR390   | UV индекс                                |
+| LTR390 | UV индекс |
 
-### Weather and Other Readings
+### Време и други показания
 
-| Метрични                                               | Единица              | Where it appears                                                                                                                                                                                                              |
-| ------------------------------------------------------ | -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Wind speed                                             | km/h or mph          | Card and chart. Sensors report meters per second; the app converts to match your unit setting, and the chart uses the same unit as the card                                                                   |
-| Wind direction, gust, and lull                         | degrees, km/h or mph | Listed with each reading on the Environment Metrics screen; not charted                                                                                                                                                       |
-| Rainfall, last hour and last 24 hours                  | mm or in             | Listed with each reading on the Environment Metrics screen; not charted                                                                                                                                                       |
-| Lightning, strikes in the last hour and storm distance | count, km or mi      | Card and listed with each reading on the Environment Metrics screen; not charted. From an AS3935 detector. Storm distance is always in km or mi, since the detector resolves whole kilometers |
-| Радиация                                               | µR/h                 | Card and chart                                                                                                                                                                                                                |
-| Тегло                                                  | kg or lb             | Card only — load cells, such as a beehive scale                                                                                                                                                                               |
-| Разстояние                                             | mm or in             | Card only — water level, from a distance sensor                                                                                                                                                                               |
-| Dew point                                              | °C or °F             | Card only — computed from temperature and humidity                                                                                                                                                                            |
-| 1-Wire temperature                                     | °C or °F             | Card and chart, up to eight DS18B20-style probes                                                                                                                                                                              |
-| ADC voltage                                            | V                    | Card and chart, up to eight raw analog channels                                                                                                                                                                               |
+| Показател | Мерна единица | Къде се показва |
+|--------|--------|------------------|
+| Скорост на вятъра | км/ч или мили/ч | Карта и диаграма. Сензорите докладват метри в секунда; приложението преобразува така, че да съответства на Вашата настройка за единици, а диаграмата използва същата единица като картата |
+| Посока на вятъра, порив и затишие | градуси, км/ч или мили/ч | Изброени с всяко показание на екрана Показатели на средата; не се чертаят |
+| Валеж, последния час и последните 24 часа | mm или инча | Изброени с всяко показание на екрана Показатели на средата; не се чертаят |
+| Мълнии, удари през последния час и разстояние до бурята | брой, km или мили | Карта и изброени с всяко показание на екрана Показатели на средата; не се чертаят. От детектор AS3935. Разстоянието до бурята е винаги в km или мили, тъй като детекторът определя цели километри |
+| Радиация | µR/h | Карта и диаграма |
+| Тегло | kg или фунта | Само карта – тензометрични клетки, например везна за пчелен кошер |
+| Разстояние | mm или инча | Само карта – ниво на водата, от сензор за разстояние |
+| Точка на оросяване | °C или °F | Само карта – изчислява се от температурата и влажността |
+| Температура 1-Wire | °C или °F | Карта и диаграма, до осем сонди от типа DS18B20 |
+| Напрежение ADC | V | Карта и диаграма, до осем суровите аналогови канала |
 
-## Показатели на мощност
+## Показатели за мощност
 
-Nodes with INA-series power sensors can report:
+Възлите със сензори за захранване от серията INA могат да докладват:
 
-| Метрични   | Описание                        |
-| ---------- | ------------------------------- |
-| Напрежение | Per-channel voltage reading     |
-| Текущ      | Per-channel current draw, in mA |
+| Показател | Описание |
+|--------|-------------|
+| Напрежение | Показание за напрежението по канал |
+| Ток | Консумация на ток по канал, в mA |
 
-The node detail screen shows read-only cards for every channel that reported data, up to eight. Use the chart button on the **Power Metrics** row to open the chart screen, which lists a chip for every channel that reported data — up to eight — and charts the one you select. Rename a channel there, in the label field under the chips, to something like Solar or Battery. There is no separate wattage reading; the app charts voltage and current, and does not compute power from them.
+Екранът с подробности за възела показва карти само за четене за всеки канал, който е докладвал данни, до осем. Използвайте бутона с диаграма на реда **Показатели за мощност**, за да отворите екрана с диаграми, който показва чип за всеки канал, докладвал данни – до осем – и начертава избрания. Преименувайте канал там, в полето с етикет под чиповете, например на Слънце или Батерия. Няма отделно показание в ватове; приложението чертае напрежението и тока и не изчислява мощност от тях.
 
-Useful for monitoring solar charging or battery health on remote nodes.
+Полезно за наблюдение на слънчевото зареждане или състоянието на батерията при отдалечени възли.
 
-## Configuring Telemetry
+## Конфигуриране на телеметрията
 
-1. Navigate to **Settings → Module configuration → Telemetry**.
-2. Each metric group has its own enable toggle and its own interval:
+1. Отидете на **Настройки → Конфигурация на модулите → Телеметрия**.
+2. Всяка група показатели има собствен превключвател и собствен интервал:
+   - **Показатели на устройството** – батерия, напрежение, време на работа, ChUtil и AirUtil. Превключвателят му **Излъчване на показателите на устройството** се появява само на фърмуер 2.7.13 и по-нов. Когато е изключен, възелът спира да излъчва тези показатели към мрежата, но все още ги изпраща към свързаното приложение; на по-стар фърмуер можете да промените интервала, но не и да спрете излъчването
+   - **Показатели на средата** – температура, влажност, налягане и останалите показания на сензорите
+   - **Показатели за качеството на въздуха** – показания за прахови частици и CO₂
+   - **Показатели за мощност** – показанията за напрежение и ток по канал
 
-   - **Device Metrics** — battery, voltage, uptime, ChUtil, and AirUtil. Its toggle, **Broadcast Device Metrics**, appears only on firmware 2.7.13 and later. Turned off, the node stops broadcasting these metrics to the mesh but still sends them to the connected app; on older firmware you can change the interval but not stop the broadcast
-   - **Environment Metrics** — temperature, humidity, pressure and the other sensor readings
-   - **Air Quality Metrics** — particulate and CO₂ readings
-   - **Power Metrics** — the per-channel voltage and current readings
+   Средата има допълнителен превключвател **Показване на екрана на устройството**, за да показва показанията си на собствения екран на възела, и **Показване във Фаренхайт**, за да показва температурите там във Фаренхайт. Захранването има **Екран за захранването** за същата цел.
 
-   Environment has an extra toggle, **Show on device screen**, to show its readings on the node's own
-   screen, and **Display Fahrenheit** to show its temperatures there in Fahrenheit. Power has
-   **Power Screen** for the same purpose.
+### Избор на интервал
 
-### Choosing an Interval
+Това са номинални стойности, а не твърди графици. В натоварена мрежа фърмуерът автоматично преминава към по-дълги интервали според броя на онлайн възлите, затова не е нужно да ги настройвате ръчно според размера на мрежата. Удължавайте ги съзнателно само за да спестите батерия.
 
-These are nominal values, not hard schedules. On a congested mesh the firmware automatically
-backs off to longer intervals based on how many nodes are online, so you do not need to
-hand-tune them for mesh size. Lengthen them deliberately only to save battery.
 
-## Air Quality Metrics
+## Показатели за качеството на въздуха
 
-Nodes with particulate matter or CO₂ sensors report air quality data:
+Възлите с сензори за прахови частици или CO₂ докладват данни за качеството на въздуха:
 
-| Метрични              | Единица | Описание                                                           |
-| --------------------- | ------- | ------------------------------------------------------------------ |
-| PM1.0 | µg/m³   | Ultrafine particulate matter                                       |
-| PM2.5 | µg/m³   | Fine particulate matter                                            |
-| PM10                  | µg/m³   | Coarse particulate matter                                          |
-| VOC Index             | 1–500   | Volatile organic compounds, from a Sensirion SGP40, SGP41 or SEN5x |
-| NOx Index             | 1–500   | Nitrogen oxides, from a Sensirion SGP41 or SEN5x                   |
-| CO₂                   | ppm     | Carbon dioxide concentration                                       |
+| Показател | Мерна единица | Описание |
+|--------|------|-------------|
+| PM1.0 | µg/m³ | Ултрафини прахови частици |
+| PM2.5 | µg/m³ | Фини прахови частици |
+| PM10 | µg/m³ | Едри прахови частици |
+| VOC индекс | 1–500 | Летливи органични съединения, от Sensirion SGP40, SGP41 или SEN5x |
+| NOx индекс | 1–500 | Азотни оксиди, от Sensirion SGP41 или SEN5x |
+| CO₂ | ppm | Концентрация на въглероден диоксид |
 
-CO₂ sensors such as the SCD4x also report their own temperature and humidity, which appear alongside the readings above. From PM2.5 history the app additionally derives an **EPA NowCast AQI** value.
+CO₂ сензорите като SCD4x докладват и собствената си температура и влажност, които се появяват заедно с горните показания. От историята на PM2.5 приложението допълнително изчислява стойност **EPA NowCast AQI**.
 
-The CO₂ reading is color-coded by severity (Good → Stuffy → Poor → Unsafe → Evacuate). See [Node Metrics — Air Quality](node-metrics#air-quality-metrics) for the exact ppm bands, colors, and AQI detail.
+Показанието на CO₂ е цветно кодирано според тежестта (Добро → Задушливо → Лошо → Опасно → Евакуация). Вижте [Показатели на възела – Качество на въздуха](node-metrics#air-quality-metrics) за точните диапазони в ppm, цветовете и подробностите за AQI.
 
-Air quality data can be viewed as info cards on the node detail screen, charted over time, and exported to CSV.
+Данните за качеството на въздуха могат да се преглеждат като информационни карти на екрана с подробности за възела, да се чертаят във времето и да се експортират в CSV.
 
-## Viewing Telemetry
+## Преглед на телеметрията
 
-1. Navigate to **Nodes** and select a node.
-2. The **Telemetry** section lists a row for each metric type — Device, Environment, Air Quality, Power, Host, PAX, and the rest — whether or not this node has reported it. A row fills in with readings, and grows a chart button, once that node has sent that kind of telemetry. An empty row means nothing has arrived, not that the sensor is missing. **Soil & Water** is the exception: its row appears only after the node reports soil or water readings.
-3. Use the chart button on a row to open that metric's history, where you can pick a time frame. The Device, Environment, Air Quality, Power, Signal Quality, and Position screens also export their readings as CSV.
+1. Отидете на **Възли** и изберете възел.
+2. Разделът **Телеметрия** показва ред за всеки вид показател – Устройство, Среда, Качество на въздуха, Захранване, Хост, PAX и останалите – независимо дали този възел го е докладвал. Редът се попълва с показания и получава бутон с диаграма, след като възелът е изпратил този вид телеметрия. Празен ред означава, че нищо не е пристигнало, а не че сензорът липсва. **Почва и вода** е изключение: редът се появява едва след като възелът докладва показания за почва или вода.
+3. Използвайте бутона с диаграма на ред, за да отворите историята на този показател, където можете да изберете времеви период. Екраните Устройство, Среда, Качество на въздуха, Захранване, Качество на сигнала и Позиция също експортират показанията си в CSV.
 
-![Node detail screen with the telemetry chart action menu open](../../assets/screenshots/node-metrics_telemetric_actions.png)
+![Екран с подробности за възел с отворено меню за действия с диаграми на телеметрията](../../assets/screenshots/node-metrics_telemetric_actions.png)
 
-## Отстраняване на неизправности
+## Отстраняване на проблеми
 
-- **No environment data showing?** The remote node needs a physical sensor connected (e.g., BME280 on I2C). Device telemetry (battery, uptime) is always available, but environment metrics require hardware.
-- **Stale readings?** Check the reporting interval — very long intervals (7200s+) mean data updates infrequently. Also verify the remote node is still online.
-- **Sensor conflict on I2C bus?** Some sensors share I2C addresses. If you have multiple sensors on the same bus, check for address collisions in the node's serial debug output.
+- **Не се показват данни за средата?** Отдалеченият възел трябва да има свързан физически сензор (например BME280 по I2C). Телеметрията на устройството (батерия, време на работа) е винаги налична, но показателите на средата изискват хардуер.
+- **Остарели показания?** Проверете интервала на докладване – много дълги интервали (7200 s и повече) означават, че данните се обновяват рядко. Проверете също дали отдалеченият възел все още е онлайн.
+- **Конфликт на сензори по шината I2C?** Някои сензори споделят адреси на I2C. Ако имате няколко сензора на една и съща шина, проверете за съвпадения на адреси в серийния изход за отстраняване на грешки на възела.
 
-## Related Topics
+## Свързани теми
 
-- [Node Metrics](node-metrics) — view telemetry data on the node detail screen
-- [Settings — Modules & Admin](settings-module-admin) — telemetry module configuration
-- [Units & Locale](units-and-locale) — temperature and pressure display units
+- [Показатели на възела](node-metrics) – преглед на данните за телеметрията на екрана с подробности за възела
+- [Настройки – Модули и администриране](settings-module-admin) – конфигурация на модула за телеметрия
+- [Мерни единици и език](units-and-locale) – единици за показване на температура и налягане
