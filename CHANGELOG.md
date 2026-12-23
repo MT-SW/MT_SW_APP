@@ -133,6 +133,7 @@ Najważniejsze rzeczy każdej wersji, podzielone na rodzaje zmian (to samo pokaz
 
 ##### Poprawione błędy
 
+* **Płynniejsze przejście na mapę, wiadomości i pole pisania (wszystkie wersje).** Mapa wyłania się prosto z poprzedniego ekranu, bez ciemnienia po drodze. Nowa wiadomość w otwartej rozmowie pojawia się od razu i wsuwa bez skoków, a pole pisania wjeżdża od dołu jednym płynnym ruchem.
 * **Łagodne pojawianie się mapy (wszystkie wersje).** Po wejściu na mapę nie błyska już biały ekran: mapa od pierwszej narysowanej klatki powoli wyłania się z tła w kolorze motywu.
 * **Przyciski nie nachodzą na siebie ani na tekst.** Każdy przycisk ma znowu odstęp wokół siebie, a kilka przycisków w jednym rzędzie przechodzi do następnej linii zamiast ściskać tekst. Stoją bliżej prawej krawędzi. W Tłumaczu języki wybiera się w polach wyboru, a „Zamień języki” i „Zapisz tłumaczenia” są mniejsze.
 * **Przeglądarka: USB i teksty po aktualizacji.** Chwilowy błąd odczytu z portu USB nie zrywa już połączenia (większy bufor portu). Po aktualizacji strony teksty są od razu z nowej wersji.
@@ -1370,6 +1371,7 @@ The main things of every version, split by kind of change (the "What's new in th
 
 ##### Fixed bugs
 
+* **Smoother move to the map, messages and the message field (all versions).** The map emerges straight from the previous screen, without going dark on the way. A new message in an open conversation shows at once and slides in without jumps, and the message field slides up from the bottom in one smooth movement.
 * **The map appears gently (all versions).** Opening a map no longer flashes a white screen: the map slowly emerges from the theme's background from its first drawn frame.
 * **Buttons no longer overlap each other or the text.** Every button has room around it again, and several buttons in a row go to the next line instead of squeezing the text. They stand closer to the right edge. In the translator the languages are picked in choice fields, and "Swap languages" and "Save translations" are smaller.
 * **Browser: USB and texts after an update.** A passing read error on the USB port no longer ends the connection (larger port buffer). After the page is updated, the texts come from the new version at once.

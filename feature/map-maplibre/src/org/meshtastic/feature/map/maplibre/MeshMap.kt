@@ -463,7 +463,7 @@ fun MeshMap(
                 overlay = { WithFloatingBarInset { include(ornaments) } },
             )
         }
-        MapReveal(mapState)
+        MapReveal(mapState, quick = true)
         MapRenderFailureOverlay(mapState)
         TripsHost()
         TripViewHost()

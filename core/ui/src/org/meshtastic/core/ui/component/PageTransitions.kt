@@ -66,6 +66,10 @@ internal class NavMotionTracker {
     var touchesMap = false
         private set
 
+    /** True when the screen being entered is the map and the one left is not. */
+    var entersMap = false
+        private set
+
     private var root: NavKey? = null
     private var top: NavKey? = null
     private var size = 0
@@ -82,6 +86,7 @@ internal class NavMotionTracker {
                 else -> NavMotionKind.PUSH
             }
         touchesMap = isMap(newTop) || isMap(oldTop)
+        entersMap = isMap(newTop) && !isMap(oldTop)
         root = newRoot
         top = newTop
         size = stack.size
@@ -103,6 +108,11 @@ private const val TAB_ENTER_MS = 300
 private const val TAB_EXIT_MS = 150
 private const val FADE_ENTER_MS = 220
 private const val FADE_EXIT_MS = 140
+private const val MAP_HOLD_MS = 400
+private const val MAP_FADE_MS = 300
+
+/** Not zero: a map that is not drawn at all would not start drawing until the fade begins. */
+private const val MAP_START_ALPHA = 0.01f
 private const val SLIDE_IN_SHARE = 0.35f
 private const val SLIDE_BACK_SHARE = 0.2f
 private const val RISE_SHARE = 0.14f
@@ -142,6 +152,21 @@ private fun fadeTransition(style: Int, specs: PageSpecs, originalFade: FiniteAni
             fadeOut(tween(specs.ms(FADE_EXIT_MS), START_DELAY_MS, easing = FastOutLinearInEasing)),
         )
     }
+
+/**
+ * Onto the map: the old screen stays until the engine has had time to draw, then dissolves straight into the map. With
+ * both fading at once (or the old one gone first) the dark background showed through, so it looked like going black.
+ * Going back, the old screen lies on top and it is the one that fades; otherwise the map lies on top and fades in.
+ */
+private fun mapEnterTransition(back: Boolean, d: PageSpecs): ContentTransform {
+    val fade = tween<Float>(d.ms(MAP_FADE_MS), MAP_HOLD_MS)
+    return if (back) {
+        ContentTransform(EnterTransition.None, fadeOut(fade))
+    } else {
+        // The old screen "fades" from full to full: it stays solid underneath for as long as the map fades in.
+        ContentTransform(fadeIn(fade, initialAlpha = MAP_START_ALPHA), fadeOut(fade, targetAlpha = 1f))
+    }
+}
 
 /** Tabs are equals, so none of them comes from a side: a short rise and fade, shaped by the style. */
 private fun tabTransition(style: Int, d: PageSpecs): ContentTransform = when (style) {
@@ -217,6 +242,7 @@ internal fun pageTransition(
     style: Int,
     scaleIndex: Int,
     originalFade: FiniteAnimationSpec<Float>,
+    entersMap: Boolean = false,
 ): ContentTransform {
     val scale = UiOptions.motionScale(UiOptions.PAGE_MOTION_SCALE, scaleIndex)
     val tab = kind == NavMotionKind.TAB
@@ -224,6 +250,7 @@ internal fun pageTransition(
     val specs = PageSpecs(scale, tab)
     return when {
         scale <= 0f -> ContentTransform(EnterTransition.None, ExitTransition.None)
+        entersMap -> mapEnterTransition(back, specs)
         style == UiOptions.PAGE_MOTION_FADE || touchesMap -> fadeTransition(style, specs, originalFade)
         tab -> tabTransition(style, specs)
         style == UiOptions.PAGE_MOTION_SLIDE -> slideTransition(back, specs)
@@ -246,7 +273,7 @@ internal fun pageTransitionSpec(
             scaleIndex,
         )}"
     }
-    pageTransition(tracker.kind, tracker.touchesMap, style, scaleIndex, originalFade)
+    pageTransition(tracker.kind, tracker.touchesMap, style, scaleIndex, originalFade, tracker.entersMap)
 }
 
 /** The same for the predictive back gesture (Android 14+): always a step back. */

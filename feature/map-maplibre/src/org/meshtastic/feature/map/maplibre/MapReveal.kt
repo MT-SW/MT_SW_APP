@@ -48,13 +48,17 @@ private const val TILES_GRACE_MS = 300L
 /** Long enough to be seen as the map emerging, not as a jump. */
 private const val FADE_MS = 900
 
+/** The main map: the screen transition already dissolves into it, so its cover must be out of the way quickly. */
+private const val QUICK_TILES_GRACE_MS = 100L
+private const val QUICK_FADE_MS = 200
+
 /**
  * MT_SW: a map that is just appearing emerges slowly from the background of the theme. The fade starts with the first
  * frame the engine draws, not when every tile has arrived: waiting for that left an empty (on a dark theme: black)
  * screen and then a sudden map. Put it right after the map, under the buttons.
  */
 @Composable
-internal fun MapReveal(mapState: MapState) {
+internal fun MapReveal(mapState: MapState, quick: Boolean = false) {
     val cover = remember(mapState) { Animatable(1f) }
     var gone by remember(mapState) { mutableStateOf(false) }
     LaunchedEffect(mapState) {
@@ -64,10 +68,10 @@ internal fun MapReveal(mapState: MapState) {
                 mapState.events.first { it is MapEvent.FrameRendered }
             }
         if (drawn != null) {
-            idle = withTimeoutOrNull(TILES_GRACE_MS) { mapState.events.first { it is MapEvent.Idle } } != null
+            idle = withTimeoutOrNull(if (quick) QUICK_TILES_GRACE_MS else TILES_GRACE_MS) { mapState.events.first { it is MapEvent.Idle } } != null
         }
         Logger.withTag("MapDrawn").d { "map emerging: first frame ${drawn != null}, tiles ready $idle" }
-        cover.animateTo(0f, tween(FADE_MS, easing = LinearOutSlowInEasing))
+        cover.animateTo(0f, tween(if (quick) QUICK_FADE_MS else FADE_MS, easing = LinearOutSlowInEasing))
         gone = true
     }
     if (!gone) {
