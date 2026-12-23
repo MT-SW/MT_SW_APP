@@ -283,6 +283,12 @@ Natywny **Mesh Link Planer** (symulacja zasięgu radiowego, dostępny na Android
 - Symulacja łącza i panorama pobierają teren przez serwer strony, więc potrzebny jest `server.py` z tej samej wersji.
 - Uruchomienie serwera: [server/web/README.md](server/web/README.md).
 
+## Telewizor (Android TV / Google TV)
+
+- Instalujesz zwykłą wersję APK z mapami bez usług Google (fdroid): pobierz plik na telewizor i uruchom. Nowszą wersję instalujesz tak samo, na starej; dane zostają. O nowej wersji aplikacja mówi oknem po uruchomieniu.
+- Obsługa pilotem: także gry i Chirpy Hop (OK to start i stop), alarm SOS, mapa (strzałki obok powiększania), ekran radia i widok horyzontu.
+- Czego telewizor nie pozwala: nie pokazuje powiadomień (wiadomości i SOS widać przy otwartej aplikacji), zwykle nie ma aparatu ani NFC (kodów QR i znaczników nie odczytasz; linki pojawiają się jako kod QR dla telefonu), a wybór plików i folderów działa tylko, gdy telewizor ma do tego okno. To samo opisuje Ustawienia → „Na telewizorze”.
+
 ## Licencje i podziękowania
 
 - Połączenie z urządzeniem: biblioteka Meshtastic SDK (org.meshtastic sdk), licencja GPL-3.0.
@@ -609,6 +615,12 @@ The native **Mesh Link Planner** (radio coverage simulation, available on Androi
 - "Report a bug or idea" (MT_SW features) downloads one file with the note and the log, to attach in the group.
 - The link planner and the panorama fetch terrain through the page's server, so use the `server.py` of the same version.
 - Running the server: [server/web/README.md](server/web/README.md).
+
+## TV (Android TV / Google TV)
+
+- Install the ordinary APK with maps without Google services (fdroid): download the file to the TV and open it. A newer version is installed the same way, over the old one; data stays. The app announces a new version in a window at start.
+- Remote control: also the games and Chirpy Hop (OK starts and stops), the SOS alarm, the map (arrows next to zoom), the radio screen and the horizon view.
+- What a TV does not allow: it shows no notifications (messages and SOS are seen with the app open), it usually has no camera or NFC (QR codes and tags cannot be read; links appear as a QR code for your phone), and choosing files and folders works only if the TV has a window for it. Settings → "On a TV" says the same.
 
 ## Licences and credits
 
