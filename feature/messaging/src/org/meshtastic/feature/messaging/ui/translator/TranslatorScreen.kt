@@ -26,8 +26,10 @@ import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -86,11 +88,12 @@ import org.meshtastic.core.resources.translator_swap
 import org.meshtastic.core.resources.translator_test_title
 import org.meshtastic.core.resources.translator_to
 import org.meshtastic.core.ui.component.Button
+import org.meshtastic.core.ui.component.ButtonRow
 import org.meshtastic.core.ui.component.Card
 import org.meshtastic.core.ui.component.CopyIconButton
 import org.meshtastic.core.ui.component.DropdownMenu
 import org.meshtastic.core.ui.component.IndeterminateProgressLine
-import org.meshtastic.core.ui.component.OutlinedButton
+import org.meshtastic.core.ui.component.PickField
 import org.meshtastic.core.ui.component.TextButton
 import org.meshtastic.core.ui.component.elementLook
 import org.meshtastic.core.ui.component.inputFieldColors
@@ -152,8 +155,8 @@ fun TranslatorContent(viewModel: TranslatorViewModel, modifier: Modifier = Modif
                 modifier = Modifier.weight(1f),
             )
         }
-        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
-            TextButton(onClick = viewModel::swapLanguages) { Text(stringResource(Res.string.translator_swap)) }
+        ButtonRow {
+            SmallButton(onClick = viewModel::swapLanguages, label = stringResource(Res.string.translator_swap))
             TranslatorSaveButton(state.history)
         }
 
@@ -166,12 +169,8 @@ fun TranslatorContent(viewModel: TranslatorViewModel, modifier: Modifier = Modif
             colors = inputFieldColors(),
             modifier = Modifier.fillMaxWidth().elementLook(UiOptions.GROUP_INPUT, TranslatorInputShape),
         )
-        // Buttons from the right edge: the main action is last, right under the thumb.
-        Row(
-            horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End),
-            verticalAlignment = Alignment.CenterVertically,
-            modifier = Modifier.fillMaxWidth(),
-        ) {
+        // Buttons from the chosen edge: the main action is last, right under the thumb.
+        ButtonRow {
             if (dictation.available && !state.busy) {
                 TextButton(onClick = dictation.toggle, enabled = dictation.phase != DictationPhase.WORKING) {
                     Text(
@@ -345,9 +344,11 @@ private fun TranslatorSaveButton(history: List<TranslatorHistoryEntry>) {
         }
     }
     Box {
-        TextButton(onClick = { saveMenu = true }, enabled = history.isNotEmpty()) {
-            Text(stringResource(Res.string.translator_save))
-        }
+        SmallButton(
+            onClick = { saveMenu = true },
+            label = stringResource(Res.string.translator_save),
+            enabled = history.isNotEmpty(),
+        )
         DropdownMenu(expanded = saveMenu, onDismissRequest = { saveMenu = false }) {
             ExportFormat.entries.forEach { format ->
                 DropdownMenuItem(
@@ -428,7 +429,9 @@ private fun TranslatorHistory(history: List<TranslatorHistoryEntry>, onClear: ()
                 }
             }
             if (history.isNotEmpty()) {
-                TextButton(onClick = onClear) { Text(stringResource(Res.string.translator_history_clear)) }
+                ButtonRow {
+                    TextButton(onClick = onClear) { Text(stringResource(Res.string.translator_history_clear)) }
+                }
             }
         }
     }
@@ -447,9 +450,8 @@ private fun LanguagePicker(
     var open by remember { mutableStateOf(false) }
     val name =
         selected?.let { TranslatorLanguages.fromNllb(it)?.polishName } ?: stringResource(Res.string.translator_auto)
-    Column(modifier = modifier) {
-        Text(text = label, style = MaterialTheme.typography.labelMedium)
-        OutlinedButton(onClick = { open = true }, modifier = Modifier.fillMaxWidth()) { Text(name) }
+    Box(modifier = modifier) {
+        PickField(label = label, value = name, onClick = { open = true })
         DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
             if (allowAuto) {
                 DropdownMenuItem(
@@ -472,6 +474,21 @@ private fun LanguagePicker(
         }
     }
 }
+
+/** A small secondary button, for the side actions of the translator. */
+@Composable
+private fun SmallButton(onClick: () -> Unit, label: String, enabled: Boolean = true) {
+    TextButton(
+        onClick = onClick,
+        enabled = enabled,
+        modifier = Modifier.height(SMALL_BUTTON_DP.dp),
+        contentPadding = PaddingValues(horizontal = 10.dp),
+    ) {
+        Text(label, style = MaterialTheme.typography.labelSmall)
+    }
+}
+
+private const val SMALL_BUTTON_DP = 28
 
 /** The softly rounded input field, like the message field of the chats. */
 private val TranslatorInputShape = RoundedCornerShape(20.dp)
