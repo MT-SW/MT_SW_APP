@@ -22,13 +22,11 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.launch
-import org.maplibre.compose.expression.dsl.and
 import org.maplibre.compose.expression.dsl.asNumber
 import org.maplibre.compose.expression.dsl.const
 import org.maplibre.compose.expression.dsl.convertToColor
 import org.maplibre.compose.expression.dsl.convertToString
 import org.maplibre.compose.expression.dsl.feature
-import org.maplibre.compose.expression.dsl.not
 import org.maplibre.compose.expression.dsl.step
 import org.maplibre.compose.interaction.ClickResult
 import org.maplibre.compose.layer.CircleLayer
