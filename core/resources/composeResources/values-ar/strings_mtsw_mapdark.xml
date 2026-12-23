@@ -1,5 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="map_dark_default">خريطة داكنة</string>
-    <string name="map_dark_default_info">يرسم الخريطة الافتراضية (OpenStreetMap) بألوان داكنة. للتجربة، وهو متوقف افتراضيًا. لا تتغير الخرائط الأخرى.</string>
+    <string name="map_dark_default">OpenStreetMap – خريطة داكنة</string>
 </resources>

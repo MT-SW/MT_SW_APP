@@ -38,7 +38,6 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withTimeoutOrNull
 import org.maplibre.compose.map.MapEvent
 import org.maplibre.compose.map.MapState
-import org.meshtastic.feature.map.maplibre.layers.isDimmedMap
 import org.meshtastic.feature.map.maplibre.style.Basemap
 import org.meshtastic.feature.map.maplibre.style.Basemaps
 
@@ -86,11 +85,8 @@ internal fun MapReveal(mapState: MapState, basemap: Basemap) {
  * The cover has the colour of the land on the chosen map, not of the app theme: from the first moment the screen heads
  * towards what the map will look like, so a light map only brightens and never passes through a dark screen.
  */
-@Composable
-private fun coverColor(basemap: Basemap): Color {
-    val dimmed = isDimmedMap(basemap)
-    return if (dimmed || basemap.id == Basemaps.Dark.id) DARK_LAND else LIGHT_LAND
-}
+private fun coverColor(basemap: Basemap): Color =
+    if (basemap.id == Basemaps.Dark.id || basemap.id == Basemaps.OpenStreetMapDark.id) DARK_LAND else LIGHT_LAND
 
 private val LIGHT_LAND = Color(0xFFF2EFE9)
 private val DARK_LAND = Color(0xFF171717)

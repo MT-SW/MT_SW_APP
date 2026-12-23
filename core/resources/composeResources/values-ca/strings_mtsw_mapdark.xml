@@ -1,5 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="map_dark_default">Mapa més fosc</string>
-    <string name="map_dark_default_info">Dibuixa el mapa predeterminat (OpenStreetMap) en colors foscos. Per provar-ho; desactivat per defecte. Els altres mapes no canvien.</string>
+    <string name="map_dark_default">OpenStreetMap – Mapa més fosc</string>
 </resources>

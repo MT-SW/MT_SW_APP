@@ -226,7 +226,7 @@ Tryb pokazujący ruch w eterze, który normalnie by zniknął — wszystkie paki
 ## Branding i personalizacja
 
 - **Przyciski po lewej (dla leworęcznych)** — Funkcje MT_SW → Wygląd. Domyślnie przyciski są po prawej; po włączeniu przyciski w oknach i na kartach oraz pływające przyciski są po lewej, na wszystkich wersjach. Ustawienie jest w kopii ustawień.
-- **Ciemniejsza mapa** — Funkcje MT_SW → Wygląd. Rysuje domyślną mapę (OpenStreetMap) w ciemnych kolorach; domyślnie wyłączone, inne mapy się nie zmieniają.
+- **Ciemna mapa** — na liście rodzajów map jest „OpenStreetMap – ciemna”; domyślna mapa się nie zmienia.
 - **Listy wyboru rozwijają się spod przycisku (wszystkie wersje)** — Lista ma szerokość przycisku i wysuwa się spod niego wolniej, tak że widać rozwijanie; przy zamykaniu zwija się z powrotem. Gdy tekst się nie mieści, lista płynnie rozszerza się z szerokości przycisku. Długie listy się przewijają i nie wychodzą poza ekran.
 - Własny `applicationId`, dzięki czemu appka instaluje się obok oryginalnej aplikacji bez konfliktu (osobne dane, można mieć obie naraz).
 - **Pełny rebranding wizualny** — appka i wersja desktopowa mają teraz własną tożsamość: nazwa MT_SW_APP wszędzie w interfejsie i powiadomieniach, autorska ikona (kontur województwa świętokrzyskiego + wordmark "MT_SW", w miejsce wcześniejszego tymczasowego oznaczenia "MS+"), oraz własna paleta kolorów (złoto/granat zamiast domyślnego zielonego brandingu oryginału) zastosowana w ikonie połączenia, tarczy podpisanego węzła i czasie ostatniego kontaktu w appce.
@@ -551,7 +551,7 @@ A mode that surfaces air traffic that would normally just vanish — every packe
 
 ## Branding and customization
 - **Buttons on the left (left-handed)** — MT_SW features → Look. Buttons are on the right by default; when turned on, the buttons of windows and cards and the floating buttons are on the left, on every version. The setting is in the settings backup.
-- **Darker map** — MT_SW features → Look. Draws the default map (OpenStreetMap) dark; off by default, other maps do not change.
+- **Dark map** — the list of map types has “OpenStreetMap – dark”; the default map does not change.
 - **Lists unroll from under their button (all versions)** — A list is as wide as its button and slides out from under it more slowly, so the unrolling is visible; on closing it rolls back. When a text does not fit, the list widens smoothly from the width of the button. Long lists scroll and never leave the screen.
 - **Color-coded device connection status icon** — gold when connected, white while connecting/reconnecting, red when disconnected, purple when the device is asleep; plus a brief flash of the icon itself and a matching glow, green when transmitting and blue when receiving data.
 - A custom `applicationId`, so the app installs side by side with the original app without conflicting (separate data, both can be installed at once).

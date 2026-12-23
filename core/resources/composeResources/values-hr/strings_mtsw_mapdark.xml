@@ -1,5 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="map_dark_default">Tamnija karta</string>
-    <string name="map_dark_default_info">Crta zadanu kartu (OpenStreetMap) u tamnim bojama. Za isprobavanje; zadano isključeno. Ostale karte se ne mijenjaju.</string>
+    <string name="map_dark_default">OpenStreetMap – Tamnija karta</string>
 </resources>

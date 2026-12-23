@@ -1,5 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="map_dark_default">Sötétebb térkép</string>
-    <string name="map_dark_default_info">Az alapértelmezett térképet (OpenStreetMap) sötét színekkel rajzolja. Kipróbálásra; alapból ki van kapcsolva. A többi térkép nem változik.</string>
+    <string name="map_dark_default">OpenStreetMap – Sötétebb térkép</string>
 </resources>

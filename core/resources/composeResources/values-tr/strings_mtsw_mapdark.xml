@@ -1,5 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="map_dark_default">Daha koyu harita</string>
-    <string name="map_dark_default_info">Varsayılan haritayı (OpenStreetMap) koyu renklerle çizer. Denemek için; varsayılan olarak kapalı. Diğer haritalar değişmez.</string>
+    <string name="map_dark_default">OpenStreetMap – Daha koyu harita</string>
 </resources>

@@ -1,5 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="map_dark_default">Dekkra kort</string>
-    <string name="map_dark_default_info">Teiknar sjálfgefna kortið (OpenStreetMap) í dökkum litum. Til prófunar; sjálfgefið slökkt. Önnur kort breytast ekki.</string>
+    <string name="map_dark_default">OpenStreetMap – Dekkra kort</string>
 </resources>

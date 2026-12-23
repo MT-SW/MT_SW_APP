@@ -1,5 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="map_dark_default">Tummempi kartta</string>
-    <string name="map_dark_default_info">Piirtää oletuskartan (OpenStreetMap) tummilla väreillä. Kokeiltavaksi; oletuksena pois. Muut kartat eivät muutu.</string>
+    <string name="map_dark_default">OpenStreetMap – Tummempi kartta</string>
 </resources>

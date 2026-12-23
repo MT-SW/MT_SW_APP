@@ -1,5 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="map_dark_default">Kat ki pi fonse</string>
-    <string name="map_dark_default_info">Li desine kat pa defo a (OpenStreetMap) ak koulè fonse. Pou eseye; li etenn pa defo. Lòt kat yo pa chanje.</string>
+    <string name="map_dark_default">OpenStreetMap – Kat ki pi fonse</string>
 </resources>

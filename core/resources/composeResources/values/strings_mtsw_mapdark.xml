@@ -1,5 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="map_dark_default">Darker map</string>
-    <string name="map_dark_default_info">Draws the default map (OpenStreetMap) dark. For trying out; off by default. Other maps do not change.</string>
+    <string name="map_dark_default">OpenStreetMap – dark</string>
 </resources>

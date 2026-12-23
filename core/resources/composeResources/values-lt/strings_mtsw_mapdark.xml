@@ -1,5 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="map_dark_default">Tamsesnis žemėlapis</string>
-    <string name="map_dark_default_info">Numatytąjį žemėlapį (OpenStreetMap) piešia tamsiomis spalvomis. Išbandymui; pagal numatymą išjungta. Kiti žemėlapiai nesikeičia.</string>
+    <string name="map_dark_default">OpenStreetMap – Tamsesnis žemėlapis</string>
 </resources>

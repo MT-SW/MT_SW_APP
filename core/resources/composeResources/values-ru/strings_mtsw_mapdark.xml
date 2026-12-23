@@ -1,5 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="map_dark_default">Более тёмная карта</string>
-    <string name="map_dark_default_info">Рисует карту по умолчанию (OpenStreetMap) в тёмных цветах. Для пробы; по умолчанию выключено. Другие карты не меняются.</string>
+    <string name="map_dark_default">OpenStreetMap – Более тёмная карта</string>
 </resources>

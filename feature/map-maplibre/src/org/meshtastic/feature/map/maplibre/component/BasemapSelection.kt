@@ -27,6 +27,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.zacsweers.metrox.viewmodel.metroViewModel
 import org.jetbrains.compose.resources.stringResource
 import org.meshtastic.core.resources.Res
+import org.meshtastic.core.resources.map_dark_default
 import org.meshtastic.core.resources.map_tile_source
 import org.meshtastic.core.ui.icon.Map
 import org.meshtastic.core.ui.icon.MeshtasticIcons
@@ -120,7 +121,13 @@ internal fun BasemapButton(selection: BasemapSelection, extra: @Composable () ->
     }
 }
 
-private fun List<Basemap>.toChoices(): List<BasemapChoice> = map { BasemapChoice(id = it.id, label = it.label) }
+@Composable
+private fun List<Basemap>.toChoices(): List<BasemapChoice> {
+    val darkLabel = stringResource(Res.string.map_dark_default)
+    return map {
+        BasemapChoice(id = it.id, label = if (it.id == Basemaps.OpenStreetMapDark.id) darkLabel else it.label)
+    }
+}
 
 private fun BasemapSelection.byId(id: String): Basemap? =
     builtIns.firstOrNull { it.id == id } ?: customs.firstOrNull { it.id == id }

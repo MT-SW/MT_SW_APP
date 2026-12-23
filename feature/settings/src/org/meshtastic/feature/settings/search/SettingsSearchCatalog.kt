@@ -141,7 +141,6 @@ import org.meshtastic.core.resources.log_folder_app_button
 import org.meshtastic.core.resources.log_retention_days
 import org.meshtastic.core.resources.look_backup_title
 import org.meshtastic.core.resources.look_presets_title
-import org.meshtastic.core.resources.map_dark_default
 import org.meshtastic.core.resources.message_motion_scale
 import org.meshtastic.core.resources.message_motion_style
 import org.meshtastic.core.resources.message_pulse_scale
@@ -468,7 +467,6 @@ object SettingsSearchCatalog {
             Res.string.button_glow to SettingsRoute.ElementLook,
             Res.string.button_outline to SettingsRoute.ElementLook,
             Res.string.buttons_left_hand to SettingsRoute.ElementLook,
-            Res.string.map_dark_default to SettingsRoute.ElementLook,
             Res.string.radio_alert to SettingsRoute.ConnectionCenter,
             Res.string.radio_background to SettingsRoute.ConnectionCenter,
             Res.string.radio_alert_color to SettingsRoute.ConnectionCenter,

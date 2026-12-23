@@ -1,5 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="map_dark_default">Tumedam kaart</string>
-    <string name="map_dark_default_info">Joonistab vaikekaardi (OpenStreetMap) tumedates värvides. Proovimiseks; vaikimisi väljas. Teised kaardid ei muutu.</string>
+    <string name="map_dark_default">OpenStreetMap – Tumedam kaart</string>
 </resources>

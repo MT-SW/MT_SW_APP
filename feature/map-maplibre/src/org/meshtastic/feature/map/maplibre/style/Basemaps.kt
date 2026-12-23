@@ -61,6 +61,13 @@ object Basemaps {
 
     val Dark = Basemap.Vector(id = "dark", label = "Dark", styleUri = "https://tiles.openfreemap.org/styles/dark")
 
+    /**
+     * Our default map drawn dark: the same tiles, their brightness turned over while drawing. It is a choice of its own
+     * in the list, so nothing changes until the person picks it.
+     */
+    val OpenStreetMapDark =
+        Basemap.Raster(id = "osm-dark", label = "OpenStreetMap Dark", spec = MapTileCatalogue.OpenStreetMap.spec)
+
     /** The shared catalogue's rasters, as basemaps this renderer can draw. */
     private val catalogueRasters: List<Basemap.Raster> =
         MapTileCatalogue.basemaps.map { Basemap.Raster(id = it.id, label = it.label, spec = it.spec) }
@@ -72,7 +79,9 @@ object Basemaps {
     val all: List<Basemap> =
         (listOf(Liberty, Positron, Dark) + catalogueRasters).sortedByDescending {
             it.id == MapTileCatalogue.OpenStreetMap.id
-        }
+        } +
+            // Last on purpose: the chosen map is remembered by its place in this list.
+            OpenStreetMapDark
 
     val default: Basemap = all.first { it.id == MapTileCatalogue.OpenStreetMap.id }
 

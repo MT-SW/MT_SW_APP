@@ -1,5 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="map_dark_default">더 어두운 지도</string>
-    <string name="map_dark_default_info">기본 지도(OpenStreetMap)를 어두운 색으로 표시합니다. 시험용이며 기본값은 꺼짐입니다. 다른 지도는 바뀌지 않습니다.</string>
+    <string name="map_dark_default">OpenStreetMap – 더 어두운 지도</string>
 </resources>

@@ -1,5 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="map_dark_default">暗い地図</string>
-    <string name="map_dark_default_info">標準の地図（OpenStreetMap）を暗い色で表示します。お試し用で、初期状態はオフです。他の地図は変わりません。</string>
+    <string name="map_dark_default">OpenStreetMap – 暗い地図</string>
 </resources>

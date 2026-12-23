@@ -1,5 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="map_dark_default">Тамнија мапа</string>
-    <string name="map_dark_default_info">Црта подразумевану мапу (OpenStreetMap) у тамним бојама. За пробу; подразумевано искључено. Остале мапе се не мењају.</string>
+    <string name="map_dark_default">OpenStreetMap – Тамнија мапа</string>
 </resources>

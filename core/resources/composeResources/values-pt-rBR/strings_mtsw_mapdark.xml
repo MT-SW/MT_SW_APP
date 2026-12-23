@@ -1,5 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="map_dark_default">Mapa mais escuro</string>
-    <string name="map_dark_default_info">Desenha o mapa padrão (OpenStreetMap) em cores escuras. Para testar; desativado por padrão. Os outros mapas não mudam.</string>
+    <string name="map_dark_default">OpenStreetMap – Mapa mais escuro</string>
 </resources>
