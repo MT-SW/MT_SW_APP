@@ -513,7 +513,7 @@ fun MessageScreen(
             val index = firstUnreadIndex
             if (index != null) {
                 // Sliding in starts at the last read message; the old way shows some unread ones right away.
-                if (gradualMessages) {
+                if (gradualMessages && slidesIn(index)) {
                     val targetIndex = (index + 1).coerceAtMost(pagedMessages.itemCount - 1)
                     listState.smartScrollToIndex(coroutineScope = coroutineScope, targetIndex = targetIndex)
                 } else {

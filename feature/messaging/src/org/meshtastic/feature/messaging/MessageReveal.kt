@@ -66,9 +66,15 @@ private const val MIN_STEP_MS = 150L
 private const val MAX_STEP_MS = 550L
 
 /** With more waiting than this, the older ones are shown at once and only the newest slide in. */
-private const val MAX_ONE_BY_ONE = 25
+private const val MAX_ONE_BY_ONE = 5
 
 private const val PILL_ALPHA = 0.82f
+
+/**
+ * Whether a conversation whose first unread message stands at [firstUnreadIndex] (0 is the newest) lets the unread ones
+ * slide in. A longer backlog is there at once and the list opens on its first unread message.
+ */
+internal fun slidesIn(firstUnreadIndex: Int): Boolean = firstUnreadIndex < MAX_ONE_BY_ONE
 
 /**
  * MT_SW: new messages of an open conversation do not appear all at once (nor wait behind an arrow): they are held back
@@ -197,7 +203,12 @@ internal fun rememberMessageReveal(
         val items = messages.itemSnapshotList.items
         val start =
             if (hasUnread) {
-                items.firstOrNull { it.uuid == firstUnreadUuid }?.let { it.receivedTime - 1 }
+                val index = items.indexOfFirst { it.uuid == firstUnreadUuid }
+                when {
+                    index < 0 -> null
+                    slidesIn(index) -> items[index].receivedTime - 1
+                    else -> items.maxOf { it.receivedTime }
+                }
             } else {
                 items.maxOfOrNull { it.receivedTime }
             }

@@ -93,6 +93,9 @@ import org.meshtastic.feature.messaging.component.ReactionDialog
 import org.meshtastic.feature.messaging.component.UnreadMessagesDivider
 import kotlin.math.abs
 import kotlin.math.roundToInt
+import kotlin.time.TimeSource
+
+private const val WAITING_LOAD_MS = 1_500L
 
 private const val HEX_RADIX = 16
 
@@ -306,10 +309,14 @@ private fun MessageListPagedContent(
         onBackCompleted = { openReactionBarFor = null },
     )
 
-    // A message just planned is shown at once.
+    // A message just planned is shown at once. The ones planned earlier are read a moment after the conversation opens;
+    // they must not pull the list away from the first unread message.
+    val openedAt = remember(state.contactKey) { TimeSource.Monotonic.markNow() }
     var waitingCount by remember { mutableIntStateOf(state.waiting.size) }
     LaunchedEffect(state.waiting.size) {
-        if (state.waiting.size > waitingCount) listState.animateScrollToItem(0)
+        if (state.waiting.size > waitingCount && openedAt.elapsedNow().inWholeMilliseconds > WAITING_LOAD_MS) {
+            listState.animateScrollToItem(0)
+        }
         waitingCount = state.waiting.size
     }
     // The waiting ones hang under the newest message that is drawn, so the positions in the list stay as they are.
