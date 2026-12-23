@@ -18,6 +18,7 @@ package org.meshtastic.feature.map.maplibre.layers
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalDensity
 import org.maplibre.compose.expressions.dsl.const
 import org.maplibre.compose.layers.HillshadeLayer
 import org.maplibre.compose.layers.RasterLayer
@@ -27,10 +28,12 @@ import org.maplibre.compose.sources.rememberRasterDemTileSource
 import org.maplibre.compose.sources.rememberRasterTileSource
 import org.meshtastic.core.ui.theme.LocalMonochrome
 import org.meshtastic.feature.map.layers.opacityOf
+import org.meshtastic.feature.map.maplibre.component.rememberHasPictureMaps
 import org.meshtastic.feature.map.maplibre.style.Basemap
 import org.meshtastic.feature.map.maplibre.style.Basemaps
 import org.meshtastic.feature.map.maplibre.style.MapOverlay
 import org.meshtastic.feature.map.tiles.DemEncoding
+import org.meshtastic.feature.map.tiles.MapTileCatalogue
 import org.meshtastic.feature.map.tiles.RasterTileSpec
 
 internal fun RasterTileSpec.toTileSetOptions(): TileSetOptions {
@@ -50,6 +53,8 @@ internal fun RasterTileSpec.toTileSetOptions(): TileSetOptions {
  */
 @Composable
 internal fun RasterBasemapLayer(basemap: Basemap.Raster) {
+    // Null for a moment while the downloaded maps are read: the source must not be made twice.
+    val tileSize = tileSizeFor(basemap) ?: return
     val source =
         rememberRasterTileSource(
             tiles = basemap.spec.tiles,
@@ -57,7 +62,7 @@ internal fun RasterBasemapLayer(basemap: Basemap.Raster) {
             // TileSetOptions itself has no tileSize field — MapLibre defaults raster sources to 512px tiles
             // unless told otherwise here, so a 256px source (OSM and most XYZ tile servers) rendered stretched
             // and blurry without this.
-            tileSize = basemap.spec.tileSize,
+            tileSize = tileSize,
         )
     val dimmed = basemap.id == Basemaps.OpenStreetMapDark.id
     // In the black-and-white themes the map tiles lose their colour too (-1 = fully desaturated).
@@ -72,8 +77,25 @@ internal fun RasterBasemapLayer(basemap: Basemap.Raster) {
     )
 }
 
+/**
+ * OpenStreetMap has 256 px pictures only; on a dense screen each was blown up about three times, names and all. There
+ * the map takes pictures from between the levels (on average about half a level deeper): sharper, names somewhat
+ * smaller but still readable, about twice as many pictures. Maps downloaded for use without network hold the usual
+ * levels, so whoever has them keeps the usual size.
+ */
+@Composable
+private fun tileSizeFor(basemap: Basemap.Raster): Int? {
+    val dense = LocalDensity.current.density >= DENSE_SCREEN
+    if (basemap.spec != MapTileCatalogue.OpenStreetMap.spec || !dense) return basemap.spec.tileSize
+    val downloaded = rememberHasPictureMaps() ?: return null
+    return if (downloaded) basemap.spec.tileSize else SHARP_TILE_SIZE
+}
+
+private const val DENSE_SCREEN = 2f
+private const val SHARP_TILE_SIZE = 181
+
 // With these the lowest brightness is higher than the highest one, which turns the picture's brightness over.
-private const val DIM_DARKEST = 0.9f
+private const val DIM_DARKEST = 1f
 private const val DIM_LIGHTEST = 0.08f
 private const val HALF_TURN = 180f
 
