@@ -1,6 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="firmware_update_get_hint">MT_SW_FIRMWARE mund ta instaloni këtu: zgjidhni një version nga lista. Mund edhe të shkarkoni një skedar nga GitHub dhe ta instaloni si skedar lokal.</string>
-    <string name="firmware_update_get_pick">Zgjidh nga lista</string>
-    <string name="firmware_update_get_download">Shkarko nga GitHub</string>
+    <string name="firmware_update_get_hint">MT_SW_FIRMWARE mund ta instaloni këtu: zgjidhni një version nga lista, ose shkarkoni një skedar nga depoja jonë përmes lidhjes më poshtë dhe instalojeni si skedar lokal.</string>
 </resources>

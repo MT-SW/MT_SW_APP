@@ -55,7 +55,6 @@ import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.LocalMinimumInteractiveComponentSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
@@ -94,6 +93,7 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigationevent.NavigationEventInfo
@@ -189,9 +189,7 @@ import org.meshtastic.core.resources.firmware_update_dfu_update_mode
 import org.meshtastic.core.resources.firmware_update_done
 import org.meshtastic.core.resources.firmware_update_esp_full_bin_body
 import org.meshtastic.core.resources.firmware_update_esp_full_bin_title
-import org.meshtastic.core.resources.firmware_update_get_download
 import org.meshtastic.core.resources.firmware_update_get_hint
-import org.meshtastic.core.resources.firmware_update_get_pick
 import org.meshtastic.core.resources.firmware_update_keep_going
 import org.meshtastic.core.resources.firmware_update_local_file
 import org.meshtastic.core.resources.firmware_update_mode_bluetooth
@@ -272,7 +270,6 @@ import org.meshtastic.core.resources.skip
 import org.meshtastic.core.resources.unknown
 import org.meshtastic.core.resources.unknown_device
 import org.meshtastic.core.ui.component.Button
-import org.meshtastic.core.ui.component.ButtonRow
 import org.meshtastic.core.ui.component.DeviceHardwareImage
 import org.meshtastic.core.ui.component.DropdownMenu
 import org.meshtastic.core.ui.component.ExpandMotion
@@ -860,17 +857,7 @@ private fun FirmwareContentColumn(
             Spacer(Modifier.height(16.dp))
         }
         if (state is FirmwareUpdateState.Ready || state is FirmwareUpdateState.ChoosePort) {
-            // A connected board the app does not know takes only an own file, so the list is not offered to it.
-            val ready = state as? FirmwareUpdateState.Ready
-            val listOffered =
-                ready != null &&
-                    !ready.isRecovery &&
-                    selectedReleaseType != FirmwareReleaseType.MTSW &&
-                    (LocalStandaloneChoice.current != null || !ready.deviceHardware.isUnidentified)
-            FirmwareDownloadHint(
-                onPickFromList =
-                { actions.onReleaseTypeSelect(FirmwareReleaseType.MTSW) }.takeIf { listOffered },
-            )
+            FirmwareDownloadHint()
             Spacer(Modifier.height(16.dp))
         }
         // Held here so an opened Details stays open as the run moves on, and into the failure that ends it.
@@ -1705,62 +1692,38 @@ private fun RowScope.DeviceModeLabel(icon: ImageVector, label: String) {
     Text(label, maxLines = 2, textAlign = TextAlign.Center, modifier = Modifier.weight(1f, fill = false))
 }
 
-private val HINT_BUTTON_HEIGHT = 32.dp
-private val HINT_BUTTON_PADDING = PaddingValues(horizontal = 12.dp, vertical = 4.dp)
-
-/** How to get MT_SW_FIRMWARE: a version picked from the list in this updater, or a file downloaded from GitHub. */
+/** How to get MT_SW_FIRMWARE: from the version list of this screen, or as a file from the link below. */
 @Composable
-private fun FirmwareDownloadHint(onPickFromList: (() -> Unit)?) {
+private fun FirmwareDownloadHint() {
     val uriHandler = LocalUriHandler.current
     StyledCard(
         baseColor = MaterialTheme.colorScheme.surfaceVariant,
         modifier = Modifier.fillMaxWidth(),
     ) {
-        Column(
-            verticalArrangement = Arrangement.spacedBy(8.dp),
-            modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp),
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+            modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
         ) {
-            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                Icon(MeshtasticIcons.Info, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
+            Icon(MeshtasticIcons.Info, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
+            Column(modifier = Modifier.weight(1f)) {
                 Text(
                     stringResource(Res.string.firmware_update_get_hint),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.weight(1f),
                 )
-            }
-            // Low, compact buttons: the card is only a hint and must not take much of the screen.
-            CompositionLocalProvider(LocalMinimumInteractiveComponentSize provides HINT_BUTTON_HEIGHT) {
-                ButtonRow {
-                    if (onPickFromList != null) {
-                        Button(
-                            onClick = {
-                                Logger.i { "Firmware update: MT_SW_FIRMWARE list opened from the hint" }
-                                onPickFromList()
-                            },
-                            modifier = Modifier.height(HINT_BUTTON_HEIGHT),
-                            contentPadding = HINT_BUTTON_PADDING,
-                        ) {
-                            Text(
-                                stringResource(Res.string.firmware_update_get_pick),
-                                style = MaterialTheme.typography.labelMedium,
-                            )
-                        }
+                Text(
+                    FIRMWARE_RELEASES_URL.removePrefix("https://"),
+                    modifier =
+                    Modifier.clickable(role = Role.Button) {
+                        Logger.i { "Firmware update: link to the MT_SW_FIRMWARE releases opened" }
+                        uriHandler.openUri(FIRMWARE_RELEASES_URL)
                     }
-                    OutlinedButton(
-                        onClick = {
-                            Logger.i { "Firmware update: link to the MT_SW_FIRMWARE releases opened" }
-                            uriHandler.openUri(FIRMWARE_RELEASES_URL)
-                        },
-                        modifier = Modifier.height(HINT_BUTTON_HEIGHT),
-                        contentPadding = HINT_BUTTON_PADDING,
-                    ) {
-                        Text(
-                            stringResource(Res.string.firmware_update_get_download),
-                            style = MaterialTheme.typography.labelMedium,
-                        )
-                    }
-                }
+                        .padding(vertical = 4.dp),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.primary,
+                    textDecoration = TextDecoration.Underline,
+                )
             }
         }
     }

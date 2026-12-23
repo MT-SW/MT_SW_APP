@@ -1,6 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="firmware_update_get_hint">MT_SW_FIRMWARE는 여기에서 설치할 수 있습니다. 목록에서 버전을 선택하세요. GitHub에서 파일을 내려받아 로컬 파일로 설치할 수도 있습니다.</string>
-    <string name="firmware_update_get_pick">목록에서 선택</string>
-    <string name="firmware_update_get_download">GitHub에서 다운로드</string>
+    <string name="firmware_update_get_hint">MT_SW_FIRMWARE는 여기에서 설치할 수 있습니다. 목록에서 버전을 선택하거나, 아래 링크의 저장소에서 파일을 내려받아 로컬 파일로 설치하세요.</string>
 </resources>

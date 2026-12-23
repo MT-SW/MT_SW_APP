@@ -1,6 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="firmware_update_get_hint">Is féidir leat MT_SW_FIRMWARE a shuiteáil anseo: roghnaigh leagan ón liosta. Is féidir leat comhad a íoslódáil ó GitHub freisin agus é a shuiteáil mar chomhad áitiúil.</string>
-    <string name="firmware_update_get_pick">Roghnaigh ón liosta</string>
-    <string name="firmware_update_get_download">Íoslódáil ó GitHub</string>
+    <string name="firmware_update_get_hint">Is féidir leat MT_SW_FIRMWARE a shuiteáil anseo: roghnaigh leagan ón liosta, nó íoslódáil comhad ónár stór tríd an nasc thíos agus suiteáil é mar chomhad áitiúil.</string>
 </resources>

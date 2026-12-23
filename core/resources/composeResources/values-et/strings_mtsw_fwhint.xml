@@ -1,6 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="firmware_update_get_hint">MT_SW_FIRMWARE saab paigaldada siinsamas: vali loendist versioon. Võid ka faili GitHubist alla laadida ja paigaldada selle kohaliku failina.</string>
-    <string name="firmware_update_get_pick">Vali loendist</string>
-    <string name="firmware_update_get_download">Laadi GitHubist</string>
+    <string name="firmware_update_get_hint">MT_SW_FIRMWARE saab paigaldada siinsamas: vali loendist versioon või laadi allolevalt lingilt meie hoidlast fail ja paigalda see kohaliku failina.</string>
 </resources>

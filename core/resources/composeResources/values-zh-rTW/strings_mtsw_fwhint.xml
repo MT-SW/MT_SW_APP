@@ -1,6 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="firmware_update_get_hint">您可以直接在這裡安裝 MT_SW_FIRMWARE：從清單中選擇版本。您也可以從 GitHub 下載檔案，作為本機檔案安裝。</string>
-    <string name="firmware_update_get_pick">從清單中選擇</string>
-    <string name="firmware_update_get_download">從 GitHub 下載</string>
+    <string name="firmware_update_get_hint">您可以直接在這裡安裝 MT_SW_FIRMWARE：從清單中選擇版本，或透過下方連結從我們的儲存庫下載檔案，作為本機檔案安裝。</string>
 </resources>

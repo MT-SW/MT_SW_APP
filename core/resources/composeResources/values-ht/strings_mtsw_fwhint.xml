@@ -1,6 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="firmware_update_get_hint">Ou ka enstale MT_SW_FIRMWARE isit la: chwazi yon vèsyon nan lis la. Ou ka telechaje yon fichye sou GitHub tou epi enstale li kòm fichye lokal.</string>
-    <string name="firmware_update_get_pick">Chwazi nan lis la</string>
-    <string name="firmware_update_get_download">Telechaje sou GitHub</string>
+    <string name="firmware_update_get_hint">Ou ka enstale MT_SW_FIRMWARE isit la: chwazi yon vèsyon nan lis la, oswa telechaje yon fichye nan depo nou an ak lyen ki anba a epi enstale li kòm fichye lokal.</string>
 </resources>

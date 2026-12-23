@@ -1,6 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="firmware_update_get_hint">Puedes instalar MT_SW_FIRMWARE desde aquí: elige una versión de la lista. También puedes descargar un archivo de GitHub e instalarlo como archivo local.</string>
-    <string name="firmware_update_get_pick">Elegir de la lista</string>
-    <string name="firmware_update_get_download">Descargar de GitHub</string>
+    <string name="firmware_update_get_hint">Puedes instalar MT_SW_FIRMWARE desde aquí: elige una versión de la lista o descarga un archivo de nuestro repositorio con el enlace de abajo e instálalo como archivo local.</string>
 </resources>
