@@ -91,6 +91,7 @@ import org.meshtastic.core.service.MeshService
 import org.meshtastic.core.service.ServiceStartTrigger
 import org.meshtastic.core.service.startService
 import org.meshtastic.core.ui.component.DataNoticeScreen
+import org.meshtastic.core.ui.component.LinkQrDialog
 import org.meshtastic.core.ui.component.LogFolderScreen
 import org.meshtastic.core.ui.component.NarrowBandWarningDialog
 import org.meshtastic.core.ui.component.RegionWarningDialog
@@ -168,6 +169,26 @@ class MainActivity : AppCompatActivity() {
     /** The graph is never created when this is false, so nothing that reads it may run. */
     private val isSupportedDevice: Boolean
         get() = (application as? MeshUtilApplication)?.isSupportedDevice != false
+
+    private val isTv by lazy { packageManager.hasSystemFeature(PackageManager.FEATURE_LEANBACK) }
+
+    /** The web link chosen on a TV, shown as a QR code until it is dismissed. */
+    private var tvLink by mutableStateOf<String?>(null)
+
+    /** Every link in the app ends here, those inside dialogs included, where Compose resets `LocalUriHandler`. */
+    override fun startActivity(intent: Intent, options: Bundle?) {
+        val url =
+            if (isTv) {
+                browserUrl(
+                    action = intent.action,
+                    data = intent.dataString,
+                    targetsApp = intent.component != null || intent.`package` != null,
+                )
+            } else {
+                null
+            }
+        if (url != null) tvLink = url else super.startActivity(intent, options)
+    }
 
     @Suppress("LongMethod")
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -322,12 +343,11 @@ class MainActivity : AppCompatActivity() {
         val stableDensity =
             android.util.DisplayMetrics.DENSITY_DEVICE_STABLE.toFloat() / android.util.DisplayMetrics.DENSITY_DEFAULT
         val scaledDensity = rememberScaledDensity(percent = uiScale, baseDensity = stableDensity)
-        val tvMode = remember { packageManager.hasSystemFeature(PackageManager.FEATURE_LEANBACK) }
         // A TV usually has no camera, and a Scan QR action there would open a scanner with nothing to see.
         val hasCamera = remember { !isTv || packageManager.hasSystemFeature(PackageManager.FEATURE_CAMERA_ANY) }
         CompositionLocalProvider(
             LocalDensity provides scaledDensity,
-            LocalTvMode provides tvMode,
+            LocalTvMode provides isTv,
             LocalEventBranding provides eventEdition,
             LocalEventTheme provides
                 if (eventThemeEnabled && eventEdition != null) {
