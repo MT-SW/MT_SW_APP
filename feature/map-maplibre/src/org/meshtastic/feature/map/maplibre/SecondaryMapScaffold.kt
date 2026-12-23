@@ -22,6 +22,7 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberUpdatedState
@@ -134,7 +135,7 @@ internal fun SecondaryMapSurface(
                     maxZoom = zoomRange.endInclusive.toDouble()
                 },
                 interactions = interactions,
-                uiOptions = uiOptions,
+                uiOptions = remember(uiOptions) { MapUiOptions(uiOptions) { fadeableSurface() } },
                 renderOptions = MapRenderOptions,
                 // The library's default, spelled out so the collapsed branch stays a narrowing of it.
                 overlay = {

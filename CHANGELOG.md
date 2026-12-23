@@ -132,7 +132,7 @@ Najważniejsze rzeczy każdej wersji, podzielone na rodzaje zmian (to samo pokaz
 
 ##### Poprawione błędy
 
-* **Łagodne pojawianie się mapy (wszystkie wersje).** Po wejściu na mapę nie błyska już biały ekran: mapa wyłania się z tła w kolorze motywu, gdy jest narysowana.
+* **Łagodne pojawianie się mapy (wszystkie wersje).** Po wejściu na mapę nie błyska już biały ekran: mapa od pierwszej narysowanej klatki powoli wyłania się z tła w kolorze motywu.
 * **Przyciski nie nachodzą na siebie ani na tekst.** Każdy przycisk ma znowu odstęp wokół siebie, a kilka przycisków w jednym rzędzie przechodzi do następnej linii zamiast ściskać tekst. Stoją bliżej prawej krawędzi. W Tłumaczu języki wybiera się w polach wyboru, a „Zamień języki” i „Zapisz tłumaczenia” są mniejsze.
 * **Przeglądarka: USB i teksty po aktualizacji.** Chwilowy błąd odczytu z portu USB nie zrywa już połączenia (większy bufor portu). Po aktualizacji strony teksty są od razu z nowej wersji.
 * **Edycja kanału na małym ekranie.** Okno ustawień kanału przewija się (z paskiem po boku) i ustępuje klawiaturze, więc na małym ekranie albo przy dużym skalowaniu można dojść do dokładności lokalizacji i wpisać klucz.
@@ -1368,7 +1368,7 @@ The main things of every version, split by kind of change (the "What's new in th
 
 ##### Fixed bugs
 
-* **The map appears gently (all versions).** Opening a map no longer flashes a white screen: the map fades in from the theme's background once it is drawn.
+* **The map appears gently (all versions).** Opening a map no longer flashes a white screen: the map slowly emerges from the theme's background from its first drawn frame.
 * **Buttons no longer overlap each other or the text.** Every button has room around it again, and several buttons in a row go to the next line instead of squeezing the text. They stand closer to the right edge. In the translator the languages are picked in choice fields, and "Swap languages" and "Save translations" are smaller.
 * **Browser: USB and texts after an update.** A passing read error on the USB port no longer ends the connection (larger port buffer). After the page is updated, the texts come from the new version at once.
 * **Channel editing on a small screen.** The channel settings window scrolls (with a side bar) and gives way to the keyboard, so on a small screen or with a large interface scale the position precision can be reached and the key typed in.

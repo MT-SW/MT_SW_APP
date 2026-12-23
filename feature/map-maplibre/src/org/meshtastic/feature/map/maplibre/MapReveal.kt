@@ -19,6 +19,8 @@
 package org.meshtastic.feature.map.maplibre
 
 import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.LinearOutSlowInEasing
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -32,34 +34,40 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
 import co.touchlab.kermit.Logger
-import kotlinx.coroutines.flow.dropWhile
-import kotlinx.coroutines.flow.filterIsInstance
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withTimeoutOrNull
 import org.maplibre.compose.map.MapEvent
 import org.maplibre.compose.map.MapState
 
-/** A map that never reports itself drawn (no network, no tiles) is shown anyway after this long. */
-private const val REVEAL_TIMEOUT_MS = 2_500L
+/** A map that never reports a frame (no network, no engine) is shown anyway after this long. */
+private const val FIRST_FRAME_TIMEOUT_MS = 1_500L
+
+/** After the first frame the tiles get this long to arrive, so they do not pop in; the fade does not wait longer. */
+private const val TILES_GRACE_MS = 300L
+
+/** Long enough to be seen as the map emerging, not as a jump. */
+private const val FADE_MS = 900
 
 /**
- * MT_SW: covers a map that is just appearing with the background of the theme and fades it away once the tiles are on
- * screen. The engine's own surface starts white, which was a flash on every opening of a map. Put it right after the
- * map, under the buttons.
+ * MT_SW: a map that is just appearing emerges slowly from the background of the theme. The fade starts with the first
+ * frame the engine draws, not when every tile has arrived: waiting for that left an empty (on a dark theme: black)
+ * screen and then a sudden map. Put it right after the map, under the buttons.
  */
 @Composable
 internal fun MapReveal(mapState: MapState) {
     val cover = remember(mapState) { Animatable(1f) }
     var gone by remember(mapState) { mutableStateOf(false) }
-    val fade = MaterialTheme.motionScheme.slowEffectsSpec<Float>()
     LaunchedEffect(mapState) {
+        var idle = false
         val drawn =
-            withTimeoutOrNull(REVEAL_TIMEOUT_MS) {
-                // The same moment as "tiles drawn": an idle that follows a rendered frame.
-                mapState.events.dropWhile { it !is MapEvent.FrameRendered }.filterIsInstance<MapEvent.Idle>().first()
+            withTimeoutOrNull(FIRST_FRAME_TIMEOUT_MS) {
+                mapState.events.first { it is MapEvent.FrameRendered }
             }
-        Logger.withTag("MapDrawn").d { if (drawn != null) "map revealed" else "map revealed after waiting" }
-        cover.animateTo(0f, fade)
+        if (drawn != null) {
+            idle = withTimeoutOrNull(TILES_GRACE_MS) { mapState.events.first { it is MapEvent.Idle } } != null
+        }
+        Logger.withTag("MapDrawn").d { "map emerging: first frame ${drawn != null}, tiles ready $idle" }
+        cover.animateTo(0f, tween(FADE_MS, easing = LinearOutSlowInEasing))
         gone = true
     }
     if (!gone) {

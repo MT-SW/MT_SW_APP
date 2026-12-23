@@ -844,7 +844,10 @@ private const val PITCH_LOG_STEP_DEGREES = 5
  * move, and a turn of 3 degrees or a change of 7 dp in the gap between the fingers, which two fingers on a phone make
  * easily, start a rotation or a zoom first and then the tilt can no longer begin. A shorter start lets the tilt win.
  */
-private val MeshMapUiOptions = MapUiOptions { bindings { transform { pitch { startSlop = PITCH_START_DP.dp } } } }
+private val MeshMapUiOptions = MapUiOptions {
+    fadeableSurface()
+    bindings { transform { pitch { startSlop = PITCH_START_DP.dp } } }
+}
 
 private const val PITCH_START_DP = 6
 
