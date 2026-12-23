@@ -2,4 +2,8 @@
 <resources>
     <string name="tv_game_hint">Remote: OK starts and stops, the arrows steer. Back closes the game.</string>
     <string name="tv_picker_missing">This device has no window for choosing files.</string>
+    <string name="tv_info_title">On a TV</string>
+    <string name="tv_info_summary">What works differently with a remote</string>
+    <string name="tv_info_body">A TV does not show notifications: keep the app open to see new messages and SOS.\n\nWith no camera or NFC, QR codes and tags cannot be read. A web link opens as a QR code for your phone.\n\nChoosing files and folders works only if the TV has a window for it.\n\nMove the map with the arrow buttons next to zoom.\n\nThe app tells you about a new version when it starts.</string>
+    <string name="tv_update_install">Download the APK file with your phone or computer and install it over this version. Your data stays.</string>
 </resources>

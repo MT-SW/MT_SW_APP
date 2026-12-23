@@ -2,4 +2,8 @@
 <resources>
     <string name="tv_game_hint">Pilot: OK to start i stop, strzałki sterują. Wstecz zamyka grę.</string>
     <string name="tv_picker_missing">To urządzenie nie ma okna wyboru plików ani folderów.</string>
+    <string name="tv_info_title">Na telewizorze</string>
+    <string name="tv_info_summary">Co działa inaczej z pilotem</string>
+    <string name="tv_info_body">Telewizor nie pokazuje powiadomień: nowe wiadomości i SOS widać przy otwartej aplikacji.\n\nBez aparatu i NFC nie da się czytać kodów QR ani znaczników. Link do strony pojawia się jako kod QR dla telefonu.\n\nWybór plików i folderów działa tylko, gdy telewizor ma do tego okno.\n\nMapę przesuwasz strzałkami obok powiększania.\n\nO nowej wersji aplikacja powie przy uruchomieniu.</string>
+    <string name="tv_update_install">Pobierz plik APK i zainstaluj go na tej wersji. Twoje dane zostaną.</string>
 </resources>

@@ -92,6 +92,24 @@ class AppUpdateService(
             .collect { checkAndNotify() }
     }
 
+    /**
+     * The newer release, if there is one, for a device that shows no notifications (a TV): the app asks at start and
+     * shows a window. Null when up to date, offline or with the update check switched off.
+     */
+    suspend fun findUpdate(): PendingAppUpdate? = withContext(dispatchers.io) {
+        val prefs = uiPrefs.loadAppUpdatePrefs()
+        if (!prefs.checkEnabled) return@withContext null
+        safeCatching {
+            val current = ReleaseVersion(MtswRelease.RELEASE, MtswRelease.TEST)
+            AppUpdatePolicy.newestUpdate(current, fetchReleases(), includeTests = prefs.notifyTests)?.let {
+                val version = AppUpdatePolicy.parse(it.tag, it.prerelease)
+                PendingAppUpdate(it.tag, version?.isTest == true, RELEASES_PAGE_URL)
+            }
+        }
+            .onFailure { Logger.w(it) { "Update check at start failed" } }
+            .getOrNull()
+    }
+
     /** One check; does nothing when the user switched the update check off. Never throws (offline is normal). */
     suspend fun checkAndNotify() {
         checkLock.withLock { checkOnce() }

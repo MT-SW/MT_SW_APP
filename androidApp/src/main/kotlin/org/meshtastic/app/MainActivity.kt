@@ -39,6 +39,7 @@ import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Box
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -61,8 +62,10 @@ import com.eygraber.uri.toKmpUri
 import dev.zacsweers.metrox.viewmodel.metroViewModel
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import org.jetbrains.compose.resources.stringResource
 import org.meshtastic.app.di.AndroidAppGraph
 import org.meshtastic.app.di.AndroidAppMainAccessors
+import org.meshtastic.app.di.AndroidAppMtswAccessors
 import org.meshtastic.app.intro.AnalyticsIntro
 import org.meshtastic.app.map.getHorizonPickMap
 import org.meshtastic.app.map.getMapViewProvider
@@ -73,26 +76,35 @@ import org.meshtastic.app.ui.MainScreen
 import org.meshtastic.app.xr.AppSpatialShell
 import org.meshtastic.core.barcode.analyzer.createBarcodeAnalyzer
 import org.meshtastic.core.barcode.rememberBarcodeScanner
+import org.meshtastic.core.common.di.graphAccessor
 import org.meshtastic.core.common.log.AppLogControls
 import org.meshtastic.core.common.util.CommonUri
 import org.meshtastic.core.common.util.PendingIntents
 import org.meshtastic.core.model.DeviceAddress
 import org.meshtastic.core.model.util.toChannelSet
 import org.meshtastic.core.navigation.DEEP_LINK_BASE_URI
+import org.meshtastic.core.network.update.PendingAppUpdate
 import org.meshtastic.core.nfc.NfcEmulatorEffect
 import org.meshtastic.core.nfc.NfcScannerEffect
 import org.meshtastic.core.nfc.NfcWriterEffect
 import org.meshtastic.core.resources.Res
+import org.meshtastic.core.resources.app_update_dialog_message
+import org.meshtastic.core.resources.app_update_dialog_test_message
+import org.meshtastic.core.resources.app_update_open_releases
+import org.meshtastic.core.resources.app_update_title
 import org.meshtastic.core.resources.channel_invalid
+import org.meshtastic.core.resources.close
 import org.meshtastic.core.resources.map_layer_formats
 import org.meshtastic.core.resources.map_layer_open_failed
 import org.meshtastic.core.resources.map_layer_too_large
+import org.meshtastic.core.resources.tv_update_install
 import org.meshtastic.core.service.MeshService
 import org.meshtastic.core.service.ServiceStartTrigger
 import org.meshtastic.core.service.startService
 import org.meshtastic.core.ui.component.DataNoticeScreen
 import org.meshtastic.core.ui.component.LinkQrDialog
 import org.meshtastic.core.ui.component.LogFolderScreen
+import org.meshtastic.core.ui.component.MeshtasticDialog
 import org.meshtastic.core.ui.component.NarrowBandWarningDialog
 import org.meshtastic.core.ui.component.RegionWarningDialog
 import org.meshtastic.core.ui.component.logFolderMissing
@@ -261,6 +273,7 @@ class MainActivity : AppCompatActivity() {
                                 AppLogControls.current?.let { LogFolderScreen(it) }
                             } else if (appIntroCompleted || launchOptions.skipOnboarding) {
                                 AppSpatialShell { MainScreen() }
+                                if (isTv) TvUpdateDialog()
 
                                 val showNarrowBandWarning by model.showNarrowBandWarning.collectAsStateWithLifecycle()
                                 if (showNarrowBandWarning) {
@@ -323,6 +336,28 @@ class MainActivity : AppCompatActivity() {
     override fun onPause() {
         super.onPause()
         model.stopPeriodicRegionCheck()
+    }
+
+    /** A TV shows no notifications, so a new version is announced in a window when the app opens. */
+    @Composable
+    private fun TvUpdateDialog() {
+        var update by remember { mutableStateOf<PendingAppUpdate?>(null) }
+        LaunchedEffect(Unit) { update = graphAccessor<AndroidAppMtswAccessors>().appUpdateService.findUpdate() }
+        val pending = update ?: return
+        val message =
+            if (pending.isTest) Res.string.app_update_dialog_test_message else Res.string.app_update_dialog_message
+        MeshtasticDialog(
+            title = stringResource(Res.string.app_update_title),
+            message = stringResource(message, pending.tag) + "\n\n" + stringResource(Res.string.tv_update_install),
+            confirmText = stringResource(Res.string.app_update_open_releases),
+            onConfirm = {
+                update = null
+                // On a TV every web link ends as a QR code for the phone (see startActivity).
+                startActivity(Intent(Intent.ACTION_VIEW, pending.url.toUri()))
+            },
+            dismissText = stringResource(Res.string.close),
+            onDismiss = { update = null },
+        )
     }
 
     @Suppress("LongMethod")
