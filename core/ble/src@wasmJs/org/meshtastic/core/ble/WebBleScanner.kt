@@ -19,8 +19,8 @@
 package org.meshtastic.core.ble
 
 import co.touchlab.kermit.Logger
-import com.juul.kable.Filter
 import com.juul.kable.ExperimentalKableApi
+import com.juul.kable.Filter
 import com.juul.kable.Options
 import com.juul.kable.Peripheral
 import com.juul.kable.requestPeripheral
