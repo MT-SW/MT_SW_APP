@@ -181,9 +181,17 @@ private fun rememberMeshtasticEntryDecorators(): List<NavEntryDecorator<NavKey>>
     val vmStoreDecorator = rememberViewModelStoreNavEntryDecorator<NavKey>()
     val tvMode = LocalTvMode.current
     return remember(saveableDecorator, vmStoreDecorator, tvMode) {
-        listOfNotNull(saveableDecorator, vmStoreDecorator, TvEntryFocusDecorator.takeIf { tvMode })
+        listOfNotNull(
+            saveableDecorator,
+            vmStoreDecorator,
+            TvEntryFocusDecorator.takeIf { tvMode },
+            FloatingBarRoomDecorator,
+        )
     }
 }
+
+/** Every screen makes its own room for the floating bar, so the room moves together with the screen. */
+private val FloatingBarRoomDecorator = NavEntryDecorator<NavKey> { entry -> FloatingBarRoom { entry.Content() } }
 
 /**
  * On a TV, moves focus into a destination as it appears. Otherwise focus falls back to the first rail item, and the

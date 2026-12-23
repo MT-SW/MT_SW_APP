@@ -107,14 +107,8 @@ class FloatingBarState {
     /** Whether the bar is out (it hides while a page is scrolled down, when that option is on). */
     var shown by mutableStateOf(true)
 
-    /** How many screens draw under the bar and pad their own list ends (see [FloatingBarUnderlap]). */
-    var underlapCount by mutableIntStateOf(0)
-
     /** How many screens (the map) ask for a somewhat darker bar, see [FloatingBarDarker]. */
     var darkerCount by mutableIntStateOf(0)
-
-    /** How many screens (an open conversation) must stand above the bar, see [FloatingBarAbove]. */
-    var aboveCount by mutableIntStateOf(0)
 
     /**
      * The width in pixels of the conversations list when it stands beside an open conversation (0 when it does not).
@@ -166,17 +160,28 @@ fun FloatingBarDarker() {
     }
 }
 
+/** What one screen asks of the bar. */
+@Stable
+private class ScreenBarUse {
+    var underlap by mutableIntStateOf(0)
+    var above by mutableIntStateOf(0)
+}
+
+private val LocalScreenBarUse = staticCompositionLocalOf<ScreenBarUse?> { null }
+
+/** The height the bar takes right now, before a screen decides whether to run under it. */
+private val LocalFloatingBarHeight = compositionLocalOf { 0.dp }
+
 /**
- * Called by a screen with a field at its bottom (a conversation). The room for the bar is then made as soon as that
- * screen comes in, even while the list it came from (which runs under the bar) is still going out; without this the
- * field jumped up only after the change of screens had ended.
+ * Called by a screen with a field at its bottom (a conversation): it stands above the bar, even if something else on it
+ * asked to run under.
  */
 @Composable
 fun FloatingBarAbove() {
-    val state = LocalFloatingBar.current
-    DisposableEffect(state) {
-        state?.let { it.aboveCount++ }
-        onDispose { state?.let { it.aboveCount-- } }
+    val use = LocalScreenBarUse.current
+    DisposableEffect(use) {
+        use?.let { it.above++ }
+        onDispose { use?.let { it.above-- } }
     }
 }
 
@@ -187,10 +192,49 @@ fun FloatingBarAbove() {
  */
 @Composable
 fun FloatingBarUnderlap() {
-    val state = LocalFloatingBar.current
-    DisposableEffect(state) {
-        state?.let { it.underlapCount++ }
-        onDispose { state?.let { it.underlapCount-- } }
+    val use = LocalScreenBarUse.current
+    DisposableEffect(use) {
+        use?.let { it.underlap++ }
+        onDispose { use?.let { it.underlap-- } }
+    }
+}
+
+/**
+ * The room for the bar, made by each screen for itself. The room is part of the screen and moves with it in a change of
+ * screens, filled with the screen's own background: there is no strip of another colour under the screens, and nothing
+ * slides down when a screen that runs under the bar (the map) comes in.
+ */
+@Composable
+internal fun FloatingBarRoom(content: @Composable () -> Unit) {
+    val bar = LocalFloatingBar.current
+    if (bar == null) {
+        content()
+        return
+    }
+    val use = remember { ScreenBarUse() }
+    val height = LocalFloatingBarHeight.current
+    // Beside the list (a wide window) the bar is not under the conversation, so nothing has to stand above it.
+    val beside = bar.sideWidthPx > 0
+    val scale = rememberMotionScale(UiOptions.PAGE_MOTION_SCALE)
+    val standing by
+        animateDpAsState(
+            if (beside) 0.dp else height,
+            tween((CONTENT_ROOM_MS * scale).roundToInt(), easing = Decelerate),
+            label = "BarContentRoom",
+        )
+    val runsUnder = beside || (use.underlap > 0 && use.above == 0)
+    Box(
+        Modifier.fillMaxSize()
+            .background(MaterialTheme.colorScheme.background)
+            .padding(bottom = if (use.underlap > 0 && use.above == 0) 0.dp else standing),
+        propagateMinConstraints = true,
+    ) {
+        CompositionLocalProvider(
+            LocalScreenBarUse provides use,
+            LocalFloatingBarInset provides if (runsUnder) height else 0.dp,
+        ) {
+            content()
+        }
     }
 }
 
@@ -213,7 +257,6 @@ private const val BAR_PADDING_DP = 6
 private const val ITEM_SIDE_PADDING_DP = 1
 private const val MIN_STEP_PX = 1f
 private const val CONTENT_ROOM_MS = 380
-private const val CONTENT_ROOM_DELAY_MS = 90
 private const val BAR_WIDTH_MS = 360
 
 /**
@@ -300,37 +343,22 @@ internal fun FloatingNavBarHost(
             label = "BarWidth",
         )
     val inset by animateDpAsState(if (visible) with(density) { barHeightPx.toDp() } else 0.dp, label = "BarInset")
-    // Where the bar moves under the conversations list (or a screen runs under it), the content's bottom room changes:
-    // it follows smoothly, so a field at the bottom of the screen does not jump.
-    // Beside the list (a wide window) the bar is not under the conversation, so nothing has to stand above it.
-    val runsUnder = sideWidth != null || (state.underlapCount > 0 && state.aboveCount == 0)
-    val contentBottom by
-        animateDpAsState(
-            if (runsUnder) 0.dp else inset,
-            // The same pace and start as a screen coming in, so the message field rides up together with it.
-            animationSpec =
-            tween((CONTENT_ROOM_MS * pageScale).roundToInt(), CONTENT_ROOM_DELAY_MS, easing = Decelerate),
-            label = "BarContentRoom",
-        )
-
     Surface(
         modifier = modifier.hideKeyboardOnTapOrScroll(),
         color = NavigationSuiteScaffoldDefaults.containerColor,
         contentColor = NavigationSuiteScaffoldDefaults.contentColor,
     ) {
         Box(Modifier.fillMaxSize().onSizeChanged { fullWidthPx = it.width }) {
-            // The content is the source the glass blurs; it runs under the bar only for screens that say so.
+            // The content is the source the glass blurs; it fills the whole area, under the bar too.
             Box(
                 Modifier.fillMaxSize()
                     // Only the glass look blurs the content, so only then is it recorded as a source (saves the work).
                     .then(if (style.look == ElementLook.GLASS) Modifier.hazeSource(hazeState) else Modifier)
                     .nestedScroll(scrollConnection)
-                    .padding(bottom = contentBottom)
                     .then(if (visible) Modifier.consumeWindowInsets(WindowInsets.navigationBars) else Modifier),
             ) {
-                // Only a screen that runs under the bar pads its own list ends; the others end above it (padded below).
-                val padInset = if (runsUnder) inset else 0.dp
-                CompositionLocalProvider(LocalFloatingBar provides state, LocalFloatingBarInset provides padInset) {
+                // Each screen makes its own room for the bar (see [FloatingBarRoom]).
+                CompositionLocalProvider(LocalFloatingBar provides state, LocalFloatingBarHeight provides inset) {
                     Row(Modifier.fillMaxSize()) { content() }
                 }
             }
