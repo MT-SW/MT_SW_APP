@@ -142,7 +142,13 @@ private suspend fun revealOneByOne(
         val step = (QUEUE_TIME_MS / waiting.size).coerceIn(MIN_STEP_MS, MAX_STEP_MS)
         val sinceLast = state.lastShown?.elapsedNow()?.inWholeMilliseconds ?: step
         if (sinceLast < step) delay(step - sinceLast)
-        if (listState.isScrollInProgress) continue
+        if (listState.isScrollInProgress) {
+            // Wait until the list is still. Going round again at once never gives up the UI thread, so the scroll
+            // could not end either: the desktop app froze for good with one core busy.
+            Logger.i { "Wiadomości: czekam z wpuszczeniem, lista się przewija (czeka ${waiting.size})" }
+            snapshotFlow { listState.isScrollInProgress }.first { !it }
+            continue
+        }
         state.cutoff = next.receivedTime
         state.lastShown = TimeSource.Monotonic.markNow()
         val index = messages.itemSnapshotList.indexOfFirst { it?.uuid == next.uuid }
