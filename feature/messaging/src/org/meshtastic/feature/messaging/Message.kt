@@ -19,10 +19,12 @@
 package org.meshtastic.feature.messaging
 
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.tween
 import androidx.compose.animation.expandHorizontally
+import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
-import androidx.compose.animation.shrinkHorizontally
+import androidx.compose.animation.shrinkVertically
 import androidx.compose.animation.slideInVertically
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -105,6 +107,7 @@ import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.paging.LoadState
 import androidx.paging.compose.collectAsLazyPagingItems
 import co.touchlab.kermit.Logger
 import kotlinx.collections.immutable.ImmutableMap
@@ -150,7 +153,6 @@ import org.meshtastic.core.resources.transparent_mode_send_blocked
 import org.meshtastic.core.resources.type_a_message
 import org.meshtastic.core.resources.unknown_channel
 import org.meshtastic.core.ui.component.AlertDialog
-import org.meshtastic.core.ui.component.BottomBarEntrance
 import org.meshtastic.core.ui.component.Button
 import org.meshtastic.core.ui.component.ButtonRow
 import org.meshtastic.core.ui.component.FloatingBarAbove
@@ -162,6 +164,7 @@ import org.meshtastic.core.ui.component.ShareContactDialog
 import org.meshtastic.core.ui.component.TextButton
 import org.meshtastic.core.ui.component.elementLook
 import org.meshtastic.core.ui.component.holdBuzz
+import org.meshtastic.core.ui.component.rememberMotionScale
 import org.meshtastic.core.ui.component.rememberScreenSettled
 import org.meshtastic.core.ui.component.smartScrollToIndex
 import org.meshtastic.core.ui.component.smoothHeight
@@ -196,6 +199,7 @@ import org.meshtastic.feature.messaging.component.ScrollToBottomFab
 import org.meshtastic.feature.messaging.component.TranslationModelDownloadDialog
 import org.meshtastic.feature.messaging.di.FeatureMessagingCommonMainMtswAccessors
 import org.meshtastic.sdk.ConnectionState
+import kotlin.math.roundToInt
 
 internal const val RETIRED_CHANNEL_NOTICE_TAG = "retired_channel_notice"
 internal const val TRANSPARENT_MODE_SEND_NOTICE_TAG = "transparent_mode_send_notice"
@@ -443,6 +447,10 @@ fun MessageScreen(
         }
     }
     val listReady = hasPerformedInitialScroll || showAnyway
+    // An empty conversation has nothing to scroll to, so the field does not wait for the fallback pause.
+    val nothingToShow =
+        screenSettled && pagedMessages.itemCount == 0 && pagedMessages.loadState.refresh is LoadState.NotLoading
+    val chatEntrance = rememberChatEntrance(listReady || nothingToShow)
 
     val gradualMessages = rememberUiOptions()[UiOptions.MESSAGE_REVEAL] == UiOptions.MESSAGE_REVEAL_GRADUAL
     val reveal =
@@ -715,7 +723,7 @@ fun MessageScreen(
             }
         },
         bottomBar = {
-            BottomBarEntrance {
+            Box(Modifier.chatBar(chatEntrance)) {
                 ComposerOrNotice(
                     isRetiredChannel = isRetiredChannel,
                     sendBlockedByTransparentMode = sendBlockedByTransparentMode,
@@ -790,9 +798,9 @@ fun MessageScreen(
                 .then(listFocus),
         ) {
             if (screenSettled) {
-                // The list fades in quickly (a fixed time); only what is on the screen is drawn.
+                // The list and the field below it rise together; only what is on the screen is drawn.
                 MessageListPaged(
-                    modifier = Modifier.fillMaxSize().quickFadeIn(listReady),
+                    modifier = Modifier.fillMaxSize().chatList(chatEntrance),
                     itemAnimations = listReady,
                     listState = listState,
                     state =
@@ -1306,49 +1314,54 @@ internal fun MessageInput(
     // D-pad focus search looks beyond the focused field's edge, so a trailing icon inside the field is unreachable.
     val tvMode = LocalTvMode.current
 
-    // Sending empties the box and takes the row above it away: the list follows that height smoothly.
-    Column(modifier = modifier.fillMaxWidth().smoothHeight()) {
+    Column(modifier = modifier.fillMaxWidth()) {
         val imageUpload by ChatImageUploader.state.collectAsState()
         ImageUploadBar(imageUpload)
         if (mentionActive) {
             MentionSuggestions(suggestions = suggestions, onPick = ::insertMention)
         }
         // One row above the field: the translate chip on the left, the formatting buttons on the right edge.
-        // The row takes no room until its icons are there (a tap in the field alone left an empty strip). Once they
-        // were shown, it keeps its height while writing: on sending it empties, and the list would otherwise drop by
-        // it and be pushed up again by the new message a moment later.
+        // The row takes no room while the field is empty. It opens and closes by its height, so the messages above
+        // move with it in one movement, down as well as up.
         val showTools = isEnabled && isFocused && currentText.length >= FORMATTING_TOOLBAR_MIN_CHARS
-        var toolsShown by remember { mutableStateOf(false) }
-        SideEffect {
-            if (!isFocused) toolsShown = false
-            if (showTools) toolsShown = true
-        }
-        val rowHeight = if (isFocused && toolsShown) Modifier.heightIn(min = COMPOSER_ROW_MIN_HEIGHT) else Modifier
-        Row(modifier = Modifier.fillMaxWidth().then(rowHeight), verticalAlignment = Alignment.CenterVertically) {
-            OutgoingTranslateAction(
-                textFieldState = textFieldState,
-                isEnabled = isEnabled,
-                onSendMessage = onSendMessage,
-            )
-            // MT_SW: the hint that the message will go out as several packets sits between the two.
-            if (isEnabled && splitChunkCount > 1) {
-                Text(
-                    text = stringResource(Res.string.message_split_pending, splitChunkCount),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    textAlign = TextAlign.Center,
-                    modifier = Modifier.weight(1f).padding(horizontal = 8.dp),
-                )
-            } else {
-                Spacer(modifier = Modifier.weight(1f))
-            }
-            // Markdown formatting toolbar — shown once the field is focused and holds enough text to format.
-            AnimatedVisibility(
-                visible = showTools,
-                enter = fadeIn() + expandHorizontally(expandFrom = Alignment.End) + slideInVertically { it / 2 },
-                exit = fadeOut() + shrinkHorizontally(shrinkTowards = Alignment.End),
+        val showRow = isEnabled && (textFieldState.text.isNotBlank() || splitChunkCount > 1 || showTools)
+        val motion = rememberMotionScale(UiOptions.MESSAGE_MOTION_SCALE)
+        val rowMillis = (COMPOSER_ROW_MILLIS * motion).roundToInt()
+        AnimatedVisibility(
+            visible = showRow,
+            enter = expandVertically(tween(rowMillis), expandFrom = Alignment.Top) + fadeIn(tween(rowMillis)),
+            exit = shrinkVertically(tween(rowMillis), shrinkTowards = Alignment.Top) + fadeOut(tween(rowMillis)),
+        ) {
+            Row(
+                modifier = Modifier.fillMaxWidth().heightIn(min = COMPOSER_ROW_MIN_HEIGHT),
+                verticalAlignment = Alignment.CenterVertically,
             ) {
-                FormattingToolbar(state = textFieldState, modifier = Modifier.padding(horizontal = 8.dp))
+                OutgoingTranslateAction(
+                    textFieldState = textFieldState,
+                    isEnabled = isEnabled,
+                    onSendMessage = onSendMessage,
+                )
+                // MT_SW: the hint that the message will go out as several packets sits between the two.
+                if (isEnabled && splitChunkCount > 1) {
+                    Text(
+                        text = stringResource(Res.string.message_split_pending, splitChunkCount),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        textAlign = TextAlign.Center,
+                        modifier = Modifier.weight(1f).padding(horizontal = 8.dp),
+                    )
+                } else {
+                    Spacer(modifier = Modifier.weight(1f))
+                }
+                // Markdown formatting toolbar — shown once the field is focused and holds enough text to format.
+                AnimatedVisibility(
+                    visible = showTools,
+                    enter = fadeIn() + expandHorizontally(expandFrom = Alignment.End) + slideInVertically { it / 2 },
+                    // No movement of its own on the way out: it leaves together with the row.
+                    exit = fadeOut(tween(rowMillis)),
+                ) {
+                    FormattingToolbar(state = textFieldState, modifier = Modifier.padding(horizontal = 8.dp))
+                }
             }
         }
         // MT_SW: the look the person chose for the message box (plain, with depth, see-through or glass).
@@ -1375,7 +1388,9 @@ internal fun MessageInput(
                 disabledContainerColor = inputContainer,
             ),
             modifier =
-            Modifier.fillMaxWidth()
+            // A new line of a long message opens gradually, so the messages above do not hop.
+            Modifier.smoothHeight()
+                .fillMaxWidth()
                 .padding(start = 8.dp, end = 8.dp, top = 4.dp, bottom = INPUT_BOTTOM_GAP)
                 .elementLook(UiOptions.GROUP_INPUT, InputFieldShape)
                 .onFocusChanged { isFocused = it.isFocused }
@@ -1667,4 +1682,7 @@ private const val INPUT_MIN_ALPHA = 0.12f
 /** The part of the screen's entrance after which the messages start to show (the screen is mostly in by then). */
 private const val MESSAGES_SHOWN_AT = 0.4f
 private const val LIST_SHOW_FALLBACK_MS = 1200L
+
+/** How long the row of tools above the field takes to open or close, at the normal message animation speed. */
+private const val COMPOSER_ROW_MILLIS = 220
 private const val SCROLL_FAB_DELAY_MS = 450L

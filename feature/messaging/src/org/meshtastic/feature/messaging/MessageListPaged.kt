@@ -410,7 +410,8 @@ private fun MessageListPagedContent(
                     // marks move down); that happens gradually too, not in one frame.
                     val settling =
                         if (enableAnimations && itemAnimations && !isNewMessage) {
-                            baseModifier.smoothHeight()
+                            // Held by the top edge: a line that leaves the bubble above must not drop its text.
+                            baseModifier.smoothHeight(anchorBottom = false, withArrival = true)
                         } else {
                             baseModifier
                         }

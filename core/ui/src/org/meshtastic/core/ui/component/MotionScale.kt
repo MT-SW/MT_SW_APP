@@ -299,7 +299,7 @@ private const val SETTLE_HEIGHT_MS = 150
  * bounds, which took the shadows of messages and of the message box with it.
  */
 @Composable
-fun Modifier.smoothHeight(anchorBottom: Boolean = true): Modifier {
+fun Modifier.smoothHeight(anchorBottom: Boolean = true, withArrival: Boolean = false): Modifier {
     val scale = rememberMotionScale(UiOptions.MESSAGE_MOTION_SCALE)
     if (scale <= 0f) return this
     val scope = rememberCoroutineScope()
@@ -309,8 +309,17 @@ fun Modifier.smoothHeight(anchorBottom: Boolean = true): Modifier {
         val height =
             holder.animation ?: Animatable(placeable.height, Int.VectorConverter).also { holder.animation = it }
         if (height.targetValue != placeable.height) {
-            val millis = (SETTLE_HEIGHT_MS * scale).roundToInt().coerceAtLeast(1)
-            scope.launch { height.animateTo(placeable.height, tween(millis)) }
+            val base = if (withArrival) ARRIVE_MS else SETTLE_HEIGHT_MS
+            val millis = (base * scale).roundToInt().coerceAtLeast(1)
+            scope.launch {
+                if (withArrival) {
+                    // The same start and curve as the arriving message, so both are one movement.
+                    repeat(ARRIVE_PREPARE_FRAMES) { withFrameNanos {} }
+                    height.animateTo(placeable.height, tween(millis, easing = FastOutSlowInEasing))
+                } else {
+                    height.animateTo(placeable.height, tween(millis))
+                }
+            }
         }
         // Held by the bottom edge: these things sit on what is below them (the list counts from the bottom), so a
         // top-aligned one would hop up first and slide back.

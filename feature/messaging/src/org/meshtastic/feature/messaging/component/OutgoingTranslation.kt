@@ -22,7 +22,6 @@ import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.expandHorizontally
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
-import androidx.compose.animation.shrinkHorizontally
 import androidx.compose.animation.slideInVertically
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -121,7 +120,8 @@ internal fun OutgoingTranslateAction(
     AnimatedVisibility(
         visible = textFieldState.text.isNotBlank(),
         enter = fadeIn() + expandHorizontally(expandFrom = Alignment.Start) + slideInVertically { it / 2 },
-        exit = fadeOut() + shrinkHorizontally(shrinkTowards = Alignment.Start),
+        // No movement of its own on the way out: it leaves together with the row.
+        exit = fadeOut(),
     ) {
         Row(modifier = modifier.padding(horizontal = 12.dp), horizontalArrangement = Arrangement.Start) {
             // Our own chip: its shadow hugs the button, the Material one drew its touch area over it.
