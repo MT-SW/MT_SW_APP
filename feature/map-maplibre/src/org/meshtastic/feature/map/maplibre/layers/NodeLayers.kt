@@ -27,6 +27,7 @@ import org.maplibre.compose.expression.dsl.const
 import org.maplibre.compose.expression.dsl.convertToColor
 import org.maplibre.compose.expression.dsl.convertToString
 import org.maplibre.compose.expression.dsl.feature
+import org.maplibre.compose.expression.dsl.not
 import org.maplibre.compose.expression.dsl.step
 import org.maplibre.compose.interaction.ClickResult
 import org.maplibre.compose.layer.CircleLayer
