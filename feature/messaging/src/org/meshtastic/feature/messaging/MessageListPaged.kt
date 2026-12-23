@@ -797,6 +797,6 @@ private fun LogArrivalFrames(listState: LazyListState, messages: LazyPagingItems
     }
 }
 
-/** About two thirds of a second, and twice as long at the slower message animations. */
+/** About a second at 60 frames a second: longer than a message takes to come in at the slower animations. */
 private const val LOGGED_FRAMES = 60
 private const val LOGGED_ROWS = 4
