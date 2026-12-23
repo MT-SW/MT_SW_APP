@@ -18,7 +18,9 @@ package org.meshtastic.core.ui.game
 
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.RowScope
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberUpdatedState
@@ -32,12 +34,16 @@ import androidx.compose.ui.input.pointer.PointerInputScope
 import androidx.compose.ui.input.pointer.changedToUp
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.input.pointer.positionChanged
+import androidx.compose.ui.unit.dp
 import org.meshtastic.core.ui.component.Button
 import org.meshtastic.core.ui.component.OutlinedButton
 
 /** The keys a TV remote confirms with; its play/pause button starts and stops a game too. */
 internal fun Key.isRemoteOk(): Boolean =
     this == Key.DirectionCenter || this == Key.Enter || this == Key.NumPadEnter || this == Key.MediaPlayPause
+
+/** The widest the row of buttons under a board gets, so on a big screen they stay near each other. */
+internal val GameButtonsWidth = 420.dp
 
 /** A button under a game board: it acts the moment a finger lands on it, not when the finger is lifted, and the finger
  * stays with it (the page under it does not scroll away). [onHold] tells when it is pressed and let go.
@@ -49,6 +55,7 @@ internal fun GameButton(
     main: Boolean = false,
     enabled: Boolean = true,
     onHold: (Boolean) -> Unit = {},
+    contentPadding: PaddingValues = ButtonDefaults.ContentPadding,
     content: @Composable RowScope.() -> Unit,
 ) {
     val press by rememberUpdatedState(onPress)
@@ -70,9 +77,21 @@ internal fun GameButton(
         }
     // The click itself is left for a keyboard, a remote and a screen reader.
     if (main) {
-        Button(onClick = onPress, modifier = touch, enabled = enabled, content = content)
+        Button(
+            onClick = onPress,
+            modifier = touch,
+            enabled = enabled,
+            contentPadding = contentPadding,
+            content = content,
+        )
     } else {
-        OutlinedButton(onClick = onPress, modifier = touch, enabled = enabled, content = content)
+        OutlinedButton(
+            onClick = onPress,
+            modifier = touch,
+            enabled = enabled,
+            contentPadding = contentPadding,
+            content = content,
+        )
     }
 }
 

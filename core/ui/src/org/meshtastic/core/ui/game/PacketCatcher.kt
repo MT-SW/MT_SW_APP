@@ -27,6 +27,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -277,7 +278,10 @@ internal fun PacketCatcher(best: Int, onScore: (Int) -> Unit) {
                 GameOverCard(stringResource(Res.string.game_score, score), onAgain = { field = CatchField() })
             }
         }
-        Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+        Row(
+            modifier = Modifier.widthIn(max = GameButtonsWidth).fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceEvenly,
+        ) {
             // A short tap still moves a little; holding it moves on.
             val nudge = { way: Int -> if (running) field.move(field.antenna + way * TAP_STEP) }
             GameButton(onPress = { nudge(-1) }, onHold = { buttonLeft = it }) { Text("←", fontSize = 22.sp) }

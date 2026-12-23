@@ -24,8 +24,12 @@ import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -82,6 +86,7 @@ private const val FASTEST_MS = 110L
 private const val SPEED_UP_MS = 5L
 private const val MAX_TURNS = 3
 private const val SWIPE_DP = 12
+private const val ARROW_DP = 48
 
 private data class Cell(val x: Int, val y: Int) {
     operator fun plus(other: Cell) = Cell(x + other.x, y + other.y)
@@ -272,15 +277,26 @@ internal fun MeshSnake(best: Int, onScore: (Int) -> Unit) {
                 GameOverCard(stringResource(Res.string.game_score, score), onAgain = { snake = Snake() })
             }
         }
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            GameButton(onPress = { snake.turn(Left) }) { Text("←") }
-            GameButton(onPress = { snake.turn(Up) }) { Text("↑") }
+        // The outer arrows at the edges, the rest evenly between them; narrow, so the gaps stay on a small phone too.
+        Row(
+            modifier = Modifier.widthIn(max = GameButtonsWidth).fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+        ) {
+            val narrow = Modifier.width(ARROW_DP.dp)
+            val none = PaddingValues(0.dp)
+            GameButton(onPress = { snake.turn(Left) }, modifier = narrow, contentPadding = none) { Text("←") }
+            GameButton(onPress = { snake.turn(Up) }, modifier = narrow, contentPadding = none) { Text("↑") }
             // Start and Stop in the middle: two arrows for each thumb.
-            GameButton(onPress = { running = !running }, main = true, enabled = !over) {
+            GameButton(
+                onPress = { running = !running },
+                main = true,
+                enabled = !over,
+                contentPadding = PaddingValues(horizontal = 16.dp),
+            ) {
                 Text(stringResource(if (running) Res.string.game_halt else Res.string.game_run))
             }
-            GameButton(onPress = { snake.turn(Down) }) { Text("↓") }
-            GameButton(onPress = { snake.turn(Right) }) { Text("→") }
+            GameButton(onPress = { snake.turn(Down) }, modifier = narrow, contentPadding = none) { Text("↓") }
+            GameButton(onPress = { snake.turn(Right) }, modifier = narrow, contentPadding = none) { Text("→") }
         }
     }
 }
