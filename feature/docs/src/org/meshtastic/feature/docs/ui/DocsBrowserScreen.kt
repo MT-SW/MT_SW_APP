@@ -16,6 +16,7 @@
  */
 package org.meshtastic.feature.docs.ui
 
+import org.meshtastic.core.ui.component.fabPosition
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -111,6 +112,7 @@ fun DocsBrowserScreen(
                 actions = { SosBarAction() },
             )
         },
+        floatingActionButtonPosition = fabPosition(),
         floatingActionButton = {
             if (isAiSupported && showFab) {
                 ChirpyFab(modelReadiness = modelReadiness, onClick = onChirpyToggle)
