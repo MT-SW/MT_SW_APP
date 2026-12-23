@@ -48,7 +48,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import co.touchlab.kermit.Logger
@@ -72,6 +71,7 @@ import org.meshtastic.core.ui.component.InfoButton
 import org.meshtastic.core.ui.component.MeshtasticDialog
 import org.meshtastic.core.ui.component.ProgressLine
 import org.meshtastic.core.ui.component.StyledCard
+import org.meshtastic.core.ui.component.WindowDialog
 import org.meshtastic.core.ui.component.WindowKind
 import org.meshtastic.core.ui.component.rememberWindowMotion
 import org.meshtastic.core.ui.component.verticalScrollWithBar
@@ -121,7 +121,8 @@ fun MtswGameDialog(
     // A game slides up over the screen and goes back down, calmly.
     val motion = rememberWindowMotion(WindowKind.BOTTOM, GAME_CLOSE_MS)
     val close = { motion.close(onClose) }
-    Dialog(
+    WindowDialog(
+        motion = motion,
         onDismissRequest = close,
         properties = DialogProperties(usePlatformDefaultWidth = false, dismissOnClickOutside = false),
     ) {
@@ -201,7 +202,7 @@ fun MtswGameDialog(
     }
 }
 
-private const val GAME_CLOSE_MS = 500
+private const val GAME_CLOSE_MS = 600
 private const val WIDE_DP = 640
 private const val LEGEND_DP = 300
 private const val LEGEND_PEEK_DP = 56

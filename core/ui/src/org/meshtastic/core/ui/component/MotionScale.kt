@@ -59,8 +59,9 @@ import org.meshtastic.core.ui.theme.rememberUiOptions
 import kotlin.math.roundToInt
 
 private const val POP_MS = 320
-private const val POP_FROM_SCALE = 0.85f
-private const val POP_RISE_DP = 24
+private const val POP_FROM_SCALE = 0.95f
+private const val POP_RISE_DP = 14
+private const val POP_PREPARE_FRAMES = 2
 private const val REVEAL_MS = 700
 private const val ROUTE_FADE_MS = 450
 private const val CHART_STEPS = 8
@@ -75,9 +76,9 @@ private const val ARRIVE_PREPARE_FRAMES = 2
 internal const val ITEM_MS = 280
 private const val ITEM_FADE_MS = 200
 
-// Starts gently and ends softly: the old curve (0.05, 0.7, 0.1, 1) was nearly all done in the first moments, so a card
-// seemed to appear at once and only then slowly settle. This one begins from nothing and rises steadily.
-internal val Decelerate = CubicBezierEasing(0.3f, 0f, 0.2f, 1f)
+// The one curve: it leaves from a standstill, gathers pace slowly and settles the same way. Anything steeper at the
+// beginning looked as if the thing jumped onto the screen and only then moved.
+internal val Decelerate = CubicBezierEasing(0.37f, 0f, 0.63f, 1f)
 
 /**
  * The scale of one kind of animation: the person's choice in Look, a slider for each kind ([option] is its key, such as
@@ -102,7 +103,7 @@ fun Modifier.popIn(key: Any? = Unit): Modifier {
     LaunchedEffect(key, scale) {
         // The first frame of something new is the slow one: let it be drawn at the start before time begins to run,
         // or the animation shows up already part of the way through.
-        withFrameNanos {}
+        repeat(POP_PREPARE_FRAMES) { withFrameNanos {} }
         progress.animateTo(1f, tween((POP_MS * scale).roundToInt().coerceAtLeast(1), easing = Decelerate))
     }
     return graphicsLayer {

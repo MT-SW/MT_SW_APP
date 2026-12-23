@@ -20,9 +20,7 @@ import androidx.compose.animation.AnimatedContentTransitionScope
 import androidx.compose.animation.ContentTransform
 import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.ExitTransition
-import androidx.compose.animation.core.CubicBezierEasing
 import androidx.compose.animation.core.Easing
-import androidx.compose.animation.core.FastOutLinearInEasing
 import androidx.compose.animation.core.FiniteAnimationSpec
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.tween
@@ -119,19 +117,19 @@ private const val MAP_FADE_MS = 240
 
 /** Not zero: a map that is not drawn at all would not start drawing until the fade begins. */
 private const val MAP_START_ALPHA = 0.01f
-private const val SLIDE_IN_SHARE = 0.35f
-private const val SLIDE_BACK_SHARE = 0.2f
-private const val RISE_SHARE = 0.14f
-private const val DEPTH_IN = 0.12f
-private const val DEPTH_OUT = 0.06f
-private const val SOFT_IN = 0.06f
-private const val TAB_IN = 0.05f
+private const val SLIDE_IN_SHARE = 0.25f
+private const val SLIDE_BACK_SHARE = 0.15f
+private const val RISE_SHARE = 0.09f
+private const val DEPTH_IN = 0.07f
+private const val DEPTH_OUT = 0.04f
+private const val SOFT_IN = 0.04f
+private const val TAB_IN = 0.03f
 private const val DISTANCE_MIN = 0.5f
 private const val DISTANCE_MAX = 1f
 
-// The same gentle start as the cards (MotionScale.kt): a screen comes in from nothing instead of jumping in at once.
-private val EmphasizedDecelerate = CubicBezierEasing(0.3f, 0f, 0.2f, 1f)
-private val EmphasizedAccelerate = CubicBezierEasing(0.3f, 0f, 0.8f, 0.15f)
+// The same curve as inside the screens (MotionScale.kt): no jump at the start and no stop at the end.
+private val EmphasizedDecelerate = Decelerate
+private val EmphasizedAccelerate = Decelerate
 
 /** The timing and the distances of one transition, from the scale the person chose. */
 private class PageSpecs(val scale: Float, tab: Boolean) {
@@ -139,7 +137,7 @@ private class PageSpecs(val scale: Float, tab: Boolean) {
     private val enterMs = ms(if (tab) TAB_ENTER_MS else ENTER_MS)
     private val exitMs = ms(if (tab) TAB_EXIT_MS else EXIT_MS)
     val fadeIn = tween<Float>(enterMs, START_DELAY_MS, easing = EmphasizedDecelerate)
-    val fadeOut = tween<Float>(exitMs, START_DELAY_MS, easing = FastOutLinearInEasing)
+    val fadeOut = tween<Float>(exitMs, START_DELAY_MS, easing = Decelerate)
     val moveIn = tween<androidx.compose.ui.unit.IntOffset>(enterMs, START_DELAY_MS, easing = EmphasizedDecelerate)
     val moveOut = tween<androidx.compose.ui.unit.IntOffset>(exitMs, START_DELAY_MS, easing = EmphasizedAccelerate)
     val zoomIn = tween<Float>(enterMs, START_DELAY_MS, easing = EmphasizedDecelerate)
@@ -155,7 +153,7 @@ private fun fadeTransition(style: Int, specs: PageSpecs, originalFade: FiniteAni
     } else {
         ContentTransform(
             fadeIn(tween(specs.ms(FADE_ENTER_MS), START_DELAY_MS, easing = EmphasizedDecelerate)),
-            fadeOut(tween(specs.ms(FADE_EXIT_MS), START_DELAY_MS, easing = FastOutLinearInEasing)),
+            fadeOut(tween(specs.ms(FADE_EXIT_MS), START_DELAY_MS, easing = Decelerate)),
         )
     }
 

@@ -19,7 +19,6 @@ package org.meshtastic.core.ui.component
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.staticCompositionLocalOf
@@ -45,14 +44,15 @@ enum class WindowKind {
     BOTTOM,
 }
 
-private const val CLOSE_MS = 320
+private const val OPEN_MS = 850
+private const val CLOSE_MS = 420
 
 /** A window whose answer did not close it comes back after this long. */
 private const val RETURN_AFTER_MS = 400L
 private const val PREPARE_FRAMES = 2
-private const val GROW_FROM = 0.85f
-private const val SLIDE_SHARE = 0.25f
-private const val RISE_DP = 24
+private const val GROW_FROM = 0.95f
+private const val SLIDE_SHARE = 0.15f
+private const val RISE_DP = 14
 
 class WindowMotion
 internal constructor(
@@ -112,7 +112,7 @@ internal constructor(
 /** The movement of one window, by the card and window slider and style in Look. */
 @Composable
 fun rememberWindowMotion(kind: WindowKind, baseCloseMs: Int = CLOSE_MS): WindowMotion {
-    val openMs = rememberMotionMillis(MOTION_APPEAR_MS, UiOptions.POP_MOTION_SCALE)
+    val openMs = rememberMotionMillis(OPEN_MS, UiOptions.POP_MOTION_SCALE)
     val closeMs = rememberMotionMillis(baseCloseMs, UiOptions.POP_MOTION_SCALE)
     val smoothClose = LocalSmoothClose.current
     val style = rememberUiOptions()[UiOptions.POP_MOTION_STYLE]
@@ -121,6 +121,5 @@ fun rememberWindowMotion(kind: WindowKind, baseCloseMs: Int = CLOSE_MS): WindowM
         remember(scope, openMs, closeMs, smoothClose, style) {
             WindowMotion(scope, openMs, if (smoothClose) closeMs else 0, style, kind)
         }
-    LaunchedEffect(motion) { motion.open() }
     return motion
 }

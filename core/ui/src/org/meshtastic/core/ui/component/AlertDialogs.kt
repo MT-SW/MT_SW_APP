@@ -29,7 +29,6 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialogDefaults
-import androidx.compose.material3.BasicAlertDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LocalContentColor
@@ -177,7 +176,7 @@ fun MeshtasticDialog(
     // The window goes away with a movement and only then passes the answer on.
     val motion = rememberWindowMotion(WindowKind.CENTER)
     val dismiss: (() -> Unit)? = onDismiss?.let { { motion.close(it) } }
-    BasicAlertDialog(onDismissRequest = { if (dismissable) dismiss?.invoke() }, modifier = modifier) {
+    AlertWindow(motion, onDismissRequest = { if (dismissable) dismiss?.invoke() }, modifier = modifier) {
         CompositionLocalProvider(LocalDensity provides appDensity) {
             // MT_SW: the look the person chose for dialogs (plain, with depth, see-through or glass).
             val dialogLook = rememberUiOptions().element(UiOptions.GROUP_DIALOGS)
@@ -393,7 +392,8 @@ fun AlertDialog(
     val appDensity = LocalDensity.current
     // Its own buttons answer at once; a tap outside or "back" takes the window away with a movement.
     val motion = rememberWindowMotion(WindowKind.CENTER)
-    BasicAlertDialog(
+    AlertWindow(
+        motion = motion,
         onDismissRequest = { motion.close(onDismissRequest) },
         modifier = motion.modifier.then(modifier).elementLook(UiOptions.GROUP_DIALOGS, shape).popupRim(shape),
         properties = properties,

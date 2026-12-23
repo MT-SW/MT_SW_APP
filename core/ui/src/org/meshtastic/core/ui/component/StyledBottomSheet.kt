@@ -147,7 +147,7 @@ fun ModalBottomSheet(
     // back there before it is taken away.
     val motion = rememberWindowMotion(if (standardWidth) WindowKind.CENTER else WindowKind.BOTTOM)
     val dismissSmoothly = { motion.close(onDismissRequest) }
-    Dialog(onDismissRequest = dismissSmoothly, properties = dialogProperties) {
+    WindowDialog(motion, onDismissRequest = dismissSmoothly, properties = dialogProperties) {
         Surface(
             modifier =
             modifier
