@@ -77,9 +77,29 @@ class WebSerialPortRegistry {
     /** [get], re-reading the granted ports first when [id] is unknown, as it is for a saved address after a reload. */
     internal suspend fun find(id: String): JsSerialPort? = get(id)
         ?: run {
-            refreshGrantedPorts()
-            get(id)
+            val granted = refreshGrantedPorts()
+            get(id) ?: onlyPortLike(id, granted)
         }
+
+    /**
+     * The number at the end of [id] depends on what was plugged in when it was saved. With one granted port of the same
+     * USB ID left, that port is the radio.
+     */
+    private fun onlyPortLike(id: String, granted: List<GrantedSerialPort>): JsSerialPort? {
+        val prefix = id.substringBeforeLast('-') + "-"
+        val same = granted.filter { it.id.startsWith(prefix) }
+        val port = same.singleOrNull()?.let { get(it.id) }
+        if (port == null) {
+            Logger.w {
+                "Web Serial: no granted port for this radio (${same.size} with its USB ID, ${granted.size} in all); " +
+                    "it has to be picked again in the browser"
+            }
+        } else {
+            Logger.i { "Web Serial: the saved port number changed, using the only port with this USB ID" }
+            rebind(id, port)
+        }
+        return port
+    }
 
     /** Every id minted this session, with the port it currently stands for. */
     internal fun knownPorts(): Map<String, JsSerialPort> = portsById.toMap()
