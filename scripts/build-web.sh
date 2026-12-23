@@ -22,6 +22,9 @@ tmp=${RUNNER_TEMP:-$(mktemp -d)}
 
 scripts/kotlin-wasm.sh build -m webApp -p wasmJs -v "$variant"
 "$root/scripts/merge-web-import-map.py" "$site" >&2
+# The lists the Android and desktop apps ship with (firmware releases, hardware and the like), read by the app at need.
+mkdir -p "$site/assets"
+cp "$root"/androidApp/src/main/assets/*.json "$site/assets/"
 
 if [ "$variant" = debug ]; then
   echo "$site"
