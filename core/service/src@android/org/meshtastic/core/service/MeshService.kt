@@ -99,9 +99,6 @@ class MeshService : Service() {
     /** Stops the service once the user leaves the app on a TV. Null elsewhere. */
     private var leaveOnTvJob: Job? = null
 
-    /** The latest [BackgroundLocationUse.active], read by each foreground promotion. */
-    private var locationInUse = false
-
     /**
      * Partial wake lock held while the foreground service is running. Prevents the CPU from being throttled while the
      * TAK server's keepalive coroutines, socket writes, and mesh packet handlers need to run on a regular cadence.
@@ -153,20 +150,12 @@ class MeshService : Service() {
                 if (holders.isEmpty()) operationWakeLock.stop() else operationWakeLock.start()
             }
         }
-
-        serviceScope.launch {
-            accessors.backgroundLocationUse.active.collect { inUse ->
-                val changed = inUse != locationInUse
-                locationInUse = inUse
-                if (changed) {
-                    startForegroundSafely(androidNotifications.getServiceNotification(), currentServiceType())
-                }
-            }
-        }
     }
 
     private fun currentServiceType(): Int = ForegroundStartPolicy.foregroundServiceType(
-        locationInUse = locationInUse,
+        // MT_SW: always claimed, as before. SOS, route recording and the node guard read the position in the background
+        // too, and BackgroundLocationUse does not know about them.
+        locationInUse = true,
         hasLocationPermission = hasLocationPermission(precise = true),
         appInForeground = isAppInForeground(),
         holdsLocation = holdsLocationType(),
