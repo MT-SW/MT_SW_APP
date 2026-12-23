@@ -51,5 +51,6 @@ actual fun rememberMultiImagePicker(onPicked: (List<PickedImage>) -> Unit): (() 
             Logger.i { "Galeria: wybrano ${uris.size}, odczytano ${images.size}" }
             current.value(images)
         }
-    return { launcher.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }
+    val openLauncher = launcher.orExplain()
+    return { openLauncher(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }
 }

@@ -25,6 +25,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.LocalContext
 import co.touchlab.kermit.Logger
+import org.meshtastic.core.ui.util.orExplain
 
 @Composable
 actual fun rememberImagePickerLauncher(onImagePicked: (bytes: ByteArray, mimeType: String) -> Unit): () -> Unit {
@@ -40,5 +41,6 @@ actual fun rememberImagePickerLauncher(onImagePicked: (bytes: ByteArray, mimeTyp
             val mimeType = context.contentResolver.getType(uri) ?: "image/jpeg"
             onImagePicked(bytes, mimeType)
         }
-    return { launcher.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }
+    val openLauncher = launcher.orExplain()
+    return { openLauncher(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }
 }

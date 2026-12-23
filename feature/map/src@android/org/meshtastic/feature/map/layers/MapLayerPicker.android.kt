@@ -27,6 +27,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.LocalContext
 import co.touchlab.kermit.Logger
 import org.meshtastic.core.common.util.nowMillis
+import org.meshtastic.core.ui.util.orExplain
 import java.io.IOException
 
 @Composable
@@ -39,10 +40,11 @@ actual fun rememberMapLayerPicker(onPick: (PickedMapFile) -> Unit): MapLayerPick
             }
         }
 
+    val openLauncher = launcher.orExplain()
     return MapLayerPickerLauncher {
         // Providers hand back generic MIME types for perfectly good map files, so the extension is validated after
         // selection rather than filtered here.
-        launcher.launch(
+        openLauncher(
             Intent(Intent.ACTION_OPEN_DOCUMENT).apply {
                 addCategory(Intent.CATEGORY_OPENABLE)
                 type = "*/*"

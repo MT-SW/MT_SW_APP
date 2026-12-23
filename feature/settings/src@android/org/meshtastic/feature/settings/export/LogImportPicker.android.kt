@@ -31,6 +31,7 @@ import co.touchlab.kermit.Logger
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import org.meshtastic.core.ui.util.orExplain
 
 @Composable
 actual fun rememberLogImportPicker(onResult: (LogImportContent) -> Unit): LogImportPickerLauncher {
@@ -56,13 +57,14 @@ actual fun rememberLogImportPicker(onResult: (LogImportContent) -> Unit): LogImp
             }
         }
 
+    val openLauncher = launcher.orExplain()
     return LogImportPickerLauncher {
         val intent =
             Intent(Intent.ACTION_OPEN_DOCUMENT).apply {
                 addCategory(Intent.CATEGORY_OPENABLE)
                 type = "*/*"
             }
-        launcher.launch(intent)
+        openLauncher(intent)
     }
 }
 

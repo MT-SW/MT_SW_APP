@@ -202,7 +202,8 @@ actual fun rememberSaveFileLauncher(
             }
         }
 
-    return remember(launcher) {
+    val openLauncher = launcher.orExplain()
+    return remember(openLauncher) {
         { defaultFilename, mimeType ->
             val intent =
                 Intent(Intent.ACTION_CREATE_DOCUMENT).apply {
@@ -210,7 +211,7 @@ actual fun rememberSaveFileLauncher(
                     type = mimeType
                     putExtra(Intent.EXTRA_TITLE, defaultFilename)
                 }
-            launcher.launch(intent)
+            openLauncher(intent)
         }
     }
 }
@@ -231,7 +232,8 @@ actual fun rememberOpenDocumentTreeLauncher(onTreeUriSelect: (CommonUri?) -> Uni
             }
             onTreeUriSelect(uri?.toKmpUri())
         }
-    return remember(launcher) { { launcher.launch(null) } }
+    val openLauncher = launcher.orExplain()
+    return remember(openLauncher) { { openLauncher(null) } }
 }
 
 @Composable
@@ -240,7 +242,8 @@ actual fun rememberOpenFileLauncher(onUriReceived: (CommonUri?) -> Unit): (mimeT
         rememberLauncherForActivityResult(ActivityResultContracts.GetContent()) { uri ->
             onUriReceived(uri?.let { it.toKmpUri() })
         }
-    return remember(launcher) { { mimeType -> launcher.launch(mimeType) } }
+    val openLauncher = launcher.orExplain()
+    return remember(openLauncher) { { mimeType -> openLauncher(mimeType) } }
 }
 
 @Composable
@@ -265,10 +268,11 @@ actual fun rememberOpenLocationSettings(): () -> Unit {
             androidx.activity.result.contract.ActivityResultContracts.StartActivityForResult(),
         ) { _ ->
         }
-    return remember(launcher) {
+    val openLauncher = launcher.orExplain()
+    return remember(openLauncher) {
         {
             try {
-                launcher.launch(Intent(android.provider.Settings.ACTION_LOCATION_SOURCE_SETTINGS))
+                openLauncher(Intent(android.provider.Settings.ACTION_LOCATION_SOURCE_SETTINGS))
             } catch (ex: ActivityNotFoundException) {
                 Logger.w(ex) { "No location settings activity available" }
             }
@@ -585,9 +589,10 @@ private fun rememberRuntimePermissionState(permissions: Array<String>, requireAl
             tracker.markRequested(primaryPermission)
             statusState.value = compute()
         }
+    val openLauncher = launcher.orExplain()
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { statusState.value = compute() }
 
-    val request = remember(launcher) { { launcher.launch(permissions) } }
+    val request = remember(openLauncher) { { openLauncher(permissions) } }
     return PermissionUiState(status = statusState.value, request = request, openAppSettings = openAppSettings)
 }
 

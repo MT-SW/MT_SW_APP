@@ -29,6 +29,7 @@ import co.touchlab.kermit.Logger
 import dev.zacsweers.metrox.viewmodel.metroViewModel
 import kotlinx.coroutines.launch
 import org.meshtastic.core.common.util.safeCatching
+import org.meshtastic.core.ui.util.orExplain
 import org.meshtastic.feature.map.layers.getFileName
 import org.meshtastic.feature.map.maplibre.component.customRasterBasemaps
 import org.meshtastic.feature.map.maplibre.style.Basemap
@@ -84,9 +85,10 @@ internal fun rememberMbTilesImport(viewModel: BasemapViewModel = metroViewModel(
             }
         }
 
+    val openPicker = picker.orExplain()
     return {
         // Any MIME type: providers hand back application/octet-stream for a perfectly good .mbtiles.
-        picker.launch(
+        openPicker(
             Intent(Intent.ACTION_OPEN_DOCUMENT).apply {
                 addCategory(Intent.CATEGORY_OPENABLE)
                 type = "*/*"

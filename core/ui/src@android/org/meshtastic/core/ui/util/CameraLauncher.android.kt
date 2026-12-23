@@ -57,13 +57,14 @@ actual fun rememberCameraLauncher(onPhotoTaken: (bytes: ByteArray, mimeType: Str
                 file.delete()
             }
         }
+    val openTake = take.orExplain()
     val start: () -> Unit = {
         try {
             val dir = File(context.cacheDir, PHOTO_DIR).apply { mkdirs() }
             val file = File.createTempFile("photo-", ".jpg", dir)
             val uri: Uri = FileProvider.getUriForFile(context, context.packageName + ".reportshare", file)
             target = file
-            take.launch(uri)
+            openTake(uri)
         } catch (e: Exception) {
             Logger.w { "Aparat: nie udało się otworzyć aparatu: ${e.message}" }
         }
@@ -73,11 +74,12 @@ actual fun rememberCameraLauncher(onPhotoTaken: (bytes: ByteArray, mimeType: Str
             Logger.i { "Aparat: zgoda na aparat ${if (granted) "udzielona" else "odmówiona"}" }
             if (granted) start()
         }
+    val openPermission = permission.orExplain()
     return {
         val granted =
             androidx.core.content.ContextCompat.checkSelfPermission(context, android.Manifest.permission.CAMERA) ==
                 android.content.pm.PackageManager.PERMISSION_GRANTED
         Logger.i { "Aparat: przycisk dotknięty, zgoda ${if (granted) "jest" else "brak, pytam"}" }
-        if (granted) start() else permission.launch(android.Manifest.permission.CAMERA)
+        if (granted) start() else openPermission(android.Manifest.permission.CAMERA)
     }
 }

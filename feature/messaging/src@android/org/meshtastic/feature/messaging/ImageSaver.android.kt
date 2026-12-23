@@ -36,6 +36,7 @@ import io.ktor.http.contentType
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import org.meshtastic.core.ui.util.orExplain
 
 @Suppress("TooGenericExceptionCaught")
 actual suspend fun downloadImageBytes(url: String): DownloadedImage? {
@@ -76,6 +77,7 @@ actual fun rememberImageSaver(): ImageSaverLauncher {
             }
         }
 
+    val openLauncher = launcher.orExplain()
     return ImageSaverLauncher { bytes, fileName, mimeType ->
         pendingSave.value = PendingImageSave(bytes, fileName, mimeType)
         val intent =
@@ -84,6 +86,6 @@ actual fun rememberImageSaver(): ImageSaverLauncher {
                 type = mimeType
                 putExtra(Intent.EXTRA_TITLE, fileName)
             }
-        launcher.launch(intent)
+        openLauncher(intent)
     }
 }

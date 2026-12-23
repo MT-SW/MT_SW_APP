@@ -30,6 +30,7 @@ import co.touchlab.kermit.Logger
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import org.meshtastic.core.ui.util.orExplain
 
 @Composable
 actual fun rememberLogExportSaver(): LogExportSaverLauncher {
@@ -54,6 +55,7 @@ actual fun rememberLogExportSaver(): LogExportSaverLauncher {
             }
         }
 
+    val openLauncher = launcher.orExplain()
     return LogExportSaverLauncher { export ->
         pendingExport.value = export
         val intent =
@@ -62,6 +64,6 @@ actual fun rememberLogExportSaver(): LogExportSaverLauncher {
                 type = export.mimeType
                 putExtra(Intent.EXTRA_TITLE, export.fileName)
             }
-        launcher.launch(intent)
+        openLauncher(intent)
     }
 }

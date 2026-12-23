@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="tv_game_hint">Remote: OK starts and stops, the arrows steer. Back closes the game.</string>
+    <string name="tv_picker_missing">This device has no window for choosing files.</string>
 </resources>
