@@ -11,3 +11,5 @@ for d in "$HOME/Library/Caches/JetBrains/Kotlin/extract.cache/"*kotlin-native-pr
   done
 done
 echo "MT_SW: plik stabilności Compose skopiowany do $n folderów kompilatora iOS"
+# MT_SW: the folder of the release build cache must exist, the compiler does not create it (also after iosCleanCache).
+mkdir -p "$root/build/ios-release-cache"
