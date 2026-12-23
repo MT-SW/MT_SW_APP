@@ -208,23 +208,7 @@ internal fun EnableLockdownDialog(
                     onSessionMinutesChange = { sessionMinutes = it },
                 )
                 Spacer(modifier = Modifier.height(SPACING_DP.dp))
-                Row(
-                    modifier =
-                    Modifier.fillMaxWidth()
-                        .toggleable(
-                            value = acknowledged,
-                            role = Role.Checkbox,
-                            onValueChange = { acknowledged = it },
-                        ),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Checkbox(
-                        checked = acknowledged,
-                        onCheckedChange = null,
-                        modifier = Modifier.minimumInteractiveComponentSize(),
-                    )
-                    Text(stringResource(Res.string.lockdown_enable_ack))
-                }
+                LockdownAcknowledgeRow(checked = acknowledged, onCheckedChange = { acknowledged = it })
             }
         },
         confirmButton = {
@@ -234,6 +218,22 @@ internal fun EnableLockdownDialog(
         },
         dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(Res.string.cancel)) } },
     )
+}
+
+@Composable
+private fun LockdownAcknowledgeRow(
+    checked: Boolean,
+    onCheckedChange: (Boolean) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Row(
+        modifier =
+        modifier.fillMaxWidth().toggleable(value = checked, role = Role.Checkbox, onValueChange = onCheckedChange),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Checkbox(checked = checked, onCheckedChange = null, modifier = Modifier.minimumInteractiveComponentSize())
+        Text(stringResource(Res.string.lockdown_enable_ack))
+    }
 }
 
 @Composable

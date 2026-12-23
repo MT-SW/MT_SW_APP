@@ -24,7 +24,8 @@ import kotlin.math.roundToInt
 import kotlin.math.sin
 
 /**
- * Turns an RTTTL ringtone (`name:d=4,o=5,b=63:8c,8d,...`) into a mono 16-bit WAV, because iOS and browsers cannot play RTTTL themselves.
+ * Turns an RTTTL ringtone (`name:d=4,o=5,b=63:8c,8d,...`) into a mono 16-bit WAV, because iOS and browsers cannot play
+ * RTTTL themselves.
  * Pure Kotlin, so it can be checked without a device.
  */
 internal object RtttlSynth {

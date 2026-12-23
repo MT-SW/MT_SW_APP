@@ -61,13 +61,11 @@ import androidx.paging.LoadState
 import androidx.paging.compose.LazyPagingItems
 import androidx.paging.compose.itemContentType
 import androidx.paging.compose.itemKey
-import co.touchlab.kermit.Logger
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.debounce
-import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.launch
 import org.meshtastic.core.common.util.isSameLocalDay
 import org.meshtastic.core.common.util.nowMillis
@@ -94,35 +92,6 @@ import kotlin.math.abs
 import kotlin.math.roundToInt
 
 private const val HEX_RADIX = 16
-private const val RELAY_NODE_SUFFIX_MASK = 0xFF
-
-/**
- * relay_node on the wire is only the last byte of the relaying node's id — match candidates by that suffix and, if more
- * than one node shares it, prefer the one fewest hops away. Mirrors Packet.getRelayNode (core/database), reimplemented
- * here since this module doesn't depend on that one. Returns the short name, or null if unresolved.
- */
-private fun resolveRelayNode(message: Message, nodeMap: Map<Int, Node>, ourNode: Node?): Node? {
-    val relayId = message.relayNode
-    if (relayId == null || relayId == 0) return null
-    val suffix = relayId and RELAY_NODE_SUFFIX_MASK
-    return nodeMap.values
-        .filter { it.num != ourNode?.num && it.lastHeard != 0 && (it.num and RELAY_NODE_SUFFIX_MASK) == suffix }
-        .minByOrNull { it.hopsAway }
-        ?.takeIf { it.user.short_name.isNotEmpty() }
-}
-
-/**
- * Same suffix-matching logic as [resolveRelayNode], applied to every id in [Message.relayNodes] instead of the single
- * legacy [Message.relayNode]. Returns every relay we could resolve; ids we couldn't match (unknown node) are silently
- * dropped from the list.
- */
-private fun resolveRelayNodes(message: Message, nodeMap: Map<Int, Node>, ourNode: Node?): List<Node> =
-    message.relayNodes.mapNotNull { relayId ->
-        val suffix = relayId and RELAY_NODE_SUFFIX_MASK
-        nodeMap.values
-            .filter { it.num != ourNode?.num && it.lastHeard != 0 && (it.num and RELAY_NODE_SUFFIX_MASK) == suffix }
-            .minByOrNull { it.hopsAway }
-    }
 
 /**
  * Messages merge into one visual group only when they are from the same sender AND close in time. The group header
@@ -409,8 +378,7 @@ private fun MessageListPagedContent(
                     val isNewMessage =
                         message.receivedTime > (state.reveal?.startedAt ?: listOpenedAt) && message.uuid !in arrived
                     // While one grows, the others must follow it exactly, not with a movement of their own.
-                    val moves =
-                        enableAnimations && itemAnimations && arriving == 0 && !divider.leaving && !isNewMessage
+                    val moves = enableAnimations && itemAnimations && arriving == 0 && !divider.leaving && !isNewMessage
                     val baseModifier = if (moves) motionItem() else Modifier
                     // The message above changes its height when the next one of the same person lands (its time and
                     // marks move down); that happens gradually too, not in one frame. Only the bubble is eased this

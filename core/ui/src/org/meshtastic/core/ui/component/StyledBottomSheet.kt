@@ -152,66 +152,69 @@ fun ModalBottomSheet(
     val dismissSmoothly = { motion.close(onDismissRequest) }
     WindowDialog(motion, onDismissRequest = dismissSmoothly, properties = dialogProperties) {
         SheetFrame(fullScreen = !standardWidth, onOutsideTap = dismissSmoothly) {
-        Surface(
-            modifier =
-            modifier
-                // MT_SW: the window moves and fades by the card and window animation scale (Look settings).
-                .then(motion.modifier)
-                .padding((if (standardWidth) STANDARD_MARGIN_DP else WINDOW_MARGIN_DP).dp)
-                .widthIn(max = (if (standardWidth) STANDARD_WIDTH_DP else WINDOW_MAX_WIDTH_DP).dp)
-                .fillMaxWidth()
-                .heightIn(max = (containerSize.height / density * WINDOW_MAX_HEIGHT_PERCENT).dp)
-                .background(windowSurface.copy(alpha = if (glass) GLASS_WINDOW_ALPHA else 1f), windowShape)
-                .then(if (glass) Modifier.background(glassSheen, windowShape) else Modifier)
-                .elementLook(UiOptions.GROUP_DIALOGS, windowShape)
-                .popupRim(windowShape)
-                // A swipe down anywhere on the window closes it.
-                .windowSwipeDownToClose(dismissSmoothly)
-                // A tap on the window itself must not reach the frame around it, which closes the window.
-                .pointerInput(Unit) { detectTapGestures {} }
-                // Like the sheet it replaces, the window can be dismissed through accessibility and tests.
-                .semantics { dismiss { dismissSmoothly().let { true } } },
-            shape = windowShape,
-            color = Color.Transparent,
-            // A clear surface gives no text colour of its own (it came out black, unreadable on a dark theme).
-            contentColor = MaterialTheme.colorScheme.onSurface,
-        ) {
-            // Rows such as ListItem paint the theme's surface colour by default, which would hide the window's
-            // gradient behind a flat fill. Inside the window that colour is transparent, so the whole window has
-            // one background with one gradient.
-            // MT_SW: bez tego na iPhonie efekt gumowy u góry listy sam zjada ruch (consumed != 0),
-            // więc przeciągnięcie w dół od góry listy nigdy nie dochodziło do progu zamknięcia okna.
-            CompositionLocalProvider(
-                LocalWindowSurface provides windowSurface,
-                LocalOverscrollFactory provides null,
-                // A window opened from a dialog must not inherit the dialog's place for the scroll bar.
-                LocalScrollbarOutset provides 0.dp,
+            Surface(
+                modifier =
+                modifier
+                    // MT_SW: the window moves and fades by the card and window animation scale (Look settings).
+                    .then(motion.modifier)
+                    .padding((if (standardWidth) STANDARD_MARGIN_DP else WINDOW_MARGIN_DP).dp)
+                    .widthIn(max = (if (standardWidth) STANDARD_WIDTH_DP else WINDOW_MAX_WIDTH_DP).dp)
+                    .fillMaxWidth()
+                    .heightIn(max = (containerSize.height / density * WINDOW_MAX_HEIGHT_PERCENT).dp)
+                    .background(windowSurface.copy(alpha = if (glass) GLASS_WINDOW_ALPHA else 1f), windowShape)
+                    .then(if (glass) Modifier.background(glassSheen, windowShape) else Modifier)
+                    .elementLook(UiOptions.GROUP_DIALOGS, windowShape)
+                    .popupRim(windowShape)
+                    // A swipe down anywhere on the window closes it.
+                    .windowSwipeDownToClose(dismissSmoothly)
+                    // A tap on the window itself must not reach the frame around it, which closes the window.
+                    .pointerInput(Unit) { detectTapGestures {} }
+                    // Like the sheet it replaces, the window can be dismissed through accessibility and tests.
+                    .semantics { dismiss { dismissSmoothly().let { true } } },
+                shape = windowShape,
+                color = Color.Transparent,
+                // A clear surface gives no text colour of its own (it came out black, unreadable on a dark theme).
+                contentColor = MaterialTheme.colorScheme.onSurface,
             ) {
-                MaterialTheme(colorScheme = MaterialTheme.colorScheme.copy(surface = Color.Transparent)) {
-                    Box {
-                        Column { content() }
-                        // A close cross in the top right corner, laid over the window (it takes no row of its own, so
-                        // there is no empty strip above the title). Headers with buttons of their own leave
-                        // SHEET_CROSS_INSET_DP free at the right. Windows that have their own original cross in their
-                        // header pass closeCross = false.
-                        if (closeCross) {
-                            IconButton(
-                                onClick = {
-                                    Logger.i { "Okno: zamknięte krzyżykiem" }
-                                    dismissSmoothly()
-                                },
-                                modifier = Modifier.align(Alignment.TopEnd).padding(top = 4.dp, end = CROSS_END_DP.dp),
-                            ) {
-                                Icon(
-                                    imageVector = MeshtasticIcons.Close,
-                                    contentDescription = stringResource(Res.string.close),
-                                )
+                // Rows such as ListItem paint the theme's surface colour by default, which would hide the window's
+                // gradient behind a flat fill. Inside the window that colour is transparent, so the whole window has
+                // one background with one gradient.
+                // MT_SW: bez tego na iPhonie efekt gumowy u góry listy sam zjada ruch (consumed != 0),
+                // więc przeciągnięcie w dół od góry listy nigdy nie dochodziło do progu zamknięcia okna.
+                CompositionLocalProvider(
+                    LocalWindowSurface provides windowSurface,
+                    LocalOverscrollFactory provides null,
+                    // A window opened from a dialog must not inherit the dialog's place for the scroll bar.
+                    LocalScrollbarOutset provides 0.dp,
+                ) {
+                    MaterialTheme(colorScheme = MaterialTheme.colorScheme.copy(surface = Color.Transparent)) {
+                        Box {
+                            Column { content() }
+                            // A close cross in the top right corner, laid over the window (it takes no row of its own,
+                            // so
+                            // there is no empty strip above the title). Headers with buttons of their own leave
+                            // SHEET_CROSS_INSET_DP free at the right. Windows that have their own original cross in
+                            // their
+                            // header pass closeCross = false.
+                            if (closeCross) {
+                                IconButton(
+                                    onClick = {
+                                        Logger.i { "Okno: zamknięte krzyżykiem" }
+                                        dismissSmoothly()
+                                    },
+                                    modifier =
+                                    Modifier.align(Alignment.TopEnd).padding(top = 4.dp, end = CROSS_END_DP.dp),
+                                ) {
+                                    Icon(
+                                        imageVector = MeshtasticIcons.Close,
+                                        contentDescription = stringResource(Res.string.close),
+                                    )
+                                }
                             }
                         }
                     }
                 }
             }
-        }
         }
     }
 }
@@ -220,6 +223,8 @@ fun ModalBottomSheet(
  * The window of a large sheet takes the whole screen, so the sheet can slide all the way from its bottom edge (a window
  * only as big as the sheet would cut it off). A tap beside the sheet closes it, as before.
  */
+// A window is either full screen or not for as long as it lives, so the content never changes branch.
+@Suppress("ContentSlotReused")
 @Composable
 private fun SheetFrame(fullScreen: Boolean, onOutsideTap: () -> Unit, content: @Composable () -> Unit) {
     if (!fullScreen) {

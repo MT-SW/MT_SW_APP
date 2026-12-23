@@ -103,7 +103,7 @@ internal fun rememberMapMayBeBuilt(): Boolean {
  * under it is drawn.
  */
 @Composable
-internal fun MapStage(mapState: MapState, modifier: Modifier, content: @Composable BoxScope.() -> Unit) {
+internal fun MapStage(mapState: MapState, modifier: Modifier = Modifier, content: @Composable BoxScope.() -> Unit) {
     if (!mapUnderCover) {
         Box(modifier.mapReveal(mapState), content = content)
         return
@@ -120,8 +120,7 @@ private fun MapCover(mapState: MapState) {
     val cover = remember(mapState) { Animatable(1f) }
     var covered by remember(mapState) { mutableStateOf(true) }
     val kept = remember(mapState) { KeptMap.wasShown(mapState) }
-    val settled by
-        rememberUpdatedState(rememberScreenSettled(if (kept) KEPT_SCREEN_STANDS_AT else MAP_BUILT_AT))
+    val settled by rememberUpdatedState(rememberScreenSettled(if (kept) KEPT_SCREEN_STANDS_AT else MAP_BUILT_AT))
     LaunchedEffect(mapState) {
         val start = TimeSource.Monotonic.markNow()
 

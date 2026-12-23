@@ -17,11 +17,8 @@
 package org.meshtastic.feature.map.maplibre
 
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
@@ -56,17 +53,10 @@ import org.maplibre.spatialk.geojson.Feature
 import org.maplibre.spatialk.geojson.FeatureCollection
 import org.maplibre.spatialk.geojson.LineString
 import org.maplibre.spatialk.geojson.Point
-import org.meshtastic.core.common.util.MetricFormatter
 import org.meshtastic.core.model.Node
 import org.meshtastic.core.resources.Res
-import org.meshtastic.core.resources.rssi
-import org.meshtastic.core.resources.snr
-import org.meshtastic.core.resources.unknown
 import org.meshtastic.core.resources.you
-import org.meshtastic.core.ui.component.Card
-import org.meshtastic.core.ui.component.FadeMotion
 import org.meshtastic.core.ui.component.LocalFloatingBarInset
-import org.meshtastic.core.ui.component.popIn
 import org.meshtastic.core.ui.util.DiscoveryMapNode
 import org.meshtastic.core.ui.util.DiscoveryNeighborType
 import org.meshtastic.feature.map.maplibre.component.MapZoom
@@ -315,35 +305,6 @@ fun MapLibreDiscoveryMap(
     }
 }
 
-/** Name and signal for the discovered node the user tapped. Draws nothing when nothing is selected. */
-@Composable
-private fun DiscoveryNodeCard(node: DiscoveryMapNode?, modifier: Modifier = Modifier) {
-    FadeMotion(value = node, modifier = modifier) { DiscoveryNodeDetail(it) }
-}
-
-@Composable
-private fun DiscoveryNodeDetail(node: DiscoveryMapNode) {
-    Card(modifier = Modifier.popIn(node)) {
-        Column(modifier = Modifier.padding(CARD_PADDING.dp)) {
-            Text(
-                text = node.longName ?: node.shortName ?: stringResource(Res.string.unknown),
-                style = MaterialTheme.typography.labelLarge,
-            )
-            Text(
-                text =
-                stringResource(Res.string.snr) +
-                    ": " +
-                    MetricFormatter.snr(node.snr) +
-                    "   " +
-                    stringResource(Res.string.rssi) +
-                    ": " +
-                    MetricFormatter.rssi(node.rssi),
-                style = MaterialTheme.typography.labelMedium,
-            )
-        }
-    }
-}
-
 /**
  * A line from the scanner to each located node it heard, coloured by how it was heard.
  *
@@ -531,7 +492,6 @@ internal const val CARD_INSET = 8
  * See [org.meshtastic.feature.map.maplibre.component.meshMapOrnaments].
  */
 internal const val ORNAMENT_CLEARANCE = 40
-private const val CARD_PADDING = 8
 
 /** A box covering the scanner and every located node it heard. Callers pass an already-filtered list. */
 private fun discoveryBoundingBox(scanner: GeoPosition, nodes: List<DiscoveryMapNode>): BoundingBox? {

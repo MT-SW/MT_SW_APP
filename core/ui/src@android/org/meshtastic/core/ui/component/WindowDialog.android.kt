@@ -19,7 +19,9 @@ package org.meshtastic.core.ui.component
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.window.Dialog
@@ -34,14 +36,15 @@ internal actual fun DimmedDialog(
     content: @Composable () -> Unit,
 ) {
     Dialog(onDismissRequest = onDismissRequest, properties = properties) {
+        val currentShown by rememberUpdatedState(shown)
         val window = (LocalView.current.parent as? DialogWindowProvider)?.window
         if (window != null) {
             val full = remember(window) { window.attributes.dimAmount }
             DisposableEffect(window) {
-                window.setDimAmount(full * shown())
+                window.setDimAmount(full * currentShown())
                 onDispose {}
             }
-            LaunchedEffect(window) { snapshotFlow { shown() }.collect { window.setDimAmount(full * it) } }
+            LaunchedEffect(window) { snapshotFlow { currentShown() }.collect { window.setDimAmount(full * it) } }
         }
         content()
     }

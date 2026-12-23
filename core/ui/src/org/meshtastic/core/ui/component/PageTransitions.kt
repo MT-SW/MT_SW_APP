@@ -32,16 +32,11 @@ import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.slideOutVertically
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.scene.Scene
 import co.touchlab.kermit.Logger
-import kotlinx.coroutines.delay
 import org.meshtastic.core.model.UiOptions
 import org.meshtastic.core.navigation.rumViewName
 import kotlin.math.roundToInt
@@ -107,7 +102,7 @@ private const val MAP_ROUTE_PREFIX = "MapRoute"
  * showed up already part of the way through the animation, which looked like a jerk.
  */
 private const val START_DELAY_MS = 90
-private const val ENTER_MS = 585
+internal const val ENTER_MS = 585
 private const val EXIT_MS = 495
 private const val TAB_ENTER_MS = 300
 private const val TAB_EXIT_MS = 150
@@ -310,7 +305,15 @@ internal fun pageTransitionSpec(
             scaleIndex,
         )}"
     }
-    pageTransition(tracker.kind, tracker.touchesMap, style, scaleIndex, originalFade, tracker.entersMap, tracker.leavesMap)
+    pageTransition(
+        tracker.kind,
+        tracker.touchesMap,
+        style,
+        scaleIndex,
+        originalFade,
+        tracker.entersMap,
+        tracker.leavesMap,
+    )
 }
 
 /** The same for the predictive back gesture (Android 14+): always a step back. */
@@ -329,24 +332,4 @@ internal fun pagePredictiveTransitionSpec(
         // Back undoes the last change: it leaves the map when that change was the way onto it.
         leavesMap = tracker.entersMap,
     )
-}
-
-/**
- * False while the screen is still sliding in, true once the transition has run its course (at once when the screen
- * animations are off). A heavy screen draws its cards and charts only after this, so the first frames of the slide have
- * all the power to themselves instead of competing with the content being built.
- */
-@Composable
-fun rememberScreenSettled(fraction: Float = 1f): Boolean {
-    val scale = rememberMotionScale(UiOptions.PAGE_MOTION_SCALE)
-    var settled by remember { mutableStateOf(scale <= 0f) }
-    LaunchedEffect(scale) {
-        if (!settled) {
-            val waitMs = (ENTER_MS * scale * fraction).roundToInt().toLong()
-            delay(waitMs)
-            settled = true
-            Logger.d { "Screen settled after $waitMs ms, the heavy parts are drawn now" }
-        }
-    }
-    return settled
 }

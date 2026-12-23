@@ -128,8 +128,46 @@ class MessageRevealState {
     }
 }
 
+/** Lets the waiting messages in, the oldest first, for as long as the person stays at the end. */
+@Suppress("LoopWithTooManyJumpStatements")
+private suspend fun revealOneByOne(
+    state: MessageRevealState,
+    listState: LazyListState,
+    messages: LazyPagingItems<Message>,
+) {
+    while (true) {
+        val waiting = snapshotFlow { state.held(messages).takeIf { it.isNotEmpty() } }.filterNotNull().first()
+        val oldestFirst = waiting.sortedBy { it.receivedTime }
+        val next = oldestFirst[max(0, oldestFirst.size - MAX_ONE_BY_ONE)]
+        val step = (QUEUE_TIME_MS / waiting.size).coerceIn(MIN_STEP_MS, MAX_STEP_MS)
+        val sinceLast = state.lastShown?.elapsedNow()?.inWholeMilliseconds ?: step
+        if (sinceLast < step) delay(step - sinceLast)
+        if (listState.isScrollInProgress) continue
+        state.cutoff = next.receivedTime
+        state.lastShown = TimeSource.Monotonic.markNow()
+        val index = messages.itemSnapshotList.indexOfFirst { it?.uuid == next.uuid }
+        if (index < 0) continue
+        state.scrollingItself = true
+        try {
+            // Straight there: the message itself grows in and pushes the older ones up.
+            listState.scrollToItem(index)
+            Logger.i {
+                "Wiadomości: wpuszczam nową, czekało ${waiting.size}, pozycja $index, lista na " +
+                    "${listState.firstVisibleItemIndex}/${listState.firstVisibleItemScrollOffset}"
+            }
+        } catch (e: CancellationException) {
+            // A finger on the list stops the slide; the queue waits until the person is back at the end.
+            currentCoroutineContext().ensureActive()
+            Logger.d { "Wiadomości: wsuwanie przerwane przewinięciem: ${e::class.simpleName}" }
+            state.following = false
+        } finally {
+            state.scrollingItself = false
+        }
+    }
+}
+
 /** Null when the person chose the old way (the arrow to the new messages). */
-@Suppress("LongParameterList", "CyclomaticComplexMethod", "LoopWithTooManyJumpStatements")
+@Suppress("LongParameterList", "CyclomaticComplexMethod")
 @Composable
 internal fun rememberMessageReveal(
     contactKey: String,
@@ -161,8 +199,8 @@ internal fun rememberMessageReveal(
         state.startedAt = start
     }
 
-    // A message of one's own is never held: sending also means wanting to see the end. The newest message of either side
-    // is remembered, so the first own one after a received one is followed too (it used to stay below the screen).
+    // A message of one's own is never held: sending also means wanting to see the end. The newest message of either
+    // side is remembered, so the first own one after a received one is followed too (it used to stay below the screen).
     var lastNewest by remember(contactKey) { mutableStateOf<Long?>(null) }
     LaunchedEffect(state, messages.itemCount, listReady) {
         if (!enabled || messages.itemCount == 0) return@LaunchedEffect
@@ -189,35 +227,7 @@ internal fun rememberMessageReveal(
             delay(SETTLE_MS)
             state.settled = true
         }
-        while (true) {
-            val waiting = snapshotFlow { state.held(messages).takeIf { it.isNotEmpty() } }.filterNotNull().first()
-            val oldestFirst = waiting.sortedBy { it.receivedTime }
-            val next = oldestFirst[max(0, oldestFirst.size - MAX_ONE_BY_ONE)]
-            val step = (QUEUE_TIME_MS / waiting.size).coerceIn(MIN_STEP_MS, MAX_STEP_MS)
-            val sinceLast = state.lastShown?.elapsedNow()?.inWholeMilliseconds ?: step
-            if (sinceLast < step) delay(step - sinceLast)
-            if (listState.isScrollInProgress) continue
-            state.cutoff = next.receivedTime
-            state.lastShown = TimeSource.Monotonic.markNow()
-            val index = messages.itemSnapshotList.indexOfFirst { it?.uuid == next.uuid }
-            if (index < 0) continue
-            state.scrollingItself = true
-            try {
-                // Straight there: the message itself grows in and pushes the older ones up.
-                listState.scrollToItem(index)
-                Logger.i {
-                    "Wiadomości: wpuszczam nową, czekało ${waiting.size}, pozycja $index, lista na " +
-                        "${listState.firstVisibleItemIndex}/${listState.firstVisibleItemScrollOffset}"
-                }
-            } catch (e: CancellationException) {
-                // A finger on the list stops the slide; the queue waits until the person is back at the end.
-                currentCoroutineContext().ensureActive()
-                Logger.d { "Wiadomości: wsuwanie przerwane przewinięciem: ${e::class.simpleName}" }
-                state.following = false
-            } finally {
-                state.scrollingItself = false
-            }
-        }
+        revealOneByOne(state, listState, messages)
     }
 
     return state.takeIf { enabled }

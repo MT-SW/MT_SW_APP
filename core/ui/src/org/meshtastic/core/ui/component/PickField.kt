@@ -39,10 +39,17 @@ import org.meshtastic.core.ui.icon.MeshtasticIcons
 
 /** A choice from a list, looking like the fields one writes in: what it is on top, the chosen thing under it. */
 @Composable
-fun PickField(label: String, value: String, onClick: () -> Unit, enabled: Boolean = true) {
+fun PickField(
+    label: String,
+    value: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true,
+) {
     Row(
         modifier =
-        Modifier.fillMaxWidth()
+        modifier
+            .fillMaxWidth()
             .elementLook(UiOptions.GROUP_INPUT, InputFieldShape)
             .clip(InputFieldShape)
             .background(MaterialTheme.colorScheme.surfaceContainerHigh)

@@ -42,6 +42,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
+import androidx.compose.ui.hapticfeedback.HapticFeedback
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEventType
@@ -127,6 +128,37 @@ private fun rememberChirpyHopSprites(): ChirpyHopSprites {
     return remember(run, jump, idle, crouch, dazed) { ChirpyHopSprites(run, jump, idle, crouch, dazed) }
 }
 
+/** A remote: OK or Up jumps, Down crouches while held. */
+@Composable
+private fun rememberChirpyHopRemote(running: Boolean, state: ChirpyHopState, haptics: HapticFeedback): Modifier {
+    return if (LocalTvMode.current) {
+        val focus = remember { FocusRequester() }
+        LaunchedEffect(Unit) { focus.requestFocusAfterLayout() }
+        Modifier.focusRequester(focus)
+            .onKeyEvent { event ->
+                val down = event.type == KeyEventType.KeyDown
+                when (event.key) {
+                    Key.DirectionCenter,
+                    Key.Enter,
+                    Key.NumPadEnter,
+                    Key.DirectionUp,
+                    ->
+                        if (down && running && state.tap()) {
+                            haptics.performHapticFeedback(HapticFeedbackType.KeyboardTap)
+                        }
+
+                    Key.DirectionDown -> if (running) state.setCrouching(down)
+
+                    else -> return@onKeyEvent false
+                }
+                true
+            }
+            .focusable()
+    } else {
+        Modifier
+    }
+}
+
 /**
  * The game surface: tap to jump, drag down to crouch. [running] is false once the update stops, which freezes the run
  * in place and ignores input. [onScore] reports every point so the caller can keep the best score.
@@ -192,31 +224,7 @@ internal fun ChirpyHopPlayfield(
             onCrouch = state::setCrouching,
             onTap = { if (state.tap()) haptics.performHapticFeedback(HapticFeedbackType.KeyboardTap) },
         )
-    // A remote: OK or Up jumps, Down crouches while held.
-    val remote =
-        if (LocalTvMode.current) {
-            val focus = remember { FocusRequester() }
-            LaunchedEffect(Unit) { focus.requestFocusAfterLayout() }
-            Modifier.focusRequester(focus)
-                .onKeyEvent { event ->
-                    val down = event.type == KeyEventType.KeyDown
-                    when (event.key) {
-                        Key.DirectionCenter,
-                        Key.Enter,
-                        Key.NumPadEnter,
-                        Key.DirectionUp,
-                        -> if (down && running && state.tap()) haptics.performHapticFeedback(HapticFeedbackType.KeyboardTap)
-
-                        Key.DirectionDown -> if (running) state.setCrouching(down)
-
-                        else -> return@onKeyEvent false
-                    }
-                    true
-                }
-                .focusable()
-        } else {
-            Modifier
-        }
+    val remote = rememberChirpyHopRemote(running, state, haptics)
     Box(modifier = modifier.then(controls).then(remote)) {
         Spacer(sceneModifier)
         ChirpyHud(phase = state.hudPhase, score = state.score, bestScore = maxOf(bestScore, state.score))

@@ -57,8 +57,10 @@ internal fun rememberChatEntrance(ready: Boolean): ChatEntrance {
     return entrance
 }
 
-internal fun Modifier.chatBar(entrance: ChatEntrance): Modifier =
-    onSizeChanged { entrance.distance = it.height }.chatList(entrance)
+internal fun Modifier.chatBar(entrance: ChatEntrance): Modifier = onSizeChanged {
+    entrance.distance = it.height
+}
+    .chatList(entrance)
 
 internal fun Modifier.chatList(entrance: ChatEntrance): Modifier = graphicsLayer {
     alpha = entrance.progress.value

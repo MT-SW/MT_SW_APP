@@ -87,8 +87,11 @@ internal fun RasterBasemapLayer(basemap: Basemap.Raster) {
 private fun tileSizeFor(basemap: Basemap.Raster): Int? {
     val dense = LocalDensity.current.density >= DENSE_SCREEN
     if (basemap.spec != MapTileCatalogue.OpenStreetMap.spec || !dense) return basemap.spec.tileSize
-    val downloaded = rememberHasPictureMaps() ?: return null
-    return if (downloaded) basemap.spec.tileSize else SHARP_TILE_SIZE
+    return when (rememberHasPictureMaps()) {
+        null -> null
+        true -> basemap.spec.tileSize
+        false -> SHARP_TILE_SIZE
+    }
 }
 
 private const val DENSE_SCREEN = 2f

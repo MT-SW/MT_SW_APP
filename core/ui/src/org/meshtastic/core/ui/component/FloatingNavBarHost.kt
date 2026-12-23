@@ -204,6 +204,8 @@ fun FloatingBarUnderlap() {
  * screens, filled with the screen's own background: there is no strip of another colour under the screens, and nothing
  * slides down when a screen that runs under the bar (the map) comes in.
  */
+// Which branch draws the screen is set by the shell and does not change while it is shown.
+@Suppress("ContentSlotReused")
 @Composable
 internal fun FloatingBarRoom(content: @Composable () -> Unit) {
     val bar = LocalFloatingBar.current

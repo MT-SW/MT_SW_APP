@@ -33,6 +33,8 @@ import org.maplibre.compose.map.rememberMapState
 import org.maplibre.compose.style.BaseStyle
 import org.maplibre.compose.util.MaplibreComposable
 
+internal typealias MapContent = @Composable @MaplibreComposable () -> Unit
+
 /**
  * MT_SW, iPhone only: the main map is kept after its screen is left, so going back does not build it again. Off the
  * screen it has no view and no layers: nothing is drawn or fetched for it. It is made when the map is first opened (not
@@ -46,17 +48,19 @@ internal object KeptMap {
     private var watching = false
 
     /** What the map draws: always the newest from the screen, not what it was when the map was made. */
-    var content by mutableStateOf<@Composable @MaplibreComposable () -> Unit>({})
+    var content by mutableStateOf<MapContent>({})
 
     fun take(baseStyle: BaseStyle, camera: CameraPosition): MapState {
         if (!watching) {
             watching = true
             watchLowMemory(::lowMemory)
         }
-        state?.takeUnless { it.isClosed }?.let {
-            Logger.withTag("MapDrawn").i { "map memory: the kept map is used" }
-            return it
-        }
+        state
+            ?.takeUnless { it.isClosed }
+            ?.let {
+                Logger.withTag("MapDrawn").i { "map memory: the kept map is used" }
+                return it
+            }
         Logger.withTag("MapDrawn").i { "map memory: a new map is made" }
         return DefaultMapRuntime.instance
             .createMapState(baseStyle = baseStyle, cameraPosition = camera) { content() }
@@ -99,7 +103,7 @@ internal object KeptMap {
 internal fun rememberMainMapState(
     baseStyle: BaseStyle,
     initialCameraPosition: CameraPosition,
-    content: @Composable @MaplibreComposable () -> Unit,
+    content: MapContent,
 ): MapState {
     if (!mapUnderCover) {
         return rememberMapState(baseStyle = baseStyle, initialCameraPosition = initialCameraPosition, content = content)

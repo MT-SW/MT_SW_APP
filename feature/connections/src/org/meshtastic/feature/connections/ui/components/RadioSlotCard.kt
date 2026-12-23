@@ -18,6 +18,7 @@ package org.meshtastic.feature.connections.ui.components
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -107,38 +108,48 @@ fun RadioSlotCard(
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
-        // The buttons share the width of the card (never wider than it), whatever the size of the window.
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Button(onClick = onUse, modifier = Modifier.weight(1f)) {
+        RadioSlotButtons(radio.status, onUse = onUse, onDisconnect = onDisconnect, onRemove = onRemove)
+    }
+}
+
+@Composable
+private fun ColumnScope.RadioSlotButtons(
+    status: RadioStatus,
+    onUse: () -> Unit,
+    onDisconnect: () -> Unit,
+    onRemove: () -> Unit,
+) {
+    // The buttons share the width of the card (never wider than it), whatever the size of the window.
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Button(onClick = onUse, modifier = Modifier.weight(1f)) {
+            Text(
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                text =
+                stringResource(
+                    if (status == RadioStatus.Connected) {
+                        Res.string.radio_slot_use
+                    } else {
+                        Res.string.radio_chooser_connect
+                    },
+                ),
+            )
+        }
+        if (status != RadioStatus.Disconnected) {
+            OutlinedButton(onClick = onDisconnect, modifier = Modifier.weight(1f)) {
                 Text(
+                    text = stringResource(Res.string.radio_chooser_disconnect),
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
-                    text =
-                    stringResource(
-                        if (radio.status == RadioStatus.Connected) {
-                            Res.string.radio_slot_use
-                        } else {
-                            Res.string.radio_chooser_connect
-                        },
-                    ),
                 )
             }
-            if (radio.status != RadioStatus.Disconnected) {
-                OutlinedButton(onClick = onDisconnect, modifier = Modifier.weight(1f)) {
-                    Text(
-                        text = stringResource(Res.string.radio_chooser_disconnect),
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                }
-            }
         }
-        ButtonRow {
-            TextButton(onClick = onRemove) { Text(stringResource(Res.string.radio_chooser_remove)) }
-        }
+    }
+    ButtonRow {
+        TextButton(onClick = onRemove) { Text(stringResource(Res.string.radio_chooser_remove)) }
     }
 }

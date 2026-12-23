@@ -106,8 +106,7 @@ private class MenuPositionProvider(
         val leftFits = atLeft + width <= windowSize.width - margin
         val rightFits = atRight >= margin
         // A right-to-left screen starts from the right edge of the button.
-        val fromRight =
-            if (layoutDirection == LayoutDirection.Ltr) !leftFits && rightFits else rightFits || !leftFits
+        val fromRight = if (layoutDirection == LayoutDirection.Ltr) !leftFits && rightFits else rightFits || !leftFits
         val x = (if (fromRight) atRight else atLeft).coerceIn(0, max(0, windowSize.width - width))
 
         val below = anchorBounds.bottom + shiftY
@@ -190,7 +189,7 @@ fun DropdownMenu(
                     ) { open ->
                         if (open) 1f else 0f
                     }
-                UnrollingSurface(modifier, placement.value, { progress }, matchAnchorWidth, framed, content)
+                UnrollingSurface(placement.value, { progress }, matchAnchorWidth, framed, modifier, content)
             }
         }
     }
@@ -198,11 +197,11 @@ fun DropdownMenu(
 
 @Composable
 private fun UnrollingSurface(
-    modifier: Modifier,
     placement: MenuPlacement?,
     progress: () -> Float,
     matchAnchorWidth: Boolean,
     framed: Boolean,
+    modifier: Modifier = Modifier,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val corner = if (framed) MENU_CORNER_DP.dp else 0.dp
@@ -236,8 +235,7 @@ private fun UnrollingSurface(
         var maxHeight = constraints.maxHeight
         if (placement != null) {
             maxWidth = minOf(maxWidth, placement.windowSize.width - 2 * margin).coerceAtLeast(0)
-            val room =
-                max(placement.windowSize.height - placement.anchorBottom, placement.anchorTop) - margin
+            val room = max(placement.windowSize.height - placement.anchorBottom, placement.anchorTop) - margin
             maxHeight =
                 minOf(
                     maxHeight,

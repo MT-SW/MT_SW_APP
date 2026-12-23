@@ -36,6 +36,7 @@ import org.meshtastic.core.ui.theme.rememberUiOptions
  * Whether a window goes away with a movement before what it was closed with is done. Set by the app shell; without it
  * (previews, component tests) the answer of a window is passed on at once.
  */
+@Suppress("CompositionLocalAllowlist")
 val LocalSmoothClose = staticCompositionLocalOf { false }
 
 /** How a window comes and goes: a question or a narrow window grows out of the middle, a large one slides up. */
@@ -68,8 +69,8 @@ internal constructor(
     private var closing = false
 
     /**
-     * The height of the screen in pixels, for a window smaller than the screen and lying in its middle: it slides in from
-     * beyond the bottom edge. Left at 0 for a window that fills the screen, whose own height is the whole way.
+     * The height of the screen in pixels, for a window smaller than the screen and lying in its middle: it slides in
+     * from beyond the bottom edge. Left at 0 for a window that fills the screen, whose own height is the whole way.
      */
     var screenHeight = 0
 
@@ -96,34 +97,33 @@ internal constructor(
         }
     }
 
-    val modifier: Modifier =
-        Modifier.graphicsLayer {
-            val p = progress.value.coerceIn(0f, 1f)
-            val left = 1f - p
-            when {
-                style == UiOptions.POP_MOTION_FADE -> alpha = p
+    val modifier: Modifier = Modifier.graphicsLayer {
+        val p = progress.value.coerceIn(0f, 1f)
+        val left = 1f - p
+        when {
+            style == UiOptions.POP_MOTION_FADE -> alpha = p
 
-                // Solid all the way: it starts just below the edge of the screen and simply slides out.
-                kind == WindowKind.BOTTOM -> {
-                    // Half of the free space under the window and the window itself. Without the fallback a full-screen
-                    // window (the games) went only half the way: it vanished, or showed up, in the middle of the screen.
-                    val screen = if (screenHeight > 0) screenHeight.toFloat() else size.height
-                    translationY = (screen + size.height) / 2f * left
-                }
+            // Solid all the way: it starts just below the edge of the screen and simply slides out.
+            kind == WindowKind.BOTTOM -> {
+                // Half of the free space under the window and the window itself. Without the fallback a full-screen
+                // window (the games) went only half the way: it vanished, or showed up, in the middle of the screen.
+                val screen = if (screenHeight > 0) screenHeight.toFloat() else size.height
+                translationY = (screen + size.height) / 2f * left
+            }
 
-                // It unfolds out of the middle from almost nothing, and folds back into it.
-                else -> {
-                    alpha = (p * FADE_SPEED).coerceAtMost(1f)
-                    if (style == UiOptions.POP_MOTION_RISE) {
-                        translationY = RISE_DP.dp.toPx() * left
-                    } else {
-                        val grow = GROW_FROM + (1f - GROW_FROM) * p
-                        scaleX = grow
-                        scaleY = grow
-                    }
+            // It unfolds out of the middle from almost nothing, and folds back into it.
+            else -> {
+                alpha = (p * FADE_SPEED).coerceAtMost(1f)
+                if (style == UiOptions.POP_MOTION_RISE) {
+                    translationY = RISE_DP.dp.toPx() * left
+                } else {
+                    val grow = GROW_FROM + (1f - GROW_FROM) * p
+                    scaleX = grow
+                    scaleY = grow
                 }
             }
         }
+    }
 }
 
 /** The movement of one window, by the card and window slider and style in Look. */

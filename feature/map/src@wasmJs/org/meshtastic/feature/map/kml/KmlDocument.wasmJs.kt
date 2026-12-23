@@ -35,8 +35,7 @@ actual fun readKmlArchiveImages(bytes: ByteArray, hrefs: Set<String>, budgetByte
     return guarded {
         val images = mutableMapOf<String, ByteArray>()
         var left = budgetBytes
-        for (entry in zipEntries(bytes)) {
-            if (entry.name !in hrefs) continue
+        for (entry in zipEntries(bytes).filter { it.name in hrefs }) {
             val data = unzip(bytes, entry, left) ?: break
             left -= data.size
             images[entry.name] = data

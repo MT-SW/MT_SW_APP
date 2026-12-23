@@ -16,6 +16,7 @@
  */
 package org.meshtastic.feature.settings.radio.component
 
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.runtime.Composable
@@ -130,7 +131,7 @@ fun SecurityKeyBackupActions(
 
 /** Where the key backup is not offered (the browser): the same entry, which explains why when it is opened. */
 @Composable
-fun SecurityKeyBackupUnavailable() {
+fun SecurityKeyBackupUnavailable(modifier: Modifier = Modifier) {
     var showInfo by rememberSaveable { mutableStateOf(false) }
     if (showInfo) {
         MeshtasticResourceDialog(
@@ -139,17 +140,19 @@ fun SecurityKeyBackupUnavailable() {
             onDismiss = { showInfo = false },
         )
     }
-    HorizontalDivider()
-    NodeActionButton(
-        modifier = Modifier.padding(horizontal = 8.dp),
-        title = stringResource(Res.string.backup_keys),
-        enabled = true,
-        icon = MeshtasticIcons.Save,
-        onClick = {
-            Logger.i { "Key backup: not offered here, explanation shown" }
-            showInfo = true
-        },
-    )
+    Column(modifier) {
+        HorizontalDivider()
+        NodeActionButton(
+            modifier = Modifier.padding(horizontal = 8.dp),
+            title = stringResource(Res.string.backup_keys),
+            enabled = true,
+            icon = MeshtasticIcons.Save,
+            onClick = {
+                Logger.i { "Key backup: not offered here, explanation shown" }
+                showInfo = true
+            },
+        )
+    }
 }
 
 /**

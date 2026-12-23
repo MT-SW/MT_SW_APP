@@ -641,98 +641,113 @@ fun MessageScreen(
     Scaffold(
         modifier = modifier.fillMaxSize(),
         topBar = {
-            val barKind = if (inSelectionMode) BAR_SELECTION else if (isSearchActive) BAR_SEARCH else BAR_TITLE
+            val barKind =
+                if (inSelectionMode) {
+                    BAR_SELECTION
+                } else if (isSearchActive) {
+                    BAR_SEARCH
+                } else {
+                    BAR_TITLE
+                }
             SwitchMotion(targetState = barKind, baseMs = MOTION_CHANGE_MS) { bar ->
-            if (bar == BAR_SELECTION) {
-                ActionModeTopBar(
-                    selectedCount = selectedMessageIds.value.size,
-                    onAction = { action ->
-                        when (action) {
-                            MessageMenuAction.ClipboardCopy -> {
-                                val copiedText =
-                                    (0 until pagedMessages.itemCount)
-                                        .mapNotNull { pagedMessages[it] }
-                                        .filter { it.uuid in selectedMessageIds.value }
-                                        .joinToString("\n") {
-                                            // Copy what the bubble displays (matches the sheet's Copy action)
-                                            it.displayedText(searching = isSearchActive && searchQuery.isNotEmpty())
+                if (bar == BAR_SELECTION) {
+                    ActionModeTopBar(
+                        selectedCount = selectedMessageIds.value.size,
+                        onAction = { action ->
+                            when (action) {
+                                MessageMenuAction.ClipboardCopy -> {
+                                    val copiedText =
+                                        (0 until pagedMessages.itemCount)
+                                            .mapNotNull { pagedMessages[it] }
+                                            .filter { it.uuid in selectedMessageIds.value }
+                                            .joinToString("\n") {
+                                                // Copy what the bubble displays (matches the sheet's Copy action)
+                                                it.displayedText(searching = isSearchActive && searchQuery.isNotEmpty())
+                                            }
+                                    onEvent(MessageScreenEvent.CopyToClipboard(copiedText))
+                                }
+
+                                MessageMenuAction.Delete -> showDeleteDialog = true
+
+                                MessageMenuAction.Dismiss -> selectedMessageIds.value = emptySet()
+
+                                MessageMenuAction.SelectAll -> {
+                                    // Note: Select All is disabled with pagination since we don't have
+                                    // access to the full message list. This would need to be reworked
+                                    // to select all currently loaded items instead.
+                                    selectedMessageIds.value =
+                                        if (selectedMessageIds.value.size == pagedMessages.itemCount) {
+                                            emptySet()
+                                        } else {
+                                            (0 until pagedMessages.itemCount)
+                                                .mapNotNull { pagedMessages[it]?.uuid }
+                                                .toSet()
                                         }
-                                onEvent(MessageScreenEvent.CopyToClipboard(copiedText))
+                                }
                             }
-
-                            MessageMenuAction.Delete -> showDeleteDialog = true
-
-                            MessageMenuAction.Dismiss -> selectedMessageIds.value = emptySet()
-
-                            MessageMenuAction.SelectAll -> {
-                                // Note: Select All is disabled with pagination since we don't have
-                                // access to the full message list. This would need to be reworked
-                                // to select all currently loaded items instead.
-                                selectedMessageIds.value =
-                                    if (selectedMessageIds.value.size == pagedMessages.itemCount) {
-                                        emptySet()
-                                    } else {
-                                        (0 until pagedMessages.itemCount).mapNotNull { pagedMessages[it]?.uuid }.toSet()
-                                    }
-                            }
-                        }
-                    },
-                )
-            } else if (bar == BAR_SEARCH) {
-                MessageSearchBar(
-                    query = searchQuery,
-                    onQueryChange = viewModel::setSearchQuery,
-                    onClose = viewModel::closeSearch,
-                    resultCount = searchResults.size,
-                    currentIndex = searchResultIndex,
-                    onPrevious = viewModel::navigateToPreviousResult,
-                    onNext = viewModel::navigateToNextResult,
-                )
-            } else {
-                MessageTopBar(
-                    title = title,
-                    channelIndex = channelIndex,
-                    mismatchKey = isMismatchKey,
-                    onNavigateBack = {
-                        // The back arrow also hides the keyboard, so the way out is one tap.
-                        focusManager.clearFocus()
-                        onEvent(MessageScreenEvent.NavigateBack)
-                    },
-                    onOpenInPanel = onOpenInPanel,
-                    channels = channels,
-                    channelIndexParam = channelIndex,
-                    showQuickChat = showQuickChat,
-                    onToggleQuickChat = viewModel::toggleShowQuickChat,
-                    onNavigateToQuickChatOptions = navigateToQuickChatOptions,
-                    showFilterToggle = messageFilterEnabled,
-                    filteringDisabled = filteringDisabled,
-                    onToggleFilteringDisabled = {
-                        viewModel.setContactFilteringDisabled(contactKey, !filteringDisabled)
-                    },
-                    filteredCount = filteredCount,
-                    showFiltered = showFiltered,
-                    onToggleShowFiltered = viewModel::toggleShowFiltered,
-                    onNavigateToFilterSettings = navigateToFilterSettings,
-                    onSearchClick = viewModel::toggleSearch,
-                    onInternetHistory =
-                    if (historySources.isNotEmpty() && isChannelChat) ({ showInternetHistory = true }) else null,
-                    bulk =
-                    BulkActions(
-                        reading = readingAloud,
-                        translationAvailable = translationAvailable,
-                        onReadVisible = { readAloud(visibleMessages()) },
-                        onReadAll = { coroutineScope.launch { readAloud(viewModel.allMessages(contactKey)) } },
-                        onStopReading = {
-                            speaker.stop()
-                            readingAloud = false
                         },
-                        onTranslateVisible = { viewModel.translateMessages(visibleMessages()) },
-                        onTranslateAll = {
-                            coroutineScope.launch { viewModel.translateMessages(viewModel.allMessages(contactKey)) }
+                    )
+                } else if (bar == BAR_SEARCH) {
+                    MessageSearchBar(
+                        query = searchQuery,
+                        onQueryChange = viewModel::setSearchQuery,
+                        onClose = viewModel::closeSearch,
+                        resultCount = searchResults.size,
+                        currentIndex = searchResultIndex,
+                        onPrevious = viewModel::navigateToPreviousResult,
+                        onNext = viewModel::navigateToNextResult,
+                    )
+                } else {
+                    MessageTopBar(
+                        title = title,
+                        channelIndex = channelIndex,
+                        mismatchKey = isMismatchKey,
+                        onNavigateBack = {
+                            // The back arrow also hides the keyboard, so the way out is one tap.
+                            focusManager.clearFocus()
+                            onEvent(MessageScreenEvent.NavigateBack)
                         },
-                    ),
-                )
-            }
+                        onOpenInPanel = onOpenInPanel,
+                        channels = channels,
+                        channelIndexParam = channelIndex,
+                        showQuickChat = showQuickChat,
+                        onToggleQuickChat = viewModel::toggleShowQuickChat,
+                        onNavigateToQuickChatOptions = navigateToQuickChatOptions,
+                        showFilterToggle = messageFilterEnabled,
+                        filteringDisabled = filteringDisabled,
+                        onToggleFilteringDisabled = {
+                            viewModel.setContactFilteringDisabled(contactKey, !filteringDisabled)
+                        },
+                        filteredCount = filteredCount,
+                        showFiltered = showFiltered,
+                        onToggleShowFiltered = viewModel::toggleShowFiltered,
+                        onNavigateToFilterSettings = navigateToFilterSettings,
+                        onSearchClick = viewModel::toggleSearch,
+                        onInternetHistory =
+                        if (historySources.isNotEmpty() && isChannelChat) {
+                            ({ showInternetHistory = true })
+                        } else {
+                            null
+                        },
+                        bulk =
+                        BulkActions(
+                            reading = readingAloud,
+                            translationAvailable = translationAvailable,
+                            onReadVisible = { readAloud(visibleMessages()) },
+                            onReadAll = { coroutineScope.launch { readAloud(viewModel.allMessages(contactKey)) } },
+                            onStopReading = {
+                                speaker.stop()
+                                readingAloud = false
+                            },
+                            onTranslateVisible = { viewModel.translateMessages(visibleMessages()) },
+                            onTranslateAll = {
+                                coroutineScope.launch {
+                                    viewModel.translateMessages(viewModel.allMessages(contactKey))
+                                }
+                            },
+                        ),
+                    )
+                }
             }
         },
         bottomBar = {
@@ -780,8 +795,7 @@ fun MessageScreen(
                             )
                         }
                         MessageInput(
-                            newestMessageId =
-                            if (pagedMessages.itemCount > 0) pagedMessages.peek(0)?.uuid else null,
+                            newestMessageId = if (pagedMessages.itemCount > 0) pagedMessages.peek(0)?.uuid else null,
                             isEnabled = connectionState is ConnectionState.Connected,
                             isHomoglyphEncodingEnabled = homoglyphEncodingEnabled,
                             textFieldState = messageInputState,
@@ -1382,16 +1396,15 @@ internal fun MessageInput(
         val rowMillis = (COMPOSER_ROW_MILLIS * motion).roundToInt()
         // After sending, the row closes with the timing of the arriving message, so both are one movement.
         val closeMillis = if (followSend) (MESSAGE_ARRIVE_MS * motion).roundToInt() else rowMillis
-        val closing =
-            tween<IntSize>(closeMillis, if (followSend) FOLLOW_DELAY_MS else 0, easing = FastOutSlowInEasing)
+        val closing = tween<IntSize>(closeMillis, if (followSend) FOLLOW_DELAY_MS else 0, easing = FastOutSlowInEasing)
         AnimatedVisibility(
             visible = showRow,
             enter = expandVertically(tween(rowMillis), expandFrom = Alignment.Top) + fadeIn(tween(rowMillis)),
             exit = shrinkVertically(closing, shrinkTowards = Alignment.Top) + fadeOut(tween(closeMillis)),
         ) {
             Row(
-                // While held after sending, the row keeps the height it had: its icons fade away first, and without this
-                // it dropped by the difference to the smallest height in one frame.
+                // While held after sending, the row keeps the height it had: its icons fade away first, and without
+                // this it dropped by the difference to the smallest height in one frame.
                 modifier =
                 Modifier.fillMaxWidth()
                     .heightIn(
@@ -1456,8 +1469,8 @@ internal fun MessageInput(
                 unfocusedContainerColor = inputContainer,
                 disabledContainerColor = inputContainer,
             ),
-            modifier =
             // A new line of a long message opens gradually, so the messages above do not hop.
+            modifier =
             Modifier.smoothHeight(withArrival = followSend)
                 .heightIn(min = if (holding) with(LocalDensity.current) { fieldHeight.toDp() } else 0.dp)
                 .onSizeChanged { if (!holding) fieldHeight = it.height }
