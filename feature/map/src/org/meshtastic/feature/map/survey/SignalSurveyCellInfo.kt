@@ -69,6 +69,7 @@ import org.meshtastic.core.resources.signal_survey_senders
 import org.meshtastic.core.resources.signal_survey_unplaced
 import org.meshtastic.core.resources.snr
 import org.meshtastic.core.ui.component.Card
+import org.meshtastic.core.ui.component.ExpandMotion
 import org.meshtastic.core.ui.component.verticalScrollWithBar
 import org.meshtastic.core.ui.icon.Close
 import org.meshtastic.core.ui.icon.ExpandLess
@@ -151,7 +152,7 @@ internal fun SignalSurveyCellCard(
                     showReadings = !showReadings
                     Logger.d { "Badanie sygnału: lista odczytów kwadratu, rozwinięta: $showReadings" }
                 }
-                if (showReadings) ReadingsList(reading.readings, names)
+                ExpandMotion(visible = showReadings) { ReadingsList(reading.readings, names) }
             }
             if (links.links.isNotEmpty()) {
                 Text(

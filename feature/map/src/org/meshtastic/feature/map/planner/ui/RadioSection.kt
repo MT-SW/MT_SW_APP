@@ -90,6 +90,7 @@ import org.meshtastic.core.resources.planner_weather_loading
 import org.meshtastic.core.resources.planner_weather_ready
 import org.meshtastic.core.resources.planner_weather_refresh
 import org.meshtastic.core.ui.component.Checkbox
+import org.meshtastic.core.ui.component.ExpandMotion
 import org.meshtastic.core.ui.component.FilterChip
 import org.meshtastic.core.ui.component.ProgressSpinner
 import org.meshtastic.core.ui.icon.Icon
@@ -181,7 +182,7 @@ private fun RadioCard(state: PlannerUiState, vm: PlannerViewModel) {
                 modifier = Modifier.weight(1f),
             )
         }
-        if (state.radioOverride) {
+        ExpandMotion(visible = state.radioOverride) {
             Text(
                 text = stringResource(Res.string.planner_modem_override_note),
                 style = MaterialTheme.typography.bodySmall,
@@ -242,7 +243,7 @@ private fun EnvironmentCard(state: PlannerUiState, vm: PlannerViewModel) {
             )
             PlannerInfoButton(PlannerInfoTopic.WEATHER)
         }
-        if (state.useWeather) WeatherStatusBlock(state = state, vm = vm)
+        ExpandMotion(visible = state.useWeather, spacing = 10.dp) { WeatherStatusBlock(state = state, vm = vm) }
 
         PlannerSubheading(text = stringResource(Res.string.planner_k_factor_title), info = PlannerInfoTopic.K_FACTOR)
         PlannerValueRow(label = stringResource(Res.string.planner_k_factor), value = fmt(state.kFactor, 3))
@@ -303,7 +304,7 @@ private fun EnvironmentCard(state: PlannerUiState, vm: PlannerViewModel) {
             )
             PlannerInfoButton(PlannerInfoTopic.CLUTTER)
         }
-        if (state.preciseTerrain) {
+        ExpandMotion(visible = state.preciseTerrain, spacing = 10.dp) {
             Text(
                 text = stringResource(Res.string.planner_precise_warning),
                 style = MaterialTheme.typography.bodySmall,

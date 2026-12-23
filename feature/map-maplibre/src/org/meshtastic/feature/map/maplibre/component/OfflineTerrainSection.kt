@@ -55,6 +55,7 @@ import org.meshtastic.core.resources.offline_terrain_manager
 import org.meshtastic.core.resources.offline_terrain_regional_detail
 import org.meshtastic.core.resources.view_on_map
 import org.meshtastic.core.ui.component.Button
+import org.meshtastic.core.ui.component.ExpandMotion
 import org.meshtastic.core.ui.component.ProgressLine
 import org.meshtastic.core.ui.icon.Delete
 import org.meshtastic.core.ui.icon.Icon
@@ -175,10 +176,10 @@ private fun TerrainDownloadControls(
             Text(text = stringResource(Res.string.map_start_download))
         }
 
-        if (downloadState is TerrainDownloadState.InProgress) {
+        ExpandMotion(value = downloadState as? TerrainDownloadState.InProgress) { progress ->
             val fraction =
-                if (downloadState.total > 0) {
-                    downloadState.completed.toFloat() / downloadState.total.toFloat()
+                if (progress.total > 0) {
+                    progress.completed.toFloat() / progress.total.toFloat()
                 } else {
                     0f
                 }

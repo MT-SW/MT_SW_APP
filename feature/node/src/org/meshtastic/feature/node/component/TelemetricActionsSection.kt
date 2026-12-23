@@ -57,6 +57,7 @@ import org.meshtastic.core.resources.request_telemetry
 import org.meshtastic.core.resources.soil_water_metrics
 import org.meshtastic.core.resources.telemetry
 import org.meshtastic.core.resources.userinfo
+import org.meshtastic.core.ui.component.ExpandMotion
 import org.meshtastic.core.ui.component.FilledTonalIconButton
 import org.meshtastic.core.ui.component.TooltipBox
 import org.meshtastic.core.ui.icon.Icon
@@ -324,7 +325,7 @@ private fun FeatureRow(node: Node, feature: TelemetricFeature, hasLogs: Boolean,
             },
         )
 
-        if (showContent) {
+        ExpandMotion(visible = showContent) {
             Column(modifier = Modifier.padding(start = 56.dp, end = 20.dp, bottom = 12.dp)) {
                 feature.content.invoke(node, onAction)
             }

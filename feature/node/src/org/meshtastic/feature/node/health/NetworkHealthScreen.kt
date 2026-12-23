@@ -58,6 +58,7 @@ import kotlinx.coroutines.launch
 import org.meshtastic.core.common.util.MetricFormatter
 import org.meshtastic.core.common.util.NumberFormatter
 import org.meshtastic.core.navigation.TopLevelDestination
+import org.meshtastic.core.ui.component.FadeMotion
 import org.meshtastic.core.ui.component.FloatingBarUnderlap
 import org.meshtastic.core.ui.component.FullScreenLoading
 import org.meshtastic.core.ui.component.LocalFloatingBarInset
@@ -284,7 +285,7 @@ fun NetworkHealthScreen(
                         )
                     }
                 }
-                if (!uiState.isLoaded) FullScreenLoading()
+                FadeMotion(visible = !uiState.isLoaded) { FullScreenLoading() }
             }
         }
     }

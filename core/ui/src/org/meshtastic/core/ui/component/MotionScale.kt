@@ -33,6 +33,7 @@ import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.lazy.LazyItemScope
 import androidx.compose.runtime.Composable
@@ -50,6 +51,7 @@ import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.launch
 import org.meshtastic.core.model.UiOptions
@@ -195,7 +197,12 @@ fun rememberAnimatedFloat(target: Float): Float {
  * scale; at once when that is off. The children are stacked in a column.
  */
 @Composable
-fun ExpandMotion(visible: Boolean, modifier: Modifier = Modifier, content: @Composable () -> Unit) {
+fun ExpandMotion(
+    visible: Boolean,
+    modifier: Modifier = Modifier,
+    spacing: Dp = 0.dp,
+    content: @Composable () -> Unit,
+) {
     val ms = rememberMotionMillis(MOTION_APPEAR_MS, UiOptions.POP_MOTION_SCALE)
     AnimatedVisibility(
         visible = visible,
@@ -208,8 +215,25 @@ fun ExpandMotion(visible: Boolean, modifier: Modifier = Modifier, content: @Comp
         },
         exit = if (ms <= 0) ExitTransition.None else shrinkVertically(tween(ms, easing = Decelerate)) + fadeOut(tween(ms, easing = Decelerate)),
     ) {
-        Column { content() }
+        Column(verticalArrangement = Arrangement.spacedBy(spacing)) { content() }
     }
+}
+
+/** [ExpandMotion] for a part that shows a [value]: while it closes, it still shows the last one. */
+@Composable
+fun <T : Any> ExpandMotion(
+    value: T?,
+    modifier: Modifier = Modifier,
+    spacing: Dp = 0.dp,
+    content: @Composable (T) -> Unit,
+) {
+    val last = remember { LastValue<T>() }
+    if (value != null) last.value = value
+    ExpandMotion(visible = value != null, modifier = modifier, spacing = spacing) { last.value?.let { content(it) } }
+}
+
+private class LastValue<T> {
+    var value: T? = null
 }
 
 /**

@@ -82,6 +82,7 @@ import org.meshtastic.core.resources.track_snr_colors
 import org.meshtastic.core.ui.component.AlertDialog
 import org.meshtastic.core.ui.component.Button
 import org.meshtastic.core.ui.component.Card
+import org.meshtastic.core.ui.component.ExpandMotion
 import org.meshtastic.core.ui.component.InfoButton
 import org.meshtastic.core.ui.component.LocalFloatingBarInset
 import org.meshtastic.core.ui.component.MeshtasticResourceDialog
@@ -289,7 +290,7 @@ private fun TrackIconLegend(showHud: Boolean, showSnr: Boolean) {
                     Text(stringResource(if (expanded) Res.string.track_legend_hide else Res.string.track_legend_show))
                 }
             }
-            if (expanded) {
+            ExpandMotion(visible = expanded) {
                 if (showHud) LegendRow(MeshtasticIcons.CenterFocusStrong, Res.string.track_legend_hud)
                 if (showSnr) {
                     LegendRow(MeshtasticIcons.Snr, Res.string.track_legend_snr)

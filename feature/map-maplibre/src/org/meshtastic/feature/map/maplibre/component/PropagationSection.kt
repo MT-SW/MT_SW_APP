@@ -75,6 +75,7 @@ import org.meshtastic.core.resources.propagation_source
 import org.meshtastic.core.resources.propagation_title
 import org.meshtastic.core.resources.propagation_update_all
 import org.meshtastic.core.ui.component.Checkbox
+import org.meshtastic.core.ui.component.ExpandMotion
 import org.meshtastic.core.ui.component.FilterChip
 import org.meshtastic.core.ui.component.OutlinedButton
 import org.meshtastic.core.ui.component.ProgressSpinner
@@ -264,7 +265,7 @@ internal fun PropagationSection(
                 Text(stringResource(Res.string.propagation_update_all))
             }
         }
-        if (state.loading) {
+        ExpandMotion(visible = state.loading) {
             Row(
                 modifier = Modifier.padding(horizontal = 16.dp),
                 verticalAlignment = Alignment.CenterVertically,

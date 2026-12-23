@@ -83,6 +83,7 @@ import org.meshtastic.core.resources.planner_unit_km
 import org.meshtastic.core.resources.planner_unit_m
 import org.meshtastic.core.resources.planner_yes
 import org.meshtastic.core.ui.component.Card
+import org.meshtastic.core.ui.component.ExpandMotion
 import org.meshtastic.core.ui.component.IndeterminateProgressLine
 import org.meshtastic.core.ui.theme.StatusColors.StatusGreen
 import org.meshtastic.core.ui.theme.StatusColors.StatusOrange
@@ -100,7 +101,7 @@ private const val RECOMMENDED_FRESNEL_RATIO = 0.6
 internal fun ResultSection(state: PlannerUiState) {
     PlannerCard(title = stringResource(Res.string.planner_section_result), info = PlannerInfoTopic.LINK_RESULT) {
         state.error?.let { PlannerNotice(text = errorText(it), isError = true) }
-        if (state.computing) IndeterminateProgressLine(modifier = Modifier.fillMaxWidth())
+        ExpandMotion(visible = state.computing) { IndeterminateProgressLine(modifier = Modifier.fillMaxWidth()) }
         if (!state.isLinkReady) {
             PlannerNotice(text = stringResource(Res.string.planner_result_need_points))
             PlannerSide.entries.forEach { side ->

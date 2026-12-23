@@ -84,6 +84,7 @@ import org.meshtastic.core.resources.planner_unit_dbi
 import org.meshtastic.core.resources.planner_unit_km
 import org.meshtastic.core.resources.planner_unit_m
 import org.meshtastic.core.ui.component.Button
+import org.meshtastic.core.ui.component.ExpandMotion
 import org.meshtastic.core.ui.component.OutlinedButton
 import org.meshtastic.core.ui.component.ProgressLine
 import org.meshtastic.core.ui.component.SegmentedButton
@@ -219,7 +220,7 @@ internal fun CoverageSection(
                 }
             }
         }
-        if (state.coverageComputing) {
+        ExpandMotion(visible = state.coverageComputing, spacing = 10.dp) {
             ProgressLine(progress = state.coverageProgress, modifier = Modifier.fillMaxWidth())
             state.clutterProgress?.let { p ->
                 Text(

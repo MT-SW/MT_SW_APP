@@ -67,6 +67,7 @@ import org.jetbrains.compose.resources.stringResource
 import org.meshtastic.core.common.util.MetricFormatter
 import org.meshtastic.core.common.util.NumberFormatter
 import org.meshtastic.core.ui.component.Card
+import org.meshtastic.core.ui.component.FadeMotion
 import org.meshtastic.core.ui.component.FilterChip
 import org.meshtastic.core.ui.component.FloatingBarUnderlap
 import org.meshtastic.core.ui.component.FullScreenLoading
@@ -215,7 +216,7 @@ fun NodeMetricDetailScreen(
                 }
             }
             // Over the whole screen, not over the charts: the charts can reach far below the visible part.
-            if (uiState.isRefreshing) {
+            FadeMotion(visible = uiState.isRefreshing) {
                 LoadingIndicator(modifier = Modifier.fillMaxSize().padding(contentPadding))
             }
         }

@@ -137,6 +137,7 @@ import org.meshtastic.core.resources.short_name
 import org.meshtastic.core.ui.component.AlertDialog
 import org.meshtastic.core.ui.component.Button
 import org.meshtastic.core.ui.component.Card
+import org.meshtastic.core.ui.component.ExpandMotion
 import org.meshtastic.core.ui.component.InfoButton
 import org.meshtastic.core.ui.component.InputFieldShape
 import org.meshtastic.core.ui.component.NodeChip
@@ -677,7 +678,7 @@ internal fun RemoteNodeManagementPanel(
         ) {
             Text(stringResource(Res.string.remote_pick_from_list))
         }
-        if (selected.isNotEmpty()) {
+        ExpandMotion(visible = selected.isNotEmpty()) {
             Row(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                 verticalAlignment = Alignment.CenterVertically,

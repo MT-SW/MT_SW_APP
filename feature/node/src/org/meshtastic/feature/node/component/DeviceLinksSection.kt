@@ -16,7 +16,6 @@
  */
 package org.meshtastic.feature.node.component
 
-import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -51,6 +50,7 @@ import org.meshtastic.core.resources.device_links_affiliate_disclosure
 import org.meshtastic.core.resources.device_links_i_want_one
 import org.meshtastic.core.resources.device_links_open_in_browser
 import org.meshtastic.core.resources.expanded
+import org.meshtastic.core.ui.component.ExpandMotion
 import org.meshtastic.core.ui.component.StyledCard
 import org.meshtastic.core.ui.icon.ExpandLess
 import org.meshtastic.core.ui.icon.ExpandMore
@@ -75,7 +75,7 @@ fun DeviceLinksSection(links: List<DeviceLink>, modifier: Modifier = Modifier) {
         baseColor = colorScheme.surfaceContainerHigh,
         shape = MaterialTheme.shapes.extraLarge,
     ) {
-        Column(modifier = Modifier.padding(vertical = 16.dp).animateContentSize()) {
+        Column(modifier = Modifier.padding(vertical = 16.dp)) {
             Row(
                 modifier =
                 Modifier.fillMaxWidth()
@@ -96,7 +96,7 @@ fun DeviceLinksSection(links: List<DeviceLink>, modifier: Modifier = Modifier) {
                     tint = colorScheme.primary,
                 )
             }
-            if (expanded) {
+            ExpandMotion(visible = expanded) {
                 // The disclosure sits above the links it covers.
                 Text(
                     text = stringResource(Res.string.device_links_affiliate_disclosure),
