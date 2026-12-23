@@ -1,5 +1,6 @@
 # 6 | Vèsyon v6 (2.8.6)
 ## new | Nouvo fonksyon
+- **Bouton agoch pou moun ki sèvi ak men goch.** Fonksyon MT_SW → Aparans → « Bouton yo agoch » deplase bouton yo sou bò goch la.
 - **Voye pita.** Mesaj la tann sou aparèy sa a epi li soti lè radyo a tande moun nan ankò epi li pa make absan (nan yon kanal: sèlman nan yon lè), oswa nan lè ou chwazi a. App la dwe ap mache epi konekte ak radyo a; sinon li soti pita. Ou ka anile li anlè bwat ekriti a. Li pa nan sovgad yo.
 - **Eseye ankò otomatik.** Apre yon erè app la tann 2 pake nan rezo a epi voye yon fwa; apre lòt echèk li tann 5, 10 epi apre sa toujou 15. Siksè retounen nan 2. Yon mesaj alafwa, sèlman 24 èdtan ki sot pase yo. Si se konfimasyon an sèlman ki pèdi, moun nan ka resevwa l de fwa.
 - **Widget aplikasyon orijinal la retounen (Android, iPhone/iPad).** Estatistik lokal, Swiv yon nœud, Telemetri.
@@ -24,6 +25,10 @@
 - **Avètisman mòd transparan.** Lè aparèy la sèlman voye siyal kri bay yon lòt pwogram, aplikasyon an avèti, sispann voye epi kite ou etenn mòd sa a.
 - **Kadna louvri wouj nan konvèsasyon an.** Repons ki chifre ak kle kanal la rete nan menm konvèsasyon prive a e make.
 ## better | Amelyorasyon
+- **Kat fonse nan tèm fonse a.** Jiskaske ou chwazi yon kat nan lis la, kat la fonse nan tèm fonse a; « OpenStreetMap – Kat ki pi fonse » se nan lis la tou.
+- **Ekran ki pi dous.** Kat la parèt tou dousman, lis chwa yo louvri anba bouton yo, epi mesaj ak onglè yo deplase san sote.
+- **Vèsyon navigatè a.** Li chaje pi vit, li gen yon jounal pou telechaje ak fonksyon ki te manke, tankou sirèn SOS la, foto kamera wèb la ak etikèt yo.
+- **Televizyon.** Jwèt yo, alam SOS la, deplasman kat la ak ekran radyo a mache ak telekomand lan.
 - **Vitès defilman lis yo.** Ki vitès lis nœud yo oswa konvèsasyon yo tounen anwo lè ou peze onglè li ankò. Adwat pi dousman, agòch pi vit; nan bout goch la lis la sote touswit. Depi lwen, lis la sote pi pre anvan, epi li glise rès chemen an.
 - **Kat.** OpenStreetMap pi klè sou ekran dans; sou iPhone ak iPad kat la tounen san tann.
 - **Randone: bouton « Montre sou kat la » anba graf yo.** Lè ou tape sou yon graf, bouton an make wout la nan moman sa a; tape sou make a retire li.
@@ -104,6 +109,7 @@
 - Nouvo modèl pou telechaje: Bielik 11B v3.2, Qwen4 35B A3B. Si ou gen ansyen yo (Bielik 11B v3, Qwen 3.6), ou ka kontinye sèvi ak yo.
 - Lis ne ak mesaj: aparèy ki transmèt pake a parèt kòm yon ti plak nan koulè pa li ak yon ti non kout, olye tèks òdinè.
 ## fix | Bug ki fikse
+- Vèsyon navigatè a: Safari 27.2 pa montre yon paj vid ankò, similasyon lyen an ak panorama a chaje tèren an ankò, e yon ti erè USB pa koupe koneksyon an ankò.
 - Bouton Kat la toujou retounen nan vi tout rezo a, menm apre w deplase kat la e apre w retounen nan aplikasyon an apre li te nan background.
 - Si w tape ankò sou tab ne yo, sa efase tou tèks ki nan chan rechèch la, pa sèlman lis la.
 - Log: lè w tape sou kat la, li anrejistre plas sou ekran an, pa sou kat la, e mesaj kout yo parèt san kontni.

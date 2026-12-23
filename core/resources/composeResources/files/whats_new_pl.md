@@ -1,5 +1,6 @@
 # 6 | Wersja v6 (2.8.6)
 ## new | Nowe funkcje
+- **Przyciski po lewej dla leworęcznych.** Funkcje MT_SW → Wygląd → „Przyciski po lewej” przenosi przyciski na lewą stronę.
 - **Wyślij później (wszystkie wersje).** Przy pisaniu obok „Przetłumacz” jest przycisk z zegarem „Zaplanuj”: wyślij o wybranym dniu i godzinie, a w rozmowie z jedną osobą także „Gdy będzie dostępny”. Czekające wiadomości widać nad polem i można je anulować.
 - **Automatyczne ponawianie (rozmowy i kanały).** Włączasz w menu ⋮ rozmowy albo w Funkcje MT_SW. Nieudana wiadomość z ostatnich 24 godzin idzie ponownie po 2 odebranych z sieci pakietach, po kolejnych błędach po 5, 10, a dalej zawsze 15.
 - **Widżety z oryginału wróciły (Android, iPhone/iPad).** Statystyki lokalne, Śledzenie węzła, Telemetria.
@@ -24,6 +25,10 @@
 - **Ostrzeżenie o trybie przezroczystym.** Gdy urządzenie tylko przekazuje surowe sygnały do innego programu, aplikacja ostrzega, wstrzymuje wysyłanie i pozwala wyłączyć ten tryb.
 - **Czerwona otwarta kłódka w rozmowie.** Odpowiedź zaszyfrowana kluczem kanału zostaje w tej samej rozmowie prywatnej i jest oznaczona.
 ## better | Ulepszenia
+- **Ciemna mapa przy ciemnym motywie.** Dopóki nie wybierzesz mapy z listy, przy ciemnym motywie mapa jest ciemna; „OpenStreetMap – ciemna” jest też na liście.
+- **Płynniejszy ekran.** Mapa wyłania się łagodnie, listy wyboru rozwijają się spod przycisku, a wiadomości i zakładki przesuwają się bez szarpnięć.
+- **Wersja w przeglądarce.** Szybciej się ładuje, ma dziennik do pobrania i brakujące dotąd funkcje, m.in. syrenę SOS, zdjęcie z kamerki i etykiety.
+- **Telewizor.** Gry, alarm SOS, przesuwanie mapy i ekran radia obsłużysz pilotem.
 - **Spokojniejsze przewijanie list.** Ponowne naciśnięcie zakładki węzłów lub wiadomości przewija listę na górę spokojnie; szybkość ustawisz suwakiem „Szybkość przewijania list” w Funkcje MT_SW → Wygląd.
 - **Mapa.** Ostrzejsza OpenStreetMap na gęstych ekranach (jasna i ciemna); na iPhonie i iPadzie powrót na mapę bez czekania.
 - **Wędrówki: „Pokaż na mapie” pod wykresami.** Po dotknięciu wykresu przycisk stawia na trasie znacznik w tej chwili; dotknięcie znacznika go usuwa.
@@ -104,6 +109,7 @@
 - **Nowsze modele AI (wszystkie wersje).** Nowe modele do pobrania: Bielik 11B v3.2, Qwen4 35B A3B. Kto ma poprzednie (Bielik 11B v3, Qwen 3.6), może z nich dalej korzystać.
 - Lista węzłów i wiadomości: urządzenie, które przekazało pakiet, jest pokazane jako mała plakietka w swoim kolorze z krótką nazwą, zamiast zwykłego tekstu.
 ## fix | Naprawione błędy
+- Wersja w przeglądarce: Safari 27.2 nie pokazuje już pustej strony, symulacja łącza i panorama znów pobierają teren, a chwilowy błąd USB nie zrywa połączenia.
 - Przycisk Mapy zawsze wraca do widoku całej sieci, także po przesunięciu mapy i po powrocie do aplikacji z tła.
 - Ponowne dotknięcie zakładki węzłów czyści też tekst w polu wyszukiwania, nie tylko listę.
 - Log: dotknięcie mapy zapisuje miejsce na ekranie, a nie na mapie, a krótkie komunikaty bez treści.

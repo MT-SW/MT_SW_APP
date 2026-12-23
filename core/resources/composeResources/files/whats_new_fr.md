@@ -1,5 +1,6 @@
 # 6 | Version v6 (2.8.6)
 ## new | Nouvelles fonctionnalités
+- **Boutons à gauche pour les gauchers.** Fonctions MT_SW → Style → « Boutons à gauche » déplace les boutons du côté gauche.
 - **Envoyer plus tard.** Le message attend sur cet appareil et part quand la radio réentend la personne et qu'elle n'est pas marquée absente (dans un canal : seulement à une heure), ou à l'heure choisie. L'application doit fonctionner et être connectée à la radio ; sinon il part plus tard. On peut l'annuler au-dessus du champ de saisie. Il n'est pas dans les sauvegardes.
 - **Renvoi automatique.** Après une erreur, l'application attend 2 paquets du réseau et envoie une fois ; après d'autres échecs elle en attend 5, 10 puis toujours 15. Une réussite revient à 2. Un message à la fois, des dernières 24 heures seulement. Si seule la confirmation s'est perdue, le destinataire peut le recevoir deux fois.
 - **Les widgets de l’application d’origine sont de retour (Android, iPhone/iPad).** Statistiques locales, Suivi de nœud, Télémétrie.
@@ -24,6 +25,10 @@
 - **Avertissement du mode transparent.** Lorsque l'appareil ne fait que transmettre les signaux bruts à un autre programme, l'application avertit, suspend l'envoi et permet de désactiver ce mode.
 - **Cadenas ouvert rouge dans la conversation.** Une réponse chiffrée avec la clé du canal reste dans la même conversation privée et est signalée.
 ## better | Améliorations
+- **Carte sombre avec le thème sombre.** Tant qu’on ne choisit pas de carte dans la liste, la carte est sombre avec le thème sombre ; « OpenStreetMap – Carte plus sombre » figure aussi dans la liste.
+- **Écran plus fluide.** La carte apparaît en douceur, les listes de choix se déploient depuis leur bouton, et les messages et onglets se déplacent sans à-coups.
+- **Version navigateur.** Elle se charge plus vite, dispose d’un journal à télécharger et des fonctions qui lui manquaient, comme la sirène SOS, les photos de la webcam et les étiquettes.
+- **Téléviseur.** Les jeux, l’alarme SOS, le déplacement de la carte et l’écran radio fonctionnent avec la télécommande.
 - **Vitesse de défilement des listes.** La rapidité avec laquelle la liste des nœuds ou des discussions revient en haut quand vous appuyez de nouveau sur son onglet. Vers la droite, plus lent et calme ; vers la gauche, plus rapide ; tout à gauche, la liste y saute aussitôt. De loin, elle se rapproche d’abord puis glisse en douceur.
 - **Carte.** OpenStreetMap plus nette sur les écrans denses ; sur iPhone et iPad la carte revient sans attente.
 - **Randonnées : bouton « Afficher sur la carte » sous les graphiques.** Après un appui sur un graphique, le bouton place un repère sur le parcours à cet instant ; un appui sur le repère le supprime.
@@ -104,6 +109,7 @@
 - Nouveaux modèles à télécharger : Bielik 11B v3.2, Qwen4 35B A3B. Ceux qui ont les précédents (Bielik 11B v3, Qwen 3.6) peuvent continuer à les utiliser.
 - Liste des nœuds et messages : l’appareil qui a relayé un paquet s’affiche sous forme de petite pastille de sa couleur avec son nom court, au lieu d’un simple texte.
 ## fix | Bogues corrigés
+- Version navigateur : Safari 27.2 n’affiche plus de page blanche, la simulation de liaison et le panorama rechargent à nouveau le relief, et une brève erreur USB ne coupe plus la connexion.
 - Le bouton Carte revient toujours à la vue de tout le réseau, même après avoir déplacé la carte et au retour de l'arrière-plan.
 - Un nouvel appui sur l'onglet des nœuds efface aussi le texte du champ de recherche, pas seulement le filtre de la liste.
 - Journal : un appui sur la carte enregistre l'endroit à l'écran, pas sur la carte, et les messages brefs sans leur texte.

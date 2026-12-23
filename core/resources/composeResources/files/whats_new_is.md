@@ -1,5 +1,6 @@
 # 6 | Útgáfa v6 (2.8.6)
 ## new | Nýir eiginleikar
+- **Hnappar vinstra megin fyrir örvhenta.** MT_SW eiginleikar → Útlit → „Hnappar vinstra megin“ færir hnappana yfir á vinstri hlið.
 - **Senda síðar.** Skilaboðin bíða í þessu tæki og fara þegar talstöðin heyrir aftur í viðkomandi og hann er ekki merktur fjarverandi (í rás: aðeins á ákveðnum tíma), eða á völdum tíma. Forritið þarf að vera í gangi og tengt talstöðinni; annars fara þau síðar. Hætta má við fyrir ofan innsláttarreitinn. Þau eru ekki í afritum.
 - **Sjálfvirk endursending.** Eftir villu bíður forritið eftir 2 pökkum af netinu og sendir einu sinni; eftir fleiri mistök bíður það eftir 5, 10 og síðan alltaf 15 pökkum. Árangur fer aftur í 2. Ein skilaboð í einu, aðeins frá síðustu 24 klukkustundum. Hafi aðeins staðfestingin týnst getur viðtakandinn fengið þau tvisvar.
 - **Græjur upprunalega forritsins eru komnar aftur (Android, iPhone/iPad).** Staðbundin tölfræði, Hnútavöktun, Fjarmælingar.
@@ -24,6 +25,10 @@
 - **Viðvörun um gegnsæja ham.** Þegar tækið sendir aðeins hrá merki til annars forrits varar forritið við, stöðvar sendingu og leyfir að slökkva á þessum ham.
 - **Rauður opinn lás í samtali.** Svar dulkóðað með rásarlykli helst í sama einkasamtali og er merkt.
 ## better | Endurbætur
+- **Dökkt kort í dökku þema.** Þangað til þú velur kort af listanum er kortið dökkt í dökku þema; „OpenStreetMap – Dekkra kort“ er líka á listanum.
+- **Mjúkari skjár.** Kortið birtist hægt og rólega, vallistar opnast undan hnappinum sínum, og skilaboð og flipar hreyfast án hnykkja.
+- **Vafraútgáfa.** Hleðst hraðar, hefur skrá sem hægt er að sækja og þá eiginleika sem vantaði, t.d. SOS-sírenu, myndir úr vefmyndavél og merkimiða.
+- **Sjónvarp.** Leikir, SOS-viðvörun, kortahreyfing og útvarpsskjárinn virka með fjarstýringunni.
 - **Skrunhraði lista.** Hversu hratt listinn yfir hnúta eða samtöl fer aftur efst þegar þú ýtir aftur á flipann. Til hægri hægar og rólegar, til vinstri hraðar; lengst til vinstri stekkur listinn strax. Úr fjarlægð stekkur hann fyrst nær og rennur svo mjúklega restina.
 - **Kort.** Skarpara OpenStreetMap á þéttum skjám; á iPhone og iPad birtist kortið aftur án biðar.
 - **Gönguferðir: hnappurinn „Sýna á korti“ undir gröfunum.** Þegar smellt er á graf setur hnappurinn merki á leiðina á þeirri stundu; smellt á merkið fjarlægir það.
@@ -104,6 +109,7 @@
 - Ný líkön til niðurhals: Bielik 11B v3.2, Qwen4 35B A3B. Þau sem eiga fyrri líkönin (Bielik 11B v3, Qwen 3.6) geta notað þau áfram.
 - Listi yfir hnúta og skilaboð: tækið sem sendi pakkann er sýnt sem lítill merkimiði í sínum lit með stuttu heiti, í stað venjulegs texta.
 ## fix | Lagfærðar villur
+- Vafraútgáfa: Safari 27.2 sýnir ekki lengur autt síðu, tengingarhermun og víðmynd sækja landslagið aftur, og stutt USB-villa slítur ekki lengur tenginguna.
 - Hnappurinn Kort fer alltaf aftur á yfirlit yfir allt netið, líka eftir að kortinu hefur verið hreyft og eftir að þú kemur aftur í forritið úr bakgrunni.
 - Ef þú snertir flipann hnúta aftur hreinsast líka texti í leitarreitnum, ekki bara listinn.
 - Atburðaskrá: snerting á kortið skráir staðinn á skjánum, ekki á kortinu, og stuttar tilkynningar eru skráðar án efnis.

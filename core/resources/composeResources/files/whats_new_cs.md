@@ -1,5 +1,6 @@
 # 6 | Verze v6 (2.8.6)
 ## new | Nové funkce
+- **Tlačítka vlevo pro leváky.** Funkce MT_SW → Vzhled → „Tlačítka vlevo“ přesune tlačítka na levou stranu.
 - **Odeslat později.** Zpráva čeká v tomto zařízení a odejde, až rádio člověka znovu uslyší a nebude označen jako nepřítomný (v kanálu: jen v daný čas), nebo ve zvolený čas. Aplikace musí běžet a být připojená k rádiu; jinak odejde později. Zrušit ji lze nad polem pro psaní. Není v zálohách.
 - **Automatické opakování.** Po chybě aplikace čeká na 2 pakety ze sítě a pošle jednou; po dalších neúspěších čeká na 5, 10 a potom vždy na 15 paketů. Úspěch vrací na 2. Zprávy po jedné, jen za posledních 24 hodin. Ztratilo-li se jen potvrzení, příjemce ji může dostat dvakrát.
 - **Widgety z původní aplikace jsou zpět (Android, iPhone/iPad).** Místní statistiky, Sledování uzlu, Telemetrie.
@@ -24,6 +25,10 @@
 - **Varování o průhledném režimu.** Když zařízení jen předává surové signály jinému programu, aplikace upozorní, pozastaví odesílání a umožní tento režim vypnout.
 - **Červený otevřený zámek v konverzaci.** Odpověď zašifrovaná klíčem kanálu zůstane v téže soukromé konverzaci a je označena.
 ## better | Vylepšení
+- **Tmavá mapa při tmavém motivu.** Dokud nevyberete mapu ze seznamu, je mapa při tmavém motivu tmavá; „OpenStreetMap – Tmavší mapa“ je v seznamu také.
+- **Plynulejší obrazovka.** Mapa se jemně objevuje, seznamy výběru se rozbalují zpod svého tlačítka a zprávy a karty se posouvají bez poskakování.
+- **Verze pro prohlížeč.** Načítá se rychleji, má log ke stažení a funkce, které dříve chyběly, například sirénu SOS, fotky z webkamery a štítky.
+- **Televize.** Hry, poplach SOS, posun mapy a obrazovka rádia fungují s dálkovým ovladačem.
 - **Rychlost posouvání seznamů.** Jak rychle se seznam uzlů nebo konverzací vrátí nahoru po dalším stisknutí jeho karty. Doprava pomaleji a klidněji, doleva rychleji; na levém konci seznam skočí hned. Z velké dálky nejprve přeskočí blíž a zbytek cesty plynule dojede.
 - **Mapa.** Ostřejší OpenStreetMap na jemných displejích; na iPhonu a iPadu se mapa vrací bez čekání.
 - **Výlety: tlačítko „Zobrazit na mapě“ pod grafy.** Po dotyku grafu tlačítko označí na trase značku v tu chvíli; dotyk značky ji odstraní.
@@ -104,6 +109,7 @@
 - Nové modely ke stažení: Bielik 11B v3.2, Qwen4 35B A3B. Kdo má předchozí (Bielik 11B v3, Qwen 3.6), může je dál používat.
 - Seznam uzlů a zprávy: zařízení, které paket přeposlalo, je zobrazeno jako malá plaketa ve své barvě s krátkým názvem místo obyčejného textu.
 ## fix | Opravené chyby
+- Verze pro prohlížeč: Safari 27.2 už nezobrazuje prázdnou stránku, simulace spojení a panorama znovu načítají terén a krátká chyba USB už nepřeruší připojení.
 - Tlačítko Mapa se vždy vrátí na pohled na celou síť, i po posunutí mapy a po návratu do aplikace z pozadí.
 - Opětovné klepnutí na kartu uzlů vymaže i text ve vyhledávacím poli, nejen seznam.
 - Protokol: klepnutí na mapu zapisuje místo na obrazovce, ne na mapě, a krátká hlášení bez textu.

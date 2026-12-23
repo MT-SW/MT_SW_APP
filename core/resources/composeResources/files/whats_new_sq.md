@@ -1,5 +1,6 @@
 # 6 | Versioni v6 (2.8.6)
 ## new | Veçori të reja
+- **Butonat në të majtë për mëngjarashët.** Veçoritë MT_SW → Pamja → «Butonat majtas» i zhvendos butonat në anën e majtë.
 - **Dërgo më vonë.** Mesazhi pret në këtë pajisje dhe niset kur radioja e dëgjon sërish personin dhe ai nuk shënohet si mungues (në kanal: vetëm në një orë), ose në orën e zgjedhur. Aplikacioni duhet të punojë dhe të jetë i lidhur me radion; përndryshe niset më vonë. Mund të anulohet mbi fushën e shkrimit. Nuk përfshihet në kopjet rezervë.
 - **Riprovim automatik.** Pas një gabimi aplikacioni pret 2 paketa nga rrjeti dhe dërgon një herë; pas dështimeve të tjera pret 5, 10 dhe më pas gjithmonë 15. Suksesi kthehet te 2. Një mesazh në herë, vetëm të 24 orëve të fundit. Nëse humbi vetëm konfirmimi, marrësi mund ta marrë dy herë.
 - **Widget-et e aplikacionit origjinal u kthyen (Android, iPhone/iPad).** Statistikat lokale, Ndjekja e nyjës, Telemetria.
@@ -24,6 +25,10 @@
 - **Paralajmërim për modalitetin transparent.** Kur pajisja vetëm përcjell sinjale të papërpunuara te një program tjetër, aplikacioni paralajmëron, ndalon dërgimin dhe të lejon ta çaktivizosh këtë modalitet.
 - **Kyçi i kuq i hapur në bisedë.** Përgjigjja e enkriptuar me çelësin e kanalit mbetet në të njëjtën bisedë private dhe është e shënuar.
 ## better | Përmirësime
+- **Hartë e errët me temë të errët.** Derisa të zgjidhni një hartë nga lista, me temë të errët harta është e errët; «OpenStreetMap – Hartë më e errët» është gjithashtu në listë.
+- **Ekran më i qetë.** Harta shfaqet butë, listat e zgjedhjes hapen nga poshtë butonit të tyre, dhe mesazhet dhe skedat lëvizin pa tronditje.
+- **Versioni për shfletuesin.** Ngarkohet më shpejt, ka një regjistër për shkarkim dhe veçoritë që i mungonin, si sirena SOS, fotot nga kamera e internetit dhe etiketat.
+- **Televizori.** Lojërat, alarmi SOS, lëvizja e hartës dhe ekrani i radios funksionojnë me telekomandën.
 - **Shpejtësia e rrëshqitjes së listave.** Sa shpejt kthehet në krye lista e nyjeve ose e bisedave kur shtypni sërish skedën e saj. Djathtas më ngadalë dhe më qetë, majtas më shpejt; në skajin e majtë lista kërcen menjëherë. Nga larg, lista fillimisht afrohet dhe pastaj rrëshqet butë pjesën tjetër.
 - **Harta.** OpenStreetMap më e qartë në ekrane të dendura; në iPhone dhe iPad harta kthehet pa pritje.
 - **Shëtitjet: butoni „Shfaq në hartë“ nën grafikët.** Me prekjen e një grafiku, butoni vendos një shenjë në rrugë për atë moment; prekja e shenjës e heq atë.
@@ -104,6 +109,7 @@
 - Modele të reja për shkarkim: Bielik 11B v3.2, Qwen4 35B A3B. Kush i ka të mëparshmet (Bielik 11B v3, Qwen 3.6), mund t'i përdorë ende.
 - Lista e nyjeve dhe mesazheve: pajisja që e ka përcjellë paketën shfaqet si plakëtë e vogël në ngjyrën e vet me emër të shkurtër, në vend të tekstit të zakonshëm.
 ## fix | Gabimet e korrigjuara
+- Versioni për shfletuesin: Safari 27.2 nuk shfaq më faqe bosh, simulimi i lidhjes dhe panorama ngarkojnë sërish terrenin, dhe një gabim i shkurtër USB nuk e ndërpret më lidhjen.
 - Butoni i Hartës kthehet gjithmonë te pamja e të gjithë rrjetit, edhe pasi harta është lëvizur dhe pasi ktheheni në aplikacion nga sfondi.
 - Prekja e përsëritur e skedës së nyjeve pastron edhe tekstin në fushën e kërkimit, jo vetëm listën.
 - Regjistri: prekja e hartës regjistron vendin në ekran, e jo në hartë, dhe mesazhet e shkurtra pa përmbajtje.

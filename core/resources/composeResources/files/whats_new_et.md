@@ -1,5 +1,6 @@
 # 6 | Versioon v6 (2.8.6)
 ## new | Uued funktsioonid
+- **Nupud vasakul vasakukäelistele.** MT_SW funktsioonid → Välimus → „Nupud vasakul“ viib nupud vasakule poole.
 - **Saada hiljem.** Sõnum ootab selles seadmes ja läheb teele, kui raadio inimest taas kuuleb ja ta pole märgitud eemalolevaks (kanalis: ainult kindlal ajal), või valitud ajal. Rakendus peab töötama ja olema raadioga ühendatud; muidu läheb hiljem. Tühistada saab sisestusvälja kohal. Varukoopiatesse ei lähe.
 - **Automaatne kordus.** Pärast viga ootab rakendus võrgust 2 paketti ja saadab korra; pärast järgmisi ebaõnnestumisi ootab 5, 10 ja siis alati 15 paketti. Õnnestumine viib tagasi 2 juurde. Üks sõnum korraga, ainult viimase 24 tunni omad. Kui kadus vaid kinnitus, võib saaja selle kaks korda saada.
 - **Algse rakenduse vidinad on tagasi (Android, iPhone/iPad).** Kohalik statistika, Sõlme jälgimine, Telemeetria.
@@ -24,6 +25,10 @@
 - **Läbipaistva režiimi hoiatus.** Kui seade ainult edastab toorsignaale teisele programmile, rakendus hoiatab, peatab saatmise ja lubab selle režiimi välja lülitada.
 - **Punane lahtine lukk vestluses.** Kanali võtmega krüpteeritud vastus jääb samasse privaatvestlusse ja on märgistatud.
 ## better | Täiustused
+- **Tume kaart tumedas teemas.** Kuni valid nimekirjast kaardi, on kaart tumedas teemas tume; „OpenStreetMap – Tumedam kaart“ on nimekirjas samuti.
+- **Sujuvam ekraan.** Kaart ilmub pehmelt, valikunimekirjad avanevad oma nupu alt ning sõnumid ja vahelehed liiguvad ilma hüpeteta.
+- **Brauseriversioon.** Laadib kiiremini, sellel on allalaaditav logi ning funktsioonid, mis puudusid, näiteks SOS-sireen, veebikaamera pildid ja sildid.
+- **Teler.** Mängud, SOS-alarm, kaardi liigutamine ja raadioekraan töötavad pulti kasutades.
 - **Loendite kerimiskiirus.** Kui kiiresti sõlmede või vestluste loend üles naaseb, kui vajutad uuesti selle vahekaardile. Paremale aeglasem ja rahulikum, vasakule kiirem; vasakus otsas hüppab loend kohe. Kaugelt hüppab loend kõigepealt lähemale ja libiseb ülejäänud tee sujuvalt.
 - **Kaart.** Teravam OpenStreetMap tihedatel ekraanidel; iPhone'is ja iPadis tuleb kaart tagasi ootamata.
 - **Matkad: nupp „Näita kaardil“ diagrammide all.** Diagrammi puudutamisel paneb nupp marsruudile selle hetke märgi; märgi puudutamine eemaldab selle.
@@ -104,6 +109,7 @@
 - Uued allalaaditavad mudelid: Bielik 11B v3.2, Qwen4 35B A3B. Kellel on eelmised (Bielik 11B v3, Qwen 3.6), saab neid edasi kasutada.
 - Sõlmede loend ja sõnumid: seade, mis edastas paketi, on näidatud väikese oma värvi märgina lühikese nimega tavalise teksti asemel.
 ## fix | Parandatud vead
+- Brauseriversioon: Safari 27.2 ei näita enam tühja lehte, lingi simulatsioon ja panoraam laadivad jälle maastiku ning lühike USB-viga ei katkesta enam ühendust.
 - Kaardi nupp naaseb alati kogu võrgu vaatesse, ka pärast kaardi nihutamist ja rakendusse taustalt naasmist.
 - Sõlmede sakile uuesti puudutamine tühjendab ka otsinguvälja teksti, mitte ainult loendit.
 - Logi: ekraanile puudutamine salvestab koha ekraanil, mitte kaardil, ja lühikesed teated ilma sisuta.

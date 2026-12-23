@@ -1,5 +1,6 @@
 # 6 | Versie v6 (2.8.6)
 ## new | Nieuwe functies
+- **Knoppen links voor linkshandigen.** Functies van MT_SW → Uiterlijk → «Knoppen links» verplaatst de knoppen naar de linkerkant.
 - **Later verzenden.** Het bericht wacht op dit apparaat en gaat uit zodra de radio die persoon weer hoort en die niet als afwezig staat (in een kanaal: alleen op een tijdstip), of op het gekozen tijdstip. De app moet draaien en met de radio verbonden zijn; anders gaat het later uit. Annuleren kan boven het invoerveld. Het zit niet in back-ups.
 - **Automatisch opnieuw.** Na een fout wacht de app op 2 pakketten uit het netwerk en verzendt één keer; na meer mislukkingen op 5, 10 en daarna altijd 15. Succes zet terug naar 2. Eén bericht tegelijk, alleen van de laatste 24 uur. Ging alleen de bevestiging verloren, dan kan het dubbel aankomen.
 - **De widgets van de originele app zijn terug (Android, iPhone/iPad).** Lokale statistieken, Node volgen, Telemetrie.
@@ -24,6 +25,10 @@
 - **Waarschuwing transparante modus.** Wanneer het apparaat alleen ruwe frames doorgeeft aan een ander programma, waarschuwt de app, houdt ze het verzenden tegen en kan de modus worden uitgeschakeld.
 - **Rood open slotje in een gesprek.** Een antwoord dat met een kanaalsleutel is versleuteld, blijft in hetzelfde directe gesprek en is gemarkeerd.
 ## better | Verbeteringen
+- **Donkere kaart bij donker thema.** Zolang je geen kaart uit de lijst kiest, is de kaart bij een donker thema donker; «OpenStreetMap – Donkerdere kaart» staat ook in de lijst.
+- **Soepeler scherm.** De kaart verschijnt rustig, keuzelijsten schuiven open onder hun knop, en berichten en tabbladen bewegen zonder haperingen.
+- **Browserversie.** Laadt sneller, heeft een log om te downloaden en de functies die ontbraken, zoals de SOS-sirene, webcamfoto’s en labels.
+- **Televisie.** Spelletjes, het SOS-alarm, het verschuiven van de kaart en het radioscherm werken met de afstandsbediening.
 - **Scrollsnelheid van lijsten.** Hoe snel de knooppunten- of chatlijst teruggaat naar boven als je nogmaals op het tabblad drukt. Naar rechts langzamer en rustiger, naar links sneller; helemaal links springt de lijst meteen. Van ver springt de lijst eerst dichterbij en glijdt dan de rest.
 - **Kaart.** Scherpere OpenStreetMap op fijne schermen; op iPhone en iPad is de kaart zonder wachten terug.
 - **Wandelingen: knop „Toon op kaart“ onder de grafieken.** Bij het aantikken van een grafiek zet de knop op de route een markering op dat moment; aantikken van de markering verwijdert die.
@@ -104,6 +109,7 @@
 - Nieuwe modellen om te downloaden: Bielik 11B v3.2, Qwen4 35B A3B. Wie de vorige heeft (Bielik 11B v3, Qwen 3.6), kan die blijven gebruiken.
 - Knooplijst en berichten: het apparaat dat een pakket doorgaf, wordt getoond als klein plaatje in zijn eigen kleur met de korte naam, in plaats van gewone tekst.
 ## fix | Opgeloste fouten
+- Browserversie: Safari 27.2 toont geen lege pagina meer, de linksimulatie en het panorama halen het terrein weer op, en een korte USB-fout verbreekt de verbinding niet meer.
 - De knop Kaart gaat altijd terug naar het overzicht van het hele netwerk, ook na het verschuiven van de kaart en na terugkeer uit de achtergrond.
 - Nogmaals op het tabblad met nodes tikken wist ook de tekst in het zoekveld, niet alleen het filter.
 - Logboek: een tik op de kaart bewaart de plek op het scherm, niet op de kaart, en korte meldingen zonder hun tekst.

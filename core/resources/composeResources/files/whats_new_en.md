@@ -1,5 +1,6 @@
 # 6 | Version v6 (2.8.6)
 ## new | New features
+- **Buttons on the left for the left-handed.** MT_SW features → Look → “Buttons on the left” moves the buttons to the left side.
 - **Send later (all versions).** While typing, a clock button “Schedule” sits beside “Translate”: send at a chosen day and hour, and in a direct chat also “When they are reachable”. Waiting messages are shown above the input and can be cancelled.
 - **Automatic retry (chats and channels).** Turn it on in the chat ⋮ menu or in MT_SW features. A failed message of the last 24 hours is sent again after 2 packets received from the mesh, after further failures after 5, 10 and then always 15.
 - **The widgets of the original app are back (Android, iPhone/iPad).** Local stats, Node tracker, Telemetry.
@@ -24,6 +25,10 @@
 - **Transparent mode warning.** When the device only passes raw frames to another program, the app warns, holds sending and can turn the mode off.
 - **Red open lock in a conversation.** A reply encrypted with a channel key stays in the same direct chat and is marked.
 ## better | Improvements
+- **Dark map in a dark theme.** Until you pick a map from the list, the map is dark in a dark theme; “OpenStreetMap – dark” is also on the list.
+- **A smoother screen.** The map fades in gently, choice lists unfold from under their button, and messages and tabs move without jumps.
+- **Browser version.** Loads faster, has a downloadable log and the functions it was missing, such as the SOS siren, webcam photos and labels.
+- **TV.** Games, the SOS alarm, moving the map and the radio screen work with the remote.
 - **Calmer list scrolling.** Pressing the node or message tab again takes the list back to the top calmly; set the speed with the “List scrolling speed” slider in MT_SW features → Look.
 - **Map.** Sharper OpenStreetMap on dense screens (light and dark); on iPhone and iPad the map comes back without waiting.
 - **Hikes: "Show on map" under the charts.** After touching a chart, the button marks that moment on the route; a tap on the mark removes it.
@@ -104,6 +109,7 @@
 - **Newer AI models (all versions).** New models to download: Bielik 11B v3.2, Qwen4 35B A3B. If you have the previous ones (Bielik 11B v3, Qwen 3.6), you can keep using them.
 - Node list and messages: the device that relayed a packet is shown as a small plate in its own colour with its short name, instead of plain text.
 ## fix | Fixed bugs
+- Browser version: Safari 27.2 no longer shows a blank page, the link simulation and panorama fetch terrain again, and a brief USB error no longer drops the connection.
 - The Map button always goes back to the view of the whole mesh, also after the map was moved and after the app returns from the background.
 - Tapping the nodes tab again also clears the text in the search field, not only the list.
 - Log: a tap on the map records the place on the screen, not on the map, and short messages are logged without their text.

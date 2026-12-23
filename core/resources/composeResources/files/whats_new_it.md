@@ -1,5 +1,6 @@
 # 6 | Versione v6 (2.8.6)
 ## new | Nuove funzioni
+- **Pulsanti a sinistra per i mancini.** Funzioni MT_SW → Aspetto → «Pulsanti a sinistra» sposta i pulsanti sul lato sinistro.
 - **Invia più tardi.** Il messaggio aspetta su questo dispositivo e parte quando la radio risente la persona e non risulta assente (in un canale: solo a un orario), oppure all'ora scelta. L'app deve essere in esecuzione e collegata alla radio; altrimenti parte più tardi. Si può annullare sopra il campo di testo. Non è nei backup.
 - **Ritenta automaticamente.** Dopo un errore l'app aspetta 2 pacchetti dalla rete e invia una volta; dopo altri fallimenti ne aspetta 5, 10 e poi sempre 15. Un successo riporta a 2. Un messaggio alla volta, solo delle ultime 24 ore. Se si è persa solo la conferma, il destinatario può riceverlo due volte.
 - **Tornano i widget dell’app originale (Android, iPhone/iPad).** Statistiche locali, Monitoraggio nodo, Telemetria.
@@ -24,6 +25,10 @@
 - **Avviso sulla modalità trasparente.** Quando il dispositivo si limita a inoltrare segnali grezzi a un altro programma, l'app avvisa, sospende l'invio e permette di disattivare questa modalità.
 - **Lucchetto aperto rosso nella conversazione.** La risposta cifrata con la chiave del canale resta nella stessa conversazione privata ed è contrassegnata.
 ## better | Miglioramenti
+- **Mappa scura con tema scuro.** Finché non scegli una mappa dall’elenco, con il tema scuro la mappa è scura; «OpenStreetMap – Mappa più scura» è presente anche nell’elenco.
+- **Schermata più fluida.** La mappa compare dolcemente, gli elenchi di scelta si aprono da sotto il loro pulsante e messaggi e schede si spostano senza scatti.
+- **Versione per il browser.** Si carica più velocemente, ha un registro da scaricare e le funzioni che mancavano, come la sirena SOS, le foto della webcam e le etichette.
+- **Televisore.** I giochi, l’allarme SOS, lo spostamento della mappa e la schermata della radio funzionano con il telecomando.
 - **Velocità di scorrimento degli elenchi.** Con che rapidità l’elenco dei nodi o delle chat torna in cima quando premi di nuovo la sua scheda. Verso destra più lento e calmo, verso sinistra più veloce; all’estremo sinistro l’elenco salta subito. Da lontano prima si avvicina e poi scorre dolcemente per il resto.
 - **Mappa.** OpenStreetMap più nitida sugli schermi densi; su iPhone e iPad la mappa torna senza attese.
 - **Escursioni: pulsante «Mostra sulla mappa» sotto i grafici.** Toccando un grafico, il pulsante segna sul percorso il momento scelto; toccando il segno, il segno viene rimosso.
@@ -104,6 +109,7 @@
 - Nuovi modelli da scaricare: Bielik 11B v3.2, Qwen4 35B A3B. Chi ha i precedenti (Bielik 11B v3, Qwen 3.6) può continuare a usarli.
 - Elenco dei nodi e messaggi: il dispositivo che ha ritrasmesso un pacchetto è mostrato come una piccola targhetta del suo colore con il nome breve, invece di semplice testo.
 ## fix | Errori corretti
+- Versione per il browser: Safari 27.2 non mostra più una pagina vuota, la simulazione del collegamento e il panorama tornano a caricare il terreno, e un breve errore USB non interrompe più la connessione.
 - Il pulsante Mappa torna sempre alla vista di tutta la rete, anche dopo aver spostato la mappa e al ritorno dallo sfondo.
 - Toccando di nuovo la scheda dei nodi si cancella anche il testo del campo di ricerca, non solo il filtro dell’elenco.
 - Registro: un tocco sulla mappa salva il punto sullo schermo, non sulla mappa, e i messaggi brevi senza il testo.

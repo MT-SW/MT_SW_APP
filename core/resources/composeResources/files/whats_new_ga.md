@@ -1,5 +1,6 @@
 # 6 | Leagan v6 (2.8.6)
 ## new | Gnéithe nua
+- **Cnaipí ar clé do chiotóga.** Gnéithe MT_SW → Cuma → „Cnaipí ar clé“ bogann na cnaipí go taobh na láimhe clé.
 - **Seol níos déanaí.** Fanann an teachtaireacht ar an ngléas seo agus imíonn sí nuair a chloiseann an raidió an duine arís agus nach bhfuil sé as láthair (i gcainéal: ag am áirithe amháin), nó ag an am roghnaithe. Caithfidh an aip a bheith ar siúl agus ceangailte leis an raidió; mura bhfuil, imíonn sí níos déanaí. Is féidir í a chealú os cionn an bhosca. Níl sí sna cúltacaí.
 - **Atriail uathoibríoch.** Tar éis earráide fanann an aip le 2 phaicéad ón líonra agus seolann uair amháin; tar éis teipeanna eile fanann le 5, 10 agus ina dhiaidh sin le 15 i gcónaí. Téann rath ar ais go 2. Teachtaireacht amháin san am, ón 24 uair dheireanacha. Mura gcailltear ach an deimhniú, d'fhéadfadh an faighteoir í a fháil faoi dhó.
 - **Tá giuirléidí an bhunaip ar ais (Android, iPhone/iPad).** Staitisticí áitiúla, Rianú nóid, Teiliméadracht.
@@ -24,6 +25,10 @@
 - **Rabhadh faoin mód trédhearcach.** Nuair nach ndéanann an gléas ach comharthaí amha a sheachadadh do chlár eile, tugann an aip rabhadh, cuireann sí seoladh ar sos agus ceadaíonn sí an mód sin a mhúchadh.
 - **Glas oscailte dearg sa chomhrá.** Freagra criptithe le heochair an chainéil fanann sé sa chomhrá príobháideach céanna agus tá sé marcáilte.
 ## better | Feabhsuithe
+- **Léarscáil dhorcha i dtéama dorcha.** Go dtí go roghnaíonn tú léarscáil ón liosta, tá an léarscáil dorcha i dtéama dorcha; tá „OpenStreetMap – Léarscáil níos dorcha“ ar an liosta freisin.
+- **Scáileán níos réidhe.** Éiríonn an léarscáil go mall, leathnaíonn liostaí roghnúcháin as faoina gcnaipe, agus bogann teachtaireachtaí agus cluaisíní gan tuisle.
+- **Leagan brabhsálaí.** Luchtaíonn sé níos tapúla, tá logchomhad inalulaithe aige agus na gnéithe a bhí ar iarraidh, mar shiren SOS, grianghraif ceamara gréasáin agus lipéid.
+- **Teilifís.** Oibríonn cluichí, aláram SOS, bogadh na léarscáile agus scáileán na raidió leis an gcianrialtán.
 - **Luas scrollaithe na liostaí.** Cé chomh tapa agus a fhilleann liosta na nód nó na gcomhráite ar an mbarr nuair a bhrúnn tú a chluaisín arís. Ar dheis níos moille agus níos suaimhní, ar chlé níos tapúla; ag an gceann clé léimeann an liosta láithreach. I bhfad síos, léimeann sé níos gaire ar dtús agus sleamhnaíonn an chuid eile.
 - **Léarscáil.** OpenStreetMap níos géire ar scáileáin dhlútha; ar iPhone agus iPad filleann an léarscáil gan moill.
 - **Siúlóidí: cnaipe „Taispeáin ar an léarscáil“ faoi na gráif.** Nuair a bhrúitear ar ghraf, cuireann an cnaipe marcóir ar an mbealach ag an nóiméad sin; baintear an marcóir nuair a bhrúitear air.
@@ -104,6 +109,7 @@
 - Samhlacha nua le híoslódáil: Bielik 11B v3.2, Qwen4 35B A3B. Má tá na cinn roimhe seo agat (Bielik 11B v3, Qwen 3.6), is féidir leat iad a úsáid fós.
 - Liosta na nód agus teachtaireachtaí: feictear an gléas a sheol an pacáiste mar bhratach bheag ina dhath féin le hainm gearr, in ionad téacs simplí.
 ## fix | Earráidí a ceartaíodh
+- Leagan brabhsálaí: Ní thaispeánann Safari 27.2 leathanach bán a thuilleadh, athluchtaíonn an insamhlú naisc agus an panorama an tír-raon arís, agus ní bhriseann earráid USB ghearr an nasc a thuilleadh.
 - Filleann cnaipe na Léarscáile i gcónaí ar radharc an líonra iomláin, fiú tar éis na léarscáile a bhogadh agus tar éis dul ar ais chun na feidhmchláir ón gcúlra.
 - Nuair a bhuaileann tú cluaisín na nód arís, glanann sé an téacs sa bhosca cuardaigh freisin, ní hamháin an liosta.
 - Logáil: sábhálann buailte ar an léarscáil suíomh ar an scáileán, ní suíomh ar an léarscáil, agus teachtaireachtaí gearra gan ábhar.

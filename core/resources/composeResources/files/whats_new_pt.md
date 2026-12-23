@@ -1,5 +1,6 @@
 # 6 | Versão v6 (2.8.6)
 ## new | Novas funcionalidades
+- **Botões à esquerda para canhotos.** Funcionalidades MT_SW → Aspeto → «Botões à esquerda» move os botões para o lado esquerdo.
 - **Enviar mais tarde.** A mensagem espera neste dispositivo e sai quando o rádio voltar a ouvir a pessoa e ela não constar como ausente (num canal: só a uma hora), ou à hora escolhida. A aplicação tem de estar a funcionar e ligada ao rádio; caso contrário sai mais tarde. Pode ser cancelada acima do campo de texto. Não entra nas cópias de segurança.
 - **Reenvio automático.** Após um erro a aplicação espera 2 pacotes da rede e envia uma vez; após novas falhas espera 5, 10 e daí em diante sempre 15. Um êxito volta a 2. Uma mensagem de cada vez, só das últimas 24 horas. Se apenas a confirmação se perdeu, o destinatário pode recebê-la duas vezes.
 - **Os widgets da aplicação original estão de volta (Android, iPhone/iPad).** Estatísticas locais, Seguimento de nó, Telemetria.
@@ -24,6 +25,10 @@
 - **Aviso do modo transparente.** Quando o dispositivo apenas transmite sinais brutos para outro programa, a aplicação avisa, suspende o envio e permite desligar esse modo.
 - **Cadeado vermelho aberto na conversa.** A resposta cifrada com a chave do canal fica na mesma conversa privada e é assinalada.
 ## better | Melhorias
+- **Mapa escuro no tema escuro.** Até escolher um mapa da lista, o mapa fica escuro no tema escuro; «OpenStreetMap – Mapa mais escuro» também está na lista.
+- **Ecrã mais suave.** O mapa aparece gradualmente, as listas de escolha abrem por baixo do respetivo botão, e as mensagens e os separadores movem-se sem saltos.
+- **Versão para navegador.** Carrega mais depressa, tem um registo para transferir e as funcionalidades que lhe faltavam, como a sirene SOS, fotos da webcam e etiquetas.
+- **Televisor.** Jogos, alarme SOS, deslocação do mapa e ecrã da rádio funcionam com o telecomando.
 - **Velocidade de deslocamento das listas.** A rapidez com que a lista de nós ou de conversas volta ao topo quando prime de novo o separador. Para a direita, mais lento e calmo; para a esquerda, mais rápido; na ponta esquerda a lista salta de imediato. De longe, primeiro aproxima-se e depois desliza suavemente o resto.
 - **Mapa.** OpenStreetMap mais nítido em ecrãs densos; no iPhone e iPad o mapa volta sem espera.
 - **Caminhadas: botão "Mostrar no mapa" por baixo dos gráficos.** Ao tocar num gráfico, o botão assinala no percurso esse momento; tocar na marca remove-a.
@@ -104,6 +109,7 @@
 - Novos modelos para transferir: Bielik 11B v3.2, Qwen4 35B A3B. Quem tem os anteriores (Bielik 11B v3, Qwen 3.6) pode continuar a usá-los.
 - Lista de nós e mensagens: o dispositivo que encaminhou o pacote aparece como um pequeno distintivo na sua cor, com nome curto, em vez de texto simples.
 ## fix | Erros corrigidos
+- Versão para navegador: o Safari 27.2 deixou de mostrar uma página em branco, a simulação de ligação e o panorama voltam a carregar o terreno, e um erro breve de USB já não interrompe a ligação.
 - O botão Mapa volta sempre à vista de toda a rede, também depois de mover o mapa e depois de regressar à aplicação a partir do fundo.
 - Tocar de novo no separador de nós limpa também o texto no campo de pesquisa, não só a lista.
 - Registo: tocar no mapa guarda o local no ecrã, e não no mapa, e mensagens curtas sem conteúdo.

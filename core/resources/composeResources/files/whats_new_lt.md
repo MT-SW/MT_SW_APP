@@ -1,5 +1,6 @@
 # 6 | v6 versija (2.8.6)
 ## new | Naujos funkcijos
+- **Mygtukai kairėje kairiarankiams.** MT_SW funkcijos → Išvaizda → „Mygtukai kairėje“ perkelia mygtukus į kairę pusę.
 - **Siųsti vėliau.** Žinutė laukia šiame įrenginyje ir išeina, kai radijas vėl išgirsta žmogų ir jis nepažymėtas kaip nesantis (kanale: tik nurodytu laiku), arba pasirinktu laiku. Programa turi veikti ir būti sujungta su radiju; kitaip išeis vėliau. Atšaukti galima virš įvesties lauko. Į atsargines kopijas nepatenka.
 - **Automatinis kartojimas.** Po klaidos programa laukia 2 paketų iš tinklo ir išsiunčia vieną kartą; po kitų nesėkmių laukia 5, 10, o vėliau visada 15 paketų. Sėkmė grąžina į 2. Po vieną žinutę, tik paskutinių 24 valandų. Jei dingo tik patvirtinimas, gavėjas gali gauti du kartus.
 - **Grįžo originalios programos valdikliai (Android, iPhone/iPad).** Vietinė statistika, Mazgo stebėjimas, Telemetrija.
@@ -24,6 +25,10 @@
 - **Skaidraus režimo įspėjimas.** Kai įrenginys tik perduoda neapdorotus signalus kitai programai, programa įspėja, sustabdo siuntimą ir leidžia išjungti šį režimą.
 - **Raudona atrakinta spyna pokalbyje.** Atsakymas, užšifruotas kanalo raktu, lieka tame pačiame privačiame pokalbyje ir yra pažymėtas.
 ## better | Patobulinimai
+- **Tamsus žemėlapis tamsioje temoje.** Kol nepasirinksite žemėlapio iš sąrašo, tamsioje temoje žemėlapis yra tamsus; „OpenStreetMap – Tamsesnis žemėlapis“ taip pat yra sąraše.
+- **Sklandesnis ekranas.** Žemėlapis švelniai atsiranda, pasirinkimo sąrašai išsiskleidžia iš po savo mygtuko, o pranešimai ir skirtukai juda be šuolių.
+- **Naršyklės versija.** Įkeliama greičiau, turi atsisiunčiamą žurnalą ir funkcijas, kurių trūko, pvz., SOS sireną, interneto kameros nuotraukas ir žymas.
+- **Televizorius.** Žaidimai, SOS signalas, žemėlapio judinimas ir radijo ekranas veikia su pultu.
 - **Sąrašų slinkimo greitis.** Kaip greitai mazgų ar pokalbių sąrašas grįžta į viršų dar kartą paspaudus jo kortelę. Į dešinę lėčiau ir ramiau, į kairę greičiau; kairiajame gale sąrašas peršoka iš karto. Iš toli sąrašas pirmiausia peršoka arčiau, o likusį kelią nuslysta sklandžiai.
 - **Žemėlapis.** Ryškesnis OpenStreetMap tankiuose ekranuose; iPhone ir iPad žemėlapis sugrįžta nelaukiant.
 - **Žygiai: mygtukas „Rodyti žemėlapyje“ po grafikais.** Palietus grafiką, mygtukas maršrute pažymi tą akimirką; palietus žymę, ji pašalinama.
@@ -104,6 +109,7 @@
 - Nauji atsisiunčiami modeliai: Bielik 11B v3.2, Qwen4 35B A3B. Turintys ankstesnius (Bielik 11B v3, Qwen 3.6) gali jais naudotis toliau.
 - Mazgų ir žinučių sąrašas: įrenginys, kuris perdavė paketą, rodomas kaip maža žymelė jo spalva su trumpu pavadinimu, o ne paprastu tekstu.
 ## fix | Ištaisytos klaidos
+- Naršyklės versija: „Safari 27.2“ neberodo tuščio puslapio, ryšio imitacija ir panorama vėl parsisiunčia reljefą, o trumpa USB klaida nebenutraukia ryšio.
 - Mygtukas Žemėlapis visada grįžta į viso tinklo vaizdą, taip pat po žemėlapio pastūmimo ir grįžus į programą iš fono.
 - Pakartotinis mazgų skirtuko paspaudimas išvalo ir paieškos lauko tekstą, ne tik sąrašą.
 - Žurnalas: žemėlapio paspaudimas įrašomas kaip vieta ekrane, o ne žemėlapyje, o trumpi pranešimai be turinio.

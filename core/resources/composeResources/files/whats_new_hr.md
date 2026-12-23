@@ -1,5 +1,6 @@
 # 6 | Verzija v6 (2.8.6)
 ## new | Nove funkcije
+- **Gumbi lijevo za ljevake.** Funkcije MT_SW → Izgled → „Gumbi lijevo“ premješta gumbe na lijevu stranu.
 - **Pošalji kasnije.** Poruka čeka na ovom uređaju i izlazi kad radio ponovno čuje osobu i ona nije označena kao odsutna (na kanalu: samo u određeno vrijeme), ili u odabrano vrijeme. Aplikacija mora raditi i biti povezana s radiom; inače izlazi kasnije. Može se otkazati iznad polja za unos. Nije u sigurnosnim kopijama.
 - **Automatsko ponavljanje.** Nakon pogreške aplikacija čeka 2 paketa iz mreže i šalje jednom; nakon daljnjih neuspjeha čeka 5, 10, a zatim uvijek 15 paketa. Uspjeh vraća na 2. Jedna po jedna poruka, samo iz zadnja 24 sata. Ako se izgubila samo potvrda, primatelj je može dobiti dvaput.
 - **Widgeti izvorne aplikacije su se vratili (Android, iPhone/iPad).** Lokalna statistika, Praćenje čvora, Telemetrija.
@@ -24,6 +25,10 @@
 - **Upozorenje o prozirnom načinu.** Kad uređaj samo prosljeđuje sirove signale drugom programu, aplikacija upozorava, zaustavlja slanje i omogućuje isključivanje tog načina.
 - **Crveni otvoreni lokot u razgovoru.** Odgovor šifriran ključem kanala ostaje u istom privatnom razgovoru i označen je.
 ## better | Poboljšanja
+- **Tamna karta uz tamnu temu.** Dok ne odaberete kartu s popisa, uz tamnu temu karta je tamna; „OpenStreetMap – Tamnija karta“ također je na popisu.
+- **Glatkiji zaslon.** Karta se nježno pojavljuje, popisi za odabir otvaraju se ispod svog gumba, a poruke i kartice se pomiču bez trzanja.
+- **Verzija za preglednik.** Brže se učitava, ima dnevnik za preuzimanje i funkcije koje su nedostajale, npr. sirenu SOS, fotografije s web-kamere i oznake.
+- **Televizor.** Igre, SOS alarm, pomicanje karte i zaslon radija rade s daljinskim upravljačem.
 - **Brzina pomicanja popisa.** Koliko se brzo popis čvorova ili razgovora vraća na vrh nakon ponovnog pritiska na njegovu karticu. Udesno sporije i mirnije, ulijevo brže; na lijevom kraju popis skoči odmah. Iz daljine popis najprije skoči bliže, a ostatak puta glatko dovrši.
 - **Karta.** Oštriji OpenStreetMap na gustim zaslonima; na iPhoneu i iPadu karta se vraća bez čekanja.
 - **Planinarenja: gumb „Prikaži na karti“ ispod grafikona.** Dodirom grafikona gumb na ruti označi taj trenutak; dodir oznake je uklanja.
@@ -104,6 +109,7 @@
 - Novi modeli za preuzimanje: Bielik 11B v3.2, Qwen4 35B A3B. Tko ima prethodne (Bielik 11B v3, Qwen 3.6), može ih i dalje koristiti.
 - Popis čvorova i poruka: uređaj koji je proslijedio paket prikazan je kao mala oznaka u svojoj boji s kratkim nazivom, umjesto običnog teksta.
 ## fix | Ispravljene greške
+- Verzija za preglednik: Safari 27.2 više ne prikazuje praznu stranicu, simulacija veze i panorama ponovno učitavaju teren, a kratka USB pogreška više ne prekida vezu.
 - Gumb Karte uvijek se vraća na prikaz cijele mreže, također nakon pomicanja karte i nakon povratka u aplikaciju iz pozadine.
 - Ponovni dodir kartice čvorova briše i tekst u polju pretraživanja, a ne samo popis.
 - Zapis: dodir karte bilježi mjesto na zaslonu, a ne na karti, te kratke poruke bez sadržaja.

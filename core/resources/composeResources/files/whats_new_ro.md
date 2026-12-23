@@ -1,5 +1,6 @@
 # 6 | Versiunea v6 (2.8.6)
 ## new | Funcții noi
+- **Butoane în stânga pentru stângaci.** Funcții MT_SW → Aspect → „Butoane în stânga” mută butoanele pe partea stângă.
 - **Trimite mai târziu.** Mesajul așteaptă pe acest dispozitiv și pleacă atunci când radioul aude din nou persoana și ea nu apare ca absentă (pe canal: doar la o oră), sau la ora aleasă. Aplicația trebuie să ruleze și să fie conectată la radio; altfel pleacă mai târziu. Se poate anula deasupra câmpului de scris. Nu intră în copiile de rezervă.
 - **Reîncercare automată.** După o eroare aplicația așteaptă 2 pachete din rețea și trimite o dată; după alte eșecuri așteaptă 5, 10 și apoi mereu 15. Reușita revine la 2. Câte un mesaj, doar din ultimele 24 de ore. Dacă s-a pierdut doar confirmarea, destinatarul îl poate primi de două ori.
 - **Widgeturile aplicației originale s-au întors (Android, iPhone/iPad).** Statistici locale, Urmărire nod, Telemetrie.
@@ -24,6 +25,10 @@
 - **Avertisment pentru modul transparent.** Când dispozitivul trimite doar cadre brute către alt program, aplicația avertizează, oprește trimiterea și permite dezactivarea acestui mod.
 - **Lacăt deschis roșu într-o conversație.** Un răspuns criptat cu cheia canalului rămâne în aceeași conversație privată și este marcat.
 ## better | Îmbunătățiri
+- **Hartă întunecată cu tema întunecată.** Până alegi o hartă din listă, cu tema întunecată harta este întunecată; „OpenStreetMap – Hartă mai întunecată” este și ea în listă.
+- **Ecran mai fluid.** Harta apare treptat, listele de alegere se desfășoară de sub butonul lor, iar mesajele și filele se mișcă fără sărituri.
+- **Versiunea pentru browser.** Se încarcă mai repede, are un jurnal de descărcat și funcțiile care lipseau, de exemplu sirena SOS, fotografiile de la webcam și etichetele.
+- **Televizor.** Jocurile, alarma SOS, mutarea hărții și ecranul radioului funcționează cu telecomanda.
 - **Viteza de derulare a listelor.** Cât de repede revine sus lista de noduri sau de conversații când apăsați din nou pe fila ei. Spre dreapta mai lent și mai calm, spre stânga mai rapid; la capătul din stânga lista sare imediat. De departe, lista sare întâi mai aproape, apoi alunecă lin restul drumului.
 - **Hartă.** OpenStreetMap mai clară pe ecrane dense; pe iPhone și iPad harta revine fără așteptare.
 - **Drumeții: butonul „Arată pe hartă” sub grafice.** Atingând un grafic, butonul pune pe traseu un marcaj în acel moment; atingerea marcajului îl șterge.
@@ -104,6 +109,7 @@
 - Modele noi de descărcat: Bielik 11B v3.2, Qwen4 35B A3B. Cine le are pe cele anterioare (Bielik 11B v3, Qwen 3.6) le poate folosi în continuare.
 - Lista de noduri și mesaje: dispozitivul care a retransmis un pachet apare ca o plăcuță mică în culoarea lui, cu numele scurt, în loc de text simplu.
 ## fix | Erori remediate
+- Versiunea pentru browser: Safari 27.2 nu mai afișează pagină goală, simularea legăturii și panorama încarcă din nou terenul, iar o eroare scurtă USB nu mai întrerupe conexiunea.
 - Butonul Harta revine întotdeauna la vederea întregii rețele, și după deplasarea hărții, și după revenirea aplicației din fundal.
 - Atingerea din nou a filei nodurilor șterge și textul din câmpul de căutare, nu doar lista.
 - Jurnal: atingerea hărții înregistrează locul de pe ecran, nu de pe hartă, iar mesajele scurte sunt înregistrate fără text.

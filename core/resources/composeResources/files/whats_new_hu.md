@@ -1,5 +1,6 @@
 # 6 | Verzió v6 (2.8.6)
 ## new | Új funkciók
+- **Gombok balra a balkezeseknek.** MT_SW funkciók → Megjelenés → „Gombok balra“ a gombokat a bal oldalra helyezi.
 - **Küldés később.** Az üzenet ezen az eszközön vár, és akkor megy ki, amikor a rádió újra hallja az illetőt, és nincs távollévőnek jelölve (csatornán: csak adott időben), vagy a választott időben. Az alkalmazásnak futnia és a rádióhoz csatlakoznia kell; különben később megy ki. A beviteli mező felett törölhető. A biztonsági mentésekben nincs benne.
 - **Automatikus újraküldés.** Hiba után az alkalmazás 2 csomagot vár a hálózatból, és egyszer elküldi; további kudarcok után 5, 10, majd mindig 15 csomagot vár. A siker visszaáll 2-re. Egyszerre egy üzenet, csak az utolsó 24 órából. Ha csak a visszaigazolás veszett el, a címzett kétszer is megkaphatja.
 - **Visszatértek az eredeti alkalmazás widgetjei (Android, iPhone/iPad).** Helyi statisztika, Csomópont követése, Telemetria.
@@ -24,6 +25,10 @@
 - **Figyelmeztetés átlátszó módra.** Ha az eszköz csak nyers jeleket továbbít egy másik programnak, az alkalmazás figyelmeztet, szünetelteti a küldést, és lehetővé teszi ennek a módnak a kikapcsolását.
 - **Nyitott piros lakat a beszélgetésben.** A csatornakulccsal titkosított válasz ugyanabban a privát beszélgetésben marad, és meg van jelölve.
 ## better | Fejlesztések
+- **Sötét térkép sötét témánál.** Amíg nem választasz térképet a listából, sötét témánál a térkép sötét; az „OpenStreetMap – Sötétebb térkép” is szerepel a listán.
+- **Simább képernyő.** A térkép finoman megjelenik, a választólisták a gombjuk alól nyílnak ki, az üzenetek és fülek pedig ugrálás nélkül mozognak.
+- **Böngészős változat.** Gyorsabban töltődik be, van letölthető naplója, és azok a funkciók, amelyek hiányoztak, például az SOS-sziréna, a webkamera-képek és a címkék.
+- **Tévé.** A játékok, az SOS-riasztás, a térkép mozgatása és a rádió képernyője távirányítóval működik.
 - **Listák görgetési sebessége.** Milyen gyorsan tér vissza a csomópontok vagy beszélgetések listája a tetejére, ha újra megnyomod a fülét. Jobbra lassabb és nyugodtabb, balra gyorsabb; a bal szélen a lista azonnal odaugrik. Messziről a lista először közelebb ugrik, majd a maradék utat simán csúszva teszi meg.
 - **Térkép.** Élesebb OpenStreetMap a sűrű kijelzőkön; iPhone-on és iPaden a térkép várakozás nélkül tér vissza.
 - **Túrák: „Megjelenítés a térképen“ gomb a diagramok alatt.** Diagramra koppintva a gomb az útvonalon abban a pillanatban jelölőt helyez el; a jelölőre koppintva eltávolítja.
@@ -104,6 +109,7 @@
 - Új letölthető modellek: Bielik 11B v3.2, Qwen4 35B A3B. Akinek megvannak a korábbiak (Bielik 11B v3, Qwen 3.6), továbbra is használhatja őket.
 - Csomópontlista és üzenetek: a csomagot továbbító eszköz kis címkeként jelenik meg a saját színében, rövid nevével, sima szöveg helyett.
 ## fix | Javított hibák
+- Böngészős változat: a Safari 27.2 már nem mutat üres oldalt, a kapcsolatszimuláció és a panoráma újra betölti a terepet, és a rövid USB-hiba már nem szakítja meg a kapcsolatot.
 - A Térkép gomb mindig visszavisz a teljes hálózat nézetére, a térkép eltolása után és a háttérből való visszatérés után is.
 - A csomópontok fülének újbóli érintése a keresőmező szövegét is törli, nem csak a listát.
 - Napló: a térképre koppintás a képernyőn lévő helyet rögzíti, nem a térképen lévőt, a rövid üzenetek pedig tartalom nélkül.

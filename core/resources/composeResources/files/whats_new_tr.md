@@ -1,5 +1,6 @@
 # 6 | v6 sürümü (2.8.6)
 ## new | Yeni özellikler
+- **Sol el düğmeleri solaklar için.** MT_SW özellikleri → Görünüm → „Düğmeler solda“ düğmeleri sol tarafa taşır.
 - **Sonra gönder.** Mesaj bu cihazda bekler; telsiz kişiyi yeniden duyduğunda ve uzakta olarak işaretli değilse (kanalda: yalnızca belirli saatte) ya da seçilen saatte gider. Uygulama çalışıyor ve telsize bağlı olmalıdır; değilse sonra gider. Yazı alanının üstünden iptal edilebilir. Yedeklere girmez.
 - **Otomatik yineleme.** Hatadan sonra uygulama ağdan 2 paket bekler ve bir kez gönderir; sonraki başarısızlıklarda 5, 10 ve ardından hep 15 paket bekler. Başarı 2'ye döndürür. Her seferinde bir mesaj, yalnızca son 24 saatin mesajları. Yalnızca onay kaybolduysa alıcı iki kez alabilir.
 - **Özgün uygulamanın araçları geri döndü (Android, iPhone/iPad).** Yerel istatistikler, Düğüm takibi, Telemetri.
@@ -24,6 +25,10 @@
 - **Şeffaf mod uyarısı.** Cihaz yalnızca ham sinyalleri başka bir programa aktarıyorsa uygulama uyarır, gönderimi durdurur ve bu modu kapatmanıza izin verir.
 - **Sohbette kırmızı açık kilit.** Kanal anahtarıyla şifrelenmiş yanıt aynı özel sohbette kalır ve işaretlenir.
 ## better | İyileştirmeler
+- **Koyu temada koyu harita.** Listeden bir harita seçene kadar koyu temada harita koyudur; „OpenStreetMap – Daha koyu harita“ da listededir.
+- **Daha akıcı ekran.** Harita yavaşça belirir, seçim listeleri düğmelerinin altından açılır, mesajlar ve sekmeler sıçramadan hareket eder.
+- **Tarayıcı sürümü.** Daha hızlı yüklenir, indirilebilir bir günlüğü ve eksik olan işlevleri var; örneğin SOS sirenini, web kamerası fotoğraflarını ve etiketleri.
+- **Televizyon.** Oyunlar, SOS alarmı, haritayı kaydırma ve radyo ekranı kumandayla çalışır.
 - **Liste kaydırma hızı.** Sekmesine tekrar bastığınızda düğüm veya sohbet listesinin en üste ne kadar hızlı döndüğü. Sağa doğru daha yavaş ve sakin, sola doğru daha hızlı; en solda liste hemen atlar. Uzaktaysa liste önce yakına atlar, kalan yolu akıcı biçimde kayar.
 - **Harita.** Yoğun ekranlarda daha keskin OpenStreetMap; iPhone ve iPad'de harita beklemeden geri gelir.
 - **Yürüyüşler: grafiklerin altındaki „Haritada göster“ düğmesi.** Bir grafiğe dokunulduğunda düğme, rotada o anı işaretler; işarete dokunmak onu kaldırır.
@@ -104,6 +109,7 @@
 - İndirilebilecek yeni modeller: Bielik 11B v3.2, Qwen4 35B A3B. Öncekilere (Bielik 11B v3, Qwen 3.6) sahip olanlar onları kullanmaya devam edebilir.
 - Düğüm listesi ve mesajlar: bir paketi ileten cihaz, düz metin yerine kendi renginde ve kısa adıyla küçük bir etiket olarak gösterilir.
 ## fix | Düzeltilen hatalar
+- Tarayıcı sürümü: Safari 27.2 artık boş sayfa göstermiyor, bağlantı simülasyonu ve panorama araziyi yeniden alıyor, kısa bir USB hatası artık bağlantıyı koparmıyor.
 - Harita düğmesi, haritayı kaydırdıktan sonra ve uygulamaya arka plandan döndükten sonra da her zaman tüm ağ görünümüne döner.
 - Düğümler sekmesine yeniden dokunulduğunda yalnızca liste değil, arama alanındaki metin de temizlenir.
 - Günlük: haritaya dokunuş, haritadaki yerine ekrandaki konumu kaydeder; kısa iletiler de içeriksiz kaydedilir.

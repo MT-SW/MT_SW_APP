@@ -1,5 +1,6 @@
 # 6 | Versio v6 (2.8.6)
 ## new | Uudet toiminnot
+- **Painikkeet vasemmalla vasenkätisille.** MT_SW-toiminnot → Ulkoasu → „Painikkeet vasemmalla“ siirtää painikkeet vasemmalle puolelle.
 - **Lähetä myöhemmin.** Viesti odottaa tässä laitteessa ja lähtee, kun radio kuulee henkilön taas eikä häntä ole merkitty poissa olevaksi (kanavalla: vain tiettyyn aikaan), tai valittuna aikana. Sovelluksen on oltava käynnissä ja yhteydessä radioon; muuten viesti lähtee myöhemmin. Sen voi perua kirjoituskentän yläpuolelta. Se ei kuulu varmuuskopioihin.
 - **Automaattinen uusinta.** Virheen jälkeen sovellus odottaa verkosta 2 pakettia ja lähettää kerran; seuraavien epäonnistumisten jälkeen 5, 10 ja siitä eteenpäin aina 15 pakettia. Onnistuminen palauttaa kahteen. Viesti kerrallaan, vain viimeisen vuorokauden viestit. Jos vain kuittaus katosi, vastaanottaja voi saada viestin kahdesti.
 - **Alkuperäisen sovelluksen widgetit ovat palanneet (Android, iPhone/iPad).** Paikalliset tilastot, Solmun seuranta, Telemetria.
@@ -24,6 +25,10 @@
 - **Varoitus läpinäkyvästä tilasta.** Kun laite vain välittää raakasignaaleja toiselle ohjelmalle, sovellus varoittaa, keskeyttää lähetyksen ja antaa mahdollisuuden poistaa tämän tilan käytöstä.
 - **Punainen avoin lukko keskustelussa.** Kanavan avaimella salattu vastaus pysyy samassa yksityisessä keskustelussa ja on merkitty.
 ## better | Parannukset
+- **Tumma kartta tummassa teemassa.** Ennen kuin valitset kartan listalta, kartta on tummassa teemassa tumma; ”OpenStreetMap – Tummempi kartta” on myös listalla.
+- **Sujuvampi näkymä.** Kartta ilmestyy pehmeästi, valintaluettelot avautuvat painikkeensa alta, ja viestit ja välilehdet liikkuvat ilman hyppimistä.
+- **Selainversio.** Latautuu nopeammin, sisältää ladattavan lokin ja puuttuneet toiminnot, kuten SOS-sireenin, verkkokameran kuvat ja tunnisteet.
+- **Televisio.** Pelit, SOS-hälytys, kartan siirtäminen ja radionäkymä toimivat kaukosäätimellä.
 - **Luetteloiden vieritysnopeus.** Kuinka nopeasti solmu- tai keskusteluluettelo palaa ylös, kun painat sen välilehteä uudelleen. Oikealle hitaampi ja rauhallisempi, vasemmalle nopeampi; vasemmassa päässä luettelo hyppää heti. Kaukaa luettelo hyppää ensin lähemmäs ja liukuu loppumatkan.
 - **Kartta.** Terävämpi OpenStreetMap tarkoilla näytöillä; iPhonessa ja iPadissa kartta palaa odottamatta.
 - **Vaellukset: „Näytä kartalla“ -painike kaavioiden alla.** Kun kaaviota kosketetaan, painike merkitsee reittiin kyseisen hetken; merkin koskettaminen poistaa sen.
@@ -104,6 +109,7 @@
 - Uusia ladattavia malleja: Bielik 11B v3.2, Qwen4 35B A3B. Jos sinulla on aiemmat (Bielik 11B v3, Qwen 3.6), voit käyttää niitä edelleen.
 - Solmu- ja viestiluettelossa laite, joka välitti paketin, näkyy pienenä omanvärisenä merkkinä lyhyellä nimellä tavallisen tekstin sijaan.
 ## fix | Korjatut virheet
+- Selainversio: Safari 27.2 ei enää näytä tyhjää sivua, linkkisimulaatio ja panoraama lataavat maaston taas, eikä lyhyt USB-virhe enää katkaise yhteyttä.
 - Karttapainike palaa aina koko verkon näkymään, myös kartan siirtämisen jälkeen ja kun palaat sovellukseen taustalta.
 - Solmujen välilehden uudelleen koskettaminen tyhjentää myös hakukentän tekstin, ei vain luetteloa.
 - Loki: kartan koskettaminen kirjaa näytön kohdan eikä kartan kohtaa, ja lyhyet viestit ilman sisältöä.

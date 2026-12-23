@@ -1,5 +1,6 @@
 # 6 | Version v6 (2.8.6)
 ## new | Neue Funktionen
+- **Tasten links für Linkshänder.** MT_SW-Funktionen → Erscheinungsbild → „Tasten links“ verschiebt die Tasten auf die linke Seite.
 - **Später senden.** Die Nachricht wartet auf diesem Gerät und geht hinaus, wenn das Funkgerät die Person wieder hört und sie nicht als abwesend gilt (im Kanal: nur zu einer Uhrzeit), oder zur gewählten Zeit. Die App muss laufen und mit dem Funkgerät verbunden sein; sonst geht sie später hinaus. Abbrechen lässt sie sich über dem Eingabefeld. Sie ist nicht in Sicherungen.
 - **Automatisch wiederholen.** Nach einem Fehler wartet die App auf 2 Pakete aus dem Netz und sendet einmal; nach weiteren Fehlschlägen auf 5, 10 und dann immer 15 Pakete. Ein Erfolg setzt auf 2 zurück. Eine Nachricht nach der anderen, nur aus den letzten 24 Stunden. Ging nur die Bestätigung verloren, kann sie doppelt ankommen.
 - **Die Widgets der Original-App sind zurück (Android, iPhone/iPad).** Lokale Statistik, Knotenverfolgung, Telemetrie.
@@ -24,6 +25,10 @@
 - **Warnung zum Transparenzmodus.** Wenn das Gerät nur rohe Signale an ein anderes Programm weitergibt, warnt die App, hält das Senden an und erlaubt, diesen Modus auszuschalten.
 - **Rotes offenes Schloss im Chat.** Eine mit dem Kanalschlüssel verschlüsselte Antwort bleibt im selben privaten Chat und ist markiert.
 ## better | Verbesserungen
+- **Dunkle Karte bei dunklem Design.** Solange du keine Karte aus der Liste wählst, ist die Karte bei dunklem Design dunkel; „OpenStreetMap – Dunklere Karte“ steht ebenfalls in der Liste.
+- **Ein flüssigerer Bildschirm.** Die Karte blendet sanft ein, Auswahllisten klappen unter ihrer Schaltfläche auf, und Nachrichten und Tabs bewegen sich ohne Ruckeln.
+- **Browser-Version.** Lädt schneller, hat ein Protokoll zum Herunterladen und die Funktionen, die gefehlt haben, etwa die SOS-Sirene, Webcam-Fotos und Beschriftungen.
+- **Fernseher.** Spiele, der SOS-Alarm, das Verschieben der Karte und der Radiobildschirm funktionieren mit der Fernbedienung.
 - **Scrolltempo der Listen.** Wie schnell die Knoten- oder Chatliste nach oben zurückkehrt, wenn du ihren Tab erneut drückst. Weiter rechts langsamer und ruhiger, weiter links schneller; ganz links springt die Liste sofort. Von weit unten springt sie erst näher heran und gleitet den Rest.
 - **Karte.** Schärfere OpenStreetMap auf dichten Bildschirmen; auf iPhone und iPad ist die Karte ohne Warten wieder da.
 - **Wanderungen: Schaltfläche „Auf Karte zeigen“ unter den Diagrammen.** Nach dem Tippen auf ein Diagramm setzt die Schaltfläche eine Markierung auf die Route zu diesem Zeitpunkt; Tippen auf die Markierung entfernt sie.
@@ -104,6 +109,7 @@
 - Neue Modelle zum Herunterladen: Bielik 11B v3.2, Qwen4 35B A3B. Wer die bisherigen hat (Bielik 11B v3, Qwen 3.6), kann sie weiter nutzen.
 - Knotenliste und Nachrichten: Das Gerät, das ein Paket weitergeleitet hat, erscheint als kleine Plakette in seiner Farbe mit dem Kurznamen statt als einfacher Text.
 ## fix | Behobene Fehler
+- Browser-Version: Safari 27.2 zeigt keine leere Seite mehr, die Verbindungssimulation und das Panorama laden das Gelände wieder, und ein kurzer USB-Fehler trennt die Verbindung nicht mehr.
 - Die Karten-Schaltfläche kehrt immer zur Ansicht des ganzen Netzes zurück, auch nach dem Verschieben der Karte und nach der Rückkehr aus dem Hintergrund.
 - Erneutes Tippen auf den Knoten-Tab löscht auch den Text im Suchfeld, nicht nur den Listenfilter.
 - Protokoll: Ein Tippen auf die Karte speichert die Stelle auf dem Bildschirm, nicht auf der Karte; kurze Hinweise ohne ihren Text.

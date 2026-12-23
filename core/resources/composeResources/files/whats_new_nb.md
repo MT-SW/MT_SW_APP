@@ -1,5 +1,6 @@
 # 6 | Versjon v6 (2.8.6)
 ## new | Nye funksjoner
+- **Knapper til venstre for venstrehendte.** MT_SW-funksjoner → Utseende → «Knapper til venstre» flytter knappene til venstre side.
 - **Send senere.** Meldingen venter på denne enheten og går ut når radioen hører personen igjen og den ikke er merket som borte (i en kanal: bare på et klokkeslett), eller på valgt tidspunkt. Appen må kjøre og være koblet til radioen; ellers går den ut senere. Den kan avbrytes over skrivefeltet. Den er ikke med i sikkerhetskopier.
 - **Automatisk nytt forsøk.** Etter en feil venter appen på 2 pakker fra nettet og sender én gang; etter flere feil venter den på 5, 10 og deretter alltid 15. Vellykket sending går tilbake til 2. Én melding om gangen, bare fra siste døgn. Gikk bare kvitteringen tapt, kan mottakeren få den to ganger.
 - **Widgetene fra originalappen er tilbake (Android, iPhone/iPad).** Lokal statistikk, Nodesporing, Telemetri.
@@ -24,6 +25,10 @@
 - **Advarsel om gjennomsiktig modus.** Når enheten bare videresender rå signaler til et annet program, advarer appen, stanser sendingen og lar deg slå av denne modusen.
 - **Rød åpen hengelås i samtalen.** Et svar kryptert med kanalnøkkelen blir i samme privatsamtale og er merket.
 ## better | Forbedringer
+- **Mørkt kart i mørkt tema.** Helt til du velger et kart fra listen, er kartet mørkt i mørkt tema; «OpenStreetMap – Mørkere kart» står også på listen.
+- **Jevnere skjerm.** Kartet toner rolig inn, valglister åpnes fra under knappen sin, og meldinger og faner beveger seg uten hopp.
+- **Nettleserversjon.** Laster raskere, har en logg som kan lastes ned, og funksjonene som manglet, for eksempel SOS-sirenen, webkamerabilder og etiketter.
+- **TV.** Spill, SOS-alarm, flytting av kartet og radioskjermen fungerer med fjernkontrollen.
 - **Rullehastighet for lister.** Hvor raskt node- eller samtalelisten går til toppen når du trykker på fanen igjen. Mot høyre saktere og roligere, mot venstre raskere; helt til venstre hopper listen dit med en gang. Fra langt nede hopper den først nærmere og glir resten av veien.
 - **Kart.** Skarpere OpenStreetMap på tette skjermer; på iPhone og iPad kommer kartet tilbake uten venting.
 - **Turer: knappen «Vis på kart» under diagrammene.** Når du trykker på et diagram, setter knappen en markering på ruten på det tidspunktet; trykk på markeringen fjerner den.
@@ -104,6 +109,7 @@
 - Nye modeller å laste ned: Bielik 11B v3.2, Qwen4 35B A3B. Har du de forrige (Bielik 11B v3, Qwen 3.6), kan du fortsette å bruke dem.
 - Liste over noder og meldinger: enheten som videreformidlet pakken, vises som en liten brikke i sin farge med et kort navn, i stedet for vanlig tekst.
 ## fix | Rettede feil
+- Nettleserversjon: Safari 27.2 viser ikke lenger en tom side, lenkesimuleringen og panoramaet henter terrenget igjen, og en kort USB-feil bryter ikke lenger forbindelsen.
 - Kartknappen går alltid tilbake til visningen av hele nettverket, også etter at kartet er flyttet og etter at appen kommer tilbake fra bakgrunnen.
 - Når du trykker på nodefanen igjen, tømmes også teksten i søkefeltet, ikke bare listen.
 - Logg: trykk på kartet lagrer posisjonen på skjermen, ikke på kartet, og korte meldinger uten innhold.

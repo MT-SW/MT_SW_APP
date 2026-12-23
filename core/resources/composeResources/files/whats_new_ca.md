@@ -1,5 +1,6 @@
 # 6 | Versió v6 (2.8.6)
 ## new | Funcions noves
+- **Botons a l’esquerra per a esquerrans.** Funcions MT_SW → Aspecte → «Botons a l’esquerra» mou els botons al costat esquerre.
 - **Envia més tard.** El missatge espera en aquest dispositiu i surt quan la ràdio torna a sentir la persona i no consta com a absent (en un canal: només a una hora), o a l'hora triada. L'aplicació ha d'estar en marxa i connectada a la ràdio; si no, surt més tard. Es pot cancel·lar damunt del camp d'escriptura. No entra a les còpies de seguretat.
 - **Reintent automàtic.** Després d'un error l'aplicació espera 2 paquets de la xarxa i envia una vegada; després de nous errors n'espera 5, 10 i a partir d'aleshores 15. Un enviament correcte torna a 2. Un missatge cada vegada, només de les últimes 24 hores. Si només s'ha perdut la confirmació, el destinatari el pot rebre dues vegades.
 - **Han tornat els ginys de l’aplicació original (Android, iPhone/iPad).** Estadístiques locals, Seguiment de node, Telemetria.
@@ -24,6 +25,10 @@
 - **Avís del mode transparent.** Quan el dispositiu només reenvia senyals crus a un altre programa, l'aplicació avisa, atura l'enviament i permet desactivar aquest mode.
 - **Cadenat vermell obert a la conversa.** Una resposta xifrada amb la clau del canal es manté a la mateixa conversa privada i està marcada.
 ## better | Millores
+- **Mapa fosc amb tema fosc.** Fins que no trieu un mapa de la llista, amb el tema fosc el mapa és fosc; «OpenStreetMap – Mapa més fosc» també és a la llista.
+- **Pantalla més fluida.** El mapa apareix suaument, les llistes de selecció es despleguen des del seu botó, i els missatges i les pestanyes es mouen sense salts.
+- **Versió per al navegador.** Es carrega més de pressa, té un registre per descarregar i les funcions que li faltaven, com la sirena SOS, les fotos de la webcam i les etiquetes.
+- **Televisor.** Els jocs, l’alarma SOS, el desplaçament del mapa i la pantalla de ràdio funcionen amb el comandament.
 - **Velocitat de desplaçament de les llistes.** Com de ràpid torna a dalt la llista de nodes o de converses quan tornes a prémer la seva pestanya. Cap a la dreta, més lent i tranquil; cap a l’esquerra, més ràpid; a l’extrem esquerre la llista hi salta de cop. Des de lluny, primer s’acosta i després llisca suaument la resta.
 - **Mapa.** OpenStreetMap més nítid en pantalles denses; a l'iPhone i l'iPad el mapa torna sense esperes.
 - **Excursions: botó «Mostra al mapa» sota els gràfics.** En tocar un gràfic, el botó marca la ruta en aquell moment; en tocar la marca, aquesta queda eliminada.
@@ -104,6 +109,7 @@
 - Models nous per baixar: Bielik 11B v3.2, Qwen4 35B A3B. Qui tingui els anteriors (Bielik 11B v3, Qwen 3.6) els pot continuar fent servir.
 - Llista de nodes i missatges: el dispositiu que ha reenviat el paquet es mostra com un petit distintiu del seu color amb un nom curt, en lloc de text normal.
 ## fix | Errors corregits
+- Versió per al navegador: Safari 27.2 ja no mostra una pàgina en blanc, la simulació d’enllaç i la panoràmica tornen a carregar el relleu, i un error breu de USB ja no talla la connexió.
 - El botó Mapes torna sempre a la vista de tota la xarxa, també després de desplaçar el mapa i de tornar a l'aplicació des del segon pla.
 - Tornar a tocar la pestanya de nodes també esborra el text del camp de cerca, no només la llista.
 - Registre: tocar el mapa desa el punt de la pantalla, no del mapa, i els missatges curts sense contingut.

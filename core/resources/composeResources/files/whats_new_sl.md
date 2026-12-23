@@ -1,5 +1,6 @@
 # 6 | Različica v6 (2.8.6)
 ## new | Nove funkcije
+- **Gumbi na levi za levičarje.** Funkcije MT_SW → Videz → „Gumbi na levi“ premakne gumbe na levo stran.
 - **Pošlji pozneje.** Sporočilo čaka v tej napravi in gre, ko radio osebo spet sliši in ni označena kot odsotna (v kanalu: le ob določeni uri), ali ob izbrani uri. Aplikacija mora delovati in biti povezana z radiem; sicer gre pozneje. Prekličete ga nad vnosnim poljem. Ni v varnostnih kopijah.
 - **Samodejno ponavljanje.** Po napaki aplikacija počaka na 2 paketa iz omrežja in pošlje enkrat; po nadaljnjih neuspehih počaka na 5, 10 in nato vedno na 15 paketov. Uspeh vrne na 2. Po eno sporočilo, le iz zadnjih 24 ur. Če se je izgubila le potrditev, ga lahko prejemnik dobi dvakrat.
 - **Gradniki izvirne aplikacije so se vrnili (Android, iPhone/iPad).** Lokalna statistika, Sledenje vozlišču, Telemetrija.
@@ -24,6 +25,10 @@
 - **Opozorilo o prosojnem načinu.** Ko naprava samo posreduje surove signale drugemu programu, aplikacija opozori, ustavi pošiljanje in dovoli izklop tega načina.
 - **Rdeča odprta ključavnica v pogovoru.** Odgovor, zaščiten s ključem kanala, ostane v istem zasebnem pogovoru in je označen.
 ## better | Izboljšave
+- **Temna karta pri temni temi.** Dokler ne izberete karte s seznama, je karta pri temni temi temna; „OpenStreetMap – Temnejši zemljevid“ je tudi na seznamu.
+- **Gladkejši zaslon.** Zemljevid se nežno prikaže, seznami izbire se razvijejo izpod svojega gumba, sporočila in zavihki pa se premikajo brez sunkov.
+- **Različica za brskalnik.** Naloži se hitreje, ima dnevnik za prenos in funkcije, ki so manjkale, npr. sireno SOS, fotografije spletne kamere in oznake.
+- **Televizor.** Igre, opozorilo SOS, premikanje zemljevida in zaslon radia delujejo z daljincem.
 - **Hitrost drsenja seznamov.** Kako hitro se seznam vozlišč ali pogovorov vrne na vrh po ponovnem pritisku na njegov zavihek. Desno počasneje in mirneje, levo hitreje; na levem koncu seznam skoči takoj. Od daleč seznam najprej skoči bliže, preostanek poti pa gladko prepelje.
 - **Zemljevid.** Ostrejši OpenStreetMap na gostih zaslonih; na iPhonu in iPadu se zemljevid vrne brez čakanja.
 - **Pohodi: gumb „Pokaži na zemljevidu“ pod grafikoni.** Ob dotiku grafikona gumb na poti označi tisti trenutek; dotik oznake jo odstrani.
@@ -104,6 +109,7 @@
 - Novi modeli za prenos: Bielik 11B v3.2, Qwen4 35B A3B. Kdor ima prejšnje (Bielik 11B v3, Qwen 3.6), jih lahko uporablja še naprej.
 - Seznam vozlišč in sporočil: naprava, ki je posredovala paket, je prikazana kot majhna značka v svoji barvi s kratkim imenom, namesto navadnega besedila.
 ## fix | Odpravljene napake
+- Različica za brskalnik: Safari 27.2 ne prikazuje več prazne strani, simulacija povezave in panorama spet naložita teren, kratka napaka USB pa ne prekine več povezave.
 - Gumb Zemljevid se vedno vrne na pogled celotnega omrežja, tudi po premiku zemljevida in po vrnitvi v aplikacijo iz ozadja.
 - Ponovni dotik zavihka vozlišč počisti tudi besedilo v iskalnem polju, ne le seznama.
 - Dnevnik: dotik zemljevida zapiše mesto na zaslonu, ne na zemljevidu, kratka sporočila brez vsebine.
