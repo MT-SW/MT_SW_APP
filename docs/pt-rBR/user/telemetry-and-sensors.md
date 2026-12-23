@@ -1,9 +1,9 @@
 ---
-title: Telemetry & Sensors
-parent: User Guide
+title: Telemetria e sensores
+parent: Guia do usuário
 nav_order: 9
 last_updated: 2026-11-15
-description: Sensor data on the mesh — supported environment, air quality, and power sensors, plus configuration and viewing guides.
+description: Dados dos sensores na malha — sensores ambientais, de qualidade do ar e de energia compatíveis, além de guias de configuração e visualização.
 aliases:
   - sensors
   - environment
@@ -11,147 +11,147 @@ aliases:
   - power-metrics
 ---
 
-# Telemetry & Sensors
+# Telemetria e sensores
 
-MT_SW nodes can collect and share sensor data across the mesh network. Telemetry allows nodes equipped with sensors to broadcast environmental, power, and device health information, visible on the node detail screen and logged over time.
+Os nós da malha podem coletar e compartilhar dados de sensores pela rede. A telemetria permite que nós equipados com sensores transmitam informações ambientais, de energia e de saúde do dispositivo, visíveis na tela de detalhes do nó e registradas ao longo do tempo.
 
-## Device Telemetry
+## Telemetria do dispositivo
 
-All MT_SW nodes report basic device telemetry:
+Todos os nós da malha informam telemetria básica do dispositivo:
 
-| Metric        | Descrição                                       | Typical Range                                                      |
-| ------------- | ----------------------------------------------- | ------------------------------------------------------------------ |
-| Battery Level | Charge percentage                               | 0–100%                                                             |
-| Voltagem      | Battery voltage                                 | 3.0–4.2V (LiPo) |
-| ChUtil        | % of local airtime in use                       | 0–100%                                                             |
-| AirUtil       | % of the last hour this node spent transmitting | 0–100%                                                             |
-| Uptime        | Seconds since last boot                         | Varies                                                             |
+| Métrica | Descrição | Faixa típica |
+|--------|-------------|---------------|
+| Nível da bateria | Percentual de carga | 0–100% |
+| Tensão | Tensão da bateria | 3,0–4,2 V (LiPo) |
+| ChUtil | % do tempo de transmissão local em uso | 0–100% |
+| AirUtil | % da última hora em que este nó transmitiu | 0–100% |
+| Tempo ligado | Segundos desde a última inicialização | Varia |
 
-## Environment Sensors
+## Sensores ambientais
 
-Supported environmental sensors:
+Sensores ambientais compatíveis:
 
-### Temperature & Humidity
+### Temperatura e umidade
 
-| Sensor  | Temperatura | Umidade | Pressão | Notes                   |
-| ------- | ----------- | ------- | ------- | ----------------------- |
-| BME280  | ✓           | ✓       | ✓       | Recommended all-in-one  |
-| BME680  | ✓           | ✓       | ✓       | Adds gas resistance/IAQ |
-| SHT31   | ✓           | ✓       | —       | High accuracy           |
-| MCP9808 | ✓           | —       | —       | Precision temperature   |
-| LPS22   | —           | —       | ✓       | Pressure only           |
+| Sensor | Temperatura | Umidade | Pressão | Observações |
+|--------|-------------|----------|----------|-------|
+| BME280 | ✓ | ✓ | ✓ | Recomendado, tudo em um |
+| BME680 | ✓ | ✓ | ✓ | Acrescenta resistência a gases / IAQ |
+| SHT31 | ✓ | ✓ | — | Alta precisão |
+| MCP9808 | ✓ | — | — | Temperatura de precisão |
+| LPS22 | — | — | ✓ | Somente pressão |
 
-### Air Quality
+### Qualidade do ar
 
-| Sensor   | Metric                                             | Notes                                                                                                                                                                                                                      |
-| -------- | -------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| BME680   | Gas Resistance / IAQ                               | Volatile organic compounds                                                                                                                                                                                                 |
-| PMSA003I | PM1.0, PM2.5, PM10 | See [Air Quality Metrics](#air-quality-metrics)                                                                                                                                                                            |
-| SEN55    | PM, VOC, NOx, Temp, Humidity                       | Multi-sensor. Its VOC and NOx indexes show as cards and chart series                                                                                                                                       |
-| SEN6x    | PM, CO₂, Temp, Humidity                            | Its status register is always exported; when it reports a fault (fan, RH&T, gas, CO₂, HCHO or PM), the fault names appear as a Sensor Status card and on each Air Quality log entry |
+| Sensor | Métrica | Observações |
+|--------|--------|-------|
+| BME680 | Resistência a gases / IAQ | Compostos orgânicos voláteis |
+| PMSA003I | PM1.0, PM2.5, PM10 | Veja [Métricas de qualidade do ar](#air-quality-metrics) |
+| SEN55 | PM, VOC, NOx, temperatura, umidade | Sensor de múltiplas medições. Seus índices de VOC e NOx aparecem como cartões e séries de gráfico |
+| SEN6x | PM, CO₂, temperatura, umidade | Seu registro de status é sempre exportado; quando ele informa uma falha (ventilador, RH&T, gás, CO₂, HCHO ou PM), os nomes das falhas aparecem como um cartão de Status do sensor e em cada entrada do registro de qualidade do ar |
 
-### Soil
+### Solo
 
-| Metric     | Unit    | Notes                                           |
-| ---------- | ------- | ----------------------------------------------- |
-| Soil Temp  | °C / °F | Reported alongside soil moisture by soil probes |
-| Soil Moist | %       | Volumetric water content                        |
+| Métrica | Unidade | Observações |
+|--------|------|-------|
+| Temperatura do solo | °C / °F | Informada junto com a umidade do solo pelas sondas de solo |
+| Umidade do solo | % | Teor volumétrico de água |
 
-Both appear as info cards on the node detail screen, next to the other environment readings.
+Ambas aparecem como cartões de informação na tela de detalhes do nó, ao lado das demais leituras ambientais.
 
-Soil probe and water-quality sonde chemistry (pH, conductivity, salinity, NPK, dissolved oxygen, ORP, turbidity, nitrate, ammonium, oxygen demand, solar irradiance) appears as a **Soil & Water** row of info cards on the node detail screen once a node reports any of it, and is included in the node database export. It has no chart or log screen, and the row has no request button.
+As medições químicas de sondas de solo e de sondas de qualidade da água (pH, condutividade, salinidade, NPK, oxigênio dissolvido, ORP, turbidez, nitrato, amônio, demanda de oxigênio, irradiância solar) aparecem como uma linha de cartões de informação **Solo e água** na tela de detalhes do nó, assim que um nó informar alguma delas, e são incluídas na exportação do banco de dados de nós. Essa linha não tem tela de gráfico nem de registro, e não tem botão de solicitação.
 
-### Light & UV
+### Luz e UV
 
-| Sensor   | Metric                                 |
-| -------- | -------------------------------------- |
-| OPT3001  | Ambient light (lux) |
-| VEML7700 | Ambient light (lux) |
-| LTR390   | UV index                               |
+| Sensor | Métrica |
+|--------|--------|
+| OPT3001 | Luz ambiente (lux) |
+| VEML7700 | Luz ambiente (lux) |
+| LTR390 | Índice UV |
 
-### Weather and Other Readings
+### Clima e outras leituras
 
-| Metric                                                 | Unit                 | Where it appears                                                                                                                                                                                                              |
-| ------------------------------------------------------ | -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Wind speed                                             | km/h or mph          | Card and chart. Sensors report meters per second; the app converts to match your unit setting, and the chart uses the same unit as the card                                                                   |
-| Wind direction, gust, and lull                         | degrees, km/h or mph | Listed with each reading on the Environment Metrics screen; not charted                                                                                                                                                       |
-| Rainfall, last hour and last 24 hours                  | mm or in             | Listed with each reading on the Environment Metrics screen; not charted                                                                                                                                                       |
-| Lightning, strikes in the last hour and storm distance | count, km or mi      | Card and listed with each reading on the Environment Metrics screen; not charted. From an AS3935 detector. Storm distance is always in km or mi, since the detector resolves whole kilometers |
-| Radiação                                               | µR/h                 | Card and chart                                                                                                                                                                                                                |
-| Peso                                                   | kg or lb             | Card only — load cells, such as a beehive scale                                                                                                                                                                               |
-| Distância                                              | mm or in             | Card only — water level, from a distance sensor                                                                                                                                                                               |
-| Dew point                                              | °C or °F             | Card only — computed from temperature and humidity                                                                                                                                                                            |
-| 1-Wire temperature                                     | °C or °F             | Card and chart, up to eight DS18B20-style probes                                                                                                                                                                              |
-| ADC voltage                                            | V                    | Card and chart, up to eight raw analog channels                                                                                                                                                                               |
+| Métrica | Unidade | Onde aparece |
+|--------|------|------------------|
+| Velocidade do vento | km/h ou mph | Cartão e gráfico. Os sensores informam metros por segundo; o aplicativo converte para a sua configuração de unidade, e o gráfico usa a mesma unidade do cartão |
+| Direção do vento, rajada e calmaria | graus, km/h ou mph | Listadas com cada leitura na tela de Métricas ambientais; não aparecem em gráfico |
+| Chuva, última hora e últimas 24 horas | mm ou in | Listadas com cada leitura na tela de Métricas ambientais; não aparecem em gráfico |
+| Raios, descargas na última hora e distância da tempestade | contagem, km ou mi | Cartão e listados com cada leitura na tela de Métricas ambientais; não aparecem em gráfico. Vêm de um detector AS3935. A distância da tempestade é sempre em km ou mi, já que o detector resolve apenas quilômetros inteiros |
+| Radiação | µR/h | Cartão e gráfico |
+| Peso | kg ou lb | Somente cartão — células de carga, como a balança de uma colmeia |
+| Distância | mm ou in | Somente cartão — nível de água, a partir de um sensor de distância |
+| Ponto de orvalho | °C ou °F | Somente cartão — calculado a partir da temperatura e da umidade |
+| Temperatura 1-Wire | °C ou °F | Cartão e gráfico, até oito sondas tipo DS18B20 |
+| Tensão ADC | V | Cartão e gráfico, até oito canais analógicos brutos |
 
-## Power Metrics
+## Métricas de energia
 
-Nodes with INA-series power sensors can report:
+Nós com sensores de energia da série INA podem informar:
 
-| Metric   | Descrição                       |
-| -------- | ------------------------------- |
-| Voltagem | Per-channel voltage reading     |
-| Atual    | Per-channel current draw, in mA |
+| Métrica | Descrição |
+|--------|-------------|
+| Tensão | Leitura de tensão por canal |
+| Corrente | Consumo de corrente por canal, em mA |
 
-The node detail screen shows read-only cards for every channel that reported data, up to eight. Use the chart button on the **Power Metrics** row to open the chart screen, which lists a chip for every channel that reported data — up to eight — and charts the one you select. Rename a channel there, in the label field under the chips, to something like Solar or Battery. There is no separate wattage reading; the app charts voltage and current, and does not compute power from them.
+A tela de detalhes do nó mostra cartões somente de leitura para cada canal que informou dados, até oito. Use o botão de gráfico na linha **Métricas de energia** para abrir a tela de gráfico, que lista uma etiqueta para cada canal que informou dados — até oito — e exibe o gráfico do canal que você selecionar. Renomeie um canal ali, no campo de rótulo abaixo das etiquetas, para algo como Solar ou Bateria. Não há uma leitura de potência em watts separada; o aplicativo mostra o gráfico de tensão e corrente, e não calcula a potência a partir deles.
 
-Useful for monitoring solar charging or battery health on remote nodes.
+Útil para monitorar a carga solar ou a saúde da bateria em nós remotos.
 
-## Configuring Telemetry
+## Configurando a telemetria
 
-1. Navigate to **Settings → Module configuration → Telemetry**.
-2. Each metric group has its own enable toggle and its own interval:
+1. Vá para **Configurações → Configuração de módulos → Telemetria**.
+2. Cada grupo de métricas tem sua própria chave de ativação e seu próprio intervalo:
+   - **Métricas do dispositivo** — bateria, tensão, tempo ligado, ChUtil e AirUtil. Sua chave, **Transmitir métricas do dispositivo**, aparece somente no firmware 2.7.13 e posteriores. Quando desligada, o nó deixa de transmitir essas métricas para a malha, mas continua enviando-as ao aplicativo conectado; em firmwares mais antigos você pode alterar o intervalo, mas não parar a transmissão
+   - **Métricas ambientais** — temperatura, umidade, pressão e as demais leituras dos sensores
+   - **Métricas de qualidade do ar** — leituras de partículas e CO₂
+   - **Métricas de energia** — as leituras de tensão e corrente por canal
 
-   - **Device Metrics** — battery, voltage, uptime, ChUtil, and AirUtil. Its toggle, **Broadcast Device Metrics**, appears only on firmware 2.7.13 and later. Turned off, the node stops broadcasting these metrics to the mesh but still sends them to the connected app; on older firmware you can change the interval but not stop the broadcast
-   - **Environment Metrics** — temperature, humidity, pressure and the other sensor readings
-   - **Air Quality Metrics** — particulate and CO₂ readings
-   - **Power Metrics** — the per-channel voltage and current readings
+      O grupo ambiental tem uma chave extra, **Mostrar na tela do dispositivo**, para exibir suas leituras na
+   tela do próprio nó, e **Exibir em Fahrenheit** para mostrar as temperaturas dele em Fahrenheit ali. O grupo
+   de energia tem **Tela de energia** para o mesmo fim.
 
-   Environment has an extra toggle, **Show on device screen**, to show its readings on the node's own
-   screen, and **Display Fahrenheit** to show its temperatures there in Fahrenheit. Power has
-   **Power Screen** for the same purpose.
+### Escolhendo um intervalo
 
-### Choosing an Interval
+Estes são valores nominais, não horários fixos. Em uma malha congestionada, o firmware recua automaticamente
+para intervalos mais longos conforme o número de nós online, então você não precisa ajustá-los manualmente
+pelo tamanho da malha. Aumente-os de propósito apenas para economizar bateria.
 
-These are nominal values, not hard schedules. On a congested mesh the firmware automatically
-backs off to longer intervals based on how many nodes are online, so you do not need to
-hand-tune them for mesh size. Lengthen them deliberately only to save battery.
 
-## Air Quality Metrics
+## Métricas de qualidade do ar
 
-Nodes with particulate matter or CO₂ sensors report air quality data:
+Nós com sensores de material particulado ou de CO₂ informam dados de qualidade do ar:
 
-| Metric                | Unit  | Descrição                                                          |
-| --------------------- | ----- | ------------------------------------------------------------------ |
-| PM1.0 | µg/m³ | Ultrafine particulate matter                                       |
-| PM2.5 | µg/m³ | Fine particulate matter                                            |
-| PM10                  | µg/m³ | Coarse particulate matter                                          |
-| VOC Index             | 1–500 | Volatile organic compounds, from a Sensirion SGP40, SGP41 or SEN5x |
-| NOx Index             | 1–500 | Nitrogen oxides, from a Sensirion SGP41 or SEN5x                   |
-| CO₂                   | ppm   | Carbon dioxide concentration                                       |
+| Métrica | Unidade | Descrição |
+|--------|------|-------------|
+| PM1.0 | µg/m³ | Material particulado ultrafino |
+| PM2.5 | µg/m³ | Material particulado fino |
+| PM10 | µg/m³ | Material particulado grosso |
+| Índice de VOC | 1–500 | Compostos orgânicos voláteis, de um Sensirion SGP40, SGP41 ou SEN5x |
+| Índice de NOx | 1–500 | Óxidos de nitrogênio, de um Sensirion SGP41 ou SEN5x |
+| CO₂ | ppm | Concentração de dióxido de carbono |
 
-CO₂ sensors such as the SCD4x also report their own temperature and humidity, which appear alongside the readings above. From PM2.5 history the app additionally derives an **EPA NowCast AQI** value.
+Sensores de CO₂ como o SCD4x também informam a própria temperatura e umidade, que aparecem junto das leituras acima. A partir do histórico de PM2.5, o aplicativo ainda calcula um valor de **EPA NowCast AQI**.
 
-The CO₂ reading is color-coded by severity (Good → Stuffy → Poor → Unsafe → Evacuate). See [Node Metrics — Air Quality](node-metrics#air-quality-metrics) for the exact ppm bands, colors, and AQI detail.
+A leitura de CO₂ é colorida conforme a gravidade (Bom → Abafado → Ruim → Perigoso → Evacuar). Veja [Métricas do nó — Qualidade do ar](node-metrics#air-quality-metrics) para as faixas exatas de ppm, as cores e os detalhes do AQI.
 
-Air quality data can be viewed as info cards on the node detail screen, charted over time, and exported to CSV.
+Os dados de qualidade do ar podem ser vistos como cartões de informação na tela de detalhes do nó, representados em gráfico ao longo do tempo e exportados para CSV.
 
-## Viewing Telemetry
+## Visualizando a telemetria
 
-1. Navigate to **Nodes** and select a node.
-2. The **Telemetry** section lists a row for each metric type — Device, Environment, Air Quality, Power, Host, PAX, and the rest — whether or not this node has reported it. A row fills in with readings, and grows a chart button, once that node has sent that kind of telemetry. An empty row means nothing has arrived, not that the sensor is missing. **Soil & Water** is the exception: its row appears only after the node reports soil or water readings.
-3. Use the chart button on a row to open that metric's history, where you can pick a time frame. The Device, Environment, Air Quality, Power, Signal Quality, and Position screens also export their readings as CSV.
+1. Vá para **Nós** e selecione um nó.
+2. A seção **Telemetria** lista uma linha para cada tipo de métrica — Dispositivo, Ambiente, Qualidade do ar, Energia, Host, PAX e as demais — tendo ou não esse nó informado. Uma linha se preenche com leituras e ganha um botão de gráfico assim que esse nó enviar aquele tipo de telemetria. Uma linha vazia significa que nada chegou, e não que o sensor está ausente. **Solo e água** é a exceção: sua linha só aparece depois que o nó informa leituras de solo ou água.
+3. Use o botão de gráfico de uma linha para abrir o histórico daquela métrica, onde você pode escolher um período. As telas de Dispositivo, Ambiente, Qualidade do ar, Energia, Qualidade do sinal e Posição também exportam suas leituras em CSV.
 
-![Node detail screen with the telemetry chart action menu open](../../assets/screenshots/node-metrics_telemetric_actions.png)
+![Tela de detalhes do nó com o menu de ações do gráfico de telemetria aberto](../../assets/screenshots/node-metrics_telemetric_actions.png)
 
-## Troubleshooting
+## Solução de problemas
 
-- **No environment data showing?** The remote node needs a physical sensor connected (e.g., BME280 on I2C). Device telemetry (battery, uptime) is always available, but environment metrics require hardware.
-- **Stale readings?** Check the reporting interval — very long intervals (7200s+) mean data updates infrequently. Also verify the remote node is still online.
-- **Sensor conflict on I2C bus?** Some sensors share I2C addresses. If you have multiple sensors on the same bus, check for address collisions in the node's serial debug output.
+- **Nenhum dado ambiental aparece?** O nó remoto precisa de um sensor físico conectado (por exemplo, um BME280 no I2C). A telemetria do dispositivo (bateria, tempo ligado) está sempre disponível, mas as métricas ambientais exigem hardware.
+- **Leituras antigas?** Verifique o intervalo de envio — intervalos muito longos (7200 s ou mais) significam que os dados são atualizados raramente. Verifique também se o nó remoto ainda está online.
+- **Conflito de sensores no barramento I2C?** Alguns sensores compartilham endereços I2C. Se você tem vários sensores no mesmo barramento, procure colisões de endereço na saída de depuração serial do nó.
 
-## Related Topics
+## Tópicos relacionados
 
-- [Node Metrics](node-metrics) — view telemetry data on the node detail screen
-- [Settings — Modules & Admin](settings-module-admin) — telemetry module configuration
-- [Units & Locale](units-and-locale) — temperature and pressure display units
+- [Métricas do nó](node-metrics) — veja os dados de telemetria na tela de detalhes do nó
+- [Configurações — Módulos e administração](settings-module-admin) — configuração do módulo de telemetria
+- [Unidades e região](units-and-locale) — unidades de exibição de temperatura e pressão

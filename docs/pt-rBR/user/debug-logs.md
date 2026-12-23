@@ -1,9 +1,9 @@
 ---
-title: Debug Logs
-parent: User Guide
+title: Logs de depuração
+parent: Guia do usuário
 nav_order: 22
-last_updated: 2026-11-15
-description: View and export the app's own debug logs from inside the app, and attach a capture to a GitHub issue to help diagnose bugs — no adb required.
+last_updated: 2026-11-16
+description: Veja e exporte os logs de depuração do próprio aplicativo de dentro dele, e anexe uma captura a um relatório de erro para ajudar a diagnosticar problemas — sem precisar de adb.
 aliases:
   - debug-logs
   - logcat
@@ -11,68 +11,69 @@ aliases:
   - bug-report
 ---
 
-# Debug Logs
+# Logs de depuração
 
-When something misbehaves, the app's debug logs are the single most useful thing you can attach to a bug report. MT_SW can capture them **for you, from inside the app** — you don't need `adb` or any desktop tooling to collect them.
+Quando algo funciona mal, os logs de depuração do aplicativo são a coisa mais útil que você pode anexar a um relatório de erro. O MT_SW pode capturá-los **para você, de dentro do aplicativo** — você não precisa de `adb` nem de nenhuma ferramenta de computador para coletá-los.
 
-Open the **Debug Panel** from **Settings → Advanced → Debug Panel**.
+Abra o **Painel de depuração** em **Configurações → Avançado → Painel de depuração**.
 
-If you're filing an issue, export your logs (see [Exporting](#exporting)) and attach the `.txt` file to your report on the [Meshtastic-Android issue tracker](https://github.com/meshtastic/Meshtastic-Android/issues). A log capture that covers the moment the problem happened turns "it doesn't work" into something a developer can actually track down.
+Se você estiver abrindo um relatório, exporte os seus logs (veja [Exportando](#exporting)) e anexe o arquivo `.txt` ao seu relatório: relate os erros do MT_SW por **Configurações → Relatar um erro ou ideia** (o nosso Discord, os grupos e a mesh); somente quando o erro também acontece no aplicativo original você pode relatá-lo no [rastreador de problemas do Meshtastic-Android](https://github.com/meshtastic/Meshtastic-Android/issues). Uma captura de log que cubra o momento do problema transforma "não funciona" em algo que um desenvolvedor realmente consegue rastrear.
 
-## The two tabs
+## As duas abas
 
-The Debug Panel has three tabs:
+O Painel de depuração tem quatro abas (**Logs do dispositivo** é uma adição do MT_SW):
 
-- **Packets** — the decoded mesh traffic your node has sent and received (protocol-level messages). Useful for diagnosing mesh and routing behavior.
-- **App logs** — the app's own diagnostic log (Android _logcat_), including warnings, errors, and stack traces from the app itself. This is usually what a bug report needs.
-- **Mirror** — a live view of the connected node's screen with remote controls; see [Mirror](#mirror).
+- **Pacotes** — o tráfego decodificado da mesh que o seu nó enviou e recebeu (mensagens no nível do protocolo). Útil para diagnosticar o comportamento da mesh e do roteamento.
+- **Logs do app** — o log de diagnóstico do próprio aplicativo (o *logcat* do Android), incluindo avisos, erros e rastros de pilha do próprio aplicativo. Normalmente é isso que um relatório de erro precisa.
+- **Logs do dispositivo** — logs ao vivo enviados pelo próprio rádio (o mesmo que na sua porta serial), com busca, cores por nível e exportação. Ative antes "Logs de depuração" nas configurações de segurança do dispositivo. Pelo Bluetooth funciona com qualquer firmware; pelo Wi-Fi e pelo USB, somente com o firmware MT_SW.
+- **Espelho** — uma visão ao vivo da tela do nó conectado com controles remotos; veja [Espelho](#mirror).
 
-The **Packets** and **App logs** tabs each have their own **export** button and produce their own file, so you can grab whichever is relevant — or both.
+As abas **Pacotes** e **Logs do app** têm cada uma o próprio botão de **exportar** e geram um arquivo próprio, então você pode pegar a que for relevante — ou as duas.
 
-## Viewing packets
+## Vendo os pacotes
 
-The **Packets** tab lists each logged packet; tap one to expand it, including its decoded payload where there is one.
+A aba **Pacotes** lista cada pacote registrado; toque em um para expandi-lo, incluindo o conteúdo decodificado quando houver.
 
-- **Search** — type in **Search in logs…** to highlight matches, and step between them with the arrows.
-- **Filters** — add your own text filters, or pick from **Preset Filters**: your own node ID, the broadcast address `!ffffffff`, `decoded`, today's date, and each port name. The match toggle switches between matching any filter and matching all of them.
-- **Settings** — the gear icon shows **Store mesh logs**, which turns writing packets to the log on or off, and **MeshLog retention period**, from one hour to a year, or **Never delete logs**.
-- **Clear Logs** — the delete icon removes every stored packet, after you confirm.
+- **Busca** — digite em **Pesquisar nos logs…** para destacar as ocorrências, e avance entre elas com as setas.
+- **Filtros** — adicione os seus próprios filtros de texto, ou escolha entre **Filtros predefinidos**: o ID do seu nó, o endereço de transmissão `!ffffffff`, `decoded`, a data de hoje e cada nome de porta. A opção de correspondência alterna entre corresponder a qualquer filtro ou a todos eles.
+- **Configurações** — o ícone de engrenagem mostra **Guardar logs da mesh**, que liga ou desliga a gravação de pacotes no log, e **Período de retenção do MeshLog**, de uma hora a um ano, ou **Nunca apagar logs**.
+- **Limpar logs** — o ícone de lixeira remove todos os pacotes guardados, depois de você confirmar.
 
-## Viewing app logs
+## Vendo os logs do app
 
-The **App logs** tab shows the most recent log lines from **this app only** — never other apps on your phone.
+A aba **Logs do app** mostra as linhas de log mais recentes **somente deste aplicativo** — nunca de outros aplicativos do seu celular.
 
-- **Search** — type in the search box to filter to matching lines.
-- **Level filter** — the **V / D / I / W / E** chips toggle Verbose, Debug, Info, Warn, and Error lines. Tap a level to hide it; tap again to bring it back. Fatal lines are always shown.
-- **Refresh** — the refresh icon re-reads the latest logs.
+- **Busca** — digite na caixa de busca para filtrar as linhas correspondentes.
+- **Filtro de nível** — os chips **V / D / I / W / E** ligam e desligam as linhas Verbose, Debug, Info, Warn e Error. Toque em um nível para ocultá-lo; toque de novo para mostrá-lo. Linhas Fatal são sempre exibidas.
+- **Atualizar** — o ícone de atualizar relê os logs mais recentes.
 
-Error and warning lines are tinted so problems stand out.
+Linhas de erro e de aviso ganham cor, para que os problemas se destaquem.
 
-## Mirror
+## Espelho
 
-The **Mirror** tab shows the screen of the connected node. It reads **Not connected to a device.** with no connection, and **Screen mirroring needs newer firmware** when the node does not report a display; the D-pad still sends keys in that case.
+A aba **Espelho** mostra a tela do nó conectado. Ela diz **Não conectado a um dispositivo.** sem conexão, e **O espelhamento de tela precisa de firmware mais novo** quando o nó não informa um display; o direcional continua enviando teclas nesse caso.
 
-- **Mirror off / Mirroring** — the switch streams the screen continuously, and **Refresh** fetches one frame. On an e-ink display prefer **Refresh**, since the screen updates slowly.
-- **D-pad** — arrow keys, **OK**, and **Back** press the node's buttons.
-- **Keyboard** — the **Keyboard** chip captures keys: arrows navigate, Enter is OK, Esc is back, and typed text reaches the node. On a node without a touch panel, tapping the mirrored screen toggles it too. On a touch-capable node, a tap or touch & hold on the image sends a touch, and a swipe sends one direction.
+- **Espelho desligado / Espelhando** — a chave transmite a tela continuamente, e **Atualizar** busca um quadro. Em um display e-ink, prefira **Atualizar**, pois a tela demora a atualizar.
+- **Direcional** — as setas, **OK** e **Voltar** pressionam os botões do nó.
+- **Teclado** — o chip **Teclado** captura as teclas: as setas navegam, Enter é OK, Esc é voltar, e o texto digitado chega ao nó. Em um nó sem painel de toque, tocar na tela espelhada também alterna o teclado. Em um nó com toque, um toque ou toque e segure na imagem envia um toque, e um deslize envia uma direção.
 
-Mirroring stops when you leave the tab, and the controls are off on a managed node.
+O espelhamento para quando você sai da aba, e os controles ficam desligados em um nó gerenciado.
 
-Mirroring needs firmware newer than 2.8.2 on a node running BaseUI. InkHUD nodes can't be mirrored, and Meshtastic UI (MUI) nodes only on firmware built with MUI mirroring, which no release enables, and only on boards that can also run BaseUI. An MUI node streams to one connection at a time, so a second app gets no picture until the first stops.
+O espelhamento exige firmware mais novo que 2.8.2 em um nó que roda o BaseUI. Nós com InkHUD não podem ser espelhados, e nós com Meshtastic UI (MUI) só quando o firmware foi compilado com espelhamento MUI, o que nenhuma versão habilita, e somente em placas que também conseguem rodar o BaseUI. Um nó MUI transmite para uma conexão por vez, então um segundo aplicativo não recebe imagem até o primeiro parar.
 
-## Exporting
+## Exportando
 
-Tap the **download** icon to save the current logs to a file. The app first shows a warning about what the file contains — confirm it, then choose where the file goes through the system file picker. The file is named with a timestamp (for example `meshtastic_logcat_20260701_143312.txt`) so repeated exports never overwrite each other. The same warning guards the **Packets** tab export.
+Toque no ícone de **download** para salvar os logs atuais em um arquivo. O aplicativo mostra primeiro um aviso sobre o que o arquivo contém — confirme e depois escolha onde o arquivo vai pelo seletor de arquivos do sistema. O arquivo recebe um nome com data e hora (por exemplo `meshtastic_logcat_20260701_143312.txt`), para que exportações repetidas nunca se sobrescrevam. O mesmo aviso protege a exportação da aba **Pacotes**. Depois do aviso, o aplicativo pede o formato: texto ou JSON (os mesmos dados, sem chaves e senhas, em forma estruturada), para os logs de pacotes, os logs do dispositivo e o logcat.
 
-Attach that file to your GitHub issue.
+Anexe esse arquivo ao seu relatório (veja acima para onde enviá-lo).
 
-> 🔒 **Privacy:** Exports automatically **redact** private keys, admin keys, session passkeys, and channel PSKs, and suppress raw packet bytes. Everything else stays — the file can contain your message text, precise locations, and node details. Read it before sharing it publicly, and share privately if you have any doubt.
+> 🔒 **Privacidade:** As exportações **ocultam automaticamente** chaves privadas, chaves de administrador, senhas de sessão e PSKs de canal, e suprimem os bytes brutos dos pacotes. Todo o resto permanece — o arquivo pode conter o texto das suas mensagens, localizações precisas e detalhes dos nós. Leia antes de compartilhar publicamente, e compartilhe em particular se tiver qualquer dúvida.
 
-## Desktop
+## Computador
 
-The desktop app has no system logcat, so the **App logs** tab shows the app's own captured log output instead. Search, filtering, and export work the same way. Release builds capture Info, Warn, and Error lines; Verbose and Debug lines appear only in development builds.
+O aplicativo de computador não tem logcat do sistema, então a aba **Logs do app** mostra a saída de log capturada pelo próprio aplicativo. Busca, filtragem e exportação funcionam da mesma forma. As versões de lançamento capturam linhas Info, Warn e Error; linhas Verbose e Debug aparecem somente nas versões de desenvolvimento.
 
-## Related Topics
+## Tópicos relacionados
 
-- [Help & In-App Docs](help-and-docs) — reading this documentation offline inside the app
-- [Connections](connections) — if the problem is getting connected to your node in the first place
+- [Ajuda e documentação no app](help-and-docs) — ler esta documentação offline, dentro do aplicativo
+- [Conexões](connections) — se o problema for conseguir conectar-se ao seu nó

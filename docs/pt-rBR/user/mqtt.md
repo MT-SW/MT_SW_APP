@@ -1,9 +1,9 @@
 ---
 title: MQTT
-parent: User Guide
+parent: Guia do usuário
 nav_order: 11
 last_updated: 2026-12-22
-description: Bridge your mesh to the internet — MQTT broker setup, encryption layers, and map reporting.
+description: Conecte sua malha à internet — configuração do broker MQTT, camadas de criptografia e relatórios de mapa.
 aliases:
   - mqtt
   - internet-bridge
@@ -12,181 +12,153 @@ aliases:
 
 # MQTT
 
-MQTT bridges your mesh network to the internet, enabling long-range communication beyond radio range.
+O MQTT conecta a sua malha de rede à internet, permitindo comunicação além do alcance do rádio.
 
-## Overview
+## Visão geral
 
-The MQTT module connects your node to an MQTT broker, allowing:
+O módulo MQTT conecta o seu nó a um broker MQTT, permitindo:
+- Que mensagens cheguem a nós em malhas físicas diferentes pela internet
+- Integração com sistemas de automação residencial e monitoramento
+- Publicação de posições dos nós no mapa público da malha
+- Pipelines de dados personalizados para registro e alertas
 
-- Messages to reach nodes on different physical meshes via the internet
-- Integration with home automation and monitoring systems
-- Publishing node positions to the public MT_SW map
-- Custom data pipelines for logging and alerting
-
-## How It Works
+## Como funciona
 
 ```text
-[Your Node] → Radio → [Gateway Node with Wi-Fi] → MQTT Broker → [Remote Gateway] → Radio → [Remote Node]
+[Seu nó] → Rádio → [Nó gateway com Wi-Fi] → Broker MQTT → [Gateway remoto] → Rádio → [Nó remoto]
 ```
 
-A gateway node with internet access (Wi-Fi or Ethernet) publishes mesh messages to an MQTT topic. Remote gateways subscribed to the same topic inject those messages into their local mesh.
+Um nó gateway com acesso à internet (Wi-Fi ou Ethernet) publica as mensagens da malha em um tópico MQTT. Gateways remotos inscritos no mesmo tópico injetam essas mensagens na malha local deles.
 
-## Configuration
+## Configuração
 
-### Enabling MQTT
+### Ativar o MQTT
 
-1. Navigate to **Settings → Module configuration → MQTT**.
-2. Turn on **MQTT Enabled**.
-3. Configure the broker connection:
+1. Vá em **Configurações → Configuração de módulos → MQTT**.
+2. Ative **MQTT ativado**.
+3. Configure a conexão com o broker:
 
-| Setting                 | Descrição                                                                                                                                                   | Padrão                                                                                                 |
-| ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
-| **Address**             | MQTT broker hostname. Empty means the public broker                                                                                         | mqtt.meshtastic.org                                                    |
-| **Username**            | Broker authentication                                                                                                                                       | meshdev                                                                                                |
-| **Password**            | Broker authentication                                                                                                                                       | large4cats                                                                                             |
-| **Encryption Enabled**  | Publish packets still encrypted with the channel key                                                                                                        | Enabled                                                                                                |
-| **JSON Output Enabled** | Shown only for a node on firmware older than 2.8, or while the setting is still on. See [Message Formats](#message-formats) | Disabled                                                                                               |
-| **TLS Enabled**         | Secure connection to broker                                                                                                                                 | Disabled                                                                                               |
-| **Root Topic**          | Base topic for messages. Letters in any script are accepted. An empty field uses the firmware default                       | `msh`, which the node rewrites to `msh/<REGION>` when you set a region while it uses the public broker |
-| **MQTT Client Proxy**   | Relay MQTT through the connected app                                                                                                                        | Disabled                                                                                               |
-| **Map Reporting**       | Report position to public map                                                                                                                               | Disabled                                                                                               |
+| Configuração | Descrição | Padrão |
+|---------|-------------|---------|
+| **Endereço** | Nome de host do broker MQTT. Vazio significa o broker público | mqtt.meshtastic.org |
+| **Usuário** | Autenticação no broker | meshdev |
+| **Senha** | Autenticação no broker | large4cats |
+| **Criptografia ativada** | Os pacotes publicados continuam criptografados com a chave do canal | Ativada |
+| **Saída em JSON ativada** | Mostrada apenas para um nó com firmware anterior à versão 2.8, ou enquanto a configuração ainda estiver ligada. Veja [Formatos de mensagem](#message-formats) | Desativada |
+| **TLS ativado** | Conexão segura com o broker | Desativado |
+| **Tópico raiz** | Tópico base das mensagens. Letras de qualquer alfabeto são aceitas. Um campo vazio usa o padrão do firmware | `msh`, que o nó reescreve como `msh/<REGIÃO>` quando você define uma região enquanto ele usa o broker público |
+| **Proxy de cliente MQTT** | Retransmite o MQTT pelo aplicativo conectado | Desativado |
+| **Relatório de mapa** | Informa a posição ao mapa público | Desativado |
 
-A root the node would reject turns the field red and blocks **Save**: spaces or control characters, `+` or `#`, a trailing slash, two slashes in a row, or a last segment of `2`. The field takes at most 31 bytes (æ, ø and å count as two) and ignores typing past that.
+Uma raiz que o nó rejeitaria deixa o campo vermelho e bloqueia **Salvar**: espaços ou caracteres de controle, `+` ou `#`, uma barra final, duas barras seguidas, ou um último segmento `2`. O campo aceita no máximo 31 bytes (æ, ø e å contam como dois) e ignora o que for digitado além disso.
 
-### Connection Status and Test Connection
+### Estado da conexão e teste de conexão
 
-The top of the MQTT settings screen shows the status of the relay this app runs:
-**Connected**, **Connecting…**, **Reconnecting…**, **Disconnected**, or **Inactive**. It reads
-**Inactive** whenever the app is not relaying, which includes the normal case of a node
-reaching the broker over its own Wi-Fi or Ethernet. The node's own connection to the broker is
-not reported here.
+No topo da tela de configurações do MQTT aparece o estado do relay que este aplicativo executa: **Conectado**, **Conectando…**, **Reconectando…**, **Desconectado** ou **Inativo**. Ele mostra **Inativo** sempre que o aplicativo não está retransmitindo, o que inclui o caso normal de um nó que alcança o broker pelo próprio Wi-Fi ou Ethernet. A conexão do próprio nó com o broker não é informada aqui.
 
-When the broker accepts the connection but refuses a subscription, the status names the refused
-topics and the broker's reason: _Connected, but the broker refused every topic_ when nothing was
-granted, or _Connected, but the broker refused_ followed by the topics when only some were. A
-broker's access-control list is the usual cause.
+Quando o broker aceita a conexão mas recusa uma inscrição, o estado informa os tópicos recusados e o motivo do broker: *Conectado, mas o broker recusou todos os tópicos* quando nada foi concedido, ou *Conectado, mas o broker recusou* seguido dos tópicos quando apenas alguns foram. A causa mais comum é a lista de controle de acesso do broker.
 
-**Test connection** probes the broker before you commit the settings to the node, and
-distinguishes the failure modes: the hostname not resolving, the TCP connection being refused,
-TLS failing, the attempt timing out, or the broker rejecting your credentials with a reason.
+**Testar conexão** verifica o broker antes de você gravar as configurações no nó, e distingue os tipos de falha: o nome do host não resolve, a conexão TCP é recusada, o TLS falha, a tentativa expira, ou o broker rejeita suas credenciais com um motivo.
 
-On desktop, a broker whose certificate comes from a private certificate authority works once that
-authority is trusted by the operating system. Restart the app after adding the authority.
+No computador, um broker cujo certificado vem de uma autoridade certificadora privada funciona quando essa autoridade é confiável para o sistema operacional. Reinicie o aplicativo depois de adicionar a autoridade.
 
-In the web app, the browser reaches a broker only over WebSocket. With a bare broker address,
-the default `mqtt.meshtastic.org` included, **Test connection** and **Find topics near you** stop
-with "A browser reaches MQTT only over WebSocket. Set the broker address to its wss:// URL.", and
-so does the status once **MQTT Client Proxy** has the app relay; without it the status stays
-**Inactive**. This covers only what the app itself connects to; a node reaching the broker over
-its own Wi-Fi is unaffected.
+No aplicativo web, o navegador só alcança um broker por WebSocket. Com um endereço de broker simples, incluindo o padrão `mqtt.meshtastic.org`, **Testar conexão** e **Encontrar tópicos perto de você** param com a mensagem "Um navegador só alcança MQTT por WebSocket. Defina o endereço do broker como sua URL wss://.", e o mesmo acontece com o estado quando o **Proxy de cliente MQTT** faz o aplicativo retransmitir; sem ele, o estado continua **Inativo**. Isso vale somente para o que o próprio aplicativo conecta; a conexão de um nó pelo próprio Wi-Fi ou Ethernet não é afetada.
 
-### Find Topics Near You
+### Encontrar tópicos perto de você
 
-The region topic (`msh/US`) carries every gateway in the region. **Find topics near you**, under
-the root topic field, listens to the broker for one minute and lists the narrower roots in use
-around you, with the number of nodes heard on each.
+O tópico da região (`msh/US`) transporta todos os gateways da região. **Encontrar tópicos perto de você**, abaixo do campo de tópico raiz, escuta o broker por um minuto e lista as raízes mais estreitas em uso ao seu redor, com o número de nós ouvidos em cada uma.
 
-- **Near you** lists the region, then the country when the broker shows it in use (`msh/EU_868/DE`),
-  then your state or province and city, named from the node's position or, failing that, the
-  location of the phone or computer you use. Place names come from that device's geocoder where it has
-  one (Android), which may look them up online; the location itself never reaches the broker. Community roots whose names don't say where they are (`msh/US/DMV`)
-  follow when they serve your area, from a directory the app refreshes from the Meshtastic API.
-- **Active topics** lists every other root heard. Roots under your state or city come first, then
-  roots in neighboring states, then the rest.
-- **Custom topic** takes any root the node accepts: up to 31 bytes (letters like æ, ø and å take
-  two), no trailing slash, no `+` or `#`. Suggestions keep your place's own letters, so
-  a root like `msh/EU_868/NO/Østlandet` is offered and saved as written.
+- **Perto de você** lista a região, depois o país quando o broker mostra que ele está em uso (`msh/EU_868/DE`), depois o seu estado ou província e cidade, com nome obtido da posição do nó ou, na falta dela, da localização do celular ou do computador que você usa. Os nomes dos lugares vêm do geocodificador desse aparelho quando ele tem um (Android), que pode consultá-los online; a própria localização nunca chega ao broker. Raízes de comunidades cujo nome não diz onde ficam (`msh/US/DMV`) aparecem quando atendem a sua área, a partir de um diretório que o aplicativo atualiza pela API da Meshtastic.
+- **Tópicos ativos** lista todas as outras raízes ouvidas. Raízes do seu estado ou cidade vêm primeiro, depois as de estados vizinhos, depois as demais.
+- **Tópico personalizado** aceita qualquer raiz que o nó aceite: até 31 bytes (letras como æ, ø e å ocupam dois), sem barra final, sem `+` nem `#`. As sugestões mantêm as letras do seu próprio lugar, então uma raiz como `msh/EU_868/NO/Østlandet` é oferecida e salva exatamente como escrita.
 
-The finder only subscribes and publishes nothing. Picking a topic fills in the root topic field,
-and nothing reaches the node until you save. It needs the LoRa region to be set. Without a
-location, or on desktop, it still lists the region and every root it hears.
+O localizador apenas se inscreve e não publica nada. Escolher um tópico preenche o campo de tópico raiz, e nada chega ao nó até você salvar. Ele precisa de a região LoRa estar definida. Sem localização, ou no computador, ele ainda lista a região e todas as raízes que ouve.
 
-### MQTT Proxy in This App
+### Proxy MQTT neste aplicativo
 
-If your node has no internet access of its own, it can use the app as its MQTT gateway. Turn on **MQTT Enabled** and **MQTT Client Proxy** in the module config. The app then relays MQTT traffic between the node and the broker over your phone's or computer's internet connection.
+Se o seu nó não tem acesso próprio à internet, ele pode usar o aplicativo como gateway MQTT. Ative **MQTT ativado** e **Proxy de cliente MQTT** na configuração do módulo. O aplicativo então retransmite o tráfego MQTT entre o nó e o broker pela conexão de internet do seu celular ou computador.
 
-The **MQTT proxy in this app** toggle at the top of the MQTT settings screen shows whether this relay is running and lets you cut it off (or restart it) immediately, without editing and re-saving the node's MQTT configuration. A root topic containing `+` or `#` stops the relay with **MQTT stopped: the root topic contains + or #. Remove it in MQTT settings.** Remove the character, save the MQTT settings, and turn the relay back on once the node reconnects.
+A chave **Proxy MQTT neste aplicativo**, no topo da tela de configurações do MQTT, mostra se este relay está em execução e permite cortá-lo (ou reiniciá-lo) imediatamente, sem editar e salvar de novo a configuração MQTT do nó. Um tópico raiz com `+` ou `#` interrompe o relay, com a mensagem **MQTT parado: o tópico raiz contém + ou #. Remova-o nas configurações de MQTT.** Remova o caractere, salve as configurações de MQTT e ligue o relay de novo quando o nó reconectar.
 
-### Default MT_SW Broker
+### Broker público padrão
 
-The community maintains a public broker at `mqtt.meshtastic.org`. This is intended for general use and testing.
+A comunidade mantém um broker público em `mqtt.meshtastic.org`. Ele se destina a uso geral e a testes.
 
-When this app relays MQTT for the node, connections to that broker always use TLS on port 8883 even if **TLS Enabled** is off. That upgrade is the app's own, and the switch says so. A node that reaches the broker over its own Wi-Fi or Ethernet forces nothing: it uses **TLS Enabled** as stored, so turn it on yourself or the node connects in the clear on port 1883. For any other broker the toggle decides in both cases. A port written in the address, as in `broker.example.com:8884`, is kept; without one, TLS uses port 8883 and plain connections use 1883.
+Quando este aplicativo retransmite MQTT para o nó, as conexões com esse broker sempre usam TLS na porta 8883, mesmo que **TLS ativado** esteja desligado. Essa elevação é do próprio aplicativo, e a chave informa isso. Um nó que alcança o broker pelo próprio Wi-Fi ou Ethernet não força nada: ele usa **TLS ativado** como está salvo, então ligue-o você mesmo ou o nó conectará sem criptografia na porta 1883. Para qualquer outro broker, a chave decide nos dois casos. Uma porta escrita no endereço, como em `broker.example.com:8884`, é mantida; sem ela, o TLS usa a porta 8883 e as conexões simples usam a 1883.
 
-> 🔒 **Privacy:** Messages on the public broker are readable by anyone subscribed. Always use channel encryption for private communications.
+> 🔒 **Privacidade:** As mensagens no broker público podem ser lidas por qualquer pessoa inscrita. Use sempre a criptografia de canal para comunicações privadas.
 
-### Private Broker
+### Broker privado
 
-For better privacy and control, you can run your own MQTT broker:
-
-- Mosquitto (lightweight, open-source)
+Para mais privacidade e controle, você pode executar o seu próprio broker MQTT:
+- Mosquitto (leve, código aberto)
 - HiveMQ
 - EMQX
 
-Configure your node to point to your private broker with appropriate credentials.
+Configure o seu nó para apontar para o seu broker privado, com as credenciais adequadas.
 
-## Map Reporting
+## Relatório de mapa
 
-When **Map Reporting** is on, your node periodically publishes a map report to the broker. The report goes out unencrypted, whatever keys your channels use, and carries your node id, long and short name, approximate location, hardware model, role, firmware version, LoRa region, modem preset, and primary channel name.
+Quando o **Relatório de mapa** está ligado, o seu nó publica periodicamente um relatório de mapa no broker. O relatório sai sem criptografia, independentemente das chaves que os seus canais usam, e traz o id do nó, os nomes longo e curto, a localização aproximada, o modelo do hardware, a função, a versão do firmware, a região LoRa, a predefinição do modem e o nome do canal principal.
 
-Turning it on opens a consent card. Turn on **I agree.** and choose a **Map Publish Interval** of one hour or more — the screen will not save until you do. A slider, with no label of its own, sets the position precision from 12 to 15, and the app shows the resulting accuracy as a ± distance, so you can publish an approximate location rather than an exact one.
+Ao ligá-lo, aparece um cartão de consentimento. Ligue **Concordo.** e escolha um **Intervalo de publicação no mapa** de uma hora ou mais — a tela não salva até que você faça isso. Um controle deslizante, sem rótulo próprio, define a precisão da posição de 12 a 15, e o aplicativo mostra a precisão resultante como uma distância ±, para que você publique uma localização aproximada em vez de exata.
 
-Reports appear at [meshmap.net](https://meshmap.net) and similar community map services.
+Os relatórios aparecem em [meshmap.net](https://meshmap.net) e em serviços comunitários de mapa semelhantes.
 
-> 🔒 **Privacy:** A map report is readable by anyone subscribed to the broker. Leave **Map Reporting** off if you do not want your approximate location published.
+> 🔒 **Privacidade:** Um relatório de mapa pode ser lido por qualquer pessoa inscrita no broker. Deixe o **Relatório de mapa** desligado se você não quer que a sua localização aproximada seja publicada.
 
-## Uplink vs Downlink
+## Envio e recebimento
 
-| Direction    | Descrição                        |
-| ------------ | -------------------------------- |
-| **Uplink**   | Messages from mesh → MQTT broker |
-| **Downlink** | Messages from MQTT broker → mesh |
+| Direção | Descrição |
+|-----------|-------------|
+| **Envio** | Mensagens da malha → broker MQTT |
+| **Recebimento** | Mensagens do broker MQTT → malha |
 
-Uplink and downlink are per-channel settings, not MQTT module settings. Open **Settings → Channels**, tap the channel, and use **MQTT Uplink Enabled** and **MQTT Downlink Enabled**. Every channel you want bridged out needs uplink on, and every channel you want MQTT traffic injected into needs downlink on.
+O envio e o recebimento são configurações por canal, não configurações do módulo MQTT. Abra **Configurações → Canais**, toque no canal e use **Envio MQTT ativado** e **Recebimento MQTT ativado**. Todo canal que você quer levar para fora precisa do envio ligado, e todo canal no qual você quer injetar tráfego MQTT precisa do recebimento ligado.
 
-## Message Formats
+## Formatos de mensagem
 
-Gateways publish packets as binary MT_SW protobufs on the `/2/e/` topic, which is what node-to-node mesh bridging uses.
+Os gateways publicam pacotes como protobufs binários da malha no tópico `/2/e/`, que é o que a ponte entre nós da malha usa.
 
-Firmware 2.7 and older can also publish human-readable JSON on the `/2/json/` topic for consumers outside the mesh, such as dashboards and home automation, when `json_enabled` is on. Firmware 2.8 removed JSON support and ignores the field. The app shows **JSON Output Enabled** only for a node on older firmware, or while the setting is still on, and while it is on the app's own MQTT proxy also subscribes to the `/2/json/` topic and decodes those payloads.
+O firmware 2.7 e anteriores também pode publicar JSON legível no tópico `/2/json/`, para consumidores fora da malha, como painéis e automação residencial, quando `json_enabled` está ligado. O firmware 2.8 removeu o suporte a JSON e ignora o campo. O aplicativo mostra **Saída em JSON ativada** somente para um nó com firmware mais antigo, ou enquanto a configuração ainda está ligada; e, enquanto estiver ligada, o proxy MQTT do aplicativo também se inscreve no tópico `/2/json/` e decodifica esses pacotes.
 
-## Encryption & Privacy
+## Criptografia e privacidade
 
-Understanding the layered encryption model:
+Entenda o modelo de criptografia em camadas:
 
-1. **Channel encryption** happens on the mesh _before_ MQTT. If your channel has a PSK, the MQTT payload is already encrypted — the broker and any subscribers see only the ciphertext.
-2. **Encryption Enabled** (the module setting) decides which copy of the packet the gateway publishes — it is not an extra layer. Leave it on and the broker receives the packet still encrypted with your channel key. Turn it off and the gateway publishes the decrypted packet, so anyone subscribed to the topic reads your messages in the clear. Turn it off only when you own the broker and want plain payloads for a dashboard.
-3. **TLS** encrypts the TCP connection to the broker itself, preventing network-level eavesdropping.
+1. **A criptografia do canal** acontece na malha, *antes* do MQTT. Se o seu canal tem uma PSK, a carga MQTT já está criptografada — o broker e qualquer assinante veem apenas o texto cifrado.
+2. **Criptografia ativada** (a configuração do módulo) decide qual cópia do pacote o gateway publica — não é uma camada extra. Com ela ligada, o broker recebe o pacote ainda criptografado com a chave do seu canal. Desligada, o gateway publica o pacote descriptografado, e qualquer um inscrito no tópico lê as suas mensagens em texto claro. Desligue-a somente quando você for dono do broker e quiser cargas em texto simples para um painel.
+3. **TLS** criptografa a conexão TCP com o próprio broker, impedindo a espionagem na rede.
 
-> 🔒 **Security:** The default public channel has a well-known key. Messages on the default channel sent via MQTT are effectively **unencrypted** — anyone can decode them. Always use a custom PSK for private communications.
+> 🔒 **Segurança:** O canal público padrão tem uma chave bem conhecida. As mensagens do canal padrão enviadas por MQTT são, na prática, **sem criptografia** — qualquer pessoa pode decodificá-las. Use sempre uma PSK personalizada para comunicações privadas.
 
-## Best Practices
+## Boas práticas
 
-- Use channel-level encryption (PSK) on channels that bridge to MQTT
-- Don't enable MQTT on a node with no internet access of its own unless **MQTT Client Proxy** is on (the node queues messages it can't send and wastes memory)
-- Use a private broker for sensitive deployments
-- Be mindful of airtime when downlinking messages from busy MQTT topics — every downlinked message consumes radio airtime on your local mesh
-- Consider enabling uplink-only if you only need to monitor your mesh remotely without injecting messages back
+- Use criptografia no nível de canal (PSK) nos canais que fazem ponte com o MQTT
+- Não ative o MQTT em um nó sem acesso próprio à internet, a menos que o **Proxy de cliente MQTT** esteja ligado (o nó enfileira mensagens que não consegue enviar e desperdiça memória)
+- Use um broker privado em implantações sensíveis
+- Cuidado com o tempo no ar ao receber mensagens do MQTT: cada mensagem recebida consome tempo no ar da sua malha local
+- Considere ativar somente envio se você quer apenas monitorar a sua malha à distância, sem injetar mensagens de volta
 
-## Troubleshooting
+## Solução de problemas
 
-### MQTT Not Connecting
+### MQTT não conecta
 
-- **Check Wi-Fi** — the gateway node must have an active internet connection (Wi-Fi or Ethernet). MQTT does not work over the LoRa radio link itself.
-- **Verify credentials** — with incorrect credentials, most brokers fail silently — double-check for trailing spaces.
-- **Firewall** — port 1883 (MQTT) or 8883 (MQTT over TLS) must be reachable. Some networks allow only web traffic (ports 80 and 443).
-- **DNS resolution** — if using a custom broker hostname, verify the node can resolve it. Try the broker's IP address directly.
+- **Verifique o Wi-Fi** — o nó gateway precisa de uma conexão ativa com a internet (Wi-Fi ou Ethernet). O MQTT não funciona pelo próprio enlace de rádio LoRa.
+- **Confirme as credenciais** — com credenciais incorretas, a maioria dos brokers falha em silêncio — confira se há espaços no fim.
+- **Firewall** — as portas 1883 (MQTT) ou 8883 (MQTT sobre TLS) precisam estar acessíveis. Algumas redes permitem apenas tráfego web (portas 80 e 443).
+- **Resolução DNS** — se usar um nome de host de broker personalizado, verifique se o nó consegue resolvê-lo. Tente o endereço IP do broker diretamente.
 
-### Messages Not Bridging
+### Mensagens não fazem a ponte
 
-- **Check uplink/downlink settings** — if only uplink is enabled, messages flow from mesh to MQTT but not back. Enable downlink on the receiving gateway.
-- **Channel mismatch** — both gateways must share the same channel with the same PSK. A mismatch means messages are encrypted with different keys and appear as garbage.
-- **Topic mismatch** — both gateways must use exactly the same root topic. On the public broker, setting a region rewrites a default root to `msh/<REGION>` (for example `msh/US`), so gateways in different regions do not meet until you give both the same explicit root. Firmware 2.8.0 and older also rewrite a root starting with `msh` on a private broker.
-- **Ignore MQTT is on** — in a region with a duty-cycle limit, the node turns on **Ignore MQTT** (LoRa config, **Advanced**) when you set the region, and then drops every packet that reached it via MQTT. Turn it off on the receiving nodes, not only on the gateway.
-- **OK to MQTT is off** — on a public broker a gateway uplinks other nodes' packets only when the sending node has **OK to MQTT** (LoRa config, **Advanced**) on. Your own traffic bridges either way; your neighbors' does not until they opt in.
+- **Verifique as configurações de envio/recebimento** — se apenas o envio estiver ligado, as mensagens vão da malha para o MQTT, mas não voltam. Ligue o recebimento no gateway receptor.
+- **Canal diferente** — os dois gateways precisam compartilhar o mesmo canal com a mesma PSK. Uma diferença faz com que as mensagens sejam cifradas com chaves diferentes e apareçam como lixo.
+- **Tópico diferente** — os dois gateways precisam usar exatamente a mesma raiz de tópico. No broker público, definir uma região reescreve a raiz padrão como `msh/<REGIÃO>` (por exemplo `msh/US`), então gateways de regiões diferentes não se encontram até você dar às duas a mesma raiz explícita. O firmware 2.8.0 e anteriores também reescrevem uma raiz que começa com `msh` em um broker privado.
+- **Ignorar MQTT ligado** — em uma região com limite de ciclo de trabalho, o nó liga **Ignorar MQTT** (configuração LoRa, **Avançado**) quando você define a região, e então descarta todo pacote que chegou a ele por MQTT. Desligue-o nos nós receptores, não só no gateway.
+- **OK para MQTT desligado** — em um broker público, um gateway envia para o MQTT os pacotes de outros nós somente quando o nó remetente tem **OK para MQTT** (configuração LoRa, **Avançado**) ligado. O seu próprio tráfego faz a ponte de qualquer forma; o dos seus vizinhos não, até que eles optem por isso.
 
-## Related Topics
+## Tópicos relacionados
 
-- [Settings — Modules & Admin](settings-module-admin) — MQTT module configuration reference
-- [Messages & Channels](messages-and-channels) — channel encryption and PSK setup
-- [MQTT integration guide](https://meshtastic.org/docs/software/integrations/mqtt) — detailed MQTT documentation on meshtastic.org
+- [Configurações — Módulos e administração](settings-module-admin) — referência de configuração do módulo MQTT
+- [Mensagens e canais](messages-and-channels) — criptografia de canal e configuração de PSK
+- [Guia de integração MQTT](https://meshtastic.org/docs/software/integrations/mqtt) — documentação detalhada de MQTT em meshtastic.org

@@ -1,9 +1,9 @@
 ---
-title: Help & In-App Docs
-parent: User Guide
+title: Ajuda e documentação no app
+parent: Guia do usuário
 nav_order: 21
 last_updated: 2026-10-21
-description: Browse this documentation inside the app, search it, and ask Chirpy — the on-device AI assistant — questions about MT_SW.
+description: Navegue por esta documentação dentro do aplicativo, pesquise nela e faça perguntas ao Chirpy — o assistente de IA no dispositivo — sobre o MT_SW.
 aliases:
   - help
   - docs-browser
@@ -11,41 +11,41 @@ aliases:
   - assistant
 ---
 
-# Help & In-App Docs
+# Ajuda e documentação no app
 
-This same user documentation ships **inside the app**, so you can read it offline without leaving MT_SW. Open it from **Settings → Help & Documentation**.
+Esta mesma documentação do usuário vem **dentro do aplicativo**, para que você possa lê-la offline sem sair do MT_SW. Abra-a em **Configurações → Ajuda e documentação**.
 
-## Browsing
+## Navegando
 
-The docs browser lists every user-guide page. Tap a page to read it; images and cross-links work as they do here.
+O navegador de documentação lista todas as páginas do guia do usuário. Toque em uma página para lê-la; imagens e links internos funcionam como aqui.
 
-![In-app documentation browser table of contents](../../assets/screenshots/docs-browser_toc.png)
+![Índice do navegador de documentação no app](../../assets/screenshots/docs-browser_toc.png)
 
-### Search
+### Pesquisa
 
-Tap the search field at the top of the docs browser to open a full-screen search view. Type to filter pages by title and keywords — results update as you type, under the same field. The back arrow, or the keyboard's search action, closes the view. The field hides while you scroll down the page list and comes back when you scroll up.
+Toque no campo de pesquisa no topo do navegador de documentação para abrir uma visão de pesquisa em tela cheia. Digite para filtrar as páginas pelo título e pelas palavras-chave — os resultados atualizam enquanto você digita, logo abaixo do mesmo campo. A seta de voltar, ou a ação de pesquisa do teclado, fecha a visão. O campo se oculta enquanto você rola a lista de páginas para baixo e volta quando você rola para cima.
 
-![Searching the in-app documentation](../../assets/screenshots/docs-browser_search.png)
+![Pesquisando na documentação do app](../../assets/screenshots/docs-browser_search.png)
 
-A page open in the browser:
+Uma página aberta no navegador:
 
-![A documentation page rendered in the app](../../assets/screenshots/docs-browser_page.png)
+![Uma página da documentação renderizada no app](../../assets/screenshots/docs-browser_page.png)
 
-### Pages in your language
+### Páginas no seu idioma
 
-With the app set to a language other than English, a page that has a community translation opens in that language, labeled **Community translated** under its title. On the Google-flavor Android build, a page with no community translation opens in English and is then machine-translated on the phone, labeled **Auto-translated**. FOSS and desktop builds show such a page in English.
+Com o aplicativo em um idioma diferente do inglês, uma página que tem tradução da comunidade abre nesse idioma, com o rótulo **Traduzido pela comunidade** abaixo do título. Na versão Android do Google, uma página sem tradução da comunidade abre em inglês e é então traduzida automaticamente no celular, com o rótulo **Traduzido automaticamente**. As versões FOSS e de computador mostram essas páginas em inglês.
 
-## Chirpy — the AI Assistant
+## Chirpy — o assistente de IA
 
-**Chirpy** answers plain-language questions about MT_SW using this bundled documentation as its source. Tap the Chirpy button in the docs browser, type a question, and it replies with an answer and links to the relevant pages.
+O **Chirpy** responde a perguntas em linguagem simples sobre o MT_SW usando esta documentação incluída como fonte. Toque no botão do Chirpy no navegador de documentação, digite uma pergunta, e ele responde com uma resposta e links para as páginas relevantes.
 
-![Chirpy AI assistant answering a question with page links](../../assets/screenshots/docs-browser_chirpy.png)
+![Assistente de IA Chirpy respondendo uma pergunta com links de página](../../assets/screenshots/docs-browser_chirpy.png)
 
-Chirpy is Google-flavor Android only. On FOSS and desktop builds the assistant button does not appear at all — the same is true on a phone whose hardware cannot run the on-device model. Browsing and the docs browser's own search work normally on every platform.
+O Chirpy existe somente na versão Android do Google. Nas versões FOSS e de computador, o botão do assistente não aparece de jeito nenhum — o mesmo vale para um celular cujo hardware não consegue rodar o modelo no dispositivo. Navegar e a própria pesquisa do navegador de documentação funcionam normalmente em todas as plataformas.
 
-> 🔒 **Privacy:** On supported phones running the Google-flavor build, Chirpy runs **on-device** using Gemini Nano — your questions never leave your phone. A small model downloads on first use.
+> 🔒 **Privacidade:** Em celulares compatíveis com a versão Android do Google, o Chirpy roda **no dispositivo**, usando o Gemini Nano — as suas perguntas nunca saem do celular. Um modelo pequeno é baixado no primeiro uso.
 
-## Related Topics
+## Tópicos relacionados
 
-- [Translate the App](translate) — how these pages get localized into other languages
-- [App Functions](app-functions) — the separate system-AI integration (distinct from Chirpy)
+- [Traduzir o aplicativo](translate) — como estas páginas são localizadas para outros idiomas
+- [Funções do aplicativo](app-functions) — a integração de IA do sistema, separada do Chirpy

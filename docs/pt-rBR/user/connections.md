@@ -1,9 +1,9 @@
 ---
 title: Conexões
-parent: User Guide
+parent: Guia do usuário
 nav_order: 2
 last_updated: 2026-12-18
-description: Connect your phone, desktop or browser to a MT_SW node over Bluetooth, USB, TCP/IP or WebSocket.
+description: Conecte o seu telefone, computador ou navegador a um nó da mesh por Bluetooth, USB, TCP/IP ou WebSocket.
 aliases:
   - bluetooth
   - usb
@@ -14,256 +14,255 @@ aliases:
 
 # Conexões
 
-MT_SW supports multiple transport methods to communicate between your phone or desktop and a node.
+O MT_SW oferece vários métodos de transporte para a comunicação entre o seu telefone ou computador e um nó.
 
 ## Bluetooth (BLE)
 
-Bluetooth Low Energy is the default and most common connection method on Android.
+O Bluetooth Low Energy é o método de conexão padrão e mais comum no Android.
 
-### Pairing a Radio
+### Pareando um rádio
 
-1. Power on your node. Most nodes advertise over Bluetooth as soon as they boot, so there is no pairing mode to enter. Nodes with a color touchscreen ship with Bluetooth switched off, so turn it on from the node's own on-screen menu first.
-2. Open the app and navigate to the **Connect** tab.
-3. Tap **Scan for Bluetooth devices**. Nearby MT_SW nodes appear in the list.
-4. Select your node from the list.
-5. Android asks you to pair. If your node has a screen, it shows a six-digit PIN. Type that into the Android dialog. If your node has no screen, the PIN is `123456`.
+1. Ligue o seu nó. A maioria dos nós anuncia a sua presença por Bluetooth assim que inicia, então não há um modo de pareamento para ativar. Nós com tela sensível ao toque colorida saem de fábrica com o Bluetooth desligado, então ligue-o primeiro pelo menu na tela do próprio nó.
+2. Abra o aplicativo e vá até a aba **Conectar**.
+3. Toque em **Buscar dispositivos Bluetooth**. Os nós da mesh próximos aparecem na lista.
+4. Selecione o seu nó na lista.
+5. O Android pede o pareamento. Se o seu nó tiver tela, ela mostra um PIN de seis dígitos. Digite-o na janela do Android. Se o seu nó não tiver tela, o PIN é `123456`.
 
-![Scanning for Bluetooth devices, with a discovered node in the list](../../assets/screenshots/connections_bluetooth_scan.png)
+![Busca de dispositivos Bluetooth, com um nó encontrado na lista](../../assets/screenshots/connections_bluetooth_scan.png)
 
-### Connecting from a QR code or NFC tag
+### Conectando por QR code ou etiqueta NFC
 
-Some nodes come with a connect code, printed on a label or shown on the node's screen. Scan it with your phone's camera, or open the floating button on the **Connect** tab, tap **Scan Connect Code QR Code** and point it at the code. The same button takes the link pasted as a URL. A code can also come from an NFC tag: hold the phone to a tag holding the `meshtastic://meshtastic/connections` form of the link, or pick **Scan Connect Code NFC** from the button first. The app asks whether to connect and shows the node's address, plus its pairing PIN when the code has one. Tap **Connect** and the app copies the PIN and pairs. Up to Android 16 the app enters the PIN for you, and if Android refuses that, the pairing dialog asks instead; on Android 17 the pairing dialog asks, and you paste it.
+Alguns nós vêm com um código de conexão, impresso em uma etiqueta ou exibido na tela do nó. Leia-o com a câmera do telefone ou abra o botão flutuante na aba **Conectar**, toque em **Ler QR code de conexão** e aponte para o código. O mesmo botão aceita o link colado como URL. Um código também pode vir de uma etiqueta NFC: aproxime o telefone de uma etiqueta que tenha o link no formato `meshtastic://meshtastic/connections`, ou escolha **Ler código de conexão por NFC** no botão antes. O aplicativo pergunta se deve conectar e mostra o endereço do nó, além do PIN de pareamento, quando o código o tiver. Toque em **Conectar** e o aplicativo copia o PIN e faz o pareamento. Até o Android 16, o aplicativo digita o PIN por você, e, se o Android recusar, a janela de pareamento pede o PIN; no Android 17, a janela de pareamento pede o PIN, e você o cola. Opção do MT_SW: se você ativou o menu de importação na barra superior (Configurações, Recursos do MT_SW), o mesmo menu fica no botão de mais no topo da aba **Conectar**, em vez do botão flutuante. No iPhone/iPad, o menu lê o código com a câmera (o iOS pede permissão de câmera) ou aceita o link como URL; etiquetas NFC não estão disponíveis ali.
 
-A scanned code that isn't a MT_SW connect code, or one with an address the app can't use, shows "That code isn't a MT_SW connect code." and connects to nothing. A network address needs a host, and a USB address needs a port name. A PIN in the code that isn't six digits from 100000 to 999999 (so no leading zero) is ignored, and pairing asks for it as usual.
+Um código lido que não seja um código de conexão da mesh, ou que tenha um endereço que o aplicativo não consegue usar, mostra "Este código não é um código de conexão da mesh." e não conecta a nada. Um endereço de rede precisa de um host, e um endereço USB precisa de um nome de porta. Um PIN no código que não tenha seis dígitos entre 100000 e 999999 (ou seja, sem zero à esquerda) é ignorado, e o pareamento o pede normalmente.
 
-To make a connect code for the node you are connected to, tap **Print label** on the connection card. It prints a connect label on a Niimbot D110 or B1 label printer, the same way a [contact prints as a name tag](nodes#printing-a-name-tag), with the node's names beside the code under a SCAN TO CONNECT band on every label length. The bottom line says how scanning connects (Bluetooth, Wi-Fi or Ethernet, with "PIN" when the code carries one) and adds the node ID where it fits; a B1's card has the node ID on a line of its own. The button appears on an Android phone with Bluetooth, for a node connected over Bluetooth or the network; a USB connection has no code to share.
+Para criar um código de conexão para o nó ao qual você está conectado, toque em **Imprimir etiqueta** no cartão de conexão. Ele imprime uma etiqueta de conexão em uma impressora de etiquetas Niimbot D110 ou B1, do mesmo modo que um [contato é impresso como crachá](nodes#printing-a-name-tag), com os nomes do nó ao lado do código, sob uma faixa ESCANEIE PARA CONECTAR, em todos os tamanhos de etiqueta. A linha de baixo informa como a leitura conecta (Bluetooth, Wi-Fi ou Ethernet, com "PIN" quando o código tiver um) e inclui o ID do nó quando cabe; o cartão de uma B1 tem o ID do nó em uma linha própria. O botão aparece em um telefone Android com Bluetooth, para um nó conectado por Bluetooth ou pela rede; uma conexão USB não tem código para compartilhar.
 
-> 🔒 **Security:** When the node is connected over Bluetooth and pairs with a fixed PIN from 100000 to 999999, the code carries that PIN, and anyone who scans the label can pair with the node. Turn off **Include the pairing PIN** in the print sheet to print the address alone. The PIN is never printed as text, and the app never sets or changes it. A node connected over the network, or one that pairs with a random PIN or none, gets a code with no PIN.
+> 🔒 **Segurança:** quando o nó está conectado por Bluetooth e pareia com um PIN fixo entre 100000 e 999999, o código carrega esse PIN, e quem ler a etiqueta pode parear com o nó. Desligue **Incluir o PIN de pareamento** na folha de impressão para imprimir somente o endereço. O PIN nunca é impresso como texto, e o aplicativo nunca define nem altera esse PIN. Um nó conectado pela rede, ou que pareia com um PIN aleatório ou sem PIN, gera um código sem PIN.
 
-To change the pairing method, or to turn Bluetooth on for a node that ships with it off, open **Settings → Device configuration → Bluetooth**. See [Settings — Radio & User](settings-radio-user). For more information, see [Bluetooth configuration](https://meshtastic.org/docs/configuration/radio/bluetooth) on meshtastic.org.
+Para mudar o método de pareamento, ou para ligar o Bluetooth de um nó que sai de fábrica com ele desligado, abra **Configurações → Configuração do dispositivo → Bluetooth**. Veja [Configurações — Rádio e usuário](settings-radio-user). Para mais informações, veja [Configuração do Bluetooth](https://meshtastic.org/docs/configuration/radio/bluetooth) no meshtastic.org.
 
-Use the transport selector — a segmented button row below the connection card — to switch between the Bluetooth, Network, and USB transports (one is active at a time):
+Use o seletor de transporte — uma linha de botões segmentados abaixo do cartão de conexão — para alternar entre os transportes Bluetooth, Rede e USB (apenas um fica ativo de cada vez):
 
-![Connections screen with the transport selector showing Bluetooth, Network, and USB](../../assets/screenshots/connections_transport_filters.png)
+![Tela de conexões com o seletor de transporte mostrando Bluetooth, Rede e USB](../../assets/screenshots/connections_transport_filters.png)
 
-On hardware with no Bluetooth LE the selector leaves out **Bluetooth**, and on hardware with no USB host it leaves out **USB**. With **Network** as the only transport left, the selector is hidden.
+Em hardware sem Bluetooth LE, o seletor deixa de fora o **Bluetooth**, e em hardware sem host USB, deixa de fora o **USB**. Quando a **Rede** é o único transporte restante, o seletor fica oculto.
 
-> 💡 **Tip:** If your node doesn't appear, check that it isn't already connected to another phone, or out of range.
+> 💡 **Dica:** se o seu nó não aparecer, verifique se ele não está conectado a outro telefone e se está ao alcance.
 
-The screen names anything on the app's side that is blocking a scan, with the fix attached:
+A tela informa qualquer coisa do lado do aplicativo que esteja bloqueando a busca, com a solução ao lado:
 
-| What you see                                                | What it means                                                                                                                                                              |
-| ----------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| A card asking for **Nearby devices**                        | The permission has not been granted. **Grant permission** requests it; once Android stops prompting, the button becomes **Open settings**. |
-| **Bluetooth is off**                                        | The adapter is disabled — the card opens Bluetooth settings.                                                                                               |
-| **Bluetooth scanning also needs location services**         | Android 11 and older only: the permission is held but the system location toggle is off.                                                   |
-| No card, and **No Bluetooth devices seen** under the header | Nothing on this side is blocking the scan. The node is out of range, off, or already connected elsewhere.                                  |
+| O que você vê | O que significa |
+|---|---|
+| Um cartão pedindo **Dispositivos próximos** | A permissão não foi concedida. **Conceder permissão** a solicita; quando o Android para de perguntar, o botão vira **Abrir configurações**. |
+| **O Bluetooth está desligado** | O adaptador está desativado — o cartão abre as configurações de Bluetooth. |
+| **A busca por Bluetooth também precisa dos serviços de localização** | Somente Android 11 e anteriores: a permissão está concedida, mas a chave de localização do sistema está desligada. |
+| Nenhum cartão, e **Nenhum dispositivo Bluetooth encontrado** embaixo do cabeçalho | Nada deste lado está bloqueando a busca. O nó está fora de alcance, desligado ou já conectado em outro lugar. |
 
-The explanation lives in that card, not in the scan control: tapping **Scan for Bluetooth devices** after you have declined once asks Android again directly.
+A explicação fica nesse cartão, não no controle de busca: tocar em **Buscar dispositivos Bluetooth** depois de você ter recusado uma vez pergunta ao Android de novo, diretamente.
 
-### Connection Status
+### Estado da conexão
 
-The **Connect** tab icon in the navigation bar shows the connection state by color:
+O ícone da aba **Conectar** na barra de navegação mostra o estado da conexão pela cor:
 
-| Icon | State                                               | Descrição                                                                                                                             |
-| ---- | --------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| 🟢   | Conectado                                           | Active link to the node. The badge shows the transport in use: Bluetooth, Wi-Fi, or USB               |
-| 🟠   | Connecting                                          | Connecting, loading the node's config and node list, or reconnecting after a drop with a countdown to the next attempt                |
-| 🔴   | Desconectado                                        | No active connection, or the app stopped trying after a failure. Tap **Connect** to try again                         |
-| 🟡   | Dispositivo em suspensão (sleep) | A power-saving node dropped its Bluetooth link to sleep. The app is waiting for it to wake and reconnect, not failing |
+| Ícone | Estado | Descrição |
+|------|-------|-----------|
+| 🟢 | Conectado | Ligação ativa com o nó. A etiqueta mostra o transporte em uso: Bluetooth, Wi-Fi ou USB |
+| 🟠 | Conectando | Conectando, carregando a configuração do nó e a lista de nós, ou reconectando após uma queda, com uma contagem regressiva até a próxima tentativa |
+| 🔴 | Desconectado | Nenhuma conexão ativa, ou o aplicativo parou de tentar depois de uma falha. Toque em **Conectar** para tentar de novo |
+| 🟡 | Dispositivo em repouso | Um nó com economia de energia desfez a ligação Bluetooth para dormir. O aplicativo está aguardando ele acordar e reconectar, não falhando |
 
-These are the four states the app models. "Device sleeping" is normal on power-saving configurations and needs no action.
+Estes são os quatro estados que o aplicativo modela. "Dispositivo em repouso" é normal em configurações de economia de energia e não exige nenhuma ação.
 
-When connecting, a status indicator shows the current connection state — tap **Stop Connecting** to abandon the attempt:
+Ao conectar, um indicador mostra o estado atual da conexão — toque em **Parar de conectar** para desistir da tentativa:
 
-![Connecting status](../../assets/screenshots/connections_connecting.png)
+![Estado de conexão em andamento](../../assets/screenshots/connections_connecting.png)
 
-The status line names the step in progress: connecting to the radio, then loading its config and its node list. A step that lasts under half a second is skipped rather than flashed. After a drop it counts down to the next attempt. When an attempt fails, a line under it says why:
+A linha de estado informa a etapa em andamento: conectando ao rádio, depois carregando a configuração e a lista de nós. Uma etapa que dura menos de meio segundo é pulada, em vez de piscar na tela. Após uma queda, a linha faz a contagem regressiva até a próxima tentativa. Quando uma tentativa falha, uma linha abaixo dela explica o motivo:
 
-| Mensagem                             | What to do                                                                                                                                                             |
-| ------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Radio not found                      | Turn the node on and move closer.                                                                                                                      |
-| Could not connect                    | Disconnect the node from any other app or device. Otherwise move closer, or forget the node in your Bluetooth settings and pair again. |
-| The radio needs pairing              | Pair when the system asks, with the PIN on the node's screen, or its fixed PIN if one is set.                                                          |
-| The radio turned the connection down | Usually a missing pairing: try again and enter the PIN when asked.                                                                     |
-| Pairing failed                       | Check the PIN and pair again.                                                                                                                          |
-| The connection dropped               | Move closer. The app keeps retrying.                                                                                                   |
-| Bluetooth is off                     | Turn it on. On Android 11 and older the message also names location services, which scanning needs there.                              |
+| Mensagem | O que fazer |
+|---|---|
+| Rádio não encontrado | Ligue o nó e aproxime-se. |
+| Não foi possível conectar | Desconecte o nó de qualquer outro aplicativo ou dispositivo. Caso contrário, aproxime-se, ou esqueça o nó nas configurações de Bluetooth e pareie de novo. |
+| O rádio precisa de pareamento | Pareie quando o sistema pedir, com o PIN da tela do nó, ou com o PIN fixo, se houver um definido. |
+| O rádio recusou a conexão | Geralmente é um pareamento que falta: tente de novo e digite o PIN quando pedido. |
+| Falha no pareamento | Confira o PIN e pareie de novo. |
+| A conexão caiu | Aproxime-se. O aplicativo continua tentando. |
+| O Bluetooth está desligado | Ligue-o. No Android 11 e anteriores, a mensagem também cita os serviços de localização, que a busca exige ali. |
 
-The platform's own error text goes to the app log, not the card.
+O texto de erro da própria plataforma vai para o registro do aplicativo, não para o cartão.
 
-Once connected, the connection card shows the node's name and firmware version, its signal strength over Bluetooth, and its LoRa modem preset and region, for example "Long Range - Fast · United States". A node on custom modem settings shows **Custom** in place of the preset. Tap the preset row to open the LoRa screen.
+Depois de conectado, o cartão de conexão mostra o nome e a versão do firmware do nó, a intensidade do sinal pelo Bluetooth e a predefinição de modem LoRa e a região, por exemplo "Long Range - Fast · Estados Unidos". Um nó com configurações de modem personalizadas mostra **Personalizado** no lugar da predefinição. Toque na linha da predefinição para abrir a tela LoRa.
 
-With no node chosen yet, the connection card reads **No device selected**. A pane with nothing to list says so under its header, with a hint:
+Quando nenhum nó foi escolhido ainda, o cartão de conexão mostra **Nenhum dispositivo selecionado**. Um painel sem nada para listar informa isso embaixo do cabeçalho, com uma dica:
 
-| Pane      | What it shows                                                                                                                                                                                                                                                                |
-| --------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Bluetooth | **No Bluetooth devices seen**, and "Ensure you're within range of the device." Start a scan from the header.                                                                                                                                 |
-| Rede      | **No network devices seen**, and "Ensure you're connected to the same network as the device." Shown only while nothing has been discovered and **Recent Network Devices** is empty. **Add device manually…** stays below it. |
-| USB       | **No USB devices detected**, and "Connect a device with a USB data cable to use serial." In a browser, **No serial devices added**, pointing at **Add serial device…**.                                                                      |
+| Painel | O que mostra |
+|---|---|
+| Bluetooth | **Nenhum dispositivo Bluetooth encontrado**, e "Verifique se o dispositivo está ao seu alcance." Inicie uma busca pelo cabeçalho. |
+| Rede | **Nenhum dispositivo de rede encontrado**, e "Verifique se você está conectado à mesma rede que o dispositivo." Aparece somente enquanto nada foi descoberto e **Dispositivos de rede recentes** está vazio. **Adicionar dispositivo manualmente…** fica abaixo dele. |
+| USB | **Nenhum dispositivo USB detectado**, e "Conecte um dispositivo com cabo USB de dados para usar a serial." No navegador, **Nenhum dispositivo serial adicionado**, apontando para **Adicionar dispositivo serial…**. |
 
-### Troubleshooting Bluetooth
+### Solução de problemas do Bluetooth
 
-- **Node not found:** Turn Bluetooth off and back on. On Android 11 and older, also check that system location services are switched on. Those releases do not return scan results without them.
-- **Bluetooth scan couldn't start:** Try again, and toggle Bluetooth off and on if it repeats.
-- **Connection drops:** Move closer to the node; check for interference.
-- **Pairing failed, or pairing did not complete:** Check that the **Nearby devices** permission is granted, then pair again.
-- **Pairing rejected:** Forget the device in Android Bluetooth settings and retry.
-- **Could not establish a stable connection after repeated attempts:** The app stopped retrying after three failed handshakes. A node that keeps failing here is usually crashing on reconnect. Power-cycle the node, then tap it again on the **Connect** tab to start a fresh attempt.
+- **Nó não encontrado:** desligue e ligue o Bluetooth de novo. No Android 11 e anteriores, confirme também que os serviços de localização do sistema estão ligados. Essas versões não devolvem resultados de busca sem eles.
+- **A busca por Bluetooth não pôde começar:** tente de novo e, se repetir, desligue e ligue o Bluetooth.
+- **A conexão cai:** aproxime-se do nó; verifique se há interferência.
+- **Falha no pareamento, ou o pareamento não foi concluído:** confirme que a permissão **Dispositivos próximos** está concedida e pareie de novo.
+- **Pareamento recusado:** esqueça o dispositivo nas configurações de Bluetooth do Android e tente de novo.
+- **Não foi possível estabelecer uma conexão estável depois de várias tentativas:** o aplicativo parou de tentar depois de três handshakes com falha. Um nó que continua falhando aqui normalmente está travando ao reconectar. Desligue e ligue o nó, depois toque nele de novo na aba **Conectar** para iniciar uma tentativa nova.
 
-## USB Serial
+## USB serial
 
-USB connections provide a wired alternative, useful for desktop or when Bluetooth is unavailable.
+As conexões USB são uma alternativa com fio, útil no computador ou quando o Bluetooth não está disponível.
 
-### Setup
+### Configuração
 
-1. Connect your node to your phone with a USB data cable. Charge-only cables carry no data lines, and a node on one never appears in the list.
-2. The app prompts for USB permission. Tap **Allow**.
-3. The connection is established automatically.
+1. Conecte o seu nó ao telefone com um cabo USB de dados. Cabos só de carga não têm as linhas de dados, e um nó conectado a um desses cabos nunca aparece na lista.
+2. O aplicativo pede a permissão de USB. Toque em **Permitir**.
+3. A conexão é estabelecida automaticamente.
 
-> ℹ️ **Note:** USB connections require OTG support on Android devices.
+> ℹ️ **Observação:** as conexões USB exigem suporte a OTG nos dispositivos Android.
 
-### Troubleshooting USB
+### Solução de problemas do USB
 
-- **USB permission denied:** Unplug the node and plug it back in. Android asks again on reconnect.
-- **No node in the list:** Check that the cable carries data rather than only power, and that the phone supports OTG.
+- **Permissão de USB negada:** desconecte o nó e conecte-o de novo. O Android pergunta de novo ao reconectar.
+- **Nenhum nó na lista:** verifique se o cabo transporta dados e não apenas energia, e se o telefone é compatível com OTG.
 
-## TCP/IP (Network)
+## TCP/IP (Rede)
 
-Some MT_SW nodes support Wi-Fi/Ethernet connectivity, allowing TCP-based connections over your local network. Get the node onto your network first. Connect to it over Bluetooth or USB, open **Settings → Device configuration → Network**, and under **Wi-Fi Options** turn on **WiFi Enabled** and enter the **SSID** and **Password**. The Network screen appears only for nodes whose hardware supports Wi-Fi or Ethernet. Once the node has an address, come back and connect to it over the network.
+Alguns nós da mesh são compatíveis com conexão Wi-Fi/Ethernet, o que permite conexões baseadas em TCP pela sua rede local. Primeiro, coloque o nó na sua rede. Conecte-se a ele por Bluetooth ou USB, abra **Configurações → Configuração do dispositivo → Rede** e, em **Opções de Wi-Fi**, ative **WiFi ativado** e digite o **SSID** e a **Senha**. A tela Rede aparece somente para nós cujo hardware é compatível com Wi-Fi ou Ethernet. Quando o nó tiver um endereço, volte e conecte-se a ele pela rede.
 
-### Connecting over the Network
+### Conectando pela rede
 
-1. Make sure the node is on the same local network as your phone or desktop.
-2. On the **Connect** tab, select **Network** in the transport selector.
-3. Choose the node one of two ways:
-   - **Scan for network devices**: toggle this on to auto-discover nodes that advertise themselves on the local network (mDNS / `_meshtastic._tcp`). Discovered devices appear in the list; tap one to connect.
-   - **Add device manually…**: enter the node's IP address (or hostname) and port (default: `4403`), or a `ws://` or `wss://` URL to reach it over WebSocket (below).
-4. Previously used network addresses are remembered under **Recent Network Devices** for reconnection (touch & hold to remove one).
+1. Confirme que o nó está na mesma rede local que o seu telefone ou computador.
+2. Na aba **Conectar**, selecione **Rede** no seletor de transporte.
+3. Escolha o nó de uma de duas formas:
+   - **Buscar dispositivos de rede**: ative para descobrir automaticamente os nós que se anunciam na rede local (mDNS / `_meshtastic._tcp`). Os dispositivos encontrados aparecem na lista; toque em um para conectar.
+   - **Adicionar dispositivo manualmente…**: digite o endereço IP (ou o nome do host) e a porta do nó (padrão: `4403`), ou uma URL `ws://` ou `wss://` para chegar a ele por WebSocket (abaixo).
+4. Os endereços de rede usados anteriormente ficam guardados em **Dispositivos de rede recentes** para reconexão (toque e segure para remover um).
 
 ### WebSocket
 
-A node whose firmware serves the WebSocket phone API answers at `/api/v1/ws`. Released firmware does not serve it yet. Enter its address as a URL, such as `ws://192.168.1.50` or `wss://meshtastic.local:9443`. The path defaults to `/api/v1/ws`, and the port goes in the URL, so the port field is not used. Nodes use a self-signed certificate that the app doesn't trust, so on Android and desktop connect with `ws://`.
+Um nó cujo firmware serve a API de telefone WebSocket responde em `/api/v1/ws`. O firmware publicado ainda não oferece isso. Digite o endereço dele como URL, como `ws://192.168.1.50` ou `wss://meshtastic.local:9443`. O caminho padrão é `/api/v1/ws`, e a porta vai na URL, então o campo de porta não é usado. Os nós usam um certificado autoassinado que o aplicativo não confia, então, no Android e no computador, conecte com `ws://`.
 
-If the node has nothing at `/api/v1/ws`, the app says its firmware doesn't support WebSocket connections yet and to update the firmware or connect over TCP. If it refuses the connection for another reason, or the address has a different path, the app says to check that the path is `/api/v1/ws` and that the node's firmware has the WebSocket API. The app refuses a WebSocket address on port `4403`, the node's TCP API, and one whose scheme doesn't fit the port: `ws://` on `443` or `9443`, the ports firmware serves TLS on. Addresses that differ only in the letter case of the scheme or host, or in a default port (`80` for `ws://`, `443` for `wss://`) are the same device.
+Se o nó não tiver nada em `/api/v1/ws`, o aplicativo informa que o firmware dele ainda não oferece conexões WebSocket e pede para atualizar o firmware ou conectar por TCP. Se ele recusar a conexão por outro motivo, ou se o endereço tiver outro caminho, o aplicativo pede para verificar se o caminho é `/api/v1/ws` e se o firmware do nó tem a API WebSocket. O aplicativo recusa um endereço WebSocket na porta `4403`, a API TCP do nó, e um endereço cujo esquema não combina com a porta: `ws://` nas portas `443` ou `9443`, as portas em que o firmware serve TLS. Endereços que diferem apenas pela capitalização do esquema ou do host, ou por uma porta padrão (`80` para `ws://`, `443` para `wss://`), são o mesmo dispositivo.
 
-Network discovery uses mDNS, which only works when both your phone and the node are on the same subnet. If the phone is not on Wi-Fi at all, the app warns that a network scan may find nothing. On Android 17 and newer, the app needs the **Local network permission** to reach a node on your own Wi-Fi at all, not only to discover it, so typing the address by hand does not work around a denied permission. Grant it from the card on the Network pane, or from the **Permissions** section of **Settings**. A node on a public address, or one reached over a VPN, needs no permission.
+A descoberta de rede usa mDNS, que só funciona quando o telefone e o nó estão na mesma sub-rede. Se o telefone não estiver em Wi-Fi, o aplicativo avisa que uma busca na rede pode não encontrar nada. No Android 17 e mais recente, o aplicativo precisa da **permissão de rede local** para alcançar um nó na sua própria rede Wi-Fi, e não apenas para descobri-lo; então digitar o endereço manualmente não contorna uma permissão negada. Conceda-a pelo cartão no painel Rede ou pela seção **Permissões** das **Configurações**. Um nó com endereço público, ou acessado por VPN, não precisa de permissão.
 
-### When to Use TCP
+### Quando usar TCP
 
-- Node is on the same local network
-- Testing with a simulated node
-- Environments where Bluetooth has interference issues
+- O nó está na mesma rede local
+- Testes com um nó simulado
+- Ambientes em que o Bluetooth sofre com interferências
 
-### Wi-Fi Provisioning for mPWRD-OS
+### Provisionamento de Wi-Fi para o mPWRD-OS
 
-**Settings → Wi-Fi Provisioning for mPWRD-OS** is a separate, narrower tool. It sends Wi-Fi credentials over Bluetooth to **mPWRD-OS** devices only, using their own protocol. It does not configure Wi-Fi on an ordinary MT_SW node. It is available on Android, desktop and web.
+**Configurações → Provisionamento de Wi-Fi para o mPWRD-OS** é uma ferramenta separada e mais restrita. Ela envia credenciais de Wi-Fi por Bluetooth somente para dispositivos **mPWRD-OS**, usando o protocolo próprio deles. Não configura o Wi-Fi de um nó comum da mesh. Está disponível no Android, no computador e na web.
 
-1. Open the screen and wait while the app searches over Bluetooth, then tap your device in the list. Each row shows the device's name and signal strength, and its Bluetooth address where the platform reports one (Android, and desktop on Linux). On macOS, iOS and in the browser the platform hides the address, so choose by name. Tap **Scan again** if the device is not listed. In a browser, **Choose device** opens the browser's own list.
-2. A link that names a device by address shows that address and **Connect** and **Cancel** buttons first. Compare the address with the one on the device, then tap **Connect**. Where the platform does not report addresses, the link can't be used: the screen says so and you choose the device yourself.
-3. Tap **Scan for networks**, then pick a network from **Available networks**, or turn on **Hidden network** and type the name into **Network name (SSID)**.
-4. Enter the **Password** and tap **Apply**.
-When the device joins the network, the screen shows **Device Connected** with its **IP Address** (**IP unavailable** when it didn't report one), and a **Complete Device Setup** card with the default sign-in and an **Open SSH Client** button. Sign in over SSH to change the default username and password.
+1. Abra a tela e aguarde enquanto o aplicativo busca por Bluetooth, depois toque no seu dispositivo na lista. Cada linha mostra o nome do dispositivo e a intensidade do sinal, além do endereço Bluetooth dele, quando a plataforma informa (Android, e computador Linux). No macOS, iOS e no navegador, a plataforma oculta o endereço, então escolha pelo nome. Toque em **Buscar de novo** se o dispositivo não aparecer na lista. No navegador, **Escolher dispositivo** abre a lista do próprio navegador.
+2. Um link que identifica um dispositivo pelo endereço mostra esse endereço e os botões **Conectar** e **Cancelar** antes de tudo. Compare o endereço com o que está no dispositivo e toque em **Conectar**. Quando a plataforma não informa endereços, o link não pode ser usado: a tela avisa isso e você escolhe o dispositivo manualmente.
+3. Toque em **Buscar redes**, depois escolha uma rede em **Redes disponíveis**, ou ative **Rede oculta** e digite o nome em **Nome da rede (SSID)**.
+4. Digite a **Senha** e toque em **Aplicar**.
+Quando o dispositivo entrar na rede, a tela mostra **Dispositivo conectado** com o **Endereço IP** dele (**IP indisponível** quando ele não informou um), e um cartão **Concluir configuração do dispositivo** com o login padrão e um botão **Abrir cliente SSH**. Entre por SSH para alterar o nome de usuário e a senha padrão.
 
-If the scan reports **No networks found** or fails outright, move the phone closer to the device and scan again. If **Failed to apply Wi-Fi configuration** comes back, check the password and try again.
+Se a busca informar **Nenhuma rede encontrada** ou falhar de vez, aproxime o telefone do dispositivo e busque de novo. Se aparecer **Falha ao aplicar a configuração de Wi-Fi**, confira a senha e tente de novo.
 
-## After Your First Connection
+## Depois da sua primeira conexão
 
-Being connected is not the same as being able to transmit.
+Estar conectado não é o mesmo que poder transmitir.
 
-A node leaves the factory with no LoRa region set, and it does not transmit until you set one. The first time you connect such a node, the app opens a guided setup, and the **Connect** tab shows a **Set your region** card that reopens it. The setup opens on an introduction (**Next**, or **Not now** to leave) and takes you through four choices before a summary:
+Um nó sai de fábrica sem região LoRa definida, e não transmite até que você a defina. Na primeira vez que você conecta um nó assim, o aplicativo abre uma configuração guiada, e a aba **Conectar** mostra um cartão **Defina a sua região** que reabre essa configuração. A configuração começa com uma introdução (**Avançar**, ou **Agora não** para sair) e leva você por quatro escolhas antes de um resumo:
 
-1. **Region.** Search the list for the region you are in. The app suggests the one that matches your language and region settings; confirm it or pick another. **Next** stays unavailable until a region is chosen.
-2. **Preset.** The modem preset sets the range and speed of the mesh, and everyone on a mesh uses the same one. **Save** writes the region and the preset together. On firmware older than 2.8 the node restarts after saving, and the setup continues once it reconnects.
-3. **Name.** Enter the names other people see in their node lists and on their maps. On firmware that offers it, the page also has a **Status Message**. **Save** writes the names, and **Skip** moves on without saving. Licensed operators skip this page.
-4. **Nearby meshes.** On a node with the [Mesh Beacon](discovery#mesh-beacon) module, turn on **Listen for beacons** to keep invitations from nearby meshes, then tap **Join** or **Add channel** on one you have heard.
+1. **Região.** Pesquise na lista a região onde você está. O aplicativo sugere a que combina com as suas configurações de idioma e região; confirme ou escolha outra. **Avançar** fica indisponível até que uma região seja escolhida.
+2. **Predefinição.** A predefinição de modem define o alcance e a velocidade da mesh, e todos na mesh usam a mesma. **Salvar** grava a região e a predefinição juntas. Em firmwares anteriores a 2.8, o nó reinicia depois de salvar, e a configuração continua quando ele reconectar.
+3. **Nome.** Digite os nomes que outras pessoas verão nas listas de nós e nos mapas delas. Quando o firmware oferece essa opção, a página também tem uma **Mensagem de status**. **Salvar** grava os nomes, e **Pular** avança sem salvar. Operadores licenciados pulam esta página.
+4. **Redes próximas.** Em um nó com o módulo [Beacon da mesh](discovery#mesh-beacon), ative **Escutar beacons** para receber convites de redes próximas, depois toque em **Entrar** ou **Adicionar canal** em uma que você tenha ouvido.
 
-The setup writes only to the node you are connected to, and only while that connection holds. If you close the setup, the app doesn't open it for that node again on its own. Once the region is set, the card reads **Edit radio settings**. The **Settings** screen has a row for your own node that reads **Set up radio** until the region is set and **Edit radio settings** after.
+A configuração grava somente no nó ao qual você está conectado, e somente enquanto essa conexão se mantiver. Se você fechar a configuração, o aplicativo não a abre de novo para esse nó por conta própria. Quando a região estiver definida, o cartão deixa de aparecer. A tela **Configurações** tem uma linha para o seu próprio nó que mostra **Configurar rádio** enquanto a região não estiver definida e **Editar configurações do rádio** depois.
 
-Once the region is set, the tab also warns you if the node is receive-only: a **Transmit is disabled** card, reading "This device can receive but will not send anything over LoRa." Tap it to open the LoRa screen and turn **Transmit Enabled** back on. An unset region already stops the node transmitting, so the app names that first and holds the transmit card back until you have set a region.
+Quando a região estiver definida, a aba também avisa se o nó só recebe: um cartão **A transmissão está desativada**, com o texto "Este dispositivo pode receber, mas não enviará nada pelo LoRa." Toque nele para abrir a tela LoRa e reativar **Transmissão ativada**. Uma região não definida já impede o nó de transmitir, então o aplicativo informa isso primeiro e só mostra o cartão de transmissão depois que você definir uma região.
 
-These cards appear only for the node you are connected to when it is not in managed mode and its settings are writable.
+Esses cartões aparecem somente para o nó ao qual você está conectado, quando ele não está em modo gerenciado e as suas configurações podem ser alteradas.
 
-For more information, see [Settings — Radio & User](settings-radio-user#lora-config).
+Para mais informações, veja [Configurações — Rádio e usuário](settings-radio-user#lora-config).
 
-### Transparent mode
+### Modo transparente
 
-A node in transparent mode is the radio for another program, such as meshtasticd. It passes raw LoRa frames to that program and does nothing else, so messaging, positions, node updates and remote admin do not work from the app.
+Um nó em modo transparente é o rádio de outro programa, como o meshtasticd. Ele repassa quadros LoRa brutos para esse programa e não faz mais nada, então mensagens, posições, atualizações de nós e administração remota não funcionam pelo aplicativo.
 
-When you connect to a node that has transparent mode on, the app shows a notice with two choices:
+Quando você conecta a um nó com o modo transparente ligado, o aplicativo mostra um aviso com duas opções:
 
-- **Turn off** clears transparent mode and leaves every other LoRa setting as it was. This stops any host that is using the node as its radio. The app reports success once the node confirms the setting is off. If the node still reports it on, or does not answer, the notice says so and offers **Retry**.
-- **Leave on** closes the notice. A **Transparent mode is on** card stays on the **Connections** tab for the rest of the connection; tap it to open the notice again. The notice also returns the next time you connect to the node.
+- **Desligar** desativa o modo transparente e mantém todas as outras configurações LoRa como estavam. Isso interrompe qualquer host que esteja usando o nó como rádio. O aplicativo informa sucesso quando o nó confirma que a configuração está desligada. Se o nó ainda informar que está ligada, ou não responder, o aviso diz isso e oferece **Tentar de novo**.
+- **Manter ligado** fecha o aviso. Um cartão **O modo transparente está ligado** continua na aba **Conexões** durante o resto da conexão; toque nele para abrir o aviso de novo. O aviso também volta na próxima vez que você conectar ao nó.
 
-While transparent mode is on, the message composer is replaced by a line saying that sending is off, and a resend or a reaction is refused with the same reason. A reply typed into a message notification is refused too, and a notification says why.
+Enquanto o modo transparente estiver ligado, o campo de mensagem é substituído por uma linha dizendo que o envio está desativado, e um reenvio ou uma reação é recusado pelo mesmo motivo. Uma resposta digitada em uma notificação de mensagem também é recusada, e a notificação informa o motivo.
 
-You can also change the setting on **Settings → LoRa**, on the **Advanced** card, for the node you are connected to. Turning it off there is confirmed the same way: the notice reads the setting back and reports the result. Turning it on is confirmed too: the save finishes once the node reports transparent mode on. Firmware that does not support transparent mode ignores the setting, and the save then says so.
+Você também pode alterar a configuração em **Configurações → LoRa**, no cartão **Avançado**, para o nó ao qual está conectado. Desligá-la ali é confirmado do mesmo jeito: o aviso lê a configuração de volta e informa o resultado. Ligá-la também é confirmado: o salvamento termina quando o nó informa que o modo transparente está ligado. Um firmware que não oferece suporte ao modo transparente ignora a configuração, e o salvamento informa isso.
 
-## Live Update
+## Notificações adaptativas
 
-On Android 16 and newer, the **Connect** tab has a **Live Update** row while you are connected. It puts one thing you choose in the status bar and in the MT_SW notification in the notification shade; nothing changes inside the app:
+No Android 16 e mais recente, **Configurações** tem uma linha **Notificações adaptativas** logo acima da seção de informações (ao lado do gerenciamento de notificações do aplicativo). Ela coloca na barra de status e na notificação de serviço uma única coisa que você escolhe:
 
-- **Mesh status:** the connection, how many nodes are online, your unread messages and your node's battery. The status bar shows the nodes online, such as `5/12`.
-- **Track a node:** one node's battery, signal, when it was last heard, its hops and its distance from your node. The status bar shows its battery, or how long ago it was heard when it reports no battery. Pick the node from a list with favorites first, then the most recently heard, or search it by name.
+- **Estado da mesh:** tudo sobre o seu nó — a conexão, quantos nós estão online, mensagens não lidas, bateria, tempo ligado, carga do canal e tempo de transmissão, tráfego (enviado, recebido, com erro, duplicados, repassados), nível de ruído e a carga do hardware: processador (CPU), RAM, flash, PSRAM e intensidade do sinal Wi-Fi (o que o nó informar). A barra de status mostra os nós online, como `5/12`.
+- **Acompanhar um nó:** a bateria, o sinal, a função, a carga e o tempo de transmissão do canal, o tráfego, a carga do processador e da memória do nó escolhido (o que ele enviou por último), quando foi ouvido pela última vez, os saltos dele e a distância até o seu nó. A barra de status mostra a bateria dele, ou há quanto tempo foi ouvido quando ele não informa a bateria. Escolha o nó em uma lista com os favoritos primeiro, depois os ouvidos mais recentemente, ou pesquise pelo nome.
 
-Tap the row to start one or switch to the other. Only one runs at a time, and it is off until you start it. On a node's details, **Track in Live Update** starts tracking that node directly.
+Toque na linha para iniciar um modo, trocar para o outro ou parar. Só um fica em execução por vez, e ele fica desligado até você iniciá-lo. Nos detalhes de um nó, **Acompanhar em notificações adaptativas** começa a acompanhar esse nó diretamente.
 
-While one runs, the row says what it shows and has a **Stop** button, and the notification itself has a **Stop Live Update** action. Either ends it and leaves the radio connected; the notification goes back to its usual connection state and mesh statistics.
+Enquanto um estiver em execução, a linha informa o que mostra e tem um botão **Parar**, e a própria notificação de serviço tem a ação **Parar notificações adaptativas**. Qualquer um dos dois encerra o modo e mantém o rádio conectado; a notificação volta ao estado de conexão e às estatísticas da mesh de costume.
 
-A dropped link keeps it running and shows the connection state until the node is back. Disconnecting, switching nodes, or deleting or ignoring the tracked node stops it. If the row says Live Updates are turned off for MT_SW, Android shows it as an ordinary notification until you allow them in system settings.
+Uma queda da conexão mantém o modo em execução e mostra o estado da conexão até o nó voltar. Desconectar, trocar de nó, ou excluir ou ignorar o nó acompanhado encerra o modo. Se a linha disser que as notificações adaptativas estão desligadas para o aplicativo, o Android as mostra como uma notificação comum até que você as permita nas configurações do sistema.
 
-## Reconnection Behavior
+## Comportamento de reconexão
 
-The app reconnects to the last selected node on startup. You can switch transports from the **Connect** tab at any time.
+O aplicativo se reconecta ao último nó selecionado ao iniciar. Você pode trocar de transporte pela aba **Conectar** a qualquer momento.
 
-A node serves one WebSocket connection at a time. When another app takes it ("Another app took this radio's WebSocket connection"), or the node closes it over a message that was too large, the app does not reconnect on its own, even when the network comes back. Connect again from the **Connect** tab to take it back.
+Um nó atende a uma conexão WebSocket por vez. Quando outro aplicativo a assume ("Outro aplicativo assumiu a conexão WebSocket deste rádio"), ou o nó a encerra por causa de uma mensagem grande demais, o aplicativo não se reconecta por conta própria, mesmo quando a rede volta. Conecte de novo pela aba **Conectar** para retomá-la.
 
-To disconnect, tap the disconnect button on the **Connect** tab:
+Para desconectar, toque no botão de desconexão na aba **Conectar**:
 
-![Disconnect from the node](../../assets/screenshots/connections_disconnect.png)
+![Desconectar do nó](../../assets/screenshots/connections_disconnect.png)
 
-## Quick Settings Tile
+## Bloco de Configurações rápidas
 
-On Android you can add a **MT_SW** tile to Quick Settings: pull down the notification shade, tap the edit (pencil) button, and drag the tile into place.
+No Android, você pode adicionar um bloco **MT_SW_APP** às Configurações rápidas: puxe a barra de notificações para baixo, toque no botão de editar (lápis) e arraste o bloco para o lugar desejado.
 
-- **Connected** - the tile is on and shows your node's short name. Tap it to disconnect, the same as the disconnect button on the **Connect** tab.
-- **Connecting** - the tile is on and reads "Connecting". Tap it to cancel.
-- **Disconnected** or **Device sleeping** - the tile is off. Tap it to reconnect to the node you last selected.
-- **No device selected** - tap the tile to open the **Connect** tab and pick a node.
+- **Conectado** — o bloco fica ativo e mostra o nome curto do seu nó. Toque nele para desconectar, igual ao botão de desconexão da aba **Conectar**.
+- **Conectando** — o bloco fica ativo e mostra "Conectando". Toque nele para cancelar.
+- **Desconectado** ou **Dispositivo em repouso** — o bloco fica inativo. Toque nele para reconectar ao nó que você selecionou por último.
+- **Nenhum dispositivo selecionado** — toque no bloco para abrir a aba **Conectar** e escolher um nó.
 
-Disconnecting forgets the selected node, so after a disconnect the tile opens the **Connect** tab. If Android does not let the app reconnect in the background, the tile opens the app instead and the connection starts from there. On a locked phone the tile asks you to unlock first.
+Desconectar esquece o nó selecionado, então, depois de uma desconexão, o bloco abre a aba **Conectar**. Se o Android não permitir que o aplicativo reconecte em segundo plano, o bloco abre o aplicativo, e a conexão começa a partir dali. Com o telefone bloqueado, o bloco pede que você o desbloqueie primeiro.
 
-## Desktop Connections
+## Conexões no computador
 
-On Desktop (Linux/macOS/Windows), the app supports:
+No computador (Linux/macOS/Windows), o aplicativo oferece:
+- **Bluetooth (BLE)** — pela biblioteca Kable; funciona no macOS, Linux e Windows
+- **USB serial** — método principal de conexão por fio
+- **TCP/IP** — para nós conectados à rede, ou [WebSocket](#websocket) com uma URL `ws://`
 
-- **Bluetooth (BLE)** — via the Kable library; works on macOS, Linux, and Windows
-- **USB Serial** — primary wired connection method
-- **TCP/IP** — for network-connected nodes, or [WebSocket](#websocket) with a `ws://` URL
+Veja [Aplicativo para computador](desktop) para detalhes específicos de cada plataforma e os atalhos de teclado.
 
-See [Desktop App](desktop) for platform-specific details and keyboard shortcuts.
+## Conexões na web
 
-## Web Connections
+O aplicativo web acessa um rádio pelas APIs de Bluetooth e de porta serial do próprio navegador, e pela rede por [WebSocket](#websocket), então o que ele oferece depende do navegador:
 
-The web app reaches a radio through the browser's own Bluetooth and serial APIs, and over [WebSocket](#websocket) on the network, so what it offers depends on the browser:
+| Transporte | Funciona em |
+|---|---|
+| Bluetooth | Chrome, Edge e Opera no Windows, macOS, ChromeOS e Android. No Linux, o Chrome precisa de `chrome://flags/#enable-experimental-web-platform-features`. |
+| USB serial | Chrome, Edge e Opera em um computador. |
+| Rede | Todos os navegadores, para um nó que serve a API de telefone WebSocket. Um navegador não consegue abrir a conexão TCP na porta `4403`. |
 
-| Transport  | Works in                                                                                                                                                                           |
-| ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Bluetooth  | Chrome, Edge and Opera on Windows, macOS, ChromeOS and Android. Chrome on Linux needs `chrome://flags/#enable-experimental-web-platform-features`. |
-| USB serial | Chrome, Edge and Opera on a computer.                                                                                                                              |
-| Rede       | Every browser, to a node that serves the WebSocket phone API. A browser cannot open the TCP connection on port `4403`.                             |
+O seletor mostra somente os transportes que este navegador tem, e um cartão informa o que falta e quais navegadores o oferecem. Firefox e Safari não têm Bluetooth nem serial, então oferecem somente **Rede**.
 
-The selector shows only the transports this browser has, and a card names what is missing and which browsers have it. Firefox and Safari have neither Bluetooth nor serial, so they offer only **Network**.
+- **Bluetooth:** **Buscar dispositivos Bluetooth** abre o seletor de dispositivos do navegador. Escolher um nó ali é a seleção, e o aplicativo conecta na hora. Um nó que precisa de pareamento faz o sistema pedir o PIN dele, o da tela do nó ou o PIN fixo.
+- **USB serial:** o navegador lista somente as portas que você permitiu que este site use, então um nó conectado não aparece sozinho. **Adicionar dispositivo serial…** abre o seletor de portas do navegador, filtrado para os chips e placas seriais USB usados pelos nós da mesh, e conecta à porta que você escolher. **Mostrar todas as portas seriais…** abre o seletor sem filtro. Uma placa conhecida aparece pelo nome, como RAK4631, e as outras portas pelo chip ou pelo ID USB.
+- **Rede:** **Adicionar dispositivo manualmente…** aceita uma URL `ws://` ou `wss://`, ou apenas um host. Um host simples na porta `443` ou `9443`, as portas em que o firmware serve TLS, conecta com `wss://`, e na porta `80` com `ws://`; em qualquer outra porta, usa `wss://` quando a página foi aberta por `https://` e `ws://` caso contrário. No meshtasticd, use a porta `9443`: a `HTTPPort` simples só escuta no próprio nó, a menos que `HTTPBindAll` esteja definido. Um endereço IPv6 vai entre colchetes, como `[fd00::1]`. Não há busca de rede no navegador. Um endereço `wss://` precisa de o certificado do nó aceito antes: abra `https://` e o endereço e a porta do nó em uma aba, como `https://192.168.1.50:9443`, e aceite o aviso. O Chrome pede permissão para acessar a rede local na primeira vez que uma página aberta por `https://` alcança um nó; alguns navegadores bloqueiam um endereço `ws://` vindo dessa página, então use `wss://` nesse caso. O navegador não informa à página o motivo de uma falha no WebSocket, então a mensagem do aplicativo lista o que verificar para o endereço que ele tentou.
 
-- **Bluetooth:** **Scan for Bluetooth devices** opens the browser's device chooser. Picking a node there is the selection, and the app connects at once. A node that needs pairing makes the system ask for its PIN, the one on the node's screen or its fixed PIN.
-- **USB serial:** the browser lists only the ports you have allowed this site to use, so a plugged-in node does not appear on its own. **Add serial device…** opens the browser's port chooser, filtered to the USB serial chips and boards MT_SW nodes use, and connects to the port you pick. **Show all serial ports…** opens it unfiltered. A known board shows by name, such as RAK4631, and other ports by their chip or USB ID.
-- **Network:** **Add device manually…** takes a `ws://` or `wss://` URL, or a bare host. A bare host on port `443` or `9443`, the ports firmware serves TLS on, connects with `wss://`, and on port `80` with `ws://`; on any other port it uses `wss://` when the page itself was opened over `https://` and `ws://` otherwise. On meshtasticd use port `9443`: its plain `HTTPPort` listens only on the node itself unless `HTTPBindAll` is set. An IPv6 address goes in brackets, such as `[fd00::1]`. There is no network scan in a browser. A `wss://` address needs the node's certificate accepted first: open `https://` and the node's address and port in a tab, such as `https://192.168.1.50:9443`, and accept the warning. Chrome asks to allow local network access the first time a page opened over `https://` reaches a node; some browsers block a `ws://` address from such a page, so use `wss://` there. A browser does not tell the page why a WebSocket failed, so the app's message lists what to check for the address it tried.
+## Tópicos relacionados
 
-## Related Topics
-
-- [Getting Started](onboarding) — first-launch setup and permissions
-- [Settings — Radio & User](settings-radio-user) — Bluetooth, region, and network configuration
-- [Messages & Channels](messages-and-channels) — send your first message once the node is connected
-- [Nodes](nodes) — see who else is on your mesh
-- [Desktop App](desktop) — desktop-specific connection details
-- [Supported devices](https://meshtastic.org/docs/hardware/devices) — full list of compatible nodes on meshtastic.org
+- [Primeiros passos](onboarding) — configuração do primeiro uso e permissões
+- [Configurações — Rádio e usuário](settings-radio-user) — configuração de Bluetooth, região e rede
+- [Mensagens e canais](messages-and-channels) — envie a sua primeira mensagem depois que o nó estiver conectado
+- [Nós](nodes) — veja quem mais está na sua mesh
+- [Aplicativo para computador](desktop) — detalhes de conexão específicos do computador
+- [Dispositivos compatíveis](https://meshtastic.org/docs/hardware/devices) — lista completa dos nós compatíveis no meshtastic.org

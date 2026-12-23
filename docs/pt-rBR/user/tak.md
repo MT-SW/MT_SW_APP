@@ -1,134 +1,131 @@
 ---
-title: TAK Integration
-parent: User Guide
+title: Integração com TAK
+parent: Guia do usuário
 nav_order: 10
 last_updated: 2026-11-15
-description: Interoperate with ATAK and WinTAK — CoT position sharing, TAK roles, and plugin setup.
+description: Interoperabilidade com ATAK e WinTAK — compartilhamento de posição CoT, funções TAK e configuração do plugin.
 aliases:
   - tak
   - atak
   - team-awareness-kit
 ---
 
-# TAK Integration
+# Integração com TAK
 
-MT_SW integrates with the Team Awareness Kit (TAK) ecosystem, enabling interoperability between MT_SW nodes and TAK applications like ATAK and WinTAK.
+O MT_SW se integra ao ecossistema Team Awareness Kit (TAK), permitindo a interoperabilidade entre os nós da mesh e aplicativos TAK como o ATAK e o WinTAK.
 
-## Overview
+## Visão geral
 
-The TAK module allows MT_SW nodes to:
+O módulo TAK permite que os nós da mesh:
+- Compartilhem dados de posição no formato CoT (Cursor on Target), compatível com o TAK
+- Apareçam como membros da equipe nos mapas do TAK
+- Recebam mensagens PLI (Position Location Information) do TAK
 
-- Share position data in TAK-compatible CoT (Cursor on Target) format
-- Appear as team members on TAK map displays
-- Receive TAK PLI (Position Location Information) messages
+## Configuração
 
-## Setup
+### Pré-requisitos
 
-### Prerequisites
+- ATAK (Android Team Awareness Kit), iTAK ou WinTAK instalado
+- A **Função do dispositivo** (Configuração do dispositivo) do seu nó definida como **TAK** ou **TAK Tracker** — é isso que faz o módulo TAK
+  aparecer na Configuração de módulos
+- Firmware 2.8.0 ou mais recente no nó. Firmwares anteriores aceitam a gravação da configuração TAK, mas nunca a armazenam; por isso, o
+  aplicativo esconde a entrada do módulo TAK abaixo dessa versão, mesmo com a função configurada corretamente.
+  Veja [Atualizações de firmware](firmware)
 
-- ATAK (Android Team Awareness Kit), iTAK, or WinTAK installed
-- Your node's **Device Role** (Device configuration) set to **TAK** or **TAK Tracker** — this is what makes the
-  TAK module appear in Module configuration at all
-- Firmware 2.8.0 or newer on the node. Earlier firmware accepts a TAK config write and never
-  stores it, so the app hides the TAK module entry below that version even when the role is set
-  correctly. See [Firmware Updates](firmware)
+> ⚠️ **Aviso:** o **antigo plugin do ATAK** não faz mais parte deste caminho e não funciona mais. Ele fazia a ponte pela API AIDL entre
+> processos, que foi removida no aplicativo 2.8.0; o serviço da mesh agora roda apenas dentro do próprio processo. Não o instale. A
+> interoperabilidade funciona pelo servidor TAK local do próprio aplicativo mais o Conversor Mesh para CoT,
+> descritos nas seções a seguir, com o ATAK padrão no mesmo telefone ou o WinTAK no mesmo computador.
 
-> ⚠️ **Warning:** The old **MT_SW ATAK Plugin** is no longer part of this path and cannot
-> work. It bridged through the cross-process AIDL API, which was removed in app 2.8.0; the mesh
-> service runs in-process only. Do not install it. Interop runs over the app's own local
-> TAK server plus the Mesh to CoT Converter, both described in the following sections, with stock ATAK on the same phone or WinTAK on the same computer.
+### Configuração
 
-### Configuration
+Acesse **Configurações → Configuração de módulos → TAK (ATAK)**. As configurações do módulo são a sua identidade TAK — não há um interruptor
+separado de ativação aqui, porque é a **Função do dispositivo**, na Configuração do dispositivo,
+que liga o TAK. O seu nó transmite essa identidade, que aparece nos mapas do TAK.
 
-Navigate to **Settings → Module configuration → TAK (ATAK)**. The module's own settings are your TAK identity —
-there is no separate enable switch here, because the **Device Role** setting in Device configuration is what
-turns TAK on. Your node broadcasts this identity, which appears on TAK maps.
+| Configuração | Descrição | Padrão |
+|---------|-------------|---------|
+| Função | O seu papel operacional na equipe: Membro da equipe, Líder da equipe, Quartel-general, Atirador, Médico, Observador avançado, RTO ou K9 | Padrão (Membro da equipe) |
+| Equipe | A cor da sua equipe no mapa TAK, uma das 14 cores padrão do TAK, como Azul, Vermelho, Ciano ou Verde | Padrão (Ciano) |
 
-| Setting | Descrição                                                                                                                      | Padrão                                   |
-| ------- | ------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------- |
-| Função  | Your operational role within the team: Team Member, Team Lead, HQ, Sniper, Medic, Forward Observer, RTO, or K9 | Default (Team Member) |
-| Team    | Your team color on the TAK map, one of the 14 standard TAK team colors such as Blue, Red, Cyan, or Green                       | Default (Cyan)        |
+O seu indicativo TAK não é uma configuração separada. O firmware usa o nome longo do seu nó.
 
-Your TAK callsign isn't a separate setting. The firmware uses your node's long name.
+As cores de equipe são as cores padrão do TAK, então combine com a sua equipe TAK para usar as mesmas atribuições de equipe.
 
-Team colors are the standard TAK team colors, so coordinate with your TAK team to use consistent team assignments.
+### Servidor TAK local
 
-### Local TAK Server
+O aplicativo também pode executar um **servidor TAK local**, para que o ATAK no **mesmo telefone**, o WinTAK no mesmo computador com o aplicativo para computador, ou o ATAK/iTAK no mesmo iPhone ou iPad consigam se conectar diretamente, sem um servidor TAK remoto. O servidor fica preso apenas ao localhost (`127.0.0.1:8089`) e usa TLS com autenticação mútua por certificado (mTLS), então não pode ser acessado por outros dispositivos da rede.
 
-The app can also run a **local TAK server** so ATAK on the **same phone**, or WinTAK on the same computer running the desktop app, can connect directly without a remote TAK server. The server binds to localhost only (`127.0.0.1:8089`) and uses TLS with mutual certificate authentication (mTLS), so it is not reachable from other devices on the network.
+Abra **Configurações → Avançado → Servidor TAK**. São configurações do aplicativo guardadas neste telefone, por isso ficam ao lado de **Atualização de firmware** e **Painel de depuração**, e não na configuração do módulo TAK — e por isso não precisam de uma função TAK nem do firmware 2.8.0. No Android 17 e mais recente, ao ligar o servidor, o aplicativo pede a permissão de rede local que ele precisa para abrir o seu socket, e explica antes o motivo, caso você a tenha recusado uma vez. Se o Android não perguntar de novo, o aplicativo desliga o servidor e oferece abrir as configurações do aplicativo:
 
-Open **Settings → Advanced → TAK Server**. These are app settings stored on this phone, which is why they sit next to **Firmware Update** and **Debug Panel** rather than under the TAK module config — and why they need neither a TAK role nor firmware 2.8.0. On Android 17 and newer, turning the server on asks for the local network permission it needs to open its socket, and explains why first if you declined once. If Android will not ask again, the app turns the server back off and offers to open app settings:
+![Configurações do Servidor TAK local com o interruptor de ativação e a opção de exportar](../../assets/screenshots/tak_server_enabled.png)
 
-![Local TAK Server settings with enable toggle and export option](../../assets/screenshots/tak_server_enabled.png)
+- **Ativar servidor TAK local** — inicia o servidor mTLS somente de loopback na porta **8089** para conexões do ATAK no mesmo dispositivo. **Conversor Mesh para CoT**, **Canal TAK da mesh**, **Exportar** e **Gerar certificados novamente** aparecem somente enquanto ele estiver ligado.
+- **Estado** — abaixo do interruptor: *Desligado*, *Iniciando o servidor TAK*, *Escutando em 127.0.0.1:8089 — aguardando o ATAK*, a quantidade de conexões de clientes locais, *O servidor TAK não está em execução* ou *Não foi possível iniciar o servidor TAK. Desligue e ligue para tentar de novo.* Se um cliente for recusado porque o certificado dele não pertence a esta instalação, um aviso aparece abaixo do estado; exporte o pacote de dados de novo e importe-o no ATAK.
+- **Conversor Mesh para CoT** — desligado por padrão. Com o servidor em execução, ele cria um contato CoT para cada nó do seu banco de dados
+  de nós, de modo que os nós comuns da mesh aparecem como contatos no mapa do ATAK.
+  **Foi isso que substituiu a visibilidade de nós do antigo plugin**
+  — sem ele, só aparecem os nós com função TAK.
+  Quando o nó conectado roda firmware anterior a 2.8.0 e a chave está ligada,
+  um aviso abaixo dela informa que somente a localização e as mensagens de chat são repassadas ao ATAK.
+- **Canal TAK da mesh** — escolhe por qual canal da mesh o tráfego TAK de saída é enviado (padrão: o canal principal, índice 0). O tráfego TAK de entrada é aceito de qualquer canal. Corresponde à configuração equivalente no iOS e no antigo plugin do ATAK.
+- **Exportar pacote de dados TAK** — gera um pacote de dados `.zip` que o ATAK pode importar para se conectar a este servidor. O ícone de compartilhar na barra superior faz o mesmo. Os certificados do pacote são exclusivos desta instalação.
+- **Gerar certificados novamente** — emite uma nova identidade para o servidor e para o cliente, depois da sua confirmação. Todos os pacotes exportados antes deixam de funcionar; então exporte-o de novo e importe-o no ATAK.
+## Funções TAK
 
-- **Enable Local TAK Server** — starts the loopback-only mTLS server on port **8089** for ATAK connections from the same device. **Mesh to CoT Converter**, **TAK Mesh Channel**, **Export** and **Regenerate Certificates** appear only while it is on.
-- **Status** — under the toggle: _Off_, _Starting TAK Server_, _Listening on 127.0.0.1:8089 — waiting for ATAK_, the count of local client connections, _TAK Server is not running_, or _Unable to start TAK Server. Turn it off and on to retry._ If a client is turned away because its certificate does not belong to this install, a warning appears under the status; export the data package again and import it in ATAK.
-- **Mesh to CoT Converter** — off by default. With the server
-  running, this synthesizes a CoT contact for every node in your node database, so ordinary
-  MT_SW nodes appear on the ATAK map as contacts. **This is what replaced the old plugin's
-  node visibility** — without it, only TAK-role nodes show up. When the connected node runs
-  firmware older than 2.8.0 and the switch is on, a notice under it says that only location and chat messages
-  bridge to ATAK.
-- **TAK Mesh Channel** — selects which MT_SW channel outgoing TAK traffic is sent on (default: the primary channel, index 0). Incoming TAK traffic is accepted from any channel. Matches the equivalent setting on iOS and in the legacy ATAK plugin.
-- **Export TAK Data Package** — generates a `.zip` data package that ATAK can import to connect to this server. The share icon in the top bar does the same. The certificates in the package are unique to this install.
-- **Regenerate Certificates** — issues a new server and client identity after you confirm. Every package you exported before stops working, so export it again and re-import it in ATAK.
+Os nós configurados com funções relacionadas ao TAK se comportam de forma diferente dos clientes comuns:
 
-## TAK Roles
+| Função | Descrição |
+|------|------|
+| **TAK** | Para um nó pareado com um dispositivo ATAK. Desliga muitas transmissões rotineiras para dar prioridade ao fluxo de pacotes CoT. |
+| **TAK Tracker** | Transmite o PLI do TAK automaticamente, no intervalo definido na configuração de posição, e desliga muitas transmissões rotineiras. Indicado para balizas de posição sem supervisão, como veículos e equipamentos. |
 
-Nodes configured with TAK-related roles behave differently from standard clients:
+> 💡 **Dica:** use **TAK Tracker** para dispositivos que só precisam informar a posição (por exemplo, um nó montado em um veículo). Use **TAK** para dispositivos em que as pessoas participam ativamente das operações TAK.
 
-| Função          | Descrição                                                                                                                                                                                                                         |
-| --------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **TAK**         | For a node paired with an ATAK device. Turns off many routine broadcasts to favor the CoT packet stream.                                                                                          |
-| **TAK Tracker** | Broadcasts TAK PLI automatically, at the interval set by the position configuration, and turns off many routine broadcasts. Suited to unattended position beacons such as vehicles and equipment. |
+### Formato CoT (Cursor on Target)
 
-> 💡 **Tip:** Use **TAK Tracker** for devices that only need to report position (e.g., a node mounted in a vehicle). Use **TAK** for devices where users actively participate in TAK operations.
+As mensagens TAK usam o formato XML Cursor on Target — um padrão militar para compartilhar dados de consciência situacional. O MT_SW converte as suas mensagens protobuf internas para o formato CoT ao fazer a ponte com sistemas TAK, então não é preciso nenhuma conversão manual de formato.
 
-### CoT (Cursor on Target) Format
+## Formato de transmissão (V1 / V2)
 
-TAK messages use the Cursor on Target XML format — a military standard for sharing situational awareness data. MT_SW converts its internal protobuf messages to CoT format when bridging to TAK systems, so no manual format conversion is needed.
+O MT_SW oferece dois formatos de transmissão TAK, escolhidos automaticamente conforme o firmware do nó conectado — não é preciso nenhuma configuração manual:
 
-## Wire Format (V1 / V2)
+| Formato | Compatibilidade | Recursos |
+|--------|--------------|----------|
+| V1 (legado) | Firmware 2.7.x e anteriores | Codificação protobuf pura na porta 72. Oferece suporte apenas a compartilhamento de posição (PLI) e chat (GeoChat) — formas, marcadores, rotas e outros eventos CoT tipados são descartados |
+| V2 (atual) | Firmware 2.8.0+ | Codificação compacta comprimida com zstd na porta 78. Acrescenta os tipos CoT de formas, marcadores, rotas, aeronaves, casevac, emergência e tarefas, além de tudo o que o V1 oferece |
 
-MT_SW supports two TAK wire formats, chosen automatically based on the connected node's firmware — no manual configuration needed:
+Um nó ainda repassa pacotes V1 legados de nós mais antigos mesmo rodando V2 por conta própria, então as meshes com firmwares misturados continuam funcionando.
 
-| Format                          | Compatibility                                            | Features                                                                                                                                                                                                           |
-| ------------------------------- | -------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| V1 (Legacy)  | Firmware 2.7.x and older | Bare protobuf encoding on port 72. Supports position sharing (PLI) and chat (GeoChat) only — shapes, markers, routes, and other typed CoT events are dropped |
-| V2 (Current) | Firmware 2.8.0+          | Compact, zstd-compressed encoding on port 78. Adds shapes, markers, routes, aircraft, casevac, emergency, and task CoT types on top of everything V1 supports                                      |
+## Uso com o ATAK
 
-A node still relays legacy V1 packets from older nodes even while running V2 itself, so mixed-firmware meshes keep working.
+Depois de configurado:
+- Os nós da mesh aparecem como marcadores no mapa do ATAK, com rótulos de indicativo
+- As mensagens de chat podem fazer a ponte entre as redes mesh e TAK
+- As atualizações de posição fluem nos dois sentidos entre o MT_SW e o TAK
+- Os nós TAK Tracker transmitem o PLI automaticamente — as posições deles aparecem nos mapas do ATAK sem nenhuma configuração do lado do ATAK
+- No Android, as rotas recebidas da mesh também são salvas como um pacote de dados (`.zip`) na pasta **Downloads**; importe-o no ATAK para adicionar a rota. Uma atualização da mesma rota sobrescreve o arquivo dela, em vez de criar uma cópia. Depois que o aplicativo é reinstalado, a primeira atualização de uma rota salva uma cópia renomeada, e as seguintes sobrescrevem essa cópia. No Android 9 e anteriores, o arquivo vai para a pasta do próprio aplicativo em `Android/data`. O aplicativo para computador não salva arquivos de rota
 
-## Usage with ATAK
+> ℹ️ **Observação:** a integração com o TAK exige funções específicas dos nós. Os nós clientes comuns não participam automaticamente das operações TAK — embora, com o **Conversor Mesh para CoT** ligado, eles ainda apareçam no mapa do ATAK como contatos.
 
-Once configured:
+## Solução de problemas
 
-- MT_SW nodes appear as markers on the ATAK map with callsign labels
-- Chat messages can bridge between mesh and TAK networks
-- Position updates flow bidirectionally between MT_SW and TAK
-- TAK Tracker nodes broadcast PLI automatically — their positions appear on ATAK maps without any ATAK-side configuration
-- On Android, routes received from the mesh are also saved as a data package (`.zip`) in **Downloads**; import it in ATAK to add the route. An update to the same route overwrites its file rather than adding a copy. After the app is reinstalled, the first update to a route saves one renamed copy, and later updates overwrite that. On Android 9 and older the file goes to the app's own folder under `Android/data` instead. The desktop app doesn't save route files
+| Problema | Causa | Solução |
+|---------|-------|----------|
+| O nó não aparece no mapa do ATAK | Função do dispositivo errada, ou Conversor Mesh para CoT desligado | Defina a **Função do dispositivo** do nó como TAK ou TAK Tracker. Para que nós comuns (sem função TAK) apareçam, também ative o **Conversor Mesh para CoT** em **Configurações → Avançado → Servidor TAK** |
+| As atualizações de posição estão desatualizadas | Fix do GPS perdido ou intervalo longo demais | Verifique o status do GPS; reduza o intervalo de transmissão da posição na Configuração de posição |
+| O ATAK mostra "desconectado" | O servidor TAK local está desligado, ou o ATAK está apontando para outro lugar | Confirme que **Ativar servidor TAK local** está ligado e que o ATAK se conecta a `127.0.0.1:8089` — importe de novo o pacote de dados exportado se tiver dúvidas |
+| Formas, marcadores ou rotas não são repassados | O nó emissor está no V1 legado (firmware 2.7.x ou anterior) | Atualize o firmware do nó emissor para 2.8.0+ para o formato V2 |
+| Os dados CoT não fluem | Canal diferente | Todos os nós TAK precisam estar no mesmo canal, com a mesma criptografia |
 
-> ℹ️ **Note:** TAK integration requires specific node roles. Standard client nodes don't automatically participate in TAK operations — though with **Mesh to CoT Converter** enabled they still appear on the ATAK map as contacts.
+## Considerações de segurança
 
-## Troubleshooting
+> 🔒 **Privacidade:** os dados TAK compartilham a sua posição e as suas informações de indicativo. O módulo TAK respeita
+> a mesma criptografia de canal das outras mensagens da mesh — em ambientes sensíveis, use um canal
+> com uma chave que não seja a padrão.
 
-| Problem                                 | Cause                                                                                                     | Solution                                                                                                                                                                                                               |
-| --------------------------------------- | --------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Node doesn't appear on ATAK map         | Wrong Device Role setting, or Mesh to CoT Converter off                                                   | Set the node's **Device Role** to TAK or TAK Tracker. For ordinary (non-TAK-role) nodes to appear, also enable **Mesh to CoT Converter** under **Settings → Advanced → TAK Server** |
-| Position updates are stale              | GPS fix lost or interval too long                                                                         | Check GPS status; reduce position broadcast interval in Position Config                                                                                                                                                |
-| ATAK shows "disconnected"               | The local TAK server is off, or ATAK is pointed elsewhere                                                 | Check **Enable Local TAK Server** is on, and that ATAK is connecting to `127.0.0.1:8089` — re-import the exported data package if unsure                                                                               |
-| Shapes, markers, or routes not bridging | Sending node is on legacy V1 (firmware 2.7.x or older) | Update the sending node's firmware to 2.8.0+ for V2 wire format                                                                                                                        |
-| CoT data not flowing                    | Channel mismatch                                                                                          | All TAK nodes must be on the same channel with matching encryption                                                                                                                                                     |
+## Tópicos relacionados
 
-## Security Considerations
-
-> 🔒 **Privacy:** TAK data shares your position and callsign information. The TAK module respects
-> the same channel encryption as other MT_SW messages — in sensitive environments, use a
-> channel with a non-default key.
-
-## Related Topics
-
-- [Settings — Modules & Admin](settings-module-admin) — TAK module configuration
-- [Nodes](nodes) — TAK and TAK Tracker roles in the node list
-- [Map & Waypoints](map-and-waypoints) — node positions on the map
+- [Configurações — Módulos e administração](settings-module-admin) — configuração do módulo TAK
+- [Nós](nodes) — funções TAK e TAK Tracker na lista de nós
+- [Mapa e waypoints](map-and-waypoints) — posições dos nós no mapa

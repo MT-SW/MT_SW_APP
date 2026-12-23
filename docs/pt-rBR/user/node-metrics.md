@@ -1,9 +1,9 @@
 ---
-title: Node Metrics
-parent: User Guide
+title: Métricas do nó
+parent: Guia do usuário
 nav_order: 5
-last_updated: 2026-12-03
-description: Telemetry dashboards for each mesh node — device health, environment sensors, air quality, signal quality, power, traceroute, and position history.
+last_updated: 2026-11-20
+description: Painéis de telemetria de cada nó da mesh — saúde do dispositivo, sensores de ambiente, qualidade do ar, qualidade do sinal, energia, rota de rastreamento e histórico de posição.
 aliases:
   - metrics
   - telemetry
@@ -11,203 +11,203 @@ aliases:
   - signal
 ---
 
-# Node Metrics
+# Métricas do nó
 
-The node detail screen provides comprehensive telemetry and metrics for each node on your mesh.
+A tela de detalhes do nó oferece telemetria e métricas completas de cada nó da sua mesh.
 
-## Viewing Metrics
+## Vendo as métricas
 
-1. Navigate to **Nodes**.
-2. Tap the node you want to inspect.
-3. Scroll to the **Telemetry** section and find the category you want — **Signal Quality**, **Device Metrics**, **Environment Metrics**, **Air-Quality Metrics**, **Power Metrics**, **Position**, and the rest.
-4. Tap the refresh button on a row to ask the node for a fresh reading. The chart button beside it opens that category's history, and appears once the node has reported that kind of telemetry.
+1. Vá para **Nós**.
+2. Toque no nó que você quer inspecionar.
+3. Role até a seção **Telemetria** e encontre a categoria que você quer — **Qualidade do sinal**, **Métricas do dispositivo**, **Métricas de ambiente**, **Métricas de qualidade do ar**, **Métricas de energia**, **Posição**, e as demais.
+4. Toque no botão de atualizar em uma linha para pedir ao nó uma leitura nova. O botão de gráfico ao lado abre o histórico dessa categoria, e aparece assim que o nó tiver informado esse tipo de telemetria.
 
-![Node detail — local device](../../assets/screenshots/nodes_detail_local.png)
+![Detalhes do nó — dispositivo local](../../assets/screenshots/nodes_detail_local.png)
 
-The **Position** row expands to show location data for nodes that share GPS:
+A linha **Posição** se expande para mostrar os dados de localização dos nós que compartilham GPS:
 
-![Position inline content](../../assets/screenshots/nodes_position.png)
+![Conteúdo de posição na linha](../../assets/screenshots/nodes_position.png)
 
-> ℹ️ **Note:** Metrics are only available when they have been reported by the remote node. Metrics update at intervals configured on each node's telemetry settings.
+> ℹ️ **Observação:** As métricas só estão disponíveis quando foram informadas pelo nó remoto. As métricas são atualizadas nos intervalos configurados nas configurações de telemetria de cada nó.
 
-## Device Metrics
+## Métricas do dispositivo
 
-Basic operating information reported by each node:
+Informações básicas de funcionamento informadas por cada nó:
 
-| Metric        | Descrição                                                |
-| ------------- | -------------------------------------------------------- |
-| Battery Level | Current battery percentage                               |
-| Voltagem      | Battery voltage reading                                  |
-| ChUtil        | Percentage of local airtime in use                       |
-| AirUtil       | Percentage of the last hour this node spent transmitting |
-| Uptime        | Time since last reboot                                   |
+| Métrica | Descrição |
+|--------|-------------|
+| Nível da bateria | Porcentagem atual da bateria |
+| Tensão | Leitura da tensão da bateria |
+| ChUtil | Porcentagem do tempo de ar local em uso |
+| AirUtil | Porcentagem da última hora em que este nó ficou transmitindo |
+| Tempo ligado | Tempo desde a última reinicialização |
 
-Device Metrics has no cards on the node detail screen. Use the chart button on its row to open the Device Metrics screen, where battery level, voltage, ChUtil, and AirUtil are plotted over time and every reading — uptime included — is listed with its timestamp underneath. Pick a time frame at the top of the screen, and use the save icon in the app bar to export the visible history as CSV.
+As Métricas do dispositivo não têm cartões na tela de detalhes do nó. Use o botão de gráfico na linha delas para abrir a tela de Métricas do dispositivo, onde nível da bateria, tensão, ChUtil e AirUtil são plotados ao longo do tempo e cada leitura — incluindo o tempo ligado — é listada com a data e a hora embaixo. Escolha um intervalo de tempo no topo da tela e use o ícone de salvar na barra superior para exportar o histórico visível em CSV.
 
-> 💡 **Tip:** Where a category does show cards — Environment, Air Quality, and Power — touch & hold a card to copy its value to the clipboard. On a chart screen, pinch to zoom the time axis.
+> 💡 **Dica:** Onde uma categoria mostra cartões — Ambiente, Qualidade do ar e Energia — toque e segure um cartão para copiar o valor para a área de transferência. Em uma tela de gráfico, use o pinça para ampliar o eixo de tempo.
 
-## Environment Metrics
+## Métricas de ambiente
 
-Environmental sensor data (requires compatible hardware):
+Dados de sensores ambientais (requer hardware compatível):
 
-| Metric                               | Sensor Examples       |
-| ------------------------------------ | --------------------- |
-| Temperatura                          | BME280, BME680, SHT31 |
-| Umidade                              | BME280, BME680, SHT31 |
-| Pressão Barométrica                  | BME280, BMP280        |
-| Resistência ao gás                   | BME680                |
-| IAQ (Air Quality) | BME680                |
+| Métrica | Exemplos de sensores |
+|--------|-----------------|
+| Temperatura | BME280, BME680, SHT31 |
+| Umidade | BME280, BME680, SHT31 |
+| Pressão atmosférica | BME280, BMP280 |
+| Resistência a gases | BME680 |
+| IAQ (qualidade do ar interno) | BME680 |
 
-Environment metrics are charted over time, one chart per unit, stacked: temperature, humidity, pressure, and each other reading the node reports get their own chart with the unit on the Y axis. Humidity and soil moisture run from 0 to 100%. A unit with no data gets no chart.
+As métricas de ambiente são representadas em gráficos ao longo do tempo, um gráfico por unidade, empilhados: temperatura, umidade, pressão, e cada outra leitura que o nó informar ganha o próprio gráfico com a unidade no eixo Y. Umidade e umidade do solo vão de 0 a 100%. Uma unidade sem dados não ganha gráfico.
 
-The BME680 **IAQ (Indoor Air Quality)** index is a single 0–500+ value derived from gas resistance, shown against a seven-band scale. Each band has a color and a label:
+O índice **IAQ (qualidade do ar interno)** do BME680 é um único valor de 0 a 500+ derivado da resistência a gases, mostrado numa escala de sete faixas. Cada faixa tem uma cor e um rótulo:
 
-| IAQ        | Label               |
-| ---------- | ------------------- |
-| 0–50       | Excellent           |
-| 51–100     | Bom                 |
-| 101–150    | Lightly Polluted    |
-| 151–200    | Moderately Polluted |
-| 201–250    | Heavily Polluted    |
-| 251–350    | Severely Polluted   |
-| 351 and up | Extremely Polluted  |
+| IAQ | Rótulo |
+|-----|-------|
+| 0–50 | Excelente |
+| 51–100 | Bom |
+| 101–150 | Levemente poluído |
+| 151–200 | Moderadamente poluído |
+| 201–250 | Muito poluído |
+| 251–350 | Gravemente poluído |
+| 351 ou mais | Extremamente poluído |
 
-On a node's detail screen the **IAQ** tile leads the environment readings. It shows the value with its band label, such as **120 (Lightly Polluted)**, in the band's color, with a gradient bar marking where the value falls on the scale. Tap it to open the legend.
+Na tela de detalhes de um nó, o bloco **IAQ** encabeça as leituras de ambiente. Ele mostra o valor com o rótulo da faixa, como **120 (Levemente poluído)**, na cor da faixa, com uma barra em degradê marcando onde o valor cai na escala. Toque nele para abrir a legenda.
 
-![IAQ legend listing the seven bands with their colors](../../assets/screenshots/node-metrics_iaq_scale.png)
+![Legenda do IAQ com as sete faixas e suas cores](../../assets/screenshots/node-metrics_iaq_scale.png)
 
-> 💡 **Tip:** Environment metrics require a sensor connected to the remote node. Not all nodes report environmental data. See [Telemetry & Sensors](telemetry-and-sensors) for a full list of supported sensors.
+> 💡 **Dica:** As métricas de ambiente exigem um sensor conectado ao nó remoto. Nem todos os nós informam dados ambientais. Veja [Telemetria e sensores](telemetry-and-sensors) para a lista completa de sensores suportados.
 
-## Air Quality Metrics
+## Métricas de qualidade do ar
 
-Air Quality is a dedicated metrics view for nodes equipped with a particulate-matter, gas index or CO₂ sensor. It is **separate from the BME680 IAQ reading** listed under Environment Metrics — IAQ is a single gas-resistance-derived index, while the Air Quality view charts the particulate, VOC, NOx and CO₂ measurements.
+A Qualidade do ar é uma visão de métricas dedicada para nós equipados com sensor de material particulado, de índice de gases ou de CO₂. Ela é **separada da leitura de IAQ do BME680** listada em Métricas de ambiente — o IAQ é um único índice derivado da resistência a gases, enquanto a visão de Qualidade do ar mostra em gráfico as medições de particulados, VOC, NOx e CO₂.
 
-The indexes come first, then CO₂, then the raw particulate readings: AQI, VOC Index, NOx Index, CO₂, PM2.5, PM1.0, PM10.
+Os índices vêm primeiro, depois o CO₂, depois as leituras brutas de particulados: AQI, Índice de VOC, Índice de NOx, CO₂, PM2.5, PM1.0, PM10.
 
-| Metric                | Unit      | Descrição                                                                                                                                                                                                                                                                                       |
-| --------------------- | --------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| AQI                   | EPA index | EPA **NowCast** AQI computed from the node's recent PM2.5 history, with a color-coded severity label and a gradient bar. Readings are averaged per clock hour, as EPA does, and the AQI shows while 2 of the last 3 clock hours have a reading. |
-| VOC Index             | 1–500     | Sensirion VOC index (SGP40, SGP41, SEN5x): **Normal** up to 100, **Moderate** up to 250, **High** up to 400, **Very High** above, with a gradient bar                                                                                                        |
-| NOx Index             | 1–500     | Sensirion NOx index (SGP41, SEN5x): **Normal** up to 20, **Moderate** up to 150, **High** up to 300, **Very High** above, with a gradient bar                                                                                                                |
-| CO₂                   | ppm       | Carbon dioxide concentration                                                                                                                                                                                                                                                                    |
-| PM2.5 | µg/m³     | Particulate matter up to 2.5 microns                                                                                                                                                                                                                                            |
-| PM1.0 | µg/m³     | Particulate matter up to 1.0 micron                                                                                                                                                                                                                                             |
-| PM10                  | µg/m³     | Particulate matter up to 10 microns                                                                                                                                                                                                                                                             |
-| CO₂ temperature       | °C / °F   | Temperature reported by the CO₂ sensor itself (e.g. SCD4x)                                                                                                                                                                                   |
-| CO₂ humidity          | %         | Relative humidity reported by the CO₂ sensor                                                                                                                                                                                                                                                    |
+| Métrica | Unidade | Descrição |
+|--------|------|-------------|
+| AQI | índice EPA | AQI **NowCast** da EPA calculado a partir do histórico recente de PM2.5 do nó, com rótulo de gravidade colorido e uma barra em degradê. As leituras são médias por hora do relógio, como faz a EPA, e o AQI aparece enquanto 2 das últimas 3 horas do relógio tiverem leitura. |
+| Índice de VOC | 1–500 | Índice de VOC da Sensirion (SGP40, SGP41, SEN5x): **Normal** até 100, **Moderado** até 250, **Alto** até 400, **Muito alto** acima disso, com uma barra em degradê |
+| Índice de NOx | 1–500 | Índice de NOx da Sensirion (SGP41, SEN5x): **Normal** até 20, **Moderado** até 150, **Alto** até 300, **Muito alto** acima disso, com uma barra em degradê |
+| CO₂ | ppm | Concentração de dióxido de carbono |
+| PM2.5 | µg/m³ | Material particulado de até 2,5 micrômetros |
+| PM1.0 | µg/m³ | Material particulado de até 1,0 micrômetro |
+| PM10 | µg/m³ | Material particulado de até 10 micrômetros |
+| Temperatura do CO₂ | °C / °F | Temperatura informada pelo próprio sensor de CO₂ (ex.: SCD4x) |
+| Umidade do CO₂ | % | Umidade relativa informada pelo sensor de CO₂ |
 
-CO₂ readings are color-coded by severity so you can read air quality at a glance:
+As leituras de CO₂ são coloridas por gravidade para você ler a qualidade do ar de relance:
 
-| Band     | CO₂ Range (ppm) | Color    |
-| -------- | ---------------------------------- | -------- |
-| Bom      | < 1000    | Verde    |
-| Stuffy   | < 2000    | Amber    |
-| Poor     | < 5000    | Orange   |
-| Unsafe   | < 30000   | Vermelho |
-| Evacuate | ≥ 30000                            | Dark red |
+| Faixa | Faixa de CO₂ (ppm) | Cor |
+|------|-----------------|-------|
+| Boa | < 1000 | Verde |
+| Abafado | < 2000 | Âmbar |
+| Ruim | < 5000 | Laranja |
+| Insalubre | < 30000 | Vermelho |
+| Evacuar | ≥ 30000 | Vermelho escuro |
 
-![Air quality readings with color-coded CO₂ severity](../../assets/screenshots/node-metrics_air_quality.png)
+![Leituras de qualidade do ar com a gravidade do CO₂ colorida](../../assets/screenshots/node-metrics_air_quality.png)
 
-The **Air-Quality Metrics** row is always listed on the node detail screen; its chart button appears once the node has reported air-quality telemetry. From the Air Quality view you can:
+A linha **Métricas de qualidade do ar** aparece sempre na tela de detalhes do nó; o botão de gráfico dela aparece assim que o nó tiver informado telemetria de qualidade do ar. Na visão de Qualidade do ar você pode:
 
-- Select a **time frame** for the charts. Particulate readings share one axis scaled so zero readings stay visible, and CO₂ has its own axis on the right so it can't flatten them.
-- Filter with **metric chips** — only metrics that have data are shown. While the log has an AQI, the chart starts on the indexes and CO₂, and the particulate readings stay off the chart and out of the log entries that have an AQI. A chip you turn on or off stays that way the next time you open the view; the Environment chart's legend chips work the same way.
-- Tap the **AQI**, **VOC Index** or **NOx Index** tile on the node's detail screen to open its legend.
-- **Refresh / request** the latest air-quality telemetry.
-- **Export to CSV** for analysis in a spreadsheet.
+- Escolher um **intervalo de tempo** para os gráficos. As leituras de particulados compartilham um eixo, escalado para que valores zero continuem visíveis, e o CO₂ tem eixo próprio à direita, para não achatar os demais.
+- Filtrar com **chips de métrica** — só aparecem as métricas que têm dados. Enquanto o registro tiver um AQI, o gráfico começa pelos índices e pelo CO₂, e as leituras de particulados ficam fora do gráfico e fora dos registros que têm AQI. Um chip que você ligar ou desligar continua assim da próxima vez que abrir a visão; os chips de legenda do gráfico de Ambiente funcionam do mesmo jeito.
+- Tocar nos blocos **AQI**, **Índice de VOC** ou **Índice de NOx** na tela de detalhes do nó para abrir a legenda deles.
+- **Atualizar / pedir** a telemetria de qualidade do ar mais recente.
+- **Exportar para CSV** para análise em planilha.
 
-See [Telemetry & Sensors](telemetry-and-sensors) for supported air-quality hardware.
+Veja [Telemetria e sensores](telemetry-and-sensors) para o hardware de qualidade do ar suportado.
 
 ## Qualidade do sinal
 
-Radio signal quality information:
+Informações sobre a qualidade do sinal de rádio:
 
-| Metric      | Descrição                                                                      |
-| ----------- | ------------------------------------------------------------------------------ |
-| SNR         | Signal-to-Noise Ratio (higher is better)                    |
-| RSSI        | Received Signal Strength Indicator (closer to 0 is better)  |
-| Noise Floor | Local background RF noise in dBm (more negative is quieter) |
+| Métrica | Descrição |
+|--------|-------------|
+| SNR | Relação sinal-ruído (quanto maior, melhor) |
+| RSSI | Indicador de intensidade do sinal recebido (quanto mais perto de 0, melhor) |
+| Nível de ruído | Ruído de RF de fundo local em dBm (quanto mais negativo, mais silencioso) |
 
-### Signal Quality Reference
+### Referência de qualidade do sinal
 
-Signal quality is rated from **SNR relative to your radio's demodulation floor** (its modem preset's, or its spreading factor's on custom LoRa settings), not from fixed thresholds — a given SNR means different things on different presets (for example, −16 dB rates Good on Long Fast but None on Short Fast). When RSSI and a noise-floor reading are both available, the app also rates their difference against the same limit and uses the worse rating. Otherwise, RSSI is display-only. In the table, _limit_ is that SNR limit.
+A qualidade do sinal é avaliada pelo **SNR em relação ao piso de demodulação do preset de modem LoRa ativo**, não por limites fixos — o mesmo SNR significa coisas diferentes em presets diferentes (por exemplo, −16 dB é avaliado como Bom no Long Fast e Nenhum no Short Fast). Quando o RSSI e uma leitura de nível de ruído estão ambos disponíveis, o aplicativo também avalia a diferença entre eles contra o limite do preset e usa a pior avaliação. Caso contrário, o RSSI é apenas informativo. Na tabela, *limite* é o limite de SNR do preset.
 
-| Quality | Criteria                                                         |
-| ------- | ---------------------------------------------------------------- |
-| Bom     | SNR above the limit                                              |
-| Média   | less than 5.5 dB below the limit                 |
-| Ruim    | 5.5 dB to 7.5 dB below the limit |
-| Nenhum  | more than 7.5 dB below the limit                 |
+| Qualidade | Critério |
+|---------|----------|
+| Boa | SNR acima do limite do preset |
+| Regular | menos de 5,5 dB abaixo do limite |
+| Ruim | de 5,5 dB a 7,5 dB abaixo do limite |
+| Nenhuma | mais de 7,5 dB abaixo do limite |
 
-See [Understanding the Signal Meter](signal-meter) for the full explanation.
+Veja [Entendendo o medidor de sinal](signal-meter) para a explicação completa.
 
-Local Stats from your connected node are also shown in Signal Quality when available. These logs include noise floor, traffic counters, relay counters, online node counts, and uptime. The noise floor chart uses a dashed reference line at −85 dBm to help identify a busy RF environment.
+As Estatísticas locais do seu nó conectado também aparecem em Qualidade do sinal, quando disponíveis. Esses registros incluem o nível de ruído, contadores de tráfego, contadores de retransmissão, a contagem de nós online e o tempo ligado. O gráfico de nível de ruído usa uma linha de referência tracejada em −85 dBm para ajudar a identificar um ambiente de RF congestionado.
 
-- **Request** — ask the connected node for a fresh Local Stats telemetry report
-- **Clear** — remove Local Stats logs for that node
-- **Save** — export the visible Local Stats history as CSV
+- **Pedir** — pedir ao nó conectado um relatório novo de telemetria de Estatísticas locais
+- **Limpar** — remover os registros de Estatísticas locais desse nó
+- **Salvar** — exportar o histórico visível de Estatísticas locais em CSV
 
-## Power Metrics
+## Métricas de energia
 
-Power management telemetry (requires INA sensor or compatible hardware):
+Telemetria de gerenciamento de energia (requer sensor INA ou hardware compatível):
 
-| Metric   | Descrição                      |
-| -------- | ------------------------------ |
-| Voltagem | Per-channel voltage reading    |
-| Atual    | Per-channel draw, in milliamps |
+| Métrica | Descrição |
+|--------|-------------|
+| Tensão | Leitura de tensão por canal |
+| Corrente | Consumo por canal, em miliamperes |
 
-The node detail screen shows a card for every channel that reported data, up to eight, under the name you gave the channel or **Channel** _N_. A channel that reported only voltage or only current shows only that reading. The chart button on the **Power Metrics** row opens the chart screen. It lists a chip for every channel that reported data, up to eight, and charts the one you select. Use the label field under the chips to give a channel a name of your own, such as Solar or Battery. The app does not derive a wattage figure from voltage and current.
+A tela de detalhes do nó mostra um cartão para cada canal que informou dados, até oito, com o nome que você deu ao canal ou **Canal** *N*. Um canal que informou só tensão ou só corrente mostra apenas essa leitura. O botão de gráfico na linha **Métricas de energia** abre a tela de gráfico. Ela lista um chip para cada canal que informou dados, até oito, e mostra no gráfico o que você selecionar. Use o campo de rótulo abaixo dos chips para dar ao canal um nome seu, como Solar ou Bateria. O aplicativo não calcula potência em watts a partir de tensão e corrente.
 
-## Traçar rota
+## Rota de rastreamento
 
-Traceroute shows the path a message takes through the mesh:
+A rota de rastreamento mostra o caminho que uma mensagem percorre pela mesh:
 
-1. From the node detail screen's **Telemetry** section, tap the refresh button on the **Traceroute** row. You cannot traceroute your own node. The app sends at most one traceroute every 30 seconds, to any node, and **Trace Route** in the node list's touch & hold menu shares that cooldown.
-2. The app sends a traceroute request to the target node. The request reads **Waiting for response** in the history until it settles.
-3. Results show each hop with its SNR.
+1. Na seção **Telemetria** da tela de detalhes do nó, toque no botão de atualizar da linha **Rota de rastreamento**. Você não pode fazer rota de rastreamento do seu próprio nó. O aplicativo envia no máximo um rastreamento a cada 10 segundos, para qualquer nó, e **Rota de rastreamento** no menu de toque e segure da lista de nós compartilha essa mesma espera.
+2. O aplicativo envia um pedido de rastreamento ao nó alvo. O pedido mostra **Aguardando resposta** no histórico até se resolver.
+3. Os resultados mostram cada salto com o SNR dele.
 
-The ring on the traceroute button shows the seconds left until the next request is allowed, and the node list's **Trace Route** reads **Trace Route in** _N_ **s** over the same wait.
+O anel no botão de rastreamento mostra os segundos restantes até que o próximo pedido seja permitido, e a **Rota de rastreamento** da lista de nós mostra **Rota de rastreamento em** *N* **s** durante a mesma espera.
 
-### Reading Traceroute Results
+### Lendo os resultados da rota de rastreamento
 
-A traceroute is a round trip, so each saved result carries a hop count in each direction, **Forward Hops** and **Return Hops**, plus the **Round Trip** time in seconds. A result marked **Direct** reached the target with no relay in between. Tap a result to read the route traced toward the destination and the route traced back to you, with the SNR of every hop. That view offers **View on map**, which draws the same path with the route toward the destination solid and the route back to you dashed, as long as the start and destination nodes have both shared a position.
+Um rastreamento é uma ida e volta, então cada resultado salvo traz uma contagem de saltos em cada direção, **Saltos de ida** e **Saltos de volta**, além do tempo de **Ida e volta** em segundos. Um resultado marcado como **Direto** alcançou o alvo sem repetidor no meio. Toque em um resultado para ler a rota rastreada em direção ao destino e a rota rastreada de volta até você, com o SNR de cada salto. Essa visão oferece **Ver no mapa**, que desenha o mesmo caminho, com a rota em direção ao destino em linha contínua e a rota de volta até você em linha tracejada, desde que os nós de início e de destino tenham compartilhado uma posição.
 
-A relay that didn't record itself in the route shows as **Unknown hop**, and a relay your node has no record of shows as its node ID, such as `!a1b2c3d4`. A hop whose node was last heard over MQTT is marked `(MQTT)`.
+Um repetidor que não se registrou na rota aparece como **Salto desconhecido**, e um repetidor que o seu nó não tem registro aparece como o ID do nó, como `!a1b2c3d4`. Um salto cujo nó foi ouvido pela última vez pelo MQTT é marcado com `(MQTT)`.
 
-The history also keeps traceroutes this app didn't request:
+O histórico também guarda rastreamentos que este aplicativo não pediu:
 
-- **Observed** marks a response from this node to a request made elsewhere, such as one started from your node's own screen. It has hop counts but no round-trip time, and its points on the chart are hollow rings.
-- **Traced by** _node_ marks a traceroute that node ran to yours. It shows the inbound route with the SNR of each hop, but no return route, no round-trip time, and no map, and it stays off the chart.
+- **Observado** marca uma resposta deste nó a um pedido feito em outro lugar, como um iniciado na tela do próprio nó. Ele tem contagens de saltos, mas não tem tempo de ida e volta, e os pontos dele no gráfico são anéis vazados.
+- **Rastreado por** *nó* marca um rastreamento que aquele nó fez até o seu. Ele mostra a rota de entrada com o SNR de cada salto, mas não tem rota de volta, nem tempo de ida e volta, nem mapa, e fica fora do gráfico.
 
-A result marked **No Response** means the target didn't answer within two minutes, or the mesh reported that the request couldn't be delivered. The target may be out of range, asleep, or configured not to reply. Wait for the 30-second cooldown to clear and try again; if it keeps failing, send a direct message first to confirm the node is reachable at all.
+Um resultado marcado como **Sem resposta** significa que o alvo não respondeu em dois minutos, ou que a mesh informou que o pedido não pôde ser entregue. O alvo pode estar fora de alcance, dormindo ou configurado para não responder. Aguarde a espera de 10 segundos passar e tente de novo; se continuar falhando, envie primeiro uma mensagem direta para confirmar se o nó é alcançável.
 
-A result marked **Rate limited** means your node refused the request because it sends one traceroute every 30 seconds. Wait for the cooldown and try again.
+Um resultado marcado como **Limitado por taxa** significa que o seu nó recusou o pedido porque envia um rastreamento a cada 10 segundos. Aguarde a espera e tente de novo.
 
-## Log de Posição
+## Registro de posição
 
-The chart button on the **Position** row opens the node's position history: its track on a map, and a list of every position report with latitude, longitude, satellites in view, altitude, speed, heading, and timestamp. From the app bar you can:
+O botão de gráfico na linha **Posição** abre o histórico de posições do nó: a trilha dele em um mapa, e uma lista de cada relatório de posição com latitude, longitude, satélites visíveis, altitude, velocidade, direção e data e hora. Na barra superior você pode:
 
-- **Export GPX** to save the track as a GPX file. Reports without a GPS fix are left out.
-- Save the list as CSV.
-- **Clear** the recorded track, after a confirmation. This can't be undone.
-- Ask a remote node for a fresh position.
+- **Exportar GPX** para salvar a trilha como arquivo GPX. Relatórios sem fixação de GPS ficam de fora.
+- Salvar a lista em CSV.
+- **Limpar** a trilha gravada, após confirmação. Isso não pode ser desfeito.
+- Pedir a um nó remoto uma posição nova.
 
-## Informações do Vizinho
+## Informações de vizinhos
 
-Shows which nodes a given node can directly hear, useful for understanding mesh topology. The **Neighbor Info** row appears once that node's neighbor list has reached the app, or while the module is on for your connected node. Its log charts the neighbor count and mean SNR of each report, and lists each report and each request that got no answer. See [Local Mesh Discovery](discovery#neighbor-info) for turning the module on.
+Mostra quais nós um determinado nó consegue ouvir diretamente, útil para entender a topologia da mesh. A linha **Informações de vizinhos** aparece assim que a lista de vizinhos desse nó chega ao aplicativo, ou enquanto o módulo estiver ligado no seu nó conectado. O registro dela mostra em gráfico a quantidade de vizinhos e o SNR médio de cada relatório, e lista cada relatório e cada pedido que não teve resposta. Veja [Descoberta da mesh local](discovery#neighbor-info) para ativar o módulo.
 
-## Métricas do Host
+## Métricas do host
 
-Nodes that run MT_SW on a Linux host, such as a Raspberry Pi, report the host's own health — free memory, free disk space, one-, five-, and fifteen-minute load averages, and how long the host has been up. The **Host Metrics** row is always listed; its chart button appears once a node has reported them.
+Nós que rodam o MT_SW em um host Linux, como um Raspberry Pi, informam a saúde do próprio host — memória livre, espaço livre em disco, médias de carga de um, cinco e quinze minutos, e há quanto tempo o host está ligado. A linha **Métricas do host** aparece sempre; o botão de gráfico dela aparece assim que um nó tiver informado esses dados.
 
-## PAX Metrics
+## Métricas PAX
 
-A node running the PAX counter module reports how many Wi-Fi and Bluetooth devices it saw nearby, as a crowd-size estimate, and charts the two counts alongside their total. The **PAX Metrics** row is always listed; its chart button appears once a node has reported them. The counts are of devices, not people.
+Um nó que roda o módulo contador PAX informa quantos dispositivos Wi-Fi e Bluetooth ele viu por perto, como uma estimativa do tamanho de uma multidão, e mostra em gráfico as duas contagens junto com o total. A linha **Métricas PAX** aparece sempre; o botão de gráfico dela aparece assim que um nó tiver informado esses dados. As contagens são de dispositivos, não de pessoas.
 
-## Related Topics
+## Tópicos relacionados
 
-- [Nodes](nodes) — node list, filtering, and sorting
-- [Telemetry & Sensors](telemetry-and-sensors) — supported sensors and configuration
-- [Signal Meter](signal-meter) — how signal quality is calculated from SNR and RSSI
-- [Local Mesh Discovery](discovery) — traceroute details and neighbor info
-- [Units & Locale](units-and-locale) — temperature, distance, and speed display formats
+- [Nós](nodes) — lista de nós, filtragem e ordenação
+- [Telemetria e sensores](telemetry-and-sensors) — sensores suportados e configuração
+- [Medidor de sinal](signal-meter) — como a qualidade do sinal é calculada a partir do SNR e do RSSI
+- [Descoberta da mesh local](discovery) — detalhes do rastreamento de rota e informações de vizinhos
+- [Unidades e idioma](units-and-locale) — formatos de exibição de temperatura, distância e velocidade
