@@ -40,7 +40,7 @@ import org.meshtastic.core.ui.theme.rememberUiOptions
 val LocalSmoothClose = staticCompositionLocalOf { false }
 
 /** How a window comes and goes: a question or a narrow window grows out of the middle, a large one slides up. */
-internal enum class WindowKind {
+enum class WindowKind {
     CENTER,
     BOTTOM,
 }
@@ -54,7 +54,8 @@ private const val GROW_FROM = 0.85f
 private const val SLIDE_SHARE = 0.25f
 private const val RISE_DP = 24
 
-internal class WindowMotion(
+class WindowMotion
+internal constructor(
     private val scope: CoroutineScope,
     private val openMs: Int,
     private val closeMs: Int,
@@ -110,9 +111,9 @@ internal class WindowMotion(
 
 /** The movement of one window, by the card and window slider and style in Look. */
 @Composable
-internal fun rememberWindowMotion(kind: WindowKind): WindowMotion {
+fun rememberWindowMotion(kind: WindowKind, baseCloseMs: Int = CLOSE_MS): WindowMotion {
     val openMs = rememberMotionMillis(MOTION_APPEAR_MS, UiOptions.POP_MOTION_SCALE)
-    val closeMs = rememberMotionMillis(CLOSE_MS, UiOptions.POP_MOTION_SCALE)
+    val closeMs = rememberMotionMillis(baseCloseMs, UiOptions.POP_MOTION_SCALE)
     val smoothClose = LocalSmoothClose.current
     val style = rememberUiOptions()[UiOptions.POP_MOTION_STYLE]
     val scope = rememberCoroutineScope()

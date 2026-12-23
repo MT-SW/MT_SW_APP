@@ -72,6 +72,8 @@ import org.meshtastic.core.ui.component.InfoButton
 import org.meshtastic.core.ui.component.MeshtasticDialog
 import org.meshtastic.core.ui.component.ProgressLine
 import org.meshtastic.core.ui.component.StyledCard
+import org.meshtastic.core.ui.component.WindowKind
+import org.meshtastic.core.ui.component.rememberWindowMotion
 import org.meshtastic.core.ui.component.verticalScrollWithBar
 import org.meshtastic.core.ui.di.CoreUiCommonMainMtswAccessors
 import org.meshtastic.core.ui.icon.Close
@@ -116,11 +118,14 @@ fun MtswGameDialog(
             onDismiss = { askReset = false },
         )
     }
+    // A game slides up over the screen and goes back down, calmly.
+    val motion = rememberWindowMotion(WindowKind.BOTTOM, GAME_CLOSE_MS)
+    val close = { motion.close(onClose) }
     Dialog(
-        onDismissRequest = onClose,
+        onDismissRequest = close,
         properties = DialogProperties(usePlatformDefaultWidth = false, dismissOnClickOutside = false),
     ) {
-        Surface(modifier = modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
+        Surface(modifier = motion.modifier.then(modifier).fillMaxSize(), color = MaterialTheme.colorScheme.background) {
             Column(Modifier.safeDrawingPadding().padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 StyledCard(modifier = Modifier.fillMaxWidth()) {
                     Row(
@@ -141,7 +146,7 @@ fun MtswGameDialog(
                             Icon(MeshtasticIcons.Delete, contentDescription = stringResource(Res.string.game_reset))
                         }
                         InfoButton(game.title, game.info)
-                        IconButton(onClick = onClose) {
+                        IconButton(onClick = close) {
                             Icon(MeshtasticIcons.Close, contentDescription = stringResource(Res.string.close))
                         }
                     }
@@ -196,6 +201,7 @@ fun MtswGameDialog(
     }
 }
 
+private const val GAME_CLOSE_MS = 500
 private const val WIDE_DP = 640
 private const val LEGEND_DP = 300
 private const val LEGEND_PEEK_DP = 56
