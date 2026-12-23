@@ -1,8 +1,8 @@
 ---
-title: Local Mesh Discovery
-parent: User Guide
+title: Τοπική ανακάλυψη mesh
+parent: Οδηγός χρήστη
 nav_order: 12
-last_updated: 2026-12-03
+last_updated: 2026-11-20
 description: Explore your mesh network — the Local Mesh Discovery scanner, traceroute paths, neighbor maps, and node discovery tools.
 aliases:
   - discovery
@@ -14,125 +14,125 @@ aliases:
   - neighbor-info
 ---
 
-# Local Mesh Discovery
+# Τοπική ανακάλυψη mesh
 
-Discovery tools help you understand **how** your mesh network is connected — which nodes can hear each other, what paths messages take, and where bottlenecks or weak links exist.
+Τα εργαλεία ανακάλυψης σας βοηθούν να καταλάβετε **πώς** είναι συνδεδεμένο το δίκτυο mesh σας — ποιοι κόμβοι ακούνε ο ένας τον άλλον, ποιες διαδρομές ακολουθούν τα μηνύματα και πού υπάρχουν εμπόδια ή αδύναμες συνδέσεις.
 
-The app offers two complementary approaches:
+Η εφαρμογή προσφέρει δύο συμπληρωματικούς τρόπους:
 
-- **Local Mesh Discovery (Scanner)** — an automated mode that cycles your connected node through different LoRa presets, listens on each, and ranks which preset performs best at your location.
-- **Manual exploration** — traceroute, Neighbor Info, and the node list, which you can use at any time to investigate specific paths and topology.
+- **Τοπική ανακάλυψη mesh (Σαρωτής)** — αυτόματη λειτουργία που περνά τον συνδεδεμένο κόμβο από διαφορετικές προεπιλογές LoRa, ακούει σε καθεμία και κατατάσσει ποια προεπιλογή αποδίδει καλύτερα στην τοποθεσία σας.
+- **Χειροκίνητη εξερεύνηση** — ανίχνευση διαδρομής, Πληροφορίες γειτόνων και η λίστα κόμβων, που μπορείτε να χρησιμοποιήσετε ανά πάσα στιγμή για να ερευνήσετε συγκεκριμένες διαδρομές και την τοπολογία.
 
-## Local Mesh Discovery (Scanner)
+## Τοπική ανακάλυψη mesh (Σαρωτής)
 
-Local Mesh Discovery is a dedicated scanning mode that helps you find the best LoRa modem preset for your location and see which nodes are active on each preset. It cycles your connected node through one or more presets you choose, dwells on each one — listens for a set time — to collect packets, then analyzes and ranks the results.
+Η Τοπική ανακάλυψη mesh είναι αφιερωμένη λειτουργία σάρωσης που σας βοηθά να βρείτε την καλύτερη προεπιλογή μόντεμ LoRa για την τοποθεσία σας και να δείτε ποιοι κόμβοι είναι ενεργοί σε κάθε προεπιλογή. Περνά τον συνδεδεμένο κόμβο από μία ή περισσότερες προεπιλογές που επιλέγετε, παραμένει σε καθεμία — ακούει για ορισμένο χρόνο — για να συλλέξει πακέτα, και μετά αναλύει και κατατάσσει τα αποτελέσματα.
 
-Connect your node, then open **Settings → Advanced → Local Mesh Discovery**. On Android the **Advanced** section appears only for a locally connected node, never over remote admin, and stays grayed out until the app has finished reading the node's configuration. On a managed device its entries are disabled, except **Debug Panel**, which reads app-local logs and stays available. On desktop, Local Mesh Discovery has its own entry on the Settings screen, with no such gate.
+Συνδέστε τον κόμβο σας, και μετά ανοίξτε **Ρυθμίσεις → Για προχωρημένους → Τοπική ανακάλυψη mesh**. Στο Android, η ενότητα **Για προχωρημένους** εμφανίζεται μόνο για τοπικά συνδεδεμένο κόμβο, ποτέ μέσω απομακρυσμένης διαχείρισης, και παραμένει γκριζαρισμένη μέχρι η εφαρμογή να τελειώσει την ανάγνωση της διαμόρφωσης του κόμβου. Σε διαχειριζόμενη συσκευή, οι καταχωρίσεις της είναι ανενεργές, εκτός από τον **Πίνακα αποσφαλμάτωσης**, που διαβάζει τα αρχεία καταγραφής της εφαρμογής και παραμένει διαθέσιμος. Στον υπολογιστή, η Τοπική ανακάλυψη mesh έχει δική της καταχώριση στην οθόνη Ρυθμίσεις, χωρίς τέτοιον περιορισμό.
 
-Discovery changes your node's LoRa settings while it scans, then restores your original configuration when it finishes.
+Η ανακάλυψη αλλάζει τις ρυθμίσεις LoRa του κόμβου σας όσο σαρώνει, και μετά επαναφέρει την αρχική διαμόρφωσή σας όταν τελειώσει.
 
-Each preset is scanned on the public mesh: the default frequency slot for that preset, decoded with the default public channel. If your node uses a custom frequency slot, the scan uses the default slot and puts your slot back when it finishes. If your primary channel has a custom name or key, the scan switches it to the default public channel before the first preset change and restores your channel when the scan ends, whether it completes, you stop it, or it fails. Channel changes don't reboot the node, so this happens at once at the start and end of the scan.
+Κάθε προεπιλογή σαρώνεται στο δημόσιο mesh: η προεπιλεγμένη υποδοχή συχνότητας για αυτή την προεπιλογή, με αποκωδικοποίηση στο προεπιλεγμένο δημόσιο κανάλι. Αν ο κόμβος σας χρησιμοποιεί προσαρμοσμένη υποδοχή συχνότητας, η σάρωση χρησιμοποιεί την προεπιλεγμένη υποδοχή και επαναφέρει τη δική σας όταν τελειώσει. Αν το κύριο κανάλι σας έχει προσαρμοσμένο όνομα ή κλειδί, η σάρωση το αλλάζει στο προεπιλεγμένο δημόσιο κανάλι πριν από την πρώτη αλλαγή προεπιλογής και επαναφέρει το κανάλι σας όταν τελειώσει η σάρωση, είτε ολοκληρωθεί είτε την σταματήσετε είτε αποτύχει. Οι αλλαγές καναλιού δεν κάνουν επανεκκίνηση του κόμβου, οπότε αυτό γίνεται αμέσως στην αρχή και στο τέλος της σάρωσης.
 
-### Setting up a scan
+### Ρύθμιση σάρωσης
 
-Before starting, configure these controls:
+Πριν την εκκίνηση, ρυθμίστε αυτά τα χειριστήρια:
 
-| Control               | Περιγραφή                                                                                                                                                                                                                                                |
-| --------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **LoRa Presets**      | Select one or more presets to scan. Discovery dwells on each selected preset in turn.                                                                                                                                    |
-| **Dwell Time**        | Time to listen on each preset. Choose from 1, 5, 15, 30, 45, 60, 90, 120, or 180 minutes. Longer dwell times collect more packets and give a clearer picture, but take longer.                           |
-| **Keep screen awake** | Keeps the display on for the scan. The scan itself holds a CPU wake lock for its whole run and posts a **Scanning LoRa presets…** notification, so it keeps collecting with the screen off or the app in the background. |
+| Χειριστήριο | Περιγραφή |
+|---------|-------------|
+| **Προεπιλογές LoRa** | Επιλέξτε μία ή περισσότερες προεπιλογές για σάρωση. Η ανακάλυψη παραμένει σε κάθε επιλεγμένη προεπιλογή με τη σειρά. |
+| **Χρόνος παραμονής** | Πόση ώρα ακούει σε κάθε προεπιλογή. Επιλέξτε από 1, 5, 15, 30, 45, 60, 90, 120 ή 180 λεπτά. Οι μεγαλύτεροι χρόνοι παραμονής συλλέγουν περισσότερα πακέτα και δίνουν σαφέστερη εικόνα, αλλά διαρκούν περισσότερο. |
+| **Διατήρηση της οθόνης ενεργής** | Κρατά την οθόνη αναμμένη για τη σάρωση. Η ίδια η σάρωση κρατά ένα κλείδωμα αφύπνισης CPU για όλη τη διάρκειά της και εμφανίζει μια ειδοποίηση **Σάρωση προεπιλογών LoRa…**, ώστε να συνεχίζει να συλλέγει με κλειστή οθόνη ή με την εφαρμογή στο παρασκήνιο. |
 
-The **Start Scan** button stays disabled — with an explanation of why — until the scan can run. Common reasons it's disabled:
+Το κουμπί **Έναρξη σάρωσης** μένει ανενεργό — με εξήγηση γιατί — μέχρι η σάρωση να μπορεί να τρέξει. Συνήθεις λόγοι για να είναι ανενεργό:
 
-- The node is **not connected**.
-- **No presets** have been selected to scan.
-- The selected preset uses **2.4 GHz**, which your hardware doesn't support.
+- Ο κόμβος **δεν είναι συνδεδεμένος**.
+- **Δεν έχουν επιλεγεί προεπιλογές** για σάρωση.
+- Η επιλεγμένη προεπιλογή χρησιμοποιεί **2,4 GHz**, που δεν υποστηρίζεται από το υλικό σας.
 
-### Live progress
+### Πρόοδος σε πραγματικό χρόνο
 
-While a scan runs, Discovery shows its current stage:
+Όσο τρέχει μια σάρωση, η Ανακάλυψη δείχνει το τρέχον στάδιό της:
 
-| Stage                                                                  | What's happening                                                                                                                                                                                                                  |
-| ---------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Preparing scan**                                                     | Saving your current LoRa configuration and primary channel and getting ready to scan.                                                                                                                             |
-| **Shifting to \<preset\>**                  | Switching the node to the next preset to test.                                                                                                                                                                    |
-| **Reconnecting on \<preset\>**              | Re-establishing the connection after the preset change.                                                                                                                                                           |
-| **Dwelling on \<preset\>**                  | Listening on the current preset to collect packets, with a countdown to the next step.                                                                                                                            |
-| **Analyzing results**                                                  | Processing the collected packets and ranking the presets.                                                                                                                                                         |
-| **Restoring home preset**                                              | Putting your original LoRa configuration back.                                                                                                                                                                    |
-| **Cancelling scan**                                                    | You tapped **Stop Scan**; partial results are saved before the original preset is restored.                                                                                                                       |
-| **Scan failed: \<reason\>** | The scan could not continue — most often the node didn't come back within a minute of a preset change. The results collected so far are saved, and the original preset is restored automatically. |
+| Στάδιο | Τι συμβαίνει |
+|-------|------------------|
+| **Προετοιμασία σάρωσης** | Αποθηκεύεται η τρέχουσα διαμόρφωση LoRa και το κύριο κανάλι σας και γίνεται η προετοιμασία της σάρωσης. |
+| **Μετάβαση σε \<preset\>** | Αλλαγή του κόμβου στην επόμενη προεπιλογή για δοκιμή. |
+| **Επανασύνδεση σε \<preset\>** | Αποκατάσταση της σύνδεσης μετά την αλλαγή προεπιλογής. |
+| **Παραμονή σε \<preset\>** | Ακρόαση στην τρέχουσα προεπιλογή για συλλογή πακέτων, με αντίστροφη μέτρηση μέχρι το επόμενο βήμα. |
+| **Ανάλυση αποτελεσμάτων** | Επεξεργασία των πακέτων που συλλέχθηκαν και κατάταξη των προεπιλογών. |
+| **Επαναφορά αρχικής προεπιλογής** | Επαναφορά της αρχικής διαμόρφωσης LoRa σας. |
+| **Ακύρωση σάρωσης** | Πατήσατε **Διακοπή σάρωσης**· τα μερικά αποτελέσματα αποθηκεύονται πριν επαναφερθεί η αρχική προεπιλογή. |
+| **Η σάρωση απέτυχε: \<reason\>** | Η σάρωση δεν μπόρεσε να συνεχιστεί — συνήθως επειδή ο κόμβος δεν επανήλθε μέσα σε ένα λεπτό από αλλαγή προεπιλογής. Τα αποτελέσματα που συλλέχθηκαν μέχρι εκείνη τη στιγμή αποθηκεύονται, και η αρχική προεπιλογή επαναφέρεται αυτόματα. |
 
-![Dwell countdown showing time remaining on the current preset](../../assets/screenshots/discovery_dwell_progress.png)
+![Αντίστροφη μέτρηση παραμονής που δείχνει τον χρόνο που απομένει στην τρέχουσα προεπιλογή](../../assets/screenshots/discovery_dwell_progress.png)
 
-If a scan is interrupted — the app is closed, or the node goes away — the app restores your original preset and primary channel the next time it reconnects to that node, and tells you it has done so. Reconnect the same node to let that happen; until you do, the node stays on whichever preset and channel the scan left it on.
+Αν μια σάρωση διακοπεί — η εφαρμογή κλείσει ή ο κόμβος φύγει — η εφαρμογή επαναφέρει την αρχική προεπιλογή και το κύριο κανάλι σας την επόμενη φορά που θα συνδεθεί ξανά σε αυτόν τον κόμβο, και σας ενημερώνει ότι το έκανε. Συνδέστε ξανά τον ίδιο κόμβο για να γίνει αυτό· μέχρι τότε, ο κόμβος μένει στην προεπιλογή και το κανάλι που άφησε η σάρωση.
 
-### Reading the results
+### Ανάγνωση των αποτελεσμάτων
 
-When the scan completes, Discovery presents a per-preset result card for each preset it tested, plus an overall summary.
+Όταν ολοκληρωθεί η σάρωση, η Ανακάλυψη παρουσιάζει μια κάρτα αποτελεσμάτων για κάθε προεπιλογή που δοκίμασε, συν μια συνολική σύνοψη.
 
-![Per-preset result card with ranking and collected metrics](../../assets/screenshots/discovery_preset_result.png)
+![Κάρτα αποτελεσμάτων ανά προεπιλογή με κατάταξη και συλλεγμένες μετρήσεις](../../assets/screenshots/discovery_preset_result.png)
 
-Metrics include:
+Οι μετρήσεις περιλαμβάνουν:
 
-| Metric                                   | What it tells you                                                                              |
-| ---------------------------------------- | ---------------------------------------------------------------------------------------------- |
-| RF health                                | Overall quality of the radio environment on that preset.                       |
-| Channel utilization                      | How busy the airwaves were during the dwell.                                   |
-| Airtime                                  | Transmission time observed.                                                    |
-| Direct vs. relayed nodes | How many mesh nodes were heard directly versus via a relay.                    |
-| Bad / duplicate packets                  | Counts of corrupt and repeated packets, indicating congestion or interference. |
+| Μέτρηση | Τι σας λέει |
+|--------|-------------------|
+| Υγεία RF | Γενική ποιότητα του περιβάλλοντος ραδιοσυχνοτήτων σε αυτή την προεπιλογή. |
+| Χρήση καναλιού | Πόσο πολυσύχναστος ήταν ο αέρας κατά την παραμονή. |
+| Χρόνος αέρα | Παρατηρημένος χρόνος μετάδοσης. |
+| Άμεσοι έναντι αναμεταδιδόμενων κόμβων | Πόσοι κόμβοι του mesh ακούστηκαν απευθείας και πόσοι μέσω αναμεταδότη. |
+| Κακά / διπλότυπα πακέτα | Πλήθος κατεστραμμένων και επαναλαμβανόμενων πακέτων, που δείχνουν συμφόρηση ή παρεμβολές. |
 
-Additional features available from the results:
+Πρόσθετες λειτουργίες από τα αποτελέσματα:
 
-- **Scan History** — saved sessions you can revisit; view or delete past scans.
-- **Discovery Map** — a map of the nodes found during the scan.
-- **Report export** — export a report as a PDF on Android, or as text on other platforms.
+- **Ιστορικό σαρώσεων** — αποθηκευμένες συνεδρίες στις οποίες μπορείτε να επιστρέψετε· προβολή ή διαγραφή παλαιότερων σαρώσεων.
+- **Χάρτης ανακάλυψης** — χάρτης των κόμβων που βρέθηκαν κατά τη σάρωση.
+- **Εξαγωγή αναφοράς** — εξαγωγή αναφοράς ως PDF στο Android, ή ως κείμενο σε άλλες πλατφόρμες.
 
-On **Google Play** builds, Discovery can generate an on-device AI summary (Gemini Nano) of your results. FOSS builds always use the algorithmic summary, because that flavor leaves out the proprietary ML Kit dependency, so every build gives a readable interpretation of the scan.
+Στις εκδόσεις **Google Play**, η Ανακάλυψη μπορεί να δημιουργήσει περίληψη τεχνητής νοημοσύνης στη συσκευή (Gemini Nano) για τα αποτελέσματά σας. Οι εκδόσεις FOSS χρησιμοποιούν πάντα την αλγοριθμική περίληψη, επειδή αυτή η έκδοση δεν περιλαμβάνει την ιδιόκτητη εξάρτηση ML Kit, ώστε κάθε έκδοση δίνει μια ευανάγνωστη ερμηνεία της σάρωσης.
 
 ## Mesh Beacon
 
-Mesh Beacon lets nodes invite others to join their mesh. A beaconing node periodically broadcasts an invitation — optionally advertising a channel, region, and modem preset — that nearby nodes can hear even before they share a configuration.
+Το Mesh Beacon επιτρέπει σε κόμβους να προσκαλούν άλλους να μπουν στο mesh τους. Ένας κόμβος-φάρος μεταδίδει περιοδικά μια πρόσκληση — προαιρετικά διαφημίζοντας κανάλι, περιοχή και προεπιλογή μόντεμ — που μπορούν να ακούσουν οι κοντινοί κόμβοι ακόμη και πριν μοιραστούν μια διαμόρφωση.
 
-Configure it under **Settings → Module configuration → Mesh Beacon**. The entry appears only on nodes running firmware 2.8.0 or newer. A read-only **Region** row at the top of the screen shows the region the beacon advertises: that region, and the preset, are always the ones the node itself uses, so a beacon can't invite anyone onto settings your node isn't running.
+Ρυθμίστε το στο **Ρυθμίσεις → Διαμόρφωση μονάδων → Mesh Beacon**. Η καταχώριση εμφανίζεται μόνο σε κόμβους με firmware 2.8.0 ή νεότερο. Μια γραμμή **Περιοχή** μόνο για ανάγνωση στο επάνω μέρος της οθόνης δείχνει την περιοχή που διαφημίζει ο φάρος: αυτή η περιοχή και η προεπιλογή είναι πάντα εκείνες που χρησιμοποιεί ο ίδιος ο κόμβος, οπότε ένας φάρος δεν μπορεί να προσκαλέσει κανέναν σε ρυθμίσεις που δεν τρέχει ο κόμβος σας.
 
-- **Listen for beacons** — receive invitations broadcast by other nodes.
-- **Broadcast a beacon** — periodically advertise this mesh to nearby nodes, with an optional **Message** of up to 60 bytes, a **Broadcast interval** picked from fixed intervals between 1 hour and 72 hours, and an **Offered channel** chosen from your node's own channels. The offered channel is required, and defaults to your primary channel. Over remote admin the picker offers the primary channel only.
-- **Broadcast targets** — where the beacon actually transmits. The list always holds at least one row: the first is the beacon's own transmission, not an extra. Each row picks a **Channel** and a **Transmit preset**. **Add target** appends a row, and **Remove target** deletes one — removing the last row replaces it with a fresh default rather than emptying the list.
+- **Ακρόαση φάρων** — λήψη προσκλήσεων που μεταδίδουν άλλοι κόμβοι.
+- **Μετάδοση φάρου** — περιοδική διαφήμιση αυτού του mesh σε κοντινούς κόμβους, με προαιρετικό **Μήνυμα** έως 60 bytes, **Διάστημα μετάδοσης** επιλεγμένο από σταθερά διαστήματα μεταξύ 1 και 72 ωρών, και ένα **Προσφερόμενο κανάλι** επιλεγμένο από τα δικά σας κανάλια του κόμβου. Το προσφερόμενο κανάλι είναι υποχρεωτικό και προεπιλέγεται το κύριο κανάλι σας. Μέσω απομακρυσμένης διαχείρισης, ο επιλογέας προσφέρει μόνο το κύριο κανάλι.
+- **Στόχοι μετάδοσης** — πού μεταδίδει πραγματικά ο φάρος. Η λίστα έχει πάντα τουλάχιστον μία γραμμή: η πρώτη είναι η δική μετάδοση του φάρου, όχι επιπλέον. Κάθε γραμμή επιλέγει ένα **Κανάλι** και μια **Προεπιλογή μετάδοσης**. Το **Προσθήκη στόχου** προσθέτει γραμμή, και το **Αφαίρεση στόχου** διαγράφει μία — η αφαίρεση της τελευταίας γραμμής την αντικαθιστά με μια νέα προεπιλεγμένη και δεν αδειάζει τη λίστα.
 
-Two conditions block beacon setup:
+Δύο συνθήκες μπλοκάρουν τη ρύθμιση του φάρου:
 
-- **The node has no region set.** The screen shows nothing but _Set your radio's region before setting up a beacon._ Set the region on **Settings → LoRa** first.
-- **The node uses custom LoRa settings.** A beacon advertises a modem preset for others to join, so a node with **Use Preset** turned off has no standard preset to offer. In that state **Broadcast a beacon** can be turned off but not on, and the broadcast settings are read-only. Listening for beacons is unaffected.
+- **Ο κόμβος δεν έχει ορισμένη περιοχή.** Η οθόνη δείχνει μόνο *Ορίστε την περιοχή της συσκευής σας πριν ρυθμίσετε φάρο.* Ορίστε πρώτα την περιοχή στο **Ρυθμίσεις → LoRa**.
+- **Ο κόμβος χρησιμοποιεί προσαρμοσμένες ρυθμίσεις LoRa.** Ένας φάρος διαφημίζει μια προεπιλογή μόντεμ για να την ακολουθήσουν άλλοι, οπότε ένας κόμβος με κλειστή τη **Χρήση προεπιλογής** δεν έχει τυπική προεπιλογή να προσφέρει. Σε αυτή την κατάσταση, το **Μετάδοση φάρου** μπορεί να κλείσει αλλά όχι να ανοίξει, και οι ρυθμίσεις μετάδοσης είναι μόνο για ανάγνωση. Η ακρόαση φάρων δεν επηρεάζεται.
 
-Received invitations appear as **Mesh invitations** cards on the Discovery screen. Each card shows the sender's message plus the offered channel, region, preset, and signal quality, with these actions:
+Οι λαμβανόμενες προσκλήσεις εμφανίζονται ως κάρτες **Προσκλήσεις mesh** στην οθόνη Ανακάλυψης. Κάθε κάρτα δείχνει το μήνυμα του αποστολέα μαζί με το προσφερόμενο κανάλι, την περιοχή, την προεπιλογή και την ποιότητα σήματος, με αυτές τις ενέργειες:
 
-- **Join** — switch to the offered channel and preset (retunes the node and reboots). When the offer matches your current frequency slot, an **Add channel** action adds it without a reboot.
-- **Discover** — seed a Discovery scan with the offered preset so you can survey that mesh before joining (shown only when the beacon offers a preset).
-- **Dismiss** — ignore the invitation.
+- **Σύνδεση** — αλλαγή στο προσφερόμενο κανάλι και στην προεπιλογή (ρυθμίζει ξανά τον κόμβο και κάνει επανεκκίνηση). Όταν η προσφορά ταιριάζει με την τρέχουσα υποδοχή συχνότητάς σας, η ενέργεια **Προσθήκη καναλιού** την προσθέτει χωρίς επανεκκίνηση.
+- **Ανακάλυψη** — σπορά σάρωσης Ανακάλυψης με την προσφερόμενη προεπιλογή, ώστε να εξερευνήσετε εκείνο το mesh πριν συνδεθείτε (εμφανίζεται μόνο όταν ο φάρος προσφέρει προεπιλογή).
+- **Απόρριψη** — αγνοεί την πρόσκληση.
 
-Channels advertised by beacons also show up in the scan setup as **Beacon channels** — select one to include it as a scan target.
+Τα κανάλια που διαφημίζουν οι φάροι εμφανίζονται επίσης στη ρύθμιση σάρωσης ως **Κανάλια φάρων** — επιλέξτε ένα για να το συμπεριλάβετε ως στόχο σάρωσης.
 
-An invitation to a mesh your node is already on is suppressed: no card, no notification, and no **Beacon channels** entry. A channel counts as one you already have only when both its name and its key match a channel on your node — the same name with a different key is a different mesh, so that invitation still reaches you.
+Μια πρόσκληση σε mesh στο οποίο είναι ήδη ο κόμβος σας καταστέλλεται: δεν εμφανίζεται κάρτα, ούτε ειδοποίηση, ούτε καταχώριση **Κανάλια φάρων**. Ένα κανάλι θεωρείται ήδη δικό σας μόνο όταν ταιριάζουν και το όνομά του και το κλειδί του με κανάλι του κόμβου σας — το ίδιο όνομα με διαφορετικό κλειδί είναι διαφορετικό mesh, οπότε εκείνη η πρόσκληση σας φτάνει.
 
-## Manual exploration
+## Χειροκίνητη εξερεύνηση
 
-The following tools are available at any time from the node list and node detail screens. Use them to investigate specific paths and build a topology picture, alongside or instead of a full scan.
+Τα παρακάτω εργαλεία είναι διαθέσιμα ανά πάσα στιγμή από τη λίστα κόμβων και από τις οθόνες λεπτομερειών κόμβων. Χρησιμοποιήστε τα για να ερευνήσετε συγκεκριμένες διαδρομές και να χτίσετε εικόνα της τοπολογίας, παράλληλα με μια πλήρη σάρωση ή στη θέση της.
 
-### Traceroute
+### Ανίχνευση διαδρομής
 
-Traceroute reveals the exact path a message takes from your node to any other node on the mesh, which makes it the first tool to reach for when debugging connectivity problems.
+Η ανίχνευση διαδρομής αποκαλύπτει την ακριβή διαδρομή που ακολουθεί ένα μήνυμα από τον κόμβο σας προς οποιονδήποτε άλλον κόμβο του mesh, γι' αυτό είναι το πρώτο εργαλείο που πρέπει να χρησιμοποιήσετε όταν διορθώνετε προβλήματα συνδεσιμότητας.
 
-#### Running a Traceroute
+#### Εκτέλεση ανίχνευσης διαδρομής
 
-1. Navigate to **Nodes** and tap the node you want to trace.
-2. On the node detail screen, find **Traceroute** in the **Telemetry** section and tap its request button. Once a result arrives, a second button on the same row opens the traceroute log, where each hop is listed with its signal quality.
+1. Μεταβείτε στους **Κόμβους** και πατήστε τον κόμβο που θέλετε να ανιχνεύσετε.
+2. Στην οθόνη λεπτομερειών του κόμβου, βρείτε την **Ανίχνευση διαδρομής** στην ενότητα **Τηλεμετρία** και πατήστε το κουμπί αιτήματος. Μόλις φτάσει αποτέλεσμα, ένα δεύτερο κουμπί στην ίδια γραμμή ανοίγει το αρχείο καταγραφής της ανίχνευσης, όπου εμφανίζεται κάθε άλμα με την ποιότητα σήματός του.
 
-#### Reading the results
+#### Ανάγνωση των αποτελεσμάτων
 
-A traceroute result looks like this:
+Ένα αποτέλεσμα ανίχνευσης διαδρομής μοιάζει έτσι:
 
 ```text
 Route traced toward destination:
@@ -144,79 +144,79 @@ Route traced toward destination:
 ■ Target Node (TGT1)
 ```
 
-Each `⇊` line between two nodes is one relay hop, and the SNR on that line is the quality of that segment alone. The app colors it against your radio's demodulation floor (its preset's, or its spreading factor's on custom LoRa settings), not a fixed number: green above the floor, yellow within 5.5 dB below it, orange within 7.5 dB, and red beyond that. The floor is −7.5 dB on Short Fast and improves 2.5 dB per spreading-factor step, so it is −17.5 dB on Long Fast — the same SNR reads differently on different presets. See [Signal Meter](signal-meter). A request that also gets a reply adds a second block under **Route traced back to us:**.
+Κάθε γραμμή `⇊` ανάμεσα σε δύο κόμβους είναι ένα άλμα αναμετάδοσης, και το SNR σε αυτή τη γραμμή είναι η ποιότητα μόνο αυτού του τμήματος. Η εφαρμογή το χρωματίζει σε σχέση με το όριο αποδιαμόρφωσης της χρησιμοποιούμενης προεπιλογής, όχι με σταθερό αριθμό: πράσινο πάνω από το όριο, κίτρινο έως 5,5 dB κάτω από αυτό, πορτοκαλί έως 7,5 dB, και κόκκινο πέρα από αυτό. Το όριο είναι −7,5 dB στο Short Fast και βελτιώνεται κατά 2,5 dB ανά βήμα συντελεστή εξάπλωσης, οπότε είναι −17,5 dB στο Long Fast — το ίδιο SNR διαβάζεται διαφορετικά σε διαφορετικές προεπιλογές. Δείτε [Μετρητής σήματος](signal-meter). Ένα αίτημα που λαμβάνει και απάντηση προσθέτει δεύτερο μπλοκ κάτω από το **Η διαδρομή ανιχνεύθηκε πίσω προς εμάς:**.
 
-| What to look for                                            | What it means                                                  |
-| ----------------------------------------------------------- | -------------------------------------------------------------- |
-| All hops show Good SNR (green)           | Healthy path — messages flow reliably                          |
-| One hop shows a poor SNR (orange or red) | Weak link — this relay segment is fragile                      |
-| Many hops (4+)                           | Long path — consider repositioning a node to shorten it        |
-| Different path on retry                                     | Mesh is adapting — multiple routes exist, a sign of redundancy |
+| Τι να προσέξετε | Τι σημαίνει |
+|------------------|---------------|
+| Όλα τα άλματα δείχνουν καλό SNR (πράσινο) | Υγιής διαδρομή — τα μηνύματα ρέουν αξιόπιστα |
+| Ένα άλμα δείχνει κακό SNR (πορτοκαλί ή κόκκινο) | Αδύναμη σύνδεση — αυτό το τμήμα αναμετάδοσης είναι εύθραυστο |
+| Πολλά άλματα (4+) | Μακρά διαδρομή — σκεφτείτε να μετακινήσετε έναν κόμβο για να τη μικρύνετε |
+| Διαφορετική διαδρομή στην επανάληψη | Το mesh προσαρμόζεται — υπάρχουν πολλαπλές διαδρομές, ένδειξη πλεονασμού |
 
-Run traceroute several times over a few minutes, waiting out the 30-second cooldown between requests. If the path changes, your mesh has redundant routes, a sign of a well-connected network. A relay that didn't record itself in the route shows as **Unknown hop**.
+Εκτελέστε την ανίχνευση διαδρομής αρκετές φορές μέσα σε λίγα λεπτά, περιμένοντας το διάστημα ψύξης 10 δευτερολέπτων ανάμεσα στα αιτήματα. Αν αλλάζει η διαδρομή, το mesh σας έχει εναλλακτικές διαδρομές, ένδειξη καλά συνδεδεμένου δικτύου. Ένας αναμεταδότης που δεν καταγράφηκε μόνος του στη διαδρομή εμφανίζεται ως **Άγνωστο άλμα**.
 
-#### Troubleshooting with Traceroute
+#### Αντιμετώπιση προβλημάτων με την ανίχνευση διαδρομής
 
-- **No Response** — The traceroute got nothing back. The target node may be offline, out of range, or on a different channel. Check that both nodes share at least one channel with the same encryption key.
-- **Rate limited** — Your node refused the request because it sends one traceroute every 30 seconds. The ring on the traceroute button counts down until the next one is allowed.
-- **Traceroute times out** — The path may be too long (exceeds hop limit) or a relay node is congested. Try increasing the hop limit in **Settings → LoRa**.
-- **Cannot show traceroute map because the start or destination node has no position information** — The path was traced, but one end has never shared a position.
-- **Asymmetric paths** — A traceroute from A→B may take a different path than B→A. This is normal — radio propagation isn't always symmetric.
+- **Χωρίς απάντηση** — η ανίχνευση διαδρομής δεν πήρε τίποτα πίσω. Ο κόμβος-στόχος μπορεί να είναι εκτός σύνδεσης, εκτός εμβέλειας ή σε διαφορετικό κανάλι. Ελέγξτε ότι και οι δύο κόμβοι μοιράζονται τουλάχιστον ένα κανάλι με το ίδιο κλειδί κρυπτογράφησης.
+- **Περιορισμός ρυθμού** — ο κόμβος σας αρνήθηκε το αίτημα, επειδή στέλνει μία ανίχνευση κάθε 10 δευτερόλεπτα. Ο δακτύλιος στο κουμπί ανίχνευσης μετράει αντίστροφα μέχρι να επιτραπεί η επόμενη.
+- **Η ανίχνευση διαδρομής λήγει** — η διαδρομή μπορεί να είναι πολύ μακριά (ξεπερνά το όριο αλμάτων) ή ένας κόμβος αναμετάδοσης να είναι πολυσύχναστος. Δοκιμάστε να αυξήσετε το όριο αλμάτων στο **Ρυθμίσεις → LoRa**.
+- **Δεν μπορεί να εμφανιστεί χάρτης ανίχνευσης διαδρομής επειδή ο κόμβος αρχής ή προορισμού δεν έχει πληροφορίες θέσης** — η διαδρομή ανιχνεύθηκε, αλλά το ένα άκρο δεν έχει μοιραστεί ποτέ θέση.
+- **Ασύμμετρες διαδρομές** — μια ανίχνευση από το A→B μπορεί να ακολουθήσει διαφορετική διαδρομή από το B→A. Αυτό είναι φυσιολογικό — η διάδοση των ραδιοκυμάτων δεν είναι πάντα συμμετρική.
 
-### Neighbor Info
+### Πληροφορίες γειτόνων
 
-The Neighbor Info module lets each node broadcast a list of the nodes it can **directly hear** (single-hop). When multiple nodes share their neighbor lists, you can piece together a topology map of the entire mesh.
+Η μονάδα Πληροφοριών γειτόνων επιτρέπει σε κάθε κόμβο να μεταδίδει λίστα με τους κόμβους που μπορεί να **ακούσει άμεσα** (ένα άλμα). Όταν πολλοί κόμβοι μοιράζονται τις λίστες γειτόνων τους, μπορείτε να συνθέσετε έναν χάρτη τοπολογίας ολόκληρου του mesh.
 
-#### Enabling Neighbor Info
+#### Ενεργοποίηση των Πληροφοριών γειτόνων
 
-1. Navigate to **Settings → Module configuration → Neighbor Info**.
-2. Enable the module.
-3. Set **Update Interval**. The app accepts whatever you type; the firmware enforces its own minimum and resets a value below it.
-4. Turn on **Transmit over LoRa**. Without it, your neighbor list goes only to MQTT and to this app, never over the air.
+1. Μεταβείτε στο **Ρυθμίσεις → Διαμόρφωση μονάδων → Πληροφορίες γειτόνων**.
+2. Ενεργοποιήστε τη μονάδα.
+3. Ορίστε το **Διάστημα ενημέρωσης**. Η εφαρμογή δέχεται ό,τι πληκτρολογήσετε· το firmware επιβάλλει το δικό του ελάχιστο και επαναφέρει μια τιμή κάτω από αυτό.
+4. Ενεργοποιήστε το **Μετάδοση μέσω LoRa**. Χωρίς αυτό, η λίστα γειτόνων σας πηγαίνει μόνο σε MQTT και σε αυτή την εφαρμογή, ποτέ στον αέρα.
 
-Once enabled and transmitting over LoRa, your node periodically broadcasts its neighbor list. Other nodes with Neighbor Info enabled do the same.
+Μόλις ενεργοποιηθεί και μεταδίδεται μέσω LoRa, ο κόμβος σας μεταδίδει περιοδικά τη λίστα γειτόνων. Το ίδιο κάνουν και οι άλλοι κόμβοι με ενεργές τις Πληροφορίες γειτόνων.
 
-#### Viewing neighbor data
+#### Προβολή δεδομένων γειτόνων
 
-- Open a node's detail screen and find **Neighbor Info** in the **Telemetry** section. The row appears once the app has received that node's neighbor list, or while the Neighbor Info module is on for your connected node. Its request button asks the node for a fresh list, and appears only while your connected node has the module on, because firmware drops neighbor info on a node that has it off. Its log button opens the node's [Neighbor Info log](node-metrics#neighbor-info).
-- Each neighbor entry shows the node that was directly heard and its signal quality.
-- Combine neighbor data from multiple nodes to understand the full mesh topology.
+- Ανοίξτε την οθόνη λεπτομερειών ενός κόμβου και βρείτε τις **Πληροφορίες γειτόνων** στην ενότητα **Τηλεμετρία**. Η γραμμή εμφανίζεται μόλις η εφαρμογή λάβει τη λίστα γειτόνων αυτού του κόμβου, ή όσο η μονάδα Πληροφοριών γειτόνων είναι ενεργή για τον συνδεδεμένο κόμβο σας. Το κουμπί αιτήματός της ζητά από τον κόμβο νέα λίστα και εμφανίζεται μόνο όσο ο συνδεδεμένος κόμβος σας έχει τη μονάδα ενεργή, επειδή το firmware πετά τις πληροφορίες γειτόνων σε κόμβο που την έχει κλειστή. Το κουμπί αρχείου καταγραφής της ανοίγει το [αρχείο καταγραφής Πληροφοριών γειτόνων](node-metrics#neighbor-info) του κόμβου.
+- Κάθε καταχώριση γείτονα δείχνει τον κόμβο που ακούστηκε απευθείας και την ποιότητα σήματός του.
+- Συνδυάστε τα δεδομένα γειτόνων από πολλούς κόμβους για να κατανοήσετε ολόκληρη την τοπολογία του mesh.
 
-> ℹ️ **Note:** Neighbor Info increases airtime usage because every enabled node periodically broadcasts its neighbor list. The firmware doesn't accept an interval shorter than 14400 seconds (4 hours) for this reason; on busy meshes, leave it at the 21600-second default or raise it further.
+> ℹ️ **Σημείωση:** Οι Πληροφορίες γειτόνων αυξάνουν τη χρήση χρόνου αέρα, επειδή κάθε ενεργός κόμβος μεταδίδει περιοδικά τη λίστα γειτόνων του. Το firmware δεν δέχεται διάστημα μικρότερο από 14400 δευτερόλεπτα (4 ώρες) για αυτόν τον λόγο· σε πολυσύχναστα mesh, αφήστε το στην προεπιλογή των 21600 δευτερολέπτων ή αυξήστε το περισσότερο.
 
-### Node list as a discovery tool
+### Η λίστα κόμβων ως εργαλείο ανακάλυψης
 
-The node list's filtering and sorting make it a discovery tool of its own.
+Το φιλτράρισμα και η ταξινόμηση της λίστας κόμβων την κάνουν εργαλείο ανακάλυψης από μόνη της.
 
-#### Finding new nodes
+#### Εύρεση νέων κόμβων
 
-- Sort by **Last heard** to see the most recently active nodes at the top.
-- Enable **Include unknown** to see nodes that have appeared on the mesh but haven't sent user info yet — these are often newly powered-on nodes.
+- Ταξινομήστε κατά **Τελευταία ακρόαση** για να δείτε πρώτους τους πιο πρόσφατα ενεργούς κόμβους.
+- Ενεργοποιήστε το **Συμπερίληψη άγνωστων** για να δείτε κόμβους που εμφανίστηκαν στο mesh αλλά δεν έχουν στείλει ακόμη πληροφορίες χρήστη — συχνά πρόκειται για κόμβους που μόλις ενεργοποιήθηκαν.
 
-#### Assessing connectivity
+#### Αξιολόγηση της συνδεσιμότητας
 
-- Sort by **Hops away** to see which nodes are directly reachable (0 hops) versus relayed.
-- Sort by **Distance** to find nearby nodes and verify they're reachable.
-- Use **Exclude MQTT** to focus on nodes reachable over LoRa (not via internet bridge).
+- Ταξινομήστε κατά **Άλματα μακριά** για να δείτε ποιοι κόμβοι είναι άμεσα προσβάσιμοι (0 άλματα) σε αντίθεση με αυτούς που έρχονται μέσω αναμετάδοσης.
+- Ταξινομήστε κατά **Απόσταση** για να βρείτε κοντινούς κόμβους και να επαληθεύσετε ότι είναι προσβάσιμοι.
+- Χρησιμοποιήστε την **Εξαίρεση MQTT** για να εστιάσετε σε κόμβους προσβάσιμους μέσω LoRa (όχι μέσω γέφυρας internet).
 
-#### Infrastructure audit
+#### Έλεγχος υποδομής
 
-- Disable **Exclude infrastructure** to see Router, Router Late, and Client Base nodes.
-- Check their signal quality and last-heard times to verify your infrastructure nodes are healthy.
+- Απενεργοποιήστε την **Εξαίρεση υποδομής** για να δείτε κόμβους Router, Router Late και Client Base.
+- Ελέγξτε την ποιότητα σήματός τους και τις ώρες τελευταίας ακρόασης για να επαληθεύσετε ότι οι κόμβοι υποδομής σας είναι υγιείς.
 
-See [Nodes](nodes) for full details on filtering and sorting options.
+Δείτε [Κόμβοι](nodes) για όλες τις λεπτομέρειες των επιλογών φιλτραρίσματος και ταξινόμησης.
 
-## Tips for Mesh exploration
+## Συμβουλές για εξερεύνηση του mesh
 
-- **Start with traceroute** — it gives you immediate, actionable information about a specific path.
-- **Enable Neighbor Info on key nodes** — especially routers, to build a picture of the backbone.
-- **Check the map** — node positions on the [Map](map-and-waypoints) combined with signal data help you understand why some links are strong and others are weak.
-- **Compare signal over time** — use the [Signal Meter](signal-meter) guide to interpret SNR and RSSI values correctly.
+- **Ξεκινήστε με την ανίχνευση διαδρομής** — σας δίνει άμεσες, χρήσιμες πληροφορίες για μια συγκεκριμένη διαδρομή.
+- **Ενεργοποιήστε τις Πληροφορίες γειτόνων σε βασικούς κόμβους** — ειδικά σε routers, για να χτίσετε εικόνα της κεντρικής υποδομής.
+- **Ελέγξτε τον χάρτη** — οι θέσεις των κόμβων στον [Χάρτη](map-and-waypoints) σε συνδυασμό με τα δεδομένα σήματος σας βοηθούν να καταλάβετε γιατί ορισμένες συνδέσεις είναι δυνατές και άλλες αδύναμες.
+- **Συγκρίνετε το σήμα με την πάροδο του χρόνου** — χρησιμοποιήστε τον οδηγό [Μετρητής σήματος](signal-meter) για να ερμηνεύετε σωστά τις τιμές SNR και RSSI.
 
-## Related Topics
+## Σχετικά θέματα
 
-- [Nodes](nodes) — the node list these scans populate
-- [Map & Waypoints](map-and-waypoints) — see discovered nodes geographically
-- [Signal Meter](signal-meter) — interpret the SNR and RSSI a scan reports
-- [Settings — Modules & Admin](settings-module-admin) — configure the Mesh Beacon and Neighbor Info modules
-- [Messages & Channels](messages-and-channels) — join a mesh you found and start talking
+- [Κόμβοι](nodes) — η λίστα κόμβων που γεμίζουν αυτές οι σαρώσεις
+- [Χάρτης και σημεία αναφοράς](map-and-waypoints) — δείτε τους ανακαλυφθέντες κόμβους γεωγραφικά
+- [Μετρητής σήματος](signal-meter) — ερμηνεία του SNR και του RSSI που αναφέρει μια σάρωση
+- [Ρυθμίσεις — Μονάδες & Διαχείριση](settings-module-admin) — ρύθμιση των μονάδων Mesh Beacon και Πληροφοριών γειτόνων
+- [Μηνύματα και κανάλια](messages-and-channels) — σύνδεση σε mesh που βρήκατε και έναρξη συνομιλίας

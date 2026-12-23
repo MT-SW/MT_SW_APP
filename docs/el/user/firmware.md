@@ -1,6 +1,6 @@
 ---
-title: Firmware Updates
-parent: User Guide
+title: Ενημερώσεις υλικολογισμικού
+parent: Οδηγός χρήστη
 nav_order: 13
 last_updated: 2026-12-18
 description: Update your node's firmware over Bluetooth, Wi-Fi, or USB — OTA process, version channels, pre-flight checks, and recovery.
@@ -11,236 +11,297 @@ aliases:
   - flash
 ---
 
-# Firmware Updates
+# Ενημερώσεις υλικολογισμικού
 
-Keep your MT_SW node up to date with the latest firmware for new features, bug fixes, and security improvements.
+Κρατήστε τον κόμβο σας ενημερωμένο με το τελευταίο υλικολογισμικό για νέες λειτουργίες, διορθώσεις σφαλμάτων και βελτιώσεις ασφάλειας.
 
-## Checking for Updates
+## Έλεγχος για ενημερώσεις
 
-1. Open **Settings** for the connected node and, under **Advanced**, tap **Firmware Update**. The entry appears only for OTA-capable nodes.
-2. The screen opens with a card for your radio: its picture and name, the firmware it runs, and how the selected release compares: **Up to date**, **Version X is available**, or **Version X is older than this firmware** when installing it would downgrade the radio. **Advanced** on the card shows the PlatformIO target and architecture, for support.
-3. Below the card, pick a release channel. The selected release's notes sit under the **Update** button.
+1. Ανοίξτε τις **Ρυθμίσεις** για τον συνδεδεμένο κόμβο και, στην ενότητα **Για προχωρημένους**, πατήστε **Ενημέρωση υλικολογισμικού**. Η επιλογή εμφανίζεται μόνο για κόμβους που μπορούν να ενημερωθούν OTA.
+2. Η οθόνη ανοίγει με μια κάρτα για τη συσκευή σας: τη φωτογραφία και το όνομά της, το υλικολογισμικό που τρέχει, και πώς συγκρίνεται η επιλεγμένη κυκλοφορία: **Είναι ενημερωμένο**, **Η έκδοση X είναι διαθέσιμη** ή **Η έκδοση X είναι παλαιότερη από αυτό το υλικολογισμικό** όταν η εγκατάσταση της θα υποβάθμιζε τη συσκευή. Το **Για προχωρημένους** στην κάρτα δείχνει τον στόχο PlatformIO και την αρχιτεκτονική, για υποστήριξη.
+3. Κάτω από την κάρτα, επιλέξτε κανάλι κυκλοφοριών. Οι σημειώσεις της επιλεγμένης κυκλοφορίας βρίσκονται κάτω από το κουμπί **Ενημέρωση**.
 
-![The radio card with an update available](../../assets/screenshots/firmware_radio_card.png)
+![Η κάρτα της συσκευής με διαθέσιμη ενημέρωση](../../assets/screenshots/firmware_radio_card.png)
 
-The app also tells you when the connected node is behind the latest stable release. The **Connect** tab shows a **Firmware update available** card naming the installed and the stable version, and a notification says the same once per node and release. Its button reads **Update** when the app can update the node over the current connection, and opens the Firmware Update screen with the stable release selected. It reads **Open MT_SW_APP Flasher** when the app can't.
+Η εφαρμογή σας ενημερώνει επίσης όταν ο συνδεδεμένος κόμβος είναι πίσω από την τελευταία σταθερή κυκλοφορία. Η καρτέλα **Σύνδεση** δείχνει μια κάρτα **Διαθέσιμη ενημέρωση υλικολογισμικού** με την εγκατεστημένη και τη σταθερή έκδοση, και μια ειδοποίηση λέει το ίδιο μία φορά για κάθε κόμβο και κυκλοφορία. Το κουμπί της γράφει **Ενημέρωση** όταν η εφαρμογή μπορεί να ενημερώσει τον κόμβο μέσω της τρέχουσας σύνδεσης, και ανοίγει την οθόνη Ενημέρωση υλικολογισμικού με επιλεγμένη τη σταθερή κυκλοφορία. Γράφει **Άνοιγμα MT_SW_APP Flasher** όταν η εφαρμογή δεν μπορεί.
 
-## Update Methods
+## Μέθοδοι ενημέρωσης
 
-The Firmware Update screen picks the method from how the node is connected. Its **Update** button carries the method's icon: Bluetooth, Wi-Fi or USB.
+Η οθόνη Ενημέρωση υλικολογισμικού επιλέγει τη μέθοδο ανάλογα με τον τρόπο σύνδεσης του κόμβου. Το κουμπί **Ενημέρωση** έχει το εικονίδιο της μεθόδου: Bluetooth, Wi-Fi ή USB.
 
-| Connection | nRF52             | ESP32     | RP2040            |
-| ---------- | ----------------- | --------- | ----------------- |
-| Bluetooth  | BLE OTA           | BLE OTA   | —                 |
-| Δίκτυο     | —                 | Wi-Fi OTA | —                 |
-| USB        | USB File Transfer | —         | USB File Transfer |
+| Σύνδεση | nRF52 | ESP32 | RP2040 |
+|---|---|---|---|
+| Bluetooth | BLE OTA | BLE OTA | — |
+| Δίκτυο | — | Wi-Fi OTA | — |
+| USB | Μεταφορά αρχείων USB | — | Μεταφορά αρχείων USB |
 
-Where the table has no method, the screen says firmware updates are not supported over this connection. Connect another way, or use the [Web Flasher](https://flasher.meshtastic.org).
+Όπου ο πίνακας δεν έχει μέθοδο, η οθόνη λέει ότι οι ενημερώσεις υλικολογισμικού δεν υποστηρίζονται σε αυτή τη σύνδεση. Συνδεθείτε με άλλον τρόπο, ή χρησιμοποιήστε τον [Web Flasher](https://flasher.meshtastic.org).
 
-### OTA (Over-The-Air) via Bluetooth
+### OTA (Over-The-Air) μέσω Bluetooth
 
-The most common update method for Android users:
+Η πιο συνηθισμένη μέθοδος ενημέρωσης για χρήστες Android:
 
-> ⚠️ **Warning:** Interrupting a firmware update can leave the node unable to boot. Keep the phone nearby and both devices powered until the update completes.
+> ⚠️ **Προειδοποίηση:** Η διακοπή μιας ενημέρωσης υλικολογισμικού μπορεί να αφήσει τον κόμβο χωρίς δυνατότητα εκκίνησης. Κρατήστε το τηλέφωνο ή τον υπολογιστή κοντά και τις δύο συσκευές τροφοδοτημένες μέχρι να ολοκληρωθεί η ενημέρωση.
 
-1. Ensure your node is connected via Bluetooth.
-2. Navigate to the Firmware Update screen.
-3. Pick **Stable**, **Alpha**, **Nightly** or **Local File**, then select the desired firmware version.
-4. Check the **Before you update** list above the button: the radio is charged or plugged in, this device stays close to it, and the app stays open until it finishes. Over Wi-Fi the second line reads "This device and the radio stay on the same network", over USB "The cable stays plugged in".
-5. Tap **Update**. The update starts right away. With **Erase device during update** on, **Erase and update?** asks first. For **Local File** the button reads **Select Local File** and opens the file picker.
-6. Wait for the update to complete. The screen names the step it is on: **Getting your radio ready**, **Sending firmware**, then **Restarting your radio**. While the app is talking to the radio, **Details** shows what it is doing at that moment.
+1. Βεβαιωθείτε ότι ο κόμβος σας είναι συνδεδεμένος μέσω Bluetooth.
+2. Μεταβείτε στην οθόνη Ενημέρωση υλικολογισμικού.
+3. Επιλέξτε **Σταθερή**, **Alpha**, **Nightly** ή **Τοπικό αρχείο**, και μετά επιλέξτε την επιθυμητή έκδοση υλικολογισμικού.
+4. Ελέγξτε τη λίστα **Πριν την ενημέρωση, βεβαιωθείτε ότι:** πάνω από το κουμπί: η συσκευή είναι φορτισμένη ή συνδεδεμένη στο ρεύμα, το τηλέφωνο ή ο υπολογιστής σας μένει κοντά της, και η εφαρμογή μένει ανοιχτή μέχρι να τελειώσει. Μέσω Wi-Fi η δεύτερη γραμμή γράφει «το τηλέφωνο ή ο υπολογιστής σας και η συσκευή μένουν στο ίδιο δίκτυο», μέσω USB «το καλώδιο μένει συνδεδεμένο».
+5. Πατήστε **Ενημέρωση**. Η ενημέρωση ξεκινά αμέσως. Με ενεργοποιημένο το **Διαγραφή συσκευής κατά την ενημέρωση**, η ερώτηση **Διαγραφή και ενημέρωση;** έρχεται πρώτα. Για το **Τοπικό αρχείο** το κουμπί γράφει **Επιλογή τοπικού αρχείου** και ανοίγει τον επιλογέα αρχείων.
+6. Περιμένετε να ολοκληρωθεί η ενημέρωση. Η οθόνη λέει σε ποιο βήμα βρίσκεται: **Προετοιμασία της συσκευής σας**, **Αποστολή υλικολογισμικού**, και μετά **Επανεκκίνηση της συσκευής σας**. Όσο η εφαρμογή μιλά με τη συσκευή, το **Λεπτομέρειες** δείχνει τι κάνει εκείνη τη στιγμή.
 
-![The checklist above the Update button](../../assets/screenshots/firmware_checklist.png)
+![Η λίστα ελέγχου πάνω από το κουμπί Ενημέρωση](../../assets/screenshots/firmware_checklist.png)
 
-![Sending firmware, with the transfer's progress](../../assets/screenshots/firmware_sending.png)
+![Αποστολή υλικολογισμικού, με την πρόοδο της μεταφοράς](../../assets/screenshots/firmware_sending.png)
 
-While the update downloads, processes, uploads or verifies, the screen stays on. During an update, including the bootloader review, the system back button or gesture and the arrow in the top bar ask **Stop update?** with **Stop** and **Keep going**. A node that is mid-update stays in update mode until you finish or recover it. You can also tap **Play Chirpy Hop** to play a short runner game: tap to jump, swipe down to crouch. The update's progress stays visible above the game, and back returns to the update screen. When the update finishes or fails, the game stops and offers **Back to update**. Your best score is kept on this device.
+Όσο η ενημέρωση κατεβάζει, επεξεργάζεται, ανεβάζει ή επαληθεύει, η οθόνη μένει ανοιχτή. Κατά τη διάρκεια μιας ενημέρωσης, συμπεριλαμβανομένου του ελέγχου του bootloader, το κουμπί πίσω του συστήματος ή η χειρονομία και το βέλος στη γραμμή πάνω ζητούν **Διακοπή ενημέρωσης;** με **Διακοπή** και **Συνέχεια**. Ένας κόμβος στη μέση μιας ενημέρωσης μένει σε λειτουργία ενημέρωσης μέχρι να την ολοκληρώσετε ή να την ανακτήσετε. Μπορείτε επίσης να πατήσετε **Παίξτε το Chirpy Hop** για να παίξετε ένα σύντομο παιχνίδι δρόμου: πατήστε για να πηδήξετε, σύρετε προς τα κάτω για να σκύψετε. Η πρόοδος της ενημέρωσης μένει ορατή πάνω από το παιχνίδι, και το πίσω σας επιστρέφει στην οθόνη ενημέρωσης. Όταν η ενημέρωση ολοκληρωθεί ή αποτύχει, το παιχνίδι σταματά και προσφέρει **Επιστροφή στην ενημέρωση**. Το καλύτερο σκορ σας κρατιέται σε αυτή τη συσκευή.
 
-![Firmware checking for updates](../../assets/screenshots/firmware_checking.png)
+![Έλεγχος για ενημερώσεις υλικολογισμικού](../../assets/screenshots/firmware_checking.png)
 
-Some boards ship with a bootloader that cannot take a Bluetooth update. For these, the screen shows a warning card before you start, with a hint for the board where one exists. **Don't show again for this device** hides it for that node. When a stock nRF bootloader limits how fast the upload can run, the screen says so during the upload, and again on the success screen, with a link to the MT_SW nRF52 Bootloader, which makes Bluetooth updates much faster.
+Ορισμένες πλακέτες έρχονται με bootloader που δεν μπορεί να δεχτεί ενημέρωση μέσω Bluetooth. Για αυτές, η οθόνη δείχνει μια κάρτα προειδοποίησης πριν ξεκινήσετε, με υπόδειξη για την πλακέτα όπου υπάρχει. Το **Να μην εμφανιστεί ξανά για αυτή τη συσκευή** την κρύβει για τον κόμβο αυτό. Όταν ένα τυπικό bootloader nRF περιορίζει πόσο γρήγορα μπορεί να τρέξει η μεταφορά, η οθόνη το λέει κατά τη μεταφορά, και ξανά στην οθόνη επιτυχίας, με σύνδεσμο προς το Meshtastic nRF52 Bootloader, που κάνει τις ενημερώσεις Bluetooth πολύ πιο γρήγορες.
 
-#### Erase device during update
+#### Διαγραφή συσκευής κατά την ενημέρωση
 
-Where the app offers it, an **Erase device during update** switch appears above the update button. It is a per-update opt-in and is never remembered.
+Όπου η εφαρμογή το προσφέρει, ένας διακόπτης **Διαγραφή συσκευής κατά την ενημέρωση** εμφανίζεται πάνω από το κουμπί ενημέρωσης. Είναι επιλογή για κάθε ενημέρωση ξεχωριστά και δεν θυμάται ποτέ.
 
-| Method          | What erasing does                                                                                                                      |
-| --------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| BLE / Wi-Fi OTA | Factory-resets the device once the update is verified. All settings and Bluetooth pairing are removed. |
-| USB             | Wipes the device's flash completely, then installs the selected firmware from scratch.                                 |
+| Μέθοδος | Τι κάνει η διαγραφή |
+|---|---|
+| BLE / Wi-Fi OTA | Επαναφέρει τη συσκευή στις εργοστασιακές ρυθμίσεις μόλις επαληθευτεί η ενημέρωση. Αφαιρούνται όλες οι ρυθμίσεις και η σύζευξη Bluetooth. |
+| USB | Σβήνει εντελώς τη μνήμη flash της συσκευής και μετά εγκαθιστά από την αρχή το επιλεγμένο υλικολογισμικό. |
 
-It is not offered for a local firmware file, during a recovery update, or over USB in the desktop app — the USB erase runs the Android-only maintenance sequence below. Over USB it is offered for nRF52 and RP2040 nodes only, and when the app can't erase one safely, the switch is shown disabled with the reason. Afterwards the device needs setting up — and pairing — again.
+Δεν προσφέρεται για τοπικό αρχείο υλικολογισμικού ή κατά την ενημέρωση ανάκτησης· η διαγραφή μέσω USB εκτελεί την ακολουθία συντήρησης που ακολουθεί (Android και υπολογιστής). Μέσω USB προσφέρεται μόνο για κόμβους nRF52 και RP2040, και όταν η εφαρμογή δεν μπορεί να διαγράψει έναν κόμβο με ασφάλεια, ο διακόπτης εμφανίζεται ανενεργός με την αιτία. Μετά, η συσκευή χρειάζεται ξανά ρύθμιση — και σύζευξη.
 
-### OTA via Wi-Fi (network-connected ESP32)
+### Άγνωστο υλικό: επιλογή τύπου
 
-When an ESP32 node is connected over the network rather than Bluetooth, the app offers **Wi-Fi OTA**, which pushes the same update over TCP:
+Όταν η εφαρμογή δεν μπορεί να καταλάβει τι είναι το υλικό (μια πλακέτα φτιαγμένη στο σπίτι / PRIVATE_HW, ή μια θύρα ή συσκευή που επιλέχθηκε χωρίς σύνδεση), η οθόνη ενημέρωσης δείχνει κουμπιά **ESP32**, **nRF52** και **RP2040**. Η επιλογή καθορίζει ποιος εγκαταστάτης χρησιμοποιείται· έπειτα επιλέγετε το δικό σας αρχείο. Ένας τύπος που δεν μπορεί να γραφτεί μέσω της τρέχουσας σύνδεσης είναι γκριζαρισμένος. Όλες οι εκδόσεις (καλώδιο όπου το σύστημα το υποστηρίζει). Χωρίς σύνδεση, τα κουμπιά εμφανίζονται μόνο αφού επιλέξετε **Δεν είναι στη λίστα (DIY ή άλλο)** στο τέλος της λίστας μοντέλων. Η ερώτηση και αυτή η επιλογή εμφανίζονται μόνο με το τοπικό αρχείο, αφού για τέτοια πλακέτα δεν υπάρχει τίποτα να κατεβάσετε.
 
-1. Connect to the node over the network (see [Connections](connections)).
-2. Open the Firmware Update screen and pick a version.
-3. Tap **Update**. Keep the node and phone on the same network for the whole transfer.
+### ESP32 μέσω Bluetooth χωρίς σύνδεση με την εφαρμογή
 
-Wi-Fi OTA installs the ESP32 app image, a `.bin` file, rather than the `.uf2` a USB update uses. The app selects the right file from the release for you.
+Ένα λειτουργικό ESP32 που δεν είναι συνδεδεμένο με την εφαρμογή μπορεί να επιλεγεί στη λίστα συσκευών Bluetooth (καρτέλα «Άλλη συσκευή»), να δοθεί το μοντέλο του, και να γραφτεί με ένα αρχείο. Η εφαρμογή τότε στέλνει στη συσκευή απευθείας την εντολή λειτουργίας OTA και γράφει το αρχείο μέσω Bluetooth.
 
-### In-App USB Update
+Λειτουργεί μόνο αν η συσκευή έχει ήδη κατάτμηση OTA (αυτό εξαρτάται από τον τρόπο που εγκαταστάθηκε· η εφαρμογή δεν μπορεί να το αλλάξει). Χωρίς αυτήν, η συσκευή αρνείται και τίποτα δεν αλλάζει. Δεν λειτουργεί ούτε σε συσκευή με ενεργή τη διαχειριζόμενη λειτουργία. Αν δεν υπάρχει κατάτμηση OTA, συνδέστε τη συσκευή με καλώδιο και κάντε πλήρη εγκατάσταση στην εφαρμογή (εργοστασιακό / πλήρες αρχείο, ή και το δικό σας πλήρες αρχείο από τη διανομή μας). Η πλήρης εγκατάσταση σβήνει ρυθμίσεις, κανάλια και κλειδιά, οπότε αποθηκεύστε πρώτα αντίγραφο ασφαλείας των δεδομένων σας. Μετά από αυτήν, η κατάτμηση OTA υπάρχει.
 
-When your nRF52 or RP2040 node is connected over **USB/serial** (rather than Bluetooth), the Firmware Update screen offers **USB File Transfer**. The app restarts the device into update mode, then shows **Update over USB** as numbered steps: the first, putting the radio in update mode, is already done, and **Choose drive** asks for the device's drive, then the app writes the `.uf2` file onto it. On desktop that step reads **Save firmware** and saves the file through a file picker. This option appears only on a USB/serial connection. It is not available over Bluetooth, and ESP32 nodes have no USB update path in the app.
+### OTA μέσω Wi-Fi (ESP32 συνδεδεμένο στο δίκτυο)
 
-![Update over USB as numbered steps, as desktop shows them](../../assets/screenshots/firmware_usb_steps.png)
+Όταν ένας κόμβος ESP32 είναι συνδεδεμένος μέσω δικτύου και όχι Bluetooth, η εφαρμογή προσφέρει **Wi-Fi OTA**, που στέλνει την ίδια ενημέρωση μέσω TCP:
 
-The web app runs the same update over Web Serial: it reboots the node into DFU mode and saves the `.uf2` through the browser's save dialog; pick the node's DFU drive there. Where the browser has no save dialog the file arrives as a download instead, and the update finishes only once you copy it to that drive. It is the only update the web app offers; Bluetooth updates and ESP32 nodes need the Android or desktop app, or the [Web Flasher](https://flasher.meshtastic.org). The release list downloads only on sites the firmware host allows, so a self-hosted copy of the web app updates from a local file.
+1. Συνδεθείτε στον κόμβο μέσω δικτύου (δείτε [Συνδέσεις](connections)).
+2. Ανοίξτε την οθόνη Ενημέρωση υλικολογισμικού και επιλέξτε έκδοση.
+3. Πατήστε **Ενημέρωση**. Κρατήστε τον κόμβο και το τηλέφωνο ή τον υπολογιστή σας στο ίδιο δίκτυο για όλη τη μεταφορά.
 
-A vendor nRF bootloader supplied as a `.zip` (e.g. RAK WisBlock RAK4631) can't be copied to the drive. Use the app's bootloader upgrade, or flash the `.zip` with a serial DFU tool such as `adafruit-nrfutil`. A bootloader supplied as an `update-....uf2` **can** be installed by copying it to the drive; that is how the app's own bootloader upgrade works. The app surfaces a hint when the serial-only route applies.
+Το Wi-Fi OTA εγκαθιστά την εικόνα εφαρμογής ESP32, ένα αρχείο `.bin`, και όχι το `.uf2` που χρησιμοποιεί μια ενημέρωση USB. Η εφαρμογή επιλέγει για εσάς το σωστό αρχείο από την κυκλοφορία.
 
-### Factory Erase and Bootloader Upgrade
+#### Πρώτη φορά σε ESP32 με υλικολογισμικό MT_SW: το πλήρες αρχείο (`-full.bin`)
 
-On a **USB/serial** connection, nRF52 and RP2040 devices can be wiped as part of an update — that is the **Erase device during update** opt-in described earlier on this page. nRF52 devices additionally offer **Upgrade bootloader** where an upgraded bootloader is published for the board; RP2040 devices run no Adafruit bootloader, so they never see it. The upgrade installs the [MT_SW nRF52 Bootloader](https://github.com/meshtastic/nRF52_Bootloader) release named on the card.
+Η ενημέρωση μέσω αέρα (OTA) από αυτή την εφαρμογή λειτουργεί σε ESP32 μόνο αφού γράψετε μία φορά ένα ειδικό πλήρες αρχείο (`-full.bin`).
 
-Both are Android-only. They depend on Android's update-drive checks, so the desktop app does not show them — use the [Web Flasher](https://flasher.meshtastic.org) there instead.
+- Γράψτε αυτό το αρχείο από μια ιστοσελίδα: τον αρχικό web flasher ή άλλον. Η εγγραφή του από αυτή την εφαρμογή δεν θα λειτουργήσει.
+- **Προειδοποίηση:** το αρχείο σβήνει όλες τις ρυθμίσεις της συσκευής. Πρώτα κάντε αντίγραφο ασφαλείας των ρυθμίσεων, μετά γράψτε το αρχείο, και μετά επαναφέρετε τις ρυθμίσεις.
+- Μετά από αυτό, κάθε επόμενη ενημέρωση μέσω Wi-Fi λειτουργεί από αυτή την εφαρμογή.
+- Αν έχετε ήδη γράψει το αρχικό υλικολογισμικό με τον web flasher και χρησιμοποιήσατε την επιλογή διαγραφής, το έχετε καλύψει και μπορείτε να ενημερώσετε αμέσως.
+- Αν χρειάζεστε `-full.bin` για τη συσκευή σας, ρωτήστε την ομάδα του MT_SW και πείτε τους ποιο υλικό έχετε.
 
-Select a firmware version before either one: the app hides both until a release is chosen, because the firmware is reinstalled after the device is wiped or the new bootloader is written.
+Τις ίδιες πληροφορίες δείχνει η οθόνη Ενημέρωση υλικολογισμικού όταν επιλέξετε **Τοπικό αρχείο** για ESP32.
 
-Both a USB erase and a bootloader upgrade write two files in turn, so you are asked to choose the device's update drive twice: once for the erase or bootloader image, then again for the firmware. Each pass shows its numbered steps. An erase starts as soon as you tap **Choose drive** and pick the drive; a bootloader upgrade first shows the installed and latest versions, and nothing is written until you tap **Install bootloader**. **Skip** reinstalls the firmware without it.
+### ESP32 μέσω USB (Android και υπολογιστής)
 
-The app reads `INFO_UF2.TXT` from the drive you select to confirm it really is the device's update drive and to identify the board before writing anything.
+**Επιλογή και εργαλεία:** «Ενημέρωση λογισμικού» ή «Πλήρης εγκατάσταση»· οι προχωρημένες ρυθμίσεις βρίσκονται πίσω από το γρανάζι.
 
-For a bootloader upgrade, the app also reads the installed bootloader version from `INFO_UF2.TXT` and shows it next to the latest release before writing anything. When the running firmware doesn't report its bootloader, the installed version appears only once the device has restarted into update mode. If the two match, the bootloader is left as it is: tap **Next** to reinstall the firmware. Otherwise choose **Install bootloader** to write it, or **Skip** to reinstall the firmware without changing it.
+**Εργαλεία ESP32 (Android και υπολογιστής).** Αυτόματο αντίγραφο ασφαλείας ρυθμίσεων πριν τη μεταφόρτωση (μπορεί να απενεργοποιηθεί), έλεγχος ότι το αρχείο χωράει στην κατάτμηση, πλήρες αντίγραφο μνήμης σε αρχείο, πληροφορίες chip και σειριακή οθόνη. Δεν έχει δοκιμαστεί σε συσκευή. Τα αντίγραφα περιέχουν τα κλειδιά της συσκευής, μην τα μοιράζεστε.
 
-![The installed and latest bootloader before anything is written](../../assets/screenshots/firmware_bootloader_review.png)
+**Περισσότερες επιλογές USB για ESP32.** Πίσω από το γρανάζι ESP32: συμπιεσμένη μεταφόρτωση (ενεργή από προεπιλογή), ταχύτητα έως 921600, έτοιμες διευθύνσεις για επιπλέον αρχεία και διαγραφή μνήμης με επιβεβαίωση. Το μέγεθος flash διαβάζεται από το chip. Δεν έχει δοκιμαστεί σε συσκευή.
 
-On nRF52 the app must already know which Bluetooth stack your device uses before it starts, because it can't read the bootloader until the device has rebooted. If it can't confirm the stack, it refuses to erase and points you at the [Web Flasher](https://flasher.meshtastic.org) instead. In the Web Flasher, choosing the wrong Bluetooth stack can leave the node recoverable only with a hardware programmer.
+**Καθαρή εγκατάσταση από κυκλοφορία μέσω USB.** Με ενεργή την πλήρη εγκατάσταση, η εφαρμογή κατεβάζει μόνη της το .factory.bin της συσκευής. Δεν έχει δοκιμαστεί σε συσκευή.
 
-Once the drive is readable, how an nRF52 device is erased depends on its bootloader:
+Συνδέστε τη συσκευή με καλώδιο και συνδεθείτε σε αυτήν μέσω USB. Ένα απλό αρχείο εφαρμογής γράφει μόνο την εφαρμογή. Τα εργοστασιακά και τα πλήρη αρχεία χρειάζονται «Πλήρη εγκατάσταση». Η προχωρημένη λειτουργία επιτρέπει διεύθυνση, περισσότερα αρχεία, διαγραφή της flash (μόνο πλήρη εγκατάσταση) και πιο γρήγορη εγγραφή. Το iPhone/iPad δεν το επιτρέπει.
 
-- **Newer bootloaders erase themselves.** A bootloader that advertises factory-erase support in `INFO_UF2.TXT` (OTAFIX 2.4 and later) takes a single, board-agnostic erase file. The bootloader wipes your settings, channels, keys and the stored node list itself, leaves the installed firmware in place, and comes back as an update drive a second or two later for the firmware file. There is no Bluetooth-stack choice to get wrong on this path.
-- **Older bootloaders need a Bluetooth-stack-specific erase.** On these the app writes a small erase program matched to your device's Bluetooth stack, then starts it over the serial port. If the drive reports a different stack than expected, the app refuses rather than guessing.
+### Ενημέρωση USB μέσα στην εφαρμογή
 
-The app picks the path from what the drive reports; you don't choose it.
+Όταν ο κόμβος σας nRF52 ή RP2040 είναι συνδεδεμένος μέσω **USB/σειριακής** (και όχι Bluetooth), η οθόνη Ενημέρωση υλικολογισμικού προσφέρει **Μεταφορά αρχείων USB**. Η εφαρμογή επανεκκινεί τη συσκευή σε λειτουργία ενημέρωσης, και μετά δείχνει το **Ενημέρωση μέσω USB** ως αριθμημένα βήματα: το πρώτο, η τοποθέτηση της συσκευής σε λειτουργία ενημέρωσης, είναι ήδη έτοιμο, και το **Επιλογή δίσκου** ζητά τον δίσκο της συσκευής, και μετά η εφαρμογή γράφει το αρχείο `.uf2` πάνω του. Στον υπολογιστή αυτό το βήμα γράφει **Αποθήκευση υλικολογισμικού** και αποθηκεύει το αρχείο μέσω επιλογέα αρχείων. Αυτή η επιλογή εμφανίζεται μόνο σε σύνδεση USB/σειριακή. Δεν είναι διαθέσιμη μέσω Bluetooth, και οι κόμβοι ESP32 δεν έχουν μονοπάτι ενημέρωσης USB στην εφαρμογή.
 
-### Bootloader version and upgrade over Bluetooth
+![Ενημέρωση μέσω USB ως αριθμημένα βήματα, όπως τα δείχνει ο υπολογιστής](../../assets/screenshots/firmware_usb_steps.png)
 
-An nRF52 node on firmware that reports its bootloader version shows it while it runs. The device card on the firmware screen then shows a **Bootloader** row with the latest release beside it, on any connection. Every bootloader before 2.6.0 reports the same value, so those read **Bootloader: older than 2.6.0**. A node that reports no version shows no row. A node that reports the latest release isn't offered an upgrade.
+Η εφαρμογή web κάνει την ίδια ενημέρωση μέσω Web Serial: επανεκκινεί τον κόμβο σε λειτουργία DFU και αποθηκεύει το `.uf2` μέσω του παραθύρου αποθήκευσης του προγράμματος περιήγησης· επιλέξτε εκεί τον δίσκο DFU του κόμβου. Όπου το πρόγραμμα περιήγησης δεν έχει παράθυρο αποθήκευσης, το αρχείο έρχεται ως λήψη, και η ενημέρωση ολοκληρώνεται μόνο όταν το αντιγράψετε σε εκείνον τον δίσκο. Είναι η μόνη ενημέρωση που προσφέρει η εφαρμογή web· οι ενημερώσεις Bluetooth και οι κόμβοι ESP32 χρειάζονται την εφαρμογή Android ή υπολογιστή, ή τον [Web Flasher](https://flasher.meshtastic.org). Η λίστα κυκλοφοριών κατεβαίνει μόνο σε ιστοτόπους που επιτρέπει ο διακομιστής υλικολογισμικού, οπότε ένα αυτο-φιλοξενούμενο αντίγραφο της εφαρμογής web ενημερώνεται από τοπικό αρχείο.
 
-The screen offers **Upgrade bootloader** over Bluetooth when all of these hold:
+Ένα bootloader nRF του κατασκευαστή που δίνεται ως `.zip` (π.χ. RAK WisBlock RAK4631) δεν μπορεί να αντιγραφεί στον δίσκο. Χρησιμοποιήστε την αναβάθμιση bootloader της εφαρμογής, ή γράψτε το `.zip` με εργαλείο σειριακού DFU όπως το `adafruit-nrfutil`. Ένα bootloader που δίνεται ως `update-....uf2` **μπορεί** να εγκατασταθεί με αντιγραφή στον δίσκο· έτσι λειτουργεί και η δική της αναβάθμιση bootloader της εφαρμογής. Η εφαρμογή εμφανίζει υπόδειξη όταν ισχύει η διαδρομή μόνο-σειριακή.
 
-- the node is connected over Bluetooth
-- it reports a bootloader older than the latest release
-- a firmware version is selected
+### Εργοστασιακή διαγραφή και αναβάθμιση bootloader
 
-Unplug the USB cable before starting. With a cable attached, the new bootloader comes up as an update drive, not over Bluetooth, and the app cannot send the firmware.
+Σε σύνδεση **USB/σειριακή**, οι συσκευές nRF52 και RP2040 μπορούν να σβηστούν ως μέρος μιας ενημέρωσης — αυτή είναι η επιλογή **Διαγραφή συσκευής κατά την ενημέρωση** που περιγράφηκε πιο πάνω σε αυτή τη σελίδα. Οι συσκευές nRF52 προσφέρουν επιπλέον **Αναβάθμιση bootloader** όπου έχει δημοσιευτεί αναβαθμισμένο bootloader για την πλακέτα· οι συσκευές RP2040 δεν τρέχουν bootloader Adafruit, οπότε ποτέ δεν το βλέπουν. Η αναβάθμιση εγκαθιστά την κυκλοφορία [Meshtastic nRF52 Bootloader](https://github.com/meshtastic/nRF52_Bootloader) που αναφέρεται στην κάρτα.
 
-The app sends the new bootloader over Bluetooth, then reinstalls the selected firmware, because writing the bootloader erases it. The whole upgrade takes about 10 minutes. Afterward the **Bootloader** row shows the latest release.
+Και τα δύο λειτουργούν σε Android και υπολογιστή (στον υπολογιστή επιλέγετε τον φάκελο του δίσκου της συσκευής). Το iPhone/iPad δεν τα έχει — χρησιμοποιήστε τον [Web Flasher](https://flasher.meshtastic.org) σε υπολογιστή.
 
-Before writing, the app verifies the download and reads the board name from the bootloader. If the package fails verification, nothing is written. Over Bluetooth the upgrade works only on a bootloader that uses Legacy DFU. On any other the update stops with nothing written and the app tries to return the node to its firmware. If it stays in update mode, see [Update Stuck](#update-stuck). If the bootloader names a different board or none, nothing is written and the node restarts into its firmware.
+Επιλέξτε έκδοση υλικολογισμικού πριν από οποιοδήποτε από τα δύο: η εφαρμογή κρύβει και τα δύο μέχρι να επιλεγεί κυκλοφορία, επειδή το υλικολογισμικό επανεγκαθίσταται αφού σβηστεί η συσκευή ή γραφτεί το νέο bootloader.
 
-A node that doesn't come back over Bluetooth after the bootloader is written can be finished either way: install the firmware from its update drive over USB, or unplug it, reset it, and use **Resume firmware update** on the **Connect** tab.
+Και η διαγραφή USB και η αναβάθμιση bootloader γράφουν δύο αρχεία διαδοχικά, οπότε σας ζητείται να επιλέξετε τον δίσκο ενημέρωσης της συσκευής δύο φορές: μία για την εικόνα διαγραφής ή bootloader, και μετά ξανά για το υλικολογισμικό. Κάθε πέρασμα δείχνει τα αριθμημένα βήματα του. Η διαγραφή ξεκινά μόλις πατήσετε **Επιλογή δίσκου** και επιλέξετε τον δίσκο· η αναβάθμιση bootloader δείχνει πρώτα τις εγκατεστημένες και τις τελευταίες εκδόσεις, και τίποτα δεν γράφεται μέχρι να πατήσετε **Εγκατάσταση bootloader**. Το **Παράλειψη** επανεγκαθιστά το υλικολογισμικό χωρίς αυτήν.
 
-### What the nRF52 bootloader does
+Η εφαρμογή διαβάζει το `INFO_UF2.TXT` από τον δίσκο που επιλέξατε για να επιβεβαιώσει ότι είναι πραγματικά ο δίσκος ενημέρωσης της συσκευής και για να αναγνωρίσει την πλακέτα, πριν γράψει οτιδήποτε.
 
-Version 2.6.0 and later of the MT_SW nRF52 Bootloader does the following while the update drive is up.
+Για αναβάθμιση bootloader, η εφαρμογή διαβάζει επίσης την εγκατεστημένη έκδοση bootloader από το `INFO_UF2.TXT` και τη δείχνει δίπλα στην τελευταία κυκλοφορία, πριν γράψει οτιδήποτε. Όταν το υλικολογισμικό που τρέχει δεν αναφέρει το bootloader του, η εγκατεστημένη έκδοση εμφανίζεται μόνο αφού η συσκευή επανεκκινηθεί σε λειτουργία ενημέρωσης. Αν οι δύο ταιριάζουν, το bootloader μένει ως έχει: πατήστε **Επόμενο** για να επανεγκαταστήσετε το υλικολογισμικό. Αλλιώς επιλέξτε **Εγκατάσταση bootloader** για να το γράψετε, ή **Παράλειψη** για να επανεγκαταστήσετε το υλικολογισμικό χωρίς αλλαγή.
 
-- **Backup.** `CURRENT.UF2` on the drive is a copy of the installed firmware. Copy it off to back up, or back onto the drive to reinstall.
-- **Screen.** On a node with a screen, the title reads BOOTLOADER, ERASE, WRONG FILE or NO FIRMWARE, and a progress bar shows the copy.
-- **Fault report.** After a fault the bootloader records it once, and the app shows **Bootloader reported a fault:** with the `id`, `pc` and `info` values the first time it reads the drive during a USB update.
-- **Wrong file.** A firmware file the board cannot take is refused as WRONG FILE.
-- **Interrupted copy.** If the cable is pulled mid-copy, the node has no firmware. Plug it in again and copy the firmware once more.
-- **Idle.** After 6 minutes with no update activity, a node with firmware boots it. A node with no firmware keeps waiting.
-- **Single-button boards.** The T1000-E and the MeshTracker X1 have no reset button. Hold the button for about 3 seconds while the node powers on to enter update mode. Eject the drive from the computer to leave without copying a file. The app's USB update needs no button.
+![Η εγκατεστημένη και η τελευταία έκδοση του bootloader πριν γραφτεί οτιδήποτε](../../assets/screenshots/firmware_bootloader_review.png)
 
-### Other Flashing Options
+Στο nRF52 η εφαρμογή πρέπει ήδη να ξέρει ποια στοίβα Bluetooth χρησιμοποιεί η συσκευή σας πριν ξεκινήσει, γιατί δεν μπορεί να διαβάσει το bootloader μέχρι η συσκευή να επανεκκινηθεί. Αν δεν μπορεί να επιβεβαιώσει τη στοίβα, αρνείται να διαγράψει και σας στέλνει στον [Web Flasher](https://flasher.meshtastic.org). Στον Web Flasher, η επιλογή λάθος στοίβας Bluetooth μπορεί να αφήσει τον κόμβο ανακτήσιμο μόνο με προγραμματιστή υλικού.
 
-For recovery or when neither OTA nor in-app USB is available:
+Μόλις ο δίσκος είναι αναγνώσιμος, το πώς σβήνεται μια συσκευή nRF52 εξαρτάται από το bootloader της:
 
-- Use the [Meshtastic Web Flasher](https://flasher.meshtastic.org)
-- Or the [Meshtastic CLI tool](https://meshtastic.org/docs/getting-started/flashing-firmware) on desktop
+- **Τα νεότερα bootloader σβήνουν μόνα τους.** Ένα bootloader που δηλώνει υποστήριξη εργοστασιακής διαγραφής στο `INFO_UF2.TXT` (OTAFIX 2.4 και νεότερο) δέχεται ένα μόνο αρχείο διαγραφής, ανεξάρτητο από την πλακέτα. Το bootloader σβήνει μόνο του τις ρυθμίσεις, τα κανάλια, τα κλειδιά και τη λίστα κόμβων, αφήνει το εγκατεστημένο υλικολογισμικό στη θέση του, και επιστρέφει ως δίσκος ενημέρωσης μετά από ένα-δύο δευτερόλεπτα για το αρχείο υλικολογισμικού. Σε αυτή τη διαδρομή δεν υπάρχει επιλογή στοίβας Bluetooth που μπορεί να γίνει λάθος.
+- **Τα παλαιότερα bootloader χρειάζονται διαγραφή ειδική για τη στοίβα Bluetooth.** Σε αυτά η εφαρμογή γράφει ένα μικρό πρόγραμμα διαγραφής ταιριασμένο με τη στοίβα Bluetooth της συσκευής σας, και μετά το εκκινεί μέσω της σειριακής θύρας. Αν ο δίσκος αναφέρει διαφορετική στοίβα από την αναμενόμενη, η εφαρμογή αρνείται αντί να μαντέψει.
 
-## Version Channels
+Η εφαρμογή επιλέγει τη διαδρομή από αυτά που αναφέρει ο δίσκος· εσείς δεν την επιλέγετε.
 
-| Κανάλι     | Περιγραφή                                                                                                                                                                                         |
-| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Stable     | Recommended for most users; tested releases                                                                                                                                                       |
-| Alpha      | Preview releases; may contain bugs                                                                                                                                                                |
-| Local File | Flash a firmware file you select yourself, instead of a downloaded release. The button reads **Select Local File**, and the app asks you to confirm the file name before flashing |
+Όπως μέσω Bluetooth, το **Αναβάθμιση bootloader** ρωτά ποιο bootloader θα εγκαταστήσει (δείτε πιο κάτω) και τι θα επαναφέρει: **το δικό σας αρχείο .uf2** ή την επίσημη κυκλοφορία, που γράφεται μόνο όταν την επιλέξετε, μετά από προειδοποίηση.
 
-## Pre-Update Checklist
+### Έκδοση bootloader και αναβάθμιση μέσω Bluetooth
 
-Before updating:
+Ένας κόμβος nRF52 με υλικολογισμικό που αναφέρει την έκδοση bootloader του τη δείχνει όσο τρέχει. Η κάρτα της συσκευής στην οθόνη υλικολογισμικού έχει τότε μια γραμμή **Bootloader** με τη νεότερη κυκλοφορία δίπλα, σε οποιαδήποτε σύνδεση. Κάθε bootloader πριν την 2.6.0 αναφέρει την ίδια τιμή, οπότε αυτά εμφανίζονται ως **Bootloader: παλαιότερο από 2.6.0**. Ένας κόμβος που δεν αναφέρει έκδοση δεν δείχνει γραμμή.
 
-- [ ] Battery above 50%, recommended. The app itself refuses to start an update only when the node reports 10% or less
-- [ ] A stable connection over the method you're updating with: Bluetooth, Wi-Fi, or USB
-- [ ] Note your current settings (they may reset on major version changes)
-- [ ] Check the release notes for breaking changes
-- [ ] Update the MT_SW app itself, before or alongside firmware updates, to ensure compatibility
+Η οθόνη προσφέρει **Αναβάθμιση bootloader** μέσω Bluetooth όταν ισχύουν όλα αυτά:
 
-## Post-Update
+- ο κόμβος είναι συνδεδεμένος μέσω Bluetooth
 
-After the firmware is written, the app verifies the update and waits for the device to come back online:
+Αφού πατήσετε το κουμπί, επιλέγετε **ποιο bootloader** θα εγκατασταθεί:
 
-![Restarting your radio while the app waits for it to reconnect](../../assets/screenshots/firmware_verifying.png)
+- **Τελευταία έκδοση** (προεπιλογή). Αν η συσκευή την έχει ήδη, δεν γράφεται τίποτα.
+- **Άλλη έκδοση**, και παλαιότερες, από τη λίστα κυκλοφοριών που διαβάζεται από το internet· η λήψη ελέγχεται με το άθροισμά της.
+- **Δικό μου αρχείο bootloader**: `.zip` μέσω Bluetooth, `.uf2` μέσω USB.
 
-Once the update succeeds:
+Το τελευταίο κατεβασμένο πακέτο bootloader μένει στην εφαρμογή: το ίδιο μπορεί να εγκατασταθεί ξανά χωρίς internet, και η λίστα εκδόσεων από την τελευταία λήψη παραμένει διαθέσιμη. Το αρχικό υλικολογισμικό κατεβαίνει ακόμη από το internet.
 
-- The node reboots automatically
-- The Bluetooth connection re-establishes
-- Verify your settings are intact
-- Confirm the new version on the radio card at the top of the Firmware Update screen — it's also shown on the node's detail page and the Connections screen
+Στην οθόνη ενημέρωσης, τα **Αποθηκευμένα bootloader** κρατούν πακέτα για έως 5 μοντέλα (μία έκδοση ανά μοντέλο) για μέρη χωρίς internet. Ένα αποθηκευμένο πακέτο χρησιμοποιείται αυτόματα. Όταν βγαίνει νεότερη έκδοση, το **Ενημέρωση** την κατεβάζει για τα αποθηκευμένα μοντέλα, το **Αντικατάσταση** αλλάζει ένα μοντέλο με άλλο και το **Διαγραφή** ελευθερώνει θέση. Φέρτε το δικό σας αρχείο υλικολογισμικού.
 
-![Firmware update success](../../assets/screenshots/firmware_success.png)
+Όταν αποθηκεύετε, επιλέγετε το **μοντέλο και την έκδοση**. Όταν βγαίνει νεότερη, η οθόνη ενημέρωσης ρωτά αν θα την κατεβάσει για όλα τα αποθηκευμένα μοντέλα, για ένα, ή όχι τώρα. Το **Bootloader με το χέρι** (μια πλακέτα nRF52 φτιαγμένη στο σπίτι ή χωρίς γνωστό μοντέλο) σας αφήνει να επιλέξετε μοντέλο και έκδοση, να κατεβάσετε μία φορά ή να την αποθηκεύσετε, και να την εγκαταστήσετε με το δικό σας αρχείο υλικολογισμικού. Το όνομα μοντέλου τότε δεν ελέγχεται: μια λάθος επιλογή μπορεί να κάνει τη συσκευή άχρηστη.
 
-## Troubleshooting
+**nRF με καλώδιο** (Android και υπολογιστής): με συσκευή nRF52, συνδεδεμένη ή επιλεγμένη από τη λίστα, η οθόνη ενημέρωσης προσφέρει **Ενημέρωση bootloader** και **Διαγραφή** (μόνο διαγραφή, ή διαγραφή και εγκατάσταση υλικολογισμικού). Η εφαρμογή επανεκκινεί μόνη της τη συσκευή σε λειτουργία ενημέρωσης (συνδεδεμένη, ή επιλεγμένη από τη λίστα θυρών)· αν δεν εμφανιστεί δίσκος, πατήστε RESET δύο φορές. Μετά επιλέξτε τον δίσκο. Μέσω Bluetooth μπορεί επίσης να εγκατασταθεί bootloader σε συσκευή που επιλέχθηκε χωρίς σύνδεση (**Ενημέρωση bootloader**).
 
-### Update Stuck
+**Διαγραφή nRF52 μέσω Bluetooth (όλες οι εκδόσεις).** Το κουμπί **Διαγραφή** λειτουργεί και μέσω Bluetooth, επίσης σε iPhone/iPad και χωρίς internet: η εφαρμογή στέλνει το δικό της μικρό πρόγραμμα, που σβήνει ρυθμίσεις, κανάλια, κλειδιά, τη λίστα κόμβων και τις συζεύξεις σε nRF52840, και μετά εγκαθιστά το υλικολογισμικό ή αφήνει τη συσκευή σε λειτουργία ενημέρωσης. Το bootloader δεν αγγίζεται· η εξωτερική μνήμη δεν σβήνεται. Πριν από κάθε διαγραφή (και με καλώδιο) η εφαρμογή ρωτά για δεύτερη φορά και πρέπει να επιλέξετε ένα πλαίσιο. Δεν έχει δοκιμαστεί σε συσκευή.
 
-If the update appears frozen:
+Ενημέρωση: μια συσκευή που επανεκκινείται κατά τη συγγραφή στον δίσκο δεν αναφέρεται πλέον ως αποτυχία· μια υπόδειξη σας λέει να αποσυνδέσετε το USB κατά την αναβάθμιση bootloader. Δείκτες ποιότητας αέρα: δείκτες VOC και NOx.
 
-- Give it a minute. After writing the image the app waits up to **60 seconds** for the node to come back and report its new version, so a pause at the verify step is expected.
-- If it is still stuck after that, power-cycle the node.
-- Attempt the update again.
+Έως 5 επίσημες κυκλοφορίες υλικολογισμικού μπορούν να αποθηκευτούν για περιπτώσεις πεδίου κάτω από το γρανάζι της οθόνης ενημέρωσης· με καλώδιο, η εφαρμογή προσφέρει να εγκαταστήσει το υλικολογισμικό μετά το bootloader.
 
-The message **Verification timed out. Device did not reconnect in time.** means the image was written but the node did not come back within that window. **Try again** waits for the node again without writing anything, and **Done** leaves the screen. If the node still doesn't return, power-cycle it, then reopen the Firmware Update screen and check the version on the radio card before re-running the update.
+Τα αρχεία διαγραφής αποθηκεύονται μαζί με τα bootloader κάτω από το γρανάζι.
 
-### The update didn't finish
+Η οθόνη έχει ένα κουμπί **Ενημέρωση bootloader**· η επιλογή μοντέλου και έκδοσης με το χέρι ανοίγει από το δικό του παράθυρο (αμέσως μέσω Bluetooth). Το **Διαγραφή** είναι γκριζαρισμένο όταν δεν μπορεί να χρησιμοποιηθεί.
 
-When an update stops, the screen reads **The update didn't finish** with what to do next. Where the only explanation is a technical error, it says the update stopped before it finished, and **Details** shows that error. **Try again** checks the node again; when a Bluetooth update left it waiting in update mode, the screen offers the recovery update instead.
+Μέσω Bluetooth, το κουμπί **Ενημέρωση bootloader** επανεκκινεί μόνο του τη συσκευή σε λειτουργία ενημέρωσης (όλες οι εκδόσεις).
 
-![Firmware update error](../../assets/screenshots/firmware_error.png)
+Τα αποθηκευμένα bootloader ανοίγουν από το **γρανάζι** στην επάνω γραμμή της οθόνης ενημέρωσης, με οποιαδήποτε συσκευή (και ESP32) ή χωρίς συσκευή.
 
-### Your radio didn't go into update mode
+**Προειδοποίηση:** ένα λάθος, κατεστραμμένο ή παλαιότερο bootloader μπορεί να κάνει τη συσκευή άχρηστη μόνιμα. Μια άλλη έκδοση ή ένα δικό σας αρχείο χρειάζεται «Καταλαβαίνω τον κίνδυνο». Η εφαρμογή δεν μπορεί να ελέγξει αν το δικό σας αρχείο ταιριάζει στην πλακέτα.
 
-An nRF52 radio on a bootloader older than 2.6.0 often restarts straight back into its firmware when a Bluetooth update asks it to wait in update mode. The screen says so when all of these hold: the radio took the Bluetooth update's restart request, no scan then found it in update mode, its bootloader is older than 2.6.0 or unreported, and the app has a newer bootloader for that board. Update the bootloader over USB, then try the Bluetooth update again: on Android, connect the radio to the app with a cable and tap **Upgrade bootloader** on **Firmware Updates**; from a computer, follow [Update the nRF52 bootloader](https://meshtastic.org/docs/getting-started/flashing-firmware/nrf52/update-nrf52-bootloader/), the guide **Learn more** opens. If the bootloader is already current, forget the radio in the phone's Bluetooth settings, pair it again and retry: a stale pairing can also keep it from going into update mode.
+Η εφαρμογή ρωτά επίσης τι να εγκαταστήσει μετά το bootloader: **το δικό σας αρχείο OTA .zip** ή την αρχική κυκλοφορία. Η αρχική εγκαθίσταται μόνο όταν την επιλέξετε, μετά από προειδοποίηση ότι άλλο υλικολογισμικό (π.χ. MT_SW_FIRMWARE) θα χάσει κάποιες λειτουργίες. Όταν η συσκευή τρέχει υλικολογισμικό νεότερο από τα επίσημα, προσφέρεται μόνο το δικό σας αρχείο.
 
-### Radio Won't Boot After Update
+Αποσυνδέστε το καλώδιο USB πριν ξεκινήσετε. Με συνδεδεμένο καλώδιο, το νέο bootloader εμφανίζεται ως δίσκος ενημέρωσης, και όχι μέσω Bluetooth, και η εφαρμογή δεν μπορεί να στείλει το υλικολογισμικό.
 
-A Bluetooth update that stops partway can leave the node waiting in bootloader mode. While the app is disconnected, the **Connect** tab then shows a **Finish updating** card naming the node. Tap **Resume firmware update** and keep the node nearby so the app can re-flash it, or dismiss the card if the update can't be finished from the phone.
+Η εφαρμογή στέλνει το νέο bootloader μέσω Bluetooth, και μετά εγκαθιστά το δικό σας αρχείο ή την αρχική κυκλοφορία, επειδή η εγγραφή του bootloader το σβήνει. Η όλη αναβάθμιση διαρκεί περίπου 10 λεπτά. Μετά, η γραμμή **Bootloader** δείχνει την τελευταία κυκλοφορία.
 
-If the app told you the Bluetooth update could not be finished, follow the instruction it gave: connect the node over USB and save the firmware onto its update drive. A serial DFU tool such as `adafruit-nrfutil` also works from a computer. A stock nRF bootloader cannot reliably complete an interrupted over-the-air update.
+Πριν τη γραφή, η εφαρμογή επαληθεύει τη λήψη και διαβάζει το όνομα της πλακέτας από το bootloader. Αν το πακέτο αποτύχει στην επαλήθευση, δεν γράφεται τίποτα. Μέσω Bluetooth, η αναβάθμιση δουλεύει μόνο σε bootloader που χρησιμοποιεί Legacy DFU. Σε οποιοδήποτε άλλο, η ενημέρωση σταματά χωρίς να γράψει τίποτα και η εφαρμογή προσπαθεί να επιστρέψει τον κόμβο στο υλικολογισμικό του. Αν μείνει σε λειτουργία ενημέρωσης, δείτε [Κολλημένη ενημέρωση](#update-stuck). Αν το bootloader ονομάζει άλλη πλακέτα ή καμία, δεν γράφεται τίποτα και ο κόμβος επανεκκινείται στο υλικολογισμικό του.
 
-On the MT_SW nRF52 Bootloader 2.6.0 and later, a dropped Bluetooth update can start over, and where the node waits depends on its power:
+Ένας κόμβος που δεν επιστρέφει μέσω Bluetooth μετά τη γραφή του bootloader μπορεί να ολοκληρωθεί με δύο τρόπους: εγκαθιστώντας το υλικολογισμικό από τον δίσκο ενημέρωσης του μέσω USB, ή αποσυνδέοντάς τον, επαναφέροντάς τον, και χρησιμοποιώντας το **Συνέχιση ενημέρωσης υλικολογισμικού** στην καρτέλα **Σύνδεση**.
 
-- On battery, it waits for the Bluetooth update, so **Resume firmware update** can reach it.
-- Plugged into a computer, it shows NO FIRMWARE and comes up as its update drive, not over Bluetooth. Copy your board's firmware `.uf2` onto the drive, or use the [Web Flasher](https://flasher.meshtastic.org). Unplug it to resume over Bluetooth. The app's USB update cannot start here.
+### Τι κάνει το bootloader του nRF52
 
-Otherwise, if your node fails to boot:
+Η έκδοση 2.6.0 και νεότερη του Meshtastic nRF52 Bootloader κάνει τα εξής όσο ο δίσκος ενημέρωσης είναι ενεργός.
 
-1. Try connecting via USB to a computer
-2. Use the web flasher in recovery/DFU mode
-3. Flash a known-good firmware version
-4. Check the MT_SW Discord for device-specific recovery steps
+- **Αντίγραφο ασφαλείας.** Το `CURRENT.UF2` στον δίσκο είναι αντίγραφο του εγκατεστημένου υλικολογισμικού. Αντιγράψτε το έξω για αντίγραφο ασφαλείας, ή πίσω στον δίσκο για επανεγκατάσταση.
+- **Οθόνη.** Σε κόμβο με οθόνη, ο τίτλος γράφει BOOTLOADER, ERASE, WRONG FILE ή NO FIRMWARE, και μια μπάρα προόδου δείχνει την αντιγραφή.
+- **Αναφορά σφάλματος.** Μετά από σφάλμα, το bootloader το καταγράφει μία φορά, και η εφαρμογή εμφανίζει **Το bootloader ανέφερε σφάλμα:** με τις τιμές `id`, `pc` και `info` την πρώτη φορά που διαβάζει τον δίσκο κατά μια ενημέρωση USB.
+- **Λάθος αρχείο.** Ένα αρχείο υλικολογισμικού που η πλακέτα δεν μπορεί να δεχτεί απορρίπτεται ως WRONG FILE.
+- **Διακομμένη αντιγραφή.** Αν το καλώδιο αποσυνδεθεί στη μέση της αντιγραφής, ο κόμβος δεν έχει υλικολογισμικό. Συνδέστε τον ξανά και αντιγράψτε ξανά το υλικολογισμικό μία φορά.
+- **Αδράνεια.** Μετά από 6 λεπτά χωρίς δραστηριότητα ενημέρωσης, ένας κόμβος με υλικολογισμικό το εκκινεί. Ένας κόμβος χωρίς υλικολογισμικό συνεχίζει να περιμένει.
+- **Πλακέτες με ένα κουμπί.** Οι T1000-E και MeshTracker X1 δεν έχουν κουμπί επαναφοράς. Κρατήστε το κουμπί για περίπου 3 δευτερόλεπτα ενώ ο κόμβος ανοίγει, για να μπει σε λειτουργία ενημέρωσης. Αποσυνδέστε τον δίσκο από τον υπολογιστή για έξοδο χωρίς να αντιγράψετε αρχείο. Η ενημέρωση USB της εφαρμογής δεν χρειάζεται κουμπί.
 
-### Compatibility Warnings
+### Άλλες επιλογές εγγραφής
 
-On connecting, the app compares the node's firmware against two thresholds and reacts differently to each:
+Για ανάκτηση ή όταν δεν είναι διαθέσιμα ούτε το OTA ούτε η ενημέρωση USB μέσα στην εφαρμογή:
+- Χρησιμοποιήστε τον [Meshtastic Web Flasher](https://flasher.meshtastic.org)
+- Ή το [εργαλείο γραμμής εντολών Meshtastic](https://meshtastic.org/docs/getting-started/flashing-firmware) σε υπολογιστή
 
-| Firmware version                                                                                                | What you see                                  | What happens                                                                                                                                                                                                                                                                                         |
-| --------------------------------------------------------------------------------------------------------------- | --------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Below **2.3.15**                                                                | **Firmware update required.** | The app disconnects from the node. It does not operate against firmware this old.                                                                                                                                                                                    |
-| **2.3.15** up to, but not including, **2.5.14** | **Firmware update required**                  | The node stays connected, but the dialog blocks the rest of the app until the firmware is updated. It names the installed, minimum, and latest stable versions. **Update firmware** opens the Firmware Update screen; **Disconnect** drops the node. |
-| **2.5.14** or newer                                                             | Nothing                                       | —                                                                                                                                                                                                                                                                                                    |
+## Κανάλια εκδόσεων
 
-A version string the app cannot parse is ignored rather than treated as too old, so a transient read never disconnects a working node.
+| Κανάλι | Περιγραφή |
+|---------|-------------|
+| Σταθερή | Συνιστάται για τους περισσότερους χρήστες· δοκιμασμένες κυκλοφορίες |
+| Alpha | Προεπισκοπήσεις κυκλοφοριών· μπορεί να περιέχουν σφάλματα |
+| Τοπικό αρχείο | Εγγραφή αρχείου υλικολογισμικού που επιλέγετε εσείς, αντί για κατεβασμένη κυκλοφορία. Το κουμπί γράφει **Επιλογή τοπικού αρχείου**, και η εφαρμογή ζητά να επιβεβαιώσετε το όνομα του αρχείου πριν τη γραφή |
 
-## Related Topics
+## Λίστα ελέγχου πριν την ενημέρωση
 
-- [Connections](connections) — reconnecting after a firmware update
-- [Flashing firmware guide](https://meshtastic.org/docs/getting-started/flashing-firmware) — full firmware flashing walkthrough on meshtastic.org
-- [Supported devices](https://meshtastic.org/docs/hardware/devices) — check firmware compatibility by device
-- [FAQ](https://meshtastic.org/docs/faq/) — common questions on meshtastic.org
+Πριν την ενημέρωση:
+- [ ] Μπαταρία πάνω από 50%, συνιστάται. Η εφαρμογή από μόνη της αρνείται να ξεκινήσει ενημέρωση μόνο όταν ο κόμβος αναφέρει 10% ή λιγότερο
+- [ ] Σταθερή σύνδεση μέσω της μεθόδου με την οποία ενημερώνετε: Bluetooth, Wi-Fi ή USB
+- [ ] Σημειώστε τις τρέχουσες ρυθμίσεις σας (μπορεί να επαναφερθούν σε αλλαγές μεγάλης έκδοσης)
+- [ ] Ελέγξτε τις σημειώσεις κυκλοφορίας για ασύμβατες αλλαγές
+- [ ] Ενημερώστε την ίδια την εφαρμογή MT_SW, πριν ή μαζί με τις ενημερώσεις υλικολογισμικού, για συμβατότητα
+
+## Μετά την ενημέρωση
+
+Αφού γραφτεί το υλικολογισμικό, η εφαρμογή επαληθεύει την ενημέρωση και περιμένει τη συσκευή να επανέλθει online:
+
+![Επανεκκίνηση της συσκευής σας ενώ η εφαρμογή περιμένει να επανασυνδεθεί](../../assets/screenshots/firmware_verifying.png)
+
+Μόλις η ενημέρωση επιτύχει:
+- Ο κόμβος επανεκκινείται αυτόματα
+- Η σύνδεση Bluetooth αποκαθίσταται
+- Ελέγξτε ότι οι ρυθμίσεις σας είναι άθικτες
+- Επιβεβαιώστε τη νέα έκδοση στην κάρτα της συσκευής στην κορυφή της οθόνης Ενημέρωση υλικολογισμικού — εμφανίζεται επίσης στη σελίδα λεπτομερειών του κόμβου και στην οθόνη Συνδέσεις
+
+![Επιτυχής ενημέρωση υλικολογισμικού](../../assets/screenshots/firmware_success.png)
+
+## Αντιμετώπιση προβλημάτων
+
+### Κολλημένη ενημέρωση
+
+Αν η ενημέρωση φαίνεται παγωμένη:
+- Περιμένετε ένα λεπτό. Αφού γράψει την εικόνα, η εφαρμογή περιμένει έως **60 δευτερόλεπτα** να επιστρέψει ο κόμβος και να αναφέρει τη νέα του έκδοση, οπότε μια παύση στο βήμα επαλήθευσης είναι αναμενόμενη.
+- Αν είναι ακόμη κολλημένη μετά από αυτό, κάντε επανεκκίνηση του κόμβου.
+- Δοκιμάστε ξανά την ενημέρωση.
+
+Το μήνυμα **Η επαλήθευση έληξε. Η συσκευή δεν επανήλθε στην ώρα της.** σημαίνει ότι η εικόνα γράφτηκε, αλλά ο κόμβος δεν επέστρεψε μέσα σε εκείνο το διάστημα. Το **Δοκιμάστε ξανά** περιμένει ξανά τον κόμβο χωρίς να γράψει τίποτα, και το **Τέλος** κλείνει την οθόνη. Αν ο κόμβος εξακολουθεί να μην επιστρέφει, κάντε επανεκκίνηση, μετά ανοίξτε ξανά την οθόνη Ενημέρωση υλικολογισμικού και ελέγξτε την έκδοση στην κάρτα της συσκευής πριν ξανατρέξετε την ενημέρωση.
+
+### Η ενημέρωση δεν ολοκληρώθηκε
+
+Όταν μια ενημέρωση σταματά, η οθόνη γράφει **Η ενημέρωση δεν ολοκληρώθηκε** με το τι να κάνετε στη συνέχεια. Όπου η μόνη εξήγηση είναι τεχνικό σφάλμα, λέει ότι η ενημέρωση σταμάτησε πριν ολοκληρωθεί, και το **Λεπτομέρειες** δείχνει εκείνο το σφάλμα. Το **Δοκιμάστε ξανά** ελέγχει ξανά τον κόμβο· όταν μια ενημέρωση Bluetooth τον άφησε να περιμένει σε λειτουργία ενημέρωσης, η οθόνη προσφέρει αντί γι' αυτό την ενημέρωση ανάκτησης.
+
+![Σφάλμα ενημέρωσης υλικολογισμικού](../../assets/screenshots/firmware_error.png)
+
+### Η συσκευή σας δεν μπήκε σε λειτουργία ενημέρωσης
+
+Μια συσκευή nRF52 με bootloader παλαιότερο από 2.6.0 συχνά επανεκκινείται κατευθείαν στο υλικολογισμικό της όταν μια ενημέρωση Bluetooth της ζητά να περιμένει σε λειτουργία ενημέρωσης. Η οθόνη το λέει όταν ισχύουν όλα αυτά: η συσκευή δέχτηκε το αίτημα επανεκκίνησης της ενημέρωσης Bluetooth, καμία σάρωση δεν την βρήκε μετά σε λειτουργία ενημέρωσης, το bootloader της είναι παλαιότερο από 2.6.0 ή δεν αναφέρεται, και η εφαρμογή έχει νεότερο bootloader για αυτή την πλακέτα. Ενημερώστε το bootloader μέσω USB, και μετά δοκιμάστε ξανά την ενημέρωση Bluetooth: σε Android, συνδέστε τη συσκευή με καλώδιο και πατήστε **Αναβάθμιση bootloader** στις **Ενημερώσεις υλικολογισμικού**· από υπολογιστή, ακολουθήστε το [Ενημέρωση του bootloader nRF52](https://meshtastic.org/docs/getting-started/flashing-firmware/nrf52/update-nrf52-bootloader/), τον οδηγό που ανοίγει το **Μάθετε περισσότερα**. Αν το bootloader είναι ήδη τελευταίο, ξεχάστε τη συσκευή στις ρυθμίσεις Bluetooth του τηλεφώνου, κάντε ξανά σύζευξη και δοκιμάστε ξανά: μια παλιά σύζευξη μπορεί επίσης να την εμποδίζει να μπει σε λειτουργία ενημέρωσης.
+
+### Η συσκευή δεν εκκινεί μετά την ενημέρωση
+
+Μια ενημέρωση Bluetooth που σταματά στη μέση μπορεί να αφήσει τον κόμβο να περιμένει σε λειτουργία bootloader. Όταν η εφαρμογή είναι αποσυνδεδεμένη, η καρτέλα **Σύνδεση** δείχνει τότε μια κάρτα **Ολοκλήρωση ενημέρωσης** με το όνομα του κόμβου. Πατήστε **Συνέχιση ενημέρωσης υλικολογισμικού** και κρατήστε τον κόμβο κοντά ώστε η εφαρμογή να μπορέσει να τον γράψει ξανά, ή κλείστε την κάρτα αν η ενημέρωση δεν μπορεί να ολοκληρωθεί από το τηλέφωνο.
+
+Αν η εφαρμογή σας είπε ότι η ενημέρωση Bluetooth δεν μπορεί να ολοκληρωθεί, ακολουθήστε την οδηγία που σας έδωσε: συνδέστε τον κόμβο μέσω USB και αποθηκεύστε το υλικολογισμικό στον δίσκο ενημέρωσής του. Ένα εργαλείο σειριακού DFU όπως το `adafruit-nrfutil` λειτουργεί επίσης από υπολογιστή. Ένα τυπικό bootloader nRF δεν μπορεί να ολοκληρώσει αξιόπιστα μια διακομμένη ενημέρωση μέσω αέρα.
+
+Στο Meshtastic nRF52 Bootloader 2.6.0 και νεότερο, μια διακομμένη ενημέρωση Bluetooth μπορεί να ξαναρχίσει από την αρχή, και το πού περιμένει ο κόμβος εξαρτάται από την τροφοδοσία του:
+
+- Με μπαταρία, περιμένει την ενημέρωση Bluetooth, οπότε το **Συνέχιση ενημέρωσης υλικολογισμικού** μπορεί να τον φτάσει.
+- Συνδεδεμένος σε υπολογιστή, δείχνει NO FIRMWARE και εμφανίζεται ως ο δίσκος ενημέρωσής του, και όχι μέσω Bluetooth. Αντιγράψτε το αρχείο `.uf2` του υλικολογισμικού της πλακέτας σας στον δίσκο, ή χρησιμοποιήστε τον [Web Flasher](https://flasher.meshtastic.org). Αποσυνδέστε τον για να συνεχίσετε μέσω Bluetooth. Η ενημέρωση USB της εφαρμογής δεν μπορεί να ξεκινήσει εδώ.
+
+Αλλιώς, αν ο κόμβος σας δεν εκκινεί:
+1. Δοκιμάστε σύνδεση μέσω USB σε υπολογιστή
+2. Χρησιμοποιήστε τον web flasher σε λειτουργία ανάκτησης/DFU
+3. Γράψτε μια γνωστή καλή έκδοση υλικολογισμικού
+4. Ελέγξτε το Discord του αρχικού έργου για βήματα ανάκτησης συγκεκριμένα για τη συσκευή
+
+### Προειδοποιήσεις συμβατότητας
+
+Κατά τη σύνδεση, η εφαρμογή συγκρίνει το υλικολογισμικό του κόμβου με δύο όρια και αντιδρά διαφορετικά σε καθένα:
+
+| Έκδοση υλικολογισμικού | Τι βλέπετε | Τι συμβαίνει |
+|---|---|---|
+| Κάτω από **2.3.15** | **Απαιτείται ενημέρωση υλικολογισμικού.** | Η εφαρμογή αποσυνδέεται από τον κόμβο. Δεν λειτουργεί απέναντι σε τόσο παλιό υλικολογισμικό. |
+| Από **2.3.15** μέχρι, χωρίς να περιλαμβάνεται, **2.5.14** | **Απαιτείται ενημέρωση υλικολογισμικού** | Ο κόμβος μένει συνδεδεμένος, αλλά ο διάλογος μπλοκάρει την υπόλοιπη εφαρμογή μέχρι να ενημερωθεί το υλικολογισμικό. Αναφέρει την εγκατεστημένη, την ελάχιστη και την τελευταία σταθερή έκδοση. Το **Ενημέρωση υλικολογισμικού** ανοίγει την οθόνη Ενημέρωση υλικολογισμικού· το **Αποσύνδεση** αποσυνδέει τον κόμβο. |
+| **2.5.14** ή νεότερο | Τίποτα | — |
+
+Μια συμβολοσειρά έκδοσης που η εφαρμογή δεν μπορεί να αναλύσει αγνοείται αντί να θεωρηθεί παλιά, οπότε μια προσωρινή ανάγνωση δεν αποσυνδέει έναν λειτουργικό κόμβο.
+
+## Σχετικά θέματα
+
+- [Συνδέσεις](connections) — επανασύνδεση μετά από ενημέρωση υλικολογισμικού
+- [Οδηγός εγγραφής υλικολογισμικού](https://meshtastic.org/docs/getting-started/flashing-firmware) — πλήρης οδηγός εγγραφής υλικολογισμικού στο meshtastic.org
+- [Υποστηριζόμενες συσκευές](https://meshtastic.org/docs/hardware/devices) — έλεγχος συμβατότητας υλικολογισμικού ανά συσκευή
+- [FAQ](https://meshtastic.org/docs/faq/) — συχνές ερωτήσεις στο meshtastic.org

@@ -1,9 +1,9 @@
 ---
-title: How the MT_SW Signal Meter Works
-parent: User Guide
+title: Πώς λειτουργεί ο μετρητής σήματος του MT_SW
+parent: Οδηγός χρήστη
 nav_order: 15
-last_updated: 2026-12-02
-description: How the signal meter rates quality from SNR relative to the LoRa modem preset — spread spectrum, presets, and what the bars really mean.
+last_updated: 2026-10-21
+description: How the Signal Meter rates quality from SNR relative to the LoRa modem preset — spread spectrum, presets, and what the bars really mean.
 aliases:
   - signal
   - signal-meter
@@ -11,59 +11,61 @@ aliases:
   - rssi
 ---
 
-# How the MT_SW Signal Meter Works
+# Πώς λειτουργεί ο μετρητής σήματος του MT_SW
 
-The MT_SW signal meter — the bars or status color next to a node — is calculated differently from the bars on a cell phone or Wi-Fi router. This page explains what it measures and why the same reading can mean something different on another preset.
+Ο μετρητής σήματος — οι ράβδοι ή το χρώμα κατάστασης δίπλα σε έναν κόμβο — υπολογίζεται διαφορετικά από τις ράβδους σε κινητό τηλέφωνο ή δρομολογητή Wi-Fi. Αυτή η σελίδα εξηγεί τι μετρά και γιατί η ίδια ένδειξη μπορεί να σημαίνει κάτι διαφορετικό σε άλλη προεπιλογή μόντεμ.
 
-## RSSI and SNR
+## RSSI και SNR
 
-Every time the LoRa radio receives a message, it reports two measurements:
+Κάθε φορά που ο πομποδέκτης LoRa λαμβάνει ένα μήνυμα, αναφέρει δύο μετρήσεις:
 
-- **RSSI (Received Signal Strength Indicator)** — the raw power hitting the antenna.
-- **SNR (Signal-to-Noise Ratio)** — how far the signal stands above the background noise.
+- **RSSI (Received Signal Strength Indicator)** — η ακατέργαστη ισχύς που φτάνει στην κεραία.
+- **SNR (Signal-to-Noise Ratio)** — πόσο υπερέχει το σήμα του θορύβου φόντου.
 
-> 💡 **Tip:** Think of RSSI as how loud a friend is talking and SNR as how easily you can pick their voice out of the noise in the room. A friend shouting at a rock concert can be loud (high RSSI) yet unintelligible (bad SNR), while a whisper in a quiet library is faint (low RSSI) yet perfectly clear (great SNR).
+> 💡 **Συμβουλή:** Σκεφτείτε το RSSI ως το πόσο δυνατά μιλάει ένας φίλος και το SNR ως το πόσο εύκολα ξεχωρίζετε τη φωνή του μέσα στον θόρυβο του δωματίου. Ένας φίλος που φωνάζει σε συναυλία μπορεί να είναι δυνατός (υψηλό RSSI) και όμως ακατάληπτος (κακό SNR), ενώ ένας ψίθυρος σε ήσυχη βιβλιοθήκη είναι αχνός (χαμηλό RSSI) και όμως απόλυτα καθαρός (εξαιρετικό SNR).
 
-## Decoding Below the Noise Floor
+## Αποκωδικοποίηση κάτω από το επίπεδο θορύβου
 
-Standard radios such as FM or Wi-Fi lose a signal to static once the background noise is louder than it (a negative SNR). LoRa's spread spectrum modulation lets the radio pull a signal out of the noise even when the noise is louder, so negative SNR values are common and expected in MT_SW — for example, −10 dB means the signal is 10 decibels weaker than the background noise.
+Τα συνηθισμένα ραδιόφωνα, όπως το FM ή το Wi-Fi, χάνουν ένα σήμα μέσα στα παράσιτα μόλις ο θόρυβος φόντου γίνει πιο δυνατός από αυτό (αρνητικό SNR). Η διαμόρφωση εξάπλωσης φάσματος του LoRa επιτρέπει στον πομποδέκτη να ανακτήσει σήμα από τον θόρυβο ακόμη κι όταν ο θόρυβος είναι δυνατότερος, γι' αυτό οι αρνητικές τιμές SNR είναι συνηθισμένες και αναμενόμενες στο LoRa — για παράδειγμα, το −10 dB σημαίνει ότι το σήμα είναι 10 decibel πιο αδύναμο από τον θόρυβο φόντου.
 
-Each modem preset has an SNR limit: the lowest SNR at which that preset can still decode a message. Slower presets tolerate a weaker, noisier signal (a more negative limit, longer range); faster presets need a stronger signal (a less negative limit, shorter range). The limit is set by the spreading factor alone, from −7.5 dB at SF7 to −20 dB at SF12. With custom LoRa settings (**Use modem preset** off), the limit is the one for the spreading factor you set.
+Κάθε προεπιλογή μόντεμ έχει ένα όριο SNR: το χαμηλότερο SNR στο οποίο η προεπιλογή μπορεί ακόμη να αποκωδικοποιήσει ένα μήνυμα. Οι βραδύτερες προεπιλογές ανέχονται πιο αδύναμο, πιο θορυβώδες σήμα (πιο αρνητικό όριο, μεγαλύτερη εμβέλεια)· οι ταχύτερες χρειάζονται ισχυρότερο σήμα (λιγότερο αρνητικό όριο, μικρότερη εμβέλεια).
 
-## Rating Signal Quality
+## Βαθμολόγηση ποιότητας σήματος
 
-The app rates signal quality (None, Bad, Fair, or Good) from SNR relative to your radio's SNR limit: its preset's, or its spreading factor's on custom LoRa settings. When RSSI and a noise-floor reading are both available, it also rates the difference between them against that limit and uses the worse rating. Otherwise, it uses SNR alone.
+Η εφαρμογή βαθμολογεί την ποιότητα σήματος (Καμία, Κακή, Μέτρια ή Καλή) με βάση το SNR σε σχέση με το όριο SNR της ενεργής προεπιλογής. Όταν είναι διαθέσιμα τόσο το RSSI όσο και μια ένδειξη επιπέδου θορύβου, βαθμολογεί επίσης τη διαφορά τους σε σχέση με αυτό το όριο και χρησιμοποιεί τη χειρότερη βαθμολογία. Διαφορετικά, χρησιμοποιεί μόνο το SNR.
 
-Because the rating is relative to the preset, the same SNR rates differently on different presets. An SNR of −16 dB rates Good on Long Fast (SNR limit −17.5 dB) but None on Short Fast (SNR limit −7.5 dB). Let `limit` be your radio's SNR limit:
+Με χειροκίνητη ρύθμιση LoRa (χωρίς προεπιλογή), το κατώφλι προέρχεται από τον συντελεστή εξάπλωσης (SF) αυτής της ρύθμισης, όπως για την προεπιλογή με το ίδιο SF. Οι στενές και οι lite ζώνες έχουν δικά τους όρια (στενή από -3/-7/-12 dB στο SF7, lite από -5/-10/-15 dB στο SF9), μειωμένα κατά 2,5 dB για κάθε υψηλότερο SF.
 
-| Level | Bars | Criteria                                                       | Meaning                                                                                             |
-| ----- | ---- | -------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
-| Good  | Full | SNR above `limit`                                              | Comfortably above the demodulation floor — a healthy connection.                    |
-| Fair  | 3    | less than 5.5 dB below `limit`                 | Decodable, but approaching the floor.                                               |
-| Bad   | 2    | 5.5 dB to 7.5 dB below `limit` | At the edge of what the preset can recover.                                         |
-| None  | 1    | more than 7.5 dB below `limit`                 | Far below the preset's floor; further packets from this node are likely to be lost. |
+Επειδή η βαθμολογία είναι σχετική με την προεπιλογή, το ίδιο SNR βαθμολογείται διαφορετικά σε διαφορετικές προεπιλογές. Ένα SNR −16 dB βαθμολογείται Καλή στο Long Fast (όριο SNR −17,5 dB) αλλά Καμία στο Short Fast (όριο SNR −7,5 dB). Ας είναι το `limit` το όριο SNR της ενεργής προεπιλογής:
 
-The icon never goes blank, so count the bars carefully: a single bar means None, not a weak but usable link, and Good is a solid wedge rather than a set of bars. A gray three-bar icon labeled Unknown is a different state again — the packet carried no SNR measurement at all, which is not the same as measuring one and finding it too weak.
+| Επίπεδο | Ράβδοι | Κριτήρια | Σημασία |
+|-------|------|----------|---------|
+| Καλή | Πλήρες | SNR πάνω από το `limit` | Άνετα πάνω από το όριο αποδιαμόρφωσης — υγιής σύνδεση. |
+| Μέτρια | 3 | λιγότερο από 5,5 dB κάτω από το `limit` | Αποκωδικοποιείται, αλλά πλησιάζει το όριο. |
+| Κακή | 2 | 5,5 dB έως 7,5 dB κάτω από το `limit` | Στο όριο αυτού που μπορεί να ανακτήσει η προεπιλογή. |
+| Καμία | 1 | περισσότερο από 7,5 dB κάτω από το `limit` | Πολύ κάτω από το όριο της προεπιλογής· τα επόμενα πακέτα από αυτόν τον κόμβο πιθανώς χάνονται. |
 
-> ℹ️ **Note:** Traceroute and neighbor-info SNR colors use the same limit. RSSI text has separate strength colors: green above −115 dBm, yellow above −120 dBm, orange above −126 dBm, and red at or below −126 dBm.
+Το εικονίδιο δεν αδειάζει ποτέ, γι' αυτό μετρήστε προσεκτικά τις ράβδους: μία ράβδος σημαίνει Καμία, όχι μια αδύναμη αλλά χρήσιμη σύνδεση, και το Καλή είναι μια συμπαγής σφήνα και όχι ένα σύνολο ράβδων. Ένα γκρι εικονίδιο τριών ράβδων με την ένδειξη Άγνωστο είναι άλλη κατάσταση — το πακέτο δεν είχε καθόλου μέτρηση SNR, κάτι που δεν είναι το ίδιο με το να μετρήσετε και να βρείτε ότι είναι πολύ αδύναμο.
 
-## Diagnosing Local Interference
+> ℹ️ **Σημείωση:** Τα χρώματα SNR της ανίχνευσης διαδρομής και των πληροφοριών γειτόνων χρησιμοποιούν επίσης τα όρια της ενεργής προεπιλογής. Το κείμενο RSSI έχει ξεχωριστά χρώματα ισχύος: πράσινο πάνω από −115 dBm, κίτρινο πάνω από −120 dBm, πορτοκαλί πάνω από −126 dBm, και κόκκινο στο −126 dBm ή κάτω.
 
-A great RSSI paired with a one- or two-bar rating (None or Bad) points to local interference, not distance. A cheap power supply, a noisy computer, or a nearby transmitter can create enough static to drown out an otherwise strong signal.
+## Διάγνωση τοπικών παρεμβολών
 
-## Where Signal Information Appears
+Ένα πολύ καλό RSSI σε συνδυασμό με βαθμολογία μίας ή δύο ράβδων (Καμία ή Κακή) δείχνει τοπικές παρεμβολές, όχι απόσταση. Ένα φθηνό τροφοδοτικό, ένας θορυβώδης υπολογιστής ή ένας κοντινός πομπός μπορούν να δημιουργήσουν αρκετά παράσιτα ώστε να πνίξουν ένα κατά τα άλλα ισχυρό σήμα.
 
-In the app, signal data appears in several places:
+## Πού εμφανίζονται οι πληροφορίες σήματος
 
-- **Node list** — a signal-bars icon, shown only for nodes your node heard directly over LoRa. A node reached through a relay shows its hop count instead, because the SNR your node measured describes the last hop, not the whole path
-- **Node detail** — SNR, RSSI, and the quality word in the **Details** card at the top of the screen
-- **Traceroute** — per-hop signal quality for each relay node
-- **Signal Quality** — historical SNR and RSSI data in the metrics charts
+Στην εφαρμογή, τα δεδομένα σήματος εμφανίζονται σε αρκετά σημεία:
 
-![Node list entry showing a Good signal rating: 12.5 dB SNR, −42 dBm RSSI, and the green signal-strength icon](../../assets/screenshots/nodes_signal_info.png)
+- **Λίστα κόμβων** — εικονίδιο ράβδων σήματος, που εμφανίζεται μόνο για κόμβους που ακούσατε απευθείας μέσω LoRa. Ένας κόμβος που φτάνει μέσω αναμεταδότη εμφανίζει αντί γι' αυτό το πλήθος των αλμάτων του, επειδή το SNR που μέτρησε ο κόμβος σας περιγράφει το τελευταίο άλμα, όχι ολόκληρη τη διαδρομή
+- **Λεπτομέρειες κόμβου** — SNR, RSSI και η λέξη ποιότητας στην κάρτα **Λεπτομέρειες** στο επάνω μέρος της οθόνης
+- **Ανίχνευση διαδρομής** — ποιότητα σήματος ανά άλμα για κάθε κόμβο αναμετάδοσης
+- **Ποιότητα σήματος** — ιστορικά δεδομένα SNR και RSSI στα γραφήματα μετρήσεων
 
-## Related Topics
+![Εγγραφή κόμβου στη λίστα με βαθμολογία σήματος Καλή: SNR 12,5 dB, RSSI −42 dBm, και το πράσινο εικονίδιο ισχύος σήματος](../../assets/screenshots/nodes_signal_info.png)
 
-- [Nodes](nodes) — where signal bars appear in the node list
-- [Node Metrics](node-metrics) — SNR/RSSI history and the per-node signal quality reference
-- [Settings — Radio & User](settings-radio-user) — modem presets and their SNR limits
+## Σχετικά θέματα
+
+- [Κόμβοι](nodes) — πού εμφανίζονται οι ράβδοι σήματος στη λίστα κόμβων
+- [Μετρήσεις κόμβου](node-metrics) — ιστορικό SNR/RSSI και αναφορά ποιότητας σήματος ανά κόμβο
+- [Ρυθμίσεις — Συσκευή & Χρήστης](settings-radio-user) — προεπιλογές μόντεμ και τα όρια SNR τους

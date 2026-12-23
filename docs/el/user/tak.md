@@ -1,6 +1,6 @@
 ---
-title: TAK Integration
-parent: User Guide
+title: Ενσωμάτωση TAK
+parent: Οδηγός χρήστη
 nav_order: 10
 last_updated: 2026-11-15
 description: Interoperate with ATAK and WinTAK — CoT position sharing, TAK roles, and plugin setup.
@@ -10,125 +10,122 @@ aliases:
   - team-awareness-kit
 ---
 
-# TAK Integration
+# Ενσωμάτωση TAK
 
-MT_SW integrates with the Team Awareness Kit (TAK) ecosystem, enabling interoperability between MT_SW nodes and TAK applications like ATAK and WinTAK.
+Το MT_SW ενσωματώνεται στο οικοσύστημα Team Awareness Kit (TAK), επιτρέποντας τη διαλειτουργικότητα ανάμεσα σε κόμβους mesh και εφαρμογές TAK, όπως το ATAK και το WinTAK.
 
-## Overview
+## Επισκόπηση
 
-The TAK module allows MT_SW nodes to:
+Η μονάδα TAK επιτρέπει στους κόμβους mesh να:
+- Μοιράζονται δεδομένα θέσης σε μορφή CoT (Cursor on Target) συμβατή με TAK
+- Εμφανίζονται ως μέλη ομάδας στους χάρτες TAK
+- Λαμβάνουν μηνύματα TAK PLI (Position Location Information)
 
-- Share position data in TAK-compatible CoT (Cursor on Target) format
-- Appear as team members on TAK map displays
-- Receive TAK PLI (Position Location Information) messages
+## Ρύθμιση
 
-## Setup
+### Προαπαιτούμενα
 
-### Prerequisites
+- Εγκατεστημένο ATAK (Android Team Awareness Kit), iTAK ή WinTAK Ο
+- **Ρόλος συσκευής** του κόμβου σας (Ρυθμίσεις συσκευής) ορισμένος σε **TAK** ή **TAK Tracker** — αυτό κάνει τη μονάδα TAK να
+  εμφανίζεται καθόλου στη Διαμόρφωση μονάδων Firmware 2.8.0 ή
+- νεότερο στον κόμβο. Παλαιότερο firmware δέχεται μια εγγραφή διαμόρφωσης TAK και δεν την αποθηκεύει ποτέ,
+  οπότε η εφαρμογή κρύβει την καταχώριση της μονάδας TAK κάτω από αυτή την έκδοση, ακόμη κι όταν ο ρόλος είναι
+  σωστά ορισμένος. Δείτε [Ενημερώσεις firmware](firmware)
 
-- ATAK (Android Team Awareness Kit), iTAK, or WinTAK installed
-- Your node's **Device Role** (Device configuration) set to **TAK** or **TAK Tracker** — this is what makes the
-  TAK module appear in Module configuration at all
-- Firmware 2.8.0 or newer on the node. Earlier firmware accepts a TAK config write and never
-  stores it, so the app hides the TAK module entry below that version even when the role is set
-  correctly. See [Firmware Updates](firmware)
+> ⚠️ **Προειδοποίηση:** Το **παλιό πρόσθετο ATAK** δεν ανήκει πια σε αυτή τη διαδρομή και δεν μπορεί να
+> λειτουργήσει. Γεφύρωνε μέσω του διαδιεργασιακού API AIDL, που καταργήθηκε στην εφαρμογή 2.8.0· η υπηρεσία mesh
+> τρέχει μόνο μέσα στη διεργασία της. Μην το εγκαθιστάτε. Η διαλειτουργικότητα γίνεται μέσω του δικού τοπικού
+> διακομιστή TAK της εφαρμογής μαζί με τον Μετατροπέα mesh σε CoT, και τα δύο περιγράφονται στις επόμενες ενότητες, με το κανονικό ATAK στο ίδιο τηλέφωνο ή το WinTAK στον ίδιο υπολογιστή.
 
-> ⚠️ **Warning:** The old **MT_SW ATAK Plugin** is no longer part of this path and cannot
-> work. It bridged through the cross-process AIDL API, which was removed in app 2.8.0; the mesh
-> service runs in-process only. Do not install it. Interop runs over the app's own local
-> TAK server plus the Mesh to CoT Converter, both described in the following sections, with stock ATAK on the same phone or WinTAK on the same computer.
+### Διαμόρφωση
 
-### Configuration
+Μεταβείτε στο **Ρυθμίσεις → Διαμόρφωση μονάδων → TAK (ATAK)**. Οι ρυθμίσεις της μονάδας είναι η ταυτότητά σας στο TAK — δεν
+υπάρχει εδώ ξεχωριστός διακόπτης ενεργοποίησης, επειδή η ρύθμιση **Ρόλος συσκευής** στη διαμόρφωση συσκευής είναι αυτή που
+ενεργοποιεί το TAK. Ο κόμβος σας μεταδίδει αυτή την ταυτότητα, που εμφανίζεται στους χάρτες TAK.
 
-Navigate to **Settings → Module configuration → TAK (ATAK)**. The module's own settings are your TAK identity —
-there is no separate enable switch here, because the **Device Role** setting in Device configuration is what
-turns TAK on. Your node broadcasts this identity, which appears on TAK maps.
+| Ρύθμιση | Περιγραφή | Προεπιλογή |
+|---------|-------------|---------|
+| Ρόλος | Ο επιχειρησιακός σας ρόλος μέσα στην ομάδα: Μέλος ομάδας, Αρχηγός ομάδας, ΓΕΝ (HQ), Ελεύθερος σκοπευτής, Διασώστης, Εμπρόσθιος παρατηρητής, RTO ή K9 | Προεπιλογή (Μέλος ομάδας) |
+| Ομάδα | Το χρώμα της ομάδας σας στον χάρτη TAK, ένα από τα 14 τυπικά χρώματα ομάδων TAK, όπως Μπλε, Κόκκινο, Κυανό ή Πράσινο | Προεπιλογή (Κυανό) |
 
-| Setting | Περιγραφή                                                                                                                      | Default                                  |
-| ------- | ------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------- |
-| Role    | Your operational role within the team: Team Member, Team Lead, HQ, Sniper, Medic, Forward Observer, RTO, or K9 | Default (Team Member) |
-| Team    | Your team color on the TAK map, one of the 14 standard TAK team colors such as Blue, Red, Cyan, or Green                       | Default (Cyan)        |
+Το όνομα κλήσης σας στο TAK δεν είναι ξεχωριστή ρύθμιση. Το firmware χρησιμοποιεί το μακρύ όνομα του κόμβου σας.
 
-Your TAK callsign isn't a separate setting. The firmware uses your node's long name.
+Τα χρώματα ομάδων είναι τα τυπικά χρώματα TAK, οπότε συντονιστείτε με την ομάδα TAK σας ώστε να χρησιμοποιείτε συνεπείς αναθέσεις ομάδων.
 
-Team colors are the standard TAK team colors, so coordinate with your TAK team to use consistent team assignments.
+### Τοπικός διακομιστής TAK
 
-### Local TAK Server
+Η εφαρμογή μπορεί επίσης να τρέξει έναν **τοπικό διακομιστή TAK**, ώστε το ATAK στο **ίδιο τηλέφωνο**, το WinTAK στον ίδιο υπολογιστή που τρέχει την εφαρμογή για υπολογιστή, ή το ATAK/iTAK στο ίδιο iPhone ή iPad να συνδέονται απευθείας, χωρίς απομακρυσμένο διακομιστή TAK. Ο διακομιστής δένεται μόνο στο localhost (`127.0.0.1:8089`) και χρησιμοποιεί TLS με αμοιβαία πιστοποίηση πιστοποιητικών (mTLS), οπότε δεν είναι προσβάσιμος από άλλες συσκευές του δικτύου.
 
-The app can also run a **local TAK server** so ATAK on the **same phone**, or WinTAK on the same computer running the desktop app, can connect directly without a remote TAK server. The server binds to localhost only (`127.0.0.1:8089`) and uses TLS with mutual certificate authentication (mTLS), so it is not reachable from other devices on the network.
+Ανοίξτε το **Ρυθμίσεις → Για προχωρημένους → Διακομιστής TAK**. Αυτές είναι ρυθμίσεις της εφαρμογής που αποθηκεύονται σε αυτό το τηλέφωνο, γι' αυτό βρίσκονται δίπλα στην **Ενημέρωση firmware** και στον **Πίνακα αποσφαλμάτωσης** και όχι κάτω από τη διαμόρφωση της μονάδας TAK — και γι' αυτό δεν χρειάζονται ούτε ρόλο TAK ούτε firmware 2.8.0. Στο Android 17 και νεότερα, η ενεργοποίηση του διακομιστή ζητά την άδεια τοπικού δικτύου που χρειάζεται για να ανοίξει τη σύνδεσή του, και εξηγεί πρώτα γιατί, αν την έχετε αρνηθεί μία φορά. Αν το Android δεν ξαναρωτήσει, η εφαρμογή απενεργοποιεί ξανά τον διακομιστή και προσφέρει να ανοίξει τις ρυθμίσεις της εφαρμογής:
 
-Open **Settings → Advanced → TAK Server**. These are app settings stored on this phone, which is why they sit next to **Firmware Update** and **Debug Panel** rather than under the TAK module config — and why they need neither a TAK role nor firmware 2.8.0. On Android 17 and newer, turning the server on asks for the local network permission it needs to open its socket, and explains why first if you declined once. If Android will not ask again, the app turns the server back off and offers to open app settings:
+![Ρυθμίσεις τοπικού διακομιστή TAK με διακόπτη ενεργοποίησης και επιλογή εξαγωγής](../../assets/screenshots/tak_server_enabled.png)
 
-![Local TAK Server settings with enable toggle and export option](../../assets/screenshots/tak_server_enabled.png)
+- **Ενεργοποίηση τοπικού διακομιστή TAK** — ξεκινά τον διακομιστή mTLS μόνο για loopback στη θύρα **8089** για συνδέσεις ATAK από την ίδια συσκευή. Ο **Μετατροπέας mesh σε CoT**, το **Κανάλι mesh TAK**, η **Εξαγωγή** και η **Ανανέωση πιστοποιητικών** εμφανίζονται μόνο όσο είναι ενεργός.
+- **Κατάσταση** — κάτω από τον διακόπτη: *Κλειστό*, *Εκκίνηση τοπικού διακομιστή TAK*, *Ακούει στο 127.0.0.1:8089 — αναμονή για ATAK*, το πλήθος των τοπικών συνδέσεων πελάτη, *Ο διακομιστής TAK δεν λειτουργεί*, ή *Δεν ήταν δυνατή η εκκίνηση του διακομιστή TAK. Κλείστε και ανοίξτε τον για νέα προσπάθεια.* Αν ένας πελάτης απορριφθεί επειδή το πιστοποιητικό του δεν ανήκει σε αυτήν την εγκατάσταση, εμφανίζεται προειδοποίηση κάτω από την κατάσταση· εξαγάγετε ξανά το πακέτο δεδομένων και εισάγετέ το στο ATAK.
+- **Μετατροπέας mesh σε CoT** — κλειστός από προεπιλογή. Με τον
+  διακομιστή σε λειτουργία, αυτός δημιουργεί μια επαφή CoT για κάθε κόμβο της βάσης δεδομένων σας, ώστε οι συνηθισμένοι
+  κόμβοι mesh να εμφανίζονται στον χάρτη ATAK ως επαφές. **Αυτό αντικατέστησε την ορατότητα κόμβων του παλιού
+  πρόσθετου** — χωρίς αυτόν, εμφανίζονται μόνο κόμβοι με ρόλο TAK. Όταν ο συνδεδεμένος κόμβος τρέχει firmware
+  παλαιότερο από 2.8.0 και ο διακόπτης είναι ενεργός, μια ειδοποίηση κάτω από αυτόν λέει ότι στο ATAK γεφυρώνονται μόνο η θέση και τα
+  μηνύματα συνομιλίας.
+- **Κανάλι mesh TAK** — επιλέγει ποιο κανάλι mesh χρησιμοποιεί η εξερχόμενη κίνηση TAK (προεπιλογή: το κύριο κανάλι, δείκτης 0). Η εισερχόμενη κίνηση TAK γίνεται δεκτή από οποιοδήποτε κανάλι. Ταιριάζει με την αντίστοιχη ρύθμιση στο iOS και στο παλιό πρόσθετο ATAK.
+- **Εξαγωγή πακέτου δεδομένων TAK** — δημιουργεί ένα πακέτο δεδομένων `.zip` που μπορεί να εισάγει το ATAK για να συνδεθεί σε αυτόν τον διακομιστή. Το εικονίδιο κοινοποίησης στη γραμμή εργαλείων κάνει το ίδιο. Τα πιστοποιητικά στο πακέτο είναι μοναδικά για αυτή την εγκατάσταση.
+- **Ανανέωση πιστοποιητικών** — εκδίδει νέα ταυτότητα διακομιστή και πελάτη μετά από επιβεβαίωση. Κάθε πακέτο που έχετε εξάγει πριν σταματά να λειτουργεί, οπότε εξάγετέ το ξανά και εισάγετέ το ξανά στο ATAK.
+## Ρόλοι TAK
 
-- **Enable Local TAK Server** — starts the loopback-only mTLS server on port **8089** for ATAK connections from the same device. **Mesh to CoT Converter**, **TAK Mesh Channel**, **Export** and **Regenerate Certificates** appear only while it is on.
-- **Status** — under the toggle: _Off_, _Starting TAK Server_, _Listening on 127.0.0.1:8089 — waiting for ATAK_, the count of local client connections, _TAK Server is not running_, or _Unable to start TAK Server. Turn it off and on to retry._ If a client is turned away because its certificate does not belong to this install, a warning appears under the status; export the data package again and import it in ATAK.
-- **Mesh to CoT Converter** — off by default. With the server
-  running, this synthesizes a CoT contact for every node in your node database, so ordinary
-  MT_SW nodes appear on the ATAK map as contacts. **This is what replaced the old plugin's
-  node visibility** — without it, only TAK-role nodes show up. When the connected node runs
-  firmware older than 2.8.0 and the switch is on, a notice under it says that only location and chat messages
-  bridge to ATAK.
-- **TAK Mesh Channel** — selects which MT_SW channel outgoing TAK traffic is sent on (default: the primary channel, index 0). Incoming TAK traffic is accepted from any channel. Matches the equivalent setting on iOS and in the legacy ATAK plugin.
-- **Export TAK Data Package** — generates a `.zip` data package that ATAK can import to connect to this server. The share icon in the top bar does the same. The certificates in the package are unique to this install.
-- **Regenerate Certificates** — issues a new server and client identity after you confirm. Every package you exported before stops working, so export it again and re-import it in ATAK.
+Οι κόμβοι με ρυθμισμένους ρόλους σχετικούς με το TAK συμπεριφέρονται διαφορετικά από τους τυπικούς πελάτες:
 
-## TAK Roles
+| Ρόλος | Περιγραφή |
+|------|-------------|
+| **TAK** | Για κόμβο συζευγμένο με συσκευή ATAK. Απενεργοποιεί πολλές συνηθισμένες μεταδόσεις, για να προτιμάται η ροή πακέτων CoT. |
+| **TAK Tracker** | Μεταδίδει αυτόματα PLI TAK, στο διάστημα που ορίζει η ρύθμιση θέσης, και απενεργοποιεί πολλές συνηθισμένες μεταδόσεις. Ταιριάζει σε μη επιτηρούμενους φάρους θέσης, όπως οχήματα και εξοπλισμός. |
 
-Nodes configured with TAK-related roles behave differently from standard clients:
+> 💡 **Συμβουλή:** Χρησιμοποιήστε το **TAK Tracker** για συσκευές που χρειάζεται μόνο να αναφέρουν τη θέση τους (π.χ. κόμβος τοποθετημένος σε όχημα). Χρησιμοποιήστε το **TAK** για συσκευές όπου οι χρήστες συμμετέχουν ενεργά σε επιχειρήσεις TAK.
 
-| Role            | Περιγραφή                                                                                                                                                                                                                         |
-| --------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **TAK**         | For a node paired with an ATAK device. Turns off many routine broadcasts to favor the CoT packet stream.                                                                                          |
-| **TAK Tracker** | Broadcasts TAK PLI automatically, at the interval set by the position configuration, and turns off many routine broadcasts. Suited to unattended position beacons such as vehicles and equipment. |
+### Μορφή CoT (Cursor on Target)
 
-> 💡 **Tip:** Use **TAK Tracker** for devices that only need to report position (e.g., a node mounted in a vehicle). Use **TAK** for devices where users actively participate in TAK operations.
+Τα μηνύματα TAK χρησιμοποιούν τη μορφή XML Cursor on Target — ένα στρατιωτικό πρότυπο για την κοινοποίηση δεδομένων επίγνωσης της κατάστασης. Το MT_SW μετατρέπει τα εσωτερικά του μηνύματα protobuf στη μορφή CoT όταν γεφυρώνει προς συστήματα TAK, οπότε δεν χρειάζεται χειροκίνητη μετατροπή μορφής.
 
-### CoT (Cursor on Target) Format
+## Μορφή μετάδοσης (V1 / V2)
 
-TAK messages use the Cursor on Target XML format — a military standard for sharing situational awareness data. MT_SW converts its internal protobuf messages to CoT format when bridging to TAK systems, so no manual format conversion is needed.
+Το MT_SW υποστηρίζει δύο μορφές μετάδοσης TAK, που επιλέγονται αυτόματα με βάση το firmware του συνδεδεμένου κόμβου — δεν χρειάζεται χειροκίνητη ρύθμιση:
 
-## Wire Format (V1 / V2)
+| Μορφή | Συμβατότητα | Χαρακτηριστικά |
+|--------|--------------|----------|
+| V1 (παλαιά) | Firmware 2.7.x και παλαιότερα | Απλή κωδικοποίηση protobuf στη θύρα 72. Υποστηρίζει μόνο κοινοποίηση θέσης (PLI) και συνομιλία (GeoChat)· σχήματα, σημεία, διαδρομές και άλλα τυπικά συμβάντα CoT απορρίπτονται |
+| V2 (τρέχουσα) | Firmware 2.8.0+ | Συμπαγής κωδικοποίηση συμπιεσμένη με zstd στη θύρα 78. Προσθέτει σχήματα, σημεία, διαδρομές, αεροσκάφη, casevac, έκτακτη ανάγκη και τύπους εργασίας CoT πάνω σε όλα όσα υποστηρίζει το V1 |
 
-MT_SW supports two TAK wire formats, chosen automatically based on the connected node's firmware — no manual configuration needed:
+Ένας κόμβος εξακολουθεί να αναμεταδίδει πακέτα V1 παλαιότερων κόμβων ακόμη κι όταν ο ίδιος τρέχει V2, οπότε τα mesh με μικτά firmware συνεχίζουν να λειτουργούν.
 
-| Format                          | Compatibility                                            | Features                                                                                                                                                                                                           |
-| ------------------------------- | -------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| V1 (Legacy)  | Firmware 2.7.x and older | Bare protobuf encoding on port 72. Supports position sharing (PLI) and chat (GeoChat) only — shapes, markers, routes, and other typed CoT events are dropped |
-| V2 (Current) | Firmware 2.8.0+          | Compact, zstd-compressed encoding on port 78. Adds shapes, markers, routes, aircraft, casevac, emergency, and task CoT types on top of everything V1 supports                                      |
+## Χρήση με το ATAK
 
-A node still relays legacy V1 packets from older nodes even while running V2 itself, so mixed-firmware meshes keep working.
+Μόλις γίνει η ρύθμιση:
+- Οι κόμβοι mesh εμφανίζονται ως σημεία στον χάρτη ATAK με ετικέτες ονόματος κλήσης
+- Τα μηνύματα συνομιλίας μπορούν να γεφυρώνονται ανάμεσα στα δίκτυα mesh και TAK
+- Οι ενημερώσεις θέσης ρέουν αμφίδρομα ανάμεσα στο MT_SW και στο TAK
+- Οι κόμβοι TAK Tracker μεταδίδουν PLI αυτόματα — οι θέσεις τους εμφανίζονται στους χάρτες ATAK χωρίς καμία ρύθμιση στην πλευρά του ATAK
+- Στο Android, οι διαδρομές που λαμβάνονται από το mesh αποθηκεύονται επίσης ως πακέτο δεδομένων (`.zip`) στα **Λήψεις**· εισάγετέ το στο ATAK για να προσθέσετε τη διαδρομή. Μια ενημέρωση της ίδιας διαδρομής αντικαθιστά το αρχείο της αντί να προσθέσει αντίγραφο. Μετά την επανεγκατάσταση της εφαρμογής, η πρώτη ενημέρωση μιας διαδρομής αποθηκεύει ένα αντίγραφο με άλλο όνομα, και οι επόμενες ενημερώσεις το αντικαθιστούν. Στο Android 9 και παλαιότερα, το αρχείο πηγαίνει αντί γι' αυτό στον φάκελο της εφαρμογής κάτω από το `Android/data`. Η εφαρμογή για υπολογιστή δεν αποθηκεύει αρχεία διαδρομών
 
-## Usage with ATAK
+> ℹ️ **Σημείωση:** Η ενσωμάτωση TAK απαιτεί συγκεκριμένους ρόλους κόμβων. Οι τυπικοί κόμβοι πελάτες δεν συμμετέχουν αυτόματα σε επιχειρήσεις TAK — αν και, με ενεργό τον **Μετατροπέα mesh σε CoT**, εμφανίζονται και πάλι στον χάρτη ATAK ως επαφές.
 
-Once configured:
+## Αντιμετώπιση προβλημάτων
 
-- MT_SW nodes appear as markers on the ATAK map with callsign labels
-- Chat messages can bridge between mesh and TAK networks
-- Position updates flow bidirectionally between MT_SW and TAK
-- TAK Tracker nodes broadcast PLI automatically — their positions appear on ATAK maps without any ATAK-side configuration
-- On Android, routes received from the mesh are also saved as a data package (`.zip`) in **Downloads**; import it in ATAK to add the route. An update to the same route overwrites its file rather than adding a copy. After the app is reinstalled, the first update to a route saves one renamed copy, and later updates overwrite that. On Android 9 and older the file goes to the app's own folder under `Android/data` instead. The desktop app doesn't save route files
+| Πρόβλημα | Αιτία | Λύση |
+|---------|-------|---------|
+| Ο κόμβος δεν εμφανίζεται στον χάρτη ATAK | Λάθος ρύθμιση Ρόλου συσκευής, ή Μετατροπέας mesh σε CoT κλειστός | Ορίστε τον **Ρόλο συσκευής** του κόμβου σε TAK ή TAK Tracker. Για να εμφανίζονται συνηθισμένοι κόμβοι (χωρίς ρόλο TAK), ενεργοποιήστε επίσης τον **Μετατροπέα mesh σε CoT** στο **Ρυθμίσεις → Για προχωρημένους → Διακομιστής TAK** |
+| Οι ενημερώσεις θέσης είναι παλιές | Η λήψη GPS χάθηκε ή το διάστημα είναι πολύ μεγάλο | Ελέγξτε την κατάσταση GPS· μειώστε το διάστημα μετάδοσης θέσης στη Διαμόρφωση θέσης |
+| Το ATAK δείχνει «αποσυνδεδεμένο» | Ο τοπικός διακομιστής TAK είναι κλειστός, ή το ATAK δείχνει αλλού | Ελέγξτε ότι το **Ενεργοποίηση τοπικού διακομιστή TAK** είναι ενεργό, και ότι το ATAK συνδέεται στο `127.0.0.1:8089` — αν δεν είστε σίγουροι, εισάγετε ξανά το εξαγμένο πακέτο δεδομένων |
+| Σχήματα, σημεία ή διαδρομές δεν γεφυρώνονται | Ο κόμβος αποστολής είναι στο παλαιό V1 (firmware 2.7.x ή παλαιότερο) | Ενημερώστε το firmware του κόμβου αποστολής σε 2.8.0+ για τη μορφή V2 |
+| Τα δεδομένα CoT δεν ρέουν | Ασυμφωνία καναλιού | Όλοι οι κόμβοι TAK πρέπει να είναι στο ίδιο κανάλι με ταιριαστή κρυπτογράφηση |
 
-> ℹ️ **Note:** TAK integration requires specific node roles. Standard client nodes don't automatically participate in TAK operations — though with **Mesh to CoT Converter** enabled they still appear on the ATAK map as contacts.
+## Θέματα ασφάλειας
 
-## Troubleshooting
+> 🔒 **Ιδιωτικότητα:** Τα δεδομένα TAK μοιράζονται τη θέση σας και τα στοιχεία του ονόματος κλήσης σας. Η μονάδα TAK
+> σέβεται την ίδια κρυπτογράφηση καναλιού με τα υπόλοιπα μηνύματα mesh — σε ευαίσθητα περιβάλλοντα,
+> χρησιμοποιήστε κανάλι με μη προεπιλεγμένο κλειδί.
 
-| Problem                                 | Cause                                                                                                     | Solution                                                                                                                                                                                                               |
-| --------------------------------------- | --------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Node doesn't appear on ATAK map         | Wrong Device Role setting, or Mesh to CoT Converter off                                                   | Set the node's **Device Role** to TAK or TAK Tracker. For ordinary (non-TAK-role) nodes to appear, also enable **Mesh to CoT Converter** under **Settings → Advanced → TAK Server** |
-| Position updates are stale              | GPS fix lost or interval too long                                                                         | Check GPS status; reduce position broadcast interval in Position Config                                                                                                                                                |
-| ATAK shows "disconnected"               | The local TAK server is off, or ATAK is pointed elsewhere                                                 | Check **Enable Local TAK Server** is on, and that ATAK is connecting to `127.0.0.1:8089` — re-import the exported data package if unsure                                                                               |
-| Shapes, markers, or routes not bridging | Sending node is on legacy V1 (firmware 2.7.x or older) | Update the sending node's firmware to 2.8.0+ for V2 wire format                                                                                                                        |
-| CoT data not flowing                    | Channel mismatch                                                                                          | All TAK nodes must be on the same channel with matching encryption                                                                                                                                                     |
+## Σχετικά θέματα
 
-## Security Considerations
-
-> 🔒 **Privacy:** TAK data shares your position and callsign information. The TAK module respects
-> the same channel encryption as other MT_SW messages — in sensitive environments, use a
-> channel with a non-default key.
-
-## Related Topics
-
-- [Settings — Modules & Admin](settings-module-admin) — TAK module configuration
-- [Nodes](nodes) — TAK and TAK Tracker roles in the node list
-- [Map & Waypoints](map-and-waypoints) — node positions on the map
+- [Ρυθμίσεις — Μονάδες & Διαχείριση](settings-module-admin) — διαμόρφωση της μονάδας TAK
+- [Κόμβοι](nodes) — οι ρόλοι TAK και TAK Tracker στη λίστα κόμβων
+- [Χάρτης και σημεία αναφοράς](map-and-waypoints) — θέσεις κόμβων στον χάρτη

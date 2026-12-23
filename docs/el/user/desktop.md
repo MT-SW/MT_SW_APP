@@ -1,6 +1,6 @@
 ---
-title: Desktop App
-parent: User Guide
+title: Εφαρμογή για υπολογιστή
+parent: Οδηγός χρήστη
 nav_order: 14
 last_updated: 2026-12-22
 description: Install and use the MT_SW Desktop app on Linux, macOS, and Windows — connections, feature parity, and keyboard shortcuts.
@@ -12,124 +12,124 @@ aliases:
   - jvm
 ---
 
-# Desktop App
+# Εφαρμογή για υπολογιστή
 
-This page covers installing the MT_SW desktop app, connecting a node, and how it differs from Android. The desktop app shares its core codebase with Android via Kotlin Multiplatform, so most features work identically across Linux, macOS, and Windows.
+Αυτή η σελίδα καλύπτει την εγκατάσταση της εφαρμογής MT_SW για υπολογιστή, τη σύνδεση ενός κόμβου και το πώς διαφέρει από το Android. Η εφαρμογή για υπολογιστή μοιράζεται τη βασική της βάση κώδικα με το Android μέσω Kotlin Multiplatform, οπότε οι περισσότερες λειτουργίες δουλεύουν πανομοιότυπα σε Linux, macOS και Windows.
 
-## Installation
+## Εγκατάσταση
 
 ### Linux
 
-- Download the `.deb`, `.rpm`, or `.AppImage` package from the [releases page](https://github.com/meshtastic/Meshtastic-Android/releases). Each comes in an x86_64 and an arm64 (aarch64) build.
-- The `.deb` recommends the `fonts-noto-color-emoji` package. Emoji are drawn from the system's fonts, so on a minimal desktop without a color emoji font, such as Raspberry Pi OS, install it or emoji show as boxes. The `.rpm` and `.AppImage` carry no such recommendation.
-- The AppImage carries its own update information, so AppImageUpdate and other zsync-based updaters can update it in place to the latest production release.
-- Or install from Flathub: `flatpak install flathub org.meshtastic.MeshtasticDesktop`
-- Or build from source using `./kotlin run -m desktopApp`
+- Κατεβάστε το πακέτο `.deb`, `.rpm` ή `.AppImage` από τη [σελίδα κυκλοφοριών](https://github.com/meshtastic/Meshtastic-Android/releases). Το καθένα έρχεται σε έκδοση x86_64 και arm64 (aarch64).
+- Το `.deb` προτείνει το πακέτο `fonts-noto-color-emoji`. Τα emoji σχεδιάζονται από τις γραμματοσειρές του συστήματος, οπότε σε ελάχιστη επιφάνεια εργασίας χωρίς γραμματοσειρά έγχρωμων emoji, όπως το Raspberry Pi OS, εγκαταστήστε το αλλιώς τα emoji εμφανίζονται ως τετράγωνα. Τα `.rpm` και `.AppImage` δεν έχουν τέτοια πρόταση.
+- Το AppImage έχει δικές του πληροφορίες ενημέρωσης, οπότε το AppImageUpdate και άλλα ενημερωτικά προγράμματα βασισμένα σε zsync μπορούν να το ενημερώσουν στη θέση του στη νεότερη κυκλοφορία παραγωγής.
+- Ή εγκαταστήστε από το Flathub: `flatpak install flathub org.meshtastic.MeshtasticDesktop`
+- Ή κάντε μεταγλώττιση από τον πηγαίο κώδικα με `./kotlin run -m desktopApp`
 
 ### macOS
 
-- Download the `.dmg` package from the [releases page](https://github.com/meshtastic/Meshtastic-Android/releases). It is built for Apple silicon only.
-- Or build from source
+- Κατεβάστε το πακέτο `.dmg` από τη [σελίδα κυκλοφοριών](https://github.com/meshtastic/Meshtastic-Android/releases). Είναι φτιαγμένο μόνο για Apple silicon.
+- Ή κάντε μεταγλώττιση από τον πηγαίο κώδικα
 
 ### Windows
 
-- Download the `.msi` or `.exe` installer from the [releases page](https://github.com/meshtastic/Meshtastic-Android/releases). Both are x64 builds.
-- Or build from source
+- Κατεβάστε τον εγκαταστάτη `.msi` ή `.exe` από τη [σελίδα κυκλοφοριών](https://github.com/meshtastic/Meshtastic-Android/releases). Και οι δύο είναι εκδόσεις x64.
+- Ή κάντε μεταγλώττιση από τον πηγαίο κώδικα
 
-## Connecting your node
+## Σύνδεση του κόμβου σας
 
-All three transports live on the **Connect** tab, the same as on Android. Pick one with the transport selector. See [Connections](connections) for the full walkthrough.
+Και οι τρεις μεταφορές βρίσκονται στην καρτέλα **Σύνδεση**, όπως και στο Android. Επιλέξτε μία με τον επιλογέα μεταφοράς. Δείτε τις [Συνδέσεις](connections) για την πλήρη περιγραφή.
 
-### USB Serial (Primary)
+### Σειριακή USB (κύρια)
 
-The most reliable connection method on desktop:
+Η πιο αξιόπιστη μέθοδος σύνδεσης στον υπολογιστή:
 
-Connect your node by USB, select **USB** in the transport selector, and click the node's serial port in the list. The list refreshes on its own as ports appear and disappear.
+Συνδέστε τον κόμβο σας με USB, επιλέξτε **USB** στον επιλογέα μεταφοράς και πατήστε τη σειριακή θύρα του κόμβου στη λίστα. Η λίστα ανανεώνεται μόνη της καθώς εμφανίζονται και εξαφανίζονται θύρες.
 
 ### TCP/IP
 
-For network-connected nodes, select **Network** in the transport selector, then either:
+Για κόμβους συνδεδεμένους στο δίκτυο, επιλέξτε **Δίκτυο** στον επιλογέα μεταφοράς, και μετά:
 
-1. Turn on **Scan for network devices** and click a node the scan finds, or
-2. Click **Add device manually…** and enter the node's IP address or hostname and port (default: `4403`).
+1. Ενεργοποιήστε το **Αναζήτηση συσκευών δικτύου** και πατήστε έναν κόμβο που βρίσκει η αναζήτηση, ή
+2. Πατήστε **Προσθήκη συσκευής χειροκίνητα…** και εισαγάγετε τη διεύθυνση IP ή το όνομα υπολογιστή και τη θύρα του κόμβου (προεπιλογή: `4403`).
 
 ### Bluetooth (BLE)
 
-Bluetooth Low Energy is supported on desktop via the [Kable](https://github.com/JuulLabs/kable) library:
+Το Bluetooth Low Energy υποστηρίζεται στον υπολογιστή μέσω της βιβλιοθήκης [Kable](https://github.com/JuulLabs/kable):
 
-1. Ensure your system has a Bluetooth adapter, and select **Bluetooth** in the transport selector.
-2. Click **Scan for Bluetooth devices**, then select your node from the list.
+1. Βεβαιωθείτε ότι το σύστημα έχει προσαρμογέα Bluetooth, και επιλέξτε **Bluetooth** στον επιλογέα μεταφοράς.
+2. Πατήστε **Αναζήτηση συσκευών Bluetooth**, και μετά επιλέξτε τον κόμβο σας από τη λίστα.
 
-## Feature Parity
+## Ισοδυναμία λειτουργιών
 
-| Feature                                               | Android | Desktop | Notes                                                                                                                                                                                                                                           |
-| ----------------------------------------------------- | ------- | ------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Messaging                                             | ✓       | ✓       | Full parity                                                                                                                                                                                                                                     |
-| Node List                                             | ✓       | ✓       | Full parity                                                                                                                                                                                                                                     |
-| Χάρτης                                                | ✓       | ✓       | Interactive MapLibre map, with base map and overlay pickers and custom tile sources. Offline terrain (hillshade and contours) can be downloaded; offline base-map packs and local `.mbtiles` archives cannot |
-| Map layers (`.kml`/`.kmz`/GeoJSON) | ✓       | ✓       | Same layer store and sheet as Android; imported files draw on the desktop map                                                                                                                                                                   |
-| Site Planner                                          | ✓       | ✓       | Computes the coverage estimate in the app and adds it to the map as a layer, as on Android                                                                                                                                                      |
-| Ρυθμίσεις                                             | ✓       | ✓       | Full parity                                                                                                                                                                                                                                     |
-| Bluetooth (BLE)                    | ✓       | ✓       | Via Kable on desktop                                                                                                                                                                                                                            |
-| Firmware Update                                       | ✓       | ✓       | In-app USB, BLE, and Wi-Fi (ESP32) update work the same as Android. The USB maintenance flow — nRF52/RP2040 factory erase and bootloader upgrade — is Android-only                                           |
-| Notifications                                         | ✓       | ✓       | Native OS notifications                                                                                                                                                                                                                         |
-| Widgets                                               | ✓       | ✗       | Android-only                                                                                                                                                                                                                                    |
-| AI Assistant (Chirpy)              | ✓\*     | ✗       | Google flavor Android only                                                                                                                                                                                                                      |
-| App Functions (system AI)          | ✓†      | ✗       | Google flavor Android only                                                                                                                                                                                                                      |
+| Λειτουργία | Android | Υπολογιστής | Σημειώσεις |
+|---------|---------|---------|-------|
+| Μηνύματα | ✓ | ✓ | Πλήρης ισοδυναμία |
+| Λίστα κόμβων | ✓ | ✓ | Πλήρης ισοδυναμία |
+| Χάρτης | ✓ | ✓ | Διαδραστικός χάρτης MapLibre, με επιλογείς βασικού χάρτη και επικαλύψεων και προσαρμοσμένες πηγές πλακιδίων. Το ανάγλυφο εκτός σύνδεσης (σκίαση και ισοϋψείς) μπορεί να κατέβει· τα πακέτα βασικού χάρτη εκτός σύνδεσης και τα τοπικά αρχεία `.mbtiles` δεν μπορούν |
+| Επίπεδα χάρτη (`.kml`/`.kmz`/GeoJSON) | ✓ | ✓ | Ίδια αποθήκη επιπέδων και φύλλο με το Android· τα εισαγόμενα αρχεία σχεδιάζονται στον χάρτη του υπολογιστή |
+| Σχεδιαστής κάλυψης | ✓ | ✓ | Υπολογίζει την εκτίμηση κάλυψης μέσα στην εφαρμογή και την προσθέτει στον χάρτη ως επίπεδο, όπως στο Android |
+| Ρυθμίσεις | ✓ | ✓ | Πλήρης ισοδυναμία |
+| Bluetooth (BLE) | ✓ | ✓ | Μέσω Kable στον υπολογιστή |
+| Ενημέρωση υλικολογισμικού | ✓ | ✓ | Η ενημέρωση μέσα στην εφαρμογή μέσω USB, BLE και Wi-Fi (ESP32) λειτουργεί όπως στο Android. Η ροή συντήρησης USB — σβήσιμο εργοστασιακών ρυθμίσεων nRF52/RP2040 και αναβάθμιση bootloader — είναι μόνο για Android |
+| Ειδοποιήσεις | ✓ | ✓ | Εγγενείς ειδοποιήσεις λειτουργικού συστήματος |
+| Widgets | ✓ | ✗ | Μόνο Android |
+| Βοηθός τεχνητής νοημοσύνης (Chirpy) | ✓* | ✗ | Μόνο Android έκδοση Google |
+| Λειτουργίες εφαρμογής (AI συστήματος) | ✓† | ✗ | Μόνο Android έκδοση Google |
 
-\*Chirpy AI requires Android 14+ on Google flavor builds with supported hardware.
+*Το Chirpy AI απαιτεί Android 14+ στις εκδόσεις Google με υποστηριζόμενο υλικό.
 
-†App Functions exposes app actions to the Android system AI on Google flavor builds. See [App Functions](app-functions).
+†Οι Λειτουργίες εφαρμογής εκθέτουν ενέργειες της εφαρμογής στην τεχνητή νοημοσύνη του συστήματος Android στις εκδόσεις Google. Δείτε [Λειτουργίες εφαρμογής](app-functions).
 
-## UI Differences
+## Διαφορές στη διεπαφή
 
-The desktop app uses the same Compose Multiplatform UI with adaptations for larger screens and desktop interaction.
+Η εφαρμογή για υπολογιστή χρησιμοποιεί την ίδια διεπαφή Compose Multiplatform, με προσαρμογές για μεγαλύτερες οθόνες και αλληλεπίδραση με υπολογιστή.
 
-### Keyboard Shortcuts
+### Συντομεύσεις πληκτρολογίου
 
-Shortcuts use **⌘** (Command) on macOS and **Ctrl** on Windows and Linux. (The Super / Windows key is not bound.)
+Οι συντομεύσεις χρησιμοποιούν το **⌘** (Command) στο macOS και το **Ctrl** στα Windows και στο Linux. (Το πλήκτρο Super / Windows δεν έχει αντιστοιχιστεί.)
 
-| Shortcut     | Action                 |
-| ------------ | ---------------------- |
-| **⌘/Ctrl+Q** | Quit the app           |
-| **⌘/Ctrl+,** | Open Settings          |
-| **⌘/Ctrl+1** | Switch to Messages tab |
-| **⌘/Ctrl+2** | Switch to Nodes tab    |
-| **⌘/Ctrl+3** | Switch to Map tab      |
-| **⌘/Ctrl+4** | Switch to Connect tab  |
-| **⌘/Ctrl+/** | Open About             |
+| Συντόμευση | Ενέργεια |
+|----------|--------|
+| **⌘/Ctrl+Q** | Έξοδος από την εφαρμογή |
+| **⌘/Ctrl+,** | Άνοιγμα Ρυθμίσεων |
+| **⌘/Ctrl+1** | Μετάβαση στην καρτέλα Μηνύματα |
+| **⌘/Ctrl+2** | Μετάβαση στην καρτέλα Κόμβοι |
+| **⌘/Ctrl+3** | Μετάβαση στην καρτέλα Χάρτης |
+| **⌘/Ctrl+4** | Μετάβαση στην καρτέλα Σύνδεση |
+| **⌘/Ctrl+/** | Άνοιγμα Σχετικά με |
 
-### Window & System Tray
+### Παράθυρο και δίσκος συστήματος
 
-- **Window resizing** — responsive layout adapts to window dimensions
-- **System tray** — closing the window minimizes to the system tray for background mesh operation, provided the tray icon can be clicked to bring the window back. On Linux that needs a desktop environment with a StatusNotifierItem tray. Where there is no such tray, closing quits the app instead
-- **Tray menu** — right-click the tray icon for **Show MT_SW** or **Quit**. While a node is connected, the menu also shows its name, unread messages and battery level
-- **Unread count** — on macOS, the Dock icon shows how many messages are unread
-- **More windows** — **Window → Open Map in New Window** opens the map in a window of its own, and **Open in panel** at the top of a conversation or a node's details does the same for that screen
-- **Pinned boards** — **Window → Pin board** pins **Telemetry**, **Node Tracker** or **Trace Route** as a small window that stays on top of other apps. Buttons along its top turn **Always on top** off, step the opacity down to 40%, and close it
-- **Remembered layout** — windows and boards that are open when you quit come back where they were at the next start
-- **Sleep** — the computer stays awake during a firmware update, and during a mesh discovery scan that is set to keep the device awake, for as long as the scan screen stays open
-- **Mouse interaction** — hover states and standard desktop navigation
+- **Αλλαγή μεγέθους παραθύρου** — η προσαρμοζόμενη διάταξη προσαρμόζεται στις διαστάσεις του παραθύρου
+- **Δίσκος συστήματος** — το κλείσιμο του παραθύρου το ελαχιστοποιεί στον δίσκο συστήματος, για λειτουργία του mesh στο παρασκήνιο, εφόσον το εικονίδιο του δίσκου μπορεί να πατηθεί για να επανέλθει το παράθυρο. Στο Linux αυτό χρειάζεται περιβάλλον εργασίας με δίσκο StatusNotifierItem. Όπου δεν υπάρχει τέτοιος δίσκος, το κλείσιμο βγάζει την εφαρμογή εντελώς
+- **Μενού δίσκου** — δεξί κλικ στο εικονίδιο του δίσκου για **Εμφάνιση MT_SW** ή **Έξοδος**. Όσο ένας κόμβος είναι συνδεδεμένος, το μενού δείχνει επίσης το όνομά του, τα αδιάβαστα μηνύματα και το επίπεδο μπαταρίας
+- **Μέτρηση αδιάβαστων** — στο macOS, το εικονίδιο στο Dock δείχνει πόσα μηνύματα είναι αδιάβαστα
+- **Περισσότερα παράθυρα** — **Παράθυρο → Άνοιγμα χάρτη σε νέο παράθυρο** ανοίγει τον χάρτη σε δικό του παράθυρο, και το **Άνοιγμα σε πίνακα** στην κορυφή μιας συνομιλίας ή των λεπτομερειών ενός κόμβου κάνει το ίδιο για εκείνη την οθόνη
+- **Καρφιτσωμένοι πίνακες** — το **Παράθυρο → Καρφίτσωμα πίνακα** καρφιτσώνει την **Τηλεμετρία**, τον **Παρακολούθηση κόμβου** ή τη **Διαδρομή ανίχνευσης** ως μικρό παράθυρο που μένει πάνω από άλλες εφαρμογές. Τα κουμπιά στην επάνω πλευρά του το κάνουν να παύσει να είναι **πάντα στο προσκήνιο**, μειώνουν τη διαφάνεια στο 40%, και το κλείνουν
+- **Θυμάται τη διάταξη** — τα παράθυρα και οι πίνακες που είναι ανοιχτοί όταν βγαίνετε επανεμφανίζονται στις ίδιες θέσεις στην επόμενη εκκίνηση
+- **Αδράνεια** — ο υπολογιστής μένει ξύπνιος κατά την ενημέρωση υλικολογισμικού, και κατά τη διάρκεια σάρωσης ανακάλυψης mesh που έχει ρυθμιστεί να κρατά τη συσκευή ξύπνια, όσο μένει ανοιχτή η οθόνη της σάρωσης
+- **Αλληλεπίδραση με ποντίκι** — καταστάσεις αιώρησης και τυπική πλοήγηση υπολογιστή
 
-### Notification Preferences
+### Προτιμήσεις ειδοποιήσεων
 
-The desktop app provides in-app toggles for controlling which notifications are shown. Find them in the **App Notifications** section of the Settings screen: **Direct message notifications**, **New node notifications**, **Low battery notifications**, **Reaction notifications**, and **Waypoint notifications**.
+Η εφαρμογή για υπολογιστή έχει διακόπτες μέσα στην εφαρμογή για τον έλεγχο των ειδοποιήσεων που εμφανίζονται. Βρίσκονται στην ενότητα **Ειδοποιήσεις εφαρμογής** της οθόνης Ρυθμίσεων: **Ειδοποιήσεις άμεσων μηνυμάτων**, **Ειδοποιήσεις νέων κόμβων**, **Ειδοποιήσεις χαμηλής μπαταρίας**, **Ειδοποιήσεις αντιδράσεων**, **Ειδοποιήσεις σημείων πορείας**, **Φύλακας κόμβου (ένας κόμβος είναι σιωπηλός)**, **Ειδοποιήσεις συναγερμού** (μηνύματα με το κουδούνι), **Ανακοινώσεις από τη συσκευή** και **Ειδοποιήσεις ενημέρωσης**.
 
-## Built-in Documentation Browser
+## Ενσωματωμένο πρόγραμμα περιήγησης τεκμηρίωσης
 
-The desktop app includes a built-in documentation browser for quick access to help content without leaving the app.
+Η εφαρμογή για υπολογιστή έχει ενσωματωμένο πρόγραμμα περιήγησης τεκμηρίωσης για γρήγορη πρόσβαση σε βοήθεια χωρίς να φύγετε από την εφαρμογή.
 
-![Docs browser with table of contents](../../assets/screenshots/docs-browser_toc.png)
+![Πρόγραμμα περιήγησης τεκμηρίωσης με πίνακα περιεχομένων](../../assets/screenshots/docs-browser_toc.png)
 
-The browser searches page titles and keywords across all documentation:
+Το πρόγραμμα περιήγησης αναζητά σε τίτλους σελίδων και λέξεις-κλειδιά σε όλη την τεκμηρίωση:
 
-![Searching the docs browser](../../assets/screenshots/docs-browser_search.png)
+![Αναζήτηση στο πρόγραμμα περιήγησης τεκμηρίωσης](../../assets/screenshots/docs-browser_search.png)
 
-Individual doc pages render with full formatting:
+Οι μεμονωμένες σελίδες τεκμηρίωσης εμφανίζονται με πλήρη μορφοποίηση:
 
-![A documentation page](../../assets/screenshots/docs-browser_page.png)
+![Σελίδα τεκμηρίωσης](../../assets/screenshots/docs-browser_page.png)
 
-## Building from Source
+## Μεταγλώττιση από τον πηγαίο κώδικα
 
 ```shell
 git clone https://github.com/meshtastic/Meshtastic-Android.git
@@ -137,25 +137,24 @@ cd Meshtastic-Android
 ./kotlin run -m desktopApp
 ```
 
-Requirements:
+Απαιτήσεις:
+- Δεν χρειάζεται εγκατάσταση JDK: το περιτύλιγμα `./kotlin` κατεβάζει το Kotlin Toolchain και παρέχει το δικό του JDK
+- Δεν χρειάζεται Android SDK για μεταγλωττίσεις μόνο για υπολογιστή
 
-- Nothing to install for the JDK: the `./kotlin` wrapper downloads the Kotlin Toolchain and provisions its own JDK
-- No Android SDK required for desktop-only builds
+## Γνωστοί περιορισμοί
 
-## Known Limitations
+- Τα κατεβάσματα βασικού χάρτη εκτός σύνδεσης και τα τοπικά αρχεία `.mbtiles` δεν είναι διαθέσιμα στον υπολογιστή. Το ανάγλυφο εκτός σύνδεσης είναι — δείτε [Χάρτης και σημεία πορείας](map-and-waypoints).
+- Η εισαγωγή `.kml`/`.kmz`/GeoJSON επιπέδων λειτουργεί — δείτε
+  [Χάρτης και σημεία πορείας](map-and-waypoints#map-layers). Οι προσαρμοσμένες πηγές πλακιδίων δικτύου λειτουργούν
+  επίσης — δείτε [Χάρτης και σημεία πορείας](map-and-waypoints#adding-your-own-tile-source)
+- Η ροή συντήρησης USB — σβήσιμο εργοστασιακών ρυθμίσεων nRF52/RP2040 και αναβάθμιση bootloader — είναι μόνο για Android, και η
+  εφαρμογή για υπολογιστή δεν την προσφέρει. Χρησιμοποιήστε αντί αυτής τον [Web Flasher](https://flasher.meshtastic.org)
+- Ορισμένες λειτουργίες μόνο για Android (widgets, συγκεκριμένα κανάλια ειδοποιήσεων) δεν είναι διαθέσιμες
+- Η απόδοση μπορεί να διαφέρει σε υλικό χαμηλών προδιαγραφών που τρέχει Compose Desktop. Η εφαρμογή μπορεί να χρησιμοποιεί έως 90% της μνήμης RAM του μηχανήματος για τη σωρό της (το μοντέλο του βοηθού και οι χάρτες χρειάζονται χώρο)· η JVM παίρνει μόνο ό,τι πραγματικά χρησιμοποιεί
+- Η σύνδεση BLE (bonding) δεν υποστηρίζεται στον υπολογιστή (η σύζευξη λειτουργεί χωρίς bonding)
 
-- Offline base-map downloads and local `.mbtiles` archives are not available on desktop. Offline terrain is — see [Map & Waypoints](map-and-waypoints).
-- `.kml`/`.kmz`/GeoJSON layer import works — see
-  [Map & Waypoints](map-and-waypoints#map-layers). Custom network tile sources work
-  too — see [Map & Waypoints](map-and-waypoints#adding-your-own-tile-source)
-- The USB maintenance flow — nRF52/RP2040 factory erase and bootloader upgrade — is Android-only, and the
-  desktop app does not offer it. Use the [Web Flasher](https://flasher.meshtastic.org) instead
-- Some Android-specific features (widgets, specific notification channels) are unavailable
-- Performance may vary on low-spec hardware running Compose Desktop. The JVM sizes the heap itself, at most a quarter of the machine's RAM, so a small board gets a small heap and a large mesh slows it down
-- BLE bonding is not supported on desktop (pairing works without bonding)
+## Σχετικά θέματα
 
-## Related Topics
-
-- [Connections](connections) — connection methods overview
-- [Firmware Updates](firmware) — in-app USB, BLE, and Wi-Fi update all work the same as on Android
-- [Map & Waypoints](map-and-waypoints) — base maps, layers, custom tile sources, and what the desktop map does not do
+- [Συνδέσεις](connections) — επισκόπηση μεθόδων σύνδεσης
+- [Ενημερώσεις υλικολογισμικού](firmware) — η ενημέρωση μέσω USB, BLE και Wi-Fi μέσα στην εφαρμογή λειτουργεί όπως στο Android
+- [Χάρτης και σημεία πορείας](map-and-waypoints) — βασικοί χάρτες, επίπεδα, προσαρμοσμένες πηγές πλακιδίων, και τι δεν κάνει ο χάρτης του υπολογιστή

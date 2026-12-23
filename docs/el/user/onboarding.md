@@ -1,6 +1,6 @@
 ---
-title: Getting Started
-parent: User Guide
+title: Πρώτα βήματα
+parent: Οδηγός χρήστη
 nav_order: 1
 last_updated: 2026-12-18
 description: First-launch setup — permissions, onboarding flow, and next steps after connecting your node.
@@ -10,108 +10,105 @@ aliases:
   - intro
 ---
 
-# Getting Started
+# Πρώτα βήματα
 
-This page covers the first-launch flow of the MT_SW Android app, what each permission is for, and how to revisit them later.
+Αυτή η σελίδα καλύπτει τη ροή της πρώτης εκκίνησης της εφαρμογής Android MT_SW, τον σκοπό κάθε άδειας, και το πώς μπορείτε να τις ξαναδείτε αργότερα.
 
-## First Launch
+## Πρώτη εκκίνηση
 
-When you open the app for the first time, the app guides you through an introductory flow that configures essential permissions and settings. Complete each step in order or skip it — nothing here is a one-time offer. Every permission can be reviewed and granted later from the **Permissions** section of **Settings** inside the app.
+Όταν ανοίξετε την εφαρμογή για πρώτη φορά, η εφαρμογή σας καθοδηγεί σε μια εισαγωγική ροή που ρυθμίζει τις βασικές άδειες και ρυθμίσεις. Ολοκληρώστε κάθε βήμα με τη σειρά ή παραλείψτε το — τίποτα εδώ δεν προσφέρεται μία μόνο φορά. Κάθε άδεια μπορεί να ελεγχθεί και να δοθεί αργότερα από την ενότητα **Άδειες** των **Ρυθμίσεων** μέσα στην εφαρμογή.
 
-### Welcome Screen
+### Οθόνη καλωσορίσματος
 
-The welcome screen introduces MT_SW with three feature rows:
+Η οθόνη καλωσορίσματος παρουσιάζει το MT_SW με τρεις γραμμές λειτουργιών:
 
-|                               |                                                                                                                |
-| ----------------------------- | -------------------------------------------------------------------------------------------------------------- |
-| **Stay Connected Anywhere**   | Communicate off-the-grid with your friends and community without cell service.                 |
-| **Create Your Own Networks**  | Easily set up private mesh networks for secure and reliable communication in remote areas.     |
-| **Track and Share Locations** | Share your location in real-time and keep your group coordinated with integrated GPS features. |
+| | |
+|---|---|
+| **Μείνετε συνδεδεμένοι παντού** | Επικοινωνήστε εκτός δικτύου με φίλους και την κοινότητά σας, χωρίς κινητή κάλυψη. |
+| **Δημιουργήστε τα δικά σας δίκτυα** | Στήστε εύκολα ιδιωτικά δίκτυα mesh για ασφαλή και αξιόπιστη επικοινωνία σε απομακρυσμένες περιοχές. |
+| **Παρακολουθήστε και μοιραστείτε θέσεις** | Μοιραστείτε τη θέση σας σε πραγματικό χρόνο και κρατήστε την ομάδα σας συντονισμένη με τις ενσωματωμένες λειτουργίες GPS. |
 
-Tap **Get started** to proceed through the setup flow.
+Πατήστε **Ξεκινήστε** για να προχωρήσετε στη ρύθμιση.
 
-![Welcome screen](../../assets/screenshots/onboarding_welcome.png)
+![Οθόνη καλωσορίσματος](../../assets/screenshots/onboarding_welcome.png)
 
-## Permissions
+## Άδειες
 
-The app requests several permissions during setup. Each one serves a specific purpose, and some are required for core functionality.
+Η εφαρμογή ζητά αρκετές άδειες κατά τη ρύθμιση. Καθεμία εξυπηρετεί έναν συγκεκριμένο σκοπό, και ορισμένες είναι απαραίτητες για τη βασική λειτουργία.
 
-### Bluetooth Permission
+### Άδεια Bluetooth
 
-Bluetooth is the primary connection method between your phone and a MT_SW node. The **Bluetooth** screen shows what the permission buys you:
+Το Bluetooth είναι η κύρια μέθοδος σύνδεσης ανάμεσα στο τηλέφωνό σας και σε κόμβο mesh. Η οθόνη **Bluetooth** δείχνει τι σας προσφέρει η άδεια:
+- **Εντοπισμός** — εύρεση και αναγνώριση συσκευών MT_SW κοντά σας.
+- **Διαμόρφωση** — ασύρματη διαχείριση των ρυθμίσεων και των καναλιών της συσκευής σας.
 
-- **Discovery** — find and identify MT_SW devices near you.
-- **Configuration** — wirelessly manage your device settings and channels.
+Στο Android 12 και νεότερα, το Android ρωτά μία φορά, για τις **Κοντινές συσκευές**, και αυτή η μία χορήγηση καλύπτει τόσο την αναζήτηση όσο και τη σύνδεση. Χωρίς αυτήν, θα χρειαστεί να χρησιμοποιήσετε σύνδεση USB ή TCP. Σε υλικό χωρίς Bluetooth LE, η ρύθμιση παραλείπει αυτή την οθόνη.
 
-On Android 12 and newer, Android asks once, for **Nearby devices**, and that one grant covers both scanning and connecting. Without it, you'll need to use USB or TCP connections instead. On hardware with no Bluetooth LE, setup skips this screen.
+### Άδεια θέσης
 
-### Location Permission
+> ℹ️ **Σημείωση:** Η θέση δεν απαιτείται για το Bluetooth στο Android 12 και νεότερα. Το **Android 11 και παλαιότερα** εμφανίζουν ένα μόνο βήμα θέσης, στην οθόνη Bluetooth, αντί για δύο — αυτές οι εκδόσεις αντιμετωπίζουν την αναζήτηση Bluetooth ως δυνατότητα θέσης, οπότε η εφαρμογή ζητά τη Θέση αντί για «Κοντινές συσκευές». Η διπλή ερώτηση θα σας έσπρωχνε στο σημείο όπου το Android σταματά να εμφανίζει το παράθυρο εντελώς (δεύτερη άρνηση στο Android 11· το πλαίσιο «Να μην ξαναρωτηθεί» στο Android 10 και παλαιότερα). Στο **Android 12 και νεότερα** τα δύο είναι χωριστά: οι «Κοντινές συσκευές» δηλώνονται ως `neverForLocation`, και η άρνηση της Θέσης δεν σας εμποδίζει να βρείτε ή να συνδεθείτε σε κόμβο.
 
-> ℹ️ **Note:** Location is not required for Bluetooth on Android 12 and newer. **Android 11 and older** show one location step, on the Bluetooth screen, rather than two — those releases treat a Bluetooth scan as a location capability, so the app asks for Location instead of "Nearby devices". Asking twice would push you toward the point where Android stops offering the dialog at all (a second denial on Android 11; the "Don't ask again" checkbox on Android 10 and older). On **Android 12 and newer** the two are separate: "Nearby devices" is declared `neverForLocation`, and declining Location does not stop you finding or connecting to a node.
+Η εφαρμογή χρησιμοποιεί επίσης τη θέση σας για:
+- Εμφάνιση της θέσης σας στον χάρτη mesh
+- Υπολογισμό αποστάσεων προς άλλους κόμβους
+- Κοινοποίηση των συντεταγμένων GPS σας σε άλλα μέλη του mesh (αν είναι ενεργό)
 
-MT_SW also uses your location for:
+Στο Android 12 και νεότερα, επιλέξτε **Ακριβής** για να μοιραστείτε τη θέση σας με το mesh: μια κατά προσέγγιση χορήγηση σας εμφανίζει ακόμη στον χάρτη, αλλά η κοινοποίηση θέσης χρειάζεται ακριβή θέση.
 
-- Showing your position on the mesh map
-- Calculating distances to other nodes
-- Sharing your GPS coordinates with other mesh members (if enabled)
+Δώστε **«Όσο χρησιμοποιείτε την εφαρμογή»**. Η εφαρμογή δεν ζητά θέση στο παρασκήνιο — το `ACCESS_BACKGROUND_LOCATION` δεν υπάρχει στο manifest της — οπότε το Android δεν θα προσφέρει επιλογή «Πάντα», και οι ενημερώσεις θέσης γίνονται όσο η εφαρμογή είναι στο προσκήνιο ή τρέχει τη υπηρεσία προσκηνίου της.
 
-On Android 12 and newer, choose **Precise** to share your position with the mesh: an approximate grant still shows you on the map, but position sharing needs precise location.
+Η άρνηση αφήνει το υπόλοιπο της εφαρμογής να λειτουργεί: στο Android 12 και νεότερα, το Bluetooth δεν επηρεάζεται και μόνο η θέση στον χάρτη και η κοινοποίηση θέσης απενεργοποιούνται. Στο Android 11 και παλαιότερα, η αναζήτηση Bluetooth σταματά επίσης, επειδή αυτή είναι η άδεια από την οποία εξαρτάται το Android — και πρέπει επίσης να είναι ενεργές οι **Υπηρεσίες θέσης** του συστήματος για να επιστρέψει κάτι η αναζήτηση.
 
-Grant **"While using the app"**. The app does not request background location — `ACCESS_BACKGROUND_LOCATION` is not in its manifest — so Android will not offer an "Always" option, and position updates happen while the app is in the foreground or running its foreground service.
+### Άδεια ειδοποιήσεων
 
-Declining leaves the rest of the app working: on Android 12 and newer, Bluetooth is unaffected and only the map position and position sharing are disabled. On Android 11 and older, Bluetooth scanning also stops, because that is the permission Android gates it behind — and system **Location Services** must also be switched on for a scan to return anything.
+Οι ειδοποιήσεις σας ενημερώνουν για:
+- Εισερχόμενα μηνύματα από κανάλια και άμεσα μηνύματα
+- Νέους κόμβους που εισέρχονται στο mesh
+- Χαμηλή μπαταρία σε απομακρυσμένο κόμβο
 
-### Notifications Permission
+Οι προτιμήσεις ειδοποιήσεων μπορούν να ρυθμιστούν αργότερα στις ρυθμίσεις συστήματος του Android — η εφαρμογή δημιουργεί ξεχωριστό κανάλι ειδοποιήσεων για κάθε κατηγορία (και μερικά εσωτερικά, όπως για την υπηρεσία παρασκηνίου), ώστε να μπορείτε να τις ενεργοποιείτε ή να τις σιωπάτε μία μία.
 
-Notifications alert you to:
+### Κρίσιμες ειδοποιήσεις
 
-- Incoming messages from channels and direct messages
-- New nodes joining the mesh
-- Low battery on a remote node
+Οι κρίσιμες ειδοποιήσεις είναι ειδοποιήσεις υψηλής προτεραιότητας που παρακάμπτουν τη Μη ενόχληση — για έκτακτες ειδοποιήσεις mesh και επείγοντα μηνύματα.
 
-Notification preferences can be fine-tuned later in Android system settings — the app creates a separate notification channel per category (plus a few internal ones, like the background service), so you can enable or silence them individually.
+Αυτό το βήμα δεν είναι αίτημα άδειας κατά την εκτέλεση. Δεν υπάρχει παράθυρο χορήγησης ή άρνησης: το κουμπί ανοίγει τη σελίδα ρυθμίσεων του Android για το κανάλι **Ειδοποιήσεις συναγερμού** της εφαρμογής, όπου ενεργοποιείτε μόνοι σας τη συμπεριφορά παράκαμψης. Πατήστε **Ρύθμιση κρίσιμων ειδοποιήσεων** για να ανοίξετε αυτή τη σελίδα, ή **Παράλειψη** για να προχωρήσετε — στην ίδια σελίδα μπορείτε να φτάσετε αργότερα από τις ρυθμίσεις ειδοποιήσεων του Android για το MT_SW. Αυτό το βήμα εμφανίζεται μόνο αν δώσατε άδεια για ειδοποιήσεις στην προηγούμενη οθόνη — αν τις παραλείψετε ή τις αρνηθείτε, η ρύθμιση τελειώνει εκεί.
 
-### Critical Alerts Permission
+### Επανεξέταση των αδειών αργότερα
 
-Critical alerts are high-priority notifications that break through Do Not Disturb — for emergency mesh alerts and urgent messages.
+Η ενότητα **Άδειες** των **Ρυθμίσεων** συνοψίζει την κατάσταση κάθε άδειας εκτέλεσης. Στο Android 12 και νεότερα περιλαμβάνει πέντε: **Άδεια κοντινών συσκευών** (Bluetooth), **Άδεια θέσης**, **Ειδοποιήσεις εφαρμογής**, **Άδεια κάμερας** (σάρωση κωδικών QR καναλιού, επαφών και σύνδεσης) και **Άδεια τοπικού δικτύου** (εύρεση και πρόσβαση σε κόμβους στο δίκτυο Wi-Fi σας). Σε υλικό χωρίς Bluetooth LE, η γραμμή **Άδεια κοντινών συσκευών** παραλείπεται. Στο Android 11 και παλαιότερα, μία γραμμή **Άδεια θέσης** καλύπτει και το Bluetooth και τη θέση, οπότε είναι τέσσερις. Οι δύο τελευταίες δεν ζητούνται ποτέ κατά τη ρύθμιση, μόνο όταν μια λειτουργία τις χρειαστεί για πρώτη φορά.
 
-This step is not a runtime permission prompt. There is no grant/deny dialog: the button opens the Android system settings page for the app's **Alert notifications** channel, where you turn the breakthrough behavior on yourself. Tap **Configure Critical Alerts** to open that page, or **Skip** to move on — you can reach the same page later from Android's notification settings for MT_SW. This step appears only if you granted notifications on the previous screen — skip or decline them and setup ends there.
+Η ενότητα γράφει *Όλα επιτρέπονται* όταν έχουν χορηγηθεί όλες οι άδειες, *Δεν χρειάζεται η προσοχή σας* όταν κάποιες δεν έχουν ζητηθεί ποτέ, και αναφέρει πλήθος όταν μία έχει απορριφθεί — οπότε ανοίγει μόνη της. Πατήστε τη γραμμή για να την ανοίξετε ή να την κλείσετε όποτε θέλετε:
 
-### Reviewing permissions later
+| Κατάσταση | Τι κάνει το πάτημα της γραμμής |
+|---|---|
+| **Επιτρέπεται** | Ανοίγει τη σελίδα του συστήματος, ώστε να την ελέγξετε ή να την ανακαλέσετε |
+| **Δεν έχει ζητηθεί ακόμη** | Τη ζητά |
+| **Απορρίφθηκε — πατήστε για να επιτρέψετε** | Εξηγεί σε τι χρησιμεύει η άδεια και μετά ζητά ξανά αν συμφωνήσετε |
+| **Αποκλεισμένη — πατήστε για να ανοίξετε τις ρυθμίσεις του συστήματος** | Το Android δεν εμφανίζει πια το παράθυρό του, οπότε αυτό ανοίγει τη σελίδα όπου μπορείτε να την ενεργοποιήσετε ξανά |
+| **Δεν απαιτείται σε αυτή την έκδοση του Android** | Τίποτα — η άδεια δεν υπάρχει στη συσκευή σας |
+| **Μόνο κατά προσέγγιση** | Εμφανίζεται στη γραμμή θέσης όσο είναι ενεργή η κοινοποίηση θέσης και το Android δίνει μόνο κατά προσέγγιση θέση. Η κοινοποίηση χρειάζεται ακριβή θέση |
 
-The **Permissions** section of **Settings** summarizes where every runtime permission stands. On Android 12 and newer it lists five: **Nearby devices permission** (Bluetooth), **Location permission**, **App Notifications**, **Camera permission** (scanning channel, contact and connect-code QR codes) and **Local network permission** (finding and reaching nodes on your Wi-Fi network). On hardware with no Bluetooth LE the **Nearby devices permission** row is left out. On Android 11 and older a single **Location permission** row covers both Bluetooth and location, so there are four. The last two are never asked for during setup, only when a feature first needs them.
+Αυτό έχει μεγαλύτερη σημασία για τις ειδοποιήσεις. Αν τις αρνηθείτε κατά τη ρύθμιση, αυτή η γραμμή είναι ο τρόπος επιστροφής: το Android σταματά να εμφανίζει το παράθυρο όταν το έχετε αρνηθεί οριστικά (δεύτερη άρνηση), οπότε τότε η γραμμή γίνεται **Αποκλεισμένη** και σας στέλνει στη σελίδα ρυθμίσεων του συστήματος. Το αίτημα ειδοποιήσεων υπάρχει μόνο στο Android 13 και νεότερα — σε παλαιότερες εκδόσεις οι ειδοποιήσεις είναι ενεργές από προεπιλογή και διαχειρίζονται από τις ρυθμίσεις του ίδιου του Android.
 
-The section reads _All allowed_ when every permission is granted, _Nothing needs your attention_ when some have never been asked for, and names a count when one is denied — in which case it expands itself. Tap the row to expand or collapse it at any time:
+## Μετά τη ρύθμιση
 
-| State                                        | What tapping the row does                                                                                                                           |
-| -------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Allowed**                                  | Opens the system page, so you can review or revoke it                                                                                               |
-| **Not asked yet**                            | Requests it                                                                                                                                         |
-| **Denied — select to allow**                 | Explains what the permission is for, then asks again if you agree                                                                                   |
-| **Blocked — select to open system settings** | Android will no longer show its dialog, so this opens the page where you can turn it back on                                                        |
-| **Not required on this version of Android**  | Nothing — the permission does not exist on your device                                                                                              |
-| **Approximate only**                         | Shown on the location row while position sharing is on and Android grants only approximate location. Sharing needs precise location |
+Αφού χορηγήσετε τις άδειες, η εφαρμογή ανοίγει την κύρια διεπαφή. Η πρώτη σας ενέργεια πρέπει να είναι η σύνδεση σε κόμβο mesh — δείτε [Συνδέσεις](connections) για αναλυτικές οδηγίες. Ένας κόμβος που δεν έχει ακόμη περιοχή LoRa ανοίγει καθοδηγούμενη ρύθμιση την πρώτη φορά που τον συνδέετε — δείτε [Μετά την πρώτη σύνδεση](connections#after-your-first-connection).
 
-This matters most for notifications. If you decline them during setup, this row is the way back: Android stops showing the dialog once you have declined firmly (a second denial), at which point this row switches to **Blocked** and sends you to the system settings page instead. The notification prompt exists only on Android 13 and newer — on older versions notifications are on by default and managed from Android's own settings.
+> 💡 **Συμβουλή:** Αν παραλείψατε κάποιες άδειες κατά τη ρύθμιση, ανοίξτε την ενότητα **Άδειες** των **Ρυθμίσεων** στην εφαρμογή. Κάθε άδεια εκτέλεσης είναι καταχωρισμένη εκεί με την τρέχουσα κατάστασή της και έναν τρόπο επιστροφής — συμπεριλαμβανομένων των ειδοποιήσεων, για τις οποίες το σύστημα δεν θα ξαναρωτήσει μόνο του.
 
-## After Setup
+Οι λειτουργίες ζητούν επίσης άδειες ανάλογα με τα συμφραζόμενα. Στην καρτέλα **Σύνδεση**, μια κάρτα πάνω από τη λίστα συσκευών εξηγεί σε τι χρησιμεύει η άδεια Bluetooth και προσφέρει το **Χορήγηση άδειας**· όταν το Android σταματήσει να ρωτά, αυτό το κουμπί γίνεται **Άνοιγμα ρυθμίσεων**.
 
-After you grant permissions, the app opens the main interface. Your first action should be connecting to a MT_SW node — see [Connections](connections) for detailed instructions. A node that has no LoRa region yet opens a guided setup the first time you connect it — see [After your first connection](connections#after-your-first-connection).
+## Στην Google TV
 
-> 💡 **Tip:** If you skipped any permissions during setup, open the **Permissions** section of **Settings** in the app. Every runtime permission is listed there with its current state and a way back to it — including notifications, which the system will not prompt for a second time on its own.
+Η εφαρμογή εγκαθίσταται στην Google TV και λειτουργεί μόνο με το τηλεχειριστήριο. Η ρύθμιση τελειώνει μετά το βήμα Bluetooth. Η εστίαση φαίνεται ως δακτύλιος, και οι λίστες κόμβων και επαφών ανοίγουν στην πρώτη τους γραμμή· το **Πίσω** από το περιεχόμενο μιας οθόνης μεταφέρει στην ενεργή καρτέλα, και ένα δεύτερο **Πίσω** πηγαίνει στην αρχική. Στον χάρτη, το **Επιλογή** ξεκινά τη μετακίνηση με το D-pad, ένα ακόμη **Επιλογή** κάνει ζουμ μέσα, η παρατεταμένη πίεση κάνει ζουμ έξω, και το **Πίσω** βγαίνει. Στα **Κανάλια**, δίπλα σε κάθε κανάλι υπάρχουν τα **Μετακίνηση πάνω**, **Μετακίνηση κάτω** και **Διαγραφή**.
 
-Features also ask in context. On the **Connect** tab, a card above the device list explains what the Bluetooth permission is for and offers **Grant permission**; once Android stops prompting, that button becomes **Open settings**.
+Νέος στα δίκτυα mesh; Ο [οδηγός πρώτων βημάτων](https://meshtastic.org/docs/getting-started) στο meshtastic.org καλύπτει την επιλογή υλικού, την αρχική διαμόρφωση του κόμβου και την πρώτη σας ρύθμιση mesh.
 
-## On Google TV
+## Σχετικά θέματα
 
-The app installs on Google TV and works with only the remote. Setup ends after the Bluetooth step. Focus shows as a ring, and the node and contact lists open on their first row; **Back** from a screen's content moves to the active tab, and a second **Back** goes home. On the map, **Select** starts panning with the D-pad, **Select** again zooms in, holding it zooms out, and **Back** leaves. In **Channels**, each channel has **Move up**, **Move down** and **Delete** beside it.
-
-New to MT_SW? The [getting started guide](https://meshtastic.org/docs/getting-started) on meshtastic.org covers hardware selection, initial node configuration, and your first mesh setup.
-
-## Related Topics
-
-- [Connections](connections) — pair your first node
-- [Messages & Channels](messages-and-channels) — send your first message
-- [Nodes](nodes) — see who else is on your mesh
-- [Map & Waypoints](map-and-waypoints) — view node positions
-- [Settings — Radio & User](settings-radio-user) — configure your node and user profile
+- [Συνδέσεις](connections) — συζεύξτε τον πρώτο σας κόμβο
+- [Μηνύματα και κανάλια](messages-and-channels) — στείλτε το πρώτο σας μήνυμα
+- [Κόμβοι](nodes) — δείτε ποιος άλλος είναι στο mesh σας
+- [Χάρτης και σημεία αναφοράς](map-and-waypoints) — δείτε τις θέσεις των κόμβων
+- [Ρυθμίσεις — Συσκευή & Χρήστης](settings-radio-user) — ρυθμίστε τον κόμβο και το προφίλ χρήστη σας

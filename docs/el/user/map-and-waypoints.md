@@ -1,6 +1,6 @@
 ---
-title: Map & Waypoints
-parent: User Guide
+title: Χάρτης και σημεία πορείας
+parent: Οδηγός χρήστη
 nav_order: 6
 last_updated: 2026-12-22
 description: View node positions on the map, create and share waypoints, manage map layers, Site Planner and signal surveys, and control position sharing and privacy.
@@ -16,264 +16,239 @@ aliases:
   - kml
 ---
 
-# Map & Waypoints
+# Χάρτης και σημεία πορείας
 
-The Map screen shows the geographic positions of nodes on your mesh, along with shared waypoints.
+Η οθόνη Χάρτη δείχνει τις γεωγραφικές θέσεις των κόμβων στο mesh σας, μαζί με τα κοινοποιημένα σημεία πορείας.
 
-In the web app the map, node maps, tracks, the traceroute map and the discovery map work on MapLibre, and the [Site Planner](#site-planner) and [map layers](#map-layers) work there too. Imported files and coverage estimates last until you reload or close the browser tab, and `.kmz` files can't be imported. Offline terrain downloads are in the Android and desktop apps only, and offline maps and the AR mesh view on Android only.
+Στην εφαρμογή web ο χάρτης, οι χάρτες κόμβων, οι διαδρομές, ο χάρτης traceroute και ο χάρτης ανακάλυψης λειτουργούν με MapLibre, και ο [Σχεδιαστής κάλυψης](#site-planner) και τα [επίπεδα χάρτη](#map-layers) λειτουργούν και εκεί. Τα εισαγόμενα αρχεία και οι εκτιμήσεις κάλυψης διαρκούν μέχρι να ανανεώσετε ή να κλείσετε την καρτέλα του προγράμματος περιήγησης, και τα αρχεία `.kmz` δεν μπορούν να εισαχθούν. Οι χάρτες εκτός σύνδεσης και τα κατεβάσματα ανάγλυφου υπάρχουν μόνο στις εφαρμογές Android και υπολογιστή.
 
-## Map View
+## Προβολή χάρτη
 
-The map displays:
+Ο χάρτης εμφανίζει:
+- **Θέσεις κόμβων** — έγχρωμους δείκτες για κάθε κόμβο που αναφέρει θέση
+- **Σημεία πορείας** — κοινοποιημένα σημεία ενδιαφέροντος
+- **Η θέση σας** — η τρέχουσα τοποθεσία GPS σας
 
-- **Node positions** — colored markers for each node reporting location
-- **Waypoints** — shared points of interest
-- **Your position** — your current GPS location
+### Δείκτες κόμβων
 
-### Node Markers
+Κάθε κόμβος που αναφέρει θέση εμφανίζεται ως δείκτης **ετικέτας κόμβου** με το σύντομο όνομα του κόμβου. Η ετικέτα έχει το δικό χρώμα ταυτότητας του κόμβου (ένα σταθερό χρώμα που προκύπτει από τον αριθμό του κόμβου)· είναι η ίδια ετικέτα που υπάρχει στη λίστα κόμβων, οπότε ένας κόμβος φαίνεται ίδιος παντού. Το χρώμα του δείκτη **δεν** δείχνει αν ο κόμβος είναι online ή offline. Όταν η θέση ενός κόμβου ενημερώνεται ζωντανά, ο δείκτης του αναβοσβήνει για λίγο. Το πάτημα μιας ετικέτας ανοίγει τα στοιχεία του κόμβου.
 
-Each node that reports a position is shown as a **node chip** marker displaying the node's short name. The chip is colored by the node's own identity color (a stable color derived from its node number) — the same chip used in the node list, so a node looks the same everywhere. Marker color does **not** encode online/offline status. When a node's position updates live, its marker briefly pulses. Tapping a chip opens that node's details.
+### Στοιχεία ελέγχου χάρτη
 
-Nodes within 5 m of each other, which is common when they share a reduced position precision or sit at one site, are drawn as one chip with a count on its corner, showing a favorite or your own node when one is there. Tapping it lists every node at that spot, favorites first. Nearby markers are clustered as you zoom out. Tapping a cluster zooms in to fit its nodes, and a cluster whose nodes all share one spot lists them instead. With **Show Precision Circles** on, each spot's circle stays visible inside a cluster too.
+- **Ζουμ** — τσίμπημα ή τα κουμπιά +/-
+- **Μετακίνηση** — σύρετε για εξερεύνηση
+- **Κέντρο** — πατήστε το κουμπί τοποθεσίας για να ακολουθείτε τη θέση σας
+- **Πάτημα κόμβου** — πατήστε έναν δείκτη κόμβου για να δείτε τα στοιχεία του
 
-### Map Controls
+Η πλωτή γραμμή εργαλείων δίνει γρήγορη πρόσβαση στην πυξίδα, στους επιλογείς τύπου χάρτη και επιπέδων, στα φίλτρα κόμβων, στον Σχεδιαστή κάλυψης και στην παρακολούθηση τοποθεσίας. Πατήστε την πυξίδα για να επαναπροσανατολιστείτε με βορρά στην κορυφή, ή πατήστε το κουμπί τοποθεσίας για να ακολουθήσετε την τρέχουσα θέση σας. Όσο ο χάρτης σας ακολουθεί, η πυξίδα ενεργοποιεί ή απενεργοποιεί αντί γι' αυτό το κλείδωμα κατεύθυνσης, ώστε ο χάρτης να περιστρέφεται μαζί με το τηλέφωνο. Στις εκδόσεις **Google Play** προστίθεται κουμπί ανανέωσης όσο εμφανίζεται ένα επίπεδο δικτύου· στις **FOSS** και **υπολογιστή**, ανανεώστε ένα επίπεδο δικτύου από τη δική του γραμμή στο φύλλο επιπέδων.
 
-- **Zoom** — pinch or use +/- buttons
-- **Pan** — drag to explore
-- **Center** — tap the location button to follow your position
-- **Node tap** — tap a node marker to view details
+![Πλωτή γραμμή εργαλείων χάρτη με πυξίδα, φίλτρο, ανανέωση και στοιχεία ελέγχου τοποθεσίας](../../assets/screenshots/map_controls_overlay.png)
 
-The floating toolbar provides quick access to the compass, the map type and layers pickers, node filters, Site Planner, and location tracking. Tap the compass to reorient north-up, or tap the location button to follow your current position. While the map follows you, the compass instead turns heading lock on and off, so the map rotates with the phone. On **Google Play** builds a refresh button joins them while a network layer is showing; on **FOSS** and **Desktop**, refresh a network layer from its own row in the layers sheet instead.
+### Φιλτράρισμα του χάρτη
 
-![Map floating toolbar with compass, filter, refresh, and location controls](../../assets/screenshots/map_controls_overlay.png)
+Πατήστε το κουμπί φίλτρου στην πλωτή γραμμή εργαλείων για να ανοίξετε το **Φίλτρο χάρτη**. Το **Εμφάνιση** ελέγχει τι σχεδιάζεται: **Μόνο αγαπημένα**, **Εμφάνιση σημείων πορείας**, **Εμφάνιση κύκλων ακρίβειας**, και ένα ρυθμιστικό που κρύβει τους κόμβους που δεν έχουν ακουστεί πρόσφατα. Οι **Ρόλοι κόμβων** είναι ένα τσιπ για κάθε ρόλο συσκευής, συν το **Όλοι** για να εμφανιστεί κάθε ρόλος· ένα επιλεγμένο τσιπ σημαίνει ότι ο ρόλος εμφανίζεται. Το **Κόμβοι** περιορίζει ακόμη περισσότερο το σύνολο με τα **Απόκρυψη κόμβων offline**, **Εμφάνιση μόνο άμεσων κόμβων**, **Μόνο υπογεγραμμένοι**, **Μόνο κρυπτογραφημένοι**, **Εξαίρεση MQTT**, **Εμφάνιση αγνοημένων κόμβων** και **Συμπερίληψη άγνωστων** — με τους ίδιους κανόνες όπως τα [φίλτρα](nodes) της λίστας κόμβων.
 
-### Filtering the Map
+Μια κουκκίδα στο κουμπί φίλτρου σημαίνει ότι τουλάχιστον ένα φίλτρο κρύβει κόμβους — ελέγξτε την πριν συμπεράνετε ότι το mesh είναι ήσυχο. Απενεργοποιώντας το **Εμφάνιση σημείων πορείας** κρύβονται όλα τα σημεία πορείας, συμπεριλαμβανομένων των δικών σας. Το **Εμφάνιση αγνοημένων κόμβων** τους προσθέτει στον χάρτη αντί να δείχνει μόνο αυτούς — σε αντίθεση με το **Εμφάνιση μόνο αγνοημένων κόμβων** της λίστας κόμβων.
 
-Tap the filter button in the floating toolbar to open **Filter map**. **Display** controls what is drawn: **Only Favorites**, **Show Waypoints**, **Show Precision Circles**, and a slider that hides nodes not heard from recently. **Node roles** is a chip per device role, plus **All** to show every role; a selected chip means that role is shown. **Nodes** narrows the set further with **Hide offline nodes**, **Only show direct nodes**, **Signed only**, **Encrypted only**, **Exclude MQTT**, **Show ignored nodes**, and **Include unknown** — the same rules as the node list's [filter toggles](nodes).
+## Προβολή επαυξημένης πραγματικότητας mesh
 
-A dot on the filter button means at least one filter is hiding nodes — check it before concluding the mesh is quiet. Turning **Show Waypoints** off hides every waypoint, including your own. **Show ignored nodes** adds them to the map rather than showing only them — unlike the node list's **Only show ignored Nodes**.
+Η προβολή mesh σχεδιάζει κόμβους και σημεία πορείας πάνω στην κάμερα του τηλεφώνου, το καθένα στην κατεύθυνση και στο ύψος όπου βρίσκεται, με την απόστασή του και την ηλικία της θέσης του. Χρειάζεται πίσω κάμερα και αισθητήρα προσανατολισμού, οπότε εμφανίζεται μόνο σε τηλέφωνα Android που έχουν και τα δύο, τόσο στις εκδόσεις Google Play όσο και FOSS. Δεν είναι διαθέσιμη στον υπολογιστή. Κατά το άνοιγμα ζητά πρώτα πρόσβαση στην κάμερα και μετά στην τοποθεσία.
 
-## AR mesh view
+Πατήστε το κουμπί της προβολής mesh (**Άνοιγμα προβολής mesh**) ανάμεσα στα κουμπιά του χάρτη, δίπλα στον σχεδιαστή, για να δείτε όλο το mesh. Η προβολή ανοίγει πρώτα ως **πανόραμα εδάφους**: η γραμμή ορίζοντα προς κάθε κατεύθυνση όπως φαίνεται από το σημείο όπου βρίσκεται ο κόμβος σας (η θέση και το ύψος του), με τους κόμβους τοποθετημένους απέναντί της. Αλλάζετε τη θέση με το κουμπί «Από»: ο κόμβος σας (προεπιλογή), αυτό το τηλέφωνο, οποιοσδήποτε άλλος κόμβος με θέση, ή μια θέση που πληκτρολογείτε χειροκίνητα. Το ύψος της κεραίας υπολογίζεται από προεπιλογή από το υψόμετρο του κόμβου («Από κόμβο») και μπορείτε να το ορίσετε χειροκίνητα (2, 5, 10, 20, 30 m). Οι κόμβοι σχεδιάζονται όπως στον χάρτη (έγχρωμο σήμα με το σύντομο όνομα) με **πράσινο** περίγραμμα όταν βρίσκονται πάνω από τη γραμμή του υψώματος μπροστά τους και **κόκκινο** όταν ένα ύψωμα τους κρύβει. Σύρετε για να περιστρέψετε την προβολή, επιλέξτε την περιοχή εδάφους (2, 5, 15, 25, 40, 80 ή 100 km· φορτώνει μόνο ανάγλυφο) και χωριστά το «Κόμβοι έως» (25, 50, 100, 200, 500 ή 1000 km· προεπιλογή 100 km)· οι κόμβοι πέρα από την περιοχή εδάφους εξακολουθούν να σχεδιάζονται και κρύβονται μόνο από λόφους μέσα στο φορτωμένο έδαφος. Πατήστε έναν κόμβο για να ανοίξετε τα στοιχεία του. Το «Επιλογές» ορίζει το ύψος των κεραιών των κόμβων που εμφανίζονται, τον συντελεστή ραδιοορίζοντα (4/3, ή 1 για καθαρά γεωμετρικό), το οπτικό πεδίο (60°–360°), και την εμφάνιση μόνο των κόμβων που φαίνονται και των ονομάτων. Στις «Επιλογές» μπορείτε επίσης να ενεργοποιήσετε τα **Κτίρια** (απενεργοποιημένα από προεπιλογή): η γραμμή ορίζοντα ανυψώνεται από τα κτίρια του OpenStreetMap. Τα κατεβάζετε μία φορά («Λήψη κτιρίων», γύρω από τη συνδεδεμένη συσκευή σας: όλα τα κτίρια έως 15 km, μόνο τα ψηλά — οκτώ όροφοι ή 20 m και πάνω — σε ακτίνα 25, 50 ή 100 km), και διαβάζονται από τη συσκευή, οπότε το άνοιγμα του πανοράματος μένει γρήγορο· το «Διαγραφή αποθηκευμένων κτιρίων» τα αφαιρεί. Είναι μόνο γεωμετρία: ένας κόμβος που φαίνεται μπορεί ακόμη να είναι εκτός εμβέλειας ραδιοφώνου, κάτι που αποφασίζει το προφίλ ζεύξης του σχεδιαστή. Το έδαφος προέρχεται από την ίδια πηγή με τον σχεδιαστή (χρειάζεται internet) και η μέθοδος από την προβολή Horizon του MeshRF (GPL-3.0). Το εικονίδιο κάμερας στην κορυφή αλλάζει στην προβολή κάμερας που περιγράφεται παρακάτω, και η επιστροφή από την κάμερα ξαναφέρνει το πανόραμα. Μια διαδρομή ή ένα traceroute ανοίγει κατευθείαν στην προβολή κάμερας. Η προβολή φιλτράρεται με τις ίδιες ρυθμίσεις **Φίλτρο χάρτη** με τον χάρτη. Το μενού πατήματος παρατεταμένα στη λίστα κόμβων, η σελίδα λεπτομερειών ενός κόμβου, το φύλλο πυξίδας του, το ημερολόγιο θέσεων του και ένας χάρτης traceroute ανοίγουν επίσης την προβολή. Όταν ανοίγει από έναν κόμβο, δείχνει μόνο εκείνον τον κόμβο, συν τη διαδρομή ή τη γραμμή από την οποία ήρθατε. Το πανόραμα περιστρέφεται με το τηλέφωνο (το κουμπί **Πυξίδα**· αγγίζοντας την προβολή η πυξίδα απενεργοποιείται ώστε να κοιτάτε γύρω με το χέρι). Το κουμπί **Μετακίνηση** δείχνει τον ίδιο χάρτη με τον κύριο (βασικός χάρτης, ζουμ, κόμβοι ως έγχρωμα σήματα) με έναν σταυρό στη μέση: μετακινήστε τον και αφήστε, και το πανόραμα ξαναζωγραφίζεται από τη νέα θέση, οπουδήποτε στην περιοχή (το **Επιστροφή στον κόμβο μου** επαναφέρει την προεπιλεγμένη θέση). Ο διακόπτης **Μόνο αγαπημένα** στις «Επιλογές» δείχνει μόνο τους αγαπημένους κόμβους. Οι κόμβοι που δεν αναφέρουν ακριβή θέση παίρνουν **κύκλους ακρίβειας**: ένα κυκλικό σχήμα στον χάρτη μετακίνησης, ένα οβάλ στο μέγεθος της αβεβαιότητας στο πανόραμα· κλείστε τους στις «Επιλογές». Το εύρος, τα ύψη των κεραιών, ο συντελεστής ραδιοορίζοντα και το εύρος κόμβων θυμούνται. Η προβολή χρησιμοποιεί τα ίδια χρώματα με την υπόλοιπη εφαρμογή. Οι «Επιλογές» περιέχουν επίσης το **Έδαφος εκτός σύνδεσης**: το κουμπί «Αποθήκευση εδάφους» αποθηκεύει στη συσκευή το έδαφος γύρω από τη θέση από την οποία κοιτάτε, για κάθε εύρος έως αυτό που επιλέξατε στο «Πόσο έδαφος να αποθηκευτεί» (2, 5, 15, 25, 40, 80 ή 100 km· προεπιλογή 100 km) (παίρνει από περίπου δέκα έως μερικές δεκάδες MB, και το μέγεθος εμφανίζεται). Το αποθηκευμένο έδαφος λειτουργεί χωρίς internet, και το πανόραμα και ο σχεδιαστής ζεύξεων το χρησιμοποιούν· το «Διαγραφή αποθηκευμένου εδάφους» το αφαιρεί. Η όψη του εδάφους (ομαλοποιημένα υψώματα, ομίχλη κοιλάδας, υφή βράχου, δάση, ζεστό φως χαμηλού ήλιου) εξαρτάται από τη ρύθμιση **Ποιότητα πανοράματος** στις «Περισσότερες επιλογές»: _Αυτόματη_ (προεπιλογή: ξεκινά από την καλύτερη και υποβαθμίζεται μόνη της όταν η εικόνα κολλάει), _Η καλύτερη_, _Πολύ καλή_ ή _Καλή_ (ελαφριά). Μια χειροκίνητη επιλογή απενεργοποιεί την αυτόματη λειτουργία. Τα υψώματα έχουν γυάλινη βαθμίδα με ελαφρύ περίγραμμα· η υφή βράχου και δάσους (κόκκος και σκούρο δάσος στις πλαγιές) ενεργοποιείται χωριστά με τη ρύθμιση **Υφή βράχου και δάσους** (απενεργοποιημένη από προεπιλογή).
 
-The mesh view draws nodes and waypoints over the phone's camera, each in the direction and at the height where it stands, with its distance and the age of its position. It needs a back camera and an orientation sensor, so it appears only on Android phones that have both, on Google Play and FOSS builds alike. It isn't available on Desktop. On opening, it asks for camera access and then location.
+- **Πατήστε** έναν κόμβο για να ανοίξετε τη σελίδα λεπτομερειών του, ή ένα σημείο πορείας για να δείτε τις πληροφορίες του.
+- **Πατήστε παρατεταμένα** έναν κόμβο ή σημείο πορείας για να τον βρείτε. Η προβολή λέει πόσο να στρίψετε και να γείρετε, το τηλέφωνο κάνει κλικ καθώς πλησιάζετε, και αναβοσβήνει μία φορά όταν είστε στον στόχο.
+- Ένας κόμβος του οποίου η αβεβαιότητα θέσης καλύπτει τη δική σας θέση δεν έχει νόημα κατεύθυνσης, οπότε μπαίνει στο ραντάρ κάτω. Γείρετε το τηλέφωνο προς τα κάτω για να μεγαλώσετε το ραντάρ.
+- Οι γεωφράξεις σημείων πορείας έχουν περίγραμμα, και η προβολή λέει όταν είστε μέσα σε μία.
+- Οι συνεδρίες [έρευνας σήματος](#signal-survey) που εμφανίζονται στον χάρτη ζωγραφίζονται στο έδαφος γύρω σας, με τα ίδια χρώματα, σε απόσταση περίπου 300 m. Όσο μια έρευνα καταγράφει, η προβολή το λέει με τον αριθμό των μετρήσεών της, ώστε να περπατάτε μια διαδρομή και να βλέπετε την κάλυψη να γεμίζει.
 
-Tap the mesh view button (**Open mesh view**) in the map's top bar to see the whole mesh, filtered by the same **Filter map** settings as the map. The node list's touch & hold menu, a node's detail page, its compass sheet, its position log, and a traceroute map open the view too. Opened from a node, it shows only that node, plus the track or route you came from.
+Όταν η θέση του τηλεφώνου σας δεν έχει υψόμετρο, οι στόχοι βρίσκονται στο ίδιο επίπεδο με εσάς και η προβολή λέει ότι το ύψος είναι κατά προσέγγιση. Χωρίς πρόσβαση στην κάμερα, ή όσο το τηλέφωνο είναι πολύ ζεστό, η προβολή συνεχίζει ως πυξίδα.
 
-- **Tap** a node to open its detail page, or a waypoint to open its info.
-- **Touch & hold** a node or waypoint to find it. The view says how far to turn and tilt, the phone ticks as you turn closer, and it pulses once you are on target.
-- A node whose position uncertainty covers your own spot has no meaningful direction, so it goes on the radar at the bottom instead. Point the phone down to enlarge the radar.
-- Waypoint geofences are outlined, and the view says when you are inside one.
-- [Signal survey](#signal-survey) sessions shown on the map are painted on the ground around you, in the same colors, out to about 300 m. While a survey records, the view says so with its reading count, so you can walk a route and watch coverage fill in.
+## Σημεία πορείας
 
-When your phone's position has no altitude, targets sit level with you and the view says elevation is approximate. Without camera access, or while the phone is too hot, the view carries on as a compass.
+Τα σημεία πορείας είναι κοινοποιημένα σημεία ενδιαφέροντος, ορατά σε όλο το mesh σας.
 
-## 3D map on Android XR
+### Δημιουργία σημείου πορείας
 
-On an Android XR headset, the Google Play build adds a **Full Space** button. Full Space is the headset mode in which the app shares the room with 3D content. There the app stays as its own panel and gains a row of controls:
+Ο κόμβος σας πρέπει να είναι συνδεδεμένος — ο χάρτης αγνοεί το πάτημα παρατεταμένα όσο δεν είναι, επειδή η αποθήκευση σημείου πορείας σημαίνει εκπομπή του.
 
-- **Home Space** leaves Full Space, and **3D map** opens or closes the terrain table.
-- **Map panel** docks the 2D map beside the app. **Open in panel**, at the top of a conversation or a node's details, docks that screen too, up to three at once. In Home Space it opens a separate window instead.
-- **MT_SW Hardware Showcase** puts your mesh's nodes on a wall rack and device models on a table, at real size.
-- **Passthrough** steps between the headset's own setting, a dimmed room and a hidden room, on headsets that let apps change it.
+1. Πατήστε παρατεταμένα τον χάρτη στο επιθυμητό σημείο.
+2. Εισαγάγετε όνομα και προαιρετική περιγραφή.
+3. Επιλέξτε εικονίδιο/emoji για το σημείο πορείας.
+4. Πατήστε **Αποστολή** για να το μοιραστείτε με το mesh.
 
-Turn a palm up to see a card with your node's name, connection, battery level and unread messages. Chirpy stands beside the app and reacts to messages, alerts and lost connections, and a new message plays a sound.
+Τα σημεία πορείας εκπέμπονται πάντα σε ολόκληρο το mesh, στο κύριο κανάλι. Σε αντίθεση με ένα μήνυμα, ένα σημείο πορείας δεν μπορεί να απευθυνθεί σε ένα κανάλι ή να σταλεί ως άμεσο μήνυμα.
 
-Full Space asks for head tracking, and for hand tracking for the palm card. The showcase, setting the table on a desk and scanning QR codes ask for access to the room's surfaces. Everything else works if you refuse. FOSS builds run on a headset as the flat app only.
+### Ιδιότητες σημείου πορείας
 
-**3D map** stands a terrain table beside the app, built from the positions your nodes have shared and centered on your connected node when it has a position. **Show in 3D** in a node's details opens the table centered on that node. The table shows:
+| Ιδιότητα | Περιγραφή |
+|----------|-------------|
+| Όνομα | Σύντομο αναγνωριστικό (έως 29 χαρακτήρες) |
+| Περιγραφή | Προαιρετική, μεγαλύτερη περιγραφή |
+| Εικονίδιο | Emoji οπτικού δείκτη στον χάρτη |
+| Κλειδωμένο | Αν είναι κλειδωμένο, μόνο ο δημιουργός μπορεί να το επεξεργαστεί ή να το διαγράψει |
+| Λήξη | Προαιρετική ημερομηνία και ώρα αυτόματης αφαίρεσης |
+| Γεωφράξη | Προαιρετική περιοχή ειδοποίησης εισόδου/εξόδου — δείτε [Γεωφράξεις σημείων πορείας](#waypoint-geofences) |
 
-- the terrain in relief, with any of the 2D map's raster base maps draped over it, satellite first, or in elevation colors when you pick **Elevation**
-- elevation contours when you turn on **Contours**, in meters or feet by your [units setting](units-and-locale)
-- buildings, where a downloaded offline region reaches zoom 13 or closer
-- nodes as chips like the 2D map's, with routers and other infrastructure nodes standing as towers
-- comets that fly along the links from each node your node hears, colored by signal quality, and along both directions of the last traceroute that had a route
+### Λήξη σημείου πορείας
 
-The table's control panel holds the base map and **Elevation** chips, **Contours**, **Buildings** and a **Zoom** slider, plus the credits for what is on the table. **Buildings** appears only when a downloaded region has them. The terrain downloads as the table builds, so it needs a network connection; if that fails the app says the terrain could not be loaded. With no positioned nodes there is no area to show. Where no terrain data exists, the ground is drawn flat.
+Ένα σημείο πορείας μένει μέχρι να διαγραφεί, εκτός αν ενεργοποιήσετε το **Λήγει** στον επεξεργαστή σημείων πορείας. Ο διακόπτης ορίζει τη λήξη σε οκτώ ώρες από τώρα· αλλάξτε το με τους επιλογείς **Ημερομηνία** και **Ώρα**. Μόλις περάσει αυτή η ώρα, το σημείο πορείας αφαιρείται, κάτι που ταιριάζει σε προσωρινούς δείκτες, όπως σημεία συγκέντρωσης, κίνδυνοι ή τόποι συνάντησης.
 
-## Waypoints
+Τα ληγμένα σημεία πορείας κρύβονται αυτόματα από τον χάρτη, ώστε να μην θολώνουν την εικόνα. Η αντίστροφη μέτρηση λήξης βασίζεται στη απόλυτη ώρα που επιλέξατε, όχι σε διάρκεια από τη στιγμή που δημιουργήθηκε ή ελήφθη το σημείο πορείας.
 
-Waypoints are shared points of interest, visible to everyone on your mesh.
+### Γεωφράξεις σημείων πορείας
 
-### Creating a Waypoint
+Οποιοδήποτε σημείο πορείας μπορεί επίσης να ορίσει μια **γεωφράξη** — μια περιοχή ειδοποίησης — ώστε εσείς ή άλλοι να ειδοποιείστε όταν ένας κόμβος μπαίνει ή βγαίνει από αυτήν:
 
-Your node must be connected — the map ignores a touch & hold while it is not, because saving a waypoint means broadcasting it.
+1. Ορίστε **ακτίνα γεωφράξης** από τα έτοιμα τσιπ (ή **Κλειστό** για απενεργοποίηση), ή πατήστε **Ορισμός περιοχής στον χάρτη** για να σχεδιάσετε αντί γι' αυτό μια ορθογώνια περιοχή.
+2. Μόλις οριστεί μια περιοχή, ενεργοποιήστε το **Ειδοποίηση κατά την είσοδο** και/ή το **Ειδοποίηση κατά την έξοδο**.
+3. Προαιρετικά ενεργοποιήστε το **Μόνο αγαπημένα** για να περιορίσετε τις ειδοποιήσεις στους αγαπημένους κόμβους σας.
 
-1. Touch & hold the map at the desired location.
-2. Enter a name and optional description.
-3. Choose an icon/emoji for the waypoint.
-4. Tap **Send** to share with the mesh.
+Επειδή τα σημεία πορείας (και οι γεωφράξεις τους) εκπέμπονται σε ολόκληρο το mesh, μόνο ο **δημιουργός** ειδοποιείται από προεπιλογή. Αν κάποιος άλλος σας μοιραστεί ένα σημείο πορείας με γεωφράξη, η σελίδα λεπτομερειών του προσφέρει το **Ειδοποίηση για διελεύσεις** ώστε να λαμβάνετε και εσείς ειδοποιήσεις εισόδου/εξόδου γι' αυτό.
 
-Waypoints always broadcast to the whole mesh on the primary channel. Unlike a message, a waypoint cannot be addressed to one channel or sent as a direct message.
+### Διαχείριση σημείων πορείας
 
-### Waypoint Properties
+- Πατήστε ένα σημείο πορείας για να δείτε το όνομα, την περιγραφή και την ακτίνα της γεωφράξης του. Στις εκδόσεις **Google Play** το πρώτο πάτημα ανοίγει τη φούσκα πληροφοριών του δείκτη — πατήστε τη φούσκα για να ανοίξετε το ίδιο το σημείο πορείας
+- Τα **κλειδωμένα σημεία πορείας** μπορούν να αλλάξουν στο mesh μόνο από τον κόμβο που τα κλείδωσε
+- Τα ξεκλείδωτα σημεία πορείας μπορούν να τα επεξεργαστεί κάθε μέλος του mesh όσο είναι συνδεδεμένο σε κόμβο — η αποθήκευση εκπέμπει ξανά το σημείο πορείας
+- Η επιβεβαίωση διαγραφής αφαιρεί το δικό σας αντίγραφο. Για να αφαιρεθεί και από τους χάρτες όλων των άλλων, επιλέξτε **Διαγραφή για όλους** στο παράθυρο διαγραφής· αυτό το πλαίσιο εμφανίζεται μόνο για σημείο πορείας που μπορείτε να αλλάξετε (ξεκλείδωτο, ή κλειδωμένο από εσάς) και μόνο όσο είστε συνδεδεμένοι
 
-| Property   | Περιγραφή                                                                      |
-| ---------- | ------------------------------------------------------------------------------ |
-| Ονομα      | Short identifier (max 29 characters)                        |
-| Περιγραφή  | Optional longer description                                                    |
-| Icon       | Visual marker emoji on the map                                                 |
-| Κλειδωμένο | If locked, only the creator can edit or delete                                 |
-| Expiration | Optional auto-remove date and time                                             |
-| Geofence   | Optional enter/exit alert area — see [Waypoint Geofences](#waypoint-geofences) |
+## Επίπεδα χάρτη
 
-### Waypoint Expiration
+Πατήστε το εικονίδιο επιπέδων στον χάρτη για να ανοίξετε τη **Διαχείριση επιπέδων χάρτη**. Εισάγει δικές σας επικαλύψεις σε μορφή `.kml`, `.kmz` ή GeoJSON, συμπεριλαμβανομένων των επικαλύψεων εδάφους KMZ (γεωαναφερόμενες εικόνες, όπως εξαγόμενα τοπογραφικά ή αεροφωτογραφίες), που απλώνονται στα όρια που δηλώνουν. Προσθέστε ένα επιλέγοντας αρχείο με **Προσθήκη επιπέδου**, ανοίγοντας αρχείο με το MT_SW, ή μοιράζοντάς το στην εφαρμογή από άλλη εφαρμογή. Ένα αρχείο που ανοίγεται ή μοιράζεται έτσι απορρίπτεται αν ξεπερνά τα 50 MB (10 MB για GeoJSON). Η **Προσθήκη επιπέδου δικτύου** παίρνει αντί γι' αυτό ένα όνομα και ένα URL `https://` που δείχνει σε αρχείο KML ή GeoJSON (το `http://` λειτουργεί επίσης στον υπολογιστή, αλλά στο Android μόνο για το `localhost`)· αυτό το επίπεδο έχει έπειτα το δικό του κουμπί ανανέωσης στο φύλλο. Το φύλλο κυλά ως μία σελίδα, ώστε η λίστα επιπέδων να μένει προσβάσιμη κάτω από μια μεγάλη λίστα κατεβασμένων περιοχών. Στις εκδόσεις **Google Play** το κουμπί ανανέωσης της γραμμής εργαλείων ξαναφέρνει ταυτόχρονα κάθε ορατό επίπεδο δικτύου.
 
-A waypoint stays until it is deleted unless you turn on **Expires** in the waypoint editor. The switch starts the expiry eight hours out; change it with the **Date** and **Time** pickers. Once that time passes, the waypoint is removed, which suits temporary markers such as rally points, hazards, or meeting locations.
+Το μέγεθος ενός επιπέδου περιορίζεται για να προστατεύεται η μνήμη: ένα επίπεδο GeoJSON άνω των 10 MB και ένα KML ή KMZ άνω των 50 MB απορρίπτονται κατά την εισαγωγή και δεν σχεδιάζονται, και ένα αρχείο `.json` που δεν είναι GeoJSON απορρίπτεται. Στις εκδόσεις **Google Play**, ένα επίπεδο με περισσότερη λεπτομέρεια από όση χωράει ο χάρτης μένει χωρίς σχέδιο, και ένα μήνυμα αναφέρει το όνομά του.
 
-Expired waypoints are automatically hidden from the map so they don't clutter the display. The expiration countdown is based on the absolute time you picked, not a duration from when the waypoint was created or received.
+Τα εισαγόμενα επίπεδα εμφανίζονται σε λίστα με διακόπτη για να εμφανίζεται ή να κρύβεται το καθένα, και με επιλογή αφαίρεσης. Κάθε επίπεδο — εισαγόμενο ή ενσωματωμένη επικάλυψη — έχει το δικό του ρυθμιστικό αδιαφάνειας όσο είναι ενεργοποιημένο, ώστε μια επικάλυψη να μπορεί να ξεθωριάσει αντί να απενεργοποιείται μόνο. Αυτό λειτουργεί στην έκδοση Google Play, στην έκδοση FOSS και στον **υπολογιστή**, που μοιράζεται την ίδια αποθήκη επιπέδων και τον ίδιο επιλογέα αρχείων.
 
-### Waypoint Geofences
+### Σχεδιαστής κάλυψης
 
-Any waypoint can also define a **geofence** — an alert area — so you or others get notified when a node enters or leaves it:
+Ο **Σχεδιαστής κάλυψης** εκτιμά την κάλυψη RF για έναν πομπό και τη σχεδιάζει στον χάρτη ως έγχρωμη επικάλυψη. Ανοίγει από το κουμπί Σχεδιαστή κάλυψης στη γραμμή εργαλείων του χάρτη, ή από τη σελίδα λεπτομερειών ενός κόμβου με **Εκτίμηση κάλυψης** (εμφανίζεται μόνο για κόμβους με γνωστή θέση). Η φόρμα έχει τέσσερις ενότητες:
 
-1. Set a **geofence radius** from the preset chips (or **Off** to disable), or tap **Set area on map** to draw a custom rectangular area instead.
-2. Once a region is set, toggle **Notify on enter** and/or **Notify on exit**.
-3. Optionally enable **Favorites only** to limit alerts to your favorited nodes.
+- **Τοποθεσία / Πομπός**: όνομα, γεωγραφικό πλάτος και μήκος, **Ισχύς TX (W)**, **Συχνότητα (MHz)**, **Ύψος κεραίας (m)** και **Κέρδος κεραίας (dBi)**. Τσιπ όπως **Χρήση της τρέχουσας θέσης του κόμβου** και **Χρήση του κέντρου χάρτη** συμπληρώνουν τις συντεταγμένες.
+- **Δέκτης**: **Ευαισθησία δέκτη (dBm)** και **Ύψος δέκτη (m)**.
+- **Επιλογές προσομοίωσης**: **Μέγιστη εμβέλεια (km)**, από 1 έως 150.
+- **Εμφάνιση**: **Παλέτα χρωμάτων**.
 
-Since waypoints (and their geofences) are broadcast to the whole mesh, only the **creator** is alerted by default. If someone else shares a geofenced waypoint with you, its detail view offers a **Notify me of crossings** opt-in so you can also receive enter/exit alerts for it.
+Πατήστε **Εκτίμηση κάλυψης** για να τον εκτελέσετε. Η εφαρμογή υπολογίζει μόνη της την εκτίμηση, με το μοντέλο διάδοσης ITU-R P.1812 πάνω από έδαφος Mapterhorn, τόσο στο Google Play, στο FOSS, στον υπολογιστή όσο και στην εφαρμογή web. Το έδαφος κατεβαίνει την πρώτη φορά που εκτιμάται μια περιοχή, οπότε αυτό το βήμα χρειάζεται σύνδεση δικτύου· αν αποτύχει, η φόρμα επιστρέφει με σημείωση να ελέγξετε τη σύνδεσή σας. Η ολοκληρωμένη εκτίμηση προστίθεται στη **Διαχείριση επιπέδων χάρτη** ως επίπεδο εκτίμησης κάλυψης, και ο χάρτης μετακινείται σε αυτό.
 
-### Managing Waypoints
+### Έρευνα σήματος
 
-- Tap a waypoint to see its name, description, and geofence radius. On **Google Play** builds the first tap opens the marker's info bubble — tap the bubble to open the waypoint itself
-- **Locked waypoints** can only be changed on the mesh by the node that locked them
-- Unlocked waypoints can be edited by any mesh member while connected to a node — saving re-broadcasts the waypoint
-- Confirming a delete removes your own copy. To remove it from everyone else's map too, select **Delete for everyone** in the delete dialog; that box appears only for a waypoint you may change (unlocked, or locked by you) and only while you are connected
+Ο Σχεδιαστής κάλυψης προβλέπει την κάλυψη· η **Έρευνα σήματος** την μετράει. Ενεργοποιήστε την **Καταγραφή** στο κάτω μέρος του φύλλου επιπέδων, και μετά περπατήστε ή οδηγήστε με τη συσκευή σας. Κάθε πακέτο που ακούει η συσκευή μέσω LoRa καταγράφεται με την ισχύ σήματός του (RSSI και SNR) και την τοποθεσία του τηλεφώνου σας εκείνη τη στιγμή. Η έρευνα μόνο ακούει: δεν στέλνει τίποτα στο mesh.
 
-## Map Layers
+![Στοιχεία ελέγχου έρευνας σήματος που καταγράφουν συνεδρία, με υπόμνημα χρωμάτων, διακόπτη θερμικού χάρτη και δύο συνεδρίες στη λίστα](../../assets/screenshots/map_signal_survey.png)
 
-Tap the layers icon on the map to open **Manage Map Layers**. It imports your own overlays in `.kml`, `.kmz`, or GeoJSON format, including KMZ ground overlays (georeferenced images, such as exported topo or aerial tiles), which drape at their stated bounds. Add one by picking a file with **Add Layer**, opening a file with MT_SW, or sharing it into the app from another app. A file opened or shared this way is refused if it is over 50 MB (10 MB for GeoJSON). **Add Network Layer** instead takes a name and an `https://` URL pointing at a KML or GeoJSON file (`http://` also works on Desktop, but on Android only for `localhost`); that layer then carries its own refresh button in the sheet. The sheet scrolls as one page, so the layer list stays reachable under a long list of downloaded regions. On **Google Play** builds the toolbar's refresh button re-fetches every visible network layer at once.
+Κάθε φορά που ενεργοποιείτε την **Καταγραφή** ξεκινά νέα συνεδρία, και όταν την απενεργοποιείτε η συνεδρία τελειώνει. Η συνεδρία σχεδιάζεται στον χάρτη καθώς καταγράφει: έγχρωμα τετράγωνα κατά μήκος της διαδρομής σας, το καθένα αντιπροσωπεύει την καλύτερη μέτρηση που πάρθηκε μέσα του. Τα τετράγωνα έχουν περίπου 50 m πλάτος σε επίπεδο δρόμου και μεγαλώνουν όσο απομακρύνεστε με ζουμ, ώστε μια έρευνα να φαίνεται και σε επίπεδο πόλης.
 
-A layer's size is capped to protect memory: a GeoJSON layer over 10 MB and a KML or KMZ over 50 MB are refused at import and not drawn, and a `.json` file that isn't GeoJSON is refused. On **Google Play** builds, a layer with more detail than the map has room to draw is left undrawn, and a message names the layer.
+- **Τα χρώματα** βαθμολογούν το καλύτερο SNR του τετραγώνου σε σχέση με την προεπιλογή του modem στην οποία καταγράφηκε η συνεδρία, την ίδια βαθμολογία που χρησιμοποιεί το μετρητή σήματος: το πράσινο είναι καλό, το κίτρινο μέτριο, το πορτοκαλί κακό και το κόκκινο πολύ αδύναμο για να βασιστείτε. Δείτε [Πώς λειτουργεί ο μετρητής σήματος](signal-meter).
+- **Πατήστε ένα τετράγωνο** για το SNR και το RSSI του, πόσες μετρήσεις περιέχει, πόσοι κόμβοι ακούστηκαν εκεί και πότε ήρθε η τελευταία. Γραμμές συνδέουν το τετράγωνο με κάθε κόμβο που ακούστηκε εκεί απευθείας, με το χρώμα του σήματός του, ώστε να βλέπετε ποιος κόμβος καλύπτει ποιον δρόμο. Μια γραμμή τελειώνει όπου ο κόμβος αναφέρει τη θέση του, με την ακρίβεια που μοιράζεται· ένας κόμβος που δεν μοιράζεται θέση δεν παίρνει γραμμή.
+- **Το Εμφάνιση ως θερμικός χάρτης** αντικαθιστά τα τετράγωνα με ομαλή λάμψη στα ίδια χρώματα. Κάθε χρώμα λάμπει εκεί όπου πέρασε η διαδρομή από τετράγωνα εκείνης της βαθμολογίας, οπότε ένα σημείο όπου σταθήκατε για ώρα δεν λάμπει περισσότερο από ένα από το οποίο απλώς περάσατε. Τα τετράγωνα δεν πατιούνται όσο εμφανίζεται ο θερμικός χάρτης.
+- **Στην [προβολή επαυξημένης πραγματικότητας mesh](#ar-mesh-view)** οι ορατές συνεδρίες ζωγραφίζονται στο έδαφος γύρω σας.
+- **Οι συνεδρίες** αναγράφονται κάτω από τον διακόπτη, με τα πιο πρόσφατα πρώτα. Το μάτι εμφανίζει ή κρύβει μια συνεδρία στον χάρτη, το κουμπί λήψης εξάγει τις μετρήσεις της ως CSV σε αρχείο που επιλέγετε, και ο κάδος τη διαγράφει.
 
-Imported layers are listed with a toggle to show/hide each one and an option to remove it. Each layer — imported or built-in overlay — carries its own opacity slider while it is switched on, so an overlay can be faded back rather than only switched off. This works on the Google Play build, the FOSS build, and **Desktop**, which shares the same layer store and file picker.
+Η καταγραφή είναι κλειστή μέχρι να την ενεργοποιήσετε, και μένει ενεργή μέχρι να την απενεργοποιήσετε ή να κλείσει η εφαρμογή, οπότε συνεχίζει να χρησιμοποιεί την τοποθεσία ενώ η εφαρμογή τρέχει στο παρασκήνιο. Οι μετρήσεις κρατιούνται ανά συσκευή. Μένουν στη συσκευή σας εκτός αν τις εξάγετε, και περιλαμβάνονται σε αντίγραφο ασφαλείας της βάσης δεδομένων. Μια μέτρηση τοποθετείται εκεί όπου βρίσκεται η συσκευή: με το δικό της GPS όσο η τελευταία του θέση είναι μικρότερη από 15 δευτερόλεπτα, αλλιώς με τη θέση του τηλεφώνου σας αν είναι μικρότερη από 15 δευτερόλεπτα και ακριβής στα 50 m, ή αν δεν αναφέρει καθόλου ακρίβεια. Μια συσκευή με σταθερή θέση, ή ένα GPS που αναφέρει ότι στέκεται ακίνητο, τοποθετείται σε εκείνη τη θέση. Για συσκευή συνδεδεμένη μέσω δικτύου, χρησιμοποιείται η τοποθεσία του τηλεφώνου μόνο όσο η συσκευή δεν αναφέρει δική της θέση, αφού μπορεί να βρίσκεται αλλού. Χωρίς κανένα από τα δύο, τίποτα δεν καταγράφεται· η γραμμή κάτω από την **Καταγραφή** λέει τι λείπει, με κουμπί για να δώσετε πρόσβαση ή να ανοίξετε τις ρυθμίσεις τοποθεσίας. Η καταγραφή σταματά επίσης όσο δεν είναι συνδεδεμένη καμία συσκευή, και για τα πρώτα 15 δευτερόλεπτα μετά τη σύνδεση. Η έρευνα σήματος λειτουργεί σε Android, iPhone/iPad και υπολογιστή. Ο υπολογιστής δεν έχει δική του τοποθεσία, οπότε χρησιμοποιεί μόνο τη θέση GPS της συνδεδεμένης συσκευής· μέχρι η συσκευή να αναφέρει μία, η γραμμή κάτω από την **Καταγραφή** λέει ότι περιμένει.
 
-### Site Planner
+## Κοινοποίηση θέσης
 
-**Site Planner** estimates RF coverage for a transmitter and draws it on the map as a color-coded overlay. Open it from the Site Planner button in the map toolbar, or from a node's detail page with **Estimate coverage** (shown only for nodes with a known position). The form has four sections:
+### Ενεργοποίηση κοινοποίησης θέσης
 
-- **Site / Transmitter**: name, latitude and longitude, **TX power (W)**, **Frequency (MHz)**, **Antenna height (m)**, and **Antenna gain (dBi)**. Chips such as **Use current node location** and **Use map center** fill in the coordinates.
-- **Receiver**: **Receiver sensitivity (dBm)** and **Receiver height (m)**.
-- **Simulation Options**: **Max range (km)**, from 1 to 150.
-- **Display**: **Color palette**.
+Ο κόμβος σας μοιράζεται τη θέση GPS με βάση:
+- **Διάστημα εκπομπής** — μοιράζεται τη θέση σε σταθερό χρονικό διάστημα
+- **Έξυπνη θέση** — μοιράζεται μόνο αφού έχετε μετακινηθεί αρκετά· το **Ελάχιστο διάστημα** ορίζει το μικρότερο κενό ανάμεσα στις εκπομπές και η **Ελάχιστη απόσταση** πόσο πρέπει να μετακινηθείτε
+- **Σταθερή θέση** — δημοσιεύει γεωγραφικό πλάτος, μήκος και υψόμετρο που εισάγετε χειροκίνητα αντί για την ανάγνωση GPS
+- **Λειτουργία GPS** — **Ενεργοποιημένο**, **Απενεργοποιημένο** ή **Δεν υπάρχει** σε αυτό το υλικό· προσφέρεται μόνο όσο η **Σταθερή θέση** είναι κλειστή
 
-Tap **Estimate coverage** to run it. The app computes the estimate itself, using the ITU-R P.1812 propagation model over Mapterhorn terrain, on Google Play, FOSS, Desktop, and the web app alike. The terrain downloads the first time an area is estimated, so that step needs a network connection; if it fails, the form comes back with a note to check your connection. The finished estimate is added under **Manage Map Layers** as a coverage estimate layer, and the map moves to it.
+Ρυθμίστε τη συμπεριφορά θέσης στις **Ρυθμίσεις → Ρυθμίσεις συσκευής → Θέση**, και η αποθήκευσή της κάνει επανεκκίνηση του κόμβου. Χωρίς σύνδεση η οθόνη ανοίγει μόνο για ανάγνωση, με υπενθύμιση να συνδεθείτε πριν αλλάξετε οτιδήποτε. Για την πλήρη λίστα πεδίων, δείτε [Ρυθμίσεις — Συσκευή και χρήστης](settings-radio-user).
 
-### Signal Survey
+### Θέματα ιδιωτικότητας
 
-Site Planner predicts coverage; **Signal survey** measures it. Turn on **Record** at the bottom of the layers sheet, then walk or drive with your radio. Each packet the radio hears over LoRa is logged with its signal strength (RSSI and SNR) and your phone's location at that moment. The survey only listens: it sends nothing onto the mesh.
+> 🔒 **Απόρρητο:** Τα δεδομένα θέσης εκπέμπονται σε όλους τους κόμβους του καναλιού σας. Αν δεν θέλετε να μοιράζεστε την τοποθεσία σας, ορίστε τη **Λειτουργία GPS** σε **Απενεργοποιημένο**, ή χρησιμοποιήστε **Σταθερή θέση** κάπου αλλού. Για να συνεχίσετε να μοιράζεστε θέση χωρίς να εντοπίζεστε ακριβώς, επεξεργαστείτε το κανάλι στις **Ρυθμίσεις → Κανάλια**, απενεργοποιήστε την **Ακριβή τοποθεσία** και ορίστε το ρυθμιστικό από κάτω· τότε το κανάλι δημοσιεύει μια κατά προσέγγιση περιοχή, που εμφανίζεται ως ± μια απόσταση, αντί για ακριβές σημείο. Ένα κανάλι που δεν είναι ασφαλώς κρυπτογραφημένο (κλειδί ενός byte, το προεπιλεγμένο κλειδί, ή κανένα κλειδί στο κύριο κανάλι ή σε δευτερεύον του οποίου το κύριο είναι ένα από αυτά) δεν μπορεί να μεταφέρει ακριβή τοποθεσία: ο διακόπτης απενεργοποιείται με το μήνυμα «Μη διαθέσιμο σε κανάλι που δεν είναι ασφαλώς κρυπτογραφημένο», και το ρυθμιστικό σταματά στα 15 bit.
 
-![Signal survey controls recording a session, with the color legend, the heatmap switch, and two sessions listed](../../assets/screenshots/map_signal_survey.png)
+## Πηγές χαρτών
 
-Each time you turn **Record** on starts a new session, and turning it off ends it. The session draws on the map as it records: colored squares along your route, each standing for the clearest reading taken inside it. Squares are about 50 m across at street level and grow as you zoom out, so a survey stays visible at city scale.
+Κάθε έκδοση προσφέρει επιλογέα βασικού χάρτη από τη γραμμή εργαλείων. Οι εκδόσεις **Google Play** ανοίγουν στους
+δικούς τους τύπους χαρτών της Google· οι εκδόσεις **FOSS** και **υπολογιστή** ανοίγουν στα διανυσματικά στυλ
+του MapLibre. Πιο κάτω στον επιλογέα βασικού χάρτη, και οι τρεις προσφέρουν τους ίδιους βασικούς χάρτες raster:
 
-- **Colors** rate the square's best SNR against the modem preset the session was recorded on, the same rating the signal meter uses: green is good, yellow fair, orange bad, and red too weak to rely on. See [How the Signal Meter Works](signal-meter).
-- **Tap a square** for its SNR and RSSI, how many readings it holds, how many nodes were heard there, and when the last one arrived. Lines run from the square to each node heard there directly, in the color of that node's signal, so you can see which node covers which street. A line ends where the node reports its position, at the precision it shares; a node that shares no position gets no line.
-- **Show as heatmap** swaps the squares for a smooth glow in the same colors. Each color glows where the route passed through squares of that rating, so a spot you stood at for a while glows no brighter than one you drove past. Squares cannot be tapped while the heatmap shows.
-- **In the [AR mesh view](#ar-mesh-view)** the visible sessions are painted on the ground around you.
-- **Sessions** are listed under the switch, newest first. The eye shows or hides a session on the map, the download button exports its readings as CSV to a file you choose, and the trash deletes it.
+| Βασικός χάρτης | Σημειώσεις |
+| --- | --- |
+| Normal / Satellite / Terrain / Hybrid | Μόνο Google Play — οι δικοί τους τύποι χαρτών της Google |
+| Liberty | Προεπιλογή σε FOSS και υπολογιστή. Διανυσματικός χάρτης δρόμων |
+| Positron | Μόνο FOSS και υπολογιστή. Διανυσματικός χάρτης χαμηλής αντίθεσης· κρατά ευανάγνωστους τους δείκτες κόμβων |
+| Dark | Μόνο FOSS και υπολογιστή. Διανυσματικός χάρτης κατάλληλος για σκούρα θέματα |
+| OpenStreetMap | Κλασικά πλακίδια δρόμων raster |
+| OpenTopoMap | Raster τοπογραφικός χάρτης |
+| USGS Topo / USGS Imagery | Μόνο κάλυψη ΗΠΑ |
+| Esri Topo / Esri Imagery | Τοπογραφικός χάρτης και δορυφορικές εικόνες |
 
-Recording is off until you turn it on, and stays on until you turn it off or the app shuts down, so it keeps using location while the app runs in the background. Readings are kept per radio. They stay on your device unless you export them, and they are included in a database backup. A reading is placed where the radio is: by the radio's own GPS while its last fix is under 15 seconds old, otherwise by your phone's fix if that is under 15 seconds old and accurate to 50 m, or reports no accuracy at all. A radio with a fixed position, or a GPS reporting it is standing still, is placed at that position. For a radio connected over the network the phone's location is used only while the radio reports no position of its own, since the radio may be somewhere else. With neither, nothing is logged; the line under **Record** says what is missing, with a button to grant access or open location settings. Recording is also paused while no radio is connected and for the first 15 seconds after connecting. Signal survey is on Android only.
+Οι επικαλύψεις μπορούν να ενεργοποιηθούν πάνω σε οποιονδήποτε βασικό χάρτη, από το φύλλο επιπέδων:
 
-## Position Sharing
+- **Ραντάρ καιρού** — ανακλαστικότητα NOAA NEXRAD (κάλυψη ΗΠΑ)
+- **Σκίαση** — ανάγλυφο εδάφους από διαδικτυακή πηγή πλακιδίων, μόνο σε **FOSS** και **υπολογιστή**· το Google
+  Play σχεδιάζει τη σκίαση από κατεβασμένο έδαφος εκτός σύνδεσης. Χρήσιμο για να καταλάβετε γιατί αποτυγχάνει
+  μια ζεύξη, αφού η εμβέλεια LoRa περιορίζεται από το έδαφος
 
-### Enabling Position Sharing
+### Προσθήκη δικής σας πηγής πλακιδίων
 
-Your node shares its GPS position based on:
-
-- **Broadcast Interval** — share the position on a fixed timer
-- **Smart Position** — share only once you have moved far enough; **Minimum Interval** sets the shortest gap between broadcasts and **Minimum Distance** how far you must move
-- **Fixed Position** — publish a latitude, longitude, and altitude you enter by hand instead of the GPS reading
-- **GPS Mode** — **Enabled**, **Disabled**, or **Not Present** on this hardware; offered only while **Fixed Position** is off
-
-Configure position behavior in **Settings → Device configuration → Position**, and saving it reboots the node. Without a connection the screen opens read-only, with a prompt to connect before changing anything. For the full field list, see [Settings — Radio & User](settings-radio-user).
-
-### Privacy Considerations
-
-> 🔒 **Privacy:** Position data is broadcast to all nodes on your channel. If you don't want your location shared, set **GPS Mode** to **Disabled**, or use a **Fixed Position** somewhere else. To keep sharing a position without pinpointing yourself, edit the channel in **Settings → Channels**, turn **Precise location** off, and set the slider beneath it — the channel then publishes an approximate area, shown as ± a distance, instead of an exact point. A channel that is not securely encrypted (a one-byte key, the default key, or no key on the primary channel or on a secondary whose primary is one of these) cannot carry precise location: the switch is disabled with "Not available on a channel that is not securely encrypted", and the slider stops at 15 bits.
-
-## Map Sources
-
-Every build offers a base map picker from the map toolbar. **Google Play** builds open on Google's own
-map types; **FOSS** and **Desktop** builds open on MapLibre's vector styles. Further down the base map
-picker, all three offer the same raster base maps:
-
-| Base map                              | Notes                                                                                              |
-| ------------------------------------- | -------------------------------------------------------------------------------------------------- |
-| Normal / Satellite / Terrain / Hybrid | Google Play only — Google's own map types                                                          |
-| Liberty                               | Default on FOSS and Desktop. Vector street map                                     |
-| Positron                              | FOSS and Desktop only. Low-contrast vector map; keeps node markers legible over it |
-| Σκούρο                                | FOSS and Desktop only. Vector map suited to dark themes                            |
-| OpenStreetMap                         | Classic raster street tiles                                                                        |
-| OpenTopoMap                           | Raster topographic                                                                                 |
-| USGS Topo / USGS Imagery              | US coverage only                                                                                   |
-| Esri Topo / Esri Imagery              | Topographic and satellite imagery                                                                  |
-
-Overlays can be toggled on top of any base map, from the layers sheet:
-
-- **Weather radar** — NOAA NEXRAD reflectivity (US coverage)
-- **Hillshade** — terrain relief from an online tile source, on **FOSS** and **Desktop** only; Google
-  Play draws hillshade from downloaded offline terrain instead. Useful for understanding why a link
-  fails, since LoRa range is limited by terrain
-
-### Adding your own tile source
-
-Any XYZ tile endpoint can be added as a base map, on every flavor and on desktop. Open **Manage Custom
-Tile Sources** at the foot of the base map picker and paste a URL template using `{z}`, `{x}` and `{y}`
-— plus `{s}` if the provider uses rotating subdomains. A national mapping service, for example:
+Οποιοδήποτε τελικό σημείο πλακιδίων XYZ μπορεί να προστεθεί ως βασικός χάρτης, σε κάθε έκδοση και στον υπολογιστή. Ανοίξτε τη **Διαχείριση
+προσαρμοσμένων πηγών πλακιδίων** στο κάτω μέρος του επιλογέα βασικού χάρτη και επικολλήστε ένα πρότυπο URL με `{z}`,
+`{x}` και `{y}` — συν το `{s}` αν ο πάροχος χρησιμοποιεί εναλλασσόμενα υποδομένα. Για παράδειγμα, μια εθνική υπηρεσία χαρτών:
 
 ```text
 https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.pixelkarte-farbe/default/current/3857/{z}/{x}/{y}.jpeg
 ```
 
-On **Android** the template must use `https://`; plain `http://` works only for `localhost`.
+Στο **Android** το πρότυπο πρέπει να χρησιμοποιεί `https://`· το απλό `http://` λειτουργεί μόνο για το `localhost`.
 
-Tiles are cached on disk, so panning does not re-download what you were just looking at.
+Τα πλακίδια αποθηκεύονται στον δίσκο, οπότε η μετακίνηση στον χάρτη δεν κατεβάζει ξανά όσα μόλις βλέπατε.
 
-On **Android**, the same screen also imports a local `.mbtiles` archive for fully offline use.
+Στο **Android**, η ίδια οθόνη εισάγει και τοπικό αρχείο `.mbtiles` για πλήρη χρήση εκτός σύνδεσης.
 
-On **FOSS** builds, select a vector base map first — Liberty, Positron, or Dark — since a download is defined
-against a vector style and **Start Download** stays disabled over a raster one. Frame the area you want on
-screen, then tap **Start Download** in the layers sheet's **Cache Manager** section: that creates a paused pack
-covering the current zoom plus two levels deeper. Press play on the pack's row to download it. While the offline
-database opens, the section shows a progress bar. If it cannot be opened, the section reads **Offline maps are
-unavailable on this device** and **Start Download** stays disabled. If the area cannot be saved, the section
-reads **Couldn't save this area for offline use**.
+Στις εκδόσεις **FOSS**, επιλέξτε πρώτα διανυσματικό βασικό χάρτη — Liberty, Positron ή Dark — αφού ένα κατέβασμα ορίζεται
+πάνω σε διανυσματικό στυλ και το **Έναρξη λήψης** μένει ανενεργό πάνω σε raster. Φέρτε την περιοχή που θέλετε στην οθόνη
+και πατήστε **Έναρξη λήψης** στην ενότητα **Διαχειριστής προσωρινής μνήμης** του φύλλου επιπέδων: δημιουργεί ένα σε παύση
+πακέτο που καλύπτει το τρέχον ζουμ συν δύο επίπεδα βαθύτερα. Πατήστε το play στη γραμμή του πακέτου για να κατεβάσετε. Όσο
+ανοίγει η βάση δεδομένων εκτός σύνδεσης, η ενότητα δείχνει μπάρα προόδου. Αν δεν μπορεί να ανοίξει, η ενότητα γράφει **Οι
+χάρτες εκτός σύνδεσης δεν είναι διαθέσιμοι σε αυτή τη συσκευή** και το **Έναρξη λήψης** μένει ανενεργό. Αν η περιοχή
+δεν μπορεί να αποθηκευτεί, η ενότητα γράφει **Δεν ήταν δυνατή η αποθήκευση αυτής της περιοχής για χρήση εκτός σύνδεσης**.
 
-On **Google Play**, the layers sheet's **Offline Manager** section downloads its own offline regions instead
-— water, roads and administrative boundaries extracted from the public Protomaps basemap dataset, drawn
-directly as map shapes rather than raster tiles. Frame the area you want, tap **Start Download**, and once
-it finishes turn on **Show on map** to draw it. The switch is off by default, so a download never covers up the
-live map unasked. With no network it also names the places and bodies of water in view. **Desktop** has no offline base map downloads, though the offline terrain described next
-does work there.
+Στο **Google Play**, η ενότητα **Διαχειριστής εκτός σύνδεσης** του φύλλου επιπέδων κατεβάζει δικές της περιοχές εκτός σύνδεσης —
+νερό, δρόμους και διοικητικά όρια που εξάγονται από το δημόσιο σύνολο δεδομένων βασικού χάρτη Protomaps, και σχεδιάζονται απευθείας
+ως σχήματα χάρτη αντί για πλακίδια raster. Φέρτε την περιοχή που θέλετε, πατήστε **Έναρξη λήψης**, και όταν τελειώσει ενεργοποιήστε
+το **Εμφάνιση στον χάρτη** για να τη σχεδιάσετε. Ο διακόπτης είναι κλειστός από προεπιλογή, ώστε μια λήψη να μη σκεπάζει
+τον ζωντανό χάρτη χωρίς να το ζητήσετε. Χωρίς δίκτυο ονομάζει επίσης τους τόπους και τα υδάτινα σώματα που φαίνονται. Ο **υπολογιστής**
+δεν έχει λήψεις βασικού χάρτη εκτός σύνδεσης, ενώ το έδαφος εκτός σύνδεσης που περιγράφεται στη συνέχεια λειτουργεί εκεί.
 
-### Offline terrain
+### Έδαφος εκτός σύνδεσης
 
-Hillshade and elevation contours can be downloaded for offline use as well, so a downloaded area still
-shows why a link fails when there is no network. The terrain data comes from Mapterhorn and is credited on
-the map. On **Google Play**, each downloaded region in the **Offline Manager** list has a **Download Terrain**
-button. Terrain attaches to that region and shares its storage limit, and an area too large for terrain asks
-you to zoom in or pick a smaller region. Once the terrain is downloaded, the button gives way to **Hillshade**
-and **Contours** switches, both off until you turn them on. Hillshade draws at full strength to one zoom level past
-the deepest terrain downloaded for that spot, fades to half strength at two levels past and is gone at three; contours keep drawing.
-On **Google Play**, turning on **Hillshade** also offers **Shade Valleys**, off by default, which darkens valleys and
-gorges by how little sky they see, whichever way they face the light. On **FOSS** and **Desktop** builds, the layers sheet
-has an **Offline Terrain** section of its own: frame the area, tap **Start Download**, and the hillshade and
-contours draw automatically from then on, whenever the downloaded area is in view.
+Η σκίαση και οι ισοϋψείς μπορούν επίσης να κατέβουν για χρήση εκτός σύνδεσης, ώστε μια κατεβασμένη περιοχή να δείχνει και πάλι γιατί
+αποτυγχάνει μια ζεύξη όταν δεν υπάρχει δίκτυο. Τα δεδομένα εδάφους προέρχονται από το Mapterhorn και αναγράφονται στον χάρτη. Στο
+**Google Play**, κάθε κατεβασμένη περιοχή στη λίστα **Διαχειριστή εκτός σύνδεσης** έχει κουμπί **Λήψη εδάφους**. Το έδαφος συνδέεται
+με αυτή την περιοχή και μοιράζεται το όριο αποθήκευσής της, και μια περιοχή πολύ μεγάλη για έδαφος σας ζητά να κάνετε ζουμ ή να επιλέξετε
+μικρότερη περιοχή. Μόλις κατέβει το έδαφος, το κουμπί δίνει τη θέση του στους διακόπτες **Σκίαση** και **Ισοϋψείς**, και τα
+δύο κλειστά μέχρι να τους ενεργοποιήσετε. Η σκίαση σχεδιάζεται με πλήρη ένταση έως ένα επίπεδο ζουμ πέρα από το βαθύτερο έδαφος που
+κατέβηκε για εκείνο το σημείο, ξεθωριάζει στη μισή ένταση σε δύο επίπεδα πέρα και εξαφανίζεται στα τρία· οι ισοϋψείς συνεχίζουν να
+σχεδιάζονται. Στο **Google Play**, η ενεργοποίηση της **Σκίασης** προσφέρει επίσης τη **Σκίαση κοιλάδων**, κλειστή από προεπιλογή,
+που σκουραίνει κοιλάδες και φαράγγια ανάλογα με το πόσο λίγο ουρανό βλέπουν, όποια κατεύθυνση κι αν έχουν προς το φως. Στις εκδόσεις
+**FOSS** και **υπολογιστή**, το φύλλο επιπέδων έχει δική του ενότητα **Έδαφος εκτός σύνδεσης**: φέρτε την περιοχή, πατήστε **Έναρξη
+λήψης**, και η σκίαση και οι ισοϋψείς σχεδιάζονται αυτόματα από εκείνη τη στιγμή, όποτε η κατεβασμένη περιοχή είναι στην οθόνη.
 
-On **Google Play**, the **Offline Manager** section also has **Download Terrain Automatically**, on by default. Once you have opened the 3D map or the terrain table on a phone, it keeps terrain for your mesh's area, listed as **3D map area**, and grows it while the app is open. It downloads over mobile data too, so turn it off on a metered plan.
+### Λειτουργία εκτός σύνδεσης
 
-### Going offline
+Μια ένδειξη με το κείμενο **Εκτός σύνδεσης — εμφάνιση αποθηκευμένων δεδομένων χάρτη** εμφανίζεται πάνω στον χάρτη όποτε
+η συσκευή δεν έχει σύνδεση δικτύου. Στις εκδόσεις **Google Play**, αν έχετε εισαγάγει τοπικό αρχείο `.mbtiles`, ο χάρτης
+μεταβαίνει σε αυτό αυτόματα τη στιγμή που χάνεται το δίκτυο — δεν υπάρχει διακόπτης να θυμάστε — και επιστρέφει
+όταν ξανασυνδεθείτε, εφόσον στο μεταξύ δεν έχετε επιλέξει μόνοι σας άλλον βασικό χάρτη. Στις εκδόσεις **FOSS**, μια
+κατεβασμένη περιοχή εκτός σύνδεσης συνεχίζει να σχεδιάζεται μόνη της· η ένδειξη εκεί είναι απλώς ενημερωτική. Ο **υπολογιστής**
+κατεβάζει έδαφος εκτός σύνδεσης αλλά όχι πακέτα βασικού χάρτη, οπότε και εκεί η ένδειξη είναι ενημερωτική.
 
-A pill reading **Offline — showing cached map data** appears over the map whenever the device has no network connection. On **Google Play**
-builds, if you've imported a local `.mbtiles` archive, the map switches to it automatically the moment the
-network drops — no toggle to remember — and switches back once you're reconnected, as long as you haven't
-picked a different base map yourself in between. On **FOSS** builds, a downloaded offline area keeps rendering on
-its own; the pill is purely informational there. **Desktop** downloads offline terrain but no base-map
-packs, so the pill is informational there too.
+## Σχετικά θέματα
 
-## Related Topics
+- [Κόμβοι](nodes) — προβολή και φιλτράρισμα της λίστας κόμβων σας
+- [Μετρήσεις κόμβου](node-metrics) — ποιότητα σήματος και ιστορικό θέσης για μεμονωμένους κόμβους
+- [Τοπική ανακάλυψη Mesh](discovery) — traceroute και πληροφορίες γειτόνων για την κατανόηση της τοπολογίας του mesh
+- [Μονάδες και τοπικές ρυθμίσεις](units-and-locale) — μορφές εμφάνισης απόστασης και συντεταγμένων
 
-- [Nodes](nodes) — view and filter your node list
-- [Node Metrics](node-metrics) — signal quality and position history for individual nodes
-- [Local Mesh Discovery](discovery) — traceroute and neighbor info for understanding mesh topology
-- [Units & Locale](units-and-locale) — distance and coordinate display formats
+## Επίπεδο διάδοσης
+
+Οι ρυθμίσεις επιπέδων χάρτη έχουν ενότητα **Διάδοση (πρόγνωση καιρού)**: ένα έγχρωμο επίπεδο δείχνει πού ο καιρός επεκτείνει την εμβέλεια της ζώνης της συσκευής σας. Έχει επιλογή είδους, ρυθμιστικό διαφάνειας, ρυθμιστικό ώρας (πρόγνωση 24 ωρών) και αυτόματη ανανέωση. Περιγραφή: [Λειτουργίες MT_SW](mt-sw-features). Δεδομένα: Open-Meteo.com (CC BY 4.0). Η πρόγνωση κατεβαίνει για **περιοχές**: μπορείτε να προσθέσετε αρκετές (έως 8), μικρότερες, μεγαλύτερες, περισσότερο ή λιγότερο λεπτομερείς (**Προσθήκη περιοχής για αυτή την προβολή**, με επιλογή λεπτομέρειας: κανονική, λεπτομερής, πολύ λεπτομερής). Οι περιοχές μπορεί να επικαλύπτονται· όπου το κάνουν, σχεδιάζεται από πάνω εκείνη με το πιο λεπτό πλέγμα. Κάθε περιοχή μπορεί να έχει όνομα (πεδίο ονόματος κατά την προσθήκη· όσες δεν έχουν όνομα είναι «Περιοχή 1, 2…»), και όταν έχετε αρκετές, τα περιγράμματά τους σχεδιάζονται στον χάρτη. Κάθε περιοχή αφαιρείται χωριστά με το κουμπί κάδου της, και το **Ενημέρωση όλων των περιοχών** κατεβάζει όλες μαζί, καθεμία μέσα στα δικά της όρια. Οι περιοχές αποθηκεύονται στη συσκευή· η αυτόματη ανανέωση τις ενημερώνει όλες μαζί μόλις η παλαιότερη πρόγνωση είναι μερικών ωρών.

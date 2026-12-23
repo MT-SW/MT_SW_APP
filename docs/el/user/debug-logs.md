@@ -1,9 +1,9 @@
 ---
-title: Debug Logs
-parent: User Guide
+title: Αρχεία καταγραφής σφαλμάτων
+parent: Οδηγός χρήστη
 nav_order: 22
-last_updated: 2026-11-15
-description: View and export the app's own debug logs from inside the app, and attach a capture to a GitHub issue to help diagnose bugs — no adb required.
+last_updated: 2026-11-16
+description: View and export the app's own debug logs from inside the app, and attach a capture to a bug report to help diagnose bugs — no adb required.
 aliases:
   - debug-logs
   - logcat
@@ -11,68 +11,69 @@ aliases:
   - bug-report
 ---
 
-# Debug Logs
+# Αρχεία καταγραφής σφαλμάτων
 
-When something misbehaves, the app's debug logs are the single most useful thing you can attach to a bug report. MT_SW can capture them **for you, from inside the app** — you don't need `adb` or any desktop tooling to collect them.
+Όταν κάτι δεν λειτουργεί σωστά, τα αρχεία καταγραφής της εφαρμογής είναι το πιο χρήσιμο πράγμα που μπορείτε να επισυνάψετε σε αναφορά σφάλματος. Το MT_SW μπορεί να τα συλλέξει **για εσάς, μέσα από την εφαρμογή** — δεν χρειάζεστε `adb` ή κάποιο εργαλείο για υπολογιστή για να τα συλλέξετε.
 
-Open the **Debug Panel** from **Settings → Advanced → Debug Panel**.
+Ανοίξτε τον **Πίνακα αποσφαλμάτωσης** από **Ρυθμίσεις → Για προχωρημένους → Πίνακας αποσφαλμάτωσης**.
 
-If you're filing an issue, export your logs (see [Exporting](#exporting)) and attach the `.txt` file to your report on the [Meshtastic-Android issue tracker](https://github.com/meshtastic/Meshtastic-Android/issues). A log capture that covers the moment the problem happened turns "it doesn't work" into something a developer can actually track down.
+Αν ανοίγετε ζήτημα, εξάγετε τα αρχεία καταγραφής σας (δείτε [Εξαγωγή](#exporting)) και επισυνάψτε το αρχείο `.txt` στην αναφορά σας: αναφέρετε σφάλματα του MT_SW μέσω **Ρυθμίσεις → Αναφορά σφάλματος ή ιδέας** (το Discord μας, οι ομάδες και το mesh)· μόνο όταν το σφάλμα εμφανίζεται και στην αρχική εφαρμογή μπορείτε να το αναφέρετε στον [χώρο ζητημάτων του Meshtastic-Android](https://github.com/meshtastic/Meshtastic-Android/issues). Μια καταγραφή που καλύπτει τη στιγμή που συνέβη το πρόβλημα κάνει το «δεν λειτουργεί» κάτι που ένας προγραμματιστής μπορεί πραγματικά να εντοπίσει.
 
-## The two tabs
+## Οι δύο καρτέλες
 
-The Debug Panel has three tabs:
+Ο Πίνακας αποσφαλμάτωσης έχει τέσσερις καρτέλες (η **Αρχεία καταγραφής συσκευής** είναι προσθήκη του MT_SW):
 
-- **Packets** — the decoded mesh traffic your node has sent and received (protocol-level messages). Useful for diagnosing mesh and routing behavior.
-- **App logs** — the app's own diagnostic log (Android _logcat_), including warnings, errors, and stack traces from the app itself. This is usually what a bug report needs.
-- **Mirror** — a live view of the connected node's screen with remote controls; see [Mirror](#mirror).
+- **Πακέτα** — η αποκωδικοποιημένη κίνηση του mesh που έστειλε και έλαβε ο κόμβος σας (μηνύματα σε επίπεδο πρωτοκόλλου). Χρήσιμη για τη διάγνωση της συμπεριφοράς του mesh και της δρομολόγησης.
+- **Αρχεία καταγραφής εφαρμογής** — το δικό της διαγνωστικό αρχείο καταγραφής (Android *logcat*), με προειδοποιήσεις, σφάλματα και ίχνη κλήσεων από την ίδια την εφαρμογή. Συνήθως αυτό χρειάζεται μια αναφορά σφάλματος.
+- **Αρχεία καταγραφής συσκευής** — ζωντανές καταγραφές που στέλνει η ίδια η συσκευή (το ίδιο με τη σειριακή της θύρα), με αναζήτηση, χρώματα επιπέδων και εξαγωγή. Ενεργοποιήστε πρώτα το «Αρχεία καταγραφής σφαλμάτων» στις ρυθμίσεις ασφαλείας της συσκευής. Μέσω Bluetooth λειτουργεί με οποιοδήποτε υλικολογισμικό· μέσω Wi-Fi και USB μόνο με υλικολογισμικό MT_SW.
+- **Καθρέφτης** — ζωντανή προβολή της οθόνης του συνδεδεμένου κόμβου με χειριστήρια από απόσταση· δείτε [Καθρέφτης](#mirror).
 
-The **Packets** and **App logs** tabs each have their own **export** button and produce their own file, so you can grab whichever is relevant — or both.
+Οι καρτέλες **Πακέτα** και **Αρχεία καταγραφής εφαρμογής** έχουν η καθεμιά το δικό της κουμπί **εξαγωγής** και παράγουν το δικό τους αρχείο, ώστε να πάρετε όποιο σχετίζεται — ή και τα δύο.
 
-## Viewing packets
+## Προβολή πακέτων
 
-The **Packets** tab lists each logged packet; tap one to expand it, including its decoded payload where there is one.
+Η καρτέλα **Πακέτα** εμφανίζει κάθε καταγεγραμμένο πακέτο· πατήστε ένα για να το ανοίξετε, με το αποκωδικοποιημένο περιεχόμενό του όπου υπάρχει.
 
-- **Search** — type in **Search in logs…** to highlight matches, and step between them with the arrows.
-- **Filters** — add your own text filters, or pick from **Preset Filters**: your own node ID, the broadcast address `!ffffffff`, `decoded`, today's date, and each port name. The match toggle switches between matching any filter and matching all of them.
-- **Settings** — the gear icon shows **Store mesh logs**, which turns writing packets to the log on or off, and **MeshLog retention period**, from one hour to a year, or **Never delete logs**.
-- **Clear Logs** — the delete icon removes every stored packet, after you confirm.
+- **Αναζήτηση** — πληκτρολογήστε στο **Αναζήτηση στα αρχεία καταγραφής…** για να επισημανθούν οι αντιστοιχίες, και μετακινηθείτε ανάμεσά τους με τα βέλη.
+- **Φίλτρα** — προσθέστε δικά σας φίλτρα κειμένου, ή επιλέξτε από τα **Έτοιμα φίλτρα**: το δικό σας αναγνωριστικό κόμβου, τη διεύθυνση εκπομπής `!ffffffff`, το `decoded`, τη σημερινή ημερομηνία και κάθε όνομα θύρας. Ο διακόπτης αντιστοίχισης αλλάζει ανάμεσα στο να ταιριάζει οποιοδήποτε φίλτρο και στο να ταιριάζουν όλα.
+- **Ρυθμίσεις** — το εικονίδιο με το γρανάζι εμφανίζει το **Αποθήκευση καταγραφών mesh**, που ενεργοποιεί ή απενεργοποιεί την εγγραφή πακέτων στο αρχείο καταγραφής, και το **Διάρκεια διατήρησης MeshLog**, από μία ώρα έως ένα έτος, ή **Να μη διαγράφονται ποτέ τα αρχεία καταγραφής**.
+- **Εκκαθάριση αρχείων καταγραφής** — το εικονίδιο διαγραφής αφαιρεί κάθε αποθηκευμένο πακέτο, αφού επιβεβαιώσετε.
 
-## Viewing app logs
+## Προβολή αρχείων καταγραφής εφαρμογής
 
-The **App logs** tab shows the most recent log lines from **this app only** — never other apps on your phone.
+Η καρτέλα **Αρχεία καταγραφής εφαρμογής** δείχνει τις πιο πρόσφατες γραμμές καταγραφής **μόνο αυτής της εφαρμογής** — ποτέ άλλες εφαρμογές του τηλεφώνου σας.
 
-- **Search** — type in the search box to filter to matching lines.
-- **Level filter** — the **V / D / I / W / E** chips toggle Verbose, Debug, Info, Warn, and Error lines. Tap a level to hide it; tap again to bring it back. Fatal lines are always shown.
-- **Refresh** — the refresh icon re-reads the latest logs.
+- **Αναζήτηση** — πληκτρολογήστε στο πεδίο αναζήτησης για να φιλτράρετε τις ταιριαστές γραμμές.
+- **Φίλτρο επιπέδου** — τα κουμπιά **V / D / I / W / E** ενεργοποιούν ή απενεργοποιούν τις γραμμές Verbose, Debug, Info, Warn και Error. Πατήστε ένα επίπεδο για να το κρύψετε· πατήστε ξανά για να επιστρέψει. Οι γραμμές Fatal εμφανίζονται πάντα.
+- **Ανανέωση** — το εικονίδιο ανανέωσης ξαναδιαβάζει τα τελευταία αρχεία καταγραφής.
 
-Error and warning lines are tinted so problems stand out.
+Οι γραμμές σφάλματος και προειδοποίησης είναι χρωματισμένες, ώστε τα προβλήματα να ξεχωρίζουν.
 
-## Mirror
+## Καθρέφτης
 
-The **Mirror** tab shows the screen of the connected node. It reads **Not connected to a device.** with no connection, and **Screen mirroring needs newer firmware** when the node does not report a display; the D-pad still sends keys in that case.
+Η καρτέλα **Καθρέφτης** δείχνει την οθόνη του συνδεδεμένου κόμβου. Γράφει **Δεν υπάρχει σύνδεση με συσκευή.** όταν δεν υπάρχει σύνδεση, και **Η αντιγραφή οθόνης χρειάζεται νεότερο υλικολογισμικό** όταν ο κόμβος δεν αναφέρει οθόνη· το κατευθυντικό χειριστήριο (D-pad) στέλνει ακόμη πλήκτρα σε εκείνη την περίπτωση.
 
-- **Mirror off / Mirroring** — the switch streams the screen continuously, and **Refresh** fetches one frame. On an e-ink display prefer **Refresh**, since the screen updates slowly.
-- **D-pad** — arrow keys, **OK**, and **Back** press the node's buttons.
-- **Keyboard** — the **Keyboard** chip captures keys: arrows navigate, Enter is OK, Esc is back, and typed text reaches the node. On a node without a touch panel, tapping the mirrored screen toggles it too. On a touch-capable node, a tap or touch & hold on the image sends a touch, and a swipe sends one direction.
+- **Καθρέφτης ανενεργός / Καθρέφτης ενεργός** — ο διακόπτης μεταδίδει την οθόνη συνεχώς, και το **Ανανέωση** φέρνει ένα καρέ. Σε οθόνη e-ink προτιμήστε το **Ανανέωση**, αφού η οθόνη ενημερώνεται αργά.
+- **Κατευθυντικό χειριστήριο (D-pad)** — τα πλήκτρα βελών, το **OK** και το **Πίσω** πατούν τα κουμπιά του κόμβου.
+- **Πληκτρολόγιο** — το τσιπ **Πληκτρολόγιο** δεσμεύει τα πλήκτρα: τα βέλη πλοηγούνται, το Enter είναι OK, το Esc είναι πίσω, και το πληκτρολογημένο κείμενο φτάνει στον κόμβο. Σε κόμβο χωρίς οθόνη αφής, το πάτημα στην αντιγραμμένη οθόνη επίσης το ενεργοποιεί ή απενεργοποιεί. Σε κόμβο με οθόνη αφής, ένα πάτημα ή πατημένο κράτημα στην εικόνα στέλνει αφή, και μια σάρωση στέλνει μία κατεύθυνση.
 
-Mirroring stops when you leave the tab, and the controls are off on a managed node.
+Η αντιγραφή οθόνης σταματά όταν φύγετε από την καρτέλα, και τα χειριστήρια είναι απενεργοποιημένα σε διαχειριζόμενο κόμβο.
 
-Mirroring needs firmware newer than 2.8.2 on a node running BaseUI. InkHUD nodes can't be mirrored, and Meshtastic UI (MUI) nodes only on firmware built with MUI mirroring, which no release enables, and only on boards that can also run BaseUI. An MUI node streams to one connection at a time, so a second app gets no picture until the first stops.
+Η αντιγραφή οθόνης χρειάζεται υλικολογισμικό νεότερο από το 2.8.2 σε κόμβο που τρέχει BaseUI. Οι κόμβοι InkHUD δεν μπορούν να αντιγραφούν, και οι κόμβοι Meshtastic UI (MUI) μόνο με υλικολογισμικό χτισμένο με αντιγραφή MUI, την οποία καμία κυκλοφορία δεν ενεργοποιεί, και μόνο σε πλακέτες που μπορούν επίσης να τρέξουν BaseUI. Ένας κόμβος MUI μεταδίδει σε μία σύνδεση τη φορά, οπότε μια δεύτερη εφαρμογή δεν παίρνει εικόνα μέχρι να σταματήσει η πρώτη.
 
-## Exporting
+## Εξαγωγή
 
-Tap the **download** icon to save the current logs to a file. The app first shows a warning about what the file contains — confirm it, then choose where the file goes through the system file picker. The file is named with a timestamp (for example `meshtastic_logcat_20260701_143312.txt`) so repeated exports never overwrite each other. The same warning guards the **Packets** tab export.
+Πατήστε το εικονίδιο **λήψης** για να αποθηκεύσετε τα τρέχοντα αρχεία καταγραφής σε αρχείο. Η εφαρμογή δείχνει πρώτα μια προειδοποίηση για το τι περιέχει το αρχείο — επιβεβαιώστε την, και μετά επιλέξτε πού θα πάει το αρχείο μέσω του επιλογέα αρχείων του συστήματος. Το αρχείο παίρνει όνομα με χρονοσφραγίδα (για παράδειγμα `meshtastic_logcat_20260701_143312.txt`), ώστε οι επαναλαμβανόμενες εξαγωγές να μην αντικαθιστούν η μία την άλλη. Η ίδια προειδοποίηση προστατεύει και την εξαγωγή της καρτέλας **Πακέτα**. Μετά την προειδοποίηση, η εφαρμογή ρωτά για τη μορφή: κείμενο ή JSON (τα ίδια δεδομένα, χωρίς κλειδιά και κωδικούς, σε δομημένη μορφή), για τα αρχεία καταγραφής πακέτων, τα αρχεία καταγραφής συσκευής και το logcat.
 
-Attach that file to your GitHub issue.
+Επισυνάψτε αυτό το αρχείο στην αναφορά σας (δείτε πιο πάνω πού να την στείλετε).
 
-> 🔒 **Privacy:** Exports automatically **redact** private keys, admin keys, session passkeys, and channel PSKs, and suppress raw packet bytes. Everything else stays — the file can contain your message text, precise locations, and node details. Read it before sharing it publicly, and share privately if you have any doubt.
+> 🔒 **Απόρρητο:** Οι εξαγωγές **αφαιρούν αυτόματα** ιδιωτικά κλειδιά, κλειδιά διαχειριστή, κωδικούς συνεδρίας και PSK καναλιών, και καταστέλλουν τα ακατέργαστα bytes των πακέτων. Όλα τα υπόλοιπα μένουν — το αρχείο μπορεί να περιέχει το κείμενο των μηνυμάτων σας, ακριβείς τοποθεσίες και στοιχεία κόμβων. Διαβάστε το πριν το μοιραστείτε δημόσια, και μοιραστείτε το ιδιωτικά αν έχετε αμφιβολία.
 
-## Desktop
+## Υπολογιστής
 
-The desktop app has no system logcat, so the **App logs** tab shows the app's own captured log output instead. Search, filtering, and export work the same way. Release builds capture Info, Warn, and Error lines; Verbose and Debug lines appear only in development builds.
+Η εφαρμογή για υπολογιστή δεν έχει logcat συστήματος, οπότε η καρτέλα **Αρχεία καταγραφής εφαρμογής** δείχνει αντίθετα την καταγραφή που έχει συλλέξει η ίδια η εφαρμογή. Η αναζήτηση, το φιλτράρισμα και η εξαγωγή λειτουργούν με τον ίδιο τρόπο. Οι εκδόσεις κυκλοφορίας καταγράφουν γραμμές Info, Warn και Error· οι γραμμές Verbose και Debug εμφανίζονται μόνο στις εκδόσεις ανάπτυξης.
 
-## Related Topics
+## Σχετικά θέματα
 
-- [Help & In-App Docs](help-and-docs) — reading this documentation offline inside the app
-- [Connections](connections) — if the problem is getting connected to your node in the first place
+- [Βοήθεια και τεκμηρίωση](help-and-docs) — ανάγνωση αυτής της τεκμηρίωσης εκτός σύνδεσης μέσα στην εφαρμογή
+- [Συνδέσεις](connections) — αν το πρόβλημα είναι η σύνδεση με τον κόμβο σας από την αρχή

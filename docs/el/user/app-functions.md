@@ -1,6 +1,6 @@
 ---
-title: App Functions
-parent: User Guide
+title: Λειτουργίες εφαρμογής
+parent: Οδηγός χρήστη
 nav_order: 19
 last_updated: 2026-10-21
 description: Expose mesh capabilities to the Android system and on-device AI assistants such as Gemini, so they can run mesh workflows without opening the app.
@@ -11,52 +11,52 @@ aliases:
   - assistant
 ---
 
-# App Functions
+# Λειτουργίες εφαρμογής
 
-App Functions expose MT_SW capabilities to the Android system and to on-device AI assistants (such as Gemini) through the Android App Functions API. With them enabled, an assistant can discover and trigger mesh workflows for you — for example sending a message or checking your mesh status — without you opening the app. App Functions are available on **Google-flavor Android builds only**.
+Οι Λειτουργίες εφαρμογής εκθέτουν δυνατότητες του MT_SW στο σύστημα Android και σε βοηθούς τεχνητής νοημοσύνης της συσκευής, όπως το Gemini, μέσω του API Λειτουργιών εφαρμογής του Android. Όταν είναι ενεργοποιημένες, ένας βοηθός μπορεί να βρει και να εκτελέσει για εσάς ροές εργασίας του mesh — για παράδειγμα να στείλει μήνυμα ή να ελέγξει την κατάσταση του mesh σας — χωρίς να ανοίξετε την εφαρμογή. Οι Λειτουργίες εφαρμογής είναι διαθέσιμες **μόνο στις εκδόσεις Android για Google**.
 
-> ℹ️ **Note:** This is separate from the in-app **Chirpy** assistant. App Functions let the _system_ AI assistant act on your mesh; Chirpy is a conversational assistant inside the MT_SW app itself.
+> ℹ️ **Σημείωση:** Αυτό είναι ξεχωριστό από τον βοηθό **Chirpy** μέσα στην εφαρμογή. Οι Λειτουργίες εφαρμογής επιτρέπουν στον βοηθό *συστήματος* να ενεργεί στο mesh σας· το Chirpy είναι ένας συνομιλιακός βοηθός μέσα στην ίδια την εφαρμογή MT_SW.
 
-## Enabling App Functions
+## Ενεργοποίηση των Λειτουργιών εφαρμογής
 
-Control App Functions from **Settings → System AI**. The screen has:
+Ελέγξτε τις Λειτουργίες εφαρμογής από **Ρυθμίσεις → Τεχνητή νοημοσύνη συστήματος**. Η οθόνη έχει:
 
-- A **master toggle** labeled **"Allow AI access"**, with the subtitle _"Let system AI assistants (e.g. Gemini) discover and use mesh functions"_. When off, no functions are exposed to the system.
-- An **individual toggle for each function**, so you can expose only the capabilities you want.
+- Έναν **γενικό διακόπτη** με την ετικέτα **«Να επιτρέπεται η πρόσβαση AI»**, με το υπότιτλο *«Επιτρέψτε στους βοηθούς τεχνητής νοημοσύνης του συστήματος (π.χ. Gemini) να βρίσκουν και να χρησιμοποιούν λειτουργίες του mesh»*. Όταν είναι κλειστός, καμία λειτουργία δεν εκτίθεται στο σύστημα.
+- Έναν **ξεχωριστό διακόπτη για κάθε λειτουργία**, ώστε να εκθέτετε μόνο τις δυνατότητες που θέλετε.
 
-> ⚠️ **Important:** App Functions ship switched on. On a Google-flavor build the master toggle and every individual function, **Send message** included, start enabled — so an assistant can read your mesh data and send messages to your mesh until you turn **Allow AI access** off.
+> ⚠️ **Σημαντικό:** Οι Λειτουργίες εφαρμογής έρχονται ενεργοποιημένες. Στην έκδοση Android για Google, ο γενικός διακόπτης και κάθε μεμονωμένη λειτουργία, συμπεριλαμβανομένης της **Αποστολή μηνύματος**, ξεκινούν ενεργοποιημένες — οπότε ένας βοηθός μπορεί να διαβάζει τα δεδομένα του mesh σας και να στέλνει μηνύματα στο mesh σας μέχρι να κλείσετε το **Να επιτρέπεται η πρόσβαση AI**.
 
-The functions are grouped into a **Write functions** section (functions that change something or send data to your mesh) and a **Read functions** section (functions that only return information).
+Οι λειτουργίες είναι ομαδοποιημένες σε μια ενότητα **Λειτουργίες εγγραφής** (λειτουργίες που αλλάζουν κάτι ή στέλνουν δεδομένα στο mesh σας) και μια ενότητα **Λειτουργίες ανάγνωσης** (λειτουργίες που μόνο επιστρέφουν πληροφορίες).
 
-![App Functions screen with master and per-function toggles](../../assets/screenshots/app-functions_settings.png)
+![Οθόνη Λειτουργιών εφαρμογής με γενικό διακόπτη και διακόπτες ανά λειτουργία](../../assets/screenshots/app-functions_settings.png)
 
-The screenshot has **Send message** and **Get recent messages** switched off to illustrate per-function control; a fresh install shows every switch on.
+Το στιγμιότυπο έχει κλειστούς τους διακόπτες **Αποστολή μηνύματος** και **Λήψη πρόσφατων μηνυμάτων**, για να δείξει τον έλεγχο ανά λειτουργία· σε νέα εγκατάσταση όλοι οι διακόπτες είναι ανοιχτοί.
 
-### Write Functions
+### Λειτουργίες εγγραφής
 
-| Function         | What it does                                                                                                                                                                                                                                |
-| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Send message** | Sends a text message to a contact (direct message) or to a channel. It refuses text over 228 bytes, and sends at most five messages a minute, so keep assistant-composed messages short. |
+| Λειτουργία | Τι κάνει |
+|----------|--------------|
+| **Αποστολή μηνύματος** | Στέλνει μήνυμα κειμένου σε μια επαφή (άμεσο μήνυμα) ή σε κανάλι. Αρνείται κείμενο άνω των 228 byte, και στέλνει το πολύ πέντε μηνύματα το λεπτό, οπότε κρατήστε σύντομα τα μηνύματα που συντάσσει ο βοηθός. |
 
-### Read Functions
+### Λειτουργίες ανάγνωσης
 
-| Function                | What it returns                                                                    |
-| ----------------------- | ---------------------------------------------------------------------------------- |
-| **Get mesh status**     | Whether you're connected to a node, and how many nodes are online. |
-| **Get node list**       | The list of nodes on your mesh.                                    |
-| **Get channel info**    | Information about your channels.                                   |
-| **Get device status**   | Status of your connected node.                                     |
-| **Get node details**    | Detailed information about a specific node.                        |
-| **Get mesh metrics**    | Telemetry and metrics from your mesh.                              |
-| **Get recent messages** | Recent messages from your conversations.                           |
-| **Get unread summary**  | A summary of unread messages.                                      |
+| Λειτουργία | Τι επιστρέφει |
+|----------|-----------------|
+| **Λήψη κατάστασης mesh** | Αν είστε συνδεδεμένοι σε κόμβο, και πόσοι κόμβοι είναι online. |
+| **Λήψη λίστας κόμβων** | Η λίστα των κόμβων στο mesh σας. |
+| **Λήψη πληροφοριών καναλιών** | Πληροφορίες για τα κανάλια σας. |
+| **Λήψη κατάστασης συσκευής** | Η κατάσταση του συνδεδεμένου κόμβου σας. |
+| **Λήψη στοιχείων κόμβου** | Λεπτομερείς πληροφορίες για συγκεκριμένο κόμβο. |
+| **Λήψη μετρήσεων mesh** | Τηλεμετρία και μετρήσεις από το mesh σας. |
+| **Λήψη πρόσφατων μηνυμάτων** | Πρόσφατα μηνύματα από τις συνομιλίες σας. |
+| **Λήψη σύνοψης αδιάβαστων** | Μια σύνοψη των αδιάβαστων μηνυμάτων. |
 
-## Privacy
+## Απόρρητο
 
-> 🔒 **Privacy:** The **Send message** function lets an assistant send messages to your mesh on your behalf, and the read functions expose node, message, and metric data to it. Because all of them start enabled, the choice you make here is what to turn off rather than what to turn on. Each function has its own toggle, and **Allow AI access** turns all of them off at once.
+> 🔒 **Απόρρητο:** Η λειτουργία **Αποστολή μηνύματος** επιτρέπει σε έναν βοηθό να στέλνει μηνύματα στο mesh σας εκ μέρους σας, και οι λειτουργίες ανάγνωσης του εκθέτουν δεδομένα κόμβων, μηνυμάτων και μετρήσεων. Επειδή όλες ξεκινούν ενεργοποιημένες, η επιλογή που κάνετε εδώ είναι τι θα κλείσετε και όχι τι θα ανοίξετε. Κάθε λειτουργία έχει τον δικό της διακόπτη, και το **Να επιτρέπεται η πρόσβαση AI** κλείνει όλες μαζί.
 
-## Related Topics
+## Σχετικά θέματα
 
-- [Messages & Channels](messages-and-channels) — sending messages directly in the app
-- [Nodes](nodes) — the node list the read functions draw from
-- [Node Metrics](node-metrics) — the telemetry behind Get mesh metrics
+- [Μηνύματα και κανάλια](messages-and-channels) — αποστολή μηνυμάτων απευθείας στην εφαρμογή
+- [Κόμβοι](nodes) — η λίστα κόμβων από την οποία αντλούν οι λειτουργίες ανάγνωσης
+- [Μετρήσεις κόμβου](node-metrics) — η τηλεμετρία πίσω από τη Λήψη μετρήσεων mesh

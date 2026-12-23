@@ -1,8 +1,8 @@
 ---
-title: Settings — Modules & Admin
-parent: User Guide
+title: Ρυθμίσεις — Μονάδες & Διαχείριση
+parent: Οδηγός χρήστη
 nav_order: 8
-last_updated: 2026-11-25
+last_updated: 2026-11-20
 description: Configure optional feature modules (MQTT, telemetry, canned messages, TAK, and more) and perform device administration.
 aliases:
   - modules
@@ -10,402 +10,387 @@ aliases:
   - administration
 ---
 
-# Settings — Modules & Admin
+# Ρυθμίσεις — Μονάδες & Διαχείριση
 
-Configure optional feature modules and perform device administration. Modules extend MT_SW with specialized capabilities — each can be independently enabled or disabled.
+Ρυθμίστε προαιρετικές μονάδες λειτουργιών και εκτελέστε διαχείριση συσκευής. Οι μονάδες επεκτείνουν το MT_SW με εξειδικευμένες δυνατότητες — καθεμία μπορεί να ενεργοποιηθεί ή να απενεργοποιηθεί ανεξάρτητα.
 
-Enable only the modules you use. Disabling unused modules reduces airtime, saves battery, and simplifies your configuration. A module you expect can be missing for three reasons: your node's role doesn't enable it, your firmware is older than the release that added it, or the firmware build excludes it for this hardware.
+Ενεργοποιήστε μόνο τις μονάδες που χρησιμοποιείτε. Η απενεργοποίηση των αχρησιμοποίητων μονάδων μειώνει τον χρόνο αέρα, εξοικονομεί μπαταρία και απλοποιεί τη διαμόρφωσή σας. Μια μονάδα που περιμένετε μπορεί να λείπει για τρεις λόγους: ο ρόλος του κόμβου σας δεν την ενεργοποιεί, το firmware σας είναι παλαιότερο από την έκδοση που την πρόσθεσε, ή η έκδοση του firmware την εξαιρεί για αυτό το υλικό.
 
-Module settings use a card-based layout with toggle switches, dropdowns, text fields, and sliders:
+Οι ρυθμίσεις μονάδων χρησιμοποιούν διάταξη με κάρτες, με διακόπτες, αναπτυσσόμενες λίστες, πεδία κειμένου και ρυθμιστές:
 
-![A toggle setting in the on position](../../assets/screenshots/settings_switch.png)
+![Ρύθμιση διακόπτη στη θέση ενεργό](../../assets/screenshots/settings_switch.png)
 
-![A dropdown setting, expanded to show its list of options](../../assets/screenshots/settings_dropdown.png)
+![Ρύθμιση αναπτυσσόμενης λίστας, ανοιχτή ώστε να φαίνεται η λίστα επιλογών της](../../assets/screenshots/settings_dropdown.png)
 
-![A text field setting with a value entered](../../assets/screenshots/settings_text_field.png)
+![Ρύθμιση πεδίου κειμένου με εισαγμένη τιμή](../../assets/screenshots/settings_text_field.png)
 
-![A module settings card with its title and grouped controls](../../assets/screenshots/settings_titled_card.png)
+![Κάρτα ρυθμίσεων μονάδας με τίτλο και ομαδοποιημένα χειριστήρια](../../assets/screenshots/settings_titled_card.png)
 
-## Ρυθμίσεις πρόσθετου
+## Διαμόρφωση μονάδων
 
-Every module lives under **Settings → Module configuration**.
+Κάθε μονάδα βρίσκεται στο **Ρυθμίσεις → Διαμόρφωση μονάδων**.
 
-Saving a module screen restarts the node: the button reads **Save & restart**, and the node is unreachable for a few seconds afterwards. External Notification and Mesh Beacon are the exceptions: their button reads **Save**. External Notification may still restart the node for some changes, while a Mesh Beacon change applies without a restart.
+Η αποθήκευση μιας οθόνης μονάδας επανεκκινεί τον κόμβο: το κουμπί γράφει **Αποθήκευση και επανεκκίνηση**, και ο κόμβος είναι μη προσβάσιμος για λίγα δευτερόλεπτα μετά. Η Εξωτερική ειδοποίηση και το Mesh Beacon είναι οι εξαιρέσεις: το κουμπί τους γράφει **Αποθήκευση**. Η Εξωτερική ειδοποίηση μπορεί παρ' όλα αυτά να επανεκκινήσει τον κόμβο για ορισμένες αλλαγές, ενώ μια αλλαγή στο Mesh Beacon εφαρμόζεται χωρίς επανεκκίνηση.
 
-### MQTT module
+### Μονάδα MQTT
 
-Bridges mesh messages to and from an MQTT broker for internet connectivity. This is how you extend your mesh beyond LoRa range or integrate with home automation systems.
+Γεφυρώνει μηνύματα mesh προς και από έναν broker MQTT για σύνδεση στο internet. Έτσι επεκτείνετε το mesh πέρα από την εμβέλεια του LoRa ή το ενσωματώνετε με συστήματα οικιακού αυτοματισμού.
 
-| Setting                | Περιγραφή                                                                                                                                                                                                                                                                        | Default               |
-| ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------- |
-| Διεύθυνση              | MQTT broker address                                                                                                                                                                                                                                                              | `mqtt.meshtastic.org` |
-| Encryption Enabled     | Publish packets still encrypted with the channel key                                                                                                                                                                                                                             | On                    |
-| JSON Output Enabled    | Publish and consume MQTT messages as JSON. Shown only for a node on firmware older than 2.8, which removed JSON support, or while the setting is still on                                                                                        | Off                   |
-| Map Reporting          | Publish position to the public map — see the map reporting card that follows                                                                                                                                                                                                     | Off                   |
-| MQTT Client Proxy      | Let the connected app carry the node's MQTT traffic, instead of the node reaching the broker itself                                                                                                                                                                              | Off                   |
-| MQTT Enabled           | Turn the MQTT bridge on                                                                                                                                                                                                                                                          | Off                   |
-| MQTT proxy in this app | The app-side half of **MQTT Client Proxy**: whether this app acts as that relay. It shows whether the relay is running, and can be turned on only while **MQTT Enabled** and **MQTT Client Proxy** are both on. See [MQTT](mqtt) | —                     |
-| Κωδικός πρόσβασης      | Authentication password                                                                                                                                                                                                                                                          | The public broker's   |
-| Root Topic             | Base MQTT topic path                                                                                                                                                                                                                                                             | `msh`                 |
-| TLS Enabled            | Use a secure connection                                                                                                                                                                                                                                                          | Off                   |
-| Όνομα χρήστη           | Authentication username                                                                                                                                                                                                                                                          | The public broker's   |
-
-Turning **Map Reporting** on reveals a consent card headed _Consent to Share Unencrypted Node Data
-via MQTT_, with an **I agree.** switch under it. The rest of the card doesn't exist on screen
-until you agree:
+| Ρύθμιση | Περιγραφή | Προεπιλογή |
+|---------|-------------|---------|
+| Διεύθυνση | Διεύθυνση broker MQTT | `mqtt.meshtastic.org` |
+| Κρυπτογράφηση ενεργή | Τα πακέτα που δημοσιεύονται παραμένουν κρυπτογραφημένα με το κλειδί του καναλιού | Ενεργό |
+| Έξοδος JSON ενεργή | Δημοσιεύει και καταναλώνει μηνύματα MQTT ως JSON. Εμφανίζεται μόνο για κόμβο με firmware παλαιότερο από 2.8, που κατήργησε την υποστήριξη JSON, ή όσο η ρύθμιση είναι ακόμη ενεργή | Ανενεργό |
+| Αναφορά χάρτη | Δημοσίευση θέσης στον δημόσιο χάρτη — δείτε την κάρτα αναφοράς χάρτη που ακολουθεί | Ανενεργό |
+| Μεσολαβητής MQTT του κόμβου | Αφήνει τη συνδεδεμένη εφαρμογή να μεταφέρει την κίνηση MQTT του κόμβου, αντί ο κόμβος να φτάνει μόνος του στον broker | Ανενεργό |
+| MQTT ενεργό | Ενεργοποιεί τη γέφυρα MQTT | Ανενεργό |
+| Μεσολαβητής MQTT σε αυτή την εφαρμογή | Το μέρος της **Μεσολαβητή MQTT του κόμβου** στην πλευρά της εφαρμογής: αν αυτή η εφαρμογή λειτουργεί ως αυτός ο αναμεταδότης. Δείχνει αν ο αναμεταδότης τρέχει, και μπορεί να ενεργοποιηθεί μόνο όταν τα **MQTT ενεργό** και **Μεσολαβητής MQTT του κόμβου** είναι και τα δύο ενεργά. Δείτε [MQTT](mqtt) | — |
+| Κωδικός πρόσβασης | Κωδικός πιστοποίησης | Του δημόσιου broker |
+| Βασικό θέμα | Βασική διαδρομή θέματος MQTT | `msh` |
+| TLS ενεργό | Χρήση ασφαλούς σύνδεσης | Ανενεργό |
+| Όνομα χρήστη | Όνομα χρήστη πιστοποίησης | Του δημόσιου broker |
+
+Η ενεργοποίηση της **Αναφοράς χάρτη** εμφανίζει μια κάρτα συναίνεσης με τίτλο *Συναίνεση για κοινοποίηση μη κρυπτογραφημένων δεδομένων κόμβου
+μέσω MQTT*, με έναν διακόπτη **Συμφωνώ.** από κάτω. Το υπόλοιπο της κάρτας δεν υπάρχει στην οθόνη
+μέχρι να συμφωνήσετε:
 
-| Setting                  | Περιγραφή                                                                                                                                                                                |
-| ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| I agree. | Explicit consent to transmit your node data, including an approximate position, unencrypted. Map reporting doesn't start without it                                      |
-| Map Publish Interval     | How often to report. A dropdown of fixed intervals from 1 hour to 72 hours — nothing shorter is offered                                                                  |
-| Precision slider         | The slider has no label of its own. It sets how coarsely your position is published, from 12 to 15; the line beneath reads _±_ the resulting distance, in your own units |
+| Ρύθμιση | Περιγραφή |
+|---------|-------------|
+| Συμφωνώ. | Ρητή συναίνεση για μετάδοση των δεδομένων του κόμβου σας, συμπεριλαμβανομένης της κατά προσέγγιση θέσης, χωρίς κρυπτογράφηση. Χωρίς αυτήν η αναφορά χάρτη δεν ξεκινά |
+| Διάστημα δημοσίευσης χάρτη | Πόσο συχνά γίνεται η αναφορά. Αναπτυσσόμενη λίστα με σταθερά διαστήματα από 1 ώρα έως 72 ώρες — δεν προσφέρεται τίποτα μικρότερο |
+| Ρυθμιστής ακρίβειας | Ο ρυθμιστής δεν έχει δική του ετικέτα. Ορίζει πόσο χονδρικά δημοσιεύεται η θέση σας, από 12 έως 15· η γραμμή από κάτω δείχνει *±* την προκύπτουσα απόσταση, στις δικές σας μονάδες |
 
-See [MQTT](mqtt) for a detailed usage guide including encryption, privacy, and broker setup.
+Δείτε [MQTT](mqtt) για αναλυτικό οδηγό χρήσης, συμπεριλαμβανομένης της κρυπτογράφησης, της ιδιωτικότητας και της ρύθμισης broker.
 
-### Serial module
-
-Enables serial port communication for external device integrations (GPS modules, sensors, or custom hardware). When enabled, the node's serial port can send and receive protobuf or text data, allowing external microcontrollers or computers to interact with the mesh.
+### Μονάδα Serial
+
+Ενεργοποιεί την επικοινωνία μέσω σειριακής θύρας για εξωτερικές ενσωματώσεις συσκευών (μονάδες GPS, αισθητήρες ή προσαρμοσμένο υλικό). Όταν είναι ενεργή, η σειριακή θύρα του κόμβου μπορεί να στέλνει και να λαμβάνει δεδομένα protobuf ή κειμένου, επιτρέποντας σε εξωτερικούς μικροελεγκτές ή υπολογιστές να αλληλεπιδρούν με το mesh.
 
-| Setting                                                                                          | Περιγραφή                                                                                                                                                                                                                           | Default |
-| ------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
-| Baud                                                                                             | Port speed, from **110 Baud** to **921600 Baud**                                                                                                                                                                                    | Default |
-| Echo                                                                                             | Echo packets you send back over the serial port                                                                                                                                                                                     | Off     |
-| Mode                                                                                             | Which protocol the port speaks: **Default**, **Simple**, **Protobufs**, **Text Message**, **NMEA Positions**, or **CalTopo**, plus `WS85`, `VE_DIRECT`, `MS_CONFIG`, `LOG` and `LOGTEXT` under their firmware names | Default |
-| Override Console Serial Port                                                                     | Take over the port the debug console normally uses                                                                                                                                                                                  | Off     |
-| Receive data (rxd) GPIO pin / Transmit data (txd) GPIO pin | GPIO pins for the serial connection                                                                                                                                                                                                 | 0       |
-| Serial Enabled                                                                                   | Turn serial communication on                                                                                                                                                                                                        | Off     |
-| Λήξη χρονικού ορίου                                                                              | How long to wait before treating received data as a complete packet. 0 uses 250 ms                                                                                                                                  | 0       |
+| Ρύθμιση | Περιγραφή | Προεπιλογή |
+|---------|-------------|---------|
+| Baud | Ταχύτητα θύρας, από **110 Baud** έως **921600 Baud** | Προεπιλογή |
+| Echo | Επιστρέφει στη σειριακή θύρα τα πακέτα που στέλνετε | Ανενεργό |
+| Λειτουργία | Ποιο πρωτόκολλο μιλά η θύρα: **Προεπιλογή**, **Simple**, **Protobufs**, **Text Message**, **NMEA Positions** ή **CalTopo**, καθώς και τα `WS85`, `VE_DIRECT`, `MS_CONFIG`, `LOG` και `LOGTEXT` με τα ονόματά τους στο firmware | Προεπιλογή |
+| Παράκαμψη σειριακής θύρας κονσόλας | Αναλαμβάνει τη θύρα που χρησιμοποιεί συνήθως η κονσόλα αποσφαλμάτωσης | Ανενεργό |
+| Ακροδέκτης GPIO λήψης δεδομένων (rxd) / Ακροδέκτης GPIO αποστολής δεδομένων (txd) | Ακροδέκτες GPIO για τη σειριακή σύνδεση | 0 |
+| Serial ενεργό | Ενεργοποιεί τη σειριακή επικοινωνία | Ανενεργό |
+| Χρονικό όριο | Πόσο περιμένει πριν θεωρήσει τα ληφθέντα δεδομένα πλήρες πακέτο. Το 0 χρησιμοποιεί 250 ms | 0 |
 
-### External Notification module
+### Μονάδα Εξωτερικής ειδοποίησης
 
-Controls buzzer, LED, or vibration alerts on your node hardware. Useful for devices that need to physically signal when a message arrives — particularly helpful for unattended or outdoor installations.
-
-There are two independent triggers — an incoming **message**, and a received **bell** character —
-and each can drive the LED, the buzzer and the vibration motor separately, giving six toggles. The
-firmware turns the module on, and picks the outputs, on hardware that has a buzzer, vibration motor
-or notification LED; elsewhere everything starts off.
-
-| Setting                                                                                                              | Περιγραφή                                                                                                                              |
-| -------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| Active                                                                                                               | Whether the LED pin is active high or low. Shown once **Output pin GPIO** is set                                       |
-| Alert when receiving a bell / Alert GPIO buzzer when receiving a bell / Alert GPIO vibra motor when receiving a bell | Which outputs fire on a received bell character                                                                                        |
-| Alert when receiving a message / Alert GPIO buzzer when receiving a message / Vibra Motor Alert                      | Which outputs fire on an incoming message                                                                                              |
-| External Notification Enabled                                                                                        | Master toggle for the module                                                                                                           |
-| GPIO Output Duration                                                                                                 | How long a single alert lasts                                                                                                          |
-| Nag Timeout                                                                                                          | Keep repeating the alert for this long until it is acknowledged. **Unset** disables nagging                            |
-| Output pin GPIO                                                                                                      | Pin the LED is wired to                                                                                                                |
-| Output pin buzzer GPIO                                                                                               | Pin the buzzer is wired to                                                                                                             |
-| Output pin vibra GPIO                                                                                                | Pin the vibration motor is wired to                                                                                                    |
-| Ringtone                                                                                                             | The tone played on a PWM buzzer, in RTTTL. Can be imported from a file                                                 |
-| Use I2S As Buzzer                                                                                                    | Send the alert through an I2S audio output instead                                                                                     |
-| Use PWM Buzzer                                                                                                       | Drive the buzzer with PWM, which allows tones rather than a single pitch. Shown once **Output pin buzzer GPIO** is set |
+Ελέγχει τις ειδοποιήσεις βομβητή, LED ή δόνησης στο υλικό του κόμβου σας. Χρήσιμο για συσκευές που πρέπει να σηματοδοτούν φυσικά ότι έφτασε μήνυμα — ιδιαίτερα χρήσιμο για εγκαταστάσεις χωρίς επιτήρηση ή σε εξωτερικούς χώρους.
+
+Υπάρχουν δύο ανεξάρτητες πηγές ενεργοποίησης — ένα εισερχόμενο **μήνυμα** και ένας ληφθείς χαρακτήρας
+**κουδουνιού** — και καθεμία μπορεί να οδηγεί χωριστά το LED, τον βομβητή και τον κινητήρα δόνησης, δίνοντας έξι
+διακόπτες. Το firmware ενεργοποιεί τη μονάδα και επιλέγει τις εξόδους, σε υλικό που έχει βομβητή, κινητήρα
+δόνησης ή LED ειδοποίησης· αλλού όλα ξεκινούν απενεργοποιημένα.
+
+| Ρύθμιση | Περιγραφή |
+|---------|-------------|
+| Ενεργό | Αν ο ακροδέκτης LED είναι ενεργός σε υψηλή ή χαμηλή στάθμη. Εμφανίζεται αφού οριστεί ο **Ακροδέκτης εξόδου GPIO** |
+| Ειδοποίηση κατά τη λήψη κουδουνιού / Ειδοποίηση GPIO βομβητή κατά τη λήψη κουδουνιού / Ειδοποίηση GPIO κινητήρα δόνησης κατά τη λήψη κουδουνιού | Ποιες έξοδοι ενεργοποιούνται με τον ληφθέντα χαρακτήρα κουδουνιού |
+| Ειδοποίηση κατά τη λήψη μηνύματος / Ειδοποίηση GPIO βομβητή κατά τη λήψη μηνύματος / Ειδοποίηση δόνησης | Ποιες έξοδοι ενεργοποιούνται με εισερχόμενο μήνυμα |
+| Εξωτερική ειδοποίηση ενεργή | Γενικός διακόπτης για τη μονάδα |
+| Διάρκεια εξόδου GPIO | Πόση ώρα διαρκεί μία ειδοποίηση |
+| Χρονικό όριο επιμονής | Συνεχίζει να επαναλαμβάνει την ειδοποίηση για αυτόν τον χρόνο μέχρι να αναγνωριστεί. Το **Μη ορισμένο** απενεργοποιεί την επιμονή |
+| Ακροδέκτης εξόδου GPIO | Ακροδέκτης στον οποίο είναι συνδεδεμένο το LED |
+| Ακροδέκτης εξόδου GPIO βομβητή | Ακροδέκτης στον οποίο είναι συνδεδεμένος ο βομβητής |
+| Ακροδέκτης εξόδου GPIO δόνησης | Ακροδέκτης στον οποίο είναι συνδεδεμένος ο κινητήρας δόνησης |
+| Μελωδία κλήσης | Ο ήχος που παίζεται σε βομβητή PWM, σε RTTTL. Μπορεί να εισαχθεί από αρχείο |
+| Χρήση I2S ως βομβητή | Στέλνει την ειδοποίηση μέσω εξόδου ήχου I2S αντί γι' αυτό |
+| Χρήση βομβητή PWM | Οδηγεί τον βομβητή με PWM, που επιτρέπει τόνους και όχι μία μόνο συχνότητα. Εμφανίζεται αφού οριστεί ο **Ακροδέκτης εξόδου GPIO βομβητή** |
 
-### Store & Forward module
+### Μονάδα Store & Forward
 
-Buffers messages for nodes that were temporarily offline, then replays them when those nodes reconnect. Essential for meshes where nodes go in and out of range regularly — ensures messages aren't lost during brief disconnections. A server needs an ESP32 with PSRAM or a Linux `meshtasticd` node. A node in the Router or Router Late role acts as a server even with the server setting off.
+Αποθηκεύει προσωρινά μηνύματα για κόμβους που ήταν προσωρινά εκτός σύνδεσης και τα επαναλαμβάνει όταν αυτοί επανέρχονται. Είναι απαραίτητη για mesh όπου οι κόμβοι μπαίνουν και βγαίνουν από την εμβέλεια τακτικά — εξασφαλίζει ότι τα μηνύματα δεν χάνονται σε σύντομες αποσυνδέσεις. Ένας διακομιστής χρειάζεται ESP32 με PSRAM ή κόμβο Linux `meshtasticd`. Ένας κόμβος με ρόλο Router ή Router Late λειτουργεί ως διακομιστής ακόμη κι όταν η ρύθμιση διακομιστή είναι κλειστή.
 
-| Setting                   | Περιγραφή                                                                          | Default |
-| ------------------------- | ---------------------------------------------------------------------------------- | ------- |
-| History Return Max        | Most stored messages returned per request. 0 uses 25               | 0       |
-| History Return Window     | How far back, in minutes, stored messages are returned. 0 uses 240 | 0       |
-| Number of records         | Most messages to store. 0 uses three quarters of the free PSRAM    | 0       |
-| Send Heartbeat            | Periodically announce that this node is a store-and-forward server                 | Off     |
-| Server                    | Act as a store-and-forward server for the mesh                                     | Off     |
-| Store and Forward Enabled | Turn store and forward on                                                          | Off     |
+| Ρύθμιση | Περιγραφή | Προεπιλογή |
+|---------|-------------|---------|
+| Μέγιστο ιστορικό επιστροφής | Τα περισσότερα αποθηκευμένα μηνύματα που επιστρέφονται ανά αίτημα. Το 0 χρησιμοποιεί 25 | 0 |
+| Παράθυρο ιστορικού επιστροφής | Πόσο πίσω, σε λεπτά, επιστρέφονται τα αποθηκευμένα μηνύματα. Το 0 χρησιμοποιεί 240 | 0 |
+| Αριθμός εγγραφών | Τα περισσότερα μηνύματα προς αποθήκευση. Το 0 χρησιμοποιεί τα τρία τέταρτα της ελεύθερης PSRAM | 0 |
+| Αποστολή καρδιακού παλμού | Ανακοινώνει περιοδικά ότι αυτός ο κόμβος είναι διακομιστής αποθήκευσης και προώθησης | Ανενεργό |
+| Διακομιστής | Λειτουργεί ως διακομιστής αποθήκευσης και προώθησης για το mesh | Ανενεργό |
+| Store and Forward ενεργό | Ενεργοποιεί την αποθήκευση και προώθηση | Ανενεργό |
 
-### Range Test module
+### Μονάδα Δοκιμής εμβέλειας
 
-Automated range testing tool for evaluating link quality between nodes. When enabled, the node periodically transmits test messages with incrementing counters. A receiver node logs these messages, allowing you to walk or drive away and later analyze at what distance messages stopped arriving.
+Εργαλείο αυτόματης δοκιμής εμβέλειας για αξιολόγηση της ποιότητας σύνδεσης μεταξύ κόμβων. Όταν είναι ενεργό, ο κόμβος στέλνει περιοδικά δοκιμαστικά μηνύματα με αυξανόμενους μετρητές. Ένας κόμβος-δέκτης καταγράφει αυτά τα μηνύματα, ώστε να περπατήσετε ή να οδηγήσετε μακριά και αργότερα να αναλύσετε σε ποια απόσταση σταμάτησαν να φτάνουν τα μηνύματα.
 
-Range Test only works on a secured primary channel. As long as your primary channel still uses the
-default channel key, the interval and CSV controls stay disabled — you can still switch an
-already-enabled module off — and saving force-disables the module if the channel has reverted to
-public.
+Η Δοκιμή εμβέλειας λειτουργεί μόνο σε ασφαλισμένο κύριο κανάλι. Όσο το κύριο κανάλι χρησιμοποιεί ακόμη το
+προεπιλεγμένο κλειδί καναλιού, τα χειριστήρια διαστήματος και CSV μένουν ανενεργά — μπορείτε όμως ακόμη να
+απενεργοποιήσετε μια ήδη ενεργή μονάδα — και η αποθήκευση απενεργοποιεί τη μονάδα αναγκαστικά αν το κανάλι έχει επιστρέψει σε
+δημόσιο.
 
-| Setting            | Περιγραφή                                                                                                           | Default  |
-| ------------------ | ------------------------------------------------------------------------------------------------------------------- | -------- |
-| Range Test Enabled | Turn range testing on                                                                                               | Off      |
-| Αποθήκευση         | Log received test data as a CSV on the node's own filesystem. ESP32 nodes only                      | Off      |
-| Sender Interval    | Time between test transmissions, chosen from a dropdown of fixed intervals. **Unset** stops sending | Αναίρεση |
+| Ρύθμιση | Περιγραφή | Προεπιλογή |
+|---------|-------------|---------|
+| Δοκιμή εμβέλειας ενεργή | Ενεργοποιεί τη δοκιμή εμβέλειας | Ανενεργό |
+| Αποθήκευση | Καταγράφει τα ληφθέντα δοκιμαστικά δεδομένα ως CSV στο δικό σύστημα αρχείων του κόμβου. Μόνο κόμβοι ESP32 | Ανενεργό |
+| Διάστημα αποστολέα | Χρόνος ανάμεσα στις δοκιμαστικές μεταδόσεις, επιλεγμένος από αναπτυσσόμενη λίστα σταθερών διαστημάτων. Το **Μη ορισμένο** σταματά την αποστολή | Μη ορισμένο |
 
-### Telemetry module
+### Μονάδα Τηλεμετρίας
 
-Controls what telemetry data your node shares with the mesh. Telemetry includes device health (battery, uptime) and environmental sensor data (temperature, humidity, pressure).
+Ελέγχει ποια δεδομένα τηλεμετρίας μοιράζεται ο κόμβος σας με το mesh. Η τηλεμετρία περιλαμβάνει την κατάσταση της συσκευής (μπαταρία, χρόνο λειτουργίας) και δεδομένα περιβαλλοντικών αισθητήρων (θερμοκρασία, υγρασία, πίεση).
 
-Each of the four metric groups has its own enable toggle and its own interval, so you can report
-battery health often and sensors rarely. The intervals run from 30 minutes to 72 hours.
+Καθεμία από τις τέσσερις ομάδες μετρήσεων έχει δικό της διακόπτη ενεργοποίησης και δικό της διάστημα, οπότε μπορείτε να
+αναφέρετε συχνά την υγεία της μπαταρίας και σπάνια τους αισθητήρες. Τα διαστήματα κυμαίνονται από 30 λεπτά έως 72 ώρες.
 
-| Setting                           | Περιγραφή                                                                                                                                                                                   | Default |
-| --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
-| Air Quality Metrics Enabled       | Report particulate and CO₂ sensor data                                                                                                                                                      | Off     |
-| Air Quality Metrics Interval      | How often to report them                                                                                                                                                                    | —       |
-| Broadcast Device Metrics          | Send device metrics to the mesh. When it is off, they go only to connected clients. Only shown on firmware 2.7.13 and newer | Off     |
-| Device Metrics Interval           | How often to report battery, uptime and channel utilization                                                                                                                                 | —       |
-| Display Fahrenheit                | Use °F on the device's display. This is the node's screen only — the app follows your phone's locale, see [Units & Locale](units-and-locale)            | Off     |
-| Environment Metrics Enabled       | Report the attached environment sensors                                                                                                                                                     | Off     |
-| Environment Metrics Interval      | How often to report them                                                                                                                                                                    | —       |
-| Power Measurement Enabled         | Report the per-channel voltage and current readings                                                                                                                                         | Off     |
-| Power Metrics Interval            | How often to report them                                                                                                                                                                    | —       |
-| Power Screen                      | Also show power readings on the device's display                                                                                                                                            | Off     |
-| Show air quality on device screen | Also show air quality readings on the device's display. Shown for firmware 2.7.18 and later                                                 | Off     |
-| Show environment on device screen | Also show environment readings on the device's display                                                                                                                                      | Off     |
+| Ρύθμιση | Περιγραφή | Προεπιλογή |
+|---------|-------------|---------|
+| Μετρήσεις ποιότητας αέρα ενεργές | Αναφέρει δεδομένα αισθητήρων σωματιδίων και CO₂ | Ανενεργό |
+| Διάστημα μετρήσεων ποιότητας αέρα | Πόσο συχνά τις αναφέρει | — |
+| Μετάδοση μετρήσεων συσκευής | Στέλνει μετρήσεις συσκευής στο mesh. Όταν είναι κλειστό, πηγαίνουν μόνο στους συνδεδεμένους πελάτες. Εμφανίζεται μόνο σε firmware 2.7.13 και νεότερα | Ανενεργό |
+| Διάστημα μετρήσεων συσκευής | Πόσο συχνά αναφέρει μπαταρία, χρόνο λειτουργίας και χρήση καναλιού | — |
+| Εμφάνιση Fahrenheit | Χρήση °F στην οθόνη της συσκευής. Αφορά μόνο την οθόνη του κόμβου — η εφαρμογή ακολουθεί την τοπική ρύθμιση του τηλεφώνου σας, δείτε [Μονάδες και τοπική ρύθμιση](units-and-locale) | Ανενεργό |
+| Μετρήσεις περιβάλλοντος ενεργές | Αναφέρει τους συνδεδεμένους αισθητήρες περιβάλλοντος | Ανενεργό |
+| Διάστημα μετρήσεων περιβάλλοντος | Πόσο συχνά τις αναφέρει | — |
+| Μετρήσεις ισχύος ενεργές | Αναφέρει τις μετρήσεις τάσης και έντασης ανά κανάλι | Ανενεργό |
+| Διάστημα μετρήσεων ισχύος | Πόσο συχνά τις αναφέρει | — |
+| Οθόνη ισχύος | Εμφανίζει επιπλέον τις μετρήσεις ισχύος στην οθόνη της συσκευής | Ανενεργό |
+| Εμφάνιση ποιότητας αέρα στην οθόνη της συσκευής | Εμφανίζει επιπλέον τις μετρήσεις ποιότητας αέρα στην οθόνη της συσκευής. Εμφανίζεται για firmware 2.7.18 και νεότερα | Ανενεργό |
+| Εμφάνιση περιβάλλοντος στην οθόνη της συσκευής | Εμφανίζει επιπλέον τις μετρήσεις περιβάλλοντος στην οθόνη της συσκευής | Ανενεργό |
 
-See [Telemetry & Sensors](telemetry-and-sensors) for supported sensors and configuration recommendations.
+Δείτε [Τηλεμετρία και αισθητήρες](telemetry-and-sensors) για τους υποστηριζόμενους αισθητήρες και τις συστάσεις ρύθμισης.
 
-### Canned Message module
+### Μονάδα Έτοιμων μηνυμάτων
 
-Pre-configured messages accessible from the node's physical buttons (for nodes with rotary encoders, keypads, or similar input hardware). Define a list of quick-send messages that can be transmitted without a phone connected — ideal for field use.
+Προρυθμισμένα μηνύματα προσβάσιμα από τα φυσικά κουμπιά του κόμβου (για κόμβους με περιστροφικούς κωδικοποιητές, πληκτρολόγια ή παρόμοιο υλικό εισόδου). Ορίζει μια λίστα μηνυμάτων γρήγορης αποστολής που μπορούν να σταλούν χωρίς συνδεδεμένο τηλέφωνο — ιδανικό για χρήση στο πεδίο.
 
-| Setting                                                                      | Περιγραφή                                                                                                                                          | Default |
-| ---------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
-| Clockwise Rotary Event / Counterclockwise Rotary Event / Encoder Press Event | Which key event each encoder action produces: **None**, **Up**, **Down**, **Left**, **Right**, **Select**, **Back**, or **Cancel** | None    |
-| Μηνύματα                                                                     | Newline-separated list of messages                                                                                                                 | Empty   |
-| Pin A / Pin B / Press Pin                                                    | The three pins the rotary encoder is wired to                                                                                                      | 0       |
-| Rotary Encoder                                                               | Use a rotary encoder as the input device                                                                                                           | Off     |
-| Send Bell                                                                    | Send a bell character alongside the message, so a receiving node's External Notification module can sound                                          | Off     |
-| Up/Down/Select Input                                                         | A separate, simpler input scheme using up/down/select buttons rather than an encoder                                                               | Off     |
+| Ρύθμιση | Περιγραφή | Προεπιλογή |
+|---------|-------------|---------|
+| Συμβάν δεξιόστροφης περιστροφής / Συμβάν αριστερόστροφης περιστροφής / Συμβάν πίεσης κωδικοποιητή | Ποιο συμβάν πλήκτρου παράγει κάθε ενέργεια του κωδικοποιητή: **Κανένα**, **Πάνω**, **Κάτω**, **Αριστερά**, **Δεξιά**, **Επιλογή**, **Πίσω** ή **Ακύρωση** | Κανένα |
+| Μηνύματα | Λίστα μηνυμάτων, ένα ανά γραμμή | Κενό |
+| Ακροδέκτης A / Ακροδέκτης B / Ακροδέκτης πίεσης | Οι τρεις ακροδέκτες στους οποίους είναι συνδεδεμένος ο περιστροφικός κωδικοποιητής | 0 |
+| Περιστροφικός κωδικοποιητής | Χρήση περιστροφικού κωδικοποιητή ως συσκευής εισόδου | Ανενεργό |
+| Αποστολή κουδουνιού | Στέλνει έναν χαρακτήρα κουδουνιού μαζί με το μήνυμα, ώστε η μονάδα Εξωτερικής ειδοποίησης του κόμβου-δέκτη να ηχήσει | Ανενεργό |
+| Είσοδος πάνω/κάτω/επιλογής | Απλούστερο σύστημα εισόδου με κουμπιά πάνω/κάτω/επιλογής αντί για κωδικοποιητή | Ανενεργό |
 
-Some boards with built-in encoders or keys come with the input settings filled in. Two older
-fields, **Canned message enabled** and **Allow input source**, appear only for a node on firmware
-older than 2.7, or while they still hold a value.
+Ορισμένες πλακέτες με ενσωματωμένους κωδικοποιητές ή πλήκτρα έρχονται με συμπληρωμένες τις ρυθμίσεις εισόδου.
+Δύο παλαιότερα πεδία, το **Έτοιμα μηνύματα ενεργά** και το **Να επιτρέπεται πηγή εισόδου**, εμφανίζονται μόνο για κόμβο
+με firmware παλαιότερο από 2.7, ή όσο κρατούν ακόμη μια τιμή.
 
-### Audio module
+### Μονάδα Ήχου
 
-Codec2 audio support for low-bandwidth voice communication over the mesh. This is an **experimental** feature that encodes voice into very small data packets using the Codec2 codec. It needs specific hardware, an I2S microphone and speaker, and the voice quality is low.
+Υποστήριξη ήχου Codec2 για φωνητική επικοινωνία χαμηλού εύρους ζώνης μέσω του mesh. Πρόκειται για **πειραματικό** χαρακτηριστικό που κωδικοποιεί τη φωνή σε πολύ μικρά πακέτα δεδομένων με τον κωδικοποιητή Codec2. Χρειάζεται συγκεκριμένο υλικό, μικρόφωνο και ηχείο I2S, και η ποιότητα φωνής είναι χαμηλή.
 
-| Setting             | Περιγραφή                                                                                                              | Default |
-| ------------------- | ---------------------------------------------------------------------------------------------------------------------- | ------- |
-| Bitrate             | Codec2 bitrate, from **450 bps** to **3200 bps**. Lower rates use less bandwidth and give poorer audio | Default |
-| Codec2 Enabled      | Turn the audio module on                                                                                               | Off     |
-| I2S Clock Pin       | GPIO pin for the I2S bit clock                                                                                         | 0       |
-| I2S Data In Pin     | GPIO pin for I2S data in                                                                                               | 0       |
-| I2S Data Out Pin    | GPIO pin for I2S data out                                                                                              | 0       |
-| I2S Word Select Pin | GPIO pin for I2S word select                                                                                           | 0       |
-| PTT Pin             | GPIO pin for the push-to-talk button. 0 uses GPIO 39                                                   | 0       |
+| Ρύθμιση | Περιγραφή | Προεπιλογή |
+|---------|-------------|---------|
+| Ρυθμός bit | Ρυθμός bit Codec2, από **450 bps** έως **3200 bps**. Οι χαμηλότεροι ρυθμοί χρησιμοποιούν λιγότερο εύρος ζώνης και δίνουν χειρότερο ήχο | Προεπιλογή |
+| Codec2 ενεργό | Ενεργοποιεί τη μονάδα ήχου | Ανενεργό |
+| Ακροδέκτης ρολογιού I2S | Ακροδέκτης GPIO για το ρολόι bit I2S | 0 |
+| Ακροδέκτης εισόδου δεδομένων I2S | Ακροδέκτης GPIO για είσοδο δεδομένων I2S | 0 |
+| Ακροδέκτης εξόδου δεδομένων I2S | Ακροδέκτης GPIO για έξοδο δεδομένων I2S | 0 |
+| Ακροδέκτης επιλογής λέξης I2S | Ακροδέκτης GPIO για την επιλογή λέξης I2S | 0 |
+| Ακροδέκτης PTT | Ακροδέκτης GPIO για το κουμπί ομιλίας πατώντας. Το 0 χρησιμοποιεί το GPIO 39 | 0 |
 
-### Remote Hardware module
+### Μονάδα Απομακρυσμένου υλικού
 
-GPIO control over the mesh network. Allows a remote node to read or write GPIO pins on another node — useful for activating relays, reading switches, or controlling external hardware from a distance.
+Έλεγχος GPIO μέσω του mesh. Επιτρέπει σε έναν απομακρυσμένο κόμβο να διαβάζει ή να γράφει ακροδέκτες GPIO σε άλλον κόμβο — χρήσιμο για ενεργοποίηση ρελέ, ανάγνωση διακοπτών ή έλεγχο εξωτερικού υλικού από απόσταση.
 
-> ⚠️ **Warning:** Turning on **Allow undefined pin access** gives remote nodes access to all GPIO pins, which could interfere with the node's own hardware. Turn it on only on dedicated GPIO nodes.
+> ⚠️ **Προειδοποίηση:** Η ενεργοποίηση του **Να επιτρέπεται πρόσβαση σε μη ορισμένους ακροδέκτες** δίνει στους απομακρυσμένους κόμβους πρόσβαση σε όλους τους ακροδέκτες GPIO, κάτι που μπορεί να παρέμβει στο δικό υλικό του κόμβου. Ενεργοποιήστε το μόνο σε αποκλειστικούς κόμβους GPIO.
 
-| Setting                    | Περιγραφή                                                       | Default |
-| -------------------------- | --------------------------------------------------------------- | ------- |
-| Allow undefined pin access | Allow access to any GPIO pin (security risk) | Off     |
-| Available pins             | Up to 4 GPIO pins this node exposes for remote read/write       | None    |
-| Remote Hardware enabled    | Turn remote GPIO access on                                      | Off     |
+| Ρύθμιση | Περιγραφή | Προεπιλογή |
+|---------|-------------|---------|
+| Να επιτρέπεται πρόσβαση σε μη ορισμένους ακροδέκτες | Επιτρέπει πρόσβαση σε οποιονδήποτε ακροδέκτη GPIO (κίνδυνος ασφάλειας) | Ανενεργό |
+| Διαθέσιμοι ακροδέκτες | Έως 4 ακροδέκτες GPIO που εκθέτει αυτός ο κόμβος για απομακρυσμένη ανάγνωση/εγγραφή | Κανένας |
+| Απομακρυσμένο υλικό ενεργό | Ενεργοποιεί την απομακρυσμένη πρόσβαση GPIO | Ανενεργό |
 
-### Neighbor Info module
+### Μονάδα Πληροφοριών γειτόνων
 
-Broadcasts information about directly heard neighbors, enabling mesh topology mapping. Each enabled node periodically shares a list of the other nodes it can hear and their signal quality.
+Μεταδίδει πληροφορίες για άμεσα ακουόμενους γείτονες, επιτρέποντας τη χαρτογράφηση της τοπολογίας του mesh. Κάθε ενεργός κόμβος μοιράζεται περιοδικά μια λίστα με τους άλλους κόμβους που μπορεί να ακούσει και την ποιότητα σήματός τους.
 
-| Setting               | Περιγραφή                                                                                                                                            | Default                                 |
-| --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------- |
-| Neighbor Info Enabled | Turn neighbor broadcasting on                                                                                                                        | Off                                     |
-| Transmit over LoRa    | Also broadcast neighbor info over LoRa, not just MQTT and the connected app. Unavailable on a channel using the default key and name | Off                                     |
-| Update Interval       | How often to broadcast the neighbor list, in seconds. Minimum 4 hours                                                                | 0 (firmware default) |
+| Ρύθμιση | Περιγραφή | Προεπιλογή |
+|---------|-------------|---------|
+| Πληροφορίες γειτόνων ενεργές | Ενεργοποιεί τη μετάδοση πληροφοριών γειτόνων | Ανενεργό |
+| Μετάδοση μέσω LoRa | Μεταδίδει επίσης τις πληροφορίες γειτόνων μέσω LoRa, όχι μόνο μέσω MQTT και της συνδεδεμένης εφαρμογής. Δεν είναι διαθέσιμο σε κανάλι με το προεπιλεγμένο κλειδί και όνομα | Ανενεργό |
+| Διάστημα ενημέρωσης | Πόσο συχνά μεταδίδεται η λίστα γειτόνων, σε δευτερόλεπτα. Ελάχιστο 4 ώρες | 0 (προεπιλογή firmware) |
 
-See [Local Mesh Discovery](discovery) for how to use neighbor data for mesh topology exploration.
+Δείτε [Τοπική ανακάλυψη mesh](discovery) για το πώς χρησιμοποιούνται τα δεδομένα γειτόνων για εξερεύνηση της τοπολογίας του mesh.
 
-### Ambient Lighting module
+### Μονάδα Περιβαλλοντικού φωτισμού
 
-Controls onboard NeoPixel or other addressable RGB LEDs on supported hardware. Can be used for visual status indicators, notification lights, or decorative effects.
+Ελέγχει τα ενσωματωμένα NeoPixel ή άλλα διευθυνσιοδοτούμενα RGB LED σε υποστηριζόμενο υλικό. Μπορεί να χρησιμοποιηθεί για οπτικές ενδείξεις κατάστασης, φώτα ειδοποίησης ή διακοσμητικά εφέ.
 
-Pick the color with the swatch's **Preset colors** row or the **Red**, **Green** and **Blue** sliders.
-**Advanced** opens number fields for the same three values.
+Επιλέξτε το χρώμα από τη γραμμή **Προκαθορισμένα χρώματα** του δείγματος ή από τους ρυθμιστές **Κόκκινο**, **Πράσινο** και
+**Μπλε**. Το **Για προχωρημένους** ανοίγει πεδία αριθμών για τις ίδιες τρεις τιμές.
 
-| Setting            | Περιγραφή                                 | Default                      |
-| ------------------ | ----------------------------------------- | ---------------------------- |
-| Current            | LED drive current, 0 to 31                | 10                           |
-| LED State          | Turn the LED on or off                    | Off                          |
-| Red / Green / Blue | Individual color channel values, 0 to 255 | Derived from the node number |
+| Ρύθμιση | Περιγραφή | Προεπιλογή |
+|---------|-------------|---------|
+| Ρεύμα | Ρεύμα οδήγησης LED, από 0 έως 31 | 10 |
+| Κατάσταση LED | Ενεργοποιεί ή απενεργοποιεί το LED | Ανενεργό |
+| Κόκκινο / Πράσινο / Μπλε | Τιμές μεμονωμένων καναλιών χρώματος, από 0 έως 255 | Προκύπτει από τον αριθμό κόμβου |
 
-### Detection Sensor module
+### Μονάδα Αισθητήρα ανίχνευσης
 
-Turns your node into a motion or door sensor alert system. When a GPIO pin detects a state change (motion detected, door opened), the node broadcasts an alert message over the mesh.
+Μετατρέπει τον κόμβο σας σε σύστημα ειδοποίησης αισθητήρα κίνησης ή πόρτας. Όταν ένας ακροδέκτης GPIO ανιχνεύσει αλλαγή κατάστασης (ανίχνευση κίνησης, άνοιγμα πόρτας), ο κόμβος μεταδίδει ένα μήνυμα ειδοποίησης μέσω του mesh.
 
-| Setting                                   | Περιγραφή                                                                                                                                                         | Default                                                                              |
-| ----------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
-| Detection Sensor Enabled                  | Turn the detection sensor on. It also has to be on for nodes that receive its alerts or chart its log                                             | Off                                                                                  |
-| GPIO Pin to monitor                       | GPIO pin connected to the sensor. 0 disables the module                                                                                           | 0                                                                                    |
-| Minimum time between detection broadcasts | Minimum time between alert broadcasts                                                                                                                             | 0, which the firmware treats as 1 hour (12 hours on Router roles) |
-| Ονομα                                     | Custom name for this sensor, used in its messages                                                                                                                 | Empty                                                                                |
-| Send Bell                                 | Include a bell character in alerts                                                                                                                                | Off                                                                                  |
-| State Broadcast Interval                  | How often to send the sensor's state whether or not anything was detected. **Unset** sends only on detection                                      | Αναίρεση                                                                             |
-| Trigger Type                              | How the pin's state maps to a detection event: **High**, **Low**, **Rising Edge**, **Falling Edge**, **Either Edge High**, or **Either Edge Low** | High                                                                                 |
-| Use Internal Pull-up                      | Enable the pin's internal pull-up resistor                                                                                                                        | Off                                                                                  |
+| Ρύθμιση | Περιγραφή | Προεπιλογή |
+|---------|-------------|---------|
+| Αισθητήρας ανίχνευσης ενεργός | Ενεργοποιεί τον αισθητήρα ανίχνευσης. Πρέπει να είναι ενεργός και για τους κόμβους που λαμβάνουν τις ειδοποιήσεις του ή σχεδιάζουν το αρχείο καταγραφής του | Ανενεργό |
+| Ακροδέκτης GPIO προς παρακολούθηση | Ακροδέκτης GPIO συνδεδεμένος με τον αισθητήρα. Το 0 απενεργοποιεί τη μονάδα | 0 |
+| Ελάχιστος χρόνος ανάμεσα στις μεταδόσεις ανίχνευσης | Ελάχιστος χρόνος ανάμεσα στις μεταδόσεις ειδοποιήσεων | 0, που το firmware το θεωρεί 1 ώρα (12 ώρες στους ρόλους Router) |
+| Όνομα | Προσαρμοσμένο όνομα για αυτόν τον αισθητήρα, που χρησιμοποιείται στα μηνύματά του | Κενό |
+| Αποστολή κουδουνιού | Συμπεριλαμβάνει έναν χαρακτήρα κουδουνιού στις ειδοποιήσεις | Ανενεργό |
+| Διάστημα μετάδοσης κατάστασης | Πόσο συχνά στέλνεται η κατάσταση του αισθητήρα, είτε ανιχνεύτηκε κάτι είτε όχι. Το **Μη ορισμένο** στέλνει μόνο κατά την ανίχνευση | Μη ορισμένο |
+| Τύπος ενεργοποίησης | Πώς η κατάσταση του ακροδέκτη αντιστοιχίζεται σε συμβάν ανίχνευσης: **Υψηλό**, **Χαμηλό**, **Ανερχόμενη ακμή**, **Κατερχόμενη ακμή**, **Οποιαδήποτε ακμή υψηλή** ή **Οποιαδήποτε ακμή χαμηλή** | Υψηλό |
+| Χρήση εσωτερικής ανάσπασης | Ενεργοποιεί την εσωτερική αντίσταση ανάσπασης του ακροδέκτη | Ανενεργό |
 
-### Paxcounter module
+### Μονάδα Μετρητή ατόμων
 
-People counter using Wi-Fi and BLE probe requests. Counts nearby devices by passively listening for probe requests that phones and laptops emit when scanning for networks. Available only on ESP32 devices. Counts are approximate, since one person may carry several devices, so the module suits estimating foot traffic at trailheads or event venues.
+Μετρητής ατόμων με χρήση αιτημάτων ανίχνευσης Wi-Fi και BLE. Μετρά τις κοντινές συσκευές ακούγοντας παθητικά τα αιτήματα ανίχνευσης που στέλνουν τα τηλέφωνα και οι φορητοί υπολογιστές όταν ψάχνουν δίκτυα. Διατίθεται μόνο σε συσκευές ESP32. Οι μετρήσεις είναι κατά προσέγγιση, αφού ένα άτομο μπορεί να έχει πάνω του πολλές συσκευές, γι' αυτό η μονάδα ταιριάζει για εκτίμηση της κίνησης σε μονοπάτια ή χώρους εκδηλώσεων.
 
-| Setting                                 | Περιγραφή                                                                                                | Default                                 |
-| --------------------------------------- | -------------------------------------------------------------------------------------------------------- | --------------------------------------- |
-| BLE Threshold (dBm)  | The same cut-off for BLE advertisements                                                                  | 0, which the firmware treats as −80 dBm |
-| PAX Counter Enabled                     | Turn people counting on. Wi-Fi and Bluetooth must both be off on the node for it to work | Off                                     |
-| Update Interval                         | How often to report counts                                                                               | —                                       |
-| WiFi Threshold (dBm) | Ignore Wi-Fi probes weaker than this, so distant devices aren't counted                                  | 0, which the firmware treats as −80 dBm |
+| Ρύθμιση | Περιγραφή | Προεπιλογή |
+|---------|-------------|---------|
+| Όριο BLE (dBm) | Το ίδιο όριο αποκοπής για τις διαφημίσεις BLE | 0, που το firmware το θεωρεί −80 dBm |
+| Μετρητής PAX ενεργός | Ενεργοποιεί την καταμέτρηση ατόμων. Τα Wi-Fi και το Bluetooth πρέπει να είναι και τα δύο κλειστά στον κόμβο για να λειτουργήσει | Ανενεργό |
+| Διάστημα ενημέρωσης | Πόσο συχνά αναφέρονται οι μετρήσεις | — |
+| Όριο WiFi (dBm) | Αγνοεί αιτήματα Wi-Fi ασθενέστερα από αυτό, ώστε να μην μετρώνται μακρινές συσκευές | 0, που το firmware το θεωρεί −80 dBm |
 
-### Status Message module
+### Μονάδα Μηνύματος κατάστασης
 
-The status message has no module screen. It is edited with the rest of the node's identity, on
-[Settings — Radio & User](settings-radio-user#user-profile).
+Το μήνυμα κατάστασης δεν έχει οθόνη μονάδας. Επεξεργάζεστε με τα υπόλοιπα στοιχεία ταυτότητας του κόμβου,
+στο [Ρυθμίσεις — Συσκευή & Χρήστης](settings-radio-user#user-profile).
 
-### Mesh Beacon module
+### Μονάδα Mesh Beacon
 
-Broadcasts an invitation to your mesh, and receives invitations from others. The entry appears only
-on nodes running firmware 2.8.0 or newer. See [Local Mesh Discovery](discovery) for the full
-walkthrough.
+Μεταδίδει μια πρόσκληση στο mesh σας και λαμβάνει προσκλήσεις από άλλους. Η καταχώριση εμφανίζεται
+μόνο σε κόμβους με firmware 2.8.0 ή νεότερο. Δείτε [Τοπική ανακάλυψη mesh](discovery) για τον
+πλήρη οδηγό.
 
-### TAK module
+### Μονάδα TAK
 
-Team Awareness Kit integration for interoperability with ATAK and WinTAK. The entry is labeled
-**TAK (ATAK)**. Two things have to be true before it appears in the module list: the node runs
-firmware 2.8.0 or newer, and its **Device Role** on **Settings → Device configuration → Device** is
-set to **TAK** or **TAK Tracker**. See [TAK Integration](tak) for detailed setup and usage.
+Ενσωμάτωση Team Awareness Kit για διαλειτουργικότητα με ATAK και WinTAK. Η καταχώριση φέρει την
+ετικέτα **TAK (ATAK)**. Πρέπει να ισχύουν δύο πράγματα πριν εμφανιστεί στη λίστα μονάδων: ο κόμβος να
+τρέχει firmware 2.8.0 ή νεότερο, και ο **Ρόλος συσκευής** του στο **Ρυθμίσεις → Ρυθμίσεις συσκευής →
+Συσκευή** να είναι **TAK** ή **TAK Tracker**. Δείτε [Ενσωμάτωση TAK](tak) για αναλυτική ρύθμιση και χρήση.
 
 ## Διαχείριση
 
-### Απομακρυσμένη Διαχείριση
+### Απομακρυσμένη διαχείριση
 
-Remote administration changes another node's settings over the mesh. The target node must list your node's public key as one of its **Admin Key** entries, set on its **Settings → Security** screen.
+Η απομακρυσμένη διαχείριση αλλάζει τις ρυθμίσεις άλλου κόμβου μέσω του mesh. Ο κόμβος-στόχος πρέπει να έχει το δημόσιο κλειδί του κόμβου σας ως μία από τις καταχωρίσεις **Κλειδί διαχειριστή**, που ορίζονται στην οθόνη **Ρυθμίσεις → Ασφάλεια** του.
 
-1. Tap the target node in the node list to open its detail screen.
-2. In the **Administration** card, tap **Remote Administration**. The app first establishes a session with the node, showing _Establishing remote session…_, then opens its **Settings**.
-3. Modify configuration.
-4. Tap **Save** or **Save & restart**. The changes are sent over the mesh.
+1. Πατήστε τον κόμβο-στόχο στη λίστα κόμβων για να ανοίξετε την οθόνη λεπτομερειών του.
+2. Στην κάρτα **Διαχείριση**, πατήστε **Απομακρυσμένη διαχείριση**. Η εφαρμογή εγκαθιστά πρώτα συνεδρία με τον κόμβο, εμφανίζοντας *Δημιουργία απομακρυσμένης συνεδρίας…*, και μετά ανοίγει τις **Ρυθμίσεις** του.
+3. Αλλάξτε τη διαμόρφωση.
+4. Πατήστε **Αποθήκευση** ή **Αποθήκευση και επανεκκίνηση**. Οι αλλαγές στέλνονται μέσω του mesh.
 
-#### Contacts and favorites on a remote node
+### Ενέργειες συσκευής
 
-A remote node's **Settings** has a **Contacts and favorites** row that edits that node's own node database, not your radio's. It lists the nodes your radio knows, with your own node first, then your favorites, then the most recently heard. Each has buttons for **Send contact & favorite**, **Unfavorite**, **Ignore**, **Unignore** and **Remove**. **Ignore** and **Remove** ask before sending. To send a node your radio doesn't know, paste its contact URL and use the same button there.
+Το **Ρυθμίσεις → Διαχείριση** περιέχει μεμονωμένες ενέργειες, καθεμία πίσω από παράθυρο επιβεβαίωσης:
 
-- **Send contact & favorite** gives the remote node that node's public key, so the two can exchange direct messages, and favorites it there. It is the only way to favorite a node on the remote node, because a favorite sent on its own does nothing for a node the remote node doesn't know.
-- On a **Client Base** remote node, **Send contact & favorite** sends the contact, waits for the remote node to confirm it, then sends the favorite. If the contact isn't confirmed, the favorite isn't sent. Favorites change what a Client Base rebroadcasts.
-- A node your radio has no trusted public key for stays in the list, but its **Send contact & favorite** button is disabled. It can still be unfavorited, ignored, unignored and removed.
-- **Ignore** makes the remote node drop that node's packets and delete what it stored from it. **Unignore** lifts the block.
-- **Remove** deletes the node from the remote node's database until it hears from it again.
-- The remote node can't report which favorites or contacts it already holds, so the list shows your radio's nodes, not its.
+| Ενέργεια | Τι κάνει |
+|---|---|
+| Ορισμός ώρας | Στέλνει το ρολόι του τηλεφώνου σας στον κόμβο |
+| Επανεκκίνηση | Επανεκκινεί τον κόμβο |
+| Επανεκκίνηση σε λειτουργία DFU | Επανεκκινεί κόμβο nRF52 στον bootloader του, όπου μένει εκτός mesh μέχρι να φορτωθεί νέο firmware ή να γίνει επαναφορά. Σε bootloader 2.6.0 και νεότερο, εκκινεί το εγκατεστημένο firmware μετά από 6 λεπτά χωρίς δραστηριότητα ενημέρωσης. Εμφανίζεται μόνο σε κόμβους nRF52 |
+| Τερματισμός λειτουργίας | Απενεργοποιεί τον κόμβο |
+| Εργοστασιακή επαναφορά | Επαναφέρει κάθε ρύθμιση στην εργοστασιακή προεπιλογή |
+| Επαναφορά βάσης κόμβων | Καθαρίζει τη βάση δεδομένων κόμβων. Αυτό το παράθυρο έχει διακόπτη **Διατήρηση αγαπημένων;** |
 
-Each button shows the result under the node: acknowledged, or no confirmation.
+> ⚠️ **Προειδοποίηση:** Η εργοστασιακή επαναφορά διαγράφει όλες τις ρυθμίσεις, τα κανάλια και τα κλειδιά, και δεν μπορεί να αναιρεθεί. Πριν την επαναφορά, χρησιμοποιήστε την **Εξαγωγή διαμόρφωσης** για να αποθηκεύσετε τις ρυθμίσεις του κόμβου και τα **Εφεδρικά κλειδιά** στην οθόνη Ασφάλεια για να αποθηκεύσετε τα κλειδιά του, ώστε να τα επαναφέρετε και τα δύο αργότερα.
 
-### Device Actions
+### Αντίγραφο ασφαλείας και επαναφορά
 
-**Settings → Administration** holds one-shot actions, each behind a confirmation dialog:
+Το **Ρυθμίσεις → Αντίγραφο ασφαλείας και επαναφορά** γράφει ολόκληρη τη διαμόρφωση του συνδεδεμένου κόμβου σε αρχείο με
+το **Εξαγωγή διαμόρφωσης**, και διαβάζει ξανά ένα αποθηκευμένο αρχείο με το **Εισαγωγή διαμόρφωσης**. Οι
+ρυθμίσεις Διαχείρισης κίνησης εξάγονται αλλά δεν εφαρμόζονται κατά την εισαγωγή. Κάντε εξαγωγή πριν από εργοστασιακή
+επαναφορά, ή για να αντιγράψετε τη ρύθμιση ενός κόμβου σε άλλον. Η ενότητα εμφανίζεται μόνο για τον δικό
+σας κόμβο, όχι μέσω απομακρυσμένης διαχείρισης.
 
-| Action                            | What it does                                                                                                                                                                                                                                                                                                            |
-| --------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Set time                          | Sends your phone's clock to the node                                                                                                                                                                                                                                                                                    |
-| Επανεκκίνηση                      | Restarts the node                                                                                                                                                                                                                                                                                                       |
-| Reboot into DFU mode              | Restarts an nRF52 node into its bootloader, where it stays off the mesh until new firmware is flashed or it is reset. On bootloader 2.6.0 and later it boots the installed firmware after 6 minutes with no update activity. Shown only for nRF52 nodes |
-| Τερματισμός λειτουργίας           | Powers the node down                                                                                                                                                                                                                                                                                                    |
-| Επαναφορά εργοστασιακών ρυθμίσεων | Returns every setting to its factory default                                                                                                                                                                                                                                                                            |
-| NodeDB reset                      | Clears the node database. This dialog carries a **Preserve Favorites?** switch                                                                                                                                                                                                                          |
+Η ίδια ενότητα αποθηκεύει τα δικά δεδομένα της εφαρμογής για έναν κόμβο: τα μηνύματα και τους κόμβους όπως αποθηκεύονται στην
+εφαρμογή, όχι τις ρυθμίσεις του κόμβου.
 
-> ⚠️ **Warning:** Factory reset erases all settings, channels, and keys, and cannot be undone. Before you reset, use **Export configuration** to save the node's settings and **Backup Keys** on the Security screen to save its keys, so you can put both back afterwards.
+- **Αντίγραφο ασφαλείας δεδομένων εφαρμογής** αποθηκεύει αυτά τα δεδομένα σε αρχείο με το όνομα του κόμβου και την ημερομηνία.
+- **Επαναφορά δεδομένων εφαρμογής** αντικαθιστά τα μηνύματα και τους κόμβους της εφαρμογής για αυτόν τον κόμβο με ένα
+  αντίγραφο ασφαλείας, μετά από επιβεβαίωση. Δέχεται μόνο ακέραιο αντίγραφο που δημιουργήθηκε από εφαρμογή με την ίδια έκδοση
+  βάσης δεδομένων. Η επαναφορά ισχύει αφού κάνετε επανεκκίνηση της εφαρμογής και ξανασυνδεθείτε στον κόμβο.
 
-### Backup & Restore
+Και τα δύο αποσυνδέουν πρώτα τον κόμβο, αφού ζητήσουν επιβεβαίωση, και ενεργούν στα δεδομένα του κόμβου που ήταν
+συνδεδεμένος. Χωρίς συνδεδεμένο κόμβο, ενεργούν στον κόμβο που συνδέθηκε τελευταία. Παραμένουν ανενεργά, με τη γραμμή
+*Συνδεθείτε σε συσκευή πρώτα. Δεν υπάρχουν ακόμη δεδομένα εφαρμογής για αντίγραφο ασφαλείας ή επαναφορά.*, μέχρι η εφαρμογή να
+έχει αποθηκεύσει δεδομένα για κάποιον κόμβο.
 
-**Settings → Backup & Restore** writes the connected node's whole configuration to a file with
-**Export configuration**, and reads a saved file back in with **Import configuration**.
-Traffic Management settings are exported but not applied on import. Export before a factory
-reset, or to copy one node's setup onto another. The section is shown for your
-own node only, not over remote admin.
+### Για προχωρημένους
 
-The same section backs up the app's own data for a node: its messages and nodes as stored in the
-app, not the node's settings.
+Το **Ρυθμίσεις → Για προχωρημένους** συγκεντρώνει τα εργαλεία που διαβάζουν ή ξαναγράφουν την τοπική κατάσταση, και
+εμφανίζεται επίσης μόνο για τον δικό σας κόμβο: **Ενημέρωση firmware** σε υλικό με OTA, **Καθαρισμός βάσης κόμβων**,
+**Διακομιστής TAK**, **Τοπική ανακάλυψη mesh**, και το **Πίνακας αποσφαλμάτωσης**.
 
-- **Back up app data** saves that data to a file named after the node and the date.
-- **Restore app data** replaces the app's messages and nodes for that node with a backup, after a
-  confirmation. It accepts only an undamaged backup made by an app with the same database version.
-  The restore takes effect after you restart the app and reconnect to that node.
+#### Καθαρισμός βάσης κόμβων
 
-Both disconnect the node first, after asking, and act on the data of the node that was connected.
-With no node connected they act on the most recently connected node. They stay disabled, with
-the line _Connect to a radio first. There is no app data to back up or restore yet._, until the
-app has stored data for some node.
+Αφαιρεί κόμβους από τη βάση δεδομένων σας — από το αντίγραφο της εφαρμογής *και* από αυτό του ίδιου του
+κόμβου, οπότε δεν είναι απλώς καθαρισμός εμφάνισης. Τα δύο φίλτρα συνδυάζονται αντί να ενεργούν χωριστά· η οθόνη το
+διατυπώνει ως *Οι επιλογές προστίθενται*.
 
-### Advanced
+- **Καθαρισμός κόμβων με τελευταία εμφάνιση παλαιότερη από N ημέρες** — εφαρμόζεται πάντα. Το ρυθμιστικό κυμαίνεται από 7
+  έως 365 ημέρες και ξεκινά από 30· με ενεργό το **Καθαρισμός μόνο άγνωστων κόμβων**, το κατώτερο όριο πέφτει στο 0.
+- **Καθαρισμός μόνο άγνωστων κόμβων** — περιορίζει τον ίδιο καθαρισμό στους κόμβους που δεν έστειλαν ποτέ τις
+  πληροφορίες χρήστη τους. Το όριο ηλικίας ισχύει και πάνω σε αυτό.
 
-**Settings → Advanced** collects the tools that read or rewrite local state, and is likewise shown
-for your own node only: **Firmware Update** on OTA-capable hardware, **Clean Node Database**,
-**TAK Server**, **Local Mesh Discovery**, and the **Debug Panel**.
-
-#### Clean Node Database
-
-Prunes nodes from your node database — from the app's copy _and_ from the node's own, so this is
-not a display-only cleanup. The two filters combine rather than acting separately; the screen puts
-it as _Selections are additive_.
-
-- **Clean up nodes last seen older than N days** — always applied. The slider runs from 7 days to
-  365 and starts at 30; with **Clean up only unknown nodes** turned on, its floor drops to 0.
-- **Clean up only unknown nodes** — narrows the same purge to nodes that never sent their user
-  info. The age limit still applies on top of it.
-
-The screen lists the nodes queued for deletion as you move the filters. **Clean Now** carries the
-purge out, after one more confirmation, and it can't be undone. Favorited nodes, ignored nodes,
-and nodes with a public key heard in the last seven days are never removed, whatever the filters
-say — that is why the queued list can be shorter than you expect.
+Η οθόνη εμφανίζει τους κόμβους που είναι σε αναμονή διαγραφής καθώς αλλάζετε τα φίλτρα. Το **Καθαρισμός τώρα** εκτελεί
+τον καθαρισμό, μετά από μία ακόμη επιβεβαίωση, και δεν μπορεί να αναιρεθεί. Οι αγαπημένοι κόμβοι, οι αγνοημένοι
+κόμβοι και οι κόμβοι με δημόσιο κλειδί που ακούστηκαν τις τελευταίες επτά ημέρες δεν αφαιρούνται ποτέ, ό,τι κι αν λένε τα
+φίλτρα — γι' αυτό η λίστα σε αναμονή μπορεί να είναι μικρότερη από όσο περιμένετε.
 
 #### Πίνακας αποσφαλμάτωσης
 
-Opens the **Packets** and **App logs** tabs for viewing, filtering, and exporting diagnostic output. See [Debug Logs](debug-logs) for the full walkthrough.
+Ανοίγει τις καρτέλες **Πακέτα** και **Αρχεία καταγραφής εφαρμογής** για προβολή, φιλτράρισμα και εξαγωγή διαγνωστικής εξόδου. Δείτε [Αρχεία καταγραφής αποσφαλμάτωσης](debug-logs) για την πλήρη περιγραφή.
 
-### App Settings
+### Ρυθμίσεις εφαρμογής
 
-The **App** section of the **Settings** screen configures the app rather than the node, and
-appears only when your own node is selected. It holds, in order:
+Η ενότητα **Εφαρμογή** της οθόνης **Ρυθμίσεις** διαμορφώνει την εφαρμογή και όχι τον κόμβο, και
+εμφανίζεται μόνο όταν είναι επιλεγμένος ο δικός σας κόμβος. Περιέχει, με τη σειρά:
 
-- **Allow analytics and crash reporting.** — opt in or out of diagnostics. Google Play build only.
-- **Provide phone location to mesh** — share this phone's position when the node has no GPS fix.
-  It needs precise location: with approximate location allowed, turning it on asks for precise.
-  While the phone lies still its GPS rests: after three fixes in a row in the same area, at the precision your node shares its position at, the app stops asking for location until the phone moves, and the node keeps broadcasting the last position. The GPS stays on when no channel shares a position, at full precision, on the Lost and Found role, or on a phone with no motion sensor.
-- **Compact encoding for Cyrillic** — how look-alike characters in names are handled.
-- **Language**, **Theme**, and **Units**. **Units** is metric, imperial, or follow the system, and
-  is the entry [Units & Locale](units-and-locale) sends you to.
-- **Show full message timestamps**.
-- **Device DB cache limit**, which sets how much history is kept.
-- **Export rangetest packets**, **Export all packets** and **Export node database**.
-- **Node Layout** — how much detail each row of the node list shows.
-- **Wi-Fi Provisioning for mPWRD-OS** — see [Connections](connections).
-- **Message Filter** — hides incoming messages that contain words you list. With no words
-  configured it does nothing.
-- **System AI** — appears only where app functions are available; see
-  [App Functions](app-functions).
+- **Να επιτρέπονται αναλυτικά στοιχεία και αναφορές σφαλμάτων.** — συναίνεση ή άρνηση για διαγνωστικά. Μόνο στην έκδοση Google Play.
+- **Κοινοποίηση θέσης τηλεφώνου στο mesh** — κοινοποιεί τη θέση αυτού του τηλεφώνου όταν ο κόμβος δεν έχει
+  λήψη GPS. Χρειάζεται ακριβή θέση: όταν επιτρέπεται η κατά προσέγγιση θέση, η ενεργοποίηση ζητά την ακριβή.
+  Όσο το τηλέφωνο μένει ακίνητο, το GPS του ξεκουράζεται: μετά από τρεις διαδοχικές λήψεις στην ίδια περιοχή, με την ακρίβεια με την οποία ο κόμβος σας μοιράζεται τη θέση του, η εφαρμογή σταματά να ζητά θέση μέχρι να κινηθεί το τηλέφωνο, και ο κόμβος συνεχίζει να μεταδίδει την τελευταία θέση. Το GPS μένει ενεργό όταν κανένα κανάλι δεν μοιράζεται θέση, με πλήρη ακρίβεια, στον ρόλο Lost and Found, ή σε τηλέφωνο χωρίς αισθητήρα κίνησης.
+- **Συμπαγής κωδικοποίηση για κυριλλικά** — πώς αντιμετωπίζονται οι χαρακτήρες που μοιάζουν μεταξύ τους στα ονόματα.
+- **Γλώσσα**, **Θέμα** και **Μονάδες**. Εκτός από το φωτεινό, το σκοτεινό και το δυναμικό, το **Θέμα** έχει δύο θέματα **ασπρόμαυρο** (φωτεινό: λευκό φόντο και σκούρο κείμενο, σκοτεινό: μαύρο φόντο και φωτεινό κείμενο). Σε αυτά, όλο το εσωτερικό της εφαρμογής είναι σε αποχρώσεις του γκρι, συμπεριλαμβανομένων σήματος, γραφημάτων, χρωμάτων κόμβων και χάρτη. Παράθυρα και μενού μπορεί να εμφανίζουν ακόμη μερικά χρώματα. Το **Μονάδες** είναι μετρικό, αγγλοσαξονικό ή ακολουθεί το σύστημα, και είναι η
+  καταχώριση στην οποία σας στέλνει το [Μονάδες και τοπική ρύθμιση](units-and-locale).
+- **Εμφάνιση πλήρων χρονοσημάνσεων μηνυμάτων**.
+- **Όριο προσωρινής μνήμης βάσης δεδομένων συσκευής**, που ορίζει πόσο ιστορικό διατηρείται.
+- **Εξαγωγή πακέτων δοκιμής εμβέλειας**, **Εξαγωγή όλων των πακέτων** και **Εξαγωγή βάσης δεδομένων κόμβων**.
+- **Διάταξη κόμβων** — πόσες λεπτομέρειες δείχνει κάθε γραμμή της λίστας κόμβων.
+- **Παροχή Wi-Fi για mPWRD-OS** — δείτε [Συνδέσεις](connections).
+- **Φίλτρο μηνυμάτων** — κρύβει εισερχόμενα μηνύματα που περιέχουν λέξεις που ορίζετε.
+  Χωρίς λέξεις δεν κάνει τίποτα.
+- **Τεχνητή νοημοσύνη συστήματος** — εμφανίζεται μόνο όπου είναι διαθέσιμες οι λειτουργίες
+  εφαρμογής· δείτε [Λειτουργίες εφαρμογής](app-functions).
 
-A **Permissions** section sits above **App**, so a user who skipped a permission during
-onboarding can get back to it. **Information** sits below it, with **Show Introduction**,
-**App Notifications**, **System Settings**, **About**, the app version, and **Chirpy Hop**,
-the runner game. **Help & Documentation** closes the screen.
+Μια ενότητα **Άδειες** βρίσκεται πάνω από την **Εφαρμογή**, ώστε ένας χρήστης που παρέλειψε μια άδεια κατά την
+αρχική ρύθμιση να μπορεί να επιστρέψει σε αυτήν. Η **Πληροφορίες** βρίσκεται από κάτω, με το **Εμφάνιση
+εισαγωγής**, τις **Ειδοποιήσεις εφαρμογής**, τις **Ρυθμίσεις συστήματος**, το **Σχετικά**, την έκδοση της εφαρμογής και το
+**Chirpy Hop**, το παιχνίδι δρομέα. Το **Βοήθεια και τεκμηρίωση** κλείνει την οθόνη.
 
 ### Σχετικά
 
-**Settings → About** carries the app's own identity rather than the node's, in three sections:
+Το **Ρυθμίσεις → Σχετικά** δείχνει την ταυτότητα της ίδιας της εφαρμογής και όχι του κόμβου, σε τρεις ενότητες:
 
-- **What is MT_SW?** — a short description of the project.
-- **Apps** — opens with **Need Hardware?**, a rotating carousel of popular devices that links out
-  to where to buy one. It also lists the GitHub repository, the running app version, and
-  **Acknowledgements** (see the next section).
-- **Project information** — links to the website, to this documentation, and to the GNU GPL v3
-  license the app is released under.
+- **Τι είναι το MT_SW;** — μια σύντομη περιγραφή του έργου.
+- **Εφαρμογές** — ανοίγει με το **Χρειάζεστε υλικό;**, μια εναλλασσόμενη προβολή δημοφιλών συσκευών που οδηγεί
+  στο σημείο αγοράς τους. Εμφανίζει επίσης το αποθετήριο GitHub, την έκδοση της εφαρμογής που τρέχει
+  και τις **Αναγνωρίσεις** (δείτε την επόμενη ενότητα).
+- **Πληροφορίες έργου** — συνδέσμους προς την ιστοσελίδα, προς αυτή την τεκμηρίωση και προς την άδεια GNU
+  GPL v3 με την οποία κυκλοφορεί η εφαρμογή.
 
-The footer states the copyright and that the app is free software with no warranty, which you
-may redistribute under the same license.
+Το υποσέλιδο δηλώνει τα πνευματικά δικαιώματα και ότι η εφαρμογή είναι ελεύθερο λογισμικό χωρίς εγγύηση, το
+οποίο μπορείτε να διανείμετε ξανά με την ίδια άδεια.
 
-### Acknowledgements
+### Αναγνωρίσεις
 
-Reached from **About**, this lists every open-source library the app ships, with its license,
-generated at build time by AboutLibraries.
+Προσβάσιμες από το **Σχετικά**, αυτές απαριθμούν κάθε βιβλιοθήκη ανοιχτού κώδικα που περιλαμβάνει η εφαρμογή, με την άδειά της,
+που παράγεται κατά τη μεταγλώττιση από την AboutLibraries.
 
-### Troubleshooting remote admin
+### Αντιμετώπιση προβλημάτων απομακρυσμένης διαχείρισης
 
-- **"Could not reach node — try again or move closer."** The target may be out of range or offline, or it doesn't list your node's public key as an admin key. Check the **Admin Key** entries on the target node.
-- **"Connect to a radio to administer remote nodes."** Your own node isn't connected. Reconnect it from the [Connections](connections) screen.
-- **Changes not applying** — some settings require a reboot to take effect. Try the Reboot action after saving.
-- **"No confirmation from …"** on **Contacts and favorites.** The acknowledgement can be lost on a busy mesh even when the change applied. These changes are safe to send again.
-- **A node removed from a remote node still shows in an app connected to it.** The remote node's firmware doesn't tell its connected clients about the removal, so they keep showing the removed node.
+- **«Δεν ήταν δυνατή η επικοινωνία με τον κόμβο — δοκιμάστε ξανά ή πλησιάστε.»** Ο στόχος μπορεί να είναι εκτός εμβέλειας ή εκτός σύνδεσης, ή δεν έχει το δημόσιο κλειδί του κόμβου σας ως κλειδί διαχειριστή. Ελέγξτε τις καταχωρίσεις **Κλειδί διαχειριστή** στον κόμβο-στόχο.
+- **«Συνδεθείτε σε συσκευή για να διαχειριστείτε απομακρυσμένους κόμβους.»** Ο δικός σας κόμβος δεν είναι συνδεδεμένος. Συνδέστε τον ξανά από την οθόνη [Συνδέσεις](connections).
+- **Οι αλλαγές δεν εφαρμόζονται** — ορισμένες ρυθμίσεις χρειάζονται επανεκκίνηση για να ισχύσουν. Δοκιμάστε την ενέργεια Επανεκκίνηση μετά την αποθήκευση.
 
-## Related Topics
+## Σχετικά θέματα
 
-- [Settings — Radio & User](settings-radio-user) — core node and user profile settings
-- [Module configuration reference](https://meshtastic.org/docs/configuration/module) — detailed module docs on meshtastic.org
-- [FAQ](https://meshtastic.org/docs/faq/) — common questions on meshtastic.org
+- [Ρυθμίσεις — Συσκευή & Χρήστης](settings-radio-user) — βασικές ρυθμίσεις κόμβου και προφίλ χρήστη
+- [Αναφορά διαμόρφωσης μονάδων](https://meshtastic.org/docs/configuration/module) — αναλυτική τεκμηρίωση μονάδων στο meshtastic.org
+- [Συχνές ερωτήσεις](https://meshtastic.org/docs/faq/) — κοινές ερωτήσεις στο meshtastic.org

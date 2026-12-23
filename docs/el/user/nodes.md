@@ -1,6 +1,6 @@
 ---
-title: Nodes
-parent: User Guide
+title: Κόμβοι
+parent: Οδηγός χρήστη
 nav_order: 4
 last_updated: 2026-12-22
 description: Browse, filter, and sort mesh nodes — view details, signal quality, roles, and quick actions.
@@ -13,281 +13,324 @@ aliases:
   - terminal
 ---
 
-# Nodes
+# Κόμβοι
 
-The Nodes screen lists every node visible on your mesh.
+Η οθόνη Κόμβοι εμφανίζει κάθε κόμβο που είναι ορατός στο mesh σας.
 
-## Node list
+## Λίστα κόμβων
 
-The node list shows every node your node has heard, including:
+Η λίστα κόμβων εμφανίζει κάθε κόμβο που έχει ακούσει ο δικός σας κόμβος, μαζί με:
+- **Όνομα κόμβου** — το μακρύ όνομα του κόμβου ή το εμφανιζόμενο όνομα που του δώσατε (βλ. [Εμφανιζόμενα ονόματα](#display-names))
+- **Σύντομο όνομα** — αναγνωριστικό 4 χαρακτήρων
+- **Ποιότητα σήματος** — SNR, RSSI και μια λέξη ποιότητας, που εμφανίζονται μόνο για κόμβους που ακούσατε απευθείας. Στη διάταξη Πλήρης, ένας κόμβος που φτάνει μέσω αναμεταδότη εμφανίζει εδώ το πλήθος των αλμάτων του· ένας κόμβος που ακούστηκε μόνο μέσω MQTT δεν εμφανίζει τίποτα από τα δύο
+- **Τελευταία ακρόαση** — χρόνος από την τελευταία επικοινωνία
+- **Απόσταση** — εκτιμώμενη απόσταση (αν κοινοποιούνται θέσεις)
+- **Υψόμετρο** — υψόμετρο από την τελευταία θέση του κόμβου, που εμφανίζεται μόνο όταν η θέση το περιέχει
+- **Μπαταρία** — επίπεδο μπαταρίας του απομακρυσμένου κόμβου (αν είναι ενεργή η τηλεμετρία)
 
-- **Node name** — the node's long name, or the display name you gave it (see [Display names](#display-names))
-- **Short name** — 4-character identifier
-- **Signal quality** — SNR, RSSI, and a quality word, shown only for nodes your node heard directly. In the Complete layout a node reached through a relay shows its hop count here instead; a node heard only over MQTT shows neither
-- **Last heard** — time since last communication
-- **Distance** — estimated distance (if positions are shared)
-- **Elevation** — altitude from the node's last position, shown only when that position carries one
-- **Battery** — remote node battery level (if telemetry is enabled)
+### Επιλογή όσων εμφανίζει η λίστα
 
-### Choosing what the list shows
+Η λίστα έχει δύο πυκνότητες, που ορίζονται στο **Ρυθμίσεις → Διάταξη κόμβων**. Η **Πλήρης** εμφανίζει κάθε πεδίο που έχει αναφέρει ένας κόμβος και κρύβει όσα δεν έχει. Η **Συμπαγής** χωράει περισσότερους κόμβους στην οθόνη και σας επιτρέπει να διαλέξετε τα πεδία μόνοι σας — **Ισχύς**, **Ώρα τελευταίας ακρόασης**, **Σχετική ώρα τελευταίας ακρόασης**, **Απόσταση και κατεύθυνση**, **Άλματα μακριά**, **Σήμα (μόνο άμεσοι)**, **Κανάλι** και **Συσκευή & ρόλος**. Ο διακόπτης **Μετρήσεις περιβάλλοντος** ισχύει και για τις δύο πυκνότητες. Μια προεπισκόπηση πάνω από τους διακόπτες δείχνει το αποτέλεσμα πριν φύγετε από την οθόνη.
 
-The list has two densities, set at **Settings → Node Layout**. **Complete** shows every field a node has reported and hides the ones it hasn't. **Compact** fits more nodes on screen and lets you pick the fields yourself — **Power**, **Last Heard Time**, **Relative Last Heard Time**, **Distance and Bearing**, **Hops Away**, **Signal (Direct Only)**, **Channel**, and **Device & Role**. The **Environment Metrics** toggle applies to both densities. A preview above the toggles shows the effect before you leave the screen.
+### Επιπλέον δεδομένα κάτω από κάθε κόμβο
 
-### Node Status indicators
+Η επιπλέον γραμμή κάτω από κάθε κόμβο έχει τρία μέρη, που ενεργοποιούνται στο **Ρυθμίσεις → Διάταξη κόμβων**:
 
-| Indicator                                             | Meaning                                                                             |
-| ----------------------------------------------------- | ----------------------------------------------------------------------------------- |
-| Green last-heard time                                 | Node heard within the last 2 hours                                                  |
-| Plain last-heard time                                 | Node not heard for over 2 hours                                                     |
-| Orange last-heard time with a crossed-out signal icon | Not heard since your node's LoRa settings changed, so it can't be reached from here |
-| Struck-through name                                   | Node you have ignored                                                               |
-| ⭐ Favorite                                            | Node you marked as a favorite.                                      |
+- **Μετρήσεις περιβάλλοντος** — τάση και ρεύμα από τον αισθητήρα (από το πακέτο τηλεμετρίας περιβάλλοντος ή ισχύος· η τάση δίπλα στο ποσοστό μπαταρίας δεν επαναλαμβάνεται) στην κορυφή, και όλοι οι αισθητήρες καιρού από κάτω (θερμοκρασία, υγρασία, πίεση, άνεμος, βροχή, φως, UV και άλλοι). Παίρνει όσες γραμμές χρειάζεται.
+- **Επιπλέον στατιστικά → Αιθέρας** — με σύντομες ετικέτες (χωρίς αυτές όταν είναι ενεργό το «Μόνο εικονίδια»). Ένας κόμβος με πλήθος αλμάτων εμφανίζει αυτά τα στοιχεία μόνο ως εικονίδια, από τη δεξιά πλευρά της γραμμής «Άλματα», χωρίς επιπλέον γραμμή: χρήση καναλιού και χρόνο αέρα (για άλλους κόμβους εκτός από τον δικό σας, αφού ο δικός σας τα δείχνει ήδη πιο πάνω) και το επίπεδο θορύβου (με διόρθωση LNA, αν έχει οριστεί).
+- **Επιπλέον στατιστικά → Πακέτα** — ξεχωριστή γραμμή στη δεξιά άκρη: TX, RX, B (κακά), D (διπλότυπα) και Αναμ. (αναμεταδόθηκαν).
+- **Επιπλέον στατιστικά → Υλικό** — ξεχωριστή γραμμή στη δεξιά άκρη: CPU, χρησιμοποιούμενη μνήμη (RAM), flash και PSRAM, και η ένταση σήματος Wi-Fi του κόμβου.
 
-There is no separate "away" tier, but the orange unreachable state takes precedence over the
-green one: a node can be online and still be unreachable on your current settings. Nodes known
-only over MQTT are never shown as unreachable. The orange state needs your node on firmware 2.8.1
-or newer, the first release that reports which nodes it has heard on its current LoRa settings.
+Και οι τρεις επιλογές στατιστικών είναι ενεργές από προεπιλογή. Εμφανίζονται μόνο τα πιο πρόσφατα δεδομένα από τα πακέτα του κόμβου, χωρίς ιστορικό και χωρίς ζωντανές μετρήσεις· αν το τελευταίο πακέτο δεν είχε κάποια τιμή, αυτή λαμβάνεται από παλαιότερο πακέτο. Τα πεδία που ο κόμβος δεν στέλνει κρύβονται.
 
-### Node roles
+Εμφάνιση: **Σελίδες** (μία σελίδα κάθε φορά· οι σελίδες αλλάζουν μόνες τους, και το σάρωμα αριστερά ή δεξιά τις αλλάζει με το χέρι και παύει για λίγο την αυτόματη αλλαγή) ή **Όλα μαζί**. Ο διακόπτης **Μόνο εικονίδια (χωρίς ετικέτες)** λειτουργεί ανεξάρτητα από τη διάταξη· το κουμπί (i) δίπλα του εξηγεί τα εικονίδια. Η προεπισκόπηση στις ρυθμίσεις δείχνει όλους τους διακόπτες ταυτόχρονα.
 
-Nodes can be configured with different roles that affect their mesh behavior:
+### Ενδείξεις κατάστασης κόμβου
 
-| Role              | Περιγραφή                                                                                                                                              |
-| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Client            | Standard end-user node                                                                                                                                 |
-| Πελάτης Βάση      | Treats favorited-node traffic as Router Late priority; all other traffic as Client                                                                     |
-| Client Mute       | Receives but doesn't retransmit                                                                                                                        |
-| Client Hidden     | Like Client Mute, plus hides from node list                                                                                                            |
-| Router            | Prioritizes message forwarding; stays awake to relay                                                                                                   |
-| Router Late       | Infrastructure node that rebroadcasts once, but only after all other modes (provides supplemental coverage)                         |
-| ~~Router Client~~ | ⚠️ **Deprecated** (removed in firmware 2.3.15) — no longer selectable; use Router or Client instead |
-| ~~Repeater~~      | ⚠️ **Deprecated** (removed in firmware 2.7.11) — no longer selectable; use Router instead           |
-| Tracker           | Optimized for position reporting at regular intervals                                                                                                  |
-| Sensor            | Optimized for telemetry reporting                                                                                                                      |
-| TAK               | Interoperates with TAK systems (sends/receives CoT)                                                                                 |
-| TAK Tracker       | TAK position reporting only                                                                                                                            |
-| Lost and Found    | Sends its position to the default channel as a text message at regular intervals, to help recover a lost node                                          |
+| Ένδειξη | Σημασία |
+|-------|---------|
+| Πράσινη ώρα τελευταίας ακρόασης | Ο κόμβος ακούστηκε τις τελευταίες 2 ώρες |
+| Απλή ώρα τελευταίας ακρόασης | Ο κόμβος δεν έχει ακουστεί για πάνω από 2 ώρες |
+| Πορτοκαλί ώρα τελευταίας ακρόασης με διαγραμμένο εικονίδιο σήματος | Δεν έχει ακουστεί από τότε που άλλαξαν οι ρυθμίσεις LoRa του δικού σας κόμβου, οπότε από εδώ δεν είναι προσβάσιμος |
+| Διαγραμμένο όνομα | Κόμβος που έχετε αγνοήσει |
+| ⭐ Αγαπημένος | Κόμβος που έχετε σημειώσει ως αγαπημένο. |
 
-### Choosing a role
+Δεν υπάρχει ξεχωριστή βαθμίδα «απουσιάζει», όμως η πορτοκαλί κατάσταση «μη προσβάσιμος» υπερισχύει της πράσινης:
+ένας κόμβος μπορεί να είναι online και να μην είναι προσβάσιμος με τις τρέχουσες ρυθμίσεις σας. Οι κόμβοι που είναι γνωστοί
+μόνο μέσω MQTT δεν εμφανίζονται ποτέ ως μη προσβάσιμοι. Η πορτοκαλί κατάσταση απαιτεί ο δικός σας κόμβος να έχει firmware 2.8.1
+ή νεότερο, η πρώτη έκδοση που αναφέρει ποιους κόμβους έχει ακούσει με τις τρέχουσες ρυθμίσεις LoRa.
 
-Most users should keep the default **Client** role. Consider a different role when:
+### Χρώματα μπαταρίας στη λίστα
 
-- **Router** — You have a node in a fixed, elevated location with reliable power (rooftop, hilltop). Routers stay awake continuously to relay messages for others and are essential for extending mesh coverage. Don't use Router on battery-powered handheld nodes.
-- **Router Late** — An infrastructure node that always rebroadcasts packets once but only after all other routing modes have had their turn. Provides supplemental coverage for local clusters without competing with primary routers.
-- **Client Base** — Treats traffic from/to your favorited nodes with Router Late priority (ensuring those messages get extra relay coverage) while handling everything else as a normal Client.
-- **Client Mute** — You want to receive mesh traffic but not contribute to relaying. Useful for monitoring-only nodes or to reduce congestion in dense areas.
-- **Tracker** — An unattended node whose sole purpose is broadcasting its GPS position (e.g., a vehicle, pet, or asset). Sleeps between broadcasts to conserve battery.
-- **Sensor** — An unattended node reporting environmental telemetry (temperature, humidity, air quality). Similar power profile to Tracker.
-- **TAK / TAK Tracker** — Only needed if interoperating with ATAK/WinTAK systems. See [TAK Integration](tak) for details.
+Το επίπεδο μπαταρίας στη λίστα κόμβων έχει χρώμα, ώστε να βλέπετε με μια ματιά την κατάσταση ισχύος. Τα χρώματα είναι ίδια με όλα τα άλλα σημεία της εφαρμογής:
 
-> 💡 **Tip:** The mesh works best when most nodes are **Client** or **Router**. Too many Client Mute nodes reduce mesh resilience; too many Routers in a dense area can cause congestion. A good rule of thumb: one Router per 5–10 Clients in your area.
+| Χρώμα | Επίπεδο μπαταρίας | Σημασία |
+|-------|---------------|---------|
+| Χρυσό | 50% και πάνω (και εξωτερική τροφοδοσία) | Καλό |
+| Κόκκινο | 20% έως 49% | Μέτρια: ήρθε η ώρα να σκεφτείτε τη φόρτιση |
+| Μωβ | κάτω από 20% | Χαμηλό: ο κόμβος ίσως αποσυνδεθεί σύντομα από το δίκτυο |
 
-### Security indicators
+Ένας κόμβος με εξωτερική τροφοδοσία (μετασχηματιστής, ηλιακό πάνελ) εμφανίζεται ως πλήρως φορτισμένος.
 
-Each node carries one security icon beside its name in the node list. Tap it to read what it means, and choose **Show All Meanings** in that dialog for the full legend. The detail screen shows the same state in words, as a **Security** row that opens the same dialog.
+### Υγεία δικτύου και χρώματα
 
-| Icon                                                      | Meaning                                                                                                                                                                                                                                                                                     | Shown for                                                                                         |
-| --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
-| Person with a shield check (green)     | **Verified contact** — you verified this node's key in person by exchanging contact QR codes, so its identity is confirmed. The strongest trust the list shows. Your own connected node carries it too                                                      | Any firmware version                                                                              |
-| Nodes icon with a shield check (green) | **Signed node** — this node signs its broadcasts with its identity key, so its identity is consistent over time, but you haven't verified it in person. On firmware 2.8 the icon appears from the version alone, before any signed broadcast has been heard | Firmware 2.8 or newer, and any node whose signed broadcast your node has verified |
-| 🔒 Closed lock (green)                 | **Public Key Encryption**: a public key is on file and matches, so direct messages to this node are encrypted, unless your own node is licensed                                                                                                                             | Firmware before 2.8, or no reported version                                       |
-| 🔓 Open lock (yellow)                  | **No public key**: no public key has been received for this node, so it can't be direct messaged unless your own node is licensed. Use **Request User Info** on the node detail page to ask for one                                                         | Firmware before 2.8, or no reported version                                       |
-| Crossed-out key (red)                  | **Public key mismatch** — a different key arrived for this node after one was stored. Investigate before trusting                                                                                                                                                           | Any firmware version                                                                              |
+Η οθόνη **Υγεία δικτύου** δείχνει πώς τα πάνε όλοι οι κόμβοι μαζί. Στην κορυφή υπάρχει ένας δακτύλιος με το ποσοστό των κόμβων σε καλή κατάσταση, το πλήθος των κόμβων σε κάθε κατάσταση και πόσοι είναι online. Κάθε καρτέλα (Ισχύς, Σήμα, Αιθέρας, Περιβάλλον, Πόροι, Κίνηση, Γείτονες) έχει εικονίδιο με το χρώμα του χειρότερου κόμβου της καρτέλας.
 
-Every node on firmware 2.8 or newer signs its broadcasts, so on that firmware the signed state is the baseline and the locks aren't shown.
+| Χρώμα | Σημασία |
+|-------|---------|
+| Χρυσό | Καλό |
+| Κόκκινο | Μέτριο |
+| Μωβ | Κακό |
+| Λευκό (μαύρο σε φωτεινό θέμα) | Πολύ κακό |
+| Γκρι | Δεν υπάρχουν δεδομένα για κρίση |
 
-Direct messages use public-key encryption, so your node needs the other node's public key before it can send one. It refuses the send rather than falling back to channel encryption. A licensed (Ham) node needs no key: it never encrypts, so its direct messages go out unencrypted, and only a licensed node accepts them. Keys arrive inside node info, which is why an open lock usually clears itself once that node is heard from properly.
+Όρια σε κάθε καρτέλα:
 
-A mismatch never replaces the key you already hold. The app keeps the first key it recorded and refuses the new one, as the firmware does, so a stray or hostile node info can't silently break encrypted messaging to a contact. The node's detail page shows both keys, **Public Key on File** and **New Public Key**; touch & hold either one to copy it.
+- **Ισχύς**: καλό: 50% ή περισσότερο, ή εξωτερική τροφοδοσία· μέτριο: 20-49%· κακό: 5-19%· πολύ κακό: κάτω από 5%.
+- **Σήμα**: το χρώμα προέρχεται από το SNR της τελευταίας άμεσης λήψης: καλό από 0 dB· μέτριο από -7,5 έως 0 dB· κακό από -15 έως -7,5 dB· πολύ κακό κάτω από -15 dB. Κόμβος χωρίς κανένα SNR (για παράδειγμα ο δικός σας) κρίνεται από το επίπεδο θορύβου του: έως -110 dBm καλό, έως -100 μέτριο, έως -90 κακό, πάνω από αυτό πολύ κακό. Ο μεγάλος αριθμός στη λίστα είναι το επίπεδο θορύβου, μετά τη διόρθωση LNA αν έχει οριστεί.
+- **Αιθέρας** (χρήση καναλιού): καλό: κάτω από 15%· μέτριο: 15-25%· κακό: 25-40%· πολύ κακό: 40% και πάνω.
+- **Γείτονες**: καλό: 3 ή περισσότεροι· μέτριο: 2· κακό: 1· πολύ κακό: 0.
+- **Περιβάλλον, Πόροι, Κίνηση**: καμία χρωματική κρίση· η κάρτα δείχνει πόσοι κόμβοι αναφέρουν δεδομένα.
 
-On firmware 2.8 the node number is derived from the public key, but a key that produces a chosen number is easy to generate, so a matching number proves nothing. When both keys produce the node number, the warning says so.
+Το κουμπί **Μόνο προβλήματα** κρατά μόνο τους κόμβους που κρίνονται κακοί ή πολύ κακοί. Το κουμπί (i) στην επάνω γραμμή σας θυμίζει αυτά τα χρώματα και τα όρια για την επιλεγμένη καρτέλα.
 
-Compare both keys with the owner before trusting either. Only once the owner confirms the new key, for example after resetting a node on firmware older than 2.8, touch & hold the node while connected to your radio, choose **Remove**, and let the two nodes exchange keys again. Removing it any sooner means your node trusts whichever key it hears first, which may not be the owner's key.
+Πατώντας έναν κόμβο ανοίγουν οι λεπτομέρειές του. Εκεί βλέπετε τα ίδια δεδομένα με τέσσερις τρόπους: **Γραμμή** (με έγχρωμες ζώνες), **Μετρητής**, **Ράβδοι** και **Θερμικός χάρτης**, και για μπαταρία, SNR και χρήση καναλιού επιπλέον μια λωρίδα **Χρόνος σε κάθε κατάσταση**. Το εικονίδιο **Σύνοψη** στην επάνω γραμμή ανοίγει τη συνολική σύνοψη του δικτύου με γραφήματα· μπορείτε να την κοινοποιήσετε ή να την αποθηκεύσετε ως PDF, σελίδα HTML, Markdown, κείμενο ή CSV.
 
-## Quick Actions
+### Ρόλοι κόμβων
 
-From the node list, you can:
+Οι κόμβοι μπορούν να ρυθμιστούν με διαφορετικούς ρόλους, που επηρεάζουν τη συμπεριφορά τους στο mesh:
 
-- **Tap** a node to view its detail page
-- **Touch & hold** for quick actions:
-  - **Message**, to open a direct message
-  - **Set display name**, to give the node a [local name](#display-names)
-  - **Add to favorites** or **Remove from favorites**
-  - **Mute notifications** or **Unmute**, shown only once your own node has reported firmware 2.7.18 or newer
-  - **Trace Route**, which reads **Trace Route in** _N_ **s** and stays disabled for 30 seconds after any traceroute request
-  - **Open Compass**, for a node with a position
-  - **Open mesh view**, for a node with a position on a phone that supports the [AR mesh view](map-and-waypoints#ar-mesh-view)
-  - **Ignore** or **Remove from ignored**
-  - **Remove**
+| Ρόλος | Περιγραφή |
+|------|-------------|
+| Client | Τυπικός κόμβος τελικού χρήστη |
+| Client Base | Αντιμετωπίζει την κίνηση από αγαπημένους κόμβους με προτεραιότητα Router Late· όλη την υπόλοιπη κίνηση ως Client |
+| Client Mute | Λαμβάνει αλλά δεν ξαναμεταδίδει |
+| Client Hidden | Όπως το Client Mute, και επιπλέον κρύβεται από τη λίστα κόμβων |
+| Router | Δίνει προτεραιότητα στην προώθηση μηνυμάτων· μένει σε εγρήγορση για να αναμεταδίδει |
+| Router Late | Κόμβος υποδομής που ξαναμεταδίδει μία φορά, αλλά μόνο αφού έχουν περάσει όλοι οι άλλοι τρόποι (δίνει συμπληρωματική κάλυψη) |
+| ~~Router Client~~ | ⚠️ **Καταργημένος** (αφαιρέθηκε στο firmware 2.3.15) — δεν επιλέγεται πλέον· χρησιμοποιήστε Router ή Client |
+| ~~Repeater~~ | ⚠️ **Καταργημένος** (αφαιρέθηκε στο firmware 2.7.11) — δεν επιλέγεται πλέον· χρησιμοποιήστε Router |
+| Tracker | Βελτιστοποιημένος για αναφορά θέσης σε τακτά διαστήματα |
+| Sensor | Βελτιστοποιημένος για αναφορά τηλεμετρίας |
+| TAK | Συνεργάζεται με συστήματα TAK (στέλνει/λαμβάνει CoT) |
+| TAK Tracker | Μόνο αναφορά θέσης TAK |
+| Lost and Found | Στέλνει τη θέση του στο προεπιλεγμένο κανάλι ως μήνυμα κειμένου σε τακτά διαστήματα, για να βοηθήσει στην ανάκτηση χαμένου κόμβου |
 
-While a node is ignored, its favorite, message, trace route, and remove actions are disabled.
+### Επιλογή ρόλου
 
-Touch & hold **your own node** instead and you get a menu of its own, with only these actions, each shown only while the node is connected:
+Οι περισσότεροι χρήστες πρέπει να κρατήσουν τον προεπιλεγμένο ρόλο **Client**. Σκεφτείτε άλλον ρόλο όταν:
 
-- **Update status** opens the User settings screen with the cursor already in the Status Message field. It needs firmware 2.7.20 or newer with the Status Message module included. See [Settings — Radio & User](settings-radio-user) for the field itself.
-- **Edit name** opens [Settings - Radio & User](settings-radio-user), where you change the name your node broadcasts to everyone.
-- **Share Contact** opens the [contact dialog](#sharing-a-contact), on firmware 2.6.8 or newer.
+- **Router** — έχετε κόμβο σε σταθερή, ψηλή θέση με αξιόπιστη τροφοδοσία (στέγη, λόφος). Οι Router μένουν συνεχώς ξύπνιοι για να αναμεταδίδουν μηνύματα για άλλους και είναι απαραίτητοι για να επεκταθεί η κάλυψη του mesh. Μην χρησιμοποιείτε Router σε φορητούς κόμβους με μπαταρία.
+- **Router Late** — κόμβος υποδομής που πάντα ξαναμεταδίδει τα πακέτα μία φορά, αλλά μόνο αφού έχουν πάρει τη σειρά τους όλοι οι άλλοι τρόποι δρομολόγησης. Δίνει συμπληρωματική κάλυψη σε τοπικές ομάδες χωρίς να ανταγωνίζεται τους κύριους δρομολογητές.
+- **Client Base** — αντιμετωπίζει την κίνηση από και προς τους αγαπημένους κόμβους σας με προτεραιότητα Router Late (ώστε αυτά τα μηνύματα να έχουν επιπλέον κάλυψη αναμετάδοσης), ενώ όλα τα υπόλοιπα τα χειρίζεται ως κανονικός Client.
+- **Client Mute** — θέλετε να λαμβάνετε κίνηση του mesh χωρίς να συμβάλλετε στην αναμετάδοση. Χρήσιμο για κόμβους μόνο παρακολούθησης ή για να μειωθεί η συμφόρηση σε πυκνές περιοχές.
+- **Tracker** — μη επιτηρούμενος κόμβος του οποίου ο μοναδικός σκοπός είναι να μεταδίδει τη θέση GPS του (π.χ. όχημα, κατοικίδιο ή περιουσιακό στοιχείο). Κοιμάται ανάμεσα στις μεταδόσεις για να εξοικονομεί μπαταρία.
+- **Sensor** — μη επιτηρούμενος κόμβος που αναφέρει περιβαλλοντική τηλεμετρία (θερμοκρασία, υγρασία, ποιότητα αέρα). Έχει παρόμοιο προφίλ ισχύος με τον Tracker.
+- **TAK / TAK Tracker** — χρειάζονται μόνο αν συνεργάζεστε με συστήματα ATAK/WinTAK. Δείτε λεπτομέρειες στο [Ενσωμάτωση TAK](tak).
 
-## Sharing a contact
+> 💡 **Συμβουλή:** Το mesh λειτουργεί καλύτερα όταν οι περισσότεροι κόμβοι είναι **Client** ή **Router**. Πολλοί κόμβοι Client Mute μειώνουν την ανθεκτικότητα του mesh· πολλοί Router σε πυκνή περιοχή μπορεί να προκαλέσουν συμφόρηση. Ένας καλός κανόνας: ένας Router για κάθε 5–10 Client στην περιοχή σας.
 
-On a node's detail screen, tap **Share Contact** to produce a link and a QR code for that node. From the same dialog, **Share link** opens the Android share sheet with the QR code attached as an image, so the person you send it to can scan it from another screen (on desktop, **Save QR code** saves the code as a PNG instead), **Write to NFC tag** saves it to a writable NFC tag, and **Copy** puts it on the clipboard. While that dialog is open and in front of you, the phone also offers the same link to any NFC reader, so someone can take the contact by tapping their phone against yours with no tag involved.
+### Ενδείξεις ασφάλειας
 
-Sharing your own contact this way marks it as verified in person, so whoever imports it sees the **Verified contact** icon rather than the signed one. Relaying someone else's contact passes on only what your app had already recorded about them.
+Κάθε κόμβος έχει ένα εικονίδιο ασφάλειας δίπλα στο όνομά του στη λίστα κόμβων. Πατήστε το για να διαβάσετε τη σημασία του, και επιλέξτε **Εμφάνιση όλων των σημασιών** στο παράθυρο για πλήρη επεξήγηση. Η οθόνη λεπτομερειών δείχνει την ίδια κατάσταση με λόγια, σε μια γραμμή **Ασφάλεια** που ανοίγει το ίδιο παράθυρο.
 
-### Printing a name tag
+| Εικονίδιο | Σημασία | Εμφανίζεται για |
+|------|---------|-----------|
+| Πρόσωπο με ασπίδα ελέγχου (πράσινο) | **Επαληθευμένη επαφή** — επαληθεύσατε το κλειδί αυτού του κόμβου αυτοπροσώπως, ανταλλάσσοντας κωδικούς QR επαφών, οπότε η ταυτότητά του είναι επιβεβαιωμένη. Είναι η ισχυρότερη εμπιστοσύνη που δείχνει η λίστα. Τον έχει και ο δικός σας συνδεδεμένος κόμβος | Οποιαδήποτε έκδοση firmware |
+| Εικονίδιο κόμβων με ασπίδα ελέγχου (πράσινο) | **Υπογεγραμμένος κόμβος** — ο κόμβος υπογράφει τις μεταδόσεις του με το κλειδί ταυτότητάς του, οπότε η ταυτότητά του είναι σταθερή στον χρόνο, αλλά δεν την έχετε επαληθεύσει αυτοπροσώπως. Στο firmware 2.8 το εικονίδιο εμφανίζεται μόνο από την έκδοση, πριν ακουστεί οποιαδήποτε υπογεγραμμένη μετάδοση | Firmware 2.8 ή νεότερο, και κάθε κόμβος του οποίου την υπογεγραμμένη μετάδοση έχει επαληθεύσει ο δικός σας κόμβος |
+| 🔒 Κλειστή κλειδαριά (πράσινο) | **Κρυπτογράφηση με δημόσιο κλειδί**: υπάρχει αποθηκευμένο δημόσιο κλειδί και ταιριάζει, οπότε τα άμεσα μηνύματα προς αυτόν τον κόμβο είναι κρυπτογραφημένα, εκτός αν ο δικός σας κόμβος έχει άδεια | Firmware πριν το 2.8, ή χωρίς αναφερόμενη έκδοση |
+| 🔓 Ανοιχτή κλειδαριά (κίτρινο) | **Χωρίς δημόσιο κλειδί**: δεν έχει ληφθεί δημόσιο κλειδί για αυτόν τον κόμβο, οπότε δεν μπορεί να του σταλεί άμεσο μήνυμα, εκτός αν ο δικός σας κόμβος έχει άδεια. Χρησιμοποιήστε **Αίτημα πληροφοριών χρήστη** στη σελίδα λεπτομερειών του κόμβου για να ζητήσετε ένα | Firmware πριν το 2.8, ή χωρίς αναφερόμενη έκδοση |
+| Διαγραμμένο κλειδί (κόκκινο) | **Ασυμφωνία δημόσιου κλειδιού** — ήρθε διαφορετικό κλειδί για αυτόν τον κόμβο αφού είχε αποθηκευτεί ένα. Ελέγξτε πριν εμπιστευτείτε | Οποιαδήποτε έκδοση firmware |
 
-On an Android phone with Bluetooth, **Print label** in the same dialog prints the contact as a name tag on a Niimbot D110 label printer loaded with 12 mm die-cut labels, or on a Niimbot B1 loaded with 50 mm wide die-cut labels. The tag carries the contact's QR code, its short and long name, and its node ID. On a D110, a short name that is a single emoji sits on the right like a pin, and the long name becomes the big line.
+Κάθε κόμβος με firmware 2.8 ή νεότερο υπογράφει τις μεταδόσεις του, οπότε σε αυτό το firmware η υπογεγραμμένη κατάσταση είναι η βάση και οι κλειδαριές δεν εμφανίζονται.
 
-The print sheet shows the label as it will print. Pick **Label length** to match the roll: 30 mm or 40 mm on a D110, where a 40 mm label adds a header band, and 30 mm, 50 mm round or 80 mm on a B1. A B1 prints a card with a header band across the top, the names and node ID on the left and the QR code on the right; the 80 mm card is the same one, larger. A round label has the band across its top, the short name over the QR code, and the long name and node ID under it. The sheet lays the label out for the D110 until a B1 has been connected, and from then on for the printer used last. Turn the printer on, close the Niimbot app if it is open, and tap the printer when it appears under **Printer**, then tap **Print**. The app remembers the length and the printer, and connects to that printer again the next time it is on and the sheet is open. The printer has its own Bluetooth connection, so your node stays connected.
+Τα άμεσα μηνύματα χρησιμοποιούν κρυπτογράφηση με δημόσιο κλειδί, οπότε ο δικός σας κόμβος χρειάζεται το δημόσιο κλειδί του άλλου κόμβου πριν μπορέσει να στείλει ένα. Αρνείται την αποστολή αντί να επιστρέψει στην κρυπτογράφηση καναλιού. Ένας κόμβος με άδεια (Ham) δεν χρειάζεται κλειδί: δεν κρυπτογραφεί ποτέ, οπότε τα άμεσα μηνύματά του φεύγουν χωρίς κρυπτογράφηση, και μόνο ένας κόμβος με άδεια τα δέχεται. Τα κλειδιά έρχονται μέσα από τις πληροφορίες κόμβου, γι' αυτό μια ανοιχτή κλειδαριά συνήθως εξαφανίζεται από μόνη της, όταν ακουστεί σωστά ο κόμβος αυτός.
 
-A long name that would make the QR code too dense to scan is shortened inside the code only, not on the label. A name too long to fit the label is cut with an ellipsis (…). When the printer stops, the sheet says why, such as an open cover or no labels.
+Μια ασυμφωνία δεν αντικαθιστά ποτέ το κλειδί που ήδη κρατάτε. Η εφαρμογή κρατά το πρώτο κλειδί που κατέγραψε και απορρίπτει το νέο, όπως κάνει και το firmware, ώστε μια τυχαία ή εχθρική πληροφορία κόμβου να μην μπορεί να σπάσει σιωπηλά την κρυπτογραφημένη αποστολή μηνυμάτων προς μια επαφή. Η σελίδα λεπτομερειών του κόμβου δείχνει και τα δύο κλειδιά, **Αποθηκευμένο δημόσιο κλειδί** και **Νέο δημόσιο κλειδί**· πατήστε παρατεταμένα οποιοδήποτε από τα δύο για να το αντιγράψετε.
 
-To add someone else's contact, use the import button on the node list and choose **Scan Shared Contact QR Code**, **Scan Shared Contact NFC**, or **Input Shared Contact URL**. The app asks you to confirm with **Import Shared Contact?**, and warns you when the contact is one you already have.
+Στο firmware 2.8 ο αριθμός κόμβου προκύπτει από το δημόσιο κλειδί, όμως ένα κλειδί που παράγει επιλεγμένο αριθμό είναι εύκολο να δημιουργηθεί, οπότε ένας ταιριαστός αριθμός δεν αποδεικνύει τίποτα. Όταν και τα δύο κλειδιά παράγουν τον ίδιο αριθμό κόμβου, η προειδοποίηση το λέει.
 
-## Display names
+Συγκρίνετε και τα δύο κλειδιά με τον ιδιοκτήτη πριν εμπιστευτείτε οποιοδήποτε από αυτά. Μόνο όταν ο ιδιοκτήτης επιβεβαιώσει το νέο κλειδί, για παράδειγμα μετά από επαναφορά ενός κόμβου με firmware παλαιότερο από το 2.8, πατήστε παρατεταμένα τον κόμβο ενώ είστε συνδεδεμένοι στη συσκευή σας, επιλέξτε **Αφαίρεση** και αφήστε τους δύο κόμβους να ανταλλάξουν ξανά κλειδιά. Αν τον αφαιρέσετε νωρίτερα, ο κόμβος σας θα εμπιστεύεται όποιο κλειδί ακούσει πρώτο, που μπορεί να μην είναι το κλειδί του ιδιοκτήτη.
 
-You can give any node a local display name that replaces its long name in the node list, node details, messages, notifications, maps and the node tracker widget. Set it from the node's long-press menu (**Set display name**) or from the **Display name** card in node details. Saving an empty name clears it. Names are limited to 36 bytes of UTF-8, the same limit as the Apple app.
+## Γρήγορες ενέργειες
 
-The avatar always shows the node's broadcast short name. While a display name is set, node details shows the node's broadcast long name in a **Long Name** row under the name, so the real name stays readable.
+Από τη λίστα κόμβων μπορείτε:
+- **Πατήσετε** έναν κόμβο για να δείτε τη σελίδα λεπτομερειών του
+- **Πατήσετε παρατεταμένα** για γρήγορες ενέργειες:
+  - **Μήνυμα**, για να ανοίξετε άμεσο μήνυμα
+  - **Ορισμός εμφανιζόμενου ονόματος**, για να δώσετε στον κόμβο ένα [τοπικό όνομα](#display-names)
+  - **Προσθήκη στα αγαπημένα** ή **Αφαίρεση από τα αγαπημένα**
+  - **Σίγαση ειδοποιήσεων** ή **Ενεργοποίηση ειδοποιήσεων**, που εμφανίζονται μόνο όταν ο δικός σας κόμβος έχει αναφέρει firmware 2.7.18 ή νεότερο
+  - **Ανίχνευση διαδρομής**, που γράφει **Ανίχνευση διαδρομής σε** *N* **δευτ.** και παραμένει απενεργοποιημένο για 10 δευτερόλεπτα μετά από οποιοδήποτε αίτημα ανίχνευσης διαδρομής
+  - **Άνοιγμα πυξίδας**, για κόμβο με θέση
+  - **Άνοιγμα προβολής mesh**, για κόμβο με θέση σε τηλέφωνο που υποστηρίζει την [προβολή AR mesh](map-and-waypoints#ar-mesh-view)
+  - **Αγνόηση** ή **Αφαίρεση από τα αγνοημένα**
+  - **Αφαίρεση**
 
-Display names are stored only on this device. They are never sent over the mesh or handed to another app, so QR codes, contact sharing, opening a position in a maps app, and the message, node database and GPX exports all use the node's real name. App backups do include display names, the same as notes. Removing a node also removes its display name.
+Όσο ένας κόμβος είναι αγνοημένος, οι ενέργειες αγαπημένου, μηνύματος, ανίχνευσης διαδρομής και αφαίρεσης είναι απενεργοποιημένες.
 
-Your own node can have a display name too, from its **Display name** card. The **Edit name** item in your own node's long-press menu does something different: it changes the name your node broadcasts to everyone.
+Αν πατήσετε παρατεταμένα **τον δικό σας κόμβο**, παίρνετε δικό του μενού, μόνο με αυτές τις ενέργειες, καθεμία εμφανίζεται μόνο όσο ο κόμβος είναι συνδεδεμένος:
 
-## Filtering & sorting
+- **Ενημέρωση κατάστασης** ανοίγει την οθόνη ρυθμίσεων Χρήστη με τον δρομέα ήδη στο πεδίο Μήνυμα κατάστασης. Απαιτεί firmware 2.7.20 ή νεότερο με ενσωματωμένη τη μονάδα Μήνυμα κατάστασης. Δείτε [Ρυθμίσεις — Συσκευή & Χρήστης](settings-radio-user) για το ίδιο το πεδίο.
+- **Επεξεργασία ονόματος** ανοίγει [Ρυθμίσεις — Συσκευή & Χρήστης](settings-radio-user), όπου αλλάζετε το όνομα που μεταδίδει ο κόμβος σας σε όλους.
+- **Κοινοποίηση επαφής** ανοίγει το [παράθυρο επαφής](#sharing-a-contact), σε firmware 2.6.8 ή νεότερο.
 
-### Text search
+## Κοινοποίηση επαφής
 
-Type in the **Filter** field to filter nodes by long name, short name, node ID (in hex or decimal), or status message. The list updates as you type, and the line above the field counts the nodes online, shown, and in total.
+Στην οθόνη λεπτομερειών ενός κόμβου, πατήστε **Κοινοποίηση επαφής** για να δημιουργήσετε σύνδεσμο και κωδικό QR για τον κόμβο αυτόν. Από το ίδιο παράθυρο, το **Κοινοποίηση συνδέσμου** ανοίγει το φύλλο κοινοποίησης του Android με τον κωδικό QR ως συνημμένη εικόνα, ώστε ο παραλήπτης να τον σαρώσει από άλλη οθόνη (στον υπολογιστή, το **Αποθήκευση κωδικού QR** αποθηκεύει τον κωδικό ως PNG), το **Εγγραφή σε ετικέτα NFC** τον αποθηκεύει σε εγγράψιμη ετικέτα NFC, και το **Αντιγραφή** τον βάζει στο πρόχειρο. Όσο αυτό το παράθυρο είναι ανοιχτό και μπροστά σας, το τηλέφωνο προσφέρει τον ίδιο σύνδεσμο και σε οποιονδήποτε αναγνώστη NFC, ώστε κάποιος να πάρει την επαφή ακουμπώντας το τηλέφωνό του στο δικό σας, χωρίς καμία ετικέτα.
 
-### Filter toggles
+Η κοινοποίηση της δικής σας επαφής με αυτόν τον τρόπο την σημειώνει ως επαληθευμένη αυτοπροσώπως, οπότε όποιος την εισάγει βλέπει το εικονίδιο **Επαληθευμένη επαφή** και όχι το εικονίδιο υπογεγραμμένου κόμβου. Η αποστολή της επαφής κάποιου άλλου μεταφέρει μόνο όσα η εφαρμογή σας είχε ήδη καταγράψει γι' αυτόν.
 
-The sort button at the end of the search field opens a menu with the sort options under **Sort by** and these toggles under **Filter by**.
+### Εκτύπωση ετικέτας ονόματος
 
-| Φίλτρο                      | Περιγραφή                                                                                                                                                                                                                                                                                                                                      |
-| --------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Hide offline nodes**      | Show only nodes heard within the last 2 hours                                                                                                                                                                                                                                                                                                  |
-| **Only show direct nodes**  | Show only nodes your node heard directly over LoRa, with no relay in between. Nodes heard over MQTT are left out                                                                                                                                                                                                               |
-| **Include unknown**         | Show nodes that haven't sent user info yet. **On by default**, so a node heard before its info arrives stays visible; these carry a badge marking them incomplete, and can't be direct messaged until their user info brings a public key, unless your own node is licensed, and then only a licensed node accepts the message |
-| **Exclude infrastructure**  | Hide infrastructure-role nodes (Router, Router Late, Client Base, and legacy Repeater nodes) and any node that can't be messaged, whatever its role                                                                                                                                                                         |
-| **Exclude MQTT**            | Hide nodes heard only via MQTT internet bridge                                                                                                                                                                                                                                                                                                 |
-| **Hide unheard nodes**      | Hide nodes your own node hasn't heard since its LoRa settings changed. Off by default, and it does nothing unless your node runs firmware 2.8.1 or newer                                                                                                                                       |
-| **Signed only**             | Show only nodes whose signed broadcasts your node has actually heard and verified. Stricter than the icon: a node on 2.8 shows as signed by its firmware version before any signed broadcast arrives, and a contact verified in person on older firmware isn't signed at all                   |
-| **Encrypted only**          | Show nodes with a matching public key on file, the key an encrypted direct message needs. A node with a key mismatch is excluded                                                                                                                                                                                               |
-| **Only show ignored Nodes** | Replace the list with the nodes you have ignored. Every other node is hidden while this is on, and a banner appears at the top of the list to take you back                                                                                                                                                                    |
+Σε τηλέφωνο Android με Bluetooth, το **Εκτύπωση ετικέτας** στο ίδιο παράθυρο εκτυπώνει την επαφή ως ετικέτα ονόματος σε εκτυπωτή ετικετών Niimbot D110 με ετικέτες κομμένες σε σχήμα 12 mm, ή σε Niimbot B1 με ετικέτες κομμένες σε σχήμα πλάτους 50 mm. Η ετικέτα φέρει τον κωδικό QR της επαφής, το σύντομο και το μακρύ της όνομα, και το αναγνωριστικό κόμβου της. Στο D110, ένα σύντομο όνομα που είναι ένα μόνο emoji τοποθετείται δεξιά σαν καρφίτσα, και το μακρύ όνομα γίνεται η μεγάλη γραμμή.
 
-### Nodes not heard on your current Settings
+Το φύλλο εκτύπωσης δείχνει την ετικέτα όπως θα εκτυπωθεί. Επιλέξτε **Μήκος ετικέτας** για να ταιριάζει με το ρολό: 30 mm ή 40 mm στο D110, όπου η ετικέτα των 40 mm προσθέτει ζώνη κεφαλίδας, και 30 mm, 50 mm στρογγυλή ή 80 mm στο B1. Το B1 εκτυπώνει κάρτα με ζώνη κεφαλίδας στην κορυφή, τα ονόματα και το αναγνωριστικό κόμβου αριστερά και τον κωδικό QR δεξιά· η κάρτα των 80 mm είναι η ίδια, μεγαλύτερη. Μια στρογγυλή ετικέτα έχει τη ζώνη στην κορυφή της, το σύντομο όνομα πάνω από τον κωδικό QR, και το μακρύ όνομα και το αναγνωριστικό κόμβου από κάτω. Το φύλλο τοποθετεί την ετικέτα για το D110 μέχρι να συνδεθεί ένα B1, και από τότε για τον εκτυπωτή που χρησιμοποιήθηκε τελευταία. Ανάψτε τον εκτυπωτή, κλείστε την εφαρμογή Niimbot αν είναι ανοιχτή, και πατήστε τον εκτυπωτή όταν εμφανιστεί στο **Εκτυπωτής**, και μετά πατήστε **Εκτύπωση**. Η εφαρμογή θυμάται το μήκος και τον εκτυπωτή, και συνδέεται ξανά σε αυτόν την επόμενη φορά που είναι ανοιχτός και το φύλλο είναι ανοιχτό. Ο εκτυπωτής έχει δική του σύνδεση Bluetooth, οπότε ο κόμβος σας παραμένει συνδεδεμένος.
 
-When your node's LoRa settings change — a different preset, region or frequency slot — nodes heard
-under the old settings are still in the list but can no longer be reached. On firmware 2.8.1 or
-newer, the app marks them with an orange last-heard time and a crossed-out signal icon, and shows a
-banner at the top of the list: **N nodes not heard on your current LoRa settings**. The count leaves
-out your favorites, your own node, and nodes heard only over MQTT.
+Ένα μακρύ όνομα που θα έκανε τον κωδικό QR πολύ πυκνό για σάρωση συντομεύεται μόνο μέσα στον κωδικό, όχι στην ετικέτα. Ένα όνομα πολύ μακρύ για την ετικέτα κόβεται με αποσιωπητικά (…). Όταν ο εκτυπωτής σταματά, το φύλλο λέει γιατί, όπως ανοιχτό κάλυμμα ή έλλειψη ετικετών.
 
-The banner offers two actions:
+Για να προσθέσετε την επαφή κάποιου άλλου, χρησιμοποιήστε το κουμπί εισαγωγής στη λίστα κόμβων και επιλέξτε **Σάρωση κωδικού QR κοινόχρηστης επαφής**, **Σάρωση κοινόχρηστης επαφής NFC** ή **Εισαγωγή συνδέσμου κοινόχρηστης επαφής**. Η εφαρμογή σας ζητά να επιβεβαιώσετε με **Εισαγωγή κοινόχρηστης επαφής;**, και σας προειδοποιεί όταν η επαφή είναι ήδη δική σας.
 
-- **Keep** dismisses the banner and leaves every node in place. The app remembers the choice for
-  each of those nodes, so the banner returns only for nodes you haven't kept. A kept node that your
-  node hears again is forgotten, and is counted again after a later settings change.
-- **Remove** asks you to confirm, then deletes every node the banner counted.
+## Εμφανιζόμενα ονόματα
 
-**Remove** is a bulk delete and there is no undo, so use **Keep** if you expect to switch back to
-the old settings. Removed nodes reappear if your node hears them again.
+Μπορείτε να δώσετε σε οποιονδήποτε κόμβο ένα τοπικό εμφανιζόμενο όνομα, που αντικαθιστά το μακρύ του όνομα στη λίστα κόμβων, στις λεπτομέρειες κόμβων, στα μηνύματα, στις ειδοποιήσεις, στους χάρτες και στο widget παρακολούθησης κόμβων. Ορίστε το από το μενού παρατεταμένου πατήματος του κόμβου (**Ορισμός εμφανιζόμενου ονόματος**) ή από την κάρτα **Εμφανιζόμενο όνομα** στις λεπτομέρειες του κόμβου. Η αποθήκευση κενού ονόματος το διαγράφει. Τα ονόματα περιορίζονται σε 36 bytes UTF-8, το ίδιο όριο με την εφαρμογή για Apple.
 
-The **Hide unheard nodes** filter does the same hiding without deleting anything.
+Το avatar εμφανίζει πάντα το σύντομο όνομα που μεταδίδει ο κόμβος. Όσο ορίζεται εμφανιζόμενο όνομα, οι λεπτομέρειες του κόμβου δείχνουν το μακρύ όνομα που μεταδίδει ο κόμβος σε μια γραμμή **Μακρύ όνομα** κάτω από το όνομα, ώστε το πραγματικό όνομα να παραμένει ευανάγνωστο.
 
-### Sort options
+Τα εμφανιζόμενα ονόματα αποθηκεύονται μόνο σε αυτή τη συσκευή. Δεν στέλνονται ποτέ στο mesh και δεν δίνονται σε άλλη εφαρμογή, οπότε οι κωδικοί QR, η κοινοποίηση επαφών, το άνοιγμα μιας θέσης σε εφαρμογή χαρτών και οι εξαγωγές μηνυμάτων, της βάσης κόμβων και GPX χρησιμοποιούν όλα το πραγματικό όνομα του κόμβου. Τα αντίγραφα ασφαλείας της εφαρμογής περιλαμβάνουν τα εμφανιζόμενα ονόματα, όπως και τις σημειώσεις. Η αφαίρεση ενός κόμβου αφαιρεί και το εμφανιζόμενο όνομά του.
 
-| Sort                                          | Περιγραφή                                                          |
-| --------------------------------------------- | ------------------------------------------------------------------ |
-| **Last heard**                                | Most recently heard nodes first                                    |
-| **A-Z**                                       | Sorted by node long name                                           |
-| **Distance**                                  | Nearest nodes first (requires position sharing) |
-| **Hops away**                                 | Fewest relay hops first                                            |
-| **Channel**                                   | Grouped by channel index                                           |
-| **via MQTT**                                  | Grouped by MQTT vs. node-heard                     |
-| **via Favorite** (default) | Favorited nodes first, then the rest                               |
+Ο δικός σας κόμβος μπορεί να έχει εμφανιζόμενο όνομα, από την κάρτα **Εμφανιζόμενο όνομα**. Το στοιχείο **Επεξεργασία ονόματος** στο μενού παρατεταμένου πατήματος του δικού σας κόμβου κάνει κάτι διαφορετικό: αλλάζει το όνομα που μεταδίδει ο κόμβος σας σε όλους.
 
-## Nodes per hop
+## Φιλτράρισμα και ταξινόμηση
 
-Tap the hop-histogram icon in the node list's app bar to open **Nodes per Hop**, a bar chart of how many nodes sit at each hop distance (0 = direct, 1 = one relay away, and so on). Filter the chart to a last-heard window — **All**, **1 Hour**, **8 Hours** or **24H** — to compare the last hour with a longer period and gauge how busy and spread out your local mesh is.
+### Αναζήτηση κειμένου
 
-## Node detail
+Γράψτε στο πεδίο **Φίλτρο** για να φιλτράρετε κόμβους με βάση το μακρύ όνομα, το σύντομο όνομα, το αναγνωριστικό κόμβου (σε δεκαεξαδικό ή δεκαδικό) ή το μήνυμα κατάστασης. Η λίστα ενημερώνεται καθώς γράφετε, και η γραμμή πάνω από το πεδίο μετρά τους κόμβους online, τους εμφανιζόμενους και το σύνολο.
 
-Tapping a node opens the detail view with comprehensive information. See [Node Metrics](node-metrics) for full details on metrics and telemetry.
+### Διακόπτες φίλτρων
 
-Signal quality is rated against your radio's demodulation floor: its modem preset's, or its spreading factor's on custom LoRa settings. The same SNR can be good on a long-range preset and poor on a faster one. Traceroute and neighbor-info SNR colors use that floor too. RSSI text has its own strength colors; it affects the quality rating only when a noise-floor reading is also available.
+Το κουμπί ταξινόμησης στο τέλος του πεδίου αναζήτησης ανοίγει ένα μενού με τις επιλογές ταξινόμησης κάτω από το **Ταξινόμηση κατά** και αυτούς τους διακόπτες κάτω από το **Φιλτράρισμα κατά**.
 
-The Details card carries the node's short name, role, status message, IDs, last heard time, hops away, uptime, SNR and RSSI, the transport it was last heard over, its **Security** state, and its public key:
+| Φίλτρο | Περιγραφή |
+|--------|-----------|
+| **Απόκρυψη offline κόμβων** | Εμφανίζει μόνο κόμβους που ακούστηκαν τις τελευταίες 2 ώρες |
+| **Εμφάνιση μόνο άμεσων κόμβων** | Εμφανίζει μόνο κόμβους που ακούσατε απευθείας μέσω LoRa, χωρίς αναμετάδοση στη μέση. Οι κόμβοι που ακούστηκαν μέσω MQTT παραλείπονται |
+| **Συμπερίληψη άγνωστων** | Εμφανίζει κόμβους που δεν έχουν στείλει ακόμη πληροφορίες χρήστη. **Ενεργό από προεπιλογή**, ώστε ένας κόμβος που ακούστηκε πριν φτάσουν οι πληροφορίες του να παραμένει ορατός· αυτοί φέρουν σήμα που δείχνει ότι είναι ελλιπείς, και δεν μπορούν να λάβουν άμεσο μήνυμα μέχρι οι πληροφορίες χρήστη τους να φέρουν δημόσιο κλειδί, εκτός αν ο δικός σας κόμβος έχει άδεια, και τότε μόνο ένας κόμβος με άδεια δέχεται το μήνυμα |
+| **Εξαίρεση υποδομής** | Κρύβει κόμβους ρόλου υποδομής (Router, Router Late, Client Base και παλαιούς κόμβους Repeater) και κάθε κόμβο στον οποίο δεν μπορείτε να στείλετε μήνυμα, όποιος κι αν είναι ο ρόλος του |
+| **Εξαίρεση MQTT** | Κρύβει κόμβους που ακούστηκαν μόνο μέσω της γέφυρας MQTT προς το internet |
+| **Απόκρυψη κόμβων που δεν ακούστηκαν** | Κρύβει κόμβους που ο δικός σας κόμβος δεν έχει ακούσει από τότε που άλλαξαν οι ρυθμίσεις LoRa του. Ανενεργό από προεπιλογή, και δεν κάνει τίποτα αν ο κόμβος σας δεν έχει firmware 2.8.1 ή νεότερο |
+| **Μόνο υπογεγραμμένοι** | Εμφανίζει μόνο κόμβους των οποίων τις υπογεγραμμένες μεταδόσεις ο κόμβος σας έχει πράγματι ακούσει και επαληθεύσει. Πιο αυστηρό από το εικονίδιο: ένας κόμβος στο 2.8 εμφανίζεται ως υπογεγραμμένος από την έκδοση firmware του πριν ακουστεί οποιαδήποτε υπογεγραμμένη μετάδοση, και μια επαφή που επαληθεύτηκε αυτοπροσώπως σε παλαιότερο firmware δεν είναι καθόλου υπογεγραμμένη |
+| **Μόνο κρυπτογραφημένοι** | Εμφανίζει κόμβους με αποθηκευμένο ταιριαστό δημόσιο κλειδί, το κλειδί που χρειάζεται ένα κρυπτογραφημένο άμεσο μήνυμα. Ένας κόμβος με ασυμφωνία κλειδιού εξαιρείται |
+| **Εμφάνιση μόνο αγνοημένων κόμβων** | Αντικαθιστά τη λίστα με τους κόμβους που έχετε αγνοήσει. Όλοι οι άλλοι κόμβοι κρύβονται όσο είναι ενεργό, και στην κορυφή της λίστας εμφανίζεται ένα πανό για να επιστρέψετε |
 
-![Node detail section](../../assets/screenshots/nodes_detail_section.png)
+### Κόμβοι που δεν ακούστηκαν με τις τρέχουσες ρυθμίσεις σας
 
-Inline status indicators show key metrics at a glance:
+Όταν αλλάζουν οι ρυθμίσεις LoRa του δικού σας κόμβου — διαφορετική προεπιλογή, περιοχή ή υποδοχή συχνότητας — οι κόμβοι που ακούστηκαν
+με τις παλιές ρυθμίσεις παραμένουν στη λίστα, αλλά δεν είναι πια προσβάσιμοι. Στο firmware 2.8.1 ή νεότερο, η εφαρμογή τους σημειώνει
+με πορτοκαλί ώρα τελευταίας ακρόασης και διαγραμμένο εικονίδιο σήματος, και
+εμφανίζει ένα πανό στην κορυφή της λίστας: **N κόμβοι δεν ακούστηκαν με τις τρέχουσες ρυθμίσεις LoRa**. Η καταμέτρηση
+δεν περιλαμβάνει τα αγαπημένα σας, τον δικό σας κόμβο και κόμβους που ακούστηκαν μόνο μέσω MQTT.
 
-| Indicator      | Screenshot                                                    |
-| -------------- | ------------------------------------------------------------- |
-| Signal quality | ![Signal](../../assets/screenshots/nodes_signal_info.png)     |
-| Battery level  | ![Battery](../../assets/screenshots/nodes_battery_info.png)   |
-| Hop count      | ![Hops](../../assets/screenshots/nodes_hops_info.png)         |
-| Last heard     | ![Last heard](../../assets/screenshots/nodes_last_heard.png)  |
-| Απόσταση       | ![Distance](../../assets/screenshots/nodes_distance_info.png) |
+Το πανό προσφέρει δύο ενέργειες:
 
-### Hardware support status
+- **Διατήρηση** κλείνει το πανό και αφήνει κάθε κόμβο στη θέση του. Η εφαρμογή θυμάται την επιλογή για
+  καθέναν από αυτούς τους κόμβους, οπότε το πανό επιστρέφει μόνο για κόμβους που δεν έχετε διατηρήσει. Ένας κόμβος που διατηρήσατε και
+  που ο δικός σας κόμβος τον ακούει ξανά ξεχνιέται, και μετράται ξανά μετά από μελλοντική αλλαγή ρυθμίσεων.
+- **Αφαίρεση** ζητά επιβεβαίωση και μετά διαγράφει κάθε κόμβο που μετρούσε το πανό.
 
-When a node's hardware is recognized, the detail view names the device and marks its support status, taken from the MT_SW device registry rather than the app:
+Η **Αφαίρεση** είναι μαζική διαγραφή και δεν υπάρχει αναίρεση, οπότε χρησιμοποιήστε **Διατήρηση** αν σκοπεύετε να επιστρέψετε στις παλιές ρυθμίσεις.
+Οι αφαιρεμένοι κόμβοι εμφανίζονται ξανά αν ο δικός σας κόμβος τους ακούσει.
 
-| Mark                                 | Meaning                                                                                                                                         |
-| ------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| Rosette (green)   | **Supported** — hardware the MT_SW project actively supports                                                                               |
-| Wrench (sky blue) | **Independent maker hardware** — built and tested by an independent maker, shown as its own rung whether or not the project has promoted it yet |
-| Unverified (red)  | **Supported by the community** — hardware the project does not actively support, including legacy boards                                 |
+Το φίλτρο **Απόκρυψη κόμβων που δεν ακούστηκαν** κάνει την ίδια απόκρυψη χωρίς να διαγράφει τίποτα.
 
-The label always accompanies the mark, so the status is never conveyed by color alone.
+### Επιλογές ταξινόμησης
 
-### 3D device model
+| Ταξινόμηση | Περιγραφή |
+|------|-------------|
+| **Τελευταία ακρόαση** | Πρώτα οι κόμβοι που ακούστηκαν πιο πρόσφατα |
+| **A-Z** | Ταξινόμηση κατά μακρύ όνομα κόμβου |
+| **Απόσταση** | Πρώτα οι πλησιέστεροι κόμβοι (απαιτεί κοινοποίηση θέσης) |
+| **Άλματα μακριά** | Πρώτα οι λιγότερα άλματα αναμετάδοσης |
+| **Κανάλι** | Ομαδοποίηση κατά δείκτη καναλιού |
+| **μέσω MQTT** | Ομαδοποίηση MQTT έναντι ακουσμένων από τον κόμβο |
+| **μέσω αγαπημένου** (προεπιλογή) | Πρώτα οι αγαπημένοι κόμβοι, μετά οι υπόλοιποι |
 
-When the Meshtastic web flasher has a 3D model of the node's hardware, the device picture on the detail screen carries a 3D badge. Tap it to open the model full screen, where a drag turns it. On Google Play builds, **View in your space** places the model on a real surface at real size through ARCore, and on Android 10 and later the shutter button saves the view to Pictures/MT_SW. FOSS and desktop builds show the model without the AR view.
+## Κόμβοι ανά άλμα
 
-The banana button (**Banana for scale**) stands a real-size banana beside the device, in the model viewer and in the AR view. The banana is 185 mm (7.3 in) tall, so it shows how big the device is. It is off each time you open the model.
+Πατήστε το εικονίδιο ιστογράμματος αλμάτων στη γραμμή εφαρμογής της λίστας κόμβων για να ανοίξετε **Κόμβοι ανά άλμα**, ένα ραβδόγραμμα με το πλήθος των κόμβων σε κάθε απόσταση άλματος (0 = άμεσος, 1 = ένα άλμα μακριά, και ούτω καθεξής). Φιλτράρετε το γράφημα σε ένα χρονικό παράθυρο τελευταίας ακρόασης — **Όλα**, **1 ώρα**, **8 ώρες** ή **24Ω** — για να συγκρίνετε την τελευταία ώρα με μεγαλύτερη περίοδο και να εκτιμήσετε πόσο πολυσύχναστο και διάσπαρτο είναι το τοπικό σας mesh.
 
-On an Android XR headset, the Google Play build's **View in your space** stands the model in the room beside the app, at real size. The banana comes with it when it is on. Pinch and drag the model to move it.
+## Λεπτομέρειες κόμβου
 
-On Android, the model of the node you are connected to shows that node's live screen on its display, in the model viewer, in the AR view and on an Android XR headset. It is the same picture as the [Mirror](debug-logs#mirror) tab, so it needs the same firmware.
+Πατώντας έναν κόμβο ανοίγει η προβολή λεπτομερειών με πλήρεις πληροφορίες. Δείτε [Μετρήσεις κόμβου](node-metrics) για όλες τις λεπτομέρειες των μετρήσεων και της τηλεμετρίας.
 
-### Device links ("I want one")
+Η ποιότητα σήματος βαθμολογείται σε σχέση με την προεπιλογή του modem σας. Το ίδιο SNR μπορεί να είναι καλό σε προεπιλογή μεγάλης εμβέλειας και κακό σε μια πιο γρήγορη. Τα χρώματα SNR της ανίχνευσης διαδρομής και των πληροφοριών γειτόνων χρησιμοποιούν επίσης αυτή την προεπιλογή. Το κείμενο RSSI έχει δικά του χρώματα ισχύος· επηρεάζει τη βαθμολογία ποιότητας μόνο όταν υπάρχει και ένδειξη επιπέδου θορύβου.
 
-When a node's hardware is recognized, the detail view shows a collapsible **"I want one"** section linking to places to buy or learn more about that device: the vendor's product page, product variants, and regional marketplace listings (such as AliExpress, Amazon, and supported retailers), filtered to your country. Each link opens through the `msh.to` redirect service. Devices with no matching links don't show the section.
+Η κάρτα Λεπτομερειών φέρει το σύντομο όνομα του κόμβου, τον ρόλο, το μήνυμα κατάστασης, τα αναγνωριστικά, την ώρα τελευταίας ακρόασης, τα άλματα μακριά, τον χρόνο λειτουργίας, το SNR και το RSSI, το μέσο μέσω του οποίου ακούστηκε τελευταία φορά, την κατάσταση **Ασφάλεια** του και το δημόσιο κλειδί του:
 
-A full, browsable directory of every link is also available at **Settings → Device Links**. The item is hidden while you have Settings open for a remote node.
+![Ενότητα λεπτομερειών κόμβου](../../assets/screenshots/nodes_detail_section.png)
 
-Some of these are affiliate links. Both places say so above the links: product links may be affiliate links, and purchases may earn Meshtastic a commission.
+Ενδείξεις κατάστασης μέσα στη γραμμή δείχνουν τις βασικές μετρήσεις με μια ματιά:
 
-### Remote shell
+| Ένδειξη | Στιγμιότυπο |
+|-----------|------------|
+| Ποιότητα σήματος | ![Σήμα](../../assets/screenshots/nodes_signal_info.png) |
+| Επίπεδο μπαταρίας | ![Μπαταρία](../../assets/screenshots/nodes_battery_info.png) |
+| Πλήθος αλμάτων | ![Άλματα](../../assets/screenshots/nodes_hops_info.png) |
+| Τελευταία ακρόαση | ![Τελευταία ακρόαση](../../assets/screenshots/nodes_last_heard.png) |
+| Απόσταση | ![Απόσταση](../../assets/screenshots/nodes_distance_info.png) |
 
-**Open terminal**, in the node's **Administration** card, opens a shell on a Linux node running `meshtasticd` 2.8.2 or later, carried over the mesh. The node accepts it only from a node whose public key is in its **Security → Admin key** list, the same list remote administration uses. The shell is off unless the node's operator turns it on, with `DMShell: true` under `Security` in its `config.yaml`. The app starts that admin session first if there isn't one, and the card's title shows whether it is active. The row can appear on any `meshtasticd` node before the app knows its firmware version; an older node refuses the shell when it opens. The terminal takes the whole window. If the node never answers, the screen says so after a minute; a node with the shell off answers nothing.
+### Κατάσταση υποστήριξης υλικού
 
-The mesh carries a few hundred bytes a second, and the terminal is built around that:
+Όταν αναγνωριστεί το υλικό ενός κόμβου, η προβολή λεπτομερειών ονομάζει τη συσκευή και σημειώνει την κατάσταση υποστήριξής της, με βάση το μητρώο συσκευών του αρχικού έργου και όχι της εφαρμογής:
 
-- Once the node has echoed the first character of a line, what you type appears **underlined** at the cursor until the node echoes it back. At a prompt that doesn't echo, such as a password, nothing you type is shown; in line mode the command box masks its text and keeps it out of history.
-- The subtitle shows the measured round trip. When the node stops answering, a line at the top of the terminal says how long ago it was last heard.
-- The two rows of extra keys give **ESC**, **TAB**, arrows, **HOME**, **END**, **PGUP** and **PGDN**. **CTRL** and **ALT** are sticky: tap once to apply to the next key, twice to lock, a third time to release. **CTRL** then **c** interrupts a running command. A hardware keyboard's Ctrl and Alt work as usual.
-- **Line mode**, in the **⋮** menu, gives you a command box: each command goes out in one transmission, **↑** and **↓** recall earlier commands without asking the node, and chips offer common commands for a `meshtasticd` host. It is the cheapest way to use the shell on a busy mesh.
-- The **⋮** menu also pastes from the clipboard and changes the text size.
+| Σήμανση | Σημασία |
+| --- | --- |
+| Ρόδακας (πράσινο) | **Υποστηρίζεται** — υλικό που το αρχικό έργο υποστηρίζει ενεργά |
+| Κλειδί (γαλάζιο) | **Υλικό ανεξάρτητου κατασκευαστή** — κατασκευασμένο και δοκιμασμένο από ανεξάρτητο κατασκευαστή, εμφανίζεται ως δική του βαθμίδα είτε έχει προαχθεί ήδη από το έργο είτε όχι |
+| Ανεπιβεβαίωτο (κόκκινο) | **Υποστηρίζεται από την κοινότητα** — υλικό που το έργο δεν υποστηρίζει ενεργά, συμπεριλαμβανομένων παλαιών πλακετών |
 
-Color, progress lines and `clear` display as they would in a desktop terminal. Full-screen programs such as `vi` or `top` redraw the whole screen for each key, which the mesh cannot carry, so the terminal shows a notice instead.
+Η ετικέτα συνοδεύει πάντα τη σήμανση, ώστε η κατάσταση να μην μεταφέρεται ποτέ μόνο με χρώμα.
 
-## When no nodes appear
+### Τρισδιάστατο μοντέλο συσκευής
 
-The list stays empty until your node hears another node.
+Όταν ο εγκαταστάτης ιστού MT_SW έχει τρισδιάστατο μοντέλο του υλικού ενός κόμβου, η εικόνα της συσκευής στην οθόνη λεπτομερειών φέρει σήμα 3D. Πατήστε το για να ανοίξετε το μοντέλο σε πλήρη οθόνη, όπου η μετακίνηση με το δάχτυλο το περιστρέφει. Στις εκδόσεις Google Play, το **Προβολή στον χώρο σας** τοποθετεί το μοντέλο σε πραγματική επιφάνεια και σε πραγματικό μέγεθος μέσω ARCore, και στο Android 10 και νεότερα το κουμπί λήψης αποθηκεύει την προβολή στο Pictures/MT_SW. Οι εκδόσεις FOSS και υπολογιστή δείχνουν το μοντέλο χωρίς την προβολή AR.
 
-- **No device connected** — the app isn't connected to a node. See [Connections](connections).
-- **Searching for nodes** — the node is connected and listening, but nothing has arrived yet. Check that its region and modem preset match the mesh around you, and leave **Include unknown** on so a node that hasn't yet sent its name still appears. See [Settings — Radio & User](settings-radio-user).
-- A node you expect is missing — check the filter toggles. **Only show direct nodes**, **Exclude MQTT**, and **Exclude infrastructure** each hide a whole category of node.
+Το κουμπί μπανάνας (**Μπανάνα για κλίμακα**) τοποθετεί μια μπανάνα σε πραγματικό μέγεθος δίπλα στη συσκευή, στην προβολή μοντέλου και στην προβολή AR. Η μπανάνα έχει ύψος 185 mm (7,3 in), οπότε δείχνει πόσο μεγάλη είναι η συσκευή. Είναι κλειστή κάθε φορά που ανοίγετε το μοντέλο.
 
-## Related Topics
+### Σύνδεσμοι συσκευής («Θέλω μία»)
 
-- [Node Metrics](node-metrics) — detailed telemetry dashboards for each node
-- [Messages & Channels](messages-and-channels) — send a direct message to a node
-- [Map & Waypoints](map-and-waypoints) — view node positions geographically
-- [Local Mesh Discovery](discovery) — traceroute and neighbor info for topology exploration
-- [Signal Meter](signal-meter) — understand what the signal bars mean
+Όταν αναγνωριστεί το υλικό ενός κόμβου, η προβολή λεπτομερειών δείχνει μια πτυσσόμενη ενότητα **«Θέλω μία»** με συνδέσμους για μέρη όπου μπορείτε να αγοράσετε ή να μάθετε περισσότερα για τη συσκευή: τη σελίδα προϊόντος του κατασκευαστή, τις παραλλαγές του προϊόντος και καταχωρίσεις σε τοπικές αγορές (όπως AliExpress, Amazon και υποστηριζόμενα καταστήματα), φιλτραρισμένες για τη χώρα σας. Κάθε σύνδεσμος ανοίγει μέσω της υπηρεσίας ανακατεύθυνσης `msh.to`. Οι συσκευές χωρίς αντίστοιχους συνδέσμους δεν εμφανίζουν την ενότητα.
+
+Ένας πλήρης, περιηγήσιμος κατάλογος όλων των συνδέσμων υπάρχει επίσης στο **Ρυθμίσεις → Σύνδεσμοι συσκευών**. Το στοιχείο κρύβεται όσο έχετε ανοιχτές τις ρυθμίσεις για απομακρυσμένο κόμβο.
+
+Μερικοί από αυτούς είναι συνδεδεμένοι σύνδεσμοι (affiliate). Και οι δύο θέσεις το λένε πάνω από τους συνδέσμους: οι σύνδεσμοι προϊόντων μπορεί να είναι συνδεδεμένοι, και οι αγορές μπορεί να αποφέρουν προμήθεια στο MT_SW.
+
+### Απομακρυσμένο κέλυφος
+
+Το **Άνοιγμα τερματικού**, στην κάρτα **Διαχείριση** του κόμβου, ανοίγει κέλυφος σε κόμβο Linux που εκτελεί `meshtasticd` 2.8.2 ή νεότερο, μεταφερόμενο μέσω του mesh. Ο κόμβος το δέχεται μόνο από κόμβο του οποίου το δημόσιο κλειδί είναι στη λίστα **Ασφάλεια → Κλειδί διαχειριστή** του, την ίδια λίστα που χρησιμοποιεί η απομακρυσμένη διαχείριση. Το κέλυφος είναι κλειστό, εκτός αν ο διαχειριστής του κόμβου το ανοίξει, με `DMShell: true` στο `Security` του αρχείου `config.yaml`. Η εφαρμογή ξεκινά πρώτα τη συνεδρία διαχειριστή αν δεν υπάρχει μία, και ο τίτλος της κάρτας δείχνει αν είναι ενεργή. Η γραμμή μπορεί να εμφανιστεί σε οποιονδήποτε κόμβο `meshtasticd` πριν η εφαρμογή γνωρίζει την έκδοση firmware του· ένας παλαιότερος κόμβος αρνείται το κέλυφος όταν ανοίγει. Το τερματικό καταλαμβάνει όλο το παράθυρο. Αν ο κόμβος δεν απαντήσει ποτέ, η οθόνη το λέει μετά από ένα λεπτό· ένας κόμβος με κλειστό κέλυφος δεν απαντά τίποτα.
+
+Το mesh μεταφέρει λίγες εκατοντάδες bytes το δευτερόλεπτο, και το τερματικό είναι φτιαγμένο γι' αυτό:
+
+- Μόλις ο κόμβος επαναλάβει τον πρώτο χαρακτήρα μιας γραμμής, αυτό που πληκτρολογείτε εμφανίζεται **υπογραμμισμένο** στον δρομέα μέχρι ο κόμβος να τον επαναλάβει. Σε μια προτροπή που δεν επαναλαμβάνει, όπως κωδικό πρόσβασης, δεν εμφανίζεται τίποτα από αυτά που πληκτρολογείτε· στη λειτουργία γραμμής, το πλαίσιο εντολών κρύβει το κείμενο και το κρατά έξω από το ιστορικό.
+- Ο υπότιτλος δείχνει τον μετρημένο χρόνο μετ' επιστροφής. Όταν ο κόμβος σταματά να απαντά, μια γραμμή στην κορυφή του τερματικού λέει πόσο καιρό πριν ακούστηκε τελευταία φορά.
+- Οι δύο γραμμές επιπλέον πλήκτρων δίνουν **ESC**, **TAB**, βέλη, **HOME**, **END**, **PGUP** και **PGDN**. Τα **CTRL** και **ALT** παραμένουν ενεργά: πατήστε μία φορά για να εφαρμοστούν στο επόμενο πλήκτρο, δύο φορές για κλείδωμα, και μια τρίτη για απελευθέρωση. Το **CTRL** και μετά το **c** διακόπτει μια εντολή που τρέχει. Το Ctrl και το Alt ενός φυσικού πληκτρολογίου λειτουργούν κανονικά.
+- Η **Λειτουργία γραμμής**, στο μενού **⋮**, σας δίνει πλαίσιο εντολών: κάθε εντολή στέλνεται σε μία μετάδοση, τα **↑** και **↓** ανακαλούν προηγούμενες εντολές χωρίς να ρωτούν τον κόμβο, και τα chips προσφέρουν κοινές εντολές για έναν διακομιστή `meshtasticd`. Είναι ο φθηνότερος τρόπος χρήσης του κελύφους σε πολυσύχναστο mesh.
+- Το μενού **⋮** επικολλά επίσης από το πρόχειρο και αλλάζει το μέγεθος κειμένου.
+
+Τα χρώματα, οι γραμμές προόδου και η `clear` εμφανίζονται όπως σε τερματικό υπολογιστή. Τα προγράμματα πλήρους οθόνης, όπως το `vi` ή το `top`, ξαναζωγραφίζουν όλη την οθόνη σε κάθε πλήκτρο, κάτι που το mesh δεν μπορεί να μεταφέρει, οπότε το τερματικό εμφανίζει μια ειδοποίηση.
+
+## Όταν δεν εμφανίζονται κόμβοι
+
+Η λίστα μένει κενή μέχρι ο δικός σας κόμβος να ακούσει έναν άλλο κόμβο.
+
+- **Δεν είναι συνδεδεμένη συσκευή** — η εφαρμογή δεν είναι συνδεδεμένη σε κόμβο. Δείτε [Συνδέσεις](connections).
+- **Αναζήτηση κόμβων** — ο κόμβος είναι συνδεδεμένος και ακούει, αλλά δεν έχει φτάσει ακόμη τίποτα. Ελέγξτε ότι η περιοχή και η προεπιλογή modem ταιριάζουν με το mesh γύρω σας, και αφήστε ενεργό το **Συμπερίληψη άγνωστων**, ώστε ένας κόμβος που δεν έχει στείλει ακόμη το όνομά του να εμφανίζεται. Δείτε [Ρυθμίσεις — Συσκευή & Χρήστης](settings-radio-user).
+- Λείπει κόμβος που περιμένετε — ελέγξτε τους διακόπτες φίλτρων. Οι **Εμφάνιση μόνο άμεσων κόμβων**, **Εξαίρεση MQTT** και **Εξαίρεση υποδομής** κρύβει το καθένα μια ολόκληρη κατηγορία κόμβων.
+
+## Σχετικά θέματα
+
+- [Μετρήσεις κόμβου](node-metrics) — αναλυτικά πίνακες τηλεμετρίας για κάθε κόμβο
+- [Μηνύματα και κανάλια](messages-and-channels) — στείλτε άμεσο μήνυμα σε κόμβο
+- [Χάρτης και σημεία αναφοράς](map-and-waypoints) — δείτε τις θέσεις κόμβων γεωγραφικά
+- [Ανακάλυψη τοπικού mesh](discovery) — ανίχνευση διαδρομής και πληροφορίες γειτόνων για εξερεύνηση τοπολογίας
+- [Μετρητής σήματος](signal-meter) — κατανοήστε τι σημαίνουν οι ράβδοι σήματος

@@ -1,6 +1,6 @@
 ---
-title: Help & In-App Docs
-parent: User Guide
+title: Βοήθεια και τεκμηρίωση στην εφαρμογή
+parent: Οδηγός χρήστη
 nav_order: 21
 last_updated: 2026-10-21
 description: Browse this documentation inside the app, search it, and ask Chirpy — the on-device AI assistant — questions about MT_SW.
@@ -11,41 +11,41 @@ aliases:
   - assistant
 ---
 
-# Help & In-App Docs
+# Βοήθεια και τεκμηρίωση στην εφαρμογή
 
-This same user documentation ships **inside the app**, so you can read it offline without leaving MT_SW. Open it from **Settings → Help & Documentation**.
+Αυτή η ίδια τεκμηρίωση χρήστη είναι **μέσα στην εφαρμογή**, ώστε να μπορείτε να τη διαβάζετε χωρίς σύνδεση, χωρίς να φύγετε από το MT_SW. Ανοίξτε την από **Ρυθμίσεις → Βοήθεια και τεκμηρίωση**.
 
-## Browsing
+## Περιήγηση
 
-The docs browser lists every user-guide page. Tap a page to read it; images and cross-links work as they do here.
+Το πρόγραμμα περιήγησης τεκμηρίωσης εμφανίζει κάθε σελίδα του οδηγού χρήστη. Πατήστε μια σελίδα για να τη διαβάσετε· οι εικόνες και οι εσωτερικοί σύνδεσμοι λειτουργούν όπως εδώ.
 
-![In-app documentation browser table of contents](../../assets/screenshots/docs-browser_toc.png)
+![Πίνακας περιεχομένων του προγράμματος περιήγησης τεκμηρίωσης στην εφαρμογή](../../assets/screenshots/docs-browser_toc.png)
 
-### Search
+### Αναζήτηση
 
-Tap the search field at the top of the docs browser to open a full-screen search view. Type to filter pages by title and keywords — results update as you type, under the same field. The back arrow, or the keyboard's search action, closes the view. The field hides while you scroll down the page list and comes back when you scroll up.
+Πατήστε το πεδίο αναζήτησης στην κορυφή του προγράμματος περιήγησης τεκμηρίωσης για να ανοίξετε προβολή αναζήτησης σε πλήρη οθόνη. Πληκτρολογήστε για να φιλτράρετε τις σελίδες ανά τίτλο και λέξεις-κλειδιά — τα αποτελέσματα ενημερώνονται καθώς πληκτρολογείτε, κάτω από το ίδιο πεδίο. Το βέλος επιστροφής ή το πλήκτρο αναζήτησης του πληκτρολογίου κλείνει την προβολή. Το πεδίο κρύβεται όταν κατεβαίνετε στη λίστα σελίδων και εμφανίζεται ξανά όταν ανεβαίνετε.
 
-![Searching the in-app documentation](../../assets/screenshots/docs-browser_search.png)
+![Αναζήτηση στην τεκμηρίωση της εφαρμογής](../../assets/screenshots/docs-browser_search.png)
 
-A page open in the browser:
+Μια σελίδα ανοιχτή στο πρόγραμμα περιήγησης:
 
-![A documentation page rendered in the app](../../assets/screenshots/docs-browser_page.png)
+![Σελίδα τεκμηρίωσης όπως εμφανίζεται στην εφαρμογή](../../assets/screenshots/docs-browser_page.png)
 
-### Pages in your language
+### Σελίδες στη γλώσσα σας
 
-With the app set to a language other than English, a page that has a community translation opens in that language, labeled **Community translated** under its title. On the Google-flavor Android build, a page with no community translation opens in English and is then machine-translated on the phone, labeled **Auto-translated**. FOSS and desktop builds show such a page in English.
+Όταν η εφαρμογή είναι ρυθμισμένη σε γλώσσα διαφορετική από τα αγγλικά, μια σελίδα που έχει κοινοτική μετάφραση ανοίγει σε αυτή τη γλώσσα, με την ένδειξη **Κοινοτική μετάφραση** κάτω από τον τίτλο. Στην έκδοση Android για Google, μια σελίδα χωρίς κοινοτική μετάφραση ανοίγει στα αγγλικά και μεταφράζεται στη συσκευή σας αυτόματα, με την ένδειξη **Αυτόματη μετάφραση**. Οι εκδόσεις FOSS και για υπολογιστή εμφανίζουν τέτοια σελίδα στα αγγλικά.
 
-## Chirpy — the AI Assistant
+## Chirpy — ο βοηθός τεχνητής νοημοσύνης
 
-**Chirpy** answers plain-language questions about MT_SW using this bundled documentation as its source. Tap the Chirpy button in the docs browser, type a question, and it replies with an answer and links to the relevant pages.
+Το **Chirpy** απαντά σε ερωτήσεις του MT_SW με απλή γλώσσα, χρησιμοποιώντας αυτή την ενσωματωμένη τεκμηρίωση ως πηγή. Πατήστε το κουμπί Chirpy στο πρόγραμμα περιήγησης τεκμηρίωσης, πληκτρολογήστε μια ερώτηση και θα λάβετε απάντηση με συνδέσμους προς τις σχετικές σελίδες.
 
-![Chirpy AI assistant answering a question with page links](../../assets/screenshots/docs-browser_chirpy.png)
+![Ο βοηθός Chirpy AI απαντά σε ερώτηση με συνδέσμους σελίδων](../../assets/screenshots/docs-browser_chirpy.png)
 
-Chirpy is Google-flavor Android only. On FOSS and desktop builds the assistant button does not appear at all — the same is true on a phone whose hardware cannot run the on-device model. Browsing and the docs browser's own search work normally on every platform.
+Το Chirpy υπάρχει μόνο στην έκδοση Android για Google. Στις εκδόσεις FOSS και για υπολογιστή το κουμπί του βοηθού δεν εμφανίζεται καθόλου — το ίδιο ισχύει και σε τηλέφωνο του οποίου το υλικό δεν μπορεί να εκτελέσει το μοντέλο της συσκευής. Η περιήγηση και η δική του αναζήτηση του προγράμματος περιήγησης λειτουργούν κανονικά σε όλες τις πλατφόρμες.
 
-> 🔒 **Privacy:** On supported phones running the Google-flavor build, Chirpy runs **on-device** using Gemini Nano — your questions never leave your phone. A small model downloads on first use.
+> 🔒 **Απόρρητο:** Σε υποστηριζόμενα τηλέφωνα με την έκδοση Android για Google, το Chirpy εκτελείται **στη συσκευή** σας με το Gemini Nano — οι ερωτήσεις σας δεν φεύγουν ποτέ από το τηλέφωνό σας. Ένα μικρό μοντέλο κατεβαίνει την πρώτη φορά που το χρησιμοποιείτε.
 
-## Related Topics
+## Σχετικά θέματα
 
-- [Translate the App](translate) — how these pages get localized into other languages
-- [App Functions](app-functions) — the separate system-AI integration (distinct from Chirpy)
+- [Μετάφραση της εφαρμογής](translate) — πώς μεταφράζονται αυτές οι σελίδες σε άλλες γλώσσες
+- [Λειτουργίες εφαρμογής](app-functions) — η ξεχωριστή ενσωμάτωση τεχνητής νοημοσύνης του συστήματος (διαφορετική από το Chirpy)

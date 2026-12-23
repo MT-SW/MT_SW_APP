@@ -1,6 +1,6 @@
 ---
 title: MQTT
-parent: User Guide
+parent: Οδηγός χρήστη
 nav_order: 11
 last_updated: 2026-12-22
 description: Bridge your mesh to the internet — MQTT broker setup, encryption layers, and map reporting.
@@ -12,181 +12,179 @@ aliases:
 
 # MQTT
 
-MQTT bridges your mesh network to the internet, enabling long-range communication beyond radio range.
+Το MQTT γεφυρώνει το δίκτυο mesh σας με το internet, επιτρέποντας επικοινωνία πέρα από την εμβέλεια του LoRa.
 
-## Overview
+## Επισκόπηση
 
-The MQTT module connects your node to an MQTT broker, allowing:
+Η μονάδα MQTT συνδέει τον κόμβο σας με έναν διακομιστή MQTT (broker), επιτρέποντας:
+- Μηνύματα να φτάνουν σε κόμβους σε διαφορετικά φυσικά mesh μέσω internet
+- Ενσωμάτωση με συστήματα οικιακού αυτοματισμού και παρακολούθησης
+- Δημοσίευση θέσεων κόμβων στον δημόσιο χάρτη mesh
+- Προσαρμοσμένες ροές δεδομένων για καταγραφή και ειδοποιήσεις
 
-- Messages to reach nodes on different physical meshes via the internet
-- Integration with home automation and monitoring systems
-- Publishing node positions to the public MT_SW map
-- Custom data pipelines for logging and alerting
-
-## How It Works
+## Πώς λειτουργεί
 
 ```text
 [Your Node] → Radio → [Gateway Node with Wi-Fi] → MQTT Broker → [Remote Gateway] → Radio → [Remote Node]
 ```
 
-A gateway node with internet access (Wi-Fi or Ethernet) publishes mesh messages to an MQTT topic. Remote gateways subscribed to the same topic inject those messages into their local mesh.
+Ένας κόμβος πύλης με πρόσβαση στο internet (Wi-Fi ή Ethernet) δημοσιεύει μηνύματα του mesh σε ένα θέμα MQTT. Οι απομακρυσμένες πύλες που είναι εγγεγραμμένες στο ίδιο θέμα εισάγουν αυτά τα μηνύματα στο τοπικό τους mesh.
 
-## Configuration
+## Διαμόρφωση
 
-### Enabling MQTT
+### Ενεργοποίηση του MQTT
 
-1. Navigate to **Settings → Module configuration → MQTT**.
-2. Turn on **MQTT Enabled**.
-3. Configure the broker connection:
+1. Μεταβείτε στο **Ρυθμίσεις → Διαμόρφωση μονάδων → MQTT**.
+2. Ενεργοποιήστε το **MQTT ενεργό**.
+3. Ρυθμίστε τη σύνδεση με τον broker:
 
-| Setting                 | Περιγραφή                                                                                                                                                   | Default                                                                                                |
-| ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
-| **Address**             | MQTT broker hostname. Empty means the public broker                                                                                         | mqtt.meshtastic.org                                                    |
-| **Username**            | Broker authentication                                                                                                                                       | meshdev                                                                                                |
-| **Password**            | Broker authentication                                                                                                                                       | large4cats                                                                                             |
-| **Encryption Enabled**  | Publish packets still encrypted with the channel key                                                                                                        | Enabled                                                                                                |
-| **JSON Output Enabled** | Shown only for a node on firmware older than 2.8, or while the setting is still on. See [Message Formats](#message-formats) | Disabled                                                                                               |
-| **TLS Enabled**         | Secure connection to broker                                                                                                                                 | Disabled                                                                                               |
-| **Root Topic**          | Base topic for messages. Letters in any script are accepted. An empty field uses the firmware default                       | `msh`, which the node rewrites to `msh/<REGION>` when you set a region while it uses the public broker |
-| **MQTT Client Proxy**   | Relay MQTT through the connected app                                                                                                                        | Disabled                                                                                               |
-| **Map Reporting**       | Report position to public map                                                                                                                               | Disabled                                                                                               |
+| Ρύθμιση | Περιγραφή | Προεπιλογή |
+|---------|-------------|---------|
+| **Διεύθυνση** | Όνομα υπολογιστή του broker MQTT. Κενό σημαίνει τον δημόσιο broker | mqtt.meshtastic.org |
+| **Όνομα χρήστη** | Πιστοποίηση στον broker | meshdev |
+| **Κωδικός πρόσβασης** | Πιστοποίηση στον broker | large4cats |
+| **Κρυπτογράφηση ενεργή** | Τα πακέτα που δημοσιεύονται παραμένουν κρυπτογραφημένα με το κλειδί του καναλιού | Ενεργό |
+| **Έξοδος JSON ενεργή** | Εμφανίζεται μόνο για κόμβο με firmware παλαιότερο από 2.8, ή όσο η ρύθμιση είναι ακόμη ενεργή. Δείτε [Μορφές μηνυμάτων](#message-formats) | Ανενεργό |
+| **TLS ενεργό** | Ασφαλής σύνδεση με τον broker | Ανενεργό |
+| **Βασικό θέμα** | Βασικό θέμα για τα μηνύματα. Γράμματα κάθε γραφής γίνονται δεκτά. Κενό πεδίο χρησιμοποιεί την προεπιλογή του firmware | `msh`, το οποίο ο κόμβος ξαναγράφει σε `msh/<REGION>` όταν ορίζετε περιοχή ενώ χρησιμοποιεί τον δημόσιο broker |
+| **Μεσολαβητής MQTT του κόμβου** | Αναμετάδοση MQTT μέσω της συνδεδεμένης εφαρμογής | Ανενεργό |
+| **Αναφορά χάρτη** | Αναφορά θέσης στον δημόσιο χάρτη | Ανενεργό |
 
-A root the node would reject turns the field red and blocks **Save**: spaces or control characters, `+` or `#`, a trailing slash, two slashes in a row, or a last segment of `2`. The field takes at most 31 bytes (æ, ø and å count as two) and ignores typing past that.
+Ένα βασικό θέμα που θα απέρριπτε ο κόμβος κάνει το πεδίο κόκκινο και μπλοκάρει το **Αποθήκευση**: κενά ή χαρακτήρες ελέγχου, `+` ή `#`, τελική κάθετο, δύο κάθετες στη σειρά, ή τελευταίο τμήμα το `2`. Το πεδίο δέχεται έως 31 bytes (τα æ, ø και å μετρούν ως δύο) και αγνοεί όσα πληκτρολογείτε πέρα από αυτό.
 
-### Connection Status and Test Connection
+### Κατάσταση σύνδεσης και δοκιμή σύνδεσης
 
-The top of the MQTT settings screen shows the status of the relay this app runs:
-**Connected**, **Connecting…**, **Reconnecting…**, **Disconnected**, or **Inactive**. It reads
-**Inactive** whenever the app is not relaying, which includes the normal case of a node
-reaching the broker over its own Wi-Fi or Ethernet. The node's own connection to the broker is
-not reported here.
+Στο επάνω μέρος της οθόνης ρυθμίσεων MQTT φαίνεται η κατάσταση της αναμετάδοσης που εκτελεί
+αυτή η εφαρμογή: **Συνδεδεμένο**, **Σύνδεση…**, **Επανασύνδεση…**, **Αποσυνδεδεμένο** ή **Ανενεργό**.
+Εμφανίζει **Ανενεργό** όποτε η εφαρμογή δεν κάνει αναμετάδοση, κάτι που ισχύει στην κανονική περίπτωση
+όπου ένας κόμβος φτάνει στον broker μέσω του δικού του Wi-Fi ή Ethernet. Η δική σύνδεση του κόμβου με τον
+broker δεν αναφέρεται εδώ.
 
-When the broker accepts the connection but refuses a subscription, the status names the refused
-topics and the broker's reason: _Connected, but the broker refused every topic_ when nothing was
-granted, or _Connected, but the broker refused_ followed by the topics when only some were. A
-broker's access-control list is the usual cause.
+Όταν ο broker δέχεται τη σύνδεση αλλά αρνείται μια εγγραφή, η κατάσταση ονομάζει τα θέματα που
+αρνήθηκε και τον λόγο του broker: *Συνδέθηκε, αλλά ο broker αρνήθηκε όλα τα θέματα* όταν δεν δόθηκε κανένα,
+ή *Συνδέθηκε, αλλά ο broker αρνήθηκε* ακολουθούμενο από τα θέματα όταν δόθηκαν μόνο ορισμένα.
+Συνήθης αιτία είναι η λίστα ελέγχου πρόσβασης του broker.
 
-**Test connection** probes the broker before you commit the settings to the node, and
-distinguishes the failure modes: the hostname not resolving, the TCP connection being refused,
-TLS failing, the attempt timing out, or the broker rejecting your credentials with a reason.
+Το **Δοκιμή σύνδεσης** ελέγχει τον broker πριν αποθηκεύσετε τις ρυθμίσεις στον κόμβο, και
+ξεχωρίζει τις περιπτώσεις αποτυχίας: το όνομα υπολογιστή δεν επιλύεται, η σύνδεση TCP απορρίπτεται, το
+TLS αποτυγχάνει, η προσπάθεια λήγει χρονικά, ή ο broker απορρίπτει τα διαπιστευτήρια σας με αιτιολογία.
 
-On desktop, a broker whose certificate comes from a private certificate authority works once that
-authority is trusted by the operating system. Restart the app after adding the authority.
+Στον υπολογιστή, ένας broker του οποίου το πιστοποιητικό προέρχεται από ιδιωτική αρχή πιστοποίησης λειτουργεί όταν
+το λειτουργικό σύστημα εμπιστεύεται αυτή την αρχή. Κάντε επανεκκίνηση της εφαρμογής αφού προσθέσετε την αρχή.
 
-In the web app, the browser reaches a broker only over WebSocket. With a bare broker address,
-the default `mqtt.meshtastic.org` included, **Test connection** and **Find topics near you** stop
-with "A browser reaches MQTT only over WebSocket. Set the broker address to its wss:// URL.", and
-so does the status once **MQTT Client Proxy** has the app relay; without it the status stays
-**Inactive**. This covers only what the app itself connects to; a node reaching the broker over
-its own Wi-Fi is unaffected.
+Στην εφαρμογή ιστού, ο περιηγητής συνδέεται με broker μόνο μέσω WebSocket. Με γυμνή διεύθυνση broker,
+συμπεριλαμβανομένου του προεπιλεγμένου `mqtt.meshtastic.org`, το **Δοκιμή σύνδεσης** και το **Βρείτε θέματα κοντά σας** σταματούν με το
+μήνυμα «Ο περιηγητής συνδέεται με MQTT μόνο μέσω WebSocket. Ορίστε τη διεύθυνση broker στη διεύθυνση wss:// του.», και το
+ίδιο κάνει η κατάσταση μόλις το **Μεσολαβητής MQTT του κόμβου** έχει την εφαρμογή ως αναμεταδότη· χωρίς αυτόν, η
+κατάσταση μένει **Ανενεργό**. Αυτό αφορά μόνο ό,τι συνδέεται η ίδια η εφαρμογή· ένας κόμβος που φτάνει στον broker μέσω
+του δικού του Wi-Fi δεν επηρεάζεται.
 
-### Find Topics Near You
+### Εύρεση θεμάτων κοντά σας
 
-The region topic (`msh/US`) carries every gateway in the region. **Find topics near you**, under
-the root topic field, listens to the broker for one minute and lists the narrower roots in use
-around you, with the number of nodes heard on each.
+Το θέμα περιοχής (`msh/US`) περιλαμβάνει κάθε πύλη της περιοχής. Το **Βρείτε θέματα κοντά σας**, κάτω από το
+πεδίο βασικού θέματος, ακούει τον broker για ένα λεπτό και εμφανίζει τα στενότερα βασικά θέματα που χρησιμοποιούνται
+γύρω σας, με το πλήθος των κόμβων που ακούστηκαν σε κάθε ένα.
 
-- **Near you** lists the region, then the country when the broker shows it in use (`msh/EU_868/DE`),
-  then your state or province and city, named from the node's position or, failing that, the
-  location of the phone or computer you use. Place names come from that device's geocoder where it has
-  one (Android), which may look them up online; the location itself never reaches the broker. Community roots whose names don't say where they are (`msh/US/DMV`)
-  follow when they serve your area, from a directory the app refreshes from the Meshtastic API.
-- **Active topics** lists every other root heard. Roots under your state or city come first, then
-  roots in neighboring states, then the rest.
-- **Custom topic** takes any root the node accepts: up to 31 bytes (letters like æ, ø and å take
-  two), no trailing slash, no `+` or `#`. Suggestions keep your place's own letters, so
-  a root like `msh/EU_868/NO/Østlandet` is offered and saved as written.
+- **Κοντά σας** εμφανίζει την περιοχή, μετά τη χώρα όταν ο broker τη δείχνει σε χρήση (`msh/EU_868/DE`), μετά την
+  πολιτεία ή την επαρχία σας και την πόλη, με ονομασία από τη θέση του κόμβου ή, αλλιώς, από τη θέση του
+  τηλεφώνου ή του υπολογιστή που χρησιμοποιείτε. Τα ονόματα τόπων προέρχονται από τον γεωκωδικοποιητή της συσκευής αυτής, όπου
+  υπάρχει (Android), ο οποίος μπορεί να τα αναζητήσει online· η ίδια η θέση δεν φτάνει ποτέ στον broker. Τα κοινοτικά βασικά θέματα των οποίων τα ονόματα δεν λένε πού βρίσκονται (`msh/US/DMV`)
+  ακολουθούν όταν εξυπηρετούν την περιοχή σας, από έναν κατάλογο που η εφαρμογή ανανεώνει από το API του Meshtastic.
+- **Ενεργά θέματα** εμφανίζει κάθε άλλο βασικό θέμα που ακούστηκε. Τα βασικά θέματα κάτω από την πολιτεία ή την πόλη σας έρχονται πρώτα,
+  μετά τα βασικά θέματα γειτονικών πολιτειών, και μετά τα υπόλοιπα.
+- **Προσαρμοσμένο θέμα** δέχεται οποιοδήποτε βασικό θέμα αποδέχεται ο κόμβος: έως 31 bytes (γράμματα όπως τα æ, ø και å μετρούν
+  ως δύο), χωρίς τελική κάθετο και χωρίς `+` ή `#`. Οι προτάσεις διατηρούν τα δικά γράμματα του τόπου σας, οπότε ένα
+  βασικό θέμα όπως το `msh/EU_868/NO/Østlandet` προσφέρεται και αποθηκεύεται όπως είναι γραμμένο.
 
-The finder only subscribes and publishes nothing. Picking a topic fills in the root topic field,
-and nothing reaches the node until you save. It needs the LoRa region to be set. Without a
-location, or on desktop, it still lists the region and every root it hears.
+Ο εντοπιστής μόνο εγγράφεται και δεν δημοσιεύει τίποτα. Η επιλογή ενός θέματος συμπληρώνει το πεδίο βασικού
+θέματος, και τίποτα δεν φτάνει στον κόμβο μέχρι να αποθηκεύσετε. Χρειάζεται να έχει οριστεί η περιοχή LoRa.
+Χωρίς θέση, ή στον υπολογιστή, εμφανίζει πάλι την περιοχή και κάθε βασικό θέμα που ακούει.
 
-### MQTT Proxy in This App
+### Μεσολαβητής MQTT σε αυτή την εφαρμογή
 
-If your node has no internet access of its own, it can use the app as its MQTT gateway. Turn on **MQTT Enabled** and **MQTT Client Proxy** in the module config. The app then relays MQTT traffic between the node and the broker over your phone's or computer's internet connection.
+Αν ο κόμβος σας δεν έχει δική του πρόσβαση στο internet, μπορεί να χρησιμοποιήσει την εφαρμογή ως πύλη MQTT. Ενεργοποιήστε το **MQTT ενεργό** και το **Μεσολαβητής MQTT του κόμβου** στη διαμόρφωση της μονάδας. Η εφαρμογή αναμεταδίδει τότε την κίνηση MQTT ανάμεσα στον κόμβο και στον broker, μέσω της σύνδεσης internet του τηλεφώνου ή του υπολογιστή σας.
 
-The **MQTT proxy in this app** toggle at the top of the MQTT settings screen shows whether this relay is running and lets you cut it off (or restart it) immediately, without editing and re-saving the node's MQTT configuration. A root topic containing `+` or `#` stops the relay with **MQTT stopped: the root topic contains + or #. Remove it in MQTT settings.** Remove the character, save the MQTT settings, and turn the relay back on once the node reconnects.
+Ο διακόπτης **Μεσολαβητής MQTT σε αυτή την εφαρμογή** στο επάνω μέρος της οθόνης ρυθμίσεων MQTT δείχνει αν τρέχει αυτή η αναμετάδοση και σας επιτρέπει να τη σταματήσετε (ή να την ξεκινήσετε ξανά) αμέσως, χωρίς να επεξεργαστείτε και να αποθηκεύσετε ξανά τη διαμόρφωση MQTT του κόμβου. Ένα βασικό θέμα που περιέχει `+` ή `#` σταματά την αναμετάδοση με το μήνυμα **MQTT σταματημένο: το βασικό θέμα περιέχει + ή #. Αφαιρέστε το στις ρυθμίσεις MQTT.** Αφαιρέστε τον χαρακτήρα, αποθηκεύστε τις ρυθμίσεις MQTT και ενεργοποιήστε ξανά την αναμετάδοση όταν ξανασυνδεθεί ο κόμβος.
 
-### Default MT_SW Broker
+### Προεπιλεγμένος δημόσιος broker
 
-The community maintains a public broker at `mqtt.meshtastic.org`. This is intended for general use and testing.
+Η κοινότητα διατηρεί έναν δημόσιο broker στο `mqtt.meshtastic.org`. Προορίζεται για γενική χρήση και δοκιμές.
 
-When this app relays MQTT for the node, connections to that broker always use TLS on port 8883 even if **TLS Enabled** is off. That upgrade is the app's own, and the switch says so. A node that reaches the broker over its own Wi-Fi or Ethernet forces nothing: it uses **TLS Enabled** as stored, so turn it on yourself or the node connects in the clear on port 1883. For any other broker the toggle decides in both cases. A port written in the address, as in `broker.example.com:8884`, is kept; without one, TLS uses port 8883 and plain connections use 1883.
+Όταν αυτή η εφαρμογή αναμεταδίδει MQTT για τον κόμβο, οι συνδέσεις προς αυτόν τον broker χρησιμοποιούν πάντα TLS στη θύρα 8883, ακόμη κι αν το **TLS ενεργό** είναι κλειστό. Αυτή η αναβάθμιση είναι της ίδιας της εφαρμογής, και ο διακόπτης το λέει. Ένας κόμβος που φτάνει στον broker μέσω του δικού του Wi-Fi ή Ethernet δεν επιβάλλει τίποτα: χρησιμοποιεί το **TLS ενεργό** όπως είναι αποθηκευμένο, οπότε ενεργοποιήστε το εσείς, αλλιώς ο κόμβος συνδέεται χωρίς κρυπτογράφηση στη θύρα 1883. Για κάθε άλλο broker, ο διακόπτης αποφασίζει και στις δύο περιπτώσεις. Μια θύρα γραμμένη στη διεύθυνση, όπως στο `broker.example.com:8884`, διατηρείται· χωρίς θύρα, το TLS χρησιμοποιεί τη θύρα 8883 και οι απλές συνδέσεις τη 1883.
 
-> 🔒 **Privacy:** Messages on the public broker are readable by anyone subscribed. Always use channel encryption for private communications.
+> 🔒 **Ιδιωτικότητα:** Τα μηνύματα στον δημόσιο broker μπορεί να τα διαβάσει όποιος είναι εγγεγραμμένος. Χρησιμοποιείτε πάντα κρυπτογράφηση καναλιού για ιδιωτικές επικοινωνίες.
 
-### Private Broker
+### Ιδιωτικός broker
 
-For better privacy and control, you can run your own MQTT broker:
-
-- Mosquitto (lightweight, open-source)
+Για καλύτερη ιδιωτικότητα και έλεγχο, μπορείτε να τρέξετε τον δικό σας broker MQTT:
+- Mosquitto (ελαφρύς, ανοιχτού κώδικα)
 - HiveMQ
 - EMQX
 
-Configure your node to point to your private broker with appropriate credentials.
+Ρυθμίστε τον κόμβο σας να δείχνει στον ιδιωτικό σας broker, με τα κατάλληλα διαπιστευτήρια.
 
-## Map Reporting
+## Αναφορά χάρτη
 
-When **Map Reporting** is on, your node periodically publishes a map report to the broker. The report goes out unencrypted, whatever keys your channels use, and carries your node id, long and short name, approximate location, hardware model, role, firmware version, LoRa region, modem preset, and primary channel name.
+Όταν το **Αναφορά χάρτη** είναι ενεργό, ο κόμβος σας δημοσιεύει περιοδικά μια αναφορά χάρτη στον broker. Η αναφορά στέλνεται χωρίς κρυπτογράφηση, όποια κλειδιά κι αν χρησιμοποιούν τα κανάλια σας, και περιλαμβάνει το αναγνωριστικό κόμβου σας, το μακρύ και το σύντομο όνομα, την κατά προσέγγιση θέση, το μοντέλο υλικού, τον ρόλο, την έκδοση firmware, την περιοχή LoRa, την προεπιλογή μόντεμ και το όνομα του κύριου καναλιού.
 
-Turning it on opens a consent card. Turn on **I agree.** and choose a **Map Publish Interval** of one hour or more — the screen will not save until you do. A slider, with no label of its own, sets the position precision from 12 to 15, and the app shows the resulting accuracy as a ± distance, so you can publish an approximate location rather than an exact one.
+Η ενεργοποίηση ανοίγει μια κάρτα συναίνεσης. Ενεργοποιήστε το **Συμφωνώ.** και επιλέξτε **Διάστημα δημοσίευσης χάρτη** μιας ώρας ή περισσότερο — η οθόνη δεν αποθηκεύεται μέχρι να το κάνετε. Ένας ρυθμιστής, χωρίς δική του ετικέτα, ορίζει την ακρίβεια θέσης από 12 έως 15, και η εφαρμογή δείχνει την προκύπτουσα ακρίβεια ως απόσταση ±, ώστε να μπορείτε να δημοσιεύετε κατά προσέγγιση θέση αντί για ακριβή.
 
-Reports appear at [meshmap.net](https://meshmap.net) and similar community map services.
+Οι αναφορές εμφανίζονται στο [meshmap.net](https://meshmap.net) και σε παρόμοιες κοινοτικές υπηρεσίες χαρτών.
 
-> 🔒 **Privacy:** A map report is readable by anyone subscribed to the broker. Leave **Map Reporting** off if you do not want your approximate location published.
+> 🔒 **Ιδιωτικότητα:** Μια αναφορά χάρτη μπορεί να τη διαβάσει όποιος είναι εγγεγραμμένος στον broker. Αφήστε το **Αναφορά χάρτη** κλειστό αν δεν θέλετε να δημοσιεύεται η κατά προσέγγιση θέση σας.
 
-## Uplink vs Downlink
+## Ανοδική και καθοδική ζεύξη
 
-| Direction    | Περιγραφή                        |
-| ------------ | -------------------------------- |
-| **Uplink**   | Messages from mesh → MQTT broker |
-| **Downlink** | Messages from MQTT broker → mesh |
+| Κατεύθυνση | Περιγραφή |
+|-----------|-------------|
+| **Ανοδική** | Μηνύματα από το mesh → broker MQTT |
+| **Καθοδική** | Μηνύματα από τον broker MQTT → mesh |
 
-Uplink and downlink are per-channel settings, not MQTT module settings. Open **Settings → Channels**, tap the channel, and use **MQTT Uplink Enabled** and **MQTT Downlink Enabled**. Every channel you want bridged out needs uplink on, and every channel you want MQTT traffic injected into needs downlink on.
+Η ανοδική και η καθοδική ζεύξη είναι ρυθμίσεις ανά κανάλι, όχι ρυθμίσεις της μονάδας MQTT. Ανοίξτε το **Ρυθμίσεις → Κανάλια**, πατήστε το κανάλι και χρησιμοποιήστε τα **Ανοδική ζεύξη MQTT ενεργή** και **Καθοδική ζεύξη MQTT ενεργή**. Κάθε κανάλι που θέλετε να γεφυρώνεται προς τα έξω χρειάζεται ανοδική ζεύξη ενεργή, και κάθε κανάλι στο οποίο θέλετε να εισάγεται κίνηση MQTT χρειάζεται καθοδική ζεύξη ενεργή.
 
-## Message Formats
+## Μορφές μηνυμάτων
 
-Gateways publish packets as binary MT_SW protobufs on the `/2/e/` topic, which is what node-to-node mesh bridging uses.
+Οι πύλες δημοσιεύουν πακέτα ως δυαδικά protobufs του mesh στο θέμα `/2/e/`, που είναι αυτό που χρησιμοποιεί η γέφυρα mesh από κόμβο σε κόμβο.
 
-Firmware 2.7 and older can also publish human-readable JSON on the `/2/json/` topic for consumers outside the mesh, such as dashboards and home automation, when `json_enabled` is on. Firmware 2.8 removed JSON support and ignores the field. The app shows **JSON Output Enabled** only for a node on older firmware, or while the setting is still on, and while it is on the app's own MQTT proxy also subscribes to the `/2/json/` topic and decodes those payloads.
+Το firmware 2.7 και παλαιότερα μπορεί επίσης να δημοσιεύει JSON αναγνώσιμο από άνθρωπο στο θέμα `/2/json/`, για εξωτερικούς αποδέκτες εκτός mesh, όπως πίνακες ελέγχου και domotics, όταν το `json_enabled` είναι ενεργό. Το firmware 2.8 κατήργησε την υποστήριξη JSON και αγνοεί το πεδίο. Η εφαρμογή εμφανίζει το **Έξοδος JSON ενεργή** μόνο για κόμβο με παλαιότερο firmware, ή όσο η ρύθμιση είναι ακόμη ενεργή, και όσο είναι ενεργή, ο δικός μεσολαβητής MQTT της εφαρμογής εγγράφεται επίσης στο θέμα `/2/json/` και αποκωδικοποιεί τα φορτία του.
 
-## Encryption & Privacy
+## Κρυπτογράφηση και ιδιωτικότητα
 
-Understanding the layered encryption model:
+Κατανοήστε το μοντέλο πολλαπλών επιπέδων κρυπτογράφησης:
 
-1. **Channel encryption** happens on the mesh _before_ MQTT. If your channel has a PSK, the MQTT payload is already encrypted — the broker and any subscribers see only the ciphertext.
-2. **Encryption Enabled** (the module setting) decides which copy of the packet the gateway publishes — it is not an extra layer. Leave it on and the broker receives the packet still encrypted with your channel key. Turn it off and the gateway publishes the decrypted packet, so anyone subscribed to the topic reads your messages in the clear. Turn it off only when you own the broker and want plain payloads for a dashboard.
-3. **TLS** encrypts the TCP connection to the broker itself, preventing network-level eavesdropping.
+1. **Η κρυπτογράφηση καναλιού** γίνεται στο mesh *πριν* από το MQTT. Αν το κανάλι σας έχει PSK, το φορτίο MQTT είναι ήδη κρυπτογραφημένο — ο broker και όποιος είναι εγγεγραμμένος βλέπουν μόνο το κρυπτογράφημα.
+2. **Η κρυπτογράφηση ενεργή** (η ρύθμιση της μονάδας) αποφασίζει ποιο αντίγραφο του πακέτου δημοσιεύει η πύλη — δεν είναι επιπλέον επίπεδο. Αν την αφήσετε ενεργή, ο broker λαμβάνει το πακέτο κρυπτογραφημένο με το κλειδί του καναλιού σας. Αν την κλείσετε, η πύλη δημοσιεύει το αποκρυπτογραφημένο πακέτο, οπότε όποιος είναι εγγεγραμμένος στο θέμα διαβάζει τα μηνύματά σας σε καθαρό κείμενο. Κλείστε την μόνο όταν είστε ο ιδιοκτήτης του broker και θέλετε απλά φορτία για έναν πίνακα ελέγχου.
+3. **Το TLS** κρυπτογραφεί τη σύνδεση TCP προς τον ίδιο τον broker, αποτρέποντας την παρακολούθηση σε επίπεδο δικτύου.
 
-> 🔒 **Security:** The default public channel has a well-known key. Messages on the default channel sent via MQTT are effectively **unencrypted** — anyone can decode them. Always use a custom PSK for private communications.
+> 🔒 **Ασφάλεια:** Το προεπιλεγμένο δημόσιο κανάλι έχει γνωστό κλειδί. Τα μηνύματα στο προεπιλεγμένο κανάλι που στέλνονται μέσω MQTT είναι ουσιαστικά **χωρίς κρυπτογράφηση** — μπορεί να τα αποκωδικοποιήσει οποιοσδήποτε. Χρησιμοποιείτε πάντα ιδιωτικό PSK για ιδιωτικές επικοινωνίες.
 
-## Best Practices
+## Βέλτιστες πρακτικές
 
-- Use channel-level encryption (PSK) on channels that bridge to MQTT
-- Don't enable MQTT on a node with no internet access of its own unless **MQTT Client Proxy** is on (the node queues messages it can't send and wastes memory)
-- Use a private broker for sensitive deployments
-- Be mindful of airtime when downlinking messages from busy MQTT topics — every downlinked message consumes radio airtime on your local mesh
-- Consider enabling uplink-only if you only need to monitor your mesh remotely without injecting messages back
+- Χρησιμοποιήστε κρυπτογράφηση σε επίπεδο καναλιού (PSK) στα κανάλια που γεφυρώνονται προς MQTT
+- Μην ενεργοποιείτε το MQTT σε κόμβο που δεν έχει δική του πρόσβαση στο internet, εκτός αν είναι ενεργός ο **Μεσολαβητής MQTT του κόμβου** (ο κόμβος βάζει σε αναμονή μηνύματα που δεν μπορεί να στείλει και σπαταλά μνήμη)
+- Χρησιμοποιήστε ιδιωτικό broker για ευαίσθητες εγκαταστάσεις
+- Προσέχετε τον χρόνο αέρα όταν στέλνετε καθοδικά μηνύματα από πολυσύχναστα θέματα MQTT — κάθε καθοδικό μήνυμα καταναλώνει χρόνο αέρα στο τοπικό σας mesh
+- Εξετάστε την ενεργοποίηση μόνο ανοδικής ζεύξης αν χρειάζεστε μόνο να παρακολουθείτε το mesh σας από απόσταση, χωρίς να εισάγετε πίσω μηνύματα
 
-## Troubleshooting
+## Αντιμετώπιση προβλημάτων
 
-### MQTT Not Connecting
+### Το MQTT δεν συνδέεται
 
-- **Check Wi-Fi** — the gateway node must have an active internet connection (Wi-Fi or Ethernet). MQTT does not work over the LoRa radio link itself.
-- **Verify credentials** — with incorrect credentials, most brokers fail silently — double-check for trailing spaces.
-- **Firewall** — port 1883 (MQTT) or 8883 (MQTT over TLS) must be reachable. Some networks allow only web traffic (ports 80 and 443).
-- **DNS resolution** — if using a custom broker hostname, verify the node can resolve it. Try the broker's IP address directly.
+- **Ελέγξτε το Wi-Fi** — ο κόμβος πύλης πρέπει να έχει ενεργή σύνδεση internet (Wi-Fi ή Ethernet). Το MQTT δεν λειτουργεί μέσω της ίδιας της ζεύξης LoRa.
+- **Ελέγξτε τα διαπιστευτήρια** — με λανθασμένα διαπιστευτήρια, οι περισσότεροι broker αποτυγχάνουν σιωπηλά — ελέγξτε ξανά για κενά στο τέλος.
+- **Τείχος προστασίας** — η θύρα 1883 (MQTT) ή η 8883 (MQTT μέσω TLS) πρέπει να είναι προσβάσιμη. Ορισμένα δίκτυα επιτρέπουν μόνο κίνηση ιστού (θύρες 80 και 443).
+- **Επίλυση ονόματος** — αν χρησιμοποιείτε προσαρμοσμένο όνομα broker, ελέγξτε ότι ο κόμβος μπορεί να το επιλύσει. Δοκιμάστε κατευθείαν τη διεύθυνση IP του broker.
 
-### Messages Not Bridging
+### Τα μηνύματα δεν γεφυρώνονται
 
-- **Check uplink/downlink settings** — if only uplink is enabled, messages flow from mesh to MQTT but not back. Enable downlink on the receiving gateway.
-- **Channel mismatch** — both gateways must share the same channel with the same PSK. A mismatch means messages are encrypted with different keys and appear as garbage.
-- **Topic mismatch** — both gateways must use exactly the same root topic. On the public broker, setting a region rewrites a default root to `msh/<REGION>` (for example `msh/US`), so gateways in different regions do not meet until you give both the same explicit root. Firmware 2.8.0 and older also rewrite a root starting with `msh` on a private broker.
-- **Ignore MQTT is on** — in a region with a duty-cycle limit, the node turns on **Ignore MQTT** (LoRa config, **Advanced**) when you set the region, and then drops every packet that reached it via MQTT. Turn it off on the receiving nodes, not only on the gateway.
-- **OK to MQTT is off** — on a public broker a gateway uplinks other nodes' packets only when the sending node has **OK to MQTT** (LoRa config, **Advanced**) on. Your own traffic bridges either way; your neighbors' does not until they opt in.
+- **Ελέγξτε τις ρυθμίσεις ανοδικής/καθοδικής ζεύξης** — αν είναι ενεργή μόνο η ανοδική, τα μηνύματα πάνε από το mesh στο MQTT αλλά δεν επιστρέφουν. Ενεργοποιήστε την καθοδική ζεύξη στην πύλη που λαμβάνει.
+- **Ασυμφωνία καναλιού** — και οι δύο πύλες πρέπει να μοιράζονται το ίδιο κανάλι με το ίδιο PSK. Η ασυμφωνία σημαίνει ότι τα μηνύματα είναι κρυπτογραφημένα με διαφορετικά κλειδιά και εμφανίζονται ως ανούσια σύμβολα.
+- **Ασυμφωνία θέματος** — και οι δύο πύλες πρέπει να χρησιμοποιούν ακριβώς το ίδιο βασικό θέμα. Στον δημόσιο broker, η ορισμός περιοχής ξαναγράφει ένα προεπιλεγμένο βασικό θέμα σε `msh/<REGION>` (για παράδειγμα `msh/US`), οπότε πύλες σε διαφορετικές περιοχές δεν συναντιούνται μέχρι να δώσετε και στις δύο το ίδιο ρητό βασικό θέμα. Το firmware 2.8.0 και παλαιότερα ξαναγράφουν επίσης ένα βασικό θέμα που αρχίζει με `msh` σε ιδιωτικό broker.
+- **Το Αγνόηση MQTT είναι ενεργό** — σε περιοχή με όριο κύκλου λειτουργίας, ο κόμβος ενεργοποιεί το **Αγνόηση MQTT** (διαμόρφωση LoRa, **Για προχωρημένους**) όταν ορίζετε την περιοχή, και μετά απορρίπτει κάθε πακέτο που έφτασε σε αυτόν μέσω MQTT. Κλείστε το στους κόμβους λήψης, όχι μόνο στην πύλη.
+- **Το Επιτρέπεται προς MQTT είναι κλειστό** — σε δημόσιο broker, μια πύλη ανεβάζει τα πακέτα άλλων κόμβων μόνο όταν ο κόμβος αποστολής έχει ενεργό το **Επιτρέπεται προς MQTT** (διαμόρφωση LoRa, **Για προχωρημένους**). Η δική σας κίνηση γεφυρώνεται πάντα, ενώ των γειτόνων σας δεν γεφυρώνεται μέχρι να συναινέσουν.
 
-## Related Topics
+## Σχετικά θέματα
 
-- [Settings — Modules & Admin](settings-module-admin) — MQTT module configuration reference
-- [Messages & Channels](messages-and-channels) — channel encryption and PSK setup
-- [MQTT integration guide](https://meshtastic.org/docs/software/integrations/mqtt) — detailed MQTT documentation on meshtastic.org
+- [Ρυθμίσεις — Μονάδες & Διαχείριση](settings-module-admin) — αναφορά διαμόρφωσης της μονάδας MQTT
+- [Μηνύματα και κανάλια](messages-and-channels) — κρυπτογράφηση καναλιού και ρύθμιση PSK
+- [Οδηγός ενσωμάτωσης MQTT](https://meshtastic.org/docs/software/integrations/mqtt) — αναλυτική τεκμηρίωση MQTT στο meshtastic.org

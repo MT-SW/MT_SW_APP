@@ -1,9 +1,9 @@
 ---
-title: Connections
-parent: User Guide
+title: Συνδέσεις
+parent: Οδηγός χρήστη
 nav_order: 2
 last_updated: 2026-12-18
-description: Connect your phone, desktop or browser to a MT_SW node over Bluetooth, USB, TCP/IP or WebSocket.
+description: Connect your phone, desktop or browser to a mesh node over Bluetooth, USB, TCP/IP or WebSocket.
 aliases:
   - bluetooth
   - usb
@@ -12,258 +12,257 @@ aliases:
   - pairing
 ---
 
-# Connections
+# Συνδέσεις
 
-MT_SW supports multiple transport methods to communicate between your phone or desktop and a node.
+Το MT_SW υποστηρίζει πολλαπλούς τρόπους μεταφοράς για την επικοινωνία μεταξύ του τηλεφώνου ή του υπολογιστή σας και ενός κόμβου.
 
 ## Bluetooth (BLE)
 
-Bluetooth Low Energy is the default and most common connection method on Android.
+Το Bluetooth Low Energy είναι ο προεπιλεγμένος και πιο συνηθισμένος τρόπος σύνδεσης στο Android.
 
-### Pairing a Radio
+### Σύζευξη συσκευής
 
-1. Power on your node. Most nodes advertise over Bluetooth as soon as they boot, so there is no pairing mode to enter. Nodes with a color touchscreen ship with Bluetooth switched off, so turn it on from the node's own on-screen menu first.
-2. Open the app and navigate to the **Connect** tab.
-3. Tap **Scan for Bluetooth devices**. Nearby MT_SW nodes appear in the list.
-4. Select your node from the list.
-5. Android asks you to pair. If your node has a screen, it shows a six-digit PIN. Type that into the Android dialog. If your node has no screen, the PIN is `123456`.
+1. Ανάψτε τον κόμβο σας. Οι περισσότεροι κόμβοι διαφημίζονται μέσω Bluetooth αμέσως μόλις εκκινήσουν, οπότε δεν υπάρχει λειτουργία σύζευξης που να χρειάζεται να ενεργοποιήσετε. Οι κόμβοι με έγχρωμη οθόνη αφής έρχονται με απενεργοποιημένο το Bluetooth, οπότε ενεργοποιήστε το πρώτα από το δικό τους μενού στην οθόνη.
+2. Ανοίξτε την εφαρμογή και μεταβείτε στην καρτέλα **Σύνδεση**.
+3. Πατήστε **Αναζήτηση συσκευών Bluetooth**. Οι κοντινοί κόμβοι του mesh εμφανίζονται στη λίστα.
+4. Επιλέξτε τον κόμβο σας από τη λίστα.
+5. Το Android σας ζητά σύζευξη. Αν ο κόμβος σας έχει οθόνη, δείχνει έναν κωδικό PIN με έξι ψηφία. Πληκτρολογήστε τον στο παράθυρο του Android. Αν ο κόμβος σας δεν έχει οθόνη, ο κωδικός PIN είναι `123456`.
 
-![Scanning for Bluetooth devices, with a discovered node in the list](../../assets/screenshots/connections_bluetooth_scan.png)
+![Αναζήτηση συσκευών Bluetooth, με έναν κόμβο που βρέθηκε στη λίστα](../../assets/screenshots/connections_bluetooth_scan.png)
 
-### Connecting from a QR code or NFC tag
+### Σύνδεση από κωδικό QR ή ετικέτα NFC
 
-Some nodes come with a connect code, printed on a label or shown on the node's screen. Scan it with your phone's camera, or open the floating button on the **Connect** tab, tap **Scan Connect Code QR Code** and point it at the code. The same button takes the link pasted as a URL. A code can also come from an NFC tag: hold the phone to a tag holding the `meshtastic://meshtastic/connections` form of the link, or pick **Scan Connect Code NFC** from the button first. The app asks whether to connect and shows the node's address, plus its pairing PIN when the code has one. Tap **Connect** and the app copies the PIN and pairs. Up to Android 16 the app enters the PIN for you, and if Android refuses that, the pairing dialog asks instead; on Android 17 the pairing dialog asks, and you paste it.
+Ορισμένοι κόμβοι έρχονται με κωδικό σύνδεσης, τυπωμένο σε ετικέτα ή εμφανιζόμενο στην οθόνη του κόμβου. Σαρώστε τον με την κάμερα του τηλεφώνου σας, ή ανοίξτε το αιωρούμενο κουμπί στην καρτέλα **Σύνδεση**, πατήστε **Σάρωση κωδικού QR σύνδεσης** και στρέψτε το στον κωδικό. Το ίδιο κουμπί δέχεται και τον σύνδεσμο επικολλημένο ως διεύθυνση URL. Ένας κωδικός μπορεί να έρθει και από ετικέτα NFC: φέρτε το τηλέφωνο κοντά σε ετικέτα που περιέχει τη μορφή `meshtastic://meshtastic/connections` του συνδέσμου, ή επιλέξτε πρώτα **Σάρωση κωδικού σύνδεσης NFC** από το κουμπί. Η εφαρμογή ρωτά αν θέλετε να συνδεθείτε και δείχνει τη διεύθυνση του κόμβου, καθώς και το PIN σύζευξης όταν ο κωδικός το περιέχει. Πατήστε **Σύνδεση** και η εφαρμογή αντιγράφει το PIN και κάνει τη σύζευξη. Μέχρι το Android 16, η εφαρμογή καταχωρίζει το PIN για εσάς, και αν το Android το απορρίψει, το παράθυρο σύζευξης το ζητά αντί για εσάς· στο Android 17 το παράθυρο σύζευξης το ζητά και εσείς το επικολλάτε. Επιλογή MT_SW: αν ενεργοποιήσατε το μενού εισαγωγής στην επάνω γραμμή (Ρυθμίσεις, Λειτουργίες MT_SW), το ίδιο μενού είναι το κουμπί με το σύμβολο + στην κορυφή της καρτέλας **Σύνδεση**, αντί για το αιωρούμενο κουμπί. Στο iPhone/iPad το μενού σαρώνει με την κάμερα (το iOS ζητά άδεια κάμεράς) ή δέχεται τον σύνδεσμο ως διεύθυνση URL· οι ετικέτες NFC δεν είναι διαθέσιμες εκεί.
 
-A scanned code that isn't a MT_SW connect code, or one with an address the app can't use, shows "That code isn't a MT_SW connect code." and connects to nothing. A network address needs a host, and a USB address needs a port name. A PIN in the code that isn't six digits from 100000 to 999999 (so no leading zero) is ignored, and pairing asks for it as usual.
+Ένας σαρωμένος κωδικός που δεν είναι κωδικός σύνδεσης mesh, ή έχει διεύθυνση που η εφαρμογή δεν μπορεί να χρησιμοποιήσει, εμφανίζει «Αυτός ο κωδικός δεν είναι κωδικός σύνδεσης mesh.» και δεν συνδέεται σε τίποτα. Μια διεύθυνση δικτύου χρειάζεται όνομα υπολογιστή, και μια διεύθυνση USB χρειάζεται όνομα θύρας. Ένα PIN στον κωδικό που δεν είναι έξι ψηφία από το 100000 έως το 999999 (άρα χωρίς αρχικό μηδέν) αγνοείται, και η σύζευξη το ζητά κανονικά.
 
-To make a connect code for the node you are connected to, tap **Print label** on the connection card. It prints a connect label on a Niimbot D110 or B1 label printer, the same way a [contact prints as a name tag](nodes#printing-a-name-tag), with the node's names beside the code under a SCAN TO CONNECT band on every label length. The bottom line says how scanning connects (Bluetooth, Wi-Fi or Ethernet, with "PIN" when the code carries one) and adds the node ID where it fits; a B1's card has the node ID on a line of its own. The button appears on an Android phone with Bluetooth, for a node connected over Bluetooth or the network; a USB connection has no code to share.
+Για να φτιάξετε κωδικό σύνδεσης για τον κόμβο στον οποίο είστε συνδεδεμένοι, πατήστε **Εκτύπωση ετικέτας** στην κάρτα σύνδεσης. Τυπώνει ετικέτα σύνδεσης σε εκτυπωτή ετικετών Niimbot D110 ή B1, με τον ίδιο τρόπο που [τυπώνεται μια επαφή ως ετικέτα ονόματος](nodes#printing-a-name-tag), με τα ονόματα του κόμβου δίπλα στον κωδικό κάτω από μια ταινία ΣΑΡΩΣΤΕ ΓΙΑ ΣΥΝΔΕΣΗ σε κάθε μέγεθος ετικέτας. Η κάτω γραμμή λέει πώς γίνεται η σύνδεση με τη σάρωση (Bluetooth, Wi-Fi ή Ethernet, με «PIN» όταν ο κωδικός το περιέχει) και προσθέτει το αναγνωριστικό του κόμβου όπου χωράει· η κάρτα του B1 έχει το αναγνωριστικό του κόμβου σε δική της γραμμή. Το κουμπί εμφανίζεται σε τηλέφωνο Android με Bluetooth, για κόμβο συνδεδεμένο μέσω Bluetooth ή δικτύου· μια σύνδεση USB δεν έχει κωδικό να μοιραστεί.
 
-> 🔒 **Security:** When the node is connected over Bluetooth and pairs with a fixed PIN from 100000 to 999999, the code carries that PIN, and anyone who scans the label can pair with the node. Turn off **Include the pairing PIN** in the print sheet to print the address alone. The PIN is never printed as text, and the app never sets or changes it. A node connected over the network, or one that pairs with a random PIN or none, gets a code with no PIN.
+> 🔒 **Ασφάλεια:** Όταν ο κόμβος είναι συνδεδεμένος μέσω Bluetooth και κάνει σύζευξη με σταθερό PIN από 100000 έως 999999, ο κωδικός περιέχει αυτό το PIN, και όποιος σαρώσει την ετικέτα μπορεί να κάνει σύζευξη με τον κόμβο. Απενεργοποιήστε το **Συμπερίληψη του PIN σύζευξης** στο φύλλο εκτύπωσης για να τυπωθεί μόνο η διεύθυνση. Το PIN δεν τυπώνεται ποτέ ως κείμενο, και η εφαρμογή δεν το ορίζει ούτε το αλλάζει ποτέ. Ένας κόμβος συνδεδεμένος μέσω δικτύου, ή ένας που κάνει σύζευξη με τυχαίο PIN ή χωρίς PIN, παίρνει κωδικό χωρίς PIN.
 
-To change the pairing method, or to turn Bluetooth on for a node that ships with it off, open **Settings → Device configuration → Bluetooth**. See [Settings — Radio & User](settings-radio-user). For more information, see [Bluetooth configuration](https://meshtastic.org/docs/configuration/radio/bluetooth) on meshtastic.org.
+Για να αλλάξετε τη μέθοδο σύζευξης, ή για να ενεργοποιήσετε το Bluetooth σε κόμβο που το έχει απενεργοποιημένο, ανοίξτε **Ρυθμίσεις → Ρυθμίσεις συσκευής → Bluetooth**. Δείτε [Ρυθμίσεις — Συσκευή και χρήστης](settings-radio-user). Για περισσότερες πληροφορίες, δείτε τη [ρύθμιση Bluetooth](https://meshtastic.org/docs/configuration/radio/bluetooth) στο meshtastic.org.
 
-Use the transport selector — a segmented button row below the connection card — to switch between the Bluetooth, Network, and USB transports (one is active at a time):
+Χρησιμοποιήστε τον επιλογέα μεταφοράς — μια σειρά τμηματικών κουμπιών κάτω από την κάρτα σύνδεσης — για να αλλάξετε ανάμεσα στα Bluetooth, Δίκτυο και USB (ένα είναι ενεργό κάθε φορά):
 
-![Connections screen with the transport selector showing Bluetooth, Network, and USB](../../assets/screenshots/connections_transport_filters.png)
+![Οθόνη συνδέσεων με τον επιλογέα μεταφοράς να δείχνει Bluetooth, Δίκτυο και USB](../../assets/screenshots/connections_transport_filters.png)
 
-On hardware with no Bluetooth LE the selector leaves out **Bluetooth**, and on hardware with no USB host it leaves out **USB**. With **Network** as the only transport left, the selector is hidden.
+Σε υλικό χωρίς Bluetooth LE ο επιλογέας δεν περιλαμβάνει το **Bluetooth**, και σε υλικό χωρίς υποδοχή USB host δεν περιλαμβάνει το **USB**. Όταν το **Δίκτυο** είναι η μόνη μεταφορά που μένει, ο επιλογέας κρύβεται.
 
-> 💡 **Tip:** If your node doesn't appear, check that it isn't already connected to another phone, or out of range.
+> 💡 **Συμβουλή:** Αν ο κόμβος σας δεν εμφανίζεται, ελέγξτε ότι δεν είναι ήδη συνδεδεμένος σε άλλο τηλέφωνο, ή ότι βρίσκεται εκτός εμβέλειας.
 
-The screen names anything on the app's side that is blocking a scan, with the fix attached:
+Η οθόνη ονομάζει ό,τι στην πλευρά της εφαρμογής εμποδίζει μια αναζήτηση, μαζί με τη λύση:
 
-| What you see                                                | What it means                                                                                                                                                              |
-| ----------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| A card asking for **Nearby devices**                        | The permission has not been granted. **Grant permission** requests it; once Android stops prompting, the button becomes **Open settings**. |
-| **Bluetooth is off**                                        | The adapter is disabled — the card opens Bluetooth settings.                                                                                               |
-| **Bluetooth scanning also needs location services**         | Android 11 and older only: the permission is held but the system location toggle is off.                                                   |
-| No card, and **No Bluetooth devices seen** under the header | Nothing on this side is blocking the scan. The node is out of range, off, or already connected elsewhere.                                  |
+| Τι βλέπετε | Τι σημαίνει |
+|---|---|
+| Κάρτα που ζητά **Κοντινές συσκευές** | Η άδεια δεν έχει δοθεί. Το **Παροχή άδειας** την ζητά· όταν το Android σταματήσει να ρωτά, το κουμπί γίνεται **Άνοιγμα ρυθμίσεων**. |
+| **Το Bluetooth είναι κλειστό** | Ο προσαρμογέας είναι απενεργοποιημένος — η κάρτα ανοίγει τις ρυθμίσεις Bluetooth. |
+| **Η αναζήτηση Bluetooth χρειάζεται και υπηρεσίες τοποθεσίας** | Μόνο Android 11 και παλαιότερο: η άδεια υπάρχει, αλλά ο διακόπτης τοποθεσίας του συστήματος είναι κλειστός. |
+| Καμία κάρτα, και **Δεν εντοπίστηκαν συσκευές Bluetooth** κάτω από την επικεφαλίδα | Τίποτα από την πλευρά σας δεν εμποδίζει την αναζήτηση. Ο κόμβος είναι εκτός εμβέλειας, κλειστός ή ήδη συνδεδεμένος αλλού. |
 
-The explanation lives in that card, not in the scan control: tapping **Scan for Bluetooth devices** after you have declined once asks Android again directly.
+Η εξήγηση βρίσκεται σε εκείνη την κάρτα, όχι στο κουμπί αναζήτησης: αν έχετε αρνηθεί μία φορά, το πάτημα του **Αναζήτηση συσκευών Bluetooth** ξαναρωτά το Android απευθείας.
 
-### Connection Status
+### Κατάσταση σύνδεσης
 
-The **Connect** tab icon in the navigation bar shows the connection state by color:
+Το εικονίδιο της καρτέλας **Σύνδεση** στη γραμμή πλοήγησης δείχνει την κατάσταση σύνδεσης με χρώμα:
 
-| Icon | State             | Περιγραφή                                                                                                                             |
-| ---- | ----------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| 🟢   | Connected         | Active link to the node. The badge shows the transport in use: Bluetooth, Wi-Fi, or USB               |
-| 🟠   | Connecting        | Connecting, loading the node's config and node list, or reconnecting after a drop with a countdown to the next attempt                |
-| 🔴   | Αποσυνδεδεμένο    | No active connection, or the app stopped trying after a failure. Tap **Connect** to try again                         |
-| 🟡   | Συσκευή σε ύπνωση | A power-saving node dropped its Bluetooth link to sleep. The app is waiting for it to wake and reconnect, not failing |
+| Εικονίδιο | Κατάσταση | Περιγραφή |
+|------|-------|-------------|
+| 🟢 | Συνδεδεμένο | Ενεργή σύνδεση με τον κόμβο. Η ένδειξη δείχνει τη μεταφορά που χρησιμοποιείται: Bluetooth, Wi-Fi ή USB |
+| 🟠 | Σύνδεση σε εξέλιξη | Σύνδεση, φόρτωση της ρύθμισης και της λίστας κόμβων του κόμβου, ή επανασύνδεση μετά από διακοπή με αντίστροφη μέτρηση μέχρι την επόμενη προσπάθεια |
+| 🔴 | Αποσυνδεδεμένο | Καμία ενεργή σύνδεση, ή η εφαρμογή σταμάτησε τις προσπάθειες μετά από αποτυχία. Πατήστε **Σύνδεση** για νέα προσπάθεια |
+| 🟡 | Η συσκευή κοιμάται | Ένας κόμβος εξοικονόμησης ενέργειας έκλεισε τη σύνδεση Bluetooth για να κοιμηθεί. Η εφαρμογή περιμένει να ξυπνήσει και να συνδεθεί ξανά, δεν αποτυγχάνει |
 
-These are the four states the app models. "Device sleeping" is normal on power-saving configurations and needs no action.
+Αυτές είναι οι τέσσερις καταστάσεις που μοντελοποιεί η εφαρμογή. Το «Η συσκευή κοιμάται» είναι φυσιολογικό σε ρυθμίσεις εξοικονόμησης ενέργειας και δεν χρειάζεται καμία ενέργεια.
 
-When connecting, a status indicator shows the current connection state — tap **Stop Connecting** to abandon the attempt:
+Όταν συνδέεστε, μια ένδειξη κατάστασης δείχνει την τρέχουσα κατάσταση σύνδεσης — πατήστε **Διακοπή σύνδεσης** για να εγκαταλείψετε την προσπάθεια:
 
-![Connecting status](../../assets/screenshots/connections_connecting.png)
+![Κατάσταση σύνδεσης](../../assets/screenshots/connections_connecting.png)
 
-The status line names the step in progress: connecting to the radio, then loading its config and its node list. A step that lasts under half a second is skipped rather than flashed. After a drop it counts down to the next attempt. When an attempt fails, a line under it says why:
+Η γραμμή κατάστασης λέει ποιο βήμα γίνεται: σύνδεση με τη συσκευή, μετά φόρτωση της ρύθμισής της και της λίστας κόμβων της. Ένα βήμα που διαρκεί λιγότερο από μισό δευτερόλεπτο παραλείπεται αντί να φαίνεται για στιγμή. Μετά από διακοπή, μετράει αντίστροφα μέχρι την επόμενη προσπάθεια. Όταν μια προσπάθεια αποτυγχάνει, μια γραμμή από κάτω λέει γιατί:
 
-| Μήνυμα                               | What to do                                                                                                                                                             |
-| ------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Radio not found                      | Turn the node on and move closer.                                                                                                                      |
-| Could not connect                    | Disconnect the node from any other app or device. Otherwise move closer, or forget the node in your Bluetooth settings and pair again. |
-| The radio needs pairing              | Pair when the system asks, with the PIN on the node's screen, or its fixed PIN if one is set.                                                          |
-| The radio turned the connection down | Usually a missing pairing: try again and enter the PIN when asked.                                                                     |
-| Pairing failed                       | Check the PIN and pair again.                                                                                                                          |
-| The connection dropped               | Move closer. The app keeps retrying.                                                                                                   |
-| Bluetooth is off                     | Turn it on. On Android 11 and older the message also names location services, which scanning needs there.                              |
+| Μήνυμα | Τι να κάνετε |
+|---|---|
+| Η συσκευή δεν βρέθηκε | Ανάψτε τον κόμβο και πλησιάστε τον. |
+| Δεν ήταν δυνατή η σύνδεση | Αποσυνδέστε τον κόμβο από άλλη εφαρμογή ή συσκευή. Αλλιώς πλησιάστε τον, ή ξεχάστε τον κόμβο στις ρυθμίσεις Bluetooth και κάντε ξανά σύζευξη. |
+| Η συσκευή χρειάζεται σύζευξη | Κάντε σύζευξη όταν το ζητήσει το σύστημα, με το PIN στην οθόνη του κόμβου, ή με το σταθερό PIN του αν έχει οριστεί. |
+| Η συσκευή έκλεισε τη σύνδεση | Συνήθως λείπει η σύζευξη: προσπαθήστε ξανά και εισάγετε το PIN όταν ζητηθεί. |
+| Η σύζευξη απέτυχε | Ελέγξτε το PIN και κάντε ξανά σύζευξη. |
+| Η σύνδεση διακόπηκε | Πλησιάστε τον κόμβο. Η εφαρμογή συνεχίζει τις προσπάθειες. |
+| Το Bluetooth είναι κλειστό | Ανοίξτε το. Στο Android 11 και παλαιότερο το μήνυμα αναφέρει και τις υπηρεσίες τοποθεσίας, που χρειάζεται η αναζήτηση εκεί. |
 
-The platform's own error text goes to the app log, not the card.
+Το κείμενο σφάλματος της πλατφόρμας πηγαίνει στο αρχείο καταγραφής της εφαρμογής, όχι στην κάρτα.
 
-Once connected, the connection card shows the node's name and firmware version, its signal strength over Bluetooth, and its LoRa modem preset and region, for example "Long Range - Fast · United States". A node on custom modem settings shows **Custom** in place of the preset. Tap the preset row to open the LoRa screen.
+Μόλις συνδεθείτε, η κάρτα σύνδεσης δείχνει το όνομα και την έκδοση υλικολογισμικού του κόμβου, την ισχύ του σήματός του μέσω Bluetooth, καθώς και την προεπιλογή και την περιοχή του LoRa modem, για παράδειγμα «Μεγάλη εμβέλεια - Γρήγορη · Ηνωμένες Πολιτείες». Ένας κόμβος με δικές του ρυθμίσεις modem δείχνει **Προσαρμοσμένο** στη θέση της προεπιλογής. Πατήστε τη γραμμή προεπιλογής για να ανοίξετε την οθόνη LoRa.
 
-With no node chosen yet, the connection card reads **No device selected**. A pane with nothing to list says so under its header, with a hint:
+Αν δεν έχετε επιλέξει ακόμη κόμβο, η κάρτα σύνδεσης γράφει **Δεν έχει επιλεγεί συσκευή**. Ένα τμήμα χωρίς τίποτα να εμφανίσει το λέει κάτω από την επικεφαλίδα του, με μια υπόδειξη:
 
-| Pane      | What it shows                                                                                                                                                                                                                                                                |
-| --------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Bluetooth | **No Bluetooth devices seen**, and "Ensure you're within range of the device." Start a scan from the header.                                                                                                                                 |
-| Δίκτυο    | **No network devices seen**, and "Ensure you're connected to the same network as the device." Shown only while nothing has been discovered and **Recent Network Devices** is empty. **Add device manually…** stays below it. |
-| USB       | **No USB devices detected**, and "Connect a device with a USB data cable to use serial." In a browser, **No serial devices added**, pointing at **Add serial device…**.                                                                      |
+| Τμήμα | Τι δείχνει |
+|---|---|
+| Bluetooth | **Δεν εντοπίστηκαν συσκευές Bluetooth**, και «Βεβαιωθείτε ότι βρίσκεστε εντός εμβέλειας της συσκευής.» Ξεκινήστε αναζήτηση από την επικεφαλίδα. |
+| Δίκτυο | **Δεν εντοπίστηκαν συσκευές δικτύου**, και «Βεβαιωθείτε ότι είστε συνδεδεμένοι στο ίδιο δίκτυο με τη συσκευή.» Εμφανίζεται μόνο όσο δεν έχει βρεθεί τίποτα και η **Πρόσφατες συσκευές δικτύου** είναι κενή. Το **Προσθήκη συσκευής χειροκίνητα…** μένει από κάτω. |
+| USB | **Δεν εντοπίστηκαν συσκευές USB**, και «Συνδέστε συσκευή με καλώδιο δεδομένων USB για χρήση σειριακής σύνδεσης.» Σε πρόγραμμα περιήγησης, **Δεν προστέθηκαν σειριακές συσκευές**, με παραπομπή στο **Προσθήκη σειριακής συσκευής…**. |
 
-### Troubleshooting Bluetooth
+### Αντιμετώπιση προβλημάτων Bluetooth
 
-- **Node not found:** Turn Bluetooth off and back on. On Android 11 and older, also check that system location services are switched on. Those releases do not return scan results without them.
-- **Bluetooth scan couldn't start:** Try again, and toggle Bluetooth off and on if it repeats.
-- **Connection drops:** Move closer to the node; check for interference.
-- **Pairing failed, or pairing did not complete:** Check that the **Nearby devices** permission is granted, then pair again.
-- **Pairing rejected:** Forget the device in Android Bluetooth settings and retry.
-- **Could not establish a stable connection after repeated attempts:** The app stopped retrying after three failed handshakes. A node that keeps failing here is usually crashing on reconnect. Power-cycle the node, then tap it again on the **Connect** tab to start a fresh attempt.
+- **Ο κόμβος δεν βρέθηκε:** Κλείστε και ανοίξτε ξανά το Bluetooth. Στο Android 11 και παλαιότερο, ελέγξτε και ότι οι υπηρεσίες τοποθεσίας του συστήματος είναι ανοιχτές. Εκείνες οι εκδόσεις δεν επιστρέφουν αποτελέσματα αναζήτησης χωρίς αυτές.
+- **Η αναζήτηση Bluetooth δεν μπόρεσε να ξεκινήσει:** Δοκιμάστε ξανά, και αν επαναληφθεί, κλείστε και ανοίξτε το Bluetooth.
+- **Η σύνδεση διακόπτεται:** Πλησιάστε τον κόμβο· ελέγξτε για παρεμβολές.
+- **Η σύζευξη απέτυχε, ή δεν ολοκληρώθηκε:** Ελέγξτε ότι έχει δοθεί η άδεια **Κοντινές συσκευές**, και κάντε ξανά σύζευξη.
+- **Η σύζευξη απορρίφθηκε:** Ξεχάστε τη συσκευή στις ρυθμίσεις Bluetooth του Android και δοκιμάστε ξανά.
+- **Δεν ήταν δυνατή μια σταθερή σύνδεση μετά από επαναλαμβανόμενες προσπάθειες:** Η εφαρμογή σταμάτησε να ξαναδοκιμάζει μετά από τρεις αποτυχημένες χειραψίες. Ένας κόμβος που αποτυγχάνει συνεχώς εδώ συνήθως κολλάει στην επανασύνδεση. Κάντε επανεκκίνηση του κόμβου και πατήστε τον ξανά στην καρτέλα **Σύνδεση** για νέα προσπάθεια από την αρχή.
 
-## USB Serial
+## Σειριακή σύνδεση USB
 
-USB connections provide a wired alternative, useful for desktop or when Bluetooth is unavailable.
+Η σύνδεση USB είναι ενσύρματη εναλλακτική, χρήσιμη για υπολογιστή ή όταν το Bluetooth δεν είναι διαθέσιμο.
 
-### Setup
+### Ρύθμιση
 
-1. Connect your node to your phone with a USB data cable. Charge-only cables carry no data lines, and a node on one never appears in the list.
-2. The app prompts for USB permission. Tap **Allow**.
-3. The connection is established automatically.
+1. Συνδέστε τον κόμβο στο τηλέφωνό σας με καλώδιο δεδομένων USB. Τα καλώδια μόνο φόρτισης δεν έχουν γραμμές δεδομένων, και ένας κόμβος σε τέτοιο καλώδιο δεν εμφανίζεται ποτέ στη λίστα.
+2. Η εφαρμογή ζητά άδεια USB. Πατήστε **Να επιτραπεί**.
+3. Η σύνδεση δημιουργείται αυτόματα.
 
-> ℹ️ **Note:** USB connections require OTG support on Android devices.
+> ℹ️ **Σημείωση:** Οι συνδέσεις USB απαιτούν υποστήριξη OTG στις συσκευές Android.
 
-### Troubleshooting USB
+### Αντιμετώπιση προβλημάτων USB
 
-- **USB permission denied:** Unplug the node and plug it back in. Android asks again on reconnect.
-- **No node in the list:** Check that the cable carries data rather than only power, and that the phone supports OTG.
+- **Η άδεια USB απορρίφθηκε:** Αποσυνδέστε τον κόμβο και συνδέστε τον ξανά. Το Android ρωτά ξανά στην επανασύνδεση.
+- **Δεν υπάρχει κόμβος στη λίστα:** Ελέγξτε ότι το καλώδιο μεταφέρει δεδομένα και όχι μόνο ρεύμα, και ότι το τηλέφωνο υποστηρίζει OTG.
 
-## TCP/IP (Network)
+## TCP/IP (Δίκτυο)
 
-Some MT_SW nodes support Wi-Fi/Ethernet connectivity, allowing TCP-based connections over your local network. Get the node onto your network first. Connect to it over Bluetooth or USB, open **Settings → Device configuration → Network**, and under **Wi-Fi Options** turn on **WiFi Enabled** and enter the **SSID** and **Password**. The Network screen appears only for nodes whose hardware supports Wi-Fi or Ethernet. Once the node has an address, come back and connect to it over the network.
+Ορισμένοι κόμβοι του mesh υποστηρίζουν συνδεσιμότητα Wi-Fi/Ethernet, επιτρέποντας συνδέσεις βασισμένες σε TCP μέσω του τοπικού δικτύου σας. Φέρτε πρώτα τον κόμβο στο δίκτυό σας. Συνδεθείτε σε αυτόν μέσω Bluetooth ή USB, ανοίξτε **Ρυθμίσεις → Ρυθμίσεις συσκευής → Δίκτυο** και, στις **Επιλογές Wi-Fi**, ενεργοποιήστε το **WiFi Enabled** και συμπληρώστε το **SSID** και τον **Κωδικό πρόσβασης**. Η οθόνη Δίκτυο εμφανίζεται μόνο για κόμβους των οποίων το υλικό υποστηρίζει Wi-Fi ή Ethernet. Μόλις ο κόμβος αποκτήσει διεύθυνση, επιστρέψτε και συνδεθείτε σε αυτόν μέσω δικτύου.
 
-### Connecting over the Network
+### Σύνδεση μέσω δικτύου
 
-1. Make sure the node is on the same local network as your phone or desktop.
-2. On the **Connect** tab, select **Network** in the transport selector.
-3. Choose the node one of two ways:
-   - **Scan for network devices**: toggle this on to auto-discover nodes that advertise themselves on the local network (mDNS / `_meshtastic._tcp`). Discovered devices appear in the list; tap one to connect.
-   - **Add device manually…**: enter the node's IP address (or hostname) and port (default: `4403`), or a `ws://` or `wss://` URL to reach it over WebSocket (below).
-4. Previously used network addresses are remembered under **Recent Network Devices** for reconnection (touch & hold to remove one).
+1. Βεβαιωθείτε ότι ο κόμβος βρίσκεται στο ίδιο τοπικό δίκτυο με το τηλέφωνο ή τον υπολογιστή σας.
+2. Στην καρτέλα **Σύνδεση**, επιλέξτε **Δίκτυο** στον επιλογέα μεταφοράς.
+3. Επιλέξτε τον κόμβο με έναν από δύο τρόπους:
+   - **Αναζήτηση συσκευών δικτύου**: ενεργοποιήστε το για αυτόματη ανακάλυψη κόμβων που διαφημίζονται στο τοπικό δίκτυο (mDNS / `_meshtastic._tcp`). Οι συσκευές που βρέθηκαν εμφανίζονται στη λίστα· πατήστε μία για να συνδεθείτε.
+   - **Προσθήκη συσκευής χειροκίνητα…**: εισαγάγετε τη διεύθυνση IP (ή το όνομα υπολογιστή) και τη θύρα του κόμβου (προεπιλογή: `4403`), ή μια διεύθυνση `ws://` ή `wss://` για σύνδεση μέσω WebSocket (παρακάτω).
+4. Οι διευθύνσεις δικτύου που χρησιμοποιήσατε πριν θυμούνται κάτω από **Πρόσφατες συσκευές δικτύου** για επανασύνδεση (πατήστε παρατεταμένα για να αφαιρέσετε μία).
 
 ### WebSocket
 
-A node whose firmware serves the WebSocket phone API answers at `/api/v1/ws`. Released firmware does not serve it yet. Enter its address as a URL, such as `ws://192.168.1.50` or `wss://meshtastic.local:9443`. The path defaults to `/api/v1/ws`, and the port goes in the URL, so the port field is not used. Nodes use a self-signed certificate that the app doesn't trust, so on Android and desktop connect with `ws://`.
+Ένας κόμβος του οποίου το υλικολογισμικό εξυπηρετεί το API WebSocket για τηλέφωνα απαντά στο `/api/v1/ws`. Το κυκλοφορημένο υλικολογισμικό δεν το εξυπηρετεί ακόμη. Εισάγετε τη διεύθυνσή του ως URL, για παράδειγμα `ws://192.168.1.50` ή `wss://meshtastic.local:9443`. Η διαδρομή είναι προεπιλεγμένα `/api/v1/ws`, και η θύρα μπαίνει στο URL, γι' αυτό το πεδίο θύρας δεν χρησιμοποιείται. Οι κόμβοι χρησιμοποιούν αυτο-υπογεγραμμένο πιστοποιητικό που η εφαρμογή δεν εμπιστεύεται, οπότε στο Android και στον υπολογιστή συνδεθείτε με `ws://`.
 
-If the node has nothing at `/api/v1/ws`, the app says its firmware doesn't support WebSocket connections yet and to update the firmware or connect over TCP. If it refuses the connection for another reason, or the address has a different path, the app says to check that the path is `/api/v1/ws` and that the node's firmware has the WebSocket API. The app refuses a WebSocket address on port `4403`, the node's TCP API, and one whose scheme doesn't fit the port: `ws://` on `443` or `9443`, the ports firmware serves TLS on. Addresses that differ only in the letter case of the scheme or host, or in a default port (`80` for `ws://`, `443` for `wss://`) are the same device.
+Αν ο κόμβος δεν έχει τίποτα στο `/api/v1/ws`, η εφαρμογή λέει ότι το υλικολογισμικό του δεν υποστηρίζει ακόμη συνδέσεις WebSocket και ότι πρέπει να ενημερώσετε το υλικολογισμικό ή να συνδεθείτε μέσω TCP. Αν αρνείται τη σύνδεση για άλλον λόγο, ή η διεύθυνση έχει άλλη διαδρομή, η εφαρμογή λέει να ελέγξετε ότι η διαδρομή είναι `/api/v1/ws` και ότι το υλικολογισμικό του κόμβου έχει το API WebSocket. Η εφαρμογή απορρίπτει διεύθυνση WebSocket στη θύρα `4403`, το API TCP του κόμβου, και μια διεύθυνση της οποίας το σχήμα δεν ταιριάζει με τη θύρα: `ws://` στη `443` ή στη `9443`, τις θύρες στις οποίες το υλικολογισμικό εξυπηρετεί TLS. Διευθύνσεις που διαφέρουν μόνο στα πεζά/κεφαλαία του σχήματος ή του υπολογιστή, ή σε προεπιλεγμένη θύρα (`80` για `ws://`, `443` για `wss://`), είναι η ίδια συσκευή.
 
-Network discovery uses mDNS, which only works when both your phone and the node are on the same subnet. If the phone is not on Wi-Fi at all, the app warns that a network scan may find nothing. On Android 17 and newer, the app needs the **Local network permission** to reach a node on your own Wi-Fi at all, not only to discover it, so typing the address by hand does not work around a denied permission. Grant it from the card on the Network pane, or from the **Permissions** section of **Settings**. A node on a public address, or one reached over a VPN, needs no permission.
+Η ανακάλυψη δικτύου χρησιμοποιεί mDNS, που λειτουργεί μόνο όταν τόσο το τηλέφωνό σας όσο και ο κόμβος βρίσκονται στο ίδιο υποδίκτυο. Αν το τηλέφωνο δεν είναι καθόλου στο Wi-Fi, η εφαρμογή προειδοποιεί ότι μια αναζήτηση δικτύου μπορεί να μη βρει τίποτα. Στο Android 17 και νεότερο, η εφαρμογή χρειάζεται την **άδεια τοπικού δικτύου** για να φτάσει σε κόμβο στο δικό σας Wi-Fi, όχι μόνο για να τον εντοπίσει, οπότε η χειροκίνητη πληκτρολόγηση της διεύθυνσης δεν παρακάμπτει μια απορριφθείσα άδεια. Δώστε την από την κάρτα στο τμήμα Δίκτυο ή από την ενότητα **Άδειες** των **Ρυθμίσεων**. Ένας κόμβος σε δημόσια διεύθυνση, ή που φτάνετε μέσω VPN, δεν χρειάζεται άδεια.
 
-### When to Use TCP
+### Πότε να χρησιμοποιήσετε TCP
 
-- Node is on the same local network
-- Testing with a simulated node
-- Environments where Bluetooth has interference issues
+- Ο κόμβος βρίσκεται στο ίδιο τοπικό δίκτυο
+- Δοκιμή με προσομοιωμένο κόμβο
+- Περιβάλλοντα όπου το Bluetooth έχει προβλήματα παρεμβολών
 
-### Wi-Fi Provisioning for mPWRD-OS
+### Ρύθμιση Wi-Fi για mPWRD-OS
 
-**Settings → Wi-Fi Provisioning for mPWRD-OS** is a separate, narrower tool. It sends Wi-Fi credentials over Bluetooth to **mPWRD-OS** devices only, using their own protocol. It does not configure Wi-Fi on an ordinary MT_SW node. It is available on Android, desktop and web.
+Η **Ρυθμίσεις → Ρύθμιση Wi-Fi για mPWRD-OS** είναι ξεχωριστό, πιο στενό εργαλείο. Στέλνει διαπιστευτήρια Wi-Fi μέσω Bluetooth μόνο σε συσκευές **mPWRD-OS**, με το δικό τους πρωτόκολλο. Δεν ρυθμίζει Wi-Fi σε συνηθισμένο κόμβο του mesh. Είναι διαθέσιμο σε Android, υπολογιστή και web.
 
-1. Open the screen and wait while the app searches over Bluetooth, then tap your device in the list. Each row shows the device's name and signal strength, and its Bluetooth address where the platform reports one (Android, and desktop on Linux). On macOS, iOS and in the browser the platform hides the address, so choose by name. Tap **Scan again** if the device is not listed. In a browser, **Choose device** opens the browser's own list.
-2. A link that names a device by address shows that address and **Connect** and **Cancel** buttons first. Compare the address with the one on the device, then tap **Connect**. Where the platform does not report addresses, the link can't be used: the screen says so and you choose the device yourself.
-3. Tap **Scan for networks**, then pick a network from **Available networks**, or turn on **Hidden network** and type the name into **Network name (SSID)**.
-4. Enter the **Password** and tap **Apply**.
-When the device joins the network, the screen shows **Device Connected** with its **IP Address** (**IP unavailable** when it didn't report one), and a **Complete Device Setup** card with the default sign-in and an **Open SSH Client** button. Sign in over SSH to change the default username and password.
+1. Ανοίξτε την οθόνη και περιμένετε όσο η εφαρμογή αναζητά μέσω Bluetooth, και μετά πατήστε τη συσκευή σας στη λίστα. Κάθε γραμμή δείχνει το όνομα της συσκευής και την ισχύ του σήματος, καθώς και τη διεύθυνση Bluetooth της όπου την αναφέρει η πλατφόρμα (Android, και υπολογιστής σε Linux). Σε macOS, iOS και στο πρόγραμμα περιήγησης η πλατφόρμα κρύβει τη διεύθυνση, οπότε επιλέξτε με το όνομα. Πατήστε **Νέα αναζήτηση** αν η συσκευή δεν εμφανίζεται. Σε πρόγραμμα περιήγησης, το **Επιλογή συσκευής** ανοίγει τη δική του λίστα του προγράμματος περιήγησης.
+2. Ένας σύνδεσμος που ονομάζει συσκευή με διεύθυνση δείχνει πρώτα αυτή τη διεύθυνση και τα κουμπιά **Σύνδεση** και **Ακύρωση**. Συγκρίνετε τη διεύθυνση με εκείνη στη συσκευή, και μετά πατήστε **Σύνδεση**. Όπου η πλατφόρμα δεν αναφέρει διευθύνσεις, ο σύνδεσμος δεν μπορεί να χρησιμοποιηθεί: η οθόνη το λέει και επιλέγετε εσείς τη συσκευή.
+3. Πατήστε **Αναζήτηση δικτύων**, και μετά επιλέξτε ένα δίκτυο από τα **Διαθέσιμα δίκτυα**, ή ενεργοποιήστε το **Κρυφό δίκτυο** και πληκτρολογήστε το όνομα στο **Όνομα δικτύου (SSID)**.
+4. Εισαγάγετε τον **Κωδικό πρόσβασης** και πατήστε **Εφαρμογή**.
+Όταν η συσκευή συνδεθεί στο δίκτυο, η οθόνη δείχνει **Η συσκευή συνδέθηκε** με τη **διεύθυνση IP** της (**Η διεύθυνση IP δεν είναι διαθέσιμη** όταν δεν την ανέφερε), και μια κάρτα **Ολοκλήρωση ρύθμισης συσκευής** με την προεπιλεγμένη σύνδεση και ένα κουμπί **Άνοιγμα πελάτη SSH**. Συνδεθείτε μέσω SSH για να αλλάξετε το προεπιλεγμένο όνομα χρήστη και κωδικό πρόσβασης.
 
-If the scan reports **No networks found** or fails outright, move the phone closer to the device and scan again. If **Failed to apply Wi-Fi configuration** comes back, check the password and try again.
+Αν η αναζήτηση αναφέρει **Δεν βρέθηκαν δίκτυα** ή αποτύχει εντελώς, πλησιάστε το τηλέφωνο στη συσκευή και αναζητήστε ξανά. Αν εμφανιστεί **Η εφαρμογή ρύθμισης Wi-Fi απέτυχε**, ελέγξτε τον κωδικό πρόσβασης και δοκιμάστε ξανά.
 
-## After Your First Connection
+## Μετά την πρώτη σύνδεση
 
-Being connected is not the same as being able to transmit.
+Το να είστε συνδεδεμένοι δεν σημαίνει ότι μπορείτε να εκπέμπετε.
 
-A node leaves the factory with no LoRa region set, and it does not transmit until you set one. The first time you connect such a node, the app opens a guided setup, and the **Connect** tab shows a **Set your region** card that reopens it. The setup opens on an introduction (**Next**, or **Not now** to leave) and takes you through four choices before a summary:
+Ένας κόμβος φεύγει από το εργοστάσιο χωρίς ορισμένη περιοχή LoRa, και δεν εκπέμπει μέχρι να ορίσετε μία. Την πρώτη φορά που συνδέετε έναν τέτοιο κόμβο, η εφαρμογή ανοίγει μια καθοδηγούμενη ρύθμιση, και η καρτέλα **Σύνδεση** δείχνει μια κάρτα **Ορίστε την περιοχή σας** που την ανοίγει ξανά. Η ρύθμιση ανοίγει με μια εισαγωγή (**Επόμενο**, ή **Όχι τώρα** για έξοδο) και σας οδηγεί σε τέσσερις επιλογές πριν από μια σύνοψη:
 
-1. **Region.** Search the list for the region you are in. The app suggests the one that matches your language and region settings; confirm it or pick another. **Next** stays unavailable until a region is chosen.
-2. **Preset.** The modem preset sets the range and speed of the mesh, and everyone on a mesh uses the same one. **Save** writes the region and the preset together. On firmware older than 2.8 the node restarts after saving, and the setup continues once it reconnects.
-3. **Name.** Enter the names other people see in their node lists and on their maps. On firmware that offers it, the page also has a **Status Message**. **Save** writes the names, and **Skip** moves on without saving. Licensed operators skip this page.
-4. **Nearby meshes.** On a node with the [Mesh Beacon](discovery#mesh-beacon) module, turn on **Listen for beacons** to keep invitations from nearby meshes, then tap **Join** or **Add channel** on one you have heard.
+1. **Περιοχή.** Αναζητήστε στη λίστα την περιοχή όπου βρίσκεστε. Η εφαρμογή προτείνει αυτή που ταιριάζει με τις ρυθμίσεις γλώσσας και περιοχής σας· επιβεβαιώστε την ή επιλέξτε άλλη. Το **Επόμενο** παραμένει μη διαθέσιμο μέχρι να επιλεγεί περιοχή.
+2. **Προεπιλογή.** Η προεπιλογή του modem ορίζει την εμβέλεια και την ταχύτητα του mesh, και όλοι στο mesh χρησιμοποιούν την ίδια. Το **Αποθήκευση** γράφει μαζί την περιοχή και την προεπιλογή. Σε υλικολογισμικό παλαιότερο από το 2.8 ο κόμβος επανεκκινείται μετά την αποθήκευση, και η ρύθμιση συνεχίζεται μόλις συνδεθεί ξανά.
+3. **Όνομα.** Εισαγάγετε τα ονόματα που βλέπουν οι άλλοι στις λίστες κόμβων και στους χάρτες τους. Στο υλικολογισμικό που το προσφέρει, η σελίδα έχει και **Μήνυμα κατάστασης**. Το **Αποθήκευση** γράφει τα ονόματα, και το **Παράλειψη** προχωρά χωρίς αποθήκευση. Οι αδειοδοτημένοι χειριστές παραλείπουν αυτή τη σελίδα.
+4. **Κοντινά mesh.** Σε κόμβο με τη λειτουργική μονάδα [Φάρος Mesh](discovery#mesh-beacon), ενεργοποιήστε το **Άκουσμα φάρων** για να λαμβάνετε προσκλήσεις από κοντινά mesh, και μετά πατήστε **Συμμετοχή** ή **Προσθήκη καναλιού** σε εκείνο που έχετε ακούσει.
 
-The setup writes only to the node you are connected to, and only while that connection holds. If you close the setup, the app doesn't open it for that node again on its own. Once the region is set, the card reads **Edit radio settings**. The **Settings** screen has a row for your own node that reads **Set up radio** until the region is set and **Edit radio settings** after.
+Η ρύθμιση γράφει μόνο στον κόμβο στον οποίο είστε συνδεδεμένοι, και μόνο όσο η σύνδεση διαρκεί. Αν κλείσετε τη ρύθμιση, η εφαρμογή δεν την ανοίγει ξανά για αυτόν τον κόμβο μόνη της. Μόλις οριστεί η περιοχή, η κάρτα δεν εμφανίζεται πια. Η οθόνη **Ρυθμίσεις** έχει γραμμή για τον δικό σας κόμβο που γράφει **Ρύθμιση συσκευής** μέχρι να οριστεί η περιοχή, και **Επεξεργασία ρυθμίσεων συσκευής** μετά.
 
-Once the region is set, the tab also warns you if the node is receive-only: a **Transmit is disabled** card, reading "This device can receive but will not send anything over LoRa." Tap it to open the LoRa screen and turn **Transmit Enabled** back on. An unset region already stops the node transmitting, so the app names that first and holds the transmit card back until you have set a region.
+Μόλις οριστεί η περιοχή, η καρτέλα σας προειδοποιεί επίσης αν ο κόμβος είναι μόνο για λήψη: μια κάρτα **Η μετάδοση είναι απενεργοποιημένη**, με το κείμενο «Αυτή η συσκευή μπορεί να λαμβάνει, αλλά δεν θα στείλει τίποτα μέσω LoRa.» Πατήστε την για να ανοίξετε την οθόνη LoRa και να ενεργοποιήσετε ξανά το **Μετάδοση ενεργοποιημένη**. Μια μη ορισμένη περιοχή σταματά ήδη την εκπομπή του κόμβου, οπότε η εφαρμογή το λέει πρώτο και κρατά πίσω την κάρτα μετάδοσης μέχρι να ορίσετε περιοχή.
 
-These cards appear only for the node you are connected to when it is not in managed mode and its settings are writable.
+Αυτές οι κάρτες εμφανίζονται μόνο για τον κόμβο στον οποίο είστε συνδεδεμένοι, όταν δεν είναι σε διαχειριζόμενη λειτουργία και οι ρυθμίσεις του είναι εγγράψιμες.
 
-For more information, see [Settings — Radio & User](settings-radio-user#lora-config).
+Για περισσότερες πληροφορίες, δείτε [Ρυθμίσεις — Συσκευή και χρήστης](settings-radio-user#lora-config).
 
-### Transparent mode
+### Διαφανής λειτουργία
 
-A node in transparent mode is the radio for another program, such as meshtasticd. It passes raw LoRa frames to that program and does nothing else, so messaging, positions, node updates and remote admin do not work from the app.
+Ένας κόμβος σε διαφανή λειτουργία είναι η συσκευή για άλλο πρόγραμμα, όπως το meshtasticd. Προωθεί ακατέργαστα πλαίσια LoRa σε εκείνο το πρόγραμμα και δεν κάνει τίποτα άλλο, οπότε η ανταλλαγή μηνυμάτων, οι θέσεις, οι ενημερώσεις κόμβων και η απομακρυσμένη διαχείριση δεν λειτουργούν από την εφαρμογή.
 
-When you connect to a node that has transparent mode on, the app shows a notice with two choices:
+Όταν συνδέεστε σε κόμβο με ενεργή τη διαφανή λειτουργία, η εφαρμογή δείχνει ειδοποίηση με δύο επιλογές:
 
-- **Turn off** clears transparent mode and leaves every other LoRa setting as it was. This stops any host that is using the node as its radio. The app reports success once the node confirms the setting is off. If the node still reports it on, or does not answer, the notice says so and offers **Retry**.
-- **Leave on** closes the notice. A **Transparent mode is on** card stays on the **Connections** tab for the rest of the connection; tap it to open the notice again. The notice also returns the next time you connect to the node.
+- **Απενεργοποίηση** καθαρίζει τη διαφανή λειτουργία και αφήνει ανέπαφες όλες τις άλλες ρυθμίσεις LoRa. Αυτό σταματά κάθε πρόγραμμα που χρησιμοποιεί τον κόμβο ως συσκευή του. Η εφαρμογή αναφέρει επιτυχία μόλις ο κόμβος επιβεβαιώσει ότι η ρύθμιση είναι κλειστή. Αν ο κόμβος εξακολουθεί να τη δείχνει ενεργή, ή δεν απαντά, η ειδοποίηση το λέει και προσφέρει **Νέα προσπάθεια**.
+- **Διατήρηση ενεργής** κλείνει την ειδοποίηση. Μια κάρτα **Η διαφανής λειτουργία είναι ενεργή** μένει στην καρτέλα **Συνδέσεις** για όλη τη διάρκεια της σύνδεσης· πατήστε την για να ανοίξετε ξανά την ειδοποίηση. Η ειδοποίηση εμφανίζεται ξανά την επόμενη φορά που θα συνδεθείτε στον κόμβο.
 
-While transparent mode is on, the message composer is replaced by a line saying that sending is off, and a resend or a reaction is refused with the same reason. A reply typed into a message notification is refused too, and a notification says why.
+Όσο η διαφανής λειτουργία είναι ενεργή, ο συντάκτης μηνυμάτων αντικαθίσταται από μια γραμμή που λέει ότι η αποστολή είναι απενεργοποιημένη, και η επαναποστολή ή μια αντίδραση απορρίπτεται για τον ίδιο λόγο. Μια απάντηση που πληκτρολογείτε σε ειδοποίηση μηνύματος επίσης απορρίπτεται, και η ειδοποίηση λέει γιατί.
 
-You can also change the setting on **Settings → LoRa**, on the **Advanced** card, for the node you are connected to. Turning it off there is confirmed the same way: the notice reads the setting back and reports the result. Turning it on is confirmed too: the save finishes once the node reports transparent mode on. Firmware that does not support transparent mode ignores the setting, and the save then says so.
+Μπορείτε επίσης να αλλάξετε τη ρύθμιση στις **Ρυθμίσεις → LoRa**, στην κάρτα **Για προχωρημένους**, για τον κόμβο στον οποίο είστε συνδεδεμένοι. Η απενεργοποίηση εκεί επιβεβαιώνεται με τον ίδιο τρόπο: η ειδοποίηση διαβάζει ξανά τη ρύθμιση και αναφέρει το αποτέλεσμα. Η ενεργοποίηση επιβεβαιώνεται επίσης: η αποθήκευση ολοκληρώνεται μόλις ο κόμβος αναφέρει ότι η διαφανής λειτουργία είναι ενεργή. Υλικολογισμικό που δεν υποστηρίζει τη διαφανή λειτουργία αγνοεί τη ρύθμιση, και η αποθήκευση το λέει.
 
-## Live Update
+## Προσαρμοστικές ειδοποιήσεις
 
-On Android 16 and newer, the **Connect** tab has a **Live Update** row while you are connected. It puts one thing you choose in the status bar and in the MT_SW notification in the notification shade; nothing changes inside the app:
+Στο Android 16 και νεότερο, οι **Ρυθμίσεις** έχουν γραμμή **Προσαρμοστικές ειδοποιήσεις** ακριβώς πάνω από την ενότητα πληροφοριών (δίπλα στη διαχείριση ειδοποιήσεων της εφαρμογής). Βάζει στην επάνω γραμμή και στην ειδοποίηση υπηρεσίας ένα πράγμα που επιλέγετε:
 
-- **Mesh status:** the connection, how many nodes are online, your unread messages and your node's battery. The status bar shows the nodes online, such as `5/12`.
-- **Track a node:** one node's battery, signal, when it was last heard, its hops and its distance from your node. The status bar shows its battery, or how long ago it was heard when it reports no battery. Pick the node from a list with favorites first, then the most recently heard, or search it by name.
+- **Κατάσταση mesh:** όλα όσα αφορούν τον κόμβο σας — τη σύνδεση, πόσοι κόμβοι είναι online, τα αδιάβαστα μηνύματα, την μπαταρία, τον χρόνο λειτουργίας, τη φόρτωση καναλιού και τον χρόνο εκπομπής, την κίνηση (εστάλησαν, ελήφθησαν, κακά, διπλότυπα, αναμεταδόθηκαν), το επίπεδο θορύβου και τη φόρτωση υλικού: επεξεργαστή (CPU), μνήμη RAM, flash, PSRAM και ισχύ σήματος Wi-Fi (ό,τι αναφέρει ο κόμβος). Η επάνω γραμμή δείχνει τους κόμβους online, για παράδειγμα `5/12`.
+- **Παρακολούθηση κόμβου:** η μπαταρία, το σήμα, ο ρόλος, η φόρτωση και ο χρόνος εκπομπής του επιλεγμένου κόμβου, η κίνηση και η φόρτωση επεξεργαστή και μνήμης (ό,τι έστειλε τελευταία ο κόμβος), πότε ακούστηκε τελευταία φορά, τα άλματά του και η απόστασή του από τον κόμβο σας. Η επάνω γραμμή δείχνει τη μπαταρία του, ή πόσο καιρό πριν ακούστηκε όταν δεν αναφέρει μπαταρία. Επιλέξτε τον κόμβο από λίστα με τα αγαπημένα πρώτα, μετά τον πιο πρόσφατα ακουσμένο, ή αναζητήστε τον με το όνομα.
 
-Tap the row to start one or switch to the other. Only one runs at a time, and it is off until you start it. On a node's details, **Track in Live Update** starts tracking that node directly.
+Πατήστε τη γραμμή για να ξεκινήσετε μία, να μεταβείτε στην άλλη, ή για να σταματήσετε. Τρέχει μόνο μία κάθε φορά, και είναι κλειστή μέχρι να την ξεκινήσετε. Στις λεπτομέρειες ενός κόμβου, το **Παρακολούθηση στις προσαρμοστικές ειδοποιήσεις** ξεκινά την παρακολούθηση αυτού του κόμβου απευθείας.
 
-While one runs, the row says what it shows and has a **Stop** button, and the notification itself has a **Stop Live Update** action. Either ends it and leaves the radio connected; the notification goes back to its usual connection state and mesh statistics.
+Όσο τρέχει μία, η γραμμή λέει τι δείχνει και έχει κουμπί **Διακοπή**, και η ίδια η ειδοποίηση υπηρεσίας έχει την ενέργεια **Διακοπή προσαρμοστικών ειδοποιήσεων**. Οποιοδήποτε από τα δύο τη σταματά και αφήνει τη συσκευή συνδεδεμένη· η ειδοποίηση επιστρέφει στη συνηθισμένη κατάσταση σύνδεσης και στα στατιστικά mesh.
 
-A dropped link keeps it running and shows the connection state until the node is back. Disconnecting, switching nodes, or deleting or ignoring the tracked node stops it. If the row says Live Updates are turned off for MT_SW, Android shows it as an ordinary notification until you allow them in system settings.
+Μια διακοπή σύνδεσης την αφήνει να τρέχει και δείχνει την κατάσταση σύνδεσης μέχρι να επιστρέψει ο κόμβος. Η αποσύνδεση, η αλλαγή κόμβου, ή η διαγραφή ή αγνόηση του κόμβου που παρακολουθείται, τη σταματά. Αν η γραμμή λέει ότι οι προσαρμοστικές ειδοποιήσεις είναι απενεργοποιημένες για την εφαρμογή, το Android την εμφανίζει ως συνηθισμένη ειδοποίηση μέχρι να τις επιτρέψετε στις ρυθμίσεις του συστήματος.
 
-## Reconnection Behavior
+## Συμπεριφορά επανασύνδεσης
 
-The app reconnects to the last selected node on startup. You can switch transports from the **Connect** tab at any time.
+Η εφαρμογή συνδέεται ξανά με τον τελευταίο επιλεγμένο κόμβο κατά την εκκίνηση. Μπορείτε να αλλάξετε μεταφορά από την καρτέλα **Σύνδεση** όποτε θέλετε.
 
-A node serves one WebSocket connection at a time. When another app takes it ("Another app took this radio's WebSocket connection"), or the node closes it over a message that was too large, the app does not reconnect on its own, even when the network comes back. Connect again from the **Connect** tab to take it back.
+Ένας κόμβος εξυπηρετεί μία σύνδεση WebSocket τη φορά. Όταν μια άλλη εφαρμογή την πάρει («Μια άλλη εφαρμογή πήρε τη σύνδεση WebSocket αυτής της συσκευής»), ή ο κόμβος την κλείσει λόγω μηνύματος που ήταν πολύ μεγάλο, η εφαρμογή δεν συνδέεται ξανά μόνη της, ακόμη και όταν επιστρέψει το δίκτυο. Συνδεθείτε ξανά από την καρτέλα **Σύνδεση** για να την πάρετε πίσω.
 
-To disconnect, tap the disconnect button on the **Connect** tab:
+Για να αποσυνδεθείτε, πατήστε το κουμπί αποσύνδεσης στην καρτέλα **Σύνδεση**:
 
-![Disconnect from the node](../../assets/screenshots/connections_disconnect.png)
+![Αποσύνδεση από τον κόμβο](../../assets/screenshots/connections_disconnect.png)
 
-## Quick Settings Tile
+## Πλακίδιο γρήγορων ρυθμίσεων
 
-On Android you can add a **MT_SW** tile to Quick Settings: pull down the notification shade, tap the edit (pencil) button, and drag the tile into place.
+Στο Android μπορείτε να προσθέσετε ένα πλακίδιο **MT_SW_APP** στις Γρήγορες ρυθμίσεις: τραβήξτε προς τα κάτω τη σκιά ειδοποιήσεων, πατήστε το κουμπί επεξεργασίας (μολύβι) και σύρετε το πλακίδιο στη θέση του.
 
-- **Connected** - the tile is on and shows your node's short name. Tap it to disconnect, the same as the disconnect button on the **Connect** tab.
-- **Connecting** - the tile is on and reads "Connecting". Tap it to cancel.
-- **Disconnected** or **Device sleeping** - the tile is off. Tap it to reconnect to the node you last selected.
-- **No device selected** - tap the tile to open the **Connect** tab and pick a node.
+- **Συνδεδεμένο** — το πλακίδιο είναι ενεργό και δείχνει το σύντομο όνομα του κόμβου σας. Πατήστε το για αποσύνδεση, το ίδιο με το κουμπί αποσύνδεσης στην καρτέλα **Σύνδεση**.
+- **Σύνδεση σε εξέλιξη** — το πλακίδιο είναι ενεργό και γράφει «Σύνδεση». Πατήστε το για ακύρωση.
+- **Αποσυνδεδεμένο** ή **Η συσκευή κοιμάται** — το πλακίδιο είναι ανενεργό. Πατήστε το για επανασύνδεση με τον κόμβο που επιλέξατε τελευταία.
+- **Δεν έχει επιλεγεί συσκευή** — πατήστε το πλακίδιο για να ανοίξετε την καρτέλα **Σύνδεση** και να επιλέξετε κόμβο.
 
-Disconnecting forgets the selected node, so after a disconnect the tile opens the **Connect** tab. If Android does not let the app reconnect in the background, the tile opens the app instead and the connection starts from there. On a locked phone the tile asks you to unlock first.
+Η αποσύνδεση ξεχνά τον επιλεγμένο κόμβο, οπότε μετά από αποσύνδεση το πλακίδιο ανοίγει την καρτέλα **Σύνδεση**. Αν το Android δεν επιτρέπει στην εφαρμογή να συνδεθεί ξανά στο παρασκήνιο, το πλακίδιο ανοίγει την εφαρμογή και η σύνδεση ξεκινά από εκεί. Σε κλειδωμένο τηλέφωνο, το πλακίδιο ζητά πρώτα να ξεκλειδώσετε.
 
-## Desktop Connections
+## Συνδέσεις στον υπολογιστή
 
-On Desktop (Linux/macOS/Windows), the app supports:
+Στον υπολογιστή (Linux/macOS/Windows), η εφαρμογή υποστηρίζει:
+- **Bluetooth (BLE)** — μέσω της βιβλιοθήκης Kable· λειτουργεί σε macOS, Linux και Windows
+- **Σειριακή σύνδεση USB** — η κύρια ενσύρματη μέθοδος σύνδεσης
+- **TCP/IP** — για κόμβους συνδεδεμένους στο δίκτυο, ή [WebSocket](#websocket) με διεύθυνση `ws://`
 
-- **Bluetooth (BLE)** — via the Kable library; works on macOS, Linux, and Windows
-- **USB Serial** — primary wired connection method
-- **TCP/IP** — for network-connected nodes, or [WebSocket](#websocket) with a `ws://` URL
+Δείτε την [εφαρμογή για υπολογιστή](desktop) για λεπτομέρειες ανά πλατφόρμα και συντομεύσεις πληκτρολογίου.
 
-See [Desktop App](desktop) for platform-specific details and keyboard shortcuts.
+## Συνδέσεις στο web
 
-## Web Connections
+Η εφαρμογή web φτάνει σε συσκευή μέσω των δικών του APIs του προγράμματος περιήγησης για Bluetooth και σειριακή σύνδεση, και μέσω [WebSocket](#websocket) στο δίκτυο, οπότε το τι προσφέρει εξαρτάται από το πρόγραμμα περιήγησης:
 
-The web app reaches a radio through the browser's own Bluetooth and serial APIs, and over [WebSocket](#websocket) on the network, so what it offers depends on the browser:
+| Μεταφορά | Λειτουργεί σε |
+|---|---|
+| Bluetooth | Chrome, Edge και Opera σε Windows, macOS, ChromeOS και Android. Το Chrome σε Linux χρειάζεται το `chrome://flags/#enable-experimental-web-platform-features`. |
+| Σειριακή USB | Chrome, Edge και Opera σε υπολογιστή. |
+| Δίκτυο | Κάθε πρόγραμμα περιήγησης, σε κόμβο που εξυπηρετεί το API WebSocket για τηλέφωνα. Ένα πρόγραμμα περιήγησης δεν μπορεί να ανοίξει τη σύνδεση TCP στη θύρα `4403`. |
 
-| Transport  | Works in                                                                                                                                                                           |
-| ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Bluetooth  | Chrome, Edge and Opera on Windows, macOS, ChromeOS and Android. Chrome on Linux needs `chrome://flags/#enable-experimental-web-platform-features`. |
-| USB serial | Chrome, Edge and Opera on a computer.                                                                                                                              |
-| Δίκτυο     | Every browser, to a node that serves the WebSocket phone API. A browser cannot open the TCP connection on port `4403`.                             |
+Ο επιλογέας δείχνει μόνο τις μεταφορές που έχει αυτό το πρόγραμμα περιήγησης, και μια κάρτα λέει τι λείπει και ποια προγράμματα περιήγησης το έχουν. Το Firefox και το Safari δεν έχουν ούτε Bluetooth ούτε σειριακή σύνδεση, οπότε προσφέρουν μόνο **Δίκτυο**.
 
-The selector shows only the transports this browser has, and a card names what is missing and which browsers have it. Firefox and Safari have neither Bluetooth nor serial, so they offer only **Network**.
+- **Bluetooth:** Το **Αναζήτηση συσκευών Bluetooth** ανοίγει την επιλογή συσκευής του προγράμματος περιήγησης. Η επιλογή ενός κόμβου εκεί είναι η επιλογή, και η εφαρμογή συνδέεται αμέσως. Ένας κόμβος που χρειάζεται σύζευξη κάνει το σύστημα να ζητήσει το PIN του, αυτό της οθόνης του κόμβου ή το σταθερό του PIN.
+- **Σειριακή USB:** Το πρόγραμμα περιήγησης εμφανίζει μόνο τις θύρες που έχετε επιτρέψει σε αυτόν τον ιστότοπο, οπότε ένας συνδεδεμένος κόμβος δεν εμφανίζεται μόνος του. Το **Προσθήκη σειριακής συσκευής…** ανοίγει την επιλογή θύρας του προγράμματος περιήγησης, φιλτραρισμένη στα τσιπ και τις πλακέτες USB σειριακής σύνδεσης που χρησιμοποιούν οι κόμβοι του mesh, και συνδέεται στη θύρα που επιλέγετε. Το **Εμφάνιση όλων των σειριακών θυρών…** την ανοίγει χωρίς φίλτρο. Μια γνωστή πλακέτα εμφανίζεται με το όνομά της, όπως RAK4631, και οι άλλες θύρες με το τσιπ ή το αναγνωριστικό USB τους.
+- **Δίκτυο:** Το **Προσθήκη συσκευής χειροκίνητα…** δέχεται διεύθυνση `ws://` ή `wss://`, ή ένα απλό όνομα υπολογιστή. Ένα απλό όνομα σε θύρα `443` ή `9443`, τις θύρες στις οποίες το υλικολογισμικό εξυπηρετεί TLS, συνδέεται με `wss://`, και στη θύρα `80` με `ws://`· σε οποιαδήποτε άλλη θύρα χρησιμοποιεί `wss://` όταν η σελίδα άνοιξε μέσω `https://` και αλλιώς `ws://`. Στο meshtasticd χρησιμοποιήστε τη θύρα `9443`: το απλό `HTTPPort` ακούει μόνο στον ίδιο τον κόμβο, εκτός αν έχει οριστεί το `HTTPBindAll`. Μια διεύθυνση IPv6 μπαίνει σε αγκύλες, όπως `[fd00::1]`. Δεν υπάρχει αναζήτηση δικτύου σε πρόγραμμα περιήγησης. Μια διεύθυνση `wss://` χρειάζεται πρώτα το πιστοποιητικό του κόμβου αποδεκτό: ανοίξτε σε καρτέλα το `https://` και τη διεύθυνση και τη θύρα του κόμβου, όπως `https://192.168.1.50:9443`, και αποδεχτείτε την προειδοποίηση. Το Chrome ζητά άδεια πρόσβασης στο τοπικό δίκτυο την πρώτη φορά που μια σελίδα ανοιγμένη μέσω `https://` φτάνει σε κόμβο· ορισμένα προγράμματα περιήγησης μπλοκάρουν διεύθυνση `ws://` από τέτοια σελίδα, οπότε εκεί χρησιμοποιήστε `wss://`. Ένα πρόγραμμα περιήγησης δεν λέει στη σελίδα γιατί απέτυχε ένα WebSocket, οπότε το μήνυμα της εφαρμογής αναφέρει τι να ελέγξετε για τη διεύθυνση που δοκίμασε.
 
-- **Bluetooth:** **Scan for Bluetooth devices** opens the browser's device chooser. Picking a node there is the selection, and the app connects at once. A node that needs pairing makes the system ask for its PIN, the one on the node's screen or its fixed PIN.
-- **USB serial:** the browser lists only the ports you have allowed this site to use, so a plugged-in node does not appear on its own. **Add serial device…** opens the browser's port chooser, filtered to the USB serial chips and boards MT_SW nodes use, and connects to the port you pick. **Show all serial ports…** opens it unfiltered. A known board shows by name, such as RAK4631, and other ports by their chip or USB ID.
-- **Network:** **Add device manually…** takes a `ws://` or `wss://` URL, or a bare host. A bare host on port `443` or `9443`, the ports firmware serves TLS on, connects with `wss://`, and on port `80` with `ws://`; on any other port it uses `wss://` when the page itself was opened over `https://` and `ws://` otherwise. On meshtasticd use port `9443`: its plain `HTTPPort` listens only on the node itself unless `HTTPBindAll` is set. An IPv6 address goes in brackets, such as `[fd00::1]`. There is no network scan in a browser. A `wss://` address needs the node's certificate accepted first: open `https://` and the node's address and port in a tab, such as `https://192.168.1.50:9443`, and accept the warning. Chrome asks to allow local network access the first time a page opened over `https://` reaches a node; some browsers block a `ws://` address from such a page, so use `wss://` there. A browser does not tell the page why a WebSocket failed, so the app's message lists what to check for the address it tried.
+## Σχετικά θέματα
 
-## Related Topics
-
-- [Getting Started](onboarding) — first-launch setup and permissions
-- [Settings — Radio & User](settings-radio-user) — Bluetooth, region, and network configuration
-- [Messages & Channels](messages-and-channels) — send your first message once the node is connected
-- [Nodes](nodes) — see who else is on your mesh
-- [Desktop App](desktop) — desktop-specific connection details
-- [Supported devices](https://meshtastic.org/docs/hardware/devices) — full list of compatible nodes on meshtastic.org
+- [Αρχική ρύθμιση](onboarding) — ρύθμιση πρώτης εκκίνησης και άδειες
+- [Ρυθμίσεις — Συσκευή και χρήστης](settings-radio-user) — ρύθμιση Bluetooth, περιοχής και δικτύου
+- [Μηνύματα και κανάλια](messages-and-channels) — στείλτε το πρώτο σας μήνυμα όταν ο κόμβος είναι συνδεδεμένος
+- [Κόμβοι](nodes) — δείτε ποιοι άλλοι βρίσκονται στο mesh σας
+- [Εφαρμογή για υπολογιστή](desktop) — λεπτομέρειες σύνδεσης για υπολογιστή
+- [Υποστηριζόμενες συσκευές](https://meshtastic.org/docs/hardware/devices) — πλήρης λίστα συμβατών κόμβων στο meshtastic.org

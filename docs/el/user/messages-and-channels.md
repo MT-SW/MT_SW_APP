@@ -1,6 +1,6 @@
 ---
-title: Messages & Channels
-parent: User Guide
+title: Μηνύματα και κανάλια
+parent: Οδηγός χρήστη
 nav_order: 3
 last_updated: 2026-12-22
 description: Send and receive messages, manage channels, configure encryption, search conversations, and use quick chat, reactions, and message actions.
@@ -11,302 +11,305 @@ aliases:
   - conversations
 ---
 
-# Messages & Channels
+# Μηνύματα και κανάλια
 
-MT_SW supports two communication modes: **channel broadcasts** and **direct messages**.
+Το MT_SW υποστηρίζει δύο τρόπους επικοινωνίας: **εκπομπές σε κανάλι** και **άμεσα μηνύματα**.
 
 ## Κανάλια
 
-Channels are shared communication groups. All nodes configured with the same channel key can read and send messages on that channel.
+Τα κανάλια είναι κοινές ομάδες επικοινωνίας. Όλοι οι κόμβοι που έχουν ρυθμιστεί με το ίδιο κλειδί καναλιού μπορούν να διαβάζουν και να στέλνουν μηνύματα σε εκείνο το κανάλι.
 
-### Default Channel
+### Προεπιλεγμένο κανάλι
 
-Every MT_SW node comes with a default **LongFast** channel. It is encrypted with a well-known default key, so anyone running MT_SW on the same preset can read it.
+Κάθε κόμβος του mesh έρχεται με το προεπιλεγμένο κανάλι **LongFast**. Είναι κρυπτογραφημένο με ένα γνωστό προεπιλεγμένο κλειδί, οπότε όποιος βρίσκεται στην ίδια προεπιλογή μπορεί να το διαβάσει.
 
-### Channel Security
+### Ασφάλεια καναλιού
 
-Each channel carries a lock icon that shows how well it is protected. Tap the icon to see the same explanation inside the app.
+Κάθε κανάλι έχει εικονίδιο κλειδαριάς που δείχνει πόσο καλά προστατεύεται. Πατήστε το εικονίδιο για να δείτε την ίδια εξήγηση μέσα στην εφαρμογή.
 
-| Icon                               | What it means                                                                                                                                         |
-| ---------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Green closed lock                  | The channel is securely encrypted, with either a 128-bit or a 256-bit AES key.                                                        |
-| Yellow open lock                   | The channel is not securely encrypted — it uses no key at all, or a well-known one-byte key — and it does not carry precise location. |
-| Red open lock                      | Not securely encrypted, and the channel carries precise location data.                                                                |
-| Red open lock with a warning badge | Not securely encrypted, carrying precise location data, and uplinking that data to the internet over MQTT.                            |
+| Εικονίδιο | Τι σημαίνει |
+|------|---------------|
+| Πράσινη κλειστή κλειδαριά | Το κανάλι είναι ασφαλώς κρυπτογραφημένο, με κλειδί AES 128 ή 256 bit. |
+| Κίτρινη ανοιχτή κλειδαριά | Το κανάλι δεν είναι ασφαλώς κρυπτογραφημένο — δεν χρησιμοποιεί κανένα κλειδί, ή ένα γνωστό κλειδί ενός byte — και δεν μεταφέρει ακριβή τοποθεσία. |
+| Κόκκινη ανοιχτή κλειδαριά | Δεν είναι ασφαλώς κρυπτογραφημένο, και το κανάλι μεταφέρει δεδομένα ακριβούς τοποθεσίας. |
+| Κόκκινη ανοιχτή κλειδαριά με ένδειξη προειδοποίησης | Δεν είναι ασφαλώς κρυπτογραφημένο, μεταφέρει δεδομένα ακριβούς τοποθεσίας, και στέλνει αυτά τα δεδομένα στο internet μέσω MQTT. |
 
-Key length alone does not change the icon: a 128-bit key and a 256-bit key both show the green lock.
+Μόνο το μήκος του κλειδιού δεν αλλάζει το εικονίδιο: ένα κλειδί 128 bit και ένα 256 bit δείχνουν και τα δύο την πράσινη κλειδαριά.
 
-> 🔒 **Security:** Always configure a unique PSK for private communications. The default channel is intentionally open so new users can discover the mesh — but you should create a separate encrypted channel for anything sensitive.
+> 🔒 **Ασφάλεια:** Ρυθμίζετε πάντα ένα μοναδικό PSK για ιδιωτικές επικοινωνίες. Το προεπιλεγμένο κανάλι είναι σκόπιμα ανοιχτό, ώστε οι νέοι χρήστες να μπορούν να ανακαλύψουν το mesh — αλλά για οτιδήποτε ευαίσθητο πρέπει να φτιάξετε ξεχωριστό κρυπτογραφημένο κανάλι.
 
-### Adding a Channel
+### Προσθήκη καναλιού
 
-1. Connect to your node. The **Channels** row stays grayed out until the app has a connection — see [Connections](connections).
-2. Go to **Settings**, then tap **Channels** under **Configuration**.
-3. Tap the **+** button to add a channel. The editor opens on the new entry.
-4. Set the channel name and the **PSK**, and choose whether the channel uses MQTT uplink and downlink. Naming a new channel generates a fresh 256-bit key for you; the refresh icon beside **PSK** generates another one.
-5. Tap **Save** to close the editor. The change is still only on your phone.
-6. Tap **Send** at the bottom of the channel list to write the changes to the node. **Cancel**, or leaving the screen without tapping **Send**, throws them away.
-7. Optional: share the channels with the people who need access — see [Sharing and importing channels](#sharing-and-importing-channels).
+1. Συνδεθείτε στον κόμβο σας. Η γραμμή **Κανάλια** μένει γκριζαρισμένη μέχρι η εφαρμογή να έχει σύνδεση — δείτε [Συνδέσεις](connections).
+2. Μεταβείτε στις **Ρυθμίσεις**, και μετά πατήστε **Κανάλια** στην ενότητα **Ρύθμιση**.
+3. Πατήστε το κουμπί **+** για να προσθέσετε κανάλι. Ο επεξεργαστής ανοίγει στη νέα καταχώριση.
+4. Ορίστε το όνομα του καναλιού και το **PSK**, και επιλέξτε αν το κανάλι χρησιμοποιεί ανάντη και κατάντη MQTT. Όταν ονομάζετε ένα νέο κανάλι, δημιουργείται για εσάς ένα νέο κλειδί 256 bit· το εικονίδιο ανανέωσης δίπλα στο **PSK** δημιουργεί άλλο ένα.
+5. Πατήστε **Αποθήκευση** για να κλείσετε τον επεξεργαστή. Η αλλαγή βρίσκεται ακόμη μόνο στο τηλέφωνό σας.
+6. Πατήστε **Αποστολή** στο κάτω μέρος της λίστας καναλιών για να γραφτούν οι αλλαγές στον κόμβο. Το **Ακύρωση**, ή η έξοδος από την οθόνη χωρίς να πατήσετε **Αποστολή**, τις πετάει.
+7. Προαιρετικά: μοιραστείτε τα κανάλια με όσους χρειάζονται πρόσβαση — δείτε [Κοινοποίηση και εισαγωγή καναλιών](#sharing-and-importing-channels).
 
-Tapping an existing channel opens the same editor, where you can change the name, the PSK, MQTT uplink and downlink, and position precision. On a channel that is not securely encrypted, **Precise location** is disabled and the precision slider stops at 15 bits. On firmware 2.7.13 or newer the editor also has **Mute on radio**, for your own node and over remote admin. It silences the channel's buzzer, LED and screen alerts on the radio, and its notifications in every app connected to it, except a critical alert or a message that mentions you. A message with a bell character still sets off the radio's bell alerts, if those are on. On the **Messages** tab such a channel shows the mute icon, and its **Mute notifications** dialog says it is muted on the radio. A shared channel code never carries a mute, and an import keeps the mutes the app last read from your node. Every edit on this screen — adding, editing, deleting, or dragging a channel into a new order — waits on **Send** the same way.
+Πατώντας ένα υπάρχον κανάλι ανοίγει ο ίδιος επεξεργαστής, όπου μπορείτε να αλλάξετε το όνομα, το PSK, το ανάντη και κατάντη MQTT και την ακρίβεια θέσης. Σε κανάλι που δεν είναι ασφαλώς κρυπτογραφημένο, η **Ακριβής τοποθεσία** είναι απενεργοποιημένη και το ρυθμιστικό ακρίβειας σταματά στα 15 bit. Σε υλικολογισμικό 2.7.13 ή νεότερο, ο επεξεργαστής έχει επίσης **Σίγαση στη συσκευή**, για τον δικό σας κόμβο και μέσω απομακρυσμένης διαχείρισης. Σιγάζει τους βομβητές, τις λυχνίες και τις ειδοποιήσεις οθόνης του καναλιού στη συσκευή, και τις ειδοποιήσεις του σε κάθε εφαρμογή που είναι συνδεδεμένη σε αυτήν, εκτός από κρίσιμο συναγερμό ή μήνυμα που σας αναφέρει. Ένα μήνυμα με χαρακτήρα κουδουνιού εξακολουθεί να ενεργοποιεί τους συναγερμούς κουδουνιού της συσκευής, αν είναι ενεργοί. Στην καρτέλα **Μηνύματα** ένα τέτοιο κανάλι δείχνει το εικονίδιο σίγασης, και ο διάλογος **Σίγαση ειδοποιήσεων** λέει ότι είναι σιγασμένο στη συσκευή. Ένας κοινός κωδικός καναλιού δεν μεταφέρει ποτέ σίγαση, και μια εισαγωγή κρατά τις σιγάσεις που διάβασε τελευταία η εφαρμογή από τον κόμβο σας. Κάθε αλλαγή σε αυτή την οθόνη — προσθήκη, επεξεργασία, διαγραφή ή σύρσιμο καναλιού σε νέα σειρά — περιμένει το **Αποστολή** με τον ίδιο τρόπο.
 
-### Sharing and importing channels
+### Κοινοποίηση και εισαγωγή καναλιών
 
-On the **Channels** screen, tap **Share Channels** to show a QR code and a link for the channels on your node. On Android, sharing the link attaches the QR code as an image too. On desktop, **Save QR code** saves the code as a PNG, as it does in a browser that can't share text. Choose what the code does on the other person's node before you hand it out:
+Στην οθόνη **Κανάλια**, πατήστε **Κοινοποίηση καναλιών** για να δείτε έναν κωδικό QR και έναν σύνδεσμο για τα κανάλια του κόμβου σας. Στο Android, η κοινοποίηση του συνδέσμου επισυνάπτει και τον κωδικό QR ως εικόνα. Στον υπολογιστή, το **Αποθήκευση κωδικού QR** αποθηκεύει τον κωδικό ως PNG, όπως κάνει και σε πρόγραμμα περιήγησης που δεν μπορεί να μοιραστεί κείμενο. Επιλέξτε τι κάνει ο κωδικός στον κόμβο του άλλου ατόμου πριν τον δώσετε:
 
-- **Replace** overwrites every channel on their node with yours and applies your LoRa settings.
-- **Add** keeps their channels and LoRa settings and appends yours.
+- Το **Αντικατάσταση** γράφει πάνω από κάθε κανάλι στον κόμβο του και εφαρμόζει τις δικές σας ρυθμίσεις LoRa.
+- Το **Προσθήκη** κρατά τα κανάλια και τις ρυθμίσεις LoRa του και προσθέτει τα δικά σας.
 
-On an Android phone with Bluetooth, **Print label** in that dialog prints the code as a channel label on a Niimbot D110 or B1 label printer, the same way a [contact prints as a name tag](nodes#printing-a-name-tag). The label names the first channel, its region and preset, and says whether scanning it adds channels or replaces them. A set of channels whose QR code would be too dense to scan from the label is not printed; share fewer channels to print one.
+Σε τηλέφωνο Android με Bluetooth, το **Εκτύπωση ετικέτας** σε αυτόν τον διάλογο τυπώνει τον κωδικό ως ετικέτα καναλιού σε εκτυπωτή ετικετών Niimbot D110 ή B1, με τον ίδιο τρόπο που [τυπώνεται μια επαφή ως ετικέτα ονόματος](nodes#printing-a-name-tag). Η ετικέτα αναφέρει το πρώτο κανάλι, την περιοχή και την προεπιλογή του, και λέει αν η σάρωσή της προσθέτει κανάλια ή τα αντικαθιστά. Ένα σύνολο καναλιών του οποίου ο κωδικός QR θα ήταν πολύ πυκνός για σάρωση από την ετικέτα δεν τυπώνεται· μοιραστείτε λιγότερα κανάλια για να τυπώσετε.
 
-To take in someone else's channels, use the import button on the same screen: **Scan Shared Channels QR Code**, **Input Shared Channels URL**, or, on a phone with NFC, **Scan Shared Channels NFC**. The **Import channels** dialog lists the incoming channels. A code made with **Replace** opens with **Replace** selected, a code made with **Add** offers only **Add**, and the **Replace** and **Add** control only picks the mode: nothing changes on your node until you tap **Replace channels** or **Add channels**. A channel that forwards messages to or from MQTT, or shares your location, says so on its row.
+Για να πάρετε τα κανάλια κάποιου άλλου, χρησιμοποιήστε το κουμπί εισαγωγής στην ίδια οθόνη: **Σάρωση κωδικού QR κοινόχρηστων καναλιών**, **Εισαγωγή URL κοινόχρηστων καναλιών** ή, σε τηλέφωνο με NFC, **Σάρωση κοινόχρηστων καναλιών NFC**. Ο διάλογος **Εισαγωγή καναλιών** εμφανίζει τα εισερχόμενα κανάλια. Κωδικός που φτιάχτηκε με **Αντικατάσταση** ανοίγει με επιλεγμένο το **Αντικατάσταση**, ενώ κωδικός που φτιάχτηκε με **Προσθήκη** προσφέρει μόνο το **Προσθήκη**· τα χειριστήρια **Αντικατάσταση** και **Προσθήκη** επιλέγουν μόνο τον τρόπο: τίποτα δεν αλλάζει στον κόμβο σας μέχρι να πατήσετε **Αντικατάσταση καναλιών** ή **Προσθήκη καναλιών**. Ένα κανάλι που προωθεί μηνύματα προς ή από το MQTT, ή μοιράζεται την τοποθεσία σας, το λέει στη γραμμή του.
 
-- **Replace** removes the channels on your node, then lists every LoRa setting that will change. Changes to sending and receiving, such as turning transmit off, come first in their own group.
-- **Add** keeps your node's channels and LoRa settings, lets you select the incoming channels you want, and shows how many channel slots are in use. If the selection doesn't fit, a line says how many new channels to uncheck. Only when your node is full can you uncheck a channel already on it to make room, and a red line then says how many of your channels will be removed. An incoming channel with the same name as one of yours but a different key is marked on its row.
+- Το **Αντικατάσταση** αφαιρεί τα κανάλια του κόμβου σας, και μετά παραθέτει κάθε ρύθμιση LoRa που θα αλλάξει. Οι αλλαγές στην αποστολή και τη λήψη, όπως η απενεργοποίηση της εκπομπής, εμφανίζονται πρώτες στη δική τους ομάδα.
+- Το **Προσθήκη** κρατά τα κανάλια και τις ρυθμίσεις LoRa του κόμβου σας, σας αφήνει να επιλέξετε τα εισερχόμενα κανάλια που θέλετε, και δείχνει πόσες θέσεις καναλιών είναι σε χρήση. Αν η επιλογή δεν χωράει, μια γραμμή λέει πόσα νέα κανάλια πρέπει να αποεπιλέξετε. Μόνο όταν ο κόμβος σας είναι γεμάτος μπορείτε να αποεπιλέξετε ένα κανάλι που ήδη υπάρχει σε αυτόν για να κάνετε χώρο, και τότε μια κόκκινη γραμμή λέει πόσα από τα κανάλια σας θα αφαιρεθούν. Ένα εισερχόμενο κανάλι με το ίδιο όνομα με ένα δικό σας αλλά διαφορετικό κλειδί σημειώνεται στη γραμμή του.
 
-The title and the **Cancel** and confirm buttons stay in view while the list scrolls. If the import fails, for example because the node disconnected, a message says so with a **Retry** button. Until the app has read your node's channels, the dialog says so and neither confirm button can be tapped.
+Ο τίτλος και τα κουμπιά **Ακύρωση** και επιβεβαίωσης μένουν ορατά όσο κυλά η λίστα. Αν η εισαγωγή αποτύχει, για παράδειγμα επειδή αποσυνδέθηκε ο κόμβος, ένα μήνυμα το λέει με κουμπί **Νέα προσπάθεια**. Μέχρι η εφαρμογή να διαβάσει τα κανάλια του κόμβου σας, ο διάλογος το λέει και κανένα από τα κουμπιά επιβεβαίωσης δεν πατιέται.
 
-A channel link shared into MT_SW from another app, on its own, opens the same **Import channels** dialog. Any other shared text opens as a message to send.
+Ένας σύνδεσμος καναλιού που μοιράζεται σε MT_SW από άλλη εφαρμογή, μόνος του, ανοίγει τον ίδιο διάλογο **Εισαγωγή καναλιών**. Οποιοδήποτε άλλο κοινόχρηστο κείμενο ανοίγει ως μήνυμα για αποστολή.
 
-### Archived Channels
+### Αρχειοθετημένα κανάλια
 
-A conversation belongs to the channel it was held on, not to the slot that channel occupied. When a channel leaves your node — you scan a different channel QR, replace a channel's key, or switch the modem preset — its conversation is **archived** rather than deleted or merged into whatever takes the slot.
+Μια συνομιλία ανήκει στο κανάλι στο οποίο έγινε, και όχι στη θέση που κατείχε αυτό το κανάλι. Όταν ένα κανάλι φεύγει από τον κόμβο σας — σαρώνετε διαφορετικό κωδικό QR καναλιού, αντικαθιστάτε το κλειδί ενός καναλιού, ή αλλάζετε την προεπιλογή modem — η συνομιλία του **αρχειοθετείται**, χωρίς να διαγραφεί ή να συγχωνευθεί με ό,τι πάρει τη θέση.
 
-An archived conversation:
+Μια αρχειοθετημένη συνομιλία:
 
-- stays in the **Channels** list under the name the channel had, below the channels on your node, marked with a history icon;
-- keeps its full message history, searchable as usual;
-- is read-only — you cannot send, reply, or react, because the channel is no longer on the node to send on, and it is not offered as a share target;
-- comes back automatically if you re-add that exact channel, taking its messages back to the live slot.
+- μένει στη λίστα **Κανάλια** με το όνομα που είχε το κανάλι, κάτω από τα κανάλια του κόμβου σας, με εικονίδιο ιστορικού·
+- κρατά ολόκληρο το ιστορικό μηνυμάτων της, με δυνατότητα αναζήτησης όπως συνήθως·
+- είναι μόνο για ανάγνωση — δεν μπορείτε να στείλετε, να απαντήσετε ή να αντιδράσετε, επειδή το κανάλι δεν είναι πια στον κόμβο για να στείλει, και δεν προσφέρεται ως στόχος κοινοποίησης·
+- επιστρέφει αυτόματα αν προσθέσετε ξανά ακριβώς αυτό το κανάλι, φέρνοντας τα μηνύματά του πίσω στη ζωντανή θέση.
 
-Changing the modem preset archives the channel too: the preset is part of a default channel's identity, so **LongFast** and **MediumFast** are different channels even though neither the name nor the key changed. Changing only the region does not archive anything.
+Η αλλαγή της προεπιλογής modem αρχειοθετεί επίσης το κανάλι: η προεπιλογή είναι μέρος της ταυτότητας ενός προεπιλεγμένου καναλιού, οπότε το **LongFast** και το **MediumFast** είναι διαφορετικά κανάλια, ακόμη κι αν δεν άλλαξε ούτε το όνομα ούτε το κλειδί. Η αλλαγή μόνο της περιοχής δεν αρχειοθετεί τίποτα.
 
-To remove an archived conversation for good, swipe it left in the conversation list, or touch & hold it and delete it from the action bar.
+Για να αφαιρέσετε μια αρχειοθετημένη συνομιλία οριστικά, σύρετέ την αριστερά στη λίστα συνομιλιών, ή πατήστε την παρατεταμένα και διαγράψτε την από τη γραμμή ενεργειών.
 
-## Direct Messages
+## Άμεσα μηνύματα
 
-Direct messages (DMs) go to one specific node. When both nodes hold each other's public keys, your node encrypts the message to the other node's public key, so no one else on the mesh can read it — not even nodes that share your channel. A licensed (Ham) node never encrypts: its direct messages go out unencrypted, readable by anyone in range, and only a licensed node accepts them.
+Τα άμεσα μηνύματα (DM) πηγαίνουν σε έναν συγκεκριμένο κόμβο. Όταν και οι δύο κόμβοι έχουν τα δημόσια κλειδιά του άλλου, ο κόμβος σας κρυπτογραφεί το μήνυμα με το δημόσιο κλειδί του άλλου κόμβου, οπότε κανείς άλλος στο mesh δεν μπορεί να το διαβάσει — ούτε οι κόμβοι που μοιράζονται το κανάλι σας. Ένας κόμβος με άδεια (Ham) δεν κρυπτογραφεί ποτέ: τα άμεσα μηνύματά του φεύγουν χωρίς κρυπτογράφηση, αναγνώσιμα από όποιον βρίσκεται στην εμβέλεια, και μόνο ένας κόμβος με άδεια τα δέχεται.
 
-Unless your node is licensed, it must already hold the other node's public key before it can send a DM. Keys travel inside node info, which nodes broadcast periodically, so the key usually arrives on its own once you have heard from that node. Until it does, a node that has its own key pair — the default — refuses the send rather than falling back to channel encryption, and the message shows **Recipient key unavailable**.
+Εκτός αν ο κόμβος σας έχει άδεια, πρέπει ήδη να έχει το δημόσιο κλειδί του άλλου κόμβου πριν μπορέσει να στείλει DM. Τα κλειδιά ταξιδεύουν μέσα στις πληροφορίες κόμβου, που οι κόμβοι εκπέμπουν περιοδικά, οπότε το κλειδί συνήθως έρχεται μόνο του αφού ακούσετε τον κόμβο. Μέχρι τότε, ένας κόμβος που έχει δικό του ζεύγος κλειδιών — η προεπιλογή — αρνείται την αποστολή αντί να πέσει στην κρυπτογράφηση καναλιού, και το μήνυμα δείχνει **Το κλειδί του παραλήπτη δεν είναι διαθέσιμο**.
 
-A public-key conversation carries an encryption icon in its top bar. A green closed lock means the direct message is protected by public-key encryption; a red crossed-out key means the node's public key changed and no longer matches the one your node stored. Tap the icon for the details. This icon describes the conversation's encryption, so it keeps the locks at every firmware version rather than showing the signed or verified badges from the node list. A reply that arrives encrypted with a channel key instead of public-key encryption stays in the same conversation and carries a yellow open lock beside its signal details; anyone with that channel key can read it. Long-press the message for the details.
+Μια συνομιλία με δημόσιο κλειδί έχει εικονίδιο κρυπτογράφησης στην επάνω γραμμή της. Μια πράσινη κλειστή κλειδαριά σημαίνει ότι το άμεσο μήνυμα προστατεύεται με κρυπτογράφηση δημοσίου κλειδιού· ένα κόκκινο διαγραμμένο κλειδί σημαίνει ότι το δημόσιο κλειδί του κόμβου άλλαξε και δεν ταιριάζει πια με αυτό που αποθήκευσε ο κόμβος σας. Πατήστε το εικονίδιο για τις λεπτομέρειες. Αυτό το εικονίδιο περιγράφει την κρυπτογράφηση της συνομιλίας, γι' αυτό κρατά τις κλειδαριές σε κάθε έκδοση υλικολογισμικού αντί να δείχνει τις ενδείξεις υπογραφής ή επαλήθευσης της λίστας κόμβων. Μια απάντηση που φτάνει κρυπτογραφημένη με κλειδί καναλιού, και όχι με κρυπτογράφηση δημοσίου κλειδιού, μένει στην ίδια συνομιλία και φέρει μια κίτρινη ανοιχτή κλειδαριά δίπλα στις λεπτομέρειες σήματος· όποιος έχει εκείνο το κλειδί καναλιού μπορεί να τη διαβάσει. Πατήστε παρατεταμένα το μήνυμα για τις λεπτομέρειες.
 
-### Sending a Direct Message
+### Αποστολή άμεσου μηνύματος
 
-1. Open the **Messages** tab and select a conversation, or touch & hold a node in the node list and choose **Message**.
-2. Type your message and tap **Send**.
+1. Ανοίξτε την καρτέλα **Μηνύματα** και επιλέξτε μια συνομιλία, ή πατήστε παρατεταμένα έναν κόμβο στη λίστα κόμβων και επιλέξτε **Μήνυμα**.
+2. Γράψτε το μήνυμά σας και πατήστε **Αποστολή**.
 
-On a hardware keyboard, Enter sends the message and Shift+Enter starts a new line. The on-screen keyboard's Enter key always starts a new line.
+Σε φυσικό πληκτρολόγιο, το Enter στέλνει το μήνυμα και το Shift+Enter ξεκινά νέα γραμμή. Το πλήκτρο Enter του πληκτρολογίου οθόνης ξεκινά πάντα νέα γραμμή.
 
-### Managing the Conversation List
+### Διαχείριση της λίστας συνομιλιών
 
-The **Messages** tab lists your conversations. Each row shows what you need at a glance, and you
-can act on it directly:
+Η καρτέλα **Μηνύματα** δείχνει τις συνομιλίες σας. Κάθε γραμμή δείχνει με
+μια ματιά ό,τι χρειάζεστε, και μπορείτε να ενεργήσετε πάνω της απευθείας:
 
-- **Unsent drafts survive.** Type into a conversation and leave without sending, and the text is
-  still there when you come back. The row shows it as `Draft: …` in place of the last message —
-  an unsent draft is the thing the row is waiting on _you_ for.
-- **Unread badge.** A count sits on the row until you open the conversation.
-- **Swipe right to mute** (swipe again to unmute) and **swipe left to delete**. A swipe mutes
-  until you unmute. Deleting asks first; muting shows a snackbar with **Undo**. These mutes are
-  the phone's own; a channel muted on the radio stays muted until you turn off **Mute on radio** in
-  the [channel editor](#adding-a-channel).
-- **Touch & hold to select** one or more conversations, then use the action bar to **Pin**,
-  **Mark unread**, mute or delete them together. The action bar's mute opens **Mute notifications**,
-  where you choose **8 hours**, **1 week**, or **Always**, or **Unmute**. When every selected conversation is already
-  pinned, **Pin** becomes **Unpin**. Pinned conversations carry a pin marker and rise to the top
-  of **their own section**.
-- **The list is split into Channels and Direct Messages**, each with a collapsible header and each
-  sorted independently — so a pinned direct message rises within its own section, not above the
-  Channels one.
+- **Τα μη αποσταλμένα προσχέδια μένουν.** Πληκτρολογήστε σε μια συνομιλία και φύγετε χωρίς αποστολή,
+  και το κείμενο υπάρχει ακόμη όταν επιστρέψετε. Η γραμμή το δείχνει ως `Προσχέδιο: …` στη θέση του
+  τελευταίου μηνύματος — ένα μη αποσταλμένο προσχέδιο είναι αυτό που η γραμμή περιμένει *από εσάς*.
+- **Σήμα αδιάβαστων.** Ένας αριθμός υπάρχει στη γραμμή μέχρι να ανοίξετε τη συνομιλία.
+- **Σύρετε δεξιά για σίγαση** (σύρετε ξανά για άρση σίγασης) και **σύρετε αριστερά για διαγραφή**. Μια σύρση
+  σιγάζει μέχρι να την άρετε. Η διαγραφή ζητά πρώτα επιβεβαίωση· η σίγαση δείχνει μια μικρή ειδοποίηση με
+  **Αναίρεση**. Αυτές οι σιγάσεις είναι του ίδιου του τηλεφώνου· ένα κανάλι σιγασμένο στη συσκευή μένει σιγασμένο
+  μέχρι να απενεργοποιήσετε το **Σίγαση στη συσκευή** στον [επεξεργαστή καναλιού](#adding-a-channel).
+- **Πατήστε παρατεταμένα για επιλογή** μίας ή περισσότερων συνομιλιών, και μετά χρησιμοποιήστε τη γραμμή ενεργειών για
+  να τις **Καρφιτσώσετε**, **Σημειώσετε ως αδιάβαστες**, να τις σιγάσετε ή να τις διαγράψετε μαζί. Η σίγαση της γραμμής
+  ενεργειών ανοίγει την **Σίγαση ειδοποιήσεων**, όπου επιλέγετε **8 ώρες**, **1 εβδομάδα** ή **Πάντα**, ή **Άρση
+  σίγασης**. Όταν όλες οι επιλεγμένες συνομιλίες είναι ήδη καρφιτσωμένες, το **Καρφίτσωμα** γίνεται **Ξεκαρφίτσωμα**.
+  Οι καρφιτσωμένες συνομιλίες έχουν σημάδι καρφιτσώματος και ανεβαίνουν στην κορυφή της **δικής τους ενότητας**.
+- **Το εικονίδιο (i) στην κορυφή της λίστας** ανοίγει έναν σύντομο οδηγό: τι κάνουν το πάτημα, το πάτημα παρατεταμένα και η σύρση, πώς γίνεται η σίγαση, και τι σημαίνουν οι ετικέτες παράδοσης.
+- **Τα διαστήματα σίγασης είναι τα ίδια παντού:** 1 ώρα, 24 ώρες, 2 ημέρες, 1 εβδομάδα, 2 εβδομάδες, 1 μήνας ή πάντα (ιδιωτικές συνομιλίες, κανάλια και συσκευή σε κανάλι). Οι παλαιότερες σιγάσεις των 8 ωρών συνεχίζουν να λειτουργούν μέχρι να λήξουν. Τα σιγασμένα μηνύματα αποθηκεύονται κανονικά· μόνο οι ειδοποιήσεις και ο ήχος είναι κλειστά.
+- **Η λίστα χωρίζεται σε Κανάλια και Άμεσα μηνύματα**, με κάθε ενότητα να έχει επικεφαλίδα
+  που συμπτύσσεται και να ταξινομείται ανεξάρτητα — έτσι ένα καρφιτσωμένο άμεσο μήνυμα
+  ανεβαίνει μέσα στη δική του ενότητα, και όχι πάνω από την ενότητα των Καναλιών.
 
-### Conversation Bubbles
+### Φούσκες συνομιλιών
 
-On Android 11 and later, a message notification can be opened as a floating **bubble** that
-stays on top of whatever else you are doing. Tap the bubble icon on the notification to promote
-a conversation; Android remembers the choice per conversation, and the system Bubbles settings
-control whether they are offered at all.
+Στο Android 11 και νεότερο, μια ειδοποίηση μηνύματος μπορεί να ανοίξει ως αιωρούμενη **φούσκα**
+που μένει πάνω από ό,τι άλλο κάνετε. Πατήστε το εικονίδιο φούσκας στην ειδοποίηση
+για να μετατρέψετε μια συνομιλία σε φούσκα· το Android θυμάται την επιλογή ανά
+συνομιλία, και οι ρυθμίσεις φουσκών του συστήματος ελέγχουν αν προσφέρονται καθόλου.
 
-### Message States
+### Καταστάσεις μηνυμάτων
 
-A status label appears under **your own** outgoing messages only (incoming messages from others show no status label):
+Μια ετικέτα κατάστασης εμφανίζεται κάτω από **τα δικά σας** εξερχόμενα μηνύματα μόνο (τα εισερχόμενα από άλλους δεν έχουν ετικέτα κατάστασης):
 
-| State                                                      | Meaning                                                                                                                                                                                                                                  |
-| ---------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Sending... | Queued or already handed to your node, not yet resolved either way. Both stages share this text, but the icon and color change as it progresses — a yellow upload cloud while queued, a blue arrow once your node has it |
-| Delivered to recipient                                     | An acknowledgment came back for a direct message                                                                                                                                                                                         |
-| Delivered to recipient · proven                            | The strongest confirmation. The acknowledgment carried a proof that only the recipient could have produced. Needs firmware 2.8.1 or newer                                |
-| Delivery proof failed                                      | Something acknowledged the message without the key only the recipient holds, so the acknowledgment doesn't show that the recipient received it                                                                                           |
-| Delivered to mesh                                          | For a channel broadcast, the message reached the mesh (broadcasts have no per-recipient ack)                                                                                                                          |
-| Relayed, not confirmed by recipient                        | For a direct message, shown in a warning color — the message was relayed but no acknowledgment has come back yet                                                                                                                         |
-| Routing via SF++ chain…                                    | Being routed/buffered by the Store & Forward Plus Plus chain                                                                                                                                                         |
-| Confirmed on SF++ chain                                    | Confirmed delivered via the SF++ chain                                                                                                                                                                                                   |
-| Σφάλμα                                                     | Delivery failed — tap the status for the specific reason (see [Delivery Errors](#delivery-errors))                                                                                                                    |
+| Κατάσταση | Σημασία |
+|-------|---------|
+| Αποστολή... | Σε αναμονή ή ήδη παραδομένο στον κόμβο σας, χωρίς ακόμη τελικό αποτέλεσμα. Τα δύο στάδια έχουν το ίδιο κείμενο, αλλά το εικονίδιο και το χρώμα αλλάζουν καθώς προχωρά — ένα κίτρινο σύννεφο μεταφόρτωσης όσο είναι σε αναμονή, ένα μπλε βέλος μόλις το έχει ο κόμβος σας |
+| Παραδόθηκε στον παραλήπτη | Ήρθε επιβεβαίωση για άμεσο μήνυμα |
+| Παραδόθηκε στον παραλήπτη · αποδεδειγμένο | Η ισχυρότερη επιβεβαίωση. Η επιβεβαίωση περιείχε απόδειξη που μόνο ο παραλήπτης θα μπορούσε να παράγει. Απαιτεί υλικολογισμικό 2.8.1 ή νεότερο |
+| Η απόδειξη παράδοσης απέτυχε | Κάτι επιβεβαίωσε το μήνυμα χωρίς το κλειδί που κατέχει μόνο ο παραλήπτης, οπότε η επιβεβαίωση δεν δείχνει ότι ο παραλήπτης το έλαβε |
+| Παραδόθηκε στο mesh | Για εκπομπή σε κανάλι, το μήνυμα έφτασε στο mesh (οι εκπομπές δεν έχουν επιβεβαίωση ανά παραλήπτη) |
+| Αναμεταδόθηκε, χωρίς επιβεβαίωση από τον παραλήπτη | Για άμεσο μήνυμα, εμφανίζεται με χρώμα προειδοποίησης — το μήνυμα αναμεταδόθηκε, αλλά δεν έχει έρθει ακόμη επιβεβαίωση |
+| Δρομολόγηση μέσω αλυσίδας SF++… | Δρομολογείται/αποθηκεύεται προσωρινά από την αλυσίδα Store & Forward Plus Plus |
+| Επιβεβαιώθηκε στην αλυσίδα SF++ | Επιβεβαιώθηκε η παράδοση μέσω της αλυσίδας SF++ |
+| Σφάλμα | Η παράδοση απέτυχε — πατήστε την κατάσταση για τον συγκεκριμένο λόγο (δείτε [Σφάλματα παράδοσης](#delivery-errors)) |
 
-Tap the status under any message you sent to open its delivery details. For a failed message, or a direct message marked **Relayed, not confirmed by recipient**, choose **Resend** to send it again. The message keeps its place in the conversation and its status starts over. **Resend** isn't offered for **Channel/key mismatch** or **Message is too large to send**, which a second attempt can't fix, or in an archived conversation.
+Πατήστε την κατάσταση κάτω από οποιοδήποτε μήνυμα που στείλατε για να ανοίξετε τις λεπτομέρειες παράδοσης. Για αποτυχημένο μήνυμα, ή άμεσο μήνυμα με σήμανση **Αναμεταδόθηκε, χωρίς επιβεβαίωση από τον παραλήπτη**, επιλέξτε **Επαναποστολή** για να σταλεί ξανά. Το μήνυμα κρατά τη θέση του στη συνομιλία και η κατάστασή του ξεκινά από την αρχή. Η **Επαναποστολή** δεν προσφέρεται για **Ασυμφωνία καναλιού/κλειδιού** ή **Το μήνυμα είναι πολύ μεγάλο για αποστολή**, που μια δεύτερη προσπάθεια δεν μπορεί να διορθώσει, ούτε σε αρχειοθετημένη συνομιλία.
 
-The same dialog names the relaying node: for a channel message the node that relayed it, and for a direct message the node that relayed the acknowledgment back, such as **Ack relayed by Ridge (0x5A)**. A packet carries only the last byte of the relay's node ID, so the name is the app's best match among the nodes it knows and can be wrong. No line appears when no relay was recorded, when the acknowledgment came straight back from the recipient, or when your node got it over MQTT. An acknowledgment that crossed an MQTT bridge and then reached your node over LoRa names its last LoRa relay, if your node runs firmware 2.7.5 or later.
+Ο ίδιος διάλογος ονομάζει τον κόμβο που αναμετάδωσε: για μήνυμα καναλιού τον κόμβο που το αναμετέδωσε, και για άμεσο μήνυμα τον κόμβο που αναμετέδωσε την επιβεβαίωση πίσω, όπως **Ack αναμεταδόθηκε από τον Ridge (0x5A)**. Ένα πακέτο φέρει μόνο το τελευταίο byte του αναγνωριστικού κόμβου του αναμεταδότη, οπότε το όνομα είναι η καλύτερη αντιστοίχιση της εφαρμογής ανάμεσα στους κόμβους που γνωρίζει και μπορεί να είναι λάθος. Δεν εμφανίζεται γραμμή όταν δεν καταγράφηκε αναμεταδότης, όταν η επιβεβαίωση ήρθε ευθέως από τον παραλήπτη, ή όταν ο κόμβος σας την πήρε μέσω MQTT. Μια επιβεβαίωση που πέρασε από γέφυρα MQTT και μετά έφτασε στον κόμβο σας μέσω LoRa ονομάζει τον τελευταίο αναμεταδότη LoRa της, αν ο κόμβος σας τρέχει υλικολογισμικό 2.7.5 ή νεότερο.
 
-### Delivery Errors
+### Σφάλματα παράδοσης
 
-When a message fails to deliver, the error indicator shows what went wrong:
+Όταν ένα μήνυμα αποτυγχάνει να παραδοθεί, ο δείκτης σφάλματος δείχνει τι πήγε στραβά:
 
-| Σφάλμα                           | Meaning                                                                                                                                                                                                                                                                                                                                   | What to Do                                                                                                                            |
-| -------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| No route                         | No path exists to the destination node                                                                                                                                                                                                                                                                                                    | The recipient may be offline or out of mesh range. Try later or move closer.                          |
-| No radio interface               | No radio interface available to send                                                                                                                                                                                                                                                                                                      | Check that your node is connected and available.                                                                      |
-| Failed to deliver to mesh        | Retries exhausted. The same label covers three underlying causes — a relay refusing (NAK), a plain timeout, and running out of retransmits. A message a relay already acknowledged keeps **Delivered to mesh** or **Relayed, not confirmed by recipient** when its retransmits run out | Move closer, improve signal, or wait for conditions to improve. Tap the error for the specific cause. |
-| Rate limited                     | The mesh is throttling you for sending too fast                                                                                                                                                                                                                                                                                           | Wait before sending again.                                                                                            |
-| Not authorized                   | The destination refused the request                                                                                                                                                                                                                                                                                                       | Check you have the right channel and keys for that node.                                                              |
-| Recipient needs your key         | Direct-message encryption could not complete because the other node does not have your public key yet                                                                                                                                                                                                                                     | Exchange node info — the key travels with it. Common on a first DM to a new contact.                  |
-| Recipient key unavailable        | You do not have the recipient's public key                                                                                                                                                                                                                                                                                                | Wait for their node info to arrive, or ask them to broadcast it.                                                      |
-| Could not send encrypted message | Encryption failed for this direct message                                                                                                                                                                                                                                                                                                 | Verify both nodes have exchanged keys and are on compatible firmware.                                                 |
-| Admin session expired            | A remote-admin session timed out                                                                                                                                                                                                                                                                                                          | Reopen the remote node's settings to start a new session.                                                             |
-| Admin key not authorized         | The target node does not accept your admin key                                                                                                                                                                                                                                                                                            | Verify the admin key matches on both nodes.                                                                           |
-| Channel/key mismatch             | Destination channel/key does not match                                                                                                                                                                                                                                                                                                    | Verify both nodes share the same channel and PSK.                                                                     |
-| Message is too large to send     | Message exceeds maximum payload size                                                                                                                                                                                                                                                                                                      | Shorten the message and try again.                                                                                    |
-| No app response                  | App or plugin did not respond to the request                                                                                                                                                                                                                                                                                              | Retry or check the destination app or module state.                                                                   |
-| Duty cycle limit                 | Regional airtime limit reached                                                                                                                                                                                                                                                                                                            | Wait for the duty cycle window to reset.                                                                              |
-| Invalid request                  | Malformed or invalid request                                                                                                                                                                                                                                                                                                              | Retry after updating or restarting the app if this persists.                                                          |
+| Σφάλμα | Σημασία | Τι να κάνετε |
+|-------|---------|------------|
+| Χωρίς διαδρομή | Δεν υπάρχει διαδρομή προς τον κόμβο προορισμού | Ο παραλήπτης μπορεί να είναι εκτός σύνδεσης ή εκτός εμβέλειας του mesh. Δοκιμάστε αργότερα ή πλησιάστε. |
+| Χωρίς διεπαφή συσκευής | Δεν υπάρχει διαθέσιμη διεπαφή συσκευής για αποστολή | Ελέγξτε ότι ο κόμβος σας είναι συνδεδεμένος και διαθέσιμος. |
+| Αποτυχία παράδοσης στο mesh | Εξαντλήθηκαν οι επαναπροσπάθειες. Η ίδια ετικέτα καλύπτει τρεις υποκείμενες αιτίες — έναν αναμεταδότη που αρνείται (NAK), απλή λήξη χρόνου και εξάντληση των επαναμεταδόσεων. Ένα μήνυμα που έχει ήδη επιβεβαιωθεί από έναν αναμεταδότη κρατά **Παραδόθηκε στο mesh** ή **Αναμεταδόθηκε, χωρίς επιβεβαίωση από τον παραλήπτη** όταν εξαντληθούν οι επαναμεταδόσεις του | Πλησιάστε, βελτιώστε το σήμα ή περιμένετε να βελτιωθούν οι συνθήκες. Πατήστε το σφάλμα για τη συγκεκριμένη αιτία. |
+| Περιορισμός ρυθμού | Το mesh σας περιορίζει επειδή στέλνετε πολύ γρήγορα | Περιμένετε πριν στείλετε ξανά. |
+| Χωρίς εξουσιοδότηση | Ο προορισμός απέρριψε το αίτημα | Ελέγξτε ότι έχετε το σωστό κανάλι και τα σωστά κλειδιά για αυτόν τον κόμβο. |
+| Ο παραλήπτης χρειάζεται το κλειδί σας | Η κρυπτογράφηση άμεσου μηνύματος δεν ολοκληρώθηκε, επειδή ο άλλος κόμβος δεν έχει ακόμη το δημόσιο κλειδί σας | Ανταλλάξτε πληροφορίες κόμβου — το κλειδί ταξιδεύει μαζί τους. Συνηθισμένο στο πρώτο DM σε νέα επαφή. |
+| Το κλειδί του παραλήπτη δεν είναι διαθέσιμο | Δεν έχετε το δημόσιο κλειδί του παραλήπτη | Περιμένετε να φτάσουν οι πληροφορίες κόμβου του, ή ζητήστε του να τις εκπέμψει. |
+| Δεν ήταν δυνατή η αποστολή κρυπτογραφημένου μηνύματος | Η κρυπτογράφηση απέτυχε για αυτό το άμεσο μήνυμα | Ελέγξτε ότι και οι δύο κόμβοι έχουν ανταλλάξει κλειδιά και ότι έχουν συμβατό υλικολογισμικό. |
+| Έληξε η συνεδρία διαχειριστή | Μια συνεδρία απομακρυσμένης διαχείρισης έληξε | Ανοίξτε ξανά τις ρυθμίσεις του απομακρυσμένου κόμβου για νέα συνεδρία. |
+| Το κλειδί διαχειριστή δεν είναι εξουσιοδοτημένο | Ο κόμβος-στόχος δεν δέχεται το κλειδί διαχειριστή σας | Ελέγξτε ότι το κλειδί διαχειριστή ταιριάζει και στους δύο κόμβους. |
+| Ασυμφωνία καναλιού/κλειδιού | Το κανάλι/κλειδί προορισμού δεν ταιριάζει | Ελέγξτε ότι και οι δύο κόμβοι έχουν το ίδιο κανάλι και PSK. |
+| Το μήνυμα είναι πολύ μεγάλο για αποστολή | Το μήνυμα ξεπερνά το μέγιστο μέγεθος ωφέλιμου φορτίου | Μικρύνετε το μήνυμα και δοκιμάστε ξανά. |
+| Χωρίς απάντηση εφαρμογής | Η εφαρμογή ή το πρόσθετο δεν απάντησε στο αίτημα | Δοκιμάστε ξανά ή ελέγξτε την κατάσταση της εφαρμογής ή της μονάδας προορισμού. |
+| Όριο κύκλου καθήκοντος | Έφτασε το περιφερειακό όριο χρόνου εκπομπής | Περιμένετε να επαναρυθμιστεί το παράθυρο του κύκλου καθήκοντος. |
+| Μη έγκυρο αίτημα | Κακοσχηματισμένο ή μη έγκυρο αίτημα | Δοκιμάστε ξανά μετά από ενημέρωση ή επανεκκίνηση της εφαρμογής, αν επιμένει. |
 
-> 💡 **Tip:** Most delivery errors resolve themselves. If a node is intermittently reachable, the mesh will retry. For persistent **No route** errors, check that intermediate Router nodes are online.
+> 💡 **Συμβουλή:** Τα περισσότερα σφάλματα παράδοσης λύνονται μόνα τους. Αν ένας κόμβος είναι προσπελάσιμος διαλείποντας, το mesh θα ξαναδοκιμάσει. Για επίμονα σφάλματα **Χωρίς διαδρομή**, ελέγξτε ότι οι ενδιάμεσοι κόμβοι Router είναι online.
 
-## Message Features
+## Λειτουργίες μηνυμάτων
 
-### Quick Chat
+### Γρήγορη συνομιλία
 
-Pre-configured messages for rapid communication, useful when typing is impractical (gloves, small screen, urgent):
+Προκαθορισμένα μηνύματα για γρήγορη επικοινωνία, χρήσιμα όταν η πληκτρολόγηση είναι δύσκολη (γάντια, μικρή οθόνη, επείγον):
 
-- The quick chat row is hidden until you turn it on. Open a conversation, tap the overflow menu in the top bar, then tap **Show quick chat menu**. **Hide quick chat menu** puts the row away again.
-- The row carries one built-in entry, the 🔔 alert bell. It appends an alert message that includes a bell character, which clients that support it flag as an alert. Every other button on the row is one you created.
-- Add, edit, reorder, and delete your own entries from the same overflow menu — tap **Quick chat options**.
+- Η γραμμή γρήγορης συνομιλίας είναι κρυμμένη μέχρι να την ενεργοποιήσετε. Ανοίξτε μια συνομιλία, πατήστε το μενού με τις τρεις τελείες στην επάνω γραμμή, και μετά πατήστε **Εμφάνιση μενού γρήγορης συνομιλίας**. Το **Απόκρυψη μενού γρήγορης συνομιλίας** την ξαναμαζεύει.
+- Η γραμμή έχει μία ενσωματωμένη καταχώριση, το 🔔 κουδούνι συναγερμού. Προσθέτει ένα μήνυμα συναγερμού που περιέχει χαρακτήρα κουδουνιού, το οποίο οι εφαρμογές που το υποστηρίζουν σημαίνουν ως συναγερμό. Κάθε άλλο κουμπί της γραμμής είναι αυτό που φτιάξατε εσείς.
+- Προσθέστε, επεξεργαστείτε, αναδιατάξτε και διαγράψτε τις δικές σας καταχωρίσεις από το ίδιο μενού — πατήστε **Επιλογές γρήγορης συνομιλίας**.
 
-![Quick chat option](../../assets/screenshots/messages_quick_chat.png)
+![Επιλογή γρήγορης συνομιλίας](../../assets/screenshots/messages_quick_chat.png)
 
-Each quick chat entry has a **Name** — the button label, capped at five characters, forced to uppercase, and filled in for you from the message text — and the **Message** it carries. A switch decides what tapping the button does. A new entry starts on **Instantly send**, so a tap sends the message straight away; turn the switch off and the label changes to **Append to message**, which puts the text in the input field for you to edit first.
+Κάθε καταχώριση γρήγορης συνομιλίας έχει **Όνομα** — την ετικέτα του κουμπιού, με όριο πέντε χαρακτήρων, με κεφαλαία γράμματα, και συμπληρωμένο αυτόματα από το κείμενο του μηνύματος — και το **Μήνυμα** που μεταφέρει. Ένας διακόπτης καθορίζει τι κάνει το πάτημα του κουμπιού. Μια νέα καταχώριση ξεκινά με **Άμεση αποστολή**, οπότε ένα πάτημα στέλνει αμέσως το μήνυμα· αν κλείσετε τον διακόπτη, η ετικέτα γίνεται **Προσθήκη στο μήνυμα**, που βάζει το κείμενο στο πεδίο εισαγωγής για να το επεξεργαστείτε πρώτα.
 
-![New quick chat dialog with name, message, and instantly-send toggle](../../assets/screenshots/messages_edit_quick_chat.png)
+![Νέος διάλογος γρήγορης συνομιλίας με όνομα, μήνυμα και διακόπτη άμεσης αποστολής](../../assets/screenshots/messages_edit_quick_chat.png)
 
-### Searching Messages
+### Αναζήτηση μηνυμάτων
 
-Search covers the full history of any conversation, from the chat screen:
+Η αναζήτηση καλύπτει ολόκληρο το ιστορικό οποιασδήποτε συνομιλίας, από την οθόνη συνομιλίας:
 
-1. Open a conversation (a channel or a direct message).
-2. Tap the **search icon** in the top bar.
-3. Type into the **Search messages…** field. The search runs as you type, across all stored messages in that conversation.
-4. Use the **N / M** result counter and the **previous / next arrows** to jump between matches, which are highlighted in the conversation.
+1. Ανοίξτε μια συνομιλία (κανάλι ή άμεσο μήνυμα).
+2. Πατήστε το **εικονίδιο αναζήτησης** στην επάνω γραμμή.
+3. Πληκτρολογήστε στο πεδίο **Αναζήτηση μηνυμάτων…**. Η αναζήτηση τρέχει καθώς πληκτρολογείτε, σε όλα τα αποθηκευμένα μηνύματα της συνομιλίας.
+4. Χρησιμοποιήστε τον μετρητή αποτελεσμάτων **Ν / Μ** και τα **βέλη προηγούμενο / επόμενο** για να πηγαίνετε από αντιστοιχία σε αντιστοιχία, που επισημαίνονται στη συνομιλία.
 
-![Message search bar with result counter and previous/next arrows](../../assets/screenshots/messages_search_bar.png)
+![Γραμμή αναζήτησης μηνυμάτων με μετρητή αποτελεσμάτων και βέλη προηγούμενο/επόμενο](../../assets/screenshots/messages_search_bar.png)
 
-Search stays within the conversation you opened it from and doesn't reach other channels or contacts. It matches the messages stored on your phone, so it works offline.
+Η αναζήτηση μένει μέσα στη συνομιλία από την οποία την ανοίξατε και δεν φτάνει σε άλλα κανάλια ή επαφές. Ψάχνει στα μηνύματα που είναι αποθηκευμένα στο τηλέφωνό σας, οπότε λειτουργεί εκτός σύνδεσης.
 
-### Message filter
+### Φίλτρο μηνυμάτων
 
-The conversation's overflow menu also reaches the message filter, which hides messages containing words you list. **Message Filter** opens its settings, **Show N filtered** reveals what it hid in this conversation, and **Disable filter here** turns it off for this conversation alone. See [Settings — Modules & Admin](settings-module-admin) for the word list.
+Το μενού με τις τρεις τελείες της συνομιλίας οδηγεί επίσης στο φίλτρο μηνυμάτων, που κρύβει μηνύματα που περιέχουν λέξεις που ορίζετε. Το **Φίλτρο μηνυμάτων** ανοίγει τις ρυθμίσεις του, το **Εμφάνιση N φιλτραρισμένων** δείχνει τι έκρυψε σε αυτή τη συνομιλία, και το **Απενεργοποίηση φίλτρου εδώ** το κλείνει μόνο για αυτή τη συνομιλία. Δείτε [Ρυθμίσεις — Λειτουργικές μονάδες και διαχειριστής](settings-module-admin) για τη λίστα λέξεων.
 
-### Message Bubbles
+### Φούσκες μηνυμάτων
 
-Messages appear as chat bubbles — sent messages on the right, received messages on the left. Each bubble shows the sender, timestamp, and delivery status. Messages with replies include a quoted preview of the original message above the response.
+Τα μηνύματα εμφανίζονται ως φούσκες συνομιλίας — τα εξερχόμενα δεξιά, τα εισερχόμενα αριστερά. Κάθε φούσκα δείχνει τον αποστολέα, την ώρα και την κατάσταση παράδοσης. Τα μηνύματα με απαντήσεις έχουν πάνω από την απάντηση μια προεπισκόπηση του αρχικού μηνύματος σε παράθεση.
 
-### Text Formatting
+### Μορφοποίηση κειμένου
 
-Messages support lightweight inline **Markdown**. Received messages render the styling with the syntax characters removed:
+Τα μηνύματα υποστηρίζουν ελαφρύ ενσωματωμένο **Markdown**. Τα εισερχόμενα μηνύματα εμφανίζουν τη μορφοποίηση με αφαιρεμένους τους χαρακτήρες σύνταξης:
 
-| Type          | Syntax                         | Renders as           |
-| ------------- | ------------------------------ | -------------------- |
-| Bold          | `**bold**`                     | **bold**             |
-| Italic        | `*italic*`                     | _italic_             |
-| Strikethrough | `~~strike~~`                   | ~~strike~~           |
-| Inline code   | `` `code` ``                   | monospace `code`     |
-| Link          | `[label](https://example.com)` | a tappable **label** |
+| Τύπος | Σύνταξη | Εμφανίζεται ως |
+|------|--------|------------|
+| Έντονο | `**bold**` | **bold** |
+| Πλάγιο | `*italic*` | *italic* |
+| Διαγραφή | `~~strike~~` | ~~strike~~ |
+| Κώδικας μέσα στο κείμενο | `` `code` `` | `code` με σταθερό πλάτος |
+| Σύνδεσμος | `[label](https://example.com)` | ένα **label** πάνω στο οποίο μπορείτε να πατήσετε |
 
-When composing, focus the message field and type at least three characters to reveal a **formatting toolbar** below the input. Select text and tap a style to wrap it (tap again to remove it); with no selection, a style inserts an empty pair with the cursor between the markers. The link button opens a dialog to enter a URL. As you type, the field shows the styled text, but the message you send still contains the Markdown characters.
+Όταν συντάσσετε, εστιάστε στο πεδίο μηνύματος και πληκτρολογήστε τουλάχιστον τρεις χαρακτήρες για να εμφανιστεί μια **γραμμή μορφοποίησης** κάτω από το πεδίο. Επιλέξτε κείμενο και πατήστε ένα στυλ για να το περικλείσετε (πατήστε ξανά για να το αφαιρέσετε)· χωρίς επιλογή, ένα στυλ εισάγει ένα κενό ζευγάρι με τον δρομέα ανάμεσα στα σύμβολα. Το κουμπί συνδέσμου ανοίγει διάλογο για να εισάγετε URL. Καθώς πληκτρολογείτε, το πεδίο δείχνει το μορφοποιημένο κείμενο, αλλά το μήνυμα που στέλνετε εξακολουθεί να περιέχει τους χαρακτήρες Markdown.
 
-Formatting is carried as literal characters on the mesh, the same bytes the Apple client sends. Clients that don't support Markdown (older apps, plain firmware clients) show the raw `**`/`~~` characters. URLs, email addresses, and phone numbers are auto-linked whether or not you use Markdown.
+Η μορφοποίηση μεταφέρεται ως κυριολεκτικοί χαρακτήρες στο mesh, τα ίδια bytes που στέλνει η εφαρμογή Apple. Οι εφαρμογές που δεν υποστηρίζουν Markdown (παλαιότερες εφαρμογές, απλοί πελάτες υλικολογισμικού) δείχνουν τους ακατέργαστους χαρακτήρες `**`/`~~`. Διευθύνσεις URL, διευθύνσεις email και τηλεφωνικοί αριθμοί συνδέονται αυτόματα είτε χρησιμοποιείτε Markdown είτε όχι.
 
-### Mentions
+### Αναφορές
 
-Type `@` while composing to mention a node — a picker suggests matching contacts as you type. In a received message, a mention appears as a highlighted chip showing the node's name; tap it to jump straight to that node's detail page.
+Πληκτρολογήστε `@` ενώ συντάσσετε για να αναφέρετε έναν κόμβο — ένας επιλογέας προτείνει ταιριαστές επαφές καθώς πληκτρολογείτε. Σε εισερχόμενο μήνυμα, μια αναφορά εμφανίζεται ως επισημασμένο τσιπ με το όνομα του κόμβου· πατήστε το για να μεταβείτε κατευθείαν στη σελίδα λεπτομερειών του κόμβου.
 
-### Reactions
+### Αντιδράσεις
 
-React to messages with emoji:
+Αντιδράστε σε μηνύματα με emoji:
+- **Πατήστε παρατεταμένα** ένα μήνυμα — ή πατήστε δύο φορές — για να ανέβει μια γραμμή γρήγορων αντιδράσεων πάνω από τη φούσκα. Το άνοιγμα της γραμμής δεν στέλνει τίποτα.
+- Η γραμμή γράφει, από αριστερά: **Περισσότερες ενέργειες μηνύματος** (οι τρεις τελείες), **Περισσότερες αντιδράσεις** (προσθήκη), και μετά τα πιο χρησιμοποιημένα emoji σας, το πιο χρησιμοποιημένο δίπλα στο κουμπί προσθήκης.
+- Πατήστε ένα emoji στη γραμμή για να το στείλετε· πατήστε **Περισσότερες αντιδράσεις** για
+  να ανοίξετε πλήρη επιλογέα, ή οπουδήποτε έξω από τη γραμμή για να την κλείσετε χωρίς αποστολή.
+  Μια αντίδραση είναι πραγματικό πακέτο mesh, οπότε φεύγει μόνο όταν διαλέξετε emoji.
+- Οι αντιδράσεις εμφανίζονται κάτω από τη φούσκα του μηνύματος
+- Πολλοί χρήστες μπορούν να αντιδράσουν στο ίδιο μήνυμα
+- Αντιδράτε σε δικά σας μηνύματα ή σε μηνύματα άλλων
+- Πατήστε ένα σήμα αντίδρασης για να δείτε ποιος αντέδρασε. Μια εισερχόμενη αντίδραση ονομάζει τον κόμβο που την αναμετέδωσε, και οι λεπτομέρειες παράδοσης της δικής σας αντίδρασης ονομάζουν τον αναμεταδότη με τον ίδιο τρόπο που ονομάζεται ένα απεσταλμένο μήνυμα
 
-- **Touch & hold** a message — or double-tap it — to raise a quick reaction bar above the bubble. Opening the bar sends nothing.
-- Tap an emoji in the bar to send it; tap **More reactions** to open the full picker, or anywhere outside
-  the bar to dismiss it without sending. A reaction is a real mesh packet, so it only goes out
-  when you pick an emoji.
-- Reactions appear below the message bubble
-- Multiple users can react to the same message
-- React to your own messages or others' messages
-- Tap a reaction badge to see who reacted. A received reaction names the node that relayed it, and the delivery details of your own reaction name the relay the same way a sent message does
+![Σήματα αντιδράσεων emoji κάτω από ένα μήνυμα](../../assets/screenshots/messages_reaction.png)
 
-![Emoji reaction badges displayed beneath a message](../../assets/screenshots/messages_reaction.png)
+Οι αντιδράσεις χρησιμοποιούν λιγότερο εύρος ζώνης mesh από τα πλήρη κείμενα.
 
-Reactions use less mesh bandwidth than full text messages.
+### Απάντηση
 
-### Replying
+**Σύρετε ένα μήνυμα δεξιά** για να του απαντήσετε — η σύνταξη ανοίγει με το μήνυμα σε παράθεση.
+Όταν σύρετε πέρα από το όριο απάντησης, η ενέργεια ενεργοποιείται· αν αφήσετε πριν από αυτό, επιστρέφει χωρίς να σταλεί τίποτα.
+Η απάντηση υπάρχει και στο φύλλο ενεργειών, που ανοίγει με πάτημα παρατεταμένα και μετά πάτημα στο **Περισσότερες ενέργειες μηνύματος**.
 
-**Swipe a message to the right** to reply to it — the composer opens with that message quoted.
-Swiping past the reply threshold arms the action; releasing before it springs back with nothing sent.
-Reply is also in the actions sheet, reached by touching & holding and then tapping **More message actions**.
+### Διαχωριστικά ημερών
 
-### Day Separators
+Τα μηνύματα ομαδοποιούνται ανά ημέρα. Το διαχωριστικό πάνω από το πρώτο μήνυμα κάθε ημέρας γράφει **Σήμερα**
+ή **Χθες** για τις δύο πιο πρόσφατες ημέρες, και την ίδια την ημερομηνία για τις παλαιότερες.
 
-Messages are grouped by day. The separator above the first message of each day reads **Today**
-or **Yesterday** for the two most recent days, and the date itself for older ones.
+### Μετάβαση στο τελευταίο
 
-### Jump to Latest
+Όταν κυλάτε πίσω σε μια συνομιλία, εμφανίζεται ένα στοιχείο ελέγχου μετάβασης στο τελευταίο.
+Όταν φτάνουν μηνύματα ενώ έχετε κυλήσει πάνω, ονομάζει τον πιο πρόσφατο αποστολέα
+και προσθέτει έναν αριθμό για τα υπόλοιπα αδιάβαστα μηνύματα. Ο αριθμός είναι μηνύματα,
+όχι άτομα — πέντε αδιάβαστα από ένα άτομο διαβάζονται ως το όνομά του **+4**.
 
-Scrolling back through a conversation raises a jump-to-latest control. When messages arrive
-while you are scrolled up, it names the most recent sender and adds a count of the other unread
-messages. That count is messages, not people — five unread from one person reads as their name
-**+4**.
+### Ενέργειες μηνύματος
 
-### Message Actions
+Πατήστε παρατεταμένα ή πατήστε δύο φορές ένα μήνυμα για να ανοίξετε τη γραμμή γρήγορων αντιδράσεων, και μετά πατήστε
+**Περισσότερες ενέργειες μηνύματος** (το εικονίδιο με τις τρεις τελείες σε αυτή τη γραμμή) για να ανοίξετε το
+φύλλο ενεργειών. Η γραμμή emoji τρέχει στο πάνω μέρος του φύλλου — εκεί βρίσκονται οι αντιδράσεις. Από κάτω της,
+εμφανίζεται **Υπογεγραμμένο · επαληθευμένο** σε μήνυμα του οποίου την υπογραφή ο κόμβος σας έλεγξε με το κλειδί του
+αποστολέα, και **Αποδεδειγμένη παράδοση**, **Η απόδειξη παράδοσης απέτυχε** ή **Η απόδειξη παράδοσης δεν ελέγχθηκε**
+όταν η επιβεβαίωση για το μήνυμά σας είχε απόδειξη παράδοσης. Ακολουθούν η ώρα και η κατάσταση παράδοσης του
+μηνύματος, και για εισερχόμενο μήνυμα ο κόμβος που σας το αναμετέδωσε, όπως **Αναμεταδόθηκε από τον Ridge (0x5A)**.
+Καμία αναμετάδοση δεν εμφανίζεται για μήνυμα που ακούστηκε απευθείας από τον αποστολέα ή που ο κόμβος σας πήρε
+μέσω MQTT. Ένα μήνυμα που πέρασε από γέφυρα MQTT και μετά έφτασε στον κόμβο σας μέσω LoRa δείχνει τον τελευταίο
+αναμεταδότη LoRa του, αν ο κόμβος σας τρέχει υλικολογισμικό 2.7.5 ή νεότερο. Μετά ακολουθούν αυτές οι ενέργειες:
 
-Touch & hold or double-tap a message to open the quick reaction bar, then tap **More message actions**
-(the overflow icon on that bar) to open the actions sheet. The emoji row runs across the top of the
-sheet — that is where reactions live. Beneath it, **Signed · verified** appears on a message whose
-signature your node checked against the sender's key, and **Delivery proven**, **Delivery proof
-failed**, or **Delivery proof unchecked** appears when the acknowledgment for your message carried
-a delivery proof. The message's timestamp and delivery status follow, and for a received message
-the node that relayed it to you, such as **Relayed by Ridge (0x5A)**. No relay shows for a message
-heard directly from its sender or one your node got over MQTT. A message that crossed an MQTT bridge
-and then reached your node over LoRa shows its last LoRa relay, if your node runs firmware 2.7.5 or
-later. Then these actions:
+- **Απάντηση** — παραθέστε το μήνυμα στην απάντησή σας
+- **Αντιγραφή** — αντιγράψτε το κείμενο του μηνύματος στο πρόχειρο
+- **Μετάφραση** — μεταφράζει ένα εισερχόμενο μήνυμα στη γλώσσα της συσκευής σας, και εναλλάσσεται ανάμεσα στο αρχικό και το μεταφρασμένο κείμενο (μόνο στην έκδοση Google Play· χρησιμοποιεί μετάφραση στη συσκευή). Η πρώτη μετάφραση σε μια γλώσσα ζητά να κατεβάσετε ένα μοντέλο γλώσσας μίας χρήσης και σας λέει το μέγεθός του, και μετά μεταφράζει μόλις ολοκληρωθεί η λήψη. Αν η λήψη αποτύχει, ή αν το μήνυμα είναι ήδη στη γλώσσα σας, η εφαρμογή το λέει αντί να μεταφράσει
+- **Επιλογή** — ξεκινά πολλαπλή επιλογή, ώστε να ενεργήσετε σε πολλά μηνύματα μαζί
+- **Σίγαση μηνυμάτων από αυτή τη συσκευή σε αυτό το κανάλι** — (μόνο για κανάλια, όχι στα δικά σας μηνύματα) επιλέξτε διάστημα σίγασης από τη λίστα. Τα μηνύματα εξακολουθούν να αποθηκεύονται και να φαίνονται· μόνο οι ειδοποιήσεις και ο ήχος είναι κλειστά, και μόνο σε εκείνο το ένα κανάλι. Ένα μικρό εικονίδιο ηχείου εμφανίζεται δίπλα στο όνομα της σιγασμένης συσκευής, και η ίδια επιλογή του μενού γίνεται **Άρση σίγασης αυτής της συσκευής σε αυτό το κανάλι**. Η σίγαση διατηρείται μετά από επανεκκίνηση της εφαρμογής
+- **Διαγραφή** — αφαιρεί το μήνυμα από αυτό το τηλέφωνο. Λειτουργεί σε οποιοδήποτε μήνυμα της συνομιλίας, δικό σας ή όχι, και δεν το αφαιρεί από τον κόμβο ή το τηλέφωνο κανενός άλλου
 
-- **Reply** — quote the message in your response
-- **Copy** — copy the message text to the clipboard
-- **Translate** — translate a received message into your device language, and toggle between the original and translated text (Google Play build only; uses on-device translation). The first translation into a language asks to download a one-time language model and tells you its size, then translates once the download finishes. If the download fails, or the message is already in your language, the app says so instead of translating
-- **Select** — start multi-select, so you can act on several messages at once
-- **Delete** — remove the message from this phone. It works on any message in the conversation, yours or not, and does not remove it from anyone else's node or phone
+### Προτεραιότητα μηνύματος
 
-### Message Priority
+Η εφαρμογή στέλνει κάθε μήνυμα που συντάσσετε με την ίδια, προεπιλεγμένη προτεραιότητα — δεν υπάρχει
+βαθμίδα έκτακτης ανάγκης ή συναγερμού για να επιλέξετε, και τίποτα στην εφαρμογή δεν ανεβάζει ένα
+άμεσο μήνυμα πάνω από μια εκπομπή καναλιού. Οποιαδήποτε ιεράρχηση ανάμεσά τους γίνεται στο υλικολογισμικό,
+όχι εδώ. (Η εφαρμογή σημειώνει κάποια δική της εσωτερική κίνηση, όπως πακέτα διαχείρισης
+και traceroute, ως αξιόπιστη ή παρασκηνιακή, αλλά αυτό δεν το ελέγχετε από τη σύνταξη μηνυμάτων.)
 
-The app sends every message you compose at the same, default priority — there is no
-emergency or alert tier to choose, and nothing in the app raises a direct message above a
-channel broadcast. Any prioritizing between them happens in firmware, not here. (The app
-does mark some of its own internal traffic, such as admin and traceroute packets, as
-reliable or background, but that is not something you control from the message composer.)
+### Όρια μηνυμάτων
 
-### Message Limits
+- **Μέγιστο μήκος:** 200 byte (περίπου 200 χαρακτήρες για κείμενο ASCII)
+- Το όριο των 200 byte ισχύει για τη σύνταξη μέσα στην εφαρμογή — το ίδιο το όριο ωφέλιμου φορτίου του mesh είναι 233 byte, οπότε μηνύματα από άλλους αποστολείς (π.χ. Λειτουργίες εφαρμογής) μπορεί να φτάσουν λίγο μεγαλύτερα
+- **Περιορισμός ρυθμού:** Το mesh εφαρμόζει δίκαιη κατανομή χρόνου εκπομπής· μεγάλος όγκος μηνυμάτων μπορεί να περιοριστεί
+- **Παράδοση:** Τα μηνύματα ξαναστέλνονται αυτόματα αν δεν έρθει επιβεβαίωση
 
-- **Maximum length:** 200 bytes (approximately 200 characters for ASCII text)
-- The 200-byte cap applies to the in-app composer — the mesh payload limit itself is 233 bytes, so messages from other senders (e.g., App Functions) may arrive slightly longer
-- **Rate limiting:** The mesh enforces airtime fairness; heavy message volume may be throttled
-- **Delivery:** Messages are retried automatically if no acknowledgment is received
+## Καλές πρακτικές
 
-## Best Practices
+- Χρησιμοποιήστε κανάλια για τον συντονισμό ομάδας
+- Χρησιμοποιήστε άμεσα μηνύματα για ιδιωτική επικοινωνία από άτομο σε άτομο
+- Κρατήστε τα μηνύματα σύντομα — το εύρος ζώνης του mesh είναι περιορισμένο
+- Ρυθμίστε κρυπτογράφηση για ευαίσθητες επικοινωνίες
 
-- Use channels for group coordination
-- Use direct messages for private person-to-person communication
-- Keep messages short — mesh bandwidth is limited
-- Configure encryption for sensitive communications
+## Σχετικά θέματα
 
-## Related Topics
-
-- [Nodes](nodes) — tap a node to start a direct message
-- [Settings — Radio & User](settings-radio-user) — configure channel encryption and presets
-- [MQTT](mqtt) — bridge channel messages to the internet
-- [Channel configuration](https://meshtastic.org/docs/configuration/radio/channels) — detailed channel settings on meshtastic.org
+- [Κόμβοι](nodes) — πατήστε έναν κόμβο για να ξεκινήσετε άμεσο μήνυμα
+- [Ρυθμίσεις — Συσκευή και χρήστης](settings-radio-user) — ρύθμιση κρυπτογράφησης και προεπιλογών καναλιού
+- [MQTT](mqtt) — γεφύρωση μηνυμάτων καναλιού προς το internet
+- [Ρύθμιση καναλιών](https://meshtastic.org/docs/configuration/radio/channels) — λεπτομερείς ρυθμίσεις καναλιών στο meshtastic.org

@@ -1,6 +1,6 @@
 ---
-title: Units, Measurement & Locale
-parent: User Guide
+title: Μονάδες, μέτρηση και τοπική ρύθμιση
+parent: Οδηγός χρήστη
 nav_order: 16
 last_updated: 2026-10-21
 description: How the app formats temperature, distance, speed, and other measurements based on your device locale.
@@ -12,155 +12,155 @@ aliases:
   - imperial
 ---
 
-# Units, Measurement & Locale
+# Μονάδες, μέτρηση και τοπική ρύθμιση
 
-The MT_SW app automatically displays temperatures, distances, speeds, and times in the units your device is configured to use. If your device's settings can't express the units you want, an in-app **Units** setting overrides them.
+Η εφαρμογή MT_SW εμφανίζει αυτόματα τις θερμοκρασίες, τις αποστάσεις, τις ταχύτητες και τους χρόνους στις μονάδες που έχει ρυθμίσει η συσκευή σας. Αν οι ρυθμίσεις της συσκευής σας δεν μπορούν να εκφράσουν τις μονάδες που θέλετε, μια ρύθμιση **Μονάδες** μέσα στην εφαρμογή τις παρακάμπτει.
 
-## How It Works
+## Πώς λειτουργεί
 
-MT_SW nodes always transmit data in **metric units** (meters, °C, m/s, hPa, etc.). When the app receives this data, it converts and displays values in whatever unit system your device's locale specifies.
+Οι κόμβοι του mesh μεταδίδουν πάντα δεδομένα σε **μετρικές μονάδες** (μέτρα, °C, m/s, hPa κ.λπ.). Όταν η εφαρμογή λαμβάνει αυτά τα δεδομένα, τα μετατρέπει και τα εμφανίζει στο σύστημα μονάδων που ορίζει η τοπική ρύθμιση της συσκευής σας.
 
-On Android, your measurement preferences are determined by your system **Language & Region** settings. On Desktop (JVM), the app uses the JVM's default `Locale`.
+Στο Android, οι προτιμήσεις μέτρησης καθορίζονται από τις ρυθμίσεις **Γλώσσα και περιοχή** του συστήματος. Στον υπολογιστή (JVM), η εφαρμογή χρησιμοποιεί την προεπιλεγμένη `Locale` της JVM.
 
-Units follow your device's **region**, not the display language. Plain languages — like **English** in the app's own Language setting or Android's per-app language — keep the region your device is set to. A choice that names a region of its own, like **English (Canada)**, overrides it and brings that region's units with it. On Android 16+, the system-wide **Measurement system** preference overrides the region for distance, speed, and the other measurements — but not for temperature, which keeps following the region.
+Οι μονάδες ακολουθούν την **περιοχή** της συσκευής σας, όχι τη γλώσσα εμφάνισης. Απλές γλώσσες — όπως η **Αγγλικά** στη δική ρύθμιση γλώσσας της εφαρμογής ή στη γλώσσα ανά εφαρμογή του Android — διατηρούν την περιοχή που έχει ρυθμίσει η συσκευή σας. Μια επιλογή που ονομάζει δική της περιοχή, όπως η **Αγγλικά (Καναδάς)**, την παρακάμπτει και φέρνει μαζί της τις μονάδες αυτής της περιοχής. Στο Android 16+, η προτίμηση **Σύστημα μέτρησης** σε επίπεδο συστήματος παρακάμπτει την περιοχή για την απόσταση, την ταχύτητα και τις άλλες μετρήσεις — αλλά όχι για τη θερμοκρασία, που συνεχίζει να ακολουθεί την περιοχή.
 
-> 💡 **Tip:** By default there is nothing to configure — change your system measurement preferences and every screen in MT_SW updates automatically. If your device offers no working region or measurement setting (some manufacturer builds don't), set **Settings → Units** in the app instead.
+> 💡 **Συμβουλή:** Κατά προεπιλογή δεν υπάρχει τίποτα να ρυθμίσετε — αλλάξτε τις προτιμήσεις μέτρησης του συστήματος και κάθε οθόνη του MT_SW ενημερώνεται αυτόματα. Αν η συσκευή σας δεν προσφέρει λειτουργική ρύθμιση περιοχής ή μέτρησης (ορισμένες εκδόσεις κατασκευαστών δεν την έχουν), ορίστε αντί γι' αυτό το **Ρυθμίσεις → Μονάδες** μέσα στην εφαρμογή.
 
-## The node's own screen is separate
+## Η δική οθόνη του κόμβου είναι ξεχωριστή
 
-**Settings → Device configuration → Display → Display Units** configures the screen on the node, not the app. The **12 Hour Clock** setting does too, and both apply to the node's display only. Temperature on that screen has its own setting, **Display Fahrenheit**, on the node's Telemetry module. See the [Telemetry module reference](https://meshtastic.org/docs/configuration/module/telemetry#display-fahrenheit) on meshtastic.org.
+Το **Ρυθμίσεις → Ρυθμίσεις συσκευής → Οθόνη → Μονάδες οθόνης** ρυθμίζει την οθόνη του κόμβου, όχι την εφαρμογή. Το ίδιο ισχύει και για το **Ρολόι 12 ωρών**, και οι δύο ισχύουν μόνο για την οθόνη του κόμβου. Η θερμοκρασία σε αυτή την οθόνη έχει δική της ρύθμιση, το **Εμφάνιση Fahrenheit**, στη μονάδα Τηλεμετρίας του κόμβου. Δείτε την [αναφορά μονάδας Τηλεμετρίας](https://meshtastic.org/docs/configuration/module/telemetry#display-fahrenheit) στο meshtastic.org.
 
-If your node list shows miles while the node's screen shows kilometers, this is why: the two are set in different places. Changing the node's setting never alters what the app displays. See the [Display Config](https://meshtastic.org/docs/configuration/radio/display) guide on meshtastic.org for the device-side options.
+Αν η λίστα κόμβων σας δείχνει μίλια ενώ η οθόνη του κόμβου δείχνει χιλιόμετρα, αυτός είναι ο λόγος: οι δύο ρυθμίζονται σε διαφορετικά σημεία. Η αλλαγή της ρύθμισης του κόμβου δεν αλλάζει ποτέ όσα εμφανίζει η εφαρμογή. Δείτε τον οδηγό [Ρύθμιση οθόνης](https://meshtastic.org/docs/configuration/radio/display) στο meshtastic.org για τις επιλογές της πλευράς της συσκευής.
 
 ## Θερμοκρασία
 
-Temperature values from environment sensors are transmitted as **°C** and displayed based on your device's temperature unit preference.
+Οι τιμές θερμοκρασίας από αισθητήρες περιβάλλοντος μεταδίδονται σε **°C** και εμφανίζονται με βάση την προτίμηση μονάδας θερμοκρασίας της συσκευής σας.
 
-![Environment metrics with temperature](../../assets/screenshots/nodes_environment_metrics.png)
+![Μετρήσεις περιβάλλοντος με θερμοκρασία](../../assets/screenshots/nodes_environment_metrics.png)
 
-| Your Setting | You See |
-| ------------ | ------- |
-| Celsius      | 22°C    |
-| Fahrenheit   | 72°F    |
+| Η ρύθμισή σας | Βλέπετε |
+|---|---|
+| Κελσίου | 22°C |
+| Φαρενάιτ | 72°F |
 
-This affects all temperature displays throughout the app: node environment telemetry, soil temperature, dew point, and telemetry chart axes.
+Αυτό επηρεάζει όλες τις εμφανίσεις θερμοκρασίας στην εφαρμογή: την τηλεμετρία περιβάλλοντος των κόμβων, τη θερμοκρασία εδάφους, το σημείο δρόσου και τους άξονες των γραφημάτων τηλεμετρίας.
 
-Temperature follows your locale's **temperature preference**, independent of the distance system. Locales that mix systems work correctly — a UK phone shows miles for distance but **°C** for temperature. On Android 14+, the **Temperature** regional preference (Settings → System → Languages → Regional preferences) overrides the locale default.
+Η θερμοκρασία ακολουθεί την **προτίμηση θερμοκρασίας** της τοπικής ρύθμισής σας, ανεξάρτητα από το σύστημα αποστάσεων. Οι τοπικές ρυθμίσεις που συνδυάζουν συστήματα λειτουργούν σωστά — ένα τηλέφωνο στο Ηνωμένο Βασίλειο δείχνει μίλια για την απόσταση αλλά **°C** για τη θερμοκρασία. Στο Android 14+, η περιφερειακή προτίμηση **Θερμοκρασία** (Ρυθμίσεις → Σύστημα → Γλώσσες → Περιφερειακές προτιμήσεις) παρακάμπτει την προεπιλογή της τοπικής ρύθμισης.
 
-## Distance & Altitude
+## Απόσταση και υψόμετρο
 
-Distances between nodes and GPS altitudes are transmitted as **meters** and automatically scaled and converted.
+Οι αποστάσεις μεταξύ κόμβων και τα υψόμετρα GPS μεταδίδονται σε **μέτρα** και κλιμακώνονται και μετατρέπονται αυτόματα.
 
-![Distance info display](../../assets/screenshots/nodes_distance_info.png)
+![Εμφάνιση πληροφοριών απόστασης](../../assets/screenshots/nodes_distance_info.png)
 
-| Your Setting                     | Small Distance | Large Distance         | Altitude |
-| -------------------------------- | -------------- | ---------------------- | -------- |
-| Metric                           | 350 m          | 2.5 km | 1,200 m  |
-| Imperial (US) | 1,148 ft       | 1.6 mi | 3,937 ft |
+| Η ρύθμισή σας | Μικρή απόσταση | Μεγάλη απόσταση | Υψόμετρο |
+|---|---|---|---|
+| Μετρικό | 350 m | 2,5 km | 1.200 m |
+| Αγγλοσαξονικό (ΗΠΑ) | 1.148 ft | 1,6 mi | 3.937 ft |
 
-The app uses natural scaling — short distances stay in meters or feet, while longer distances switch to kilometers or miles automatically.
+Η εφαρμογή χρησιμοποιεί φυσική κλιμάκωση — οι μικρές αποστάσεις μένουν σε μέτρα ή πόδια, ενώ οι μεγαλύτερες αλλάζουν αυτόματα σε χιλιόμετρα ή μίλια.
 
-### Where these appear
+### Πού εμφανίζονται αυτά
 
-- **Node list** — distance and bearing to each node
-- **Node detail** — altitude, distance from your position
-- **Map** — waypoint distances, traceroute hop distances
-- **Compass** — distance to selected node
+- **Λίστα κόμβων** — απόσταση και κατεύθυνση προς κάθε κόμβο
+- **Λεπτομέρειες κόμβου** — υψόμετρο, απόσταση από τη θέση σας
+- **Χάρτης** — αποστάσεις σημείων αναφοράς, αποστάσεις αλμάτων ανίχνευσης διαδρομής
+- **Πυξίδα** — απόσταση προς τον επιλεγμένο κόμβο
 
-## Speed
+## Ταχύτητα
 
-GPS ground speed is displayed in your locale's preferred speed unit.
+Η ταχύτητα εδάφους GPS εμφανίζεται στη μονάδα ταχύτητας που προτιμά η τοπική ρύθμισή σας.
 
-| Your Setting                     | You See |
-| -------------------------------- | ------- |
-| Metric                           | 12 km/h |
-| Imperial (US) | 7 mph   |
+| Η ρύθμισή σας | Βλέπετε |
+|---|---|
+| Μετρικό | 12 km/h |
+| Αγγλοσαξονικό (ΗΠΑ) | 7 mph |
 
-## Wind
+## Άνεμος
 
-Wind speed, gust and lull are transmitted by the sensor as **m/s** and converted for display — the app shows the unit weather forecasts use in your region, not the raw sensor unit.
+Η ταχύτητα ανέμου, η ριπή και η ύφεση μεταδίδονται από τον αισθητήρα σε **m/s** και μετατρέπονται για εμφάνιση — η εφαρμογή δείχνει τη μονάδα που χρησιμοποιούν οι καιρικές προγνώσεις στην περιοχή σας, και όχι τη μονάδα του αισθητήρα.
 
-| Your Setting                     | You See                   |
-| -------------------------------- | ------------------------- |
-| Metric                           | 18.0 km/h |
-| Imperial (US) | 11.2 mph  |
+| Η ρύθμισή σας | Βλέπετε |
+|---|---|
+| Μετρικό | 18.0 km/h |
+| Αγγλοσαξονικό (ΗΠΑ) | 11.2 mph |
 
-All three read in the same unit wherever they appear: the Node Detail environment section, the Environment Telemetry log, and the charts.
+Και οι τρεις εμφανίζονται στην ίδια μονάδα όπου κι αν βρίσκονται: στην ενότητα περιβάλλοντος των Λεπτομερειών κόμβου, στο αρχείο καταγραφής τηλεμετρίας περιβάλλοντος και στα γραφήματα.
 
 ## Βάρος
 
-Readings from a connected scale are transmitted in **kg** and converted for display.
+Οι μετρήσεις από συνδεδεμένη ζυγαριά μεταδίδονται σε **kg** και μετατρέπονται για εμφάνιση.
 
-| Your Setting                     | You See                 |
-| -------------------------------- | ----------------------- |
-| Metric                           | 1.50 kg |
-| Imperial (US) | 3.31 lb |
+| Η ρύθμισή σας | Βλέπετε |
+|---|---|
+| Μετρικό | 1.50 kg |
+| Αγγλοσαξονικό (ΗΠΑ) | 3.31 lb |
 
-## Rainfall
+## Βροχόπτωση
 
-Rainfall measurements (1-hour and 24-hour totals) are transmitted as **mm** and converted for display.
+Οι μετρήσεις βροχόπτωσης (σύνολα 1 ώρας και 24 ωρών) μεταδίδονται σε **mm** και μετατρέπονται για εμφάνιση.
 
-| Your Setting                     | You See                 |
-| -------------------------------- | ----------------------- |
-| Metric                           | 12.0 mm |
-| Imperial (US) | 0.47 in |
+| Η ρύθμισή σας | Βλέπετε |
+|---|---|
+| Μετρικό | 12.0 mm |
+| Αγγλοσαξονικό (ΗΠΑ) | 0.47 in |
 
-## Units That Never Change
+## Μονάδες που δεν αλλάζουν ποτέ
 
-Some units are international standards and are displayed the same way regardless of your locale:
+Ορισμένες μονάδες είναι διεθνή πρότυπα και εμφανίζονται με τον ίδιο τρόπο ανεξάρτητα από την τοπική ρύθμιση:
 
-| Measurement                      | Unit                                                                                | Why                                                                                           |
-| -------------------------------- | ----------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
-| Barometric pressure              | hPa                                                                                 | International meteorological standard                                                         |
-| Heading / bearing                | ° (degrees)                                                      | Universal navigation convention                                                               |
-| Radiation                        | µR/h                                                                                | Standard dosimetry unit                                                                       |
-| GPS coordinates                  | decimal degrees                                                                     | Universal geographic standard                                                                 |
-| Humidity, battery, soil moisture | %                                                                                   | Universal                                                                                     |
-| Data sizes and transfer rates    | B, kB, MB, GB (decimal: 1 MB is 1,000,000 bytes) | Matches the storage figures Android shows; the number itself follows your locale's formatting |
+| Μέτρηση | Μονάδα | Γιατί |
+|---|---|---|
+| Ατμοσφαιρική πίεση | hPa | Διεθνές μετεωρολογικό πρότυπο |
+| Κατεύθυνση / ρότα | ° (μοίρες) | Καθολική σύμβαση πλοήγησης |
+| Ακτινοβολία | µR/h | Τυποποιημένη μονάδα δοσιμετρίας |
+| Συντεταγμένες GPS | δεκαδικές μοίρες | Καθολικό γεωγραφικό πρότυπο |
+| Υγρασία, μπαταρία, υγρασία εδάφους | % | Καθολικό |
+| Μεγέθη δεδομένων και ρυθμοί μεταφοράς | B, kB, MB, GB (δεκαδικά: 1 MB είναι 1.000.000 bytes) | Ταιριάζει με τα μεγέθη αποθήκευσης που δείχνει το Android· ο ίδιος ο αριθμός ακολουθεί τη μορφοποίηση της τοπικής σας ρύθμισης |
 
-## Date & Time
+## Ημερομηνία και ώρα
 
-All timestamps throughout the app — last heard, message times, telemetry logs, chart axes — follow your device's date and time preferences.
+Όλες οι χρονοσημάνσεις στην εφαρμογή — τελευταία ακρόαση, ώρες μηνυμάτων, αρχεία καταγραφής τηλεμετρίας, άξονες γραφημάτων — ακολουθούν τις προτιμήσεις ημερομηνίας και ώρας της συσκευής σας.
 
-| Setting          | What It Controls | Example                                          |
-| ---------------- | ---------------- | ------------------------------------------------ |
-| **24-Hour Time** | Clock format     | 14:30 vs 2:30 PM |
-| **Date Format**  | Date ordering    | 09/05/2026 vs 05/09/2026                         |
+| Ρύθμιση | Τι ελέγχει | Παράδειγμα |
+|---|---|---|
+| **Ώρα 24 ωρών** | Μορφή ρολογιού | 14:30 αντί για 2:30 μ.μ. |
+| **Μορφή ημερομηνίας** | Σειρά ημερομηνίας | 09/05/2026 αντί για 05/09/2026 |
 
-The app also uses **relative time** where it makes sense — for example, "5 min ago" or "2 hours ago" in the node list — which is automatically localized into your device language.
+Η εφαρμογή χρησιμοποιεί επίσης **σχετική ώρα** όπου έχει νόημα — για παράδειγμα, «πριν από 5 λεπτά» ή «πριν από 2 ώρες» στη λίστα κόμβων — η οποία μεταφράζεται αυτόματα στη γλώσσα της συσκευής σας.
 
-## Changing Your Measurement System
+## Αλλαγή του συστήματος μέτρησης
 
-By default the app follows your device, and your measurement system (metric vs imperial) is tied to your region setting:
+Κατά προεπιλογή η εφαρμογή ακολουθεί τη συσκευή σας, και το σύστημα μέτρησης (μετρικό ή αγγλοσαξονικό) συνδέεται με τη ρύθμιση της περιοχής σας:
 
-1. Open **Android Settings → System → Language & Region**
-2. Change your **Region**
-3. Return to MT_SW — values update immediately
+1. Ανοίξτε **Ρυθμίσεις Android → Σύστημα → Γλώσσα και περιοχή**
+2. Αλλάξτε την **Περιοχή**
+3. Επιστρέψτε στο MT_SW — οι τιμές ενημερώνονται αμέσως
 
-On Android 16+, the system-wide **Measurement system** preference overrides the region for distance, speed, and the other measurements — but not for temperature. Temperature is resolved separately, and on Android 14+ you override it on its own under **Regional preferences → Temperature**.
+Στο Android 16+, η προτίμηση **Σύστημα μέτρησης** σε επίπεδο συστήματος παρακάμπτει την περιοχή για την απόσταση, την ταχύτητα και τις άλλες μετρήσεις — αλλά όχι για τη θερμοκρασία. Η θερμοκρασία επιλύεται χωριστά, και στο Android 14+ την παρακάμπτετε μόνη της στο **Περιφερειακές προτιμήσεις → Θερμοκρασία**.
 
-Not every English region is fully metric. **English (United Kingdom)** uses miles and feet for distance, so the node list shows miles and altitude in feet. For metric distances, set the app's **Units** setting to Metric (see [Overriding the Units in the App](#overriding-the-units-in-the-app)), or choose a fully metric region such as English (Canada), English (Ireland), or English (New Zealand).
+Δεν είναι όλες οι αγγλόφωνες περιοχές πλήρως μετρικές. Η **Αγγλικά (Ηνωμένο Βασίλειο)** χρησιμοποιεί μίλια και πόδια για την απόσταση, οπότε η λίστα κόμβων δείχνει μίλια και υψόμετρο σε πόδια. Για μετρικές αποστάσεις, ορίστε τη ρύθμιση **Μονάδες** της εφαρμογής σε Μετρικό (δείτε [Παράκαμψη μονάδων στην εφαρμογή](#overriding-the-units-in-the-app)), ή επιλέξτε μια πλήρως μετρική περιοχή, όπως Αγγλικά (Καναδάς), Αγγλικά (Ιρλανδία) ή Αγγλικά (Νέα Ζηλανδία).
 
-Some phones do not offer the **Regional preferences** menu at all and list only English (United States). On those devices, use the app's **Units** setting (see [Overriding the Units in the App](#overriding-the-units-in-the-app)).
+Ορισμένα τηλέφωνα δεν προσφέρουν καθόλου το μενού **Περιφερειακές προτιμήσεις** και εμφανίζουν μόνο τα Αγγλικά (Ηνωμένες Πολιτείες). Σε αυτές τις συσκευές, χρησιμοποιήστε τη ρύθμιση **Μονάδες** της εφαρμογής (δείτε [Παράκαμψη μονάδων στην εφαρμογή](#overriding-the-units-in-the-app)).
 
-### Overriding the units in the app
+### Παράκαμψη των μονάδων στην εφαρμογή
 
-Not every device can express every preference — some manufacturer builds ship no regional preferences at all, some
-offer only one English variant, and UK regions are imperial for distance even if you'd rather read altitude in
-meters. For those cases the app has its own switch:
+Δεν μπορεί κάθε συσκευή να εκφράσει κάθε προτίμηση — ορισμένες εκδόσεις κατασκευαστών δεν έχουν καθόλου περιφερειακές προτιμήσεις, κάποιες προσφέρουν μόνο μία
+παραλλαγή της αγγλικής, και οι περιοχές του Ηνωμένου Βασιλείου χρησιμοποιούν αγγλοσαξονικές μονάδες για την απόσταση, ακόμη κι αν προτιμάτε να διαβάζετε το υψόμετρο
+σε μέτρα. Για αυτές τις περιπτώσεις η εφαρμογή έχει τον δικό της διακόπτη:
 
-1. In MT_SW, open **Settings → Units**
-2. Choose **System default**, **Metric**, or **Imperial**
-3. Every screen updates immediately — no restart needed
+1. Στο MT_SW, ανοίξτε **Ρυθμίσεις → Μονάδες**
+2. Επιλέξτε **Προεπιλογή συστήματος**, **Μετρικό** ή **Αγγλοσαξονικό**
+3. Κάθε οθόνη ενημερώνεται αμέσως — δεν χρειάζεται επανεκκίνηση
 
-**System default** follows your phone's or computer's region and measurement settings. Forcing **Metric** or **Imperial** applies to
-everything, temperature included (metric → °C, imperial → °F), even where the system's own regional preferences say
-otherwise. The setting exists on Android and Desktop alike.
+Η **Προεπιλογή συστήματος** ακολουθεί τις ρυθμίσεις περιοχής και μέτρησης του τηλεφώνου ή του υπολογιστή σας. Η επιβολή **Μετρικό** ή **Αγγλοσαξονικό**
+ισχύει για όλα, και για τη θερμοκρασία (μετρικό → °C, αγγλοσαξονικό → °F), ακόμη κι όταν οι περιφερειακές προτιμήσεις του συστήματος λένε κάτι
+διαφορετικό. Η ρύθμιση υπάρχει τόσο στο Android όσο και στον υπολογιστή.
 
-## Related Topics
+## Σχετικά θέματα
 
-- [Node Metrics](node-metrics) — where temperature, distance, and sensor values are displayed
-- [Telemetry & Sensors](telemetry-and-sensors) — the sensors that produce these measurements
-- [Measurement & Formatting](../developer/measurement) — developer reference for the formatting utilities
-- [Settings — Radio & User](settings-radio-user) — the Display config that sets units on the node's own screen
-- [Display Config](https://meshtastic.org/docs/configuration/radio/display) — units, clock, and compass settings for the node's own screen, on meshtastic.org
+- [Μετρήσεις κόμβου](node-metrics) — πού εμφανίζονται η θερμοκρασία, η απόσταση και οι τιμές αισθητήρων
+- [Τηλεμετρία και αισθητήρες](telemetry-and-sensors) — οι αισθητήρες που παράγουν αυτές τις μετρήσεις
+- [Μέτρηση και μορφοποίηση](../developer/measurement) — τεκμηρίωση προγραμματιστή για τα εργαλεία μορφοποίησης
+- [Ρυθμίσεις — Συσκευή & Χρήστης](settings-radio-user) — η διαμόρφωση οθόνης που ορίζει τις μονάδες στην οθόνη του κόμβου
+- [Ρύθμιση οθόνης](https://meshtastic.org/docs/configuration/radio/display) — μονάδες, ρολόι και ρυθμίσεις πυξίδας για την οθόνη του κόμβου, στο meshtastic.org

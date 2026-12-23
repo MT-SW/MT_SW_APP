@@ -1,6 +1,6 @@
 ---
-title: Notifications
-parent: User Guide
+title: Ειδοποιήσεις
+parent: Οδηγός χρήστη
 nav_order: 18
 last_updated: 2026-12-22
 description: What each MT_SW notification is for, how to silence one kind without the others, and what you can do from a message notification or a watch.
@@ -11,68 +11,75 @@ aliases:
   - smartwatch
 ---
 
-# Notifications
+# Ειδοποιήσεις
 
-MT_SW posts a notification when something on the mesh needs you while the app is out of sight: a message, a new node, a low battery, or a notice from your node. Each kind is its own Android notification category, so you can silence one and keep the rest.
+Το MT_SW εμφανίζει ειδοποίηση όταν κάτι στο mesh χρειάζεται την προσοχή σας ενώ η εφαρμογή δεν είναι μπροστά σας: ένα μήνυμα, ένας νέος κόμβος, χαμηλή μπαταρία ή μια ανακοίνωση από τον κόμβο σας. Κάθε είδος είναι δική του κατηγορία ειδοποίησης του Android, οπότε μπορείτε να σιγήσετε ένα και να αφήσετε τα υπόλοιπα.
 
-## Notification categories
+## Κατηγορίες ειδοποιήσεων
 
-To see the categories, tap **App Notifications** in the **Information** section of **Settings**. It opens Android's notification settings for MT_SW, where the categories sit in three groups.
+Για να δείτε τις κατηγορίες, πατήστε **Ειδοποιήσεις εφαρμογής** στην ενότητα **Πληροφορίες** των **Ρυθμίσεων**. Ανοίγει οι ρυθμίσεις ειδοποιήσεων του Android για το MT_SW, όπου οι κατηγορίες βρίσκονται σε τρεις ομάδες.
 
-| Group    | Category                                                      | Posted for                                                                      | Tapping it opens                                          |
-| -------- | ------------------------------------------------------------- | ------------------------------------------------------------------------------- | --------------------------------------------------------- |
-| Μηνύματα | Direct message notifications                                  | A message sent directly to you                                                  | The conversation                                          |
-| Μηνύματα | Broadcast message notifications                               | A message on one of your channels                                               | The channel                                               |
-| Μηνύματα | Reaction notifications                                        | An emoji reaction to a message in one of your conversations                     | The conversation                                          |
-| Μηνύματα | Waypoint notifications                                        | A waypoint shared on the mesh, or a geofence crossing                           | The waypoint on the map                                   |
-| Μηνύματα | Alert notifications                                           | A critical alert from a node                                                    | The conversation                                          |
-| Mesh     | New node notifications                                        | A node heard for the first time                                                 | The node's details, or the node list when several are new |
-| Mesh     | Mesh invitation notifications                                 | An invitation to join a nearby mesh                                             | Local Mesh Discovery                                      |
-| Mesh     | Low battery notifications (favorite nodes) | A favorite node's battery running low                                           | The node's details                                        |
-| Συσκευή  | Ειδοποιήσεις Υπηρεσίας                                        | The connection to your node while the app runs in the background                | The app                                                   |
-| Συσκευή  | Low battery notifications                                     | Your node's battery running low                                                 | The node's details                                        |
-| Συσκευή  | Radio notifications                                           | Notices from your node, such as key verification requests and security warnings | The app                                                   |
-| Συσκευή  | Update and connection notifications                           | A firmware update for your node, or a problem reconnecting to it                | Firmware update, or Connections                           |
+Στο iPhone/iPad αυτή η γραμμή λέγεται **Ειδοποιήσεις (στις ρυθμίσεις iPhone)** και ανοίγει τη σελίδα της εφαρμογής στις Ρυθμίσεις του iPhone. Εκεί βρίσκονται οι ρυθμίσεις ειδοποιήσεων του συστήματος (ήχος, banner, σήμανση, οθόνη κλειδώματος) και οι διακόπτες για το ποια συμβάντα εμφανίζουν ειδοποίηση: άμεσο μήνυμα, νέοι κόμβοι, χαμηλή μπαταρία, αντιδράσεις, σημεία πορείας και ο ήχος όσο η εφαρμογή είναι ανοιχτή. Μια αλλαγή στις ρυθμίσεις του iPhone ισχύει αμέσως, και οι αλλαγές που κάνει η ίδια η εφαρμογή (για παράδειγμα η αυτόματη απενεργοποίηση των ειδοποιήσεων νέων κόμβων σε μια εκδήλωση) φαίνονται εκεί.
 
-By default, direct messages, alerts and notices from your node pop up on screen, mesh invitations and the service notification arrive without a sound, and the rest make a sound. Android keeps whatever you change on a category, and the app cannot change it back.
+| Ομάδα | Κατηγορία | Εμφανίζεται για | Όταν την πατήσετε, ανοίγει |
+|---|---|---|---|
+| Μηνύματα | Ειδοποιήσεις άμεσου μηνύματος | Ένα μήνυμα που σας στάλθηκε απευθείας | Η συνομιλία |
+| Μηνύματα | Ειδοποιήσεις μηνύματος εκπομπής | Ένα μήνυμα σε ένα από τα κανάλια σας | Το κανάλι |
+| Μηνύματα | Ειδοποιήσεις αντιδράσεων | Μια αντίδραση με emoji σε μήνυμα μιας από τις συνομιλίες σας | Η συνομιλία |
+| Μηνύματα | Ειδοποιήσεις σημείων πορείας | Ένα σημείο πορείας που μοιράστηκε στο mesh, ή διέλευση γεωφράγματος | Το σημείο πορείας στον χάρτη |
+| Μηνύματα | Ειδοποιήσεις συναγερμού | Ένας κρίσιμος συναγερμός από κόμβο | Η συνομιλία |
+| Mesh | Ειδοποιήσεις νέων κόμβων | Ένας κόμβος που ακούστηκε για πρώτη φορά | Τα στοιχεία του κόμβου, ή η λίστα κόμβων όταν είναι πολλοί νέοι |
+| Mesh | Φύλακας κόμβου | Ένας κόμβος σιωπηλός για περισσότερο από όσο ορίσατε γι' αυτόν στον φύλακα | Τα στοιχεία του κόμβου |
+| Mesh | Ειδοποιήσεις πρόσκλησης mesh | Μια πρόσκληση για σύνδεση σε κοντινό mesh | Τοπική ανακάλυψη Mesh |
+| Mesh | Ειδοποιήσεις χαμηλής μπαταρίας (αγαπημένοι κόμβοι) | Η μπαταρία ενός αγαπημένου κόμβου εξαντλείται | Τα στοιχεία του κόμβου |
+| Συσκευή | Ειδοποιήσεις υπηρεσίας | Η σύνδεση με τον κόμβο σας όταν η εφαρμογή τρέχει στο παρασκήνιο | Η εφαρμογή |
+| Συσκευή | Ειδοποιήσεις χαμηλής μπαταρίας | Η μπαταρία του κόμβου σας εξαντλείται | Τα στοιχεία του κόμβου |
+| Συσκευή | Ειδοποιήσεις συσκευής | Ανακοινώσεις από τον κόμβο σας, όπως αιτήματα επαλήθευσης κλειδιών και προειδοποιήσεις ασφαλείας | Η εφαρμογή |
+| Συσκευή | Ειδοποιήσεις ενημέρωσης και σύνδεσης | Μια ενημέρωση υλικολογισμικού για τον κόμβο σας, ή πρόβλημα επανασύνδεσης μαζί του | Ενημέρωση υλικολογισμικού ή Συνδέσεις |
 
-Alert notifications play an alarm sound. To let them through Do Not Disturb as well, open the category and allow it to override Do Not Disturb, which is the step [Getting Started](onboarding#critical-alerts-permission) offers during setup.
+Από προεπιλογή, τα άμεσα μηνύματα, οι συναγερμοί και οι ανακοινώσεις από τον κόμβο σας εμφανίζονται πάνω στην οθόνη, ενώ οι προσκλήσεις mesh και η ειδοποίηση υπηρεσίας έρχονται χωρίς ήχο, και οι υπόλοιπες κάνουν ήχο. Το Android κρατά ό,τι αλλάξετε σε μια κατηγορία, και η εφαρμογή δεν μπορεί να το επαναφέρει.
 
-New nodes share one notification, which counts them and lists the newest five. It alerts at most once every 15 minutes and updates without a sound in between.
+Οι ειδοποιήσεις συναγερμού παίζουν ήχο συναγερμού. Για να περνούν και από τη Μη ενόχληση, ανοίξτε την κατηγορία και επιτρέψτε της να παρακάμπτει τη Μη ενόχληση· αυτό είναι το βήμα που προτείνει η [Εισαγωγή](onboarding#critical-alerts-permission) κατά την ρύθμιση.
 
-The service notification stays in the shade while MT_SW is connected in the background. It shows the connection state, and also shows progress while a firmware update or a preset scan runs. On Android 16 and newer you can turn it into a [Live Update](connections#live-update) that shows your mesh or one node in the status bar and in this notification, with a **Stop Live Update** action to end it.
+Οι νέοι κόμβοι μοιράζονται μία ειδοποίηση, που τους μετράει και εμφανίζει τους πέντε πιο πρόσφατους. Ειδοποιεί το πολύ μία φορά κάθε 15 λεπτά και ενημερώνεται χωρίς ήχο στο ενδιάμεσο.
 
-On a TV the app disconnects from your node when you leave it, once any firmware update or preset scan has finished, and reconnects when you open it again.
+Η ειδοποίηση υπηρεσίας μένει στην επάνω γραμμή όσο το MT_SW είναι συνδεδεμένο στο παρασκήνιο. Δείχνει την κατάσταση σύνδεσης και προχωρά όταν τρέχει ενημέρωση υλικολογισμικού ή σάρωση προρρυθμίσεων. Στο Android 16 και νεότερο μπορείτε να τη μετατρέψετε σε [προσαρμοστική ειδοποίηση](connections#adaptive-notifications) που δείχνει στη γραμμή κατάστασης το mesh σας ή έναν κόμβο.
 
-> ℹ️ **Note:** The Desktop app has no notification categories. It switches notifications from its own settings instead, described in [Notification Preferences](desktop#notification-preferences).
+Σε τηλεόραση η εφαρμογή αποσυνδέεται από τον κόμβο σας όταν την αφήσετε, αφού τελειώσει τυχόν ενημέρωση υλικολογισμικού ή σάρωση προρρυθμίσεων, και επανασυνδέεται όταν την ανοίξετε ξανά.
 
-## When a message notifies you
+> ℹ️ **Σημείωση:** Η εφαρμογή για υπολογιστή δεν έχει κατηγορίες ειδοποιήσεων. Ενεργοποιεί και απενεργοποιεί τις ειδοποιήσεις από τις δικές της ρυθμίσεις, όπως περιγράφεται στις [Προτιμήσεις ειδοποιήσεων](desktop#notification-preferences).
 
-One notification collects each conversation's recent messages. Whether a new message adds to it depends on where you are:
+## Πότε ένα μήνυμα σας ειδοποιεί
 
-- **Reading that conversation:** nothing is posted, since the message is already on screen.
-- **In the app, on another screen:** the notification updates without a sound.
-- **Anywhere else:** the notification updates and alerts you as its category is set to.
+Μία ειδοποίηση συγκεντρώνει τα πρόσφατα μηνύματα κάθε συνομιλίας. Το αν ένα νέο μήνυμα προστίθεται σε αυτήν εξαρτάται από το πού βρίσκεστε:
 
-Muting a conversation or a channel stops its notifications, except for a message that mentions you. Muting a node stops its notifications even when it mentions you. How to mute is in [Messages & Channels](messages-and-channels). A critical alert still alerts you while you are reading its conversation, and only muting silences it. A channel muted on the radio is silenced on the phone too, except for a critical alert or a message that mentions you.
+- **Διαβάζετε εκείνη τη συνομιλία:** δεν εμφανίζεται τίποτα, αφού το μήνυμα είναι ήδη στην οθόνη.
+- **Στην εφαρμογή, σε άλλη οθόνη:** η ειδοποίηση ενημερώνεται χωρίς ήχο.
+- **Οπουδήποτε αλλού:** η ειδοποίηση ενημερώνεται και σας ειδοποιεί, όπως έχει ρυθμιστεί η κατηγορία της.
 
-## Acting from a notification
+Η σίγαση μιας συνομιλίας ή ενός καναλιού σταματά τις ειδοποιήσεις της, εκτός από ένα μήνυμα που σας αναφέρει. Η σίγαση ενός κόμβου σταματά τις ειδοποιήσεις του, ακόμη και όταν σας αναφέρει. Πώς γίνεται η σίγαση περιγράφεται στο [Μηνύματα και κανάλια](messages-and-channels). Ένας κρίσιμος συναγερμός σας ειδοποιεί ακόμη και όταν διαβάζετε τη συνομιλία του, και μόνο η σίγαση τον σιγάζει. Ένα κανάλι σιγασμένο στη συσκευή είναι σιγασμένο και στο τηλέφωνο, εκτός από κρίσιμο συναγερμό ή μήνυμα που σας αναφέρει.
 
-A message notification has three actions:
+## Ενέργειες από μια ειδοποίηση
 
-- **Reply** sends a message to that conversation without opening the app. The notification then updates to show your reply.
-- **Mark as read** clears the conversation's unread count and dismisses the notification.
-- **👍** reacts to the newest message with a thumbs-up.
+Μια ειδοποίηση μηνύματος έχει τρεις ενέργειες:
 
-On Android 11 and newer, a message notification can also open as a floating bubble, described in [Conversation Bubbles](messages-and-channels#conversation-bubbles).
+- **Απάντηση** στέλνει μήνυμα σε εκείνη τη συνομιλία χωρίς να ανοίξει η εφαρμογή. Η ειδοποίηση τότε ενημερώνεται και δείχνει την απάντησή σας.
+- **Σήμανση ως διαβασμένο** καθαρίζει τον μετρητή αδιάβαστων της συνομιλίας και κλείνει την ειδοποίηση.
+- **👍** αντιδρά στο τελευταίο μήνυμα με αντίχειρα προς τα πάνω.
 
-## On a watch
+Στο Android 11 και νεότερο, μια ειδοποίηση μηνύματος μπορεί επίσης να ανοίξει ως αιωρούμενη φούσκα, που περιγράφεται στις [Φούσκες συνομιλιών](messages-and-channels#conversation-bubbles).
 
-A Wear OS watch paired with your phone shows every MT_SW notification except the service notification, which Android keeps on the phone because it never goes away. A message notification keeps its actions on the watch, and **Reply** there can offer suggested replies. The watch's own notification settings decide whether MT_SW appears on it at all.
+## Στο ρολόι
 
-## Related Topics
+Ένα ρολόι Wear OS συνδεδεμένο με το τηλέφωνό σας δείχνει κάθε ειδοποίηση του MT_SW εκτός από την ειδοποίηση υπηρεσίας, την οποία το Android κρατά στο τηλέφωνο επειδή δεν φεύγει ποτέ. Μια ειδοποίηση μηνύματος κρατά τις ενέργειές της στο ρολόι, και η **Απάντηση** εκεί μπορεί να προτείνει έτοιμες απαντήσεις. Οι δικές του ρυθμίσεις ειδοποιήσεων του ρολογιού αποφασίζουν αν το MT_SW εμφανίζεται σε αυτό καθόλου.
 
-- [Messages & Channels](messages-and-channels) — muting conversations and nodes, bubbles, and message states
-- [Getting Started](onboarding) — the notification and critical alert steps of setup
-- [Firmware Updates](firmware) — the screen an update notification opens
-- [Local Mesh Discovery](discovery) — what a mesh invitation offers
+## Δοκιμαστικές ειδοποιήσεις
+
+Στις Ρυθμίσεις (υπολογιστή και τηλέφωνο) υπάρχουν τρία δοκιμαστικά κουμπιά: «Δοκιμή συναγερμού (SOS)», «Δοκιμή ανακοίνωσης από τη συσκευή» και «Δοκιμή ειδοποίησης νέου κόμβου». Δείχνουν αμέσως πώς μοιάζουν αυτές οι ειδοποιήσεις και αν φτάνουν καθόλου, χωρίς να περιμένετε πραγματικό συμβάν. Ένα είδος που είναι απενεργοποιημένο στις ρυθμίσεις δεν φτάνει ούτε ως δοκιμή. Η δοκιμή του φύλακα κόμβου βρίσκεται στα στοιχεία του κόμβου.
+
+## Σχετικά θέματα
+
+- [Μηνύματα και κανάλια](messages-and-channels) — σίγαση συνομιλιών και κόμβων, φούσκες και καταστάσεις μηνυμάτων
+- [Εισαγωγή](onboarding) — τα βήματα ειδοποιήσεων και κρίσιμων συναγερμών της ρύθμισης
+- [Ενημερώσεις υλικολογισμικού](firmware) — η οθόνη που ανοίγει μια ειδοποίηση ενημέρωσης
+- [Τοπική ανακάλυψη Mesh](discovery) — τι προσφέρει μια πρόσκληση mesh

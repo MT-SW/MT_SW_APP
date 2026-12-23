@@ -1,294 +1,294 @@
 ---
-title: Settings — Radio & User
-parent: User Guide
+title: Ρυθμίσεις — Συσκευή & Χρήστης
+parent: Οδηγός χρήστη
 nav_order: 7
 last_updated: 2026-12-18
 description: Configure your node hardware, LoRa presets, user profile, position sharing, power management, and security.
 aliases:
-  - ρυθμίσεις
+  - settings
   - radio-config
   - user-config
   - lora
 ---
 
-# Settings — Radio & User
+# Ρυθμίσεις — Συσκευή & Χρήστης
 
-Configure your node's user identity, region and LoRa parameters, position and power behavior, network and Bluetooth connectivity, and security settings.
+Ρυθμίστε την ταυτότητα χρήστη του κόμβου σας, την περιοχή και τις παραμέτρους LoRa, τη συμπεριφορά θέσης και ισχύος, τη σύνδεση δικτύου και Bluetooth, καθώς και τις ρυθμίσεις ασφαλείας.
 
-## How these screens work
+## Πώς λειτουργούν αυτές οι οθόνες
 
-Everything here is on the **Settings** screen. **User**, **LoRa**, **Channels** and **Security** are
-listed there directly, under **Configuration**. **Device**, **Position**, **Power**, **Network**,
-**Display** and **Bluetooth** are one level down, under **Settings → Device configuration**.
-**Network** appears only on nodes with Wi-Fi or Ethernet, and **Bluetooth** only on nodes with Bluetooth.
+Όλα βρίσκονται στην οθόνη **Ρυθμίσεις**. Τα **Χρήστης**, **LoRa**, **Κανάλια** και **Ασφάλεια**
+εμφανίζονται εκεί απευθείας, στην ενότητα **Διαμόρφωση**. Τα **Συσκευή**, **Θέση**, **Ισχύς**, **Δίκτυο**,
+**Οθόνη** και **Bluetooth** βρίσκονται ένα επίπεδο πιο κάτω, στο **Ρυθμίσεις → Ρυθμίσεις συσκευής**.
+Το **Δίκτυο** εμφανίζεται μόνο σε κόμβους με Wi-Fi ή Ethernet, και το **Bluetooth** μόνο σε κόμβους με Bluetooth.
 
-The **Search settings** field at the top of the **Settings** screen finds a setting by its name, its
-description, or a related term such as _ttl_ for **Hop Limit**. Choosing a result opens the screen
-that holds the setting, scrolls to it, and highlights it for a moment. While you administer a
-remote node, the results leave out this phone's own app settings.
+Το πεδίο **Αναζήτηση ρυθμίσεων** στο επάνω μέρος της οθόνης **Ρυθμίσεις** βρίσκει μια ρύθμιση με βάση το όνομα, την
+περιγραφή της ή έναν σχετικό όρο, όπως *ttl* για το **Όριο αλμάτων**. Επιλέγοντας ένα αποτέλεσμα ανοίγει η οθόνη που περιέχει τη
+ρύθμιση, τη φέρνει στο προσκήνιο και την επισημαίνει για λίγο. Όσο διαχειρίζεστε έναν απομακρυσμένο κόμβο, τα
+αποτελέσματα δεν περιλαμβάνουν τις ρυθμίσεις της δικής σας εφαρμογής σε αυτό το τηλέφωνο.
 
-With no node connected, the screens still open and show the settings last read from your own node,
-under the line _Connect to a radio to change these settings._ The controls stay disabled until a
-node connects.
+Χωρίς συνδεδεμένο κόμβο, οι οθόνες εξακολουθούν να ανοίγουν και δείχνουν τις ρυθμίσεις που διαβάστηκαν τελευταία φορά από τον δικό σας
+κόμβο, κάτω από τη γραμμή *Συνδεθείτε σε μια συσκευή για να αλλάξετε αυτές τις ρυθμίσεις.* Τα χειριστήρια παραμένουν ανενεργά μέχρι να
+συνδεθεί ένας κόμβος.
 
-Settings use standard preference controls — dropdowns, toggles, and sliders:
+Οι ρυθμίσεις χρησιμοποιούν τα συνηθισμένα χειριστήρια προτιμήσεων — αναπτυσσόμενες λίστες, διακόπτες και ρυθμιστές:
 
-| Control  | Screenshot                                                                                                  |
-| -------- | ----------------------------------------------------------------------------------------------------------- |
-| Dropdown | ![A dropdown setting, expanded to show its list of options](../../assets/screenshots/settings_dropdown.png) |
-| Toggle   | ![A toggle setting in the on position](../../assets/screenshots/settings_switch.png)                        |
-| Slider   | ![A slider setting with its current numeric value shown](../../assets/screenshots/settings_slider.png)      |
+| Χειριστήριο | Στιγμιότυπο |
+|---------|------------|
+| Αναπτυσσόμενη λίστα | ![Ρύθμιση αναπτυσσόμενης λίστας, ανοιχτή ώστε να φαίνεται η λίστα επιλογών της](../../assets/screenshots/settings_dropdown.png) |
+| Διακόπτης | ![Ρύθμιση διακόπτη στη θέση ενεργό](../../assets/screenshots/settings_switch.png) |
+| Ρυθμιστής | ![Ρύθμιση ρυθμιστή με την τρέχουσα αριθμητική τιμή του](../../assets/screenshots/settings_slider.png) |
 
-## User Settings
+## Ρυθμίσεις χρήστη
 
-### User Profile
+### Προφίλ χρήστη
 
-On **Settings → User**. The screen also shows the read-only **Node ID** and **Hardware model**.
+Στο **Ρυθμίσεις → Χρήστης**. Η οθόνη δείχνει επίσης τα μόνο για ανάγνωση **Αναγνωριστικό κόμβου** και **Μοντέλο υλικού**.
 
-| Setting                                         | Περιγραφή                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       | Default             |
-| ----------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------- |
-| Licensed amateur radio (Ham) | Turn on if you hold an amateur radio license. Turning it on is staged behind a confirmation dialog, because licensed mode removes the channel encryption keys and sends all traffic as plaintext. On firmware that signs packets, the summary adds that a signed NodeInfo ties your call sign to your node key without proving you hold the license, and that signing detects changes but does not make traffic private or stop replay. On your own node it then relabels **Long Name** as **Call sign** (up to 7 characters) and adds a separate, optional **Long Name** that is appended to the call sign. Over remote admin the field stays **Long Name** | Off                 |
-| Long Name                                       | The name your node broadcasts. Up to 24 bytes on firmware 2.8 or newer, and 39 on older firmware. To rename another node only on this device, see [Display names](nodes#display-names)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          | Set by the firmware |
-| Short Name                                      | Up to four characters                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           | Set by the firmware |
-| Status Message                                  | A short, public free-text status other nodes display alongside your node, up to 80 bytes, cleared with the **✕** in the field. The node broadcasts it to the mesh when you change it and again every 12 hours. Needs firmware 2.7.20 or newer, and is absent otherwise                                                                                                                                                                                                                                                                                                                                                                                                          | Empty               |
-| Unmessageable                                   | Marks the node as unmonitored or infrastructure, one nobody should try to message. This app shows it with an icon in the node list. Firmware 2.6.9 or newer is needed to change it                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              | Off                 |
+| Ρύθμιση | Περιγραφή | Προεπιλογή |
+|---------|-------------|---------|
+| Άδεια ερασιτεχνικού ραδιοφώνου (Ham) | Ενεργοποιήστε αν έχετε άδεια ερασιτεχνικού ραδιοφώνου. Η ενεργοποίηση γίνεται μέσω παραθύρου επιβεβαίωσης, επειδή η λειτουργία με άδεια αφαιρεί τα κλειδιά κρυπτογράφησης καναλιού και στέλνει όλη την κίνηση ως απλό κείμενο. Σε firmware που υπογράφει πακέτα, η σύνοψη προσθέτει ότι μια υπογεγραμμένη NodeInfo συνδέει το διακριτικό κλήσης σας με το κλειδί του κόμβου σας χωρίς να αποδεικνύει ότι έχετε την άδεια, και ότι η υπογραφή εντοπίζει αλλαγές αλλά δεν κάνει την κίνηση ιδιωτική ούτε σταματά την επανάληψη. Στον δικό σας κόμβο, τότε, το **Μακρύ όνομα** μετονομάζεται σε **Διακριτικό κλήσης** (έως 7 χαρακτήρες) και προστίθεται ένα ξεχωριστό, προαιρετικό **Μακρύ όνομα** που προσαρτάται στο διακριτικό κλήσης. Μέσω απομακρυσμένης διαχείρισης το πεδίο παραμένει **Μακρύ όνομα** | Ανενεργό |
+| Μακρύ όνομα | Το όνομα που μεταδίδει ο κόμβος σας. Έως 24 bytes σε firmware 2.8 ή νεότερο, και 39 σε παλαιότερο firmware. Για να μετονομάσετε άλλον κόμβο μόνο σε αυτή τη συσκευή, δείτε [Εμφανιζόμενα ονόματα](nodes#display-names) | Ορίζεται από το firmware |
+| Σύντομο όνομα | Έως τέσσερις χαρακτήρες | Ορίζεται από το firmware |
+| Μήνυμα κατάστασης | Μια σύντομη, δημόσια ελεύθερη κατάσταση που εμφανίζουν άλλοι κόμβοι δίπλα στον κόμβο σας, έως 80 bytes, διαγράφεται με το **✕** στο πεδίο. Ο κόμβος το μεταδίδει στο mesh όταν το αλλάζετε και ξανά κάθε 12 ώρες. Απαιτεί firmware 2.7.20 ή νεότερο, και αλλιώς δεν υπάρχει | Κενό |
+| Χωρίς δυνατότητα μηνυμάτων | Σημαίνει ότι ο κόμβος είναι χωρίς παρακολούθηση ή υποδομής, σε έναν κόμβο που κανείς δεν πρέπει να προσπαθήσει να μηνύσει. Η εφαρμογή το δείχνει με εικονίδιο στη λίστα κόμβων. Για να το αλλάξετε χρειάζεται firmware 2.6.9 ή νεότερο | Ανενεργό |
 
-### Applying changes
+### Εφαρμογή αλλαγών
 
-The footer appears as soon as you change something. **Discard** throws the change away, and the other button writes it to the node: it reads **Save & restart** on the screens the firmware applies with a reboot — Position, Network, Bluetooth, Security, and most module screens — and **Save** everywhere else.
+Η υποσέλιδη γραμμή εμφανίζεται μόλις αλλάξετε κάτι. Το **Απόρριψη** πετά την αλλαγή, και το άλλο κουμπί τη γράφει στον κόμβο: γράφει **Αποθήκευση και επανεκκίνηση** στις οθόνες που το firmware εφαρμόζει με επανεκκίνηση — Θέση, Δίκτυο, Bluetooth, Ασφάλεια και τις περισσότερες οθόνες μονάδων — και **Αποθήκευση** παντού αλλού.
 
-The status message is saved with the same **Save**, but it never reboots the node — and, like the
-rest of this screen, it can be edited on a remote node you administer. For your own node there is a
-shortcut while it is connected: touch & hold your node in the [node list](nodes.md) and choose
-**Update status**. Older firmware and a disconnected node have no shortcut — the field itself is
-still the way in.
+Το μήνυμα κατάστασης αποθηκεύεται με το ίδιο **Αποθήκευση**, αλλά ποτέ δεν επανεκκινεί τον κόμβο — και, όπως και το
+υπόλοιπο αυτής της οθόνης, μπορεί να αλλάξει σε απομακρυσμένο κόμβο που διαχειρίζεστε. Για τον δικό σας κόμβο υπάρχει
+συντόμευση όσο είναι συνδεδεμένος: πατήστε παρατεταμένα τον κόμβο σας στη [λίστα κόμβων](nodes.md) και επιλέξτε
+**Ενημέρωση κατάστασης**. Τα παλαιότερα firmware και ένας αποσυνδεδεμένος κόμβος δεν έχουν συντόμευση — το ίδιο το πεδίο
+παραμένει ο τρόπος πρόσβασης.
 
-## Device Config
+## Ρυθμίσεις συσκευής
 
-On **Settings → Device configuration → Device**. These settings set the node's role on the mesh and its local hardware behavior.
+Στο **Ρυθμίσεις → Ρυθμίσεις συσκευής → Συσκευή**. Αυτές οι ρυθμίσεις ορίζουν τον ρόλο του κόμβου στο mesh και τη τοπική συμπεριφορά του υλικού.
 
-| Setting                      | Περιγραφή                                                                                                                                                                                                                                                                                                                                                                                                                                        | Default                              |
-| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------ |
-| Button GPIO / Buzzer GPIO    | Advanced: which pins the user button and the PWM buzzer are wired to                                                                                                                                                                                                                                                                                                                                                             | 0 (board default) |
-| Device Role                  | Node behavior: **Client**, **Client Mute**, **Client Hidden**, **Client Base**, **Router**, **Router Late**, **Tracker**, **Sensor**, **TAK**, **TAK Tracker**, or **Lost and Found**. The description of the selected role appears under the field. Choosing **Router** or **Router Late** opens a dialog where you confirm you have read the device-role guidance before **Accept** is enabled | Client                               |
-| Disable LED Heartbeat        | Controls the blinking status LED. Despite the label, the switch is on while the LED blinks                                                                                                                                                                                                                                                                                                                                       | On (LED blinks)   |
-| Double Tap as Button         | Treat a double tap on a supported accelerometer as a button press                                                                                                                                                                                                                                                                                                                                                                                | Off                                  |
-| Node Info Broadcast Interval | How often the node re-announces itself. A dropdown of fixed intervals: **Unset**, then 3 to 72 hours                                                                                                                                                                                                                                                                                                             | 3 hours                              |
-| Rebroadcast Mode             | Which packets the node relays: **All**, **All Skip Decoding**, **Local Only**, **Known Only**, **None**, or **Core Portnums Only**. The description of the selected mode appears under the field. **None** isn't allowed with the Router roles                                                                                                                                                   | All                                  |
-| Time Zone                    | POSIX time-zone string for dates on the node's screen and in its log. **Use this device's time zone** fills it from the phone or computer running the app, and the **✕** clears it                                                                                                                                                                                                                                               | Empty                                |
-| Triple Click Ad Hoc Ping     | Send a position on the primary channel when the user button is triple-clicked                                                                                                                                                                                                                                                                                                                                                                    | On                                   |
+| Ρύθμιση | Περιγραφή | Προεπιλογή |
+|---------|-------------|---------|
+| Button GPIO / Buzzer GPIO | Για προχωρημένους: σε ποιους ακροδέκτες είναι συνδεδεμένο το κουμπί χρήστη και το PWM buzzer | 0 (προεπιλογή πλακέτας) |
+| Ρόλος συσκευής | Συμπεριφορά κόμβου: **Client**, **Client Mute**, **Client Hidden**, **Client Base**, **Router**, **Router Late**, **Tracker**, **Sensor**, **TAK**, **TAK Tracker** ή **Lost and Found**. Η περιγραφή του επιλεγμένου ρόλου εμφανίζεται κάτω από το πεδίο. Η επιλογή **Router** ή **Router Late** ανοίγει παράθυρο όπου επιβεβαιώνετε ότι διαβάσατε τις οδηγίες για τον ρόλο συσκευής, πριν ενεργοποιηθεί το **Αποδοχή** | Client |
+| Απενεργοποίηση σήματος LED | Ελέγχει το αναβοσβήνον LED κατάστασης. Παρά την ετικέτα, ο διακόπτης είναι ενεργός όταν το LED αναβοσβήνει | Ενεργό (το LED αναβοσβήνει) |
+| Διπλό πάτημα ως κουμπί | Αντιμετωπίζει το διπλό πάτημα σε υποστηριζόμενο επιταχυνσιόμετρο ως πάτημα κουμπιού | Ανενεργό |
+| Διάστημα μετάδοσης πληροφοριών κόμβου | Πόσο συχνά ο κόμβος ξαναδηλώνεται. Λίστα με σταθερά διαστήματα: **Μη ορισμένο**, και έπειτα 3 έως 72 ώρες | 3 ώρες |
+| Λειτουργία αναμετάδοσης | Ποια πακέτα αναμεταδίδει ο κόμβος: **Όλα**, **Όλα χωρίς αποκωδικοποίηση**, **Μόνο τοπικά**, **Μόνο γνωστά**, **Κανένα** ή **Μόνο βασικά portnums**. Η περιγραφή της επιλεγμένης λειτουργίας εμφανίζεται κάτω από το πεδίο. Το **Κανένα** δεν επιτρέπεται με τους ρόλους Router | Όλα |
+| Ζώνη ώρας | Συμβολοσειρά ζώνης ώρας POSIX για τις ημερομηνίες στην οθόνη του κόμβου και στο αρχείο καταγραφής του. Το **Χρήση της ζώνης ώρας αυτής της συσκευής** τη συμπληρώνει από το τηλέφωνο ή τον υπολογιστή όπου τρέχει η εφαρμογή, και το **✕** την καθαρίζει | Κενό |
+| Τριπλό κλικ για ad hoc ping | Στέλνει θέση στο κύριο κανάλι όταν πατηθεί τρεις φορές το κουμπί χρήστη | Ενεργό |
 
-## LoRa Config
+## Ρυθμίσεις LoRa
 
-On **Settings → LoRa**. These settings decide where and how the node transmits. Region, preset and the manual modem settings are on the **Options** card. The rest are on **Advanced**.
+Στο **Ρυθμίσεις → LoRa**. Αυτές οι ρυθμίσεις αποφασίζουν πού και πώς εκπέμπει ο κόμβος. Η περιοχή, η προεπιλογή και οι χειροκίνητες ρυθμίσεις μόντεμ βρίσκονται στην κάρτα **Επιλογές**. Οι υπόλοιπες βρίσκονται στο **Για προχωρημένους**.
 
-> ⚠️ **Important:** Operating without the correct region may violate local radio regulations. See the [region configuration guide](https://meshtastic.org/docs/getting-started/initial-config) on meshtastic.org for details.
+> ⚠️ **Σημαντικό:** Η λειτουργία χωρίς τη σωστή περιοχή μπορεί να παραβιάζει τους τοπικούς κανονισμούς ραδιοσυχνοτήτων. Δείτε τον [οδηγό ρύθμισης περιοχής](https://meshtastic.org/docs/getting-started/initial-config) στο meshtastic.org για λεπτομέρειες.
 
-| Setting                            | Περιγραφή                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    | Default                                                                                                                                            |
-| ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Bandwidth (kHz) | Manual mode only: the channel bandwidth in kHz, typed in directly. On the 2.4 GHz region the app offers a list of the bandwidths your node supports instead, headed by **Default (812.5 kHz)**. A stored value that isn't on that list shows as _Unsupported_ and blocks saving until you pick a supported one                                                                                                                                                                                            | From preset                                                                                                                                        |
-| Coding Rate                        | Manual mode only: 5 to 8, the denominator of 4/n. More redundancy costs airtime                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              | From preset                                                                                                                                        |
-| Coding Rate Override               | Preset mode only, firmware 2.7.18 or newer: raises the preset's coding rate for more error correction while keeping its bandwidth and spread factor. Only rates above the preset's own are offered, and a preset already at 4/8 has none. Nodes on the same preset still hear each other, but every packet takes longer on air and uses more of the duty cycle. Switching to a preset that already meets the override resets it to the preset default                                                        | Preset default                                                                                                                                     |
-| Frequency Override                 | Overrides the computed operating frequency outright, in MHz. It doesn't offset the calculated value. While it is 0 the field shows the computed frequency with **Auto** beside it                                                                                                                                                                                                                                                                                                                                                                                            | 0 (use calculated)                                                                                                              |
-| Frequency Slot                     | Which slot within the region's band to use. At 0 the region picks the slot, usually from the primary channel name, and the field shows that slot with **Auto** beside it                                                                                                                                                                                                                                                                                                                                                                                                                     | 0 (automatic)                                                                                                                   |
-| Hop Limit                          | How many times a message may be repeated before it stops being forwarded, 0 to 7                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             | 3                                                                                                                                                  |
-| Ignore MQTT                        | Drop packets that arrived from MQTT rather than over the air. The firmware turns this on for you whenever you set a region that has a duty-cycle limit — the EU bands, Thailand, and Ukraine 433                                                                                                                                                                                                                                                                                                                                                                                             | Off, until you set a duty-cycle-limited region                                                                                                     |
-| OK to MQTT                         | Allow your packets to be forwarded to MQTT by gateways                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       | Off                                                                                                                                                |
-| Override Duty Cycle                | Ignores the region's duty-cycle limit. Illegal in most regions; turn it on only where your license permits                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   | Off                                                                                                                                                |
-| PA Fan Disabled                    | Turn off the power-amplifier fan. Shown only on hardware that has one                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        | Off                                                                                                                                                |
-| Presets                            | Speed and range tradeoff, listed by full name such as **Long Range - Fast**. See [Modem presets](#modem-presets)                                                                                                                                                                                                                                                                                                                                                                                                                                                                             | Long Fast. When a node on firmware 2.8 or newer is first set to the United States region, the app picks Long Turbo |
-| Περιφέρεια                         | Regulatory region for frequency bands. You must set this before transmitting. On firmware 2.8 or newer, the first region set also creates the node's identity key and gives it a new node number                                                                                                                                                                                                                                                                                                                                                             | Unset (must configure)                                                                                                          |
-| RX Boosted Gain                    | Extra receive gain on SX126x radios; costs a little current                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  | On                                                                                                                                                 |
-| Spread Factor                      | Manual mode only: 5 to 12. Higher spreads further but slower. On SX127x (RF95) radios the firmware doesn't accept 5 or 6 and uses 11 instead                                                                                                                                                                                                                                                                                                                                                                                              | From preset                                                                                                                                        |
-| Transmit Enabled                   | Turning this off makes the node receive-only                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 | On                                                                                                                                                 |
-| Transmit Power                     | In dBm. 0 uses the highest power legal for the region, which suits most nodes                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                | 0 (region max)                                                                                                                  |
-| Transparent Mode                   | Makes the node a raw LoRa modem for another program such as meshtasticd. The app asks you to confirm before turning it on, because messaging, positions, node updates and remote admin stop working from the app while it is on. You can change it only on the node you are connected to; a remote node that has it on shows it read-only, because remote admin does not reach a node in transparent mode. Firmware that does not support it ignores the setting, and the save says so. See [Transparent mode](connections#transparent-mode) | Off                                                                                                                                                |
-| Use Preset                         | Turn it off to set **Spread Factor**, **Coding Rate** and **Bandwidth** by hand instead of taking them from the modem preset                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 | On                                                                                                                                                 |
+| Ρύθμιση | Περιγραφή | Προεπιλογή |
+|---------|-------------|---------|
+| Εύρος ζώνης (kHz) | Μόνο στη χειροκίνητη λειτουργία: το εύρος ζώνης του καναλιού σε kHz, γραμμένο απευθείας. Στην περιοχή 2,4 GHz η εφαρμογή προσφέρει αντί γι' αυτό λίστα με τα εύρη ζώνης που υποστηρίζει ο κόμβος σας, με κορυφή το **Προεπιλογή (812,5 kHz)**. Μια αποθηκευμένη τιμή που δεν είναι στη λίστα εμφανίζεται ως *Μη υποστηριζόμενη* και μπλοκάρει την αποθήκευση μέχρι να επιλέξετε μία υποστηριζόμενη | Από τη προεπιλογή μόντεμ |
+| Ρυθμός κωδικοποίησης | Μόνο στη χειροκίνητη λειτουργία: 5 έως 8, ο παρονομαστής του 4/n. Περισσότερος πλεονασμός σημαίνει περισσότερο χρόνο αέρα | Από τη προεπιλογή μόντεμ |
+| Παράκαμψη ρυθμού κωδικοποίησης | Μόνο σε λειτουργία προεπιλογής, firmware 2.7.18 ή νεότερο: αυξάνει τον ρυθμό κωδικοποίησης της προεπιλογής για περισσότερη διόρθωση σφαλμάτων, διατηρώντας το εύρος ζώνης και τον συντελεστή εξάπλωσης της. Προσφέρονται μόνο ρυθμοί πάνω από τον δικό της της προεπιλογής, και μια προεπιλογή που είναι ήδη στο 4/8 δεν έχει κανέναν. Οι κόμβοι στην ίδια προεπιλογή εξακολουθούν να ακούν ο ένας τον άλλον, αλλά κάθε πακέτο χρειάζεται περισσότερο χρόνο στον αέρα και καταναλώνει περισσότερο από τον κύκλο λειτουργίας. Η αλλαγή σε προεπιλογή που ήδη καλύπτει την παράκαμψη την επαναφέρει στην προεπιλογή | Προεπιλογή της προεπιλογής |
+| Παράκαμψη συχνότητας | Παρακάμπτει ολοκληρωτικά την υπολογιζόμενη συχνότητα λειτουργίας, σε MHz. Δεν προσθέτει μετατόπιση στην υπολογιζόμενη τιμή. Όσο είναι 0, το πεδίο δείχνει την υπολογιζόμενη συχνότητα με το **Αυτόματο** δίπλα της | 0 (χρήση υπολογιζόμενης) |
+| Υποδοχή συχνότητας | Ποια υποδοχή στη ζώνη της περιοχής να χρησιμοποιηθεί. Στο 0 η περιοχή επιλέγει την υποδοχή, συνήθως από το όνομα του κύριου καναλιού, και το πεδίο δείχνει εκείνη την υποδοχή με το **Αυτόματο** δίπλα της | 0 (αυτόματα) |
+| Όριο αλμάτων | Πόσες φορές μπορεί να επαναληφθεί ένα μήνυμα πριν σταματήσει να προωθείται, από 0 έως 7 | 3 |
+| Αγνόηση MQTT | Απορρίπτει πακέτα που ήρθαν από MQTT και όχι μέσω αέρα. Το firmware το ενεργοποιεί αυτόματα όποτε ορίζετε περιοχή με όριο κύκλου λειτουργίας — τις ζώνες της ΕΕ, την Ταϊλάνδη και την Ουκρανία 433 | Ανενεργό, μέχρι να ορίσετε περιοχή με όριο κύκλου λειτουργίας |
+| Επιτρέπεται προς MQTT | Επιτρέπει να προωθούνται τα πακέτα σας προς MQTT από πύλες | Ανενεργό |
+| Παράκαμψη κύκλου λειτουργίας | Αγνοεί το όριο κύκλου λειτουργίας της περιοχής. Παράνομο στις περισσότερες περιοχές· ενεργοποιήστε το μόνο όπου το επιτρέπει η άδεια σας | Ανενεργό |
+| Ανενεργός ανεμιστήρας PA | Σβήνει τον ανεμιστήρα του ενισχυτή ισχύος. Εμφανίζεται μόνο σε υλικό που έχει ανεμιστήρα | Ανενεργό |
+| Προεπιλογές | Συμβιβασμός ταχύτητας και εμβέλειας, με το πλήρες όνομα όπως **Long Range - Fast**. Δείτε [Προεπιλογές μόντεμ](#modem-presets) | Long Fast. Όταν ένας κόμβος με firmware 2.8 ή νεότερο ρυθμιστεί για πρώτη φορά στην περιοχή Ηνωμένες Πολιτείες, η εφαρμογή επιλέγει Long Turbo |
+| Περιοχή | Κανονιστική περιοχή για τις ζώνες συχνοτήτων. Πρέπει να την ορίσετε πριν από την εκπομπή. Σε firmware 2.8 ή νεότερο, η πρώτη ορισμένη περιοχή δημιουργεί και το κλειδί ταυτότητας του κόμβου και του δίνει νέο αριθμό κόμβου | Μη ορισμένο (πρέπει να ρυθμιστεί) |
+| Ενισχυμένο κέρδος RX | Επιπλέον κέρδος λήψης σε συσκευές SX126x· κοστίζει λίγο ρεύμα | Ενεργό |
+| Συντελεστής εξάπλωσης | Μόνο στη χειροκίνητη λειτουργία: 5 έως 12. Μεγαλύτερη τιμή φτάνει μακρύτερα, αλλά πιο αργά. Σε συσκευές SX127x (RF95) το firmware δεν δέχεται το 5 ή το 6 και χρησιμοποιεί το 11 αντί γι' αυτά | Από τη προεπιλογή μόντεμ |
+| Εκπομπή ενεργή | Αν το απενεργοποιήσετε, ο κόμβος γίνεται μόνο δέκτης | Ενεργό |
+| Ισχύς εκπομπής | Σε dBm. Το 0 χρησιμοποιεί την υψηλότερη ισχύ που επιτρέπει η περιοχή, κάτι που ταιριάζει στους περισσότερους κόμβους | 0 (μέγιστο της περιοχής) |
+| Διαφανής λειτουργία | Κάνει τον κόμβο ακατέργαστο μόντεμ LoRa για άλλο πρόγραμμα, όπως το meshtasticd. Η εφαρμογή ζητά επιβεβαίωση πριν την ενεργοποιήσετε, επειδή τα μηνύματα, οι θέσεις, οι ενημερώσεις κόμβων και η απομακρυσμένη διαχείριση σταματούν να λειτουργούν από την εφαρμογή όσο είναι ενεργή. Μπορείτε να την αλλάξετε μόνο στον κόμβο στον οποίο είστε συνδεδεμένοι· ένας απομακρυσμένος κόμβος που την έχει ενεργή εμφανίζεται μόνο για ανάγνωση, επειδή η απομακρυσμένη διαχείριση δεν φτάνει σε κόμβο σε διαφανή λειτουργία. Το firmware που δεν την υποστηρίζει αγνοεί τη ρύθμιση, και η αποθήκευση το λέει. Δείτε [Διαφανής λειτουργία](connections#transparent-mode) | Ανενεργό |
+| Χρήση προεπιλογής | Απενεργοποιήστε το για να ορίσετε με το χέρι τον **Συντελεστή εξάπλωσης**, τον **Ρυθμό κωδικοποίησης** και το **Εύρος ζώνης**, αντί να τα παίρνετε από την προεπιλογή μόντεμ | Ενεργό |
 
-The preset list is also filtered to what your region legally permits, so a preset allowed in one
-region doesn't appear in another. Changing region can therefore leave your current preset
-illegal — the app repairs it for you, switching to the region's own default rather than leaving an
-unusable setting in place. The region list itself is filtered by what your firmware supports, so
-the regions added in 2.8 appear only on 2.8 or later, alongside whichever region the node already has set.
+Η λίστα προεπιλογών φιλτράρεται επίσης ώστε να δείχνει μόνο όσες επιτρέπει νόμιμα η περιοχή σας, οπότε μια προεπιλογή
+που επιτρέπεται σε μια περιοχή δεν εμφανίζεται σε άλλη. Αλλάζοντας την περιοχή, η τρέχουσα προεπιλογή μπορεί
+λοιπόν να γίνει παράνομη — η εφαρμογή τη διορθώνει για εσάς, αλλάζοντας στην προεπιλογή της ίδιας της περιοχής αντί να αφήσει
+μια μη χρησιμοποιήσιμη ρύθμιση στη θέση της. Η ίδια η λίστα περιοχών φιλτράρεται με βάση ό,τι υποστηρίζει το firmware
+σας, οπότε οι περιοχές που προστέθηκαν στο 2.8 εμφανίζονται μόνο στο 2.8 ή νεότερο, μαζί με όποια περιοχή έχει ήδη ορισμένη ο κόμβος.
 
-Some regions are amateur radio allocations whose presets only licensed operators may use. On firmware 2.8 or newer the app knows which regions those are and grays the whole **Presets** list out until **Licensed amateur radio (Ham)** is turned on for the node you are configuring; the text under the field says so while it is grayed out.
+Ορισμένες περιοχές είναι κατανομές ερασιτεχνικού ραδιοφώνου, με προεπιλογές που μπορούν να χρησιμοποιούν μόνο κάτοχοι άδειας. Σε firmware 2.8 ή νεότερο η εφαρμογή γνωρίζει ποιες είναι αυτές οι περιοχές και γκριζάρει ολόκληρη τη λίστα **Προεπιλογές** μέχρι να ενεργοποιηθεί το **Άδεια ερασιτεχνικού ραδιοφώνου (Ham)** για τον κόμβο που ρυθμίζετε· το κείμενο κάτω από το πεδίο το λέει όσο είναι γκριζαρισμένη.
 
-### Modem presets
+### Προεπιλογές μόντεμ
 
-The Lite, Narrow, Medium Turbo, and Tiny presets need firmware 2.8 or newer — the app hides them on older nodes.
+Οι προεπιλογές Lite, Narrow, Medium Turbo και Tiny χρειάζονται firmware 2.8 ή νεότερο — η εφαρμογή τις κρύβει στους παλαιότερους κόμβους.
 
-This table uses the short names. The **Presets** dropdown spells each one out, such as **Long Range - Fast**, **Short Range - Turbo** and **Lite - Slow**.
+Αυτός ο πίνακας χρησιμοποιεί τα σύντομα ονόματα. Η αναπτυσσόμενη λίστα **Προεπιλογές** γράφει ολόκληρο το καθένα, όπως **Long Range - Fast**, **Short Range - Turbo** και **Lite - Slow**.
 
-The **SNR Limit** values are negative on purpose. LoRa can decode signals _below_ the noise floor, so a more-negative limit means the preset tolerates a weaker, noisier signal (more range). See [How the Signal Meter Works](signal-meter) for the full explanation.
+Οι τιμές του **Ορίου SNR** είναι σκόπιμα αρνητικές. Το LoRa μπορεί να αποκωδικοποιήσει σήματα *κάτω* από το επίπεδο θορύβου, οπότε ένα πιο αρνητικό όριο σημαίνει ότι η προεπιλογή ανέχεται πιο αδύναμο, πιο θορυβώδες σήμα (περισσότερη εμβέλεια). Δείτε [Πώς λειτουργεί ο μετρητής σήματος](signal-meter) για την πλήρη εξήγηση.
 
-| Preset         | Range                   | Speed                     | SNR Limit                | Best For                                                                                                                                                                                                      |
-| -------------- | ----------------------- | ------------------------- | ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Short Turbo    | ~1 km   | 21.9 kbps | −7.5 dB  | Dense urban with line-of-sight; data-heavy applications                                                                                                                                                       |
-| Short Fast     | ~3 km   | 10.9 kbps | −7.5 dB  | Urban neighborhoods; buildings within a few blocks                                                                                                                                                            |
-| Short Slow     | ~5 km   | 6.25 kbps | −10 dB                   | Suburban short-range; moderate building density                                                                                                                                                               |
-| Medium Fast    | ~5 km   | 3.52 kbps | −12.5 dB | Suburban areas; moderate building density                                                                                                                                                                     |
-| Medium Slow    | ~8 km   | 1.95 kbps | −15 dB                   | Suburban/rural; moderate range with slower speed                                                                                                                                                              |
-| Long Turbo     | ~10 km  | 1.34 kbps | −17.5 dB | Similar range to Long Fast but with 500 kHz bandwidth; faster throughput                                                                                                                                      |
-| Long Fast      | ~10 km  | 1.1 kbps  | −17.5 dB | **General use (default)** — balanced range and speed                                                                                                                                       |
-| Long Moderate  | ~20 km  | 0.34 kbps | −17.5 dB | Rural with some terrain; occasional use                                                                                                                                                                       |
-| Lite Fast      | ~5 km   | 1.76 kbps | −12.5 dB | EU 866 MHz SRD band (125 kHz BW); comparable to Medium Fast                                                                                                                                |
-| Lite Slow      | ~10 km  | 0.98 kbps | −15 dB                   | EU 866 MHz SRD band (125 kHz BW); comparable to Long Fast                                                                                                                                  |
-| Narrow Fast    | ~5 km   | 2.28 kbps | −7.5 dB  | EU 868 MHz band (62.5 kHz BW); avoids interference with other devices                                                                                                      |
-| Narrow Slow    | ~10 km  | 1.30 kbps | −10 dB                   | EU 868 MHz band (62.5 kHz BW); comparable to Long Fast                                                                                                                     |
-| Medium Turbo   | ~5 km   | 7.0 kbps  | −12.5 dB | Like Medium Fast but with 500 kHz bandwidth; not legal in every region. Needs firmware 2.8 or newer                                                                           |
-| Tiny Fast      | ~10 km  | 0.68 kbps | −7.5 dB  | Amateur bands that cap occupied bandwidth; these presets use 15.6 kHz. Needs firmware 2.8 or newer, an SX126x or SX127x radio, and a TCXO of ±5 ppm or better |
-| Tiny Slow      | ~20 km  | 0.33 kbps | −10 dB                   | Same band restrictions as Tiny Fast, longer range. Same firmware, node, and TCXO requirements                                                                                                 |
-| Long Slow      | ~30 km  | 0.18 kbps | −20 dB                   | Deprecated. Still selectable, but may be removed in a future firmware release                                                                                                                 |
-| Very Long Slow | ~40+ km | 0.09 kbps | −20 dB                   | Deprecated. Firmware 2.6.5 and newer no longer support it                                                                                                     |
+| Προεπιλογή | Εμβέλεια | Ταχύτητα | Όριο SNR | Καλύτερη για |
+|--------|-------|-------|-----------|----------|
+| Short Turbo | ~1 km | 21,9 kbps | −7,5 dB | Πυκνό αστικό με οπτική επαφή· εφαρμογές με πολλά δεδομένα |
+| Short Fast | ~3 km | 10,9 kbps | −7,5 dB | Αστικές γειτονιές· κτίρια σε λίγα τετράγωνα |
+| Short Slow | ~5 km | 6,25 kbps | −10 dB | Προαστιακή μικρή εμβέλεια· μέτρια πυκνότητα κτιρίων |
+| Medium Fast | ~5 km | 3,52 kbps | −12,5 dB | Προάστια· μέτρια πυκνότητα κτιρίων |
+| Medium Slow | ~8 km | 1,95 kbps | −15 dB | Προάστια/αγροτικές περιοχές· μέτρια εμβέλεια με μικρότερη ταχύτητα |
+| Long Turbo | ~10 km | 1,34 kbps | −17,5 dB | Παρόμοια εμβέλεια με το Long Fast αλλά με εύρος ζώνης 500 kHz· μεγαλύτερη ταχύτητα μεταφοράς |
+| Long Fast | ~10 km | 1,1 kbps | −17,5 dB | **Γενική χρήση (προεπιλογή)** — ισορροπημένη εμβέλεια και ταχύτητα |
+| Long Moderate | ~20 km | 0,34 kbps | −17,5 dB | Αγροτικές περιοχές με κάποιο ανάγλυφο· περιστασιακή χρήση |
+| Lite Fast | ~5 km | 1,76 kbps | −12,5 dB | Ζώνη SRD της ΕΕ 866 MHz (εύρος 125 kHz)· συγκρίσιμη με το Medium Fast |
+| Lite Slow | ~10 km | 0,98 kbps | −15 dB | Ζώνη SRD της ΕΕ 866 MHz (εύρος 125 kHz)· συγκρίσιμη με το Long Fast |
+| Narrow Fast | ~5 km | 2,28 kbps | −7,5 dB | Ζώνη ΕΕ 868 MHz (εύρος 62,5 kHz)· αποφεύγει παρεμβολές από άλλες συσκευές |
+| Narrow Slow | ~10 km | 1,30 kbps | −10 dB | Ζώνη ΕΕ 868 MHz (εύρος 62,5 kHz)· συγκρίσιμη με το Long Fast |
+| Medium Turbo | ~5 km | 7,0 kbps | −12,5 dB | Όπως το Medium Fast αλλά με εύρος ζώνης 500 kHz· δεν είναι νόμιμο σε κάθε περιοχή. Χρειάζεται firmware 2.8 ή νεότερο |
+| Tiny Fast | ~10 km | 0,68 kbps | −7,5 dB | Ερασιτεχνικές ζώνες που περιορίζουν την κατειλημμένη ζώνη· αυτές οι προεπιλογές χρησιμοποιούν 15,6 kHz. Χρειάζεται firmware 2.8 ή νεότερο, συσκευή SX126x ή SX127x, και TCXO ±5 ppm ή καλύτερο |
+| Tiny Slow | ~20 km | 0,33 kbps | −10 dB | Ίδιοι περιορισμοί ζώνης με το Tiny Fast, μεγαλύτερη εμβέλεια. Ίδιες απαιτήσεις firmware, κόμβου και TCXO |
+| Long Slow | ~30 km | 0,18 kbps | −20 dB | Καταργημένο. Επιλέγεται ακόμη, αλλά μπορεί να αφαιρεθεί σε μελλοντική έκδοση firmware |
+| Very Long Slow | ~40+ km | 0,09 kbps | −20 dB | Καταργημένο. Το firmware 2.6.5 και νεότερα δεν το υποστηρίζουν πια |
 
-#### Choosing a modem preset
+#### Επιλογή προεπιλογής μόντεμ
 
-The modem preset controls the fundamental tradeoff between **range** and **data rate**:
+Η προεπιλογή μόντεμ ελέγχει τον βασικό συμβιβασμό ανάμεσα στην **εμβέλεια** και στον **ρυθμό δεδομένων**:
 
-- **Slower presets** use more spreading, making signals decodable at weaker signal levels (lower SNR limit). This means longer range but fewer bytes per second.
-- **Faster presets** pack more data per transmission but require a stronger signal to decode.
+- **Οι βραδύτερες προεπιλογές** χρησιμοποιούν περισσότερη εξάπλωση, ώστε τα σήματα να αποκωδικοποιούνται σε πιο αδύναμα επίπεδα (χαμηλότερο όριο SNR). Αυτό σημαίνει μεγαλύτερη εμβέλεια, αλλά λιγότερα bytes ανά δευτερόλεπτο.
+- **Οι ταχύτερες προεπιλογές** στέλνουν περισσότερα δεδομένα σε κάθε εκπομπή, αλλά χρειάζονται ισχυρότερο σήμα για να αποκωδικοποιηθούν.
 
-**Practical guidance:**
+**Πρακτικές οδηγίες:**
 
-- **Urban mesh (many nodes, short distances):** Use **Long Fast** (default) or **Short Fast**. Higher speed means less airtime congestion when many nodes share the channel.
-- **Rural/sparse mesh (few nodes, long distances):** Use **Long Moderate**. Range matters more than speed when nodes are far apart.
-- **EU 866/868 MHz regulatory compliance:** Use **Lite Fast**, **Lite Slow**, **Narrow Fast**, or **Narrow Slow** — these are optimized for the EU SRD/868 MHz bands with narrower bandwidths.
-- **Fixed infrastructure links:** Use **Short Turbo** or **Long Turbo** for dedicated point-to-point links with good antennas and line-of-sight.
-- **Mixed environments:** Stick with **Long Fast** — it's the community default and ensures compatibility with others in your area.
+- **Αστικό mesh (πολλοί κόμβοι, μικρές αποστάσεις):** Χρησιμοποιήστε **Long Fast** (προεπιλογή) ή **Short Fast**. Η μεγαλύτερη ταχύτητα σημαίνει λιγότερη συμφόρηση χρόνου αέρα όταν πολλοί κόμβοι μοιράζονται το κανάλι.
+- **Αγροτικό/αραιό mesh (λίγοι κόμβοι, μεγάλες αποστάσεις):** Χρησιμοποιήστε **Long Moderate**. Η εμβέλεια μετρά περισσότερο από την ταχύτητα όταν οι κόμβοι απέχουν πολύ.
+- **Συμμόρφωση στις ζώνες 866/868 MHz της ΕΕ:** Χρησιμοποιήστε **Lite Fast**, **Lite Slow**, **Narrow Fast** ή **Narrow Slow** — είναι βελτιστοποιημένες για τις ζώνες SRD/868 MHz της ΕΕ με στενότερα εύρη ζώνης.
+- **Σταθερές υποδομές σύνδεσης:** Χρησιμοποιήστε **Short Turbo** ή **Long Turbo** για αποκλειστικές σημείο-σε-σημείο συνδέσεις με καλές κεραίες και οπτική επαφή.
+- **Μικτά περιβάλλοντα:** Μείνετε στο **Long Fast** — είναι η κοινοτική προεπιλογή και εξασφαλίζει συμβατότητα με τους άλλους στην περιοχή σας.
 
-All nodes on the same channel must use the same modem preset. Nodes with mismatched presets can't communicate even if they share the same frequency and encryption key.
+Όλοι οι κόμβοι στο ίδιο κανάλι πρέπει να χρησιμοποιούν την ίδια προεπιλογή μόντεμ. Κόμβοι με διαφορετικές προεπιλογές δεν μπορούν να επικοινωνήσουν, ακόμη κι αν μοιράζονται την ίδια συχνότητα και το ίδιο κλειδί κρυπτογράφησης.
 
-The range estimates in the [Modem Presets](#modem-presets) table assume flat terrain and modest antennas. Elevation advantage (hilltop, rooftop) dramatically increases effective range. A well-placed Router with Long Fast can often outperform a ground-level node with Long Slow.
+Οι εκτιμήσεις εμβέλειας στον πίνακα [Προεπιλογές μόντεμ](#modem-presets) υποθέτουν επίπεδο έδαφος και μέτριες κεραίες. Το πλεονέκτημα του υψομέτρου (λόφος, στέγη) αυξάνει δραματικά την ενεργό εμβέλεια. Ένας καλά τοποθετημένος Router με Long Fast μπορεί συχνά να ξεπεράσει έναν κόμβο στο επίπεδο του εδάφους με Long Slow.
 
-## Display Config
+## Ρυθμίσεις οθόνης
 
-On **Settings → Device configuration → Display**. These control the **node's own screen**, not the app's.
+Στο **Ρυθμίσεις → Ρυθμίσεις συσκευής → Οθόνη**. Αυτές ελέγχουν την **οθόνη του ίδιου του κόμβου**, όχι την οθόνη της εφαρμογής.
 
-| Setting                      | Περιγραφή                                                                                                                                                                                                                                                                                  | Default                                                   |
-| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------- |
-| 12 Hour Clock                | Show the node's clock as 12-hour rather than 24-hour                                                                                                                                                                                                                                       | Off                                                       |
-| Always point north           | Shown only for a node on firmware older than 2.7.1, or while the setting is still on. Firmware 2.7.1 and newer ignore it: the compass style is chosen on the node, in its **Compass** menu | Off                                                       |
-| Bold Heading                 | Draw the screen's heading text in bold                                                                                                                                                                                                                                                     | Off                                                       |
-| Carousel Interval            | How often the node moves to its next screen on its own: **Unset** (never), or 15 seconds to 15 minutes                                                                                                                                                  | Αναίρεση                                                  |
-| Compass Orientation          | Rotation offset for the compass rose: **0°**, **90°**, **180°** or **270°**, each with an **Inverted** variant                                                                                                                                                             | 0°                                                        |
-| Display Mode                 | Screen layout: **Default 128x64 screen layout**, **Optimized for 2 color displays**, **Inverted top bar for 2 color displays**, or **TFT Full Color Displays**                                                                                                             | Default, or color on nodes with a color screen            |
-| Display Units                | **Metric** or **Imperial** on the node's screen                                                                                                                                                                                                                                            | Metric                                                    |
-| Flip Screen                  | Flip the display for an inverted mounting                                                                                                                                                                                                                                                  | Off                                                       |
-| Long Node Names              | Show full node names on the node's screen instead of short names. Shown for firmware 2.7.13 and later                                                                                                                                      | Off                                                       |
-| Message Bubbles              | Draw messages on the node's screen as bubbles. Shown for firmware 2.7.19 and later                                                                                                                                                         | On for a color screen 200 pixels or larger, otherwise Off |
-| OLED Type                    | Overrides automatic OLED detection: **Detect Automatically**, **SSD1306**, **SH1106**, **SH1107**, **SH1107 128x128**, or **SH1107 Rotated**                                                                                                                               | Detect Automatically                                      |
-| Screen on for                | How long the display stays lit after a button press or a received message: 15 seconds to 1 hour, or **Always On**                                                                                                                                                          | 10 minutes                                                |
-| Wake Screen on tap or motion | Light the screen when the node is tapped or moved. Needs an accelerometer                                                                                                                                                                                                  | Off                                                       |
+| Ρύθμιση | Περιγραφή | Προεπιλογή |
+|---------|-------------|---------|
+| Ρολόι 12 ωρών | Εμφανίζει το ρολόι του κόμβου σε 12ωρη και όχι σε 24ωρη μορφή | Ανενεργό |
+| Πάντα προς βορρά | Εμφανίζεται μόνο για κόμβο με firmware παλαιότερο από 2.7.1, ή όσο η ρύθμιση είναι ακόμη ενεργή. Το firmware 2.7.1 και νεότερα την αγνοούν: το στυλ της πυξίδας επιλέγεται στον ίδιο τον κόμβο, στο μενού **Πυξίδα** του | Ανενεργό |
+| Έντονη κεφαλίδα | Σχεδιάζει το κείμενο της κεφαλίδας της οθόνης με έντονα γράμματα | Ανενεργό |
+| Διάστημα καρουζέλ | Πόσο συχνά ο κόμβος μεταβαίνει μόνος του στην επόμενη οθόνη του: **Μη ορισμένο** (ποτέ), ή από 15 δευτερόλεπτα έως 15 λεπτά | Μη ορισμένο |
+| Προσανατολισμός πυξίδας | Μετατόπιση περιστροφής για το ρόδακα της πυξίδας: **0°**, **90°**, **180°** ή **270°**, καθένα με παραλλαγή **Ανεστραμμένο** | 0° |
+| Λειτουργία οθόνης | Διάταξη οθόνης: **Προεπιλεγμένη διάταξη οθόνης 128x64**, **Βελτιστοποιημένο για οθόνες 2 χρωμάτων**, **Ανεστραμμένη επάνω μπάρα για οθόνες 2 χρωμάτων**, ή **Έγχρωμες οθόνες TFT** | Προεπιλογή, ή έγχρωμη σε κόμβους με έγχρωμη οθόνη |
+| Μονάδες οθόνης | **Μετρικές** ή **Αγγλοσαξονικές** στην οθόνη του κόμβου | Μετρικές |
+| Αναστροφή οθόνης | Αναστρέφει την οθόνη για ανάποδη τοποθέτηση | Ανενεργό |
+| Μεγάλα ονόματα κόμβων | Εμφανίζει τα πλήρη ονόματα κόμβων στην οθόνη του κόμβου αντί για τα σύντομα. Εμφανίζεται για firmware 2.7.13 και νεότερα | Ανενεργό |
+| Φυσαλίδες μηνυμάτων | Σχεδιάζει τα μηνύματα στην οθόνη του κόμβου ως φυσαλίδες. Εμφανίζεται για firmware 2.7.19 και νεότερα | Ενεργό για έγχρωμη οθόνη 200 pixel ή μεγαλύτερη, αλλιώς Ανενεργό |
+| Τύπος OLED | Παρακάμπτει την αυτόματη ανίχνευση OLED: **Αυτόματη ανίχνευση**, **SSD1306**, **SH1106**, **SH1107**, **SH1107 128x128** ή **SH1107 Περιστραμμένο** | Αυτόματη ανίχνευση |
+| Οθόνη αναμμένη για | Πόσο μένει αναμμένη η οθόνη μετά από πάτημα κουμπιού ή λήψη μηνύματος: από 15 δευτερόλεπτα έως 1 ώρα, ή **Πάντα αναμμένη** | 10 λεπτά |
+| Ενεργοποίηση οθόνης με άγγιγμα ή κίνηση | Ανάβει την οθόνη όταν αγγιχτεί ή μετακινηθεί ο κόμβος. Χρειάζεται επιταχυνσιόμετρο | Ανενεργό |
 
-## Position Config
+## Ρυθμίσεις θέσης
 
-On **Settings → Device configuration → Position**. These settings decide where the node's position comes from and how often it is shared.
+Στο **Ρυθμίσεις → Ρυθμίσεις συσκευής → Θέση**. Αυτές οι ρυθμίσεις αποφασίζουν από πού προέρχεται η θέση του κόμβου και πόσο συχνά κοινοποιείται.
 
-| Setting                                                | Περιγραφή                                                                                                                                                                                                        | Default                                                                                                                 |
-| ------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
-| Broadcast Interval                                     | The longest the node goes without broadcasting its position: **Unset**, or 1 minute to 72 hours                                                                                                  | 1 hour                                                                                                                  |
-| Fixed Position                                         | Broadcast a manually entered **Latitude**, **Longitude** and **Altitude** instead of a live GPS fix. **Set from this device's location** fills them in from the phone or browser running the app | Off                                                                                                                     |
-| GPS Enable GPIO / GPS Receive GPIO / GPS Transmit GPIO | Advanced: the pins an add-on GPS module is wired to. Hidden on boards whose maker wired the GPS, unless a pin already holds a value                                              | 0                                                                                                                       |
-| GPS Mode                                               | **Enabled**, **Disabled**, or **Not Present**. Hidden while **Fixed Position** is on                                                                                                             | Depends on the hardware                                                                                                 |
-| Minimum Distance                                       | In meters. With **Smart Position** on, how far you must move before a broadcast is considered                                                                                                    | 100 m                                                                                                                   |
-| Minimum Interval                                       | With **Smart Position** on, the shortest gap between broadcasts once the distance is met                                                                                                                         | 5 minutes                                                                                                               |
-| Position Flags                                         | A group of checkboxes choosing which fields ride along with a position, such as altitude, its reference and precision, satellites in view, and timestamp                                                         | **Altitude**, **Altitude is Mean Sea Level**, **Vehicle speed**, **Vehicle heading**, **DOP**, **Number of satellites** |
-| Smart Position                                         | Broadcast based on movement rather than purely on the clock                                                                                                                                                      | On                                                                                                                      |
-| Update Interval                                        | How often the node asks its GPS for a fix. Hidden while **Fixed Position** is on                                                                                                                 | 2 minutes                                                                                                               |
+| Ρύθμιση | Περιγραφή | Προεπιλογή |
+|---------|-------------|---------|
+| Διάστημα μετάδοσης | Το μεγαλύτερο διάστημα που ο κόμβος περνά χωρίς να μεταδίδει τη θέση του: **Μη ορισμένο**, ή από 1 λεπτό έως 72 ώρες | 1 ώρα |
+| Σταθερή θέση | Μεταδίδει ένα χειροκίνητα εισαγμένο **Γεωγραφικό πλάτος**, **Γεωγραφικό μήκος** και **Υψόμετρο** αντί για ζωντανή λήψη GPS. Το **Ορισμός από την τοποθεσία αυτής της συσκευής** τα συμπληρώνει από το τηλέφωνο ή το πρόγραμμα περιήγησης όπου τρέχει η εφαρμογή | Ανενεργό |
+| GPS Enable GPIO / GPS Receive GPIO / GPS Transmit GPIO | Για προχωρημένους: οι ακροδέκτες στους οποίους είναι συνδεδεμένη μια πρόσθετη μονάδα GPS. Κρύβονται σε πλακέτες όπου ο κατασκευαστής έχει συνδέσει το GPS, εκτός αν ένας ακροδέκτης έχει ήδη τιμή | 0 |
+| Λειτουργία GPS | **Ενεργοποιημένο**, **Απενεργοποιημένο** ή **Δεν υπάρχει**. Κρύβεται όσο είναι ενεργή η **Σταθερή θέση** | Εξαρτάται από το υλικό |
+| Ελάχιστη απόσταση | Σε μέτρα. Με ενεργό το **Έξυπνη θέση**, πόσο πρέπει να μετακινηθείτε για να θεωρηθεί ότι χρειάζεται μετάδοση | 100 m |
+| Ελάχιστο διάστημα | Με ενεργό το **Έξυπνη θέση**, το μικρότερο χρονικό κενό ανάμεσα στις μεταδόσεις, μόλις ικανοποιηθεί η απόσταση | 5 λεπτά |
+| Σημαίες θέσης | Ομάδα πλαισίων ελέγχου που επιλέγουν ποια πεδία ταξιδεύουν μαζί με τη θέση, όπως υψόμετρο, το σημείο αναφοράς και η ακρίβεια, οι δορυφόροι στο οπτικό πεδίο και η χρονοσήμανση | **Υψόμετρο**, **Το υψόμετρο είναι μέση στάθμη θάλασσας**, **Ταχύτητα οχήματος**, **Κατεύθυνση οχήματος**, **DOP**, **Αριθμός δορυφόρων** |
+| Έξυπνη θέση | Μετάδοση με βάση την κίνηση και όχι μόνο με το ρολόι | Ενεργό |
+| Διάστημα ενημέρωσης | Πόσο συχνά ο κόμβος ζητά από το GPS του μια λήψη θέσης. Κρύβεται όσο είναι ενεργή η **Σταθερή θέση** | 2 λεπτά |
 
-## Power Config
+## Ρυθμίσεις ισχύος
 
-On **Settings → Device configuration → Power**. These settings trade battery life against availability.
+Στο **Ρυθμίσεις → Ρυθμίσεις συσκευής → Ισχύς**. Αυτές οι ρυθμίσεις ανταλλάσσουν τη διάρκεια μπαταρίας με τη διαθεσιμότητα.
 
-| Setting                                          | Περιγραφή                                                                                                                                                                                  | Default    |
-| ------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------- |
-| ADC multiplier override                          | Turn on a manual correction for battery-voltage readings                                                                                                                                   | Off        |
-| ADC Override                                     | The correction factor itself, shown only while the override is on                                                                                                                          | —          |
-| Battery INA_2XX I2C Address | Address of an external INA-series power sensor, if fitted                                                                                                                                  | 0          |
-| Minimum Wake Time                                | The shortest time the node stays awake once woken                                                                                                                                          | 10 seconds |
-| Power Saving                                     | Sleep as much as possible. On the Tracker and Sensor roles this includes the LoRa radio. Not for a node you use with the app, or one without a user button | Off        |
-| Shutdown on Power Loss                           | How long after external power is removed before the node powers off. **Unset** disables it, and values under 30 seconds are raised to 30                                   | Αναίρεση   |
-| Super Deep Sleep Duration                        | How long the deepest sleep state lasts                                                                                                                                                     | —          |
-| Wait for Bluetooth Duration                      | How long to wait for a phone to connect before sleeping                                                                                                                                    | 1 minute   |
+| Ρύθμιση | Περιγραφή | Προεπιλογή |
+|---------|-------------|---------|
+| Παράκαμψη πολλαπλασιαστή ADC | Ενεργοποιεί μια χειροκίνητη διόρθωση για τις μετρήσεις τάσης μπαταρίας | Ανενεργό |
+| Παράκαμψη ADC | Ο ίδιος συντελεστής διόρθωσης, εμφανίζεται μόνο όσο είναι ενεργή η παράκαμψη | — |
+| Διεύθυνση I2C INA_2XX μπαταρίας | Διεύθυνση εξωτερικού αισθητήρα ισχύος σειράς INA, αν είναι τοποθετημένος | 0 |
+| Ελάχιστος χρόνος αφύπνισης | Ο μικρότερος χρόνος που μένει ξύπνιος ο κόμβος αφού ξυπνήσει | 10 δευτερόλεπτα |
+| Εξοικονόμηση ενέργειας | Κοιμάται όσο γίνεται. Στους ρόλους Tracker και Sensor αυτό περιλαμβάνει και τον πομποδέκτη LoRa. Δεν είναι για κόμβο που χρησιμοποιείτε με την εφαρμογή, ή για κόμβο χωρίς κουμπί χρήστη | Ανενεργό |
+| Κλείσιμο με απώλεια ισχύος | Πόσο μετά την αφαίρεση της εξωτερικής τροφοδοσίας ο κόμβος σβήνει. Το **Μη ορισμένο** το απενεργοποιεί, και οι τιμές κάτω από 30 δευτερόλεπτα αυξάνονται σε 30 | Μη ορισμένο |
+| Διάρκεια βαθύτερου ύπνου | Πόσο διαρκεί η βαθύτερη κατάσταση ύπνου | — |
+| Αναμονή για διάρκεια Bluetooth | Πόσο περιμένει ο κόμβος να συνδεθεί ένα τηλέφωνο πριν κοιμηθεί | 1 λεπτό |
 
-## Network Config
+## Ρυθμίσεις δικτύου
 
-On **Settings → Device configuration → Network**, on nodes with Wi-Fi or Ethernet. When the node is
-on a network, a **Current connections:** card at the top shows its **Wi-Fi IP:** or **Ethernet IP:**.
+Στο **Ρυθμίσεις → Ρυθμίσεις συσκευής → Δίκτυο**, σε κόμβους με Wi-Fi ή Ethernet. Όταν ο κόμβος είναι
+σε δίκτυο, μια κάρτα **Τρέχουσες συνδέσεις:** στην κορυφή δείχνει τη διεύθυνση **IP Wi-Fi:** ή **IP Ethernet:**.
 
-> ⚠️ **Warning:** Turning on **WiFi Enabled** or **Ethernet Enabled** ends the Bluetooth connection between your phone and the node. Reconnect over the network afterwards from the [Connections](connections) screen, or turn Wi-Fi off again from the node's own screen or over USB. Saving this screen also always reboots the node.
+> ⚠️ **Προειδοποίηση:** Η ενεργοποίηση του **WiFi ενεργό** ή του **Ethernet ενεργό** τερματίζει τη σύνδεση Bluetooth ανάμεσα στο τηλέφωνό σας και στον κόμβο. Συνδεθείτε ξανά μέσω δικτύου αργότερα από την οθόνη [Συνδέσεις](connections), ή σβήστε ξανά το Wi-Fi από την ίδια την οθόνη του κόμβου ή μέσω USB. Η αποθήκευση αυτής της οθόνης επανεκκινεί πάντα και τον κόμβο.
 
-| Setting                     | Περιγραφή                                                                                                                                                                                                                                                                                                                                                      | Default                   |
-| --------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------- |
-| Address Mode                | **DHCP**, or **Static** with the four address fields that follow                                                                                                                                                                                                                                                                                               | DHCP                      |
-| Ethernet Enabled            | Use a wired connection. Shown only on hardware that has Ethernet                                                                                                                                                                                                                                                                               | Off                       |
-| IP / Gateway / Subnet / DNS | The static address, shown only when **Address Mode** is **Static**                                                                                                                                                                                                                                                                                             | —                         |
-| NTP Server                  | Time synchronization server                                                                                                                                                                                                                                                                                                                                    | `meshtastic.pool.ntp.org` |
-| Κωδικός πρόσβασης           | Network password. Appears only once **WiFi Enabled** is on                                                                                                                                                                                                                                                                                     | —                         |
-| Rsyslog Server              | Remote logging server                                                                                                                                                                                                                                                                                                                                          | —                         |
-| SSID                        | Network name to connect to. Appears only once **WiFi Enabled** is on. **Scan Wi-Fi QR code** fills it and **Password** from a standard Wi-Fi QR code; on Android, holding the phone against a Wi-Fi NFC tag while this screen is open fills them the same way, and the app offers to open system settings if NFC is turned off | —                         |
-| UDP broadcasting            | Share mesh traffic with other nodes over the local network                                                                                                                                                                                                                                                                                                     | Off                       |
-| WiFi Enabled                | Connect the node to Wi-Fi                                                                                                                                                                                                                                                                                                                                      | Off                       |
+| Ρύθμιση | Περιγραφή | Προεπιλογή |
+|---------|-------------|---------|
+| Λειτουργία διεύθυνσης | **DHCP**, ή **Στατική** με τα τέσσερα πεδία διεύθυνσης που ακολουθούν | DHCP |
+| Ethernet ενεργό | Χρήση ενσύρματης σύνδεσης. Εμφανίζεται μόνο σε υλικό που έχει Ethernet | Ανενεργό |
+| IP / Πύλη / Υποδίκτυο / DNS | Η στατική διεύθυνση, εμφανίζεται μόνο όταν η **Λειτουργία διεύθυνσης** είναι **Στατική** | — |
+| Διακομιστής NTP | Διακομιστής συγχρονισμού ώρας | `meshtastic.pool.ntp.org` |
+| Κωδικός πρόσβασης | Κωδικός δικτύου. Εμφανίζεται μόνο όταν το **WiFi ενεργό** είναι ενεργό | — |
+| Διακομιστής Rsyslog | Διακομιστής απομακρυσμένης καταγραφής | — |
+| SSID | Όνομα δικτύου για σύνδεση. Εμφανίζεται μόνο όταν το **WiFi ενεργό** είναι ενεργό. Το **Επιλογή δικτύου Wi-Fi από τη λίστα** δείχνει τα δίκτυα 2,4 GHz γύρω από το τηλέφωνο ή τον υπολογιστή (το τρέχον δίκτυο είναι πρώτο, και ένα λουκέτο σημειώνει τα δίκτυα με κωδικό). Αφού επιλέξετε δίκτυο με κωδικό, ένα ξεχωριστό παράθυρο τον ζητά, και μετά το **Σύνδεση** η συσκευή λαμβάνει το δίκτυο και τον κωδικό αμέσως και συνδέεται σε αυτό (όπως το **Αποστολή**)· ένα δίκτυο χωρίς κωδικό συνδέεται αμέσως. Η εφαρμογή δεν διαβάζει ποτέ τους αποθηκευμένους κωδικούς του τηλεφώνου. Το **Σάρωση κωδικού QR Wi-Fi** συμπληρώνει το **SSID** και τον **Κωδικό πρόσβασης** από τυπικό κωδικό QR Wi-Fi· στο Android, αν κρατήσετε το τηλέφωνο πάνω σε ετικέτα NFC Wi-Fi ενώ είναι ανοιχτή αυτή η οθόνη, τα συμπληρώνει με τον ίδιο τρόπο, και η εφαρμογή προσφέρεται να ανοίξει τις ρυθμίσεις συστήματος αν το NFC είναι κλειστό | — |
+| Μετάδοση UDP | Κοινοποίηση της κίνησης του mesh με άλλους κόμβους μέσω του τοπικού δικτύου | Ανενεργό |
+| WiFi ενεργό | Σύνδεση του κόμβου σε Wi-Fi | Ανενεργό |
 
-![Network Config with a static IPv4 address entered](../../assets/screenshots/settings_ipv4_field.png)
+![Ρυθμίσεις δικτύου με εισαγμένη στατική διεύθυνση IPv4](../../assets/screenshots/settings_ipv4_field.png)
 
 ## Ρυθμίσεις Bluetooth
 
-On **Settings → Device configuration → Bluetooth**, on nodes with Bluetooth.
+Στο **Ρυθμίσεις → Ρυθμίσεις συσκευής → Bluetooth**, σε κόμβους με Bluetooth.
 
-| Setting           | Περιγραφή                                                                                                                                                                                                                                                                                                                   | Default                                                                   |
-| ----------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
-| Bluetooth Enabled | Turn the node's Bluetooth on or off                                                                                                                                                                                                                                                                                         | On, except on some nodes with a color screen                              |
-| Fixed Pin         | PIN code for pairing, used with **Fixed PIN**. Must be six digits from 100000 to 999999, so a leading zero is not allowed. The field turns red and **Save** stays disabled when you have edited the PIN to an invalid one, or when **Pairing Mode** is **Fixed PIN** and the PIN is invalid | 123456                                                                    |
-| Pairing Mode      | **Random PIN**, **Fixed PIN**, or **No PIN (Just Works)**                                                                                                                                                                                                                                                | **Random PIN** on nodes with a screen, **Fixed PIN** on nodes without one |
+| Ρύθμιση | Περιγραφή | Προεπιλογή |
+|---------|-------------|---------|
+| Bluetooth ενεργό | Ενεργοποιεί ή απενεργοποιεί το Bluetooth του κόμβου | Ενεργό, εκτός από ορισμένους κόμβους με έγχρωμη οθόνη |
+| Σταθερός κωδικός PIN | Κωδικός PIN για σύζευξη, που χρησιμοποιείται με το **Σταθερό PIN**. Πρέπει να έχει έξι ψηφία από 100000 έως 999999, οπότε δεν επιτρέπεται αρχικό μηδέν. Το πεδίο γίνεται κόκκινο και η **Αποθήκευση** μένει ανενεργή όταν έχετε αλλάξει το PIN σε μη έγκυρο, ή όταν η **Λειτουργία σύζευξης** είναι **Σταθερό PIN** και το PIN δεν είναι έγκυρο | 123456 |
+| Λειτουργία σύζευξης | **Τυχαίο PIN**, **Σταθερό PIN** ή **Χωρίς PIN (Just Works)** | **Τυχαίο PIN** σε κόμβους με οθόνη, **Σταθερό PIN** σε κόμβους χωρίς οθόνη |
 
-## Security Config
+## Ρυθμίσεις ασφαλείας
 
-On **Settings → Security**. The screen is grouped into cards: **Packet authenticity**, **Direct Message Key** (your node's key pair), **Admin Keys**, **Logs**, and **Administration**.
+Στο **Ρυθμίσεις → Ασφάλεια**. Η οθόνη είναι χωρισμένη σε κάρτες: **Γνησιότητα πακέτων**, **Κλειδί άμεσων μηνυμάτων** (το ζεύγος κλειδιών του κόμβου σας), **Κλειδιά διαχειριστή**, **Αρχεία καταγραφής** και **Διαχείριση**.
 
-| Setting                | Περιγραφή                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  | Default                      |
-| ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------- |
-| Admin Key              | Public keys permitted to administer this node remotely, up to three                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        | None                         |
-| Backup Keys            | Save an encrypted backup of the node's keys on this phone. Only for your own node, and not in the desktop app                                                                                                                                                                                                                                                                                                                                                                                                                              | —                            |
-| Debug Logs             | Output live debug logging over serial, and view and export position-redacted node logs over Bluetooth                                                                                                                                                                                                                                                                                                                                                                                                                                                      | Off                          |
-| Delete Key Backup      | Remove the stored key backup from this phone                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               | —                            |
-| Managed Device         | Locks the whole Configuration list, not only channels — every setting on the node becomes read-only and only an admin can change anything. Only selectable once an **Admin Key** holds a 32-byte key, and saving with no 32-byte admin key left turns it off. The app checks the length only, so confirm an admin device holds the matching private key before you turn this on. If every admin key is lost, the only recovery is to erase the node with the [Web Flasher](https://flasher.meshtastic.org) | Off                          |
-| Ιδιωτικό Κλειδί        | Your node's private key (handle securely). Shown redacted when you are viewing another node over remote admin — the firmware doesn't send it                                                                                                                                                                                                                                                                                                                                                                            | Generated by the node        |
-| Protection level       | How unsigned packets are treated: **Strict — Require authentication**, **Balanced — Prefer authenticated**, or **Compatible — Accept unsigned**. Needs firmware that supports packet signing; **Strict** asks for confirmation                                                                                                                                                                                                                                                                                             | Compatible                   |
-| Δημόσιο Κλειδί         | Your node's public key (read-only)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | Derived from the private key |
-| Regenerate Private Key | Issues a new keypair for this node, behind a confirmation. Every peer that knew your old key must learn the new one                                                                                                                                                                                                                                                                                                                                                                                                                        | —                            |
-| Restore Keys           | Write the backed-up keys back to the node (available once a backup exists)                                                                                                                                                                                                                                                                                                                                                                                                                                                              | —                            |
-| Serial Console         | Serial console over the Stream API                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         | On                           |
+| Ρύθμιση | Περιγραφή | Προεπιλογή |
+|---------|-------------|---------|
+| Κλειδί διαχειριστή | Δημόσια κλειδιά που επιτρέπεται να διαχειρίζονται αυτόν τον κόμβο απομακρυσμένα, έως τρία | Κανένα |
+| Εφεδρικά κλειδιά | Αποθηκεύει ένα κρυπτογραφημένο αντίγραφο ασφαλείας των κλειδιών του κόμβου σε αυτό το τηλέφωνο. Μόνο για τον δικό σας κόμβο, και όχι στην εφαρμογή για υπολογιστή | — |
+| Αρχεία καταγραφής αποσφαλμάτωσης | Εξάγει ζωντανή καταγραφή αποσφαλμάτωσης μέσω σειριακής θύρας, και προβάλλει και εξάγει αρχεία καταγραφής κόμβων με κρυμμένη θέση μέσω Bluetooth | Ανενεργό |
+| Διαγραφή εφεδρικού κλειδιού | Αφαιρεί το αποθηκευμένο αντίγραφο κλειδιών από αυτό το τηλέφωνο | — |
+| Διαχειριζόμενη συσκευή | Κλειδώνει ολόκληρη τη λίστα Διαμόρφωσης, όχι μόνο τα κανάλια — κάθε ρύθμιση του κόμβου γίνεται μόνο για ανάγνωση και μόνο ένας διαχειριστής μπορεί να αλλάξει κάτι. Επιλέγεται μόνο αφού ένα **Κλειδί διαχειριστή** κρατά κλειδί 32 bytes, και η αποθήκευση χωρίς κανένα κλειδί διαχειριστή 32 bytes το απενεργοποιεί. Η εφαρμογή ελέγχει μόνο το μήκος, γι' αυτό βεβαιωθείτε ότι μια συσκευή διαχειριστή έχει το αντίστοιχο ιδιωτικό κλειδί πριν την ενεργοποιήσετε. Αν χαθούν όλα τα κλειδιά διαχειριστή, η μόνη επαναφορά είναι η διαγραφή του κόμβου με τον [Web Flasher](https://flasher.meshtastic.org) | Ανενεργό |
+| Ιδιωτικό κλειδί | Το ιδιωτικό κλειδί του κόμβου σας (χειριστείτε το με προσοχή). Εμφανίζεται κρυμμένο όταν βλέπετε άλλον κόμβο μέσω απομακρυσμένης διαχείρισης — το firmware δεν το στέλνει | Δημιουργείται από τον κόμβο |
+| Επίπεδο προστασίας | Πώς αντιμετωπίζονται τα ανυπόγραφα πακέτα: **Αυστηρό — Απαιτείται πιστοποίηση**, **Ισορροπημένο — Προτίμηση σε πιστοποιημένα**, ή **Συμβατό — Αποδοχή ανυπόγραφων**. Χρειάζεται firmware που υποστηρίζει υπογραφή πακέτων· το **Αυστηρό** ζητά επιβεβαίωση | Συμβατό |
+| Δημόσιο κλειδί | Το δημόσιο κλειδί του κόμβου σας (μόνο για ανάγνωση) | Προκύπτει από το ιδιωτικό κλειδί |
+| Δημιουργία νέου ιδιωτικού κλειδιού | Εκδίδει νέο ζεύγος κλειδιών για αυτόν τον κόμβο, μετά από επιβεβαίωση. Κάθε συνομιλητής που γνώριζε το παλιό κλειδί σας πρέπει να μάθει το νέο | — |
+| Επαναφορά κλειδιών | Γράφει τα κλειδιά από αντίγραφο ασφαλείας πίσω στον κόμβο (διαθέσιμο μόλις υπάρχει αντίγραφο) | — |
+| Σειριακή κονσόλα | Σειριακή κονσόλα μέσω του Stream API | Ενεργό |
 
-### Lockdown Mode
+### Λειτουργία κλειδώματος
 
-Lockdown encrypts the device's storage and requires a passphrase for each connection. It needs
-supporting firmware; the row doesn't appear otherwise.
+Το κλείδωμα κρυπτογραφεί τον αποθηκευτικό χώρο της συσκευής και ζητά φράση πρόσβασης για κάθε σύνδεση.
+Χρειάζεται firmware που το υποστηρίζει· αλλιώς η γραμμή δεν εμφανίζεται.
 
-> ⚠️ **Warning:** There is no passphrase recovery. Losing it means erasing the device to get it
-> back, which destroys its keys, channels and settings.
+> ⚠️ **Προειδοποίηση:** Δεν υπάρχει ανάκτηση φράσης πρόσβασης. Αν τη χάσετε, για να τη ξαναπάρετε πρέπει να σβήσετε τη
+> συσκευή, κάτι που καταστρέφει τα κλειδιά, τα κανάλια και τις ρυθμίσεις της.
 
-Enabling it asks you to set and confirm a passphrase, and to acknowledge that **it locks the debug
-(SWD) port on hardware where the lockout takes effect**. That part isn't reversible from the app.
-Turning lockdown off later decrypts your storage and reboots the device, but the port stays locked.
-Reopening it takes a full chip erase with a debug probe, which destroys everything on the device.
+Η ενεργοποίηση ζητά να ορίσετε και να επιβεβαιώσετε μια φράση πρόσβασης, και να αποδεχτείτε ότι **κλειδώνει τη θύρα
+αποσφαλμάτωσης (SWD) σε υλικό όπου το κλείδωμα τίθεται σε ισχύ**. Αυτό το μέρος δεν αναιρείται από την εφαρμογή. Αν αργότερα
+απενεργοποιήσετε το κλείδωμα, η αποθήκευσή σας αποκρυπτογραφείται και η συσκευή επανεκκινεί, αλλά η θύρα μένει κλειδωμένη.
+Για να την ξανανοίξετε χρειάζεται πλήρης διαγραφή τσιπ με ανιχνευτή αποσφαλμάτωσης, που καταστρέφει τα πάντα στη συσκευή.
 
-Alongside the passphrase you set the limits that end a session automatically:
+Μαζί με τη φράση πρόσβασης ορίζετε τα όρια που τερματίζουν μια συνεδρία αυτόματα:
 
-| Field                                    | What it does                                                                              |
-| ---------------------------------------- | ----------------------------------------------------------------------------------------- |
-| Boots remaining                          | How many device boots the unlocked state survives. Starts at 50           |
-| Hours until expiry                       | Wall-clock lifetime of the unlocked state                                                 |
-| Session cap (minutes) | A per-boot uptime cap on the unlocked state. 0, the default, means no cap |
+| Πεδίο | Τι κάνει |
+|---|---|
+| Εκκινήσεις που απομένουν | Πόσες εκκινήσεις της συσκευής επιζεί η ξεκλειδωμένη κατάσταση. Ξεκινά από 50 |
+| Ώρες μέχρι τη λήξη | Διάρκεια ζωής της ξεκλειδωμένης κατάστασης σε πραγματικό χρόνο |
+| Όριο συνεδρίας (λεπτά) | Όριο χρόνου λειτουργίας ανά εκκίνηση για την ξεκλειδωμένη κατάσταση. Το 0, που είναι η προεπιλογή, σημαίνει χωρίς όριο |
 
-Once active, the row reads _Active — storage encrypted, this connection authenticated_ when
-unlocked, or _Active — enter your passphrase to unlock this connection_ when not. **Lock Now**
-ends the current session immediately. Repeated wrong passphrases are rate-limited with a
-back-off before you can try again.
+Όταν είναι ενεργό, η γραμμή γράφει *Ενεργό — η αποθήκευση κρυπτογραφημένη, αυτή η σύνδεση πιστοποιημένη* όταν είναι
+ξεκλειδωμένη, ή *Ενεργό — εισαγάγετε τη φράση πρόσβασης για να ξεκλειδώσετε αυτή τη σύνδεση* όταν δεν είναι. Το **Κλείδωμα
+τώρα** τερματίζει αμέσως την τρέχουσα συνεδρία. Οι επαναλαμβανόμενες λανθασμένες φράσεις περιορίζονται με χρονική
+καθυστέρηση πριν μπορέσετε να δοκιμάσετε ξανά.
 
-## Related Topics
+## Σχετικά θέματα
 
-- [Settings — Modules & Admin](settings-module-admin) — optional feature modules and device administration
-- [Signal Meter](signal-meter) — how modem presets affect signal quality thresholds
-- [LoRa configuration](https://meshtastic.org/docs/configuration/radio/lora) — detailed LoRa settings reference on meshtastic.org
-- [Initial configuration](https://meshtastic.org/docs/getting-started/initial-config) — region setup guide on meshtastic.org
+- [Ρυθμίσεις — Μονάδες & Διαχείριση](settings-module-admin) — προαιρετικές μονάδες λειτουργιών και διαχείριση συσκευής
+- [Μετρητής σήματος](signal-meter) — πώς οι προεπιλογές μόντεμ επηρεάζουν τα όρια ποιότητας σήματος
+- [Ρύθμιση LoRa](https://meshtastic.org/docs/configuration/radio/lora) — αναλυτική αναφορά ρυθμίσεων LoRa στο meshtastic.org
+- [Αρχική ρύθμιση](https://meshtastic.org/docs/getting-started/initial-config) — οδηγός ρύθμισης περιοχής στο meshtastic.org

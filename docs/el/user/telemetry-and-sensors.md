@@ -1,6 +1,6 @@
 ---
-title: Telemetry & Sensors
-parent: User Guide
+title: Τηλεμετρία και αισθητήρες
+parent: Οδηγός χρήστη
 nav_order: 9
 last_updated: 2026-11-15
 description: Sensor data on the mesh — supported environment, air quality, and power sensors, plus configuration and viewing guides.
@@ -11,147 +11,147 @@ aliases:
   - power-metrics
 ---
 
-# Telemetry & Sensors
+# Τηλεμετρία και αισθητήρες
 
-MT_SW nodes can collect and share sensor data across the mesh network. Telemetry allows nodes equipped with sensors to broadcast environmental, power, and device health information, visible on the node detail screen and logged over time.
+Οι κόμβοι του mesh μπορούν να συλλέγουν και να μοιράζονται δεδομένα αισθητήρων σε όλο το δίκτυο mesh. Η τηλεμετρία επιτρέπει σε κόμβους με αισθητήρες να μεταδίδουν πληροφορίες περιβάλλοντος, ισχύος και υγείας συσκευής, που φαίνονται στην οθόνη λεπτομερειών κόμβου και καταγράφονται στον χρόνο.
 
-## Device Telemetry
+## Τηλεμετρία συσκευής
 
-All MT_SW nodes report basic device telemetry:
+Όλοι οι κόμβοι του mesh αναφέρουν βασική τηλεμετρία συσκευής:
 
-| Metric        | Περιγραφή                                       | Typical Range                                                      |
-| ------------- | ----------------------------------------------- | ------------------------------------------------------------------ |
-| Battery Level | Charge percentage                               | 0–100%                                                             |
-| Τάση          | Battery voltage                                 | 3.0–4.2V (LiPo) |
-| ChUtil        | % of local airtime in use                       | 0–100%                                                             |
-| AirUtil       | % of the last hour this node spent transmitting | 0–100%                                                             |
-| Uptime        | Seconds since last boot                         | Varies                                                             |
+| Μέτρηση | Περιγραφή | Τυπικό εύρος |
+|--------|-------------|---------------|
+| Επίπεδο μπαταρίας | Ποσοστό φόρτισης | 0–100% |
+| Τάση | Τάση μπαταρίας | 3,0–4,2 V (LiPo) |
+| ChUtil | % του τοπικού χρόνου αέρα που χρησιμοποιείται | 0–100% |
+| AirUtil | % της τελευταίας ώρας που ο κόμβος μετέδιδε | 0–100% |
+| Χρόνος λειτουργίας | Δευτερόλεπτα από την τελευταία εκκίνηση | Ποικίλλει |
 
-## Environment Sensors
+## Αισθητήρες περιβάλλοντος
 
-Supported environmental sensors:
+Υποστηριζόμενοι περιβαλλοντικοί αισθητήρες:
 
-### Temperature & Humidity
+### Θερμοκρασία και υγρασία
 
-| Sensor  | Θερμοκρασία | Υγρασία | Pressure | Notes                   |
-| ------- | ----------- | ------- | -------- | ----------------------- |
-| BME280  | ✓           | ✓       | ✓        | Recommended all-in-one  |
-| BME680  | ✓           | ✓       | ✓        | Adds gas resistance/IAQ |
-| SHT31   | ✓           | ✓       | —        | High accuracy           |
-| MCP9808 | ✓           | —       | —        | Precision temperature   |
-| LPS22   | —           | —       | ✓        | Pressure only           |
+| Αισθητήρας | Θερμοκρασία | Υγρασία | Πίεση | Σημειώσεις |
+|--------|-------------|----------|----------|-------|
+| BME280 | ✓ | ✓ | ✓ | Συνιστάται, όλα σε ένα |
+| BME680 | ✓ | ✓ | ✓ | Προσθέτει αντίσταση αερίου/IAQ |
+| SHT31 | ✓ | ✓ | — | Υψηλή ακρίβεια |
+| MCP9808 | ✓ | — | — | Ακριβής θερμοκρασία |
+| LPS22 | — | — | ✓ | Μόνο πίεση |
 
-### Air Quality
+### Ποιότητα αέρα
 
-| Sensor   | Metric                                             | Notes                                                                                                                                                                                                                      |
-| -------- | -------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| BME680   | Gas Resistance / IAQ                               | Volatile organic compounds                                                                                                                                                                                                 |
-| PMSA003I | PM1.0, PM2.5, PM10 | See [Air Quality Metrics](#air-quality-metrics)                                                                                                                                                                            |
-| SEN55    | PM, VOC, NOx, Temp, Humidity                       | Multi-sensor. Its VOC and NOx indexes show as cards and chart series                                                                                                                                       |
-| SEN6x    | PM, CO₂, Temp, Humidity                            | Its status register is always exported; when it reports a fault (fan, RH&T, gas, CO₂, HCHO or PM), the fault names appear as a Sensor Status card and on each Air Quality log entry |
+| Αισθητήρας | Μέτρηση | Σημειώσεις |
+|--------|--------|-------|
+| BME680 | Αντίσταση αερίου / IAQ | Πτητικές οργανικές ενώσεις |
+| PMSA003I | PM1.0, PM2.5, PM10 | Δείτε [Μετρήσεις ποιότητας αέρα](#air-quality-metrics) |
+| SEN55 | PM, VOC, NOx, Θερμοκρασία, Υγρασία | Αισθητήρας πολλαπλών μετρήσεων. Οι δείκτες VOC και NOx του εμφανίζονται ως κάρτες και σειρές γραφήματος |
+| SEN6x | PM, CO₂, Θερμοκρασία, Υγρασία | Το μητρώο κατάστασής του εξάγεται πάντα· όταν αναφέρει βλάβη (ανεμιστήρας, RH&T, αέριο, CO₂, HCHO ή PM), τα ονόματα των βλαβών εμφανίζονται ως κάρτα Κατάστασης αισθητήρα και σε κάθε καταχώριση αρχείου καταγραφής ποιότητας αέρα |
 
-### Soil
+### Έδαφος
 
-| Metric     | Unit    | Notes                                           |
-| ---------- | ------- | ----------------------------------------------- |
-| Soil Temp  | °C / °F | Reported alongside soil moisture by soil probes |
-| Soil Moist | %       | Volumetric water content                        |
+| Μέτρηση | Μονάδα | Σημειώσεις |
+|--------|------|-------|
+| Θερμοκρασία εδάφους | °C / °F | Αναφέρεται μαζί με την υγρασία εδάφους από αισθητήρες εδάφους |
+| Υγρασία εδάφους | % | Ογκομετρική περιεκτικότητα σε νερό |
 
-Both appear as info cards on the node detail screen, next to the other environment readings.
+Και τα δύο εμφανίζονται ως κάρτες πληροφοριών στην οθόνη λεπτομερειών κόμβου, δίπλα στις υπόλοιπες μετρήσεις περιβάλλοντος.
 
-Soil probe and water-quality sonde chemistry (pH, conductivity, salinity, NPK, dissolved oxygen, ORP, turbidity, nitrate, ammonium, oxygen demand, solar irradiance) appears as a **Soil & Water** row of info cards on the node detail screen once a node reports any of it, and is included in the node database export. It has no chart or log screen, and the row has no request button.
+Η χημεία αισθητήρων εδάφους και ανιχνευτών νερού (pH, αγωγιμότητα, αλατότητα, NPK, διαλυμένο οξυγόνο, ORP, θολότητα, νιτρικά, αμμώνιο, ζήτηση οξυγόνου, ηλιακή ακτινοβολία) εμφανίζεται ως γραμμή **Έδαφος και νερό** με κάρτες πληροφοριών στην οθόνη λεπτομερειών κόμβου, μόλις ένας κόμβος αναφέρει οποιαδήποτε από αυτές, και περιλαμβάνεται στην εξαγωγή της βάσης δεδομένων κόμβων. Δεν έχει οθόνη γραφήματος ή αρχείου καταγραφής, και η γραμμή δεν έχει κουμπί αιτήματος.
 
-### Light & UV
+### Φως και UV
 
-| Sensor   | Metric                                 |
-| -------- | -------------------------------------- |
-| OPT3001  | Ambient light (lux) |
-| VEML7700 | Ambient light (lux) |
-| LTR390   | UV index                               |
+| Αισθητήρας | Μέτρηση |
+|--------|--------|
+| OPT3001 | Φως περιβάλλοντος (lux) |
+| VEML7700 | Φως περιβάλλοντος (lux) |
+| LTR390 | Δείκτης UV |
 
-### Weather and Other Readings
+### Καιρός και άλλες ενδείξεις
 
-| Metric                                                 | Unit                 | Where it appears                                                                                                                                                                                                              |
-| ------------------------------------------------------ | -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Wind speed                                             | km/h or mph          | Card and chart. Sensors report meters per second; the app converts to match your unit setting, and the chart uses the same unit as the card                                                                   |
-| Wind direction, gust, and lull                         | degrees, km/h or mph | Listed with each reading on the Environment Metrics screen; not charted                                                                                                                                                       |
-| Rainfall, last hour and last 24 hours                  | mm or in             | Listed with each reading on the Environment Metrics screen; not charted                                                                                                                                                       |
-| Lightning, strikes in the last hour and storm distance | count, km or mi      | Card and listed with each reading on the Environment Metrics screen; not charted. From an AS3935 detector. Storm distance is always in km or mi, since the detector resolves whole kilometers |
-| Radiation                                              | µR/h                 | Card and chart                                                                                                                                                                                                                |
-| Βάρος                                                  | kg or lb             | Card only — load cells, such as a beehive scale                                                                                                                                                                               |
-| Απόσταση                                               | mm or in             | Card only — water level, from a distance sensor                                                                                                                                                                               |
-| Dew point                                              | °C or °F             | Card only — computed from temperature and humidity                                                                                                                                                                            |
-| 1-Wire temperature                                     | °C or °F             | Card and chart, up to eight DS18B20-style probes                                                                                                                                                                              |
-| ADC voltage                                            | V                    | Card and chart, up to eight raw analog channels                                                                                                                                                                               |
+| Μέτρηση | Μονάδα | Πού εμφανίζεται |
+|--------|--------|------------------|
+| Ταχύτητα ανέμου | km/h ή mph | Κάρτα και γράφημα. Οι αισθητήρες αναφέρουν μέτρα ανά δευτερόλεπτο· η εφαρμογή μετατρέπει ώστε να ταιριάζει με τη ρύθμισή σας μονάδας, και το γράφημα χρησιμοποιεί την ίδια μονάδα με την κάρτα |
+| Διεύθυνση ανέμου, ριπή και ύφεση | μοίρες, km/h ή mph | Εμφανίζεται με κάθε ένδειξη στην οθόνη Μετρήσεων περιβάλλοντος· δεν σχεδιάζεται σε γράφημα |
+| Βροχόπτωση, την τελευταία ώρα και τις τελευταίες 24 ώρες | mm ή in | Εμφανίζεται με κάθε ένδειξη στην οθόνη Μετρήσεων περιβάλλοντος· δεν σχεδιάζεται σε γράφημα |
+| Κεραυνοί, χτυπήματα την τελευταία ώρα και απόσταση καταιγίδας | πλήθος, km ή mi | Κάρτα και εμφανίζεται με κάθε ένδειξη στην οθόνη Μετρήσεων περιβάλλοντος· δεν σχεδιάζεται σε γράφημα. Από ανιχνευτή AS3935. Η απόσταση καταιγίδας είναι πάντα σε km ή mi, καθώς ο ανιχνευτής δίνει ακέραια χιλιόμετρα |
+| Ακτινοβολία | µR/h | Κάρτα και γράφημα |
+| Βάρος | kg ή lb | Μόνο κάρτα — κυψέλες φορτίου, όπως η ζυγαριά μελισσοκομείου |
+| Απόσταση | mm ή in | Μόνο κάρτα — στάθμη νερού, από αισθητήρα απόστασης |
+| Σημείο δρόσου | °C ή °F | Μόνο κάρτα — υπολογίζεται από θερμοκρασία και υγρασία |
+| Θερμοκρασία 1-Wire | °C ή °F | Κάρτα και γράφημα, έως οκτώ ανιχνευτές τύπου DS18B20 |
+| Τάση ADC | V | Κάρτα και γράφημα, έως οκτώ ακατέργαστα αναλογικά κανάλια |
 
-## Power Metrics
+## Μετρήσεις ισχύος
 
-Nodes with INA-series power sensors can report:
+Κόμβοι με αισθητήρες ισχύος σειράς INA μπορούν να αναφέρουν:
 
-| Metric  | Περιγραφή                       |
-| ------- | ------------------------------- |
-| Τάση    | Per-channel voltage reading     |
-| Current | Per-channel current draw, in mA |
+| Μέτρηση | Περιγραφή |
+|--------|-------------|
+| Τάση | Ένδειξη τάσης ανά κανάλι |
+| Ένταση | Κατανάλωση ρεύματος ανά κανάλι, σε mA |
 
-The node detail screen shows read-only cards for every channel that reported data, up to eight. Use the chart button on the **Power Metrics** row to open the chart screen, which lists a chip for every channel that reported data — up to eight — and charts the one you select. Rename a channel there, in the label field under the chips, to something like Solar or Battery. There is no separate wattage reading; the app charts voltage and current, and does not compute power from them.
+Η οθόνη λεπτομερειών κόμβου δείχνει κάρτες μόνο για ανάγνωση για κάθε κανάλι που ανέφερε δεδομένα, έως οκτώ. Χρησιμοποιήστε το κουμπί γραφήματος στη γραμμή **Μετρήσεις ισχύος** για να ανοίξετε την οθόνη γραφήματος, που εμφανίζει μια ετικέτα για κάθε κανάλι που ανέφερε δεδομένα — έως οκτώ — και σχεδιάζει αυτό που επιλέγετε. Μετονομάστε ένα κανάλι εκεί, στο πεδίο ετικέτας κάτω από τις ετικέτες, σε κάτι όπως Ηλιακό ή Μπαταρία. Δεν υπάρχει ξεχωριστή ένδειξη σε βατ· η εφαρμογή σχεδιάζει τάση και ένταση, και δεν υπολογίζει ισχύ από αυτές.
 
-Useful for monitoring solar charging or battery health on remote nodes.
+Χρήσιμο για παρακολούθηση της ηλιακής φόρτισης ή της υγείας μπαταρίας σε απομακρυσμένους κόμβους.
 
-## Configuring Telemetry
+## Ρύθμιση τηλεμετρίας
 
-1. Navigate to **Settings → Module configuration → Telemetry**.
-2. Each metric group has its own enable toggle and its own interval:
+1. Μεταβείτε στο **Ρυθμίσεις → Διαμόρφωση μονάδων → Τηλεμετρία**.
+2. Κάθε ομάδα μετρήσεων έχει δικό της διακόπτη ενεργοποίησης και δικό της διάστημα:
+   - **Μετρήσεις συσκευής** — μπαταρία, τάση, χρόνος λειτουργίας, ChUtil και AirUtil. Ο διακόπτης της, **Μετάδοση μετρήσεων συσκευής**, εμφανίζεται μόνο σε firmware 2.7.13 και νεότερα. Όταν είναι κλειστός, ο κόμβος σταματά να μεταδίδει αυτές τις μετρήσεις στο mesh, αλλά εξακολουθεί να τις στέλνει στη συνδεδεμένη εφαρμογή· σε παλαιότερο firmware μπορείτε να αλλάξετε το διάστημα, αλλά όχι να σταματήσετε τη μετάδοση
+   - **Μετρήσεις περιβάλλοντος** — θερμοκρασία, υγρασία, πίεση και οι υπόλοιπες ενδείξεις αισθητήρων
+   - **Μετρήσεις ποιότητας αέρα** — ενδείξεις σωματιδίων και CO₂
+   - **Μετρήσεις ισχύος** — οι ενδείξεις τάσης και έντασης ανά κανάλι
 
-   - **Device Metrics** — battery, voltage, uptime, ChUtil, and AirUtil. Its toggle, **Broadcast Device Metrics**, appears only on firmware 2.7.13 and later. Turned off, the node stops broadcasting these metrics to the mesh but still sends them to the connected app; on older firmware you can change the interval but not stop the broadcast
-   - **Environment Metrics** — temperature, humidity, pressure and the other sensor readings
-   - **Air Quality Metrics** — particulate and CO₂ readings
-   - **Power Metrics** — the per-channel voltage and current readings
+   Το περιβάλλον έχει έναν επιπλέον διακόπτη, **Εμφάνιση στην οθόνη συσκευής**, για να εμφανίζονται οι ενδείξεις του στην
+   οθόνη του ίδιου του κόμβου, και το **Εμφάνιση Fahrenheit** για να εμφανίζονται εκεί οι θερμοκρασίες σε Fahrenheit. Η
+   ισχύς έχει το **Οθόνη ισχύος** για τον ίδιο σκοπό.
 
-   Environment has an extra toggle, **Show on device screen**, to show its readings on the node's own
-   screen, and **Display Fahrenheit** to show its temperatures there in Fahrenheit. Power has
-   **Power Screen** for the same purpose.
+### Επιλογή διαστήματος
 
-### Choosing an Interval
+Αυτές είναι ονομαστικές τιμές, όχι αυστηρά προγράμματα. Σε πολυσύχναστο mesh, το firmware αυξάνει
+αυτόματα τα διαστήματα με βάση το πόσοι κόμβοι είναι online, οπότε δεν χρειάζεται να τα ρυθμίσετε
+χειροκίνητα για το μέγεθος του mesh. Μεγαλώστε τα μόνο συνειδητά, για εξοικονόμηση μπαταρίας.
 
-These are nominal values, not hard schedules. On a congested mesh the firmware automatically
-backs off to longer intervals based on how many nodes are online, so you do not need to
-hand-tune them for mesh size. Lengthen them deliberately only to save battery.
 
-## Air Quality Metrics
+## Μετρήσεις ποιότητας αέρα
 
-Nodes with particulate matter or CO₂ sensors report air quality data:
+Κόμβοι με αισθητήρες σωματιδίων ή CO₂ αναφέρουν δεδομένα ποιότητας αέρα:
 
-| Metric                | Unit  | Περιγραφή                                                          |
-| --------------------- | ----- | ------------------------------------------------------------------ |
-| PM1.0 | µg/m³ | Ultrafine particulate matter                                       |
-| PM2.5 | µg/m³ | Fine particulate matter                                            |
-| PM10                  | µg/m³ | Coarse particulate matter                                          |
-| VOC Index             | 1–500 | Volatile organic compounds, from a Sensirion SGP40, SGP41 or SEN5x |
-| NOx Index             | 1–500 | Nitrogen oxides, from a Sensirion SGP41 or SEN5x                   |
-| CO₂                   | ppm   | Carbon dioxide concentration                                       |
+| Μέτρηση | Μονάδα | Περιγραφή |
+|--------|------|-------------|
+| PM1.0 | µg/m³ | Εξαιρετικά λεπτά σωματίδια |
+| PM2.5 | µg/m³ | Λεπτά σωματίδια |
+| PM10 | µg/m³ | Χονδρά σωματίδια |
+| Δείκτης VOC | 1–500 | Πτητικές οργανικές ενώσεις, από Sensirion SGP40, SGP41 ή SEN5x |
+| Δείκτης NOx | 1–500 | Οξείδια του αζώτου, από Sensirion SGP41 ή SEN5x |
+| CO₂ | ppm | Συγκέντρωση διοξειδίου του άνθρακα |
 
-CO₂ sensors such as the SCD4x also report their own temperature and humidity, which appear alongside the readings above. From PM2.5 history the app additionally derives an **EPA NowCast AQI** value.
+Αισθητήρες CO₂ όπως ο SCD4x αναφέρουν επίσης τη δική τους θερμοκρασία και υγρασία, που εμφανίζονται δίπλα στις ενδείξεις παραπάνω. Από το ιστορικό PM2.5 η εφαρμογή υπολογίζει επιπλέον μια τιμή **EPA NowCast AQI**.
 
-The CO₂ reading is color-coded by severity (Good → Stuffy → Poor → Unsafe → Evacuate). See [Node Metrics — Air Quality](node-metrics#air-quality-metrics) for the exact ppm bands, colors, and AQI detail.
+Η ένδειξη CO₂ έχει χρώμα ανάλογα με τη σοβαρότητα (Καλή → Αποπνικτική → Κακή → Επικίνδυνη → Εκκένωση). Δείτε [Μετρήσεις κόμβου — Ποιότητα αέρα](node-metrics#air-quality-metrics) για τις ακριβείς ζώνες ppm, τα χρώματα και τις λεπτομέρειες AQI.
 
-Air quality data can be viewed as info cards on the node detail screen, charted over time, and exported to CSV.
+Τα δεδομένα ποιότητας αέρα μπορούν να προβληθούν ως κάρτες πληροφοριών στην οθόνη λεπτομερειών κόμβου, να σχεδιαστούν στον χρόνο και να εξαχθούν σε CSV.
 
-## Viewing Telemetry
+## Προβολή τηλεμετρίας
 
-1. Navigate to **Nodes** and select a node.
-2. The **Telemetry** section lists a row for each metric type — Device, Environment, Air Quality, Power, Host, PAX, and the rest — whether or not this node has reported it. A row fills in with readings, and grows a chart button, once that node has sent that kind of telemetry. An empty row means nothing has arrived, not that the sensor is missing. **Soil & Water** is the exception: its row appears only after the node reports soil or water readings.
-3. Use the chart button on a row to open that metric's history, where you can pick a time frame. The Device, Environment, Air Quality, Power, Signal Quality, and Position screens also export their readings as CSV.
+1. Μεταβείτε στους **Κόμβους** και επιλέξτε έναν κόμβο.
+2. Η ενότητα **Τηλεμετρία** εμφανίζει μια γραμμή για κάθε τύπο μέτρησης — Συσκευή, Περιβάλλον, Ποιότητα αέρα, Ισχύς, Φιλοξενούμενος, PAX και τις υπόλοιπες — είτε ο κόμβος την έχει αναφέρει είτε όχι. Μια γραμμή γεμίζει με ενδείξεις και αποκτά κουμπί γραφήματος, μόλις ο κόμβος στείλει τηλεμετρία αυτού του είδους. Μια κενή γραμμή σημαίνει ότι δεν έχει φτάσει τίποτα, όχι ότι λείπει ο αισθητήρας. Η **Έδαφος και νερό** αποτελεί εξαίρεση: η γραμμή της εμφανίζεται μόνο αφού ο κόμβος αναφέρει ενδείξεις εδάφους ή νερού.
+3. Χρησιμοποιήστε το κουμπί γραφήματος σε μια γραμμή για να ανοίξετε το ιστορικό εκείνης της μέτρησης, όπου μπορείτε να επιλέξετε χρονικό πλαίσιο. Οι οθόνες Συσκευής, Περιβάλλοντος, Ποιότητας αέρα, Ισχύος, Ποιότητας σήματος και Θέσης εξάγουν επίσης τις ενδείξεις τους σε CSV.
 
-![Node detail screen with the telemetry chart action menu open](../../assets/screenshots/node-metrics_telemetric_actions.png)
+![Οθόνη λεπτομερειών κόμβου με ανοιχτό μενού ενεργειών γραφήματος τηλεμετρίας](../../assets/screenshots/node-metrics_telemetric_actions.png)
 
-## Troubleshooting
+## Αντιμετώπιση προβλημάτων
 
-- **No environment data showing?** The remote node needs a physical sensor connected (e.g., BME280 on I2C). Device telemetry (battery, uptime) is always available, but environment metrics require hardware.
-- **Stale readings?** Check the reporting interval — very long intervals (7200s+) mean data updates infrequently. Also verify the remote node is still online.
-- **Sensor conflict on I2C bus?** Some sensors share I2C addresses. If you have multiple sensors on the same bus, check for address collisions in the node's serial debug output.
+- **Δεν εμφανίζονται δεδομένα περιβάλλοντος;** Ο απομακρυσμένος κόμβος χρειάζεται συνδεδεμένο φυσικό αισθητήρα (π.χ. BME280 στο I2C). Η τηλεμετρία συσκευής (μπαταρία, χρόνος λειτουργίας) είναι πάντα διαθέσιμη, αλλά οι μετρήσεις περιβάλλοντος απαιτούν υλικό.
+- **Παλιές ενδείξεις;** Ελέγξτε το διάστημα αναφοράς — πολύ μεγάλα διαστήματα (7200 δευτ. και άνω) σημαίνουν ότι τα δεδομένα ενημερώνονται σπάνια. Επίσης βεβαιωθείτε ότι ο απομακρυσμένος κόμβος είναι ακόμη online.
+- **Σύγκρουση αισθητήρων στο δίαυλο I2C;** Ορισμένοι αισθητήρες μοιράζονται διευθύνσεις I2C. Αν έχετε πολλούς αισθητήρες στον ίδιο δίαυλο, ελέγξτε για συγκρούσεις διευθύνσεων στην έξοδο αποσφαλμάτωσης σειράς του κόμβου.
 
-## Related Topics
+## Σχετικά θέματα
 
-- [Node Metrics](node-metrics) — view telemetry data on the node detail screen
-- [Settings — Modules & Admin](settings-module-admin) — telemetry module configuration
-- [Units & Locale](units-and-locale) — temperature and pressure display units
+- [Μετρήσεις κόμβου](node-metrics) — προβολή δεδομένων τηλεμετρίας στην οθόνη λεπτομερειών κόμβου
+- [Ρυθμίσεις — Μονάδες & Διαχείριση](settings-module-admin) — διαμόρφωση μονάδας τηλεμετρίας
+- [Μονάδες και τοπική ρύθμιση](units-and-locale) — μονάδες εμφάνισης θερμοκρασίας και πίεσης
