@@ -111,6 +111,7 @@
 - Ný líkön til niðurhals: Bielik 11B v3.2, Qwen4 35B A3B. Forritið fjarlægir fyrri líkönin (Bielik 11B v3, Qwen 3.6) sjálft; ný sækir þú sjálf(ur).
 - Listi yfir hnúta og skilaboð: tækið sem sendi pakkann er sýnt sem lítill merkimiði í sínum lit með stuttu heiti, í stað venjulegs texta.
 ## fix | Lagfærðar villur
+- Tölva og breiðir skjáir: þegar farið er af kortinu situr mynd þess ekki lengur eftir í tóma dálkinum.
 - Vafraútgáfa: Safari 27.2 sýnir ekki lengur autt síðu, tengingarhermun og víðmynd sækja landslagið aftur, og stutt USB-villa slítur ekki lengur tenginguna.
 - Hnappurinn Kort fer alltaf aftur á yfirlit yfir allt netið, líka eftir að kortinu hefur verið hreyft og eftir að þú kemur aftur í forritið úr bakgrunni.
 - Ef þú snertir flipann hnúta aftur hreinsast líka texti í leitarreitnum, ekki bara listinn.

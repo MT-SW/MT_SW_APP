@@ -111,6 +111,7 @@
 - Nya modeller att ladda ner: Bielik 11B v3.2, Qwen4 35B A3B. De tidigare (Bielik 11B v3, Qwen 3.6) tar appen bort själv; de nya laddar du ner själv.
 - Nodlistan och meddelanden: enheten som vidarebefordrade ett paket visas som en liten bricka i sin egen färg med kortnamnet i stället för vanlig text.
 ## fix | Åtgärdade fel
+- Dator och breda skärmar: när du lämnar kartan dröjer bilden inte längre kvar i den tomma kolumnen.
 - Webbläsarversion: Safari 27.2 visar inte längre en tom sida, länksimuleringen och panoramat hämtar terrängen igen, och ett kort USB-fel bryter inte längre anslutningen.
 - Knappen Kartor går alltid tillbaka till vyn över hela nätverket, även efter att kartan flyttats och efter att du återvänt till appen från bakgrunden.
 - Ny tryckning på fliken noder rensar också texten i sökfältet, inte bara listan.

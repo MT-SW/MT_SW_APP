@@ -111,6 +111,7 @@
 - Samhlacha nua le híoslódáil: Bielik 11B v3.2, Qwen4 35B A3B. Baineann an aip na cinn roimhe seo (Bielik 11B v3, Qwen 3.6) léi féin; íoslódálann tú féin na cinn nua.
 - Liosta na nód agus teachtaireachtaí: feictear an gléas a sheol an pacáiste mar bhratach bheag ina dhath féin le hainm gearr, in ionad téacs simplí.
 ## fix | Earráidí a ceartaíodh
+- Ríomhaire agus scáileáin leathana: tar éis an léarscáil a fhágáil, ní fhanann a híomhá a thuilleadh sa cholún folamh.
 - Leagan brabhsálaí: Ní thaispeánann Safari 27.2 leathanach bán a thuilleadh, athluchtaíonn an insamhlú naisc agus an panorama an tír-raon arís, agus ní bhriseann earráid USB ghearr an nasc a thuilleadh.
 - Filleann cnaipe na Léarscáile i gcónaí ar radharc an líonra iomláin, fiú tar éis na léarscáile a bhogadh agus tar éis dul ar ais chun na feidhmchláir ón gcúlra.
 - Nuair a bhuaileann tú cluaisín na nód arís, glanann sé an téacs sa bhosca cuardaigh freisin, ní hamháin an liosta.

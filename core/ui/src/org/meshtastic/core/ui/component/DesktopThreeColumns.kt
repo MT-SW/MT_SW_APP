@@ -22,6 +22,7 @@ package org.meshtastic.core.ui.component
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.CubicBezierEasing
 import androidx.compose.animation.core.tween
+import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.Orientation
 import androidx.compose.foundation.gestures.draggable
 import androidx.compose.foundation.gestures.rememberDraggableState
@@ -30,6 +31,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.width
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.VerticalDragHandle
 import androidx.compose.material3.adaptive.ExperimentalMaterial3AdaptiveApi
 import androidx.compose.material3.adaptive.navigation3.ListDetailSceneStrategy
@@ -330,7 +332,13 @@ private fun Columns(
     // switches between layouts the same screen would then briefly exist in both at once ("Key ... was used multiple
     // times"). A plain Layout composes with the rest of the screen, as the library's does.
     Layout(
-        modifier = Modifier.fillMaxSize().clipToBounds().onSizeChanged { totalPx = it.width },
+        // Its own background: beside a list alone the rest is empty, and a screen fading in over the map would let the map
+        // show through there until the very end of the transition.
+        modifier =
+        Modifier.fillMaxSize()
+            .background(MaterialTheme.colorScheme.background)
+            .clipToBounds()
+            .onSizeChanged { totalPx = it.width },
         content = {
             (motion.current + leaving).forEachIndexed { index, column ->
                 key(column.key) {

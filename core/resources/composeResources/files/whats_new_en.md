@@ -111,6 +111,7 @@
 - **Newer AI models (all versions).** New models to download: Bielik 11B v3.2, Qwen4 35B A3B. The app removes the previous ones (Bielik 11B v3, Qwen 3.6) by itself; you download the new ones yourself.
 - Node list and messages: the device that relayed a packet is shown as a small plate in its own colour with its short name, instead of plain text.
 ## fix | Fixed bugs
+- Computer and wide screens: after leaving the map, its picture no longer lingers in the empty column.
 - Browser version: Safari 27.2 no longer shows a blank page, the link simulation and panorama fetch terrain again, and a brief USB error no longer drops the connection.
 - The Map button always goes back to the view of the whole mesh, also after the map was moved and after the app returns from the background.
 - Tapping the nodes tab again also clears the text in the search field, not only the list.

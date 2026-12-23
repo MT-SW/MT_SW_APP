@@ -111,6 +111,7 @@
 - Novos modelos para transferir: Bielik 11B v3.2, Qwen4 35B A3B. A aplicação remove sozinha os anteriores (Bielik 11B v3, Qwen 3.6); os novos é você que os transfere.
 - Lista de nós e mensagens: o dispositivo que encaminhou o pacote aparece como um pequeno distintivo na sua cor, com nome curto, em vez de texto simples.
 ## fix | Erros corrigidos
+- Computador e ecrãs largos: ao sair do mapa, a sua imagem já não fica por um instante na coluna vazia.
 - Versão para navegador: o Safari 27.2 deixou de mostrar uma página em branco, a simulação de ligação e o panorama voltam a carregar o terreno, e um erro breve de USB já não interrompe a ligação.
 - O botão Mapa volta sempre à vista de toda a rede, também depois de mover o mapa e depois de regressar à aplicação a partir do fundo.
 - Tocar de novo no separador de nós limpa também o texto no campo de pesquisa, não só a lista.

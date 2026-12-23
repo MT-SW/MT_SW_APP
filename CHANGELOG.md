@@ -156,6 +156,7 @@ Najważniejsze rzeczy każdej wersji, podzielone na rodzaje zmian (to samo pokaz
 * **Edycja kanału na małym ekranie.** Okno ustawień kanału przewija się (z paskiem po boku) i ustępuje klawiaturze, więc na małym ekranie albo przy dużym skalowaniu można dojść do dokładności lokalizacji i wpisać klucz.
 * **iPhone i iPad: aktualizacja ESP32 przez Bluetooth (OTA).** Aktualizacja urządzenia ESP32 po Bluetooth kończyła się błędem „potrzebny adres MAC”, bo system Apple podaje tylko własny identyfikator. Teraz aplikacja szuka urządzenia w trybie aktualizacji po usłudze OTA i wgrywa plik. Niesprawdzone na urządzeniu.
 * **Komputer: koniec awarii po zmniejszeniu okna.** Po zmniejszeniu okna aplikacja potrafiła się wysypać, bo przez chwilę okno nie miało żadnego rozmiaru.
+* Komputer i szerokie ekrany: po wyjściu z mapy jej obraz nie zostaje już przez chwilę w pustej kolumnie.
 * Przycisk Mapy zawsze wraca do widoku całej sieci, także po przesunięciu mapy i po powrocie do aplikacji z tła.
 * Ponowne dotknięcie zakładki węzłów czyści też tekst w polu wyszukiwania, nie tylko listę.
 * **Aktualizacja z własnego pliku zip (wszystkie wersje).** Plik DFU zbudowany dla własnego urządzenia (nie z wydania, z dowolną nazwą) jest przyjmowany także przy wybranym modelu z listy. Wcześniej aplikacja odrzucała go od razu, bez próby połączenia.
@@ -1412,6 +1413,7 @@ The main things of every version, split by kind of change (the "What's new in th
 * **Channel editing on a small screen.** The channel settings window scrolls (with a side bar) and gives way to the keyboard, so on a small screen or with a large interface scale the position precision can be reached and the key typed in.
 * **iPhone and iPad: ESP32 update over Bluetooth (OTA).** Updating an ESP32 over Bluetooth failed with "needs the MAC address", because Apple systems give only their own identifier. The app now finds the device in update mode by its OTA service and sends the file. Not checked on a device.
 * **Desktop: no more crash when the window is minimised.** The app could crash on minimising, because for a moment the window had no size at all.
+* Computer and wide screens: after leaving the map, its picture no longer lingers in the empty column.
 * The Map button always goes back to the view of the whole mesh, also after the map was moved and after the app returns from the background.
 * Tapping the nodes tab again also clears the text in the search field, not only the list.
 * **Update from your own zip file (all versions).** A DFU package built for your own device (not from a release, any name) is also accepted when a model is chosen from the list. Before, the app refused it at once, without trying to connect.

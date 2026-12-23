@@ -111,6 +111,7 @@
 - Nuovi modelli da scaricare: Bielik 11B v3.2, Qwen4 35B A3B. L’app rimuove da sola i precedenti (Bielik 11B v3, Qwen 3.6); i nuovi li scarichi tu.
 - Elenco dei nodi e messaggi: il dispositivo che ha ritrasmesso un pacchetto è mostrato come una piccola targhetta del suo colore con il nome breve, invece di semplice testo.
 ## fix | Errori corretti
+- Computer e schermi larghi: uscendo dalla mappa, la sua immagine non resta più per un attimo nella colonna vuota.
 - Versione per il browser: Safari 27.2 non mostra più una pagina vuota, la simulazione del collegamento e il panorama tornano a caricare il terreno, e un breve errore USB non interrompe più la connessione.
 - Il pulsante Mappa torna sempre alla vista di tutta la rete, anche dopo aver spostato la mappa e al ritorno dallo sfondo.
 - Toccando di nuovo la scheda dei nodi si cancella anche il testo del campo di ricerca, non solo il filtro dell’elenco.
