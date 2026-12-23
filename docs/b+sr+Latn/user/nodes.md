@@ -1,6 +1,6 @@
 ---
-title: Чворови
-parent: User Guide
+title: Čvorovi
+parent: Uputstvo za korisnika
 nav_order: 4
 last_updated: 2026-12-22
 description: Browse, filter, and sort mesh nodes — view details, signal quality, roles, and quick actions.
@@ -13,281 +13,314 @@ aliases:
   - terminal
 ---
 
-# Чворови
+# Čvorovi
 
-The Nodes screen lists every node visible on your mesh.
+Ekran Čvorovi prikazuje svaki čvor koji je vidljiv u vašoj mreži.
 
-## Node list
+## Spisak čvorova
 
-The node list shows every node your node has heard, including:
+Spisak čvorova prikazuje svaki čvor koji je vaš čvor čuo, uključujući:
+- **Naziv čvora** — dugo ime čvora ili prikazno ime koje ste mu dali (vidite [Prikazna imena](#display-names))
+- **Kratko ime** — identifikator od 4 znaka
+- **Kvalitet signala** — SNR, RSSI i reč o kvalitetu, prikazani samo za čvorove koje je vaš čvor čuo direktno. U potpunom rasporedu čvor do kojeg se dolazi preko releja ovde umesto toga prikazuje svoj broj skokova; čvor koji je čut samo preko MQTT-a ne prikazuje ni jedno ni drugo
+- **Poslednje čuo** — vreme od poslednje komunikacije
+- **Udaljenost** — procenjena udaljenost (ako se dele položaji)
+- **Nadmorska visina** — visina sa poslednjeg položaja čvora, prikazana samo kada taj položaj sadrži visinu
+- **Baterija** — nivo baterije udaljenog čvora (ako je telemetrija uključena)
 
-- **Node name** — the node's long name, or the display name you gave it (see [Display names](#display-names))
-- **Short name** — 4-character identifier
-- **Signal quality** — SNR, RSSI, and a quality word, shown only for nodes your node heard directly. In the Complete layout a node reached through a relay shows its hop count here instead; a node heard only over MQTT shows neither
-- **Last heard** — time since last communication
-- **Distance** — estimated distance (if positions are shared)
-- **Elevation** — altitude from the node's last position, shown only when that position carries one
-- **Battery** — remote node battery level (if telemetry is enabled)
+### Izbor onoga što spisak prikazuje
 
-### Choosing what the list shows
+Spisak ima dve gustine, podešavaju se u **Podešavanja → Raspored čvora**. **Potpuni** prikazuje svako polje koje je čvor prijavio i skriva ona koja nije poslao. **Zbijeni** staje više čvorova na ekran i omogućava vam da sami izaberete polja: **Snaga**, **Vreme poslednjeg prijema**, **Relativno vreme poslednjeg prijema**, **Udaljenost i smer**, **Skokovi razdaljine**, **Signal (samo direktni)**, **Kanal** i **Uređaj i uloga**. Prekidač **Metrike okoline** važi za obe gustine. Pregled iznad prekidača pokazuje učinak pre nego što napustite ekran.
 
-The list has two densities, set at **Settings → Node Layout**. **Complete** shows every field a node has reported and hides the ones it hasn't. **Compact** fits more nodes on screen and lets you pick the fields yourself — **Power**, **Last Heard Time**, **Relative Last Heard Time**, **Distance and Bearing**, **Hops Away**, **Signal (Direct Only)**, **Channel**, and **Device & Role**. The **Environment Metrics** toggle applies to both densities. A preview above the toggles shows the effect before you leave the screen.
+### Dodatni podaci ispod čvora
 
-### Node Status indicators
+Dodatni red ispod svakog čvora ima tri dela, uključuju se u **Podešavanja → Raspored čvora**:
 
-| Indicator                                             | Meaning                                                                             |
-| ----------------------------------------------------- | ----------------------------------------------------------------------------------- |
-| Green last-heard time                                 | Node heard within the last 2 hours                                                  |
-| Plain last-heard time                                 | Node not heard for over 2 hours                                                     |
-| Orange last-heard time with a crossed-out signal icon | Not heard since your node's LoRa settings changed, so it can't be reached from here |
-| Struck-through name                                   | Node you have ignored                                                               |
-| ⭐ Favorite                                            | Node you marked as a favorite.                                      |
+- **Metrike okoline** — napon i struja sa senzora (iz paketa telemetrije okoline ili napajanja; napon pored procenta baterije se ne ponavlja) na vrhu, a ispod njih svi meteorološki senzori (temperatura, vlažnost, pritisak, vetar, kiša, svetlost, UV i drugi). Zauzima onoliko redova koliko je potrebno.
+- **Dodatna statistika → Etar** — sa kratkim oznakama (bez njih kada je uključeno „Samo ikonice"). Čvor sa brojem skokova prikazuje ih samo kao ikonice, s desne strane reda „Skokovi", bez dodatnog reda: iskorišćenost kanala i vreme prenosa (za čvorove osim vašeg, jer vaš već prikazuje ih više) i nivo šuma (sa LNA korekcijom, ako je podešena).
+- **Dodatna statistika → Paketi** — poseban red na desnoj ivici: TX, RX, B (loši), D (duplikati) i Pros. (prosleđeno).
+- **Dodatna statistika → Hardver** — poseban red na desnoj ivici: CPU, iskorišćena memorija (RAM), fleš i PSRAM, i jačina Wi-Fi signala čvora.
 
-There is no separate "away" tier, but the orange unreachable state takes precedence over the
-green one: a node can be online and still be unreachable on your current settings. Nodes known
-only over MQTT are never shown as unreachable. The orange state needs your node on firmware 2.8.1
-or newer, the first release that reports which nodes it has heard on its current LoRa settings.
+Sve tri opcije statistike su uključene podrazumevano. Prikazuju se samo najnoviji podaci iz paketa čvora, bez istorije i bez merenja uživo; ako poslednji paket nije imao vrednost, uzima se iz nekog ranijeg. Polja koja čvor ne šalje su skrivena.
 
-### Node roles
+Prikaz: **Stranice** (jedna stranica u isto vreme; stranice se menjaju same, a prevlačenje ulevo ili udesno menja ih ručno i na kratko zaustavi automatsku promenu) ili **Sve odjednom**. Prekidač **Samo ikonice (bez oznaka)** radi nezavisno od rasporeda; dugme (i) pored njega objašnjava ikonice. Pregled u podešavanjima odražava sve prekidače istovremeno.
 
-Nodes can be configured with different roles that affect their mesh behavior:
+### Oznake stanja čvora
 
-| Улога              | Опис                                                                                                                                                   |
-| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Клијент            | Standard end-user node                                                                                                                                 |
-| Client Base        | Treats favorited-node traffic as Router Late priority; all other traffic as Client                                                                     |
-| Клијент мутиран    | Receives but doesn't retransmit                                                                                                                        |
-| Скривени клијент   | Like Client Mute, plus hides from node list                                                                                                            |
-| Рутер              | Prioritizes message forwarding; stays awake to relay                                                                                                   |
-| Рутер са кашњењем  | Infrastructure node that rebroadcasts once, but only after all other modes (provides supplemental coverage)                         |
-| ~~Router Client~~  | ⚠️ **Deprecated** (removed in firmware 2.3.15) — no longer selectable; use Router or Client instead |
-| ~~Repeater~~       | ⚠️ **Deprecated** (removed in firmware 2.7.11) — no longer selectable; use Router instead           |
-| Трекер             | Optimized for position reporting at regular intervals                                                                                                  |
-| Сензор             | Optimized for telemetry reporting                                                                                                                      |
-| TAK                | Interoperates with TAK systems (sends/receives CoT)                                                                                 |
-| ТАК Трекер         | TAK position reporting only                                                                                                                            |
-| Изгубљено и нађено | Sends its position to the default channel as a text message at regular intervals, to help recover a lost node                                          |
+| Oznaka | Značenje |
+|-------|---------|
+| Zeleno vreme poslednjeg prijema | Čvor je čut u poslednja 2 sata |
+| Obično vreme poslednjeg prijema | Čvor nije čut više od 2 sata |
+| Narandžasto vreme poslednjeg prijema sa precrtanom ikonicom signala | Nije čut otkako su se LoRa podešavanja vašeg čvora promenila, pa do njega odavde ne može da se dođe |
+| Precrtano ime | Čvor koji ste ignorisali |
+| ⭐ Omiljeni | Čvor koji ste označili kao omiljeni. |
 
-### Choosing a role
+Nema posebnog nivoa „odsutan", ali narandžasto stanje nedostupnosti ima prednost nad zelenim: čvor može biti na mreži, a ipak nedostupan na vašim trenutnim podešavanjima. Čvorovi poznati samo preko MQTT-a nikada se ne prikazuju kao nedostupni. Narandžasto stanje zahteva da vaš čvor ima firmver 2.8.1 ili noviji, prvo izdanje koje javlja koje je čvorove čulo na svojim trenutnim LoRa podešavanjima.
 
-Most users should keep the default **Client** role. Consider a different role when:
+### Boje baterije na spisku
 
-- **Router** — You have a node in a fixed, elevated location with reliable power (rooftop, hilltop). Routers stay awake continuously to relay messages for others and are essential for extending mesh coverage. Don't use Router on battery-powered handheld nodes.
-- **Router Late** — An infrastructure node that always rebroadcasts packets once but only after all other routing modes have had their turn. Provides supplemental coverage for local clusters without competing with primary routers.
-- **Client Base** — Treats traffic from/to your favorited nodes with Router Late priority (ensuring those messages get extra relay coverage) while handling everything else as a normal Client.
-- **Client Mute** — You want to receive mesh traffic but not contribute to relaying. Useful for monitoring-only nodes or to reduce congestion in dense areas.
-- **Tracker** — An unattended node whose sole purpose is broadcasting its GPS position (e.g., a vehicle, pet, or asset). Sleeps between broadcasts to conserve battery.
-- **Sensor** — An unattended node reporting environmental telemetry (temperature, humidity, air quality). Similar power profile to Tracker.
-- **TAK / TAK Tracker** — Only needed if interoperating with ATAK/WinTAK systems. See [TAK Integration](tak) for details.
+Nivo baterije na spisku čvorova je obojen da biste odmah videli stanje napajanja. Boje su iste kao i na svim ostalim mestima u aplikaciji:
 
-> 💡 **Tip:** The mesh works best when most nodes are **Client** or **Router**. Too many Client Mute nodes reduce mesh resilience; too many Routers in a dense area can cause congestion. A good rule of thumb: one Router per 5–10 Clients in your area.
+| Boja | Nivo baterije | Značenje |
+|-------|---------------|---------|
+| Zlatna | 50% i više (i spoljno napajanje) | Dobro |
+| Crvena | od 20% do 49% | Zadovoljavajuće: vreme je da razmislite o punjenju |
+| Ljubičasta | ispod 20% | Nisko: čvor uskoro može ispasti iz mreže |
 
-### Security indicators
+Čvor na spoljnom napajanju (adapter, solarni panel) prikazuje se kao potpuno napunjen.
 
-Each node carries one security icon beside its name in the node list. Tap it to read what it means, and choose **Show All Meanings** in that dialog for the full legend. The detail screen shows the same state in words, as a **Security** row that opens the same dialog.
+### Zdravlje mreže i boje
 
-| Иконица                                                   | Meaning                                                                                                                                                                                                                                                                                     | Shown for                                                                                         |
-| --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
-| Person with a shield check (green)     | **Verified contact** — you verified this node's key in person by exchanging contact QR codes, so its identity is confirmed. The strongest trust the list shows. Your own connected node carries it too                                                      | Any firmware version                                                                              |
-| Nodes icon with a shield check (green) | **Signed node** — this node signs its broadcasts with its identity key, so its identity is consistent over time, but you haven't verified it in person. On firmware 2.8 the icon appears from the version alone, before any signed broadcast has been heard | Firmware 2.8 or newer, and any node whose signed broadcast your node has verified |
-| 🔒 Closed lock (green)                 | **Public Key Encryption**: a public key is on file and matches, so direct messages to this node are encrypted, unless your own node is licensed                                                                                                                             | Firmware before 2.8, or no reported version                                       |
-| 🔓 Open lock (yellow)                  | **No public key**: no public key has been received for this node, so it can't be direct messaged unless your own node is licensed. Use **Request User Info** on the node detail page to ask for one                                                         | Firmware before 2.8, or no reported version                                       |
-| Crossed-out key (red)                  | **Public key mismatch** — a different key arrived for this node after one was stored. Investigate before trusting                                                                                                                                                           | Any firmware version                                                                              |
+Ekran **Zdravlje mreže** pokazuje kako se svi čvorovi nalaze u isto vreme. Na vrhu je prsten sa udelom čvorova u dobrom stanju, broj čvorova u svakom stanju i koliko ih je na mreži. Svaka kartica (Napajanje, Signal, Etar, Okolina, Resursi, Saobraćaj, Susedi) ima ikonu u boji najlošijeg čvora na toj kartici.
 
-Every node on firmware 2.8 or newer signs its broadcasts, so on that firmware the signed state is the baseline and the locks aren't shown.
+| Boja | Značenje |
+|-------|---------|
+| Zlatna | Dobro |
+| Crvena | Zadovoljavajuće |
+| Ljubičasta | Loše |
+| Bela (crna na svetloj temi) | Vrlo loše |
+| Siva | Nema podataka za ocenu |
 
-Direct messages use public-key encryption, so your node needs the other node's public key before it can send one. It refuses the send rather than falling back to channel encryption. A licensed (Ham) node needs no key: it never encrypts, so its direct messages go out unencrypted, and only a licensed node accepts them. Keys arrive inside node info, which is why an open lock usually clears itself once that node is heard from properly.
+Granice na svakoj kartici:
 
-A mismatch never replaces the key you already hold. The app keeps the first key it recorded and refuses the new one, as the firmware does, so a stray or hostile node info can't silently break encrypted messaging to a contact. The node's detail page shows both keys, **Public Key on File** and **New Public Key**; touch & hold either one to copy it.
+- **Napajanje**: dobro: 50% ili više, ili spoljno napajanje; zadovoljavajuće: 20–49%; loše: 5–19%; vrlo loše: ispod 5%.
+- **Signal**: boja dolazi iz SNR-a poslednjeg direktnog prijema: dobro od 0 dB; zadovoljavajuće od −7,5 do 0 dB; loše od −15 do −7,5 dB; vrlo loše ispod −15 dB. Čvor bez ikakvog SNR-a (na primer vaš sopstveni) ocenjuje se prema nivou šuma: do −110 dBm dobro, do −100 zadovoljavajuće, do −90 loše, iznad toga vrlo loše. Veliki broj na spisku je nivo šuma, posle LNA korekcije ako je podešena.
+- **Etar** (iskorišćenost kanala): dobro: ispod 15%; zadovoljavajuće: 15–25%; loše: 25–40%; vrlo loše: 40% i više.
+- **Susedi**: dobro: 3 ili više; zadovoljavajuće: 2; loše: 1; vrlo loše: 0.
+- **Okolina, Resursi, Saobraćaj**: nema ocene bojom; kartica prikazuje koliko čvorova javlja podatke.
 
-On firmware 2.8 the node number is derived from the public key, but a key that produces a chosen number is easy to generate, so a matching number proves nothing. When both keys produce the node number, the warning says so.
+Dugme **Samo problemi** zadržava samo čvorove ocenjene kao loši ili vrlo loši. Dugme (i) u gornjoj traci podseća vas na ove boje i granice za izabranu karticu.
 
-Compare both keys with the owner before trusting either. Only once the owner confirms the new key, for example after resetting a node on firmware older than 2.8, touch & hold the node while connected to your radio, choose **Remove**, and let the two nodes exchange keys again. Removing it any sooner means your node trusts whichever key it hears first, which may not be the owner's key.
+Dodirom na čvor otvara se njegov detalj. Tamo iste podatke možete videti na četiri načina: **Linija** (sa obojenim zonama), **Merač**, **Stubići** i **Toplotna mapa**, a za bateriju, SNR i iskorišćenost kanala i traku **Vreme u svakom stanju**. Ikonica **Sažetak** u gornjoj traci otvara opšti pregled mreže sa grafikonima; možete ga podeliti ili sačuvati kao PDF, HTML stranicu, Markdown, tekst ili CSV.
 
-## Quick Actions
+### Uloge čvorova
 
-From the node list, you can:
+Čvorovi mogu biti podešeni s različitim ulogama koje utiču na ponašanje u mreži:
 
-- **Tap** a node to view its detail page
-- **Touch & hold** for quick actions:
-  - **Message**, to open a direct message
-  - **Set display name**, to give the node a [local name](#display-names)
-  - **Add to favorites** or **Remove from favorites**
-  - **Mute notifications** or **Unmute**, shown only once your own node has reported firmware 2.7.18 or newer
-  - **Trace Route**, which reads **Trace Route in** _N_ **s** and stays disabled for 30 seconds after any traceroute request
-  - **Open Compass**, for a node with a position
-  - **Open mesh view**, for a node with a position on a phone that supports the [AR mesh view](map-and-waypoints#ar-mesh-view)
-  - **Ignore** or **Remove from ignored**
-  - **Remove**
+| Uloga | Opis |
+|------|-------------|
+| Client | Standardni krajnji čvor |
+| Client Base | Saobraćaj sa omiljenih čvorova tretira s prioritetom Router Late; sav ostali saobraćaj kao Client |
+| Client Mute | Prima, ali ne prenosi dalje |
+| Client Hidden | Kao Client Mute, uz skrivanje sa spiska čvorova |
+| Router | Daje prednost prosleđivanju poruka; ostaje budan da bi prosleđivao |
+| Router Late | Infrastrukturni čvor koji emituje jednom, ali tek posle svih ostalih režima (pruža dopunsko pokrivanje) |
+| ~~Router Client~~ | ⚠️ **Zastarelo** (uklonjeno u firmveru 2.3.15) — više se ne može izabrati; umesto toga koristite Router ili Client |
+| ~~Repeater~~ | ⚠️ **Zastarelo** (uklonjeno u firmveru 2.7.11) — više se ne može izabrati; umesto toga koristite Router |
+| Tracker | Optimizovan za slanje položaja u redovnim razmacima |
+| Sensor | Optimizovan za slanje telemetrije |
+| TAK | Radi sa TAK sistemima (šalje/prima CoT) |
+| TAK Tracker | Samo slanje položaja za TAK |
+| Lost and Found | Šalje svoj položaj na podrazumevani kanal kao tekstualnu poruku u redovnim razmacima, da bi se pomoglo pri pronalaženju izgubljenog čvora |
 
-While a node is ignored, its favorite, message, trace route, and remove actions are disabled.
+### Izbor uloge
 
-Touch & hold **your own node** instead and you get a menu of its own, with only these actions, each shown only while the node is connected:
+Većina korisnika treba da zadrži podrazumevanu ulogu **Client**. Razmislite o drugoj ulozi kada:
 
-- **Update status** opens the User settings screen with the cursor already in the Status Message field. It needs firmware 2.7.20 or newer with the Status Message module included. See [Settings — Radio & User](settings-radio-user) for the field itself.
-- **Edit name** opens [Settings - Radio & User](settings-radio-user), where you change the name your node broadcasts to everyone.
-- **Share Contact** opens the [contact dialog](#sharing-a-contact), on firmware 2.6.8 or newer.
+- **Router** — imate čvor na fiksnom, visokom mestu sa pouzdanim napajanjem (krov, brdo). Routeri ostaju budni stalno da bi prosleđivali poruke drugima i neophodni su za proširenje pokrivanja mreže. Nemojte koristiti Router na ručnim čvorovima na baterije.
+- **Router Late** — infrastrukturni čvor koji uvek emituje pakete jednom, ali tek posle svih drugih režima rutiranja. Pruža dopunsko pokrivanje za lokalne grupe, a ne konkuriše glavnim ruterima.
+- **Client Base** — saobraćaj sa i ka vašim omiljenim čvorovima tretira s prioritetom Router Late (tako da te poruke dobijaju dodatno prosleđivanje), a sve ostalo obrađuje kao običan Client.
+- **Client Mute** — želite da primate saobraćaj mreže, ali ne želite da učestvujete u prosleđivanju. Korisno za čvorove samo za praćenje ili za smanjenje gužve u gustim područjima.
+- **Tracker** — čvor bez nadzora čija je jedina svrha emitovanje GPS položaja (na primer vozilo, kućni ljubimac ili sredstvo). Spava između emitovanja da bi štedeo bateriju.
+- **Sensor** — čvor bez nadzora koji javlja telemetriju okoline (temperatura, vlažnost, kvalitet vazduha). Sličan profil napajanja kao Tracker.
+- **TAK / TAK Tracker** — potrebno samo ako radite sa ATAK/WinTAK sistemima. Vidite [TAK integraciju](tak) za detalje.
 
-## Sharing a contact
+> 💡 **Savet:** Mreža najbolje radi kada je većina čvorova **Client** ili **Router**. Previše Client Mute čvorova smanjuje otpornost mreže; previše Routera u gustom području može dovesti do gužve. Dobro pravilo je jedan Router na svakih 5–10 Client čvorova u vašem području.
 
-On a node's detail screen, tap **Share Contact** to produce a link and a QR code for that node. From the same dialog, **Share link** opens the Android share sheet with the QR code attached as an image, so the person you send it to can scan it from another screen (on desktop, **Save QR code** saves the code as a PNG instead), **Write to NFC tag** saves it to a writable NFC tag, and **Copy** puts it on the clipboard. While that dialog is open and in front of you, the phone also offers the same link to any NFC reader, so someone can take the contact by tapping their phone against yours with no tag involved.
+### Oznake bezbednosti
 
-Sharing your own contact this way marks it as verified in person, so whoever imports it sees the **Verified contact** icon rather than the signed one. Relaying someone else's contact passes on only what your app had already recorded about them.
+Svaki čvor ima jednu ikonicu bezbednosti pored svog imena na spisku čvorova. Dodirnite je da biste pročitali šta znači, a u tom prozoru izaberite **Prikaži sva značenja** za punu legendu. Detaljni ekran prikazuje isto stanje rečima, kao red **Bezbednost** koji otvara isti prozor.
 
-### Printing a name tag
+| Ikonica | Značenje | Prikazuje se za |
+|------|-----------|-----------|
+| Osoba sa štitom i znakom za potvrdu (zeleno) | **Proveren kontakt** — ključ ovog čvora ste lično proverili razmenom QR kodova kontakta, pa je njegov identitet potvrđen. Najjače poverenje koje spisok prikazuje. Vaš povezani čvor takođe ima ovu oznaku | Bilo koja verzija firmvera |
+| Ikonica čvorova sa štitom i znakom za potvrdu (zeleno) | **Potpisan čvor** — ovaj čvor potpisuje svoja emitovanja svojim ključem identiteta, pa je njegov identitet dosledan tokom vremena, ali ga niste lično proverili. Na firmveru 2.8 ikonica se pojavljuje već po verziji, pre nego što je čut ikakav potpisan prenos | Firmver 2.8 ili noviji, i svaki čvor čije je potpisano emitovanje vaš čvor proverio |
+| 🔒 Zatvoren katanac (zeleno) | **Šifrovanje javnim ključem**: javni ključ je sačuvan i odgovara, pa su direktne poruke ovom čvoru šifrovane, osim ako je vaš sopstveni čvor licenciran | Firmver pre 2.8 ili bez prijavljene verzije |
+| 🔓 Otvoren katanac (žuto) | **Nema javnog ključa**: za ovaj čvor nije primljen javni ključ, pa mu ne mogu slati direktne poruke, osim ako je vaš sopstveni čvor licenciran. Na stranici detalja čvora koristite **Zatraži podatke korisnika** da biste ga zatražili | Firmver pre 2.8 ili bez prijavljene verzije |
+| Precrtan ključ (crveno) | **Neslaganje javnog ključa** — za ovaj čvor stigao je drugi ključ nakon što je jedan već bio sačuvan. Istražite pre nego što verujete | Bilo koja verzija firmvera |
 
-On an Android phone with Bluetooth, **Print label** in the same dialog prints the contact as a name tag on a Niimbot D110 label printer loaded with 12 mm die-cut labels, or on a Niimbot B1 loaded with 50 mm wide die-cut labels. The tag carries the contact's QR code, its short and long name, and its node ID. On a D110, a short name that is a single emoji sits on the right like a pin, and the long name becomes the big line.
+Svaki čvor na firmveru 2.8 ili novijem potpisuje svoja emitovanja, pa je na tom firmveru potpisano stanje osnova, a katanci se ne prikazuju.
 
-The print sheet shows the label as it will print. Pick **Label length** to match the roll: 30 mm or 40 mm on a D110, where a 40 mm label adds a header band, and 30 mm, 50 mm round or 80 mm on a B1. A B1 prints a card with a header band across the top, the names and node ID on the left and the QR code on the right; the 80 mm card is the same one, larger. A round label has the band across its top, the short name over the QR code, and the long name and node ID under it. The sheet lays the label out for the D110 until a B1 has been connected, and from then on for the printer used last. Turn the printer on, close the Niimbot app if it is open, and tap the printer when it appears under **Printer**, then tap **Print**. The app remembers the length and the printer, and connects to that printer again the next time it is on and the sheet is open. The printer has its own Bluetooth connection, so your node stays connected.
+Direktne poruke koriste šifrovanje javnim ključem, pa vašem čvoru treba javni ključ drugog čvora pre nego što može da pošalje jednu. Odbija slanje umesto da pređe na šifrovanje kanalom. Licenciran (radio-amaterski) čvor ne treba ključ: nikada ne šifruje, pa njegove direktne poruke odlaze nešifrovane, a prihvataju ih samo licencirani čvorovi. Ključevi stižu unutar informacija o čvoru, zato otvoreni katanac obično nestane sam kada se sa tim čvorom pravilno komunicira.
 
-A long name that would make the QR code too dense to scan is shortened inside the code only, not on the label. A name too long to fit the label is cut with an ellipsis (…). When the printer stops, the sheet says why, such as an open cover or no labels.
+Neslaganje nikada ne zamenjuje ključ koji već imate. Aplikacija zadržava prvi ključ koji je zabeležila i odbija novi, kao što to radi i firmver, pa slučajne ili neprijateljske informacije o čvoru ne mogu tiho prekinuti šifrovanje poruka kontaktu. Stranica detalja čvora prikazuje oba ključa, **Javni ključ u evidenciji** i **Novi javni ključ**; dodirnite i zadržite bilo koji od njih da ga kopirate.
 
-To add someone else's contact, use the import button on the node list and choose **Scan Shared Contact QR Code**, **Scan Shared Contact NFC**, or **Input Shared Contact URL**. The app asks you to confirm with **Import Shared Contact?**, and warns you when the contact is one you already have.
+Na firmveru 2.8 broj čvora se izvodi iz javnog ključa, ali ključ koji daje odabrani broj je lako napraviti, pa podudaranje broja ništa ne dokazuje. Kada oba ključa daju broj čvora, upozorenje to kaže.
 
-## Display names
+Uporedite oba ključa sa vlasnikom pre nego što verujete bilo kom od njih. Tek kada vlasnik potvrdi novi ključ, na primer posle resetovanja čvora sa firmverom starijim od 2.8, dodirnite i zadržite čvor dok ste povezani sa uređajem, izaberite **Ukloni** i pustite da dva čvora ponovo razmene ključeve. Ako to uradite ranije, vaš čvor će verovati onom ključu koji prvi čuje, a to možda nije ključ vlasnika.
 
-You can give any node a local display name that replaces its long name in the node list, node details, messages, notifications, maps and the node tracker widget. Set it from the node's long-press menu (**Set display name**) or from the **Display name** card in node details. Saving an empty name clears it. Names are limited to 36 bytes of UTF-8, the same limit as the Apple app.
+## Brze radnje
 
-The avatar always shows the node's broadcast short name. While a display name is set, node details shows the node's broadcast long name in a **Long Name** row under the name, so the real name stays readable.
+Sa spiska čvorova možete:
+- **Dodirnuti** čvor da biste videli njegovu stranicu sa detaljima
+- **Dodirnuti i zadržati** za brze radnje:
+  - **Poruka**, za otvaranje direktne poruke
+  - **Podesi prikazno ime**, da biste čvoru dali [lokalno ime](#display-names)
+  - **Dodaj u omiljene** ili **Ukloni iz omiljenih**
+  - **Isključi obaveštenja** ili **Uključi**, prikazano tek kada je vaš sopstveni čvor prijavio firmver 2.7.18 ili noviji
+  - **Trasiranje putanje**, koje glasi **Trasiranje putanje za** *N* **s** i ostaje onemogućeno 10 sekundi posle svakog zahteva za trasiranje
+  - **Otvori kompas**, za čvor sa položajem
+  - **Otvori prikaz mreže**, za čvor sa položajem na telefonu koji podržava [AR prikaz mreže](map-and-waypoints#ar-mesh-view)
+  - **Ignoriši** ili **Ukloni iz ignorisanih**
+  - **Ukloni**
 
-Display names are stored only on this device. They are never sent over the mesh or handed to another app, so QR codes, contact sharing, opening a position in a maps app, and the message, node database and GPX exports all use the node's real name. App backups do include display names, the same as notes. Removing a node also removes its display name.
+Dok je čvor ignorisan, radnje omiljeni, poruka, trasiranje putanje i uklanjanje su onemogućene.
 
-Your own node can have a display name too, from its **Display name** card. The **Edit name** item in your own node's long-press menu does something different: it changes the name your node broadcasts to everyone.
+Ako dodirnete i zadržite **svoj čvor**, dobijate poseban meni, sa samo ovim radnjama, svaka se prikazuje tek dok je čvor povezan:
 
-## Filtering & sorting
+- **Ažuriraj status** otvara ekran Korisnička podešavanja sa kursorom već u polju Poruka statusa. Potreban je firmver 2.7.20 ili noviji sa uključenim modulom Poruka statusa. Vidite [Podešavanja — Uređaj i korisnik](settings-radio-user) za samo polje.
+- **Izmeni ime** otvara [Podešavanja — Uređaj i korisnik](settings-radio-user), gde menjate ime koje vaš čvor emituje svima.
+- **Deli kontakt** otvara [prozor kontakta](#sharing-a-contact), na firmveru 2.6.8 ili novijem.
 
-### Text search
+## Deljenje kontakta
 
-Type in the **Filter** field to filter nodes by long name, short name, node ID (in hex or decimal), or status message. The list updates as you type, and the line above the field counts the nodes online, shown, and in total.
+Na ekranu detalja čvora dodirnite **Deli kontakt** da biste dobili vezu i QR kod za taj čvor. Iz istog prozora, **Deli vezu** otvara listu za deljenje na Android-u sa QR kodom priloženim kao slika, pa osoba kojoj ga šaljete može da ga skenira sa drugog ekrana (na računaru, **Sačuvaj QR kod** umesto toga čuva kod kao PNG), **Upiši na NFC oznaku** ga čuva na oznaku na koju može da se upisuje, a **Kopiraj** ga stavlja u privremenu memoriju. Dok je taj prozor otvoren i ispred vas, telefon istu vezu nudi i bilo kom NFC čitaču, pa neko može da uzme kontakt tako što će telefon približiti vašem, bez ikakve oznake.
 
-### Filter toggles
+Deljenje vašeg sopstvenog kontakta na ovaj način ga označava kao lično proveren, pa ga onaj ko ga uveze vidi sa oznakom **Proveren kontakt**, a ne sa potpisanom. Prosleđivanje tuđeg kontakta prenosi samo ono što je vaša aplikacija već zabeležila o toj osobi.
 
-The sort button at the end of the search field opens a menu with the sort options under **Sort by** and these toggles under **Filter by**.
+### Štampanje oznake sa imenom
 
-| Filter                      | Опис                                                                                                                                                                                                                                                                                                                                           |
-| --------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Hide offline nodes**      | Show only nodes heard within the last 2 hours                                                                                                                                                                                                                                                                                                  |
-| **Only show direct nodes**  | Show only nodes your node heard directly over LoRa, with no relay in between. Nodes heard over MQTT are left out                                                                                                                                                                                                               |
-| **Include unknown**         | Show nodes that haven't sent user info yet. **On by default**, so a node heard before its info arrives stays visible; these carry a badge marking them incomplete, and can't be direct messaged until their user info brings a public key, unless your own node is licensed, and then only a licensed node accepts the message |
-| **Exclude infrastructure**  | Hide infrastructure-role nodes (Router, Router Late, Client Base, and legacy Repeater nodes) and any node that can't be messaged, whatever its role                                                                                                                                                                         |
-| **Exclude MQTT**            | Hide nodes heard only via MQTT internet bridge                                                                                                                                                                                                                                                                                                 |
-| **Hide unheard nodes**      | Hide nodes your own node hasn't heard since its LoRa settings changed. Off by default, and it does nothing unless your node runs firmware 2.8.1 or newer                                                                                                                                       |
-| **Signed only**             | Show only nodes whose signed broadcasts your node has actually heard and verified. Stricter than the icon: a node on 2.8 shows as signed by its firmware version before any signed broadcast arrives, and a contact verified in person on older firmware isn't signed at all                   |
-| **Encrypted only**          | Show nodes with a matching public key on file, the key an encrypted direct message needs. A node with a key mismatch is excluded                                                                                                                                                                                               |
-| **Only show ignored Nodes** | Replace the list with the nodes you have ignored. Every other node is hidden while this is on, and a banner appears at the top of the list to take you back                                                                                                                                                                    |
+Na Android telefonu sa Bluetooth-om, **Štampaj nalepnicu** u istom prozoru štampa kontakt kao oznaku sa imenom na štampaču nalepnica Niimbot D110 sa nalepnicama od 12 mm izrezanim po obliku, ili na Niimbot B1 sa nalepnicama širine 50 mm izrezanim po obliku. Oznaka sadrži QR kod kontakta, njegovo kratko i dugo ime i ID čvora. Na D110, kratko ime koje je jedan emodži nalazi se s desne strane kao igla, a dugo ime postaje veliki red.
 
-### Nodes not heard on your current Settings
+List za štampu prikazuje nalepnicu onako kako će biti odštampana. Izaberite **Dužina nalepnice** da odgovara rolni: 30 mm ili 40 mm na D110, gde nalepnica od 40 mm dodaje traku zaglavlja, a 30 mm, 50 mm okrugla ili 80 mm na B1. B1 štampa karticu sa trakom zaglavlja preko vrha, imena i ID čvora s leve strane i QR kodom s desne; kartica od 80 mm je ista, samo veća. Okrugla nalepnica ima traku preko vrha, kratko ime iznad QR koda, a dugo ime i ID čvora ispod njega. List raspoređuje nalepnicu za D110 dok se ne poveže B1, a od tada za štampač koji je poslednji korišćen. Uključite štampač, zatvorite aplikaciju Niimbot ako je otvorena, i dodirnite štampač kada se pojavi pod **Štampač**, pa dodirnite **Štampaj**. Aplikacija pamti dužinu i štampač i ponovo se povezuje sa tim štampačem pri sledećem uključivanju, dok je list otvoren. Štampač ima svoju Bluetooth vezu, pa vaš čvor ostaje povezan.
 
-When your node's LoRa settings change — a different preset, region or frequency slot — nodes heard
-under the old settings are still in the list but can no longer be reached. On firmware 2.8.1 or
-newer, the app marks them with an orange last-heard time and a crossed-out signal icon, and shows a
-banner at the top of the list: **N nodes not heard on your current LoRa settings**. The count leaves
-out your favorites, your own node, and nodes heard only over MQTT.
+Predugo dugo ime koje bi QR kod učinilo previše gustim za skeniranje skraćuje se samo unutar koda, ne i na nalepnici. Ime predugo za nalepnicu seče se tačkama (…). Kada štampač stane, list kaže zašto, na primer otvoren poklopac ili bez nalepnica.
 
-The banner offers two actions:
+Da biste dodali tuđi kontakt, koristite dugme za uvoz na spisku čvorova i izaberite **Skeniraj QR kod deljenog kontakta**, **Skeniraj deljeni kontakt preko NFC-a** ili **Unesi URL deljenog kontakta**. Aplikacija traži da potvrdite sa **Uvesti deljeni kontakt?**, i upozorava vas kada je to kontakt koji već imate.
 
-- **Keep** dismisses the banner and leaves every node in place. The app remembers the choice for
-  each of those nodes, so the banner returns only for nodes you haven't kept. A kept node that your
-  node hears again is forgotten, and is counted again after a later settings change.
-- **Remove** asks you to confirm, then deletes every node the banner counted.
+## Prikazna imena
 
-**Remove** is a bulk delete and there is no undo, so use **Keep** if you expect to switch back to
-the old settings. Removed nodes reappear if your node hears them again.
+Svakom čvoru možete dati lokalno prikazno ime koje zamenjuje njegovo dugo ime na spisku čvorova, u detaljima čvora, porukama, obaveštenjima, mapama i vidžetu praćenja čvora. Podesite ga iz menija zadržavanja na čvoru (**Podesi prikazno ime**) ili iz kartice **Prikazno ime** u detaljima čvora. Čuvanjem praznog imena briše se. Imena su ograničena na 36 bajtova UTF-8, isto kao u Apple aplikaciji.
 
-The **Hide unheard nodes** filter does the same hiding without deleting anything.
+Avatar uvek prikazuje kratko ime koje čvor emituje. Dok je prikazno ime podešeno, detalji čvora prikazuju dugo ime koje čvor emituje u redu **Dugo ime** ispod imena, pa stvarno ime ostaje čitljivo.
 
-### Sort options
+Prikazna imena se čuvaju samo na ovom uređaju. Nikada se ne šalju mrežom niti se predaju drugoj aplikaciji, pa QR kodovi, deljenje kontakta, otvaranje položaja u aplikaciji za mape, i izvozi poruka, baze čvorova i GPX-a svuda koriste stvarno ime čvora. Rezervne kopije aplikacije uključuju prikazna imena, kao i beleške. Uklanjanje čvora uklanja i njegovo prikazno ime.
 
-| Sort                                          | Опис                                                               |
-| --------------------------------------------- | ------------------------------------------------------------------ |
-| **Last heard**                                | Most recently heard nodes first                                    |
-| **A-Z**                                       | Sorted by node long name                                           |
-| **Distance**                                  | Nearest nodes first (requires position sharing) |
-| **Hops away**                                 | Fewest relay hops first                                            |
-| **Channel**                                   | Grouped by channel index                                           |
-| **via MQTT**                                  | Grouped by MQTT vs. node-heard                     |
-| **via Favorite** (default) | Favorited nodes first, then the rest                               |
+I vaš sopstveni čvor može imati prikazno ime, sa svoje kartice **Prikazno ime**. Stavka **Izmeni ime** u meniju zadržavanja na vašem čvoru radi nešto drugo: menja ime koje vaš čvor emituje svima.
 
-## Nodes per hop
+## Filtriranje i sortiranje
 
-Tap the hop-histogram icon in the node list's app bar to open **Nodes per Hop**, a bar chart of how many nodes sit at each hop distance (0 = direct, 1 = one relay away, and so on). Filter the chart to a last-heard window — **All**, **1 Hour**, **8 Hours** or **24H** — to compare the last hour with a longer period and gauge how busy and spread out your local mesh is.
+### Pretraga teksta
 
-## Node detail
+Ukucajte u polje **Filter** da biste filtrirali čvorove po dugom imenu, kratkom imenu, ID-ju čvora (u heksadecimalnom ili decimalnom zapisu) ili poruci statusa. Spisak se ažurira dok kucate, a red iznad polja broji čvorove na mreži, prikazane i ukupno.
 
-Tapping a node opens the detail view with comprehensive information. See [Node Metrics](node-metrics) for full details on metrics and telemetry.
+### Prekidači filtera
 
-Signal quality is rated against your radio's demodulation floor: its modem preset's, or its spreading factor's on custom LoRa settings. The same SNR can be good on a long-range preset and poor on a faster one. Traceroute and neighbor-info SNR colors use that floor too. RSSI text has its own strength colors; it affects the quality rating only when a noise-floor reading is also available.
+Dugme za sortiranje na kraju polja za pretragu otvara meni sa opcijama sortiranja pod **Sortiraj po** i ovim prekidačima pod **Filtriraj po**.
 
-The Details card carries the node's short name, role, status message, IDs, last heard time, hops away, uptime, SNR and RSSI, the transport it was last heard over, its **Security** state, and its public key:
+| Filter | Opis |
+|--------|-------------|
+| **Sakrij čvorove van mreže** | Prikaži samo čvorove čute u poslednja 2 sata |
+| **Prikaži samo direktne čvorove** | Prikaži samo čvorove koje je vaš čvor čuo direktno preko LoRa-e, bez releja između. Čvorovi čuti preko MQTT-a se izostavljaju |
+| **Uključi nepoznate** | Prikaži čvorove koji još nisu poslali podatke o korisniku. **Uključeno podrazumevano**, pa čvor čut pre nego što stignu njegovi podaci ostaje vidljiv; oni nose značku koja pokazuje da su nepotpuni i ne mogu dobiti direktnu poruku dok njihovi podaci o korisniku ne donesu javni ključ, osim ako je vaš sopstveni čvor licenciran, i tada poruku prima samo licencirani čvor |
+| **Isključi infrastrukturu** | Sakrij čvorove infrastrukturne uloge (Router, Router Late, Client Base i starije Repeater čvorove) i svaki čvor komu se ne može slati poruka, bez obzira na ulogu |
+| **Isključi MQTT** | Sakrij čvorove čuti samo preko MQTT internet mosta |
+| **Sakrij nečute čvorove** | Sakrij čvorove koje vaš sopstveni čvor nije čuo otkako su se njegova LoRa podešavanja promenila. Podrazumevano isključeno, i ništa ne radi dok vaš čvor ne pokreće firmver 2.8.1 ili noviji |
+| **Samo potpisani** | Prikaži samo čvorove čija je potpisana emitovanja vaš čvor zaista čuo i proverio. Strožije od ikonice: čvor na 2.8 se prikazuje kao potpisan po verziji firmvera pre nego što stigne ikakvo potpisano emitovanje, a kontakt lično proveren na starijem firmveru uopšte nije potpisan |
+| **Samo šifrovani** | Prikaži čvorove sa odgovarajućim javnim ključem u evidenciji, ključem koji šifrovana direktna poruka zahteva. Čvor sa neslaganjem ključa se isključuje |
+| **Prikaži samo ignorisane čvorove** | Zameni spisak čvorovima koje ste ignorisali. Svi ostali čvorovi su sakriveni dok je ovo uključeno, a na vrhu spiska se pojavljuje traka koja vas vraća nazad |
 
-![Node detail section](../../assets/screenshots/nodes_detail_section.png)
+### Čvorovi nečuti na vašim trenutnim podešavanjima
 
-Inline status indicators show key metrics at a glance:
+Kada se LoRa podešavanja vašeg čvora promene — drugi predset, region ili frekvencijski slot — čvorovi čuti pod starim podešavanjima i dalje su na spisku, ali do njih više ne može da se dođe. Na firmveru 2.8.1 ili novijem aplikacija ih označava narandžastim vremenom poslednjeg prijema i precrtanom ikonicom signala, i prikazuje traku na vrhu spiska: **N čvorova nije čuto na vašim trenutnim LoRa podešavanjima**. Broj izostavlja vaše omiljene, vaš sopstveni čvor i čvorove čuti samo preko MQTT-a.
 
-| Indicator            | Screenshot                                                    |
-| -------------------- | ------------------------------------------------------------- |
-| Signal quality       | ![Signal](../../assets/screenshots/nodes_signal_info.png)     |
-| Battery level        | ![Battery](../../assets/screenshots/nodes_battery_info.png)   |
-| Hop count            | ![Hops](../../assets/screenshots/nodes_hops_info.png)         |
-| Poslednji put viđeno | ![Last heard](../../assets/screenshots/nodes_last_heard.png)  |
-| Udaljenost           | ![Distance](../../assets/screenshots/nodes_distance_info.png) |
+Traka nudi dve radnje:
 
-### Hardware support status
+- **Zadrži** zatvara traku i ostavlja svaki čvor na mestu. Aplikacija pamti izbor za svaki od tih čvorova, pa se traka vraća samo za čvorove koje niste zadržali. Zadržani čvor koji vaš čvor ponovo čuje se zaboravlja i ponovo se broji posle kasnije promene podešavanja.
+- **Ukloni** traži da potvrdite, pa briše svaki čvor koji traka broji.
 
-When a node's hardware is recognized, the detail view names the device and marks its support status, taken from the MT_SW device registry rather than the app:
+**Ukloni** je masovno brisanje i nema poništavanja, zato koristite **Zadrži** ako očekujete da se vratite na stara podešavanja. Uklonjeni čvorovi se ponovo pojavljuju ako ih vaš čvor ponovo čuje.
 
-| Mark                                 | Meaning                                                                                                                                         |
-| ------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| Rosette (green)   | **Supported** — hardware the MT_SW project actively supports                                                                               |
-| Wrench (sky blue) | **Independent maker hardware** — built and tested by an independent maker, shown as its own rung whether or not the project has promoted it yet |
-| Unverified (red)  | **Supported by the community** — hardware the project does not actively support, including legacy boards                                 |
+Filter **Sakrij nečute čvorove** radi isto skrivanje, ali ništa ne briše.
 
-The label always accompanies the mark, so the status is never conveyed by color alone.
+### Opcije sortiranja
 
-### 3D device model
+| Sortiranje | Opis |
+|------|-------------|
+| **Poslednje čuo** | Najskorije čuti čvorovi prvi |
+| **A–Š** | Sortirano po dugom imenu čvora |
+| **Udaljenost** | Najbliži čvorovi prvi (zahteva deljenje položaja) |
+| **Skokova razdaljine** | Najmanje skokova preko releja prvi |
+| **Kanal** | Grupisano po indeksu kanala |
+| **preko MQTT-a** | Grupisano po MQTT-u naspram čuto od čvora |
+| **preko omiljenih** (podrazumevano) | Omiljeni čvorovi prvi, pa ostali |
 
-When the Meshtastic web flasher has a 3D model of the node's hardware, the device picture on the detail screen carries a 3D badge. Tap it to open the model full screen, where a drag turns it. On Google Play builds, **View in your space** places the model on a real surface at real size through ARCore, and on Android 10 and later the shutter button saves the view to Pictures/MT_SW. FOSS and desktop builds show the model without the AR view.
+## Čvorovi po skoku
 
-The banana button (**Banana for scale**) stands a real-size banana beside the device, in the model viewer and in the AR view. The banana is 185 mm (7.3 in) tall, so it shows how big the device is. It is off each time you open the model.
+Dodirnite ikonicu histograma skokova u gornjoj traci spiska čvorova da biste otvorili **Čvorovi po skoku**, stubičasti grafikon koliko čvorova stoji na svakoj udaljenosti u skokovima (0 = direktno, 1 = jedan relej udaljen, i tako dalje). Filtrirajte grafikon na prozor poslednjeg prijema — **Sve**, **1 sat**, **8 sati** ili **24 č** — da biste uporedili poslednji sat sa dužim periodom i procenili koliko je vaša lokalna mreža zauzeta i raširena.
 
-On an Android XR headset, the Google Play build's **View in your space** stands the model in the room beside the app, at real size. The banana comes with it when it is on. Pinch and drag the model to move it.
+## Detalji čvora
 
-On Android, the model of the node you are connected to shows that node's live screen on its display, in the model viewer, in the AR view and on an Android XR headset. It is the same picture as the [Mirror](debug-logs#mirror) tab, so it needs the same firmware.
+Dodirom na čvor otvara se prikaz detalja sa sveobuhvatnim podacima. Vidite [Metrike čvora](node-metrics) za sve detalje o metrikama i telemetriji.
 
-### Device links ("I want one")
+Kvalitet signala ocenjuje se prema vašem predsetu modema. Isti SNR može biti dobar na predsetu velikog dometa i loš na bržem. Boje SNR-a u trasiranju putanje i podacima o susedima takođe koriste taj predset. RSSI tekst ima svoje boje jačine; utiče na ocenu kvaliteta samo kada je dostupno i očitavanje nivoa šuma.
 
-When a node's hardware is recognized, the detail view shows a collapsible **"I want one"** section linking to places to buy or learn more about that device: the vendor's product page, product variants, and regional marketplace listings (such as AliExpress, Amazon, and supported retailers), filtered to your country. Each link opens through the `msh.to` redirect service. Devices with no matching links don't show the section.
+Kartica Detalji sadrži kratko ime čvora, ulogu, poruku statusa, ID-jeve, vreme poslednjeg prijema, skokove razdaljine, vreme rada, SNR i RSSI, prenosni put na kojem je poslednji put čut, njegovo stanje **Bezbednost** i njegov javni ključ:
 
-A full, browsable directory of every link is also available at **Settings → Device Links**. The item is hidden while you have Settings open for a remote node.
+![Odeljak detalja čvora](../../assets/screenshots/nodes_detail_section.png)
 
-Some of these are affiliate links. Both places say so above the links: product links may be affiliate links, and purchases may earn Meshtastic a commission.
+Ugrađene oznake stanja pokazuju ključne metrike na prvi pogled:
 
-### Remote shell
+| Oznaka | Snimak ekrana |
+|-----------|------------|
+| Kvalitet signala | ![Signal](../../assets/screenshots/nodes_signal_info.png) |
+| Nivo baterije | ![Baterija](../../assets/screenshots/nodes_battery_info.png) |
+| Broj skokova | ![Skokovi](../../assets/screenshots/nodes_hops_info.png) |
+| Poslednje čuo | ![Poslednje čuo](../../assets/screenshots/nodes_last_heard.png) |
+| Udaljenost | ![Udaljenost](../../assets/screenshots/nodes_distance_info.png) |
 
-**Open terminal**, in the node's **Administration** card, opens a shell on a Linux node running `meshtasticd` 2.8.2 or later, carried over the mesh. The node accepts it only from a node whose public key is in its **Security → Admin key** list, the same list remote administration uses. The shell is off unless the node's operator turns it on, with `DMShell: true` under `Security` in its `config.yaml`. The app starts that admin session first if there isn't one, and the card's title shows whether it is active. The row can appear on any `meshtasticd` node before the app knows its firmware version; an older node refuses the shell when it opens. The terminal takes the whole window. If the node never answers, the screen says so after a minute; a node with the shell off answers nothing.
+### Stanje podrške hardveru
 
-The mesh carries a few hundred bytes a second, and the terminal is built around that:
+Kada se hardver čvora prepozna, prikaz detalja imenuje uređaj i označava njegov status podrške, preuzet iz registra uređaja originalnog projekta, a ne iz aplikacije:
 
-- Once the node has echoed the first character of a line, what you type appears **underlined** at the cursor until the node echoes it back. At a prompt that doesn't echo, such as a password, nothing you type is shown; in line mode the command box masks its text and keeps it out of history.
-- The subtitle shows the measured round trip. When the node stops answering, a line at the top of the terminal says how long ago it was last heard.
-- The two rows of extra keys give **ESC**, **TAB**, arrows, **HOME**, **END**, **PGUP** and **PGDN**. **CTRL** and **ALT** are sticky: tap once to apply to the next key, twice to lock, a third time to release. **CTRL** then **c** interrupts a running command. A hardware keyboard's Ctrl and Alt work as usual.
-- **Line mode**, in the **⋮** menu, gives you a command box: each command goes out in one transmission, **↑** and **↓** recall earlier commands without asking the node, and chips offer common commands for a `meshtasticd` host. It is the cheapest way to use the shell on a busy mesh.
-- The **⋮** menu also pastes from the clipboard and changes the text size.
+| Oznaka | Značenje |
+| --- | --- |
+| Rozeta (zeleno) | **Podržano** — hardver koji originalni projekat aktivno podržava |
+| Ključ (plavo) | **Hardver nezavisnih proizvođača** — napravljen i testiran od strane nezavisnog proizvođača, prikazan kao svoj stepen bez obzira na to da li ga je projekat već unapredio |
+| Nepotvrđeno (crveno) | **Podržano od strane zajednice** — hardver koji projekat ne podržava aktivno, uključujući starije ploče |
 
-Color, progress lines and `clear` display as they would in a desktop terminal. Full-screen programs such as `vi` or `top` redraw the whole screen for each key, which the mesh cannot carry, so the terminal shows a notice instead.
+Oznaka uvek prati ikonicu, tako da se stanje nikada ne prenosi samo bojom.
 
-## When no nodes appear
+### 3D model uređaja
 
-The list stays empty until your node hears another node.
+Kada Meshtastic veb flešer ima 3D model hardvera čvora, slika uređaja na ekranu detalja nosi 3D značku. Dodirnite je da biste model otvorili preko celog ekrana, gde prevlačenje okreće model. U Google Play verzijama, **Pogledaj u svom prostoru** postavlja model na stvarnu površinu u stvarnoj veličini preko ARCore-a, a na Android-u 10 i novijem dugme okidača snima prikaz u Pictures/MT_SW. FOSS i verzije za računar prikazuju model bez AR prikaza.
 
-- **No device connected** — the app isn't connected to a node. See [Connections](connections).
-- **Searching for nodes** — the node is connected and listening, but nothing has arrived yet. Check that its region and modem preset match the mesh around you, and leave **Include unknown** on so a node that hasn't yet sent its name still appears. See [Settings — Radio & User](settings-radio-user).
-- A node you expect is missing — check the filter toggles. **Only show direct nodes**, **Exclude MQTT**, and **Exclude infrastructure** each hide a whole category of node.
+Dugme banane (**Banana za poređenje**) postavlja bananu stvarne veličine pored uređaja, u prikazivaču modela i u AR prikazu. Banana je visoka 185 mm (7,3 in), pa pokazuje koliko je uređaj velik. Isključena je svaki put kada otvorite model.
 
-## Related Topics
+### Veze za uređaj („Želim jedan")
 
-- [Node Metrics](node-metrics) — detailed telemetry dashboards for each node
-- [Messages & Channels](messages-and-channels) — send a direct message to a node
-- [Map & Waypoints](map-and-waypoints) — view node positions geographically
-- [Local Mesh Discovery](discovery) — traceroute and neighbor info for topology exploration
-- [Signal Meter](signal-meter) — understand what the signal bars mean
+Kada se hardver čvora prepozna, prikaz detalja prikazuje sakrivljiv odeljak **„Želim jedan"** sa vezama ka mestima za kupovinu ili za više informacija o tom uređaju: stranica proizvođača sa proizvodom, varijante proizvoda i oglasi na regionalnim tržištima (kao AliExpress, Amazon i podržani prodavci), filtrirano za vašu državu. Svaka veza se otvara preko preusmeravanja `msh.to` usluge. Uređaji bez odgovarajućih veza ne prikazuju taj odeljak.
+
+Potpun direktorijum svih veza, po kojem možete da listate, dostupan je i u **Podešavanja → Veze za uređaje**. Stavka je sakrivena dok imate otvorena podešavanja za udaljeni čvor.
+
+Neke od ovih veza su partnerske. Oba mesta to kažu iznad veza: veze ka proizvodima mogu biti partnerske, a kupovine mogu doneti Meshtastic-u proviziju.
+
+### Daljinska školjka
+
+**Otvori terminal**, u kartici **Administracija** čvora, otvara školjku na Linux čvoru koji pokreće `meshtasticd` 2.8.2 ili noviji, prenetu preko mreže. Čvor je prihvata samo od čvora čiji je javni ključ na njegovoj listi **Bezbednost → Administrativni ključ**, istoj listi koju koristi daljinska administracija. Školjka je isključena dok operater čvora ne uključi `DMShell: true` pod `Security` u svom `config.yaml`. Aplikacija prvo pokreće tu administrativnu sesiju ako je nema, a naslov kartice pokazuje da li je aktivna. Red se može pojaviti na bilo kom `meshtasticd` čvoru pre nego što aplikacija zna njegovu verziju firmvera; stariji čvor odbija školjku kada se ona otvori. Terminal zauzima ceo prozor. Ako čvor nikad ne odgovori, ekran to kaže posle minut; čvor sa isključenom školjkom ne odgovara ničim.
+
+Mreža prenosi nekoliko stotina bajtova u sekundi, a terminal je napravljen oko toga:
+
+- Kada čvor ponovi prvi znak reda, ono što ukucate pojavljuje se **podvučeno** na kursoru dok čvor to ne vrati. Na upitu koji ne ponavlja, kao što je lozinka, ništa što ukucate se ne prikazuje; u režimu reda polje za komandu maskira tekst i drži ga van istorije.
+- Podnaslov prikazuje izmereno vreme puta u oba smera. Kada čvor prestane da odgovara, red na vrhu terminala kaže koliko je prošlo otkako je poslednji put čut.
+- Dva reda dodatnih tastera daju **ESC**, **TAB**, strelice, **HOME**, **END**, **PGUP** i **PGDN**. **CTRL** i **ALT** se lepe: dodirnite jednom da se primene na sledeći taster, dva puta da se zaključaju, treći put da se otpuste. **CTRL** pa **c** prekida izvršavanje komande. Ctrl i Alt hardverske tastature rade uobičajeno.
+- **Režim reda**, u meniju **⋮**, daje vam polje za komande: svaka komanda ide u jednom prenosu, **↑** i **↓** vraćaju ranije komande bez pitanja čvora, a čipovi nude uobičajene komande za `meshtasticd` domaćina. To je najjeftiniji način da koristite školjku na zauzetoj mreži.
+- Meni **⋮** takođe lepi iz privremene memorije i menja veličinu teksta.
+
+Boje, redovi napretka i `clear` prikazuju se kao u terminalu na računaru. Programi preko celog ekrana, poput `vi` ili `top`, iscrtavaju ceo ekran za svaki taster, što mreža ne može da prenese, pa terminal umesto toga prikazuje obaveštenje.
+
+## Kada se čvorovi ne pojavljuju
+
+Spisak ostaje prazan dok vaš čvor ne čuje drugi čvor.
+
+- **Nema povezanog uređaja** — aplikacija nije povezana sa čvorom. Vidite [Veze](connections).
+- **Traženje čvorova** — čvor je povezan i sluša, ali ništa još nije stiglo. Proverite da se njegov region i predset modema poklapaju sa mrežom oko vas, i ostavite **Uključi nepoznate** uključenim, da se čvor koji još nije poslao svoje ime ipak pojavi. Vidite [Podešavanja — Uređaj i korisnik](settings-radio-user).
+- Čvor koji očekujete nedostaje — proverite prekidače filtera. **Prikaži samo direktne čvorove**, **Isključi MQTT** i **Isključi infrastrukturu** svaka sakriva čitavu kategoriju čvorova.
+
+## Povezane teme
+
+- [Metrike čvora](node-metrics) — detaljni telemetrijski pregledi za svaki čvor
+- [Poruke i kanali](messages-and-channels) — pošaljite direktnu poruku čvoru
+- [Mapa i tačke](map-and-waypoints) — pogledajte položaje čvorova na mapi
+- [Otkrivanje lokalne mreže](discovery) — trasiranje putanje i podaci o susedima za istraživanje topologije
+- [Merač signala](signal-meter) — razumite šta znače stubići signala

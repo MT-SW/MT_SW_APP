@@ -1,8 +1,8 @@
 ---
-title: Node Metrics
-parent: User Guide
+title: Metrike čvora
+parent: Uputstvo za korisnika
 nav_order: 5
-last_updated: 2026-12-03
+last_updated: 2026-11-20
 description: Telemetry dashboards for each mesh node — device health, environment sensors, air quality, signal quality, power, traceroute, and position history.
 aliases:
   - metrics
@@ -11,203 +11,203 @@ aliases:
   - signal
 ---
 
-# Node Metrics
+# Metrike čvora
 
-The node detail screen provides comprehensive telemetry and metrics for each node on your mesh.
+Ekran detalja čvora pruža sveobuhvatnu telemetriju i metrike za svaki čvor u vašoj mreži.
 
-## Viewing Metrics
+## Pregled metrika
 
-1. Navigate to **Nodes**.
-2. Tap the node you want to inspect.
-3. Scroll to the **Telemetry** section and find the category you want — **Signal Quality**, **Device Metrics**, **Environment Metrics**, **Air-Quality Metrics**, **Power Metrics**, **Position**, and the rest.
-4. Tap the refresh button on a row to ask the node for a fresh reading. The chart button beside it opens that category's history, and appears once the node has reported that kind of telemetry.
+1. Idite na **Čvorovi**.
+2. Dodirnite čvor koji želite da pregledate.
+3. Pomerite se do odeljka **Telemetrija** i nađite kategoriju koju želite — **Kvalitet signala**, **Metrike uređaja**, **Metrike okoline**, **Metrike kvaliteta vazduha**, **Metrike snage**, **Položaj** i ostale.
+4. Dodirnite dugme za osvežavanje u redu da biste od čvora zatražili novo očitavanje. Dugme grafikona pored njega otvara istoriju te kategorije i pojavljuje se kad čvor javi taj tip telemetrije.
 
-![Node detail — local device](../../assets/screenshots/nodes_detail_local.png)
+![Detalji čvora — lokalni uređaj](../../assets/screenshots/nodes_detail_local.png)
 
-The **Position** row expands to show location data for nodes that share GPS:
+Red **Položaj** se proširuje i prikazuje podatke o lokaciji za čvorove koji dele GPS:
 
-![Position inline content](../../assets/screenshots/nodes_position.png)
+![Sadržaj položaja u redu](../../assets/screenshots/nodes_position.png)
 
-> ℹ️ **Note:** Metrics are only available when they have been reported by the remote node. Metrics update at intervals configured on each node's telemetry settings.
+> ℹ️ **Napomena:** Metrike su dostupne samo kad ih je javio udaljeni čvor. Metrike se osvežavaju u intervalima podešenim u telemetrijskim podešavanjima svakog čvora.
 
-## Метрика уређаја
+## Metrike uređaja
 
-Basic operating information reported by each node:
+Osnovne operativne informacije koje javlja svaki čvor:
 
-| Метрика       | Опис                                                     |
-| ------------- | -------------------------------------------------------- |
-| Ниво батерије | Current battery percentage                               |
-| Напон         | Battery voltage reading                                  |
-| ChUtil        | Percentage of local airtime in use                       |
-| AirUtil       | Percentage of the last hour this node spent transmitting |
-| Време рада    | Time since last reboot                                   |
+| Metrika | Opis |
+|--------|-------------|
+| Nivo baterije | Trenutni procenat baterije |
+| Napon | Očitavanje napona baterije |
+| ChUtil | Procenat lokalnog vremena prenosa u upotrebi |
+| AirUtil | Procenat poslednjeg sata u kojem je ovaj čvor prenosio |
+| Vreme rada | Vreme od poslednjeg ponovnog pokretanja |
 
-Device Metrics has no cards on the node detail screen. Use the chart button on its row to open the Device Metrics screen, where battery level, voltage, ChUtil, and AirUtil are plotted over time and every reading — uptime included — is listed with its timestamp underneath. Pick a time frame at the top of the screen, and use the save icon in the app bar to export the visible history as CSV.
+Metrike uređaja nemaju kartice na ekranu detalja čvora. Koristite dugme grafikona u njihovom redu da otvorite ekran Metrike uređaja, gde se nivo baterije, napon, ChUtil i AirUtil iscrtavaju tokom vremena, a svako očitavanje — uključujući vreme rada — navedeno je sa svojim vremenskim žigom ispod. Izaberite vremenski okvir na vrhu ekrana, a ikonicom za čuvanje u gornjoj traci izvezite vidljivu istoriju kao CSV.
 
-> 💡 **Tip:** Where a category does show cards — Environment, Air Quality, and Power — touch & hold a card to copy its value to the clipboard. On a chart screen, pinch to zoom the time axis.
+> 💡 **Savet:** Tamo gde kategorija ipak prikazuje kartice — Okolina, Kvalitet vazduha i Snaga — dodirnite i zadržite karticu da biste kopirali njenu vrednost u privremenu memoriju. Na ekranu grafikona povucite dva prsta da biste zumirali vremensku osu.
 
-## Метрике сензора
+## Metrike okoline
 
-Environmental sensor data (requires compatible hardware):
+Podaci senzora okoline (potreban je kompatibilan hardver):
 
-| Метрика                              | Sensor Examples       |
-| ------------------------------------ | --------------------- |
-| Температура                          | BME280, BME680, SHT31 |
-| Влажност                             | BME280, BME680, SHT31 |
-| Барометарски притисак                | BME280, BMP280        |
-| Gas Resistance                       | BME680                |
-| IAQ (Air Quality) | BME680                |
+| Metrika | Primeri senzora |
+|--------|-----------------|
+| Temperatura | BME280, BME680, SHT31 |
+| Vlažnost | BME280, BME680, SHT31 |
+| Atmosferski pritisak | BME280, BMP280 |
+| Otpor gasa | BME680 |
+| IAQ (kvalitet vazduha) | BME680 |
 
-Environment metrics are charted over time, one chart per unit, stacked: temperature, humidity, pressure, and each other reading the node reports get their own chart with the unit on the Y axis. Humidity and soil moisture run from 0 to 100%. A unit with no data gets no chart.
+Metrike okoline se prikazuju na grafikonima tokom vremena, po jedan grafik za svaku jedinicu, slagan jedan ispod drugog: temperatura, vlažnost, pritisak, a svako drugo očitavanje koje čvor javi dobija svoj grafik sa jedinicom na Y osi. Vlažnost i vlaga zemljišta idu od 0 do 100%. Jedinica bez podataka nema grafik.
 
-The BME680 **IAQ (Indoor Air Quality)** index is a single 0–500+ value derived from gas resistance, shown against a seven-band scale. Each band has a color and a label:
+Indeks **IAQ (kvalitet vazduha u zatvorenom)** na BME680 je jedna vrednost od 0 do 500+ izvedena iz otpora gasa, prikazana na skali od sedam opsega. Svaki opseg ima boju i oznaku:
 
-| IAQ        | Label               |
-| ---------- | ------------------- |
-| 0–50       | Excellent           |
-| 51–100     | Dobro               |
-| 101–150    | Lightly Polluted    |
-| 151–200    | Moderately Polluted |
-| 201–250    | Heavily Polluted    |
-| 251–350    | Severely Polluted   |
-| 351 and up | Extremely Polluted  |
+| IAQ | Oznaka |
+|-----|-------|
+| 0–50 | Odličan |
+| 51–100 | Dobar |
+| 101–150 | Blago zagađen |
+| 151–200 | Umereno zagađen |
+| 201–250 | Jako zagađen |
+| 251–350 | Vrlo jako zagađen |
+| 351 i više | Izuzetno zagađen |
 
-On a node's detail screen the **IAQ** tile leads the environment readings. It shows the value with its band label, such as **120 (Lightly Polluted)**, in the band's color, with a gradient bar marking where the value falls on the scale. Tap it to open the legend.
+Na ekranu detalja čvora pločica **IAQ** prednjači među očitavanjima okoline. Prikazuje vrednost sa oznakom opsega, na primer **120 (Blago zagađen)**, u boji tog opsega, sa trakom prelaska koja pokazuje gde vrednost pada na skali. Dodirnite je da biste otvorili legendu.
 
-![IAQ legend listing the seven bands with their colors](../../assets/screenshots/node-metrics_iaq_scale.png)
+![Legenda IAQ-a sa sedam opsega i njihovim bojama](../../assets/screenshots/node-metrics_iaq_scale.png)
 
-> 💡 **Tip:** Environment metrics require a sensor connected to the remote node. Not all nodes report environmental data. See [Telemetry & Sensors](telemetry-and-sensors) for a full list of supported sensors.
+> 💡 **Savet:** Metrike okoline zahtevaju senzor povezan na udaljeni čvor. Ne javljaju svi čvorovi podatke o okolini. Vidite [Telemetrija i senzori](telemetry-and-sensors) za potpunu listu podržanih senzora.
 
-## Air Quality Metrics
+## Metrike kvaliteta vazduha
 
-Air Quality is a dedicated metrics view for nodes equipped with a particulate-matter, gas index or CO₂ sensor. It is **separate from the BME680 IAQ reading** listed under Environment Metrics — IAQ is a single gas-resistance-derived index, while the Air Quality view charts the particulate, VOC, NOx and CO₂ measurements.
+Kvalitet vazduha je poseban prikaz metrika za čvorove opremljene senzorom čestica, indeksom gasova ili CO₂. On je **odvojen od očitavanja IAQ BME680** navedenog u Metrikama okoline — IAQ je jedan indeks izveden iz otpora gasa, dok prikaz Kvaliteta vazduha iscrtava merenja čestica, VOC-a, NOx-a i CO₂.
 
-The indexes come first, then CO₂, then the raw particulate readings: AQI, VOC Index, NOx Index, CO₂, PM2.5, PM1.0, PM10.
+Indeksi idu prvi, zatim CO₂, pa sirova očitavanja čestica: AQI, VOC indeks, NOx indeks, CO₂, PM2.5, PM1.0, PM10.
 
-| Метрика               | Unit      | Опис                                                                                                                                                                                                                                                                                            |
-| --------------------- | --------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| AQI                   | EPA index | EPA **NowCast** AQI computed from the node's recent PM2.5 history, with a color-coded severity label and a gradient bar. Readings are averaged per clock hour, as EPA does, and the AQI shows while 2 of the last 3 clock hours have a reading. |
-| VOC Index             | 1–500     | Sensirion VOC index (SGP40, SGP41, SEN5x): **Normal** up to 100, **Moderate** up to 250, **High** up to 400, **Very High** above, with a gradient bar                                                                                                        |
-| NOx Index             | 1–500     | Sensirion NOx index (SGP41, SEN5x): **Normal** up to 20, **Moderate** up to 150, **High** up to 300, **Very High** above, with a gradient bar                                                                                                                |
-| CO₂                   | ppm       | Carbon dioxide concentration                                                                                                                                                                                                                                                                    |
-| PM2.5 | µg/m³     | Particulate matter up to 2.5 microns                                                                                                                                                                                                                                            |
-| PM1.0 | µg/m³     | Particulate matter up to 1.0 micron                                                                                                                                                                                                                                             |
-| PM10                  | µg/m³     | Particulate matter up to 10 microns                                                                                                                                                                                                                                                             |
-| CO₂ temperature       | °C / °F   | Temperature reported by the CO₂ sensor itself (e.g. SCD4x)                                                                                                                                                                                   |
-| CO₂ humidity          | %         | Relative humidity reported by the CO₂ sensor                                                                                                                                                                                                                                                    |
+| Metrika | Jedinica | Opis |
+|--------|------|-------------|
+| AQI | EPA indeks | EPA **NowCast** AQI izračunat iz poslednje istorije PM2.5 čvora, sa oznakom ozbiljnosti obojenom po bojama i trakom prelaska. Očitavanja se usrednjavaju po satu, kao što to radi EPA, a AQI se prikazuje dok 2 od poslednja 3 sata imaju očitavanje. |
+| VOC indeks | 1–500 | Sensirion VOC indeks (SGP40, SGP41, SEN5x): **Normalno** do 100, **Umereno** do 250, **Visoko** do 400, **Vrlo visoko** iznad toga, sa trakom prelaska |
+| NOx indeks | 1–500 | Sensirion NOx indeks (SGP41, SEN5x): **Normalno** do 20, **Umereno** do 150, **Visoko** do 300, **Vrlo visoko** iznad toga, sa trakom prelaska |
+| CO₂ | ppm | Koncentracija ugljen-dioksida |
+| PM2.5 | µg/m³ | Čestice do 2,5 mikrometara |
+| PM1.0 | µg/m³ | Čestice do 1,0 mikrometar |
+| PM10 | µg/m³ | Čestice do 10 mikrometara |
+| Temperatura CO₂ | °C / °F | Temperatura koju javlja sam CO₂ senzor (npr. SCD4x) |
+| Vlažnost CO₂ | % | Relativna vlažnost koju javlja CO₂ senzor |
 
-CO₂ readings are color-coded by severity so you can read air quality at a glance:
+Očitavanja CO₂ su obojena prema ozbiljnosti, pa možete odmah da pročitate kvalitet vazduha:
 
-| Band     | CO₂ Range (ppm) | Боја     |
-| -------- | ---------------------------------- | -------- |
-| Dobro    | < 1000    | Green    |
-| Stuffy   | < 2000    | Amber    |
-| Poor     | < 5000    | Orange   |
-| Unsafe   | < 30000   | Red      |
-| Evacuate | ≥ 30000                            | Dark red |
+| Opseg | Opseg CO₂ (ppm) | Boja |
+|------|-----------------|-------|
+| Dobro | < 1000 | Zelena |
+| Zagušeno | < 2000 | Žutonarandžasta |
+| Loše | < 5000 | Narandžasta |
+| Opasno | < 30000 | Crvena |
+| Evakuisati | ≥ 30000 | Tamnocrvena |
 
-![Air quality readings with color-coded CO₂ severity](../../assets/screenshots/node-metrics_air_quality.png)
+![Očitavanja kvaliteta vazduha sa ozbiljnošću CO₂ obojenom po bojama](../../assets/screenshots/node-metrics_air_quality.png)
 
-The **Air-Quality Metrics** row is always listed on the node detail screen; its chart button appears once the node has reported air-quality telemetry. From the Air Quality view you can:
+Red **Metrike kvaliteta vazduha** je uvek naveden na ekranu detalja čvora; njegovo dugme grafikona se pojavljuje kad čvor javi telemetriju kvaliteta vazduha. Sa prikaza Kvalitet vazduha možete:
 
-- Select a **time frame** for the charts. Particulate readings share one axis scaled so zero readings stay visible, and CO₂ has its own axis on the right so it can't flatten them.
-- Filter with **metric chips** — only metrics that have data are shown. While the log has an AQI, the chart starts on the indexes and CO₂, and the particulate readings stay off the chart and out of the log entries that have an AQI. A chip you turn on or off stays that way the next time you open the view; the Environment chart's legend chips work the same way.
-- Tap the **AQI**, **VOC Index** or **NOx Index** tile on the node's detail screen to open its legend.
-- **Refresh / request** the latest air-quality telemetry.
-- **Export to CSV** for analysis in a spreadsheet.
+- Izabrati **vremenski okvir** za grafikone. Očitavanja čestica dele jednu osu podešenu tako da nulta očitavanja ostanu vidljiva, a CO₂ ima svoju osu s desne strane da ne bi spljoštio ostale.
+- Filtrirati pomoću **čipova metrika** — prikazuju se samo metrike koje imaju podatke. Dok dnevnik ima AQI, grafik počinje od indeksa i CO₂, a očitavanja čestica ostaju van grafika i van unosa dnevnika koji imaju AQI. Čip koji uključite ili isključite tako ostaje i sledeći put kad otvorite prikaz; čipovi legende na grafiku Okoline rade na isti način.
+- Dodirnuti pločicu **AQI**, **VOC indeks** ili **NOx indeks** na ekranu detalja čvora da biste otvorili njenu legendu.
+- **Osveži / zatraži** najnoviju telemetriju kvaliteta vazduha.
+- **Izvezi u CSV** za analizu u tabelarnom programu.
 
-See [Telemetry & Sensors](telemetry-and-sensors) for supported air-quality hardware.
+Vidite [Telemetrija i senzori](telemetry-and-sensors) za podržani hardver za kvalitet vazduha.
 
 ## Kvalitet signala
 
-Radio signal quality information:
+Informacije o kvalitetu radio-signala:
 
-| Метрика     | Опис                                                                           |
-| ----------- | ------------------------------------------------------------------------------ |
-| SNR         | Signal-to-Noise Ratio (higher is better)                    |
-| RSSI        | Received Signal Strength Indicator (closer to 0 is better)  |
-| Noise Floor | Local background RF noise in dBm (more negative is quieter) |
+| Metrika | Opis |
+|--------|-------------|
+| SNR | Odnos signala i šuma (što veće, to bolje) |
+| RSSI | Indikator jačine primljenog signala (bliže 0 je bolje) |
+| Nivo šuma | Lokalni pozadinski RF šum u dBm (što negativnije, to tiše) |
 
-### Signal Quality Reference
+### Referenca kvaliteta signala
 
-Signal quality is rated from **SNR relative to your radio's demodulation floor** (its modem preset's, or its spreading factor's on custom LoRa settings), not from fixed thresholds — a given SNR means different things on different presets (for example, −16 dB rates Good on Long Fast but None on Short Fast). When RSSI and a noise-floor reading are both available, the app also rates their difference against the same limit and uses the worse rating. Otherwise, RSSI is display-only. In the table, _limit_ is that SNR limit.
+Kvalitet signala ocenjuje se prema **SNR-u u odnosu na podlogu za demodulaciju aktivnog LoRa predseta modema**, a ne prema fiksnim pragovima — dati SNR znači različite stvari na različitim predsetima (na primer, −16 dB je ocenjeno kao Dobro na Long Fast, ali kao Nema na Short Fast). Kad su dostupni i RSSI i očitavanje nivoa šuma, aplikacija takođe ocenjuje njihovu razliku prema granici predseta i koristi lošiju ocenu. Inače je RSSI samo za prikaz. U tabeli, *granica* je granica SNR-a predseta.
 
-| Quality     | Criteria                                                         |
-| ----------- | ---------------------------------------------------------------- |
-| Dobro       | SNR above the limit                                              |
-| Prihvatljiv | less than 5.5 dB below the limit                 |
-| Loš         | 5.5 dB to 7.5 dB below the limit |
-| Bez         | more than 7.5 dB below the limit                 |
+| Kvalitet | Kriterijum |
+|---------|----------|
+| Dobar | SNR iznad granice predseta |
+| Zadovoljavajući | manje od 5,5 dB ispod granice |
+| Loš | od 5,5 dB do 7,5 dB ispod granice |
+| Nema | više od 7,5 dB ispod granice |
 
-See [Understanding the Signal Meter](signal-meter) for the full explanation.
+Vidite [Kako merač signala radi](signal-meter) za potpuno objašnjenje.
 
-Local Stats from your connected node are also shown in Signal Quality when available. These logs include noise floor, traffic counters, relay counters, online node counts, and uptime. The noise floor chart uses a dashed reference line at −85 dBm to help identify a busy RF environment.
+Lokalne statistike sa vašeg povezanog čvora takođe se prikazuju u Kvalitetu signala kad su dostupne. Ti dnevnici sadrže nivo šuma, brojače saobraćaja, brojače prosleđivanja, broj onlajn čvorova i vreme rada. Grafik nivoa šuma koristi isprekidanu referentnu liniju na −85 dBm da bi pomogao u prepoznavanju zauzetog RF okruženja.
 
-- **Request** — ask the connected node for a fresh Local Stats telemetry report
-- **Clear** — remove Local Stats logs for that node
-- **Save** — export the visible Local Stats history as CSV
+- **Zatraži** — zatražite od povezanog čvora svež izveštaj o lokalnim statistikama
+- **Obriši** — uklonite dnevnike lokalnih statistika za taj čvor
+- **Sačuvaj** — izvezite vidljivu istoriju lokalnih statistika kao CSV
 
-## Мерни подаци о снази
+## Metrike snage
 
-Power management telemetry (requires INA sensor or compatible hardware):
+Telemetrija upravljanja napajanjem (potreban je INA senzor ili kompatibilan hardver):
 
-| Метрика | Опис                           |
-| ------- | ------------------------------ |
-| Напон   | Per-channel voltage reading    |
-| Струја  | Per-channel draw, in milliamps |
+| Metrika | Opis |
+|--------|-------------|
+| Napon | Očitavanje napona po kanalu |
+| Struja | Potrošnja po kanalu, u miliamperima |
 
-The node detail screen shows a card for every channel that reported data, up to eight, under the name you gave the channel or **Channel** _N_. A channel that reported only voltage or only current shows only that reading. The chart button on the **Power Metrics** row opens the chart screen. It lists a chip for every channel that reported data, up to eight, and charts the one you select. Use the label field under the chips to give a channel a name of your own, such as Solar or Battery. The app does not derive a wattage figure from voltage and current.
+Ekran detalja čvora prikazuje karticu za svaki kanal koji je javio podatke, do osam, ispod naziva koje ste dali kanalu ili **Kanal** *N*. Kanal koji je javio samo napon ili samo struju prikazuje samo to očitavanje. Dugme grafikona u redu **Metrike snage** otvara ekran grafikona. On navodi čip za svaki kanal koji je javio podatke, do osam, i iscrtava onaj koji izaberete. Koristite polje za oznaku ispod čipova da kanalu date sopstveni naziv, na primer Solarni ili Baterija. Aplikacija ne izračunava snagu u vatima iz napona i struje.
 
-## Праћење руте
+## Trasiranje putanje
 
-Traceroute shows the path a message takes through the mesh:
+Trasiranje putanje prikazuje put koji poruka prelazi kroz mrežu:
 
-1. From the node detail screen's **Telemetry** section, tap the refresh button on the **Traceroute** row. You cannot traceroute your own node. The app sends at most one traceroute every 30 seconds, to any node, and **Trace Route** in the node list's touch & hold menu shares that cooldown.
-2. The app sends a traceroute request to the target node. The request reads **Waiting for response** in the history until it settles.
-3. Results show each hop with its SNR.
+1. U odeljku **Telemetrija** na ekranu detalja čvora dodirnite dugme za osvežavanje u redu **Trasiranje putanje**. Ne možete trasirati putanju svog čvora. Aplikacija šalje najviše jedno trasiranje putanje na svakih 10 sekundi, do bilo kog čvora, a **Trasiraj putanju** u meniju zadržavanja na spisku čvorova deli tu pauzu.
+2. Aplikacija šalje zahtev za trasiranje putanje ciljnom čvoru. Zahtev piše **Čekanje odgovora** u istoriji dok se ne reši.
+3. Rezultati prikazuju svaki skok sa njegovim SNR-om.
 
-The ring on the traceroute button shows the seconds left until the next request is allowed, and the node list's **Trace Route** reads **Trace Route in** _N_ **s** over the same wait.
+Prsten na dugmetu za trasiranje putanje pokazuje koliko sekundi preostaje do sledećeg dozvoljenog zahteva, a **Trasiraj putanju** na spisku čvorova glasi **Trasiraj putanju za** *N* **s** tokom istog čekanja.
 
-### Reading Traceroute Results
+### Čitanje rezultata trasiranja putanje
 
-A traceroute is a round trip, so each saved result carries a hop count in each direction, **Forward Hops** and **Return Hops**, plus the **Round Trip** time in seconds. A result marked **Direct** reached the target with no relay in between. Tap a result to read the route traced toward the destination and the route traced back to you, with the SNR of every hop. That view offers **View on map**, which draws the same path with the route toward the destination solid and the route back to you dashed, as long as the start and destination nodes have both shared a position.
+Trasiranje putanje je put u oba smera, pa svaki sačuvani rezultat sadrži broj skokova u svakom smeru, **Skokove ka odredištu** i **Skokove povratka**, plus vreme **Pune rute** u sekundama. Rezultat označen kao **Direktan** je stigao do cilja bez releja između. Dodirnite rezultat da biste pročitali put trasiran ka odredištu i put trasiran nazad do vas, sa SNR-om svakog skoka. Taj prikaz nudi **Prikaži na mapi**, koji iscrtava isti put sa putanjom ka odredištu punom, a putanjom nazad do vas isprekidano, sve dok su početni i odredišni čvorovi oba delili položaj.
 
-A relay that didn't record itself in the route shows as **Unknown hop**, and a relay your node has no record of shows as its node ID, such as `!a1b2c3d4`. A hop whose node was last heard over MQTT is marked `(MQTT)`.
+Relej koji sebe nije upisao u rutu prikazuje se kao **Nepoznat skok**, a relej za koji vaš čvor nema zapis prikazuje se kao njegov ID čvora, na primer `!a1b2c3d4`. Skok čiji je čvor poslednji put čut preko MQTT-a označen je sa `(MQTT)`.
 
-The history also keeps traceroutes this app didn't request:
+Istorija čuva i trasiranja putanje koja ova aplikacija nije pokrenula:
 
-- **Observed** marks a response from this node to a request made elsewhere, such as one started from your node's own screen. It has hop counts but no round-trip time, and its points on the chart are hollow rings.
-- **Traced by** _node_ marks a traceroute that node ran to yours. It shows the inbound route with the SNR of each hop, but no return route, no round-trip time, and no map, and it stays off the chart.
+- **Posmatrano** označava odgovor sa ovog čvora na zahtev podnet na drugom mestu, na primer onaj pokrenut sa samog ekrana vašeg čvora. Ima brojeve skokova, ali nema vreme pune rute, a njegove tačke na grafikonu su šuplji prstenovi.
+- **Trasirao** *čvor* označava trasiranje putanje koje je taj čvor izveo do vašeg. Prikazuje dolaznu rutu sa SNR-om svakog skoka, ali bez povratne rute, bez vremena pune rute i bez mape, i ostaje van grafikona.
 
-A result marked **No Response** means the target didn't answer within two minutes, or the mesh reported that the request couldn't be delivered. The target may be out of range, asleep, or configured not to reply. Wait for the 30-second cooldown to clear and try again; if it keeps failing, send a direct message first to confirm the node is reachable at all.
+Rezultat označen kao **Nema odgovora** znači da cilj nije odgovorio u roku od dva minuta, ili da je mreža javila da zahtev ne može da se isporuči. Cilj možda nije u dometu, spava ili je podešen da ne odgovara. Sačekajte da istekne 10-sekundna pauza i pokušajte ponovo; ako i dalje ne uspeva, prvo pošaljite direktnu poruku da biste potvrdili da je čvor uopšte dosežan.
 
-A result marked **Rate limited** means your node refused the request because it sends one traceroute every 30 seconds. Wait for the cooldown and try again.
+Rezultat označen kao **Ograničeno učestalošću** znači da je vaš čvor odbio zahtev jer šalje jedno trasiranje putanje na svakih 10 sekundi. Sačekajte pauzu i pokušajte ponovo.
 
-## Dnevnik lokacija
+## Dnevnik položaja
 
-The chart button on the **Position** row opens the node's position history: its track on a map, and a list of every position report with latitude, longitude, satellites in view, altitude, speed, heading, and timestamp. From the app bar you can:
+Dugme grafikona u redu **Položaj** otvara istoriju položaja čvora: njegovu putanju na mapi i spisak svakog izveštaja o položaju sa geografskom širinom, geografskom dužinom, vidljivim satelitima, nadmorskom visinom, brzinom, smerom i vremenskim žigom. Iz gornje trake možete:
 
-- **Export GPX** to save the track as a GPX file. Reports without a GPS fix are left out.
-- Save the list as CSV.
-- **Clear** the recorded track, after a confirmation. This can't be undone.
-- Ask a remote node for a fresh position.
+- **Izvezi GPX** da biste putanju sačuvali kao GPX datoteku. Izveštaji bez GPS očitavanja se izostavljaju.
+- Sačuvati spisak kao CSV.
+- **Obriši** snimljenu putanju, posle potvrde. Ovo se ne može poništiti.
+- Zatražiti od udaljenog čvora svež položaj.
 
-## Neighbor Info
+## Podaci o susedima
 
-Shows which nodes a given node can directly hear, useful for understanding mesh topology. The **Neighbor Info** row appears once that node's neighbor list has reached the app, or while the module is on for your connected node. Its log charts the neighbor count and mean SNR of each report, and lists each report and each request that got no answer. See [Local Mesh Discovery](discovery#neighbor-info) for turning the module on.
+Prikazuje koje čvorove dati čvor može direktno da čuje, što je korisno za razumevanje topologije mreže. Red **Neighbor Info** se pojavljuje kad je lista suseda tog čvora stigla do aplikacije, ili dok je modul uključen za vaš povezani čvor. Njegov dnevnik iscrtava broj suseda i srednji SNR svakog izveštaja, i navodi svaki izveštaj i svaki zahtev na koji nije stigao odgovor. Vidite [Lokalno otkrivanje mreže](discovery#neighbor-info) za uključivanje modula.
 
-## Host Metrics
+## Metrike domaćina
 
-Nodes that run MT_SW on a Linux host, such as a Raspberry Pi, report the host's own health — free memory, free disk space, one-, five-, and fifteen-minute load averages, and how long the host has been up. The **Host Metrics** row is always listed; its chart button appears once a node has reported them.
+Čvorovi koji pokreću MT_SW na Linux domaćinu, kao što je Raspberry Pi, javljaju sopstveno stanje domaćina — slobodnu memoriju, slobodan prostor na disku, prosečno opterećenje za jedan, pet i petnaest minuta, i koliko dugo je domaćin uključen. Red **Metrike domaćina** je uvek naveden; njegovo dugme grafikona se pojavljuje kad čvor javi te podatke.
 
-## PAX Metrics
+## PAX metrike
 
-A node running the PAX counter module reports how many Wi-Fi and Bluetooth devices it saw nearby, as a crowd-size estimate, and charts the two counts alongside their total. The **PAX Metrics** row is always listed; its chart button appears once a node has reported them. The counts are of devices, not people.
+Čvor koji pokreće modul PAX brojača javlja koliko je Wi-Fi i Bluetooth uređaja video u blizini, kao procenu veličine gomile, i iscrtava dva broja zajedno sa njihovim zbirom. Red **PAX metrike** je uvek naveden; njegovo dugme grafikona se pojavljuje kad čvor javi te podatke. Brojevi se odnose na uređaje, a ne na ljude.
 
-## Related Topics
+## Povezane teme
 
-- [Nodes](nodes) — node list, filtering, and sorting
-- [Telemetry & Sensors](telemetry-and-sensors) — supported sensors and configuration
-- [Signal Meter](signal-meter) — how signal quality is calculated from SNR and RSSI
-- [Local Mesh Discovery](discovery) — traceroute details and neighbor info
-- [Units & Locale](units-and-locale) — temperature, distance, and speed display formats
+- [Čvorovi](nodes) — spisak čvorova, filtriranje i sortiranje
+- [Telemetrija i senzori](telemetry-and-sensors) — podržani senzori i podešavanje
+- [Merač signala](signal-meter) — kako se kvalitet signala izračunava iz SNR-a i RSSI-ja
+- [Lokalno otkrivanje mreže](discovery) — detalji trasiranja putanje i podaci o susedima
+- [Jedinice i lokalitet](units-and-locale) — formati prikaza temperature, rastojanja i brzine

@@ -1,8 +1,8 @@
 ---
-title: Local Mesh Discovery
-parent: User Guide
+title: Lokalno otkrivanje mreže
+parent: Uputstvo za korisnika
 nav_order: 12
-last_updated: 2026-12-03
+last_updated: 2026-11-20
 description: Explore your mesh network — the Local Mesh Discovery scanner, traceroute paths, neighbor maps, and node discovery tools.
 aliases:
   - discovery
@@ -14,125 +14,125 @@ aliases:
   - neighbor-info
 ---
 
-# Local Mesh Discovery
+# Lokalno otkrivanje mreže
 
-Discovery tools help you understand **how** your mesh network is connected — which nodes can hear each other, what paths messages take, and where bottlenecks or weak links exist.
+Alatke za otkrivanje pomažu vam da razumete **kako** je vaša mreža povezana — koji čvorovi mogu da čuju jedni druge, kojim putevima idu poruke i gde su uska grla ili slabe veze.
 
-The app offers two complementary approaches:
+Aplikacija nudi dva dopunska pristupa:
 
-- **Local Mesh Discovery (Scanner)** — an automated mode that cycles your connected node through different LoRa presets, listens on each, and ranks which preset performs best at your location.
-- **Manual exploration** — traceroute, Neighbor Info, and the node list, which you can use at any time to investigate specific paths and topology.
+- **Lokalno otkrivanje mreže (skener)** — automatski režim koji redom prebacuje vaš povezani čvor kroz različite LoRa predsete, sluša na svakom i rangira koji predset najbolje radi na vašoj lokaciji.
+- **Ručno istraživanje** — trasiranje putanje, podaci o susedima i spisak čvorova, koje možete koristiti u bilo kom trenutku da biste ispitali posebne putanje i topologiju.
 
-## Local Mesh Discovery (Scanner)
+## Lokalno otkrivanje mreže (skener)
 
-Local Mesh Discovery is a dedicated scanning mode that helps you find the best LoRa modem preset for your location and see which nodes are active on each preset. It cycles your connected node through one or more presets you choose, dwells on each one — listens for a set time — to collect packets, then analyzes and ranks the results.
+Lokalno otkrivanje mreže je poseban režim skeniranja koji vam pomaže da nađete najbolji LoRa predset modema za vašu lokaciju i vidite koje su čvorovi aktivni na svakom predsetu. Redom prebacuje vaš povezani čvor kroz jedan ili više predseta koje izaberete, zadržava se na svakom — sluša određeno vreme — da prikupi pakete, pa analizira i rangira rezultate.
 
-Connect your node, then open **Settings → Advanced → Local Mesh Discovery**. On Android the **Advanced** section appears only for a locally connected node, never over remote admin, and stays grayed out until the app has finished reading the node's configuration. On a managed device its entries are disabled, except **Debug Panel**, which reads app-local logs and stays available. On desktop, Local Mesh Discovery has its own entry on the Settings screen, with no such gate.
+Povežite svoj čvor, pa otvorite **Podešavanja → Napredno → Lokalno otkrivanje mreže**. Na Android-u odeljak **Napredno** se pojavljuje samo za lokalno povezan čvor, nikad preko daljinske administracije, i ostaje siv dok aplikacija ne završi sa čitanjem podešavanja čvora. Na upravljanom uređaju njegove stavke su onemogućene, osim **Panela za otklanjanje grešaka**, koji čita dnevnike same aplikacije i ostaje dostupan. Na računaru Lokalno otkrivanje mreže ima sopstvenu stavku na ekranu Podešavanja, bez takve prepreke.
 
-Discovery changes your node's LoRa settings while it scans, then restores your original configuration when it finishes.
+Otkrivanje menja LoRa podešavanja vašeg čvora dok skenira, pa vraća prvobitnu konfiguraciju kad završi.
 
-Each preset is scanned on the public mesh: the default frequency slot for that preset, decoded with the default public channel. If your node uses a custom frequency slot, the scan uses the default slot and puts your slot back when it finishes. If your primary channel has a custom name or key, the scan switches it to the default public channel before the first preset change and restores your channel when the scan ends, whether it completes, you stop it, or it fails. Channel changes don't reboot the node, so this happens at once at the start and end of the scan.
+Svaki predset skenira se na javnoj mreži: podrazumevani frekvencijski slot za taj predset, dekodiran podrazumevanim javnim kanalom. Ako vaš čvor koristi prilagođeni frekvencijski slot, skeniranje koristi podrazumevani slot i vraća vaš slot kad završi. Ako osnovni kanal ima prilagođeni naziv ili ključ, skeniranje ga prebacuje na podrazumevani javni kanal pre prve promene predseta i vraća vaš kanal kad skeniranje završi, bilo da se završi, da ga zaustavite ili da ne uspe. Promene kanala ne pokreću ponovo čvor, pa se to dešava odmah na početku i na kraju skeniranja.
 
-### Setting up a scan
+### Podešavanje skeniranja
 
-Before starting, configure these controls:
+Pre pokretanja podesite ove kontrole:
 
-| Control               | Опис                                                                                                                                                                                                                                                     |
-| --------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **LoRa Presets**      | Select one or more presets to scan. Discovery dwells on each selected preset in turn.                                                                                                                                    |
-| **Dwell Time**        | Time to listen on each preset. Choose from 1, 5, 15, 30, 45, 60, 90, 120, or 180 minutes. Longer dwell times collect more packets and give a clearer picture, but take longer.                           |
-| **Keep screen awake** | Keeps the display on for the scan. The scan itself holds a CPU wake lock for its whole run and posts a **Scanning LoRa presets…** notification, so it keeps collecting with the screen off or the app in the background. |
+| Kontrola | Opis |
+|---------|-------------|
+| **LoRa predseti** | Izaberite jedan ili više predseta za skeniranje. Otkrivanje se redom zadržava na svakom izabranom predsetu. |
+| **Vreme zadržavanja** | Koliko se sluša na svakom predsetu. Izaberite od 1, 5, 15, 30, 45, 60, 90, 120 ili 180 minuta. Duža zadržavanja prikupe više paketa i daju jasniju sliku, ali traju duže. |
+| **Drži ekran budnim** | Drži ekran upaljenim za vreme skeniranja. Samo skeniranje drži buđenje procesora tokom celog trajanja i prikazuje obaveštenje **Skeniranje LoRa predseta…**, pa nastavlja da prikuplja sa ugašenim ekranom ili aplikacijom u pozadini. |
 
-The **Start Scan** button stays disabled — with an explanation of why — until the scan can run. Common reasons it's disabled:
+Dugme **Pokreni skeniranje** ostaje onemogućeno — s objašnjenjem zašto — dok skeniranje ne može da počne. Uobičajeni razlozi za onemogućenost:
 
-- The node is **not connected**.
-- **No presets** have been selected to scan.
-- The selected preset uses **2.4 GHz**, which your hardware doesn't support.
+- Čvor **nije povezan**.
+- Nije izabran **nijedan predset** za skeniranje.
+- Izabrani predset koristi **2,4 GHz**, što vaš hardver ne podržava.
 
-### Live progress
+### Napredak u živo
 
-While a scan runs, Discovery shows its current stage:
+Dok skeniranje radi, otkrivanje prikazuje svoj trenutni korak:
 
-| Stage                                                                  | What's happening                                                                                                                                                                                                                  |
-| ---------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Preparing scan**                                                     | Saving your current LoRa configuration and primary channel and getting ready to scan.                                                                                                                             |
-| **Shifting to \<preset\>**                  | Switching the node to the next preset to test.                                                                                                                                                                    |
-| **Reconnecting on \<preset\>**              | Re-establishing the connection after the preset change.                                                                                                                                                           |
-| **Dwelling on \<preset\>**                  | Listening on the current preset to collect packets, with a countdown to the next step.                                                                                                                            |
-| **Analyzing results**                                                  | Processing the collected packets and ranking the presets.                                                                                                                                                         |
-| **Restoring home preset**                                              | Putting your original LoRa configuration back.                                                                                                                                                                    |
-| **Cancelling scan**                                                    | You tapped **Stop Scan**; partial results are saved before the original preset is restored.                                                                                                                       |
-| **Scan failed: \<reason\>** | The scan could not continue — most often the node didn't come back within a minute of a preset change. The results collected so far are saved, and the original preset is restored automatically. |
+| Korak | Šta se dešava |
+|-------|------------------|
+| **Priprema skeniranja** | Čuva se vaša trenutna LoRa konfiguracija i osnovni kanal, i priprema se skeniranje. |
+| **Prebacivanje na \<predset\>** | Čvor se prebacuje na sledeći predset za ispitivanje. |
+| **Ponovno povezivanje na \<predset\>** | Ponovo se uspostavlja veza posle promene predseta. |
+| **Zadržavanje na \<predsetu\>** | Sluša se na trenutnom predsetu da bi se prikupili paketi, uz odbrojavanje do sledećeg koraka. |
+| **Analiza rezultata** | Obrađuju se prikupljeni paketi i rangiraju predseti. |
+| **Vraćanje početnog predseta** | Vaša prvobitna LoRa konfiguracija se vraća. |
+| **Otkazivanje skeniranja** | Dodirnuli ste **Zaustavi skeniranje**; delimični rezultati se čuvaju pre vraćanja prvobitnog predseta. |
+| **Skeniranje nije uspelo: \<razlog\>** | Skeniranje ne može da se nastavi — najčešće zato što se čvor nije vratio u roku od minuta posle promene predseta. Rezultati prikupljeni do tada se čuvaju, a prvobitni predset se automatski vraća. |
 
-![Dwell countdown showing time remaining on the current preset](../../assets/screenshots/discovery_dwell_progress.png)
+![Odbrojavanje zadržavanja koje prikazuje preostalo vreme na trenutnom predsetu](../../assets/screenshots/discovery_dwell_progress.png)
 
-If a scan is interrupted — the app is closed, or the node goes away — the app restores your original preset and primary channel the next time it reconnects to that node, and tells you it has done so. Reconnect the same node to let that happen; until you do, the node stays on whichever preset and channel the scan left it on.
+Ako se skeniranje prekine — aplikacija je zatvorena ili čvor nestane — aplikacija vraća vaš prvobitni predset i osnovni kanal sledeći put kad se poveže sa tim čvorom, i javlja vam da je to uradila. Povežite isti čvor da bi se to dogodilo; dok to ne uradite, čvor ostaje na predsetu i kanalu na kojima ga je skeniranje ostavilo.
 
-### Reading the results
+### Čitanje rezultata
 
-When the scan completes, Discovery presents a per-preset result card for each preset it tested, plus an overall summary.
+Kad skeniranje završi, otkrivanje prikazuje karticu rezultata po predsetu za svaki predset koji je ispitalo, plus ukupan pregled.
 
-![Per-preset result card with ranking and collected metrics](../../assets/screenshots/discovery_preset_result.png)
+![Kartica rezultata po predsetu sa rangom i prikupljenim metrikama](../../assets/screenshots/discovery_preset_result.png)
 
-Metrics include:
+Metrike uključuju:
 
-| Метрика                                  | What it tells you                                                                              |
-| ---------------------------------------- | ---------------------------------------------------------------------------------------------- |
-| RF health                                | Overall quality of the radio environment on that preset.                       |
-| Channel utilization                      | How busy the airwaves were during the dwell.                                   |
-| Време емитовања                          | Transmission time observed.                                                    |
-| Direct vs. relayed nodes | How many mesh nodes were heard directly versus via a relay.                    |
-| Bad / duplicate packets                  | Counts of corrupt and repeated packets, indicating congestion or interference. |
+| Metrika | Šta vam govori |
+|--------|-------------------|
+| RF zdravlje | Ukupan kvalitet radio-okruženja na tom predsetu. |
+| Iskorišćenost kanala | Koliko su vazdušni talasi bili zauzeti za vreme zadržavanja. |
+| Vreme prenosa | Primećeno vreme slanja. |
+| Direktni naspram prosleđenih čvorova | Koliko je čvorova mreže čuto direktno, a koliko preko releja. |
+| Loši / duplikat paketi | Brojevi oštećenih i ponavljanih paketa, što ukazuje na gužvu ili smetnje. |
 
-Additional features available from the results:
+Dodatne funkcije dostupne iz rezultata:
 
-- **Scan History** — saved sessions you can revisit; view or delete past scans.
-- **Discovery Map** — a map of the nodes found during the scan.
-- **Report export** — export a report as a PDF on Android, or as text on other platforms.
+- **Istorija skeniranja** — sačuvane sesije na koje možete da se vratite; pregledajte ili obrišite prethodna skeniranja.
+- **Mapa otkrivanja** — mapa čvorova pronađenih tokom skeniranja.
+- **Izvoz izveštaja** — izvezite izveštaj kao PDF na Android-u, ili kao tekst na drugim platformama.
 
-On **Google Play** builds, Discovery can generate an on-device AI summary (Gemini Nano) of your results. FOSS builds always use the algorithmic summary, because that flavor leaves out the proprietary ML Kit dependency, so every build gives a readable interpretation of the scan.
+Na verzijama za **Google Play** otkrivanje može napraviti AI rezime vaših rezultata na uređaju (Gemini Nano). FOSS verzije uvek koriste algoritamski rezime, jer ta varijanta izostavlja vlasničku zavisnost ML Kit, pa svaka verzija daje čitljivo tumačenje skeniranja.
 
 ## Mesh Beacon
 
-Mesh Beacon lets nodes invite others to join their mesh. A beaconing node periodically broadcasts an invitation — optionally advertising a channel, region, and modem preset — that nearby nodes can hear even before they share a configuration.
+Mesh Beacon omogućava čvorovima da pozivaju druge da se pridruže svojoj mreži. Čvor koji emituje poziv periodično šalje pozivnicu — po želji oglašavajući kanal, region i predset modema — koju obližnji čvorovi mogu da čuju čak i pre nego što dele podešavanje.
 
-Configure it under **Settings → Module configuration → Mesh Beacon**. The entry appears only on nodes running firmware 2.8.0 or newer. A read-only **Region** row at the top of the screen shows the region the beacon advertises: that region, and the preset, are always the ones the node itself uses, so a beacon can't invite anyone onto settings your node isn't running.
+Podešavate ga na **Podešavanja → Konfiguracija modula → Mesh Beacon**. Stavka se pojavljuje samo na čvorovima sa firmverom 2.8.0 ili novijim. Polje **Region**, samo za čitanje, na vrhu ekrana pokazuje region koji poziv oglašava: taj region i predset su uvek oni koje sam čvor koristi, pa poziv ne može nikoga pozvati na podešavanja koja vaš čvor ne koristi.
 
-- **Listen for beacons** — receive invitations broadcast by other nodes.
-- **Broadcast a beacon** — periodically advertise this mesh to nearby nodes, with an optional **Message** of up to 60 bytes, a **Broadcast interval** picked from fixed intervals between 1 hour and 72 hours, and an **Offered channel** chosen from your node's own channels. The offered channel is required, and defaults to your primary channel. Over remote admin the picker offers the primary channel only.
-- **Broadcast targets** — where the beacon actually transmits. The list always holds at least one row: the first is the beacon's own transmission, not an extra. Each row picks a **Channel** and a **Transmit preset**. **Add target** appends a row, and **Remove target** deletes one — removing the last row replaces it with a fresh default rather than emptying the list.
+- **Slušaj pozive** — prima pozivnice koje emituju drugi čvorovi.
+- **Emituj poziv** — periodično oglašava ovu mrežu obližnjim čvorovima, uz izbornu **Poruku** do 60 bajtova, **Interval emitovanja** izabran iz fiksnih intervala od 1 sata do 72 sata, i **Ponuđeni kanal** izabran iz kanala vašeg čvora. Ponuđeni kanal je obavezan i podrazumevano je vaš osnovni kanal. Preko daljinske administracije birač nudi samo osnovni kanal.
+- **Ciljevi emitovanja** — gde poziv zaista šalje. Spisak uvek sadrži najmanje jedan red: prvi je sopstveno slanje poziva, a ne dodatni. Svaki red bira **Kanal** i **Predset slanja**. **Dodaj cilj** dodaje red, a **Ukloni cilj** briše jedan — uklanjanje poslednjeg reda zamenjuje ga novim podrazumevanim, a ne prazni spisak.
 
-Two conditions block beacon setup:
+Dva uslova blokiraju podešavanje poziva:
 
-- **The node has no region set.** The screen shows nothing but _Set your radio's region before setting up a beacon._ Set the region on **Settings → LoRa** first.
-- **The node uses custom LoRa settings.** A beacon advertises a modem preset for others to join, so a node with **Use Preset** turned off has no standard preset to offer. In that state **Broadcast a beacon** can be turned off but not on, and the broadcast settings are read-only. Listening for beacons is unaffected.
+- **Čvor nema postavljen region.** Ekran ne prikazuje ništa osim *Postavite region vašeg uređaja pre podešavanja poziva.* Prvo postavite region na **Podešavanja → LoRa**.
+- **Čvor koristi prilagođena LoRa podešavanja.** Poziv oglašava predset modema da bi mu se drugi pridružili, pa čvor sa isključenim **Koristi predset** nema standardni predset da ponudi. U tom stanju **Emituj poziv** može da se isključi, ali ne i uključi, a podešavanja emitovanja su samo za čitanje. Slušanje poziva nije pogođeno.
 
-Received invitations appear as **Mesh invitations** cards on the Discovery screen. Each card shows the sender's message plus the offered channel, region, preset, and signal quality, with these actions:
+Primljene pozivnice pojavljuju se kao kartice **Pozivi mreže** na ekranu Otkrivanje. Svaka kartica prikazuje poruku pošiljaoca, plus ponuđeni kanal, region, predset i kvalitet signala, uz ove radnje:
 
-- **Join** — switch to the offered channel and preset (retunes the node and reboots). When the offer matches your current frequency slot, an **Add channel** action adds it without a reboot.
-- **Discover** — seed a Discovery scan with the offered preset so you can survey that mesh before joining (shown only when the beacon offers a preset).
-- **Dismiss** — ignore the invitation.
+- **Pridruži se** — prelazi na ponuđeni kanal i predset (ponovo podešava čvor i pokreće ga ponovo). Kada ponuda odgovara vašem trenutnom frekvencijskom slotu, radnja **Dodaj kanal** ga dodaje bez ponovnog pokretanja.
+- **Otkrij** — pokreće skeniranje otkrivanja sa ponuđenim predsetom, da biste pregledali tu mrežu pre pridruživanja (prikazuje se samo kad poziv nudi predset).
+- **Odbaci** — ignoriše pozivnicu.
 
-Channels advertised by beacons also show up in the scan setup as **Beacon channels** — select one to include it as a scan target.
+Kanali koje oglašavaju pozivi takođe se pojavljuju u podešavanju skeniranja kao **Kanali poziva** — izaberite jedan da bi bio uključen kao cilj skeniranja.
 
-An invitation to a mesh your node is already on is suppressed: no card, no notification, and no **Beacon channels** entry. A channel counts as one you already have only when both its name and its key match a channel on your node — the same name with a different key is a different mesh, so that invitation still reaches you.
+Pozivnica za mrežu na kojoj je vaš čvor već potiskuje se: nema kartice, nema obaveštenja i nema stavke **Kanali poziva**. Kanal se smatra onim koji već imate samo kad se i njegov naziv i ključ poklapaju sa kanalom na vašem čvoru — isti naziv sa drugim ključem je druga mreža, pa ta pozivnica do vas ipak stiže.
 
-## Manual exploration
+## Ručno istraživanje
 
-The following tools are available at any time from the node list and node detail screens. Use them to investigate specific paths and build a topology picture, alongside or instead of a full scan.
+Sledeće alatke su dostupne u bilo kom trenutku sa spiska čvorova i ekrana detalja čvora. Koristite ih da biste ispitali posebne putanje i napravili sliku topologije, uz skeniranje ili umesto njega.
 
-### Праћење руте
+### Trasiranje putanje
 
-Traceroute reveals the exact path a message takes from your node to any other node on the mesh, which makes it the first tool to reach for when debugging connectivity problems.
+Trasiranje putanje otkriva tačan put koji poruka prelazi od vašeg čvora do bilo kog drugog čvora u mreži, što ga čini prvom alatkom koju treba uzeti kad otklanjate probleme sa povezivanjem.
 
-#### Running a Traceroute
+#### Pokretanje trasiranja putanje
 
-1. Navigate to **Nodes** and tap the node you want to trace.
-2. On the node detail screen, find **Traceroute** in the **Telemetry** section and tap its request button. Once a result arrives, a second button on the same row opens the traceroute log, where each hop is listed with its signal quality.
+1. Idite na **Čvorovi** i dodirnite čvor koji želite da trasirate.
+2. Na ekranu detalja čvora nađite **Trasiranje putanje** u odeljku **Telemetrija** i dodirnite njegovo dugme za zahtev. Kad stigne rezultat, drugo dugme u istom redu otvara dnevnik trasiranja, gde je svaki skok naveden sa kvalitetom signala.
 
-#### Reading the results
+#### Čitanje rezultata
 
-A traceroute result looks like this:
+Rezultat trasiranja putanje izgleda ovako:
 
 ```text
 Route traced toward destination:
@@ -144,79 +144,79 @@ Route traced toward destination:
 ■ Target Node (TGT1)
 ```
 
-Each `⇊` line between two nodes is one relay hop, and the SNR on that line is the quality of that segment alone. The app colors it against your radio's demodulation floor (its preset's, or its spreading factor's on custom LoRa settings), not a fixed number: green above the floor, yellow within 5.5 dB below it, orange within 7.5 dB, and red beyond that. The floor is −7.5 dB on Short Fast and improves 2.5 dB per spreading-factor step, so it is −17.5 dB on Long Fast — the same SNR reads differently on different presets. See [Signal Meter](signal-meter). A request that also gets a reply adds a second block under **Route traced back to us:**.
+Svaki red `⇊` između dva čvora je jedan skok preko releja, a SNR u tom redu je kvalitet samo tog odseka. Aplikacija ga boji prema podlozi za demodulaciju predseta koji se koristi, a ne prema fiksnom broju: zeleno iznad podloge, žuto do 5,5 dB ispod nje, narandžasto do 7,5 dB, a crveno dalje od toga. Podloga je −7,5 dB na Short Fast i poboljšava se za 2,5 dB po koraku faktora širenja, pa je −17,5 dB na Long Fast — isti SNR se na različitim predsetima drugačije čita. Vidite [Merač signala](signal-meter). Zahtev koji dobije i odgovor dodaje drugi blok ispod **Route traced back to us:**.
 
-| What to look for                                            | What it means                                                  |
-| ----------------------------------------------------------- | -------------------------------------------------------------- |
-| All hops show Good SNR (green)           | Healthy path — messages flow reliably                          |
-| One hop shows a poor SNR (orange or red) | Weak link — this relay segment is fragile                      |
-| Many hops (4+)                           | Long path — consider repositioning a node to shorten it        |
-| Different path on retry                                     | Mesh is adapting — multiple routes exist, a sign of redundancy |
+| Šta tražiti | Šta znači |
+|------------------|---------------|
+| Svi skokovi pokazuju dobar SNR (zeleno) | Zdrav put — poruke teku pouzdano |
+| Jedan skok pokazuje loš SNR (narandžasto ili crveno) | Slaba veza — taj odsek releja je krhak |
+| Mnogo skokova (4+) | Dug put — razmislite o pomeranju čvora da bi se skratio |
+| Drugi put pri ponovnom pokušaju | Mreža se prilagođava — postoji više ruta, znak redundanse |
 
-Run traceroute several times over a few minutes, waiting out the 30-second cooldown between requests. If the path changes, your mesh has redundant routes, a sign of a well-connected network. A relay that didn't record itself in the route shows as **Unknown hop**.
+Pokrenite trasiranje putanje nekoliko puta tokom nekoliko minuta, čekajući 10-sekundnu pauzu između zahteva. Ako se put menja, vaša mreža ima redundantne rute, što je znak dobro povezane mreže. Relej koji sebe nije upisao u rut prikazuje se kao **Nepoznat skok**.
 
-#### Troubleshooting with Traceroute
+#### Rešavanje problema sa trasiranjem putanje
 
-- **No Response** — The traceroute got nothing back. The target node may be offline, out of range, or on a different channel. Check that both nodes share at least one channel with the same encryption key.
-- **Rate limited** — Your node refused the request because it sends one traceroute every 30 seconds. The ring on the traceroute button counts down until the next one is allowed.
-- **Traceroute times out** — The path may be too long (exceeds hop limit) or a relay node is congested. Try increasing the hop limit in **Settings → LoRa**.
-- **Cannot show traceroute map because the start or destination node has no position information** — The path was traced, but one end has never shared a position.
-- **Asymmetric paths** — A traceroute from A→B may take a different path than B→A. This is normal — radio propagation isn't always symmetric.
+- **Nema odgovora** — trasiranje putanje nije dobilo ništa nazad. Ciljni čvor možda je van mreže, van dometa ili na drugom kanalu. Proverite da oba čvora dele bar jedan kanal sa istim ključem šifrovanja.
+- **Ograničeno učestalošću** — vaš čvor je odbio zahtev jer šalje jedno trasiranje putanje na svakih 10 sekundi. Prsten na dugmetu za trasiranje putanje odbrojava do sledećeg dozvoljenog.
+- **Trasiranje putanje ističe zbog vremena** — put možda je predug (prelazi ograničenje skokova) ili je relej zagušen. Pokušajte da povećate ograničenje skokova u **Podešavanja → LoRa**.
+- **Mapa trasiranja putanje ne može da se prikaže jer početni ili odredišni čvor nema podatke o položaju** — put je trasiran, ali jedan kraj nikad nije delio položaj.
+- **Asimetrične putanje** — trasiranje putanje od A→B može ići drugim putem nego B→A. To je normalno — širenje radio-talasa nije uvek simetrično.
 
-### Neighbor Info
+### Podaci o susedima
 
-The Neighbor Info module lets each node broadcast a list of the nodes it can **directly hear** (single-hop). When multiple nodes share their neighbor lists, you can piece together a topology map of the entire mesh.
+Modul Neighbor Info omogućava svakom čvoru da emituje spisak čvorova koje može **direktno da čuje** (jedan skok). Kad više čvorova deli svoje liste suseda, možete sastaviti mapu topologije cele mreže.
 
-#### Enabling Neighbor Info
+#### Uključivanje Neighbor Info
 
-1. Navigate to **Settings → Module configuration → Neighbor Info**.
-2. Enable the module.
-3. Set **Update Interval**. The app accepts whatever you type; the firmware enforces its own minimum and resets a value below it.
-4. Turn on **Transmit over LoRa**. Without it, your neighbor list goes only to MQTT and to this app, never over the air.
+1. Idite na **Podešavanja → Konfiguracija modula → Neighbor Info**.
+2. Uključite modul.
+3. Podesite **Interval ažuriranja**. Aplikacija prihvata šta god upisite; firmver sam nametne svoju najmanju vrednost i vraća vrednost ispod nje.
+4. Uključite **Prenosi preko LoRa-e**. Bez toga, vaša lista suseda ide samo na MQTT i u ovu aplikaciju, nikad vazduhom.
 
-Once enabled and transmitting over LoRa, your node periodically broadcasts its neighbor list. Other nodes with Neighbor Info enabled do the same.
+Kad je uključen i prenosi preko LoRa-e, vaš čvor periodično emituje svoju listu suseda. Drugi čvorovi sa uključenim Neighbor Info rade isto.
 
-#### Viewing neighbor data
+#### Pregled podataka o susedima
 
-- Open a node's detail screen and find **Neighbor Info** in the **Telemetry** section. The row appears once the app has received that node's neighbor list, or while the Neighbor Info module is on for your connected node. Its request button asks the node for a fresh list, and appears only while your connected node has the module on, because firmware drops neighbor info on a node that has it off. Its log button opens the node's [Neighbor Info log](node-metrics#neighbor-info).
-- Each neighbor entry shows the node that was directly heard and its signal quality.
-- Combine neighbor data from multiple nodes to understand the full mesh topology.
+- Otvorite ekran detalja čvora i nađite **Neighbor Info** u odeljku **Telemetrija**. Red se pojavljuje kad aplikacija primi listu suseda tog čvora, ili dok je modul Neighbor Info uključen za vaš povezani čvor. Njegovo dugme za zahtev traži od čvora novu listu, i pojavljuje se samo dok vaš povezani čvor ima uključen modul, jer firmver odbacuje podatke o susedima na čvoru koji ga ima isključen. Njegovo dugme za dnevnik otvara [dnevnik Neighbor Info](node-metrics#neighbor-info) čvora.
+- Svaki unos suseda prikazuje čvor koji je direktno čut i kvalitet njegovog signala.
+- Spojite podatke o susedima sa više čvorova da biste razumeli celu topologiju mreže.
 
-> ℹ️ **Note:** Neighbor Info increases airtime usage because every enabled node periodically broadcasts its neighbor list. The firmware doesn't accept an interval shorter than 14400 seconds (4 hours) for this reason; on busy meshes, leave it at the 21600-second default or raise it further.
+> ℹ️ **Napomena:** Neighbor Info povećava korišćenje vremena prenosa, jer svaki uključeni čvor periodično emituje svoju listu suseda. Firmver ne prihvata interval kraći od 14400 sekundi (4 sata) iz tog razloga; na zauzetim mrežama ostavite podrazumevano 21600 sekundi ili ga dodatno povećajte.
 
-### Node list as a discovery tool
+### Spisak čvorova kao alatka za otkrivanje
 
-The node list's filtering and sorting make it a discovery tool of its own.
+Filtriranje i sortiranje spiska čvorova čine ga alatkom za otkrivanje za sebe.
 
-#### Finding new nodes
+#### Nalaženje novih čvorova
 
-- Sort by **Last heard** to see the most recently active nodes at the top.
-- Enable **Include unknown** to see nodes that have appeared on the mesh but haven't sent user info yet — these are often newly powered-on nodes.
+- Sortirajte po **Poslednje čuo** da biste najnovije aktivne čvorove videli na vrhu.
+- Uključite **Uključi nepoznate** da biste videli čvorove koji su se pojavili u mreži, ali još nisu poslali podatke o korisniku — to su često tek uključeni čvorovi.
 
-#### Assessing connectivity
+#### Procena povezivosti
 
-- Sort by **Hops away** to see which nodes are directly reachable (0 hops) versus relayed.
-- Sort by **Distance** to find nearby nodes and verify they're reachable.
-- Use **Exclude MQTT** to focus on nodes reachable over LoRa (not via internet bridge).
+- Sortirajte po **Skokova razdaljine** da biste videli koji su čvorovi direktno dosežni (0 skokova), a koji se prosleđuju.
+- Sortirajte po **Udaljenost** da biste našli obližnje čvorove i proverili da su dosežni.
+- Koristite **Isključi MQTT** da biste se fokusirali na čvorove dosežne preko LoRa-e (a ne preko internet mosta).
 
-#### Infrastructure audit
+#### Revizija infrastrukture
 
-- Disable **Exclude infrastructure** to see Router, Router Late, and Client Base nodes.
-- Check their signal quality and last-heard times to verify your infrastructure nodes are healthy.
+- Isključite **Isključi infrastrukturu** da biste videli čvorove Router, Router Late i Client Base.
+- Proverite njihov kvalitet signala i vremena poslednjeg prijema da biste potvrdili da su infrastrukturni čvorovi ispravni.
 
-See [Nodes](nodes) for full details on filtering and sorting options.
+Vidite [Čvorovi](nodes) za sve detalje o opcijama filtriranja i sortiranja.
 
-## Tips for Mesh exploration
+## Saveti za istraživanje mreže
 
-- **Start with traceroute** — it gives you immediate, actionable information about a specific path.
-- **Enable Neighbor Info on key nodes** — especially routers, to build a picture of the backbone.
-- **Check the map** — node positions on the [Map](map-and-waypoints) combined with signal data help you understand why some links are strong and others are weak.
-- **Compare signal over time** — use the [Signal Meter](signal-meter) guide to interpret SNR and RSSI values correctly.
+- **Počnite sa trasiranjem putanje** — daje vam odmah koristan podatak o posebnom putu.
+- **Uključite Neighbor Info na ključnim čvorovima** — naročito na ruterima, da biste sastavili sliku magistrale.
+- **Proverite mapu** — položaji čvorova na [mapi](map-and-waypoints) zajedno sa podacima o signalu pomažu vam da razumete zašto su neke veze jake, a druge slabe.
+- **Upoređujte signal tokom vremena** — koristite vodič [Merač signala](signal-meter) da biste pravilno tumačili vrednosti SNR i RSSI.
 
-## Related Topics
+## Povezane teme
 
-- [Nodes](nodes) — the node list these scans populate
-- [Map & Waypoints](map-and-waypoints) — see discovered nodes geographically
-- [Signal Meter](signal-meter) — interpret the SNR and RSSI a scan reports
-- [Settings — Modules & Admin](settings-module-admin) — configure the Mesh Beacon and Neighbor Info modules
-- [Messages & Channels](messages-and-channels) — join a mesh you found and start talking
+- [Čvorovi](nodes) — spisak čvorova koji popunjavaju ova skeniranja
+- [Mapa i tačke](map-and-waypoints) — vidite otkrivene čvorove geografski
+- [Merač signala](signal-meter) — tumačite SNR i RSSI koje skeniranje prikazuje
+- [Podešavanja — Moduli i administracija](settings-module-admin) — podešavanje modula Mesh Beacon i Neighbor Info
+- [Poruke i kanali](messages-and-channels) — pridružite se mreži koju ste našli i počnite da komunicirate

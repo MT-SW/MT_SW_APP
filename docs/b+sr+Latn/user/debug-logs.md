@@ -1,9 +1,9 @@
 ---
-title: Дебаг логови
-parent: User Guide
+title: Dnevnici grešaka
+parent: Uputstvo za korisnika
 nav_order: 22
-last_updated: 2026-11-15
-description: View and export the app's own debug logs from inside the app, and attach a capture to a GitHub issue to help diagnose bugs — no adb required.
+last_updated: 2026-11-16
+description: View and export the app's own debug logs from inside the app, and attach a capture to a bug report to help diagnose bugs — no adb required.
 aliases:
   - debug-logs
   - logcat
@@ -11,68 +11,69 @@ aliases:
   - bug-report
 ---
 
-# Дебаг логови
+# Dnevnici grešaka
 
-When something misbehaves, the app's debug logs are the single most useful thing you can attach to a bug report. MT_SW can capture them **for you, from inside the app** — you don't need `adb` or any desktop tooling to collect them.
+Kada nešto ne radi kako treba, dnevnici grešaka aplikacije su najkorisnija stvar koju možete priložiti uz izveštaj o grešci. MT_SW ih može **prikupiti za vas, iznutra aplikacije** — ne treba vam `adb` niti bilo kakva alatka za računar da ih prikupite.
 
-Open the **Debug Panel** from **Settings → Advanced → Debug Panel**.
+Otvorite **Panel za otklanjanje grešaka** iz **Podešavanja → Napredno → Panel za otklanjanje grešaka**.
 
-If you're filing an issue, export your logs (see [Exporting](#exporting)) and attach the `.txt` file to your report on the [Meshtastic-Android issue tracker](https://github.com/meshtastic/Meshtastic-Android/issues). A log capture that covers the moment the problem happened turns "it doesn't work" into something a developer can actually track down.
+Ako prijavljujete problem, izvezite svoje dnevnike (vidite [Izvoz](#exporting)) i priložite `.txt` datoteku uz izveštaj: greške MT_SW-a prijavljujte preko **Podešavanja → Prijavi grešku ili ideju** (naš Discord, grupe i mesh); samo kada se greška javlja i u originalnoj aplikaciji možete je prijaviti na [spisku problema Meshtastic-Android](https://github.com/meshtastic/Meshtastic-Android/issues). Snimak dnevnika koji obuhvata trenutak kada je problem nastao pretvara „ne radi“ u nešto što programer stvarno može da prati.
 
-## The two tabs
+## Dve kartice
 
-The Debug Panel has three tabs:
+Panel za otklanjanje grešaka ima četiri kartice (**Dnevnici uređaja** je dodatak MT_SW-a):
 
-- **Packets** — the decoded mesh traffic your node has sent and received (protocol-level messages). Useful for diagnosing mesh and routing behavior.
-- **App logs** — the app's own diagnostic log (Android _logcat_), including warnings, errors, and stack traces from the app itself. This is usually what a bug report needs.
-- **Mirror** — a live view of the connected node's screen with remote controls; see [Mirror](#mirror).
+- **Paketi** — dekodovani saobraćaj mreže koji je vaš čvor poslao i primio (poruke na nivou protokola). Korisno za otklanjanje grešaka u ponašanju mreže i rutiranja.
+- **Dnevnici aplikacije** — sopstveni dijagnostički dnevnik aplikacije (Android *logcat*), uključujući upozorenja, greške i tragove steka iz same aplikacije. Obično je to ono što izveštaju o grešci treba.
+- **Dnevnici uređaja** — dnevnici uživo koje šalje sam uređaj (isto kao na njegovom serial portu), sa pretragom, bojama nivoa i izvozom. Prvo uključite „Dnevnici za otklanjanje grešaka“ u podešavanjima bezbednosti uređaja. Preko Bluetooth-a radi sa bilo kojim firmverom; preko Wi-Fi-ja i USB-a samo sa MT_SW firmverom.
+- **Ogledalo** — prikaz uživo ekrana povezanog čvora sa daljinskim kontrolama; vidite [Ogledalo](#mirror).
 
-The **Packets** and **App logs** tabs each have their own **export** button and produce their own file, so you can grab whichever is relevant — or both.
+Kartice **Paketi** i **Dnevnici aplikacije** imaju svaki svoje dugme **izvezi** i prave sopstvenu datoteku, pa možete uzeti ono što vam treba — ili oboje.
 
-## Viewing packets
+## Pregled paketa
 
-The **Packets** tab lists each logged packet; tap one to expand it, including its decoded payload where there is one.
+Kartica **Paketi** nabraja svaki zabeležen paket; dodirnite jedan da ga proširite, uključujući njegov dekodovani sadržaj gde ga ima.
 
-- **Search** — type in **Search in logs…** to highlight matches, and step between them with the arrows.
-- **Filters** — add your own text filters, or pick from **Preset Filters**: your own node ID, the broadcast address `!ffffffff`, `decoded`, today's date, and each port name. The match toggle switches between matching any filter and matching all of them.
-- **Settings** — the gear icon shows **Store mesh logs**, which turns writing packets to the log on or off, and **MeshLog retention period**, from one hour to a year, or **Never delete logs**.
-- **Clear Logs** — the delete icon removes every stored packet, after you confirm.
+- **Pretraga** — ukucajte u **Pretraži u dnevnicima…** da označite poklapanja, a između njih se krećete strelicama.
+- **Filtri** — dodajte svoje tekstualne filtere, ili izaberite iz **Unapred podešenih filtera**: svoj ID čvora, adresu za emitovanje `!ffffffff`, `decoded`, današnji datum i svaki naziv porta. Prekidač poklapanja prebacuje između poklapanja sa bilo kojim filterom i poklapanja sa svima.
+- **Podešavanja** — ikonica zupčanika prikazuje **Čuvaj dnevnike mreže**, što uključuje ili isključuje upis paketa u dnevnik, i **Period čuvanja MeshLog-a**, od jednog sata do godinu dana, ili **Nikad ne briši dnevnike**.
+- **Obriši dnevnike** — ikonica za brisanje uklanja sve sačuvane pakete, nakon potvrde.
 
-## Viewing app logs
+## Pregled dnevnika aplikacije
 
-The **App logs** tab shows the most recent log lines from **this app only** — never other apps on your phone.
+Kartica **Dnevnici aplikacije** prikazuje najnovije redove dnevnika **samo ove aplikacije** — nikad druge aplikacije na vašem telefonu.
 
-- **Search** — type in the search box to filter to matching lines.
-- **Level filter** — the **V / D / I / W / E** chips toggle Verbose, Debug, Info, Warn, and Error lines. Tap a level to hide it; tap again to bring it back. Fatal lines are always shown.
-- **Refresh** — the refresh icon re-reads the latest logs.
+- **Pretraga** — ukucajte u polje za pretragu da filtrirate na odgovarajuće redove.
+- **Filter nivoa** — čipovi **V / D / I / W / E** uključuju ili isključuju redove Verbose, Debug, Info, Warn i Error. Dodirnite nivo da ga sakrijete; još jednom da ga vratite. Redovi Fatal se uvek prikazuju.
+- **Osveži** — ikonica za osvežavanje ponovo čita najnovije dnevnike.
 
-Error and warning lines are tinted so problems stand out.
+Redovi grešaka i upozorenja su obojeni da se problemi vide.
 
-## Mirror
+## Ogledalo
 
-The **Mirror** tab shows the screen of the connected node. It reads **Not connected to a device.** with no connection, and **Screen mirroring needs newer firmware** when the node does not report a display; the D-pad still sends keys in that case.
+Kartica **Ogledalo** prikazuje ekran povezanog čvora. Piše **Nije povezano sa uređajem.** kada veza ne postoji, a **Ogledanje ekrana zahteva noviji firmver** kada čvor ne javlja ekran; D-pad u tom slučaju i dalje šalje tastere.
 
-- **Mirror off / Mirroring** — the switch streams the screen continuously, and **Refresh** fetches one frame. On an e-ink display prefer **Refresh**, since the screen updates slowly.
-- **D-pad** — arrow keys, **OK**, and **Back** press the node's buttons.
-- **Keyboard** — the **Keyboard** chip captures keys: arrows navigate, Enter is OK, Esc is back, and typed text reaches the node. On a node without a touch panel, tapping the mirrored screen toggles it too. On a touch-capable node, a tap or touch & hold on the image sends a touch, and a swipe sends one direction.
+- **Ogledalo isključeno / Ogleda se** — prekidač stalno prenosi ekran, a **Osveži** preuzima jedan kadar. Na e-ink ekranu je bolje koristiti **Osveži**, jer se ekran sporije ažurira.
+- **D-pad** — strelice, **OK** i **Nazad** pritiskaju dugmad čvora.
+- **Tastatura** — čip **Tastatura** hvata tastere: strelice se kreću, Enter je OK, Esc je nazad, a ukucani tekst stiže do čvora. Na čvoru bez dodirnog panela, dodir ogledanog ekrana takođe ga uključuje ili isključuje. Na čvoru sa dodirom, dodir ili dodir i zadržavanje slike šalje dodir, a prevlačenje šalje jedan pravac.
 
-Mirroring stops when you leave the tab, and the controls are off on a managed node.
+Ogledanje prestaje kada napustite karticu, a kontrole su isključene na upravljanom čvoru.
 
-Mirroring needs firmware newer than 2.8.2 on a node running BaseUI. InkHUD nodes can't be mirrored, and Meshtastic UI (MUI) nodes only on firmware built with MUI mirroring, which no release enables, and only on boards that can also run BaseUI. An MUI node streams to one connection at a time, so a second app gets no picture until the first stops.
+Ogledanje zahteva firmver noviji od 2.8.2 na čvoru koji radi sa BaseUI. Čvorovi sa InkHUD-om ne mogu da se ogledaju, a čvorovi Meshtastic UI (MUI) samo sa firmverom napravljenim sa MUI ogledanjem, koje nijedno izdanje ne uključuje, i samo na pločama koje mogu da rade i sa BaseUI-jem. MUI čvor prenosi jednoj vezi u jednom trenutku, pa druga aplikacija ne dobija sliku dok prva ne prestane.
 
-## Exporting
+## Izvoz
 
-Tap the **download** icon to save the current logs to a file. The app first shows a warning about what the file contains — confirm it, then choose where the file goes through the system file picker. The file is named with a timestamp (for example `meshtastic_logcat_20260701_143312.txt`) so repeated exports never overwrite each other. The same warning guards the **Packets** tab export.
+Dodirnite ikonicu **preuzimanja** da sačuvate tekuće dnevnike u datoteku. Aplikacija prvo prikazuje upozorenje o tome šta datoteka sadrži — potvrdite ga, pa izaberite gde datoteka ide preko sistemskog birača datoteka. Datoteka nosi naziv s vremenskom oznakom (na primer `meshtastic_logcat_20260701_143312.txt`), pa se ponovni izvozi nikad ne prepisuju. Isto upozorenje štiti i izvoz sa kartice **Paketi**. Posle upozorenja aplikacija pita za format: tekst ili JSON (isti podaci, bez ključeva i lozinki, u strukturisanom obliku), za dnevnike paketa, dnevnike uređaja i logcat.
 
-Attach that file to your GitHub issue.
+Priložite tu datoteku uz izveštaj (vidite gore gde se šalje).
 
-> 🔒 **Privacy:** Exports automatically **redact** private keys, admin keys, session passkeys, and channel PSKs, and suppress raw packet bytes. Everything else stays — the file can contain your message text, precise locations, and node details. Read it before sharing it publicly, and share privately if you have any doubt.
+> 🔒 **Privatnost:** Izvozi automatski **uklanjaju** privatne ključeve, ključeve administratora, sesijske pristupne kodove i PSK-ove kanala, i potiskuju sirove bajtove paketa. Sve ostalo ostaje — datoteka može da sadrži tekst vaših poruka, tačne lokacije i podatke o čvorovima. Pročitajte je pre javnog deljenja, a ako sumnjate, deležite je privatno.
 
-## Desktop
+## Računar
 
-The desktop app has no system logcat, so the **App logs** tab shows the app's own captured log output instead. Search, filtering, and export work the same way. Release builds capture Info, Warn, and Error lines; Verbose and Debug lines appear only in development builds.
+Aplikacija za računar nema sistemski logcat, pa kartica **Dnevnici aplikacije** umesto toga prikazuje sopstveni snimljeni dnevnički izlaz aplikacije. Pretraga, filtriranje i izvoz rade na isti način. Izdanja snimaju redove Info, Warn i Error; redovi Verbose i Debug se pojavljuju samo u razvojnim verzijama.
 
-## Related Topics
+## Povezane teme
 
-- [Help & In-App Docs](help-and-docs) — reading this documentation offline inside the app
-- [Connections](connections) — if the problem is getting connected to your node in the first place
+- [Pomoć i dokumentacija u aplikaciji](help-and-docs) — čitanje ove dokumentacije van mreže u aplikaciji
+- [Povezivanje](connections) — ako je problem već u povezivanju sa vašim čvorom

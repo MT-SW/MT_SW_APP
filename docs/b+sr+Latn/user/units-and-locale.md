@@ -1,6 +1,6 @@
 ---
-title: Units, Measurement & Locale
-parent: User Guide
+title: Jedinice, mere i lokalitet
+parent: Uputstvo za korisnika
 nav_order: 16
 last_updated: 2026-10-21
 description: How the app formats temperature, distance, speed, and other measurements based on your device locale.
@@ -12,155 +12,152 @@ aliases:
   - imperial
 ---
 
-# Units, Measurement & Locale
+# Jedinice, mere i lokalitet
 
-The MT_SW app automatically displays temperatures, distances, speeds, and times in the units your device is configured to use. If your device's settings can't express the units you want, an in-app **Units** setting overrides them.
+Aplikacija MT_SW automatski prikazuje temperature, rastojanja, brzine i vreme u jedinicama koje je vaš uređaj podešen da koristi. Ako podešavanja vašeg uređaja ne mogu da izraze jedinice koje želite, podešavanje **Jedinice** u aplikaciji ih prepisuje.
 
-## How It Works
+## Kako radi
 
-MT_SW nodes always transmit data in **metric units** (meters, °C, m/s, hPa, etc.). When the app receives this data, it converts and displays values in whatever unit system your device's locale specifies.
+Čvorovi mreže uvek šalju podatke u **metričkim jedinicama** (metri, °C, m/s, hPa itd.). Kada aplikacija primi te podatke, pretvara ih i prikazuje vrednosti u sistemu jedinica koji određuje lokalitet vašeg uređaja.
 
-On Android, your measurement preferences are determined by your system **Language & Region** settings. On Desktop (JVM), the app uses the JVM's default `Locale`.
+Na Android-u, vaša podešavanja mera određuju sistemska podešavanja **Jezik i region**. Na računaru (JVM) aplikacija koristi podrazumevani `Locale` JVM-a.
 
-Units follow your device's **region**, not the display language. Plain languages — like **English** in the app's own Language setting or Android's per-app language — keep the region your device is set to. A choice that names a region of its own, like **English (Canada)**, overrides it and brings that region's units with it. On Android 16+, the system-wide **Measurement system** preference overrides the region for distance, speed, and the other measurements — but not for temperature, which keeps following the region.
+Jedinice prate **region** vašeg uređaja, a ne jezik prikaza. Obični jezici — kao **engleski** u podešavanju jezika same aplikacije ili u Android-ovom jeziku po aplikaciji — zadržavaju region koji je podešen na uređaju. Izbor koji imenuje sopstveni region, kao **engleski (Kanada)**, ga prepisuje i donosi jedinice tog regiona. Na Android-u 16+, sistemsko podešavanje **Sistem mera** prepisuje region za rastojanje, brzinu i ostale mere — ali ne za temperaturu, koja i dalje prati region.
 
-> 💡 **Tip:** By default there is nothing to configure — change your system measurement preferences and every screen in MT_SW updates automatically. If your device offers no working region or measurement setting (some manufacturer builds don't), set **Settings → Units** in the app instead.
+> 💡 **Savet:** Podrazumevano nema šta da se podešava — promenite sistemska podešavanja mera i svaki ekran u MT_SW se sam ažurira. Ako vaš uređaj ne nudi ispravno podešavanje regiona ili mera (neke verzije proizvođača to nemaju), podesite **Podešavanja → Jedinice** u aplikaciji.
 
-## The node's own screen is separate
+## Ekran samog čvora je poseban
 
-**Settings → Device configuration → Display → Display Units** configures the screen on the node, not the app. The **12 Hour Clock** setting does too, and both apply to the node's display only. Temperature on that screen has its own setting, **Display Fahrenheit**, on the node's Telemetry module. See the [Telemetry module reference](https://meshtastic.org/docs/configuration/module/telemetry#display-fahrenheit) on meshtastic.org.
+**Podešavanja → Konfiguracija uređaja → Prikaz → Jedinice prikaza** podešava ekran na čvoru, a ne aplikaciju. **Sat od 12 sati** radi isto, i oba važe samo za prikaz na čvoru. Temperatura na tom ekranu ima svoje podešavanje, **Prikaz u Farenhajtu**, u modulu Telemetrija čvora. Vidite [referencu modula Telemetrija](https://meshtastic.org/docs/configuration/module/telemetry#display-fahrenheit) na meshtastic.org.
 
-If your node list shows miles while the node's screen shows kilometers, this is why: the two are set in different places. Changing the node's setting never alters what the app displays. See the [Display Config](https://meshtastic.org/docs/configuration/radio/display) guide on meshtastic.org for the device-side options.
+Ako spisak čvorova u aplikaciji prikazuje milje, a ekran čvora prikazuje kilometre, razlog je u tome što se dva podešavaju na različitim mestima. Promena podešavanja čvora nikad ne menja ono što aplikacija prikazuje. Vidite vodič [Konfiguracija prikaza](https://meshtastic.org/docs/configuration/radio/display) na meshtastic.org za opcije na strani uređaja.
 
-## Температура
+## Temperatura
 
-Temperature values from environment sensors are transmitted as **°C** and displayed based on your device's temperature unit preference.
+Vrednosti temperature sa senzora okoline šalju se kao **°C** i prikazuju se prema podešavanju temperaturne jedinice vašeg uređaja.
 
-![Environment metrics with temperature](../../assets/screenshots/nodes_environment_metrics.png)
+![Metrike okoline sa temperaturom](../../assets/screenshots/nodes_environment_metrics.png)
 
-| Your Setting | You See |
-| ------------ | ------- |
-| Celsius      | 22°C    |
-| Fahrenheit   | 72°F    |
+| Vaše podešavanje | Vidite |
+|---|---|
+| Celzijus | 22°C |
+| Farenhajt | 72°F |
 
-This affects all temperature displays throughout the app: node environment telemetry, soil temperature, dew point, and telemetry chart axes.
+Ovo utiče na sve prikaze temperature u aplikaciji: telemetriju okoline čvora, temperaturu zemljišta, tačku rose i ose grafikona telemetrije.
 
-Temperature follows your locale's **temperature preference**, independent of the distance system. Locales that mix systems work correctly — a UK phone shows miles for distance but **°C** for temperature. On Android 14+, the **Temperature** regional preference (Settings → System → Languages → Regional preferences) overrides the locale default.
+Temperatura prati **podešavanje temperature** vašeg lokaliteta, nezavisno od sistema rastojanja. Lokaliteti koji mešaju sisteme rade ispravno — telefon iz Velike Britanije prikazuje milje za rastojanje, ali **°C** za temperaturu. Na Android-u 14+, regionalno podešavanje **Temperatura** (Podešavanja → Sistem → Jezici → Regionalna podešavanja) prepisuje podrazumevano za lokalitet.
 
-## Distance & Altitude
+## Rastojanje i nadmorska visina
 
-Distances between nodes and GPS altitudes are transmitted as **meters** and automatically scaled and converted.
+Rastojanja između čvorova i GPS visine šalju se kao **metri** i automatski se skaliraju i pretvaraju.
 
-![Distance info display](../../assets/screenshots/nodes_distance_info.png)
+![Prikaz informacija o rastojanju](../../assets/screenshots/nodes_distance_info.png)
 
-| Your Setting                     | Small Distance | Large Distance         | Висина   |
-| -------------------------------- | -------------- | ---------------------- | -------- |
-| Метрика                          | 350 m          | 2.5 km | 1,200 m  |
-| Imperial (US) | 1,148 ft       | 1.6 mi | 3,937 ft |
+| Vaše podešavanje | Malo rastojanje | Veliko rastojanje | Nadmorska visina |
+|---|---|---|---|
+| Metričke | 350 m | 2,5 km | 1.200 m |
+| Imperijalne (SAD) | 1.148 ft | 1,6 mi | 3.937 ft |
 
-The app uses natural scaling — short distances stay in meters or feet, while longer distances switch to kilometers or miles automatically.
+Aplikacija koristi prirodno skaliranje — kratka rastojanja ostaju u metrima ili stopama, a duža automatski prelaze na kilometre ili milje.
 
-### Where these appear
+### Gde se ovo pojavljuje
 
-- **Node list** — distance and bearing to each node
-- **Node detail** — altitude, distance from your position
-- **Map** — waypoint distances, traceroute hop distances
-- **Compass** — distance to selected node
+- **Spisak čvorova** — rastojanje i smer do svakog čvora
+- **Detalji čvora** — nadmorska visina, rastojanje od vašeg položaja
+- **Mapa** — rastojanja do tačaka, rastojanja skokova pri trasiranju putanje
+- **Kompas** — rastojanje do izabranog čvora
 
-## Брзина
+## Brzina
 
-GPS ground speed is displayed in your locale's preferred speed unit.
+Brzina GPS-a po zemlji prikazuje se u brzinskoj jedinici koju lokalitet preferira.
 
-| Your Setting                     | You See |
-| -------------------------------- | ------- |
-| Метрика                          | 12 km/h |
-| Imperial (US) | 7 mph   |
+| Vaše podešavanje | Vidite |
+|---|---|
+| Metričke | 12 km/h |
+| Imperijalne (SAD) | 7 mph |
 
-## Wind
+## Vetar
 
-Wind speed, gust and lull are transmitted by the sensor as **m/s** and converted for display — the app shows the unit weather forecasts use in your region, not the raw sensor unit.
+Brzina vetra, nalet i zatišje šalju se sa senzora kao **m/s** i pretvaraju se za prikaz — aplikacija pokazuje jedinicu koju vremenske prognoze koriste u vašem regionu, a ne sirovu jedinicu senzora.
 
-| Your Setting                     | You See                   |
-| -------------------------------- | ------------------------- |
-| Метрика                          | 18.0 km/h |
-| Imperial (US) | 11.2 mph  |
+| Vaše podešavanje | Vidite |
+|---|---|
+| Metričke | 18,0 km/h |
+| Imperijalne (SAD) | 11,2 mph |
 
-All three read in the same unit wherever they appear: the Node Detail environment section, the Environment Telemetry log, and the charts.
+Sve tri se čitaju u istoj jedinici gde god se pojave: u odeljku okoline na detaljima čvora, u dnevniku telemetrije okoline i na grafikonima.
 
-## Weight
+## Težina
 
-Readings from a connected scale are transmitted in **kg** and converted for display.
+Očitavanja sa povezane vage šalju se u **kg** i pretvaraju se za prikaz.
 
-| Your Setting                     | You See                 |
-| -------------------------------- | ----------------------- |
-| Метрика                          | 1.50 kg |
-| Imperial (US) | 3.31 lb |
+| Vaše podešavanje | Vidite |
+|---|---|
+| Metričke | 1,50 kg |
+| Imperijalne (SAD) | 3,31 lb |
 
-## Rainfall
+## Padavine
 
-Rainfall measurements (1-hour and 24-hour totals) are transmitted as **mm** and converted for display.
+Merenja padavina (zbirovi za 1 sat i 24 sata) šalju se kao **mm** i pretvaraju se za prikaz.
 
-| Your Setting                     | You See                 |
-| -------------------------------- | ----------------------- |
-| Метрика                          | 12.0 mm |
-| Imperial (US) | 0.47 in |
+| Vaše podešavanje | Vidite |
+|---|---|
+| Metričke | 12,0 mm |
+| Imperijalne (SAD) | 0,47 in |
 
-## Units That Never Change
+## Jedinice koje se nikad ne menjaju
 
-Some units are international standards and are displayed the same way regardless of your locale:
+Neke jedinice su međunarodni standardi i prikazuju se jednako bez obzira na lokalitet:
 
-| Measurement                      | Unit                                                                                | Why                                                                                           |
-| -------------------------------- | ----------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
-| Barometric pressure              | hPa                                                                                 | International meteorological standard                                                         |
-| Heading / bearing                | ° (degrees)                                                      | Universal navigation convention                                                               |
-| Radiation                        | µR/h                                                                                | Standard dosimetry unit                                                                       |
-| GPS coordinates                  | decimal degrees                                                                     | Universal geographic standard                                                                 |
-| Humidity, battery, soil moisture | %                                                                                   | Universal                                                                                     |
-| Data sizes and transfer rates    | B, kB, MB, GB (decimal: 1 MB is 1,000,000 bytes) | Matches the storage figures Android shows; the number itself follows your locale's formatting |
+| Mera | Jedinica | Zašto |
+|---|---|---|
+| Atmosferski pritisak | hPa | Međunarodni meteorološki standard |
+| Smer / pravac | ° (stepeni) | Opšta navigacijska konvencija |
+| Zračenje | µR/h | Standardna jedinica dozimetrije |
+| GPS koordinate | decimalni stepeni | Opšti geografski standard |
+| Vlažnost, baterija, vlažnost zemljišta | % | Opšta |
+| Veličine podataka i brzine prenosa | B, kB, MB, GB (dekadno: 1 MB je 1.000.000 bajtova) | Odgovara količinama memorije koje prikazuje Android; sam broj prati formatiranje lokaliteta |
 
-## Date & Time
+## Datum i vreme
 
-All timestamps throughout the app — last heard, message times, telemetry logs, chart axes — follow your device's date and time preferences.
+Svi vremenski žigovi u aplikaciji — poslednji prijem, vremena poruka, dnevnici telemetrije, ose grafikona — prate podešavanja datuma i vremena vašeg uređaja.
 
-| Setting          | What It Controls | Example                                          |
-| ---------------- | ---------------- | ------------------------------------------------ |
-| **24-Hour Time** | Clock format     | 14:30 vs 2:30 PM |
-| **Date Format**  | Date ordering    | 09/05/2026 vs 05/09/2026                         |
+| Podešavanje | Šta kontroliše | Primer |
+|---|---|---|
+| **24-časovno vreme** | Format sata | 14:30 naspram 2:30 PM |
+| **Format datuma** | Redosled datuma | 09/05/2026 naspram 05/09/2026 |
 
-The app also uses **relative time** where it makes sense — for example, "5 min ago" or "2 hours ago" in the node list — which is automatically localized into your device language.
+Aplikacija takođe koristi **relativno vreme** gde ima smisla — na primer „pre 5 min." ili „pre 2 sata" na spisku čvorova — što se automatski prilagođava jeziku vašeg uređaja.
 
-## Changing Your Measurement System
+## Promena sistema mera
 
-By default the app follows your device, and your measurement system (metric vs imperial) is tied to your region setting:
+Podrazumevano aplikacija prati vaš uređaj, a sistem mera (metrički ili imperijalni) vezan je za podešavanje regiona:
 
-1. Open **Android Settings → System → Language & Region**
-2. Change your **Region**
-3. Return to MT_SW — values update immediately
+1. Otvorite **Android podešavanja → Sistem → Jezik i region**
+2. Promenite **Region**
+3. Vratite se u MT_SW — vrednosti se odmah ažuriraju
 
-On Android 16+, the system-wide **Measurement system** preference overrides the region for distance, speed, and the other measurements — but not for temperature. Temperature is resolved separately, and on Android 14+ you override it on its own under **Regional preferences → Temperature**.
+Na Android-u 16+, sistemsko podešavanje **Sistem mera** prepisuje region za rastojanje, brzinu i ostale mere — ali ne za temperaturu. Temperatura se razrešava posebno, a na Android-u 14+ je prepisujete sami pod **Regionalna podešavanja → Temperatura**.
 
-Not every English region is fully metric. **English (United Kingdom)** uses miles and feet for distance, so the node list shows miles and altitude in feet. For metric distances, set the app's **Units** setting to Metric (see [Overriding the Units in the App](#overriding-the-units-in-the-app)), or choose a fully metric region such as English (Canada), English (Ireland), or English (New Zealand).
+Nije svaki engleski region u potpunosti metričan. **Engleski (Ujedinjeno Kraljevstvo)** koristi milje i stope za rastojanje, pa spisak čvorova prikazuje milje, a nadmorsku visinu u stopama. Za metrička rastojanja podesite u aplikaciji **Jedinice** na Metričke (vidite [Prepisivanje jedinica u aplikaciji](#overriding-the-units-in-the-app)), ili izaberite potpuno metrički region kao engleski (Kanada), engleski (Irska) ili engleski (Novi Zeland).
 
-Some phones do not offer the **Regional preferences** menu at all and list only English (United States). On those devices, use the app's **Units** setting (see [Overriding the Units in the App](#overriding-the-units-in-the-app)).
+Neki telefoni uopšte ne nude meni **Regionalna podešavanja** i navode samo engleski (Sjedinjene Države). Na tim uređajima koristite podešavanje **Jedinice** u aplikaciji (vidite [Prepisivanje jedinica u aplikaciji](#overriding-the-units-in-the-app)).
 
-### Overriding the units in the app
+### Prepisivanje jedinica u aplikaciji
 
-Not every device can express every preference — some manufacturer builds ship no regional preferences at all, some
-offer only one English variant, and UK regions are imperial for distance even if you'd rather read altitude in
-meters. For those cases the app has its own switch:
+Ne može svaki uređaj da izrazi svaku preferenciju — neke verzije proizvođača uopšte nemaju regionalna podešavanja, neke nude samo jednu englesku varijantu, a regioni Velike Britanije su imperijalni za rastojanje čak i ako biste radije nadmorsku visinu čitali u metrima. Za te slučajeve aplikacija ima sopstveni prekidač:
 
-1. In MT_SW, open **Settings → Units**
-2. Choose **System default**, **Metric**, or **Imperial**
-3. Every screen updates immediately — no restart needed
+1. U MT_SW otvorite **Podešavanja → Jedinice**
+2. Izaberite **Podrazumevano iz sistema**, **Metričke** ili **Imperijalne**
+3. Svaki ekran se odmah ažurira — nije potrebno ponovno pokretanje
 
-**System default** follows your phone's or computer's region and measurement settings. Forcing **Metric** or **Imperial** applies to
-everything, temperature included (metric → °C, imperial → °F), even where the system's own regional preferences say
-otherwise. The setting exists on Android and Desktop alike.
+**Podrazumevano iz sistema** prati podešavanja regiona i mera vašeg telefona ili računara. Prinudno **Metričke** ili **Imperijalne** primenjuje se na
+sve, uključujući temperaturu (metričke → °C, imperijalne → °F), čak i tamo gde sistemska regionalna podešavanja kažu drugačije. Podešavanje postoji i na Android-u i na računaru.
 
-## Related Topics
+## Povezane teme
 
-- [Node Metrics](node-metrics) — where temperature, distance, and sensor values are displayed
-- [Telemetry & Sensors](telemetry-and-sensors) — the sensors that produce these measurements
-- [Measurement & Formatting](../developer/measurement) — developer reference for the formatting utilities
-- [Settings — Radio & User](settings-radio-user) — the Display config that sets units on the node's own screen
-- [Display Config](https://meshtastic.org/docs/configuration/radio/display) — units, clock, and compass settings for the node's own screen, on meshtastic.org
+- [Metrike čvora](node-metrics) — gde se prikazuju temperatura, rastojanje i vrednosti senzora
+- [Telemetrija i senzori](telemetry-and-sensors) — senzori koji daju ova merenja
+- [Merenje i formatiranje](../developer/measurement) — referenca za programere o alatkama za formatiranje
+- [Podešavanja — Uređaj i korisnik](settings-radio-user) — konfiguracija prikaza koja postavlja jedinice na ekranu samog čvora
+- [Konfiguracija prikaza](https://meshtastic.org/docs/configuration/radio/display) — jedinice, sat i podešavanja kompasa za ekran samog čvora, na meshtastic.org
