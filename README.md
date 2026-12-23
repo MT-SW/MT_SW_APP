@@ -87,6 +87,7 @@ Oryginalna aplikacja Meshtastic-Android nie ma wersji na iOS. Ten fork ma własn
 - **Pasek przewijania na desktopie jak w Windowsie** — widoczny tor, kliknięcie w tor przewija w to miejsce, a suwak ma stały rozmiar zależny od ilości treści i tylko się przesuwa.
 - **Wgrywanie firmware: własne pliki i nieznane urządzenia** — własny plik (np. OTA) można wgrać także na urządzenie spoza listy sprzętu, z wyraźnymi ostrzeżeniami o ryzyku; odzyskiwanie urządzenia zablokowanego w trybie DFU działa także po wgraniu własnego pliku.
 - **Płynne przewijanie i powiększanie mapy z dużą liczbą węzłów** — mapa przestała co chwilę przebudowywać dane i warstwy: z danych węzłów na mapie usunięto pola „ostatnio słyszany” i „online” (zmieniały się ciągle i wymuszały odświeżenie wszystkich węzłów, a lista węzłów i tak je pokazuje), węzły są ponownie przekazywane do mapy dopiero gdy zmieni się to, co faktycznie na niej widać (pozycja, nazwa, ikona), animacja pulsowania obejmuje tylko widoczne węzły i odświeża się w 15 krokach zamiast ciągle, obszar „widocznych węzłów” nie jest przeliczany przy każdym drobnym ruchu, a obrazki plakietek są zapamiętywane zamiast rysowane od nowa. Efekt potwierdzony na telefonie (Snapdragon 8 Gen 3): koniec zacinania przy doczytywaniu mapy.
+- **Płynne animacje w całej aplikacji** — ekrany, karty, rozwijane części, paski, banery i przełączniki poruszają się łagodnie, w jednym tempie; styl i szybkość (aż do wyłączenia) wybierasz w Ustawienia → Wygląd.
 
 ### Zdalne kontakty, ulubione i ignorowanie: nasze rozwiązanie i oryginał
 
@@ -417,6 +418,7 @@ The original Meshtastic-Android app has no iOS version. This fork has its own ap
 - **Windows-like scrollbar on desktop** — visible track, clicking the track scrolls to that spot, and the thumb keeps one size based on the amount of content and only moves.
 - **Firmware update: own files and unknown devices** — an own file (e.g. OTA) can also be flashed to a device missing from the hardware list, with clear risk warnings; recovering a device stuck in DFU mode also works after flashing an own file.
 - **Smooth panning and zooming with many nodes** — the map no longer keeps rebuilding its data and layers: the "last heard" and "online" fields were removed from the node data sent to the map (they changed constantly, forcing every node to refresh, and the node list shows them anyway); nodes are handed to the map again only when something actually visible changes (position, name, icon); the pulse animation covers visible nodes only and runs in 15 steps; the "visible nodes" area is not recalculated on every small movement; and chip images are cached instead of redrawn. Confirmed on a phone (Snapdragon 8 Gen 3): no more stutter while the map loads.
+- **Smooth animations across the app** — screens, cards, expanding parts, bars, banners and switches move gently at one pace; the style and speed (or none at all) are chosen in Settings → Look.
 
 ### Remote contacts, favorites and ignoring: our solution and the original
 

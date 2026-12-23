@@ -145,7 +145,9 @@ fun DocsPageRouteScreen(
                                 TranslationSource.BUNDLED -> Res.string.doc_community_translated
                                 TranslationSource.UNTRANSLATED -> null
                             }
-                        ExpandMotion(value = translationLabel?.takeIf { isNonEnglish && !isLoading && content != null }) { label ->
+                        ExpandMotion(
+                            value = translationLabel?.takeIf { isNonEnglish && !isLoading && content != null },
+                        ) { label ->
                             Text(
                                 text = stringResource(label),
                                 style = MaterialTheme.typography.labelSmall,
