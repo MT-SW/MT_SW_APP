@@ -17,6 +17,7 @@
 package org.meshtastic.feature.node.health
 
 import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.gestures.Orientation
 import androidx.compose.foundation.gestures.draggable
@@ -48,6 +49,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
 import androidx.compose.ui.input.nestedscroll.NestedScrollSource
 import androidx.compose.ui.input.nestedscroll.nestedScroll
@@ -66,6 +68,7 @@ import org.meshtastic.core.ui.component.MainAppBar
 import org.meshtastic.core.ui.component.MeshtasticSearchBar
 import org.meshtastic.core.ui.component.ScrollbarLazyColumn
 import org.meshtastic.core.ui.component.SosBarScreen
+import org.meshtastic.core.ui.component.rememberScreenSettled
 import org.meshtastic.core.ui.component.tabEnter
 import org.meshtastic.core.ui.icon.Icon
 import org.meshtastic.core.ui.icon.Info
@@ -76,6 +79,7 @@ import org.meshtastic.core.ui.util.tr
 
 private const val FOLD_MILLIS = 250
 private const val FOLD_DRAG_SLOP_PX = 1f
+private const val ROWS_SHOWN_AT = 0.5f
 
 @Suppress("LongMethod")
 @Composable
@@ -90,6 +94,12 @@ fun NetworkHealthScreen(
 ) {
     ProvideHealthTexts()
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    // The rows (badge, sparkline, bar) are built after the screen has come in, not in its first frames. Remembered, so
+    // coming back from a node shows them at once and at the same place.
+    val settled = rememberScreenSettled(ROWS_SHOWN_AT)
+    var rowsShown by rememberSaveable { mutableStateOf(false) }
+    LaunchedEffect(settled) { if (settled) rowsShown = true }
+    val rowsAlpha by animateFloatAsState(if (rowsShown) 1f else 0f, tween(FOLD_MILLIS), label = "rows")
     val listState = rememberLazyListState()
     var showInfo by remember { mutableStateOf(false) }
     val heroLocked by viewModel.heroLocked.collectAsStateWithLifecycle()
@@ -265,12 +275,12 @@ fun NetworkHealthScreen(
 
             Box(modifier = Modifier.fillMaxWidth().weight(1f).tabEnter(uiState.activeMetric.ordinal)) {
                 ScrollbarLazyColumn(
-                    modifier = Modifier.fillMaxSize(),
+                    modifier = Modifier.fillMaxSize().graphicsLayer { alpha = rowsAlpha },
                     state = listState,
                     // The rows keep the same 16 dp sides as the summary card and the search field above them.
                     contentPadding = PaddingValues(bottom = LocalFloatingBarInset.current),
                 ) {
-                    items(uiState.nodes, key = { it.num }) { node ->
+                    items(if (rowsShown) uiState.nodes else emptyList(), key = { it.num }) { node ->
                         NodeHealthRow(
                             node = node,
                             metric = uiState.activeMetric,

@@ -233,6 +233,8 @@ private fun MeshtasticNavDisplayHost(
         backStack.add(fallbackRoot)
     }
 
+    ScreenStallLog(backStack.lastOrNull()?.rumViewName().orEmpty())
+
     // Track the top-of-backstack destination as a RUM view. Datadog's dd-sdk-android-compose
     // NavigationViewTrackingEffect only supports Jetpack Navigation, so Nav3 is wired manually here.
     // No-op when [analytics] is null (foss/desktop hosts and the intro flow pass nothing).

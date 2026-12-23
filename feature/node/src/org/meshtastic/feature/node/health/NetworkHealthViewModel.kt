@@ -51,6 +51,7 @@ import org.meshtastic.feature.node.metrics.withBatterySwap
 import org.meshtastic.feature.node.metrics.withCurrentSign
 import org.meshtastic.proto.NeighborInfo
 import org.meshtastic.proto.PortNum
+import kotlin.time.TimeSource
 
 /** One tab on the Network Health screen; each tab owns one metric's value + history. */
 enum class NetworkHealthMetric(val label: String) {
@@ -258,6 +259,7 @@ class NetworkHealthViewModel(
                 ::SortSettings,
             ),
         ) { nodes, historyBundle, neighborLogs, metric, sortSettings ->
+            val began = TimeSource.Monotonic.markNow()
             val history = historyBundle.entries
             val neighborCountByNode =
                 neighborLogs
@@ -392,6 +394,14 @@ class NetworkHealthViewModel(
                 worstLevelByMetric = worstByMetric,
                 isLoaded = true,
             )
+                .also {
+                    val took = began.elapsedNow().inWholeMilliseconds
+                    if (took >= SLOW_MS) {
+                        Logger.i {
+                            "Network health: ${nodes.size} nodes, ${history.size} readings counted in $took ms"
+                        }
+                    }
+                }
         }
             // The calculations are heavy; never on the main thread.
             .flowOn(Dispatchers.Default)
@@ -454,6 +464,7 @@ class NetworkHealthViewModel(
         private const val BATTERY_POWERED_THRESHOLD = 100
         private const val RETRY_DELAY_MILLIS = 1_000L
         private const val MAX_RETRIES = 5L
+        private const val SLOW_MS = 100L
         private const val HISTORY_WINDOW_MILLIS = 24 * 60 * 60 * 1000L
     }
 }
