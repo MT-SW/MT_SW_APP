@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tv_game_hint">Mando: OK inicia y detiene, las flechas dirigen. Atrás cierra el juego.</string>
+    <string name="tv_picker_missing">Este dispositivo no tiene ventana para elegir archivos ni carpetas.</string>
+    <string name="tv_info_title">En el televisor</string>
+    <string name="tv_info_summary">Qué funciona distinto con el mando</string>
+    <string name="tv_info_body">El televisor no muestra notificaciones: los mensajes nuevos y el SOS se ven con la aplicación abierta.\n\nSin cámara ni NFC no se pueden leer códigos QR ni etiquetas. El enlace a la web aparece como código QR para el teléfono.\n\nElegir archivos y carpetas funciona solo si el televisor tiene una ventana para eso.\n\nMueva el mapa con las flechas junto al zoom.\n\nLa aplicación avisa de una versión nueva al iniciarse.</string>
+    <string name="tv_update_install">Descargue el archivo APK e instálelo sobre esta versión. Sus datos se conservarán.</string>
+</resources>

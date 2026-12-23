@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tv_game_hint">Mando: OK inicia e detén, as frechas dirixen. Atrás pecha o xogo.</string>
+    <string name="tv_picker_missing">Este dispositivo non ten xanela para escoller ficheiros nin cartafoles.</string>
+    <string name="tv_info_title">No televisor</string>
+    <string name="tv_info_summary">Que funciona de forma diferente co mando</string>
+    <string name="tv_info_body">O televisor non mostra notificacións: as mensaxes novas e o SOS vense coa aplicación aberta.\n\nSen cámara nin NFC non se poden ler códigos QR nin etiquetas. A ligazón á web aparece como código QR para o teléfono.\n\nEscoller ficheiros e cartafoles funciona só se o televisor ten xanela para iso.\n\nMova o mapa coas frechas xunto ao zoom.\n\nA aplicación avisa dunha versión nova ao iniciarse.</string>
+    <string name="tv_update_install">Descargue o ficheiro APK e instáleo sobre esta versión. Os seus datos quedarán.</string>
+</resources>

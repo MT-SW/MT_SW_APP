@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tv_game_hint">리모컨: OK로 시작과 정지, 화살표로 조작합니다. 뒤로 가기는 게임을 닫습니다.</string>
+    <string name="tv_picker_missing">이 기기에는 파일이나 폴더를 고를 창이 없습니다.</string>
+    <string name="tv_info_title">TV에서</string>
+    <string name="tv_info_summary">리모컨으로 다르게 작동하는 것</string>
+    <string name="tv_info_body">TV에서는 알림이 표시되지 않습니다. 새 메시지와 SOS는 앱을 열어 둔 상태에서 볼 수 있습니다.\n\n카메라와 NFC가 없어 QR 코드와 태그를 읽을 수 없습니다. 웹 링크는 휴대폰용 QR 코드로 표시됩니다.\n\n파일과 폴더 선택은 TV에 해당 창이 있을 때만 작동합니다.\n\n지도는 확대 버튼 옆의 화살표로 움직입니다.\n\n새 버전이 있으면 앱을 시작할 때 알려 줍니다.</string>
+    <string name="tv_update_install">APK 파일을 내려받아 이 버전 위에 설치하세요. 데이터는 그대로 유지됩니다.</string>
+</resources>

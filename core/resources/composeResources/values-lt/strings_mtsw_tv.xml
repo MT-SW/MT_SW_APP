@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tv_game_hint">Pultas: OK pradeda ir sustabdo, rodyklės valdo. Atgal uždaro žaidimą.</string>
+    <string name="tv_picker_missing">Šiame įrenginyje nėra failų ar aplankų pasirinkimo lango.</string>
+    <string name="tv_info_title">Televizoriuje</string>
+    <string name="tv_info_summary">Kas veikia kitaip su pultu</string>
+    <string name="tv_info_body">Televizorius nerodo pranešimų: naujas žinutes ir SOS matyti, kai programa atidaryta.\n\nBe kameros ir NFC negalima nuskaityti QR kodų ir žymių. Svetainės nuoroda rodoma kaip QR kodas telefonui.\n\nFailų ir aplankų pasirinkimas veikia tik tada, kai televizorius turi tam langą.\n\nŽemėlapį slinkite rodyklėmis šalia didinimo.\n\nPrograma paleidimo metu praneš apie naują versiją.</string>
+    <string name="tv_update_install">Atsisiųskite APK failą ir įdiekite jį virš šios versijos. Jūsų duomenys išliks.</string>
+</resources>

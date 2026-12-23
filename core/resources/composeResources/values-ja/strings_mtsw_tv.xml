@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tv_game_hint">リモコン: OKで開始と停止、矢印で操作します。戻るでゲームを閉じます。</string>
+    <string name="tv_picker_missing">この端末には、ファイルやフォルダーを選ぶ画面がありません。</string>
+    <string name="tv_info_title">テレビで</string>
+    <string name="tv_info_summary">リモコンで操作が違うこと</string>
+    <string name="tv_info_body">テレビでは通知は表示されません。新しいメッセージとSOSは、アプリを開いているときに確認できます。\n\nカメラとNFCがないため、QRコードとタグは読み取れません。Webリンクは、スマートフォン用のQRコードとして表示されます。\n\nファイルとフォルダーの選択は、テレビにその画面がある場合のみ使えます。\n\n地図は、ズームの横の矢印ボタンで動かします。\n\n新しいバージョンがある場合は、アプリの起動時にお知らせします。</string>
+    <string name="tv_update_install">APKファイルをスマートフォンやパソコンでダウンロードし、このバージョンの上からインストールしてください。データは残ります。</string>
+</resources>

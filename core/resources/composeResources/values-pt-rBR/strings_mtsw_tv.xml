@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tv_game_hint">Controle: OK inicia e para, as setas controlam. Voltar fecha o jogo.</string>
+    <string name="tv_picker_missing">Este dispositivo não tem janela para escolher arquivos ou pastas.</string>
+    <string name="tv_info_title">Na TV</string>
+    <string name="tv_info_summary">O que funciona diferente com o controle</string>
+    <string name="tv_info_body">A TV não mostra notificações: novas mensagens e SOS aparecem com o aplicativo aberto.\n\nSem câmera e NFC não é possível ler códigos QR nem etiquetas. O link do site aparece como código QR para o celular.\n\nEscolher arquivos e pastas funciona só se a TV tiver uma janela para isso.\n\nMova o mapa com as setas ao lado do zoom.\n\nO aplicativo avisa sobre uma nova versão ao iniciar.</string>
+    <string name="tv_update_install">Baixe o arquivo APK e instale-o sobre esta versão. Seus dados serão mantidos.</string>
+</resources>

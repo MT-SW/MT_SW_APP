@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tv_game_hint">Ovladač: OK spustí a zastaví, šipky ovládají. Zpět zavře hru.</string>
+    <string name="tv_picker_missing">Toto zařízení nemá okno pro výběr souborů ani složek.</string>
+    <string name="tv_info_title">V televizi</string>
+    <string name="tv_info_summary">Co funguje jinak s ovladačem</string>
+    <string name="tv_info_body">Televize nezobrazuje oznámení: nové zprávy a SOS uvidíte, když je aplikace otevřená.\n\nBez fotoaparátu a NFC nelze číst QR kódy ani štítky. Odkaz na web se zobrazí jako QR kód pro telefon.\n\nVýběr souborů a složek funguje jen tehdy, když má televize pro to okno.\n\nMapu posouvejte šipkami vedle přiblížení.\n\nAplikace vás při spuštění upozorní na novou verzi.</string>
+    <string name="tv_update_install">Stáhněte soubor APK a nainstalujte ho přes tuto verzi. Vaše data zůstanou.</string>
+</resources>

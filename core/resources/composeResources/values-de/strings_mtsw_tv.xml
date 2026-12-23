@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tv_game_hint">Fernbedienung: OK startet und stoppt, die Pfeile steuern. Zurück beendet das Spiel.</string>
+    <string name="tv_picker_missing">Dieses Gerät hat kein Fenster zur Auswahl von Dateien oder Ordnern.</string>
+    <string name="tv_info_title">Auf dem Fernseher</string>
+    <string name="tv_info_summary">Was mit der Fernbedienung anders funktioniert</string>
+    <string name="tv_info_body">Der Fernseher zeigt keine Benachrichtigungen: Neue Nachrichten und SOS sehen Sie nur, wenn die App geöffnet ist.\n\nOhne Kamera und NFC lassen sich QR-Codes und Tags nicht lesen. Ein Weblink wird als QR-Code für das Telefon angezeigt.\n\nDie Auswahl von Dateien und Ordnern funktioniert nur, wenn der Fernseher dafür ein Fenster hat.\n\nDie Karte verschieben Sie mit den Pfeiltasten neben dem Zoom.\n\nDie App meldet beim Start eine neue Version.</string>
+    <string name="tv_update_install">Laden Sie die APK-Datei herunter und installieren Sie sie über dieser Version. Ihre Daten bleiben erhalten.</string>
+</resources>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tv_game_hint">Cianrialtán: tosaíonn OK agus stopann sé, stiúrann na saigheada. Dúnann Ar ais an cluiche.</string>
+    <string name="tv_picker_missing">Níl fuinneog chun comhaid nó fillteáin a roghnú ar an bhfeiste seo.</string>
+    <string name="tv_info_title">Ar an teilifís</string>
+    <string name="tv_info_summary">Cad a oibríonn go difriúil leis an gcianrialtán</string>
+    <string name="tv_info_body">Ní thaispeánann an teilifís fógraí: feicfear teachtaireachtaí nua agus SOS nuair a bhíonn an aip oscailte.\n\nGan ceamara ná NFC ní féidir cóid QR ná clibeanna a léamh. Taispeántar nasc gréasáin mar chód QR don fhón.\n\nOibríonn roghnú comhad agus fillteán ach amháin má tá fuinneog sin ag an teilifís.\n\nBog an léarscáil leis na saigheada in aice leis an zúmáil.\n\nInsíonn an aip duit faoi leagan nua nuair a thosaíonn sí.</string>
+    <string name="tv_update_install">Íosluchtaigh an comhad APK agus suiteáil thar an leagan seo é. Fanfaidh do chuid sonraí.</string>
+</resources>

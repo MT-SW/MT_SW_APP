@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tv_game_hint">Fjarstýring: OK ræsir og stöðvar, örvarnar stýra. Til baka lokar leiknum.</string>
+    <string name="tv_picker_missing">Þetta tæki er ekki með glugga til að velja skrár eða möppur.</string>
+    <string name="tv_info_title">Í sjónvarpinu</string>
+    <string name="tv_info_summary">Hvað virkar öðruvísi með fjarstýringunni</string>
+    <string name="tv_info_body">Sjónvarpið sýnir ekki tilkynningar: ný skilaboð og SOS sjást meðan forritið er opið.\n\nÁn myndavélar og NFC er ekki hægt að lesa QR-kóða og merki. Vefslóð birtist sem QR-kóði fyrir símann.\n\nAð velja skrár og möppur virkar aðeins ef sjónvarpið er með glugga fyrir það.\n\nKortinu er hreyft með örvunum við aðdrátt.\n\nForritið segir þér frá nýrri útgáfu við ræsingu.</string>
+    <string name="tv_update_install">Sæktu APK-skrána og settu hana upp yfir þessa útgáfu. Gögnin þín verða áfram.</string>
+</resources>

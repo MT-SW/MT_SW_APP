@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tv_game_hint">Telekomanda: OK fillon dhe ndalon, shigjetat drejtojnë. Prapa e mbyll lojën.</string>
+    <string name="tv_picker_missing">Kjo pajisje nuk ka dritare për zgjedhjen e skedarëve ose dosjeve.</string>
+    <string name="tv_info_title">Në televizor</string>
+    <string name="tv_info_summary">Çfarë funksionon ndryshe me telekomandën</string>
+    <string name="tv_info_body">Televizori nuk shfaq njoftime: mesazhet e reja dhe SOS shihen kur aplikacioni është i hapur.\n\nPa kamerë dhe NFC nuk mund të lexohen kode QR dhe etiketa. Lidhja e uebit shfaqet si kod QR për telefonin.\n\nZgjedhja e skedarëve dhe dosjeve funksionon vetëm nëse televizori ka dritare për këtë.\n\nHartën e lëviz me shigjetat pranë zmadhimit.\n\nAplikacioni të njofton për version të ri kur nis.</string>
+    <string name="tv_update_install">Shkarkoni skedarin APK dhe instalojeni mbi këtë version. Të dhënat tuaja do të mbeten.</string>
+</resources>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tv_game_hint">שלט: OK מתחיל ועוצר, החיצים מנווטים. חזרה סוגרת את המשחק.</string>
+    <string name="tv_picker_missing">למכשיר הזה אין חלון לבחירת קבצים או תיקיות.</string>
+    <string name="tv_info_title">בטלוויזיה</string>
+    <string name="tv_info_summary">מה עובד אחרת עם השלט</string>
+    <string name="tv_info_body">הטלוויזיה לא מציגה התראות: הודעות חדשות ו-SOS נראות כשהאפליקציה פתוחה.\n\nבלי מצלמה ו-NFC אי אפשר לקרוא קודי QR ותגיות. קישור לאתר מופיע כקוד QR לטלפון.\n\nבחירת קבצים ותיקיות עובדת רק אם לטלוויזיה יש חלון לכך.\n\nאת המפה מזיזים בחיצים שליד ההגדלה.\n\nהאפליקציה תודיע על גרסה חדשה בעת ההפעלה.</string>
+    <string name="tv_update_install">הורידו את קובץ ה-APK והתקינו אותו מעל הגרסה הזו. הנתונים שלכם יישארו.</string>
+</resources>

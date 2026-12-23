@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tv_game_hint">Kumanda: OK başlatır ve durdurur, oklar yönlendirir. Geri oyunu kapatır.</string>
+    <string name="tv_picker_missing">Bu cihazda dosya veya klasör seçmek için pencere yok.</string>
+    <string name="tv_info_title">Televizyonda</string>
+    <string name="tv_info_summary">Kumandayla farklı çalışanlar</string>
+    <string name="tv_info_body">Televizyon bildirim göstermez: yeni mesajlar ve SOS, uygulama açıkken görünür.\n\nKamera ve NFC olmadığı için QR kodları ve etiketler okunamaz. Web bağlantısı telefon için QR kod olarak görünür.\n\nDosya ve klasör seçimi yalnızca televizyonda bunun için bir pencere varsa çalışır.\n\nHaritayı yakınlaştırmanın yanındaki oklarla taşıyın.\n\nUygulama başlatıldığında yeni sürüm hakkında bilgi verir.</string>
+    <string name="tv_update_install">APK dosyasını indirin ve bu sürümün üzerine kurun. Verileriniz korunacak.</string>
+</resources>

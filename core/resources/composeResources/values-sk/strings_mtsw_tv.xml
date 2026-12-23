@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tv_game_hint">Diaľkový ovládač: OK spustí a zastaví, šípky ovládajú. Späť zatvorí hru.</string>
+    <string name="tv_picker_missing">Toto zariadenie nemá okno na výber súborov ani priečinkov.</string>
+    <string name="tv_info_title">V televízore</string>
+    <string name="tv_info_summary">Čo funguje inak s diaľkovým ovládačom</string>
+    <string name="tv_info_body">Televízor nezobrazuje upozornenia: nové správy a SOS vidno, keď je aplikácia otvorená.\n\nBez fotoaparátu a NFC sa nedajú čítať QR kódy ani štítky. Odkaz na web sa zobrazí ako QR kód pre telefón.\n\nVýber súborov a priečinkov funguje, len ak má televízor na to okno.\n\nMapu posúvajte šípkami vedľa priblíženia.\n\nAplikácia pri spustení upozorní na novú verziu.</string>
+    <string name="tv_update_install">Stiahnite súbor APK a nainštalujte ho cez túto verziu. Vaše dáta zostanú zachované.</string>
+</resources>

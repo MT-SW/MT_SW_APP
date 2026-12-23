@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tv_game_hint">Telekòmann: OK kòmanse ak sispann, flèch yo kontwole. Retounen fèmen jwèt la.</string>
+    <string name="tv_picker_missing">Aparèy sa a pa gen fenèt pou chwazi fichye oswa dosye.</string>
+    <string name="tv_info_title">Sou televizyon an</string>
+    <string name="tv_info_summary">Sa ki mache yon lòt jan ak telekòmann lan</string>
+    <string name="tv_info_body">Televizyon an pa montre notifikasyon: nouvo mesaj ak SOS yo parèt lè aplikasyon an louvri.\n\nSi pa gen kamera ni NFC, yo pa ka li kòd QR ni etikèt. Yon lyen web parèt kòm kòd QR pou telefòn lan.\n\nChwa fichye ak dosye mache sèlman si televizyon an gen yon fenèt pou sa.\n\nDeplase kat la ak flèch yo bò zoom lan.\n\nAplikasyon an di ou sou nouvo vèsyon lè li kòmanse.</string>
+    <string name="tv_update_install">Telechaje fichye APK a epi enstale li sou vèsyon sa a. Done ou yo ap rete.</string>
+</resources>

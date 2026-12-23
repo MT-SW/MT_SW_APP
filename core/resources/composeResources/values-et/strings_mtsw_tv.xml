@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tv_game_hint">Pult: OK alustab ja peatab, nooled juhivad. Tagasi sulgeb mängu.</string>
+    <string name="tv_picker_missing">Sellel seadmel ei ole faili ega kausta valimise akent.</string>
+    <string name="tv_info_title">Teleris</string>
+    <string name="tv_info_summary">Mis pultiga teisiti toimib</string>
+    <string name="tv_info_body">Teler ei näita teavitusi: uued sõnumid ja SOS on näha, kui rakendus on lahti.\n\nKaamera ja NFC puudumisel ei saa QR-koode ega silte lugeda. Veebilink ilmub telefonile QR-koodina.\n\nFailide ja kaustade valimine töötab ainult siis, kui teleril on selleks aken.\n\nKaarti liigutad nooltega suumi kõrval.\n\nRakendus teatab uuest versioonist käivitamisel.</string>
+    <string name="tv_update_install">Laadige APK-fail alla ja installige see selle versiooni peale. Teie andmed jäävad alles.</string>
+</resources>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tv_game_hint">Comandament: OK inicia i atura, les fletxes dirigeixen. Enrere tanca el joc.</string>
+    <string name="tv_picker_missing">Aquest dispositiu no té finestra per triar fitxers ni carpetes.</string>
+    <string name="tv_info_title">Al televisor</string>
+    <string name="tv_info_summary">Què funciona diferent amb el comandament</string>
+    <string name="tv_info_body">El televisor no mostra notificacions: els missatges nous i el SOS es veuen amb l\'aplicació oberta.\n\nSense càmera ni NFC no es poden llegir codis QR ni etiquetes. L\'enllaç a la pàgina apareix com a codi QR per al telèfon.\n\nTriar fitxers i carpetes només funciona si el televisor té una finestra per fer-ho.\n\nMou el mapa amb les fletxes al costat del zoom.\n\nL\'aplicació avisa d\'una versió nova en iniciar-se.</string>
+    <string name="tv_update_install">Descarrega el fitxer APK i instal·la-l sobre aquesta versió. Les teves dades es conservaran.</string>
+</resources>

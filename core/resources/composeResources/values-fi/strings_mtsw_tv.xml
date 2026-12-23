@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tv_game_hint">Kaukosäädin: OK aloittaa ja pysäyttää, nuolet ohjaavat. Takaisin sulkee pelin.</string>
+    <string name="tv_picker_missing">Tässä laitteessa ei ole ikkunaa tiedostojen tai kansioiden valintaan.</string>
+    <string name="tv_info_title">Televisiossa</string>
+    <string name="tv_info_summary">Mikä toimii eri tavalla kaukosäätimellä</string>
+    <string name="tv_info_body">Televisio ei näytä ilmoituksia: uudet viestit ja SOS näkyvät, kun sovellus on auki.\n\nIlman kameraa ja NFC:tä QR-koodeja ja tunnisteita ei voi lukea. Verkkolinkki näkyy puhelimelle QR-koodina.\n\nTiedostojen ja kansioiden valinta toimii vain, jos televisiossa on siihen ikkuna.\n\nKarttaa siirretään nuolilla zoomin vieressä.\n\nSovellus kertoo uudesta versiosta käynnistyksen yhteydessä.</string>
+    <string name="tv_update_install">Lataa APK-tiedosto ja asenna se tämän version päälle. Tietosi säilyvät.</string>
+</resources>

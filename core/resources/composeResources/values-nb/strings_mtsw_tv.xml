@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tv_game_hint">Fjernkontroll: OK starter og stopper, piltastene styrer. Tilbake lukker spillet.</string>
+    <string name="tv_picker_missing">Denne enheten har ikke vindu for å velge filer eller mapper.</string>
+    <string name="tv_info_title">På TV-en</string>
+    <string name="tv_info_summary">Hva som fungerer annerledes med fjernkontrollen</string>
+    <string name="tv_info_body">TV-en viser ikke varsler: nye meldinger og SOS ser du når appen er åpen.\n\nUten kamera og NFC kan ikke QR-koder og brikker leses. En weblenke vises som QR-kode for telefonen.\n\nValg av filer og mapper fungerer bare hvis TV-en har et vindu for det.\n\nFlytt kartet med piltastene ved siden av zoom.\n\nAppen sier fra om ny versjon når den starter.</string>
+    <string name="tv_update_install">Last ned APK-filen og installer den over denne versjonen. Dataene dine blir værende.</string>
+</resources>

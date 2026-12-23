@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tv_game_hint">Afstandsbediening: OK start en stopt, de pijltjes sturen. Terug sluit het spel.</string>
+    <string name="tv_picker_missing">Dit apparaat heeft geen venster om bestanden of mappen te kiezen.</string>
+    <string name="tv_info_title">Op de tv</string>
+    <string name="tv_info_summary">Wat anders werkt met de afstandsbediening</string>
+    <string name="tv_info_body">De tv toont geen meldingen: nieuwe berichten en SOS zie je als de app open is.\n\nZonder camera en NFC kunnen QR-codes en tags niet worden gelezen. Een weblink verschijnt als QR-code voor de telefoon.\n\nBestanden en mappen kiezen werkt alleen als de tv daarvoor een venster heeft.\n\nVerplaats de kaart met de pijltjes naast zoomen.\n\nDe app meldt een nieuwe versie bij het starten.</string>
+    <string name="tv_update_install">Download het APK-bestand en installeer het over deze versie. Je gegevens blijven behouden.</string>
+</resources>

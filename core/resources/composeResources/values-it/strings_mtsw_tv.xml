@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tv_game_hint">Telecomando: OK avvia e ferma, le frecce guidano. Indietro chiude il gioco.</string>
+    <string name="tv_picker_missing">Questo dispositivo non ha una finestra per scegliere file o cartelle.</string>
+    <string name="tv_info_title">Sulla TV</string>
+    <string name="tv_info_summary">Cosa funziona diversamente con il telecomando</string>
+    <string name="tv_info_body">La TV non mostra notifiche: nuovi messaggi e SOS si vedono con l\'app aperta.\n\nSenza fotocamera e NFC non si possono leggere codici QR e tag. Un link al sito appare come codice QR per il telefono.\n\nLa scelta di file e cartelle funziona solo se la TV ha una finestra per questo.\n\nSposta la mappa con le frecce accanto allo zoom.\n\nL\'app avvisa di una nuova versione all\'avvio.</string>
+    <string name="tv_update_install">Scarica il file APK e installalo sopra questa versione. I tuoi dati resteranno.</string>
+</resources>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tv_game_hint">Télécommande : OK démarre et arrête, les flèches dirigent. Retour ferme le jeu.</string>
+    <string name="tv_picker_missing">Cet appareil ne dispose pas de fenêtre pour choisir des fichiers ou des dossiers.</string>
+    <string name="tv_info_title">Sur le téléviseur</string>
+    <string name="tv_info_summary">Ce qui fonctionne différemment avec la télécommande</string>
+    <string name="tv_info_body">Le téléviseur ne montre pas de notifications : les nouveaux messages et le SOS sont visibles lorsque l\'application est ouverte.\n\nSans caméra ni NFC, les codes QR et les étiquettes ne peuvent pas être lus. Un lien web s\'affiche sous forme de code QR pour le téléphone.\n\nLe choix de fichiers et de dossiers ne fonctionne que si le téléviseur dispose d\'une fenêtre pour cela.\n\nDéplacez la carte avec les flèches à côté du zoom.\n\nL\'application signale une nouvelle version au démarrage.</string>
+    <string name="tv_update_install">Téléchargez le fichier APK et installez-le par-dessus cette version. Vos données seront conservées.</string>
+</resources>

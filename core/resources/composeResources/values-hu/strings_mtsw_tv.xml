@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tv_game_hint">Távirányító: az OK indít és leállít, a nyilak irányítanak. A Vissza bezárja a játékot.</string>
+    <string name="tv_picker_missing">Ez az eszköz nem rendelkezik ablakkal fájlok vagy mappák kiválasztásához.</string>
+    <string name="tv_info_title">A tévén</string>
+    <string name="tv_info_summary">Mi másképp működik távirányítóval</string>
+    <string name="tv_info_body">A tévé nem mutat értesítéseket: az új üzeneteket és az SOS-t az alkalmazás nyitva tartása mellett látja.\n\nKamera és NFC nélkül QR-kódokat és címkéket nem lehet olvasni. A weblink QR-kódként jelenik meg a telefonhoz.\n\nFájlt és mappát csak akkor lehet választani, ha a tévén van erre ablak.\n\nA térképet a nagyítás melletti nyilakkal mozgathatja.\n\nAz alkalmazás indításkor szól az új verzióról.</string>
+    <string name="tv_update_install">Töltse le az APK fájlt, és telepítse a jelenlegi verzió fölé. Adatai megmaradnak.</string>
+</resources>

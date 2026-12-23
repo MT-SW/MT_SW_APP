@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tv_game_hint">Fjärrkontroll: OK startar och stoppar, pilarna styr. Tillbaka stänger spelet.</string>
+    <string name="tv_picker_missing">Den här enheten har inget fönster för att välja filer eller mappar.</string>
+    <string name="tv_info_title">På TV\'n</string>
+    <string name="tv_info_summary">Vad som fungerar annorlunda med fjärrkontrollen</string>
+    <string name="tv_info_body">TV\'n visar inga aviseringar: nya meddelanden och SOS syns när appen är öppen.\n\nUtan kamera och NFC går det inte att läsa QR-koder och taggar. En webblänk visas som QR-kod för telefonen.\n\nAtt välja filer och mappar fungerar bara om TV\'n har ett fönster för det.\n\nFlytta kartan med pilarna bredvid zoomen.\n\nAppen berättar om en ny version när den startar.</string>
+    <string name="tv_update_install">Ladda ner APK-filen och installera den över den här versionen. Dina data finns kvar.</string>
+</resources>

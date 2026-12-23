@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tv_game_hint">Telecomandă: OK pornește și oprește, săgețile conduc. Înapoi închide jocul.</string>
+    <string name="tv_picker_missing">Acest dispozitiv nu are fereastră pentru alegerea fișierelor sau a dosarelor.</string>
+    <string name="tv_info_title">Pe televizor</string>
+    <string name="tv_info_summary">Ce funcționează altfel cu telecomanda</string>
+    <string name="tv_info_body">Televizorul nu afișează notificări: mesajele noi și SOS se văd cu aplicația deschisă.\n\nFără cameră și NFC nu pot fi citite coduri QR și etichete. Un link web apare ca cod QR pentru telefon.\n\nAlegerea fișierelor și a dosarelor funcționează doar dacă televizorul are o fereastră pentru asta.\n\nHarta se mută cu săgețile de lângă zoom.\n\nAplicația anunță o versiune nouă la pornire.</string>
+    <string name="tv_update_install">Descărcați fișierul APK și instalați-l peste această versiune. Datele dumneavoastră vor rămâne.</string>
+</resources>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tv_game_hint">遥控器：OK 开始和停止，方向键控制。返回键关闭游戏。</string>
+    <string name="tv_picker_missing">此设备没有选择文件或文件夹的窗口。</string>
+    <string name="tv_info_title">在电视上</string>
+    <string name="tv_info_summary">用遥控器时有哪些不同</string>
+    <string name="tv_info_body">电视不显示通知：应用打开时才能看到新消息和 SOS。\n\n没有摄像头和 NFC，无法读取 QR 码和标签。网页链接会以 QR 码形式显示，供手机扫描。\n\n只有电视有对应窗口时，才能选择文件和文件夹。\n\n地图可用缩放旁边的方向键移动。\n\n应用会在启动时告知新版本。</string>
+    <string name="tv_update_install">请下载 APK 文件，并安装到当前版本上。您的数据会保留。</string>
+</resources>

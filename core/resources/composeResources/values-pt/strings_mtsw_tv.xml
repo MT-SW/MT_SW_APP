@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tv_game_hint">Telecomando: OK inicia e para, as setas controlam. Recuar fecha o jogo.</string>
+    <string name="tv_picker_missing">Este dispositivo não tem janela para escolher ficheiros ou pastas.</string>
+    <string name="tv_info_title">Na TV</string>
+    <string name="tv_info_summary">O que funciona de forma diferente com o telecomando</string>
+    <string name="tv_info_body">A TV não mostra notificações: as novas mensagens e o SOS vêem-se com a aplicação aberta.\n\nSem câmara e NFC não é possível ler códigos QR nem etiquetas. A ligação para o site aparece como código QR para o telemóvel.\n\nEscolher ficheiros e pastas funciona só se a TV tiver uma janela para isso.\n\nMova o mapa com as setas ao lado do zoom.\n\nA aplicação avisa sobre uma nova versão ao arrancar.</string>
+    <string name="tv_update_install">Transfira o ficheiro APK e instale-o por cima desta versão. Os seus dados mantêm-se.</string>
+</resources>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tv_game_hint">Daljinski upravljalnik: OK zažene in ustavi, puščice upravljajo. Nazaj zapre igro.</string>
+    <string name="tv_picker_missing">Ta naprava nima okna za izbiro datotek ali map.</string>
+    <string name="tv_info_title">Na televizorju</string>
+    <string name="tv_info_summary">Kaj deluje drugače z daljinskim upravljalnikom</string>
+    <string name="tv_info_body">Televizor ne prikazuje obvestil: nova sporočila in SOS so vidni, ko je aplikacija odprta.\n\nBrez kamere in NFC-ja ni mogoče brati QR kod in oznak. Spletna povezava se prikaže kot QR koda za telefon.\n\nIzbira datotek in map deluje le, če ima televizor zanju okno.\n\nZemljevid premikate s puščicami ob povečavi.\n\nAplikacija ob zagonu opozori na novo različico.</string>
+    <string name="tv_update_install">Prenesite datoteko APK in jo namestite čez to različico. Vaši podatki ostanejo.</string>
+</resources>
