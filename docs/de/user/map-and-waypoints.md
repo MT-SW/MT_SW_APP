@@ -1,9 +1,9 @@
 ---
-title: Map & Waypoints
-parent: User Guide
+title: Karte & Wegpunkte
+parent: Benutzerhandbuch
 nav_order: 6
 last_updated: 2026-12-22
-description: View node positions on the map, create and share waypoints, manage map layers, Site Planner and signal surveys, and control position sharing and privacy.
+description: Knotenpositionen auf der Karte anzeigen, Wegpunkte erstellen und teilen, Kartenebenen verwalten, Site Planner und Signalmessungen nutzen sowie Positionsfreigabe und Datenschutz steuern.
 aliases:
   - map
   - waypoints
@@ -16,264 +16,239 @@ aliases:
   - kml
 ---
 
-# Map & Waypoints
+# Karte & Wegpunkte
 
-The Map screen shows the geographic positions of nodes on your mesh, along with shared waypoints.
+Der Kartenbildschirm zeigt die geografischen Positionen der Knoten in deinem Mesh zusammen mit geteilten Wegpunkten.
 
-In the web app the map, node maps, tracks, the traceroute map and the discovery map work on MapLibre, and the [Site Planner](#site-planner) and [map layers](#map-layers) work there too. Imported files and coverage estimates last until you reload or close the browser tab, and `.kmz` files can't be imported. Offline terrain downloads are in the Android and desktop apps only, and offline maps and the AR mesh view on Android only.
+In der Web-App laufen die Karte, die Knotenkarten, die Tracks, die Traceroute-Karte und die Erkennungskarte auf MapLibre. Auch der [Site Planner](#site-planner) und die [Kartenebenen](#map-layers) funktionieren dort. Importierte Dateien und Abdeckungsschätzungen bleiben nur bis zum Neuladen oder Schließen des Browser-Tabs erhalten, und `.kmz`-Dateien lassen sich nicht importieren. Offline-Karten und Gelände-Downloads gibt es nur in der Android- und Desktop-App.
 
-## Map View
+## Kartenansicht
 
-The map displays:
+Die Karte zeigt:
+- **Knotenpositionen** — farbige Markierungen für jeden Knoten, der seinen Standort meldet
+- **Wegpunkte** — geteilte Orte von Interesse
+- **Deine Position** — dein aktueller GPS-Standort
 
-- **Node positions** — colored markers for each node reporting location
-- **Waypoints** — shared points of interest
-- **Your position** — your current GPS location
+### Knotenmarkierungen
 
-### Node Markers
-
-Each node that reports a position is shown as a **node chip** marker displaying the node's short name. Der Chip ist in der individuellen Identitätsfarbe des Knotens gehalten (einer festen Farbe, die sich aus der Knotennummer ableitet) – es handelt sich um denselben Chip wie in der Knotenliste, sodass ein Knoten überall gleich aussieht. Marker color does **not** encode online/offline status. When a node's position updates live, its marker briefly pulses. Tapping a chip opens that node's details.
-
-Nodes within 5 m of each other, which is common when they share a reduced position precision or sit at one site, are drawn as one chip with a count on its corner, showing a favorite or your own node when one is there. Tapping it lists every node at that spot, favorites first. Nearby markers are clustered as you zoom out. Tapping a cluster zooms in to fit its nodes, and a cluster whose nodes all share one spot lists them instead. With **Show Precision Circles** on, each spot's circle stays visible inside a cluster too.
+Jeder Knoten, der eine Position meldet, erscheint als **Knoten-Chip** mit seinem Kurznamen. Der Chip hat die eigene Identitätsfarbe des Knotens (eine feste Farbe, die aus seiner Knotennummer abgeleitet wird). Es ist derselbe Chip wie in der Knotenliste, daher sieht ein Knoten überall gleich aus. Die Markierungsfarbe zeigt **nicht** an, ob ein Knoten online oder offline ist. Aktualisiert sich die Position eines Knotens live, pulsiert seine Markierung kurz. Ein Tippen auf einen Chip öffnet die Details dieses Knotens.
 
 ### Kartensteuerung
 
-- **Zoom** — pinch or use +/- buttons
-- **Pan** — drag to explore
-- **Center** — tap the location button to follow your position
-- **Node tap** — tap a node marker to view details
+- **Zoomen** — mit zwei Fingern auseinander- oder zusammenziehen oder die Schaltflächen +/- verwenden
+- **Verschieben** — ziehen, um die Karte zu erkunden
+- **Zentrieren** — tippe auf die Standortschaltfläche, um deiner Position zu folgen
+- **Knoten antippen** — tippe auf eine Knotenmarkierung, um die Details anzuzeigen
 
-The floating toolbar provides quick access to the compass, the map type and layers pickers, node filters, Site Planner, and location tracking. Tap the compass to reorient north-up, or tap the location button to follow your current position. While the map follows you, the compass instead turns heading lock on and off, so the map rotates with the phone. On **Google Play** builds a refresh button joins them while a network layer is showing; on **FOSS** and **Desktop**, refresh a network layer from its own row in the layers sheet instead.
+Die schwebende Werkzeugleiste bietet schnellen Zugriff auf den Kompass, die Auswahl von Kartentyp und Ebenen, Knotenfilter, den Site Planner und die Standortverfolgung. Tippe auf den Kompass, um die Karte wieder nordorientiert auszurichten, oder auf die Standortschaltfläche, um deiner aktuellen Position zu folgen. Solange die Karte dir folgt, schaltet der Kompass stattdessen die Kursfixierung ein und aus, sodass sich die Karte mit dem Telefon dreht. Auf **Google-Play**-Builds kommt eine Aktualisierungsschaltfläche dazu, solange eine Netzwerkebene angezeigt wird. Auf **FOSS** und **Desktop** aktualisierst du eine Netzwerkebene stattdessen über ihre eigene Zeile im Ebenen-Blatt.
 
-![Map floating toolbar with compass, filter, refresh, and location controls](../../assets/screenshots/map_controls_overlay.png)
+![Schwebende Kartenleiste mit Kompass, Filter, Aktualisierung und Standortsteuerung](../../assets/screenshots/map_controls_overlay.png)
 
-### Filtering the Map
+### Karte filtern
 
-Tap the filter button in the floating toolbar to open **Filter map**. **Display** controls what is drawn: **Only Favorites**, **Show Waypoints**, **Show Precision Circles**, and a slider that hides nodes not heard from recently. **Node roles** is a chip per device role, plus **All** to show every role; a selected chip means that role is shown. **Nodes** narrows the set further with **Hide offline nodes**, **Only show direct nodes**, **Signed only**, **Encrypted only**, **Exclude MQTT**, **Show ignored nodes**, and **Include unknown** — the same rules as the node list's [filter toggles](nodes).
+Tippe in der schwebenden Werkzeugleiste auf die Filterschaltfläche, um **Karte filtern** zu öffnen. **Anzeige** steuert, was gezeichnet wird: **Nur Favoriten**, **Wegpunkte anzeigen**, **Genauigkeitskreise anzeigen** und ein Schieberegler, der Knoten ausblendet, von denen länger nichts gehört wurde. **Knotenrollen** ist ein Chip pro Gerätrolle, dazu **Alle**, um jede Rolle anzuzeigen. Ein ausgewählter Chip bedeutet, dass diese Rolle angezeigt wird. **Knoten** engt die Auswahl weiter ein mit **Offline-Knoten ausblenden**, **Nur direkte Knoten anzeigen**, **Nur signierte**, **Nur verschlüsselte**, **MQTT ausschließen**, **Ignorierte Knoten anzeigen** und **Unbekannte einbeziehen**. Es gelten dieselben Regeln wie bei den [Filterschaltern](nodes) der Knotenliste.
 
-A dot on the filter button means at least one filter is hiding nodes — check it before concluding the mesh is quiet. Turning **Show Waypoints** off hides every waypoint, including your own. **Show ignored nodes** adds them to the map rather than showing only them — unlike the node list's **Only show ignored Nodes**.
+Ein Punkt auf der Filterschaltfläche bedeutet, dass mindestens ein Filter Knoten ausblendet. Prüfe das, bevor du annimmst, dass im Mesh Ruhe herrscht. Schaltest du **Wegpunkte anzeigen** aus, werden alle Wegpunkte ausgeblendet, auch deine eigenen. **Ignorierte Knoten anzeigen** fügt sie der Karte hinzu, statt nur sie anzuzeigen, anders als **Nur ignorierte Knoten anzeigen** in der Knotenliste.
 
-## AR mesh view
+## AR-Mesh-Ansicht
 
-The mesh view draws nodes and waypoints over the phone's camera, each in the direction and at the height where it stands, with its distance and the age of its position. It needs a back camera and an orientation sensor, so it appears only on Android phones that have both, on Google Play and FOSS builds alike. It isn't available on Desktop. On opening, it asks for camera access and then location.
+Die Mesh-Ansicht zeichnet Knoten und Wegpunkte über die Kamera des Telefons. Jeder erscheint in der Richtung und auf der Höhe, in der er steht, mit seiner Entfernung und dem Alter seiner Position. Sie braucht eine Rückkamera und einen Lagesensor. Deshalb erscheint sie nur auf Android-Telefonen, die beides haben, sowohl in Google-Play- als auch in FOSS-Builds. Auf dem Desktop ist sie nicht verfügbar. Beim Öffnen fragt sie zuerst nach Kamerazugriff und dann nach dem Standort.
 
-Tap the mesh view button (**Open mesh view**) in the map's top bar to see the whole mesh, filtered by the same **Filter map** settings as the map. The node list's touch & hold menu, a node's detail page, its compass sheet, its position log, and a traceroute map open the view too. Opened from a node, it shows only that node, plus the track or route you came from.
+Tippe auf die Schaltfläche der Mesh-Ansicht (**Mesh-Ansicht öffnen**) unter den Schaltflächen der Karte, neben dem Planer, um das ganze Mesh zu sehen. Die Ansicht öffnet sich zuerst als **Geländepanorama**: die Silhouette ringsum, so wie sie von dem Ort aus zu sehen ist, an dem dein Knoten steht (seine Position und Höhe), mit den Knoten davor. Den Ort änderst du über die Schaltfläche „Von“: dein Knoten (Standard), dieses Telefon, jeder andere Knoten mit Position oder eine von Hand eingegebene Position. Die Antennenhöhe wird standardmäßig aus der Höhe des Knotens berechnet („Von Knoten“) und lässt sich von Hand einstellen (2, 5, 10, 20, 30 m). Knoten werden wie auf der Karte gezeichnet (ein farbiges Abzeichen mit dem Kurznamen). Sie haben einen **grünen** Rand, wenn sie über dem Grat vor ihnen stehen, und einen **roten**, wenn ein Grat sie verdeckt. Ziehe, um die Ansicht zu drehen. Wähle die Geländereichweite (2, 5, 15, 25, 40, 80 oder 100 km; sie lädt nur Gelände) und getrennt davon „Knoten bis“ (25, 50, 100, 200, 500 oder 1000 km; standardmäßig 100 km). Knoten jenseits der Geländereichweite werden trotzdem gezeichnet und nur durch Hügel innerhalb des geladenen Geländes verdeckt. Tippe auf einen Knoten, um seine Details zu öffnen. Unter „Optionen“ legst du die Antennenhöhe der angezeigten Knoten fest, den Faktor des Funkhorizonts (4/3 oder 1 für einen rein geometrischen), das Sichtfeld (60°–360°) sowie ob nur Knoten in Sicht und die Namen angezeigt werden. Unter „Optionen“ kannst du außerdem **Gebäude** einschalten (standardmäßig aus): Dann wird die Silhouette um die Gebäude aus OpenStreetMap erhöht. Du lädst sie einmal herunter („Gebäude herunterladen“, rund um dein verbundenes Funkgerät: alle Gebäude bis 15 km, nur die hohen, also ab acht Stockwerken oder 20 m, bei 25, 50 oder 100 km). Sie werden vom Gerät gelesen, damit das Öffnen des Panoramas schnell bleibt. „Gespeicherte Gebäude löschen“ entfernt sie. Es ist nur Geometrie: Ein Knoten in Sicht kann trotzdem außerhalb der Funkreichweite liegen. Das entscheidet das Linkprofil im Planer. Das Gelände stammt aus derselben Quelle wie der Planer (Internet nötig), und die Methode stammt aus der Horizontansicht von MeshRF (GPL-3.0). Das Kamerasymbol oben schaltet zur unten beschriebenen Kameraansicht um, und von der Kamera führt der Weg zurück zum Panorama. Ein Track oder eine Traceroute öffnet direkt die Kameraansicht. Die Ansicht wird durch dieselben Einstellungen von **Karte filtern** gefiltert wie die Karte. Das Kontextmenü eines Knotens in der Knotenliste, seine Detailseite, sein Kompass-Blatt, sein Standortprotokoll und eine Traceroute-Karte öffnen die Ansicht ebenfalls. Von einem Knoten aus geöffnet, zeigt sie nur diesen Knoten sowie den Track oder die Route, von der du kommst. Das Panorama dreht sich mit dem Telefon (Schaltfläche **Kompass**; berührst du die Ansicht, schaltet sich der Kompass aus, damit du von Hand umsehen kannst). Die Schaltfläche **Verschieben** zeigt dieselbe Karte wie die Hauptkarte (Grundkarte, Zoom, Knoten als farbige Abzeichen) mit einem Kreuz in der Mitte. Verschiebe es und lass los: Dann wird das Panorama vom neuen Ort aus neu gezeichnet, überall im Gebiet (**Zurück zu meinem Knoten** stellt den Standardort wieder her). Der Schalter **Nur Favoriten** unter „Optionen“ zeigt nur Favoriten-Knoten. Knoten, die keine genaue Position melden, erhalten **Genauigkeitskreise**: einen Bodenkreis auf der Verschiebekarte und ein Oval in der Größe der Unsicherheit im Panorama. Schalte sie unter „Optionen“ aus. Reichweite, Antennenhöhen, Faktor des Funkhorizonts und Knotenreichweite werden gemerkt. Die Ansicht nutzt dieselben Farben wie der Rest der App. Unter „Optionen“ findest du außerdem **Gelände offline**: Die Schaltfläche „Gelände speichern“ speichert auf dem Gerät das Gelände um den Ort, von dem aus du schaust, für jede Reichweite bis zu der unter „Wie viel Gelände speichern“ gewählten (2, 5, 15, 25, 40, 80 oder 100 km; standardmäßig 100 km). Es braucht etwa zehn bis einige zehn MB, und die Größe wird angezeigt. Das gespeicherte Gelände funktioniert ohne Internet, und das Panorama sowie der Linkplaner nutzen es. „Gespeichertes Gelände löschen“ entfernt es. Das Aussehen des Geländes (geglättete Grate, Talnebel, Felsstruktur, Wälder, warmes Licht bei tiefer Sonne) hängt von der Einstellung **Panorama-Qualität** unter „Weitere Optionen“ ab: _Automatisch_ (Standard: beginnt mit der besten Qualität und wechselt von selbst auf eine niedrigere, wenn das Bild ruckelt), _Beste_, _Sehr gut_ oder _Gut_ (leicht). Eine manuelle Wahl schaltet den Automatikmodus aus. Die Grate haben einen Glasverlauf mit einer hellen Umrandung. Die Fels- und Waldstruktur (Körnung und dunkler Wald an den Hängen) schaltest du separat über die Einstellung **Fels- und Waldstruktur** ein (standardmäßig aus).
 
-- **Tap** a node to open its detail page, or a waypoint to open its info.
-- **Touch & hold** a node or waypoint to find it. The view says how far to turn and tilt, the phone ticks as you turn closer, and it pulses once you are on target.
-- A node whose position uncertainty covers your own spot has no meaningful direction, so it goes on the radar at the bottom instead. Point the phone down to enlarge the radar.
-- Waypoint geofences are outlined, and the view says when you are inside one.
-- [Signal survey](#signal-survey) sessions shown on the map are painted on the ground around you, in the same colors, out to about 300 m. While a survey records, the view says so with its reading count, so you can walk a route and watch coverage fill in.
+- **Tippen** auf einen Knoten öffnet seine Detailseite, auf einen Wegpunkt seine Informationen.
+- **Gedrückt halten** auf einen Knoten oder Wegpunkt, um ihn zu finden. Die Ansicht zeigt, wie weit du drehen und neigen musst. Das Telefon tickt, wenn du näher kommst, und pulsiert einmal, sobald du das Ziel erreicht hast.
+- Ein Knoten, dessen Unsicherheit der Position deinen eigenen Standort abdeckt, hat keine sinnvolle Richtung. Er erscheint deshalb stattdessen auf dem Radar unten. Halte das Telefon nach unten, um das Radar zu vergrößern.
+- Geofences von Wegpunkten sind umrandet, und die Ansicht zeigt an, wenn du in einem liegst.
+- [Signalmessungen](#signal-survey), die auf der Karte angezeigt werden, sind rund um dich am Boden eingezeichnet, in denselben Farben, bis etwa 300 m. Während eine Messung aufzeichnet, zeigt die Ansicht das mit der Anzahl der Messwerte an. So kannst du eine Strecke abgehen und zusehen, wie sich die Abdeckung füllt.
 
-When your phone's position has no altitude, targets sit level with you and the view says elevation is approximate. Without camera access, or while the phone is too hot, the view carries on as a compass.
+Hat die Position deines Telefons keine Höhe, stehen Ziele auf deiner Höhe, und die Ansicht weist darauf hin, dass die Höhe nur ungefähr ist. Ohne Kamerazugriff oder wenn das Telefon zu heiß ist, läuft die Ansicht als Kompass weiter.
 
-## 3D map on Android XR
+## Wegpunkte
 
-On an Android XR headset, the Google Play build adds a **Full Space** button. Full Space is the headset mode in which the app shares the room with 3D content. There the app stays as its own panel and gains a row of controls:
+Wegpunkte sind geteilte Orte von Interesse, die für alle in deinem Mesh sichtbar sind.
 
-- **Home Space** leaves Full Space, and **3D map** opens or closes the terrain table.
-- **Map panel** docks the 2D map beside the app. **Open in panel**, at the top of a conversation or a node's details, docks that screen too, up to three at once. In Home Space it opens a separate window instead.
-- **MT_SW Hardware Showcase** puts your mesh's nodes on a wall rack and device models on a table, at real size.
-- **Passthrough** steps between the headset's own setting, a dimmed room and a hidden room, on headsets that let apps change it.
+### Einen Wegpunkt erstellen
 
-Turn a palm up to see a card with your node's name, connection, battery level and unread messages. Chirpy stands beside the app and reacts to messages, alerts and lost connections, and a new message plays a sound.
+Dein Knoten muss verbunden sein. Ohne Verbindung ignoriert die Karte das Gedrückthalten, weil das Speichern eines Wegpunkts bedeutet, ihn zu senden.
 
-Full Space asks for head tracking, and for hand tracking for the palm card. The showcase, setting the table on a desk and scanning QR codes ask for access to the room's surfaces. Everything else works if you refuse. FOSS builds run on a headset as the flat app only.
+1. Halte die Karte am gewünschten Ort gedrückt.
+2. Gib einen Namen und optional eine Beschreibung ein.
+3. Wähle ein Symbol oder Emoji für den Wegpunkt.
+4. Tippe auf **Senden**, um ihn im Mesh zu teilen.
 
-**3D map** stands a terrain table beside the app, built from the positions your nodes have shared and centered on your connected node when it has a position. **Show in 3D** in a node's details opens the table centered on that node. The table shows:
+Wegpunkte werden immer an das ganze Mesh im Hauptkanal gesendet. Anders als eine Nachricht kann ein Wegpunkt nicht an einen einzelnen Kanal gerichtet oder als Direktnachricht gesendet werden.
 
-- the terrain in relief, with any of the 2D map's raster base maps draped over it, satellite first, or in elevation colors when you pick **Elevation**
-- elevation contours when you turn on **Contours**, in meters or feet by your [units setting](units-and-locale)
-- buildings, where a downloaded offline region reaches zoom 13 or closer
-- nodes as chips like the 2D map's, with routers and other infrastructure nodes standing as towers
-- comets that fly along the links from each node your node hears, colored by signal quality, and along both directions of the last traceroute that had a route
+### Eigenschaften des Wegpunkts
 
-The table's control panel holds the base map and **Elevation** chips, **Contours**, **Buildings** and a **Zoom** slider, plus the credits for what is on the table. **Buildings** appears only when a downloaded region has them. The terrain downloads as the table builds, so it needs a network connection; if that fails the app says the terrain could not be loaded. With no positioned nodes there is no area to show. Where no terrain data exists, the ground is drawn flat.
+| Eigenschaft | Beschreibung |
+|----------|-------------|
+| Name | Kurze Bezeichnung (maximal 29 Zeichen) |
+| Beschreibung | Optionale, ausführlichere Beschreibung |
+| Symbol | Emoji als sichtbare Markierung auf der Karte |
+| Gesperrt | Ist er gesperrt, können nur die Ersteller ihn bearbeiten oder löschen |
+| Ablauf | Optionaler Zeitpunkt für das automatische Entfernen |
+| Geofence | Optionaler Bereich für Benachrichtigungen bei Betreten oder Verlassen — siehe [Geofences von Wegpunkten](#waypoint-geofences) |
 
-## Waypoints
+### Ablauf von Wegpunkten
 
-Waypoints are shared points of interest, visible to everyone on your mesh.
+Ein Wegpunkt bleibt, bis du ihn löschst, es sei denn, du schaltest in der Wegpunkt-Bearbeitung **Läuft ab** ein. Der Schalter setzt das Ablaufdatum auf acht Stunden später. Ändere es mit den Auswahlfeldern **Datum** und **Uhrzeit**. Ist diese Zeit vorbei, wird der Wegpunkt entfernt. Das eignet sich für vorübergehende Markierungen wie Sammelpunkte, Gefahrenstellen oder Treffpunkte.
 
-### Creating a Waypoint
+Abgelaufene Wegpunkte werden automatisch von der Karte ausgeblendet, damit sie die Anzeige nicht überladen. Der Countdown richtet sich nach der absoluten Zeit, die du gewählt hast, und nicht nach einer Dauer ab dem Erstellen oder Empfangen des Wegpunkts.
 
-Your node must be connected — the map ignores a touch & hold while it is not, because saving a waypoint means broadcasting it.
+### Geofences von Wegpunkten
 
-1. Touch & hold the map at the desired location.
-2. Enter a name and optional description.
-3. Choose an icon/emoji for the waypoint.
-4. Tap **Send** to share with the mesh.
+Jeder Wegpunkt kann außerdem einen **Geofence** festlegen, also einen Warnbereich. So wirst du oder andere benachrichtigt, wenn ein Knoten ihn betritt oder verlässt:
 
-Waypoints always broadcast to the whole mesh on the primary channel. Unlike a message, a waypoint cannot be addressed to one channel or sent as a direct message.
+1. Lege einen **Geofence-Radius** über die Voreinstellungs-Chips fest (oder **Aus**, um ihn zu deaktivieren). Alternativ tippe auf **Bereich auf Karte festlegen**, um einen eigenen rechteckigen Bereich zu zeichnen.
+2. Sobald ein Bereich festgelegt ist, schalte **Bei Betreten benachrichtigen** und/oder **Bei Verlassen benachrichtigen** ein.
+3. Optional kannst du **Nur Favoriten** aktivieren, um Warnungen auf deine favorisierten Knoten zu beschränken.
 
-### Waypoint Properties
+Da Wegpunkte (und ihre Geofences) an das ganze Mesh gesendet werden, wird standardmäßig nur der **Ersteller** gewarnt. Teilt dir jemand einen Wegpunkt mit Geofence, bietet dessen Detailansicht eine Option **Benachrichtige mich bei Übergängen** an. Damit erhältst du auch für ihn Warnungen beim Betreten und Verlassen.
 
-| Property     | Beschreibung                                                                   |
-| ------------ | ------------------------------------------------------------------------------ |
-| Name         | Short identifier (max 29 characters)                        |
-| Beschreibung | Optional longer description                                                    |
-| Symbol       | Visual marker emoji on the map                                                 |
-| Gesperrt     | If locked, only the creator can edit or delete                                 |
-| Expiration   | Optional auto-remove date and time                                             |
-| Geofence     | Optional enter/exit alert area — see [Waypoint Geofences](#waypoint-geofences) |
+### Wegpunkte verwalten
 
-### Waypoint Expiration
-
-A waypoint stays until it is deleted unless you turn on **Expires** in the waypoint editor. The switch starts the expiry eight hours out; change it with the **Date** and **Time** pickers. Once that time passes, the waypoint is removed, which suits temporary markers such as rally points, hazards, or meeting locations.
-
-Expired waypoints are automatically hidden from the map so they don't clutter the display. The expiration countdown is based on the absolute time you picked, not a duration from when the waypoint was created or received.
-
-### Waypoint Geofences
-
-Any waypoint can also define a **geofence** — an alert area — so you or others get notified when a node enters or leaves it:
-
-1. Set a **geofence radius** from the preset chips (or **Off** to disable), or tap **Set area on map** to draw a custom rectangular area instead.
-2. Once a region is set, toggle **Notify on enter** and/or **Notify on exit**.
-3. Optionally enable **Favorites only** to limit alerts to your favorited nodes.
-
-Since waypoints (and their geofences) are broadcast to the whole mesh, only the **creator** is alerted by default. If someone else shares a geofenced waypoint with you, its detail view offers a **Notify me of crossings** opt-in so you can also receive enter/exit alerts for it.
-
-### Managing Waypoints
-
-- Tap a waypoint to see its name, description, and geofence radius. On **Google Play** builds the first tap opens the marker's info bubble — tap the bubble to open the waypoint itself
-- **Locked waypoints** can only be changed on the mesh by the node that locked them
-- Unlocked waypoints can be edited by any mesh member while connected to a node — saving re-broadcasts the waypoint
-- Confirming a delete removes your own copy. To remove it from everyone else's map too, select **Delete for everyone** in the delete dialog; that box appears only for a waypoint you may change (unlocked, or locked by you) and only while you are connected
+- Tippe auf einen Wegpunkt, um Name, Beschreibung und Geofence-Radius zu sehen. Auf **Google-Play**-Builds öffnet der erste Tipp die Infoblase der Markierung. Tippe auf die Blase, um den Wegpunkt selbst zu öffnen.
+- **Gesperrte Wegpunkte** kann im Mesh nur der Knoten ändern, der sie gesperrt hat.
+- Ungesperrte Wegpunkte kann jedes Mesh-Mitglied bearbeiten, solange es mit einem Knoten verbunden ist. Beim Speichern wird der Wegpunkt erneut gesendet.
+- Beim Bestätigen des Löschens wird nur deine eigene Kopie entfernt. Um ihn auch von allen anderen Karten zu entfernen, wähle im Löschdialog **Für alle löschen**. Dieses Kästchen erscheint nur bei Wegpunkten, die du ändern darfst (ungesperrt oder von dir gesperrt), und nur, solange du verbunden bist.
 
 ## Kartenebenen
 
-Tap the layers icon on the map to open **Manage Map Layers**. It imports your own overlays in `.kml`, `.kmz`, or GeoJSON format, including KMZ ground overlays (georeferenced images, such as exported topo or aerial tiles), which drape at their stated bounds. Add one by picking a file with **Add Layer**, opening a file with MT_SW, or sharing it into the app from another app. A file opened or shared this way is refused if it is over 50 MB (10 MB for GeoJSON). **Add Network Layer** instead takes a name and an `https://` URL pointing at a KML or GeoJSON file (`http://` also works on Desktop, but on Android only for `localhost`); that layer then carries its own refresh button in the sheet. The sheet scrolls as one page, so the layer list stays reachable under a long list of downloaded regions. On **Google Play** builds the toolbar's refresh button re-fetches every visible network layer at once.
+Tippe auf das Ebenen-Symbol auf der Karte, um **Kartenebenen verwalten** zu öffnen. Dort importierst du eigene Überlagerungen im Format `.kml`, `.kmz` oder GeoJSON. Dazu gehören KMZ-Bodenüberlagerungen (georeferenzierte Bilder, etwa exportierte Topo- oder Luftbildkacheln), die an ihren angegebenen Grenzen liegen. Eine Ebene fügst du hinzu, indem du mit **Ebene hinzufügen** eine Datei wählst, mit MT_SW eine Datei öffnest oder sie aus einer anderen App in die App teilst. Eine so geöffnete oder geteilte Datei wird abgelehnt, wenn sie größer als 50 MB ist (10 MB bei GeoJSON). **Netzwerkebene hinzufügen** nimmt stattdessen einen Namen und eine `https://`-URL zu einer KML- oder GeoJSON-Datei auf (`http://` funktioniert auch auf dem Desktop, auf Android aber nur für `localhost`). Diese Ebene hat dann in der Übersicht ihre eigene Aktualisierungsschaltfläche. Das Blatt scrollt als eine Seite, sodass die Ebenenliste auch unter einer langen Liste heruntergeladener Regionen erreichbar bleibt. Auf **Google-Play**-Builds lädt die Aktualisierungsschaltfläche der Werkzeugleiste alle sichtbaren Netzwerkebenen auf einmal neu.
 
-A layer's size is capped to protect memory: a GeoJSON layer over 10 MB and a KML or KMZ over 50 MB are refused at import and not drawn, and a `.json` file that isn't GeoJSON is refused. On **Google Play** builds, a layer with more detail than the map has room to draw is left undrawn, and a message names the layer.
+Die Größe einer Ebene ist begrenzt, um den Arbeitsspeicher zu schützen: Eine GeoJSON-Ebene über 10 MB sowie eine KML- oder KMZ-Ebene über 50 MB werden beim Import abgelehnt und nicht gezeichnet. Eine `.json`-Datei, die kein GeoJSON ist, wird abgelehnt. Auf **Google-Play**-Builds bleibt eine Ebene mit mehr Details, als die Karte darstellen kann, ungezeichnet, und eine Meldung nennt die Ebene.
 
-Imported layers are listed with a toggle to show/hide each one and an option to remove it. Each layer — imported or built-in overlay — carries its own opacity slider while it is switched on, so an overlay can be faded back rather than only switched off. This works on the Google Play build, the FOSS build, and **Desktop**, which shares the same layer store and file picker.
+Importierte Ebenen sind mit einem Schalter zum Ein- und Ausblenden und einer Option zum Entfernen aufgelistet. Jede Ebene, ob importiert oder eingebaute Überlagerung, hat einen eigenen Deckkraft-Schieberegler, solange sie eingeschaltet ist. So lässt sich eine Überlagerung abblenden, statt sie nur ganz auszuschalten. Das funktioniert auf dem Google-Play-Build, dem FOSS-Build und dem **Desktop**, der denselben Ebenenspeicher und Dateiauswahldialog nutzt.
 
 ### Site Planner
 
-**Site Planner** estimates RF coverage for a transmitter and draws it on the map as a color-coded overlay. Open it from the Site Planner button in the map toolbar, or from a node's detail page with **Estimate coverage** (shown only for nodes with a known position). The form has four sections:
+Der **Site Planner** schätzt die HF-Abdeckung für einen Sender und zeichnet sie als farbcodierte Überlagerung auf die Karte. Öffne ihn über die Schaltfläche Site Planner in der Kartenwerkzeugleiste oder über **Abdeckung schätzen** auf der Detailseite eines Knotens (nur für Knoten mit bekannter Position angezeigt). Das Formular hat vier Abschnitte:
 
-- **Site / Transmitter**: name, latitude and longitude, **TX power (W)**, **Frequency (MHz)**, **Antenna height (m)**, and **Antenna gain (dBi)**. Chips such as **Use current node location** and **Use map center** fill in the coordinates.
-- **Receiver**: **Receiver sensitivity (dBm)** and **Receiver height (m)**.
-- **Simulation Options**: **Max range (km)**, from 1 to 150.
-- **Display**: **Color palette**.
+- **Standort / Sender**: Name, Breiten- und Längengrad, **Sendeleistung (W)**, **Frequenz (MHz)**, **Antennenhöhe (m)** und **Antennengewinn (dBi)**. Chips wie **Aktuelle Knotenposition verwenden** und **Kartenmitte verwenden** füllen die Koordinaten aus.
+- **Empfänger**: **Empfängerempfindlichkeit (dBm)** und **Empfängerhöhe (m)**.
+- **Simulationsoptionen**: **Maximale Reichweite (km)**, von 1 bis 150.
+- **Anzeige**: **Farbpalette**.
 
-Tap **Estimate coverage** to run it. The app computes the estimate itself, using the ITU-R P.1812 propagation model over Mapterhorn terrain, on Google Play, FOSS, Desktop, and the web app alike. The terrain downloads the first time an area is estimated, so that step needs a network connection; if it fails, the form comes back with a note to check your connection. The finished estimate is added under **Manage Map Layers** as a coverage estimate layer, and the map moves to it.
+Tippe auf **Abdeckung schätzen**, um die Berechnung zu starten. Die App rechnet selbst mit dem Ausbreitungsmodell ITU-R P.1812 über das Gelände von Mapterhorn, auf Google-Play-, FOSS-, Desktop- und Web-App gleichermaßen. Das Gelände wird beim ersten Schätzen eines Gebiets heruntergeladen. Dieser Schritt braucht deshalb eine Netzwerkverbindung. Schlägt er fehl, kehrt das Formular mit dem Hinweis zurück, deine Verbindung zu prüfen. Die fertige Schätzung wird unter **Kartenebenen verwalten** als Ebene der Abdeckungsschätzung hinzugefügt, und die Karte springt dorthin.
 
-### Signal Survey
+### Signalmessung
 
-Site Planner predicts coverage; **Signal survey** measures it. Turn on **Record** at the bottom of the layers sheet, then walk or drive with your radio. Each packet the radio hears over LoRa is logged with its signal strength (RSSI and SNR) and your phone's location at that moment. The survey only listens: it sends nothing onto the mesh.
+Der Site Planner sagt die Abdeckung voraus, die **Signalmessung** misst sie. Schalte unten im Ebenen-Blatt **Aufnehmen** ein und geh oder fahre dann mit deinem Funkgerät herum. Jedes Paket, das das Funkgerät über LoRa hört, wird mit seiner Signalstärke (RSSI und SNR) und dem Standort deines Telefons in diesem Moment protokolliert. Die Messung empfängt nur. Sie sendet nichts ins Mesh.
 
-![Signal survey controls recording a session, with the color legend, the heatmap switch, and two sessions listed](../../assets/screenshots/map_signal_survey.png)
+![Steuerung der Signalmessung mit laufender Aufnahme, Farblegende, Heatmap-Schalter und zwei aufgelisteten Messungen](../../assets/screenshots/map_signal_survey.png)
 
-Each time you turn **Record** on starts a new session, and turning it off ends it. The session draws on the map as it records: colored squares along your route, each standing for the clearest reading taken inside it. Squares are about 50 m across at street level and grow as you zoom out, so a survey stays visible at city scale.
+Jedes Einschalten von **Aufnehmen** startet eine neue Messung, und das Ausschalten beendet sie. Die Messung wird während der Aufnahme auf der Karte gezeichnet: farbige Quadrate entlang deiner Route, die jeweils für den besten Messwert innerhalb des Quadrats stehen. Die Quadrate sind auf Straßenebene etwa 50 m breit und werden beim Herauszoomen größer, damit eine Messung auch auf Stadtebene sichtbar bleibt.
 
-- **Colors** rate the square's best SNR against the modem preset the session was recorded on, the same rating the signal meter uses: green is good, yellow fair, orange bad, and red too weak to rely on. See [How the Signal Meter Works](signal-meter).
-- **Tap a square** for its SNR and RSSI, how many readings it holds, how many nodes were heard there, and when the last one arrived. Lines run from the square to each node heard there directly, in the color of that node's signal, so you can see which node covers which street. A line ends where the node reports its position, at the precision it shares; a node that shares no position gets no line.
-- **Show as heatmap** swaps the squares for a smooth glow in the same colors. Each color glows where the route passed through squares of that rating, so a spot you stood at for a while glows no brighter than one you drove past. Squares cannot be tapped while the heatmap shows.
-- **In the [AR mesh view](#ar-mesh-view)** the visible sessions are painted on the ground around you.
-- **Sessions** are listed under the switch, newest first. The eye shows or hides a session on the map, the download button exports its readings as CSV to a file you choose, and the trash deletes it.
+- **Farben** bewerten den besten SNR des Quadrats im Verhältnis zum Modem-Preset, auf dem die Messung aufgenommen wurde. Es ist dieselbe Bewertung wie beim Signalmesser: Grün ist gut, Gelb mittel, Orange schlecht und Rot zu schwach, um sich darauf zu verlassen. Siehe [So funktioniert der Signalmesser](signal-meter).
+- **Tippe auf ein Quadrat** für seinen SNR und RSSI, wie viele Messwerte es enthält, wie viele Knoten dort gehört wurden und wann der letzte eintraf. Von dem Quadrat zu jedem dort direkt gehörten Knoten laufen Linien in der Farbe des Signals dieses Knotens. So siehst du, welcher Knoten welche Straße abdeckt. Eine Linie endet dort, wo der Knoten seine Position meldet, mit der Genauigkeit, die er teilt. Ein Knoten, der keine Position teilt, erhält keine Linie.
+- **Als Heatmap anzeigen** ersetzt die Quadrate durch einen weichen Schein in denselben Farben. Jede Farbe leuchtet dort, wo die Route durch Quadrate dieser Bewertung führte. Ein Ort, an dem du eine Weile gestanden hast, leuchtet daher nicht heller als einer, an dem du nur vorbeigefahren bist. Während die Heatmap angezeigt wird, lassen sich Quadrate nicht antippen.
+- **In der [AR-Mesh-Ansicht](#ar-mesh-view)** werden die sichtbaren Messungen am Boden um dich herum gezeichnet.
+- **Messungen** sind unter dem Schalter aufgelistet, die neuesten zuerst. Das Auge blendet eine Messung auf der Karte ein oder aus, die Download-Schaltfläche exportiert ihre Messwerte als CSV in eine Datei deiner Wahl, und der Papierkorb löscht sie.
 
-Recording is off until you turn it on, and stays on until you turn it off or the app shuts down, so it keeps using location while the app runs in the background. Readings are kept per radio. They stay on your device unless you export them, and they are included in a database backup. A reading is placed where the radio is: by the radio's own GPS while its last fix is under 15 seconds old, otherwise by your phone's fix if that is under 15 seconds old and accurate to 50 m, or reports no accuracy at all. A radio with a fixed position, or a GPS reporting it is standing still, is placed at that position. For a radio connected over the network the phone's location is used only while the radio reports no position of its own, since the radio may be somewhere else. With neither, nothing is logged; the line under **Record** says what is missing, with a button to grant access or open location settings. Recording is also paused while no radio is connected and for the first 15 seconds after connecting. Signal survey is on Android only.
+Die Aufnahme ist aus, bis du sie einschaltest. Sie bleibt an, bis du sie ausschaltest oder die App beendet wird. So wird der Standort auch genutzt, während die App im Hintergrund läuft. Messwerte werden pro Funkgerät gespeichert. Sie bleiben auf deinem Gerät, sofern du sie nicht exportierst, und sind in einer Datenbanksicherung enthalten. Ein Messwert wird dort platziert, wo das Funkgerät steht: anhand des eigenen GPS des Funkgeräts, solange dessen letzte Bestimmung weniger als 15 Sekunden alt ist. Andernfalls anhand des Standorts deines Telefons, wenn dieser weniger als 15 Sekunden alt und auf 50 m genau ist oder gar keine Genauigkeit angibt. Ein Funkgerät mit fester Position oder ein GPS, das meldet, still zu stehen, wird an dieser Position platziert. Bei einem Funkgerät, das über das Netzwerk verbunden ist, wird der Standort des Telefons nur verwendet, solange das Funkgerät keine eigene Position meldet, denn das Funkgerät kann woanders stehen. Ohne beides wird nichts protokolliert. Die Zeile unter **Aufnehmen** sagt, was fehlt, mit einer Schaltfläche, um den Zugriff zu erlauben oder die Standorteinstellungen zu öffnen. Die Aufnahme pausiert außerdem, solange kein Funkgerät verbunden ist, und in den ersten 15 Sekunden nach dem Verbinden. Die Signalmessung funktioniert auf Android, iPhone/iPad und dem Desktop. Ein Computer hat keinen eigenen Standort und nutzt deshalb nur die GPS-Position des verbundenen Funkgeräts. Hat das Funkgerät noch keine gemeldet, sagt die Zeile unter **Aufnehmen**, dass sie darauf gewartet wird.
 
-## Position Sharing
+## Positionsfreigabe
 
-### Enabling Position Sharing
+### Positionsfreigabe aktivieren
 
-Your node shares its GPS position based on:
+Dein Knoten teilt seine GPS-Position auf Grundlage von:
+- **Sendeintervall** — die Position im festen Takt teilen
+- **Intelligente Position** — erst teilen, wenn du weit genug gezogen bist. **Mindestintervall** legt den kürzesten Abstand zwischen zwei Sendungen fest, **Mindestentfernung**, wie weit du dich bewegt haben musst
+- **Feste Position** — eine von dir eingegebene Breite, Länge und Höhe veröffentlichen statt der GPS-Messung
+- **GPS-Modus** — **Aktiviert**, **Deaktiviert** oder **Nicht vorhanden** an dieser Hardware. Nur verfügbar, solange **Feste Position** aus ist
 
-- **Broadcast Interval** — share the position on a fixed timer
-- **Smart Position** — share only once you have moved far enough; **Minimum Interval** sets the shortest gap between broadcasts and **Minimum Distance** how far you must move
-- **Fixed Position** — publish a latitude, longitude, and altitude you enter by hand instead of the GPS reading
-- **GPS Mode** — **Enabled**, **Disabled**, or **Not Present** on this hardware; offered only while **Fixed Position** is off
+Die Positionseinstellungen findest du unter **Einstellungen → Geräte-Konfiguration → Position**. Beim Speichern startet der Knoten neu. Ohne Verbindung öffnet sich der Bildschirm nur zum Lesen, mit dem Hinweis, dich zu verbinden, bevor du etwas änderst. Die vollständige Feldliste steht unter [Einstellungen — Funk & Benutzer](settings-radio-user).
 
-Configure position behavior in **Settings → Device configuration → Position**, and saving it reboots the node. Without a connection the screen opens read-only, with a prompt to connect before changing anything. For the full field list, see [Settings — Radio & User](settings-radio-user).
+### Datenschutz
 
-### Privacy Considerations
+> 🔒 **Datenschutz:** Positionsdaten werden an alle Knoten in deinem Kanal gesendet. Willst du deinen Standort nicht teilen, stelle den **GPS-Modus** auf **Deaktiviert** oder nutze eine **Feste Position** an einem anderen Ort. Um weiterhin eine Position zu teilen, ohne dich genau zu verorten, bearbeite den Kanal unter **Einstellungen → Kanäle**, schalte **Genauer Standort** aus und stelle den Schieberegler darunter ein. Der Kanal veröffentlicht dann ein ungefähres Gebiet, angezeigt als ± eine Entfernung, statt eines genauen Punkts. Ein Kanal, der nicht sicher verschlüsselt ist (ein Ein-Byte-Schlüssel, der Standardschlüssel oder kein Schlüssel auf dem Hauptkanal oder auf einem Zusatzkanal, dessen Hauptkanal einer dieser Fälle ist), kann keine genaue Position übertragen. Der Schalter ist dann deaktiviert mit dem Hinweis „Nicht verfügbar auf einem Kanal, der nicht sicher verschlüsselt ist“, und der Schieberegler stoppt bei 15 Bit.
 
-> 🔒 **Privacy:** Position data is broadcast to all nodes on your channel. If you don't want your location shared, set **GPS Mode** to **Disabled**, or use a **Fixed Position** somewhere else. To keep sharing a position without pinpointing yourself, edit the channel in **Settings → Channels**, turn **Precise location** off, and set the slider beneath it — the channel then publishes an approximate area, shown as ± a distance, instead of an exact point. A channel that is not securely encrypted (a one-byte key, the default key, or no key on the primary channel or on a secondary whose primary is one of these) cannot carry precise location: the switch is disabled with "Not available on a channel that is not securely encrypted", and the slider stops at 15 bits.
+## Kartenquellen
 
-## Map Sources
+Jeder Build bietet im Kartenwerkzeug eine Auswahl der Grundkarte. **Google-Play**-Builds starten
+mit Googles eigenen Kartentypen, **FOSS** und **Desktop** mit den Vektorstilen von MapLibre.
+Weiter unten in der Auswahl der Grundkarte bieten alle drei dieselben Rasterkarten an:
 
-Every build offers a base map picker from the map toolbar. **Google Play** builds open on Google's own
-map types; **FOSS** and **Desktop** builds open on MapLibre's vector styles. Further down the base map
-picker, all three offer the same raster base maps:
+| Grundkarte | Hinweise |
+| --- | --- |
+| Normal / Satellit / Gelände / Hybrid | Nur Google Play — Googles eigene Kartentypen |
+| Liberty | Standard auf FOSS und Desktop. Vektor-Straßenkarte |
+| Positron | Nur FOSS und Desktop. Vektorkarte mit geringem Kontrast; die Knotenmarkierungen bleiben darauf lesbar |
+| Dark | Nur FOSS und Desktop. Vektorkarte für dunkle Designs |
+| OpenStreetMap | Klassische Raster-Straßenkacheln |
+| OpenTopoMap | Rastertopografie |
+| USGS Topo / USGS Imagery | Nur Abdeckung in den USA |
+| Esri Topo / Esri Imagery | Topografie und Satellitenbilder |
 
-| Base map                              | Knoten                                                                                             |
-| ------------------------------------- | -------------------------------------------------------------------------------------------------- |
-| Normal / Satellite / Terrain / Hybrid | Google Play only — Google's own map types                                                          |
-| Liberty                               | Default on FOSS and Desktop. Vector street map                                     |
-| Positron                              | FOSS and Desktop only. Low-contrast vector map; keeps node markers legible over it |
-| Dunkel                                | FOSS and Desktop only. Vector map suited to dark themes                            |
-| OpenStreetMap                         | Classic raster street tiles                                                                        |
-| OpenTopoMap                           | Raster topographic                                                                                 |
-| USGS Topo / USGS Imagery              | US coverage only                                                                                   |
-| Esri Topo / Esri Imagery              | Topographic and satellite imagery                                                                  |
+Überlagerungen lassen sich über jeder Grundkarte im Ebenen-Blatt ein- und ausschalten:
 
-Overlays can be toggled on top of any base map, from the layers sheet:
+- **Wetterradar** — NOAA NEXRAD-Reflektivität (Abdeckung in den USA)
+- **Schummerung** — Geländerelief aus einer Online-Kachelquelle, nur auf **FOSS** und **Desktop**. Google
+  Play zeichnet die Schummerung aus heruntergeladenem Offline-Gelände. Hilfreich, um zu verstehen,
+  warum eine Verbindung fehlschlägt, denn die Reichweite von LoRa ist durch das Gelände begrenzt
 
-- **Weather radar** — NOAA NEXRAD reflectivity (US coverage)
-- **Hillshade** — terrain relief from an online tile source, on **FOSS** and **Desktop** only; Google
-  Play draws hillshade from downloaded offline terrain instead. Useful for understanding why a link
-  fails, since LoRa range is limited by terrain
+### Eigene Kachelquelle hinzufügen
 
-### Adding your own tile source
-
-Any XYZ tile endpoint can be added as a base map, on every flavor and on desktop. Open **Manage Custom
-Tile Sources** at the foot of the base map picker and paste a URL template using `{z}`, `{x}` and `{y}`
-— plus `{s}` if the provider uses rotating subdomains. A national mapping service, for example:
+Jede XYZ-Kachel-Adresse kann als Grundkarte hinzugefügt werden, auf jeder Variante
+und auf dem Desktop. Öffne **Eigene Kachelquellen verwalten** am Ende der Auswahl
+der Grundkarte und füge eine URL-Vorlage mit `{z}`, `{x}` und `{y}` ein, dazu `{s}`, falls der Anbieter wechselnde Subdomains nutzt. Ein Beispiel für einen nationalen Kartendienst:
 
 ```text
 https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.pixelkarte-farbe/default/current/3857/{z}/{x}/{y}.jpeg
 ```
 
-On **Android** the template must use `https://`; plain `http://` works only for `localhost`.
+Auf **Android** muss die Vorlage `https://` verwenden. Unverschlüsseltes `http://` funktioniert nur für `localhost`.
 
-Tiles are cached on disk, so panning does not re-download what you were just looking at.
+Kacheln werden auf dem Datenträger zwischengespeichert. Beim Verschieben lädt die Karte daher nicht erneut herunter, was du gerade angesehen hast.
 
-On **Android**, the same screen also imports a local `.mbtiles` archive for fully offline use.
+Auf **Android** importiert derselbe Bildschirm außerdem ein lokales `.mbtiles`-Archiv für die vollständige Offline-Nutzung.
 
-On **FOSS** builds, select a vector base map first — Liberty, Positron, or Dark — since a download is defined
-against a vector style and **Start Download** stays disabled over a raster one. Frame the area you want on
-screen, then tap **Start Download** in the layers sheet's **Cache Manager** section: that creates a paused pack
-covering the current zoom plus two levels deeper. Press play on the pack's row to download it. While the offline
-database opens, the section shows a progress bar. If it cannot be opened, the section reads **Offline maps are
-unavailable on this device** and **Start Download** stays disabled. If the area cannot be saved, the section
-reads **Couldn't save this area for offline use**.
+Auf **FOSS**-Builds wählst du zuerst eine Vektor-Grundkarte: Liberty, Positron oder Dark. Ein Download ist an einen Vektorstil
+gebunden, und **Download starten** bleibt über einer Rasterkarte deaktiviert. Rahme das gewünschte Gebiet auf dem Bildschirm
+ein und tippe im Abschnitt **Cache-Manager** des Ebenen-Blatts auf **Download starten**. Das erstellt ein angehaltenes Paket
+für die aktuelle Zoomstufe plus zwei tiefere Stufen. Drücke auf den Abspielen-Knopf in der Zeile des Pakets, um es herunterzuladen.
+Während sich die Offline-Datenbank öffnet, zeigt der Abschnitt einen Fortschrittsbalken. Lässt sie sich nicht öffnen,
+steht im Abschnitt **Offline-Karten sind auf diesem Gerät nicht verfügbar**, und **Download starten** bleibt deaktiviert. Kann
+das Gebiet nicht gespeichert werden, steht dort **Dieses Gebiet konnte nicht für die Offline-Nutzung gespeichert werden**.
 
-On **Google Play**, the layers sheet's **Offline Manager** section downloads its own offline regions instead
-— water, roads and administrative boundaries extracted from the public Protomaps basemap dataset, drawn
-directly as map shapes rather than raster tiles. Frame the area you want, tap **Start Download**, and once
-it finishes turn on **Show on map** to draw it. The switch is off by default, so a download never covers up the
-live map unasked. With no network it also names the places and bodies of water in view. **Desktop** has no offline base map downloads, though the offline terrain described next
-does work there.
+Auf **Google Play** laden im Abschnitt **Offline-Manager** des Ebenen-Blatts eigene Offline-Regionen herunter. Sie enthalten
+Gewässer, Straßen und Verwaltungsgrenzen, die aus dem öffentlichen Basiskarten-Datensatz von Protomaps stammen und direkt
+als Kartenformen statt als Rasterkacheln gezeichnet werden. Rahme das gewünschte Gebiet ein, tippe auf **Download
+starten** und schalte nach Abschluss **Auf Karte anzeigen** ein, um es zu zeichnen. Der Schalter ist standardmäßig aus,
+damit ein Download die Live-Karte nicht ungefragt überdeckt. Ohne Netzwerk nennt er außerdem die Orte und Gewässer im Blickfeld.
+**Der Desktop** hat keine Downloads von Offline-Grundkarten, das Offline-Gelände unten funktioniert dort aber.
 
-### Offline terrain
+### Offline-Gelände
 
-Hillshade and elevation contours can be downloaded for offline use as well, so a downloaded area still
-shows why a link fails when there is no network. The terrain data comes from Mapterhorn and is credited on
-the map. On **Google Play**, each downloaded region in the **Offline Manager** list has a **Download Terrain**
-button. Terrain attaches to that region and shares its storage limit, and an area too large for terrain asks
-you to zoom in or pick a smaller region. Once the terrain is downloaded, the button gives way to **Hillshade**
-and **Contours** switches, both off until you turn them on. Hillshade draws at full strength to one zoom level past
-the deepest terrain downloaded for that spot, fades to half strength at two levels past and is gone at three; contours keep drawing.
-On **Google Play**, turning on **Hillshade** also offers **Shade Valleys**, off by default, which darkens valleys and
-gorges by how little sky they see, whichever way they face the light. On **FOSS** and **Desktop** builds, the layers sheet
-has an **Offline Terrain** section of its own: frame the area, tap **Start Download**, and the hillshade and
-contours draw automatically from then on, whenever the downloaded area is in view.
+Schummerung und Höhenlinien können ebenfalls für die Offline-Nutzung heruntergeladen werden. So zeigt eine heruntergeladene Fläche auch ohne
+Netzwerk, warum eine Verbindung fehlschlägt. Die Geländedaten stammen von Mapterhorn und sind auf der Karte angegeben. Auf **Google Play**
+hat jede heruntergeladene Region in der Liste **Offline-Manager** eine Schaltfläche **Gelände herunterladen**. Das Gelände gehört zur
+Region und teilt ihr Speicherlimit. Ist ein Gebiet für Gelände zu groß, bittet die App, näher heranzuzoomen oder eine kleinere Region zu
+wählen. Sobald das Gelände heruntergeladen ist, weicht die Schaltfläche den Schaltern **Schummerung** und **Höhenlinien**. Beide sind aus,
+bis du sie einschaltest. Die Schummerung wird bei voller Stärke bis eine Zoomstufe über dem tiefsten heruntergeladenen Gelände an dieser
+Stelle gezeichnet, fällt bei zwei Stufen darüber auf die halbe Stärke ab und verschwindet bei drei Stufen. Die Höhenlinien bleiben sichtbar.
+Auf **Google Play** bietet das Einschalten von **Schummerung** außerdem **Täler schattieren** an, standardmäßig aus. Das verdunkelt Täler
+und Schluchten nach dem Anteil des Himmels, den sie sehen, unabhängig davon, in welche Richtung sie zum Licht liegen. Auf **FOSS**- und
+**Desktop**-Builds hat das Ebenen-Blatt einen eigenen Abschnitt **Offline-Gelände**: Rahme das Gebiet ein, tippe auf **Download starten**,
+und die Schummerung und die Höhenlinien werden ab dann automatisch gezeichnet, sobald das heruntergeladene Gebiet im Blickfeld liegt.
 
-On **Google Play**, the **Offline Manager** section also has **Download Terrain Automatically**, on by default. Once you have opened the 3D map or the terrain table on a phone, it keeps terrain for your mesh's area, listed as **3D map area**, and grows it while the app is open. It downloads over mobile data too, so turn it off on a metered plan.
+### Offline gehen
 
-### Going offline
+Über der Karte erscheint eine Pille mit der Aufschrift **Offline — zwischengespeicherte Kartendaten werden angezeigt**,
+sobald das Gerät keine Netzwerkverbindung hat. Auf **Google-Play**-Builds schaltet die Karte, wenn du ein lokales
+`.mbtiles`-Archiv importiert hast, bei Verlust des Netzwerks automatisch darauf um, ganz ohne Schalter. Sobald du
+wieder verbunden bist, schaltet sie zurück, solange du dazwischen keine andere Grundkarte selbst gewählt hast. Auf **FOSS**-Builds
+bleibt ein heruntergeladenes Offline-Gebiet von selbst sichtbar. Die Pille dient dort nur der Information.
+**Desktop** lädt Offline-Gelände, aber keine Grundkarten-Pakete. Die Pille ist dort ebenfalls nur informativ.
 
-A pill reading **Offline — showing cached map data** appears over the map whenever the device has no network connection. On **Google Play**
-builds, if you've imported a local `.mbtiles` archive, the map switches to it automatically the moment the
-network drops — no toggle to remember — and switches back once you're reconnected, as long as you haven't
-picked a different base map yourself in between. On **FOSS** builds, a downloaded offline area keeps rendering on
-its own; the pill is purely informational there. **Desktop** downloads offline terrain but no base-map
-packs, so the pill is informational there too.
+## Verwandte Themen
 
-## Related Topics
+- [Knoten](nodes) — Knotenliste anzeigen und filtern
+- [Knotenmesswerte](node-metrics) — Signalqualität und Positionsverlauf einzelner Knoten
+- [Lokale Mesh-Erkennung](discovery) — Traceroute und Nachbarinformationen zum Verständnis der Mesh-Topologie
+- [Einheiten & Gebietsschema](units-and-locale) — Anzeigeformate für Entfernungen und Koordinaten
 
-- [Nodes](nodes) — view and filter your node list
-- [Node Metrics](node-metrics) — signal quality and position history for individual nodes
-- [Local Mesh Discovery](discovery) — traceroute and neighbor info for understanding mesh topology
-- [Units & Locale](units-and-locale) — distance and coordinate display formats
+## Ausbreitungsschicht
+
+Die Einstellungen der Kartenebenen haben einen Abschnitt **Ausbreitung (Wettervorhersage)**: Eine farbige Ebene zeigt, wo das Wetter die Reichweite deines Funkbandes vergrößert. Sie bietet eine Wahl der Art, einen Transparenz-Schieberegler, einen Stunden-Schieberegler (eine 24-Stunden-Vorhersage) und eine automatische Aktualisierung. Beschreibung: [MT_SW-Funktionen](mt-sw-features). Daten: Open-Meteo.com (CC BY 4.0). Die Vorhersage wird für **Gebiete** heruntergeladen. Du kannst mehrere hinzufügen (bis zu 8), kleinere, größere, mehr oder weniger detaillierte (**Gebiet für diese Ansicht hinzufügen**, mit Auswahl der Detailstufe: normal, detailliert, sehr detailliert). Gebiete dürfen sich überschneiden. Wo sie es tun, wird das mit dem feineren Raster oben gezeichnet. Jedes Gebiet kann benannt werden (ein Namensfeld beim Hinzufügen; unbenannte heißen „Gebiet 1, 2…“). Bei mehreren werden ihre Umrisse auf der Karte gezeichnet. Jedes Gebiet entfernst du einzeln mit seinem Papierkorb-Knopf. **Alle Gebiete aktualisieren** lädt sie alle auf einmal herunter, jeweils innerhalb der eigenen Grenzen. Gebiete werden auf dem Gerät gespeichert. Die automatische Aktualisierung aktualisiert sie alle gemeinsam, sobald die älteste Vorhersage einige Stunden alt ist.

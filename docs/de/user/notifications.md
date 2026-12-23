@@ -3,7 +3,7 @@ title: Benachrichtigungen
 parent: Benutzerhandbuch
 nav_order: 18
 last_updated: 2026-12-22
-description: What each MT_SW notification is for, how to silence one kind without the others, and what you can do from a message notification or a watch.
+description: Wofür jede MT_SW-Benachrichtigung da ist, wie du eine Art stummschaltest, ohne die anderen zu beeinflussen, und was du über eine Nachrichtenbenachrichtigung oder eine Smartwatch tun kannst.
 aliases:
   - notifications
   - notification-channels
@@ -13,66 +13,73 @@ aliases:
 
 # Benachrichtigungen
 
-MT_SW posts a notification when something on the mesh needs you while the app is out of sight: a message, a new node, a low battery, or a notice from your node. Each kind is its own Android notification category, so you can silence one and keep the rest.
+MT_SW zeigt eine Benachrichtigung an, wenn im Mesh etwas deine Aufmerksamkeit braucht, während die App nicht sichtbar ist: eine Nachricht, ein neuer Knoten, ein niedriger Akkustand oder ein Hinweis von deinem Knoten. Jede Art ist eine eigene Android-Benachrichtigungskategorie, sodass du eine stummschalten und die übrigen behalten kannst.
 
-## Notification categories
+## Benachrichtigungskategorien
 
-To see the categories, tap **App Notifications** in the **Information** section of **Settings**. It opens Android's notification settings for MT_SW, where the categories sit in three groups.
+Um die Kategorien zu sehen, tippe unter **Einstellungen** im Bereich **Informationen** auf **App-Benachrichtigungen**. Es öffnet sich die Android-Benachrichtigungseinstellung für MT_SW, in der die Kategorien in drei Gruppen stehen.
 
-| Group       | Kategorie                                             | Posted for                                                                      | Tapping it opens                                          |
-| ----------- | ----------------------------------------------------- | ------------------------------------------------------------------------------- | --------------------------------------------------------- |
-| Nachrichten | Benachrichtigung direkte Nachrichten                  | A message sent directly to you                                                  | The conversation                                          |
-| Nachrichten | Benachrichtigung allgemeine Nachrichten               | A message on one of your channels                                               | The channel                                               |
-| Nachrichten | Reaction notifications                                | An emoji reaction to a message in one of your conversations                     | The conversation                                          |
-| Nachrichten | Wegpunkt Benachrichtigungen                           | A waypoint shared on the mesh, or a geofence crossing                           | The waypoint on the map                                   |
-| Nachrichten | Warnmeldungen                                         | A critical alert from a node                                                    | The conversation                                          |
-| Netz        | Benachrichtigung neue Knoten                          | A node heard for the first time                                                 | The node's details, or the node list when several are new |
-| Netz        | Mesh invitation notifications                         | An invitation to join a nearby mesh                                             | Local Mesh Discovery                                      |
-| Netz        | Akkustands Warnung (für Favoriten) | A favorite node's battery running low                                           | The node's details                                        |
-| Gerät       | Dienstbenachrichtigungen                              | The connection to your node while the app runs in the background                | The app                                                   |
-| Gerät       | Benachrichtigung leerer Akku                          | Your node's battery running low                                                 | The node's details                                        |
-| Gerät       | Radio notifications                                   | Notices from your node, such as key verification requests and security warnings | The app                                                   |
-| Gerät       | Update and connection notifications                   | A firmware update for your node, or a problem reconnecting to it                | Firmware update, or Connections                           |
+Auf iPhone/iPad heißt diese Zeile **Benachrichtigungen (in den iPhone-Einstellungen)** und öffnet die App-Seite in den iPhone-Einstellungen. Dort findest du die systemweiten Benachrichtigungseinstellungen (Ton, Banner, Abzeichen, Sperrbildschirm) und die Schalter, welche Ereignisse eine Benachrichtigung anzeigen: Direktnachricht, neue Knoten, niedriger Akkustand, Reaktionen, Wegpunkte und der Ton, während die App geöffnet ist. Eine Änderung in den iPhone-Einstellungen wirkt sofort, und Änderungen, die die App selbst vornimmt (zum Beispiel das automatische Ausschalten der Benachrichtigungen für neue Knoten bei einer Veranstaltung), werden dort angezeigt.
 
-By default, direct messages, alerts and notices from your node pop up on screen, mesh invitations and the service notification arrive without a sound, and the rest make a sound. Android keeps whatever you change on a category, and the app cannot change it back.
+| Gruppe | Kategorie | Wird angezeigt für | Antippen öffnet |
+|---|---|---|---|
+| Nachrichten | Benachrichtigungen für Direktnachrichten | Eine Nachricht, die direkt an dich gesendet wurde | Die Unterhaltung |
+| Nachrichten | Benachrichtigungen für Rundnachrichten | Eine Nachricht in einem deiner Kanäle | Den Kanal |
+| Nachrichten | Reaktionsbenachrichtigungen | Eine Emoji-Reaktion auf eine Nachricht in einer deiner Unterhaltungen | Die Unterhaltung |
+| Nachrichten | Wegpunktbenachrichtigungen | Ein im Mesh geteilter Wegpunkt oder das Überschreiten einer Geofence-Grenze | Den Wegpunkt auf der Karte |
+| Nachrichten | Warnbenachrichtigungen | Eine kritische Warnung von einem Knoten | Die Unterhaltung |
+| Mesh | Benachrichtigungen für neue Knoten | Ein Knoten, der zum ersten Mal gehört wird | Die Details des Knotens oder die Knotenliste, wenn mehrere neu sind |
+| Mesh | Knoten-Watchdog | Ein Knoten, der länger still ist als im Watchdog für ihn eingestellt | Die Details des Knotens |
+| Mesh | Benachrichtigungen für Mesh-Einladungen | Eine Einladung, einem nahen Mesh beizutreten | Lokale Mesh-Erkennung |
+| Mesh | Benachrichtigungen für niedrigen Akkustand (Favoriten-Knoten) | Der Akku eines Favoriten-Knotens wird schwach | Die Details des Knotens |
+| Gerät | Dienstbenachrichtigungen | Die Verbindung zu deinem Knoten, während die App im Hintergrund läuft | Die App |
+| Gerät | Benachrichtigungen für niedrigen Akkustand | Der Akku deines Knotens wird schwach | Die Details des Knotens |
+| Gerät | Funkbenachrichtigungen | Hinweise von deinem Knoten, etwa Anfragen zur Schlüsselprüfung und Sicherheitswarnungen | Die App |
+| Gerät | Update- und Verbindungsbenachrichtigungen | Ein Firmware-Update für deinen Knoten oder ein Problem beim Wiederverbinden | Firmware-Update oder Verbindungen |
 
-Alert notifications play an alarm sound. To let them through Do Not Disturb as well, open the category and allow it to override Do Not Disturb, which is the step [Getting Started](onboarding#critical-alerts-permission) offers during setup.
+Standardmäßig erscheinen Direktnachrichten, Warnungen und Hinweise von deinem Knoten als Bildschirmmeldung, Mesh-Einladungen und die Dienstbenachrichtigung kommen ohne Ton, und die übrigen geben einen Ton aus. Android behält, was du an einer Kategorie änderst, und die App kann es nicht zurücksetzen.
 
-New nodes share one notification, which counts them and lists the newest five. It alerts at most once every 15 minutes and updates without a sound in between.
+Warnbenachrichtigungen spielen einen Alarmton. Damit sie auch den Nicht-stören-Modus durchbrechen, öffne die Kategorie und erlaube, den Nicht-stören-Modus zu überschreiben. Diesen Schritt bietet [Erste Schritte](onboarding#critical-alerts-permission) bei der Einrichtung an.
 
-The service notification stays in the shade while MT_SW is connected in the background. It shows the connection state, and also shows progress while a firmware update or a preset scan runs. On Android 16 and newer you can turn it into a [Live Update](connections#live-update) that shows your mesh or one node in the status bar and in this notification, with a **Stop Live Update** action to end it.
+Benachrichtigungen für neue Knoten teilen sich eine Benachrichtigung, die sie zählt und die neuesten fünf auflistet. Sie alarmiert höchstens alle 15 Minuten und aktualisiert sich dazwischen ohne Ton.
 
-On a TV the app disconnects from your node when you leave it, once any firmware update or preset scan has finished, and reconnects when you open it again.
+Die Dienstbenachrichtigung bleibt im Benachrichtigungsbereich, solange MT_SW im Hintergrund mit deinem Knoten verbunden ist. Sie zeigt den Verbindungsstatus und außerdem den Fortschritt, während ein Firmware-Update oder ein Preset-Scan läuft. Unter Android 16 und neuer kannst du sie in eine [adaptive Benachrichtigung](connections#adaptive-notifications) umwandeln, die dein Mesh oder einen einzelnen Knoten in der Statusleiste zeigt.
 
-> ℹ️ **Note:** The Desktop app has no notification categories. It switches notifications from its own settings instead, described in [Notification Preferences](desktop#notification-preferences).
+Auf einem Fernseher trennt die App die Verbindung zu deinem Knoten, sobald du sie verlässt, nachdem ein Firmware-Update oder Preset-Scan abgeschlossen ist, und verbindet sich wieder, wenn du sie erneut öffnest.
 
-## When a message notifies you
+> ℹ️ **Hinweis:** Die Desktop-App hat keine Benachrichtigungskategorien. Sie schaltet Benachrichtigungen stattdessen über ihre eigenen Einstellungen, beschrieben unter [Benachrichtigungseinstellungen](desktop#notification-preferences).
 
-One notification collects each conversation's recent messages. Whether a new message adds to it depends on where you are:
+## Wann dich eine Nachricht benachrichtigt
 
-- **Reading that conversation:** nothing is posted, since the message is already on screen.
-- **In the app, on another screen:** the notification updates without a sound.
-- **Anywhere else:** the notification updates and alerts you as its category is set to.
+Eine Benachrichtigung fasst die letzten Nachrichten jeder Unterhaltung zusammen. Ob eine neue Nachricht hinzukommt, hängt davon ab, wo du gerade bist:
 
-Muting a conversation or a channel stops its notifications, except for a message that mentions you. Muting a node stops its notifications even when it mentions you. How to mute is in [Messages & Channels](messages-and-channels). A critical alert still alerts you while you are reading its conversation, and only muting silences it. A channel muted on the radio is silenced on the phone too, except for a critical alert or a message that mentions you.
+- **Du liest diese Unterhaltung:** Es wird nichts angezeigt, da die Nachricht schon auf dem Bildschirm steht.
+- **In der App, auf einem anderen Bildschirm:** Die Benachrichtigung wird ohne Ton aktualisiert.
+- **Überall sonst:** Die Benachrichtigung wird aktualisiert und meldet sich so, wie ihre Kategorie eingestellt ist.
 
-## Acting from a notification
+Eine Unterhaltung oder einen Kanal stummzuschalten beendet deren Benachrichtigungen, außer bei einer Nachricht, die dich erwähnt. Einen Knoten stummzuschalten beendet seine Benachrichtigungen auch dann, wenn er dich erwähnt. Wie du stummschaltest, steht unter [Nachrichten & Kanäle](messages-and-channels). Eine kritische Warnung meldet sich auch, wenn du deren Unterhaltung liest; nur Stummschalten bringt sie zum Schweigen. Ein Kanal, der am Funkgerät stummgeschaltet ist, ist auch auf dem Telefon stumm, außer bei einer kritischen Warnung oder einer Nachricht, die dich erwähnt.
 
-A message notification has three actions:
+## Aus einer Benachrichtigung heraus handeln
 
-- **Reply** sends a message to that conversation without opening the app. The notification then updates to show your reply.
-- **Mark as read** clears the conversation's unread count and dismisses the notification.
-- **👍** reacts to the newest message with a thumbs-up.
+Eine Nachrichtenbenachrichtigung hat drei Aktionen:
 
-On Android 11 and newer, a message notification can also open as a floating bubble, described in [Conversation Bubbles](messages-and-channels#conversation-bubbles).
+- **Antworten** sendet eine Nachricht an diese Unterhaltung, ohne die App zu öffnen. Die Benachrichtigung zeigt danach deine Antwort an.
+- **Als gelesen markieren** setzt den Zähler ungelesener Nachrichten der Unterhaltung zurück und schließt die Benachrichtigung.
+- **👍** reagiert auf die neueste Nachricht mit einem Daumen nach oben.
 
-## On a watch
+Unter Android 11 und neuer kann sich eine Nachrichtenbenachrichtigung auch als schwebende **Blase** öffnen, beschrieben unter [Unterhaltungsblasen](messages-and-channels#conversation-bubbles).
 
-A Wear OS watch paired with your phone shows every MT_SW notification except the service notification, which Android keeps on the phone because it never goes away. A message notification keeps its actions on the watch, and **Reply** there can offer suggested replies. The watch's own notification settings decide whether MT_SW appears on it at all.
+## Auf der Smartwatch
+
+Eine mit deinem Telefon gekoppelte Wear-OS-Smartwatch zeigt jede MT_SW-Benachrichtigung außer der Dienstbenachrichtigung an, die Android auf dem Telefon belässt, weil sie nie verschwindet. Eine Nachrichtenbenachrichtigung behält ihre Aktionen auf der Uhr, und **Antworten** kann dort vorgeschlagene Antworten anbieten. Die eigenen Benachrichtigungseinstellungen der Uhr entscheiden, ob MT_SW auf ihr überhaupt erscheint.
+
+## Testbenachrichtigungen
+
+In den Einstellungen (Desktop und Telefon) gibt es drei Testschaltflächen: „Alarm testen (SOS)“, „Hinweis vom Funkgerät testen“ und „Testbenachrichtigung für neuen Knoten“. Sie zeigen sofort, wie diese Benachrichtigungen aussehen und ob sie überhaupt ankommen, ohne auf ein echtes Ereignis zu warten. Eine Art, die in den Einstellungen ausgeschaltet ist, kommt auch als Test nicht an. Der Watchdog-Test für Knoten steht in den Knotendetails.
 
 ## Verwandte Themen
 
-- [Messages & Channels](messages-and-channels) — muting conversations and nodes, bubbles, and message states
-- [Getting Started](onboarding) — the notification and critical alert steps of setup
-- [Firmware Updates](firmware) — the screen an update notification opens
-- [Local Mesh Discovery](discovery) — what a mesh invitation offers
+- [Nachrichten & Kanäle](messages-and-channels) — Unterhaltungen und Knoten stummschalten, Blasen und Nachrichtenstatus
+- [Erste Schritte](onboarding) — die Schritte zu Benachrichtigungen und kritischen Warnungen bei der Einrichtung
+- [Firmware-Aktualisierungen](firmware) — der Bildschirm, den eine Update-Benachrichtigung öffnet
+- [Lokale Mesh-Erkennung](discovery) — was eine Mesh-Einladung anbietet

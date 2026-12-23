@@ -1,9 +1,9 @@
 ---
-title: Fehlersuchprotokolle
+title: Debug-Protokolle
 parent: Benutzerhandbuch
 nav_order: 22
-last_updated: 2026-11-15
-description: View and export the app's own debug logs from inside the app, and attach a capture to a GitHub issue to help diagnose bugs — no adb required.
+last_updated: 2026-11-16
+description: Die eigenen Debug-Protokolle der App in der App ansehen und exportieren und einen Mitschnitt an einen Fehlerbericht anhängen, um Fehler zu finden — ganz ohne adb.
 aliases:
   - debug-logs
   - logcat
@@ -11,68 +11,69 @@ aliases:
   - bug-report
 ---
 
-# Fehlersuchprotokolle
+# Debug-Protokolle
 
-When something misbehaves, the app's debug logs are the single most useful thing you can attach to a bug report. MT_SW can capture them **for you, from inside the app** — you don't need `adb` or any desktop tooling to collect them.
+Wenn etwas nicht richtig funktioniert, sind die Debug-Protokolle der App das Nützlichste, was du einem Fehlerbericht beilegen kannst. MT_SW kann sie **direkt in der App für dich mitschneiden** — du brauchst kein `adb` und keine Desktop-Werkzeuge, um sie zu sammeln.
 
-Open the **Debug Panel** from **Settings → Advanced → Debug Panel**.
+Öffne das **Debug-Panel** unter **Einstellungen → Erweitert → Debug-Panel**.
 
-If you're filing an issue, export your logs (see [Exporting](#exporting)) and attach the `.txt` file to your report on the [Meshtastic-Android issue tracker](https://github.com/meshtastic/Meshtastic-Android/issues). A log capture that covers the moment the problem happened turns "it doesn't work" into something a developer can actually track down.
+Wenn du ein Problem meldest, exportiere deine Protokolle (siehe [Exportieren](#exporting)) und hänge die `.txt`-Datei an deinen Bericht an: MT_SW-Fehler meldest du über **Einstellungen → Fehler oder Idee melden** (unser Discord, Gruppen und das Mesh). Nur wenn der Fehler auch in der Originalapp auftritt, kannst du ihn im [Problem-Tracker von Meshtastic-Android](https://github.com/meshtastic/Meshtastic-Android/issues) melden. Ein Mitschnitt, der den Moment des Problems abdeckt, macht aus „es funktioniert nicht" etwas, dem ein Entwickler tatsächlich nachgehen kann.
 
-## The two tabs
+## Die zwei Reiter
 
-The Debug Panel has three tabs:
+Das Debug-Panel hat vier Reiter (**Gerätelogs** ist eine Ergänzung von MT_SW):
 
-- **Packets** — the decoded mesh traffic your node has sent and received (protocol-level messages). Useful for diagnosing mesh and routing behavior.
-- **App logs** — the app's own diagnostic log (Android _logcat_), including warnings, errors, and stack traces from the app itself. This is usually what a bug report needs.
-- **Mirror** — a live view of the connected node's screen with remote controls; see [Mirror](#mirror).
+- **Pakete** — der dekodierte Mesh-Verkehr, den dein Knoten gesendet und empfangen hat (Nachrichten auf Protokollebene). Nützlich, um Verhalten bei Mesh und Routing zu diagnostizieren.
+- **App-Logs** — das eigene Diagnoseprotokoll der App (Android-*Logcat*), einschließlich Warnungen, Fehlern und Stack-Traces der App selbst. Das braucht ein Fehlerbericht meist.
+- **Gerätelogs** — Live-Protokolle, die das Funkgerät selbst sendet (dasselbe wie an seinem seriellen Anschluss), mit Suche, Stufenfarben und Export. Aktiviere zuerst „Debug-Logs" in den Sicherheitseinstellungen des Geräts. Über Bluetooth funktioniert es mit jeder Firmware; über WLAN und USB nur mit MT_SW-Firmware.
+- **Spiegel** — eine Live-Ansicht des Bildschirms des verbundenen Knotens mit Fernsteuerung; siehe [Spiegel](#mirror).
 
-The **Packets** and **App logs** tabs each have their own **export** button and produce their own file, so you can grab whichever is relevant — or both.
+Die Reiter **Pakete** und **App-Logs** haben jeweils eine eigene **Export**-Schaltfläche und erzeugen eine eigene Datei, du kannst also wählen, was relevant ist — oder beides.
 
-## Viewing packets
+## Pakete ansehen
 
-The **Packets** tab lists each logged packet; tap one to expand it, including its decoded payload where there is one.
+Der Reiter **Pakete** listet jedes protokollierte Paket auf; tippe auf eines, um es aufzuklappen, einschließlich seiner dekodierten Nutzlast, falls vorhanden.
 
-- **Search** — type in **Search in logs…** to highlight matches, and step between them with the arrows.
-- **Filters** — add your own text filters, or pick from **Preset Filters**: your own node ID, the broadcast address `!ffffffff`, `decoded`, today's date, and each port name. The match toggle switches between matching any filter and matching all of them.
-- **Settings** — the gear icon shows **Store mesh logs**, which turns writing packets to the log on or off, and **MeshLog retention period**, from one hour to a year, or **Never delete logs**.
-- **Clear Logs** — the delete icon removes every stored packet, after you confirm.
+- **Suche** — tippe in **In Protokollen suchen…**, um Treffer hervorzuheben, und blättere mit den Pfeilen zwischen ihnen.
+- **Filter** — füge eigene Textfilter hinzu oder wähle unter **Voreinstellungsfilter**: deine eigene Knoten-ID, die Broadcast-Adresse `!ffffffff`, `decoded`, das heutige Datum und jeden Portnamen. Der Schalter für die Übereinstimmung wechselt zwischen „einer der Filter" und „alle Filter".
+- **Einstellungen** — das Zahnrad zeigt **Mesh-Logs speichern**, womit das Schreiben der Pakete ins Protokoll ein- und ausgeschaltet wird, und **Aufbewahrungsdauer der MeshLogs**, von einer Stunde bis zu einem Jahr, oder **Logs nie löschen**.
+- **Logs leeren** — das Löschsymbol entfernt nach deiner Bestätigung jedes gespeicherte Paket.
 
-## Viewing app logs
+## App-Logs ansehen
 
-The **App logs** tab shows the most recent log lines from **this app only** — never other apps on your phone.
+Der Reiter **App-Logs** zeigt die neuesten Protokollzeilen nur von **dieser App** — nie von anderen Apps auf deinem Telefon.
 
-- **Search** — type in the search box to filter to matching lines.
-- **Level filter** — the **V / D / I / W / E** chips toggle Verbose, Debug, Info, Warn, and Error lines. Tap a level to hide it; tap again to bring it back. Fatal lines are always shown.
-- **Refresh** — the refresh icon re-reads the latest logs.
+- **Suche** — tippe ins Suchfeld, um auf passende Zeilen zu filtern.
+- **Stufenfilter** — die Chips **V / D / I / W / E** schalten Verbose-, Debug-, Info-, Warn- und Error-Zeilen ein und aus. Tippe auf eine Stufe, um sie auszublenden; tippe erneut, um sie wieder einzublenden. Fatal-Zeilen werden immer angezeigt.
+- **Aktualisieren** — das Aktualisierungssymbol liest die neuesten Protokolle erneut ein.
 
-Error and warning lines are tinted so problems stand out.
+Fehler- und Warnzeilen sind eingefärbt, damit Probleme auffallen.
 
-## Mirror
+## Spiegel
 
-The **Mirror** tab shows the screen of the connected node. It reads **Not connected to a device.** with no connection, and **Screen mirroring needs newer firmware** when the node does not report a display; the D-pad still sends keys in that case.
+Der Reiter **Spiegel** zeigt den Bildschirm des verbundenen Knotens. Ohne Verbindung steht dort **Nicht mit einem Gerät verbunden.**, und **Bildschirmspiegelung braucht neuere Firmware**, wenn der Knoten kein Display meldet; das Steuerkreuz sendet dann trotzdem Tasten.
 
-- **Mirror off / Mirroring** — the switch streams the screen continuously, and **Refresh** fetches one frame. On an e-ink display prefer **Refresh**, since the screen updates slowly.
-- **D-pad** — arrow keys, **OK**, and **Back** press the node's buttons.
-- **Keyboard** — the **Keyboard** chip captures keys: arrows navigate, Enter is OK, Esc is back, and typed text reaches the node. On a node without a touch panel, tapping the mirrored screen toggles it too. On a touch-capable node, a tap or touch & hold on the image sends a touch, and a swipe sends one direction.
+- **Spiegel aus / Spiegelt** — der Schalter streamt den Bildschirm laufend, und **Aktualisieren** holt ein einzelnes Bild. Bei einem E-Ink-Display ist **Aktualisieren** besser, weil sich der Bildschirm nur langsam aufbaut.
+- **Steuerkreuz** — Pfeiltasten, **OK** und **Zurück** drücken die Tasten des Knotens.
+- **Tastatur** — der Chip **Tastatur** nimmt Tastendrücke auf: Pfeile navigieren, Enter ist OK, Esc ist Zurück, und getippter Text erreicht den Knoten. Auf einem Knoten ohne Touchpanel schaltet ein Tipp auf das gespiegelte Bild ihn ebenfalls um. Auf einem Knoten mit Touch sendet ein Tippen oder langes Drücken auf das Bild einen Touch, und eine Wischbewegung sendet eine Richtung.
 
-Mirroring stops when you leave the tab, and the controls are off on a managed node.
+Die Spiegelung stoppt, sobald du den Reiter verlässt, und die Bedienelemente sind auf einem verwalteten Knoten deaktiviert.
 
-Mirroring needs firmware newer than 2.8.2 on a node running BaseUI. InkHUD nodes can't be mirrored, and Meshtastic UI (MUI) nodes only on firmware built with MUI mirroring, which no release enables, and only on boards that can also run BaseUI. An MUI node streams to one connection at a time, so a second app gets no picture until the first stops.
+Spiegelung braucht Firmware neuer als 2.8.2 auf einem Knoten mit BaseUI. InkHUD-Knoten lassen sich nicht spiegeln, und Meshtastic-UI-(MUI)-Knoten nur mit einer Firmware, die mit MUI-Spiegelung gebaut wurde — was keine Veröffentlichung aktiviert — und nur auf Boards, die auch BaseUI ausführen können. Ein MUI-Knoten streamt zu jeweils einer Verbindung; eine zweite App bekommt kein Bild, bis die erste aufhört.
 
-## Exporting
+## Exportieren
 
-Tap the **download** icon to save the current logs to a file. The app first shows a warning about what the file contains — confirm it, then choose where the file goes through the system file picker. The file is named with a timestamp (for example `meshtastic_logcat_20260701_143312.txt`) so repeated exports never overwrite each other. The same warning guards the **Packets** tab export.
+Tippe auf das **Download**-Symbol, um die aktuellen Protokolle in einer Datei zu speichern. Die App zeigt zuerst eine Warnung, was die Datei enthält — bestätige sie und wähle dann über den Systemdateiauswahl-Dialog, wohin die Datei soll. Die Datei trägt einen Zeitstempel im Namen (zum Beispiel `meshtastic_logcat_20260701_143312.txt`), damit sich wiederholte Exporte nie überschreiben. Dieselbe Warnung gilt für den Export im Reiter **Pakete**. Nach der Warnung fragt die App nach dem Format: Text oder JSON (dieselben Daten, ohne Schlüssel und Passwörter, in strukturierter Form) — für die Paketprotokolle, die Gerätelogs und das Logcat.
 
-Attach that file to your GitHub issue.
+Hänge diese Datei an deinen Bericht an (siehe oben, wohin er geht).
 
-> 🔒 **Privacy:** Exports automatically **redact** private keys, admin keys, session passkeys, and channel PSKs, and suppress raw packet bytes. Everything else stays — the file can contain your message text, precise locations, and node details. Read it before sharing it publicly, and share privately if you have any doubt.
+> 🔒 **Datenschutz:** Exporte **schwärzen** automatisch private Schlüssel, Admin-Schlüssel, Sitzungs-Passkeys und Kanal-PSKs und unterdrücken rohe Paket-Bytes. Alles andere bleibt erhalten — die Datei kann deinen Nachrichtentext, genaue Standorte und Knotendetails enthalten. Lies sie durch, bevor du sie öffentlich teilst, und teile sie nur privat, wenn du Zweifel hast.
 
 ## Desktop
 
-The desktop app has no system logcat, so the **App logs** tab shows the app's own captured log output instead. Search, filtering, and export work the same way. Release builds capture Info, Warn, and Error lines; Verbose and Debug lines appear only in development builds.
+Die Desktop-App hat kein Systemlogcat, daher zeigt der Reiter **App-Logs** stattdessen die eigene erfasste Protokollausgabe der App. Suche, Filter und Export funktionieren genauso. Veröffentlichungs-Builds erfassen Info-, Warn- und Fehlerzeilen; Verbose- und Debug-Zeilen erscheinen nur in Entwicklungs-Builds.
 
-## Related Topics
+## Verwandte Themen
 
-- [Help & In-App Docs](help-and-docs) — reading this documentation offline inside the app
-- [Connections](connections) — if the problem is getting connected to your node in the first place
+- [Hilfe & Dokumentation in der App](help-and-docs) — diese Dokumentation offline in der App lesen
+- [Verbindungen](connections) — falls das Problem schon beim Verbinden mit deinem Knoten auftritt

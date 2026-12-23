@@ -1,9 +1,9 @@
 ---
 title: Knoten
-parent: User Guide
+parent: Benutzerhandbuch
 nav_order: 4
 last_updated: 2026-12-22
-description: Browse, filter, and sort mesh nodes — view details, signal quality, roles, and quick actions.
+description: Mesh-Knoten durchsuchen, filtern und sortieren — Details, Signalqualität, Rollen und Schnellaktionen ansehen.
 aliases:
   - node-list
   - mesh-nodes
@@ -15,279 +15,322 @@ aliases:
 
 # Knoten
 
-The Nodes screen lists every node visible on your mesh.
+Der Bildschirm Knoten listet jeden Knoten auf, der in deinem Mesh sichtbar ist.
 
-## Node list
+## Knotenliste
 
-The node list shows every node your node has heard, including:
+Die Knotenliste zeigt jeden Knoten, den dein Knoten gehört hat, mit:
+- **Knotenname** — der lange Name des Knotens oder der Anzeigename, den du vergeben hast (siehe [Anzeigenamen](#display-names))
+- **Kurzname** — 4-stellige Kennung
+- **Signalqualität** — SNR, RSSI und ein Qualitätswort, nur angezeigt für Knoten, die dein Knoten direkt gehört hat. Im Layout Vollständig zeigt ein Knoten, der über ein Relais erreicht wird, hier stattdessen seine Anzahl an Hops; ein Knoten, der nur über MQTT gehört wurde, zeigt keins von beiden
+- **Zuletzt gehört** — Zeit seit der letzten Kommunikation
+- **Entfernung** — geschätzte Entfernung (wenn Positionen geteilt werden)
+- **Höhe** — Höhe aus der letzten Position des Knotens, nur angezeigt, wenn diese Position eine Höhe enthält
+- **Akku** — Akkustand des Remote-Knotens (wenn Telemetrie aktiviert ist)
 
-- **Node name** — the node's long name, or the display name you gave it (see [Display names](#display-names))
-- **Short name** — 4-character identifier
-- **Signal quality** — SNR, RSSI, and a quality word, shown only for nodes your node heard directly. In the Complete layout a node reached through a relay shows its hop count here instead; a node heard only over MQTT shows neither
-- **Last heard** — time since last communication
-- **Distance** — estimated distance (if positions are shared)
-- **Elevation** — altitude from the node's last position, shown only when that position carries one
-- **Battery** — remote node battery level (if telemetry is enabled)
+### Auswählen, was die Liste zeigt
 
-### Choosing what the list shows
+Die Liste hat zwei Dichten, eingestellt unter **Einstellungen → Knoten-Layout**. **Vollständig** zeigt jedes Feld, das ein Knoten gemeldet hat, und blendet die aus, die er nicht gemeldet hat. **Kompakt** passt mehr Knoten auf den Bildschirm und lässt dich die Felder selbst wählen — **Strom**, **Zeit zuletzt gehört**, **Relative Zeit zuletzt gehört**, **Entfernung und Richtung**, **Hops entfernt**, **Signal (nur direkt)**, **Kanal** und **Gerät & Rolle**. Der Schalter **Umgebungsmesswerte** gilt für beide Dichten. Eine Vorschau über den Schaltern zeigt die Wirkung, bevor du den Bildschirm verlässt.
 
-The list has two densities, set at **Settings → Node Layout**. **Complete** shows every field a node has reported and hides the ones it hasn't. **Compact** fits more nodes on screen and lets you pick the fields yourself — **Power**, **Last Heard Time**, **Relative Last Heard Time**, **Distance and Bearing**, **Hops Away**, **Signal (Direct Only)**, **Channel**, and **Device & Role**. The **Environment Metrics** toggle applies to both densities. A preview above the toggles shows the effect before you leave the screen.
+### Zusatzdaten unter einem Knoten
 
-### Node Status indicators
+Die Zusatzzeile unter jedem Knoten hat drei Teile, die unter **Einstellungen → Knoten-Layout** eingeschaltet werden:
 
-| Indicator                                             | Meaning                                                                             |
-| ----------------------------------------------------- | ----------------------------------------------------------------------------------- |
-| Green last-heard time                                 | Node heard within the last 2 hours                                                  |
-| Plain last-heard time                                 | Node not heard for over 2 hours                                                     |
-| Orange last-heard time with a crossed-out signal icon | Not heard since your node's LoRa settings changed, so it can't be reached from here |
-| Struck-through name                                   | Node you have ignored                                                               |
-| ⭐ Favorite                                            | Node you marked as a favorite.                                      |
+- **Umgebungsmesswerte** — Spannung und Stromstärke vom Sensor (aus dem Umgebungs- oder Strom-Telemetriepaket; die Spannung neben dem Akkuprozent wird nicht wiederholt) oben, und darunter alle Wettersensoren (Temperatur, Luftfeuchtigkeit, Luftdruck, Wind, Regen, Licht, UV und andere). Es nimmt so viele Zeilen wie nötig.
+- **Zusatzstatistik → Äther** — mit kurzen Bezeichnungen (ohne sie, wenn „Nur Symbole" aktiv ist). Ein Knoten mit Hop-Anzahl zeigt sie nur als Symbole, rechts von der Zeile „Hops", ohne eigene Zeile: Kanalauslastung und Sendezeit (für andere Knoten als deinen, da deine schon weiter oben angezeigt werden) und das Grundrauschen (mit LNA-Korrektur, falls eingestellt).
+- **Zusatzstatistik → Pakete** — eine eigene Zeile am rechten Rand: TX, RX, B (fehlerhaft), D (Duplikate) und Przek. (weitergeleitet).
+- **Zusatzstatistik → Hardware** — eine eigene Zeile am rechten Rand: CPU, belegter Speicher (RAM), Flash und PSRAM sowie die WLAN-Signalstärke des Knotens.
 
-There is no separate "away" tier, but the orange unreachable state takes precedence over the
-green one: a node can be online and still be unreachable on your current settings. Nodes known
-only over MQTT are never shown as unreachable. The orange state needs your node on firmware 2.8.1
-or newer, the first release that reports which nodes it has heard on its current LoRa settings.
+Alle drei Statistikoptionen sind standardmäßig aktiv. Es werden nur die neuesten Daten aus den Paketen des Knotens angezeigt, ohne Verlauf und ohne Live-Messungen; fehlt im letzten Paket ein Wert, wird er aus einem früheren übernommen. Felder, die ein Knoten nicht sendet, werden ausgeblendet.
 
-### Node roles
+Anzeige: **Seiten** (eine Seite gleichzeitig; die Seiten wechseln von selbst, und Wischen nach links oder rechts wechselt sie von Hand und pausiert den automatischen Wechsel kurz) oder **Alle auf einmal**. Der Schalter **Nur Symbole (ohne Beschriftung)** funktioniert unabhängig vom Layout; die (i)-Schaltfläche daneben erklärt die Symbole. Die Vorschau in den Einstellungen zeigt alle Schalter gleichzeitig.
 
-Nodes can be configured with different roles that affect their mesh behavior:
+### Statusanzeigen der Knoten
 
-| Rolle                  | Beschreibung                                                                                                                                           |
-| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Client                 | Standard end-user node                                                                                                                                 |
-| Client Base            | Treats favorited-node traffic as Router Late priority; all other traffic as Client                                                                     |
-| Client Mute            | Receives but doesn't retransmit                                                                                                                        |
-| Client - Versteckt     | Like Client Mute, plus hides from node list                                                                                                            |
-| Router                 | Prioritizes message forwarding; stays awake to relay                                                                                                   |
-| Router mit Verzögerung | Infrastructure node that rebroadcasts once, but only after all other modes (provides supplemental coverage)                         |
-| ~~Router Client~~      | ⚠️ **Deprecated** (removed in firmware 2.3.15) — no longer selectable; use Router or Client instead |
-| ~~Repeater~~           | ⚠️ **Deprecated** (removed in firmware 2.7.11) — no longer selectable; use Router instead           |
-| Tracker                | Optimized for position reporting at regular intervals                                                                                                  |
-| Sensor                 | Optimized for telemetry reporting                                                                                                                      |
-| TAK                    | Interoperates with TAK systems (sends/receives CoT)                                                                                 |
-| TAK Tracker            | TAK position reporting only                                                                                                                            |
-| Tracker                | Sends its position to the default channel as a text message at regular intervals, to help recover a lost node                                          |
+| Anzeige | Bedeutung |
+|-------|---------|
+| Grüne Zeit „zuletzt gehört" | Knoten innerhalb der letzten 2 Stunden gehört |
+| Normale Zeit „zuletzt gehört" | Knoten seit über 2 Stunden nicht gehört |
+| Orange Zeit „zuletzt gehört" mit durchgestrichenem Signalsymbol | Seit den LoRa-Einstellungen deines Knotens nicht gehört, daher von hier aus nicht erreichbar |
+| Durchgestrichener Name | Knoten, den du ignoriert hast |
+| ⭐ Favorit | Knoten, den du als Favorit markiert hast. |
 
-### Choosing a role
+Es gibt keine eigene Stufe „abwesend", aber der orange Status „nicht erreichbar" hat Vorrang vor dem grünen: Ein Knoten kann online sein und trotzdem mit deinen aktuellen Einstellungen nicht erreichbar.
+Nur über MQTT bekannte Knoten werden nie als nicht erreichbar angezeigt.
+Der orange Status setzt voraus, dass dein Knoten Firmware 2.8.1 oder neuer hat,
+die erste Version, die meldet, welche Knoten sie mit ihren aktuellen LoRa-Einstellungen gehört hat.
 
-Most users should keep the default **Client** role. Consider a different role when:
+### Akkufarben in der Liste
 
-- **Router** — You have a node in a fixed, elevated location with reliable power (rooftop, hilltop). Routers stay awake continuously to relay messages for others and are essential for extending mesh coverage. Don't use Router on battery-powered handheld nodes.
-- **Router Late** — An infrastructure node that always rebroadcasts packets once but only after all other routing modes have had their turn. Provides supplemental coverage for local clusters without competing with primary routers.
-- **Client Base** — Behandelt Datenverkehr von/zu Ihren bevorzugten Knoten mit der Priorität „Router Late“ (wodurch sichergestellt wird, dass diese Nachrichten eine zusätzliche Relaisabdeckung erhalten), während der übrige Verkehr wie bei einem normalen Client gehandhabt wird.
-- **Client Mute** — You want to receive mesh traffic but not contribute to relaying. Useful for monitoring-only nodes or to reduce congestion in dense areas.
-- **Tracker** — An unattended node whose sole purpose is broadcasting its GPS position (e.g., a vehicle, pet, or asset). Sleeps between broadcasts to conserve battery.
-- **Sensor** — An unattended node reporting environmental telemetry (temperature, humidity, air quality). Similar power profile to Tracker.
-- **TAK / TAK Tracker** — Only needed if interoperating with ATAK/WinTAK systems. See [TAK Integration](tak) for details.
+Der Akkustand in der Knotenliste ist farbig, damit du die Energielage auf einen Blick siehst. Die Farben sind überall in der App gleich:
 
-> 💡 **Tip:** The mesh works best when most nodes are **Client** or **Router**. Too many Client Mute nodes reduce mesh resilience; too many Routers in a dense area can cause congestion. A good rule of thumb: one Router per 5–10 Clients in your area.
+| Farbe | Akkustand | Bedeutung |
+|-------|---------------|---------|
+| Gold | 50 % und mehr (und externe Stromversorgung) | Gut |
+| Rot | 20 % bis 49 % | Mittel: Zeit, ans Laden zu denken |
+| Lila | unter 20 % | Niedrig: der Knoten kann bald aus dem Netz fallen |
 
-### Security indicators
+Ein Knoten mit externer Stromversorgung (Netzteil, Solarpanel) wird als vollständig geladen angezeigt.
 
-Each node carries one security icon beside its name in the node list. Tap it to read what it means, and choose **Show All Meanings** in that dialog for the full legend. The detail screen shows the same state in words, as a **Security** row that opens the same dialog.
+### Netzwerkzustand und Farben
 
-| Symbol                                                    | Meaning                                                                                                                                                                                                                                                                                     | Shown for                                                                                         |
-| --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
-| Person with a shield check (green)     | **Verified contact** — you verified this node's key in person by exchanging contact QR codes, so its identity is confirmed. The strongest trust the list shows. Your own connected node carries it too                                                      | Any firmware version                                                                              |
-| Nodes icon with a shield check (green) | **Signed node** — this node signs its broadcasts with its identity key, so its identity is consistent over time, but you haven't verified it in person. On firmware 2.8 the icon appears from the version alone, before any signed broadcast has been heard | Firmware 2.8 or newer, and any node whose signed broadcast your node has verified |
-| 🔒 Closed lock (green)                 | **Public Key Encryption**: a public key is on file and matches, so direct messages to this node are encrypted, unless your own node is licensed                                                                                                                             | Firmware before 2.8, or no reported version                                       |
-| 🔓 Open lock (yellow)                  | **No public key**: no public key has been received for this node, so it can't be direct messaged unless your own node is licensed. Use **Request User Info** on the node detail page to ask for one                                                         | Firmware before 2.8, or no reported version                                       |
-| Crossed-out key (red)                  | **Public key mismatch** — a different key arrived for this node after one was stored. Investigate before trusting                                                                                                                                                           | Any firmware version                                                                              |
+Der Bildschirm **Netzwerkzustand** zeigt, wie es allen Knoten zusammen geht. Oben ist ein Ring mit dem Anteil der Knoten in gutem Zustand, die Anzahl der Knoten je Zustand und wie viele online sind. Jeder Reiter (Strom, Signal, Äther, Umgebung, Ressourcen, Verkehr, Nachbarn) hat ein Symbol in der Farbe des schlechtesten Knotens auf diesem Reiter.
 
-Every node on firmware 2.8 or newer signs its broadcasts, so on that firmware the signed state is the baseline and the locks aren't shown.
+| Farbe | Bedeutung |
+|-------|---------|
+| Gold | Gut |
+| Rot | Mittel |
+| Lila | Schlecht |
+| Weiß (auf hellem Design schwarz) | Sehr schlecht |
+| Grau | Keine Daten zur Beurteilung |
 
-Direct messages use public-key encryption, so your node needs the other node's public key before it can send one. It refuses the send rather than falling back to channel encryption. A licensed (Ham) node needs no key: it never encrypts, so its direct messages go out unencrypted, and only a licensed node accepts them. Keys arrive inside node info, which is why an open lock usually clears itself once that node is heard from properly.
+Grenzwerte pro Reiter:
 
-A mismatch never replaces the key you already hold. The app keeps the first key it recorded and refuses the new one, as the firmware does, so a stray or hostile node info can't silently break encrypted messaging to a contact. The node's detail page shows both keys, **Public Key on File** and **New Public Key**; touch & hold either one to copy it.
+- **Strom**: gut: 50 % oder mehr, oder externe Stromversorgung; mittel: 20–49 %; schlecht: 5–19 %; sehr schlecht: unter 5 %.
+- **Signal**: Die Farbe ergibt sich aus dem SNR des letzten direkten Empfangs: gut ab 0 dB; mittel von -7,5 bis 0 dB; schlecht von -15 bis -7,5 dB; sehr schlecht unter -15 dB. Ein Knoten ohne SNR (zum Beispiel dein eigener) wird nach seinem Grundrauschen beurteilt: bis -110 dBm gut, bis -100 mittel, bis -90 schlecht, darüber sehr schlecht. Die große Zahl in der Liste ist das Grundrauschen, nach LNA-Korrektur, falls eine eingestellt ist.
+- **Äther** (Kanalauslastung): gut: unter 15 %; mittel: 15–25 %; schlecht: 25–40 %; sehr schlecht: 40 % und mehr.
+- **Nachbarn**: gut: 3 oder mehr; mittel: 2; schlecht: 1; sehr schlecht: 0.
+- **Umgebung, Ressourcen, Verkehr**: kein Farburteil; die Karte zeigt, wie viele Knoten Daten melden.
 
-On firmware 2.8 the node number is derived from the public key, but a key that produces a chosen number is easy to generate, so a matching number proves nothing. When both keys produce the node number, the warning says so.
+Die Schaltfläche **Nur Probleme** behält nur die Knoten, die als schlecht oder sehr schlecht beurteilt wurden. Die (i)-Schaltfläche in der oberen Leiste erinnert dich an diese Farben und Grenzwerte für den gewählten Reiter.
 
-Compare both keys with the owner before trusting either. Only once the owner confirms the new key, for example after resetting a node on firmware older than 2.8, touch & hold the node while connected to your radio, choose **Remove**, and let the two nodes exchange keys again. Removing it any sooner means your node trusts whichever key it hears first, which may not be the owner's key.
+Ein Tipp auf einen Knoten öffnet seine Details. Dort siehst du dieselben Daten auf vier Arten: **Linie** (mit farbigen Zonen), **Anzeige**, **Balken** und **Heatmap**, und bei Akku, SNR und Kanalauslastung zusätzlich einen Streifen **Zeit in jedem Zustand**. Das Symbol **Zusammenfassung** in der oberen Leiste öffnet eine Gesamtübersicht des Netzwerks mit Diagrammen; du kannst sie teilen oder als PDF, HTML-Seite, Markdown, Text oder CSV speichern.
 
-## Quick Actions
+### Knotenrollen
 
-From the node list, you can:
+Knoten können mit verschiedenen Rollen eingerichtet werden, die ihr Verhalten im Mesh beeinflussen:
 
-- **Tap** a node to view its detail page
-- **Touch & hold** for quick actions:
-  - **Message**, to open a direct message
-  - **Set display name**, to give the node a [local name](#display-names)
-  - **Add to favorites** or **Remove from favorites**
-  - **Mute notifications** or **Unmute**, shown only once your own node has reported firmware 2.7.18 or newer
-  - **Trace Route**, which reads **Trace Route in** _N_ **s** and stays disabled for 30 seconds after any traceroute request
-  - **Open Compass**, for a node with a position
-  - **Open mesh view**, for a node with a position on a phone that supports the [AR mesh view](map-and-waypoints#ar-mesh-view)
-  - **Ignore** or **Remove from ignored**
-  - **Remove**
+| Rolle | Beschreibung |
+|------|-------------|
+| Client | Standard-Endbenutzerknoten |
+| Client Base | Behandelt Datenverkehr von Favoritenknoten mit Router-Late-Priorität; allen übrigen Datenverkehr wie Client |
+| Client Mute | Empfängt, sendet aber nicht weiter |
+| Client Hidden | Wie Client Mute, zusätzlich in der Knotenliste ausgeblendet |
+| Router | Priorisiert die Weiterleitung von Nachrichten; bleibt wach, um weiterzuleiten |
+| Router Late | Infrastrukturknoten, der Pakete nur einmal weitersendet, aber erst nach allen anderen Modi (liefert zusätzliche Abdeckung) |
+| ~~Router Client~~ | ⚠️ **Veraltet** (in Firmware 2.3.15 entfernt) — nicht mehr wählbar; stattdessen Router oder Client verwenden |
+| ~~Repeater~~ | ⚠️ **Veraltet** (in Firmware 2.7.11 entfernt) — nicht mehr wählbar; stattdessen Router verwenden |
+| Tracker | Optimiert für Positionsmeldungen in regelmäßigen Abständen |
+| Sensor | Optimiert für Telemetrie-Meldungen |
+| TAK | Arbeitet mit TAK-Systemen zusammen (sendet/empfängt CoT) |
+| TAK Tracker | Nur TAK-Positionsmeldung |
+| Lost and Found | Sendet seine Position in regelmäßigen Abständen als Textnachricht an den Standardkanal, um einen verlorenen Knoten wiederzufinden |
 
-While a node is ignored, its favorite, message, trace route, and remove actions are disabled.
+### Eine Rolle wählen
 
-Touch & hold **your own node** instead and you get a menu of its own, with only these actions, each shown only while the node is connected:
+Die meisten Nutzer sollten die Standardrolle **Client** behalten. Eine andere Rolle kommt infrage, wenn:
 
-- **Update status** opens the User settings screen with the cursor already in the Status Message field. It needs firmware 2.7.20 or newer with the Status Message module included. See [Settings — Radio & User](settings-radio-user) for the field itself.
-- **Edit name** opens [Settings - Radio & User](settings-radio-user), where you change the name your node broadcasts to everyone.
-- **Share Contact** opens the [contact dialog](#sharing-a-contact), on firmware 2.6.8 or newer.
+- **Router** — Du hast einen Knoten an einem festen, erhöhten Ort mit zuverlässiger Stromversorgung (Dach, Hügel). Router bleiben ständig wach, um Nachrichten für andere weiterzuleiten, und sind wichtig, um die Mesh-Abdeckung zu erweitern. Verwende Router nicht auf akkubetriebenen Handgeräten.
+- **Router Late** — ein Infrastrukturknoten, der Pakete immer einmal weitersendet, aber erst, nachdem alle anderen Routing-Modi an der Reihe waren. Liefert zusätzliche Abdeckung für lokale Gruppen, ohne mit den primären Routern zu konkurrieren.
+- **Client Base** — behandelt Datenverkehr von und an deine Favoritenknoten mit Router-Late-Priorität (damit diese Nachrichten zusätzliche Weiterleitung bekommen) und alles andere wie einen normalen Client.
+- **Client Mute** — du willst Mesh-Datenverkehr empfangen, aber nicht zum Weiterleiten beitragen. Nützlich für reine Beobachtungsknoten oder um Überlastung in dicht besiedelten Gebieten zu verringern.
+- **Tracker** — ein unbeaufsichtigter Knoten, dessen einziger Zweck das Senden seiner GPS-Position ist (z. B. Fahrzeug, Haustier oder Gegenstand). Schläft zwischen den Sendungen, um Akku zu sparen.
+- **Sensor** — ein unbeaufsichtigter Knoten, der Umgebungstelemetrie meldet (Temperatur, Luftfeuchtigkeit, Luftqualität). Ähnliches Energieprofil wie Tracker.
+- **TAK / TAK Tracker** — nur nötig, wenn mit ATAK/WinTAK-Systemen zusammengearbeitet wird. Details siehe [TAK-Integration](tak).
 
-## Sharing a contact
+> 💡 **Tipp:** Das Mesh funktioniert am besten, wenn die meisten Knoten **Client** oder **Router** sind. Zu viele Client-Mute-Knoten verringern die Ausfallsicherheit des Mesh; zu viele Router in einem dicht besiedelten Gebiet können Überlastung verursachen. Faustregel: ein Router auf 5–10 Clients in deiner Umgebung.
 
-On a node's detail screen, tap **Share Contact** to produce a link and a QR code for that node. From the same dialog, **Share link** opens the Android share sheet with the QR code attached as an image, so the person you send it to can scan it from another screen (on desktop, **Save QR code** saves the code as a PNG instead), **Write to NFC tag** saves it to a writable NFC tag, and **Copy** puts it on the clipboard. While that dialog is open and in front of you, the phone also offers the same link to any NFC reader, so someone can take the contact by tapping their phone against yours with no tag involved.
+### Sicherheitsanzeigen
 
-Sharing your own contact this way marks it as verified in person, so whoever imports it sees the **Verified contact** icon rather than the signed one. Relaying someone else's contact passes on only what your app had already recorded about them.
+Jeder Knoten trägt in der Knotenliste neben seinem Namen ein Sicherheitssymbol. Tippe darauf, um seine Bedeutung zu lesen, und wähle im Dialog **Alle Bedeutungen anzeigen** für die vollständige Legende. Die Detailseite zeigt denselben Zustand in Worten, als Zeile **Sicherheit**, die denselben Dialog öffnet.
 
-### Printing a name tag
+| Symbol | Bedeutung | Angezeigt für |
+|------|---------|-----------|
+| Person mit Schild und Häkchen (grün) | **Verifizierter Kontakt** — du hast den Schlüssel dieses Knotens persönlich verifiziert, indem ihr Kontakt-QR-Codes getauscht habt, daher ist seine Identität bestätigt. Das stärkste Vertrauenssignal in der Liste. Auch dein eigener verbundener Knoten trägt es | Jede Firmware-Version |
+| Knotensymbol mit Schild und Häkchen (grün) | **Signierter Knoten** — dieser Knoten signiert seine Sendungen mit seinem Identitätsschlüssel, daher ist seine Identität über die Zeit gleichbleibend, du hast sie aber nicht persönlich verifiziert. Bei Firmware 2.8 erscheint das Symbol allein aufgrund der Version, bevor eine signierte Sendung gehört wurde | Firmware 2.8 oder neuer, und jeder Knoten, dessen signierte Sendung dein Knoten verifiziert hat |
+| 🔒 Geschlossenes Schloss (grün) | **Public-Key-Verschlüsselung**: ein öffentlicher Schlüssel ist gespeichert und passt, daher sind Direktnachrichten an diesen Knoten verschlüsselt, außer dein eigener Knoten ist lizenziert | Firmware vor 2.8 oder keine gemeldete Version |
+| 🔓 Offenes Schloss (gelb) | **Kein öffentlicher Schlüssel**: für diesen Knoten wurde kein öffentlicher Schlüssel empfangen, daher ist ihm keine Direktnachricht möglich, außer dein eigener Knoten ist lizenziert. Verwende **Benutzerinfo anfordern** auf der Detailseite des Knotens, um einen anzufordern | Firmware vor 2.8 oder keine gemeldete Version |
+| Durchgestrichener Schlüssel (rot) | **Public-Key-Konflikt** — nachdem ein Schlüssel gespeichert war, ist ein anderer Schlüssel für diesen Knoten eingetroffen. Prüfe das, bevor du ihm vertraust | Jede Firmware-Version |
 
-On an Android phone with Bluetooth, **Print label** in the same dialog prints the contact as a name tag on a Niimbot D110 label printer loaded with 12 mm die-cut labels, or on a Niimbot B1 loaded with 50 mm wide die-cut labels. The tag carries the contact's QR code, its short and long name, and its node ID. On a D110, a short name that is a single emoji sits on the right like a pin, and the long name becomes the big line.
+Jeder Knoten mit Firmware 2.8 oder neuer signiert seine Sendungen. Auf dieser Firmware ist der signierte Zustand daher die Grundlage, und die Schlösser werden nicht angezeigt.
 
-The print sheet shows the label as it will print. Pick **Label length** to match the roll: 30 mm or 40 mm on a D110, where a 40 mm label adds a header band, and 30 mm, 50 mm round or 80 mm on a B1. A B1 prints a card with a header band across the top, the names and node ID on the left and the QR code on the right; the 80 mm card is the same one, larger. A round label has the band across its top, the short name over the QR code, and the long name and node ID under it. The sheet lays the label out for the D110 until a B1 has been connected, and from then on for the printer used last. Turn the printer on, close the Niimbot app if it is open, and tap the printer when it appears under **Printer**, then tap **Print**. The app remembers the length and the printer, and connects to that printer again the next time it is on and the sheet is open. The printer has its own Bluetooth connection, so your node stays connected.
+Direktnachrichten nutzen Public-Key-Verschlüsselung, daher braucht dein Knoten den öffentlichen Schlüssel des anderen Knotens, bevor er eine senden kann. Er lehnt den Versand ab, statt auf Kanalverschlüsselung zurückzufallen. Ein lizenzierter (Ham-)Knoten braucht keinen Schlüssel: Er verschlüsselt nie, daher gehen seine Direktnachrichten unverschlüsselt hinaus, und nur ein lizenzierter Knoten nimmt sie an. Schlüssel kommen in den Knoteninformationen an, deshalb verschwindet ein offenes Schloss meist von selbst, sobald dieser Knoten ordnungsgemäß gehört wurde.
 
-A long name that would make the QR code too dense to scan is shortened inside the code only, not on the label. A name too long to fit the label is cut with an ellipsis (…). When the printer stops, the sheet says why, such as an open cover or no labels.
+Ein Konflikt ersetzt nie den Schlüssel, den du schon hast. Die App behält den ersten gespeicherten Schlüssel und lehnt den neuen ab, wie es auch die Firmware tut. So kann eine versehentliche oder feindliche Knoteninfo verschlüsselte Nachrichten an einen Kontakt nicht unbemerkt unterbrechen. Die Detailseite des Knotens zeigt beide Schlüssel, **Gespeicherter öffentlicher Schlüssel** und **Neuer öffentlicher Schlüssel**; halte einen davon gedrückt, um ihn zu kopieren.
 
-To add someone else's contact, use the import button on the node list and choose **Scan Shared Contact QR Code**, **Scan Shared Contact NFC**, or **Input Shared Contact URL**. The app asks you to confirm with **Import Shared Contact?**, and warns you when the contact is one you already have.
+Bei Firmware 2.8 wird die Knotennummer aus dem öffentlichen Schlüssel abgeleitet. Ein Schlüssel, der eine gewählte Nummer ergibt, ist aber leicht zu erzeugen, daher beweist eine passende Nummer nichts. Wenn beide Schlüssel dieselbe Knotennummer ergeben, sagt die Warnung das ausdrücklich.
 
-## Display names
+Vergleiche beide Schlüssel mit dem Besitzer, bevor du einem von beiden vertraust. Erst wenn der Besitzer den neuen Schlüssel bestätigt hat, zum Beispiel nach dem Zurücksetzen eines Knotens mit Firmware älter als 2.8, halte den Knoten gedrückt, während du mit deinem Funkgerät verbunden bist, wähle **Entfernen** und lass die beiden Knoten erneut Schlüssel austauschen. Wenn du früher entfernst, vertraut dein Knoten dem Schlüssel, den er zuerst hört, und der ist vielleicht nicht der des Besitzers.
 
-You can give any node a local display name that replaces its long name in the node list, node details, messages, notifications, maps and the node tracker widget. Set it from the node's long-press menu (**Set display name**) or from the **Display name** card in node details. Saving an empty name clears it. Names are limited to 36 bytes of UTF-8, the same limit as the Apple app.
+## Schnellaktionen
 
-The avatar always shows the node's broadcast short name. While a display name is set, node details shows the node's broadcast long name in a **Long Name** row under the name, so the real name stays readable.
+In der Knotenliste kannst du:
+- **Tippen** auf einen Knoten, um seine Detailseite zu sehen
+- **Gedrückt halten** für Schnellaktionen:
+  - **Nachricht**, um eine Direktnachricht zu öffnen
+  - **Anzeigename festlegen**, um dem Knoten einen [lokalen Namen](#display-names) zu geben
+  - **Zu Favoriten hinzufügen** oder **Aus Favoriten entfernen**
+  - **Benachrichtigungen stummschalten** oder **Stummschaltung aufheben**, nur angezeigt, wenn dein eigener Knoten Firmware 2.7.18 oder neuer gemeldet hat
+  - **Route verfolgen**, das **Route verfolgen in** *N* **s** liest und nach jeder Traceroute-Anfrage 10 Sekunden deaktiviert bleibt
+  - **Kompass öffnen**, für einen Knoten mit Position
+  - **Mesh-Ansicht öffnen**, für einen Knoten mit Position auf einem Telefon, das die [AR-Mesh-Ansicht](map-and-waypoints#ar-mesh-view) unterstützt
+  - **Ignorieren** oder **Nicht mehr ignorieren**
+  - **Entfernen**
 
-Display names are stored only on this device. They are never sent over the mesh or handed to another app, so QR codes, contact sharing, opening a position in a maps app, and the message, node database and GPX exports all use the node's real name. App backups do include display names, the same as notes. Removing a node also removes its display name.
+Solange ein Knoten ignoriert wird, sind seine Aktionen Favorit, Nachricht, Route verfolgen und Entfernen deaktiviert.
 
-Your own node can have a display name too, from its **Display name** card. The **Edit name** item in your own node's long-press menu does something different: it changes the name your node broadcasts to everyone.
+Gedrückt halten auf **deinem eigenen Knoten** öffnet stattdessen ein eigenes Menü mit nur diesen Aktionen, die jeweils nur angezeigt werden, während der Knoten verbunden ist:
 
-## Filtering & sorting
+- **Status aktualisieren** öffnet den Bildschirm Benutzereinstellungen mit dem Cursor schon im Feld Statusnachricht. Dafür werden Firmware 2.7.20 oder neuer mit dem Modul Statusnachricht benötigt. Zum Feld selbst siehe [Einstellungen — Funkgerät & Benutzer](settings-radio-user).
+- **Namen bearbeiten** öffnet [Einstellungen – Funkgerät & Benutzer](settings-radio-user), wo du den Namen änderst, den dein Knoten allen sendet.
+- **Kontakt teilen** öffnet den [Kontaktdialog](#sharing-a-contact), mit Firmware 2.6.8 oder neuer.
 
-### Text search
+## Kontakt teilen
 
-Type in the **Filter** field to filter nodes by long name, short name, node ID (in hex or decimal), or status message. The list updates as you type, and the line above the field counts the nodes online, shown, and in total.
+Tippe auf der Detailseite eines Knotens auf **Kontakt teilen**, um einen Link und einen QR-Code für diesen Knoten zu erzeugen. Im selben Dialog öffnet **Link teilen** das Android-Teilen-Menü mit dem QR-Code als Bild angehängt, damit die Person, an die du ihn schickst, ihn auf einem anderen Bildschirm scannen kann (am Desktop speichert **QR-Code speichern** den Code stattdessen als PNG). **Auf NFC-Tag schreiben** speichert ihn auf einem beschreibbaren NFC-Tag, und **Kopieren** legt ihn in die Zwischenablage. Solange dieser Dialog geöffnet und vor dir ist, bietet das Telefon denselben Link auch jedem NFC-Lesegerät an. So kann jemand den Kontakt übernehmen, indem er sein Telefon an deins hält, ganz ohne Tag.
 
-### Filter toggles
+Wenn du deinen eigenen Kontakt auf diese Weise teilst, wird er als persönlich verifiziert markiert. Wer ihn importiert, sieht daher das Symbol **Verifizierter Kontakt** statt des signierten. Den Kontakt eines anderen weiterzugeben gibt nur weiter, was deine App bereits über ihn gespeichert hatte.
 
-The sort button at the end of the search field opens a menu with the sort options under **Sort by** and these toggles under **Filter by**.
+### Namensschild drucken
 
-| Filter                      | Beschreibung                                                                                                                                                                                                                                                                                                                                   |
-| --------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Hide offline nodes**      | Show only nodes heard within the last 2 hours                                                                                                                                                                                                                                                                                                  |
-| **Only show direct nodes**  | Show only nodes your node heard directly over LoRa, with no relay in between. Nodes heard over MQTT are left out                                                                                                                                                                                                               |
-| **Include unknown**         | Show nodes that haven't sent user info yet. **On by default**, so a node heard before its info arrives stays visible; these carry a badge marking them incomplete, and can't be direct messaged until their user info brings a public key, unless your own node is licensed, and then only a licensed node accepts the message |
-| **Exclude infrastructure**  | Hide infrastructure-role nodes (Router, Router Late, Client Base, and legacy Repeater nodes) and any node that can't be messaged, whatever its role                                                                                                                                                                         |
-| **Exclude MQTT**            | Hide nodes heard only via MQTT internet bridge                                                                                                                                                                                                                                                                                                 |
-| **Hide unheard nodes**      | Hide nodes your own node hasn't heard since its LoRa settings changed. Off by default, and it does nothing unless your node runs firmware 2.8.1 or newer                                                                                                                                       |
-| **Signed only**             | Show only nodes whose signed broadcasts your node has actually heard and verified. Stricter than the icon: a node on 2.8 shows as signed by its firmware version before any signed broadcast arrives, and a contact verified in person on older firmware isn't signed at all                   |
-| **Encrypted only**          | Show nodes with a matching public key on file, the key an encrypted direct message needs. A node with a key mismatch is excluded                                                                                                                                                                                               |
-| **Only show ignored Nodes** | Replace the list with the nodes you have ignored. Every other node is hidden while this is on, and a banner appears at the top of the list to take you back                                                                                                                                                                    |
+Auf einem Android-Telefon mit Bluetooth druckt **Etikett drucken** im selben Dialog den Kontakt als Namensschild auf einem Niimbot-D110-Etikettendrucker mit 12-mm-Stanzetiketten oder auf einem Niimbot B1 mit 50 mm breiten Stanzetiketten. Das Schild trägt den QR-Code des Kontakts, seinen Kurz- und Langnamen und seine Knoten-ID. Bei einem D110 steht ein Kurzname, der aus einem einzigen Emoji besteht, rechts wie eine Nadel, und der Langname wird zur großen Zeile.
 
-### Nodes not heard on your current Settings
+Das Druckblatt zeigt das Etikett so, wie es gedruckt wird. Wähle **Etikettenlänge** passend zur Rolle: 30 mm oder 40 mm auf einem D110, wobei ein 40-mm-Etikett einen Kopfbereich hinzufügt, und 30 mm, 50 mm rund oder 80 mm auf einem B1. Ein B1 druckt eine Karte mit einem Kopfbereich oben, die Namen und die Knoten-ID links und den QR-Code rechts; die 80-mm-Karte ist dieselbe, nur größer. Ein rundes Etikett hat den Kopfbereich oben, den Kurznamen über dem QR-Code und darunter den Langnamen und die Knoten-ID. Das Blatt richtet das Etikett für den D110 ein, bis ein B1 verbunden wurde, und danach für den zuletzt benutzten Drucker. Schalte den Drucker ein, schließe die Niimbot-App, falls sie offen ist, und tippe auf den Drucker, sobald er unter **Drucker** erscheint, dann auf **Drucken**. Die App merkt sich Länge und Drucker und verbindet sich beim nächsten Mal wieder mit diesem Drucker, wenn er eingeschaltet ist und das Blatt offen ist. Der Drucker hat seine eigene Bluetooth-Verbindung, daher bleibt dein Knoten verbunden.
 
-When your node's LoRa settings change — a different preset, region or frequency slot — nodes heard
-under the old settings are still in the list but can no longer be reached. On firmware 2.8.1 or
-newer, the app marks them with an orange last-heard time and a crossed-out signal icon, and shows a
-banner at the top of the list: **N nodes not heard on your current LoRa settings**. The count leaves
-out your favorites, your own node, and nodes heard only over MQTT.
+Ein langer Name, der den QR-Code zu dicht zum Scannen machen würde, wird nur im Code gekürzt, nicht auf dem Etikett. Ein Name, der nicht auf das Etikett passt, wird mit Auslassungszeichen (…) abgeschnitten. Wenn der Drucker anhält, nennt das Blatt den Grund, etwa eine offene Abdeckung oder keine Etiketten.
 
-The banner offers two actions:
+Um den Kontakt einer anderen Person hinzuzufügen, verwende die Import-Schaltfläche in der Knotenliste und wähle **Geteilten Kontakt-QR-Code scannen**, **Geteilten Kontakt per NFC scannen** oder **Geteilte Kontakt-URL eingeben**. Die App fragt zur Bestätigung **Geteilten Kontakt importieren?** und warnt, wenn du den Kontakt schon hast.
 
-- **Keep** dismisses the banner and leaves every node in place. The app remembers the choice for
-  each of those nodes, so the banner returns only for nodes you haven't kept. A kept node that your
-  node hears again is forgotten, and is counted again after a later settings change.
-- **Remove** asks you to confirm, then deletes every node the banner counted.
+## Anzeigenamen
 
-**Remove** is a bulk delete and there is no undo, so use **Keep** if you expect to switch back to
-the old settings. Removed nodes reappear if your node hears them again.
+Du kannst jedem Knoten einen lokalen Anzeigenamen geben. Er ersetzt den langen Namen in der Knotenliste, den Knotendetails, Nachrichten, Benachrichtigungen, Karten und dem Knoten-Tracker-Widget. Lege ihn über das Menü beim langen Drücken auf den Knoten fest (**Anzeigename festlegen**) oder über die Karte **Anzeigename** in den Knotendetails. Ein leeres Speichern entfernt ihn. Namen sind auf 36 Byte UTF-8 begrenzt, dasselbe Limit wie bei der Apple-App.
 
-The **Hide unheard nodes** filter does the same hiding without deleting anything.
+Der Avatar zeigt immer den gesendeten Kurznamen des Knotens. Solange ein Anzeigename gesetzt ist, zeigen die Knotendetails den gesendeten langen Namen in einer Zeile **Langname** unter dem Namen, damit der echte Name lesbar bleibt.
 
-### Sort options
+Anzeigenamen werden nur auf diesem Gerät gespeichert. Sie werden nie über das Mesh gesendet oder an eine andere App weitergegeben. QR-Codes, Kontaktteilen, das Öffnen einer Position in einer Karten-App sowie die Exporte von Nachrichten, Knotendatenbank und GPX verwenden deshalb den echten Namen des Knotens. App-Backups enthalten Anzeigenamen, genauso wie Notizen. Wenn du einen Knoten entfernst, wird auch sein Anzeigename entfernt.
 
-| Sortieren                                     | Beschreibung                                                       |
-| --------------------------------------------- | ------------------------------------------------------------------ |
-| **Last heard**                                | Most recently heard nodes first                                    |
-| **A-Z**                                       | Sorted by node long name                                           |
-| **Distance**                                  | Nearest nodes first (requires position sharing) |
-| **Hops away**                                 | Fewest relay hops first                                            |
-| **Channel**                                   | Grouped by channel index                                           |
-| **via MQTT**                                  | Grouped by MQTT vs. node-heard                     |
-| **via Favorite** (default) | Favorited nodes first, then the rest                               |
+Auch dein eigener Knoten kann einen Anzeigenamen haben, über seine Karte **Anzeigename**. Der Eintrag **Namen bearbeiten** im Menü beim langen Drücken auf deinen eigenen Knoten tut etwas anderes: Er ändert den Namen, den dein Knoten allen sendet.
 
-## Nodes per hop
+## Filtern & Sortieren
 
-Tap the hop-histogram icon in the node list's app bar to open **Nodes per Hop**, a bar chart of how many nodes sit at each hop distance (0 = direct, 1 = one relay away, and so on). Filter the chart to a last-heard window — **All**, **1 Hour**, **8 Hours** or **24H** — to compare the last hour with a longer period and gauge how busy and spread out your local mesh is.
+### Textsuche
 
-## Node detail
+Gib im Feld **Filter** einen Text ein, um Knoten nach langem Namen, Kurzname, Knoten-ID (hex oder dezimal) oder Statusnachricht zu filtern. Die Liste aktualisiert sich beim Tippen, und die Zeile über dem Feld zählt die Knoten online, angezeigt und insgesamt.
 
-Tapping a node opens the detail view with comprehensive information. See [Node Metrics](node-metrics) for full details on metrics and telemetry.
+### Filterschalter
 
-Signal quality is rated against your radio's demodulation floor: its modem preset's, or its spreading factor's on custom LoRa settings. The same SNR can be good on a long-range preset and poor on a faster one. Traceroute and neighbor-info SNR colors use that floor too. RSSI text has its own strength colors; it affects the quality rating only when a noise-floor reading is also available.
+Die Sortierschaltfläche am Ende des Suchfelds öffnet ein Menü mit den Sortieroptionen unter **Sortieren nach** und diesen Schaltern unter **Filtern nach**.
 
-The Details card carries the node's short name, role, status message, IDs, last heard time, hops away, uptime, SNR and RSSI, the transport it was last heard over, its **Security** state, and its public key:
+| Filter | Beschreibung |
+|--------|--------|
+| **Offline-Knoten ausblenden** | Zeigt nur Knoten, die in den letzten 2 Stunden gehört wurden |
+| **Nur direkte Knoten anzeigen** | Zeigt nur Knoten, die dein Knoten direkt über LoRa gehört hat, ohne Relais dazwischen. Über MQTT gehörte Knoten bleiben weg |
+| **Unbekannte einschließen** | Zeigt Knoten, die noch keine Benutzerinfo gesendet haben. **Standardmäßig an**, damit ein Knoten sichtbar bleibt, der gehört wurde, bevor seine Info eintraf; diese tragen ein Abzeichen, das sie als unvollständig kennzeichnet, und können keine Direktnachricht erhalten, bis ihre Benutzerinfo einen öffentlichen Schlüssel liefert, außer dein eigener Knoten ist lizenziert — dann nimmt nur ein lizenzierter Knoten die Nachricht an |
+| **Infrastruktur ausschließen** | Blendet Knoten mit Infrastrukturrolle aus (Router, Router Late, Client Base und veraltete Repeater-Knoten) sowie jeden Knoten, dem keine Nachricht gesendet werden kann, unabhängig von seiner Rolle |
+| **MQTT ausschließen** | Blendet Knoten aus, die nur über die MQTT-Internetbrücke gehört wurden |
+| **Nicht gehörte Knoten ausblenden** | Blendet Knoten aus, die dein Knoten seit der Änderung seiner LoRa-Einstellungen nicht gehört hat. Standardmäßig aus, und ohne Wirkung, solange dein Knoten nicht Firmware 2.8.1 oder neuer hat |
+| **Nur signierte** | Zeigt nur Knoten, deren signierte Sendungen dein Knoten tatsächlich gehört und verifiziert hat. Strenger als das Symbol: Ein Knoten mit 2.8 wird anhand seiner Firmware-Version als signiert angezeigt, bevor eine signierte Sendung eintrifft, und ein persönlich verifizierter Kontakt auf älterer Firmware ist gar nicht signiert |
+| **Nur verschlüsselte** | Zeigt Knoten mit einem passenden gespeicherten öffentlichen Schlüssel, den eine verschlüsselte Direktnachricht braucht. Ein Knoten mit Schlüsselkonflikt wird ausgeschlossen |
+| **Nur ignorierte Knoten anzeigen** | Ersetzt die Liste durch die Knoten, die du ignoriert hast. Alle anderen Knoten sind bei aktivem Schalter ausgeblendet, und oben in der Liste erscheint ein Banner, das dich zurückbringt |
 
-![Node detail section](../../assets/screenshots/nodes_detail_section.png)
+### Knoten, die auf deinen aktuellen Einstellungen nicht gehört wurden
 
-Inline status indicators show key metrics at a glance:
+Wenn sich die LoRa-Einstellungen deines Knotens ändern — eine andere Voreinstellung, Region oder Frequenzposition —,
+bleiben Knoten, die unter den alten Einstellungen gehört wurden, in der Liste, sind aber nicht mehr erreichbar.
+Bei Firmware 2.8.1 oder neuer markiert die App sie mit einer orangen Zeit „zuletzt gehört" und einem durchgestrichenen Signalsymbol
+und zeigt oben in der Liste ein Banner: **N Knoten nicht auf deinen aktuellen LoRa-Einstellungen gehört**. Die Zählung lässt
+Favoriten, deinen eigenen Knoten und nur über MQTT gehörte Knoten aus.
 
-| Indicator      | Bildschirmfoto                                                |
-| -------------- | ------------------------------------------------------------- |
-| Signal quality | ![Signal](../../assets/screenshots/nodes_signal_info.png)     |
-| Akkustand      | ![Battery](../../assets/screenshots/nodes_battery_info.png)   |
-| Hop count      | ![Hops](../../assets/screenshots/nodes_hops_info.png)         |
-| Zuletzt gehört | ![Last heard](../../assets/screenshots/nodes_last_heard.png)  |
-| Distanz        | ![Distance](../../assets/screenshots/nodes_distance_info.png) |
+Das Banner bietet zwei Aktionen:
 
-### Hardware support status
+- **Behalten** schließt das Banner und lässt jeden Knoten an seinem Platz. Die App merkt sich die Wahl für jeden dieser Knoten,
+  daher kehrt das Banner nur für Knoten zurück, die du nicht behalten hast.
+  Ein behaltener Knoten, den dein Knoten erneut hört, wird vergessen und nach einer späteren Einstellungsänderung wieder gezählt.
+- **Entfernen** fragt nach Bestätigung und löscht dann jeden Knoten, den das Banner gezählt hat.
 
-When a node's hardware is recognized, the detail view names the device and marks its support status, taken from the MT_SW device registry rather than the app:
+**Entfernen** ist ein Massenlöschvorgang ohne Rückgängig,
+daher verwende **Behalten**, wenn du erwartest, zu den alten Einstellungen zurückzuwechseln. Entfernte Knoten erscheinen wieder, wenn dein Knoten sie erneut hört.
 
-| Mark                                 | Bedeutung                                                                                                                                       |
-| ------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| Rosette (green)   | **Supported** — hardware the MT_SW project actively supports                                                                               |
-| Wrench (sky blue) | **Independent maker hardware** — built and tested by an independent maker, shown as its own rung whether or not the project has promoted it yet |
-| Unverified (red)  | **Supported by the community** — hardware the project does not actively support, including legacy boards                                 |
+Der Filter **Nicht gehörte Knoten ausblenden** blendet auf dieselbe Weise aus, löscht aber nichts.
 
-The label always accompanies the mark, so the status is never conveyed by color alone.
+### Sortieroptionen
 
-### 3D device model
+| Sortierung | Beschreibung |
+|------|-------------|
+| **Zuletzt gehört** | Zuletzt gehörte Knoten zuerst |
+| **A-Z** | Nach langem Knotennamen sortiert |
+| **Entfernung** | Nächste Knoten zuerst (setzt Positionsfreigabe voraus) |
+| **Hops entfernt** | Wenigste Relais-Hops zuerst |
+| **Kanal** | Nach Kanalindex gruppiert |
+| **über MQTT** | Gruppiert nach MQTT bzw. direkt gehört |
+| **über Favorit** (Standard) | Favoritenknoten zuerst, dann der Rest |
 
-When the Meshtastic web flasher has a 3D model of the node's hardware, the device picture on the detail screen carries a 3D badge. Tap it to open the model full screen, where a drag turns it. On Google Play builds, **View in your space** places the model on a real surface at real size through ARCore, and on Android 10 and later the shutter button saves the view to Pictures/MT_SW. FOSS and desktop builds show the model without the AR view.
+## Knoten pro Hop
 
-The banana button (**Banana for scale**) stands a real-size banana beside the device, in the model viewer and in the AR view. The banana is 185 mm (7.3 in) tall, so it shows how big the device is. It is off each time you open the model.
+Tippe in der App-Leiste der Knotenliste auf das Hop-Histogramm-Symbol, um **Knoten pro Hop** zu öffnen. Das ist ein Balkendiagramm, wie viele Knoten in jeder Hop-Entfernung liegen (0 = direkt, 1 = ein Relais entfernt, und so weiter). Filtere das Diagramm nach einem Zeitfenster für „zuletzt gehört" — **Alle**, **1 Stunde**, **8 Stunden** oder **24 Std.** —, um die letzte Stunde mit einem längeren Zeitraum zu vergleichen und einzuschätzen, wie ausgelastet und verteilt dein lokales Mesh ist.
 
-On an Android XR headset, the Google Play build's **View in your space** stands the model in the room beside the app, at real size. The banana comes with it when it is on. Pinch and drag the model to move it.
+## Knotendetails
 
-On Android, the model of the node you are connected to shows that node's live screen on its display, in the model viewer, in the AR view and on an Android XR headset. It is the same picture as the [Mirror](debug-logs#mirror) tab, so it needs the same firmware.
+Ein Tipp auf einen Knoten öffnet die Detailansicht mit umfassenden Informationen. Siehe [Knotenmesswerte](node-metrics) für alle Details zu Messwerten und Telemetrie.
 
-### Device links ("I want one")
+Die Signalqualität wird anhand deiner Modem-Voreinstellung bewertet. Derselbe SNR kann auf einer Reichweiten-Voreinstellung gut und auf einer schnelleren schlecht sein. Die SNR-Farben bei Traceroute und Nachbarinfo verwenden ebenfalls diese Voreinstellung. Der RSSI-Text hat eigene Stärkefarben; er beeinflusst die Qualitätsbewertung nur, wenn zusätzlich ein Messwert für das Grundrauschen vorliegt.
 
-Sobald die Hardware eines Knotens erkannt wird, zeigt die Detailansicht einen ausklappbaren Bereich mit der Bezeichnung **„Ich möchte eins“** an. Dieser enthält Links zu Bezugsquellen oder weiterführenden Informationen zu dem jeweiligen Gerät – etwa zur Produktseite des Herstellers, zu Produktvarianten sowie zu Angeboten auf regionalen Marktplätzen (wie AliExpress, Amazon und unterstützten Händlern), gefiltert nach Ihrem Land. Each link opens through the `msh.to` redirect service. Devices with no matching links don't show the section.
+Die Karte Details enthält den Kurznamen des Knotens, seine Rolle, Statusnachricht, IDs, Zeit seit dem letzten Hören, Hops entfernt, Betriebszeit, SNR und RSSI, den Übertragungsweg, über den er zuletzt gehört wurde, seinen Status **Sicherheit** und seinen öffentlichen Schlüssel:
 
-A full, browsable directory of every link is also available at **Settings → Device Links**. The item is hidden while you have Settings open for a remote node.
+![Abschnitt Knotendetails](../../assets/screenshots/nodes_detail_section.png)
 
-Some of these are affiliate links. Both places say so above the links: product links may be affiliate links, and purchases may earn Meshtastic a commission.
+Eingebettete Statusanzeigen zeigen die wichtigsten Messwerte auf einen Blick:
 
-### Remote shell
+| Anzeige | Screenshot |
+|-----------|------------|
+| Signalqualität | ![Signal](../../assets/screenshots/nodes_signal_info.png) |
+| Akkustand | ![Akku](../../assets/screenshots/nodes_battery_info.png) |
+| Anzahl Hops | ![Hops](../../assets/screenshots/nodes_hops_info.png) |
+| Zuletzt gehört | ![Zuletzt gehört](../../assets/screenshots/nodes_last_heard.png) |
+| Entfernung | ![Entfernung](../../assets/screenshots/nodes_distance_info.png) |
 
-**Open terminal**, in the node's **Administration** card, opens a shell on a Linux node running `meshtasticd` 2.8.2 or later, carried over the mesh. The node accepts it only from a node whose public key is in its **Security → Admin key** list, the same list remote administration uses. The shell is off unless the node's operator turns it on, with `DMShell: true` under `Security` in its `config.yaml`. The app starts that admin session first if there isn't one, and the card's title shows whether it is active. The row can appear on any `meshtasticd` node before the app knows its firmware version; an older node refuses the shell when it opens. The terminal takes the whole window. If the node never answers, the screen says so after a minute; a node with the shell off answers nothing.
+### Status der Hardwareunterstützung
 
-The mesh carries a few hundred bytes a second, and the terminal is built around that:
+Wenn die Hardware eines Knotens erkannt wird, nennt die Detailansicht das Gerät und zeigt seinen Unterstützungsstatus. Dieser stammt aus der Geräteliste des ursprünglichen Projekts, nicht aus der App:
 
-- Once the node has echoed the first character of a line, what you type appears **underlined** at the cursor until the node echoes it back. At a prompt that doesn't echo, such as a password, nothing you type is shown; in line mode the command box masks its text and keeps it out of history.
-- The subtitle shows the measured round trip. When the node stops answering, a line at the top of the terminal says how long ago it was last heard.
-- The two rows of extra keys give **ESC**, **TAB**, arrows, **HOME**, **END**, **PGUP** and **PGDN**. **CTRL** and **ALT** are sticky: tap once to apply to the next key, twice to lock, a third time to release. **CTRL** then **c** interrupts a running command. A hardware keyboard's Ctrl and Alt work as usual.
-- **Line mode**, in the **⋮** menu, gives you a command box: each command goes out in one transmission, **↑** and **↓** recall earlier commands without asking the node, and chips offer common commands for a `meshtasticd` host. It is the cheapest way to use the shell on a busy mesh.
-- The **⋮** menu also pastes from the clipboard and changes the text size.
+| Markierung | Bedeutung |
+| --- | --- |
+| Rosette (grün) | **Unterstützt** — Hardware, die das ursprüngliche Projekt aktiv unterstützt |
+| Schraubenschlüssel (himmelblau) | **Unabhängige Maker-Hardware** — von einem unabhängigen Maker gebaut und getestet; sie wird als eigene Stufe angezeigt, ob das Projekt sie schon übernommen hat oder nicht |
+| Unverifiziert (rot) | **Von der Community unterstützt** — Hardware, die das Projekt nicht aktiv unterstützt, einschließlich älterer Boards |
 
-Color, progress lines and `clear` display as they would in a desktop terminal. Full-screen programs such as `vi` or `top` redraw the whole screen for each key, which the mesh cannot carry, so the terminal shows a notice instead.
+Das Label begleitet die Markierung immer, daher wird der Status nie allein über die Farbe vermittelt.
 
-## When no nodes appear
+### 3D-Gerätemodell
 
-The list stays empty until your node hears another node.
+Wenn der Meshtastic-Web-Flasher ein 3D-Modell der Hardware des Knotens hat, trägt das Gerätebild auf dem Detailbildschirm ein 3D-Abzeichen. Tippe darauf, um das Modell im Vollbild zu öffnen, wo ein Ziehen es dreht. Bei Google-Play-Builds platziert **In deinem Raum anzeigen** das Modell über ARCore in Originalgröße auf einer echten Fläche. Ab Android 10 speichert der Auslöser die Ansicht unter Bilder/MT_SW. FOSS- und Desktop-Builds zeigen das Modell ohne AR-Ansicht.
 
-- **No device connected** — the app isn't connected to a node. See [Connections](connections).
-- **Searching for nodes** — the node is connected and listening, but nothing has arrived yet. Check that its region and modem preset match the mesh around you, and leave **Include unknown** on so a node that hasn't yet sent its name still appears. See [Settings — Radio & User](settings-radio-user).
-- A node you expect is missing — check the filter toggles. **Only show direct nodes**, **Exclude MQTT**, and **Exclude infrastructure** each hide a whole category of node.
+Der Bananen-Button (**Banane zum Vergleich**) stellt eine Banane in Originalgröße neben das Gerät, sowohl im Modellbetrachter als auch in der AR-Ansicht. Die Banane ist 185 mm (7,3 Zoll) hoch, damit man sieht, wie groß das Gerät ist. Sie ist bei jedem Öffnen des Modells ausgeschaltet.
 
-## Related Topics
+### Gerätelinks („Ich will eins")
 
-- [Node Metrics](node-metrics) — detailed telemetry dashboards for each node
-- [Messages & Channels](messages-and-channels) — send a direct message to a node
-- [Map & Waypoints](map-and-waypoints) — view node positions geographically
-- [Local Mesh Discovery](discovery) — traceroute and neighbor info for topology exploration
-- [Signal Meter](signal-meter) — understand what the signal bars mean
+Wenn die Hardware eines Knotens erkannt wird, zeigt die Detailansicht einen einklappbaren Abschnitt **„Ich will eins"** mit Links zu Orten, an denen man das Gerät kaufen oder mehr darüber erfahren kann: die Produktseite des Herstellers, Produktvarianten und regionale Marktplatz-Angebote (etwa AliExpress, Amazon und unterstützte Händler), gefiltert auf dein Land. Jeder Link öffnet sich über den Weiterleitungsdienst `msh.to`. Geräte ohne passende Links zeigen den Abschnitt nicht.
+
+Ein vollständiges, durchsuchbares Verzeichnis aller Links ist außerdem unter **Einstellungen → Gerätelinks** verfügbar. Der Eintrag ist ausgeblendet, solange die Einstellungen für einen Remote-Knoten geöffnet sind.
+
+Einige davon sind Partnerlinks. Beide Orte weisen oberhalb der Links darauf hin: Produktlinks können Partnerlinks sein, und Käufe können Meshtastic eine Provision einbringen.
+
+### Remote-Shell
+
+**Terminal öffnen** in der Karte **Administration** des Knotens öffnet eine Shell auf einem Linux-Knoten mit `meshtasticd` 2.8.2 oder neuer, die über das Mesh übertragen wird. Der Knoten nimmt sie nur von einem Knoten an, dessen öffentlicher Schlüssel in seiner Liste **Sicherheit → Admin-Schlüssel** steht, derselben Liste, die auch die Fernadministration nutzt. Die Shell ist aus, bis der Betreiber des Knotens sie mit `DMShell: true` unter `Security` in seiner `config.yaml` einschaltet. Die App startet zuerst eine Admin-Sitzung, falls keine besteht; der Titel der Karte zeigt, ob sie aktiv ist. Die Zeile kann bei jedem `meshtasticd`-Knoten erscheinen, bevor die App seine Firmware-Version kennt. Ein älterer Knoten verweigert die Shell beim Öffnen. Das Terminal füllt das ganze Fenster. Antwortet der Knoten nie, sagt der Bildschirm es nach einer Minute; ein Knoten mit ausgeschalteter Shell antwortet überhaupt nicht.
+
+Das Mesh überträgt einige hundert Byte pro Sekunde, und das Terminal ist darauf ausgelegt:
+
+- Sobald der Knoten das erste Zeichen einer Zeile zurückgespiegelt hat, wird das, was du tippst, am Cursor **unterstrichen** angezeigt, bis der Knoten es zurückspiegelt. Bei einer Eingabeaufforderung, die nicht spiegelt, etwa einem Passwort, wird nichts von dem angezeigt, was du tippst. Im Zeilenmodus maskiert das Befehlsfeld seinen Text und hält ihn aus dem Verlauf heraus.
+- Der Untertitel zeigt die gemessene Umlaufzeit. Antwortet der Knoten nicht mehr, sagt eine Zeile oben im Terminal, wie lange er zuletzt gehört wurde.
+- Die beiden Zeilen mit Zusatztasten bieten **ESC**, **TAB**, Pfeile, **POS1**, **ENDE**, **BILD↑** und **BILD↓**. **STRG** und **ALT** bleiben haften: einmal tippen wirkt auf die nächste Taste, zweimal sperrt, ein drittes Mal hebt auf. **STRG** und dann **c** unterbricht einen laufenden Befehl. Strg und Alt einer Hardware-Tastatur funktionieren wie gewohnt.
+- **Zeilenmodus** im Menü **⋮** gibt dir ein Befehlsfeld: Jeder Befehl wird in einer einzigen Übertragung gesendet, **↑** und **↓** rufen frühere Befehle ab, ohne den Knoten zu fragen, und Chips bieten gängige Befehle für einen `meshtasticd`-Host an. Es ist der günstigste Weg, die Shell in einem ausgelasteten Mesh zu nutzen.
+- Das Menü **⋮** fügt außerdem aus der Zwischenablage ein und ändert die Textgröße.
+
+Farben, Fortschrittszeilen und `clear` werden so angezeigt, wie in einem Desktop-Terminal. Vollbildprogramme wie `vi` oder `top` zeichnen bei jeder Taste den ganzen Bildschirm neu, was das Mesh nicht übertragen kann. Deshalb zeigt das Terminal stattdessen einen Hinweis.
+
+## Wenn keine Knoten erscheinen
+
+Die Liste bleibt leer, bis dein Knoten einen anderen Knoten hört.
+
+- **Kein Gerät verbunden** — die App ist mit keinem Knoten verbunden. Siehe [Verbindungen](connections).
+- **Suche nach Knoten** — der Knoten ist verbunden und hört zu, aber es ist noch nichts angekommen. Prüfe, ob Region und Modem-Voreinstellung zum Mesh in deiner Umgebung passen, und lass **Unbekannte einschließen** aktiviert, damit ein Knoten, der seinen Namen noch nicht gesendet hat, trotzdem erscheint. Siehe [Einstellungen — Funkgerät & Benutzer](settings-radio-user).
+- Ein erwarteter Knoten fehlt — prüfe die Filterschalter. **Nur direkte Knoten anzeigen**, **MQTT ausschließen** und **Infrastruktur ausschließen** blenden jeweils eine ganze Kategorie von Knoten aus.
+
+## Verwandte Themen
+
+- [Knotenmesswerte](node-metrics) — detaillierte Telemetrie-Dashboards für jeden Knoten
+- [Nachrichten & Kanäle](messages-and-channels) — eine Direktnachricht an einen Knoten senden
+- [Karte & Wegpunkte](map-and-waypoints) — Knotenpositionen geografisch anzeigen
+- [Lokale Mesh-Erkundung](discovery) — Traceroute und Nachbarinfo zur Erkundung der Topologie
+- [Signalmesser](signal-meter) — verstehen, was die Signalbalken bedeuten

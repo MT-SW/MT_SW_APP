@@ -1,9 +1,9 @@
 ---
-title: Messages & Channels
-parent: User Guide
+title: Nachrichten & Kanäle
+parent: Benutzerhandbuch
 nav_order: 3
 last_updated: 2026-12-22
-description: Send and receive messages, manage channels, configure encryption, search conversations, and use quick chat, reactions, and message actions.
+description: Nachrichten senden und empfangen, Kanäle verwalten, Verschlüsselung einrichten, Unterhaltungen durchsuchen sowie Schnellchat, Reaktionen und Nachrichtenaktionen nutzen.
 aliases:
   - channels
   - direct-messages
@@ -11,302 +11,305 @@ aliases:
   - conversations
 ---
 
-# Messages & Channels
+# Nachrichten & Kanäle
 
-MT_SW supports two communication modes: **channel broadcasts** and **direct messages**.
+MT_SW unterstützt zwei Kommunikationsarten: **Kanal-Rundnachrichten** und **Direktnachrichten**.
 
 ## Kanäle
 
-Channels are shared communication groups. All nodes configured with the same channel key can read and send messages on that channel.
+Kanäle sind gemeinsame Kommunikationsgruppen. Alle Knoten, die mit demselben Kanalschlüssel eingerichtet sind, können auf diesem Kanal Nachrichten lesen und senden.
 
-### Default Channel
+### Standardkanal
 
-Every MT_SW node comes with a default **LongFast** channel. It is encrypted with a well-known default key, so anyone running MT_SW on the same preset can read it.
+Jeder Mesh-Knoten kommt mit dem Standardkanal **LongFast**. Er ist mit einem bekannten Standardschlüssel verschlüsselt, daher kann ihn jeder lesen, der dasselbe Preset verwendet.
 
 ### Kanalsicherheit
 
-Each channel carries a lock icon that shows how well it is protected. Tap the icon to see the same explanation inside the app.
+Jeder Kanal hat ein Schloss-Symbol, das zeigt, wie gut er geschützt ist. Tippe auf das Symbol, um dieselbe Erklärung direkt in der App zu sehen.
 
-| Symbol                             | What it means                                                                                                                                         |
-| ---------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Green closed lock                  | The channel is securely encrypted, with either a 128-bit or a 256-bit AES key.                                                        |
-| Yellow open lock                   | The channel is not securely encrypted — it uses no key at all, or a well-known one-byte key — and it does not carry precise location. |
-| Red open lock                      | Not securely encrypted, and the channel carries precise location data.                                                                |
-| Red open lock with a warning badge | Not securely encrypted, carrying precise location data, and uplinking that data to the internet over MQTT.                            |
+| Symbol | Bedeutung |
+|--------|-----------|
+| Grünes geschlossenes Schloss | Der Kanal ist sicher verschlüsselt, mit einem AES-Schlüssel mit 128 oder 256 Bit. |
+| Gelbes offenes Schloss | Der Kanal ist nicht sicher verschlüsselt — er verwendet gar keinen Schlüssel oder einen bekannten Ein-Byte-Schlüssel — und überträgt keinen genauen Standort. |
+| Rotes offenes Schloss | Nicht sicher verschlüsselt, und der Kanal überträgt genaue Standortdaten. |
+| Rotes offenes Schloss mit Warnabzeichen | Nicht sicher verschlüsselt, überträgt genaue Standortdaten und leitet diese Daten über MQTT ins Internet weiter. |
 
-Key length alone does not change the icon: a 128-bit key and a 256-bit key both show the green lock.
+Allein die Schlüssellänge ändert das Symbol nicht: Ein 128-Bit- und ein 256-Bit-Schlüssel zeigen beide das grüne Schloss.
 
-> 🔒 **Security:** Always configure a unique PSK for private communications. The default channel is intentionally open so new users can discover the mesh — but you should create a separate encrypted channel for anything sensitive.
+> 🔒 **Sicherheit:** Richte für private Kommunikation immer einen eigenen PSK ein. Der Standardkanal ist bewusst offen, damit neue Nutzer das Mesh finden können. Für alles Vertrauliche solltest du aber einen eigenen verschlüsselten Kanal anlegen.
 
-### Adding a Channel
+### Kanal hinzufügen
 
-1. Connect to your node. The **Channels** row stays grayed out until the app has a connection — see [Connections](connections).
-2. Go to **Settings**, then tap **Channels** under **Configuration**.
-3. Tap the **+** button to add a channel. The editor opens on the new entry.
-4. Set the channel name and the **PSK**, and choose whether the channel uses MQTT uplink and downlink. Naming a new channel generates a fresh 256-bit key for you; the refresh icon beside **PSK** generates another one.
-5. Tap **Save** to close the editor. The change is still only on your phone.
-6. Tap **Send** at the bottom of the channel list to write the changes to the node. **Cancel**, or leaving the screen without tapping **Send**, throws them away.
-7. Optional: share the channels with the people who need access — see [Sharing and importing channels](#sharing-and-importing-channels).
+1. Verbinde dich mit deinem Knoten. Die Zeile **Kanäle** bleibt ausgegraut, bis die App eine Verbindung hat — siehe [Verbindungen](connections).
+2. Gehe zu **Einstellungen** und tippe unter **Konfiguration** auf **Kanäle**.
+3. Tippe auf die Schaltfläche **+**, um einen Kanal hinzuzufügen. Der Editor öffnet sich mit dem neuen Eintrag.
+4. Lege den Kanalnamen und den **PSK** fest und wähle, ob der Kanal MQTT-Uplink und -Downlink nutzt. Beim Benennen eines neuen Kanals erzeugt die App für dich einen frischen 256-Bit-Schlüssel. Das Aktualisierungssymbol neben **PSK** erzeugt einen weiteren.
+5. Tippe auf **Speichern**, um den Editor zu schließen. Die Änderung existiert bis dahin nur auf deinem Telefon.
+6. Tippe unten in der Kanalliste auf **Senden**, um die Änderungen auf den Knoten zu schreiben. **Abbrechen** oder das Verlassen des Bildschirms ohne Tippen auf **Senden** verwirft sie.
+7. Optional: Teile die Kanäle mit den Personen, die Zugriff brauchen — siehe [Kanäle teilen und importieren](#sharing-and-importing-channels).
 
-Tapping an existing channel opens the same editor, where you can change the name, the PSK, MQTT uplink and downlink, and position precision. On a channel that is not securely encrypted, **Precise location** is disabled and the precision slider stops at 15 bits. On firmware 2.7.13 or newer the editor also has **Mute on radio**, for your own node and over remote admin. It silences the channel's buzzer, LED and screen alerts on the radio, and its notifications in every app connected to it, except a critical alert or a message that mentions you. A message with a bell character still sets off the radio's bell alerts, if those are on. On the **Messages** tab such a channel shows the mute icon, and its **Mute notifications** dialog says it is muted on the radio. A shared channel code never carries a mute, and an import keeps the mutes the app last read from your node. Every edit on this screen — adding, editing, deleting, or dragging a channel into a new order — waits on **Send** the same way.
+Tippst du auf einen bestehenden Kanal, öffnet sich derselbe Editor. Dort kannst du den Namen, den PSK, MQTT-Uplink und -Downlink sowie die Genauigkeit der Position ändern. Bei einem Kanal, der nicht sicher verschlüsselt ist, ist **Genauer Standort** deaktiviert, und der Genauigkeitsschieber stoppt bei 15 Bit. Ab Firmware 2.7.13 hat der Editor außerdem **Am Funkgerät stummschalten** für deinen eigenen Knoten und über Fernadministration. Dadurch werden die Summer-, LED- und Bildschirmwarnungen des Kanals am Funkgerät stummgeschaltet, ebenso seine Benachrichtigungen in jeder verbundenen App, außer bei einer kritischen Warnung oder einer Nachricht, die dich erwähnt. Eine Nachricht mit einem Glockenzeichen löst trotzdem die Glockenwarnungen des Funkgeräts aus, wenn diese aktiv sind. Auf dem Tab **Nachrichten** zeigt so ein Kanal das Stummschalt-Symbol, und sein Dialog **Benachrichtigungen stummschalten** sagt, dass er am Funkgerät stummgeschaltet ist. Ein geteilter Kanalcode überträgt nie eine Stummschaltung, und ein Import behält die Stummschaltungen, die die App zuletzt von deinem Knoten gelesen hat. Jede Änderung auf diesem Bildschirm — Hinzufügen, Bearbeiten, Löschen oder das Verschieben eines Kanals in eine neue Reihenfolge — wartet wie bei den anderen Änderungen auf **Senden**.
 
-### Sharing and importing channels
+### Kanäle teilen und importieren
 
-On the **Channels** screen, tap **Share Channels** to show a QR code and a link for the channels on your node. On Android, sharing the link attaches the QR code as an image too. On desktop, **Save QR code** saves the code as a PNG, as it does in a browser that can't share text. Choose what the code does on the other person's node before you hand it out:
+Tippe auf dem Bildschirm **Kanäle** auf **Kanäle teilen**, um einen QR-Code und einen Link für die Kanäle deines Knotens anzuzeigen. Auf Android hängt das Teilen des Links auch den QR-Code als Bild an. Auf dem Desktop speichert **QR-Code speichern** den Code als PNG, so wie es auch in einem Browser geschieht, der keinen Text teilen kann. Lege vor der Weitergabe fest, was der Code auf dem Knoten der anderen Person bewirkt:
 
-- **Replace** overwrites every channel on their node with yours and applies your LoRa settings.
-- **Add** keeps their channels and LoRa settings and appends yours.
+- **Ersetzen** überschreibt jeden Kanal auf ihrem Knoten mit deinen und übernimmt deine LoRa-Einstellungen.
+- **Hinzufügen** behält ihre Kanäle und LoRa-Einstellungen und hängt deine an.
 
-On an Android phone with Bluetooth, **Print label** in that dialog prints the code as a channel label on a Niimbot D110 or B1 label printer, the same way a [contact prints as a name tag](nodes#printing-a-name-tag). The label names the first channel, its region and preset, and says whether scanning it adds channels or replaces them. A set of channels whose QR code would be too dense to scan from the label is not printed; share fewer channels to print one.
+Auf einem Android-Telefon mit Bluetooth druckt **Etikett drucken** in diesem Dialog den Code als Kanaletikett auf einem Etikettendrucker Niimbot D110 oder B1. Das funktioniert genauso wie ein [Kontakt, der als Namensschild gedruckt wird](nodes#printing-a-name-tag). Das Etikett nennt den ersten Kanal, dessen Region und Preset und sagt, ob das Scannen Kanäle hinzufügt oder ersetzt. Eine Gruppe von Kanälen, deren QR-Code für das Scannen vom Etikett zu dicht wäre, wird nicht gedruckt. Teile dann weniger Kanäle, um ein Etikett zu drucken.
 
-To take in someone else's channels, use the import button on the same screen: **Scan Shared Channels QR Code**, **Input Shared Channels URL**, or, on a phone with NFC, **Scan Shared Channels NFC**. The **Import channels** dialog lists the incoming channels. A code made with **Replace** opens with **Replace** selected, a code made with **Add** offers only **Add**, and the **Replace** and **Add** control only picks the mode: nothing changes on your node until you tap **Replace channels** or **Add channels**. A channel that forwards messages to or from MQTT, or shares your location, says so on its row.
+Um die Kanäle einer anderen Person zu übernehmen, nutze die Importschaltfläche auf demselben Bildschirm: **Geteilten Kanal-QR-Code scannen**, **Geteilte Kanal-URL eingeben** oder auf einem Telefon mit NFC **Geteilte Kanäle per NFC scannen**. Der Dialog **Kanäle importieren** listet die eingehenden Kanäle. Ein Code, der mit **Ersetzen** erstellt wurde, öffnet sich mit ausgewähltem **Ersetzen**, ein mit **Hinzufügen** erstellter Code bietet nur **Hinzufügen** an. Die Steuerung **Ersetzen** und **Hinzufügen** wählt nur den Modus. Auf deinem Knoten ändert sich erst etwas, wenn du auf **Kanäle ersetzen** oder **Kanäle hinzufügen** tippst. Ein Kanal, der Nachrichten von oder zu MQTT weiterleitet oder deinen Standort teilt, sagt das in seiner Zeile.
 
-- **Replace** removes the channels on your node, then lists every LoRa setting that will change. Changes to sending and receiving, such as turning transmit off, come first in their own group.
-- **Add** keeps your node's channels and LoRa settings, lets you select the incoming channels you want, and shows how many channel slots are in use. If the selection doesn't fit, a line says how many new channels to uncheck. Only when your node is full can you uncheck a channel already on it to make room, and a red line then says how many of your channels will be removed. An incoming channel with the same name as one of yours but a different key is marked on its row.
+- **Ersetzen** entfernt die Kanäle auf deinem Knoten und listet dann jede LoRa-Einstellung auf, die sich ändert. Änderungen beim Senden und Empfangen, etwa das Ausschalten des Sendens, stehen zuerst in einer eigenen Gruppe.
+- **Hinzufügen** behält die Kanäle und LoRa-Einstellungen deines Knotens, lässt dich die eingehenden Kanäle auswählen, die du willst, und zeigt, wie viele Kanalplätze belegt sind. Passt die Auswahl nicht, sagt eine Zeile, wie viele neue Kanäle du abwählen musst. Nur wenn dein Knoten voll ist, kannst du einen bereits vorhandenen Kanal abwählen, um Platz zu schaffen. Eine rote Zeile sagt dann, wie viele deiner Kanäle entfernt werden. Ein eingehender Kanal mit demselben Namen wie einer deiner Kanäle, aber einem anderen Schlüssel, wird in seiner Zeile markiert.
 
-The title and the **Cancel** and confirm buttons stay in view while the list scrolls. If the import fails, for example because the node disconnected, a message says so with a **Retry** button. Until the app has read your node's channels, the dialog says so and neither confirm button can be tapped.
+Der Titel sowie die Schaltflächen **Abbrechen** und Bestätigen bleiben sichtbar, während die Liste scrollt. Schlägt der Import fehl, etwa weil der Knoten getrennt wurde, zeigt eine Meldung das mit einer Schaltfläche **Erneut versuchen**. Solange die App die Kanäle deines Knotens nicht gelesen hat, sagt der Dialog das, und keine der Bestätigungsschaltflächen lässt sich antippen.
 
-A channel link shared into MT_SW from another app, on its own, opens the same **Import channels** dialog. Any other shared text opens as a message to send.
+Ein Kanallink, der aus einer anderen App in MT_SW geteilt wird, öffnet für sich allein denselben Dialog **Kanäle importieren**. Anderer geteilter Text öffnet sich als Nachricht zum Senden.
 
-### Archived Channels
+### Archivierte Kanäle
 
-A conversation belongs to the channel it was held on, not to the slot that channel occupied. When a channel leaves your node — you scan a different channel QR, replace a channel's key, or switch the modem preset — its conversation is **archived** rather than deleted or merged into whatever takes the slot.
+Eine Unterhaltung gehört zu dem Kanal, auf dem sie geführt wurde, nicht zu dem Platz, den dieser Kanal belegte. Verlässt ein Kanal deinen Knoten — du scannst einen anderen Kanal-QR-Code, ersetzt den Schlüssel eines Kanals oder wechselst das Modem-Preset —, wird seine Unterhaltung **archiviert**. Sie wird weder gelöscht noch in das übernommen, was den Platz einnimmt.
 
-An archived conversation:
+Eine archivierte Unterhaltung:
 
-- stays in the **Channels** list under the name the channel had, below the channels on your node, marked with a history icon;
-- keeps its full message history, searchable as usual;
-- is read-only — you cannot send, reply, or react, because the channel is no longer on the node to send on, and it is not offered as a share target;
-- comes back automatically if you re-add that exact channel, taking its messages back to the live slot.
+- bleibt in der Liste **Kanäle** unter dem Namen, den der Kanal hatte, unterhalb der Kanäle deines Knotens, mit einem Verlaufssymbol markiert;
+- behält ihren vollständigen Nachrichtenverlauf, der wie gewohnt durchsuchbar ist;
+- ist nur lesbar — du kannst nicht senden, antworten oder reagieren, weil der Kanal nicht mehr auf dem Knoten ist, über den gesendet werden könnte, und er wird nicht als Ziel zum Teilen angeboten;
+- kehrt automatisch zurück, wenn du genau diesen Kanal erneut hinzufügst, und bringt seine Nachrichten zurück in den aktiven Platz.
 
-Changing the modem preset archives the channel too: the preset is part of a default channel's identity, so **LongFast** and **MediumFast** are different channels even though neither the name nor the key changed. Changing only the region does not archive anything.
+Auch das Wechseln des Modem-Presets archiviert den Kanal: Das Preset ist Teil der Identität eines Standardkanals. **LongFast** und **MediumFast** sind deshalb verschiedene Kanäle, obwohl sich weder Name noch Schlüssel geändert haben. Das Ändern nur der Region archiviert nichts.
 
-To remove an archived conversation for good, swipe it left in the conversation list, or touch & hold it and delete it from the action bar.
+Um eine archivierte Unterhaltung endgültig zu entfernen, wische sie in der Unterhaltungsliste nach links, oder halte sie gedrückt und lösche sie in der Aktionsleiste.
 
 ## Direktnachrichten
 
-Direct messages (DMs) go to one specific node. When both nodes hold each other's public keys, your node encrypts the message to the other node's public key, so no one else on the mesh can read it — not even nodes that share your channel. A licensed (Ham) node never encrypts: its direct messages go out unencrypted, readable by anyone in range, and only a licensed node accepts them.
+Direktnachrichten (DMs) gehen an einen bestimmten Knoten. Wenn beide Knoten den öffentlichen Schlüssel des anderen haben, verschlüsselt dein Knoten die Nachricht mit dem öffentlichen Schlüssel des anderen Knotens. So kann niemand sonst im Mesh sie lesen, auch nicht Knoten, die deinen Kanal teilen. Ein lizenzierter (Ham-)Knoten verschlüsselt nie: Seine Direktnachrichten gehen unverschlüsselt hinaus und sind für jeden in Reichweite lesbar, und nur ein lizenzierter Knoten nimmt sie an.
+
+Sofern dein Knoten nicht lizenziert ist, muss er den öffentlichen Schlüssel des anderen Knotens bereits haben, bevor er eine DM senden kann. Schlüssel reisen in den Knoteninformationen, die Knoten regelmäßig senden. Der Schlüssel kommt deshalb meist von selbst an, sobald du von diesem Knoten gehört hast. Bis dahin verweigert ein Knoten, der ein eigenes Schlüsselpaar hat (der Standard), das Senden, statt auf die Kanalverschlüsselung zurückzufallen. Die Nachricht zeigt dann **Empfängerschlüssel nicht verfügbar**.
 
-Unless your node is licensed, it must already hold the other node's public key before it can send a DM. Keys travel inside node info, which nodes broadcast periodically, so the key usually arrives on its own once you have heard from that node. Until it does, a node that has its own key pair — the default — refuses the send rather than falling back to channel encryption, and the message shows **Recipient key unavailable**.
+Eine Unterhaltung mit öffentlichem Schlüssel trägt in ihrer oberen Leiste ein Verschlüsselungssymbol. Ein grünes geschlossenes Schloss bedeutet, dass die Direktnachricht durch öffentliche Schlüsselverschlüsselung geschützt ist. Ein rot durchgestrichener Schlüssel bedeutet, dass sich der öffentliche Schlüssel des Knotens geändert hat und nicht mehr zu dem passt, den dein Knoten gespeichert hat. Tippe auf das Symbol für die Details. Dieses Symbol beschreibt die Verschlüsselung der Unterhaltung. Es zeigt deshalb die Schlösser bei jeder Firmware-Version und nicht die Abzeichen für signiert oder verifiziert aus der Knotenliste. Eine Antwort, die mit einem Kanalschlüssel statt mit öffentlicher Schlüsselverschlüsselung ankommt, bleibt in derselben Unterhaltung und trägt neben ihren Signaldetails ein gelbes offenes Schloss. Jeder mit diesem Kanalschlüssel kann sie lesen. Halte die Nachricht gedrückt, um die Details zu sehen.
 
-A public-key conversation carries an encryption icon in its top bar. A green closed lock means the direct message is protected by public-key encryption; a red crossed-out key means the node's public key changed and no longer matches the one your node stored. Tap the icon for the details. This icon describes the conversation's encryption, so it keeps the locks at every firmware version rather than showing the signed or verified badges from the node list. A reply that arrives encrypted with a channel key instead of public-key encryption stays in the same conversation and carries a yellow open lock beside its signal details; anyone with that channel key can read it. Long-press the message for the details.
+### Direktnachricht senden
 
-### Sending a Direct Message
+1. Öffne den Tab **Nachrichten** und wähle eine Unterhaltung aus, oder halte einen Knoten in der Knotenliste gedrückt und wähle **Nachricht**.
+2. Tippe deine Nachricht ein und tippe auf **Senden**.
 
-1. Open the **Messages** tab and select a conversation, or touch & hold a node in the node list and choose **Message**.
-2. Type your message and tap **Send**.
+Mit einer Hardwaretastatur sendet Enter die Nachricht, und Umschalt+Enter beginnt eine neue Zeile. Die Enter-Taste der Bildschirmtastatur beginnt immer eine neue Zeile.
 
-On a hardware keyboard, Enter sends the message and Shift+Enter starts a new line. The on-screen keyboard's Enter key always starts a new line.
+### Die Unterhaltungsliste verwalten
 
-### Managing the Conversation List
+Der Tab **Nachrichten** listet deine Unterhaltungen. Jede Zeile zeigt auf einen Blick, was du wissen musst, und du kannst
+direkt darauf reagieren:
 
-The **Messages** tab lists your conversations. Each row shows what you need at a glance, and you
-can act on it directly:
+- **Nicht gesendete Entwürfe bleiben erhalten.** Schreibst du in einer Unterhaltung und gehst weg, ohne zu senden,
+  ist der Text noch da, wenn du zurückkommst. Die Zeile zeigt ihn als `Entwurf: …` anstelle der letzten Nachricht.
+  Ein nicht gesendeter Entwurf ist das, worauf die Zeile *dich* wartet.
+- **Abzeichen für ungelesene Nachrichten.** Eine Zahl steht auf der Zeile, bis du die Unterhaltung öffnest.
+- **Nach rechts wischen, um stummzuschalten** (nochmals wischen, um die Stummschaltung aufzuheben), und **nach links wischen, um zu löschen**.
+  Ein Wischen schaltet stumm, bis du es aufhebst. Beim Löschen wird vorher nachgefragt, beim Stummschalten erscheint eine Meldung mit **Rückgängig**.
+  Diese Stummschaltungen gehören zum Telefon. Ein am Funkgerät stummgeschalteter Kanal bleibt stumm, bis du **Am Funkgerät stummschalten**
+  im [Kanaleditor](#adding-a-channel) ausschaltest.
+- **Gedrückt halten, um eine oder mehrere Unterhaltungen auszuwählen**, und dann in der Aktionsleiste **Anheften**, **Als ungelesen markieren**,
+  stummschalten oder gemeinsam löschen. Das Stummschalten in der Aktionsleiste öffnet **Benachrichtigungen stummschalten**.
+  Dort wählst du **8 Stunden**, **1 Woche** oder **Immer** oder **Stummschaltung aufheben**. Sind alle ausgewählten Unterhaltungen bereits angeheftet,
+  wird **Anheften** zu **Lösen**. Angeheftete Unterhaltungen tragen eine Pinnadel und steigen nach oben
+  in **ihrem eigenen Bereich**.
+- **Das (i)-Symbol oben in der Liste** öffnet eine kurze Anleitung: was Tippen, Gedrückthalten und Wischen tun, wie du stummschaltest und was die Zustellungsmarkierungen bedeuten.
+- **Die Stummschaltungsdauern sind überall gleich:** 1 Stunde, 24 Stunden, 2 Tage, 1 Woche, 2 Wochen, 1 Monat oder immer (private Chats, Kanäle und ein Gerät in einem Kanal). Ältere Stummschaltungen von 8 Stunden funktionieren weiter, bis sie ablaufen. Stummgeschaltete Nachrichten werden trotzdem gespeichert. Nur Benachrichtigungen und Ton sind aus.
+- **Die Liste ist in Kanäle und Direktnachrichten geteilt.** Jeder Bereich hat eine einklappbare Überschrift
+  und wird unabhängig sortiert. Eine angeheftete Direktnachricht steigt deshalb nur in ihrem eigenen Bereich nach oben,
+  nicht über den Bereich der Kanäle.
 
-- **Unsent drafts survive.** Type into a conversation and leave without sending, and the text is
-  still there when you come back. The row shows it as `Draft: …` in place of the last message —
-  an unsent draft is the thing the row is waiting on _you_ for.
-- **Unread badge.** A count sits on the row until you open the conversation.
-- **Swipe right to mute** (swipe again to unmute) and **swipe left to delete**. A swipe mutes
-  until you unmute. Deleting asks first; muting shows a snackbar with **Undo**. These mutes are
-  the phone's own; a channel muted on the radio stays muted until you turn off **Mute on radio** in
-  the [channel editor](#adding-a-channel).
-- **Touch & hold to select** one or more conversations, then use the action bar to **Pin**,
-  **Mark unread**, mute or delete them together. The action bar's mute opens **Mute notifications**,
-  where you choose **8 hours**, **1 week**, or **Always**, or **Unmute**. When every selected conversation is already
-  pinned, **Pin** becomes **Unpin**. Pinned conversations carry a pin marker and rise to the top
-  of **their own section**.
-- **The list is split into Channels and Direct Messages**, each with a collapsible header and each
-  sorted independently — so a pinned direct message rises within its own section, not above the
-  Channels one.
+### Unterhaltungsblasen
 
-### Conversation Bubbles
+Unter Android 11 und neuer lässt sich eine Nachrichtenbenachrichtigung als schwebende **Blase** öffnen,
+die über allem bleibt, was du gerade tust. Tippe auf das Blasensymbol der Benachrichtigung, um eine Unterhaltung als Blase anzuzeigen.
+Android merkt sich die Wahl für jede Unterhaltung.
+Die Blasen-Einstellungen des Systems bestimmen, ob sie überhaupt angeboten werden.
 
-On Android 11 and later, a message notification can be opened as a floating **bubble** that
-stays on top of whatever else you are doing. Tap the bubble icon on the notification to promote
-a conversation; Android remembers the choice per conversation, and the system Bubbles settings
-control whether they are offered at all.
+### Nachrichtenstatus
 
-### Message States
+Eine Statusbezeichnung erscheint nur unter **deinen eigenen** gesendeten Nachrichten. Eingehende Nachrichten anderer zeigen keinen Status:
 
-A status label appears under **your own** outgoing messages only (incoming messages from others show no status label):
+| Status | Bedeutung |
+|-------|---------|
+| Wird gesendet... | In der Warteschlange oder bereits an deinen Knoten übergeben, noch nicht entschieden. Beide Stufen teilen diesen Text, aber Symbol und Farbe ändern sich mit dem Fortschritt: eine gelbe Hochladewolke in der Warteschlange, ein blauer Pfeil, sobald dein Knoten sie hat |
+| An Empfänger zugestellt | Für eine Direktnachricht kam eine Bestätigung zurück |
+| An Empfänger zugestellt · nachgewiesen | Die stärkste Bestätigung. Die Bestätigung trug einen Nachweis, den nur der Empfänger erzeugen konnte. Benötigt Firmware 2.8.1 oder neuer |
+| Zustellnachweis fehlgeschlagen | Etwas hat die Nachricht ohne den Schlüssel bestätigt, den nur der Empfänger besitzt. Die Bestätigung zeigt deshalb nicht, dass der Empfänger sie erhalten hat |
+| Im Mesh zugestellt | Bei einer Kanal-Rundnachricht hat die Nachricht das Mesh erreicht (Rundnachrichten haben keine Bestätigung pro Empfänger) |
+| Weitergeleitet, nicht vom Empfänger bestätigt | Bei einer Direktnachricht, angezeigt in einer Warnfarbe: Die Nachricht wurde weitergeleitet, aber es ist noch keine Bestätigung zurückgekommen |
+| Routing über SF++-Kette… | Wird über die Store-&-Forward-Plus-Plus-Kette weitergeleitet oder zwischengespeichert |
+| Auf SF++-Kette bestätigt | Über die SF++-Kette als zugestellt bestätigt |
+| Fehler | Zustellung fehlgeschlagen — tippe auf den Status für den genauen Grund (siehe [Zustellfehler](#delivery-errors)) |
 
-| Status                                                   | Meaning                                                                                                                                                                                                                                  |
-| -------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Sende... | Queued or already handed to your node, not yet resolved either way. Both stages share this text, but the icon and color change as it progresses — a yellow upload cloud while queued, a blue arrow once your node has it |
-| Delivered to recipient                                   | An acknowledgment came back for a direct message                                                                                                                                                                                         |
-| Delivered to recipient · proven                          | The strongest confirmation. The acknowledgment carried a proof that only the recipient could have produced. Needs firmware 2.8.1 or newer                                |
-| Delivery proof failed                                    | Something acknowledged the message without the key only the recipient holds, so the acknowledgment doesn't show that the recipient received it                                                                                           |
-| Versand ins Netz                                         | For a channel broadcast, the message reached the mesh (broadcasts have no per-recipient ack)                                                                                                                          |
-| Relayed, not confirmed by recipient                      | For a direct message, shown in a warning color — the message was relayed but no acknowledgment has come back yet                                                                                                                         |
-| Routen über den SF++ Weg.                | Being routed/buffered by the Store & Forward Plus Plus chain                                                                                                                                                         |
-| Bestätigt auf dem SF++ Weg.              | Confirmed delivered via the SF++ chain                                                                                                                                                                                                   |
-| Fehler                                                   | Delivery failed — tap the status for the specific reason (see [Delivery Errors](#delivery-errors))                                                                                                                    |
+Tippe auf den Status unter einer gesendeten Nachricht, um ihre Zustellungsdetails zu öffnen. Bei einer fehlgeschlagenen Nachricht oder einer Direktnachricht mit der Markierung **Weitergeleitet, nicht vom Empfänger bestätigt** wählst du **Erneut senden**, um sie noch einmal zu senden. Die Nachricht behält ihren Platz in der Unterhaltung, und ihr Status beginnt von vorn. **Erneut senden** wird bei **Kanal/Schlüssel stimmt nicht überein** oder **Nachricht ist zu groß zum Senden** nicht angeboten, weil ein zweiter Versuch dort nichts ändert. Auch in einer archivierten Unterhaltung wird es nicht angeboten.
 
-Tap the status under any message you sent to open its delivery details. For a failed message, or a direct message marked **Relayed, not confirmed by recipient**, choose **Resend** to send it again. The message keeps its place in the conversation and its status starts over. **Resend** isn't offered for **Channel/key mismatch** or **Message is too large to send**, which a second attempt can't fix, or in an archived conversation.
+Derselbe Dialog nennt den weiterleitenden Knoten: bei einer Kanalnachricht den Knoten, der sie weitergeleitet hat, bei einer Direktnachricht den Knoten, der die Bestätigung zurückgeleitet hat, etwa **Bestätigung weitergeleitet von Ridge (0x5A)**. Ein Paket trägt nur das letzte Byte der Knotennummer des Relais. Der Name ist deshalb die beste Zuordnung der App unter den ihr bekannten Knoten und kann falsch sein. Es erscheint keine Zeile, wenn kein Relais aufgezeichnet wurde, wenn die Bestätigung direkt vom Empfänger kam oder wenn dein Knoten sie über MQTT erhalten hat. Hat eine Bestätigung eine MQTT-Brücke überquert und dann über LoRa deinen Knoten erreicht, nennt sie das letzte LoRa-Relais, sofern dein Knoten Firmware 2.7.5 oder neuer nutzt.
 
-The same dialog names the relaying node: for a channel message the node that relayed it, and for a direct message the node that relayed the acknowledgment back, such as **Ack relayed by Ridge (0x5A)**. A packet carries only the last byte of the relay's node ID, so the name is the app's best match among the nodes it knows and can be wrong. No line appears when no relay was recorded, when the acknowledgment came straight back from the recipient, or when your node got it over MQTT. An acknowledgment that crossed an MQTT bridge and then reached your node over LoRa names its last LoRa relay, if your node runs firmware 2.7.5 or later.
+### Zustellfehler
 
-### Delivery Errors
+Schlägt eine Nachricht fehl, zeigt die Fehleranzeige, was schiefging:
 
-When a message fails to deliver, the error indicator shows what went wrong:
+| Fehler | Bedeutung | Was tun |
+|-------|---------|------------|
+| Keine Route | Es gibt keinen Weg zum Zielknoten | Der Empfänger ist vielleicht offline oder außerhalb der Mesh-Reichweite. Versuche es später oder geh näher heran. |
+| Keine Funkschnittstelle | Keine Funkschnittstelle zum Senden verfügbar | Prüfe, ob dein Knoten verbunden und erreichbar ist. |
+| Zustellung ans Mesh fehlgeschlagen | Wiederholungen aufgebraucht. Dieselbe Bezeichnung deckt drei Ursachen ab: ein Relais lehnt ab (NAK), eine einfache Zeitüberschreitung und das Ende der Sendewiederholungen. Eine Nachricht, die ein Relais bereits bestätigt hat, behält **Im Mesh zugestellt** oder **Weitergeleitet, nicht vom Empfänger bestätigt**, wenn ihre Wiederholungen aufgebraucht sind | Geh näher heran, verbessere das Signal oder warte, bis sich die Bedingungen bessern. Tippe auf den Fehler für die genaue Ursache. |
+| Gedrosselt | Das Mesh bremst dich, weil du zu schnell sendest | Warte, bevor du erneut sendest. |
+| Nicht autorisiert | Das Ziel hat die Anfrage abgelehnt | Prüfe, ob du den richtigen Kanal und die richtigen Schlüssel für diesen Knoten hast. |
+| Empfänger braucht deinen Schlüssel | Die Direktnachricht-Verschlüsselung konnte nicht abgeschlossen werden, weil der andere Knoten deinen öffentlichen Schlüssel noch nicht hat | Tauscht die Knoteninformationen aus. Der Schlüssel reist mit ihnen. Häufig bei der ersten DM an einen neuen Kontakt. |
+| Empfängerschlüssel nicht verfügbar | Du hast den öffentlichen Schlüssel des Empfängers nicht | Warte, bis seine Knoteninformationen ankommen, oder bitte ihn, sie zu senden. |
+| Verschlüsselte Nachricht konnte nicht gesendet werden | Die Verschlüsselung ist für diese Direktnachricht fehlgeschlagen | Prüfe, ob beide Knoten Schlüssel ausgetauscht haben und kompatible Firmware nutzen. |
+| Admin-Sitzung abgelaufen | Eine Fernadministrations-Sitzung ist abgelaufen | Öffne die Einstellungen des entfernten Knotens erneut, um eine neue Sitzung zu starten. |
+| Admin-Schlüssel nicht autorisiert | Der Zielknoten akzeptiert deinen Admin-Schlüssel nicht | Prüfe, ob der Admin-Schlüssel auf beiden Knoten übereinstimmt. |
+| Kanal/Schlüssel stimmt nicht überein | Kanal oder Schlüssel des Ziels passen nicht | Prüfe, ob beide Knoten denselben Kanal und PSK teilen. |
+| Nachricht ist zu groß zum Senden | Die Nachricht überschreitet die maximale Nutzlastgröße | Kürze die Nachricht und versuche es erneut. |
+| Keine Antwort der App | Die App oder das Plugin hat auf die Anfrage nicht reagiert | Versuche es erneut oder prüfe den Zustand der Ziel-App oder des Moduls. |
+| Sendezeit-Limit | Das regionale Sendezeit-Limit ist erreicht | Warte, bis sich das Sendezeitfenster zurücksetzt. |
+| Ungültige Anfrage | Fehlerhafte oder ungültige Anfrage | Versuche es erneut, nachdem du die App aktualisiert oder neu gestartet hast, falls das anhält. |
 
-| Fehler                                       | Meaning                                                                                                                                                                                                                                                                                                                                   | What to Do                                                                                                                            |
-| -------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| Keine Route                                  | No path exists to the destination node                                                                                                                                                                                                                                                                                                    | The recipient may be offline or out of mesh range. Try later or move closer.                          |
-| No radio interface                           | No radio interface available to send                                                                                                                                                                                                                                                                                                      | Check that your node is connected and available.                                                                      |
-| Failed to deliver to mesh                    | Retries exhausted. The same label covers three underlying causes — a relay refusing (NAK), a plain timeout, and running out of retransmits. A message a relay already acknowledged keeps **Delivered to mesh** or **Relayed, not confirmed by recipient** when its retransmits run out | Move closer, improve signal, or wait for conditions to improve. Tap the error for the specific cause. |
-| Rate limited                                 | The mesh is throttling you for sending too fast                                                                                                                                                                                                                                                                                           | Wait before sending again.                                                                                            |
-| Not authorized                               | The destination refused the request                                                                                                                                                                                                                                                                                                       | Check you have the right channel and keys for that node.                                                              |
-| Empfänger benötigt deinen Schlüssel          | Direct-message encryption could not complete because the other node does not have your public key yet                                                                                                                                                                                                                                     | Exchange node info — the key travels with it. Common on a first DM to a new contact.                  |
-| Empfängerschlüssel nicht verfügbar           | You do not have the recipient's public key                                                                                                                                                                                                                                                                                                | Wait for their node info to arrive, or ask them to broadcast it.                                                      |
-| Konnte verschlüsselte Nachricht nicht senden | Encryption failed for this direct message                                                                                                                                                                                                                                                                                                 | Verify both nodes have exchanged keys and are on compatible firmware.                                                 |
-| Admin session expired                        | A remote-admin session timed out                                                                                                                                                                                                                                                                                                          | Reopen the remote node's settings to start a new session.                                                             |
-| Admin key not authorized                     | The target node does not accept your admin key                                                                                                                                                                                                                                                                                            | Stelle sicher, dass der Admin-Schlüssel auf beiden Knoten übereinstimmt.                                              |
-| Channel/key mismatch                         | Destination channel/key does not match                                                                                                                                                                                                                                                                                                    | Verify both nodes share the same channel and PSK.                                                                     |
-| Nachricht ist zu groß zum Senden             | Message exceeds maximum payload size                                                                                                                                                                                                                                                                                                      | Shorten the message and try again.                                                                                    |
-| No app response                              | App or plugin did not respond to the request                                                                                                                                                                                                                                                                                              | Retry or check the destination app or module state.                                                                   |
-| Duty cycle limit                             | Regional airtime limit reached                                                                                                                                                                                                                                                                                                            | Wait for the duty cycle window to reset.                                                                              |
-| Invalid request                              | Malformed or invalid request                                                                                                                                                                                                                                                                                                              | Retry after updating or restarting the app if this persists.                                                          |
+> 💡 **Tipp:** Die meisten Zustellfehler lösen sich von selbst. Ist ein Knoten zeitweise erreichbar, wiederholt das Mesh den Versuch. Bei hartnäckigen Fehlern **Keine Route** prüfe, ob die dazwischenliegenden Router-Knoten online sind.
 
-> 💡 **Tip:** Most delivery errors resolve themselves. If a node is intermittently reachable, the mesh will retry. For persistent **No route** errors, check that intermediate Router nodes are online.
+## Nachrichtenfunktionen
 
-## Message Features
+### Schnellchat
 
-### Quick Chat
+Vorkonfigurierte Nachrichten für schnelle Kommunikation, nützlich, wenn Tippen unpraktisch ist (Handschuhe, kleiner Bildschirm, dringend):
 
-Pre-configured messages for rapid communication, useful when typing is impractical (gloves, small screen, urgent):
+- Die Schnellchat-Zeile ist ausgeblendet, bis du sie einschaltest. Öffne eine Unterhaltung, tippe in der oberen Leiste auf das Überlaufmenü und dann auf **Schnellchat-Menü anzeigen**. **Schnellchat-Menü ausblenden** räumt die Zeile wieder weg.
+- Die Zeile enthält einen eingebauten Eintrag, die 🔔-Alarmglocke. Sie hängt eine Alarmnachricht an, die ein Glockenzeichen enthält. Apps, die das unterstützen, markieren sie als Alarm. Jede andere Schaltfläche in der Zeile hast du selbst erstellt.
+- Füge eigene Einträge hinzu, bearbeite, sortiere und lösche sie über dasselbe Überlaufmenü — tippe auf **Schnellchat-Optionen**.
 
-- The quick chat row is hidden until you turn it on. Open a conversation, tap the overflow menu in the top bar, then tap **Show quick chat menu**. **Hide quick chat menu** puts the row away again.
-- The row carries one built-in entry, the 🔔 alert bell. It appends an alert message that includes a bell character, which clients that support it flag as an alert. Every other button on the row is one you created.
-- Add, edit, reorder, and delete your own entries from the same overflow menu — tap **Quick chat options**.
+![Schnellchat-Option](../../assets/screenshots/messages_quick_chat.png)
 
-![Quick chat option](../../assets/screenshots/messages_quick_chat.png)
+Jeder Schnellchat-Eintrag hat einen **Namen** — die Beschriftung der Schaltfläche, auf höchstens fünf Zeichen begrenzt, immer in Großbuchstaben und aus dem Nachrichtentext vorausgefüllt — und die **Nachricht**, die er enthält. Ein Schalter bestimmt, was das Tippen auf die Schaltfläche bewirkt. Ein neuer Eintrag startet mit **Sofort senden**, sodass ein Tippen die Nachricht direkt sendet. Schaltest du den Schalter aus, ändert sich die Beschriftung zu **An Nachricht anhängen**. Der Text landet dann im Eingabefeld, damit du ihn vorher bearbeiten kannst.
 
-Each quick chat entry has a **Name** — the button label, capped at five characters, forced to uppercase, and filled in for you from the message text — and the **Message** it carries. A switch decides what tapping the button does. A new entry starts on **Instantly send**, so a tap sends the message straight away; turn the switch off and the label changes to **Append to message**, which puts the text in the input field for you to edit first.
+![Neuer Schnellchat-Dialog mit Name, Nachricht und Schalter für sofort senden](../../assets/screenshots/messages_edit_quick_chat.png)
 
-![New quick chat dialog with name, message, and instantly-send toggle](../../assets/screenshots/messages_edit_quick_chat.png)
+### Nachrichten durchsuchen
 
-### Searching Messages
+Die Suche umfasst den gesamten Verlauf jeder Unterhaltung, direkt vom Chat-Bildschirm aus:
 
-Search covers the full history of any conversation, from the chat screen:
+1. Öffne eine Unterhaltung (einen Kanal oder eine Direktnachricht).
+2. Tippe in der oberen Leiste auf das **Suchsymbol**.
+3. Tippe in das Feld **Nachrichten durchsuchen…**. Die Suche läuft während des Tippens über alle gespeicherten Nachrichten dieser Unterhaltung.
+4. Nutze den Zähler **N / M** und die Pfeile **vorherige / nächste**, um zwischen den Treffern zu springen. Sie sind in der Unterhaltung markiert.
 
-1. Open a conversation (a channel or a direct message).
-2. Tap the **search icon** in the top bar.
-3. Type into the **Search messages…** field. The search runs as you type, across all stored messages in that conversation.
-4. Use the **N / M** result counter and the **previous / next arrows** to jump between matches, which are highlighted in the conversation.
+![Suchleiste für Nachrichten mit Trefferzähler und Pfeilen vor und zurück](../../assets/screenshots/messages_search_bar.png)
 
-![Message search bar with result counter and previous/next arrows](../../assets/screenshots/messages_search_bar.png)
+Die Suche bleibt in der Unterhaltung, aus der du sie geöffnet hast, und erreicht keine anderen Kanäle oder Kontakte. Sie durchsucht die Nachrichten, die auf deinem Telefon gespeichert sind, daher funktioniert sie auch offline.
 
-Search stays within the conversation you opened it from and doesn't reach other channels or contacts. It matches the messages stored on your phone, so it works offline.
+### Nachrichtenfilter
 
-### Message filter
+Das Überlaufmenü der Unterhaltung führt außerdem zum Nachrichtenfilter. Er blendet Nachrichten aus, die Wörter enthalten, die du aufgelistet hast. **Nachrichtenfilter** öffnet seine Einstellungen, **N gefilterte anzeigen** zeigt, was er in dieser Unterhaltung ausgeblendet hat, und **Filter hier deaktivieren** schaltet ihn nur für diese Unterhaltung aus. Die Wortliste findest du unter [Einstellungen — Module & Admin](settings-module-admin).
 
-The conversation's overflow menu also reaches the message filter, which hides messages containing words you list. **Message Filter** opens its settings, **Show N filtered** reveals what it hid in this conversation, and **Disable filter here** turns it off for this conversation alone. See [Settings — Modules & Admin](settings-module-admin) for the word list.
+### Nachrichtenblasen
 
-### Message Bubbles
+Nachrichten erscheinen als Chatblasen: gesendete Nachrichten rechts, empfangene links. Jede Blase zeigt Absender, Zeitstempel und Zustellstatus. Nachrichten mit Antworten zeigen oberhalb der Antwort eine zitierte Vorschau der Originalnachricht.
 
-Messages appear as chat bubbles — sent messages on the right, received messages on the left. Each bubble shows the sender, timestamp, and delivery status. Messages with replies include a quoted preview of the original message above the response.
+### Textformatierung
 
-### Text Formatting
+Nachrichten unterstützen einfaches Inline-**Markdown**. Empfangene Nachrichten zeigen die Formatierung ohne die Syntaxzeichen:
 
-Messages support lightweight inline **Markdown**. Received messages render the styling with the syntax characters removed:
+| Art | Syntax | Wird angezeigt als |
+|------|--------|------------|
+| Fett | `**fett**` | **fett** |
+| Kursiv | `*kursiv*` | *kursiv* |
+| Durchgestrichen | `~~durchgestrichen~~` | ~~durchgestrichen~~ |
+| Code im Text | `` `code` `` | nichtproportionaler `code` |
+| Link | `[Bezeichnung](https://example.com)` | eine antippbare **Bezeichnung** |
 
-| Typ           | Syntax                         | Renders as           |
-| ------------- | ------------------------------ | -------------------- |
-| Bold          | `**bold**`                     | **bold**             |
-| Italic        | `*italic*`                     | _italic_             |
-| Strikethrough | `~~strike~~`                   | ~~strike~~           |
-| Inline code   | `` `code` ``                   | monospace `code`     |
-| Link          | `[label](https://example.com)` | a tappable **label** |
+Beim Verfassen tippst du in das Nachrichtenfeld und schreibst mindestens drei Zeichen, dann erscheint unter dem Eingabefeld eine **Formatierungsleiste**. Markiere Text und tippe auf einen Stil, um ihn einzufassen (nochmals tippen, um ihn zu entfernen). Ohne Markierung fügt ein Stil ein leeres Paar ein, mit dem Cursor zwischen den Markierungen. Die Link-Schaltfläche öffnet einen Dialog für eine URL. Während du tippst, zeigt das Feld den formatierten Text. Die Nachricht, die du sendest, enthält aber weiterhin die Markdown-Zeichen.
 
-When composing, focus the message field and type at least three characters to reveal a **formatting toolbar** below the input. Select text and tap a style to wrap it (tap again to remove it); with no selection, a style inserts an empty pair with the cursor between the markers. The link button opens a dialog to enter a URL. As you type, the field shows the styled text, but the message you send still contains the Markdown characters.
+Die Formatierung wird als wörtliche Zeichen im Mesh übertragen, dieselben Bytes, die der Apple-Client sendet. Clients ohne Markdown-Unterstützung (ältere Apps, einfache Firmware-Clients) zeigen die rohen Zeichen `**` und `~~`. URLs, E-Mail-Adressen und Telefonnummern werden automatisch verlinkt, unabhängig davon, ob du Markdown nutzt.
 
-Formatting is carried as literal characters on the mesh, the same bytes the Apple client sends. Clients that don't support Markdown (older apps, plain firmware clients) show the raw `**`/`~~` characters. URLs, email addresses, and phone numbers are auto-linked whether or not you use Markdown.
+### Erwähnungen
 
-### Mentions
+Tippe beim Verfassen `@`, um einen Knoten zu erwähnen. Eine Auswahl schlägt passende Kontakte vor, während du tippst. In einer empfangenen Nachricht erscheint eine Erwähnung als hervorgehobener Chip mit dem Namen des Knotens. Tippe darauf, um direkt zur Detailseite dieses Knotens zu springen.
 
-Type `@` while composing to mention a node — a picker suggests matching contacts as you type. In a received message, a mention appears as a highlighted chip showing the node's name; tap it to jump straight to that node's detail page.
+### Reaktionen
 
-### Reactions
+Reagiere auf Nachrichten mit Emojis:
+- **Halte** eine Nachricht **gedrückt** — oder tippe sie doppelt an —, um eine Schnellreaktionsleiste über der Blase einzublenden. Das Öffnen der Leiste sendet nichts.
+- Die Leiste zeigt von links: **Weitere Nachrichtenaktionen** (die drei Punkte), **Weitere Reaktionen** (hinzufügen), dann deine meistgenutzten Emojis. Das meistgenutzte liegt direkt neben der Hinzufügen-Schaltfläche.
+- Tippe in der Leiste auf ein Emoji, um es zu senden. Tippe auf **Weitere Reaktionen**, um die volle Auswahl zu öffnen,
+  oder außerhalb der Leiste, um sie zu schließen, ohne zu senden.
+  Eine Reaktion ist ein echtes Mesh-Paket und wird nur gesendet, wenn du ein Emoji wählst.
+- Reaktionen erscheinen unter der Nachrichtenblase.
+- Mehrere Nutzer können auf dieselbe Nachricht reagieren.
+- Du kannst auf deine eigenen und auf fremde Nachrichten reagieren.
+- Tippe auf eine Reaktionsmarkierung, um zu sehen, wer reagiert hat. Eine empfangene Reaktion nennt den Knoten, der sie weitergeleitet hat. Die Zustellungsdetails deiner eigenen Reaktion nennen das Relais genauso wie bei einer gesendeten Nachricht.
 
-React to messages with emoji:
+![Emoji-Reaktionsmarkierungen unter einer Nachricht](../../assets/screenshots/messages_reaction.png)
 
-- **Touch & hold** a message — or double-tap it — to raise a quick reaction bar above the bubble. Opening the bar sends nothing.
-- Tap an emoji in the bar to send it; tap **More reactions** to open the full picker, or anywhere outside
-  the bar to dismiss it without sending. A reaction is a real mesh packet, so it only goes out
-  when you pick an emoji.
-- Reactions appear below the message bubble
-- Multiple users can react to the same message
-- React to your own messages or others' messages
-- Tap a reaction badge to see who reacted. A received reaction names the node that relayed it, and the delivery details of your own reaction name the relay the same way a sent message does
+Reaktionen belegen weniger Mesh-Bandbreite als vollständige Textnachrichten.
 
-![Emoji reaction badges displayed beneath a message](../../assets/screenshots/messages_reaction.png)
+### Antworten
 
-Reactions use less mesh bandwidth than full text messages.
+**Wische eine Nachricht nach rechts**, um darauf zu antworten. Der Verfasser öffnet sich mit dieser Nachricht als Zitat.
+Überschreitest du die Antwortschwelle, ist die Aktion scharf. Lässt du vorher los, springt sie zurück, und nichts wird gesendet.
+Antworten steht auch im Aktionsblatt. Dorthin gelangst du, indem du gedrückt hältst und dann auf **Weitere Nachrichtenaktionen** tippst.
 
-### Replying
+### Tagestrenner
 
-**Swipe a message to the right** to reply to it — the composer opens with that message quoted.
-Swiping past the reply threshold arms the action; releasing before it springs back with nothing sent.
-Reply is also in the actions sheet, reached by touching & holding and then tapping **More message actions**.
+Nachrichten werden nach Tagen gruppiert. Der Trenner über der ersten Nachricht jedes Tages zeigt **Heute** oder **Gestern**
+für die beiden neuesten Tage und für ältere das Datum selbst.
 
-### Day Separators
+### Zum Neuesten springen
 
-Messages are grouped by day. The separator above the first message of each day reads **Today**
-or **Yesterday** for the two most recent days, and the date itself for older ones.
+Wenn du in einer Unterhaltung zurückscrollst, erscheint eine Steuerung zum Springen zum Neuesten.
+Kommen Nachrichten an, während du weiter oben bist, nennt sie den letzten Absender
+und zeigt eine Anzahl der übrigen ungelesenen Nachrichten. Diese Zahl zählt Nachrichten, nicht Personen.
+Fünf ungelesene von einer Person ergeben als ihren Namen **+4**.
 
-### Jump to Latest
+### Nachrichtenaktionen
 
-Scrolling back through a conversation raises a jump-to-latest control. When messages arrive
-while you are scrolled up, it names the most recent sender and adds a count of the other unread
-messages. That count is messages, not people — five unread from one person reads as their name
-**+4**.
+Halte eine Nachricht gedrückt oder tippe sie doppelt an, um die Schnellreaktionsleiste zu öffnen.
+Tippe dann auf **Weitere Nachrichtenaktionen** (das Überlaufsymbol dieser Leiste), um das Aktionsblatt zu öffnen.
+Die Emoji-Reihe läuft oben über das Blatt — dort liegen die Reaktionen.
+Darunter erscheint **Signiert · verifiziert** bei einer Nachricht, deren Signatur dein Knoten mit dem Schlüssel des Absenders geprüft hat.
+**Zustellung nachgewiesen**,
+**Zustellnachweis fehlgeschlagen** oder **Zustellnachweis ungeprüft** erscheint, wenn die Bestätigung für deine Nachricht einen Zustellnachweis trug.
+Danach folgen Zeitstempel und Zustellstatus der Nachricht und bei einer empfangenen Nachricht das Relais, das sie dir weitergeleitet hat,
+etwa **Weitergeleitet von Ridge (0x5A)**. Ohne Relais steht dort nichts bei einer Nachricht, die direkt vom Absender kam
+oder die dein Knoten über MQTT erhalten hat. Eine Nachricht, die eine MQTT-Brücke überquert und dann über LoRa deinen Knoten erreicht hat,
+zeigt ihr letztes LoRa-Relais, sofern dein Knoten Firmware 2.7.5 oder neuer nutzt. Dann folgen diese Aktionen:
 
-### Message Actions
+- **Antworten** — zitiere die Nachricht in deiner Antwort
+- **Kopieren** — kopiert den Nachrichtentext in die Zwischenablage
+- **Übersetzen** — übersetzt eine empfangene Nachricht in die Sprache deines Geräts und wechselt zwischen Original und Übersetzung (nur Google-Play-Build; nutzt die Übersetzung auf dem Gerät). Die erste Übersetzung in eine Sprache fragt nach einem einmaligen Sprachmodell und nennt dessen Größe. Danach wird übersetzt, sobald der Download abgeschlossen ist. Schlägt der Download fehl oder ist die Nachricht bereits in deiner Sprache, sagt die App das, statt zu übersetzen
+- **Auswählen** — startet die Mehrfachauswahl, damit du mehrere Nachrichten auf einmal bearbeiten kannst
+- **Nachrichten von diesem Gerät auf diesem Kanal stummschalten** — (nur bei Kanälen, nicht bei eigenen Nachrichten) wähle eine Dauer aus der Liste. Die Nachrichten bleiben gespeichert und sichtbar. Nur Benachrichtigungen und Ton sind aus, und nur auf diesem einen Kanal. Ein kleines Lautsprechersymbol erscheint neben dem Namen des stummgeschalteten Geräts, und derselbe Menüeintrag wird zu **Dieses Gerät auf diesem Kanal wieder aktivieren**. Die Stummschaltung übersteht einen Neustart der App
+- **Löschen** — entfernt die Nachricht von diesem Telefon. Das gilt für jede Nachricht der Unterhaltung, eigene oder fremde, und entfernt sie nicht von fremden Knoten oder Telefonen
 
-Touch & hold or double-tap a message to open the quick reaction bar, then tap **More message actions**
-(the overflow icon on that bar) to open the actions sheet. The emoji row runs across the top of the
-sheet — that is where reactions live. Beneath it, **Signed · verified** appears on a message whose
-signature your node checked against the sender's key, and **Delivery proven**, **Delivery proof
-failed**, or **Delivery proof unchecked** appears when the acknowledgment for your message carried
-a delivery proof. The message's timestamp and delivery status follow, and for a received message
-the node that relayed it to you, such as **Relayed by Ridge (0x5A)**. No relay shows for a message
-heard directly from its sender or one your node got over MQTT. A message that crossed an MQTT bridge
-and then reached your node over LoRa shows its last LoRa relay, if your node runs firmware 2.7.5 or
-later. Then these actions:
+### Nachrichtenpriorität
 
-- **Reply** — quote the message in your response
-- **Copy** — copy the message text to the clipboard
-- **Translate** — translate a received message into your device language, and toggle between the original and translated text (Google Play build only; uses on-device translation). The first translation into a language asks to download a one-time language model and tells you its size, then translates once the download finishes. If the download fails, or the message is already in your language, the app says so instead of translating
-- **Select** — start multi-select, so you can act on several messages at once
-- **Delete** — remove the message from this phone. It works on any message in the conversation, yours or not, and does not remove it from anyone else's node or phone
+Die App sendet jede Nachricht, die du verfasst, mit derselben Standardpriorität. Es gibt keine Stufe für Notfälle oder Alarme zur Auswahl,
+und nichts in der App hebt eine Direktnachricht über eine Kanal-Rundnachricht.
+Eine Priorisierung zwischen beiden geschieht in der Firmware,
+nicht hier. (Die App kennzeichnet einen Teil ihres eigenen internen Verkehrs, etwa Admin- und Traceroute-Pakete,
+als zuverlässig oder als Hintergrund. Das steuerst du aber nicht im Nachrichtenverfasser.)
 
-### Message Priority
+### Nachrichtenlimits
 
-The app sends every message you compose at the same, default priority — there is no
-emergency or alert tier to choose, and nothing in the app raises a direct message above a
-channel broadcast. Any prioritizing between them happens in firmware, not here. (The app
-does mark some of its own internal traffic, such as admin and traceroute packets, as
-reliable or background, but that is not something you control from the message composer.)
+- **Maximale Länge:** 200 Byte (etwa 200 Zeichen bei ASCII-Text)
+- Die 200-Byte-Grenze gilt für den Verfasser in der App. Die Nutzlast im Mesh liegt bei 233 Byte, deshalb können Nachrichten anderer Absender (zum Beispiel über App-Funktionen) etwas länger ankommen.
+- **Begrenzung der Rate:** Das Mesh teilt die Sendezeit fair auf. Viel Nachrichtenverkehr kann gedrosselt werden.
+- **Zustellung:** Nachrichten werden automatisch erneut gesendet, wenn keine Bestätigung eintrifft.
 
-### Message Limits
+## Empfehlungen
 
-- **Maximum length:** 200 bytes (approximately 200 characters for ASCII text)
-- The 200-byte cap applies to the in-app composer — the mesh payload limit itself is 233 bytes, so messages from other senders (e.g., App Functions) may arrive slightly longer
-- **Rate limiting:** The mesh enforces airtime fairness; heavy message volume may be throttled
-- **Delivery:** Messages are retried automatically if no acknowledgment is received
+- Nutze Kanäle für die Abstimmung in Gruppen
+- Nutze Direktnachrichten für private Kommunikation von Person zu Person
+- Halte Nachrichten kurz — die Mesh-Bandbreite ist begrenzt
+- Richte Verschlüsselung für vertrauliche Kommunikation ein
 
-## Bewährte Praktiken
+## Verwandte Themen
 
-- Use channels for group coordination
-- Use direct messages for private person-to-person communication
-- Keep messages short — mesh bandwidth is limited
-- Configure encryption for sensitive communications
-
-## Related Topics
-
-- [Nodes](nodes) — tap a node to start a direct message
-- [Settings — Radio & User](settings-radio-user) — configure channel encryption and presets
-- [MQTT](mqtt) — bridge channel messages to the internet
-- [Channel configuration](https://meshtastic.org/docs/configuration/radio/channels) — detailed channel settings on meshtastic.org
+- [Knoten](nodes) — tippe auf einen Knoten, um eine Direktnachricht zu beginnen
+- [Einstellungen — Funk & Benutzer](settings-radio-user) — Kanalverschlüsselung und Presets einrichten
+- [MQTT](mqtt) — Kanalnachrichten ins Internet überbrücken
+- [Kanalkonfiguration](https://meshtastic.org/docs/configuration/radio/channels) — ausführliche Kanaleinstellungen auf meshtastic.org

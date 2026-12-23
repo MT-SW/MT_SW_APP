@@ -1,9 +1,9 @@
 ---
-title: App Functions
+title: App-Funktionen
 parent: Benutzerhandbuch
 nav_order: 19
 last_updated: 2026-10-21
-description: Expose mesh capabilities to the Android system and on-device AI assistants such as Gemini, so they can run mesh workflows without opening the app.
+description: Mesh-Funktionen für das Android-System und KI-Assistenten auf dem Gerät wie Gemini freigeben, damit sie Mesh-Abläufe ausführen können, ohne dass die App geöffnet werden muss.
 aliases:
   - app-functions
   - system-ai
@@ -11,52 +11,52 @@ aliases:
   - assistant
 ---
 
-# App Functions
+# App-Funktionen
 
-App Functions expose MT_SW capabilities to the Android system and to on-device AI assistants (such as Gemini) through the Android App Functions API. Wenn diese aktiviert sind, kann ein Assistent Mesh-Workflows für Sie finden und auslösen – zum Beispiel das Senden einer Nachricht oder das Überprüfen Ihres Mesh-Status –, ohne dass Sie die App öffnen müssen. App Functions are available on **Google-flavor Android builds only**.
+App-Funktionen stellen MT_SW-Funktionen über die Android App Functions API für das Android-System und für KI-Assistenten auf dem Gerät (etwa Gemini) bereit. Wenn sie aktiviert sind, kann ein Assistent Mesh-Abläufe für dich finden und auslösen, zum Beispiel eine Nachricht senden oder deinen Mesh-Status prüfen, ohne dass du die App öffnen musst. App-Funktionen gibt es **nur in den Android-Builds der Google-Variante**.
 
-> ℹ️ **Note:** This is separate from the in-app **Chirpy** assistant. App Functions let the _system_ AI assistant act on your mesh; Chirpy is a conversational assistant inside the MT_SW app itself.
+> ℹ️ **Hinweis:** Das ist getrennt vom App-internen Assistenten **Chirpy**. Mit App-Funktionen kann der *systemweite* KI-Assistent in deinem Mesh handeln; Chirpy ist ein Gesprächsassistent in der MT_SW-App selbst.
 
-## Enabling App Functions
+## App-Funktionen aktivieren
 
-Control App Functions from **Settings → System AI**. The screen has:
+Die App-Funktionen verwaltest du unter **Einstellungen → System-KI**. Der Bildschirm enthält:
 
-- A **master toggle** labeled **"Allow AI access"**, with the subtitle _"Let system AI assistants (e.g. Gemini) discover and use mesh functions"_. When off, no functions are exposed to the system.
-- An **individual toggle for each function**, so you can expose only the capabilities you want.
+- Einen **Hauptschalter** mit der Bezeichnung **„KI-Zugriff erlauben“** und dem Untertitel *„Systemweite KI-Assistenten (z. B. Gemini) Mesh-Funktionen finden und nutzen lassen“*. Ist er aus, werden dem System keine Funktionen bereitgestellt.
+- Einen **einzelnen Schalter für jede Funktion**, damit du nur die Fähigkeiten freigibst, die du möchtest.
 
-> ⚠️ **Important:** App Functions ship switched on. On a Google-flavor build the master toggle and every individual function, **Send message** included, start enabled — so an assistant can read your mesh data and send messages to your mesh until you turn **Allow AI access** off.
+> ⚠️ **Wichtig:** App-Funktionen sind ab Werk eingeschaltet. Auf einem Google-Build sind der Hauptschalter und jede einzelne Funktion, **Nachricht senden** eingeschlossen, von Anfang an aktiv. Ein Assistent kann also deine Mesh-Daten lesen und Nachrichten an dein Mesh senden, bis du **KI-Zugriff erlauben** ausschaltest.
 
-The functions are grouped into a **Write functions** section (functions that change something or send data to your mesh) and a **Read functions** section (functions that only return information).
+Die Funktionen sind in einen Bereich **Schreibfunktionen** (Funktionen, die etwas ändern oder Daten an dein Mesh senden) und einen Bereich **Lesefunktionen** (Funktionen, die nur Informationen zurückgeben) gegliedert.
 
-![App Functions screen with master and per-function toggles](../../assets/screenshots/app-functions_settings.png)
+![App-Funktionen-Bildschirm mit Hauptschalter und Schaltern für einzelne Funktionen](../../assets/screenshots/app-functions_settings.png)
 
-The screenshot has **Send message** and **Get recent messages** switched off to illustrate per-function control; a fresh install shows every switch on.
+Der Screenshot zeigt **Nachricht senden** und **Letzte Nachrichten abrufen** ausgeschaltet, um die Steuerung einzelner Funktionen zu veranschaulichen; bei einer frischen Installation sind alle Schalter eingeschaltet.
 
-### Write Functions
+### Schreibfunktionen
 
-| Funktion         | What it does                                                                                                                                                                                                                                |
-| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Send message** | Sends a text message to a contact (direct message) or to a channel. It refuses text over 228 bytes, and sends at most five messages a minute, so keep assistant-composed messages short. |
+| Funktion | Was sie tut |
+|----------|--------------|
+| **Nachricht senden** | Sendet eine Textnachricht an einen Kontakt (Direktnachricht) oder an einen Kanal. Text über 228 Byte wird abgelehnt, und es werden höchstens fünf Nachrichten pro Minute gesendet. Halte vom Assistenten verfasste Nachrichten deshalb kurz. |
 
-### Read Functions
+### Lesefunktionen
 
-| Funktion                | What it returns                                                                    |
-| ----------------------- | ---------------------------------------------------------------------------------- |
-| **Get mesh status**     | Whether you're connected to a node, and how many nodes are online. |
-| **Get node list**       | The list of nodes on your mesh.                                    |
-| **Get channel info**    | Information about your channels.                                   |
-| **Get device status**   | Status of your connected node.                                     |
-| **Get node details**    | Detailed information about a specific node.                        |
-| **Get mesh metrics**    | Telemetry and metrics from your mesh.                              |
-| **Get recent messages** | Recent messages from your conversations.                           |
-| **Get unread summary**  | A summary of unread messages.                                      |
+| Funktion | Was sie zurückgibt |
+|----------|-----------------|
+| **Mesh-Status abrufen** | Ob du mit einem Knoten verbunden bist und wie viele Knoten online sind. |
+| **Knotenliste abrufen** | Die Liste der Knoten in deinem Mesh. |
+| **Kanalinformationen abrufen** | Informationen zu deinen Kanälen. |
+| **Gerätestatus abrufen** | Den Status deines verbundenen Knotens. |
+| **Knotendetails abrufen** | Ausführliche Informationen zu einem bestimmten Knoten. |
+| **Mesh-Messwerte abrufen** | Telemetrie- und Messdaten aus deinem Mesh. |
+| **Letzte Nachrichten abrufen** | Aktuelle Nachrichten aus deinen Unterhaltungen. |
+| **Zusammenfassung ungelesener Nachrichten abrufen** | Eine Zusammenfassung ungelesener Nachrichten. |
 
 ## Datenschutz
 
-> 🔒 **Privacy:** The **Send message** function lets an assistant send messages to your mesh on your behalf, and the read functions expose node, message, and metric data to it. Because all of them start enabled, the choice you make here is what to turn off rather than what to turn on. Each function has its own toggle, and **Allow AI access** turns all of them off at once.
+> 🔒 **Datenschutz:** Mit der Funktion **Nachricht senden** kann ein Assistent in deinem Auftrag Nachrichten an dein Mesh senden, und die Lesefunktionen geben Knoten-, Nachrichten- und Messdaten an ihn weiter. Da alle Funktionen von Anfang an aktiv sind, musst du hier ausschalten, was du nicht willst, statt einzuschalten, was du willst. Jede Funktion hat ihren eigenen Schalter, und **KI-Zugriff erlauben** schaltet alle auf einmal aus.
 
 ## Verwandte Themen
 
-- [Messages & Channels](messages-and-channels) — sending messages directly in the app
-- [Nodes](nodes) — the node list the read functions draw from
-- [Node Metrics](node-metrics) — the telemetry behind Get mesh metrics
+- [Nachrichten & Kanäle](messages-and-channels) — Nachrichten direkt in der App senden
+- [Knoten](nodes) — die Knotenliste, aus der die Lesefunktionen schöpfen
+- [Knotenmesswerte](node-metrics) — die Telemetrie hinter Mesh-Messwerte abrufen

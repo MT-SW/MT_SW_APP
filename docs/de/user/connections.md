@@ -3,267 +3,266 @@ title: Verbindungen
 parent: Benutzerhandbuch
 nav_order: 2
 last_updated: 2026-12-18
-description: Connect your phone, desktop or browser to a MT_SW node over Bluetooth, USB, TCP/IP or WebSocket.
+description: Verbinde dein Telefon, deinen Desktop oder Browser über Bluetooth, USB, TCP/IP oder WebSocket mit einem Mesh-Knoten.
 aliases:
   - bluetooth
   - usb
   - tcp
   - websocket
-  - Kopplung
+  - pairing
 ---
 
 # Verbindungen
 
-MT_SW supports multiple transport methods to communicate between your phone or desktop and a node.
+MT_SW unterstützt mehrere Übertragungswege, über die dein Telefon oder Desktop mit einem Knoten kommunizieren kann.
 
 ## Bluetooth (BLE)
 
-Bluetooth Low Energy is the default and most common connection method on Android.
+Bluetooth Low Energy ist unter Android der Standard und der gebräuchlichste Verbindungsweg.
 
-### Pairing a Radio
+### Ein Funkgerät koppeln
 
-1. Power on your node. Most nodes advertise over Bluetooth as soon as they boot, so there is no pairing mode to enter. Nodes with a color touchscreen ship with Bluetooth switched off, so turn it on from the node's own on-screen menu first.
-2. Open the app and navigate to the **Connect** tab.
-3. Tap **Scan for Bluetooth devices**. Nearby MT_SW nodes appear in the list.
-4. Select your node from the list.
-5. Android asks you to pair. If your node has a screen, it shows a six-digit PIN. Type that into the Android dialog. If your node has no screen, the PIN is `123456`.
+1. Schalte deinen Knoten ein. Die meisten Knoten senden sofort nach dem Start über Bluetooth, es gibt also keinen Kopplungsmodus, den du aktivieren musst. Knoten mit farbigem Touchscreen werden mit ausgeschaltetem Bluetooth ausgeliefert. Schalte es daher zuerst im Bildschirmmenü des Knotens ein.
+2. Öffne die App und wechsle zum Reiter **Verbinden**.
+3. Tippe auf **Nach Bluetooth-Geräten suchen**. Mesh-Knoten in der Nähe erscheinen in der Liste.
+4. Wähle deinen Knoten aus der Liste aus.
+5. Android fordert dich zur Kopplung auf. Hat dein Knoten einen Bildschirm, zeigt er eine sechsstellige PIN. Gib sie in den Android-Dialog ein. Hat dein Knoten keinen Bildschirm, lautet die PIN `123456`.
 
-![Scanning for Bluetooth devices, with a discovered node in the list](../../assets/screenshots/connections_bluetooth_scan.png)
+![Suche nach Bluetooth-Geräten mit einem gefundenen Knoten in der Liste](../../assets/screenshots/connections_bluetooth_scan.png)
 
-### Connecting from a QR code or NFC tag
+### Verbinden per QR-Code oder NFC-Tag
 
-Some nodes come with a connect code, printed on a label or shown on the node's screen. Scan it with your phone's camera, or open the floating button on the **Connect** tab, tap **Scan Connect Code QR Code** and point it at the code. The same button takes the link pasted as a URL. A code can also come from an NFC tag: hold the phone to a tag holding the `meshtastic://meshtastic/connections` form of the link, or pick **Scan Connect Code NFC** from the button first. The app asks whether to connect and shows the node's address, plus its pairing PIN when the code has one. Tap **Connect** and the app copies the PIN and pairs. Up to Android 16 the app enters the PIN for you, and if Android refuses that, the pairing dialog asks instead; on Android 17 the pairing dialog asks, and you paste it.
+Manche Knoten werden mit einem Verbindungscode geliefert, der auf einem Etikett steht oder auf dem Bildschirm des Knotens angezeigt wird. Scanne ihn mit der Kamera deines Telefons oder öffne die schwebende Schaltfläche am Reiter **Verbinden**, tippe auf **Verbindungscode-QR-Code scannen** und halte die Kamera auf den Code. Dieselbe Schaltfläche nimmt auch den Link entgegen, den du als URL einfügst. Ein Code kann auch von einem NFC-Tag kommen: Halte das Telefon an ein Tag, auf dem die Form `meshtastic://meshtastic/connections` des Links steht. Alternativ wähle zuerst **Verbindungscode per NFC scannen** aus der Schaltfläche. Die App fragt, ob sie sich verbinden soll, und zeigt die Adresse des Knotens sowie seine Kopplungs-PIN, falls der Code eine enthält. Tippe auf **Verbinden**, dann kopiert die App die PIN und koppelt. Bis Android 16 gibt die App die PIN für dich ein. Verweigert Android das, fragt der Kopplungsdialog stattdessen danach. Unter Android 17 fragt der Kopplungsdialog immer, und du fügst die PIN ein. MT_SW-Option: Hast du das Importmenü in der oberen Leiste eingeschaltet (Einstellungen, MT_SW-Funktionen), ist dasselbe Menü der Plus-Knopf oben am Reiter **Verbinden** statt der schwebenden Schaltfläche. Auf iPhone/iPad scannt das Menü mit der Kamera (iOS fragt nach der Kameraberechtigung) oder nimmt den Link als URL entgegen. NFC-Tags gibt es dort nicht.
 
-A scanned code that isn't a MT_SW connect code, or one with an address the app can't use, shows "That code isn't a MT_SW connect code." and connects to nothing. A network address needs a host, and a USB address needs a port name. A PIN in the code that isn't six digits from 100000 to 999999 (so no leading zero) is ignored, and pairing asks for it as usual.
+Ein gescannter Code, der kein Verbindungscode für ein Mesh ist, oder einer mit einer Adresse, die die App nicht verwenden kann, zeigt „Dieser Code ist kein Mesh-Verbindungscode.“ und verbindet mit nichts. Eine Netzwerkadresse braucht einen Host, eine USB-Adresse braucht einen Portnamen. Eine PIN im Code, die keine sechsstellige Zahl von 100000 bis 999999 ist (also ohne führende Null), wird ignoriert, und die Kopplung fragt wie üblich danach.
 
-To make a connect code for the node you are connected to, tap **Print label** on the connection card. It prints a connect label on a Niimbot D110 or B1 label printer, the same way a [contact prints as a name tag](nodes#printing-a-name-tag), with the node's names beside the code under a SCAN TO CONNECT band on every label length. The bottom line says how scanning connects (Bluetooth, Wi-Fi or Ethernet, with "PIN" when the code carries one) and adds the node ID where it fits; a B1's card has the node ID on a line of its own. The button appears on an Android phone with Bluetooth, for a node connected over Bluetooth or the network; a USB connection has no code to share.
+Um einen Verbindungscode für den verbundenen Knoten zu erstellen, tippe auf der Verbindungskarte auf **Etikett drucken**. Das druckt ein Verbindungsetikett auf einem Niimbot-D110- oder B1-Etikettendrucker, genauso wie [ein Kontakt als Namensschild gedruckt wird](nodes#printing-a-name-tag). Auf jedem Etikettenformat stehen die Namen des Knotens neben dem Code, unter einem Band mit SCAN TO CONNECT. Die unterste Zeile sagt, wie das Scannen verbindet (Bluetooth, WLAN oder Ethernet, mit „PIN“, wenn der Code eine enthält), und ergänzt die Knoten-ID, wo sie passt. Die Karte eines B1 hat die Knoten-ID in einer eigenen Zeile. Die Schaltfläche erscheint auf einem Android-Telefon mit Bluetooth, bei einem Knoten, der über Bluetooth oder das Netzwerk verbunden ist. Eine USB-Verbindung hat keinen Code zum Teilen.
 
-> 🔒 **Security:** When the node is connected over Bluetooth and pairs with a fixed PIN from 100000 to 999999, the code carries that PIN, and anyone who scans the label can pair with the node. Turn off **Include the pairing PIN** in the print sheet to print the address alone. The PIN is never printed as text, and the app never sets or changes it. A node connected over the network, or one that pairs with a random PIN or none, gets a code with no PIN.
+> 🔒 **Sicherheit:** Ist der Knoten über Bluetooth verbunden und koppelt er mit einer festen PIN von 100000 bis 999999, enthält der Code diese PIN. Dann kann jeder, der das Etikett scannt, den Knoten koppeln. Deaktiviere **Kopplungs-PIN einschließen** im Druckblatt, um nur die Adresse zu drucken. Die PIN wird nie als Text gedruckt, und die App setzt oder ändert sie nie. Ein Knoten, der über das Netzwerk verbunden ist oder mit einer Zufalls-PIN oder ganz ohne PIN koppelt, bekommt einen Code ohne PIN.
 
-To change the pairing method, or to turn Bluetooth on for a node that ships with it off, open **Settings → Device configuration → Bluetooth**. See [Settings — Radio & User](settings-radio-user). For more information, see [Bluetooth configuration](https://meshtastic.org/docs/configuration/radio/bluetooth) on meshtastic.org.
+Um die Kopplungsmethode zu ändern oder Bluetooth für einen Knoten einzuschalten, der es ausgeschaltet ausliefert, öffne **Einstellungen → Gerätekonfiguration → Bluetooth**. Siehe [Einstellungen – Funk & Benutzer](settings-radio-user). Weitere Informationen findest du unter [Bluetooth-Konfiguration](https://meshtastic.org/docs/configuration/radio/bluetooth) auf meshtastic.org.
 
-Use the transport selector — a segmented button row below the connection card — to switch between the Bluetooth, Network, and USB transports (one is active at a time):
+Mit dem Übertragungsauswahlfeld, einer segmentierten Schaltflächenzeile unter der Verbindungskarte, wechselst du zwischen den Übertragungswegen Bluetooth, Netzwerk und USB (es ist immer nur einer aktiv):
 
-![Connections screen with the transport selector showing Bluetooth, Network, and USB](../../assets/screenshots/connections_transport_filters.png)
+![Verbindungsbildschirm mit dem Übertragungsauswahlfeld für Bluetooth, Netzwerk und USB](../../assets/screenshots/connections_transport_filters.png)
 
-On hardware with no Bluetooth LE the selector leaves out **Bluetooth**, and on hardware with no USB host it leaves out **USB**. With **Network** as the only transport left, the selector is hidden.
+Auf Hardware ohne Bluetooth LE fehlt **Bluetooth** im Auswahlfeld, auf Hardware ohne USB-Host fehlt **USB**. Bleibt nur **Netzwerk** übrig, ist das Auswahlfeld ausgeblendet.
 
-> 💡 **Tip:** If your node doesn't appear, check that it isn't already connected to another phone, or out of range.
+> 💡 **Tipp:** Erscheint dein Knoten nicht, prüfe, ob er nicht schon mit einem anderen Telefon verbunden ist oder außer Reichweite liegt.
 
-The screen names anything on the app's side that is blocking a scan, with the fix attached:
+Die Oberfläche nennt alles auf Seiten der App, das einen Suchlauf blockiert, zusammen mit der Lösung:
 
-| What you see                                                | What it means                                                                                                                                                              |
-| ----------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| A card asking for **Nearby devices**                        | The permission has not been granted. **Grant permission** requests it; once Android stops prompting, the button becomes **Open settings**. |
-| **Bluetooth is off**                                        | The adapter is disabled — the card opens Bluetooth settings.                                                                                               |
-| **Bluetooth scanning also needs location services**         | Android 11 and older only: the permission is held but the system location toggle is off.                                                   |
-| No card, and **No Bluetooth devices seen** under the header | Nothing on this side is blocking the scan. The node is out of range, off, or already connected elsewhere.                                  |
+| Was du siehst | Was es bedeutet |
+|---|---|
+| Eine Karte, die nach **Geräte in der Nähe** fragt | Die Berechtigung wurde nicht erteilt. **Berechtigung erteilen** fordert sie an. Fragt Android nicht mehr nach, wird die Schaltfläche zu **Einstellungen öffnen**. |
+| **Bluetooth ist aus** | Der Adapter ist deaktiviert. Die Karte öffnet die Bluetooth-Einstellungen. |
+| **Bluetooth-Suche braucht auch die Standortdienste** | Nur Android 11 und älter: Die Berechtigung ist erteilt, der Standortschalter des Systems ist aber aus. |
+| Keine Karte, und unter der Überschrift **Keine Bluetooth-Geräte gesehen** | Auf dieser Seite blockiert nichts den Suchlauf. Der Knoten ist außer Reichweite, aus oder bereits woanders verbunden. |
 
-The explanation lives in that card, not in the scan control: tapping **Scan for Bluetooth devices** after you have declined once asks Android again directly.
+Die Erklärung steht in dieser Karte und nicht bei der Suchschaltfläche. Tippst du auf **Nach Bluetooth-Geräten suchen**, nachdem du die Berechtigung einmal abgelehnt hast, fragt Android direkt erneut.
 
-### Connection Status
+### Verbindungsstatus
 
-The **Connect** tab icon in the navigation bar shows the connection state by color:
+Das Symbol des Reiters **Verbinden** in der Navigationsleiste zeigt den Verbindungszustand über seine Farbe:
 
-| Symbol | Status              | Beschreibung                                                                                                                          |
-| ------ | ------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| 🟢     | Verbunden           | Active link to the node. The badge shows the transport in use: Bluetooth, Wi-Fi, or USB               |
-| 🟠     | Wird verbunden      | Connecting, loading the node's config and node list, or reconnecting after a drop with a countdown to the next attempt                |
-| 🔴     | Verbindung getrennt | No active connection, or the app stopped trying after a failure. Tap **Connect** to try again                         |
-| 🟡     | Gerät schläft       | A power-saving node dropped its Bluetooth link to sleep. The app is waiting for it to wake and reconnect, not failing |
+| Symbol | Zustand | Beschreibung |
+|------|-------|-------------|
+| 🟢 | Verbunden | Aktive Verbindung zum Knoten. Die Anzeige zeigt den verwendeten Übertragungsweg: Bluetooth, WLAN oder USB |
+| 🟠 | Verbindet | Verbindung wird aufgebaut, die Konfiguration und die Knotenliste werden geladen oder nach einem Abbruch wird neu verbunden, mit einem Countdown bis zum nächsten Versuch |
+| 🔴 | Getrennt | Keine aktive Verbindung, oder die App hat nach einem Fehler aufgegeben. Tippe auf **Verbinden**, um es erneut zu versuchen |
+| 🟡 | Gerät schläft | Ein Knoten im Energiesparmodus hat seine Bluetooth-Verbindung zum Schlafen getrennt. Die App wartet, bis er aufwacht und sich neu verbindet. Das ist kein Fehler |
 
-These are the four states the app models. "Device sleeping" is normal on power-saving configurations and needs no action.
+Dies sind die vier Zustände, die die App unterscheidet. „Gerät schläft“ ist bei Konfigurationen mit Energiesparen normal und braucht keine Aktion.
 
-When connecting, a status indicator shows the current connection state — tap **Stop Connecting** to abandon the attempt:
+Beim Verbinden zeigt eine Statusanzeige den aktuellen Verbindungszustand. Tippe auf **Verbindungsaufbau abbrechen**, um den Versuch abzubrechen:
 
-![Connecting status](../../assets/screenshots/connections_connecting.png)
+![Verbindungsstatus](../../assets/screenshots/connections_connecting.png)
 
-The status line names the step in progress: connecting to the radio, then loading its config and its node list. A step that lasts under half a second is skipped rather than flashed. After a drop it counts down to the next attempt. When an attempt fails, a line under it says why:
+Die Statuszeile nennt den laufenden Schritt: Verbindung zum Funkgerät, dann Laden der Konfiguration und der Knotenliste. Ein Schritt, der weniger als eine halbe Sekunde dauert, wird übersprungen, statt kurz aufzublitzen. Nach einem Abbruch läuft ein Countdown bis zum nächsten Versuch. Schlägt ein Versuch fehl, sagt eine Zeile darunter, warum:
 
-| Nachricht                            | What to do                                                                                                                                                             |
-| ------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Radio not found                      | Turn the node on and move closer.                                                                                                                      |
-| Could not connect                    | Disconnect the node from any other app or device. Otherwise move closer, or forget the node in your Bluetooth settings and pair again. |
-| The radio needs pairing              | Pair when the system asks, with the PIN on the node's screen, or its fixed PIN if one is set.                                                          |
-| The radio turned the connection down | Usually a missing pairing: try again and enter the PIN when asked.                                                                     |
-| Pairing failed                       | Check the PIN and pair again.                                                                                                                          |
-| The connection dropped               | Move closer. The app keeps retrying.                                                                                                   |
-| Bluetooth ist aus                    | Turn it on. On Android 11 and older the message also names location services, which scanning needs there.                              |
+| Meldung | Was du tun solltest |
+|---|---|
+| Funkgerät nicht gefunden | Schalte den Knoten ein und geh näher heran. |
+| Verbindung nicht möglich | Trenne den Knoten von anderen Apps oder Geräten. Sonst geh näher heran oder vergiss den Knoten in deinen Bluetooth-Einstellungen und koppele ihn neu. |
+| Das Funkgerät braucht eine Kopplung | Koppele, wenn das System danach fragt, mit der PIN auf dem Bildschirm des Knotens oder mit seiner festen PIN, falls eine gesetzt ist. |
+| Das Funkgerät hat die Verbindung abgelehnt | Meist fehlt die Kopplung: Versuche es erneut und gib die PIN ein, wenn du danach gefragt wirst. |
+| Kopplung fehlgeschlagen | Prüfe die PIN und koppele erneut. |
+| Die Verbindung ist abgebrochen | Geh näher heran. Die App versucht es weiter. |
+| Bluetooth ist aus | Schalte es ein. Unter Android 11 und älter nennt die Meldung außerdem die Standortdienste, die die Suche dort braucht. |
 
-The platform's own error text goes to the app log, not the card.
+Der Fehlertext der Plattform landet im App-Protokoll, nicht auf der Karte.
 
-Once connected, the connection card shows the node's name and firmware version, its signal strength over Bluetooth, and its LoRa modem preset and region, for example "Long Range - Fast · United States". A node on custom modem settings shows **Custom** in place of the preset. Tap the preset row to open the LoRa screen.
+Ist die Verbindung hergestellt, zeigt die Verbindungskarte den Namen und die Firmware-Version des Knotens, seine Signalstärke über Bluetooth sowie seine LoRa-Modemvoreinstellung und Region, zum Beispiel „Long Range - Fast · Vereinigte Staaten“. Ein Knoten mit eigenen Modemeinstellungen zeigt **Benutzerdefiniert** statt der Voreinstellung. Tippe auf die Zeile der Voreinstellung, um den LoRa-Bildschirm zu öffnen.
 
-With no node chosen yet, the connection card reads **No device selected**. A pane with nothing to list says so under its header, with a hint:
+Ist noch kein Knoten ausgewählt, zeigt die Verbindungskarte **Kein Gerät ausgewählt**. Ein Bereich ohne Einträge sagt das unter seiner Überschrift mit einem Hinweis:
 
-| Pane      | What it shows                                                                                                                                                                                                                                                                |
-| --------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Bluetooth | **No Bluetooth devices seen**, and "Ensure you're within range of the device." Start a scan from the header.                                                                                                                                 |
-| Netzwerk  | **No network devices seen**, and "Ensure you're connected to the same network as the device." Shown only while nothing has been discovered and **Recent Network Devices** is empty. **Add device manually…** stays below it. |
-| USB       | **No USB devices detected**, and "Connect a device with a USB data cable to use serial." In a browser, **No serial devices added**, pointing at **Add serial device…**.                                                                      |
+| Bereich | Was er zeigt |
+|---|---|
+| Bluetooth | **Keine Bluetooth-Geräte gesehen** und „Stell sicher, dass du in Reichweite des Geräts bist.“ Starte eine Suche über die Überschrift. |
+| Netzwerk | **Keine Netzwerkgeräte gesehen** und „Stell sicher, dass du mit demselben Netzwerk wie das Gerät verbunden bist.“ Wird nur angezeigt, solange nichts gefunden wurde und **Zuletzt verwendete Netzwerkgeräte** leer ist. **Gerät manuell hinzufügen…** bleibt darunter stehen. |
+| USB | **Keine USB-Geräte erkannt** und „Verbinde ein Gerät mit einem USB-Datenkabel, um die serielle Verbindung zu nutzen.“ Im Browser steht **Keine seriellen Geräte hinzugefügt** und ein Hinweis auf **Serielles Gerät hinzufügen…**. |
 
-### Troubleshooting Bluetooth
+### Fehlerbehebung bei Bluetooth
 
-- **Node not found:** Turn Bluetooth off and back on. On Android 11 and older, also check that system location services are switched on. Those releases do not return scan results without them.
-- **Bluetooth scan couldn't start:** Try again, and toggle Bluetooth off and on if it repeats.
-- **Connection drops:** Move closer to the node; check for interference.
-- **Pairing failed, or pairing did not complete:** Check that the **Nearby devices** permission is granted, then pair again.
-- **Pairing rejected:** Forget the device in Android Bluetooth settings and retry.
-- **Could not establish a stable connection after repeated attempts:** The app stopped retrying after three failed handshakes. A node that keeps failing here is usually crashing on reconnect. Power-cycle the node, then tap it again on the **Connect** tab to start a fresh attempt.
+- **Knoten nicht gefunden:** Schalte Bluetooth aus und wieder ein. Unter Android 11 und älter prüfe außerdem, ob die Standortdienste des Systems eingeschaltet sind. Diese Versionen liefern ohne sie keine Suchergebnisse.
+- **Bluetooth-Suche konnte nicht starten:** Versuche es erneut. Wiederholt sich der Fehler, schalte Bluetooth aus und wieder ein.
+- **Verbindung bricht ab:** Geh näher an den Knoten heran und prüfe auf Störungen.
+- **Kopplung fehlgeschlagen oder nicht abgeschlossen:** Prüfe, ob die Berechtigung **Geräte in der Nähe** erteilt ist, und koppele dann erneut.
+- **Kopplung abgelehnt:** Vergiss das Gerät in den Bluetooth-Einstellungen von Android und versuche es erneut.
+- **Keine stabile Verbindung nach wiederholten Versuchen:** Die App hat nach drei fehlgeschlagenen Handshakes aufgehört, es erneut zu versuchen. Ein Knoten, der hier ständig scheitert, stürzt meist beim Neuverbinden ab. Schalte den Knoten aus und wieder ein und tippe ihn danach auf dem Reiter **Verbinden** erneut an, um einen frischen Versuch zu starten.
 
-## USB Serial
+## USB-Seriell
 
-USB connections provide a wired alternative, useful for desktop or when Bluetooth is unavailable.
+USB-Verbindungen bieten eine kabelgebundene Alternative, nützlich am Desktop oder wenn Bluetooth nicht verfügbar ist.
 
-### Einstellungen
+### Einrichtung
 
-1. Connect your node to your phone with a USB data cable. Charge-only cables carry no data lines, and a node on one never appears in the list.
-2. The app prompts for USB permission. Tap **Allow**.
-3. The connection is established automatically.
+1. Verbinde deinen Knoten mit einem USB-Datenkabel mit deinem Telefon. Reine Ladekabel führen keine Datenleitungen, und ein Knoten an einem solchen Kabel erscheint nie in der Liste.
+2. Die App fragt nach der USB-Berechtigung. Tippe auf **Zulassen**.
+3. Die Verbindung wird automatisch hergestellt.
 
-> ℹ️ **Note:** USB connections require OTG support on Android devices.
+> ℹ️ **Hinweis:** USB-Verbindungen brauchen OTG-Unterstützung auf Android-Geräten.
 
-### Troubleshooting USB
+### Fehlerbehebung bei USB
 
-- **USB permission denied:** Unplug the node and plug it back in. Android asks again on reconnect.
-- **No node in the list:** Check that the cable carries data rather than only power, and that the phone supports OTG.
+- **USB-Berechtigung verweigert:** Ziehe den Knoten ab und stecke ihn wieder ein. Android fragt beim erneuten Verbinden wieder nach.
+- **Kein Knoten in der Liste:** Prüfe, ob das Kabel Daten und nicht nur Strom führt, und ob das Telefon OTG unterstützt.
 
-## TCP/IP (Network)
+## TCP/IP (Netzwerk)
 
-Some MT_SW nodes support Wi-Fi/Ethernet connectivity, allowing TCP-based connections over your local network. Get the node onto your network first. Connect to it over Bluetooth or USB, open **Settings → Device configuration → Network**, and under **Wi-Fi Options** turn on **WiFi Enabled** and enter the **SSID** and **Password**. The Network screen appears only for nodes whose hardware supports Wi-Fi or Ethernet. Once the node has an address, come back and connect to it over the network.
+Manche Mesh-Knoten unterstützen WLAN- oder Ethernet-Verbindungen. Damit sind TCP-basierte Verbindungen über dein lokales Netzwerk möglich. Bringe den Knoten zuerst ins Netzwerk. Verbinde dich mit ihm über Bluetooth oder USB, öffne **Einstellungen → Gerätekonfiguration → Netzwerk** und schalte unter **WLAN-Optionen** **WLAN aktiviert** ein. Gib die **SSID** und das **Passwort** ein. Der Bildschirm Netzwerk erscheint nur bei Knoten, deren Hardware WLAN oder Ethernet unterstützt. Sobald der Knoten eine Adresse hat, komm zurück und verbinde dich über das Netzwerk mit ihm.
 
-### Connecting over the Network
+### Verbinden über das Netzwerk
 
-1. Make sure the node is on the same local network as your phone or desktop.
-2. On the **Connect** tab, select **Network** in the transport selector.
-3. Choose the node one of two ways:
-   - **Scan for network devices**: toggle this on to auto-discover nodes that advertise themselves on the local network (mDNS / `_meshtastic._tcp`). Discovered devices appear in the list; tap one to connect.
-   - **Add device manually…**: enter the node's IP address (or hostname) and port (default: `4403`), or a `ws://` or `wss://` URL to reach it over WebSocket (below).
-4. Previously used network addresses are remembered under **Recent Network Devices** for reconnection (touch & hold to remove one).
+1. Stelle sicher, dass der Knoten im selben lokalen Netzwerk wie dein Telefon oder Desktop ist.
+2. Wähle auf dem Reiter **Verbinden** im Übertragungsauswahlfeld **Netzwerk**.
+3. Wähle den Knoten auf eine von zwei Arten:
+   - **Netzwerkgeräte suchen**: Schalte dies ein, um Knoten automatisch zu finden, die sich im lokalen Netzwerk ankündigen (mDNS / `_meshtastic._tcp`). Gefundene Geräte erscheinen in der Liste. Tippe auf eines, um dich zu verbinden.
+   - **Gerät manuell hinzufügen…**: Gib die IP-Adresse (oder den Hostnamen) und den Port des Knotens ein (Standard: `4403`) oder eine `ws://`- oder `wss://`-URL, um über WebSocket zu verbinden (siehe unten).
+4. Zuvor verwendete Netzwerkadressen werden unter **Zuletzt verwendete Netzwerkgeräte** für das erneute Verbinden gespeichert (gedrückt halten, um eine zu entfernen).
 
 ### WebSocket
 
-A node whose firmware serves the WebSocket phone API answers at `/api/v1/ws`. Released firmware does not serve it yet. Enter its address as a URL, such as `ws://192.168.1.50` or `wss://meshtastic.local:9443`. The path defaults to `/api/v1/ws`, and the port goes in the URL, so the port field is not used. Nodes use a self-signed certificate that the app doesn't trust, so on Android and desktop connect with `ws://`.
+Ein Knoten, dessen Firmware die WebSocket-Schnittstelle für Telefone bereitstellt, antwortet unter `/api/v1/ws`. Die veröffentlichte Firmware bietet das noch nicht an. Gib seine Adresse als URL ein, zum Beispiel `ws://192.168.1.50` oder `wss://meshtastic.local:9443`. Der Pfad ist standardmäßig `/api/v1/ws`, und der Port gehört in die URL, daher wird das Portfeld nicht verwendet. Knoten nutzen ein selbstsigniertes Zertifikat, dem die App nicht vertraut. Verbinde deshalb unter Android und am Desktop mit `ws://`.
 
-If the node has nothing at `/api/v1/ws`, the app says its firmware doesn't support WebSocket connections yet and to update the firmware or connect over TCP. If it refuses the connection for another reason, or the address has a different path, the app says to check that the path is `/api/v1/ws` and that the node's firmware has the WebSocket API. The app refuses a WebSocket address on port `4403`, the node's TCP API, and one whose scheme doesn't fit the port: `ws://` on `443` or `9443`, the ports firmware serves TLS on. Addresses that differ only in the letter case of the scheme or host, or in a default port (`80` for `ws://`, `443` for `wss://`) are the same device.
+Hat der Knoten unter `/api/v1/ws` nichts, sagt die App, dass seine Firmware WebSocket-Verbindungen noch nicht unterstützt, und dass du die Firmware aktualisieren oder über TCP verbinden sollst. Verweigert er die Verbindung aus einem anderen Grund oder hat die Adresse einen anderen Pfad, sagt die App, du sollst prüfen, ob der Pfad `/api/v1/ws` ist und ob die Firmware des Knotens die WebSocket-Schnittstelle hat. Die App lehnt eine WebSocket-Adresse auf Port `4403` ab, das ist die TCP-Schnittstelle des Knotens. Ebenso lehnt sie eine Adresse ab, deren Schema nicht zum Port passt: `ws://` auf `443` oder `9443`, den Ports, auf denen die Firmware TLS bereitstellt. Adressen, die sich nur in der Groß- und Kleinschreibung von Schema oder Host oder in einem Standardport (`80` für `ws://`, `443` für `wss://`) unterscheiden, bezeichnen dasselbe Gerät.
 
-Network discovery uses mDNS, which only works when both your phone and the node are on the same subnet. If the phone is not on Wi-Fi at all, the app warns that a network scan may find nothing. On Android 17 and newer, the app needs the **Local network permission** to reach a node on your own Wi-Fi at all, not only to discover it, so typing the address by hand does not work around a denied permission. Grant it from the card on the Network pane, or from the **Permissions** section of **Settings**. A node on a public address, or one reached over a VPN, needs no permission.
+Die Netzwerksuche verwendet mDNS. Das funktioniert nur, wenn sich dein Telefon und der Knoten im selben Subnetz befinden. Ist das Telefon gar nicht im WLAN, warnt die App, dass eine Netzwerksuche möglicherweise nichts findet. Unter Android 17 und neuer braucht die App die **Berechtigung für das lokale Netzwerk**, um einen Knoten in deinem eigenen WLAN überhaupt zu erreichen, nicht nur um ihn zu finden. Deshalb hilft es nicht, die Adresse von Hand einzugeben, wenn die Berechtigung verweigert wurde. Erteile sie über die Karte im Bereich Netzwerk oder im Abschnitt **Berechtigungen** der **Einstellungen**. Ein Knoten mit öffentlicher Adresse oder einer Verbindung über ein VPN braucht keine Berechtigung.
 
-### When to Use TCP
+### Wann TCP verwenden
 
-- Node is on the same local network
-- Testing with a simulated node
-- Environments where Bluetooth has interference issues
+- Der Knoten ist im selben lokalen Netzwerk
+- Test mit einem simulierten Knoten
+- Umgebungen, in denen Bluetooth Störungen hat
 
-### WLAN Unterstützung für mPWRD-OS
+### WLAN-Einrichtung für mPWRD-OS
 
-**Settings → Wi-Fi Provisioning for mPWRD-OS** is a separate, narrower tool. It sends Wi-Fi credentials over Bluetooth to **mPWRD-OS** devices only, using their own protocol. It does not configure Wi-Fi on an ordinary MT_SW node. It is available on Android, desktop and web.
+**Einstellungen → WLAN-Einrichtung für mPWRD-OS** ist ein eigenes, engeres Werkzeug. Es sendet WLAN-Zugangsdaten über Bluetooth nur an **mPWRD-OS**-Geräte und nutzt deren eigenes Protokoll. Es konfiguriert kein WLAN auf einem gewöhnlichen Mesh-Knoten. Es ist unter Android, am Desktop und im Web verfügbar.
 
-1. Open the screen and wait while the app searches over Bluetooth, then tap your device in the list. Each row shows the device's name and signal strength, and its Bluetooth address where the platform reports one (Android, and desktop on Linux). On macOS, iOS and in the browser the platform hides the address, so choose by name. Tap **Scan again** if the device is not listed. In a browser, **Choose device** opens the browser's own list.
-2. A link that names a device by address shows that address and **Connect** and **Cancel** buttons first. Compare the address with the one on the device, then tap **Connect**. Where the platform does not report addresses, the link can't be used: the screen says so and you choose the device yourself.
-3. Tap **Scan for networks**, then pick a network from **Available networks**, or turn on **Hidden network** and type the name into **Network name (SSID)**.
-4. Enter the **Password** and tap **Apply**.
-When the device joins the network, the screen shows **Device Connected** with its **IP Address** (**IP unavailable** when it didn't report one), and a **Complete Device Setup** card with the default sign-in and an **Open SSH Client** button. Melden Sie sich über SSH an, um den Standardnamen und das Standardpasswort zu ändern.
+1. Öffne den Bildschirm und warte, während die App per Bluetooth sucht. Tippe dann in der Liste auf dein Gerät. Jede Zeile zeigt den Namen und die Signalstärke des Geräts sowie seine Bluetooth-Adresse, wenn die Plattform sie meldet (Android und Desktop unter Linux). Unter macOS, iOS und im Browser verbirgt die Plattform die Adresse, wähle dort nach Namen. Tippe auf **Erneut suchen**, wenn das Gerät nicht aufgeführt ist. Im Browser öffnet **Gerät wählen** die eigene Liste des Browsers.
+2. Ein Link, der ein Gerät über seine Adresse benennt, zeigt zuerst diese Adresse und die Schaltflächen **Verbinden** und **Abbrechen**. Vergleiche die Adresse mit der am Gerät und tippe dann auf **Verbinden**. Meldet die Plattform keine Adressen, lässt sich der Link nicht verwenden. Der Bildschirm sagt das, und du wählst das Gerät selbst.
+3. Tippe auf **Netzwerke suchen** und wähle dann ein Netzwerk aus **Verfügbare Netzwerke**. Oder schalte **Verstecktes Netzwerk** ein und tippe den Namen in **Netzwerkname (SSID)**.
+4. Gib das **Passwort** ein und tippe auf **Anwenden**.
+Tritt das Gerät dem Netzwerk bei, zeigt der Bildschirm **Gerät verbunden** mit seiner **IP-Adresse** (**IP nicht verfügbar**, wenn es keine meldete) und eine Karte **Gerätekonfiguration abschließen** mit dem Standard-Anmeldenamen und einer Schaltfläche **SSH-Client öffnen**. Melde dich per SSH an, um Benutzernamen und Passwort des Standards zu ändern.
 
-If the scan reports **No networks found** or fails outright, move the phone closer to the device and scan again. If **Failed to apply Wi-Fi configuration** comes back, check the password and try again.
+Meldet die Suche **Keine Netzwerke gefunden** oder schlägt sie ganz fehl, geh mit dem Telefon näher an das Gerät heran und suche erneut. Kommt **Die WLAN-Konfiguration konnte nicht angewendet werden**, prüfe das Passwort und versuche es erneut.
 
-## After Your First Connection
+## Nach deiner ersten Verbindung
 
-Being connected is not the same as being able to transmit.
+Verbunden zu sein heißt nicht, senden zu können.
 
-A node leaves the factory with no LoRa region set, and it does not transmit until you set one. The first time you connect such a node, the app opens a guided setup, and the **Connect** tab shows a **Set your region** card that reopens it. The setup opens on an introduction (**Next**, or **Not now** to leave) and takes you through four choices before a summary:
+Ein Knoten verlässt das Werk ohne eingestellte LoRa-Region, und er sendet erst, wenn du eine Region setzt. Beim ersten Verbinden mit einem solchen Knoten öffnet die App eine geführte Einrichtung. Der Reiter **Verbinden** zeigt außerdem eine Karte **Region festlegen**, die sie wieder öffnet. Die Einrichtung beginnt mit einer Einführung (**Weiter** oder **Nicht jetzt**, um sie zu verlassen) und führt dich dann durch vier Auswahlen, bevor eine Zusammenfassung kommt:
 
-1. **Region.** Search the list for the region you are in. The app suggests the one that matches your language and region settings; confirm it or pick another. **Next** stays unavailable until a region is chosen.
-2. **Preset.** The modem preset sets the range and speed of the mesh, and everyone on a mesh uses the same one. **Save** writes the region and the preset together. On firmware older than 2.8 the node restarts after saving, and the setup continues once it reconnects.
-3. **Name.** Enter the names other people see in their node lists and on their maps. On firmware that offers it, the page also has a **Status Message**. **Save** writes the names, and **Skip** moves on without saving. Licensed operators skip this page.
-4. **Nearby meshes.** On a node with the [Mesh Beacon](discovery#mesh-beacon) module, turn on **Listen for beacons** to keep invitations from nearby meshes, then tap **Join** or **Add channel** on one you have heard.
+1. **Region.** Suche in der Liste nach der Region, in der du dich befindest. Die App schlägt die vor, die zu deinen Sprach- und Regionseinstellungen passt. Bestätige sie oder wähle eine andere. **Weiter** bleibt gesperrt, bis eine Region gewählt ist.
+2. **Voreinstellung.** Die Modemvoreinstellung legt Reichweite und Geschwindigkeit des Mesh fest, und alle im Mesh verwenden dieselbe. **Speichern** schreibt Region und Voreinstellung zusammen. Mit Firmware älter als 2.8 startet der Knoten nach dem Speichern neu, und die Einrichtung läuft weiter, sobald die Verbindung wieder steht.
+3. **Name.** Gib die Namen ein, die andere in ihren Knotenlisten und auf ihren Karten sehen. Bietet die Firmware es an, hat die Seite außerdem eine **Statusnachricht**. **Speichern** schreibt die Namen, und **Überspringen** geht weiter, ohne etwas zu speichern. Lizenzierte Funkamateure überspringen diese Seite.
+4. **Mesh in der Nähe.** Hat ein Knoten das Modul [Mesh-Leuchtfeuer](discovery#mesh-beacon), aktiviere **Leuchtfeuer abhören**, um Einladungen von Meshes in der Nähe zu empfangen. Tippe dann bei einem, von dem du gehört hast, auf **Beitreten** oder **Kanal hinzufügen**.
 
-The setup writes only to the node you are connected to, and only while that connection holds. If you close the setup, the app doesn't open it for that node again on its own. Once the region is set, the card reads **Edit radio settings**. The **Settings** screen has a row for your own node that reads **Set up radio** until the region is set and **Edit radio settings** after.
+Die Einrichtung schreibt nur auf den Knoten, mit dem du verbunden bist, und nur solange diese Verbindung besteht. Schließt du die Einrichtung, öffnet die App sie für diesen Knoten nicht von selbst wieder. Ist die Region gesetzt, wird die Karte nicht mehr angezeigt. Der Bereich **Einstellungen** hat eine Zeile für deinen eigenen Knoten. Sie lautet **Funk einrichten**, bis die Region gesetzt ist, danach **Funkeinstellungen bearbeiten**.
 
-Once the region is set, the tab also warns you if the node is receive-only: a **Transmit is disabled** card, reading "This device can receive but will not send anything over LoRa." Tap it to open the LoRa screen and turn **Transmit Enabled** back on. An unset region already stops the node transmitting, so the app names that first and holds the transmit card back until you have set a region.
+Ist die Region gesetzt, warnt dich der Reiter außerdem, wenn der Knoten nur empfängt. Dann erscheint eine Karte **Senden ist deaktiviert** mit dem Text: „Dieses Gerät kann empfangen, sendet aber nichts über LoRa.“ Tippe darauf, um den LoRa-Bildschirm zu öffnen und **Senden aktiviert** wieder einzuschalten. Eine nicht gesetzte Region verhindert das Senden ohnehin. Deshalb nennt die App das zuerst und hält die Sendekarte zurück, bis du eine Region gesetzt hast.
 
-These cards appear only for the node you are connected to when it is not in managed mode and its settings are writable.
+Diese Karten erscheinen nur für den Knoten, mit dem du verbunden bist, wenn er nicht im verwalteten Modus ist und seine Einstellungen beschreibbar sind.
 
-For more information, see [Settings — Radio & User](settings-radio-user#lora-config).
+Weitere Informationen findest du unter [Einstellungen – Funk & Benutzer](settings-radio-user#lora-config).
 
-### Transparent mode
+### Transparenter Modus
 
-A node in transparent mode is the radio for another program, such as meshtasticd. It passes raw LoRa frames to that program and does nothing else, so messaging, positions, node updates and remote admin do not work from the app.
+Ein Knoten im transparenten Modus ist das Funkgerät für ein anderes Programm, etwa meshtasticd. Er leitet rohe LoRa-Rahmen an dieses Programm weiter und tut sonst nichts. Nachrichten, Positionen, Knotenaktualisierungen und Fernadministration funktionieren deshalb nicht über die App.
 
-When you connect to a node that has transparent mode on, the app shows a notice with two choices:
+Verbindest du dich mit einem Knoten, auf dem der transparente Modus eingeschaltet ist, zeigt die App einen Hinweis mit zwei Auswahlmöglichkeiten:
 
-- **Turn off** clears transparent mode and leaves every other LoRa setting as it was. This stops any host that is using the node as its radio. The app reports success once the node confirms the setting is off. If the node still reports it on, or does not answer, the notice says so and offers **Retry**.
-- **Leave on** closes the notice. A **Transparent mode is on** card stays on the **Connections** tab for the rest of the connection; tap it to open the notice again. The notice also returns the next time you connect to the node.
+- **Ausschalten** entfernt den transparenten Modus und lässt alle anderen LoRa-Einstellungen unverändert. Damit hört jedes Programm auf, den Knoten als Funkgerät zu nutzen. Die App meldet Erfolg, sobald der Knoten bestätigt, dass die Einstellung aus ist. Meldet der Knoten weiterhin „an“ oder antwortet er nicht, sagt der Hinweis das und bietet **Erneut versuchen** an.
+- **Eingeschaltet lassen** schließt den Hinweis. Eine Karte **Transparenter Modus ist aktiv** bleibt für die restliche Verbindung auf dem Reiter **Verbindungen** stehen. Tippe darauf, um den Hinweis erneut zu öffnen. Der Hinweis erscheint auch beim nächsten Verbinden mit dem Knoten wieder.
 
-While transparent mode is on, the message composer is replaced by a line saying that sending is off, and a resend or a reaction is refused with the same reason. A reply typed into a message notification is refused too, and a notification says why.
+Solange der transparente Modus aktiv ist, wird das Nachrichtenfeld durch eine Zeile ersetzt, die sagt, dass Senden ausgeschaltet ist. Ein erneutes Senden oder eine Reaktion wird mit demselben Grund abgelehnt. Eine Antwort, die du in einer Nachrichtenbenachrichtigung eintippst, wird ebenfalls abgelehnt, und die Benachrichtigung sagt, warum.
 
-You can also change the setting on **Settings → LoRa**, on the **Advanced** card, for the node you are connected to. Turning it off there is confirmed the same way: the notice reads the setting back and reports the result. Turning it on is confirmed too: the save finishes once the node reports transparent mode on. Firmware that does not support transparent mode ignores the setting, and the save then says so.
+Du kannst die Einstellung auch unter **Einstellungen → LoRa** in der Karte **Erweitert** für den verbundenen Knoten ändern. Das Ausschalten dort wird genauso bestätigt: Der Hinweis liest die Einstellung zurück und meldet das Ergebnis. Auch das Einschalten wird bestätigt. Das Speichern endet, sobald der Knoten den transparenten Modus als eingeschaltet meldet. Firmware, die den transparenten Modus nicht unterstützt, ignoriert die Einstellung, und das Speichern sagt es dir.
 
-## Live Update
+## Adaptive Benachrichtigungen
 
-On Android 16 and newer, the **Connect** tab has a **Live Update** row while you are connected. It puts one thing you choose in the status bar and in the MT_SW notification in the notification shade; nothing changes inside the app:
+Unter Android 16 und neuer hat **Einstellungen** eine Zeile **Adaptive Benachrichtigungen** direkt über dem Infobereich (neben der Benachrichtigungsverwaltung der App). Sie zeigt eine Sache, die du auswählst, in der Statusleiste und in der Dienstbenachrichtigung:
 
-- **Mesh status:** the connection, how many nodes are online, your unread messages and your node's battery. The status bar shows the nodes online, such as `5/12`.
-- **Track a node:** one node's battery, signal, when it was last heard, its hops and its distance from your node. The status bar shows its battery, or how long ago it was heard when it reports no battery. Pick the node from a list with favorites first, then the most recently heard, or search it by name.
+- **Mesh-Status:** alles über deinen Knoten: die Verbindung, wie viele Knoten online sind, ungelesene Nachrichten, Akku, Laufzeit, Kanalauslastung und Sendezeit, Datenverkehr (gesendet, empfangen, fehlerhaft, Duplikate, weitergeleitet), Rauschpegel und die Auslastung der Hardware: Prozessor (CPU), RAM, Flash, PSRAM und WLAN-Signalstärke (was der Knoten jeweils meldet). Die Statusleiste zeigt die online befindlichen Knoten, etwa `5/12`.
+- **Einen Knoten verfolgen:** Akku, Signal, Rolle, Kanalauslastung und Sendezeit, Datenverkehr sowie Prozessor- und Speicherauslastung des gewählten Knotens (was dieser zuletzt gesendet hat), wann er zuletzt gehört wurde, seine Sprünge und seine Entfernung zu deinem Knoten. Die Statusleiste zeigt seinen Akku oder, wenn er keinen meldet, wie lange er zuletzt zu hören war. Wähle den Knoten aus einer Liste, mit Favoriten zuerst, dann die zuletzt gehörten, oder suche ihn nach Namen.
 
-Tap the row to start one or switch to the other. Only one runs at a time, and it is off until you start it. On a node's details, **Track in Live Update** starts tracking that node directly.
+Tippe auf die Zeile, um eine Anzeige zu starten, zur anderen zu wechseln oder sie zu beenden. Es läuft immer nur eine, und sie ist aus, bis du sie startest. In den Details eines Knotens startet **In adaptiven Benachrichtigungen verfolgen** die Verfolgung dieses Knotens direkt.
 
-While one runs, the row says what it shows and has a **Stop** button, and the notification itself has a **Stop Live Update** action. Either ends it and leaves the radio connected; the notification goes back to its usual connection state and mesh statistics.
+Solange eine läuft, zeigt die Zeile, was sie anzeigt, und hat eine Schaltfläche **Beenden**. Die Dienstbenachrichtigung selbst hat die Aktion **Adaptive Benachrichtigungen beenden**. Beides beendet sie und lässt das Funkgerät verbunden. Die Benachrichtigung kehrt zu ihrem üblichen Verbindungszustand und den Mesh-Statistiken zurück.
 
-A dropped link keeps it running and shows the connection state until the node is back. Disconnecting, switching nodes, or deleting or ignoring the tracked node stops it. If the row says Live Updates are turned off for MT_SW, Android shows it as an ordinary notification until you allow them in system settings.
+Eine abgebrochene Verbindung lässt sie weiterlaufen und zeigt den Verbindungszustand, bis der Knoten wieder da ist. Trennen, zu einem anderen Knoten wechseln oder den verfolgten Knoten löschen oder ignorieren beendet sie. Sagt die Zeile, dass adaptive Benachrichtigungen für die App ausgeschaltet sind, zeigt Android sie als gewöhnliche Benachrichtigung, bis du sie in den Systemeinstellungen erlaubst.
 
-## Reconnection Behavior
+## Verhalten beim erneuten Verbinden
 
-The app reconnects to the last selected node on startup. You can switch transports from the **Connect** tab at any time.
+Die App verbindet sich beim Start wieder mit dem zuletzt gewählten Knoten. Du kannst jederzeit über den Reiter **Verbinden** den Übertragungsweg wechseln.
 
-A node serves one WebSocket connection at a time. When another app takes it ("Another app took this radio's WebSocket connection"), or the node closes it over a message that was too large, the app does not reconnect on its own, even when the network comes back. Connect again from the **Connect** tab to take it back.
+Ein Knoten bedient nur eine WebSocket-Verbindung gleichzeitig. Übernimmt eine andere App sie („Eine andere App hat die WebSocket-Verbindung dieses Funkgeräts übernommen“), oder schließt der Knoten sie wegen einer zu großen Nachricht, verbindet die App nicht von selbst neu, auch nicht, wenn das Netzwerk zurückkommt. Verbinde dich über den Reiter **Verbinden** erneut, um sie zurückzuholen.
 
-To disconnect, tap the disconnect button on the **Connect** tab:
+Zum Trennen tippst du auf der Registerkarte **Verbinden** auf die Trennen-Schaltfläche:
 
-![Disconnect from the node](../../assets/screenshots/connections_disconnect.png)
+![Vom Knoten trennen](../../assets/screenshots/connections_disconnect.png)
 
-## Quick Settings Tile
+## Schnelleinstellungs-Kachel
 
-On Android you can add a **MT_SW** tile to Quick Settings: pull down the notification shade, tap the edit (pencil) button, and drag the tile into place.
+Unter Android kannst du eine Kachel **MT_SW_APP** zu den Schnelleinstellungen hinzufügen: Zieh das Benachrichtigungsfeld herunter, tippe auf die Bearbeiten-Schaltfläche (Stift) und zieh die Kachel an ihren Platz.
 
-- **Connected** - the tile is on and shows your node's short name. Tap it to disconnect, the same as the disconnect button on the **Connect** tab.
-- **Connecting** - the tile is on and reads "Connecting". Tap it to cancel.
-- **Disconnected** or **Device sleeping** - the tile is off. Tap it to reconnect to the node you last selected.
-- **No device selected** - tap the tile to open the **Connect** tab and pick a node.
+- **Verbunden**: Die Kachel ist an und zeigt den Kurznamen deines Knotens. Tippe darauf, um zu trennen. Das entspricht der Trennen-Schaltfläche auf dem Reiter **Verbinden**.
+- **Verbindet**: Die Kachel ist an und zeigt „Verbindet“. Tippe darauf, um abzubrechen.
+- **Getrennt** oder **Gerät schläft**: Die Kachel ist aus. Tippe darauf, um dich mit dem zuletzt gewählten Knoten zu verbinden.
+- **Kein Gerät ausgewählt**: Tippe auf die Kachel, um den Reiter **Verbinden** zu öffnen und einen Knoten zu wählen.
 
-Disconnecting forgets the selected node, so after a disconnect the tile opens the **Connect** tab. If Android does not let the app reconnect in the background, the tile opens the app instead and the connection starts from there. On a locked phone the tile asks you to unlock first.
+Trennen vergisst den gewählten Knoten. Nach dem Trennen öffnet die Kachel daher den Reiter **Verbinden**. Lässt Android die App im Hintergrund nicht verbinden, öffnet die Kachel stattdessen die App, und die Verbindung beginnt dort. Auf einem gesperrten Telefon fordert die Kachel dich zuerst zum Entsperren auf.
 
-## Desktop Connections
+## Desktop-Verbindungen
 
-On Desktop (Linux/macOS/Windows), the app supports:
+Am Desktop (Linux/macOS/Windows) unterstützt die App:
+- **Bluetooth (BLE)**: über die Bibliothek Kable. Funktioniert unter macOS, Linux und Windows
+- **USB-Seriell**: der wichtigste kabelgebundene Verbindungsweg
+- **TCP/IP**: für Knoten im Netzwerk oder [WebSocket](#websocket) mit einer `ws://`-URL
 
-- **Bluetooth (BLE)** — via the Kable library; works on macOS, Linux, and Windows
-- **USB Serial** — primary wired connection method
-- **TCP/IP** — for network-connected nodes, or [WebSocket](#websocket) with a `ws://` URL
+Siehe [Desktop-App](desktop) für plattformspezifische Details und Tastenkürzel.
 
-See [Desktop App](desktop) for platform-specific details and keyboard shortcuts.
+## Web-Verbindungen
 
-## Web Connections
+Die Web-App erreicht ein Funkgerät über die Bluetooth- und Seriell-Schnittstellen des Browsers sowie über [WebSocket](#websocket) im Netzwerk. Was sie anbietet, hängt also vom Browser ab:
 
-The web app reaches a radio through the browser's own Bluetooth and serial APIs, and over [WebSocket](#websocket) on the network, so what it offers depends on the browser:
+| Übertragungsweg | Funktioniert in |
+|---|---|
+| Bluetooth | Chrome, Edge und Opera unter Windows, macOS, ChromeOS und Android. Chrome unter Linux braucht `chrome://flags/#enable-experimental-web-platform-features`. |
+| USB-Seriell | Chrome, Edge und Opera auf einem Computer. |
+| Netzwerk | Jeder Browser, zu einem Knoten, der die WebSocket-Schnittstelle für Telefone bereitstellt. Ein Browser kann die TCP-Verbindung auf Port `4403` nicht öffnen. |
 
-| Transport  | Works in                                                                                                                                                                           |
-| ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Bluetooth  | Chrome, Edge and Opera on Windows, macOS, ChromeOS and Android. Chrome on Linux needs `chrome://flags/#enable-experimental-web-platform-features`. |
-| USB serial | Chrome, Edge and Opera on a computer.                                                                                                                              |
-| Netzwerk   | Every browser, to a node that serves the WebSocket phone API. A browser cannot open the TCP connection on port `4403`.                             |
+Das Auswahlfeld zeigt nur die Übertragungswege, die dieser Browser hat. Eine Karte nennt, was fehlt, und welche Browser es haben. Firefox und Safari haben weder Bluetooth noch Seriell, daher bieten sie nur **Netzwerk** an.
 
-The selector shows only the transports this browser has, and a card names what is missing and which browsers have it. Firefox and Safari have neither Bluetooth nor serial, so they offer only **Network**.
+- **Bluetooth:** **Bluetooth-Geräte suchen** öffnet die Geräteauswahl des Browsers. Wählst du dort einen Knoten, gilt das als Auswahl, und die App verbindet sofort. Verlangt ein Knoten eine Kopplung, fragt das System nach seiner PIN, der auf dem Bildschirm des Knotens oder seiner festen PIN.
+- **USB-Seriell:** Der Browser listet nur die Ports auf, die du dieser Seite erlaubt hast. Ein angestecktes Gerät erscheint deshalb nicht von allein. **Serielles Gerät hinzufügen…** öffnet die Portauswahl des Browsers, gefiltert auf die USB-Seriell-Chips und Platinen, die Mesh-Knoten nutzen, und verbindet mit dem Port, den du wählst. **Alle seriellen Ports anzeigen…** öffnet sie ungefiltert. Eine bekannte Platine erscheint mit ihrem Namen, etwa RAK4631, andere Ports nach ihrem Chip oder ihrer USB-ID.
+- **Netzwerk:** **Gerät manuell hinzufügen…** nimmt eine `ws://`- oder `wss://`-URL oder einen nackten Host entgegen. Ein nackter Host auf Port `443` oder `9443`, den Ports, auf denen die Firmware TLS bereitstellt, verbindet mit `wss://`, auf Port `80` mit `ws://`. Auf anderen Ports nutzt er `wss://`, wenn die Seite über `https://` geöffnet wurde, sonst `ws://`. Auf meshtasticd verwende Port `9443`. Dessen einfacher `HTTPPort` lauscht nur auf dem Knoten selbst, außer `HTTPBindAll` ist gesetzt. Eine IPv6-Adresse steht in eckigen Klammern, etwa `[fd00::1]`. Im Browser gibt es keine Netzwerksuche. Eine `wss://`-Adresse braucht zuerst, dass das Zertifikat des Knotens akzeptiert wird. Öffne dafür `https://` mit der Adresse und dem Port des Knotens in einem Tab, etwa `https://192.168.1.50:9443`, und akzeptiere die Warnung. Chrome fragt beim ersten Zugriff einer über `https://` geöffneten Seite auf einen Knoten, ob der Zugriff auf das lokale Netzwerk erlaubt wird. Manche Browser blockieren eine `ws://`-Adresse von einer solchen Seite. Verwende dort deshalb `wss://`. Ein Browser sagt der Seite nicht, warum eine WebSocket-Verbindung fehlschlug. Die Meldung der App listet deshalb auf, was du für die versuchte Adresse prüfen solltest.
 
-- **Bluetooth:** **Scan for Bluetooth devices** opens the browser's device chooser. Picking a node there is the selection, and the app connects at once. A node that needs pairing makes the system ask for its PIN, the one on the node's screen or its fixed PIN.
-- **USB serial:** the browser lists only the ports you have allowed this site to use, so a plugged-in node does not appear on its own. **Add serial device…** opens the browser's port chooser, filtered to the USB serial chips and boards MT_SW nodes use, and connects to the port you pick. **Show all serial ports…** opens it unfiltered. A known board shows by name, such as RAK4631, and other ports by their chip or USB ID.
-- **Network:** **Add device manually…** takes a `ws://` or `wss://` URL, or a bare host. A bare host on port `443` or `9443`, the ports firmware serves TLS on, connects with `wss://`, and on port `80` with `ws://`; on any other port it uses `wss://` when the page itself was opened over `https://` and `ws://` otherwise. On meshtasticd use port `9443`: its plain `HTTPPort` listens only on the node itself unless `HTTPBindAll` is set. An IPv6 address goes in brackets, such as `[fd00::1]`. There is no network scan in a browser. A `wss://` address needs the node's certificate accepted first: open `https://` and the node's address and port in a tab, such as `https://192.168.1.50:9443`, and accept the warning. Chrome asks to allow local network access the first time a page opened over `https://` reaches a node; some browsers block a `ws://` address from such a page, so use `wss://` there. A browser does not tell the page why a WebSocket failed, so the app's message lists what to check for the address it tried.
+## Verwandte Themen
 
-## Related Topics
-
-- [Getting Started](onboarding) — first-launch setup and permissions
-- [Settings — Radio & User](settings-radio-user) — Bluetooth, region, and network configuration
-- [Messages & Channels](messages-and-channels) — send your first message once the node is connected
-- [Nodes](nodes) — see who else is on your mesh
-- [Desktop App](desktop) — desktop-specific connection details
-- [Supported devices](https://meshtastic.org/docs/hardware/devices) — full list of compatible nodes on meshtastic.org
+- [Erste Schritte](onboarding): Ersteinrichtung und Berechtigungen beim ersten Start
+- [Einstellungen – Funk & Benutzer](settings-radio-user): Bluetooth-, Regions- und Netzwerkkonfiguration
+- [Nachrichten & Kanäle](messages-and-channels): deine erste Nachricht senden, sobald der Knoten verbunden ist
+- [Knoten](nodes): sehen, wer sonst noch in deinem Mesh ist
+- [Desktop-App](desktop): desktopspezifische Verbindungsdetails
+- [Unterstützte Geräte](https://meshtastic.org/docs/hardware/devices): vollständige Liste kompatibler Knoten auf meshtastic.org
