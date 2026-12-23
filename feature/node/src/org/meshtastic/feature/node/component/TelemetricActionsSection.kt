@@ -327,7 +327,7 @@ private fun FeatureRow(node: Node, feature: TelemetricFeature, hasLogs: Boolean,
 
         ExpandMotion(visible = showContent) {
             Column(modifier = Modifier.padding(start = 56.dp, end = 20.dp, bottom = 12.dp)) {
-                feature.content.invoke(node, onAction)
+                feature.content?.invoke(node, onAction)
             }
         }
     }
