@@ -63,7 +63,9 @@ internal fun SosAnswerLayer(unclustered: List<Node>, onNodeClick: (Int) -> Unit)
             interactions {
                 onClick { event ->
                     val features = event.hits.map { it.feature }
-                    val num = features.firstNotNullOfOrNull { it.properties?.get(NodeFeatureKeys.NODE_NUM).lenientInt() }
+                    val num = features.firstNotNullOfOrNull {
+                        it.properties?.get(NodeFeatureKeys.NODE_NUM).lenientInt()
+                    }
                     if (num == null) {
                         ClickResult.Pass
                     } else {

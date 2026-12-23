@@ -98,15 +98,7 @@ import org.meshtastic.core.resources.assistant_web_used
  *    a short instruction in the user's language and only the data or manual pages that belong to the question. The
  *    assistant can open any place of the app, but it never changes a setting and never sends a message.
  */
-class LlamaAssistantService(
-    private val engine: AiTextEngine,
-    private val store: org.meshtastic.core.repository.AiModelStore,
-    private val uiPrefs: UiPrefs,
-    private val data: AssistantDataProvider,
-    private val knowledge: AssistantKnowledge? = null,
-    private val memoryStore: org.meshtastic.core.repository.AssistantMemory? = null,
-    private val testReports: AssistantTestReports? = null,
-) : AssistantService {
+class LlamaAssistantService(private val engine: AiTextEngine, private val store: org.meshtastic.core.repository.AiModelStore, private val uiPrefs: UiPrefs, private val data: AssistantDataProvider, private val knowledge: AssistantKnowledge? = null, private val memoryStore: org.meshtastic.core.repository.AssistantMemory? = null, private val testReports: AssistantTestReports? = null) : AssistantService {
 
     private val collector = AssistantActionCollector()
     private val guideTools = AssistantGuideTools(data, collector)
@@ -628,14 +620,7 @@ class LlamaAssistantService(
 
     /** Understands one question and answers it. */
     @Suppress("LongParameterList")
-    private suspend fun answerOne(
-        modelId: String,
-        history: List<AssistantTurn>,
-        question: String,
-        previous: String,
-        polish: Boolean,
-        onPiece: (String) -> Unit,
-    ): String {
+    private suspend fun answerOne(modelId: String, history: List<AssistantTurn>, question: String, previous: String, polish: Boolean, onPiece: (String) -> Unit): String {
         // "And yesterday?" after a question about a period: the earlier question with the new period.
         @Suppress("NAME_SHADOWING")
         val question = expandFollowUp(question, history)
@@ -876,14 +861,7 @@ class LlamaAssistantService(
 
     /** Does what [intent] asks: code for exact things and for going somewhere, the model for words. */
     @Suppress("CyclomaticComplexMethod", "LongMethod")
-    private suspend fun handle(
-        intent: AssistantIntent,
-        modelId: String,
-        history: List<AssistantTurn>,
-        question: String,
-        polish: Boolean,
-        onPiece: (String) -> Unit,
-    ): String {
+    private suspend fun handle(intent: AssistantIntent, modelId: String, history: List<AssistantTurn>, question: String, polish: Boolean, onPiece: (String) -> Unit): String {
         fun exact(text: String): String? = text.trim().takeIf { it.isNotEmpty() }?.also(onPiece)
         // Which preset, region or frequency our network uses: a known fact, given by the app, with a button to the
         // preset.
@@ -1922,18 +1900,7 @@ class LlamaAssistantService(
      * given apart, so the answer shows both and says where they disagree. Null when the base has nothing on the
      * question.
      */
-    private suspend fun fromBase(
-        modelId: String,
-        history: List<AssistantTurn>,
-        question: String,
-        topic: String,
-        polish: Boolean,
-        language: String?,
-        onPiece: (String) -> Unit,
-        room: Int,
-        baseOnly: Boolean = false,
-        quoteOnly: Boolean = false,
-    ): String? {
+    private suspend fun fromBase(modelId: String, history: List<AssistantTurn>, question: String, topic: String, polish: Boolean, language: String?, onPiece: (String) -> Unit, room: Int, baseOnly: Boolean = false, quoteOnly: Boolean = false): String? {
         val query = listOf(question, topic).joinToString(" ").trim()
         val baseChars = if (slow) SLOW_BASE_CHARS else BASE_CHARS * room
         val facts =
@@ -2073,14 +2040,7 @@ class LlamaAssistantService(
      * The best entry of the knowledge base word for word, with its source, when it clearly fits the question (at least
      * two words of the question in it). Null otherwise: then the model answers as usual.
      */
-    private fun quotedEntry(
-        question: String,
-        facts: String,
-        polish: Boolean = true,
-        loose: Boolean = false,
-        sameOpeningOnly: Boolean = false,
-        exactOnly: Boolean = false,
-    ): String? {
+    private fun quotedEntry(question: String, facts: String, polish: Boolean = true, loose: Boolean = false, sameOpeningOnly: Boolean = false, exactOnly: Boolean = false): String? {
         val asked = quoteStems(question) - STOP_STEMS
         if (asked.isEmpty()) return null
         val definition = DEFINITION_ASK.containsMatchIn(question)
@@ -2308,13 +2268,7 @@ class LlamaAssistantService(
     /**
      * When the router cannot run: exact answers by word rules, otherwise the model with the matching data or manual.
      */
-    private suspend fun fallback(
-        modelId: String,
-        history: List<AssistantTurn>,
-        question: String,
-        polish: Boolean,
-        onPiece: (String) -> Unit,
-    ): String {
+    private suspend fun fallback(modelId: String, history: List<AssistantTurn>, question: String, polish: Boolean, onPiece: (String) -> Unit): String {
         val flat = question.lowercase()
         if (asksHow(flat) && (!RANGE_PROBLEM.containsMatchIn(flat) || ANTENNA_TOPIC.containsMatchIn(flat))) {
             return handle(AssistantIntent("app_help", topic = "other"), modelId, history, question, polish, onPiece)
@@ -2456,16 +2410,7 @@ class LlamaAssistantService(
      * conversation.
      */
     @Suppress("LongParameterList")
-    private suspend fun speak(
-        modelId: String,
-        history: List<AssistantTurn>,
-        polish: Boolean,
-        onPiece: (String) -> Unit,
-        room: Int,
-        extra: String,
-        temperature: Float = TEMPERATURE,
-        lean: Boolean = false,
-    ): String {
+    private suspend fun speak(modelId: String, history: List<AssistantTurn>, polish: Boolean, onPiece: (String) -> Unit, room: Int, extra: String, temperature: Float = TEMPERATURE, lean: Boolean = false): String {
         val recent = fit(modelId, history, room)
         val core = knowledge?.coreFacts(if (polish) "pl" else "en").orEmpty()
         val question = history.lastOrNull { it.fromUser }?.text.orEmpty()
@@ -2558,14 +2503,7 @@ class LlamaAssistantService(
      * names the setting exactly ([label]) wins. Pages of other MT_SW parts, the change list, untranslated pages and
      * tables are skipped. When nothing fits well enough the result is empty: no quote is better than a wrong one.
      */
-    private fun bestLines(
-        fragment: String,
-        label: String,
-        strong: String,
-        question: String,
-        polish: Boolean,
-        oneSetting: Boolean = false,
-    ): String {
+    private fun bestLines(fragment: String, label: String, strong: String, question: String, polish: Boolean, oneSetting: Boolean = false): String {
         class Line(val title: String, val text: String, val score: Int)
         val wanted = label.lowercase().trim()
         val strongTerms = stems(strong)
@@ -2647,14 +2585,7 @@ class LlamaAssistantService(
      * "What is MT_SW features", "how do I update the firmware": no paragraph names a setting, so the opening lines of
      * the part of the manual whose heading shares a word with the question are shown (the most relevant part on a tie).
      */
-    private fun sectionStart(
-        fragment: String,
-        labelStems: Set<String>,
-        want: Set<String>,
-        question: String,
-        strong: String,
-        polish: Boolean,
-    ): String {
+    private fun sectionStart(fragment: String, labelStems: Set<String>, want: Set<String>, question: String, strong: String, polish: Boolean): String {
         class Part(val title: String, val lines: MutableList<String> = ArrayList())
         val parts = ArrayList<Part>()
         for (raw in fragment.lines()) {
@@ -2898,11 +2829,7 @@ class LlamaAssistantService(
         }
     }
 
-    private suspend fun updateNotes(
-        store: org.meshtastic.core.repository.AssistantMemory,
-        modelId: String,
-        question: String,
-    ) {
+    private suspend fun updateNotes(store: org.meshtastic.core.repository.AssistantMemory, modelId: String, question: String) {
         val current = store.notes.value.filter { !it.byUser }.joinToString("\n") { "### ${it.name}\n${it.text}" }
         val prompt =
             "You keep short notes about the user in a few files so you can remember them in later conversations. " +

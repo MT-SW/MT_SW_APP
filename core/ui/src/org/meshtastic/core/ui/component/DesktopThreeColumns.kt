@@ -332,13 +332,13 @@ private fun Columns(
     // switches between layouts the same screen would then briefly exist in both at once ("Key ... was used multiple
     // times"). A plain Layout composes with the rest of the screen, as the library's does.
     Layout(
-        // Its own background: beside a list alone the rest is empty, and a screen fading in over the map would let the map
+        // Its own background: beside a list alone the rest is empty, and a screen fading in over the map would let the
+        // map
         // show through there until the very end of the transition.
         modifier =
-        Modifier.fillMaxSize()
-            .background(MaterialTheme.colorScheme.background)
-            .clipToBounds()
-            .onSizeChanged { totalPx = it.width },
+        Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).clipToBounds().onSizeChanged {
+            totalPx = it.width
+        },
         content = {
             (motion.current + leaving).forEachIndexed { index, column ->
                 key(column.key) {

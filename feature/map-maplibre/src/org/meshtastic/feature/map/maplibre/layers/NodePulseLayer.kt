@@ -29,9 +29,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.lerp
+import co.touchlab.kermit.Logger
 import org.maplibre.compose.expression.dsl.const
 import org.maplibre.compose.layer.CircleLayer
-import co.touchlab.kermit.Logger
 import org.meshtastic.core.common.di.graphAccessor
 import org.meshtastic.core.common.util.nowMillis
 import org.meshtastic.core.common.util.nowSeconds

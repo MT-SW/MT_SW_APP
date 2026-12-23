@@ -30,7 +30,6 @@ enum class PropagationKind {
 
     /** The effective earth radius factor k. */
     K_FACTOR,
-
     ;
 
     companion object {

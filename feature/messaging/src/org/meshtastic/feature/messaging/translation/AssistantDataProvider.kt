@@ -1243,17 +1243,7 @@ class AssistantDataProvider(
         }
     }
 
-    private class Sample(
-        val time: Long,
-        val heapUsed: Float?,
-        val psramUsed: Float?,
-        val cpu: Float?,
-        val flashUsed: Float?,
-        val battery: Float?,
-        val channelUtil: Float?,
-        val airUtil: Float?,
-        val noise: Float?,
-    )
+    private class Sample(val time: Long, val heapUsed: Float?, val psramUsed: Float?, val cpu: Float?, val flashUsed: Float?, val battery: Float?, val channelUtil: Float?, val airUtil: Float?, val noise: Float?)
 
     private fun MeshLog.toSample(): Sample? {
         val payload = fromRadio.packet?.decoded?.payload ?: return null
@@ -1763,14 +1753,7 @@ class AssistantDataProvider(
      * hours; [hardware] is part of the hardware name; [onlyFavorites] 1 keeps favourites; [maxBattery] in 1..100 keeps
      * nodes with that battery level or less; [withPosition] 1 keeps nodes that have a position.
      */
-    suspend fun toolFindNodes(
-        activeHours: Int,
-        hardware: String,
-        onlyFavorites: Int,
-        maxBattery: Int,
-        withPosition: Int,
-        limit: Int,
-    ): String {
+    suspend fun toolFindNodes(activeHours: Int, hardware: String, onlyFavorites: Int, maxBattery: Int, withPosition: Int, limit: Int): String {
         val top = limit.coerceIn(1, MAX_TOOL_LIST)
         val nowS = nowMillis / MILLIS_PER_SECOND
         val hw = hardware.anyToEmpty()
@@ -1883,12 +1866,7 @@ class AssistantDataProvider(
     }
 
     /** Who each node reported hearing directly (neighbour info), newest report per node; one [node] or all. */
-    suspend fun toolNeighbors(
-        node: String,
-        limit: Int,
-        rankByCount: Boolean = false,
-        ownOnly: Boolean = false,
-    ): String {
+    suspend fun toolNeighbors(node: String, limit: Int, rankByCount: Boolean = false, ownOnly: Boolean = false): String {
         val top = limit.coerceIn(1, MAX_TOOL_LIST)
         val wanted = node.anyToEmpty()
         val num = if (wanted.isEmpty()) null else (findNode(node)?.num ?: return unknownNode(node))

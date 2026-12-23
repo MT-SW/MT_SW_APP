@@ -564,7 +564,9 @@ fun buildDeviceCommands(
         ConsoleResult(listOf(getStringSuspend(Res.string.console_out_usage_bad, label.usage)))
 
     suspend fun done(ok: Boolean) = ConsoleResult(
-        listOf(getStringSuspend(if (ok) Res.string.console_out_done else Res.string.console_out_position_no_device)),
+        listOf(
+            getStringSuspend(if (ok) Res.string.console_out_done else Res.string.console_out_position_no_device),
+        ),
     )
 
     suspend fun missing(text: String) =

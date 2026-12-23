@@ -437,7 +437,9 @@ fun AlertDialog(
                             ProvideTextStyle(MaterialTheme.typography.bodyMedium) {
                                 Box(
                                     modifier =
-                                    Modifier.weight(1f, fill = false).align(Alignment.Start).padding(bottom = 24.dp),
+                                    Modifier.weight(1f, fill = false)
+                                        .align(Alignment.Start)
+                                        .padding(bottom = 24.dp),
                                 ) {
                                     text()
                                 }

@@ -272,6 +272,7 @@ class NotificationPrefsImpl(private val dataStore: UiDataStore, dispatchers: Cor
         @Suppress("ReturnCount")
         private fun parseQuietHours(text: String?): QuietHours? {
             val (start, end) = text?.split('-')?.takeIf { it.size == 2 } ?: return null
+
             @Suppress("MagicNumber")
             val startHour = start.toIntOrNull()?.takeIf { it in 0..23 } ?: return null
 

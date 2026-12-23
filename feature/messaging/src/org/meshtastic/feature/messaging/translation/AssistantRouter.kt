@@ -37,17 +37,7 @@ import kotlinx.serialization.json.jsonPrimitive
  * What the user wants, as the model understood it. Empty texts mean "not given". The code, not the model, then finds
  * the data, counts, opens the place in the app or lets the model answer in its own words.
  */
-internal data class AssistantIntent(
-    val intent: String,
-    val node: String = "",
-    val channel: String = "",
-    val text: String = "",
-    val role: String = "",
-    val metric: String = "",
-    val topic: String = "",
-    val period: String = "",
-    val amount: Int = 0,
-)
+internal data class AssistantIntent(val intent: String, val node: String = "", val channel: String = "", val text: String = "", val role: String = "", val metric: String = "", val topic: String = "", val period: String = "", val amount: Int = 0)
 
 /**
  * Understands the question with one short, quick run of the model whose answer is forced into a fixed JSON shape: the
@@ -61,13 +51,7 @@ internal class AssistantRouter(private val engine: AiTextEngine) {
      * remembered about the user from earlier conversations (empty when memory is off) and [lastNode] the node talked
      * about last, so short follow-ups like "a jaka jest tam bateria?" can be understood.
      */
-    suspend fun understand(
-        modelId: String,
-        question: String,
-        conversation: String = "",
-        notes: String = "",
-        lastNode: String = "",
-    ): AssistantIntent? {
+    suspend fun understand(modelId: String, question: String, conversation: String = "", notes: String = "", lastNode: String = ""): AssistantIntent? {
         // A model that has not once written a usable answer in a row of questions (small ones often do not) is not
         // asked again
         // every time: the word rules decide at once, and it is tried once more after a while.

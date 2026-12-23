@@ -151,8 +151,7 @@ class AssistantActionCollector {
  * in the message box of the conversation and the user sends it.
  */
 @Suppress("FunctionName", "LargeClass", "TooManyFunctions")
-class AssistantGuideTools(private val data: AssistantDataProvider, private val collector: AssistantActionCollector) :
-    AiToolSet {
+class AssistantGuideTools(private val data: AssistantDataProvider, private val collector: AssistantActionCollector) : AiToolSet {
 
     override fun specs(): List<AiToolSpec> = listOf(
         AiToolSpec(
@@ -267,7 +266,11 @@ class AssistantGuideTools(private val data: AssistantDataProvider, private val c
         // language.
         val title = aiString(target.title)
         collector.add(
-            AssistantAction(title, "$DEEP_LINK_BASE_URI/${target.path}", highlight = getStringSuspend(target.title)),
+            AssistantAction(
+                title,
+                "$DEEP_LINK_BASE_URI/${target.path}",
+                highlight = getStringSuspend(target.title),
+            ),
         )
         "A button \"$title\" was added under the answer; it opens the page and makes the setting blink. Tell the user to tap it."
     }

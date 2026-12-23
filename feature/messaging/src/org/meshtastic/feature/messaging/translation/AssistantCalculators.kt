@@ -62,11 +62,7 @@ object AssistantCalculators {
     /** A link margin of this many dB over free space usually survives some obstacles and fading. */
     private const val GOOD_MARGIN_DB = 20.0
 
-    fun answer(
-        question: String,
-        polish: Boolean,
-        defaults: AssistantCalculatorDefaults = AssistantCalculatorDefaults(),
-    ): String? {
+    fun answer(question: String, polish: Boolean, defaults: AssistantCalculatorDefaults = AssistantCalculatorDefaults()): String? {
         lastAntenna = null
         polishLabels = polish
         val q = question.lowercase().replace(' ', ' ')

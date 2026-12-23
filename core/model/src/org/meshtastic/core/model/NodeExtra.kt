@@ -26,7 +26,6 @@ enum class NodeExtraMode {
 
     /** Everything at once. */
     ALL,
-
     ;
 
     companion object {

@@ -71,27 +71,26 @@ import org.meshtastic.proto.PortNum
  * summary line, the expandable receipts list) is a self-contained concern distinct from that file's gear-menu/settings
  * composables.
  */
-@Composable
 // A lookup table of fixed category colors -- named constants would be noisier here than the literals.
+@Composable
 @Suppress("MagicNumber")
-internal fun packetCategoryColor(portNum: Int?, isEncrypted: Boolean): Color =
-    when {
-        isEncrypted -> Color(0xFF9E9E9E)
-        portNum == PortNum.POSITION_APP.value -> Color(0xFF4CAF50)
-        portNum == PortNum.NODEINFO_APP.value -> Color(0xFF9C27B0)
-        portNum == PortNum.NEIGHBORINFO_APP.value -> Color(0xFF00BCD4)
-        portNum == PortNum.TELEMETRY_APP.value -> Color(0xFFFF9800)
-        portNum == PortNum.TEXT_MESSAGE_APP.value -> Color(0xFF2196F3)
-        portNum == PortNum.ALERT_APP.value -> Color(0xFFF44336)
-        portNum == PortNum.TRACEROUTE_APP.value -> Color(0xFFFFC107)
-        portNum == PortNum.ROUTING_APP.value -> Color(0xFF607D8B)
-        portNum == PortNum.ADMIN_APP.value -> Color(0xFFFF5722)
-        portNum == PortNum.WAYPOINT_APP.value -> Color(0xFF8BC34A)
-        portNum == PortNum.PAXCOUNTER_APP.value -> Color(0xFF795548)
-        portNum == PortNum.STORE_FORWARD_APP.value -> Color(0xFF3F51B5)
-        portNum == PortNum.STORE_FORWARD_PLUSPLUS_APP.value -> Color(0xFF3F51B5)
-        else -> Color(0xFF757575)
-    }
+internal fun packetCategoryColor(portNum: Int?, isEncrypted: Boolean): Color = when {
+    isEncrypted -> Color(0xFF9E9E9E)
+    portNum == PortNum.POSITION_APP.value -> Color(0xFF4CAF50)
+    portNum == PortNum.NODEINFO_APP.value -> Color(0xFF9C27B0)
+    portNum == PortNum.NEIGHBORINFO_APP.value -> Color(0xFF00BCD4)
+    portNum == PortNum.TELEMETRY_APP.value -> Color(0xFFFF9800)
+    portNum == PortNum.TEXT_MESSAGE_APP.value -> Color(0xFF2196F3)
+    portNum == PortNum.ALERT_APP.value -> Color(0xFFF44336)
+    portNum == PortNum.TRACEROUTE_APP.value -> Color(0xFFFFC107)
+    portNum == PortNum.ROUTING_APP.value -> Color(0xFF607D8B)
+    portNum == PortNum.ADMIN_APP.value -> Color(0xFFFF5722)
+    portNum == PortNum.WAYPOINT_APP.value -> Color(0xFF8BC34A)
+    portNum == PortNum.PAXCOUNTER_APP.value -> Color(0xFF795548)
+    portNum == PortNum.STORE_FORWARD_APP.value -> Color(0xFF3F51B5)
+    portNum == PortNum.STORE_FORWARD_PLUSPLUS_APP.value -> Color(0xFF3F51B5)
+    else -> Color(0xFF757575)
+}
 
 @Composable
 internal fun packetCategoryLabel(portNum: Int?, isEncrypted: Boolean): String = when {

@@ -119,7 +119,10 @@ class IosCompassHeadingProvider : CompassHeadingProvider {
                     override fun locationManager(manager: CLLocationManager, didUpdateHeading: CLHeading) {
                         val h = didUpdateHeading.trueHeading.takeIf { it >= 0 } ?: didUpdateHeading.magneticHeading
                         trySend(
-                            HeadingState(heading = h.toFloat(), accuracy = didUpdateHeading.headingAccuracy.toInt()),
+                            HeadingState(
+                                heading = h.toFloat(),
+                                accuracy = didUpdateHeading.headingAccuracy.toInt(),
+                            ),
                         )
                     }
                 }

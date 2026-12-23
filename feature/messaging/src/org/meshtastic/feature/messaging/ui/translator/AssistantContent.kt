@@ -654,7 +654,9 @@ private fun TypingDots() {
                 )
             Box(
                 modifier =
-                Modifier.size(9.dp).alpha(alpha).background(MaterialTheme.colorScheme.onSurfaceVariant, CircleShape),
+                Modifier.size(9.dp)
+                    .alpha(alpha)
+                    .background(MaterialTheme.colorScheme.onSurfaceVariant, CircleShape),
             )
         }
     }

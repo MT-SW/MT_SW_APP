@@ -81,7 +81,11 @@ class SettingsBackupViewModel(
                 titleRes = Res.string.are_you_sure,
                 message =
                 getStringSuspend(
-                    if (look) Res.string.look_restore_confirmation else Res.string.app_settings_restore_confirmation,
+                    if (look) {
+                        Res.string.look_restore_confirmation
+                    } else {
+                        Res.string.app_settings_restore_confirmation
+                    },
                 ),
                 confirmTextRes = if (look) Res.string.restore_look else Res.string.restore_app_settings,
                 onConfirm = onConfirmed,

@@ -82,10 +82,10 @@ import kotlin.uuid.Uuid
 
 private const val SNIFFED_BUFFER = 256
 
-@SingleIn(AppScope::class)
-@ContributesBinding(AppScope::class)
 // The SUBACK-refusal handling (subscribe()) added one more small, cohesive helper than detekt allows per class;
 // splitting connection-lifecycle helpers into another class would hurt readability more than it would help.
+@SingleIn(AppScope::class)
+@ContributesBinding(AppScope::class)
 @Suppress("TooManyFunctions")
 class MQTTRepositoryImpl(
     private val radioConfigRepository: RadioConfigRepository,

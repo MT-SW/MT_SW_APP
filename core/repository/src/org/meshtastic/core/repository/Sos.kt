@@ -269,7 +269,6 @@ enum class SosAlarmStyle {
 
     /** Only the window on the screen: no sound, no vibration, no torch (the ordinary message notification stays). */
     SILENT,
-
     ;
 
     companion object {
