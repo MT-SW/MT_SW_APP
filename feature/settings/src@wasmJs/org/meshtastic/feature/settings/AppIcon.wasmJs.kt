@@ -16,5 +16,25 @@
  */
 package org.meshtastic.feature.settings
 
-// A browser page has one icon, fixed by its manifest.
-actual fun applyAppIcon(style: String) = Unit
+// A page cannot change the icon of the installed app, only the one of its tab; index.html puts it back after a reload.
+actual fun applyAppIcon(style: String) {
+    val flat = style.startsWith("flat-")
+    val file =
+        when (style.removePrefix("flat-")) {
+            "standard" -> if (flat) "icon_flat" else "icon"
+            "dark" -> if (flat) "icon_dark_flat" else "icon_dark"
+            "clear" -> "icon_clear"
+            "tinted" -> "icon_tinted"
+            else -> null
+        }
+    setTabIcon(file?.let { "icons/$it.png" } ?: "favicon.svg")
+}
+
+@Suppress("UnusedParameter") // read by name inside the js() body
+private fun setTabIcon(path: String): Unit = js(
+    """{
+        try { localStorage.setItem('mtsw-icon', path); } catch (e) {}
+        const link = document.querySelector('link[rel="icon"]');
+        if (link) { link.type = path.endsWith('.svg') ? 'image/svg+xml' : 'image/png'; link.href = path; }
+    }""",
+)
