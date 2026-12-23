@@ -45,7 +45,6 @@ enum class NodeSecurityIndicator {
 
     /** Pre-2.8 or unknown firmware: no public key on file. Not a channel-key fallback, the send is refused (#145). */
     NO_PUBLIC_KEY,
-
     ;
 
     companion object {
