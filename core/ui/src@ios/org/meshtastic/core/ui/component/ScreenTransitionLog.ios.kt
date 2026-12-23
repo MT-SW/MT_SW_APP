@@ -22,7 +22,7 @@ import kotlin.native.runtime.NativeRuntimeApi
 private const val BYTES_PER_MB = 1024L * 1024L
 
 // The objects of the app as they stood after the last cleaning, and how many cleanings there have been.
-@OptIn(NativeRuntimeApi::class)
+@OptIn(NativeRuntimeApi::class, ExperimentalStdlibApi::class)
 internal actual fun memorySnapshot(): MemorySnapshot? {
     val info = GC.lastGCInfo ?: return null
     val heap = info.memoryUsageAfter["heap"]?.totalObjectsSizeBytes ?: return null
