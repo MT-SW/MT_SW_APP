@@ -21,6 +21,7 @@ import androidx.compose.animation.ContentTransform
 import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.core.CubicBezierEasing
+import androidx.compose.animation.core.Easing
 import androidx.compose.animation.core.FastOutLinearInEasing
 import androidx.compose.animation.core.FiniteAnimationSpec
 import androidx.compose.animation.core.LinearEasing
@@ -186,6 +187,35 @@ private fun tabTransition(style: Int, d: PageSpecs): ContentTransform = when (st
             scaleIn(d.zoomIn, initialScale = 1f - TAB_IN * d.distance) + fadeIn(d.fadeIn),
             fadeOut(d.fadeOut),
         )
+}
+
+/** How the content of a top tab comes in; [rise] and [shrink] are shares of its own size. */
+internal class TabEnterMotion(
+    val millis: Int,
+    val delayMillis: Int,
+    val easing: Easing,
+    val rise: Float,
+    val shrink: Float,
+)
+
+/** The numbers of [tabTransition] (and of the fade style) for content that is not a screen; null with no animations. */
+internal fun tabEnterMotion(style: Int, scaleIndex: Int): TabEnterMotion? {
+    val scale = UiOptions.motionScale(UiOptions.PAGE_MOTION_SCALE, scaleIndex)
+    if (scale <= 0f) return null
+    val d = PageSpecs(scale, tab = true)
+    val base = if (style == UiOptions.PAGE_MOTION_FADE) FADE_ENTER_MS else TAB_ENTER_MS
+    val rise = if (style == UiOptions.PAGE_MOTION_RISE) RISE_SHARE * d.distance else 0f
+    val shrink =
+        when (style) {
+            UiOptions.PAGE_MOTION_FADE,
+            UiOptions.PAGE_MOTION_RISE,
+            -> 0f
+
+            UiOptions.PAGE_MOTION_DEPTH -> DEPTH_IN * d.distance
+
+            else -> TAB_IN * d.distance
+        }
+    return TabEnterMotion(d.ms(base), START_DELAY_MS, EmphasizedDecelerate, rise, shrink)
 }
 
 private fun slideTransition(back: Boolean, d: PageSpecs): ContentTransform = if (back) {
