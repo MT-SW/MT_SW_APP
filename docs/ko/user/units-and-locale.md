@@ -1,6 +1,6 @@
 ---
-title: Units, Measurement & Locale
-parent: User Guide
+title: 단위, 측정 & 지역 설정
+parent: 사용자 가이드
 nav_order: 16
 last_updated: 2026-10-21
 description: How the app formats temperature, distance, speed, and other measurements based on your device locale.
@@ -12,155 +12,151 @@ aliases:
   - imperial
 ---
 
-# Units, Measurement & Locale
+# 단위, 측정 & 지역 설정
 
-The MT_SW app automatically displays temperatures, distances, speeds, and times in the units your device is configured to use. If your device's settings can't express the units you want, an in-app **Units** setting overrides them.
+MT_SW 앱은 기기에 설정된 단위로 온도, 거리, 속도, 시간을 자동으로 표시합니다. 기기 설정으로 원하는 단위를 표현할 수 없다면, 앱 안의 **단위** 설정이 그것을 바꿔 줍니다.
 
-## How It Works
+## 작동 방식
 
-MT_SW nodes always transmit data in **metric units** (meters, °C, m/s, hPa, etc.). When the app receives this data, it converts and displays values in whatever unit system your device's locale specifies.
+메시 노드는 항상 **미터법 단위**(미터, °C, m/s, hPa 등)로 데이터를 전송합니다. 앱은 이 데이터를 받으면, 기기의 지역 설정이 정한 단위 체계로 값을 변환해 표시합니다.
 
-On Android, your measurement preferences are determined by your system **Language & Region** settings. On Desktop (JVM), the app uses the JVM's default `Locale`.
+Android에서는 측정 설정이 시스템의 **언어 및 지역** 설정으로 정해집니다. 데스크톱(JVM)에서는 앱이 JVM의 기본 `Locale`을 사용합니다.
 
-Units follow your device's **region**, not the display language. Plain languages — like **English** in the app's own Language setting or Android's per-app language — keep the region your device is set to. A choice that names a region of its own, like **English (Canada)**, overrides it and brings that region's units with it. On Android 16+, the system-wide **Measurement system** preference overrides the region for distance, speed, and the other measurements — but not for temperature, which keeps following the region.
+단위는 표시 언어가 아니라 기기의 **지역**을 따릅니다. 앱 자체 언어 설정이나 Android의 앱별 언어에서 **영어**처럼 지역이 없는 언어를 고르면 기기에 설정된 지역을 그대로 유지합니다. **영어(캐나다)**처럼 자체 지역을 가진 선택지는 기기 지역을 대신하며, 그 지역의 단위도 함께 가져옵니다. Android 16 이상에서는 시스템 전체의 **측정 체계** 설정이 거리, 속도 및 그 밖의 측정값에 대해 지역을 대신하지만, 온도에는 적용되지 않고 계속 지역을 따릅니다.
 
-> 💡 **Tip:** By default there is nothing to configure — change your system measurement preferences and every screen in MT_SW updates automatically. If your device offers no working region or measurement setting (some manufacturer builds don't), set **Settings → Units** in the app instead.
+> 💡 **팁:** 기본적으로 따로 설정할 것은 없습니다. 시스템의 측정 설정을 바꾸면 MT_SW의 모든 화면이 자동으로 바뀝니다. 기기에 작동하는 지역이나 측정 설정이 없다면(일부 제조사 빌드), 대신 앱에서 **설정 → 단위**를 고르세요.
 
-## The node's own screen is separate
+## 노드 자체 화면은 별도입니다
 
-**Settings → Device configuration → Display → Display Units** configures the screen on the node, not the app. The **12 Hour Clock** setting does too, and both apply to the node's display only. Temperature on that screen has its own setting, **Display Fahrenheit**, on the node's Telemetry module. See the [Telemetry module reference](https://meshtastic.org/docs/configuration/module/telemetry#display-fahrenheit) on meshtastic.org.
+**설정 → 기기 설정 → 화면 → 화면 단위**는 앱이 아니라 노드의 화면을 설정합니다. **12시간 시계** 설정도 마찬가지이며, 두 설정 모두 노드 화면에만 적용됩니다. 그 화면의 온도는 노드의 Telemetry 모듈에 있는 별도의 설정 **Display Fahrenheit**로 정합니다. 자세한 내용은 meshtastic.org의 [Telemetry 모듈 참조](https://meshtastic.org/docs/configuration/module/telemetry#display-fahrenheit)를 보세요.
 
-If your node list shows miles while the node's screen shows kilometers, this is why: the two are set in different places. Changing the node's setting never alters what the app displays. See the [Display Config](https://meshtastic.org/docs/configuration/radio/display) guide on meshtastic.org for the device-side options.
+노드 목록에는 마일이 나오는데 노드 화면에는 킬로미터가 나온다면, 이는 두 설정이 서로 다른 곳에서 정해지기 때문입니다. 노드의 설정을 바꿔도 앱이 표시하는 값은 바뀌지 않습니다. 기기 쪽 옵션은 meshtastic.org의 [화면 설정](https://meshtastic.org/docs/configuration/radio/display) 가이드를 보세요.
 
 ## 온도
 
-Temperature values from environment sensors are transmitted as **°C** and displayed based on your device's temperature unit preference.
+환경 센서의 온도 값은 **°C**로 전송되며, 기기의 온도 단위 설정에 따라 표시됩니다.
 
-![Environment metrics with temperature](../../assets/screenshots/nodes_environment_metrics.png)
+![온도가 포함된 환경 측정값](../../assets/screenshots/nodes_environment_metrics.png)
 
-| Your Setting | You See |
-| ------------ | ------- |
-| Celsius      | 22°C    |
-| Fahrenheit   | 72°F    |
+| 내 설정 | 표시 |
+|---|---|
+| 섭씨 | 22°C |
+| 화씨 | 72°F |
 
-This affects all temperature displays throughout the app: node environment telemetry, soil temperature, dew point, and telemetry chart axes.
+이 설정은 앱 전체의 모든 온도 표시에 영향을 줍니다: 노드 환경 텔레메트리, 토양 온도, 이슬점, 텔레메트리 차트 축.
 
-Temperature follows your locale's **temperature preference**, independent of the distance system. Locales that mix systems work correctly — a UK phone shows miles for distance but **°C** for temperature. On Android 14+, the **Temperature** regional preference (Settings → System → Languages → Regional preferences) overrides the locale default.
+온도는 거리 체계와 별개로, 지역의 **온도 기본 설정**을 따릅니다. 두 체계를 섞어 쓰는 지역도 올바르게 작동합니다. 예를 들어 영국 휴대폰은 거리에 마일을, 온도에는 **°C**를 보여 줍니다. Android 14 이상에서는 **온도** 지역 기본 설정(설정 → 시스템 → 언어 → 지역 기본 설정)이 지역의 기본값을 대신합니다.
 
-## Distance & Altitude
+## 거리와 고도
 
-Distances between nodes and GPS altitudes are transmitted as **meters** and automatically scaled and converted.
+노드 사이의 거리와 GPS 고도는 **미터**로 전송되며, 자동으로 크기가 조정되고 변환됩니다.
 
-![Distance info display](../../assets/screenshots/nodes_distance_info.png)
+![거리 정보 표시](../../assets/screenshots/nodes_distance_info.png)
 
-| Your Setting                     | Small Distance | Large Distance         | Altitude |
-| -------------------------------- | -------------- | ---------------------- | -------- |
-| Metric                           | 350 m          | 2.5 km | 1,200 m  |
-| Imperial (US) | 1,148 ft       | 1.6 mi | 3,937 ft |
+| 내 설정 | 짧은 거리 | 긴 거리 | 고도 |
+|---|---|---|---|
+| 미터법 | 350 m | 2.5 km | 1,200 m |
+| 야드파운드법(미국) | 1,148 ft | 1.6 mi | 3,937 ft |
 
-The app uses natural scaling — short distances stay in meters or feet, while longer distances switch to kilometers or miles automatically.
+앱은 자연스러운 단위 조정을 씁니다. 짧은 거리는 미터나 피트로 두고, 긴 거리는 자동으로 킬로미터나 마일로 바꿉니다.
 
-### Where these appear
+### 표시되는 곳
 
-- **Node list** — distance and bearing to each node
-- **Node detail** — altitude, distance from your position
-- **Map** — waypoint distances, traceroute hop distances
-- **Compass** — distance to selected node
+- **노드 목록** — 각 노드까지의 거리와 방위
+- **노드 상세** — 고도, 내 위치에서의 거리
+- **지도** — 웨이포인트 거리, 트레이스라우트 홉 거리
+- **나침반** — 선택한 노드까지의 거리
 
-## Speed
+## 속도
 
-GPS ground speed is displayed in your locale's preferred speed unit.
+GPS 지면 속도는 지역의 기본 속도 단위로 표시됩니다.
 
-| Your Setting                     | You See |
-| -------------------------------- | ------- |
-| Metric                           | 12 km/h |
-| Imperial (US) | 7 mph   |
+| 내 설정 | 표시 |
+|---|---|
+| 미터법 | 12 km/h |
+| 야드파운드법(미국) | 7 mph |
 
 ## 바람
 
-Wind speed, gust and lull are transmitted by the sensor as **m/s** and converted for display — the app shows the unit weather forecasts use in your region, not the raw sensor unit.
+풍속, 돌풍, 잔풍은 센서가 **m/s**로 전송하며, 표시하기 전에 변환합니다. 앱은 센서의 원래 단위가 아니라, 여러분의 지역에서 일기예보가 쓰는 단위를 보여 줍니다.
 
-| Your Setting                     | You See                   |
-| -------------------------------- | ------------------------- |
-| Metric                           | 18.0 km/h |
-| Imperial (US) | 11.2 mph  |
+| 내 설정 | 표시 |
+|---|---|
+| 미터법 | 18.0 km/h |
+| 야드파운드법(미국) | 11.2 mph |
 
-All three read in the same unit wherever they appear: the Node Detail environment section, the Environment Telemetry log, and the charts.
+이 세 값은 어디에 나타나든 같은 단위로 표시됩니다: 노드 상세의 환경 구역, 환경 텔레메트리 기록, 그리고 차트.
 
 ## 무게
 
-Readings from a connected scale are transmitted in **kg** and converted for display.
+연결된 저울의 측정값은 **kg**으로 전송되며, 표시하기 전에 변환합니다.
 
-| Your Setting                     | You See                 |
-| -------------------------------- | ----------------------- |
-| Metric                           | 1.50 kg |
-| Imperial (US) | 3.31 lb |
+| 내 설정 | 표시 |
+|---|---|
+| 미터법 | 1.50 kg |
+| 야드파운드법(미국) | 3.31 lb |
 
-## Rainfall
+## 강수량
 
-Rainfall measurements (1-hour and 24-hour totals) are transmitted as **mm** and converted for display.
+강수량(1시간 및 24시간 합계)은 **mm**로 전송되며, 표시하기 전에 변환합니다.
 
-| Your Setting                     | You See                 |
-| -------------------------------- | ----------------------- |
-| Metric                           | 12.0 mm |
-| Imperial (US) | 0.47 in |
+| 내 설정 | 표시 |
+|---|---|
+| 미터법 | 12.0 mm |
+| 야드파운드법(미국) | 0.47 in |
 
-## Units That Never Change
+## 절대 바뀌지 않는 단위
 
-Some units are international standards and are displayed the same way regardless of your locale:
+일부 단위는 국제 표준이므로, 지역과 상관없이 항상 같은 방식으로 표시됩니다:
 
-| Measurement                      | Unit                                                                                | Why                                                                                           |
-| -------------------------------- | ----------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
-| Barometric pressure              | hPa                                                                                 | International meteorological standard                                                         |
-| Heading / bearing                | ° (degrees)                                                      | Universal navigation convention                                                               |
-| 복사                               | µR/h                                                                                | Standard dosimetry unit                                                                       |
-| GPS coordinates                  | decimal degrees                                                                     | Universal geographic standard                                                                 |
-| Humidity, battery, soil moisture | %                                                                                   | Universal                                                                                     |
-| Data sizes and transfer rates    | B, kB, MB, GB (decimal: 1 MB is 1,000,000 bytes) | Matches the storage figures Android shows; the number itself follows your locale's formatting |
+| 측정 | 단위 | 이유 |
+|---|---|---|
+| 기압 | hPa | 국제 기상 표준 |
+| 방향 / 방위 | ° (도) | 보편적인 항법 관례 |
+| 방사선 | µR/h | 표준 선량계 단위 |
+| GPS 좌표 | 십진 도 | 보편적인 지리 표준 |
+| 습도, 배터리, 토양 수분 | % | 보편적 |
+| 데이터 크기와 전송 속도 | B, kB, MB, GB (십진: 1 MB는 1,000,000 바이트) | Android가 보여 주는 저장 용량 수치와 맞춤. 숫자 자체의 표기는 지역 설정을 따름 |
 
-## Date & Time
+## 날짜와 시간
 
-All timestamps throughout the app — last heard, message times, telemetry logs, chart axes — follow your device's date and time preferences.
+앱 전체의 모든 시각 표시(마지막 수신, 메시지 시각, 텔레메트리 기록, 차트 축)는 기기의 날짜 및 시간 설정을 따릅니다.
 
-| Setting          | What It Controls | Example                                          |
-| ---------------- | ---------------- | ------------------------------------------------ |
-| **24-Hour Time** | Clock format     | 14:30 vs 2:30 PM |
-| **Date Format**  | Date ordering    | 09/05/2026 vs 05/09/2026                         |
+| 설정 | 무엇을 정하나 | 예시 |
+|---|---|---|
+| **24시간 표기** | 시계 형식 | 14:30 또는 오후 2:30 |
+| **날짜 형식** | 날짜 순서 | 09/05/2026 또는 05/09/2026 |
 
-The app also uses **relative time** where it makes sense — for example, "5 min ago" or "2 hours ago" in the node list — which is automatically localized into your device language.
+앱은 의미가 있는 곳에서 **상대 시간**도 씁니다. 예를 들어 노드 목록의 "5분 전"이나 "2시간 전"처럼, 기기 언어에 맞게 자동으로 현지화됩니다.
 
-## Changing Your Measurement System
+## 측정 체계 바꾸기
 
-By default the app follows your device, and your measurement system (metric vs imperial) is tied to your region setting:
+기본적으로 앱은 기기를 따르며, 측정 체계(미터법 또는 야드파운드법)는 지역 설정에 묶여 있습니다:
 
-1. Open **Android Settings → System → Language & Region**
-2. Change your **Region**
-3. Return to MT_SW — values update immediately
+1. **Android 설정 → 시스템 → 언어 및 지역**을 엽니다
+2. **지역**을 바꿉니다
+3. MT_SW로 돌아가면 값이 바로 바뀝니다
 
-On Android 16+, the system-wide **Measurement system** preference overrides the region for distance, speed, and the other measurements — but not for temperature. Temperature is resolved separately, and on Android 14+ you override it on its own under **Regional preferences → Temperature**.
+Android 16 이상에서는 시스템 전체의 **측정 체계** 설정이 거리, 속도 및 그 밖의 측정값에 대해 지역을 대신합니다. 다만 온도에는 적용되지 않습니다. 온도는 따로 정해지며, Android 14 이상에서는 **지역 기본 설정 → 온도**에서 따로 바꿀 수 있습니다.
 
-Not every English region is fully metric. **English (United Kingdom)** uses miles and feet for distance, so the node list shows miles and altitude in feet. For metric distances, set the app's **Units** setting to Metric (see [Overriding the Units in the App](#overriding-the-units-in-the-app)), or choose a fully metric region such as English (Canada), English (Ireland), or English (New Zealand).
+모든 영어 지역이 완전히 미터법인 것은 아닙니다. **영어(영국)**은 거리에 마일과 피트를 쓰므로, 노드 목록에 마일이 나오고 고도는 피트로 표시됩니다. 거리를 미터로 보고 싶다면, 앱의 **단위** 설정을 미터법으로 바꾸거나([앱에서 단위 재정의하기](#overriding-the-units-in-the-app) 참고), 영어(캐나다), 영어(아일랜드), 영어(뉴질랜드)처럼 완전히 미터법인 지역을 고르세요.
 
-Some phones do not offer the **Regional preferences** menu at all and list only English (United States). On those devices, use the app's **Units** setting (see [Overriding the Units in the App](#overriding-the-units-in-the-app)).
+일부 휴대폰에는 **지역 기본 설정** 메뉴가 아예 없고 영어(미국)만 나옵니다. 이런 기기에서는 앱의 **단위** 설정을 쓰세요([앱에서 단위 재정의하기](#overriding-the-units-in-the-app) 참고).
 
-### Overriding the units in the app
+### 앱에서 단위 재정의하기
 
-Not every device can express every preference — some manufacturer builds ship no regional preferences at all, some
-offer only one English variant, and UK regions are imperial for distance even if you'd rather read altitude in
-meters. For those cases the app has its own switch:
+모든 기기가 모든 설정을 표현할 수 있는 것은 아닙니다. 일부 제조사 빌드는 지역 기본 설정을 전혀 제공하지 않고, 일부는 영어 변형 하나만 제공하며, 영국 지역은 고도를 미터로 읽고 싶더라도 거리는 야드파운드법입니다. 이런 경우를 위해 앱에는 자체 설정이 있습니다:
 
-1. In MT_SW, open **Settings → Units**
-2. Choose **System default**, **Metric**, or **Imperial**
-3. Every screen updates immediately — no restart needed
+1. MT_SW에서 **설정 → 단위**를 엽니다
+2. **시스템 기본값**, **미터법**, 또는 **야드파운드법** 중 하나를 고릅니다
+3. 모든 화면이 바로 바뀝니다. 재시작은 필요 없습니다
 
-**System default** follows your phone's or computer's region and measurement settings. Forcing **Metric** or **Imperial** applies to
-everything, temperature included (metric → °C, imperial → °F), even where the system's own regional preferences say
-otherwise. The setting exists on Android and Desktop alike.
+**시스템 기본값**은 휴대폰이나 컴퓨터의 지역 및 측정 설정을 따릅니다. **미터법**이나 **야드파운드법**을 강제로 고르면, 시스템의 지역 기본 설정이 다르게 말하더라도 온도를 포함한 모든 값에 적용됩니다(미터법 → °C, 야드파운드법 → °F). 이 설정은 Android와 데스크톱 모두에 있습니다.
 
-## Related Topics
+## 관련 항목
 
-- [Node Metrics](node-metrics) — where temperature, distance, and sensor values are displayed
-- [Telemetry & Sensors](telemetry-and-sensors) — the sensors that produce these measurements
-- [Measurement & Formatting](../developer/measurement) — developer reference for the formatting utilities
-- [Settings — Radio & User](settings-radio-user) — the Display config that sets units on the node's own screen
-- [Display Config](https://meshtastic.org/docs/configuration/radio/display) — units, clock, and compass settings for the node's own screen, on meshtastic.org
+- [노드 측정값](node-metrics) — 온도, 거리, 센서 값이 표시되는 곳
+- [텔레메트리 & 센서](telemetry-and-sensors) — 이 측정값을 만드는 센서
+- [측정 & 형식](../developer/measurement) — 형식 지정 유틸리티의 개발자 참조
+- [설정 — 기기 & 사용자](settings-radio-user) — 노드 자체 화면의 단위를 정하는 화면 설정
+- [화면 설정](https://meshtastic.org/docs/configuration/radio/display) — 노드 자체 화면의 단위, 시계, 나침반 설정, meshtastic.org

@@ -1,8 +1,8 @@
 ---
-title: Local Mesh Discovery
-parent: User Guide
+title: 로컬 메시 탐색
+parent: 사용자 가이드
 nav_order: 12
-last_updated: 2026-12-03
+last_updated: 2026-11-20
 description: Explore your mesh network — the Local Mesh Discovery scanner, traceroute paths, neighbor maps, and node discovery tools.
 aliases:
   - discovery
@@ -14,125 +14,125 @@ aliases:
   - neighbor-info
 ---
 
-# Local Mesh Discovery
+# 로컬 메시 탐색
 
-Discovery tools help you understand **how** your mesh network is connected — which nodes can hear each other, what paths messages take, and where bottlenecks or weak links exist.
+탐색 도구는 메시 네트워크가 **어떻게** 연결되어 있는지 이해하는 데 도움을 줍니다. 어떤 노드들이 서로 들을 수 있는지, 메시지가 어떤 경로로 가는지, 병목이나 약한 연결이 어디 있는지 알 수 있습니다.
 
-The app offers two complementary approaches:
+앱은 두 가지 방식을 함께 제공합니다.
 
-- **Local Mesh Discovery (Scanner)** — an automated mode that cycles your connected node through different LoRa presets, listens on each, and ranks which preset performs best at your location.
-- **Manual exploration** — traceroute, Neighbor Info, and the node list, which you can use at any time to investigate specific paths and topology.
+- **로컬 메시 탐색(스캐너)** — 연결된 노드를 여러 LoRa 프리셋으로 차례로 바꾸고, 각 프리셋에서 듣고, 내 위치에서 어느 프리셋이 가장 잘 작동하는지 순위를 매기는 자동 모드입니다.
+- **직접 탐색** — 경로 추적, 이웃 정보, 노드 목록입니다. 특정 경로와 구조를 조사하려면 언제든 사용할 수 있습니다.
 
-## Local Mesh Discovery (Scanner)
+## 로컬 메시 탐색 (스캐너)
 
-Local Mesh Discovery is a dedicated scanning mode that helps you find the best LoRa modem preset for your location and see which nodes are active on each preset. It cycles your connected node through one or more presets you choose, dwells on each one — listens for a set time — to collect packets, then analyzes and ranks the results.
+로컬 메시 탐색은 내 위치에 가장 적합한 LoRa 모뎀 프리셋을 찾고, 각 프리셋에서 어떤 노드가 활동 중인지 보여 주는 전용 스캔 모드입니다. 고른 하나 이상의 프리셋으로 연결된 노드를 차례로 바꾸고, 각 프리셋에서 정해진 시간 동안 머물며(대기하며) 패킷을 모은 뒤, 결과를 분석하고 순위를 매깁니다.
 
-Connect your node, then open **Settings → Advanced → Local Mesh Discovery**. On Android the **Advanced** section appears only for a locally connected node, never over remote admin, and stays grayed out until the app has finished reading the node's configuration. On a managed device its entries are disabled, except **Debug Panel**, which reads app-local logs and stays available. On desktop, Local Mesh Discovery has its own entry on the Settings screen, with no such gate.
+노드를 연결한 뒤 **설정 → 고급 → 로컬 메시 탐색**을 여세요. 안드로이드에서는 **고급** 항목이 로컬로 연결된 노드에서만 나타나며, 원격 관리에서는 나타나지 않습니다. 또한 앱이 노드 구성을 다 읽을 때까지는 흐리게 표시됩니다. 관리되는 기기에서는 **디버그 패널**을 제외한 항목이 비활성화됩니다. 디버그 패널은 앱 내부 로그를 읽으므로 계속 사용할 수 있습니다. 데스크톱에서는 로컬 메시 탐색이 설정 화면에 자체 항목으로 있으며, 이런 제한이 없습니다.
 
-Discovery changes your node's LoRa settings while it scans, then restores your original configuration when it finishes.
+탐색은 스캔하는 동안 노드의 LoRa 설정을 바꾸고, 끝나면 원래 구성을 되돌립니다.
 
-Each preset is scanned on the public mesh: the default frequency slot for that preset, decoded with the default public channel. If your node uses a custom frequency slot, the scan uses the default slot and puts your slot back when it finishes. If your primary channel has a custom name or key, the scan switches it to the default public channel before the first preset change and restores your channel when the scan ends, whether it completes, you stop it, or it fails. Channel changes don't reboot the node, so this happens at once at the start and end of the scan.
+각 프리셋은 공개 메시에서 스캔합니다. 해당 프리셋의 기본 주파수 슬롯을 쓰고, 기본 공개 채널로 해독합니다. 노드가 사용자 지정 주파수 슬롯을 쓰면, 스캔은 기본 슬롯을 쓰고 끝난 뒤 원래 슬롯으로 되돌립니다. 기본 채널에 사용자 지정 이름이나 키가 있으면, 스캔은 첫 프리셋 변경 전에 기본 공개 채널로 바꾸고, 스캔이 완료되든, 중지하든, 실패하든 끝나면 채널을 되돌립니다. 채널을 바꿔도 노드는 재부팅되지 않으므로, 이 작업은 스캔의 시작과 끝에 바로 일어납니다.
 
-### Setting up a scan
+### 스캔 설정하기
 
-Before starting, configure these controls:
+시작하기 전에 다음 항목을 설정하세요.
 
-| Control               | 설명                                                                                                                                                                                                                                                       |
-| --------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **LoRa Presets**      | Select one or more presets to scan. Discovery dwells on each selected preset in turn.                                                                                                                                    |
-| **Dwell Time**        | Time to listen on each preset. Choose from 1, 5, 15, 30, 45, 60, 90, 120, or 180 minutes. Longer dwell times collect more packets and give a clearer picture, but take longer.                           |
-| **Keep screen awake** | Keeps the display on for the scan. The scan itself holds a CPU wake lock for its whole run and posts a **Scanning LoRa presets…** notification, so it keeps collecting with the screen off or the app in the background. |
+| 항목 | 설명 |
+|---------|-------------|
+| **LoRa 프리셋** | 스캔할 프리셋을 하나 이상 고르세요. 탐색은 선택한 프리셋마다 차례로 머뭅니다. |
+| **대기 시간** | 각 프리셋에서 듣는 시간. 1, 5, 15, 30, 45, 60, 90, 120 또는 180분 중에서 고르세요. 대기 시간이 길수록 패킷을 더 많이 모아 더 정확한 그림을 얻지만, 오래 걸립니다. |
+| **화면 켜 두기** | 스캔 동안 화면을 켜 둡니다. 스캔 자체는 실행 내내 CPU 깨우기 잠금을 유지하고 **LoRa 프리셋 스캔 중…** 알림을 표시하므로, 화면이 꺼져 있거나 앱이 백그라운드에 있어도 계속 패킷을 모읍니다. |
 
-The **Start Scan** button stays disabled — with an explanation of why — until the scan can run. Common reasons it's disabled:
+**스캔 시작** 버튼은 스캔을 실행할 수 있을 때까지 이유와 함께 비활성 상태로 남습니다. 흔히 비활성화되는 이유는 다음과 같습니다.
 
-- The node is **not connected**.
-- **No presets** have been selected to scan.
-- The selected preset uses **2.4 GHz**, which your hardware doesn't support.
+- 노드가 **연결되어 있지 않습니다**.
+- 스캔할 **프리셋이 선택되지 않았습니다**.
+- 선택한 프리셋이 **2.4 GHz**를 사용하는데, 하드웨어가 이를 지원하지 않습니다.
 
-### Live progress
+### 실시간 진행 상황
 
-While a scan runs, Discovery shows its current stage:
+스캔이 진행되는 동안 탐색은 현재 단계를 보여 줍니다.
 
-| Stage                                                                  | What's happening                                                                                                                                                                                                                  |
-| ---------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Preparing scan**                                                     | Saving your current LoRa configuration and primary channel and getting ready to scan.                                                                                                                             |
-| **Shifting to \<preset\>**                  | Switching the node to the next preset to test.                                                                                                                                                                    |
-| **Reconnecting on \<preset\>**              | Re-establishing the connection after the preset change.                                                                                                                                                           |
-| **Dwelling on \<preset\>**                  | Listening on the current preset to collect packets, with a countdown to the next step.                                                                                                                            |
-| **Analyzing results**                                                  | Processing the collected packets and ranking the presets.                                                                                                                                                         |
-| **Restoring home preset**                                              | Putting your original LoRa configuration back.                                                                                                                                                                    |
-| **Cancelling scan**                                                    | You tapped **Stop Scan**; partial results are saved before the original preset is restored.                                                                                                                       |
-| **Scan failed: \<reason\>** | The scan could not continue — most often the node didn't come back within a minute of a preset change. The results collected so far are saved, and the original preset is restored automatically. |
+| 단계 | 진행 내용 |
+|-------|------------------|
+| **스캔 준비 중** | 현재 LoRa 구성과 기본 채널을 저장하고 스캔을 준비합니다. |
+| **\<프리셋\>(으)로 전환 중** | 다음으로 테스트할 프리셋으로 노드를 바꿉니다. |
+| **\<프리셋\>에서 다시 연결 중** | 프리셋을 바꾼 뒤 연결을 다시 맺습니다. |
+| **\<프리셋\>에서 대기 중** | 현재 프리셋에서 듣고 패킷을 모읍니다. 다음 단계까지 남은 시간이 카운트다운됩니다. |
+| **결과 분석 중** | 모은 패킷을 처리하고 프리셋 순위를 매깁니다. |
+| **기본 프리셋 복원 중** | 원래 LoRa 구성을 되돌립니다. |
+| **스캔 취소 중** | **스캔 중지**를 눌렀습니다. 원래 프리셋을 되돌리기 전에 부분 결과를 저장합니다. |
+| **스캔 실패: \<이유\>** | 스캔을 계속할 수 없습니다. 가장 흔한 이유는 프리셋을 바꾼 뒤 1분 안에 노드가 돌아오지 않은 것입니다. 지금까지 모은 결과는 저장되고, 원래 프리셋은 자동으로 되돌아갑니다. |
 
-![Dwell countdown showing time remaining on the current preset](../../assets/screenshots/discovery_dwell_progress.png)
+![현재 프리셋에서 남은 시간을 보여 주는 대기 카운트다운](../../assets/screenshots/discovery_dwell_progress.png)
 
-If a scan is interrupted — the app is closed, or the node goes away — the app restores your original preset and primary channel the next time it reconnects to that node, and tells you it has done so. Reconnect the same node to let that happen; until you do, the node stays on whichever preset and channel the scan left it on.
+스캔이 중단되면(앱이 닫히거나 노드가 사라지면), 앱은 같은 노드에 다시 연결될 때 원래 프리셋과 기본 채널을 복원하고, 복원했다고 알려 줍니다. 같은 노드에 다시 연결해야 복원이 이루어집니다. 그때까지 노드는 스캔이 남긴 프리셋과 채널에 머뭅니다.
 
-### Reading the results
+### 결과 읽기
 
-When the scan completes, Discovery presents a per-preset result card for each preset it tested, plus an overall summary.
+스캔이 끝나면 탐색은 테스트한 프리셋마다 결과 카드를 하나씩, 그리고 전체 요약을 보여 줍니다.
 
-![Per-preset result card with ranking and collected metrics](../../assets/screenshots/discovery_preset_result.png)
+![순위와 수집된 측정값이 있는 프리셋별 결과 카드](../../assets/screenshots/discovery_preset_result.png)
 
-Metrics include:
+측정값에는 다음이 포함됩니다.
 
-| Metric                                   | What it tells you                                                                              |
-| ---------------------------------------- | ---------------------------------------------------------------------------------------------- |
-| RF health                                | Overall quality of the radio environment on that preset.                       |
-| Channel utilization                      | How busy the airwaves were during the dwell.                                   |
-| Airtime                                  | Transmission time observed.                                                    |
-| Direct vs. relayed nodes | How many mesh nodes were heard directly versus via a relay.                    |
-| Bad / duplicate packets                  | Counts of corrupt and repeated packets, indicating congestion or interference. |
+| 측정값 | 의미 |
+|--------|-------------------|
+| RF 상태 | 그 프리셋에서 무선 환경의 전반적인 품질입니다. |
+| 채널 사용률 | 대기 중 전파가 얼마나 바빴는지 나타냅니다. |
+| 에어타임 | 관측된 송신 시간입니다. |
+| 직접 대 중계 노드 | 메시 노드가 직접 들렸는지, 중계를 거쳐 들렸는지의 수입니다. |
+| 잘못된 패킷 / 중복 패킷 | 손상되었거나 반복된 패킷의 수입니다. 혼잡이나 간섭을 나타냅니다. |
 
-Additional features available from the results:
+결과에서 쓸 수 있는 추가 기능은 다음과 같습니다.
 
-- **Scan History** — saved sessions you can revisit; view or delete past scans.
-- **Discovery Map** — a map of the nodes found during the scan.
-- **Report export** — export a report as a PDF on Android, or as text on other platforms.
+- **스캔 기록** — 다시 볼 수 있는 저장된 세션입니다. 지난 스캔을 보거나 삭제할 수 있습니다.
+- **탐색 지도** — 스캔 중에 찾은 노드를 보여 주는 지도입니다.
+- **보고서 내보내기** — 안드로이드에서는 PDF로, 다른 플랫폼에서는 텍스트로 보고서를 내보냅니다.
 
-On **Google Play** builds, Discovery can generate an on-device AI summary (Gemini Nano) of your results. FOSS builds always use the algorithmic summary, because that flavor leaves out the proprietary ML Kit dependency, so every build gives a readable interpretation of the scan.
+**Google Play** 버전에서는 탐색이 결과의 기기 내 AI 요약(Gemini Nano)을 만들 수 있습니다. FOSS 버전은 항상 알고리즘 요약을 사용합니다. 이 버전에는 독점 ML Kit 의존성이 빠져 있기 때문입니다. 그래서 모든 버전이 스캔을 읽기 쉽게 해석해 줍니다.
 
-## Mesh Beacon
+## 메시 비콘
 
-Mesh Beacon lets nodes invite others to join their mesh. A beaconing node periodically broadcasts an invitation — optionally advertising a channel, region, and modem preset — that nearby nodes can hear even before they share a configuration.
+메시 비콘을 사용하면 노드가 다른 노드를 메시에 초대할 수 있습니다. 비콘 노드는 초대를 주기적으로 방송하며, 선택적으로 채널, 지역, 모뎀 프리셋을 함께 알릴 수 있습니다. 가까운 노드는 아직 구성을 공유하지 않았더라도 이 초대를 들을 수 있습니다.
 
-Configure it under **Settings → Module configuration → Mesh Beacon**. The entry appears only on nodes running firmware 2.8.0 or newer. A read-only **Region** row at the top of the screen shows the region the beacon advertises: that region, and the preset, are always the ones the node itself uses, so a beacon can't invite anyone onto settings your node isn't running.
+**설정 → 모듈 구성 → 메시 비콘**에서 설정하세요. 이 항목은 펌웨어 2.8.0 이상을 실행하는 노드에만 나타납니다. 화면 맨 위의 읽기 전용 **지역** 줄은 비콘이 알리는 지역을 보여 줍니다. 지역과 프리셋은 항상 노드 자신이 쓰는 값이므로, 비콘이 노드가 실행하지 않는 설정으로 누군가를 초대할 수는 없습니다.
 
-- **Listen for beacons** — receive invitations broadcast by other nodes.
-- **Broadcast a beacon** — periodically advertise this mesh to nearby nodes, with an optional **Message** of up to 60 bytes, a **Broadcast interval** picked from fixed intervals between 1 hour and 72 hours, and an **Offered channel** chosen from your node's own channels. The offered channel is required, and defaults to your primary channel. Over remote admin the picker offers the primary channel only.
-- **Broadcast targets** — where the beacon actually transmits. The list always holds at least one row: the first is the beacon's own transmission, not an extra. Each row picks a **Channel** and a **Transmit preset**. **Add target** appends a row, and **Remove target** deletes one — removing the last row replaces it with a fresh default rather than emptying the list.
+- **비콘 듣기** — 다른 노드가 방송한 초대를 받습니다.
+- **비콘 방송하기** — 가까운 노드에 이 메시를 주기적으로 알립니다. 선택 사항으로 최대 60바이트의 **메시지**, 1시간에서 72시간 사이의 고정 값 중에서 고르는 **방송 간격**, 그리고 내 노드의 채널에서 고르는 **제공 채널**을 설정할 수 있습니다. 제공 채널은 필수이며, 기본값은 기본 채널입니다. 원격 관리에서는 선택 목록에 기본 채널만 나타납니다.
+- **방송 대상** — 비콘이 실제로 송신하는 곳입니다. 목록에는 항상 최소한 한 줄이 있습니다. 첫 줄은 비콘 자체의 송신이며, 추가 항목이 아닙니다. 각 줄에서 **채널**과 **송신 프리셋**을 고릅니다. **대상 추가**는 줄을 덧붙이고, **대상 삭제**는 줄을 지웁니다. 마지막 줄을 지우면 목록이 비지 않고 새 기본값 줄로 바뀝니다.
 
-Two conditions block beacon setup:
+비콘 설정을 막는 조건은 두 가지입니다.
 
-- **The node has no region set.** The screen shows nothing but _Set your radio's region before setting up a beacon._ Set the region on **Settings → LoRa** first.
-- **The node uses custom LoRa settings.** A beacon advertises a modem preset for others to join, so a node with **Use Preset** turned off has no standard preset to offer. In that state **Broadcast a beacon** can be turned off but not on, and the broadcast settings are read-only. Listening for beacons is unaffected.
+- **노드에 지역이 설정되어 있지 않습니다.** 화면에는 *비콘을 설정하기 전에 기기의 지역을 설정하세요.*라는 문구만 나타납니다. 먼저 **설정 → LoRa**에서 지역을 설정하세요.
+- **노드가 사용자 지정 LoRa 설정을 씁니다.** 비콘은 다른 사람이 참여할 수 있도록 모뎀 프리셋을 알리므로, **프리셋 사용**이 꺼진 노드에는 알릴 표준 프리셋이 없습니다. 이 상태에서는 **비콘 방송하기**를 끌 수는 있지만 켤 수는 없으며, 방송 설정은 읽기 전용입니다. 비콘 듣기에는 영향이 없습니다.
 
-Received invitations appear as **Mesh invitations** cards on the Discovery screen. Each card shows the sender's message plus the offered channel, region, preset, and signal quality, with these actions:
+받은 초대는 탐색 화면에 **메시 초대** 카드로 나타납니다. 각 카드에는 보낸 사람의 메시지와 제공 채널, 지역, 프리셋, 신호 품질이 표시되며, 다음 작업을 할 수 있습니다.
 
-- **Join** — switch to the offered channel and preset (retunes the node and reboots). When the offer matches your current frequency slot, an **Add channel** action adds it without a reboot.
-- **Discover** — seed a Discovery scan with the offered preset so you can survey that mesh before joining (shown only when the beacon offers a preset).
-- **Dismiss** — ignore the invitation.
+- **참여** — 제공된 채널과 프리셋으로 바꿉니다(노드를 다시 맞추고 재부팅합니다). 제안이 현재 주파수 슬롯과 같으면, 재부팅 없이 채널을 추가하는 **채널 추가** 작업이 나타납니다.
+- **탐색** — 참여하기 전에 그 메시를 살펴볼 수 있도록, 제공된 프리셋으로 탐색 스캔을 시작합니다. 비콘이 프리셋을 제공할 때만 나타납니다.
+- **무시** — 초대를 무시합니다.
 
-Channels advertised by beacons also show up in the scan setup as **Beacon channels** — select one to include it as a scan target.
+비콘이 알린 채널은 스캔 설정에 **비콘 채널**로도 나타납니다. 그중 하나를 고르면 스캔 대상에 포함됩니다.
 
-An invitation to a mesh your node is already on is suppressed: no card, no notification, and no **Beacon channels** entry. A channel counts as one you already have only when both its name and its key match a channel on your node — the same name with a different key is a different mesh, so that invitation still reaches you.
+노드가 이미 들어 있는 메시로의 초대는 숨겨집니다. 카드도, 알림도, **비콘 채널** 항목도 나타나지 않습니다. 채널은 이름과 키가 모두 노드의 채널과 같을 때만 이미 가진 채널로 취급합니다. 이름은 같아도 키가 다르면 다른 메시이므로, 그 초대는 여전히 전달됩니다.
 
-## Manual exploration
+## 직접 탐색
 
-The following tools are available at any time from the node list and node detail screens. Use them to investigate specific paths and build a topology picture, alongside or instead of a full scan.
+다음 도구는 노드 목록과 노드 상세 화면에서 언제든 쓸 수 있습니다. 전체 스캔과 함께 쓰거나 전체 스캔 대신 특정 경로와 구조를 조사하는 데 사용하세요.
 
-### 추적 루트
+### 경로 추적
 
-Traceroute reveals the exact path a message takes from your node to any other node on the mesh, which makes it the first tool to reach for when debugging connectivity problems.
+경로 추적은 내 노드에서 메시의 다른 노드까지 메시지가 지나는 정확한 경로를 보여 줍니다. 연결 문제를 디버깅할 때 가장 먼저 쓸 도구입니다.
 
-#### Running a Traceroute
+#### 경로 추적 실행하기
 
-1. Navigate to **Nodes** and tap the node you want to trace.
-2. On the node detail screen, find **Traceroute** in the **Telemetry** section and tap its request button. Once a result arrives, a second button on the same row opens the traceroute log, where each hop is listed with its signal quality.
+1. **노드**로 이동하여 추적할 노드를 누르세요.
+2. 노드 상세 화면의 **텔레메트리** 항목에서 **경로 추적**을 찾고, 그 요청 버튼을 누르세요. 결과가 도착하면 같은 줄의 두 번째 버튼이 경로 추적 기록을 여는데, 각 홉이 신호 품질과 함께 나열됩니다.
 
-#### Reading the results
+#### 결과 읽기
 
-A traceroute result looks like this:
+경로 추적 결과는 다음과 같이 보입니다.
 
 ```text
 Route traced toward destination:
@@ -144,79 +144,79 @@ Route traced toward destination:
 ■ Target Node (TGT1)
 ```
 
-Each `⇊` line between two nodes is one relay hop, and the SNR on that line is the quality of that segment alone. The app colors it against your radio's demodulation floor (its preset's, or its spreading factor's on custom LoRa settings), not a fixed number: green above the floor, yellow within 5.5 dB below it, orange within 7.5 dB, and red beyond that. The floor is −7.5 dB on Short Fast and improves 2.5 dB per spreading-factor step, so it is −17.5 dB on Long Fast — the same SNR reads differently on different presets. See [Signal Meter](signal-meter). A request that also gets a reply adds a second block under **Route traced back to us:**.
+두 노드 사이의 각 `⇊` 줄은 중계 홉 하나이며, 그 줄의 SNR은 그 구간만의 품질입니다. 앱은 고정된 숫자가 아니라 사용 중인 프리셋의 복조 하한을 기준으로 색을 정합니다. 하한보다 높으면 초록, 하한보다 5.5 dB 낮은 범위 안이면 노랑, 7.5 dB 안이면 주황, 그보다 낮으면 빨강입니다. 하한은 Short Fast에서 −7.5 dB이며, 확산 계수 한 단계마다 2.5 dB씩 좋아지므로 Long Fast에서는 −17.5 dB입니다. 그래서 같은 SNR도 프리셋에 따라 다르게 읽힙니다. 자세한 내용은 [신호 측정기](signal-meter)를 참고하세요. 응답도 받는 요청은 **나에게 돌아온 경로:** 아래에 두 번째 블록을 추가합니다.
 
-| What to look for                                            | What it means                                                  |
-| ----------------------------------------------------------- | -------------------------------------------------------------- |
-| All hops show Good SNR (green)           | Healthy path — messages flow reliably                          |
-| One hop shows a poor SNR (orange or red) | Weak link — this relay segment is fragile                      |
-| Many hops (4+)                           | Long path — consider repositioning a node to shorten it        |
-| Different path on retry                                     | Mesh is adapting — multiple routes exist, a sign of redundancy |
+| 무엇을 볼지 | 의미 |
+|------------------|---------------|
+| 모든 홉의 SNR이 좋음(초록) | 건강한 경로입니다. 메시지가 안정적으로 전달됩니다 |
+| 한 홉의 SNR이 나쁨(주황 또는 빨강) | 약한 연결입니다. 이 중계 구간이 불안정합니다 |
+| 홉이 많음(4개 이상) | 긴 경로입니다. 노드 위치를 옮겨 경로를 줄이는 것을 고려하세요 |
+| 다시 시도할 때 경로가 다름 | 메시가 적응하고 있습니다. 여러 경로가 있다는 뜻이며, 중복성이 있다는 신호입니다 |
 
-Run traceroute several times over a few minutes, waiting out the 30-second cooldown between requests. If the path changes, your mesh has redundant routes, a sign of a well-connected network. A relay that didn't record itself in the route shows as **Unknown hop**.
+경로 추적을 몇 분에 걸쳐 여러 번 실행하고, 요청 사이의 10초 대기 시간을 기다리세요. 경로가 바뀌면 메시에 중복 경로가 있다는 뜻이며, 잘 연결된 네트워크라는 신호입니다. 경로에 자기 정보를 남기지 않은 중계는 **알 수 없는 홉**으로 표시됩니다.
 
-#### Troubleshooting with Traceroute
+#### 경로 추적 문제 해결
 
-- **No Response** — The traceroute got nothing back. The target node may be offline, out of range, or on a different channel. Check that both nodes share at least one channel with the same encryption key.
-- **Rate limited** — Your node refused the request because it sends one traceroute every 30 seconds. The ring on the traceroute button counts down until the next one is allowed.
-- **Traceroute times out** — The path may be too long (exceeds hop limit) or a relay node is congested. Try increasing the hop limit in **Settings → LoRa**.
-- **Cannot show traceroute map because the start or destination node has no position information** — The path was traced, but one end has never shared a position.
-- **Asymmetric paths** — A traceroute from A→B may take a different path than B→A. This is normal — radio propagation isn't always symmetric.
+- **응답 없음** — 경로 추적이 아무것도 받지 못했습니다. 대상 노드가 꺼져 있거나, 범위를 벗어났거나, 다른 채널에 있을 수 있습니다. 두 노드가 같은 암호화 키를 가진 채널을 하나 이상 공유하는지 확인하세요.
+- **요청 제한됨** — 내 노드가 10초마다 한 번만 보낼 수 있는 경로 추적 요청을 거절했습니다. 경로 추적 버튼의 원형 표시가 다음 요청이 허용될 때까지 카운트다운합니다.
+- **경로 추적 시간 초과** — 경로가 너무 길거나(홉 한도 초과), 중계 노드가 혼잡할 수 있습니다. **설정 → LoRa**에서 홉 한도를 늘려 보세요.
+- **출발 노드나 대상 노드에 위치 정보가 없어 경로 지도를 표시할 수 없습니다** — 경로는 추적되었지만, 한쪽 끝이 위치를 한 번도 공유하지 않았습니다.
+- **비대칭 경로** — A→B 경로 추적이 B→A와 다른 경로를 탈 수 있습니다. 이는 정상입니다. 전파는 항상 대칭적이지는 않습니다.
 
 ### 이웃 정보
 
-The Neighbor Info module lets each node broadcast a list of the nodes it can **directly hear** (single-hop). When multiple nodes share their neighbor lists, you can piece together a topology map of the entire mesh.
+이웃 정보 모듈을 쓰면 각 노드가 **직접 들을 수 있는**(한 홉) 노드 목록을 방송할 수 있습니다. 여러 노드가 이웃 목록을 공유하면, 전체 메시의 구조 지도를 맞춰 볼 수 있습니다.
 
-#### Enabling Neighbor Info
+#### 이웃 정보 켜기
 
-1. Navigate to **Settings → Module configuration → Neighbor Info**.
-2. Enable the module.
-3. Set **Update Interval**. The app accepts whatever you type; the firmware enforces its own minimum and resets a value below it.
-4. Turn on **Transmit over LoRa**. Without it, your neighbor list goes only to MQTT and to this app, never over the air.
+1. **설정 → 모듈 구성 → 이웃 정보**로 이동하세요.
+2. 모듈을 켜세요.
+3. **업데이트 간격**을 정하세요. 앱은 입력한 값을 그대로 받아들이며, 펌웨어가 자체 최소값을 적용하고 그보다 작은 값은 다시 설정합니다.
+4. **LoRa로 송신**을 켜세요. 이 옵션이 없으면 이웃 목록은 MQTT와 이 앱으로만 가며, 무선으로는 전송되지 않습니다.
 
-Once enabled and transmitting over LoRa, your node periodically broadcasts its neighbor list. Other nodes with Neighbor Info enabled do the same.
+켜고 LoRa로 송신하도록 설정하면, 내 노드는 이웃 목록을 주기적으로 방송합니다. 이웃 정보를 켠 다른 노드도 같은 방식으로 방송합니다.
 
-#### Viewing neighbor data
+#### 이웃 데이터 보기
 
-- Open a node's detail screen and find **Neighbor Info** in the **Telemetry** section. The row appears once the app has received that node's neighbor list, or while the Neighbor Info module is on for your connected node. Its request button asks the node for a fresh list, and appears only while your connected node has the module on, because firmware drops neighbor info on a node that has it off. Its log button opens the node's [Neighbor Info log](node-metrics#neighbor-info).
-- Each neighbor entry shows the node that was directly heard and its signal quality.
-- Combine neighbor data from multiple nodes to understand the full mesh topology.
+- 노드 상세 화면을 열고 **텔레메트리** 항목에서 **이웃 정보**를 찾으세요. 이 줄은 앱이 그 노드의 이웃 목록을 받았을 때, 또는 내 연결 노드에서 이웃 정보 모듈이 켜져 있을 때 나타납니다. 요청 버튼은 노드에 새 목록을 요청하며, 연결된 노드에서 모듈이 켜져 있을 때만 나타납니다. 모듈이 꺼져 있으면 펌웨어가 노드의 이웃 정보를 버리기 때문입니다. 기록 버튼은 노드의 [이웃 정보 기록](node-metrics#neighbor-info)을 엽니다.
+- 각 이웃 항목은 직접 들린 노드와 그 신호 품질을 보여 줍니다.
+- 여러 노드의 이웃 데이터를 합쳐서 전체 메시 구조를 파악하세요.
 
-> ℹ️ **Note:** Neighbor Info increases airtime usage because every enabled node periodically broadcasts its neighbor list. The firmware doesn't accept an interval shorter than 14400 seconds (4 hours) for this reason; on busy meshes, leave it at the 21600-second default or raise it further.
+> ℹ️ **참고:** 이웃 정보를 켠 노드마다 이웃 목록을 주기적으로 방송하므로, 이웃 정보는 무선 사용 시간을 늘립니다. 이 때문에 펌웨어는 이 기능에 14400초(4시간)보다 짧은 간격을 받아들이지 않습니다. 바쁜 메시에서는 기본값인 21600초로 두거나 더 늘리세요.
 
-### Node list as a discovery tool
+### 탐색 도구로서의 노드 목록
 
-The node list's filtering and sorting make it a discovery tool of its own.
+노드 목록의 필터링과 정렬 기능도 그 자체로 탐색 도구입니다.
 
-#### Finding new nodes
+#### 새 노드 찾기
 
-- Sort by **Last heard** to see the most recently active nodes at the top.
-- Enable **Include unknown** to see nodes that have appeared on the mesh but haven't sent user info yet — these are often newly powered-on nodes.
+- **마지막 수신**으로 정렬하여 가장 최근에 활동한 노드를 맨 위에 두세요.
+- **알 수 없음 포함**을 켜서 메시에 나타났지만 아직 사용자 정보를 보내지 않은 노드를 보세요. 이런 노드는 대개 방금 켜진 새 노드입니다.
 
-#### Assessing connectivity
+#### 연결 상태 평가하기
 
-- Sort by **Hops away** to see which nodes are directly reachable (0 hops) versus relayed.
-- Sort by **Distance** to find nearby nodes and verify they're reachable.
-- Use **Exclude MQTT** to focus on nodes reachable over LoRa (not via internet bridge).
+- **홉 거리**로 정렬하여 직접 닿는 노드(0홉)와 중계를 거치는 노드를 구분하세요.
+- **거리**로 정렬하여 가까운 노드를 찾고 닿는지 확인하세요.
+- **MQTT 제외**를 사용하여 LoRa로 닿는 노드, 즉 인터넷 다리를 거치지 않는 노드에 집중하세요.
 
-#### Infrastructure audit
+#### 인프라 점검
 
-- Disable **Exclude infrastructure** to see Router, Router Late, and Client Base nodes.
-- Check their signal quality and last-heard times to verify your infrastructure nodes are healthy.
+- **인프라 제외**를 끄면 라우터, 늦은 라우터, 클라이언트 기반 노드도 볼 수 있습니다.
+- 그 노드의 신호 품질과 마지막 수신 시각을 확인하여 인프라 노드가 건강한지 확인하세요.
 
-See [Nodes](nodes) for full details on filtering and sorting options.
+필터링과 정렬 옵션의 전체 내용은 [노드](nodes)를 참고하세요.
 
-## Tips for Mesh exploration
+## 메시 탐색을 위한 팁
 
-- **Start with traceroute** — it gives you immediate, actionable information about a specific path.
-- **Enable Neighbor Info on key nodes** — especially routers, to build a picture of the backbone.
-- **Check the map** — node positions on the [Map](map-and-waypoints) combined with signal data help you understand why some links are strong and others are weak.
-- **Compare signal over time** — use the [Signal Meter](signal-meter) guide to interpret SNR and RSSI values correctly.
+- **경로 추적부터 시작하세요** — 특정 경로에 대해 바로 실행할 수 있는 정보를 줍니다.
+- **핵심 노드에서 이웃 정보를 켜세요** — 특히 라우터에서, 백본의 모습을 그리기 위해서입니다.
+- **지도를 확인하세요** — [지도](map-and-waypoints)의 노드 위치와 신호 데이터를 함께 보면, 어떤 연결은 강하고 어떤 연결은 약한지 이해할 수 있습니다.
+- **시간에 따른 신호를 비교하세요** — [신호 측정기](signal-meter) 안내를 참고하여 SNR과 RSSI 값을 올바르게 해석하세요.
 
-## Related Topics
+## 관련 항목
 
-- [Nodes](nodes) — the node list these scans populate
-- [Map & Waypoints](map-and-waypoints) — see discovered nodes geographically
-- [Signal Meter](signal-meter) — interpret the SNR and RSSI a scan reports
-- [Settings — Modules & Admin](settings-module-admin) — configure the Mesh Beacon and Neighbor Info modules
-- [Messages & Channels](messages-and-channels) — join a mesh you found and start talking
+- [노드](nodes) — 이 스캔들이 채우는 노드 목록
+- [지도와 웨이포인트](map-and-waypoints) — 발견한 노드를 지리적으로 보기
+- [신호 측정기](signal-meter) — 스캔이 보고하는 SNR과 RSSI 해석
+- [설정 — 모듈과 관리](settings-module-admin) — 메시 비콘과 이웃 정보 모듈 구성
+- [메시지와 채널](messages-and-channels) — 찾은 메시에 참여해서 대화를 시작하기

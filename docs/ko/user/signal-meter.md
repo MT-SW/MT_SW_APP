@@ -1,9 +1,9 @@
 ---
-title: How the MT_SW Signal Meter Works
-parent: User Guide
+title: MT_SW 신호 측정기의 작동 방식
+parent: 사용자 가이드
 nav_order: 15
-last_updated: 2026-12-02
-description: How the signal meter rates quality from SNR relative to the LoRa modem preset — spread spectrum, presets, and what the bars really mean.
+last_updated: 2026-10-21
+description: How the Signal Meter rates quality from SNR relative to the LoRa modem preset — spread spectrum, presets, and what the bars really mean.
 aliases:
   - signal
   - signal-meter
@@ -11,59 +11,61 @@ aliases:
   - rssi
 ---
 
-# How the MT_SW Signal Meter Works
+# MT_SW 신호 측정기의 작동 방식
 
-The MT_SW signal meter — the bars or status color next to a node — is calculated differently from the bars on a cell phone or Wi-Fi router. This page explains what it measures and why the same reading can mean something different on another preset.
+노드 옆의 막대나 상태 색상인 신호 측정기는 휴대폰이나 Wi-Fi 공유기의 막대와는 다르게 계산됩니다. 이 페이지에서는 신호 측정기가 무엇을 측정하는지, 그리고 같은 측정값이 다른 프리셋에서는 왜 다른 의미를 가질 수 있는지 설명합니다.
 
-## RSSI and SNR
+## RSSI와 SNR
 
-Every time the LoRa radio receives a message, it reports two measurements:
+LoRa 기기가 메시지를 받을 때마다 두 가지 측정값을 보고합니다:
 
-- **RSSI (Received Signal Strength Indicator)** — the raw power hitting the antenna.
-- **SNR (Signal-to-Noise Ratio)** — how far the signal stands above the background noise.
+- **RSSI (수신 신호 세기 표시기)** — 안테나에 닿는 원시 전력입니다.
+- **SNR (신호 대 잡음비)** — 신호가 배경 잡음보다 얼마나 높은지를 나타냅니다.
 
-> 💡 **Tip:** Think of RSSI as how loud a friend is talking and SNR as how easily you can pick their voice out of the noise in the room. A friend shouting at a rock concert can be loud (high RSSI) yet unintelligible (bad SNR), while a whisper in a quiet library is faint (low RSSI) yet perfectly clear (great SNR).
+> 💡 **팁:** RSSI는 친구가 얼마나 크게 말하는지, SNR은 방 안의 소음 속에서 그 친구 목소리를 얼마나 쉽게 알아들을 수 있는지로 생각하시면 됩니다. 록 콘서트에서 소리치는 친구는 크지만(RSSI 높음) 알아듣기 어렵고(SNR 나쁨), 조용한 도서관에서 속삭이는 목소리는 작지만(RSSI 낮음) 아주 분명합니다(SNR 매우 좋음).
 
-## Decoding Below the Noise Floor
+## 잡음 기준선 아래의 신호 해독
 
-Standard radios such as FM or Wi-Fi lose a signal to static once the background noise is louder than it (a negative SNR). LoRa's spread spectrum modulation lets the radio pull a signal out of the noise even when the noise is louder, so negative SNR values are common and expected in MT_SW — for example, −10 dB means the signal is 10 decibels weaker than the background noise.
+FM이나 Wi-Fi 같은 일반 기기는 배경 잡음이 신호보다 커지면(음수 SNR) 신호를 잃습니다. LoRa의 스프레드 스펙트럼 변조 방식 덕분에 기기는 잡음이 더 커도 신호를 꺼낼 수 있으므로, LoRa에서는 음수 SNR 값이 흔하며 정상입니다. 예를 들어 −10 dB는 신호가 배경 잡음보다 10데시벨 약하다는 뜻입니다.
 
-Each modem preset has an SNR limit: the lowest SNR at which that preset can still decode a message. Slower presets tolerate a weaker, noisier signal (a more negative limit, longer range); faster presets need a stronger signal (a less negative limit, shorter range). The limit is set by the spreading factor alone, from −7.5 dB at SF7 to −20 dB at SF12. With custom LoRa settings (**Use modem preset** off), the limit is the one for the spreading factor you set.
+각 모뎀 프리셋에는 SNR 한계가 있습니다. 이는 그 프리셋이 메시지를 아직 해독할 수 있는 가장 낮은 SNR입니다. 느린 프리셋은 더 약하고 잡음이 많은 신호를 견딥니다(한계가 더 음수이고, 거리는 더 멉니다). 빠른 프리셋은 더 강한 신호가 필요합니다(한계가 덜 음수이고, 거리는 더 짧습니다).
 
-## Rating Signal Quality
+## 신호 품질 등급
 
-The app rates signal quality (None, Bad, Fair, or Good) from SNR relative to your radio's SNR limit: its preset's, or its spreading factor's on custom LoRa settings. When RSSI and a noise-floor reading are both available, it also rates the difference between them against that limit and uses the worse rating. Otherwise, it uses SNR alone.
+앱은 현재 프리셋의 SNR 한계를 기준으로 신호 품질(없음, 나쁨, 보통, 좋음)을 평가합니다. RSSI와 잡음 기준선 값이 모두 있으면, 두 값의 차이도 그 한계와 비교해 평가하고 더 나쁜 등급을 사용합니다. 그렇지 않으면 SNR만 사용합니다.
 
-Because the rating is relative to the preset, the same SNR rates differently on different presets. An SNR of −16 dB rates Good on Long Fast (SNR limit −17.5 dB) but None on Short Fast (SNR limit −7.5 dB). Let `limit` be your radio's SNR limit:
+수동 LoRa 설정(프리셋 없음)에서는 기준선이 그 설정의 확산 계수(SF)에서 나오며, 같은 SF를 쓰는 프리셋과 같습니다. 좁은 대역과 라이트 대역은 자체 한계를 가집니다(좁은 대역은 SF7에서 -3/-7/-12 dB, 라이트 대역은 SF9에서 -5/-10/-15 dB부터 시작합니다). 그리고 SF가 한 단계 높아질 때마다 한계는 2.5 dB씩 낮아집니다.
 
-| Level | Bars | Criteria                                                       | Meaning                                                                                             |
-| ----- | ---- | -------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
-| 좋음    | Full | SNR above `limit`                                              | Comfortably above the demodulation floor — a healthy connection.                    |
-| 보통    | 3    | less than 5.5 dB below `limit`                 | Decodable, but approaching the floor.                                               |
-| 나쁨    | 2    | 5.5 dB to 7.5 dB below `limit` | At the edge of what the preset can recover.                                         |
-| 없음    | 1    | more than 7.5 dB below `limit`                 | Far below the preset's floor; further packets from this node are likely to be lost. |
+등급은 프리셋에 상대적이므로, 같은 SNR도 프리셋마다 다르게 평가됩니다. SNR −16 dB는 Long Fast(SNR 한계 −17.5 dB)에서는 좋음으로, Short Fast(SNR 한계 −7.5 dB)에서는 없음으로 평가됩니다. `limit`을 현재 프리셋의 SNR 한계라고 하면 다음과 같습니다:
 
-The icon never goes blank, so count the bars carefully: a single bar means None, not a weak but usable link, and Good is a solid wedge rather than a set of bars. A gray three-bar icon labeled Unknown is a different state again — the packet carried no SNR measurement at all, which is not the same as measuring one and finding it too weak.
+| 등급 | 막대 | 기준 | 의미 |
+|-------|------|----------|---------|
+| 좋음 | 가득 | SNR이 `limit`보다 높음 | 복조 기준선보다 충분히 높습니다 — 건강한 연결입니다. |
+| 보통 | 3 | `limit`보다 5.5 dB 미만으로 낮음 | 해독은 되지만 기준선에 가까워지고 있습니다. |
+| 나쁨 | 2 | `limit`보다 5.5 dB에서 7.5 dB 낮음 | 프리셋이 복구할 수 있는 한계선에 있습니다. |
+| 없음 | 1 | `limit`보다 7.5 dB 넘게 낮음 | 프리셋의 기준선보다 훨씬 낮습니다. 이 노드에서 오는 다음 패킷들은 손실될 가능성이 큽니다. |
 
-> ℹ️ **Note:** Traceroute and neighbor-info SNR colors use the same limit. RSSI text has separate strength colors: green above −115 dBm, yellow above −120 dBm, orange above −126 dBm, and red at or below −126 dBm.
+아이콘은 절대 비지 않으므로 막대를 주의 깊게 세어 보세요. 막대가 하나면 '없음'을 뜻하며, 약하지만 쓸 만한 연결이 아닙니다. 좋음은 막대 여러 개가 아니라 꽉 찬 쐐기 모양입니다. '알 수 없음'이라고 표시된 회색 막대 세 개짜리 아이콘은 또 다른 상태입니다. 패킷에 SNR 측정값이 아예 없었다는 뜻이며, 측정했는데 너무 약하다고 나온 것과는 다릅니다.
 
-## Diagnosing Local Interference
+> ℹ️ **참고:** 트레이스라우트와 이웃 정보의 SNR 색상도 현재 프리셋의 한계를 사용합니다. RSSI 글자에는 별도의 세기 색상이 있습니다: −115 dBm보다 높으면 초록, −120 dBm보다 높으면 노랑, −126 dBm보다 높으면 주황, −126 dBm 이하이면 빨강입니다.
 
-A great RSSI paired with a one- or two-bar rating (None or Bad) points to local interference, not distance. A cheap power supply, a noisy computer, or a nearby transmitter can create enough static to drown out an otherwise strong signal.
+## 로컬 간섭 진단
 
-## Where Signal Information Appears
+RSSI가 아주 좋은데 등급이 막대 한두 개(없음 또는 나쁨)라면, 거리가 아니라 로컬 간섭이 원인입니다. 저렴한 전원 장치, 잡음이 많은 컴퓨터, 또는 근처의 송신기가 강한 신호를 묻어 버릴 만큼 잡음을 만들 수 있습니다.
 
-In the app, signal data appears in several places:
+## 신호 정보가 나타나는 곳
 
-- **Node list** — a signal-bars icon, shown only for nodes your node heard directly over LoRa. A node reached through a relay shows its hop count instead, because the SNR your node measured describes the last hop, not the whole path
-- **Node detail** — SNR, RSSI, and the quality word in the **Details** card at the top of the screen
-- **Traceroute** — per-hop signal quality for each relay node
-- **Signal Quality** — historical SNR and RSSI data in the metrics charts
+앱에서 신호 정보는 여러 곳에 나타납니다:
 
-![Node list entry showing a Good signal rating: 12.5 dB SNR, −42 dBm RSSI, and the green signal-strength icon](../../assets/screenshots/nodes_signal_info.png)
+- **노드 목록** — 신호 막대 아이콘이며, 내 노드가 LoRa로 직접 들은 노드에만 표시됩니다. 중계를 거쳐 도달한 노드는 대신 홉 수를 보여 줍니다. 내 노드가 측정한 SNR은 전체 경로가 아니라 마지막 홉에 대한 값이기 때문입니다.
+- **노드 상세** — 화면 위쪽 **세부 정보** 카드의 SNR, RSSI, 품질 단어
+- **트레이스라우트** — 각 중계 노드별 홉 신호 품질
+- **신호 품질** — 측정 그래프의 과거 SNR과 RSSI 데이터
 
-## Related Topics
+![좋음 신호 등급을 보여 주는 노드 목록 항목: SNR 12.5 dB, RSSI −42 dBm, 초록색 신호 세기 아이콘](../../assets/screenshots/nodes_signal_info.png)
 
-- [Nodes](nodes) — where signal bars appear in the node list
-- [Node Metrics](node-metrics) — SNR/RSSI history and the per-node signal quality reference
-- [Settings — Radio & User](settings-radio-user) — modem presets and their SNR limits
+## 관련 항목
+
+- [노드](nodes) — 노드 목록에 신호 막대가 나타나는 곳
+- [노드 측정값](node-metrics) — SNR/RSSI 기록과 노드별 신호 품질 기준
+- [설정 — 기기 & 사용자](settings-radio-user) — 모뎀 프리셋과 SNR 한계

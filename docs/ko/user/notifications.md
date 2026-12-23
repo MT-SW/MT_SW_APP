@@ -1,6 +1,6 @@
 ---
-title: Notifications
-parent: User Guide
+title: 알림
+parent: 사용자 가이드
 nav_order: 18
 last_updated: 2026-12-22
 description: What each MT_SW notification is for, how to silence one kind without the others, and what you can do from a message notification or a watch.
@@ -11,68 +11,75 @@ aliases:
   - smartwatch
 ---
 
-# Notifications
+# 알림
 
-MT_SW posts a notification when something on the mesh needs you while the app is out of sight: a message, a new node, a low battery, or a notice from your node. Each kind is its own Android notification category, so you can silence one and keep the rest.
+MT_SW는 앱이 눈에 보이지 않을 때 메시에서 여러분의 확인이 필요한 일이 생기면 알림을 보냅니다. 메시지, 새 노드, 배터리 부족, 또는 노드가 보낸 알림이 그 예입니다. 종류마다 별도의 Android 알림 범주가 있으므로, 하나는 끄고 나머지는 켜 둘 수 있습니다.
 
-## Notification categories
+## 알림 범주
 
-To see the categories, tap **App Notifications** in the **Information** section of **Settings**. It opens Android's notification settings for MT_SW, where the categories sit in three groups.
+범주를 보려면 **설정**의 **정보** 섹션에서 **앱 알림**을 누르세요. MT_SW의 Android 알림 설정이 열리며, 범주는 세 그룹으로 나뉘어 있습니다.
 
-| Group | Category                               | Posted for                                                                      | Tapping it opens                                          |
-| ----- | -------------------------------------- | ------------------------------------------------------------------------------- | --------------------------------------------------------- |
-| 메시지기기 | DM 알림                                  | A message sent directly to you                                                  | The conversation                                          |
-| 메시지기기 | 메시지 발송 알림                              | A message on one of your channels                                               | The channel                                               |
-| 메시지기기 | Reaction notifications                 | An emoji reaction to a message in one of your conversations                     | The conversation                                          |
-| 메시지기기 | Waypoint notifications                 | A waypoint shared on the mesh, or a geofence crossing                           | The waypoint on the map                                   |
-| 메시지기기 | 경고 알림                                  | A critical alert from a node                                                    | The conversation                                          |
-| Mesh  | 새로운 노드 알림                              | A node heard for the first time                                                 | The node's details, or the node list when several are new |
-| Mesh  | Mesh invitation notifications          | An invitation to join a nearby mesh                                             | Local Mesh Discovery                                      |
-| Mesh  | 배터리 부족 알림 (즐겨찾기 노드) | A favorite node's battery running low                                           | The node's details                                        |
-| 장치    | 서비스 알림                                 | The connection to your node while the app runs in the background                | The app                                                   |
-| 장치    | 배터리 부족 알림                              | Your node's battery running low                                                 | The node's details                                        |
-| 장치    | Radio notifications                    | Notices from your node, such as key verification requests and security warnings | The app                                                   |
-| 장치    | Update and connection notifications    | A firmware update for your node, or a problem reconnecting to it                | Firmware update, or Connections                           |
+iPhone/iPad에서 이 항목의 이름은 **알림 (iPhone 설정에서)**이며, iPhone 설정에서 앱 페이지를 엽니다. 여기에는 시스템 알림 설정(소리, 배너, 배지, 잠금 화면)과, 어떤 일이 알림을 보내는지 정하는 스위치가 있습니다. 개인 메시지, 새 노드, 배터리 부족, 반응, 웨이포인트, 앱이 열려 있을 때의 소리입니다. iPhone 설정에서 바꾸면 바로 적용되며, 앱이 스스로 바꾼 설정(예: 행사 때 새 노드 알림을 자동으로 끄는 것)도 여기에 나타납니다.
 
-By default, direct messages, alerts and notices from your node pop up on screen, mesh invitations and the service notification arrive without a sound, and the rest make a sound. Android keeps whatever you change on a category, and the app cannot change it back.
+| 그룹 | 범주 | 알림이 오는 경우 | 누르면 열리는 곳 |
+|---|---|---|---|
+| 메시지 | 개인 메시지 알림 | 여러분에게 직접 보낸 메시지 | 대화 |
+| 메시지 | 방송 메시지 알림 | 여러분의 채널에 있는 메시지 | 채널 |
+| 메시지 | 반응 알림 | 여러분의 대화에 있는 메시지에 대한 이모지 반응 | 대화 |
+| 메시지 | 웨이포인트 알림 | 메시에서 공유된 웨이포인트, 또는 지오펜스 통과 | 지도의 웨이포인트 |
+| 메시지 | 경보 알림 | 노드가 보낸 긴급 경보 | 대화 |
+| 메시 | 새 노드 알림 | 처음 들린 노드 | 노드의 상세 정보, 또는 여러 개가 새로 생기면 노드 목록 |
+| 메시 | 노드 감시 | 감시에서 정한 시간보다 오래 조용한 노드 | 노드의 상세 정보 |
+| 메시 | 메시 초대 알림 | 주변 메시에 참여하라는 초대 | 로컬 메시 찾기 |
+| 메시 | 배터리 부족 알림 (즐겨찾기 노드) | 즐겨찾기 노드의 배터리가 부족함 | 노드의 상세 정보 |
+| 기기 | 서비스 알림 | 앱이 백그라운드에서 실행되는 동안 노드와의 연결 | 앱 |
+| 기기 | 배터리 부족 알림 | 노드의 배터리가 부족함 | 노드의 상세 정보 |
+| 기기 | 기기 알림 | 키 확인 요청이나 보안 경고처럼 노드가 보낸 알림 | 앱 |
+| 기기 | 업데이트 및 연결 알림 | 노드의 펌웨어 업데이트, 또는 다시 연결할 때의 문제 | 펌웨어 업데이트 또는 연결 |
 
-Alert notifications play an alarm sound. To let them through Do Not Disturb as well, open the category and allow it to override Do Not Disturb, which is the step [Getting Started](onboarding#critical-alerts-permission) offers during setup.
+기본적으로 개인 메시지, 경보, 노드의 알림은 화면에 팝업으로 뜨고, 메시 초대와 서비스 알림은 소리 없이 도착하며, 나머지는 소리를 냅니다. Android는 범주에서 바꾼 설정을 유지하며, 앱은 그것을 되돌릴 수 없습니다.
 
-New nodes share one notification, which counts them and lists the newest five. It alerts at most once every 15 minutes and updates without a sound in between.
+경보 알림은 경보음을 재생합니다. 방해 금지 모드에서도 알림이 오게 하려면, 그 범주를 열고 방해 금지를 무시하도록 허용하세요. 이 단계는 [시작하기](onboarding#critical-alerts-permission)에서 설정할 때 제안합니다.
 
-The service notification stays in the shade while MT_SW is connected in the background. It shows the connection state, and also shows progress while a firmware update or a preset scan runs. On Android 16 and newer you can turn it into a [Live Update](connections#live-update) that shows your mesh or one node in the status bar and in this notification, with a **Stop Live Update** action to end it.
+새 노드 알림은 하나로 합쳐지며, 새 노드의 수를 세고 가장 최근의 다섯 개를 보여 줍니다. 15분에 한 번만 소리로 알리고, 그 사이에는 소리 없이 갱신됩니다.
 
-On a TV the app disconnects from your node when you leave it, once any firmware update or preset scan has finished, and reconnects when you open it again.
+서비스 알림은 MT_SW가 백그라운드에서 연결되어 있는 동안 알림창에 머뭅니다. 연결 상태를 보여 주며, 펌웨어 업데이트나 프리셋 검색이 진행되는 동안에는 진행 상황도 보여 줍니다. Android 16 이상에서는 이것을 [적응형 알림](connections#adaptive-notifications)으로 바꿀 수 있습니다. 상태 표시줄에 메시 또는 노드 하나를 보여 줍니다.
 
-> ℹ️ **Note:** The Desktop app has no notification categories. It switches notifications from its own settings instead, described in [Notification Preferences](desktop#notification-preferences).
+TV에서는 앱을 떠나면 노드와의 연결을 끊습니다. 펌웨어 업데이트나 프리셋 검색이 끝난 뒤에 끊습니다. 앱을 다시 열면 다시 연결합니다.
 
-## When a message notifies you
+> ℹ️ **참고:** 데스크톱 앱에는 알림 범주가 없습니다. 대신 자체 설정에서 알림을 켜고 끕니다. 자세한 내용은 [알림 설정](desktop#notification-preferences)에서 보세요.
 
-One notification collects each conversation's recent messages. Whether a new message adds to it depends on where you are:
+## 메시지가 알림을 보내는 경우
 
-- **Reading that conversation:** nothing is posted, since the message is already on screen.
-- **In the app, on another screen:** the notification updates without a sound.
-- **Anywhere else:** the notification updates and alerts you as its category is set to.
+알림 하나에 각 대화의 최근 메시지가 모입니다. 새 메시지가 그 알림에 추가되는지는 여러분이 어디에 있는지에 따라 다릅니다.
 
-Muting a conversation or a channel stops its notifications, except for a message that mentions you. Muting a node stops its notifications even when it mentions you. How to mute is in [Messages & Channels](messages-and-channels). A critical alert still alerts you while you are reading its conversation, and only muting silences it. A channel muted on the radio is silenced on the phone too, except for a critical alert or a message that mentions you.
+- **그 대화를 읽는 중:** 메시지가 이미 화면에 있으므로 아무것도 보내지 않습니다.
+- **앱 안의 다른 화면에 있음:** 알림이 소리 없이 갱신됩니다.
+- **그 밖의 경우:** 알림이 갱신되고, 그 범주의 설정대로 알려 줍니다.
 
-## Acting from a notification
+대화나 채널을 음소거하면 그 알림이 멈추지만, 나를 언급한 메시지는 예외입니다. 노드를 음소거하면, 나를 언급하더라도 그 노드의 알림이 멈춥니다. 음소거하는 방법은 [메시지 & 채널](messages-and-channels)에 있습니다. 경보는 그 대화를 읽고 있는 중에도 알리며, 음소거만 경보를 막을 수 있습니다. 기기에서 채널을 음소거하면 휴대폰에서도 그 채널이 조용해지지만, 경보와 나를 언급한 메시지는 예외입니다.
 
-A message notification has three actions:
+## 알림에서 하기
 
-- **Reply** sends a message to that conversation without opening the app. The notification then updates to show your reply.
-- **Mark as read** clears the conversation's unread count and dismisses the notification.
-- **👍** reacts to the newest message with a thumbs-up.
+메시지 알림에는 세 가지 동작이 있습니다.
 
-On Android 11 and newer, a message notification can also open as a floating bubble, described in [Conversation Bubbles](messages-and-channels#conversation-bubbles).
+- **답장**은 앱을 열지 않고 그 대화에 메시지를 보냅니다. 그다음 알림이 내 답장을 보여 주도록 갱신됩니다.
+- **읽음으로 표시**는 대화의 읽지 않은 수를 지우고 알림을 닫습니다.
+- **👍**은 가장 최근 메시지에 엄지손가락 반응을 보냅니다.
 
-## On a watch
+Android 11 이상에서는 메시지 알림을 떠 있는 풍선으로도 열 수 있습니다. 자세한 내용은 [대화 풍선](messages-and-channels#conversation-bubbles)에 있습니다.
 
-A Wear OS watch paired with your phone shows every MT_SW notification except the service notification, which Android keeps on the phone because it never goes away. A message notification keeps its actions on the watch, and **Reply** there can offer suggested replies. The watch's own notification settings decide whether MT_SW appears on it at all.
+## 워치에서
 
-## Related Topics
+휴대폰과 짝지어진 Wear OS 워치는, 서비스 알림을 제외한 모든 MT_SW 알림을 보여 줍니다. 서비스 알림은 결코 사라지지 않으므로 Android가 휴대폰에만 남겨 둡니다. 메시지 알림은 워치에서도 동작을 그대로 유지하며, 워치의 **답장**은 추천 답장을 제시할 수 있습니다. MT_SW가 워치에 나타날지는 워치 자체의 알림 설정이 정합니다.
 
-- [Messages & Channels](messages-and-channels) — muting conversations and nodes, bubbles, and message states
-- [Getting Started](onboarding) — the notification and critical alert steps of setup
-- [Firmware Updates](firmware) — the screen an update notification opens
-- [Local Mesh Discovery](discovery) — what a mesh invitation offers
+## 테스트 알림
+
+설정(데스크톱과 휴대폰)에는 테스트 버튼이 세 개 있습니다. "경보 테스트 (SOS)", "기기 알림 테스트", "새 노드 알림 테스트"입니다. 이 버튼은 실제 일이 일어나기를 기다리지 않고, 알림이 어떻게 보이는지와 제대로 도착하는지를 바로 보여 줍니다. 설정에서 꺼 둔 종류는 테스트로도 도착하지 않습니다. 노드 감시 테스트는 노드의 상세 정보에 있습니다.
+
+## 관련 주제
+
+- [메시지 & 채널](messages-and-channels) — 대화와 노드 음소거, 풍선, 메시지 상태
+- [시작하기](onboarding) — 설정의 알림 및 중요 경보 단계
+- [펌웨어 업데이트](firmware) — 업데이트 알림이 여는 화면
+- [로컬 메시 찾기](discovery) — 메시 초대가 제안하는 것

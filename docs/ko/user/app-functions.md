@@ -1,6 +1,6 @@
 ---
-title: App Functions
-parent: User Guide
+title: 앱 기능
+parent: 사용자 가이드
 nav_order: 19
 last_updated: 2026-10-21
 description: Expose mesh capabilities to the Android system and on-device AI assistants such as Gemini, so they can run mesh workflows without opening the app.
@@ -11,52 +11,52 @@ aliases:
   - assistant
 ---
 
-# App Functions
+# 앱 기능
 
-App Functions expose MT_SW capabilities to the Android system and to on-device AI assistants (such as Gemini) through the Android App Functions API. With them enabled, an assistant can discover and trigger mesh workflows for you — for example sending a message or checking your mesh status — without you opening the app. App Functions are available on **Google-flavor Android builds only**.
+앱 기능은 MT_SW의 기능을 Android 시스템과 Gemini 같은 기기 내 AI 도우미에 Android 앱 기능 API를 통해 노출합니다. 이것을 켜 두면 도우미가 메시 작업을 찾아 실행할 수 있습니다. 예를 들어 앱을 열지 않고도 메시지를 보내거나 메시 상태를 확인할 수 있습니다. 앱 기능은 **Google 버전 Android 빌드에서만** 쓸 수 있습니다.
 
-> ℹ️ **Note:** This is separate from the in-app **Chirpy** assistant. App Functions let the _system_ AI assistant act on your mesh; Chirpy is a conversational assistant inside the MT_SW app itself.
+> ℹ️ **참고:** 이것은 앱 안의 **Chirpy** 도우미와 별개입니다. 앱 기능은 *시스템* AI 도우미가 여러분의 메시를 다루게 하며, Chirpy는 MT_SW 앱 안에 있는 대화형 도우미입니다.
 
-## Enabling App Functions
+## 앱 기능 켜기
 
-Control App Functions from **Settings → System AI**. The screen has:
+**설정 → 시스템 AI**에서 앱 기능을 조절할 수 있습니다. 이 화면에는 다음이 있습니다.
 
-- A **master toggle** labeled **"Allow AI access"**, with the subtitle _"Let system AI assistants (e.g. Gemini) discover and use mesh functions"_. When off, no functions are exposed to the system.
-- An **individual toggle for each function**, so you can expose only the capabilities you want.
+- **"AI 접근 허용"**이라는 이름의 **전체 스위치**가 있으며, 부제는 *"시스템 AI 도우미(예: Gemini)가 메시 기능을 찾고 쓸 수 있게 합니다"*입니다. 꺼져 있으면 시스템에 어떤 기능도 노출되지 않습니다.
+- **기능마다 따로 있는 스위치**가 있으므로, 원하는 기능만 노출할 수 있습니다.
 
-> ⚠️ **Important:** App Functions ship switched on. On a Google-flavor build the master toggle and every individual function, **Send message** included, start enabled — so an assistant can read your mesh data and send messages to your mesh until you turn **Allow AI access** off.
+> ⚠️ **중요:** 앱 기능은 켜진 상태로 출하됩니다. Google 버전 빌드에서는 전체 스위치와 모든 개별 기능, **메시지 보내기**를 포함해서 처음부터 켜져 있습니다. 따라서 **AI 접근 허용**을 끌 때까지 도우미가 메시 데이터를 읽고 메시를 보낼 수 있습니다.
 
-The functions are grouped into a **Write functions** section (functions that change something or send data to your mesh) and a **Read functions** section (functions that only return information).
+기능은 **쓰기 기능** 섹션(메시에서 무엇을 바꾸거나 메시로 데이터를 보내는 기능)과 **읽기 기능** 섹션(정보만 돌려주는 기능)으로 묶여 있습니다.
 
-![App Functions screen with master and per-function toggles](../../assets/screenshots/app-functions_settings.png)
+![전체 스위치와 기능별 스위치가 있는 앱 기능 화면](../../assets/screenshots/app-functions_settings.png)
 
-The screenshot has **Send message** and **Get recent messages** switched off to illustrate per-function control; a fresh install shows every switch on.
+스크린샷에서는 **메시지 보내기**와 **최근 메시지 가져오기**가 꺼져 있는데, 기능별 조절을 보여 주기 위해서입니다. 새로 설치하면 모든 스위치가 켜져 있습니다.
 
-### Write Functions
+### 쓰기 기능
 
-| Function         | What it does                                                                                                                                                                                                                                |
-| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Send message** | Sends a text message to a contact (direct message) or to a channel. It refuses text over 228 bytes, and sends at most five messages a minute, so keep assistant-composed messages short. |
+| 기능 | 하는 일 |
+|----------|--------------|
+| **메시지 보내기** | 연락처(개인 메시지) 또는 채널에 텍스트 메시지를 보냅니다. 228바이트가 넘는 텍스트는 거부하며, 1분에 최대 다섯 개까지만 보내므로, 도우미가 쓴 메시지는 짧게 유지하세요. |
 
-### Read Functions
+### 읽기 기능
 
-| Function                | What it returns                                                                    |
-| ----------------------- | ---------------------------------------------------------------------------------- |
-| **Get mesh status**     | Whether you're connected to a node, and how many nodes are online. |
-| **Get node list**       | The list of nodes on your mesh.                                    |
-| **Get channel info**    | Information about your channels.                                   |
-| **Get device status**   | Status of your connected node.                                     |
-| **Get node details**    | Detailed information about a specific node.                        |
-| **Get mesh metrics**    | Telemetry and metrics from your mesh.                              |
-| **Get recent messages** | Recent messages from your conversations.                           |
-| **Get unread summary**  | A summary of unread messages.                                      |
+| 기능 | 돌려주는 내용 |
+|----------|-----------------|
+| **메시 상태 가져오기** | 노드에 연결되어 있는지, 그리고 온라인 노드가 몇 개인지. |
+| **노드 목록 가져오기** | 내 메시에 있는 노드의 목록. |
+| **채널 정보 가져오기** | 내 채널에 대한 정보. |
+| **기기 상태 가져오기** | 연결된 노드의 상태. |
+| **노드 상세 정보 가져오기** | 특정 노드에 대한 자세한 정보. |
+| **메시 측정값 가져오기** | 내 메시의 텔레메트리와 측정값. |
+| **최근 메시지 가져오기** | 내 대화의 최근 메시지. |
+| **읽지 않은 요약 가져오기** | 읽지 않은 메시지의 요약. |
 
-## Privacy
+## 개인정보
 
-> 🔒 **Privacy:** The **Send message** function lets an assistant send messages to your mesh on your behalf, and the read functions expose node, message, and metric data to it. Because all of them start enabled, the choice you make here is what to turn off rather than what to turn on. Each function has its own toggle, and **Allow AI access** turns all of them off at once.
+> 🔒 **개인정보:** **메시지 보내기** 기능은 도우미가 여러분을 대신해 메시에 메시지를 보내게 하며, 읽기 기능은 노드, 메시지, 측정 데이터를 도우미에게 보여 줍니다. 이 모든 기능이 처음부터 켜져 있으므로, 여기서 할 선택은 무엇을 켤지가 아니라 무엇을 끌지입니다. 기능마다 스위치가 따로 있으며, **AI 접근 허용**을 끄면 모든 기능이 한 번에 꺼집니다.
 
-## Related Topics
+## 관련 주제
 
-- [Messages & Channels](messages-and-channels) — sending messages directly in the app
-- [Nodes](nodes) — the node list the read functions draw from
-- [Node Metrics](node-metrics) — the telemetry behind Get mesh metrics
+- [메시지 & 채널](messages-and-channels) — 앱에서 메시지를 직접 보내기
+- [노드](nodes) — 읽기 기능이 사용하는 노드 목록
+- [노드 측정값](node-metrics) — 메시 측정값 가져오기의 바탕이 되는 텔레메트리

@@ -1,6 +1,6 @@
 ---
-title: Messages & Channels
-parent: User Guide
+title: 메시지 및 채널
+parent: 사용자 가이드
 nav_order: 3
 last_updated: 2026-12-22
 description: Send and receive messages, manage channels, configure encryption, search conversations, and use quick chat, reactions, and message actions.
@@ -11,302 +11,269 @@ aliases:
   - conversations
 ---
 
-# Messages & Channels
+# 메시지 및 채널
 
-MT_SW supports two communication modes: **channel broadcasts** and **direct messages**.
+MT_SW는 두 가지 통신 방식을 지원합니다: **채널 방송**과 **개인 메시지**.
 
 ## 채널
 
-Channels are shared communication groups. All nodes configured with the same channel key can read and send messages on that channel.
+채널은 공유된 통신 그룹입니다. 같은 채널 키를 설정한 모든 노드는 그 채널의 메시지를 읽고 보낼 수 있습니다.
 
-### Default Channel
+### 기본 채널
 
-Every MT_SW node comes with a default **LongFast** channel. It is encrypted with a well-known default key, so anyone running MT_SW on the same preset can read it.
+모든 메시 노드에는 기본 **LongFast** 채널이 있습니다. 잘 알려진 기본 키로 암호화되어 있어, 같은 프리셋을 쓰는 누구나 읽을 수 있습니다.
 
-### Channel Security
+### 채널 보안
 
-Each channel carries a lock icon that shows how well it is protected. Tap the icon to see the same explanation inside the app.
+각 채널에는 보호 수준을 보여 주는 자물쇠 아이콘이 있습니다. 아이콘을 누르면 앱 안에서 같은 설명을 볼 수 있습니다.
 
-| Icon                               | What it means                                                                                                                                         |
-| ---------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Green closed lock                  | The channel is securely encrypted, with either a 128-bit or a 256-bit AES key.                                                        |
-| Yellow open lock                   | The channel is not securely encrypted — it uses no key at all, or a well-known one-byte key — and it does not carry precise location. |
-| Red open lock                      | Not securely encrypted, and the channel carries precise location data.                                                                |
-| Red open lock with a warning badge | Not securely encrypted, carrying precise location data, and uplinking that data to the internet over MQTT.                            |
+| 아이콘 | 의미 |
+|--------|------|
+| 초록색 닫힌 자물쇠 | 채널이 128비트 또는 256비트 AES 키로 안전하게 암호화되어 있습니다. |
+| 노란색 열린 자물쇠 | 채널이 안전하게 암호화되어 있지 않습니다. 키를 전혀 쓰지 않거나, 잘 알려진 1바이트 키를 씁니다. 정밀 위치 정보도 실을 수 없습니다. |
+| 빨간색 열린 자물쇠 | 안전하게 암호화되어 있지 않으며, 채널이 정밀 위치 정보를 실습니다. |
+| 경고 표시가 있는 빨간색 열린 자물쇠 | 안전하게 암호화되어 있지 않고, 정밀 위치 정보를 싣고 있으며, 그 정보를 MQTT로 인터넷에 올립니다. |
 
-Key length alone does not change the icon: a 128-bit key and a 256-bit key both show the green lock.
+키 길이만으로는 아이콘이 바뀌지 않습니다. 128비트 키와 256비트 키는 모두 초록색 자물쇠로 표시됩니다.
 
-> 🔒 **Security:** Always configure a unique PSK for private communications. The default channel is intentionally open so new users can discover the mesh — but you should create a separate encrypted channel for anything sensitive.
+> 🔒 **보안:** 개인적인 통신에는 항상 고유한 PSK를 설정하세요. 기본 채널은 새 사용자가 메시를 쉽게 찾을 수 있도록 일부러 열려 있습니다. 민감한 내용은 암호화된 별도의 채널을 만드세요.
 
-### Adding a Channel
+### 채널 추가하기
 
-1. Connect to your node. The **Channels** row stays grayed out until the app has a connection — see [Connections](connections).
-2. Go to **Settings**, then tap **Channels** under **Configuration**.
-3. Tap the **+** button to add a channel. The editor opens on the new entry.
-4. Set the channel name and the **PSK**, and choose whether the channel uses MQTT uplink and downlink. Naming a new channel generates a fresh 256-bit key for you; the refresh icon beside **PSK** generates another one.
-5. Tap **Save** to close the editor. The change is still only on your phone.
-6. Tap **Send** at the bottom of the channel list to write the changes to the node. **Cancel**, or leaving the screen without tapping **Send**, throws them away.
-7. Optional: share the channels with the people who need access — see [Sharing and importing channels](#sharing-and-importing-channels).
+1. 노드에 연결하세요. 앱이 연결되기 전까지 **채널** 줄은 흐리게 표시됩니다. [연결](connections)을 참고하세요.
+2. **설정**으로 가서 **구성** 아래의 **채널**을 누르세요.
+3. **+** 버튼을 눌러 채널을 추가하세요. 편집기가 새 항목에서 열립니다.
+4. 채널 이름과 **PSK**를 정하고, 채널이 MQTT 업링크와 다운링크를 사용할지 고르세요. 새 채널에 이름을 붙이면 256비트 키가 자동으로 만들어집니다. **PSK** 옆의 새로고침 아이콘을 누르면 다른 키가 만들어집니다.
+5. **저장**을 눌러 편집기를 닫으세요. 변경 사항은 아직 휴대폰에만 있습니다.
+6. 채널 목록 아래의 **보내기**를 눌러 변경 사항을 노드에 쓰세요. **취소**를 누르거나 **보내기**를 누르지 않고 화면을 떠나면 변경 사항이 버려집니다.
+7. 선택 사항: 접근이 필요한 사람들과 채널을 공유하세요. [채널 공유 및 가져오기](#sharing-and-importing-channels)를 참고하세요.
 
-Tapping an existing channel opens the same editor, where you can change the name, the PSK, MQTT uplink and downlink, and position precision. On a channel that is not securely encrypted, **Precise location** is disabled and the precision slider stops at 15 bits. On firmware 2.7.13 or newer the editor also has **Mute on radio**, for your own node and over remote admin. It silences the channel's buzzer, LED and screen alerts on the radio, and its notifications in every app connected to it, except a critical alert or a message that mentions you. A message with a bell character still sets off the radio's bell alerts, if those are on. On the **Messages** tab such a channel shows the mute icon, and its **Mute notifications** dialog says it is muted on the radio. A shared channel code never carries a mute, and an import keeps the mutes the app last read from your node. Every edit on this screen — adding, editing, deleting, or dragging a channel into a new order — waits on **Send** the same way.
+기존 채널을 누르면 같은 편집기가 열립니다. 여기서 이름, PSK, MQTT 업링크와 다운링크, 위치 정밀도를 바꿀 수 있습니다. 안전하게 암호화되지 않은 채널에서는 **정밀 위치**를 쓸 수 없고, 정밀도 슬라이더는 15비트에서 멈춥니다. 펌웨어 2.7.13 이상에서는 편집기에 **기기에서 음소거**도 있습니다. 내 노드와 원격 관리에 적용됩니다. 이 설정은 기기에서 그 채널의 부저, LED, 화면 알림을 끄고, 그 채널에 연결된 모든 앱의 알림도 끕니다. 단, 중요 경고나 나를 언급한 메시지는 예외입니다. 벨 문자가 들어 있는 메시지는 기기의 벨 알림이 켜져 있으면 여전히 벨 알림을 울립니다. **메시지** 탭에서는 이런 채널에 음소거 아이콘이 표시되며, **알림 끄기** 창에는 기기에서 음소거되어 있다고 나옵니다. 공유한 채널 코드에는 음소거 설정이 포함되지 않으며, 가져오기를 해도 앱이 마지막으로 노드에서 읽은 음소거 설정은 유지됩니다. 이 화면에서 추가, 편집, 삭제, 또는 채널 순서를 끌어서 바꾸는 모든 변경은 똑같이 **보내기**를 눌러야 적용됩니다.
 
-### Sharing and importing channels
+### 채널 공유 및 가져오기
 
-On the **Channels** screen, tap **Share Channels** to show a QR code and a link for the channels on your node. On Android, sharing the link attaches the QR code as an image too. On desktop, **Save QR code** saves the code as a PNG, as it does in a browser that can't share text. Choose what the code does on the other person's node before you hand it out:
+**채널** 화면에서 **채널 공유**를 누르면 노드의 채널에 대한 QR 코드와 링크가 표시됩니다. Android에서는 링크를 공유할 때 QR 코드도 이미지로 함께 첨부됩니다. 데스크톱에서는 **QR 코드 저장**이 코드를 PNG로 저장합니다. 텍스트를 공유할 수 없는 브라우저에서도 같은 방식입니다. 다른 사람에게 주기 전에, 그 코드가 상대의 노드에서 무엇을 할지 고르세요:
 
-- **Replace** overwrites every channel on their node with yours and applies your LoRa settings.
-- **Add** keeps their channels and LoRa settings and appends yours.
+- **바꾸기**는 상대 노드의 모든 채널을 내 채널로 덮어쓰고, 내 LoRa 설정을 적용합니다.
+- **추가**는 상대의 채널과 LoRa 설정을 그대로 두고, 내 채널을 뒤에 덧붙입니다.
 
-On an Android phone with Bluetooth, **Print label** in that dialog prints the code as a channel label on a Niimbot D110 or B1 label printer, the same way a [contact prints as a name tag](nodes#printing-a-name-tag). The label names the first channel, its region and preset, and says whether scanning it adds channels or replaces them. A set of channels whose QR code would be too dense to scan from the label is not printed; share fewer channels to print one.
+Android 휴대폰에 블루투스가 있으면, 이 창의 **라벨 인쇄**는 Niimbot D110 또는 B1 라벨 프린터로 코드를 채널 라벨로 인쇄합니다. [연락처를 이름표로 인쇄하는 방식](nodes#printing-a-name-tag)과 같습니다. 라벨에는 첫 번째 채널, 그 지역과 프리셋이 적히고, 스캔하면 채널이 추가되는지 바뀌는지도 표시됩니다. 라벨에서 스캔하기에는 QR 코드가 너무 촘촘해지는 채널 묶음은 인쇄되지 않습니다. 인쇄하려면 공유할 채널 수를 줄이세요.
 
-To take in someone else's channels, use the import button on the same screen: **Scan Shared Channels QR Code**, **Input Shared Channels URL**, or, on a phone with NFC, **Scan Shared Channels NFC**. The **Import channels** dialog lists the incoming channels. A code made with **Replace** opens with **Replace** selected, a code made with **Add** offers only **Add**, and the **Replace** and **Add** control only picks the mode: nothing changes on your node until you tap **Replace channels** or **Add channels**. A channel that forwards messages to or from MQTT, or shares your location, says so on its row.
+다른 사람의 채널을 받으려면 같은 화면의 가져오기 버튼을 쓰세요: **공유 채널 QR 코드 스캔**, **공유 채널 URL 입력**, 또는 NFC가 있는 휴대폰에서는 **공유 채널 NFC 스캔**. **채널 가져오기** 창에 들어오는 채널 목록이 나타납니다. **바꾸기**로 만든 코드는 **바꾸기**가 선택된 상태로 열리고, **추가**로 만든 코드는 **추가**만 제공합니다. **바꾸기**와 **추가** 조절은 방식만 고르며, **채널 바꾸기** 또는 **채널 추가**를 누르기 전까지 노드에서는 아무것도 바뀌지 않습니다. MQTT로 메시지를 전달하거나 MQTT로 메시지를 받거나 위치를 공유하는 채널에는 그 줄에 표시가 나타납니다.
 
-- **Replace** removes the channels on your node, then lists every LoRa setting that will change. Changes to sending and receiving, such as turning transmit off, come first in their own group.
-- **Add** keeps your node's channels and LoRa settings, lets you select the incoming channels you want, and shows how many channel slots are in use. If the selection doesn't fit, a line says how many new channels to uncheck. Only when your node is full can you uncheck a channel already on it to make room, and a red line then says how many of your channels will be removed. An incoming channel with the same name as one of yours but a different key is marked on its row.
+- **바꾸기**는 노드의 채널을 제거한 뒤, 바뀔 모든 LoRa 설정을 나열합니다. 송신을 끄는 것처럼 송수신과 관련된 변경은 맨 앞에 따로 묶여 나옵니다.
+- **추가**는 노드의 채널과 LoRa 설정을 그대로 두고, 들어오는 채널 중 원하는 것을 고르게 하며, 사용 중인 채널 자리 수를 보여 줍니다. 선택한 항목이 들어가지 않으면, 몇 개의 새 채널을 체크 해제해야 하는지 한 줄로 알려 줍니다. 노드가 꽉 찼을 때만 이미 있는 채널의 체크를 해제해 자리를 만들 수 있으며, 그러면 빨간 줄에 내 채널 중 몇 개가 제거되는지 나타납니다. 내 채널과 이름은 같지만 키가 다른 들어오는 채널은 그 줄에 표시됩니다.
 
-The title and the **Cancel** and confirm buttons stay in view while the list scrolls. If the import fails, for example because the node disconnected, a message says so with a **Retry** button. Until the app has read your node's channels, the dialog says so and neither confirm button can be tapped.
+제목과 **취소** 및 확인 버튼은 목록을 스크롤해도 계속 보입니다. 노드 연결이 끊기는 등의 이유로 가져오기가 실패하면, 메시지가 이를 알리고 **다시 시도** 버튼을 보여 줍니다. 앱이 노드의 채널을 읽기 전까지는 창이 그 사실을 알리고, 두 확인 버튼 모두 눌리지 않습니다.
 
-A channel link shared into MT_SW from another app, on its own, opens the same **Import channels** dialog. Any other shared text opens as a message to send.
+다른 앱에서 MT_SW로 공유된 채널 링크만 단독으로 들어오면, 같은 **채널 가져오기** 창이 열립니다. 그 밖의 공유 텍스트는 보낼 메시지로 열립니다.
 
-### Archived Channels
+### 보관된 채널
 
-A conversation belongs to the channel it was held on, not to the slot that channel occupied. When a channel leaves your node — you scan a different channel QR, replace a channel's key, or switch the modem preset — its conversation is **archived** rather than deleted or merged into whatever takes the slot.
+대화는 채널 자리가 아니라, 그 대화가 이루어진 채널에 속합니다. 채널이 노드에서 빠지면(다른 채널의 QR을 스캔하거나, 채널 키를 바꾸거나, 모뎀 프리셋을 바꾸는 경우), 그 채널의 대화는 삭제되거나 그 자리를 차지한 다른 것과 합쳐지지 않고 **보관**됩니다.
 
-An archived conversation:
+보관된 대화는 다음과 같습니다:
 
-- stays in the **Channels** list under the name the channel had, below the channels on your node, marked with a history icon;
-- keeps its full message history, searchable as usual;
-- is read-only — you cannot send, reply, or react, because the channel is no longer on the node to send on, and it is not offered as a share target;
-- comes back automatically if you re-add that exact channel, taking its messages back to the live slot.
+- 기록 아이콘이 붙은 채로, 노드의 채널 아래에 있는 **채널** 목록에 그 채널이 가졌던 이름으로 남아 있습니다.
+- 전체 메시지 기록을 유지하며, 평소처럼 검색할 수 있습니다.
+- 읽기 전용입니다. 채널이 더 이상 노드에 없어 보낼 수 없으므로 보내기, 답장, 반응이 불가능하며, 공유 대상으로도 제공되지 않습니다.
+- 정확히 같은 채널을 다시 추가하면 자동으로 되돌아와, 메시지도 살아 있는 자리로 돌아갑니다.
 
-Changing the modem preset archives the channel too: the preset is part of a default channel's identity, so **LongFast** and **MediumFast** are different channels even though neither the name nor the key changed. Changing only the region does not archive anything.
+모뎀 프리셋을 바꾸면 채널도 보관됩니다. 프리셋은 기본 채널의 정체성에 속하므로, 이름과 키가 같아도 **LongFast**와 **MediumFast**는 서로 다른 채널입니다. 지역만 바꾸면 아무것도 보관되지 않습니다.
 
-To remove an archived conversation for good, swipe it left in the conversation list, or touch & hold it and delete it from the action bar.
+보관된 대화를 완전히 지우려면, 대화 목록에서 왼쪽으로 밀거나, 길게 누른 뒤 작업 막대에서 삭제하세요.
 
-## Direct Messages
+## 개인 메시지
 
-Direct messages (DMs) go to one specific node. When both nodes hold each other's public keys, your node encrypts the message to the other node's public key, so no one else on the mesh can read it — not even nodes that share your channel. A licensed (Ham) node never encrypts: its direct messages go out unencrypted, readable by anyone in range, and only a licensed node accepts them.
+개인 메시지(DM)는 특정 노드 하나에게 갑니다. 두 노드가 서로의 공개 키를 가지고 있으면, 내 노드는 메시지를 상대 노드의 공개 키로 암호화하므로, 채널을 공유하는 노드를 포함해 메시에 있는 누구도 읽을 수 없습니다. 무선 면허가 있는 노드(Ham)는 암호화를 하지 않습니다. 그 노드의 개인 메시지는 암호화 없이 나가므로, 범위 안의 누구나 읽을 수 있으며, 면허 노드만 그것을 받습니다.
 
-Unless your node is licensed, it must already hold the other node's public key before it can send a DM. Keys travel inside node info, which nodes broadcast periodically, so the key usually arrives on its own once you have heard from that node. Until it does, a node that has its own key pair — the default — refuses the send rather than falling back to channel encryption, and the message shows **Recipient key unavailable**.
+면허 노드가 아니라면, 개인 메시지를 보내기 전에 상대 노드의 공개 키를 이미 가지고 있어야 합니다. 키는 노드 정보에 실려 전달되며, 노드는 이를 주기적으로 방송하므로, 그 노드에게서 한 번이라도 신호를 받으면 보통 키가 저절로 도착합니다. 그때까지 자체 키 쌍을 가진 노드(기본값)는 채널 암호화로 되돌아가는 대신 전송을 거부하며, 메시지에는 **수신자 키 없음**이 표시됩니다.
 
-A public-key conversation carries an encryption icon in its top bar. A green closed lock means the direct message is protected by public-key encryption; a red crossed-out key means the node's public key changed and no longer matches the one your node stored. Tap the icon for the details. This icon describes the conversation's encryption, so it keeps the locks at every firmware version rather than showing the signed or verified badges from the node list. A reply that arrives encrypted with a channel key instead of public-key encryption stays in the same conversation and carries a yellow open lock beside its signal details; anyone with that channel key can read it. Long-press the message for the details.
+공개 키 대화에는 상단 막대에 암호화 아이콘이 있습니다. 초록색 닫힌 자물쇠는 개인 메시지가 공개 키 암호화로 보호된다는 뜻입니다. 빨간색 사선 표시된 키는 노드의 공개 키가 바뀌어서, 내 노드가 저장한 키와 더 이상 맞지 않는다는 뜻입니다. 자세한 내용은 아이콘을 누르세요. 이 아이콘은 대화의 암호화 상태를 나타내므로, 노드 목록의 서명 또는 검증 배지 대신 모든 펌웨어 버전에서 자물쇠를 보여 줍니다. 공개 키 암호화가 아닌 채널 키로 암호화되어 도착한 답장은 같은 대화에 남으며, 신호 정보 옆에 노란색 열린 자물쇠가 붙습니다. 그 채널 키를 가진 누구나 읽을 수 있습니다. 자세한 내용은 메시지를 길게 누르세요.
 
-### Sending a Direct Message
+### 개인 메시지 보내기
 
-1. Open the **Messages** tab and select a conversation, or touch & hold a node in the node list and choose **Message**.
-2. Type your message and tap **Send**.
+1. **메시지** 탭을 열고 대화를 고르거나, 노드 목록에서 노드를 길게 누른 뒤 **메시지**를 고르세요.
+2. 메시지를 입력하고 **보내기**를 누르세요.
 
-On a hardware keyboard, Enter sends the message and Shift+Enter starts a new line. The on-screen keyboard's Enter key always starts a new line.
+실제 키보드에서는 Enter가 메시지를 보내고, Shift+Enter가 줄을 바꿉니다. 화면 키보드의 Enter 키는 항상 줄을 바꿉니다.
 
-### Managing the Conversation List
+### 대화 목록 관리
 
-The **Messages** tab lists your conversations. Each row shows what you need at a glance, and you
-can act on it directly:
+**메시지** 탭에는 대화 목록이 있습니다. 각 줄은 한눈에 필요한 정보를 보여 주며, 바로 조작할 수 있습니다:
 
-- **Unsent drafts survive.** Type into a conversation and leave without sending, and the text is
-  still there when you come back. The row shows it as `Draft: …` in place of the last message —
-  an unsent draft is the thing the row is waiting on _you_ for.
-- **Unread badge.** A count sits on the row until you open the conversation.
-- **Swipe right to mute** (swipe again to unmute) and **swipe left to delete**. A swipe mutes
-  until you unmute. Deleting asks first; muting shows a snackbar with **Undo**. These mutes are
-  the phone's own; a channel muted on the radio stays muted until you turn off **Mute on radio** in
-  the [channel editor](#adding-a-channel).
-- **Touch & hold to select** one or more conversations, then use the action bar to **Pin**,
-  **Mark unread**, mute or delete them together. The action bar's mute opens **Mute notifications**,
-  where you choose **8 hours**, **1 week**, or **Always**, or **Unmute**. When every selected conversation is already
-  pinned, **Pin** becomes **Unpin**. Pinned conversations carry a pin marker and rise to the top
-  of **their own section**.
-- **The list is split into Channels and Direct Messages**, each with a collapsible header and each
-  sorted independently — so a pinned direct message rises within its own section, not above the
-  Channels one.
+- **보내지 않은 초안은 남습니다.** 대화에 글을 쓰고 보내지 않은 채 떠나도, 돌아오면 글이 그대로 있습니다. 줄에는 마지막 메시지 대신 `Draft: …`로 표시됩니다. 보내지 않은 초안은 줄이 *여러분*을 기다리고 있는 것입니다.
+- **읽지 않음 배지.** 대화를 열 때까지 줄에 개수가 표시됩니다.
+- **오른쪽으로 밀어 음소거**(다시 밀면 음소거 해제)와 **왼쪽으로 밀어 삭제**. 밀어서 한 음소거는 해제할 때까지 유지됩니다. 삭제하면 먼저 확인을 묻고, 음소거하면 **실행 취소** 알림이 나타납니다. 이 음소거는 휴대폰의 설정입니다. 기기에서 음소거된 채널은 [채널 편집기](#adding-a-channel)에서 **기기에서 음소거**를 끌 때까지 음소거 상태로 남습니다.
+- **길게 눌러 선택**하면 하나 이상의 대화를 고를 수 있고, 작업 막대에서 **고정**, **읽지 않음으로 표시**, 음소거, 또는 삭제를 한꺼번에 할 수 있습니다. 작업 막대의 음소거는 **알림 끄기** 창을 열며, 거기서 **8시간**, **1주**, **항상**을 고르거나 **음소거 해제**를 누를 수 있습니다. 선택한 대화가 모두 이미 고정되어 있으면 **고정**은 **고정 해제**로 바뀝니다. 고정된 대화에는 고정 표시가 붙으며, **그 섹션 안에서** 맨 위로 올라갑니다.
+- **목록 맨 위의 (i) 아이콘**을 누르면 짧은 안내가 열립니다. 누르기, 길게 누르기, 밀기가 무엇을 하는지, 음소거 방법, 그리고 전달 표시의 뜻을 설명합니다.
+- **음소거 길이는 어디서나 같습니다:** 1시간, 24시간, 2일, 1주, 2주, 1개월 또는 항상(개인 채팅, 채널, 채널에 있는 기기). 이전의 8시간 음소거는 만료될 때까지 계속 작동합니다. 음소거된 메시지도 계속 저장되며, 알림과 소리만 꺼집니다.
+- **목록은 채널과 개인 메시지로 나뉘며**, 각각 접을 수 있는 머리글이 있고 각자 따로 정렬됩니다. 그래서 고정된 개인 메시지는 채널 섹션 위가 아니라 자기 섹션 안에서만 올라갑니다.
 
-### Conversation Bubbles
+### 대화 말풍선
 
-On Android 11 and later, a message notification can be opened as a floating **bubble** that
-stays on top of whatever else you are doing. Tap the bubble icon on the notification to promote
-a conversation; Android remembers the choice per conversation, and the system Bubbles settings
-control whether they are offered at all.
+Android 11 이상에서는 메시지 알림을 **말풍선**으로 열 수 있으며, 말풍선은 다른 작업 위에 떠 있습니다. 알림의 말풍선 아이콘을 누르면 대화가 말풍선이 됩니다. Android는 대화마다 선택을 기억하며, 시스템의 말풍선 설정이 말풍선을 제안할지 여부를 정합니다.
 
-### Message States
+### 메시지 상태
 
-A status label appears under **your own** outgoing messages only (incoming messages from others show no status label):
+상태 표시는 **내가** 보낸 메시지 아래에만 나타납니다. 다른 사람이 보낸 메시지에는 상태 표시가 없습니다:
 
-| State                                                      | Meaning                                                                                                                                                                                                                                  |
-| ---------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Sending... | Queued or already handed to your node, not yet resolved either way. Both stages share this text, but the icon and color change as it progresses — a yellow upload cloud while queued, a blue arrow once your node has it |
-| Delivered to recipient                                     | An acknowledgment came back for a direct message                                                                                                                                                                                         |
-| Delivered to recipient · proven                            | The strongest confirmation. The acknowledgment carried a proof that only the recipient could have produced. Needs firmware 2.8.1 or newer                                |
-| Delivery proof failed                                      | Something acknowledged the message without the key only the recipient holds, so the acknowledgment doesn't show that the recipient received it                                                                                           |
-| Delivered to mesh                                          | For a channel broadcast, the message reached the mesh (broadcasts have no per-recipient ack)                                                                                                                          |
-| Relayed, not confirmed by recipient                        | For a direct message, shown in a warning color — the message was relayed but no acknowledgment has come back yet                                                                                                                         |
-| Routing via SF++ chain…                                    | Being routed/buffered by the Store & Forward Plus Plus chain                                                                                                                                                         |
-| Confirmed on SF++ chain                                    | Confirmed delivered via the SF++ chain                                                                                                                                                                                                   |
-| Error                                                      | Delivery failed — tap the status for the specific reason (see [Delivery Errors](#delivery-errors))                                                                                                                    |
+| 상태 | 의미 |
+|------|------|
+| 보내는 중... | 대기 중이거나 이미 노드에 넘겨졌지만, 아직 성공이나 실패가 확정되지 않음. 두 단계 모두 같은 글을 쓰지만, 진행에 따라 아이콘과 색이 바뀝니다. 대기 중에는 노란색 업로드 구름, 노드가 받으면 파란색 화살표 |
+| 수신자에게 전달됨 | 개인 메시지에 대한 확인 응답이 돌아왔음 |
+| 수신자에게 전달됨 · 증명됨 | 가장 강한 확인입니다. 확인 응답에 수신자만 만들 수 있는 증명이 들어 있었음. 펌웨어 2.8.1 이상 필요 |
+| 전달 증명 실패 | 수신자만 가진 키 없이 메시지가 확인 응답되었으므로, 이 응답은 수신자가 받았다는 증거가 아님 |
+| 메시에 전달됨 | 채널 방송의 경우 메시가 메시지를 받았음(방송에는 수신자별 확인 응답이 없음) |
+| 중계됨, 수신자 확인 없음 | 개인 메시지의 경우 경고 색으로 표시됨. 메시지는 중계되었지만 아직 확인 응답이 돌아오지 않음 |
+| SF++ 체인으로 라우팅 중… | Store & Forward Plus Plus 체인이 경로를 정하거나 임시 보관 중 |
+| SF++ 체인에서 확인됨 | SF++ 체인을 통해 전달이 확인됨 |
+| 오류 | 전달 실패. 구체적인 이유는 상태를 누르면 볼 수 있음([전달 오류](#delivery-errors) 참고) |
 
-Tap the status under any message you sent to open its delivery details. For a failed message, or a direct message marked **Relayed, not confirmed by recipient**, choose **Resend** to send it again. The message keeps its place in the conversation and its status starts over. **Resend** isn't offered for **Channel/key mismatch** or **Message is too large to send**, which a second attempt can't fix, or in an archived conversation.
+보낸 메시지 아래의 상태를 누르면 전달 정보가 열립니다. 실패한 메시지나, **중계됨, 수신자 확인 없음**으로 표시된 개인 메시지는 **다시 보내기**를 골라 다시 보낼 수 있습니다. 메시지는 대화에서 원래 자리를 유지하며, 상태는 처음부터 다시 시작합니다. **채널/키 불일치**나 **메시지가 너무 커서 보낼 수 없음**은 다시 보내도 해결되지 않으므로 **다시 보내기**가 제공되지 않으며, 보관된 대화에서도 제공되지 않습니다.
 
-The same dialog names the relaying node: for a channel message the node that relayed it, and for a direct message the node that relayed the acknowledgment back, such as **Ack relayed by Ridge (0x5A)**. A packet carries only the last byte of the relay's node ID, so the name is the app's best match among the nodes it knows and can be wrong. No line appears when no relay was recorded, when the acknowledgment came straight back from the recipient, or when your node got it over MQTT. An acknowledgment that crossed an MQTT bridge and then reached your node over LoRa names its last LoRa relay, if your node runs firmware 2.7.5 or later.
+같은 창에는 중계한 노드도 표시됩니다. 채널 메시지는 그것을 중계한 노드, 개인 메시지는 확인 응답을 되돌려 중계한 노드가 표시되며, 예를 들어 **Ridge (0x5A)가 확인 응답을 중계함**처럼 나타납니다. 패킷에는 중계 노드 ID의 마지막 바이트만 실리므로, 이름은 앱이 아는 노드 중에서 가장 가까운 것을 고른 것이며 틀릴 수 있습니다. 중계 기록이 없거나, 확인 응답이 수신자에게서 바로 돌아왔거나, 노드가 MQTT로 받았다면 그 줄은 나타나지 않습니다. MQTT 다리를 건넌 뒤 LoRa로 내 노드에 도착한 확인 응답은, 노드가 펌웨어 2.7.5 이상을 쓰면 마지막 LoRa 중계 노드를 표시합니다.
 
-### Delivery Errors
+### 전달 오류
 
-When a message fails to deliver, the error indicator shows what went wrong:
+메시지가 전달되지 않으면 오류 표시가 무엇이 잘못되었는지 보여 줍니다:
 
-| Error                            | Meaning                                                                                                                                                                                                                                                                                                                                   | What to Do                                                                                                                            |
-| -------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| 루트 없음                            | No path exists to the destination node                                                                                                                                                                                                                                                                                                    | The recipient may be offline or out of mesh range. Try later or move closer.                          |
-| No radio interface               | No radio interface available to send                                                                                                                                                                                                                                                                                                      | Check that your node is connected and available.                                                                      |
-| Failed to deliver to mesh        | Retries exhausted. The same label covers three underlying causes — a relay refusing (NAK), a plain timeout, and running out of retransmits. A message a relay already acknowledged keeps **Delivered to mesh** or **Relayed, not confirmed by recipient** when its retransmits run out | Move closer, improve signal, or wait for conditions to improve. Tap the error for the specific cause. |
-| Rate limited                     | The mesh is throttling you for sending too fast                                                                                                                                                                                                                                                                                           | Wait before sending again.                                                                                            |
-| Not authorized                   | The destination refused the request                                                                                                                                                                                                                                                                                                       | Check you have the right channel and keys for that node.                                                              |
-| Recipient needs your key         | Direct-message encryption could not complete because the other node does not have your public key yet                                                                                                                                                                                                                                     | Exchange node info — the key travels with it. Common on a first DM to a new contact.                  |
-| Recipient key unavailable        | You do not have the recipient's public key                                                                                                                                                                                                                                                                                                | Wait for their node info to arrive, or ask them to broadcast it.                                                      |
-| Could not send encrypted message | Encryption failed for this direct message                                                                                                                                                                                                                                                                                                 | Verify both nodes have exchanged keys and are on compatible firmware.                                                 |
-| Admin session expired            | A remote-admin session timed out                                                                                                                                                                                                                                                                                                          | Reopen the remote node's settings to start a new session.                                                             |
-| Admin key not authorized         | The target node does not accept your admin key                                                                                                                                                                                                                                                                                            | Verify the admin key matches on both nodes.                                                                           |
-| Channel/key mismatch             | Destination channel/key does not match                                                                                                                                                                                                                                                                                                    | Verify both nodes share the same channel and PSK.                                                                     |
-| Message is too large to send     | Message exceeds maximum payload size                                                                                                                                                                                                                                                                                                      | Shorten the message and try again.                                                                                    |
-| No app response                  | App or plugin did not respond to the request                                                                                                                                                                                                                                                                                              | Retry or check the destination app or module state.                                                                   |
-| Duty cycle limit                 | Regional airtime limit reached                                                                                                                                                                                                                                                                                                            | Wait for the duty cycle window to reset.                                                                              |
-| Invalid request                  | Malformed or invalid request                                                                                                                                                                                                                                                                                                              | Retry after updating or restarting the app if this persists.                                                          |
+| 오류 | 의미 | 할 일 |
+|------|------|-------|
+| 경로 없음 | 목적지 노드까지 가는 길이 없음 | 수신자가 꺼져 있거나 메시 범위 밖일 수 있습니다. 나중에 다시 시도하거나 더 가까이 가세요. |
+| 무선 인터페이스 없음 | 보낼 수 있는 무선 인터페이스가 없음 | 노드가 연결되어 있고 사용 가능한지 확인하세요. |
+| 메시로 전달 실패 | 재시도 횟수를 모두 씀. 같은 표시가 세 가지 원인을 함께 가리킵니다. 중계가 거부함(NAK), 단순 시간 초과, 재전송 횟수 소진. 중계가 이미 확인 응답한 메시지는 재전송 횟수가 다 되어도 **메시에 전달됨** 또는 **중계됨, 수신자 확인 없음**을 유지합니다 | 더 가까이 가거나, 신호를 개선하거나, 상황이 나아질 때까지 기다리세요. 오류를 누르면 구체적인 원인을 볼 수 있습니다. |
+| 속도 제한 | 너무 빨리 보내서 메시가 속도를 제한함 | 다시 보내기 전에 기다리세요. |
+| 권한 없음 | 목적지가 요청을 거부함 | 그 노드에 맞는 채널과 키를 가지고 있는지 확인하세요. |
+| 수신자에게 내 키가 필요함 | 상대 노드가 아직 내 공개 키를 가지고 있지 않아 개인 메시지 암호화를 완료할 수 없음 | 노드 정보를 교환하세요. 키가 그 정보에 실려 전달됩니다. 새 연락처에게 처음 개인 메시지를 보낼 때 흔합니다. |
+| 수신자 키 없음 | 수신자의 공개 키가 없음 | 그 노드 정보가 도착할 때까지 기다리거나, 상대에게 방송해 달라고 요청하세요. |
+| 암호화된 메시지를 보낼 수 없음 | 이 개인 메시지의 암호화에 실패함 | 두 노드가 키를 교환했고 호환되는 펌웨어인지 확인하세요. |
+| 관리 세션 만료 | 원격 관리 세션의 시간이 지남 | 원격 노드의 설정을 다시 열어 새 세션을 시작하세요. |
+| 관리 키 권한 없음 | 대상 노드가 내 관리 키를 받아들이지 않음 | 두 노드의 관리 키가 같은지 확인하세요. |
+| 채널/키 불일치 | 목적지의 채널이나 키가 맞지 않음 | 두 노드가 같은 채널과 PSK를 쓰는지 확인하세요. |
+| 메시지가 너무 커서 보낼 수 없음 | 메시지가 최대 데이터 크기를 넘음 | 메시지를 줄여서 다시 보내세요. |
+| 앱 응답 없음 | 앱이나 플러그인이 요청에 응답하지 않음 | 다시 시도하거나 목적지 앱이나 모듈의 상태를 확인하세요. |
+| 듀티 사이클 제한 | 지역의 전송 시간 제한에 도달함 | 듀티 사이클 구간이 초기화될 때까지 기다리세요. |
+| 잘못된 요청 | 형식이 잘못되었거나 올바르지 않은 요청 | 문제가 계속되면 앱을 업데이트하거나 다시 시작한 뒤 다시 시도하세요. |
 
-> 💡 **Tip:** Most delivery errors resolve themselves. If a node is intermittently reachable, the mesh will retry. For persistent **No route** errors, check that intermediate Router nodes are online.
+> 💡 **팁:** 대부분의 전달 오류는 저절로 해결됩니다. 노드에 가끔만 닿는다면 메시가 다시 시도합니다. 계속 **경로 없음** 오류가 나면, 중간의 라우터 노드들이 켜져 있는지 확인하세요.
 
-## Message Features
+## 메시지 기능
 
-### Quick Chat
+### 빠른 채팅
 
-Pre-configured messages for rapid communication, useful when typing is impractical (gloves, small screen, urgent):
+입력하기 어려울 때(장갑을 끼거나, 화면이 작거나, 급할 때) 쓰는 미리 설정된 메시지입니다:
 
-- The quick chat row is hidden until you turn it on. Open a conversation, tap the overflow menu in the top bar, then tap **Show quick chat menu**. **Hide quick chat menu** puts the row away again.
-- The row carries one built-in entry, the 🔔 alert bell. It appends an alert message that includes a bell character, which clients that support it flag as an alert. Every other button on the row is one you created.
-- Add, edit, reorder, and delete your own entries from the same overflow menu — tap **Quick chat options**.
+- 빠른 채팅 줄은 켜기 전까지 숨겨져 있습니다. 대화를 열고, 맨 위 막대의 더보기 메뉴를 누른 뒤 **빠른 채팅 메뉴 표시**를 누르세요. **빠른 채팅 메뉴 숨기기**를 누르면 줄이 다시 들어갑니다.
+- 이 줄에는 기본 항목이 하나 있습니다. 🔔 경고 벨입니다. 벨 문자가 포함된 경고 메시지를 추가하며, 이를 지원하는 앱은 경고로 표시합니다. 줄의 나머지 버튼은 모두 여러분이 만든 것입니다.
+- 같은 더보기 메뉴에서 **빠른 채팅 옵션**을 눌러 내 항목을 추가하고, 편집하고, 순서를 바꾸고, 삭제할 수 있습니다.
 
-![Quick chat option](../../assets/screenshots/messages_quick_chat.png)
+![빠른 채팅 옵션](../../assets/screenshots/messages_quick_chat.png)
 
-Each quick chat entry has a **Name** — the button label, capped at five characters, forced to uppercase, and filled in for you from the message text — and the **Message** it carries. A switch decides what tapping the button does. A new entry starts on **Instantly send**, so a tap sends the message straight away; turn the switch off and the label changes to **Append to message**, which puts the text in the input field for you to edit first.
+각 빠른 채팅 항목에는 **이름**이 있습니다. 이름은 버튼에 표시되는 글자로, 다섯 글자까지이며 항상 대문자로 바뀌고, 메시지 내용에서 자동으로 채워집니다. 그리고 버튼이 보내는 **메시지**가 있습니다. 스위치가 버튼을 누르면 무엇을 할지 정합니다. 새 항목은 **바로 보내기**로 시작하므로 누르면 메시지가 곧바로 전송됩니다. 스위치를 끄면 라벨이 **메시지에 추가**로 바뀌며, 그 글이 입력란에 들어가 보내기 전에 고칠 수 있습니다.
 
-![New quick chat dialog with name, message, and instantly-send toggle](../../assets/screenshots/messages_edit_quick_chat.png)
+![이름, 메시지, 바로 보내기 스위치가 있는 새 빠른 채팅 창](../../assets/screenshots/messages_edit_quick_chat.png)
 
-### Searching Messages
+### 메시지 검색
 
-Search covers the full history of any conversation, from the chat screen:
+검색은 채팅 화면에서 어떤 대화의 전체 기록에도 쓸 수 있습니다:
 
-1. Open a conversation (a channel or a direct message).
-2. Tap the **search icon** in the top bar.
-3. Type into the **Search messages…** field. The search runs as you type, across all stored messages in that conversation.
-4. Use the **N / M** result counter and the **previous / next arrows** to jump between matches, which are highlighted in the conversation.
+1. 대화(채널 또는 개인 메시지)를 여세요.
+2. 맨 위 막대의 **검색 아이콘**을 누르세요.
+3. **메시지 검색…** 칸에 입력하세요. 검색은 입력하는 동안 그 대화에 저장된 모든 메시지를 대상으로 실행됩니다.
+4. **N / M** 결과 개수와 **이전/다음 화살표**를 사용해 일치하는 곳으로 이동하세요. 일치 항목은 대화에서 강조 표시됩니다.
 
-![Message search bar with result counter and previous/next arrows](../../assets/screenshots/messages_search_bar.png)
+![결과 개수와 이전/다음 화살표가 있는 메시지 검색 막대](../../assets/screenshots/messages_search_bar.png)
 
-Search stays within the conversation you opened it from and doesn't reach other channels or contacts. It matches the messages stored on your phone, so it works offline.
+검색은 검색을 시작한 대화 안에서만 이루어지며, 다른 채널이나 연락처에는 닿지 않습니다. 검색은 휴대폰에 저장된 메시지를 대상으로 하므로, 오프라인에서도 작동합니다.
 
-### Message filter
+### 메시지 필터
 
-The conversation's overflow menu also reaches the message filter, which hides messages containing words you list. **Message Filter** opens its settings, **Show N filtered** reveals what it hid in this conversation, and **Disable filter here** turns it off for this conversation alone. See [Settings — Modules & Admin](settings-module-admin) for the word list.
+대화의 더보기 메뉴에서는 메시지 필터도 열 수 있습니다. 이 필터는 여러분이 적은 단어가 들어 있는 메시지를 숨깁니다. **메시지 필터**는 그 설정을 열고, **필터된 N개 표시**는 이 대화에서 숨긴 메시지를 보여 주며, **이 대화에서 필터 끄기**는 이 대화에서만 필터를 끕니다. 단어 목록은 [설정 — 모듈 및 관리자](settings-module-admin)를 참고하세요.
 
-### Message Bubbles
+### 메시지 말풍선
 
-Messages appear as chat bubbles — sent messages on the right, received messages on the left. Each bubble shows the sender, timestamp, and delivery status. Messages with replies include a quoted preview of the original message above the response.
+메시지는 채팅 말풍선으로 나타납니다. 내가 보낸 메시지는 오른쪽에, 받은 메시지는 왼쪽에 놓입니다. 각 말풍선에는 보낸 사람, 시각, 전달 상태가 표시됩니다. 답장이 있는 메시지에는 답장 위에 원래 메시지를 인용한 미리보기가 붙습니다.
 
-### Text Formatting
+### 글자 꾸미기
 
-Messages support lightweight inline **Markdown**. Received messages render the styling with the syntax characters removed:
+메시지는 간단한 인라인 **마크다운**을 지원합니다. 받은 메시지는 꾸밈 서식을 보여 주며, 서식을 나타내는 기호는 지워집니다:
 
-| 타입            | Syntax                         | Renders as           |
-| ------------- | ------------------------------ | -------------------- |
-| Bold          | `**bold**`                     | **bold**             |
-| Italic        | `*italic*`                     | _italic_             |
-| Strikethrough | `~~strike~~`                   | ~~strike~~           |
-| Inline code   | `` `code` ``                   | monospace `code`     |
-| Link          | `[label](https://example.com)` | a tappable **label** |
+| 종류 | 입력 방식 | 표시 결과 |
+|------|----------|----------|
+| 굵게 | `**굵게**` | **굵게** |
+| 기울임 | `*기울임*` | *기울임* |
+| 취소선 | `~~취소선~~` | ~~취소선~~ |
+| 인라인 코드 | `` `코드` `` | 고정폭 `코드` |
+| 링크 | `[이름](https://example.com)` | 누를 수 있는 **이름** |
 
-When composing, focus the message field and type at least three characters to reveal a **formatting toolbar** below the input. Select text and tap a style to wrap it (tap again to remove it); with no selection, a style inserts an empty pair with the cursor between the markers. The link button opens a dialog to enter a URL. As you type, the field shows the styled text, but the message you send still contains the Markdown characters.
+글을 쓸 때 메시지 입력란을 누르고 최소 세 글자를 입력하면, 입력란 아래에 **서식 도구 모음**이 나타납니다. 글을 선택한 뒤 서식을 누르면 감싸지며, 다시 누르면 해제됩니다. 선택한 글이 없으면 서식은 빈 쌍을 넣고 커서를 그 사이에 둡니다. 링크 버튼은 주소를 입력하는 창을 엽니다. 입력하는 동안 입력란에는 꾸며진 글이 보이지만, 보내는 메시지에는 마크다운 기호가 그대로 들어 있습니다.
 
-Formatting is carried as literal characters on the mesh, the same bytes the Apple client sends. Clients that don't support Markdown (older apps, plain firmware clients) show the raw `**`/`~~` characters. URLs, email addresses, and phone numbers are auto-linked whether or not you use Markdown.
+서식은 메시에서 글자 그대로 전달되며, Apple 앱이 보내는 것과 같은 바이트입니다. 마크다운을 지원하지 않는 클라이언트(구버전 앱, 기본 펌웨어 클라이언트)는 `**`와 `~~` 기호를 그대로 보여 줍니다. 주소, 이메일, 전화번호는 마크다운을 쓰든 안 쓰든 자동으로 링크됩니다.
 
-### Mentions
+### 언급
 
-Type `@` while composing to mention a node — a picker suggests matching contacts as you type. In a received message, a mention appears as a highlighted chip showing the node's name; tap it to jump straight to that node's detail page.
+메시지를 쓸 때 `@`를 입력하면 노드를 언급할 수 있습니다. 입력하는 동안 일치하는 연락처를 선택 목록으로 보여 줍니다. 받은 메시지에서 언급은 노드 이름이 표시된 강조 칩으로 나타나며, 누르면 그 노드의 상세 페이지로 바로 이동합니다.
 
-### Reactions
+### 반응
 
-React to messages with emoji:
+메시지에 이모지로 반응할 수 있습니다:
+- 메시지를 **길게 누르거나** 두 번 누르면 말풍선 위에 빠른 반응 막대가 열립니다. 막대를 열어도 아무것도 보내지 않습니다.
+- 막대는 왼쪽부터 **더 많은 메시지 작업**(점 세 개), **더 많은 반응**(추가), 그리고 가장 많이 쓴 이모지 순서입니다. 가장 많이 쓴 이모지가 추가 버튼 바로 옆에 있습니다.
+- 막대의 이모지를 누르면 보냅니다. **더 많은 반응**을 누르면 전체 선택 창이 열리며, 막대 밖을 누르면 보내지 않고 닫힙니다. 반응도 실제 메시 패킷이므로, 이모지를 골라야만 전송됩니다.
+- 반응은 메시지 말풍선 아래에 나타납니다.
+- 같은 메시지에 여러 사람이 반응할 수 있습니다.
+- 내 메시지나 다른 사람의 메시지에 반응할 수 있습니다.
+- 반응 배지를 누르면 누가 반응했는지 볼 수 있습니다. 받은 반응은 그것을 중계한 노드의 이름을 보여 주며, 내 반응의 전달 정보는 내가 보낸 메시지와 같은 방식으로 중계 노드를 보여 줍니다.
 
-- **Touch & hold** a message — or double-tap it — to raise a quick reaction bar above the bubble. Opening the bar sends nothing.
-- Tap an emoji in the bar to send it; tap **More reactions** to open the full picker, or anywhere outside
-  the bar to dismiss it without sending. A reaction is a real mesh packet, so it only goes out
-  when you pick an emoji.
-- Reactions appear below the message bubble
-- Multiple users can react to the same message
-- React to your own messages or others' messages
-- Tap a reaction badge to see who reacted. A received reaction names the node that relayed it, and the delivery details of your own reaction name the relay the same way a sent message does
+![메시지 아래에 표시된 이모지 반응 배지](../../assets/screenshots/messages_reaction.png)
 
-![Emoji reaction badges displayed beneath a message](../../assets/screenshots/messages_reaction.png)
+반응은 전체 텍스트 메시지보다 메시 대역폭을 적게 씁니다.
 
-Reactions use less mesh bandwidth than full text messages.
+### 답장
 
-### Replying
+메시지를 **오른쪽으로 밀면** 그 메시지에 답장할 수 있습니다. 작성창이 그 메시지를 인용한 채 열립니다. 답장 기준선을 넘도록 밀면 동작이 준비되고, 기준선 전에 손을 떼면 아무것도 보내지 않고 되돌아갑니다. 답장은 메시지를 길게 누른 뒤 **더 많은 메시지 작업**을 눌러 여는 작업 시트에도 있습니다.
 
-**Swipe a message to the right** to reply to it — the composer opens with that message quoted.
-Swiping past the reply threshold arms the action; releasing before it springs back with nothing sent.
-Reply is also in the actions sheet, reached by touching & holding and then tapping **More message actions**.
+### 날짜 구분선
 
-### Day Separators
+메시지는 날짜별로 묶입니다. 각 날의 첫 메시지 위 구분선에는 가장 최근 이틀에 대해 **오늘**이나 **어제**가 표시되며, 그 이전 날짜는 날짜 자체가 표시됩니다.
 
-Messages are grouped by day. The separator above the first message of each day reads **Today**
-or **Yesterday** for the two most recent days, and the date itself for older ones.
+### 최신 메시지로 이동
 
-### Jump to Latest
+대화를 위로 스크롤하면 최신 메시지로 가는 버튼이 나타납니다. 위쪽을 보고 있을 때 메시지가 도착하면, 버튼은 가장 최근 보낸 사람의 이름을 보여 주고, 읽지 않은 다른 메시지 개수를 더합니다. 그 개수는 사람 수가 아니라 메시지 수입니다. 한 사람이 보낸 메시지 다섯 개는 그 사람의 이름과 **+4**로 표시됩니다.
 
-Scrolling back through a conversation raises a jump-to-latest control. When messages arrive
-while you are scrolled up, it names the most recent sender and adds a count of the other unread
-messages. That count is messages, not people — five unread from one person reads as their name
-**+4**.
+### 메시지 작업
 
-### Message Actions
+메시지를 길게 누르거나 두 번 누르면 빠른 반응 막대가 열립니다. 그다음 **더 많은 메시지 작업**(그 막대의 더보기 아이콘)을 누르면 작업 시트가 열립니다. 시트 맨 위의 이모지 줄에서 반응을 고를 수 있습니다. 그 아래에는, 노드가 보낸 사람의 키로 서명을 확인한 메시지에 **서명됨 · 검증됨**이 표시됩니다. 내 메시지에 대한 확인 응답이 전달 증명을 담고 있었다면 **전달 증명됨**, **전달 증명 실패**, 또는 **전달 증명 미확인**이 표시됩니다. 그 아래에는 메시지의 시각과 전달 상태가 이어지며, 받은 메시지라면 나에게 중계한 노드가 표시됩니다(예: **Ridge (0x5A)가 중계함**). 보낸 사람에게서 직접 들은 메시지나, 내 노드가 MQTT로 받은 메시지에는 중계 정보가 나타나지 않습니다. MQTT 다리를 건넌 뒤 LoRa로 내 노드에 도착한 메시지는, 노드가 펌웨어 2.7.5 이상을 쓰면 마지막 LoRa 중계 노드를 보여 줍니다. 그다음에 다음 작업을 쓸 수 있습니다:
 
-Touch & hold or double-tap a message to open the quick reaction bar, then tap **More message actions**
-(the overflow icon on that bar) to open the actions sheet. The emoji row runs across the top of the
-sheet — that is where reactions live. Beneath it, **Signed · verified** appears on a message whose
-signature your node checked against the sender's key, and **Delivery proven**, **Delivery proof
-failed**, or **Delivery proof unchecked** appears when the acknowledgment for your message carried
-a delivery proof. The message's timestamp and delivery status follow, and for a received message
-the node that relayed it to you, such as **Relayed by Ridge (0x5A)**. No relay shows for a message
-heard directly from its sender or one your node got over MQTT. A message that crossed an MQTT bridge
-and then reached your node over LoRa shows its last LoRa relay, if your node runs firmware 2.7.5 or
-later. Then these actions:
+- **답장** — 메시지를 인용해 답장합니다
+- **복사** — 메시지 글을 클립보드에 복사합니다
+- **번역** — 받은 메시지를 기기 언어로 번역하고, 원문과 번역문을 전환합니다(Google Play 빌드만 가능하며, 기기 안에서 번역합니다). 어떤 언어로 처음 번역할 때는 한 번만 내려받는 언어 모델을 내려받을지 묻고 그 크기를 알려 준 뒤, 내려받기가 끝나면 번역합니다. 내려받기에 실패하거나 메시지가 이미 내 언어라면, 앱은 번역하지 않고 그 사실을 알립니다
+- **선택** — 여러 메시지를 한꺼번에 다루기 위해 다중 선택을 시작합니다
+- **이 채널에서 이 기기의 메시지 음소거** — (채널에서만 가능하며, 내 메시지에서는 안 됨) 목록에서 음소거 길이를 고르세요. 메시지는 계속 저장되고 보이며, 알림과 소리만 꺼지고, 그 한 채널에서만 적용됩니다. 음소거된 기기의 이름 옆에 작은 스피커 아이콘이 나타나며, 같은 메뉴 항목은 **이 채널에서 이 기기 음소거 해제**로 바뀝니다. 음소거는 앱을 다시 시작해도 유지됩니다
+- **삭제** — 이 메시지를 휴대폰에서 지웁니다. 대화의 어떤 메시지에서든 작동하며(내 메시지든 아니든), 다른 사람의 노드나 휴대폰에서는 지우지 않습니다
 
-- **Reply** — quote the message in your response
-- **Copy** — copy the message text to the clipboard
-- **Translate** — translate a received message into your device language, and toggle between the original and translated text (Google Play build only; uses on-device translation). The first translation into a language asks to download a one-time language model and tells you its size, then translates once the download finishes. If the download fails, or the message is already in your language, the app says so instead of translating
-- **Select** — start multi-select, so you can act on several messages at once
-- **Delete** — remove the message from this phone. It works on any message in the conversation, yours or not, and does not remove it from anyone else's node or phone
+### 메시지 우선순위
 
-### Message Priority
+앱은 작성하는 모든 메시지를 같은, 기본 우선순위로 보냅니다. 고를 수 있는 긴급이나 경고 단계는 없으며, 앱은 개인 메시지를 채널 방송보다 위로 올리지 않습니다. 둘 사이의 우선순위는 여기가 아니라 펌웨어에서 정해집니다. (앱은 관리 패킷이나 트레이스라우트 패킷 같은 자체 내부 트래픽을 신뢰성 또는 백그라운드로 표시하기도 하지만, 이는 메시지 작성창에서 여러분이 조절할 수 있는 것이 아닙니다.)
 
-The app sends every message you compose at the same, default priority — there is no
-emergency or alert tier to choose, and nothing in the app raises a direct message above a
-channel broadcast. Any prioritizing between them happens in firmware, not here. (The app
-does mark some of its own internal traffic, such as admin and traceroute packets, as
-reliable or background, but that is not something you control from the message composer.)
+### 메시지 제한
 
-### Message Limits
+- **최대 길이:** 200바이트(ASCII 글자 기준 약 200자)
+- 200바이트 제한은 앱 안의 작성창에 적용됩니다. 메시 패킷 자체의 한계는 233바이트이므로, 다른 발신자의 메시지(예: 앱 기능)는 조금 더 길게 도착할 수 있습니다.
+- **속도 제한:** 메시는 전송 시간을 공평하게 나눕니다. 메시지가 너무 많이 몰리면 속도가 제한될 수 있습니다.
+- **전달:** 확인 응답이 돌아오지 않으면 메시지는 자동으로 다시 전송됩니다.
 
-- **Maximum length:** 200 bytes (approximately 200 characters for ASCII text)
-- The 200-byte cap applies to the in-app composer — the mesh payload limit itself is 233 bytes, so messages from other senders (e.g., App Functions) may arrive slightly longer
-- **Rate limiting:** The mesh enforces airtime fairness; heavy message volume may be throttled
-- **Delivery:** Messages are retried automatically if no acknowledgment is received
+## 권장 사항
 
-## Best Practices
+- 그룹 조율에는 채널을 사용하세요
+- 사적인 1:1 대화에는 개인 메시지를 사용하세요
+- 메시지는 짧게 쓰세요. 메시 대역폭은 제한되어 있습니다
+- 민감한 통신에는 암호화를 설정하세요
 
-- Use channels for group coordination
-- Use direct messages for private person-to-person communication
-- Keep messages short — mesh bandwidth is limited
-- Configure encryption for sensitive communications
+## 관련 주제
 
-## Related Topics
-
-- [Nodes](nodes) — tap a node to start a direct message
-- [Settings — Radio & User](settings-radio-user) — configure channel encryption and presets
-- [MQTT](mqtt) — bridge channel messages to the internet
-- [Channel configuration](https://meshtastic.org/docs/configuration/radio/channels) — detailed channel settings on meshtastic.org
+- [노드](nodes) — 노드를 누르면 개인 메시지를 시작합니다
+- [설정 — 기기 및 사용자](settings-radio-user) — 채널 암호화와 프리셋을 설정합니다
+- [MQTT](mqtt) — 채널 메시지를 인터넷으로 중계합니다
+- [채널 설정](https://meshtastic.org/docs/configuration/radio/channels) — meshtastic.org의 자세한 채널 설정

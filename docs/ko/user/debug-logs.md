@@ -1,9 +1,9 @@
 ---
-title: Debug Logs
-parent: User Guide
+title: 디버그 로그
+parent: 사용자 가이드
 nav_order: 22
-last_updated: 2026-11-15
-description: View and export the app's own debug logs from inside the app, and attach a capture to a GitHub issue to help diagnose bugs — no adb required.
+last_updated: 2026-11-16
+description: View and export the app's own debug logs from inside the app, and attach a capture to a bug report to help diagnose bugs — no adb required.
 aliases:
   - debug-logs
   - logcat
@@ -11,68 +11,69 @@ aliases:
   - bug-report
 ---
 
-# Debug Logs
+# 디버그 로그
 
-When something misbehaves, the app's debug logs are the single most useful thing you can attach to a bug report. MT_SW can capture them **for you, from inside the app** — you don't need `adb` or any desktop tooling to collect them.
+문제가 생겼을 때, 앱의 디버그 로그는 버그 보고에 첨부할 수 있는 가장 유용한 자료입니다. MT_SW는 앱 안에서 **직접** 로그를 수집할 수 있습니다. 수집하려고 `adb`나 데스크톱 도구를 설치할 필요가 없습니다.
 
-Open the **Debug Panel** from **Settings → Advanced → Debug Panel**.
+**설정 → 고급 → 디버그 패널**에서 **디버그 패널**을 여세요.
 
-If you're filing an issue, export your logs (see [Exporting](#exporting)) and attach the `.txt` file to your report on the [Meshtastic-Android issue tracker](https://github.com/meshtastic/Meshtastic-Android/issues). A log capture that covers the moment the problem happened turns "it doesn't work" into something a developer can actually track down.
+이슈를 등록하려면, 로그를 내보내고([내보내기](#exporting) 참고) `.txt` 파일을 보고서에 첨부하세요. MT_SW 버그는 **설정 → 버그 또는 아이디어 신고**에서 신고하세요(Discord, 그룹, 메시). 원래 앱에서도 같은 버그가 일어날 때에만 [Meshtastic-Android 이슈 트래커](https://github.com/meshtastic/Meshtastic-Android/issues)에 신고할 수 있습니다. 문제가 일어난 순간을 담은 로그 캡처가 있으면, "작동하지 않습니다"라는 말이 개발자가 실제로 추적할 수 있는 내용이 됩니다.
 
-## The two tabs
+## 두 개의 탭
 
-The Debug Panel has three tabs:
+디버그 패널에는 네 개의 탭이 있습니다(**기기 로그**는 MT_SW에서 추가한 것입니다).
 
-- **Packets** — the decoded mesh traffic your node has sent and received (protocol-level messages). Useful for diagnosing mesh and routing behavior.
-- **App logs** — the app's own diagnostic log (Android _logcat_), including warnings, errors, and stack traces from the app itself. This is usually what a bug report needs.
-- **Mirror** — a live view of the connected node's screen with remote controls; see [Mirror](#mirror).
+- **패킷** — 노드가 보내고 받은 디코딩된 메시 트래픽입니다(프로토콜 수준의 메시지). 메시와 라우팅 동작을 진단할 때 유용합니다.
+- **앱 로그** — 앱 자체의 진단 로그(Android *logcat*)로, 앱에서 나온 경고, 오류, 스택 추적을 포함합니다. 보통 버그 보고에 필요한 것이 이것입니다.
+- **기기 로그** — 기기 자체가 보내는 실시간 로그입니다(기기의 시리얼 포트와 같습니다). 검색, 수준별 색, 내보내기를 지원합니다. 먼저 기기 보안 설정에서 "디버그 로그"를 켜세요. 블루투스로는 어떤 펌웨어에서든 작동하며, Wi-Fi와 USB로는 MT_SW 펌웨어에서만 작동합니다.
+- **미러** — 연결된 노드 화면의 실시간 보기와 원격 조작 버튼입니다. [미러](#mirror)를 보세요.
 
-The **Packets** and **App logs** tabs each have their own **export** button and produce their own file, so you can grab whichever is relevant — or both.
+**패킷**과 **앱 로그** 탭에는 각각 **내보내기** 버튼이 있고, 각자 파일을 만듭니다. 필요한 쪽을 가져가거나, 둘 다 가져갈 수 있습니다.
 
-## Viewing packets
+## 패킷 보기
 
-The **Packets** tab lists each logged packet; tap one to expand it, including its decoded payload where there is one.
+**패킷** 탭은 기록된 패킷을 한 줄씩 보여 줍니다. 하나를 누르면 펼쳐지며, 디코딩된 내용이 있으면 그것도 보입니다.
 
-- **Search** — type in **Search in logs…** to highlight matches, and step between them with the arrows.
-- **Filters** — add your own text filters, or pick from **Preset Filters**: your own node ID, the broadcast address `!ffffffff`, `decoded`, today's date, and each port name. The match toggle switches between matching any filter and matching all of them.
-- **Settings** — the gear icon shows **Store mesh logs**, which turns writing packets to the log on or off, and **MeshLog retention period**, from one hour to a year, or **Never delete logs**.
-- **Clear Logs** — the delete icon removes every stored packet, after you confirm.
+- **검색** — **로그에서 검색…**에 입력하면 일치하는 부분이 강조되고, 화살표로 이전과 다음 일치로 이동할 수 있습니다.
+- **필터** — 직접 텍스트 필터를 추가하거나, **미리 설정된 필터**에서 고를 수 있습니다. 내 노드 ID, 브로드캐스트 주소 `!ffffffff`, `decoded`, 오늘 날짜, 각 포트 이름이 있습니다. 일치 방식 스위치로 필터 중 하나라도 맞는 것과 모두 맞는 것을 바꿀 수 있습니다.
+- **설정** — 톱니바퀴 아이콘에는 **메시 로그 저장**(패킷을 로그에 쓰는 것을 켜거나 끕니다)과 **MeshLog 보관 기간**(1시간부터 1년까지, 또는 **로그를 절대 지우지 않음**)이 있습니다.
+- **로그 지우기** — 삭제 아이콘은 확인 후 저장된 패킷을 모두 지웁니다.
 
-## Viewing app logs
+## 앱 로그 보기
 
-The **App logs** tab shows the most recent log lines from **this app only** — never other apps on your phone.
+**앱 로그** 탭은 **이 앱의 가장 최근** 로그 줄만 보여 줍니다. 휴대폰의 다른 앱은 보여 주지 않습니다.
 
-- **Search** — type in the search box to filter to matching lines.
-- **Level filter** — the **V / D / I / W / E** chips toggle Verbose, Debug, Info, Warn, and Error lines. Tap a level to hide it; tap again to bring it back. Fatal lines are always shown.
-- **Refresh** — the refresh icon re-reads the latest logs.
+- **검색** — 검색 상자에 입력하면 일치하는 줄만 보입니다.
+- **수준 필터** — **V / D / I / W / E** 칩은 Verbose, Debug, Info, Warn, Error 줄을 켜고 끕니다. 수준을 누르면 숨기고, 다시 누르면 보입니다. Fatal 줄은 항상 표시됩니다.
+- **새로 고침** — 새로 고침 아이콘은 최신 로그를 다시 읽습니다.
 
-Error and warning lines are tinted so problems stand out.
+오류와 경고 줄은 색이 입혀져 있어 문제가 눈에 띕니다.
 
-## Mirror
+## 미러
 
-The **Mirror** tab shows the screen of the connected node. It reads **Not connected to a device.** with no connection, and **Screen mirroring needs newer firmware** when the node does not report a display; the D-pad still sends keys in that case.
+**미러** 탭은 연결된 노드의 화면을 보여 줍니다. 연결이 없으면 **기기에 연결되어 있지 않습니다.**라고 나오고, 노드가 화면을 보고하지 않으면 **화면 미러링에는 최신 펌웨어가 필요합니다**라고 나옵니다. 이 경우에도 방향 패드는 키를 보냅니다.
 
-- **Mirror off / Mirroring** — the switch streams the screen continuously, and **Refresh** fetches one frame. On an e-ink display prefer **Refresh**, since the screen updates slowly.
-- **D-pad** — arrow keys, **OK**, and **Back** press the node's buttons.
-- **Keyboard** — the **Keyboard** chip captures keys: arrows navigate, Enter is OK, Esc is back, and typed text reaches the node. On a node without a touch panel, tapping the mirrored screen toggles it too. On a touch-capable node, a tap or touch & hold on the image sends a touch, and a swipe sends one direction.
+- **미러 끄기 / 미러링 중** — 스위치는 화면을 계속 전송하고, **새로 고침**은 한 프레임을 가져옵니다. 전자 잉크(E-ink) 화면에서는 화면이 느리게 바뀌므로 **새로 고침**을 쓰세요.
+- **방향 패드** — 화살표 키, **확인**, **뒤로**가 노드의 버튼을 누릅니다.
+- **키보드** — **키보드** 칩은 키를 받습니다. 화살표는 이동하고, Enter는 확인, Esc는 뒤로이며, 입력한 텍스트는 노드에 전달됩니다. 터치 패널이 없는 노드에서는 미러 화면을 눌러도 키보드가 켜지거나 꺼집니다. 터치가 되는 노드에서는 이미지를 누르거나 길게 누르면 터치를 보내고, 밀면 한 방향을 보냅니다.
 
-Mirroring stops when you leave the tab, and the controls are off on a managed node.
+탭을 떠나면 미러링이 멈추며, 관리되는 노드에서는 조작 버튼이 꺼져 있습니다.
 
-Mirroring needs firmware newer than 2.8.2 on a node running BaseUI. InkHUD nodes can't be mirrored, and Meshtastic UI (MUI) nodes only on firmware built with MUI mirroring, which no release enables, and only on boards that can also run BaseUI. An MUI node streams to one connection at a time, so a second app gets no picture until the first stops.
+미러링은 BaseUI를 실행하는 노드에서 2.8.2보다 새로운 펌웨어가 필요합니다. InkHUD 노드는 미러링할 수 없습니다. 메시 UI(MUI) 노드는 MUI 미러링으로 빌드된 펌웨어에서만 가능하며, 그런 릴리스는 없습니다. 또한 BaseUI도 실행할 수 있는 보드에서만 가능합니다. MUI 노드는 한 번에 한 연결로만 화면을 보내므로, 첫 번째 앱이 멈출 때까지 두 번째 앱에는 화면이 나오지 않습니다.
 
-## Exporting
+## 내보내기
 
-Tap the **download** icon to save the current logs to a file. The app first shows a warning about what the file contains — confirm it, then choose where the file goes through the system file picker. The file is named with a timestamp (for example `meshtastic_logcat_20260701_143312.txt`) so repeated exports never overwrite each other. The same warning guards the **Packets** tab export.
+**다운로드** 아이콘을 누르면 현재 로그를 파일로 저장합니다. 앱은 먼저 파일의 내용에 대한 경고를 보여 줍니다. 확인한 뒤, 시스템 파일 선택기에서 파일을 저장할 위치를 고르세요. 파일 이름에는 타임스탬프가 붙습니다(예: `meshtastic_logcat_20260701_143312.txt`). 그래서 여러 번 내보내도 서로 덮어쓰지 않습니다. **패킷** 탭을 내보낼 때도 같은 경고가 나옵니다. 경고 뒤에는 형식을 묻습니다. 패킷 로그, 기기 로그, logcat에 대해 텍스트 또는 JSON 중 하나를 고르세요. JSON은 같은 데이터를 키와 비밀번호 없이 구조화된 형식으로 담습니다.
 
-Attach that file to your GitHub issue.
+파일은 보고서에 첨부하세요(어디로 보낼지는 위에서 설명했습니다).
 
-> 🔒 **Privacy:** Exports automatically **redact** private keys, admin keys, session passkeys, and channel PSKs, and suppress raw packet bytes. Everything else stays — the file can contain your message text, precise locations, and node details. Read it before sharing it publicly, and share privately if you have any doubt.
+> 🔒 **개인정보:** 내보내기는 개인 키, 관리자 키, 세션 패스키, 채널 PSK를 자동으로 **가려서** 지우고, 원시 패킷 바이트는 출력하지 않습니다. 그 밖의 내용은 그대로 남으므로, 파일에는 메시지 내용, 정확한 위치, 노드 정보가 들어 있을 수 있습니다. 공개하기 전에 내용을 읽고, 조금이라도 걱정되면 개인적으로 공유하세요.
 
-## Desktop
+## 데스크톱
 
-The desktop app has no system logcat, so the **App logs** tab shows the app's own captured log output instead. Search, filtering, and export work the same way. Release builds capture Info, Warn, and Error lines; Verbose and Debug lines appear only in development builds.
+데스크톱 앱에는 시스템 logcat이 없으므로, **앱 로그** 탭은 대신 앱이 직접 기록한 로그 출력을 보여 줍니다. 검색, 필터, 내보내기는 같은 방식으로 작동합니다. 릴리스 빌드는 Info, Warn, Error 줄을 기록하며, Verbose와 Debug 줄은 개발 빌드에서만 나타납니다.
 
-## Related Topics
+## 관련 주제
 
-- [Help & In-App Docs](help-and-docs) — reading this documentation offline inside the app
-- [Connections](connections) — if the problem is getting connected to your node in the first place
+- [도움말 & 앱 내 문서](help-and-docs) — 앱 안에서 이 문서를 오프라인으로 읽기
+- [연결](connections) — 문제가 노드에 처음 연결하는 것이라면

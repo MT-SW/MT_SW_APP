@@ -1,8 +1,8 @@
 ---
-title: Node Metrics
-parent: User Guide
+title: 노드 측정값
+parent: 사용자 가이드
 nav_order: 5
-last_updated: 2026-12-03
+last_updated: 2026-11-20
 description: Telemetry dashboards for each mesh node — device health, environment sensors, air quality, signal quality, power, traceroute, and position history.
 aliases:
   - metrics
@@ -11,203 +11,203 @@ aliases:
   - signal
 ---
 
-# Node Metrics
+# 노드 측정값
 
-The node detail screen provides comprehensive telemetry and metrics for each node on your mesh.
+노드 상세 화면에서는 메시의 각 노드에 대한 텔레메트리와 측정값을 자세히 볼 수 있습니다.
 
-## Viewing Metrics
+## 측정값 보기
 
-1. Navigate to **Nodes**.
-2. Tap the node you want to inspect.
-3. Scroll to the **Telemetry** section and find the category you want — **Signal Quality**, **Device Metrics**, **Environment Metrics**, **Air-Quality Metrics**, **Power Metrics**, **Position**, and the rest.
-4. Tap the refresh button on a row to ask the node for a fresh reading. The chart button beside it opens that category's history, and appears once the node has reported that kind of telemetry.
+1. **노드**로 이동하세요.
+2. 확인하려는 노드를 누르세요.
+3. **텔레메트리** 항목까지 스크롤하여 원하는 분류를 찾으세요. **신호 품질**, **기기 측정값**, **환경 측정값**, **공기 질 측정값**, **전력 측정값**, **위치** 등이 있습니다.
+4. 줄의 새로 고침 버튼을 누르면 노드에 최신 값을 요청합니다. 그 옆의 차트 버튼은 해당 분류의 기록을 열며, 노드가 그 종류의 텔레메트리를 보고한 뒤에 나타납니다.
 
-![Node detail — local device](../../assets/screenshots/nodes_detail_local.png)
+![노드 상세 — 내 기기](../../assets/screenshots/nodes_detail_local.png)
 
-The **Position** row expands to show location data for nodes that share GPS:
+**위치** 줄을 펼치면 GPS를 공유하는 노드의 위치 정보가 나타납니다.
 
-![Position inline content](../../assets/screenshots/nodes_position.png)
+![인라인 위치 내용](../../assets/screenshots/nodes_position.png)
 
-> ℹ️ **Note:** Metrics are only available when they have been reported by the remote node. Metrics update at intervals configured on each node's telemetry settings.
+> ℹ️ **참고:** 측정값은 원격 노드가 보고한 경우에만 볼 수 있습니다. 측정값은 각 노드의 텔레메트리 설정에 따라 정해진 간격으로 갱신됩니다.
 
-## Device Metrics
+## 기기 측정값
 
-Basic operating information reported by each node:
+각 노드가 보고하는 기본 작동 정보입니다.
 
-| Metric        | 설명                                                       |
-| ------------- | -------------------------------------------------------- |
-| Battery Level | Current battery percentage                               |
-| 전압            | Battery voltage reading                                  |
-| ChUtil        | Percentage of local airtime in use                       |
-| AirUtil       | Percentage of the last hour this node spent transmitting |
-| 업타임           | Time since last reboot                                   |
+| 측정값 | 설명 |
+|--------|-------------|
+| 배터리 잔량 | 현재 배터리 비율 |
+| 전압 | 배터리 전압 값 |
+| ChUtil | 로컬 전파 시간 중 사용 중인 비율 |
+| AirUtil | 이 노드가 지난 한 시간 동안 송신한 비율 |
+| 가동 시간 | 마지막 재부팅 이후 경과 시간 |
 
-Device Metrics has no cards on the node detail screen. Use the chart button on its row to open the Device Metrics screen, where battery level, voltage, ChUtil, and AirUtil are plotted over time and every reading — uptime included — is listed with its timestamp underneath. Pick a time frame at the top of the screen, and use the save icon in the app bar to export the visible history as CSV.
+기기 측정값은 노드 상세 화면에 카드가 없습니다. 이 줄의 차트 버튼을 사용하여 기기 측정값 화면을 여세요. 이 화면에서는 배터리 잔량, 전압, ChUtil, AirUtil이 시간에 따라 그래프로 표시되고, 가동 시간을 포함한 모든 값이 시각과 함께 아래에 나열됩니다. 화면 상단에서 기간을 고르고, 앱 막대의 저장 아이콘을 누르면 보이는 기록을 CSV로 내보낼 수 있습니다.
 
-> 💡 **Tip:** Where a category does show cards — Environment, Air Quality, and Power — touch & hold a card to copy its value to the clipboard. On a chart screen, pinch to zoom the time axis.
+> 💡 **팁:** 카드가 표시되는 분류(환경, 공기 질, 전력)에서는 카드를 길게 눌러 값을 클립보드에 복사할 수 있습니다. 차트 화면에서는 손가락 두 개로 벌리거나 모아 시간 축을 확대하거나 축소할 수 있습니다.
 
-## Environment Metrics
+## 환경 측정값
 
-Environmental sensor data (requires compatible hardware):
+환경 센서 데이터입니다(호환되는 하드웨어 필요):
 
-| Metric                               | Sensor Examples       |
-| ------------------------------------ | --------------------- |
-| 온도                                   | BME280, BME680, SHT31 |
-| 습도                                   | BME280, BME680, SHT31 |
-| 기압                                   | BME280, BMP280        |
-| 가스 저항                                | BME680                |
-| IAQ (Air Quality) | BME680                |
+| 측정값 | 센서 예시 |
+|--------|-----------------|
+| 온도 | BME280, BME680, SHT31 |
+| 습도 | BME280, BME680, SHT31 |
+| 기압 | BME280, BMP280 |
+| 가스 저항 | BME680 |
+| IAQ (공기 질) | BME680 |
 
-Environment metrics are charted over time, one chart per unit, stacked: temperature, humidity, pressure, and each other reading the node reports get their own chart with the unit on the Y axis. Humidity and soil moisture run from 0 to 100%. A unit with no data gets no chart.
+환경 측정값은 시간에 따라 차트로 표시되며, 단위마다 차트 하나씩 위에서 아래로 쌓입니다. 온도, 습도, 기압, 그리고 노드가 보고하는 다른 값마다 각각 차트가 생기고, Y축에 단위가 표시됩니다. 습도와 토양 수분은 0에서 100%까지입니다. 데이터가 없는 단위에는 차트가 생기지 않습니다.
 
-The BME680 **IAQ (Indoor Air Quality)** index is a single 0–500+ value derived from gas resistance, shown against a seven-band scale. Each band has a color and a label:
+BME680의 **IAQ(실내 공기 질)** 지수는 가스 저항에서 계산한 하나의 0–500 이상 값이며, 일곱 단계의 눈금으로 표시됩니다. 각 단계에는 색과 이름이 있습니다.
 
-| IAQ        | Label               |
-| ---------- | ------------------- |
-| 0–50       | Excellent           |
-| 51–100     | 좋음                  |
-| 101–150    | Lightly Polluted    |
-| 151–200    | Moderately Polluted |
-| 201–250    | Heavily Polluted    |
-| 251–350    | Severely Polluted   |
-| 351 and up | Extremely Polluted  |
+| IAQ | 이름 |
+|-----|-------|
+| 0–50 | 매우 좋음 |
+| 51–100 | 좋음 |
+| 101–150 | 약간 오염됨 |
+| 151–200 | 보통 오염됨 |
+| 201–250 | 심하게 오염됨 |
+| 251–350 | 매우 심하게 오염됨 |
+| 351 이상 | 극도로 오염됨 |
 
-On a node's detail screen the **IAQ** tile leads the environment readings. It shows the value with its band label, such as **120 (Lightly Polluted)**, in the band's color, with a gradient bar marking where the value falls on the scale. Tap it to open the legend.
+노드 상세 화면에서는 **IAQ** 타일이 환경 값 맨 앞에 옵니다. 값과 단계 이름을 함께 보여 주는데, 예를 들어 **120 (약간 오염됨)**처럼 단계의 색으로 표시되며, 값이 눈금의 어디에 있는지 그라데이션 막대로 보여 줍니다. 타일을 누르면 범례가 열립니다.
 
-![IAQ legend listing the seven bands with their colors](../../assets/screenshots/node-metrics_iaq_scale.png)
+![일곱 단계와 색을 보여 주는 IAQ 범례](../../assets/screenshots/node-metrics_iaq_scale.png)
 
-> 💡 **Tip:** Environment metrics require a sensor connected to the remote node. Not all nodes report environmental data. See [Telemetry & Sensors](telemetry-and-sensors) for a full list of supported sensors.
+> 💡 **팁:** 환경 측정값에는 원격 노드에 연결된 센서가 필요합니다. 모든 노드가 환경 데이터를 보고하지는 않습니다. 지원하는 센서의 전체 목록은 [텔레메트리와 센서](telemetry-and-sensors)를 참고하세요.
 
-## Air Quality Metrics
+## 공기 질 측정값
 
-Air Quality is a dedicated metrics view for nodes equipped with a particulate-matter, gas index or CO₂ sensor. It is **separate from the BME680 IAQ reading** listed under Environment Metrics — IAQ is a single gas-resistance-derived index, while the Air Quality view charts the particulate, VOC, NOx and CO₂ measurements.
+공기 질은 입자상 물질, 가스 지수 또는 CO₂ 센서를 갖춘 노드를 위한 전용 측정값 화면입니다. 환경 측정값 아래에 나오는 BME680 IAQ 값과는 **별개**입니다. IAQ는 가스 저항에서 얻은 하나의 지수인 반면, 공기 질 화면은 입자, VOC, NOx, CO₂ 측정값을 차트로 보여 줍니다.
 
-The indexes come first, then CO₂, then the raw particulate readings: AQI, VOC Index, NOx Index, CO₂, PM2.5, PM1.0, PM10.
+지수가 먼저 나오고, 그다음 CO₂, 그다음 원시 입자 값이 나옵니다. 순서는 AQI, VOC 지수, NOx 지수, CO₂, PM2.5, PM1.0, PM10입니다.
 
-| Metric                | Unit      | 설명                                                                                                                                                                                                                                                                                              |
-| --------------------- | --------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| AQI                   | EPA index | EPA **NowCast** AQI computed from the node's recent PM2.5 history, with a color-coded severity label and a gradient bar. Readings are averaged per clock hour, as EPA does, and the AQI shows while 2 of the last 3 clock hours have a reading. |
-| VOC Index             | 1–500     | Sensirion VOC index (SGP40, SGP41, SEN5x): **Normal** up to 100, **Moderate** up to 250, **High** up to 400, **Very High** above, with a gradient bar                                                                                                        |
-| NOx Index             | 1–500     | Sensirion NOx index (SGP41, SEN5x): **Normal** up to 20, **Moderate** up to 150, **High** up to 300, **Very High** above, with a gradient bar                                                                                                                |
-| CO₂                   | ppm       | Carbon dioxide concentration                                                                                                                                                                                                                                                                    |
-| PM2.5 | µg/m³     | Particulate matter up to 2.5 microns                                                                                                                                                                                                                                            |
-| PM1.0 | µg/m³     | Particulate matter up to 1.0 micron                                                                                                                                                                                                                                             |
-| PM10                  | µg/m³     | Particulate matter up to 10 microns                                                                                                                                                                                                                                                             |
-| CO₂ temperature       | °C / °F   | Temperature reported by the CO₂ sensor itself (e.g. SCD4x)                                                                                                                                                                                   |
-| CO₂ humidity          | %         | Relative humidity reported by the CO₂ sensor                                                                                                                                                                                                                                                    |
+| 측정값 | 단위 | 설명 |
+|--------|------|-------------|
+| AQI | EPA 지수 | 노드의 최근 PM2.5 기록으로 계산한 EPA **NowCast** AQI. 색으로 구분된 심각도 이름과 그라데이션 막대가 함께 표시됩니다. EPA 방식대로 값은 정각 시간마다 평균을 내며, 최근 세 정각 시간 중 두 시간에 값이 있으면 AQI가 표시됩니다 |
+| VOC 지수 | 1–500 | Sensirion VOC 지수(SGP40, SGP41, SEN5x): 100까지 **보통**, 250까지 **높음**, 400까지 **매우 높음**, 그 이상은 **위험 수준**. 그라데이션 막대 포함 |
+| NOx 지수 | 1–500 | Sensirion NOx 지수(SGP41, SEN5x): 20까지 **보통**, 150까지 **높음**, 300까지 **매우 높음**, 그 이상은 **위험 수준**. 그라데이션 막대 포함 |
+| CO₂ | ppm | 이산화탄소 농도 |
+| PM2.5 | µg/m³ | 지름 2.5마이크로미터 이하 입자 |
+| PM1.0 | µg/m³ | 지름 1.0마이크로미터 이하 입자 |
+| PM10 | µg/m³ | 지름 10마이크로미터 이하 입자 |
+| CO₂ 온도 | °C / °F | CO₂ 센서(예: SCD4x)가 직접 보고한 온도 |
+| CO₂ 습도 | % | CO₂ 센서가 보고한 상대 습도 |
 
-CO₂ readings are color-coded by severity so you can read air quality at a glance:
+CO₂ 값은 심각도에 따라 색으로 구분되므로, 공기 질을 한눈에 읽을 수 있습니다.
 
-| Band     | CO₂ Range (ppm) | Color    |
-| -------- | ---------------------------------- | -------- |
-| 좋음       | < 1000    | 초록       |
-| Stuffy   | < 2000    | Amber    |
-| Poor     | < 5000    | Orange   |
-| Unsafe   | < 30000   | 빨강       |
-| Evacuate | ≥ 30000                            | Dark red |
+| 단계 | CO₂ 범위 (ppm) | 색 |
+|------|-----------------|-------|
+| 좋음 | < 1000 | 초록 |
+| 답답함 | < 2000 | 호박색 |
+| 나쁨 | < 5000 | 주황 |
+| 위험 | < 30000 | 빨강 |
+| 대피 | ≥ 30000 | 진한 빨강 |
 
-![Air quality readings with color-coded CO₂ severity](../../assets/screenshots/node-metrics_air_quality.png)
+![심각도별 CO₂ 색으로 표시한 공기 질 값](../../assets/screenshots/node-metrics_air_quality.png)
 
-The **Air-Quality Metrics** row is always listed on the node detail screen; its chart button appears once the node has reported air-quality telemetry. From the Air Quality view you can:
+**공기 질 측정값** 줄은 노드 상세 화면에 항상 나타나며, 노드가 공기 질 텔레메트리를 보고하면 차트 버튼이 나타납니다. 공기 질 화면에서 할 수 있는 일은 다음과 같습니다.
 
-- Select a **time frame** for the charts. Particulate readings share one axis scaled so zero readings stay visible, and CO₂ has its own axis on the right so it can't flatten them.
-- Filter with **metric chips** — only metrics that have data are shown. While the log has an AQI, the chart starts on the indexes and CO₂, and the particulate readings stay off the chart and out of the log entries that have an AQI. A chip you turn on or off stays that way the next time you open the view; the Environment chart's legend chips work the same way.
-- Tap the **AQI**, **VOC Index** or **NOx Index** tile on the node's detail screen to open its legend.
-- **Refresh / request** the latest air-quality telemetry.
-- **Export to CSV** for analysis in a spreadsheet.
+- 차트의 **기간**을 고르세요. 입자 값은 0 값이 계속 보이도록 조정된 하나의 축을 공유하며, CO₂는 오른쪽에 자체 축이 있어서 입자 값을 납작하게 만들지 않습니다.
+- **측정값 칩**으로 필터링하세요. 데이터가 있는 측정값만 표시됩니다. 기록에 AQI가 있으면 차트는 지수와 CO₂부터 시작하고, 입자 값은 차트와 AQI가 있는 기록 항목에서 빠집니다. 칩을 켜거나 끈 상태는 다음에 화면을 열 때도 유지됩니다. 환경 차트의 범례 칩도 같은 방식으로 작동합니다.
+- 노드 상세 화면의 **AQI**, **VOC 지수** 또는 **NOx 지수** 타일을 눌러 범례를 여세요.
+- 최신 공기 질 텔레메트리를 **새로 고침 / 요청**하세요.
+- 스프레드시트에서 분석할 수 있도록 **CSV로 내보내기**를 하세요.
 
-See [Telemetry & Sensors](telemetry-and-sensors) for supported air-quality hardware.
+지원하는 공기 질 하드웨어는 [텔레메트리와 센서](telemetry-and-sensors)를 참고하세요.
 
-## 신호 감도
+## 신호 품질
 
-Radio signal quality information:
+무선 신호 품질 정보입니다.
 
-| Metric      | 설명                                                                             |
-| ----------- | ------------------------------------------------------------------------------ |
-| SNR         | Signal-to-Noise Ratio (higher is better)                    |
-| RSSI        | Received Signal Strength Indicator (closer to 0 is better)  |
-| Noise Floor | Local background RF noise in dBm (more negative is quieter) |
+| 측정값 | 설명 |
+|--------|-------------|
+| SNR | 신호 대 잡음비(높을수록 좋음) |
+| RSSI | 수신 신호 세기(0에 가까울수록 좋음) |
+| 잡음 바닥 | dBm 단위의 로컬 배경 RF 잡음(더 음수일수록 조용함) |
 
-### Signal Quality Reference
+### 신호 품질 기준
 
-Signal quality is rated from **SNR relative to your radio's demodulation floor** (its modem preset's, or its spreading factor's on custom LoRa settings), not from fixed thresholds — a given SNR means different things on different presets (for example, −16 dB rates Good on Long Fast but None on Short Fast). When RSSI and a noise-floor reading are both available, the app also rates their difference against the same limit and uses the worse rating. Otherwise, RSSI is display-only. In the table, _limit_ is that SNR limit.
+신호 품질은 고정된 기준값이 아니라, 활성 LoRa 모뎀 프리셋의 복조 하한에 대한 **SNR**로 평가합니다. 같은 SNR도 프리셋에 따라 의미가 다릅니다(예: −16 dB는 Long Fast에서 좋음이지만, Short Fast에서는 없음으로 평가됩니다). RSSI와 잡음 바닥 값이 모두 있으면, 앱은 그 차이도 프리셋 한계와 비교하여 더 나쁜 등급을 사용합니다. 그렇지 않으면 RSSI는 표시용입니다. 표에서 *한계*는 프리셋의 SNR 한계입니다.
 
-| Quality | Criteria                                                         |
-| ------- | ---------------------------------------------------------------- |
-| 좋음      | SNR above the limit                                              |
-| 보통      | less than 5.5 dB below the limit                 |
-| 나쁨      | 5.5 dB to 7.5 dB below the limit |
-| 없음      | more than 7.5 dB below the limit                 |
+| 품질 | 기준 |
+|---------|----------|
+| 좋음 | SNR이 프리셋 한계보다 높음 |
+| 보통 | 한계보다 5.5 dB 미만으로 낮음 |
+| 나쁨 | 한계보다 5.5 dB에서 7.5 dB 낮음 |
+| 없음 | 한계보다 7.5 dB 넘게 낮음 |
 
-See [Understanding the Signal Meter](signal-meter) for the full explanation.
+자세한 설명은 [신호 측정기 이해하기](signal-meter)를 참고하세요.
 
-Local Stats from your connected node are also shown in Signal Quality when available. These logs include noise floor, traffic counters, relay counters, online node counts, and uptime. The noise floor chart uses a dashed reference line at −85 dBm to help identify a busy RF environment.
+연결된 노드의 로컬 통계도 가능하면 신호 품질에 표시됩니다. 이 기록에는 잡음 바닥, 트래픽 카운터, 중계 카운터, 온라인 노드 수, 가동 시간이 포함됩니다. 잡음 바닥 차트에는 −85 dBm의 점선 기준선이 있어, 바쁜 RF 환경인지 확인하는 데 도움이 됩니다.
 
-- **Request** — ask the connected node for a fresh Local Stats telemetry report
-- **Clear** — remove Local Stats logs for that node
-- **Save** — export the visible Local Stats history as CSV
+- **요청** — 연결된 노드에 최신 로컬 통계 텔레메트리 보고를 요청합니다
+- **지우기** — 그 노드의 로컬 통계 기록을 삭제합니다
+- **저장** — 보이는 로컬 통계 기록을 CSV로 내보냅니다
 
-## Power Metrics
+## 전력 측정값
 
-Power management telemetry (requires INA sensor or compatible hardware):
+전력 관리 텔레메트리입니다(INA 센서 또는 호환 하드웨어 필요):
 
-| Metric | 설명                             |
-| ------ | ------------------------------ |
-| 전압     | Per-channel voltage reading    |
-| 전류     | Per-channel draw, in milliamps |
+| 측정값 | 설명 |
+|--------|-------------|
+| 전압 | 채널별 전압 값 |
+| 전류 | 채널별 소모량, 밀리암페어 단위 |
 
-The node detail screen shows a card for every channel that reported data, up to eight, under the name you gave the channel or **Channel** _N_. A channel that reported only voltage or only current shows only that reading. The chart button on the **Power Metrics** row opens the chart screen. It lists a chip for every channel that reported data, up to eight, and charts the one you select. Use the label field under the chips to give a channel a name of your own, such as Solar or Battery. The app does not derive a wattage figure from voltage and current.
+노드 상세 화면에는 데이터를 보고한 채널마다 카드가 나타나며, 최대 8개까지입니다. 카드 이름은 채널에 붙인 이름이거나, **채널** *N*입니다. 전압만 또는 전류만 보고한 채널은 그 값만 보입니다. **전력 측정값** 줄의 차트 버튼은 차트 화면을 엽니다. 이 화면에는 데이터를 보고한 채널이 최대 8개까지 칩으로 나타나며, 선택한 채널을 차트로 보여 줍니다. 칩 아래의 이름 칸에서 채널에 태양광이나 배터리처럼 원하는 이름을 붙일 수 있습니다. 앱은 전압과 전류로 와트 값을 계산하지 않습니다.
 
-## 추적 루트
+## 경로 추적
 
-Traceroute shows the path a message takes through the mesh:
+경로 추적은 메시에서 메시지가 지나는 경로를 보여 줍니다.
 
-1. From the node detail screen's **Telemetry** section, tap the refresh button on the **Traceroute** row. You cannot traceroute your own node. The app sends at most one traceroute every 30 seconds, to any node, and **Trace Route** in the node list's touch & hold menu shares that cooldown.
-2. The app sends a traceroute request to the target node. The request reads **Waiting for response** in the history until it settles.
-3. Results show each hop with its SNR.
+1. 노드 상세 화면의 **텔레메트리** 항목에서 **경로 추적** 줄의 새로 고침 버튼을 누르세요. 내 노드의 경로는 추적할 수 없습니다. 앱은 10초마다 최대 한 번, 어떤 노드에든 경로 추적 요청을 보낼 수 있으며, 노드 목록의 길게 누르기 메뉴에 있는 **경로 추적**도 같은 대기 시간을 공유합니다.
+2. 앱은 대상 노드에 경로 추적 요청을 보냅니다. 결과가 정해질 때까지 기록에는 **응답 대기 중**이 표시됩니다.
+3. 결과에는 각 홉과 그 SNR이 표시됩니다.
 
-The ring on the traceroute button shows the seconds left until the next request is allowed, and the node list's **Trace Route** reads **Trace Route in** _N_ **s** over the same wait.
+경로 추적 버튼의 원형 표시는 다음 요청이 허용될 때까지 남은 초를 보여 줍니다. 노드 목록의 **경로 추적**에는 같은 대기 시간 동안 **N초 후 경로 추적**이 표시됩니다.
 
-### Reading Traceroute Results
+### 경로 추적 결과 읽기
 
-A traceroute is a round trip, so each saved result carries a hop count in each direction, **Forward Hops** and **Return Hops**, plus the **Round Trip** time in seconds. A result marked **Direct** reached the target with no relay in between. Tap a result to read the route traced toward the destination and the route traced back to you, with the SNR of every hop. That view offers **View on map**, which draws the same path with the route toward the destination solid and the route back to you dashed, as long as the start and destination nodes have both shared a position.
+경로 추적은 왕복이므로, 저장된 결과마다 양방향의 홉 수인 **전달 홉**과 **반환 홉**, 그리고 초 단위의 **왕복 시간**이 있습니다. **직접**으로 표시된 결과는 중간 중계 없이 대상에 도달했다는 뜻입니다. 결과를 누르면 대상 방향으로 추적한 경로와 나에게 돌아온 경로를 각 홉의 SNR과 함께 볼 수 있습니다. 이 화면에는 **지도에서 보기**가 있으며, 출발 노드와 대상 노드가 모두 위치를 공유한 경우 같은 경로를 지도에 그립니다. 대상 방향 경로는 실선으로, 나에게 돌아오는 경로는 점선으로 표시됩니다.
 
-A relay that didn't record itself in the route shows as **Unknown hop**, and a relay your node has no record of shows as its node ID, such as `!a1b2c3d4`. A hop whose node was last heard over MQTT is marked `(MQTT)`.
+경로에 자기 정보를 남기지 않은 중계는 **알 수 없는 홉**으로 표시되며, 내 노드가 기록을 가지고 있지 않은 중계는 `!a1b2c3d4`처럼 노드 ID로 표시됩니다. 마지막으로 MQTT를 통해 들은 노드의 홉에는 `(MQTT)`가 붙습니다.
 
-The history also keeps traceroutes this app didn't request:
+기록에는 이 앱이 요청하지 않은 경로 추적도 남습니다.
 
-- **Observed** marks a response from this node to a request made elsewhere, such as one started from your node's own screen. It has hop counts but no round-trip time, and its points on the chart are hollow rings.
-- **Traced by** _node_ marks a traceroute that node ran to yours. It shows the inbound route with the SNR of each hop, but no return route, no round-trip time, and no map, and it stays off the chart.
+- **관측됨**은 다른 곳에서 보낸 요청에 대한 이 노드의 응답을 뜻합니다. 예를 들어 내 노드 화면에서 시작한 요청입니다. 홉 수는 있지만 왕복 시간은 없으며, 차트에서 이 점은 속이 빈 원으로 표시됩니다.
+- **추적한 노드:** *노드*는 그 노드가 내 노드까지 실행한 경로 추적을 뜻합니다. 들어오는 경로와 각 홉의 SNR을 보여 주지만, 돌아오는 경로, 왕복 시간, 지도는 없으며 차트에도 표시되지 않습니다.
 
-A result marked **No Response** means the target didn't answer within two minutes, or the mesh reported that the request couldn't be delivered. The target may be out of range, asleep, or configured not to reply. Wait for the 30-second cooldown to clear and try again; if it keeps failing, send a direct message first to confirm the node is reachable at all.
+**응답 없음**으로 표시된 결과는 대상이 2분 안에 응답하지 않았거나, 메시가 요청을 전달할 수 없다고 알린 것입니다. 대상이 범위를 벗어났거나, 잠들어 있거나, 응답하지 않도록 설정되었을 수 있습니다. 10초 대기 시간이 끝날 때까지 기다린 뒤 다시 시도하세요. 계속 실패하면 먼저 직접 메시지를 보내서 노드에 닿을 수 있는지 확인하세요.
 
-A result marked **Rate limited** means your node refused the request because it sends one traceroute every 30 seconds. Wait for the cooldown and try again.
+**요청 제한됨**으로 표시된 결과는 내 노드가 10초마다 한 번만 보낼 수 있는 요청을 거절했다는 뜻입니다. 대기 시간이 끝날 때까지 기다린 뒤 다시 시도하세요.
 
-## 위치 로그
+## 위치 기록
 
-The chart button on the **Position** row opens the node's position history: its track on a map, and a list of every position report with latitude, longitude, satellites in view, altitude, speed, heading, and timestamp. From the app bar you can:
+**위치** 줄의 차트 버튼은 노드의 위치 기록을 엽니다. 지도에 있는 이동 경로와, 위도, 경도, 볼 수 있는 위성 수, 고도, 속도, 방향, 시각을 포함한 모든 위치 보고 목록이 나타납니다. 앱 막대에서 다음을 할 수 있습니다.
 
-- **Export GPX** to save the track as a GPX file. Reports without a GPS fix are left out.
-- Save the list as CSV.
-- **Clear** the recorded track, after a confirmation. This can't be undone.
-- Ask a remote node for a fresh position.
+- **GPX 내보내기**로 경로를 GPX 파일로 저장하세요. GPS 신호가 없는 보고는 제외됩니다.
+- 목록을 CSV로 저장하세요.
+- 기록된 경로를 **지우기** 하세요. 확인 후 삭제되며, 되돌릴 수 없습니다.
+- 원격 노드에 새 위치를 요청하세요.
 
 ## 이웃 정보
 
-Shows which nodes a given node can directly hear, useful for understanding mesh topology. The **Neighbor Info** row appears once that node's neighbor list has reached the app, or while the module is on for your connected node. Its log charts the neighbor count and mean SNR of each report, and lists each report and each request that got no answer. See [Local Mesh Discovery](discovery#neighbor-info) for turning the module on.
+한 노드가 직접 들을 수 있는 노드를 보여 주며, 메시 구조를 이해하는 데 유용합니다. **이웃 정보** 줄은 그 노드의 이웃 목록이 앱에 도착했거나, 내 연결 노드에서 이 모듈이 켜져 있을 때 나타납니다. 이 줄의 기록은 각 보고의 이웃 수와 평균 SNR을 차트로 보여 주며, 각 보고와 응답 없는 각 요청을 나열합니다. 모듈을 켜는 방법은 [로컬 메시 탐색](discovery#neighbor-info)을 참고하세요.
 
-## Host Metrics
+## 호스트 측정값
 
-Nodes that run MT_SW on a Linux host, such as a Raspberry Pi, report the host's own health — free memory, free disk space, one-, five-, and fifteen-minute load averages, and how long the host has been up. The **Host Metrics** row is always listed; its chart button appears once a node has reported them.
+Raspberry Pi처럼 리눅스 호스트에서 MT_SW를 실행하는 노드는 호스트 자체의 상태를 보고합니다. 여유 메모리, 여유 디스크 공간, 1분, 5분, 15분 부하 평균, 호스트가 켜진 뒤 경과 시간입니다. **호스트 측정값** 줄은 항상 나타나며, 노드가 이 값을 보고하면 차트 버튼이 나타납니다.
 
-## PAX Metrics
+## PAX 측정값
 
-A node running the PAX counter module reports how many Wi-Fi and Bluetooth devices it saw nearby, as a crowd-size estimate, and charts the two counts alongside their total. The **PAX Metrics** row is always listed; its chart button appears once a node has reported them. The counts are of devices, not people.
+PAX 카운터 모듈을 실행하는 노드는 주변에서 본 Wi-Fi 기기와 블루투스 기기 수를 보고합니다. 군중 규모를 추정한 값이며, 두 개의 수와 그 합계를 차트로 보여 줍니다. **PAX 측정값** 줄은 항상 나타나며, 노드가 이 값을 보고하면 차트 버튼이 나타납니다. 이 수는 사람 수가 아니라 기기 수입니다.
 
-## Related Topics
+## 관련 항목
 
-- [Nodes](nodes) — node list, filtering, and sorting
-- [Telemetry & Sensors](telemetry-and-sensors) — supported sensors and configuration
-- [Signal Meter](signal-meter) — how signal quality is calculated from SNR and RSSI
-- [Local Mesh Discovery](discovery) — traceroute details and neighbor info
-- [Units & Locale](units-and-locale) — temperature, distance, and speed display formats
+- [노드](nodes) — 노드 목록, 필터링과 정렬
+- [텔레메트리와 센서](telemetry-and-sensors) — 지원하는 센서와 구성
+- [신호 측정기](signal-meter) — SNR과 RSSI로 신호 품질을 계산하는 방법
+- [로컬 메시 탐색](discovery) — 경로 추적 자세한 내용과 이웃 정보
+- [단위와 지역 설정](units-and-locale) — 온도, 거리, 속도 표시 형식

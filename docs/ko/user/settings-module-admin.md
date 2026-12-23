@@ -1,8 +1,8 @@
 ---
-title: Settings — Modules & Admin
-parent: User Guide
+title: 설정 — 모듈과 관리
+parent: 사용자 가이드
 nav_order: 8
-last_updated: 2026-11-25
+last_updated: 2026-11-20
 description: Configure optional feature modules (MQTT, telemetry, canned messages, TAK, and more) and perform device administration.
 aliases:
   - modules
@@ -10,402 +10,362 @@ aliases:
   - administration
 ---
 
-# Settings — Modules & Admin
+# 설정 — 모듈과 관리
 
-Configure optional feature modules and perform device administration. Modules extend MT_SW with specialized capabilities — each can be independently enabled or disabled.
+선택 기능 모듈을 구성하고 기기를 관리합니다. 모듈은 MT_SW에 특별한 기능을 더하며, 각 모듈은 따로 켜거나 끌 수 있습니다.
 
-Enable only the modules you use. Disabling unused modules reduces airtime, saves battery, and simplifies your configuration. A module you expect can be missing for three reasons: your node's role doesn't enable it, your firmware is older than the release that added it, or the firmware build excludes it for this hardware.
+사용하는 모듈만 켜세요. 쓰지 않는 모듈을 끄면 무선 사용 시간이 줄고, 배터리를 아끼며, 구성이 단순해집니다. 기대한 모듈이 보이지 않는 이유는 세 가지입니다. 노드의 역할이 그 모듈을 켜지 않거나, 펌웨어가 그 모듈을 추가한 버전보다 오래되었거나, 이 하드웨어용 펌웨어 빌드에서 그 모듈을 제외했을 수 있습니다.
 
-Module settings use a card-based layout with toggle switches, dropdowns, text fields, and sliders:
+모듈 설정은 스위치, 드롭다운, 텍스트 칸, 슬라이더가 있는 카드 형식으로 구성됩니다.
 
-![A toggle setting in the on position](../../assets/screenshots/settings_switch.png)
+![켜진 위치에 있는 스위치 설정](../../assets/screenshots/settings_switch.png)
 
-![A dropdown setting, expanded to show its list of options](../../assets/screenshots/settings_dropdown.png)
+![펼쳐서 옵션 목록을 보여 주는 드롭다운 설정](../../assets/screenshots/settings_dropdown.png)
 
-![A text field setting with a value entered](../../assets/screenshots/settings_text_field.png)
+![값을 입력한 텍스트 칸 설정](../../assets/screenshots/settings_text_field.png)
 
-![A module settings card with its title and grouped controls](../../assets/screenshots/settings_titled_card.png)
+![제목과 묶음 조절 항목이 있는 모듈 설정 카드](../../assets/screenshots/settings_titled_card.png)
 
-## 모듈 설정
+## 모듈 구성
 
-Every module lives under **Settings → Module configuration**.
+모든 모듈은 **설정 → 모듈 구성** 아래에 있습니다.
 
-Saving a module screen restarts the node: the button reads **Save & restart**, and the node is unreachable for a few seconds afterwards. External Notification and Mesh Beacon are the exceptions: their button reads **Save**. External Notification may still restart the node for some changes, while a Mesh Beacon change applies without a restart.
+모듈 화면을 저장하면 노드가 재시작됩니다. 버튼에는 **저장 및 재시작**이라고 쓰이며, 그 뒤 몇 초 동안 노드에 연결할 수 없습니다. 외부 알림과 메시 비콘은 예외로, 버튼에 **저장**이라고 쓰입니다. 외부 알림은 일부 변경에서 여전히 노드를 재시작할 수 있지만, 메시 비콘 변경은 재시작 없이 적용됩니다.
 
-### MQTT module
+### MQTT 모듈
 
-Bridges mesh messages to and from an MQTT broker for internet connectivity. This is how you extend your mesh beyond LoRa range or integrate with home automation systems.
+메시 메시지를 MQTT 브로커와 주고받아 인터넷에 연결합니다. 이것으로 LoRa 범위 밖으로 메시를 넓히거나, 홈 자동화 시스템과 연동할 수 있습니다.
 
-| Setting                | 설명                                                                                                                                                                                                                                                                               | 기본값                   |
-| ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------- |
-| 서버 주소                  | MQTT broker address                                                                                                                                                                                                                                                              | `mqtt.meshtastic.org` |
-| 암호화 사용                 | Publish packets still encrypted with the channel key                                                                                                                                                                                                                             | On                    |
-| JSON Output Enabled    | Publish and consume MQTT messages as JSON. Shown only for a node on firmware older than 2.8, which removed JSON support, or while the setting is still on                                                                                        | Off                   |
-| Map Reporting          | Publish position to the public map — see the map reporting card that follows                                                                                                                                                                                                     | Off                   |
-| Proxy to client 사용     | Let the connected app carry the node's MQTT traffic, instead of the node reaching the broker itself                                                                                                                                                                              | Off                   |
-| MQTT 활성화               | Turn the MQTT bridge on                                                                                                                                                                                                                                                          | Off                   |
-| MQTT proxy in this app | The app-side half of **MQTT Client Proxy**: whether this app acts as that relay. It shows whether the relay is running, and can be turned on only while **MQTT Enabled** and **MQTT Client Proxy** are both on. See [MQTT](mqtt) | —                     |
-| 비밀번호                   | Authentication password                                                                                                                                                                                                                                                          | The public broker's   |
-| Root topic             | Base MQTT topic path                                                                                                                                                                                                                                                             | `msh`                 |
-| TLS Enabled            | Use a secure connection                                                                                                                                                                                                                                                          | Off                   |
-| 사용자명                   | Authentication username                                                                                                                                                                                                                                                          | The public broker's   |
-
-Turning **Map Reporting** on reveals a consent card headed _Consent to Share Unencrypted Node Data
-via MQTT_, with an **I agree.** switch under it. The rest of the card doesn't exist on screen
-until you agree:
+| 설정 | 설명 | 기본값 |
+|---------|-------------|---------|
+| 주소 | MQTT 브로커 주소 | `mqtt.meshtastic.org` |
+| 암호화 사용 | 채널 키로 여전히 암호화된 패킷을 게시 | 켜짐 |
+| JSON 출력 사용 | MQTT 메시지를 JSON으로 게시하고 받습니다. JSON 지원을 제거한 2.8 이전 펌웨어 노드, 또는 이 설정이 아직 켜져 있을 때만 표시됩니다 | 꺼짐 |
+| 지도 보고 | 공개 지도에 위치를 게시 — 이어지는 지도 보고 카드 참고 | 꺼짐 |
+| MQTT 클라이언트 프록시 | 노드가 브로커에 직접 닿는 대신, 연결된 앱이 노드의 MQTT 트래픽을 전달 | 꺼짐 |
+| MQTT 사용 | MQTT 다리를 켭니다 | 꺼짐 |
+| 이 앱의 MQTT 프록시 | **MQTT 클라이언트 프록시**의 앱 쪽 절반입니다. 이 앱이 그 중계 역할을 할지 정합니다. 중계가 실행 중인지 보여 주며, **MQTT 사용**과 **MQTT 클라이언트 프록시**가 모두 켜져 있을 때만 켤 수 있습니다. [MQTT](mqtt) 참고 | — |
+| 비밀번호 | 인증 비밀번호 | 공개 브로커의 값 |
+| 루트 주제 | 기본 MQTT 주제 경로 | `msh` |
+| TLS 사용 | 보안 연결 사용 | 꺼짐 |
+| 사용자 이름 | 인증 사용자 이름 | 공개 브로커의 값 |
 
-| Setting                | 설명                                                                                                                                                                                       |
-| ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 동의합니다. | Explicit consent to transmit your node data, including an approximate position, unencrypted. Map reporting doesn't start without it                                      |
-| Map Publish Interval   | How often to report. A dropdown of fixed intervals from 1 hour to 72 hours — nothing shorter is offered                                                                  |
-| Precision slider       | The slider has no label of its own. It sets how coarsely your position is published, from 12 to 15; the line beneath reads _±_ the resulting distance, in your own units |
+**지도 보고**를 켜면 *MQTT를 통한 암호화되지 않은 노드 데이터 공유 동의*라는 제목의 동의 카드가 나타나며,
+그 아래에 **동의합니다.** 스위치가 있습니다. 동의하기 전에는 카드의 나머지 부분이 화면에 나타나지 않습니다:
 
-See [MQTT](mqtt) for a detailed usage guide including encryption, privacy, and broker setup.
+| 설정 | 설명 |
+|---------|-------------|
+| 동의합니다. | 대략적인 위치를 포함한 노드 데이터를 암호화하지 않고 전송하는 데 대한 명시적 동의입니다. 이 동의 없이는 지도 보고가 시작되지 않습니다 |
+| 지도 게시 간격 | 보고 주기입니다. 1시간에서 72시간까지 고정된 간격의 드롭다운이며, 그보다 짧은 간격은 제공되지 않습니다 |
+| 정밀도 슬라이더 | 슬라이더에는 자체 이름이 없습니다. 위치를 얼마나 거칠게 게시할지 정하며, 12에서 15까지입니다. 아래 줄에는 *±* 와 그 결과 거리가 내 단위로 표시됩니다 |
 
-### Serial module
-
-Enables serial port communication for external device integrations (GPS modules, sensors, or custom hardware). When enabled, the node's serial port can send and receive protobuf or text data, allowing external microcontrollers or computers to interact with the mesh.
+암호화, 개인정보, 브로커 설정을 포함한 자세한 사용 안내는 [MQTT](mqtt)를 참고하세요.
 
-| Setting                                                                                          | 설명                                                                                                                                                                                                                                  | 기본값 |
-| ------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --- |
-| 시리얼 baud rate                                                                                    | Port speed, from **110 Baud** to **921600 Baud**                                                                                                                                                                                    | 기본값 |
-| 에코 활성화                                                                                           | Echo packets you send back over the serial port                                                                                                                                                                                     | Off |
-| 시리얼 모드                                                                                           | Which protocol the port speaks: **Default**, **Simple**, **Protobufs**, **Text Message**, **NMEA Positions**, or **CalTopo**, plus `WS85`, `VE_DIRECT`, `MS_CONFIG`, `LOG` and `LOGTEXT` under their firmware names | 기본값 |
-| Override Console Serial Port                                                                     | Take over the port the debug console normally uses                                                                                                                                                                                  | Off |
-| Receive data (rxd) GPIO pin / Transmit data (txd) GPIO pin | GPIO pins for the serial connection                                                                                                                                                                                                 | 0   |
-| 시리얼 활성화                                                                                          | Turn serial communication on                                                                                                                                                                                                        | Off |
-| 시간 초과                                                                                            | How long to wait before treating received data as a complete packet. 0 uses 250 ms                                                                                                                                  | 0   |
+### 시리얼 모듈
 
-### External Notification module
+외부 기기 연동(GPS 모듈, 센서, 사용자 지정 하드웨어)을 위한 시리얼 포트 통신을 켭니다. 켜면 노드의 시리얼 포트가 protobuf나 텍스트 데이터를 보내고 받을 수 있으므로, 외부 마이크로컨트롤러나 컴퓨터가 메시와 상호 작용할 수 있습니다.
 
-Controls buzzer, LED, or vibration alerts on your node hardware. Useful for devices that need to physically signal when a message arrives — particularly helpful for unattended or outdoor installations.
-
-There are two independent triggers — an incoming **message**, and a received **bell** character —
-and each can drive the LED, the buzzer and the vibration motor separately, giving six toggles. The
-firmware turns the module on, and picks the outputs, on hardware that has a buzzer, vibration motor
-or notification LED; elsewhere everything starts off.
-
-| Setting                                                                                                              | 설명                                                                                                                                     |
-| -------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| LED 출력 active high                                                                                                   | Whether the LED pin is active high or low. Shown once **Output pin GPIO** is set                                       |
-| Alert when receiving a bell / Alert GPIO buzzer when receiving a bell / Alert GPIO vibra motor when receiving a bell | Which outputs fire on a received bell character                                                                                        |
-| Alert when receiving a message / Alert GPIO buzzer when receiving a message / Vibra Motor Alert                      | Which outputs fire on an incoming message                                                                                              |
-| 외부 알림 활성화                                                                                                            | Master toggle for the module                                                                                                           |
-| GPIO Output Duration                                                                                                 | How long a single alert lasts                                                                                                          |
-| Nag Timeout                                                                                                          | Keep repeating the alert for this long until it is acknowledged. **Unset** disables nagging                            |
-| LED 출력 (GPIO)                                                                                     | Pin the LED is wired to                                                                                                                |
-| 부저 출력 (GPIO)                                                                                      | Pin the buzzer is wired to                                                                                                             |
-| 진동 출력 (GPIO)                                                                                      | Pin the vibration motor is wired to                                                                                                    |
-| 벨소리                                                                                                                  | The tone played on a PWM buzzer, in RTTTL. Can be imported from a file                                                 |
-| I2S 부저 사용                                                                                                            | Send the alert through an I2S audio output instead                                                                                     |
-| PWM 부저 사용                                                                                                            | Drive the buzzer with PWM, which allows tones rather than a single pitch. Shown once **Output pin buzzer GPIO** is set |
+| 설정 | 설명 | 기본값 |
+|---------|-------------|---------|
+| 속도 | 포트 속도, **110 Baud**부터 **921600 Baud**까지 | 기본값 |
+| 에코 | 내가 보낸 패킷을 시리얼 포트로 되돌려 보냅니다 | 꺼짐 |
+| 모드 | 포트가 사용할 프로토콜: **기본값**, **간단**, **Protobufs**, **텍스트 메시지**, **NMEA 위치**, **CalTopo**, 그리고 펌웨어 이름으로 `WS85`, `VE_DIRECT`, `MS_CONFIG`, `LOG`, `LOGTEXT` | 기본값 |
+| 콘솔 시리얼 포트 재정의 | 디버그 콘솔이 보통 쓰는 포트를 넘겨받습니다 | 꺼짐 |
+| 수신 데이터(rxd) GPIO 핀 / 송신 데이터(txd) GPIO 핀 | 시리얼 연결용 GPIO 핀 | 0 |
+| 시리얼 사용 | 시리얼 통신을 켭니다 | 꺼짐 |
+| 시간 제한 | 받은 데이터를 완전한 패킷으로 보기 전에 기다리는 시간. 0이면 250 ms를 씁니다 | 0 |
 
-### Store & Forward module
+### 외부 알림 모듈
 
-Buffers messages for nodes that were temporarily offline, then replays them when those nodes reconnect. Essential for meshes where nodes go in and out of range regularly — ensures messages aren't lost during brief disconnections. A server needs an ESP32 with PSRAM or a Linux `meshtasticd` node. A node in the Router or Router Late role acts as a server even with the server setting off.
+노드 하드웨어의 부저, LED, 진동 알림을 제어합니다. 메시지가 도착했을 때 기기가 물리적으로 신호를 보내야 하는 경우에 유용하며, 특히 무인 설치나 야외 설치에 도움이 됩니다.
 
-| Setting                   | 설명                                                                                 | 기본값 |
-| ------------------------- | ---------------------------------------------------------------------------------- | --- |
-| History Return Max        | Most stored messages returned per request. 0 uses 25               | 0   |
-| History Return Window     | How far back, in minutes, stored messages are returned. 0 uses 240 | 0   |
-| Number of records         | Most messages to store. 0 uses three quarters of the free PSRAM    | 0   |
-| Send Heartbeat            | Periodically announce that this node is a store-and-forward server                 | Off |
-| 서버                        | Act as a store-and-forward server for the mesh                                     | Off |
-| Store and Forward Enabled | Turn store and forward on                                                          | Off |
+독립적인 트리거는 두 가지입니다. 들어오는 **메시지**와, 받은 **벨** 문자입니다.
+각 트리거는 LED, 부저, 진동 모터를 따로 작동시킬 수 있으므로 토글은 여섯 개입니다. 펌웨어는
+부저, 진동 모터 또는 알림 LED가 있는 하드웨어에서만 모듈을 켜고 출력을 고릅니다. 그 밖의 하드웨어에서는
+모든 항목이 꺼진 상태로 시작합니다.
 
-### Range Test module
+| 설정 | 설명 |
+|---------|-------------|
+| 활성 | LED 핀이 high 또는 low 중 어느 쪽에서 작동하는지 정합니다. **출력 핀 GPIO**를 설정하면 나타납니다 |
+| 벨을 받을 때 알림 / 벨을 받을 때 GPIO 부저 알림 / 벨을 받을 때 GPIO 진동 모터 알림 | 받은 벨 문자에서 어떤 출력이 작동할지 정합니다 |
+| 메시지를 받을 때 알림 / 메시지를 받을 때 GPIO 부저 알림 / 진동 모터 알림 | 들어오는 메시지에서 어떤 출력이 작동할지 정합니다 |
+| 외부 알림 사용 | 모듈의 주 스위치 |
+| GPIO 출력 지속 시간 | 알림 하나가 지속되는 시간 |
+| 반복 알림 시간 제한 | 확인될 때까지 이 시간 동안 알림을 반복합니다. **설정 안 함**이면 반복하지 않습니다 |
+| 출력 핀 GPIO | LED가 연결된 핀 |
+| 출력 핀 부저 GPIO | 부저가 연결된 핀 |
+| 출력 핀 진동 GPIO | 진동 모터가 연결된 핀 |
+| 벨소리 | PWM 부저에서 재생되는 소리이며, RTTTL 형식입니다. 파일에서 가져올 수 있습니다 |
+| I2S를 부저로 사용 | 대신 I2S 오디오 출력으로 알림을 보냅니다 |
+| PWM 부저 사용 | PWM으로 부저를 구동합니다. 한 음 대신 여러 음을 낼 수 있습니다. **출력 핀 부저 GPIO**를 설정하면 나타납니다 |
 
-Automated range testing tool for evaluating link quality between nodes. When enabled, the node periodically transmits test messages with incrementing counters. A receiver node logs these messages, allowing you to walk or drive away and later analyze at what distance messages stopped arriving.
+### 저장 후 전달 모듈
 
-Range Test only works on a secured primary channel. As long as your primary channel still uses the
-default channel key, the interval and CSV controls stay disabled — you can still switch an
-already-enabled module off — and saving force-disables the module if the channel has reverted to
-public.
+일시적으로 오프라인인 노드를 위해 메시지를 보관했다가, 그 노드가 다시 연결되면 재전송합니다. 노드가 범위에 들어왔다 나갔다 자주 하는 메시에서 필수적이며, 짧은 연결 끊김 동안 메시지가 사라지지 않게 합니다. 서버에는 PSRAM이 있는 ESP32 또는 리눅스 `meshtasticd` 노드가 필요합니다. 라우터 또는 늦은 라우터 역할의 노드는 서버 설정이 꺼져 있어도 서버 역할을 합니다.
 
-| Setting                                                   | 설명                                                                                                                  | 기본값 |
-| --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- | --- |
-| 거리 테스트 활성화                                                | Turn range testing on                                                                                               | Off |
-| .CSV 파일 저장 (EPS32만 동작) | Log received test data as a CSV on the node's own filesystem. ESP32 nodes only                      | Off |
-| Sender Interval                                           | Time between test transmissions, chosen from a dropdown of fixed intervals. **Unset** stops sending | 해제  |
+| 설정 | 설명 | 기본값 |
+|---------|-------------|---------|
+| 기록 반환 최대 수 | 요청 한 번에 반환하는 저장된 메시지의 최대 수. 0이면 25를 씁니다 | 0 |
+| 기록 반환 기간 | 저장된 메시지를 몇 분 전까지 반환할지. 0이면 240을 씁니다 | 0 |
+| 기록 수 | 저장할 메시지의 최대 수. 0이면 남은 PSRAM의 4분의 3을 씁니다 | 0 |
+| 하트비트 보내기 | 이 노드가 저장 후 전달 서버라고 주기적으로 알립니다 | 꺼짐 |
+| 서버 | 메시를 위해 저장 후 전달 서버로 동작합니다 | 꺼짐 |
+| 저장 후 전달 사용 | 저장 후 전달을 켭니다 | 꺼짐 |
 
-### Telemetry module
+### 범위 테스트 모듈
 
-Controls what telemetry data your node shares with the mesh. Telemetry includes device health (battery, uptime) and environmental sensor data (temperature, humidity, pressure).
+노드 사이의 연결 품질을 평가하는 자동 범위 테스트 도구입니다. 켜면 노드가 증가하는 카운터와 함께 테스트 메시지를 주기적으로 보냅니다. 수신 노드는 이 메시지를 기록하므로, 걸어가거나 운전하며 멀어진 뒤 메시지가 어느 거리에서 오지 않기 시작했는지 나중에 분석할 수 있습니다.
 
-Each of the four metric groups has its own enable toggle and its own interval, so you can report
-battery health often and sensors rarely. The intervals run from 30 minutes to 72 hours.
+범위 테스트는 보안이 적용된 기본 채널에서만 작동합니다. 기본 채널이 여전히 기본 채널 키를 쓰는 동안에는
+간격과 CSV 조절 항목이 비활성화됩니다. 이미 켜진 모듈은 끌 수 있습니다. 채널이 공개 상태로 되돌아가면
+저장할 때 모듈이 강제로 꺼집니다.
 
-| Setting                           | 설명                                                                                                                                                                                          | 기본값 |
-| --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --- |
-| 대기질 메트릭 모듈 사용                     | Report particulate and CO₂ sensor data                                                                                                                                                      | Off |
-| Air Quality Metrics Interval      | How often to report them                                                                                                                                                                    | —   |
-| Broadcast Device Metrics          | Send device metrics to the mesh. When it is off, they go only to connected clients. Only shown on firmware 2.7.13 and newer | Off |
-| Device Metrics Interval           | How often to report battery, uptime and channel utilization                                                                                                                                 | —   |
-| 환경 메트릭에서 화씨 사용                    | Use °F on the device's display. This is the node's screen only — the app follows your phone's locale, see [Units & Locale](units-and-locale)            | Off |
-| 환경 메트릭 모듈 사용                      | Report the attached environment sensors                                                                                                                                                     | Off |
-| Environment Metrics Interval      | How often to report them                                                                                                                                                                    | —   |
-| 전력 메트릭 모듈 사용                      | Report the per-channel voltage and current readings                                                                                                                                         | Off |
-| Power Metrics Interval            | How often to report them                                                                                                                                                                    | —   |
-| 전력 메트릭 화면 사용                      | Also show power readings on the device's display                                                                                                                                            | Off |
-| Show air quality on device screen | Also show air quality readings on the device's display. Shown for firmware 2.7.18 and later                                                 | Off |
-| Show environment on device screen | Also show environment readings on the device's display                                                                                                                                      | Off |
+| 설정 | 설명 | 기본값 |
+|---------|-------------|---------|
+| 범위 테스트 사용 | 범위 테스트를 켭니다 | 꺼짐 |
+| 저장 | 받은 테스트 데이터를 노드 자체 파일 시스템에 CSV로 기록합니다. ESP32 노드만 해당 | 꺼짐 |
+| 송신 간격 | 테스트 송신 사이의 시간. 고정 간격 드롭다운에서 고릅니다. **설정 안 함**이면 송신을 멈춥니다 | 설정 안 함 |
 
-See [Telemetry & Sensors](telemetry-and-sensors) for supported sensors and configuration recommendations.
+### 텔레메트리 모듈
 
-### Canned Message module
+노드가 메시와 공유할 텔레메트리 데이터를 정합니다. 텔레메트리에는 기기 상태(배터리, 가동 시간)와 환경 센서 데이터(온도, 습도, 기압)가 포함됩니다.
 
-Pre-configured messages accessible from the node's physical buttons (for nodes with rotary encoders, keypads, or similar input hardware). Define a list of quick-send messages that can be transmitted without a phone connected — ideal for field use.
+네 가지 측정값 그룹에는 각각 고유한 켜기 스위치와 간격이 있으므로, 배터리 상태는 자주 보고하고
+센서는 드물게 보고할 수 있습니다. 간격은 30분에서 72시간까지입니다.
 
-| Setting                                                                      | 설명                                                                                                                                                 | 기본값   |
-| ---------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- | ----- |
-| Clockwise Rotary Event / Counterclockwise Rotary Event / Encoder Press Event | Which key event each encoder action produces: **None**, **Up**, **Down**, **Left**, **Right**, **Select**, **Back**, or **Cancel** | 없음    |
-| 메시지기기                                                                        | Newline-separated list of messages                                                                                                                 | Empty |
-| Pin A / Pin B / Press Pin                                                    | The three pins the rotary encoder is wired to                                                                                                      | 0     |
-| Rotary Encoder                                                               | Use a rotary encoder as the input device                                                                                                           | Off   |
-| 벨 전송                                                                         | Send a bell character alongside the message, so a receiving node's External Notification module can sound                                          | Off   |
-| Up/Down/Select Input                                                         | A separate, simpler input scheme using up/down/select buttons rather than an encoder                                                               | Off   |
+| 설정 | 설명 | 기본값 |
+|---------|-------------|---------|
+| 공기 질 측정값 사용 | 입자와 CO₂ 센서 데이터를 보고합니다 | 꺼짐 |
+| 공기 질 측정값 간격 | 보고 주기 | — |
+| 기기 측정값 방송 | 기기 측정값을 메시로 보냅니다. 꺼져 있으면 연결된 클라이언트에만 보냅니다. 펌웨어 2.7.13 이상에서만 표시됩니다 | 꺼짐 |
+| 기기 측정값 간격 | 배터리, 가동 시간, 채널 사용률을 보고하는 주기 | — |
+| 화씨로 표시 | 기기 화면에 °F를 사용합니다. 노드 화면에만 적용되며, 앱은 휴대폰의 지역 설정을 따릅니다. [단위와 지역 설정](units-and-locale) 참고 | 꺼짐 |
+| 환경 측정값 사용 | 연결된 환경 센서를 보고합니다 | 꺼짐 |
+| 환경 측정값 간격 | 보고 주기 | — |
+| 전력 측정 사용 | 채널별 전압과 전류 값을 보고합니다 | 꺼짐 |
+| 전력 측정값 간격 | 보고 주기 | — |
+| 전력 화면 | 전력 값을 기기 화면에도 보여 줍니다 | 꺼짐 |
+| 기기 화면에 공기 질 표시 | 공기 질 값을 기기 화면에도 보여 줍니다. 펌웨어 2.7.18 이상에서 표시됩니다 | 꺼짐 |
+| 기기 화면에 환경 표시 | 환경 값을 기기 화면에도 보여 줍니다 | 꺼짐 |
 
-Some boards with built-in encoders or keys come with the input settings filled in. Two older
-fields, **Canned message enabled** and **Allow input source**, appear only for a node on firmware
-older than 2.7, or while they still hold a value.
+지원하는 센서와 구성 권장 사항은 [텔레메트리와 센서](telemetry-and-sensors)를 참고하세요.
 
-### Audio module
+### 미리 정한 메시지 모듈
 
-Codec2 audio support for low-bandwidth voice communication over the mesh. This is an **experimental** feature that encodes voice into very small data packets using the Codec2 codec. It needs specific hardware, an I2S microphone and speaker, and the voice quality is low.
+노드의 물리 버튼으로 쓸 수 있는 미리 구성된 메시지입니다(로터리 엔코더, 키패드 또는 비슷한 입력 하드웨어가 있는 노드). 전화기 연결 없이 보낼 수 있는 빠른 메시지 목록을 정의합니다. 현장 사용에 이상적입니다.
 
-| Setting             | 설명                                                                                                                     | 기본값 |
-| ------------------- | ---------------------------------------------------------------------------------------------------------------------- | --- |
-| CODEC2 샘플 레이트       | Codec2 bitrate, from **450 bps** to **3200 bps**. Lower rates use less bandwidth and give poorer audio | 기본값 |
-| CODEC2 활성화          | Turn the audio module on                                                                                               | Off |
-| I2S Clock Pin       | GPIO pin for the I2S bit clock                                                                                         | 0   |
-| I2S Data In Pin     | GPIO pin for I2S data in                                                                                               | 0   |
-| I2S Data Out Pin    | GPIO pin for I2S data out                                                                                              | 0   |
-| I2S Word Select Pin | GPIO pin for I2S word select                                                                                           | 0   |
-| PTT 핀               | GPIO pin for the push-to-talk button. 0 uses GPIO 39                                                   | 0   |
+| 설정 | 설명 | 기본값 |
+|---------|-------------|---------|
+| 시계 방향 회전 이벤트 / 반시계 방향 회전 이벤트 / 엔코더 누름 이벤트 | 엔코더의 각 동작이 만드는 키 이벤트입니다: **없음**, **위**, **아래**, **왼쪽**, **오른쪽**, **선택**, **뒤로**, **취소** 중 하나 | 없음 |
+| 메시지 | 줄바꿈으로 구분된 메시지 목록 | 비어 있음 |
+| 핀 A / 핀 B / 누름 핀 | 로터리 엔코더가 연결된 세 핀 | 0 |
+| 로터리 엔코더 | 로터리 엔코더를 입력 장치로 씁니다 | 꺼짐 |
+| 벨 보내기 | 메시지와 함께 벨 문자를 보내서, 받는 노드의 외부 알림 모듈이 울릴 수 있게 합니다 | 꺼짐 |
+| 위/아래/선택 입력 | 엔코더 대신 위/아래/선택 버튼을 쓰는 별도의 더 단순한 입력 방식입니다 | 꺼짐 |
 
-### Remote Hardware module
+내장 엔코더나 키가 있는 일부 보드는 입력 설정이 미리 채워져 있습니다. **미리 정한 메시지 사용**과
+**입력 소스 허용**이라는 두 가지 오래된 항목은 펌웨어 2.7 이전 노드이거나, 값이 아직 남아 있을 때만 나타납니다.
 
-GPIO control over the mesh network. Allows a remote node to read or write GPIO pins on another node — useful for activating relays, reading switches, or controlling external hardware from a distance.
+### 오디오 모듈
 
-> ⚠️ **Warning:** Turning on **Allow undefined pin access** gives remote nodes access to all GPIO pins, which could interfere with the node's own hardware. Turn it on only on dedicated GPIO nodes.
+저대역폭 음성 통신을 위한 Codec2 오디오 지원입니다. 이것은 **실험적** 기능입니다. Codec2 코덱으로 음성을 아주 작은 데이터 패킷으로 인코딩합니다. 특정 하드웨어, I2S 마이크와 스피커가 필요하며, 음질은 낮습니다.
 
-| Setting                    | 설명                                                              | 기본값 |
-| -------------------------- | --------------------------------------------------------------- | --- |
-| Allow undefined pin access | Allow access to any GPIO pin (security risk) | Off |
-| Available pins             | Up to 4 GPIO pins this node exposes for remote read/write       | 없음  |
-| 원격 하드웨어 활성화                | Turn remote GPIO access on                                      | Off |
+| 설정 | 설명 | 기본값 |
+|---------|-------------|---------|
+| 비트레이트 | Codec2 비트레이트, **450 bps**부터 **3200 bps**까지. 낮은 값은 대역폭을 적게 쓰지만 음질이 떨어집니다 | 기본값 |
+| Codec2 사용 | 오디오 모듈을 켭니다 | 꺼짐 |
+| I2S 클록 핀 | I2S 비트 클록용 GPIO 핀 | 0 |
+| I2S 데이터 입력 핀 | I2S 데이터 입력용 GPIO 핀 | 0 |
+| I2S 데이터 출력 핀 | I2S 데이터 출력용 GPIO 핀 | 0 |
+| I2S 워드 선택 핀 | I2S 워드 선택용 GPIO 핀 | 0 |
+| PTT 핀 | 누르고 말하기 버튼용 GPIO 핀. 0이면 GPIO 39를 씁니다 | 0 |
 
-### Neighbor Info module
+### 원격 하드웨어 모듈
 
-Broadcasts information about directly heard neighbors, enabling mesh topology mapping. Each enabled node periodically shares a list of the other nodes it can hear and their signal quality.
+메시 네트워크를 통한 GPIO 제어입니다. 원격 노드가 다른 노드의 GPIO 핀을 읽거나 쓸 수 있습니다. 릴레이 작동, 스위치 읽기, 먼 곳의 외부 하드웨어 제어에 유용합니다.
 
-| Setting         | 설명                                                                                                                                                   | 기본값                                     |
-| --------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------- |
-| 이웃 정보 활성화       | Turn neighbor broadcasting on                                                                                                                        | Off                                     |
-| LoRa로 전송        | Also broadcast neighbor info over LoRa, not just MQTT and the connected app. Unavailable on a channel using the default key and name | Off                                     |
-| Update Interval | How often to broadcast the neighbor list, in seconds. Minimum 4 hours                                                                | 0 (firmware default) |
+> ⚠️ **경고:** **정의되지 않은 핀 접근 허용**을 켜면 원격 노드가 모든 GPIO 핀에 접근할 수 있으며, 이는 노드 자체의 하드웨어를 방해할 수 있습니다. 전용 GPIO 노드에서만 켜세요.
 
-See [Local Mesh Discovery](discovery) for how to use neighbor data for mesh topology exploration.
+| 설정 | 설명 | 기본값 |
+|---------|-------------|---------|
+| 정의되지 않은 핀 접근 허용 | 모든 GPIO 핀 접근을 허용합니다(보안 위험) | 꺼짐 |
+| 사용 가능한 핀 | 이 노드가 원격 읽기/쓰기용으로 노출하는 GPIO 핀 최대 4개 | 없음 |
+| 원격 하드웨어 사용 | 원격 GPIO 접근을 켭니다 | 꺼짐 |
 
-### Ambient Lighting module
+### 이웃 정보 모듈
 
-Controls onboard NeoPixel or other addressable RGB LEDs on supported hardware. Can be used for visual status indicators, notification lights, or decorative effects.
+직접 들리는 이웃에 대한 정보를 방송하여 메시 구조 지도를 만들 수 있게 합니다. 이 기능을 켠 각 노드는 자기가 들을 수 있는 다른 노드 목록과 그 신호 품질을 주기적으로 공유합니다.
 
-Pick the color with the swatch's **Preset colors** row or the **Red**, **Green** and **Blue** sliders.
-**Advanced** opens number fields for the same three values.
+| 설정 | 설명 | 기본값 |
+|---------|-------------|---------|
+| 이웃 정보 사용 | 이웃 방송을 켭니다 | 꺼짐 |
+| LoRa로 송신 | 이웃 정보를 MQTT와 연결된 앱뿐 아니라 LoRa로도 방송합니다. 기본 키와 기본 이름을 쓰는 채널에서는 사용할 수 없습니다 | 꺼짐 |
+| 업데이트 간격 | 이웃 목록을 방송하는 주기(초 단위). 최소 4시간 | 0 (펌웨어 기본값) |
 
-| Setting            | 설명                                        | 기본값                          |
-| ------------------ | ----------------------------------------- | ---------------------------- |
-| 전류                 | LED drive current, 0 to 31                | 10                           |
-| LED 상태             | Turn the LED on or off                    | Off                          |
-| Red / Green / Blue | Individual color channel values, 0 to 255 | Derived from the node number |
+메시 구조 탐색에 이웃 데이터를 쓰는 방법은 [로컬 메시 탐색](discovery)을 참고하세요.
 
-### Detection Sensor module
+### 주변 조명 모듈
 
-Turns your node into a motion or door sensor alert system. When a GPIO pin detects a state change (motion detected, door opened), the node broadcasts an alert message over the mesh.
+지원하는 하드웨어에서 내장 NeoPixel 또는 기타 주소 지정 가능한 RGB LED를 제어합니다. 상태 표시등, 알림등, 장식 효과로 쓸 수 있습니다.
 
-| Setting                                   | 설명                                                                                                                                                                | 기본값                                                                                  |
-| ----------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
-| 감지 센서 활성화                                 | Turn the detection sensor on. It also has to be on for nodes that receive its alerts or chart its log                                             | Off                                                                                  |
-| 상태 모니터링 GPIO 핀                            | GPIO pin connected to the sensor. 0 disables the module                                                                                           | 0                                                                                    |
-| Minimum time between detection broadcasts | Minimum time between alert broadcasts                                                                                                                             | 0, which the firmware treats as 1 hour (12 hours on Router roles) |
-| 식별 이름                                     | Custom name for this sensor, used in its messages                                                                                                                 | Empty                                                                                |
-| 벨 전송                                      | Include a bell character in alerts                                                                                                                                | Off                                                                                  |
-| State Broadcast Interval                  | How often to send the sensor's state whether or not anything was detected. **Unset** sends only on detection                                      | 해제                                                                                   |
-| Trigger Type                              | How the pin's state maps to a detection event: **High**, **Low**, **Rising Edge**, **Falling Edge**, **Either Edge High**, or **Either Edge Low** | High                                                                                 |
-| Use Internal Pull-up                      | Enable the pin's internal pull-up resistor                                                                                                                        | Off                                                                                  |
+색은 견본의 **사전 설정 색** 줄이나 **빨강**, **초록**, **파랑** 슬라이더로 고릅니다.
+**고급**을 열면 같은 세 값을 숫자 칸으로 입력할 수 있습니다.
 
-### Paxcounter module
+| 설정 | 설명 | 기본값 |
+|---------|-------------|---------|
+| 전류 | LED 구동 전류, 0부터 31까지 | 10 |
+| LED 상태 | LED를 켜거나 끕니다 | 꺼짐 |
+| 빨강 / 초록 / 파랑 | 색 채널 각각의 값, 0부터 255까지 | 노드 번호에서 계산 |
 
-People counter using Wi-Fi and BLE probe requests. Counts nearby devices by passively listening for probe requests that phones and laptops emit when scanning for networks. Available only on ESP32 devices. Counts are approximate, since one person may carry several devices, so the module suits estimating foot traffic at trailheads or event venues.
+### 감지 센서 모듈
 
-| Setting                                 | 설명                                                                                                       | 기본값                                     |
-| --------------------------------------- | -------------------------------------------------------------------------------------------------------- | --------------------------------------- |
-| BLE Threshold (dBm)  | The same cut-off for BLE advertisements                                                                  | 0, which the firmware treats as −80 dBm |
-| 팍스카운터 활성화                               | Turn people counting on. Wi-Fi and Bluetooth must both be off on the node for it to work | Off                                     |
-| Update Interval                         | How often to report counts                                                                               | —                                       |
-| WiFi Threshold (dBm) | Ignore Wi-Fi probes weaker than this, so distant devices aren't counted                                  | 0, which the firmware treats as −80 dBm |
+노드를 움직임 감지 또는 문 열림 감지 알림 시스템으로 바꿉니다. GPIO 핀이 상태 변화(움직임 감지, 문 열림)를 감지하면, 노드가 메시를 통해 알림 메시지를 방송합니다.
 
-### Status Message module
+| 설정 | 설명 | 기본값 |
+|---------|-------------|---------|
+| 감지 센서 사용 | 감지 센서를 켭니다. 알림을 받는 노드나 기록 차트를 보는 노드에서도 켜져 있어야 합니다 | 꺼짐 |
+| 감시할 GPIO 핀 | 센서에 연결된 GPIO 핀. 0이면 모듈을 끕니다 | 0 |
+| 감지 방송 사이 최소 시간 | 알림 방송 사이의 최소 시간 | 0이면 펌웨어가 1시간으로 처리합니다(라우터 역할에서는 12시간) |
+| 이름 | 이 센서의 사용자 지정 이름이며, 그 메시지에 쓰입니다 | 비어 있음 |
+| 벨 보내기 | 알림에 벨 문자를 포함합니다 | 꺼짐 |
+| 상태 방송 간격 | 아무것도 감지되지 않아도 센서 상태를 보내는 주기. **설정 안 함**이면 감지했을 때만 보냅니다 | 설정 안 함 |
+| 트리거 유형 | 핀 상태가 감지 이벤트와 어떻게 대응하는지 정합니다: **High**, **Low**, **상승 에지**, **하강 에지**, **양쪽 에지 High**, **양쪽 에지 Low** | High |
+| 내부 풀업 사용 | 핀의 내부 풀업 저항을 켭니다 | 꺼짐 |
 
-The status message has no module screen. It is edited with the rest of the node's identity, on
-[Settings — Radio & User](settings-radio-user#user-profile).
+### Paxcounter 모듈
 
-### Mesh Beacon module
+Wi-Fi와 BLE 프로브 요청을 이용한 사람 수 계산 기능입니다. 전화기와 노트북이 네트워크를 찾을 때 내보내는 프로브 요청을 수동으로 들어서, 주변 기기를 셉니다. ESP32 기기에서만 사용할 수 있습니다. 한 사람이 기기를 여러 개 가지고 있을 수 있으므로 셈은 대략적입니다. 그래서 이 모듈은 등산로 입구나 행사장의 유동 인구를 추정하는 데 적합합니다.
 
-Broadcasts an invitation to your mesh, and receives invitations from others. The entry appears only
-on nodes running firmware 2.8.0 or newer. See [Local Mesh Discovery](discovery) for the full
-walkthrough.
+| 설정 | 설명 | 기본값 |
+|---------|-------------|---------|
+| BLE 임계값 (dBm) | BLE 광고에 대한 같은 기준선 | 0이면 펌웨어가 −80 dBm으로 처리합니다 |
+| PAX 카운터 사용 | 사람 수 계산을 켭니다. 작동하려면 노드에서 Wi-Fi와 블루투스가 모두 꺼져 있어야 합니다 | 꺼짐 |
+| 업데이트 간격 | 수를 보고하는 주기 | — |
+| Wi-Fi 임계값 (dBm) | 이 값보다 약한 Wi-Fi 프로브는 무시하여, 먼 기기를 세지 않습니다 | 0이면 펌웨어가 −80 dBm으로 처리합니다 |
 
-### TAK module
+### 상태 메시지 모듈
 
-Team Awareness Kit integration for interoperability with ATAK and WinTAK. The entry is labeled
-**TAK (ATAK)**. Two things have to be true before it appears in the module list: the node runs
-firmware 2.8.0 or newer, and its **Device Role** on **Settings → Device configuration → Device** is
-set to **TAK** or **TAK Tracker**. See [TAK Integration](tak) for detailed setup and usage.
+상태 메시지에는 모듈 화면이 없습니다. 노드의 신원 정보와 함께
+[설정 — 기기와 사용자](settings-radio-user#user-profile)에서 편집합니다.
+
+### 메시 비콘 모듈
+
+내 메시에 초대를 방송하고, 다른 노드에서 오는 초대를 받습니다. 이 항목은 펌웨어 2.8.0 이상을 실행하는 노드에만 나타납니다.
+전체 안내는 [로컬 메시 탐색](discovery)을 참고하세요.
+
+### TAK 모듈
+
+ATAK 및 WinTAK과 상호 운용하기 위한 Team Awareness Kit 연동입니다. 항목 이름은 **TAK (ATAK)**입니다.
+모듈 목록에 나타나려면 두 가지 조건이 참이어야 합니다. 노드가 펌웨어 2.8.0 이상을 실행해야 하고,
+**설정 → 기기 구성 → 기기**의 **기기 역할**이 **TAK** 또는 **TAK 추적기**로 설정되어 있어야 합니다.
+자세한 설정과 사용법은 [TAK 연동](tak)을 참고하세요.
 
 ## 관리
 
-### 원격 설정
+### 원격 관리
 
-Remote administration changes another node's settings over the mesh. The target node must list your node's public key as one of its **Admin Key** entries, set on its **Settings → Security** screen.
+원격 관리는 메시를 통해 다른 노드의 설정을 바꿉니다. 대상 노드는 내 노드의 공개 키를 **관리 키** 항목 중 하나로 가지고 있어야 하며, 이는 대상 노드의 **설정 → 보안** 화면에서 설정합니다.
 
-1. Tap the target node in the node list to open its detail screen.
-2. In the **Administration** card, tap **Remote Administration**. The app first establishes a session with the node, showing _Establishing remote session…_, then opens its **Settings**.
-3. Modify configuration.
-4. Tap **Save** or **Save & restart**. The changes are sent over the mesh.
+1. 노드 목록에서 대상 노드를 눌러 상세 화면을 여세요.
+2. **관리** 카드에서 **원격 관리**를 누르세요. 앱은 먼저 노드와 세션을 설정하며 *원격 세션 설정 중…*을 표시한 뒤, 노드의 **설정**을 엽니다.
+3. 구성을 바꾸세요.
+4. **저장** 또는 **저장 및 재시작**을 누르세요. 변경 사항은 메시를 통해 전송됩니다.
 
-#### Contacts and favorites on a remote node
+### 기기 작업
 
-A remote node's **Settings** has a **Contacts and favorites** row that edits that node's own node database, not your radio's. It lists the nodes your radio knows, with your own node first, then your favorites, then the most recently heard. Each has buttons for **Send contact & favorite**, **Unfavorite**, **Ignore**, **Unignore** and **Remove**. **Ignore** and **Remove** ask before sending. To send a node your radio doesn't know, paste its contact URL and use the same button there.
+**설정 → 관리**에는 한 번만 하는 작업이 있으며, 각각 확인 대화 상자 뒤에 있습니다.
 
-- **Send contact & favorite** gives the remote node that node's public key, so the two can exchange direct messages, and favorites it there. It is the only way to favorite a node on the remote node, because a favorite sent on its own does nothing for a node the remote node doesn't know.
-- On a **Client Base** remote node, **Send contact & favorite** sends the contact, waits for the remote node to confirm it, then sends the favorite. If the contact isn't confirmed, the favorite isn't sent. Favorites change what a Client Base rebroadcasts.
-- A node your radio has no trusted public key for stays in the list, but its **Send contact & favorite** button is disabled. It can still be unfavorited, ignored, unignored and removed.
-- **Ignore** makes the remote node drop that node's packets and delete what it stored from it. **Unignore** lifts the block.
-- **Remove** deletes the node from the remote node's database until it hears from it again.
-- The remote node can't report which favorites or contacts it already holds, so the list shows your radio's nodes, not its.
+| 작업 | 하는 일 |
+|---|---|
+| 시간 설정 | 휴대폰의 시계를 노드에 보냅니다 |
+| 재부팅 | 노드를 다시 시작합니다 |
+| DFU 모드로 재부팅 | nRF52 노드를 부트로더로 다시 시작합니다. 새 펌웨어를 설치하거나 초기화할 때까지 노드는 메시에서 벗어난 상태로 있습니다. 부트로더 2.6.0 이상에서는 6분 동안 업데이트 활동이 없으면 설치된 펌웨어로 부팅합니다. nRF52 노드에서만 표시됩니다 |
+| 종료 | 노드 전원을 끕니다 |
+| 공장 초기화 | 모든 설정을 공장 기본값으로 되돌립니다 |
+| 노드 DB 초기화 | 노드 데이터베이스를 지웁니다. 이 대화 상자에는 **즐겨찾기 보존?** 스위치가 있습니다 |
 
-Each button shows the result under the node: acknowledged, or no confirmation.
+> ⚠️ **경고:** 공장 초기화는 모든 설정, 채널, 키를 지우며 되돌릴 수 없습니다. 초기화하기 전에 **구성 내보내기**로 노드 설정을 저장하고, 보안 화면의 **키 백업**으로 키를 저장하세요. 그래야 나중에 둘 다 되돌릴 수 있습니다.
 
-### Device Actions
+### 백업과 복원
 
-**Settings → Administration** holds one-shot actions, each behind a confirmation dialog:
+**설정 → 백업과 복원**에서 **구성 내보내기**를 누르면 연결된 노드의 전체 구성을 파일로 저장하고,
+**구성 가져오기**를 누르면 저장한 파일을 다시 읽어 들입니다. 트래픽 관리 설정은 내보내지만, 가져올 때는 적용되지 않습니다.
+공장 초기화 전이나, 한 노드의 설정을 다른 노드로 옮기고 싶을 때 내보내세요. 이 항목은 내 노드에서만 표시되며, 원격 관리에서는 표시되지 않습니다.
 
-| Action               | What it does                                                                                                                                                                                                                                                                                                            |
-| -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Set time             | Sends your phone's clock to the node                                                                                                                                                                                                                                                                                    |
-| 재부팅                  | Restarts the node                                                                                                                                                                                                                                                                                                       |
-| Reboot into DFU mode | Restarts an nRF52 node into its bootloader, where it stays off the mesh until new firmware is flashed or it is reset. On bootloader 2.6.0 and later it boots the installed firmware after 6 minutes with no update activity. Shown only for nRF52 nodes |
-| 종료                   | Powers the node down                                                                                                                                                                                                                                                                                                    |
-| 공장초기화                | Returns every setting to its factory default                                                                                                                                                                                                                                                                            |
-| 노드 목록 리셋             | Clears the node database. This dialog carries a **Preserve Favorites?** switch                                                                                                                                                                                                                          |
+같은 항목은 노드용 앱 자체 데이터도 백업합니다. 노드의 설정이 아니라, 앱에 저장된 메시지와 노드 정보입니다.
 
-> ⚠️ **Warning:** Factory reset erases all settings, channels, and keys, and cannot be undone. Before you reset, use **Export configuration** to save the node's settings and **Backup Keys** on the Security screen to save its keys, so you can put both back afterwards.
+- **앱 데이터 백업**은 그 데이터를 노드 이름과 날짜가 붙은 파일로 저장합니다.
+- **앱 데이터 복원**은 확인 후, 그 노드의 앱 메시지와 노드 정보를 백업 내용으로 바꿉니다.
+  손상되지 않은 백업만 받으며, 같은 데이터베이스 버전의 앱이 만든 백업만 허용합니다.
+  복원은 앱을 다시 시작하고 그 노드에 다시 연결한 뒤에 적용됩니다.
 
-### 백업 & 복구
-
-**Settings → Backup & Restore** writes the connected node's whole configuration to a file with
-**Export configuration**, and reads a saved file back in with **Import configuration**.
-Traffic Management settings are exported but not applied on import. Export before a factory
-reset, or to copy one node's setup onto another. The section is shown for your
-own node only, not over remote admin.
-
-The same section backs up the app's own data for a node: its messages and nodes as stored in the
-app, not the node's settings.
-
-- **Back up app data** saves that data to a file named after the node and the date.
-- **Restore app data** replaces the app's messages and nodes for that node with a backup, after a
-  confirmation. It accepts only an undamaged backup made by an app with the same database version.
-  The restore takes effect after you restart the app and reconnect to that node.
-
-Both disconnect the node first, after asking, and act on the data of the node that was connected.
-With no node connected they act on the most recently connected node. They stay disabled, with
-the line _Connect to a radio first. There is no app data to back up or restore yet._, until the
-app has stored data for some node.
+두 작업은 먼저 확인을 묻고, 노드 연결을 먼저 끊습니다. 그리고 연결되어 있던 노드의 데이터를 대상으로 합니다.
+연결된 노드가 없으면 가장 최근에 연결했던 노드를 대상으로 합니다. 앱에 어떤 노드의 데이터라도 저장되기 전까지는
+*백업하거나 복원할 앱 데이터가 아직 없습니다. 먼저 기기에 연결하세요.*라는 줄과 함께 비활성 상태로 남습니다.
 
 ### 고급
 
-**Settings → Advanced** collects the tools that read or rewrite local state, and is likewise shown
-for your own node only: **Firmware Update** on OTA-capable hardware, **Clean Node Database**,
-**TAK Server**, **Local Mesh Discovery**, and the **Debug Panel**.
+**설정 → 고급**에는 로컬 상태를 읽거나 다시 쓰는 도구가 모여 있으며, 이 항목도 내 노드에서만 표시됩니다.
+OTA를 지원하는 하드웨어의 **펌웨어 업데이트**, **노드 데이터베이스 정리**, **TAK 서버**, **로컬 메시 탐색**, **디버그 패널**입니다.
 
-#### Clean Node Database
+#### 노드 데이터베이스 정리
 
-Prunes nodes from your node database — from the app's copy _and_ from the node's own, so this is
-not a display-only cleanup. The two filters combine rather than acting separately; the screen puts
-it as _Selections are additive_.
+노드 데이터베이스에서 노드를 솎아냅니다. 앱의 복사본뿐 아니라 노드 자체의 데이터에서도 지우므로, 화면 표시만 정리하는 것이 아닙니다.
+두 필터는 따로 작동하지 않고 함께 적용됩니다. 화면에서는 이를 *선택 항목은 합산됩니다*라고 표시합니다.
 
-- **Clean up nodes last seen older than N days** — always applied. The slider runs from 7 days to
-  365 and starts at 30; with **Clean up only unknown nodes** turned on, its floor drops to 0.
-- **Clean up only unknown nodes** — narrows the same purge to nodes that never sent their user
-  info. The age limit still applies on top of it.
+- **N일 넘게 마지막으로 보이지 않은 노드 정리** — 항상 적용됩니다. 슬라이더 범위는 7일부터 365일까지이며, 처음 값은 30일입니다. **알 수 없는 노드만 정리**를 켜면 하한이 0으로 내려갑니다.
+- **알 수 없는 노드만 정리** — 같은 정리를 사용자 정보를 한 번도 보내지 않은 노드로만 좁힙니다. 그 위에 마지막 보임 기간 제한도 여전히 적용됩니다.
 
-The screen lists the nodes queued for deletion as you move the filters. **Clean Now** carries the
-purge out, after one more confirmation, and it can't be undone. Favorited nodes, ignored nodes,
-and nodes with a public key heard in the last seven days are never removed, whatever the filters
-say — that is why the queued list can be shorter than you expect.
+화면에는 필터를 바꿀 때마다 삭제 대기 중인 노드 목록이 나타납니다. **지금 정리**를 누르면 한 번 더 확인한 뒤 정리를 실행하며, 되돌릴 수 없습니다. 즐겨찾기 노드, 무시한 노드, 그리고 최근 7일 안에 공개 키를 들은 노드는 필터와 관계없이 절대 지워지지 않습니다. 그래서 삭제 대기 목록이 예상보다 짧을 수 있습니다.
 
 #### 디버그 패널
 
-Opens the **Packets** and **App logs** tabs for viewing, filtering, and exporting diagnostic output. See [Debug Logs](debug-logs) for the full walkthrough.
+진단 출력을 보고, 걸러 내고, 내보낼 수 있는 **패킷**과 **앱 로그** 탭을 엽니다. 자세한 안내는 [디버그 로그](debug-logs)를 참고하세요.
 
-### App Settings
+### 앱 설정
 
-The **App** section of the **Settings** screen configures the app rather than the node, and
-appears only when your own node is selected. It holds, in order:
+**설정** 화면의 **앱** 항목은 노드가 아니라 앱을 설정하며, 내 노드가 선택되어 있을 때만 나타납니다. 다음 순서로 구성됩니다.
 
-- **Allow analytics and crash reporting.** — opt in or out of diagnostics. Google Play build only.
-- **Provide phone location to mesh** — share this phone's position when the node has no GPS fix.
-  It needs precise location: with approximate location allowed, turning it on asks for precise.
-  While the phone lies still its GPS rests: after three fixes in a row in the same area, at the precision your node shares its position at, the app stops asking for location until the phone moves, and the node keeps broadcasting the last position. The GPS stays on when no channel shares a position, at full precision, on the Lost and Found role, or on a phone with no motion sensor.
-- **Compact encoding for Cyrillic** — how look-alike characters in names are handled.
-- **Language**, **Theme**, and **Units**. **Units** is metric, imperial, or follow the system, and
-  is the entry [Units & Locale](units-and-locale) sends you to.
-- **Show full message timestamps**.
-- **Device DB cache limit**, which sets how much history is kept.
-- **Export rangetest packets**, **Export all packets** and **Export node database**.
-- **Node Layout** — how much detail each row of the node list shows.
-- **Wi-Fi Provisioning for mPWRD-OS** — see [Connections](connections).
-- **Message Filter** — hides incoming messages that contain words you list. With no words
-  configured it does nothing.
-- **System AI** — appears only where app functions are available; see
-  [App Functions](app-functions).
+- **진단과 충돌 보고 허용.** — 진단 기능에 참여하거나 거부합니다. Google Play 버전에서만 나타납니다.
+- **휴대폰 위치를 메시에 제공** — 노드에 GPS 위치가 없을 때 이 휴대폰의 위치를 공유합니다. 정밀 위치가 필요하므로, 대략적인 위치를 허용한 상태에서 켜면 정밀 위치를 요청합니다. 휴대폰이 가만히 있으면 GPS가 쉬게 됩니다. 같은 지역에서 세 번 연속 위치를 얻으면, 노드가 위치를 공유하는 정밀도 수준에서 휴대폰이 움직일 때까지 앱은 위치를 더 요청하지 않으며, 노드는 마지막 위치를 계속 방송합니다. 위치를 공유하는 채널이 하나도 없거나, 전체 정밀도로 설정되어 있거나, 분실물 찾기 역할이거나, 움직임 센서가 없는 휴대폰에서는 GPS가 계속 켜져 있습니다.
+- **키릴 문자를 위한 압축 인코딩** — 이름에서 비슷하게 생긴 문자를 어떻게 처리할지 정합니다.
+- **언어**, **테마**, **단위**. 테마에는 밝음, 어둠, 동적 테마 외에 **흑백** 테마 두 가지가 있습니다(밝음: 흰 배경과 어두운 글자, 어둠: 검은 배경과 밝은 글자). 이 테마에서는 앱 안의 모든 것이 회색 음영으로 표시되며, 신호, 차트, 노드 색, 지도도 포함됩니다. 대화 상자와 메뉴에는 일부 색이 남아 있을 수 있습니다. **단위**는 미터법, 야드파운드법, 또는 시스템을 따름 중에서 고르며, [단위와 지역 설정](units-and-locale)으로 이어지는 항목입니다.
+- **메시지 전체 시각 표시**.
+- **기기 DB 캐시 제한**, 보관할 기록의 양을 정합니다.
+- **범위 테스트 패킷 내보내기**, **모든 패킷 내보내기**, **노드 데이터베이스 내보내기**.
+- **노드 레이아웃** — 노드 목록의 각 줄이 얼마나 자세히 보여 줄지 정합니다.
+- **mPWRD-OS용 Wi-Fi 프로비저닝** — [연결](connections)을 참고하세요.
+- **메시지 필터** — 내가 적은 단어가 들어 있는 들어오는 메시지를 숨깁니다. 단어를 설정하지 않으면 아무 일도 하지 않습니다.
+- **시스템 AI** — 앱 기능을 쓸 수 있는 곳에서만 나타납니다. [앱 기능](app-functions)을 참고하세요.
 
-A **Permissions** section sits above **App**, so a user who skipped a permission during
-onboarding can get back to it. **Information** sits below it, with **Show Introduction**,
-**App Notifications**, **System Settings**, **About**, the app version, and **Chirpy Hop**,
-the runner game. **Help & Documentation** closes the screen.
+**권한** 항목은 **앱** 항목 위에 있으므로, 설정 중에 권한을 건너뛴 사용자도 다시 찾아갈 수 있습니다.
+**정보**는 그 아래에 있으며, **소개 보기**, **앱 알림**, **시스템 설정**, **정보**, 앱 버전, 그리고 달리기 게임인 **Chirpy Hop**이 있습니다.
+화면의 마지막은 **도움말과 문서**입니다.
 
-### 앱에 대하여
+### 정보
 
-**Settings → About** carries the app's own identity rather than the node's, in three sections:
+**설정 → 정보**는 노드가 아니라 앱 자체의 정체성을 세 섹션으로 보여 줍니다.
 
-- **What is MT_SW?** — a short description of the project.
-- **Apps** — opens with **Need Hardware?**, a rotating carousel of popular devices that links out
-  to where to buy one. It also lists the GitHub repository, the running app version, and
-  **Acknowledgements** (see the next section).
-- **Project information** — links to the website, to this documentation, and to the GNU GPL v3
-  license the app is released under.
+- **MT_SW란?** — 프로젝트에 대한 짧은 설명입니다.
+- **앱** — 먼저 **고성능 기기가 필요하신가요?**라는 항목이 나타납니다. 인기 기기를 돌아가며 보여 주는 회전 목록이며, 구매할 수 있는 곳으로 연결됩니다.
+  또한 GitHub 저장소, 실행 중인 앱 버전, **감사의 말**(다음 절 참고)을 나열합니다.
+- **프로젝트 정보** — 웹사이트, 이 문서, 앱이 배포되는 GNU GPL v3 라이선스로 연결됩니다.
 
-The footer states the copyright and that the app is free software with no warranty, which you
-may redistribute under the same license.
+하단에는 저작권과, 이 앱이 보증 없는 자유 소프트웨어이며 같은 라이선스로 재배포할 수 있다는 내용이 적혀 있습니다.
 
-### Acknowledgements
+### 감사의 말
 
-Reached from **About**, this lists every open-source library the app ships, with its license,
-generated at build time by AboutLibraries.
+**정보**에서 열며, 앱이 포함하는 모든 오픈 소스 라이브러리와 그 라이선스를 나열합니다.
+빌드할 때 AboutLibraries가 자동으로 생성합니다.
 
-### Troubleshooting remote admin
+### 원격 관리 문제 해결
 
-- **"Could not reach node — try again or move closer."** The target may be out of range or offline, or it doesn't list your node's public key as an admin key. Check the **Admin Key** entries on the target node.
-- **"Connect to a radio to administer remote nodes."** Your own node isn't connected. Reconnect it from the [Connections](connections) screen.
-- **Changes not applying** — some settings require a reboot to take effect. Try the Reboot action after saving.
-- **"No confirmation from …"** on **Contacts and favorites.** The acknowledgement can be lost on a busy mesh even when the change applied. These changes are safe to send again.
-- **A node removed from a remote node still shows in an app connected to it.** The remote node's firmware doesn't tell its connected clients about the removal, so they keep showing the removed node.
+- **"노드에 연결할 수 없습니다 — 다시 시도하거나 더 가까이 가세요."** 대상이 범위를 벗어났거나 오프라인이거나, 내 노드의 공개 키를 관리 키로 가지고 있지 않을 수 있습니다. 대상 노드의 **관리 키** 항목을 확인하세요.
+- **"원격 노드를 관리하려면 기기에 연결하세요."** 내 노드가 연결되어 있지 않습니다. [연결](connections) 화면에서 다시 연결하세요.
+- **변경 사항이 적용되지 않음** — 일부 설정은 적용하려면 재부팅이 필요합니다. 저장한 뒤 재부팅 작업을 시도하세요.
 
-## Related Topics
+## 관련 항목
 
-- [Settings — Radio & User](settings-radio-user) — core node and user profile settings
-- [Module configuration reference](https://meshtastic.org/docs/configuration/module) — detailed module docs on meshtastic.org
-- [FAQ](https://meshtastic.org/docs/faq/) — common questions on meshtastic.org
+- [설정 — 기기와 사용자](settings-radio-user) — 노드와 사용자 프로필의 핵심 설정
+- [모듈 구성 참고](https://meshtastic.org/docs/configuration/module) — meshtastic.org의 자세한 모듈 문서
+- [FAQ](https://meshtastic.org/docs/faq/) — meshtastic.org의 자주 묻는 질문

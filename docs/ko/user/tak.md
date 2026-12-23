@@ -1,6 +1,6 @@
 ---
-title: TAK Integration
-parent: User Guide
+title: TAK 연동
+parent: 사용자 가이드
 nav_order: 10
 last_updated: 2026-11-15
 description: Interoperate with ATAK and WinTAK — CoT position sharing, TAK roles, and plugin setup.
@@ -10,125 +10,122 @@ aliases:
   - team-awareness-kit
 ---
 
-# TAK Integration
+# TAK 연동
 
-MT_SW integrates with the Team Awareness Kit (TAK) ecosystem, enabling interoperability between MT_SW nodes and TAK applications like ATAK and WinTAK.
+MT_SW는 TAK(Team Awareness Kit) 생태계와 연동하여, 메시 노드와 ATAK, WinTAK 같은 TAK 앱 사이의 상호 운용을 가능하게 합니다.
 
-## Overview
+## 개요
 
-The TAK module allows MT_SW nodes to:
+TAK 모듈을 사용하면 메시 노드는 다음을 할 수 있습니다.
+- TAK 호환 CoT(Cursor on Target) 형식으로 위치 데이터 공유
+- TAK 지도 화면에 팀원으로 표시
+- TAK PLI(Position Location Information) 메시지 수신
 
-- Share position data in TAK-compatible CoT (Cursor on Target) format
-- Appear as team members on TAK map displays
-- Receive TAK PLI (Position Location Information) messages
+## 설정
 
-## Setup
+### 준비 사항
 
-### Prerequisites
+- ATAK(Android Team Awareness Kit), iTAK 또는 WinTAK 설치
+- 노드의 **기기 역할**(기기 구성)을 **TAK** 또는 **TAK 추적기**로 설정 — 이 설정이 있어야 모듈 구성에 TAK 모듈이 나타납니다
+  TAK 모듈이 모듈 구성에 나타나게 하는 설정입니다
+- 노드에 펌웨어 2.8.0 이상 설치. 이전 펌웨어는 TAK 구성 쓰기를 받아들이지만 저장하지 않으므로,
+  역할을 올바르게 설정해도 앱은 그 버전 아래에서 TAK 모듈 항목을 숨깁니다.
+  [펌웨어 업데이트](firmware)를 참고하세요
 
-- ATAK (Android Team Awareness Kit), iTAK, or WinTAK installed
-- Your node's **Device Role** (Device configuration) set to **TAK** or **TAK Tracker** — this is what makes the
-  TAK module appear in Module configuration at all
-- Firmware 2.8.0 or newer on the node. Earlier firmware accepts a TAK config write and never
-  stores it, so the app hides the TAK module entry below that version even when the role is set
-  correctly. See [Firmware Updates](firmware)
+> ⚠️ **경고:** 예전의 **ATAK 플러그인**은 이 경로에 더 이상 포함되지 않으며 작동하지 않습니다.
+> 앱 2.8.0에서 제거된 프로세스 간 AIDL API로 연결했지만, 지금 메시 서비스는 앱 프로세스 안에서만 실행됩니다.
+> 설치하지 마세요. 상호 운용은 앱 자체의 로컬 TAK 서버와 Mesh to CoT 변환기로 이루어집니다.
+> 두 가지는 다음 절에서 설명하며, 같은 휴대폰의 기본 ATAK 또는 같은 컴퓨터의 WinTAK과 함께 사용합니다.
 
-> ⚠️ **Warning:** The old **MT_SW ATAK Plugin** is no longer part of this path and cannot
-> work. It bridged through the cross-process AIDL API, which was removed in app 2.8.0; the mesh
-> service runs in-process only. Do not install it. Interop runs over the app's own local
-> TAK server plus the Mesh to CoT Converter, both described in the following sections, with stock ATAK on the same phone or WinTAK on the same computer.
+### 구성
 
-### 설정
+**설정 → 모듈 구성 → TAK (ATAK)**로 이동하세요. 이 모듈의 설정은 TAK에서 쓰는 내 신원입니다.
+여기에는 별도의 켜기 스위치가 없습니다. 기기 구성의 **기기 역할** 설정이 TAK를 켜기 때문입니다.
+노드는 이 신원을 방송하며, 이 신원이 TAK 지도에 표시됩니다.
 
-Navigate to **Settings → Module configuration → TAK (ATAK)**. The module's own settings are your TAK identity —
-there is no separate enable switch here, because the **Device Role** setting in Device configuration is what
-turns TAK on. Your node broadcasts this identity, which appears on TAK maps.
+| 설정 | 설명 | 기본값 |
+|---------|-------------|---------|
+| 역할 | 팀 안에서 맡은 작전 역할: 팀원, 팀장, 본부, 저격수, 위생병, 전방 관측병, RTO 또는 K9 | 기본값 (팀원) |
+| 팀 | TAK 지도에서 내 팀의 색. 표준 TAK 팀 색 14가지 중 하나(예: 파랑, 빨강, 청록, 초록) | 기본값 (청록) |
 
-| Setting | 설명                                                                                                                             | 기본값                                      |
-| ------- | ------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------- |
-| 역할      | Your operational role within the team: Team Member, Team Lead, HQ, Sniper, Medic, Forward Observer, RTO, or K9 | Default (Team Member) |
-| Team    | Your team color on the TAK map, one of the 14 standard TAK team colors such as Blue, Red, Cyan, or Green                       | Default (Cyan)        |
+TAK 호출 부호는 별도 설정이 아닙니다. 펌웨어가 노드의 긴 이름을 사용합니다.
 
-Your TAK callsign isn't a separate setting. The firmware uses your node's long name.
+팀 색은 표준 TAK 팀 색이므로, 팀 배정을 일관되게 유지하도록 TAK 팀과 맞춰 사용하세요.
 
-Team colors are the standard TAK team colors, so coordinate with your TAK team to use consistent team assignments.
+### 로컬 TAK 서버
 
-### Local TAK Server
+앱은 **로컬 TAK 서버**도 실행할 수 있습니다. 그러면 **같은 휴대폰**의 ATAK, 데스크톱 앱을 실행 중인 같은 컴퓨터의 WinTAK, 또는 같은 iPhone이나 iPad의 ATAK/iTAK이 원격 TAK 서버 없이 바로 연결할 수 있습니다. 서버는 localhost(`127.0.0.1:8089`)에만 묶이며 상호 인증서 인증(mTLS)을 쓰는 TLS를 사용합니다. 그래서 네트워크의 다른 기기에서는 접근할 수 없습니다.
 
-The app can also run a **local TAK server** so ATAK on the **same phone**, or WinTAK on the same computer running the desktop app, can connect directly without a remote TAK server. The server binds to localhost only (`127.0.0.1:8089`) and uses TLS with mutual certificate authentication (mTLS), so it is not reachable from other devices on the network.
+**설정 → 고급 → TAK 서버**를 여세요. 이것은 이 휴대폰에 저장되는 앱 설정입니다. 그래서 TAK 모듈 구성이 아니라 **펌웨어 업데이트**, **디버그 패널** 옆에 있으며, TAK 역할이나 펌웨어 2.8.0이 필요하지 않습니다. 안드로이드 17 이상에서는 서버를 켤 때 소켓을 열기 위해 필요한 로컬 네트워크 권한을 요청합니다. 이전에 거부했다면 먼저 이유를 설명합니다. 안드로이드가 다시 묻지 않으면 앱은 서버를 다시 끄고 앱 설정을 열지 물어봅니다.
 
-Open **Settings → Advanced → TAK Server**. These are app settings stored on this phone, which is why they sit next to **Firmware Update** and **Debug Panel** rather than under the TAK module config — and why they need neither a TAK role nor firmware 2.8.0. On Android 17 and newer, turning the server on asks for the local network permission it needs to open its socket, and explains why first if you declined once. If Android will not ask again, the app turns the server back off and offers to open app settings:
+![켜기 스위치와 내보내기 옵션이 있는 로컬 TAK 서버 설정](../../assets/screenshots/tak_server_enabled.png)
 
-![Local TAK Server settings with enable toggle and export option](../../assets/screenshots/tak_server_enabled.png)
+- **로컬 TAK 서버 켜기** — 같은 기기의 ATAK 연결을 위해 루프백 전용 mTLS 서버를 포트 **8089**에서 시작합니다. **Mesh to CoT 변환기**, **TAK 메시 채널**, **내보내기**, **인증서 다시 만들기**는 서버가 켜져 있을 때만 나타납니다.
+- **상태** — 스위치 아래에 표시됩니다. *꺼짐*, *TAK 서버 시작 중*, *127.0.0.1:8089에서 수신 중 — ATAK 대기 중*, 로컬 클라이언트 연결 수, *TAK 서버가 실행 중이 아닙니다*, 또는 *TAK 서버를 시작할 수 없습니다. 껐다가 다시 켜서 재시도하세요*가 나타납니다. 인증서가 이 설치본의 것이 아니라서 클라이언트 연결이 거부되면, 상태 아래에 경고가 나타납니다. 이때는 데이터 패키지를 다시 내보내서 ATAK에서 가져오세요.
+- **Mesh to CoT 변환기** — 기본값은 꺼짐입니다. 서버가 실행 중이면,
+  노드 데이터베이스의 모든 노드에 대해 CoT 연락처를 만듭니다.
+  그래서 일반 메시 노드도 ATAK 지도에 연락처로 나타납니다. **이것이 예전 플러그인의 노드 표시를 대신합니다.**
+  이 설정이 없으면 TAK 역할 노드만 나타납니다.
+  연결된 노드가 2.8.0보다 오래된 펌웨어를 쓰고 이 스위치가 켜져 있으면,
+  그 아래에 위치와 채팅 메시지만 ATAK으로 전달된다는 안내가 나타납니다.
+- **TAK 메시 채널** — 나가는 TAK 트래픽을 보낼 메시 채널을 고릅니다(기본값: 기본 채널, 인덱스 0). 들어오는 TAK 트래픽은 모든 채널에서 받아들입니다. iOS와 예전 ATAK 플러그인의 같은 설정과 맞습니다.
+- **TAK 데이터 패키지 내보내기** — 이 서버에 연결하도록 ATAK이 가져올 수 있는 `.zip` 데이터 패키지를 만듭니다. 상단 막대의 공유 아이콘도 같은 일을 합니다. 패키지의 인증서는 이 설치본에만 고유합니다.
+- **인증서 다시 만들기** — 확인 후 새 서버와 클라이언트 신원을 발급합니다. 이전에 내보낸 모든 패키지는 작동을 멈추므로, 다시 내보내서 ATAK에 다시 가져와야 합니다.
+## TAK 역할
 
-- **Enable Local TAK Server** — starts the loopback-only mTLS server on port **8089** for ATAK connections from the same device. **Mesh to CoT Converter**, **TAK Mesh Channel**, **Export** and **Regenerate Certificates** appear only while it is on.
-- **Status** — under the toggle: _Off_, _Starting TAK Server_, _Listening on 127.0.0.1:8089 — waiting for ATAK_, the count of local client connections, _TAK Server is not running_, or _Unable to start TAK Server. Turn it off and on to retry._ If a client is turned away because its certificate does not belong to this install, a warning appears under the status; export the data package again and import it in ATAK.
-- **Mesh to CoT Converter** — off by default. With the server
-  running, this synthesizes a CoT contact for every node in your node database, so ordinary
-  MT_SW nodes appear on the ATAK map as contacts. **This is what replaced the old plugin's
-  node visibility** — without it, only TAK-role nodes show up. When the connected node runs
-  firmware older than 2.8.0 and the switch is on, a notice under it says that only location and chat messages
-  bridge to ATAK.
-- **TAK Mesh Channel** — selects which MT_SW channel outgoing TAK traffic is sent on (default: the primary channel, index 0). Incoming TAK traffic is accepted from any channel. Matches the equivalent setting on iOS and in the legacy ATAK plugin.
-- **Export TAK Data Package** — generates a `.zip` data package that ATAK can import to connect to this server. The share icon in the top bar does the same. The certificates in the package are unique to this install.
-- **Regenerate Certificates** — issues a new server and client identity after you confirm. Every package you exported before stops working, so export it again and re-import it in ATAK.
+TAK 관련 역할로 설정된 노드는 일반 클라이언트와 다르게 작동합니다.
 
-## TAK Roles
+| 역할 | 설명 |
+|------|------|
+| **TAK** | ATAK 기기와 짝을 이룬 노드용. CoT 패킷 흐름을 우선하도록 많은 일반 방송을 끕니다. |
+| **TAK 추적기** | 위치 구성의 간격에 따라 TAK PLI를 자동으로 방송하며, 많은 일반 방송을 끕니다. 차량이나 장비 같은 무인 위치 표지에 적합합니다. |
 
-Nodes configured with TAK-related roles behave differently from standard clients:
+> 💡 **팁:** 위치만 보고하면 되는 기기(예: 차량에 설치한 노드)에는 **TAK 추적기**를 사용하세요. 사용자가 TAK 작전에 직접 참여하는 기기에는 **TAK**을 사용하세요.
 
-| 역할              | 설명                                                                                                                                                                                                                                |
-| --------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **TAK**         | For a node paired with an ATAK device. Turns off many routine broadcasts to favor the CoT packet stream.                                                                                          |
-| **TAK Tracker** | Broadcasts TAK PLI automatically, at the interval set by the position configuration, and turns off many routine broadcasts. Suited to unattended position beacons such as vehicles and equipment. |
+### CoT(Cursor on Target) 형식
 
-> 💡 **Tip:** Use **TAK Tracker** for devices that only need to report position (e.g., a node mounted in a vehicle). Use **TAK** for devices where users actively participate in TAK operations.
+TAK 메시지는 Cursor on Target XML 형식을 사용합니다. 상황 인식 데이터를 공유하기 위한 군사 표준입니다. MT_SW는 TAK 시스템과 연결할 때 내부 protobuf 메시지를 CoT 형식으로 변환하므로, 형식을 수동으로 바꿀 필요가 없습니다.
 
-### CoT (Cursor on Target) Format
+## 전송 형식 (V1 / V2)
 
-TAK messages use the Cursor on Target XML format — a military standard for sharing situational awareness data. MT_SW converts its internal protobuf messages to CoT format when bridging to TAK systems, so no manual format conversion is needed.
+MT_SW는 두 가지 TAK 전송 형식을 지원하며, 연결된 노드의 펌웨어에 따라 자동으로 선택됩니다. 수동 설정은 필요하지 않습니다.
 
-## Wire Format (V1 / V2)
+| 형식 | 호환성 | 기능 |
+|--------|--------------|----------|
+| V1 (이전 방식) | 펌웨어 2.7.x 이하 | 포트 72의 기본 protobuf 인코딩. 위치 공유(PLI)와 채팅(GeoChat)만 지원하며, 도형, 표식, 경로 및 기타 형식이 지정된 CoT 이벤트는 버려집니다 |
+| V2 (현재) | 펌웨어 2.8.0 이상 | 포트 78의 압축된 zstd 인코딩. V1이 지원하는 모든 기능에 더해 도형, 표식, 경로, 항공기, casevac, 긴급 및 작업 CoT 형식을 추가합니다 |
 
-MT_SW supports two TAK wire formats, chosen automatically based on the connected node's firmware — no manual configuration needed:
+노드는 V2로 작동하면서도 예전 노드에서 온 V1 패킷을 계속 중계합니다. 그래서 펌웨어가 섞인 메시에서도 계속 작동합니다.
 
-| Format                          | Compatibility                                            | Features                                                                                                                                                                                                           |
-| ------------------------------- | -------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| V1 (Legacy)  | Firmware 2.7.x and older | Bare protobuf encoding on port 72. Supports position sharing (PLI) and chat (GeoChat) only — shapes, markers, routes, and other typed CoT events are dropped |
-| V2 (Current) | Firmware 2.8.0+          | Compact, zstd-compressed encoding on port 78. Adds shapes, markers, routes, aircraft, casevac, emergency, and task CoT types on top of everything V1 supports                                      |
+## ATAK과 함께 사용
 
-A node still relays legacy V1 packets from older nodes even while running V2 itself, so mixed-firmware meshes keep working.
+구성을 마치면 다음과 같이 작동합니다.
+- 메시 노드가 호출 부호 이름표와 함께 ATAK 지도에 표식으로 나타납니다
+- 채팅 메시지가 메시 네트워크와 TAK 네트워크 사이를 오갈 수 있습니다
+- 위치 갱신이 MT_SW와 TAK 사이에서 양방향으로 흐릅니다
+- TAK 추적기 노드는 PLI를 자동으로 방송하므로, ATAK 쪽 설정 없이도 위치가 ATAK 지도에 나타납니다
+- 안드로이드에서는 메시에서 받은 경로도 데이터 패키지(`.zip`)로 **다운로드** 폴더에 저장됩니다. ATAK에서 가져오면 경로가 추가됩니다. 같은 경로의 갱신은 복사본을 더하지 않고 기존 파일을 덮어씁니다. 앱을 다시 설치한 뒤 경로를 처음 갱신하면 이름이 바뀐 복사본이 하나 저장되고, 그 뒤의 갱신은 그 복사본을 덮어씁니다. 안드로이드 9 이하에서는 파일이 대신 `Android/data` 아래 앱 전용 폴더에 저장됩니다. 데스크톱 앱은 경로 파일을 저장하지 않습니다
 
-## Usage with ATAK
+> ℹ️ **참고:** TAK 연동에는 특정 노드 역할이 필요합니다. 일반 클라이언트 노드는 TAK 작전에 자동으로 참여하지 않습니다. 다만 **Mesh to CoT 변환기**를 켜면 ATAK 지도에 연락처로 계속 나타납니다.
 
-Once configured:
+## 문제 해결
 
-- MT_SW nodes appear as markers on the ATAK map with callsign labels
-- Chat messages can bridge between mesh and TAK networks
-- Position updates flow bidirectionally between MT_SW and TAK
-- TAK Tracker nodes broadcast PLI automatically — their positions appear on ATAK maps without any ATAK-side configuration
-- On Android, routes received from the mesh are also saved as a data package (`.zip`) in **Downloads**; import it in ATAK to add the route. An update to the same route overwrites its file rather than adding a copy. After the app is reinstalled, the first update to a route saves one renamed copy, and later updates overwrite that. On Android 9 and older the file goes to the app's own folder under `Android/data` instead. The desktop app doesn't save route files
+| 문제 | 원인 | 해결 |
+|---------|-------|----------|
+| 노드가 ATAK 지도에 나타나지 않음 | 잘못된 기기 역할 설정, 또는 Mesh to CoT 변환기가 꺼짐 | 노드의 **기기 역할**을 TAK 또는 TAK 추적기로 설정하세요. 일반(TAK 역할이 아닌) 노드도 나타나게 하려면 **설정 → 고급 → TAK 서버**에서 **Mesh to CoT 변환기**도 켜세요 |
+| 위치 갱신이 오래됨 | GPS 위치를 잃었거나 간격이 너무 김 | GPS 상태를 확인하고, 위치 구성에서 위치 방송 간격을 줄이세요 |
+| ATAK에 "연결 끊김"이 표시됨 | 로컬 TAK 서버가 꺼져 있거나, ATAK이 다른 곳을 가리킴 | **로컬 TAK 서버 켜기**가 켜져 있는지, ATAK이 `127.0.0.1:8089`에 연결하는지 확인하세요. 확실하지 않으면 내보낸 데이터 패키지를 다시 가져오세요 |
+| 도형, 표식 또는 경로가 전달되지 않음 | 보내는 노드가 이전 V1(펌웨어 2.7.x 이하)을 사용 중 | V2 전송 형식을 쓰려면 보내는 노드의 펌웨어를 2.8.0 이상으로 업데이트하세요 |
+| CoT 데이터가 흐르지 않음 | 채널 불일치 | 모든 TAK 노드가 같은 채널에 있고 암호화 키도 같아야 합니다 |
 
-> ℹ️ **Note:** TAK integration requires specific node roles. Standard client nodes don't automatically participate in TAK operations — though with **Mesh to CoT Converter** enabled they still appear on the ATAK map as contacts.
+## 보안 고려 사항
 
-## Troubleshooting
+> 🔒 **개인정보:** TAK 데이터에는 내 위치와 호출 부호 정보가 포함됩니다.
+> TAK 모듈은 다른 메시 메시지와 같은 채널 암호화를 따릅니다.
+> 민감한 환경에서는 기본값이 아닌 키를 가진 채널을 사용하세요.
 
-| Problem                                 | Cause                                                                                                     | Solution                                                                                                                                                                                                               |
-| --------------------------------------- | --------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Node doesn't appear on ATAK map         | Wrong Device Role setting, or Mesh to CoT Converter off                                                   | Set the node's **Device Role** to TAK or TAK Tracker. For ordinary (non-TAK-role) nodes to appear, also enable **Mesh to CoT Converter** under **Settings → Advanced → TAK Server** |
-| Position updates are stale              | GPS fix lost or interval too long                                                                         | Check GPS status; reduce position broadcast interval in Position Config                                                                                                                                                |
-| ATAK shows "disconnected"               | The local TAK server is off, or ATAK is pointed elsewhere                                                 | Check **Enable Local TAK Server** is on, and that ATAK is connecting to `127.0.0.1:8089` — re-import the exported data package if unsure                                                                               |
-| Shapes, markers, or routes not bridging | Sending node is on legacy V1 (firmware 2.7.x or older) | Update the sending node's firmware to 2.8.0+ for V2 wire format                                                                                                                        |
-| CoT data not flowing                    | Channel mismatch                                                                                          | All TAK nodes must be on the same channel with matching encryption                                                                                                                                                     |
+## 관련 항목
 
-## Security Considerations
-
-> 🔒 **Privacy:** TAK data shares your position and callsign information. The TAK module respects
-> the same channel encryption as other MT_SW messages — in sensitive environments, use a
-> channel with a non-default key.
-
-## Related Topics
-
-- [Settings — Modules & Admin](settings-module-admin) — TAK module configuration
-- [Nodes](nodes) — TAK and TAK Tracker roles in the node list
-- [Map & Waypoints](map-and-waypoints) — node positions on the map
+- [설정 — 모듈과 관리](settings-module-admin) — TAK 모듈 구성
+- [노드](nodes) — 노드 목록의 TAK 및 TAK 추적기 역할
+- [지도와 웨이포인트](map-and-waypoints) — 지도의 노드 위치

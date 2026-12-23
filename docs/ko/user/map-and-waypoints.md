@@ -1,6 +1,6 @@
 ---
-title: Map & Waypoints
-parent: User Guide
+title: 지도 및 웨이포인트
+parent: 사용자 가이드
 nav_order: 6
 last_updated: 2026-12-22
 description: View node positions on the map, create and share waypoints, manage map layers, Site Planner and signal surveys, and control position sharing and privacy.
@@ -16,264 +16,207 @@ aliases:
   - kml
 ---
 
-# Map & Waypoints
+# 지도 및 웨이포인트
 
-The Map screen shows the geographic positions of nodes on your mesh, along with shared waypoints.
+지도 화면에는 MT_SW 메시에 있는 노드의 지리적 위치와 공유된 웨이포인트가 표시됩니다.
 
-In the web app the map, node maps, tracks, the traceroute map and the discovery map work on MapLibre, and the [Site Planner](#site-planner) and [map layers](#map-layers) work there too. Imported files and coverage estimates last until you reload or close the browser tab, and `.kmz` files can't be imported. Offline terrain downloads are in the Android and desktop apps only, and offline maps and the AR mesh view on Android only.
+웹 앱에서는 지도, 노드 지도, 트랙, 트레이스라우트 지도, 탐색 지도가 모두 MapLibre로 작동하며, [사이트 플래너](#site-planner)와 [지도 레이어](#map-layers)도 여기서 사용할 수 있습니다. 가져온 파일과 커버리지 추정은 브라우저 탭을 새로고침하거나 닫을 때까지 유지되며, `.kmz` 파일은 가져올 수 없습니다. 오프라인 지도와 지형 다운로드는 Android 앱과 데스크톱 앱에서만 사용할 수 있습니다.
 
-## Map View
+## 지도 보기
 
-The map displays:
+지도에는 다음이 표시됩니다:
+- **노드 위치** — 위치를 보고하는 각 노드의 색 마커
+- **웨이포인트** — 공유된 관심 지점
+- **내 위치** — 현재 GPS 위치
 
-- **Node positions** — colored markers for each node reporting location
-- **Waypoints** — shared points of interest
-- **Your position** — your current GPS location
+### 노드 마커
 
-### Node Markers
+위치를 보고하는 각 노드는 노드의 짧은 이름이 표시된 **노드 칩** 마커로 나타납니다. 칩 색은 노드 고유의 정체성 색(노드 번호에서 정해지는 고정된 색)입니다. 노드 목록에서 쓰는 것과 같은 칩이므로, 노드는 어디에서나 같아 보입니다. 마커 색은 온라인/오프라인 상태를 **나타내지 않습니다**. 노드의 위치가 실시간으로 바뀌면 마커가 잠깐 깜박입니다. 칩을 누르면 그 노드의 상세 정보가 열립니다.
 
-Each node that reports a position is shown as a **node chip** marker displaying the node's short name. The chip is colored by the node's own identity color (a stable color derived from its node number) — the same chip used in the node list, so a node looks the same everywhere. Marker color does **not** encode online/offline status. When a node's position updates live, its marker briefly pulses. Tapping a chip opens that node's details.
+### 지도 조작
 
-Nodes within 5 m of each other, which is common when they share a reduced position precision or sit at one site, are drawn as one chip with a count on its corner, showing a favorite or your own node when one is there. Tapping it lists every node at that spot, favorites first. Nearby markers are clustered as you zoom out. Tapping a cluster zooms in to fit its nodes, and a cluster whose nodes all share one spot lists them instead. With **Show Precision Circles** on, each spot's circle stays visible inside a cluster too.
+- **확대/축소** — 두 손가락으로 벌리거나 모으거나, +/- 버튼을 사용하세요
+- **이동** — 끌어서 지도를 둘러보세요
+- **중앙** — 위치 버튼을 누르면 내 위치를 따라갑니다
+- **노드 누르기** — 노드 마커를 누르면 상세 정보를 볼 수 있습니다
 
-### Map Controls
+떠 있는 도구 모음에서 나침반, 지도 종류 및 레이어 선택기, 노드 필터, 사이트 플래너, 위치 추적에 빠르게 접근할 수 있습니다. 나침반을 누르면 북쪽이 위로 가도록 되돌아가고, 위치 버튼을 누르면 현재 위치를 따라갑니다. 지도가 내 위치를 따라가는 동안에는 나침반이 대신 방향 고정을 켜고 끄므로, 지도가 휴대폰과 함께 회전합니다. **Google Play** 빌드에서는 네트워크 레이어가 표시되는 동안 새로고침 버튼이 함께 나타납니다. **FOSS**와 **데스크톱**에서는 레이어 시트에 있는 해당 네트워크 레이어의 줄에서 새로고침하세요.
 
-- **Zoom** — pinch or use +/- buttons
-- **Pan** — drag to explore
-- **Center** — tap the location button to follow your position
-- **Node tap** — tap a node marker to view details
+![나침반, 필터, 새로고침, 위치 조절이 있는 지도 떠 있는 도구 모음](../../assets/screenshots/map_controls_overlay.png)
 
-The floating toolbar provides quick access to the compass, the map type and layers pickers, node filters, Site Planner, and location tracking. Tap the compass to reorient north-up, or tap the location button to follow your current position. While the map follows you, the compass instead turns heading lock on and off, so the map rotates with the phone. On **Google Play** builds a refresh button joins them while a network layer is showing; on **FOSS** and **Desktop**, refresh a network layer from its own row in the layers sheet instead.
+### 지도 필터링
 
-![Map floating toolbar with compass, filter, refresh, and location controls](../../assets/screenshots/map_controls_overlay.png)
+떠 있는 도구 모음의 필터 버튼을 눌러 **지도 필터**를 엽니다. **표시**에서는 그릴 항목을 정합니다: **즐겨찾기만**, **웨이포인트 표시**, **정밀도 원 표시**, 그리고 최근에 신호를 받지 않은 노드를 숨기는 슬라이더입니다. **노드 역할**은 기기 역할마다 칩이 하나씩 있고, 모든 역할을 보여 주는 **전체**도 있습니다. 선택된 칩은 그 역할이 표시된다는 뜻입니다. **노드**에서는 **오프라인 노드 숨기기**, **직접 연결된 노드만 표시**, **서명된 것만**, **암호화된 것만**, **MQTT 제외**, **무시한 노드 표시**, **알 수 없음 포함**으로 범위를 더 좁힐 수 있습니다. 노드 목록의 [필터 스위치](nodes)와 같은 규칙입니다.
 
-### Filtering the Map
+필터 버튼의 점은 필터 하나 이상이 노드를 숨기고 있다는 뜻입니다. 메시가 조용하다고 결론내리기 전에 확인하세요. **웨이포인트 표시**를 끄면 내 웨이포인트를 포함한 모든 웨이포인트가 숨겨집니다. **무시한 노드 표시**는 무시한 노드만 보여 주는 것이 아니라, 그 노드들을 지도에 추가합니다. 노드 목록의 **무시한 노드만 표시**와는 다릅니다.
 
-Tap the filter button in the floating toolbar to open **Filter map**. **Display** controls what is drawn: **Only Favorites**, **Show Waypoints**, **Show Precision Circles**, and a slider that hides nodes not heard from recently. **Node roles** is a chip per device role, plus **All** to show every role; a selected chip means that role is shown. **Nodes** narrows the set further with **Hide offline nodes**, **Only show direct nodes**, **Signed only**, **Encrypted only**, **Exclude MQTT**, **Show ignored nodes**, and **Include unknown** — the same rules as the node list's [filter toggles](nodes).
+## AR 메시 보기
 
-A dot on the filter button means at least one filter is hiding nodes — check it before concluding the mesh is quiet. Turning **Show Waypoints** off hides every waypoint, including your own. **Show ignored nodes** adds them to the map rather than showing only them — unlike the node list's **Only show ignored Nodes**.
+메시 보기는 휴대폰 카메라 화면 위에 노드와 웨이포인트를 그립니다. 각 항목은 실제 방향과 높이에 맞춰 나타나며, 거리와 위치 정보의 나이도 함께 표시됩니다. 후면 카메라와 방향 센서가 필요하므로, 둘 다 있는 Android 휴대폰에서만 나타납니다. Google Play 빌드와 FOSS 빌드 모두 해당합니다. 데스크톱에서는 사용할 수 없습니다. 열 때 먼저 카메라 접근 권한을, 그다음 위치 권한을 요청합니다.
 
-## AR mesh view
+지도 버튼 중 기획 도구 옆의 메시 보기 버튼(**메시 보기 열기**)을 눌러 전체 메시를 확인하세요. 보기는 먼저 **지형 파노라마**로 열리며, 노드가 있는 곳(위치와 높이)에서 본 사방의 능선선이 나타나고 그 앞에 노드가 배치됩니다. 장소는 "From" 버튼으로 바꿉니다: 내 노드(기본값), 이 휴대폰, 위치가 있는 다른 노드, 또는 직접 입력한 위치입니다. 안테나 높이는 기본적으로 노드의 고도("From node")에서 계산되며, 직접 설정할 수 있습니다(2, 5, 10, 20, 30 m). 노드는 지도와 같은 방식으로 그려집니다(색 배지에 짧은 이름). 앞의 능선 위로 올라와 있으면 **초록색** 테두리, 능선에 가려 있으면 **빨간색** 테두리가 표시됩니다. 끌어서 보기를 돌리고, 지형 범위(2, 5, 15, 25, 40, 80 또는 100 km; 지형만 불러옵니다)와 "Nodes up to"(25, 50, 100, 200, 500 또는 1000 km; 기본값 100 km)를 따로 고를 수 있습니다. 지형 범위 밖의 노드도 그려지며, 불러온 지형 안의 언덕에 가려질 때만 숨겨집니다. 노드를 누르면 상세 정보가 열립니다. "Options"에서는 표시되는 노드의 안테나 높이, 전파 지평선 계수(4/3, 또는 순수하게 기하학적인 계산을 위한 1), 시야각(60°–360°), 시야 안의 노드만 표시하기와 이름 표시를 설정합니다. "Options"에서 **건물**도 켤 수 있습니다(기본값 꺼짐): 능선선이 OpenStreetMap의 건물만큼 높아집니다. 한 번 내려받으면("Download buildings", 연결된 기기 주변 15 km 안의 모든 건물, 그중 높은 것만 — 8층 또는 20 m 이상 — 25, 50 또는 100 km 범위) 기기에서 읽으므로 파노라마가 빨리 열립니다. "Delete saved buildings"는 저장된 건물 데이터를 지웁니다. 이 기능은 기하 정보만 보여 줍니다. 시야에 있는 노드도 무선 범위 밖일 수 있으며, 이는 기획 도구의 링크 프로필이 판단합니다. 지형은 기획 도구와 같은 출처에서 오며(인터넷 필요), 계산 방법은 MeshRF의 Horizon 보기(GPL-3.0)에서 가져왔습니다. 위쪽 카메라 아이콘은 아래에 설명한 카메라 보기로 바꾸고, 카메라 보기에서 돌아오면 파노라마로 돌아갑니다. 트랙이나 트레이스라우트는 바로 카메라 보기로 열립니다. 이 보기는 지도와 같은 **지도 필터** 설정으로 걸러집니다. 노드 목록의 길게 누르기 메뉴, 노드 상세 페이지, 나침반 시트, 위치 기록, 트레이스라우트 지도도 이 보기를 엽니다. 노드에서 열면 그 노드와 여러분이 온 트랙이나 경로만 보여 줍니다. 파노라마는 휴대폰과 함께 돌아갑니다(**나침반** 버튼; 보기를 누르면 나침반이 꺼져서 직접 둘러볼 수 있습니다). **이동** 버튼은 메인 지도와 같은 지도(배경 지도, 확대/축소, 색 배지 노드)를 가운데 십자 표시와 함께 보여 줍니다. 십자를 옮기고 손을 떼면, 파노라마가 새 장소에서 다시 그려집니다(영역 안 어디든 가능). **내 노드로 돌아가기**는 기본 장소로 되돌립니다. "Options"의 **즐겨찾기만** 스위치는 즐겨찾기 노드만 보여 줍니다. 정확한 위치를 보고하지 않는 노드에는 **정확도 원**이 표시됩니다: 이동 지도에서는 지면 원, 파노라마에서는 불확실성 크기의 타원입니다. "Options"에서 끌 수 있습니다. 선택한 범위, 안테나 높이, 전파 지평선 계수, 노드 범위는 기억됩니다. 이 보기는 앱의 나머지 부분과 같은 색을 씁니다. "Options"에는 **오프라인 지형**도 있습니다: "Save terrain" 버튼은 "How much terrain to save"에서 고른 범위(2, 5, 15, 25, 40, 80 또는 100 km; 기본값 100 km)까지, 보고 있는 곳 주변의 지형을 기기에 저장합니다(약 10~수십 MB이며, 크기가 표시됩니다). 저장된 지형은 인터넷 없이 작동하며, 파노라마와 링크 기획 도구가 모두 사용합니다. "Delete saved terrain"은 저장된 지형을 지웁니다. 지형의 모양(부드러운 능선, 계곡 안개, 바위 질감, 숲, 낮은 태양의 따뜻한 빛)은 "More options"의 **파노라마 품질** 설정에 따릅니다: _자동_(기본값: 가장 좋은 품질에서 시작해 화면이 끊기면 스스로 낮춤), _최고_, _아주 좋음_ 또는 _좋음_(가볍게). 직접 고르면 자동 모드는 꺼집니다. 능선은 밝은 윤곽선이 있는 유리 그라데이션으로 그려집니다. 바위와 숲 질감(경사면의 입자와 어두운 숲)은 **바위와 숲 질감** 설정(기본값 꺼짐)으로 따로 켭니다.
 
-The mesh view draws nodes and waypoints over the phone's camera, each in the direction and at the height where it stands, with its distance and the age of its position. It needs a back camera and an orientation sensor, so it appears only on Android phones that have both, on Google Play and FOSS builds alike. It isn't available on Desktop. On opening, it asks for camera access and then location.
+- **누르기** — 노드를 누르면 상세 페이지가, 웨이포인트를 누르면 그 정보가 열립니다.
+- 노드나 웨이포인트를 **길게 누르면** 그 위치를 찾습니다. 보기가 얼마나 돌리고 기울여야 하는지 알려 주고, 목표에 가까워질수록 휴대폰이 짧게 울리며, 목표에 맞으면 한 번 깜박입니다.
+- 위치 불확실성이 내 위치를 덮고 있는 노드는 의미 있는 방향이 없으므로, 대신 아래쪽 레이더에 표시됩니다. 레이더를 키우려면 휴대폰을 아래로 향하세요.
+- 웨이포인트 지오펜스는 윤곽선으로 표시되며, 그 안에 들어가면 보기가 이를 알려 줍니다.
+- 지도에 표시된 [신호 조사](#signal-survey) 세션은 같은 색으로 주변 지면에 약 300 m까지 칠해집니다. 조사가 기록 중이면 보기에 읽은 횟수가 표시되므로, 경로를 걸으며 커버리지가 채워지는 것을 볼 수 있습니다.
 
-Tap the mesh view button (**Open mesh view**) in the map's top bar to see the whole mesh, filtered by the same **Filter map** settings as the map. The node list's touch & hold menu, a node's detail page, its compass sheet, its position log, and a traceroute map open the view too. Opened from a node, it shows only that node, plus the track or route you came from.
+휴대폰의 위치에 고도가 없으면 목표는 수평으로 놓이며, 보기에는 고도가 대략적이라고 표시됩니다. 카메라 접근 권한이 없거나 휴대폰이 너무 뜨거우면, 보기는 나침반으로 계속 작동합니다.
 
-- **Tap** a node to open its detail page, or a waypoint to open its info.
-- **Touch & hold** a node or waypoint to find it. The view says how far to turn and tilt, the phone ticks as you turn closer, and it pulses once you are on target.
-- A node whose position uncertainty covers your own spot has no meaningful direction, so it goes on the radar at the bottom instead. Point the phone down to enlarge the radar.
-- Waypoint geofences are outlined, and the view says when you are inside one.
-- [Signal survey](#signal-survey) sessions shown on the map are painted on the ground around you, in the same colors, out to about 300 m. While a survey records, the view says so with its reading count, so you can walk a route and watch coverage fill in.
+## 웨이포인트
 
-When your phone's position has no altitude, targets sit level with you and the view says elevation is approximate. Without camera access, or while the phone is too hot, the view carries on as a compass.
+웨이포인트는 공유된 관심 지점으로, 메시의 모든 사람이 볼 수 있습니다.
 
-## 3D map on Android XR
+### 웨이포인트 만들기
 
-On an Android XR headset, the Google Play build adds a **Full Space** button. Full Space is the headset mode in which the app shares the room with 3D content. There the app stays as its own panel and gains a row of controls:
+노드가 연결되어 있어야 합니다. 웨이포인트를 저장하면 메시에 방송되므로, 연결되어 있지 않으면 지도는 길게 누르기를 무시합니다.
 
-- **Home Space** leaves Full Space, and **3D map** opens or closes the terrain table.
-- **Map panel** docks the 2D map beside the app. **Open in panel**, at the top of a conversation or a node's details, docks that screen too, up to three at once. In Home Space it opens a separate window instead.
-- **MT_SW Hardware Showcase** puts your mesh's nodes on a wall rack and device models on a table, at real size.
-- **Passthrough** steps between the headset's own setting, a dimmed room and a hidden room, on headsets that let apps change it.
+1. 원하는 위치에서 지도를 길게 누르세요.
+2. 이름과 (선택 사항인) 설명을 입력하세요.
+3. 웨이포인트의 아이콘이나 이모지를 고르세요.
+4. **보내기**를 눌러 메시와 공유하세요.
 
-Turn a palm up to see a card with your node's name, connection, battery level and unread messages. Chirpy stands beside the app and reacts to messages, alerts and lost connections, and a new message plays a sound.
+웨이포인트는 항상 기본 채널에서 메시 전체에 방송됩니다. 메시지와 달리 웨이포인트는 한 채널로만 지정하거나 개인 메시지로 보낼 수 없습니다.
 
-Full Space asks for head tracking, and for hand tracking for the palm card. The showcase, setting the table on a desk and scanning QR codes ask for access to the room's surfaces. Everything else works if you refuse. FOSS builds run on a headset as the flat app only.
+### 웨이포인트 속성
 
-**3D map** stands a terrain table beside the app, built from the positions your nodes have shared and centered on your connected node when it has a position. **Show in 3D** in a node's details opens the table centered on that node. The table shows:
+| 속성 | 설명 |
+|------|------|
+| 이름 | 짧은 식별자(최대 29자) |
+| 설명 | 선택 사항인 긴 설명 |
+| 아이콘 | 지도에 표시되는 이모지 마커 |
+| 잠금 | 잠그면 만든 사람만 수정하거나 삭제할 수 있음 |
+| 만료 | 선택 사항인 자동 삭제 날짜와 시간 |
+| 지오펜스 | 선택 사항인 들어오기/나가기 알림 영역 — [웨이포인트 지오펜스](#waypoint-geofences) 참고 |
 
-- the terrain in relief, with any of the 2D map's raster base maps draped over it, satellite first, or in elevation colors when you pick **Elevation**
-- elevation contours when you turn on **Contours**, in meters or feet by your [units setting](units-and-locale)
-- buildings, where a downloaded offline region reaches zoom 13 or closer
-- nodes as chips like the 2D map's, with routers and other infrastructure nodes standing as towers
-- comets that fly along the links from each node your node hears, colored by signal quality, and along both directions of the last traceroute that had a route
+### 웨이포인트 만료
 
-The table's control panel holds the base map and **Elevation** chips, **Contours**, **Buildings** and a **Zoom** slider, plus the credits for what is on the table. **Buildings** appears only when a downloaded region has them. The terrain downloads as the table builds, so it needs a network connection; if that fails the app says the terrain could not be loaded. With no positioned nodes there is no area to show. Where no terrain data exists, the ground is drawn flat.
+웨이포인트 편집기에서 **만료**를 켜지 않으면, 웨이포인트는 삭제할 때까지 남아 있습니다. 스위치를 켜면 만료 시간이 8시간 뒤로 설정되며, **날짜**와 **시간** 선택기로 바꿀 수 있습니다. 그 시간이 지나면 웨이포인트가 삭제되며, 집결지, 위험 표시, 임시 지점처럼 잠깐만 쓰는 표시에 알맞습니다.
 
-## Waypoints
+만료된 웨이포인트는 화면을 어지럽히지 않도록 지도에서 자동으로 숨겨집니다. 만료 카운트다운은 웨이포인트를 만들거나 받은 시점부터의 기간이 아니라, 여러분이 고른 절대 시간을 기준으로 합니다.
 
-Waypoints are shared points of interest, visible to everyone on your mesh.
+### 웨이포인트 지오펜스
 
-### Creating a Waypoint
+모든 웨이포인트는 **지오펜스**(경고 영역)도 정할 수 있습니다. 노드가 그 영역에 들어오거나 나갈 때 여러분이나 다른 사람이 알림을 받습니다:
 
-Your node must be connected — the map ignores a touch & hold while it is not, because saving a waypoint means broadcasting it.
+1. 미리 정해진 칩에서 **지오펜스 반경**을 고르세요(끄려면 **끄기**). 또는 **지도에서 영역 정하기**를 눌러 직사각형 영역을 직접 그리세요.
+2. 영역을 정하면 **들어올 때 알림**과/또는 **나갈 때 알림**을 켜세요.
+3. (선택 사항) **즐겨찾기만**을 켜면 알림을 즐겨찾기 노드로 제한합니다.
 
-1. Touch & hold the map at the desired location.
-2. Enter a name and optional description.
-3. Choose an icon/emoji for the waypoint.
-4. Tap **Send** to share with the mesh.
+웨이포인트(와 그 지오펜스)는 메시 전체에 방송되므로, 기본적으로는 **만든 사람**만 알림을 받습니다. 다른 사람이 지오펜스가 있는 웨이포인트를 여러분과 공유하면, 그 상세 보기에 **경계 통과 알림 받기** 선택 옵션이 나타나며, 이를 켜면 그 웨이포인트의 들어오기/나가기 알림도 받을 수 있습니다.
 
-Waypoints always broadcast to the whole mesh on the primary channel. Unlike a message, a waypoint cannot be addressed to one channel or sent as a direct message.
+### 웨이포인트 관리
 
-### Waypoint Properties
+- 웨이포인트를 누르면 이름, 설명, 지오펜스 반경을 볼 수 있습니다. **Google Play** 빌드에서는 첫 번째 누르기가 마커의 정보 말풍선을 열며, 말풍선을 누르면 웨이포인트 자체가 열립니다.
+- **잠긴 웨이포인트**는 잠근 노드만 메시에서 바꿀 수 있습니다.
+- 잠기지 않은 웨이포인트는 노드에 연결된 동안 메시의 모든 구성원이 수정할 수 있으며, 저장하면 웨이포인트가 다시 방송됩니다.
+- 삭제를 확인하면 내 사본만 지워집니다. 다른 사람들의 지도에서도 지우려면 삭제 창에서 **모두에게서 삭제**를 고르세요. 이 상자는 여러분이 바꿀 수 있는 웨이포인트(잠기지 않았거나 여러분이 잠근 것)에만, 그리고 연결된 동안에만 나타납니다.
 
-| Property   | 설명                                                                             |
-| ---------- | ------------------------------------------------------------------------------ |
-| 이름         | Short identifier (max 29 characters)                        |
-| 설명         | Optional longer description                                                    |
-| Icon       | Visual marker emoji on the map                                                 |
-| 잠김         | If locked, only the creator can edit or delete                                 |
-| Expiration | Optional auto-remove date and time                                             |
-| Geofence   | Optional enter/exit alert area — see [Waypoint Geofences](#waypoint-geofences) |
+## 지도 레이어
 
-### Waypoint Expiration
+지도의 레이어 아이콘을 눌러 **지도 레이어 관리**를 여세요. `.kml`, `.kmz`, GeoJSON 형식의 여러분 오버레이를 가져올 수 있으며, 지리 좌표가 있는 KMZ 지상 오버레이(내보낸 지형도나 항공사진 타일처럼 좌표가 정해진 이미지)도 포함되어, 명시된 경계에 그대로 씌워집니다. **레이어 추가**로 파일을 고르거나, MT_SW로 파일을 열거나, 다른 앱에서 앱으로 공유해서 추가하세요. 이 방식으로 연 파일이나 공유된 파일이 50 MB(GeoJSON은 10 MB)를 넘으면 거부됩니다. **네트워크 레이어 추가**는 대신 이름과, KML 또는 GeoJSON 파일을 가리키는 `https://` 주소를 받습니다(`http://`도 데스크톱에서는 작동하지만, Android에서는 `localhost`만 가능합니다). 그 레이어는 시트 안에 자체 새로고침 버튼을 갖습니다. 시트는 한 페이지로 스크롤되므로, 내려받은 지역이 많아도 레이어 목록에 닿을 수 있습니다. **Google Play** 빌드에서는 도구 모음의 새로고침 버튼이 보이는 모든 네트워크 레이어를 한 번에 다시 가져옵니다.
 
-A waypoint stays until it is deleted unless you turn on **Expires** in the waypoint editor. The switch starts the expiry eight hours out; change it with the **Date** and **Time** pickers. Once that time passes, the waypoint is removed, which suits temporary markers such as rally points, hazards, or meeting locations.
+메모리를 보호하기 위해 레이어 크기에는 상한이 있습니다. GeoJSON 레이어가 10 MB를, KML이나 KMZ가 50 MB를 넘으면 가져올 때 거부되어 그려지지 않으며, GeoJSON이 아닌 `.json` 파일도 거부됩니다. **Google Play** 빌드에서는 지도가 그릴 공간보다 세부 정보가 많은 레이어는 그려지지 않으며, 메시지가 그 레이어의 이름을 알려 줍니다.
 
-Expired waypoints are automatically hidden from the map so they don't clutter the display. The expiration countdown is based on the absolute time you picked, not a duration from when the waypoint was created or received.
+가져온 레이어는 각각 표시/숨기기 스위치와 제거 옵션이 있는 목록으로 나타납니다. 가져온 레이어든 기본 제공 오버레이든, 각 레이어는 켜져 있는 동안 자체 투명도 슬라이더를 갖으므로, 끄는 대신 흐리게 만들 수 있습니다. 이 기능은 Google Play 빌드, FOSS 빌드, 그리고 같은 레이어 저장소와 파일 선택기를 쓰는 **데스크톱**에서 작동합니다.
 
-### Waypoint Geofences
+### 사이트 플래너
 
-Any waypoint can also define a **geofence** — an alert area — so you or others get notified when a node enters or leaves it:
+**사이트 플래너**는 송신기의 무선 커버리지를 추정하여 색으로 구분된 오버레이로 지도에 그립니다. 지도 도구 모음의 사이트 플래너 버튼이나, 노드 상세 페이지의 **커버리지 추정**(위치를 아는 노드에만 표시)에서 여세요. 양식은 네 부분으로 나뉩니다:
 
-1. Set a **geofence radius** from the preset chips (or **Off** to disable), or tap **Set area on map** to draw a custom rectangular area instead.
-2. Once a region is set, toggle **Notify on enter** and/or **Notify on exit**.
-3. Optionally enable **Favorites only** to limit alerts to your favorited nodes.
+- **사이트 / 송신기**: 이름, 위도와 경도, **송신 출력(W)**, **주파수(MHz)**, **안테나 높이(m)**, **안테나 이득(dBi)**. **현재 노드 위치 사용**, **지도 중앙 사용** 같은 칩이 좌표를 채웁니다.
+- **수신기**: **수신기 감도(dBm)**와 **수신기 높이(m)**.
+- **시뮬레이션 옵션**: **최대 범위(km)**, 1에서 150 사이.
+- **표시**: **색 팔레트**.
 
-Since waypoints (and their geofences) are broadcast to the whole mesh, only the **creator** is alerted by default. If someone else shares a geofenced waypoint with you, its detail view offers a **Notify me of crossings** opt-in so you can also receive enter/exit alerts for it.
+**커버리지 추정**을 눌러 실행하세요. 앱이 Mapterhorn 지형 위에서 ITU-R P.1812 전파 모델을 사용해 직접 추정하며, Google Play, FOSS, 데스크톱, 웹 앱 모두 똑같이 작동합니다. 지형은 지역을 처음 추정할 때 내려받으므로, 그 단계에는 네트워크 연결이 필요합니다. 실패하면 양식이 다시 나타나고 연결을 확인하라는 안내가 표시됩니다. 완성된 추정은 **지도 레이어 관리** 아래에 커버리지 추정 레이어로 추가되며, 지도가 그곳으로 이동합니다.
 
-### Managing Waypoints
+### 신호 조사
 
-- Tap a waypoint to see its name, description, and geofence radius. On **Google Play** builds the first tap opens the marker's info bubble — tap the bubble to open the waypoint itself
-- **Locked waypoints** can only be changed on the mesh by the node that locked them
-- Unlocked waypoints can be edited by any mesh member while connected to a node — saving re-broadcasts the waypoint
-- Confirming a delete removes your own copy. To remove it from everyone else's map too, select **Delete for everyone** in the delete dialog; that box appears only for a waypoint you may change (unlocked, or locked by you) and only while you are connected
+사이트 플래너는 커버리지를 예측하고, **신호 조사**는 실제로 측정합니다. 레이어 시트 아래쪽의 **기록**을 켠 뒤, 기기와 함께 걷거나 운전하세요. 기기가 LoRa로 듣는 패킷마다 신호 세기(RSSI와 SNR)와 그 순간의 휴대폰 위치가 기록됩니다. 조사는 듣기만 하며, 메시에는 아무것도 보내지 않습니다.
 
-## Map Layers
+![색 범례, 열지도 스위치, 두 세션 목록과 함께 세션을 기록하는 신호 조사 조절 장치](../../assets/screenshots/map_signal_survey.png)
 
-Tap the layers icon on the map to open **Manage Map Layers**. It imports your own overlays in `.kml`, `.kmz`, or GeoJSON format, including KMZ ground overlays (georeferenced images, such as exported topo or aerial tiles), which drape at their stated bounds. Add one by picking a file with **Add Layer**, opening a file with MT_SW, or sharing it into the app from another app. A file opened or shared this way is refused if it is over 50 MB (10 MB for GeoJSON). **Add Network Layer** instead takes a name and an `https://` URL pointing at a KML or GeoJSON file (`http://` also works on Desktop, but on Android only for `localhost`); that layer then carries its own refresh button in the sheet. The sheet scrolls as one page, so the layer list stays reachable under a long list of downloaded regions. On **Google Play** builds the toolbar's refresh button re-fetches every visible network layer at once.
+**기록**을 켤 때마다 새 세션이 시작되고, 끄면 세션이 끝납니다. 세션은 기록되면서 지도에 그려집니다: 경로를 따라 색 사각형이 나타나며, 각 사각형은 그 안에서 얻은 가장 좋은 측정값을 나타냅니다. 사각형은 거리에서 보면 약 50 m이며, 축소할수록 커져서 조사가 도시 규모에서도 보입니다.
 
-A layer's size is capped to protect memory: a GeoJSON layer over 10 MB and a KML or KMZ over 50 MB are refused at import and not drawn, and a `.json` file that isn't GeoJSON is refused. On **Google Play** builds, a layer with more detail than the map has room to draw is left undrawn, and a message names the layer.
+- **색**은 사각형의 최고 SNR을 세션이 기록된 모뎀 프리셋과 비교해 평가하며, 신호 측정기가 쓰는 평가와 같습니다. 초록은 좋음, 노랑은 보통, 주황은 나쁨, 빨강은 믿기 어려울 만큼 약함입니다. [신호 측정기 작동 방식](signal-meter)을 참고하세요.
+- **사각형을 누르면** 그 SNR과 RSSI, 담긴 측정값 수, 거기서 들은 노드 수, 마지막 측정이 도착한 시각이 나옵니다. 사각형에서 거기서 직접 들은 각 노드로 선이 이어지며, 선 색은 그 노드 신호의 색입니다. 그래서 어느 노드가 어느 길을 덮는지 볼 수 있습니다. 선은 노드가 위치를 보고하는 지점에서 끝나며, 공유하는 정밀도로 표시됩니다. 위치를 공유하지 않는 노드에는 선이 없습니다.
+- **열지도로 표시**는 사각형 대신 같은 색의 부드러운 빛을 보여 줍니다. 각 색은 그 등급의 사각형을 지나간 곳에서 빛나므로, 한참 서 있었던 곳이 지나가기만 한 곳보다 더 밝지는 않습니다. 열지도가 표시되는 동안에는 사각형을 누를 수 없습니다.
+- **[AR 메시 보기](#ar-mesh-view)**에서는 보이는 세션이 주변 지면에 그려집니다.
+- **세션**은 스위치 아래에 최신순으로 나열됩니다. 눈 아이콘은 지도에서 세션을 보이거나 숨기고, 내려받기 버튼은 측정값을 여러분이 고른 파일에 CSV로 내보내며, 휴지통은 세션을 삭제합니다.
 
-Imported layers are listed with a toggle to show/hide each one and an option to remove it. Each layer — imported or built-in overlay — carries its own opacity slider while it is switched on, so an overlay can be faded back rather than only switched off. This works on the Google Play build, the FOSS build, and **Desktop**, which shares the same layer store and file picker.
+기록은 켜기 전까지 꺼져 있으며, 끄거나 앱이 종료될 때까지 켜진 상태로 남아 있으므로, 앱이 백그라운드에서 실행되는 동안에도 위치를 계속 사용합니다. 측정값은 기기별로 보관됩니다. 내보내지 않는 한 여러분의 기기에만 남으며, 데이터베이스 백업에 포함됩니다. 측정값은 기기가 있는 곳에 기록됩니다: 기기 자체 GPS의 마지막 위치 정보가 15초 안에 있으면 그것을 쓰고, 그렇지 않으면 휴대폰 위치 정보가 15초 안에 있고 정확도가 50 m 이내이거나, 정확도가 전혀 없다고 보고되면 그것을 씁니다. 위치가 고정된 기기나, 가만히 있다고 보고하는 GPS를 가진 기기는 그 위치에 기록됩니다. 네트워크로 연결된 기기는 기기가 자체 위치를 보고하지 않는 동안에만 휴대폰 위치를 씁니다. 기기가 다른 곳에 있을 수 있기 때문입니다. 둘 다 없으면 아무것도 기록되지 않으며, **기록** 아래 줄이 무엇이 없는지 알려 주고, 접근 권한을 주거나 위치 설정을 열 수 있는 버튼이 있습니다. 기기가 연결되지 않은 동안과, 연결 후 처음 15초 동안에도 기록은 멈춥니다. 신호 조사는 Android, iPhone/iPad, 데스크톱에서 작동합니다. 컴퓨터에는 자체 위치가 없으므로 연결된 기기의 GPS 위치만 사용합니다. 기기가 위치를 보고할 때까지 **기록** 아래 줄은 그것을 기다리고 있다고 표시합니다.
 
-### Site Planner
+## 위치 공유
 
-**Site Planner** estimates RF coverage for a transmitter and draws it on the map as a color-coded overlay. Open it from the Site Planner button in the map toolbar, or from a node's detail page with **Estimate coverage** (shown only for nodes with a known position). The form has four sections:
+### 위치 공유 켜기
 
-- **Site / Transmitter**: name, latitude and longitude, **TX power (W)**, **Frequency (MHz)**, **Antenna height (m)**, and **Antenna gain (dBi)**. Chips such as **Use current node location** and **Use map center** fill in the coordinates.
-- **Receiver**: **Receiver sensitivity (dBm)** and **Receiver height (m)**.
-- **Simulation Options**: **Max range (km)**, from 1 to 150.
-- **Display**: **Color palette**.
+노드는 다음 방식으로 GPS 위치를 공유합니다:
+- **방송 간격** — 고정된 타이머에 따라 위치를 공유합니다
+- **스마트 위치** — 충분히 움직였을 때만 공유합니다. **최소 간격**은 방송 사이의 가장 짧은 간격이고, **최소 거리**는 얼마나 움직여야 하는지입니다
+- **고정 위치** — GPS 값 대신 직접 입력한 위도, 경도, 고도를 공유합니다
+- **GPS 모드** — **사용**, **사용 안 함**, 또는 이 하드웨어에서는 **없음**. **고정 위치**가 꺼져 있을 때만 제공됩니다
 
-Tap **Estimate coverage** to run it. The app computes the estimate itself, using the ITU-R P.1812 propagation model over Mapterhorn terrain, on Google Play, FOSS, Desktop, and the web app alike. The terrain downloads the first time an area is estimated, so that step needs a network connection; if it fails, the form comes back with a note to check your connection. The finished estimate is added under **Manage Map Layers** as a coverage estimate layer, and the map moves to it.
+위치 동작은 **설정 → 기기 구성 → 위치**에서 설정하며, 저장하면 노드가 재부팅됩니다. 연결이 없으면 화면은 읽기 전용으로 열리며, 무엇이든 바꾸기 전에 연결하라는 안내가 나옵니다. 전체 항목 목록은 [설정 — 기기 및 사용자](settings-radio-user)를 참고하세요.
 
-### Signal Survey
+### 개인정보 고려 사항
 
-Site Planner predicts coverage; **Signal survey** measures it. Turn on **Record** at the bottom of the layers sheet, then walk or drive with your radio. Each packet the radio hears over LoRa is logged with its signal strength (RSSI and SNR) and your phone's location at that moment. The survey only listens: it sends nothing onto the mesh.
+> 🔒 **개인정보:** 위치 데이터는 채널의 모든 노드에 방송됩니다. 위치를 공유하고 싶지 않다면 **GPS 모드**를 **사용 안 함**으로 두거나, 다른 곳의 **고정 위치**를 사용하세요. 정확한 지점을 드러내지 않고 계속 위치를 공유하려면 **설정 → 채널**에서 채널을 편집하고, **정밀 위치**를 끈 뒤 그 아래 슬라이더를 설정하세요. 그러면 채널은 정확한 지점 대신 대략적인 영역을 "± 거리" 형태로 공유합니다. 안전하게 암호화되지 않은 채널(1바이트 키, 기본 키, 또는 주 채널이나 주 채널이 이 중 하나인 보조 채널에서 키 없음)은 정밀 위치를 실을 수 없습니다. 이때 스위치는 "안전하게 암호화되지 않은 채널에서는 사용할 수 없음"이라는 문구와 함께 비활성화되며, 슬라이더는 15비트에서 멈춥니다.
 
-![Signal survey controls recording a session, with the color legend, the heatmap switch, and two sessions listed](../../assets/screenshots/map_signal_survey.png)
+## 지도 출처
 
-Each time you turn **Record** on starts a new session, and turning it off ends it. The session draws on the map as it records: colored squares along your route, each standing for the clearest reading taken inside it. Squares are about 50 m across at street level and grow as you zoom out, so a survey stays visible at city scale.
+모든 빌드는 지도 도구 모음의 기본 지도 선택기를 제공합니다. **Google Play** 빌드는 Google 자체의 지도 종류로 열리고, **FOSS**와 **데스크톱** 빌드는 MapLibre 벡터 스타일로 열립니다. 기본 지도 선택기 아래쪽에는 세 가지 모두 같은 래스터 기본 지도를 제공합니다:
 
-- **Colors** rate the square's best SNR against the modem preset the session was recorded on, the same rating the signal meter uses: green is good, yellow fair, orange bad, and red too weak to rely on. See [How the Signal Meter Works](signal-meter).
-- **Tap a square** for its SNR and RSSI, how many readings it holds, how many nodes were heard there, and when the last one arrived. Lines run from the square to each node heard there directly, in the color of that node's signal, so you can see which node covers which street. A line ends where the node reports its position, at the precision it shares; a node that shares no position gets no line.
-- **Show as heatmap** swaps the squares for a smooth glow in the same colors. Each color glows where the route passed through squares of that rating, so a spot you stood at for a while glows no brighter than one you drove past. Squares cannot be tapped while the heatmap shows.
-- **In the [AR mesh view](#ar-mesh-view)** the visible sessions are painted on the ground around you.
-- **Sessions** are listed under the switch, newest first. The eye shows or hides a session on the map, the download button exports its readings as CSV to a file you choose, and the trash deletes it.
+| 기본 지도 | 설명 |
+| --- | --- |
+| 일반 / 위성 / 지형 / 하이브리드 | Google Play 전용 — Google 자체 지도 종류 |
+| Liberty | FOSS와 데스크톱의 기본값. 벡터 도로 지도 |
+| Positron | FOSS와 데스크톱 전용. 대비가 낮은 벡터 지도로, 그 위에서도 노드 마커가 잘 보임 |
+| Dark | FOSS와 데스크톱 전용. 어두운 테마에 맞는 벡터 지도 |
+| OpenStreetMap | 전통적인 래스터 도로 타일 |
+| OpenTopoMap | 래스터 지형도 |
+| USGS Topo / USGS Imagery | 미국 지역만 |
+| Esri Topo / Esri Imagery | 지형도와 위성 영상 |
 
-Recording is off until you turn it on, and stays on until you turn it off or the app shuts down, so it keeps using location while the app runs in the background. Readings are kept per radio. They stay on your device unless you export them, and they are included in a database backup. A reading is placed where the radio is: by the radio's own GPS while its last fix is under 15 seconds old, otherwise by your phone's fix if that is under 15 seconds old and accurate to 50 m, or reports no accuracy at all. A radio with a fixed position, or a GPS reporting it is standing still, is placed at that position. For a radio connected over the network the phone's location is used only while the radio reports no position of its own, since the radio may be somewhere else. With neither, nothing is logged; the line under **Record** says what is missing, with a button to grant access or open location settings. Recording is also paused while no radio is connected and for the first 15 seconds after connecting. Signal survey is on Android only.
+레이어 시트에서 어떤 기본 지도 위에도 오버레이를 켜고 끌 수 있습니다:
 
-## Position Sharing
+- **날씨 레이더** — NOAA NEXRAD 반사도(미국 지역)
+- **음영 기복도** — 온라인 타일 출처의 지형 기복. **FOSS**와 **데스크톱**에서만 제공되며, Google Play는 대신 내려받은 오프라인 지형으로 음영 기복도를 그립니다. LoRa 범위는 지형에 제한되므로, 링크가 왜 실패하는지 이해하는 데 유용합니다
 
-### Enabling Position Sharing
+### 나만의 타일 출처 추가하기
 
-Your node shares its GPS position based on:
-
-- **Broadcast Interval** — share the position on a fixed timer
-- **Smart Position** — share only once you have moved far enough; **Minimum Interval** sets the shortest gap between broadcasts and **Minimum Distance** how far you must move
-- **Fixed Position** — publish a latitude, longitude, and altitude you enter by hand instead of the GPS reading
-- **GPS Mode** — **Enabled**, **Disabled**, or **Not Present** on this hardware; offered only while **Fixed Position** is off
-
-Configure position behavior in **Settings → Device configuration → Position**, and saving it reboots the node. Without a connection the screen opens read-only, with a prompt to connect before changing anything. For the full field list, see [Settings — Radio & User](settings-radio-user).
-
-### Privacy Considerations
-
-> 🔒 **Privacy:** Position data is broadcast to all nodes on your channel. If you don't want your location shared, set **GPS Mode** to **Disabled**, or use a **Fixed Position** somewhere else. To keep sharing a position without pinpointing yourself, edit the channel in **Settings → Channels**, turn **Precise location** off, and set the slider beneath it — the channel then publishes an approximate area, shown as ± a distance, instead of an exact point. A channel that is not securely encrypted (a one-byte key, the default key, or no key on the primary channel or on a secondary whose primary is one of these) cannot carry precise location: the switch is disabled with "Not available on a channel that is not securely encrypted", and the slider stops at 15 bits.
-
-## Map Sources
-
-Every build offers a base map picker from the map toolbar. **Google Play** builds open on Google's own
-map types; **FOSS** and **Desktop** builds open on MapLibre's vector styles. Further down the base map
-picker, all three offer the same raster base maps:
-
-| Base map                              | Notes                                                                                              |
-| ------------------------------------- | -------------------------------------------------------------------------------------------------- |
-| Normal / Satellite / Terrain / Hybrid | Google Play only — Google's own map types                                                          |
-| Liberty                               | Default on FOSS and Desktop. Vector street map                                     |
-| Positron                              | FOSS and Desktop only. Low-contrast vector map; keeps node markers legible over it |
-| 다크                                    | FOSS and Desktop only. Vector map suited to dark themes                            |
-| OpenStreetMap                         | Classic raster street tiles                                                                        |
-| OpenTopoMap                           | Raster topographic                                                                                 |
-| USGS Topo / USGS Imagery              | US coverage only                                                                                   |
-| Esri Topo / Esri Imagery              | Topographic and satellite imagery                                                                  |
-
-Overlays can be toggled on top of any base map, from the layers sheet:
-
-- **Weather radar** — NOAA NEXRAD reflectivity (US coverage)
-- **Hillshade** — terrain relief from an online tile source, on **FOSS** and **Desktop** only; Google
-  Play draws hillshade from downloaded offline terrain instead. Useful for understanding why a link
-  fails, since LoRa range is limited by terrain
-
-### Adding your own tile source
-
-Any XYZ tile endpoint can be added as a base map, on every flavor and on desktop. Open **Manage Custom
-Tile Sources** at the foot of the base map picker and paste a URL template using `{z}`, `{x}` and `{y}`
-— plus `{s}` if the provider uses rotating subdomains. A national mapping service, for example:
+모든 버전과 데스크톱에서 XYZ 타일 주소를 기본 지도로 추가할 수 있습니다. 기본 지도 선택기 맨 아래의 **사용자 타일 출처 관리**를 열고, `{z}`, `{x}`, `{y}`를 사용한 URL 틀을 붙여 넣으세요. 제공자가 회전하는 하위 도메인을 쓰면 `{s}`도 추가하세요. 예를 들어 국가 지도 서비스는 다음과 같습니다:
 
 ```text
 https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.pixelkarte-farbe/default/current/3857/{z}/{x}/{y}.jpeg
 ```
 
-On **Android** the template must use `https://`; plain `http://` works only for `localhost`.
+**Android**에서는 틀이 `https://`를 써야 합니다. 일반 `http://`는 `localhost`에서만 작동합니다.
 
-Tiles are cached on disk, so panning does not re-download what you were just looking at.
+타일은 디스크에 캐시되므로, 방금 본 곳을 다시 볼 때 같은 내용을 다시 내려받지 않습니다.
 
-On **Android**, the same screen also imports a local `.mbtiles` archive for fully offline use.
+**Android**에서는 같은 화면에서 완전히 오프라인으로 쓸 수 있도록 로컬 `.mbtiles` 아카이브도 가져올 수 있습니다.
 
-On **FOSS** builds, select a vector base map first — Liberty, Positron, or Dark — since a download is defined
-against a vector style and **Start Download** stays disabled over a raster one. Frame the area you want on
-screen, then tap **Start Download** in the layers sheet's **Cache Manager** section: that creates a paused pack
-covering the current zoom plus two levels deeper. Press play on the pack's row to download it. While the offline
-database opens, the section shows a progress bar. If it cannot be opened, the section reads **Offline maps are
-unavailable on this device** and **Start Download** stays disabled. If the area cannot be saved, the section
-reads **Couldn't save this area for offline use**.
+**FOSS** 빌드에서는 먼저 벡터 기본 지도(Liberty, Positron, Dark 중 하나)를 고르세요. 내려받기는 벡터 스타일을 기준으로 정의되므로, 래스터 지도에서는 **다운로드 시작**이 비활성화됩니다. 원하는 지역을 화면에 맞춘 뒤, 레이어 시트의 **캐시 관리자** 섹션에서 **다운로드 시작**을 누르세요. 그러면 현재 확대 수준과 두 단계 더 깊은 수준을 덮는 일시정지 팩이 만들어집니다. 팩 줄의 재생 버튼을 누르면 내려받습니다. 오프라인 데이터베이스가 열리는 동안 이 섹션에는 진행 막대가 나타납니다. 열 수 없으면 이 섹션에 **이 기기에서는 오프라인 지도를 사용할 수 없습니다**가 표시되고, **다운로드 시작**은 비활성 상태로 남습니다. 지역을 저장할 수 없으면 **이 지역을 오프라인용으로 저장할 수 없습니다**가 표시됩니다.
 
-On **Google Play**, the layers sheet's **Offline Manager** section downloads its own offline regions instead
-— water, roads and administrative boundaries extracted from the public Protomaps basemap dataset, drawn
-directly as map shapes rather than raster tiles. Frame the area you want, tap **Start Download**, and once
-it finishes turn on **Show on map** to draw it. The switch is off by default, so a download never covers up the
-live map unasked. With no network it also names the places and bodies of water in view. **Desktop** has no offline base map downloads, though the offline terrain described next
-does work there.
+**Google Play**에서는 레이어 시트의 **오프라인 관리자** 섹션이 대신 자체 오프라인 지역을 내려받습니다. 공개 Protomaps 기본 지도 데이터셋에서 추출한 물, 도로, 행정 경계이며, 래스터 타일이 아니라 지도 도형으로 직접 그려집니다. 원하는 지역을 화면에 맞추고 **다운로드 시작**을 누른 뒤, 완료되면 그리려면 **지도에 표시**를 켜세요. 이 스위치는 기본적으로 꺼져 있어, 내려받기가 실시간 지도를 몰래 가리지 않습니다. 네트워크가 없으면 화면에 보이는 장소와 수역 이름도 표시합니다. **데스크톱**에는 오프라인 기본 지도 내려받기가 없지만, 아래에 설명한 오프라인 지형은 거기서도 작동합니다.
 
-### Offline terrain
+### 오프라인 지형
 
-Hillshade and elevation contours can be downloaded for offline use as well, so a downloaded area still
-shows why a link fails when there is no network. The terrain data comes from Mapterhorn and is credited on
-the map. On **Google Play**, each downloaded region in the **Offline Manager** list has a **Download Terrain**
-button. Terrain attaches to that region and shares its storage limit, and an area too large for terrain asks
-you to zoom in or pick a smaller region. Once the terrain is downloaded, the button gives way to **Hillshade**
-and **Contours** switches, both off until you turn them on. Hillshade draws at full strength to one zoom level past
-the deepest terrain downloaded for that spot, fades to half strength at two levels past and is gone at three; contours keep drawing.
-On **Google Play**, turning on **Hillshade** also offers **Shade Valleys**, off by default, which darkens valleys and
-gorges by how little sky they see, whichever way they face the light. On **FOSS** and **Desktop** builds, the layers sheet
-has an **Offline Terrain** section of its own: frame the area, tap **Start Download**, and the hillshade and
-contours draw automatically from then on, whenever the downloaded area is in view.
+음영 기복도와 등고선도 오프라인용으로 내려받을 수 있으므로, 네트워크가 없어도 내려받은 지역에서 링크가 왜 실패하는지 볼 수 있습니다. 지형 데이터는 Mapterhorn에서 오며 지도에 출처가 표시됩니다. **Google Play**에서는 **오프라인 관리자** 목록의 각 내려받은 지역에 **지형 내려받기** 버튼이 있습니다. 지형은 그 지역에 붙어 저장 한도를 함께 쓰며, 지형에 비해 너무 큰 지역이면 확대하거나 더 작은 지역을 고르라고 요청합니다. 지형을 내려받으면 버튼은 **음영 기복도**와 **등고선** 스위치로 바뀌며, 둘 다 켜기 전까지 꺼져 있습니다. 음영 기복도는 그 위치에서 내려받은 가장 세밀한 지형보다 한 단계 확대했을 때 전체 세기로 그려지고, 두 단계 확대하면 절반 세기로 흐려지며, 세 단계에서 사라집니다. 등고선은 계속 그려집니다. **Google Play**에서는 **음영 기복도**를 켜면 **계곡 음영**도 제안되는데, 기본값은 꺼짐이며, 계곡과 협곡을 빛을 어느 쪽으로 받든 하늘이 얼마나 적게 보이는지에 따라 어둡게 합니다. **FOSS**와 **데스크톱** 빌드에서는 레이어 시트에 자체 **오프라인 지형** 섹션이 있습니다. 지역을 화면에 맞추고 **다운로드 시작**을 누르면, 그 뒤로 내려받은 지역이 화면에 있을 때마다 음영 기복도와 등고선이 자동으로 그려집니다.
 
-On **Google Play**, the **Offline Manager** section also has **Download Terrain Automatically**, on by default. Once you have opened the 3D map or the terrain table on a phone, it keeps terrain for your mesh's area, listed as **3D map area**, and grows it while the app is open. It downloads over mobile data too, so turn it off on a metered plan.
+### 오프라인 상태
 
-### Going offline
+기기에 네트워크 연결이 없으면 지도 위에 **오프라인 — 캐시된 지도 데이터 표시 중** 알약 표시가 나타납니다. **Google Play** 빌드에서 로컬 `.mbtiles` 아카이브를 가져왔다면, 네트워크가 끊기는 순간 지도가 자동으로 그쪽으로 바뀌며, 다시 연결되면 그 사이에 다른 기본 지도를 직접 고르지 않았던 경우에 한해 원래대로 돌아갑니다. 기억해 둘 스위치는 없습니다. **FOSS** 빌드에서는 내려받은 오프라인 지역이 스스로 계속 그려지며, 그 알약은 그곳에서 정보만 제공합니다. **데스크톱**은 오프라인 지형을 내려받지만 기본 지도 팩은 받지 않으므로, 그곳에서도 알약은 정보만 제공합니다.
 
-A pill reading **Offline — showing cached map data** appears over the map whenever the device has no network connection. On **Google Play**
-builds, if you've imported a local `.mbtiles` archive, the map switches to it automatically the moment the
-network drops — no toggle to remember — and switches back once you're reconnected, as long as you haven't
-picked a different base map yourself in between. On **FOSS** builds, a downloaded offline area keeps rendering on
-its own; the pill is purely informational there. **Desktop** downloads offline terrain but no base-map
-packs, so the pill is informational there too.
+## 관련 주제
 
-## Related Topics
+- [노드](nodes) — 노드 목록 보기와 필터링
+- [노드 지표](node-metrics) — 개별 노드의 신호 품질과 위치 기록
+- [로컬 메시 탐색](discovery) — 메시 구조를 이해하기 위한 트레이스라우트와 이웃 정보
+- [단위와 지역 설정](units-and-locale) — 거리와 좌표 표시 형식
 
-- [Nodes](nodes) — view and filter your node list
-- [Node Metrics](node-metrics) — signal quality and position history for individual nodes
-- [Local Mesh Discovery](discovery) — traceroute and neighbor info for understanding mesh topology
-- [Units & Locale](units-and-locale) — distance and coordinate display formats
+## 전파 레이어
+
+지도 레이어 설정에는 **전파 (날씨 예보)** 섹션이 있습니다. 색이 있는 레이어가 날씨에 따라 기기 대역의 범위가 어디까지 넓어지는지 보여 줍니다. 종류 선택, 투명도 슬라이더, 시간 슬라이더(24시간 예보), 자동 새로고침이 있습니다. 설명: [MT_SW 기능](mt-sw-features). 데이터: Open-Meteo.com (CC BY 4.0). 예보는 **영역** 단위로 내려받습니다. 여러 영역(최대 8개)을 추가할 수 있으며, 영역마다 크기와 세부 수준을 다르게 정할 수 있습니다(**이 보기에 영역 추가**, 세부 수준은 보통, 자세히, 아주 자세히 중에서 선택). 영역끼리 겹칠 수 있으며, 겹치면 격자가 더 촘촘한 영역이 위에 그려집니다. 각 영역에는 이름을 붙일 수 있고(추가할 때 이름 칸에 입력, 이름이 없으면 "영역 1, 2…"), 여러 개일 때는 윤곽선이 지도에 함께 그려집니다. 각 영역은 휴지통 버튼으로 따로 지우며, **모든 영역 업데이트**는 모두를 한 번에 내려받고 각자의 경계 안에서 처리합니다. 영역은 기기에 저장되며, 가장 오래된 예보가 몇 시간 지나면 자동 새로고침이 모두를 함께 갱신합니다.

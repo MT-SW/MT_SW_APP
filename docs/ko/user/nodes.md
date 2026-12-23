@@ -1,6 +1,6 @@
 ---
 title: 노드
-parent: User Guide
+parent: 사용자 가이드
 nav_order: 4
 last_updated: 2026-12-22
 description: Browse, filter, and sort mesh nodes — view details, signal quality, roles, and quick actions.
@@ -15,279 +15,312 @@ aliases:
 
 # 노드
 
-The Nodes screen lists every node visible on your mesh.
+노드 화면에는 내 메시에서 보이는 모든 노드가 나열됩니다.
 
-## Node list
+## 노드 목록
 
-The node list shows every node your node has heard, including:
+노드 목록에는 내 노드가 들은 모든 노드가 나타나며, 다음을 포함합니다:
+- **노드 이름** — 노드의 긴 이름, 또는 여러분이 정한 표시 이름 ([표시 이름](#display-names) 참고)
+- **짧은 이름** — 4글자 식별자
+- **신호 품질** — SNR, RSSI, 그리고 품질 단어. 내 노드가 직접 들은 노드에만 표시됩니다. 완전 배치에서는 중계를 거쳐 도달한 노드가 대신 여기에 홉 수를 보여 줍니다. MQTT로만 들은 노드는 둘 다 보여 주지 않습니다
+- **마지막 수신** — 마지막 통신 이후 경과 시간
+- **거리** — 추정 거리(위치를 공유하는 경우)
+- **고도** — 노드의 마지막 위치에서 얻은 고도. 그 위치에 고도가 있을 때만 표시됩니다
+- **배터리** — 원격 노드의 배터리 수준(텔레메트리를 켠 경우)
 
-- **Node name** — the node's long name, or the display name you gave it (see [Display names](#display-names))
-- **Short name** — 4-character identifier
-- **Signal quality** — SNR, RSSI, and a quality word, shown only for nodes your node heard directly. In the Complete layout a node reached through a relay shows its hop count here instead; a node heard only over MQTT shows neither
-- **Last heard** — time since last communication
-- **Distance** — estimated distance (if positions are shared)
-- **Elevation** — altitude from the node's last position, shown only when that position carries one
-- **Battery** — remote node battery level (if telemetry is enabled)
+### 목록에 무엇을 보여 줄지 고르기
 
-### Choosing what the list shows
+목록에는 두 가지 밀도가 있으며, **설정 → 노드 레이아웃**에서 정합니다. **완전 배치**는 노드가 보고한 모든 필드를 보여 주고, 보고하지 않은 필드는 숨깁니다. **간단 배치**는 화면에 더 많은 노드를 맞추며, 표시할 필드를 직접 고르게 합니다. 필드는 **전원**, **마지막 수신 시각**, **상대 마지막 수신 시각**, **거리와 방위**, **홉 떨어짐**, **신호 (직접만)**, **채널**, **기기 & 역할**입니다. **환경 측정값** 스위치는 두 밀도 모두에 적용됩니다. 스위치 위의 미리 보기가 화면을 떠나기 전에 효과를 보여 줍니다.
 
-The list has two densities, set at **Settings → Node Layout**. **Complete** shows every field a node has reported and hides the ones it hasn't. **Compact** fits more nodes on screen and lets you pick the fields yourself — **Power**, **Last Heard Time**, **Relative Last Heard Time**, **Distance and Bearing**, **Hops Away**, **Signal (Direct Only)**, **Channel**, and **Device & Role**. The **Environment Metrics** toggle applies to both densities. A preview above the toggles shows the effect before you leave the screen.
+### 노드 아래의 추가 데이터
 
-### Node Status indicators
+모든 노드 아래의 추가 줄은 세 부분으로 되어 있으며, **설정 → 노드 레이아웃**에서 켭니다:
 
-| Indicator                                             | Meaning                                                                             |
-| ----------------------------------------------------- | ----------------------------------------------------------------------------------- |
-| Green last-heard time                                 | Node heard within the last 2 hours                                                  |
-| Plain last-heard time                                 | Node not heard for over 2 hours                                                     |
-| Orange last-heard time with a crossed-out signal icon | Not heard since your node's LoRa settings changed, so it can't be reached from here |
-| Struck-through name                                   | Node you have ignored                                                               |
-| ⭐ Favorite                                            | Node you marked as a favorite.                                      |
+- **환경 측정값** — 맨 위에는 센서(환경 또는 전원 텔레메트리 패킷)의 전압과 전류가 나옵니다(배터리 백분율 옆의 전압은 반복하지 않습니다). 그 아래에는 모든 기상 센서(온도, 습도, 기압, 바람, 강우, 빛, UV 등)가 나옵니다. 필요한 만큼 줄을 씁니다.
+- **추가 통계 → 에테르** — 짧은 라벨과 함께 표시됩니다(**아이콘만 (라벨 없음)**이 켜져 있으면 라벨 없이 표시됩니다). 홉 수가 있는 노드는 "홉" 줄의 오른쪽에서 아이콘으로만 보여 주며, 추가 줄은 없습니다. 표시 항목은 채널 사용률과 공중 전파 시간(내 노드는 위에 이미 보이므로 다른 노드의 값)과 잡음 기준선(LNA 보정이 설정된 경우 보정 포함)입니다.
+- **추가 통계 → 패킷** — 오른쪽 가장자리의 별도 줄: TX, RX, B(잘못됨), D(중복), 중계.
+- **추가 통계 → 하드웨어** — 오른쪽 가장자리의 별도 줄: CPU, 사용 중인 메모리(RAM), 플래시와 PSRAM, 그리고 노드의 Wi-Fi 신호 세기.
 
-There is no separate "away" tier, but the orange unreachable state takes precedence over the
-green one: a node can be online and still be unreachable on your current settings. Nodes known
-only over MQTT are never shown as unreachable. The orange state needs your node on firmware 2.8.1
-or newer, the first release that reports which nodes it has heard on its current LoRa settings.
+세 가지 통계 옵션은 모두 기본으로 켜져 있습니다. 노드 패킷의 가장 최신 데이터만 표시하며, 기록이나 실시간 측정은 없습니다. 마지막 패킷에 값이 없었다면 이전 패킷에서 가져옵니다. 노드가 보내지 않는 필드는 숨깁니다.
 
-### Node roles
+표시 방식: **페이지**(한 번에 한 페이지씩 표시하며, 페이지는 저절로 바뀌고, 왼쪽이나 오른쪽으로 밀면 직접 바뀌며 잠시 자동 전환이 멈춥니다) 또는 **한꺼번에**. **아이콘만 (라벨 없음)** 스위치는 레이아웃과 상관없이 작동합니다. 옆의 (i) 버튼은 아이콘을 설명합니다. 설정의 미리 보기는 모든 스위치를 한꺼번에 반영합니다.
 
-Nodes can be configured with different roles that affect their mesh behavior:
+### 노드 상태 표시
 
-| 역할                | 설명                                                                                                                                                     |
-| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Client            | Standard end-user node                                                                                                                                 |
-| Client Base       | Treats favorited-node traffic as Router Late priority; all other traffic as Client                                                                     |
-| Client Mute       | Receives but doesn't retransmit                                                                                                                        |
-| Client Hidden     | Like Client Mute, plus hides from node list                                                                                                            |
-| Router            | Prioritizes message forwarding; stays awake to relay                                                                                                   |
-| Router Late       | Infrastructure node that rebroadcasts once, but only after all other modes (provides supplemental coverage)                         |
-| ~~Router Client~~ | ⚠️ **Deprecated** (removed in firmware 2.3.15) — no longer selectable; use Router or Client instead |
-| ~~Repeater~~      | ⚠️ **Deprecated** (removed in firmware 2.7.11) — no longer selectable; use Router instead           |
-| Tracker           | Optimized for position reporting at regular intervals                                                                                                  |
-| Sensor            | Optimized for telemetry reporting                                                                                                                      |
-| TAK               | Interoperates with TAK systems (sends/receives CoT)                                                                                 |
-| TAK Tracker       | TAK position reporting only                                                                                                                            |
-| Lost and Found    | Sends its position to the default channel as a text message at regular intervals, to help recover a lost node                                          |
+| 표시 | 의미 |
+|-------|---------|
+| 초록색 마지막 수신 시각 | 최근 2시간 안에 노드를 들음 |
+| 기본 색의 마지막 수신 시각 | 2시간 넘게 노드를 듣지 못함 |
+| 주황색 마지막 수신 시각과 가로지른 신호 아이콘 | 내 노드의 LoRa 설정이 바뀐 뒤로 이 노드를 듣지 못해, 여기서는 연결할 수 없음 |
+| 가로줄이 그어진 이름 | 무시한 노드 |
+| ⭐ 즐겨찾기 | 즐겨찾기로 표시한 노드 |
 
-### Choosing a role
+별도의 "떨어짐" 단계는 없지만, 주황색 연결 불가 상태가 초록색보다 우선합니다. 노드는 온라인일 수 있으면서도 현재 설정으로는 연결할 수 없을 수 있습니다. MQTT로만 알려진 노드는 연결 불가로 표시되지 않습니다. 주황색 상태는 내 노드가 펌웨어 2.8.1 이상이어야 나타납니다. 이 버전이 현재 LoRa 설정으로 어떤 노드를 들었는지 처음으로 보고하기 때문입니다.
 
-Most users should keep the default **Client** role. Consider a different role when:
+### 목록의 배터리 색
 
-- **Router** — You have a node in a fixed, elevated location with reliable power (rooftop, hilltop). Routers stay awake continuously to relay messages for others and are essential for extending mesh coverage. Don't use Router on battery-powered handheld nodes.
-- **Router Late** — An infrastructure node that always rebroadcasts packets once but only after all other routing modes have had their turn. Provides supplemental coverage for local clusters without competing with primary routers.
-- **Client Base** — Treats traffic from/to your favorited nodes with Router Late priority (ensuring those messages get extra relay coverage) while handling everything else as a normal Client.
-- **Client Mute** — You want to receive mesh traffic but not contribute to relaying. Useful for monitoring-only nodes or to reduce congestion in dense areas.
-- **Tracker** — An unattended node whose sole purpose is broadcasting its GPS position (e.g., a vehicle, pet, or asset). Sleeps between broadcasts to conserve battery.
-- **Sensor** — An unattended node reporting environmental telemetry (temperature, humidity, air quality). Similar power profile to Tracker.
-- **TAK / TAK Tracker** — Only needed if interoperating with ATAK/WinTAK systems. See [TAK Integration](tak) for details.
+노드 목록의 배터리 수준은 색으로 표시되어 전원 상태를 한눈에 볼 수 있습니다. 색은 앱의 다른 곳과 같습니다:
 
-> 💡 **Tip:** The mesh works best when most nodes are **Client** or **Router**. Too many Client Mute nodes reduce mesh resilience; too many Routers in a dense area can cause congestion. A good rule of thumb: one Router per 5–10 Clients in your area.
+| 색 | 배터리 수준 | 의미 |
+|-------|---------------|---------|
+| 금색 | 50% 이상 (외부 전원 포함) | 좋음 |
+| 빨간색 | 20%에서 49% | 보통: 충전을 생각할 때 |
+| 보라색 | 20% 미만 | 낮음: 노드가 곧 네트워크에서 빠질 수 있음 |
 
-### Security indicators
+외부 전원(어댑터, 태양광 패널)에 연결된 노드는 완전 충전 상태로 표시됩니다.
 
-Each node carries one security icon beside its name in the node list. Tap it to read what it means, and choose **Show All Meanings** in that dialog for the full legend. The detail screen shows the same state in words, as a **Security** row that opens the same dialog.
+### 네트워크 상태와 색
 
-| Icon                                                      | Meaning                                                                                                                                                                                                                                                                                     | Shown for                                                                                         |
-| --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
-| Person with a shield check (green)     | **Verified contact** — you verified this node's key in person by exchanging contact QR codes, so its identity is confirmed. The strongest trust the list shows. Your own connected node carries it too                                                      | Any firmware version                                                                              |
-| Nodes icon with a shield check (green) | **Signed node** — this node signs its broadcasts with its identity key, so its identity is consistent over time, but you haven't verified it in person. On firmware 2.8 the icon appears from the version alone, before any signed broadcast has been heard | Firmware 2.8 or newer, and any node whose signed broadcast your node has verified |
-| 🔒 Closed lock (green)                 | **Public Key Encryption**: a public key is on file and matches, so direct messages to this node are encrypted, unless your own node is licensed                                                                                                                             | Firmware before 2.8, or no reported version                                       |
-| 🔓 Open lock (yellow)                  | **No public key**: no public key has been received for this node, so it can't be direct messaged unless your own node is licensed. Use **Request User Info** on the node detail page to ask for one                                                         | Firmware before 2.8, or no reported version                                       |
-| Crossed-out key (red)                  | **Public key mismatch** — a different key arrived for this node after one was stored. Investigate before trusting                                                                                                                                                           | Any firmware version                                                                              |
+**네트워크 상태** 화면은 모든 노드의 상태를 한꺼번에 보여 줍니다. 맨 위에는 상태가 좋은 노드의 비율을 보여 주는 고리가 있고, 각 상태의 노드 수와 온라인 노드 수를 보여 줍니다. 각 탭(전원, 신호, 에테르, 환경, 자원, 트래픽, 이웃)에는 그 탭에서 가장 나쁜 노드의 색으로 된 아이콘이 있습니다.
 
-Every node on firmware 2.8 or newer signs its broadcasts, so on that firmware the signed state is the baseline and the locks aren't shown.
+| 색 | 의미 |
+|-------|---------|
+| 금색 | 좋음 |
+| 빨간색 | 보통 |
+| 보라색 | 나쁨 |
+| 흰색 (밝은 테마에서는 검은색) | 매우 나쁨 |
+| 회색 | 판단할 데이터 없음 |
 
-Direct messages use public-key encryption, so your node needs the other node's public key before it can send one. It refuses the send rather than falling back to channel encryption. A licensed (Ham) node needs no key: it never encrypts, so its direct messages go out unencrypted, and only a licensed node accepts them. Keys arrive inside node info, which is why an open lock usually clears itself once that node is heard from properly.
+각 탭의 기준:
 
-A mismatch never replaces the key you already hold. The app keeps the first key it recorded and refuses the new one, as the firmware does, so a stray or hostile node info can't silently break encrypted messaging to a contact. The node's detail page shows both keys, **Public Key on File** and **New Public Key**; touch & hold either one to copy it.
+- **전원**: 좋음: 50% 이상, 또는 외부 전원; 보통: 20-49%; 나쁨: 5-19%; 매우 나쁨: 5% 미만.
+- **신호**: 색은 마지막 직접 수신의 SNR에서 나옵니다. 좋음은 0 dB 이상; 보통은 -7.5에서 0 dB; 나쁨은 -15에서 -7.5 dB; 매우 나쁨은 -15 dB 미만. SNR이 전혀 없는 노드(예: 내 노드)는 잡음 기준선으로 판단합니다. -110 dBm 이하이면 좋음, -100 dBm 이하이면 보통, -90 dBm 이하이면 나쁨, 그보다 높으면 매우 나쁨입니다. 목록의 큰 숫자는 잡음 기준선이며, 설정된 경우 LNA 보정 후 값입니다.
+- **에테르** (채널 사용률): 좋음: 15% 미만; 보통: 15-25%; 나쁨: 25-40%; 매우 나쁨: 40% 이상.
+- **이웃**: 좋음: 3개 이상; 보통: 2개; 나쁨: 1개; 매우 나쁨: 0개.
+- **환경, 자원, 트래픽**: 색으로 판정하지 않으며, 카드에는 데이터를 보고한 노드 수가 표시됩니다.
 
-On firmware 2.8 the node number is derived from the public key, but a key that produces a chosen number is easy to generate, so a matching number proves nothing. When both keys produce the node number, the warning says so.
+**문제만 보기** 버튼은 나쁨 또는 매우 나쁨으로 판정된 노드만 남깁니다. 맨 위 막대의 (i) 버튼은 선택한 탭의 이 색들과 기준을 다시 알려 줍니다.
 
-Compare both keys with the owner before trusting either. Only once the owner confirms the new key, for example after resetting a node on firmware older than 2.8, touch & hold the node while connected to your radio, choose **Remove**, and let the two nodes exchange keys again. Removing it any sooner means your node trusts whichever key it hears first, which may not be the owner's key.
+노드를 누르면 상세 정보가 열립니다. 거기서는 같은 데이터를 네 가지 방식으로 볼 수 있습니다: **선**(색 구역 포함), **게이지**, **막대**, **히트맵**. 배터리, SNR, 채널 사용률에는 **상태별 시간** 띠도 볼 수 있습니다. 맨 위 막대의 **요약** 아이콘은 차트가 있는 전체 네트워크 요약을 엽니다. 이 요약은 공유하거나 PDF, HTML 페이지, Markdown, 텍스트, CSV로 저장할 수 있습니다.
 
-## Quick Actions
+### 노드 역할
 
-From the node list, you can:
+노드는 메시에서의 동작을 바꾸는 서로 다른 역할로 설정할 수 있습니다:
 
-- **Tap** a node to view its detail page
-- **Touch & hold** for quick actions:
-  - **Message**, to open a direct message
-  - **Set display name**, to give the node a [local name](#display-names)
-  - **Add to favorites** or **Remove from favorites**
-  - **Mute notifications** or **Unmute**, shown only once your own node has reported firmware 2.7.18 or newer
-  - **Trace Route**, which reads **Trace Route in** _N_ **s** and stays disabled for 30 seconds after any traceroute request
-  - **Open Compass**, for a node with a position
-  - **Open mesh view**, for a node with a position on a phone that supports the [AR mesh view](map-and-waypoints#ar-mesh-view)
-  - **Ignore** or **Remove from ignored**
-  - **Remove**
+| 역할 | 설명 |
+|------|-------------|
+| 클라이언트 | 표준 최종 사용자 노드 |
+| 클라이언트 기지국 | 즐겨찾기 노드의 트래픽은 라우터 (지연) 우선순위로, 그 밖의 모든 트래픽은 클라이언트로 처리 |
+| 클라이언트 음소거 | 받기만 하고 다시 보내지 않음 |
+| 클라이언트 숨김 | 클라이언트 음소거와 같지만, 노드 목록에서도 숨김 |
+| 라우터 | 메시지 전달을 우선하며, 중계를 위해 계속 깨어 있음 |
+| 라우터 (지연) | 인프라 노드로, 다른 모든 모드가 차례를 마친 뒤에만 한 번 재방송함(보조 범위를 제공) |
+| ~~라우터 클라이언트~~ | ⚠️ **권장 안 함** (펌웨어 2.3.15에서 제거됨) — 더 이상 고를 수 없음. 대신 라우터나 클라이언트를 쓰세요 |
+| ~~리피터~~ | ⚠️ **권장 안 함** (펌웨어 2.7.11에서 제거됨) — 더 이상 고를 수 없음. 대신 라우터를 쓰세요 |
+| 트래커 | 일정한 간격의 위치 보고에 최적화 |
+| 센서 | 텔레메트리 보고에 최적화 |
+| TAK | TAK 시스템과 연동(CoT를 보내고 받음) |
+| TAK 트래커 | TAK 위치 보고만 |
+| 분실물 찾기 | 잃어버린 노드를 찾도록, 일정한 간격으로 기본 채널에 위치를 텍스트 메시지로 보냄 |
 
-While a node is ignored, its favorite, message, trace route, and remove actions are disabled.
+### 역할 고르기
 
-Touch & hold **your own node** instead and you get a menu of its own, with only these actions, each shown only while the node is connected:
+대부분의 사용자는 기본 **클라이언트** 역할을 유지해야 합니다. 다음의 경우 다른 역할을 생각해 보세요:
 
-- **Update status** opens the User settings screen with the cursor already in the Status Message field. It needs firmware 2.7.20 or newer with the Status Message module included. See [Settings — Radio & User](settings-radio-user) for the field itself.
-- **Edit name** opens [Settings - Radio & User](settings-radio-user), where you change the name your node broadcasts to everyone.
-- **Share Contact** opens the [contact dialog](#sharing-a-contact), on firmware 2.6.8 or newer.
+- **라우터** — 안정적인 전원이 있는 고정된 높은 위치(옥상, 산 정상)에 노드가 있을 때. 라우터는 다른 노드의 메시지를 중계하기 위해 계속 깨어 있으며, 메시 범위를 넓히는 데 필수입니다. 배터리로 작동하는 휴대용 노드에는 라우터를 쓰지 마세요.
+- **라우터 (지연)** — 다른 모든 라우팅 모드가 차례를 마친 뒤에만, 패킷을 항상 한 번 재방송하는 인프라 노드입니다. 주 라우터와 경쟁하지 않으면서 지역 클러스터에 보조 범위를 제공합니다.
+- **클라이언트 기지국** — 즐겨찾기 노드와 주고받는 트래픽을 라우터 (지연) 우선순위로 처리해(그런 메시지가 추가 중계 범위를 얻도록 함), 그 밖의 모든 것은 일반 클라이언트처럼 처리합니다.
+- **클라이언트 음소거** — 메시 트래픽은 받고 싶지만 중계에는 기여하고 싶지 않을 때. 감시 전용 노드에 유용하며, 밀집 지역의 혼잡을 줄이는 데도 도움이 됩니다.
+- **트래커** — 위치를 방송하는 것만이 유일한 목적인 무인 노드(예: 차량, 반려동물, 자산). 배터리를 아끼도록 방송 사이에 잠들어 있습니다.
+- **센서** — 환경 텔레메트리(온도, 습도, 공기질)를 보고하는 무인 노드. 전원 특성은 트래커와 비슷합니다.
+- **TAK / TAK 트래커** — ATAK/WinTAK 시스템과 연동할 때만 필요합니다. 자세한 내용은 [TAK 연동](tak)을 보세요.
 
-## Sharing a contact
+> 💡 **팁:** 메시는 대부분의 노드가 **클라이언트**나 **라우터**일 때 가장 잘 작동합니다. 클라이언트 음소거 노드가 너무 많으면 메시의 복원력이 떨어지고, 밀집 지역에 라우터가 너무 많으면 혼잡이 생길 수 있습니다. 대략적인 기준은 주변 클라이언트 5~10개당 라우터 하나입니다.
 
-On a node's detail screen, tap **Share Contact** to produce a link and a QR code for that node. From the same dialog, **Share link** opens the Android share sheet with the QR code attached as an image, so the person you send it to can scan it from another screen (on desktop, **Save QR code** saves the code as a PNG instead), **Write to NFC tag** saves it to a writable NFC tag, and **Copy** puts it on the clipboard. While that dialog is open and in front of you, the phone also offers the same link to any NFC reader, so someone can take the contact by tapping their phone against yours with no tag involved.
+### 보안 표시
 
-Sharing your own contact this way marks it as verified in person, so whoever imports it sees the **Verified contact** icon rather than the signed one. Relaying someone else's contact passes on only what your app had already recorded about them.
+각 노드는 노드 목록에서 이름 옆에 보안 아이콘 하나를 가지고 있습니다. 누르면 의미를 읽을 수 있으며, 그 대화상자에서 **모든 의미 보기**를 고르면 전체 범례가 나옵니다. 상세 화면에도 같은 상태가 글로 표시되며, **보안** 줄이 같은 대화상자를 엽니다.
 
-### Printing a name tag
+| 아이콘 | 의미 | 표시되는 경우 |
+|------|-----------|-----------|
+| 방패 체크가 있는 사람 (초록) | **인증된 연락처** — 연락처 QR 코드를 주고받아 직접 이 노드의 키를 확인했으므로, 신원이 확인되었습니다. 목록에서 보여 주는 가장 강한 신뢰입니다. 연결된 내 노드도 이것을 가집니다 | 모든 펌웨어 버전 |
+| 방패 체크가 있는 노드 아이콘 (초록) | **서명된 노드** — 이 노드는 방송에 신원 키로 서명하므로, 신원이 시간이 지나도 일관됩니다. 하지만 직접 확인하지는 않았습니다. 펌웨어 2.8에서는 서명된 방송을 듣기 전에도 버전만으로 이 아이콘이 나타납니다 | 펌웨어 2.8 이상, 그리고 내 노드가 서명된 방송을 확인한 모든 노드 |
+| 🔒 잠긴 자물쇠 (초록) | **공개 키 암호화**: 공개 키가 저장되어 있고 일치합니다. 따라서 이 노드로 보내는 다이렉트 메시지는 암호화됩니다. 단, 내 노드가 면허를 가진 경우는 예외입니다 | 펌웨어 2.8 이전, 또는 보고된 버전 없음 |
+| 🔓 열린 자물쇠 (노랑) | **공개 키 없음**: 이 노드의 공개 키를 받지 못했으므로, 내 노드가 면허를 가진 경우가 아니라면 다이렉트 메시지를 보낼 수 없습니다. 키를 요청하려면 노드 상세 페이지의 **사용자 정보 요청**을 쓰세요 | 펌웨어 2.8 이전, 또는 보고된 버전 없음 |
+| 가로지른 키 (빨강) | **공개 키 불일치** — 키를 저장한 뒤 이 노드에 대해 다른 키가 도착했습니다. 믿기 전에 확인하세요 | 모든 펌웨어 버전 |
 
-On an Android phone with Bluetooth, **Print label** in the same dialog prints the contact as a name tag on a Niimbot D110 label printer loaded with 12 mm die-cut labels, or on a Niimbot B1 loaded with 50 mm wide die-cut labels. The tag carries the contact's QR code, its short and long name, and its node ID. On a D110, a short name that is a single emoji sits on the right like a pin, and the long name becomes the big line.
+펌웨어 2.8 이상의 모든 노드는 방송에 서명하므로, 그 펌웨어에서는 서명된 상태가 기준이며 자물쇠는 표시되지 않습니다.
 
-The print sheet shows the label as it will print. Pick **Label length** to match the roll: 30 mm or 40 mm on a D110, where a 40 mm label adds a header band, and 30 mm, 50 mm round or 80 mm on a B1. A B1 prints a card with a header band across the top, the names and node ID on the left and the QR code on the right; the 80 mm card is the same one, larger. A round label has the band across its top, the short name over the QR code, and the long name and node ID under it. The sheet lays the label out for the D110 until a B1 has been connected, and from then on for the printer used last. Turn the printer on, close the Niimbot app if it is open, and tap the printer when it appears under **Printer**, then tap **Print**. The app remembers the length and the printer, and connects to that printer again the next time it is on and the sheet is open. The printer has its own Bluetooth connection, so your node stays connected.
+다이렉트 메시지는 공개 키 암호화를 쓰므로, 내 노드는 보내기 전에 상대 노드의 공개 키가 필요합니다. 채널 암호화로 대신 보내지 않고 전송을 거부합니다. 면허를 가진(햄) 노드는 키가 필요 없습니다. 이 노드는 전혀 암호화하지 않으므로, 그 다이렉트 메시지는 암호화되지 않은 상태로 나가며, 면허를 가진 노드만 그것을 받습니다. 키는 노드 정보 안으로 도착하므로, 열린 자물쇠는 보통 그 노드에서 제대로 된 신호를 한 번 받고 나면 저절로 사라집니다.
 
-A long name that would make the QR code too dense to scan is shortened inside the code only, not on the label. A name too long to fit the label is cut with an ellipsis (…). When the printer stops, the sheet says why, such as an open cover or no labels.
+불일치가 나도 이미 가지고 있는 키는 바뀌지 않습니다. 앱은 처음 기록된 키를 유지하고 새 키를 거부하며, 펌웨어와 같은 방식입니다. 그래서 잘못되었거나 악의적인 노드 정보가 연락처와의 암호화 메시지를 조용히 깨뜨릴 수 없습니다. 노드의 상세 페이지에는 두 키가 모두 표시되며, **저장된 공개 키**와 **새 공개 키**입니다. 둘 중 하나를 길게 눌러 복사할 수 있습니다.
 
-To add someone else's contact, use the import button on the node list and choose **Scan Shared Contact QR Code**, **Scan Shared Contact NFC**, or **Input Shared Contact URL**. The app asks you to confirm with **Import Shared Contact?**, and warns you when the contact is one you already have.
+펌웨어 2.8에서는 노드 번호가 공개 키에서 만들어지지만, 원하는 번호를 만드는 키는 쉽게 생성할 수 있으므로 번호가 일치한다고 해서 아무것도 증명하지 않습니다. 두 키 모두 같은 노드 번호를 만들면, 경고가 그 사실을 알려 줍니다.
 
-## Display names
+어느 키든 믿기 전에 두 키를 모두 소유자와 대조하세요. 소유자가 새 키를 확인한 뒤에만(예: 2.8 이전 펌웨어의 노드를 초기화한 뒤), 기기에 연결된 상태에서 노드를 길게 누르고 **삭제**를 고른 뒤, 두 노드가 다시 키를 주고받게 하세요. 그보다 먼저 지우면, 내 노드는 처음 들은 키를 무조건 믿게 되는데, 그것이 소유자의 키가 아닐 수 있습니다.
 
-You can give any node a local display name that replaces its long name in the node list, node details, messages, notifications, maps and the node tracker widget. Set it from the node's long-press menu (**Set display name**) or from the **Display name** card in node details. Saving an empty name clears it. Names are limited to 36 bytes of UTF-8, the same limit as the Apple app.
+## 빠른 작업
 
-The avatar always shows the node's broadcast short name. While a display name is set, node details shows the node's broadcast long name in a **Long Name** row under the name, so the real name stays readable.
+노드 목록에서 할 수 있는 것:
+- 노드를 **탭**하면 상세 페이지를 봅니다
+- 빠른 작업을 위해 **길게 누르기**:
+  - **메시지**, 다이렉트 메시지 열기
+  - **표시 이름 설정**, 노드에 [로컬 이름](#display-names) 붙이기
+  - **즐겨찾기에 추가** 또는 **즐겨찾기에서 제거**
+  - **알림 끄기** 또는 **알림 켜기** — 내 노드가 펌웨어 2.7.18 이상을 보고한 뒤에만 나타납니다
+  - **경로 추적**, 이 항목은 **N초 후 경로 추적**으로 읽히며, 경로 추적 요청 후 10초 동안 비활성 상태로 남습니다
+  - **나침반 열기**, 위치가 있는 노드에서
+  - **메시 보기 열기**, 위치가 있는 노드에서, [AR 메시 보기](map-and-waypoints#ar-mesh-view)를 지원하는 휴대폰에서
+  - **무시** 또는 **무시 목록에서 제거**
+  - **제거**
 
-Display names are stored only on this device. They are never sent over the mesh or handed to another app, so QR codes, contact sharing, opening a position in a maps app, and the message, node database and GPX exports all use the node's real name. App backups do include display names, the same as notes. Removing a node also removes its display name.
+노드를 무시하는 동안에는 즐겨찾기, 메시지, 경로 추적, 제거 작업이 비활성화됩니다.
 
-Your own node can have a display name too, from its **Display name** card. The **Edit name** item in your own node's long-press menu does something different: it changes the name your node broadcasts to everyone.
+대신 **내 노드**를 길게 누르면 자체 메뉴가 열리며, 다음 작업만 들어 있고 각각 노드가 연결된 동안에만 표시됩니다:
 
-## Filtering & sorting
+- **상태 업데이트**는 사용자 설정 화면을 열고 커서를 이미 상태 메시지 칸에 둡니다. 상태 메시지 모듈이 포함된 펌웨어 2.7.20 이상이 필요합니다. 칸 자체에 대해서는 [설정 — 기기 & 사용자](settings-radio-user)를 보세요.
+- **이름 편집**은 [설정 - 기기 & 사용자](settings-radio-user)를 열며, 거기서 노드가 모두에게 방송하는 이름을 바꿉니다.
+- **연락처 공유**는 펌웨어 2.6.8 이상에서 [연락처 대화상자](#sharing-a-contact)를 엽니다.
 
-### Text search
+## 연락처 공유
 
-Type in the **Filter** field to filter nodes by long name, short name, node ID (in hex or decimal), or status message. The list updates as you type, and the line above the field counts the nodes online, shown, and in total.
+노드의 상세 화면에서 **연락처 공유**를 누르면 그 노드의 링크와 QR 코드가 만들어집니다. 같은 대화상자에서 **링크 공유**는 QR 코드를 이미지로 첨부한 Android 공유 창을 열므로, 받는 사람이 다른 화면에서 스캔할 수 있습니다(데스크톱에서는 대신 **QR 코드 저장**이 코드를 PNG로 저장합니다). **NFC 태그에 쓰기**는 쓸 수 있는 NFC 태그에 저장하며, **복사**는 클립보드에 넣습니다. 이 대화상자가 열려 눈앞에 있는 동안, 휴대폰은 같은 링크를 모든 NFC 리더에도 제공하므로, 태그 없이 휴대폰을 맞대는 것만으로 누군가 연락처를 받을 수 있습니다.
 
-### Filter toggles
+이 방식으로 내 연락처를 공유하면 직접 확인된 것으로 표시되므로, 가져오는 사람은 서명된 아이콘이 아니라 **인증된 연락처** 아이콘을 봅니다. 다른 사람의 연락처를 중계하면, 앱이 이미 기록해 둔 정보만 그대로 전달됩니다.
 
-The sort button at the end of the search field opens a menu with the sort options under **Sort by** and these toggles under **Filter by**.
+### 이름표 인쇄하기
 
-| 필터                          | 설명                                                                                                                                                                                                                                                                                                                                             |
-| --------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Hide offline nodes**      | Show only nodes heard within the last 2 hours                                                                                                                                                                                                                                                                                                  |
-| **Only show direct nodes**  | Show only nodes your node heard directly over LoRa, with no relay in between. Nodes heard over MQTT are left out                                                                                                                                                                                                               |
-| **Include unknown**         | Show nodes that haven't sent user info yet. **On by default**, so a node heard before its info arrives stays visible; these carry a badge marking them incomplete, and can't be direct messaged until their user info brings a public key, unless your own node is licensed, and then only a licensed node accepts the message |
-| **Exclude infrastructure**  | Hide infrastructure-role nodes (Router, Router Late, Client Base, and legacy Repeater nodes) and any node that can't be messaged, whatever its role                                                                                                                                                                         |
-| **Exclude MQTT**            | Hide nodes heard only via MQTT internet bridge                                                                                                                                                                                                                                                                                                 |
-| **Hide unheard nodes**      | Hide nodes your own node hasn't heard since its LoRa settings changed. Off by default, and it does nothing unless your node runs firmware 2.8.1 or newer                                                                                                                                       |
-| **Signed only**             | Show only nodes whose signed broadcasts your node has actually heard and verified. Stricter than the icon: a node on 2.8 shows as signed by its firmware version before any signed broadcast arrives, and a contact verified in person on older firmware isn't signed at all                   |
-| **Encrypted only**          | Show nodes with a matching public key on file, the key an encrypted direct message needs. A node with a key mismatch is excluded                                                                                                                                                                                               |
-| **Only show ignored Nodes** | Replace the list with the nodes you have ignored. Every other node is hidden while this is on, and a banner appears at the top of the list to take you back                                                                                                                                                                    |
+블루투스가 있는 Android 휴대폰에서는 같은 대화상자의 **라벨 인쇄**가 연락처를 이름표로 인쇄합니다. 12 mm 칼선 라벨을 넣은 Niimbot D110 라벨 프린터, 또는 50 mm 너비 칼선 라벨을 넣은 Niimbot B1에서 인쇄합니다. 이름표에는 연락처의 QR 코드, 짧은 이름과 긴 이름, 노드 ID가 들어갑니다. D110에서는 이모지 하나로 된 짧은 이름이 핀처럼 오른쪽에 놓이고, 긴 이름이 큰 줄이 됩니다.
 
-### Nodes not heard on your current Settings
+인쇄 시트는 인쇄될 라벨을 그대로 보여 줍니다. 롤에 맞게 **라벨 길이**를 고르세요. D110에서는 30 mm 또는 40 mm이며, 40 mm 라벨에는 머리글 띠가 추가됩니다. B1에서는 30 mm, 50 mm 원형, 또는 80 mm입니다. B1은 위쪽에 머리글 띠가 있는 카드를 인쇄하며, 왼쪽에는 이름과 노드 ID, 오른쪽에는 QR 코드가 놓입니다. 80 mm 카드는 같은 카드를 더 크게 만든 것입니다. 원형 라벨은 위쪽에 띠가 있고, QR 코드 위에 짧은 이름이 있으며, 그 아래에 긴 이름과 노드 ID가 있습니다. B1이 연결되기 전까지 시트는 D110 기준으로 라벨을 배치하며, 그 뒤로는 마지막으로 쓴 프린터 기준으로 배치합니다. 프린터를 켜고, Niimbot 앱이 열려 있다면 닫은 뒤, **프린터** 아래에 프린터가 나타나면 누르고, **인쇄**를 누르세요. 앱은 길이와 프린터를 기억하며, 다음에 프린터가 켜져 있고 시트가 열려 있으면 그 프린터에 다시 연결합니다. 프린터는 자체 블루투스 연결을 가지므로, 내 노드는 계속 연결된 상태로 남습니다.
 
-When your node's LoRa settings change — a different preset, region or frequency slot — nodes heard
-under the old settings are still in the list but can no longer be reached. On firmware 2.8.1 or
-newer, the app marks them with an orange last-heard time and a crossed-out signal icon, and shows a
-banner at the top of the list: **N nodes not heard on your current LoRa settings**. The count leaves
-out your favorites, your own node, and nodes heard only over MQTT.
+QR 코드가 너무 촘촘해져서 스캔할 수 없게 되는 긴 이름은, 라벨이 아니라 코드 안에서만 줄입니다. 라벨에 들어가기에 너무 긴 이름은 줄임표(…)로 잘립니다. 프린터가 멈추면, 시트에 이유가 표시됩니다. 예를 들어 덮개가 열렸거나 라벨이 없는 경우입니다.
 
-The banner offers two actions:
+다른 사람의 연락처를 추가하려면, 노드 목록의 가져오기 버튼을 누르고 **공유된 연락처 QR 코드 스캔**, **공유된 연락처 NFC 스캔**, 또는 **공유된 연락처 URL 입력** 중 하나를 고르세요. 앱은 **공유된 연락처를 가져올까요?**로 확인을 요청하며, 이미 가지고 있는 연락처라면 경고합니다.
 
-- **Keep** dismisses the banner and leaves every node in place. The app remembers the choice for
-  each of those nodes, so the banner returns only for nodes you haven't kept. A kept node that your
-  node hears again is forgotten, and is counted again after a later settings change.
-- **Remove** asks you to confirm, then deletes every node the banner counted.
+## 표시 이름
 
-**Remove** is a bulk delete and there is no undo, so use **Keep** if you expect to switch back to
-the old settings. Removed nodes reappear if your node hears them again.
+어떤 노드에든 로컬 표시 이름을 붙일 수 있습니다. 이 이름은 노드 목록, 노드 상세, 메시지, 알림, 지도, 노드 추적 위젯에서 긴 이름 대신 표시됩니다. 노드의 길게 누르기 메뉴(**표시 이름 설정**)에서 하거나, 노드 상세의 **표시 이름** 카드에서 설정하세요. 빈 이름을 저장하면 지워집니다. 이름은 UTF-8로 최대 36바이트이며, Apple 앱과 같은 한도입니다.
 
-The **Hide unheard nodes** filter does the same hiding without deleting anything.
+아바타에는 항상 노드가 방송하는 짧은 이름이 표시됩니다. 표시 이름이 설정되어 있는 동안, 노드 상세에는 이름 아래의 **Long Name** 줄에 노드가 방송하는 긴 이름이 표시되므로, 실제 이름도 계속 읽을 수 있습니다.
 
-### Sort options
+표시 이름은 이 기기에만 저장됩니다. 메시로 보내지거나 다른 앱에 전달되지 않으므로, QR 코드, 연락처 공유, 지도 앱에서 위치 열기, 메시지와 노드 데이터베이스와 GPX 내보내기는 모두 노드의 실제 이름을 씁니다. 앱 백업에는 표시 이름이 포함되며, 메모와 같습니다. 노드를 제거하면 그 표시 이름도 함께 제거됩니다.
 
-| Sort                                          | 설명                                                                 |
-| --------------------------------------------- | ------------------------------------------------------------------ |
-| **Last heard**                                | Most recently heard nodes first                                    |
-| **A-Z**                                       | Sorted by node long name                                           |
-| **Distance**                                  | Nearest nodes first (requires position sharing) |
-| **Hops away**                                 | Fewest relay hops first                                            |
-| **Channel**                                   | Grouped by channel index                                           |
-| **via MQTT**                                  | Grouped by MQTT vs. node-heard                     |
-| **via Favorite** (default) | Favorited nodes first, then the rest                               |
+내 노드에도 표시 이름을 붙일 수 있습니다. 내 노드의 **표시 이름** 카드에서 하세요. 내 노드의 길게 누르기 메뉴에 있는 **이름 편집**은 다른 일을 합니다. 노드가 모두에게 방송하는 이름을 바꿉니다.
 
-## Nodes per hop
+## 필터링 & 정렬
 
-Tap the hop-histogram icon in the node list's app bar to open **Nodes per Hop**, a bar chart of how many nodes sit at each hop distance (0 = direct, 1 = one relay away, and so on). Filter the chart to a last-heard window — **All**, **1 Hour**, **8 Hours** or **24H** — to compare the last hour with a longer period and gauge how busy and spread out your local mesh is.
+### 텍스트 검색
 
-## Node detail
+**필터** 칸에 입력하면 긴 이름, 짧은 이름, 노드 ID(16진수 또는 10진수), 상태 메시지로 노드를 거를 수 있습니다. 입력하는 동안 목록이 바뀌고, 칸 위의 줄은 온라인, 표시 중, 전체 노드 수를 셉니다.
 
-Tapping a node opens the detail view with comprehensive information. See [Node Metrics](node-metrics) for full details on metrics and telemetry.
+### 필터 스위치
 
-Signal quality is rated against your radio's demodulation floor: its modem preset's, or its spreading factor's on custom LoRa settings. The same SNR can be good on a long-range preset and poor on a faster one. Traceroute and neighbor-info SNR colors use that floor too. RSSI text has its own strength colors; it affects the quality rating only when a noise-floor reading is also available.
+검색 칸 끝의 정렬 버튼은 **정렬 기준** 아래의 정렬 옵션과 **필터 기준** 아래의 이 스위치들이 있는 메뉴를 엽니다.
 
-The Details card carries the node's short name, role, status message, IDs, last heard time, hops away, uptime, SNR and RSSI, the transport it was last heard over, its **Security** state, and its public key:
+| 필터 | 설명 |
+|--------|-------------|
+| **오프라인 노드 숨기기** | 최근 2시간 안에 들은 노드만 표시 |
+| **직접 노드만 표시** | 중계 없이 내 노드가 LoRa로 직접 들은 노드만 표시. MQTT로 들은 노드는 빠집니다 |
+| **알 수 없는 노드 포함** | 사용자 정보를 아직 보내지 않은 노드를 표시. **기본으로 켜져 있으므로**, 정보가 도착하기 전에 들은 노드도 계속 보입니다. 이 노드들에는 정보가 불완전하다는 표시가 붙으며, 사용자 정보가 공개 키를 가져오기 전까지 다이렉트 메시지를 보낼 수 없습니다. 단, 내 노드가 면허를 가진 경우는 예외이며, 그때도 면허를 가진 노드만 메시지를 받습니다 |
+| **인프라 노드 제외** | 인프라 역할 노드(라우터, 라우터 (지연), 클라이언트 기지국, 그리고 이전 리피터 노드)와 역할과 상관없이 메시지를 보낼 수 없는 노드를 숨김 |
+| **MQTT 제외** | MQTT 인터넷 다리로만 들은 노드를 숨김 |
+| **듣지 못한 노드 숨기기** | 내 노드의 LoRa 설정이 바뀐 뒤로 내 노드가 듣지 못한 노드를 숨김. 기본은 꺼져 있으며, 내 노드가 펌웨어 2.8.1 이상이 아니면 아무 일도 하지 않습니다 |
+| **서명된 노드만** | 내 노드가 실제로 듣고 확인한 서명된 방송이 있는 노드만 표시. 아이콘보다 엄격합니다. 2.8 노드는 서명된 방송이 도착하기 전에도 펌웨어 버전으로 서명된 것처럼 보이며, 이전 펌웨어에서 직접 확인한 연락처는 전혀 서명된 것이 아닙니다 |
+| **암호화된 노드만** | 다이렉트 암호화 메시지에 필요한 키인, 저장된 일치 공개 키가 있는 노드만 표시. 키가 불일치하는 노드는 제외됩니다 |
+| **무시한 노드만 표시** | 목록을 내가 무시한 노드로 바꿉니다. 이 기능이 켜져 있는 동안 다른 모든 노드는 숨겨지며, 목록 맨 위에 배너가 나타나 돌아갈 수 있게 합니다 |
 
-![Node detail section](../../assets/screenshots/nodes_detail_section.png)
+### 현재 설정에서 듣지 못한 노드
 
-Inline status indicators show key metrics at a glance:
+내 노드의 LoRa 설정이 바뀌면(다른 프리셋, 지역, 주파수 슬롯), 예전 설정에서 들었던 노드는 목록에 그대로 남지만 더 이상 연결할 수 없습니다. 펌웨어 2.8.1 이상에서 앱은 이런 노드에 주황색 마지막 수신 시각과 가로지른 신호 아이콘을 표시하며, 목록 맨 위에 배너를 보여 줍니다: **현재 LoRa 설정에서 듣지 못한 노드 N개**. 이 개수에는 즐겨찾기, 내 노드, MQTT로만 들은 노드는 포함되지 않습니다.
 
-| Indicator      | Screenshot                                                    |
-| -------------- | ------------------------------------------------------------- |
-| Signal quality | ![Signal](../../assets/screenshots/nodes_signal_info.png)     |
-| Battery level  | ![Battery](../../assets/screenshots/nodes_battery_info.png)   |
-| Hop count      | ![Hops](../../assets/screenshots/nodes_hops_info.png)         |
-| 최근 수신          | ![Last heard](../../assets/screenshots/nodes_last_heard.png)  |
-| 거리             | ![Distance](../../assets/screenshots/nodes_distance_info.png) |
+배너에는 두 가지 작업이 있습니다:
 
-### Hardware support status
+- **유지**는 배너를 닫고 모든 노드를 그대로 둡니다. 앱은 각 노드에 대한 선택을 기억하므로, 유지하지 않은 노드에 대해서만 배너가 다시 나타납니다. 유지한 노드를 내 노드가 다시 들으면 그 선택은 잊히며, 나중에 설정이 또 바뀌면 다시 셉니다.
+- **제거**는 확인을 요청한 뒤, 배너가 센 모든 노드를 삭제합니다.
 
-When a node's hardware is recognized, the detail view names the device and marks its support status, taken from the MT_SW device registry rather than the app:
+**제거**는 한꺼번에 삭제하는 작업이며 되돌릴 수 없으므로, 예전 설정으로 다시 바꿀 생각이라면 **유지**를 쓰세요. 제거된 노드는 내 노드가 다시 들으면 다시 나타납니다.
 
-| Mark                                 | Meaning                                                                                                                                         |
-| ------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| Rosette (green)   | **Supported** — hardware the MT_SW project actively supports                                                                               |
-| Wrench (sky blue) | **Independent maker hardware** — built and tested by an independent maker, shown as its own rung whether or not the project has promoted it yet |
-| Unverified (red)  | **Supported by the community** — hardware the project does not actively support, including legacy boards                                 |
+**듣지 못한 노드 숨기기** 필터도 같은 노드를 숨기지만, 아무것도 삭제하지 않습니다.
 
-The label always accompanies the mark, so the status is never conveyed by color alone.
+### 정렬 옵션
 
-### 3D device model
+| 정렬 | 설명 |
+|------|-------------|
+| **마지막 수신** | 가장 최근에 들은 노드가 먼저 |
+| **가나다순** | 노드의 긴 이름 기준 정렬 |
+| **거리** | 가장 가까운 노드가 먼저 (위치 공유 필요) |
+| **홉 떨어짐** | 중계 홉이 가장 적은 노드가 먼저 |
+| **채널** | 채널 번호별로 묶음 |
+| **MQTT 경유** | MQTT로 들은 것과 노드에서 직접 들은 것으로 묶음 |
+| **즐겨찾기 경유** (기본) | 즐겨찾기 노드가 먼저, 그다음 나머지 |
 
-When the Meshtastic web flasher has a 3D model of the node's hardware, the device picture on the detail screen carries a 3D badge. Tap it to open the model full screen, where a drag turns it. On Google Play builds, **View in your space** places the model on a real surface at real size through ARCore, and on Android 10 and later the shutter button saves the view to Pictures/MT_SW. FOSS and desktop builds show the model without the AR view.
+## 홉별 노드
 
-The banana button (**Banana for scale**) stands a real-size banana beside the device, in the model viewer and in the AR view. The banana is 185 mm (7.3 in) tall, so it shows how big the device is. It is off each time you open the model.
+노드 목록 앱 바의 홉 히스토그램 아이콘을 누르면 **홉별 노드**가 열립니다. 각 홉 거리(0 = 직접, 1 = 중계 한 번 거리 등)에 노드가 몇 개 있는지 보여 주는 막대 차트입니다. 차트를 마지막 수신 기간으로 거르세요. **전체**, **1시간**, **8시간**, 또는 **24시간** 중에서 고르면, 최근 한 시간과 더 긴 기간을 비교하여 내 지역 메시가 얼마나 바쁘고 넓게 퍼져 있는지 가늠할 수 있습니다.
 
-On an Android XR headset, the Google Play build's **View in your space** stands the model in the room beside the app, at real size. The banana comes with it when it is on. Pinch and drag the model to move it.
+## 노드 상세
 
-On Android, the model of the node you are connected to shows that node's live screen on its display, in the model viewer, in the AR view and on an Android XR headset. It is the same picture as the [Mirror](debug-logs#mirror) tab, so it needs the same firmware.
+노드를 누르면 자세한 정보가 있는 상세 화면이 열립니다. 측정값과 텔레메트리의 전체 설명은 [노드 측정값](node-metrics)을 보세요.
 
-### Device links ("I want one")
+신호 품질은 내 모뎀 프리셋을 기준으로 평가됩니다. 같은 SNR도 장거리 프리셋에서는 좋음이고, 더 빠른 프리셋에서는 나쁨일 수 있습니다. 경로 추적과 이웃 정보의 SNR 색도 그 프리셋을 씁니다. RSSI 글자에는 자체 세기 색이 있으며, 잡음 기준선 값도 있을 때만 품질 등급에 영향을 줍니다.
 
-When a node's hardware is recognized, the detail view shows a collapsible **"I want one"** section linking to places to buy or learn more about that device: the vendor's product page, product variants, and regional marketplace listings (such as AliExpress, Amazon, and supported retailers), filtered to your country. Each link opens through the `msh.to` redirect service. Devices with no matching links don't show the section.
+세부 정보 카드에는 노드의 짧은 이름, 역할, 상태 메시지, ID, 마지막 수신 시각, 홉 떨어짐, 가동 시간, SNR과 RSSI, 마지막으로 들은 전송 방식, **보안** 상태, 공개 키가 들어 있습니다:
 
-A full, browsable directory of every link is also available at **Settings → Device Links**. The item is hidden while you have Settings open for a remote node.
+![노드 상세 구역](../../assets/screenshots/nodes_detail_section.png)
 
-Some of these are affiliate links. Both places say so above the links: product links may be affiliate links, and purchases may earn Meshtastic a commission.
+인라인 상태 표시는 주요 측정값을 한눈에 보여 줍니다:
 
-### Remote shell
+| 표시 | 스크린샷 |
+|-----------|------------|
+| 신호 품질 | ![신호](../../assets/screenshots/nodes_signal_info.png) |
+| 배터리 수준 | ![배터리](../../assets/screenshots/nodes_battery_info.png) |
+| 홉 수 | ![홉](../../assets/screenshots/nodes_hops_info.png) |
+| 마지막 수신 | ![마지막 수신](../../assets/screenshots/nodes_last_heard.png) |
+| 거리 | ![거리](../../assets/screenshots/nodes_distance_info.png) |
 
-**Open terminal**, in the node's **Administration** card, opens a shell on a Linux node running `meshtasticd` 2.8.2 or later, carried over the mesh. The node accepts it only from a node whose public key is in its **Security → Admin key** list, the same list remote administration uses. The shell is off unless the node's operator turns it on, with `DMShell: true` under `Security` in its `config.yaml`. The app starts that admin session first if there isn't one, and the card's title shows whether it is active. The row can appear on any `meshtasticd` node before the app knows its firmware version; an older node refuses the shell when it opens. The terminal takes the whole window. If the node never answers, the screen says so after a minute; a node with the shell off answers nothing.
+### 하드웨어 지원 상태
 
-The mesh carries a few hundred bytes a second, and the terminal is built around that:
+노드의 하드웨어가 인식되면, 상세 화면은 기기 이름을 보여 주고 지원 상태를 표시합니다. 이 정보는 앱이 아니라 원래 프로젝트의 기기 목록에서 가져옵니다:
 
-- Once the node has echoed the first character of a line, what you type appears **underlined** at the cursor until the node echoes it back. At a prompt that doesn't echo, such as a password, nothing you type is shown; in line mode the command box masks its text and keeps it out of history.
-- The subtitle shows the measured round trip. When the node stops answering, a line at the top of the terminal says how long ago it was last heard.
-- The two rows of extra keys give **ESC**, **TAB**, arrows, **HOME**, **END**, **PGUP** and **PGDN**. **CTRL** and **ALT** are sticky: tap once to apply to the next key, twice to lock, a third time to release. **CTRL** then **c** interrupts a running command. A hardware keyboard's Ctrl and Alt work as usual.
-- **Line mode**, in the **⋮** menu, gives you a command box: each command goes out in one transmission, **↑** and **↓** recall earlier commands without asking the node, and chips offer common commands for a `meshtasticd` host. It is the cheapest way to use the shell on a busy mesh.
-- The **⋮** menu also pastes from the clipboard and changes the text size.
+| 표시 | 의미 |
+| --- | --- |
+| 로제트 (초록) | **지원됨** — 원래 프로젝트가 적극적으로 지원하는 하드웨어 |
+| 렌치 (하늘색) | **독립 제작자 하드웨어** — 독립 제작자가 만들고 테스트한 하드웨어. 프로젝트가 아직 승격했는지와 상관없이 자체 단계로 표시됩니다 |
+| 미검증 (빨강) | **커뮤니티가 지원함** — 프로젝트가 적극적으로 지원하지 않는 하드웨어. 이전 보드 포함 |
 
-Color, progress lines and `clear` display as they would in a desktop terminal. Full-screen programs such as `vi` or `top` redraw the whole screen for each key, which the mesh cannot carry, so the terminal shows a notice instead.
+라벨은 항상 표시와 함께 나타나므로, 상태가 색만으로 전달되지 않습니다.
 
-## When no nodes appear
+### 3D 기기 모델
 
-The list stays empty until your node hears another node.
+Meshtastic 웹 플래셔가 노드 하드웨어의 3D 모델을 가지고 있으면, 상세 화면의 기기 그림에 3D 표시가 붙습니다. 누르면 모델이 전체 화면으로 열리며, 끌면 회전합니다. Google Play 빌드에서는 **내 공간에서 보기**가 ARCore를 통해 모델을 실제 표면 위에 실제 크기로 놓으며, Android 10 이상에서는 셔터 버튼이 화면을 Pictures/MT_SW에 저장합니다. FOSS 및 데스크톱 빌드는 AR 보기 없이 모델을 보여 줍니다.
 
-- **No device connected** — the app isn't connected to a node. See [Connections](connections).
-- **Searching for nodes** — the node is connected and listening, but nothing has arrived yet. Check that its region and modem preset match the mesh around you, and leave **Include unknown** on so a node that hasn't yet sent its name still appears. See [Settings — Radio & User](settings-radio-user).
-- A node you expect is missing — check the filter toggles. **Only show direct nodes**, **Exclude MQTT**, and **Exclude infrastructure** each hide a whole category of node.
+바나나 버튼(**비율용 바나나**)은 모델 뷰어와 AR 보기에서 실제 크기의 바나나를 기기 옆에 세웁니다. 바나나는 높이가 185 mm(7.3 in)이므로, 기기가 얼마나 큰지 보여 줍니다. 모델을 열 때마다 꺼져 있습니다.
 
-## Related Topics
+### 기기 링크 ("갖고 싶어요")
 
-- [Node Metrics](node-metrics) — detailed telemetry dashboards for each node
-- [Messages & Channels](messages-and-channels) — send a direct message to a node
-- [Map & Waypoints](map-and-waypoints) — view node positions geographically
-- [Local Mesh Discovery](discovery) — traceroute and neighbor info for topology exploration
-- [Signal Meter](signal-meter) — understand what the signal bars mean
+노드의 하드웨어가 인식되면, 상세 화면에는 접을 수 있는 **"갖고 싶어요"** 구역이 나타나며, 그 기기를 구매하거나 더 알아볼 수 있는 곳으로 연결됩니다. 제조사의 제품 페이지, 제품 변형, 지역 마켓플레이스 목록(AliExpress, Amazon, 지원되는 판매처 등)이 있으며, 여러분의 국가로 걸러집니다. 각 링크는 `msh.to` 리디렉션 서비스를 거쳐 열립니다. 맞는 링크가 없는 기기에는 이 구역이 나타나지 않습니다.
+
+모든 링크의 전체 목록은 **설정 → 기기 링크**에서도 둘러볼 수 있습니다. 원격 노드의 설정을 열어 두고 있는 동안에는 이 항목이 숨겨집니다.
+
+이 중 일부는 제휴 링크입니다. 두 곳 모두 링크 위에 그 사실을 알려 줍니다. 제품 링크는 제휴 링크일 수 있으며, 구매 시 Meshtastic에 수수료가 돌아갈 수 있습니다.
+
+### 원격 셸
+
+노드의 **관리** 카드에 있는 **터미널 열기**는, `meshtasticd` 2.8.2 이상을 실행하는 Linux 노드의 셸을 메시를 통해 엽니다. 노드는 **보안 → 관리자 키** 목록(원격 관리가 쓰는 것과 같은 목록)에 공개 키가 있는 노드에서 온 요청만 받습니다. 노드 운영자가 `config.yaml`의 `Security` 아래에 `DMShell: true`를 설정해 켜기 전까지 셸은 꺼져 있습니다. 앱은 관리자 세션이 없으면 먼저 그 세션을 시작하며, 카드 제목에 활성 여부가 표시됩니다. 이 줄은 앱이 펌웨어 버전을 알기 전에도 `meshtasticd` 노드 어디에나 나타날 수 있습니다. 이전 노드는 셸을 열 때 거부합니다. 터미널은 창 전체를 차지합니다. 노드가 전혀 응답하지 않으면 1분 뒤 화면이 그렇게 알려 줍니다. 셸이 꺼진 노드는 아무것도 응답하지 않습니다.
+
+메시는 초당 수백 바이트를 전달하며, 터미널은 그것에 맞춰 만들어져 있습니다:
+
+- 노드가 한 줄의 첫 글자를 되돌려 보내면, 입력한 내용은 노드가 다시 되돌려 줄 때까지 커서 위치에 **밑줄**로 나타납니다. 되돌려 보내지 않는 프롬프트(예: 비밀번호)에서는 입력한 내용이 전혀 보이지 않으며, 줄 모드에서는 명령 상자가 텍스트를 가리고 기록에서도 뺍니다.
+- 부제목에는 측정된 왕복 시간이 나타납니다. 노드가 응답을 멈추면, 터미널 맨 위의 줄이 마지막으로 들은 때가 얼마나 지났는지 알려 줍니다.
+- 두 줄의 추가 키에는 **ESC**, **TAB**, 화살표, **HOME**, **END**, **PGUP**, **PGDN**이 있습니다. **CTRL**과 **ALT**는 고정됩니다. 한 번 누르면 다음 키에 적용되고, 두 번 누르면 잠기며, 세 번째에 풀립니다. **CTRL**을 누른 뒤 **c**를 누르면 실행 중인 명령을 중단합니다. 하드웨어 키보드의 Ctrl과 Alt는 평소처럼 작동합니다.
+- **⋮** 메뉴의 **줄 모드**는 명령 상자를 줍니다. 각 명령은 한 번의 전송으로 나가고, **↑**와 **↓**는 노드에 묻지 않고 이전 명령을 불러오며, 칩은 `meshtasticd` 호스트의 흔한 명령을 제안합니다. 바쁜 메시에서 셸을 가장 적게 쓰는 방법입니다.
+- **⋮** 메뉴에서는 클립보드를 붙여 넣고 글자 크기를 바꿀 수도 있습니다.
+
+색, 진행 줄, `clear`는 데스크톱 터미널에서처럼 표시됩니다. `vi`나 `top` 같은 전체 화면 프로그램은 키를 누를 때마다 화면 전체를 다시 그리는데, 메시가 그것을 전달할 수 없으므로 터미널은 대신 안내를 표시합니다.
+
+## 노드가 보이지 않을 때
+
+내 노드가 다른 노드를 들을 때까지 목록은 비어 있습니다.
+
+- **연결된 기기가 없음** — 앱이 노드에 연결되어 있지 않습니다. [연결](connections)을 보세요.
+- **노드 찾는 중** — 노드는 연결되어 듣고 있지만, 아직 아무것도 도착하지 않았습니다. 노드의 지역과 모뎀 프리셋이 주변 메시와 맞는지 확인하고, 이름을 아직 보내지 않은 노드도 나타나도록 **알 수 없는 노드 포함**을 켜 두세요. [설정 — 기기 & 사용자](settings-radio-user)를 보세요.
+- 기대한 노드가 없음 — 필터 스위치를 확인하세요. **직접 노드만 표시**, **MQTT 제외**, **인프라 노드 제외**는 각각 노드 범주 하나 전체를 숨깁니다.
+
+## 관련 항목
+
+- [노드 측정값](node-metrics) — 각 노드의 자세한 텔레메트리 대시보드
+- [메시지 & 채널](messages-and-channels) — 노드에 다이렉트 메시지 보내기
+- [지도 & 웨이포인트](map-and-waypoints) — 지도에서 노드 위치 보기
+- [로컬 메시 탐색](discovery) — 토폴로지 탐색을 위한 경로 추적과 이웃 정보
+- [신호 측정기](signal-meter) — 신호 막대의 의미 이해하기

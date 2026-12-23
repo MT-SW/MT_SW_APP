@@ -1,6 +1,6 @@
 ---
-title: Firmware Updates
-parent: User Guide
+title: 펌웨어 업데이트
+parent: 사용자 가이드
 nav_order: 13
 last_updated: 2026-12-18
 description: Update your node's firmware over Bluetooth, Wi-Fi, or USB — OTA process, version channels, pre-flight checks, and recovery.
@@ -11,236 +11,297 @@ aliases:
   - flash
 ---
 
-# Firmware Updates
+# 펌웨어 업데이트
 
-Keep your MT_SW node up to date with the latest firmware for new features, bug fixes, and security improvements.
+새 기능, 버그 수정, 보안 개선을 위해 메시 노드를 최신 펌웨어로 유지하세요.
 
-## Checking for Updates
+## 업데이트 확인
 
-1. Open **Settings** for the connected node and, under **Advanced**, tap **Firmware Update**. The entry appears only for OTA-capable nodes.
-2. The screen opens with a card for your radio: its picture and name, the firmware it runs, and how the selected release compares: **Up to date**, **Version X is available**, or **Version X is older than this firmware** when installing it would downgrade the radio. **Advanced** on the card shows the PlatformIO target and architecture, for support.
-3. Below the card, pick a release channel. The selected release's notes sit under the **Update** button.
+1. 연결된 노드의 **설정**을 열고, **고급** 아래에서 **펌웨어 업데이트**를 누르세요. 이 항목은 OTA를 지원하는 노드에만 나타납니다.
+2. 화면이 열리면 기기 카드가 보입니다. 카드에는 기기의 그림과 이름, 실행 중인 펌웨어, 그리고 선택한 릴리스가 어떻게 비교되는지가 나옵니다. **최신 상태**, **버전 X 사용 가능**, 또는 설치하면 기기가 이전 버전으로 돌아가는 경우 **버전 X은 이 펌웨어보다 이전 버전입니다**가 표시됩니다. 카드의 **고급**에는 지원을 위해 PlatformIO 대상과 아키텍처가 나옵니다.
+3. 카드 아래에서 릴리스 채널을 고르세요. 선택한 릴리스의 설명은 **업데이트** 버튼 아래에 있습니다.
 
-![The radio card with an update available](../../assets/screenshots/firmware_radio_card.png)
+![업데이트가 있는 기기 카드](../../assets/screenshots/firmware_radio_card.png)
 
-The app also tells you when the connected node is behind the latest stable release. The **Connect** tab shows a **Firmware update available** card naming the installed and the stable version, and a notification says the same once per node and release. Its button reads **Update** when the app can update the node over the current connection, and opens the Firmware Update screen with the stable release selected. It reads **Open MT_SW_APP Flasher** when the app can't.
+앱은 연결된 노드가 최신 안정 릴리스보다 뒤처졌을 때도 알려 줍니다. **연결** 탭에는 설치된 버전과 안정 버전을 적은 **펌웨어 업데이트 가능** 카드가 나타나고, 알림도 노드와 릴리스마다 한 번씩 같은 내용을 알립니다. 버튼은 현재 연결로 앱이 노드를 업데이트할 수 있으면 **업데이트**라고 쓰고, 안정 릴리스가 선택된 펌웨어 업데이트 화면을 엽니다. 앱이 업데이트할 수 없으면 **MT_SW_APP 플래셔 열기**라고 씁니다.
 
-## Update Methods
+## 업데이트 방법
 
-The Firmware Update screen picks the method from how the node is connected. Its **Update** button carries the method's icon: Bluetooth, Wi-Fi or USB.
+펌웨어 업데이트 화면은 노드가 연결된 방식에 따라 방법을 고릅니다. 그 **업데이트** 버튼에는 방법의 아이콘이 붙습니다. 블루투스, Wi-Fi 또는 USB 아이콘입니다.
 
-| 연결   | nRF52             | ESP32     | RP2040            |
-| ---- | ----------------- | --------- | ----------------- |
-| 블루투스 | BLE OTA           | BLE OTA   | —                 |
-| 네트워크 | —                 | Wi-Fi OTA | —                 |
-| USB  | USB File Transfer | —         | USB File Transfer |
+| 연결 | nRF52 | ESP32 | RP2040 |
+|---|---|---|---|
+| 블루투스 | BLE OTA | BLE OTA | — |
+| 네트워크 | — | Wi-Fi OTA | — |
+| USB | USB 파일 전송 | — | USB 파일 전송 |
 
-Where the table has no method, the screen says firmware updates are not supported over this connection. Connect another way, or use the [Web Flasher](https://flasher.meshtastic.org).
+표에 방법이 없으면, 화면은 이 연결로는 펌웨어 업데이트를 지원하지 않는다고 알려 줍니다. 다른 방식으로 연결하거나 [웹 플래셔](https://flasher.meshtastic.org)를 사용하세요.
 
-### OTA (Over-The-Air) via Bluetooth
+### 블루투스를 통한 OTA (무선 업데이트)
 
-The most common update method for Android users:
+Android 사용자가 가장 많이 쓰는 업데이트 방법입니다.
 
-> ⚠️ **Warning:** Interrupting a firmware update can leave the node unable to boot. Keep the phone nearby and both devices powered until the update completes.
+> ⚠️ **경고:** 펌웨어 업데이트를 중간에 끊으면 노드가 부팅하지 못할 수 있습니다. 업데이트가 끝날 때까지 휴대폰이나 컴퓨터를 가까이 두고, 두 기기의 전원을 켜 두세요.
 
-1. Ensure your node is connected via Bluetooth.
-2. Navigate to the Firmware Update screen.
-3. Pick **Stable**, **Alpha**, **Nightly** or **Local File**, then select the desired firmware version.
-4. Check the **Before you update** list above the button: the radio is charged or plugged in, this device stays close to it, and the app stays open until it finishes. Over Wi-Fi the second line reads "This device and the radio stay on the same network", over USB "The cable stays plugged in".
-5. Tap **Update**. The update starts right away. With **Erase device during update** on, **Erase and update?** asks first. For **Local File** the button reads **Select Local File** and opens the file picker.
-6. Wait for the update to complete. The screen names the step it is on: **Getting your radio ready**, **Sending firmware**, then **Restarting your radio**. While the app is talking to the radio, **Details** shows what it is doing at that moment.
+1. 노드가 블루투스로 연결되어 있는지 확인하세요.
+2. 펌웨어 업데이트 화면으로 이동하세요.
+3. **안정판**, **알파**, **야간 빌드** 또는 **로컬 파일**을 고른 뒤, 원하는 펌웨어 버전을 선택하세요.
+4. 버튼 위의 **업데이트 전에 다음을 확인하세요:** 목록을 확인하세요. 기기가 충전되어 있거나 전원에 연결되어 있는지, 휴대폰이나 컴퓨터가 기기 가까이 있는지, 앱이 끝날 때까지 열려 있는지 확인합니다. Wi-Fi로 업데이트할 때 두 번째 줄은 "휴대폰이나 컴퓨터와 기기가 같은 네트워크에 연결되어 있어야 합니다"이고, USB로 업데이트할 때는 "케이블이 계속 연결되어 있어야 합니다"입니다.
+5. **업데이트**를 누르세요. 업데이트는 바로 시작합니다. **업데이트 중 기기 지우기**가 켜져 있으면 **지우고 업데이트할까요?**가 먼저 묻습니다. **로컬 파일**을 고른 경우 버튼은 **로컬 파일 선택**이라고 쓰며, 누르면 파일 선택기가 열립니다.
+6. 업데이트가 끝날 때까지 기다리세요. 화면에는 지금 어느 단계인지 나옵니다. **기기 준비 중**, **펌웨어 보내는 중**, 그다음 **기기 재시작 중**입니다. 앱이 기기와 통신하는 동안에는 **자세히**가 그 순간 무엇을 하는지 보여 줍니다.
 
-![The checklist above the Update button](../../assets/screenshots/firmware_checklist.png)
+![업데이트 버튼 위의 확인 목록](../../assets/screenshots/firmware_checklist.png)
 
-![Sending firmware, with the transfer's progress](../../assets/screenshots/firmware_sending.png)
+![펌웨어를 보내는 중, 전송 진행률 표시](../../assets/screenshots/firmware_sending.png)
 
-While the update downloads, processes, uploads or verifies, the screen stays on. During an update, including the bootloader review, the system back button or gesture and the arrow in the top bar ask **Stop update?** with **Stop** and **Keep going**. A node that is mid-update stays in update mode until you finish or recover it. You can also tap **Play Chirpy Hop** to play a short runner game: tap to jump, swipe down to crouch. The update's progress stays visible above the game, and back returns to the update screen. When the update finishes or fails, the game stops and offers **Back to update**. Your best score is kept on this device.
+업데이트 파일을 내려받고, 처리하고, 올리고, 확인하는 동안 화면은 켜진 상태를 유지합니다. 업데이트 중에는 부트로더 확인을 포함해서, 시스템의 뒤로 가기 버튼이나 제스처, 그리고 상단 표시줄의 화살표를 누르면 **업데이트를 중지할까요?**가 나오며 **중지**와 **계속하기** 중 하나를 고르게 합니다. 업데이트 중인 노드는 여러분이 끝내거나 복구할 때까지 업데이트 모드에 머뭅니다. **Chirpy Hop 실행**을 눌러 짧은 달리기 게임을 할 수도 있습니다. 누르면 점프하고, 아래로 밀면 웅크립니다. 업데이트 진행 상황은 게임 위에 계속 보이며, 뒤로 가면 업데이트 화면으로 돌아갑니다. 업데이트가 끝나거나 실패하면 게임이 멈추고 **업데이트로 돌아가기**를 보여 줍니다. 최고 점수는 이 기기에 저장됩니다.
 
-![Firmware checking for updates](../../assets/screenshots/firmware_checking.png)
+![업데이트 확인 중인 펌웨어](../../assets/screenshots/firmware_checking.png)
 
-Some boards ship with a bootloader that cannot take a Bluetooth update. For these, the screen shows a warning card before you start, with a hint for the board where one exists. **Don't show again for this device** hides it for that node. When a stock nRF bootloader limits how fast the upload can run, the screen says so during the upload, and again on the success screen, with a link to the MT_SW nRF52 Bootloader, which makes Bluetooth updates much faster.
+일부 보드는 블루투스 업데이트를 받을 수 없는 부트로더와 함께 출하됩니다. 이런 보드에서는 시작 전에 화면에 경고 카드가 나오며, 해당 보드에 대한 안내가 있으면 함께 보여 줍니다. **이 기기에 대해 다시 표시 안 함**을 누르면 그 노드에 대해 숨겨집니다. 기본 nRF 부트로더가 업로드 속도를 제한하면, 업로드 중과 성공 화면에 그렇게 알리고, nRF52 부트로더 링크도 보여 줍니다. 이 부트로더를 쓰면 블루투스 업데이트가 훨씬 빨라집니다.
 
-#### Erase device during update
+#### 업데이트 중 기기 지우기
 
-Where the app offers it, an **Erase device during update** switch appears above the update button. It is a per-update opt-in and is never remembered.
+앱이 이 기능을 제공하는 곳에서는 업데이트 버튼 위에 **업데이트 중 기기 지우기** 스위치가 나타납니다. 업데이트마다 따로 켜는 옵션이며, 기억되지 않습니다.
 
-| Method          | What erasing does                                                                                                                      |
-| --------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| BLE / Wi-Fi OTA | Factory-resets the device once the update is verified. All settings and Bluetooth pairing are removed. |
-| USB             | Wipes the device's flash completely, then installs the selected firmware from scratch.                                 |
+| 방법 | 지우기의 효과 |
+|---|---|
+| BLE / Wi-Fi OTA | 업데이트가 검증된 뒤 기기를 공장 초기화합니다. 모든 설정과 블루투스 페어링이 삭제됩니다. |
+| USB | 기기의 플래시를 완전히 지운 뒤, 선택한 펌웨어를 처음부터 설치합니다. |
 
-It is not offered for a local firmware file, during a recovery update, or over USB in the desktop app — the USB erase runs the Android-only maintenance sequence below. Over USB it is offered for nRF52 and RP2040 nodes only, and when the app can't erase one safely, the switch is shown disabled with the reason. Afterwards the device needs setting up — and pairing — again.
+로컬 펌웨어 파일이나 복구 업데이트에는 이 옵션이 제공되지 않습니다. USB 지우기는 아래의 유지보수 순서를 따릅니다(Android와 데스크톱). USB에서는 nRF52와 RP2040 노드에만 제공되며, 앱이 노드를 안전하게 지울 수 없으면 스위치가 이유와 함께 비활성화되어 보입니다. 지운 뒤에는 기기를 다시 설정하고 다시 페어링해야 합니다.
 
-### OTA via Wi-Fi (network-connected ESP32)
+### 알 수 없는 하드웨어: 종류 고르기
 
-When an ESP32 node is connected over the network rather than Bluetooth, the app offers **Wi-Fi OTA**, which pushes the same update over TCP:
+앱이 하드웨어가 무엇인지 알 수 없으면(직접 만든 보드 / PRIVATE_HW, 또는 연결 없이 고른 포트나 기기), 업데이트 화면에 **ESP32**, **nRF52**, **RP2040** 버튼이 나타납니다. 고른 종류에 따라 설치 프로그램이 정해지고, 그다음 직접 파일을 고릅니다. 현재 연결로 플래시할 수 없는 종류는 회색으로 비활성화됩니다. 모든 버전이 지원됩니다(시스템이 지원하면 케이블 사용). 연결이 없으면 모델 목록 끝의 **목록에 없음(직접 제작 또는 기타)**을 고른 뒤에야 버튼이 나타납니다. 이 질문과 그 항목은 로컬 파일을 쓸 때만 나타나는데, 그런 보드용으로는 내려받을 것이 없기 때문입니다.
 
-1. Connect to the node over the network (see [Connections](connections)).
-2. Open the Firmware Update screen and pick a version.
-3. Tap **Update**. Keep the node and phone on the same network for the whole transfer.
+### 앱과 연결 없이 블루투스로 ESP32 업데이트
 
-Wi-Fi OTA installs the ESP32 app image, a `.bin` file, rather than the `.uf2` a USB update uses. The app selects the right file from the release for you.
+앱과 연결되지 않은 정상 작동 중인 ESP32는 블루투스 기기 목록("다른 기기" 탭)에서 고르고, 모델을 지정한 뒤 파일로 플래시할 수 있습니다. 앱은 그다음 기기에 OTA 모드 명령을 직접 보내고, 블루투스로 파일을 씁니다.
 
-### In-App USB Update
+이 방식은 기기에 이미 OTA 파티션이 있을 때만 작동합니다. 파티션이 있는지는 기기를 처음 설치한 방식에 따라 다르며, 앱이 바꿀 수 없습니다. 파티션이 없으면 기기가 거부하고 아무것도 바뀌지 않습니다. 관리 모드가 켜진 기기에서도 작동하지 않습니다. OTA 파티션이 없으면, 케이블로 기기를 연결하고 앱에서 전체 설치(공장용 / 전체 파일, 배포본에서 받은 자신의 전체 파일도 가능)를 하세요. 전체 설치는 설정, 채널, 키를 지우므로, 먼저 데이터를 백업하세요. 설치가 끝나면 OTA 파티션이 생깁니다.
 
-When your nRF52 or RP2040 node is connected over **USB/serial** (rather than Bluetooth), the Firmware Update screen offers **USB File Transfer**. The app restarts the device into update mode, then shows **Update over USB** as numbered steps: the first, putting the radio in update mode, is already done, and **Choose drive** asks for the device's drive, then the app writes the `.uf2` file onto it. On desktop that step reads **Save firmware** and saves the file through a file picker. This option appears only on a USB/serial connection. It is not available over Bluetooth, and ESP32 nodes have no USB update path in the app.
+### Wi-Fi를 통한 OTA (네트워크 연결 ESP32)
 
-![Update over USB as numbered steps, as desktop shows them](../../assets/screenshots/firmware_usb_steps.png)
+ESP32 노드가 블루투스가 아니라 네트워크로 연결되어 있으면, 앱은 **Wi-Fi OTA**를 제공합니다. 같은 업데이트를 TCP로 보냅니다.
 
-The web app runs the same update over Web Serial: it reboots the node into DFU mode and saves the `.uf2` through the browser's save dialog; pick the node's DFU drive there. Where the browser has no save dialog the file arrives as a download instead, and the update finishes only once you copy it to that drive. It is the only update the web app offers; Bluetooth updates and ESP32 nodes need the Android or desktop app, or the [Web Flasher](https://flasher.meshtastic.org). The release list downloads only on sites the firmware host allows, so a self-hosted copy of the web app updates from a local file.
+1. 네트워크로 노드에 연결하세요([연결](connections) 참고).
+2. 펌웨어 업데이트 화면을 열고 버전을 고르세요.
+3. **업데이트**를 누르세요. 전송이 끝날 때까지 노드와 휴대폰이나 컴퓨터를 같은 네트워크에 두세요.
 
-A vendor nRF bootloader supplied as a `.zip` (e.g. RAK WisBlock RAK4631) can't be copied to the drive. Use the app's bootloader upgrade, or flash the `.zip` with a serial DFU tool such as `adafruit-nrfutil`. A bootloader supplied as an `update-....uf2` **can** be installed by copying it to the drive; that is how the app's own bootloader upgrade works. The app surfaces a hint when the serial-only route applies.
+Wi-Fi OTA는 USB 업데이트에서 쓰는 `.uf2`가 아니라 ESP32 앱 이미지인 `.bin` 파일을 설치합니다. 앱이 릴리스에서 맞는 파일을 대신 고릅니다.
 
-### Factory Erase and Bootloader Upgrade
+#### ESP32에서 MT_SW 펌웨어를 처음 쓸 때: 전체 파일(`-full.bin`)
 
-On a **USB/serial** connection, nRF52 and RP2040 devices can be wiped as part of an update — that is the **Erase device during update** opt-in described earlier on this page. nRF52 devices additionally offer **Upgrade bootloader** where an upgraded bootloader is published for the board; RP2040 devices run no Adafruit bootloader, so they never see it. The upgrade installs the [MT_SW nRF52 Bootloader](https://github.com/meshtastic/nRF52_Bootloader) release named on the card.
+이 앱에서 ESP32를 무선(OTA)으로 업데이트하려면, 먼저 특별한 전체 파일(`-full.bin`)을 한 번 플래시해야 합니다.
 
-Both are Android-only. They depend on Android's update-drive checks, so the desktop app does not show them — use the [Web Flasher](https://flasher.meshtastic.org) there instead.
+- 이 파일은 웹 페이지에서 플래시하세요. 원래 웹 플래셔나 다른 웹 플래셔를 쓰면 됩니다. 이 앱에서 플래시하면 작동하지 않습니다.
+- **경고:** 이 파일은 기기의 모든 설정을 지웁니다. 먼저 설정을 백업하고, 파일을 플래시한 뒤, 설정을 복원하세요.
+- 그 뒤에는 Wi-Fi로 하는 모든 다음 업데이트가 이 앱에서 작동합니다.
+- 이미 원래 펌웨어를 웹 플래셔로 플래시하면서 지우기 옵션을 썼다면, 이 조건은 이미 충족되었으므로 바로 업데이트할 수 있습니다.
+- 기기에 필요한 `-full.bin`이 있으면, MT_SW 팀에 문의하고 가진 하드웨어를 알려 주세요.
 
-Select a firmware version before either one: the app hides both until a release is chosen, because the firmware is reinstalled after the device is wiped or the new bootloader is written.
+로컬 파일로 ESP32를 고르면, 펌웨어 업데이트 화면에도 같은 안내가 나옵니다.
 
-Both a USB erase and a bootloader upgrade write two files in turn, so you are asked to choose the device's update drive twice: once for the erase or bootloader image, then again for the firmware. Each pass shows its numbered steps. An erase starts as soon as you tap **Choose drive** and pick the drive; a bootloader upgrade first shows the installed and latest versions, and nothing is written until you tap **Install bootloader**. **Skip** reinstalls the firmware without it.
+### USB로 ESP32 업데이트 (Android와 데스크톱)
 
-The app reads `INFO_UF2.TXT` from the drive you select to confirm it really is the device's update drive and to identify the board before writing anything.
+**선택과 도구:** "소프트웨어 업데이트" 또는 "전체 설치"가 있으며, 고급 설정은 톱니바퀴 뒤에 있습니다.
 
-For a bootloader upgrade, the app also reads the installed bootloader version from `INFO_UF2.TXT` and shows it next to the latest release before writing anything. When the running firmware doesn't report its bootloader, the installed version appears only once the device has restarted into update mode. If the two match, the bootloader is left as it is: tap **Next** to reinstall the firmware. Otherwise choose **Install bootloader** to write it, or **Skip** to reinstall the firmware without changing it.
+**ESP32 도구 (Android와 데스크톱).** 플래시 전 설정 자동 백업(끌 수 있음), 파일이 파티션에 맞는지 확인, 메모리 전체를 파일로 백업, 칩 정보와 시리얼 모니터가 있습니다. 실제 기기에서는 시험하지 않았습니다. 백업에는 기기의 키가 들어 있으니 공유하지 마세요.
 
-![The installed and latest bootloader before anything is written](../../assets/screenshots/firmware_bootloader_review.png)
+**추가 ESP32 USB 옵션.** ESP32 톱니바퀴 뒤에는 압축 업로드(기본으로 켜짐), 최대 921600까지의 속도, 추가 파일용 시작 주소, 확인을 거치는 메모리 지우기가 있습니다. 플래시 크기는 칩에서 읽습니다. 실제 기기에서는 시험하지 않았습니다.
 
-On nRF52 the app must already know which Bluetooth stack your device uses before it starts, because it can't read the bootloader until the device has rebooted. If it can't confirm the stack, it refuses to erase and points you at the [Web Flasher](https://flasher.meshtastic.org) instead. In the Web Flasher, choosing the wrong Bluetooth stack can leave the node recoverable only with a hardware programmer.
+**USB로 배포본에서 깨끗하게 설치.** 전체 설치를 켜면, 앱이 기기의 .factory.bin을 직접 내려받습니다. 실제 기기에서는 시험하지 않았습니다.
 
-Once the drive is readable, how an nRF52 device is erased depends on its bootloader:
+기기를 케이블로 연결하고 USB로 접속하세요. 일반 애플리케이션 파일은 애플리케이션만 씁니다. 공장용 파일과 전체 파일은 "전체 설치"가 필요합니다. 고급 모드에서는 주소, 추가 파일, 플래시 지우기(전체 설치에서만), 더 빠른 쓰기를 지정할 수 있습니다. iPhone/iPad에서는 이 기능을 쓸 수 없습니다.
 
-- **Newer bootloaders erase themselves.** A bootloader that advertises factory-erase support in `INFO_UF2.TXT` (OTAFIX 2.4 and later) takes a single, board-agnostic erase file. The bootloader wipes your settings, channels, keys and the stored node list itself, leaves the installed firmware in place, and comes back as an update drive a second or two later for the firmware file. There is no Bluetooth-stack choice to get wrong on this path.
-- **Older bootloaders need a Bluetooth-stack-specific erase.** On these the app writes a small erase program matched to your device's Bluetooth stack, then starts it over the serial port. If the drive reports a different stack than expected, the app refuses rather than guessing.
+### 앱 안에서 USB 업데이트
 
-The app picks the path from what the drive reports; you don't choose it.
+nRF52 또는 RP2040 노드가 블루투스가 아니라 **USB/시리얼**로 연결되어 있으면, 펌웨어 업데이트 화면에 **USB 파일 전송**이 나타납니다. 앱은 기기를 업데이트 모드로 재시작한 뒤, **USB로 업데이트**를 번호가 붙은 단계로 보여 줍니다. 첫 단계인 기기를 업데이트 모드로 두는 것은 이미 끝나 있습니다. **드라이브 선택**은 기기의 드라이브를 묻고, 그다음 앱이 그 드라이브에 `.uf2` 파일을 씁니다. 데스크톱에서 이 단계는 **펌웨어 저장**이라고 쓰며, 파일 선택기를 통해 파일을 저장합니다. 이 옵션은 USB/시리얼 연결에서만 나타납니다. 블루투스에서는 쓸 수 없으며, ESP32 노드에는 앱에서 USB 업데이트 경로가 없습니다.
 
-### Bootloader version and upgrade over Bluetooth
+![데스크톱에 보이는, 번호가 붙은 단계로 된 USB 업데이트](../../assets/screenshots/firmware_usb_steps.png)
 
-An nRF52 node on firmware that reports its bootloader version shows it while it runs. The device card on the firmware screen then shows a **Bootloader** row with the latest release beside it, on any connection. Every bootloader before 2.6.0 reports the same value, so those read **Bootloader: older than 2.6.0**. A node that reports no version shows no row. A node that reports the latest release isn't offered an upgrade.
+웹 앱도 Web Serial로 같은 업데이트를 실행합니다. 노드를 DFU 모드로 재부팅하고, 브라우저의 저장 창을 통해 `.uf2`를 저장합니다. 그곳에서 노드의 DFU 드라이브를 고르세요. 브라우저에 저장 창이 없으면 파일은 대신 다운로드로 옵니다. 이때 업데이트는 그 파일을 그 드라이브에 복사해야만 끝납니다. 이것은 웹 앱이 제공하는 유일한 업데이트입니다. 블루투스 업데이트와 ESP32 노드는 Android 또는 데스크톱 앱이나 [웹 플래셔](https://flasher.meshtastic.org)가 필요합니다. 릴리스 목록은 펌웨어 호스트가 허용한 사이트에서만 내려받을 수 있으므로, 직접 호스팅하는 웹 앱 사본은 로컬 파일로 업데이트합니다.
 
-The screen offers **Upgrade bootloader** over Bluetooth when all of these hold:
+`.zip`으로 제공되는 벤더 nRF 부트로더(예: RAK WisBlock RAK4631)는 드라이브에 복사할 수 없습니다. 앱의 부트로더 업그레이드를 쓰거나, `adafruit-nrfutil` 같은 시리얼 DFU 도구로 `.zip`을 플래시하세요. `update-....uf2`로 제공되는 부트로더는 드라이브에 복사해서 **설치할 수 있습니다**. 앱 자체의 부트로더 업그레이드가 그렇게 작동합니다. 시리얼 전용 경로가 필요한 경우, 앱이 그 힌트를 보여 줍니다.
 
-- the node is connected over Bluetooth
-- it reports a bootloader older than the latest release
-- a firmware version is selected
+### 공장 초기화와 부트로더 업그레이드
 
-Unplug the USB cable before starting. With a cable attached, the new bootloader comes up as an update drive, not over Bluetooth, and the app cannot send the firmware.
+**USB/시리얼** 연결에서는 nRF52와 RP2040 기기를 업데이트의 일부로 지울 수 있습니다. 이것이 이 페이지 앞부분에서 설명한 **업데이트 중 기기 지우기** 옵션입니다. nRF52 기기는 보드용으로 개선된 부트로더가 공개된 경우 **부트로더 업그레이드**도 추가로 제공합니다. RP2040 기기는 Adafruit 부트로더를 쓰지 않으므로 이 항목을 보지 않습니다. 업그레이드는 카드에 적힌 [Meshtastic nRF52 부트로더](https://github.com/meshtastic/nRF52_Bootloader) 릴리스를 설치합니다.
 
-The app sends the new bootloader over Bluetooth, then reinstalls the selected firmware, because writing the bootloader erases it. The whole upgrade takes about 10 minutes. Afterward the **Bootloader** row shows the latest release.
+둘 다 Android와 데스크톱에서 작동합니다(데스크톱에서는 기기 드라이브의 폴더를 고릅니다). iPhone/iPad에는 이 기능이 없으므로, 컴퓨터에서 [웹 플래셔](https://flasher.meshtastic.org)를 쓰세요.
 
-Before writing, the app verifies the download and reads the board name from the bootloader. If the package fails verification, nothing is written. Over Bluetooth the upgrade works only on a bootloader that uses Legacy DFU. On any other the update stops with nothing written and the app tries to return the node to its firmware. If it stays in update mode, see [Update Stuck](#update-stuck). If the bootloader names a different board or none, nothing is written and the node restarts into its firmware.
+둘 중 어느 것이든 먼저 펌웨어 버전을 고르세요. 릴리스를 고르기 전까지 앱은 둘 다 숨깁니다. 기기를 지우거나 새 부트로더를 쓴 뒤에는 펌웨어를 다시 설치하기 때문입니다.
 
-A node that doesn't come back over Bluetooth after the bootloader is written can be finished either way: install the firmware from its update drive over USB, or unplug it, reset it, and use **Resume firmware update** on the **Connect** tab.
+USB 지우기와 부트로더 업그레이드는 모두 파일 두 개를 차례로 씁니다. 그래서 기기의 업데이트 드라이브를 두 번 고르라고 합니다. 한 번은 지우기나 부트로더 이미지용이고, 다음에는 펌웨어용입니다. 각 단계는 번호가 붙은 단계를 보여 줍니다. 지우기는 **드라이브 선택**을 누르고 드라이브를 고르는 순간 시작합니다. 부트로더 업그레이드는 먼저 설치된 버전과 최신 버전을 보여 주며, **부트로더 설치**를 누르기 전까지는 아무것도 쓰지 않습니다. **건너뛰기**를 누르면 부트로더 없이 펌웨어만 다시 설치합니다.
 
-### What the nRF52 bootloader does
+앱은 무엇이든 쓰기 전에 고른 드라이브의 `INFO_UF2.TXT`를 읽어서, 정말 기기의 업데이트 드라이브인지 확인하고 보드를 식별합니다.
 
-Version 2.6.0 and later of the MT_SW nRF52 Bootloader does the following while the update drive is up.
+부트로더 업그레이드의 경우, 앱은 `INFO_UF2.TXT`에서 설치된 부트로더 버전도 읽고, 쓰기 전에 최신 릴리스 옆에 보여 줍니다. 실행 중인 펌웨어가 부트로더를 알려 주지 않으면, 설치된 버전은 기기가 업데이트 모드로 재시작한 뒤에야 나타납니다. 두 버전이 같으면 부트로더는 그대로 둡니다. **다음**을 눌러 펌웨어를 다시 설치하세요. 다르면 **부트로더 설치**를 골라 쓰거나, **건너뛰기**를 골라 부트로더를 바꾸지 않고 펌웨어만 다시 설치하세요.
 
-- **Backup.** `CURRENT.UF2` on the drive is a copy of the installed firmware. Copy it off to back up, or back onto the drive to reinstall.
-- **Screen.** On a node with a screen, the title reads BOOTLOADER, ERASE, WRONG FILE or NO FIRMWARE, and a progress bar shows the copy.
-- **Fault report.** After a fault the bootloader records it once, and the app shows **Bootloader reported a fault:** with the `id`, `pc` and `info` values the first time it reads the drive during a USB update.
-- **Wrong file.** A firmware file the board cannot take is refused as WRONG FILE.
-- **Interrupted copy.** If the cable is pulled mid-copy, the node has no firmware. Plug it in again and copy the firmware once more.
-- **Idle.** After 6 minutes with no update activity, a node with firmware boots it. A node with no firmware keeps waiting.
-- **Single-button boards.** The T1000-E and the MeshTracker X1 have no reset button. Hold the button for about 3 seconds while the node powers on to enter update mode. Eject the drive from the computer to leave without copying a file. The app's USB update needs no button.
+![무엇이든 쓰기 전에 보이는 설치된 부트로더와 최신 부트로더](../../assets/screenshots/firmware_bootloader_review.png)
 
-### Other Flashing Options
+nRF52에서는 앱이 시작하기 전에 기기가 쓰는 블루투스 스택을 이미 알고 있어야 합니다. 기기가 재부팅하기 전에는 부트로더를 읽을 수 없기 때문입니다. 스택을 확인할 수 없으면 앱은 지우기를 거부하고, 대신 [웹 플래셔](https://flasher.meshtastic.org)를 안내합니다. 웹 플래셔에서 블루투스 스택을 잘못 고르면, 하드웨어 프로그래머가 있어야만 노드를 복구할 수 있습니다.
 
-For recovery or when neither OTA nor in-app USB is available:
+드라이브를 읽을 수 있게 되면, nRF52 기기를 지우는 방식은 부트로더에 따라 다릅니다.
 
-- Use the [Meshtastic Web Flasher](https://flasher.meshtastic.org)
-- Or the [Meshtastic CLI tool](https://meshtastic.org/docs/getting-started/flashing-firmware) on desktop
+- **새 부트로더는 스스로 지웁니다.** `INFO_UF2.TXT`에서 공장 초기화 지원을 알리는 부트로더(OTAFIX 2.4 이상)는 보드와 무관한 지우기 파일 하나를 받습니다. 부트로더가 설정, 채널, 키, 저장된 노드 목록을 스스로 지우고, 설치된 펌웨어는 그대로 둡니다. 그리고 1~2초 뒤 펌웨어 파일을 위한 업데이트 드라이브로 돌아옵니다. 이 경로에는 잘못 고를 수 있는 블루투스 스택 선택이 없습니다.
+- **오래된 부트로더는 블루투스 스택에 맞는 지우기가 필요합니다.** 이때 앱은 기기의 블루투스 스택에 맞는 작은 지우기 프로그램을 쓰고, 그것을 시리얼 포트로 시작합니다. 드라이브가 예상과 다른 스택을 보고하면, 앱은 짐작하지 않고 거부합니다.
 
-## Version Channels
+앱은 드라이브가 보고하는 내용으로 경로를 고릅니다. 여러분이 고르지 않습니다.
 
-| 채널         | 설명                                                                                                                                                                                                |
-| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Stable     | Recommended for most users; tested releases                                                                                                                                                       |
-| Alpha      | Preview releases; may contain bugs                                                                                                                                                                |
-| Local File | Flash a firmware file you select yourself, instead of a downloaded release. The button reads **Select Local File**, and the app asks you to confirm the file name before flashing |
+블루투스 때와 마찬가지로, **부트로더 업그레이드**는 어떤 부트로더를 설치할지(아래 참고)와 무엇을 다시 넣을지를 묻습니다. 다시 넣을 것은 **내 .uf2 파일**이거나 공식 릴리스입니다. 공식 릴리스는 경고를 본 뒤 고를 때에만 씁니다.
 
-## Pre-Update Checklist
+### 블루투스를 통한 부트로더 버전과 업그레이드
 
-Before updating:
+부트로더 버전을 알려 주는 펌웨어를 실행하는 nRF52 노드는 실행 중에 그 버전을 보여 줍니다. 펌웨어 화면의 기기 카드에는 연결 방식과 관계없이 최신 릴리스와 함께 **부트로더** 줄이 나타납니다. 2.6.0 이전의 모든 부트로더는 같은 값을 보고하므로, 그런 노드는 **부트로더: 2.6.0 이전**으로 나옵니다. 버전을 보고하지 않는 노드에는 이 줄이 나타나지 않습니다.
 
-- [ ] Battery above 50%, recommended. The app itself refuses to start an update only when the node reports 10% or less
-- [ ] A stable connection over the method you're updating with: Bluetooth, Wi-Fi, or USB
-- [ ] Note your current settings (they may reset on major version changes)
-- [ ] Check the release notes for breaking changes
-- [ ] Update the MT_SW app itself, before or alongside firmware updates, to ensure compatibility
+다음 조건을 모두 만족하면, 화면에 블루투스를 통한 **부트로더 업그레이드**가 나옵니다.
 
-## Post-Update
+- 노드가 블루투스로 연결되어 있음
 
-After the firmware is written, the app verifies the update and waits for the device to come back online:
+버튼을 누른 뒤에는 설치할 **부트로더**를 고르세요.
 
-![Restarting your radio while the app waits for it to reconnect](../../assets/screenshots/firmware_verifying.png)
+- **최신 버전**(기본값). 기기에 이미 있으면 아무것도 쓰지 않습니다.
+- **다른 버전**, 오래된 버전도 포함합니다. 인터넷에서 읽은 릴리스 목록에서 고르며, 내려받은 파일은 체크섬으로 확인합니다.
+- **내 부트로더 파일**: 블루투스에서는 `.zip`, USB에서는 `.uf2`입니다.
 
-Once the update succeeds:
+마지막으로 내려받은 부트로더 패키지는 앱에 남아 있으므로, 인터넷 없이 같은 것을 다시 설치할 수 있습니다. 마지막 내려받기의 버전 목록도 계속 쓸 수 있습니다. 원래 펌웨어는 여전히 인터넷에서 내려받습니다.
 
-- The node reboots automatically
-- The Bluetooth connection re-establishes
-- Verify your settings are intact
-- Confirm the new version on the radio card at the top of the Firmware Update screen — it's also shown on the node's detail page and the Connections screen
+업데이트 화면의 **저장된 부트로더**에는 인터넷이 없는 곳을 위해 모델 최대 5개의 패키지가 저장됩니다(모델당 버전 하나). 저장된 패키지는 자동으로 쓰입니다. 더 새로운 버전이 나오면, **업데이트**는 저장된 모델들의 패키지를 내려받고, **바꾸기**는 한 모델을 다른 모델로 바꾸며, **삭제**는 자리를 비웁니다. 펌웨어 파일은 직접 준비하세요.
 
-![Firmware update success](../../assets/screenshots/firmware_success.png)
+저장할 때는 **모델과 버전**을 고릅니다. 더 새로운 버전이 나오면, 업데이트 화면은 저장된 모든 모델에 대해 내려받을지, 한 모델만 내려받을지, 나중에 할지를 묻습니다. **수동 부트로더**(직접 만든 nRF52 보드, 또는 알려진 모델이 없는 보드)에서는 모델과 버전을 고르고, 한 번 내려받거나 저장한 뒤, 직접 준비한 펌웨어 파일과 함께 설치할 수 있습니다. 이때 모델 이름은 확인하지 않습니다. 잘못 고르면 기기가 벽돌이 될 수 있습니다.
 
-## Troubleshooting
+**케이블로 nRF** (Android와 데스크톱): 연결되어 있거나 목록에서 고른 nRF52 기기에서, 업데이트 화면은 **부트로더 업데이트**와 **지우기**(지우기만, 또는 지우고 펌웨어 설치)를 제공합니다. 앱은 연결된 기기든 포트 목록에서 고른 기기든 스스로 업데이트 모드로 재시작합니다. 드라이브가 나타나지 않으면 RESET을 두 번 누르세요. 그다음 드라이브를 고르세요. 블루투스에서는 연결 없이 고른 기기에도 부트로더를 설치할 수 있습니다(**부트로더 업데이트**).
 
-### Update Stuck
+**블루투스를 통한 nRF52 지우기(모든 버전).** **지우기** 버튼은 블루투스로도 작동합니다. iPhone/iPad에서도, 인터넷 없이도 가능합니다. 앱은 자체 작은 프로그램을 보내며, 이 프로그램은 nRF52840에서 설정, 채널, 키, 노드 목록, 페어링을 지운 뒤 펌웨어를 설치하거나 기기를 업데이트 모드로 둡니다. 부트로더는 건드리지 않고, 외부 메모리도 지우지 않습니다. 케이블로 하더라도 지우기 전에 앱이 한 번 더 묻고, 상자에 체크해야 합니다. 실제 기기에서는 시험하지 않았습니다.
 
-If the update appears frozen:
+업데이트: 드라이브에 쓰는 동안 기기가 재시작하는 것은 더 이상 실패로 보고하지 않습니다. 부트로더 업데이트 중에는 USB를 뽑으라는 안내가 나옵니다. 공기 질: VOC와 NOx 지수.
 
-- Give it a minute. After writing the image the app waits up to **60 seconds** for the node to come back and report its new version, so a pause at the verify step is expected.
-- If it is still stuck after that, power-cycle the node.
-- Attempt the update again.
+최대 5개의 공식 펌웨어 릴리스를 현장용으로 업데이트 화면의 톱니바퀴 아래에 저장할 수 있습니다. 케이블로 하면 앱은 부트로더 뒤에 펌웨어를 설치할지 묻습니다.
 
-The message **Verification timed out. Device did not reconnect in time.** means the image was written but the node did not come back within that window. **Try again** waits for the node again without writing anything, and **Done** leaves the screen. If the node still doesn't return, power-cycle it, then reopen the Firmware Update screen and check the version on the radio card before re-running the update.
+지우기 파일은 톱니바퀴 아래의 부트로더와 함께 저장됩니다.
 
-### The update didn't finish
+화면에는 **부트로더 업데이트** 버튼이 하나 있습니다. 모델과 버전을 직접 고르는 것은 그 창에서 엽니다(블루투스에서는 바로 엽니다). 쓸 수 없는 경우 **지우기**는 회색으로 비활성화됩니다.
 
-When an update stops, the screen reads **The update didn't finish** with what to do next. Where the only explanation is a technical error, it says the update stopped before it finished, and **Details** shows that error. **Try again** checks the node again; when a Bluetooth update left it waiting in update mode, the screen offers the recovery update instead.
+블루투스에서는 **부트로더 업데이트** 버튼이 기기를 스스로 업데이트 모드로 재시작합니다(모든 버전).
 
-![Firmware update error](../../assets/screenshots/firmware_error.png)
+저장된 부트로더는 업데이트 화면 맨 위 표시줄의 **톱니바퀴**에서 엽니다. 어떤 기기(ESP32 포함)가 연결되어 있든, 또는 기기가 없어도 가능합니다.
 
-### Your radio didn't go into update mode
+**경고:** 잘못되었거나, 손상되었거나, 오래된 부트로더는 기기를 영구적으로 벽돌로 만들 수 있습니다. 다른 버전이나 내 파일을 쓰려면 "위험을 이해합니다"를 체크해야 합니다. 앱은 내 파일이 보드에 맞는지 확인할 수 없습니다.
 
-An nRF52 radio on a bootloader older than 2.6.0 often restarts straight back into its firmware when a Bluetooth update asks it to wait in update mode. The screen says so when all of these hold: the radio took the Bluetooth update's restart request, no scan then found it in update mode, its bootloader is older than 2.6.0 or unreported, and the app has a newer bootloader for that board. Update the bootloader over USB, then try the Bluetooth update again: on Android, connect the radio to the app with a cable and tap **Upgrade bootloader** on **Firmware Updates**; from a computer, follow [Update the nRF52 bootloader](https://meshtastic.org/docs/getting-started/flashing-firmware/nrf52/update-nrf52-bootloader/), the guide **Learn more** opens. If the bootloader is already current, forget the radio in the phone's Bluetooth settings, pair it again and retry: a stale pairing can also keep it from going into update mode.
+앱은 부트로더 뒤에 무엇을 설치할지도 묻습니다. **내 OTA .zip 파일** 또는 원래 릴리스입니다. 원래 릴리스는 고를 때에만, 그리고 다른 펌웨어(예: MT_SW_FIRMWARE)가 일부 기능을 잃는다는 경고를 본 뒤에만 설치합니다. 기기가 공식 펌웨어보다 새로운 펌웨어를 실행하고 있으면, 내 파일만 제공됩니다.
 
-### Radio Won't Boot After Update
+시작하기 전에 USB 케이블을 뽑으세요. 케이블이 연결된 채로 있으면, 새 부트로더는 블루투스가 아니라 업데이트 드라이브로 나타나며, 앱은 펌웨어를 보낼 수 없습니다.
 
-A Bluetooth update that stops partway can leave the node waiting in bootloader mode. While the app is disconnected, the **Connect** tab then shows a **Finish updating** card naming the node. Tap **Resume firmware update** and keep the node nearby so the app can re-flash it, or dismiss the card if the update can't be finished from the phone.
+앱은 블루투스로 새 부트로더를 보낸 뒤, 부트로더를 쓰면 기존 것이 지워지므로 내 파일이나 원래 릴리스를 설치합니다. 전체 업그레이드에는 약 10분이 걸립니다. 그 뒤 **부트로더** 줄에 최신 릴리스가 나타납니다.
 
-If the app told you the Bluetooth update could not be finished, follow the instruction it gave: connect the node over USB and save the firmware onto its update drive. A serial DFU tool such as `adafruit-nrfutil` also works from a computer. A stock nRF bootloader cannot reliably complete an interrupted over-the-air update.
+쓰기 전에 앱은 내려받은 파일을 확인하고, 부트로더에서 보드 이름을 읽습니다. 패키지 검증에 실패하면 아무것도 쓰지 않습니다. 블루투스로 업그레이드하려면 부트로더가 Legacy DFU를 쓰는 경우에만 작동합니다. 그 밖의 부트로더에서는 업데이트가 아무것도 쓰지 않고 멈추며, 앱은 노드를 펌웨어로 되돌리려고 시도합니다. 업데이트 모드에 머물러 있으면 [업데이트 멈춤](#update-stuck)을 보세요. 부트로더가 다른 보드를 가리키거나 아무 보드도 가리키지 않으면, 아무것도 쓰지 않고 노드는 펌웨어로 재시작합니다.
 
-On the MT_SW nRF52 Bootloader 2.6.0 and later, a dropped Bluetooth update can start over, and where the node waits depends on its power:
+부트로더를 쓴 뒤 블루투스로 돌아오지 않는 노드는 두 가지 중 하나로 마칠 수 있습니다. USB로 업데이트 드라이브에서 펌웨어를 설치하거나, 기기의 전원을 뽑았다가 다시 연결하고 **연결** 탭에서 **펌웨어 업데이트 재개**를 쓰세요.
 
-- On battery, it waits for the Bluetooth update, so **Resume firmware update** can reach it.
-- Plugged into a computer, it shows NO FIRMWARE and comes up as its update drive, not over Bluetooth. Copy your board's firmware `.uf2` onto the drive, or use the [Web Flasher](https://flasher.meshtastic.org). Unplug it to resume over Bluetooth. The app's USB update cannot start here.
+### nRF52 부트로더가 하는 일
 
-Otherwise, if your node fails to boot:
+Meshtastic nRF52 부트로더 2.6.0 이후 버전은 업데이트 드라이브가 떠 있는 동안 다음을 합니다.
 
-1. Try connecting via USB to a computer
-2. Use the web flasher in recovery/DFU mode
-3. Flash a known-good firmware version
-4. Check the MT_SW Discord for device-specific recovery steps
+- **백업.** 드라이브의 `CURRENT.UF2`는 설치된 펌웨어의 사본입니다. 백업하려면 드라이브에서 복사해 두고, 다시 설치하려면 드라이브로 복사해 넣으세요.
+- **화면.** 화면이 있는 노드에서는 제목이 BOOTLOADER, ERASE, WRONG FILE 또는 NO FIRMWARE로 나오고, 진행 막대가 복사 상태를 보여 줍니다.
+- **오류 보고.** 오류가 나면 부트로더는 한 번 기록하며, USB 업데이트 중 처음 드라이브를 읽을 때 앱은 **부트로더가 오류를 보고했습니다:**와 함께 `id`, `pc`, `info` 값을 보여 줍니다.
+- **잘못된 파일.** 보드가 받을 수 없는 펌웨어 파일은 WRONG FILE로 거부됩니다.
+- **중단된 복사.** 복사하는 도중 케이블을 뽑으면, 노드에 펌웨어가 없습니다. 다시 연결하고 펌웨어를 한 번 더 복사하세요.
+- **대기.** 업데이트 활동이 없는 상태로 6분이 지나면, 펌웨어가 있는 노드는 그 펌웨어로 부팅합니다. 펌웨어가 없는 노드는 계속 기다립니다.
+- **버튼이 하나뿐인 보드.** T1000-E와 MeshTracker X1에는 재설정 버튼이 없습니다. 노드가 켜지는 동안 버튼을 약 3초 누르면 업데이트 모드로 들어갑니다. 파일을 복사하지 않고 나가려면 컴퓨터에서 드라이브를 꺼내세요. 앱의 USB 업데이트에는 버튼이 필요 없습니다.
 
-### Compatibility Warnings
+### 다른 플래시 방법
 
-On connecting, the app compares the node's firmware against two thresholds and reacts differently to each:
+복구용이거나 OTA와 앱 안의 USB 업데이트를 모두 쓸 수 없을 때는 다음을 쓰세요.
+- [Meshtastic 웹 플래셔](https://flasher.meshtastic.org)
+- 또는 데스크톱의 [Meshtastic CLI 도구](https://meshtastic.org/docs/getting-started/flashing-firmware)
 
-| 펌웨어 버전                                                                                                          | What you see                                  | What happens                                                                                                                                                                                                                                                                                         |
-| --------------------------------------------------------------------------------------------------------------- | --------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Below **2.3.15**                                                                | **Firmware update required.** | The app disconnects from the node. It does not operate against firmware this old.                                                                                                                                                                                    |
-| **2.3.15** up to, but not including, **2.5.14** | **Firmware update required**                  | The node stays connected, but the dialog blocks the rest of the app until the firmware is updated. It names the installed, minimum, and latest stable versions. **Update firmware** opens the Firmware Update screen; **Disconnect** drops the node. |
-| **2.5.14** or newer                                                             | Nothing                                       | —                                                                                                                                                                                                                                                                                                    |
+## 버전 채널
 
-A version string the app cannot parse is ignored rather than treated as too old, so a transient read never disconnects a working node.
+| 채널 | 설명 |
+|---------|-------------|
+| 안정판 | 대부분의 사용자에게 권장합니다. 테스트를 마친 릴리스입니다 |
+| 알파 | 미리 보기 릴리스입니다. 버그가 있을 수 있습니다 |
+| 로컬 파일 | 내려받은 릴리스 대신 직접 고른 펌웨어 파일을 플래시합니다. 버튼은 **로컬 파일 선택**이라고 쓰며, 플래시하기 전에 앱이 파일 이름을 확인하라고 묻습니다 |
 
-## Related Topics
+## 업데이트 전 확인 목록
 
-- [Connections](connections) — reconnecting after a firmware update
-- [Flashing firmware guide](https://meshtastic.org/docs/getting-started/flashing-firmware) — full firmware flashing walkthrough on meshtastic.org
-- [Supported devices](https://meshtastic.org/docs/hardware/devices) — check firmware compatibility by device
-- [FAQ](https://meshtastic.org/docs/faq/) — common questions on meshtastic.org
+업데이트하기 전에:
+- [ ] 배터리 50% 이상을 권장합니다. 앱은 노드가 10% 이하를 보고할 때에만 업데이트를 시작하지 않습니다
+- [ ] 업데이트에 쓸 방식(블루투스, Wi-Fi 또는 USB)으로 안정된 연결이 있음
+- [ ] 현재 설정을 메모하세요(주 버전이 바뀌면 설정이 초기화될 수 있습니다)
+- [ ] 호환되지 않는 변경 사항이 있는지 릴리스 노트를 확인하세요
+- [ ] 호환성을 위해 펌웨어 업데이트 전이나 함께 MT_SW 앱 자체도 업데이트하세요
+
+## 업데이트 후
+
+펌웨어를 기록한 뒤, 앱은 업데이트를 확인하고 기기가 다시 온라인이 되기를 기다립니다.
+
+![앱이 다시 연결되기를 기다리는 동안 기기를 재시작하는 모습](../../assets/screenshots/firmware_verifying.png)
+
+업데이트가 성공하면:
+- 노드가 자동으로 재부팅합니다
+- 블루투스 연결이 다시 설정됩니다
+- 설정이 그대로인지 확인하세요
+- 펌웨어 업데이트 화면 맨 위의 기기 카드에서 새 버전을 확인하세요. 노드의 상세 페이지와 연결 화면에도 나옵니다
+
+![펌웨어 업데이트 성공](../../assets/screenshots/firmware_success.png)
+
+## 문제 해결
+
+### 업데이트 멈춤
+
+업데이트가 멈춘 것처럼 보이면:
+- 1분 정도 기다리세요. 이미지를 쓴 뒤 앱은 노드가 돌아와 새 버전을 보고할 때까지 최대 **60초**를 기다리므로, 확인 단계에서 잠깐 멈추는 것은 정상입니다.
+- 그 뒤에도 계속 멈춰 있으면 노드의 전원을 껐다가 켜세요.
+- 업데이트를 다시 시도하세요.
+
+**검증 시간 초과. 기기가 제때 다시 연결되지 않았습니다.** 메시지는 이미지는 기록되었지만 노드가 그 시간 안에 돌아오지 않았다는 뜻입니다. **다시 시도**는 아무것도 쓰지 않고 노드를 다시 기다리며, **완료**는 화면을 닫습니다. 노드가 여전히 돌아오지 않으면 전원을 껐다가 켜고, 펌웨어 업데이트 화면을 다시 열어 기기 카드에서 버전을 확인한 뒤 업데이트를 다시 실행하세요.
+
+### 업데이트가 끝나지 않음
+
+업데이트가 멈추면, 화면에는 **업데이트가 끝나지 않았습니다**와 다음에 할 일이 나옵니다. 설명이 기술적 오류뿐이면, 업데이트가 끝나기 전에 멈췄다고 나오며, **자세히**가 그 오류를 보여 줍니다. **다시 시도**는 노드를 다시 확인합니다. 블루투스 업데이트 때문에 노드가 업데이트 모드에서 기다리고 있으면, 화면은 대신 복구 업데이트를 제공합니다.
+
+![펌웨어 업데이트 오류](../../assets/screenshots/firmware_error.png)
+
+### 기기가 업데이트 모드로 들어가지 않음
+
+2.6.0 이전 부트로더의 nRF52 기기는, 블루투스 업데이트가 업데이트 모드에서 기다리라고 요청하면 종종 곧바로 펌웨어로 다시 재시작합니다. 다음 조건을 모두 만족하면 화면이 그렇게 알려 줍니다. 기기가 블루투스 업데이트의 재시작 요청을 받았고, 어떤 검색도 그 기기를 업데이트 모드에서 찾지 못했으며, 기기의 부트로더가 2.6.0 이전이거나 보고되지 않았고, 앱이 그 보드에 대해 더 새로운 부트로더를 가지고 있습니다. 부트로더를 USB로 먼저 업데이트한 뒤 블루투스 업데이트를 다시 시도하세요. Android에서는 케이블로 기기를 앱에 연결하고, **펌웨어 업데이트**에서 **부트로더 업그레이드**를 누르세요. 컴퓨터에서는 [nRF52 부트로더 업데이트](https://meshtastic.org/docs/getting-started/flashing-firmware/nrf52/update-nrf52-bootloader/) 안내를 따르세요. 안내의 **자세히 보기**가 그 페이지를 엽니다. 부트로더가 이미 최신이면, 휴대폰의 블루투스 설정에서 기기를 삭제하고 다시 페어링한 뒤 재시도하세요. 오래된 페어링 때문에 기기가 업데이트 모드로 들어가지 못할 수도 있습니다.
+
+### 업데이트 후 기기가 부팅하지 않음
+
+중간에 멈춘 블루투스 업데이트는 노드를 부트로더 모드에서 기다리게 둘 수 있습니다. 앱이 연결되어 있지 않을 때 **연결** 탭에는 노드 이름이 적힌 **업데이트 끝내기** 카드가 나타납니다. **펌웨어 업데이트 재개**를 누르고, 앱이 다시 플래시할 수 있도록 노드를 가까이 두세요. 휴대폰에서 업데이트를 끝낼 수 없으면 카드를 닫으세요.
+
+앱이 블루투스 업데이트를 끝낼 수 없다고 알렸다면, 앱이 준 안내를 따르세요. 노드를 USB로 컴퓨터에 연결하고, 업데이트 드라이브에 펌웨어를 저장하세요. `adafruit-nrfutil` 같은 시리얼 DFU 도구도 컴퓨터에서 작동합니다. 기본 nRF 부트로더는 중단된 무선 업데이트를 안정적으로 끝내지 못합니다.
+
+Meshtastic nRF52 부트로더 2.6.0 이후에서는, 끊긴 블루투스 업데이트를 처음부터 다시 시작할 수 있으며, 노드가 기다리는 곳은 전원에 따라 다릅니다.
+
+- 배터리로 작동 중이면 블루투스 업데이트를 기다리므로, **펌웨어 업데이트 재개**로 노드에 닿을 수 있습니다.
+- 컴퓨터에 연결되어 있으면 NO FIRMWARE를 보여 주고, 블루투스가 아니라 업데이트 드라이브로 나타납니다. 보드의 펌웨어 `.uf2`를 드라이브에 복사하거나, [웹 플래셔](https://flasher.meshtastic.org)를 쓰세요. 블루투스로 재개하려면 케이블을 뽑으세요. 이 상황에서는 앱의 USB 업데이트를 시작할 수 없습니다.
+
+그 밖에, 노드가 부팅하지 않으면:
+1. USB로 컴퓨터에 연결해 보세요
+2. 복구/DFU 모드에서 웹 플래셔를 쓰세요
+3. 정상 작동이 확인된 펌웨어 버전을 플래시하세요
+4. 원래 프로젝트의 Discord에서 기기별 복구 방법을 확인하세요
+
+### 호환성 경고
+
+연결하면 앱은 노드의 펌웨어를 두 가지 기준과 비교하고, 각각에 다르게 반응합니다.
+
+| 펌웨어 버전 | 보이는 내용 | 일어나는 일 |
+|---|---|---|
+| **2.3.15** 미만 | **펌웨어 업데이트가 필요합니다.** | 앱이 노드와의 연결을 끊습니다. 이렇게 오래된 펌웨어와는 작동하지 않습니다. |
+| **2.3.15** 이상 **2.5.14** 미만 | **펌웨어 업데이트가 필요합니다** | 노드는 연결된 상태로 남지만, 펌웨어가 업데이트될 때까지 대화상자가 앱의 나머지 부분을 막습니다. 설치된 버전, 최소 버전, 최신 안정 버전을 알려 줍니다. **펌웨어 업데이트**는 펌웨어 업데이트 화면을 열고, **연결 끊기**는 노드와의 연결을 끊습니다. |
+| **2.5.14** 이상 | 없음 | — |
+
+앱이 해석할 수 없는 버전 문자열은 너무 오래된 것으로 보지 않고 무시합니다. 그래서 일시적인 읽기 오류 때문에 정상 작동하는 노드의 연결이 끊어지지 않습니다.
+
+## 관련 주제
+
+- [연결](connections) — 펌웨어 업데이트 후 다시 연결하기
+- [펌웨어 플래시 안내](https://meshtastic.org/docs/getting-started/flashing-firmware) — meshtastic.org의 전체 펌웨어 플래시 안내
+- [지원되는 기기](https://meshtastic.org/docs/hardware/devices) — 기기별 펌웨어 호환성 확인
+- [FAQ](https://meshtastic.org/docs/faq/) — meshtastic.org의 자주 묻는 질문

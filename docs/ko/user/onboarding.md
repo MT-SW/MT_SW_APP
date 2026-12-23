@@ -1,6 +1,6 @@
 ---
-title: Getting Started
-parent: User Guide
+title: 시작하기
+parent: 사용자 가이드
 nav_order: 1
 last_updated: 2026-12-18
 description: First-launch setup — permissions, onboarding flow, and next steps after connecting your node.
@@ -10,108 +10,105 @@ aliases:
   - intro
 ---
 
-# Getting Started
+# 시작하기
 
-This page covers the first-launch flow of the MT_SW Android app, what each permission is for, and how to revisit them later.
+이 페이지는 MT_SW 안드로이드 앱의 첫 실행 과정, 각 권한의 용도, 그리고 나중에 이를 다시 확인하는 방법을 설명합니다.
 
-## First Launch
+## 첫 실행
 
-When you open the app for the first time, the app guides you through an introductory flow that configures essential permissions and settings. Complete each step in order or skip it — nothing here is a one-time offer. Every permission can be reviewed and granted later from the **Permissions** section of **Settings** inside the app.
+앱을 처음 열면 필수 권한과 설정을 구성하는 안내 과정이 나타납니다. 각 단계를 순서대로 진행하거나 건너뛸 수 있습니다. 여기서 나오는 항목은 한 번만 제공되는 것이 아닙니다. 모든 권한은 앱 안의 **설정**에 있는 **권한** 항목에서 나중에 다시 확인하고 허용할 수 있습니다.
 
-### Welcome Screen
+### 환영 화면
 
-The welcome screen introduces MT_SW with three feature rows:
+환영 화면은 세 가지 기능 항목으로 MT_SW를 소개합니다.
 
-|                               |                                                                                                                |
-| ----------------------------- | -------------------------------------------------------------------------------------------------------------- |
-| **Stay Connected Anywhere**   | Communicate off-the-grid with your friends and community without cell service.                 |
-| **Create Your Own Networks**  | Easily set up private mesh networks for secure and reliable communication in remote areas.     |
-| **Track and Share Locations** | Share your location in real-time and keep your group coordinated with integrated GPS features. |
+| | |
+|---|---|
+| **어디서든 연결 유지** | 휴대폰 신호가 없어도 친구와 커뮤니티와 오프그리드로 소통하세요. |
+| **나만의 네트워크 만들기** | 외딴 지역에서도 안전하고 안정적으로 소통할 수 있도록 비공개 메시 네트워크를 쉽게 구성하세요. |
+| **위치 추적 및 공유** | 내장 GPS 기능으로 위치를 실시간으로 공유하고 그룹의 움직임을 조율하세요. |
 
-Tap **Get started** to proceed through the setup flow.
+**시작하기**를 눌러 설정 과정을 진행하세요.
 
-![Welcome screen](../../assets/screenshots/onboarding_welcome.png)
+![환영 화면](../../assets/screenshots/onboarding_welcome.png)
 
-## Permissions
+## 권한
 
-The app requests several permissions during setup. Each one serves a specific purpose, and some are required for core functionality.
+앱은 설정 중에 여러 권한을 요청합니다. 각 권한에는 고유한 목적이 있으며, 일부는 핵심 기능에 꼭 필요합니다.
 
-### Bluetooth Permission
+### 블루투스 권한
 
-Bluetooth is the primary connection method between your phone and a MT_SW node. The **Bluetooth** screen shows what the permission buys you:
+블루투스는 휴대폰과 메시 노드를 연결하는 기본 방법입니다. **블루투스** 화면은 이 권한으로 무엇을 할 수 있는지 보여 줍니다.
+- **검색** — 주변의 MT_SW 기기를 찾고 식별합니다.
+- **구성** — 기기의 설정과 채널을 무선으로 관리합니다.
 
-- **Discovery** — find and identify MT_SW devices near you.
-- **Configuration** — wirelessly manage your device settings and channels.
+안드로이드 12 이상에서는 안드로이드가 **주변 기기** 권한을 한 번만 요청하며, 이 권한 하나로 검색과 연결이 모두 허용됩니다. 이 권한이 없으면 USB나 TCP 연결을 대신 사용해야 합니다. 블루투스 LE를 지원하지 않는 하드웨어에서는 이 화면이 설정 과정에서 건너뛰어집니다.
 
-On Android 12 and newer, Android asks once, for **Nearby devices**, and that one grant covers both scanning and connecting. Without it, you'll need to use USB or TCP connections instead. On hardware with no Bluetooth LE, setup skips this screen.
+### 위치 권한
 
-### Location Permission
+> ℹ️ **참고:** 안드로이드 12 이상에서는 블루투스에 위치 권한이 필요하지 않습니다. **안드로이드 11 이하**에서는 블루투스 화면에 위치 단계가 하나만 나타나며, 두 번 나타나지 않습니다. 이 버전들은 블루투스 검색을 위치 기능으로 취급하므로, 앱은 "주변 기기" 대신 위치를 요청합니다. 두 번 요청하면 안드로이드가 대화 상자를 아예 띄우지 않는 상태에 더 가까워집니다(안드로이드 11에서는 두 번째 거부, 안드로이드 10 이하에서는 "다시 묻지 않음" 확인란). **안드로이드 12 이상**에서는 두 권한이 분리되어 있습니다. "주변 기기" 권한은 `neverForLocation`으로 선언되어 있어, 위치를 거부해도 노드를 찾거나 연결하는 데 영향이 없습니다.
 
-> ℹ️ **Note:** Location is not required for Bluetooth on Android 12 and newer. **Android 11 and older** show one location step, on the Bluetooth screen, rather than two — those releases treat a Bluetooth scan as a location capability, so the app asks for Location instead of "Nearby devices". Asking twice would push you toward the point where Android stops offering the dialog at all (a second denial on Android 11; the "Don't ask again" checkbox on Android 10 and older). On **Android 12 and newer** the two are separate: "Nearby devices" is declared `neverForLocation`, and declining Location does not stop you finding or connecting to a node.
+MT_SW는 위치를 다음 용도로도 사용합니다.
+- 메시 지도에 내 위치 표시
+- 다른 노드와의 거리 계산
+- GPS 좌표를 다른 메시 구성원과 공유(사용하도록 설정한 경우)
 
-MT_SW also uses your location for:
+안드로이드 12 이상에서는 위치를 메시와 공유하려면 **정밀**을 선택하세요. 대략적인 위치를 허용하면 지도에는 표시되지만, 위치 공유에는 정밀 위치가 필요합니다.
 
-- Showing your position on the mesh map
-- Calculating distances to other nodes
-- Sharing your GPS coordinates with other mesh members (if enabled)
+**"앱 사용 중에만"**을 허용하세요. 앱은 백그라운드 위치를 요청하지 않습니다. 매니페스트에 `ACCESS_BACKGROUND_LOCATION`이 없으므로 안드로이드는 "항상" 옵션을 제공하지 않으며, 위치 갱신은 앱이 전면에 있거나 포그라운드 서비스가 실행 중일 때만 이루어집니다.
 
-On Android 12 and newer, choose **Precise** to share your position with the mesh: an approximate grant still shows you on the map, but position sharing needs precise location.
+위치를 거부해도 나머지 앱 기능은 계속 작동합니다. 안드로이드 12 이상에서는 블루투스에 영향이 없고 지도 위치와 위치 공유만 꺼집니다. 안드로이드 11 이하에서는 블루투스 검색도 멈춥니다. 안드로이드가 검색을 이 권한에 묶어 두기 때문입니다. 또한 검색 결과가 나오려면 시스템의 **위치 서비스**도 켜져 있어야 합니다.
 
-Grant **"While using the app"**. The app does not request background location — `ACCESS_BACKGROUND_LOCATION` is not in its manifest — so Android will not offer an "Always" option, and position updates happen while the app is in the foreground or running its foreground service.
+### 알림 권한
 
-Declining leaves the rest of the app working: on Android 12 and newer, Bluetooth is unaffected and only the map position and position sharing are disabled. On Android 11 and older, Bluetooth scanning also stops, because that is the permission Android gates it behind — and system **Location Services** must also be switched on for a scan to return anything.
+알림으로 다음 상황을 알 수 있습니다.
+- 채널과 개인 메시지의 새 메시지
+- 메시에 새로 들어온 노드
+- 원격 노드의 배터리 부족
 
-### Notifications Permission
+알림 설정은 나중에 안드로이드 시스템 설정에서 세부적으로 바꿀 수 있습니다. 앱은 범주마다 별도의 알림 채널을 만들며(백그라운드 서비스 같은 내부 채널도 몇 개 있습니다), 각각 따로 켜거나 끌 수 있습니다.
 
-Notifications alert you to:
+### 긴급 알림 권한
 
-- Incoming messages from channels and direct messages
-- New nodes joining the mesh
-- Low battery on a remote node
+긴급 알림은 방해 금지 모드를 뚫고 울리는 높은 우선순위의 알림입니다. 긴급 메시 경보와 급한 메시지에 사용합니다.
 
-Notification preferences can be fine-tuned later in Android system settings — the app creates a separate notification channel per category (plus a few internal ones, like the background service), so you can enable or silence them individually.
+이 단계는 실행 중 권한 요청 창이 아닙니다. 허용이나 거부를 묻는 대화 상자가 없습니다. 버튼을 누르면 앱의 **경보 알림** 채널이 있는 안드로이드 시스템 설정 페이지가 열리고, 거기서 방해 금지 예외를 직접 켜야 합니다. **긴급 알림 설정**을 누르면 그 페이지가 열리고, **건너뛰기**를 누르면 다음 단계로 넘어갑니다. 같은 페이지는 나중에 MT_SW의 안드로이드 알림 설정에서도 찾을 수 있습니다. 이 단계는 이전 화면에서 알림을 허용한 경우에만 나타납니다. 알림을 건너뛰거나 거부하면 설정이 거기서 끝납니다.
 
-### Critical Alerts Permission
+### 권한을 나중에 확인하기
 
-Critical alerts are high-priority notifications that break through Do Not Disturb — for emergency mesh alerts and urgent messages.
+**설정**의 **권한** 항목은 모든 실행 중 권한의 현재 상태를 요약합니다. 안드로이드 12 이상에서는 다섯 가지가 나열됩니다. **주변 기기 권한**(블루투스), **위치 권한**, **앱 알림**, **카메라 권한**(채널, 연락처와 연결 코드 QR 코드 스캔), **로컬 네트워크 권한**(Wi-Fi 네트워크에서 노드를 찾고 연결)입니다. 블루투스 LE를 지원하지 않는 하드웨어에서는 **주변 기기 권한** 행이 빠집니다. 안드로이드 11 이하에서는 블루투스와 위치를 한 행의 **위치 권한**이 함께 다루므로 네 가지가 나옵니다. 마지막 두 권한은 설정 과정에서 묻지 않고, 해당 기능이 처음 필요할 때만 요청합니다.
 
-This step is not a runtime permission prompt. There is no grant/deny dialog: the button opens the Android system settings page for the app's **Alert notifications** channel, where you turn the breakthrough behavior on yourself. Tap **Configure Critical Alerts** to open that page, or **Skip** to move on — you can reach the same page later from Android's notification settings for MT_SW. This step appears only if you granted notifications on the previous screen — skip or decline them and setup ends there.
+이 항목에는 모든 권한이 허용되면 *모두 허용됨*, 아직 요청하지 않은 권한만 있으면 *확인할 필요 없음*이 표시됩니다. 거부된 권한이 있으면 그 개수가 표시되며, 이때 항목은 자동으로 펼쳐집니다. 행을 누르면 언제든 펼치거나 접을 수 있습니다.
 
-### Reviewing permissions later
+| 상태 | 행을 누르면 |
+|---|---|
+| **허용됨** | 시스템 페이지가 열려 권한을 확인하거나 취소할 수 있습니다 |
+| **아직 묻지 않음** | 권한을 요청합니다 |
+| **거부됨 — 선택하여 허용** | 권한의 용도를 설명한 뒤, 동의하면 다시 묻습니다 |
+| **차단됨 — 선택하여 시스템 설정 열기** | 안드로이드가 더 이상 대화 상자를 띄우지 않으므로, 권한을 다시 켤 수 있는 페이지를 엽니다 |
+| **이 안드로이드 버전에서는 필요 없음** | 아무 일도 없습니다. 이 기기에는 해당 권한이 없습니다 |
+| **대략적인 위치만 허용됨** | 위치 공유가 켜져 있고 안드로이드가 대략적인 위치만 허용했을 때 위치 행에 표시됩니다. 공유에는 정밀 위치가 필요합니다 |
 
-The **Permissions** section of **Settings** summarizes where every runtime permission stands. On Android 12 and newer it lists five: **Nearby devices permission** (Bluetooth), **Location permission**, **App Notifications**, **Camera permission** (scanning channel, contact and connect-code QR codes) and **Local network permission** (finding and reaching nodes on your Wi-Fi network). On hardware with no Bluetooth LE the **Nearby devices permission** row is left out. On Android 11 and older a single **Location permission** row covers both Bluetooth and location, so there are four. The last two are never asked for during setup, only when a feature first needs them.
+이 기능은 알림에서 가장 중요합니다. 설정 중에 알림을 거부했다면 이 항목으로 되돌아갈 수 있습니다. 안드로이드는 두 번 확실히 거부하면 대화 상자를 더 이상 띄우지 않습니다. 그때 이 행은 **차단됨**으로 바뀌고, 시스템 설정 페이지로 안내합니다. 알림 요청 창은 안드로이드 13 이상에만 있습니다. 이전 버전에서는 알림이 기본으로 켜져 있으며 안드로이드 자체 설정에서 관리합니다.
 
-The section reads _All allowed_ when every permission is granted, _Nothing needs your attention_ when some have never been asked for, and names a count when one is denied — in which case it expands itself. Tap the row to expand or collapse it at any time:
+## 설정 후
 
-| State                                        | What tapping the row does                                                                                                                           |
-| -------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Allowed**                                  | Opens the system page, so you can review or revoke it                                                                                               |
-| **Not asked yet**                            | Requests it                                                                                                                                         |
-| **Denied — select to allow**                 | Explains what the permission is for, then asks again if you agree                                                                                   |
-| **Blocked — select to open system settings** | Android will no longer show its dialog, so this opens the page where you can turn it back on                                                        |
-| **Not required on this version of Android**  | Nothing — the permission does not exist on your device                                                                                              |
-| **Approximate only**                         | Shown on the location row while position sharing is on and Android grants only approximate location. Sharing needs precise location |
+권한을 허용하면 앱이 기본 화면을 엽니다. 가장 먼저 메시 노드에 연결하세요. 자세한 방법은 [연결](connections)을 참고하세요. 아직 LoRa 지역이 없는 노드를 처음 연결하면 안내 설정이 열립니다. 자세한 내용은 [첫 연결 후](connections#after-your-first-connection)를 참고하세요.
 
-This matters most for notifications. If you decline them during setup, this row is the way back: Android stops showing the dialog once you have declined firmly (a second denial), at which point this row switches to **Blocked** and sends you to the system settings page instead. The notification prompt exists only on Android 13 and newer — on older versions notifications are on by default and managed from Android's own settings.
+> 💡 **팁:** 설정 중에 권한을 건너뛰었다면 앱의 **설정**에서 **권한** 항목을 여세요. 모든 실행 중 권한이 현재 상태와 함께 나열되며, 다시 허용할 수 있는 방법도 있습니다. 알림도 포함되며, 시스템은 이를 다시 자동으로 묻지 않습니다.
 
-## After Setup
+기능을 사용할 때도 필요한 순간에 권한을 묻습니다. **연결** 탭에서는 기기 목록 위의 카드가 블루투스 권한의 용도를 설명하고 **권한 허용** 버튼을 보여 줍니다. 안드로이드가 더 이상 묻지 않으면 이 버튼은 **설정 열기**로 바뀝니다.
 
-After you grant permissions, the app opens the main interface. Your first action should be connecting to a MT_SW node — see [Connections](connections) for detailed instructions. A node that has no LoRa region yet opens a guided setup the first time you connect it — see [After your first connection](connections#after-your-first-connection).
+## Google TV에서
 
-> 💡 **Tip:** If you skipped any permissions during setup, open the **Permissions** section of **Settings** in the app. Every runtime permission is listed there with its current state and a way back to it — including notifications, which the system will not prompt for a second time on its own.
+앱은 Google TV에 설치되며 리모컨만으로 사용할 수 있습니다. 설정은 블루투스 단계 뒤에 끝납니다. 포커스는 테두리로 표시되고, 노드와 연락처 목록은 첫 번째 행에서 열립니다. 화면 내용에서 **뒤로**를 누르면 활성 탭으로 이동하고, 한 번 더 누르면 홈으로 갑니다. 지도에서는 **선택**을 누르면 방향 패드로 이동을 시작하고, 다시 **선택**을 누르면 확대됩니다. 길게 누르면 축소되며, **뒤로**를 누르면 지도를 떠납니다. **채널**에서는 각 채널 옆에 **위로 이동**, **아래로 이동**, **삭제** 버튼이 있습니다.
 
-Features also ask in context. On the **Connect** tab, a card above the device list explains what the Bluetooth permission is for and offers **Grant permission**; once Android stops prompting, that button becomes **Open settings**.
+메시 네트워크가 처음이신가요? meshtastic.org의 [시작 가이드](https://meshtastic.org/docs/getting-started)에서 하드웨어 선택, 노드 초기 설정, 첫 메시 구성 방법을 다룹니다.
 
-## On Google TV
+## 관련 항목
 
-The app installs on Google TV and works with only the remote. Setup ends after the Bluetooth step. Focus shows as a ring, and the node and contact lists open on their first row; **Back** from a screen's content moves to the active tab, and a second **Back** goes home. On the map, **Select** starts panning with the D-pad, **Select** again zooms in, holding it zooms out, and **Back** leaves. In **Channels**, each channel has **Move up**, **Move down** and **Delete** beside it.
-
-New to MT_SW? The [getting started guide](https://meshtastic.org/docs/getting-started) on meshtastic.org covers hardware selection, initial node configuration, and your first mesh setup.
-
-## Related Topics
-
-- [Connections](connections) — pair your first node
-- [Messages & Channels](messages-and-channels) — send your first message
-- [Nodes](nodes) — see who else is on your mesh
-- [Map & Waypoints](map-and-waypoints) — view node positions
-- [Settings — Radio & User](settings-radio-user) — configure your node and user profile
+- [연결](connections) — 첫 노드 연결하기
+- [메시지와 채널](messages-and-channels) — 첫 메시지 보내기
+- [노드](nodes) — 메시에 있는 다른 노드 보기
+- [지도와 웨이포인트](map-and-waypoints) — 노드 위치 보기
+- [설정 — 기기와 사용자](settings-radio-user) — 노드와 사용자 프로필 설정하기

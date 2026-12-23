@@ -1,6 +1,6 @@
 ---
-title: Translate the App
-parent: User Guide
+title: 앱 번역하기
+parent: 사용자 가이드
 nav_order: 17
 last_updated: 2026-10-21
 description: How the app and its documentation are translated via Crowdin, and guidelines for contributing translations.
@@ -10,41 +10,41 @@ aliases:
   - localization
 ---
 
-# Translate the App
+# 앱 번역하기
 
-The app and its in-app docs are translated on Crowdin — this page shows how to contribute. The app uses [Crowdin](https://crowdin.com/) to manage community translations for both the user interface and in-app documentation.
+앱과 앱 안의 문서는 Crowdin에서 번역됩니다. 이 페이지에서는 번역에 참여하는 방법을 설명합니다. 앱은 사용자 화면과 앱 안 문서의 커뮤니티 번역을 관리하기 위해 [Crowdin](https://crowdin.com/)을 사용합니다.
 
-## What Gets Translated
+## 번역되는 내용
 
-| Resource          | Source Location                                             | Notes                                                                                  |
-| ----------------- | ----------------------------------------------------------- | -------------------------------------------------------------------------------------- |
-| UI strings        | `core/resources/composeResources/values/strings.xml`        | Buttons, labels, messages, and all user-visible text                                   |
-| Setting names     | `core/resources/composeResources/values/schema_strings.xml` | Names and descriptions of the node's settings, generated from the MT_SW protobufs |
-| User Guide pages  | `docs/en/user/*.md`                                         | In-app documentation shown in Help & Documentation                 |
-| Fastlane metadata | `fastlane/metadata/android/en-US/`                          | Google Play listing title, description, and changelogs                                 |
+| 자원 | 원본 위치 | 설명 |
+|---|---|---|
+| 화면 문자열 | `core/resources/composeResources/values/strings.xml` | 버튼, 라벨, 메시지, 사용자에게 보이는 모든 글 |
+| 설정 이름 | `core/resources/composeResources/values/schema_strings.xml` | 노드 설정의 이름과 설명. 메시 프로토버프에서 생성됩니다 |
+| 사용자 가이드 페이지 | `docs/en/user/*.md` | 도움말 및 문서에 표시되는 앱 안 문서 |
+| Fastlane 메타데이터 | `fastlane/metadata/android/en-US/` | Google Play 목록의 제목, 설명, 변경 기록 |
 
-> ℹ️ **Note:** Developer Guide pages are English-only. Code-focused documentation targeting contributors is not translated.
+> ℹ️ **참고:** 개발자 가이드 페이지는 영어로만 제공됩니다. 기여자를 대상으로 한 코드 중심 문서는 번역되지 않습니다.
 
-## How to Contribute
+## 참여 방법
 
-1. **Visit the Crowdin project.** Open the [MT_SW Android Crowdin project](https://crowdin.com/project/meshtastic-android) and sign in or create a free account.
-2. **Choose your language.** Select an existing language or request a new one by opening a [GitHub issue](https://github.com/meshtastic/Meshtastic-Android/issues/new).
-3. **Translate strings.** Crowdin shows the English source on the left and your translation on the right. Translate each string and save.
-4. **Review context.** Many strings include screenshots or context comments — check these to understand where the text appears in the app. A scheduled job pulls translations from Crowdin and opens a pull request; they ship once a maintainer merges it and a new build goes out.
+1. **Crowdin 프로젝트를 방문하세요.** [원본 앱의 Crowdin 프로젝트](https://crowdin.com/project/meshtastic-android)를 열고 로그인하거나, 무료 계정을 만드세요.
+2. **언어를 고르세요.** 기존 언어를 고르거나, [GitHub](https://github.com/meshtastic/Meshtastic-Android/issues/new)에서 원본 프로젝트에 이슈를 열어 새 언어를 요청하세요. (번역은 원본 앱의 프로젝트에서 진행되며, MT_SW 자체에 대한 내용은 우리에게 알려 주세요: 설정 → 버그 또는 아이디어 신고.)
+3. **문자열을 번역하세요.** Crowdin은 왼쪽에 영어 원문을, 오른쪽에 번역을 보여 줍니다. 각 문자열을 번역하고 저장하세요.
+4. **맥락을 확인하세요.** 많은 문자열에는 스크린샷이나 맥락 설명이 있습니다. 이를 확인해 그 글이 앱의 어디에 나오는지 이해하세요. 예약된 작업이 Crowdin에서 번역을 가져와 풀 리퀘스트를 열며, 유지 관리자가 이를 병합하고 새 빌드가 나간 뒤에 적용됩니다.
 
-> 💡 **Tip:** Keep translations short. UI strings often appear in buttons, chips, or narrow columns. If a translation is significantly longer than the English original, consider abbreviating where the meaning stays clear.
+> 💡 **팁:** 번역은 짧게 유지하세요. 화면 문자열은 버튼, 칩, 좁은 칸에 자주 나타납니다. 번역이 영어 원문보다 훨씬 길다면, 의미가 분명하게 남는 선에서 줄이는 것을 고려하세요.
 
-## Adding a New Language
+## 새 언어 추가하기
 
-If your language is not listed on Crowdin:
+내 언어가 Crowdin에 없다면:
 
-1. Open an issue on [GitHub](https://github.com/meshtastic/Meshtastic-Android/issues/new) requesting the new locale.
-2. A maintainer adds the language to the Crowdin project.
-3. Once added, you can begin translating. The app offers every language that has a strings folder, so the first sync that brings yours in adds it to the app.
+1. [GitHub](https://github.com/meshtastic/Meshtastic-Android/issues/new)에서 원본 프로젝트에 이슈를 열어 새 로케일을 요청하세요.
+2. 유지 관리자가 Crowdin 프로젝트에 그 언어를 추가합니다.
+3. 추가되면 번역을 시작할 수 있습니다. 앱은 문자열 폴더가 있는 모든 언어를 제공하므로, 내 언어를 가져오는 첫 동기화에서 앱에 그 언어가 추가됩니다.
 
-## How Translations Are Organized
+## 번역 파일의 구성
 
-The Android app uses **Compose Multiplatform resources** for all user-visible strings:
+Android 앱은 사용자에게 보이는 모든 문자열에 **Compose Multiplatform 자원**을 사용합니다:
 
 ```text
 core/resources/composeResources/
@@ -57,7 +57,7 @@ core/resources/composeResources/
 └── ...
 ```
 
-In-app documentation follows a similar pattern under `docs/`:
+앱 안 문서도 `docs/` 아래에서 비슷한 방식을 따릅니다:
 
 ```text
 docs/
@@ -72,27 +72,27 @@ docs/
 └── ...
 ```
 
-App strings and doc pages use the same locale names, so `values-de` and `docs/de` hold the same language. Most are a bare language code, which covers every region of that language. A few name a region or script where the language needs it: `pt-rBR` (Portuguese, Brazil), `zh-rTW` (Chinese, Traditional, where plain `zh` is Simplified), and `b+sr+Latn` for Serbian in Latin script, where plain `sr` is Cyrillic. Serbian Latin app strings are on hold for now; its doc pages are translated as usual. Norwegian Bokmål is `nb`.
+앱 문자열과 문서 페이지는 같은 로케일 이름을 쓰므로, `values-de`와 `docs/de`는 같은 언어를 담습니다. 대부분은 지역이 없는 언어 코드이며, 이는 그 언어의 모든 지역을 포함합니다. 일부는 언어에 필요한 경우 지역이나 문자 체계를 명시합니다: `pt-rBR`(브라질 포르투갈어), `zh-rTW`(중국어 번체. 그냥 `zh`는 간체입니다), 그리고 라틴 문자 세르비아어인 `b+sr+Latn`(그냥 `sr`은 키릴 문자입니다). 세르비아어 라틴 문자 앱 문자열은 현재 보류 중이며, 그 문서 페이지는 평소처럼 번역됩니다. 노르웨이어 보크몰은 `nb`입니다.
 
-The app follows your phone's language unless you pick one under **Language** in the app's settings.
+앱은 설정 중 **언어**에서 고르지 않는 한 휴대폰의 언어를 따릅니다.
 
-A page that came from Crowdin is labeled **Community translated** under its title in the app. If a page has no Crowdin translation for your language, the Google-flavor Android build machine-translates the English source on the fly and labels it **Auto-translated** instead; FOSS and desktop builds show the English page. Your Crowdin translation replaces the machine one as soon as it lands.
+Crowdin에서 온 페이지는 앱에서 제목 아래에 **커뮤니티 번역**이라고 표시됩니다. 페이지에 내 언어의 Crowdin 번역이 없으면, Google 버전 Android 빌드는 영어 원문을 즉시 기계 번역하고 대신 **자동 번역**이라고 표시합니다. FOSS와 데스크톱 빌드는 영어 페이지를 보여 줍니다. Crowdin 번역이 올라오면 즉시 기계 번역을 대신합니다.
 
-## Translation Guidelines
+## 번역 지침
 
-- **Do not translate** technical terms like "LoRa", "MQTT", "BLE", "TAK", "SNR", or "RSSI" — these are universal.
-- **Keep placeholders intact.** Strings like `%1$s` or `%d` are filled in at runtime. Do not remove or reorder them unless the grammar of your language requires it.
-- **Match tone.** The app uses a friendly, direct voice. Avoid overly formal language.
-- **Test if possible.** Switch your phone's language and open the app to see how translations look in context.
+- **번역하지 마세요.** "LoRa", "MQTT", "BLE", "TAK", "SNR", "RSSI" 같은 기술 용어는 어디서나 쓰이므로 그대로 두세요.
+- **자리 표시자를 그대로 두세요.** `%1$s`나 `%d` 같은 문자열은 실행할 때 채워집니다. 문법상 필요하지 않다면 지우거나 순서를 바꾸지 마세요.
+- **어조를 맞추세요.** 앱은 친근하고 직접적인 말투를 씁니다. 지나치게 격식 있는 표현은 피하세요.
+- **가능하면 확인하세요.** 휴대폰의 언어를 바꾸고 앱을 열어, 번역이 실제 화면에서 어떻게 보이는지 확인하세요.
 
-## Questions?
+## 질문이 있나요?
 
-If you have questions about a specific string's context or need help getting started, open a discussion on the [MT_SW GitHub Discussions](https://github.com/orgs/meshtastic/discussions) page.
+특정 문자열의 맥락이 궁금하거나 시작하는 데 도움이 필요하다면, [원본 프로젝트의 GitHub Discussions](https://github.com/orgs/meshtastic/discussions) 페이지에서 토론을 여세요.
 
-Thank you for helping expand the reach of MT_SW.
+MT_SW가 더 많은 사람에게 닿을 수 있도록 도와주셔서 감사합니다.
 
-## Related Topics
+## 관련 주제
 
-- [Units & Locale](units-and-locale) — how the app picks number, date, and unit formats for your region
-- [Help & Documentation](help-and-docs) — the in-app docs browser these pages are published to
-- [Onboarding](onboarding) — where a new user first meets the translated strings
+- [단위와 지역 설정](units-and-locale) — 앱이 지역에 맞게 숫자, 날짜, 단위 형식을 고르는 방법
+- [도움말 및 문서](help-and-docs) — 이 페이지들이 게시되는 앱 안 문서 보기
+- [온보딩](onboarding) — 새 사용자가 번역된 문자열을 처음 만나는 곳

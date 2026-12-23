@@ -1,9 +1,9 @@
 ---
-title: Connections
-parent: User Guide
+title: 연결
+parent: 사용자 가이드
 nav_order: 2
 last_updated: 2026-12-18
-description: Connect your phone, desktop or browser to a MT_SW node over Bluetooth, USB, TCP/IP or WebSocket.
+description: Connect your phone, desktop or browser to a mesh node over Bluetooth, USB, TCP/IP or WebSocket.
 aliases:
   - bluetooth
   - usb
@@ -12,258 +12,257 @@ aliases:
   - pairing
 ---
 
-# Connections
+# 연결
 
-MT_SW supports multiple transport methods to communicate between your phone or desktop and a node.
+MT_SW는 휴대폰이나 컴퓨터와 노드 사이의 통신을 위해 여러 가지 전송 방식을 지원합니다.
 
-## Bluetooth (BLE)
+## 블루투스 (BLE)
 
-Bluetooth Low Energy is the default and most common connection method on Android.
+블루투스 저전력(BLE)은 Android에서 기본이며 가장 흔한 연결 방식입니다.
 
-### Pairing a Radio
+### 기기 페어링
 
-1. Power on your node. Most nodes advertise over Bluetooth as soon as they boot, so there is no pairing mode to enter. Nodes with a color touchscreen ship with Bluetooth switched off, so turn it on from the node's own on-screen menu first.
-2. Open the app and navigate to the **Connect** tab.
-3. Tap **Scan for Bluetooth devices**. Nearby MT_SW nodes appear in the list.
-4. Select your node from the list.
-5. Android asks you to pair. If your node has a screen, it shows a six-digit PIN. Type that into the Android dialog. If your node has no screen, the PIN is `123456`.
+1. 노드의 전원을 켜세요. 대부분의 노드는 부팅하자마자 블루투스로 신호를 보내므로 따로 페어링 모드로 들어갈 필요가 없습니다. 컬러 터치스크린이 있는 노드는 블루투스가 꺼진 상태로 출하되므로, 먼저 노드 화면의 메뉴에서 블루투스를 켜세요.
+2. 앱을 열고 **연결** 탭으로 이동하세요.
+3. **블루투스 기기 검색**을 누르세요. 주변의 메시 노드가 목록에 나타납니다.
+4. 목록에서 노드를 선택하세요.
+5. Android가 페어링을 요청합니다. 노드에 화면이 있으면 여섯 자리 PIN이 표시됩니다. 그 번호를 Android 대화상자에 입력하세요. 노드에 화면이 없으면 PIN은 `123456`입니다.
 
-![Scanning for Bluetooth devices, with a discovered node in the list](../../assets/screenshots/connections_bluetooth_scan.png)
+![블루투스 기기를 검색하는 모습, 목록에 발견된 노드가 보입니다](../../assets/screenshots/connections_bluetooth_scan.png)
 
-### Connecting from a QR code or NFC tag
+### QR 코드 또는 NFC 태그로 연결
 
-Some nodes come with a connect code, printed on a label or shown on the node's screen. Scan it with your phone's camera, or open the floating button on the **Connect** tab, tap **Scan Connect Code QR Code** and point it at the code. The same button takes the link pasted as a URL. A code can also come from an NFC tag: hold the phone to a tag holding the `meshtastic://meshtastic/connections` form of the link, or pick **Scan Connect Code NFC** from the button first. The app asks whether to connect and shows the node's address, plus its pairing PIN when the code has one. Tap **Connect** and the app copies the PIN and pairs. Up to Android 16 the app enters the PIN for you, and if Android refuses that, the pairing dialog asks instead; on Android 17 the pairing dialog asks, and you paste it.
+일부 노드에는 연결 코드가 붙어 있습니다. 라벨에 인쇄되어 있거나 노드 화면에 표시됩니다. 휴대폰 카메라로 코드를 스캔하거나, **연결** 탭의 떠 있는 버튼을 열고 **연결 코드 QR 스캔**을 눌러 코드에 카메라를 대세요. 같은 버튼으로 URL 형태로 붙여넣은 링크도 쓸 수 있습니다. 코드는 NFC 태그에서도 올 수 있습니다. `meshtastic://meshtastic/connections` 형식의 링크가 들어 있는 태그에 휴대폰을 대거나, 먼저 버튼에서 **연결 코드 NFC 스캔**을 고르세요. 앱이 연결할지 묻고 노드의 주소를 보여 줍니다. 코드에 PIN이 있으면 PIN도 보여 줍니다. **연결**을 누르면 앱이 PIN을 복사하고 페어링합니다. Android 16까지는 앱이 PIN을 대신 입력합니다. 하지만 Android가 이를 거부하면 페어링 대화상자가 대신 묻고, 여러분이 PIN을 붙여넣으면 됩니다. Android 17에서는 페어링 대화상자가 묻고, 여러분이 PIN을 붙여넣습니다. MT_SW 옵션: 상단 표시줄의 가져오기 메뉴를 켰다면(설정, MT_SW 기능), 떠 있는 버튼 대신 **연결** 탭 맨 위의 더하기 버튼이 같은 메뉴를 엽니다. iPhone/iPad에서는 메뉴가 카메라로 스캔하거나(iOS가 카메라 권한을 묻습니다) URL 형태의 링크를 받습니다. 이 기기에서는 NFC 태그를 쓸 수 없습니다.
 
-A scanned code that isn't a MT_SW connect code, or one with an address the app can't use, shows "That code isn't a MT_SW connect code." and connects to nothing. A network address needs a host, and a USB address needs a port name. A PIN in the code that isn't six digits from 100000 to 999999 (so no leading zero) is ignored, and pairing asks for it as usual.
+스캔한 코드가 메시 연결 코드가 아니거나, 앱이 쓸 수 없는 주소를 담고 있으면 "이 코드는 메시 연결 코드가 아닙니다."라고 표시되며 아무것도 연결하지 않습니다. 네트워크 주소에는 호스트가 있어야 하고, USB 주소에는 포트 이름이 있어야 합니다. 코드에 들어 있는 PIN이 100000에서 999999 사이의 여섯 자리 숫자가 아니면(앞자리가 0이면 안 됩니다) 무시되며, 페어링할 때는 평소처럼 PIN을 묻습니다.
 
-To make a connect code for the node you are connected to, tap **Print label** on the connection card. It prints a connect label on a Niimbot D110 or B1 label printer, the same way a [contact prints as a name tag](nodes#printing-a-name-tag), with the node's names beside the code under a SCAN TO CONNECT band on every label length. The bottom line says how scanning connects (Bluetooth, Wi-Fi or Ethernet, with "PIN" when the code carries one) and adds the node ID where it fits; a B1's card has the node ID on a line of its own. The button appears on an Android phone with Bluetooth, for a node connected over Bluetooth or the network; a USB connection has no code to share.
+지금 연결된 노드의 연결 코드를 만들려면 연결 카드에서 **라벨 인쇄**를 누르세요. Niimbot D110 또는 B1 라벨 프린터에 연결 라벨을 인쇄합니다. 방식은 [연락처를 이름표로 인쇄하는 것](nodes#printing-a-name-tag)과 같고, 모든 라벨 길이에서 코드 옆에 노드 이름이 나오며 "SCAN TO CONNECT" 띠가 함께 붙습니다. 맨 아래 줄에는 스캔으로 어떻게 연결하는지(블루투스, Wi-Fi 또는 이더넷, 코드에 PIN이 있으면 "PIN")가 나오고, 자리가 맞으면 노드 ID도 넣습니다. B1 카드에서는 노드 ID가 따로 한 줄에 나옵니다. 이 버튼은 블루투스가 있는 Android 휴대폰에서, 블루투스나 네트워크로 연결된 노드에 대해 나타납니다. USB 연결에는 공유할 코드가 없습니다.
 
-> 🔒 **Security:** When the node is connected over Bluetooth and pairs with a fixed PIN from 100000 to 999999, the code carries that PIN, and anyone who scans the label can pair with the node. Turn off **Include the pairing PIN** in the print sheet to print the address alone. The PIN is never printed as text, and the app never sets or changes it. A node connected over the network, or one that pairs with a random PIN or none, gets a code with no PIN.
+> 🔒 **보안:** 노드가 블루투스로 연결되어 있고 100000에서 999999 사이의 고정 PIN으로 페어링하면, 코드에 그 PIN이 들어갑니다. 그러면 라벨을 스캔한 누구나 노드와 페어링할 수 있습니다. 인쇄 화면에서 **페어링 PIN 포함**을 끄면 주소만 인쇄됩니다. PIN은 글자로 인쇄되지 않으며, 앱이 PIN을 설정하거나 바꾸지도 않습니다. 네트워크로 연결된 노드나, 임의의 PIN 또는 PIN 없이 페어링하는 노드는 PIN이 없는 코드를 받습니다.
 
-To change the pairing method, or to turn Bluetooth on for a node that ships with it off, open **Settings → Device configuration → Bluetooth**. See [Settings — Radio & User](settings-radio-user). For more information, see [Bluetooth configuration](https://meshtastic.org/docs/configuration/radio/bluetooth) on meshtastic.org.
+페어링 방식을 바꾸거나, 블루투스가 꺼져 출하된 노드에서 블루투스를 켜려면 **설정 → 기기 구성 → 블루투스**를 여세요. [설정 — 기기 & 사용자](settings-radio-user)를 참고하세요. 자세한 내용은 meshtastic.org의 [블루투스 구성](https://meshtastic.org/docs/configuration/radio/bluetooth)을 보세요.
 
-Use the transport selector — a segmented button row below the connection card — to switch between the Bluetooth, Network, and USB transports (one is active at a time):
+연결 카드 아래에 있는 전송 방식 선택기로 블루투스, 네트워크, USB 전송 방식을 바꿀 수 있습니다. 한 번에 하나만 활성화됩니다. 선택기는 여러 칸으로 나뉜 버튼 줄입니다.
 
-![Connections screen with the transport selector showing Bluetooth, Network, and USB](../../assets/screenshots/connections_transport_filters.png)
+![전송 방식 선택기에 블루투스, 네트워크, USB가 보이는 연결 화면](../../assets/screenshots/connections_transport_filters.png)
 
-On hardware with no Bluetooth LE the selector leaves out **Bluetooth**, and on hardware with no USB host it leaves out **USB**. With **Network** as the only transport left, the selector is hidden.
+블루투스 저전력을 지원하지 않는 기기에서는 선택기에서 **블루투스**가 빠지고, USB 호스트가 없는 기기에서는 **USB**가 빠집니다. 남은 전송 방식이 **네트워크** 하나뿐이면 선택기가 숨겨집니다.
 
-> 💡 **Tip:** If your node doesn't appear, check that it isn't already connected to another phone, or out of range.
+> 💡 **팁:** 노드가 보이지 않으면, 다른 휴대폰에 이미 연결되어 있지 않은지, 또는 통신 범위를 벗어나지 않았는지 확인하세요.
 
-The screen names anything on the app's side that is blocking a scan, with the fix attached:
+앱 쪽에서 검색을 막는 것이 있으면 화면이 원인과 해결 방법을 함께 알려 줍니다.
 
-| What you see                                                | What it means                                                                                                                                                              |
-| ----------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| A card asking for **Nearby devices**                        | The permission has not been granted. **Grant permission** requests it; once Android stops prompting, the button becomes **Open settings**. |
-| **Bluetooth is off**                                        | The adapter is disabled — the card opens Bluetooth settings.                                                                                               |
-| **Bluetooth scanning also needs location services**         | Android 11 and older only: the permission is held but the system location toggle is off.                                                   |
-| No card, and **No Bluetooth devices seen** under the header | Nothing on this side is blocking the scan. The node is out of range, off, or already connected elsewhere.                                  |
+| 보이는 내용 | 의미 |
+|---|---|
+| **주변 기기** 권한을 요청하는 카드 | 권한이 아직 허용되지 않았습니다. **권한 허용**을 누르면 요청합니다. Android가 더 이상 묻지 않으면 버튼이 **설정 열기**로 바뀝니다. |
+| **블루투스가 꺼져 있습니다** | 어댑터가 꺼져 있습니다. 카드를 누르면 블루투스 설정이 열립니다. |
+| **블루투스 검색에는 위치 서비스도 필요합니다** | Android 11 이하에서만 나타납니다. 권한은 있지만 시스템의 위치 스위치가 꺼져 있습니다. |
+| 카드가 없고, 제목 아래에 **블루투스 기기가 보이지 않습니다** | 이 쪽에서 검색을 막는 것은 없습니다. 노드가 통신 범위를 벗어났거나, 꺼져 있거나, 다른 곳에 이미 연결되어 있습니다. |
 
-The explanation lives in that card, not in the scan control: tapping **Scan for Bluetooth devices** after you have declined once asks Android again directly.
+설명은 검색 버튼이 아니라 그 카드에 있습니다. 한 번 거절한 뒤 **블루투스 기기 검색**을 누르면, Android에 직접 다시 묻습니다.
 
-### Connection Status
+### 연결 상태
 
-The **Connect** tab icon in the navigation bar shows the connection state by color:
+탐색 막대의 **연결** 탭 아이콘은 색으로 연결 상태를 보여 줍니다.
 
-| Icon | State | 설명                                                                                                                                    |
-| ---- | ----- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| 🟢   | 연결됨   | Active link to the node. The badge shows the transport in use: Bluetooth, Wi-Fi, or USB               |
-| 🟠   | 연결 중  | Connecting, loading the node's config and node list, or reconnecting after a drop with a countdown to the next attempt                |
-| 🔴   | 연결 끊김 | No active connection, or the app stopped trying after a failure. Tap **Connect** to try again                         |
-| 🟡   | 절전모드  | A power-saving node dropped its Bluetooth link to sleep. The app is waiting for it to wake and reconnect, not failing |
+| 아이콘 | 상태 | 설명 |
+|------|-------|-------|
+| 🟢 | 연결됨 | 노드와 활성 연결이 있습니다. 배지에 사용 중인 전송 방식이 표시됩니다. 블루투스, Wi-Fi 또는 USB |
+| 🟠 | 연결 중 | 연결하는 중이거나, 노드의 구성과 노드 목록을 불러오는 중이거나, 끊긴 뒤 다음 시도까지 카운트다운하며 다시 연결하는 중입니다 |
+| 🔴 | 연결 끊김 | 활성 연결이 없거나, 실패 후 앱이 시도를 멈췄습니다. 다시 시도하려면 **연결**을 누르세요 |
+| 🟡 | 기기 절전 중 | 전력을 아끼는 노드가 절전을 위해 블루투스 연결을 끊었습니다. 앱은 노드가 깨어나 다시 연결하기를 기다리는 중이며, 실패한 것은 아닙니다 |
 
-These are the four states the app models. "Device sleeping" is normal on power-saving configurations and needs no action.
+앱은 이 네 가지 상태만 구분합니다. "기기 절전 중"은 전력을 아끼는 구성에서는 정상이며 따로 조치할 필요가 없습니다.
 
-When connecting, a status indicator shows the current connection state — tap **Stop Connecting** to abandon the attempt:
+연결하는 동안에는 상태 표시가 현재 연결 상태를 보여 줍니다. 시도를 중단하려면 **연결 중지**를 누르세요.
 
-![Connecting status](../../assets/screenshots/connections_connecting.png)
+![연결 상태](../../assets/screenshots/connections_connecting.png)
 
-The status line names the step in progress: connecting to the radio, then loading its config and its node list. A step that lasts under half a second is skipped rather than flashed. After a drop it counts down to the next attempt. When an attempt fails, a line under it says why:
+상태 줄에는 지금 진행 중인 단계가 나옵니다. 먼저 기기에 연결하고, 그다음 기기의 구성과 노드 목록을 불러옵니다. 0.5초보다 짧은 단계는 깜빡이지 않도록 건너뜁니다. 연결이 끊기면 다음 시도까지 카운트다운합니다. 시도가 실패하면 그 아래 줄에 이유가 나옵니다.
 
-| 메시지                                  | What to do                                                                                                                                                             |
-| ------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Radio not found                      | Turn the node on and move closer.                                                                                                                      |
-| Could not connect                    | Disconnect the node from any other app or device. Otherwise move closer, or forget the node in your Bluetooth settings and pair again. |
-| The radio needs pairing              | Pair when the system asks, with the PIN on the node's screen, or its fixed PIN if one is set.                                                          |
-| The radio turned the connection down | Usually a missing pairing: try again and enter the PIN when asked.                                                                     |
-| Pairing failed                       | Check the PIN and pair again.                                                                                                                          |
-| The connection dropped               | Move closer. The app keeps retrying.                                                                                                   |
-| Bluetooth is off                     | Turn it on. On Android 11 and older the message also names location services, which scanning needs there.                              |
+| 메시지 | 해야 할 일 |
+|---|---|
+| 기기를 찾을 수 없습니다 | 노드를 켜고 더 가까이 가세요. |
+| 연결할 수 없습니다 | 노드를 다른 앱이나 기기에서 분리하세요. 그래도 안 되면 더 가까이 가거나, 블루투스 설정에서 노드를 삭제한 뒤 다시 페어링하세요. |
+| 기기에 페어링이 필요합니다 | 시스템이 물으면 노드 화면의 PIN으로, 또는 고정 PIN이 설정되어 있으면 그 PIN으로 페어링하세요. |
+| 기기가 연결을 거부했습니다 | 대개 페어링이 빠져 있습니다. 다시 시도하고, 요청하면 PIN을 입력하세요. |
+| 페어링에 실패했습니다 | PIN을 확인하고 다시 페어링하세요. |
+| 연결이 끊어졌습니다 | 더 가까이 가세요. 앱은 계속 다시 시도합니다. |
+| 블루투스가 꺼져 있습니다 | 켜세요. Android 11 이하에서는 검색에 필요한 위치 서비스도 메시지에 함께 나옵니다. |
 
-The platform's own error text goes to the app log, not the card.
+시스템이 보낸 원래 오류 문구는 카드가 아니라 앱 로그에 기록됩니다.
 
-Once connected, the connection card shows the node's name and firmware version, its signal strength over Bluetooth, and its LoRa modem preset and region, for example "Long Range - Fast · United States". A node on custom modem settings shows **Custom** in place of the preset. Tap the preset row to open the LoRa screen.
+연결되면 연결 카드에 노드 이름과 펌웨어 버전, 블루투스 신호 세기, LoRa 모뎀 프리셋과 지역이 나옵니다. 예를 들면 "장거리 - 빠름 · 대한민국"입니다. 사용자 지정 모뎀 설정을 쓰는 노드는 프리셋 대신 **사용자 지정**이 나옵니다. 프리셋 줄을 누르면 LoRa 화면이 열립니다.
 
-With no node chosen yet, the connection card reads **No device selected**. A pane with nothing to list says so under its header, with a hint:
+아직 노드를 고르지 않았으면 연결 카드에 **선택된 기기 없음**이 나옵니다. 목록에 보일 것이 없는 창에는 제목 아래에 안내가 나옵니다.
 
-| Pane | What it shows                                                                                                                                                                                                                                                                |
-| ---- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 블루투스 | **No Bluetooth devices seen**, and "Ensure you're within range of the device." Start a scan from the header.                                                                                                                                 |
-| 네트워크 | **No network devices seen**, and "Ensure you're connected to the same network as the device." Shown only while nothing has been discovered and **Recent Network Devices** is empty. **Add device manually…** stays below it. |
-| USB  | **No USB devices detected**, and "Connect a device with a USB data cable to use serial." In a browser, **No serial devices added**, pointing at **Add serial device…**.                                                                      |
+| 창 | 보이는 내용 |
+|---|---|
+| 블루투스 | **블루투스 기기가 보이지 않습니다**, 그리고 "기기가 통신 범위 안에 있는지 확인하세요." 제목에서 검색을 시작할 수 있습니다. |
+| 네트워크 | **네트워크 기기가 보이지 않습니다**, 그리고 "기기와 같은 네트워크에 연결되어 있는지 확인하세요." 아무것도 발견되지 않았고 **최근 네트워크 기기**가 비어 있을 때만 나옵니다. 그 아래에 **기기 직접 추가…**가 있습니다. |
+| USB | **USB 기기가 감지되지 않습니다**, 그리고 "시리얼 통신을 하려면 USB 데이터 케이블로 기기를 연결하세요." 브라우저에서는 **시리얼 기기가 추가되지 않았습니다**가 나오고 **시리얼 기기 추가…**를 안내합니다. |
 
-### Troubleshooting Bluetooth
+### 블루투스 문제 해결
 
-- **Node not found:** Turn Bluetooth off and back on. On Android 11 and older, also check that system location services are switched on. Those releases do not return scan results without them.
-- **Bluetooth scan couldn't start:** Try again, and toggle Bluetooth off and on if it repeats.
-- **Connection drops:** Move closer to the node; check for interference.
-- **Pairing failed, or pairing did not complete:** Check that the **Nearby devices** permission is granted, then pair again.
-- **Pairing rejected:** Forget the device in Android Bluetooth settings and retry.
-- **Could not establish a stable connection after repeated attempts:** The app stopped retrying after three failed handshakes. A node that keeps failing here is usually crashing on reconnect. Power-cycle the node, then tap it again on the **Connect** tab to start a fresh attempt.
+- **노드를 찾을 수 없음:** 블루투스를 껐다가 다시 켜세요. Android 11 이하에서는 시스템 위치 서비스도 켜져 있는지 확인하세요. 그 버전들은 위치 서비스가 꺼져 있으면 검색 결과를 주지 않습니다.
+- **블루투스 검색을 시작할 수 없음:** 다시 시도하세요. 되풀이되면 블루투스를 껐다가 켜세요.
+- **연결이 끊김:** 노드에 더 가까이 가고, 간섭이 있는지 확인하세요.
+- **페어링 실패, 또는 페어링이 끝나지 않음:** **주변 기기** 권한이 허용되어 있는지 확인한 뒤 다시 페어링하세요.
+- **페어링이 거부됨:** Android 블루투스 설정에서 기기를 삭제하고 다시 시도하세요.
+- **여러 번 시도했지만 안정된 연결을 만들 수 없음:** 앱은 핸드셰이크가 세 번 실패한 뒤 재시도를 멈춥니다. 여기서 계속 실패하는 노드는 대개 다시 연결할 때 충돌하는 것입니다. 노드의 전원을 껐다가 켜고, **연결** 탭에서 다시 눌러 새로 시도하세요.
 
-## USB Serial
+## USB 시리얼
 
-USB connections provide a wired alternative, useful for desktop or when Bluetooth is unavailable.
+USB 연결은 유선 대안입니다. 컴퓨터에서 쓰거나 블루투스를 쓸 수 없을 때 유용합니다.
 
-### Setup
+### 설정
 
-1. Connect your node to your phone with a USB data cable. Charge-only cables carry no data lines, and a node on one never appears in the list.
-2. The app prompts for USB permission. Tap **Allow**.
-3. The connection is established automatically.
+1. USB 데이터 케이블로 노드를 휴대폰에 연결하세요. 충전 전용 케이블에는 데이터 선이 없어서, 그 케이블로 연결한 노드는 목록에 나타나지 않습니다.
+2. 앱이 USB 권한을 요청합니다. **허용**을 누르세요.
+3. 연결이 자동으로 만들어집니다.
 
-> ℹ️ **Note:** USB connections require OTG support on Android devices.
+> ℹ️ **참고:** USB 연결에는 Android 기기의 OTG 지원이 필요합니다.
 
-### Troubleshooting USB
+### USB 문제 해결
 
-- **USB permission denied:** Unplug the node and plug it back in. Android asks again on reconnect.
-- **No node in the list:** Check that the cable carries data rather than only power, and that the phone supports OTG.
+- **USB 권한이 거부됨:** 노드를 뽑았다가 다시 꽂으세요. 다시 연결하면 Android가 다시 묻습니다.
+- **목록에 노드가 없음:** 케이블이 전원만이 아니라 데이터도 전달하는지, 그리고 휴대폰이 OTG를 지원하는지 확인하세요.
 
-## TCP/IP (Network)
+## TCP/IP (네트워크)
 
-Some MT_SW nodes support Wi-Fi/Ethernet connectivity, allowing TCP-based connections over your local network. Get the node onto your network first. Connect to it over Bluetooth or USB, open **Settings → Device configuration → Network**, and under **Wi-Fi Options** turn on **WiFi Enabled** and enter the **SSID** and **Password**. The Network screen appears only for nodes whose hardware supports Wi-Fi or Ethernet. Once the node has an address, come back and connect to it over the network.
+일부 메시 노드는 Wi-Fi나 이더넷을 지원하므로, 로컬 네트워크를 통해 TCP 기반으로 연결할 수 있습니다. 먼저 노드를 네트워크에 연결하세요. 블루투스나 USB로 노드에 연결한 뒤 **설정 → 기기 구성 → 네트워크**를 열고, **Wi-Fi 옵션**에서 **Wi-Fi 사용**을 켜고 **SSID**와 **비밀번호**를 입력하세요. 네트워크 화면은 Wi-Fi나 이더넷을 지원하는 하드웨어의 노드에만 나타납니다. 노드에 주소가 생기면 돌아와서 네트워크로 연결하세요.
 
-### Connecting over the Network
+### 네트워크로 연결
 
-1. Make sure the node is on the same local network as your phone or desktop.
-2. On the **Connect** tab, select **Network** in the transport selector.
-3. Choose the node one of two ways:
-   - **Scan for network devices**: toggle this on to auto-discover nodes that advertise themselves on the local network (mDNS / `_meshtastic._tcp`). Discovered devices appear in the list; tap one to connect.
-   - **Add device manually…**: enter the node's IP address (or hostname) and port (default: `4403`), or a `ws://` or `wss://` URL to reach it over WebSocket (below).
-4. Previously used network addresses are remembered under **Recent Network Devices** for reconnection (touch & hold to remove one).
+1. 노드가 휴대폰이나 컴퓨터와 같은 로컬 네트워크에 있는지 확인하세요.
+2. **연결** 탭에서 전송 방식 선택기의 **네트워크**를 고르세요.
+3. 다음 두 가지 방법 중 하나로 노드를 고르세요.
+   - **네트워크 기기 검색**: 켜면 로컬 네트워크에서 자신을 알리는 노드를 자동으로 찾습니다(mDNS / `_meshtastic._tcp`). 찾은 기기가 목록에 나타나며, 하나를 누르면 연결합니다.
+   - **기기 직접 추가…**: 노드의 IP 주소(또는 호스트 이름)와 포트(기본값: `4403`)를 입력하거나, 아래 설명처럼 WebSocket으로 접속하려면 `ws://` 또는 `wss://` URL을 입력하세요.
+4. 이전에 쓴 네트워크 주소는 **최근 네트워크 기기**에 저장되어 다시 연결할 때 쓰입니다(길게 눌러 삭제).
 
 ### WebSocket
 
-A node whose firmware serves the WebSocket phone API answers at `/api/v1/ws`. Released firmware does not serve it yet. Enter its address as a URL, such as `ws://192.168.1.50` or `wss://meshtastic.local:9443`. The path defaults to `/api/v1/ws`, and the port goes in the URL, so the port field is not used. Nodes use a self-signed certificate that the app doesn't trust, so on Android and desktop connect with `ws://`.
+펌웨어가 WebSocket 휴대폰 API를 제공하는 노드는 `/api/v1/ws`에서 응답합니다. 출시된 펌웨어는 아직 이것을 제공하지 않습니다. 주소는 `ws://192.168.1.50` 또는 `wss://meshtastic.local:9443`처럼 URL로 입력하세요. 경로의 기본값은 `/api/v1/ws`이고, 포트는 URL에 넣으므로 포트 입력란은 쓰지 않습니다. 노드는 앱이 신뢰하지 않는 자체 서명 인증서를 쓰므로, Android와 데스크톱에서는 `ws://`로 연결하세요.
 
-If the node has nothing at `/api/v1/ws`, the app says its firmware doesn't support WebSocket connections yet and to update the firmware or connect over TCP. If it refuses the connection for another reason, or the address has a different path, the app says to check that the path is `/api/v1/ws` and that the node's firmware has the WebSocket API. The app refuses a WebSocket address on port `4403`, the node's TCP API, and one whose scheme doesn't fit the port: `ws://` on `443` or `9443`, the ports firmware serves TLS on. Addresses that differ only in the letter case of the scheme or host, or in a default port (`80` for `ws://`, `443` for `wss://`) are the same device.
+노드의 `/api/v1/ws`에 아무것도 없으면, 앱은 펌웨어가 아직 WebSocket 연결을 지원하지 않는다고 알리고, 펌웨어를 업데이트하거나 TCP로 연결하라고 안내합니다. 다른 이유로 연결을 거부하거나 주소의 경로가 다르면, 앱은 경로가 `/api/v1/ws`인지, 그리고 노드의 펌웨어에 WebSocket API가 있는지 확인하라고 알립니다. 앱은 노드의 TCP API인 포트 `4403`의 WebSocket 주소를 거부하며, 프로토콜이 포트와 맞지 않는 주소도 거부합니다. 예를 들어 펌웨어가 TLS를 제공하는 포트인 `443`이나 `9443`에 `ws://`를 쓰는 경우입니다. 프로토콜이나 호스트의 대소문자만 다르거나, 기본 포트(`ws://`는 `80`, `wss://`는 `443`)만 다른 주소는 같은 기기로 봅니다.
 
-Network discovery uses mDNS, which only works when both your phone and the node are on the same subnet. If the phone is not on Wi-Fi at all, the app warns that a network scan may find nothing. On Android 17 and newer, the app needs the **Local network permission** to reach a node on your own Wi-Fi at all, not only to discover it, so typing the address by hand does not work around a denied permission. Grant it from the card on the Network pane, or from the **Permissions** section of **Settings**. A node on a public address, or one reached over a VPN, needs no permission.
+네트워크 검색은 mDNS를 쓰므로, 휴대폰과 노드가 같은 서브넷에 있을 때만 작동합니다. 휴대폰이 Wi-Fi에 전혀 연결되어 있지 않으면, 앱은 네트워크 검색이 아무것도 찾지 못할 수 있다고 경고합니다. Android 17 이상에서는 내 Wi-Fi의 노드에 접속하려면 검색뿐 아니라 연결에도 **로컬 네트워크 권한**이 필요합니다. 그래서 주소를 손으로 입력해도 거부된 권한을 우회할 수 없습니다. 네트워크 화면의 카드나 **설정**의 **권한** 항목에서 권한을 허용하세요. 공인 주소의 노드나 VPN으로 연결하는 노드에는 권한이 필요하지 않습니다.
 
-### When to Use TCP
+### TCP를 쓸 때
 
-- Node is on the same local network
-- Testing with a simulated node
-- Environments where Bluetooth has interference issues
+- 노드가 같은 로컬 네트워크에 있을 때
+- 시뮬레이션된 노드로 테스트할 때
+- 블루투스에 간섭 문제가 있는 환경에서
 
-### Wi-Fi Provisioning for mPWRD-OS
+### mPWRD-OS를 위한 Wi-Fi 설정
 
-**Settings → Wi-Fi Provisioning for mPWRD-OS** is a separate, narrower tool. It sends Wi-Fi credentials over Bluetooth to **mPWRD-OS** devices only, using their own protocol. It does not configure Wi-Fi on an ordinary MT_SW node. It is available on Android, desktop and web.
+**설정 → mPWRD-OS를 위한 Wi-Fi 설정**은 별도의 더 좁은 도구입니다. Wi-Fi 정보를 블루투스로 **mPWRD-OS** 기기에만 보내며, 자체 프로토콜을 씁니다. 일반 메시 노드의 Wi-Fi는 설정하지 않습니다. Android, 데스크톱, 웹에서 쓸 수 있습니다.
 
-1. Open the screen and wait while the app searches over Bluetooth, then tap your device in the list. Each row shows the device's name and signal strength, and its Bluetooth address where the platform reports one (Android, and desktop on Linux). On macOS, iOS and in the browser the platform hides the address, so choose by name. Tap **Scan again** if the device is not listed. In a browser, **Choose device** opens the browser's own list.
-2. A link that names a device by address shows that address and **Connect** and **Cancel** buttons first. Compare the address with the one on the device, then tap **Connect**. Where the platform does not report addresses, the link can't be used: the screen says so and you choose the device yourself.
-3. Tap **Scan for networks**, then pick a network from **Available networks**, or turn on **Hidden network** and type the name into **Network name (SSID)**.
-4. Enter the **Password** and tap **Apply**.
-When the device joins the network, the screen shows **Device Connected** with its **IP Address** (**IP unavailable** when it didn't report one), and a **Complete Device Setup** card with the default sign-in and an **Open SSH Client** button. Sign in over SSH to change the default username and password.
+1. 화면을 열고 앱이 블루투스로 검색하는 동안 기다린 뒤, 목록에서 기기를 누르세요. 각 줄에는 기기 이름과 신호 세기가 나오며, 플랫폼이 알려 주면 블루투스 주소도 나옵니다(Android, 그리고 Linux 데스크톱). macOS, iOS, 브라우저에서는 플랫폼이 주소를 숨기므로 이름으로 고르세요. 기기가 목록에 없으면 **다시 검색**을 누르세요. 브라우저에서는 **기기 선택**을 누르면 브라우저 자체 목록이 열립니다.
+2. 주소로 기기를 가리키는 링크라면, 먼저 주소와 **연결**, **취소** 버튼이 나옵니다. 주소를 기기에 적힌 것과 비교한 뒤 **연결**을 누르세요. 플랫폼이 주소를 알려 주지 않으면 그 링크는 쓸 수 없습니다. 화면이 이를 알려 주고, 기기는 직접 고르게 됩니다.
+3. **네트워크 검색**을 누른 뒤 **사용 가능한 네트워크**에서 네트워크를 고르거나, **숨겨진 네트워크**를 켜고 **네트워크 이름(SSID)**에 이름을 입력하세요.
+4. **비밀번호**를 입력하고 **적용**을 누르세요.
+기기가 네트워크에 연결되면 화면에 **기기 연결됨**과 그 **IP 주소**가 나옵니다(기기가 알려 주지 않았으면 **IP를 사용할 수 없음**). 그리고 기본 로그인 정보와 **SSH 클라이언트 열기** 버튼이 있는 **기기 설정 완료** 카드가 나타납니다. 기본 사용자 이름과 비밀번호를 바꾸려면 SSH로 로그인하세요.
 
-If the scan reports **No networks found** or fails outright, move the phone closer to the device and scan again. If **Failed to apply Wi-Fi configuration** comes back, check the password and try again.
+스캔이 **네트워크를 찾을 수 없음**을 보고하거나 완전히 실패하면, 휴대폰을 기기에 더 가까이 가져간 뒤 다시 검색하세요. **Wi-Fi 구성 적용 실패**가 나오면 비밀번호를 확인하고 다시 시도하세요.
 
-## After Your First Connection
+## 첫 연결 후
 
-Being connected is not the same as being able to transmit.
+연결되었다고 해서 신호를 보낼 수 있는 것은 아닙니다.
 
-A node leaves the factory with no LoRa region set, and it does not transmit until you set one. The first time you connect such a node, the app opens a guided setup, and the **Connect** tab shows a **Set your region** card that reopens it. The setup opens on an introduction (**Next**, or **Not now** to leave) and takes you through four choices before a summary:
+노드는 공장에서 출하될 때 LoRa 지역이 설정되어 있지 않으며, 지역을 정하기 전까지는 신호를 보내지 않습니다. 이런 노드를 처음 연결하면 앱이 안내 설정을 열고, **연결** 탭에는 설정을 다시 여는 **지역을 설정하세요** 카드가 나타납니다. 설정은 소개 화면(**다음**, 또는 나가려면 **나중에**)으로 시작하고, 요약 전에 네 가지를 고르게 합니다.
 
-1. **Region.** Search the list for the region you are in. The app suggests the one that matches your language and region settings; confirm it or pick another. **Next** stays unavailable until a region is chosen.
-2. **Preset.** The modem preset sets the range and speed of the mesh, and everyone on a mesh uses the same one. **Save** writes the region and the preset together. On firmware older than 2.8 the node restarts after saving, and the setup continues once it reconnects.
-3. **Name.** Enter the names other people see in their node lists and on their maps. On firmware that offers it, the page also has a **Status Message**. **Save** writes the names, and **Skip** moves on without saving. Licensed operators skip this page.
-4. **Nearby meshes.** On a node with the [Mesh Beacon](discovery#mesh-beacon) module, turn on **Listen for beacons** to keep invitations from nearby meshes, then tap **Join** or **Add channel** on one you have heard.
+1. **지역.** 목록에서 내가 있는 지역을 검색하세요. 앱은 언어와 지역 설정에 맞는 지역을 제안합니다. 확인하거나 다른 지역을 고르세요. 지역을 고르기 전까지 **다음**은 비활성화됩니다.
+2. **프리셋.** 모뎀 프리셋은 메시의 통신 거리와 속도를 정하며, 메시의 모든 사람이 같은 프리셋을 씁니다. **저장**을 누르면 지역과 프리셋이 함께 저장됩니다. 2.8보다 오래된 펌웨어에서는 저장 후 노드가 재시작되고, 다시 연결되면 설정이 이어집니다.
+3. **이름.** 다른 사람이 노드 목록과 지도에서 보게 될 이름을 입력하세요. 펌웨어가 지원하면 이 페이지에 **상태 메시지**도 있습니다. **저장**을 누르면 이름이 저장되고, **건너뛰기**를 누르면 저장하지 않고 넘어갑니다. 무선 면허 운용자는 이 페이지를 건너뜁니다.
+4. **주변 메시.** [메시 비콘](discovery#mesh-beacon) 모듈이 있는 노드에서는 **비콘 수신**을 켜서 주변 메시의 초대를 받으세요. 그다음 들은 메시 중 하나에서 **참여** 또는 **채널 추가**를 누르세요.
 
-The setup writes only to the node you are connected to, and only while that connection holds. If you close the setup, the app doesn't open it for that node again on its own. Once the region is set, the card reads **Edit radio settings**. The **Settings** screen has a row for your own node that reads **Set up radio** until the region is set and **Edit radio settings** after.
+설정은 연결된 노드에만 쓰며, 그 연결이 유지되는 동안만 씁니다. 설정 화면을 닫으면 앱은 그 노드에 대해 스스로 다시 열지 않습니다. 지역이 설정되면 카드는 더 이상 나타나지 않습니다. **설정** 화면에는 내 노드의 항목이 있는데, 지역을 설정하기 전에는 **기기 설정**, 설정한 뒤에는 **기기 설정 편집**으로 표시됩니다.
 
-Once the region is set, the tab also warns you if the node is receive-only: a **Transmit is disabled** card, reading "This device can receive but will not send anything over LoRa." Tap it to open the LoRa screen and turn **Transmit Enabled** back on. An unset region already stops the node transmitting, so the app names that first and holds the transmit card back until you have set a region.
+지역을 설정한 뒤에는, 노드가 수신 전용이면 탭이 경고도 합니다. **송신 꺼짐** 카드에는 "이 기기는 수신할 수 있지만 LoRa로 아무것도 보내지 않습니다."라고 적혀 있습니다. 카드를 누르면 LoRa 화면이 열리고, **송신 사용**을 다시 켤 수 있습니다. 지역이 설정되지 않은 것만으로도 노드는 송신을 멈추므로, 앱은 그 문제를 먼저 알리고 지역을 설정할 때까지 송신 카드를 보이지 않게 합니다.
 
-These cards appear only for the node you are connected to when it is not in managed mode and its settings are writable.
+이 카드들은 연결된 노드가 관리 모드가 아니고 설정을 바꿀 수 있을 때에만 나타납니다.
 
-For more information, see [Settings — Radio & User](settings-radio-user#lora-config).
+자세한 내용은 [설정 — 기기 & 사용자](settings-radio-user#lora-config)를 참고하세요.
 
-### Transparent mode
+### 투명 모드
 
-A node in transparent mode is the radio for another program, such as meshtasticd. It passes raw LoRa frames to that program and does nothing else, so messaging, positions, node updates and remote admin do not work from the app.
+투명 모드인 노드는 meshtasticd 같은 다른 프로그램의 무선 기기 역할을 합니다. 이 노드는 원시 LoRa 프레임을 그 프로그램에 넘기고 다른 일은 하지 않습니다. 그래서 앱에서는 메시지, 위치, 노드 업데이트, 원격 관리가 작동하지 않습니다.
 
-When you connect to a node that has transparent mode on, the app shows a notice with two choices:
+투명 모드가 켜진 노드에 연결하면, 앱은 두 가지 선택지가 있는 알림을 보여 줍니다.
 
-- **Turn off** clears transparent mode and leaves every other LoRa setting as it was. This stops any host that is using the node as its radio. The app reports success once the node confirms the setting is off. If the node still reports it on, or does not answer, the notice says so and offers **Retry**.
-- **Leave on** closes the notice. A **Transparent mode is on** card stays on the **Connections** tab for the rest of the connection; tap it to open the notice again. The notice also returns the next time you connect to the node.
+- **끄기**는 투명 모드를 해제하고, 다른 LoRa 설정은 그대로 둡니다. 이렇게 하면 노드를 무선 기기로 쓰던 모든 호스트가 멈춥니다. 노드가 설정이 꺼졌다고 확인하면 앱이 성공을 알립니다. 노드가 여전히 켜져 있다고 하거나 응답하지 않으면, 알림에 그렇게 나오고 **다시 시도**가 표시됩니다.
+- **켜 둠**은 알림을 닫습니다. **투명 모드가 켜져 있음** 카드가 연결이 유지되는 동안 **연결** 탭에 남으며, 누르면 알림이 다시 열립니다. 알림은 이 노드에 다음에 연결할 때도 다시 나타납니다.
 
-While transparent mode is on, the message composer is replaced by a line saying that sending is off, and a resend or a reaction is refused with the same reason. A reply typed into a message notification is refused too, and a notification says why.
+투명 모드가 켜져 있는 동안에는 메시지 입력창이 송신이 꺼져 있다는 한 줄로 바뀌고, 다시 보내기나 반응도 같은 이유로 거부됩니다. 메시지 알림에 입력한 답장도 거부되며, 알림에 그 이유가 나옵니다.
 
-You can also change the setting on **Settings → LoRa**, on the **Advanced** card, for the node you are connected to. Turning it off there is confirmed the same way: the notice reads the setting back and reports the result. Turning it on is confirmed too: the save finishes once the node reports transparent mode on. Firmware that does not support transparent mode ignores the setting, and the save then says so.
+**설정 → LoRa**의 **고급** 카드에서도, 연결된 노드에 대해 이 설정을 바꿀 수 있습니다. 여기서 끄면 같은 방식으로 확인합니다. 알림이 설정을 다시 읽어 결과를 알립니다. 켜는 경우도 확인합니다. 노드가 투명 모드가 켜졌다고 알릴 때 저장이 끝납니다. 투명 모드를 지원하지 않는 펌웨어는 이 설정을 무시하고, 그러면 저장 결과에 그 사실이 나옵니다.
 
-## Live Update
+## 적응형 알림
 
-On Android 16 and newer, the **Connect** tab has a **Live Update** row while you are connected. It puts one thing you choose in the status bar and in the MT_SW notification in the notification shade; nothing changes inside the app:
+Android 16 이상에서는 **설정**의 정보 섹션 바로 위(앱의 알림 관리 옆)에 **적응형 알림** 항목이 있습니다. 고른 한 가지를 상태 표시줄과 서비스 알림에 보여 줍니다.
 
-- **Mesh status:** the connection, how many nodes are online, your unread messages and your node's battery. The status bar shows the nodes online, such as `5/12`.
-- **Track a node:** one node's battery, signal, when it was last heard, its hops and its distance from your node. The status bar shows its battery, or how long ago it was heard when it reports no battery. Pick the node from a list with favorites first, then the most recently heard, or search it by name.
+- **메시 상태:** 노드에 관한 모든 것입니다. 연결, 온라인 노드 수, 읽지 않은 메시지, 배터리, 가동 시간, 채널 부하와 송신 시간, 트래픽(보낸 것, 받은 것, 잘못된 것, 중복, 중계한 것), 잡음 수준, 하드웨어 부하인 프로세서(CPU), RAM, 플래시, PSRAM, Wi-Fi 신호 세기(노드가 알려 주는 것 전부)입니다. 상태 표시줄에는 `5/12`처럼 온라인 노드 수가 나옵니다.
+- **노드 추적:** 고른 노드의 배터리, 신호, 역할, 채널 부하와 송신 시간, 트래픽, 프로세서와 메모리 부하(그 노드가 마지막으로 보낸 값), 마지막으로 들은 시각, 홉 수, 내 노드로부터의 거리입니다. 상태 표시줄에는 배터리가 나오고, 배터리 정보가 없으면 마지막으로 들은 뒤 지난 시간이 나옵니다. 노드는 목록에서 고릅니다. 즐겨찾기가 먼저 나오고, 그다음 가장 최근에 들은 노드 순서입니다. 또는 이름으로 검색할 수 있습니다.
 
-Tap the row to start one or switch to the other. Only one runs at a time, and it is off until you start it. On a node's details, **Track in Live Update** starts tracking that node directly.
+항목을 누르면 시작하거나, 다른 것으로 바꾸거나, 멈출 수 있습니다. 한 번에 하나만 실행되며, 시작하기 전까지는 꺼져 있습니다. 노드의 상세 화면에서 **적응형 알림으로 추적**을 누르면 그 노드를 바로 추적합니다.
 
-While one runs, the row says what it shows and has a **Stop** button, and the notification itself has a **Stop Live Update** action. Either ends it and leaves the radio connected; the notification goes back to its usual connection state and mesh statistics.
+실행 중에는 항목에 무엇을 보여 주는지 적혀 있고 **중지** 버튼이 있습니다. 서비스 알림에도 **적응형 알림 중지** 동작이 있습니다. 둘 중 무엇을 누르든 적응형 알림이 끝나고 기기 연결은 유지됩니다. 알림은 평소의 연결 상태와 메시 통계로 돌아갑니다.
 
-A dropped link keeps it running and shows the connection state until the node is back. Disconnecting, switching nodes, or deleting or ignoring the tracked node stops it. If the row says Live Updates are turned off for MT_SW, Android shows it as an ordinary notification until you allow them in system settings.
+연결이 끊겨도 적응형 알림은 계속 실행되며, 노드가 돌아올 때까지 연결 상태를 보여 줍니다. 연결을 끊거나, 노드를 바꾸거나, 추적하는 노드를 삭제하거나 무시하면 멈춥니다. 항목에 앱의 적응형 알림이 꺼져 있다고 나오면, Android는 시스템 설정에서 허용하기 전까지 이것을 일반 알림으로 보여 줍니다.
 
-## Reconnection Behavior
+## 다시 연결하는 방식
 
-The app reconnects to the last selected node on startup. You can switch transports from the **Connect** tab at any time.
+앱은 시작할 때 마지막으로 고른 노드에 다시 연결합니다. 언제든지 **연결** 탭에서 전송 방식을 바꿀 수 있습니다.
 
-A node serves one WebSocket connection at a time. When another app takes it ("Another app took this radio's WebSocket connection"), or the node closes it over a message that was too large, the app does not reconnect on its own, even when the network comes back. Connect again from the **Connect** tab to take it back.
+노드는 한 번에 WebSocket 연결을 하나만 유지합니다. 다른 앱이 연결을 가져가면("다른 앱이 이 기기의 WebSocket 연결을 가져갔습니다"), 또는 노드가 너무 큰 메시지 때문에 연결을 닫으면, 네트워크가 돌아와도 앱은 스스로 다시 연결하지 않습니다. 다시 가져오려면 **연결** 탭에서 연결하세요.
 
-To disconnect, tap the disconnect button on the **Connect** tab:
+연결을 끊으려면 **연결** 탭의 연결 끊기 버튼을 누르세요.
 
-![Disconnect from the node](../../assets/screenshots/connections_disconnect.png)
+![노드 연결 끊기](../../assets/screenshots/connections_disconnect.png)
 
-## Quick Settings Tile
+## 빠른 설정 타일
 
-On Android you can add a **MT_SW** tile to Quick Settings: pull down the notification shade, tap the edit (pencil) button, and drag the tile into place.
+Android에서는 빠른 설정에 **MT_SW_APP** 타일을 추가할 수 있습니다. 알림 창을 내리고, 편집(연필) 버튼을 누른 뒤, 타일을 원하는 자리로 끌어다 놓으세요.
 
-- **Connected** - the tile is on and shows your node's short name. Tap it to disconnect, the same as the disconnect button on the **Connect** tab.
-- **Connecting** - the tile is on and reads "Connecting". Tap it to cancel.
-- **Disconnected** or **Device sleeping** - the tile is off. Tap it to reconnect to the node you last selected.
-- **No device selected** - tap the tile to open the **Connect** tab and pick a node.
+- **연결됨** - 타일이 켜져 있고 노드의 짧은 이름이 나옵니다. 누르면 연결을 끊습니다. **연결** 탭의 연결 끊기 버튼과 같습니다.
+- **연결 중** - 타일이 켜져 있고 "연결 중"이라고 나옵니다. 누르면 취소합니다.
+- **연결 끊김** 또는 **기기 절전 중** - 타일이 꺼져 있습니다. 누르면 마지막으로 고른 노드에 다시 연결합니다.
+- **선택된 기기 없음** - 타일을 누르면 **연결** 탭이 열리고, 노드를 고를 수 있습니다.
 
-Disconnecting forgets the selected node, so after a disconnect the tile opens the **Connect** tab. If Android does not let the app reconnect in the background, the tile opens the app instead and the connection starts from there. On a locked phone the tile asks you to unlock first.
+연결을 끊으면 고른 노드를 잊으므로, 연결을 끊은 뒤에는 타일이 **연결** 탭을 엽니다. Android가 앱이 백그라운드에서 다시 연결하는 것을 허용하지 않으면, 타일은 대신 앱을 열고 거기서부터 연결이 시작됩니다. 휴대폰이 잠겨 있으면 타일은 먼저 잠금을 풀라고 요청합니다.
 
-## Desktop Connections
+## 데스크톱 연결
 
-On Desktop (Linux/macOS/Windows), the app supports:
+데스크톱(Linux/macOS/Windows)에서 앱은 다음을 지원합니다.
+- **블루투스 (BLE)** — Kable 라이브러리를 통해 사용하며, macOS, Linux, Windows에서 작동합니다
+- **USB 시리얼** — 기본 유선 연결 방식입니다
+- **TCP/IP** — 네트워크로 연결된 노드용이며, `ws://` URL을 쓰는 [WebSocket](#websocket)도 됩니다
 
-- **Bluetooth (BLE)** — via the Kable library; works on macOS, Linux, and Windows
-- **USB Serial** — primary wired connection method
-- **TCP/IP** — for network-connected nodes, or [WebSocket](#websocket) with a `ws://` URL
+플랫폼별 세부 사항과 키보드 단축키는 [데스크톱 앱](desktop)을 보세요.
 
-See [Desktop App](desktop) for platform-specific details and keyboard shortcuts.
+## 웹 연결
 
-## Web Connections
+웹 앱은 브라우저 자체의 블루투스와 시리얼 API를 통해 기기에 접근하고, 네트워크에서는 [WebSocket](#websocket)으로 접근합니다. 그래서 제공되는 기능은 브라우저에 따라 다릅니다.
 
-The web app reaches a radio through the browser's own Bluetooth and serial APIs, and over [WebSocket](#websocket) on the network, so what it offers depends on the browser:
+| 전송 방식 | 작동하는 곳 |
+|---|---|
+| 블루투스 | Windows, macOS, ChromeOS, Android의 Chrome, Edge, Opera. Linux의 Chrome에는 `chrome://flags/#enable-experimental-web-platform-features`가 필요합니다. |
+| USB 시리얼 | 컴퓨터의 Chrome, Edge, Opera. |
+| 네트워크 | 모든 브라우저에서, WebSocket 휴대폰 API를 제공하는 노드에 대해 작동합니다. 브라우저는 포트 `4403`의 TCP 연결을 열 수 없습니다. |
 
-| Transport  | Works in                                                                                                                                                                           |
-| ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 블루투스       | Chrome, Edge and Opera on Windows, macOS, ChromeOS and Android. Chrome on Linux needs `chrome://flags/#enable-experimental-web-platform-features`. |
-| USB serial | Chrome, Edge and Opera on a computer.                                                                                                                              |
-| 네트워크       | Every browser, to a node that serves the WebSocket phone API. A browser cannot open the TCP connection on port `4403`.                             |
+선택기에는 이 브라우저가 가진 전송 방식만 나타나며, 카드가 없는 것이 무엇인지와 어떤 브라우저가 그것을 지원하는지 알려 줍니다. Firefox와 Safari에는 블루투스도 시리얼도 없으므로 **네트워크**만 제공합니다.
 
-The selector shows only the transports this browser has, and a card names what is missing and which browsers have it. Firefox and Safari have neither Bluetooth nor serial, so they offer only **Network**.
+- **블루투스:** **블루투스 기기 검색**을 누르면 브라우저의 기기 선택 창이 열립니다. 거기서 노드를 고르는 것이 곧 선택이며, 앱은 바로 연결합니다. 페어링이 필요한 노드는 시스템이 PIN을 묻습니다. 노드 화면의 PIN이나 고정 PIN을 입력하세요.
+- **USB 시리얼:** 브라우저는 이 사이트에 허용한 포트만 보여 주므로, 연결된 노드가 저절로 나타나지 않습니다. **시리얼 기기 추가…**를 누르면, 메시 노드가 쓰는 USB 시리얼 칩과 보드로 걸러진 브라우저의 포트 선택 창이 열리고, 고른 포트에 연결합니다. **모든 시리얼 포트 표시…**를 누르면 걸러지지 않은 목록이 열립니다. 알려진 보드는 RAK4631처럼 이름으로, 그 밖의 포트는 칩이나 USB ID로 나옵니다.
+- **네트워크:** **기기 직접 추가…**에서 `ws://` 또는 `wss://` URL이나 호스트만 입력할 수 있습니다. 펌웨어가 TLS를 제공하는 포트인 `443`이나 `9443`의 호스트는 `wss://`로, 포트 `80`의 호스트는 `ws://`로 연결합니다. 그 밖의 포트에서는 페이지를 `https://`로 열었으면 `wss://`를, 그렇지 않으면 `ws://`를 씁니다. meshtasticd에서는 포트 `9443`을 쓰세요. 기본 `HTTPPort`는 `HTTPBindAll`을 설정하지 않으면 노드 자체에서만 듣습니다. IPv6 주소는 `[fd00::1]`처럼 대괄호로 묶습니다. 브라우저에서는 네트워크 검색을 할 수 없습니다. `wss://` 주소는 먼저 노드의 인증서를 받아들여야 합니다. 탭에서 `https://`와 노드의 주소 및 포트, 예를 들면 `https://192.168.1.50:9443`을 열고 경고를 받아들이세요. `https://`로 연 페이지가 노드에 처음 접근할 때 Chrome은 로컬 네트워크 접근을 허용할지 묻습니다. 일부 브라우저는 그런 페이지에서 `ws://` 주소를 막으므로, 그때는 `wss://`를 쓰세요. 브라우저는 WebSocket이 왜 실패했는지 페이지에 알려 주지 않으므로, 앱의 메시지는 시도한 주소에 대해 확인할 것들을 나열합니다.
 
-- **Bluetooth:** **Scan for Bluetooth devices** opens the browser's device chooser. Picking a node there is the selection, and the app connects at once. A node that needs pairing makes the system ask for its PIN, the one on the node's screen or its fixed PIN.
-- **USB serial:** the browser lists only the ports you have allowed this site to use, so a plugged-in node does not appear on its own. **Add serial device…** opens the browser's port chooser, filtered to the USB serial chips and boards MT_SW nodes use, and connects to the port you pick. **Show all serial ports…** opens it unfiltered. A known board shows by name, such as RAK4631, and other ports by their chip or USB ID.
-- **Network:** **Add device manually…** takes a `ws://` or `wss://` URL, or a bare host. A bare host on port `443` or `9443`, the ports firmware serves TLS on, connects with `wss://`, and on port `80` with `ws://`; on any other port it uses `wss://` when the page itself was opened over `https://` and `ws://` otherwise. On meshtasticd use port `9443`: its plain `HTTPPort` listens only on the node itself unless `HTTPBindAll` is set. An IPv6 address goes in brackets, such as `[fd00::1]`. There is no network scan in a browser. A `wss://` address needs the node's certificate accepted first: open `https://` and the node's address and port in a tab, such as `https://192.168.1.50:9443`, and accept the warning. Chrome asks to allow local network access the first time a page opened over `https://` reaches a node; some browsers block a `ws://` address from such a page, so use `wss://` there. A browser does not tell the page why a WebSocket failed, so the app's message lists what to check for the address it tried.
+## 관련 주제
 
-## Related Topics
-
-- [Getting Started](onboarding) — first-launch setup and permissions
-- [Settings — Radio & User](settings-radio-user) — Bluetooth, region, and network configuration
-- [Messages & Channels](messages-and-channels) — send your first message once the node is connected
-- [Nodes](nodes) — see who else is on your mesh
-- [Desktop App](desktop) — desktop-specific connection details
-- [Supported devices](https://meshtastic.org/docs/hardware/devices) — full list of compatible nodes on meshtastic.org
+- [시작하기](onboarding) — 처음 실행할 때의 설정과 권한
+- [설정 — 기기 & 사용자](settings-radio-user) — 블루투스, 지역, 네트워크 구성
+- [메시지 & 채널](messages-and-channels) — 노드가 연결되면 첫 메시지 보내기
+- [노드](nodes) — 메시에 누가 있는지 보기
+- [데스크톱 앱](desktop) — 데스크톱 전용 연결 세부 사항
+- [지원되는 기기](https://meshtastic.org/docs/hardware/devices) — meshtastic.org에 있는 호환 노드 전체 목록

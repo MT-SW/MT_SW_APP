@@ -1,6 +1,6 @@
 ---
-title: Help & In-App Docs
-parent: User Guide
+title: 도움말 및 앱 내 문서
+parent: 사용자 가이드
 nav_order: 21
 last_updated: 2026-10-21
 description: Browse this documentation inside the app, search it, and ask Chirpy — the on-device AI assistant — questions about MT_SW.
@@ -11,41 +11,41 @@ aliases:
   - assistant
 ---
 
-# Help & In-App Docs
+# 도움말 및 앱 내 문서
 
-This same user documentation ships **inside the app**, so you can read it offline without leaving MT_SW. Open it from **Settings → Help & Documentation**.
+이 사용자 문서는 **앱 안에** 함께 들어 있으므로, MT_SW를 떠나지 않고 오프라인에서도 읽을 수 있습니다. **설정 → 도움말 및 문서**에서 열 수 있습니다.
 
-## Browsing
+## 둘러보기
 
-The docs browser lists every user-guide page. Tap a page to read it; images and cross-links work as they do here.
+문서 보기에는 모든 사용자 가이드 페이지가 나열됩니다. 페이지를 누르면 읽을 수 있으며, 이미지와 교차 링크도 여기서처럼 작동합니다.
 
-![In-app documentation browser table of contents](../../assets/screenshots/docs-browser_toc.png)
+![앱 안 문서 보기의 목차](../../assets/screenshots/docs-browser_toc.png)
 
-### Search
+### 검색
 
-Tap the search field at the top of the docs browser to open a full-screen search view. Type to filter pages by title and keywords — results update as you type, under the same field. The back arrow, or the keyboard's search action, closes the view. The field hides while you scroll down the page list and comes back when you scroll up.
+문서 보기 맨 위의 검색 칸을 누르면 전체 화면 검색 화면이 열립니다. 입력하면 페이지 제목과 키워드로 페이지가 걸러지며, 결과는 입력하는 동안 같은 칸 아래에서 바뀝니다. 뒤로 화살표나 키보드의 검색 키를 누르면 검색 화면이 닫힙니다. 페이지 목록을 아래로 스크롤하면 검색 칸이 숨겨지고, 위로 스크롤하면 다시 나타납니다.
 
-![Searching the in-app documentation](../../assets/screenshots/docs-browser_search.png)
+![앱 안 문서 검색](../../assets/screenshots/docs-browser_search.png)
 
-A page open in the browser:
+문서 보기에서 연 페이지:
 
-![A documentation page rendered in the app](../../assets/screenshots/docs-browser_page.png)
+![앱 안에서 표시된 문서 페이지](../../assets/screenshots/docs-browser_page.png)
 
-### Pages in your language
+### 내 언어로 된 페이지
 
-With the app set to a language other than English, a page that has a community translation opens in that language, labeled **Community translated** under its title. On the Google-flavor Android build, a page with no community translation opens in English and is then machine-translated on the phone, labeled **Auto-translated**. FOSS and desktop builds show such a page in English.
+앱 언어를 영어가 아닌 다른 언어로 설정하면, 커뮤니티 번역이 있는 페이지는 그 언어로 열리며, 제목 아래에 **커뮤니티 번역**이라고 표시됩니다. Google 버전 Android 빌드에서는 커뮤니티 번역이 없는 페이지가 영어로 열린 뒤 휴대폰에서 기계 번역되며, **자동 번역**이라고 표시됩니다. FOSS와 데스크톱 빌드에서는 이런 페이지가 영어로 표시됩니다.
 
-## Chirpy — the AI Assistant
+## Chirpy — AI 도우미
 
-**Chirpy** answers plain-language questions about MT_SW using this bundled documentation as its source. Tap the Chirpy button in the docs browser, type a question, and it replies with an answer and links to the relevant pages.
+**Chirpy**는 이 내장 문서를 근거로 MT_SW에 대한 질문에 쉬운 말로 답합니다. 문서 보기의 Chirpy 버튼을 누르고 질문을 입력하면, 답변과 관련 페이지 링크를 보여 줍니다.
 
-![Chirpy AI assistant answering a question with page links](../../assets/screenshots/docs-browser_chirpy.png)
+![페이지 링크와 함께 답하는 Chirpy AI 도우미](../../assets/screenshots/docs-browser_chirpy.png)
 
-Chirpy is Google-flavor Android only. On FOSS and desktop builds the assistant button does not appear at all — the same is true on a phone whose hardware cannot run the on-device model. Browsing and the docs browser's own search work normally on every platform.
+Chirpy는 Google 버전 Android에서만 작동합니다. FOSS와 데스크톱 빌드에서는 도우미 버튼이 아예 나타나지 않으며, 기기 하드웨어가 기기 안의 모델을 실행할 수 없는 휴대폰에서도 마찬가지입니다. 둘러보기와 문서 보기 자체의 검색은 모든 플랫폼에서 정상적으로 작동합니다.
 
-> 🔒 **Privacy:** On supported phones running the Google-flavor build, Chirpy runs **on-device** using Gemini Nano — your questions never leave your phone. A small model downloads on first use.
+> 🔒 **개인정보:** Google 버전 빌드를 지원하는 휴대폰에서 Chirpy는 Gemini Nano를 사용해 **기기 안에서** 실행됩니다. 질문은 휴대폰을 떠나지 않습니다. 작은 모델은 처음 사용할 때 내려받습니다.
 
-## Related Topics
+## 관련 주제
 
-- [Translate the App](translate) — how these pages get localized into other languages
-- [App Functions](app-functions) — the separate system-AI integration (distinct from Chirpy)
+- [앱 번역하기](translate) — 이 페이지들이 다른 언어로 번역되는 방법
+- [앱 기능](app-functions) — 시스템 AI와의 별도 연동(Chirpy와는 다릅니다)

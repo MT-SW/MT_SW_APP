@@ -1,294 +1,270 @@
 ---
-title: Settings — Radio & User
-parent: User Guide
+title: 설정 — 기기 & 사용자
+parent: 사용자 가이드
 nav_order: 7
 last_updated: 2026-12-18
 description: Configure your node hardware, LoRa presets, user profile, position sharing, power management, and security.
 aliases:
-  - 설정
+  - settings
   - radio-config
   - user-config
   - lora
 ---
 
-# Settings — Radio & User
+# 설정 — 기기 & 사용자
 
-Configure your node's user identity, region and LoRa parameters, position and power behavior, network and Bluetooth connectivity, and security settings.
+노드의 사용자 정보, 지역과 LoRa 매개변수, 위치와 전원 동작, 네트워크와 블루투스 연결, 보안 설정을 구성합니다.
 
-## How these screens work
+## 이 화면들의 작동 방식
 
-Everything here is on the **Settings** screen. **User**, **LoRa**, **Channels** and **Security** are
-listed there directly, under **Configuration**. **Device**, **Position**, **Power**, **Network**,
-**Display** and **Bluetooth** are one level down, under **Settings → Device configuration**.
-**Network** appears only on nodes with Wi-Fi or Ethernet, and **Bluetooth** only on nodes with Bluetooth.
+이 모든 항목은 **설정** 화면에 있습니다. **사용자**, **LoRa**, **채널**, **보안**은 **구성** 아래에서 바로 보입니다. **기기**, **위치**, **전원**, **네트워크**, **화면**, **블루투스**는 한 단계 아래의 **설정 → 기기 설정**에 있습니다. **네트워크**는 Wi-Fi나 이더넷이 있는 노드에만 나타나고, **블루투스**는 블루투스가 있는 노드에만 나타납니다.
 
-The **Search settings** field at the top of the **Settings** screen finds a setting by its name, its
-description, or a related term such as _ttl_ for **Hop Limit**. Choosing a result opens the screen
-that holds the setting, scrolls to it, and highlights it for a moment. While you administer a
-remote node, the results leave out this phone's own app settings.
+**설정 검색** 칸은 **설정** 화면 맨 위에 있으며, 설정의 이름, 설명, 또는 **Hop Limit**(홉 한도)에 대한 *ttl* 같은 관련 용어로 설정을 찾습니다. 결과를 고르면 그 설정이 들어 있는 화면이 열리고, 해당 설정으로 스크롤되어 잠시 강조 표시됩니다. 원격 노드를 관리하는 동안에는 검색 결과에서 이 휴대폰의 앱 설정은 빠집니다.
 
-With no node connected, the screens still open and show the settings last read from your own node,
-under the line _Connect to a radio to change these settings._ The controls stay disabled until a
-node connects.
+연결된 노드가 없어도 화면은 열리며, *기기에 연결해야 이 설정을 바꿀 수 있습니다.* 줄 아래에 마지막으로 내 노드에서 읽은 설정을 보여 줍니다. 노드가 연결되기 전까지 조작 항목은 비활성 상태로 남습니다.
 
-Settings use standard preference controls — dropdowns, toggles, and sliders:
+설정은 표준 설정 조작 기능인 드롭다운, 토글, 슬라이더를 사용합니다:
 
-| Control  | Screenshot                                                                                                  |
-| -------- | ----------------------------------------------------------------------------------------------------------- |
-| Dropdown | ![A dropdown setting, expanded to show its list of options](../../assets/screenshots/settings_dropdown.png) |
-| Toggle   | ![A toggle setting in the on position](../../assets/screenshots/settings_switch.png)                        |
-| Slider   | ![A slider setting with its current numeric value shown](../../assets/screenshots/settings_slider.png)      |
+| 조작 기능 | 스크린샷 |
+|---------|------------|
+| 드롭다운 | ![옵션 목록이 펼쳐진 드롭다운 설정](../../assets/screenshots/settings_dropdown.png) |
+| 토글 | ![켜진 위치에 있는 토글 설정](../../assets/screenshots/settings_switch.png) |
+| 슬라이더 | ![현재 숫자 값이 표시된 슬라이더 설정](../../assets/screenshots/settings_slider.png) |
 
-## User Settings
+## 사용자 설정
 
-### User Profile
+### 사용자 프로필
 
-On **Settings → User**. The screen also shows the read-only **Node ID** and **Hardware model**.
+**설정 → 사용자**에 있습니다. 이 화면에는 읽기 전용인 **노드 ID**와 **하드웨어 모델**도 표시됩니다.
 
-| Setting                                         | 설명                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              | 기본값                 |
-| ----------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------- |
-| Licensed amateur radio (Ham) | Turn on if you hold an amateur radio license. Turning it on is staged behind a confirmation dialog, because licensed mode removes the channel encryption keys and sends all traffic as plaintext. On firmware that signs packets, the summary adds that a signed NodeInfo ties your call sign to your node key without proving you hold the license, and that signing detects changes but does not make traffic private or stop replay. On your own node it then relabels **Long Name** as **Call sign** (up to 7 characters) and adds a separate, optional **Long Name** that is appended to the call sign. Over remote admin the field stays **Long Name** | Off                 |
-| 긴 이름                                            | The name your node broadcasts. Up to 24 bytes on firmware 2.8 or newer, and 39 on older firmware. To rename another node only on this device, see [Display names](nodes#display-names)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          | Set by the firmware |
-| 짧은 이름                                           | Up to four characters                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           | Set by the firmware |
-| Status Message                                  | A short, public free-text status other nodes display alongside your node, up to 80 bytes, cleared with the **✕** in the field. The node broadcasts it to the mesh when you change it and again every 12 hours. Needs firmware 2.7.20 or newer, and is absent otherwise                                                                                                                                                                                                                                                                                                                                                                                                          | Empty               |
-| 메시지 제한                                          | Marks the node as unmonitored or infrastructure, one nobody should try to message. This app shows it with an icon in the node list. Firmware 2.6.9 or newer is needed to change it                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              | Off                 |
+| 설정 | 설명 | 기본값 |
+|---------|-------------|---------|
+| 면허를 가진 아마추어 무선 (햄) | 아마추어 무선 면허를 가지고 있다면 켜세요. 켜는 작업은 확인 대화상자 뒤에 놓입니다. 면허 모드는 채널 암호화 키를 제거하고 모든 트래픽을 평문으로 보내기 때문입니다. 패킷에 서명하는 펌웨어에서는 요약에 다음이 추가로 표시됩니다: 서명된 NodeInfo는 호출부호를 노드 키에 연결하지만 면허를 가지고 있음을 증명하지는 않으며, 서명은 변조를 탐지할 뿐 트래픽을 비공개로 만들거나 재전송을 막지는 않습니다. 내 노드에서는 그다음 **Long Name**(긴 이름)의 이름이 **호출부호**(최대 7자)로 바뀌고, 호출부호 뒤에 덧붙는 별도의 선택 항목 **Long Name**이 추가됩니다. 원격 관리에서는 이 칸이 계속 **Long Name**으로 남습니다 | 끔 |
+| Long Name | 노드가 방송하는 이름. 펌웨어 2.8 이상에서는 최대 24바이트, 그 이전 펌웨어에서는 39바이트입니다. 이 기기에서만 다른 노드의 이름을 바꾸려면 [표시 이름](nodes#display-names)을 보세요 | 펌웨어가 설정 |
+| Short Name | 최대 네 글자 | 펌웨어가 설정 |
+| 상태 메시지 | 다른 노드가 내 노드 옆에 표시하는 짧은 공개 자유 텍스트 상태. 최대 80바이트이며, 칸의 **✕**로 지웁니다. 바꿀 때 노드가 메시에 방송하고, 그 뒤 12시간마다 다시 방송합니다. 펌웨어 2.7.20 이상이 필요하며, 그 이전에는 나타나지 않습니다 | 비어 있음 |
+| 메시지 수신 불가 | 노드를 감시되지 않는 장비나 인프라로 표시합니다. 아무도 메시지를 보내려고 하지 말아야 할 노드입니다. 이 앱은 노드 목록에 아이콘으로 표시합니다. 바꾸려면 펌웨어 2.6.9 이상이 필요합니다 | 끔 |
 
-### Applying changes
+### 변경 사항 적용
 
-The footer appears as soon as you change something. **Discard** throws the change away, and the other button writes it to the node: it reads **Save & restart** on the screens the firmware applies with a reboot — Position, Network, Bluetooth, Security, and most module screens — and **Save** everywhere else.
+무엇이든 바꾸는 순간 하단 바가 나타납니다. **취소**는 변경을 버리고, 다른 버튼은 변경을 노드에 씁니다. 펌웨어가 재부팅으로 적용하는 화면(위치, 네트워크, 블루투스, 보안, 그리고 대부분의 모듈 화면)에서는 **저장 및 재시작**이라고 표시되고, 그 밖의 모든 곳에서는 **저장**이라고 표시됩니다.
 
-The status message is saved with the same **Save**, but it never reboots the node — and, like the
-rest of this screen, it can be edited on a remote node you administer. For your own node there is a
-shortcut while it is connected: touch & hold your node in the [node list](nodes.md) and choose
-**Update status**. Older firmware and a disconnected node have no shortcut — the field itself is
-still the way in.
+상태 메시지는 같은 **저장**으로 저장되지만, 노드를 재부팅하지는 않습니다. 또 이 화면의 나머지와 마찬가지로, 여러분이 관리하는 원격 노드에서도 편집할 수 있습니다. 내 노드가 연결되어 있을 때는 바로 가기가 있습니다. [노드 목록](nodes.md)에서 내 노드를 길게 누르고 **상태 업데이트**를 고르세요. 이전 펌웨어와 연결되지 않은 노드에는 바로 가기가 없으며, 이때는 이 칸 자체가 여전히 입구입니다.
 
-## 장치 설정
+## 기기 설정
 
-On **Settings → Device configuration → Device**. These settings set the node's role on the mesh and its local hardware behavior.
+**설정 → 기기 설정 → 기기**에 있습니다. 이 설정은 메시에서 노드의 역할과 로컬 하드웨어 동작을 정합니다.
 
-| Setting                   | 설명                                                                                                                                                                                                                                                                                                                                                                                                                                               | 기본값                                  |
-| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------ |
-| Button GPIO / Buzzer GPIO | Advanced: which pins the user button and the PWM buzzer are wired to                                                                                                                                                                                                                                                                                                                                                             | 0 (board default) |
-| Device Role               | Node behavior: **Client**, **Client Mute**, **Client Hidden**, **Client Base**, **Router**, **Router Late**, **Tracker**, **Sensor**, **TAK**, **TAK Tracker**, or **Lost and Found**. The description of the selected role appears under the field. Choosing **Router** or **Router Late** opens a dialog where you confirm you have read the device-role guidance before **Accept** is enabled | Client                               |
-| Disable LED Heartbeat     | Controls the blinking status LED. Despite the label, the switch is on while the LED blinks                                                                                                                                                                                                                                                                                                                                       | On (LED blinks)   |
-| Double Tap as Button      | Treat a double tap on a supported accelerometer as a button press                                                                                                                                                                                                                                                                                                                                                                                | Off                                  |
-| 노드 정보 발송 주기               | How often the node re-announces itself. A dropdown of fixed intervals: **Unset**, then 3 to 72 hours                                                                                                                                                                                                                                                                                                             | 3 hours                              |
-| 중계 모드                     | Which packets the node relays: **All**, **All Skip Decoding**, **Local Only**, **Known Only**, **None**, or **Core Portnums Only**. The description of the selected mode appears under the field. **None** isn't allowed with the Router roles                                                                                                                                                   | All                                  |
-| Time Zone                 | POSIX time-zone string for dates on the node's screen and in its log. **Use this device's time zone** fills it from the phone or computer running the app, and the **✕** clears it                                                                                                                                                                                                                                               | Empty                                |
-| Triple Click Ad Hoc Ping  | Send a position on the primary channel when the user button is triple-clicked                                                                                                                                                                                                                                                                                                                                                                    | On                                   |
+| 설정 | 설명 | 기본값 |
+|---------|-------------|---------|
+| 버튼 GPIO / 부저 GPIO | 고급: 사용자 버튼과 PWM 부저가 연결된 핀 | 0 (보드 기본값) |
+| 기기 역할 | 노드의 동작: **클라이언트**, **클라이언트 음소거**, **클라이언트 숨김**, **클라이언트 기지국**, **라우터**, **라우터 (지연)**, **트래커**, **센서**, **TAK**, **TAK 트래커**, 또는 **분실물 찾기**. 선택한 역할의 설명이 칸 아래에 나타납니다. **라우터** 또는 **라우터 (지연)**을 고르면 대화상자가 열리며, 기기 역할 안내를 읽었다는 것을 확인해야 **수락**이 활성화됩니다 | 클라이언트 |
+| LED 하트비트 끄기 | 깜박이는 상태 LED를 조절합니다. 이름과 달리 스위치가 켜져 있을 때 LED가 깜박입니다 | 켜짐 (LED 깜박임) |
+| 두 번 탭을 버튼으로 사용 | 지원되는 가속도계에서 두 번 탭하면 버튼을 누른 것으로 처리합니다 | 끔 |
+| 노드 정보 방송 간격 | 노드가 자신을 다시 알리는 주기. 고정된 간격의 드롭다운이며, **설정 안 함**, 그다음 3에서 72시간까지 있습니다 | 3시간 |
+| 재방송 모드 | 노드가 중계하는 패킷: **모두**, **모두 (디코딩 건너뜀)**, **로컬만**, **알려진 노드만**, **없음**, 또는 **핵심 포트넘만**. 선택한 모드의 설명이 칸 아래에 나타납니다. 라우터 역할에서는 **없음**을 쓸 수 없습니다 | 모두 |
+| 시간대 | 노드 화면과 기록의 날짜에 쓰는 POSIX 시간대 문자열. **이 기기의 시간대 사용**은 앱을 실행하는 휴대폰이나 컴퓨터에서 값을 채우고, **✕**는 값을 지웁니다 | 비어 있음 |
+| 버튼 세 번 클릭 시 임시 핑 | 사용자 버튼을 세 번 클릭하면 기본 채널로 위치를 보냅니다 | 켜짐 |
 
 ## LoRa 설정
 
-On **Settings → LoRa**. These settings decide where and how the node transmits. Region, preset and the manual modem settings are on the **Options** card. The rest are on **Advanced**.
+**설정 → LoRa**에 있습니다. 이 설정은 노드가 어디에서 어떻게 전송할지 정합니다. 지역, 프리셋, 수동 모뎀 설정은 **옵션** 카드에 있습니다. 나머지는 **고급**에 있습니다.
 
-> ⚠️ **Important:** Operating without the correct region may violate local radio regulations. See the [region configuration guide](https://meshtastic.org/docs/getting-started/initial-config) on meshtastic.org for details.
+> ⚠️ **중요:** 올바른 지역 없이 작동하면 현지 무선 규정을 위반할 수 있습니다. 자세한 내용은 meshtastic.org의 [지역 설정 가이드](https://meshtastic.org/docs/getting-started/initial-config)를 보세요.
 
-| Setting                            | 설명                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           | 기본값                                                                                                                                                |
-| ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Bandwidth (kHz) | Manual mode only: the channel bandwidth in kHz, typed in directly. On the 2.4 GHz region the app offers a list of the bandwidths your node supports instead, headed by **Default (812.5 kHz)**. A stored value that isn't on that list shows as _Unsupported_ and blocks saving until you pick a supported one                                                                                                                                                                                            | From preset                                                                                                                                        |
-| Coding rate                        | Manual mode only: 5 to 8, the denominator of 4/n. More redundancy costs airtime                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              | From preset                                                                                                                                        |
-| Coding Rate Override               | Preset mode only, firmware 2.7.18 or newer: raises the preset's coding rate for more error correction while keeping its bandwidth and spread factor. Only rates above the preset's own are offered, and a preset already at 4/8 has none. Nodes on the same preset still hear each other, but every packet takes longer on air and uses more of the duty cycle. Switching to a preset that already meets the override resets it to the preset default                                                        | Preset default                                                                                                                                     |
-| Frequency Override                 | Overrides the computed operating frequency outright, in MHz. It doesn't offset the calculated value. While it is 0 the field shows the computed frequency with **Auto** beside it                                                                                                                                                                                                                                                                                                                                                                                            | 0 (use calculated)                                                                                                              |
-| 주파수 슬롯                             | Which slot within the region's band to use. At 0 the region picks the slot, usually from the primary channel name, and the field shows that slot with **Auto** beside it                                                                                                                                                                                                                                                                                                                                                                                                                     | 0 (automatic)                                                                                                                   |
-| Hop  제한                            | How many times a message may be repeated before it stops being forwarded, 0 to 7                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             | 3                                                                                                                                                  |
-| MQTT로 부터 수신 무시                     | Drop packets that arrived from MQTT rather than over the air. The firmware turns this on for you whenever you set a region that has a duty-cycle limit — the EU bands, Thailand, and Ukraine 433                                                                                                                                                                                                                                                                                                                                                                                             | Off, until you set a duty-cycle-limited region                                                                                                     |
-| MQTT로 전송 허용                        | Allow your packets to be forwarded to MQTT by gateways                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       | Off                                                                                                                                                |
-| Duty Cycle 무시                      | Ignores the region's duty-cycle limit. Illegal in most regions; turn it on only where your license permits                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   | Off                                                                                                                                                |
-| PA fan 비활성화됨                       | Turn off the power-amplifier fan. Shown only on hardware that has one                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        | Off                                                                                                                                                |
-| Presets                            | Speed and range tradeoff, listed by full name such as **Long Range - Fast**. See [Modem presets](#modem-presets)                                                                                                                                                                                                                                                                                                                                                                                                                                                                             | Long Fast. When a node on firmware 2.8 or newer is first set to the United States region, the app picks Long Turbo |
-| 지역                                 | Regulatory region for frequency bands. You must set this before transmitting. On firmware 2.8 or newer, the first region set also creates the node's identity key and gives it a new node number                                                                                                                                                                                                                                                                                                                                                             | Unset (must configure)                                                                                                          |
-| RX Boosted Gain                    | Extra receive gain on SX126x radios; costs a little current                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  | On                                                                                                                                                 |
-| Spread Factor                      | Manual mode only: 5 to 12. Higher spreads further but slower. On SX127x (RF95) radios the firmware doesn't accept 5 or 6 and uses 11 instead                                                                                                                                                                                                                                                                                                                                                                                              | From preset                                                                                                                                        |
-| 전송 활성화                             | Turning this off makes the node receive-only                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 | On                                                                                                                                                 |
-| 전송 출력                              | In dBm. 0 uses the highest power legal for the region, which suits most nodes                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                | 0 (region max)                                                                                                                  |
-| Transparent Mode                   | Makes the node a raw LoRa modem for another program such as meshtasticd. The app asks you to confirm before turning it on, because messaging, positions, node updates and remote admin stop working from the app while it is on. You can change it only on the node you are connected to; a remote node that has it on shows it read-only, because remote admin does not reach a node in transparent mode. Firmware that does not support it ignores the setting, and the save says so. See [Transparent mode](connections#transparent-mode) | Off                                                                                                                                                |
-| 프리셋 사용                             | Turn it off to set **Spread Factor**, **Coding Rate** and **Bandwidth** by hand instead of taking them from the modem preset                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 | On                                                                                                                                                 |
+| 설정 | 설명 | 기본값 |
+|---------|-------------|---------|
+| 대역폭 (kHz) | 수동 모드에서만: 채널 대역폭을 kHz 단위로 직접 입력합니다. 2.4 GHz 지역에서는 대신 노드가 지원하는 대역폭 목록을 제공하며, 맨 위에 **기본값 (812.5 kHz)**이 있습니다. 그 목록에 없는 저장값은 *지원되지 않음*으로 표시되며, 지원되는 값을 고를 때까지 저장을 막습니다 | 프리셋에서 가져옴 |
+| 코딩 레이트 | 수동 모드에서만: 5에서 8까지이며, 4/n의 분모입니다. 중복이 많을수록 전파 시간을 더 씁니다 | 프리셋에서 가져옴 |
+| 코딩 레이트 재정의 | 프리셋 모드에서만, 펌웨어 2.7.18 이상: 대역폭과 확산 계수는 그대로 두고 오류 정정을 위해 프리셋의 코딩 레이트를 올립니다. 프리셋 자체보다 높은 레이트만 제공되며, 이미 4/8인 프리셋에는 선택지가 없습니다. 같은 프리셋의 노드들은 여전히 서로 들을 수 있지만, 모든 패킷의 전파 시간이 길어지고 듀티 사이클을 더 많이 씁니다. 재정의를 이미 충족하는 프리셋으로 바꾸면 프리셋 기본값으로 초기화됩니다 | 프리셋 기본값 |
+| 주파수 재정의 | 계산된 동작 주파수를 MHz 단위로 완전히 덮어씁니다. 계산된 값에 더하거나 빼는 것이 아닙니다. 값이 0이면 칸에 계산된 주파수가 표시되고, 그 옆에 **자동**이 나타납니다 | 0 (계산된 값 사용) |
+| 주파수 슬롯 | 지역 대역 안에서 사용할 슬롯. 0이면 지역이 슬롯을 고르며, 보통 기본 채널 이름에서 정합니다. 칸에는 그 슬롯이 표시되고, 옆에 **자동**이 나타납니다 | 0 (자동) |
+| 홉 한도 | 메시지가 더 이상 전달되지 않기 전에 반복될 수 있는 횟수, 0에서 7까지 | 3 |
+| MQTT 무시 | 무선이 아니라 MQTT로 도착한 패킷을 버립니다. 듀티 사이클 제한이 있는 지역(EU 대역, 태국, 우크라이나 433)을 설정하면 펌웨어가 이를 자동으로 켭니다 | 끔, 듀티 사이클 제한 지역을 설정하기 전까지 |
+| MQTT 허용 | 게이트웨이가 내 패킷을 MQTT로 전달하도록 허용합니다 | 끔 |
+| 듀티 사이클 제한 무시 | 지역의 듀티 사이클 제한을 무시합니다. 대부분의 지역에서는 불법이며, 면허가 허용하는 곳에서만 켜세요 | 끔 |
+| PA 팬 끄기 | 전력 증폭기 팬을 끕니다. 팬이 있는 하드웨어에서만 나타납니다 | 끔 |
+| 프리셋 | 속도와 범위의 절충. **Long Range - Fast**처럼 전체 이름으로 나열됩니다. [모뎀 프리셋](#modem-presets)을 보세요 | Long Fast. 펌웨어 2.8 이상의 노드를 미국 지역으로 처음 설정하면 앱이 Long Turbo를 고릅니다 |
+| 지역 | 주파수 대역의 규제 지역. 전송하기 전에 반드시 설정해야 합니다. 펌웨어 2.8 이상에서는 처음 설정한 지역이 노드의 신원 키를 만들고 새 노드 번호를 줍니다 | 설정 안 됨 (반드시 설정) |
+| RX 부스트 이득 | SX126x 기기의 추가 수신 이득. 전류가 약간 더 듭니다 | 켜짐 |
+| 확산 계수 | 수동 모드에서만: 5에서 12까지. 높을수록 더 멀리 퍼지지만 느립니다. SX127x (RF95) 기기에서는 펌웨어가 5나 6을 받지 않고 대신 11을 씁니다 | 프리셋에서 가져옴 |
+| 전송 사용 | 끄면 노드는 수신 전용이 됩니다 | 켜짐 |
+| 전송 출력 | dBm 단위. 0이면 지역에서 합법적인 최대 출력을 쓰며, 대부분의 노드에 적합합니다 | 0 (지역 최대) |
+| 투명 모드 | 노드를 meshtasticd 같은 다른 프로그램을 위한 순수 LoRa 모뎀으로 만듭니다. 켜면 메시지, 위치, 노드 업데이트, 원격 관리가 앱에서 작동하지 않으므로, 앱이 켜기 전에 확인을 요청합니다. 연결된 노드에서만 바꿀 수 있으며, 투명 모드가 켜진 원격 노드는 읽기 전용으로 보입니다. 투명 모드의 노드에는 원격 관리가 닿지 않기 때문입니다. 이를 지원하지 않는 펌웨어는 이 설정을 무시하며, 저장할 때 그렇게 알려 줍니다. [투명 모드](connections#transparent-mode)를 보세요 | 끔 |
+| 프리셋 사용 | 끄면 모뎀 프리셋에서 가져오는 대신 **확산 계수**, **코딩 레이트**, **대역폭**을 직접 설정합니다 | 켜짐 |
 
-The preset list is also filtered to what your region legally permits, so a preset allowed in one
-region doesn't appear in another. Changing region can therefore leave your current preset
-illegal — the app repairs it for you, switching to the region's own default rather than leaving an
-unusable setting in place. The region list itself is filtered by what your firmware supports, so
-the regions added in 2.8 appear only on 2.8 or later, alongside whichever region the node already has set.
+프리셋 목록도 지역이 법적으로 허용하는 것으로 걸러지므로, 한 지역에서 허용된 프리셋이 다른 지역에는 나타나지 않습니다. 따라서 지역을 바꾸면 현재 프리셋이 불법이 될 수 있습니다. 앱은 이를 자동으로 고쳐서, 쓸 수 없는 설정을 그대로 두지 않고 그 지역의 기본값으로 바꿉니다. 지역 목록 자체도 펌웨어가 지원하는 것으로 걸러지므로, 2.8에서 추가된 지역은 2.8 이상에서만 나타나며, 노드에 이미 설정된 지역과 함께 보입니다.
 
-Some regions are amateur radio allocations whose presets only licensed operators may use. On firmware 2.8 or newer the app knows which regions those are and grays the whole **Presets** list out until **Licensed amateur radio (Ham)** is turned on for the node you are configuring; the text under the field says so while it is grayed out.
+일부 지역은 아마추어 무선 할당이며, 그곳의 프리셋은 면허를 가진 운영자만 쓸 수 있습니다. 펌웨어 2.8 이상에서 앱은 어떤 지역이 그런 곳인지 알고 있으며, 설정하는 노드에서 **면허를 가진 아마추어 무선 (햄)**을 켜기 전까지 **프리셋** 목록 전체를 흐리게 표시합니다. 흐려진 동안에는 칸 아래의 글이 이를 알려 줍니다.
 
-### Modem presets
+### 모뎀 프리셋
 
-The Lite, Narrow, Medium Turbo, and Tiny presets need firmware 2.8 or newer — the app hides them on older nodes.
+라이트, 좁은 대역, 미디엄 터보, 타이니 프리셋은 펌웨어 2.8 이상이 필요합니다. 그 이전 노드에서는 앱이 이들을 숨깁니다.
 
-This table uses the short names. The **Presets** dropdown spells each one out, such as **Long Range - Fast**, **Short Range - Turbo** and **Lite - Slow**.
+이 표는 짧은 이름을 씁니다. **프리셋** 드롭다운에는 각각의 전체 이름이 나옵니다. 예를 들어 **Long Range - Fast**, **Short Range - Turbo**, **Lite - Slow**입니다.
 
-The **SNR Limit** values are negative on purpose. LoRa can decode signals _below_ the noise floor, so a more-negative limit means the preset tolerates a weaker, noisier signal (more range). See [How the Signal Meter Works](signal-meter) for the full explanation.
+**SNR 한계** 값이 음수인 것은 의도된 것입니다. LoRa는 잡음 기준선 *아래*의 신호도 해독할 수 있으므로, 한계가 더 음수일수록 그 프리셋이 더 약하고 잡음이 많은 신호(더 먼 거리)를 견딘다는 뜻입니다. 전체 설명은 [신호 측정기의 작동 방식](signal-meter)을 보세요.
 
-| Preset         | Range                   | Speed                     | SNR Limit                | Best For                                                                                                                                                                                                      |
-| -------------- | ----------------------- | ------------------------- | ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Short Turbo    | ~1 km   | 21.9 kbps | −7.5 dB  | Dense urban with line-of-sight; data-heavy applications                                                                                                                                                       |
-| Short Fast     | ~3 km   | 10.9 kbps | −7.5 dB  | Urban neighborhoods; buildings within a few blocks                                                                                                                                                            |
-| Short Slow     | ~5 km   | 6.25 kbps | −10 dB                   | Suburban short-range; moderate building density                                                                                                                                                               |
-| Medium Fast    | ~5 km   | 3.52 kbps | −12.5 dB | Suburban areas; moderate building density                                                                                                                                                                     |
-| Medium Slow    | ~8 km   | 1.95 kbps | −15 dB                   | Suburban/rural; moderate range with slower speed                                                                                                                                                              |
-| Long Turbo     | ~10 km  | 1.34 kbps | −17.5 dB | Similar range to Long Fast but with 500 kHz bandwidth; faster throughput                                                                                                                                      |
-| Long Fast      | ~10 km  | 1.1 kbps  | −17.5 dB | **General use (default)** — balanced range and speed                                                                                                                                       |
-| Long Moderate  | ~20 km  | 0.34 kbps | −17.5 dB | Rural with some terrain; occasional use                                                                                                                                                                       |
-| Lite Fast      | ~5 km   | 1.76 kbps | −12.5 dB | EU 866 MHz SRD band (125 kHz BW); comparable to Medium Fast                                                                                                                                |
-| Lite Slow      | ~10 km  | 0.98 kbps | −15 dB                   | EU 866 MHz SRD band (125 kHz BW); comparable to Long Fast                                                                                                                                  |
-| Narrow Fast    | ~5 km   | 2.28 kbps | −7.5 dB  | EU 868 MHz band (62.5 kHz BW); avoids interference with other devices                                                                                                      |
-| Narrow Slow    | ~10 km  | 1.30 kbps | −10 dB                   | EU 868 MHz band (62.5 kHz BW); comparable to Long Fast                                                                                                                     |
-| Medium Turbo   | ~5 km   | 7.0 kbps  | −12.5 dB | Like Medium Fast but with 500 kHz bandwidth; not legal in every region. Needs firmware 2.8 or newer                                                                           |
-| Tiny Fast      | ~10 km  | 0.68 kbps | −7.5 dB  | Amateur bands that cap occupied bandwidth; these presets use 15.6 kHz. Needs firmware 2.8 or newer, an SX126x or SX127x radio, and a TCXO of ±5 ppm or better |
-| Tiny Slow      | ~20 km  | 0.33 kbps | −10 dB                   | Same band restrictions as Tiny Fast, longer range. Same firmware, node, and TCXO requirements                                                                                                 |
-| Long Slow      | ~30 km  | 0.18 kbps | −20 dB                   | Deprecated. Still selectable, but may be removed in a future firmware release                                                                                                                 |
-| Very Long Slow | ~40+ km | 0.09 kbps | −20 dB                   | Deprecated. Firmware 2.6.5 and newer no longer support it                                                                                                     |
+| 프리셋 | 범위 | 속도 | SNR 한계 | 적합한 용도 |
+|--------|-------|-------|-----------|----------|
+| Short Turbo | 약 1 km | 21.9 kbps | −7.5 dB | 가시선이 확보된 밀집 도시; 데이터가 많은 앱 |
+| Short Fast | 약 3 km | 10.9 kbps | −7.5 dB | 도시 주거 지역; 몇 블록 안의 건물 |
+| Short Slow | 약 5 km | 6.25 kbps | −10 dB | 교외의 근거리; 건물 밀도가 보통 |
+| Medium Fast | 약 5 km | 3.52 kbps | −12.5 dB | 교외 지역; 건물 밀도가 보통 |
+| Medium Slow | 약 8 km | 1.95 kbps | −15 dB | 교외/농촌; 보통 거리에 속도는 느림 |
+| Long Turbo | 약 10 km | 1.34 kbps | −17.5 dB | Long Fast와 비슷한 범위이지만 대역폭 500 kHz; 처리량이 더 빠름 |
+| Long Fast | 약 10 km | 1.1 kbps | −17.5 dB | **일반 용도 (기본값)** — 범위와 속도의 균형 |
+| Long Moderate | 약 20 km | 0.34 kbps | −17.5 dB | 일부 지형이 있는 농촌; 가끔 사용 |
+| Lite Fast | 약 5 km | 1.76 kbps | −12.5 dB | EU 866 MHz SRD 대역 (대역폭 125 kHz); Medium Fast와 비슷함 |
+| Lite Slow | 약 10 km | 0.98 kbps | −15 dB | EU 866 MHz SRD 대역 (대역폭 125 kHz); Long Fast와 비슷함 |
+| Narrow Fast | 약 5 km | 2.28 kbps | −7.5 dB | EU 868 MHz 대역 (대역폭 62.5 kHz); 다른 기기와의 간섭을 피함 |
+| Narrow Slow | 약 10 km | 1.30 kbps | −10 dB | EU 868 MHz 대역 (대역폭 62.5 kHz); Long Fast와 비슷함 |
+| Medium Turbo | 약 5 km | 7.0 kbps | −12.5 dB | Medium Fast와 비슷하지만 대역폭 500 kHz; 모든 지역에서 합법은 아님. 펌웨어 2.8 이상이 필요함 |
+| Tiny Fast | 약 10 km | 0.68 kbps | −7.5 dB | 점유 대역폭을 제한하는 아마추어 대역; 이 프리셋은 15.6 kHz를 씀. 펌웨어 2.8 이상, SX126x 또는 SX127x 기기, ±5 ppm 이하의 TCXO가 필요함 |
+| Tiny Slow | 약 20 km | 0.33 kbps | −10 dB | Tiny Fast와 같은 대역 제한, 더 먼 범위. 펌웨어, 노드, TCXO 요구 사항도 같음 |
+| Long Slow | 약 30 km | 0.18 kbps | −20 dB | 더 이상 권장되지 않음. 아직 고를 수 있지만 향후 펌웨어 릴리스에서 제거될 수 있음 |
+| Very Long Slow | 약 40+ km | 0.09 kbps | −20 dB | 더 이상 권장되지 않음. 펌웨어 2.6.5 이상에서는 더 이상 지원되지 않음 |
 
-#### Choosing a modem preset
+#### 모뎀 프리셋 고르기
 
-The modem preset controls the fundamental tradeoff between **range** and **data rate**:
+모뎀 프리셋은 **범위**와 **데이터 속도** 사이의 기본적인 절충을 정합니다:
 
-- **Slower presets** use more spreading, making signals decodable at weaker signal levels (lower SNR limit). This means longer range but fewer bytes per second.
-- **Faster presets** pack more data per transmission but require a stronger signal to decode.
+- **느린 프리셋**은 확산을 더 많이 써서, 더 약한 신호 수준(더 낮은 SNR 한계)에서도 해독할 수 있게 합니다. 이는 더 먼 거리를 뜻하지만, 초당 바이트는 더 적습니다.
+- **빠른 프리셋**은 전송 한 번에 더 많은 데이터를 담지만, 해독하려면 더 강한 신호가 필요합니다.
 
-**Practical guidance:**
+**실용적인 안내:**
 
-- **Urban mesh (many nodes, short distances):** Use **Long Fast** (default) or **Short Fast**. Higher speed means less airtime congestion when many nodes share the channel.
-- **Rural/sparse mesh (few nodes, long distances):** Use **Long Moderate**. Range matters more than speed when nodes are far apart.
-- **EU 866/868 MHz regulatory compliance:** Use **Lite Fast**, **Lite Slow**, **Narrow Fast**, or **Narrow Slow** — these are optimized for the EU SRD/868 MHz bands with narrower bandwidths.
-- **Fixed infrastructure links:** Use **Short Turbo** or **Long Turbo** for dedicated point-to-point links with good antennas and line-of-sight.
-- **Mixed environments:** Stick with **Long Fast** — it's the community default and ensures compatibility with others in your area.
+- **도시 메시(노드가 많고 거리가 짧음):** **Long Fast**(기본값) 또는 **Short Fast**를 쓰세요. 속도가 빠르면 많은 노드가 채널을 나눠 쓸 때 전파 시간이 덜 혼잡합니다.
+- **농촌/드문 메시(노드가 적고 거리가 멂):** **Long Moderate**를 쓰세요. 노드가 멀리 떨어져 있을 때는 속도보다 범위가 중요합니다.
+- **EU 866/868 MHz 규정 준수:** **Lite Fast**, **Lite Slow**, **Narrow Fast**, 또는 **Narrow Slow**를 쓰세요. 이들은 더 좁은 대역폭으로 EU SRD/868 MHz 대역에 맞춰져 있습니다.
+- **고정 인프라 링크:** 좋은 안테나와 가시선이 있는 전용 점대점 링크에는 **Short Turbo** 또는 **Long Turbo**를 쓰세요.
+- **혼합 환경:** **Long Fast**를 유지하세요. 커뮤니티 기본값이며, 주변의 다른 노드와 호환성을 보장합니다.
 
-All nodes on the same channel must use the same modem preset. Nodes with mismatched presets can't communicate even if they share the same frequency and encryption key.
+같은 채널의 모든 노드는 같은 모뎀 프리셋을 써야 합니다. 프리셋이 다른 노드는 주파수와 암호화 키를 공유하더라도 서로 통신할 수 없습니다.
 
-The range estimates in the [Modem Presets](#modem-presets) table assume flat terrain and modest antennas. Elevation advantage (hilltop, rooftop) dramatically increases effective range. A well-placed Router with Long Fast can often outperform a ground-level node with Long Slow.
+[모뎀 프리셋](#modem-presets) 표의 범위 추정은 평탄한 지형과 평범한 안테나를 가정합니다. 높은 곳(산 정상, 옥상)에서 얻는 고도 이점은 실효 범위를 크게 늘립니다. 위치를 잘 잡은 라우터에 Long Fast를 쓰면, 지면 높이의 노드에 Long Slow를 쓴 것보다 자주 성능이 좋습니다.
 
 ## 화면 설정
 
-On **Settings → Device configuration → Display**. These control the **node's own screen**, not the app's.
+**설정 → 기기 설정 → 화면**에 있습니다. 이 설정은 앱이 아니라 **노드 자체의 화면**을 조절합니다.
 
-| Setting                      | 설명                                                                                                                                                                                                                                                                                         | 기본값                                                       |
-| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------- |
-| 12시간제 보기                     | Show the node's clock as 12-hour rather than 24-hour                                                                                                                                                                                                                                       | Off                                                       |
-| Always point north           | Shown only for a node on firmware older than 2.7.1, or while the setting is still on. Firmware 2.7.1 and newer ignore it: the compass style is chosen on the node, in its **Compass** menu | Off                                                       |
-| 상태표시줄 볼드체                    | Draw the screen's heading text in bold                                                                                                                                                                                                                                                     | Off                                                       |
-| Carousel Interval            | How often the node moves to its next screen on its own: **Unset** (never), or 15 seconds to 15 minutes                                                                                                                                                  | 해제                                                        |
-| 나침반 방향                       | Rotation offset for the compass rose: **0°**, **90°**, **180°** or **270°**, each with an **Inverted** variant                                                                                                                                                             | 0°                                                        |
-| 디스플레이 모드                     | Screen layout: **Default 128x64 screen layout**, **Optimized for 2 color displays**, **Inverted top bar for 2 color displays**, or **TFT Full Color Displays**                                                                                                             | Default, or color on nodes with a color screen            |
-| 단위 표시                        | **Metric** or **Imperial** on the node's screen                                                                                                                                                                                                                                            | Metric                                                    |
-| 화면 뒤집기                       | Flip the display for an inverted mounting                                                                                                                                                                                                                                                  | Off                                                       |
-| Long Node Names              | Show full node names on the node's screen instead of short names. Shown for firmware 2.7.13 and later                                                                                                                                      | Off                                                       |
-| Message Bubbles              | Draw messages on the node's screen as bubbles. Shown for firmware 2.7.19 and later                                                                                                                                                         | On for a color screen 200 pixels or larger, otherwise Off |
-| OLED 타입                      | Overrides automatic OLED detection: **Detect Automatically**, **SSD1306**, **SH1106**, **SH1107**, **SH1107 128x128**, or **SH1107 Rotated**                                                                                                                               | Detect Automatically                                      |
-| Screen on for                | How long the display stays lit after a button press or a received message: 15 seconds to 1 hour, or **Always On**                                                                                                                                                          | 10 minutes                                                |
-| Wake Screen on tap or motion | Light the screen when the node is tapped or moved. Needs an accelerometer                                                                                                                                                                                                  | Off                                                       |
+| 설정 | 설명 | 기본값 |
+|---------|-------------|---------|
+| 12시간 시계 | 노드 시계를 24시간이 아니라 12시간 형식으로 표시합니다 | 끔 |
+| 항상 북쪽 가리키기 | 펌웨어 2.7.1 이전 노드이거나, 설정이 아직 켜져 있을 때만 표시됩니다. 펌웨어 2.7.1 이상은 이를 무시합니다. 나침반 모양은 노드의 **나침반** 메뉴에서 고릅니다 | 끔 |
+| 굵은 제목 | 화면의 제목 텍스트를 굵게 그립니다 | 끔 |
+| 캐러셀 간격 | 노드가 스스로 다음 화면으로 넘어가는 주기: **설정 안 함**(절대 안 넘어감) 또는 15초에서 15분까지 | 설정 안 함 |
+| 나침반 방향 | 나침반 눈금판의 회전 오프셋: **0°**, **90°**, **180°**, 또는 **270°**. 각각 **반전** 변형이 있습니다 | 0° |
+| 화면 모드 | 화면 배치: **기본 128x64 화면 배치**, **2색 디스플레이에 최적화**, **2색 디스플레이용 위쪽 막대 반전**, 또는 **TFT 풀 컬러 디스플레이** | 기본값, 컬러 화면이 있는 노드에서는 컬러 |
+| 화면 단위 | 노드 화면의 **미터법** 또는 **야드파운드법** | 미터법 |
+| 화면 뒤집기 | 거꾸로 장착한 경우 화면을 뒤집습니다 | 끔 |
+| 긴 노드 이름 | 노드 화면에 짧은 이름 대신 전체 노드 이름을 표시합니다. 펌웨어 2.7.13 이상에서 나타납니다 | 끔 |
+| 메시지 말풍선 | 노드 화면의 메시지를 말풍선으로 그립니다. 펌웨어 2.7.19 이상에서 나타납니다 | 200픽셀 이상의 컬러 화면에서는 켜짐, 그 외에는 끔 |
+| OLED 종류 | 자동 OLED 감지를 덮어씁니다: **자동으로 감지**, **SSD1306**, **SH1106**, **SH1107**, **SH1107 128x128**, 또는 **SH1107 회전** | 자동으로 감지 |
+| 화면 켜짐 시간 | 버튼을 누르거나 메시지를 받은 뒤 화면이 켜져 있는 시간: 15초에서 1시간까지, 또는 **항상 켜짐** | 10분 |
+| 탭 또는 움직임으로 화면 깨우기 | 노드를 탭하거나 움직이면 화면을 켭니다. 가속도계가 필요합니다 | 끔 |
 
 ## 위치 설정
 
-On **Settings → Device configuration → Position**. These settings decide where the node's position comes from and how often it is shared.
+**설정 → 기기 설정 → 위치**에 있습니다. 이 설정은 노드의 위치를 어디서 얻고 얼마나 자주 공유할지 정합니다.
 
-| Setting                                                | 설명                                                                                                                                                                                                               | 기본값                                                                                                                     |
-| ------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
-| 전송 간격                                                  | The longest the node goes without broadcasting its position: **Unset**, or 1 minute to 72 hours                                                                                                  | 1 hour                                                                                                                  |
-| Fixed Position                                         | Broadcast a manually entered **Latitude**, **Longitude** and **Altitude** instead of a live GPS fix. **Set from this device's location** fills them in from the phone or browser running the app | Off                                                                                                                     |
-| GPS Enable GPIO / GPS Receive GPIO / GPS Transmit GPIO | Advanced: the pins an add-on GPS module is wired to. Hidden on boards whose maker wired the GPS, unless a pin already holds a value                                              | 0                                                                                                                       |
-| GPS Mode                                               | **Enabled**, **Disabled**, or **Not Present**. Hidden while **Fixed Position** is on                                                                                                             | Depends on the hardware                                                                                                 |
-| Minimum Distance                                       | In meters. With **Smart Position** on, how far you must move before a broadcast is considered                                                                                                    | 100 m                                                                                                                   |
-| Minimum Interval                                       | With **Smart Position** on, the shortest gap between broadcasts once the distance is met                                                                                                                         | 5 minutes                                                                                                               |
-| Position Flags                                         | A group of checkboxes choosing which fields ride along with a position, such as altitude, its reference and precision, satellites in view, and timestamp                                                         | **Altitude**, **Altitude is Mean Sea Level**, **Vehicle speed**, **Vehicle heading**, **DOP**, **Number of satellites** |
-| Smart Position                                         | Broadcast based on movement rather than purely on the clock                                                                                                                                                      | On                                                                                                                      |
-| Update Interval                                        | How often the node asks its GPS for a fix. Hidden while **Fixed Position** is on                                                                                                                 | 2 minutes                                                                                                               |
+| 설정 | 설명 | 기본값 |
+|---------|-------------|---------|
+| 방송 간격 | 노드가 위치를 방송하지 않고 가장 오래 기다리는 시간: **설정 안 함**, 또는 1분에서 72시간까지 | 1시간 |
+| 고정 위치 | 실시간 GPS 대신 직접 입력한 **위도**, **경도**, **고도**를 방송합니다. **이 기기의 위치로 설정**은 앱을 실행하는 휴대폰이나 브라우저에서 값을 채웁니다 | 끔 |
+| GPS 활성화 GPIO / GPS 수신 GPIO / GPS 송신 GPIO | 고급: 추가 GPS 모듈이 연결된 핀. GPS를 보드 제조사가 연결해 둔 보드에서는, 핀에 이미 값이 들어 있지 않다면 숨겨집니다 | 0 |
+| GPS 모드 | **사용**, **사용 안 함**, 또는 **없음**. **고정 위치**가 켜져 있는 동안에는 숨겨집니다 | 하드웨어에 따라 다름 |
+| 최소 거리 | 미터 단위. **스마트 위치**가 켜져 있을 때, 방송으로 간주되려면 얼마나 움직여야 하는지 | 100 m |
+| 최소 간격 | **스마트 위치**가 켜져 있을 때, 거리 조건이 충족된 뒤 방송 사이의 가장 짧은 간격 | 5분 |
+| 위치 플래그 | 위치와 함께 보낼 필드를 고르는 체크박스 묶음. 고도, 기준과 정밀도, 보이는 위성 수, 시각 등이 있습니다 | **고도**, **고도는 평균 해수면 기준**, **차량 속도**, **차량 방향**, **DOP**, **위성 수** |
+| 스마트 위치 | 순수한 시계가 아니라 움직임에 따라 방송합니다 | 켜짐 |
+| 업데이트 간격 | 노드가 GPS에 위치 확인을 요청하는 주기. **고정 위치**가 켜져 있는 동안에는 숨겨집니다 | 2분 |
 
 ## 전원 설정
 
-On **Settings → Device configuration → Power**. These settings trade battery life against availability.
+**설정 → 기기 설정 → 전원**에 있습니다. 이 설정은 배터리 수명과 가용성을 맞바꿉니다.
 
-| Setting                                          | 설명                                                                                                                                                                                         | 기본값        |
-| ------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------- |
-| ADC multiplier override                          | Turn on a manual correction for battery-voltage readings                                                                                                                                   | Off        |
-| ADC Override                                     | The correction factor itself, shown only while the override is on                                                                                                                          | —          |
-| Battery INA_2XX I2C Address | Address of an external INA-series power sensor, if fitted                                                                                                                                  | 0          |
-| Minimum Wake Time                                | The shortest time the node stays awake once woken                                                                                                                                          | 10 seconds |
-| 저전력 모드 설정                                        | Sleep as much as possible. On the Tracker and Sensor roles this includes the LoRa radio. Not for a node you use with the app, or one without a user button | Off        |
-| Shutdown on Power Loss                           | How long after external power is removed before the node powers off. **Unset** disables it, and values under 30 seconds are raised to 30                                   | 해제         |
-| Super Deep Sleep Duration                        | How long the deepest sleep state lasts                                                                                                                                                     | —          |
-| Wait for Bluetooth Duration                      | How long to wait for a phone to connect before sleeping                                                                                                                                    | 1 minute   |
+| 설정 | 설명 | 기본값 |
+|---------|-------------|---------|
+| ADC 배율 재정의 | 배터리 전압 값에 대한 수동 보정을 켭니다 | 끔 |
+| ADC 재정의 | 보정 계수 자체. 재정의가 켜져 있는 동안에만 표시됩니다 | — |
+| 배터리 INA_2XX I2C 주소 | 장착되어 있다면 외부 INA 계열 전원 센서의 주소 | 0 |
+| 최소 깨어 있는 시간 | 깨어난 뒤 노드가 깨어 있는 가장 짧은 시간 | 10초 |
+| 절전 | 가능한 한 많이 잠듭니다. 트래커와 센서 역할에서는 LoRa 기기도 포함됩니다. 앱과 함께 쓰는 노드나 사용자 버튼이 없는 노드에는 맞지 않습니다 | 끔 |
+| 전원 차단 시 종료 | 외부 전원이 제거된 뒤 노드가 꺼지기까지의 시간. **설정 안 함**은 기능을 끄며, 30초 미만의 값은 30초로 올라갑니다 | 설정 안 함 |
+| 초 깊은 잠 지속 시간 | 가장 깊은 잠 상태가 유지되는 시간 | — |
+| 블루투스 대기 시간 | 잠들기 전에 휴대폰이 연결되기를 기다리는 시간 | 1분 |
 
 ## 네트워크 설정
 
-On **Settings → Device configuration → Network**, on nodes with Wi-Fi or Ethernet. When the node is
-on a network, a **Current connections:** card at the top shows its **Wi-Fi IP:** or **Ethernet IP:**.
+Wi-Fi나 이더넷이 있는 노드에서 **설정 → 기기 설정 → 네트워크**에 있습니다. 노드가 네트워크에 연결되면, 맨 위의 **현재 연결:** 카드에 **Wi-Fi IP:** 또는 **이더넷 IP:**가 표시됩니다.
 
-> ⚠️ **Warning:** Turning on **WiFi Enabled** or **Ethernet Enabled** ends the Bluetooth connection between your phone and the node. Reconnect over the network afterwards from the [Connections](connections) screen, or turn Wi-Fi off again from the node's own screen or over USB. Saving this screen also always reboots the node.
+> ⚠️ **경고:** **WiFi 사용** 또는 **이더넷 사용**을 켜면 휴대폰과 노드 사이의 블루투스 연결이 끊어집니다. 그 뒤에는 [연결](connections) 화면에서 네트워크로 다시 연결하거나, 노드 자체 화면이나 USB를 통해 Wi-Fi를 다시 끄세요. 또한 이 화면을 저장하면 노드는 항상 재부팅됩니다.
 
-| Setting                     | 설명                                                                                                                                                                                                                                                                                                                                                             | 기본값                       |
-| --------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------- |
-| IPv4 모드                     | **DHCP**, or **Static** with the four address fields that follow                                                                                                                                                                                                                                                                                               | DHCP                      |
-| 이더넷 활성화                     | Use a wired connection. Shown only on hardware that has Ethernet                                                                                                                                                                                                                                                                               | Off                       |
-| IP / Gateway / Subnet / DNS | The static address, shown only when **Address Mode** is **Static**                                                                                                                                                                                                                                                                                             | —                         |
-| NTP 서버                      | Time synchronization server                                                                                                                                                                                                                                                                                                                                    | `meshtastic.pool.ntp.org` |
-| 비밀번호                        | Network password. Appears only once **WiFi Enabled** is on                                                                                                                                                                                                                                                                                     | —                         |
-| rsyslog 서버                  | Remote logging server                                                                                                                                                                                                                                                                                                                                          | —                         |
-| SSID                        | Network name to connect to. Appears only once **WiFi Enabled** is on. **Scan Wi-Fi QR code** fills it and **Password** from a standard Wi-Fi QR code; on Android, holding the phone against a Wi-Fi NFC tag while this screen is open fills them the same way, and the app offers to open system settings if NFC is turned off | —                         |
-| UDP broadcasting            | Share mesh traffic with other nodes over the local network                                                                                                                                                                                                                                                                                                     | Off                       |
-| WiFi Enabled                | Connect the node to Wi-Fi                                                                                                                                                                                                                                                                                                                                      | Off                       |
+| 설정 | 설명 | 기본값 |
+|---------|-------------|---------|
+| 주소 방식 | **DHCP**, 또는 뒤따르는 네 개의 주소 칸과 함께 **고정** | DHCP |
+| 이더넷 사용 | 유선 연결을 사용합니다. 이더넷이 있는 하드웨어에서만 나타납니다 | 끔 |
+| IP / 게이트웨이 / 서브넷 / DNS | 고정 주소. **주소 방식**이 **고정**일 때만 나타납니다 | — |
+| NTP 서버 | 시간 동기화 서버 | `meshtastic.pool.ntp.org` |
+| 비밀번호 | 네트워크 비밀번호. **WiFi 사용**을 켜야만 나타납니다 | — |
+| Rsyslog 서버 | 원격 로깅 서버 | — |
+| SSID | 연결할 네트워크 이름. **WiFi 사용**을 켜야만 나타납니다. **목록에서 Wi-Fi 네트워크 고르기**는 휴대폰이나 컴퓨터 주변의 2.4 GHz 네트워크를 보여 줍니다(현재 네트워크가 맨 위에 있고, 자물쇠는 비밀번호가 있는 네트워크를 표시합니다). 비밀번호가 있는 네트워크를 고르면 별도의 창이 비밀번호를 묻고, **연결**을 누르면 기기가 네트워크와 비밀번호를 즉시 받아 연결합니다(**보내기**와 같음). 비밀번호가 없는 네트워크는 바로 연결됩니다. 앱은 휴대폰에 저장된 비밀번호를 읽지 않습니다. **Wi-Fi QR 코드 스캔**은 표준 Wi-Fi QR 코드에서 이 칸과 **비밀번호**를 채웁니다. Android에서는 이 화면이 열린 동안 휴대폰을 Wi-Fi NFC 태그에 대면 같은 방식으로 채워지며, NFC가 꺼져 있으면 앱이 시스템 설정을 여는 것을 제안합니다 | — |
+| UDP 방송 | 로컬 네트워크를 통해 다른 노드와 메시 트래픽을 공유합니다 | 끔 |
+| WiFi 사용 | 노드를 Wi-Fi에 연결합니다 | 끔 |
 
-![Network Config with a static IPv4 address entered](../../assets/screenshots/settings_ipv4_field.png)
+![고정 IPv4 주소가 입력된 네트워크 설정](../../assets/screenshots/settings_ipv4_field.png)
 
 ## 블루투스 설정
 
-On **Settings → Device configuration → Bluetooth**, on nodes with Bluetooth.
+블루투스가 있는 노드에서 **설정 → 기기 설정 → 블루투스**에 있습니다.
 
-| Setting   | 설명                                                                                                                                                                                                                                                                                                                          | 기본값                                                                       |
-| --------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
-| 블루투스 활성화  | Turn the node's Bluetooth on or off                                                                                                                                                                                                                                                                                         | On, except on some nodes with a color screen                              |
-| Fixed Pin | PIN code for pairing, used with **Fixed PIN**. Must be six digits from 100000 to 999999, so a leading zero is not allowed. The field turns red and **Save** stays disabled when you have edited the PIN to an invalid one, or when **Pairing Mode** is **Fixed PIN** and the PIN is invalid | 123456                                                                    |
-| 페어링 모드    | **Random PIN**, **Fixed PIN**, or **No PIN (Just Works)**                                                                                                                                                                                                                                                | **Random PIN** on nodes with a screen, **Fixed PIN** on nodes without one |
+| 설정 | 설명 | 기본값 |
+|---------|-------------|---------|
+| 블루투스 사용 | 노드의 블루투스를 켜거나 끕니다 | 켜짐, 일부 컬러 화면 노드에서는 제외 |
+| 고정 PIN | 페어링에 쓰는 PIN 코드. **고정 PIN**과 함께 쓰며, 100000에서 999999까지의 여섯 자리 숫자여야 합니다. 앞자리 0은 허용되지 않습니다. PIN을 잘못된 값으로 고치면 칸이 빨간색으로 바뀌고 **저장**이 비활성 상태로 남습니다. **페어링 모드**가 **고정 PIN**인데 PIN이 잘못된 경우에도 마찬가지입니다 | 123456 |
+| 페어링 모드 | **무작위 PIN**, **고정 PIN**, 또는 **PIN 없음 (그냥 연결)** | 화면이 있는 노드에서는 **무작위 PIN**, 화면이 없는 노드에서는 **고정 PIN** |
 
 ## 보안 설정
 
-On **Settings → Security**. The screen is grouped into cards: **Packet authenticity**, **Direct Message Key** (your node's key pair), **Admin Keys**, **Logs**, and **Administration**.
+**설정 → 보안**에 있습니다. 이 화면은 카드로 묶여 있습니다: **패킷 진위성**, **다이렉트 메시지 키**(노드의 키 쌍), **관리자 키**, **로그**, 그리고 **관리**.
 
-| Setting           | 설명                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         | 기본값                          |
-| ----------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------- |
-| Admin 키           | Public keys permitted to administer this node remotely, up to three                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        | 없음                           |
-| Backup Keys       | Save an encrypted backup of the node's keys on this phone. Only for your own node, and not in the desktop app                                                                                                                                                                                                                                                                                                                                                                                                                              | —                            |
-| Debug Logs        | Output live debug logging over serial, and view and export position-redacted node logs over Bluetooth                                                                                                                                                                                                                                                                                                                                                                                                                                                      | Off                          |
-| Delete Key Backup | Remove the stored key backup from this phone                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               | —                            |
-| 관리 모드             | Locks the whole Configuration list, not only channels — every setting on the node becomes read-only and only an admin can change anything. Only selectable once an **Admin Key** holds a 32-byte key, and saving with no 32-byte admin key left turns it off. The app checks the length only, so confirm an admin device holds the matching private key before you turn this on. If every admin key is lost, the only recovery is to erase the node with the [Web Flasher](https://flasher.meshtastic.org) | Off                          |
-| 개인 키              | Your node's private key (handle securely). Shown redacted when you are viewing another node over remote admin — the firmware doesn't send it                                                                                                                                                                                                                                                                                                                                                                            | Generated by the node        |
-| Protection level  | How unsigned packets are treated: **Strict — Require authentication**, **Balanced — Prefer authenticated**, or **Compatible — Accept unsigned**. Needs firmware that supports packet signing; **Strict** asks for confirmation                                                                                                                                                                                                                                                                                             | Compatible                   |
-| 공개 키              | Your node's public key (read-only)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | Derived from the private key |
-| 개인 키 다시 생성하기      | Issues a new keypair for this node, behind a confirmation. Every peer that knew your old key must learn the new one                                                                                                                                                                                                                                                                                                                                                                                                                        | —                            |
-| Restore Keys      | Write the backed-up keys back to the node (available once a backup exists)                                                                                                                                                                                                                                                                                                                                                                                                                                                              | —                            |
-| 시리얼 콘솔            | Serial console over the Stream API                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         | On                           |
+| 설정 | 설명 | 기본값 |
+|---------|-------------|---------|
+| 관리자 키 | 이 노드를 원격으로 관리하도록 허용된 공개 키. 최대 세 개 | 없음 |
+| 백업 키 | 노드 키의 암호화된 백업을 이 휴대폰에 저장합니다. 내 노드에서만 가능하며, 데스크톱 앱에서는 안 됩니다 | — |
+| 디버그 로그 | 시리얼로 실시간 디버그 로그를 출력하고, 블루투스로 위치를 가린 노드 로그를 보고 내보냅니다 | 끔 |
+| 키 백업 삭제 | 저장된 키 백업을 이 휴대폰에서 지웁니다 | — |
+| 관리되는 기기 | 채널만이 아니라 설정 목록 전체를 잠급니다. 노드의 모든 설정이 읽기 전용이 되며, 관리자만 무엇이든 바꿀 수 있습니다. **관리자 키**에 32바이트 키가 있어야만 고를 수 있으며, 32바이트 관리자 키가 남지 않은 채 저장하면 자동으로 꺼집니다. 앱은 길이만 확인하므로, 이 기능을 켜기 전에 관리자 기기가 일치하는 개인 키를 가지고 있는지 확인하세요. 모든 관리자 키를 잃으면, 유일한 복구 방법은 [웹 플래셔](https://flasher.meshtastic.org)로 노드를 지우는 것입니다 | 끔 |
+| 개인 키 | 노드의 개인 키(안전하게 다루세요). 원격 관리로 다른 노드를 보고 있을 때는 가려져 표시됩니다. 펌웨어가 이를 보내지 않기 때문입니다 | 노드가 생성 |
+| 보호 수준 | 서명되지 않은 패킷을 다루는 방식: **엄격 — 인증 필요**, **균형 — 인증된 것을 선호**, 또는 **호환 — 서명 없는 것도 수락**. 패킷 서명을 지원하는 펌웨어가 필요하며, **엄격**은 확인을 요청합니다 | 호환 |
+| 공개 키 | 노드의 공개 키(읽기 전용) | 개인 키에서 파생 |
+| 개인 키 다시 만들기 | 이 노드를 위한 새 키 쌍을 만듭니다. 확인 후 진행됩니다. 예전 키를 알던 모든 상대는 새 키를 알아야 합니다 | — |
+| 키 복원 | 백업된 키를 노드에 다시 씁니다(백업이 있을 때만 가능) | — |
+| 시리얼 콘솔 | Stream API를 통한 시리얼 콘솔 | 켜짐 |
 
-### Lockdown Mode
+### 잠금 모드
 
-Lockdown encrypts the device's storage and requires a passphrase for each connection. It needs
-supporting firmware; the row doesn't appear otherwise.
+잠금 모드는 기기의 저장소를 암호화하고, 연결할 때마다 암호 문구를 요구합니다. 이를 지원하는 펌웨어가 필요하며, 지원하지 않으면 이 항목이 나타나지 않습니다.
 
-> ⚠️ **Warning:** There is no passphrase recovery. Losing it means erasing the device to get it
-> back, which destroys its keys, channels and settings.
+> ⚠️ **경고:** 암호 문구는 복구할 방법이 없습니다. 잃어버리면 되찾기 위해 기기를 지워야 하며,
+> 그러면 키, 채널, 설정이 모두 사라집니다.
 
-Enabling it asks you to set and confirm a passphrase, and to acknowledge that **it locks the debug
-(SWD) port on hardware where the lockout takes effect**. That part isn't reversible from the app.
-Turning lockdown off later decrypts your storage and reboots the device, but the port stays locked.
-Reopening it takes a full chip erase with a debug probe, which destroys everything on the device.
+켜면 암호 문구를 설정하고 확인해야 하며, **잠금이 적용되는 하드웨어에서는 디버그(SWD) 포트를 잠근다**는 점을 확인해야 합니다. 이 부분은 앱에서 되돌릴 수 없습니다. 나중에 잠금 모드를 끄면 저장소가 복호화되고 기기가 재부팅되지만, 포트는 잠긴 상태로 남습니다. 다시 열려면 디버그 프로브로 칩을 완전히 지워야 하며, 그러면 기기의 모든 것이 사라집니다.
 
-Alongside the passphrase you set the limits that end a session automatically:
+암호 문구와 함께, 세션을 자동으로 끝내는 한도를 정합니다:
 
-| Field                                    | What it does                                                                              |
-| ---------------------------------------- | ----------------------------------------------------------------------------------------- |
-| Boots remaining                          | How many device boots the unlocked state survives. Starts at 50           |
-| Hours until expiry                       | Wall-clock lifetime of the unlocked state                                                 |
-| Session cap (minutes) | A per-boot uptime cap on the unlocked state. 0, the default, means no cap |
+| 항목 | 하는 일 |
+|---|---|
+| 남은 부팅 횟수 | 잠금 해제 상태가 살아남는 기기 부팅 횟수. 50에서 시작합니다 |
+| 만료까지 시간 | 잠금 해제 상태의 실제 시간 기준 유효 기간 |
+| 세션 상한 (분) | 부팅마다 잠금 해제 상태의 가동 시간 상한. 기본값 0은 상한이 없음을 뜻합니다 |
 
-Once active, the row reads _Active — storage encrypted, this connection authenticated_ when
-unlocked, or _Active — enter your passphrase to unlock this connection_ when not. **Lock Now**
-ends the current session immediately. Repeated wrong passphrases are rate-limited with a
-back-off before you can try again.
+활성화되면, 잠금 해제된 경우 항목에는 *활성 — 저장소 암호화됨, 이 연결 인증됨*이라고 표시되고, 잠금 해제되지 않은 경우에는 *활성 — 이 연결을 잠금 해제하려면 암호 문구를 입력하세요*라고 표시됩니다. **지금 잠그기**는 현재 세션을 즉시 끝냅니다. 틀린 암호 문구를 반복해서 입력하면, 다시 시도하기 전에 점점 길어지는 대기 시간이 걸립니다.
 
-## Related Topics
+## 관련 항목
 
-- [Settings — Modules & Admin](settings-module-admin) — optional feature modules and device administration
-- [Signal Meter](signal-meter) — how modem presets affect signal quality thresholds
-- [LoRa configuration](https://meshtastic.org/docs/configuration/radio/lora) — detailed LoRa settings reference on meshtastic.org
-- [Initial configuration](https://meshtastic.org/docs/getting-started/initial-config) — region setup guide on meshtastic.org
+- [설정 — 모듈 & 관리](settings-module-admin) — 선택 기능 모듈과 기기 관리
+- [신호 측정기](signal-meter) — 모뎀 프리셋이 신호 품질 기준에 주는 영향
+- [LoRa 설정](https://meshtastic.org/docs/configuration/radio/lora) — meshtastic.org의 자세한 LoRa 설정 참조
+- [초기 설정](https://meshtastic.org/docs/getting-started/initial-config) — meshtastic.org의 지역 설정 가이드

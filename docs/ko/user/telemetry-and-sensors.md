@@ -1,6 +1,6 @@
 ---
-title: Telemetry & Sensors
-parent: User Guide
+title: 텔레메트리와 센서
+parent: 사용자 가이드
 nav_order: 9
 last_updated: 2026-11-15
 description: Sensor data on the mesh — supported environment, air quality, and power sensors, plus configuration and viewing guides.
@@ -11,147 +11,147 @@ aliases:
   - power-metrics
 ---
 
-# Telemetry & Sensors
+# 텔레메트리와 센서
 
-MT_SW nodes can collect and share sensor data across the mesh network. Telemetry allows nodes equipped with sensors to broadcast environmental, power, and device health information, visible on the node detail screen and logged over time.
+메시 노드는 센서 데이터를 메시 네트워크 전체에 수집하고 공유할 수 있습니다. 텔레메트리를 사용하면 센서가 달린 노드가 환경, 전력, 기기 상태 정보를 방송할 수 있으며, 이 정보는 노드 상세 화면에 보이고 시간에 따라 기록됩니다.
 
-## Device Telemetry
+## 기기 텔레메트리
 
-All MT_SW nodes report basic device telemetry:
+모든 메시 노드는 기본 기기 텔레메트리를 보고합니다.
 
-| Metric        | 설명                                              | Typical Range                                                      |
-| ------------- | ----------------------------------------------- | ------------------------------------------------------------------ |
-| Battery Level | Charge percentage                               | 0–100%                                                             |
-| 전압            | Battery voltage                                 | 3.0–4.2V (LiPo) |
-| ChUtil        | % of local airtime in use                       | 0–100%                                                             |
-| AirUtil       | % of the last hour this node spent transmitting | 0–100%                                                             |
-| 업타임           | Seconds since last boot                         | Varies                                                             |
+| 측정값 | 설명 | 일반적인 범위 |
+|--------|-------------|---------------|
+| 배터리 잔량 | 충전 비율 | 0–100% |
+| 전압 | 배터리 전압 | 3.0–4.2V (LiPo) |
+| ChUtil | 로컬 전파 시간 중 사용 중인 비율 | 0–100% |
+| AirUtil | 이 노드가 지난 한 시간 동안 송신한 비율 | 0–100% |
+| 가동 시간 | 마지막 부팅 이후 경과 초 | 다양함 |
 
-## Environment Sensors
+## 환경 센서
 
-Supported environmental sensors:
+지원하는 환경 센서:
 
-### Temperature & Humidity
+### 온도와 습도
 
-| Sensor  | 온도 | 습도 | 기압 | Notes                   |
-| ------- | -- | -- | -- | ----------------------- |
-| BME280  | ✓  | ✓  | ✓  | Recommended all-in-one  |
-| BME680  | ✓  | ✓  | ✓  | Adds gas resistance/IAQ |
-| SHT31   | ✓  | ✓  | —  | High accuracy           |
-| MCP9808 | ✓  | —  | —  | Precision temperature   |
-| LPS22   | —  | —  | ✓  | Pressure only           |
+| 센서 | 온도 | 습도 | 기압 | 참고 |
+|--------|-------------|----------|----------|-------|
+| BME280 | ✓ | ✓ | ✓ | 권장하는 올인원 센서 |
+| BME680 | ✓ | ✓ | ✓ | 가스 저항/IAQ 추가 |
+| SHT31 | ✓ | ✓ | — | 높은 정확도 |
+| MCP9808 | ✓ | — | — | 정밀 온도 |
+| LPS22 | — | — | ✓ | 기압만 측정 |
 
-### Air Quality
+### 공기 질
 
-| Sensor   | Metric                                             | Notes                                                                                                                                                                                                                      |
-| -------- | -------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| BME680   | Gas Resistance / IAQ                               | Volatile organic compounds                                                                                                                                                                                                 |
-| PMSA003I | PM1.0, PM2.5, PM10 | See [Air Quality Metrics](#air-quality-metrics)                                                                                                                                                                            |
-| SEN55    | PM, VOC, NOx, Temp, Humidity                       | Multi-sensor. Its VOC and NOx indexes show as cards and chart series                                                                                                                                       |
-| SEN6x    | PM, CO₂, Temp, Humidity                            | Its status register is always exported; when it reports a fault (fan, RH&T, gas, CO₂, HCHO or PM), the fault names appear as a Sensor Status card and on each Air Quality log entry |
+| 센서 | 측정값 | 참고 |
+|--------|--------|-------|
+| BME680 | 가스 저항 / IAQ | 휘발성 유기 화합물 |
+| PMSA003I | PM1.0, PM2.5, PM10 | [공기 질 측정값](#air-quality-metrics) 참고 |
+| SEN55 | PM, VOC, NOx, 온도, 습도 | 다중 센서. VOC와 NOx 지수는 카드와 차트 계열로 표시됩니다 |
+| SEN6x | PM, CO₂, 온도, 습도 | 상태 레지스터는 항상 내보내집니다. 고장(팬, RH&T, 가스, CO₂, HCHO 또는 PM)을 보고하면, 고장 이름이 센서 상태 카드와 각 공기 질 기록 항목에 나타납니다 |
 
-### Soil
+### 토양
 
-| Metric     | Unit    | Notes                                           |
-| ---------- | ------- | ----------------------------------------------- |
-| Soil Temp  | °C / °F | Reported alongside soil moisture by soil probes |
-| Soil Moist | %       | Volumetric water content                        |
+| 측정값 | 단위 | 참고 |
+|--------|------|-------|
+| 토양 온도 | °C / °F | 토양 수분과 함께 토양 탐침이 보고합니다 |
+| 토양 수분 | % | 체적 함수율 |
 
-Both appear as info cards on the node detail screen, next to the other environment readings.
+두 값 모두 노드 상세 화면에서 다른 환경 측정값 옆의 정보 카드로 표시됩니다.
 
-Soil probe and water-quality sonde chemistry (pH, conductivity, salinity, NPK, dissolved oxygen, ORP, turbidity, nitrate, ammonium, oxygen demand, solar irradiance) appears as a **Soil & Water** row of info cards on the node detail screen once a node reports any of it, and is included in the node database export. It has no chart or log screen, and the row has no request button.
+토양 탐침과 수질 측정 센서의 화학 값(pH, 전도도, 염분, NPK, 용존 산소, ORP, 탁도, 질산염, 암모늄, 산소 요구량, 일사량)은 노드가 그중 하나라도 보고하면, 노드 상세 화면의 **토양과 수질** 정보 카드 줄로 나타나며 노드 데이터베이스 내보내기에도 포함됩니다. 이 값에는 차트나 기록 화면이 없고, 이 줄에는 요청 버튼이 없습니다.
 
-### Light & UV
+### 빛과 UV
 
-| Sensor   | Metric                                 |
-| -------- | -------------------------------------- |
-| OPT3001  | Ambient light (lux) |
-| VEML7700 | Ambient light (lux) |
-| LTR390   | UV index                               |
+| 센서 | 측정값 |
+|--------|--------|
+| OPT3001 | 주변 빛 (lux) |
+| VEML7700 | 주변 빛 (lux) |
+| LTR390 | UV 지수 |
 
-### Weather and Other Readings
+### 날씨와 기타 측정값
 
-| Metric                                                 | Unit                 | Where it appears                                                                                                                                                                                                              |
-| ------------------------------------------------------ | -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Wind speed                                             | km/h or mph          | Card and chart. Sensors report meters per second; the app converts to match your unit setting, and the chart uses the same unit as the card                                                                   |
-| Wind direction, gust, and lull                         | degrees, km/h or mph | Listed with each reading on the Environment Metrics screen; not charted                                                                                                                                                       |
-| Rainfall, last hour and last 24 hours                  | mm or in             | Listed with each reading on the Environment Metrics screen; not charted                                                                                                                                                       |
-| Lightning, strikes in the last hour and storm distance | count, km or mi      | Card and listed with each reading on the Environment Metrics screen; not charted. From an AS3935 detector. Storm distance is always in km or mi, since the detector resolves whole kilometers |
-| 복사                                                     | µR/h                 | Card and chart                                                                                                                                                                                                                |
-| 무게                                                     | kg or lb             | Card only — load cells, such as a beehive scale                                                                                                                                                                               |
-| 거리                                                     | mm or in             | Card only — water level, from a distance sensor                                                                                                                                                                               |
-| Dew point                                              | °C or °F             | Card only — computed from temperature and humidity                                                                                                                                                                            |
-| 1-Wire temperature                                     | °C or °F             | Card and chart, up to eight DS18B20-style probes                                                                                                                                                                              |
-| ADC voltage                                            | V                    | Card and chart, up to eight raw analog channels                                                                                                                                                                               |
+| 측정값 | 단위 | 표시 위치 |
+|--------|------|------------------|
+| 풍속 | km/h 또는 mph | 카드와 차트. 센서는 초당 미터로 보고하며, 앱은 단위 설정에 맞게 변환합니다. 차트는 카드와 같은 단위를 사용합니다 |
+| 풍향, 돌풍, 최소 풍속 | 도, km/h 또는 mph | 환경 측정 화면에서 각 측정값과 함께 나열됩니다. 차트에는 표시되지 않습니다 |
+| 강우량, 지난 한 시간과 지난 24시간 | mm 또는 in | 환경 측정 화면에서 각 측정값과 함께 나열됩니다. 차트에는 표시되지 않습니다 |
+| 번개, 지난 한 시간의 낙뢰 횟수와 폭풍 거리 | 횟수, km 또는 mi | 카드와 환경 측정 화면에서 각 측정값과 함께 나열됩니다. 차트에는 표시되지 않습니다. AS3935 검출기에서 옵니다. 검출기는 킬로미터 단위로만 거리를 구하므로, 폭풍 거리는 항상 km 또는 mi로 표시됩니다 |
+| 방사선 | µR/h | 카드와 차트 |
+| 무게 | kg 또는 lb | 카드만 표시. 벌통 저울 같은 로드셀 |
+| 거리 | mm 또는 in | 카드만 표시. 거리 센서로 측정한 수위 |
+| 이슬점 | °C 또는 °F | 카드만 표시. 온도와 습도로 계산 |
+| 1-Wire 온도 | °C 또는 °F | 카드와 차트. DS18B20 계열 탐침 최대 8개 |
+| ADC 전압 | V | 카드와 차트. 원시 아날로그 채널 최대 8개 |
 
-## Power Metrics
+## 전력 측정값
 
-Nodes with INA-series power sensors can report:
+INA 계열 전력 센서가 있는 노드는 다음을 보고할 수 있습니다.
 
-| Metric | 설명                              |
-| ------ | ------------------------------- |
-| 전압     | Per-channel voltage reading     |
-| 전류     | Per-channel current draw, in mA |
+| 측정값 | 설명 |
+|--------|-------------|
+| 전압 | 채널별 전압 값 |
+| 전류 | 채널별 전류 소모량, mA 단위 |
 
-The node detail screen shows read-only cards for every channel that reported data, up to eight. Use the chart button on the **Power Metrics** row to open the chart screen, which lists a chip for every channel that reported data — up to eight — and charts the one you select. Rename a channel there, in the label field under the chips, to something like Solar or Battery. There is no separate wattage reading; the app charts voltage and current, and does not compute power from them.
+노드 상세 화면에는 데이터를 보고한 채널마다, 최대 8개까지 읽기 전용 카드가 나타납니다. **전력 측정값** 줄의 차트 버튼을 누르면 차트 화면이 열립니다. 이 화면에는 데이터를 보고한 모든 채널의 칩이 최대 8개까지 나타나며, 선택한 채널을 차트로 보여 줍니다. 칩 아래의 이름 칸에서 채널 이름을 태양광이나 배터리처럼 바꿀 수 있습니다. 별도의 와트 값은 없습니다. 앱은 전압과 전류를 차트로 보여 주며, 이 값으로 전력을 계산하지 않습니다.
 
-Useful for monitoring solar charging or battery health on remote nodes.
+원격 노드의 태양광 충전이나 배터리 상태를 확인하는 데 유용합니다.
 
-## Configuring Telemetry
+## 텔레메트리 구성
 
-1. Navigate to **Settings → Module configuration → Telemetry**.
-2. Each metric group has its own enable toggle and its own interval:
+1. **설정 → 모듈 구성 → 텔레메트리**로 이동하세요.
+2. 측정값 그룹마다 고유한 켜기 스위치와 간격이 있습니다.
+   - **기기 측정값** — 배터리, 전압, 가동 시간, ChUtil, AirUtil. 이 스위치인 **기기 측정값 방송**은 펌웨어 2.7.13 이상에서만 나타납니다. 끄면 노드는 이 측정값을 메시에 더 이상 방송하지 않고, 연결된 앱에는 계속 보냅니다. 이전 펌웨어에서는 간격은 바꿀 수 있지만 방송을 끌 수는 없습니다
+   - **환경 측정값** — 온도, 습도, 기압 및 기타 센서 값
+   - **공기 질 측정값** — 입자 및 CO₂ 값
+   - **전력 측정값** — 채널별 전압과 전류 값
 
-   - **Device Metrics** — battery, voltage, uptime, ChUtil, and AirUtil. Its toggle, **Broadcast Device Metrics**, appears only on firmware 2.7.13 and later. Turned off, the node stops broadcasting these metrics to the mesh but still sends them to the connected app; on older firmware you can change the interval but not stop the broadcast
-   - **Environment Metrics** — temperature, humidity, pressure and the other sensor readings
-   - **Air Quality Metrics** — particulate and CO₂ readings
-   - **Power Metrics** — the per-channel voltage and current readings
+   환경에는 추가 스위치인 **기기 화면에 표시**가 있어, 측정값을 노드 자체 화면에도 보여 줄 수 있습니다.
+   또한 **화씨로 표시**를 켜면 노드 화면의 온도를 화씨로 보여 줍니다.
+   전력에는 같은 목적의 **전력 화면**이 있습니다.
 
-   Environment has an extra toggle, **Show on device screen**, to show its readings on the node's own
-   screen, and **Display Fahrenheit** to show its temperatures there in Fahrenheit. Power has
-   **Power Screen** for the same purpose.
+### 간격 고르기
 
-### Choosing an Interval
+이 값들은 대략적인 기준이며 정해진 일정이 아닙니다. 혼잡한 메시에서는 펌웨어가
+온라인 노드 수에 따라 간격을 자동으로 늘립니다. 그래서 메시 크기에 맞추어 직접 조정할 필요가 없습니다.
+배터리를 아끼려는 경우에만 의도적으로 간격을 늘리세요.
 
-These are nominal values, not hard schedules. On a congested mesh the firmware automatically
-backs off to longer intervals based on how many nodes are online, so you do not need to
-hand-tune them for mesh size. Lengthen them deliberately only to save battery.
 
-## Air Quality Metrics
+## 공기 질 측정값
 
-Nodes with particulate matter or CO₂ sensors report air quality data:
+입자 또는 CO₂ 센서가 있는 노드는 공기 질 데이터를 보고합니다.
 
-| Metric                | Unit  | 설명                                                                 |
-| --------------------- | ----- | ------------------------------------------------------------------ |
-| PM1.0 | µg/m³ | Ultrafine particulate matter                                       |
-| PM2.5 | µg/m³ | Fine particulate matter                                            |
-| PM10                  | µg/m³ | Coarse particulate matter                                          |
-| VOC Index             | 1–500 | Volatile organic compounds, from a Sensirion SGP40, SGP41 or SEN5x |
-| NOx Index             | 1–500 | Nitrogen oxides, from a Sensirion SGP41 or SEN5x                   |
-| CO₂                   | ppm   | Carbon dioxide concentration                                       |
+| 측정값 | 단위 | 설명 |
+|--------|------|-------------|
+| PM1.0 | µg/m³ | 초미세먼지 |
+| PM2.5 | µg/m³ | 미세먼지 |
+| PM10 | µg/m³ | 조대먼지 |
+| VOC 지수 | 1–500 | 휘발성 유기 화합물. Sensirion SGP40, SGP41 또는 SEN5x에서 측정 |
+| NOx 지수 | 1–500 | 질소 산화물. Sensirion SGP41 또는 SEN5x에서 측정 |
+| CO₂ | ppm | 이산화탄소 농도 |
 
-CO₂ sensors such as the SCD4x also report their own temperature and humidity, which appear alongside the readings above. From PM2.5 history the app additionally derives an **EPA NowCast AQI** value.
+SCD4x 같은 CO₂ 센서는 자체 온도와 습도도 보고하며, 이 값은 위의 측정값 옆에 나타납니다. 앱은 PM2.5 기록에서 **EPA NowCast AQI** 값을 추가로 계산합니다.
 
-The CO₂ reading is color-coded by severity (Good → Stuffy → Poor → Unsafe → Evacuate). See [Node Metrics — Air Quality](node-metrics#air-quality-metrics) for the exact ppm bands, colors, and AQI detail.
+CO₂ 값은 심각도에 따라 색으로 구분됩니다(좋음 → 답답함 → 나쁨 → 위험 → 대피). 정확한 ppm 구간, 색, AQI 자세한 내용은 [노드 측정값 — 공기 질](node-metrics#air-quality-metrics)을 참고하세요.
 
-Air quality data can be viewed as info cards on the node detail screen, charted over time, and exported to CSV.
+공기 질 데이터는 노드 상세 화면에서 정보 카드로 보고, 시간에 따라 차트로 표시하고, CSV로 내보낼 수 있습니다.
 
-## Viewing Telemetry
+## 텔레메트리 보기
 
-1. Navigate to **Nodes** and select a node.
-2. The **Telemetry** section lists a row for each metric type — Device, Environment, Air Quality, Power, Host, PAX, and the rest — whether or not this node has reported it. A row fills in with readings, and grows a chart button, once that node has sent that kind of telemetry. An empty row means nothing has arrived, not that the sensor is missing. **Soil & Water** is the exception: its row appears only after the node reports soil or water readings.
-3. Use the chart button on a row to open that metric's history, where you can pick a time frame. The Device, Environment, Air Quality, Power, Signal Quality, and Position screens also export their readings as CSV.
+1. **노드**로 이동한 뒤 노드를 선택하세요.
+2. **텔레메트리** 항목에는 측정 종류마다 줄이 있습니다. 기기, 환경, 공기 질, 전력, 호스트, PAX 등입니다. 이 노드가 보고했는지와 관계없이 모두 나타납니다. 노드가 그 종류의 텔레메트리를 보내면 줄에 값이 채워지고 차트 버튼이 생깁니다. 빈 줄은 아무것도 도착하지 않았다는 뜻이며, 센서가 없다는 뜻이 아닙니다. **토양과 수질**만 예외입니다. 노드가 토양이나 수질 값을 보고한 뒤에야 줄이 나타납니다.
+3. 줄의 차트 버튼을 눌러 그 측정값의 기록을 열고, 기간을 고를 수 있습니다. 기기, 환경, 공기 질, 전력, 신호 품질, 위치 화면은 값을 CSV로도 내보낼 수 있습니다.
 
-![Node detail screen with the telemetry chart action menu open](../../assets/screenshots/node-metrics_telemetric_actions.png)
+![차트 작업 메뉴가 열린 노드 상세 화면](../../assets/screenshots/node-metrics_telemetric_actions.png)
 
-## Troubleshooting
+## 문제 해결
 
-- **No environment data showing?** The remote node needs a physical sensor connected (e.g., BME280 on I2C). Device telemetry (battery, uptime) is always available, but environment metrics require hardware.
-- **Stale readings?** Check the reporting interval — very long intervals (7200s+) mean data updates infrequently. Also verify the remote node is still online.
-- **Sensor conflict on I2C bus?** Some sensors share I2C addresses. If you have multiple sensors on the same bus, check for address collisions in the node's serial debug output.
+- **환경 데이터가 보이지 않나요?** 원격 노드에 실제 센서가 연결되어 있어야 합니다(예: I2C의 BME280). 기기 텔레메트리(배터리, 가동 시간)는 항상 사용할 수 있지만, 환경 측정값에는 하드웨어가 필요합니다.
+- **값이 오래되었나요?** 보고 간격을 확인하세요. 아주 긴 간격(7200초 이상)이면 데이터가 드물게 갱신됩니다. 원격 노드가 아직 온라인인지도 확인하세요.
+- **I2C 버스에서 센서가 충돌하나요?** 일부 센서는 I2C 주소를 공유합니다. 같은 버스에 센서가 여러 개 있다면, 노드의 시리얼 디버그 출력에서 주소 충돌이 있는지 확인하세요.
 
-## Related Topics
+## 관련 항목
 
-- [Node Metrics](node-metrics) — view telemetry data on the node detail screen
-- [Settings — Modules & Admin](settings-module-admin) — telemetry module configuration
-- [Units & Locale](units-and-locale) — temperature and pressure display units
+- [노드 측정값](node-metrics) — 노드 상세 화면에서 텔레메트리 데이터 보기
+- [설정 — 모듈과 관리](settings-module-admin) — 텔레메트리 모듈 구성
+- [단위와 지역 설정](units-and-locale) — 온도와 기압 표시 단위

@@ -1,6 +1,6 @@
 ---
 title: MQTT
-parent: User Guide
+parent: 사용자 가이드
 nav_order: 11
 last_updated: 2026-12-22
 description: Bridge your mesh to the internet — MQTT broker setup, encryption layers, and map reporting.
@@ -12,181 +12,154 @@ aliases:
 
 # MQTT
 
-MQTT bridges your mesh network to the internet, enabling long-range communication beyond radio range.
+MQTT는 메시 네트워크를 인터넷에 연결하여, 무선 범위를 넘어선 장거리 통신을 가능하게 합니다.
 
-## Overview
+## 개요
 
-The MQTT module connects your node to an MQTT broker, allowing:
+MQTT 모듈은 노드를 MQTT 브로커에 연결하여 다음을 가능하게 합니다:
+- 인터넷을 통해 서로 다른 물리적 메시에 있는 노드에 메시지 전달
+- 홈 오토메이션 및 모니터링 시스템과의 연동
+- 노드 위치를 공개 MT_SW 지도에 게시
+- 로깅 및 알림을 위한 사용자 지정 데이터 파이프라인
 
-- Messages to reach nodes on different physical meshes via the internet
-- Integration with home automation and monitoring systems
-- Publishing node positions to the public MT_SW map
-- Custom data pipelines for logging and alerting
-
-## How It Works
+## 작동 방식
 
 ```text
 [Your Node] → Radio → [Gateway Node with Wi-Fi] → MQTT Broker → [Remote Gateway] → Radio → [Remote Node]
 ```
 
-A gateway node with internet access (Wi-Fi or Ethernet) publishes mesh messages to an MQTT topic. Remote gateways subscribed to the same topic inject those messages into their local mesh.
+인터넷(Wi-Fi 또는 이더넷)에 연결된 게이트웨이 노드가 메시 메시지를 MQTT 토픽에 게시합니다. 같은 토픽을 구독하는 원격 게이트웨이는 그 메시지를 자기 로컬 메시에 전달합니다.
 
 ## 설정
 
-### Enabling MQTT
+### MQTT 켜기
 
-1. Navigate to **Settings → Module configuration → MQTT**.
-2. Turn on **MQTT Enabled**.
-3. Configure the broker connection:
+1. **설정 → 모듈 설정 → MQTT**로 이동합니다.
+2. **MQTT 사용**을 켭니다.
+3. 브로커 연결을 설정합니다:
 
-| Setting                 | 설명                                                                                                                                                          | 기본값                                                                                                    |
-| ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
-| **Address**             | MQTT broker hostname. Empty means the public broker                                                                                         | mqtt.meshtastic.org                                                    |
-| **Username**            | Broker authentication                                                                                                                                       | meshdev                                                                                                |
-| **Password**            | Broker authentication                                                                                                                                       | large4cats                                                                                             |
-| **Encryption Enabled**  | Publish packets still encrypted with the channel key                                                                                                        | 활성화                                                                                                    |
-| **JSON Output Enabled** | Shown only for a node on firmware older than 2.8, or while the setting is still on. See [Message Formats](#message-formats) | Disabled                                                                                               |
-| **TLS Enabled**         | Secure connection to broker                                                                                                                                 | Disabled                                                                                               |
-| **Root Topic**          | Base topic for messages. Letters in any script are accepted. An empty field uses the firmware default                       | `msh`, which the node rewrites to `msh/<REGION>` when you set a region while it uses the public broker |
-| **MQTT Client Proxy**   | Relay MQTT through the connected app                                                                                                                        | Disabled                                                                                               |
-| **Map Reporting**       | Report position to public map                                                                                                                               | Disabled                                                                                               |
+| 설정 | 설명 | 기본값 |
+|---------|-------------|---------|
+| **주소** | MQTT 브로커 호스트 이름. 비워 두면 공개 브로커를 사용합니다 | mqtt.meshtastic.org |
+| **사용자 이름** | 브로커 인증 | meshdev |
+| **비밀번호** | 브로커 인증 | large4cats |
+| **암호화 사용** | 채널 키로 여전히 암호화된 상태의 패킷을 게시합니다 | 사용 |
+| **JSON 출력 사용** | 펌웨어 2.8 이전 버전의 노드이거나 설정이 아직 켜져 있을 때만 표시됩니다. [메시지 형식](#message-formats) 참고 | 사용 안 함 |
+| **TLS 사용** | 브로커와의 보안 연결 | 사용 안 함 |
+| **루트 토픽** | 메시지의 기본 토픽. 모든 문자 체계의 글자를 사용할 수 있습니다. 빈 칸이면 펌웨어 기본값을 사용합니다 | `msh`; 공개 브로커를 쓰는 동안 지역을 설정하면 노드가 이를 `msh/<REGION>`으로 바꿉니다 |
+| **MQTT 클라이언트 프록시** | 연결된 앱을 통해 MQTT를 중계합니다 | 사용 안 함 |
+| **지도 보고** | 공개 지도에 위치를 보고합니다 | 사용 안 함 |
 
-A root the node would reject turns the field red and blocks **Save**: spaces or control characters, `+` or `#`, a trailing slash, two slashes in a row, or a last segment of `2`. The field takes at most 31 bytes (æ, ø and å count as two) and ignores typing past that.
+노드가 거부할 루트 토픽을 입력하면 칸이 빨간색으로 바뀌고 **저장**이 막힙니다. 공백이나 제어 문자, `+` 또는 `#`, 끝의 슬래시, 연속된 슬래시 두 개, 마지막 부분이 `2`인 경우가 여기에 해당합니다. 이 칸은 최대 31바이트를 받으며(æ, ø, å는 2바이트로 셉니다), 그 이상 입력하면 무시합니다.
 
-### Connection Status and Test Connection
+### 연결 상태와 연결 테스트
 
-The top of the MQTT settings screen shows the status of the relay this app runs:
-**Connected**, **Connecting…**, **Reconnecting…**, **Disconnected**, or **Inactive**. It reads
-**Inactive** whenever the app is not relaying, which includes the normal case of a node
-reaching the broker over its own Wi-Fi or Ethernet. The node's own connection to the broker is
-not reported here.
+MQTT 설정 화면 위쪽에는 이 앱이 운영하는 중계의 상태가 표시됩니다:
+**연결됨**, **연결 중…**, **다시 연결 중…**, **연결 끊김**, 또는 **비활성**. 앱이 중계하지 않을 때는 항상 **비활성**으로 표시되며, 이는 노드가 자체 Wi-Fi나 이더넷으로 브로커에 도달하는 일반적인 경우도 포함합니다. 노드 자체의 브로커 연결은 여기에 표시되지 않습니다.
 
-When the broker accepts the connection but refuses a subscription, the status names the refused
-topics and the broker's reason: _Connected, but the broker refused every topic_ when nothing was
-granted, or _Connected, but the broker refused_ followed by the topics when only some were. A
-broker's access-control list is the usual cause.
+브로커가 연결은 받아들였지만 구독을 거부하면, 상태에 거부된 토픽과 브로커의 이유가 표시됩니다. 아무것도 허용되지 않았을 때는 *연결됨, 하지만 브로커가 모든 토픽을 거부함*, 일부만 허용되었을 때는 *연결됨, 하지만 브로커가 거부함* 뒤에 토픽 목록이 붙습니다. 보통 원인은 브로커의 접근 제어 목록입니다.
 
-**Test connection** probes the broker before you commit the settings to the node, and
-distinguishes the failure modes: the hostname not resolving, the TCP connection being refused,
-TLS failing, the attempt timing out, or the broker rejecting your credentials with a reason.
+**연결 테스트**는 설정을 노드에 저장하기 전에 브로커를 확인하고, 실패 원인을 구분합니다: 호스트 이름이 확인되지 않음, TCP 연결이 거부됨, TLS 실패, 시도 시간 초과, 또는 브로커가 이유와 함께 인증 정보를 거부함.
 
-On desktop, a broker whose certificate comes from a private certificate authority works once that
-authority is trusted by the operating system. Restart the app after adding the authority.
+데스크톱에서는 개인 인증 기관(private certificate authority)이 발급한 인증서를 쓰는 브로커가, 운영체제가 그 인증 기관을 신뢰하도록 설정된 후에야 작동합니다. 인증 기관을 추가한 뒤에는 앱을 다시 시작하세요.
 
-In the web app, the browser reaches a broker only over WebSocket. With a bare broker address,
-the default `mqtt.meshtastic.org` included, **Test connection** and **Find topics near you** stop
-with "A browser reaches MQTT only over WebSocket. Set the broker address to its wss:// URL.", and
-so does the status once **MQTT Client Proxy** has the app relay; without it the status stays
-**Inactive**. This covers only what the app itself connects to; a node reaching the broker over
-its own Wi-Fi is unaffected.
+웹 앱에서 브라우저는 브로커에 WebSocket으로만 접속할 수 있습니다. 기본 `mqtt.meshtastic.org`를 포함해 브로커 주소를 그대로 두면, **연결 테스트**와 **내 주변 토픽 찾기**는 "브라우저는 MQTT에 WebSocket으로만 접속할 수 있습니다. 브로커 주소를 wss:// 주소로 설정하세요."라는 메시지와 함께 멈춥니다. **MQTT 클라이언트 프록시**로 앱이 중계하고 있으면 상태 표시도 같은 이유로 멈추며, 프록시가 꺼져 있으면 상태는 **비활성**으로 남습니다. 이는 앱 자체가 연결하는 대상에만 해당하며, 노드가 자체 Wi-Fi로 브로커에 접속하는 것에는 영향이 없습니다.
 
-### Find Topics Near You
+### 내 주변 토픽 찾기
 
-The region topic (`msh/US`) carries every gateway in the region. **Find topics near you**, under
-the root topic field, listens to the broker for one minute and lists the narrower roots in use
-around you, with the number of nodes heard on each.
+지역 토픽(`msh/US`)에는 그 지역의 모든 게이트웨이가 실려 옵니다. 루트 토픽 칸 아래의 **내 주변 토픽 찾기**는 브로커를 1분 동안 듣고, 주변에서 사용 중인 더 좁은 루트 목록을 각 토픽에서 들린 노드 수와 함께 보여 줍니다.
 
-- **Near you** lists the region, then the country when the broker shows it in use (`msh/EU_868/DE`),
-  then your state or province and city, named from the node's position or, failing that, the
-  location of the phone or computer you use. Place names come from that device's geocoder where it has
-  one (Android), which may look them up online; the location itself never reaches the broker. Community roots whose names don't say where they are (`msh/US/DMV`)
-  follow when they serve your area, from a directory the app refreshes from the Meshtastic API.
-- **Active topics** lists every other root heard. Roots under your state or city come first, then
-  roots in neighboring states, then the rest.
-- **Custom topic** takes any root the node accepts: up to 31 bytes (letters like æ, ø and å take
-  two), no trailing slash, no `+` or `#`. Suggestions keep your place's own letters, so
-  a root like `msh/EU_868/NO/Østlandet` is offered and saved as written.
+- **내 주변**에는 지역이 먼저 나오고, 브로커가 사용 중인 것으로 보여 주면 국가(`msh/EU_868/DE`)가 나옵니다. 그다음은 노드의 위치에서 가져온 주/도와 도시, 또는 그것이 없으면 사용 중인 휴대폰이나 컴퓨터의 위치에서 가져온 주/도와 도시입니다. 장소 이름은 그 기기의 지오코더가 있는 경우(Android) 그 지오코더에서 가져오며, 이 과정에서 온라인 조회가 이루어질 수 있습니다. 위치 자체는 브로커에 전달되지 않습니다. 이름만으로는 어디인지 알 수 없는 커뮤니티 루트(`msh/US/DMV`)는 그 지역을 담당할 때 뒤에 표시되며, 이 목록은 앱이 Meshtastic API에서 주기적으로 갱신하는 디렉터리에서 가져옵니다.
+- **활성 토픽**에는 들린 다른 모든 루트가 나옵니다. 내 주나 도시 아래의 루트가 먼저 나오고, 이웃 주의 루트, 그다음 나머지 순서입니다.
+- **사용자 지정 토픽**은 노드가 허용하는 모든 루트를 받습니다: 최대 31바이트(æ, ø, å 같은 글자는 2바이트로 셉니다), 끝에 슬래시 없음, `+`나 `#` 없음. 추천 목록은 내 장소의 고유 글자를 그대로 유지하므로, `msh/EU_868/NO/Østlandet` 같은 루트도 적힌 그대로 제안되고 저장됩니다.
 
-The finder only subscribes and publishes nothing. Picking a topic fills in the root topic field,
-and nothing reaches the node until you save. It needs the LoRa region to be set. Without a
-location, or on desktop, it still lists the region and every root it hears.
+찾기 기능은 구독만 하며 아무것도 게시하지 않습니다. 토픽을 고르면 루트 토픽 칸이 채워지지만, 저장하기 전에는 노드로 아무것도 전송되지 않습니다. LoRa 지역이 설정되어 있어야 합니다. 위치가 없거나 데스크톱에서는 지역과 들리는 모든 루트를 그대로 보여 줍니다.
 
-### MQTT Proxy in This App
+### 이 앱의 MQTT 프록시
 
-If your node has no internet access of its own, it can use the app as its MQTT gateway. Turn on **MQTT Enabled** and **MQTT Client Proxy** in the module config. The app then relays MQTT traffic between the node and the broker over your phone's or computer's internet connection.
+노드에 자체 인터넷 접속이 없다면, 앱을 MQTT 게이트웨이로 쓸 수 있습니다. 모듈 설정에서 **MQTT 사용**과 **MQTT 클라이언트 프록시**를 켜세요. 그러면 앱이 휴대폰이나 컴퓨터의 인터넷 연결을 통해 노드와 브로커 사이의 MQTT 트래픽을 중계합니다.
 
-The **MQTT proxy in this app** toggle at the top of the MQTT settings screen shows whether this relay is running and lets you cut it off (or restart it) immediately, without editing and re-saving the node's MQTT configuration. A root topic containing `+` or `#` stops the relay with **MQTT stopped: the root topic contains + or #. Remove it in MQTT settings.** Remove the character, save the MQTT settings, and turn the relay back on once the node reconnects.
+MQTT 설정 화면 위쪽의 **이 앱의 MQTT 프록시** 스위치는 이 중계가 실행 중인지 보여 주며, 노드의 MQTT 설정을 고치고 다시 저장하지 않아도 즉시 끊거나 다시 시작할 수 있게 해 줍니다. 루트 토픽에 `+`나 `#`가 들어 있으면 중계가 **MQTT 중지됨: 루트 토픽에 + 또는 #가 있습니다. MQTT 설정에서 제거하세요.** 메시지와 함께 멈춥니다. 해당 문자를 지우고, MQTT 설정을 저장한 뒤, 노드가 다시 연결되면 중계를 다시 켜세요.
 
-### Default MT_SW Broker
+### 기본 공개 브로커
 
-The community maintains a public broker at `mqtt.meshtastic.org`. This is intended for general use and testing.
+커뮤니티는 `mqtt.meshtastic.org`에 공개 브로커를 운영합니다. 이는 일반 사용과 테스트를 위한 것입니다.
 
-When this app relays MQTT for the node, connections to that broker always use TLS on port 8883 even if **TLS Enabled** is off. That upgrade is the app's own, and the switch says so. A node that reaches the broker over its own Wi-Fi or Ethernet forces nothing: it uses **TLS Enabled** as stored, so turn it on yourself or the node connects in the clear on port 1883. For any other broker the toggle decides in both cases. A port written in the address, as in `broker.example.com:8884`, is kept; without one, TLS uses port 8883 and plain connections use 1883.
+이 앱이 노드를 위해 MQTT를 중계할 때는, **TLS 사용**이 꺼져 있어도 그 브로커 연결은 항상 포트 8883의 TLS를 사용합니다. 이 상향 전환은 앱 자체의 기능이며, 스위치에도 그렇게 표시됩니다. 노드가 자체 Wi-Fi나 이더넷으로 브로커에 접속할 때는 아무것도 강제로 바꾸지 않습니다. 저장된 **TLS 사용** 값을 그대로 쓰므로, 직접 켜지 않으면 노드는 포트 1883으로 암호화 없이 연결합니다. 다른 브로커의 경우에는 두 경우 모두 스위치가 결정합니다. 주소에 `broker.example.com:8884`처럼 포트를 직접 적으면 그대로 유지되며, 포트를 적지 않으면 TLS는 8883, 일반 연결은 1883을 사용합니다.
 
-> 🔒 **Privacy:** Messages on the public broker are readable by anyone subscribed. Always use channel encryption for private communications.
+> 🔒 **개인정보 보호:** 공개 브로커의 메시지는 구독한 사람이라면 누구나 읽을 수 있습니다. 비공개 대화에는 항상 채널 암호화를 사용하세요.
 
-### Private Broker
+### 개인 브로커
 
-For better privacy and control, you can run your own MQTT broker:
-
-- Mosquitto (lightweight, open-source)
+더 나은 개인정보 보호와 관리를 위해 직접 MQTT 브로커를 운영할 수 있습니다:
+- Mosquitto (가볍고 오픈 소스)
 - HiveMQ
 - EMQX
 
-Configure your node to point to your private broker with appropriate credentials.
+노드가 개인 브로커를 가리키도록, 적절한 인증 정보와 함께 설정하세요.
 
-## Map Reporting
+## 지도 보고
 
-When **Map Reporting** is on, your node periodically publishes a map report to the broker. The report goes out unencrypted, whatever keys your channels use, and carries your node id, long and short name, approximate location, hardware model, role, firmware version, LoRa region, modem preset, and primary channel name.
+**지도 보고**가 켜져 있으면, 노드는 주기적으로 지도 보고를 브로커에 게시합니다. 이 보고는 채널이 어떤 키를 쓰든 암호화되지 않은 상태로 나가며, 노드 ID, 긴 이름과 짧은 이름, 대략적인 위치, 하드웨어 모델, 역할, 펌웨어 버전, LoRa 지역, 모뎀 프리셋, 기본 채널 이름을 담습니다.
 
-Turning it on opens a consent card. Turn on **I agree.** and choose a **Map Publish Interval** of one hour or more — the screen will not save until you do. A slider, with no label of its own, sets the position precision from 12 to 15, and the app shows the resulting accuracy as a ± distance, so you can publish an approximate location rather than an exact one.
+켜면 동의 카드가 열립니다. **동의합니다.**를 켜고 **지도 게시 간격**을 1시간 이상으로 고르세요. 그렇지 않으면 화면이 저장되지 않습니다. 이름이 따로 없는 슬라이더가 위치 정밀도를 12에서 15까지 정하며, 앱은 그 결과 정확도를 ± 거리로 보여 주므로, 정확한 위치 대신 대략적인 위치를 게시할 수 있습니다.
 
-Reports appear at [meshmap.net](https://meshmap.net) and similar community map services.
+보고는 [meshmap.net](https://meshmap.net) 및 비슷한 커뮤니티 지도 서비스에 나타납니다.
 
-> 🔒 **Privacy:** A map report is readable by anyone subscribed to the broker. Leave **Map Reporting** off if you do not want your approximate location published.
+> 🔒 **개인정보 보호:** 지도 보고는 브로커를 구독한 사람이라면 누구나 읽을 수 있습니다. 대략적인 위치를 공개하고 싶지 않다면 **지도 보고**를 끄세요.
 
-## Uplink vs Downlink
+## 업링크와 다운링크
 
-| Direction    | 설명                               |
-| ------------ | -------------------------------- |
-| **Uplink**   | Messages from mesh → MQTT broker |
-| **Downlink** | Messages from MQTT broker → mesh |
+| 방향 | 설명 |
+|-----------|-------------|
+| **업링크** | 메시 → MQTT 브로커 메시지 |
+| **다운링크** | MQTT 브로커 → 메시 메시지 |
 
-Uplink and downlink are per-channel settings, not MQTT module settings. Open **Settings → Channels**, tap the channel, and use **MQTT Uplink Enabled** and **MQTT Downlink Enabled**. Every channel you want bridged out needs uplink on, and every channel you want MQTT traffic injected into needs downlink on.
+업링크와 다운링크는 MQTT 모듈 설정이 아니라 채널별 설정입니다. **설정 → 채널**을 열고 채널을 누른 뒤 **MQTT 업링크 사용**과 **MQTT 다운링크 사용**을 사용하세요. 밖으로 연결하려는 모든 채널은 업링크를 켜야 하고, MQTT 트래픽을 들여오려는 모든 채널은 다운링크를 켜야 합니다.
 
-## Message Formats
+## 메시지 형식
 
-Gateways publish packets as binary MT_SW protobufs on the `/2/e/` topic, which is what node-to-node mesh bridging uses.
+게이트웨이는 패킷을 `/2/e/` 토픽에 이진 메시 protobufs로 게시하며, 노드 간 메시 연결에 이 형식을 씁니다.
 
-Firmware 2.7 and older can also publish human-readable JSON on the `/2/json/` topic for consumers outside the mesh, such as dashboards and home automation, when `json_enabled` is on. Firmware 2.8 removed JSON support and ignores the field. The app shows **JSON Output Enabled** only for a node on older firmware, or while the setting is still on, and while it is on the app's own MQTT proxy also subscribes to the `/2/json/` topic and decodes those payloads.
+펌웨어 2.7 및 그 이전 버전은 `json_enabled`가 켜져 있으면, 대시보드나 홈 오토메이션처럼 메시 밖의 사용자를 위해 사람이 읽을 수 있는 JSON을 `/2/json/` 토픽에도 게시할 수 있습니다. 펌웨어 2.8은 JSON 지원을 제거했으며 이 필드를 무시합니다. 앱은 **JSON 출력 사용**을 오래된 펌웨어 노드이거나 설정이 아직 켜져 있을 때만 보여 주며, 켜져 있는 동안 앱 자체의 MQTT 프록시도 `/2/json/` 토픽을 구독하고 그 페이로드를 해석합니다.
 
-## Encryption & Privacy
+## 암호화와 개인정보 보호
 
-Understanding the layered encryption model:
+계층형 암호화 모델은 다음과 같습니다:
 
-1. **Channel encryption** happens on the mesh _before_ MQTT. If your channel has a PSK, the MQTT payload is already encrypted — the broker and any subscribers see only the ciphertext.
-2. **Encryption Enabled** (the module setting) decides which copy of the packet the gateway publishes — it is not an extra layer. Leave it on and the broker receives the packet still encrypted with your channel key. Turn it off and the gateway publishes the decrypted packet, so anyone subscribed to the topic reads your messages in the clear. Turn it off only when you own the broker and want plain payloads for a dashboard.
-3. **TLS** encrypts the TCP connection to the broker itself, preventing network-level eavesdropping.
+1. **채널 암호화**는 MQTT보다 *앞서* 메시 안에서 일어납니다. 채널에 PSK가 있으면 MQTT 페이로드는 이미 암호화되어 있으며, 브로커와 모든 구독자는 암호문만 봅니다.
+2. **암호화 사용**(모듈 설정)은 게이트웨이가 패킷의 어느 사본을 게시할지 정합니다. 이것은 추가 계층이 아닙니다. 켜 두면 브로커는 패킷을 여전히 채널 키로 암호화된 상태로 받습니다. 끄면 게이트웨이는 복호화된 패킷을 게시하므로, 토픽을 구독한 사람은 누구나 메시지를 평문으로 읽습니다. 브로커를 직접 소유하고 대시보드를 위해 평문 페이로드가 필요할 때만 끄세요.
+3. **TLS**는 브로커와의 TCP 연결 자체를 암호화하여, 네트워크 수준의 도청을 막습니다.
 
-> 🔒 **Security:** The default public channel has a well-known key. Messages on the default channel sent via MQTT are effectively **unencrypted** — anyone can decode them. Always use a custom PSK for private communications.
+> 🔒 **보안:** 기본 공개 채널은 잘 알려진 키를 씁니다. 기본 채널에서 MQTT로 보낸 메시지는 사실상 **암호화되지 않은 상태**이며, 누구나 해독할 수 있습니다. 비공개 대화에는 항상 사용자 지정 PSK를 쓰세요.
 
-## Best Practices
+## 권장 사항
 
-- Use channel-level encryption (PSK) on channels that bridge to MQTT
-- Don't enable MQTT on a node with no internet access of its own unless **MQTT Client Proxy** is on (the node queues messages it can't send and wastes memory)
-- Use a private broker for sensitive deployments
-- Be mindful of airtime when downlinking messages from busy MQTT topics — every downlinked message consumes radio airtime on your local mesh
-- Consider enabling uplink-only if you only need to monitor your mesh remotely without injecting messages back
+- MQTT로 연결하는 채널에는 채널 수준 암호화(PSK)를 사용하세요
+- **MQTT 클라이언트 프록시**가 켜져 있지 않다면, 자체 인터넷 접속이 없는 노드에서는 MQTT를 켜지 마세요(보낼 수 없는 메시지를 노드가 대기열에 쌓아 메모리를 낭비합니다)
+- 민감한 환경에서는 개인 브로커를 사용하세요
+- 바쁜 MQTT 토픽의 메시지를 다운링크할 때는 전파 시간을 생각하세요. 다운링크되는 메시지마다 로컬 메시의 무선 시간을 씁니다
+- 메시지를 다시 넣지 않고 메시를 원격으로 지켜보기만 하면 된다면 업링크 전용 설정을 고려하세요
 
-## Troubleshooting
+## 문제 해결
 
-### MQTT Not Connecting
+### MQTT가 연결되지 않음
 
-- **Check Wi-Fi** — the gateway node must have an active internet connection (Wi-Fi or Ethernet). MQTT does not work over the LoRa radio link itself.
-- **Verify credentials** — with incorrect credentials, most brokers fail silently — double-check for trailing spaces.
-- **Firewall** — port 1883 (MQTT) or 8883 (MQTT over TLS) must be reachable. Some networks allow only web traffic (ports 80 and 443).
-- **DNS resolution** — if using a custom broker hostname, verify the node can resolve it. Try the broker's IP address directly.
+- **Wi-Fi 확인** — 게이트웨이 노드에 활성 인터넷 연결(Wi-Fi 또는 이더넷)이 있어야 합니다. MQTT는 LoRa 무선 링크 자체로는 작동하지 않습니다.
+- **인증 정보 확인** — 인증 정보가 틀리면 대부분의 브로커는 조용히 실패합니다. 끝에 공백이 없는지 다시 확인하세요.
+- **방화벽** — 포트 1883(MQTT) 또는 8883(TLS를 사용하는 MQTT)에 도달할 수 있어야 합니다. 일부 네트워크는 웹 트래픽(포트 80과 443)만 허용합니다.
+- **DNS 확인** — 사용자 지정 브로커 호스트 이름을 쓴다면 노드가 그 이름을 확인할 수 있는지 보세요. 브로커의 IP 주소를 직접 시도해 보세요.
 
-### Messages Not Bridging
+### 메시지가 연결되지 않음
 
-- **Check uplink/downlink settings** — if only uplink is enabled, messages flow from mesh to MQTT but not back. Enable downlink on the receiving gateway.
-- **Channel mismatch** — both gateways must share the same channel with the same PSK. A mismatch means messages are encrypted with different keys and appear as garbage.
-- **Topic mismatch** — both gateways must use exactly the same root topic. On the public broker, setting a region rewrites a default root to `msh/<REGION>` (for example `msh/US`), so gateways in different regions do not meet until you give both the same explicit root. Firmware 2.8.0 and older also rewrite a root starting with `msh` on a private broker.
-- **Ignore MQTT is on** — in a region with a duty-cycle limit, the node turns on **Ignore MQTT** (LoRa config, **Advanced**) when you set the region, and then drops every packet that reached it via MQTT. Turn it off on the receiving nodes, not only on the gateway.
-- **OK to MQTT is off** — on a public broker a gateway uplinks other nodes' packets only when the sending node has **OK to MQTT** (LoRa config, **Advanced**) on. Your own traffic bridges either way; your neighbors' does not until they opt in.
+- **업링크/다운링크 설정 확인** — 업링크만 켜져 있으면 메시지는 메시에서 MQTT로 흐르지만 돌아오지 않습니다. 받는 게이트웨이에서 다운링크를 켜세요.
+- **채널 불일치** — 두 게이트웨이는 같은 PSK를 가진 같은 채널을 써야 합니다. 불일치하면 메시지가 서로 다른 키로 암호화되어 해독할 수 없는 글자처럼 보입니다.
+- **토픽 불일치** — 두 게이트웨이는 정확히 같은 루트 토픽을 써야 합니다. 공개 브로커에서는 지역을 설정하면 기본 루트가 `msh/<REGION>`으로 다시 쓰이므로(예: `msh/US`), 두 게이트웨이에 같은 명시적 루트를 줄 때까지 서로 다른 지역의 게이트웨이는 만나지 못합니다. 펌웨어 2.8.0 이하는 개인 브로커에서도 `msh`로 시작하는 루트를 다시 씁니다.
+- **Ignore MQTT 켜짐** — 듀티 사이클 제한이 있는 지역에서는 지역을 설정할 때 노드가 **Ignore MQTT**(LoRa 설정, **고급**)를 켜고, 그 뒤 MQTT로 도달한 모든 패킷을 버립니다. 게이트웨이뿐 아니라 받는 노드에서도 끄세요.
+- **OK to MQTT 꺼짐** — 공개 브로커에서 게이트웨이는 보내는 노드가 **OK to MQTT**(LoRa 설정, **고급**)를 켜 둔 경우에만 다른 노드의 패킷을 업링크합니다. 내 트래픽은 어느 쪽이든 연결되지만, 이웃의 트래픽은 그들이 허용하기 전까지는 연결되지 않습니다.
 
-## Related Topics
+## 관련 항목
 
-- [Settings — Modules & Admin](settings-module-admin) — MQTT module configuration reference
-- [Messages & Channels](messages-and-channels) — channel encryption and PSK setup
-- [MQTT integration guide](https://meshtastic.org/docs/software/integrations/mqtt) — detailed MQTT documentation on meshtastic.org
+- [설정 — 모듈 & 관리](settings-module-admin) — MQTT 모듈 설정 참조
+- [메시지 & 채널](messages-and-channels) — 채널 암호화와 PSK 설정
+- [MQTT 연동 가이드](https://meshtastic.org/docs/software/integrations/mqtt) — meshtastic.org의 자세한 MQTT 문서
