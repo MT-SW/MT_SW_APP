@@ -1,6 +1,6 @@
 ---
-title: App Functions
-parent: User Guide
+title: وظائف التطبيق
+parent: دليل المستخدم
 nav_order: 19
 last_updated: 2026-10-21
 description: Expose mesh capabilities to the Android system and on-device AI assistants such as Gemini, so they can run mesh workflows without opening the app.
@@ -11,52 +11,52 @@ aliases:
   - assistant
 ---
 
-# App Functions
+# وظائف التطبيق
 
-App Functions expose MT_SW capabilities to the Android system and to on-device AI assistants (such as Gemini) through the Android App Functions API. With them enabled, an assistant can discover and trigger mesh workflows for you — for example sending a message or checking your mesh status — without you opening the app. App Functions are available on **Google-flavor Android builds only**.
+وظائف التطبيق تعرض إمكانيات MT_SW على نظام Android وعلى مساعدي الذكاء الاصطناعي المدمجين في الجهاز (مثل Gemini) عبر واجهة App Functions API في Android. عندما تكون مفعّلة، يستطيع المساعد أن يكتشف مهام الـ mesh ويشغّلها لك — مثلاً إرسال رسالة أو التحقق من حالة الـ mesh الخاصة بك — دون أن تفتح التطبيق. وظائف التطبيق متاحة على **إصدارات Google على Android فقط**.
 
-> ℹ️ **Note:** This is separate from the in-app **Chirpy** assistant. App Functions let the _system_ AI assistant act on your mesh; Chirpy is a conversational assistant inside the MT_SW app itself.
+> ℹ️ **ملاحظة:** هذا منفصل عن المساعد **Chirpy** داخل التطبيق. وظائف التطبيق تسمح لمساعد الذكاء الاصطناعي *الخاص بالنظام* بالتصرف على الـ mesh الخاص بك؛ أما Chirpy فهو مساعد محادثة داخل تطبيق MT_SW نفسه.
 
-## Enabling App Functions
+## تفعيل وظائف التطبيق
 
-Control App Functions from **Settings → System AI**. The screen has:
+تتحكم في وظائف التطبيق من **الإعدادات ← ذكاء النظام**. الشاشة فيها:
 
-- A **master toggle** labeled **"Allow AI access"**, with the subtitle _"Let system AI assistants (e.g. Gemini) discover and use mesh functions"_. When off, no functions are exposed to the system.
-- An **individual toggle for each function**, so you can expose only the capabilities you want.
+- **مفتاح رئيسي** بعنوان **"السماح بوصول الذكاء الاصطناعي"**، مع العنوان الفرعي *"دع مساعدي الذكاء الاصطناعي في النظام (مثل Gemini) يكتشفون وظائف الـ mesh ويستخدمونها"*. عند الإيقاف، لا تُعرض أي وظيفة للنظام.
+- **مفتاح منفرد لكل وظيفة**، حتى تعرض القدرات التي تريدها فقط.
 
-> ⚠️ **Important:** App Functions ship switched on. On a Google-flavor build the master toggle and every individual function, **Send message** included, start enabled — so an assistant can read your mesh data and send messages to your mesh until you turn **Allow AI access** off.
+> ⚠️ **مهم:** وظائف التطبيق تُشحن مفعّلة. في إصدار Google، المفتاح الرئيسي وكل وظيفة، بما فيها **إرسال رسالة**، تبدأ مفعّلة — لذلك يستطيع المساعد قراءة بيانات الـ mesh الخاصة بك وإرسال رسائل إلى الـ mesh حتى توقف **السماح بوصول الذكاء الاصطناعي**.
 
-The functions are grouped into a **Write functions** section (functions that change something or send data to your mesh) and a **Read functions** section (functions that only return information).
+الوظائف مجمّعة في قسم **وظائف الكتابة** (الوظائف التي تغيّر شيئاً أو ترسل بيانات إلى الـ mesh الخاص بك) وقسم **وظائف القراءة** (الوظائف التي تعيد معلومات فقط).
 
-![App Functions screen with master and per-function toggles](../../assets/screenshots/app-functions_settings.png)
+![شاشة وظائف التطبيق مع المفتاح الرئيسي ومفاتيح كل وظيفة](../../assets/screenshots/app-functions_settings.png)
 
-The screenshot has **Send message** and **Get recent messages** switched off to illustrate per-function control; a fresh install shows every switch on.
+الصورة فيها **إرسال رسالة** و**الحصول على الرسائل الأخيرة** مطفأتان لتوضيح التحكم بكل وظيفة على حدة؛ التثبيت الجديد يعرض كل المفاتيح مفعّلة.
 
-### Write Functions
+### وظائف الكتابة
 
-| Function         | What it does                                                                                                                                                                                                                                |
-| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Send message** | Sends a text message to a contact (direct message) or to a channel. It refuses text over 228 bytes, and sends at most five messages a minute, so keep assistant-composed messages short. |
+| الوظيفة | ماذا تفعل |
+|----------|--------------|
+| **إرسال رسالة** | يرسل رسالة نصية إلى جهة اتصال (رسالة مباشرة) أو إلى قناة. يرفض النص الذي يتجاوز 228 بايت، ويرسل خمس رسائل في الدقيقة كحد أقصى، لذلك اجعل الرسائل التي يكتبها المساعد قصيرة. |
 
-### Read Functions
+### وظائف القراءة
 
-| Function                | What it returns                                                                    |
-| ----------------------- | ---------------------------------------------------------------------------------- |
-| **Get mesh status**     | Whether you're connected to a node, and how many nodes are online. |
-| **Get node list**       | The list of nodes on your mesh.                                    |
-| **Get channel info**    | Information about your channels.                                   |
-| **Get device status**   | Status of your connected node.                                     |
-| **Get node details**    | Detailed information about a specific node.                        |
-| **Get mesh metrics**    | Telemetry and metrics from your mesh.                              |
-| **Get recent messages** | Recent messages from your conversations.                           |
-| **Get unread summary**  | A summary of unread messages.                                      |
+| الوظيفة | ماذا تعيد |
+|----------|-----------------|
+| **الحصول على حالة الـ mesh** | هل أنت متصل بعقدة، وكم عدد العقد المتصلة. |
+| **الحصول على قائمة العقد** | قائمة العقد في الـ mesh الخاص بك. |
+| **الحصول على معلومات القنوات** | معلومات عن قنواتك. |
+| **الحصول على حالة الجهاز** | حالة عقدتك المتصلة. |
+| **الحصول على تفاصيل العقدة** | معلومات مفصّلة عن عقدة محددة. |
+| **الحصول على مقاييس الـ mesh** | القياس عن بُعد والمقاييس من الـ mesh الخاص بك. |
+| **الحصول على الرسائل الأخيرة** | الرسائل الأخيرة من محادثاتك. |
+| **الحصول على ملخص غير المقروء** | ملخص للرسائل غير المقروءة. |
 
-## Privacy
+## الخصوصية
 
-> 🔒 **Privacy:** The **Send message** function lets an assistant send messages to your mesh on your behalf, and the read functions expose node, message, and metric data to it. Because all of them start enabled, the choice you make here is what to turn off rather than what to turn on. Each function has its own toggle, and **Allow AI access** turns all of them off at once.
+> 🔒 **الخصوصية:** وظيفة **إرسال رسالة** تسمح للمساعد بإرسال رسائل إلى الـ mesh الخاص بك نيابةً عنك، والوظائف القرائية تعرض له بيانات العقد والرسائل والمقاييس. ولأنها كلها تبدأ مفعّلة، فالاختيار الذي تقوم به هنا هو ما تطفئه وليس ما تشغّله. كل وظيفة لها مفتاحها الخاص، و**السماح بوصول الذكاء الاصطناعي** يطفئها كلها دفعة واحدة.
 
-## Related Topics
+## مواضيع ذات صلة
 
-- [Messages & Channels](messages-and-channels) — sending messages directly in the app
-- [Nodes](nodes) — the node list the read functions draw from
-- [Node Metrics](node-metrics) — the telemetry behind Get mesh metrics
+- [الرسائل والقنوات](messages-and-channels) — إرسال الرسائل مباشرة داخل التطبيق
+- [العقد](nodes) — قائمة العقد التي تستمد منها وظائف القراءة
+- [مقاييس العقد](node-metrics) — القياس عن بُعد الذي تقوم عليه "الحصول على مقاييس الـ mesh"

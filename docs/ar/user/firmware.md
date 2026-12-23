@@ -1,6 +1,6 @@
 ---
-title: Firmware Updates
-parent: User Guide
+title: تحديثات البرنامج الثابت
+parent: دليل المستخدم
 nav_order: 13
 last_updated: 2026-12-18
 description: Update your node's firmware over Bluetooth, Wi-Fi, or USB — OTA process, version channels, pre-flight checks, and recovery.
@@ -11,236 +11,297 @@ aliases:
   - flash
 ---
 
-# Firmware Updates
+# تحديثات البرنامج الثابت
 
-Keep your MT_SW node up to date with the latest firmware for new features, bug fixes, and security improvements.
+حافظ على عقدة mesh محدَّثة ببرنامجها الثابت الأحدث للحصول على الميزات الجديدة وإصلاحات الأخطاء وتحسينات الأمان.
 
-## Checking for Updates
+## التحقق من وجود تحديثات
 
-1. Open **Settings** for the connected node and, under **Advanced**, tap **Firmware Update**. The entry appears only for OTA-capable nodes.
-2. The screen opens with a card for your radio: its picture and name, the firmware it runs, and how the selected release compares: **Up to date**, **Version X is available**, or **Version X is older than this firmware** when installing it would downgrade the radio. **Advanced** on the card shows the PlatformIO target and architecture, for support.
-3. Below the card, pick a release channel. The selected release's notes sit under the **Update** button.
+1. افتح **الإعدادات** الخاصة بالعقدة المتصلة، ثم اضغط **تحديث البرنامج الثابت** تحت **متقدم**. يظهر هذا الخيار فقط للعقد التي تدعم التحديث عبر الهواء (OTA).
+2. تفتح الشاشة بطاقة لجهازك: صورته واسمه، والبرنامج الثابت الذي يعمل عليه، ومقارنة الإصدار المختار: **محدَّث**، أو **الإصدار X متوفر**، أو **الإصدار X أقدم من هذا البرنامج الثابت** عندما يؤدي تثبيته إلى الرجوع لإصدار أقدم. **متقدم** على البطاقة يعرض هدف PlatformIO والمعمارية، للدعم الفني.
+3. أسفل البطاقة، اختر قناة الإصدار. ملاحظات الإصدار المختار تظهر تحت زر **تحديث**.
 
-![The radio card with an update available](../../assets/screenshots/firmware_radio_card.png)
+![بطاقة الجهاز مع توفر تحديث](../../assets/screenshots/firmware_radio_card.png)
 
-The app also tells you when the connected node is behind the latest stable release. The **Connect** tab shows a **Firmware update available** card naming the installed and the stable version, and a notification says the same once per node and release. Its button reads **Update** when the app can update the node over the current connection, and opens the Firmware Update screen with the stable release selected. It reads **Open MT_SW_APP Flasher** when the app can't.
+التطبيق يخبرك أيضاً عندما تكون العقدة المتصلة خلف أحدث إصدار مستقر. تبويب **الاتصال** يعرض بطاقة **يتوفر تحديث للبرنامج الثابت** تذكر الإصدار المثبت والإصدار المستقر، وإشعار يقول الشيء نفسه مرة واحدة لكل عقدة وإصدار. زرها يقرأ **تحديث** عندما يستطيع التطبيق تحديث العقدة عبر الاتصال الحالي، ويفتح شاشة تحديث البرنامج الثابت مع اختيار الإصدار المستقر. ويقرأ **فتح أداة MT_SW_APP للكتابة** عندما لا يستطيع ذلك.
 
-## Update Methods
+## طرق التحديث
 
-The Firmware Update screen picks the method from how the node is connected. Its **Update** button carries the method's icon: Bluetooth, Wi-Fi or USB.
+تختار شاشة تحديث البرنامج الثابت الطريقة حسب طريقة اتصال العقدة. زر **تحديث** يحمل أيقونة الطريقة: بلوتوث أو Wi-Fi أو USB.
 
-| Connection     | nRF52             | ESP32     | RP2040            |
-| -------------- | ----------------- | --------- | ----------------- |
-| إعدادات بلوتوث | BLE OTA           | BLE OTA   | —                 |
-| Network        | —                 | Wi-Fi OTA | —                 |
-| USB            | USB File Transfer | —         | USB File Transfer |
+| الاتصال | nRF52 | ESP32 | RP2040 |
+|---|---|---|---|
+| بلوتوث | BLE OTA | BLE OTA | — |
+| الشبكة | — | Wi-Fi OTA | — |
+| USB | نقل ملفات USB | — | نقل ملفات USB |
 
-Where the table has no method, the screen says firmware updates are not supported over this connection. Connect another way, or use the [Web Flasher](https://flasher.meshtastic.org).
+عندما لا توجد طريقة في الجدول، تقول الشاشة إن تحديثات البرنامج الثابت غير مدعومة عبر هذا الاتصال. اتصل بطريقة أخرى، أو استخدم [أداة الكتابة عبر الويب](https://flasher.meshtastic.org).
 
-### OTA (Over-The-Air) via Bluetooth
+### التحديث عبر الهواء (OTA) عبر البلوتوث
 
-The most common update method for Android users:
+طريقة التحديث الأكثر شيوعاً لمستخدمي Android:
 
-> ⚠️ **Warning:** Interrupting a firmware update can leave the node unable to boot. Keep the phone nearby and both devices powered until the update completes.
+> ⚠️ **تحذير:** مقاطعة تحديث البرنامج الثابت قد تترك العقدة غير قادرة على الإقلاع. أبقِ الهاتف أو الحاسوب قريباً، وأبقِ الجهازين مشغّلين حتى يكتمل التحديث.
 
-1. Ensure your node is connected via Bluetooth.
-2. Navigate to the Firmware Update screen.
-3. Pick **Stable**, **Alpha**, **Nightly** or **Local File**, then select the desired firmware version.
-4. Check the **Before you update** list above the button: the radio is charged or plugged in, this device stays close to it, and the app stays open until it finishes. Over Wi-Fi the second line reads "This device and the radio stay on the same network", over USB "The cable stays plugged in".
-5. Tap **Update**. The update starts right away. With **Erase device during update** on, **Erase and update?** asks first. For **Local File** the button reads **Select Local File** and opens the file picker.
-6. Wait for the update to complete. The screen names the step it is on: **Getting your radio ready**, **Sending firmware**, then **Restarting your radio**. While the app is talking to the radio, **Details** shows what it is doing at that moment.
+1. تأكد أن عقدتك متصلة عبر البلوتوث.
+2. انتقل إلى شاشة تحديث البرنامج الثابت.
+3. اختر **مستقر** أو **ألفا** أو **يومي** أو **ملف محلي**، ثم اختر إصدار البرنامج الثابت المطلوب.
+4. تحقق من القائمة **قبل التحديث، تأكد من**: فوق الزر: أن الجهاز مشحون أو موصول بالكهرباء، وأن هاتفك أو حاسوبك يبقى قريباً منه، وأن التطبيق يبقى مفتوحاً حتى ينتهي. عبر Wi-Fi يقرأ السطر الثاني "هاتفك أو حاسوبك والجهاز يبقيان على الشبكة نفسها"، وعبر USB "يبقى الكابل موصولاً".
+5. اضغط **تحديث**. يبدأ التحديث فوراً. مع تفعيل **مسح الجهاز أثناء التحديث**، تسألك نافذة **المسح والتحديث؟** أولاً. عند **ملف محلي** يقرأ الزر **اختيار الملف المحلي** ويفتح منتقي الملفات.
+6. انتظر حتى يكتمل التحديث. الشاشة تذكر الخطوة الحالية: **تجهيز جهازك**، ثم **إرسال البرنامج الثابت**، ثم **إعادة تشغيل جهازك**. بينما يتحدث التطبيق مع الجهاز، يعرض **التفاصيل** ما يفعله في تلك اللحظة.
 
-![The checklist above the Update button](../../assets/screenshots/firmware_checklist.png)
+![قائمة التحقق فوق زر التحديث](../../assets/screenshots/firmware_checklist.png)
 
-![Sending firmware, with the transfer's progress](../../assets/screenshots/firmware_sending.png)
+![إرسال البرنامج الثابت، مع تقدم النقل](../../assets/screenshots/firmware_sending.png)
 
-While the update downloads, processes, uploads or verifies, the screen stays on. During an update, including the bootloader review, the system back button or gesture and the arrow in the top bar ask **Stop update?** with **Stop** and **Keep going**. A node that is mid-update stays in update mode until you finish or recover it. You can also tap **Play Chirpy Hop** to play a short runner game: tap to jump, swipe down to crouch. The update's progress stays visible above the game, and back returns to the update screen. When the update finishes or fails, the game stops and offers **Back to update**. Your best score is kept on this device.
+بينما يتم تنزيل التحديث أو معالجته أو رفعه أو التحقق منه، تبقى الشاشة مضاءة. أثناء التحديث، بما في ذلك مراجعة برنامج الإقلاع (bootloader)، يسأل زر الرجوع في النظام أو الإيماءة والسهم في الشريط العلوي **إيقاف التحديث؟** مع **إيقاف** و**متابعة**. العقدة التي في منتصف التحديث تبقى في وضع التحديث حتى تنهيه أو تستعيدها. يمكنك أيضاً الضغط على **تشغيل Chirpy Hop** لتشغيل لعبة عدّاء قصيرة: اضغط للقفز، واسحب للأسفل للانحناء. يبقى تقدم التحديث ظاهراً فوق اللعبة، والرجوع يعيدك إلى شاشة التحديث. عندما ينتهي التحديث أو يفشل، تتوقف اللعبة وتعرض **الرجوع إلى التحديث**. أفضل نتيجة لك تُحفظ على هذا الجهاز.
 
-![Firmware checking for updates](../../assets/screenshots/firmware_checking.png)
+![البرنامج الثابت يتحقق من التحديثات](../../assets/screenshots/firmware_checking.png)
 
-Some boards ship with a bootloader that cannot take a Bluetooth update. For these, the screen shows a warning card before you start, with a hint for the board where one exists. **Don't show again for this device** hides it for that node. When a stock nRF bootloader limits how fast the upload can run, the screen says so during the upload, and again on the success screen, with a link to the MT_SW nRF52 Bootloader, which makes Bluetooth updates much faster.
+بعض اللوحات تُشحن ببرنامج إقلاع لا يقبل تحديث البلوتوث. لهذه اللوحات، تعرض الشاشة بطاقة تحذير قبل البدء، مع تلميح للوحة عندما يتوفر. **عدم إظهار هذا مرة أخرى لهذا الجهاز** يخفيها لتلك العقدة. عندما يحدّ برنامج إقلاع nRF الأصلي من سرعة الرفع، تقول الشاشة ذلك أثناء الرفع، وكذلك على شاشة النجاح، مع رابط إلى Meshtastic nRF52 Bootloader، الذي يجعل تحديثات البلوتوث أسرع بكثير.
 
-#### Erase device during update
+#### مسح الجهاز أثناء التحديث
 
-Where the app offers it, an **Erase device during update** switch appears above the update button. It is a per-update opt-in and is never remembered.
+عندما يقدّمه التطبيق، يظهر مفتاح **مسح الجهاز أثناء التحديث** فوق زر التحديث. هو اختيار يُفعَّل لكل تحديث على حدة ولا يُتذكَّر أبداً.
 
-| Method          | What erasing does                                                                                                                      |
-| --------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| BLE / Wi-Fi OTA | Factory-resets the device once the update is verified. All settings and Bluetooth pairing are removed. |
-| USB             | Wipes the device's flash completely, then installs the selected firmware from scratch.                                 |
+| الطريقة | ماذا يفعل المسح |
+|---|---|
+| BLE / Wi-Fi OTA | يعيد الجهاز إلى إعدادات المصنع بعد التحقق من التحديث. تُزال كل الإعدادات وإقران البلوتوث. |
+| USB | يمسح ذاكرة Flash للجهاز بالكامل، ثم يثبّت البرنامج الثابت المختار من الصفر. |
 
-It is not offered for a local firmware file, during a recovery update, or over USB in the desktop app — the USB erase runs the Android-only maintenance sequence below. Over USB it is offered for nRF52 and RP2040 nodes only, and when the app can't erase one safely, the switch is shown disabled with the reason. Afterwards the device needs setting up — and pairing — again.
+لا يُقدَّم لملف برنامج ثابت محلي، ولا أثناء تحديث الاستعادة؛ يشغّل المسح عبر USB تسلسل الصيانة أدناه (Android والحاسوب). عبر USB يُقدَّم لعقد nRF52 وRP2040 فقط، وعندما لا يستطيع التطبيق مسح عقدة بأمان، يظهر المفتاح معطّلاً مع السبب. بعد ذلك يحتاج الجهاز إلى إعداد — وإقران — من جديد.
 
-### OTA via Wi-Fi (network-connected ESP32)
+### عتاد غير معروف: اختيار النوع
 
-When an ESP32 node is connected over the network rather than Bluetooth, the app offers **Wi-Fi OTA**, which pushes the same update over TCP:
+عندما لا يستطيع التطبيق معرفة نوع العتاد (لوحة صنعها الشخص بنفسه / PRIVATE_HW، أو منفذ أو جهاز اختير بدون اتصال)، تعرض شاشة التحديث أزرار **ESP32** و**nRF52** و**RP2040**. الاختيار يحدد أي أداة تثبيت تُستخدم؛ ثم تختار ملفك الخاص. النوع الذي لا يمكن كتابته عبر الاتصال الحالي يظهر رمادياً. جميع الإصدارات (بالكابل حيث يدعمه النظام). بدون اتصال تظهر الأزرار فقط بعد اختيار **ليس في القائمة (بنفسك أو غيره)** في نهاية قائمة الموديلات. السؤال وهذا الخيار يظهران مع الملف المحلي فقط، لأنه لا يوجد شيء للتنزيل لمثل هذه اللوحة.
 
-1. Connect to the node over the network (see [Connections](connections)).
-2. Open the Firmware Update screen and pick a version.
-3. Tap **Update**. Keep the node and phone on the same network for the whole transfer.
+### ESP32 عبر البلوتوث بدون اتصال بالتطبيق
 
-Wi-Fi OTA installs the ESP32 app image, a `.bin` file, rather than the `.uf2` a USB update uses. The app selects the right file from the release for you.
+ESP32 يعمل وغير متصل بالتطبيق يمكن اختياره في قائمة أجهزة البلوتوث (تبويب «جهاز آخر»)، مع تحديد موديله، وكتابته بملف. التطبيق بعدها يرسل للجهاز أمر وضع OTA مباشرة ويكتب الملف عبر البلوتوث.
 
-### In-App USB Update
+لا يعمل إلا إذا كان للجهاز قسم OTA بالفعل (هذا يعتمد على طريقة تثبيته؛ التطبيق لا يستطيع تغييره). بدونه يرفض الجهاز ولا يتغير شيء. ولا يعمل أيضاً على جهاز مفعّل فيه الوضع المُدار. إذا لم يكن هناك قسم OTA، وصّل الجهاز بكابل وأجرِ تثبيتاً كاملاً في التطبيق (ملف المصنع / الكامل، أو ملفك الكامل الخاص من توزيعنا). التثبيت الكامل يمسح الإعدادات والقنوات والمفاتيح، لذلك احفظ نسخة احتياطية من بياناتك أولاً. بعده يصبح قسم OTA موجوداً.
 
-When your nRF52 or RP2040 node is connected over **USB/serial** (rather than Bluetooth), the Firmware Update screen offers **USB File Transfer**. The app restarts the device into update mode, then shows **Update over USB** as numbered steps: the first, putting the radio in update mode, is already done, and **Choose drive** asks for the device's drive, then the app writes the `.uf2` file onto it. On desktop that step reads **Save firmware** and saves the file through a file picker. This option appears only on a USB/serial connection. It is not available over Bluetooth, and ESP32 nodes have no USB update path in the app.
+### OTA عبر Wi-Fi (ESP32 متصل بالشبكة)
 
-![Update over USB as numbered steps, as desktop shows them](../../assets/screenshots/firmware_usb_steps.png)
+عندما تكون عقدة ESP32 متصلة عبر الشبكة بدلاً من البلوتوث، يقدّم التطبيق **Wi-Fi OTA**، الذي يرسل التحديث نفسه عبر TCP:
 
-The web app runs the same update over Web Serial: it reboots the node into DFU mode and saves the `.uf2` through the browser's save dialog; pick the node's DFU drive there. Where the browser has no save dialog the file arrives as a download instead, and the update finishes only once you copy it to that drive. It is the only update the web app offers; Bluetooth updates and ESP32 nodes need the Android or desktop app, or the [Web Flasher](https://flasher.meshtastic.org). The release list downloads only on sites the firmware host allows, so a self-hosted copy of the web app updates from a local file.
+1. اتصل بالعقدة عبر الشبكة (انظر [الاتصالات](connections)).
+2. افتح شاشة تحديث البرنامج الثابت واختر إصداراً.
+3. اضغط **تحديث**. أبقِ العقدة وهاتفك أو حاسوبك على الشبكة نفسها طوال النقل.
 
-A vendor nRF bootloader supplied as a `.zip` (e.g. RAK WisBlock RAK4631) can't be copied to the drive. Use the app's bootloader upgrade, or flash the `.zip` with a serial DFU tool such as `adafruit-nrfutil`. A bootloader supplied as an `update-....uf2` **can** be installed by copying it to the drive; that is how the app's own bootloader upgrade works. The app surfaces a hint when the serial-only route applies.
+Wi-Fi OTA يثبّت صورة تطبيق ESP32، وهي ملف `.bin`، وليس ملف `.uf2` الذي يستخدمه تحديث USB. التطبيق يختار الملف الصحيح من الإصدار نيابةً عنك.
 
-### Factory Erase and Bootloader Upgrade
+#### أول مرة على ESP32 ببرنامج MT_SW الثابت: الملف الكامل (`-full.bin`)
 
-On a **USB/serial** connection, nRF52 and RP2040 devices can be wiped as part of an update — that is the **Erase device during update** opt-in described earlier on this page. nRF52 devices additionally offer **Upgrade bootloader** where an upgraded bootloader is published for the board; RP2040 devices run no Adafruit bootloader, so they never see it. The upgrade installs the [MT_SW nRF52 Bootloader](https://github.com/meshtastic/nRF52_Bootloader) release named on the card.
+التحديث عبر الهواء (OTA) من هذا التطبيق يعمل على ESP32 فقط بعد أن تكتب ملفاً كاملاً خاصاً (`-full.bin`) مرة واحدة.
 
-Both are Android-only. They depend on Android's update-drive checks, so the desktop app does not show them — use the [Web Flasher](https://flasher.meshtastic.org) there instead.
+- اكتب هذا الملف من صفحة ويب: أداة الكتابة الأصلية عبر الويب أو أداة أخرى. الكتابة به من هذا التطبيق لن تعمل.
+- **تحذير:** الملف يمسح كل إعدادات الجهاز. أولاً خذ نسخة احتياطية من الإعدادات، ثم اكتب الملف، ثم استعد الإعدادات.
+- بعد ذلك، كل تحديث تالٍ عبر Wi-Fi يعمل من هذا التطبيق.
+- إذا كنت قد كتبت البرنامج الثابت الأصلي بأداة الويب واستخدمت خيار المسح، فالأمر مغطى ويمكنك التحديث فوراً.
+- إذا احتجت إلى `-full.bin` لجهازك، اسأل فريق MT_SW وأخبرهم بالعتاد الذي لديك.
 
-Select a firmware version before either one: the app hides both until a release is chosen, because the firmware is reinstalled after the device is wiped or the new bootloader is written.
+المعلومة نفسها تظهر في شاشة تحديث البرنامج الثابت عندما تختار **ملف محلي** لـ ESP32.
 
-Both a USB erase and a bootloader upgrade write two files in turn, so you are asked to choose the device's update drive twice: once for the erase or bootloader image, then again for the firmware. Each pass shows its numbered steps. An erase starts as soon as you tap **Choose drive** and pick the drive; a bootloader upgrade first shows the installed and latest versions, and nothing is written until you tap **Install bootloader**. **Skip** reinstalls the firmware without it.
+### ESP32 عبر USB (Android والحاسوب)
 
-The app reads `INFO_UF2.TXT` from the drive you select to confirm it really is the device's update drive and to identify the board before writing anything.
+**الاختيار والأدوات:** "تحديث البرنامج" أو "تثبيت كامل"؛ الإعدادات المتقدمة خلف الترس.
 
-For a bootloader upgrade, the app also reads the installed bootloader version from `INFO_UF2.TXT` and shows it next to the latest release before writing anything. When the running firmware doesn't report its bootloader, the installed version appears only once the device has restarted into update mode. If the two match, the bootloader is left as it is: tap **Next** to reinstall the firmware. Otherwise choose **Install bootloader** to write it, or **Skip** to reinstall the firmware without changing it.
+**أدوات ESP32 (Android والحاسوب).** نسخة احتياطية تلقائية للإعدادات قبل الكتابة (يمكن إيقافها)، والتحقق من أن الملف يناسب القسم، ونسخة احتياطية كاملة للذاكرة في ملف، ومعلومات الشريحة، ومراقب تسلسلي. لم تُجرَّب على جهاز. النسخ الاحتياطية تحتوي على مفاتيح الجهاز، لا تشاركها.
 
-![The installed and latest bootloader before anything is written](../../assets/screenshots/firmware_bootloader_review.png)
+**خيارات ESP32 الإضافية عبر USB.** خلف ترس ESP32: رفع مضغوط (مفعّل افتراضياً)، وسرعة تصل إلى 921600، وعناوين جاهزة للملفات الإضافية، ومسح الذاكرة بتأكيد. حجم Flash يُقرأ من الشريحة. لم تُجرَّب على جهاز.
 
-On nRF52 the app must already know which Bluetooth stack your device uses before it starts, because it can't read the bootloader until the device has rebooted. If it can't confirm the stack, it refuses to erase and points you at the [Web Flasher](https://flasher.meshtastic.org) instead. In the Web Flasher, choosing the wrong Bluetooth stack can leave the node recoverable only with a hardware programmer.
+**تثبيت نظيف من إصدار عبر USB.** مع تفعيل التثبيت الكامل، يحمّل التطبيق ملف .factory.bin الخاص بالجهاز بنفسه. لم يُجرَّب على جهاز.
 
-Once the drive is readable, how an nRF52 device is erased depends on its bootloader:
+وصّل الجهاز بكابل واتصل به عبر USB. ملف التطبيق العادي يكتب التطبيق فقط. ملفات المصنع والملفات الكاملة تحتاج "تثبيت كامل". الوضع المتقدم يسمح بعنوان وملفات إضافية ومسح Flash (التثبيت الكامل فقط) وكتابة أسرع. iPhone/iPad لا يسمحان بهذا.
 
-- **Newer bootloaders erase themselves.** A bootloader that advertises factory-erase support in `INFO_UF2.TXT` (OTAFIX 2.4 and later) takes a single, board-agnostic erase file. The bootloader wipes your settings, channels, keys and the stored node list itself, leaves the installed firmware in place, and comes back as an update drive a second or two later for the firmware file. There is no Bluetooth-stack choice to get wrong on this path.
-- **Older bootloaders need a Bluetooth-stack-specific erase.** On these the app writes a small erase program matched to your device's Bluetooth stack, then starts it over the serial port. If the drive reports a different stack than expected, the app refuses rather than guessing.
+### تحديث USB داخل التطبيق
 
-The app picks the path from what the drive reports; you don't choose it.
+عندما تكون عقدة nRF52 أو RP2040 متصلة عبر **USB/منفذ تسلسلي** (بدلاً من البلوتوث)، تعرض شاشة تحديث البرنامج الثابت خيار **نقل ملفات USB**. التطبيق يعيد تشغيل الجهاز في وضع التحديث، ثم يعرض **التحديث عبر USB** كخطوات مرقّمة: الخطوة الأولى، وضع الجهاز في وضع التحديث، مكتملة بالفعل، و**اختيار القرص** يطلب قرص الجهاز، ثم يكتب التطبيق ملف `.uf2` عليه. على الحاسوب تقرأ هذه الخطوة **حفظ البرنامج الثابت** وتحفظ الملف عبر منتقي ملفات. هذا الخيار يظهر فقط على اتصال USB/منفذ تسلسلي. غير متاح عبر البلوتوث، وعقد ESP32 ليس لها مسار تحديث USB في التطبيق.
 
-### Bootloader version and upgrade over Bluetooth
+![التحديث عبر USB كخطوات مرقّمة، كما يعرضها الحاسوب](../../assets/screenshots/firmware_usb_steps.png)
 
-An nRF52 node on firmware that reports its bootloader version shows it while it runs. The device card on the firmware screen then shows a **Bootloader** row with the latest release beside it, on any connection. Every bootloader before 2.6.0 reports the same value, so those read **Bootloader: older than 2.6.0**. A node that reports no version shows no row. A node that reports the latest release isn't offered an upgrade.
+تطبيق الويب ينفّذ التحديث نفسه عبر Web Serial: يعيد تشغيل العقدة في وضع DFU ويحفظ `.uf2` عبر نافذة حفظ المتصفح؛ اختر هناك قرص DFU الخاص بالعقدة. حيث لا توجد نافذة حفظ في المتصفح، يصل الملف كتنزيل بدلاً من ذلك، ولا ينتهي التحديث إلا بعد أن تنسخه إلى ذلك القرص. هو التحديث الوحيد الذي يقدمه تطبيق الويب؛ تحديثات البلوتوث وعقد ESP32 تحتاج تطبيق Android أو الحاسوب، أو [أداة الكتابة عبر الويب](https://flasher.meshtastic.org). قائمة الإصدارات تُنزَّل فقط من المواقع التي يسمح بها مضيف البرنامج الثابت، لذلك النسخة المستضافة ذاتياً من تطبيق الويب تُحدَّث من ملف محلي.
 
-The screen offers **Upgrade bootloader** over Bluetooth when all of these hold:
+برنامج إقلاع nRF من المورّد يأتي كملف `.zip` (مثل RAK WisBlock RAK4631) لا يمكن نسخه إلى القرص. استخدم ترقية برنامج الإقلاع في التطبيق، أو اكتب الـ `.zip` بأداة DFU تسلسلية مثل `adafruit-nrfutil`. برنامج الإقلاع المقدَّم كملف `update-....uf2` **يمكن** تثبيته بنسخه إلى القرص؛ وهكذا تعمل ترقية برنامج الإقلاع الخاصة بالتطبيق. التطبيق يعرض تلميحاً عندما ينطبق مسار المنفذ التسلسلي فقط.
 
-- the node is connected over Bluetooth
-- it reports a bootloader older than the latest release
-- a firmware version is selected
+### مسح المصنع وترقية برنامج الإقلاع
 
-Unplug the USB cable before starting. With a cable attached, the new bootloader comes up as an update drive, not over Bluetooth, and the app cannot send the firmware.
+على اتصال **USB/منفذ تسلسلي**، يمكن مسح أجهزة nRF52 وRP2040 كجزء من التحديث — وهذا هو خيار **مسح الجهاز أثناء التحديث** الموضح سابقاً في هذه الصفحة. أجهزة nRF52 تقدم بالإضافة إلى ذلك **ترقية برنامج الإقلاع** حيث يُنشر برنامج إقلاع محدَّث للوحة؛ أجهزة RP2040 لا تستخدم أي برنامج إقلاع من Adafruit، لذلك لا تراه أبداً. الترقية تثبّت إصدار [Meshtastic nRF52 Bootloader](https://github.com/meshtastic/nRF52_Bootloader) المذكور على البطاقة.
 
-The app sends the new bootloader over Bluetooth, then reinstalls the selected firmware, because writing the bootloader erases it. The whole upgrade takes about 10 minutes. Afterward the **Bootloader** row shows the latest release.
+الاثنان يعملان على Android والحاسوب (على الحاسوب تختار مجلد قرص الجهاز). أجهزة iPhone/iPad لا تملكهما — استخدم [أداة الكتابة عبر الويب](https://flasher.meshtastic.org) على حاسوب.
 
-Before writing, the app verifies the download and reads the board name from the bootloader. If the package fails verification, nothing is written. Over Bluetooth the upgrade works only on a bootloader that uses Legacy DFU. On any other the update stops with nothing written and the app tries to return the node to its firmware. If it stays in update mode, see [Update Stuck](#update-stuck). If the bootloader names a different board or none, nothing is written and the node restarts into its firmware.
+اختر إصدار برنامج ثابت قبل أي منهما: التطبيق يخفي الاثنين حتى يُختار إصدار، لأن البرنامج الثابت يُعاد تثبيته بعد مسح الجهاز أو كتابة برنامج الإقلاع الجديد.
 
-A node that doesn't come back over Bluetooth after the bootloader is written can be finished either way: install the firmware from its update drive over USB, or unplug it, reset it, and use **Resume firmware update** on the **Connect** tab.
+مسح USB وترقية برنامج الإقلاع يكتبان ملفين واحداً تلو الآخر، لذلك تُطلب منك اختيار قرص تحديث الجهاز مرتين: مرة لصورة المسح أو برنامج الإقلاع، ثم مرة أخرى للبرنامج الثابت. كل مرور يعرض خطواته المرقّمة. المسح يبدأ فور أن تضغط **اختيار القرص** وتختار القرص؛ وترقية برنامج الإقلاع تعرض أولاً الإصدار المثبت والأحدث، ولا يُكتب شيء حتى تضغط **تثبيت برنامج الإقلاع**. **تخطٍّ** يعيد تثبيت البرنامج الثابت بدونه.
 
-### What the nRF52 bootloader does
+التطبيق يقرأ `INFO_UF2.TXT` من القرص الذي تختاره ليتأكد أنه فعلاً قرص تحديث الجهاز، وليتعرّف على اللوحة قبل الكتابة.
 
-Version 2.6.0 and later of the MT_SW nRF52 Bootloader does the following while the update drive is up.
+في ترقية برنامج الإقلاع، يقرأ التطبيق أيضاً إصدار برنامج الإقلاع المثبت من `INFO_UF2.TXT` ويعرضه بجانب أحدث إصدار قبل الكتابة. عندما لا يُبلغ البرنامج الثابت الجاري عن برنامج الإقلاع، يظهر الإصدار المثبت فقط بعد أن يعيد الجهاز التشغيل في وضع التحديث. إذا تطابق الإصداران، يُترك برنامج الإقلاع كما هو: اضغط **التالي** لإعادة تثبيت البرنامج الثابت. وإلا اختر **تثبيت برنامج الإقلاع** لكتابته، أو **تخطٍّ** لإعادة تثبيت البرنامج الثابت دون تغييره.
 
-- **Backup.** `CURRENT.UF2` on the drive is a copy of the installed firmware. Copy it off to back up, or back onto the drive to reinstall.
-- **Screen.** On a node with a screen, the title reads BOOTLOADER, ERASE, WRONG FILE or NO FIRMWARE, and a progress bar shows the copy.
-- **Fault report.** After a fault the bootloader records it once, and the app shows **Bootloader reported a fault:** with the `id`, `pc` and `info` values the first time it reads the drive during a USB update.
-- **Wrong file.** A firmware file the board cannot take is refused as WRONG FILE.
-- **Interrupted copy.** If the cable is pulled mid-copy, the node has no firmware. Plug it in again and copy the firmware once more.
-- **Idle.** After 6 minutes with no update activity, a node with firmware boots it. A node with no firmware keeps waiting.
-- **Single-button boards.** The T1000-E and the MeshTracker X1 have no reset button. Hold the button for about 3 seconds while the node powers on to enter update mode. Eject the drive from the computer to leave without copying a file. The app's USB update needs no button.
+![برنامج الإقلاع المثبت والأحدث قبل كتابة أي شيء](../../assets/screenshots/firmware_bootloader_review.png)
 
-### Other Flashing Options
+على nRF52 يجب أن يعرف التطبيق مسبقاً أي مكدس بلوتوث يستخدمه جهازك قبل أن يبدأ، لأنه لا يستطيع قراءة برنامج الإقلاع حتى يُعاد تشغيل الجهاز. إذا لم يستطع تأكيد المكدس، يرفض المسح ويوجهك إلى [أداة الكتابة عبر الويب](https://flasher.meshtastic.org) بدلاً من ذلك. في أداة الكتابة عبر الويب، اختيار مكدس بلوتوث خاطئ قد يترك العقدة قابلة للاستعادة فقط ببرمج عتادي.
 
-For recovery or when neither OTA nor in-app USB is available:
+بمجرد أن يصبح القرص قابلاً للقراءة، فإن طريقة مسح جهاز nRF52 تعتمد على برنامج الإقلاع الخاص به:
 
-- Use the [Meshtastic Web Flasher](https://flasher.meshtastic.org)
-- Or the [Meshtastic CLI tool](https://meshtastic.org/docs/getting-started/flashing-firmware) on desktop
+- **برامج الإقلاع الأحدث تمسح نفسها.** برنامج الإقلاع الذي يعلن دعم مسح المصنع في `INFO_UF2.TXT` (OTAFIX 2.4 والأحدث) يقبل ملف مسح واحداً لا يعتمد على اللوحة. برنامج الإقلاع يمسح إعداداتك وقنواتك ومفاتيحك وقائمة العقد المخزنة بنفسه، ويترك البرنامج الثابت المثبت كما هو، ويعود كقرص تحديث بعد ثانية أو ثانيتين لملف البرنامج الثابت. لا يوجد اختيار لمكدس البلوتوث قد تخطئ فيه على هذا المسار.
+- **برامج الإقلاع الأقدم تحتاج مسحاً خاصاً بمكدس البلوتوث.** هنا يكتب التطبيق برنامج مسح صغيراً يطابق مكدس البلوتوث في جهازك، ثم يشغّله عبر المنفذ التسلسلي. إذا أبلغ القرص عن مكدس مختلف عن المتوقع، يرفض التطبيق بدلاً من التخمين.
 
-## Version Channels
+يختار التطبيق المسار من تقرير القرص؛ أنت لا تختاره.
 
-| عربي       | الوصف                                                                                                                                                                                             |
-| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Stable     | Recommended for most users; tested releases                                                                                                                                                       |
-| Alpha      | Preview releases; may contain bugs                                                                                                                                                                |
-| Local File | Flash a firmware file you select yourself, instead of a downloaded release. The button reads **Select Local File**, and the app asks you to confirm the file name before flashing |
+كما عبر البلوتوث، **ترقية برنامج الإقلاع** يسأل أي برنامج إقلاع تريد تثبيته (انظر أدناه) وما تعيده: **ملف .uf2 الخاص بك** أو الإصدار الرسمي، الذي لا يُكتب إلا عندما تختاره، وبعد تحذير.
 
-## Pre-Update Checklist
+### إصدار برنامج الإقلاع والترقية عبر البلوتوث
 
-Before updating:
+عقدة nRF52 على برنامج ثابت يُبلغ عن إصدار برنامج الإقلاع تعرضه أثناء التشغيل. بطاقة الجهاز في شاشة البرنامج الثابت تعرض بعدها صفاً **برنامج الإقلاع** مع أحدث إصدار بجانبه، على أي اتصال. كل برامج الإقلاع قبل 2.6.0 تُبلغ القيمة نفسها، لذلك تظهر **برنامج الإقلاع: أقدم من 2.6.0**. العقدة التي لا تُبلغ عن إصدار لا تعرض صفاً.
 
-- [ ] Battery above 50%, recommended. The app itself refuses to start an update only when the node reports 10% or less
-- [ ] A stable connection over the method you're updating with: Bluetooth, Wi-Fi, or USB
-- [ ] Note your current settings (they may reset on major version changes)
-- [ ] Check the release notes for breaking changes
-- [ ] Update the MT_SW app itself, before or alongside firmware updates, to ensure compatibility
+تعرض الشاشة **ترقية برنامج الإقلاع** عبر البلوتوث عندما تتحقق كل هذه الشروط:
 
-## Post-Update
+- العقدة متصلة عبر البلوتوث
 
-After the firmware is written, the app verifies the update and waits for the device to come back online:
+بعد الضغط على الزر تختار **أي برنامج إقلاع** تثبّت:
 
-![Restarting your radio while the app waits for it to reconnect](../../assets/screenshots/firmware_verifying.png)
+- **أحدث إصدار** (افتراضي). إذا كان الجهاز يملكه بالفعل، لا يُكتب شيء.
+- **إصدار آخر**، بما فيها الأقدم، من قائمة الإصدارات المقروءة من الإنترنت؛ يتم فحص التنزيل بالمجموع الاختباري الخاص به.
+- **ملف برنامج الإقلاع الخاص بي**: `.zip` عبر البلوتوث، و`.uf2` عبر USB.
 
-Once the update succeeds:
+آخر حزمة برنامج إقلاع نُزّلت تبقى في التطبيق: يمكن تثبيت الحزمة نفسها مرة أخرى بدون إنترنت، وقائمة الإصدارات من آخر تنزيل تبقى متاحة. البرنامج الثابت الأصلي ما زال يُنزَّل من الإنترنت.
 
-- The node reboots automatically
-- The Bluetooth connection re-establishes
-- Verify your settings are intact
-- Confirm the new version on the radio card at the top of the Firmware Update screen — it's also shown on the node's detail page and the Connections screen
+على شاشة التحديث، **برامج الإقلاع المحفوظة** يحتفظ بحزم لحد 5 موديلات (إصدار واحد لكل موديل) للأماكن التي لا يوجد فيها إنترنت. الحزمة المحفوظة تُستخدم تلقائياً. عندما يصدر إصدار أحدث، **تحديث** ينزّلها للموديلات المحفوظة، و**استبدال** يبدّل موديلاً بآخر، و**حذف** يحرر مكاناً. أحضر ملف البرنامج الثابت الخاص بك.
 
-![Firmware update success](../../assets/screenshots/firmware_success.png)
+عند الحفظ تختار **الموديل والإصدار**. عندما يصدر إصدار أحدث، تسأل شاشة التحديث هل تنزّله لكل الموديلات المحفوظة، أو لواحد، أو ليس الآن. **برنامج الإقلاع يدوياً** (لوحة nRF52 صنعها الشخص بنفسه أو بدون موديل معروف) يتيح لك اختيار موديل وإصدار، والتنزيل مرة أو الحفظ، والتثبيت بملف البرنامج الثابت الخاص بك. اسم الموديل لا يُفحص في هذه الحالة: الاختيار الخاطئ قد يعطّل الجهاز.
 
-## Troubleshooting
+**nRF بالكابل** (Android والحاسوب): مع جهاز nRF52، متصلاً أو مختاراً من القائمة، تعرض شاشة التحديث **تحديث برنامج الإقلاع** و**مسح** (مسح فقط، أو مسح وتثبيت البرنامج الثابت). التطبيق يعيد تشغيل الجهاز في وضع التحديث بنفسه (متصلاً، أو مختاراً من قائمة المنافذ)؛ إذا لم يظهر قرص اضغط RESET مرتين. ثم اختر القرص. عبر البلوتوث يمكن أيضاً تثبيت برنامج إقلاع على جهاز مختار بدون اتصال (**تحديث برنامج الإقلاع**).
 
-### Update Stuck
+**مسح nRF52 عبر البلوتوث (كل الإصدارات).** زر **مسح** يعمل عبر البلوتوث أيضاً، وكذلك على iPhone/iPad وبدون إنترنت: التطبيق يرسل برنامجه الصغير الخاص، الذي يمسح الإعدادات والقنوات والمفاتيح وقائمة العقد والإقرانات على nRF52840، ثم يثبّت البرنامج الثابت أو يترك الجهاز في وضع التحديث. برنامج الإقلاع لا يُمس؛ الذاكرة الخارجية لا تُمسح. قبل أي مسح (وبالكابل أيضاً) يسأل التطبيق مرة ثانية ويجب أن تضع علامة في مربع. لم يُجرَّب على جهاز.
 
-If the update appears frozen:
+تحديث: الجهاز الذي يعيد التشغيل أثناء كتابة القرص لم يعد يُعرض كفشل؛ تلميح لفصل USB أثناء تحديث برنامج الإقلاع. جودة الهواء: مؤشرات VOC وNOx.
 
-- Give it a minute. After writing the image the app waits up to **60 seconds** for the node to come back and report its new version, so a pause at the verify step is expected.
-- If it is still stuck after that, power-cycle the node.
-- Attempt the update again.
+يمكن حفظ حتى 5 إصدارات رسمية للبرنامج الثابت للاستخدام الميداني، من الترس على شاشة التحديث؛ بالكابل يعرض التطبيق تثبيت البرنامج الثابت بعد برنامج الإقلاع.
 
-The message **Verification timed out. Device did not reconnect in time.** means the image was written but the node did not come back within that window. **Try again** waits for the node again without writing anything, and **Done** leaves the screen. If the node still doesn't return, power-cycle it, then reopen the Firmware Update screen and check the version on the radio card before re-running the update.
+ملفات المسح تُحفظ مع برامج الإقلاع خلف الترس.
 
-### The update didn't finish
+الشاشة فيها زر **تحديث برنامج الإقلاع** واحد؛ اختيار الموديل والإصدار يدوياً يُفتح من نافذته (فوراً عبر البلوتوث). **مسح** يكون رمادياً عندما لا يمكن استخدامه.
 
-When an update stops, the screen reads **The update didn't finish** with what to do next. Where the only explanation is a technical error, it says the update stopped before it finished, and **Details** shows that error. **Try again** checks the node again; when a Bluetooth update left it waiting in update mode, the screen offers the recovery update instead.
+عبر البلوتوث، زر **تحديث برنامج الإقلاع** يعيد تشغيل الجهاز في وضع التحديث بنفسه (كل الإصدارات).
 
-![Firmware update error](../../assets/screenshots/firmware_error.png)
+برامج الإقلاع المحفوظة تُفتح من **الترس** في الشريط العلوي لشاشة التحديث، مع أي جهاز (حتى ESP32) أو بدون جهاز.
 
-### Your radio didn't go into update mode
+**تحذير:** برنامج إقلاع خاطئ أو تالف أو أقدم قد يعطّل الجهاز نهائياً. إصدار آخر أو ملف خاص يحتاج إلى "أفهم المخاطر". التطبيق لا يستطيع التحقق من أن ملفك الخاص يناسب اللوحة.
 
-An nRF52 radio on a bootloader older than 2.6.0 often restarts straight back into its firmware when a Bluetooth update asks it to wait in update mode. The screen says so when all of these hold: the radio took the Bluetooth update's restart request, no scan then found it in update mode, its bootloader is older than 2.6.0 or unreported, and the app has a newer bootloader for that board. Update the bootloader over USB, then try the Bluetooth update again: on Android, connect the radio to the app with a cable and tap **Upgrade bootloader** on **Firmware Updates**; from a computer, follow [Update the nRF52 bootloader](https://meshtastic.org/docs/getting-started/flashing-firmware/nrf52/update-nrf52-bootloader/), the guide **Learn more** opens. If the bootloader is already current, forget the radio in the phone's Bluetooth settings, pair it again and retry: a stale pairing can also keep it from going into update mode.
+التطبيق يسأل أيضاً عما يُثبّت بعد برنامج الإقلاع: **ملف OTA .zip الخاص بك** أو الإصدار الأصلي. الأصلي يُثبَّت فقط عندما تختاره، بعد تحذير بأن برامج ثابتة أخرى (مثل MT_SW_FIRMWARE) ستفقد بعض الوظائف. عندما يشغّل الجهاز برنامجاً ثابتاً أحدث من الرسمية، يُعرض ملفك الخاص فقط.
 
-### Radio Won't Boot After Update
+افصل كابل USB قبل البدء. مع وجود كابل موصول، يظهر برنامج الإقلاع الجديد كقرص تحديث، وليس عبر البلوتوث، ولا يستطيع التطبيق إرسال البرنامج الثابت.
 
-A Bluetooth update that stops partway can leave the node waiting in bootloader mode. While the app is disconnected, the **Connect** tab then shows a **Finish updating** card naming the node. Tap **Resume firmware update** and keep the node nearby so the app can re-flash it, or dismiss the card if the update can't be finished from the phone.
+التطبيق يرسل برنامج الإقلاع الجديد عبر البلوتوث، ثم يثبّت ملفك أو الإصدار الأصلي، لأن كتابة برنامج الإقلاع تمسحه. الترقية كلها تستغرق حوالي 10 دقائق. بعدها يعرض صف **برنامج الإقلاع** أحدث إصدار.
 
-If the app told you the Bluetooth update could not be finished, follow the instruction it gave: connect the node over USB and save the firmware onto its update drive. A serial DFU tool such as `adafruit-nrfutil` also works from a computer. A stock nRF bootloader cannot reliably complete an interrupted over-the-air update.
+قبل الكتابة، يتحقق التطبيق من التنزيل ويقرأ اسم اللوحة من برنامج الإقلاع. إذا فشل تحقق الحزمة، لا يُكتب شيء. عبر البلوتوث تعمل الترقية فقط على برنامج إقلاع يستخدم Legacy DFU. على أي برنامج آخر يتوقف التحديث دون كتابة أي شيء، ويحاول التطبيق إعادة العقدة إلى برنامجها الثابت. إذا بقيت في وضع التحديث، انظر [تحديث عالق](#update-stuck). إذا كان برنامج الإقلاع يسمّي لوحة مختلفة أو لا يسمّي أي لوحة، لا يُكتب شيء وتعيد العقدة التشغيل إلى برنامجها الثابت.
 
-On the MT_SW nRF52 Bootloader 2.6.0 and later, a dropped Bluetooth update can start over, and where the node waits depends on its power:
+العقدة التي لا تعود عبر البلوتوث بعد كتابة برنامج الإقلاع يمكن إنهاؤها بإحدى الطريقتين: ثبّت البرنامج الثابت من قرص التحديث عبر USB، أو افصلها وأعد ضبطها واستخدم **استئناف تحديث البرنامج الثابت** في تبويب **الاتصال**.
 
-- On battery, it waits for the Bluetooth update, so **Resume firmware update** can reach it.
-- Plugged into a computer, it shows NO FIRMWARE and comes up as its update drive, not over Bluetooth. Copy your board's firmware `.uf2` onto the drive, or use the [Web Flasher](https://flasher.meshtastic.org). Unplug it to resume over Bluetooth. The app's USB update cannot start here.
+### ما يفعله برنامج إقلاع nRF52
 
-Otherwise, if your node fails to boot:
+الإصدار 2.6.0 والأحدث من Meshtastic nRF52 Bootloader يفعل التالي بينما قرص التحديث ظاهر.
 
-1. Try connecting via USB to a computer
-2. Use the web flasher in recovery/DFU mode
-3. Flash a known-good firmware version
-4. Check the MT_SW Discord for device-specific recovery steps
+- **النسخ الاحتياطي.** `CURRENT.UF2` على القرص هو نسخة من البرنامج الثابت المثبت. انسخه للخارج للنسخ الاحتياطي، أو أعده إلى القرص لإعادة التثبيت.
+- **الشاشة.** على جهاز له شاشة، يعرض العنوان BOOTLOADER أو ERASE أو WRONG FILE أو NO FIRMWARE، وشريط تقدم يعرض النسخ.
+- **تقرير الأعطال.** بعد عطل يسجّله برنامج الإقلاع مرة واحدة، ويعرض التطبيق **أبلغ برنامج الإقلاع عن عطل:** مع القيم `id` و`pc` و`info` في المرة الأولى التي يقرأ فيها القرص أثناء تحديث USB.
+- **الملف الخاطئ.** ملف برنامج ثابت لا تقبله اللوحة يُرفض باسم WRONG FILE.
+- **نسخ مقاطَع.** إذا سُحب الكابل أثناء النسخ، لا يكون للعقدة برنامج ثابت. وصّلها من جديد وانسخ البرنامج الثابت مرة أخرى.
+- **خمول.** بعد 6 دقائق بلا نشاط تحديث، تشغّل العقدة التي لديها برنامج ثابت. العقدة بلا برنامج ثابت تستمر في الانتظار.
+- **لوحات بزر واحد.** T1000-E وMeshTracker X1 ليس لهما زر إعادة ضبط. اضغط الزر لحوالي 3 ثوانٍ أثناء تشغيل العقدة للدخول في وضع التحديث. أخرج القرص من الحاسوب للخروج دون نسخ ملف. تحديث USB في التطبيق لا يحتاج إلى أي زر.
 
-### Compatibility Warnings
+### خيارات كتابة أخرى
 
-On connecting, the app compares the node's firmware against two thresholds and reacts differently to each:
+للاستعادة، أو عندما لا يتوفر OTA ولا تحديث USB داخل التطبيق:
+- استخدم [أداة Meshtastic للكتابة عبر الويب](https://flasher.meshtastic.org)
+- أو [أداة Meshtastic CLI](https://meshtastic.org/docs/getting-started/flashing-firmware) على الحاسوب
 
-| Firmware version                                                                                                | What you see                                  | What happens                                                                                                                                                                                                                                                                                         |
-| --------------------------------------------------------------------------------------------------------------- | --------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Below **2.3.15**                                                                | **Firmware update required.** | The app disconnects from the node. It does not operate against firmware this old.                                                                                                                                                                                    |
-| **2.3.15** up to, but not including, **2.5.14** | **Firmware update required**                  | The node stays connected, but the dialog blocks the rest of the app until the firmware is updated. It names the installed, minimum, and latest stable versions. **Update firmware** opens the Firmware Update screen; **Disconnect** drops the node. |
-| **2.5.14** or newer                                                             | Nothing                                       | —                                                                                                                                                                                                                                                                                                    |
+## قنوات الإصدارات
 
-A version string the app cannot parse is ignored rather than treated as too old, so a transient read never disconnects a working node.
+| القناة | الوصف |
+|---------|-------------|
+| مستقر | موصى به لمعظم المستخدمين؛ إصدارات مختبرة |
+| ألفا | إصدارات تجريبية؛ قد تحتوي على أخطاء |
+| ملف محلي | اكتب ملف برنامج ثابت تختاره أنت، بدلاً من إصدار منزَّل. الزر يقرأ **اختيار الملف المحلي**، ويطلب التطبيق منك تأكيد اسم الملف قبل الكتابة |
 
-## Related Topics
+## قائمة ما قبل التحديث
 
-- [Connections](connections) — reconnecting after a firmware update
-- [Flashing firmware guide](https://meshtastic.org/docs/getting-started/flashing-firmware) — full firmware flashing walkthrough on meshtastic.org
-- [Supported devices](https://meshtastic.org/docs/hardware/devices) — check firmware compatibility by device
-- [FAQ](https://meshtastic.org/docs/faq/) — common questions on meshtastic.org
+قبل التحديث:
+- [ ] البطارية فوق 50%، موصى به. التطبيق نفسه يرفض بدء التحديث فقط عندما تُبلغ العقدة عن 10% أو أقل
+- [ ] اتصال مستقر عبر الطريقة التي تحدّث بها: البلوتوث أو Wi-Fi أو USB
+- [ ] دوّن إعداداتك الحالية (قد تُعاد ضبطها عند تغييرات الإصدار الرئيسي)
+- [ ] راجع ملاحظات الإصدار للتغييرات التي تكسر التوافق
+- [ ] حدّث تطبيق MT_SW نفسه، قبل تحديثات البرنامج الثابت أو معها، لضمان التوافق
+
+## بعد التحديث
+
+بعد كتابة البرنامج الثابت، يتحقق التطبيق من التحديث وينتظر عودة الجهاز إلى الاتصال:
+
+![إعادة تشغيل جهازك بينما ينتظر التطبيق إعادة الاتصال به](../../assets/screenshots/firmware_verifying.png)
+
+عندما ينجح التحديث:
+- تعيد العقدة التشغيل تلقائياً
+- يعاد إنشاء اتصال البلوتوث
+- تحقق من أن إعداداتك سليمة
+- تأكد من الإصدار الجديد في بطاقة الجهاز أعلى شاشة تحديث البرنامج الثابت — ويظهر أيضاً في صفحة تفاصيل العقدة وشاشة الاتصالات
+
+![نجاح تحديث البرنامج الثابت](../../assets/screenshots/firmware_success.png)
+
+## استكشاف الأخطاء
+
+### تحديث عالق
+
+إذا بدا أن التحديث متجمّد:
+- انتظر دقيقة. بعد كتابة الصورة ينتظر التطبيق حتى **60 ثانية** لعودة العقدة والإبلاغ عن إصدارها الجديد، لذلك التوقف عند خطوة التحقق متوقع.
+- إذا بقي عالقاً بعد ذلك، أطفئ العقدة وشغّلها من جديد.
+- حاول التحديث مرة أخرى.
+
+الرسالة **انتهت مهلة التحقق. الجهاز لم يعد للاتصال في الوقت المحدد.** تعني أن الصورة كُتبت لكن العقدة لم تعد خلال تلك المدة. **أعد المحاولة** ينتظر العقدة مرة أخرى دون كتابة أي شيء، و**تم** يغلق الشاشة. إذا لم تعد العقدة، أطفئها وشغّلها من جديد، ثم أعد فتح شاشة تحديث البرنامج الثابت وتحقق من الإصدار في بطاقة الجهاز قبل إعادة التحديث.
+
+### التحديث لم ينتهِ
+
+عندما يتوقف التحديث، تعرض الشاشة **لم ينتهِ التحديث** مع ما يجب فعله بعد ذلك. عندما يكون التفسير الوحيد خطأً تقنياً، تقول إن التحديث توقف قبل أن ينتهي، و**التفاصيل** يعرض ذلك الخطأ. **أعد المحاولة** يفحص العقدة مرة أخرى؛ وعندما ترك تحديث البلوتوث العقدة تنتظر في وضع التحديث، تعرض الشاشة تحديث الاستعادة بدلاً من ذلك.
+
+![خطأ تحديث البرنامج الثابت](../../assets/screenshots/firmware_error.png)
+
+### جهازك لم يدخل وضع التحديث
+
+عقدة nRF52 على برنامج إقلاع أقدم من 2.6.0 تعيد التشغيل غالباً مباشرة إلى برنامجها الثابت عندما يطلب تحديث البلوتوث منها الانتظار في وضع التحديث. الشاشة تقول ذلك عندما تتحقق كل هذه الشروط: قبلت العقدة طلب إعادة التشغيل من تحديث البلوتوث، ولم يجدها أي بحث في وضع التحديث بعد ذلك، وبرنامج الإقلاع لديها أقدم من 2.6.0 أو غير مُبلَّغ عنه، ويملك التطبيق برنامج إقلاع أحدث لتلك اللوحة. حدّث برنامج الإقلاع عبر USB، ثم أعد محاولة تحديث البلوتوث: على Android، وصّل الجهاز بالتطبيق بكابل واضغط **ترقية برنامج الإقلاع** في **تحديثات البرنامج الثابت**؛ من الحاسوب، اتبع [تحديث برنامج إقلاع nRF52](https://meshtastic.org/docs/getting-started/flashing-firmware/nrf52/update-nrf52-bootloader/)، الذي يفتحه الرابط **اعرف المزيد** في الدليل. إذا كان برنامج الإقلاع محدَّثاً بالفعل، انسَ الجهاز في إعدادات البلوتوث في الهاتف، وأقرنه من جديد وأعد المحاولة: إقران قديم قد يمنعه أيضاً من دخول وضع التحديث.
+
+### الجهاز لا يقلع بعد التحديث
+
+تحديث بلوتوث يتوقف في منتصفه قد يترك العقدة تنتظر في وضع برنامج الإقلاع. بينما التطبيق غير متصل، يعرض تبويب **الاتصال** بطاقة **إنهاء التحديث** تذكر العقدة. اضغط **استئناف تحديث البرنامج الثابت** وأبقِ العقدة قريبة حتى يستطيع التطبيق إعادة كتابتها، أو أغلق البطاقة إذا كان التحديث لا يمكن إنهاؤه من الهاتف.
+
+إذا أخبرك التطبيق أن تحديث البلوتوث لم يمكن إنهاؤه، اتبع التعليمات التي قدمها: صِل العقدة عبر USB واحفظ البرنامج الثابت على قرص التحديث. أداة DFU تسلسلية مثل `adafruit-nrfutil` تعمل أيضاً من الحاسوب. برنامج إقلاع nRF الأصلي لا يستطيع إنهاء تحديث الهواء المقطوع بشكل موثوق.
+
+على Meshtastic nRF52 Bootloader 2.6.0 والأحدث، يمكن أن يبدأ تحديث البلوتوث المنقطع من جديد، ومكان انتظار العقدة يعتمد على طاقتها:
+
+- على البطارية، تنتظر تحديث البلوتوث، لذلك **استئناف تحديث البرنامج الثابت** يمكنه الوصول إليها.
+- موصولة بالحاسوب، تعرض NO FIRMWARE وتظهر كقرص التحديث الخاص بها، وليس عبر البلوتوث. انسخ ملف `.uf2` للبرنامج الثابت للوحتك على القرص، أو استخدم [أداة الكتابة عبر الويب](https://flasher.meshtastic.org). افصلها لتستأنف عبر البلوتوث. تحديث USB في التطبيق لا يمكنه البدء هنا.
+
+وإلا، إذا فشلت العقدة في الإقلاع:
+1. جرّب الاتصال عبر USB بحاسوب
+2. استخدم أداة الكتابة عبر الويب في وضع الاستعادة/DFU
+3. ثبّت إصداراً معروفاً بأنه سليم من البرنامج الثابت
+4. راجع Discord المشروع الأصلي لخطوات الاستعادة الخاصة بالجهاز
+
+### تحذيرات التوافق
+
+عند الاتصال، يقارن التطبيق البرنامج الثابت للعقدة بحدَّين ويتصرف بشكل مختلف مع كل منهما:
+
+| إصدار البرنامج الثابت | ما تراه | ما يحدث |
+|---|---|---|
+| أقل من **2.3.15** | **مطلوب تحديث البرنامج الثابت.** | يفصل التطبيق العقدة. لا يعمل مع برنامج ثابت بهذا القدم. |
+| من **2.3.15** حتى، دون الوصول إلى، **2.5.14** | **مطلوب تحديث البرنامج الثابت** | تبقى العقدة متصلة، لكن النافذة تمنع باقي التطبيق حتى يُحدَّث البرنامج الثابت. تذكر الإصدارات المثبتة والأدنى والأحدث المستقرة. **تحديث البرنامج الثابت** يفتح شاشة تحديث البرنامج الثابت؛ **قطع الاتصال** يفصل العقدة. |
+| **2.5.14** أو أحدث | لا شيء | — |
+
+سلسلة إصدار لا يستطيع التطبيق قراءتها تُتجاهل بدلاً من اعتبارها قديمة جداً، لذلك قراءة عابرة لا تفصل عقدة تعمل.
+
+## مواضيع ذات صلة
+
+- [الاتصالات](connections) — إعادة الاتصال بعد تحديث البرنامج الثابت
+- [دليل كتابة البرنامج الثابت](https://meshtastic.org/docs/getting-started/flashing-firmware) — شرح كامل لكتابة البرنامج الثابت على meshtastic.org
+- [الأجهزة المدعومة](https://meshtastic.org/docs/hardware/devices) — تحقق من توافق البرنامج الثابت حسب الجهاز
+- [الأسئلة الشائعة](https://meshtastic.org/docs/faq/) — أسئلة شائعة على meshtastic.org

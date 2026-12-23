@@ -1,6 +1,6 @@
 ---
-title: Help & In-App Docs
-parent: User Guide
+title: المساعدة والتوثيق داخل التطبيق
+parent: دليل المستخدم
 nav_order: 21
 last_updated: 2026-10-21
 description: Browse this documentation inside the app, search it, and ask Chirpy — the on-device AI assistant — questions about MT_SW.
@@ -11,41 +11,41 @@ aliases:
   - assistant
 ---
 
-# Help & In-App Docs
+# المساعدة والتوثيق داخل التطبيق
 
-This same user documentation ships **inside the app**, so you can read it offline without leaving MT_SW. Open it from **Settings → Help & Documentation**.
+هذا التوثيق نفسه للمستخدم يأتي **داخل التطبيق**، لذلك تستطيع قراءته بدون إنترنت دون مغادرة MT_SW. افتحه من **الإعدادات ← المساعدة والتوثيق**.
 
-## Browsing
+## التصفح
 
-The docs browser lists every user-guide page. Tap a page to read it; images and cross-links work as they do here.
+متصفح التوثيق يسرد كل صفحات دليل المستخدم. اضغط صفحة لقراءتها؛ الصور والروابط الداخلية تعمل كما تعمل هنا.
 
-![In-app documentation browser table of contents](../../assets/screenshots/docs-browser_toc.png)
+![جدول محتويات متصفح التوثيق داخل التطبيق](../../assets/screenshots/docs-browser_toc.png)
 
-### Search
+### البحث
 
-Tap the search field at the top of the docs browser to open a full-screen search view. Type to filter pages by title and keywords — results update as you type, under the same field. The back arrow, or the keyboard's search action, closes the view. The field hides while you scroll down the page list and comes back when you scroll up.
+اضغط حقل البحث في أعلى متصفح التوثيق لفتح عرض بحث بملء الشاشة. اكتب لتصفية الصفحات حسب العنوان والكلمات المفتاحية — تتحدث النتائج أثناء الكتابة، تحت الحقل نفسه. سهم الرجوع، أو زر البحث في لوحة المفاتيح، يغلق العرض. الحقل يختفي عندما تنزل في قائمة الصفحات ويعود عندما ترفع.
 
-![Searching the in-app documentation](../../assets/screenshots/docs-browser_search.png)
+![البحث في التوثيق داخل التطبيق](../../assets/screenshots/docs-browser_search.png)
 
-A page open in the browser:
+صفحة مفتوحة في المتصفح:
 
-![A documentation page rendered in the app](../../assets/screenshots/docs-browser_page.png)
+![صفحة توثيق معروضة داخل التطبيق](../../assets/screenshots/docs-browser_page.png)
 
-### Pages in your language
+### الصفحات بلغتك
 
-With the app set to a language other than English, a page that has a community translation opens in that language, labeled **Community translated** under its title. On the Google-flavor Android build, a page with no community translation opens in English and is then machine-translated on the phone, labeled **Auto-translated**. FOSS and desktop builds show such a page in English.
+عندما يكون التطبيق على لغة غير الإنجليزية، الصفحة التي لديها ترجمة من المجتمع تُفتح بتلك اللغة، ويظهر تحت عنوانها **ترجمة المجتمع**. على إصدار Google لـ Android، الصفحة التي ليس لها ترجمة من المجتمع تُفتح بالإنجليزية ثم تُترجم آلياً على الهاتف، ويظهر تحت عنوانها **ترجمة آلية**. إصدارات FOSS والحاسوب تعرض مثل هذه الصفحة بالإنجليزية.
 
-## Chirpy — the AI Assistant
+## Chirpy — مساعد الذكاء الاصطناعي
 
-**Chirpy** answers plain-language questions about MT_SW using this bundled documentation as its source. Tap the Chirpy button in the docs browser, type a question, and it replies with an answer and links to the relevant pages.
+**Chirpy** يجيب عن الأسئلة بلغة بسيطة عن MT_SW مستخدماً هذا التوثيق المرفق كمصدر. اضغط زر Chirpy في متصفح التوثيق، واكتب سؤالاً، فيرد بإجابة وروابط للصفحات ذات الصلة.
 
-![Chirpy AI assistant answering a question with page links](../../assets/screenshots/docs-browser_chirpy.png)
+![مساعد Chirpy للذكاء الاصطناعي يجيب عن سؤال مع روابط للصفحات](../../assets/screenshots/docs-browser_chirpy.png)
 
-Chirpy is Google-flavor Android only. On FOSS and desktop builds the assistant button does not appear at all — the same is true on a phone whose hardware cannot run the on-device model. Browsing and the docs browser's own search work normally on every platform.
+Chirpy متاح على Android بإصدار Google فقط. على إصدارات FOSS والحاسوب لا يظهر زر المساعد أصلاً — وكذلك على هاتف لا يستطيع عتاده تشغيل النموذج المدمج. التصفح والبحث الخاص بمتصفح التوثيق يعملان بشكل طبيعي على كل المنصات.
 
-> 🔒 **Privacy:** On supported phones running the Google-flavor build, Chirpy runs **on-device** using Gemini Nano — your questions never leave your phone. A small model downloads on first use.
+> 🔒 **الخصوصية:** على الهواتف المدعومة مع إصدار Google، يعمل Chirpy **على الجهاز** باستخدام Gemini Nano — أسئلتك لا تغادر هاتفك أبداً. نموذج صغير يُنزَّل عند أول استخدام.
 
-## Related Topics
+## مواضيع ذات صلة
 
-- [Translate the App](translate) — how these pages get localized into other languages
-- [App Functions](app-functions) — the separate system-AI integration (distinct from Chirpy)
+- [ترجمة التطبيق](translate) — كيف تُترجم هذه الصفحات إلى لغات أخرى
+- [وظائف التطبيق](app-functions) — تكامل الذكاء الاصطناعي الخاص بالنظام، المنفصل عن Chirpy

@@ -1,9 +1,9 @@
 ---
-title: Debug Logs
-parent: User Guide
+title: سجلات التصحيح
+parent: دليل المستخدم
 nav_order: 22
-last_updated: 2026-11-15
-description: View and export the app's own debug logs from inside the app, and attach a capture to a GitHub issue to help diagnose bugs — no adb required.
+last_updated: 2026-11-16
+description: View and export the app's own debug logs from inside the app, and attach a capture to a bug report to help diagnose bugs — no adb required.
 aliases:
   - debug-logs
   - logcat
@@ -11,68 +11,69 @@ aliases:
   - bug-report
 ---
 
-# Debug Logs
+# سجلات التصحيح
 
-When something misbehaves, the app's debug logs are the single most useful thing you can attach to a bug report. MT_SW can capture them **for you, from inside the app** — you don't need `adb` or any desktop tooling to collect them.
+عندما يتصرف شيء بشكل خاطئ، فإن سجلات التصحيح الخاصة بالتطبيق هي أكثر ما يفيد إرفاقه بتقرير الخطأ. MT_SW يستطيع جمعها **لك، من داخل التطبيق** — لا تحتاج إلى `adb` أو أي أداة على الحاسوب لجمعها.
 
-Open the **Debug Panel** from **Settings → Advanced → Debug Panel**.
+افتح **لوحة التصحيح** من **الإعدادات ← متقدم ← لوحة التصحيح**.
 
-If you're filing an issue, export your logs (see [Exporting](#exporting)) and attach the `.txt` file to your report on the [Meshtastic-Android issue tracker](https://github.com/meshtastic/Meshtastic-Android/issues). A log capture that covers the moment the problem happened turns "it doesn't work" into something a developer can actually track down.
+إذا كنت ترسل بلاغاً، صدّر سجلاتك (انظر [التصدير](#exporting)) وأرفق ملف `.txt` بتقريرك: أبلغ عن أخطاء MT_SW من خلال **الإعدادات ← الإبلاغ عن خطأ أو فكرة** (ديسكورد ومجموعاتنا والـ mesh)؛ ولا يمكنك الإبلاغ عنها في [متتبع مشكلات Meshtastic-Android](https://github.com/meshtastic/Meshtastic-Android/issues) إلا إذا حدث الخطأ أيضاً في التطبيق الأصلي. التقاط سجل يغطي لحظة حدوث المشكلة يحوّل "لا يعمل" إلى شيء يستطيع المطوّر تتبعه فعلاً.
 
-## The two tabs
+## التبويبان
 
-The Debug Panel has three tabs:
+لوحة التصحيح فيها أربعة تبويبات (**سجلات الجهاز** إضافة من MT_SW):
 
-- **Packets** — the decoded mesh traffic your node has sent and received (protocol-level messages). Useful for diagnosing mesh and routing behavior.
-- **App logs** — the app's own diagnostic log (Android _logcat_), including warnings, errors, and stack traces from the app itself. This is usually what a bug report needs.
-- **Mirror** — a live view of the connected node's screen with remote controls; see [Mirror](#mirror).
+- **الحزم** — حركة الـ mesh المفكوكة التي أرسلتها عقدتك واستقبلتها (رسائل على مستوى البروتوكول). مفيدة لتشخيص سلوك الـ mesh والتوجيه.
+- **سجلات التطبيق** — سجل التشخيص الخاص بالتطبيق (*logcat* على Android)، بما في ذلك التحذيرات والأخطاء وتتبعات المكدس من التطبيق نفسه. هذا عادةً ما يحتاجه تقرير الخطأ.
+- **سجلات الجهاز** — سجلات مباشرة يرسلها الجهاز نفسه (نفسها الموجودة على منفذه التسلسلي)، مع بحث وألوان للمستويات وتصدير. فعّل "سجلات التصحيح" في إعدادات أمان الجهاز أولاً. عبر البلوتوث تعمل مع أي برنامج ثابت؛ عبر Wi-Fi وUSB تعمل فقط مع برنامج MT_SW الثابت.
+- **المرآة** — عرض مباشر لشاشة العقدة المتصلة مع أدوات تحكم عن بُعد؛ انظر [المرآة](#mirror).
 
-The **Packets** and **App logs** tabs each have their own **export** button and produce their own file, so you can grab whichever is relevant — or both.
+لكل من تبويبي **الحزم** و**سجلات التطبيق** زر **تصدير** خاص به وينتج ملفه الخاص، لذلك يمكنك أخذ ما يهمك — أو كليهما.
 
-## Viewing packets
+## عرض الحزم
 
-The **Packets** tab lists each logged packet; tap one to expand it, including its decoded payload where there is one.
+يعرض تبويب **الحزم** كل حزمة مسجّلة؛ اضغط واحدة لتوسيعها، بما في ذلك حمولتها المفكوكة حيث توجد.
 
-- **Search** — type in **Search in logs…** to highlight matches, and step between them with the arrows.
-- **Filters** — add your own text filters, or pick from **Preset Filters**: your own node ID, the broadcast address `!ffffffff`, `decoded`, today's date, and each port name. The match toggle switches between matching any filter and matching all of them.
-- **Settings** — the gear icon shows **Store mesh logs**, which turns writing packets to the log on or off, and **MeshLog retention period**, from one hour to a year, or **Never delete logs**.
-- **Clear Logs** — the delete icon removes every stored packet, after you confirm.
+- **البحث** — اكتب في **البحث في السجلات…** لتمييز المطابقات، وتنقّل بينها بالأسهم.
+- **المرشحات** — أضف مرشحات نصية خاصة بك، أو اختر من **المرشحات الجاهزة**: معرّف عقدتك، وعنوان البث `!ffffffff`، و`decoded`، وتاريخ اليوم، وكل اسم منفذ. مفتاح المطابقة يبدّل بين مطابقة أي مرشح ومطابقة كلها.
+- **الإعدادات** — أيقونة الترس تعرض **حفظ سجلات الـ mesh**، الذي يشغّل أو يوقف كتابة الحزم في السجل، و**مدة الاحتفاظ بسجل MeshLog**، من ساعة إلى سنة، أو **عدم حذف السجلات أبداً**.
+- **مسح السجلات** — أيقونة الحذف تزيل كل الحزم المخزنة، بعد أن تؤكد.
 
-## Viewing app logs
+## عرض سجلات التطبيق
 
-The **App logs** tab shows the most recent log lines from **this app only** — never other apps on your phone.
+يعرض تبويب **سجلات التطبيق** أحدث أسطر السجل من **هذا التطبيق فقط** — وليس من التطبيقات الأخرى على هاتفك أبداً.
 
-- **Search** — type in the search box to filter to matching lines.
-- **Level filter** — the **V / D / I / W / E** chips toggle Verbose, Debug, Info, Warn, and Error lines. Tap a level to hide it; tap again to bring it back. Fatal lines are always shown.
-- **Refresh** — the refresh icon re-reads the latest logs.
+- **البحث** — اكتب في خانة البحث لتصفية الأسطر المطابقة.
+- **مرشح المستوى** — الشرائح **V / D / I / W / E** تبدّل أسطر Verbose وDebug وInfo وWarn وError. اضغط مستوى لإخفائه؛ واضغطه مرة أخرى لإظهاره. أسطر Fatal تظهر دائماً.
+- **تحديث** — أيقونة التحديث تعيد قراءة أحدث السجلات.
 
-Error and warning lines are tinted so problems stand out.
+أسطر الأخطاء والتحذيرات ملوّنة لتبرز المشكلات.
 
-## Mirror
+## المرآة
 
-The **Mirror** tab shows the screen of the connected node. It reads **Not connected to a device.** with no connection, and **Screen mirroring needs newer firmware** when the node does not report a display; the D-pad still sends keys in that case.
+يعرض تبويب **المرآة** شاشة العقدة المتصلة. يقرأ **غير متصل بجهاز.** عندما لا يوجد اتصال، و**مرآة الشاشة تحتاج إلى برنامج ثابت أحدث** عندما لا تبلّغ العقدة عن شاشة؛ لوحة الاتجاهات ترسل المفاتيح في تلك الحالة.
 
-- **Mirror off / Mirroring** — the switch streams the screen continuously, and **Refresh** fetches one frame. On an e-ink display prefer **Refresh**, since the screen updates slowly.
-- **D-pad** — arrow keys, **OK**, and **Back** press the node's buttons.
-- **Keyboard** — the **Keyboard** chip captures keys: arrows navigate, Enter is OK, Esc is back, and typed text reaches the node. On a node without a touch panel, tapping the mirrored screen toggles it too. On a touch-capable node, a tap or touch & hold on the image sends a touch, and a swipe sends one direction.
+- **المرآة متوقفة / جارٍ العرض** — المفتاح يبث الشاشة باستمرار، و**تحديث** يجلب إطاراً واحداً. على شاشة حبر إلكتروني، فضّل **تحديث**، لأن الشاشة تتحدث ببطء.
+- **لوحة الاتجاهات** — مفاتيح الأسهم و**موافق** و**رجوع** تضغط أزرار العقدة.
+- **لوحة المفاتيح** — شريحة **لوحة المفاتيح** تلتقط المفاتيح: الأسهم للتنقل، وEnter هو موافق، وEsc هو رجوع، والنص المكتوب يصل إلى العقدة. على عقدة بلا لوحة لمس، الضغط على الشاشة المعكوسة يبدّلها أيضاً. على عقدة تدعم اللمس، الضغطة أو الضغط المطوّل على الصورة يرسل لمسة، والسحب يرسل اتجاهاً واحداً.
 
-Mirroring stops when you leave the tab, and the controls are off on a managed node.
+تتوقف المرآة عندما تغادر التبويب، وأدوات التحكم تكون مطفأة على عقدة مُدارة.
 
-Mirroring needs firmware newer than 2.8.2 on a node running BaseUI. InkHUD nodes can't be mirrored, and Meshtastic UI (MUI) nodes only on firmware built with MUI mirroring, which no release enables, and only on boards that can also run BaseUI. An MUI node streams to one connection at a time, so a second app gets no picture until the first stops.
+المرآة تحتاج برنامجاً ثابتاً أحدث من 2.8.2 على عقدة تشغّل BaseUI. عقد InkHUD لا يمكن عكس شاشتها، وعقد Meshtastic UI (MUI) فقط مع برنامج ثابت بُني مع دعم عكس MUI، الذي لا يفعّله أي إصدار، وفقط على لوحات تستطيع تشغيل BaseUI أيضاً. عقدة MUI تبث إلى اتصال واحد في كل مرة، لذلك التطبيق الثاني لا يحصل على صورة حتى يتوقف الأول.
 
-## Exporting
+## التصدير
 
-Tap the **download** icon to save the current logs to a file. The app first shows a warning about what the file contains — confirm it, then choose where the file goes through the system file picker. The file is named with a timestamp (for example `meshtastic_logcat_20260701_143312.txt`) so repeated exports never overwrite each other. The same warning guards the **Packets** tab export.
+اضغط أيقونة **التنزيل** لحفظ السجلات الحالية في ملف. التطبيق يعرض أولاً تحذيراً عمّا يحتويه الملف — أكّده، ثم اختر مكان الملف عبر منتقي ملفات النظام. الملف يُسمّى بالتاريخ والوقت (مثلاً `meshtastic_logcat_20260701_143312.txt`) حتى لا تستبدل التصديرات المتكررة بعضها. التحذير نفسه يحمي تصدير تبويب **الحزم**. بعد التحذير يسألك التطبيق عن الصيغة: نص أو JSON (البيانات نفسها، بدون المفاتيح وكلمات المرور، في شكل منظم)، لحزم السجل وسجلات الجهاز وlogcat.
 
-Attach that file to your GitHub issue.
+أرفق هذا الملف بتقريرك (انظر أعلاه أين ترسله).
 
-> 🔒 **Privacy:** Exports automatically **redact** private keys, admin keys, session passkeys, and channel PSKs, and suppress raw packet bytes. Everything else stays — the file can contain your message text, precise locations, and node details. Read it before sharing it publicly, and share privately if you have any doubt.
+> 🔒 **الخصوصية:** التصديرات **تُخفي** تلقائياً المفاتيح الخاصة، ومفاتيح المدير، ورموز الجلسات، وPSK للقنوات، وتمنع بايتات الحزم الخام. كل شيء آخر يبقى — الملف قد يحتوي على نص رسائلك، ومواقعك الدقيقة، وتفاصيل العقد. اقرأه قبل مشاركته علناً، وشاركه بشكل خاص إذا كان لديك أي شك.
 
-## Desktop
+## الحاسوب
 
-The desktop app has no system logcat, so the **App logs** tab shows the app's own captured log output instead. Search, filtering, and export work the same way. Release builds capture Info, Warn, and Error lines; Verbose and Debug lines appear only in development builds.
+تطبيق الحاسوب ليس لديه logcat النظام، لذلك يعرض تبويب **سجلات التطبيق** ناتج السجل الذي التقطه التطبيق نفسه. البحث والتصفية والتصدير تعمل بالطريقة نفسها. إصدارات الإنتاج تلتقط أسطر Info وWarn وError؛ أسطر Verbose وDebug تظهر فقط في إصدارات التطوير.
 
-## Related Topics
+## مواضيع ذات صلة
 
-- [Help & In-App Docs](help-and-docs) — reading this documentation offline inside the app
-- [Connections](connections) — if the problem is getting connected to your node in the first place
+- [المساعدة والتوثيق داخل التطبيق](help-and-docs) — قراءة هذا التوثيق بدون إنترنت داخل التطبيق
+- [الاتصالات](connections) — إذا كانت المشكلة في الاتصال بعقدتك من الأساس

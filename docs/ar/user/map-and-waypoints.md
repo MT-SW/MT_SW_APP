@@ -1,6 +1,6 @@
 ---
-title: Map & Waypoints
-parent: User Guide
+title: الخريطة ونقاط الطريق
+parent: دليل المستخدم
 nav_order: 6
 last_updated: 2026-12-22
 description: View node positions on the map, create and share waypoints, manage map layers, Site Planner and signal surveys, and control position sharing and privacy.
@@ -16,264 +16,239 @@ aliases:
   - kml
 ---
 
-# Map & Waypoints
+# الخريطة ونقاط الطريق
 
-The Map screen shows the geographic positions of nodes on your mesh, along with shared waypoints.
+شاشة الخريطة تعرض المواقع الجغرافية للعقد في الـ mesh الخاص بك، مع نقاط الطريق المشتركة.
 
-In the web app the map, node maps, tracks, the traceroute map and the discovery map work on MapLibre, and the [Site Planner](#site-planner) and [map layers](#map-layers) work there too. Imported files and coverage estimates last until you reload or close the browser tab, and `.kmz` files can't be imported. Offline terrain downloads are in the Android and desktop apps only, and offline maps and the AR mesh view on Android only.
+في تطبيق الويب، الخريطة وخرائط العقد والمسارات وخريطة تتبع المسار وخريطة الاكتشاف تعمل على MapLibre، وكذلك [مخطط الموقع](#site-planner) و[طبقات الخريطة](#map-layers) تعملان هناك. الملفات المستوردة وتقديرات التغطية تبقى حتى تعيد تحميل الصفحة أو تغلق تبويب المتصفح، ولا يمكن استيراد ملفات `.kmz`. الخرائط دون اتصال وتنزيلات التضاريس متاحة فقط في تطبيقي Android والحاسوب.
 
-## Map View
+## عرض الخريطة
 
-The map displays:
+الخريطة تعرض:
+- **مواقع العقد** — علامات ملوّنة لكل عقدة تبلّغ عن موقعها
+- **نقاط الطريق** — نقاط اهتمام مشتركة
+- **موقعك** — موقع GPS الحالي لك
 
-- **Node positions** — colored markers for each node reporting location
-- **Waypoints** — shared points of interest
-- **Your position** — your current GPS location
+### علامات العقد
 
-### Node Markers
+كل عقدة تبلّغ عن موقع تظهر كعلامة **شريحة عقدة** تعرض الاسم القصير للعقدة. الشريحة ملوّنة بلون هوية العقدة نفسها (لون ثابت مشتق من رقم العقدة) — هي الشريحة نفسها المستخدمة في قائمة العقد، لذلك تبدو العقدة نفسها في كل مكان. لون العلامة **لا** يشير إلى حالة الاتصال أو عدمه. عندما يتحدث موقع عقدة مباشرة، تومض علامتها لحظة. الضغط على شريحة يفتح تفاصيل تلك العقدة.
 
-Each node that reports a position is shown as a **node chip** marker displaying the node's short name. The chip is colored by the node's own identity color (a stable color derived from its node number) — the same chip used in the node list, so a node looks the same everywhere. Marker color does **not** encode online/offline status. When a node's position updates live, its marker briefly pulses. Tapping a chip opens that node's details.
+### أدوات التحكم في الخريطة
 
-Nodes within 5 m of each other, which is common when they share a reduced position precision or sit at one site, are drawn as one chip with a count on its corner, showing a favorite or your own node when one is there. Tapping it lists every node at that spot, favorites first. Nearby markers are clustered as you zoom out. Tapping a cluster zooms in to fit its nodes, and a cluster whose nodes all share one spot lists them instead. With **Show Precision Circles** on, each spot's circle stays visible inside a cluster too.
+- **التكبير** — بالقرص بإصبعين أو بأزرار +/-
+- **التحريك** — اسحب للاستكشاف
+- **التمركز** — اضغط زر الموقع لتتبع موقعك
+- **الضغط على العقدة** — اضغط علامة عقدة لعرض تفاصيلها
 
-### Map Controls
+شريط الأدوات العائم يوفر وصولاً سريعاً إلى البوصلة، ومنتقيات نوع الخريطة والطبقات، ومرشحات العقد، و**مخطط الموقع**، وتتبع الموقع. اضغط البوصلة لإعادة توجيه الخريطة نحو الشمال، أو اضغط زر الموقع لتتبع موقعك الحالي. عندما تتبعك الخريطة، تقوم البوصلة بتشغيل وإيقاف قفل الاتجاه بدلاً من ذلك، فتدور الخريطة مع الهاتف. على إصدارات **Google Play** ينضم زر تحديث إليها أثناء ظهور طبقة شبكة؛ أما على **FOSS** و**الحاسوب**، فحدّث طبقة الشبكة من صفها الخاص في ورقة الطبقات.
 
-- **Zoom** — pinch or use +/- buttons
-- **Pan** — drag to explore
-- **Center** — tap the location button to follow your position
-- **Node tap** — tap a node marker to view details
+![شريط الأدوات العائم على الخريطة مع البوصلة وزر الترشيح والتحديث والموقع](../../assets/screenshots/map_controls_overlay.png)
 
-The floating toolbar provides quick access to the compass, the map type and layers pickers, node filters, Site Planner, and location tracking. Tap the compass to reorient north-up, or tap the location button to follow your current position. While the map follows you, the compass instead turns heading lock on and off, so the map rotates with the phone. On **Google Play** builds a refresh button joins them while a network layer is showing; on **FOSS** and **Desktop**, refresh a network layer from its own row in the layers sheet instead.
+### ترشيح الخريطة
 
-![Map floating toolbar with compass, filter, refresh, and location controls](../../assets/screenshots/map_controls_overlay.png)
+اضغط زر الترشيح في شريط الأدوات العائم لفتح **ترشيح الخريطة**. **العرض** يتحكم فيما يُرسم: **المفضلة فقط**، و**إظهار نقاط الطريق**، و**إظهار دوائر الدقة**، وشريط تمرير يخفي العقد التي لم تُسمع منها مؤخراً. **أدوار العقد** فيها شريحة لكل دور جهاز، بالإضافة إلى **الكل** لإظهار كل الأدوار؛ الشريحة المختارة تعني أن ذلك الدور ظاهر. **العقد** يضيّق المجموعة أكثر بـ**إخفاء العقد غير المتصلة**، و**إظهار العقد المباشرة فقط**، و**الموقعة فقط**، و**المشفرة فقط**، و**استبعاد MQTT**، و**إظهار العقد المتجاهلة**، و**تضمين غير المعروفة** — القواعد نفسها الموجودة في [مفاتيح الترشيح](nodes) لقائمة العقد.
 
-### Filtering the Map
+نقطة على زر الترشيح تعني أن مرشحاً واحداً على الأقل يُخفي عقداً — تحقق منها قبل أن تستنتج أن الـ mesh هادئ. إيقاف **إظهار نقاط الطريق** يخفي كل نقاط الطريق، بما فيها نقاطك. **إظهار العقد المتجاهلة** يضيفها إلى الخريطة بدلاً من أن يُظهر المتجاهلة فقط — على عكس **إظهار العقد المتجاهلة فقط** في قائمة العقد.
 
-Tap the filter button in the floating toolbar to open **Filter map**. **Display** controls what is drawn: **Only Favorites**, **Show Waypoints**, **Show Precision Circles**, and a slider that hides nodes not heard from recently. **Node roles** is a chip per device role, plus **All** to show every role; a selected chip means that role is shown. **Nodes** narrows the set further with **Hide offline nodes**, **Only show direct nodes**, **Signed only**, **Encrypted only**, **Exclude MQTT**, **Show ignored nodes**, and **Include unknown** — the same rules as the node list's [filter toggles](nodes).
+## عرض الـ mesh بالواقع المعزز (AR)
 
-A dot on the filter button means at least one filter is hiding nodes — check it before concluding the mesh is quiet. Turning **Show Waypoints** off hides every waypoint, including your own. **Show ignored nodes** adds them to the map rather than showing only them — unlike the node list's **Only show ignored Nodes**.
+عرض الـ mesh يرسم العقد ونقاط الطريق فوق كاميرا الهاتف، كل واحدة في الاتجاه والارتفاع اللذين تقف عندهما، مع مسافتها وعمر موقعها. يحتاج إلى كاميرا خلفية ومستشعر اتجاه، لذلك يظهر فقط على هواتف Android التي تملك الاثنين، في إصدارات Google Play وFOSS على حد سواء. غير متاح على الحاسوب. عند فتحه يطلب إذن الكاميرا ثم الموقع.
 
-## AR mesh view
+اضغط زر عرض الـ mesh (**فتح عرض الـ mesh**) بين أزرار الخريطة، بجانب المخطط، لرؤية الـ mesh كله. العرض يفتح أولاً كـ **بانوراما التضاريس**: خط الأفق من كل الجهات كما يُرى من المكان الذي تقف فيه عقدتك (موقعها وارتفاعها)، مع العقد موضوعة أمامه. تغيّر المكان بزر "من": عقدتك (الافتراضي)، أو هذا الهاتف، أو أي عقدة أخرى لها موقع، أو موقع تكتبه يدوياً. ارتفاع الهوائي يُحسب افتراضياً من ارتفاع العقدة ("من العقدة") ويمكن ضبطه يدوياً (2، 5، 10، 20، 30 متراً). العقد تُرسم كما في الخريطة (شارة ملوّنة مع الاسم القصير) مع إطار **أخضر** عندما تقف فوق القمة أمامها، و**أحمر** عندما يحجبها تل. اسحب لتدوير العرض، واختر مدى التضاريس (2، 5، 15، 25، 40، 80 أو 100 كم؛ هذا يحمّل التضاريس فقط) و"العقد حتى" بشكل منفصل (25، 50، 100، 200، 500 أو 1000 كم؛ 100 كم افتراضياً؛ العقد الأبعد من مدى التضاريس ما زالت تُرسم، ولا تُحجب إلا بالتلال داخل التضاريس المحمّلة)، واضغط عقدة لفتح تفاصيلها. "الخيارات" تضبط ارتفاع هوائيات العقد المعروضة، وعامل أفق الراديو (4/3، أو 1 للهندسة البحتة)، ومجال الرؤية (60° – 360°)، وإظهار العقد الواقعة في مجال الرؤية فقط والأسماء. في "الخيارات" يمكنك أيضاً تشغيل **المباني** (مغلق افتراضياً): خط الأفق يرتفع بمباني OpenStreetMap. تنزّلها مرة واحدة ("تنزيل المباني"، حول جهازك المتصل: كل المباني حتى 15 كم، والعالية فقط — ثمانية طوابق أو 20 متراً فأكثر — عند 25 أو 50 أو 100 كم)، وتُقرأ من الجهاز، لذلك يبقى فتح البانوراما سريعاً؛ "حذف المباني المحفوظة" يزيلها. هي هندسة فقط: عقدة في مجال الرؤية ما زالت قد تكون خارج مدى الراديو، وهذا يقرره ملف الوصلة في المخطط. التضاريس تأتي من المصدر نفسه الذي يستخدمه المخطط (الإنترنت مطلوب)، والطريقة من عرض الأفق في MeshRF (GPL-3.0). أيقونة الكاميرا في الأعلى تبدّل إلى عرض الكاميرا الموصوف أدناه، والعودة من الكاميرا تعيد البانوراما. المسار أو تتبع المسار يفتح مباشرة في عرض الكاميرا. العرض يُرشَّح بإعدادات **ترشيح الخريطة** نفسها. قائمة الضغط المطوّل في قائمة العقد، وصفحة تفاصيل العقدة، وورقة البوصلة الخاصة بها، وسجل موقعها، وخريطة تتبع المسار، كلها تفتح العرض أيضاً. عند فتحه من عقدة، يعرض تلك العقدة فقط، بالإضافة إلى المسار أو الطريق الذي أتيت منه. البانوراما تدور مع الهاتف (زر **البوصلة**؛ لمس العرض يوقف البوصلة لتنظر حولك بيدك). زر **تحريك** يعرض الخريطة نفسها كالرئيسية (الخريطة الأساسية، والتكبير، والعقد كشارات ملوّنة) مع صليب في المنتصف: حرّكه واترك، فتُعاد رسم البانوراما من المكان الجديد، في أي مكان داخل المنطقة (**العودة إلى عقدتي** يعيد المكان الافتراضي). مفتاح **المفضلة فقط** في "الخيارات" يعرض العقد المفضلة فقط. العقد التي لا تبلّغ عن موقع دقيق تحصل على **دوائر الدقة**: دائرة أرضية على خريطة التحريك، وبيضاوية بحجم الشك في البانوراما؛ أوقفها من "الخيارات". المدى وارتفاعات الهوائيات وعامل أفق الراديو ومدى العقد تُحفظ. العرض يستخدم الألوان نفسها في باقي التطبيق. "الخيارات" تحتوي أيضاً على **التضاريس دون اتصال**: زر "حفظ التضاريس" يحفظ على الجهاز التضاريس حول المكان الذي تنظر منه، لكل المدى حتى الذي تختاره في "كم من التضاريس تحفظ" (2، 5، 15، 25، 40، 80 أو 100 كم؛ 100 كم افتراضياً) (يأخذ من حوالي عشرة إلى بضع عشرات من الميغابايت، والحجم يظهر). التضاريس المحفوظة تعمل بدون إنترنت، والبانوراما ومخطط الوصلة يستخدمانها كلاهما؛ "حذف التضاريس المحفوظة" يزيلها. مظهر التضاريس (التلال الناعمة، وضباب الوديان، وملمس الصخر، والغابات، وإضاءة الشمس المنخفضة الدافئة) يعتمد على إعداد **جودة البانوراما** في "المزيد من الخيارات": _تلقائي_ (الافتراضي: يبدأ بالأفضل وينزل درجة بنفسه عندما تتقطع الصورة)، أو _الأفضل_، أو _جيد جداً_، أو _جيد_ (خفيف). الاختيار اليدوي يوقف الوضع التلقائي. التلال لها تدرّج زجاجي مع خط خارجي خفيف؛ وملمس الصخر والغابة (حبيبات وغابة داكنة على المنحدرات) يُشغَّل منفصلاً بإعداد **ملمس الصخر والغابة** (مغلق افتراضياً).
 
-The mesh view draws nodes and waypoints over the phone's camera, each in the direction and at the height where it stands, with its distance and the age of its position. It needs a back camera and an orientation sensor, so it appears only on Android phones that have both, on Google Play and FOSS builds alike. It isn't available on Desktop. On opening, it asks for camera access and then location.
+- **اضغط** عقدة لفتح صفحة تفاصيلها، أو نقطة طريق لفتح معلوماتها.
+- **اضغط مطولاً** عقدة أو نقطة طريق للعثور عليها. العرض يقول كم تدور وتميل، والهاتف يطقطق كلما اقتربت من الهدف، ويومض مرة واحدة عندما تكون في الهدف.
+- العقدة التي يغطي عدم يقين موقعها مكانك أنت لا تملك اتجاهاً ذا معنى، لذلك تظهر على الرادار في الأسفل. وجّه الهاتف للأسفل لتكبير الرادار.
+- حدود نقاط الطريق الجغرافية مرسومة بخط، والعرض يقول متى تكون داخل واحدة.
+- جلسات [مسح الإشارة](#signal-survey) الظاهرة على الخريطة ترسم على الأرض حولك، بالألوان نفسها، حتى حوالي 300 متر. بينما يسجّل مسح، يقول العرض ذلك مع عدد القراءات، لتمشي على طريق وترى التغطية تكتمل.
 
-Tap the mesh view button (**Open mesh view**) in the map's top bar to see the whole mesh, filtered by the same **Filter map** settings as the map. The node list's touch & hold menu, a node's detail page, its compass sheet, its position log, and a traceroute map open the view too. Opened from a node, it shows only that node, plus the track or route you came from.
+عندما لا يكون لموقع هاتفك ارتفاع، تقع الأهداف على مستوى نظرك، ويقول العرض إن الارتفاع تقريبي. بدون إذن الكاميرا، أو عندما يكون الهاتف ساخناً جداً، يستمر العرض كبوصلة.
 
-- **Tap** a node to open its detail page, or a waypoint to open its info.
-- **Touch & hold** a node or waypoint to find it. The view says how far to turn and tilt, the phone ticks as you turn closer, and it pulses once you are on target.
-- A node whose position uncertainty covers your own spot has no meaningful direction, so it goes on the radar at the bottom instead. Point the phone down to enlarge the radar.
-- Waypoint geofences are outlined, and the view says when you are inside one.
-- [Signal survey](#signal-survey) sessions shown on the map are painted on the ground around you, in the same colors, out to about 300 m. While a survey records, the view says so with its reading count, so you can walk a route and watch coverage fill in.
+## نقاط الطريق
 
-When your phone's position has no altitude, targets sit level with you and the view says elevation is approximate. Without camera access, or while the phone is too hot, the view carries on as a compass.
+نقاط الطريق نقاط اهتمام مشتركة، مرئية لكل من في الـ mesh الخاص بك.
 
-## 3D map on Android XR
+### إنشاء نقطة طريق
 
-On an Android XR headset, the Google Play build adds a **Full Space** button. Full Space is the headset mode in which the app shares the room with 3D content. There the app stays as its own panel and gains a row of controls:
+يجب أن تكون عقدتك متصلة — الخريطة تتجاهل الضغط المطوّل عندما لا تكون متصلة، لأن حفظ نقطة طريق يعني بثها.
 
-- **Home Space** leaves Full Space, and **3D map** opens or closes the terrain table.
-- **Map panel** docks the 2D map beside the app. **Open in panel**, at the top of a conversation or a node's details, docks that screen too, up to three at once. In Home Space it opens a separate window instead.
-- **MT_SW Hardware Showcase** puts your mesh's nodes on a wall rack and device models on a table, at real size.
-- **Passthrough** steps between the headset's own setting, a dimmed room and a hidden room, on headsets that let apps change it.
+1. اضغط الخريطة مطولاً عند الموقع المطلوب.
+2. أدخل اسماً ووصفاً اختيارياً.
+3. اختر أيقونة/إيموجي لنقطة الطريق.
+4. اضغط **إرسال** لمشاركتها مع الـ mesh.
 
-Turn a palm up to see a card with your node's name, connection, battery level and unread messages. Chirpy stands beside the app and reacts to messages, alerts and lost connections, and a new message plays a sound.
+نقاط الطريق تُبث دائماً لكل الـ mesh على القناة الأساسية. على عكس الرسالة، لا يمكن توجيه نقطة طريق إلى قناة واحدة أو إرسالها كرسالة مباشرة.
 
-Full Space asks for head tracking, and for hand tracking for the palm card. The showcase, setting the table on a desk and scanning QR codes ask for access to the room's surfaces. Everything else works if you refuse. FOSS builds run on a headset as the flat app only.
+### خصائص نقطة الطريق
 
-**3D map** stands a terrain table beside the app, built from the positions your nodes have shared and centered on your connected node when it has a position. **Show in 3D** in a node's details opens the table centered on that node. The table shows:
+| الخاصية | الوصف |
+|----------|-------------|
+| الاسم | معرّف قصير (29 حرفاً كحد أقصى) |
+| الوصف | وصف أطول اختياري |
+| الأيقونة | إيموجي علامة مرئية على الخريطة |
+| مقفلة | إذا كانت مقفلة، فقط منشئها يستطيع التعديل أو الحذف |
+| الانتهاء | تاريخ ووقت إزالة تلقائي اختياري |
+| السياج الجغرافي | منطقة تنبيه عند الدخول أو الخروج — انظر [السياجات الجغرافية لنقاط الطريق](#waypoint-geofences) |
 
-- the terrain in relief, with any of the 2D map's raster base maps draped over it, satellite first, or in elevation colors when you pick **Elevation**
-- elevation contours when you turn on **Contours**, in meters or feet by your [units setting](units-and-locale)
-- buildings, where a downloaded offline region reaches zoom 13 or closer
-- nodes as chips like the 2D map's, with routers and other infrastructure nodes standing as towers
-- comets that fly along the links from each node your node hears, colored by signal quality, and along both directions of the last traceroute that had a route
+### انتهاء صلاحية نقطة الطريق
 
-The table's control panel holds the base map and **Elevation** chips, **Contours**, **Buildings** and a **Zoom** slider, plus the credits for what is on the table. **Buildings** appears only when a downloaded region has them. The terrain downloads as the table builds, so it needs a network connection; if that fails the app says the terrain could not be loaded. With no positioned nodes there is no area to show. Where no terrain data exists, the ground is drawn flat.
+نقطة الطريق تبقى حتى تُحذف، إلا إذا فعّلت **ينتهي** في محرر نقطة الطريق. المفتاح يضبط الانتهاء بعد ثماني ساعات؛ غيّره بمنتقيَي **التاريخ** و**الوقت**. عندما يمر ذلك الوقت، تُزال نقطة الطريق، وهذا مناسب للعلامات المؤقتة مثل نقاط التجمع أو المخاطر أو أماكن الاجتماع.
 
-## Waypoints
+نقاط الطريق المنتهية تُخفى تلقائياً من الخريطة حتى لا تزدحم الشاشة. عد تنازلي الانتهاء يعتمد على الوقت المطلق الذي اخترته، وليس على مدة تُحسب من وقت إنشاء نقطة الطريق أو استلامها.
 
-Waypoints are shared points of interest, visible to everyone on your mesh.
+### السياجات الجغرافية لنقاط الطريق
 
-### Creating a Waypoint
+أي نقطة طريق يمكن أيضاً أن تحدد **سياجاً جغرافياً** — منطقة تنبيه — حتى تُبلَّغ أنت أو غيرك عندما تدخل عقدة أو تخرج منها:
 
-Your node must be connected — the map ignores a touch & hold while it is not, because saving a waypoint means broadcasting it.
+1. اضبط **نصف قطر السياج** من شرائح الإعدادات المسبقة (أو **إيقاف** لتعطيله)، أو اضغط **تحديد المنطقة على الخريطة** لرسم منطقة مستطيلة مخصصة بدلاً من ذلك.
+2. بعد ضبط المنطقة، فعّل **تنبيه عند الدخول** و/أو **تنبيه عند الخروج**.
+3. اختيارياً فعّل **المفضلة فقط** لحصر التنبيهات على عقدك المفضلة.
 
-1. Touch & hold the map at the desired location.
-2. Enter a name and optional description.
-3. Choose an icon/emoji for the waypoint.
-4. Tap **Send** to share with the mesh.
+بما أن نقاط الطريق (وسياجاتها الجغرافية) تُبث لكل الـ mesh، فإن **المنشئ** فقط يُنبَّه افتراضياً. إذا شاركك شخص آخر نقطة طريق بسياج جغرافي، فإن عرض تفاصيلها يقدم اختيار **أبلغني بعبور السياج** لتستقبل أنت أيضاً تنبيهات الدخول والخروج منها.
 
-Waypoints always broadcast to the whole mesh on the primary channel. Unlike a message, a waypoint cannot be addressed to one channel or sent as a direct message.
+### إدارة نقاط الطريق
 
-### Waypoint Properties
+- اضغط نقطة طريق لرؤية اسمها ووصفها ونصف قطر سياجها. على إصدارات **Google Play** الضغطة الأولى تفتح فقاعة معلومات العلامة — اضغط الفقاعة لفتح نقطة الطريق نفسها
+- **نقاط الطريق المقفلة** لا يمكن تغييرها على الـ mesh إلا من العقدة التي قفلتها
+- نقاط الطريق غير المقفلة يمكن تعديلها من أي عضو في الـ mesh أثناء الاتصال بعقدة — الحفظ يعيد بث نقطة الطريق
+- تأكيد الحذف يزيل نسختك أنت. لإزالتها من خريطة الآخرين أيضاً، اختر **حذف للجميع** في نافذة الحذف؛ هذا المربع يظهر فقط لنقطة طريق يحق لك تغييرها (غير مقفلة، أو قفلتها أنت) وفقط أثناء اتصالك
 
-| Property   | الوصف                                                                          |
-| ---------- | ------------------------------------------------------------------------------ |
-| الاسم      | Short identifier (max 29 characters)                        |
-| الوصف      | Optional longer description                                                    |
-| Icon       | Visual marker emoji on the map                                                 |
-| مقفل       | If locked, only the creator can edit or delete                                 |
-| Expiration | Optional auto-remove date and time                                             |
-| Geofence   | Optional enter/exit alert area — see [Waypoint Geofences](#waypoint-geofences) |
+## طبقات الخريطة
 
-### Waypoint Expiration
+اضغط أيقونة الطبقات على الخريطة لفتح **إدارة طبقات الخريطة**. تستورد تراكباتك الخاصة بصيغة `.kml` أو `.kmz` أو GeoJSON، بما فيها تراكبات KMZ الأرضية (صور مرجعية جغرافياً، مثل بلاطات الخرائط الطبوغرافية أو الجوية المصدّرة)، التي تُعلَّق عند حدودها المحددة. أضف واحدة بالضغط على **إضافة طبقة** واختيار ملف، أو بفتح ملف مع MT_SW، أو بمشاركته إلى التطبيق من تطبيق آخر. الملف المفتوح أو المشارك بهذه الطريقة يُرفض إذا تجاوز 50 ميغابايت (10 ميغابايت لـ GeoJSON). **إضافة طبقة شبكة** يأخذ بدلاً من ذلك اسماً ورابط `https://` يشير إلى ملف KML أو GeoJSON (`http://` يعمل أيضاً على الحاسوب، لكن على Android فقط لـ `localhost`)؛ تلك الطبقة تحمل بعدها زر تحديث خاص بها في الورقة. الورقة تتمرر كصفحة واحدة، لذلك تبقى قائمة الطبقات في المتناول تحت قائمة طويلة من المناطق المنزّلة. على إصدارات **Google Play** زر التحديث في شريط الأدوات يعيد جلب كل طبقة شبكة ظاهرة دفعة واحدة.
 
-A waypoint stays until it is deleted unless you turn on **Expires** in the waypoint editor. The switch starts the expiry eight hours out; change it with the **Date** and **Time** pickers. Once that time passes, the waypoint is removed, which suits temporary markers such as rally points, hazards, or meeting locations.
+حجم الطبقة محدود لحماية الذاكرة: طبقة GeoJSON أكبر من 10 ميغابايت وKML أو KMZ أكبر من 50 ميغابايت تُرفض عند الاستيراد ولا تُرسم، وملف `.json` ليس GeoJSON يُرفض. على إصدارات **Google Play**، الطبقة التي تحتوي تفاصيل أكثر مما تتسع له الخريطة لا تُرسم، ورسالة تذكر اسم الطبقة.
 
-Expired waypoints are automatically hidden from the map so they don't clutter the display. The expiration countdown is based on the absolute time you picked, not a duration from when the waypoint was created or received.
+الطبقات المستوردة تظهر في قائمة مع مفتاح لإظهار/إخفاء كل واحدة وخيار لإزالتها. كل طبقة — مستوردة أو تراكب مدمج — لها منزلق شفافية خاص بها طالما هي مفعّلة، لذلك يمكن تخفيت تراكب بدلاً من إطفائه فقط. هذا يعمل على إصدار Google Play، وإصدار FOSS، و**الحاسوب**، الذي يشارك مخزن الطبقات نفسه ومنتقي الملفات نفسه.
 
-### Waypoint Geofences
+### مخطط الموقع
 
-Any waypoint can also define a **geofence** — an alert area — so you or others get notified when a node enters or leaves it:
+**مخطط الموقع** يقدّر تغطية RF لجهاز إرسال ويرسمها على الخريطة كتراكب ملوّن. افتحه من زر مخطط الموقع في شريط أدوات الخريطة، أو من صفحة تفاصيل العقدة بـ **تقدير التغطية** (يظهر فقط للعقد التي لها موقع معروف). النموذج فيه أربعة أقسام:
 
-1. Set a **geofence radius** from the preset chips (or **Off** to disable), or tap **Set area on map** to draw a custom rectangular area instead.
-2. Once a region is set, toggle **Notify on enter** and/or **Notify on exit**.
-3. Optionally enable **Favorites only** to limit alerts to your favorited nodes.
+- **الموقع / جهاز الإرسال**: الاسم، وخط العرض وخط الطول، و**قدرة الإرسال (وات)**، و**التردد (ميغاهرتز)**، و**ارتفاع الهوائي (م)**، و**كسب الهوائي (dBi)**. شرائح مثل **استخدام موقع العقدة الحالي** و**استخدام مركز الخريطة** تملأ الإحداثيات.
+- **المستقبل**: **حساسية المستقبل (dBm)** و**ارتفاع المستقبل (م)**.
+- **خيارات المحاكاة**: **أقصى مدى (كم)**، من 1 إلى 150.
+- **العرض**: **لوحة الألوان**.
 
-Since waypoints (and their geofences) are broadcast to the whole mesh, only the **creator** is alerted by default. If someone else shares a geofenced waypoint with you, its detail view offers a **Notify me of crossings** opt-in so you can also receive enter/exit alerts for it.
+اضغط **تقدير التغطية** لتشغيله. التطبيق يحسب التقدير بنفسه، باستخدام نموذج الانتشار ITU-R P.1812 فوق تضاريس Mapterhorn، على Google Play وFOSS والحاسوب وتطبيق الويب على حد سواء. التضاريس تُنزَّل أول مرة تُقدَّر فيها منطقة، لذلك تحتاج هذه الخطوة إلى اتصال بالشبكة؛ إذا فشلت، يعود النموذج مع ملاحظة بالتحقق من اتصالك. التقدير المكتمل يُضاف تحت **إدارة طبقات الخريطة** كطبقة تقدير تغطية، والخريطة تنتقل إليه.
 
-### Managing Waypoints
+### مسح الإشارة
 
-- Tap a waypoint to see its name, description, and geofence radius. On **Google Play** builds the first tap opens the marker's info bubble — tap the bubble to open the waypoint itself
-- **Locked waypoints** can only be changed on the mesh by the node that locked them
-- Unlocked waypoints can be edited by any mesh member while connected to a node — saving re-broadcasts the waypoint
-- Confirming a delete removes your own copy. To remove it from everyone else's map too, select **Delete for everyone** in the delete dialog; that box appears only for a waypoint you may change (unlocked, or locked by you) and only while you are connected
+مخطط الموقع يتوقع التغطية؛ **مسح الإشارة** يقيسها. فعّل **تسجيل** في أسفل ورقة الطبقات، ثم امشِ أو قُد سيارتك بجهازك. كل حزمة يسمعها الجهاز عبر LoRa تُسجَّل مع قوة إشارتها (RSSI وSNR) وموقع هاتفك في تلك اللحظة. المسح يستمع فقط: لا يرسل شيئاً إلى الـ mesh.
 
-## Map Layers
+![عناصر تحكم مسح الإشارة تسجّل جلسة، مع مفتاح الخريطة الحرارية وشرح الألوان وجلستان في القائمة](../../assets/screenshots/map_signal_survey.png)
 
-Tap the layers icon on the map to open **Manage Map Layers**. It imports your own overlays in `.kml`, `.kmz`, or GeoJSON format, including KMZ ground overlays (georeferenced images, such as exported topo or aerial tiles), which drape at their stated bounds. Add one by picking a file with **Add Layer**, opening a file with MT_SW, or sharing it into the app from another app. A file opened or shared this way is refused if it is over 50 MB (10 MB for GeoJSON). **Add Network Layer** instead takes a name and an `https://` URL pointing at a KML or GeoJSON file (`http://` also works on Desktop, but on Android only for `localhost`); that layer then carries its own refresh button in the sheet. The sheet scrolls as one page, so the layer list stays reachable under a long list of downloaded regions. On **Google Play** builds the toolbar's refresh button re-fetches every visible network layer at once.
+كل مرة تشغّل فيها **تسجيل** تبدأ جلسة جديدة، وإيقافه ينهي الجلسة. الجلسة ترسم على الخريطة أثناء التسجيل: مربعات ملوّنة على طريقك، كل واحد يمثل أوضح قراءة أُخذت داخله. المربعات حوالي 50 متراً عرضاً عند مستوى الشارع، وتكبر عندما تبعد، فيبقى المسح ظاهراً على مستوى المدينة.
 
-A layer's size is capped to protect memory: a GeoJSON layer over 10 MB and a KML or KMZ over 50 MB are refused at import and not drawn, and a `.json` file that isn't GeoJSON is refused. On **Google Play** builds, a layer with more detail than the map has room to draw is left undrawn, and a message names the layer.
+- **الألوان** تقيّم أفضل SNR للمربع مقابل الإعداد المسبق للمودم الذي سُجلت عليه الجلسة، وهو التقييم نفسه الذي يستخدمه مقياس الإشارة: الأخضر جيد، والأصفر مقبول، والبرتقالي ضعيف، والأحمر ضعيف جداً لا يُعتمد عليه. انظر [كيف يعمل مقياس الإشارة](signal-meter).
+- **اضغط مربعاً** لرؤية SNR وRSSI، وعدد القراءات التي يحتويها، وكم عقدة سُمعت هناك، ومتى وصلت آخر قراءة. الخطوط تمتد من المربع إلى كل عقدة سُمعت هناك مباشرة، بلون إشارة تلك العقدة، لترى أي عقدة تغطي أي شارع. الخط ينتهي حيث تبلّغ العقدة عن موقعها، بالدقة التي تشاركها؛ عقدة لا تشارك موقعاً لا تحصل على خط.
+- **عرض كخريطة حرارية** يستبدل المربعات بتوهج ناعم بالألوان نفسها. كل لون يتوهج حيث مر الطريق بمربعات من ذلك التقييم، لذلك المكان الذي وقفت فيه لفترة لا يتوهج أكثر من مكان مررت به بالسيارة. لا يمكن النقر على المربعات بينما الخريطة الحرارية ظاهرة.
+- **في [عرض الـ mesh بالواقع المعزز](#ar-mesh-view)** تُرسم الجلسات الظاهرة على الأرض حولك.
+- **الجلسات** تُدرج تحت المفتاح، الأحدث أولاً. العين تُظهر أو تُخفي جلسة على الخريطة، وزر التنزيل يصدّر قراءاتها كملف CSV إلى ملف تختاره، والسلة تحذفها.
 
-Imported layers are listed with a toggle to show/hide each one and an option to remove it. Each layer — imported or built-in overlay — carries its own opacity slider while it is switched on, so an overlay can be faded back rather than only switched off. This works on the Google Play build, the FOSS build, and **Desktop**, which shares the same layer store and file picker.
+التسجيل متوقف حتى تشغّله، ويبقى مشغّلاً حتى تطفئه أو يُغلق التطبيق، لذلك يستمر في استخدام الموقع بينما يعمل التطبيق في الخلفية. القراءات تُحفظ لكل جهاز. تبقى على جهازك ما لم تصدّرها، وتُدرج في النسخة الاحتياطية لقاعدة البيانات. القراءة توضع حيث يكون الجهاز: بـ GPS الجهاز نفسه طالما آخر تحديد لموقعه أقل من 15 ثانية، وإلا فبتحديد هاتفك إذا كان أقل من 15 ثانية ودقيقاً حتى 50 متراً، أو لا يبلّغ عن دقة أصلاً. الجهاز ذو الموقع الثابت، أو الـ GPS الذي يبلّغ أنه ساكن، يوضع عند ذلك الموقع. لجهاز متصل عبر الشبكة يُستخدم موقع الهاتف فقط طالما الجهاز لا يبلّغ عن موقع خاص به، لأن الجهاز قد يكون في مكان آخر. بدون أي منهما، لا يُسجَّل شيء؛ السطر تحت **تسجيل** يقول ما هو ناقص، مع زر لمنح الإذن أو فتح إعدادات الموقع. التسجيل يتوقف أيضاً بينما لا يوجد جهاز متصل، ولأول 15 ثانية بعد الاتصال. مسح الإشارة يعمل على Android وiPhone/iPad والحاسوب. الحاسوب ليس لديه موقع خاص به، لذلك يستخدم فقط موقع GPS للجهاز المتصل؛ حتى يبلّغ الجهاز عن موقع، يقول السطر تحت **تسجيل** إنه ينتظره.
 
-### Site Planner
+## مشاركة الموقع
 
-**Site Planner** estimates RF coverage for a transmitter and draws it on the map as a color-coded overlay. Open it from the Site Planner button in the map toolbar, or from a node's detail page with **Estimate coverage** (shown only for nodes with a known position). The form has four sections:
+### تفعيل مشاركة الموقع
 
-- **Site / Transmitter**: name, latitude and longitude, **TX power (W)**, **Frequency (MHz)**, **Antenna height (m)**, and **Antenna gain (dBi)**. Chips such as **Use current node location** and **Use map center** fill in the coordinates.
-- **Receiver**: **Receiver sensitivity (dBm)** and **Receiver height (m)**.
-- **Simulation Options**: **Max range (km)**, from 1 to 150.
-- **Display**: **Color palette**.
+عقدتك تشارك موقع GPS الخاص بها بناءً على:
+- **فترة البث** — مشاركة الموقع بمؤقت ثابت
+- **الموقع الذكي** — مشاركة فقط بعد أن تتحرك مسافة كافية؛ **أقل فترة** تضبط أقصر فجوة بين البثات و**أقل مسافة** مدى ابتعادك
+- **الموقع الثابت** — نشر خط عرض وخط طول وارتفاع تدخلها يدوياً بدلاً من قراءة GPS
+- **وضع GPS** — **مفعّل**، أو **معطّل**، أو **غير موجود** على هذا العتاد؛ يُعرض فقط بينما **الموقع الثابت** مغلق
 
-Tap **Estimate coverage** to run it. The app computes the estimate itself, using the ITU-R P.1812 propagation model over Mapterhorn terrain, on Google Play, FOSS, Desktop, and the web app alike. The terrain downloads the first time an area is estimated, so that step needs a network connection; if it fails, the form comes back with a note to check your connection. The finished estimate is added under **Manage Map Layers** as a coverage estimate layer, and the map moves to it.
+اضبط سلوك الموقع في **الإعدادات ← إعدادات الجهاز ← الموقع**، وحفظه يعيد تشغيل العقدة. بدون اتصال تُفتح الشاشة للقراءة فقط، مع تنبيه بالاتصال قبل تغيير أي شيء. للقائمة الكاملة للحقول، انظر [الإعدادات — الجهاز والمستخدم](settings-radio-user).
 
-### Signal Survey
+### اعتبارات الخصوصية
 
-Site Planner predicts coverage; **Signal survey** measures it. Turn on **Record** at the bottom of the layers sheet, then walk or drive with your radio. Each packet the radio hears over LoRa is logged with its signal strength (RSSI and SNR) and your phone's location at that moment. The survey only listens: it sends nothing onto the mesh.
+> 🔒 **الخصوصية:** بيانات الموقع تُبث لكل العقد على قناتك. إذا كنت لا تريد مشاركة موقعك، اضبط **وضع GPS** على **معطّل**، أو استخدم **موقعاً ثابتاً** في مكان آخر. لمواصلة مشاركة موقع دون تحديد مكانك بدقة، عدّل القناة في **الإعدادات ← القنوات**، وأوقف **الموقع الدقيق**، واضبط المنزلق تحته — القناة عندها تنشر منطقة تقريبية، تُعرض كـ ± مسافة، بدلاً من نقطة دقيقة. القناة غير المشفرة بأمان (مفتاح من بايت واحد، أو المفتاح الافتراضي، أو بدون مفتاح على القناة الأساسية أو على قناة ثانوية أساسها أحد هذه) لا يمكنها حمل موقع دقيق: المفتاح معطّل مع "غير متاح على قناة غير مشفرة بأمان"، والمنزلق يتوقف عند 15 بت.
 
-![Signal survey controls recording a session, with the color legend, the heatmap switch, and two sessions listed](../../assets/screenshots/map_signal_survey.png)
+## مصادر الخريطة
 
-Each time you turn **Record** on starts a new session, and turning it off ends it. The session draws on the map as it records: colored squares along your route, each standing for the clearest reading taken inside it. Squares are about 50 m across at street level and grow as you zoom out, so a survey stays visible at city scale.
+كل إصدار يقدم منتقي الخريطة الأساسية من شريط أدوات الخريطة. إصدارات **Google Play** تفتح على
+أنواع خرائط Google نفسها؛ وإصدارات **FOSS** و**الحاسوب** تفتح على أنماط المتجهات الخاصة بـ
+MapLibre. أسفل منتقي الخريطة الأساسية، الثلاثة كلها تقدم الخرائط الأساسية النقطية نفسها:
 
-- **Colors** rate the square's best SNR against the modem preset the session was recorded on, the same rating the signal meter uses: green is good, yellow fair, orange bad, and red too weak to rely on. See [How the Signal Meter Works](signal-meter).
-- **Tap a square** for its SNR and RSSI, how many readings it holds, how many nodes were heard there, and when the last one arrived. Lines run from the square to each node heard there directly, in the color of that node's signal, so you can see which node covers which street. A line ends where the node reports its position, at the precision it shares; a node that shares no position gets no line.
-- **Show as heatmap** swaps the squares for a smooth glow in the same colors. Each color glows where the route passed through squares of that rating, so a spot you stood at for a while glows no brighter than one you drove past. Squares cannot be tapped while the heatmap shows.
-- **In the [AR mesh view](#ar-mesh-view)** the visible sessions are painted on the ground around you.
-- **Sessions** are listed under the switch, newest first. The eye shows or hides a session on the map, the download button exports its readings as CSV to a file you choose, and the trash deletes it.
+| الخريطة الأساسية | ملاحظات |
+| --- | --- |
+| عادي / قمر صناعي / تضاريس / مختلط | Google Play فقط — أنواع خرائط Google نفسها |
+| Liberty | الافتراضي على FOSS والحاسوب. خريطة شوارع متجهة |
+| Positron | FOSS والحاسوب فقط. خريطة متجهة منخفضة التباين؛ تُبقي علامات العقد واضحة فوقها |
+| Dark | FOSS والحاسوب فقط. خريطة متجهة مناسبة للسمات الداكنة |
+| OpenStreetMap | بلاطات شوارع نقطية كلاسيكية |
+| OpenTopoMap | طبوغرافية نقطية |
+| USGS Topo / USGS Imagery | تغطية الولايات المتحدة فقط |
+| Esri Topo / Esri Imagery | صور طبوغرافية وأقمار صناعية |
 
-Recording is off until you turn it on, and stays on until you turn it off or the app shuts down, so it keeps using location while the app runs in the background. Readings are kept per radio. They stay on your device unless you export them, and they are included in a database backup. A reading is placed where the radio is: by the radio's own GPS while its last fix is under 15 seconds old, otherwise by your phone's fix if that is under 15 seconds old and accurate to 50 m, or reports no accuracy at all. A radio with a fixed position, or a GPS reporting it is standing still, is placed at that position. For a radio connected over the network the phone's location is used only while the radio reports no position of its own, since the radio may be somewhere else. With neither, nothing is logged; the line under **Record** says what is missing, with a button to grant access or open location settings. Recording is also paused while no radio is connected and for the first 15 seconds after connecting. Signal survey is on Android only.
+التراكبات يمكن تشغيلها فوق أي خريطة أساسية، من ورقة الطبقات:
 
-## Position Sharing
+- **رادار الطقس** — انعكاسية NOAA NEXRAD (تغطية الولايات المتحدة)
+- **الظل الجبلي** — تضاريس من مصدر بلاطات على الإنترنت، على **FOSS** و**الحاسوب**
+  فقط؛ Google Play يرسم الظل الجبلي من التضاريس المنزّلة دون اتصال
+  بدلاً من ذلك. مفيد لفهم سبب فشل وصلة، لأن مدى LoRa محدود بالتضاريس
 
-### Enabling Position Sharing
+### إضافة مصدر البلاطات الخاص بك
 
-Your node shares its GPS position based on:
-
-- **Broadcast Interval** — share the position on a fixed timer
-- **Smart Position** — share only once you have moved far enough; **Minimum Interval** sets the shortest gap between broadcasts and **Minimum Distance** how far you must move
-- **Fixed Position** — publish a latitude, longitude, and altitude you enter by hand instead of the GPS reading
-- **GPS Mode** — **Enabled**, **Disabled**, or **Not Present** on this hardware; offered only while **Fixed Position** is off
-
-Configure position behavior in **Settings → Device configuration → Position**, and saving it reboots the node. Without a connection the screen opens read-only, with a prompt to connect before changing anything. For the full field list, see [Settings — Radio & User](settings-radio-user).
-
-### Privacy Considerations
-
-> 🔒 **Privacy:** Position data is broadcast to all nodes on your channel. If you don't want your location shared, set **GPS Mode** to **Disabled**, or use a **Fixed Position** somewhere else. To keep sharing a position without pinpointing yourself, edit the channel in **Settings → Channels**, turn **Precise location** off, and set the slider beneath it — the channel then publishes an approximate area, shown as ± a distance, instead of an exact point. A channel that is not securely encrypted (a one-byte key, the default key, or no key on the primary channel or on a secondary whose primary is one of these) cannot carry precise location: the switch is disabled with "Not available on a channel that is not securely encrypted", and the slider stops at 15 bits.
-
-## Map Sources
-
-Every build offers a base map picker from the map toolbar. **Google Play** builds open on Google's own
-map types; **FOSS** and **Desktop** builds open on MapLibre's vector styles. Further down the base map
-picker, all three offer the same raster base maps:
-
-| Base map                              | Notes                                                                                              |
-| ------------------------------------- | -------------------------------------------------------------------------------------------------- |
-| Normal / Satellite / Terrain / Hybrid | Google Play only — Google's own map types                                                          |
-| Liberty                               | Default on FOSS and Desktop. Vector street map                                     |
-| Positron                              | FOSS and Desktop only. Low-contrast vector map; keeps node markers legible over it |
-| Dark                                  | FOSS and Desktop only. Vector map suited to dark themes                            |
-| OpenStreetMap                         | Classic raster street tiles                                                                        |
-| OpenTopoMap                           | Raster topographic                                                                                 |
-| USGS Topo / USGS Imagery              | US coverage only                                                                                   |
-| Esri Topo / Esri Imagery              | Topographic and satellite imagery                                                                  |
-
-Overlays can be toggled on top of any base map, from the layers sheet:
-
-- **Weather radar** — NOAA NEXRAD reflectivity (US coverage)
-- **Hillshade** — terrain relief from an online tile source, on **FOSS** and **Desktop** only; Google
-  Play draws hillshade from downloaded offline terrain instead. Useful for understanding why a link
-  fails, since LoRa range is limited by terrain
-
-### Adding your own tile source
-
-Any XYZ tile endpoint can be added as a base map, on every flavor and on desktop. Open **Manage Custom
-Tile Sources** at the foot of the base map picker and paste a URL template using `{z}`, `{x}` and `{y}`
-— plus `{s}` if the provider uses rotating subdomains. A national mapping service, for example:
+أي نقطة نهاية لبلاطات XYZ يمكن إضافتها كخريطة أساسية، على كل الإصدارات والحاسوب. افتح **إدارة مصادر
+البلاطات المخصصة** في أسفل منتقي الخريطة الأساسية والصق قالب عنوان URL باستخدام `{z}` و`{x}`
+و`{y}` — بالإضافة إلى `{s}` إذا كان المزوّد يستخدم نطاقات فرعية دوّارة. مثلاً خدمة خرائط وطنية:
 
 ```text
 https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.pixelkarte-farbe/default/current/3857/{z}/{x}/{y}.jpeg
 ```
 
-On **Android** the template must use `https://`; plain `http://` works only for `localhost`.
+على **Android** يجب أن يستخدم القالب `https://`؛ `http://` العادي يعمل فقط لـ `localhost`.
 
-Tiles are cached on disk, so panning does not re-download what you were just looking at.
+البلاطات تُخزَّن مؤقتاً على القرص، لذلك التحريك لا يعيد تنزيل ما كنت تنظر إليه للتو.
 
-On **Android**, the same screen also imports a local `.mbtiles` archive for fully offline use.
+على **Android**، الشاشة نفسها تستورد أيضاً أرشيف `.mbtiles` محلياً للاستخدام دون اتصال بالكامل.
 
-On **FOSS** builds, select a vector base map first — Liberty, Positron, or Dark — since a download is defined
-against a vector style and **Start Download** stays disabled over a raster one. Frame the area you want on
-screen, then tap **Start Download** in the layers sheet's **Cache Manager** section: that creates a paused pack
-covering the current zoom plus two levels deeper. Press play on the pack's row to download it. While the offline
-database opens, the section shows a progress bar. If it cannot be opened, the section reads **Offline maps are
-unavailable on this device** and **Start Download** stays disabled. If the area cannot be saved, the section
-reads **Couldn't save this area for offline use**.
+على إصدارات **FOSS**، اختر خريطة أساسية متجهة أولاً — Liberty أو Positron أو Dark — لأن
+التنزيل مُعرَّف بنمط متجه، و**بدء التنزيل** يبقى معطّلاً فوق خريطة نقطية. أطّر المنطقة
+التي تريدها على الشاشة، ثم اضغط **بدء التنزيل** في قسم **مدير التخزين المؤقت** في ورقة
+الطبقات: هذا ينشئ حزمة متوقفة تغطي التكبير الحالي ومستويين أعمق. اضغط تشغيل في صف الحزمة
+لتنزيلها. بينما تُفتح قاعدة البيانات دون اتصال، يعرض القسم شريط تقدم. إذا تعذّر فتحها،
+يقول القسم **الخرائط دون اتصال غير متاحة على هذا الجهاز** و**بدء التنزيل** يبقى معطّلاً.
+إذا تعذّر حفظ المنطقة، يقول القسم **تعذّر حفظ هذه المنطقة للاستخدام دون اتصال**.
 
-On **Google Play**, the layers sheet's **Offline Manager** section downloads its own offline regions instead
-— water, roads and administrative boundaries extracted from the public Protomaps basemap dataset, drawn
-directly as map shapes rather than raster tiles. Frame the area you want, tap **Start Download**, and once
-it finishes turn on **Show on map** to draw it. The switch is off by default, so a download never covers up the
-live map unasked. With no network it also names the places and bodies of water in view. **Desktop** has no offline base map downloads, though the offline terrain described next
-does work there.
+على **Google Play**، قسم **مدير الخرائط دون اتصال** في ورقة الطبقات ينزّل مناطقه الخاصة دون اتصال بدلاً
+من ذلك — المياه والطرق وحدود الإدارة المستخرجة من مجموعة بيانات الخريطة الأساسية العامة Protomaps،
+وتُرسم مباشرة كأشكال على الخريطة بدلاً من بلاطات نقطية. أطّر المنطقة التي تريدها، واضغط **بدء التنزيل**،
+وبعد أن ينتهي فعّل **إظهار على الخريطة** لرسمها. المفتاح مغلق افتراضياً، لذلك التنزيل لا يغطي
+الخريطة الحية دون أن تطلب. بدون شبكة، يسمّي أيضاً الأماكن والمسطحات المائية الظاهرة. **الحاسوب**
+لا يملك تنزيلات للخريطة الأساسية دون اتصال، رغم أن التضاريس دون اتصال الموصوفة تالياً تعمل هناك.
 
-### Offline terrain
+### التضاريس دون اتصال
 
-Hillshade and elevation contours can be downloaded for offline use as well, so a downloaded area still
-shows why a link fails when there is no network. The terrain data comes from Mapterhorn and is credited on
-the map. On **Google Play**, each downloaded region in the **Offline Manager** list has a **Download Terrain**
-button. Terrain attaches to that region and shares its storage limit, and an area too large for terrain asks
-you to zoom in or pick a smaller region. Once the terrain is downloaded, the button gives way to **Hillshade**
-and **Contours** switches, both off until you turn them on. Hillshade draws at full strength to one zoom level past
-the deepest terrain downloaded for that spot, fades to half strength at two levels past and is gone at three; contours keep drawing.
-On **Google Play**, turning on **Hillshade** also offers **Shade Valleys**, off by default, which darkens valleys and
-gorges by how little sky they see, whichever way they face the light. On **FOSS** and **Desktop** builds, the layers sheet
-has an **Offline Terrain** section of its own: frame the area, tap **Start Download**, and the hillshade and
-contours draw automatically from then on, whenever the downloaded area is in view.
+الظل الجبلي وخطوط الارتفاع الكنتورية يمكن تنزيلها للاستخدام دون اتصال أيضاً، لذلك المنطقة المنزّلة
+ما زالت تُظهر سبب فشل الوصلة عندما لا توجد شبكة. بيانات التضاريس تأتي من Mapterhorn وتُنسب على الخريطة.
+على **Google Play**، كل منطقة منزّلة في قائمة **مدير الخرائط دون اتصال** لها زر **تنزيل التضاريس**.
+التضاريس ترتبط بتلك المنطقة وتشارك حدّ تخزينها، والمنطقة الكبيرة جداً على التضاريس تطلب منك
+التكبير أو اختيار منطقة أصغر. بعد تنزيل التضاريس، يفسح الزر المجال لمفتاحي **الظل الجبلي** و**الكنتور**،
+وكلاهما مغلق حتى تشغّله. الظل الجبلي يُرسم بكامل قوته حتى مستوى تكبير واحد بعد أعمق تضاريس منزّلة
+لتلك النقطة، ويخفت إلى نصف القوة عند مستويين بعدها ويختفي عند ثلاثة؛ خطوط الكنتور تستمر في الرسم.
+على **Google Play**، تشغيل **الظل الجبلي** يعرض أيضاً **تظليل الوديان**، مغلق افتراضياً، الذي
+يعتم الوديان والممرات حسب قلة السماء التي تراها، أياً كان اتجاهها نحو الضوء. على إصدارات **FOSS** و**الحاسوب**،
+ورقة الطبقات فيها قسم **التضاريس دون اتصال** خاص به: أطّر المنطقة، واضغط **بدء التنزيل**،
+ويُرسم الظل الجبلي وخطوط الكنتور تلقائياً من ذلك الحين، كلما كانت المنطقة المنزّلة في الرؤية.
 
-On **Google Play**, the **Offline Manager** section also has **Download Terrain Automatically**, on by default. Once you have opened the 3D map or the terrain table on a phone, it keeps terrain for your mesh's area, listed as **3D map area**, and grows it while the app is open. It downloads over mobile data too, so turn it off on a metered plan.
+### العمل دون اتصال
 
-### Going offline
+تظهر حبة مكتوب عليها **دون اتصال — يعرض بيانات الخريطة المخزنة** فوق الخريطة متى لم يكن للجهاز
+اتصال بالشبكة. على إصدارات **Google Play**، إذا استوردت أرشيف `.mbtiles` محلياً، تتحول
+الخريطة إليه تلقائياً في اللحظة التي تنقطع فيها الشبكة — بدون مفتاح تتذكره — وتعود عندما
+تتصل من جديد، طالما لم تختر خريطة أساسية أخرى بنفسك في الفترة بينهما. على إصدارات **FOSS**،
+المنطقة المنزّلة دون اتصال تستمر في العرض بنفسها؛ الحبة معلوماتية فقط هناك. **الحاسوب**
+ينزّل تضاريس دون اتصال لكن لا حزم خريطة أساسية، لذلك الحبة معلوماتية هناك أيضاً.
 
-A pill reading **Offline — showing cached map data** appears over the map whenever the device has no network connection. On **Google Play**
-builds, if you've imported a local `.mbtiles` archive, the map switches to it automatically the moment the
-network drops — no toggle to remember — and switches back once you're reconnected, as long as you haven't
-picked a different base map yourself in between. On **FOSS** builds, a downloaded offline area keeps rendering on
-its own; the pill is purely informational there. **Desktop** downloads offline terrain but no base-map
-packs, so the pill is informational there too.
+## مواضيع ذات صلة
 
-## Related Topics
+- [العقد](nodes) — عرض قائمة عقدك وترشيحها
+- [مقاييس العقد](node-metrics) — جودة الإشارة وسجل المواقع للعقد الفردية
+- [اكتشاف الـ mesh المحلي](discovery) — تتبع المسار ومعلومات الجيران لفهم طوبولوجيا الـ mesh
+- [الوحدات والمنطقة](units-and-locale) — تنسيقات المسافة والإحداثيات
 
-- [Nodes](nodes) — view and filter your node list
-- [Node Metrics](node-metrics) — signal quality and position history for individual nodes
-- [Local Mesh Discovery](discovery) — traceroute and neighbor info for understanding mesh topology
-- [Units & Locale](units-and-locale) — distance and coordinate display formats
+## طبقة الانتشار
+
+إعدادات طبقات الخريطة فيها قسم **الانتشار (توقعات الطقس)**: طبقة ملوّنة تُظهر أين يمدّ الطقس مدى نطاق راديو جهازك. فيها اختيار للنوع، ومنزلق للشفافية، ومنزلق للساعات (توقعات 24 ساعة)، وتحديث تلقائي. الوصف: [ميزات MT_SW](mt-sw-features). البيانات: Open-Meteo.com (CC BY 4.0). التوقعات تُنزَّل لكل **منطقة**: يمكنك إضافة عدة مناطق (حتى 8)، أصغر أو أكبر، أكثر أو أقل تفصيلاً (**إضافة منطقة لهذا العرض**، مع اختيار التفصيل: عادي، مفصّل، مفصّل جداً). المناطق يمكن أن تتداخل؛ وحيث تتداخل، تُرسم المنطقة ذات الشبكة الأدق فوق الأخرى. كل منطقة يمكن تسميتها (حقل اسم عند الإضافة؛ غير المسماة تكون "منطقة 1، 2…")، ومع عدة مناطق تُرسم حدودها على الخريطة. كل منطقة تُزال بشكل منفصل بزر سلتها، و**تحديث كل المناطق** ينزّل كلها دفعة واحدة، كل واحدة ضمن حدودها. المناطق تُحفظ على الجهاز، والتحديث التلقائي يحدّثها كلها معاً عندما يصبح أقدم توقع عمره بضع ساعات.

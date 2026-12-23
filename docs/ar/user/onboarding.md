@@ -1,6 +1,6 @@
 ---
-title: Getting Started
-parent: User Guide
+title: بدء الاستخدام
+parent: دليل المستخدم
 nav_order: 1
 last_updated: 2026-12-18
 description: First-launch setup — permissions, onboarding flow, and next steps after connecting your node.
@@ -10,108 +10,105 @@ aliases:
   - intro
 ---
 
-# Getting Started
+# بدء الاستخدام
 
-This page covers the first-launch flow of the MT_SW Android app, what each permission is for, and how to revisit them later.
+تغطي هذه الصفحة خطوات التشغيل الأول لتطبيق MT_SW على Android، ولأي غرض يخدم كل إذن، وكيفية مراجعتها لاحقاً.
 
-## First Launch
+## التشغيل الأول
 
-When you open the app for the first time, the app guides you through an introductory flow that configures essential permissions and settings. Complete each step in order or skip it — nothing here is a one-time offer. Every permission can be reviewed and granted later from the **Permissions** section of **Settings** inside the app.
+عندما تفتح التطبيق لأول مرة، يرشدك خلال سلسلة تعريفية تضبط الأذونات والإعدادات الأساسية. أكمل كل خطوة بالترتيب أو تخطَّها — لا شيء هنا عرض يُقدَّم مرة واحدة فقط. يمكن مراجعة كل إذن ومنحه لاحقاً من قسم **الأذونات** في **الإعدادات** داخل التطبيق.
 
-### Welcome Screen
+### شاشة الترحيب
 
-The welcome screen introduces MT_SW with three feature rows:
+تقدّم شاشة الترحيب MT_SW بثلاثة صفوف ميزات:
 
-|                               |                                                                                                                |
-| ----------------------------- | -------------------------------------------------------------------------------------------------------------- |
-| **Stay Connected Anywhere**   | Communicate off-the-grid with your friends and community without cell service.                 |
-| **Create Your Own Networks**  | Easily set up private mesh networks for secure and reliable communication in remote areas.     |
-| **Track and Share Locations** | Share your location in real-time and keep your group coordinated with integrated GPS features. |
+| | |
+|---|---|
+| **ابقَ على اتصال في أي مكان** | تواصل خارج نطاق الشبكة مع أصدقائك ومجتمعك دون خدمة هاتف محمول. |
+| **أنشئ شبكاتك الخاصة** | أعدّ شبكات mesh خاصة بسهولة لتواصل آمن وموثوق في المناطق النائية. |
+| **تتبّع المواقع وشاركها** | شارك موقعك في الوقت الفعلي، وحافظ على تنسيق مجموعتك بميزات GPS المدمجة. |
 
-Tap **Get started** to proceed through the setup flow.
+اضغط **ابدأ** للمتابعة عبر خطوات الإعداد.
 
-![Welcome screen](../../assets/screenshots/onboarding_welcome.png)
+![شاشة الترحيب](../../assets/screenshots/onboarding_welcome.png)
 
-## Permissions
+## الأذونات
 
-The app requests several permissions during setup. Each one serves a specific purpose, and some are required for core functionality.
+يطلب التطبيق عدة أذونات أثناء الإعداد. لكل منها غرض محدد، وبعضها ضروري للوظائف الأساسية.
 
-### Bluetooth Permission
+### إذن Bluetooth
 
-Bluetooth is the primary connection method between your phone and a MT_SW node. The **Bluetooth** screen shows what the permission buys you:
+Bluetooth هو طريقة الاتصال الأساسية بين هاتفك وعقدة mesh. تعرض شاشة **Bluetooth** ما يمنحك إياه هذا الإذن:
+- **الاكتشاف** — إيجاد أجهزة MT_SW القريبة منك والتعرف عليها.
+- **الضبط** — إدارة إعدادات جهازك والقنوات لاسلكياً.
 
-- **Discovery** — find and identify MT_SW devices near you.
-- **Configuration** — wirelessly manage your device settings and channels.
+على Android 12 وما بعده، يسأل Android مرة واحدة عن **الأجهزة القريبة**، وهذا الإذن الواحد يغطي البحث والاتصال معاً. بدونه، ستحتاج إلى استخدام اتصالات USB أو TCP بدلاً من ذلك. على العتاد الذي لا يدعم Bluetooth LE، يتخطى الإعداد هذه الشاشة.
 
-On Android 12 and newer, Android asks once, for **Nearby devices**, and that one grant covers both scanning and connecting. Without it, you'll need to use USB or TCP connections instead. On hardware with no Bluetooth LE, setup skips this screen.
+### إذن الموقع
 
-### Location Permission
+> ℹ️ **ملاحظة:** الموقع غير مطلوب لـ Bluetooth على Android 12 وما بعده. **Android 11 وما قبله** تعرض خطوة موقع واحدة، في شاشة Bluetooth، بدلاً من خطوتين — هذه الإصدارات تعامل بحث Bluetooth كقدرة موقع، لذلك يطلب التطبيق الموقع بدلاً من "الأجهزة القريبة". طلب الإذن مرتين سيدفعك نحو النقطة التي يتوقف عندها Android عن عرض النافذة أصلاً (رفض ثانٍ على Android 11؛ ومربع "عدم السؤال مرة أخرى" على Android 10 وما قبله). على **Android 12 وما بعده** الإذنان منفصلان: "الأجهزة القريبة" معلنة `neverForLocation`، ورفض الموقع لا يمنعك من إيجاد عقدة أو الاتصال بها.
 
-> ℹ️ **Note:** Location is not required for Bluetooth on Android 12 and newer. **Android 11 and older** show one location step, on the Bluetooth screen, rather than two — those releases treat a Bluetooth scan as a location capability, so the app asks for Location instead of "Nearby devices". Asking twice would push you toward the point where Android stops offering the dialog at all (a second denial on Android 11; the "Don't ask again" checkbox on Android 10 and older). On **Android 12 and newer** the two are separate: "Nearby devices" is declared `neverForLocation`, and declining Location does not stop you finding or connecting to a node.
+يستخدم MT_SW موقعك أيضاً من أجل:
+- عرض موقعك على خريطة mesh
+- حساب المسافات إلى العقد الأخرى
+- مشاركة إحداثيات GPS الخاصة بك مع أعضاء mesh الآخرين (إذا كان مفعّلاً)
 
-MT_SW also uses your location for:
+على Android 12 وما بعده، اختر **دقيق** لمشاركة موقعك مع mesh: الإذن التقريبي ما زال يُظهرك على الخريطة، لكن مشاركة الموقع تحتاج موقعاً دقيقاً.
 
-- Showing your position on the mesh map
-- Calculating distances to other nodes
-- Sharing your GPS coordinates with other mesh members (if enabled)
+امنح **"أثناء استخدام التطبيق"**. التطبيق لا يطلب الموقع في الخلفية — `ACCESS_BACKGROUND_LOCATION` غير موجود في ملف البيان الخاص به — لذلك لن يعرض Android خيار "دائماً"، وتحدث تحديثات الموقع أثناء وجود التطبيق في المقدمة أو أثناء تشغيل خدمته الأمامية.
 
-On Android 12 and newer, choose **Precise** to share your position with the mesh: an approximate grant still shows you on the map, but position sharing needs precise location.
+الرفض يترك باقي التطبيق يعمل: على Android 12 وما بعده، لا يتأثر Bluetooth، ويتعطل فقط موقع الخريطة ومشاركة الموقع. على Android 11 وما قبله، يتوقف بحث Bluetooth أيضاً، لأن Android يربطه بهذا الإذن — ويجب أيضاً تفعيل **خدمات الموقع** في النظام لكي يعيد البحث أي نتيجة.
 
-Grant **"While using the app"**. The app does not request background location — `ACCESS_BACKGROUND_LOCATION` is not in its manifest — so Android will not offer an "Always" option, and position updates happen while the app is in the foreground or running its foreground service.
+### إذن الإشعارات
 
-Declining leaves the rest of the app working: on Android 12 and newer, Bluetooth is unaffected and only the map position and position sharing are disabled. On Android 11 and older, Bluetooth scanning also stops, because that is the permission Android gates it behind — and system **Location Services** must also be switched on for a scan to return anything.
+تنبّهك الإشعارات بـ:
+- الرسائل الواردة من القنوات والرسائل المباشرة
+- العقد الجديدة التي تنضم إلى mesh
+- انخفاض البطارية على node بعيد
 
-### Notifications Permission
+يمكن ضبط تفضيلات الإشعارات لاحقاً من إعدادات Android — التطبيق ينشئ قناة إشعارات منفصلة لكل فئة (إضافة إلى بعض القنوات الداخلية، مثل خدمة الخلفية)، لذلك يمكنك تفعيلها أو كتمها بشكل فردي.
 
-Notifications alert you to:
+### إذن التنبيهات الحرجة
 
-- Incoming messages from channels and direct messages
-- New nodes joining the mesh
-- Low battery on a remote node
+التنبيهات الحرجة إشعارات ذات أولوية عالية تخترق وضع عدم الإزعاج — لتنبيهات mesh الطارئة والرسائل العاجلة.
 
-Notification preferences can be fine-tuned later in Android system settings — the app creates a separate notification channel per category (plus a few internal ones, like the background service), so you can enable or silence them individually.
+هذه الخطوة ليست نافذة إذن أثناء التشغيل. لا توجد نافذة منح أو رفض: الزر يفتح صفحة إعدادات Android للقناة **تنبيهات الإشعارات** الخاصة بالتطبيق، حيث تفعّل سلوك الاختراق بنفسك. اضغط **ضبط التنبيهات الحرجة** لفتح تلك الصفحة، أو **تخطَّ** للانتقال — يمكنك الوصول إلى الصفحة نفسها لاحقاً من إعدادات إشعارات Android الخاصة بـ MT_SW. تظهر هذه الخطوة فقط إذا منحت الإشعارات في الشاشة السابقة — تخطَّها أو ارفضها وينتهي الإعداد عند هذا الحد.
 
-### Critical Alerts Permission
+### مراجعة الأذونات لاحقاً
 
-Critical alerts are high-priority notifications that break through Do Not Disturb — for emergency mesh alerts and urgent messages.
+يلخص قسم **الأذونات** في **الإعدادات** وضع كل إذن أثناء التشغيل. على Android 12 وما بعده يسرد خمسة: **إذن الأجهزة القريبة** (Bluetooth)، و**إذن الموقع**، و**إشعارات التطبيق**، و**إذن الكاميرا** (لمسح رموز QR للقنوات وجهات الاتصال ورموز الاتصال)، و**إذن الشبكة المحلية** (للعثور على العقد والوصول إليها عبر شبكة Wi-Fi الخاصة بك). على العتاد الذي لا يدعم Bluetooth LE يُحذف صف **إذن الأجهزة القريبة**. على Android 11 وما قبله، يغطي صف **إذن الموقع** واحد كلاً من Bluetooth والموقع، لذلك تكون الصفوف أربعة. الصفان الأخيران لا يُطلبان أبداً أثناء الإعداد، بل فقط عندما تحتاجهما ميزة لأول مرة.
 
-This step is not a runtime permission prompt. There is no grant/deny dialog: the button opens the Android system settings page for the app's **Alert notifications** channel, where you turn the breakthrough behavior on yourself. Tap **Configure Critical Alerts** to open that page, or **Skip** to move on — you can reach the same page later from Android's notification settings for MT_SW. This step appears only if you granted notifications on the previous screen — skip or decline them and setup ends there.
+يُظهر القسم العبارة *جميعها مسموحة* عندما تُمنح كل الأذونات، و*لا يحتاج أي شيء انتباهك* عندما لم يُطلب بعضها أبداً، ويذكر عدداً عندما يُرفض أحدها — وفي تلك الحالة يتوسع القسم تلقائياً. اضغط على الصف لتوسيعه أو طيّه في أي وقت:
 
-### Reviewing permissions later
+| الحالة | ماذا يحدث عند الضغط على الصف |
+|---|---|
+| **مسموح** | يفتح صفحة النظام، لتراجعه أو تسحبه |
+| **لم يُطلب بعد** | يطلبه |
+| **مرفوض — اضغط للسماح** | يشرح الغرض من الإذن، ثم يسأل مرة أخرى إذا وافقت |
+| **محظور — اضغط لفتح إعدادات النظام** | لم يعد Android يعرض نافذته، لذلك يفتح هذا الصفحة التي تعيد تفعيله فيها |
+| **غير مطلوب في هذا الإصدار من Android** | لا شيء — الإذن غير موجود على جهازك |
+| **تقريبي فقط** | يظهر في صف الموقع أثناء تفعيل مشاركة الموقع وعندما يمنح Android الموقع التقريبي فقط. المشاركة تحتاج موقعاً دقيقاً |
 
-The **Permissions** section of **Settings** summarizes where every runtime permission stands. On Android 12 and newer it lists five: **Nearby devices permission** (Bluetooth), **Location permission**, **App Notifications**, **Camera permission** (scanning channel, contact and connect-code QR codes) and **Local network permission** (finding and reaching nodes on your Wi-Fi network). On hardware with no Bluetooth LE the **Nearby devices permission** row is left out. On Android 11 and older a single **Location permission** row covers both Bluetooth and location, so there are four. The last two are never asked for during setup, only when a feature first needs them.
+هذا مهم أكثر ما يكون للإشعارات. إذا رفضتها أثناء الإعداد، فهذا الصف هو طريق العودة: يتوقف Android عن عرض النافذة بعد رفضك الحاسم (رفض ثانٍ)، وعندها يتحول هذا الصف إلى **محظور** ويرسلك إلى صفحة إعدادات النظام. نافذة طلب الإشعارات موجودة فقط على Android 13 وما بعده — على الإصدارات الأقدم الإشعارات مفعّلة افتراضياً ويُديرها Android من إعداداته الخاصة.
 
-The section reads _All allowed_ when every permission is granted, _Nothing needs your attention_ when some have never been asked for, and names a count when one is denied — in which case it expands itself. Tap the row to expand or collapse it at any time:
+## بعد الإعداد
 
-| State                                        | What tapping the row does                                                                                                                           |
-| -------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Allowed**                                  | Opens the system page, so you can review or revoke it                                                                                               |
-| **Not asked yet**                            | Requests it                                                                                                                                         |
-| **Denied — select to allow**                 | Explains what the permission is for, then asks again if you agree                                                                                   |
-| **Blocked — select to open system settings** | Android will no longer show its dialog, so this opens the page where you can turn it back on                                                        |
-| **Not required on this version of Android**  | Nothing — the permission does not exist on your device                                                                                              |
-| **Approximate only**                         | Shown on the location row while position sharing is on and Android grants only approximate location. Sharing needs precise location |
+بعد منح الأذونات، يفتح التطبيق الواجهة الرئيسية. أول إجراء لك يجب أن يكون الاتصال بعقدة mesh — راجع [الاتصالات](connections) للتعليمات التفصيلية. العقدة التي ليس لها منطقة LoRa بعد تفتح إعداداً إرشادياً في أول مرة تتصل بها — راجع [بعد أول اتصال](connections#after-your-first-connection).
 
-This matters most for notifications. If you decline them during setup, this row is the way back: Android stops showing the dialog once you have declined firmly (a second denial), at which point this row switches to **Blocked** and sends you to the system settings page instead. The notification prompt exists only on Android 13 and newer — on older versions notifications are on by default and managed from Android's own settings.
+> 💡 **نصيحة:** إذا تخطيت أي أذونات أثناء الإعداد، افتح قسم **الأذونات** في **الإعدادات** داخل التطبيق. كل إذن أثناء التشغيل مدرج هناك بحالته الحالية وطريق للعودة إليه — بما في ذلك الإشعارات، التي لن يطلبها النظام مرة ثانية من تلقاء نفسه.
 
-## After Setup
+الميزات تطلب الأذونات أيضاً حسب السياق. في تبويب **الاتصال**، تشرح بطاقة فوق قائمة الأجهزة الغرض من إذن Bluetooth وتعرض زر **منح الإذن**؛ وبمجرد أن يتوقف Android عن الطلب، يصبح هذا الزر **فتح الإعدادات**.
 
-After you grant permissions, the app opens the main interface. Your first action should be connecting to a MT_SW node — see [Connections](connections) for detailed instructions. A node that has no LoRa region yet opens a guided setup the first time you connect it — see [After your first connection](connections#after-your-first-connection).
+## على Google TV
 
-> 💡 **Tip:** If you skipped any permissions during setup, open the **Permissions** section of **Settings** in the app. Every runtime permission is listed there with its current state and a way back to it — including notifications, which the system will not prompt for a second time on its own.
+يُثبَّت التطبيق على Google TV ويعمل بالجهاز البعيد وحده. ينتهي الإعداد بعد خطوة Bluetooth. يظهر التركيز كحلقة، وتفتح قوائم العقد وجهات الاتصال على صفها الأول؛ **رجوع** من محتوى الشاشة ينقلك إلى التبويب النشط، والرجوع الثاني يأخذك إلى الشاشة الرئيسية. على الخريطة، **اختيار** يبدأ التحريك بأزرار الاتجاهات، و**اختيار** مرة أخرى يكبّر، والضغط المطوّل عليه يصغّر، و**رجوع** يخرج. في **القنوات**، يوجد بجانب كل قناة **نقل لأعلى** و**نقل لأسفل** و**حذف**.
 
-Features also ask in context. On the **Connect** tab, a card above the device list explains what the Bluetooth permission is for and offers **Grant permission**; once Android stops prompting, that button becomes **Open settings**.
+جديد على شبكات mesh؟ يغطي [دليل البدء](https://meshtastic.org/docs/getting-started) على meshtastic.org اختيار العتاد، والضبط الأولي للعقدة، وأول إعداد لـ mesh لديك.
 
-## On Google TV
+## مواضيع ذات صلة
 
-The app installs on Google TV and works with only the remote. Setup ends after the Bluetooth step. Focus shows as a ring, and the node and contact lists open on their first row; **Back** from a screen's content moves to the active tab, and a second **Back** goes home. On the map, **Select** starts panning with the D-pad, **Select** again zooms in, holding it zooms out, and **Back** leaves. In **Channels**, each channel has **Move up**, **Move down** and **Delete** beside it.
-
-New to MT_SW? The [getting started guide](https://meshtastic.org/docs/getting-started) on meshtastic.org covers hardware selection, initial node configuration, and your first mesh setup.
-
-## Related Topics
-
-- [Connections](connections) — pair your first node
-- [Messages & Channels](messages-and-channels) — send your first message
-- [Nodes](nodes) — see who else is on your mesh
-- [Map & Waypoints](map-and-waypoints) — view node positions
-- [Settings — Radio & User](settings-radio-user) — configure your node and user profile
+- [الاتصالات](connections) — إقران أول عقدة لديك
+- [الرسائل والقنوات](messages-and-channels) — إرسال أول رسالة لك
+- [العقد](nodes) — معرفة من غيرك موجود على mesh الخاصة بك
+- [الخريطة والنقاط](map-and-waypoints) — عرض مواقع العقد
+- [الإعدادات — الجهاز والمستخدم](settings-radio-user) — ضبط عقدتك وملف المستخدم

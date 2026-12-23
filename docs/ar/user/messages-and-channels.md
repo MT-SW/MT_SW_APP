@@ -1,6 +1,6 @@
 ---
-title: Messages & Channels
-parent: User Guide
+title: الرسائل والقنوات
+parent: دليل المستخدم
 nav_order: 3
 last_updated: 2026-12-22
 description: Send and receive messages, manage channels, configure encryption, search conversations, and use quick chat, reactions, and message actions.
@@ -11,302 +11,305 @@ aliases:
   - conversations
 ---
 
-# Messages & Channels
+# الرسائل والقنوات
 
-MT_SW supports two communication modes: **channel broadcasts** and **direct messages**.
+يدعم MT_SW وضعين للتواصل: **بث القنوات** و**الرسائل المباشرة**.
 
 ## القنوات
 
-Channels are shared communication groups. All nodes configured with the same channel key can read and send messages on that channel.
+القنوات مجموعات تواصل مشتركة. كل العقد المضبوطة بمفتاح القناة نفسه تستطيع قراءة الرسائل على تلك القناة وإرسالها.
 
-### Default Channel
+### القناة الافتراضية
 
-Every MT_SW node comes with a default **LongFast** channel. It is encrypted with a well-known default key, so anyone running MT_SW on the same preset can read it.
+كل عقدة mesh تأتي بقناة افتراضية باسم **LongFast**. هي مشفرة بمفتاح افتراضي معروف، لذلك أي شخص على الإعداد المسبق نفسه يستطيع قراءتها.
 
-### Channel Security
+### أمان القناة
 
-Each channel carries a lock icon that shows how well it is protected. Tap the icon to see the same explanation inside the app.
+كل قناة لها أيقونة قفل تُظهر مدى حمايتها. اضغط الأيقونة لرؤية الشرح نفسه داخل التطبيق.
 
-| Icon                               | What it means                                                                                                                                         |
-| ---------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Green closed lock                  | The channel is securely encrypted, with either a 128-bit or a 256-bit AES key.                                                        |
-| Yellow open lock                   | The channel is not securely encrypted — it uses no key at all, or a well-known one-byte key — and it does not carry precise location. |
-| Red open lock                      | Not securely encrypted, and the channel carries precise location data.                                                                |
-| Red open lock with a warning badge | Not securely encrypted, carrying precise location data, and uplinking that data to the internet over MQTT.                            |
+| الأيقونة | ما يعنيه |
+|------|---------------|
+| قفل أخضر مغلق | القناة مشفرة بأمان، بمفتاح AES بطول 128 بت أو 256 بت. |
+| قفل أصفر مفتوح | القناة غير مشفرة بأمان — لا تستخدم أي مفتاح، أو تستخدم مفتاحاً معروفاً من بايت واحد — ولا تحمل موقعاً دقيقاً. |
+| قفل أحمر مفتوح | غير مشفرة بأمان، والقناة تحمل بيانات موقع دقيقة. |
+| قفل أحمر مفتوح مع شارة تحذير | غير مشفرة بأمان، وتحمل بيانات موقع دقيقة، وترفع تلك البيانات إلى الإنترنت عبر MQTT. |
 
-Key length alone does not change the icon: a 128-bit key and a 256-bit key both show the green lock.
+طول المفتاح وحده لا يغيّر الأيقونة: المفتاح 128 بت والمفتاح 256 بت كلاهما يعرضان القفل الأخضر.
 
-> 🔒 **Security:** Always configure a unique PSK for private communications. The default channel is intentionally open so new users can discover the mesh — but you should create a separate encrypted channel for anything sensitive.
+> 🔒 **الأمان:** اضبط دائماً PSK فريداً للاتصالات الخاصة. القناة الافتراضية مفتوحة عمداً حتى يكتشف المستخدمون الجدد الـ mesh — لكن أنشئ قناة مشفرة منفصلة لأي شيء حساس.
 
-### Adding a Channel
+### إضافة قناة
 
-1. Connect to your node. The **Channels** row stays grayed out until the app has a connection — see [Connections](connections).
-2. Go to **Settings**, then tap **Channels** under **Configuration**.
-3. Tap the **+** button to add a channel. The editor opens on the new entry.
-4. Set the channel name and the **PSK**, and choose whether the channel uses MQTT uplink and downlink. Naming a new channel generates a fresh 256-bit key for you; the refresh icon beside **PSK** generates another one.
-5. Tap **Save** to close the editor. The change is still only on your phone.
-6. Tap **Send** at the bottom of the channel list to write the changes to the node. **Cancel**, or leaving the screen without tapping **Send**, throws them away.
-7. Optional: share the channels with the people who need access — see [Sharing and importing channels](#sharing-and-importing-channels).
+1. اتصل بعقدتك. صف **القنوات** يبقى رمادياً حتى يكون للتطبيق اتصال — انظر [الاتصالات](connections).
+2. انتقل إلى **الإعدادات**، ثم اضغط **القنوات** تحت **الضبط**.
+3. اضغط زر **+** لإضافة قناة. المحرر يفتح على المدخل الجديد.
+4. اضبط اسم القناة و**PSK**، واختر إن كانت القناة تستخدم بث MQTT صعوداً ونزولاً. تسمية القناة الجديدة تولّد لك مفتاحاً جديداً بطول 256 بت؛ أيقونة التحديث بجانب **PSK** تولّد مفتاحاً آخر.
+5. اضغط **حفظ** لإغلاق المحرر. التغيير ما زال على هاتفك فقط.
+6. اضغط **إرسال** في أسفل قائمة القنوات لكتابة التغييرات إلى العقدة. **إلغاء**، أو مغادرة الشاشة دون الضغط على **إرسال**، يتخلص منها.
+7. اختياري: شارك القنوات مع من يحتاج إلى الوصول — انظر [مشاركة القنوات واستيرادها](#sharing-and-importing-channels).
 
-Tapping an existing channel opens the same editor, where you can change the name, the PSK, MQTT uplink and downlink, and position precision. On a channel that is not securely encrypted, **Precise location** is disabled and the precision slider stops at 15 bits. On firmware 2.7.13 or newer the editor also has **Mute on radio**, for your own node and over remote admin. It silences the channel's buzzer, LED and screen alerts on the radio, and its notifications in every app connected to it, except a critical alert or a message that mentions you. A message with a bell character still sets off the radio's bell alerts, if those are on. On the **Messages** tab such a channel shows the mute icon, and its **Mute notifications** dialog says it is muted on the radio. A shared channel code never carries a mute, and an import keeps the mutes the app last read from your node. Every edit on this screen — adding, editing, deleting, or dragging a channel into a new order — waits on **Send** the same way.
+الضغط على قناة موجودة يفتح المحرر نفسه، حيث يمكنك تغيير الاسم وPSK وبث MQTT صعوداً ونزولاً ودقة الموقع. على قناة غير مشفرة بأمان، يكون **الموقع الدقيق** معطّلاً ويتوقف منزلق الدقة عند 15 بت. على برنامج ثابت 2.7.13 أو أحدث، يحتوي المحرر أيضاً على **كتم على الجهاز**، لعقدتك أنت وعبر الإدارة عن بُعد. يُسكت تنبيهات الصفارة والمصباح والشاشة للقناة على الجهاز، وإشعاراتها في كل تطبيق متصل بها، باستثناء التنبيه الحرج أو رسالة تذكرك. الرسالة التي تحمل حرف الجرس ما زالت تشغّل تنبيهات جرس الجهاز، إذا كانت مفعّلة. في تبويب **الرسائل** تعرض هذه القناة أيقونة الكتم، ونافذة **كتم الإشعارات** تقول إنها مكتومة على الجهاز. رمز مشاركة القناة لا يحمل أي كتم أبداً، والاستيراد يُبقي الكتم الذي قرأه التطبيق آخر مرة من عقدتك. كل تعديل في هذه الشاشة — إضافة أو تعديل أو حذف أو سحب قناة إلى ترتيب جديد — ينتظر **إرسال** بالطريقة نفسها.
 
-### Sharing and importing channels
+### مشاركة القنوات واستيرادها
 
-On the **Channels** screen, tap **Share Channels** to show a QR code and a link for the channels on your node. On Android, sharing the link attaches the QR code as an image too. On desktop, **Save QR code** saves the code as a PNG, as it does in a browser that can't share text. Choose what the code does on the other person's node before you hand it out:
+في شاشة **القنوات**، اضغط **مشاركة القنوات** لعرض رمز QR ورابط للقنوات على عقدتك. على Android، مشاركة الرابط ترفق رمز QR كصورة أيضاً. على الحاسوب، **حفظ رمز QR** يحفظ الرمز كملف PNG، كما يفعل في متصفح لا يستطيع مشاركة النص. اختر ماذا يفعل الرمز في عقدة الشخص الآخر قبل أن تعطيه إياه:
 
-- **Replace** overwrites every channel on their node with yours and applies your LoRa settings.
-- **Add** keeps their channels and LoRa settings and appends yours.
+- **استبدال** يكتب فوق كل القنوات في عقدته بقنواتك، ويطبّق إعدادات LoRa الخاصة بك.
+- **إضافة** يُبقي قنواته وإعدادات LoRa الخاصة به، ويلحق قنواتك.
 
-On an Android phone with Bluetooth, **Print label** in that dialog prints the code as a channel label on a Niimbot D110 or B1 label printer, the same way a [contact prints as a name tag](nodes#printing-a-name-tag). The label names the first channel, its region and preset, and says whether scanning it adds channels or replaces them. A set of channels whose QR code would be too dense to scan from the label is not printed; share fewer channels to print one.
+على هاتف Android فيه بلوتوث، **طباعة الملصق** في تلك النافذة يطبع الرمز كملصق قناة على طابعة الملصقات Niimbot D110 أو B1، بالطريقة نفسها التي [تُطبع بها جهة اتصال كبطاقة اسم](nodes#printing-a-name-tag). الملصق يذكر القناة الأولى ومنطقتها وإعدادها المسبق، ويقول هل مسحها يضيف قنوات أو يستبدلها. مجموعة قنوات يكون رمز QR الخاص بها كثيفاً أكثر من أن يُمسح من الملصق لا تُطبع؛ شارك عدداً أقل من القنوات لطباعة ملصق.
 
-To take in someone else's channels, use the import button on the same screen: **Scan Shared Channels QR Code**, **Input Shared Channels URL**, or, on a phone with NFC, **Scan Shared Channels NFC**. The **Import channels** dialog lists the incoming channels. A code made with **Replace** opens with **Replace** selected, a code made with **Add** offers only **Add**, and the **Replace** and **Add** control only picks the mode: nothing changes on your node until you tap **Replace channels** or **Add channels**. A channel that forwards messages to or from MQTT, or shares your location, says so on its row.
+لأخذ قنوات شخص آخر، استخدم زر الاستيراد في الشاشة نفسها: **مسح رمز QR لقنوات المشاركة**، أو **إدخال رابط قنوات المشاركة**، أو، على هاتف فيه NFC، **مسح قنوات المشاركة عبر NFC**. نافذة **استيراد القنوات** تعرض القنوات الواردة. رمز أُنشئ بـ**استبدال** يُفتح مع اختيار **استبدال**، والرمز الذي أُنشئ بـ**إضافة** يعرض **إضافة** فقط، وزرا **استبدال** و**إضافة** يختاران الوضع فقط: لا يتغير شيء على عقدتك حتى تضغط **استبدال القنوات** أو **إضافة القنوات**. القناة التي تُعيد توجيه الرسائل من أو إلى MQTT، أو تشارك موقعك، تقول ذلك في صفها.
 
-- **Replace** removes the channels on your node, then lists every LoRa setting that will change. Changes to sending and receiving, such as turning transmit off, come first in their own group.
-- **Add** keeps your node's channels and LoRa settings, lets you select the incoming channels you want, and shows how many channel slots are in use. If the selection doesn't fit, a line says how many new channels to uncheck. Only when your node is full can you uncheck a channel already on it to make room, and a red line then says how many of your channels will be removed. An incoming channel with the same name as one of yours but a different key is marked on its row.
+- **استبدال** يزيل القنوات على عقدتك، ثم يعرض كل إعداد LoRa سيتغير. التغييرات في الإرسال والاستقبال، مثل إيقاف الإرسال، تأتي أولاً في مجموعة خاصة بها.
+- **إضافة** يُبقي قنوات عقدتك وإعدادات LoRa الخاصة بها، ويتيح لك اختيار القنوات الواردة التي تريدها، ويعرض عدد خانات القنوات المستخدمة. إذا لم يتسع الاختيار، يقول سطر كم قناة جديدة يجب إلغاء تحديدها. فقط عندما تكون عقدتك ممتلئة يمكنك إلغاء تحديد قناة موجودة عليها لإفساح المكان، ويقول سطر أحمر كم من قنواتك ستُزال. القناة الواردة التي لها الاسم نفسه لإحدى قنواتك لكن بمفتاح مختلف تُعلَّم على صفها.
 
-The title and the **Cancel** and confirm buttons stay in view while the list scrolls. If the import fails, for example because the node disconnected, a message says so with a **Retry** button. Until the app has read your node's channels, the dialog says so and neither confirm button can be tapped.
+العنوان وأزرار **إلغاء** والتأكيد تبقى ظاهرة بينما تتمرر القائمة. إذا فشل الاستيراد، مثلاً لأن العقدة انقطعت، تقول رسالة ذلك مع زر **إعادة المحاولة**. حتى يقرأ التطبيق قنوات عقدتك، تقول النافذة ذلك ولا يمكن الضغط على أي من زري التأكيد.
 
-A channel link shared into MT_SW from another app, on its own, opens the same **Import channels** dialog. Any other shared text opens as a message to send.
+رابط قناة مُشارَك إلى MT_SW من تطبيق آخر، وحده، يفتح نافذة **استيراد القنوات** نفسها. أي نص مشارك آخر يُفتح كرسالة للإرسال.
 
-### Archived Channels
+### القنوات المؤرشفة
 
-A conversation belongs to the channel it was held on, not to the slot that channel occupied. When a channel leaves your node — you scan a different channel QR, replace a channel's key, or switch the modem preset — its conversation is **archived** rather than deleted or merged into whatever takes the slot.
+المحادثة تنتمي إلى القناة التي جرت عليها، لا إلى الخانة التي شغلتها تلك القناة. عندما تغادر قناة عقدتك — تمسح رمز QR لقناة مختلفة، أو تستبدل مفتاح قناة، أو تغيّر الإعداد المسبق للمودم — تُ**أرشَف** المحادثة بدلاً من حذفها أو دمجها في أي شيء يشغل الخانة.
 
-An archived conversation:
+المحادثة المؤرشفة:
 
-- stays in the **Channels** list under the name the channel had, below the channels on your node, marked with a history icon;
-- keeps its full message history, searchable as usual;
-- is read-only — you cannot send, reply, or react, because the channel is no longer on the node to send on, and it is not offered as a share target;
-- comes back automatically if you re-add that exact channel, taking its messages back to the live slot.
+- تبقى في قائمة **القنوات** باسم القناة الذي كان لها، تحت القنوات الموجودة على عقدتك، مع أيقونة سجل؛
+- تحتفظ بكامل تاريخ رسائلها، قابل للبحث كالمعتاد؛
+- للقراءة فقط — لا يمكنك الإرسال أو الرد أو التفاعل، لأن القناة لم تعد على العقدة لتُرسل عليها، ولا تُعرض كهدف للمشاركة؛
+- تعود تلقائياً إذا أعدت إضافة تلك القناة بالضبط، فتعيد رسائلها إلى الخانة الحية.
 
-Changing the modem preset archives the channel too: the preset is part of a default channel's identity, so **LongFast** and **MediumFast** are different channels even though neither the name nor the key changed. Changing only the region does not archive anything.
+تغيير الإعداد المسبق للمودم يؤرشف القناة أيضاً: الإعداد المسبق جزء من هوية القناة الافتراضية، لذلك **LongFast** و**MediumFast** قناتان مختلفتان حتى لو لم يتغير الاسم ولا المفتاح. تغيير المنطقة وحدها لا يؤرشف شيئاً.
 
-To remove an archived conversation for good, swipe it left in the conversation list, or touch & hold it and delete it from the action bar.
+لحذف محادثة مؤرشفة نهائياً، اسحبها إلى اليسار في قائمة المحادثات، أو اضغطها مطولاً واحذفها من شريط الإجراءات.
 
-## Direct Messages
+## الرسائل المباشرة
 
-Direct messages (DMs) go to one specific node. When both nodes hold each other's public keys, your node encrypts the message to the other node's public key, so no one else on the mesh can read it — not even nodes that share your channel. A licensed (Ham) node never encrypts: its direct messages go out unencrypted, readable by anyone in range, and only a licensed node accepts them.
+الرسائل المباشرة (DM) تُرسل إلى عقدة محددة. عندما تملك العقدتان المفاتيح العامة لبعضهما، تشفّر عقدتك الرسالة بالمفتاح العام للعقدة الأخرى، لذلك لا يستطيع أحد آخر على الـ mesh قراءتها — ولا حتى العقد التي تشارك قناتك. العقدة المرخّصة (Ham) لا تشفّر أبداً: رسائلها المباشرة تُرسل غير مشفرة، ويستطيع أي شخص في المدى قراءتها، ولا تقبلها إلا عقدة مرخّصة.
 
-Unless your node is licensed, it must already hold the other node's public key before it can send a DM. Keys travel inside node info, which nodes broadcast periodically, so the key usually arrives on its own once you have heard from that node. Until it does, a node that has its own key pair — the default — refuses the send rather than falling back to channel encryption, and the message shows **Recipient key unavailable**.
+ما لم تكن عقدتك مرخّصة، يجب أن تملك المفتاح العام للعقدة الأخرى قبل أن تستطيع إرسال رسالة مباشرة. المفاتيح تنتقل داخل معلومات العقدة، التي تبثها العقد دورياً، لذلك غالباً يصل المفتاح وحده بمجرد أن تسمع من تلك العقدة. حتى يصل، العقدة التي تملك زوج مفاتيح خاص بها — الافتراضي — ترفض الإرسال بدلاً من التراجع إلى تشفير القناة، وتعرض الرسالة **مفتاح المستلم غير متوفر**.
 
-A public-key conversation carries an encryption icon in its top bar. A green closed lock means the direct message is protected by public-key encryption; a red crossed-out key means the node's public key changed and no longer matches the one your node stored. Tap the icon for the details. This icon describes the conversation's encryption, so it keeps the locks at every firmware version rather than showing the signed or verified badges from the node list. A reply that arrives encrypted with a channel key instead of public-key encryption stays in the same conversation and carries a yellow open lock beside its signal details; anyone with that channel key can read it. Long-press the message for the details.
+المحادثة ذات المفتاح العام تحمل أيقونة تشفير في شريطها العلوي. القفل الأخضر المغلق يعني أن الرسالة المباشرة محمية بتشفير المفتاح العام؛ والمفتاح الأحمر المشطوب يعني أن المفتاح العام للعقدة تغيّر ولم يعد يطابق المفتاح الذي خزّنته عقدتك. اضغط الأيقونة للتفاصيل. هذه الأيقونة تصف تشفير المحادثة، لذلك تبقى الأقفال في كل إصدار برنامج ثابت بدلاً من عرض شارات التوقيع أو التحقق من قائمة العقد. الرد الذي يصل مشفراً بمفتاح قناة بدلاً من تشفير المفتاح العام يبقى في المحادثة نفسها ويحمل قفلاً أصفر مفتوحاً بجانب تفاصيل الإشارة؛ أي شخص يملك مفتاح القناة يستطيع قراءته. اضغط الرسالة مطولاً للتفاصيل.
 
-### Sending a Direct Message
+### إرسال رسالة مباشرة
 
-1. Open the **Messages** tab and select a conversation, or touch & hold a node in the node list and choose **Message**.
-2. Type your message and tap **Send**.
+1. افتح تبويب **الرسائل** واختر محادثة، أو اضغط عقدة في قائمة العقد مطولاً واختر **رسالة**.
+2. اكتب رسالتك واضغط **إرسال**.
 
-On a hardware keyboard, Enter sends the message and Shift+Enter starts a new line. The on-screen keyboard's Enter key always starts a new line.
+على لوحة مفاتيح مادية، Enter يرسل الرسالة وShift+Enter يبدأ سطراً جديداً. مفتاح Enter على لوحة الشاشة يبدأ دائماً سطراً جديداً.
 
-### Managing the Conversation List
+### إدارة قائمة المحادثات
 
-The **Messages** tab lists your conversations. Each row shows what you need at a glance, and you
-can act on it directly:
+تبويب **الرسائل** يسرد محادثاتك. كل صف يُظهر ما
+تحتاجه بنظرة واحدة، ويمكنك التصرف فيه مباشرة:
 
-- **Unsent drafts survive.** Type into a conversation and leave without sending, and the text is
-  still there when you come back. The row shows it as `Draft: …` in place of the last message —
-  an unsent draft is the thing the row is waiting on _you_ for.
-- **Unread badge.** A count sits on the row until you open the conversation.
-- **Swipe right to mute** (swipe again to unmute) and **swipe left to delete**. A swipe mutes
-  until you unmute. Deleting asks first; muting shows a snackbar with **Undo**. These mutes are
-  the phone's own; a channel muted on the radio stays muted until you turn off **Mute on radio** in
-  the [channel editor](#adding-a-channel).
-- **Touch & hold to select** one or more conversations, then use the action bar to **Pin**,
-  **Mark unread**, mute or delete them together. The action bar's mute opens **Mute notifications**,
-  where you choose **8 hours**, **1 week**, or **Always**, or **Unmute**. When every selected conversation is already
-  pinned, **Pin** becomes **Unpin**. Pinned conversations carry a pin marker and rise to the top
-  of **their own section**.
-- **The list is split into Channels and Direct Messages**, each with a collapsible header and each
-  sorted independently — so a pinned direct message rises within its own section, not above the
-  Channels one.
+- **المسودات غير المرسلة تبقى.** اكتب في محادثة واخرج دون إرسال،
+  والنص يبقى عندما تعود. الصف يعرضه كـ `مسودة: …` بدلاً من
+  آخر رسالة — المسودة غير المرسلة هي ما ينتظره الصف *منك*.
+- **شارة غير المقروء.** رقم يظهر على الصف حتى تفتح المحادثة.
+- **اسحب يميناً لكتم الإشعارات** (اسحب مرة أخرى لإلغاء الكتم) و**اسحب يساراً للحذف**.
+  السحب يكتم حتى تلغي الكتم. الحذف يسأل أولاً؛ الكتم يعرض شريطاً صغيراً
+  فيه **تراجع**. هذه الكتمات تخص الهاتف نفسه؛ القناة المكتومة على الجهاز تبقى
+  مكتومة حتى تطفئ **كتم على الجهاز** في [محرر القناة](#adding-a-channel).
+- **اضغط مطولاً للتحديد** لمحادثة واحدة أو أكثر، ثم استخدم شريط الإجراءات لـ**تثبيت**،
+  أو **تعليم كغير مقروء**، أو كتم، أو حذف الكل معاً. كتم شريط الإجراءات يفتح **كتم
+  الإشعارات**، حيث تختار **8 ساعات**، أو **أسبوع واحد**، أو **دائماً**، أو **إلغاء
+  الكتم**. عندما تكون كل المحادثات المحددة مثبتة بالفعل، يتحول **تثبيت** إلى **إلغاء
+  التثبيت**. المحادثات المثبتة تحمل علامة تثبيت وترتفع إلى أعلى **قسمها الخاص**.
+- **أيقونة (i) في أعلى القائمة** تفتح دليلاً قصيراً: ماذا تفعل الضغطة واللمس المطوّل والسحب، وكيف تكتم، وماذا تعني تسميات التسليم.
+- **مدد الكتم متطابقة في كل مكان:** ساعة، 24 ساعة، يومان، أسبوع، أسبوعان، شهر، أو دائماً (الدردشات الخاصة والقنوات وجهاز على قناة). الكتمات القديمة لمدة 8 ساعات تستمر في العمل حتى تنتهي. الرسائل المكتومة ما زالت تُحفظ؛ فقط الإشعارات والصوت متوقفة.
+- **القائمة مقسمة إلى القنوات والرسائل المباشرة**، لكل منهما
+  رأس قابل للطي، ويُرتّب كل قسم بشكل مستقل — فالرسالة المباشرة
+  المثبتة ترتفع داخل قسمها، وليس فوق قسم القنوات.
 
-### Conversation Bubbles
+### فقاعات المحادثة
 
-On Android 11 and later, a message notification can be opened as a floating **bubble** that
-stays on top of whatever else you are doing. Tap the bubble icon on the notification to promote
-a conversation; Android remembers the choice per conversation, and the system Bubbles settings
-control whether they are offered at all.
+على Android 11 والأحدث، يمكن فتح إشعار الرسالة كـ**فقاعة** عائمة
+تبقى فوق أي شيء آخر تفعله. اضغط أيقونة الفقاعة على الإشعار
+لترقية محادثة إلى فقاعة؛ يتذكر Android الاختيار لكل محادثة،
+وإعدادات الفقاعات في النظام تتحكم فيما إذا كانت تُعرض أصلاً.
 
-### Message States
+### حالات الرسالة
 
-A status label appears under **your own** outgoing messages only (incoming messages from others show no status label):
+تظهر تسمية الحالة تحت **رسائلك الصادرة** فقط (الرسائل الواردة من الآخرين لا تُظهر تسمية حالة):
 
-| State                                                      | Meaning                                                                                                                                                                                                                                  |
-| ---------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Sending... | Queued or already handed to your node, not yet resolved either way. Both stages share this text, but the icon and color change as it progresses — a yellow upload cloud while queued, a blue arrow once your node has it |
-| Delivered to recipient                                     | An acknowledgment came back for a direct message                                                                                                                                                                                         |
-| Delivered to recipient · proven                            | The strongest confirmation. The acknowledgment carried a proof that only the recipient could have produced. Needs firmware 2.8.1 or newer                                |
-| Delivery proof failed                                      | Something acknowledged the message without the key only the recipient holds, so the acknowledgment doesn't show that the recipient received it                                                                                           |
-| Delivered to mesh                                          | For a channel broadcast, the message reached the mesh (broadcasts have no per-recipient ack)                                                                                                                          |
-| Relayed, not confirmed by recipient                        | For a direct message, shown in a warning color — the message was relayed but no acknowledgment has come back yet                                                                                                                         |
-| Routing via SF++ chain…                                    | Being routed/buffered by the Store & Forward Plus Plus chain                                                                                                                                                         |
-| Confirmed on SF++ chain                                    | Confirmed delivered via the SF++ chain                                                                                                                                                                                                   |
-| غلط                                                        | Delivery failed — tap the status for the specific reason (see [Delivery Errors](#delivery-errors))                                                                                                                    |
+| الحالة | المعنى |
+|-------|---------|
+| جارٍ الإرسال... | في الطابور أو سُلّمت بالفعل إلى عقدتك، ولم تُحسم بعد بأي اتجاه. المرحلتان تشتركان في هذا النص، لكن الأيقونة واللون يتغيران مع التقدم — سحابة رفع صفراء أثناء الطابور، وسهم أزرق بعد أن تستلمها عقدتك |
+| سُلّمت إلى المستلم | وصل إقرار لرسالة مباشرة |
+| سُلّمت إلى المستلم · مُثبتة | أقوى تأكيد. الإقرار حمل دليلاً لا يستطيع إنتاجه إلا المستلم. يحتاج برنامجاً ثابتاً 2.8.1 أو أحدث |
+| فشل دليل التسليم | شيء ما أقرّ الرسالة دون المفتاح الذي يملكه المستلم وحده، لذلك لا يُظهر الإقرار أن المستلم تلقاها |
+| سُلّمت إلى الـ mesh | لبث قناة، وصلت الرسالة إلى الـ mesh (البث ليس له إقرار لكل مستلم) |
+| أُعيد بثها، لم يؤكدها المستلم | للرسالة المباشرة، تُعرض بلون تحذير — أُعيد بث الرسالة لكن لم يصل إقرار بعد |
+| التوجيه عبر سلسلة SF++… | يتم توجيهها/تخزينها مؤقتاً بواسطة سلسلة Store & Forward Plus Plus |
+| مؤكدة عبر سلسلة SF++ | تم التأكد من تسليمها عبر سلسلة SF++ |
+| خطأ | فشل التسليم — اضغط الحالة للسبب المحدد (انظر [أخطاء التسليم](#delivery-errors)) |
 
-Tap the status under any message you sent to open its delivery details. For a failed message, or a direct message marked **Relayed, not confirmed by recipient**, choose **Resend** to send it again. The message keeps its place in the conversation and its status starts over. **Resend** isn't offered for **Channel/key mismatch** or **Message is too large to send**, which a second attempt can't fix, or in an archived conversation.
+اضغط الحالة تحت أي رسالة أرسلتها لفتح تفاصيل التسليم. للرسالة الفاشلة، أو للرسالة المباشرة المعلّمة **أُعيد بثها، لم يؤكدها المستلم**، اختر **إعادة الإرسال** لإرسالها من جديد. الرسالة تحتفظ بمكانها في المحادثة وتبدأ حالتها من جديد. **إعادة الإرسال** لا تُعرض لـ**عدم تطابق القناة/المفتاح** أو **الرسالة كبيرة جداً للإرسال**، وهذه لا تُصلحها محاولة ثانية، ولا في محادثة مؤرشفة.
 
-The same dialog names the relaying node: for a channel message the node that relayed it, and for a direct message the node that relayed the acknowledgment back, such as **Ack relayed by Ridge (0x5A)**. A packet carries only the last byte of the relay's node ID, so the name is the app's best match among the nodes it knows and can be wrong. No line appears when no relay was recorded, when the acknowledgment came straight back from the recipient, or when your node got it over MQTT. An acknowledgment that crossed an MQTT bridge and then reached your node over LoRa names its last LoRa relay, if your node runs firmware 2.7.5 or later.
+النافذة نفسها تسمي العقدة المُعيدة للبث: للرسالة على القناة، العقدة التي أعادت بثها، وللرسالة المباشرة، العقدة التي أعادت الإقرار إليك، مثل **إقرار أعادت بثه Ridge (0x5A)**. الحزمة تحمل فقط آخر بايت من معرّف عقدة المُعيد، لذلك الاسم هو أفضل تطابق للتطبيق بين العقد التي يعرفها، وقد يكون خطأ. لا يظهر سطر عندما لا يُسجَّل أي مُعيد، أو عندما يصل الإقرار مباشرة من المستلم، أو عندما تستلمه عقدتك عبر MQTT. الإقرار الذي عبر جسر MQTT ثم وصل إلى عقدتك عبر LoRa يسمي آخر مُعيد عبر LoRa، إذا كانت عقدتك تشغّل برنامج ثابت 2.7.5 أو أحدث.
 
-### Delivery Errors
+### أخطاء التسليم
 
-When a message fails to deliver, the error indicator shows what went wrong:
+عندما تفشل رسالة في التسليم، مؤشر الخطأ يُظهر ما الذي حدث:
 
-| غلط                              | Meaning                                                                                                                                                                                                                                                                                                                                   | What to Do                                                                                                                            |
-| -------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| لاطريق                           | No path exists to the destination node                                                                                                                                                                                                                                                                                                    | The recipient may be offline or out of mesh range. Try later or move closer.                          |
-| No radio interface               | No radio interface available to send                                                                                                                                                                                                                                                                                                      | Check that your node is connected and available.                                                                      |
-| Failed to deliver to mesh        | Retries exhausted. The same label covers three underlying causes — a relay refusing (NAK), a plain timeout, and running out of retransmits. A message a relay already acknowledged keeps **Delivered to mesh** or **Relayed, not confirmed by recipient** when its retransmits run out | Move closer, improve signal, or wait for conditions to improve. Tap the error for the specific cause. |
-| Rate limited                     | The mesh is throttling you for sending too fast                                                                                                                                                                                                                                                                                           | Wait before sending again.                                                                                            |
-| Not authorized                   | The destination refused the request                                                                                                                                                                                                                                                                                                       | Check you have the right channel and keys for that node.                                                              |
-| Recipient needs your key         | Direct-message encryption could not complete because the other node does not have your public key yet                                                                                                                                                                                                                                     | Exchange node info — the key travels with it. Common on a first DM to a new contact.                  |
-| Recipient key unavailable        | You do not have the recipient's public key                                                                                                                                                                                                                                                                                                | Wait for their node info to arrive, or ask them to broadcast it.                                                      |
-| Could not send encrypted message | Encryption failed for this direct message                                                                                                                                                                                                                                                                                                 | Verify both nodes have exchanged keys and are on compatible firmware.                                                 |
-| Admin session expired            | A remote-admin session timed out                                                                                                                                                                                                                                                                                                          | Reopen the remote node's settings to start a new session.                                                             |
-| Admin key not authorized         | The target node does not accept your admin key                                                                                                                                                                                                                                                                                            | Verify the admin key matches on both nodes.                                                                           |
-| Channel/key mismatch             | Destination channel/key does not match                                                                                                                                                                                                                                                                                                    | Verify both nodes share the same channel and PSK.                                                                     |
-| Message is too large to send     | Message exceeds maximum payload size                                                                                                                                                                                                                                                                                                      | Shorten the message and try again.                                                                                    |
-| No app response                  | App or plugin did not respond to the request                                                                                                                                                                                                                                                                                              | Retry or check the destination app or module state.                                                                   |
-| Duty cycle limit                 | Regional airtime limit reached                                                                                                                                                                                                                                                                                                            | Wait for the duty cycle window to reset.                                                                              |
-| Invalid request                  | Malformed or invalid request                                                                                                                                                                                                                                                                                                              | Retry after updating or restarting the app if this persists.                                                          |
+| الخطأ | المعنى | ما يجب فعله |
+|-------|---------|------------|
+| لا يوجد مسار | لا يوجد طريق إلى العقدة الوجهة | قد يكون المستلم غير متصل أو خارج مدى الـ mesh. جرّب لاحقاً أو اقترب. |
+| لا توجد واجهة جهاز | لا توجد واجهة جهاز متاحة للإرسال | تحقق من أن عقدتك متصلة ومتاحة. |
+| فشل التسليم إلى الـ mesh | استنفدت المحاولات. التسمية نفسها تغطي ثلاثة أسباب أساسية — رفض من مُعيد (NAK)، ومهلة عادية، ونفاد إعادات الإرسال. الرسالة التي أقرّها مُعيد بالفعل تحتفظ بـ**سُلّمت إلى الـ mesh** أو **أُعيد بثها، لم يؤكدها المستلم** عندما تنفد إعادات إرسالها | اقترب، وحسّن الإشارة، أو انتظر تحسن الظروف. اضغط الخطأ للسبب المحدد. |
+| تم تقييد المعدل | الـ mesh يخنقك لأنك ترسل بسرعة كبيرة | انتظر قبل الإرسال مجدداً. |
+| غير مصرح | الوجهة رفضت الطلب | تحقق من أن لديك القناة والمفاتيح الصحيحة لتلك العقدة. |
+| المستلم يحتاج مفتاحك | لم يكتمل تشفير الرسالة المباشرة لأن العقدة الأخرى لا تملك مفتاحك العام بعد | تبادل معلومات العقدة — المفتاح ينتقل معها. شائع في أول رسالة مباشرة إلى جهة اتصال جديدة. |
+| مفتاح المستلم غير متوفر | ليس لديك المفتاح العام للمستلم | انتظر وصول معلومات عقدته، أو اطلب منه بثها. |
+| تعذّر إرسال الرسالة المشفرة | فشل التشفير لهذه الرسالة المباشرة | تحقق من أن العقدتين تبادلتا المفاتيح وأنهما على برامج ثابتة متوافقة. |
+| انتهت جلسة الإدارة | انتهت مهلة جلسة إدارة عن بُعد | أعد فتح إعدادات العقدة البعيدة لبدء جلسة جديدة. |
+| مفتاح الإدارة غير مصرح | العقدة الهدف لا تقبل مفتاح الإدارة الخاص بك | تحقق من أن مفتاح الإدارة متطابق على العقدتين. |
+| عدم تطابق القناة/المفتاح | قناة/مفتاح الوجهة غير متطابق | تحقق من أن العقدتين تشتركان في القناة نفسها وPSK. |
+| الرسالة كبيرة جداً للإرسال | الرسالة تتجاوز الحد الأقصى لحجم الحمولة | قصّر الرسالة وحاول مجدداً. |
+| لا استجابة من التطبيق | التطبيق أو الملحق لم يستجب للطلب | أعد المحاولة أو تحقق من حالة التطبيق أو الوحدة الوجهة. |
+| حد دورة الإرسال | تم بلوغ حد وقت البث الإقليمي | انتظر حتى تُعاد نافذة دورة الإرسال. |
+| طلب غير صالح | طلب مشوه أو غير صالح | أعد المحاولة بعد تحديث التطبيق أو إعادة تشغيله إذا استمر ذلك. |
 
-> 💡 **Tip:** Most delivery errors resolve themselves. If a node is intermittently reachable, the mesh will retry. For persistent **No route** errors, check that intermediate Router nodes are online.
+> 💡 **نصيحة:** معظم أخطاء التسليم تُحل بنفسها. إذا كانت عقدة يمكن الوصول إليها بشكل متقطع، فإن الـ mesh سيعيد المحاولة. لأخطاء **لا يوجد مسار** المتكررة، تحقق من أن عقد Router الوسيطة متصلة.
 
-## Message Features
+## ميزات الرسائل
 
-### Quick Chat
+### الدردشة السريعة
 
-Pre-configured messages for rapid communication, useful when typing is impractical (gloves, small screen, urgent):
+رسائل مُعدّة مسبقاً للتواصل السريع، مفيدة عندما يكون الكتابة غير عملية (قفازات، شاشة صغيرة، حالة طوارئ):
 
-- The quick chat row is hidden until you turn it on. Open a conversation, tap the overflow menu in the top bar, then tap **Show quick chat menu**. **Hide quick chat menu** puts the row away again.
-- The row carries one built-in entry, the 🔔 alert bell. It appends an alert message that includes a bell character, which clients that support it flag as an alert. Every other button on the row is one you created.
-- Add, edit, reorder, and delete your own entries from the same overflow menu — tap **Quick chat options**.
+- صف الدردشة السريعة مخفي حتى تشغّله. افتح محادثة، واضغط قائمة الزيادة في الشريط العلوي، ثم اضغط **إظهار قائمة الدردشة السريعة**. **إخفاء قائمة الدردشة السريعة** يعيد الصف إلى مكانه.
+- الصف يحمل مدخلاً مدمجاً واحداً، جرس التنبيه 🔔. يلحق رسالة تنبيه تتضمن حرف جرس، والعملاء الذين يدعمونه يُعلّمونها كتنبيه. كل زر آخر على الصف هو مدخل أنت أنشأته.
+- أضف مدخلاتك وعدّلها ورتّبها واحذفها من قائمة الزيادة نفسها — اضغط **خيارات الدردشة السريعة**.
 
-![Quick chat option](../../assets/screenshots/messages_quick_chat.png)
+![خيار الدردشة السريعة](../../assets/screenshots/messages_quick_chat.png)
 
-Each quick chat entry has a **Name** — the button label, capped at five characters, forced to uppercase, and filled in for you from the message text — and the **Message** it carries. A switch decides what tapping the button does. A new entry starts on **Instantly send**, so a tap sends the message straight away; turn the switch off and the label changes to **Append to message**, which puts the text in the input field for you to edit first.
+كل مدخل دردشة سريعة له **اسم** — تسمية الزر، بحد أقصى خمسة أحرف، تُكتب بالأحرف الكبيرة تلقائياً، وتُملأ لك من نص الرسالة — و**الرسالة** التي يحملها. مفتاح يحدد ماذا يفعل الضغط على الزر. المدخل الجديد يبدأ بـ**إرسال فوري**، فالضغطة ترسل الرسالة مباشرة؛ أطفئ المفتاح وتتحول التسمية إلى **إلحاق بالرسالة**، الذي يضع النص في حقل الإدخال لتعدّله أولاً.
 
-![New quick chat dialog with name, message, and instantly-send toggle](../../assets/screenshots/messages_edit_quick_chat.png)
+![نافذة دردشة سريعة جديدة مع الاسم والرسالة ومفتاح الإرسال الفوري](../../assets/screenshots/messages_edit_quick_chat.png)
 
-### Searching Messages
+### البحث في الرسائل
 
-Search covers the full history of any conversation, from the chat screen:
+البحث يغطي التاريخ الكامل لأي محادثة، من شاشة الدردشة:
 
-1. Open a conversation (a channel or a direct message).
-2. Tap the **search icon** in the top bar.
-3. Type into the **Search messages…** field. The search runs as you type, across all stored messages in that conversation.
-4. Use the **N / M** result counter and the **previous / next arrows** to jump between matches, which are highlighted in the conversation.
+1. افتح محادثة (قناة أو رسالة مباشرة).
+2. اضغط **أيقونة البحث** في الشريط العلوي.
+3. اكتب في حقل **بحث في الرسائل…**. البحث يعمل أثناء الكتابة، عبر كل الرسائل المخزنة في تلك المحادثة.
+4. استخدم عداد النتائج **N / M** و**أسهم السابق / التالي** للتنقل بين المطابقات، المميزة في المحادثة.
 
-![Message search bar with result counter and previous/next arrows](../../assets/screenshots/messages_search_bar.png)
+![شريط بحث الرسائل مع عداد النتائج وأسهم السابق/التالي](../../assets/screenshots/messages_search_bar.png)
 
-Search stays within the conversation you opened it from and doesn't reach other channels or contacts. It matches the messages stored on your phone, so it works offline.
+البحث يبقى داخل المحادثة التي فتحته منها ولا يصل إلى قنوات أو جهات اتصال أخرى. يطابق الرسائل المخزنة على هاتفك، لذلك يعمل دون اتصال.
 
-### Message filter
+### ترشيح الرسائل
 
-The conversation's overflow menu also reaches the message filter, which hides messages containing words you list. **Message Filter** opens its settings, **Show N filtered** reveals what it hid in this conversation, and **Disable filter here** turns it off for this conversation alone. See [Settings — Modules & Admin](settings-module-admin) for the word list.
+قائمة الزيادة في المحادثة تصل أيضاً إلى مرشح الرسائل، الذي يُخفي الرسائل التي تحتوي على كلمات تحددها. **ترشيح الرسائل** يفتح إعداداته، و**إظهار N مرشحة** يكشف ما أخفاه في هذه المحادثة، و**تعطيل الترشيح هنا** يوقفه لهذه المحادثة وحدها. انظر [الإعدادات — الوحدات والمسؤول](settings-module-admin) لقائمة الكلمات.
 
-### Message Bubbles
+### فقاعات الرسائل
 
-Messages appear as chat bubbles — sent messages on the right, received messages on the left. Each bubble shows the sender, timestamp, and delivery status. Messages with replies include a quoted preview of the original message above the response.
+الرسائل تظهر كفقاعات دردشة — الرسائل المرسلة على اليمين، والمستقبلة على اليسار. كل فقاعة تُظهر المرسل والطابع الزمني وحالة التسليم. الرسائل التي فيها ردود تتضمن معاينة مقتبسة للرسالة الأصلية فوق الرد.
 
-### Text Formatting
+### تنسيق النص
 
-Messages support lightweight inline **Markdown**. Received messages render the styling with the syntax characters removed:
+الرسائل تدعم **Markdown** خفيفاً داخل النص. الرسائل المستقبلة تعرض التنسيق بعد إزالة رموز الصياغة:
 
-| Type          | Syntax                         | Renders as           |
-| ------------- | ------------------------------ | -------------------- |
-| Bold          | `**bold**`                     | **bold**             |
-| Italic        | `*italic*`                     | _italic_             |
-| Strikethrough | `~~strike~~`                   | ~~strike~~           |
-| Inline code   | `` `code` ``                   | monospace `code`     |
-| Link          | `[label](https://example.com)` | a tappable **label** |
+| النوع | الصياغة | يظهر كـ |
+|------|--------|------------|
+| عريض | `**bold**` | **bold** |
+| مائل | `*italic*` | *italic* |
+| مشطوب | `~~strike~~` | ~~strike~~ |
+| كود داخل السطر | `` `code` `` | `code` بخط ثابت |
+| رابط | `[label](https://example.com)` | **label** قابل للضغط |
 
-When composing, focus the message field and type at least three characters to reveal a **formatting toolbar** below the input. Select text and tap a style to wrap it (tap again to remove it); with no selection, a style inserts an empty pair with the cursor between the markers. The link button opens a dialog to enter a URL. As you type, the field shows the styled text, but the message you send still contains the Markdown characters.
+عند الكتابة، ركّز على حقل الرسالة واكتب ثلاثة أحرف على الأقل لإظهار **شريط تنسيق** أسفل الإدخال. حدد نصاً واضغط نمطاً لإحاطته (اضغط مرة أخرى لإزالته)؛ وبدون تحديد، النمط يُدرج زوجاً فارغاً والمؤشر بين الرموز. زر الرابط يفتح نافذة لإدخال عنوان URL. أثناء الكتابة يعرض الحقل النص منسقاً، لكن الرسالة التي ترسلها ما زالت تحتوي على رموز Markdown.
 
-Formatting is carried as literal characters on the mesh, the same bytes the Apple client sends. Clients that don't support Markdown (older apps, plain firmware clients) show the raw `**`/`~~` characters. URLs, email addresses, and phone numbers are auto-linked whether or not you use Markdown.
+التنسيق يُنقل كأحرف حرفية على الـ mesh، بالبايتات نفسها التي يرسلها عميل Apple. العملاء الذين لا يدعمون Markdown (التطبيقات القديمة، وعملاء البرنامج الثابت البسيط) يعرضون الرموز الخام `**`/`~~`. الروابط وعناوين البريد وأرقام الهواتف تُربط تلقائياً سواء استخدمت Markdown أم لا.
 
-### Mentions
+### الإشارات
 
-Type `@` while composing to mention a node — a picker suggests matching contacts as you type. In a received message, a mention appears as a highlighted chip showing the node's name; tap it to jump straight to that node's detail page.
+اكتب `@` أثناء الكتابة لذكر عقدة — منتقٍ يقترح جهات الاتصال المطابقة أثناء الكتابة. في الرسالة المستقبلة تظهر الإشارة كشريحة مميزة تحمل اسم العقدة؛ اضغطها للانتقال مباشرة إلى صفحة تفاصيل تلك العقدة.
 
-### Reactions
+### التفاعلات
 
-React to messages with emoji:
+تفاعل مع الرسائل بالإيموجي:
+- **اضغط مطولاً** على رسالة — أو اضغطها مرتين — لرفع شريط تفاعل سريع فوق الفقاعة. فتح الشريط لا يرسل شيئاً.
+- الشريط يقرأ من اليسار: **إجراءات رسالة أخرى** (النقاط الثلاث)، و**تفاعلات أخرى** (إضافة)، ثم أكثر الإيموجي استخداماً لديك، والأكثر استخداماً بجانب زر الإضافة مباشرة.
+- اضغط إيموجي في الشريط لإرسالها؛ اضغط **تفاعلات أخرى** لفتح المنتقي
+  الكامل، أو أي مكان خارج الشريط لإغلاقه دون إرسال. التفاعل حزمة
+  حقيقية على الـ mesh، لذلك لا يُرسل إلا عندما تختار إيموجي.
+- التفاعلات تظهر تحت فقاعة الرسالة
+- يستطيع عدة مستخدمين التفاعل مع الرسالة نفسها
+- تفاعل مع رسائلك أو رسائل الآخرين
+- اضغط شارة التفاعل لترى من تفاعل. التفاعل المستلم يسمي العقدة التي أعادت بثه، وتفاصيل تسليم تفاعلك أنت تسمي المُعيد بالطريقة نفسها التي تسمي بها الرسالة المرسلة
 
-- **Touch & hold** a message — or double-tap it — to raise a quick reaction bar above the bubble. Opening the bar sends nothing.
-- Tap an emoji in the bar to send it; tap **More reactions** to open the full picker, or anywhere outside
-  the bar to dismiss it without sending. A reaction is a real mesh packet, so it only goes out
-  when you pick an emoji.
-- Reactions appear below the message bubble
-- Multiple users can react to the same message
-- React to your own messages or others' messages
-- Tap a reaction badge to see who reacted. A received reaction names the node that relayed it, and the delivery details of your own reaction name the relay the same way a sent message does
+![شارات تفاعل بالإيموجي تظهر أسفل رسالة](../../assets/screenshots/messages_reaction.png)
 
-![Emoji reaction badges displayed beneath a message](../../assets/screenshots/messages_reaction.png)
+التفاعلات تستهلك عرض نطاق أقل من الـ mesh مقارنة برسائل النص الكاملة.
 
-Reactions use less mesh bandwidth than full text messages.
+### الرد
 
-### Replying
+**اسحب الرسالة يميناً** للرد عليها — المحرر يفتح والرسالة مقتبسة فيه.
+السحب بعد عتبة الرد يفعّل الإجراء؛ الإفلات قبلها يرجع الرسالة إلى مكانها دون إرسال شيء.
+الرد موجود أيضاً في ورقة الإجراءات، التي تُفتح بالضغط المطول ثم الضغط على **إجراءات رسالة أخرى**.
 
-**Swipe a message to the right** to reply to it — the composer opens with that message quoted.
-Swiping past the reply threshold arms the action; releasing before it springs back with nothing sent.
-Reply is also in the actions sheet, reached by touching & holding and then tapping **More message actions**.
+### فواصل الأيام
 
-### Day Separators
+الرسائل مجمّعة حسب اليوم. الفاصل فوق أول رسالة في كل يوم يقرأ **اليوم**
+أو **أمس** لأحدث يومين، وتاريخ اليوم نفسه للأيام الأقدم.
 
-Messages are grouped by day. The separator above the first message of each day reads **Today**
-or **Yesterday** for the two most recent days, and the date itself for older ones.
+### الانتقال إلى الأحدث
 
-### Jump to Latest
+التمرير إلى الخلف عبر المحادثة يظهر عنصر تحكم "الانتقال إلى الأحدث".
+عندما تصل رسائل بينما أنت مُرَّر للأعلى، يذكر اسم أحدث مرسل
+ويضيف عدداً للرسائل غير المقروءة الأخرى. هذا العدد رسائل، لا
+أشخاص: خمس رسائل غير مقروءة من شخص واحد تُقرأ كاسمه **+4**.
 
-Scrolling back through a conversation raises a jump-to-latest control. When messages arrive
-while you are scrolled up, it names the most recent sender and adds a count of the other unread
-messages. That count is messages, not people — five unread from one person reads as their name
-**+4**.
+### إجراءات الرسالة
 
-### Message Actions
+اضغط مطولاً أو اضغط مرتين على رسالة لفتح شريط التفاعل السريع، ثم اضغط **إجراءات
+رسالة أخرى** (أيقونة الزيادة على ذلك الشريط) لفتح ورقة الإجراءات. صف الإيموجي
+يمتد عبر أعلى الورقة — هنا تعيش التفاعلات. تحته يظهر **موقّعة · مُتحقق
+منها** على رسالة تحقق عقدتك من توقيعها مقابل مفتاح المرسل، و**تم إثبات التسليم**،
+أو **فشل دليل التسليم**، أو **دليل التسليم غير مُتحقَّق** عندما يحمل الإقرار
+لرسالتك دليل تسليم. ثم يأتي الطابع الزمني وحالة التسليم، ولرسالة مستقبلة،
+العقدة التي أعادت بثها إليك، مثل **أعاد بثها Ridge (0x5A)**. لا يظهر أي
+مُعيد للرسالة المسموعة مباشرة من مرسلها أو التي استلمتها عقدتك عبر MQTT. الرسالة
+التي عبرت جسر MQTT ثم وصلت إلى عقدتك عبر LoRa تُظهر آخر مُعيد عبر LoRa،
+إذا كانت عقدتك تشغّل برنامجاً ثابتاً 2.7.5 أو أحدث. بعد ذلك هذه الإجراءات:
 
-Touch & hold or double-tap a message to open the quick reaction bar, then tap **More message actions**
-(the overflow icon on that bar) to open the actions sheet. The emoji row runs across the top of the
-sheet — that is where reactions live. Beneath it, **Signed · verified** appears on a message whose
-signature your node checked against the sender's key, and **Delivery proven**, **Delivery proof
-failed**, or **Delivery proof unchecked** appears when the acknowledgment for your message carried
-a delivery proof. The message's timestamp and delivery status follow, and for a received message
-the node that relayed it to you, such as **Relayed by Ridge (0x5A)**. No relay shows for a message
-heard directly from its sender or one your node got over MQTT. A message that crossed an MQTT bridge
-and then reached your node over LoRa shows its last LoRa relay, if your node runs firmware 2.7.5 or
-later. Then these actions:
+- **رد** — اقتبس الرسالة في ردك
+- **نسخ** — انسخ نص الرسالة إلى الحافظة
+- **ترجمة** — ترجم الرسالة المستقبلة إلى لغة جهازك، وبدّل بين النص الأصلي والمترجم (إصدار Google Play فقط؛ يستخدم الترجمة على الجهاز). أول ترجمة إلى لغة تطلب تنزيل نموذج لغة مرة واحدة وتخبرك بحجمه، ثم تترجم بعد انتهاء التنزيل. إذا فشل التنزيل، أو كانت الرسالة بلغتك أصلاً، يقول التطبيق ذلك بدلاً من الترجمة
+- **تحديد** — ابدأ التحديد المتعدد، لتتصرف في عدة رسائل دفعة واحدة
+- **كتم الرسائل من هذا الجهاز على هذه القناة** — (للقنوات فقط، لا على رسائلك أنت) اختر مدة الكتم من القائمة. الرسائل ما زالت تُحفظ وتظهر؛ فقط الإشعارات والصوت متوقفة، وعلى تلك القناة وحدها. أيقونة مكبر صوت صغيرة تظهر بجانب اسم الجهاز المكتوم، ويتحول مدخل القائمة نفسه إلى **إلغاء كتم هذا الجهاز على هذه القناة**. الكتم يبقى بعد إعادة تشغيل التطبيق
+- **حذف** — أزل الرسالة من هذا الهاتف. يعمل على أي رسالة في المحادثة، سواء كانت رسالتك أم لا، ولا يزيلها من عقدة أو هاتف أي شخص آخر
 
-- **Reply** — quote the message in your response
-- **Copy** — copy the message text to the clipboard
-- **Translate** — translate a received message into your device language, and toggle between the original and translated text (Google Play build only; uses on-device translation). The first translation into a language asks to download a one-time language model and tells you its size, then translates once the download finishes. If the download fails, or the message is already in your language, the app says so instead of translating
-- **Select** — start multi-select, so you can act on several messages at once
-- **Delete** — remove the message from this phone. It works on any message in the conversation, yours or not, and does not remove it from anyone else's node or phone
+### أولوية الرسائل
 
-### Message Priority
+التطبيق يرسل كل رسالة تكتبها بالأولوية نفسها الافتراضية — لا توجد فئة
+طوارئ أو تنبيه تختارها، ولا شيء في التطبيق يرفع رسالة مباشرة فوق بث
+قناة. أي ترتيب أولوية بينهما يحدث في البرنامج الثابت، وليس هنا. (التطبيق
+يعلّم بعض حركة المرور الداخلية الخاصة به، مثل حزم الإدارة والتتبع،
+كموثوقة أو خلفية، لكن هذا ليس شيئاً تتحكم فيه من محرر الرسائل.)
 
-The app sends every message you compose at the same, default priority — there is no
-emergency or alert tier to choose, and nothing in the app raises a direct message above a
-channel broadcast. Any prioritizing between them happens in firmware, not here. (The app
-does mark some of its own internal traffic, such as admin and traceroute packets, as
-reliable or background, but that is not something you control from the message composer.)
+### حدود الرسائل
 
-### Message Limits
+- **الحد الأقصى للطول:** 200 بايت (حوالي 200 حرف للنص الإنجليزي ASCII)
+- سقف 200 بايت ينطبق على محرر التطبيق — حد حمولة الـ mesh نفسه هو 233 بايت، لذلك الرسائل من مرسلين آخرين (مثل وظائف التطبيق) قد تصل أطول قليلاً
+- **تحديد المعدل:** الـ mesh يفرض عدالة وقت البث؛ حجم الرسائل الكبير قد يُخنق
+- **التسليم:** الرسائل تُعاد محاولتها تلقائياً إذا لم يصل إقرار
 
-- **Maximum length:** 200 bytes (approximately 200 characters for ASCII text)
-- The 200-byte cap applies to the in-app composer — the mesh payload limit itself is 233 bytes, so messages from other senders (e.g., App Functions) may arrive slightly longer
-- **Rate limiting:** The mesh enforces airtime fairness; heavy message volume may be throttled
-- **Delivery:** Messages are retried automatically if no acknowledgment is received
+## أفضل الممارسات
 
-## Best Practices
+- استخدم القنوات لتنسيق المجموعات
+- استخدم الرسائل المباشرة للتواصل الخاص من شخص لشخص
+- اجعل الرسائل قصيرة — عرض نطاق الـ mesh محدود
+- اضبط التشفير للاتصالات الحساسة
 
-- Use channels for group coordination
-- Use direct messages for private person-to-person communication
-- Keep messages short — mesh bandwidth is limited
-- Configure encryption for sensitive communications
+## مواضيع ذات صلة
 
-## Related Topics
-
-- [Nodes](nodes) — tap a node to start a direct message
-- [Settings — Radio & User](settings-radio-user) — configure channel encryption and presets
-- [MQTT](mqtt) — bridge channel messages to the internet
-- [Channel configuration](https://meshtastic.org/docs/configuration/radio/channels) — detailed channel settings on meshtastic.org
+- [العقد](nodes) — اضغط عقدة لبدء رسالة مباشرة
+- [الإعدادات — الجهاز والمستخدم](settings-radio-user) — ضبط تشفير القنوات والإعدادات المسبقة
+- [MQTT](mqtt) — ربط رسائل القنوات بالإنترنت
+- [ضبط القنوات](https://meshtastic.org/docs/configuration/radio/channels) — إعدادات القنوات المفصلة على meshtastic.org

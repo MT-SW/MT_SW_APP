@@ -1,6 +1,6 @@
 ---
-title: Desktop App
-parent: User Guide
+title: تطبيق الحاسوب
+parent: دليل المستخدم
 nav_order: 14
 last_updated: 2026-12-22
 description: Install and use the MT_SW Desktop app on Linux, macOS, and Windows — connections, feature parity, and keyboard shortcuts.
@@ -12,124 +12,124 @@ aliases:
   - jvm
 ---
 
-# Desktop App
+# تطبيق الحاسوب
 
-This page covers installing the MT_SW desktop app, connecting a node, and how it differs from Android. The desktop app shares its core codebase with Android via Kotlin Multiplatform, so most features work identically across Linux, macOS, and Windows.
+هذه الصفحة تغطي تثبيت تطبيق MT_SW للحاسوب، وتوصيل عقدة، وكيف يختلف عن Android. تطبيق الحاسوب يشارك قاعدة الكود الأساسية مع Android عبر Kotlin Multiplatform، لذلك معظم الميزات تعمل بالطريقة نفسها على Linux وmacOS وWindows.
 
-## Installation
+## التثبيت
 
 ### Linux
 
-- Download the `.deb`, `.rpm`, or `.AppImage` package from the [releases page](https://github.com/meshtastic/Meshtastic-Android/releases). Each comes in an x86_64 and an arm64 (aarch64) build.
-- The `.deb` recommends the `fonts-noto-color-emoji` package. Emoji are drawn from the system's fonts, so on a minimal desktop without a color emoji font, such as Raspberry Pi OS, install it or emoji show as boxes. The `.rpm` and `.AppImage` carry no such recommendation.
-- The AppImage carries its own update information, so AppImageUpdate and other zsync-based updaters can update it in place to the latest production release.
-- Or install from Flathub: `flatpak install flathub org.meshtastic.MeshtasticDesktop`
-- Or build from source using `./kotlin run -m desktopApp`
+- نزّل حزمة `.deb` أو `.rpm` أو `.AppImage` من [صفحة الإصدارات](https://github.com/meshtastic/Meshtastic-Android/releases). كل واحدة تأتي بنسخة x86_64 ونسخة arm64 (aarch64).
+- حزمة `.deb` توصي بالحزمة `fonts-noto-color-emoji`. الإيموجي يُرسم من خطوط النظام، لذلك على سطح مكتب بسيط بدون خط إيموجي ملوّن، مثل Raspberry Pi OS، ثبّتها وإلا ستظهر الإيموجي مربعات. حزمتا `.rpm` و`.AppImage` لا تحملان هذه التوصية.
+- ملف AppImage يحمل معلومات تحديثه الخاصة، لذلك يستطيع AppImageUpdate وغيره من أدوات التحديث المبنية على zsync تحديثه في مكانه إلى أحدث إصدار إنتاج.
+- أو ثبّت من Flathub: `flatpak install flathub org.meshtastic.MeshtasticDesktop`
+- أو ابنِ من المصدر باستخدام `./kotlin run -m desktopApp`
 
 ### macOS
 
-- Download the `.dmg` package from the [releases page](https://github.com/meshtastic/Meshtastic-Android/releases). It is built for Apple silicon only.
-- Or build from source
+- نزّل حزمة `.dmg` من [صفحة الإصدارات](https://github.com/meshtastic/Meshtastic-Android/releases). مبنية لمعالجات Apple silicon فقط.
+- أو ابنِ من المصدر
 
 ### Windows
 
-- Download the `.msi` or `.exe` installer from the [releases page](https://github.com/meshtastic/Meshtastic-Android/releases). Both are x64 builds.
-- Or build from source
+- نزّل مثبّت `.msi` أو `.exe` من [صفحة الإصدارات](https://github.com/meshtastic/Meshtastic-Android/releases). كلاهما نسخة x64.
+- أو ابنِ من المصدر
 
-## Connecting your node
+## توصيل عقدتك
 
-All three transports live on the **Connect** tab, the same as on Android. Pick one with the transport selector. See [Connections](connections) for the full walkthrough.
+كل وسائل النقل الثلاث موجودة في تبويب **الاتصال**، كما في Android. اختر واحدة بمحدد النقل. انظر [الاتصالات](connections) للشرح الكامل.
 
-### USB Serial (Primary)
+### تسلسلي عبر USB (الأساسي)
 
-The most reliable connection method on desktop:
+طريقة الاتصال الأكثر موثوقية على الحاسوب:
 
-Connect your node by USB, select **USB** in the transport selector, and click the node's serial port in the list. The list refreshes on its own as ports appear and disappear.
+وصّل عقدتك عبر USB، واختر **USB** في محدد النقل، واضغط المنفذ التسلسلي للعقدة في القائمة. القائمة تتحدث وحدها عندما تظهر المنافذ وتختفي.
 
 ### TCP/IP
 
-For network-connected nodes, select **Network** in the transport selector, then either:
+للعقد المتصلة بالشبكة، اختر **الشبكة** في محدد النقل، ثم:
 
-1. Turn on **Scan for network devices** and click a node the scan finds, or
-2. Click **Add device manually…** and enter the node's IP address or hostname and port (default: `4403`).
+1. فعّل **البحث عن أجهزة الشبكة** واضغط عقدة يجدها البحث، أو
+2. اضغط **إضافة جهاز يدوياً…** وأدخل عنوان IP للعقدة أو اسم المضيف والمنفذ (الافتراضي: `4403`).
 
-### Bluetooth (BLE)
+### بلوتوث (BLE)
 
-Bluetooth Low Energy is supported on desktop via the [Kable](https://github.com/JuulLabs/kable) library:
+بلوتوث منخفض الطاقة مدعوم على الحاسوب عبر مكتبة [Kable](https://github.com/JuulLabs/kable):
 
-1. Ensure your system has a Bluetooth adapter, and select **Bluetooth** in the transport selector.
-2. Click **Scan for Bluetooth devices**, then select your node from the list.
+1. تأكد أن نظامك فيه محوّل بلوتوث، واختر **بلوتوث** في محدد النقل.
+2. اضغط **البحث عن أجهزة بلوتوث**، ثم اختر عقدتك من القائمة.
 
-## Feature Parity
+## تكافؤ الميزات
 
-| Feature                                               | Android | Desktop | Notes                                                                                                                                                                                                                                           |
-| ----------------------------------------------------- | ------- | ------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Messaging                                             | ✓       | ✓       | Full parity                                                                                                                                                                                                                                     |
-| Node List                                             | ✓       | ✓       | Full parity                                                                                                                                                                                                                                     |
-| الخريطة                                               | ✓       | ✓       | Interactive MapLibre map, with base map and overlay pickers and custom tile sources. Offline terrain (hillshade and contours) can be downloaded; offline base-map packs and local `.mbtiles` archives cannot |
-| Map layers (`.kml`/`.kmz`/GeoJSON) | ✓       | ✓       | Same layer store and sheet as Android; imported files draw on the desktop map                                                                                                                                                                   |
-| Site Planner                                          | ✓       | ✓       | Computes the coverage estimate in the app and adds it to the map as a layer, as on Android                                                                                                                                                      |
-| الإعدادات                                             | ✓       | ✓       | Full parity                                                                                                                                                                                                                                     |
-| Bluetooth (BLE)                    | ✓       | ✓       | Via Kable on desktop                                                                                                                                                                                                                            |
-| Firmware Update                                       | ✓       | ✓       | In-app USB, BLE, and Wi-Fi (ESP32) update work the same as Android. The USB maintenance flow — nRF52/RP2040 factory erase and bootloader upgrade — is Android-only                                           |
-| Notifications                                         | ✓       | ✓       | Native OS notifications                                                                                                                                                                                                                         |
-| Widgets                                               | ✓       | ✗       | Android-only                                                                                                                                                                                                                                    |
-| AI Assistant (Chirpy)              | ✓\*     | ✗       | Google flavor Android only                                                                                                                                                                                                                      |
-| App Functions (system AI)          | ✓†      | ✗       | Google flavor Android only                                                                                                                                                                                                                      |
+| الميزة | Android | الحاسوب | ملاحظات |
+|---------|---------|---------|-------|
+| المراسلة | ✓ | ✓ | تكافؤ كامل |
+| قائمة العقد | ✓ | ✓ | تكافؤ كامل |
+| الخريطة | ✓ | ✓ | خريطة MapLibre تفاعلية، مع منتقيات الخريطة الأساسية والطبقات ومصادر بلاطات مخصصة. يمكن تنزيل التضاريس دون اتصال (الظل الجبلي والكنتور)؛ حزم الخريطة الأساسية دون اتصال وأرشيفات `.mbtiles` المحلية لا يمكن |
+| طبقات الخريطة (`.kml`/`.kmz`/GeoJSON) | ✓ | ✓ | نفس مخزن الطبقات وورقتها كما في Android؛ الملفات المستوردة ترسم على خريطة الحاسوب |
+| مخطط الموقع | ✓ | ✓ | يحسب تقدير التغطية داخل التطبيق ويضيفه إلى الخريطة كطبقة، كما في Android |
+| الإعدادات | ✓ | ✓ | تكافؤ كامل |
+| بلوتوث (BLE) | ✓ | ✓ | عبر Kable على الحاسوب |
+| تحديث البرنامج الثابت | ✓ | ✓ | التحديث داخل التطبيق عبر USB وBLE وWi-Fi (ESP32) يعمل كما في Android. مسار صيانة USB — مسح المصنع للـ nRF52/RP2040 وترقية برنامج الإقلاع — خاص بـ Android فقط |
+| الإشعارات | ✓ | ✓ | إشعارات النظام الأصلية |
+| الأدوات المصغّرة | ✓ | ✗ | Android فقط |
+| مساعد الذكاء الاصطناعي (Chirpy) | ✓* | ✗ | Android بإصدار Google فقط |
+| وظائف التطبيق (الذكاء الاصطناعي للنظام) | ✓† | ✗ | Android بإصدار Google فقط |
 
-\*Chirpy AI requires Android 14+ on Google flavor builds with supported hardware.
+*Chirpy يحتاج Android 14 أو أحدث على إصدارات Google مع عتاد مدعوم.
 
-†App Functions exposes app actions to the Android system AI on Google flavor builds. See [App Functions](app-functions).
+†وظائف التطبيق تعرض إجراءات التطبيق لذكاء النظام على Android في إصدارات Google. انظر [وظائف التطبيق](app-functions).
 
-## UI Differences
+## اختلافات الواجهة
 
-The desktop app uses the same Compose Multiplatform UI with adaptations for larger screens and desktop interaction.
+تطبيق الحاسوب يستخدم واجهة Compose Multiplatform نفسها مع تكييفات للشاشات الأكبر وتفاعل الحاسوب.
 
-### Keyboard Shortcuts
+### اختصارات لوحة المفاتيح
 
-Shortcuts use **⌘** (Command) on macOS and **Ctrl** on Windows and Linux. (The Super / Windows key is not bound.)
+الاختصارات تستخدم **⌘** (Command) على macOS و**Ctrl** على Windows وLinux. (مفتاح Super / Windows غير مرتبط بشيء.)
 
-| Shortcut     | Action                 |
-| ------------ | ---------------------- |
-| **⌘/Ctrl+Q** | Quit the app           |
-| **⌘/Ctrl+,** | Open Settings          |
-| **⌘/Ctrl+1** | Switch to Messages tab |
-| **⌘/Ctrl+2** | Switch to Nodes tab    |
-| **⌘/Ctrl+3** | Switch to Map tab      |
-| **⌘/Ctrl+4** | Switch to Connect tab  |
-| **⌘/Ctrl+/** | Open About             |
+| الاختصار | الإجراء |
+|----------|--------|
+| **⌘/Ctrl+Q** | إغلاق التطبيق |
+| **⌘/Ctrl+,** | فتح الإعدادات |
+| **⌘/Ctrl+1** | التبديل إلى تبويب الرسائل |
+| **⌘/Ctrl+2** | التبديل إلى تبويب العقد |
+| **⌘/Ctrl+3** | التبديل إلى تبويب الخريطة |
+| **⌘/Ctrl+4** | التبديل إلى تبويب الاتصال |
+| **⌘/Ctrl+/** | فتح حول التطبيق |
 
-### Window & System Tray
+### النافذة وصينية النظام
 
-- **Window resizing** — responsive layout adapts to window dimensions
-- **System tray** — closing the window minimizes to the system tray for background mesh operation, provided the tray icon can be clicked to bring the window back. On Linux that needs a desktop environment with a StatusNotifierItem tray. Where there is no such tray, closing quits the app instead
-- **Tray menu** — right-click the tray icon for **Show MT_SW** or **Quit**. While a node is connected, the menu also shows its name, unread messages and battery level
-- **Unread count** — on macOS, the Dock icon shows how many messages are unread
-- **More windows** — **Window → Open Map in New Window** opens the map in a window of its own, and **Open in panel** at the top of a conversation or a node's details does the same for that screen
-- **Pinned boards** — **Window → Pin board** pins **Telemetry**, **Node Tracker** or **Trace Route** as a small window that stays on top of other apps. Buttons along its top turn **Always on top** off, step the opacity down to 40%, and close it
-- **Remembered layout** — windows and boards that are open when you quit come back where they were at the next start
-- **Sleep** — the computer stays awake during a firmware update, and during a mesh discovery scan that is set to keep the device awake, for as long as the scan screen stays open
-- **Mouse interaction** — hover states and standard desktop navigation
+- **تغيير حجم النافذة** — التخطيط المتجاوب يتكيف مع أبعاد النافذة
+- **صينية النظام** — إغلاق النافذة يصغّرها إلى صينية النظام لتشغيل الـ mesh في الخلفية، بشرط أن يمكن النقر على أيقونة الصينية لإعادة النافذة. على Linux يحتاج ذلك إلى بيئة سطح مكتب فيها صينية StatusNotifierItem. حيث لا توجد صينية كهذه، يؤدي الإغلاق إلى إنهاء التطبيق
+- **قائمة الصينية** — انقر بزر الفأرة الأيمن على أيقونة الصينية لـ **إظهار MT_SW** أو **إنهاء**. بينما عقدة متصلة، تعرض القائمة أيضاً اسمها والرسائل غير المقروءة ومستوى البطارية
+- **عدد غير المقروء** — على macOS، أيقونة Dock تُظهر عدد الرسائل غير المقروءة
+- **نوافذ إضافية** — **النافذة ← فتح الخريطة في نافذة جديدة** يفتح الخريطة في نافذة مستقلة، و**فتح في لوحة** في أعلى محادثة أو تفاصيل عقدة يفعل الشيء نفسه لتلك الشاشة
+- **اللوحات المثبتة** — **النافذة ← تثبيت اللوحة** يثبّت **القياس عن بُعد** أو **متتبع العقد** أو **تتبع المسار** كنافذة صغيرة تبقى فوق التطبيقات الأخرى. الأزرار في أعلاها تُوقف **دائماً في المقدمة**، وتخفض الشفافية إلى 40%، وتغلقها
+- **تخطيط محفوظ** — النوافذ واللوحات المفتوحة عند الإغلاق تعود إلى أماكنها عند البدء التالي
+- **النوم** — الحاسوب يبقى مستيقظاً أثناء تحديث البرنامج الثابت، وأثناء فحص اكتشاف الـ mesh المضبوط على إبقاء الجهاز مستيقظاً، طالما شاشة الفحص مفتوحة
+- **التفاعل بالفأرة** — حالات التمرير فوق العناصر والتنقل القياسي لسطح المكتب
 
-### Notification Preferences
+### تفضيلات الإشعارات
 
-The desktop app provides in-app toggles for controlling which notifications are shown. Find them in the **App Notifications** section of the Settings screen: **Direct message notifications**, **New node notifications**, **Low battery notifications**, **Reaction notifications**, and **Waypoint notifications**.
+تطبيق الحاسوب يوفر مفاتيح داخل التطبيق للتحكم في الإشعارات التي تظهر. تجدها في قسم **إشعارات التطبيق** في شاشة الإعدادات: **إشعارات الرسائل المباشرة**، و**إشعارات العقد الجديدة**، و**إشعارات البطارية المنخفضة**، و**إشعارات التفاعلات**، و**إشعارات نقاط الطريق**، و**مراقب العقدة (عقدة صامتة)**، و**إشعارات الإنذار** (الرسائل بالجرس)، و**تنبيهات من الجهاز** و**إشعارات التحديث**.
 
-## Built-in Documentation Browser
+## متصفح التوثيق المدمج
 
-The desktop app includes a built-in documentation browser for quick access to help content without leaving the app.
+تطبيق الحاسوب يتضمن متصفح توثيق مدمجاً للوصول السريع إلى محتوى المساعدة دون مغادرة التطبيق.
 
-![Docs browser with table of contents](../../assets/screenshots/docs-browser_toc.png)
+![متصفح التوثيق مع جدول المحتويات](../../assets/screenshots/docs-browser_toc.png)
 
-The browser searches page titles and keywords across all documentation:
+المتصفح يبحث في عناوين الصفحات والكلمات المفتاحية في كل التوثيق:
 
-![Searching the docs browser](../../assets/screenshots/docs-browser_search.png)
+![البحث في متصفح التوثيق](../../assets/screenshots/docs-browser_search.png)
 
-Individual doc pages render with full formatting:
+صفحات التوثيق الفردية تُعرض بتنسيق كامل:
 
-![A documentation page](../../assets/screenshots/docs-browser_page.png)
+![صفحة توثيق](../../assets/screenshots/docs-browser_page.png)
 
-## Building from Source
+## البناء من المصدر
 
 ```shell
 git clone https://github.com/meshtastic/Meshtastic-Android.git
@@ -137,25 +137,24 @@ cd Meshtastic-Android
 ./kotlin run -m desktopApp
 ```
 
-Requirements:
+المتطلبات:
+- لا شيء يُثبَّت لأجل JDK: غلاف `./kotlin` ينزّل Kotlin Toolchain ويجهّز JDK الخاص به
+- لا حاجة إلى Android SDK للبناءات الخاصة بالحاسوب فقط
 
-- Nothing to install for the JDK: the `./kotlin` wrapper downloads the Kotlin Toolchain and provisions its own JDK
-- No Android SDK required for desktop-only builds
+## القيود المعروفة
 
-## Known Limitations
+- تنزيلات الخريطة الأساسية دون اتصال وأرشيفات `.mbtiles` المحلية غير متاحة على الحاسوب. التضاريس دون اتصال متاحة — انظر [الخريطة ونقاط الطريق](map-and-waypoints).
+- استيراد طبقات `.kml`/`.kmz`/GeoJSON يعمل — انظر
+  [الخريطة ونقاط الطريق](map-and-waypoints#map-layers). مصادر البلاطات الشبكية المخصصة تعمل أيضاً — انظر
+  [الخريطة ونقاط الطريق](map-and-waypoints#adding-your-own-tile-source)
+- مسار صيانة USB — مسح المصنع للـ nRF52/RP2040 وترقية برنامج الإقلاع — خاص بـ Android، 
+  وتطبيق الحاسوب لا يقدمه. استخدم [أداة الكتابة عبر الويب](https://flasher.meshtastic.org) بدلاً من ذلك
+- بعض الميزات الخاصة بـ Android (الأدوات المصغّرة، قنوات إشعارات معينة) غير متاحة
+- الأداء قد يختلف على عتاد ضعيف يشغّل Compose Desktop. قد يستخدم التطبيق حتى 90% من ذاكرة الجهاز RAM لكومة الذاكرة (يحتاج نموذج المساعد والخرائط مساحة)؛ وJVM يأخذ فقط ما يستخدمه فعلاً
+- ربط BLE الدائم غير مدعوم على الحاسوب (الإقران يعمل بدون ربط)
 
-- Offline base-map downloads and local `.mbtiles` archives are not available on desktop. Offline terrain is — see [Map & Waypoints](map-and-waypoints).
-- `.kml`/`.kmz`/GeoJSON layer import works — see
-  [Map & Waypoints](map-and-waypoints#map-layers). Custom network tile sources work
-  too — see [Map & Waypoints](map-and-waypoints#adding-your-own-tile-source)
-- The USB maintenance flow — nRF52/RP2040 factory erase and bootloader upgrade — is Android-only, and the
-  desktop app does not offer it. Use the [Web Flasher](https://flasher.meshtastic.org) instead
-- Some Android-specific features (widgets, specific notification channels) are unavailable
-- Performance may vary on low-spec hardware running Compose Desktop. The JVM sizes the heap itself, at most a quarter of the machine's RAM, so a small board gets a small heap and a large mesh slows it down
-- BLE bonding is not supported on desktop (pairing works without bonding)
+## مواضيع ذات صلة
 
-## Related Topics
-
-- [Connections](connections) — connection methods overview
-- [Firmware Updates](firmware) — in-app USB, BLE, and Wi-Fi update all work the same as on Android
-- [Map & Waypoints](map-and-waypoints) — base maps, layers, custom tile sources, and what the desktop map does not do
+- [الاتصالات](connections) — نظرة عامة على طرق الاتصال
+- [تحديثات البرنامج الثابت](firmware) — التحديث داخل التطبيق عبر USB وBLE وWi-Fi يعمل كله كما في Android
+- [الخريطة ونقاط الطريق](map-and-waypoints) — الخرائط الأساسية والطبقات ومصادر البلاطات المخصصة وما لا تفعله خريطة الحاسوب

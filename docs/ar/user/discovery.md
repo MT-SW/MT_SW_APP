@@ -1,8 +1,8 @@
 ---
-title: Local Mesh Discovery
-parent: User Guide
+title: اكتشاف mesh المحلية
+parent: دليل المستخدم
 nav_order: 12
-last_updated: 2026-12-03
+last_updated: 2026-11-20
 description: Explore your mesh network — the Local Mesh Discovery scanner, traceroute paths, neighbor maps, and node discovery tools.
 aliases:
   - discovery
@@ -14,125 +14,125 @@ aliases:
   - neighbor-info
 ---
 
-# Local Mesh Discovery
+# اكتشاف mesh المحلية
 
-Discovery tools help you understand **how** your mesh network is connected — which nodes can hear each other, what paths messages take, and where bottlenecks or weak links exist.
+تساعدك أدوات الاكتشاف على فهم **كيفية** اتصال شبكة mesh الخاصة بك — أي العقد تسمع بعضها، وما المسارات التي تسلكها الرسائل، وأين توجد الاختناقات أو الوصلات الضعيفة.
 
-The app offers two complementary approaches:
+يقدم التطبيق نهجين متكاملين:
 
-- **Local Mesh Discovery (Scanner)** — an automated mode that cycles your connected node through different LoRa presets, listens on each, and ranks which preset performs best at your location.
-- **Manual exploration** — traceroute, Neighbor Info, and the node list, which you can use at any time to investigate specific paths and topology.
+- **اكتشاف mesh المحلية (الماسح)** — وضع آلي يدير الـ node المتصل عبر إعدادات LoRa المسبقة المختلفة، ويستمع على كل منها، ويرتّب أي إعداد مسبق يعمل بأفضل شكل في موقعك.
+- **الاستكشاف اليدوي** — تتبع المسار، ومعلومات الجيران، وقائمة العقد، وتستخدمها في أي وقت للتحقيق في مسارات محددة وفي الطوبولوجيا.
 
-## Local Mesh Discovery (Scanner)
+## اكتشاف mesh المحلية (الماسح)
 
-Local Mesh Discovery is a dedicated scanning mode that helps you find the best LoRa modem preset for your location and see which nodes are active on each preset. It cycles your connected node through one or more presets you choose, dwells on each one — listens for a set time — to collect packets, then analyzes and ranks the results.
+اكتشاف mesh المحلية وضع مسح مخصص يساعدك على إيجاد أفضل إعداد مسبق للموديم في LoRa لموقعك، ورؤية العقد النشطة على كل إعداد مسبق. يدير الـ node المتصل عبر إعداد مسبق واحد أو أكثر تختارها، ويبقى على كل واحد منها — يستمع لوقت محدد — لجمع الحزم، ثم يحلل النتائج ويرتبها.
 
-Connect your node, then open **Settings → Advanced → Local Mesh Discovery**. On Android the **Advanced** section appears only for a locally connected node, never over remote admin, and stays grayed out until the app has finished reading the node's configuration. On a managed device its entries are disabled, except **Debug Panel**, which reads app-local logs and stays available. On desktop, Local Mesh Discovery has its own entry on the Settings screen, with no such gate.
+وصّل الـ node، ثم افتح **الإعدادات ← متقدم ← اكتشاف mesh المحلية**. على Android يظهر قسم **متقدم** فقط للـ node المتصل محلياً، وليس عبر الإدارة عن بُعد، ويبقى معطلاً حتى ينتهي التطبيق من قراءة إعدادات الـ node. على جهاز مُدار تكون مدخلاته معطلة، ما عدا **لوحة التصحيح**، التي تقرأ سجلات التطبيق المحلية وتبقى متاحة. على الحاسوب، لاكتشاف mesh المحلية مدخله الخاص في شاشة الإعدادات دون هذا الشرط.
 
-Discovery changes your node's LoRa settings while it scans, then restores your original configuration when it finishes.
+يغيّر الاكتشاف إعدادات LoRa لجهازك أثناء المسح، ثم يستعيد إعدادك الأصلي عند الانتهاء.
 
-Each preset is scanned on the public mesh: the default frequency slot for that preset, decoded with the default public channel. If your node uses a custom frequency slot, the scan uses the default slot and puts your slot back when it finishes. If your primary channel has a custom name or key, the scan switches it to the default public channel before the first preset change and restores your channel when the scan ends, whether it completes, you stop it, or it fails. Channel changes don't reboot the node, so this happens at once at the start and end of the scan.
+يُمسح كل إعداد مسبق على mesh العامة: فتحة التردد الافتراضية لذلك الإعداد المسبق، مع فك الترميز بالقناة العامة الافتراضية. إذا كان الـ node يستخدم فتحة تردد مخصصة، يستخدم المسح الفتحة الافتراضية ويعيد فتحتك عند الانتهاء. إذا كانت قناتك الأساسية تحمل اسماً أو مفتاحاً مخصصاً، يحوّلها المسح إلى القناة العامة الافتراضية قبل أول تغيير للإعداد المسبق، ويعيد قناتك عند انتهاء المسح، سواء اكتمل أو أوقفته أو فشل. تغييرات القناة لا تعيد تشغيل الـ node، لذلك يحدث هذا فوراً عند بداية المسح ونهايته.
 
-### Setting up a scan
+### إعداد المسح
 
-Before starting, configure these controls:
+قبل البدء، اضبط عناصر التحكم هذه:
 
-| Control               | الوصف                                                                                                                                                                                                                                                    |
-| --------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **LoRa Presets**      | Select one or more presets to scan. Discovery dwells on each selected preset in turn.                                                                                                                                    |
-| **Dwell Time**        | Time to listen on each preset. Choose from 1, 5, 15, 30, 45, 60, 90, 120, or 180 minutes. Longer dwell times collect more packets and give a clearer picture, but take longer.                           |
-| **Keep screen awake** | Keeps the display on for the scan. The scan itself holds a CPU wake lock for its whole run and posts a **Scanning LoRa presets…** notification, so it keeps collecting with the screen off or the app in the background. |
+| عنصر التحكم | الوصف |
+|---------|-------------|
+| **إعدادات LoRa المسبقة** | اختر إعداداً مسبقاً واحداً أو أكثر للمسح. يبقى الاكتشاف على كل إعداد مسبق محدد بالتتابع. |
+| **مدة الاستماع** | الوقت الذي يُستمع فيه على كل إعداد مسبق. اختر من 1 أو 5 أو 15 أو 30 أو 45 أو 60 أو 90 أو 120 أو 180 دقيقة. مدد الاستماع الأطول تجمع حزماً أكثر وتعطي صورة أوضح، لكنها تستغرق وقتاً أطول. |
+| **إبقاء الشاشة مستيقظة** | يبقي الشاشة مضاءة أثناء المسح. المسح نفسه يمسك قفل استيقاظ للمعالج طوال فترة تشغيله، ويعرض إشعار **جارٍ مسح الإعدادات المسبقة لـ LoRa…**، فيواصل جمع البيانات مع إطفاء الشاشة أو التطبيق في الخلفية. |
 
-The **Start Scan** button stays disabled — with an explanation of why — until the scan can run. Common reasons it's disabled:
+يبقى زر **بدء المسح** معطلاً — مع شرح السبب — حتى يصبح المسح ممكناً. الأسباب الشائعة للتعطيل:
 
-- The node is **not connected**.
-- **No presets** have been selected to scan.
-- The selected preset uses **2.4 GHz**, which your hardware doesn't support.
+- الـ node **غير متصل**.
+- **لم تُختر أي إعدادات مسبقة** للمسح.
+- الإعداد المسبق المختار يستخدم **2.4 GHz**، وعتادك لا يدعمه.
 
-### Live progress
+### التقدم المباشر
 
-While a scan runs, Discovery shows its current stage:
+أثناء تشغيل المسح، يعرض الاكتشاف مرحلته الحالية:
 
-| Stage                                                                  | What's happening                                                                                                                                                                                                                  |
-| ---------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Preparing scan**                                                     | Saving your current LoRa configuration and primary channel and getting ready to scan.                                                                                                                             |
-| **Shifting to \<preset\>**                  | Switching the node to the next preset to test.                                                                                                                                                                    |
-| **Reconnecting on \<preset\>**              | Re-establishing the connection after the preset change.                                                                                                                                                           |
-| **Dwelling on \<preset\>**                  | Listening on the current preset to collect packets, with a countdown to the next step.                                                                                                                            |
-| **Analyzing results**                                                  | Processing the collected packets and ranking the presets.                                                                                                                                                         |
-| **Restoring home preset**                                              | Putting your original LoRa configuration back.                                                                                                                                                                    |
-| **Cancelling scan**                                                    | You tapped **Stop Scan**; partial results are saved before the original preset is restored.                                                                                                                       |
-| **Scan failed: \<reason\>** | The scan could not continue — most often the node didn't come back within a minute of a preset change. The results collected so far are saved, and the original preset is restored automatically. |
+| المرحلة | ما الذي يحدث |
+|-------|------------------|
+| **تحضير المسح** | حفظ إعداد LoRa الحالي وقناتك الأساسية، والاستعداد للمسح. |
+| **الانتقال إلى \<preset\>** | تحويل الـ node إلى الإعداد المسبق التالي للاختبار. |
+| **إعادة الاتصال على \<preset\>** | إعادة إنشاء الاتصال بعد تغيير الإعداد المسبق. |
+| **الاستماع على \<preset\>** | الاستماع على الإعداد المسبق الحالي لجمع الحزم، مع عداد تنازلي للخطوة التالية. |
+| **تحليل النتائج** | معالجة الحزم المجمّعة وترتيب الإعدادات المسبقة. |
+| **استعادة الإعداد المسبق الأصلي** | إعادة إعداد LoRa الأصلي لجهازك. |
+| **إلغاء المسح** | ضغطت **إيقاف المسح**؛ تُحفظ النتائج الجزئية قبل استعادة الإعداد المسبق الأصلي. |
+| **فشل المسح: \<reason\>** | لم يتمكن المسح من المتابعة — غالباً لأن الـ node لم يعد خلال دقيقة من تغيير الإعداد المسبق. تُحفظ النتائج المجمّعة حتى الآن، ويُستعاد الإعداد المسبق الأصلي تلقائياً. |
 
-![Dwell countdown showing time remaining on the current preset](../../assets/screenshots/discovery_dwell_progress.png)
+![عداد تنازلي للاستماع يُظهر الوقت المتبقي على الإعداد المسبق الحالي](../../assets/screenshots/discovery_dwell_progress.png)
 
-If a scan is interrupted — the app is closed, or the node goes away — the app restores your original preset and primary channel the next time it reconnects to that node, and tells you it has done so. Reconnect the same node to let that happen; until you do, the node stays on whichever preset and channel the scan left it on.
+إذا قوطع المسح — أُغلق التطبيق أو غاب الـ node — يستعيد التطبيق إعدادك المسبق الأصلي وقناتك الأساسية في المرة التالية التي يعيد فيها الاتصال بذلك الـ node، ويخبرك بأنه فعل ذلك. أعد توصيل الـ node نفسه ليحدث ذلك؛ وحتى تفعل، يبقى الـ node على الإعداد المسبق والقناة اللذين تركهما عليهما المسح.
 
-### Reading the results
+### قراءة النتائج
 
-When the scan completes, Discovery presents a per-preset result card for each preset it tested, plus an overall summary.
+عند اكتمال المسح، يعرض الاكتشاف بطاقة نتيجة لكل إعداد مسبق اختُبر، بالإضافة إلى ملخص شامل.
 
-![Per-preset result card with ranking and collected metrics](../../assets/screenshots/discovery_preset_result.png)
+![بطاقة نتيجة لكل إعداد مسبق مع الترتيب والمقاييس المجمّعة](../../assets/screenshots/discovery_preset_result.png)
 
-Metrics include:
+تتضمن المقاييس:
 
-| Metric                                   | What it tells you                                                                              |
-| ---------------------------------------- | ---------------------------------------------------------------------------------------------- |
-| RF health                                | Overall quality of the radio environment on that preset.                       |
-| Channel utilization                      | How busy the airwaves were during the dwell.                                   |
-| Airtime                                  | Transmission time observed.                                                    |
-| Direct vs. relayed nodes | How many mesh nodes were heard directly versus via a relay.                    |
-| Bad / duplicate packets                  | Counts of corrupt and repeated packets, indicating congestion or interference. |
+| المقياس | ماذا يخبرك |
+|--------|-------------------|
+| صحة RF | الجودة الإجمالية لبيئة الراديو على ذلك الإعداد المسبق. |
+| استخدام القناة | مدى انشغال الموجات الهوائية أثناء الاستماع. |
+| وقت البث | وقت الإرسال المُلاحَظ. |
+| عقد مباشرة مقابل مُرحَّلة | كم عدد عقد mesh سُمعت مباشرة مقابل عبر مُرحِّل. |
+| الحزم التالفة / المكررة | عدد الحزم التالفة والمتكررة، وهو مؤشر على الازدحام أو التداخل. |
 
-Additional features available from the results:
+ميزات إضافية متاحة من النتائج:
 
-- **Scan History** — saved sessions you can revisit; view or delete past scans.
-- **Discovery Map** — a map of the nodes found during the scan.
-- **Report export** — export a report as a PDF on Android, or as text on other platforms.
+- **سجل المسح** — جلسات محفوظة يمكنك إعادة زيارتها؛ اعرض عمليات المسح السابقة أو احذفها.
+- **خريطة الاكتشاف** — خريطة للعقد التي وُجدت أثناء المسح.
+- **تصدير التقرير** — صدّر تقريراً كملف PDF على Android، أو كنص على المنصات الأخرى.
 
-On **Google Play** builds, Discovery can generate an on-device AI summary (Gemini Nano) of your results. FOSS builds always use the algorithmic summary, because that flavor leaves out the proprietary ML Kit dependency, so every build gives a readable interpretation of the scan.
+في نسخ **Google Play**، يستطيع الاكتشاف توليد ملخص ذكاء اصطناعي على الجهاز (Gemini Nano) لنتائجك. نسخ FOSS تستخدم دائماً الملخص الخوارزمي، لأن هذه النسخة تستبعد اعتمادية ML Kit المملوكة، لذلك تقدم كل نسخة تفسيراً قابلاً للقراءة للمسح.
 
-## Mesh Beacon
+## منارة Mesh
 
-Mesh Beacon lets nodes invite others to join their mesh. A beaconing node periodically broadcasts an invitation — optionally advertising a channel, region, and modem preset — that nearby nodes can hear even before they share a configuration.
+تتيح منارة Mesh للعقد دعوة الآخرين للانضمام إلى mesh الخاصة بها. تبث العقدة المنارة دعوة دورياً — تعلن اختيارياً عن قناة ومنطقة وإعداد مسبق للموديم — يستطيع العقد القريبة سماعها حتى قبل أن تشارك الإعداد.
 
-Configure it under **Settings → Module configuration → Mesh Beacon**. The entry appears only on nodes running firmware 2.8.0 or newer. A read-only **Region** row at the top of the screen shows the region the beacon advertises: that region, and the preset, are always the ones the node itself uses, so a beacon can't invite anyone onto settings your node isn't running.
+اضبطها تحت **الإعدادات ← ضبط الوحدات ← منارة Mesh**. يظهر المدخل فقط على العقد التي تشغّل البرنامج الثابت 2.8.0 أو أحدث. صف **المنطقة** للقراءة فقط في أعلى الشاشة يعرض المنطقة التي تعلن عنها المنارة: تلك المنطقة، والإعداد المسبق، هما دائماً ما يستخدمه الـ node نفسه، لذلك لا يمكن لمنارة أن تدعو أحداً إلى إعدادات لا يشغّلها الـ node.
 
-- **Listen for beacons** — receive invitations broadcast by other nodes.
-- **Broadcast a beacon** — periodically advertise this mesh to nearby nodes, with an optional **Message** of up to 60 bytes, a **Broadcast interval** picked from fixed intervals between 1 hour and 72 hours, and an **Offered channel** chosen from your node's own channels. The offered channel is required, and defaults to your primary channel. Over remote admin the picker offers the primary channel only.
-- **Broadcast targets** — where the beacon actually transmits. The list always holds at least one row: the first is the beacon's own transmission, not an extra. Each row picks a **Channel** and a **Transmit preset**. **Add target** appends a row, and **Remove target** deletes one — removing the last row replaces it with a fresh default rather than emptying the list.
+- **الاستماع للمنارات** — استقبال الدعوات التي تبثها العقد الأخرى.
+- **بث منارة** — الإعلان دورياً عن هذه الـ mesh للعقد القريبة، مع **رسالة** اختيارية تصل إلى 60 بايت، و**فترة البث** تُختار من فترات ثابتة بين ساعة و72 ساعة، و**القناة المعروضة** تُختار من قنوات الـ node نفسه. القناة المعروضة مطلوبة، وافتراضياً هي قناتك الأساسية. عبر الإدارة عن بُعد يعرض المنتقي القناة الأساسية فقط.
+- **أهداف البث** — المكان الذي تبث فيه المنارة فعلياً. القائمة تحمل صفاً واحداً على الأقل دائماً: الأول هو بث المنارة نفسه، وليس إضافة. كل صف يختار **القناة** و**إعداد البث المسبق**. **إضافة هدف** يضيف صفاً، و**إزالة الهدف** يحذف صفاً — إزالة الصف الأخير تستبدله بصف افتراضي جديد بدلاً من إفراغ القائمة.
 
-Two conditions block beacon setup:
+هناك شرطان يمنعان إعداد المنارة:
 
-- **The node has no region set.** The screen shows nothing but _Set your radio's region before setting up a beacon._ Set the region on **Settings → LoRa** first.
-- **The node uses custom LoRa settings.** A beacon advertises a modem preset for others to join, so a node with **Use Preset** turned off has no standard preset to offer. In that state **Broadcast a beacon** can be turned off but not on, and the broadcast settings are read-only. Listening for beacons is unaffected.
+- **الـ node لا يملك منطقة مضبوطة.** الشاشة لا تعرض إلا *اضبط منطقة جهازك قبل إعداد منارة.* اضبط المنطقة في **الإعدادات ← LoRa** أولاً.
+- **الـ node يستخدم إعدادات LoRa مخصصة.** المنارة تعلن إعداداً مسبقاً للموديم ليشارك الآخرون فيه، لذلك لا يملك الـ node الذي أُطفئ فيه **استخدام الإعداد المسبق** إعداداً قياسياً يعرضه. في تلك الحالة يمكن إطفاء **بث منارة** لكن لا يمكن تشغيله، وإعدادات البث للقراءة فقط. الاستماع للمنارات لا يتأثر.
 
-Received invitations appear as **Mesh invitations** cards on the Discovery screen. Each card shows the sender's message plus the offered channel, region, preset, and signal quality, with these actions:
+تظهر الدعوات المستلمة كبطاقات **دعوات Mesh** على شاشة الاكتشاف. كل بطاقة تعرض رسالة المرسل بالإضافة إلى القناة المعروضة والمنطقة والإعداد المسبق وجودة الإشارة، مع هذه الإجراءات:
 
-- **Join** — switch to the offered channel and preset (retunes the node and reboots). When the offer matches your current frequency slot, an **Add channel** action adds it without a reboot.
-- **Discover** — seed a Discovery scan with the offered preset so you can survey that mesh before joining (shown only when the beacon offers a preset).
-- **Dismiss** — ignore the invitation.
+- **انضم** — التحويل إلى القناة والإعداد المسبق المعروضين (يعيد ضبط تردد الـ node ويعيد تشغيله). عندما تطابق الدعوة فتحة التردد الحالية لك، يضيف إجراء **إضافة قناة** القناة دون إعادة تشغيل.
+- **اكتشف** — تزويد مسح الاكتشاف بالإعداد المسبق المعروض حتى تتمكن من مسح تلك الـ mesh قبل الانضمام إليها (يظهر فقط عندما تعرض المنارة إعداداً مسبقاً).
+- **تجاهل** — تجاهل الدعوة.
 
-Channels advertised by beacons also show up in the scan setup as **Beacon channels** — select one to include it as a scan target.
+القنوات التي تعلنها المنارات تظهر أيضاً في إعداد المسح تحت **قنوات المنارة** — اختر واحدة لتضمينها كهدف للمسح.
 
-An invitation to a mesh your node is already on is suppressed: no card, no notification, and no **Beacon channels** entry. A channel counts as one you already have only when both its name and its key match a channel on your node — the same name with a different key is a different mesh, so that invitation still reaches you.
+الدعوة إلى mesh يكون الـ node فيها بالفعل مكتومة: لا بطاقة، ولا إشعار، ولا مدخل في **قنوات المنارة**. القناة تُعد قناة تملكها فقط عندما يتطابق اسمها ومفتاحها معاً مع قناة على الـ node — الاسم نفسه بمفتاح مختلف يعني mesh مختلفة، لذلك تصلك تلك الدعوة.
 
-## Manual exploration
+## الاستكشاف اليدوي
 
-The following tools are available at any time from the node list and node detail screens. Use them to investigate specific paths and build a topology picture, alongside or instead of a full scan.
+الأدوات التالية متاحة في أي وقت من شاشتي قائمة العقد وتفاصيل node. استخدمها للتحقيق في مسارات محددة وبناء صورة للطوبولوجيا، بجانب المسح الكامل أو بدلاً منه.
 
-### Traceroute
+### تتبع المسار
 
-Traceroute reveals the exact path a message takes from your node to any other node on the mesh, which makes it the first tool to reach for when debugging connectivity problems.
+يكشف تتبع المسار المسار الدقيق الذي تسلكه رسالة من الـ node الخاص بك إلى أي node آخر على mesh، مما يجعله الأداة الأولى التي تلجأ إليها عند تشخيص مشاكل الاتصال.
 
-#### Running a Traceroute
+#### تشغيل تتبع المسار
 
-1. Navigate to **Nodes** and tap the node you want to trace.
-2. On the node detail screen, find **Traceroute** in the **Telemetry** section and tap its request button. Once a result arrives, a second button on the same row opens the traceroute log, where each hop is listed with its signal quality.
+1. انتقل إلى **العقد** واضغط على الـ node الذي تريد تتبعه.
+2. في شاشة تفاصيل الـ node، اعثر على **تتبع المسار** في قسم **القياسات عن بُعد** واضغط على زر الطلب الخاص به. بعد وصول نتيجة، يفتح زر ثانٍ في الصف نفسه سجل تتبع المسار، حيث يُدرج كل قفزة مع جودة إشارتها.
 
-#### Reading the results
+#### قراءة النتائج
 
-A traceroute result looks like this:
+تبدو نتيجة تتبع المسار هكذا:
 
 ```text
 Route traced toward destination:
@@ -144,79 +144,79 @@ Route traced toward destination:
 ■ Target Node (TGT1)
 ```
 
-Each `⇊` line between two nodes is one relay hop, and the SNR on that line is the quality of that segment alone. The app colors it against your radio's demodulation floor (its preset's, or its spreading factor's on custom LoRa settings), not a fixed number: green above the floor, yellow within 5.5 dB below it, orange within 7.5 dB, and red beyond that. The floor is −7.5 dB on Short Fast and improves 2.5 dB per spreading-factor step, so it is −17.5 dB on Long Fast — the same SNR reads differently on different presets. See [Signal Meter](signal-meter). A request that also gets a reply adds a second block under **Route traced back to us:**.
+كل سطر `⇊` بين عقدتين هو قفزة مُرحِّل واحدة، وSNR على ذلك السطر هو جودة ذلك المقطع وحده. يلوّنه التطبيق بالنسبة إلى حد فك التعديل للإعداد المسبق المستخدم، لا برقم ثابت: أخضر فوق الحد، وأصفر ضمن 5.5 dB تحته، وبرتقالي ضمن 7.5 dB، وأحمر بعد ذلك. الحد هو −7.5 dB على Short Fast ويتحسن بمقدار 2.5 dB عن كل خطوة لعامل الانتشار، لذلك يصبح −17.5 dB على Long Fast — الـ SNR نفسه يُقرأ بشكل مختلف على إعدادات مسبقة مختلفة. راجع [مقياس الإشارة](signal-meter). الطلب الذي يتلقى رداً أيضاً يضيف كتلة ثانية تحت **تم تتبع المسار عائداً إلينا:**.
 
-| What to look for                                            | What it means                                                  |
-| ----------------------------------------------------------- | -------------------------------------------------------------- |
-| All hops show Good SNR (green)           | Healthy path — messages flow reliably                          |
-| One hop shows a poor SNR (orange or red) | Weak link — this relay segment is fragile                      |
-| Many hops (4+)                           | Long path — consider repositioning a node to shorten it        |
-| Different path on retry                                     | Mesh is adapting — multiple routes exist, a sign of redundancy |
+| ما يجب البحث عنه | ماذا يعني |
+|------------------|---------------|
+| كل القفزات تُظهر SNR جيداً (أخضر) | مسار سليم — الرسائل تتدفق بموثوقية |
+| قفزة واحدة تُظهر SNR ضعيفاً (برتقالي أو أحمر) | وصلة ضعيفة — هذا المقطع المُرحِّل هش |
+| قفزات كثيرة (4 فأكثر) | مسار طويل — فكّر في إعادة تموضع عقدة لتقصيره |
+| مسار مختلف عند إعادة المحاولة | الـ mesh تتكيف — توجد مسارات متعددة، وهذا دليل على التكرار |
 
-Run traceroute several times over a few minutes, waiting out the 30-second cooldown between requests. If the path changes, your mesh has redundant routes, a sign of a well-connected network. A relay that didn't record itself in the route shows as **Unknown hop**.
+شغّل تتبع المسار عدة مرات خلال بضع دقائق، مع انتظار فترة التبريد البالغة 10 ثوانٍ بين الطلبات. إذا تغيّر المسار، فلديك مسارات احتياطية في mesh، وهذا دليل على شبكة جيدة الترابط. المُرحِّل الذي لم يسجّل نفسه في المسار يظهر كـ **قفزة غير معروفة**.
 
-#### Troubleshooting with Traceroute
+#### استكشاف الأخطاء بتتبع المسار
 
-- **No Response** — The traceroute got nothing back. The target node may be offline, out of range, or on a different channel. Check that both nodes share at least one channel with the same encryption key.
-- **Rate limited** — Your node refused the request because it sends one traceroute every 30 seconds. The ring on the traceroute button counts down until the next one is allowed.
-- **Traceroute times out** — The path may be too long (exceeds hop limit) or a relay node is congested. Try increasing the hop limit in **Settings → LoRa**.
-- **Cannot show traceroute map because the start or destination node has no position information** — The path was traced, but one end has never shared a position.
-- **Asymmetric paths** — A traceroute from A→B may take a different path than B→A. This is normal — radio propagation isn't always symmetric.
+- **لا يوجد رد** — لم يعد تتبع المسار بأي شيء. قد يكون الـ node الهدف غير متصل، أو خارج النطاق، أو على قناة مختلفة. تحقق من أن العقدتين تشتركان في قناة واحدة على الأقل بمفتاح التشفير نفسه.
+- **محدود بمعدل الطلبات** — رفض الـ node الطلب لأنه يرسل تتبعاً واحداً كل 10 ثوانٍ. الحلقة على زر التتبع تعد تنازلياً حتى يُسمح بالتالي.
+- **انتهت مهلة تتبع المسار** — قد يكون المسار طويلاً جداً (يتجاوز حد القفزات) أو أن أحد العقد المُرحِّلة مزدحم. جرّب زيادة حد القفزات في **الإعدادات ← LoRa**.
+- **لا يمكن عرض خريطة تتبع المسار لأن عقدة البداية أو الوجهة لا تملك معلومات موقع** — تم تتبع المسار، لكن أحد طرفيه لم يشارك موقعه أبداً.
+- **المسارات غير المتماثلة** — قد يسلك تتبع المسار من A→B مساراً مختلفاً عن B→A. هذا طبيعي — انتشار الراديو ليس متماثلاً دائماً.
 
-### Neighbor Info
+### معلومات الجيران
 
-The Neighbor Info module lets each node broadcast a list of the nodes it can **directly hear** (single-hop). When multiple nodes share their neighbor lists, you can piece together a topology map of the entire mesh.
+تتيح وحدة معلومات الجيران لكل node أن يبث قائمة بالعقد التي يمكنه **سماعها مباشرة** (قفزة واحدة). عندما تشارك عدة عقد قوائم جيرانها، يمكنك تجميع خريطة طوبولوجيا mesh كاملة.
 
-#### Enabling Neighbor Info
+#### تفعيل معلومات الجيران
 
-1. Navigate to **Settings → Module configuration → Neighbor Info**.
-2. Enable the module.
-3. Set **Update Interval**. The app accepts whatever you type; the firmware enforces its own minimum and resets a value below it.
-4. Turn on **Transmit over LoRa**. Without it, your neighbor list goes only to MQTT and to this app, never over the air.
+1. انتقل إلى **الإعدادات ← ضبط الوحدات ← معلومات الجيران**.
+2. فعّل الوحدة.
+3. اضبط **فترة التحديث**. التطبيق يقبل أي قيمة تكتبها؛ والبرنامج الثابت يفرض حده الأدنى الخاص ويعيد أي قيمة أدنى منه.
+4. فعّل **البث عبر LoRa**. بدونه، تذهب قائمة جيرانك إلى MQTT وإلى هذا التطبيق فقط، ولا تُرسل أبداً عبر الهواء.
 
-Once enabled and transmitting over LoRa, your node periodically broadcasts its neighbor list. Other nodes with Neighbor Info enabled do the same.
+بعد التفعيل والبث عبر LoRa، يبث الـ node قائمة جيرانه دورياً. تفعل العقد الأخرى المفعّلة لمعلومات الجيران الشيء نفسه.
 
-#### Viewing neighbor data
+#### عرض بيانات الجيران
 
-- Open a node's detail screen and find **Neighbor Info** in the **Telemetry** section. The row appears once the app has received that node's neighbor list, or while the Neighbor Info module is on for your connected node. Its request button asks the node for a fresh list, and appears only while your connected node has the module on, because firmware drops neighbor info on a node that has it off. Its log button opens the node's [Neighbor Info log](node-metrics#neighbor-info).
-- Each neighbor entry shows the node that was directly heard and its signal quality.
-- Combine neighbor data from multiple nodes to understand the full mesh topology.
+- افتح شاشة تفاصيل node واعثر على **معلومات الجيران** في قسم **القياسات عن بُعد**. يظهر الصف بعد أن يستلم التطبيق قائمة جيران ذلك الـ node، أو طالما وحدة معلومات الجيران مفعّلة لجهازك المتصل. زر الطلب الخاص به يطلب من الـ node قائمة جديدة، ويظهر فقط طالما وحدة الجيران مفعّلة على جهازك المتصل، لأن البرنامج الثابت يسقط معلومات الجيران من node أُطفئت فيه الوحدة. زر السجل يفتح [سجل معلومات الجيران](node-metrics#neighbor-info) الخاص بالـ node.
+- كل مدخل جار يعرض الـ node الذي سُمع مباشرة وجودة إشارته.
+- اجمع بيانات الجيران من عدة عقد لفهم طوبولوجيا mesh الكاملة.
 
-> ℹ️ **Note:** Neighbor Info increases airtime usage because every enabled node periodically broadcasts its neighbor list. The firmware doesn't accept an interval shorter than 14400 seconds (4 hours) for this reason; on busy meshes, leave it at the 21600-second default or raise it further.
+> ℹ️ **ملاحظة:** معلومات الجيران تزيد استخدام وقت البث، لأن كل node مفعّل يبث قائمة جيرانه دورياً. البرنامج الثابت لا يقبل فترة أقصر من 14400 ثانية (4 ساعات) لهذا السبب؛ على الـ mesh المزدحمة، أبقها على الافتراضي 21600 ثانية أو ارفعها أكثر.
 
-### Node list as a discovery tool
+### قائمة العقد كأداة اكتشاف
 
-The node list's filtering and sorting make it a discovery tool of its own.
+الترشيح والترتيب في قائمة العقد يجعلانها أداة اكتشاف قائمة بذاتها.
 
-#### Finding new nodes
+#### إيجاد عقد جديدة
 
-- Sort by **Last heard** to see the most recently active nodes at the top.
-- Enable **Include unknown** to see nodes that have appeared on the mesh but haven't sent user info yet — these are often newly powered-on nodes.
+- رتّب حسب **آخر استماع** لرؤية العقد الأكثر نشاطاً في الأعلى.
+- فعّل **تضمين غير المعروفة** لرؤية العقد التي ظهرت على mesh لكنها لم ترسل معلومات مستخدمها بعد — وهي غالباً عقد شُغّلت حديثاً.
 
-#### Assessing connectivity
+#### تقييم الاتصال
 
-- Sort by **Hops away** to see which nodes are directly reachable (0 hops) versus relayed.
-- Sort by **Distance** to find nearby nodes and verify they're reachable.
-- Use **Exclude MQTT** to focus on nodes reachable over LoRa (not via internet bridge).
+- رتّب حسب **القفزات بعيداً** لرؤية العقد التي يمكن الوصول إليها مباشرة (0 قفزات) مقابل المُرحَّلة.
+- رتّب حسب **المسافة** لإيجاد العقد القريبة والتحقق من إمكانية الوصول إليها.
+- استخدم **استبعاد MQTT** للتركيز على العقد التي يمكن الوصول إليها عبر LoRa (وليس عبر جسر الإنترنت).
 
-#### Infrastructure audit
+#### تدقيق البنية التحتية
 
-- Disable **Exclude infrastructure** to see Router, Router Late, and Client Base nodes.
-- Check their signal quality and last-heard times to verify your infrastructure nodes are healthy.
+- أطفئ **استبعاد البنية التحتية** لرؤية عقد Router وRouter Late وClient Base.
+- تحقق من جودة إشارتها وأوقات آخر استماع للتأكد من أن عقد البنية التحتية لديك سليمة.
 
-See [Nodes](nodes) for full details on filtering and sorting options.
+راجع [العقد](nodes) للتفاصيل الكاملة عن خيارات الترشيح والترتيب.
 
-## Tips for Mesh exploration
+## نصائح لاستكشاف mesh
 
-- **Start with traceroute** — it gives you immediate, actionable information about a specific path.
-- **Enable Neighbor Info on key nodes** — especially routers, to build a picture of the backbone.
-- **Check the map** — node positions on the [Map](map-and-waypoints) combined with signal data help you understand why some links are strong and others are weak.
-- **Compare signal over time** — use the [Signal Meter](signal-meter) guide to interpret SNR and RSSI values correctly.
+- **ابدأ بتتبع المسار** — يعطيك معلومات فورية قابلة للتنفيذ عن مسار محدد.
+- **فعّل معلومات الجيران على العقد الرئيسية** — خاصة المُرحِّلات، لبناء صورة للعمود الفقري.
+- **راجع الخريطة** — مواقع العقد على [الخريطة](map-and-waypoints) مع بيانات الإشارة تساعدك على فهم سبب قوة بعض الوصلات وضعف أخرى.
+- **قارن الإشارة مع الوقت** — استخدم دليل [مقياس الإشارة](signal-meter) لتفسير قيم SNR وRSSI بشكل صحيح.
 
-## Related Topics
+## مواضيع ذات صلة
 
-- [Nodes](nodes) — the node list these scans populate
-- [Map & Waypoints](map-and-waypoints) — see discovered nodes geographically
-- [Signal Meter](signal-meter) — interpret the SNR and RSSI a scan reports
-- [Settings — Modules & Admin](settings-module-admin) — configure the Mesh Beacon and Neighbor Info modules
-- [Messages & Channels](messages-and-channels) — join a mesh you found and start talking
+- [العقد](nodes) — قائمة العقد التي تملؤها هذه المسوحات
+- [الخريطة والنقاط](map-and-waypoints) — رؤية العقد المكتشفة جغرافياً
+- [مقياس الإشارة](signal-meter) — تفسير قيم SNR وRSSI التي يبلغ عنها المسح
+- [الإعدادات — الوحدات والإدارة](settings-module-admin) — إعداد وحدتي منارة Mesh ومعلومات الجيران
+- [الرسائل والقنوات](messages-and-channels) — الانضمام إلى mesh وجدتها والبدء بالتحدث

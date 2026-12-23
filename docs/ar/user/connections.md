@@ -1,9 +1,9 @@
 ---
-title: Connections
-parent: User Guide
+title: الاتصالات
+parent: دليل المستخدم
 nav_order: 2
 last_updated: 2026-12-18
-description: Connect your phone, desktop or browser to a MT_SW node over Bluetooth, USB, TCP/IP or WebSocket.
+description: Connect your phone, desktop or browser to a mesh node over Bluetooth, USB, TCP/IP or WebSocket.
 aliases:
   - bluetooth
   - usb
@@ -12,258 +12,257 @@ aliases:
   - pairing
 ---
 
-# Connections
+# الاتصالات
 
-MT_SW supports multiple transport methods to communicate between your phone or desktop and a node.
+يدعم MT_SW عدة طرق نقل للتواصل بين هاتفك أو حاسوبك وعقدة.
 
-## Bluetooth (BLE)
+## بلوتوث (BLE)
 
-Bluetooth Low Energy is the default and most common connection method on Android.
+بلوتوث منخفض الطاقة هو الطريقة الافتراضية والأكثر شيوعاً للاتصال على Android.
 
-### Pairing a Radio
+### إقران الجهاز
 
-1. Power on your node. Most nodes advertise over Bluetooth as soon as they boot, so there is no pairing mode to enter. Nodes with a color touchscreen ship with Bluetooth switched off, so turn it on from the node's own on-screen menu first.
-2. Open the app and navigate to the **Connect** tab.
-3. Tap **Scan for Bluetooth devices**. Nearby MT_SW nodes appear in the list.
-4. Select your node from the list.
-5. Android asks you to pair. If your node has a screen, it shows a six-digit PIN. Type that into the Android dialog. If your node has no screen, the PIN is `123456`.
+1. شغّل عقدتك. معظم العقد تبث عبر بلوتوث بمجرد تشغيلها، لذلك لا يوجد وضع إقران تحتاج إلى الدخول إليه. العقد التي بها شاشة لمس ملونة تُشحن مع إيقاف البلوتوث، لذلك شغّله أولاً من القائمة على شاشة العقدة نفسها.
+2. افتح التطبيق وانتقل إلى تبويب **الاتصال**.
+3. اضغط **البحث عن أجهزة بلوتوث**. تظهر عقد الشبكة القريبة في القائمة.
+4. اختر عقدتك من القائمة.
+5. يطلب Android الإقران. إذا كانت عقدتك بها شاشة، فإنها تعرض رمز PIN من ستة أرقام. اكتبه في نافذة Android. إذا لم تكن بالعقدة شاشة، فرمز PIN هو `123456`.
 
-![Scanning for Bluetooth devices, with a discovered node in the list](../../assets/screenshots/connections_bluetooth_scan.png)
+![البحث عن أجهزة بلوتوث، مع عقدة مكتشفة في القائمة](../../assets/screenshots/connections_bluetooth_scan.png)
 
-### Connecting from a QR code or NFC tag
+### الاتصال من رمز QR أو بطاقة NFC
 
-Some nodes come with a connect code, printed on a label or shown on the node's screen. Scan it with your phone's camera, or open the floating button on the **Connect** tab, tap **Scan Connect Code QR Code** and point it at the code. The same button takes the link pasted as a URL. A code can also come from an NFC tag: hold the phone to a tag holding the `meshtastic://meshtastic/connections` form of the link, or pick **Scan Connect Code NFC** from the button first. The app asks whether to connect and shows the node's address, plus its pairing PIN when the code has one. Tap **Connect** and the app copies the PIN and pairs. Up to Android 16 the app enters the PIN for you, and if Android refuses that, the pairing dialog asks instead; on Android 17 the pairing dialog asks, and you paste it.
+بعض العقد تأتي برمز اتصال مطبوع على ملصق أو يظهر على شاشة العقدة. امسحه بكاميرا هاتفك، أو افتح الزر العائم في تبويب **الاتصال**، واضغط **مسح رمز QR لرمز الاتصال** ووجّه الكاميرا إلى الرمز. الزر نفسه يقبل الرابط الملصوق كعنوان URL. يمكن أن يأتي الرمز أيضاً من بطاقة NFC: قرّب الهاتف من بطاقة تحمل الشكل `meshtastic://meshtastic/connections` للرابط، أو اختر **مسح رمز الاتصال عبر NFC** من الزر أولاً. يسألك التطبيق هل تريد الاتصال، ويعرض عنوان العقدة، إضافة إلى رمز PIN الخاص بالإقران إذا كان الرمز يحمله. اضغط **اتصال** فينسخ التطبيق رمز PIN ويقوم بالإقران. حتى Android 16 يدخل التطبيق رمز PIN عنك، وإذا رفض Android ذلك فإن نافذة الإقران تطلبه بدلاً من ذلك؛ على Android 17 تطلبه نافذة الإقران، وتلصقه أنت. خيار MT_SW: إذا فعّلت قائمة الاستيراد في الشريط العلوي (الإعدادات، ميزات MT_SW)، تصبح القائمة نفسها زر الإضافة (+) أعلى تبويب **الاتصال** بدلاً من الزر العائم. على iPhone/iPad تمسح القائمة بالكاميرا (يطلب iOS إذن الكاميرا) أو تقبل الرابط كعنوان URL؛ بطاقات NFC غير متاحة هناك.
 
-A scanned code that isn't a MT_SW connect code, or one with an address the app can't use, shows "That code isn't a MT_SW connect code." and connects to nothing. A network address needs a host, and a USB address needs a port name. A PIN in the code that isn't six digits from 100000 to 999999 (so no leading zero) is ignored, and pairing asks for it as usual.
+الرمز الممسوح الذي ليس رمز اتصال MT_SW، أو الذي يحمل عنواناً لا يستطيع التطبيق استخدامه، يعرض الرسالة "هذا الرمز ليس رمز اتصال MT_SW." ولا يتصل بأي شيء. عنوان الشبكة يحتاج إلى مضيف، وعنوان USB يحتاج إلى اسم منفذ. رمز PIN في الرمز الذي ليس ستة أرقام من 100000 إلى 999999 (أي بدون صفر في البداية) يُتجاهل، ويطلبه الإقران كالمعتاد.
 
-To make a connect code for the node you are connected to, tap **Print label** on the connection card. It prints a connect label on a Niimbot D110 or B1 label printer, the same way a [contact prints as a name tag](nodes#printing-a-name-tag), with the node's names beside the code under a SCAN TO CONNECT band on every label length. The bottom line says how scanning connects (Bluetooth, Wi-Fi or Ethernet, with "PIN" when the code carries one) and adds the node ID where it fits; a B1's card has the node ID on a line of its own. The button appears on an Android phone with Bluetooth, for a node connected over Bluetooth or the network; a USB connection has no code to share.
+لإنشاء رمز اتصال للعقدة التي أنت متصل بها، اضغط **طباعة الملصق** في بطاقة الاتصال. يطبع ملصق اتصال على طابعة الملصقات Niimbot D110 أو B1، بالطريقة نفسها التي [تُطبع بها جهة اتصال كبطاقة اسم](nodes#printing-a-name-tag)، مع أسماء العقدة بجانب الرمز تحت شريط **امسح للاتصال** على كل أطوال الملصق. السطر الأخير يوضح كيف يتم الاتصال عند المسح (بلوتوث أو Wi-Fi أو Ethernet، مع كلمة "PIN" عندما يحمل الرمز رمزاً)، ويضيف معرّف العقدة حيث يتسع المكان؛ بطاقة B1 تحمل معرّف العقدة في سطر خاص بها. يظهر الزر على هاتف Android فيه بلوتوث، لعقدة متصلة عبر بلوتوث أو الشبكة؛ اتصال USB ليس له رمز يُشارك.
 
-> 🔒 **Security:** When the node is connected over Bluetooth and pairs with a fixed PIN from 100000 to 999999, the code carries that PIN, and anyone who scans the label can pair with the node. Turn off **Include the pairing PIN** in the print sheet to print the address alone. The PIN is never printed as text, and the app never sets or changes it. A node connected over the network, or one that pairs with a random PIN or none, gets a code with no PIN.
+> 🔒 **الأمان:** عندما تكون العقدة متصلة عبر بلوتوث وتقترن برمز PIN ثابت من 100000 إلى 999999، يحمل الرمز ذلك الرمز PIN، ويستطيع أي شخص يمسح الملصق الاقتران بالعقدة. أوقف **تضمين رمز PIN الخاص بالإقران** في ورقة الطباعة لطباعة العنوان وحده. لا يُطبع رمز PIN كنص أبداً، ولا يضبطه التطبيق أو يغيّره أبداً. العقدة المتصلة عبر الشبكة، أو التي تقترن برمز PIN عشوائي أو بدون رمز، تحصل على رمز بدون PIN.
 
-To change the pairing method, or to turn Bluetooth on for a node that ships with it off, open **Settings → Device configuration → Bluetooth**. See [Settings — Radio & User](settings-radio-user). For more information, see [Bluetooth configuration](https://meshtastic.org/docs/configuration/radio/bluetooth) on meshtastic.org.
+لتغيير طريقة الإقران، أو لتشغيل البلوتوث لعقدة تُشحن وهو مطفأ، افتح **الإعدادات ← إعدادات الجهاز ← بلوتوث**. انظر [الإعدادات — الجهاز والمستخدم](settings-radio-user). لمزيد من المعلومات، انظر [إعدادات البلوتوث](https://meshtastic.org/docs/configuration/radio/bluetooth) على meshtastic.org.
 
-Use the transport selector — a segmented button row below the connection card — to switch between the Bluetooth, Network, and USB transports (one is active at a time):
+استخدم محدد النقل، وهو صف أزرار مقسّم أسفل بطاقة الاتصال، للتبديل بين نقل البلوتوث والشبكة وUSB (واحد فقط نشط في كل مرة):
 
-![Connections screen with the transport selector showing Bluetooth, Network, and USB](../../assets/screenshots/connections_transport_filters.png)
+![شاشة الاتصالات ومحدد النقل يعرض بلوتوث والشبكة وUSB](../../assets/screenshots/connections_transport_filters.png)
 
-On hardware with no Bluetooth LE the selector leaves out **Bluetooth**, and on hardware with no USB host it leaves out **USB**. With **Network** as the only transport left, the selector is hidden.
+على أجهزة بلا بلوتوث LE يحذف المحدد خيار **بلوتوث**، وعلى أجهزة بلا مضيف USB يحذف خيار **USB**. عندما يبقى **الشبكة** وحده كنقل متاح، يُخفى المحدد.
 
-> 💡 **Tip:** If your node doesn't appear, check that it isn't already connected to another phone, or out of range.
+> 💡 **نصيحة:** إذا لم تظهر عقدتك، تحقق من أنها ليست متصلة بهاتف آخر بالفعل، أو أنها خارج النطاق.
 
-The screen names anything on the app's side that is blocking a scan, with the fix attached:
+تعرض الشاشة أي شيء على جانب التطبيق يمنع البحث، مع الحل المرفق:
 
-| What you see                                                | What it means                                                                                                                                                              |
-| ----------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| A card asking for **Nearby devices**                        | The permission has not been granted. **Grant permission** requests it; once Android stops prompting, the button becomes **Open settings**. |
-| **Bluetooth is off**                                        | The adapter is disabled — the card opens Bluetooth settings.                                                                                               |
-| **Bluetooth scanning also needs location services**         | Android 11 and older only: the permission is held but the system location toggle is off.                                                   |
-| No card, and **No Bluetooth devices seen** under the header | Nothing on this side is blocking the scan. The node is out of range, off, or already connected elsewhere.                                  |
+| ما تراه | ما يعنيه |
+|---|---|
+| بطاقة تطلب **الأجهزة القريبة** | لم يُمنح الإذن. زر **منح الإذن** يطلبه؛ عندما يتوقف Android عن الطلب يصبح الزر **فتح الإعدادات**. |
+| **البلوتوث مطفأ** | المحول معطّل — البطاقة تفتح إعدادات البلوتوث. |
+| **البحث عبر بلوتوث يحتاج أيضاً إلى خدمات الموقع** | Android 11 والأقدم فقط: الإذن ممنوح لكن مفتاح الموقع في النظام مطفأ. |
+| لا توجد بطاقة، والعبارة **لم تُرصد أجهزة بلوتوث** تحت العنوان | لا يوجد شيء على هذا الجانب يمنع البحث. العقدة خارج النطاق، أو مطفأة، أو متصلة بمكان آخر. |
 
-The explanation lives in that card, not in the scan control: tapping **Scan for Bluetooth devices** after you have declined once asks Android again directly.
+التوضيح موجود في تلك البطاقة، وليس في زر البحث: الضغط على **البحث عن أجهزة بلوتوث** بعد أن رفضت مرة واحدة يطلب من Android الإذن مجدداً مباشرة.
 
-### Connection Status
+### حالة الاتصال
 
-The **Connect** tab icon in the navigation bar shows the connection state by color:
+أيقونة تبويب **الاتصال** في شريط التنقل تُظهر حالة الاتصال باللون:
 
-| Icon | State                  | الوصف                                                                                                                                 |
-| ---- | ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| 🟢   | Connected              | Active link to the node. The badge shows the transport in use: Bluetooth, Wi-Fi, or USB               |
-| 🟠   | Connecting             | Connecting, loading the node's config and node list, or reconnecting after a drop with a countdown to the next attempt                |
-| 🔴   | انقطع الاتصال          | No active connection, or the app stopped trying after a failure. Tap **Connect** to try again                         |
-| 🟡   | الجهاز في وضعية السكون | A power-saving node dropped its Bluetooth link to sleep. The app is waiting for it to wake and reconnect, not failing |
+| الأيقونة | الحالة | الوصف |
+|------|-------|-------|
+| 🟢 | متصل | رابط نشط مع العقدة. الشارة تُظهر النقل المستخدم: بلوتوث أو Wi-Fi أو USB |
+| 🟠 | جارٍ الاتصال | جارٍ الاتصال، أو تحميل إعدادات العقدة وقائمة عقدها، أو إعادة الاتصال بعد انقطاع مع عدّ تنازلي حتى المحاولة التالية |
+| 🔴 | غير متصل | لا يوجد اتصال نشط، أو توقف التطبيق عن المحاولة بعد فشل. اضغط **اتصال** لتجربة مرة أخرى |
+| 🟡 | الجهاز في وضع السكون | عقدة موفِّرة للطاقة أوقفت رابط البلوتوث للنوم. التطبيق ينتظرها لتستيقظ وتعيد الاتصال، وليس في حالة فشل |
 
-These are the four states the app models. "Device sleeping" is normal on power-saving configurations and needs no action.
+هذه هي الحالات الأربع التي يتعامل معها التطبيق. "الجهاز في وضع السكون" طبيعي في إعدادات توفير الطاقة ولا يحتاج إلى أي إجراء.
 
-When connecting, a status indicator shows the current connection state — tap **Stop Connecting** to abandon the attempt:
+عند الاتصال، يعرض مؤشر الحالة حالة الاتصال الحالية — اضغط **إيقاف الاتصال** للتخلي عن المحاولة:
 
-![Connecting status](../../assets/screenshots/connections_connecting.png)
+![حالة الاتصال الجارٍ](../../assets/screenshots/connections_connecting.png)
 
-The status line names the step in progress: connecting to the radio, then loading its config and its node list. A step that lasts under half a second is skipped rather than flashed. After a drop it counts down to the next attempt. When an attempt fails, a line under it says why:
+سطر الحالة يذكر الخطوة الجارية: الاتصال بالجهاز، ثم تحميل إعداداته وقائمة عقدته. الخطوة التي تستغرق أقل من نصف ثانية تُتخطى بدلاً من أن تومض. بعد انقطاع يعدّ تنازلياً حتى المحاولة التالية. عندما تفشل محاولة، يوضح سطر تحتها السبب:
 
-| رسالة                                | What to do                                                                                                                                                             |
-| ------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Radio not found                      | Turn the node on and move closer.                                                                                                                      |
-| Could not connect                    | Disconnect the node from any other app or device. Otherwise move closer, or forget the node in your Bluetooth settings and pair again. |
-| The radio needs pairing              | Pair when the system asks, with the PIN on the node's screen, or its fixed PIN if one is set.                                                          |
-| The radio turned the connection down | Usually a missing pairing: try again and enter the PIN when asked.                                                                     |
-| Pairing failed                       | Check the PIN and pair again.                                                                                                                          |
-| The connection dropped               | Move closer. The app keeps retrying.                                                                                                   |
-| Bluetooth is off                     | Turn it on. On Android 11 and older the message also names location services, which scanning needs there.                              |
+| الرسالة | ما يجب فعله |
+|---|---|
+| لم يتم العثور على الجهاز | شغّل العقدة واقترب منها. |
+| تعذّر الاتصال | افصل العقدة عن أي تطبيق أو جهاز آخر. وإلا فاقترب منها، أو انسَ العقدة في إعدادات البلوتوث وأقرنها من جديد. |
+| الجهاز يحتاج إلى إقران | اقرن عندما يطلب النظام، برمز PIN الظاهر على شاشة العقدة، أو برمز PIN الثابت إن كان مضبوطاً. |
+| الجهاز أوقف الاتصال | عادةً إقران ناقص: أعد المحاولة وأدخل رمز PIN عندما يُطلب. |
+| فشل الإقران | تحقق من رمز PIN وأقرن من جديد. |
+| انقطع الاتصال | اقترب من العقدة. التطبيق يواصل المحاولة. |
+| البلوتوث مطفأ | شغّله. على Android 11 والأقدم، الرسالة تذكر أيضاً خدمات الموقع، لأن البحث يحتاجها هناك. |
 
-The platform's own error text goes to the app log, not the card.
+نص الخطأ الخاص بالنظام يُكتب في سجل التطبيق، وليس في البطاقة.
 
-Once connected, the connection card shows the node's name and firmware version, its signal strength over Bluetooth, and its LoRa modem preset and region, for example "Long Range - Fast · United States". A node on custom modem settings shows **Custom** in place of the preset. Tap the preset row to open the LoRa screen.
+بعد الاتصال، تعرض بطاقة الاتصال اسم العقدة وإصدار البرنامج الثابت، وقوة الإشارة عبر البلوتوث، وإعداد مودم LoRa والمنطقة، مثلاً "المدى الطويل - سريع · الولايات المتحدة". العقدة التي تستخدم إعدادات مودم مخصصة تعرض **مخصص** بدلاً من الإعداد. اضغط صف الإعداد لفتح شاشة LoRa.
 
-With no node chosen yet, the connection card reads **No device selected**. A pane with nothing to list says so under its header, with a hint:
+إذا لم تختر عقدة بعد، تقرأ بطاقة الاتصال **لم يتم اختيار جهاز**. الجزء الذي لا يوجد فيه ما يُعرض يقول ذلك تحت عنوانه، مع تلميح:
 
-| Pane           | What it shows                                                                                                                                                                                                                                                                |
-| -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| إعدادات بلوتوث | **No Bluetooth devices seen**, and "Ensure you're within range of the device." Start a scan from the header.                                                                                                                                 |
-| Network        | **No network devices seen**, and "Ensure you're connected to the same network as the device." Shown only while nothing has been discovered and **Recent Network Devices** is empty. **Add device manually…** stays below it. |
-| USB            | **No USB devices detected**, and "Connect a device with a USB data cable to use serial." In a browser, **No serial devices added**, pointing at **Add serial device…**.                                                                      |
+| الجزء | ما يعرضه |
+|---|---|
+| بلوتوث | **لم تُرصد أجهزة بلوتوث**، و"تأكد أنك ضمن نطاق الجهاز." ابدأ البحث من العنوان. |
+| الشبكة | **لم تُرصد أجهزة شبكة**، و"تأكد أنك متصل بالشبكة نفسها التي عليها الجهاز." يظهر فقط عندما لم يُكتشف شيء و**أجهزة الشبكة الأخيرة** فارغة. يبقى **إضافة جهاز يدوياً…** تحته. |
+| USB | **لم يتم اكتشاف أجهزة USB**، و"وصّل جهازاً بكابل بيانات USB لاستخدام المنفذ التسلسلي." في المتصفح تظهر **لم تُضف أجهزة تسلسلية**، مع الإشارة إلى **إضافة جهاز تسلسلي…**. |
 
-### Troubleshooting Bluetooth
+### استكشاف أخطاء البلوتوث
 
-- **Node not found:** Turn Bluetooth off and back on. On Android 11 and older, also check that system location services are switched on. Those releases do not return scan results without them.
-- **Bluetooth scan couldn't start:** Try again, and toggle Bluetooth off and on if it repeats.
-- **Connection drops:** Move closer to the node; check for interference.
-- **Pairing failed, or pairing did not complete:** Check that the **Nearby devices** permission is granted, then pair again.
-- **Pairing rejected:** Forget the device in Android Bluetooth settings and retry.
-- **Could not establish a stable connection after repeated attempts:** The app stopped retrying after three failed handshakes. A node that keeps failing here is usually crashing on reconnect. Power-cycle the node, then tap it again on the **Connect** tab to start a fresh attempt.
+- **العقدة غير موجودة:** أوقف البلوتوث ثم شغّله من جديد. على Android 11 والأقدم، تحقق أيضاً من تشغيل خدمات موقع النظام، لأن هذه الإصدارات لا تُرجع نتائج البحث بدونها.
+- **تعذّر بدء البحث عبر البلوتوث:** حاول مرة أخرى، وإذا تكرر ذلك فأوقف البلوتوث وشغّله.
+- **ينقطع الاتصال:** اقترب من العقدة؛ وتحقق من وجود تداخل.
+- **فشل الإقران، أو لم يكتمل:** تحقق من أن إذن **الأجهزة القريبة** ممنوح، ثم أقرن من جديد.
+- **رُفض الإقران:** انسَ الجهاز في إعدادات بلوتوث Android وأعد المحاولة.
+- **تعذّر إنشاء اتصال مستقر بعد محاولات متكررة:** توقف التطبيق عن المحاولة بعد ثلاث مصافحات فاشلة. العقدة التي تستمر في الفشل هنا غالباً تتعطل عند إعادة الاتصال. أطفئ العقدة وشغّلها من جديد، ثم اضغطها مرة أخرى في تبويب **الاتصال** لبدء محاولة جديدة.
 
-## USB Serial
+## تسلسلي عبر USB
 
-USB connections provide a wired alternative, useful for desktop or when Bluetooth is unavailable.
+اتصال USB بديل سلكي، مفيد للحاسوب المكتبي أو عندما يكون البلوتوث غير متاح.
 
-### Setup
+### الإعداد
 
-1. Connect your node to your phone with a USB data cable. Charge-only cables carry no data lines, and a node on one never appears in the list.
-2. The app prompts for USB permission. Tap **Allow**.
-3. The connection is established automatically.
+1. وصّل عقدتك بهاتفك بكابل بيانات USB. كابلات الشحن فقط لا تحمل خطوط بيانات، والعقدة عليها لا تظهر أبداً في القائمة.
+2. يطلب التطبيق إذن USB. اضغط **السماح**.
+3. يتم إنشاء الاتصال تلقائياً.
 
-> ℹ️ **Note:** USB connections require OTG support on Android devices.
+> ℹ️ **ملاحظة:** اتصالات USB تحتاج إلى دعم OTG على أجهزة Android.
 
-### Troubleshooting USB
+### استكشاف أخطاء USB
 
-- **USB permission denied:** Unplug the node and plug it back in. Android asks again on reconnect.
-- **No node in the list:** Check that the cable carries data rather than only power, and that the phone supports OTG.
+- **إذن USB مرفوض:** افصل العقدة ثم أعد توصيلها. يسأل Android مجدداً عند إعادة الاتصال.
+- **لا توجد عقدة في القائمة:** تحقق من أن الكابل ينقل البيانات وليس الطاقة فقط، وأن الهاتف يدعم OTG.
 
-## TCP/IP (Network)
+## TCP/IP (الشبكة)
 
-Some MT_SW nodes support Wi-Fi/Ethernet connectivity, allowing TCP-based connections over your local network. Get the node onto your network first. Connect to it over Bluetooth or USB, open **Settings → Device configuration → Network**, and under **Wi-Fi Options** turn on **WiFi Enabled** and enter the **SSID** and **Password**. The Network screen appears only for nodes whose hardware supports Wi-Fi or Ethernet. Once the node has an address, come back and connect to it over the network.
+بعض عقد الشبكة تدعم اتصال Wi-Fi/Ethernet، فتسمح بالاتصالات المبنية على TCP عبر شبكتك المحلية. أوصل العقدة بشبكتك أولاً. اتصل بها عبر بلوتوث أو USB، وافتح **الإعدادات ← إعدادات الجهاز ← الشبكة**، وتحت **خيارات Wi-Fi** فعّل **تفعيل WiFi** وأدخل **SSID** و**كلمة المرور**. شاشة الشبكة تظهر فقط للعقد التي يدعم عتادها Wi-Fi أو Ethernet. عندما يصبح للعقدة عنوان، ارجع واتصل بها عبر الشبكة.
 
-### Connecting over the Network
+### الاتصال عبر الشبكة
 
-1. Make sure the node is on the same local network as your phone or desktop.
-2. On the **Connect** tab, select **Network** in the transport selector.
-3. Choose the node one of two ways:
-   - **Scan for network devices**: toggle this on to auto-discover nodes that advertise themselves on the local network (mDNS / `_meshtastic._tcp`). Discovered devices appear in the list; tap one to connect.
-   - **Add device manually…**: enter the node's IP address (or hostname) and port (default: `4403`), or a `ws://` or `wss://` URL to reach it over WebSocket (below).
-4. Previously used network addresses are remembered under **Recent Network Devices** for reconnection (touch & hold to remove one).
+1. تأكد أن العقدة على الشبكة المحلية نفسها التي عليها هاتفك أو حاسوبك.
+2. في تبويب **الاتصال**، اختر **الشبكة** في محدد النقل.
+3. اختر العقدة بإحدى طريقتين:
+   - **البحث عن أجهزة الشبكة**: فعّل هذا الخيار لاكتشاف تلقائي للعقد التي تعلن عن نفسها على الشبكة المحلية (mDNS / `_meshtastic._tcp`). الأجهزة المكتشفة تظهر في القائمة؛ اضغط واحداً للاتصال به.
+   - **إضافة جهاز يدوياً…**: أدخل عنوان IP للعقدة (أو اسم المضيف) والمنفذ (الافتراضي: `4403`)، أو عنوان `ws://` أو `wss://` للوصول عبر WebSocket (أدناه).
+4. تُحفظ عناوين الشبكة المستخدمة سابقاً تحت **أجهزة الشبكة الأخيرة** لإعادة الاتصال (اضغط مطولاً لإزالة واحد).
 
 ### WebSocket
 
-A node whose firmware serves the WebSocket phone API answers at `/api/v1/ws`. Released firmware does not serve it yet. Enter its address as a URL, such as `ws://192.168.1.50` or `wss://meshtastic.local:9443`. The path defaults to `/api/v1/ws`, and the port goes in the URL, so the port field is not used. Nodes use a self-signed certificate that the app doesn't trust, so on Android and desktop connect with `ws://`.
+العقدة التي يقدم برنامجها الثابت واجهة WebSocket لتطبيق الهاتف تستجيب عند `/api/v1/ws`. البرنامج الثابت المنشور لا يقدمها بعد. أدخل عنوانها كعنوان URL، مثل `ws://192.168.1.50` أو `wss://meshtastic.local:9443`. المسار الافتراضي هو `/api/v1/ws`، والمنفذ يُكتب داخل العنوان، لذلك حقل المنفذ لا يُستخدم. العقد تستخدم شهادة موقّعة ذاتياً لا يثق بها التطبيق، لذلك على Android والحاسوب اتصل بـ `ws://`.
 
-If the node has nothing at `/api/v1/ws`, the app says its firmware doesn't support WebSocket connections yet and to update the firmware or connect over TCP. If it refuses the connection for another reason, or the address has a different path, the app says to check that the path is `/api/v1/ws` and that the node's firmware has the WebSocket API. The app refuses a WebSocket address on port `4403`, the node's TCP API, and one whose scheme doesn't fit the port: `ws://` on `443` or `9443`, the ports firmware serves TLS on. Addresses that differ only in the letter case of the scheme or host, or in a default port (`80` for `ws://`, `443` for `wss://`) are the same device.
+إذا لم تكن هناك أي خدمة عند `/api/v1/ws`، يقول التطبيق إن برنامجها الثابت لا يدعم اتصالات WebSocket بعد، ويطلب تحديث البرنامج الثابت أو الاتصال عبر TCP. إذا رفضت الاتصال لسبب آخر، أو كان للعنوان مسار مختلف، يقول التطبيق تحقق من أن المسار هو `/api/v1/ws` وأن البرنامج الثابت للعقدة يحمل واجهة WebSocket. يرفض التطبيق عنوان WebSocket على المنفذ `4403`، وهو واجهة TCP للعقدة، وأي عنوان لا يتطابق مخططه مع المنفذ: `ws://` على `443` أو `9443`، وهي المنافذ التي يقدم عليها البرنامج الثابت TLS. العناوين التي تختلف فقط في حالة الأحرف في المخطط أو المضيف، أو في منفذ افتراضي (`80` لـ `ws://`، و`443` لـ `wss://`) هي الجهاز نفسه.
 
-Network discovery uses mDNS, which only works when both your phone and the node are on the same subnet. If the phone is not on Wi-Fi at all, the app warns that a network scan may find nothing. On Android 17 and newer, the app needs the **Local network permission** to reach a node on your own Wi-Fi at all, not only to discover it, so typing the address by hand does not work around a denied permission. Grant it from the card on the Network pane, or from the **Permissions** section of **Settings**. A node on a public address, or one reached over a VPN, needs no permission.
+اكتشاف الشبكة يستخدم mDNS، ولا يعمل إلا عندما يكون هاتفك والعقدة على الشبكة الفرعية نفسها. إذا لم يكن الهاتف على Wi-Fi أصلاً، يحذّر التطبيق من أن البحث عبر الشبكة قد لا يجد شيئاً. على Android 17 والأحدث، يحتاج التطبيق إلى **إذن الشبكة المحلية** للوصول إلى عقدة على Wi-Fi الخاص بك أصلاً، وليس للاكتشاف فقط، لذلك كتابة العنوان يدوياً لا تتجاوز إذناً مرفوضاً. امنح الإذن من البطاقة في جزء الشبكة، أو من قسم **الأذونات** في **الإعدادات**. العقدة على عنوان عام، أو التي يُوصل إليها عبر VPN، لا تحتاج إلى إذن.
 
-### When to Use TCP
+### متى تستخدم TCP
 
-- Node is on the same local network
-- Testing with a simulated node
-- Environments where Bluetooth has interference issues
+- العقدة على الشبكة المحلية نفسها
+- اختبار مع عقدة محاكاة
+- بيئات يوجد فيها تداخل في البلوتوث
 
-### Wi-Fi Provisioning for mPWRD-OS
+### إعداد Wi-Fi لـ mPWRD-OS
 
-**Settings → Wi-Fi Provisioning for mPWRD-OS** is a separate, narrower tool. It sends Wi-Fi credentials over Bluetooth to **mPWRD-OS** devices only, using their own protocol. It does not configure Wi-Fi on an ordinary MT_SW node. It is available on Android, desktop and web.
+**الإعدادات ← إعداد Wi-Fi لـ mPWRD-OS** أداة منفصلة وأضيق. ترسل بيانات Wi-Fi عبر البلوتوث إلى أجهزة **mPWRD-OS** فقط، باستخدام بروتوكولها الخاص. لا تضبط Wi-Fi على عقدة mesh عادية. متاحة على Android والحاسوب والويب.
 
-1. Open the screen and wait while the app searches over Bluetooth, then tap your device in the list. Each row shows the device's name and signal strength, and its Bluetooth address where the platform reports one (Android, and desktop on Linux). On macOS, iOS and in the browser the platform hides the address, so choose by name. Tap **Scan again** if the device is not listed. In a browser, **Choose device** opens the browser's own list.
-2. A link that names a device by address shows that address and **Connect** and **Cancel** buttons first. Compare the address with the one on the device, then tap **Connect**. Where the platform does not report addresses, the link can't be used: the screen says so and you choose the device yourself.
-3. Tap **Scan for networks**, then pick a network from **Available networks**, or turn on **Hidden network** and type the name into **Network name (SSID)**.
-4. Enter the **Password** and tap **Apply**.
-When the device joins the network, the screen shows **Device Connected** with its **IP Address** (**IP unavailable** when it didn't report one), and a **Complete Device Setup** card with the default sign-in and an **Open SSH Client** button. Sign in over SSH to change the default username and password.
+1. افتح الشاشة وانتظر بينما يبحث التطبيق عبر البلوتوث، ثم اضغط جهازك في القائمة. كل صف يعرض اسم الجهاز وقوة الإشارة، وعنوان البلوتوث الخاص به حيث يبلّغ النظام عنه (Android، والحاسوب على Linux). على macOS وiOS وفي المتصفح يخفي النظام العنوان، لذلك اختر بالاسم. اضغط **البحث مرة أخرى** إذا لم يظهر الجهاز. في المتصفح، **اختيار الجهاز** يفتح قائمة المتصفح نفسه.
+2. الرابط الذي يسمّي جهازاً بعنوانه يعرض ذلك العنوان وأزراري **اتصال** و**إلغاء** أولاً. قارن العنوان بالعنوان الموجود على الجهاز، ثم اضغط **اتصال**. عندما لا يبلّغ النظام عن العناوين، لا يمكن استخدام الرابط: تقول الشاشة ذلك وتختار أنت الجهاز بنفسك.
+3. اضغط **البحث عن الشبكات**، ثم اختر شبكة من **الشبكات المتاحة**، أو فعّل **شبكة مخفية** واكتب الاسم في **اسم الشبكة (SSID)**.
+4. أدخل **كلمة المرور** واضغط **تطبيق**.
+عندما ينضم الجهاز إلى الشبكة، تعرض الشاشة **تم توصيل الجهاز** مع **عنوان IP** الخاص به (**عنوان IP غير متاح** إذا لم يبلّغ عنه)، وبطاقة **إكمال إعداد الجهاز** تحمل بيانات الدخول الافتراضية وزر **فتح عميل SSH**. سجّل الدخول عبر SSH لتغيير اسم المستخدم وكلمة المرور الافتراضيين.
 
-If the scan reports **No networks found** or fails outright, move the phone closer to the device and scan again. If **Failed to apply Wi-Fi configuration** comes back, check the password and try again.
+إذا أبلغ البحث عن **لم يتم العثور على شبكات** أو فشل تماماً، قرّب الهاتف من الجهاز وابحث مرة أخرى. إذا ظهرت رسالة **فشل تطبيق إعداد Wi-Fi**، تحقق من كلمة المرور وأعد المحاولة.
 
-## After Your First Connection
+## بعد أول اتصال
 
-Being connected is not the same as being able to transmit.
+الاتصال ليس هو نفسه القدرة على الإرسال.
 
-A node leaves the factory with no LoRa region set, and it does not transmit until you set one. The first time you connect such a node, the app opens a guided setup, and the **Connect** tab shows a **Set your region** card that reopens it. The setup opens on an introduction (**Next**, or **Not now** to leave) and takes you through four choices before a summary:
+العقدة تخرج من المصنع بدون منطقة LoRa، ولا ترسل حتى تضبط واحدة. أول مرة تتصل فيها بعقدة كهذه، يفتح التطبيق إعداداً إرشادياً، وتبويب **الاتصال** يعرض بطاقة **حدد منطقتك** تعيد فتحه. الإعداد يبدأ بمقدمة (**التالي**، أو **ليس الآن** للخروج) ويأخذك عبر أربعة خيارات قبل الملخص:
 
-1. **Region.** Search the list for the region you are in. The app suggests the one that matches your language and region settings; confirm it or pick another. **Next** stays unavailable until a region is chosen.
-2. **Preset.** The modem preset sets the range and speed of the mesh, and everyone on a mesh uses the same one. **Save** writes the region and the preset together. On firmware older than 2.8 the node restarts after saving, and the setup continues once it reconnects.
-3. **Name.** Enter the names other people see in their node lists and on their maps. On firmware that offers it, the page also has a **Status Message**. **Save** writes the names, and **Skip** moves on without saving. Licensed operators skip this page.
-4. **Nearby meshes.** On a node with the [Mesh Beacon](discovery#mesh-beacon) module, turn on **Listen for beacons** to keep invitations from nearby meshes, then tap **Join** or **Add channel** on one you have heard.
+1. **المنطقة.** ابحث في القائمة عن المنطقة التي أنت فيها. يقترح التطبيق المنطقة التي تطابق إعدادات اللغة والمنطقة لديك؛ أكّدها أو اختر غيرها. **التالي** يبقى غير متاح حتى تُختار منطقة.
+2. **الإعداد المسبق.** إعداد مودم LoRa المسبق يحدد مدى الشبكة وسرعتها، وكل من في الشبكة يستخدم الإعداد نفسه. **حفظ** يكتب المنطقة والإعداد المسبق معاً. على برنامج ثابت أقدم من 2.8 تُعاد تشغيل العقدة بعد الحفظ، ويستكمل الإعداد عندما تعيد الاتصال.
+3. **الاسم.** أدخل الأسماء التي يراها الآخرون في قوائم عقدهم وعلى خرائطهم. على البرنامج الثابت الذي يقدّمه، تحتوي الصفحة أيضاً على **رسالة الحالة**. **حفظ** يكتب الأسماء، و**تخطي** ينتقل دون حفظ. المشغّلون المرخصون يتخطون هذه الصفحة.
+4. **شبكات قريبة.** على عقدة بها وحدة [Mesh Beacon](discovery#mesh-beacon)، فعّل **الاستماع للإشارات** لاستقبال الدعوات من الشبكات القريبة، ثم اضغط **انضمام** أو **إضافة قناة** على واحدة سمعت عنها.
 
-The setup writes only to the node you are connected to, and only while that connection holds. If you close the setup, the app doesn't open it for that node again on its own. Once the region is set, the card reads **Edit radio settings**. The **Settings** screen has a row for your own node that reads **Set up radio** until the region is set and **Edit radio settings** after.
+الإعداد يكتب فقط على العقدة التي أنت متصل بها، وفقط طالما الاتصال قائم. إذا أغلقت الإعداد، لا يفتحه التطبيق لتلك العقدة مرة أخرى من تلقاء نفسه. عندما تُضبط المنطقة، لا تعود البطاقة تظهر. شاشة **الإعدادات** فيها صف لعقدتك أنت يقرأ **إعداد الجهاز** حتى تُضبط المنطقة، و**تعديل إعدادات الجهاز** بعد ذلك.
 
-Once the region is set, the tab also warns you if the node is receive-only: a **Transmit is disabled** card, reading "This device can receive but will not send anything over LoRa." Tap it to open the LoRa screen and turn **Transmit Enabled** back on. An unset region already stops the node transmitting, so the app names that first and holds the transmit card back until you have set a region.
+بعد ضبط المنطقة، يحذّرك التبويب أيضاً إذا كانت العقدة للاستقبال فقط: بطاقة **الإرسال معطّل**، تقول "هذا الجهاز يستطيع الاستقبال لكنه لن يرسل شيئاً عبر LoRa." اضغطها لفتح شاشة LoRa وإعادة تشغيل **تفعيل الإرسال**. منطقة غير مضبوطة توقف إرسال العقدة أصلاً، لذلك يذكر التطبيق ذلك أولاً ويؤجل بطاقة الإرسال حتى تضبط منطقة.
 
-These cards appear only for the node you are connected to when it is not in managed mode and its settings are writable.
+هذه البطاقات تظهر فقط للعقدة التي أنت متصل بها عندما لا تكون في الوضع المُدار وتكون إعداداتها قابلة للكتابة.
 
-For more information, see [Settings — Radio & User](settings-radio-user#lora-config).
+لمزيد من المعلومات، انظر [الإعدادات — الجهاز والمستخدم](settings-radio-user#lora-config).
 
-### Transparent mode
+### الوضع الشفاف
 
-A node in transparent mode is the radio for another program, such as meshtasticd. It passes raw LoRa frames to that program and does nothing else, so messaging, positions, node updates and remote admin do not work from the app.
+العقدة في الوضع الشفاف تكون الجهاز لبرنامج آخر، مثل meshtasticd. تمرر إطارات LoRa الخام إلى ذلك البرنامج ولا تفعل شيئاً آخر، لذلك الرسائل والمواقع وتحديثات العقد والإدارة عن بُعد لا تعمل من التطبيق.
 
-When you connect to a node that has transparent mode on, the app shows a notice with two choices:
+عندما تتصل بعقدة فيها الوضع الشفاف مفعّل، يعرض التطبيق إشعاراً بخيارين:
 
-- **Turn off** clears transparent mode and leaves every other LoRa setting as it was. This stops any host that is using the node as its radio. The app reports success once the node confirms the setting is off. If the node still reports it on, or does not answer, the notice says so and offers **Retry**.
-- **Leave on** closes the notice. A **Transparent mode is on** card stays on the **Connections** tab for the rest of the connection; tap it to open the notice again. The notice also returns the next time you connect to the node.
+- **إيقاف** يلغي الوضع الشفاف ويترك كل إعداد LoRa آخر كما هو. هذا يوقف أي مضيف يستخدم العقدة كجهازه. يُبلغ التطبيق بالنجاح عندما تؤكد العقدة أن الإعداد مطفأ. إذا ظلت العقدة تبلّغ أنه مفعّل، أو لم تجب، يقول الإشعار ذلك ويعرض **إعادة المحاولة**.
+- **إبقاء التشغيل** يغلق الإشعار. بطاقة **الوضع الشفاف مفعّل** تبقى في تبويب **الاتصالات** طوال الاتصال؛ اضغطها لفتح الإشعار مرة أخرى. الإشعار يعود أيضاً في المرة التالية التي تتصل فيها بالعقدة.
 
-While transparent mode is on, the message composer is replaced by a line saying that sending is off, and a resend or a reaction is refused with the same reason. A reply typed into a message notification is refused too, and a notification says why.
+بينما الوضع الشفاف مفعّل، يُستبدل محرر الرسائل بسطر يقول إن الإرسال متوقف، ويُرفض إعادة الإرسال أو التفاعل بالسبب نفسه. الرد المكتوب في إشعار رسالة يُرفض أيضاً، والإشعار يوضح السبب.
 
-You can also change the setting on **Settings → LoRa**, on the **Advanced** card, for the node you are connected to. Turning it off there is confirmed the same way: the notice reads the setting back and reports the result. Turning it on is confirmed too: the save finishes once the node reports transparent mode on. Firmware that does not support transparent mode ignores the setting, and the save then says so.
+يمكنك أيضاً تغيير الإعداد في **الإعدادات ← LoRa**، في بطاقة **متقدم**، للعقدة التي أنت متصل بها. إيقافه هناك يُؤكد بالطريقة نفسها: الإشعار يقرأ الإعداد ويُبلغ بالنتيجة. تشغيله يُؤكد أيضاً: الحفظ ينتهي عندما تبلّغ العقدة بأن الوضع الشفاف مفعّل. البرنامج الثابت الذي لا يدعم الوضع الشفاف يتجاهل الإعداد، والحفظ يقول ذلك.
 
-## Live Update
+## الإشعارات التكيفية
 
-On Android 16 and newer, the **Connect** tab has a **Live Update** row while you are connected. It puts one thing you choose in the status bar and in the MT_SW notification in the notification shade; nothing changes inside the app:
+على Android 16 والأحدث، تحتوي **الإعدادات** على صف **الإشعارات التكيفية** مباشرةً فوق قسم المعلومات (بجانب إدارة إشعارات التطبيق). يضع شيئاً تختاره في شريط الحالة وإشعار الخدمة:
 
-- **Mesh status:** the connection, how many nodes are online, your unread messages and your node's battery. The status bar shows the nodes online, such as `5/12`.
-- **Track a node:** one node's battery, signal, when it was last heard, its hops and its distance from your node. The status bar shows its battery, or how long ago it was heard when it reports no battery. Pick the node from a list with favorites first, then the most recently heard, or search it by name.
+- **حالة الشبكة:** كل ما يخص عقدتك — الاتصال، وعدد العقد المتصلة، والرسائل غير المقروءة، والبطارية، ومدة التشغيل، وحمل القناة ووقت البث، وحركة المرور (المُرسلة والمستقبلة والتالفة والمكررة والمُعاد بثها)، ومستوى الضوضاء، وحمل العتاد: المعالج (CPU) والذاكرة RAM وFlash وPSRAM وقوة إشارة Wi-Fi (حسب ما تبلّغ عنه العقدة). شريط الحالة يعرض العقد المتصلة، مثل `5/12`.
+- **تتبع عقدة:** بطارية العقدة المختارة وإشارتها ودورها وحمل القناة ووقت البث وحركة المرور وحمل المعالج والذاكرة (ما أرسلته العقدة آخر مرة)، ومتى سُمعت آخر مرة، وقفزاتها، ومسافتها عن عقدتك. شريط الحالة يعرض بطاريتها، أو المدة منذ آخر سماع عندما لا تبلّغ عن بطارية. اختر العقدة من قائمة فيها المفضلة أولاً، ثم الأحدث سماعاً، أو ابحث عنها بالاسم.
 
-Tap the row to start one or switch to the other. Only one runs at a time, and it is off until you start it. On a node's details, **Track in Live Update** starts tracking that node directly.
+اضغط الصف لبدء واحد، أو للتبديل إلى الآخر، أو لإيقافه. واحد فقط يعمل في كل مرة، وهو مطفأ حتى تبدأه. في تفاصيل عقدة، **التتبع في الإشعارات التكيفية** يبدأ تتبع تلك العقدة مباشرة.
 
-While one runs, the row says what it shows and has a **Stop** button, and the notification itself has a **Stop Live Update** action. Either ends it and leaves the radio connected; the notification goes back to its usual connection state and mesh statistics.
+بينما يعمل أحدها، يقول الصف ما يعرضه ولديه زر **إيقاف**، وإشعار الخدمة نفسه فيه إجراء **إيقاف الإشعارات التكيفية**. أيهما يُنهيه ويترك الجهاز متصلاً؛ ويعود الإشعار إلى حالة الاتصال المعتادة وإحصاءات الشبكة. 
 
-A dropped link keeps it running and shows the connection state until the node is back. Disconnecting, switching nodes, or deleting or ignoring the tracked node stops it. If the row says Live Updates are turned off for MT_SW, Android shows it as an ordinary notification until you allow them in system settings.
+الرابط المنقطع يبقيه يعمل ويعرض حالة الاتصال حتى تعود العقدة. قطع الاتصال، أو تبديل العقد، أو حذف العقدة المتتبعة أو تجاهلها يوقفه. إذا قال الصف إن الإشعارات التكيفية مطفأة للتطبيق، يعرضها Android كإشعار عادي حتى تسمح بها في إعدادات النظام.
 
-## Reconnection Behavior
+## سلوك إعادة الاتصال
 
-The app reconnects to the last selected node on startup. You can switch transports from the **Connect** tab at any time.
+التطبيق يعيد الاتصال بآخر عقدة مختارة عند بدء التشغيل. يمكنك تبديل النقل من تبويب **الاتصال** في أي وقت.
 
-A node serves one WebSocket connection at a time. When another app takes it ("Another app took this radio's WebSocket connection"), or the node closes it over a message that was too large, the app does not reconnect on its own, even when the network comes back. Connect again from the **Connect** tab to take it back.
+العقدة تخدم اتصال WebSocket واحداً في كل مرة. عندما يأخذه تطبيق آخر ("أخذ تطبيق آخر اتصال WebSocket لهذا الجهاز")، أو تغلقه العقدة بسبب رسالة كبيرة جداً، لا يعيد التطبيق الاتصال من تلقاء نفسه، حتى عندما تعود الشبكة. أعد الاتصال من تبويب **الاتصال** لاستعادته.
 
-To disconnect, tap the disconnect button on the **Connect** tab:
+لقطع الاتصال، اضغط زر قطع الاتصال في تبويب **الاتصال**:
 
-![Disconnect from the node](../../assets/screenshots/connections_disconnect.png)
+![قطع الاتصال بالعقدة](../../assets/screenshots/connections_disconnect.png)
 
-## Quick Settings Tile
+## بلاطة الإعدادات السريعة
 
-On Android you can add a **MT_SW** tile to Quick Settings: pull down the notification shade, tap the edit (pencil) button, and drag the tile into place.
+على Android يمكنك إضافة بلاطة **MT_SW_APP** إلى الإعدادات السريعة: اسحب لأسفل شريط الإشعارات، واضغط زر التعديل (القلم)، واسحب البلاطة إلى مكانها.
 
-- **Connected** - the tile is on and shows your node's short name. Tap it to disconnect, the same as the disconnect button on the **Connect** tab.
-- **Connecting** - the tile is on and reads "Connecting". Tap it to cancel.
-- **Disconnected** or **Device sleeping** - the tile is off. Tap it to reconnect to the node you last selected.
-- **No device selected** - tap the tile to open the **Connect** tab and pick a node.
+- **متصل** - البلاطة مفعّلة وتعرض الاسم القصير لعقدتك. اضغطها لقطع الاتصال، وهو نفس زر قطع الاتصال في تبويب **الاتصال**.
+- **جارٍ الاتصال** - البلاطة مفعّلة وتقرأ "جارٍ الاتصال". اضغطها للإلغاء.
+- **غير متصل** أو **الجهاز في وضع السكون** - البلاطة مطفأة. اضغطها لإعادة الاتصال بآخر عقدة اخترتها.
+- **لم يتم اختيار جهاز** - اضغط البلاطة لفتح تبويب **الاتصال** واختيار عقدة.
 
-Disconnecting forgets the selected node, so after a disconnect the tile opens the **Connect** tab. If Android does not let the app reconnect in the background, the tile opens the app instead and the connection starts from there. On a locked phone the tile asks you to unlock first.
+قطع الاتصال ينسى العقدة المختارة، لذلك بعد قطع الاتصال تفتح البلاطة تبويب **الاتصال**. إذا لم يسمح Android للتطبيق بإعادة الاتصال في الخلفية، تفتح البلاطة التطبيق بدلاً من ذلك، ويبدأ الاتصال من هناك. على هاتف مقفل تطلب البلاطة فتح القفل أولاً.
 
-## Desktop Connections
+## اتصالات الحاسوب
 
-On Desktop (Linux/macOS/Windows), the app supports:
+على الحاسوب المكتبي (Linux/macOS/Windows)، يدعم التطبيق:
+- **بلوتوث (BLE)** — عبر مكتبة Kable؛ يعمل على macOS وLinux وWindows
+- **تسلسلي عبر USB** — طريقة الاتصال السلكي الأساسية
+- **TCP/IP** — للعقد المتصلة بالشبكة، أو [WebSocket](#websocket) مع عنوان `ws://`
 
-- **Bluetooth (BLE)** — via the Kable library; works on macOS, Linux, and Windows
-- **USB Serial** — primary wired connection method
-- **TCP/IP** — for network-connected nodes, or [WebSocket](#websocket) with a `ws://` URL
+انظر [تطبيق الحاسوب](desktop) للتفاصيل الخاصة بكل منصة واختصارات لوحة المفاتيح.
 
-See [Desktop App](desktop) for platform-specific details and keyboard shortcuts.
+## اتصالات الويب
 
-## Web Connections
+تطبيق الويب يصل إلى الجهاز عبر واجهات البلوتوث والمنفذ التسلسلي الخاصة بالمتصفح، وعبر [WebSocket](#websocket) على الشبكة، لذلك ما يعرضه يعتمد على المتصفح:
 
-The web app reaches a radio through the browser's own Bluetooth and serial APIs, and over [WebSocket](#websocket) on the network, so what it offers depends on the browser:
+| النقل | يعمل في |
+|---|---|
+| بلوتوث | Chrome وEdge وOpera على Windows وmacOS وChromeOS وAndroid. Chrome على Linux يحتاج إلى `chrome://flags/#enable-experimental-web-platform-features`. |
+| تسلسلي عبر USB | Chrome وEdge وOpera على الحاسوب. |
+| الشبكة | كل المتصفحات، إلى عقدة تقدم واجهة WebSocket لتطبيق الهاتف. المتصفح لا يستطيع فتح اتصال TCP على المنفذ `4403`. |
 
-| Transport      | Works in                                                                                                                                                                           |
-| -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| إعدادات بلوتوث | Chrome, Edge and Opera on Windows, macOS, ChromeOS and Android. Chrome on Linux needs `chrome://flags/#enable-experimental-web-platform-features`. |
-| USB serial     | Chrome, Edge and Opera on a computer.                                                                                                                              |
-| Network        | Every browser, to a node that serves the WebSocket phone API. A browser cannot open the TCP connection on port `4403`.                             |
+المحدد يعرض فقط النقلات التي يملكها هذا المتصفح، والبطاقة تذكر ما هو ناقص وأي المتصفحات تملكه. Firefox وSafari لا يملكان بلوتوث ولا تسلسلي، لذلك يعرضان **الشبكة** فقط.
 
-The selector shows only the transports this browser has, and a card names what is missing and which browsers have it. Firefox and Safari have neither Bluetooth nor serial, so they offer only **Network**.
+- **بلوتوث:** **البحث عن أجهزة بلوتوث** يفتح قائمة اختيار الجهاز في المتصفح. اختيار العقدة هناك هو الاختيار نفسه، ويتصل التطبيق فوراً. العقدة التي تحتاج إلى إقران تجعل النظام يطلب رمز PIN الخاص بها، وهو الظاهر على شاشة العقدة أو رمز PIN الثابت.
+- **تسلسلي عبر USB:** المتصفح يعرض فقط المنافذ التي سمحت لهذا الموقع باستخدامها، لذلك لا تظهر عقدة موصولة من تلقاء نفسها. **إضافة جهاز تسلسلي…** يفتح منتقي المنافذ في المتصفح، مُرشَّحاً إلى شرائح ولوحات USB التسلسلية التي تستخدمها عقد mesh، ويتصل بالمنفذ الذي تختاره. **عرض كل المنافذ التسلسلية…** يفتحه دون تصفية. اللوحة المعروفة تظهر باسمها، مثل RAK4631، والمنافذ الأخرى بشريحتها أو معرّف USB الخاص بها.
+- **الشبكة:** **إضافة جهاز يدوياً…** يقبل عنوان `ws://` أو `wss://`، أو اسم مضيف مجرد. المضيف المجرد على المنفذ `443` أو `9443`، وهي المنافذ التي يقدم عليها البرنامج الثابت TLS، يتصل بـ `wss://`، وعلى المنفذ `80` يتصل بـ `ws://`؛ على أي منفذ آخر يستخدم `wss://` عندما تكون الصفحة نفسها مفتوحة عبر `https://`، وإلا فـ `ws://`. على meshtasticd استخدم المنفذ `9443`: منفذه العادي `HTTPPort` يستمع على العقدة نفسها فقط، إلا إذا ضُبط `HTTPBindAll`. عنوان IPv6 يوضع بين أقواس، مثل `[fd00::1]`. لا يوجد بحث عن الشبكة في المتصفح. عنوان `wss://` يحتاج إلى قبول شهادة العقدة أولاً: افتح `https://` وعنوان العقدة ومنفذها في تبويب، مثل `https://192.168.1.50:9443`، واقبل التحذير. Chrome يطلب السماح بالوصول إلى الشبكة المحلية في المرة الأولى التي تصل فيها صفحة مفتوحة عبر `https://` إلى عقدة؛ بعض المتصفحات تمنع عنوان `ws://` من مثل هذه الصفحة، لذلك استخدم `wss://` هناك. المتصفح لا يخبر الصفحة بسبب فشل WebSocket، لذلك رسالة التطبيق تسرد ما يجب فحصه للعنوان الذي جرّبه.
 
-- **Bluetooth:** **Scan for Bluetooth devices** opens the browser's device chooser. Picking a node there is the selection, and the app connects at once. A node that needs pairing makes the system ask for its PIN, the one on the node's screen or its fixed PIN.
-- **USB serial:** the browser lists only the ports you have allowed this site to use, so a plugged-in node does not appear on its own. **Add serial device…** opens the browser's port chooser, filtered to the USB serial chips and boards MT_SW nodes use, and connects to the port you pick. **Show all serial ports…** opens it unfiltered. A known board shows by name, such as RAK4631, and other ports by their chip or USB ID.
-- **Network:** **Add device manually…** takes a `ws://` or `wss://` URL, or a bare host. A bare host on port `443` or `9443`, the ports firmware serves TLS on, connects with `wss://`, and on port `80` with `ws://`; on any other port it uses `wss://` when the page itself was opened over `https://` and `ws://` otherwise. On meshtasticd use port `9443`: its plain `HTTPPort` listens only on the node itself unless `HTTPBindAll` is set. An IPv6 address goes in brackets, such as `[fd00::1]`. There is no network scan in a browser. A `wss://` address needs the node's certificate accepted first: open `https://` and the node's address and port in a tab, such as `https://192.168.1.50:9443`, and accept the warning. Chrome asks to allow local network access the first time a page opened over `https://` reaches a node; some browsers block a `ws://` address from such a page, so use `wss://` there. A browser does not tell the page why a WebSocket failed, so the app's message lists what to check for the address it tried.
+## مواضيع ذات صلة
 
-## Related Topics
-
-- [Getting Started](onboarding) — first-launch setup and permissions
-- [Settings — Radio & User](settings-radio-user) — Bluetooth, region, and network configuration
-- [Messages & Channels](messages-and-channels) — send your first message once the node is connected
-- [Nodes](nodes) — see who else is on your mesh
-- [Desktop App](desktop) — desktop-specific connection details
-- [Supported devices](https://meshtastic.org/docs/hardware/devices) — full list of compatible nodes on meshtastic.org
+- [البدء](onboarding) — الإعداد عند أول تشغيل والأذونات
+- [الإعدادات — الجهاز والمستخدم](settings-radio-user) — إعدادات البلوتوث والمنطقة والشبكة
+- [الرسائل والقنوات](messages-and-channels) — أرسل أول رسالة بعد اتصال العقدة
+- [العقد](nodes) — اعرف من غيرك على شبكتك mesh
+- [تطبيق الحاسوب](desktop) — تفاصيل الاتصال الخاصة بالحاسوب
+- [الأجهزة المدعومة](https://meshtastic.org/docs/hardware/devices) — القائمة الكاملة للعقد المتوافقة على meshtastic.org

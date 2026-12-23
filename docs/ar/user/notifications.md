@@ -1,6 +1,6 @@
 ---
-title: Notifications
-parent: User Guide
+title: الإشعارات
+parent: دليل المستخدم
 nav_order: 18
 last_updated: 2026-12-22
 description: What each MT_SW notification is for, how to silence one kind without the others, and what you can do from a message notification or a watch.
@@ -11,68 +11,75 @@ aliases:
   - smartwatch
 ---
 
-# Notifications
+# الإشعارات
 
-MT_SW posts a notification when something on the mesh needs you while the app is out of sight: a message, a new node, a low battery, or a notice from your node. Each kind is its own Android notification category, so you can silence one and keep the rest.
+يرسل MT_SW إشعاراً عندما يحتاجك شيء على الـ mesh بينما التطبيق خارج النظر: رسالة، أو عقدة جديدة، أو بطارية منخفضة، أو تنبيه من عقدتك. كل نوع له فئة إشعار Android خاصة به، لذلك يمكنك إسكات نوع واحد والإبقاء على الباقي.
 
-## Notification categories
+## فئات الإشعارات
 
-To see the categories, tap **App Notifications** in the **Information** section of **Settings**. It opens Android's notification settings for MT_SW, where the categories sit in three groups.
+لرؤية الفئات، اضغط **إشعارات التطبيق** في قسم **المعلومات** من **الإعدادات**. يفتح إعدادات إشعارات Android الخاصة بـ MT_SW، حيث تقع الفئات في ثلاث مجموعات.
 
-| Group   | Category                                                      | Posted for                                                                      | Tapping it opens                                          |
-| ------- | ------------------------------------------------------------- | ------------------------------------------------------------------------------- | --------------------------------------------------------- |
-| الرسائل | Direct message notifications                                  | A message sent directly to you                                                  | The conversation                                          |
-| الرسائل | Broadcast message notifications                               | A message on one of your channels                                               | The channel                                               |
-| الرسائل | Reaction notifications                                        | An emoji reaction to a message in one of your conversations                     | The conversation                                          |
-| الرسائل | Waypoint notifications                                        | A waypoint shared on the mesh, or a geofence crossing                           | The waypoint on the map                                   |
-| الرسائل | Alert notifications                                           | A critical alert from a node                                                    | The conversation                                          |
-| Mesh    | إشعارات العقدة الجديدة                                        | A node heard for the first time                                                 | The node's details, or the node list when several are new |
-| Mesh    | Mesh invitation notifications                                 | An invitation to join a nearby mesh                                             | Local Mesh Discovery                                      |
-| Mesh    | Low battery notifications (favorite nodes) | A favorite node's battery running low                                           | The node's details                                        |
-| الجهاز  | خدمة الإشعارات                                                | The connection to your node while the app runs in the background                | The app                                                   |
-| الجهاز  | إشعارات انخفاض شدة البطارية                                   | Your node's battery running low                                                 | The node's details                                        |
-| الجهاز  | Radio notifications                                           | Notices from your node, such as key verification requests and security warnings | The app                                                   |
-| الجهاز  | Update and connection notifications                           | A firmware update for your node, or a problem reconnecting to it                | Firmware update, or Connections                           |
+على iPhone/iPad يسمى هذا الصف **الإشعارات (في إعدادات iPhone)** ويفتح صفحة التطبيق في إعدادات iPhone. فيها إعدادات الإشعارات الخاصة بالنظام (الصوت والبانرات والشارة وشاشة القفل) ومفاتيح تحدد أي أحداث تُظهر إشعاراً: الرسالة المباشرة، والعقد الجديدة، والبطارية المنخفضة، والتفاعلات، ونقاط الطريق، والصوت أثناء فتح التطبيق. التغيير في إعدادات iPhone يعمل فوراً، والتغييرات التي يجريها التطبيق نفسه (مثل الإيقاف التلقائي لإشعارات العقد الجديدة في حدث) تظهر هناك.
 
-By default, direct messages, alerts and notices from your node pop up on screen, mesh invitations and the service notification arrive without a sound, and the rest make a sound. Android keeps whatever you change on a category, and the app cannot change it back.
+| المجموعة | الفئة | تُرسل عند | الضغط عليها يفتح |
+|---|---|---|---|
+| الرسائل | إشعارات الرسائل المباشرة | رسالة أُرسلت إليك مباشرة | المحادثة |
+| الرسائل | إشعارات رسائل البث | رسالة في إحدى قنواتك | القناة |
+| الرسائل | إشعارات التفاعلات | تفاعل بإيموجي على رسالة في إحدى محادثاتك | المحادثة |
+| الرسائل | إشعارات نقاط الطريق | نقطة طريق مشتركة على الـ mesh، أو عبور حدود جغرافية | نقطة الطريق على الخريطة |
+| الرسائل | إشعارات التنبيه | تنبيه حرج من عقدة | المحادثة |
+| الـ mesh | إشعارات العقد الجديدة | عقدة سُمعت لأول مرة | تفاصيل العقدة، أو قائمة العقد عندما تكون عدة عقد جديدة |
+| الـ mesh | مراقب العقدة | عقدة صامتة لأكثر من المدة المضبوطة لها في المراقب | تفاصيل العقدة |
+| الـ mesh | إشعارات دعوات الـ mesh | دعوة للانضمام إلى mesh قريب | اكتشاف الـ mesh المحلي |
+| الـ mesh | إشعارات البطارية المنخفضة (العقد المفضلة) | بطارية عقدة مفضلة تنخفض | تفاصيل العقدة |
+| الجهاز | إشعارات الخدمة | الاتصال بعقدتك بينما التطبيق يعمل في الخلفية | التطبيق |
+| الجهاز | إشعارات البطارية المنخفضة | بطارية عقدتك تنخفض | تفاصيل العقدة |
+| الجهاز | إشعارات الجهاز | تنبيهات من عقدتك، مثل طلبات التحقق من المفاتيح وتحذيرات الأمان | التطبيق |
+| الجهاز | إشعارات التحديث والاتصال | تحديث برنامج ثابت لعقدتك، أو مشكلة في إعادة الاتصال بها | تحديث البرنامج الثابت، أو الاتصالات |
 
-Alert notifications play an alarm sound. To let them through Do Not Disturb as well, open the category and allow it to override Do Not Disturb, which is the step [Getting Started](onboarding#critical-alerts-permission) offers during setup.
+افتراضياً، الرسائل المباشرة والتنبيهات والتنبيهات من عقدتك تظهر فوق الشاشة، ودعوات الـ mesh وإشعار الخدمة تصل بدون صوت، والباقي يصدر صوتاً. Android يحتفظ بأي تغيير تجريه على فئة، والتطبيق لا يستطيع إعادته.
 
-New nodes share one notification, which counts them and lists the newest five. It alerts at most once every 15 minutes and updates without a sound in between.
+إشعارات التنبيه تشغّل صوت إنذار. لكي تمرّ أيضاً من خلال "عدم الإزعاج"، افتح الفئة واسمح لها بتجاوز "عدم الإزعاج"، وهي الخطوة التي يقترحها [البدء](onboarding#critical-alerts-permission) أثناء الإعداد.
 
-The service notification stays in the shade while MT_SW is connected in the background. It shows the connection state, and also shows progress while a firmware update or a preset scan runs. On Android 16 and newer you can turn it into a [Live Update](connections#live-update) that shows your mesh or one node in the status bar and in this notification, with a **Stop Live Update** action to end it.
+العقد الجديدة تشترك في إشعار واحد، يحسبها ويعرض أحدث خمس. ينبّه مرة واحدة كحد أقصى كل 15 دقيقة، ويُحدَّث بدون صوت فيما بين ذلك.
 
-On a TV the app disconnects from your node when you leave it, once any firmware update or preset scan has finished, and reconnects when you open it again.
+إشعار الخدمة يبقى في الشريط بينما MT_SW متصل في الخلفية. يعرض حالة الاتصال، ويعرض أيضاً التقدم أثناء تشغيل تحديث برنامج ثابت أو فحص إعداد مسبق. على Android 16 والأحدث يمكنك تحويله إلى [إشعار تكيفي](connections#adaptive-notifications) يعرض الـ mesh الخاص بك أو عقدة واحدة في شريط الحالة.
 
-> ℹ️ **Note:** The Desktop app has no notification categories. It switches notifications from its own settings instead, described in [Notification Preferences](desktop#notification-preferences).
+على التلفاز يقطع التطبيق الاتصال بعقدتك عندما تغادره، بعد انتهاء أي تحديث برنامج ثابت أو فحص إعداد مسبق، ويعيد الاتصال عندما تفتحه مرة أخرى.
 
-## When a message notifies you
+> ℹ️ **ملاحظة:** تطبيق الحاسوب ليس لديه فئات إشعارات. بدلاً من ذلك يشغّل الإشعارات من إعداداته الخاصة، كما هو موضح في [تفضيلات الإشعارات](desktop#notification-preferences).
 
-One notification collects each conversation's recent messages. Whether a new message adds to it depends on where you are:
+## متى تُعلمك رسالة
 
-- **Reading that conversation:** nothing is posted, since the message is already on screen.
-- **In the app, on another screen:** the notification updates without a sound.
-- **Anywhere else:** the notification updates and alerts you as its category is set to.
+إشعار واحد يجمع الرسائل الأخيرة لكل محادثة. هل الرسالة الجديدة تُضاف إليه يعتمد على مكانك:
 
-Muting a conversation or a channel stops its notifications, except for a message that mentions you. Muting a node stops its notifications even when it mentions you. How to mute is in [Messages & Channels](messages-and-channels). A critical alert still alerts you while you are reading its conversation, and only muting silences it. A channel muted on the radio is silenced on the phone too, except for a critical alert or a message that mentions you.
+- **تقرأ تلك المحادثة:** لا يُرسل شيء، لأن الرسالة معروضة على الشاشة بالفعل.
+- **داخل التطبيق، على شاشة أخرى:** الإشعار يُحدَّث بدون صوت.
+- **في أي مكان آخر:** الإشعار يُحدَّث ويُنبّهك حسب إعداد فئته.
 
-## Acting from a notification
+كتم محادثة أو قناة يوقف إشعاراتها، باستثناء الرسالة التي تذكرك. كتم عقدة يوقف إشعاراتها حتى عندما تذكرك. طريقة الكتم موضحة في [الرسائل والقنوات](messages-and-channels). التنبيه الحرج ينبّهك حتى وأنت تقرأ محادثته، والكتم وحده يُسكته. قناة مكتومة على الجهاز تُسكت أيضاً على الهاتف، باستثناء التنبيه الحرج أو الرسالة التي تذكرك.
 
-A message notification has three actions:
+## التصرف من الإشعار
 
-- **Reply** sends a message to that conversation without opening the app. The notification then updates to show your reply.
-- **Mark as read** clears the conversation's unread count and dismisses the notification.
-- **👍** reacts to the newest message with a thumbs-up.
+لرسالة الإشعار ثلاثة إجراءات:
 
-On Android 11 and newer, a message notification can also open as a floating bubble, described in [Conversation Bubbles](messages-and-channels#conversation-bubbles).
+- **رد** يرسل رسالة إلى تلك المحادثة دون فتح التطبيق. الإشعار بعدها يُحدَّث ليُظهر ردك.
+- **تعليم كمقروء** يمسح عداد غير المقروء للمحادثة ويُغلق الإشعار.
+- **👍** يتفاعل مع أحدث رسالة بإبهام إلى الأعلى.
 
-## On a watch
+على Android 11 والأحدث، إشعار الرسالة يمكن أيضاً أن يُفتح كفقاعة عائمة، كما هو موضح في [فقاعات المحادثة](messages-and-channels#conversation-bubbles).
 
-A Wear OS watch paired with your phone shows every MT_SW notification except the service notification, which Android keeps on the phone because it never goes away. A message notification keeps its actions on the watch, and **Reply** there can offer suggested replies. The watch's own notification settings decide whether MT_SW appears on it at all.
+## على الساعة
 
-## Related Topics
+ساعة Wear OS المقترنة بهاتفك تعرض كل إشعارات MT_SW باستثناء إشعار الخدمة، الذي يبقيه Android على الهاتف لأنه لا يختفي أبداً. إشعار الرسالة يحتفظ بإجراءاته على الساعة، و**رد** هناك يمكن أن يعرض ردوداً مقترحة. إعدادات الإشعارات الخاصة بالساعة هي التي تقرر إن كان MT_SW يظهر عليها أصلاً.
 
-- [Messages & Channels](messages-and-channels) — muting conversations and nodes, bubbles, and message states
-- [Getting Started](onboarding) — the notification and critical alert steps of setup
-- [Firmware Updates](firmware) — the screen an update notification opens
-- [Local Mesh Discovery](discovery) — what a mesh invitation offers
+## إشعارات الاختبار
+
+في الإعدادات (الحاسوب والهاتف) توجد ثلاثة أزرار اختبار: "اختبار الإنذار (SOS)" و"اختبار تنبيه من الجهاز" و"اختبار إشعار عقدة جديدة". تعرض فوراً كيف تبدو هذه الإشعارات وهل تصل أصلاً، بدون انتظار حدث حقيقي. النوع المطفأ في الإعدادات لا يصل كاختبار أيضاً. اختبار مراقب العقدة موجود في تفاصيل العقدة.
+
+## مواضيع ذات صلة
+
+- [الرسائل والقنوات](messages-and-channels) — كتم المحادثات والعقد، والفقاعات، وحالات الرسائل
+- [البدء](onboarding) — خطوات الإشعارات والتنبيهات الحرجة أثناء الإعداد
+- [تحديثات البرنامج الثابت](firmware) — الشاشة التي يفتحها إشعار التحديث
+- [اكتشاف الـ mesh المحلي](discovery) — ما تقدمه دعوة الـ mesh

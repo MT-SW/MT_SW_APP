@@ -1,8 +1,8 @@
 ---
-title: Node Metrics
-parent: User Guide
+title: مقاييس node
+parent: دليل المستخدم
 nav_order: 5
-last_updated: 2026-12-03
+last_updated: 2026-11-20
 description: Telemetry dashboards for each mesh node — device health, environment sensors, air quality, signal quality, power, traceroute, and position history.
 aliases:
   - metrics
@@ -11,203 +11,203 @@ aliases:
   - signal
 ---
 
-# Node Metrics
+# مقاييس node
 
-The node detail screen provides comprehensive telemetry and metrics for each node on your mesh.
+تقدم شاشة تفاصيل node قياسات عن بُعد ومقاييس شاملة لكل node في mesh الخاصة بك.
 
-## Viewing Metrics
+## عرض المقاييس
 
-1. Navigate to **Nodes**.
-2. Tap the node you want to inspect.
-3. Scroll to the **Telemetry** section and find the category you want — **Signal Quality**, **Device Metrics**, **Environment Metrics**, **Air-Quality Metrics**, **Power Metrics**, **Position**, and the rest.
-4. Tap the refresh button on a row to ask the node for a fresh reading. The chart button beside it opens that category's history, and appears once the node has reported that kind of telemetry.
+1. انتقل إلى **العقد**.
+2. اضغط على الـ node الذي تريد فحصه.
+3. مرّر إلى قسم **القياسات عن بُعد** واعثر على الفئة التي تريدها — **جودة الإشارة**، **مقاييس الجهاز**، **مقاييس البيئة**، **مقاييس جودة الهواء**، **مقاييس الطاقة**، **الموقع**، والبقية.
+4. اضغط زر التحديث في أي صف لطلب قراءة جديدة من الـ node. زر المخطط بجانبه يفتح سجل تلك الفئة، ويظهر بعد أن يبلغ الـ node عن ذلك النوع من القياسات.
 
-![Node detail — local device](../../assets/screenshots/nodes_detail_local.png)
+![تفاصيل node — الجهاز المحلي](../../assets/screenshots/nodes_detail_local.png)
 
-The **Position** row expands to show location data for nodes that share GPS:
+يتوسع صف **الموقع** ليعرض بيانات الموقع للعقد التي تشارك GPS:
 
-![Position inline content](../../assets/screenshots/nodes_position.png)
+![محتوى الموقع المضمّن](../../assets/screenshots/nodes_position.png)
 
-> ℹ️ **Note:** Metrics are only available when they have been reported by the remote node. Metrics update at intervals configured on each node's telemetry settings.
+> ℹ️ **ملاحظة:** المقاييس متاحة فقط عندما يبلغ عنها الـ node البعيد. تُحدَّث المقاييس على الفترات المضبوطة في إعدادات القياسات عن بُعد لكل node.
 
-## Device Metrics
+## مقاييس الجهاز
 
-Basic operating information reported by each node:
+معلومات التشغيل الأساسية التي يبلغ عنها كل node:
 
-| Metric        | الوصف                                                    |
-| ------------- | -------------------------------------------------------- |
-| Battery Level | Current battery percentage                               |
-| شدة التيار    | Battery voltage reading                                  |
-| ChUtil        | Percentage of local airtime in use                       |
-| AirUtil       | Percentage of the last hour this node spent transmitting |
-| Uptime        | Time since last reboot                                   |
+| المقياس | الوصف |
+|--------|-------------|
+| مستوى البطارية | نسبة البطارية الحالية |
+| الجهد | قراءة جهد البطارية |
+| ChUtil | نسبة وقت البث المحلي المستخدم |
+| AirUtil | نسبة الساعة الأخيرة التي أرسل فيها هذا الـ node |
+| وقت التشغيل | الوقت منذ آخر إعادة تشغيل |
 
-Device Metrics has no cards on the node detail screen. Use the chart button on its row to open the Device Metrics screen, where battery level, voltage, ChUtil, and AirUtil are plotted over time and every reading — uptime included — is listed with its timestamp underneath. Pick a time frame at the top of the screen, and use the save icon in the app bar to export the visible history as CSV.
+لا تحتوي مقاييس الجهاز على بطاقات في شاشة تفاصيل الـ node. استخدم زر المخطط في صفها لفتح شاشة مقاييس الجهاز، حيث ترسم مستوى البطارية والجهد وChUtil وAirUtil عبر الزمن، وتُدرج كل قراءة — بما فيها وقت التشغيل — مع طابعها الزمني أسفلها. اختر إطاراً زمنياً من أعلى الشاشة، واستخدم أيقونة الحفظ في الشريط العلوي لتصدير السجل المرئي كملف CSV.
 
-> 💡 **Tip:** Where a category does show cards — Environment, Air Quality, and Power — touch & hold a card to copy its value to the clipboard. On a chart screen, pinch to zoom the time axis.
+> 💡 **نصيحة:** حيث تعرض فئة بطاقات — البيئة وجودة الهواء والطاقة — اضغط مطولاً على البطاقة لنسخ قيمتها إلى الحافظة. في شاشة المخطط، قرّب بإصبعين لتكبير المحور الزمني.
 
-## Environment Metrics
+## مقاييس البيئة
 
-Environmental sensor data (requires compatible hardware):
+بيانات مستشعرات البيئة (تحتاج عتاداً متوافقاً):
 
-| Metric                               | Sensor Examples       |
-| ------------------------------------ | --------------------- |
-| الحرارة                              | BME280, BME680, SHT31 |
-| الرطوبة                              | BME280, BME680, SHT31 |
-| الضغط الجوي                          | BME280, BMP280        |
-| Gas Resistance                       | BME680                |
-| IAQ (Air Quality) | BME680                |
+| المقياس | أمثلة المستشعرات |
+|--------|-----------------|
+| الحرارة | BME280، BME680، SHT31 |
+| الرطوبة | BME280، BME680، SHT31 |
+| الضغط الجوي | BME280، BMP280 |
+| مقاومة الغاز | BME680 |
+| IAQ (جودة هواء داخلي) | BME680 |
 
-Environment metrics are charted over time, one chart per unit, stacked: temperature, humidity, pressure, and each other reading the node reports get their own chart with the unit on the Y axis. Humidity and soil moisture run from 0 to 100%. A unit with no data gets no chart.
+تُرسم مقاييس البيئة عبر الزمن، مخطط واحد لكل وحدة، مكدّسة: الحرارة والرطوبة والضغط، وكل قراءة أخرى يبلغ عنها الـ node تحصل على مخطط خاص بها مع الوحدة على المحور الصادي. الرطوبة ورطوبة التربة تتراوحان من 0 إلى 100%. الوحدة التي لا توجد لها بيانات لا تحصل على مخطط.
 
-The BME680 **IAQ (Indoor Air Quality)** index is a single 0–500+ value derived from gas resistance, shown against a seven-band scale. Each band has a color and a label:
+مؤشر **IAQ (جودة الهواء الداخلي)** في BME680 قيمة واحدة من 0 إلى 500+ مشتقة من مقاومة الغاز، وتُعرض على مقياس من سبع فئات. لكل فئة لون وتسمية:
 
-| معدل جودة الهواء الداخلي | Label               |
-| ------------------------ | ------------------- |
-| 0–50                     | Excellent           |
-| 51–100                   | جيد                 |
-| 101–150                  | Lightly Polluted    |
-| 151–200                  | Moderately Polluted |
-| 201–250                  | Heavily Polluted    |
-| 251–350                  | Severely Polluted   |
-| 351 and up               | Extremely Polluted  |
+| IAQ | التسمية |
+|-----|-------|
+| 0–50 | ممتاز |
+| 51–100 | جيد |
+| 101–150 | ملوّث خفيفاً |
+| 151–200 | ملوّث بدرجة متوسطة |
+| 201–250 | ملوّث بشدة |
+| 251–350 | ملوّث بشدة جداً |
+| 351 فأكثر | ملوّث بشدة قصوى |
 
-On a node's detail screen the **IAQ** tile leads the environment readings. It shows the value with its band label, such as **120 (Lightly Polluted)**, in the band's color, with a gradient bar marking where the value falls on the scale. Tap it to open the legend.
+في شاشة تفاصيل node تتصدر بطاقة **IAQ** قراءات البيئة. تعرض القيمة مع تسمية فئتها، مثل **120 (ملوّث خفيفاً)**، بلون الفئة، مع شريط متدرج يحدد موضع القيمة على المقياس. اضغط عليها لفتح المفتاح.
 
-![IAQ legend listing the seven bands with their colors](../../assets/screenshots/node-metrics_iaq_scale.png)
+![مفتاح IAQ يسرد الفئات السبع مع ألوانها](../../assets/screenshots/node-metrics_iaq_scale.png)
 
-> 💡 **Tip:** Environment metrics require a sensor connected to the remote node. Not all nodes report environmental data. See [Telemetry & Sensors](telemetry-and-sensors) for a full list of supported sensors.
+> 💡 **نصيحة:** مقاييس البيئة تحتاج مستشعراً متصلاً بالـ node البعيد. ليست كل العقد تبلغ عن بيانات البيئة. راجع [القياسات عن بُعد والمستشعرات](telemetry-and-sensors) للقائمة الكاملة للمستشعرات المدعومة.
 
-## Air Quality Metrics
+## مقاييس جودة الهواء
 
-Air Quality is a dedicated metrics view for nodes equipped with a particulate-matter, gas index or CO₂ sensor. It is **separate from the BME680 IAQ reading** listed under Environment Metrics — IAQ is a single gas-resistance-derived index, while the Air Quality view charts the particulate, VOC, NOx and CO₂ measurements.
+جودة الهواء عرض مقاييس مخصص للعقد المزودة بمستشعر للجسيمات أو مؤشر الغازات أو CO₂. وهو **منفصل عن قراءة IAQ الخاصة بـ BME680** المدرجة تحت مقاييس البيئة — فـ IAQ مؤشر واحد مشتق من مقاومة الغاز، بينما يرسم عرض جودة الهواء قياسات الجسيمات وVOC وNOx وCO₂.
 
-The indexes come first, then CO₂, then the raw particulate readings: AQI, VOC Index, NOx Index, CO₂, PM2.5, PM1.0, PM10.
+تأتي المؤشرات أولاً، ثم CO₂، ثم قراءات الجسيمات الخام: AQI، ومؤشر VOC، ومؤشر NOx، وCO₂، وPM2.5، وPM1.0، وPM10.
 
-| Metric                | Unit      | الوصف                                                                                                                                                                                                                                                                                           |
-| --------------------- | --------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| AQI                   | EPA index | EPA **NowCast** AQI computed from the node's recent PM2.5 history, with a color-coded severity label and a gradient bar. Readings are averaged per clock hour, as EPA does, and the AQI shows while 2 of the last 3 clock hours have a reading. |
-| VOC Index             | 1–500     | Sensirion VOC index (SGP40, SGP41, SEN5x): **Normal** up to 100, **Moderate** up to 250, **High** up to 400, **Very High** above, with a gradient bar                                                                                                        |
-| NOx Index             | 1–500     | Sensirion NOx index (SGP41, SEN5x): **Normal** up to 20, **Moderate** up to 150, **High** up to 300, **Very High** above, with a gradient bar                                                                                                                |
-| CO₂                   | ppm       | Carbon dioxide concentration                                                                                                                                                                                                                                                                    |
-| PM2.5 | µg/m³     | Particulate matter up to 2.5 microns                                                                                                                                                                                                                                            |
-| PM1.0 | µg/m³     | Particulate matter up to 1.0 micron                                                                                                                                                                                                                                             |
-| PM10                  | µg/m³     | Particulate matter up to 10 microns                                                                                                                                                                                                                                                             |
-| CO₂ temperature       | °C / °F   | Temperature reported by the CO₂ sensor itself (e.g. SCD4x)                                                                                                                                                                                   |
-| CO₂ humidity          | %         | Relative humidity reported by the CO₂ sensor                                                                                                                                                                                                                                                    |
+| المقياس | الوحدة | الوصف |
+|--------|------|-------------|
+| AQI | مؤشر EPA | مؤشر **NowCast** لـ EPA محسوب من سجل PM2.5 الأخير للـ node، مع تسمية شدة ملوّنة وشريط متدرج. تُحسب القراءات كمتوسط لكل ساعة من الساعة، كما تفعل EPA، ويظهر AQI طالما توجد قراءة في ساعتين من آخر ثلاث ساعات |
+| مؤشر VOC | 1–500 | مؤشر Sensirion VOC (SGP40 وSGP41 وSEN5x): **طبيعي** حتى 100، و**متوسط** حتى 250، و**مرتفع** حتى 400، و**مرتفع جداً** فوق ذلك، مع شريط متدرج |
+| مؤشر NOx | 1–500 | مؤشر Sensirion NOx (SGP41 وSEN5x): **طبيعي** حتى 20، و**متوسط** حتى 150، و**مرتفع** حتى 300، و**مرتفع جداً** فوق ذلك، مع شريط متدرج |
+| CO₂ | ppm | تركيز ثاني أكسيد الكربون |
+| PM2.5 | µg/m³ | جسيمات بقطر حتى 2.5 ميكرون |
+| PM1.0 | µg/m³ | جسيمات بقطر حتى 1.0 ميكرون |
+| PM10 | µg/m³ | جسيمات بقطر حتى 10 ميكرون |
+| حرارة CO₂ | °C / °F | الحرارة التي يبلغ عنها مستشعر CO₂ نفسه (مثل SCD4x) |
+| رطوبة CO₂ | % | الرطوبة النسبية التي يبلغ عنها مستشعر CO₂ |
 
-CO₂ readings are color-coded by severity so you can read air quality at a glance:
+قراءات CO₂ ملوّنة حسب الشدة حتى تقرأ جودة الهواء بنظرة واحدة:
 
-| Band     | CO₂ Range (ppm) | Color    |
-| -------- | ---------------------------------- | -------- |
-| جيد      | < 1000    | Green    |
-| Stuffy   | < 2000    | Amber    |
-| Poor     | < 5000    | Orange   |
-| Unsafe   | < 30000   | Red      |
-| Evacuate | ≥ 30000                            | Dark red |
+| الفئة | نطاق CO₂ (ppm) | اللون |
+|------|-----------------|-------|
+| جيد | < 1000 | أخضر |
+| خانق | < 2000 | كهرماني |
+| سيئ | < 5000 | برتقالي |
+| غير آمن | < 30000 | أحمر |
+| أخلِ المكان | ≥ 30000 | أحمر داكن |
 
-![Air quality readings with color-coded CO₂ severity](../../assets/screenshots/node-metrics_air_quality.png)
+![قراءات جودة الهواء مع شدة CO₂ ملوّنة](../../assets/screenshots/node-metrics_air_quality.png)
 
-The **Air-Quality Metrics** row is always listed on the node detail screen; its chart button appears once the node has reported air-quality telemetry. From the Air Quality view you can:
+صف **مقاييس جودة الهواء** مدرج دائماً في شاشة تفاصيل الـ node؛ يظهر زر مخططه بعد أن يبلغ الـ node عن قياسات جودة الهواء. من عرض جودة الهواء يمكنك:
 
-- Select a **time frame** for the charts. Particulate readings share one axis scaled so zero readings stay visible, and CO₂ has its own axis on the right so it can't flatten them.
-- Filter with **metric chips** — only metrics that have data are shown. While the log has an AQI, the chart starts on the indexes and CO₂, and the particulate readings stay off the chart and out of the log entries that have an AQI. A chip you turn on or off stays that way the next time you open the view; the Environment chart's legend chips work the same way.
-- Tap the **AQI**, **VOC Index** or **NOx Index** tile on the node's detail screen to open its legend.
-- **Refresh / request** the latest air-quality telemetry.
-- **Export to CSV** for analysis in a spreadsheet.
+- اختيار **إطار زمني** للمخططات. قراءات الجسيمات تتشارك محوراً واحداً مقاسةً بحيث تبقى القراءات الصفرية مرئية، وCO₂ له محوره الخاص على اليمين حتى لا يطمس القراءات الأخرى.
+- الترشيح بـ**شرائح المقاييس** — تظهر فقط المقاييس التي لديها بيانات. طالما يحتوي السجل على AQI، يبدأ المخطط بالمؤشرات وCO₂، وتبقى قراءات الجسيمات خارج المخطط وخارج مدخلات السجل التي تحتوي على AQI. الشريحة التي تفعّلها أو تطفئها تبقى كذلك في المرة التالية التي تفتح فيها العرض؛ وشرائح مفتاح مخطط البيئة تعمل بالطريقة نفسها.
+- اضغط على بطاقة **AQI** أو **مؤشر VOC** أو **مؤشر NOx** في شاشة تفاصيل الـ node لفتح مفتاحها.
+- **تحديث / طلب** أحدث قياسات جودة الهواء عن بُعد.
+- **التصدير إلى CSV** للتحليل في جدول بيانات.
 
-See [Telemetry & Sensors](telemetry-and-sensors) for supported air-quality hardware.
+راجع [القياسات عن بُعد والمستشعرات](telemetry-and-sensors) لعتاد جودة الهواء المدعوم.
 
 ## جودة الإشارة
 
-Radio signal quality information:
+معلومات جودة إشارة الراديو:
 
-| Metric             | الوصف                                                                          |
-| ------------------ | ------------------------------------------------------------------------------ |
-| SNR                | Signal-to-Noise Ratio (higher is better)                    |
-| مؤشر القوة النسبية | Received Signal Strength Indicator (closer to 0 is better)  |
-| Noise Floor        | Local background RF noise in dBm (more negative is quieter) |
+| المقياس | الوصف |
+|--------|-------------|
+| SNR | نسبة الإشارة إلى الضوضاء (الأعلى أفضل) |
+| RSSI | مؤشر قوة الإشارة المستقبلة (الأقرب إلى 0 أفضل) |
+| حد الضوضاء | ضوضاء RF الخلفية المحلية بالـ dBm (الأكثر سلبية أهدأ) |
 
-### Signal Quality Reference
+### مرجع جودة الإشارة
 
-Signal quality is rated from **SNR relative to your radio's demodulation floor** (its modem preset's, or its spreading factor's on custom LoRa settings), not from fixed thresholds — a given SNR means different things on different presets (for example, −16 dB rates Good on Long Fast but None on Short Fast). When RSSI and a noise-floor reading are both available, the app also rates their difference against the same limit and uses the worse rating. Otherwise, RSSI is display-only. In the table, _limit_ is that SNR limit.
+تُقيَّم جودة الإشارة من **SNR بالنسبة إلى حد فك التعديل للإعداد المسبق لموديم LoRa النشط**، لا من حدود ثابتة — فقيمة SNR معينة تعني أشياء مختلفة على إعدادات مسبقة مختلفة (مثلاً، −16 dB تُقيَّم جيدة على Long Fast لكن "لا يوجد" على Short Fast). عندما تتوفر قيمة RSSI وقراءة حد الضوضاء معاً، يقيّم التطبيق أيضاً الفرق بينهما مقارنةً بحد الإعداد المسبق ويستخدم التقييم الأسوأ. وإلا فإن RSSI للعرض فقط. في الجدول، *الحد* هو حد SNR للإعداد المسبق.
 
-| Quality | Criteria                                                         |
-| ------- | ---------------------------------------------------------------- |
-| جيد     | SNR above the limit                                              |
-| مناسب   | less than 5.5 dB below the limit                 |
-| سيئ     | 5.5 dB to 7.5 dB below the limit |
-| لا يوجد | more than 7.5 dB below the limit                 |
+| الجودة | المعيار |
+|---------|----------|
+| جيدة | SNR أعلى من حد الإعداد المسبق |
+| مقبولة | أقل من 5.5 dB تحت الحد |
+| ضعيفة | من 5.5 dB إلى 7.5 dB تحت الحد |
+| لا يوجد | أكثر من 7.5 dB تحت الحد |
 
-See [Understanding the Signal Meter](signal-meter) for the full explanation.
+راجع [فهم مقياس الإشارة](signal-meter) للشرح الكامل.
 
-Local Stats from your connected node are also shown in Signal Quality when available. These logs include noise floor, traffic counters, relay counters, online node counts, and uptime. The noise floor chart uses a dashed reference line at −85 dBm to help identify a busy RF environment.
+تُعرض أيضاً الإحصاءات المحلية من الـ node المتصل في جودة الإشارة عندما تتوفر. تشمل هذه السجلات حد الضوضاء، وعدادات الحركة، وعدادات الترحيل، وأعداد العقد المتصلة، ووقت التشغيل. يستخدم مخطط حد الضوضاء خط مرجعياً متقطعاً عند −85 dBm للمساعدة في تحديد بيئة RF مزدحمة.
 
-- **Request** — ask the connected node for a fresh Local Stats telemetry report
-- **Clear** — remove Local Stats logs for that node
-- **Save** — export the visible Local Stats history as CSV
+- **طلب** — اطلب من الـ node المتصل تقرير قياسات إحصاءات محلية جديداً
+- **مسح** — إزالة سجلات الإحصاءات المحلية لذلك الـ node
+- **حفظ** — تصدير سجل الإحصاءات المحلية المرئي كملف CSV
 
-## Power Metrics
+## مقاييس الطاقة
 
-Power management telemetry (requires INA sensor or compatible hardware):
+قياسات إدارة الطاقة (تحتاج مستشعر INA أو عتاداً متوافقاً):
 
-| Metric     | الوصف                          |
-| ---------- | ------------------------------ |
-| شدة التيار | Per-channel voltage reading    |
-| الحالي     | Per-channel draw, in milliamps |
+| المقياس | الوصف |
+|--------|-------------|
+| الجهد | قراءة الجهد لكل قناة |
+| التيار | السحب لكل قناة، بالمللي أمبير |
 
-The node detail screen shows a card for every channel that reported data, up to eight, under the name you gave the channel or **Channel** _N_. A channel that reported only voltage or only current shows only that reading. The chart button on the **Power Metrics** row opens the chart screen. It lists a chip for every channel that reported data, up to eight, and charts the one you select. Use the label field under the chips to give a channel a name of your own, such as Solar or Battery. The app does not derive a wattage figure from voltage and current.
+تعرض شاشة تفاصيل الـ node بطاقة لكل قناة أبلغت عن بيانات، حتى ثمانِ قنوات، تحت الاسم الذي أعطيته للقناة أو **القناة** *N*. القناة التي أبلغت عن الجهد وحده أو التيار وحده تعرض تلك القراءة فقط. زر المخطط في صف **مقاييس الطاقة** يفتح شاشة المخططات. تعرض شريحة لكل قناة أبلغت عن بيانات، حتى ثمانِ قنوات، وترسم القناة التي تختارها. استخدم حقل التسمية تحت الشرائح لإعطاء قناة اسمك الخاص، مثل Solar أو Battery. لا يحسب التطبيق قيمة الواط من الجهد والتيار.
 
-## Traceroute
+## تتبع المسار
 
-Traceroute shows the path a message takes through the mesh:
+يعرض تتبع المسار المسار الذي تسلكه رسالة عبر mesh:
 
-1. From the node detail screen's **Telemetry** section, tap the refresh button on the **Traceroute** row. You cannot traceroute your own node. The app sends at most one traceroute every 30 seconds, to any node, and **Trace Route** in the node list's touch & hold menu shares that cooldown.
-2. The app sends a traceroute request to the target node. The request reads **Waiting for response** in the history until it settles.
-3. Results show each hop with its SNR.
+1. من قسم **القياسات عن بُعد** في شاشة تفاصيل الـ node، اضغط زر التحديث في صف **تتبع المسار**. لا يمكنك تتبع مسار الـ node الخاص بك. يرسل التطبيق تتبعاً واحداً على الأكثر كل 10 ثوانٍ، إلى أي node، و**تتبع المسار** في القائمة المطوّلة لقائمة العقد يشارك فترة التبريد نفسها.
+2. يرسل التطبيق طلب تتبع المسار إلى الـ node الهدف. يقرأ الطلب **جارٍ الانتظار للرد** في السجل حتى يستقر.
+3. تعرض النتائج كل قفزة مع SNR الخاص بها.
 
-The ring on the traceroute button shows the seconds left until the next request is allowed, and the node list's **Trace Route** reads **Trace Route in** _N_ **s** over the same wait.
+الحلقة على زر تتبع المسار تعرض الثواني المتبقية حتى يُسمح بالطلب التالي، وتقرأ **تتبع المسار** في قائمة العقد **تتبع المسار خلال** *N* **ث** على الانتظار نفسه.
 
-### Reading Traceroute Results
+### قراءة نتائج تتبع المسار
 
-A traceroute is a round trip, so each saved result carries a hop count in each direction, **Forward Hops** and **Return Hops**, plus the **Round Trip** time in seconds. A result marked **Direct** reached the target with no relay in between. Tap a result to read the route traced toward the destination and the route traced back to you, with the SNR of every hop. That view offers **View on map**, which draws the same path with the route toward the destination solid and the route back to you dashed, as long as the start and destination nodes have both shared a position.
+تتبع المسار رحلة ذهاب وإياب، لذلك تحمل كل نتيجة محفوظة عدد قفزات في كل اتجاه، **قفزات الذهاب** و**قفزات العودة**، بالإضافة إلى وقت **زمن الذهاب والإياب** بالثواني. النتيجة المعلَّمة **مباشرة** وصلت إلى الهدف دون مُرحِّل في الوسط. اضغط على نتيجة لقراءة المسار المتتبَّع نحو الوجهة والمسار المتتبَّع عائداً إليك، مع SNR لكل قفزة. تلك الشاشة تعرض **عرض على الخريطة**، الذي يرسم المسار نفسه بالمسار نحو الوجهة متصلاً والمسار العائد إليك متقطعاً، طالما أن عقدتي البداية والوجهة شاركتا موقعهما.
 
-A relay that didn't record itself in the route shows as **Unknown hop**, and a relay your node has no record of shows as its node ID, such as `!a1b2c3d4`. A hop whose node was last heard over MQTT is marked `(MQTT)`.
+المُرحِّل الذي لم يسجّل نفسه في المسار يظهر كـ **قفزة غير معروفة**، والمُرحِّل الذي ليس لدى جهازك أي سجل عنه يظهر بمعرّف الـ node، مثل `!a1b2c3d4`. القفزة التي آخر استماع لعقدتها كان عبر MQTT تُعلَّم `(MQTT)`.
 
-The history also keeps traceroutes this app didn't request:
+السجل يحتفظ أيضاً بتتبعات المسار التي لم يطلبها هذا التطبيق:
 
-- **Observed** marks a response from this node to a request made elsewhere, such as one started from your node's own screen. It has hop counts but no round-trip time, and its points on the chart are hollow rings.
-- **Traced by** _node_ marks a traceroute that node ran to yours. It shows the inbound route with the SNR of each hop, but no return route, no round-trip time, and no map, and it stays off the chart.
+- **تمت ملاحظته** يعلّم رداً من هذا الـ node على طلب صادر من مكان آخر، مثل طلب بدأ من شاشة جهازك. له عدد قفزات لكن لا وقت زمن ذهاب وإياب، ونقاطه على المخطط حلقات مجوّفة.
+- **تم تتبعه بواسطة** *node* يعلّم تتبعاً شغّله ذلك الـ node إلى جهازك. يعرض المسار الوارد مع SNR لكل قفزة، لكن لا مسار عودة، ولا وقت زمن ذهاب وإياب، ولا خريطة، ويبقى خارج المخطط.
 
-A result marked **No Response** means the target didn't answer within two minutes, or the mesh reported that the request couldn't be delivered. The target may be out of range, asleep, or configured not to reply. Wait for the 30-second cooldown to clear and try again; if it keeps failing, send a direct message first to confirm the node is reachable at all.
+نتيجة معلَّمة **لا يوجد رد** تعني أن الهدف لم يرد خلال دقيقتين، أو أن الـ mesh أبلغت بأن الطلب تعذر إيصاله. قد يكون الهدف خارج النطاق، أو نائماً، أو مضبوطاً على عدم الرد. انتظر حتى تنتهي فترة التبريد البالغة 10 ثوانٍ وأعد المحاولة؛ وإذا استمر الفشل، أرسل رسالة مباشرة أولاً للتأكد من إمكانية الوصول إلى الـ node أصلاً.
 
-A result marked **Rate limited** means your node refused the request because it sends one traceroute every 30 seconds. Wait for the cooldown and try again.
+نتيجة معلَّمة **محدود بمعدل الطلبات** تعني أن جهازك رفض الطلب لأنه يرسل تتبعاً واحداً كل 10 ثوانٍ. انتظر فترة التبريد وأعد المحاولة.
 
 ## سجل الموقع
 
-The chart button on the **Position** row opens the node's position history: its track on a map, and a list of every position report with latitude, longitude, satellites in view, altitude, speed, heading, and timestamp. From the app bar you can:
+زر المخطط في صف **الموقع** يفتح سجل مواقع الـ node: مساره على الخريطة، وقائمة بكل تقرير موقع مع خط العرض وخط الطول والأقمار المرئية والارتفاع والسرعة والاتجاه والطابع الزمني. من الشريط العلوي يمكنك:
 
-- **Export GPX** to save the track as a GPX file. Reports without a GPS fix are left out.
-- Save the list as CSV.
-- **Clear** the recorded track, after a confirmation. This can't be undone.
-- Ask a remote node for a fresh position.
+- **تصدير GPX** لحفظ المسار كملف GPX. التقارير التي لا تملك إشارة GPS تُحذف.
+- حفظ القائمة كملف CSV.
+- **مسح** المسار المسجَّل، بعد التأكيد. لا يمكن التراجع عن ذلك.
+- طلب موقع جديد من node بعيد.
 
-## Neighbor Info
+## معلومات الجيران
 
-Shows which nodes a given node can directly hear, useful for understanding mesh topology. The **Neighbor Info** row appears once that node's neighbor list has reached the app, or while the module is on for your connected node. Its log charts the neighbor count and mean SNR of each report, and lists each report and each request that got no answer. See [Local Mesh Discovery](discovery#neighbor-info) for turning the module on.
+تعرض العقد التي يستطيع node معين سماعها مباشرة، وهو مفيد لفهم طوبولوجيا mesh. يظهر صف **معلومات الجيران** بعد أن تصل قائمة جيران ذلك الـ node إلى التطبيق، أو طالما الوحدة مفعّلة لجهازك المتصل. سجله يرسم عدد الجيران ومتوسط SNR لكل تقرير، ويسرد كل تقرير وكل طلب لم يتلقَّ رداً. راجع [اكتشاف mesh المحلية](discovery#neighbor-info) لتفعيل الوحدة.
 
-## Host Metrics
+## مقاييس المضيف
 
-Nodes that run MT_SW on a Linux host, such as a Raspberry Pi, report the host's own health — free memory, free disk space, one-, five-, and fifteen-minute load averages, and how long the host has been up. The **Host Metrics** row is always listed; its chart button appears once a node has reported them.
+العقد التي تشغّل MT_SW على مضيف Linux، مثل Raspberry Pi، تبلغ عن صحة المضيف نفسه — الذاكرة الحرة، ومساحة القرص الحرة، ومتوسطات الحمل لدقيقة واحدة وخمس دقائق وخمس عشرة دقيقة، والمدة التي يعمل فيها المضيف. صف **مقاييس المضيف** مدرج دائماً؛ يظهر زر مخططه بعد أن يبلغ الـ node عنها.
 
-## PAX Metrics
+## مقاييس PAX
 
-A node running the PAX counter module reports how many Wi-Fi and Bluetooth devices it saw nearby, as a crowd-size estimate, and charts the two counts alongside their total. The **PAX Metrics** row is always listed; its chart button appears once a node has reported them. The counts are of devices, not people.
+الـ node الذي يشغّل وحدة عدّاد PAX يبلغ عن عدد أجهزة Wi-Fi وBluetooth التي رآها قريبة، كتقدير لحجم الحشد، ويرسم العددين بجانب مجموعهما. صف **مقاييس PAX** مدرج دائماً؛ يظهر زر مخططه بعد أن يبلغ الـ node عنها. العدادات تحصي الأجهزة، لا الأشخاص.
 
-## Related Topics
+## مواضيع ذات صلة
 
-- [Nodes](nodes) — node list, filtering, and sorting
-- [Telemetry & Sensors](telemetry-and-sensors) — supported sensors and configuration
-- [Signal Meter](signal-meter) — how signal quality is calculated from SNR and RSSI
-- [Local Mesh Discovery](discovery) — traceroute details and neighbor info
-- [Units & Locale](units-and-locale) — temperature, distance, and speed display formats
+- [العقد](nodes) — قائمة العقد والترشيح والترتيب
+- [القياسات عن بُعد والمستشعرات](telemetry-and-sensors) — المستشعرات المدعومة وإعدادها
+- [مقياس الإشارة](signal-meter) — كيف تُحسب جودة الإشارة من SNR وRSSI
+- [اكتشاف mesh المحلية](discovery) — تفاصيل تتبع المسار ومعلومات الجيران
+- [الوحدات والمنطقة](units-and-locale) — تنسيقات عرض الحرارة والمسافة والسرعة
