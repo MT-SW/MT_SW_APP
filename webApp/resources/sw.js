@@ -84,6 +84,10 @@ self.addEventListener("fetch", (event) => {
         return;
     }
     if (request.headers.has("range")) return;
+    if (isRadar(url)) {
+        event.respondWith(smoothRadar(request, url).catch(() => fetch(request)));
+        return;
+    }
 
     // Any other page on the origin, such as a host's sign-in form, passes by and is never cached.
     if (request.mode === "navigate") {
@@ -96,6 +100,43 @@ self.addEventListener("fetch", (event) => {
     if (SCRIPT.test(url.pathname)) event.respondWith(networkFirst(request, request));
     else event.respondWith(staleWhileRevalidate(event, request));
 });
+
+// NOAA's radar has cells of about a kilometre (in the map's own metres), which show as squares when zoomed in.
+const RADAR_CELL = 1300;
+
+function isRadar(url) {
+    return url.hostname === "opengeo.ncep.noaa.gov" && url.pathname.startsWith("/geoserver/conus/") &&
+        typeof OffscreenCanvas !== "undefined";
+}
+
+/**
+ * Blurs a radar tile by about a cell once its pixels are much finer than the cells. A wider area is asked for and cut
+ * back, so neighbouring tiles meet without a seam. Where the browser has no canvas blur the tile stays as it was.
+ */
+async function smoothRadar(request, url) {
+    const params = new Map([...url.searchParams].map(([k, v]) => [k.toLowerCase(), [k, v]]));
+    const box = params.has("bbox") ? params.get("bbox")[1].split(",").map(Number) : [];
+    const width = params.has("width") ? Number(params.get("width")[1]) : 0;
+    const height = params.has("height") ? Number(params.get("height")[1]) : 0;
+    const pixel = (box[2] - box[0]) / width;
+    const radius = Math.min(32, RADAR_CELL / pixel / 2);
+    if (box.length !== 4 || !width || !height || !(radius >= 1)) return fetch(request);
+    const margin = Math.ceil(radius * 2);
+    const wide = new URL(url.href);
+    wide.searchParams.set(params.get("bbox")[0], [box[0] - margin * pixel, box[1] - margin * pixel,
+        box[2] + margin * pixel, box[3] + margin * pixel].join(","));
+    wide.searchParams.set(params.get("width")[0], width + 2 * margin);
+    wide.searchParams.set(params.get("height")[0], height + 2 * margin);
+    const response = await fetch(wide.href);
+    if (!response.ok) return fetch(request);
+    const image = await createImageBitmap(await response.blob());
+    const canvas = new OffscreenCanvas(width, height);
+    const context = canvas.getContext("2d");
+    context.filter = "blur(" + radius / 2 + "px)";
+    context.drawImage(image, -margin, -margin);
+    const body = await canvas.convertToBlob({type: "image/png"});
+    return new Response(body, {headers: {"Content-Type": "image/png", "Cache-Control": "max-age=120"}});
+}
 
 /** A map host, asked directly or through the page's own relay (/fw?u=…). */
 function isMap(url) {
