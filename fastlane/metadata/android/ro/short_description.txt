@@ -1,1 +1,1 @@
-Aplicația oficială pentru Meshtastic, un radio open, off-grid, mess.
+Radio LoRa mesh: mesaje, hărți și noduri fără internet

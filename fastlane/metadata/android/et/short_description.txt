@@ -1,1 +1,1 @@
-Ametlik Meshtastic rakendus, avatud lähtekoodiga võrguväline raadio.
+LoRa mesh raadio: sõnumid, kaardid ja sõlmed ilma internetita

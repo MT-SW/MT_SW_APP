@@ -1,21 +1,5 @@
-Meshtastic 是一款 Android 應用程式，可搭配開源的離網網狀網路無線電裝置使用。此應用程式是 Meshtastic 專案的主要客戶端，讓您可以管理網狀網路裝置並與其他使用者通訊。 It runs on phones, tablets, Android TV and Android XR headsets.
+MT_SW_APP 將手機、電腦或電視連接到 LoRa mesh 無線電裝置，無需網路即可收發訊息、在地圖上查看節點並管理裝置。
 
-如需更多 Meshtastic 專案相關資訊，請造訪我們的網站：<a href="https://www.meshtastic.org">meshtastic.org</a>。執行於無線電裝置上的韌體是一個獨立的開源專案，您可以在此找到：<a href="https://github.com/meshtastic/Meshtastic-device">https://github.com/meshtastic/Meshtastic-device</a>。
+Meshtastic-Android 的非官方修改版本。與 Meshtastic LLC 無關聯，亦未獲其認可。
 
-<b>社群與支援</b>
-
-本專案目前為 Beta 測試階段。我們非常期待您的回饋！無論您有任何疑問、回饋或遭遇問題，都歡迎加入我們友善的社群：
-
-<b>討論論壇：</b><a href="https://github.com/orgs/meshtastic/discussions">https://github.com/orgs/meshtastic/discussions</a>
-<b>Discord：</b><a href="https://discord.gg/meshtastic">https://discord.gg/meshtastic</a>
-<b>回報問題：</b><a href="https://github.com/meshtastic/Meshtastic-Android/issues">https://github.com/meshtastic/Meshtastic-Android/issues</a>
-
-<b>說明文件</b>
-
-如需了解本應用程式與 Meshtastic 的更多功能，請查閱我們的官方文件：
-<a href="https://meshtastic.org/docs/">查看說明文件</a>
-
-<b>翻譯</b>
-
-歡迎透過 Crowdin 平台，協助將本應用程式翻譯成您的母語：
-<a href="https://crowdin.meshtastic.org/android">https://crowdin.meshtastic.org/android</a>
+原始碼 (GPL-3.0): <a href="https://github.com/MT-SW/MT_SW_APP">github.com/MT-SW/MT_SW_APP</a>

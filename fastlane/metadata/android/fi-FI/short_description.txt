@@ -1,1 +1,1 @@
-Virallinen Meshtastic-sovellus avoimen lähdekoodin mesh-radiolle.
+LoRa mesh -radio: viestit, kartat ja solmut ilman nettiä

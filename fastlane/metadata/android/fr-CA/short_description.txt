@@ -1,1 +1,1 @@
-App officielle de Meshtastic : radio maillée open source et hors ligne.
+Radio LoRa mesh : messages, cartes et nœuds sans internet

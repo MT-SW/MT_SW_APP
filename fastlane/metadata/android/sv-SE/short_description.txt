@@ -1,1 +1,1 @@
-Den officiella appen för Meshtastic, en öppen källkod, off-grid, mesh radio.
+LoRa mesh-radio: meddelanden, kartor och noder utan internet

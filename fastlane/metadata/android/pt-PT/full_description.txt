@@ -1,21 +1,5 @@
-O Meshtastic permite utilizar dispositivos Android com rádios mesh de código aberto que funcionam sem depender da rede móvel ou da Internet. Esta aplicação é o principal cliente do projeto Meshtastic e permite gerir os seus dispositivos mesh e comunicar com outros utilizadores. It runs on phones, tablets, Android TV and Android XR headsets.
+A MT_SW_APP liga o telemóvel, computador ou televisor a rádios LoRa mesh: mensagens, nós no mapa e gestão de dispositivos sem internet.
 
-Para mais informações sobre o projeto Meshtastic, visite o nosso site: <a href="https://www.meshtastic.org">meshtastic.org</a>. O firmware dos dispositivos de rádio é um projeto de código aberto separado, disponível em: <a href="https://github.com/meshtastic/Meshtastic-device">https://github.com/meshtastic/Meshtastic-device</a>.
+Versão não oficial e modificada do Meshtastic-Android. Sem ligação nem aprovação da Meshtastic LLC.
 
-<b>Comunidade e apoio</b>
-
-Este projeto encontra-se atualmente em fase beta. Gostaríamos de conhecer a sua opinião! Se tiver dúvidas, sugestões ou encontrar algum problema, junte-se à nossa comunidade acolhedora e ativa:
-
-• <b>Fórum de discussão:</b> <a href="https://github.com/orgs/meshtastic/discussions">https://github.com/orgs/meshtastic/discussions</a>
-• <b>Discord:</b> <a href="https://discord.gg/meshtastic">https://discord.gg/meshtastic</a>
-• <b>Comunicar um problema:</b> <a href="https://github.com/meshtastic/Meshtastic-Android/issues">https://github.com/meshtastic/Meshtastic-Android/issues</a>
-
-<b>Documentação</b>
-
-Para saber mais sobre as funcionalidades e capacidades desta aplicação e do Meshtastic, consulte a nossa documentação oficial:
-<a href="https://meshtastic.org/docs/">Consultar documentação</a>
-
-<b>Traduções</b>
-
-Pode ajudar a traduzir a aplicação para a sua língua materna através do Crowdin:
-<a href="https://crowdin.meshtastic.org/android">https://crowdin.meshtastic.org/android</a>
+Código-fonte (GPL-3.0): <a href="https://github.com/MT-SW/MT_SW_APP">github.com/MT-SW/MT_SW_APP</a>

@@ -1,1 +1,1 @@
-The official app for Meshtastic, an open-source, off-grid, mesh radio.
+LoRa mesh radijas: žinutės, žemėlapiai ir mazgai be interneto

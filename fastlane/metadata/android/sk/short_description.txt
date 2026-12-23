@@ -1,1 +1,1 @@
-Oficiálna aplikácia open-source, off-grid, rádií siete projektu Meshtastic.
+Rádio LoRa mesh: správy, mapy a uzly bez internetu

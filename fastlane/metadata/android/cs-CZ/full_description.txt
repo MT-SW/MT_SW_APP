@@ -1,21 +1,5 @@
-Meshtastic je nástroj, umožňující používat zařízení Android s open source mesh rádii pro komunikaci mimo běžnou infrastrukturu. Tato aplikace je hlavním klientem projektu Meshtastic a umožňuje spravovat vaše mesh zařízení a komunikovat s ostatními uživateli. It runs on phones, tablets, Android TV and Android XR headsets.
+MT_SW_APP propojí telefon, počítač nebo televizi s rádii LoRa mesh: zprávy, uzly na mapě a správa zařízení bez internetu.
 
-Další informace o projektu Meshtastic najdete na našich webových stránkách: <a href="https://www.meshtastic.org">meshtastic.org</a>. Firmware, který běží na rádiových zařízeních, je samostatný open source projekt, který najdete zde: <a href="https://github.com/meshtastic/Meshtastic-device">https://github.com/meshtastic/Meshtastic-device</a>.
+Neoficiální upravená verze Meshtastic-Android. Není spojena s Meshtastic LLC ani jí schválena.
 
-<b>Komunita a podpora</b>
-
-Tento projekt je nyní v beta verzi. Budeme rádi, když nám dáte vědět! Máte-li dotazy, připomínky nebo narazíte na nějaký problém, připojte se k naší přátelské a aktivní komunitě:
-
-• <b>Diskusní fórum:</b> <a href="https://github.com/orgs/meshtastic/discussions">https://github.com/orgs/meshtastic/discussions</a>
-• <b>Discord:</b> <a href="https://discord.gg/meshtastic">https://discord.gg/meshtastic</a>
-• <b>Nahlásit problém:</b> <a href="https://github.com/meshtastic/Meshtastic-Android/issues">https://github.com/meshtastic/Meshtastic-Android/issues</a>
-
-<b>Dokumentace</b>
-
-Další informace o funkcích a možnostech této aplikace a systému Meshtastic najdete v naší oficiální dokumentaci:
-<a href="https://meshtastic.org/docs/">Zobrazit dokumentaci</a>
-
-<b>Překlady</b>
-
-Můžete pomoci přeložit aplikaci do vašeho rodného jazyka pomocí Crowdinu:
-<a href="https://crowdin.meshtastic.org/android">https://crowdin.meshtastic.org/android</a>
+Zdrojový kód (GPL-3.0): <a href="https://github.com/MT-SW/MT_SW_APP">github.com/MT-SW/MT_SW_APP</a>

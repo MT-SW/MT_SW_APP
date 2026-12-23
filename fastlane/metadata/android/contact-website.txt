@@ -1,1 +1,1 @@
-http://www.meshtastic.org
+https://github.com/MT-SW/MT_SW_APP

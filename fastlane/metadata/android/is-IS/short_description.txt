@@ -1,1 +1,1 @@
-The official app for Meshtastic, an open-source, off-grid, mesh radio.
+LoRa mesh talstöð: skilaboð, kort og hnútar án internets
