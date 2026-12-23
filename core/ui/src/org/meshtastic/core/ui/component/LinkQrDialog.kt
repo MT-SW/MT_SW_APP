@@ -23,7 +23,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -57,7 +56,7 @@ fun LinkQrDialog(url: String, onDismiss: () -> Unit, modifier: Modifier = Modifi
         text = {
             Column(
                 // An address too long for a QR code can be taller than the screen; focus lets a TV remote scroll it.
-                modifier = Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).focusable(enabled = !showsQr),
+                modifier = Modifier.fillMaxWidth().verticalScrollWithBar(rememberScrollState()).focusable(enabled = !showsQr),
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
