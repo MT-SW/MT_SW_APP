@@ -161,9 +161,11 @@ Ndërsa mbahet butoni SOS, në mes të ekranit shfaqet një buton i madh që pul
 
 "Veçoritë MT_SW" → "Mbrojtja e kthimit" (pranë SOS). Vendosni kur do të kthehem dhe shtoni ku po shkoni, nëse dëshironi. 15 minuta përpara asaj kohe dhe në të, aplikacioni ju kujton; konfirmoni me "Jam mirë" (në atë ekran ose në shiritin e bisedës). Pa konfirmim, pas 10 minutash shkon një SOS me pozicionin tuaj te marrësit nga cilësimet SOS. Punon pa internet, por vetëm ndërsa telefoni është i ndezur, aplikacioni po punon dhe radioja është e lidhur; një iPhone ose një telefon që kursen energji mund ta dërgojë me vonesë. Nuk është mbrojtja juaj e vetme.
 
-## Dërgo kur dëgjohet
+## Dërgo më vonë · Riprovim automatik
 
-Në një bisedë të drejtpërdrejtë, pasi shkruani, zgjidhni "Dërgo kur dëgjohet". Mesazhi pret në telefon dhe shkon vetvetiu kur radioja e dëgjon sërish atë person. Pas 7 ditësh hiqet.
+Mesazhi pret në këtë pajisje dhe niset kur radioja e dëgjon sërish personin dhe ai nuk shënohet si mungues (në kanal: kur dëgjon dikë), ose në orën e zgjedhur. Aplikacioni duhet të punojë dhe të jetë i lidhur me radion; përndryshe niset më vonë. Mund të anulohet mbi fushën e shkrimit. Nuk përfshihet në kopjet rezervë.
+
+Pas një gabimi aplikacioni pret 2 paketa nga rrjeti dhe dërgon një herë; pas dështimeve të tjera pret 5, 10 dhe më pas gjithmonë 15. Suksesi kthehet te 2. Një mesazh në herë, vetëm të 24 orëve të fundit. Nëse humbi vetëm konfirmimi, marrësi mund ta marrë dy herë.
 
 ## Roja e nyjës
 

@@ -8,7 +8,7 @@
     <string name="later_schedule">Schemalägg sändning</string>
     <string name="auto_retry_title">Automatiskt nytt försök</string>
     <string name="later_info">Meddelandet väntar på den här enheten och går iväg när radion hör personen igen och den inte är markerad som borta (i en kanal: när den hör någon), eller vid vald tid. Appen måste köras och vara ansluten till radion; annars går det senare. Det kan avbrytas ovanför skrivfältet. Det ingår inte i säkerhetskopior.</string>
-    <string name="auto_retry_info">Efter ett fel väntar appen på ett paket från nätet och skickar en gång; därefter pauser på 5, 10 och 15 minuter; sedan väntar den på 5 paket och börjar om. Lyckad sändning nollställer pauserna. Ett meddelande i taget, bara från senaste dygnet. Gick bara kvittensen förlorad kan mottagaren få det två gånger.</string>
+    <string name="auto_retry_info">Efter ett fel väntar appen på 2 paket från nätet och skickar en gång; efter fler misslyckanden väntar den på 5, 10 och sedan alltid 15. Lyckad sändning går tillbaka till 2. Ett meddelande i taget, bara från senaste dygnet. Gick bara kvittensen förlorad kan mottagaren få det två gånger.</string>
     <string name="auto_retry_turn_off">Stäng av automatiskt nytt försök</string>
     <string name="auto_retry_turn_on">Slå på automatiskt nytt försök</string>
 </resources>

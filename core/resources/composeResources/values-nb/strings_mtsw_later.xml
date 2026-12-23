@@ -8,7 +8,7 @@
     <string name="later_schedule">Planlegg sending</string>
     <string name="auto_retry_title">Automatisk nytt forsøk</string>
     <string name="later_info">Meldingen venter på denne enheten og går ut når radioen hører personen igjen og den ikke er merket som borte (i en kanal: når den hører noen), eller på valgt tidspunkt. Appen må kjøre og være koblet til radioen; ellers går den ut senere. Den kan avbrytes over skrivefeltet. Den er ikke med i sikkerhetskopier.</string>
-    <string name="auto_retry_info">Etter en feil venter appen på en pakke fra nettet og sender én gang; deretter pauser på 5, 10 og 15 minutter; så venter den på 5 pakker og begynner på nytt. Vellykket sending nullstiller pausene. Én melding om gangen, bare fra siste døgn. Gikk bare kvitteringen tapt, kan mottakeren få den to ganger.</string>
+    <string name="auto_retry_info">Etter en feil venter appen på 2 pakker fra nettet og sender én gang; etter flere feil venter den på 5, 10 og deretter alltid 15. Vellykket sending går tilbake til 2. Én melding om gangen, bare fra siste døgn. Gikk bare kvitteringen tapt, kan mottakeren få den to ganger.</string>
     <string name="auto_retry_turn_off">Slå av automatisk nytt forsøk</string>
     <string name="auto_retry_turn_on">Slå på automatisk nytt forsøk</string>
 </resources>

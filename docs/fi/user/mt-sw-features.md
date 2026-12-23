@@ -167,9 +167,11 @@ Vastaanotto: toisen MT_SW_APP-kopion lähettämä SOS (siinä on piilotettu merk
 
 "MT_SW-ominaisuudet" → "Paluuvalvonta" (SOS:n vieressä). Aseta, milloin palaat, ja halutessasi, minne olet menossa. 15 minuuttia ennen tuota aikaa ja sillä hetkellä sovellus muistuttaa sinua; vahvista painikkeella "Olen kunnossa" (tällä näytöllä tai keskustelun palkissa). Ilman vahvistusta SOS sijaintisi kanssa lähtee 10 minuutin kuluttua SOS-asetuksista valituille vastaanottajille. Se toimii ilman internetiä, mutta vain kun puhelin on päällä, sovellus käynnissä ja radio yhdistettynä; iPhone tai virransäästöllä oleva puhelin voi lähettää sen myöhässä. Se ei ole ainoa suojasi.
 
-## Lähetä, kun kuullaan
+## Lähetä myöhemmin · Automaattinen uusinta
 
-Yksityiskeskustelussa kirjoitettuasi valitse "Lähetä, kun kuullaan". Viesti odottaa puhelimella ja lähtee itsestään, kun radio kuulee tuon henkilön uudelleen. 7 päivän kuluttua se hylätään.
+Viesti odottaa tässä laitteessa ja lähtee, kun radio kuulee henkilön taas eikä häntä ole merkitty poissa olevaksi (kanavalla: kun kuulee jonkun), tai valittuna aikana. Sovelluksen on oltava käynnissä ja yhteydessä radioon; muuten viesti lähtee myöhemmin. Sen voi perua kirjoituskentän yläpuolelta. Se ei kuulu varmuuskopioihin.
+
+Virheen jälkeen sovellus odottaa verkosta 2 pakettia ja lähettää kerran; seuraavien epäonnistumisten jälkeen 5, 10 ja siitä eteenpäin aina 15 pakettia. Onnistuminen palauttaa kahteen. Viesti kerrallaan, vain viimeisen vuorokauden viestit. Jos vain kuittaus katosi, vastaanottaja voi saada viestin kahdesti.
 
 ## Solmun vahti
 

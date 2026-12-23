@@ -161,9 +161,11 @@ Az „MT_SW funkciók" között van egy „SOS" képernyő egy nagy piros gombba
 
 „MT_SW funkciók" → „Return guard" (Visszatérés-őr) (az SOS mellett). Állítsa be, mikorra ér vissza, és ha akarja, adja meg, hová megy. Az adott időpont előtt 15 perccel és az időpontban az alkalmazás emlékeztet; a „I am all right" (Minden rendben) gombbal erősítse meg (ezen a képernyőn, vagy a csevegés sávján). Megerősítés nélkül 10 perccel később pozíciójával együtt SOS megy az SOS-beállításokban megadott címzetteknek. Internet nélkül is működik, de csak amíg a telefon be van kapcsolva, az alkalmazás fut és a rádió csatlakozik; egy iPhone vagy energiatakarékos telefon késve küldheti. Ez nem az Ön egyetlen védelme.
 
-## Küldés, ha meghallják
+## Küldés később · Automatikus újraküldés
 
-Közvetlen beszélgetésben, a gépelés után válassza a „Send when heard" (Küldés, ha meghallják) lehetőséget. Az üzenet a telefonon vár, és magától elmegy, amikor a rádió újra meghallja azt a személyt. 7 nap után elvész.
+Az üzenet ezen az eszközön vár, és akkor megy ki, amikor a rádió újra hallja az illetőt, és nincs távollévőnek jelölve (csatornán: amikor bárkit hall), vagy a választott időben. Az alkalmazásnak futnia és a rádióhoz csatlakoznia kell; különben később megy ki. A beviteli mező felett törölhető. A biztonsági mentésekben nincs benne.
+
+Hiba után az alkalmazás 2 csomagot vár a hálózatból, és egyszer elküldi; további kudarcok után 5, 10, majd mindig 15 csomagot vár. A siker visszaáll 2-re. Egyszerre egy üzenet, csak az utolsó 24 órából. Ha csak a visszaigazolás veszett el, a címzett kétszer is megkaphatja.
 
 ## Csomópont-őrszem
 

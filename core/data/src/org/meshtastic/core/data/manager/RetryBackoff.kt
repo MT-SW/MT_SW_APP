@@ -18,51 +18,44 @@ package org.meshtastic.core.data.manager
 
 /**
  * When a message that did not get out is sent once more. One send is one ordinary send: the radio makes its own tries
- * and only then reports the failure. After a failure a packet from the mesh is waited for; after the next failures a
- * pause of 5, 10 and 15 minutes comes first; after that only [PACKETS_AFTER_PAUSES] packets start over. Success starts
- * over too.
+ * and only then reports the failure. After a failure packets from the mesh are waited for, 2 the first time, then 5,
+ * 10 and 15 after each further failure, and 15 from then on. Success starts over.
  */
 internal class RetryBackoff {
-    /** Sends made in this round. */
+    /** Sends made since the last success. */
     private var step = 0
-    private var failedAt: Long? = null
+    private var waiting = false
     private var heard = 0
 
     /** The failure has been noticed; called again while it lasts, it changes nothing. */
-    fun failed(now: Long) {
-        if (failedAt == null) {
-            failedAt = now
+    fun failed() {
+        if (!waiting) {
+            waiting = true
             heard = 0
         }
     }
 
-    /** A packet of someone else received by radio. Packets during a pause do not count. */
-    fun packetHeard(now: Long) {
-        val since = failedAt ?: return
-        if (now - since >= PAUSES_MS.getOrElse(step) { 0L }) heard++
+    /** A packet of someone else received by radio. */
+    fun packetHeard() {
+        if (waiting) heard++
     }
 
-    fun isDue(): Boolean = failedAt != null && heard >= if (step < PAUSES_MS.size) 1 else PACKETS_AFTER_PAUSES
+    fun isDue(): Boolean = waiting && heard >= PACKETS_NEEDED[step]
 
     fun sent() {
-        step = if (step < PAUSES_MS.size) step + 1 else 1
-        failedAt = null
+        step = (step + 1).coerceAtMost(PACKETS_NEEDED.lastIndex)
+        waiting = false
         heard = 0
     }
 
     fun reset() {
         step = 0
-        failedAt = null
+        waiting = false
         heard = 0
     }
 
     companion object {
-        private const val MINUTE_MS = 60_000L
-
-        /** The pause before each send of a round; the first one waits only for the mesh to be heard. */
-        val PAUSES_MS = listOf(0L, 5 * MINUTE_MS, 10 * MINUTE_MS, 15 * MINUTE_MS)
-
-        /** After the last pause this many packets must be heard before it all starts over. */
-        const val PACKETS_AFTER_PAUSES = 5
+        /** The packets to hear before each send; the last number stays for all further ones. */
+        val PACKETS_NEEDED = listOf(2, 5, 10, 15)
     }
 }

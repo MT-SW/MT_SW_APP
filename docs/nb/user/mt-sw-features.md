@@ -161,9 +161,11 @@ Mens SOS-knappen holdes inne, vises en stor pulserende knapp midt på skjermen; 
 
 «MT_SW-funksjoner» → «Returvakt» (ved siden av SOS). Angi når du kommer tilbake, og legg til hvor du skal hvis du vil. 15 minutter før dette tidspunktet og på det tidspunktet minner appen deg på; bekreft med «Jeg har det bra» (på den skjermen eller i linjen i en chat). Uten bekreftelse sendes et SOS med posisjonen din 10 minutter senere til mottakerne fra SOS-innstillingene. Det fungerer uten internett, men bare så lenge telefonen er på, appen kjører og enheten er tilkoblet; en iPhone eller en telefon som sparer strøm kan sende det for sent. Det er ikke din eneste beskyttelse.
 
-## Send når hørt
+## Send senere · Automatisk nytt forsøk
 
-I en direkte chat, etter at du har skrevet, velg «Send når hørt». Meldingen venter på telefonen og går ut av seg selv når enheten hører den personen igjen. Etter 7 dager forkastes den.
+Meldingen venter på denne enheten og går ut når radioen hører personen igjen og den ikke er merket som borte (i en kanal: når den hører noen), eller på valgt tidspunkt. Appen må kjøre og være koblet til radioen; ellers går den ut senere. Den kan avbrytes over skrivefeltet. Den er ikke med i sikkerhetskopier.
+
+Etter en feil venter appen på 2 pakker fra nettet og sender én gang; etter flere feil venter den på 5, 10 og deretter alltid 15. Vellykket sending går tilbake til 2. Én melding om gangen, bare fra siste døgn. Gikk bare kvitteringen tapt, kan mottakeren få den to ganger.
 
 ## Nodevakt
 

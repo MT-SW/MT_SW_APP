@@ -161,9 +161,11 @@ SOS düğmesi basılı tutulurken ekranın ortasında büyük, nabız gibi atan 
 
 "MT_SW özellikleri" → "Dönüş gözetimi" (SOS'un yanında). Ne zaman döneceğinizi ayarlayın ve isterseniz nereye gittiğinizi ekleyin. Bu zamandan 15 dakika önce ve tam o anda uygulama sizi hatırlatır; "İyiyim" ile onaylayın (bu ekranda veya bir sohbetteki çubukta). Onay olmadan, 10 dakika sonra SOS ayarlarındaki alıcılara konumunuzla birlikte bir SOS gider. İnternet olmadan çalışır, ama yalnızca telefon açıkken, uygulama çalışırken ve radyo bağlıyken; bir iPhone veya güç tasarrufu yapan bir telefon onu geç gönderebilir. Tek korumanız bu değildir.
 
-## Duyulduğunda gönder
+## Sonra gönder · Otomatik yineleme
 
-Doğrudan bir sohbette, yazdıktan sonra "Duyulduğunda gönder"i seçin. Mesaj telefonda bekler ve radyo o kişiyi yeniden duyduğunda kendiliğinden gider. 7 gün sonra silinir.
+Mesaj bu cihazda bekler; telsiz kişiyi yeniden duyduğunda ve uzakta olarak işaretli değilse (kanalda: birini duyduğunda) ya da seçilen saatte gider. Uygulama çalışıyor ve telsize bağlı olmalıdır; değilse sonra gider. Yazı alanının üstünden iptal edilebilir. Yedeklere girmez.
+
+Hatadan sonra uygulama ağdan 2 paket bekler ve bir kez gönderir; sonraki başarısızlıklarda 5, 10 ve ardından hep 15 paket bekler. Başarı 2'ye döndürür. Her seferinde bir mesaj, yalnızca son 24 saatin mesajları. Yalnızca onay kaybolduysa alıcı iki kez alabilir.
 
 ## Düğüm nöbetçisi
 

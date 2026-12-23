@@ -102,7 +102,7 @@ class FieldGuardMonitorImpl(
             serviceRepository.meshPacketFlow.collect { packet ->
                 // Only what our radio received from someone else: that says the mesh is in range.
                 val ours = nodeManager.myNodeNum.value
-                if (packet.from != 0 && packet.from != ours && packet.via_mqtt != true) backoff.packetHeard(nowMillis)
+                if (packet.from != 0 && packet.from != ours && packet.via_mqtt != true) backoff.packetHeard()
             }
         }
         scope.launch {
@@ -244,7 +244,7 @@ class FieldGuardMonitorImpl(
             backoff.reset()
             return
         }
-        backoff.failed(nowMillis)
+        backoff.failed()
         if (!backoff.isDue()) return
         // The one tried least often first, then the oldest: one that cannot get through does not hold back the rest.
         val (contact, message) =

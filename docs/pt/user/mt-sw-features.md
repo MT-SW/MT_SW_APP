@@ -161,9 +161,11 @@ Enquanto o botão SOS está premido, aparece no meio do ecrã um botão grande a
 
 "Funcionalidades do MT_SW" → "Guarda de regresso" (ao lado do SOS). Defina quando vai voltar e, se quiser, indique para onde vai. 15 minutos antes dessa hora e à hora em si, a aplicação lembra-o; confirme com "Estou bem" (nesse ecrã ou na barra de um chat). Sem confirmação, 10 minutos depois sai um SOS com a sua posição para os destinatários das definições de SOS. Funciona sem internet, mas apenas enquanto o telemóvel estiver ligado, a aplicação estiver a correr e o rádio estiver ligado; um iPhone ou um telemóvel que poupe energia pode enviá-lo tarde. Não é a sua única proteção.
 
-## Enviar ao ouvir
+## Enviar mais tarde · Reenvio automático
 
-Numa conversa direta, depois de escrever, escolha "Enviar ao ouvir". A mensagem fica à espera no telemóvel e sai sozinha quando o rádio ouvir essa pessoa outra vez. Ao fim de 7 dias é descartada.
+A mensagem espera neste dispositivo e sai quando o rádio voltar a ouvir a pessoa e ela não constar como ausente (num canal: quando ouvir alguém), ou à hora escolhida. A aplicação tem de estar a funcionar e ligada ao rádio; caso contrário sai mais tarde. Pode ser cancelada acima do campo de texto. Não entra nas cópias de segurança.
+
+Após um erro a aplicação espera 2 pacotes da rede e envia uma vez; após novas falhas espera 5, 10 e daí em diante sempre 15. Um êxito volta a 2. Uma mensagem de cada vez, só das últimas 24 horas. Se apenas a confirmação se perdeu, o destinatário pode recebê-la duas vezes.
 
 ## Vigilância do nó
 

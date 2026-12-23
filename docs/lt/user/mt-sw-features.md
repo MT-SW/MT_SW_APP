@@ -161,9 +161,11 @@ Kol laikomas SOS mygtukas, ekrano viduryje atsiranda didelis pulsuojantis mygtuk
 
 „MT_SW funkcijos“ → „Grįžimo sargas“ (šalia SOS). Nustatykite, kada grįšite, ir jei norite, įrašykite, kur einate. Likus 15 minučių iki to laiko ir tuo metu programėlė primena; patvirtinkite mygtuku „Viskas gerai“ (tame ekrane arba juostoje pokalbyje). Be patvirtinimo po 10 minučių gavėjams iš SOS nustatymų išsiunčiamas SOS su jūsų padėtimi. Veikia be interneto, bet tik tol, kol telefonas įjungtas, programėlė veikia ir radijas prijungtas; iPhone arba telefonas, taupantis energiją, gali jį išsiųsti pavėluotai. Tai nėra vienintelė jūsų apsauga.
 
-## Siųsti, kai išgirsta
+## Siųsti vėliau · Automatinis kartojimas
 
-Tiesioginiame pokalbyje, surinkus tekstą, pasirinkite „Siųsti, kai išgirsta“. Žinutė laukia telefone ir išeina savaime, kai radijas vėl išgirsta tą asmenį. Po 7 dienų ji nukrenta.
+Žinutė laukia šiame įrenginyje ir išeina, kai radijas vėl išgirsta žmogų ir jis nepažymėtas kaip nesantis (kanale: kai ką nors išgirsta), arba pasirinktu laiku. Programa turi veikti ir būti sujungta su radiju; kitaip išeis vėliau. Atšaukti galima virš įvesties lauko. Į atsargines kopijas nepatenka.
+
+Po klaidos programa laukia 2 paketų iš tinklo ir išsiunčia vieną kartą; po kitų nesėkmių laukia 5, 10, o vėliau visada 15 paketų. Sėkmė grąžina į 2. Po vieną žinutę, tik paskutinių 24 valandų. Jei dingo tik patvirtinimas, gavėjas gali gauti du kartus.
 
 ## Mazgo sargas
 

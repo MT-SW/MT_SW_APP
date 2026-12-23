@@ -161,9 +161,11 @@ Med držanjem gumba SOS se sredi zaslona pojavi velik utripajoč gumb; bela črt
 
 "Funkcije MT_SW" → "Varovalo vrnitve" (ob SOS). Nastavite, kdaj se boste vrnili, in če želite, dodajte, kam greste. 15 minut pred tem časom in ob njem vas aplikacija opomni; potrdite z "Vse je v redu" (na tem zaslonu ali na vrstici v klepetu). Brez potrditve se 10 minut kasneje pošlje SOS z vašim položajem prejemnikom iz nastavitev SOS. Deluje brez interneta, vendar samo, dokler je telefon vklopljen, aplikacija teče in je radio povezan; iPhone ali telefon, ki varčuje z energijo, ga lahko pošlje z zamudo. Ni vaša edina zaščita.
 
-## Pošlji, ko je slišano
+## Pošlji pozneje · Samodejno ponavljanje
 
-V neposrednem klepetu izberite po tipkanju "Pošlji, ko je slišano". Sporočilo čaka v telefonu in odide samodejno, ko radio tega človeka spet sliši. Po 7 dneh se opusti.
+Sporočilo čaka v tej napravi in gre, ko radio osebo spet sliši in ni označena kot odsotna (v kanalu: ko sliši kogarkoli), ali ob izbrani uri. Aplikacija mora delovati in biti povezana z radiem; sicer gre pozneje. Prekličete ga nad vnosnim poljem. Ni v varnostnih kopijah.
+
+Po napaki aplikacija počaka na 2 paketa iz omrežja in pošlje enkrat; po nadaljnjih neuspehih počaka na 5, 10 in nato vedno na 15 paketov. Uspeh vrne na 2. Po eno sporočilo, le iz zadnjih 24 ur. Če se je izgubila le potrditev, ga lahko prejemnik dobi dvakrat.
 
 ## Stražar vozlišča
 

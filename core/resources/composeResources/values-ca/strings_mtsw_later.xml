@@ -8,7 +8,7 @@
     <string name="later_schedule">Programa l'enviament</string>
     <string name="auto_retry_title">Reintent automàtic</string>
     <string name="later_info">El missatge espera en aquest dispositiu i surt quan la ràdio torna a sentir la persona i no consta com a absent (en un canal: quan sent algú), o a l'hora triada. L'aplicació ha d'estar en marxa i connectada a la ràdio; si no, surt més tard. Es pot cancel·lar damunt del camp d'escriptura. No entra a les còpies de seguretat.</string>
-    <string name="auto_retry_info">Després d'un error l'aplicació espera un paquet de la xarxa i envia una vegada; després pauses de 5, 10 i 15 minuts; després espera 5 paquets i torna a començar. L'èxit reinicia les pauses. Un missatge cada vegada, només de les últimes 24 hores. Si només s'ha perdut la confirmació, el destinatari el pot rebre dues vegades.</string>
+    <string name="auto_retry_info">Després d'un error l'aplicació espera 2 paquets de la xarxa i envia una vegada; després de nous errors n'espera 5, 10 i a partir d'aleshores 15. Un enviament correcte torna a 2. Un missatge cada vegada, només de les últimes 24 hores. Si només s'ha perdut la confirmació, el destinatari el pot rebre dues vegades.</string>
     <string name="auto_retry_turn_off">Desactiva el reintent automàtic</string>
     <string name="auto_retry_turn_on">Activa el reintent automàtic</string>
 </resources>

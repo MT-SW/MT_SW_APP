@@ -161,9 +161,11 @@ Pandan w ap kenbe bouton SOS la, yon gwo bouton k ap pilse parèt nan mitan ekra
 
 "MT_SW features" → "Return guard" (Gad retou) (akote SOS). Mete ki lè w ap tounen, e ajoute kote w ap ale si w vle. 15 minit anvan lè sa a ak nan lè li, aplikasyon an raple ou; konfime ak "I am all right" (Mwen byen) (nan ekran sa a oswa nan bar nan yon chat). San konfimasyon yon SOS ak pozisyon ou ale 10 minit pita bay moun ki resevwa yo nan paramèt SOS yo. Li mache san entènèt, men sèlman pandan telefòn nan limen, aplikasyon an kouri e radyo a konekte; yon iPhone oswa yon telefòn ki ap ekonomize batri ka voye l an reta. Li pa sèl pwoteksyon ou.
 
-## Voye lè li tande
+## Voye pita · Eseye ankò otomatik
 
-Nan yon chat dirèk, apre w fin tape, chwazi "Send when heard" (Voye lè li tande). Mesaj la rete sou telefòn nan e li ale poukont li lè radyo a tande moun sa a ankò. Apre 7 jou li tonbe.
+Mesaj la tann sou aparèy sa a epi li soti lè radyo a tande moun nan ankò epi li pa make absan (nan yon kanal: lè li tande nenpòt moun), oswa nan lè ou chwazi a. App la dwe ap mache epi konekte ak radyo a; sinon li soti pita. Ou ka anile li anlè bwat ekriti a. Li pa nan sovgad yo.
+
+Apre yon erè app la tann 2 pake nan rezo a epi voye yon fwa; apre lòt echèk li tann 5, 10 epi apre sa toujou 15. Siksè retounen nan 2. Yon mesaj alafwa, sèlman 24 èdtan ki sot pase yo. Si se konfimasyon an sèlman ki pèdi, moun nan ka resevwa l de fwa.
 
 ## Gad nœud
 

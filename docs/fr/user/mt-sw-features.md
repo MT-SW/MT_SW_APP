@@ -161,9 +161,11 @@ Lorsque le bouton SOS est maintenu enfoncé, un grand bouton pulsant apparaît a
 
 « Fonctionnalités MT_SW » → « Garde de retour » (à côté du SOS). Indiquez à quelle heure vous serez de retour et, si vous le souhaitez, où vous allez. 15 minutes avant cette heure et à cette heure, l'application vous le rappelle ; confirmez avec « Je vais bien » (sur cet écran ou sur la barre dans une discussion). Sans confirmation, un SOS avec votre position part 10 minutes plus tard vers les destinataires définis dans les réglages SOS. Cela fonctionne sans Internet, mais seulement tant que le téléphone est allumé, que l'application tourne et que la radio est connectée ; un iPhone ou un téléphone en économie d'énergie peut l'envoyer en retard. Ce n'est pas votre seule protection.
 
-## Envoyer quand entendu
+## Envoyer plus tard · Renvoi automatique
 
-Dans une discussion directe, après avoir écrit, choisissez « Envoyer quand entendu ». Le message attend sur le téléphone et part automatiquement lorsque la radio entend à nouveau cette personne. Après 7 jours, il est abandonné.
+Le message attend sur cet appareil et part quand la radio réentend la personne et qu'elle n'est pas marquée absente (dans un canal : quand elle entend quelqu'un), ou à l'heure choisie. L'application doit fonctionner et être connectée à la radio ; sinon il part plus tard. On peut l'annuler au-dessus du champ de saisie. Il n'est pas dans les sauvegardes.
+
+Après une erreur, l'application attend 2 paquets du réseau et envoie une fois ; après d'autres échecs elle en attend 5, 10 puis toujours 15. Une réussite revient à 2. Un message à la fois, des dernières 24 heures seulement. Si seule la confirmation s'est perdue, le destinataire peut le recevoir deux fois.
 
 ## Surveillance du nœud
 

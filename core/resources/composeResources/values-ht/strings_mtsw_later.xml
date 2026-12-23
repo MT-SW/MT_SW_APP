@@ -8,7 +8,7 @@
     <string name="later_schedule">Planifye voye a</string>
     <string name="auto_retry_title">Eseye ankò otomatik</string>
     <string name="later_info">Mesaj la tann sou aparèy sa a epi li soti lè radyo a tande moun nan ankò epi li pa make absan (nan yon kanal: lè li tande nenpòt moun), oswa nan lè ou chwazi a. App la dwe ap mache epi konekte ak radyo a; sinon li soti pita. Ou ka anile li anlè bwat ekriti a. Li pa nan sovgad yo.</string>
-    <string name="auto_retry_info">Apre yon erè app la tann yon pake nan rezo a epi voye yon fwa; apre sa poz 5, 10 ak 15 minit; apre sa li tann 5 pake epi rekòmanse. Siksè remete poz yo a zewo. Yon mesaj alafwa, sèlman 24 èdtan ki sot pase yo. Si se konfimasyon an sèlman ki pèdi, moun nan ka resevwa l de fwa.</string>
+    <string name="auto_retry_info">Apre yon erè app la tann 2 pake nan rezo a epi voye yon fwa; apre lòt echèk li tann 5, 10 epi apre sa toujou 15. Siksè retounen nan 2. Yon mesaj alafwa, sèlman 24 èdtan ki sot pase yo. Si se konfimasyon an sèlman ki pèdi, moun nan ka resevwa l de fwa.</string>
     <string name="auto_retry_turn_off">Dezaktive eseye ankò otomatik</string>
     <string name="auto_retry_turn_on">Aktive eseye ankò otomatik</string>
 </resources>

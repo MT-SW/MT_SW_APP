@@ -161,9 +161,11 @@ Cât timp butonul SOS este ținut apăsat, în mijlocul ecranului apare un buton
 
 "Funcții MT_SW" → "Paznicul de întoarcere" (lângă SOS). Setați când veți fi înapoi și, dacă doriți, adăugați unde mergeți. Cu 15 minute înainte de acel moment și la el, aplicația vă amintește; confirmați cu "Sunt bine" (în același ecran sau pe bara dintr-un chat). Fără o confirmare, un SOS cu poziția dvs. pleacă după 10 minute către destinatarii din setările SOS. Funcționează fără internet, dar numai cât timp telefonul este pornit, aplicația rulează și radioul este conectat; un iPhone sau un telefon care economisește energie poate trimite cu întârziere. Nu este singura dvs. protecție.
 
-## Trimite când este auzit
+## Trimite mai târziu · Reîncercare automată
 
-Într-un chat direct, după ce scrieți, alegeți "Trimite când este auzit". Mesajul așteaptă pe telefon și pleacă singur când radioul aude din nou acea persoană. După 7 zile este eliminat.
+Mesajul așteaptă pe acest dispozitiv și pleacă atunci când radioul aude din nou persoana și ea nu apare ca absentă (pe canal: când aude pe cineva), sau la ora aleasă. Aplicația trebuie să ruleze și să fie conectată la radio; altfel pleacă mai târziu. Se poate anula deasupra câmpului de scris. Nu intră în copiile de rezervă.
+
+După o eroare aplicația așteaptă 2 pachete din rețea și trimite o dată; după alte eșecuri așteaptă 5, 10 și apoi mereu 15. Reușita revine la 2. Câte un mesaj, doar din ultimele 24 de ore. Dacă s-a pierdut doar confirmarea, destinatarul îl poate primi de două ori.
 
 ## Paznicul nodului
 

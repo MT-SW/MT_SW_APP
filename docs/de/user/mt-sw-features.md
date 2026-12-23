@@ -161,9 +161,11 @@ Solange die SOS-Taste gehalten wird, erscheint in der Mitte des Bildschirms eine
 
 „MT_SW-Funktionen“ → „Rückkehr-Wache“ (neben SOS). Legen Sie fest, wann Sie zurückkehren, und tragen Sie, falls gewünscht, ein, wohin Sie gehen. 15 Minuten vor dieser Zeit und zu ihr erinnert Sie die App; bestätigen Sie mit „Mir geht es gut“ (auf diesem Bildschirm oder auf dem Balken in einem Chat). Ohne Bestätigung geht 10 Minuten später ein SOS mit Ihrer Position an die Empfänger aus den SOS-Einstellungen. Es funktioniert ohne Internet, aber nur, solange das Telefon eingeschaltet ist, die App läuft und das Funkgerät verbunden ist; ein iPhone oder ein Telefon im Stromsparmodus kann es verspätet senden. Es ist nicht Ihr einziger Schutz.
 
-## Senden, wenn gehört
+## Später senden · Automatisch wiederholen
 
-In einem Direktchat wählen Sie nach dem Tippen „Senden, wenn gehört“. Die Nachricht wartet auf dem Telefon und geht von selbst hinaus, wenn das Funkgerät diese Person wieder hört. Nach 7 Tagen wird sie verworfen.
+Die Nachricht wartet auf diesem Gerät und geht hinaus, wenn das Funkgerät die Person wieder hört und sie nicht als abwesend gilt (im Kanal: wenn es irgendjemanden hört), oder zur gewählten Zeit. Die App muss laufen und mit dem Funkgerät verbunden sein; sonst geht sie später hinaus. Abbrechen lässt sie sich über dem Eingabefeld. Sie ist nicht in Sicherungen.
+
+Nach einem Fehler wartet die App auf 2 Pakete aus dem Netz und sendet einmal; nach weiteren Fehlschlägen auf 5, 10 und dann immer 15 Pakete. Ein Erfolg setzt auf 2 zurück. Eine Nachricht nach der anderen, nur aus den letzten 24 Stunden. Ging nur die Bestätigung verloren, kann sie doppelt ankommen.
 
 ## Knoten-Wächter
 

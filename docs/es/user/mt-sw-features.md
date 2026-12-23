@@ -161,9 +161,11 @@ Mientras se mantiene pulsado el botón SOS, aparece en el centro de la pantalla 
 
 "MT_SW features" → "Return guard" (junto a SOS). Indica cuándo volverás y, si quieres, a dónde vas. 15 minutos antes de esa hora y a esa hora la aplicación te lo recuerda; confirma con "I am all right" (en esa pantalla o en la barra de un chat). Sin confirmación, un SOS con tu posición sale 10 minutos después hacia los destinatarios de los ajustes de SOS. Funciona sin internet, pero solo mientras el teléfono esté encendido, la aplicación esté activa y la radio conectada; un iPhone o un teléfono que ahorra batería pueden enviarlo tarde. No es tu única protección.
 
-## Enviar al oír
+## Enviar más tarde · Reintento automático
 
-En un chat directo, tras escribir, elige "Send when heard". El mensaje espera en el teléfono y sale por sí solo cuando la radio vuelve a oír a esa persona. Tras 7 días se descarta.
+El mensaje espera en este dispositivo y sale cuando la radio vuelve a oír a la persona y no figura como ausente (en un canal: cuando oye a alguien), o a la hora elegida. La app debe estar en marcha y conectada a la radio; si no, sale más tarde. Se puede cancelar encima del campo de escritura. No entra en las copias de seguridad.
+
+Tras un error la app espera 2 paquetes de la red y envía una vez; tras nuevos fallos espera 5, 10 y desde entonces siempre 15. Un envío correcto vuelve a 2. Un mensaje cada vez, solo de las últimas 24 horas. Si solo se perdió la confirmación, el destinatario puede recibirlo dos veces.
 
 ## Vigilancia de nodos
 

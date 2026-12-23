@@ -161,9 +161,11 @@ Mentre tieni premuto il pulsante SOS, compare al centro dello schermo un grande 
 
 "Funzionalità MT_SW" → "Guardia del ritorno" (accanto al SOS). Imposti quando tornerai e, se vuoi, dove stai andando. 15 minuti prima di quell'ora e all'ora stessa l'app te lo ricorda; conferma con "Sto bene" (in quella schermata o nella barra di una chat). Senza una conferma, un SOS con la tua posizione parte 10 minuti dopo verso i destinatari delle impostazioni SOS. Funziona senza internet, ma solo mentre il telefono è acceso, l'app è in esecuzione e la radio è collegata; un iPhone o un telefono che risparmia batteria potrebbe inviarlo in ritardo. Non è la tua unica protezione.
 
-## Invia quando sentito
+## Invia più tardi · Ritenta automaticamente
 
-In una chat diretta, dopo aver scritto, scegli "Invia quando sentito". Il messaggio resta in attesa sul telefono e parte da solo quando la radio sente di nuovo quella persona. Dopo 7 giorni viene eliminato.
+Il messaggio aspetta su questo dispositivo e parte quando la radio risente la persona e non risulta assente (in un canale: quando sente qualcuno), oppure all'ora scelta. L'app deve essere in esecuzione e collegata alla radio; altrimenti parte più tardi. Si può annullare sopra il campo di testo. Non è nei backup.
+
+Dopo un errore l'app aspetta 2 pacchetti dalla rete e invia una volta; dopo altri fallimenti ne aspetta 5, 10 e poi sempre 15. Un successo riporta a 2. Un messaggio alla volta, solo delle ultime 24 ore. Se si è persa solo la conferma, il destinatario può riceverlo due volte.
 
 ## Sorveglianza del nodo
 

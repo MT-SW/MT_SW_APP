@@ -161,9 +161,11 @@ Eftir uppfærslu sýnir forritið sjálft gluggann "Hvað er nýtt í forritinu"
 
 "Eiginleikar MT_SW" → "Heimkomuvörn" (við hliðina á SOS). Stilltu hvenær þú kemur aftur, og bættu við hvert þú ert að fara ef þú vilt. 15 mínútum fyrir þann tíma og á honum minnir forritið þig á það; staðfestu með "Ég er í lagi" (á þeim skjá eða á stikunni í spjalli). Án staðfestingar fer SOS með staðsetningu þinni út 10 mínútum síðar til viðtakenda úr SOS stillingunum. Þetta virkar án nets, en aðeins meðan síminn er kveiktur, forritið keyrir og útvarpið er tengt; iPhone eða sími sem sparar rafhlöðu gæti sent það seint. Þetta er ekki eina vörnin þín.
 
-## Senda þegar heyrst
+## Senda síðar · Sjálfvirk endursending
 
-Í beinu spjalli, eftir að hafa skrifað, veldu "Senda þegar heyrst". Skilaboðin bíða í símanum og fara af sjálfu sér út þegar útvarpið heyrir þá manneskju aftur. Eftir 7 daga er þeim hent.
+Skilaboðin bíða í þessu tæki og fara þegar talstöðin heyrir aftur í viðkomandi og hann er ekki merktur fjarverandi (í rás: þegar hún heyrir í einhverjum), eða á völdum tíma. Forritið þarf að vera í gangi og tengt talstöðinni; annars fara þau síðar. Hætta má við fyrir ofan innsláttarreitinn. Þau eru ekki í afritum.
+
+Eftir villu bíður forritið eftir 2 pökkum af netinu og sendir einu sinni; eftir fleiri mistök bíður það eftir 5, 10 og síðan alltaf 15 pökkum. Árangur fer aftur í 2. Ein skilaboð í einu, aðeins frá síðustu 24 klukkustundum. Hafi aðeins staðfestingin týnst getur viðtakandinn fengið þau tvisvar.
 
 ## Vakt hnúts
 

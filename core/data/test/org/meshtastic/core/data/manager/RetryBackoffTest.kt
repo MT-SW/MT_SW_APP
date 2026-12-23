@@ -20,60 +20,34 @@ import kotlin.test.Test
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
-private const val MINUTE = 60_000L
-
 class RetryBackoffTest {
     private val backoff = RetryBackoff()
 
+    private fun assertSendsAfter(packets: Int) {
+        backoff.failed()
+        repeat(packets - 1) { backoff.packetHeard() }
+        assertFalse(backoff.isDue())
+        backoff.packetHeard()
+        assertTrue(backoff.isDue())
+        backoff.sent()
+    }
+
     @Test
     fun nothingIsSentWithoutAFailure() {
-        backoff.packetHeard(0)
+        repeat(20) { backoff.packetHeard() }
         assertFalse(backoff.isDue())
     }
 
     @Test
-    fun theFirstSendWaitsForOnePacket() {
-        backoff.failed(0)
-        assertFalse(backoff.isDue())
-        backoff.packetHeard(1)
-        assertTrue(backoff.isDue())
-    }
-
-    @Test
-    fun pausesGrowAndThenFivePacketsStartOver() {
-        var now = 0L
-        backoff.failed(now)
-        backoff.packetHeard(now)
-        backoff.sent()
-        for (pause in listOf(5, 10, 15)) {
-            backoff.failed(now)
-            backoff.packetHeard(now + pause * MINUTE - 1)
-            assertFalse(backoff.isDue())
-            now += pause * MINUTE
-            backoff.packetHeard(now)
-            assertTrue(backoff.isDue())
-            backoff.sent()
-        }
-        backoff.failed(now)
-        repeat(RetryBackoff.PACKETS_AFTER_PAUSES - 1) { backoff.packetHeard(now) }
-        assertFalse(backoff.isDue())
-        backoff.packetHeard(now)
-        assertTrue(backoff.isDue())
-        backoff.sent()
-        // A new round: the next pause is five minutes again.
-        backoff.failed(now)
-        backoff.packetHeard(now + 5 * MINUTE)
-        assertTrue(backoff.isDue())
+    fun morePacketsAreNeededAfterEachFailure() {
+        for (packets in listOf(2, 5, 10, 15, 15)) assertSendsAfter(packets)
     }
 
     @Test
     fun successStartsOver() {
-        backoff.failed(0)
-        backoff.packetHeard(0)
-        backoff.sent()
+        assertSendsAfter(2)
+        assertSendsAfter(5)
         backoff.reset()
-        backoff.failed(0)
-        backoff.packetHeard(1)
-        assertTrue(backoff.isDue())
+        assertSendsAfter(2)
     }
 }

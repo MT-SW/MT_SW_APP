@@ -161,9 +161,11 @@ Kým držíte tlačidlo SOS, uprostred obrazovky sa objaví veľké pulzujúce t
 
 „Funkcie MT_SW“ → „Strážca návratu“ (vedľa SOS). Nastavte, kedy sa vrátite, a ak chcete, pridajte, kam idete. 15 minút pred týmto časom a v ten čas vám aplikácia pripomenie; potvrďte tlačidlom „Som v poriadku“ (na tej obrazovke alebo v pruhu v chate). Bez potvrdenia odíde o 10 minút neskôr príjemcom z nastavení SOS SOS s vašou polohou. Funguje bez internetu, ale len kým je telefón zapnutý, aplikácia beží a rádio je pripojené; iPhone alebo telefón šetriaci energiu ho môže odoslať neskoro. Nie je to vaša jediná ochrana.
 
-## Odoslať, keď bude počuť
+## Odoslať neskôr · Automatické opakovanie
 
-V priamom rozhovore, po napísaní textu, vyberte „Odoslať, keď bude počuť“. Správa čaká v telefóne a odíde sama, keď rádio znovu počuje tohto človeka. Po 7 dňoch sa zahodí.
+Správa čaká v tomto zariadení a odíde, keď rádio človeka znova počuje a nie je označený ako neprítomný (v kanáli: keď niekoho začuje), alebo vo zvolený čas. Aplikácia musí bežať a byť pripojená k rádiu; inak odíde neskôr. Zrušiť ju možno nad poľom na písanie. Nie je v zálohách.
+
+Po chybe aplikácia čaká na 2 pakety zo siete a pošle raz; po ďalších neúspechoch čaká na 5, 10 a potom vždy na 15 paketov. Úspech vracia na 2. Po jednej správe, len za posledných 24 hodín. Ak sa stratilo iba potvrdenie, príjemca ju môže dostať dvakrát.
 
 ## Strážca uzla
 

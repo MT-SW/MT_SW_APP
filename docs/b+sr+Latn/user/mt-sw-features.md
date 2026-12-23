@@ -161,9 +161,11 @@ Dok držite dugme SOS, u sredini ekrana se pojavljuje veliko pulsirajuće dugme;
 
 „MT_SW funkcije" → „Čuvar povratka" (pored SOS-a). Podesite kada ćete se vratiti i, ako želite, dodajte gde idete. 15 minuta pre tog vremena i u tom trenutku aplikacija vas podseća; potvrdite sa „Dobro sam" (na tom ekranu ili na traci u razgovoru). Bez potvrde SOS sa vašim položajem odlazi 10 minuta kasnije primaocima iz podešavanja SOS-a. Radi bez interneta, ali samo dok je telefon uključen, aplikacija radi i radio je povezan; iPhone ili telefon koji štedi energiju može ga poslati kasno. To nije vaša jedina zaštita.
 
-## Pošalji kada se čuje
+## Pošalji kasnije · Automatsko ponavljanje
 
-U direktnom razgovoru, posle kucanja, izaberite „Pošalji kada se čuje". Poruka čeka na telefonu i sama odlazi kada radio ponovo čuje tu osobu. Posle 7 dana se odbacuje.
+Poruka čeka na ovom uređaju i izlazi kad radio ponovo čuje osobu i ona nije označena kao odsutna (na kanalu: kad čuje bilo koga), ili u izabrano vreme. Aplikacija mora da radi i bude povezana sa radiom; inače izlazi kasnije. Može se otkazati iznad polja za unos. Nije u rezervnim kopijama.
+
+Posle greške aplikacija čeka 2 paketa iz mreže i šalje jednom; posle novih neuspeha čeka 5, 10, a zatim uvek 15 paketa. Uspeh vraća na 2. Jedna po jedna poruka, samo iz poslednja 24 sata. Ako se izgubila samo potvrda, primalac je može dobiti dvaput.
 
 ## Nadzor čvora
 

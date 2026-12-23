@@ -165,7 +165,7 @@ While the SOS button is held, a large pulsing button appears in the middle of th
 
 While typing, a clock button “Schedule” appears beside “Translate”. In the small window choose “When they are reachable” (the radio hears this person and they are not marked away; in a channel “When I'm in range”) or “At a time” — a day (up to a week ahead) and an hour. Waiting messages are shown above the input and can be cancelled. They survive a restart; 7 days after their time they are dropped, and they are not in backups.
 
-“Automatic retry” (turn it on in the chat ⋮ menu or in “MT_SW features”, off by default). One try is one ordinary send: the radio repeats it a few times by itself and only then reports an error. After an error the app waits for a packet from the mesh and sends once; after further failures it pauses for 5, 10 and 15 minutes; then it waits for 5 received packets and starts over. A successful send resets the pauses. Messages go one at a time, only those of the last 24 hours. If only the acknowledgement was lost, the recipient may get a message twice.
+“Automatic retry” (turn it on in the chat ⋮ menu or in “MT_SW features”, off by default). One try is one ordinary send: the radio repeats it a few times by itself and only then reports an error. After an error the app waits until the radio receives 2 packets from the mesh and sends once; after further failures it waits for 5, 10 and from then on 15 packets. A successful send goes back to 2. Messages go one at a time, only those of the last 24 hours. If only the acknowledgement was lost, the recipient may get a message twice.
 
 The app must be running and connected to the radio. If the system puts it to sleep (for example on an iPhone), the message goes out after waking.
 

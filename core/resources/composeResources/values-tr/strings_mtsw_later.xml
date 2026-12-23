@@ -8,7 +8,7 @@
     <string name="later_schedule">Gönderimi zamanla</string>
     <string name="auto_retry_title">Otomatik yineleme</string>
     <string name="later_info">Mesaj bu cihazda bekler; telsiz kişiyi yeniden duyduğunda ve uzakta olarak işaretli değilse (kanalda: birini duyduğunda) ya da seçilen saatte gider. Uygulama çalışıyor ve telsize bağlı olmalıdır; değilse sonra gider. Yazı alanının üstünden iptal edilebilir. Yedeklere girmez.</string>
-    <string name="auto_retry_info">Hatadan sonra uygulama ağdan bir paket bekler ve bir kez gönderir; ardından 5, 10 ve 15 dakikalık aralar; sonra 5 paket bekleyip baştan başlar. Başarı araları sıfırlar. Her seferinde bir mesaj, yalnızca son 24 saatin mesajları. Yalnızca onay kaybolduysa alıcı iki kez alabilir.</string>
+    <string name="auto_retry_info">Hatadan sonra uygulama ağdan 2 paket bekler ve bir kez gönderir; sonraki başarısızlıklarda 5, 10 ve ardından hep 15 paket bekler. Başarı 2'ye döndürür. Her seferinde bir mesaj, yalnızca son 24 saatin mesajları. Yalnızca onay kaybolduysa alıcı iki kez alabilir.</string>
     <string name="auto_retry_turn_off">Otomatik yinelemeyi kapat</string>
     <string name="auto_retry_turn_on">Otomatik yinelemeyi aç</string>
 </resources>

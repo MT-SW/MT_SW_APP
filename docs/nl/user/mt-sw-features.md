@@ -161,9 +161,11 @@ Terwijl je de SOS-knop ingedrukt houdt, verschijnt er een grote pulserende knop 
 
 "MT_SW-functies" → "Terugkeerbewaking" (naast SOS). Stel in wanneer je terugkomt, en voeg waar je naartoe gaat toe als je wilt. 15 minuten voor dat tijdstip en op het tijdstip zelf herinnert de app je eraan; bevestig met "Het gaat goed met mij" (op dat scherm of op de balk in een chat). Zonder bevestiging gaat er 10 minuten later een SOS met je positie naar de ontvangers uit de SOS-instellingen. Het werkt zonder internet, maar alleen zolang de telefoon aan staat, de app draait en de radio verbonden is; een iPhone of een telefoon die stroom bespaart, kan het te laat versturen. Het is niet je enige bescherming.
 
-## Versturen bij horen
+## Later verzenden · Automatisch opnieuw
 
-Kies in een direct gesprek, na het typen, "Versturen bij horen". Het bericht wacht op de telefoon en gaat vanzelf de deur uit zodra de radio die persoon weer hoort. Na 7 dagen wordt het verwijderd.
+Het bericht wacht op dit apparaat en gaat uit zodra de radio die persoon weer hoort en die niet als afwezig staat (in een kanaal: zodra hij iemand hoort), of op het gekozen tijdstip. De app moet draaien en met de radio verbonden zijn; anders gaat het later uit. Annuleren kan boven het invoerveld. Het zit niet in back-ups.
+
+Na een fout wacht de app op 2 pakketten uit het netwerk en verzendt één keer; na meer mislukkingen op 5, 10 en daarna altijd 15. Succes zet terug naar 2. Eén bericht tegelijk, alleen van de laatste 24 uur. Ging alleen de bevestiging verloren, dan kan het dubbel aankomen.
 
 ## Knooppuntbewaking
 

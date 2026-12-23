@@ -161,9 +161,11 @@ Kui SOS-nuppu all hoitakse, ilmub ekraani keskele suur pulseeriv nupp; valge joo
 
 "MT_SW features" → "Return guard" (SOS-i kõrval). Määra, millal tagasi tuled, ja kui soovid, lisa, kuhu lähed. 15 minutit enne seda aega ja täpselt sel ajal rakendus tuletab sulle meelde; kinnita nupuga "I am all right" (sellel ekraanil või vestluse ribal). Ilma kinnituseta läheb 10 minuti pärast SOS koos sinu asukohaga SOS-i seadetest valitud saajatele. See töötab ilma internetita, kuid ainult siis, kui telefon on sees, rakendus töötab ja raadio on ühendatud; iPhone või energiasäästurežiimis telefon võib selle hiljaks jätta. See ei ole sinu ainus kaitse.
 
-## Saada kuuldes
+## Saada hiljem · Automaatne kordus
 
-Otsevestluses valid pärast kirjutamist "Send when heard". Sõnum ootab telefonis ja läheb iseenesest välja, kui raadio selle inimese uuesti kuuleb. Pärast 7 päeva see kustutatakse.
+Sõnum ootab selles seadmes ja läheb teele, kui raadio inimest taas kuuleb ja ta pole märgitud eemalolevaks (kanalis: kui kedagi kuuleb), või valitud ajal. Rakendus peab töötama ja olema raadioga ühendatud; muidu läheb hiljem. Tühistada saab sisestusvälja kohal. Varukoopiatesse ei lähe.
+
+Pärast viga ootab rakendus võrgust 2 paketti ja saadab korra; pärast järgmisi ebaõnnestumisi ootab 5, 10 ja siis alati 15 paketti. Õnnestumine viib tagasi 2 juurde. Üks sõnum korraga, ainult viimase 24 tunni omad. Kui kadus vaid kinnitus, võib saaja selle kaks korda saada.
 
 ## Sõlme valvur
 

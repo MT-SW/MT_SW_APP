@@ -161,9 +161,11 @@ Mentre manteniu premut el botó SOS, apareix al mig de la pantalla un botó gran
 
 «Funcions de MT_SW» → «Guardià de retorn» (al costat del SOS). Definiu quan tornareu i, si voleu, afegiu on aneu. 15 minuts abans d'aquell moment i en aquell moment, l'aplicació us ho recorda; confirmeu amb «Estic bé» (a aquella pantalla o a la barra d'un xat). Sense confirmació, un SOS amb la vostra posició surt 10 minuts després als destinataris de la configuració del SOS. Funciona sense internet, però només mentre el telèfon està encès, l'aplicació s'executa i la ràdio està connectada; un iPhone o un telèfon que estalvia energia el pot enviar tard. No és la vostra única protecció.
 
-## Envia quan es senti
+## Envia més tard · Reintent automàtic
 
-En un xat directe, després d'escriure, trieu «Envia quan es senti». El missatge espera al telèfon i surt sol quan la ràdio torna a sentir aquella persona. Després de 7 dies es descarta.
+El missatge espera en aquest dispositiu i surt quan la ràdio torna a sentir la persona i no consta com a absent (en un canal: quan sent algú), o a l'hora triada. L'aplicació ha d'estar en marxa i connectada a la ràdio; si no, surt més tard. Es pot cancel·lar damunt del camp d'escriptura. No entra a les còpies de seguretat.
+
+Després d'un error l'aplicació espera 2 paquets de la xarxa i envia una vegada; després de nous errors n'espera 5, 10 i a partir d'aleshores 15. Un enviament correcte torna a 2. Un missatge cada vegada, només de les últimes 24 hores. Si només s'ha perdut la confirmació, el destinatari el pot rebre dues vegades.
 
 ## Vigilant del node
 

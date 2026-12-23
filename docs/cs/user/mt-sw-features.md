@@ -161,9 +161,11 @@ Když držíte tlačítko SOS, uprostřed obrazovky se objeví velké pulzujíc�
 
 „Funkce MT_SW“ → „Hlídač návratu“ (vedle SOS). Nastavte, kdy se vrátíte, a pokud chcete, přidejte, kam jdete. 15 minut před tímto časem a v něm vám aplikace připomene; potvrďte tlačítkem „Jsem v pořádku“ (na této obrazovce nebo na pruhu v chatu). Bez potvrzení odejde po 10 minutách SOS s vaší polohou příjemcům z nastavení SOS. Funguje bez internetu, ale jen dokud je telefon zapnutý, aplikace běží a rádio je připojené; iPhone nebo telefon šetřící energii jej může odeslat pozdě. Není to vaše jediná ochrana.
 
-## Odeslat, až bude slyšet
+## Odeslat později · Automatické opakování
 
-V přímém chatu vyberte po napsání „Odeslat, až bude slyšet“. Zpráva čeká v telefonu a odejde sama, když rádio tuto osobu znovu uslyší. Po 7 dnech se zahodí.
+Zpráva čeká v tomto zařízení a odejde, až rádio člověka znovu uslyší a nebude označen jako nepřítomný (v kanálu: až někoho uslyší), nebo ve zvolený čas. Aplikace musí běžet a být připojená k rádiu; jinak odejde později. Zrušit ji lze nad polem pro psaní. Není v zálohách.
+
+Po chybě aplikace čeká na 2 pakety ze sítě a pošle jednou; po dalších neúspěších čeká na 5, 10 a potom vždy na 15 paketů. Úspěch vrací na 2. Zprávy po jedné, jen za posledních 24 hodin. Ztratilo-li se jen potvrzení, příjemce ji může dostat dvakrát.
 
 ## Hlídač uzlu
 

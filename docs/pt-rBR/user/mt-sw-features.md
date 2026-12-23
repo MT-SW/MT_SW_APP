@@ -161,9 +161,11 @@ Enquanto o botão SOS é mantido pressionado, aparece no centro da tela um grand
 
 "Recursos do MT_SW" → "Vigia de retorno" (ao lado do SOS). Defina quando você vai voltar e, se quiser, diga para onde está indo. 15 minutos antes desse horário e no próprio horário, o aplicativo lembra você; confirme com "Estou bem" (nessa tela ou na barra de um chat). Sem uma confirmação, um SOS com a sua posição é enviado 10 minutos depois aos destinatários das configurações de SOS. Funciona sem internet, mas só enquanto o telefone estiver ligado, o aplicativo estiver em execução e o rádio estiver conectado; um iPhone ou um telefone em modo de economia de energia pode enviar com atraso. Não é a sua única proteção.
 
-## Enviar quando ouvido
+## Enviar depois · Reenvio automático
 
-Em um chat direto, depois de digitar, escolha "Enviar quando ouvido". A mensagem fica no telefone e sai sozinha quando o rádio ouvir essa pessoa de novo. Depois de 7 dias ela é descartada.
+A mensagem espera neste aparelho e sai quando o rádio ouvir a pessoa de novo e ela não constar como ausente (em um canal: quando ouvir alguém), ou no horário escolhido. O app precisa estar aberto e conectado ao rádio; senão sai depois. Dá para cancelar acima do campo de texto. Não entra nos backups.
+
+Após um erro o app espera 2 pacotes da rede e envia uma vez; após novas falhas espera 5, 10 e daí em diante sempre 15. Um sucesso volta para 2. Uma mensagem por vez, só das últimas 24 horas. Se só a confirmação se perdeu, o destinatário pode receber duas vezes.
 
 ## Vigia de nó
 

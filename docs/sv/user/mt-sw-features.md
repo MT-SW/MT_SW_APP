@@ -161,9 +161,11 @@ Medan SOS-knappen hålls nedtryckt visas en stor pulserande knapp mitt på skär
 
 "MT_SW-funktioner" → "Återvändovakt" (bredvid SOS). Ange när du kommer tillbaka, och lägg till vart du är på väg om du vill. 15 minuter före den tiden och vid tidpunkten påminner appen dig; bekräfta med "Jag mår bra" (på den skärmen eller i raden i en chatt). Utan bekräftelse går en SOS med din position 10 minuter senare till mottagarna i SOS-inställningarna. Det fungerar utan internet, men bara medan telefonen är på, appen kör och radion är ansluten; en iPhone eller en telefon som sparar energi kan skicka den för sent. Det är inte ditt enda skydd.
 
-## Skicka när hörd
+## Skicka senare · Automatiskt nytt försök
 
-I en direktchatt väljer du efter att ha skrivit "Skicka när hörd". Meddelandet väntar i telefonen och går ut av sig självt när radion hör personen igen. Efter 7 dagar tas det bort.
+Meddelandet väntar på den här enheten och går iväg när radion hör personen igen och den inte är markerad som borta (i en kanal: när den hör någon), eller vid vald tid. Appen måste köras och vara ansluten till radion; annars går det senare. Det kan avbrytas ovanför skrivfältet. Det ingår inte i säkerhetskopior.
+
+Efter ett fel väntar appen på 2 paket från nätet och skickar en gång; efter fler misslyckanden väntar den på 5, 10 och sedan alltid 15. Lyckad sändning går tillbaka till 2. Ett meddelande i taget, bara från senaste dygnet. Gick bara kvittensen förlorad kan mottagaren få det två gånger.
 
 ## Nodvakt
 

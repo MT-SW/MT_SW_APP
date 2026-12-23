@@ -161,9 +161,11 @@ Mentres se mantén premido o botón SOS, aparece no centro da pantalla un botón
 
 "Funcións de MT_SW" → "Garda de regreso" (xunto a SOS). Indica cando volverás e, se queres, engade a onde vas. 15 minutos antes desa hora e á hora mesma a aplicación lembrácho; confirma con "Estou ben" (nesa pantalla ou na barra dun chat). Sen confirmación, unha SOS coa túa posición sae 10 minutos despois aos destinatarios dos axustes de SOS. Funciona sen internet, pero só mentres o teléfono está acceso, a aplicación está en marcha e a radio conectada; un iPhone ou un teléfono que aforra enerxía pode enviala tarde. Non é a túa única protección.
 
-## Enviar cando se escoite
+## Enviar máis tarde · Reintento automático
 
-Nun chat directo, despois de escribir, escolle "Enviar cando se escoite". A mensaxe agarda no teléfono e sae por si mesma cando a radio escoite de novo a esa persoa. Despois de 7 días descártase.
+A mensaxe agarda neste dispositivo e sae cando a radio volve oír a persoa e non figura como ausente (nunha canle: cando oe alguén), ou á hora escollida. A aplicación debe estar en marcha e conectada á radio; se non, sae máis tarde. Pódese cancelar enriba do campo de escritura. Non entra nas copias de seguridade.
+
+Tras un erro a aplicación agarda 2 paquetes da rede e envía unha vez; tras novos fallos agarda 5, 10 e desde entón sempre 15. Un envío correcto volve a 2. Unha mensaxe cada vez, só das últimas 24 horas. Se só se perdeu a confirmación, o destinatario pode recibila dúas veces.
 
 ## Vixilancia de nodos
 
