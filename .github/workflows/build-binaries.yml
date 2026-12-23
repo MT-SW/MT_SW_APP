@@ -53,10 +53,12 @@ jobs:
   android:
     if: ${{ inputs.build_android }}
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 60
     # GitHub Actions nie pozwala odwoływać się do `secrets` bezpośrednio w warunku `if:` --
     # trzeba je najpierw przepuścić przez `env:` na poziomie joba, i sprawdzać `env.*` w `if:`.
     env:
+      # MT_SW: less than the script's 8 GB, the runner was shut down in the middle of a build (memory).
+      _JAVA_OPTIONS: -Xmx6g
       KEYSTORE: ${{ secrets.KEYSTORE }}
       KEYSTORE_FILENAME: ${{ secrets.KEYSTORE_FILENAME }}
       KEYSTORE_PROPERTIES: ${{ secrets.KEYSTORE_PROPERTIES }}
@@ -69,7 +71,8 @@ jobs:
       - name: Kotlin Toolchain setup
         uses: meshtastic/kmp-toolchain/actions/kotlin-toolchain-setup@8a837e6f17a87df6b015fadcffe05675f58189e4 # v0.3.2
         with:
-          save: false
+          # MT_SW: no Kotlin/Native here.
+          konan: false
 
       # Tylko gdy w repo są sekrety KEYSTORE / KEYSTORE_FILENAME / KEYSTORE_PROPERTIES; bez nich APK nie powstaje.
       # Release budowany jest bez podpisu i podpisywany po zbudowaniu (scripts/sign-release.sh).
@@ -112,7 +115,8 @@ jobs:
       - name: Kotlin Toolchain setup
         uses: meshtastic/kmp-toolchain/actions/kotlin-toolchain-setup@8a837e6f17a87df6b015fadcffe05675f58189e4 # v0.3.2
         with:
-          save: false
+          # MT_SW: no Kotlin/Native here.
+          konan: false
       # Release: bez tych zmiennych aplikacja na komputer buduje się jako testowa (debug).
       - name: Build the desktop installers
         shell: bash
@@ -162,7 +166,8 @@ jobs:
       - name: Kotlin Toolchain setup
         uses: meshtastic/kmp-toolchain/actions/kotlin-toolchain-setup@8a837e6f17a87df6b015fadcffe05675f58189e4 # v0.3.2
         with:
-          save: false
+          # MT_SW: no Kotlin/Native here.
+          konan: false
       # rpm: budowanie pakietu .rpm; libglib2.0-dev: program pomocniczy Multiplexera (Bluetooth).
       - name: Install build dependencies
         run: sudo apt-get update && sudo apt-get install -y libglib2.0-dev rpm
@@ -289,7 +294,8 @@ jobs:
       - name: Kotlin Toolchain setup
         uses: meshtastic/kmp-toolchain/actions/kotlin-toolchain-setup@8a837e6f17a87df6b015fadcffe05675f58189e4 # v0.3.2
         with:
-          save: false
+          # MT_SW: no Kotlin/Native here.
+          konan: false
       # Release: bez tych zmiennych aplikacja na komputer buduje się jako testowa (debug).
       - name: Build the desktop installers
         shell: bash
@@ -337,8 +343,6 @@ jobs:
 
       - name: Kotlin Toolchain setup
         uses: meshtastic/kmp-toolchain/actions/kotlin-toolchain-setup@8a837e6f17a87df6b015fadcffe05675f58189e4 # v0.3.2
-        with:
-          save: false
 
       # Apple accepts uploads only from Xcode 26 or newer (iOS 26 SDK), so the newest installed Xcode is chosen.
       - name: Newest Xcode
