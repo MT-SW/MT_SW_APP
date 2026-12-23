@@ -96,7 +96,8 @@
 - **iPhone/iPad: cámara do sistema nas conversas e nas Camiñadas.** En lugar dos nosos tres botóns ábrese a cámara completa do teléfono (entre outras cousas, zoom, lanterna, cambio de cámara).
 - **Bluetooth: máis nova biblioteca Kable 0.46.0 (todas as versións).** Cando a conexión en Android non se consegue ao determinar o tamaño do paquete, o seguinte intento vai sen esa petición. O ordenador le o tamaño do paquete do dispositivo. Por comprobar nos dispositivos.
 - **Actualización do firmware: máis intentos despois dun fallo (todas as versións).** Cando o dispositivo nRF52 non aparece no modo de actualización, a aplicación pídelle que o faga ata oito veces máis. «Reintentar» despois dunha actualización fallida do ESP32 primeiro conecta co dispositivo. Por Wi-Fi busca o dispositivo máis tempo (10 s en lugar de 3 s). Cando a actualización do nRF52 por Bluetooth non avanza, aparece o botón «Actualizar por USB» (con ficheiro propio pide un ficheiro .uf2). Por Wi-Fi só se admite a resposta do dispositivo que se está actualizando.
-- **Motores de IA máis novos (todas as versións).** O asistente, o tradutor e o ditado usan llama.cpp b12774 e whisper.cpp 1.9.6. A aplicación descargará o motor de novo. Tamén se actualizou Wire (OnDemand e Sniffer) á 7.2.2.
+- **Motores de IA máis novos (todas as versións).** O asistente, o tradutor e o ditado usan llama.cpp b13665 e whisper.cpp 1.9.6. A aplicación descargará o motor de novo. Tamén se actualizou Wire (OnDemand e Sniffer) á 7.2.2.
+- Novos modelos para descargar: Bielik 11B v3.2, Qwen4 35B A3B. Quen teña os anteriores (Bielik 11B v3, Qwen 3.6) pode seguir usándoos.
 - Lista de nodos e mensaxes: o dispositivo que reenviou o paquete móstrase como unha pequena insignia na súa cor cun nome curto, en lugar do texto normal.
 ## fix | Erros corrixidos
 - O botón do Mapa volve sempre á vista de toda a rede, tamén despois de mover o mapa e despois de volver á aplicación desde o segundo plano.

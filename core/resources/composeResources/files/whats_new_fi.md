@@ -96,7 +96,8 @@
 - **iPhone/iPad: järjestelmän kamera keskusteluissa ja retkillä.** Kolmen oman painikkeen sijaan avautuu puhelimen täysi kamera (mm. zoomi, salama, kameran vaihto).
 - **Bluetooth: uudempi Kable 0.46.0 -kirjasto (kaikki versiot).** Kun yhdistäminen Androidilla epäonnistuu paketin koon määrittämisessä, seuraava yritys tehdään ilman tätä pyyntöä. Tietokone lukee paketin koon laitteelta. Tarkistettavaksi laitteilla.
 - **Laiteohjelmiston päivitys: useampi yritys epäonnistumisen jälkeen (kaikki versiot).** Kun nRF52-laite ei ilmesty päivitystilaan, sovellus pyytää sitä vielä jopa kahdeksan kertaa. ”Yritä uudelleen” ESP32:n epäonnistuneen päivityksen jälkeen yhdistää ensin laitteeseen. Wi-Fi:n kautta laitetta etsitään pidempään (10 s 3 s sijaan). Kun nRF52-päivitys Bluetoothilla ei käynnisty, ilmestyy painike ”Päivitä USB:n kautta” (oman tiedoston kanssa pyydetään .uf2-tiedosto). Wi-Fi:n kautta hyväksytään vain päivitettävän laitteen vastaus.
-- **Uudemmat tekoälymoottorit (kaikki versiot).** Avustaja, kääntäjä ja sanelu käyttävät llama.cpp b12774 ja whisper.cpp 1.9.6. Sovellus lataa moottorin uudelleen. Wire (OnDemand ja Sniffer) on päivitetty myös versioon 7.2.2.
+- **Uudemmat tekoälymoottorit (kaikki versiot).** Avustaja, kääntäjä ja sanelu käyttävät llama.cpp b13665 ja whisper.cpp 1.9.6. Sovellus lataa moottorin uudelleen. Wire (OnDemand ja Sniffer) on päivitetty myös versioon 7.2.2.
+- Uusia ladattavia malleja: Bielik 11B v3.2, Qwen4 35B A3B. Jos sinulla on aiemmat (Bielik 11B v3, Qwen 3.6), voit käyttää niitä edelleen.
 - Solmu- ja viestiluettelossa laite, joka välitti paketin, näkyy pienenä omanvärisenä merkkinä lyhyellä nimellä tavallisen tekstin sijaan.
 ## fix | Korjatut virheet
 - Karttapainike palaa aina koko verkon näkymään, myös kartan siirtämisen jälkeen ja kun palaat sovellukseen taustalta.

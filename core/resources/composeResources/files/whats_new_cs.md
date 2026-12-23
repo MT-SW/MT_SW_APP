@@ -96,7 +96,8 @@
 - **iPhone/iPad: systémový fotoaparát v konverzacích a na cestách.** Místo našich tří tlačítek se otevře plný fotoaparát telefonu (mj. zoom, blesk, přepnutí kamery).
 - **Bluetooth: novější knihovna Kable 0.46.0 (všechny verze).** Když se připojení na Androidu nepovede při zjišťování velikosti paketu, další pokus jde bez této žádosti. Počítač čte velikost paketu ze zařízení. K ověření na zařízeních.
 - **Aktualizace firmwaru: více pokusů po neúspěchu (všechny verze).** Když se zařízení nRF52 neobjeví v režimu aktualizace, aplikace je o to požádá ještě až osmkrát. „Zkusit znovu“ po neúspěšné aktualizaci ESP32 se nejprve připojí k zařízení. Přes Wi-Fi hledá zařízení déle (10 s místo 3 s). Když aktualizace nRF52 přes Bluetooth nic nezmění, objeví se tlačítko „Aktualizovat přes USB“ (u vlastního souboru žádá soubor .uf2). Přes Wi-Fi se přijímá jen odpověď od aktualizovaného zařízení.
-- **Novější AI motory (všechny verze).** Asistent, překladač a diktování používají llama.cpp b12774 a whisper.cpp 1.9.6. Aplikace motor stáhne znovu. Aktualizován je i Wire (OnDemand a Sniffer) na 7.2.2.
+- **Novější AI motory (všechny verze).** Asistent, překladač a diktování používají llama.cpp b13665 a whisper.cpp 1.9.6. Aplikace motor stáhne znovu. Aktualizován je i Wire (OnDemand a Sniffer) na 7.2.2.
+- Nové modely ke stažení: Bielik 11B v3.2, Qwen4 35B A3B. Kdo má předchozí (Bielik 11B v3, Qwen 3.6), může je dál používat.
 - Seznam uzlů a zprávy: zařízení, které paket přeposlalo, je zobrazeno jako malá plaketa ve své barvě s krátkým názvem místo obyčejného textu.
 ## fix | Opravené chyby
 - Tlačítko Mapa se vždy vrátí na pohled na celou síť, i po posunutí mapy a po návratu do aplikace z pozadí.

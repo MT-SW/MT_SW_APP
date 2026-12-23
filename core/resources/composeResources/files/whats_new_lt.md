@@ -96,7 +96,8 @@
 - **iPhone/iPad: sistemos kamera pokalbiuose ir pasivaikščiojimuose.** Vietoj mūsų trijų mygtukų atsidaro pilna telefono kamera (pvz., mastelis, blykstė, kameros keitimas).
 - **Bluetooth: naujesnė Kable 0.46.0 biblioteka (visos versijos).** Jei prisijungimas Android nepavyksta nustatant paketo dydį, kitas bandymas vyksta be šio prašymo. Kompiuteris nuskaito paketo dydį iš įrenginio. Reikia patikrinti įrenginiuose.
 - **Firmware atnaujinimas: daugiau bandymų po nesėkmės (visos versijos).** Kai nRF52 įrenginys neatsiranda atnaujinimo režime, programa jo prašo dar iki aštuonių kartų. „Bandyti dar kartą“ po nesėkmingo ESP32 atnaujinimo pirmiausia prisijungia prie įrenginio. Per Wi-Fi įrenginio ieškoma ilgiau (10 s vietoj 3 s). Kai nRF52 atnaujinimas per Bluetooth nepavyksta, atsiranda mygtukas „Atnaujinti per USB“ (su savo failu prašo .uf2 failo). Per Wi-Fi priimamas tik atsakymas iš atnaujinamo įrenginio.
-- **Naujesni DI varikliai (visos versijos).** Asistentas, vertėjas ir diktavimas naudoja llama.cpp b12774 ir whisper.cpp 1.9.6. Programa variklį parsisiųs iš naujo. Taip pat atnaujintas Wire (OnDemand ir Sniffer) iki 7.2.2.
+- **Naujesni DI varikliai (visos versijos).** Asistentas, vertėjas ir diktavimas naudoja llama.cpp b13665 ir whisper.cpp 1.9.6. Programa variklį parsisiųs iš naujo. Taip pat atnaujintas Wire (OnDemand ir Sniffer) iki 7.2.2.
+- Nauji atsisiunčiami modeliai: Bielik 11B v3.2, Qwen4 35B A3B. Turintys ankstesnius (Bielik 11B v3, Qwen 3.6) gali jais naudotis toliau.
 - Mazgų ir žinučių sąrašas: įrenginys, kuris perdavė paketą, rodomas kaip maža žymelė jo spalva su trumpu pavadinimu, o ne paprastu tekstu.
 ## fix | Ištaisytos klaidos
 - Mygtukas Žemėlapis visada grįžta į viso tinklo vaizdą, taip pat po žemėlapio pastūmimo ir grįžus į programą iš fono.

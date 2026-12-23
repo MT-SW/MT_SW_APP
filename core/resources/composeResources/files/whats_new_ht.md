@@ -96,7 +96,8 @@
 - **iPhone/iPad: aparèy foto sistèm nan nan konvèsasyon ak sou vwayaj.** Olye twa bouton nou yo, yon aparèy foto konplè telefòn nan louvri (ladan zoom, flash, chanje kamera).
 - **Bluetooth: nouvo bibliyotèk Kable 0.46.0 (tout vèsyon).** Lè koneksyon sou Android pa reyisi nan detèminasyon gwosè pake a, pwochen tantativ la ale san demann sa a. Òdinatè li gwosè pake a nan aparèy la. Pou teste sou aparèy yo.
 - **Mizajou firmware: plis tantativ apre echèk (tout vèsyon).** Lè aparèy nRF52 pa parèt nan mòd mizajou, aplikasyon an mande li sa jiska wit fwa ankò. "Eseye ankò" apre mizajou ESP32 ki echwe konekte an premye ak aparèy la. Pa Wi-Fi li chèche aparèy la pi lontan (10 s olye 3 s). Lè mizajou nRF52 pa Bluetooth pa kòmanse, yon bouton "Mete ajou pa USB" parèt (pou pwòp fichye li mande yon fichye .uf2). Pa Wi-Fi yo aksepte sèlman repons ki sòti nan aparèy la ki ap mete ajou.
-- **Motè IA pi resan (tout vèsyon).** Asistan, tradiktè ak dikte itilize llama.cpp b12774 ak whisper.cpp 1.9.6. Aplikasyon an ap telechaje motè a ankò. Wire (OnDemand ak Sniffer) tou mete ajou nan 7.2.2.
+- **Motè IA pi resan (tout vèsyon).** Asistan, tradiktè ak dikte itilize llama.cpp b13665 ak whisper.cpp 1.9.6. Aplikasyon an ap telechaje motè a ankò. Wire (OnDemand ak Sniffer) tou mete ajou nan 7.2.2.
+- Nouvo modèl pou telechaje: Bielik 11B v3.2, Qwen4 35B A3B. Si ou gen ansyen yo (Bielik 11B v3, Qwen 3.6), ou ka kontinye sèvi ak yo.
 - Lis ne ak mesaj: aparèy ki transmèt pake a parèt kòm yon ti plak nan koulè pa li ak yon ti non kout, olye tèks òdinè.
 ## fix | Bug ki fikse
 - Bouton Kat la toujou retounen nan vi tout rezo a, menm apre w deplase kat la e apre w retounen nan aplikasyon an apre li te nan background.
