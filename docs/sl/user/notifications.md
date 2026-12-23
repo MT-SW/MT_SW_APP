@@ -1,6 +1,6 @@
 ---
-title: Notifications
-parent: User Guide
+title: Obvestila
+parent: Uporabniški priročnik
 nav_order: 18
 last_updated: 2026-12-22
 description: What each MT_SW notification is for, how to silence one kind without the others, and what you can do from a message notification or a watch.
@@ -11,68 +11,75 @@ aliases:
   - smartwatch
 ---
 
-# Notifications
+# Obvestila
 
-MT_SW posts a notification when something on the mesh needs you while the app is out of sight: a message, a new node, a low battery, or a notice from your node. Each kind is its own Android notification category, so you can silence one and keep the rest.
+MT_SW pošlje obvestilo, kadar nekaj na mesh potrebuje vašo pozornost, medtem ko aplikacija ni v vidnem polju: sporočilo, novo vozlišče, nizko baterijo ali obvestilo od vašega vozlišča. Vsaka vrsta je svoja kategorija obvestil v Androidu, zato lahko eno utišate in ostale pustite.
 
-## Notification categories
+## Kategorije obvestil
 
-To see the categories, tap **App Notifications** in the **Information** section of **Settings**. It opens Android's notification settings for MT_SW, where the categories sit in three groups.
+Da vidite kategorije, tapnite **Obvestila aplikacije** v razdelku **Informacije** v **Nastavitvah**. Odpre se sistemska nastavitev obvestil za MT_SW, kjer so kategorije razvrščene v tri skupine.
 
-| Group    | Category                                                      | Posted for                                                                      | Tapping it opens                                          |
-| -------- | ------------------------------------------------------------- | ------------------------------------------------------------------------------- | --------------------------------------------------------- |
-| Messages | Direct message notifications                                  | A message sent directly to you                                                  | The conversation                                          |
-| Messages | Broadcast message notifications                               | A message on one of your channels                                               | The channel                                               |
-| Messages | Reaction notifications                                        | An emoji reaction to a message in one of your conversations                     | The conversation                                          |
-| Messages | Waypoint notifications                                        | A waypoint shared on the mesh, or a geofence crossing                           | The waypoint on the map                                   |
-| Messages | Alert notifications                                           | A critical alert from a node                                                    | The conversation                                          |
-| Mesh     | Obvestila novih vozlišč                                       | A node heard for the first time                                                 | The node's details, or the node list when several are new |
-| Mesh     | Mesh invitation notifications                                 | An invitation to join a nearby mesh                                             | Local Mesh Discovery                                      |
-| Mesh     | Low battery notifications (favorite nodes) | A favorite node's battery running low                                           | The node's details                                        |
-| Device   | Obvestila storitve                                            | The connection to your node while the app runs in the background                | The app                                                   |
-| Device   | Low battery notifications                                     | Your node's battery running low                                                 | The node's details                                        |
-| Device   | Radio notifications                                           | Notices from your node, such as key verification requests and security warnings | The app                                                   |
-| Device   | Update and connection notifications                           | A firmware update for your node, or a problem reconnecting to it                | Firmware update, or Connections                           |
+Na iPhone/iPad se ta vrstica imenuje **Obvestila (v nastavitvah iPhone)** in odpre stran aplikacije v nastavitvah iPhone. Ima sistemske nastavitve obvestil (zvok, pasice, značko, zaklenjen zaslon) ter stikala, kateri dogodki prikažejo obvestilo: neposredno sporočilo, nova vozlišča, nizka baterija, odzivi, točke poti in zvok, medtem ko je aplikacija odprta. Sprememba v nastavitvah iPhone deluje takoj, spremembe, ki jih naredi sama aplikacija (na primer samodejni izklop obvestil o novih vozliščih na dogodku), pa se tam pokažejo.
 
-By default, direct messages, alerts and notices from your node pop up on screen, mesh invitations and the service notification arrive without a sound, and the rest make a sound. Android keeps whatever you change on a category, and the app cannot change it back.
+| Skupina | Kategorija | Pošlje se za | Tapnitev odpre |
+|---|---|---|---|
+| Sporočila | Obvestila o neposrednih sporočilih | Sporočilo, poslano neposredno vam | Pogovor |
+| Sporočila | Obvestila o oddajnih sporočilih | Sporočilo na enem od vaših kanalov | Kanal |
+| Sporočila | Obvestila o odzivih | Čustveni odziv na sporočilo v enem od vaših pogovorov | Pogovor |
+| Sporočila | Obvestila o točkah poti | Točka poti, deljena na mesh, ali prehod ograje | Točko poti na zemljevidu |
+| Sporočila | Obvestila o opozorilih | Kritično opozorilo z vozlišča | Pogovor |
+| Mesh | Obvestila o novih vozliščih | Vozlišče, slišano prvič | Podrobnosti vozlišča ali seznam vozlišč, kadar je novih več |
+| Mesh | Nadzornik vozlišč | Vozlišče tiho dlje, kot je nastavljeno zanj v nadzorniku | Podrobnosti vozlišča |
+| Mesh | Obvestila o vabilih v mesh | Vabilo za pridružitev bližnji mreži | Lokalno odkrivanje mesha |
+| Mesh | Obvestila o nizki bateriji (priljubljena vozlišča) | Baterija priljubljenega vozlišča ponestaja | Podrobnosti vozlišča |
+| Naprava | Storitvena obvestila | Povezava z vašim vozliščem, medtem ko aplikacija deluje v ozadju | Aplikacijo |
+| Naprava | Obvestila o nizki bateriji | Baterija vašega vozlišča ponestaja | Podrobnosti vozlišča |
+| Naprava | Obvestila radia | Obvestila od vašega vozlišča, na primer zahteve za preverjanje ključev in varnostna opozorila | Aplikacijo |
+| Naprava | Obvestila o posodobitvah in povezavi | Posodobitev firmwarea za vaše vozlišče ali težava pri ponovni povezavi | Posodobitev firmwarea ali Povezave |
 
-Alert notifications play an alarm sound. To let them through Do Not Disturb as well, open the category and allow it to override Do Not Disturb, which is the step [Getting Started](onboarding#critical-alerts-permission) offers during setup.
+Privzeto se neposredna sporočila, opozorila in obvestila od vašega vozlišča prikažejo na zaslonu, vabila v mesh in storitveno obvestilo pridejo brez zvoka, ostale pa zvenijo. Android ohrani, kar spremenite pri kategoriji, aplikacija pa tega ne more povrniti.
 
-New nodes share one notification, which counts them and lists the newest five. It alerts at most once every 15 minutes and updates without a sound in between.
+Obvestila o opozorilih predvajajo alarmni zvok. Če jih želite spustiti skozi način Ne moti, odprite kategorijo in dovolite prekrivanje načina Ne moti, to je korak, ki ga med nastavitvijo ponudi [Začetek](onboarding#critical-alerts-permission).
 
-The service notification stays in the shade while MT_SW is connected in the background. It shows the connection state, and also shows progress while a firmware update or a preset scan runs. On Android 16 and newer you can turn it into a [Live Update](connections#live-update) that shows your mesh or one node in the status bar and in this notification, with a **Stop Live Update** action to end it.
+Nova vozlišča delijo eno obvestilo, ki jih šteje in navede pet najnovejših. Opozori največ enkrat na 15 minut, vmes pa se posodablja brez zvoka.
 
-On a TV the app disconnects from your node when you leave it, once any firmware update or preset scan has finished, and reconnects when you open it again.
+Storitveno obvestilo ostane v senci, medtem ko je MT_SW povezan v ozadju. Prikaže stanje povezave in tudi napredek med posodobitvijo firmwarea ali iskanjem prednastavitve. Na Androidu 16 in novejših ga lahko spremenite v [prilagodljivo obvestilo](connections#adaptive-notifications), ki v vrstici stanja prikaže vaš mesh ali eno vozlišče.
 
-> ℹ️ **Note:** The Desktop app has no notification categories. It switches notifications from its own settings instead, described in [Notification Preferences](desktop#notification-preferences).
+Na televizorju aplikacija ob odhodu prekine povezavo z vozliščem, ko je končana morebitna posodobitev firmwarea ali iskanje prednastavitve, in se znova poveže, ko jo spet odprete.
 
-## When a message notifies you
+> ℹ️ **Opomba:** Namizna aplikacija nima kategorij obvestil. Obvestila preklaplja iz svojih nastavitev, opisanih v [Nastavitve obvestil](desktop#notification-preferences).
 
-One notification collects each conversation's recent messages. Whether a new message adds to it depends on where you are:
+## Kdaj vas sporočilo obvesti
 
-- **Reading that conversation:** nothing is posted, since the message is already on screen.
-- **In the app, on another screen:** the notification updates without a sound.
-- **Anywhere else:** the notification updates and alerts you as its category is set to.
+Eno obvestilo zbira nedavna sporočila vsakega pogovora. Ali novo sporočilo doda k njemu, je odvisno od tega, kje ste:
 
-Muting a conversation or a channel stops its notifications, except for a message that mentions you. Muting a node stops its notifications even when it mentions you. How to mute is in [Messages & Channels](messages-and-channels). A critical alert still alerts you while you are reading its conversation, and only muting silences it. A channel muted on the radio is silenced on the phone too, except for a critical alert or a message that mentions you.
+- **Berete ta pogovor:** nič se ne objavi, ker je sporočilo že na zaslonu.
+- **V aplikaciji, na drugem zaslonu:** obvestilo se posodobi brez zvoka.
+- **Kjerkoli drugje:** obvestilo se posodobi in vas opozori, kot je nastavljena njegova kategorija.
 
-## Acting from a notification
+Utišanje pogovora ali kanala ustavi njegova obvestila, razen sporočila, ki vas omeni. Utišanje vozlišča ustavi njegova obvestila tudi takrat, ko vas omeni. Kako utišati, je opisano v [Sporočila in kanali](messages-and-channels). Kritično opozorilo vas še vedno opozori, medtem ko berete njegov pogovor, utiša ga samo utišanje. Kanal, utišan na radiu, je utišan tudi na telefonu, razen kritičnega opozorila ali sporočila, ki vas omeni.
 
-A message notification has three actions:
+## Ukrepanje iz obvestila
 
-- **Reply** sends a message to that conversation without opening the app. The notification then updates to show your reply.
-- **Mark as read** clears the conversation's unread count and dismisses the notification.
-- **👍** reacts to the newest message with a thumbs-up.
+Obvestilo o sporočilu ima tri dejanja:
 
-On Android 11 and newer, a message notification can also open as a floating bubble, described in [Conversation Bubbles](messages-and-channels#conversation-bubbles).
+- **Odgovori** pošlje sporočilo v ta pogovor, ne da bi odprli aplikacijo. Obvestilo se nato posodobi in pokaže vaš odgovor.
+- **Označi kot prebrano** počisti število neprebranih v pogovoru in odstrani obvestilo.
+- **👍** odzove se na najnovejše sporočilo s palcem gor.
 
-## On a watch
+Na Androidu 11 in novejšem se obvestilo o sporočilu lahko odpre tudi kot lebdeči balonček, opisan v [Balončki pogovorov](messages-and-channels#conversation-bubbles).
 
-A Wear OS watch paired with your phone shows every MT_SW notification except the service notification, which Android keeps on the phone because it never goes away. A message notification keeps its actions on the watch, and **Reply** there can offer suggested replies. The watch's own notification settings decide whether MT_SW appears on it at all.
+## Na uri
 
-## Related Topics
+Ura Wear OS, seznanjena s telefonom, prikaže vsa obvestila MT_SW, razen storitvenega obvestila, ki ga Android ohrani na telefonu, ker nikoli ne izgine. Obvestilo o sporočilu na uri ohrani svoja dejanja, **Odgovori** na uri pa lahko ponudi predlagane odgovore. Lastne nastavitve obvestil ure določajo, ali se MT_SW sploh pojavi na njej.
 
-- [Messages & Channels](messages-and-channels) — muting conversations and nodes, bubbles, and message states
-- [Getting Started](onboarding) — the notification and critical alert steps of setup
-- [Firmware Updates](firmware) — the screen an update notification opens
-- [Local Mesh Discovery](discovery) — what a mesh invitation offers
+## Preizkusna obvestila
+
+V **Nastavitvah** (računalnik in telefon) so tri preizkusne tipke: „Preizkusni alarm (SOS)“, „Preizkusno obvestilo radia“ in „Preizkusno obvestilo o novem vozlišču“. Takoj pokažejo, kako ta obvestila izgledajo in ali sploh pridejo, brez čakanja na pravi dogodek. Vrsta, ki je v nastavitvah izklopljena, se kot preizkus ne pojavi. Preizkus nadzornika vozlišč je v podrobnostih vozlišča.
+
+## Sorodne teme
+
+- [Sporočila in kanali](messages-and-channels) — utišanje pogovorov in vozlišč, balončki in stanja sporočil
+- [Začetek](onboarding) — koraka obvestil in kritičnih opozoril pri nastavitvi
+- [Posodobitve firmwarea](firmware) — zaslon, ki ga odpre obvestilo o posodobitvi
+- [Lokalno odkrivanje mesha](discovery) — kaj ponuja vabilo v mesh

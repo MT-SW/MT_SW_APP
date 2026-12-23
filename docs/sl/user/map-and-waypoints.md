@@ -1,6 +1,6 @@
 ---
-title: Map & Waypoints
-parent: User Guide
+title: Zemljevid in točke poti
+parent: Uporabniški priročnik
 nav_order: 6
 last_updated: 2026-12-22
 description: View node positions on the map, create and share waypoints, manage map layers, Site Planner and signal surveys, and control position sharing and privacy.
@@ -16,264 +16,207 @@ aliases:
   - kml
 ---
 
-# Map & Waypoints
+# Zemljevid in točke poti
 
-The Map screen shows the geographic positions of nodes on your mesh, along with shared waypoints.
+Zaslon Zemljevid prikazuje zemljepisne položaje vozlišč v vaši mreži in skupne točke poti.
 
-In the web app the map, node maps, tracks, the traceroute map and the discovery map work on MapLibre, and the [Site Planner](#site-planner) and [map layers](#map-layers) work there too. Imported files and coverage estimates last until you reload or close the browser tab, and `.kmz` files can't be imported. Offline terrain downloads are in the Android and desktop apps only, and offline maps and the AR mesh view on Android only.
+V spletni aplikaciji zemljevid, zemljevidi vozlišč, sledi, zemljevid poti z usmerjevalnikom (traceroute) in zemljevid odkrivanja delujejo na MapLibre; [Načrtovalnik postaj](#site-planner) in [plasti zemljevida](#map-layers) delujejo tam prav tako. Uvoženi datoteke in ocene pokritosti ostanejo do ponovnega nalaganja ali zaprtja zavihka brskalnika, datoteke `.kmz` pa ni mogoče uvoziti. Zemljevidi brez povezave in prenosi reliefa so na voljo samo v aplikacijah za Android in namizje.
 
-## Map View
+## Pogled zemljevida
 
-The map displays:
+Zemljevid prikazuje:
+- **Položaje vozlišč** — barvne oznake za vsako vozlišče, ki poroča lokacijo
+- **Točke poti** — skupne zanimive točke
+- **Vaš položaj** — vaša trenutna lokacija GPS
 
-- **Node positions** — colored markers for each node reporting location
-- **Waypoints** — shared points of interest
-- **Your position** — your current GPS location
+### Oznake vozlišč
 
-### Node Markers
+Vsako vozlišče, ki poroča položaj, je prikazano kot oznaka **čipa vozlišča** s kratkim imenom vozlišča. Čip je obarvan z lastno barvo identitete vozlišča (stabilna barva, izpeljana iz njegove številke vozlišča) — enak čip kot na seznamu vozlišč, zato je vozlišče povsod videti enako. Barva oznake **ne** kaže, ali je vozlišče na spletu ali brez povezave. Ko se položaj vozlišča posodobi v živo, njegova oznaka za trenutek utripa. Dotik čipa odpre podrobnosti tega vozlišča.
 
-Each node that reports a position is shown as a **node chip** marker displaying the node's short name. The chip is colored by the node's own identity color (a stable color derived from its node number) — the same chip used in the node list, so a node looks the same everywhere. Marker color does **not** encode online/offline status. When a node's position updates live, its marker briefly pulses. Tapping a chip opens that node's details.
+### Upravljanje zemljevida
 
-Nodes within 5 m of each other, which is common when they share a reduced position precision or sit at one site, are drawn as one chip with a count on its corner, showing a favorite or your own node when one is there. Tapping it lists every node at that spot, favorites first. Nearby markers are clustered as you zoom out. Tapping a cluster zooms in to fit its nodes, and a cluster whose nodes all share one spot lists them instead. With **Show Precision Circles** on, each spot's circle stays visible inside a cluster too.
+- **Približanje** — stisnite s prstoma ali uporabite gumba +/-
+- **Premikanje** — povlecite za raziskovanje
+- **Središče** — tapnite gumb lokacije, da zemljevid sledi vašemu položaju
+- **Dotik vozlišča** — tapnite oznako vozlišča za ogled podrobnosti
 
-### Map Controls
+Lebdeča orodna vrstica omogoča hiter dostop do kompasa, izbirnikov vrste zemljevida in plasti, filtrov vozlišč, Načrtovalnika postaj in sledenja lokaciji. Tapnite kompas, da zemljevid ponovno usmerite proti severu, ali tapnite gumb lokacije, da sledite svojemu trenutnemu položaju. Medtem ko zemljevid sledi vam, kompas namesto tega vklopi ali izklopi zaklep smeri, tako da se zemljevid vrti skupaj s telefonom. Pri gradnjah za **Google Play** se med njima pojavi gumb za osvežitev, kadar je prikazana omrežna plast; pri **FOSS** in **Namizju** pa omrežno plast osvežite v njeni lastni vrstici v listu plasti.
 
-- **Zoom** — pinch or use +/- buttons
-- **Pan** — drag to explore
-- **Center** — tap the location button to follow your position
-- **Node tap** — tap a node marker to view details
+![Lebdeča orodna vrstica zemljevida s kompasom, filtrom, osvežitvijo in gumbi lokacije](../../assets/screenshots/map_controls_overlay.png)
 
-The floating toolbar provides quick access to the compass, the map type and layers pickers, node filters, Site Planner, and location tracking. Tap the compass to reorient north-up, or tap the location button to follow your current position. While the map follows you, the compass instead turns heading lock on and off, so the map rotates with the phone. On **Google Play** builds a refresh button joins them while a network layer is showing; on **FOSS** and **Desktop**, refresh a network layer from its own row in the layers sheet instead.
+### Filtriranje zemljevida
 
-![Map floating toolbar with compass, filter, refresh, and location controls](../../assets/screenshots/map_controls_overlay.png)
+Tapnite gumb filtra v lebdeči orodni vrstici, da odprete **Filtriraj zemljevid**. **Prikaz** določa, kaj se riše: **Samo priljubljeni**, **Prikaži točke poti**, **Prikaži kroge natančnosti** in drsnik, ki skrije vozlišča, od katerih dolgo ni bilo slišati. **Vloge vozlišč** so čip za vsako vlogo naprave ter **Vse**, da prikažete vse vloge; izbran čip pomeni, da je ta vloga prikazana. **Vozlišča** dodatno zožijo nabor z možnostmi **Skrij vozlišča brez povezave**, **Prikaži samo neposredna vozlišča**, **Samo podpisana**, **Samo šifrirana**, **Izključi MQTT**, **Prikaži prezrta vozlišča** in **Vključi neznana** — enaka pravila kot [preklopniki filtra](nodes) na seznamu vozlišč.
 
-### Filtering the Map
+Pika na gumbu filtra pomeni, da vsaj en filter skriva vozlišča — preverite jo, preden zaključite, da je mreža tiha. Če izklopite **Prikaži točke poti**, se skrije vsaka točka poti, tudi vaša. **Prikaži prezrta vozlišča** jih doda na zemljevid, namesto da bi prikazal samo njih — za razliko od možnosti **Prikaži samo prezrta vozlišča** na seznamu vozlišč.
 
-Tap the filter button in the floating toolbar to open **Filter map**. **Display** controls what is drawn: **Only Favorites**, **Show Waypoints**, **Show Precision Circles**, and a slider that hides nodes not heard from recently. **Node roles** is a chip per device role, plus **All** to show every role; a selected chip means that role is shown. **Nodes** narrows the set further with **Hide offline nodes**, **Only show direct nodes**, **Signed only**, **Encrypted only**, **Exclude MQTT**, **Show ignored nodes**, and **Include unknown** — the same rules as the node list's [filter toggles](nodes).
+## Pogled mreže v AR
 
-A dot on the filter button means at least one filter is hiding nodes — check it before concluding the mesh is quiet. Turning **Show Waypoints** off hides every waypoint, including your own. **Show ignored nodes** adds them to the map rather than showing only them — unlike the node list's **Only show ignored Nodes**.
+Pogled mreže riše vozlišča in točke poti čez kamero telefona, vsako v smeri in na višini, kjer stoji, z razdaljo in starostjo njegovega položaja. Potrebuje zadnjo kamero in senzor orientacije, zato se pojavi samo na telefonih Android, ki imajo oboje, v gradnjah za Google Play in FOSS. Na namizju ni na voljo. Ob odprtju zahteva dostop do kamere, nato do lokacije.
 
-## AR mesh view
+Dotaknite se gumba pogleda mreže (**Odpri pogled mreže**) med gumbi zemljevida, poleg načrtovalnika, da vidite celotno mrežo. Pogled se najprej odpre kot **panorama terena**: obzorje na vse strani, kakor se vidi z mesta, kjer stoji vaše vozlišče (njegov položaj in višina), z vozlišči, postavljenimi ob njem. Mesto spremenite z gumbom »Od«: vaše vozlišče (privzeto), ta telefon, katero koli drugo vozlišče s položajem ali položaj, vnesen ročno. Višina antene se privzeto izračuna iz nadmorske višine vozlišča (»Od vozlišča«), nastavite pa jo lahko tudi ročno (2, 5, 10, 20, 30 m). Vozlišča so narisana kot na zemljevidu (barvna značka s kratkim imenom) z **zeleno** obrobo, kadar stojijo nad grebenom pred njimi, in **rdečo**, kadar jih greben skriva. Povlecite za obračanje pogleda, izberite doseg terena (2, 5, 15, 25, 40, 80 ali 100 km; naloži samo teren) in ločeno »Vozlišča do« (25, 50, 100, 200, 500 ali 1000 km; privzeto 100 km); vozlišča zunaj dosega terena so še vedno narisana in skrita samo z griči znotraj naloženega terena. Tapnite vozlišče, da odprete njegove podrobnosti. »Možnosti« nastavijo višino anten prikazanih vozlišč, faktor radijskega obzorja (4/3 ali 1 za čisto geometrijskega), vidno polje (60°–360°) ter prikaz samo vozlišč v vidnem polju in imen. V »Možnostih« lahko vklopite tudi **Stavbe** (privzeto izklopljeno): obzorje se dvigne za stavbe iz OpenStreetMap. Stavbe prenesete enkrat (»Prenesi stavbe«, okoli vašega priključenega radia: vse stavbe do 15 km, samo visoke — osem nadstropij ali 20 m in več — pri 25, 50 ali 100 km), berejo pa se iz naprave, zato odpiranje panorame ostane hitro; »Izbriši shranjene stavbe« jih odstrani. Gre samo za geometrijo: vozlišče v vidnem polju je lahko še vedno izven radijskega dosega, o čemer odloča profil povezave v načrtovalniku. Teren prihaja iz istega vira kot v načrtovalniku (potrebna je internetna povezava), metoda pa iz pogleda Horizon projekta MeshRF (GPL-3.0). Ikona kamere na vrhu preklopi na pogled kamere, opisan spodaj, iz kamere pa se vrnete v panoramo. Sled ali usmerjevalnik poti se odpreta neposredno v pogledu kamere. Pogled filtrirajo iste nastavitve **Filtriraj zemljevid** kot zemljevid. Meni s pridržanim dotikom na seznamu vozlišč, stran podrobnosti vozlišča, njegov list kompasa, njegov dnevnik položajev in zemljevid usmerjevalnika poti prav tako odprejo pogled. Odprt iz vozlišča prikazuje samo to vozlišče ter sled ali pot, od koder ste prišli. Panorama se vrti s telefonom (gumb **Kompas**; dotik pogleda izklopi kompas, da lahko gledate sami). Gumb **Premakni** prikaže isti zemljevid kot glavni (podlaga, približanje, vozlišča kot barvne značke) s križcem na sredini: premaknite ga in spustite, panorama pa se nariše znova z novega mesta, kjerkoli na območju (**Nazaj na moje vozlišče** povrne privzeto mesto). Stikalo **Samo priljubljena** v »Možnostih« prikaže samo priljubljena vozlišča. Vozlišča, ki ne poročajo točnega položaja, dobijo **kroge natančnosti**: krog na tleh na zemljevidu premika, elipso velikosti negotovosti v panorami; izklopite jih v »Možnostih«. Doseg, višine anten, faktor radijskega obzorja in doseg vozlišč se zapomnijo. Pogled uporablja iste barve kot preostala aplikacija. »Možnosti« vsebujejo tudi **Teren brez povezave**: gumb »Shrani teren« shrani v napravo teren okoli mesta, s katerega gledate, za vsak doseg do tistega, izbranega v »Koliko terena shraniti« (2, 5, 15, 25, 40, 80 ali 100 km; privzeto 100 km) (zavzame od približno deset do nekaj deset MB, velikost pa je prikazana). Shranjen teren deluje brez interneta, panorama in načrtovalnik povezave pa ga uporabljata oba; »Izbriši shranjen teren« ga odstrani. Videz terena (zglajeni grebeni, dolinska megla, tekstura skal, gozdovi, topla svetloba nizkega sonca) je odvisen od nastavitve **Kakovost panorame** v »Več možnosti«: _Samodejno_ (privzeto: začne z najboljšo in se sama spusti nižje, ko slika začne trzati), _Najboljša_, _Zelo dobra_ ali _Dobra_ (lahka). Ročna izbira izklopi samodejni način. Grebeni imajo steklast prelivni prehod s svetlo obrobo; tekstura skal in gozda (zrnatost in temen gozd na pobočjih) se vklopi ločeno z nastavitvijo **Tekstura skal in gozda** (privzeto izklopljena).
 
-The mesh view draws nodes and waypoints over the phone's camera, each in the direction and at the height where it stands, with its distance and the age of its position. It needs a back camera and an orientation sensor, so it appears only on Android phones that have both, on Google Play and FOSS builds alike. It isn't available on Desktop. On opening, it asks for camera access and then location.
+- **Tapnite** vozlišče, da odprete njegovo stran s podrobnostmi, ali točko poti, da odprete njene podatke.
+- **Pridržite dotik** vozlišča ali točke poti, da jo poiščete. Pogled pove, koliko se je treba obrniti in nagniti, telefon ob približevanju zavibrira, ob cilju pa enkrat utripne.
+- Vozlišče, katerega negotovost položaja pokriva vaše mesto, nima smiselne smeri, zato je namesto tega na radarju na dnu. Usmerite telefon navzdol, da povečate radar.
+- Ograje točk poti so obrobljene, pogled pa pove, kdaj ste znotraj ene.
+- [Seje meritve signala](#signal-survey), prikazane na zemljevidu, so narisane na tleh okoli vas, v istih barvah, do približno 300 m. Medtem ko seja snema, pogled to pove s številom meritev, tako da lahko prehodite pot in gledate, kako se pokritost zapolnjuje.
 
-Tap the mesh view button (**Open mesh view**) in the map's top bar to see the whole mesh, filtered by the same **Filter map** settings as the map. The node list's touch & hold menu, a node's detail page, its compass sheet, its position log, and a traceroute map open the view too. Opened from a node, it shows only that node, plus the track or route you came from.
+Kadar položaj vašega telefona nima nadmorske višine, so cilji v isti višini kot vi, pogled pa pove, da je višina približna. Brez dostopa do kamere ali kadar je telefon pregret, pogled deluje naprej kot kompas.
 
-- **Tap** a node to open its detail page, or a waypoint to open its info.
-- **Touch & hold** a node or waypoint to find it. The view says how far to turn and tilt, the phone ticks as you turn closer, and it pulses once you are on target.
-- A node whose position uncertainty covers your own spot has no meaningful direction, so it goes on the radar at the bottom instead. Point the phone down to enlarge the radar.
-- Waypoint geofences are outlined, and the view says when you are inside one.
-- [Signal survey](#signal-survey) sessions shown on the map are painted on the ground around you, in the same colors, out to about 300 m. While a survey records, the view says so with its reading count, so you can walk a route and watch coverage fill in.
+## Točke poti
 
-When your phone's position has no altitude, targets sit level with you and the view says elevation is approximate. Without camera access, or while the phone is too hot, the view carries on as a compass.
+Točke poti so skupne zanimive točke, vidne vsem v vaši mreži.
 
-## 3D map on Android XR
+### Ustvarjanje točke poti
 
-On an Android XR headset, the Google Play build adds a **Full Space** button. Full Space is the headset mode in which the app shares the room with 3D content. There the app stays as its own panel and gains a row of controls:
+Vaše vozlišče mora biti povezano — zemljevid ob pridržanem dotiku brez povezave ne naredi ničesar, ker shranjevanje točke poti pomeni, da jo oddajate.
 
-- **Home Space** leaves Full Space, and **3D map** opens or closes the terrain table.
-- **Map panel** docks the 2D map beside the app. **Open in panel**, at the top of a conversation or a node's details, docks that screen too, up to three at once. In Home Space it opens a separate window instead.
-- **MT_SW Hardware Showcase** puts your mesh's nodes on a wall rack and device models on a table, at real size.
-- **Passthrough** steps between the headset's own setting, a dimmed room and a hidden room, on headsets that let apps change it.
+1. Pridržite dotik zemljevida na želenem mestu.
+2. Vnesite ime in po želji opis.
+3. Izberite ikono/emotikon za točko poti.
+4. Tapnite **Pošlji**, da jo delite z mrežo.
 
-Turn a palm up to see a card with your node's name, connection, battery level and unread messages. Chirpy stands beside the app and reacts to messages, alerts and lost connections, and a new message plays a sound.
+Točke poti se vedno oddajajo vsej mreži na glavnem kanalu. Za razliko od sporočila točke poti ni mogoče nasloviti na en kanal ali poslati kot neposredno sporočilo.
 
-Full Space asks for head tracking, and for hand tracking for the palm card. The showcase, setting the table on a desk and scanning QR codes ask for access to the room's surfaces. Everything else works if you refuse. FOSS builds run on a headset as the flat app only.
+### Lastnosti točke poti
 
-**3D map** stands a terrain table beside the app, built from the positions your nodes have shared and centered on your connected node when it has a position. **Show in 3D** in a node's details opens the table centered on that node. The table shows:
+| Lastnost | Opis |
+|----------|-------------|
+| Ime | Kratek identifikator (največ 29 znakov) |
+| Opis | Neobvezen daljši opis |
+| Ikona | Vizualni označevalni emotikon na zemljevidu |
+| Zaklenjeno | Če je zaklenjeno, lahko urejuje ali briše samo ustvarjalec |
+| Iztek | Neobvezen datum in čas samodejne odstranitve |
+| Ograja | Neobvezno območje opozorila ob vstopu/izstopu — glejte [Geografske ograde točk poti](#waypoint-geofences) |
 
-- the terrain in relief, with any of the 2D map's raster base maps draped over it, satellite first, or in elevation colors when you pick **Elevation**
-- elevation contours when you turn on **Contours**, in meters or feet by your [units setting](units-and-locale)
-- buildings, where a downloaded offline region reaches zoom 13 or closer
-- nodes as chips like the 2D map's, with routers and other infrastructure nodes standing as towers
-- comets that fly along the links from each node your node hears, colored by signal quality, and along both directions of the last traceroute that had a route
+### Iztek točke poti
 
-The table's control panel holds the base map and **Elevation** chips, **Contours**, **Buildings** and a **Zoom** slider, plus the credits for what is on the table. **Buildings** appears only when a downloaded region has them. The terrain downloads as the table builds, so it needs a network connection; if that fails the app says the terrain could not be loaded. With no positioned nodes there is no area to show. Where no terrain data exists, the ground is drawn flat.
+Točka poti ostane, dokler je ne izbrišete, razen če v urejevalniku točk poti vklopite **Poteče**. Stikalo nastavi iztek osem ur vnaprej; spremenite ga z izbirnikoma **Datum** in **Čas**. Ko ta čas mine, se točka poti odstrani, kar ustreza začasnim oznakam, kot so zbirna mesta, nevarnosti ali mesta srečanja.
 
-## Waypoints
+Potekle točke poti se samodejno skrijejo z zemljevida, da ne zamašijo prikaza. Odštevanje do izteka temelji na absolutnem času, ki ste ga izbrali, ne na trajanju od trenutka, ko je bila točka poti ustvarjena ali sprejeta.
 
-Waypoints are shared points of interest, visible to everyone on your mesh.
+### Geografske ograde točk poti
 
-### Creating a Waypoint
+Vsaka točka poti lahko določi tudi **geografsko ograjo** — območje opozorila —, tako da vi ali drugi dobite obvestilo, kadar vozlišče vstopi vanjo ali iz nje izstopi:
 
-Your node must be connected — the map ignores a touch & hold while it is not, because saving a waypoint means broadcasting it.
+1. Nastavite **polmer ograje** z vnaprej pripravljenimi čipi (ali **Izklop**, da jo onemogočite), ali tapnite **Določi območje na zemljevidu**, da narišete pravokotno območje po meri.
+2. Ko je območje nastavljeno, vklopite **Obvesti ob vstopu** in/ali **Obvesti ob izstopu**.
+3. Po želji vklopite **Samo priljubljeni**, da omejite opozorila na priljubljena vozlišča.
 
-1. Touch & hold the map at the desired location.
-2. Enter a name and optional description.
-3. Choose an icon/emoji for the waypoint.
-4. Tap **Send** to share with the mesh.
+Ker se točke poti (in njihove ograje) oddajajo vsej mreži, je privzeto opozorjen samo **ustvarjalec**. Če vam kdo drug deli točko poti z ograjo, njen pogled podrobnosti ponudi možnost **Obvesti me o prehodih**, tako da lahko prejmete tudi opozorila o vstopu in izstopu zanjo.
 
-Waypoints always broadcast to the whole mesh on the primary channel. Unlike a message, a waypoint cannot be addressed to one channel or sent as a direct message.
+### Upravljanje točk poti
 
-### Waypoint Properties
+- Tapnite točko poti, da vidite njeno ime, opis in polmer ograje. Pri gradnjah za **Google Play** prvi dotik odpre oblaček z informacijami o oznaki — tapnite oblaček, da odprete samo točko poti
+- **Zaklenjene točke poti** na mreži lahko spremeni samo vozlišče, ki jih je zaklenilo
+- Odklenjene točke poti lahko ureja kateri koli član mreže, medtem ko ste povezani z vozliščem — shranjevanje točko poti ponovno oddaja
+- Potrditev brisanja odstrani vašo lastno kopijo. Če jo želite odstraniti tudi z zemljevidov vseh drugih, v pogovornem oknu za brisanje izberite **Izbriši za vse**; to polje se pojavi samo za točko poti, ki jo smete spremeniti (odklenjeno ali zaklenjeno z vaše strani), in samo medtem ko ste povezani
 
-| Property   | Opis                                                                           |
-| ---------- | ------------------------------------------------------------------------------ |
-| Ime        | Short identifier (max 29 characters)                        |
-| Opis       | Optional longer description                                                    |
-| Icon       | Visual marker emoji on the map                                                 |
-| Zaklenjeno | If locked, only the creator can edit or delete                                 |
-| Expiration | Optional auto-remove date and time                                             |
-| Geofence   | Optional enter/exit alert area — see [Waypoint Geofences](#waypoint-geofences) |
+## Plasti zemljevida
 
-### Waypoint Expiration
+Tapnite ikono plasti na zemljevidu, da odprete **Upravljanje plasti zemljevida**. Uvozite lastne prekrivne plasti v formatu `.kml`, `.kmz` ali GeoJSON, vključno s prekrivnimi slikami na tleh KMZ (georeferencirane slike, na primer izvoženi topografski ali zračni ploščici), ki se prilegajo na njihove navedene meje. Dodate jo tako, da izberete datoteko z **Dodaj plast**, odprete datoteko z MT_SW ali jo v aplikacijo delite iz druge aplikacije. Datoteka, odprta ali deljena na ta način, je zavrnjena, če je večja od 50 MB (10 MB za GeoJSON). **Dodaj omrežno plast** namesto tega zahteva ime in naslov `https://`, ki kaže na datoteko KML ali GeoJSON (`http://` deluje tudi na namizju, na Androidu pa samo za `localhost`); ta plast nato v listu dobi svoj gumb za osvežitev. List se pomika kot ena sama stran, tako da je seznam plasti dosegljiv tudi pod dolgim seznamom prenesenih regij. Pri gradnjah za **Google Play** gumb za osvežitev na orodni vrstici znova naloži vse vidne omrežne plasti hkrati.
 
-A waypoint stays until it is deleted unless you turn on **Expires** in the waypoint editor. The switch starts the expiry eight hours out; change it with the **Date** and **Time** pickers. Once that time passes, the waypoint is removed, which suits temporary markers such as rally points, hazards, or meeting locations.
+Velikost plasti je omejena zaradi pomnilnika: plast GeoJSON, večja od 10 MB, in KML ali KMZ, večja od 50 MB, sta zavrnjeni ob uvozu in se ne rišeta, datoteka `.json`, ki ni GeoJSON, pa je zavrnjena. Pri gradnjah za **Google Play** plast s preveč podrobnostmi, kot jih zemljevid lahko riše, ostane neizrisana, sporočilo pa jo poimenuje.
 
-Expired waypoints are automatically hidden from the map so they don't clutter the display. The expiration countdown is based on the absolute time you picked, not a duration from when the waypoint was created or received.
+Uvožene plasti so navedene s preklopnikom za prikaz/skrivanje vsake in možnostjo odstranitve. Vsaka plast — uvožena ali vgrajena prekrivna — ima med vklopom lastni drsnik prosojnosti, tako da lahko prekrivno plast zbledite, namesto da jo samo izklopite. To deluje v gradnji za Google Play, v gradnji FOSS in na **Namizju**, ki deli isto shrambo plasti in izbirnik datotek.
 
-### Waypoint Geofences
+### Načrtovalnik postaj
 
-Any waypoint can also define a **geofence** — an alert area — so you or others get notified when a node enters or leaves it:
+**Načrtovalnik postaj** oceni pokritost RF za oddajnik in jo riše na zemljevid kot barvno označen prekrivni sloj. Odprete ga z gumbom Načrtovalnika postaj v orodni vrstici zemljevida ali iz strani podrobnosti vozlišča z **Oceni pokritost** (prikazano samo za vozlišča z znanim položajem). Obrazec ima štiri razdelke:
 
-1. Set a **geofence radius** from the preset chips (or **Off** to disable), or tap **Set area on map** to draw a custom rectangular area instead.
-2. Once a region is set, toggle **Notify on enter** and/or **Notify on exit**.
-3. Optionally enable **Favorites only** to limit alerts to your favorited nodes.
+- **Postaja / oddajnik**: ime, zemljepisna širina in dolžina, **Moč TX (W)**, **Frekvenca (MHz)**, **Višina antene (m)** in **Ojačanje antene (dBi)**. Čipi, kot sta **Uporabi trenutni položaj vozlišča** in **Uporabi središče zemljevida**, izpolnijo koordinate.
+- **Sprejemnik**: **Občutljivost sprejemnika (dBm)** in **Višina sprejemnika (m)**.
+- **Možnosti simulacije**: **Največji doseg (km)**, od 1 do 150.
+- **Prikaz**: **Barvna paleta**.
 
-Since waypoints (and their geofences) are broadcast to the whole mesh, only the **creator** is alerted by default. If someone else shares a geofenced waypoint with you, its detail view offers a **Notify me of crossings** opt-in so you can also receive enter/exit alerts for it.
+Tapnite **Oceni pokritost**, da ga zaženete. Aplikacija oceno izračuna sama, z modelom širjenja ITU-R P.1812 nad reliefom Mapterhorn, enako v Google Play, FOSS, na namizju in v spletni aplikaciji. Teren se prenese ob prvi oceni območja, zato ta korak potrebuje omrežno povezavo; če ne uspe, se obrazec vrne z opombo, naj preverite povezavo. Končana ocena se doda pod **Upravljanje plasti zemljevida** kot plast ocene pokritosti, zemljevid pa se premakne nanjo.
 
-### Managing Waypoints
+### Meritev signala
 
-- Tap a waypoint to see its name, description, and geofence radius. On **Google Play** builds the first tap opens the marker's info bubble — tap the bubble to open the waypoint itself
-- **Locked waypoints** can only be changed on the mesh by the node that locked them
-- Unlocked waypoints can be edited by any mesh member while connected to a node — saving re-broadcasts the waypoint
-- Confirming a delete removes your own copy. To remove it from everyone else's map too, select **Delete for everyone** in the delete dialog; that box appears only for a waypoint you may change (unlocked, or locked by you) and only while you are connected
+Načrtovalnik postaj napoveduje pokritost; **Meritev signala** jo meri. Na dnu lista plasti vklopite **Snemaj**, nato hodite ali vozite z radiem. Vsak paket, ki ga radio sliši prek LoRa, se zabeleži z močjo signala (RSSI in SNR) in položajem vašega telefona v tistem trenutku. Meritev samo posluša: na mrežo ne pošlje ničesar.
 
-## Map Layers
+![Kontrole meritve signala med snemanjem seje, z barvno legendo, stikalom za toplotno karto in dvema seznamljenima sejama](../../assets/screenshots/map_signal_survey.png)
 
-Tap the layers icon on the map to open **Manage Map Layers**. It imports your own overlays in `.kml`, `.kmz`, or GeoJSON format, including KMZ ground overlays (georeferenced images, such as exported topo or aerial tiles), which drape at their stated bounds. Add one by picking a file with **Add Layer**, opening a file with MT_SW, or sharing it into the app from another app. A file opened or shared this way is refused if it is over 50 MB (10 MB for GeoJSON). **Add Network Layer** instead takes a name and an `https://` URL pointing at a KML or GeoJSON file (`http://` also works on Desktop, but on Android only for `localhost`); that layer then carries its own refresh button in the sheet. The sheet scrolls as one page, so the layer list stays reachable under a long list of downloaded regions. On **Google Play** builds the toolbar's refresh button re-fetches every visible network layer at once.
+Vsakič, ko vklopite **Snemaj**, se začne nova seja, izklop pa jo konča. Seja se na zemljevidu riše med snemanjem: barvni kvadratki ob vaši poti, vsak predstavlja najjasnejšo meritev znotraj njega. Kvadratki so na ulični ravni široki približno 50 m in se povečujejo, ko se oddaljujete, tako da je meritev vidna tudi na ravni mesta.
 
-A layer's size is capped to protect memory: a GeoJSON layer over 10 MB and a KML or KMZ over 50 MB are refused at import and not drawn, and a `.json` file that isn't GeoJSON is refused. On **Google Play** builds, a layer with more detail than the map has room to draw is left undrawn, and a message names the layer.
+- **Barve** ocenijo najboljši SNR kvadratka glede na prednastavitev modema, na kateri je bila seja posneta, enako oceno kot pri merilniku signala: zelena je dobra, rumena zadostna, oranžna slaba in rdeča prešibka za zanesljivo uporabo. Glejte [Kako deluje merilnik signala](signal-meter).
+- **Tapnite kvadratek** za njegov SNR in RSSI, koliko meritev vsebuje, koliko vozlišč je bilo tam slišanih in kdaj je prišla zadnja. Črte potekajo od kvadratka do vsakega vozlišča, ki je bilo tam slišano neposredno, v barvi signala tega vozlišča, tako da vidite, katero vozlišče pokriva katero ulico. Črta se konča tam, kjer vozlišče poroča svoj položaj, z natančnostjo, ki jo deli; vozlišče, ki ne deli položaja, nima črte.
+- **Prikaži kot toplotno karto** zamenja kvadratke z gladkim sijajem v istih barvah. Vsaka barva sveti tam, kjer je pot šla skozi kvadratke s to oceno, zato mesto, kjer ste stali dlje časa, ne sveti močneje od mesta, kjer ste samo peljali mimo. Med prikazom toplotne karte kvadratkov ni mogoče tapniti.
+- **V [pogledu mreže AR](#ar-mesh-view)** so vidne seje naslikane na tla okoli vas.
+- **Seje** so navedene pod stikalom, najnovejša najprej. Oko prikaže ali skrije sejo na zemljevidu, gumb za prenos izvozi njene meritve kot CSV v datoteko, ki jo izberete, koš pa jo izbriše.
 
-Imported layers are listed with a toggle to show/hide each one and an option to remove it. Each layer — imported or built-in overlay — carries its own opacity slider while it is switched on, so an overlay can be faded back rather than only switched off. This works on the Google Play build, the FOSS build, and **Desktop**, which shares the same layer store and file picker.
+Snemanje je izklopljeno, dokler ga ne vklopite, in ostane vklopljeno, dokler ga ne izklopite ali se aplikacija ne zapre, zato uporablja lokacijo tudi, ko aplikacija deluje v ozadju. Meritve se hranijo za vsak radio posebej. Ostanejo v vaši napravi, razen če jih izvozite, in so vključene v varnostno kopijo podatkov. Meritev se postavi tam, kjer je radio: z lastnim GPS radia, dokler je njegov zadnji fiks star manj kot 15 sekund, sicer z vašim fiksom telefona, če je ta star manj kot 15 sekund in natančen na 50 m ali pa ne poroča natančnosti. Radio s fiksnim položajem ali GPS, ki poroča, da miruje, se postavi na ta položaj. Za radio, povezan prek omrežja, se položaj telefona uporabi samo, dokler radio sam ne poroča svojega položaja, saj je radio lahko nekje drugje. Če ni nobenega, se ne zabeleži nič; vrstica pod **Snemaj** pove, kaj manjka, z gumbom za dodelitev dostopa ali odprtje nastavitev lokacije. Snemanje je prav tako začasno ustavljeno, dokler noben radio ni priključen, in prvih 15 sekund po povezavi. Meritev signala deluje v Androidu, na iPhone/iPad in na namizju. Računalnik nima lastne lokacije, zato uporablja samo položaj GPS priključenega radia; dokler radio ne poroči svojega položaja, vrstica pod **Snemaj** pove, da na njega čaka.
 
-### Site Planner
+## Deljenje položaja
 
-**Site Planner** estimates RF coverage for a transmitter and draws it on the map as a color-coded overlay. Open it from the Site Planner button in the map toolbar, or from a node's detail page with **Estimate coverage** (shown only for nodes with a known position). The form has four sections:
+### Vklop deljenja položaja
 
-- **Site / Transmitter**: name, latitude and longitude, **TX power (W)**, **Frequency (MHz)**, **Antenna height (m)**, and **Antenna gain (dBi)**. Chips such as **Use current node location** and **Use map center** fill in the coordinates.
-- **Receiver**: **Receiver sensitivity (dBm)** and **Receiver height (m)**.
-- **Simulation Options**: **Max range (km)**, from 1 to 150.
-- **Display**: **Color palette**.
+Vaše vozlišče deli položaj GPS na podlagi:
+- **Interval oddajanja** — deli položaj na stalnem časovniku
+- **Pametni položaj** — deli samo, ko se premaknete dovolj daleč; **Najkrajši interval** določa najkrajši presledek med oddajami, **Najmanjša razdalja** pa, kako daleč se morate premakniti
+- **Fiksni položaj** — objavi zemljepisno širino, dolžino in nadmorsko višino, ki jih vnesete ročno, namesto branja GPS
+- **Način GPS** — **Vklopljen**, **Izklopljen** ali **Ni prisoten** na tej strojni opremi; ponujen samo, kadar je **Fiksni položaj** izklopljen
 
-Tap **Estimate coverage** to run it. The app computes the estimate itself, using the ITU-R P.1812 propagation model over Mapterhorn terrain, on Google Play, FOSS, Desktop, and the web app alike. The terrain downloads the first time an area is estimated, so that step needs a network connection; if it fails, the form comes back with a note to check your connection. The finished estimate is added under **Manage Map Layers** as a coverage estimate layer, and the map moves to it.
+Vedenje položaja nastavite v **Nastavitve → Konfiguracija naprave → Položaj**; shranjevanje ponovno zažene vozlišče. Brez povezave se zaslon odpre samo za branje, s pozivom, naj se povežete, preden kar koli spremenite. Za celoten seznam polj glejte [Nastavitve — radio in uporabnik](settings-radio-user).
 
-### Signal Survey
+### Vidiki zasebnosti
 
-Site Planner predicts coverage; **Signal survey** measures it. Turn on **Record** at the bottom of the layers sheet, then walk or drive with your radio. Each packet the radio hears over LoRa is logged with its signal strength (RSSI and SNR) and your phone's location at that moment. The survey only listens: it sends nothing onto the mesh.
+> 🔒 **Zasebnost:** Podatki o položaju se oddajajo vsem vozliščem na vašem kanalu. Če ne želite deliti svoje lokacije, nastavite **Način GPS** na **Izklopljen** ali uporabite **Fiksni položaj** nekje drugje. Če želite še vedno deliti položaj, ne da bi se natančno določili, uredite kanal v **Nastavitve → Kanali**, izklopite **Natančna lokacija** in nastavite drsnik pod njim — kanal nato objavi približno območje, prikazano kot ± razdalja, namesto točne točke. Kanal, ki ni varno šifriran (ključ z enim bajtom, privzeti ključ ali brez ključa na glavnem kanalu ali na sekundarnem, katerega glavni je eden od teh), ne more nositi natančnega položaja: stikalo je onemogočeno s sporočilom „Ni na voljo na kanalu, ki ni varno šifriran“, drsnik pa se ustavi pri 15 bitih.
 
-![Signal survey controls recording a session, with the color legend, the heatmap switch, and two sessions listed](../../assets/screenshots/map_signal_survey.png)
+## Viri zemljevidov
 
-Each time you turn **Record** on starts a new session, and turning it off ends it. The session draws on the map as it records: colored squares along your route, each standing for the clearest reading taken inside it. Squares are about 50 m across at street level and grow as you zoom out, so a survey stays visible at city scale.
+Vsaka gradnja ponuja izbirnik osnovnega zemljevida v orodni vrstici zemljevida. Gradnje za **Google Play** se odprejo na lastnih vrstah zemljevidov Googla; gradnje **FOSS** in **Namizje** se odprejo na vektorskih slogih MapLibre. Nižje v izbirniku osnovnega zemljevida vse tri ponujajo iste rastrske osnovne zemljevide:
 
-- **Colors** rate the square's best SNR against the modem preset the session was recorded on, the same rating the signal meter uses: green is good, yellow fair, orange bad, and red too weak to rely on. See [How the Signal Meter Works](signal-meter).
-- **Tap a square** for its SNR and RSSI, how many readings it holds, how many nodes were heard there, and when the last one arrived. Lines run from the square to each node heard there directly, in the color of that node's signal, so you can see which node covers which street. A line ends where the node reports its position, at the precision it shares; a node that shares no position gets no line.
-- **Show as heatmap** swaps the squares for a smooth glow in the same colors. Each color glows where the route passed through squares of that rating, so a spot you stood at for a while glows no brighter than one you drove past. Squares cannot be tapped while the heatmap shows.
-- **In the [AR mesh view](#ar-mesh-view)** the visible sessions are painted on the ground around you.
-- **Sessions** are listed under the switch, newest first. The eye shows or hides a session on the map, the download button exports its readings as CSV to a file you choose, and the trash deletes it.
+| Osnovni zemljevid | Opombe |
+| --- | --- |
+| Normalno / satelit / teren / hibrid | Samo Google Play — lastne vrste zemljevidov Googla |
+| Liberty | Privzeto na FOSS in Namizju. Vektorski cestni zemljevid |
+| Positron | Samo FOSS in Namizje. Vektorski zemljevid z nizkim kontrastom; oznake vozlišč ostanejo berljive čez njega |
+| Dark | Samo FOSS in Namizje. Vektorski zemljevid, primeren za temne teme |
+| OpenStreetMap | Klasične rastrske cestne ploščice |
+| OpenTopoMap | Rastrska topografska |
+| USGS Topo / USGS Imagery | Samo pokritost ZDA |
+| Esri Topo / Esri Imagery | Topografski in satelitski posnetki |
 
-Recording is off until you turn it on, and stays on until you turn it off or the app shuts down, so it keeps using location while the app runs in the background. Readings are kept per radio. They stay on your device unless you export them, and they are included in a database backup. A reading is placed where the radio is: by the radio's own GPS while its last fix is under 15 seconds old, otherwise by your phone's fix if that is under 15 seconds old and accurate to 50 m, or reports no accuracy at all. A radio with a fixed position, or a GPS reporting it is standing still, is placed at that position. For a radio connected over the network the phone's location is used only while the radio reports no position of its own, since the radio may be somewhere else. With neither, nothing is logged; the line under **Record** says what is missing, with a button to grant access or open location settings. Recording is also paused while no radio is connected and for the first 15 seconds after connecting. Signal survey is on Android only.
+Prekrivne plasti lahko vklopite čez katerikoli osnovni zemljevid iz lista plasti:
 
-## Position Sharing
+- **Vremenski radar** — odbojnost NOAA NEXRAD (pokritost ZDA)
+- **Senčenje reliefa** — reliefni prikaz iz spletnega vira ploščic, samo na **FOSS** in **Namizju**; Google Play riše senčenje reliefa iz prenesenega terena brez povezave; koristno za razumevanje, zakaj povezava ne uspe, ker je doseg LoRa omejen z reliefom
 
-### Enabling Position Sharing
+### Dodajanje lastnega vira ploščic
 
-Your node shares its GPS position based on:
-
-- **Broadcast Interval** — share the position on a fixed timer
-- **Smart Position** — share only once you have moved far enough; **Minimum Interval** sets the shortest gap between broadcasts and **Minimum Distance** how far you must move
-- **Fixed Position** — publish a latitude, longitude, and altitude you enter by hand instead of the GPS reading
-- **GPS Mode** — **Enabled**, **Disabled**, or **Not Present** on this hardware; offered only while **Fixed Position** is off
-
-Configure position behavior in **Settings → Device configuration → Position**, and saving it reboots the node. Without a connection the screen opens read-only, with a prompt to connect before changing anything. For the full field list, see [Settings — Radio & User](settings-radio-user).
-
-### Privacy Considerations
-
-> 🔒 **Privacy:** Position data is broadcast to all nodes on your channel. If you don't want your location shared, set **GPS Mode** to **Disabled**, or use a **Fixed Position** somewhere else. To keep sharing a position without pinpointing yourself, edit the channel in **Settings → Channels**, turn **Precise location** off, and set the slider beneath it — the channel then publishes an approximate area, shown as ± a distance, instead of an exact point. A channel that is not securely encrypted (a one-byte key, the default key, or no key on the primary channel or on a secondary whose primary is one of these) cannot carry precise location: the switch is disabled with "Not available on a channel that is not securely encrypted", and the slider stops at 15 bits.
-
-## Map Sources
-
-Every build offers a base map picker from the map toolbar. **Google Play** builds open on Google's own
-map types; **FOSS** and **Desktop** builds open on MapLibre's vector styles. Further down the base map
-picker, all three offer the same raster base maps:
-
-| Base map                              | Notes                                                                                              |
-| ------------------------------------- | -------------------------------------------------------------------------------------------------- |
-| Normal / Satellite / Terrain / Hybrid | Google Play only — Google's own map types                                                          |
-| Liberty                               | Default on FOSS and Desktop. Vector street map                                     |
-| Positron                              | FOSS and Desktop only. Low-contrast vector map; keeps node markers legible over it |
-| Temna tema                            | FOSS and Desktop only. Vector map suited to dark themes                            |
-| OpenStreetMap                         | Classic raster street tiles                                                                        |
-| OpenTopoMap                           | Raster topographic                                                                                 |
-| USGS Topo / USGS Imagery              | US coverage only                                                                                   |
-| Esri Topo / Esri Imagery              | Topographic and satellite imagery                                                                  |
-
-Overlays can be toggled on top of any base map, from the layers sheet:
-
-- **Weather radar** — NOAA NEXRAD reflectivity (US coverage)
-- **Hillshade** — terrain relief from an online tile source, on **FOSS** and **Desktop** only; Google
-  Play draws hillshade from downloaded offline terrain instead. Useful for understanding why a link
-  fails, since LoRa range is limited by terrain
-
-### Adding your own tile source
-
-Any XYZ tile endpoint can be added as a base map, on every flavor and on desktop. Open **Manage Custom
-Tile Sources** at the foot of the base map picker and paste a URL template using `{z}`, `{x}` and `{y}`
-— plus `{s}` if the provider uses rotating subdomains. A national mapping service, for example:
+Vsako končno točko vzorca XYZ ploščic lahko dodate kot osnovni zemljevid na vsaki različici in na namizju. Odprite **Upravljanje lastnih virov ploščic** na dnu izbirnika osnovnega zemljevida in prilepite predlogo naslova z `{z}`, `{x}` in `{y}` — plus `{s}`, če ponudnik uporablja rotirajoče poddomene. Na primer nacionalna kartografska služba:
 
 ```text
 https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.pixelkarte-farbe/default/current/3857/{z}/{x}/{y}.jpeg
 ```
 
-On **Android** the template must use `https://`; plain `http://` works only for `localhost`.
+Na **Androidu** mora predloga uporabljati `https://`; običajni `http://` deluje samo za `localhost`.
 
-Tiles are cached on disk, so panning does not re-download what you were just looking at.
+Ploščice se predpomnijo na disku, zato premikanje ne prenese znova tistega, kar ste pravkar gledali.
 
-On **Android**, the same screen also imports a local `.mbtiles` archive for fully offline use.
+Na **Androidu** isti zaslon uvozi tudi lokalni arhiv `.mbtiles` za popolnoma brezpovezavno uporabo.
 
-On **FOSS** builds, select a vector base map first — Liberty, Positron, or Dark — since a download is defined
-against a vector style and **Start Download** stays disabled over a raster one. Frame the area you want on
-screen, then tap **Start Download** in the layers sheet's **Cache Manager** section: that creates a paused pack
-covering the current zoom plus two levels deeper. Press play on the pack's row to download it. While the offline
-database opens, the section shows a progress bar. If it cannot be opened, the section reads **Offline maps are
-unavailable on this device** and **Start Download** stays disabled. If the area cannot be saved, the section
-reads **Couldn't save this area for offline use**.
+Na gradnjah **FOSS** najprej izberite vektorski osnovni zemljevid — Liberty, Positron ali Dark —, ker je prenos določen za vektorski slog, **Začni prenos** pa ostane onemogočen nad rastrskim. Izberite območje, ki ga želite na zaslonu, nato tapnite **Začni prenos** v razdelku **Upravljalnik predpomnilnika** lista plasti: to ustvari zaustavljen paket, ki pokriva trenutno približanje in dve ravni globlje. Pritisnite predvajanje v vrstici paketa, da ga prenesete. Medtem ko se odpira brezpovezavna baza, razdelek prikaže vrstico napredka. Če je ni mogoče odpreti, razdelek piše **Zemljevidi brez povezave na tej napravi niso na voljo** in **Začni prenos** ostane onemogočen. Če območja ni mogoče shraniti, razdelek piše **Tega območja ni mogoče shraniti za uporabo brez povezave**.
 
-On **Google Play**, the layers sheet's **Offline Manager** section downloads its own offline regions instead
-— water, roads and administrative boundaries extracted from the public Protomaps basemap dataset, drawn
-directly as map shapes rather than raster tiles. Frame the area you want, tap **Start Download**, and once
-it finishes turn on **Show on map** to draw it. The switch is off by default, so a download never covers up the
-live map unasked. With no network it also names the places and bodies of water in view. **Desktop** has no offline base map downloads, though the offline terrain described next
-does work there.
+Pri **Google Play** razdelek **Upravitelj brez povezave** v listu plasti prenese lastne brezpovezavne regije — vodo, ceste in upravne meje, izluščene iz javnega nabora podatkov osnovnega zemljevida Protomaps, ki se rišejo neposredno kot oblike zemljevida, ne kot rastrske ploščice. Izberite območje, tapnite **Začni prenos** in ko se konča, vklopite **Prikaži na zemljevidu**, da ga narišete. Stikalo je privzeto izklopljeno, tako da prenos nikoli ne prekrije žive karte brez vašega dovoljenja. Brez omrežja poimenuje tudi kraje in vodna telesa v pogledu. **Namizje** nima prenosov brezpovezavnih osnovnih zemljevidov, čeprav tam deluje brezpovezavni teren, opisan naslednje.
 
-### Offline terrain
+### Reliev brez povezave
 
-Hillshade and elevation contours can be downloaded for offline use as well, so a downloaded area still
-shows why a link fails when there is no network. The terrain data comes from Mapterhorn and is credited on
-the map. On **Google Play**, each downloaded region in the **Offline Manager** list has a **Download Terrain**
-button. Terrain attaches to that region and shares its storage limit, and an area too large for terrain asks
-you to zoom in or pick a smaller region. Once the terrain is downloaded, the button gives way to **Hillshade**
-and **Contours** switches, both off until you turn them on. Hillshade draws at full strength to one zoom level past
-the deepest terrain downloaded for that spot, fades to half strength at two levels past and is gone at three; contours keep drawing.
-On **Google Play**, turning on **Hillshade** also offers **Shade Valleys**, off by default, which darkens valleys and
-gorges by how little sky they see, whichever way they face the light. On **FOSS** and **Desktop** builds, the layers sheet
-has an **Offline Terrain** section of its own: frame the area, tap **Start Download**, and the hillshade and
-contours draw automatically from then on, whenever the downloaded area is in view.
+Senčenje reliefa in višinske plasti lahko prav tako prenesete za uporabo brez povezave, tako da preneseno območje še vedno pokaže, zakaj povezava ne uspe, kadar ni omrežja. Podatki o terenu prihajajo iz Mapterhorn in so navedeni na zemljevidu. Pri **Google Play** ima vsaka prenesena regija na seznamu **Upravitelj brez povezave** gumb **Prenesi teren**. Teren se pripne k tej regiji in deli njeno omejitev shrambe, območje, ki je za teren preveliko, pa vas pozove, naj približate ali izberete manjšo regijo. Ko je teren prenesen, gumb preide v stikali **Senčenje reliefa** in **Višinske črte**, oba izklopljena, dokler ju ne vklopite. Senčenje reliefa se riše s polno močjo do ene ravni približanja za najgloblji prenesen teren za to točko, na dveh ravneh zbledi na polovično moč in na treh izgine; višinske črte se rišejo naprej. Pri **Google Play** vklop **Senčenja reliefa** ponudi tudi **Zatemni doline**, privzeto izklopljeno, ki potemni doline in soteske glede na to, koliko neba vidijo, ne glede na smer, v katero so obrnjene proti svetlobi. Pri gradnjah **FOSS** in **Namizje** ima list plasti lastni razdelek **Teren brez povezave**: izberite območje, tapnite **Začni prenos**, nato se senčenje reliefa in višinske črte začnejo risati samodejno, kadar je preneseno območje na zaslonu.
 
-On **Google Play**, the **Offline Manager** section also has **Download Terrain Automatically**, on by default. Once you have opened the 3D map or the terrain table on a phone, it keeps terrain for your mesh's area, listed as **3D map area**, and grows it while the app is open. It downloads over mobile data too, so turn it off on a metered plan.
+### Delo brez povezave
 
-### Going offline
+Oblaček z napisom **Brez povezave — prikazani predpomnjeni podatki zemljevida** se prikaže čez zemljevid, kadarkoli naprava nima omrežne povezave. Pri gradnjah za **Google Play**, če ste uvozili lokalni arhiv `.mbtiles`, zemljevid preklopi nanj samodejno v trenutku, ko se omrežje izgubi — brez stikala, ki bi si ga morali zapomniti — in se preklopi nazaj, ko ste ponovno povezani, če med tem niste izbrali drugega osnovnega zemljevida. Pri gradnjah **FOSS** brezpovezavno območje še naprej deluje samo, oblaček pa je tam zgolj informativen. **Namizje** prenaša brezpovezavni teren, a ne paketov osnovnih zemljevidov, zato je oblaček tam prav tako informativen.
 
-A pill reading **Offline — showing cached map data** appears over the map whenever the device has no network connection. On **Google Play**
-builds, if you've imported a local `.mbtiles` archive, the map switches to it automatically the moment the
-network drops — no toggle to remember — and switches back once you're reconnected, as long as you haven't
-picked a different base map yourself in between. On **FOSS** builds, a downloaded offline area keeps rendering on
-its own; the pill is purely informational there. **Desktop** downloads offline terrain but no base-map
-packs, so the pill is informational there too.
+## Sorodne teme
 
-## Related Topics
+- [Vozlišča](nodes) — pregled in filtriranje seznama vozlišč
+- [Meritve vozlišča](node-metrics) — kakovost signala in zgodovina položajev za posamezna vozlišča
+- [Lokalno odkrivanje mreže](discovery) — usmerjevalnik poti in informacije o sosedih za razumevanje topologije mreže
+- [Enote in jezik](units-and-locale) — prikazi razdalj in koordinat
 
-- [Nodes](nodes) — view and filter your node list
-- [Node Metrics](node-metrics) — signal quality and position history for individual nodes
-- [Local Mesh Discovery](discovery) — traceroute and neighbor info for understanding mesh topology
-- [Units & Locale](units-and-locale) — distance and coordinate display formats
+## Plast širjenja
+
+Nastavitve plasti zemljevida imajo razdelek **Širjenje (vremenska napoved)**: barvna plast pokaže, kje vremenska napoved širi doseg vašega radijskega pasu. Ima izbiro vrste, drsnik prosojnosti, drsnik ur (24-urna napoved) in samodejno osvežitev. Opis: [Funkcije MT_SW](mt-sw-features). Podatki: Open-Meteo.com (CC BY 4.0). Napoved se prenese za **območja**: dodate jih lahko več (do 8), manjših, večjih, bolj ali manj podrobnih (**Dodaj območje za ta pogled**, z izbiro podrobnosti: normalno, podrobno, zelo podrobno). Območja se lahko prekrivajo; kjer se, je tisto z finejšo mrežo narisano zgoraj. Vsako območje lahko poimenujete (polje za ime ob dodajanju; neimenovana so „Območje 1, 2 …“), ko jih je več, pa so njihovi obrisi narisani na zemljevidu. Vsako območje odstranite posebej z gumbom za koš, **Posodobi vsa območja** pa jih vsa prenese hkrati, vsako znotraj svojih meja. Območja se shranijo v napravo; samodejna osvežitev jih vse posodobi skupaj, ko je najstarejša napoved stara nekaj ur.

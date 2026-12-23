@@ -1,6 +1,6 @@
 ---
-title: Nodes
-parent: User Guide
+title: Vozlišča
+parent: Uporabniški priročnik
 nav_order: 4
 last_updated: 2026-12-22
 description: Browse, filter, and sort mesh nodes — view details, signal quality, roles, and quick actions.
@@ -13,281 +13,314 @@ aliases:
   - terminal
 ---
 
-# Nodes
+# Vozlišča
 
-The Nodes screen lists every node visible on your mesh.
+Zaslon Vozlišča prikazuje vsa vozlišča, vidna v vaši mesh mreži.
 
-## Node list
+## Seznam vozlišč
 
-The node list shows every node your node has heard, including:
+Seznam vozlišč prikazuje vsa vozlišča, ki jih je vaše vozlišče slišalo, vključno z:
+- **Ime vozlišča** — dolgo ime vozlišča ali prikazno ime, ki ste ga dodelili (glejte [Prikazna imena](#display-names))
+- **Kratko ime** — 4-znakovni identifikator
+- **Kakovost signala** — SNR, RSSI in beseda o kakovosti, prikazano samo za vozlišča, ki jih je vaše vozlišče slišalo neposredno. V postavitvi Celotno tu vozlišče, dosegljivo preko releja, prikaže število skokov; vozlišče, slišano samo prek MQTT, ne prikaže ničesar
+- **Nazadnje slišano** — čas od zadnje komunikacije
+- **Razdalja** — ocenjena razdalja (če so položaji deljeni)
+- **Nadmorska višina** — višina iz zadnjega položaja vozlišča, prikazana samo, če položaj vsebuje višino
+- **Baterija** — stopnja baterije oddaljenega vozlišča (če je telemetrija vklopljena)
 
-- **Node name** — the node's long name, or the display name you gave it (see [Display names](#display-names))
-- **Short name** — 4-character identifier
-- **Signal quality** — SNR, RSSI, and a quality word, shown only for nodes your node heard directly. In the Complete layout a node reached through a relay shows its hop count here instead; a node heard only over MQTT shows neither
-- **Last heard** — time since last communication
-- **Distance** — estimated distance (if positions are shared)
-- **Elevation** — altitude from the node's last position, shown only when that position carries one
-- **Battery** — remote node battery level (if telemetry is enabled)
+### Izbira, kaj seznam prikazuje
 
-### Choosing what the list shows
+Seznam ima dve gostoti, nastavljeni v **Nastavitve → Postavitev vozlišč**. **Celotno** prikaže vsa polja, ki jih vozlišče poroča, in skrije tista, ki jih ne pošilja. **Kompaktno** prikaže več vozlišč na zaslonu in vam omogoča, da polja izberete sami — **Moč**, **Nazadnje slišano — čas**, **Nazadnje slišano — relativni čas**, **Razdalja in smer**, **Oddaljenost v skokih**, **Signal (samo neposredni)**, **Kanal** in **Naprava in vloga**. Stikalo **Okoljske meritve** velja za obe gostoti. Predogled nad stikali pokaže učinek, preden zapustite zaslon.
 
-The list has two densities, set at **Settings → Node Layout**. **Complete** shows every field a node has reported and hides the ones it hasn't. **Compact** fits more nodes on screen and lets you pick the fields yourself — **Power**, **Last Heard Time**, **Relative Last Heard Time**, **Distance and Bearing**, **Hops Away**, **Signal (Direct Only)**, **Channel**, and **Device & Role**. The **Environment Metrics** toggle applies to both densities. A preview above the toggles shows the effect before you leave the screen.
+### Dodatni podatki pod vozliščem
 
-### Node Status indicators
+Dodatna vrstica pod vsakim vozliščem ima tri dele, vklopljene v **Nastavitve → Postavitev vozlišč**:
 
-| Indicator                                             | Meaning                                                                             |
-| ----------------------------------------------------- | ----------------------------------------------------------------------------------- |
-| Green last-heard time                                 | Node heard within the last 2 hours                                                  |
-| Plain last-heard time                                 | Node not heard for over 2 hours                                                     |
-| Orange last-heard time with a crossed-out signal icon | Not heard since your node's LoRa settings changed, so it can't be reached from here |
-| Struck-through name                                   | Node you have ignored                                                               |
-| ⭐ Favorite                                            | Node you marked as a favorite.                                      |
+- **Okoljske meritve** — napetost in tok senzorja (iz paketa okoljske ali energetske telemetrije; napetost ob odstotku baterije se ne ponovi) na vrhu, pod njimi pa vsi vremenski senzorji (temperatura, vlažnost, tlak, veter, dež, svetloba, UV in drugi). Vrstic je toliko, kolikor je treba.
+- **Dodatna statistika → Eter** — s kratkimi oznakami (brez njih, če je vklopljeno »Samo ikone«). Vozlišče s številom skokov jih prikaže samo kot ikone, z desne strani vrstice »Skoki«, brez dodatne vrstice: zasedenost kanala in čas oddajanja (za vozlišča, ki niso vaša, ker vaše že prikazuje višje) ter raven šuma (s korekcijo LNA, če je nastavljena).
+- **Dodatna statistika → Paketi** — ločena vrstica ob desnem robu: TX, RX, B (slabi), D (podvojeni) in Post. (posredovani).
+- **Dodatna statistika → Strojna oprema** — ločena vrstica ob desnem robu: CPU, zaseden pomnilnik (RAM), flash in PSRAM ter moč Wi-Fi signala vozlišča.
 
-There is no separate "away" tier, but the orange unreachable state takes precedence over the
-green one: a node can be online and still be unreachable on your current settings. Nodes known
-only over MQTT are never shown as unreachable. The orange state needs your node on firmware 2.8.1
-or newer, the first release that reports which nodes it has heard on its current LoRa settings.
+Vse tri možnosti statistike so privzeto vklopljene. Prikazani so samo najnovejši podatki iz paketov vozlišča, brez zgodovine in brez sprotnih meritev; če zadnji paket vrednosti ni vseboval, se vzame iz prejšnjega. Polja, ki jih vozlišče ne pošilja, so skrita.
 
-### Node roles
+Prikaz: **Strani** (ena stran naenkrat; strani se menjajo same, z vlečenjem levo ali desno pa jih menjate ročno, samodejna menjava se za trenutek ustavi) ali **Vse naenkrat**. Stikalo **Samo ikone (brez oznak)** deluje neodvisno od postavitve; gumb (i) ob njem pojasni ikone. Predogled v nastavitvah prikaže vsa stikala hkrati.
 
-Nodes can be configured with different roles that affect their mesh behavior:
+### Oznake stanja vozlišč
 
-| Role              | Opis                                                                                                                                                   |
-| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Client            | Standard end-user node                                                                                                                                 |
-| Client Base       | Treats favorited-node traffic as Router Late priority; all other traffic as Client                                                                     |
-| Client Mute       | Receives but doesn't retransmit                                                                                                                        |
-| Client Hidden     | Like Client Mute, plus hides from node list                                                                                                            |
-| Router            | Prioritizes message forwarding; stays awake to relay                                                                                                   |
-| Router Late       | Infrastructure node that rebroadcasts once, but only after all other modes (provides supplemental coverage)                         |
-| ~~Router Client~~ | ⚠️ **Deprecated** (removed in firmware 2.3.15) — no longer selectable; use Router or Client instead |
-| ~~Repeater~~      | ⚠️ **Deprecated** (removed in firmware 2.7.11) — no longer selectable; use Router instead           |
-| Tracker           | Optimized for position reporting at regular intervals                                                                                                  |
-| Sensor            | Optimized for telemetry reporting                                                                                                                      |
-| TAK               | Interoperates with TAK systems (sends/receives CoT)                                                                                 |
-| TAK Tracker       | TAK position reporting only                                                                                                                            |
-| Lost and Found    | Sends its position to the default channel as a text message at regular intervals, to help recover a lost node                                          |
+| Oznaka | Pomen |
+|-------|---------|
+| Zelen čas zadnjega sprejema | Vozlišče slišano v zadnjih 2 urah |
+| Navaden čas zadnjega sprejema | Vozlišča ni bilo slišati več kot 2 uri |
+| Oranžen čas zadnjega sprejema z prečrtano ikono signala | Od sprememb LoRa nastavitev vašega vozlišča ni bilo slišati, zato od tu ni dosegljivo |
+| Prečrtano ime | Vozlišče, ki ste ga prezrli |
+| ⭐ Priljubljeno | Vozlišče, ki ste ga označili kot priljubljenega. |
 
-### Choosing a role
+Ločene stopnje »odsoten« ni, vendar oranžno stanje nedosegljivosti prevlada nad zelenim: vozlišče je lahko na spletu in hkrati nedosegljivo pri vaših trenutnih nastavitvah. Vozlišča, ki jih poznamo samo prek MQTT, nikoli niso prikazana kot nedosegljiva. Oranžno stanje zahteva firmware vašega vozlišča 2.8.1 ali novejši, prvo izdajo, ki poroča, katera vozlišča je slišala pri trenutnih LoRa nastavitvah.
 
-Most users should keep the default **Client** role. Consider a different role when:
+### Barve baterije na seznamu
 
-- **Router** — You have a node in a fixed, elevated location with reliable power (rooftop, hilltop). Routers stay awake continuously to relay messages for others and are essential for extending mesh coverage. Don't use Router on battery-powered handheld nodes.
-- **Router Late** — An infrastructure node that always rebroadcasts packets once but only after all other routing modes have had their turn. Provides supplemental coverage for local clusters without competing with primary routers.
-- **Client Base** — Treats traffic from/to your favorited nodes with Router Late priority (ensuring those messages get extra relay coverage) while handling everything else as a normal Client.
-- **Client Mute** — You want to receive mesh traffic but not contribute to relaying. Useful for monitoring-only nodes or to reduce congestion in dense areas.
-- **Tracker** — An unattended node whose sole purpose is broadcasting its GPS position (e.g., a vehicle, pet, or asset). Sleeps between broadcasts to conserve battery.
-- **Sensor** — An unattended node reporting environmental telemetry (temperature, humidity, air quality). Similar power profile to Tracker.
-- **TAK / TAK Tracker** — Only needed if interoperating with ATAK/WinTAK systems. See [TAK Integration](tak) for details.
+Stopnja baterije na seznamu vozlišč je obarvana, da na prvi pogled vidite stanje napajanja. Barve so enake kot povsod drugje v aplikaciji:
 
-> 💡 **Tip:** The mesh works best when most nodes are **Client** or **Router**. Too many Client Mute nodes reduce mesh resilience; too many Routers in a dense area can cause congestion. A good rule of thumb: one Router per 5–10 Clients in your area.
+| Barva | Stopnja baterije | Pomen |
+|-------|---------------|---------|
+| Zlata | 50 % in več (in zunanje napajanje) | Dobro |
+| Rdeča | 20 % do 49 % | Zadovoljivo: čas je za polnjenje |
+| Vijolična | pod 20 % | Nizko: vozlišče bo kmalu izpadlo iz mreže |
 
-### Security indicators
+Vozlišče na zunanjem napajanju (adapter, sončna plošča) je prikazano kot popolnoma napolnjeno.
 
-Each node carries one security icon beside its name in the node list. Tap it to read what it means, and choose **Show All Meanings** in that dialog for the full legend. The detail screen shows the same state in words, as a **Security** row that opens the same dialog.
+### Zdravje mreže in barve
 
-| Icon                                                      | Meaning                                                                                                                                                                                                                                                                                     | Shown for                                                                                         |
-| --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
-| Person with a shield check (green)     | **Verified contact** — you verified this node's key in person by exchanging contact QR codes, so its identity is confirmed. The strongest trust the list shows. Your own connected node carries it too                                                      | Any firmware version                                                                              |
-| Nodes icon with a shield check (green) | **Signed node** — this node signs its broadcasts with its identity key, so its identity is consistent over time, but you haven't verified it in person. On firmware 2.8 the icon appears from the version alone, before any signed broadcast has been heard | Firmware 2.8 or newer, and any node whose signed broadcast your node has verified |
-| 🔒 Closed lock (green)                 | **Public Key Encryption**: a public key is on file and matches, so direct messages to this node are encrypted, unless your own node is licensed                                                                                                                             | Firmware before 2.8, or no reported version                                       |
-| 🔓 Open lock (yellow)                  | **No public key**: no public key has been received for this node, so it can't be direct messaged unless your own node is licensed. Use **Request User Info** on the node detail page to ask for one                                                         | Firmware before 2.8, or no reported version                                       |
-| Crossed-out key (red)                  | **Public key mismatch** — a different key arrived for this node after one was stored. Investigate before trusting                                                                                                                                                           | Any firmware version                                                                              |
+Zaslon **Zdravje mreže** prikazuje, kako so vsa vozlišča na voljo hkrati. Na vrhu je krog z deležem vozlišč v dobrem stanju, številom vozlišč v vsakem stanju in številom tistih, ki so na spletu. Vsak zavihek (Napajanje, Signal, Eter, Okolje, Viri, Promet, Sosedi) ima ikono v barvi najslabšega vozlišča na tem zavihku.
 
-Every node on firmware 2.8 or newer signs its broadcasts, so on that firmware the signed state is the baseline and the locks aren't shown.
+| Barva | Pomen |
+|-------|---------|
+| Zlata | Dobro |
+| Rdeča | Zadovoljivo |
+| Vijolična | Slabo |
+| Bela (na svetli temi črna) | Zelo slabo |
+| Siva | Ni podatkov za presojo |
 
-Direct messages use public-key encryption, so your node needs the other node's public key before it can send one. It refuses the send rather than falling back to channel encryption. A licensed (Ham) node needs no key: it never encrypts, so its direct messages go out unencrypted, and only a licensed node accepts them. Keys arrive inside node info, which is why an open lock usually clears itself once that node is heard from properly.
+Meje na posameznem zavihku:
 
-A mismatch never replaces the key you already hold. The app keeps the first key it recorded and refuses the new one, as the firmware does, so a stray or hostile node info can't silently break encrypted messaging to a contact. The node's detail page shows both keys, **Public Key on File** and **New Public Key**; touch & hold either one to copy it.
+- **Napajanje**: dobro: 50 % ali več, ali zunanje napajanje; zadovoljivo: 20–49 %; slabo: 5–19 %; zelo slabo: pod 5 %.
+- **Signal**: barva je določena z SNR zadnjega neposrednega sprejema: dobro od 0 dB; zadovoljivo od -7,5 do 0 dB; slabo od -15 do -7,5 dB; zelo slabo pod -15 dB. Vozlišče brez katerega koli SNR (na primer vaše) se presoja po ravni šuma: do -110 dBm dobro, do -100 zadovoljivo, do -90 slabo, nad tem zelo slabo. Velika številka na seznamu je raven šuma, po korekciji LNA, če je nastavljena.
+- **Eter** (zasedenost kanala): dobro: pod 15 %; zadovoljivo: 15–25 %; slabo: 25–40 %; zelo slabo: 40 % in več.
+- **Sosedi**: dobro: 3 ali več; zadovoljivo: 2; slabo: 1; zelo slabo: 0.
+- **Okolje, Viri, Promet**: brez barvne presoje; kartica prikaže, koliko vozlišč poroča podatke.
 
-On firmware 2.8 the node number is derived from the public key, but a key that produces a chosen number is easy to generate, so a matching number proves nothing. When both keys produce the node number, the warning says so.
+Gumb **Samo težave** obdrži samo vozlišča, presojena kot slaba ali zelo slaba. Gumb (i) v zgornji vrstici vas opomni na te barve in meje za izbrani zavihek.
 
-Compare both keys with the owner before trusting either. Only once the owner confirms the new key, for example after resetting a node on firmware older than 2.8, touch & hold the node while connected to your radio, choose **Remove**, and let the two nodes exchange keys again. Removing it any sooner means your node trusts whichever key it hears first, which may not be the owner's key.
+Dotik vozlišča odpre njegove podrobnosti. Tam vidite iste podatke na štiri načine: **Črte** (z barvnimi območji), **Merilnik**, **Stolpci** in **Toplotna karta**, za bateriji, SNR in zasedenost kanala pa tudi trak **Čas v vsakem stanju**. Ikona **Povzetek** v zgornji vrstici odpre skupni povzetek mreže z grafikoni; lahko ga delite ali shranite kot PDF, HTML stran, Markdown, besedilo ali CSV.
 
-## Quick Actions
+### Vloge vozlišč
 
-From the node list, you can:
+Vozliščem lahko nastavite različne vloge, ki vplivajo na njihovo obnašanje v mesh mreži:
 
-- **Tap** a node to view its detail page
-- **Touch & hold** for quick actions:
-  - **Message**, to open a direct message
-  - **Set display name**, to give the node a [local name](#display-names)
-  - **Add to favorites** or **Remove from favorites**
-  - **Mute notifications** or **Unmute**, shown only once your own node has reported firmware 2.7.18 or newer
-  - **Trace Route**, which reads **Trace Route in** _N_ **s** and stays disabled for 30 seconds after any traceroute request
-  - **Open Compass**, for a node with a position
-  - **Open mesh view**, for a node with a position on a phone that supports the [AR mesh view](map-and-waypoints#ar-mesh-view)
-  - **Ignore** or **Remove from ignored**
-  - **Remove**
+| Vloga | Opis |
+|------|-------------|
+| Client | Standardno vozlišče končnega uporabnika |
+| Client Base | Promet od priljubljenih vozlišč obravnava s prednostjo Router Late; ves drug promet kot Client |
+| Client Mute | Sprejema, vendar ne ponovno oddaja |
+| Client Hidden | Kot Client Mute, poleg tega se skrije s seznama vozlišč |
+| Router | Prednostno posreduje sporočila; ostane buden za posredovanje |
+| Router Late | Infrastrukturno vozlišče, ki enkrat ponovno oddaja, vendar šele po vseh drugih načinih (zagotavlja dopolnilno pokritost) |
+| ~~Router Client~~ | ⚠️ **Zastarelo** (odstranjeno v firmwareu 2.3.15) — ni več izbirno; uporabite Router ali Client |
+| ~~Repeater~~ | ⚠️ **Zastarelo** (odstranjeno v firmwareu 2.7.11) — ni več izbirno; uporabite Router |
+| Tracker | Optimizirano za poročanje položaja v rednih presledkih |
+| Sensor | Optimizirano za poročanje telemetrije |
+| TAK | Deluje z sistemi TAK (pošilja/sprejema CoT) |
+| TAK Tracker | Samo poročanje položaja TAK |
+| Lost and Found | V rednih presledkih pošilja svoj položaj na privzeti kanal kot besedilno sporočilo, da pomaga najti izgubljeno vozlišče |
 
-While a node is ignored, its favorite, message, trace route, and remove actions are disabled.
+### Izbira vloge
 
-Touch & hold **your own node** instead and you get a menu of its own, with only these actions, each shown only while the node is connected:
+Večina uporabnikov naj ohrani privzeto vlogo **Client**. Razmislite o drugi vlogi, kadar:
 
-- **Update status** opens the User settings screen with the cursor already in the Status Message field. It needs firmware 2.7.20 or newer with the Status Message module included. See [Settings — Radio & User](settings-radio-user) for the field itself.
-- **Edit name** opens [Settings - Radio & User](settings-radio-user), where you change the name your node broadcasts to everyone.
-- **Share Contact** opens the [contact dialog](#sharing-a-contact), on firmware 2.6.8 or newer.
+- **Router** — vozlišče imate na stalni, visoki lokaciji z zanesljivim napajanjem (streha, vrh hriba). Routerji so ves čas budni, da posredujejo sporočila drugim, in so bistveni za širjenje pokritosti mesh mreže. Router ne uporabljajte na ročnih vozliščih na baterijo.
+- **Router Late** — infrastrukturno vozlišče, ki vedno enkrat ponovno odda pakete, vendar šele, ko so na vrsti vsi drugi načini usmerjanja. Zagotavlja dopolnilno pokritost za lokalne skupine, ne da bi tekmovalo z glavnimi routerji.
+- **Client Base** — promet od priljubljenih vozlišč in do njih obravnava s prednostjo Router Late (tako ta sporočila dobijo dodatno posredovanje), vse drugo pa kot navadno vozlišče Client.
+- **Client Mute** — želite sprejemati mesh promet, vendar ne želite prispevati k posredovanju. Uporabno za vozlišča samo za spremljanje ali za zmanjšanje zasedenosti na gosto poseljenih območjih.
+- **Tracker** — vozlišče brez nadzora, katerega edini namen je oddajanje GPS položaja (na primer vozila, hišnega ljubljenčka ali sredstva). Med oddajanji spi, da varuje baterijo.
+- **Sensor** — vozlišče brez nadzora, ki poroča okoljsko telemetrijo (temperatura, vlažnost, kakovost zraka). Porabnostni profil je podoben kot pri Tracker.
+- **TAK / TAK Tracker** — potrebno samo pri povezovanju s sistemi ATAK/WinTAK. Podrobnosti najdete v [Povezava TAK](tak).
 
-## Sharing a contact
+> 💡 **Nasvet:** Mesh najbolje deluje, kadar je večina vozlišč **Client** ali **Router**. Preveč vozlišč Client Mute zmanjša odpornost mreže; preveč routerjev na gosto poseljenem območju lahko povzroči zasičenost. Splošno pravilo: en Router na 5–10 Client vozlišč na vašem območju.
 
-On a node's detail screen, tap **Share Contact** to produce a link and a QR code for that node. From the same dialog, **Share link** opens the Android share sheet with the QR code attached as an image, so the person you send it to can scan it from another screen (on desktop, **Save QR code** saves the code as a PNG instead), **Write to NFC tag** saves it to a writable NFC tag, and **Copy** puts it on the clipboard. While that dialog is open and in front of you, the phone also offers the same link to any NFC reader, so someone can take the contact by tapping their phone against yours with no tag involved.
+### Oznake varnosti
 
-Sharing your own contact this way marks it as verified in person, so whoever imports it sees the **Verified contact** icon rather than the signed one. Relaying someone else's contact passes on only what your app had already recorded about them.
+Vsako vozlišče ima poleg imena na seznamu eno ikono varnosti. Dotaknite se je, da preberete njen pomen, in v tem oknu izberite **Pokaži vse pomene** za celotno legendo. Zaslon s podrobnostmi prikaže isto stanje z besedami, kot vrstico **Varnost**, ki odpre isto okno.
 
-### Printing a name tag
+| Ikona | Pomen | Prikazano za |
+|------|-----------|-----------|
+| Oseba s kljukico v ščitu (zelena) | **Preverjen stik** — ključ tega vozlišča ste preverili osebno z izmenjavo QR kod stikov, zato je identiteta potrjena. Najmočnejše zaupanje, ki ga seznam prikaže. Tudi vaše povezano vozlišče ga ima | Katera koli različica firmwarea |
+| Ikona vozlišč s kljukico v ščitu (zelena) | **Podpisano vozlišče** — vozlišče podpisuje svoje oddaje z identitetnim ključem, zato je njegova identiteta skozi čas dosledna, vendar je še niste preverili osebno. Na firmwareu 2.8 se ikona prikaže že iz same različice, preden je slišana katera koli podpisana oddaja | Firmware 2.8 ali novejši in katero koli vozlišče, čigar podpisano oddajo je vaše vozlišče preverilo |
+| 🔒 Zaklenjen lakat (zelen) | **Šifriranje z javnim ključem**: javni ključ je shranjen in se ujema, zato so neposredna sporočila temu vozlišču šifrirana, razen če je vaše vozlišče licencirano | Firmware pred 2.8 ali brez prijavljene različice |
+| 🔓 Odklenjen lakat (rumen) | **Ni javnega ključa**: za to vozlišče ni bil prejet noben javni ključ, zato mu ni mogoče poslati neposrednega sporočila, razen če je vaše vozlišče licencirano. Za pridobitev uporabite **Zahtevaj uporabniške podatke** na strani s podrobnostmi vozlišča | Firmware pred 2.8 ali brez prijavljene različice |
+| Prečrtan ključ (rdeč) | **Neujemanje javnega ključa** — za to vozlišče je prispel drug ključ, potem ko je bil shranjen prejšnji. Preden mu zaupate, preverite | Katera koli različica firmwarea |
 
-On an Android phone with Bluetooth, **Print label** in the same dialog prints the contact as a name tag on a Niimbot D110 label printer loaded with 12 mm die-cut labels, or on a Niimbot B1 loaded with 50 mm wide die-cut labels. The tag carries the contact's QR code, its short and long name, and its node ID. On a D110, a short name that is a single emoji sits on the right like a pin, and the long name becomes the big line.
+Vsako vozlišče na firmwareu 2.8 ali novejšem podpisuje svoje oddaje, zato je na tem firmwareu podpisano stanje izhodišče, ključavnice pa se ne prikažejo.
 
-The print sheet shows the label as it will print. Pick **Label length** to match the roll: 30 mm or 40 mm on a D110, where a 40 mm label adds a header band, and 30 mm, 50 mm round or 80 mm on a B1. A B1 prints a card with a header band across the top, the names and node ID on the left and the QR code on the right; the 80 mm card is the same one, larger. A round label has the band across its top, the short name over the QR code, and the long name and node ID under it. The sheet lays the label out for the D110 until a B1 has been connected, and from then on for the printer used last. Turn the printer on, close the Niimbot app if it is open, and tap the printer when it appears under **Printer**, then tap **Print**. The app remembers the length and the printer, and connects to that printer again the next time it is on and the sheet is open. The printer has its own Bluetooth connection, so your node stays connected.
+Neposredna sporočila uporabljajo šifriranje z javnim ključem, zato vaše vozlišče potrebuje javni ključ drugega vozlišča, preden mu lahko pošlje sporočilo. Pošiljanje zavrne in ne preklopi na šifriranje kanala. Licencirano (Ham) vozlišče ključa ne potrebuje: nikoli ne šifrira, zato njegova neposredna sporočila odidejo nešifrirana, sprejme pa jih samo licencirano vozlišče. Ključi prispejo znotraj podatkov vozlišča, zato se odklenjen lakat ponavadi sam pobriše, ko je to vozlišče pravilno slišano.
 
-A long name that would make the QR code too dense to scan is shortened inside the code only, not on the label. A name too long to fit the label is cut with an ellipsis (…). When the printer stops, the sheet says why, such as an open cover or no labels.
+Neujemanje nikoli ne zamenja ključa, ki ga že hranite. Aplikacija obdrži prvi zabeleženi ključ in novega zavrne, kot to počne firmware, zato nasilni ali naključni podatki vozlišča ne morejo tiho prekiniti šifriranega sporočanja s stikom. Podrobnosti vozlišča prikažejo oba ključa, **Shranjen javni ključ** in **Nov javni ključ**; dolg pritisk na kateregakoli kopira ključ.
 
-To add someone else's contact, use the import button on the node list and choose **Scan Shared Contact QR Code**, **Scan Shared Contact NFC**, or **Input Shared Contact URL**. The app asks you to confirm with **Import Shared Contact?**, and warns you when the contact is one you already have.
+Na firmwareu 2.8 je številka vozlišča izpeljana iz javnega ključa, vendar je ključ, ki da izbrano številko, enostavno ustvariti, zato ujemanje številke ne dokazuje ničesar. Kadar obe ključa dasta številko vozlišča, opozorilo to tudi pove.
 
-## Display names
+Preden zaupate kateremu koli ključu, ju primerjajte z lastnikom. Šele ko lastnik potrdi novi ključ, na primer po ponastavitvi vozlišča na firmwareu, starejšem od 2.8, se dolgo pritisnite na vozlišče, ko ste povezani z radiom, izberite **Odstrani** in pustite, da si vozlišči ponovno izmenjata ključe. Če to storite prej, vaše vozlišče zaupa tistemu ključu, ki ga sliši prvega, in ta morda ni lastnikov.
 
-You can give any node a local display name that replaces its long name in the node list, node details, messages, notifications, maps and the node tracker widget. Set it from the node's long-press menu (**Set display name**) or from the **Display name** card in node details. Saving an empty name clears it. Names are limited to 36 bytes of UTF-8, the same limit as the Apple app.
+## Hitra dejanja
 
-The avatar always shows the node's broadcast short name. While a display name is set, node details shows the node's broadcast long name in a **Long Name** row under the name, so the real name stays readable.
+Na seznamu vozlišč lahko:
+- **Tapnete** vozlišče, da odprete njegovo stran s podrobnostmi
+- **Dolgo pritisnete** za hitra dejanja:
+  - **Sporočilo**, da odprete neposredno sporočilo
+  - **Nastavi prikazno ime**, da vozlišču dodelite [lokalno ime](#display-names)
+  - **Dodaj med priljubljene** ali **Odstrani iz priljubljenih**
+  - **Izklopi obvestila** ali **Vklopi obvestila**, prikazano samo, ko je vaše vozlišče poročalo firmware 2.7.18 ali novejši
+  - **Sledi poti**, ki se glasi **Sledi poti čez** *N* **s** in je za 10 sekund onemogočen po vsaki zahtevi za sledenje poti
+  - **Odpri kompas**, za vozlišče s položajem
+  - **Odpri mesh pogled**, za vozlišče s položajem na telefonu, ki podpira [pogled AR mesh](map-and-waypoints#ar-mesh-view)
+  - **Prezri** ali **Odstrani iz prezrtih**
+  - **Odstrani**
 
-Display names are stored only on this device. They are never sent over the mesh or handed to another app, so QR codes, contact sharing, opening a position in a maps app, and the message, node database and GPX exports all use the node's real name. App backups do include display names, the same as notes. Removing a node also removes its display name.
+Medtem ko je vozlišče prezrto, so dejanja priljubljeno, sporočilo, sledenje poti in odstranitev onemogočena.
 
-Your own node can have a display name too, from its **Display name** card. The **Edit name** item in your own node's long-press menu does something different: it changes the name your node broadcasts to everyone.
+Če pa dolgo pritisnete **svoje vozlišče**, dobite njegov meni z le temi dejanji, vsakim prikazanim samo, ko je vozlišče povezano:
 
-## Filtering & sorting
+- **Posodobi stanje** odpre zaslon Uporabnik z kazalcem že v polju Sporočilo stanja. Potrebuje firmware 2.7.20 ali novejši z vključenim modulom Sporočilo stanja. Za samo polje glejte [Nastavitve — Radio in uporabnik](settings-radio-user).
+- **Uredi ime** odpre [Nastavitve — Radio in uporabnik](settings-radio-user), kjer spremenite ime, ki ga vaše vozlišče oddaja vsem.
+- **Deli stik** odpre [pogovorno okno stika](#sharing-a-contact), na firmwareu 2.6.8 ali novejšem.
 
-### Text search
+## Deljenje stika
 
-Type in the **Filter** field to filter nodes by long name, short name, node ID (in hex or decimal), or status message. The list updates as you type, and the line above the field counts the nodes online, shown, and in total.
+Na zaslonu s podrobnostmi vozlišča tapnite **Deli stik**, da ustvarite povezavo in QR kodo za to vozlišče. Iz istega okna **Deli povezavo** odpre Androidov meni za deljenje s QR kodo kot sliko, tako da jo oseba, ki jo prejme, lahko skenira z drugega zaslona (na računalniku **Shrani QR kodo** shrani kodo kot PNG), **Zapiši na NFC oznako** shrani na zapisljivo NFC oznako, **Kopiraj** pa jo da v odložišče. Medtem ko je to okno odprto in pred vami, telefon ponudi isto povezavo tudi kateremu koli NFC bralniku, tako da lahko nekdo stik prevzame tako, da svoj telefon pristavi k vašemu, brez oznake.
 
-### Filter toggles
+Če tako delite svoj stik, je označen kot osebno preverjen, zato ga uvoznik vidi z ikono **Preverjen stik**, ne pa s podpisano ikono. Posredovanje tujega stika prenese samo tisto, kar je vaša aplikacija o njem že zabeležila.
 
-The sort button at the end of the search field opens a menu with the sort options under **Sort by** and these toggles under **Filter by**.
+### Tiskanje imenske značke
 
-| Filter                      | Opis                                                                                                                                                                                                                                                                                                                                           |
-| --------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Hide offline nodes**      | Show only nodes heard within the last 2 hours                                                                                                                                                                                                                                                                                                  |
-| **Only show direct nodes**  | Show only nodes your node heard directly over LoRa, with no relay in between. Nodes heard over MQTT are left out                                                                                                                                                                                                               |
-| **Include unknown**         | Show nodes that haven't sent user info yet. **On by default**, so a node heard before its info arrives stays visible; these carry a badge marking them incomplete, and can't be direct messaged until their user info brings a public key, unless your own node is licensed, and then only a licensed node accepts the message |
-| **Exclude infrastructure**  | Hide infrastructure-role nodes (Router, Router Late, Client Base, and legacy Repeater nodes) and any node that can't be messaged, whatever its role                                                                                                                                                                         |
-| **Exclude MQTT**            | Hide nodes heard only via MQTT internet bridge                                                                                                                                                                                                                                                                                                 |
-| **Hide unheard nodes**      | Hide nodes your own node hasn't heard since its LoRa settings changed. Off by default, and it does nothing unless your node runs firmware 2.8.1 or newer                                                                                                                                       |
-| **Signed only**             | Show only nodes whose signed broadcasts your node has actually heard and verified. Stricter than the icon: a node on 2.8 shows as signed by its firmware version before any signed broadcast arrives, and a contact verified in person on older firmware isn't signed at all                   |
-| **Encrypted only**          | Show nodes with a matching public key on file, the key an encrypted direct message needs. A node with a key mismatch is excluded                                                                                                                                                                                               |
-| **Only show ignored Nodes** | Replace the list with the nodes you have ignored. Every other node is hidden while this is on, and a banner appears at the top of the list to take you back                                                                                                                                                                    |
+Na Android telefonu z Bluetoothom **Natisni nalepko** v istem oknu natisne stik kot imensko značko na tiskalniku nalepk Niimbot D110 z 12 mm izrezanimi nalepkami ali na Niimbot B1 z 50 mm široko izrezanimi nalepkami. Značka vsebuje QR kodo stika, njegovo kratko in dolgo ime ter ID vozlišča. Pri D110 je kratko ime, ki je en sam emoji, postavljeno na desno kot pripenjalka, dolgo ime pa postane velika vrstica.
 
-### Nodes not heard on your current Settings
+Tiskalni list prikaže nalepko tako, kot bo natisnjena. Izberite **Dolžina nalepke**, da se ujema z ruljo: 30 mm ali 40 mm na D110, kjer 40 mm nalepka doda glavo, ter 30 mm, 50 mm okroglo ali 80 mm na B1. B1 natisne kartico z glavo čez vrh, imeni in ID vozlišča na levi ter QR kodo na desni; kartica 80 mm je enaka, le večja. Okrogla nalepka ima glavo čez vrh, kratko ime nad QR kodo ter dolgo ime in ID vozlišča pod njo. List razporedi nalepko za D110, dokler ni povezan B1, potem pa za tiskalnik, ki je bil uporabljen nazadnje. Vklopite tiskalnik, zaprite aplikacijo Niimbot, če je odprta, in tapnite tiskalnik, ko se prikaže pod **Tiskalnik**, nato tapnite **Natisni**. Aplikacija si zapomni dolžino in tiskalnik ter se ob naslednjem vklopu tiskalnika in odprtju lista ponovno poveže z njim. Tiskalnik ima lastno povezavo Bluetooth, zato vaše vozlišče ostane povezano.
 
-When your node's LoRa settings change — a different preset, region or frequency slot — nodes heard
-under the old settings are still in the list but can no longer be reached. On firmware 2.8.1 or
-newer, the app marks them with an orange last-heard time and a crossed-out signal icon, and shows a
-banner at the top of the list: **N nodes not heard on your current LoRa settings**. The count leaves
-out your favorites, your own node, and nodes heard only over MQTT.
+Dolgo ime, ki bi naredilo QR kodo pregosto za skeniranje, se skrajša samo v kodi, ne na nalepki. Ime, predolgo za nalepko, se odreže z izpustnico (…). Ko se tiskalnik ustavi, list pove razlog, na primer odprt pokrov ali ni nalepk.
 
-The banner offers two actions:
+Če želite dodati tuj stik, uporabite gumb za uvoz na seznamu vozlišč in izberite **Skeniraj QR kodo deljenega stika**, **Skeniraj deljeni stik NFC** ali **Vnesi URL deljenega stika**. Aplikacija vas vpraša za potrditev z **Uvozi deljeni stik?** in vas opozori, če je stik že imate.
 
-- **Keep** dismisses the banner and leaves every node in place. The app remembers the choice for
-  each of those nodes, so the banner returns only for nodes you haven't kept. A kept node that your
-  node hears again is forgotten, and is counted again after a later settings change.
-- **Remove** asks you to confirm, then deletes every node the banner counted.
+## Prikazna imena
 
-**Remove** is a bulk delete and there is no undo, so use **Keep** if you expect to switch back to
-the old settings. Removed nodes reappear if your node hears them again.
+Vsakemu vozlišču lahko dodelite lokalno prikazno ime, ki na seznamu vozlišč, podrobnostih vozlišča, sporočilih, obvestilih, zemljevidih in pripomočku sledilnika vozlišč nadomesti njegovo dolgo ime. Nastavite ga iz menija vozlišča z dolgim pritiskom (**Nastavi prikazno ime**) ali iz kartice **Prikazno ime** v podrobnostih vozlišča. Če shranite prazno ime, se ta odstrani. Imena so omejena na 36 bajtov UTF-8, enako kot v aplikaciji za Apple.
 
-The **Hide unheard nodes** filter does the same hiding without deleting anything.
+Avatar vedno prikazuje oddano kratko ime vozlišča. Medtem ko je nastavljeno prikazno ime, podrobnosti vozlišča v vrstici **Dolgo ime** pod imenom prikažejo oddano dolgo ime, da ostane pravo ime vidno.
 
-### Sort options
+Prikazna imena so shranjena samo v tej napravi. Nikoli se ne pošiljajo prek mesh mreže in se ne predajajo drugi aplikaciji, zato QR kode, deljenje stikov, odpiranje položaja v aplikaciji za zemljevide ter izvozi sporočil, baze vozlišč in GPX uporabljajo pravo ime vozlišča. Varnostne kopije aplikacije prikazna imena vključujejo, enako kot zapiske. Odstranitev vozlišča odstrani tudi njegovo prikazno ime.
 
-| Sort                                          | Opis                                                               |
-| --------------------------------------------- | ------------------------------------------------------------------ |
-| **Last heard**                                | Most recently heard nodes first                                    |
-| **A-Z**                                       | Sorted by node long name                                           |
-| **Distance**                                  | Nearest nodes first (requires position sharing) |
-| **Hops away**                                 | Fewest relay hops first                                            |
-| **Channel**                                   | Grouped by channel index                                           |
-| **via MQTT**                                  | Grouped by MQTT vs. node-heard                     |
-| **via Favorite** (default) | Favorited nodes first, then the rest                               |
+Tudi vaše vozlišče lahko ima prikazno ime, in sicer na kartici **Prikazno ime**. Vnos **Uredi ime** v meniju dolgega pritiska na vaše vozlišče pa naredi nekaj drugega: spremeni ime, ki ga vaše vozlišče oddaja vsem.
 
-## Nodes per hop
+## Filtriranje in razvrščanje
 
-Tap the hop-histogram icon in the node list's app bar to open **Nodes per Hop**, a bar chart of how many nodes sit at each hop distance (0 = direct, 1 = one relay away, and so on). Filter the chart to a last-heard window — **All**, **1 Hour**, **8 Hours** or **24H** — to compare the last hour with a longer period and gauge how busy and spread out your local mesh is.
+### Iskanje po besedilu
 
-## Node detail
+Vnesite besedilo v polje **Filter**, da filtrirate vozlišča po dolgem imenu, kratkem imenu, ID vozlišča (v šestnajstiškem ali desetiškem zapisu) ali sporočilu stanja. Seznam se posodablja med tipkanjem, vrstica nad poljem pa šteje vozlišča na spletu, prikazana in vsa skupaj.
 
-Tapping a node opens the detail view with comprehensive information. See [Node Metrics](node-metrics) for full details on metrics and telemetry.
+### Preklopna stikala filtrov
 
-Signal quality is rated against your radio's demodulation floor: its modem preset's, or its spreading factor's on custom LoRa settings. The same SNR can be good on a long-range preset and poor on a faster one. Traceroute and neighbor-info SNR colors use that floor too. RSSI text has its own strength colors; it affects the quality rating only when a noise-floor reading is also available.
+Gumb za razvrščanje na koncu iskalnega polja odpre meni z možnostmi razvrščanja pod **Razvrsti po** in s temi stikali pod **Filtriraj po**.
 
-The Details card carries the node's short name, role, status message, IDs, last heard time, hops away, uptime, SNR and RSSI, the transport it was last heard over, its **Security** state, and its public key:
+| Filter | Opis |
+|--------|-------------|
+| **Skrij vozlišča brez povezave** | Prikaže samo vozlišča, slišana v zadnjih 2 urah |
+| **Prikaži samo neposredna vozlišča** | Prikaže samo vozlišča, ki jih je vaše vozlišče slišalo neposredno prek LoRa, brez vmesnega releja. Vozlišča, slišana prek MQTT, so izpuščena |
+| **Vključi neznana** | Prikaže vozlišča, ki še niso poslala uporabniških podatkov. **Privzeto vklopljeno**, da vozlišče, slišano pred prihodom podatkov, ostane vidno; ta nosijo značko nepopolnosti in jim ni mogoče poslati neposrednega sporočila, dokler njihovi uporabniški podatki ne prinesejo javnega ključa, razen če je vaše vozlišče licencirano, in tedaj sprejme sporočilo samo licencirano vozlišče |
+| **Izključi infrastrukturo** | Skrije vozlišča z vlogo infrastrukture (Router, Router Late, Client Base in zastarela vozlišča Repeater) ter vsako vozlišče, kateremu ni mogoče poslati sporočila, ne glede na vlogo |
+| **Izključi MQTT** | Skrije vozlišča, slišana samo prek internetnega mostu MQTT |
+| **Skrij neslišana vozlišča** | Skrije vozlišča, ki jih vaše vozlišče od sprememb LoRa nastavitev ni slišalo. Privzeto izklopljeno in nič ne naredi, dokler vaše vozlišče ne uporablja firmwarea 2.8.1 ali novejšega |
+| **Samo podpisana** | Prikaže samo vozlišča, katerih podpisane oddaje je vaše vozlišče dejansko slišalo in preverilo. Strožje od ikone: vozlišče na 2.8 je prikazano kot podpisano že po svoji različici firmwarea, preden prispe katera koli podpisana oddaja, stik, preverjen osebno na starejšem firmwareu, pa sploh ni podpisan |
+| **Samo šifrirana** | Prikaže vozlišča z ustreznim javnim ključem, ki ga šifrirano neposredno sporočilo potrebuje. Vozlišče z neujemanjem ključa je izključeno |
+| **Prikaži samo prezrta vozlišča** | Seznam zamenja z vozlišči, ki ste jih prezrli. Vsa druga vozlišča so medtem skrita, na vrhu seznama pa se prikaže traku, ki vas vrne nazaj |
 
-![Node detail section](../../assets/screenshots/nodes_detail_section.png)
+### Vozlišča, neslišana pri vaših trenutnih nastavitvah
 
-Inline status indicators show key metrics at a glance:
+Ko se LoRa nastavitve vašega vozlišča spremenijo — drugačna prednastavitev, regija ali frekvenčna reža — so vozlišča, slišana pri prejšnjih nastavitvah, še vedno na seznamu, vendar do njih ni več mogoče dostopati. Na firmwareu 2.8.1 ali novejšem jih aplikacija označi z oranžnim časom zadnjega sprejema in prečrtano ikono signala ter na vrhu seznama prikaže trak: **N vozlišč ni bilo slišanih pri vaših trenutnih LoRa nastavitvah**. Število ne vključuje vaših priljubljenih, vašega vozlišča in vozlišč, slišanih samo prek MQTT.
 
-| Indicator        | Screenshot                                                    |
-| ---------------- | ------------------------------------------------------------- |
-| Signal quality   | ![Signal](../../assets/screenshots/nodes_signal_info.png)     |
-| Battery level    | ![Battery](../../assets/screenshots/nodes_battery_info.png)   |
-| Hop count        | ![Hops](../../assets/screenshots/nodes_hops_info.png)         |
-| Nazadnje slišano | ![Last heard](../../assets/screenshots/nodes_last_heard.png)  |
-| Razdalja         | ![Distance](../../assets/screenshots/nodes_distance_info.png) |
+Trak ponuja dve dejanji:
 
-### Hardware support status
+- **Ohrani** trak zapre in pusti vsa vozlišča na mestu. Aplikacija si izbiro zapomni za vsako od teh vozlišč, zato se trak vrne samo za vozlišča, ki jih niste ohranili. Ohranjeno vozlišče, ki ga vaše vozlišče spet sliši, se pozabi in se ob poznejši spremembi nastavitev znova šteje.
+- **Odstrani** zahteva potrditev, nato izbriše vsa vozlišča, ki jih trak šteje.
 
-When a node's hardware is recognized, the detail view names the device and marks its support status, taken from the MT_SW device registry rather than the app:
+**Odstrani** je množično brisanje in ni razveljavitve, zato uporabite **Ohrani**, če pričakujete, da se boste vrnili k starim nastavitvam. Odstranjena vozlišča se ponovno pojavijo, če jih vaše vozlišče spet sliši.
 
-| Mark                                 | Meaning                                                                                                                                         |
-| ------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| Rosette (green)   | **Supported** — hardware the MT_SW project actively supports                                                                               |
-| Wrench (sky blue) | **Independent maker hardware** — built and tested by an independent maker, shown as its own rung whether or not the project has promoted it yet |
-| Unverified (red)  | **Supported by the community** — hardware the project does not actively support, including legacy boards                                 |
+Filter **Skrij neslišana vozlišča** opravi isto skrivanje, vendar ničesar ne izbriše.
 
-The label always accompanies the mark, so the status is never conveyed by color alone.
+### Možnosti razvrščanja
 
-### 3D device model
+| Razvrsti | Opis |
+|------|-------------|
+| **Nazadnje slišano** | Najprej vozlišča, slišana nazadnje |
+| **A–Z** | Razvrščeno po dolgem imenu vozlišča |
+| **Razdalja** | Najprej najbližja vozlišča (zahteva deljenje položaja) |
+| **Skoki** | Najprej najmanj skokov preko releja |
+| **Kanal** | Združeno po indeksu kanala |
+| **prek MQTT** | Združeno po MQTT in po tem, ali je vozlišče slišano neposredno |
+| **prek priljubljenih** (privzeto) | Najprej priljubljena vozlišča, nato ostala |
 
-When the Meshtastic web flasher has a 3D model of the node's hardware, the device picture on the detail screen carries a 3D badge. Tap it to open the model full screen, where a drag turns it. On Google Play builds, **View in your space** places the model on a real surface at real size through ARCore, and on Android 10 and later the shutter button saves the view to Pictures/MT_SW. FOSS and desktop builds show the model without the AR view.
+## Vozlišča po skokih
 
-The banana button (**Banana for scale**) stands a real-size banana beside the device, in the model viewer and in the AR view. The banana is 185 mm (7.3 in) tall, so it shows how big the device is. It is off each time you open the model.
+Tapnite ikono histograma skokov v zgornji vrstici seznama vozlišč, da odprete **Vozlišča po skokih**, stolpčni grafikon, koliko vozlišč je na vsaki razdalji skokov (0 = neposredno, 1 = en rele stran itd.). Grafikon filtrirajte po časovnem oknu zadnjega sprejema — **Vse**, **1 ura**, **8 ur** ali **24 ur** — da primerjate zadnjo uro z daljšim obdobjem in ocenite, kako zaposlena in razpršena je vaša lokalna mesh mreža.
 
-On an Android XR headset, the Google Play build's **View in your space** stands the model in the room beside the app, at real size. The banana comes with it when it is on. Pinch and drag the model to move it.
+## Podrobnosti vozlišča
 
-On Android, the model of the node you are connected to shows that node's live screen on its display, in the model viewer, in the AR view and on an Android XR headset. It is the same picture as the [Mirror](debug-logs#mirror) tab, so it needs the same firmware.
+Tapnite vozlišče, da odprete podroben pogled s podrobnostmi. Za vse podatke o meritvah in telemetriji glejte [Meritve vozlišča](node-metrics).
 
-### Device links ("I want one")
+Kakovost signala se oceni glede na vašo modemsko prednastavitev. Isti SNR je lahko dober pri prednastavitvi za velik doseg in slab pri hitrejši. Barve SNR pri sledenju poti in podatkih o sosedih prav tako uporabljajo to prednastavitev. Besedilo RSSI ima svoje barvne stopnje moči; vpliva na oceno kakovosti samo, kadar je na voljo tudi odčitek ravni šuma.
 
-When a node's hardware is recognized, the detail view shows a collapsible **"I want one"** section linking to places to buy or learn more about that device: the vendor's product page, product variants, and regional marketplace listings (such as AliExpress, Amazon, and supported retailers), filtered to your country. Each link opens through the `msh.to` redirect service. Devices with no matching links don't show the section.
+Kartica Podrobnosti vsebuje kratko ime vozlišča, vlogo, sporočilo stanja, ID-je, čas zadnjega sprejema, oddaljenost v skokih, čas delovanja, SNR in RSSI, prenosni način, prek katerega je bilo nazadnje slišano, stanje **Varnost** in njegov javni ključ:
 
-A full, browsable directory of every link is also available at **Settings → Device Links**. The item is hidden while you have Settings open for a remote node.
+![Razdelek s podrobnostmi vozlišča](../../assets/screenshots/nodes_detail_section.png)
 
-Some of these are affiliate links. Both places say so above the links: product links may be affiliate links, and purchases may earn Meshtastic a commission.
+Vrstične oznake stanja prikazujejo ključne meritve na prvi pogled:
 
-### Remote shell
+| Oznaka | Posnetek zaslona |
+|-----------|------------|
+| Kakovost signala | ![Signal](../../assets/screenshots/nodes_signal_info.png) |
+| Stopnja baterije | ![Baterija](../../assets/screenshots/nodes_battery_info.png) |
+| Število skokov | ![Skoki](../../assets/screenshots/nodes_hops_info.png) |
+| Nazadnje slišano | ![Nazadnje slišano](../../assets/screenshots/nodes_last_heard.png) |
+| Razdalja | ![Razdalja](../../assets/screenshots/nodes_distance_info.png) |
 
-**Open terminal**, in the node's **Administration** card, opens a shell on a Linux node running `meshtasticd` 2.8.2 or later, carried over the mesh. The node accepts it only from a node whose public key is in its **Security → Admin key** list, the same list remote administration uses. The shell is off unless the node's operator turns it on, with `DMShell: true` under `Security` in its `config.yaml`. The app starts that admin session first if there isn't one, and the card's title shows whether it is active. The row can appear on any `meshtasticd` node before the app knows its firmware version; an older node refuses the shell when it opens. The terminal takes the whole window. If the node never answers, the screen says so after a minute; a node with the shell off answers nothing.
+### Stanje podpore strojni opremi
 
-The mesh carries a few hundred bytes a second, and the terminal is built around that:
+Ko je strojna oprema vozlišča prepoznana, pogled s podrobnostmi imenuje napravo in označi njeno stanje podpore, vzeto iz registra naprav izvirnega projekta, ne iz aplikacije:
 
-- Once the node has echoed the first character of a line, what you type appears **underlined** at the cursor until the node echoes it back. At a prompt that doesn't echo, such as a password, nothing you type is shown; in line mode the command box masks its text and keeps it out of history.
-- The subtitle shows the measured round trip. When the node stops answering, a line at the top of the terminal says how long ago it was last heard.
-- The two rows of extra keys give **ESC**, **TAB**, arrows, **HOME**, **END**, **PGUP** and **PGDN**. **CTRL** and **ALT** are sticky: tap once to apply to the next key, twice to lock, a third time to release. **CTRL** then **c** interrupts a running command. A hardware keyboard's Ctrl and Alt work as usual.
-- **Line mode**, in the **⋮** menu, gives you a command box: each command goes out in one transmission, **↑** and **↓** recall earlier commands without asking the node, and chips offer common commands for a `meshtasticd` host. It is the cheapest way to use the shell on a busy mesh.
-- The **⋮** menu also pastes from the clipboard and changes the text size.
+| Oznaka | Pomen |
+| --- | --- |
+| Rozeta (zelena) | **Podprto** — strojna oprema, ki jo izvirni projekt aktivno podpira |
+| Ključ (nebesno modra) | **Neodvisna strojna oprema izdelovalca** — zgrajena in preizkušena s strani neodvisnega izdelovalca, prikazana kot ločena stopnja, ne glede na to, ali jo je projekt že povzdignil |
+| Nepreverjeno (rdeče) | **Podpira skupnost** — strojna oprema, ki je projekt aktivno ne podpira, vključno s starimi ploščami |
 
-Color, progress lines and `clear` display as they would in a desktop terminal. Full-screen programs such as `vi` or `top` redraw the whole screen for each key, which the mesh cannot carry, so the terminal shows a notice instead.
+Oznaka vedno spremlja značko, zato stanje ni podano samo z barvo.
 
-## When no nodes appear
+### 3D model naprave
 
-The list stays empty until your node hears another node.
+Kadar ima spletni flasher Meshtastic 3D model strojne opreme vozlišča, ima slika naprave na zaslonu s podrobnostmi značko 3D. Tapnite jo, da model odprete čez cel zaslon, kjer ga zavrtite z vlečenjem. Pri Google Play različicah **Oglej si v svojem prostoru** postavi model na pravo površino v pravi velikosti prek ARCore, na Androidu 10 in novejšem pa gumb za zajem shrani pogled v Slike/MT_SW. Različice FOSS in za namizje prikažejo model brez pogleda AR.
 
-- **No device connected** — the app isn't connected to a node. See [Connections](connections).
-- **Searching for nodes** — the node is connected and listening, but nothing has arrived yet. Check that its region and modem preset match the mesh around you, and leave **Include unknown** on so a node that hasn't yet sent its name still appears. See [Settings — Radio & User](settings-radio-user).
-- A node you expect is missing — check the filter toggles. **Only show direct nodes**, **Exclude MQTT**, and **Exclude infrastructure** each hide a whole category of node.
+Gumb z banano (**Banana za primerjavo**) postavi banano v pravi velikosti ob napravo, v pregledovalniku modelov in v pogledu AR. Banana je visoka 185 mm (7,3 palca), zato pokaže, kako velika je naprava. Ob vsakem odprtju modela je izklopljena.
 
-## Related Topics
+### Povezave do naprave („Želim jo“)
 
-- [Node Metrics](node-metrics) — detailed telemetry dashboards for each node
-- [Messages & Channels](messages-and-channels) — send a direct message to a node
-- [Map & Waypoints](map-and-waypoints) — view node positions geographically
-- [Local Mesh Discovery](discovery) — traceroute and neighbor info for topology exploration
-- [Signal Meter](signal-meter) — understand what the signal bars mean
+Kadar je strojna oprema vozlišča prepoznana, pogled s podrobnostmi prikaže zložljiv razdelek **„Želim jo“**, ki vodi na mesta, kjer lahko napravo kupite ali o njej preberete več: stran izdelka pri proizvajalcu, različice izdelka in regionalne tržnice (na primer AliExpress, Amazon in podprti trgovci), filtrirane glede na vašo državo. Vsaka povezava se odpre prek preusmeritvene storitve `msh.to`. Naprave brez ustreznih povezav tega razdelka nimajo.
+
+Popoln, pregleden imenik vseh povezav je na voljo na **Nastavitve → Povezave naprav**. Element je skrit, medtem ko imate odprte nastavitve za oddaljeno vozlišče.
+
+Nekatere od teh so partnerske povezave. Obe mesti to povesta nad povezavami: povezave do izdelkov so lahko partnerske, nakupi pa lahko Meshtasticu prinesejo provizijo.
+
+### Oddaljena lupina
+
+**Odpri terminal** v kartici **Administracija** vozlišča odpre lupino na Linux vozlišču, ki poganja `meshtasticd` 2.8.2 ali novejši, prenesno prek mesh mreže. Vozlišče jo sprejme samo od vozlišča, čigar javni ključ je na njegovem seznamu **Varnost → Administratorski ključ**, to je isti seznam, ki ga uporablja oddaljena administracija. Lupina je izklopljena, dokler je upravljavec vozlišča ne vklopi z `DMShell: true` pod `Security` v njegovi datoteki `config.yaml`. Aplikacija najprej zažene to skrbniško sejo, če ta ne obstaja, naslov kartice pa pove, ali je aktivna. Vrstica se lahko prikaže na katerem koli vozlišču `meshtasticd`, preden aplikacija pozna njegovo različico firmwarea; starejše vozlišče ob odprtju lupino zavrne. Terminal zavzame celotno okno. Če vozlišče nikoli ne odgovori, zaslon to po minuti pove; vozlišče z izklopljeno lupino ne odgovori nikoli.
+
+Mesh prenese nekaj sto bajtov na sekundo, terminal pa je zasnovan na tem:
+
+- Ko vozlišče odmeva prvi znak vrstice, je to, kar tipkate, **podčrtano** pri kazalcu, dokler vozlišče tega ne odmeva nazaj. Pri pozivu, ki ne odmeva, na primer pri geslu, se nič od tega, kar tipkate, ne prikaže; v načinu vrstice okno z ukazom skrije besedilo in ga ne shrani v zgodovino.
+- Podnaslov prikaže izmerjen krožni čas. Ko vozlišče neha odgovarjati, vrstica na vrhu terminala pove, koliko je minilo od zadnjega sprejema.
+- Dve vrstici dodatnih tipk ponujata **ESC**, **TAB**, puščice, **HOME**, **END**, **PGUP** in **PGDN**. **CTRL** in **ALT** sta lepljiva: tapnite enkrat, da veljata za naslednjo tipko, dvakrat, da ostaneta zaklenjena, in tretjič, da se sprostita. **CTRL** nato **c** prekine tekoči ukaz. Ctrl in Alt na fizični tipkovnici delujeta kot ponavadi.
+- **Način vrstice** v meniju **⋮** vam da okno z ukazom: vsak ukaz odide v enem prenosu, puščici **↑** in **↓** priklicata prejšnje ukaze, ne da bi vprašali vozlišče, žetoni pa ponudijo pogoste ukaze za gostitelja `meshtasticd`. Je najcenejši način uporabe lupine na zasedeni mesh mreži.
+- Meni **⋮** tudi prilepi iz odložišča in spremeni velikost besedila.
+
+Barve, napredek vrstic in `clear` se prikažejo enako kot v namiznem terminalu. Celozaslonski programi, kot sta `vi` ali `top`, ob vsaki tipki prerisujejo ves zaslon, kar mesh ne zmore prenesti, zato terminal namesto tega prikaže obvestilo.
+
+## Ko se ne prikaže nobeno vozlišče
+
+Seznam ostane prazen, dokler vaše vozlišče ne sliši drugega vozlišča.
+
+- **Ni povezane naprave** — aplikacija ni povezana z nobenim vozliščem. Glejte [Povezave](connections).
+- **Iskanje vozlišč** — vozlišče je povezano in posluša, vendar še ni nič prispelo. Preverite, ali se njegova regija in modemska prednastavitev ujemata z mesh mrežo okoli vas, in pustite **Vključi neznana** vklopljeno, da se vozlišče, ki še ni poslalo svojega imena, vseeno prikaže. Glejte [Nastavitve — Radio in uporabnik](settings-radio-user).
+- Pričakovano vozlišče manjka — preverite stikala filtrov. **Prikaži samo neposredna vozlišča**, **Izključi MQTT** in **Izključi infrastrukturo** vsako skrijejo celotno kategorijo vozlišč.
+
+## Sorodne teme
+
+- [Meritve vozlišča](node-metrics) — podrobne telemetrične nadzorne plošče za vsako vozlišče
+- [Sporočila in kanali](messages-and-channels) — pošljite neposredno sporočilo vozlišču
+- [Zemljevid in točke poti](map-and-waypoints) — prikaz položajev vozlišč na zemljevidu
+- [Odkrivanje lokalne mesh mreže](discovery) — sledenje poti in podatki o sosedih za raziskovanje topologije
+- [Merilnik signala](signal-meter) — razumevanje, kaj pomenijo stolpci signala

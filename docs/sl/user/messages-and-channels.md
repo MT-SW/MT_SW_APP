@@ -1,6 +1,6 @@
 ---
-title: Messages & Channels
-parent: User Guide
+title: Sporočila in kanali
+parent: Uporabniški priročnik
 nav_order: 3
 last_updated: 2026-12-22
 description: Send and receive messages, manage channels, configure encryption, search conversations, and use quick chat, reactions, and message actions.
@@ -11,302 +11,269 @@ aliases:
   - conversations
 ---
 
-# Messages & Channels
+# Sporočila in kanali
 
-MT_SW supports two communication modes: **channel broadcasts** and **direct messages**.
+MT_SW podpira dva načina komunikacije: **oddajanje po kanalih** in **neposredna sporočila**.
 
-## Channels
+## Kanali
 
-Channels are shared communication groups. All nodes configured with the same channel key can read and send messages on that channel.
+Kanali so skupne komunikacijske skupine. Vsa vozlišča, nastavljena z istim ključem kanala, lahko berejo in pošiljajo sporočila v tem kanalu.
 
-### Default Channel
+### Privzeti kanal
 
-Every MT_SW node comes with a default **LongFast** channel. It is encrypted with a well-known default key, so anyone running MT_SW on the same preset can read it.
+Vsako vozlišče mesh ima privzeti kanal **LongFast**. Šifriran je z znanim privzetim ključem, zato ga lahko bere vsak na isti prednastavitvi.
 
-### Channel Security
+### Varnost kanala
 
-Each channel carries a lock icon that shows how well it is protected. Tap the icon to see the same explanation inside the app.
+Vsak kanal ima ikono ključavnice, ki kaže, kako dobro je zaščiten. Tapnite ikono, da v aplikaciji vidite isto razlago.
 
-| Icon                               | What it means                                                                                                                                         |
-| ---------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Green closed lock                  | The channel is securely encrypted, with either a 128-bit or a 256-bit AES key.                                                        |
-| Yellow open lock                   | The channel is not securely encrypted — it uses no key at all, or a well-known one-byte key — and it does not carry precise location. |
-| Red open lock                      | Not securely encrypted, and the channel carries precise location data.                                                                |
-| Red open lock with a warning badge | Not securely encrypted, carrying precise location data, and uplinking that data to the internet over MQTT.                            |
+| Ikona | Kaj pomeni |
+|------|---------------|
+| Zelena zaprta ključavnica | Kanal je varno šifriran, s 128-bitnim ali 256-bitnim ključem AES. |
+| Rumena odprta ključavnica | Kanal ni varno šifriran — nima nobenega ključa ali uporablja znan enobajtni ključ — in ne prenaša natančnega položaja. |
+| Rdeča odprta ključavnica | Ni varno šifriran, kanal pa prenaša natančne podatke o položaju. |
+| Rdeča odprta ključavnica z opozorilno značko | Ni varno šifriran, prenaša natančne podatke o položaju in te podatke po MQTT pošilja v internet. |
 
-Key length alone does not change the icon: a 128-bit key and a 256-bit key both show the green lock.
+Sama dolžina ključa ne spremeni ikone: 128-bitni in 256-bitni ključ prikazujeta enako zeleno ključavnico.
 
-> 🔒 **Security:** Always configure a unique PSK for private communications. The default channel is intentionally open so new users can discover the mesh — but you should create a separate encrypted channel for anything sensitive.
+> 🔒 **Varnost:** Za zasebno komunikacijo vedno nastavite edinstven PSK. Privzeti kanal je namenoma odprt, da se novi uporabniki lahko seznanijo z mrežo — za vse občutljivo pa ustvarite ločen šifriran kanal.
 
-### Adding a Channel
+### Dodajanje kanala
 
-1. Connect to your node. The **Channels** row stays grayed out until the app has a connection — see [Connections](connections).
-2. Go to **Settings**, then tap **Channels** under **Configuration**.
-3. Tap the **+** button to add a channel. The editor opens on the new entry.
-4. Set the channel name and the **PSK**, and choose whether the channel uses MQTT uplink and downlink. Naming a new channel generates a fresh 256-bit key for you; the refresh icon beside **PSK** generates another one.
-5. Tap **Save** to close the editor. The change is still only on your phone.
-6. Tap **Send** at the bottom of the channel list to write the changes to the node. **Cancel**, or leaving the screen without tapping **Send**, throws them away.
-7. Optional: share the channels with the people who need access — see [Sharing and importing channels](#sharing-and-importing-channels).
+1. Povežite se z vozliščem. Vrstica **Kanali** ostane zatemnjena, dokler aplikacija nima povezave — glejte [Povezave](connections).
+2. Pojdite v **Nastavitve**, nato tapnite **Kanali** pod **Konfiguracija**.
+3. Tapnite gumb **+**, da dodate kanal. Urejevalnik se odpre na novem vnosu.
+4. Nastavite ime kanala in **PSK** ter izberite, ali kanal uporablja uplink in downlink MQTT. Ko poimenujete nov kanal, aplikacija zanj ustvari nov 256-bitni ključ; ikona za osvežitev poleg **PSK** ustvari novega.
+5. Tapnite **Shrani**, da zaprete urejevalnik. Sprememba je še vedno samo v vašem telefonu.
+6. Tapnite **Pošlji** na dnu seznama kanalov, da spremembe zapišete v vozlišče. **Prekliči** ali zapustitev zaslona brez tapa na **Pošlji** jih zavrže.
+7. Po želji delite kanale z ljudmi, ki potrebujejo dostop — glejte [Deljenje in uvoz kanalov](#sharing-and-importing-channels).
 
-Tapping an existing channel opens the same editor, where you can change the name, the PSK, MQTT uplink and downlink, and position precision. On a channel that is not securely encrypted, **Precise location** is disabled and the precision slider stops at 15 bits. On firmware 2.7.13 or newer the editor also has **Mute on radio**, for your own node and over remote admin. It silences the channel's buzzer, LED and screen alerts on the radio, and its notifications in every app connected to it, except a critical alert or a message that mentions you. A message with a bell character still sets off the radio's bell alerts, if those are on. On the **Messages** tab such a channel shows the mute icon, and its **Mute notifications** dialog says it is muted on the radio. A shared channel code never carries a mute, and an import keeps the mutes the app last read from your node. Every edit on this screen — adding, editing, deleting, or dragging a channel into a new order — waits on **Send** the same way.
+Tap na obstoječi kanal odpre isti urejevalnik, kjer lahko spremenite ime, PSK, uplink in downlink MQTT ter natančnost položaja. Pri kanalu, ki ni varno šifriran, je **Natančna lokacija** onemogočena, drsnik natančnosti pa se ustavi pri 15 bitih. Pri programski opremi 2.7.13 ali novejši urejevalnik ima tudi **Utišaj na radiu** za vaše vozlišče in prek oddaljenega skrbništva. Utiša zvočne, LED in zaslonske opozorila kanala na radiu ter njegova obvestila v vseh aplikacijah, povezanih z njim, razen kritičnega opozorila ali sporočila, ki vas omenja. Sporočilo z znakom zvonca še vedno sproži opozorila zvonca na radiu, če so ta vklopljena. Na zavihku **Sporočila** tak kanal prikazuje ikono utišanja, njegovo pogovorno okno **Utišaj obvestila** pa pove, da je na radiu utišan. Skupna koda kanala utišanja nikoli ne prenese, uvoz pa ohrani utišanja, ki jih je aplikacija nazadnje prebrala z vašega vozlišča. Vsaka sprememba na tem zaslonu — dodajanje, urejanje, brisanje ali vlečenje kanala v nov vrstni red — na enak način čaka na **Pošlji**.
 
-### Sharing and importing channels
+### Deljenje in uvoz kanalov
 
-On the **Channels** screen, tap **Share Channels** to show a QR code and a link for the channels on your node. On Android, sharing the link attaches the QR code as an image too. On desktop, **Save QR code** saves the code as a PNG, as it does in a browser that can't share text. Choose what the code does on the other person's node before you hand it out:
+Na zaslonu **Kanali** tapnite **Deli kanale**, da prikažete QR kodo in povezavo za kanale na vašem vozlišču. Na Androidu deljenje povezave priloži tudi QR kodo kot sliko. Na namizju **Shrani QR kodo** shrani kodo kot PNG, tako kot v brskalniku, ki ne more deliti besedila. Preden jo oddate, izberite, kaj naj koda naredi na vozlišču druge osebe:
 
-- **Replace** overwrites every channel on their node with yours and applies your LoRa settings.
-- **Add** keeps their channels and LoRa settings and appends yours.
+- **Zamenjaj** prepiše vse kanale na njihovem vozlišču z vašimi in uporabi vaše nastavitve LoRa.
+- **Dodaj** ohrani njihove kanale in nastavitve LoRa ter dodane vaše.
 
-On an Android phone with Bluetooth, **Print label** in that dialog prints the code as a channel label on a Niimbot D110 or B1 label printer, the same way a [contact prints as a name tag](nodes#printing-a-name-tag). The label names the first channel, its region and preset, and says whether scanning it adds channels or replaces them. A set of channels whose QR code would be too dense to scan from the label is not printed; share fewer channels to print one.
+Na telefonu Android z Bluetooth **Natisni nalepko** v tem pogovornem oknu natisne kodo kot nalepko kanala na tiskalniku nalepk Niimbot D110 ali B1, enako kot se [stik natisne kot ime značke](nodes#printing-a-name-tag). Nalepka navaja prvi kanal, njegovo regijo in prednastavitev ter pove, ali skeniranje doda kanale ali jih zamenja. Niz kanalov, katerega QR koda je za branje z nalepke pregosta, se ne natisne; za tisk delite manj kanalov.
 
-To take in someone else's channels, use the import button on the same screen: **Scan Shared Channels QR Code**, **Input Shared Channels URL**, or, on a phone with NFC, **Scan Shared Channels NFC**. The **Import channels** dialog lists the incoming channels. A code made with **Replace** opens with **Replace** selected, a code made with **Add** offers only **Add**, and the **Replace** and **Add** control only picks the mode: nothing changes on your node until you tap **Replace channels** or **Add channels**. A channel that forwards messages to or from MQTT, or shares your location, says so on its row.
+Za sprejem tujih kanalov uporabite gumb za uvoz na istem zaslonu: **Skeniraj QR kodo deljenih kanalov**, **Vnesi URL deljenih kanalov** ali, na telefonu z NFC, **Skeniraj deljene kanale NFC**. Pogovorno okno **Uvozi kanale** našteje prihajajoče kanale. Koda, narejena z **Zamenjaj**, se odpre z izbranim **Zamenjaj**, koda, narejena z **Dodaj**, pa ponudi samo **Dodaj**. Kontrola **Zamenjaj** in **Dodaj** samo izbere način: na vašem vozlišču se nič ne spremeni, dokler ne tapnete **Zamenjaj kanale** ali **Dodaj kanale**. Kanal, ki posreduje sporočila v MQTT ali iz njega ali deli vašo lokacijo, to pove v svoji vrstici.
 
-- **Replace** removes the channels on your node, then lists every LoRa setting that will change. Changes to sending and receiving, such as turning transmit off, come first in their own group.
-- **Add** keeps your node's channels and LoRa settings, lets you select the incoming channels you want, and shows how many channel slots are in use. If the selection doesn't fit, a line says how many new channels to uncheck. Only when your node is full can you uncheck a channel already on it to make room, and a red line then says how many of your channels will be removed. An incoming channel with the same name as one of yours but a different key is marked on its row.
+- **Zamenjaj** odstrani kanale na vašem vozlišču, nato našteje vsako nastavitev LoRa, ki se bo spremenila. Spremembe pošiljanja in sprejemanja, na primer izklop oddajanja, so najprej v svoji skupini.
+- **Dodaj** ohrani kanale in nastavitve LoRa vašega vozlišča, omogoča izbiro prihajajočih kanalov, ki jih želite, in prikaže, koliko kanalnih mest je zasedenih. Če izbor ne gre v prostor, vrstica pove, koliko novih kanalov je treba odkljukati. Samo kadar je vaše vozlišče polno, lahko odkljukate kanal, ki je že na njem, da naredite prostor; rdeča vrstica nato pove, koliko vaših kanalov bo odstranjenih. Prihajajoči kanal z istim imenom kot eden od vaših, a z drugačnim ključem, je označen v svoji vrstici.
 
-The title and the **Cancel** and confirm buttons stay in view while the list scrolls. If the import fails, for example because the node disconnected, a message says so with a **Retry** button. Until the app has read your node's channels, the dialog says so and neither confirm button can be tapped.
+Naslov ter gumba **Prekliči** in potrditve ostanejo vidni, medtem ko se seznam pomika. Če uvoz ne uspe, na primer zato, ker se je vozlišče odklopilo, sporočilo to pove in ponudi gumb **Poskusi znova**. Dokler aplikacija ne prebere kanalov vašega vozlišča, pogovorno okno to pove in nobenega potrditvenega gumba ni mogoče tapniti.
 
-A channel link shared into MT_SW from another app, on its own, opens the same **Import channels** dialog. Any other shared text opens as a message to send.
+Povezava do kanala, deljena v MT_SW iz druge aplikacije, sama po sebi odpre isto pogovorno okno **Uvozi kanale**. Vsako drugo deljeno besedilo se odpre kot sporočilo za pošiljanje.
 
-### Archived Channels
+### Arhivirani kanali
 
-A conversation belongs to the channel it was held on, not to the slot that channel occupied. When a channel leaves your node — you scan a different channel QR, replace a channel's key, or switch the modem preset — its conversation is **archived** rather than deleted or merged into whatever takes the slot.
+Pogovor pripada kanalu, na katerem je potekal, ne mestu, ki ga je ta kanal zasedal. Ko kanal zapusti vaše vozlišče — skenirate drugo QR kodo kanala, zamenjate ključ kanala ali spremenite prednastavitev modema —, se njegov pogovor **arhivira**, ne izbriše in ne združi s tem, kar zasede to mesto.
 
-An archived conversation:
+Arhiviran pogovor:
 
-- stays in the **Channels** list under the name the channel had, below the channels on your node, marked with a history icon;
-- keeps its full message history, searchable as usual;
-- is read-only — you cannot send, reply, or react, because the channel is no longer on the node to send on, and it is not offered as a share target;
-- comes back automatically if you re-add that exact channel, taking its messages back to the live slot.
+- ostane na seznamu **Kanali** pod imenom, ki ga je kanal imel, pod kanali na vašem vozlišču, označen z ikono zgodovine;
+- ohrani celotno zgodovino sporočil, po kateri je mogoče iskati kot običajno;
+- je samo za branje — ne morete poslati, odgovoriti ali se odzvati, ker kanal ni več na vozlišču, da bi po njem pošiljali, in ni ponujen kot cilj za deljenje;
+- se samodejno vrne, če znova dodate prav ta kanal, pri čemer njegova sporočila vrnete v živi mesto.
 
-Changing the modem preset archives the channel too: the preset is part of a default channel's identity, so **LongFast** and **MediumFast** are different channels even though neither the name nor the key changed. Changing only the region does not archive anything.
+Sprememba prednastavitve modema prav tako arhivira kanal: prednastavitev je del identitete privzetega kanala, zato sta **LongFast** in **MediumFast** različna kanala, čeprav se ime in ključ nista spremenila. Sama sprememba regije ničesar ne arhivira.
 
-To remove an archived conversation for good, swipe it left in the conversation list, or touch & hold it and delete it from the action bar.
+Za trajno odstranitev arhiviranega pogovora ga potegnite v levo na seznamu pogovorov ali pridržite dotik in ga izbrišite iz vrstice dejanj.
 
-## Direct Messages
+## Neposredna sporočila
 
-Direct messages (DMs) go to one specific node. When both nodes hold each other's public keys, your node encrypts the message to the other node's public key, so no one else on the mesh can read it — not even nodes that share your channel. A licensed (Ham) node never encrypts: its direct messages go out unencrypted, readable by anyone in range, and only a licensed node accepts them.
+Neposredna sporočila (DM) gredo enemu določenemu vozlišču. Ko imata obe vozlišči javne ključe drug drugega, vaše vozlišče sporočilo šifrira z javnim ključem drugega vozlišča, zato ga nihče drug v mreži ne more brati — niti vozlišča, ki delijo vaš kanal. Licencirano (ham) vozlišče nikoli ne šifrira: njegova neposredna sporočila gredo nešifrirana, bere jih lahko vsakdo v dosegu, sprejme pa jih samo licencirano vozlišče.
 
-Unless your node is licensed, it must already hold the other node's public key before it can send a DM. Keys travel inside node info, which nodes broadcast periodically, so the key usually arrives on its own once you have heard from that node. Until it does, a node that has its own key pair — the default — refuses the send rather than falling back to channel encryption, and the message shows **Recipient key unavailable**.
+Če vaše vozlišče ni licencirano, mora najprej imeti javni ključ drugega vozlišča, preden lahko pošlje neposredno sporočilo. Ključi potujejo znotraj informacij o vozlišču, ki jih vozlišča občasno oddajajo, zato ključ ponavadi pride sam, ko ste nekaj slišali od tistega vozlišča. Dokler ne pride, vozlišče, ki ima svoj par ključev — privzeto —, pošiljanje zavrne, namesto da bi se vrnilo na šifriranje kanala, sporočilo pa kaže **Ključ prejemnika ni na voljo**.
 
-A public-key conversation carries an encryption icon in its top bar. A green closed lock means the direct message is protected by public-key encryption; a red crossed-out key means the node's public key changed and no longer matches the one your node stored. Tap the icon for the details. This icon describes the conversation's encryption, so it keeps the locks at every firmware version rather than showing the signed or verified badges from the node list. A reply that arrives encrypted with a channel key instead of public-key encryption stays in the same conversation and carries a yellow open lock beside its signal details; anyone with that channel key can read it. Long-press the message for the details.
+Pogovor z javnim ključem ima v zgornji vrstici ikono šifriranja. Zelena zaprta ključavnica pomeni, da je neposredno sporočilo zaščiteno z javnim šifriranjem; rdeč prečrtan ključ pomeni, da se je javni ključ vozlišča spremenil in ne ustreza več tistemu, ki ga je vaše vozlišče shranilo. Tapnite ikono za podrobnosti. Ta ikona opisuje šifriranje pogovora, zato ohrani ključavnice pri vsaki različici programske opreme in ne prikazuje značk podpisano ali preverjeno s seznama vozlišč. Odgovor, ki prispe šifriran s ključem kanala namesto z javnim šifriranjem, ostane v istem pogovoru in ima ob podatkih o signalu rumeno odprto ključavnico; kdor ima ključ kanala, ga lahko bere. Pridržite sporočilo za podrobnosti.
 
-### Sending a Direct Message
+### Pošiljanje neposrednega sporočila
 
-1. Open the **Messages** tab and select a conversation, or touch & hold a node in the node list and choose **Message**.
-2. Type your message and tap **Send**.
+1. Odprite zavihek **Sporočila** in izberite pogovor ali pridržite dotik vozlišča na seznamu vozlišč ter izberite **Sporočilo**.
+2. Napišite sporočilo in tapnite **Pošlji**.
 
-On a hardware keyboard, Enter sends the message and Shift+Enter starts a new line. The on-screen keyboard's Enter key always starts a new line.
+Na fizični tipkovnici Enter pošlje sporočilo, Shift+Enter pa začne novo vrstico. Tipka Enter na zaslonski tipkovnici vedno začne novo vrstico.
 
-### Managing the Conversation List
+### Upravljanje seznama pogovorov
 
-The **Messages** tab lists your conversations. Each row shows what you need at a glance, and you
-can act on it directly:
+Zavihek **Sporočila** navaja vaše pogovore. Vsaka vrstica pokaže, kar potrebujete na prvi pogled, in lahko nanjo takoj ukrepate:
 
-- **Unsent drafts survive.** Type into a conversation and leave without sending, and the text is
-  still there when you come back. The row shows it as `Draft: …` in place of the last message —
-  an unsent draft is the thing the row is waiting on _you_ for.
-- **Unread badge.** A count sits on the row until you open the conversation.
-- **Swipe right to mute** (swipe again to unmute) and **swipe left to delete**. A swipe mutes
-  until you unmute. Deleting asks first; muting shows a snackbar with **Undo**. These mutes are
-  the phone's own; a channel muted on the radio stays muted until you turn off **Mute on radio** in
-  the [channel editor](#adding-a-channel).
-- **Touch & hold to select** one or more conversations, then use the action bar to **Pin**,
-  **Mark unread**, mute or delete them together. The action bar's mute opens **Mute notifications**,
-  where you choose **8 hours**, **1 week**, or **Always**, or **Unmute**. When every selected conversation is already
-  pinned, **Pin** becomes **Unpin**. Pinned conversations carry a pin marker and rise to the top
-  of **their own section**.
-- **The list is split into Channels and Direct Messages**, each with a collapsible header and each
-  sorted independently — so a pinned direct message rises within its own section, not above the
-  Channels one.
+- **Neposlani osnutki ostanejo.** Vpišite v pogovor in odidite brez pošiljanja, besedilo bo še tam, ko se vrnete. Vrstica ga prikaže kot `Draft: …` namesto zadnjega sporočila — neposlani osnutek je tisto, na kar vrstica čaka *vas*.
+- **Značka neprebranih.** Število sedi na vrstici, dokler ne odprete pogovora.
+- **Povlecite v desno za utišanje** (ponovno povlecite za vklop obvestil) in **povlecite v levo za brisanje**. Potezo utišanja velja, dokler ga ne prekličete. Brisanje najprej vpraša; utišanje prikaže vrstico **Razveljavi**. Ta utišanja so telefonova; kanal, utišan na radiu, ostane utišan, dokler ne izklopite **Utišaj na radiu** v [urejevalniku kanalov](#adding-a-channel).
+- **Pridržite dotik za izbiro** enega ali več pogovorov, nato z vrstico dejanj **Pripni**, **Označi kot neprebrano**, utišajte ali izbrišite skupaj. Gumb za utišanje v vrstici dejanj odpre **Utišaj obvestila**, kjer izberete **8 ur**, **1 teden** ali **Vedno**, ali **Vklopi obvestila**. Ko so vsi izbrani pogovori že pripeti, se **Pripni** spremeni v **Odpni**. Pripeti pogovori imajo oznako pripetja in se dvignejo na vrh **svojega** razdelka.
+- **Ikona (i) na vrhu seznama** odpre kratek vodič: kaj naredijo tap, pridržanje dotika in poteza, kako utišati in kaj pomenijo oznake dostave.
+- **Dolžine utišanja so povsod enake:** 1 ura, 24 ur, 2 dni, 1 teden, 2 tedna, 1 mesec ali vedno (zasebni klepeti, kanali in naprava v kanalu). Starejša utišanja za 8 ur delujejo, dokler ne potečejo. Utišana sporočila se še vedno shranijo; izključeni so samo obvestila in zvok.
+- **Seznam je razdeljen na Kanale in Neposredna sporočila**, vsak z zložljivo glavo in vsak urejen neodvisno — tako se pripeto neposredno sporočilo dvigne znotraj svojega razdelka, ne nad kanali.
 
-### Conversation Bubbles
+### Mehurčki pogovorov
 
-On Android 11 and later, a message notification can be opened as a floating **bubble** that
-stays on top of whatever else you are doing. Tap the bubble icon on the notification to promote
-a conversation; Android remembers the choice per conversation, and the system Bubbles settings
-control whether they are offered at all.
+Na Androidu 11 in novejšem se obvestilo o sporočilu lahko odpre kot lebdeči **mehurček**, ki ostane nad vsem, kar počnete. Tapnite ikono mehurčka na obvestilu, da pogovor povzdignete; Android si izbiro zapomni za vsak pogovor, sistemske nastavitve mehurčkov pa določajo, ali so sploh ponujeni.
 
-### Message States
+### Stanja sporočila
 
-A status label appears under **your own** outgoing messages only (incoming messages from others show no status label):
+Oznaka stanja se prikaže pod **vašimi lastnimi** odhodnimi sporočili samo (dohodna sporočila drugih ne kažejo oznake stanja):
 
-| State                                                      | Meaning                                                                                                                                                                                                                                  |
-| ---------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Sending... | Queued or already handed to your node, not yet resolved either way. Both stages share this text, but the icon and color change as it progresses — a yellow upload cloud while queued, a blue arrow once your node has it |
-| Delivered to recipient                                     | An acknowledgment came back for a direct message                                                                                                                                                                                         |
-| Delivered to recipient · proven                            | The strongest confirmation. The acknowledgment carried a proof that only the recipient could have produced. Needs firmware 2.8.1 or newer                                |
-| Delivery proof failed                                      | Something acknowledged the message without the key only the recipient holds, so the acknowledgment doesn't show that the recipient received it                                                                                           |
-| Delivered to mesh                                          | For a channel broadcast, the message reached the mesh (broadcasts have no per-recipient ack)                                                                                                                          |
-| Relayed, not confirmed by recipient                        | For a direct message, shown in a warning color — the message was relayed but no acknowledgment has come back yet                                                                                                                         |
-| Routing via SF++ chain…                                    | Being routed/buffered by the Store & Forward Plus Plus chain                                                                                                                                                         |
-| Confirmed on SF++ chain                                    | Confirmed delivered via the SF++ chain                                                                                                                                                                                                   |
-| Napaka                                                     | Delivery failed — tap the status for the specific reason (see [Delivery Errors](#delivery-errors))                                                                                                                    |
+| Stanje | Pomen |
+|-------|---------|
+| Pošilja se... | V čakalni vrsti ali že predano vašemu vozlišču, še ni razrešeno. Obe fazi imata to besedilo, ikona in barva pa se spreminjata — rumeni oblak za nalaganje med čakanjem, modra puščica, ko ga ima vaše vozlišče |
+| Dostavljeno prejemniku | Za neposredno sporočilo je prišla potrditev |
+| Dostavljeno prejemniku · dokazano | Najmočnejša potrditev. Potrditev je nosila dokaz, ki ga je lahko ustvaril samo prejemnik. Potrebuje programsko opremo 2.8.1 ali novejšo |
+| Dokaz dostave ni uspel | Nekaj je potrdilo sporočilo brez ključa, ki ga ima samo prejemnik, zato potrditev ne kaže, da ga je prejemnik prejel |
+| Dostavljeno mreži | Pri oddaji po kanalu je sporočilo prispelo v mrežo (oddaje nimajo potrditve za posameznega prejemnika) |
+| Posredovano, prejemnik ni potrdil | Pri neposrednem sporočilu, prikazano v opozorilni barvi — sporočilo je bilo posredovano, potrditev pa še ni prišla |
+| Usmerjanje prek verige SF++… | Verižni sistem Store & Forward Plus Plus ga usmerja ali začasno hrani |
+| Potrjeno na verigi SF++ | Dostava potrjena prek verige SF++ |
+| Napaka | Dostava ni uspela — tapnite stanje za določen razlog (glejte [Napake dostave](#delivery-errors)) |
 
-Tap the status under any message you sent to open its delivery details. For a failed message, or a direct message marked **Relayed, not confirmed by recipient**, choose **Resend** to send it again. The message keeps its place in the conversation and its status starts over. **Resend** isn't offered for **Channel/key mismatch** or **Message is too large to send**, which a second attempt can't fix, or in an archived conversation.
+Tapnite stanje pod katerim koli sporočilom, ki ste ga poslali, da odprete podrobnosti dostave. Za neuspelo sporočilo ali neposredno sporočilo, označeno z **Posredovano, prejemnik ni potrdil**, izberite **Pošlji znova**, da ga pošljete še enkrat. Sporočilo ohrani svoje mesto v pogovoru, njegovo stanje pa se začne znova. **Pošlji znova** ni ponujeno pri **Neskladje kanala/ključa** ali **Sporočilo je preveliko za pošiljanje**, ki drugega poskusa ne moreta popraviti, in ne v arhiviranem pogovoru.
 
-The same dialog names the relaying node: for a channel message the node that relayed it, and for a direct message the node that relayed the acknowledgment back, such as **Ack relayed by Ridge (0x5A)**. A packet carries only the last byte of the relay's node ID, so the name is the app's best match among the nodes it knows and can be wrong. No line appears when no relay was recorded, when the acknowledgment came straight back from the recipient, or when your node got it over MQTT. An acknowledgment that crossed an MQTT bridge and then reached your node over LoRa names its last LoRa relay, if your node runs firmware 2.7.5 or later.
+Isto pogovorno okno navede posredniško vozlišče: pri kanalskem sporočilu vozlišče, ki ga je posredovalo, pri neposrednem sporočilu pa vozlišče, ki je potrditev posredovalo nazaj, na primer **Potrditev posredoval Ridge (0x5A)**. Paket nosi samo zadnji bajt ID-ja vozlišča posrednika, zato je ime najboljši zadetek aplikacije med vozlišči, ki jih pozna, in je lahko napačno. Vrstice ni, kadar posrednik ni bil zabeležen, kadar je potrditev prišla naravnost od prejemnika ali kadar je vaše vozlišče dobilo sporočilo prek MQTT. Potrditev, ki je prečkala most MQTT in nato prek LoRa dosegla vaše vozlišče, navede svoj zadnji posrednik LoRa, če vaše vozlišče uporablja programsko opremo 2.7.5 ali novejšo.
 
-### Delivery Errors
+### Napake dostave
 
-When a message fails to deliver, the error indicator shows what went wrong:
+Ko sporočilo ni dostavljeno, indikator napake pokaže, kaj je šlo narobe:
 
-| Napaka                           | Meaning                                                                                                                                                                                                                                                                                                                                   | What to Do                                                                                                                            |
-| -------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| Brez poti                        | No path exists to the destination node                                                                                                                                                                                                                                                                                                    | The recipient may be offline or out of mesh range. Try later or move closer.                          |
-| No radio interface               | No radio interface available to send                                                                                                                                                                                                                                                                                                      | Check that your node is connected and available.                                                                      |
-| Failed to deliver to mesh        | Retries exhausted. The same label covers three underlying causes — a relay refusing (NAK), a plain timeout, and running out of retransmits. A message a relay already acknowledged keeps **Delivered to mesh** or **Relayed, not confirmed by recipient** when its retransmits run out | Move closer, improve signal, or wait for conditions to improve. Tap the error for the specific cause. |
-| Rate limited                     | The mesh is throttling you for sending too fast                                                                                                                                                                                                                                                                                           | Wait before sending again.                                                                                            |
-| Not authorized                   | The destination refused the request                                                                                                                                                                                                                                                                                                       | Check you have the right channel and keys for that node.                                                              |
-| Recipient needs your key         | Direct-message encryption could not complete because the other node does not have your public key yet                                                                                                                                                                                                                                     | Exchange node info — the key travels with it. Common on a first DM to a new contact.                  |
-| Recipient key unavailable        | You do not have the recipient's public key                                                                                                                                                                                                                                                                                                | Wait for their node info to arrive, or ask them to broadcast it.                                                      |
-| Could not send encrypted message | Encryption failed for this direct message                                                                                                                                                                                                                                                                                                 | Verify both nodes have exchanged keys and are on compatible firmware.                                                 |
-| Admin session expired            | A remote-admin session timed out                                                                                                                                                                                                                                                                                                          | Reopen the remote node's settings to start a new session.                                                             |
-| Admin key not authorized         | The target node does not accept your admin key                                                                                                                                                                                                                                                                                            | Verify the admin key matches on both nodes.                                                                           |
-| Channel/key mismatch             | Destination channel/key does not match                                                                                                                                                                                                                                                                                                    | Verify both nodes share the same channel and PSK.                                                                     |
-| Message is too large to send     | Message exceeds maximum payload size                                                                                                                                                                                                                                                                                                      | Shorten the message and try again.                                                                                    |
-| No app response                  | App or plugin did not respond to the request                                                                                                                                                                                                                                                                                              | Retry or check the destination app or module state.                                                                   |
-| Duty cycle limit                 | Regional airtime limit reached                                                                                                                                                                                                                                                                                                            | Wait for the duty cycle window to reset.                                                                              |
-| Invalid request                  | Malformed or invalid request                                                                                                                                                                                                                                                                                                              | Retry after updating or restarting the app if this persists.                                                          |
+| Napaka | Pomen | Kaj storiti |
+|-------|---------|------------|
+| Ni poti | Do cilja vozlišča ni poti | Prejemnik je morda brez povezave ali zunaj dosega mreže. Poskusite pozneje ali se približajte. |
+| Ni radijskega vmesnika | Za pošiljanje ni na voljo radijskega vmesnika | Preverite, ali je vaše vozlišče povezano in na voljo. |
+| Dostava v mrežo ni uspela | Poskusi so porabljeni. Ista oznaka zajema tri vzroke — posrednik zavrne (NAK), navaden časovni zamik in porabljene ponovne prenose. Sporočilo, ki ga je posrednik že potrdil, ohrani **Dostavljeno mreži** ali **Posredovano, prejemnik ni potrdil**, ko se ponovni prenosi porabijo | Približajte se, izboljšajte signal ali počakajte, da se razmere izboljšajo. Tapnite napako za točen vzrok. |
+| Omejitev hitrosti | Mreža vas omejuje, ker pošiljate prehitro | Počakajte, preden znova pošljete. |
+| Ni pooblastila | Cilj je zavrnil zahtevo | Preverite, ali imate pravi kanal in ključe za to vozlišče. |
+| Prejemnik potrebuje vaš ključ | Šifriranje neposrednega sporočila ni bilo mogoče dokončati, ker drugo vozlišče še nima vašega javnega ključa | Izmenjajte informacije o vozlišču — ključ potuje z njimi. Pogosto pri prvem neposrednem sporočilu novemu stiku. |
+| Ključ prejemnika ni na voljo | Nimate javnega ključa prejemnika | Počakajte, da prispejo informacije o njegovem vozlišču, ali ga prosite, naj jih oddaja. |
+| Šifriranega sporočila ni bilo mogoče poslati | Šifriranje za to neposredno sporočilo ni uspelo | Preverite, ali sta si obe vozlišči izmenjali ključe in imata združljivo programsko opremo. |
+| Skrbniška seja je potekla | Seja oddaljenega skrbništva je potekla | Znova odprite nastavitve oddaljenega vozlišča, da začnete novo sejo. |
+| Skrbniški ključ ni pooblaščen | Ciljno vozlišče ne sprejme vašega skrbniškega ključa | Preverite, ali se skrbniški ključ ujema na obeh vozliščih. |
+| Neskladje kanala/ključa | Cilj kanal/ključ se ne ujema | Preverite, ali obe vozlišči delita isti kanal in PSK. |
+| Sporočilo je preveliko za pošiljanje | Sporočilo presega največjo velikost tovora | Skrajšajte sporočilo in poskusite znova. |
+| Ni odziva aplikacije | Aplikacija ali vtičnik se na zahtevo ni odzval | Poskusite znova ali preverite stanje ciljne aplikacije ali modula. |
+| Omejitev delovnega cikla | Dosežena je regionalna omejitev oddajnega časa | Počakajte, da se okno delovnega cikla ponastavi. |
+| Neveljavna zahteva | Napačna ali neveljavna zahteva | Če težava ostane, poskusite znova po posodobitvi ali ponovnem zagonu aplikacije. |
 
-> 💡 **Tip:** Most delivery errors resolve themselves. If a node is intermittently reachable, the mesh will retry. For persistent **No route** errors, check that intermediate Router nodes are online.
+> 💡 **Nasvet:** Večina napak pri dostavi se sama razreši. Če je vozlišče občasno dosegljivo, bo mreža poskusila znova. Pri stalnih napakah **Ni poti** preverite, ali so vmesni usmerjevalniki (Router) na spletu.
 
-## Message Features
+## Funkcije sporočil
 
-### Quick Chat
+### Hitri klepet
 
-Pre-configured messages for rapid communication, useful when typing is impractical (gloves, small screen, urgent):
+Vnaprej nastavljena sporočila za hitro komunikacijo, uporabna, kadar tipkanje ni praktično (rokavice, majhen zaslon, nujnost):
 
-- The quick chat row is hidden until you turn it on. Open a conversation, tap the overflow menu in the top bar, then tap **Show quick chat menu**. **Hide quick chat menu** puts the row away again.
-- The row carries one built-in entry, the 🔔 alert bell. It appends an alert message that includes a bell character, which clients that support it flag as an alert. Every other button on the row is one you created.
-- Add, edit, reorder, and delete your own entries from the same overflow menu — tap **Quick chat options**.
+- Vrstica hitrega klepeta je skrita, dokler je ne vklopite. Odprite pogovor, tapnite meni s tremi pikami v zgornji vrstici in nato tapnite **Pokaži meni hitrega klepeta**. **Skrij meni hitrega klepeta** vrstico spet odloži.
+- Vrstica ima en vgrajen vnos, zvonec 🔔 za opozorilo. Doda sporočilo opozorila, ki vsebuje znak zvonca; odjemalci, ki to podpirajo, ga označijo kot opozorilo. Vsak drug gumb v vrstici ste ustvarili sami.
+- Lastne vnose dodajate, urejate, premikate in brišete iz istega menija s tremi pikami — tapnite **Možnosti hitrega klepeta**.
 
-![Quick chat option](../../assets/screenshots/messages_quick_chat.png)
+![Možnost hitrega klepeta](../../assets/screenshots/messages_quick_chat.png)
 
-Each quick chat entry has a **Name** — the button label, capped at five characters, forced to uppercase, and filled in for you from the message text — and the **Message** it carries. A switch decides what tapping the button does. A new entry starts on **Instantly send**, so a tap sends the message straight away; turn the switch off and the label changes to **Append to message**, which puts the text in the input field for you to edit first.
+Vsak vnos hitrega klepeta ima **Ime** — oznako gumba, omejeno na pet znakov, vedno z velikimi črkami in samodejno izpolnjeno iz besedila sporočila — ter **Sporočilo**, ki ga nosi. Stikalo določa, kaj naredi tap na gumb. Nov vnos začne z **Takoj pošlji**, tako tap pošlje sporočilo takoj; če stikalo izklopite, se oznaka spremeni v **Dodaj k sporočilu**, kar da besedilo v polje za vnos, da ga prej uredite.
 
-![New quick chat dialog with name, message, and instantly-send toggle](../../assets/screenshots/messages_edit_quick_chat.png)
+![Novo pogovorno okno hitrega klepeta z imenom, sporočilom in preklopnikom za takojšnje pošiljanje](../../assets/screenshots/messages_edit_quick_chat.png)
 
-### Searching Messages
+### Iskanje sporočil
 
-Search covers the full history of any conversation, from the chat screen:
+Iskanje zajema celotno zgodovino katerega koli pogovora z zaslona klepeta:
 
-1. Open a conversation (a channel or a direct message).
-2. Tap the **search icon** in the top bar.
-3. Type into the **Search messages…** field. The search runs as you type, across all stored messages in that conversation.
-4. Use the **N / M** result counter and the **previous / next arrows** to jump between matches, which are highlighted in the conversation.
+1. Odprite pogovor (kanal ali neposredno sporočilo).
+2. Tapnite **ikono iskanja** v zgornji vrstici.
+3. Pišite v polje **Iskanje sporočil…**. Iskanje teče sproti, medtem ko tipkate, po vseh shranjenih sporočilih v tem pogovoru.
+4. Uporabite števec rezultatov **N / M** in **puščici naprej/nazaj**, da skočite med zadetki, ki so označeni v pogovoru.
 
-![Message search bar with result counter and previous/next arrows](../../assets/screenshots/messages_search_bar.png)
+![Vrstica iskanja sporočil s števcem rezultatov in puščicama naprej in nazaj](../../assets/screenshots/messages_search_bar.png)
 
-Search stays within the conversation you opened it from and doesn't reach other channels or contacts. It matches the messages stored on your phone, so it works offline.
+Iskanje ostane v pogovoru, iz katerega ste ga odprli, in ne seže do drugih kanalov ali stikov. Išče po sporočilih, shranjenih v vašem telefonu, zato deluje tudi brez povezave.
 
-### Message filter
+### Filter sporočil
 
-The conversation's overflow menu also reaches the message filter, which hides messages containing words you list. **Message Filter** opens its settings, **Show N filtered** reveals what it hid in this conversation, and **Disable filter here** turns it off for this conversation alone. See [Settings — Modules & Admin](settings-module-admin) for the word list.
+Meni s tremi pikami v pogovoru vodi tudi do filtra sporočil, ki skrije sporočila z besedami, ki jih navedete. **Filter sporočil** odpre njegove nastavitve, **Pokaži N filtriranih** pokaže, kaj je skril v tem pogovoru, **Onemogoči filter tukaj** pa ga izklopi samo za ta pogovor. Seznam besed poiščite v [Nastavitve — moduli in skrbništvo](settings-module-admin).
 
-### Message Bubbles
+### Mehurčki sporočil
 
-Messages appear as chat bubbles — sent messages on the right, received messages on the left. Each bubble shows the sender, timestamp, and delivery status. Messages with replies include a quoted preview of the original message above the response.
+Sporočila so prikazana kot klepetalni mehurčki — poslana na desni, prejeta na levi. Vsak mehurček prikazuje pošiljatelja, čas in stanje dostave. Sporočila z odgovori vključujejo citirani predogled izvirnega sporočila nad odgovorom.
 
-### Text Formatting
+### Oblikovanje besedila
 
-Messages support lightweight inline **Markdown**. Received messages render the styling with the syntax characters removed:
+Sporočila podpirajo lahek vrstični **Markdown**. Prejeta sporočila prikažejo slog brez sintaksnih znakov:
 
-| Type          | Syntax                         | Renders as           |
-| ------------- | ------------------------------ | -------------------- |
-| Bold          | `**bold**`                     | **bold**             |
-| Italic        | `*italic*`                     | _italic_             |
-| Strikethrough | `~~strike~~`                   | ~~strike~~           |
-| Inline code   | `` `code` ``                   | monospace `code`     |
-| Link          | `[label](https://example.com)` | a tappable **label** |
+| Vrsta | Sintaksa | Prikaz |
+|------|------------|--------|
+| Krepko | `**bold**` | **krepko** |
+| Ležeče | `*italic*` | *ležeče* |
+| Prečrtano | `~~strike~~` | ~~prečrtano~~ |
+| Vrstična koda | `` `code` `` | enakomerna pisava `code` |
+| Povezava | `[label](https://example.com)` | klikljiva **oznaka** |
 
-When composing, focus the message field and type at least three characters to reveal a **formatting toolbar** below the input. Select text and tap a style to wrap it (tap again to remove it); with no selection, a style inserts an empty pair with the cursor between the markers. The link button opens a dialog to enter a URL. As you type, the field shows the styled text, but the message you send still contains the Markdown characters.
+Ko pišete, se v polje postavite in vpišite vsaj tri znake, da se pod vnosom prikaže **orodna vrstica oblikovanja**. Označite besedilo in tapnite slog, da ga ovijete (ponovni tap ga odstrani); brez označbe slog vstavi prazen par z kazalcem med oznakama. Gumb povezave odpre pogovorno okno za vnos naslova URL. Medtem ko tipkate, polje prikazuje oblikovano besedilo, sporočilo, ki ga pošljete, pa še vedno vsebuje znake Markdown.
 
-Formatting is carried as literal characters on the mesh, the same bytes the Apple client sends. Clients that don't support Markdown (older apps, plain firmware clients) show the raw `**`/`~~` characters. URLs, email addresses, and phone numbers are auto-linked whether or not you use Markdown.
+Oblikovanje gre na mrežo kot dobesedni znaki, enaki bajti, kot jih pošilja odjemalec za Apple. Odjemalci, ki Markdowna ne podpirajo (starejše aplikacije, navadni odjemalci programske opreme), prikažejo surove znake `**`/`~~`. Naslovi URL, e-poštni naslovi in telefonske številke se samodejno povežejo, ne glede na to, ali uporabljate Markdown.
 
-### Mentions
+### Omembe
 
-Type `@` while composing to mention a node — a picker suggests matching contacts as you type. In a received message, a mention appears as a highlighted chip showing the node's name; tap it to jump straight to that node's detail page.
+Med sestavljanjem vtipkajte `@`, da omenite vozlišče — izbirnik med tipkanjem predlaga ustrezne stike. V prejetem sporočilu je omemba prikazana kot označen čip z imenom vozlišča; tapnite ga, da takoj skočite na stran podrobnosti tega vozlišča.
 
-### Reactions
+### Odzivi
 
-React to messages with emoji:
+Na sporočila se odzovite z emotikoni:
+- **Pridržite dotik** sporočila — ali se ga dvakrat dotaknite — da nad mehurčkom dvignete vrstico hitrega odziva. Odprtje vrstice ne pošlje ničesar.
+- Vrstica se bere od leve: **Več dejanj s sporočilom** (tri pike), **Več odzivov** (dodaj), nato vaši najbolj uporabljeni emotikoni, najbolj uporabljeni tik ob gumbu za dodajanje.
+- Tapnite emotikon v vrstici, da ga pošljete; tapnite **Več odzivov**, da odprete celoten izbirnik, ali kjerkoli zunaj vrstice, da jo zavrnete, ne da bi kaj poslali. Odziv je pravi paket mreže, zato odide šele, ko izberete emotikon.
+- Odzivi se prikažejo pod mehurčkom sporočila
+- Na isto sporočilo se lahko odzove več uporabnikov
+- Odzovete se lahko na svoja sporočila ali na sporočila drugih
+- Tapnite značko odziva, da vidite, kdo se je odzval. Prejeti odziv imenuje vozlišče, ki ga je posredovalo, podrobnosti dostave vašega odziva pa ga imenujejo na enak način kot poslano sporočilo.
 
-- **Touch & hold** a message — or double-tap it — to raise a quick reaction bar above the bubble. Opening the bar sends nothing.
-- Tap an emoji in the bar to send it; tap **More reactions** to open the full picker, or anywhere outside
-  the bar to dismiss it without sending. A reaction is a real mesh packet, so it only goes out
-  when you pick an emoji.
-- Reactions appear below the message bubble
-- Multiple users can react to the same message
-- React to your own messages or others' messages
-- Tap a reaction badge to see who reacted. A received reaction names the node that relayed it, and the delivery details of your own reaction name the relay the same way a sent message does
+![Značke emotikonskih odzivov pod sporočilom](../../assets/screenshots/messages_reaction.png)
 
-![Emoji reaction badges displayed beneath a message](../../assets/screenshots/messages_reaction.png)
+Odzivi porabijo manj pasovne širine mreže kot polna besedilna sporočila.
 
-Reactions use less mesh bandwidth than full text messages.
+### Odgovarjanje
 
-### Replying
+**Potegnite sporočilo v desno**, da mu odgovorite — sestavljalnik se odpre s tem sporočilom citiranim. Če potegnete čez prag za odgovor, se dejanje sproži; če spustite prej, se vrne nazaj in nič se ne pošlje. Odgovor je tudi v listu dejanj, do katerega pridete s pridržanim dotikom in tapom na **Več dejanj s sporočilom**.
 
-**Swipe a message to the right** to reply to it — the composer opens with that message quoted.
-Swiping past the reply threshold arms the action; releasing before it springs back with nothing sent.
-Reply is also in the actions sheet, reached by touching & holding and then tapping **More message actions**.
+### Ločila dni
 
-### Day Separators
+Sporočila so razvrščena po dnevih. Ločilo nad prvim sporočilom vsakega dneva prebere **Danes** ali **Včeraj** za dva najnovejša dneva, za starejše pa sam datum.
 
-Messages are grouped by day. The separator above the first message of each day reads **Today**
-or **Yesterday** for the two most recent days, and the date itself for older ones.
+### Skok na najnovejše
 
-### Jump to Latest
+Če se pomikate nazaj skozi pogovor, se pojavi kontrola za skok na najnovejše. Ko sporočila prispejo, medtem ko ste pomaknjeni navzgor, imenuje zadnjega pošiljatelja in doda število drugih neprebranih sporočil. To število so sporočila, ne osebe — pet neprebranih od ene osebe se prikaže kot njeno ime **+4**.
 
-Scrolling back through a conversation raises a jump-to-latest control. When messages arrive
-while you are scrolled up, it names the most recent sender and adds a count of the other unread
-messages. That count is messages, not people — five unread from one person reads as their name
-**+4**.
+### Dejanja s sporočilom
 
-### Message Actions
+Pridržite dotik ali se dvakrat dotaknite sporočila, da odprete vrstico hitrega odziva, nato tapnite **Več dejanj s sporočilom** (ikona s pikami na tej vrstici), da odprete list dejanj. Vrsta emotikonov teče čez vrh lista — tam so odzivi. Pod njo se pojavi **Podpisano · preverjeno**, kadar je vaše vozlišče preverilo podpis sporočila z ključem pošiljatelja, ter **Dostava dokazana**, **Dokaz dostave ni uspel** ali **Dokaz dostave ni preverjen**, kadar je potrditev vašega sporočila nosila dokaz dostave. Nato sledita časovna oznaka in stanje dostave sporočila ter pri prejetem sporočilu vozlišče, ki vam ga je posredovalo, na primer **Posredoval Ridge (0x5A)**. Brez posrednika se ne prikaže pri sporočilu, ki ga je neposredno slišal pošiljatelj, ali pri tistem, ki ga je vaše vozlišče dobilo prek MQTT. Sporočilo, ki je prečkalo most MQTT in nato prek LoRa dosegla vaše vozlišče, prikaže svoj zadnji posrednik LoRa, če vaše vozlišče uporablja programsko opremo 2.7.5 ali novejšo. Nato so tu ta dejanja:
 
-Touch & hold or double-tap a message to open the quick reaction bar, then tap **More message actions**
-(the overflow icon on that bar) to open the actions sheet. The emoji row runs across the top of the
-sheet — that is where reactions live. Beneath it, **Signed · verified** appears on a message whose
-signature your node checked against the sender's key, and **Delivery proven**, **Delivery proof
-failed**, or **Delivery proof unchecked** appears when the acknowledgment for your message carried
-a delivery proof. The message's timestamp and delivery status follow, and for a received message
-the node that relayed it to you, such as **Relayed by Ridge (0x5A)**. No relay shows for a message
-heard directly from its sender or one your node got over MQTT. A message that crossed an MQTT bridge
-and then reached your node over LoRa shows its last LoRa relay, if your node runs firmware 2.7.5 or
-later. Then these actions:
+- **Odgovori** — citirajte sporočilo v svojem odgovoru
+- **Kopiraj** — kopira besedilo sporočila v odložišče
+- **Prevedi** — prevede prejeto sporočilo v jezik vaše naprave in preklaplja med izvirnim in prevedenim besedilom (samo gradnja za Google Play; uporablja prevajanje v napravi). Prvi prevod v jezik zahteva prenos enkratnega jezikovnega modela in pove njegovo velikost, nato pa prevede, ko se prenos konča. Če prenos ne uspe ali je sporočilo že v vašem jeziku, aplikacija to pove, namesto da bi prevajala
+- **Izberi** — začne večkratni izbor, da lahko naenkrat ukrepate pri več sporočilih
+- **Utišaj sporočila s te naprave na tem kanalu** — (samo za kanale, ne pri lastnih sporočilih) izberite dolžino utišanja s seznama. Sporočila se še vedno shranjujejo in so vidna; izključeni so samo obvestila in zvok, in to samo na tem enem kanalu. Ob imenu utišane naprave se pojavi majhna ikona zvočnika, isti vnos menija pa se spremeni v **Vklopi to napravo na tem kanalu**. Utišanje preživi ponovni zagon aplikacije
+- **Izbriši** — odstrani sporočilo s tega telefona. Deluje na katerem koli sporočilu v pogovoru, vašem ali ne, in ga ne odstrani z vozlišča ali telefona kogar koli drugega
 
-- **Reply** — quote the message in your response
-- **Copy** — copy the message text to the clipboard
-- **Translate** — translate a received message into your device language, and toggle between the original and translated text (Google Play build only; uses on-device translation). The first translation into a language asks to download a one-time language model and tells you its size, then translates once the download finishes. If the download fails, or the message is already in your language, the app says so instead of translating
-- **Select** — start multi-select, so you can act on several messages at once
-- **Delete** — remove the message from this phone. It works on any message in the conversation, yours or not, and does not remove it from anyone else's node or phone
+### Prednost sporočila
 
-### Message Priority
+Aplikacija pošlje vsako sporočilo, ki ga sestavite, z enako, privzeto prioriteto — ni stopnje za nujnost ali opozorilo, ki bi jo izbrali, in nič v aplikaciji ne dvigne neposrednega sporočila nad oddajo po kanalu. Kakršno koli razvrščanje med njima se zgodi v vdelani programski opremi, ne tukaj. (Aplikacija nekatera lastna interna sporočila, na primer pakete skrbništva in usmerjevalnika poti, označi kot zanesljiva ali v ozadju, vendar tega ne nadzorujete v sestavljalniku sporočil.)
 
-The app sends every message you compose at the same, default priority — there is no
-emergency or alert tier to choose, and nothing in the app raises a direct message above a
-channel broadcast. Any prioritizing between them happens in firmware, not here. (The app
-does mark some of its own internal traffic, such as admin and traceroute packets, as
-reliable or background, but that is not something you control from the message composer.)
+### Omejitve sporočil
 
-### Message Limits
+- **Največja dolžina:** 200 bajtov (približno 200 znakov za besedilo ASCII)
+- Omejitev 200 bajtov velja za sestavljalnik v aplikaciji — sam tovor mreže je 233 bajtov, zato lahko sporočila drugih pošiljateljev (npr. funkcije aplikacije) prispejo malo daljša
+- **Omejevanje hitrosti:** mreža uravnava čas oddajanja; velika količina sporočil je lahko omejena
+- **Dostava:** sporočila se samodejno ponovijo, če potrditev ne pride
 
-- **Maximum length:** 200 bytes (approximately 200 characters for ASCII text)
-- The 200-byte cap applies to the in-app composer — the mesh payload limit itself is 233 bytes, so messages from other senders (e.g., App Functions) may arrive slightly longer
-- **Rate limiting:** The mesh enforces airtime fairness; heavy message volume may be throttled
-- **Delivery:** Messages are retried automatically if no acknowledgment is received
+## Priporočila
 
-## Best Practices
+- Za usklajevanje skupine uporabljajte kanale
+- Za zasebno komunikacijo med dvema osebama uporabljajte neposredna sporočila
+- Sporočila naj bodo kratka — pasovna širina mreže je omejena
+- Za občutljivo komunikacijo nastavite šifriranje
 
-- Use channels for group coordination
-- Use direct messages for private person-to-person communication
-- Keep messages short — mesh bandwidth is limited
-- Configure encryption for sensitive communications
+## Sorodne teme
 
-## Related Topics
-
-- [Nodes](nodes) — tap a node to start a direct message
-- [Settings — Radio & User](settings-radio-user) — configure channel encryption and presets
-- [MQTT](mqtt) — bridge channel messages to the internet
-- [Channel configuration](https://meshtastic.org/docs/configuration/radio/channels) — detailed channel settings on meshtastic.org
+- [Vozlišča](nodes) — tapnite vozlišče, da začnete neposredno sporočilo
+- [Nastavitve — radio in uporabnik](settings-radio-user) — nastavite šifriranje kanala in prednastavitve
+- [MQTT](mqtt) — povežite sporočila kanala z internetom
+- [Konfiguracija kanala](https://meshtastic.org/docs/configuration/radio/channels) — podrobne nastavitve kanala na meshtastic.org

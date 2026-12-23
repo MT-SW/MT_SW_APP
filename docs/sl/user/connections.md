@@ -1,9 +1,9 @@
 ---
-title: Connections
-parent: User Guide
+title: Povezave
+parent: Uporabniški priročnik
 nav_order: 2
 last_updated: 2026-12-18
-description: Connect your phone, desktop or browser to a MT_SW node over Bluetooth, USB, TCP/IP or WebSocket.
+description: Connect your phone, desktop or browser to a mesh node over Bluetooth, USB, TCP/IP or WebSocket.
 aliases:
   - bluetooth
   - usb
@@ -12,258 +12,257 @@ aliases:
   - pairing
 ---
 
-# Connections
+# Povezave
 
-MT_SW supports multiple transport methods to communicate between your phone or desktop and a node.
+MT_SW podpira več načinov prenosa, s katerimi telefon ali računalnik komunicira z vozliščem.
 
 ## Bluetooth (BLE)
 
-Bluetooth Low Energy is the default and most common connection method on Android.
+Bluetooth Low Energy je privzeti in najpogostejši način povezave v sistemu Android.
 
-### Pairing a Radio
+### Seznanjanje radia
 
-1. Power on your node. Most nodes advertise over Bluetooth as soon as they boot, so there is no pairing mode to enter. Nodes with a color touchscreen ship with Bluetooth switched off, so turn it on from the node's own on-screen menu first.
-2. Open the app and navigate to the **Connect** tab.
-3. Tap **Scan for Bluetooth devices**. Nearby MT_SW nodes appear in the list.
-4. Select your node from the list.
-5. Android asks you to pair. If your node has a screen, it shows a six-digit PIN. Type that into the Android dialog. If your node has no screen, the PIN is `123456`.
+1. Vklopite vozlišče. Večina vozlišč se po zagonu takoj oglasi prek Bluetootha, zato ni treba vstopiti v noben način seznanjanja. Vozlišča z barvnim dotikalnim zaslonom so izdelana z izklopljenim Bluetoothom, zato ga najprej vklopite v zaslonskem meniju vozlišča.
+2. Odprite aplikacijo in pojdite na zavihek **Povezava**.
+3. Tapnite **Išči Bluetooth naprave**. Bližnja vozlišča mreže se prikažejo na seznamu.
+4. Na seznamu izberite svoje vozlišče.
+5. Android vas pozove k seznanjanju. Če ima vaše vozlišče zaslon, prikaže šestmestno kodo PIN. To kodo vtipkajte v pogovorno okno Androida. Če vozlišče nima zaslona, je koda PIN `123456`.
 
-![Scanning for Bluetooth devices, with a discovered node in the list](../../assets/screenshots/connections_bluetooth_scan.png)
+![Iskanje Bluetooth naprav, z odkritim vozliščem na seznamu](../../assets/screenshots/connections_bluetooth_scan.png)
 
-### Connecting from a QR code or NFC tag
+### Povezava prek QR kode ali oznake NFC
 
-Some nodes come with a connect code, printed on a label or shown on the node's screen. Scan it with your phone's camera, or open the floating button on the **Connect** tab, tap **Scan Connect Code QR Code** and point it at the code. The same button takes the link pasted as a URL. A code can also come from an NFC tag: hold the phone to a tag holding the `meshtastic://meshtastic/connections` form of the link, or pick **Scan Connect Code NFC** from the button first. The app asks whether to connect and shows the node's address, plus its pairing PIN when the code has one. Tap **Connect** and the app copies the PIN and pairs. Up to Android 16 the app enters the PIN for you, and if Android refuses that, the pairing dialog asks instead; on Android 17 the pairing dialog asks, and you paste it.
+Nekatera vozlišča imajo povezovalno kodo, natisnjeno na nalepki ali prikazano na zaslonu vozlišča. Skenirajte jo s kamero telefona ali odprite lebdeči gumb na zavihku **Povezava**, tapnite **Skeniraj QR kodo za povezavo** in usmerite kamero na kodo. Isti gumb sprejme tudi povezavo, prilepljeno kot URL. Kodo lahko dobite tudi iz oznake NFC: držite telefon ob oznako, ki vsebuje obliko `meshtastic://meshtastic/connections` te povezave, ali pa najprej v gumbu izberite **Skeniraj kodo za povezavo NFC**. Aplikacija vpraša, ali naj se poveže, in prikaže naslov vozlišča ter kodo PIN za seznanjanje, če jo koda vsebuje. Tapnite **Poveži**, aplikacija kopira kodo PIN in se seznani. Do Androida 16 aplikacija kodo PIN vnese sama, in če tega Android ne dovoli, pogovorno okno za seznanjanje to vpraša namesto nje; na Androidu 17 pogovorno okno za seznanjanje kodo zahteva, vi pa jo prilepite. Možnost MT_SW: če ste v nastavitvah (Nastavitve, Funkcije MT_SW) vklopili meni za uvoz v zgornji vrstici, je isti meni gumb z znakom plus na vrhu zavihka **Povezava** namesto lebdečega gumba. Na iPhone/iPad meni kodo skenira s kamero (iOS zahteva dovoljenje za kamero) ali sprejme povezavo kot URL; oznake NFC tam niso na voljo.
 
-A scanned code that isn't a MT_SW connect code, or one with an address the app can't use, shows "That code isn't a MT_SW connect code." and connects to nothing. A network address needs a host, and a USB address needs a port name. A PIN in the code that isn't six digits from 100000 to 999999 (so no leading zero) is ignored, and pairing asks for it as usual.
+Skenirana koda, ki ni povezovalna koda mesh, ali koda z naslovom, ki ga aplikacija ne more uporabiti, prikaže sporočilo „Ta koda ni povezovalna koda mesh.“ in ne poveže z ničemer. Omrežni naslov potrebuje gostitelja, naslov USB pa ime vrat. Koda PIN v kodi, ki ni šestmestna številka od 100000 do 999999 (torej brez vodilne ničle), se prezre, in seznanjanje jo zahteva kot običajno.
 
-To make a connect code for the node you are connected to, tap **Print label** on the connection card. It prints a connect label on a Niimbot D110 or B1 label printer, the same way a [contact prints as a name tag](nodes#printing-a-name-tag), with the node's names beside the code under a SCAN TO CONNECT band on every label length. The bottom line says how scanning connects (Bluetooth, Wi-Fi or Ethernet, with "PIN" when the code carries one) and adds the node ID where it fits; a B1's card has the node ID on a line of its own. The button appears on an Android phone with Bluetooth, for a node connected over Bluetooth or the network; a USB connection has no code to share.
+Če želite ustvariti povezovalno kodo za vozlišče, s katerim ste povezani, tapnite **Natisni nalepko** na kartici povezave. Natisne se povezovalna nalepka na tiskalniku nalepk Niimbot D110 ali B1, na enak način kot [stik se natisne kot ime na znački](nodes#printing-a-name-tag), z imeni vozlišča ob kodi pod pasom SKENIRAJ ZA POVEZAVO na vsaki dolžini nalepke. Spodnja vrstica pove, kako skeniranje povezuje (Bluetooth, Wi-Fi ali Ethernet, z oznako „PIN“, če koda vsebuje PIN), in tam, kjer se prilega, doda ID vozlišča; kartica B1 ima ID vozlišča v svoji vrstici. Gumb se prikaže na telefonu Android z Bluetoothom za vozlišče, povezano prek Bluetootha ali omrežja; povezava USB nima kode za deljenje.
 
-> 🔒 **Security:** When the node is connected over Bluetooth and pairs with a fixed PIN from 100000 to 999999, the code carries that PIN, and anyone who scans the label can pair with the node. Turn off **Include the pairing PIN** in the print sheet to print the address alone. The PIN is never printed as text, and the app never sets or changes it. A node connected over the network, or one that pairs with a random PIN or none, gets a code with no PIN.
+> 🔒 **Varnost:** Kadar je vozlišče povezano prek Bluetootha in se seznani s fiksno kodo PIN od 100000 do 999999, koda vsebuje to kodo PIN in kdorkoli jo skenira z nalepke, se lahko seznani z vozliščem. Izklopite **Vključi kodo PIN za seznanjanje** v listu za tiskanje, da natisnete samo naslov. Koda PIN se nikoli ne natisne kot besedilo, aplikacija pa je nikoli ne nastavi ali spremeni. Vozlišče, povezano prek omrežja, ali vozlišče, ki se seznani z naključno kodo PIN ali brez nje, dobi kodo brez kode PIN.
 
-To change the pairing method, or to turn Bluetooth on for a node that ships with it off, open **Settings → Device configuration → Bluetooth**. See [Settings — Radio & User](settings-radio-user). For more information, see [Bluetooth configuration](https://meshtastic.org/docs/configuration/radio/bluetooth) on meshtastic.org.
+Če želite spremeniti način seznanjanja ali vklopiti Bluetooth za vozlišče, na katerem je izklopljen, odprite **Nastavitve → Konfiguracija naprave → Bluetooth**. Glejte [Nastavitve — Radio in uporabnik](settings-radio-user). Za več informacij glejte [konfiguracijo Bluetootha](https://meshtastic.org/docs/configuration/radio/bluetooth) na meshtastic.org.
 
-Use the transport selector — a segmented button row below the connection card — to switch between the Bluetooth, Network, and USB transports (one is active at a time):
+Za preklop med prenosi Bluetooth, Omrežje in USB uporabite izbirnik prenosa, vrsto segmentiranih gumbov pod kartico povezave (vedno je aktiven en način):
 
-![Connections screen with the transport selector showing Bluetooth, Network, and USB](../../assets/screenshots/connections_transport_filters.png)
+![Zaslon povezav z izbirnikom prenosa, ki prikazuje Bluetooth, Omrežje in USB](../../assets/screenshots/connections_transport_filters.png)
 
-On hardware with no Bluetooth LE the selector leaves out **Bluetooth**, and on hardware with no USB host it leaves out **USB**. With **Network** as the only transport left, the selector is hidden.
+Na strojni opremi brez Bluetooth LE izbirnik izpusti **Bluetooth**, na strojni opremi brez gostiteljskega vmesnika USB pa izpusti **USB**. Če je **Omrežje** edini preostali prenos, je izbirnik skrit.
 
-> 💡 **Tip:** If your node doesn't appear, check that it isn't already connected to another phone, or out of range.
+> 💡 **Namig:** Če se vaše vozlišče ne prikaže, preverite, ali ni že povezano z drugim telefonom, ali pa je preveč oddaljeno.
 
-The screen names anything on the app's side that is blocking a scan, with the fix attached:
+Zaslon imenuje vse, kar na strani aplikacije blokira iskanje, s predlogom za rešitev:
 
-| What you see                                                | What it means                                                                                                                                                              |
-| ----------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| A card asking for **Nearby devices**                        | The permission has not been granted. **Grant permission** requests it; once Android stops prompting, the button becomes **Open settings**. |
-| **Bluetooth is off**                                        | The adapter is disabled — the card opens Bluetooth settings.                                                                                               |
-| **Bluetooth scanning also needs location services**         | Android 11 and older only: the permission is held but the system location toggle is off.                                                   |
-| No card, and **No Bluetooth devices seen** under the header | Nothing on this side is blocking the scan. The node is out of range, off, or already connected elsewhere.                                  |
+| Kaj vidite | Kaj to pomeni |
+|---|---|
+| Kartica, ki zahteva **Bližnje naprave** | Dovoljenje ni bilo odobreno. **Odobri dovoljenje** ga zahteva; ko Android preneha vprašati, se gumb spremeni v **Odpri nastavitve**. |
+| **Bluetooth je izklopljen** | Adapter je onemogočen — kartica odpre nastavitve Bluetootha. |
+| **Iskanje Bluetooth potrebuje tudi lokacijske storitve** | Samo Android 11 in starejši: dovoljenje je odobreno, vendar je sistemsko stikalo za lokacijo izklopljeno. |
+| Ni kartice in pod glavo **Nobena Bluetooth naprava ni bila zaznana** | Na tej strani ni nič, kar bi blokiralo iskanje. Vozlišče je preveč oddaljeno, izklopljeno ali že povezano drugje. |
 
-The explanation lives in that card, not in the scan control: tapping **Scan for Bluetooth devices** after you have declined once asks Android again directly.
+Razlaga je v tej kartici, ne v gumbu za iskanje: če ste enkrat zavrnili dovoljenje, tapnitev **Išči Bluetooth naprave** ponovno neposredno vpraša Android.
 
-### Connection Status
+### Stanje povezave
 
-The **Connect** tab icon in the navigation bar shows the connection state by color:
+Ikona zavihka **Povezava** v navigacijski vrstici prikazuje stanje povezave z barvo:
 
-| Icon | State                 | Opis                                                                                                                                  |
-| ---- | --------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| 🟢   | Connected             | Active link to the node. The badge shows the transport in use: Bluetooth, Wi-Fi, or USB               |
-| 🟠   | Connecting            | Connecting, loading the node's config and node list, or reconnecting after a drop with a countdown to the next attempt                |
-| 🔴   | Prekinjeno            | No active connection, or the app stopped trying after a failure. Tap **Connect** to try again                         |
-| 🟡   | Naprava je v "spanju" | A power-saving node dropped its Bluetooth link to sleep. The app is waiting for it to wake and reconnect, not failing |
+| Ikona | Stanje | Opis |
+|------|-------|-------------|
+| 🟢 | Povezano | Aktivna povezava z vozliščem. Značka prikazuje uporabljen prenos: Bluetooth, Wi-Fi ali USB |
+| 🟠 | Povezovanje | Povezovanje, nalaganje konfiguracije vozlišča in seznama vozlišč ali ponovno povezovanje po prekinitvi s odštevanjem do naslednjega poskusa |
+| 🔴 | Brez povezave | Ni aktivne povezave ali je aplikacija po napaki nehala poskušati. Tapnite **Poveži**, da poskusite znova |
+| 🟡 | Naprava spi | Vozlišče za varčevanje z energijo je prekinilo povezavo Bluetooth in spi. Aplikacija čaka, da se zbudi in se ponovno poveže, ne pa da bi odpovedala |
 
-These are the four states the app models. "Device sleeping" is normal on power-saving configurations and needs no action.
+To so štiri stanja, ki jih aplikacija prikazuje. „Naprava spi“ je običajno pri konfiguracijah za varčevanje z energijo in ne zahteva nobenega ukrepa.
 
-When connecting, a status indicator shows the current connection state — tap **Stop Connecting** to abandon the attempt:
+Med povezovanjem kaže indikator stanja trenutno stanje povezave — tapnite **Ustavi povezovanje**, če želite poskus prekiniti:
 
-![Connecting status](../../assets/screenshots/connections_connecting.png)
+![Stanje povezovanja](../../assets/screenshots/connections_connecting.png)
 
-The status line names the step in progress: connecting to the radio, then loading its config and its node list. A step that lasts under half a second is skipped rather than flashed. After a drop it counts down to the next attempt. When an attempt fails, a line under it says why:
+Vrstica stanja navaja korak, ki teče: povezovanje z radiom, nato nalaganje njegove konfiguracije in seznama vozlišč. Korak, ki traja manj kot pol sekunde, se preskoči in ne bliskne na zaslonu. Po prekinitvi odšteva do naslednjega poskusa. Ko poskus ne uspe, vrstica pod njim pove razlog:
 
-| Sporočilo                            | What to do                                                                                                                                                             |
-| ------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Radio not found                      | Turn the node on and move closer.                                                                                                                      |
-| Could not connect                    | Disconnect the node from any other app or device. Otherwise move closer, or forget the node in your Bluetooth settings and pair again. |
-| The radio needs pairing              | Pair when the system asks, with the PIN on the node's screen, or its fixed PIN if one is set.                                                          |
-| The radio turned the connection down | Usually a missing pairing: try again and enter the PIN when asked.                                                                     |
-| Pairing failed                       | Check the PIN and pair again.                                                                                                                          |
-| The connection dropped               | Move closer. The app keeps retrying.                                                                                                   |
-| Bluetooth is off                     | Turn it on. On Android 11 and older the message also names location services, which scanning needs there.                              |
+| Sporočilo | Kaj storiti |
+|---|---|
+| Radia ni mogoče najti | Vklopite vozlišče in se mu približajte. |
+| Povezave ni bilo mogoče vzpostaviti | Prekinite povezavo vozlišča z drugo aplikacijo ali napravo. Sicer se mu približajte ali pozabite vozlišče v nastavitvah Bluetootha in ga ponovno seznanite. |
+| Radio zahteva seznanjanje | Seznanite se, ko sistem vpraša, s kodo PIN z zaslona vozlišča ali z njegovo fiksno kodo PIN, če je nastavljena. |
+| Radio je povezavo zavrnil | Običajno manjka seznanjanje: poskusite znova in vnesite kodo PIN, ko jo zahteva. |
+| Seznanjanje ni uspelo | Preverite kodo PIN in se ponovno seznanite. |
+| Povezava je bila prekinjena | Približajte se. Aplikacija nenehno poskuša znova. |
+| Bluetooth je izklopljen | Vklopite ga. Na Androidu 11 in starejših sporočilo navaja tudi lokacijske storitve, ki jih iskanje tam potrebuje. |
 
-The platform's own error text goes to the app log, not the card.
+Sistemsko sporočilo o napaki platforme gre v dnevnik aplikacije, ne na kartico.
 
-Once connected, the connection card shows the node's name and firmware version, its signal strength over Bluetooth, and its LoRa modem preset and region, for example "Long Range - Fast · United States". A node on custom modem settings shows **Custom** in place of the preset. Tap the preset row to open the LoRa screen.
+Ko ste povezani, kartica povezave prikazuje ime vozlišča in različico firmwarea, moč signala prek Bluetootha ter predpostavljeno konfiguracijo modema LoRa in regijo, na primer „Dolgi doseg - Hitro · Združene države“. Vozlišče z lastnimi nastavitvami modema prikaže **Po meri** namesto predpostavljene konfiguracije. Tapnite vrstico predpostavljene konfiguracije, da odprete zaslon LoRa.
 
-With no node chosen yet, the connection card reads **No device selected**. A pane with nothing to list says so under its header, with a hint:
+Če vozlišče še ni izbrano, kartica povezave prikaže **Ni izbrane naprave**. Podokno, kjer ni nič za prikazati, to pove pod svojo glavo s namigom:
 
-| Pane      | What it shows                                                                                                                                                                                                                                                                |
-| --------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Bluetooth | **No Bluetooth devices seen**, and "Ensure you're within range of the device." Start a scan from the header.                                                                                                                                 |
-| Network   | **No network devices seen**, and "Ensure you're connected to the same network as the device." Shown only while nothing has been discovered and **Recent Network Devices** is empty. **Add device manually…** stays below it. |
-| USB       | **No USB devices detected**, and "Connect a device with a USB data cable to use serial." In a browser, **No serial devices added**, pointing at **Add serial device…**.                                                                      |
+| Podokno | Kaj prikazuje |
+|---|---|
+| Bluetooth | **Nobena Bluetooth naprava ni bila zaznana** in „Prepričajte se, da ste v dosegu naprave.“ Iskanje začnete v glavi. |
+| Omrežje | **Nobena omrežna naprava ni bila zaznana** in „Prepričajte se, da ste povezani v isto omrežje kot naprava.“ Prikaže se samo, dokler nič ni bilo odkrito in je seznam **Nedavne omrežne naprave** prazen. Pod njim ostane **Dodaj napravo ročno…**. |
+| USB | **Nobene naprave USB ni bilo zaznane** in „Priključite napravo s podatkovnim kablom USB, da uporabite serijski prenos.“ V brskalniku **Ni dodanih serijskih naprav**, ki kaže na **Dodaj serijsko napravo…**. |
 
-### Troubleshooting Bluetooth
+### Odpravljanje težav z Bluetoothom
 
-- **Node not found:** Turn Bluetooth off and back on. On Android 11 and older, also check that system location services are switched on. Those releases do not return scan results without them.
-- **Bluetooth scan couldn't start:** Try again, and toggle Bluetooth off and on if it repeats.
-- **Connection drops:** Move closer to the node; check for interference.
-- **Pairing failed, or pairing did not complete:** Check that the **Nearby devices** permission is granted, then pair again.
-- **Pairing rejected:** Forget the device in Android Bluetooth settings and retry.
-- **Could not establish a stable connection after repeated attempts:** The app stopped retrying after three failed handshakes. A node that keeps failing here is usually crashing on reconnect. Power-cycle the node, then tap it again on the **Connect** tab to start a fresh attempt.
+- **Vozlišče ni najdeno:** Izklopite in znova vklopite Bluetooth. Na Androidu 11 in starejših preverite, ali so sistemske lokacijske storitve vklopljene. Te različice brez njih ne vrnejo rezultatov iskanja.
+- **Iskanja Bluetooth ni bilo mogoče začeti:** Poskusite znova, in če se napaka ponovi, izklopite in vklopite Bluetooth.
+- **Povezava se prekinja:** Približajte se vozlišču in preverite, ali je prisotno motenje.
+- **Seznanjanje ni uspelo ali se ni končalo:** Preverite, ali je odobreno dovoljenje **Bližnje naprave**, nato se ponovno seznanite.
+- **Seznanjanje zavrnjeno:** V nastavitvah Bluetootha v Androidu pozabite napravo in poskusite znova.
+- **Stabilne povezave tudi po ponovnih poskusih ni bilo mogoče vzpostaviti:** Aplikacija je po treh neuspelih rokovanjih nehala poskušati. Vozlišče, ki tu stalno odpove, se običajno sesuje ob ponovni povezavi. Vozlišče izklopite in ponovno vklopite, nato ga na zavihku **Povezava** tapnite, da začnete nov poskus.
 
-## USB Serial
+## USB serijski prenos
 
-USB connections provide a wired alternative, useful for desktop or when Bluetooth is unavailable.
+Povezave USB so žični način, uporaben za računalnik ali kadar Bluetooth ni na voljo.
 
-### Setup
+### Nastavitev
 
-1. Connect your node to your phone with a USB data cable. Charge-only cables carry no data lines, and a node on one never appears in the list.
-2. The app prompts for USB permission. Tap **Allow**.
-3. The connection is established automatically.
+1. Vozlišče priključite na telefon s podatkovnim kablom USB. Kabli samo za polnjenje nimajo podatkovnih žil, zato se vozlišče na takšnem kablu nikoli ne prikaže na seznamu.
+2. Aplikacija zahteva dovoljenje za USB. Tapnite **Dovoli**.
+3. Povezava se vzpostavi samodejno.
 
-> ℹ️ **Note:** USB connections require OTG support on Android devices.
+> ℹ️ **Opomba:** Povezave USB na napravah Android zahtevajo podporo OTG.
 
-### Troubleshooting USB
+### Odpravljanje težav z USB
 
-- **USB permission denied:** Unplug the node and plug it back in. Android asks again on reconnect.
-- **No node in the list:** Check that the cable carries data rather than only power, and that the phone supports OTG.
+- **Dovoljenje za USB zavrnjeno:** Izklopite vozlišče in ga ponovno priključite. Android ob ponovni povezavi vpraša znova.
+- **Vozlišče ni na seznamu:** Preverite, ali kabel prenaša podatke, ne samo napajanja, in ali telefon podpira OTG.
 
-## TCP/IP (Network)
+## TCP/IP (omrežje)
 
-Some MT_SW nodes support Wi-Fi/Ethernet connectivity, allowing TCP-based connections over your local network. Get the node onto your network first. Connect to it over Bluetooth or USB, open **Settings → Device configuration → Network**, and under **Wi-Fi Options** turn on **WiFi Enabled** and enter the **SSID** and **Password**. The Network screen appears only for nodes whose hardware supports Wi-Fi or Ethernet. Once the node has an address, come back and connect to it over the network.
+Nekatera vozlišča mreže podpirajo povezljivost Wi-Fi/Ethernet, kar omogoča povezave na osnovi TCP v vašem lokalnem omrežju. Najprej povežite vozlišče z omrežjem. Povežite se z njim prek Bluetootha ali USB, odprite **Nastavitve → Konfiguracija naprave → Omrežje** in v razdelku **Možnosti Wi-Fi** vklopite **WiFi omogočen** ter vnesite **SSID** in **Geslo**. Zaslon Omrežje se prikaže samo pri vozliščih, katerih strojna oprema podpira Wi-Fi ali Ethernet. Ko ima vozlišče naslov, se vrnite in se z njim povežite prek omrežja.
 
-### Connecting over the Network
+### Povezava prek omrežja
 
-1. Make sure the node is on the same local network as your phone or desktop.
-2. On the **Connect** tab, select **Network** in the transport selector.
-3. Choose the node one of two ways:
-   - **Scan for network devices**: toggle this on to auto-discover nodes that advertise themselves on the local network (mDNS / `_meshtastic._tcp`). Discovered devices appear in the list; tap one to connect.
-   - **Add device manually…**: enter the node's IP address (or hostname) and port (default: `4403`), or a `ws://` or `wss://` URL to reach it over WebSocket (below).
-4. Previously used network addresses are remembered under **Recent Network Devices** for reconnection (touch & hold to remove one).
+1. Prepričajte se, da je vozlišče v istem lokalnem omrežju kot vaš telefon ali računalnik.
+2. Na zavihku **Povezava** v izbirniku prenosa izberite **Omrežje**.
+3. Vozlišče izberite na enega od dveh načinov:
+   - **Išči omrežne naprave**: vklopite to možnost, da samodejno odkrijete vozlišča, ki se oglašajo v lokalnem omrežju (mDNS / `_meshtastic._tcp`). Odkrite naprave se prikažejo na seznamu; tapnite eno, da se povežete.
+   - **Dodaj napravo ročno…**: vnesite IP naslov (ali ime gostitelja) vozlišča in vrata (privzeto: `4403`) ali URL `ws://` ali `wss://`, da dosežete vozlišče prek WebSocketa (spodaj).
+4. Prej uporabljeni omrežni naslovi so zapomnjeni pod **Nedavne omrežne naprave** za ponovno povezavo (dotaknite se in držite, da enega odstranite).
 
 ### WebSocket
 
-A node whose firmware serves the WebSocket phone API answers at `/api/v1/ws`. Released firmware does not serve it yet. Enter its address as a URL, such as `ws://192.168.1.50` or `wss://meshtastic.local:9443`. The path defaults to `/api/v1/ws`, and the port goes in the URL, so the port field is not used. Nodes use a self-signed certificate that the app doesn't trust, so on Android and desktop connect with `ws://`.
+Vozlišče, katerega firmware streže API telefona WebSocket, odgovarja na `/api/v1/ws`. Izdani firmware tega še ne streže. Vnesite njegov naslov kot URL, na primer `ws://192.168.1.50` ali `wss://meshtastic.local:9443`. Pot je privzeto `/api/v1/ws`, vrata pa vpišete v URL, zato polje za vrata ni uporabljeno. Vozlišča uporabljajo samopodpisano potrdilo, ki ga aplikacija ne zaupa, zato na Androidu in računalniku se povežite z `ws://`.
 
-If the node has nothing at `/api/v1/ws`, the app says its firmware doesn't support WebSocket connections yet and to update the firmware or connect over TCP. If it refuses the connection for another reason, or the address has a different path, the app says to check that the path is `/api/v1/ws` and that the node's firmware has the WebSocket API. The app refuses a WebSocket address on port `4403`, the node's TCP API, and one whose scheme doesn't fit the port: `ws://` on `443` or `9443`, the ports firmware serves TLS on. Addresses that differ only in the letter case of the scheme or host, or in a default port (`80` for `ws://`, `443` for `wss://`) are the same device.
+Če vozlišče na `/api/v1/ws` nima ničesar, aplikacija sporoči, da firmware še ne podpira povezav WebSocket, in naj posodobite firmware ali se povežite prek TCP. Če zavrne povezavo iz drugega razloga ali ima naslov drugačno pot, aplikacija sporoči, naj preverite, ali je pot `/api/v1/ws` in ali firmware vozlišča ima API WebSocket. Aplikacija zavrne naslov WebSocket na vratih `4403`, to je TCP API vozlišča, in tudi naslov, katerega shema ne ustreza vratom: `ws://` na `443` ali `9443`, vratih, na katerih firmware streže TLS. Naslova, ki se razlikujeta samo po velikosti črk v shemi ali gostitelju ali po privzetih vratih (`80` za `ws://`, `443` za `wss://`), sta ista naprava.
 
-Network discovery uses mDNS, which only works when both your phone and the node are on the same subnet. If the phone is not on Wi-Fi at all, the app warns that a network scan may find nothing. On Android 17 and newer, the app needs the **Local network permission** to reach a node on your own Wi-Fi at all, not only to discover it, so typing the address by hand does not work around a denied permission. Grant it from the card on the Network pane, or from the **Permissions** section of **Settings**. A node on a public address, or one reached over a VPN, needs no permission.
+Odkrivanje omrežja uporablja mDNS, ki deluje samo, kadar sta telefon in vozlišče v istem podomrežju. Če telefon sploh ni na Wi-Fi, aplikacija opozori, da iskanje v omrežju morda ne bo nič našlo. Na Androidu 17 in novejših aplikacija za dostop do vozlišča v vašem Wi-Fi potrebuje **dovoljenje za lokalno omrežje**, ne samo za odkrivanje, zato ročni vnos naslova ne obide zavrnjenega dovoljenja. Odobrite ga s kartice v podoknu Omrežje ali v razdelku **Dovoljenja** v **Nastavitvah**. Vozlišče z javnim naslovom ali dostopno prek VPN ne potrebuje dovoljenja.
 
-### When to Use TCP
+### Kdaj uporabiti TCP
 
-- Node is on the same local network
-- Testing with a simulated node
-- Environments where Bluetooth has interference issues
+- Vozlišče je v istem lokalnem omrežju
+- Testiranje s simuliranim vozliščem
+- Okolja, kjer Bluetooth ima težave z motnjami
 
-### Wi-Fi Provisioning for mPWRD-OS
+### Nastavitev Wi-Fi za mPWRD-OS
 
-**Settings → Wi-Fi Provisioning for mPWRD-OS** is a separate, narrower tool. It sends Wi-Fi credentials over Bluetooth to **mPWRD-OS** devices only, using their own protocol. It does not configure Wi-Fi on an ordinary MT_SW node. It is available on Android, desktop and web.
+**Nastavitve → Nastavitev Wi-Fi za mPWRD-OS** je ločeno, ožje orodje. Poverilnice Wi-Fi pošilja prek Bluetootha samo napravam **mPWRD-OS**, z njihovim lastnim protokolom. Ne nastavlja Wi-Fi na običajnem vozlišču mesh. Na voljo je na Androidu, računalniku in spletu.
 
-1. Open the screen and wait while the app searches over Bluetooth, then tap your device in the list. Each row shows the device's name and signal strength, and its Bluetooth address where the platform reports one (Android, and desktop on Linux). On macOS, iOS and in the browser the platform hides the address, so choose by name. Tap **Scan again** if the device is not listed. In a browser, **Choose device** opens the browser's own list.
-2. A link that names a device by address shows that address and **Connect** and **Cancel** buttons first. Compare the address with the one on the device, then tap **Connect**. Where the platform does not report addresses, the link can't be used: the screen says so and you choose the device yourself.
-3. Tap **Scan for networks**, then pick a network from **Available networks**, or turn on **Hidden network** and type the name into **Network name (SSID)**.
-4. Enter the **Password** and tap **Apply**.
-When the device joins the network, the screen shows **Device Connected** with its **IP Address** (**IP unavailable** when it didn't report one), and a **Complete Device Setup** card with the default sign-in and an **Open SSH Client** button. Sign in over SSH to change the default username and password.
+1. Odprite zaslon in počakajte, da aplikacija išče prek Bluetootha, nato tapnite svojo napravo na seznamu. Vsaka vrstica prikazuje ime naprave in moč signala, ter njen naslov Bluetooth, kjer ga platforma sporoči (Android in računalnik z Linuxom). Na macOS, iOS in v brskalniku platforma naslov skrije, zato izbirate po imenu. Tapnite **Išči znova**, če naprave ni na seznamu. V brskalniku **Izberi napravo** odpre lastni seznam brskalnika.
+2. Povezava, ki napravo označi z naslovom, najprej pokaže ta naslov in gumba **Poveži** in **Prekliči**. Primerjajte naslov z naslovom na napravi, nato tapnite **Poveži**. Kjer platforma naslovov ne sporoča, povezave ni mogoče uporabiti: zaslon to sporoči, napravo pa izberete sami.
+3. Tapnite **Išči omrežja**, nato izberite omrežje iz **Razpoložljiva omrežja**, ali vklopite **Skrito omrežje** in v **Ime omrežja (SSID)** vpišite ime.
+4. Vnesite **Geslo** in tapnite **Uveljavi**.
+Ko se naprava pridruži omrežju, zaslon prikaže **Naprava povezana** z njenim **IP naslovom** (**IP ni na voljo**, če ga ni sporočila), in kartico **Dokončaj nastavitev naprave** s privzeto prijavo ter gumbom **Odpri odjemalec SSH**. Za spremembo privzetega uporabniškega imena in gesla se prijavite prek SSH.
 
-If the scan reports **No networks found** or fails outright, move the phone closer to the device and scan again. If **Failed to apply Wi-Fi configuration** comes back, check the password and try again.
+Če iskanje sporoči **Omrežij ni bilo najdenih** ali sploh ne uspe, približajte telefon napravi in ponovno iščite. Če se prikaže **Nastavitev Wi-Fi ni bilo mogoče uveljaviti**, preverite geslo in poskusite znova.
 
-## After Your First Connection
+## Po prvi povezavi
 
-Being connected is not the same as being able to transmit.
+Biti povezan ne pomeni, da lahko tudi oddajate.
 
-A node leaves the factory with no LoRa region set, and it does not transmit until you set one. The first time you connect such a node, the app opens a guided setup, and the **Connect** tab shows a **Set your region** card that reopens it. The setup opens on an introduction (**Next**, or **Not now** to leave) and takes you through four choices before a summary:
+Vozlišče iz tovarne nima nastavljene regije LoRa in ne oddaja, dokler je ne nastavite. Ob prvi povezavi s takim vozliščem aplikacija odpre vodeno nastavitev, zavihek **Povezava** pa prikaže kartico **Nastavi regijo**, ki vodeno nastavitev ponovno odpre. Nastavitev se začne z uvodom (**Naprej**, ali **Ne zdaj**, če želite zapustiti) in vas vodi skozi štiri izbire pred povzetkom:
 
-1. **Region.** Search the list for the region you are in. The app suggests the one that matches your language and region settings; confirm it or pick another. **Next** stays unavailable until a region is chosen.
-2. **Preset.** The modem preset sets the range and speed of the mesh, and everyone on a mesh uses the same one. **Save** writes the region and the preset together. On firmware older than 2.8 the node restarts after saving, and the setup continues once it reconnects.
-3. **Name.** Enter the names other people see in their node lists and on their maps. On firmware that offers it, the page also has a **Status Message**. **Save** writes the names, and **Skip** moves on without saving. Licensed operators skip this page.
-4. **Nearby meshes.** On a node with the [Mesh Beacon](discovery#mesh-beacon) module, turn on **Listen for beacons** to keep invitations from nearby meshes, then tap **Join** or **Add channel** on one you have heard.
+1. **Regija.** V seznamu poiščite regijo, v kateri ste. Aplikacija predlaga tisto, ki ustreza vašim jezikovnim in regijskim nastavitvam; potrdite jo ali izberite drugo. **Naprej** ostane nedostopen, dokler ni izbrana regija.
+2. **Predpostavljena konfiguracija.** Predpostavljena konfiguracija modema določa doseg in hitrost mesha, vsi v mesh pa uporabljajo isto. **Shrani** zapiše regijo in predpostavljeno konfiguracijo skupaj. Na firmwareu starejšem od 2.8 se vozlišče po shranjevanju znova zažene, nastavitev pa se nadaljuje, ko se ponovno poveže.
+3. **Ime.** Vnesite imena, ki jih drugi vidijo na seznamih vozlišč in na zemljevidih. Na firmwareu, ki to ponuja, stran ima tudi **Sporočilo o stanju**. **Shrani** zapiše imena, **Preskoči** pa gre naprej brez shranjevanja. Operaterji z licenco to stran preskočijo.
+4. **Bližnje mreže.** Na vozlišču z modulom [Mesh Beacon](discovery#mesh-beacon) vklopite **Poslušaj svetilnike**, da ohranite vabila bližnjih mrež, nato tapnite **Pridruži se** ali **Dodaj kanal** pri tisti, ki ste jo slišali.
 
-The setup writes only to the node you are connected to, and only while that connection holds. If you close the setup, the app doesn't open it for that node again on its own. Once the region is set, the card reads **Edit radio settings**. The **Settings** screen has a row for your own node that reads **Set up radio** until the region is set and **Edit radio settings** after.
+Nastavitev piše samo v vozlišče, s katerim ste povezani, in samo dokler ta povezava traja. Če nastavitev zaprete, je aplikacija za to vozlišče ne bo več sama odprla. Ko je regija nastavljena, kartica ni več prikazana. Zaslon **Nastavitve** ima vrstico za vaše vozlišče, ki piše **Nastavi radio**, dokler regija ni nastavljena, in **Uredi nastavitve radia** potem.
 
-Once the region is set, the tab also warns you if the node is receive-only: a **Transmit is disabled** card, reading "This device can receive but will not send anything over LoRa." Tap it to open the LoRa screen and turn **Transmit Enabled** back on. An unset region already stops the node transmitting, so the app names that first and holds the transmit card back until you have set a region.
+Ko je regija nastavljena, zavihek vas tudi opozori, če je vozlišče samo za sprejem: kartica **Oddajanje je onemogočeno** z besedilom „Ta naprava lahko sprejema, vendar prek LoRa ne bo nič oddajala.“ Tapnite jo, da odprete zaslon LoRa, in ponovno vklopite **Oddajanje omogočeno**. Nenastavljena regija že sama ustavi oddajanje vozlišča, zato aplikacija to imenuje najprej in kartico oddajanja zadrži, dokler ne nastavite regije.
 
-These cards appear only for the node you are connected to when it is not in managed mode and its settings are writable.
+Te kartice se prikažejo samo za vozlišče, s katerim ste povezani, kadar ni v upravljanem načinu in so njegove nastavitve nastavljive.
 
-For more information, see [Settings — Radio & User](settings-radio-user#lora-config).
+Za več informacij glejte [Nastavitve — Radio in uporabnik](settings-radio-user#lora-config).
 
-### Transparent mode
+### Prosojni način
 
-A node in transparent mode is the radio for another program, such as meshtasticd. It passes raw LoRa frames to that program and does nothing else, so messaging, positions, node updates and remote admin do not work from the app.
+Vozlišče v prosojnem načinu je radio za drug program, na primer meshtasticd. Surove okvirje LoRa posreduje temu programu in nič drugega, zato sporočila, položaji, posodobitve vozlišč in oddaljeno upravljanje iz aplikacije ne delujejo.
 
-When you connect to a node that has transparent mode on, the app shows a notice with two choices:
+Ko se povežete z vozliščem, na katerem je prosojni način vklopljen, aplikacija prikaže obvestilo z dvema izbirama:
 
-- **Turn off** clears transparent mode and leaves every other LoRa setting as it was. This stops any host that is using the node as its radio. The app reports success once the node confirms the setting is off. If the node still reports it on, or does not answer, the notice says so and offers **Retry**.
-- **Leave on** closes the notice. A **Transparent mode is on** card stays on the **Connections** tab for the rest of the connection; tap it to open the notice again. The notice also returns the next time you connect to the node.
+- **Izklopi** prosojni način izključi in pusti vse druge nastavitve LoRa, kot so bile. To ustavi vsakega gostitelja, ki vozlišče uporablja kot svoj radio. Aplikacija sporoči uspeh, ko vozlišče potrdi, da je nastavitev izklopljena. Če vozlišče še vedno prijavi, da je vklopljena, ali ne odgovori, obvestilo to pove in ponudi **Poskusi znova**.
+- **Pusti vklopljeno** zapre obvestilo. Kartica **Prosojni način je vklopljen** ostane na zavihku **Povezave** za preostanek povezave; tapnite jo, da obvestilo ponovno odprete. Obvestilo se vrne tudi ob naslednji povezavi z vozliščem.
 
-While transparent mode is on, the message composer is replaced by a line saying that sending is off, and a resend or a reaction is refused with the same reason. A reply typed into a message notification is refused too, and a notification says why.
+Dokler je prosojni način vklopljen, sestavljalnik sporočil nadomesti vrstica, ki pove, da je pošiljanje izklopljeno, ponovno pošiljanje ali odziv pa sta zavrnjena z istim razlogom. Odgovor, vpisan v obvestilo o sporočilu, je prav tako zavrnjen, obvestilo pa pove zakaj.
 
-You can also change the setting on **Settings → LoRa**, on the **Advanced** card, for the node you are connected to. Turning it off there is confirmed the same way: the notice reads the setting back and reports the result. Turning it on is confirmed too: the save finishes once the node reports transparent mode on. Firmware that does not support transparent mode ignores the setting, and the save then says so.
+Nastavitev lahko spremenite tudi v **Nastavitve → LoRa**, na kartici **Napredno**, za vozlišče, s katerim ste povezani. Izklop tam se potrdi enako: obvestilo nastavitev prebere in prijavi rezultat. Vklop se prav tako potrdi: shranjevanje se konča, ko vozlišče prijavi, da je prosojni način vklopljen. Firmware, ki prosojnega načina ne podpira, nastavitev prezre, shranjevanje pa to tudi sporoči.
 
-## Live Update
+## Prilagodljiva obvestila
 
-On Android 16 and newer, the **Connect** tab has a **Live Update** row while you are connected. It puts one thing you choose in the status bar and in the MT_SW notification in the notification shade; nothing changes inside the app:
+Na Androidu 16 in novejših ima **Nastavitve** vrstico **Prilagodljiva obvestila** tik nad informacijskim razdelkom (ob upravljanju obvestil aplikacije). Vrstica v vrstico stanja in obvestilo storitve da eno stvar, ki jo izberete:
 
-- **Mesh status:** the connection, how many nodes are online, your unread messages and your node's battery. The status bar shows the nodes online, such as `5/12`.
-- **Track a node:** one node's battery, signal, when it was last heard, its hops and its distance from your node. The status bar shows its battery, or how long ago it was heard when it reports no battery. Pick the node from a list with favorites first, then the most recently heard, or search it by name.
+- **Stanje mesh:** vse o vašem vozlišču — povezava, koliko vozlišč je na spletu, neprebrana sporočila, baterija, čas delovanja, obremenitev kanala in zrak, promet (poslano, prejeto, slabo, podvojeno, posredovano), raven hrupa in obremenitev strojne opreme: procesor (CPU), RAM, flash, PSRAM in moč signala Wi-Fi (kar vozlišče sporoča). Vrstica stanja prikaže vozlišča na spletu, na primer `5/12`.
+- **Sledi vozlišču:** baterija izbranega vozlišča, signal, vloga, obremenitev kanala in zraka, promet ter obremenitev procesorja in pomnilnika (kar je vozlišče zadnje poslalo), kdaj je bilo nazadnje slišano, njegovi skoki in razdalja od vašega vozlišča. Vrstica stanja prikaže njegovo baterijo ali koliko je minilo od zadnjega slišanja, če baterije ne sporoča. Izberite vozlišče s seznama, kjer so najprej priljubljena, nato zadnje slišana, ali ga poiščite po imenu.
 
-Tap the row to start one or switch to the other. Only one runs at a time, and it is off until you start it. On a node's details, **Track in Live Update** starts tracking that node directly.
+Tapnite vrstico, da začnete eno, preklopite na drugo ali ustavite. Hkrati teče samo ena, izklopljena pa je, dokler je ne zaženete. V podrobnostih vozlišča **Sledi v prilagodljivih obvestilih** začne sledenje temu vozlišču neposredno.
 
-While one runs, the row says what it shows and has a **Stop** button, and the notification itself has a **Stop Live Update** action. Either ends it and leaves the radio connected; the notification goes back to its usual connection state and mesh statistics.
+Dokler teče, vrstica pove, kaj prikazuje, in ima gumb **Ustavi**, obvestilo storitve pa ima dejanje **Ustavi prilagodljiva obvestila**. Oboje jo konča in pusti radio povezan; obvestilo se vrne v običajno stanje povezave in statistike mesha.
 
-A dropped link keeps it running and shows the connection state until the node is back. Disconnecting, switching nodes, or deleting or ignoring the tracked node stops it. If the row says Live Updates are turned off for MT_SW, Android shows it as an ordinary notification until you allow them in system settings.
+Prekinjena povezava jo pusti delovati in prikazuje stanje povezave, dokler vozlišče ne vrne. Prekinitev povezave, preklop vozlišča ali brisanje ali ignoriranje sledenega vozlišča jo ustavi. Če vrstica pove, da so prilagodljiva obvestila za aplikacijo izklopljena, jo Android prikaže kot običajno obvestilo, dokler v sistemskih nastavitvah ne dovolite obvestil.
 
-## Reconnection Behavior
+## Obnašanje ob ponovni povezavi
 
-The app reconnects to the last selected node on startup. You can switch transports from the **Connect** tab at any time.
+Aplikacija se ob zagonu ponovno poveže z zadnjim izbranim vozliščem. Prenos lahko kadarkoli zamenjate na zavihku **Povezava**.
 
-A node serves one WebSocket connection at a time. When another app takes it ("Another app took this radio's WebSocket connection"), or the node closes it over a message that was too large, the app does not reconnect on its own, even when the network comes back. Connect again from the **Connect** tab to take it back.
+Vozlišče streže eno povezavo WebSocket naenkrat. Ko jo vzame druga aplikacija („Druga aplikacija je prevzela povezavo WebSocket tega radia“) ali jo vozlišče zapre zaradi predolgega sporočila, se aplikacija ne poveže sama, tudi ko se omrežje vrne. Za ponovni prevzem se povežite znova z zavihka **Povezava**.
 
-To disconnect, tap the disconnect button on the **Connect** tab:
+Če želite prekiniti povezavo, tapnite gumb za prekinitev na zavihku **Povezava**:
 
-![Disconnect from the node](../../assets/screenshots/connections_disconnect.png)
+![Prekinitev povezave z vozliščem](../../assets/screenshots/connections_disconnect.png)
 
-## Quick Settings Tile
+## Hitra nastavitev (ploščica)
 
-On Android you can add a **MT_SW** tile to Quick Settings: pull down the notification shade, tap the edit (pencil) button, and drag the tile into place.
+Na Androidu lahko v **Hitre nastavitve** dodate ploščico **MT_SW_APP**: povlecite navzdol zaslon z obvestili, tapnite gumb za urejanje (svinčnik) in ploščico povlecite na mesto.
 
-- **Connected** - the tile is on and shows your node's short name. Tap it to disconnect, the same as the disconnect button on the **Connect** tab.
-- **Connecting** - the tile is on and reads "Connecting". Tap it to cancel.
-- **Disconnected** or **Device sleeping** - the tile is off. Tap it to reconnect to the node you last selected.
-- **No device selected** - tap the tile to open the **Connect** tab and pick a node.
+- **Povezano** - ploščica je vklopljena in prikazuje kratko ime vašega vozlišča. Tapnite jo, da prekinete povezavo, enako kot gumb za prekinitev na zavihku **Povezava**.
+- **Povezovanje** - ploščica je vklopljena in piše „Povezovanje“. Tapnite jo, da prekličete.
+- **Brez povezave** ali **Naprava spi** - ploščica je izklopljena. Tapnite jo, da se ponovno povežete z vozliščem, ki ste ga nazadnje izbrali.
+- **Ni izbrane naprave** - tapnite ploščico, da odprete zavihek **Povezava** in izberete vozlišče.
 
-Disconnecting forgets the selected node, so after a disconnect the tile opens the **Connect** tab. If Android does not let the app reconnect in the background, the tile opens the app instead and the connection starts from there. On a locked phone the tile asks you to unlock first.
+Prekinitev povezave pozabi izbrano vozlišče, zato po prekinitvi ploščica odpre zavihek **Povezava**. Če Android aplikaciji ne dovoli ponovne povezave v ozadju, ploščica namesto tega odpre aplikacijo in se povezava začne od tam. Na zaklenjenem telefonu ploščica najprej zahteva odklep.
 
-## Desktop Connections
+## Povezave na računalniku
 
-On Desktop (Linux/macOS/Windows), the app supports:
+Na računalniku (Linux/macOS/Windows) aplikacija podpira:
+- **Bluetooth (BLE)** — prek knjižnice Kable; deluje na macOS, Linuxu in Windows
+- **USB serijski prenos** — glavna žična povezava
+- **TCP/IP** — za vozlišča, povezana z omrežjem, ali [WebSocket](#websocket) z URL `ws://`
 
-- **Bluetooth (BLE)** — via the Kable library; works on macOS, Linux, and Windows
-- **USB Serial** — primary wired connection method
-- **TCP/IP** — for network-connected nodes, or [WebSocket](#websocket) with a `ws://` URL
+Za podrobnosti, značilne za platformo, in bližnjice na tipkovnici glejte [Namizno aplikacijo](desktop).
 
-See [Desktop App](desktop) for platform-specific details and keyboard shortcuts.
+## Povezave v spletu
 
-## Web Connections
+Spletna aplikacija doseže radio prek lastnih vmesnikov brskalnika za Bluetooth in serijska vrata ter prek [WebSocketa](#websocket) v omrežju, zato je na voljo, kar podpira brskalnik:
 
-The web app reaches a radio through the browser's own Bluetooth and serial APIs, and over [WebSocket](#websocket) on the network, so what it offers depends on the browser:
+| Prenos | Deluje v |
+|---|---|
+| Bluetooth | Chrome, Edge in Opera na Windows, macOS, ChromeOS in Androidu. Chrome na Linuxu potrebuje `chrome://flags/#enable-experimental-web-platform-features`. |
+| USB serijski prenos | Chrome, Edge in Opera na računalniku. |
+| Omrežje | Vsak brskalnik, do vozlišča, ki streže API telefona WebSocket. Brskalnik ne more odpreti povezave TCP na vratih `4403`. |
 
-| Transport  | Works in                                                                                                                                                                           |
-| ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Bluetooth  | Chrome, Edge and Opera on Windows, macOS, ChromeOS and Android. Chrome on Linux needs `chrome://flags/#enable-experimental-web-platform-features`. |
-| USB serial | Chrome, Edge and Opera on a computer.                                                                                                                              |
-| Network    | Every browser, to a node that serves the WebSocket phone API. A browser cannot open the TCP connection on port `4403`.                             |
+Izbirnik prikaže samo prenose, ki jih ima ta brskalnik, kartica pa pove, kaj manjka in kateri brskalniki to imajo. Firefox in Safari nimata ne Bluetootha ne serijskih vrat, zato ponujata samo **Omrežje**.
 
-The selector shows only the transports this browser has, and a card names what is missing and which browsers have it. Firefox and Safari have neither Bluetooth nor serial, so they offer only **Network**.
+- **Bluetooth:** **Išči Bluetooth naprave** odpre izbirnik naprav brskalnika. Izbira vozlišča tam je izbira, aplikacija se takoj poveže. Vozlišče, ki zahteva seznanjanje, sistem vpraša za kodo PIN, tisto z zaslona vozlišča ali njegovo fiksno kodo PIN.
+- **USB serijski prenos:** brskalnik prikaže samo vrata, ki ste temu spletnemu mestu dovolili uporabljati, zato se priključeno vozlišče ne prikaže samo od sebe. **Dodaj serijsko napravo…** odpre izbirnik vrat brskalnika, filtriran na čipe in plošče USB serijskih vrat, ki jih vozlišča mesh uporabljajo, in poveže z vrati, ki jih izberete. **Pokaži vsa serijska vrata…** ga odpre brez filtra. Znana plošča se prikaže z imenom, na primer RAK4631, druga vrata pa z oznako čipa ali ID-jem USB.
+- **Omrežje:** **Dodaj napravo ročno…** sprejme URL `ws://` ali `wss://` ali samo gostitelja. Samo gostitelj na vratih `443` ali `9443`, vratih, na katerih firmware streže TLS, se poveže z `wss://`, na vratih `80` pa z `ws://`; na drugih vratih uporabi `wss://`, če je sama stran odprta prek `https://`, sicer `ws://`. Pri meshtasticd uporabite vrata `9443`: njegova navadna `HTTPPort` posluša samo na samem vozlišču, razen če je nastavljen `HTTPBindAll`. Naslov IPv6 gre v oklepaje, na primer `[fd00::1]`. V brskalniku iskanja omrežja ni. Naslov `wss://` najprej potrebuje sprejeto potrdilo vozlišča: v zavihku odprite `https://` in naslov ter vrata vozlišča, na primer `https://192.168.1.50:9443`, ter sprejmite opozorilo. Chrome ob prvem dostopu strani, odprte prek `https://`, do vozlišča vpraša za dovoljenje za dostop do lokalnega omrežja; nekateri brskalniki blokirajo naslov `ws://` s takšne strani, zato tam uporabite `wss://`. Brskalnik ne pove strani, zakaj je WebSocket odpovedal, zato sporočilo aplikacije navede, kaj preveriti za naslov, ki ga je poskusila.
 
-- **Bluetooth:** **Scan for Bluetooth devices** opens the browser's device chooser. Picking a node there is the selection, and the app connects at once. A node that needs pairing makes the system ask for its PIN, the one on the node's screen or its fixed PIN.
-- **USB serial:** the browser lists only the ports you have allowed this site to use, so a plugged-in node does not appear on its own. **Add serial device…** opens the browser's port chooser, filtered to the USB serial chips and boards MT_SW nodes use, and connects to the port you pick. **Show all serial ports…** opens it unfiltered. A known board shows by name, such as RAK4631, and other ports by their chip or USB ID.
-- **Network:** **Add device manually…** takes a `ws://` or `wss://` URL, or a bare host. A bare host on port `443` or `9443`, the ports firmware serves TLS on, connects with `wss://`, and on port `80` with `ws://`; on any other port it uses `wss://` when the page itself was opened over `https://` and `ws://` otherwise. On meshtasticd use port `9443`: its plain `HTTPPort` listens only on the node itself unless `HTTPBindAll` is set. An IPv6 address goes in brackets, such as `[fd00::1]`. There is no network scan in a browser. A `wss://` address needs the node's certificate accepted first: open `https://` and the node's address and port in a tab, such as `https://192.168.1.50:9443`, and accept the warning. Chrome asks to allow local network access the first time a page opened over `https://` reaches a node; some browsers block a `ws://` address from such a page, so use `wss://` there. A browser does not tell the page why a WebSocket failed, so the app's message lists what to check for the address it tried.
+## Sorodne teme
 
-## Related Topics
-
-- [Getting Started](onboarding) — first-launch setup and permissions
-- [Settings — Radio & User](settings-radio-user) — Bluetooth, region, and network configuration
-- [Messages & Channels](messages-and-channels) — send your first message once the node is connected
-- [Nodes](nodes) — see who else is on your mesh
-- [Desktop App](desktop) — desktop-specific connection details
-- [Supported devices](https://meshtastic.org/docs/hardware/devices) — full list of compatible nodes on meshtastic.org
+- [Začetek](onboarding) — prva nastavitev in dovoljenja ob zagonu
+- [Nastavitve — Radio in uporabnik](settings-radio-user) — Bluetooth, regija in omrežna konfiguracija
+- [Sporočila in kanali](messages-and-channels) — pošiljanje prvega sporočila, ko je vozlišče povezano
+- [Vozlišča](nodes) — poglejte, kdo je še v vašem mesh
+- [Namizna aplikacija](desktop) — podrobnosti povezave na računalniku
+- [Podprte naprave](https://meshtastic.org/docs/hardware/devices) — celoten seznam združljivih vozlišč na meshtastic.org

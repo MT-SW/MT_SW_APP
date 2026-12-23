@@ -1,8 +1,8 @@
 ---
-title: Settings — Modules & Admin
-parent: User Guide
+title: Nastavitve — Moduli in skrbništvo
+parent: Uporabniški priročnik
 nav_order: 8
-last_updated: 2026-11-25
+last_updated: 2026-11-20
 description: Configure optional feature modules (MQTT, telemetry, canned messages, TAK, and more) and perform device administration.
 aliases:
   - modules
@@ -10,402 +10,339 @@ aliases:
   - administration
 ---
 
-# Settings — Modules & Admin
+# Nastavitve — Moduli in skrbništvo
 
-Configure optional feature modules and perform device administration. Modules extend MT_SW with specialized capabilities — each can be independently enabled or disabled.
+Nastavite izbirne funkcijske module in izvajajte skrbniška dejanja za napravo. Moduli razširijo MT_SW s posebnimi zmožnostmi — vsak je mogoče neodvisno vklopiti ali izklopiti.
 
-Enable only the modules you use. Disabling unused modules reduces airtime, saves battery, and simplifies your configuration. A module you expect can be missing for three reasons: your node's role doesn't enable it, your firmware is older than the release that added it, or the firmware build excludes it for this hardware.
+Vklopite samo module, ki jih uporabljate. Izklop neuporabljenih modulov zmanjša zasedenost etra, prihrani baterijo in poenostavi nastavitve. Modul, ki ga pričakujete, lahko manjka iz treh razlogov: vloga vašega vozlišča ga ne omogoča, vaša programska oprema je starejša od izdaje, ki ga je dodala, ali gradnja programske opreme ga za to strojno opremo izključuje.
 
-Module settings use a card-based layout with toggle switches, dropdowns, text fields, and sliders:
+Nastavitve modulov uporabljajo postavitev s karticami, s stikali za vklop in izklop, spustnimi seznami, polji za besedilo in drsniki:
 
-![A toggle setting in the on position](../../assets/screenshots/settings_switch.png)
+![Nastavitev s stikalom v položaju vklopljeno](../../assets/screenshots/settings_switch.png)
 
-![A dropdown setting, expanded to show its list of options](../../assets/screenshots/settings_dropdown.png)
+![Spustna nastavitev, razširjena in prikazuje seznam možnosti](../../assets/screenshots/settings_dropdown.png)
 
-![A text field setting with a value entered](../../assets/screenshots/settings_text_field.png)
+![Nastavitev s poljem za besedilo, v katerega je vpisana vrednost](../../assets/screenshots/settings_text_field.png)
 
-![A module settings card with its title and grouped controls](../../assets/screenshots/settings_titled_card.png)
+![Kartica nastavitev modula z naslovom in združenimi kontrolniki](../../assets/screenshots/settings_titled_card.png)
 
-## Nastavitev modula
+## Konfiguracija modulov
 
-Every module lives under **Settings → Module configuration**.
+Vsi moduli so pod **Nastavitve → Konfiguracija modulov**.
 
-Saving a module screen restarts the node: the button reads **Save & restart**, and the node is unreachable for a few seconds afterwards. External Notification and Mesh Beacon are the exceptions: their button reads **Save**. External Notification may still restart the node for some changes, while a Mesh Beacon change applies without a restart.
+Shranjevanje zaslona modula ponovno zažene vozlišče: gumb se glasi **Shrani in ponovno zaženi**, vozlišče pa je nekaj sekund po tem nedosegljivo. Izjemi sta Zunanje obvestilo in Mesh Beacon: njun gumb se glasi **Shrani**. Zunanje obvestilo lahko pri nekaterih spremembah še vedno ponovno zažene vozlišče, medtem ko se sprememba Mesh Beacon uveljavi brez ponovnega zagona.
 
-### MQTT module
+### Modul MQTT
 
-Bridges mesh messages to and from an MQTT broker for internet connectivity. This is how you extend your mesh beyond LoRa range or integrate with home automation systems.
+Poveže sporočila mesh z brokerjem MQTT za povezavo z internetom. Tako razširite svoj mesh onkraj dosega LoRa ali ga povežete s sistemi za domačo avtomatizacijo.
 
-| Setting                | Opis                                                                                                                                                                                                                                                                             | Default               |
-| ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------- |
-| Address                | MQTT broker address                                                                                                                                                                                                                                                              | `mqtt.meshtastic.org` |
-| Encryption Enabled     | Publish packets still encrypted with the channel key                                                                                                                                                                                                                             | On                    |
-| JSON Output Enabled    | Publish and consume MQTT messages as JSON. Shown only for a node on firmware older than 2.8, which removed JSON support, or while the setting is still on                                                                                        | Off                   |
-| Map Reporting          | Publish position to the public map — see the map reporting card that follows                                                                                                                                                                                                     | Off                   |
-| MQTT Client Proxy      | Let the connected app carry the node's MQTT traffic, instead of the node reaching the broker itself                                                                                                                                                                              | Off                   |
-| MQTT Enabled           | Turn the MQTT bridge on                                                                                                                                                                                                                                                          | Off                   |
-| MQTT proxy in this app | The app-side half of **MQTT Client Proxy**: whether this app acts as that relay. It shows whether the relay is running, and can be turned on only while **MQTT Enabled** and **MQTT Client Proxy** are both on. See [MQTT](mqtt) | —                     |
-| Password               | Authentication password                                                                                                                                                                                                                                                          | The public broker's   |
-| Root Topic             | Base MQTT topic path                                                                                                                                                                                                                                                             | `msh`                 |
-| TLS Enabled            | Use a secure connection                                                                                                                                                                                                                                                          | Off                   |
-| Username               | Authentication username                                                                                                                                                                                                                                                          | The public broker's   |
-
-Turning **Map Reporting** on reveals a consent card headed _Consent to Share Unencrypted Node Data
-via MQTT_, with an **I agree.** switch under it. The rest of the card doesn't exist on screen
-until you agree:
+| Nastavitev | Opis | Privzeto |
+|------------|------|----------|
+| Naslov | Naslov brokerja MQTT | `mqtt.meshtastic.org` |
+| Šifriranje vklopljeno | Objavljeni paketi ostanejo šifrirani s ključem kanala | Vklopljeno |
+| JSON izhod vklopljen | Objavljaj in sprejemaj sporočila MQTT kot JSON. Prikazano samo za vozlišče s programsko opremo, starejšo od 2.8, ki je podporo za JSON odstranila, ali dokler je nastavitev še vklopljena | Izklopljeno |
+| Poročanje na zemljevid | Objavi položaj na javni zemljevid — glejte kartico poročanja na zemljevid, ki sledi | Izklopljeno |
+| MQTT Client Proxy | Naj povezana aplikacija prenaša promet MQTT vozlišča, namesto da do brokerja pride vozlišče samo | Izklopljeno |
+| MQTT vklopljen | Vklopi most MQTT | Izklopljeno |
+| MQTT posrednik v tej aplikaciji | Aplikacijski del nastavitve **MQTT Client Proxy**: ali ta aplikacija deluje kot posrednik. Prikazuje, ali posrednik teče, in se lahko vklopi samo, kadar sta **MQTT vklopljen** in **MQTT Client Proxy** vklopljena. Glejte [MQTT](mqtt) | — |
+| Geslo | Geslo za overitev | Javnega brokerja |
+| Korenska tema | Osnovna pot MQTT tem | `msh` |
+| TLS vklopljen | Uporabi varno povezavo | Izklopljeno |
+| Uporabniško ime | Uporabniško ime za overitev | Javnega brokerja |
 
-| Setting                  | Opis                                                                                                                                                                                     |
-| ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| I agree. | Explicit consent to transmit your node data, including an approximate position, unencrypted. Map reporting doesn't start without it                                      |
-| Map Publish Interval     | How often to report. A dropdown of fixed intervals from 1 hour to 72 hours — nothing shorter is offered                                                                  |
-| Precision slider         | The slider has no label of its own. It sets how coarsely your position is published, from 12 to 15; the line beneath reads _±_ the resulting distance, in your own units |
+Ko vklopite **Poročanje na zemljevid**, se prikaže kartica privolitve z naslovom *Privolitev v deljenje nešifriranih podatkov vozlišča
+prek MQTT*, pod njo pa stikalo **Strinjam se.** Preostanek kartice na zaslonu ne obstaja, dokler ne privolite:
 
-See [MQTT](mqtt) for a detailed usage guide including encryption, privacy, and broker setup.
+| Nastavitev | Opis |
+|------------|------|
+| Strinjam se. | Izrecna privolitev za oddajanje podatkov vašega vozlišča, vključno z ocenjenim položajem, nešifrirano. Poročanje na zemljevid se brez nje ne zažene |
+| Interval objave na zemljevid | Kako pogosto poročati. Spustni seznam fiksnih intervalov od 1 do 72 ur — krajših ni na voljo |
+| Drsnik natančnosti | Drsnik nima lastnega imena. Določa, kako grobo se objavi vaš položaj, od 12 do 15; črta pod njim prikazuje *±* ustrezno razdaljo v vaših enotah |
 
-### Serial module
-
-Enables serial port communication for external device integrations (GPS modules, sensors, or custom hardware). When enabled, the node's serial port can send and receive protobuf or text data, allowing external microcontrollers or computers to interact with the mesh.
+Za podroben vodnik po uporabi, vključno s šifriranjem, zasebnostjo in nastavitvijo brokerja, glejte [MQTT](mqtt).
 
-| Setting                                                                                          | Opis                                                                                                                                                                                                                                | Default |
-| ------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
-| Baud                                                                                             | Port speed, from **110 Baud** to **921600 Baud**                                                                                                                                                                                    | Default |
-| Echo                                                                                             | Echo packets you send back over the serial port                                                                                                                                                                                     | Off     |
-| Mode                                                                                             | Which protocol the port speaks: **Default**, **Simple**, **Protobufs**, **Text Message**, **NMEA Positions**, or **CalTopo**, plus `WS85`, `VE_DIRECT`, `MS_CONFIG`, `LOG` and `LOGTEXT` under their firmware names | Default |
-| Override Console Serial Port                                                                     | Take over the port the debug console normally uses                                                                                                                                                                                  | Off     |
-| Receive data (rxd) GPIO pin / Transmit data (txd) GPIO pin | GPIO pins for the serial connection                                                                                                                                                                                                 | 0       |
-| Serial Enabled                                                                                   | Turn serial communication on                                                                                                                                                                                                        | Off     |
-| Časovna omejitev                                                                                 | How long to wait before treating received data as a complete packet. 0 uses 250 ms                                                                                                                                  | 0       |
+### Modul Serijska vrata
 
-### External Notification module
+Omogoča serijsko komunikacijo za zunanje naprave (GPS module, senzorje ali strojno opremo po meri). Ko je vklopljen, lahko serijska vrata vozlišča pošiljajo in sprejemajo podatke protobuf ali besedilo, tako da zunanji mikrokrmilniki ali računalniki sodelujejo z meshom.
 
-Controls buzzer, LED, or vibration alerts on your node hardware. Useful for devices that need to physically signal when a message arrives — particularly helpful for unattended or outdoor installations.
-
-There are two independent triggers — an incoming **message**, and a received **bell** character —
-and each can drive the LED, the buzzer and the vibration motor separately, giving six toggles. The
-firmware turns the module on, and picks the outputs, on hardware that has a buzzer, vibration motor
-or notification LED; elsewhere everything starts off.
-
-| Setting                                                                                                              | Opis                                                                                                                                   |
-| -------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| Active                                                                                                               | Whether the LED pin is active high or low. Shown once **Output pin GPIO** is set                                       |
-| Alert when receiving a bell / Alert GPIO buzzer when receiving a bell / Alert GPIO vibra motor when receiving a bell | Which outputs fire on a received bell character                                                                                        |
-| Alert when receiving a message / Alert GPIO buzzer when receiving a message / Vibra Motor Alert                      | Which outputs fire on an incoming message                                                                                              |
-| External Notification Enabled                                                                                        | Master toggle for the module                                                                                                           |
-| GPIO Output Duration                                                                                                 | How long a single alert lasts                                                                                                          |
-| Nag Timeout                                                                                                          | Keep repeating the alert for this long until it is acknowledged. **Unset** disables nagging                            |
-| Output pin GPIO                                                                                                      | Pin the LED is wired to                                                                                                                |
-| Output pin buzzer GPIO                                                                                               | Pin the buzzer is wired to                                                                                                             |
-| Output pin vibra GPIO                                                                                                | Pin the vibration motor is wired to                                                                                                    |
-| Ringtone                                                                                                             | The tone played on a PWM buzzer, in RTTTL. Can be imported from a file                                                 |
-| Use I2S As Buzzer                                                                                                    | Send the alert through an I2S audio output instead                                                                                     |
-| Use PWM Buzzer                                                                                                       | Drive the buzzer with PWM, which allows tones rather than a single pitch. Shown once **Output pin buzzer GPIO** is set |
+| Nastavitev | Opis | Privzeto |
+|------------|------|----------|
+| Hitrost | Hitrost vrat, od **110 Baud** do **921600 Baud** | Privzeto |
+| Odmev | Pošlji pakete, ki jih pošljete, nazaj prek serijskih vrat | Izklopljeno |
+| Način | Protokol, ki ga vrata uporabljajo: **Privzeto**, **Preprosto**, **Protobufs**, **Sporočilo z besedilom**, **Položaji NMEA** ali **CalTopo**, ter `WS85`, `VE_DIRECT`, `MS_CONFIG`, `LOG` in `LOGTEXT` pod imeni v programski opremi | Privzeto |
+| Prevzemi serijska vrata konzole | Prevzemi vrata, ki jih običajno uporablja konzola za odpravljanje napak | Izklopljeno |
+| GPIO pin za sprejem podatkov (rxd) / GPIO pin za oddajanje podatkov (txd) | GPIO pini za serijsko povezavo | 0 |
+| Serijska komunikacija vklopljena | Vklopi serijsko komunikacijo | Izklopljeno |
+| Časovna omejitev | Kako dolgo počakati, preden se prejeti podatki obravnavajo kot celoten paket. 0 uporabi 250 ms | 0 |
 
-### Store & Forward module
+### Modul Zunanje obvestilo
 
-Buffers messages for nodes that were temporarily offline, then replays them when those nodes reconnect. Essential for meshes where nodes go in and out of range regularly — ensures messages aren't lost during brief disconnections. A server needs an ESP32 with PSRAM or a Linux `meshtasticd` node. A node in the Router or Router Late role acts as a server even with the server setting off.
+Upravlja zvočnik, LED ali vibriranje na strojni opremi vozlišča. Uporabno za naprave, ki morajo fizično opozoriti, ko prispe sporočilo — še posebej za nenadzorovane ali zunanje namestitve.
 
-| Setting                   | Opis                                                                               | Default |
-| ------------------------- | ---------------------------------------------------------------------------------- | ------- |
-| History Return Max        | Most stored messages returned per request. 0 uses 25               | 0       |
-| History Return Window     | How far back, in minutes, stored messages are returned. 0 uses 240 | 0       |
-| Number of records         | Most messages to store. 0 uses three quarters of the free PSRAM    | 0       |
-| Send Heartbeat            | Periodically announce that this node is a store-and-forward server                 | Off     |
-| Server                    | Act as a store-and-forward server for the mesh                                     | Off     |
-| Store and Forward Enabled | Turn store and forward on                                                          | Off     |
+Obstajata dva neodvisna sprožilca — dohodno **sporočilo** in prejet znak **zvonec** —
+vsak pa lahko ločeno sproži LED, zvočnik in vibracijski motor, kar daje šest stikal. Programska oprema modul vklopi in izbere izhode na strojni opremi z zvočnikom, vibracijskim motorjem ali LED za obvestila; drugje je vse izklopljeno.
 
-### Range Test module
+| Nastavitev | Opis |
+|------------|------|
+| Aktivno | Ali je LED pin aktiven visoko ali nizko. Prikazano, ko je nastavljen **GPIO izhodni pin** |
+| Opozori ob prejemu zvonca / GPIO zvočnik ob prejemu zvonca / GPIO vibracijski motor ob prejemu zvonca | Kateri izhodi se sprožijo ob prejetem znaku zvonec |
+| Opozori ob prejemu sporočila / GPIO zvočnik ob prejemu sporočila / Opozorilo z vibriranjem | Kateri izhodi se sprožijo ob dohodnem sporočilu |
+| Zunanje obvestilo vklopljeno | Glavno stikalo za modul |
+| Trajanje GPIO izhoda | Kako dolgo traja posamezno opozorilo |
+| Časovna omejitev opominjanja | Ponavljaj opozorilo toliko časa, dokler ni potrjeno. **Nenastavljeno** onemogoči opominjanje |
+| GPIO izhodni pin | Pin, na katerega je povezana LED |
+| GPIO izhodni pin zvočnika | Pin, na katerega je povezan zvočnik |
+| GPIO izhodni pin vibracijskega motorja | Pin, na katerega je povezan vibracijski motor |
+| Melodija zvonjenja | Ton, ki se predvaja na zvočniku PWM, v formatu RTTTL. Lahko se uvozi iz datoteke |
+| Uporabi I2S kot zvočnik | Pošlji opozorilo prek izhoda za zvok I2S |
+| Uporabi zvočnik PWM | Zvočnik poganja PWM, ki omogoča tone, ne le enega tona. Prikazano, ko je nastavljen **GPIO izhodni pin zvočnika** |
 
-Automated range testing tool for evaluating link quality between nodes. When enabled, the node periodically transmits test messages with incrementing counters. A receiver node logs these messages, allowing you to walk or drive away and later analyze at what distance messages stopped arriving.
+### Modul Shranjevanje in posredovanje
 
-Range Test only works on a secured primary channel. As long as your primary channel still uses the
-default channel key, the interval and CSV controls stay disabled — you can still switch an
-already-enabled module off — and saving force-disables the module if the channel has reverted to
-public.
+Hrani sporočila za vozlišča, ki so bila začasno nedosegljiva, nato pa jih ponovno pošlje, ko se ta vozlišča znova povežejo. Bistveno za mesh, kjer se vozlišča redno premikajo v dosegu in iz njega — tako sporočila ne izginejo med kratkimi prekinitvami. Strežnik potrebuje ESP32 s PSRAM ali vozlišče Linux `meshtasticd`. Vozlišče z vlogo Router ali Router Late deluje kot strežnik, tudi če je nastavitev strežnika izklopljena.
 
-| Setting            | Opis                                                                                                                | Default        |
-| ------------------ | ------------------------------------------------------------------------------------------------------------------- | -------------- |
-| Range Test Enabled | Turn range testing on                                                                                               | Off            |
-| Shrani             | Log received test data as a CSV on the node's own filesystem. ESP32 nodes only                      | Off            |
-| Sender Interval    | Time between test transmissions, chosen from a dropdown of fixed intervals. **Unset** stops sending | Ni nastavljeno |
+| Nastavitev | Opis | Privzeto |
+|------------|------|----------|
+| Največ vrnjenih zgodovinskih sporočil | Največ shranjenih sporočil, vrnjenih na zahtevo. 0 uporabi 25 | 0 |
+| Obdobje vračanja zgodovine | Kako daleč nazaj, v minutah, se vračajo shranjena sporočila. 0 uporabi 240 | 0 |
+| Število zapisov | Največ sporočil za shranjevanje. 0 uporabi tri četrtine prostega PSRAM | 0 |
+| Pošlji srčni utrip | Redno objavi, da je to vozlišče strežnik za shranjevanje in posredovanje | Izklopljeno |
+| Strežnik | Deluj kot strežnik za shranjevanje in posredovanje za mesh | Izklopljeno |
+| Shranjevanje in posredovanje vklopljeno | Vklopi shranjevanje in posredovanje | Izklopljeno |
 
-### Telemetry module
+### Modul Preizkus dosega
 
-Controls what telemetry data your node shares with the mesh. Telemetry includes device health (battery, uptime) and environmental sensor data (temperature, humidity, pressure).
+Samodejno orodje za preizkus dosega za oceno kakovosti povezave med vozlišči. Ko je vklopljen, vozlišče občasno oddaja preskusna sporočila s štetjem, ki se povečuje. Sprejemno vozlišče jih beleži, tako da se lahko, ko se oddaljujete peš ali z vozilom, kasneje preveri, na kateri razdalji sporočila niso več prihajala.
 
-Each of the four metric groups has its own enable toggle and its own interval, so you can report
-battery health often and sensors rarely. The intervals run from 30 minutes to 72 hours.
+Preizkus dosega deluje samo na zavarovanem primarnem kanalu. Dokler primarni kanal uporablja privzeti ključ kanala, sta kontrolnika intervala in CSV onemogočena — še vedno lahko izklopite že vklopljen modul — shranjevanje pa modul prisilno izklopi, če je kanal spet javen.
 
-| Setting                           | Opis                                                                                                                                                                                        | Default |
-| --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
-| Air Quality Metrics Enabled       | Report particulate and CO₂ sensor data                                                                                                                                                      | Off     |
-| Air Quality Metrics Interval      | How often to report them                                                                                                                                                                    | —       |
-| Broadcast Device Metrics          | Send device metrics to the mesh. When it is off, they go only to connected clients. Only shown on firmware 2.7.13 and newer | Off     |
-| Device Metrics Interval           | How often to report battery, uptime and channel utilization                                                                                                                                 | —       |
-| Display Fahrenheit                | Use °F on the device's display. This is the node's screen only — the app follows your phone's locale, see [Units & Locale](units-and-locale)            | Off     |
-| Environment Metrics Enabled       | Report the attached environment sensors                                                                                                                                                     | Off     |
-| Environment Metrics Interval      | How often to report them                                                                                                                                                                    | —       |
-| Power Measurement Enabled         | Report the per-channel voltage and current readings                                                                                                                                         | Off     |
-| Power Metrics Interval            | How often to report them                                                                                                                                                                    | —       |
-| Power Screen                      | Also show power readings on the device's display                                                                                                                                            | Off     |
-| Show air quality on device screen | Also show air quality readings on the device's display. Shown for firmware 2.7.18 and later                                                 | Off     |
-| Show environment on device screen | Also show environment readings on the device's display                                                                                                                                      | Off     |
+| Nastavitev | Opis | Privzeto |
+|------------|------|----------|
+| Preizkus dosega vklopljen | Vklopi preizkušanje dosega | Izklopljeno |
+| Shrani | Zabeleži prejete preskusne podatke kot CSV v lastnem datotečnem sistemu vozlišča. Samo vozlišča ESP32 | Izklopljeno |
+| Interval pošiljatelja | Čas med preskusnimi oddajami, izbran iz spustnega seznama fiksnih intervalov. **Nenastavljeno** ustavi pošiljanje | Nenastavljeno |
 
-See [Telemetry & Sensors](telemetry-and-sensors) for supported sensors and configuration recommendations.
+### Modul Telemetrija
 
-### Canned Message module
+Določa, katere telemetrijske podatke vaše vozlišče deli z meshom. Telemetrija vključuje zdravje naprave (baterija, čas delovanja) in podatke okoljskih senzorjev (temperatura, vlažnost, tlak).
 
-Pre-configured messages accessible from the node's physical buttons (for nodes with rotary encoders, keypads, or similar input hardware). Define a list of quick-send messages that can be transmitted without a phone connected — ideal for field use.
+Vsaka od štirih skupin meritev ima svoje stikalo za vklop in svoj interval, tako da lahko stanje baterije poročate pogosto, senzorje pa redko. Intervali segajo od 30 minut do 72 ur.
 
-| Setting                                                                      | Opis                                                                                                                                               | Default |
-| ---------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
-| Clockwise Rotary Event / Counterclockwise Rotary Event / Encoder Press Event | Which key event each encoder action produces: **None**, **Up**, **Down**, **Left**, **Right**, **Select**, **Back**, or **Cancel** | Brez    |
-| Messages                                                                     | Newline-separated list of messages                                                                                                                 | Empty   |
-| Pin A / Pin B / Press Pin                                                    | The three pins the rotary encoder is wired to                                                                                                      | 0       |
-| Rotary Encoder                                                               | Use a rotary encoder as the input device                                                                                                           | Off     |
-| Send Bell                                                                    | Send a bell character alongside the message, so a receiving node's External Notification module can sound                                          | Off     |
-| Up/Down/Select Input                                                         | A separate, simpler input scheme using up/down/select buttons rather than an encoder                                                               | Off     |
+| Nastavitev | Opis | Privzeto |
+|------------|------|----------|
+| Meritve kakovosti zraka vklopljene | Poročaj podatke o delcih in senzorju CO₂ | Izklopljeno |
+| Interval meritev kakovosti zraka | Kako pogosto jih poročati | — |
+| Oddajaj meritve naprave | Pošlji meritve naprave na mesh. Kadar je izklopljeno, gredo samo povezanim odjemalcem. Prikazano samo pri programski opremi 2.7.13 in novejši | Izklopljeno |
+| Interval meritev naprave | Kako pogosto poročati o baterije, času delovanja in zasedenosti kanala | — |
+| Prikaži Fahrenheit | Uporabi °F na zaslonu naprave. To velja samo za zaslon vozlišča — aplikacija sledi jeziku in nastavitvam vašega telefona, glejte [Enote in jezik](units-and-locale) | Izklopljeno |
+| Meritve okolja vklopljene | Poročaj priključene okoljske senzorje | Izklopljeno |
+| Interval meritev okolja | Kako pogosto jih poročati | — |
+| Meritve moči vklopljene | Poročaj napetost in tok po posameznem kanalu | Izklopljeno |
+| Interval meritev moči | Kako pogosto jih poročati | — |
+| Zaslon moči | Prikaži meritve moči tudi na zaslonu naprave | Izklopljeno |
+| Prikaži kakovost zraka na zaslonu naprave | Prikaži meritve kakovosti zraka tudi na zaslonu naprave. Prikazano za programsko opremo 2.7.18 in novejšo | Izklopljeno |
+| Prikaži okolje na zaslonu naprave | Prikaži okoljske meritve tudi na zaslonu naprave | Izklopljeno |
 
-Some boards with built-in encoders or keys come with the input settings filled in. Two older
-fields, **Canned message enabled** and **Allow input source**, appear only for a node on firmware
-older than 2.7, or while they still hold a value.
+Za podprte senzorje in priporočila za nastavitev glejte [Telemetrija in senzorji](telemetry-and-sensors).
 
-### Audio module
+### Modul Gotova sporočila
 
-Codec2 audio support for low-bandwidth voice communication over the mesh. This is an **experimental** feature that encodes voice into very small data packets using the Codec2 codec. It needs specific hardware, an I2S microphone and speaker, and the voice quality is low.
+Vnaprej nastavljena sporočila, dostopna prek fizičnih gumbov vozlišča (za vozlišča z vrtljivimi kodirniki, tipkovnicami ali podobno vhodno strojno opremo). Določite seznam sporočil za hitro pošiljanje, ki jih je mogoče poslati brez priključenega telefona — idealno za terensko uporabo.
 
-| Setting             | Opis                                                                                                                   | Default |
-| ------------------- | ---------------------------------------------------------------------------------------------------------------------- | ------- |
-| Bitrate             | Codec2 bitrate, from **450 bps** to **3200 bps**. Lower rates use less bandwidth and give poorer audio | Default |
-| Codec2 Enabled      | Turn the audio module on                                                                                               | Off     |
-| I2S Clock Pin       | GPIO pin for the I2S bit clock                                                                                         | 0       |
-| I2S Data In Pin     | GPIO pin for I2S data in                                                                                               | 0       |
-| I2S Data Out Pin    | GPIO pin for I2S data out                                                                                              | 0       |
-| I2S Word Select Pin | GPIO pin for I2S word select                                                                                           | 0       |
-| PTT Pin             | GPIO pin for the push-to-talk button. 0 uses GPIO 39                                                   | 0       |
+| Nastavitev | Opis | Privzeto |
+|------------|------|----------|
+| Dogodek vrtenja v smeri urnega kazalca / Dogodek vrtenja v nasprotni smeri / Dogodek pritiska kodirnika | Kateri dogodek tipke ustvari vsako dejanje kodirnika: **Brez**, **Gor**, **Dol**, **Levo**, **Desno**, **Izberi**, **Nazaj** ali **Prekliči** | Brez |
+| Sporočila | Seznam sporočil, ločen z novimi vrsticami | Prazno |
+| Pin A / Pin B / Pin pritiska | Trije pini, na katere je povezan vrtljivi kodirnik | 0 |
+| Vrtljivi kodirnik | Uporabi vrtljivi kodirnik kot vhodno napravo | Izklopljeno |
+| Pošlji zvonec | Pošlji znak zvonec skupaj s sporočilom, da lahko modul Zunanje obvestilo sprejemajočega vozlišča zazvoni | Izklopljeno |
+| Vhod gor/dol/izberi | Ločena, enostavnejša shema vnosa z gumbi gor, dol in izberi namesto kodirnika | Izklopljeno |
 
-### Remote Hardware module
+Nekatere plošče z vgrajenimi kodirniki ali tipkami imajo nastavitve vnosa že izpolnjene. Dve starejši polji, **Gotova sporočila vklopljena** in **Dovoli vir vnosa**, se prikažeta samo pri vozlišču s programsko opremo, starejšo od 2.7, ali dokler še hranita vrednost.
 
-GPIO control over the mesh network. Allows a remote node to read or write GPIO pins on another node — useful for activating relays, reading switches, or controlling external hardware from a distance.
+### Modul Zvok
 
-> ⚠️ **Warning:** Turning on **Allow undefined pin access** gives remote nodes access to all GPIO pins, which could interfere with the node's own hardware. Turn it on only on dedicated GPIO nodes.
+Podpora za zvok Codec2 za glasovno komunikacijo z nizko pasovno širino prek mesha. To je **eksperimentalna** funkcija, ki glas kodira v zelo majhne podatkovne pakete s kodekom Codec2. Potrebuje posebno strojno opremo, mikrofon in zvočnik I2S, kakovost glasu pa je nizka.
 
-| Setting                    | Opis                                                            | Default |
-| -------------------------- | --------------------------------------------------------------- | ------- |
-| Allow undefined pin access | Allow access to any GPIO pin (security risk) | Off     |
-| Available pins             | Up to 4 GPIO pins this node exposes for remote read/write       | Brez    |
-| Remote Hardware enabled    | Turn remote GPIO access on                                      | Off     |
+| Nastavitev | Opis | Privzeto |
+|------------|------|----------|
+| Bitna hitrost | Bitna hitrost Codec2, od **450 bps** do **3200 bps**. Nižje hitrosti porabijo manj pasovne širine in dajejo slabši zvok | Privzeto |
+| Codec2 vklopljen | Vklopi modul za zvok | Izklopljeno |
+| GPIO pin za takt I2S | GPIO pin za bitni takt I2S | 0 |
+| GPIO pin za podatke v I2S | GPIO pin za podatke v I2S | 0 |
+| GPIO pin za podatke iz I2S | GPIO pin za podatke iz I2S | 0 |
+| GPIO pin za izbiro besede I2S | GPIO pin za izbiro besede I2S | 0 |
+| PTT pin | GPIO pin za gumb govori (potisni za govor). 0 uporabi GPIO 39 | 0 |
 
-### Neighbor Info module
+### Modul Oddaljena strojna oprema
 
-Broadcasts information about directly heard neighbors, enabling mesh topology mapping. Each enabled node periodically shares a list of the other nodes it can hear and their signal quality.
+Upravljanje GPIO prek mesh omrežja. Oddaljenemu vozlišču omogoča branje ali pisanje GPIO pinov na drugem vozlišču — uporabno za vklop relejev, branje stikal ali upravljanje zunanje strojne opreme na daljavo.
 
-| Setting               | Opis                                                                                                                                                 | Default                                 |
-| --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------- |
-| Neighbor Info Enabled | Turn neighbor broadcasting on                                                                                                                        | Off                                     |
-| Transmit over LoRa    | Also broadcast neighbor info over LoRa, not just MQTT and the connected app. Unavailable on a channel using the default key and name | Off                                     |
-| Update Interval       | How often to broadcast the neighbor list, in seconds. Minimum 4 hours                                                                | 0 (firmware default) |
+> ⚠️ **Opozorilo:** Če vklopite **Dovoli dostop do nedefiniranih pinov**, imajo oddaljena vozlišča dostop do vseh GPIO pinov, kar lahko moti lastno strojno opremo vozlišča. Vklopite ga samo na namenskih GPIO vozliščih.
 
-See [Local Mesh Discovery](discovery) for how to use neighbor data for mesh topology exploration.
+| Nastavitev | Opis | Privzeto |
+|------------|------|----------|
+| Dovoli dostop do nedefiniranih pinov | Dovoli dostop do katerega koli GPIO pina (varnostno tveganje) | Izklopljeno |
+| Razpoložljivi pini | Do 4 GPIO pini, ki jih to vozlišče izpostavi za oddaljeno branje/pisanje | Brez |
+| Oddaljena strojna oprema vklopljena | Vklopi oddaljen dostop do GPIO | Izklopljeno |
 
-### Ambient Lighting module
+### Modul Podatki o sosedih
 
-Controls onboard NeoPixel or other addressable RGB LEDs on supported hardware. Can be used for visual status indicators, notification lights, or decorative effects.
+Oddaja podatke o neposredno slišanih sosedih in tako omogoča preslikavo topologije mesha. Vsako vklopljeno vozlišče občasno deli seznam drugih vozlišč, ki jih sliši, in kakovost njihovega signala.
 
-Pick the color with the swatch's **Preset colors** row or the **Red**, **Green** and **Blue** sliders.
-**Advanced** opens number fields for the same three values.
+| Nastavitev | Opis | Privzeto |
+|------------|------|----------|
+| Podatki o sosedih vklopljeni | Vklopi oddajanje podatkov o sosedih | Izklopljeno |
+| Oddajaj prek LoRa | Oddajaj podatke o sosedih tudi prek LoRa, ne le prek MQTT in povezane aplikacije. Ni na voljo za kanal s privzetim ključem in imenom | Izklopljeno |
+| Interval posodobitve | Kako pogosto oddajati seznam sosedov, v sekundah. Najmanj 4 ure | 0 (privzeto v programski opremi) |
 
-| Setting            | Opis                                      | Default                      |
-| ------------------ | ----------------------------------------- | ---------------------------- |
-| Current            | LED drive current, 0 to 31                | 10                           |
-| LED State          | Turn the LED on or off                    | Off                          |
-| Red / Green / Blue | Individual color channel values, 0 to 255 | Derived from the node number |
+Za uporabo podatkov o sosedih pri raziskovanju topologije mesha glejte [Lokalno odkrivanje mesha](discovery).
 
-### Detection Sensor module
+### Modul Ambientna svetloba
 
-Turns your node into a motion or door sensor alert system. When a GPIO pin detects a state change (motion detected, door opened), the node broadcasts an alert message over the mesh.
+Upravlja vgrajene NeoPixel ali druge naslovljive RGB LED na podprti strojni opremi. Uporablja se lahko za vizualne statusne kazalnike, opozorilne luči ali okrasne učinke.
 
-| Setting                                   | Opis                                                                                                                                                              | Default                                                                              |
-| ----------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
-| Detection Sensor Enabled                  | Turn the detection sensor on. It also has to be on for nodes that receive its alerts or chart its log                                             | Off                                                                                  |
-| GPIO Pin to monitor                       | GPIO pin connected to the sensor. 0 disables the module                                                                                           | 0                                                                                    |
-| Minimum time between detection broadcasts | Minimum time between alert broadcasts                                                                                                                             | 0, which the firmware treats as 1 hour (12 hours on Router roles) |
-| Ime                                       | Custom name for this sensor, used in its messages                                                                                                                 | Empty                                                                                |
-| Send Bell                                 | Include a bell character in alerts                                                                                                                                | Off                                                                                  |
-| State Broadcast Interval                  | How often to send the sensor's state whether or not anything was detected. **Unset** sends only on detection                                      | Ni nastavljeno                                                                       |
-| Trigger Type                              | How the pin's state maps to a detection event: **High**, **Low**, **Rising Edge**, **Falling Edge**, **Either Edge High**, or **Either Edge Low** | High                                                                                 |
-| Use Internal Pull-up                      | Enable the pin's internal pull-up resistor                                                                                                                        | Off                                                                                  |
+Barvo izberete z vrsto **Prednastavljene barve** na vzorcu ali z drsniki **Rdeča**, **Zelena** in **Modra**.
+**Napredno** odpre polja s številkami za iste tri vrednosti.
 
-### Paxcounter module
+| Nastavitev | Opis | Privzeto |
+|------------|------|----------|
+| Tok | Tok za napajanje LED, od 0 do 31 | 10 |
+| Stanje LED | Vklopi ali izklopi LED | Izklopljeno |
+| Rdeča / Zelena / Modra | Posamezne vrednosti barvnih kanalov, od 0 do 255 | Izpeljano iz številke vozlišča |
 
-People counter using Wi-Fi and BLE probe requests. Counts nearby devices by passively listening for probe requests that phones and laptops emit when scanning for networks. Available only on ESP32 devices. Counts are approximate, since one person may carry several devices, so the module suits estimating foot traffic at trailheads or event venues.
+### Modul Senzor zaznavanja
 
-| Setting                                 | Opis                                                                                                     | Default                                 |
-| --------------------------------------- | -------------------------------------------------------------------------------------------------------- | --------------------------------------- |
-| BLE Threshold (dBm)  | The same cut-off for BLE advertisements                                                                  | 0, which the firmware treats as −80 dBm |
-| PAX Counter Enabled                     | Turn people counting on. Wi-Fi and Bluetooth must both be off on the node for it to work | Off                                     |
-| Update Interval                         | How often to report counts                                                                               | —                                       |
-| WiFi Threshold (dBm) | Ignore Wi-Fi probes weaker than this, so distant devices aren't counted                                  | 0, which the firmware treats as −80 dBm |
+Vaše vozlišče spremeni v sistem opozoril za senzor gibanja ali vrat. Ko GPIO pin zazna spremembo stanja (zaznano gibanje, odprta vrata), vozlišče prek mesha oddaja opozorilno sporočilo.
 
-### Status Message module
+| Nastavitev | Opis | Privzeto |
+|------------|------|----------|
+| Senzor zaznavanja vklopljen | Vklopi senzor zaznavanja. Mora biti vklopljen tudi za vozlišča, ki prejemajo njegova opozorila ali risajo njegov dnevnik | Izklopljeno |
+| GPIO pin za nadzor | GPIO pin, povezan s senzorjem. 0 onemogoči modul | 0 |
+| Najmanjši čas med oddajami zaznavanj | Najmanjši čas med oddajami opozoril | 0, kar programska oprema obravnava kot 1 uro (12 ur pri vlogah Router) |
+| Ime | Ime tega senzorja, uporabljeno v njegovih sporočilih | Prazno |
+| Pošlji zvonec | Vključi znak zvonec v opozorila | Izklopljeno |
+| Interval oddaje stanja | Kako pogosto poslati stanje senzorja, ne glede na to, ali je kaj zaznal. **Nenastavljeno** pošlje samo ob zaznavi | Nenastavljeno |
+| Vrsta sprožilca | Kako stanje pina preslika v dogodek zaznave: **Visoko**, **Nizko**, **Naraščajoč rob**, **Padajoč rob**, **Oba roba visoko** ali **Oba roba nizko** | Visoko |
+| Uporabi notranji pull-up | Vklopi notranji pull-up upor pina | Izklopljeno |
 
-The status message has no module screen. It is edited with the rest of the node's identity, on
-[Settings — Radio & User](settings-radio-user#user-profile).
+### Modul Števec oseb
 
-### Mesh Beacon module
+Števec ljudi z zaznavanjem zahtevkov Wi-Fi in BLE. Šteje bližnje naprave tako, da pasivno posluša zahtevke, ki jih telefoni in prenosniki oddajajo, ko iščejo omrežja. Na voljo samo za naprave ESP32. Števila so približna, saj lahko ena oseba nosi več naprav, zato je modul primeren za oceno prometa na izhodiščih za pohode ali prizoriščih dogodkov.
 
-Broadcasts an invitation to your mesh, and receives invitations from others. The entry appears only
-on nodes running firmware 2.8.0 or newer. See [Local Mesh Discovery](discovery) for the full
-walkthrough.
+| Nastavitev | Opis | Privzeto |
+|------------|------|----------|
+| Prag BLE (dBm) | Enaka meja za oglase BLE | 0, kar programska oprema obravnava kot −80 dBm |
+| Števec oseb vklopljen | Vklopi štetje oseb. Za delovanje morata biti na vozlišču izklopljena Wi-Fi in Bluetooth | Izklopljeno |
+| Interval posodobitve | Kako pogosto poročati o številih | — |
+| Prag Wi-Fi (dBm) | Prezri zahtevke Wi-Fi, šibkejše od tega, da daljnih naprav ne štejemo | 0, kar programska oprema obravnava kot −80 dBm |
 
-### TAK module
+### Modul Statusno sporočilo
 
-Team Awareness Kit integration for interoperability with ATAK and WinTAK. The entry is labeled
-**TAK (ATAK)**. Two things have to be true before it appears in the module list: the node runs
-firmware 2.8.0 or newer, and its **Device Role** on **Settings → Device configuration → Device** is
-set to **TAK** or **TAK Tracker**. See [TAK Integration](tak) for detailed setup and usage.
+Statusno sporočilo nima zaslona modula. Ureja se skupaj z ostalo identiteto vozlišča na zaslonu [Nastavitve — Radio in uporabnik](settings-radio-user#user-profile).
 
-## Administracija
+### Modul Mesh Beacon
 
-### Administracija na daljavo
+Oddaja vabilo v vaš mesh in sprejema vabila drugih. Vnos se prikaže samo na vozliščih s programsko opremo 2.8.0 ali novejšo. Celoten potek je opisan v [Lokalno odkrivanje mesha](discovery).
 
-Remote administration changes another node's settings over the mesh. The target node must list your node's public key as one of its **Admin Key** entries, set on its **Settings → Security** screen.
+### Modul TAK
 
-1. Tap the target node in the node list to open its detail screen.
-2. In the **Administration** card, tap **Remote Administration**. The app first establishes a session with the node, showing _Establishing remote session…_, then opens its **Settings**.
-3. Modify configuration.
-4. Tap **Save** or **Save & restart**. The changes are sent over the mesh.
+Integracija sistema Team Awareness Kit za sodelovanje z ATAK in WinTAK. Vnos je označen kot **TAK (ATAK)**. Preden se pojavi na seznamu modulov, morata biti izpolnjena dva pogoja: vozlišče mora imeti programsko opremo 2.8.0 ali novejšo, njegova **Vloga naprave** pod **Nastavitve → Konfiguracija naprave → Naprava** pa mora biti nastavljena na **TAK** ali **TAK Tracker**. Za podrobno nastavitev in uporabo glejte [Integracija TAK](tak).
 
-#### Contacts and favorites on a remote node
+## Skrbništvo
 
-A remote node's **Settings** has a **Contacts and favorites** row that edits that node's own node database, not your radio's. It lists the nodes your radio knows, with your own node first, then your favorites, then the most recently heard. Each has buttons for **Send contact & favorite**, **Unfavorite**, **Ignore**, **Unignore** and **Remove**. **Ignore** and **Remove** ask before sending. To send a node your radio doesn't know, paste its contact URL and use the same button there.
+### Oddaljeno skrbništvo
 
-- **Send contact & favorite** gives the remote node that node's public key, so the two can exchange direct messages, and favorites it there. It is the only way to favorite a node on the remote node, because a favorite sent on its own does nothing for a node the remote node doesn't know.
-- On a **Client Base** remote node, **Send contact & favorite** sends the contact, waits for the remote node to confirm it, then sends the favorite. If the contact isn't confirmed, the favorite isn't sent. Favorites change what a Client Base rebroadcasts.
-- A node your radio has no trusted public key for stays in the list, but its **Send contact & favorite** button is disabled. It can still be unfavorited, ignored, unignored and removed.
-- **Ignore** makes the remote node drop that node's packets and delete what it stored from it. **Unignore** lifts the block.
-- **Remove** deletes the node from the remote node's database until it hears from it again.
-- The remote node can't report which favorites or contacts it already holds, so the list shows your radio's nodes, not its.
+Oddaljeno skrbništvo spremeni nastavitve drugega vozlišča prek mesha. Ciljno vozlišče mora med svojimi vnosi **Skrbniški ključ** navesti javni ključ vašega vozlišča, nastavljen na zaslonu **Nastavitve → Varnost** tega vozlišča.
 
-Each button shows the result under the node: acknowledged, or no confirmation.
+1. Tapnite ciljno vozlišče na seznamu vozlišč, da odprete njegov zaslon s podrobnostmi.
+2. Na kartici **Skrbništvo** tapnite **Oddaljeno skrbništvo**. Aplikacija najprej vzpostavi sejo z vozliščem in prikaže *Vzpostavljanje oddaljene seje…*, nato odpre njegove **Nastavitve**.
+3. Spremenite konfiguracijo.
+4. Tapnite **Shrani** ali **Shrani in ponovno zaženi**. Spremembe se pošljejo prek mesha.
 
-### Device Actions
+### Dejanja naprave
 
-**Settings → Administration** holds one-shot actions, each behind a confirmation dialog:
+**Nastavitve → Skrbništvo** vsebuje enkratna dejanja, vsako za potrditvenim pogovornim oknom:
 
-| Action                           | What it does                                                                                                                                                                                                                                                                                                            |
-| -------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Set time                         | Sends your phone's clock to the node                                                                                                                                                                                                                                                                                    |
-| Ponovni zagon                    | Restarts the node                                                                                                                                                                                                                                                                                                       |
-| Reboot into DFU mode             | Restarts an nRF52 node into its bootloader, where it stays off the mesh until new firmware is flashed or it is reset. On bootloader 2.6.0 and later it boots the installed firmware after 6 minutes with no update activity. Shown only for nRF52 nodes |
-| Ugasni                           | Powers the node down                                                                                                                                                                                                                                                                                                    |
-| Povrnitev tovarniških nastavitev | Returns every setting to its factory default                                                                                                                                                                                                                                                                            |
-| Ponastavi NodeDB                 | Clears the node database. This dialog carries a **Preserve Favorites?** switch                                                                                                                                                                                                                          |
+| Dejanje | Kaj naredi |
+|---|---|
+| Nastavi čas | Pošlje čas vašega telefona vozlišču |
+| Ponovni zagon | Ponovno zažene vozlišče |
+| Ponovni zagon v način DFU | Ponovno zažene vozlišče nRF52 v zagonski nalagalnik, kjer ostane izven mesha, dokler ni naložena nova programska oprema ali dokler ni ponastavljeno. Pri zagonskem nalagalniku 2.6.0 in novejšem po 6 minutah brez dejavnosti posodobitve zažene nameščeno programsko opremo. Prikazano samo za vozlišča nRF52 |
+| Izklop | Izklopi vozlišče |
+| Ponastavitev na tovarniške nastavitve | Vrne vse nastavitve na tovarniško privzete vrednosti |
+| Ponastavitev baze vozlišč | Počisti bazo vozlišč. To pogovorno okno vsebuje stikalo **Ohrani priljubljene?** |
 
-> ⚠️ **Warning:** Factory reset erases all settings, channels, and keys, and cannot be undone. Before you reset, use **Export configuration** to save the node's settings and **Backup Keys** on the Security screen to save its keys, so you can put both back afterwards.
+> ⚠️ **Opozorilo:** Ponastavitev na tovarniške nastavitve izbriše vse nastavitve, kanale in ključe ter je ni mogoče razveljaviti. Pred ponastavitvijo uporabite **Izvozi konfiguracijo**, da shranite nastavitve vozlišča, in **Varnostno kopiranje ključev** na zaslonu Varnost, da shranite njegove ključe, tako da ju lahko kasneje vrnete nazaj.
 
-### Backup & Restore
+### Varnostna kopija in obnovitev
 
-**Settings → Backup & Restore** writes the connected node's whole configuration to a file with
-**Export configuration**, and reads a saved file back in with **Import configuration**.
-Traffic Management settings are exported but not applied on import. Export before a factory
-reset, or to copy one node's setup onto another. The section is shown for your
-own node only, not over remote admin.
+**Nastavitve → Varnostna kopija in obnovitev** zapiše celotno konfiguracijo povezanega vozlišča v datoteko z **Izvozi konfiguracijo** in prebere shranjeno datoteko z **Uvozi konfiguracijo**. Nastavitve upravljanja prometa se izvozijo, pri uvozu pa se ne uveljavijo. Izvozite pred ponastavitvijo na tovarniške nastavitve ali zato, da nastavitve enega vozlišča prenesete na drugo. Razdelek je prikazan samo za vaše lastno vozlišče, ne prek oddaljenega skrbništva.
 
-The same section backs up the app's own data for a node: its messages and nodes as stored in the
-app, not the node's settings.
+Isti razdelek varnostno kopira tudi podatke aplikacije za vozlišče: njena sporočila in vozlišča, shranjena v aplikaciji, ne nastavitve vozlišča.
 
-- **Back up app data** saves that data to a file named after the node and the date.
-- **Restore app data** replaces the app's messages and nodes for that node with a backup, after a
-  confirmation. It accepts only an undamaged backup made by an app with the same database version.
-  The restore takes effect after you restart the app and reconnect to that node.
+- **Varnostno kopiraj podatke aplikacije** shrani te podatke v datoteko, poimenovano po vozlišču in datumu.
+- **Obnovi podatke aplikacije** po potrditvi nadomesti sporočila in vozlišča aplikacije za to vozlišče z varnostno kopijo. Sprejme samo nepoškodovano varnostno kopijo, ustvarjeno z aplikacijo z enako različico baze podatkov. Obnova začne veljati, ko aplikacijo znova zaženete in se ponovno povežete s tem vozliščem.
 
-Both disconnect the node first, after asking, and act on the data of the node that was connected.
-With no node connected they act on the most recently connected node. They stay disabled, with
-the line _Connect to a radio first. There is no app data to back up or restore yet._, until the
-app has stored data for some node.
+Obe dejanji najprej prekineta povezavo z vozliščem, potem ko vprašata za potrditev, in delujeta na podatkih povezanega vozlišča. Če vozlišče ni povezano, delujeta na zadnje povezanem vozlišču. Ostaneta onemogočeni z vrstico *Najprej se povežite z radiem. Podatkov aplikacije za varnostno kopiranje ali obnovo še ni.*, dokler aplikacija ne shrani podatkov za nek vozlišče.
 
-### Advanced
+### Napredno
 
-**Settings → Advanced** collects the tools that read or rewrite local state, and is likewise shown
-for your own node only: **Firmware Update** on OTA-capable hardware, **Clean Node Database**,
-**TAK Server**, **Local Mesh Discovery**, and the **Debug Panel**.
+**Nastavitve → Napredno** zbira orodja, ki berejo ali prepisujejo lokalno stanje, in je prav tako prikazana samo za vaše lastno vozlišče: **Posodobitev programske opreme** na strojni opremi, ki omogoča posodobitev prek zraka (OTA), **Počisti bazo vozlišč**, **Strežnik TAK**, **Lokalno odkrivanje mesha** in **Odpravljanje napak**.
 
-#### Clean Node Database
+#### Počisti bazo vozlišč
 
-Prunes nodes from your node database — from the app's copy _and_ from the node's own, so this is
-not a display-only cleanup. The two filters combine rather than acting separately; the screen puts
-it as _Selections are additive_.
+Odstrani vozlišča iz baze vozlišč — iz kopije v aplikaciji *in* iz kopije v samem vozlišču, zato to ni samo čiščenje prikaza. Filtra se seštevata in ne delujeta ločeno; zaslon to označi kot *Izbire se seštevajo*.
 
-- **Clean up nodes last seen older than N days** — always applied. The slider runs from 7 days to
-  365 and starts at 30; with **Clean up only unknown nodes** turned on, its floor drops to 0.
-- **Clean up only unknown nodes** — narrows the same purge to nodes that never sent their user
-  info. The age limit still applies on top of it.
+- **Počisti vozlišča, ki so bila nazadnje videna pred več kot N dnevi** — vedno uporabljeno. Drsnik gre od 7 do 365 dni in začne pri 30; ko je vklopljeno **Počisti samo neznana vozlišča**, se spodnja meja zniža na 0.
+- **Počisti samo neznana vozlišča** — zoži isto čiščenje na vozlišča, ki nikoli niso poslala svojih uporabniških podatkov. Omejitev starosti se še vedno uporablja poleg tega.
 
-The screen lists the nodes queued for deletion as you move the filters. **Clean Now** carries the
-purge out, after one more confirmation, and it can't be undone. Favorited nodes, ignored nodes,
-and nodes with a public key heard in the last seven days are never removed, whatever the filters
-say — that is why the queued list can be shorter than you expect.
+Zaslon prikazuje vozlišča, ki so pripravljena za brisanje, medtem ko spreminjate filtra. **Počisti zdaj** izvede čiščenje po še eni potrditvi in ga ni mogoče razveljaviti. Priljubljena vozlišča, prezrta vozlišča in vozlišča z javnim ključem, slišana v zadnjih sedmih dneh, se ne odstranijo, ne glede na filtra — zato je seznam za brisanje lahko krajši, kot pričakujete.
 
-#### Plošča za odpravljanje napak
+#### Odpravljanje napak
 
-Opens the **Packets** and **App logs** tabs for viewing, filtering, and exporting diagnostic output. See [Debug Logs](debug-logs) for the full walkthrough.
+Odpre zavihka **Paketi** in **Dnevniki aplikacije** za pregled, filtriranje in izvoz diagnostičnih podatkov. Za podroben vodnik glejte [Dnevniki za odpravljanje napak](debug-logs).
 
-### App Settings
+### Nastavitve aplikacije
 
-The **App** section of the **Settings** screen configures the app rather than the node, and
-appears only when your own node is selected. It holds, in order:
+Razdelek **Aplikacija** na zaslonu **Nastavitve** konfigurira aplikacijo, ne vozlišča, in se prikaže samo, kadar je izbrano vaše lastno vozlišče. Vsebuje po vrstnem redu:
 
-- **Allow analytics and crash reporting.** — opt in or out of diagnostics. Google Play build only.
-- **Provide phone location to mesh** — share this phone's position when the node has no GPS fix.
-  It needs precise location: with approximate location allowed, turning it on asks for precise.
-  While the phone lies still its GPS rests: after three fixes in a row in the same area, at the precision your node shares its position at, the app stops asking for location until the phone moves, and the node keeps broadcasting the last position. The GPS stays on when no channel shares a position, at full precision, on the Lost and Found role, or on a phone with no motion sensor.
-- **Compact encoding for Cyrillic** — how look-alike characters in names are handled.
-- **Language**, **Theme**, and **Units**. **Units** is metric, imperial, or follow the system, and
-  is the entry [Units & Locale](units-and-locale) sends you to.
-- **Show full message timestamps**.
-- **Device DB cache limit**, which sets how much history is kept.
-- **Export rangetest packets**, **Export all packets** and **Export node database**.
-- **Node Layout** — how much detail each row of the node list shows.
-- **Wi-Fi Provisioning for mPWRD-OS** — see [Connections](connections).
-- **Message Filter** — hides incoming messages that contain words you list. With no words
-  configured it does nothing.
-- **System AI** — appears only where app functions are available; see
-  [App Functions](app-functions).
+- **Dovoli analitiko in poročanje o zrušitvah.** — izbira, ali želite diagnostiko. Samo različica za Google Play.
+- **Posreduj telefonski položaj mreži** — deli položaj tega telefona, kadar vozlišče nima GPS-ja. Potrebuje natančno lokacijo: če je dovoljena približna lokacija, jo ob vklopu zahteva kot natančno. Ko telefon miruje, GPS počiva: po treh zaporednih določitvah na istem območju, na natančnosti, s katero vaše vozlišče deli svoj položaj, aplikacija preneha zahtevati lokacijo, dokler se telefon ne premakne, vozlišče pa še naprej oddaja zadnji položaj. GPS ostane vklopljen, kadar noben kanal ne deli položaja, pri polni natančnosti, pri vlogi Lost and Found ali na telefonu brez senzorja gibanja.
+- **Stiskanje kodiranja za cirilico** — kako se obravnavajo znakom podobni znaki v imenih.
+- **Jezik**, **Tema** in **Enote**. Poleg svetle, temne in dinamične teme ima **Tema** še dve **črno-beli** temi (svetla: beli ozadje in temno besedilo, temna: črno ozadje in svetlo besedilo). V njiju je celotna notranjost aplikacije v odtenkih sive, vključno s signalom, grafikoni, barvami vozlišč in zemljevidom. Pogovorna okna in meniji lahko še vedno prikazujejo nekaj barv. **Enote** so metrične, imperialne ali po sistemu, in je vnos, na katerega vas pošlje [Enote in jezik](units-and-locale).
+- **Prikaži polne časovne oznake sporočil**.
+- **Omejitev predpomnilnika baze naprave**, ki določa, koliko zgodovine se hrani.
+- **Izvozi pakete preizkusa dosega**, **Izvozi vse pakete** in **Izvozi bazo vozlišč**.
+- **Postavitev vozlišč** — kako podroben je vsak vrstica na seznamu vozlišč.
+- **Priprava Wi-Fi za mPWRD-OS** — glejte [Povezave](connections).
+- **Filter sporočil** — skrije dohodna sporočila, ki vsebujejo besede, ki jih navedete. Brez nastavljenih besed ne naredi ničesar.
+- **Sistemska umetna inteligenca** — se prikaže samo tam, kjer so funkcije aplikacije na voljo; glejte [Funkcije aplikacije](app-functions).
 
-A **Permissions** section sits above **App**, so a user who skipped a permission during
-onboarding can get back to it. **Information** sits below it, with **Show Introduction**,
-**App Notifications**, **System Settings**, **About**, the app version, and **Chirpy Hop**,
-the runner game. **Help & Documentation** closes the screen.
+Nad razdelkom **Aplikacija** je razdelek **Dovoljenja**, da lahko uporabnik, ki je med uvodom preskočil dovoljenje, to kasneje ureja. Pod njim je **Informacije** z **Prikaži uvod**, **Obvestila aplikacije**, **Sistemske nastavitve**, **O aplikaciji**, različico aplikacije in **Chirpy Hop**, igro teka. Zaslon zaključuje **Pomoč in dokumentacija**.
 
-### O programu
+### O aplikaciji
 
-**Settings → About** carries the app's own identity rather than the node's, in three sections:
+**Nastavitve → O aplikaciji** prikazuje identiteto aplikacije, ne vozlišča, v treh razdelkih:
 
-- **What is MT_SW?** — a short description of the project.
-- **Apps** — opens with **Need Hardware?**, a rotating carousel of popular devices that links out
-  to where to buy one. It also lists the GitHub repository, the running app version, and
-  **Acknowledgements** (see the next section).
-- **Project information** — links to the website, to this documentation, and to the GNU GPL v3
-  license the app is released under.
+- **Kaj je MT_SW?** — kratek opis projekta.
+- **Aplikacije** — se odpre z **Potrebujete strojno opremo?**, krožnim prikazom priljubljenih naprav, ki vodi do mesta za nakup. Prikazuje tudi repozitorij GitHub, različico aplikacije, ki teče, in **Zahvale** (glejte naslednji razdelek).
+- **Informacije o projektu** — povezave do spletne strani, do te dokumentacije in do licence GNU GPL v3, pod katero je aplikacija izdana.
 
-The footer states the copyright and that the app is free software with no warranty, which you
-may redistribute under the same license.
+Noga navaja avtorske pravice in to, da je aplikacija prosta programska oprema brez jamstva, ki jo lahko ponovno razdelite pod isto licenco.
 
-### Acknowledgements
+### Zahvale
 
-Reached from **About**, this lists every open-source library the app ships, with its license,
-generated at build time by AboutLibraries.
+Dosegljivo iz **O aplikaciji**, prikazuje vse odprtokodne knjižnice, ki jih aplikacija vsebuje, z licenco, ki jo ob gradnji ustvari AboutLibraries.
 
-### Troubleshooting remote admin
+### Odpravljanje težav z oddaljenim skrbništvom
 
-- **"Could not reach node — try again or move closer."** The target may be out of range or offline, or it doesn't list your node's public key as an admin key. Check the **Admin Key** entries on the target node.
-- **"Connect to a radio to administer remote nodes."** Your own node isn't connected. Reconnect it from the [Connections](connections) screen.
-- **Changes not applying** — some settings require a reboot to take effect. Try the Reboot action after saving.
-- **"No confirmation from …"** on **Contacts and favorites.** The acknowledgement can be lost on a busy mesh even when the change applied. These changes are safe to send again.
-- **A node removed from a remote node still shows in an app connected to it.** The remote node's firmware doesn't tell its connected clients about the removal, so they keep showing the removed node.
+- **„Vozlišča ni mogoče doseči — poskusite znova ali se približajte.“** Ciljno vozlišče je morda izven dosega ali brez povezave, ali pa med skrbniškimi ključi nima vašega javnega ključa vozlišča. Preverite vnose **Skrbniški ključ** na ciljnem vozlišču.
+- **„Za skrbništvo oddaljenih vozlišč se povežite z radiem.“** Vaše lastno vozlišče ni povezano. Ponovno ga povežite z zaslona [Povezave](connections).
+- **Spremembe se ne uveljavijo** — nekatere nastavitve zahtevajo ponovni zagon, da začnejo veljati. Po shranjevanju poskusite dejanje Ponovni zagon.
 
-## Related Topics
+## Sorodne teme
 
-- [Settings — Radio & User](settings-radio-user) — core node and user profile settings
-- [Module configuration reference](https://meshtastic.org/docs/configuration/module) — detailed module docs on meshtastic.org
-- [FAQ](https://meshtastic.org/docs/faq/) — common questions on meshtastic.org
+- [Nastavitve — Radio in uporabnik](settings-radio-user) — osnovne nastavitve vozlišča in profil uporabnika
+- [Referenca konfiguracije modulov](https://meshtastic.org/docs/configuration/module) — podrobna dokumentacija modulov na meshtastic.org
+- [Pogosta vprašanja](https://meshtastic.org/docs/faq/) — pogosta vprašanja na meshtastic.org
