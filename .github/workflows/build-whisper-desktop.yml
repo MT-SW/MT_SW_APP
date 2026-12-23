@@ -1,3 +1,4 @@
+# Also builds llama-server for Macs with an Intel processor (the llama.cpp project publishes none any more).
 # Builds the whisper.cpp speech server (dictation) for computers with graphics-card support and puts it on this
 # project's release page, where the app fetches it: Metal on an Apple Silicon Mac, Vulkan on Windows and Linux.
 # If the graphics card does not work on a computer, the app falls back to the processor by itself.
@@ -13,7 +14,7 @@ on:
     inputs:
       llama_tag:
         description: "Release tag suffix (must match LLAMA_TAG in ModelServerInstaller)"
-        default: "b12774"
+        default: "b13665"
         required: true
       whisper_ref:
         description: "whisper.cpp version (must match WHISPER_REF in ModelServerInstaller)"
@@ -25,7 +26,8 @@ permissions:
 
 env:
   REF: ${{ inputs.whisper_ref || 'v1.9.6' }}
-  RELEASE: engines-${{ inputs.llama_tag || 'b12774' }}
+  RELEASE: engines-${{ inputs.llama_tag || 'b13665' }}
+  LLAMA: ${{ inputs.llama_tag || 'b13665' }}
 
 jobs:
   release:
@@ -37,7 +39,8 @@ jobs:
         run: |
           gh release view "$RELEASE" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 || \
             gh release create "$RELEASE" --repo "$GITHUB_REPOSITORY" --title "AI engines ${RELEASE#engines-}" \
-              --notes "Programs the app downloads for its AI models. Do not delete." --prerelease
+              --notes "Programs the app downloads for its AI models. Do not delete." --prerelease || \
+              gh release view "$RELEASE" --repo "$GITHUB_REPOSITORY" >/dev/null
 
   mac:
     needs: release
@@ -66,6 +69,36 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh release upload "$RELEASE" --repo "$GITHUB_REPOSITORY" --clobber whisper-*-macos-arm64-metal.tar.gz
+
+  # llama.cpp for Intel Macs (processor only, as the official build used to be); the other systems take the official one.
+  llama-mac-intel:
+    needs: release
+    runs-on: macos-26
+    steps:
+      - name: Get llama.cpp
+        run: git clone --depth 1 --branch "$LLAMA" https://github.com/ggml-org/llama.cpp llama.cpp
+
+      - name: Build llama-server (x86_64, one file)
+        run: |
+          cmake -S llama.cpp -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_OSX_ARCHITECTURES=x86_64 \
+            -DCMAKE_OSX_DEPLOYMENT_TARGET=13.0 -DBUILD_SHARED_LIBS=OFF -DGGML_METAL=OFF -DGGML_NATIVE=OFF \
+            -DGGML_OPENMP=OFF -DLLAMA_OPENSSL=OFF -DLLAMA_BUILD_TESTS=OFF -DLLAMA_BUILD_EXAMPLES=OFF \
+            -DLLAMA_USE_PREBUILT_UI=OFF -DLLAMA_BUILD_UI=OFF
+          cmake --build build --config Release --target llama-server -j
+
+      - name: Pack
+        run: |
+          BIN="$(find build -name llama-server -type f | head -n 1)"
+          file "$BIN" | grep -q x86_64
+          mkdir pack
+          cp "$BIN" pack/
+          cp llama.cpp/LICENSE pack/
+          tar -czf "llama-$LLAMA-bin-macos-x64.tar.gz" -C pack .
+
+      - name: Publish on the release page
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "$RELEASE" --repo "$GITHUB_REPOSITORY" --clobber llama-*-bin-macos-x64.tar.gz
 
   linux:
     needs: release

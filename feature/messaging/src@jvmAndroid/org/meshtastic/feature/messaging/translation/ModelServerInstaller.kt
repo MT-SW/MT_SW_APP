@@ -416,6 +416,17 @@ class ModelServerInstaller(private val root: File) : AiEngineInstaller {
             } else {
                 LLAMA_LINUX_MB
             }
+        // The llama.cpp project stopped publishing a program for Macs with an Intel processor: our own build (workflow
+        // "Build whisper.cpp for computers").
+        if (mac && !arm) {
+            return Asset(
+                url =
+                "https://github.com/MT-SW/MT_SW_APP/releases/download/engines-$LLAMA_TAG/llama-$LLAMA_TAG-bin-$suffix",
+                folder = "llama-$LLAMA_TAG-macos-x64",
+                exeName = "llama-server",
+                sizeMb = size,
+            )
+        }
         return llama(suffix, size)
     }
 
@@ -686,7 +697,7 @@ class ModelServerInstaller(private val root: File) : AiEngineInstaller {
         private const val TAG = "ModelServerInstaller"
 
         /** The llama.cpp build the app is tested with. */
-        const val LLAMA_TAG = "b12774"
+        const val LLAMA_TAG = "b13665"
 
         /** The whisper.cpp source version of the Android build (our own, see the workflow). */
         const val WHISPER_REF = "v1.9.6"
@@ -695,15 +706,15 @@ class ModelServerInstaller(private val root: File) : AiEngineInstaller {
         const val WHISPER_TAG = "b5907"
 
         private const val LINKER = "/system/bin/linker64"
-        private const val LLAMA_ANDROID_MB = 78
+        private const val LLAMA_ANDROID_MB = 84
         private const val LLAMA_ANDROID_GPU_MB = 15
-        private const val LLAMA_SNAPDRAGON_MB = 60
-        private const val LLAMA_OPENVINO_WIN_MB = 99
-        private const val LLAMA_OPENVINO_LINUX_MB = 116
-        private const val LLAMA_WIN_ADRENO_MB = 13
+        private const val LLAMA_SNAPDRAGON_MB = 73
+        private const val LLAMA_OPENVINO_WIN_MB = 105
+        private const val LLAMA_OPENVINO_LINUX_MB = 120
+        private const val LLAMA_WIN_ADRENO_MB = 16
 
         /** The OpenVINO version in the names of the llama.cpp release files (changes together with [LLAMA_TAG]). */
-        const val OPENVINO_VERSION = "2026.4.1"
+        const val OPENVINO_VERSION = "2026.5.1"
         private const val BROKEN_RESET = 6
 
         /** Raise when our speech programs were rebuilt under the same file name (see the init block). */
@@ -727,10 +738,10 @@ class ModelServerInstaller(private val root: File) : AiEngineInstaller {
                 "cliffs",
                 "canoe",
             )
-        private const val LLAMA_MAC_MB = 16
-        private const val LLAMA_WIN_MB = 37
-        private const val LLAMA_LINUX_MB = 35
-        private const val LLAMA_CPU_MB = 24
+        private const val LLAMA_MAC_MB = 17
+        private const val LLAMA_WIN_MB = 29
+        private const val LLAMA_LINUX_MB = 28
+        private const val LLAMA_CPU_MB = 23
         private const val WHISPER_MB = 10
         private const val WHISPER_ANDROID_MB = 3
         private const val WHISPER_SNAPDRAGON_MB = 30
