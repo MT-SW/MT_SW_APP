@@ -1,8 +1,8 @@
 ---
-title: Settings — Modules & Admin
-parent: User Guide
+title: 设置 — 模块与管理
+parent: 使用文档
 nav_order: 8
-last_updated: 2026-11-25
+last_updated: 2026-11-20
 description: Configure optional feature modules (MQTT, telemetry, canned messages, TAK, and more) and perform device administration.
 aliases:
   - modules
@@ -10,402 +10,336 @@ aliases:
   - administration
 ---
 
-# Settings — Modules & Admin
+# 设置 — 模块与管理
 
-Configure optional feature modules and perform device administration. Modules extend MT_SW with specialized capabilities — each can be independently enabled or disabled.
+配置可选的功能模块，并进行设备管理。模块可为 MT_SW 增加专门的功能，每个模块都可以单独开启或关闭。
 
-Enable only the modules you use. Disabling unused modules reduces airtime, saves battery, and simplifies your configuration. A module you expect can be missing for three reasons: your node's role doesn't enable it, your firmware is older than the release that added it, or the firmware build excludes it for this hardware.
+请只开启您实际使用的模块。关闭不用的模块可以减少空中时间、节省电量，也让配置更简单。如果您预期的模块没有出现，原因有三种：您的节点角色没有启用它，您的固件比加入该模块的版本更旧，或者此硬件的固件版本不包含该模块。
 
-Module settings use a card-based layout with toggle switches, dropdowns, text fields, and sliders:
+模块设置采用卡片式布局，包含开关、下拉菜单、文本框和滑块：
 
-![A toggle setting in the on position](../../assets/screenshots/settings_switch.png)
+![处于开启位置的开关设置](../../assets/screenshots/settings_switch.png)
 
-![A dropdown setting, expanded to show its list of options](../../assets/screenshots/settings_dropdown.png)
+![展开以显示选项列表的下拉设置](../../assets/screenshots/settings_dropdown.png)
 
-![A text field setting with a value entered](../../assets/screenshots/settings_text_field.png)
+![已填入数值的文本框设置](../../assets/screenshots/settings_text_field.png)
 
-![A module settings card with its title and grouped controls](../../assets/screenshots/settings_titled_card.png)
+![带标题和分组控件的模块设置卡片](../../assets/screenshots/settings_titled_card.png)
 
-## 模块设定
+## 模块配置
 
-Every module lives under **Settings → Module configuration**.
+每个模块都位于 **设置 → 模块配置** 下。
 
-Saving a module screen restarts the node: the button reads **Save & restart**, and the node is unreachable for a few seconds afterwards. External Notification and Mesh Beacon are the exceptions: their button reads **Save**. External Notification may still restart the node for some changes, while a Mesh Beacon change applies without a restart.
+保存模块页面会重启节点：按钮显示为 **保存并重启**，之后节点会有几秒无法连接。外部通知和 Mesh 信标是例外：它们的按钮显示为 **保存**。外部通知对某些更改可能仍会重启节点，而 Mesh 信标的更改无需重启即可生效。
 
-### MQTT module
+### MQTT 模块
 
-Bridges mesh messages to and from an MQTT broker for internet connectivity. This is how you extend your mesh beyond LoRa range or integrate with home automation systems.
+将 mesh 消息与 MQTT 代理相互转发，以连接互联网。借此您可以让 mesh 超出 LoRa 的覆盖范围，或与家庭自动化系统集成。
 
-| Setting                | 说明                                                                                                                                                                                                                                                                               | 默认                    |
-| ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------- |
-| 地址                     | MQTT broker address                                                                                                                                                                                                                                                              | `mqtt.meshtastic.org` |
-| 启用加密                   | Publish packets still encrypted with the channel key                                                                                                                                                                                                                             | On                    |
-| JSON Output Enabled    | Publish and consume MQTT messages as JSON. Shown only for a node on firmware older than 2.8, which removed JSON support, or while the setting is still on                                                                                        | 关闭                    |
-| Map Reporting          | Publish position to the public map — see the map reporting card that follows                                                                                                                                                                                                     | 关闭                    |
-| 启用客户端代理                | Let the connected app carry the node's MQTT traffic, instead of the node reaching the broker itself                                                                                                                                                                              | 关闭                    |
-| 启用MQTT                 | Turn the MQTT bridge on                                                                                                                                                                                                                                                          | 关闭                    |
-| MQTT proxy in this app | The app-side half of **MQTT Client Proxy**: whether this app acts as that relay. It shows whether the relay is running, and can be turned on only while **MQTT Enabled** and **MQTT Client Proxy** are both on. See [MQTT](mqtt) | —                     |
-| 密码                     | Authentication password                                                                                                                                                                                                                                                          | The public broker's   |
-| 根主题                    | Base MQTT topic path                                                                                                                                                                                                                                                             | `msh`                 |
-| 启用 TLS                 | Use a secure connection                                                                                                                                                                                                                                                          | 关闭                    |
-| 用户名称                   | Authentication username                                                                                                                                                                                                                                                          | The public broker's   |
-
-Turning **Map Reporting** on reveals a consent card headed _Consent to Share Unencrypted Node Data
-via MQTT_, with an **I agree.** switch under it. The rest of the card doesn't exist on screen
-until you agree:
+| 设置 | 说明 | 默认值 |
+|---------|-------------|---------|
+| 地址 | MQTT 代理地址 | `mqtt.meshtastic.org` |
+| 启用加密 | 仍以频道密钥加密后发布数据包 | 开启 |
+| 启用 JSON 输出 | 以 JSON 发布和接收 MQTT 消息。仅在固件版本低于 2.8（该版本移除了 JSON 支持）的节点上显示，或该设置仍处于开启状态时显示 | 关闭 |
+| 地图上报 | 将位置发布到公共地图，见其后的地图上报卡片 | 关闭 |
+| MQTT 客户端代理 | 让已连接的应用代为转发节点的 MQTT 流量，而不是由节点自己连接代理 | 关闭 |
+| 启用 MQTT | 开启 MQTT 桥接 | 关闭 |
+| 本应用中的 MQTT 代理 | **MQTT 客户端代理** 在应用端的部分：本应用是否充当该中继。它会显示中继是否正在运行，且只有在 **启用 MQTT** 和 **MQTT 客户端代理** 都开启时才能打开。见 [MQTT](mqtt) | — |
+| 密码 | 身份验证密码 | 公共代理的密码 |
+| 根主题 | MQTT 主题路径的基础部分 | `msh` |
+| 启用 TLS | 使用安全连接 | 关闭 |
+| 用户名 | 身份验证用户名 | 公共代理的用户名 |
 
-| Setting          | 说明                                                                                                                                                                                       |
-| ---------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 我同意。             | Explicit consent to transmit your node data, including an approximate position, unencrypted. Map reporting doesn't start without it                                      |
-| 地图发布间隔           | How often to report. A dropdown of fixed intervals from 1 hour to 72 hours — nothing shorter is offered                                                                  |
-| Precision slider | The slider has no label of its own. It sets how coarsely your position is published, from 12 to 15; the line beneath reads _±_ the resulting distance, in your own units |
+开启 **地图上报** 后，会出现一张标题为 *通过 MQTT 同意共享未加密的节点数据* 的同意卡片，其下有一个 **我同意。** 开关。在您同意之前，卡片的其余部分不会出现在屏幕上：
 
-See [MQTT](mqtt) for a detailed usage guide including encryption, privacy, and broker setup.
+| 设置 | 说明 |
+|---------|-------------|
+| 我同意。 | 明确同意发送您的节点数据（包括大致位置），且不加密。未同意时，地图上报不会启动 |
+| 地图发布间隔 | 上报的频率。下拉菜单提供从 1 小时到 72 小时的固定间隔，不提供更短的间隔 |
+| 精度滑块 | 滑块本身没有标签。它设置您的位置被发布的粗略程度，范围从 12 到 15；下方文字显示 *±* 加上对应的距离，以您自己的单位表示 |
 
-### Serial module
-
-Enables serial port communication for external device integrations (GPS modules, sensors, or custom hardware). When enabled, the node's serial port can send and receive protobuf or text data, allowing external microcontrollers or computers to interact with the mesh.
+有关加密、隐私和代理设置的详细使用指南，见 [MQTT](mqtt)。
 
-| Setting                                                                                          | 说明                                                                                                                                                                                                                                  | 默认 |
-| ------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -- |
-| 串口波特率                                                                                            | Port speed, from **110 Baud** to **921600 Baud**                                                                                                                                                                                    | 默认 |
-| 启用Echo                                                                                           | Echo packets you send back over the serial port                                                                                                                                                                                     | 关闭 |
-| 串口模式                                                                                             | Which protocol the port speaks: **Default**, **Simple**, **Protobufs**, **Text Message**, **NMEA Positions**, or **CalTopo**, plus `WS85`, `VE_DIRECT`, `MS_CONFIG`, `LOG` and `LOGTEXT` under their firmware names | 默认 |
-| 覆盖控制台串行端口                                                                                        | Take over the port the debug console normally uses                                                                                                                                                                                  | 关闭 |
-| Receive data (rxd) GPIO pin / Transmit data (txd) GPIO pin | GPIO pins for the serial connection                                                                                                                                                                                                 | 0  |
-| 启用串口                                                                                             | Turn serial communication on                                                                                                                                                                                                        | 关闭 |
-| 超时                                                                                               | How long to wait before treating received data as a complete packet. 0 uses 250 ms                                                                                                                                  | 0  |
+### 串口模块
 
-### External Notification module
+启用串口通信，用于外部设备集成（GPS 模块、传感器或自制硬件）。启用后，节点的串口可以收发 protobuf 或文本数据，使外部微控制器或计算机能够与 mesh 交互。
 
-Controls buzzer, LED, or vibration alerts on your node hardware. Useful for devices that need to physically signal when a message arrives — particularly helpful for unattended or outdoor installations.
-
-There are two independent triggers — an incoming **message**, and a received **bell** character —
-and each can drive the LED, the buzzer and the vibration motor separately, giving six toggles. The
-firmware turns the module on, and picks the outputs, on hardware that has a buzzer, vibration motor
-or notification LED; elsewhere everything starts off.
-
-| Setting                                                                                                              | 说明                                                                                                                                     |
-| -------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| 输出 LED 活动高                                                                                                           | Whether the LED pin is active high or low. Shown once **Output pin GPIO** is set                                       |
-| Alert when receiving a bell / Alert GPIO buzzer when receiving a bell / Alert GPIO vibra motor when receiving a bell | Which outputs fire on a received bell character                                                                                        |
-| Alert when receiving a message / Alert GPIO buzzer when receiving a message / Vibra Motor Alert                      | Which outputs fire on an incoming message                                                                                              |
-| 启用外部通知                                                                                                               | Master toggle for the module                                                                                                           |
-| GPIO Output Duration                                                                                                 | How long a single alert lasts                                                                                                          |
-| 超时提醒                                                                                                                 | Keep repeating the alert for this long until it is acknowledged. **Unset** disables nagging                            |
-| 输出 LED (GPIO)                                                                                     | Pin the LED is wired to                                                                                                                |
-| 输出震动(GPIO)                                                                                        | Pin the buzzer is wired to                                                                                                             |
-| 输出振动 (GPIO)                                                                                       | Pin the vibration motor is wired to                                                                                                    |
-| 铃声                                                                                                                   | The tone played on a PWM buzzer, in RTTTL. Can be imported from a file                                                 |
-| 使用 I2S 作为蜂鸣器                                                                                                         | Send the alert through an I2S audio output instead                                                                                     |
-| 使用 PWM 蜂鸣器                                                                                                           | Drive the buzzer with PWM, which allows tones rather than a single pitch. Shown once **Output pin buzzer GPIO** is set |
+| 设置 | 说明 | 默认值 |
+|---------|-------------|---------|
+| 波特率 | 端口速度，从 **110 Baud** 到 **921600 Baud** | 默认 |
+| 回显 | 将您发送的数据包通过串口回显 | 关闭 |
+| 模式 | 端口使用的协议：**默认**、**简单**、**Protobufs**、**文本消息**、**NMEA 位置** 或 **CalTopo**，以及使用固件名称的 `WS85`、`VE_DIRECT`、`MS_CONFIG`、`LOG` 和 `LOGTEXT` | 默认 |
+| 覆盖控制台串口 | 占用调试控制台通常使用的端口 | 关闭 |
+| 接收数据 (rxd) GPIO 引脚 / 发送数据 (txd) GPIO 引脚 | 串口连接使用的 GPIO 引脚 | 0 |
+| 启用串口 | 开启串口通信 | 关闭 |
+| 超时 | 等待多久后将接收到的数据视为完整数据包。0 表示使用 250 毫秒 | 0 |
 
-### Store & Forward module
+### 外部通知模块
 
-Buffers messages for nodes that were temporarily offline, then replays them when those nodes reconnect. Essential for meshes where nodes go in and out of range regularly — ensures messages aren't lost during brief disconnections. A server needs an ESP32 with PSRAM or a Linux `meshtasticd` node. A node in the Router or Router Late role acts as a server even with the server setting off.
+控制节点硬件上的蜂鸣器、LED 或振动提醒。适用于需要以实体方式提示消息到达的设备，对于无人值守或户外安装尤其有用。
 
-| Setting                            | 说明                                                                                 | 默认 |
-| ---------------------------------- | ---------------------------------------------------------------------------------- | -- |
-| 历史记录最大返回值                          | Most stored messages returned per request. 0 uses 25               | 0  |
-| 历史记录返回窗口                           | How far back, in minutes, stored messages are returned. 0 uses 240 | 0  |
-| 记录数                                | Most messages to store. 0 uses three quarters of the free PSRAM    | 0  |
-| 心跳                                 | Periodically announce that this node is a store-and-forward server                 | 关闭 |
-| 服务器                                | Act as a store-and-forward server for the mesh                                     | 关闭 |
-| 存储 &amp; 已启用转发 | Turn store and forward on                                                          | 关闭 |
+有两个相互独立的触发条件：收到的 **消息**，以及收到的 **响铃**字符。每个条件都可以分别驱动 LED、蜂鸣器和振动马达，共六个开关。固件会在带有蜂鸣器、振动马达或通知 LED 的硬件上开启模块并选择输出；其他硬件上则全部从关闭开始。
 
-### Range Test module
+| 设置 | 说明 |
+|---------|-------------|
+| 有效电平 | LED 引脚为高电平有效还是低电平有效。设置 **输出引脚 GPIO** 后显示 |
+| 收到响铃时提醒 / 收到响铃时 GPIO 蜂鸣器提醒 / 收到响铃时 GPIO 振动马达提醒 | 收到响铃字符时触发哪些输出 |
+| 收到消息时提醒 / 收到消息时 GPIO 蜂鸣器提醒 / 振动马达提醒 | 收到消息时触发哪些输出 |
+| 启用外部通知 | 模块的总开关 |
+| GPIO 输出持续时间 | 单次提醒持续多久 |
+| 重复提醒超时 | 提醒持续重复直到被确认的时长。**未设置** 表示不重复提醒 |
+| 输出引脚 GPIO | LED 所接的引脚 |
+| 输出引脚蜂鸣器 GPIO | 蜂鸣器所接的引脚 |
+| 输出引脚振动马达 GPIO | 振动马达所接的引脚 |
+| 铃声 | 在 PWM 蜂鸣器上播放的音调，格式为 RTTTL。可从文件导入 |
+| 使用 I2S 作为蜂鸣器 | 改为通过 I2S 音频输出发出提醒 |
+| 使用 PWM 蜂鸣器 | 用 PWM 驱动蜂鸣器，可播放音调而不只是单一音高。设置 **输出引脚蜂鸣器 GPIO** 后显示 |
 
-Automated range testing tool for evaluating link quality between nodes. When enabled, the node periodically transmits test messages with incrementing counters. A receiver node logs these messages, allowing you to walk or drive away and later analyze at what distance messages stopped arriving.
+### 存储转发模块
 
-Range Test only works on a secured primary channel. As long as your primary channel still uses the
-default channel key, the interval and CSV controls stay disabled — you can still switch an
-already-enabled module off — and saving force-disables the module if the channel has reverted to
-public.
+为暂时离线的节点缓存消息，待这些节点重新连接时再重新发送。对于节点经常进出覆盖范围的 mesh 非常重要，可确保短暂断线期间消息不会丢失。服务器需要带 PSRAM 的 ESP32 或 Linux `meshtasticd` 节点。角色为 Router 或 Router Late 的节点即使未开启服务器设置，也会充当服务器。
 
-| Setting                                | 说明                                                                                                                  | 默认  |
-| -------------------------------------- | ------------------------------------------------------------------------------------------------------------------- | --- |
-| 启用范围测试                                 | Turn range testing on                                                                                               | 关闭  |
-| 保存 CSV 到存储 (仅ESP32) | Log received test data as a CSV on the node's own filesystem. ESP32 nodes only                      | 关闭  |
-| 发送间隔                                   | Time between test transmissions, chosen from a dropdown of fixed intervals. **Unset** stops sending | 未设置 |
+| 设置 | 说明 | 默认值 |
+|---------|-------------|---------|
+| 历史返回最大数量 | 每次请求返回的最多存储消息数。0 表示使用 25 | 0 |
+| 历史返回时间范围 | 返回多少分钟以前的存储消息。0 表示使用 240 | 0 |
+| 记录数量 | 最多存储的消息数。0 表示使用空闲 PSRAM 的四分之三 | 0 |
+| 发送心跳 | 定期宣告本节点是存储转发服务器 | 关闭 |
+| 服务器 | 为 mesh 充当存储转发服务器 | 关闭 |
+| 启用存储转发 | 开启存储转发 | 关闭 |
 
-### Telemetry module
+### 范围测试模块
 
-Controls what telemetry data your node shares with the mesh. Telemetry includes device health (battery, uptime) and environmental sensor data (temperature, humidity, pressure).
+用于评估节点之间链路质量的自动化范围测试工具。启用后，节点会定期发送带递增计数器的测试消息。接收节点会记录这些消息，您可以边走边开车远离，之后分析消息在多远的距离停止到达。
 
-Each of the four metric groups has its own enable toggle and its own interval, so you can report
-battery health often and sensors rarely. The intervals run from 30 minutes to 72 hours.
+范围测试只能在受保护的主频道上运行。只要您的主频道仍使用默认频道密钥，间隔和 CSV 控件就保持禁用（您仍可关闭已经启用的模块）；如果频道已恢复为公开，保存时会强制关闭该模块。
 
-| Setting                           | 说明                                                                                                                                                                                          | 默认 |
-| --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -- |
-| 启用空气质量计量模块                        | Report particulate and CO₂ sensor data                                                                                                                                                      | 关闭 |
-| 空气质量计量更新间隔                        | How often to report them                                                                                                                                                                    | —  |
-| 发送设备远程数据                          | Send device metrics to the mesh. When it is off, they go only to connected clients. Only shown on firmware 2.7.13 and newer | 关闭 |
-| 设备计量更新间隔                          | How often to report battery, uptime and channel utilization                                                                                                                                 | —  |
-| 环境测量值使用华氏度                        | Use °F on the device's display. This is the node's screen only — the app follows your phone's locale, see [Units & Locale](units-and-locale)            | 关闭 |
-| 启用环境计量模块                          | Report the attached environment sensors                                                                                                                                                     | 关闭 |
-| 环境计量更新间隔                          | How often to report them                                                                                                                                                                    | —  |
-| 启用电源计量模块                          | Report the per-channel voltage and current readings                                                                                                                                         | 关闭 |
-| 电量计更新间隔                           | How often to report them                                                                                                                                                                    | —  |
-| 在屏幕上启用电源指标                        | Also show power readings on the device's display                                                                                                                                            | 关闭 |
-| Show air quality on device screen | Also show air quality readings on the device's display. Shown for firmware 2.7.18 and later                                                 | 关闭 |
-| Show environment on device screen | Also show environment readings on the device's display                                                                                                                                      | 关闭 |
+| 设置 | 说明 | 默认值 |
+|---------|-------------|---------|
+| 启用范围测试 | 开启范围测试 | 关闭 |
+| 保存 | 将接收到的测试数据以 CSV 形式记录在节点自身的文件系统中。仅限 ESP32 节点 | 关闭 |
+| 发送间隔 | 两次测试发送之间的时间，从固定间隔的下拉菜单中选择。**未设置** 表示停止发送 | 未设置 |
 
-See [Telemetry & Sensors](telemetry-and-sensors) for supported sensors and configuration recommendations.
+### 遥测模块
 
-### Canned Message module
+控制节点与 mesh 分享哪些遥测数据。遥测包括设备健康状况（电池、运行时间）和环境传感器数据（温度、湿度、气压）。
 
-Pre-configured messages accessible from the node's physical buttons (for nodes with rotary encoders, keypads, or similar input hardware). Define a list of quick-send messages that can be transmitted without a phone connected — ideal for field use.
+四个指标组各自都有启用开关和各自的间隔，因此您可以频繁上报电池状态，却很少上报传感器数据。间隔范围从 30 分钟到 72 小时。
 
-| Setting                                                                      | 说明                                                                                                                                                 | 默认 |
-| ---------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- | -- |
-| Clockwise Rotary Event / Counterclockwise Rotary Event / Encoder Press Event | Which key event each encoder action produces: **None**, **Up**, **Down**, **Left**, **Right**, **Select**, **Back**, or **Cancel** | 无  |
-| 消息                                                                           | Newline-separated list of messages                                                                                                                 | 空  |
-| Pin A / Pin B / Press Pin                                                    | The three pins the rotary encoder is wired to                                                                                                      | 0  |
-| Rotary Encoder                                                               | Use a rotary encoder as the input device                                                                                                           | 关闭 |
-| 发送响铃                                                                         | Send a bell character alongside the message, so a receiving node's External Notification module can sound                                          | 关闭 |
-| Up/Down/Select Input                                                         | A separate, simpler input scheme using up/down/select buttons rather than an encoder                                                               | 关闭 |
+| 设置 | 说明 | 默认值 |
+|---------|-------------|---------|
+| 启用空气质量指标 | 上报颗粒物和 CO₂ 传感器数据 | 关闭 |
+| 空气质量指标间隔 | 上报的频率 | — |
+| 广播设备指标 | 将设备指标发送到 mesh。关闭时，仅发送给已连接的客户端。仅在固件 2.7.13 及更新版本中显示 | 关闭 |
+| 设备指标间隔 | 上报电量、运行时间和信道利用率的频率 | — |
+| 显示华氏度 | 在设备屏幕上使用 °F。这仅针对节点屏幕；应用跟随您手机的语言和地区设置，见 [单位与地区](units-and-locale) | 关闭 |
+| 启用环境指标 | 上报已连接的环境传感器数据 | 关闭 |
+| 环境指标间隔 | 上报的频率 | — |
+| 启用功率测量 | 上报每个通道的电压和电流读数 | 关闭 |
+| 功率指标间隔 | 上报的频率 | — |
+| 功率屏幕 | 同时在设备屏幕上显示功率读数 | 关闭 |
+| 在设备屏幕上显示空气质量 | 同时在设备屏幕上显示空气质量读数。固件 2.7.18 及更新版本中显示 | 关闭 |
+| 在设备屏幕上显示环境 | 同时在设备屏幕上显示环境读数 | 关闭 |
 
-Some boards with built-in encoders or keys come with the input settings filled in. Two older
-fields, **Canned message enabled** and **Allow input source**, appear only for a node on firmware
-older than 2.7, or while they still hold a value.
+有关支持的传感器和配置建议，见 [遥测与传感器](telemetry-and-sensors)。
 
-### Audio module
+### 预设消息模块
 
-Codec2 audio support for low-bandwidth voice communication over the mesh. This is an **experimental** feature that encodes voice into very small data packets using the Codec2 codec. It needs specific hardware, an I2S microphone and speaker, and the voice quality is low.
+预设消息可通过节点的实体按键使用（适用于带旋转编码器、按键或类似输入硬件的节点）。您可以定义一组快捷消息，在没有手机连接时直接发送，非常适合野外使用。
 
-| Setting             | 说明                                                                                                                     | 默认 |
-| ------------------- | ---------------------------------------------------------------------------------------------------------------------- | -- |
-| CODEC2 采样率          | Codec2 bitrate, from **450 bps** to **3200 bps**. Lower rates use less bandwidth and give poorer audio | 默认 |
-| 启用CODEC2            | Turn the audio module on                                                                                               | 关闭 |
-| I2S Clock Pin       | GPIO pin for the I2S bit clock                                                                                         | 0  |
-| I2S Data In Pin     | GPIO pin for I2S data in                                                                                               | 0  |
-| I2S Data Out Pin    | GPIO pin for I2S data out                                                                                              | 0  |
-| I2S Word Select Pin | GPIO pin for I2S word select                                                                                           | 0  |
-| PTT 引脚              | GPIO pin for the push-to-talk button. 0 uses GPIO 39                                                   | 0  |
+| 设置 | 说明 | 默认值 |
+|---------|-------------|---------|
+| 顺时针旋转事件 / 逆时针旋转事件 / 编码器按下事件 | 每个编码器动作产生的按键事件：**无**、**上**、**下**、**左**、**右**、**选择**、**返回** 或 **取消** | 无 |
+| 消息 | 以换行分隔的消息列表 | 空 |
+| 引脚 A / 引脚 B / 按下引脚 | 旋转编码器所接的三个引脚 | 0 |
+| 旋转编码器 | 使用旋转编码器作为输入设备 | 关闭 |
+| 发送响铃 | 在消息旁同时发送响铃字符，使接收节点的外部通知模块可以发出声音 | 关闭 |
+| 上/下/选择输入 | 一种单独且更简单的输入方式，使用上/下/选择按钮而非编码器 | 关闭 |
 
-### Remote Hardware module
+部分带内置编码器或按键的主板已预先填好输入设置。两个较旧的字段 **启用预设消息** 和 **允许输入来源** 仅在固件版本低于 2.7 的节点上显示，或它们仍保存着数值时显示。
 
-GPIO control over the mesh network. Allows a remote node to read or write GPIO pins on another node — useful for activating relays, reading switches, or controlling external hardware from a distance.
+### 音频模块
 
-> ⚠️ **Warning:** Turning on **Allow undefined pin access** gives remote nodes access to all GPIO pins, which could interfere with the node's own hardware. Turn it on only on dedicated GPIO nodes.
+Codec2 音频支持，用于在 mesh 上进行低带宽语音通信。这是一项**实验性**功能，使用 Codec2 编解码器将语音编码为非常小的数据包。它需要特定硬件，即 I2S 麦克风和扬声器，且语音质量较低。
 
-| Setting    | 说明                                                              | 默认 |
-| ---------- | --------------------------------------------------------------- | -- |
-| 允许未定义的引脚访问 | Allow access to any GPIO pin (security risk) | 关闭 |
-| 可用引脚       | Up to 4 GPIO pins this node exposes for remote read/write       | 无  |
-| 启用远程硬件     | Turn remote GPIO access on                                      | 关闭 |
+| 设置 | 说明 | 默认值 |
+|---------|-------------|---------|
+| 比特率 | Codec2 比特率，从 **450 bps** 到 **3200 bps**。较低速率占用的带宽更少，但音质较差 | 默认 |
+| 启用 Codec2 | 开启音频模块 | 关闭 |
+| I2S 时钟引脚 | I2S 位时钟的 GPIO 引脚 | 0 |
+| I2S 数据输入引脚 | I2S 数据输入的 GPIO 引脚 | 0 |
+| I2S 数据输出引脚 | I2S 数据输出的 GPIO 引脚 | 0 |
+| I2S 字选择引脚 | I2S 字选择的 GPIO 引脚 | 0 |
+| PTT 引脚 | 按住说话按钮的 GPIO 引脚。0 表示使用 GPIO 39 | 0 |
 
-### Neighbor Info module
+### 远程硬件模块
 
-Broadcasts information about directly heard neighbors, enabling mesh topology mapping. Each enabled node periodically shares a list of the other nodes it can hear and their signal quality.
+通过 mesh 网络控制 GPIO。允许远程节点读取或写入另一个节点的 GPIO 引脚，适用于远程启动继电器、读取开关或从远处控制外部硬件。
 
-| Setting    | 说明                                                                                                                                                   | 默认                                      |
-| ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------- |
-| 启用邻居信息     | Turn neighbor broadcasting on                                                                                                                        | 关闭                                      |
-| 通过 LoRa 传输 | Also broadcast neighbor info over LoRa, not just MQTT and the connected app. Unavailable on a channel using the default key and name | 关闭                                      |
-| GPS 轮询间隔   | How often to broadcast the neighbor list, in seconds. Minimum 4 hours                                                                | 0 (firmware default) |
+> ⚠️ **警告：** 开启 **允许未定义引脚访问** 会让远程节点访问所有 GPIO 引脚，可能干扰节点自身的硬件。请仅在专用的 GPIO 节点上开启。
 
-See [Local Mesh Discovery](discovery) for how to use neighbor data for mesh topology exploration.
+| 设置 | 说明 | 默认值 |
+|---------|-------------|---------|
+| 允许未定义引脚访问 | 允许访问任意 GPIO 引脚（存在安全风险） | 关闭 |
+| 可用引脚 | 本节点向远程读写开放的 GPIO 引脚，最多 4 个 | 无 |
+| 启用远程硬件 | 开启远程 GPIO 访问 | 关闭 |
 
-### Ambient Lighting module
+### 邻居信息模块
 
-Controls onboard NeoPixel or other addressable RGB LEDs on supported hardware. Can be used for visual status indicators, notification lights, or decorative effects.
+广播直接听到的邻居信息，以便绘制 mesh 拓扑图。每个启用的节点都会定期分享一份它能听到的其他节点列表及其信号质量。
 
-Pick the color with the swatch's **Preset colors** row or the **Red**, **Green** and **Blue** sliders.
-**Advanced** opens number fields for the same three values.
+| 设置 | 说明 | 默认值 |
+|---------|-------------|---------|
+| 启用邻居信息 | 开启邻居广播 | 关闭 |
+| 通过 LoRa 发送 | 同时通过 LoRa 广播邻居信息，而不仅仅通过 MQTT 和已连接的应用。在使用默认密钥和名称的频道上不可用 | 关闭 |
+| 更新间隔 | 广播邻居列表的频率，单位为秒。最短 4 小时 | 0（固件默认值） |
 
-| Setting            | 说明                                        | 默认                           |
-| ------------------ | ----------------------------------------- | ---------------------------- |
-| 电流                 | LED drive current, 0 to 31                | 10                           |
-| LED 状态             | Turn the LED on or off                    | 关闭                           |
-| Red / Green / Blue | Individual color channel values, 0 to 255 | Derived from the node number |
+有关如何利用邻居数据探索 mesh 拓扑，见 [本地 mesh 发现](discovery)。
 
-### Detection Sensor module
+### 环境灯模块
 
-Turns your node into a motion or door sensor alert system. When a GPIO pin detects a state change (motion detected, door opened), the node broadcasts an alert message over the mesh.
+控制支持的硬件上的板载 NeoPixel 或其他可寻址 RGB LED。可用作视觉状态指示、通知灯或装饰效果。
 
-| Setting                                   | 说明                                                                                                                                                                | 默认                                                                                   |
-| ----------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
-| 启用检测传感器                                   | Turn the detection sensor on. It also has to be on for nodes that receive its alerts or chart its log                                             | 关闭                                                                                   |
-| 显示器的 GPIO 引脚                              | GPIO pin connected to the sensor. 0 disables the module                                                                                           | 0                                                                                    |
-| Minimum time between detection broadcasts | Minimum time between alert broadcasts                                                                                                                             | 0, which the firmware treats as 1 hour (12 hours on Router roles) |
-| 易记名称                                      | Custom name for this sensor, used in its messages                                                                                                                 | 空                                                                                    |
-| 发送响铃                                      | Include a bell character in alerts                                                                                                                                | 关闭                                                                                   |
-| State Broadcast Interval                  | How often to send the sensor's state whether or not anything was detected. **Unset** sends only on detection                                      | 未设置                                                                                  |
-| Trigger Type                              | How the pin's state maps to a detection event: **High**, **Low**, **Rising Edge**, **Falling Edge**, **Either Edge High**, or **Either Edge Low** | 高                                                                                    |
-| Use Internal Pull-up                      | Enable the pin's internal pull-up resistor                                                                                                                        | 关闭                                                                                   |
+使用色块的 **预设颜色** 一行，或 **红**、**绿**、**蓝** 滑块来选择颜色。**高级** 会打开用于同样三个数值的数字输入框。
 
-### Paxcounter module
+| 设置 | 说明 | 默认值 |
+|---------|-------------|---------|
+| 电流 | LED 驱动电流，0 到 31 | 10 |
+| LED 状态 | 开启或关闭 LED | 关闭 |
+| 红 / 绿 / 蓝 | 各颜色通道的数值，0 到 255 | 由节点编号得出 |
 
-People counter using Wi-Fi and BLE probe requests. Counts nearby devices by passively listening for probe requests that phones and laptops emit when scanning for networks. Available only on ESP32 devices. Counts are approximate, since one person may carry several devices, so the module suits estimating foot traffic at trailheads or event venues.
+### 检测传感器模块
 
-| Setting                                 | 说明                                                                                                       | 默认                                      |
-| --------------------------------------- | -------------------------------------------------------------------------------------------------------- | --------------------------------------- |
-| BLE Threshold (dBm)  | The same cut-off for BLE advertisements                                                                  | 0, which the firmware treats as −80 dBm |
-| 启用 Paxcount                             | Turn people counting on. Wi-Fi and Bluetooth must both be off on the node for it to work | 关闭                                      |
-| GPS 轮询间隔                                | How often to report counts                                                                               | —                                       |
-| WiFi Threshold (dBm) | Ignore Wi-Fi probes weaker than this, so distant devices aren't counted                                  | 0, which the firmware treats as −80 dBm |
+将您的节点变成运动或门磁警报系统。当 GPIO 引脚检测到状态变化（检测到运动、门被打开）时，节点会在 mesh 上广播一条警报消息。
 
-### Status Message module
+| 设置 | 说明 | 默认值 |
+|---------|-------------|---------|
+| 启用检测传感器 | 开启检测传感器。接收其警报或绘制其日志的节点也必须开启它 | 关闭 |
+| 监控的 GPIO 引脚 | 连接传感器的 GPIO 引脚。0 表示禁用该模块 | 0 |
+| 两次检测广播的最短间隔 | 两次警报广播之间的最短时间 | 0，固件将其视为 1 小时（路由器角色为 12 小时） |
+| 名称 | 此传感器的自定义名称，用于其消息中 | 空 |
+| 发送响铃 | 在警报中包含响铃字符 | 关闭 |
+| 状态广播间隔 | 无论是否检测到都发送传感器状态的频率。**未设置** 时仅在检测到时发送 | 未设置 |
+| 触发类型 | 引脚状态如何映射为检测事件：**高电平**、**低电平**、**上升沿**、**下降沿**、**双边沿高电平** 或 **双边沿低电平** | 高电平 |
+| 使用内部上拉 | 启用引脚的内部上拉电阻 | 关闭 |
 
-The status message has no module screen. It is edited with the rest of the node's identity, on
-[Settings — Radio & User](settings-radio-user#user-profile).
+### 人数统计模块
 
-### Mesh Beacon module
+通过 Wi-Fi 和 BLE 探测请求统计人数。它被动监听手机和笔记本电脑在搜索网络时发出的探测请求，从而统计附近的设备。仅适用于 ESP32 设备。由于一个人可能携带多个设备，统计结果是近似值，因此该模块适合估算登山口或活动场地的人流量。
 
-Broadcasts an invitation to your mesh, and receives invitations from others. The entry appears only
-on nodes running firmware 2.8.0 or newer. See [Local Mesh Discovery](discovery) for the full
-walkthrough.
+| 设置 | 说明 | 默认值 |
+|---------|-------------|---------|
+| BLE 阈值 (dBm) | BLE 广播使用的同一截止值 | 0，固件将其视为 −80 dBm |
+| 启用人数统计 | 开启人数统计。节点上的 Wi-Fi 和蓝牙都必须关闭，它才能工作 | 关闭 |
+| 更新间隔 | 上报统计结果的频率 | — |
+| WiFi 阈值 (dBm) | 忽略弱于此值的 Wi-Fi 探测，以免统计到较远的设备 | 0，固件将其视为 −80 dBm |
 
-### TAK module
+### 状态消息模块
 
-Team Awareness Kit integration for interoperability with ATAK and WinTAK. The entry is labeled
-**TAK (ATAK)**. Two things have to be true before it appears in the module list: the node runs
-firmware 2.8.0 or newer, and its **Device Role** on **Settings → Device configuration → Device** is
-set to **TAK** or **TAK Tracker**. See [TAK Integration](tak) for detailed setup and usage.
+状态消息没有模块页面。它与节点身份的其他内容一起，在 [设置 — 设备与用户](settings-radio-user#user-profile) 中编辑。
 
-## 管理员
+### Mesh 信标模块
+
+广播加入您 mesh 的邀请，并接收其他节点发出的邀请。该条目仅在运行固件 2.8.0 或更新版本的节点上出现。完整说明见 [本地 mesh 发现](discovery)。
+
+### TAK 模块
+
+与 ATAK 和 WinTAK 互通的 Team Awareness Kit（TAK）集成。条目标注为 **TAK (ATAK)**。在它出现在模块列表中之前，必须同时满足两点：节点运行固件 2.8.0 或更新版本，并且在 **设置 → 设备配置 → 设备** 中，其 **设备角色** 设为 **TAK** 或 **TAK Tracker**。详细的设置和使用方法见 [TAK 集成](tak)。
+
+## 管理
 
 ### 远程管理
 
-Remote administration changes another node's settings over the mesh. The target node must list your node's public key as one of its **Admin Key** entries, set on its **Settings → Security** screen.
+远程管理通过 mesh 更改另一个节点的设置。目标节点必须将您节点的公钥列为其 **管理员密钥** 条目之一，该条目设置在其 **设置 → 安全** 页面中。
 
-1. Tap the target node in the node list to open its detail screen.
-2. In the **Administration** card, tap **Remote Administration**. The app first establishes a session with the node, showing _Establishing remote session…_, then opens its **Settings**.
-3. Modify configuration.
-4. Tap **Save** or **Save & restart**. The changes are sent over the mesh.
+1. 在节点列表中点按目标节点，打开其详情页面。
+2. 在 **管理** 卡片中点按 **远程管理**。应用会先与节点建立会话，显示 *正在建立远程会话…*，然后打开其 **设置**。
+3. 修改配置。
+4. 点按 **保存** 或 **保存并重启**。更改会通过 mesh 发送。
 
-#### Contacts and favorites on a remote node
+### 设备操作
 
-A remote node's **Settings** has a **Contacts and favorites** row that edits that node's own node database, not your radio's. It lists the nodes your radio knows, with your own node first, then your favorites, then the most recently heard. Each has buttons for **Send contact & favorite**, **Unfavorite**, **Ignore**, **Unignore** and **Remove**. **Ignore** and **Remove** ask before sending. To send a node your radio doesn't know, paste its contact URL and use the same button there.
+**设置 → 管理** 中有一次性操作，每项都需要在确认对话框中确认：
 
-- **Send contact & favorite** gives the remote node that node's public key, so the two can exchange direct messages, and favorites it there. It is the only way to favorite a node on the remote node, because a favorite sent on its own does nothing for a node the remote node doesn't know.
-- On a **Client Base** remote node, **Send contact & favorite** sends the contact, waits for the remote node to confirm it, then sends the favorite. If the contact isn't confirmed, the favorite isn't sent. Favorites change what a Client Base rebroadcasts.
-- A node your radio has no trusted public key for stays in the list, but its **Send contact & favorite** button is disabled. It can still be unfavorited, ignored, unignored and removed.
-- **Ignore** makes the remote node drop that node's packets and delete what it stored from it. **Unignore** lifts the block.
-- **Remove** deletes the node from the remote node's database until it hears from it again.
-- The remote node can't report which favorites or contacts it already holds, so the list shows your radio's nodes, not its.
+| 操作 | 作用 |
+|---|---|
+| 设置时间 | 将您手机的时钟发送到节点 |
+| 重启 | 重新启动节点 |
+| 重启进入 DFU 模式 | 将 nRF52 节点重启进入其引导程序，节点会一直离线，直到刷入新固件或被重置。在引导程序 2.6.0 及更高版本上，若 6 分钟内没有任何更新活动，它会启动已安装的固件。仅显示在 nRF52 节点上 |
+| 关机 | 关闭节点电源 |
+| 恢复出厂设置 | 将所有设置恢复为出厂默认值 |
+| 清空节点数据库 | 清除节点数据库。此对话框带有 **保留收藏？** 开关 |
 
-Each button shows the result under the node: acknowledged, or no confirmation.
-
-### Device Actions
-
-**Settings → Administration** holds one-shot actions, each behind a confirmation dialog:
-
-| Action               | What it does                                                                                                                                                                                                                                                                                                            |
-| -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 设置时间                 | Sends your phone's clock to the node                                                                                                                                                                                                                                                                                    |
-| 重启                   | Restarts the node                                                                                                                                                                                                                                                                                                       |
-| Reboot into DFU mode | Restarts an nRF52 node into its bootloader, where it stays off the mesh until new firmware is flashed or it is reset. On bootloader 2.6.0 and later it boots the installed firmware after 6 minutes with no update activity. Shown only for nRF52 nodes |
-| 关机                   | Powers the node down                                                                                                                                                                                                                                                                                                    |
-| 恢复出厂设置               | Returns every setting to its factory default                                                                                                                                                                                                                                                                            |
-| 重置节点数据库              | Clears the node database. This dialog carries a **Preserve Favorites?** switch                                                                                                                                                                                                                          |
-
-> ⚠️ **Warning:** Factory reset erases all settings, channels, and keys, and cannot be undone. Before you reset, use **Export configuration** to save the node's settings and **Backup Keys** on the Security screen to save its keys, so you can put both back afterwards.
+> ⚠️ **警告：** 恢复出厂设置会删除所有设置、频道和密钥，且无法撤销。重置前，请使用 **导出配置** 保存节点设置，并在安全页面使用 **备份密钥** 保存其密钥，以便之后将两者恢复。
 
 ### 备份与恢复
 
-**Settings → Backup & Restore** writes the connected node's whole configuration to a file with
-**Export configuration**, and reads a saved file back in with **Import configuration**.
-Traffic Management settings are exported but not applied on import. Export before a factory
-reset, or to copy one node's setup onto another. The section is shown for your
-own node only, not over remote admin.
+**设置 → 备份与恢复** 可通过 **导出配置** 将已连接节点的全部配置写入文件，并通过 **导入配置** 读回已保存的文件。流量管理设置会被导出，但导入时不会应用。请在恢复出厂设置之前导出，或在将一个节点的设置复制到另一个节点时使用。该部分仅显示在您自己的节点上，远程管理时不显示。
 
-The same section backs up the app's own data for a node: its messages and nodes as stored in the
-app, not the node's settings.
+同一部分还会备份应用为该节点保存的数据：应用中保存的消息和节点，而不是节点的设置。
 
-- **Back up app data** saves that data to a file named after the node and the date.
-- **Restore app data** replaces the app's messages and nodes for that node with a backup, after a
-  confirmation. It accepts only an undamaged backup made by an app with the same database version.
-  The restore takes effect after you restart the app and reconnect to that node.
+- **备份应用数据** 将这些数据保存到以节点名称和日期命名的文件中。
+- **恢复应用数据** 在您确认后，用备份替换该节点在应用中的消息和节点。它只接受未损坏、且由相同数据库版本的应用制作的备份。重启应用并重新连接该节点后，恢复才会生效。
 
-Both disconnect the node first, after asking, and act on the data of the node that was connected.
-With no node connected they act on the most recently connected node. They stay disabled, with
-the line _Connect to a radio first. There is no app data to back up or restore yet._, until the
-app has stored data for some node.
+两者都会先询问您，然后断开节点连接，并作用于当前已连接节点的数据。没有已连接节点时，则作用于最近连接过的节点。在应用为某个节点存储数据之前，两者都保持禁用状态，并显示文字 *请先连接设备。目前还没有可备份或恢复的应用数据。*
 
 ### 高级
 
-**Settings → Advanced** collects the tools that read or rewrite local state, and is likewise shown
-for your own node only: **Firmware Update** on OTA-capable hardware, **Clean Node Database**,
-**TAK Server**, **Local Mesh Discovery**, and the **Debug Panel**.
+**设置 → 高级** 汇集了读取或重写本地状态的工具，同样只显示在您自己的节点上：支持 OTA 的硬件上的 **固件更新**、**清理节点数据库**、**TAK 服务器**、**本地 mesh 发现**，以及 **调试面板**。
 
 #### 清理节点数据库
 
-Prunes nodes from your node database — from the app's copy _and_ from the node's own, so this is
-not a display-only cleanup. The two filters combine rather than acting separately; the screen puts
-it as _Selections are additive_.
+从您的节点数据库中删除节点，同时删除应用中的副本和节点自身的副本，因此这不只是显示层面的清理。两个筛选条件会叠加生效，而不是分别作用；界面上的说明为 *选择项为累加关系*。
 
-- **Clean up nodes last seen older than N days** — always applied. The slider runs from 7 days to
-  365 and starts at 30; with **Clean up only unknown nodes** turned on, its floor drops to 0.
-- **Clean up only unknown nodes** — narrows the same purge to nodes that never sent their user
-  info. The age limit still applies on top of it.
+- **清理最后一次见到时间早于 N 天的节点** — 始终生效。滑块范围从 7 天到 365 天，默认为 30 天；开启 **仅清理未知节点** 后，下限降为 0。
+- **仅清理未知节点** — 将同一清理范围缩小到从未发送过用户信息的节点。年龄限制仍会叠加生效。
 
-The screen lists the nodes queued for deletion as you move the filters. **Clean Now** carries the
-purge out, after one more confirmation, and it can't be undone. Favorited nodes, ignored nodes,
-and nodes with a public key heard in the last seven days are never removed, whatever the filters
-say — that is why the queued list can be shorter than you expect.
+当您调整筛选条件时，界面会列出待删除的节点。**立即清理** 会在您再次确认后执行清理，且无法撤销。收藏的节点、被忽略的节点，以及七天内收到过公钥的节点，无论筛选条件如何都不会被删除，因此待删除列表可能比您预期的短。
 
 #### 调试面板
 
-Opens the **Packets** and **App logs** tabs for viewing, filtering, and exporting diagnostic output. See [Debug Logs](debug-logs) for the full walkthrough.
+打开 **数据包** 和 **应用日志** 标签页，用于查看、筛选和导出诊断输出。完整说明见 [调试日志](debug-logs)。
 
-### App 设置
+### 应用设置
 
-The **App** section of the **Settings** screen configures the app rather than the node, and
-appears only when your own node is selected. It holds, in order:
+**设置** 页面中的 **应用** 部分用于配置应用本身，而不是节点，并且只有在选中您自己的节点时才会出现。它按顺序包含：
 
-- **Allow analytics and crash reporting.** — opt in or out of diagnostics. Google Play build only.
-- **Provide phone location to mesh** — share this phone's position when the node has no GPS fix.
-  It needs precise location: with approximate location allowed, turning it on asks for precise.
-  While the phone lies still its GPS rests: after three fixes in a row in the same area, at the precision your node shares its position at, the app stops asking for location until the phone moves, and the node keeps broadcasting the last position. The GPS stays on when no channel shares a position, at full precision, on the Lost and Found role, or on a phone with no motion sensor.
-- **Compact encoding for Cyrillic** — how look-alike characters in names are handled.
-- **Language**, **Theme**, and **Units**. **Units** is metric, imperial, or follow the system, and
-  is the entry [Units & Locale](units-and-locale) sends you to.
-- **Show full message timestamps**.
-- **Device DB cache limit**, which sets how much history is kept.
-- **Export rangetest packets**, **Export all packets** and **Export node database**.
-- **Node Layout** — how much detail each row of the node list shows.
-- **Wi-Fi Provisioning for mPWRD-OS** — see [Connections](connections).
-- **Message Filter** — hides incoming messages that contain words you list. With no words
-  configured it does nothing.
-- **System AI** — appears only where app functions are available; see
-  [App Functions](app-functions).
+- **允许分析和崩溃报告。** — 选择参与或退出诊断。仅限 Google Play 版本。
+- **向 mesh 提供手机位置** — 当节点没有 GPS 定位时，分享本手机的位置。它需要精确定位：若允许的是大致位置，开启时会要求精确定位。手机静止时，GPS 会暂停：在同一区域连续三次定位后，应用会以节点分享位置的精度停止请求定位，直到手机移动；节点则继续广播最后的位置。当没有频道分享位置、以完整精度工作、处于失物招领角色，或手机没有运动传感器时，GPS 仍保持开启。
+- **为西里尔字母压缩编码** — 名称中相似字符的处理方式。
+- **语言**、**主题** 和 **单位**。除浅色、深色和动态外，**主题** 还有两种 **黑白** 主题（浅色：白色背景和深色文字；深色：黑色背景和浅色文字）。在这两种主题中，应用内部全部使用灰度，包括信号、图表、节点颜色和地图。对话框和菜单仍可能显示少量颜色。**单位** 可选公制、英制或跟随系统，并且是 [单位与地区](units-and-locale) 所指向的条目。
+- **显示完整消息时间戳**。
+- **设备数据库缓存上限**，用于设置保留多少历史记录。
+- **导出测距数据包**、**导出所有数据包** 和 **导出节点数据库**。
+- **节点布局** — 节点列表每一行显示多少细节。
+- **mPWRD-OS 的 Wi-Fi 配置** — 见 [连接](connections)。
+- **消息过滤器** — 隐藏包含您所列词语的收到消息。未配置任何词语时，它不起作用。
+- **系统 AI** — 仅在提供应用功能的地方显示；见 [应用功能](app-functions)。
 
-A **Permissions** section sits above **App**, so a user who skipped a permission during
-onboarding can get back to it. **Information** sits below it, with **Show Introduction**,
-**App Notifications**, **System Settings**, **About**, the app version, and **Chirpy Hop**,
-the runner game. **Help & Documentation** closes the screen.
+**权限** 部分位于 **应用** 之上，因此在引导过程中跳过某项权限的用户可以回到那里。**信息** 位于其下方，包含 **显示介绍**、**应用通知**、**系统设置**、**关于**、应用版本号，以及跑酷游戏 **Chirpy Hop**。**帮助与文档** 位于页面最后。
 
 ### 关于
 
-**Settings → About** carries the app's own identity rather than the node's, in three sections:
+**设置 → 关于** 显示的是应用本身的信息，而非节点的信息，分为三个部分：
 
-- **What is MT_SW?** — a short description of the project.
-- **Apps** — opens with **Need Hardware?**, a rotating carousel of popular devices that links out
-  to where to buy one. It also lists the GitHub repository, the running app version, and
-  **Acknowledgements** (see the next section).
-- **Project information** — links to the website, to this documentation, and to the GNU GPL v3
-  license the app is released under.
+- **什么是 MT_SW？** — 对项目的简短介绍。
+- **应用** — 首先显示 **需要硬件？**，这是一个轮播展示热门设备，并链接到购买页面。它还列出 GitHub 仓库、当前应用版本，以及 **致谢**（见下一节）。
+- **项目信息** — 链接到官网、本文档，以及本应用所采用的 GNU GPL v3 许可证。
 
-The footer states the copyright and that the app is free software with no warranty, which you
-may redistribute under the same license.
+页脚说明版权信息，并声明本应用是自由软件、不提供任何担保，您可以在相同许可证下再分发。
 
-### 开源
+### 致谢
 
-Reached from **About**, this lists every open-source library the app ships, with its license,
-generated at build time by AboutLibraries.
+从 **关于** 进入，列出应用所包含的每一个开源库及其许可证，由 AboutLibraries 在构建时生成。
 
-### Troubleshooting remote admin
+### 远程管理故障排除
 
-- **"Could not reach node — try again or move closer."** The target may be out of range or offline, or it doesn't list your node's public key as an admin key. Check the **Admin Key** entries on the target node.
-- **"Connect to a radio to administer remote nodes."** Your own node isn't connected. Reconnect it from the [Connections](connections) screen.
-- **Changes not applying** — some settings require a reboot to take effect. Try the Reboot action after saving.
-- **"No confirmation from …"** on **Contacts and favorites.** The acknowledgement can be lost on a busy mesh even when the change applied. These changes are safe to send again.
-- **A node removed from a remote node still shows in an app connected to it.** The remote node's firmware doesn't tell its connected clients about the removal, so they keep showing the removed node.
+- **"无法连接节点 — 请重试或靠近一些。"** 目标可能超出范围或处于离线状态，或者它没有将您节点的公钥列为管理员密钥。请检查目标节点上的 **管理员密钥** 条目。
+- **"请连接设备以管理远程节点。"** 您自己的节点未连接。请在 [连接](connections) 页面重新连接。
+- **更改未生效** — 某些设置需要重启才能生效。保存后请尝试 **重启** 操作。
 
-## Related Topics
+## 相关主题
 
-- [Settings — Radio & User](settings-radio-user) — core node and user profile settings
-- [Module configuration reference](https://meshtastic.org/docs/configuration/module) — detailed module docs on meshtastic.org
-- [FAQ](https://meshtastic.org/docs/faq/) — common questions on meshtastic.org
+- [设置 — 设备与用户](settings-radio-user) — 核心节点和用户资料设置
+- [模块配置参考](https://meshtastic.org/docs/configuration/module) — meshtastic.org 上的详细模块文档
+- [FAQ](https://meshtastic.org/docs/faq/) — meshtastic.org 上的常见问题

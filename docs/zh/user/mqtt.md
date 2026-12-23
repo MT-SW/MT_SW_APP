@@ -1,6 +1,6 @@
 ---
 title: MQTT
-parent: User Guide
+parent: 使用文档
 nav_order: 11
 last_updated: 2026-12-22
 description: Bridge your mesh to the internet — MQTT broker setup, encryption layers, and map reporting.
@@ -12,181 +12,154 @@ aliases:
 
 # MQTT
 
-MQTT bridges your mesh network to the internet, enabling long-range communication beyond radio range.
+MQTT 将您的网状网络连接到互联网，使通信能够超出无线电范围。
 
-## 总览
+## 概述
 
-The MQTT module connects your node to an MQTT broker, allowing:
+MQTT 模块将您的节点连接到 MQTT 代理，从而实现：
+- 消息通过互联网到达不同物理网状网络上的节点
+- 与家庭自动化和监控系统集成
+- 将节点位置发布到公共网状地图
+- 用于记录和告警的自定义数据管道
 
-- Messages to reach nodes on different physical meshes via the internet
-- Integration with home automation and monitoring systems
-- Publishing node positions to the public MT_SW map
-- Custom data pipelines for logging and alerting
-
-## How It Works
+## 工作原理
 
 ```text
-[Your Node] → Radio → [Gateway Node with Wi-Fi] → MQTT Broker → [Remote Gateway] → Radio → [Remote Node]
+[您的节点] → 无线电 → [带 Wi-Fi 的网关节点] → MQTT 代理 → [远程网关] → 无线电 → [远程节点]
 ```
 
-A gateway node with internet access (Wi-Fi or Ethernet) publishes mesh messages to an MQTT topic. Remote gateways subscribed to the same topic inject those messages into their local mesh.
+具有互联网访问（Wi-Fi 或以太网）的网关节点将网状消息发布到一个 MQTT 主题。订阅同一主题的远程网关会将这些消息注入其本地网状网络。
 
-## Configuration
+## 配置
 
-### Enabling MQTT
+### 启用 MQTT
 
-1. Navigate to **Settings → Module configuration → MQTT**.
-2. Turn on **MQTT Enabled**.
-3. Configure the broker connection:
+1. 进入 **设置 → 模块配置 → MQTT**。
+2. 开启 **启用 MQTT**。
+3. 配置代理连接：
 
-| Setting                 | 说明                                                                                                                                                          | 默认                                                                                                     |
-| ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
-| **Address**             | MQTT broker hostname. Empty means the public broker                                                                                         | mqtt.meshtastic.org                                                    |
-| **Username**            | Broker authentication                                                                                                                                       | meshdev                                                                                                |
-| **Password**            | Broker authentication                                                                                                                                       | large4cats                                                                                             |
-| **Encryption Enabled**  | Publish packets still encrypted with the channel key                                                                                                        | Enabled                                                                                                |
-| **JSON Output Enabled** | Shown only for a node on firmware older than 2.8, or while the setting is still on. See [Message Formats](#message-formats) | 禁用                                                                                                     |
-| **TLS Enabled**         | Secure connection to broker                                                                                                                                 | 禁用                                                                                                     |
-| **Root Topic**          | Base topic for messages. Letters in any script are accepted. An empty field uses the firmware default                       | `msh`, which the node rewrites to `msh/<REGION>` when you set a region while it uses the public broker |
-| **MQTT Client Proxy**   | Relay MQTT through the connected app                                                                                                                        | 禁用                                                                                                     |
-| **Map Reporting**       | Report position to public map                                                                                                                               | 禁用                                                                                                     |
+| 设置 | 说明 | 默认值 |
+|---------|-------------|---------|
+| **地址** | MQTT 代理主机名。留空表示公共代理 | mqtt.meshtastic.org |
+| **用户名** | 代理身份验证 | meshdev |
+| **密码** | 代理身份验证 | large4cats |
+| **启用加密** | 仍使用频道密钥加密的发布数据包 | 启用 |
+| **启用 JSON 输出** | 仅对固件版本低于 2.8 的节点，或该设置仍开启时显示。见[消息格式](#message-formats) | 禁用 |
+| **启用 TLS** | 与代理的安全连接 | 禁用 |
+| **根主题** | 消息的基础主题。接受任何文字的字母。空字段使用固件默认值 | `msh`，当节点使用公共代理并且您设置地区时，节点会将其改写为 `msh/<REGION>` |
+| **MQTT 客户端代理** | 通过已连接的应用中继 MQTT | 禁用 |
+| **地图报告** | 将位置报告到公共地图 | 禁用 |
 
-A root the node would reject turns the field red and blocks **Save**: spaces or control characters, `+` or `#`, a trailing slash, two slashes in a row, or a last segment of `2`. The field takes at most 31 bytes (æ, ø and å count as two) and ignores typing past that.
+节点会拒绝的根主题会使字段变红并阻止 **保存**：空格或控制字符、`+` 或 `#`、末尾斜杠、连续两个斜杠，或最后一段为 `2`。该字段最多接受 31 字节（æ、ø 和 å 各计为两字节），超出部分的输入会被忽略。
 
-### Connection Status and Test Connection
+### 连接状态与测试连接
 
-The top of the MQTT settings screen shows the status of the relay this app runs:
-**Connected**, **Connecting…**, **Reconnecting…**, **Disconnected**, or **Inactive**. It reads
-**Inactive** whenever the app is not relaying, which includes the normal case of a node
-reaching the broker over its own Wi-Fi or Ethernet. The node's own connection to the broker is
-not reported here.
+MQTT 设置屏幕顶部显示本应用所运行中继的状态：
+**已连接**、**正在连接…**、**正在重新连接…**、**已断开** 或 **未激活**。当应用未进行中继时，它显示 **未激活**，这包括节点通过自身的 Wi-Fi 或以太网连接代理的常见情况。节点与代理之间的自身连接不会在此报告。
 
-When the broker accepts the connection but refuses a subscription, the status names the refused
-topics and the broker's reason: _Connected, but the broker refused every topic_ when nothing was
-granted, or _Connected, but the broker refused_ followed by the topics when only some were. A
-broker's access-control list is the usual cause.
+当代理接受连接却拒绝订阅时，状态会说明被拒绝的主题及代理的原因：当没有授予任何主题时显示 *已连接，但代理拒绝了所有主题*，当仅部分主题被拒绝时显示 *已连接，但代理拒绝* 并列出这些主题。代理的访问控制列表通常是原因。
 
-**Test connection** probes the broker before you commit the settings to the node, and
-distinguishes the failure modes: the hostname not resolving, the TCP connection being refused,
-TLS failing, the attempt timing out, or the broker rejecting your credentials with a reason.
+**测试连接** 会在您将设置保存到节点之前探测代理，并区分各类失败情况：主机名无法解析、TCP 连接被拒绝、TLS 失败、尝试超时，或代理以某种原因拒绝您的凭据。
 
-On desktop, a broker whose certificate comes from a private certificate authority works once that
-authority is trusted by the operating system. Restart the app after adding the authority.
+在桌面端，证书来自私有证书颁发机构的代理在操作系统信任该机构后即可工作。添加机构后请重启应用。
 
-In the web app, the browser reaches a broker only over WebSocket. With a bare broker address,
-the default `mqtt.meshtastic.org` included, **Test connection** and **Find topics near you** stop
-with "A browser reaches MQTT only over WebSocket. Set the broker address to its wss:// URL.", and
-so does the status once **MQTT Client Proxy** has the app relay; without it the status stays
-**Inactive**. This covers only what the app itself connects to; a node reaching the broker over
-its own Wi-Fi is unaffected.
+在网页应用中，浏览器只能通过 WebSocket 连接代理。使用裸代理地址（包括默认的 `mqtt.meshtastic.org`）时，**测试连接** 和 **查找附近的主题** 会停止并显示 *浏览器只能通过 WebSocket 连接 MQTT。请将代理地址设置为其 wss:// 地址。*，而且当 **MQTT 客户端代理** 让应用进行中继时，状态同样如此；若未开启，状态保持 **未激活**。这仅涉及应用本身的连接；节点通过自身 Wi-Fi 连接代理不受影响。
 
-### Find Topics Near You
+### 查找附近的主题
 
-The region topic (`msh/US`) carries every gateway in the region. **Find topics near you**, under
-the root topic field, listens to the broker for one minute and lists the narrower roots in use
-around you, with the number of nodes heard on each.
+地区主题（`msh/US`）承载该地区的每个网关。位于根主题字段下方的 **查找附近的主题** 会在代理上监听一分钟，并列出您周围正在使用的更窄的根主题，以及每个主题上听到的节点数量。
 
-- **Near you** lists the region, then the country when the broker shows it in use (`msh/EU_868/DE`),
-  then your state or province and city, named from the node's position or, failing that, the
-  location of the phone or computer you use. Place names come from that device's geocoder where it has
-  one (Android), which may look them up online; the location itself never reaches the broker. Community roots whose names don't say where they are (`msh/US/DMV`)
-  follow when they serve your area, from a directory the app refreshes from the Meshtastic API.
-- **Active topics** lists every other root heard. Roots under your state or city come first, then
-  roots in neighboring states, then the rest.
-- **Custom topic** takes any root the node accepts: up to 31 bytes (letters like æ, ø and å take
-  two), no trailing slash, no `+` or `#`. Suggestions keep your place's own letters, so
-  a root like `msh/EU_868/NO/Østlandet` is offered and saved as written.
+- **附近** 列出地区，然后在代理显示其正在使用时列出国家（`msh/EU_868/DE`），接着是您的州或省和城市，名称取自节点的位置，若无法获取，则取自您所用手机或电脑的位置。地名来自该设备的地理编码器（如有，如 Android），这可能会在线查询；位置本身从不发送到代理。名称未说明其所在位置的社区根主题（`msh/US/DMV`）在服务于您所在区域时也会列出，这些来自应用定期从 Meshtastic API 刷新的目录。
+- **活动主题** 列出听到的所有其他根主题。位于您的州或城市下的根主题优先，然后是相邻州的根主题，其余随后。
+- **自定义主题** 接受节点允许的任何根主题：最多 31 字节（æ、ø 和 å 等字母各计为两字节），末尾不能有斜杠，不能包含 `+` 或 `#`。建议项会保留您所在地区自己的字母，因此像 `msh/EU_868/NO/Østlandet` 这样的根主题会按原样提供并保存。
 
-The finder only subscribes and publishes nothing. Picking a topic fills in the root topic field,
-and nothing reaches the node until you save. It needs the LoRa region to be set. Without a
-location, or on desktop, it still lists the region and every root it hears.
+查找器只订阅，不发布任何内容。选择一个主题会填入根主题字段，在您保存之前，任何内容都不会发送到节点。它需要设置 LoRa 地区。若没有位置，或在桌面端，它仍会列出该地区及其听到的每个根主题。
 
-### MQTT Proxy in This App
+### 本应用中的 MQTT 代理
 
-If your node has no internet access of its own, it can use the app as its MQTT gateway. Turn on **MQTT Enabled** and **MQTT Client Proxy** in the module config. The app then relays MQTT traffic between the node and the broker over your phone's or computer's internet connection.
+如果您的节点自身没有互联网访问，它可以将本应用用作其 MQTT 网关。在模块配置中开启 **启用 MQTT** 和 **MQTT 客户端代理**。随后应用会通过您手机或电脑的互联网连接，在节点与代理之间中继 MQTT 流量。
 
-The **MQTT proxy in this app** toggle at the top of the MQTT settings screen shows whether this relay is running and lets you cut it off (or restart it) immediately, without editing and re-saving the node's MQTT configuration. A root topic containing `+` or `#` stops the relay with **MQTT stopped: the root topic contains + or #. Remove it in MQTT settings.** Remove the character, save the MQTT settings, and turn the relay back on once the node reconnects.
+MQTT 设置屏幕顶部的 **本应用中的 MQTT 代理** 开关会显示此中继是否正在运行，并允许您立即将其切断（或重新启动），无需编辑并重新保存节点的 MQTT 配置。包含 `+` 或 `#` 的根主题会使中继停止，并显示 **MQTT 已停止：根主题包含 + 或 #。请在 MQTT 设置中将其移除。** 删除该字符，保存 MQTT 设置，并在节点重新连接后再次开启中继。
 
-### Default MT_SW Broker
+### 默认公共代理
 
-The community maintains a public broker at `mqtt.meshtastic.org`. This is intended for general use and testing.
+社区维护着位于 `mqtt.meshtastic.org` 的公共代理。它供一般用途和测试使用。
 
-When this app relays MQTT for the node, connections to that broker always use TLS on port 8883 even if **TLS Enabled** is off. That upgrade is the app's own, and the switch says so. A node that reaches the broker over its own Wi-Fi or Ethernet forces nothing: it uses **TLS Enabled** as stored, so turn it on yourself or the node connects in the clear on port 1883. For any other broker the toggle decides in both cases. A port written in the address, as in `broker.example.com:8884`, is kept; without one, TLS uses port 8883 and plain connections use 1883.
+当本应用为节点中继 MQTT 时，即使 **启用 TLS** 关闭，连接该代理也始终使用端口 8883 上的 TLS。这一升级是应用自身的行为，开关会说明这一点。通过自身 Wi-Fi 或以太网连接代理的节点不会强制任何设置：它会按已存储的 **启用 TLS** 使用，因此请自行开启，否则节点将以明文方式通过端口 1883 连接。对于任何其他代理，两种情况下都由该开关决定。地址中写明的端口（例如 `broker.example.com:8884`）会被保留；若未写明，TLS 使用端口 8883，明文连接使用 1883。
 
-> 🔒 **Privacy:** Messages on the public broker are readable by anyone subscribed. Always use channel encryption for private communications.
+> 🔒 **隐私：** 公共代理上的消息任何订阅者都可以读取。对于私人通信，请始终使用频道加密。
 
-### Private Broker
+### 私有代理
 
-For better privacy and control, you can run your own MQTT broker:
-
-- Mosquitto (lightweight, open-source)
+为获得更好的隐私和控制，您可以运行自己的 MQTT 代理：
+- Mosquitto（轻量、开源）
 - HiveMQ
 - EMQX
 
-Configure your node to point to your private broker with appropriate credentials.
+将您的节点配置为指向您的私有代理，并使用相应的凭据。
 
-## Map Reporting
+## 地图报告
 
-When **Map Reporting** is on, your node periodically publishes a map report to the broker. The report goes out unencrypted, whatever keys your channels use, and carries your node id, long and short name, approximate location, hardware model, role, firmware version, LoRa region, modem preset, and primary channel name.
+当 **地图报告** 开启时，您的节点会定期向代理发布地图报告。无论您的频道使用什么密钥，该报告都以未加密形式发出，并包含您的节点 ID、长名称和短名称、大致位置、硬件型号、角色、固件版本、LoRa 地区、调制解调器预设以及主频道名称。
 
-Turning it on opens a consent card. Turn on **I agree.** and choose a **Map Publish Interval** of one hour or more — the screen will not save until you do. A slider, with no label of its own, sets the position precision from 12 to 15, and the app shows the resulting accuracy as a ± distance, so you can publish an approximate location rather than an exact one.
+开启它会打开一个同意卡片。开启 **我同意。** 并选择一小时或更长的 **地图发布间隔** — 在此之前屏幕不会保存。一个没有自身标签的滑块会将位置精度设置为 12 至 15，应用会以 ± 距离的形式显示由此产生的精度，因此您可以发布大致位置而非精确位置。
 
-Reports appear at [meshmap.net](https://meshmap.net) and similar community map services.
+报告会出现在 [meshmap.net](https://meshmap.net) 及类似的社区地图服务上。
 
-> 🔒 **Privacy:** A map report is readable by anyone subscribed to the broker. Leave **Map Reporting** off if you do not want your approximate location published.
+> 🔒 **隐私：** 任何订阅代理的人都可以读取地图报告。如果您不希望公布大致位置，请关闭 **地图报告**。
 
-## Uplink vs Downlink
+## 上行与下行
 
-| Direction    | 说明                               |
-| ------------ | -------------------------------- |
-| **Uplink**   | Messages from mesh → MQTT broker |
-| **Downlink** | Messages from MQTT broker → mesh |
+| 方向 | 说明 |
+|-----------|-------------|
+| **上行** | 从网状网络到 MQTT 代理的消息 |
+| **下行** | 从 MQTT 代理到网状网络的消息 |
 
-Uplink and downlink are per-channel settings, not MQTT module settings. Open **Settings → Channels**, tap the channel, and use **MQTT Uplink Enabled** and **MQTT Downlink Enabled**. Every channel you want bridged out needs uplink on, and every channel you want MQTT traffic injected into needs downlink on.
+上行和下行是按频道设置的，而不是 MQTT 模块设置。打开 **设置 → 频道**，点按该频道，然后使用 **启用 MQTT 上行** 和 **启用 MQTT 下行**。每个希望桥接出去的频道都需要开启上行，每个希望注入 MQTT 流量的频道都需要开启下行。
 
-## Message Formats
+## 消息格式
 
-Gateways publish packets as binary MT_SW protobufs on the `/2/e/` topic, which is what node-to-node mesh bridging uses.
+网关以 `/2/e/` 主题发布二进制网状 protobuf 数据包，这正是节点间网状桥接所使用的格式。
 
-Firmware 2.7 and older can also publish human-readable JSON on the `/2/json/` topic for consumers outside the mesh, such as dashboards and home automation, when `json_enabled` is on. Firmware 2.8 removed JSON support and ignores the field. The app shows **JSON Output Enabled** only for a node on older firmware, or while the setting is still on, and while it is on the app's own MQTT proxy also subscribes to the `/2/json/` topic and decodes those payloads.
+固件 2.7 及更早版本在 `json_enabled` 开启时，还可以在 `/2/json/` 主题上为网状网络外的使用者（例如仪表板和家庭自动化）发布人类可读的 JSON。固件 2.8 已移除 JSON 支持并忽略该字段。应用仅对旧版固件的节点，或该设置仍开启时显示 **启用 JSON 输出**；开启期间，应用自身的 MQTT 代理还会订阅 `/2/json/` 主题并解码这些负载。
 
-## Encryption & Privacy
+## 加密与隐私
 
-Understanding the layered encryption model:
+了解分层加密模型：
 
-1. **Channel encryption** happens on the mesh _before_ MQTT. If your channel has a PSK, the MQTT payload is already encrypted — the broker and any subscribers see only the ciphertext.
-2. **Encryption Enabled** (the module setting) decides which copy of the packet the gateway publishes — it is not an extra layer. Leave it on and the broker receives the packet still encrypted with your channel key. Turn it off and the gateway publishes the decrypted packet, so anyone subscribed to the topic reads your messages in the clear. Turn it off only when you own the broker and want plain payloads for a dashboard.
-3. **TLS** encrypts the TCP connection to the broker itself, preventing network-level eavesdropping.
+1. **频道加密**在 MQTT 之*前*的网状网络上进行。如果您的频道有 PSK，则 MQTT 负载已加密 — 代理和任何订阅者只能看到密文。
+2. **启用加密**（模块设置）决定网关发布数据包的哪个副本 — 它不是额外的一层。保持开启，代理收到的数据包仍用您的频道密钥加密。关闭后，网关发布的是解密后的数据包，因此任何订阅该主题的人都能读取您的消息明文。仅当您拥有代理并希望为仪表板使用明文负载时，才关闭它。
+3. **TLS** 加密与代理之间的 TCP 连接，防止网络层窃听。
 
-> 🔒 **Security:** The default public channel has a well-known key. Messages on the default channel sent via MQTT are effectively **unencrypted** — anyone can decode them. Always use a custom PSK for private communications.
+> 🔒 **安全：** 默认公共频道使用众所周知的密钥。通过 MQTT 在默认频道上发送的消息实际上是**未加密的** — 任何人都能解码。对于私人通信，请始终使用自定义 PSK。
 
-## Best Practices
+## 最佳实践
 
-- Use channel-level encryption (PSK) on channels that bridge to MQTT
-- Don't enable MQTT on a node with no internet access of its own unless **MQTT Client Proxy** is on (the node queues messages it can't send and wastes memory)
-- Use a private broker for sensitive deployments
-- Be mindful of airtime when downlinking messages from busy MQTT topics — every downlinked message consumes radio airtime on your local mesh
-- Consider enabling uplink-only if you only need to monitor your mesh remotely without injecting messages back
+- 对桥接到 MQTT 的频道使用频道级加密（PSK）
+- 不要在自身没有互联网访问的节点上启用 MQTT，除非开启了 **MQTT 客户端代理**（节点会排队它无法发送的消息，并浪费内存）
+- 对于敏感部署，使用私有代理
+- 从繁忙的 MQTT 主题下行消息时注意空中时间 — 每条下行消息都会占用您本地网状网络的无线电空中时间
+- 如果您只想远程监控网状网络而不希望将消息注入回网状网络，请考虑仅启用上行
 
-## 问题排查
+## 故障排除
 
-### MQTT Not Connecting
+### MQTT 无法连接
 
-- **Check Wi-Fi** — the gateway node must have an active internet connection (Wi-Fi or Ethernet). MQTT does not work over the LoRa radio link itself.
-- **Verify credentials** — with incorrect credentials, most brokers fail silently — double-check for trailing spaces.
-- **Firewall** — port 1883 (MQTT) or 8883 (MQTT over TLS) must be reachable. Some networks allow only web traffic (ports 80 and 443).
-- **DNS resolution** — if using a custom broker hostname, verify the node can resolve it. Try the broker's IP address directly.
+- **检查 Wi-Fi** — 网关节点必须有可用的互联网连接（Wi-Fi 或以太网）。MQTT 无法通过 LoRa 无线电链路本身工作。
+- **验证凭据** — 凭据不正确时，大多数代理会静默失败 — 请仔细检查是否有末尾空格。
+- **防火墙** — 端口 1883（MQTT）或 8883（TLS 上的 MQTT）必须可以访问。某些网络仅允许网页流量（端口 80 和 443）。
+- **DNS 解析** — 如果使用自定义代理主机名，请确认节点能够解析它。可直接尝试代理的 IP 地址。
 
-### Messages Not Bridging
+### 消息无法桥接
 
-- **Check uplink/downlink settings** — if only uplink is enabled, messages flow from mesh to MQTT but not back. Enable downlink on the receiving gateway.
-- **Channel mismatch** — both gateways must share the same channel with the same PSK. A mismatch means messages are encrypted with different keys and appear as garbage.
-- **Topic mismatch** — both gateways must use exactly the same root topic. On the public broker, setting a region rewrites a default root to `msh/<REGION>` (for example `msh/US`), so gateways in different regions do not meet until you give both the same explicit root. Firmware 2.8.0 and older also rewrite a root starting with `msh` on a private broker.
-- **Ignore MQTT is on** — in a region with a duty-cycle limit, the node turns on **Ignore MQTT** (LoRa config, **Advanced**) when you set the region, and then drops every packet that reached it via MQTT. Turn it off on the receiving nodes, not only on the gateway.
-- **OK to MQTT is off** — on a public broker a gateway uplinks other nodes' packets only when the sending node has **OK to MQTT** (LoRa config, **Advanced**) on. Your own traffic bridges either way; your neighbors' does not until they opt in.
+- **检查上行/下行设置** — 如果只开启了上行，消息只会从网状网络流向 MQTT，而不会流回。请在接收网关上启用下行。
+- **频道不匹配** — 两个网关必须共享相同的频道和相同的 PSK。不匹配意味着消息用不同密钥加密，显示为乱码。
+- **主题不匹配** — 两个网关必须使用完全相同的根主题。在公共代理上，设置地区会将默认根主题改写为 `msh/<REGION>`（例如 `msh/US`），因此在不同地区的网关在您为两者提供相同的明确根主题之前不会相遇。固件 2.8.0 及更早版本还会在私有代理上改写以 `msh` 开头的根主题。
+- **忽略 MQTT 已开启** — 在具有占空比限制的地区，节点在您设置地区时会开启 **忽略 MQTT**（LoRa 配置，**高级**），然后丢弃所有经由 MQTT 到达它的数据包。请在接收节点上关闭它，而不仅仅是在网关上。
+- **允许发送到 MQTT 已关闭** — 在公共代理上，只有当发送节点开启了 **允许发送到 MQTT**（LoRa 配置，**高级**）时，网关才会上行其他节点的数据包。您自己的流量无论如何都会桥接；您邻居的流量则要等他们主动开启后才会桥接。
 
-## Related Topics
+## 相关主题
 
-- [Settings — Modules & Admin](settings-module-admin) — MQTT module configuration reference
-- [Messages & Channels](messages-and-channels) — channel encryption and PSK setup
-- [MQTT integration guide](https://meshtastic.org/docs/software/integrations/mqtt) — detailed MQTT documentation on meshtastic.org
+- [设置 — 模块与管理](settings-module-admin) — MQTT 模块配置参考
+- [消息与频道](messages-and-channels) — 频道加密和 PSK 设置
+- [MQTT 集成指南](https://meshtastic.org/docs/software/integrations/mqtt) — meshtastic.org 上的详细 MQTT 文档

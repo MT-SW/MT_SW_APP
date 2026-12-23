@@ -1,246 +1,307 @@
 ---
-title: 固件升级
-parent: User Guide
+title: 固件更新
+parent: 使用文档
 nav_order: 13
 last_updated: 2026-12-18
 description: Update your node's firmware over Bluetooth, Wi-Fi, or USB — OTA process, version channels, pre-flight checks, and recovery.
 aliases:
   - firmware
   - update
-  - OTA（空中升级）
+  - ota
   - flash
 ---
 
-# 固件升级
+# 固件更新
 
-Keep your MT_SW node up to date with the latest firmware for new features, bug fixes, and security improvements.
+请为您的 mesh 节点保持最新固件，以获得新功能、错误修复和安全改进。
 
-## Checking for Updates
+## 检查更新
 
-1. Open **Settings** for the connected node and, under **Advanced**, tap **Firmware Update**. The entry appears only for OTA-capable nodes.
-2. The screen opens with a card for your radio: its picture and name, the firmware it runs, and how the selected release compares: **Up to date**, **Version X is available**, or **Version X is older than this firmware** when installing it would downgrade the radio. **Advanced** on the card shows the PlatformIO target and architecture, for support.
-3. Below the card, pick a release channel. The selected release's notes sit under the **Update** button.
+1. 打开所连接节点的 **设置**，在 **高级** 下点击 **固件更新**。仅支持 OTA 的节点才会显示此项。
+2. 界面会打开一张您设备的卡片：其图片和名称、正在运行的固件，以及所选版本与之的比较结果：**已是最新**、**有版本 X 可用**，或者当安装它会降级设备时显示的 **版本 X 比此固件更旧**。卡片上的 **高级** 会显示 PlatformIO 目标和架构，供技术支持使用。
+3. 在卡片下方选择发布频道。所选版本的说明位于 **更新** 按钮下方。
 
-![The radio card with an update available](../../assets/screenshots/firmware_radio_card.png)
+![设备卡片，显示有可用更新](../../assets/screenshots/firmware_radio_card.png)
 
-The app also tells you when the connected node is behind the latest stable release. The **Connect** tab shows a **Firmware update available** card naming the installed and the stable version, and a notification says the same once per node and release. Its button reads **Update** when the app can update the node over the current connection, and opens the Firmware Update screen with the stable release selected. It reads **Open MT_SW_APP Flasher** when the app can't.
+当所连接的节点落后于最新稳定版时，应用也会告知您。**连接** 标签页会显示一张 **有固件更新可用** 的卡片，列出已安装版本和稳定版本；同一节点和版本的通知每次也会给出相同的信息。若应用可以通过当前连接更新节点，按钮显示为 **更新**，并打开固件更新界面，同时选中稳定版。若应用无法更新，按钮则显示 **打开 MT_SW_APP 刷写工具**。
 
-## Update Methods
+## 更新方式
 
-The Firmware Update screen picks the method from how the node is connected. Its **Update** button carries the method's icon: Bluetooth, Wi-Fi or USB.
+固件更新界面会根据节点的连接方式选择更新方式。其 **更新** 按钮带有该方式的图标：蓝牙、Wi-Fi 或 USB。
 
-| 连接  | nRF52   | ESP32     | RP2040  |
-| --- | ------- | --------- | ------- |
-| 蓝牙  | BLE OTA | BLE OTA   | —       |
-| 网络  | —       | Wi-Fi OTA | —       |
-| USB | USB文件传输 | —         | USB文件传输 |
+| 连接方式 | nRF52 | ESP32 | RP2040 |
+|---|---|---|---|
+| 蓝牙 | BLE OTA | BLE OTA | — |
+| 网络 | — | Wi-Fi OTA | — |
+| USB | USB 文件传输 | — | USB 文件传输 |
 
-Where the table has no method, the screen says firmware updates are not supported over this connection. Connect another way, or use the [Web Flasher](https://flasher.meshtastic.org).
+表格中没有对应方式时，界面会提示此连接不支持固件更新。请改用其他连接方式，或使用 [网页刷写工具](https://flasher.meshtastic.org)。
 
-### OTA (Over-The-Air) via Bluetooth
+### 通过蓝牙进行 OTA（无线）更新
 
-The most common update method for Android users:
+这是 Android 用户最常用的更新方式：
 
-> ⚠️ **Warning:** Interrupting a firmware update can leave the node unable to boot. Keep the phone nearby and both devices powered until the update completes.
+> ⚠️ **警告：** 中断固件更新可能导致节点无法启动。在更新完成之前，请让手机或电脑靠近设备，并保持两者通电。
 
-1. Ensure your node is connected via Bluetooth.
-2. Navigate to the Firmware Update screen.
-3. Pick **Stable**, **Alpha**, **Nightly** or **Local File**, then select the desired firmware version.
-4. Check the **Before you update** list above the button: the radio is charged or plugged in, this device stays close to it, and the app stays open until it finishes. Over Wi-Fi the second line reads "This device and the radio stay on the same network", over USB "The cable stays plugged in".
-5. Tap **Update**. The update starts right away. With **Erase device during update** on, **Erase and update?** asks first. For **Local File** the button reads **Select Local File** and opens the file picker.
-6. Wait for the update to complete. The screen names the step it is on: **Getting your radio ready**, **Sending firmware**, then **Restarting your radio**. While the app is talking to the radio, **Details** shows what it is doing at that moment.
+1. 确认您的节点已通过蓝牙连接。
+2. 进入固件更新界面。
+3. 选择 **稳定版**、**Alpha**、**每日构建** 或 **本地文件**，然后选择所需的固件版本。
+4. 检查按钮上方的 **更新前请确保：** 列表：设备已充电或已接通电源，手机或电脑保持在其附近，并且应用在完成前保持打开。通过 Wi-Fi 时，第二行显示“您的手机或电脑与设备位于同一网络”，通过 USB 时显示“数据线保持连接”。
+5. 点击 **更新**。更新会立即开始。若开启了 **更新期间清除设备**，则会先询问 **清除并更新？**。选择 **本地文件** 时，按钮显示为 **选择本地文件**，并打开文件选择器。
+6. 等待更新完成。界面会显示当前步骤：**准备设备**、**发送固件**，然后是 **重启设备**。应用与设备通信期间，**详情** 会显示它此刻正在做什么。
 
-![The checklist above the Update button](../../assets/screenshots/firmware_checklist.png)
+![更新按钮上方的检查清单](../../assets/screenshots/firmware_checklist.png)
 
-![Sending firmware, with the transfer's progress](../../assets/screenshots/firmware_sending.png)
+![正在发送固件，并显示传输进度](../../assets/screenshots/firmware_sending.png)
 
-While the update downloads, processes, uploads or verifies, the screen stays on. During an update, including the bootloader review, the system back button or gesture and the arrow in the top bar ask **Stop update?** with **Stop** and **Keep going**. A node that is mid-update stays in update mode until you finish or recover it. You can also tap **Play Chirpy Hop** to play a short runner game: tap to jump, swipe down to crouch. The update's progress stays visible above the game, and back returns to the update screen. When the update finishes or fails, the game stops and offers **Back to update**. Your best score is kept on this device.
+在更新下载、处理、上传或校验期间，屏幕保持常亮。更新过程中，包括引导程序检查期间，系统的返回按钮或手势以及顶栏中的箭头，都会询问 **停止更新？**，并提供 **停止** 和 **继续** 两个选项。处于更新中的节点会保持在更新模式，直到您完成或恢复它。您还可以点击 **开始 Chirpy Hop** 玩一个简短的跑酷小游戏：点击即可跳跃，下滑即可蹲下。更新进度会在游戏上方保持可见，按返回即可回到更新界面。更新完成或失败后，游戏会停止，并提供 **返回更新** 选项。您的最高分会保存在此设备上。
 
-![Firmware checking for updates](../../assets/screenshots/firmware_checking.png)
+![固件正在检查更新](../../assets/screenshots/firmware_checking.png)
 
-Some boards ship with a bootloader that cannot take a Bluetooth update. For these, the screen shows a warning card before you start, with a hint for the board where one exists. **Don't show again for this device** hides it for that node. When a stock nRF bootloader limits how fast the upload can run, the screen says so during the upload, and again on the success screen, with a link to the MT_SW nRF52 Bootloader, which makes Bluetooth updates much faster.
+某些主板出厂时的引导程序无法接收蓝牙更新。对于这些主板，界面会在您开始前显示一张警告卡片；如有相应主板的提示，也会一并显示。选择 **不再显示此设备** 即可为该节点隐藏此提示。当标准 nRF 引导程序限制上传速度时，界面会在上传期间以及成功页面上说明这一点，并附有 Meshtastic nRF52 引导程序的链接，使用该引导程序可大幅加快蓝牙更新。
 
-#### Erase device during update
+#### 更新期间清除设备
 
-Where the app offers it, an **Erase device during update** switch appears above the update button. It is a per-update opt-in and is never remembered.
+在应用提供此选项的地方，更新按钮上方会出现 **更新期间清除设备** 开关。它是每次更新单独选择的选项，不会被记住。
 
-| Method          | What erasing does                                                                                                                      |
-| --------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| BLE / Wi-Fi OTA | Factory-resets the device once the update is verified. All settings and Bluetooth pairing are removed. |
-| USB             | Wipes the device's flash completely, then installs the selected firmware from scratch.                                 |
+| 方式 | 清除的作用 |
+|---|---|
+| BLE / Wi-Fi OTA | 更新验证通过后恢复出厂设置。所有设置和蓝牙配对都会被删除。 |
+| USB | 完全擦除设备的闪存，然后从头安装所选固件。 |
 
-It is not offered for a local firmware file, during a recovery update, or over USB in the desktop app — the USB erase runs the Android-only maintenance sequence below. Over USB it is offered for nRF52 and RP2040 nodes only, and when the app can't erase one safely, the switch is shown disabled with the reason. Afterwards the device needs setting up — and pairing — again.
+本地固件文件或恢复更新时不提供此选项；通过 USB 清除会运行下文的维护流程（Android 和桌面版）。仅 nRF52 和 RP2040 节点在 USB 连接时提供此选项；若应用无法安全地清除某个设备，该开关会被禁用，并显示原因。之后需要重新设置设备并重新配对。
 
-### OTA via Wi-Fi (network-connected ESP32)
+### 未知硬件：选择类型
 
-When an ESP32 node is connected over the network rather than Bluetooth, the app offers **Wi-Fi OTA**, which pushes the same update over TCP:
+当应用无法识别硬件（自制主板 / PRIVATE_HW，或在未连接时选择的端口或设备）时，更新界面会显示 **ESP32**、**nRF52** 和 **RP2040** 按钮。您的选择决定使用哪个安装程序，之后您再选择自己的文件。当前连接无法刷写的类型会显示为灰色。所有版本（在系统支持的情况下使用数据线）。未连接时，只有在型号列表末尾选择 **不在列表中（自制或其他）** 后，这些按钮才会出现。该问题和此选项只在使用本地文件时出现，因为此类主板没有可下载的内容。
 
-1. Connect to the node over the network (see [Connections](connections)).
-2. Open the Firmware Update screen and pick a version.
-3. Tap **Update**. Keep the node and phone on the same network for the whole transfer.
+### 在未连接应用的情况下通过蓝牙更新 ESP32
 
-Wi-Fi OTA installs the ESP32 app image, a `.bin` file, rather than the `.uf2` a USB update uses. The app selects the right file from the release for you.
+未连接到应用的正常工作的 ESP32，可以在蓝牙设备列表（“其他设备”标签页）中选择，并填写其型号，然后用文件刷写。应用随后会直接向设备发送 OTA 模式命令，并通过蓝牙写入文件。
 
-### In-App USB Update
+此方式仅在设备已有 OTA 分区时才有效（这取决于它的安装方式，应用无法更改）。若没有该分区，设备会拒绝，且不会改变任何内容。在开启了托管模式的设备上也无法使用。若没有 OTA 分区，请用数据线连接设备，并在应用中进行完整安装（出厂 / 完整文件，也可以是您从我们的发布中获取的自定义完整文件）。完整安装会清除设置、频道和密钥，因此请先备份您的数据。完成后，OTA 分区便会存在。
 
-When your nRF52 or RP2040 node is connected over **USB/serial** (rather than Bluetooth), the Firmware Update screen offers **USB File Transfer**. The app restarts the device into update mode, then shows **Update over USB** as numbered steps: the first, putting the radio in update mode, is already done, and **Choose drive** asks for the device's drive, then the app writes the `.uf2` file onto it. On desktop that step reads **Save firmware** and saves the file through a file picker. This option appears only on a USB/serial connection. It is not available over Bluetooth, and ESP32 nodes have no USB update path in the app.
+### 通过 Wi-Fi 进行 OTA（已联网的 ESP32）
 
-![Update over USB as numbered steps, as desktop shows them](../../assets/screenshots/firmware_usb_steps.png)
+当 ESP32 节点通过网络而非蓝牙连接时，应用会提供 **Wi-Fi OTA**，它通过 TCP 推送相同的更新：
 
-The web app runs the same update over Web Serial: it reboots the node into DFU mode and saves the `.uf2` through the browser's save dialog; pick the node's DFU drive there. Where the browser has no save dialog the file arrives as a download instead, and the update finishes only once you copy it to that drive. It is the only update the web app offers; Bluetooth updates and ESP32 nodes need the Android or desktop app, or the [Web Flasher](https://flasher.meshtastic.org). The release list downloads only on sites the firmware host allows, so a self-hosted copy of the web app updates from a local file.
+1. 通过网络连接到节点（参见 [连接](connections)）。
+2. 打开固件更新界面，选择一个版本。
+3. 点击 **更新**。在整个传输过程中，请让节点与您的手机或电脑保持在同一网络。
 
-A vendor nRF bootloader supplied as a `.zip` (e.g. RAK WisBlock RAK4631) can't be copied to the drive. Use the app's bootloader upgrade, or flash the `.zip` with a serial DFU tool such as `adafruit-nrfutil`. A bootloader supplied as an `update-....uf2` **can** be installed by copying it to the drive; that is how the app's own bootloader upgrade works. The app surfaces a hint when the serial-only route applies.
+Wi-Fi OTA 安装的是 ESP32 应用镜像，即 `.bin` 文件，而不是 USB 更新所用的 `.uf2`。应用会自动从发布版本中为您选择正确的文件。
 
-### Factory Erase and Bootloader Upgrade
+#### 首次在使用 MT_SW 固件的 ESP32 上操作：完整文件（`-full.bin`）
 
-On a **USB/serial** connection, nRF52 and RP2040 devices can be wiped as part of an update — that is the **Erase device during update** opt-in described earlier on this page. nRF52 devices additionally offer **Upgrade bootloader** where an upgraded bootloader is published for the board; RP2040 devices run no Adafruit bootloader, so they never see it. The upgrade installs the [MT_SW nRF52 Bootloader](https://github.com/meshtastic/nRF52_Bootloader) release named on the card.
+只有在您先刷写过一次特殊的完整文件（`-full.bin`）之后，本应用才能在 ESP32 上进行无线（OTA）更新。
 
-Both are Android-only. They depend on Android's update-drive checks, so the desktop app does not show them — use the [Web Flasher](https://flasher.meshtastic.org) there instead.
+- 请通过网页刷写该文件：原版网页刷写工具或其他同类工具。通过本应用刷写该文件将无法成功。
+- **警告：** 该文件会清除设备的所有设置。请先备份设置，然后刷写文件，再恢复设置。
+- 完成后，此后每次通过 Wi-Fi 的更新都可以在本应用中进行。
+- 如果您已经用网页刷写工具刷入了原版固件，并使用了清除选项，那么这一步已经完成，可以直接更新。
+- 如果您的设备需要 `-full.bin`，请联系 MT_SW 团队，并告知您的硬件型号。
 
-Select a firmware version before either one: the app hides both until a release is chosen, because the firmware is reinstalled after the device is wiped or the new bootloader is written.
+当您在 ESP32 上选择 **本地文件** 时，固件更新界面也会显示同样的信息。
 
-Both a USB erase and a bootloader upgrade write two files in turn, so you are asked to choose the device's update drive twice: once for the erase or bootloader image, then again for the firmware. Each pass shows its numbered steps. An erase starts as soon as you tap **Choose drive** and pick the drive; a bootloader upgrade first shows the installed and latest versions, and nothing is written until you tap **Install bootloader**. **Skip** reinstalls the firmware without it.
+### 通过 USB 进行 ESP32 更新（Android 和桌面版）
 
-The app reads `INFO_UF2.TXT` from the drive you select to confirm it really is the device's update drive and to identify the board before writing anything.
+**选项与工具：** “软件更新”或“完整安装”；高级设置位于齿轮图标之后。
 
-For a bootloader upgrade, the app also reads the installed bootloader version from `INFO_UF2.TXT` and shows it next to the latest release before writing anything. When the running firmware doesn't report its bootloader, the installed version appears only once the device has restarted into update mode. If the two match, the bootloader is left as it is: tap **Next** to reinstall the firmware. Otherwise choose **Install bootloader** to write it, or **Skip** to reinstall the firmware without changing it.
+**ESP32 工具（Android 和桌面版）。** 刷写前自动备份设置（可以关闭）、检查文件是否适合分区、将完整内存备份到文件、芯片信息以及串口监视器。尚未在设备上测试。备份包含设备密钥，请勿分享。
 
-![The installed and latest bootloader before anything is written](../../assets/screenshots/firmware_bootloader_review.png)
+**更多 ESP32 USB 选项。** 位于 ESP32 齿轮之后：压缩上传（默认开启）、速度最高可达 921600、额外文件的目标地址，以及经确认后擦除内存。闪存大小从芯片中读取。尚未在设备上测试。
 
-On nRF52 the app must already know which Bluetooth stack your device uses before it starts, because it can't read the bootloader until the device has rebooted. If it can't confirm the stack, it refuses to erase and points you at the [Web Flasher](https://flasher.meshtastic.org) instead. In the Web Flasher, choosing the wrong Bluetooth stack can leave the node recoverable only with a hardware programmer.
+**通过 USB 从发布版本进行干净安装。** 开启完整安装后，应用会自行下载设备的 .factory.bin。尚未在设备上测试。
 
-Once the drive is readable, how an nRF52 device is erased depends on its bootloader:
+请用数据线连接设备，并通过 USB 与其连接。普通应用文件只写入应用本身。出厂文件和完整文件需要“完整安装”。高级模式允许指定地址、更多文件、擦除闪存（仅完整安装）以及更快的写入。iPhone/iPad 不支持此功能。
 
-- **Newer bootloaders erase themselves.** A bootloader that advertises factory-erase support in `INFO_UF2.TXT` (OTAFIX 2.4 and later) takes a single, board-agnostic erase file. The bootloader wipes your settings, channels, keys and the stored node list itself, leaves the installed firmware in place, and comes back as an update drive a second or two later for the firmware file. There is no Bluetooth-stack choice to get wrong on this path.
-- **Older bootloaders need a Bluetooth-stack-specific erase.** On these the app writes a small erase program matched to your device's Bluetooth stack, then starts it over the serial port. If the drive reports a different stack than expected, the app refuses rather than guessing.
+### 应用内 USB 更新
 
-The app picks the path from what the drive reports; you don't choose it.
+当您的 nRF52 或 RP2040 节点通过 **USB/串口** 连接（而非蓝牙）时，固件更新界面会提供 **USB 文件传输**。应用会将设备重启至更新模式，然后以编号步骤显示 **通过 USB 更新**：第一步“将设备切换到更新模式”已经完成，**选择驱动器** 会要求选择设备的驱动器，随后应用将 `.uf2` 文件写入该驱动器。在桌面版上，此步骤显示为 **保存固件**，并通过文件选择器保存文件。此选项仅在 USB/串口连接时出现。蓝牙连接下不可用，而且应用中 ESP32 节点没有 USB 更新途径。
 
-### Bootloader version and upgrade over Bluetooth
+![通过 USB 更新，以编号步骤显示，与桌面版的显示相同](../../assets/screenshots/firmware_usb_steps.png)
 
-An nRF52 node on firmware that reports its bootloader version shows it while it runs. The device card on the firmware screen then shows a **Bootloader** row with the latest release beside it, on any connection. Every bootloader before 2.6.0 reports the same value, so those read **Bootloader: older than 2.6.0**. A node that reports no version shows no row. A node that reports the latest release isn't offered an upgrade.
+网页应用通过 Web Serial 执行相同的更新：它会将节点重启至 DFU 模式，并通过浏览器的保存对话框保存 `.uf2`；在那里选择节点的 DFU 驱动器即可。若浏览器没有保存对话框，文件会以下载的形式保存，只有在您将其复制到该驱动器后，更新才会完成。这是网页应用提供的唯一一种更新方式；蓝牙更新和 ESP32 节点需要使用 Android 或桌面版应用，或使用 [网页刷写工具](https://flasher.meshtastic.org)。发布列表只会在固件服务器允许的网站上下载，因此网页应用的自建副本会从本地文件更新。
 
-The screen offers **Upgrade bootloader** over Bluetooth when all of these hold:
+以 `.zip` 形式提供的厂商 nRF 引导程序（例如 RAK WisBlock RAK4631）无法复制到驱动器。请使用应用的引导程序升级功能，或使用串口 DFU 工具（例如 `adafruit-nrfutil`）刷写该 `.zip`。以 `update-....uf2` 形式提供的引导程序**可以**通过复制到驱动器来安装；这正是应用自身引导程序升级的方式。当适用只能通过串口的途径时，应用会显示提示。
 
-- the node is connected over Bluetooth
-- it reports a bootloader older than the latest release
-- a firmware version is selected
+### 恢复出厂设置与引导程序升级
 
-Unplug the USB cable before starting. With a cable attached, the new bootloader comes up as an update drive, not over Bluetooth, and the app cannot send the firmware.
+在 **USB/串口** 连接下，nRF52 和 RP2040 设备可以在更新过程中被清空，这就是本页前面所述的 **更新期间清除设备** 选项。nRF52 设备还可以在该主板发布了升级版引导程序时提供 **升级引导程序**；RP2040 设备不运行 Adafruit 引导程序，因此从不会看到该选项。此升级会安装卡片上所列的 [Meshtastic nRF52 引导程序](https://github.com/meshtastic/nRF52_Bootloader) 版本。
 
-The app sends the new bootloader over Bluetooth, then reinstalls the selected firmware, because writing the bootloader erases it. The whole upgrade takes about 10 minutes. Afterward the **Bootloader** row shows the latest release.
+两者都可在 Android 和桌面版上使用（在桌面版上，您需要选择设备驱动器的文件夹）。iPhone/iPad 没有这些功能，请在电脑上使用 [网页刷写工具](https://flasher.meshtastic.org)。
 
-Before writing, the app verifies the download and reads the board name from the bootloader. If the package fails verification, nothing is written. Over Bluetooth the upgrade works only on a bootloader that uses Legacy DFU. On any other the update stops with nothing written and the app tries to return the node to its firmware. If it stays in update mode, see [Update Stuck](#update-stuck). If the bootloader names a different board or none, nothing is written and the node restarts into its firmware.
+在执行其中任一操作之前，请先选择一个固件版本：在选定版本之前，应用会隐藏这两个选项，因为设备被清空或写入新引导程序后，固件需要重新安装。
 
-A node that doesn't come back over Bluetooth after the bootloader is written can be finished either way: install the firmware from its update drive over USB, or unplug it, reset it, and use **Resume firmware update** on the **Connect** tab.
+USB 清除和引导程序升级都会先后写入两个文件，因此系统会要求您两次选择设备的更新驱动器：第一次用于清除或引导程序镜像，第二次用于固件。每一轮都会显示其编号步骤。点击 **选择驱动器** 并选中驱动器后，清除便会立即开始；引导程序升级则先显示已安装版本和最新版本，直到您点击 **安装引导程序**，才会写入任何内容。点击 **跳过** 则会在不安装引导程序的情况下重新安装固件。
 
-### What the nRF52 bootloader does
+应用会在写入任何内容之前，从您所选的驱动器读取 `INFO_UF2.TXT`，以确认它确实是设备的更新驱动器，并识别主板型号。
 
-Version 2.6.0 and later of the MT_SW nRF52 Bootloader does the following while the update drive is up.
+对于引导程序升级，应用还会从 `INFO_UF2.TXT` 读取已安装的引导程序版本，并在写入任何内容之前将其与最新发布版本并列显示。当运行中的固件不报告其引导程序版本时，只有设备重启至更新模式后，才会显示已安装的版本。若两者一致，则保持引导程序不变：点击 **下一步** 即可重新安装固件。否则，请选择 **安装引导程序** 进行写入，或选择 **跳过** 在不改变引导程序的情况下重新安装固件。
 
-- **Backup.** `CURRENT.UF2` on the drive is a copy of the installed firmware. Copy it off to back up, or back onto the drive to reinstall.
-- **Screen.** On a node with a screen, the title reads BOOTLOADER, ERASE, WRONG FILE or NO FIRMWARE, and a progress bar shows the copy.
-- **Fault report.** After a fault the bootloader records it once, and the app shows **Bootloader reported a fault:** with the `id`, `pc` and `info` values the first time it reads the drive during a USB update.
-- **Wrong file.** A firmware file the board cannot take is refused as WRONG FILE.
-- **Interrupted copy.** If the cable is pulled mid-copy, the node has no firmware. Plug it in again and copy the firmware once more.
-- **Idle.** After 6 minutes with no update activity, a node with firmware boots it. A node with no firmware keeps waiting.
-- **Single-button boards.** The T1000-E and the MeshTracker X1 have no reset button. Hold the button for about 3 seconds while the node powers on to enter update mode. Eject the drive from the computer to leave without copying a file. The app's USB update needs no button.
+![在写入任何内容之前，显示已安装和最新的引导程序](../../assets/screenshots/firmware_bootloader_review.png)
 
-### Other Flashing Options
+对于 nRF52，应用在开始之前必须已经知道您的设备使用哪种蓝牙协议栈，因为在设备重启之前它无法读取引导程序。如果无法确认协议栈，应用会拒绝清除，并引导您改用 [网页刷写工具](https://flasher.meshtastic.org)。在网页刷写工具中，若选错蓝牙协议栈，节点可能只能用硬件编程器才能恢复。
 
-For recovery or when neither OTA nor in-app USB is available:
+驱动器可读取后，nRF52 设备的清除方式取决于其引导程序：
 
-- Use the [Meshtastic Web Flasher](https://flasher.meshtastic.org)
-- Or the [Meshtastic CLI tool](https://meshtastic.org/docs/getting-started/flashing-firmware) on desktop
+- **较新的引导程序会自行清除。** 在 `INFO_UF2.TXT` 中声明支持出厂清除的引导程序（OTAFIX 2.4 及更高版本）只需一个与主板无关的清除文件。引导程序会自行清除您的设置、频道、密钥和已存储的节点列表，保留已安装的固件，并在一两秒后以更新驱动器的形式重新出现，以便接收固件文件。在此路径上，不存在选错蓝牙协议栈的问题。
+- **较旧的引导程序需要针对蓝牙协议栈的清除。** 对于这些引导程序，应用会写入一个与您设备蓝牙协议栈相匹配的小型清除程序，然后通过串口启动它。如果驱动器报告的协议栈与预期不符，应用会拒绝继续，而不是猜测。
 
-## Version Channels
+应用会根据驱动器的报告选择路径，您无需自行选择。
 
-| 频道   | 说明                                                                                                                                                                                                |
-| ---- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 稳定版本 | Recommended for most users; tested releases                                                                                                                                                       |
-| 开发版本 | Preview releases; may contain bugs                                                                                                                                                                |
-| 本地文件 | Flash a firmware file you select yourself, instead of a downloaded release. The button reads **Select Local File**, and the app asks you to confirm the file name before flashing |
+与蓝牙方式一样，**升级引导程序** 会询问要安装哪个引导程序（见下文），以及要恢复什么：**您自己的 .uf2 文件**，或官方发布版本。官方版本只会在您选择后、并经过警告后才会写入。
 
-## Pre-Update Checklist
+### 通过蓝牙进行引导程序版本与升级
 
-Before updating:
+运行报告其引导程序版本的固件的 nRF52 节点，会在运行时显示该版本。固件界面上的设备卡片随后会显示一行 **引导程序**，并在旁边列出最新发布版本，无论使用哪种连接方式。2.6.0 之前的所有引导程序都报告相同的值，因此显示为 **引导程序：早于 2.6.0**。不报告版本的节点不会显示此行。
 
-- [ ] Battery above 50%, recommended. The app itself refuses to start an update only when the node reports 10% or less
-- [ ] A stable connection over the method you're updating with: Bluetooth, Wi-Fi, or USB
-- [ ] Note your current settings (they may reset on major version changes)
-- [ ] Check the release notes for breaking changes
-- [ ] Update the MT_SW app itself, before or alongside firmware updates, to ensure compatibility
+当以下条件同时满足时，界面会提供通过蓝牙的 **升级引导程序**：
 
-## Post-Update
+- 节点通过蓝牙连接
 
-After the firmware is written, the app verifies the update and waits for the device to come back online:
+点击按钮后，您需要选择要安装 **哪个引导程序**：
 
-![Restarting your radio while the app waits for it to reconnect](../../assets/screenshots/firmware_verifying.png)
+- **最新版本**（默认）。若设备已经是该版本，则不写入任何内容。
+- **其他版本**，包括更旧的版本，来自从互联网读取的发布列表；下载内容会与其校验和比对。
+- **自有引导程序文件**：蓝牙方式使用 `.zip`，USB 方式使用 `.uf2`。
 
-Once the update succeeds:
+最近下载的引导程序包会保留在应用中：无需网络即可再次安装同一个包，上次下载得到的版本列表也仍然可用。原始固件仍需从互联网下载。
 
-- The node reboots automatically
-- The Bluetooth connection re-establishes
-- Verify your settings are intact
-- Confirm the new version on the radio card at the top of the Firmware Update screen — it's also shown on the node's detail page and the Connections screen
+在更新界面上，**已保存的引导程序** 会为最多 5 个型号保存软件包（每个型号一个版本），以供没有网络的场合使用。已保存的软件包会被自动使用。当出现更新版本时，**更新** 会为已保存的型号下载新版本，**替换** 会将某个型号换成另一个，**删除** 则可释放空间。请使用您自己的固件文件。
 
-![Firmware update success](../../assets/screenshots/firmware_success.png)
+保存时，您需要选择 **型号和版本**。出现更新版本时，更新界面会询问是为所有已保存的型号下载，还是只为其中一个下载，或暂不下载。**手动选择引导程序**（自制 nRF52 主板，或型号未知的主板）允许您选择型号和版本，下载一次或保存它，并使用您自己的固件文件进行安装。此时不会检查型号名称：选错可能会使设备变砖。
 
-## 问题排查
+**通过数据线的 nRF**（Android 和桌面版）：对于 nRF52 设备（已连接或从列表中选择），更新界面会提供 **更新引导程序** 和 **清除**（仅清除，或清除并安装固件）。应用会自行将设备重启至更新模式（已连接，或从端口列表中选择）；若没有出现驱动器，请连按两次 RESET。然后选择驱动器。通过蓝牙时，也可以为未连接而从列表中选择的设备安装引导程序（**更新引导程序**）。
 
-### Update Stuck
+**通过蓝牙清除 nRF52（所有版本）。** **清除** 按钮同样支持蓝牙，在 iPhone/iPad 上也可使用，且无需网络：应用会发送其自身的小型程序，在 nRF52840 上清除设置、频道、密钥、节点列表和配对，然后安装固件，或让设备保持在更新模式。引导程序不会被改动；外部存储不会被清除。在任何清除操作（包括通过数据线）之前，应用都会再次询问，您必须勾选一个复选框。尚未在设备上测试。
 
-If the update appears frozen:
+更新：在驱动器写入期间重启的设备不再被报告为失败；引导程序更新期间会提示拔掉 USB。空气质量：VOC 和 NOx 指数。
 
-- Give it a minute. After writing the image the app waits up to **60 seconds** for the node to come back and report its new version, so a pause at the verify step is expected.
-- If it is still stuck after that, power-cycle the node.
-- Attempt the update again.
+最多可以为现场保存 5 个官方固件版本，位于更新界面的齿轮下；通过数据线时，应用会提供在引导程序之后安装固件的选项。
 
-The message **Verification timed out. Device did not reconnect in time.** means the image was written but the node did not come back within that window. **Try again** waits for the node again without writing anything, and **Done** leaves the screen. If the node still doesn't return, power-cycle it, then reopen the Firmware Update screen and check the version on the radio card before re-running the update.
+清除文件与引导程序一同保存在齿轮之下。
 
-### The update didn't finish
+界面只有一个 **更新引导程序** 按钮；手动选择型号和版本会从其窗口中打开（通过蓝牙时立即打开）。无法使用时，**清除** 会显示为灰色。
 
-When an update stops, the screen reads **The update didn't finish** with what to do next. Where the only explanation is a technical error, it says the update stopped before it finished, and **Details** shows that error. **Try again** checks the node again; when a Bluetooth update left it waiting in update mode, the screen offers the recovery update instead.
+通过蓝牙时，**更新引导程序** 按钮会自行将设备重启至更新模式（所有版本）。
 
-![Firmware update error](../../assets/screenshots/firmware_error.png)
+已保存的引导程序可从更新界面顶栏的**齿轮**打开，适用于任何设备（包括 ESP32）或无设备的情况。
 
-### Your radio didn't go into update mode
+**警告：** 错误、损坏或更旧的引导程序可能会永久性地使设备变砖。选择其他版本或自有文件时，需要勾选“我了解风险”。应用无法检查您自己的文件是否适合该主板。
 
-An nRF52 radio on a bootloader older than 2.6.0 often restarts straight back into its firmware when a Bluetooth update asks it to wait in update mode. The screen says so when all of these hold: the radio took the Bluetooth update's restart request, no scan then found it in update mode, its bootloader is older than 2.6.0 or unreported, and the app has a newer bootloader for that board. Update the bootloader over USB, then try the Bluetooth update again: on Android, connect the radio to the app with a cable and tap **Upgrade bootloader** on **Firmware Updates**; from a computer, follow [Update the nRF52 bootloader](https://meshtastic.org/docs/getting-started/flashing-firmware/nrf52/update-nrf52-bootloader/), the guide **Learn more** opens. If the bootloader is already current, forget the radio in the phone's Bluetooth settings, pair it again and retry: a stale pairing can also keep it from going into update mode.
+应用还会询问引导程序之后要安装什么：**您自己的 OTA .zip 文件**，或原始发布版本。只有在您选择原始版本并看到警告后（警告称其他固件，例如 MT_SW_FIRMWARE，会失去部分功能），才会安装它。当设备运行的固件比官方版本更新时，只提供您自己的文件。
 
-### Radio Won't Boot After Update
+开始前请拔掉 USB 数据线。连接数据线时，新的引导程序会以更新驱动器的形式出现，而不是通过蓝牙，此时应用无法发送固件。
 
-A Bluetooth update that stops partway can leave the node waiting in bootloader mode. While the app is disconnected, the **Connect** tab then shows a **Finish updating** card naming the node. Tap **Resume firmware update** and keep the node nearby so the app can re-flash it, or dismiss the card if the update can't be finished from the phone.
+应用先通过蓝牙发送新的引导程序，然后安装您的文件或原始发布版本，因为写入引导程序会将其清除。整个升级大约需要 10 分钟。完成后，**引导程序** 行会显示最新发布版本。
 
-If the app told you the Bluetooth update could not be finished, follow the instruction it gave: connect the node over USB and save the firmware onto its update drive. A serial DFU tool such as `adafruit-nrfutil` also works from a computer. A stock nRF bootloader cannot reliably complete an interrupted over-the-air update.
+写入之前，应用会校验下载内容，并从引导程序中读取主板名称。若软件包校验失败，则不写入任何内容。通过蓝牙时，升级只适用于使用 Legacy DFU 的引导程序。对于其他任何引导程序，更新会在未写入任何内容的情况下停止，应用会尝试让节点恢复其固件。若节点仍停留在更新模式，请参见 [更新卡住](#update-stuck)。若引导程序的主板名称不同或为空，则不会写入任何内容，节点会重启回其固件。
 
-On the MT_SW nRF52 Bootloader 2.6.0 and later, a dropped Bluetooth update can start over, and where the node waits depends on its power:
+若在引导程序写入后，节点未能通过蓝牙恢复连接，可以用任一方式完成：通过 USB 从其更新驱动器安装固件，或拔掉节点，重置它，然后在 **连接** 标签页中使用 **恢复固件更新**。
 
-- On battery, it waits for the Bluetooth update, so **Resume firmware update** can reach it.
-- Plugged into a computer, it shows NO FIRMWARE and comes up as its update drive, not over Bluetooth. Copy your board's firmware `.uf2` onto the drive, or use the [Web Flasher](https://flasher.meshtastic.org). Unplug it to resume over Bluetooth. The app's USB update cannot start here.
+### nRF52 引导程序的作用
 
-Otherwise, if your node fails to boot:
+Meshtastic nRF52 引导程序 2.6.0 及更高版本，在更新驱动器挂载期间执行以下操作。
 
-1. Try connecting via USB to a computer
-2. Use the web flasher in recovery/DFU mode
-3. Flash a known-good firmware version
-4. Check the MT_SW Discord for device-specific recovery steps
+- **备份。** 驱动器上的 `CURRENT.UF2` 是已安装固件的副本。将其复制出来即可备份，或复制回驱动器以重新安装。
+- **屏幕。** 在带屏幕的节点上，标题会显示 BOOTLOADER、ERASE、WRONG FILE 或 NO FIRMWARE，进度条则显示复制进度。
+- **故障报告。** 发生故障后，引导程序会记录一次，并且在通过 USB 更新期间首次读取驱动器时，应用会显示 **引导程序报告了故障：**，并附带 `id`、`pc` 和 `info` 的值。
+- **错误文件。** 主板无法接受的固件文件会被拒绝，并显示 WRONG FILE。
+- **复制中断。** 若在复制过程中拔掉数据线，节点将没有固件。请重新插上并再次复制固件。
+- **空闲。** 在 6 分钟没有任何更新活动后，有固件的节点会启动该固件。没有固件的节点会继续等待。
+- **单按钮主板。** T1000-E 和 MeshTracker X1 没有复位按钮。在节点开机时按住按钮约 3 秒，即可进入更新模式。若不想复制任何文件而退出，请从电脑上弹出驱动器。应用的 USB 更新无需按钮。
 
-### Compatibility Warnings
+### 其他刷写方式
 
-On connecting, the app compares the node's firmware against two thresholds and reacts differently to each:
+以下方式适用于恢复，或在无法使用 OTA 和应用内 USB 更新时：
+- 使用 [Meshtastic 网页刷写工具](https://flasher.meshtastic.org)
+- 或在桌面上使用 [Meshtastic CLI 工具](https://meshtastic.org/docs/getting-started/flashing-firmware)
 
-| 固件版本                                                                                                            | What you see                                  | What happens                                                                                                                                                                                                                                                                                         |
-| --------------------------------------------------------------------------------------------------------------- | --------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Below **2.3.15**                                                                | **Firmware update required.** | The app disconnects from the node. It does not operate against firmware this old.                                                                                                                                                                                    |
-| **2.3.15** up to, but not including, **2.5.14** | **Firmware update required**                  | The node stays connected, but the dialog blocks the rest of the app until the firmware is updated. It names the installed, minimum, and latest stable versions. **Update firmware** opens the Firmware Update screen; **Disconnect** drops the node. |
-| **2.5.14** or newer                                                             | Nothing                                       | —                                                                                                                                                                                                                                                                                                    |
+## 发布频道
 
-A version string the app cannot parse is ignored rather than treated as too old, so a transient read never disconnects a working node.
+| 频道 | 说明 |
+|---------|-------------|
+| 稳定版 | 推荐大多数用户使用；经过测试的发布版本 |
+| Alpha | 预览版本；可能包含错误 |
+| 本地文件 | 刷写您自己选择的固件文件，而非下载的发布版本。按钮显示为 **选择本地文件**，应用会在刷写前要求您确认文件名 |
 
-## Related Topics
+## 更新前检查清单
 
-- [Connections](connections) — reconnecting after a firmware update
-- [Flashing firmware guide](https://meshtastic.org/docs/getting-started/flashing-firmware) — full firmware flashing walkthrough on meshtastic.org
-- [Supported devices](https://meshtastic.org/docs/hardware/devices) — check firmware compatibility by device
-- [FAQ](https://meshtastic.org/docs/faq/) — common questions on meshtastic.org
+更新前：
+- [ ] 建议电量高于 50%。只有当节点报告电量为 10% 或更低时，应用本身才会拒绝开始更新
+- [ ] 使用您正在采用的更新方式保持稳定连接：蓝牙、Wi-Fi 或 USB
+- [ ] 记录您当前的设置（在主版本更换时可能会被重置）
+- [ ] 查看发布说明，了解是否有不兼容的更改
+- [ ] 在固件更新之前或同时更新 MT_SW 应用本身，以确保兼容性
+
+## 更新之后
+
+固件写入后，应用会校验更新，并等待设备重新上线：
+
+![应用等待重新连接时，显示正在重启设备](../../assets/screenshots/firmware_verifying.png)
+
+更新成功后：
+- 节点会自动重启
+- 蓝牙连接会重新建立
+- 请确认您的设置完好无损
+- 在固件更新界面顶部的设备卡片上确认新版本 — 节点的详情页和连接界面也会显示该版本
+
+![固件更新成功](../../assets/screenshots/firmware_success.png)
+
+## 故障排除
+
+### 更新卡住
+
+如果更新看起来像是冻结了：
+- 请稍等一分钟。写入镜像后，应用最多会等待 **60 秒**，让节点恢复并报告其新版本，因此在校验步骤出现停顿是正常的。
+- 若之后仍然卡住，请给节点断电重启。
+- 再次尝试更新。
+
+消息 **校验超时。设备未能及时重新连接。** 表示镜像已写入，但节点未能在该时间范围内恢复。**重试** 会在不写入任何内容的情况下再次等待节点，**完成** 则会离开该界面。若节点仍未恢复，请给它断电重启，然后重新打开固件更新界面，并在重新运行更新之前检查设备卡片上的版本。
+
+### 更新未完成
+
+当更新停止时，界面会显示 **更新未完成**，并说明接下来该怎么做。若唯一的原因是技术错误，它会说明更新在完成前已停止，并且 **详情** 会显示该错误。**重试** 会再次检查节点；若蓝牙更新使其停留在更新模式，界面会改为提供恢复更新。
+
+![固件更新错误](../../assets/screenshots/firmware_error.png)
+
+### 您的设备未进入更新模式
+
+当蓝牙更新要求其等待更新模式时，早于 2.6.0 版本引导程序的 nRF52 设备，往往会直接重启回其固件。当以下条件同时满足时，界面会提示此情况：设备接受了蓝牙更新的重启请求，随后的扫描都没有在更新模式中找到它，其引导程序早于 2.6.0 或未报告版本，并且应用为该主板提供了更新的引导程序。请先通过 USB 更新引导程序，然后再次尝试蓝牙更新：在 Android 上，请用数据线将设备连接到应用，并在 **固件更新** 中点击 **升级引导程序**；在电脑上，请按照 [更新 nRF52 引导程序](https://meshtastic.org/docs/getting-started/flashing-firmware/nrf52/update-nrf52-bootloader/) 的指南操作，**了解更多** 会打开该指南。若引导程序已是最新版本，请在手机的蓝牙设置中忘记该设备，重新配对后再试：过时的配对信息同样可能导致它无法进入更新模式。
+
+### 更新后设备无法启动
+
+蓝牙更新中途停止，可能会使节点停留在引导程序模式。应用断开连接时，**连接** 标签页会显示一张 **完成更新** 卡片，并注明该节点。请点击 **恢复固件更新**，并让节点保持在附近，以便应用重新刷写；若无法从手机完成更新，则可以关闭该卡片。
+
+若应用告知您蓝牙更新无法完成，请按照它给出的指示操作：用 USB 连接节点，并将固件保存到其更新驱动器上。在电脑上，`adafruit-nrfutil` 等串口 DFU 工具同样可用。标准 nRF 引导程序无法可靠地完成中断的无线更新。
+
+在 Meshtastic nRF52 引导程序 2.6.0 及更高版本上，中断的蓝牙更新可以重新开始，节点等待的位置取决于其电源：
+
+- 使用电池时，它会等待蓝牙更新，因此 **恢复固件更新** 可以连接到它。
+- 连接到电脑时，它会显示 NO FIRMWARE，并以更新驱动器的形式出现，而不是通过蓝牙。请将您主板的固件 `.uf2` 复制到该驱动器，或使用 [网页刷写工具](https://flasher.meshtastic.org)。拔掉数据线后，即可通过蓝牙恢复。此时应用的 USB 更新无法启动。
+
+此外，如果您的节点无法启动：
+1. 尝试通过 USB 连接到电脑
+2. 在恢复/DFU 模式下使用网页刷写工具
+3. 刷入一个已知可以正常工作的固件版本
+4. 查看原项目的 Discord，获取针对该设备的恢复步骤
+
+### 兼容性警告
+
+连接时，应用会将节点的固件与两个阈值进行比较，并对每个阈值作出不同的反应：
+
+| 固件版本 | 您会看到 | 会发生什么 |
+|---|---|---|
+| 低于 **2.3.15** | **需要更新固件。** | 应用会断开与节点的连接。它不会与如此旧的固件协同工作。 |
+| **2.3.15** 及以上，但低于 **2.5.14** | **需要更新固件** | 节点保持连接，但对话框会阻止应用的其他功能，直到固件更新为止。它会列出已安装、最低支持和最新稳定版本。**更新固件** 会打开固件更新界面；**断开连接** 会断开该节点。 |
+| **2.5.14** 或更新 | 无 | — |
+
+应用无法解析的版本字符串会被忽略，而不会被视为过旧，因此一次临时读取失败不会断开一个正常工作的节点。
+
+## 相关主题
+
+- [连接](connections) — 固件更新后重新连接
+- [刷写固件指南](https://meshtastic.org/docs/getting-started/flashing-firmware) — meshtastic.org 上完整的固件刷写流程
+- [支持的设备](https://meshtastic.org/docs/hardware/devices) — 按设备检查固件兼容性
+- [常见问题](https://meshtastic.org/docs/faq/) — meshtastic.org 上的常见问题

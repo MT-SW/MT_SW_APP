@@ -1,157 +1,153 @@
 ---
-title: Telemetry & Sensors
+title: 遥测与传感器
 parent: 使用文档
 nav_order: 9
 last_updated: 2026-11-15
 description: Sensor data on the mesh — supported environment, air quality, and power sensors, plus configuration and viewing guides.
 aliases:
   - sensors
-  - 环境
+  - environment
   - weather
   - power-metrics
 ---
 
-# Telemetry & Sensors
+# 遥测与传感器
 
-MT_SW nodes can collect and share sensor data across the mesh network. Telemetry allows nodes equipped with sensors to broadcast environmental, power, and device health information, visible on the node detail screen and logged over time.
+mesh 节点可以在 mesh 网络中收集并分享传感器数据。配备传感器的节点可以广播环境、功率和设备健康信息，这些信息会显示在节点详情页面上，并可按时间记录。
 
-## Device Telemetry
+## 设备遥测
 
-All MT_SW nodes report basic device telemetry:
+所有 mesh 节点都会报告基本的设备遥测：
 
-| 公制      | 说明                                              | Typical Range                                                      |
-| ------- | ----------------------------------------------- | ------------------------------------------------------------------ |
-| 电池电量    | Charge percentage                               | 0–100%                                                             |
-| 电压      | Battery voltage                                 | 3.0–4.2V (LiPo) |
-| ChUtil  | % of local airtime in use                       | 0–100%                                                             |
-| AirUtil | % of the last hour this node spent transmitting | 0–100%                                                             |
-| 正常运行时间  | Seconds since last boot                         | Varies                                                             |
+| 指标 | 说明 | 典型范围 |
+|--------|-------------|---------------|
+| 电池电量 | 电量百分比 | 0–100% |
+| 电压 | 电池电压 | 3.0–4.2V（锂聚合物） |
+| ChUtil | 本地空中时间的使用百分比 | 0–100% |
+| AirUtil | 该节点在过去一小时内发送所占的百分比 | 0–100% |
+| 运行时间 | 自上次启动以来的秒数 | 因情况而异 |
 
-## Environment Sensors
+## 环境传感器
 
-Supported environmental sensors:
+支持的环境传感器：
 
-### Temperature & Humidity
+### 温度与湿度
 
-| 传感器     | 温度 | 湿度 | 气压 | 注                       |
-| ------- | -- | -- | -- | ----------------------- |
-| BME280  | ✓  | ✓  | ✓  | Recommended all-in-one  |
-| BME680  | ✓  | ✓  | ✓  | Adds gas resistance/IAQ |
-| SHT31   | ✓  | ✓  | —  | High accuracy           |
-| MCP9808 | ✓  | —  | —  | Precision temperature   |
-| LPS22   | —  | —  | ✓  | Pressure only           |
+| 传感器 | 温度 | 湿度 | 气压 | 说明 |
+|--------|-------------|----------|----------|-------|
+| BME280 | ✓ | ✓ | ✓ | 推荐的一体化传感器 |
+| BME680 | ✓ | ✓ | ✓ | 增加气体电阻/IAQ |
+| SHT31 | ✓ | ✓ | — | 高精度 |
+| MCP9808 | ✓ | — | — | 精密温度 |
+| LPS22 | — | — | ✓ | 仅气压 |
 
-### Air Quality
+### 空气质量
 
-| 传感器      | 公制                                                 | 注                                                                                                                                                                                                                          |
-| -------- | -------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| BME680   | Gas Resistance / IAQ                               | Volatile organic compounds                                                                                                                                                                                                 |
-| PMSA003I | PM1.0, PM2.5, PM10 | See [Air Quality Metrics](#air-quality-metrics)                                                                                                                                                                            |
-| SEN55    | PM, VOC, NOx, Temp, Humidity                       | Multi-sensor. Its VOC and NOx indexes show as cards and chart series                                                                                                                                       |
-| SEN6x    | PM, CO₂, Temp, Humidity                            | Its status register is always exported; when it reports a fault (fan, RH&T, gas, CO₂, HCHO or PM), the fault names appear as a Sensor Status card and on each Air Quality log entry |
+| 传感器 | 指标 | 说明 |
+|--------|--------|-------|
+| BME680 | 气体电阻 / IAQ | 挥发性有机化合物 |
+| PMSA003I | PM1.0、PM2.5、PM10 | 见 [空气质量指标](#air-quality-metrics) |
+| SEN55 | PM、VOC、NOx、温度、湿度 | 多合一传感器。其 VOC 和 NOx 指数显示为卡片和图表数据系列 |
+| SEN6x | PM、CO₂、温度、湿度 | 其状态寄存器始终被导出；当它报告故障时（风扇、RH&T、气体、CO₂、HCHO 或 PM），故障名称会以"传感器状态"卡片的形式出现，并显示在每条空气质量日志条目上 |
 
-### Soil
+### 土壤
 
-| 公制   | Unit    | 注                                               |
-| ---- | ------- | ----------------------------------------------- |
-| 土壤温度 | °C / °F | Reported alongside soil moisture by soil probes |
-| 土壤湿度 | %       | Volumetric water content                        |
+| 指标 | 单位 | 说明 |
+|--------|------|-------|
+| 土壤温度 | °C / °F | 由土壤探头与土壤湿度一同报告 |
+| 土壤湿度 | % | 体积含水量 |
 
-Both appear as info cards on the node detail screen, next to the other environment readings.
+两者都会以信息卡片的形式出现在节点详情页面上，位于其他环境读数旁边。
 
-Soil probe and water-quality sonde chemistry (pH, conductivity, salinity, NPK, dissolved oxygen, ORP, turbidity, nitrate, ammonium, oxygen demand, solar irradiance) appears as a **Soil & Water** row of info cards on the node detail screen once a node reports any of it, and is included in the node database export. It has no chart or log screen, and the row has no request button.
+土壤探头和水质探测仪的化学指标（pH、电导率、盐度、NPK、溶解氧、ORP、浊度、硝酸盐、铵盐、需氧量、太阳辐照度）一旦节点报告其中任何一项，就会以 **土壤与水质** 一行信息卡片的形式出现在节点详情页面上，并包含在节点数据库导出中。该行没有图表或日志页面，也没有请求按钮。
 
-### Light & UV
+### 光照与紫外线
 
-| 传感器      | 公制                                     |
-| -------- | -------------------------------------- |
-| OPT3001  | Ambient light (lux) |
-| VEML7700 | Ambient light (lux) |
-| LTR390   | UV index                               |
+| 传感器 | 指标 |
+|--------|--------|
+| OPT3001 | 环境光（勒克斯） |
+| VEML7700 | 环境光（勒克斯） |
+| LTR390 | 紫外线指数 |
 
-### Weather and Other Readings
+### 天气及其他读数
 
-| 公制                                                     | Unit                 | Where it appears                                                                                                                                                                                                              |
-| ------------------------------------------------------ | -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Wind speed                                             | km/h or mph          | Card and chart. Sensors report meters per second; the app converts to match your unit setting, and the chart uses the same unit as the card                                                                   |
-| Wind direction, gust, and lull                         | degrees, km/h or mph | Listed with each reading on the Environment Metrics screen; not charted                                                                                                                                                       |
-| Rainfall, last hour and last 24 hours                  | mm or in             | Listed with each reading on the Environment Metrics screen; not charted                                                                                                                                                       |
-| Lightning, strikes in the last hour and storm distance | count, km or mi      | Card and listed with each reading on the Environment Metrics screen; not charted. From an AS3935 detector. Storm distance is always in km or mi, since the detector resolves whole kilometers |
-| 辐射                                                     | µR/h                 | Card and chart                                                                                                                                                                                                                |
-| 重量                                                     | kg or lb             | Card only — load cells, such as a beehive scale                                                                                                                                                                               |
-| 距离                                                     | mm or in             | Card only — water level, from a distance sensor                                                                                                                                                                               |
-| Dew point                                              | °C or °F             | Card only — computed from temperature and humidity                                                                                                                                                                            |
-| 1-Wire temperature                                     | °C or °F             | Card and chart, up to eight DS18B20-style probes                                                                                                                                                                              |
-| ADC voltage                                            | V                    | Card and chart, up to eight raw analog channels                                                                                                                                                                               |
+| 指标 | 单位 | 显示位置 |
+|--------|------|------------------|
+| 风速 | km/h 或 mph | 卡片和图表。传感器报告的是米每秒；应用会按您的单位设置进行换算，图表与卡片使用相同的单位 |
+| 风向、阵风和风力低谷 | 度、km/h 或 mph | 与每个读数一同列在环境指标页面上；不绘制图表 |
+| 降雨量，过去一小时和过去 24 小时 | mm 或 in | 与每个读数一同列在环境指标页面上；不绘制图表 |
+| 闪电，过去一小时内的雷击次数和雷暴距离 | 次数、km 或 mi | 卡片，并与每个读数一同列在环境指标页面上；不绘制图表。来自 AS3935 探测器。雷暴距离始终以 km 或 mi 表示，因为该探测器只能精确到整公里 |
+| 辐射 | µR/h | 卡片和图表 |
+| 重量 | kg 或 lb | 仅卡片 — 称重传感器，例如蜂箱秤 |
+| 距离 | mm 或 in | 仅卡片 — 水位，来自距离传感器 |
+| 露点 | °C 或 °F | 仅卡片 — 根据温度和湿度计算 |
+| 1-Wire 温度 | °C 或 °F | 卡片和图表，最多八个 DS18B20 类探头 |
+| ADC 电压 | V | 卡片和图表，最多八个原始模拟通道 |
 
-## 电源计量
+## 功率指标
 
-Nodes with INA-series power sensors can report:
+配有 INA 系列功率传感器的节点可以报告：
 
-| 公制 | 说明                              |
-| -- | ------------------------------- |
-| 电压 | Per-channel voltage reading     |
-| 电流 | Per-channel current draw, in mA |
+| 指标 | 说明 |
+|--------|-------------|
+| 电压 | 每通道的电压读数 |
+| 电流 | 每通道的电流消耗，单位为 mA |
 
-The node detail screen shows read-only cards for every channel that reported data, up to eight. Use the chart button on the **Power Metrics** row to open the chart screen, which lists a chip for every channel that reported data — up to eight — and charts the one you select. Rename a channel there, in the label field under the chips, to something like Solar or Battery. There is no separate wattage reading; the app charts voltage and current, and does not compute power from them.
+节点详情页面会为每个报告了数据的通道显示只读卡片，最多八个。点按 **功率指标** 一行上的图表按钮，即可打开图表页面，该页面为每个报告了数据的通道列出一个标签（最多八个），并绘制您选中的那个通道。在标签下方的名称栏中为通道重命名，例如改为 太阳能 或 电池。这里没有单独的瓦特读数；应用绘制的是电压和电流，并不会根据它们计算功率。
 
-Useful for monitoring solar charging or battery health on remote nodes.
+这对监控远程节点的太阳能充电或电池健康状况很有用。
 
-## Configuring Telemetry
+## 配置遥测
 
-1. Navigate to **Settings → Module configuration → Telemetry**.
-2. Each metric group has its own enable toggle and its own interval:
+1. 进入 **设置 → 模块配置 → 遥测**。
+2. 每个指标组都有各自的启用开关和间隔：
+   - **设备指标** — 电池、电压、运行时间、ChUtil 和 AirUtil。其开关 **广播设备指标** 仅在固件 2.7.13 及更新版本中出现。关闭后，节点会停止向 mesh 广播这些指标，但仍会将其发送给已连接的应用；在较旧的固件上，您可以更改间隔，但无法停止广播
+   - **环境指标** — 温度、湿度、气压以及其他传感器读数
+   - **空气质量指标** — 颗粒物和 CO₂ 读数
+   - **功率指标** — 每通道的电压和电流读数
 
-   - **Device Metrics** — battery, voltage, uptime, ChUtil, and AirUtil. Its toggle, **Broadcast Device Metrics**, appears only on firmware 2.7.13 and later. Turned off, the node stops broadcasting these metrics to the mesh but still sends them to the connected app; on older firmware you can change the interval but not stop the broadcast
-   - **Environment Metrics** — temperature, humidity, pressure and the other sensor readings
-   - **Air Quality Metrics** — particulate and CO₂ readings
-   - **Power Metrics** — the per-channel voltage and current readings
+   环境指标另有一个开关 **在设备屏幕上显示**，用于将其读数显示在节点自身的屏幕上；以及 **显示华氏度**，用于在节点屏幕上以华氏度显示温度。功率指标则有 **功率屏幕** 实现同样的目的。
 
-   Environment has an extra toggle, **Show on device screen**, to show its readings on the node's own
-   screen, and **Display Fahrenheit** to show its temperatures there in Fahrenheit. Power has
-   **Power Screen** for the same purpose.
+### 选择间隔
 
-### Choosing an Interval
+这些都是名义值，而不是硬性的时间表。在拥挤的 mesh 上，固件会根据在线节点的数量自动退避，改用更长的间隔，因此您无需针对 mesh 规模手动调整。只有为了节省电量时，才应有意延长这些间隔。
 
-These are nominal values, not hard schedules. On a congested mesh the firmware automatically
-backs off to longer intervals based on how many nodes are online, so you do not need to
-hand-tune them for mesh size. Lengthen them deliberately only to save battery.
 
-## Air Quality Metrics
+## 空气质量指标
 
-Nodes with particulate matter or CO₂ sensors report air quality data:
+配有颗粒物或 CO₂ 传感器的节点会报告空气质量数据：
 
-| 公制                    | Unit  | 说明                                                                 |
-| --------------------- | ----- | ------------------------------------------------------------------ |
-| PM1.0 | µg/m³ | Ultrafine particulate matter                                       |
-| PM2.5 | µg/m³ | Fine particulate matter                                            |
-| PM10                  | µg/m³ | Coarse particulate matter                                          |
-| VOC Index             | 1–500 | Volatile organic compounds, from a Sensirion SGP40, SGP41 or SEN5x |
-| NOx Index             | 1–500 | Nitrogen oxides, from a Sensirion SGP41 or SEN5x                   |
-| CO₂                   | ppm   | Carbon dioxide concentration                                       |
+| 指标 | 单位 | 说明 |
+|--------|------|-------------|
+| PM1.0 | µg/m³ | 超细颗粒物 |
+| PM2.5 | µg/m³ | 细颗粒物 |
+| PM10 | µg/m³ | 粗颗粒物 |
+| VOC 指数 | 1–500 | 挥发性有机化合物，来自 Sensirion SGP40、SGP41 或 SEN5x |
+| NOx 指数 | 1–500 | 氮氧化物，来自 Sensirion SGP41 或 SEN5x |
+| CO₂ | ppm | 二氧化碳浓度 |
 
-CO₂ sensors such as the SCD4x also report their own temperature and humidity, which appear alongside the readings above. From PM2.5 history the app additionally derives an **EPA NowCast AQI** value.
+SCD4x 等 CO₂ 传感器还会报告它们自己的温度和湿度，这些数值会与上面的读数一同显示。应用还会根据 PM2.5 历史额外推算出 **EPA NowCast AQI** 数值。
 
-The CO₂ reading is color-coded by severity (Good → Stuffy → Poor → Unsafe → Evacuate). See [Node Metrics — Air Quality](node-metrics#air-quality-metrics) for the exact ppm bands, colors, and AQI detail.
+CO₂ 读数按严重程度着色（良好 → 闷热 → 差 → 不安全 → 撤离）。确切的 ppm 范围、颜色和 AQI 详情见 [节点指标 — 空气质量](node-metrics#air-quality-metrics)。
 
-Air quality data can be viewed as info cards on the node detail screen, charted over time, and exported to CSV.
+空气质量数据可以作为信息卡片显示在节点详情页面上，按时间绘制图表，并导出为 CSV。
 
-## Viewing Telemetry
+## 查看遥测
 
-1. Navigate to **Nodes** and select a node.
-2. The **Telemetry** section lists a row for each metric type — Device, Environment, Air Quality, Power, Host, PAX, and the rest — whether or not this node has reported it. A row fills in with readings, and grows a chart button, once that node has sent that kind of telemetry. An empty row means nothing has arrived, not that the sensor is missing. **Soil & Water** is the exception: its row appears only after the node reports soil or water readings.
-3. Use the chart button on a row to open that metric's history, where you can pick a time frame. The Device, Environment, Air Quality, Power, Signal Quality, and Position screens also export their readings as CSV.
+1. 进入 **节点** 并选择一个节点。
+2. **遥测** 部分为每种指标类型列出一行 — 设备、环境、空气质量、功率、主机、PAX 等 — 无论该节点是否报告过该指标。一行会在收到读数后填充数据，并在该节点发送过该类遥测后出现图表按钮。空的一行表示尚未收到任何数据，并不代表缺少传感器。**土壤与水质** 是例外：它的一行只在节点报告土壤或水质读数后才会出现。
+3. 点按某一行上的图表按钮，打开该指标的历史记录，您可以在其中选择时间范围。设备、环境、空气质量、功率、信号质量和位置页面也都可以将其读数导出为 CSV。
 
-![Node detail screen with the telemetry chart action menu open](../../assets/screenshots/node-metrics_telemetric_actions.png)
+![打开了遥测图表操作菜单的节点详情页面](../../assets/screenshots/node-metrics_telemetric_actions.png)
 
-## 问题排查
+## 故障排除
 
-- **No environment data showing?** The remote node needs a physical sensor connected (e.g., BME280 on I2C). Device telemetry (battery, uptime) is always available, but environment metrics require hardware.
-- **Stale readings?** Check the reporting interval — very long intervals (7200s+) mean data updates infrequently. Also verify the remote node is still online.
-- **Sensor conflict on I2C bus?** Some sensors share I2C addresses. If you have multiple sensors on the same bus, check for address collisions in the node's serial debug output.
+- **没有显示环境数据？** 远程节点需要连接实体传感器（例如通过 I2C 连接的 BME280）。设备遥测（电池、运行时间）始终可用，但环境指标需要硬件支持。
+- **读数过时？** 请检查上报间隔 — 很长的间隔（7200 秒及以上）意味着数据更新很少。同时确认远程节点仍在线。
+- **I2C 总线上的传感器冲突？** 有些传感器共用同一 I2C 地址。如果同一总线上连接了多个传感器，请在节点的串口调试输出中检查是否存在地址冲突。
 
-## Related Topics
+## 相关主题
 
-- [Node Metrics](node-metrics) — view telemetry data on the node detail screen
-- [Settings — Modules & Admin](settings-module-admin) — telemetry module configuration
-- [Units & Locale](units-and-locale) — temperature and pressure display units
+- [节点指标](node-metrics) — 在节点详情页面查看遥测数据
+- [设置 — 模块与管理](settings-module-admin) — 遥测模块配置
+- [单位与地区](units-and-locale) — 温度和气压的显示单位

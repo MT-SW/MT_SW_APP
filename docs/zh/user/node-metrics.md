@@ -1,8 +1,8 @@
 ---
-title: Node Metrics
-parent: User Guide
+title: 节点指标
+parent: 使用文档
 nav_order: 5
-last_updated: 2026-12-03
+last_updated: 2026-11-20
 description: Telemetry dashboards for each mesh node — device health, environment sensors, air quality, signal quality, power, traceroute, and position history.
 aliases:
   - metrics
@@ -11,203 +11,203 @@ aliases:
   - signal
 ---
 
-# Node Metrics
+# 节点指标
 
-The node detail screen provides comprehensive telemetry and metrics for each node on your mesh.
+节点详情页面为 mesh 上的每个节点提供全面的遥测和指标。
 
-## Viewing Metrics
+## 查看指标
 
-1. Navigate to **Nodes**.
-2. Tap the node you want to inspect.
-3. Scroll to the **Telemetry** section and find the category you want — **Signal Quality**, **Device Metrics**, **Environment Metrics**, **Air-Quality Metrics**, **Power Metrics**, **Position**, and the rest.
-4. Tap the refresh button on a row to ask the node for a fresh reading. The chart button beside it opens that category's history, and appears once the node has reported that kind of telemetry.
+1. 进入 **节点**。
+2. 点按您要查看的节点。
+3. 滚动到 **遥测** 部分，找到您想要的类别 — **信号质量**、**设备指标**、**环境指标**、**空气质量指标**、**功率指标**、**位置**，以及其余项目。
+4. 点按某一行上的刷新按钮，即可向节点请求最新读数。其旁边的图表按钮会打开该类别的历史记录，并且只有在节点报告过该类遥测后才会出现。
 
-![Node detail — local device](../../assets/screenshots/nodes_detail_local.png)
+![节点详情 — 本地设备](../../assets/screenshots/nodes_detail_local.png)
 
-The **Position** row expands to show location data for nodes that share GPS:
+**位置** 一行会展开，显示分享 GPS 的节点的位置数据：
 
-![Position inline content](../../assets/screenshots/nodes_position.png)
+![内嵌位置内容](../../assets/screenshots/nodes_position.png)
 
-> ℹ️ **Note:** Metrics are only available when they have been reported by the remote node. Metrics update at intervals configured on each node's telemetry settings.
+> ℹ️ **注意：** 只有远程节点报告过的指标才能查看。指标会按照每个节点遥测设置中配置的间隔更新。
 
-## 设备数据
+## 设备指标
 
-Basic operating information reported by each node:
+每个节点报告的基本运行信息：
 
-| 公制      | 说明                                                       |
-| ------- | -------------------------------------------------------- |
-| 电池电量    | Current battery percentage                               |
-| 电压      | Battery voltage reading                                  |
-| ChUtil  | Percentage of local airtime in use                       |
-| AirUtil | Percentage of the last hour this node spent transmitting |
-| 正常运行时间  | Time since last reboot                                   |
+| 指标 | 说明 |
+|--------|-------------|
+| 电池电量 | 当前电量百分比 |
+| 电压 | 电池电压读数 |
+| ChUtil | 本地空中时间的使用百分比 |
+| AirUtil | 该节点在过去一小时内发送所占的百分比 |
+| 运行时间 | 自上次重启以来的时间 |
 
-Device Metrics has no cards on the node detail screen. Use the chart button on its row to open the Device Metrics screen, where battery level, voltage, ChUtil, and AirUtil are plotted over time and every reading — uptime included — is listed with its timestamp underneath. Pick a time frame at the top of the screen, and use the save icon in the app bar to export the visible history as CSV.
+设备指标在节点详情页面上没有卡片。点按其所在行的图表按钮，即可打开设备指标页面：该页面会绘制电池电量、电压、ChUtil 和 AirUtil 随时间的变化，并在下方列出每一个读数（包括运行时间）及其时间戳。在屏幕顶部选择时间范围，并使用应用栏中的保存图标，将可见的历史记录导出为 CSV。
 
-> 💡 **Tip:** Where a category does show cards — Environment, Air Quality, and Power — touch & hold a card to copy its value to the clipboard. On a chart screen, pinch to zoom the time axis.
+> 💡 **提示：** 在确实显示卡片的类别中 — 环境、空气质量和功率 — 长按卡片即可将其数值复制到剪贴板。在图表页面上，可用双指捏合来缩放时间轴。
 
-## 传感器指标
+## 环境指标
 
-Environmental sensor data (requires compatible hardware):
+环境传感器数据（需要兼容硬件）：
 
-| 公制                                   | Sensor Examples       |
-| ------------------------------------ | --------------------- |
-| 温度                                   | BME280, BME680, SHT31 |
-| 湿度                                   | BME280, BME680, SHT31 |
-| 气压                                   | BME280, BMP280        |
-| 气体电阻性                                | BME680                |
-| IAQ (Air Quality) | BME680                |
+| 指标 | 传感器示例 |
+|--------|-----------------|
+| 温度 | BME280、BME680、SHT31 |
+| 湿度 | BME280、BME680、SHT31 |
+| 气压 | BME280、BMP280 |
+| 气体电阻 | BME680 |
+| IAQ（空气质量） | BME680 |
 
-Environment metrics are charted over time, one chart per unit, stacked: temperature, humidity, pressure, and each other reading the node reports get their own chart with the unit on the Y axis. Humidity and soil moisture run from 0 to 100%. A unit with no data gets no chart.
+环境指标按时间绘制图表，每个单位一张图，纵向排列：温度、湿度、气压，以及节点报告的其他每个读数都有各自的图表，Y 轴标注单位。湿度和土壤湿度的范围为 0 到 100%。没有数据的单位不会生成图表。
 
-The BME680 **IAQ (Indoor Air Quality)** index is a single 0–500+ value derived from gas resistance, shown against a seven-band scale. Each band has a color and a label:
+BME680 的 **IAQ（室内空气质量）** 指数是一个由气体电阻得出的单一数值，范围为 0–500+，并以七个等级的刻度显示。每个等级都有颜色和标签：
 
-| IAQ        | Label               |
-| ---------- | ------------------- |
-| 0–50       | Excellent           |
-| 51–100     | 良好                  |
-| 101–150    | Lightly Polluted    |
-| 151–200    | Moderately Polluted |
-| 201–250    | Heavily Polluted    |
-| 251–350    | Severely Polluted   |
-| 351 and up | Extremely Polluted  |
+| IAQ | 标签 |
+|-----|-----|
+| 0–50 | 优 |
+| 51–100 | 良 |
+| 101–150 | 轻度污染 |
+| 151–200 | 中度污染 |
+| 201–250 | 重度污染 |
+| 251–350 | 严重污染 |
+| 351 及以上 | 极度污染 |
 
-On a node's detail screen the **IAQ** tile leads the environment readings. It shows the value with its band label, such as **120 (Lightly Polluted)**, in the band's color, with a gradient bar marking where the value falls on the scale. Tap it to open the legend.
+在节点详情页面上，**IAQ** 磁贴位于环境读数的首位。它显示数值及其等级标签，例如 **120（轻度污染）**，以该等级的颜色显示，并带有渐变条标示该数值在刻度上的位置。点按它即可打开图例。
 
-![IAQ legend listing the seven bands with their colors](../../assets/screenshots/node-metrics_iaq_scale.png)
+![列出七个等级及其颜色的 IAQ 图例](../../assets/screenshots/node-metrics_iaq_scale.png)
 
-> 💡 **Tip:** Environment metrics require a sensor connected to the remote node. Not all nodes report environmental data. See [Telemetry & Sensors](telemetry-and-sensors) for a full list of supported sensors.
+> 💡 **提示：** 环境指标需要远程节点连接传感器。并非所有节点都会报告环境数据。完整的支持传感器列表见 [遥测与传感器](telemetry-and-sensors)。
 
-## Air Quality Metrics
+## 空气质量指标
 
-Air Quality is a dedicated metrics view for nodes equipped with a particulate-matter, gas index or CO₂ sensor. It is **separate from the BME680 IAQ reading** listed under Environment Metrics — IAQ is a single gas-resistance-derived index, while the Air Quality view charts the particulate, VOC, NOx and CO₂ measurements.
+空气质量是为配备颗粒物、气体指数或 CO₂ 传感器的节点提供的专用指标视图。它与环境指标下列出的 **BME680 IAQ 读数是分开的** — IAQ 是由气体电阻得出的单一指数，而空气质量视图绘制的是颗粒物、VOC、NOx 和 CO₂ 的测量值。
 
-The indexes come first, then CO₂, then the raw particulate readings: AQI, VOC Index, NOx Index, CO₂, PM2.5, PM1.0, PM10.
+指数排在最前，然后是 CO₂，再然后是原始颗粒物读数：AQI、VOC 指数、NOx 指数、CO₂、PM2.5、PM1.0、PM10。
 
-| 公制                    | Unit      | 说明                                                                                                                                                                                                                                                                                              |
-| --------------------- | --------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| AQI                   | EPA index | EPA **NowCast** AQI computed from the node's recent PM2.5 history, with a color-coded severity label and a gradient bar. Readings are averaged per clock hour, as EPA does, and the AQI shows while 2 of the last 3 clock hours have a reading. |
-| VOC Index             | 1–500     | Sensirion VOC index (SGP40, SGP41, SEN5x): **Normal** up to 100, **Moderate** up to 250, **High** up to 400, **Very High** above, with a gradient bar                                                                                                        |
-| NOx Index             | 1–500     | Sensirion NOx index (SGP41, SEN5x): **Normal** up to 20, **Moderate** up to 150, **High** up to 300, **Very High** above, with a gradient bar                                                                                                                |
-| 二氧化碳                  | 总质量       | Carbon dioxide concentration                                                                                                                                                                                                                                                                    |
-| PM2.5 | µg/m³     | Particulate matter up to 2.5 microns                                                                                                                                                                                                                                            |
-| PM1.0 | µg/m³     | Particulate matter up to 1.0 micron                                                                                                                                                                                                                                             |
-| PM10                  | µg/m³     | Particulate matter up to 10 microns                                                                                                                                                                                                                                                             |
-| CO₂ temperature       | °C / °F   | Temperature reported by the CO₂ sensor itself (e.g. SCD4x)                                                                                                                                                                                   |
-| CO₂ humidity          | %         | Relative humidity reported by the CO₂ sensor                                                                                                                                                                                                                                                    |
+| 指标 | 单位 | 说明 |
+|--------|------|------|
+| AQI | EPA 指数 | 根据节点近期的 PM2.5 历史计算的 EPA **NowCast** AQI，带有颜色编码的严重程度标签和渐变条。与 EPA 的做法一样，读数按每个整点小时取平均，且只要最近 3 个整点小时中有 2 个小时有读数，就会显示 AQI。 |
+| VOC 指数 | 1–500 | Sensirion VOC 指数（SGP40、SGP41、SEN5x）：至 100 为 **正常**，至 250 为 **中等**，至 400 为 **高**，更高为 **很高**，并附渐变条 |
+| NOx 指数 | 1–500 | Sensirion NOx 指数（SGP41、SEN5x）：至 20 为 **正常**，至 150 为 **中等**，至 300 为 **高**，更高为 **很高**，并附渐变条 |
+| CO₂ | ppm | 二氧化碳浓度 |
+| PM2.5 | µg/m³ | 直径 2.5 微米以下的颗粒物 |
+| PM1.0 | µg/m³ | 直径 1.0 微米以下的颗粒物 |
+| PM10 | µg/m³ | 直径 10 微米以下的颗粒物 |
+| CO₂ 温度 | °C / °F | CO₂ 传感器本身报告的温度（例如 SCD4x） |
+| CO₂ 湿度 | % | CO₂ 传感器报告的相对湿度 |
 
-CO₂ readings are color-coded by severity so you can read air quality at a glance:
+CO₂ 读数按严重程度着色，让您一眼就能了解空气质量：
 
-| Band     | CO₂ Range (ppm) | 颜色       |
-| -------- | ---------------------------------- | -------- |
-| 良好       | < 1000    | 绿        |
-| Stuffy   | < 2000    | Amber    |
-| Poor     | < 5000    | 橙色       |
-| Unsafe   | < 30000   | 红        |
-| Evacuate | ≥ 30000                            | Dark red |
+| 等级 | CO₂ 范围 (ppm) | 颜色 |
+|------|-----------------|-------|
+| 良好 | < 1000 | 绿色 |
+| 闷热 | < 2000 | 琥珀色 |
+| 差 | < 5000 | 橙色 |
+| 不安全 | < 30000 | 红色 |
+| 撤离 | ≥ 30000 | 深红色 |
 
-![Air quality readings with color-coded CO₂ severity](../../assets/screenshots/node-metrics_air_quality.png)
+![带有 CO₂ 严重程度颜色编码的空气质量读数](../../assets/screenshots/node-metrics_air_quality.png)
 
-The **Air-Quality Metrics** row is always listed on the node detail screen; its chart button appears once the node has reported air-quality telemetry. From the Air Quality view you can:
+**空气质量指标** 一行始终列在节点详情页面上；只有节点报告过空气质量遥测后，其图表按钮才会出现。在空气质量视图中，您可以：
 
-- Select a **time frame** for the charts. Particulate readings share one axis scaled so zero readings stay visible, and CO₂ has its own axis on the right so it can't flatten them.
-- Filter with **metric chips** — only metrics that have data are shown. While the log has an AQI, the chart starts on the indexes and CO₂, and the particulate readings stay off the chart and out of the log entries that have an AQI. A chip you turn on or off stays that way the next time you open the view; the Environment chart's legend chips work the same way.
-- Tap the **AQI**, **VOC Index** or **NOx Index** tile on the node's detail screen to open its legend.
-- **Refresh / request** the latest air-quality telemetry.
-- **Export to CSV** for analysis in a spreadsheet.
+- 为图表选择**时间范围**。颗粒物读数共用一个坐标轴，其刻度确保零值仍然可见；CO₂ 拥有位于右侧的独立坐标轴，因此不会把颗粒物读数压平。
+- 使用**指标标签**进行筛选 — 只显示有数据的指标。当日志中有 AQI 时，图表会从指数和 CO₂ 开始，颗粒物读数则不出现在图表上，也不出现在带有 AQI 的日志条目中。您开启或关闭的标签会保持原样，下次打开该视图时依然如此；环境图表的图例标签也以相同方式工作。
+- 点按节点详情页面上的 **AQI**、**VOC 指数** 或 **NOx 指数** 磁贴，打开其图例。
+- **刷新 / 请求** 最新的空气质量遥测。
+- **导出为 CSV**，以便在电子表格中分析。
 
-See [Telemetry & Sensors](telemetry-and-sensors) for supported air-quality hardware.
+有关支持的空气质量硬件，见 [遥测与传感器](telemetry-and-sensors)。
 
 ## 信号质量
 
-Radio signal quality information:
+无线电信号质量信息：
 
-| 公制          | 说明                                                                             |
-| ----------- | ------------------------------------------------------------------------------ |
-| SNR         | Signal-to-Noise Ratio (higher is better)                    |
-| RSSI        | Received Signal Strength Indicator (closer to 0 is better)  |
-| Noise Floor | Local background RF noise in dBm (more negative is quieter) |
+| 指标 | 说明 |
+|--------|-------------|
+| SNR | 信噪比（越高越好） |
+| RSSI | 接收信号强度指示（越接近 0 越好） |
+| 底噪 | 本地背景射频噪声，单位 dBm（越负越安静） |
 
-### Signal Quality Reference
+### 信号质量参考
 
-Signal quality is rated from **SNR relative to your radio's demodulation floor** (its modem preset's, or its spreading factor's on custom LoRa settings), not from fixed thresholds — a given SNR means different things on different presets (for example, −16 dB rates Good on Long Fast but None on Short Fast). When RSSI and a noise-floor reading are both available, the app also rates their difference against the same limit and uses the worse rating. Otherwise, RSSI is display-only. In the table, _limit_ is that SNR limit.
+信号质量根据**相对于当前 LoRa 调制预设解调下限的 SNR** 评级，而不是固定阈值 — 同一个 SNR 在不同预设上含义不同（例如，−16 dB 在 Long Fast 上评为良好，在 Short Fast 上则为无）。当 RSSI 和底噪读数都可用时，应用还会将两者的差值与预设限值比较，并采用较差的评级。否则，RSSI 仅用于显示。在表格中，*限值* 指该预设的 SNR 限值。
 
-| Quality | Criteria                                                         |
-| ------- | ---------------------------------------------------------------- |
-| 良好      | SNR above the limit                                              |
-| 一般      | less than 5.5 dB below the limit                 |
-| 差       | 5.5 dB to 7.5 dB below the limit |
-| 无       | more than 7.5 dB below the limit                 |
+| 质量 | 标准 |
+|---------|----------|
+| 良好 | SNR 高于该预设的限值 |
+| 一般 | 低于限值 5.5 dB 以内 |
+| 差 | 低于限值 5.5 dB 至 7.5 dB |
+| 无 | 低于限值超过 7.5 dB |
 
-See [Understanding the Signal Meter](signal-meter) for the full explanation.
+完整说明见 [了解信号仪](signal-meter)。
 
-Local Stats from your connected node are also shown in Signal Quality when available. These logs include noise floor, traffic counters, relay counters, online node counts, and uptime. The noise floor chart uses a dashed reference line at −85 dBm to help identify a busy RF environment.
+已连接节点的本地统计数据在可用时也会显示在信号质量中。这些日志包括底噪、流量计数器、中继计数器、在线节点数量和运行时间。底噪图表使用位于 −85 dBm 的虚线参考线，帮助识别繁忙的射频环境。
 
-- **Request** — ask the connected node for a fresh Local Stats telemetry report
-- **Clear** — remove Local Stats logs for that node
-- **Save** — export the visible Local Stats history as CSV
+- **请求** — 向已连接节点请求新的本地统计遥测报告
+- **清除** — 删除该节点的本地统计日志
+- **保存** — 将可见的本地统计历史导出为 CSV
 
-## 电源计量
+## 功率指标
 
-Power management telemetry (requires INA sensor or compatible hardware):
+功率管理遥测（需要 INA 传感器或兼容硬件）：
 
-| 公制 | 说明                             |
-| -- | ------------------------------ |
-| 电压 | Per-channel voltage reading    |
-| 电流 | Per-channel draw, in milliamps |
+| 指标 | 说明 |
+|--------|-------------|
+| 电压 | 每通道的电压读数 |
+| 电流 | 每通道的电流消耗，单位为毫安 |
 
-The node detail screen shows a card for every channel that reported data, up to eight, under the name you gave the channel or **Channel** _N_. A channel that reported only voltage or only current shows only that reading. The chart button on the **Power Metrics** row opens the chart screen. It lists a chip for every channel that reported data, up to eight, and charts the one you select. Use the label field under the chips to give a channel a name of your own, such as Solar or Battery. The app does not derive a wattage figure from voltage and current.
+节点详情页面会为每个报告了数据的通道显示一张卡片（最多八个），以您为该通道起的名称显示，若无名称则显示 **通道** *N*。只报告电压或只报告电流的通道，只显示相应的读数。**功率指标** 一行上的图表按钮会打开图表页面。该页面为每个报告了数据的通道列出一个标签（最多八个），并绘制您选中的那个通道。使用标签下方的名称栏，可以为通道起一个自己的名字，例如 太阳能 或 电池。应用不会根据电压和电流推算功率（瓦特）数值。
 
-## 追踪器
+## 路由追踪
 
-Traceroute shows the path a message takes through the mesh:
+路由追踪显示消息在 mesh 中经过的路径：
 
-1. From the node detail screen's **Telemetry** section, tap the refresh button on the **Traceroute** row. You cannot traceroute your own node. The app sends at most one traceroute every 30 seconds, to any node, and **Trace Route** in the node list's touch & hold menu shares that cooldown.
-2. The app sends a traceroute request to the target node. The request reads **Waiting for response** in the history until it settles.
-3. Results show each hop with its SNR.
+1. 在节点详情页面的 **遥测** 部分，点按 **路由追踪** 一行上的刷新按钮。您无法对自己的节点进行路由追踪。应用每 10 秒最多只发送一次路由追踪，发往任何节点，并且节点列表长按菜单中的 **追踪路由** 与此共享同一冷却时间。
+2. 应用向目标节点发送路由追踪请求。在结果确定之前，历史记录中该请求会显示 **等待响应**。
+3. 结果会显示每一跳及其 SNR。
 
-The ring on the traceroute button shows the seconds left until the next request is allowed, and the node list's **Trace Route** reads **Trace Route in** _N_ **s** over the same wait.
+路由追踪按钮上的圆环显示距离下一次请求被允许还有多少秒，节点列表中的 **追踪路由** 在同样的等待期间显示 **N 秒后追踪路由**。
 
-### Reading Traceroute Results
+### 阅读路由追踪结果
 
-A traceroute is a round trip, so each saved result carries a hop count in each direction, **Forward Hops** and **Return Hops**, plus the **Round Trip** time in seconds. A result marked **Direct** reached the target with no relay in between. Tap a result to read the route traced toward the destination and the route traced back to you, with the SNR of every hop. That view offers **View on map**, which draws the same path with the route toward the destination solid and the route back to you dashed, as long as the start and destination nodes have both shared a position.
+路由追踪是一次往返，因此每个已保存的结果都包含两个方向的跳数，即 **去程跳数** 和 **回程跳数**，以及以秒为单位的 **往返时间**。标记为 **直连** 的结果表示到达目标时中间没有中继。点按一个结果，即可查看去往目的地的路由和回到您的路由，并显示每一跳的 SNR。只要起点和目的节点都分享过位置，该视图就提供 **在地图上查看**，它会绘制同一路径：去程用实线、回程用虚线。
 
-A relay that didn't record itself in the route shows as **Unknown hop**, and a relay your node has no record of shows as its node ID, such as `!a1b2c3d4`. A hop whose node was last heard over MQTT is marked `(MQTT)`.
+未在路由中记录自身的中继显示为 **未知跳**；而您的节点没有记录的中继则显示为其节点 ID，例如 `!a1b2c3d4`。如果某跳的节点最近一次是通过 MQTT 收到的，则会标记为 `(MQTT)`。
 
-The history also keeps traceroutes this app didn't request:
+历史记录也会保留本应用没有发起的路由追踪：
 
-- **Observed** marks a response from this node to a request made elsewhere, such as one started from your node's own screen. It has hop counts but no round-trip time, and its points on the chart are hollow rings.
-- **Traced by** _node_ marks a traceroute that node ran to yours. It shows the inbound route with the SNR of each hop, but no return route, no round-trip time, and no map, and it stays off the chart.
+- **已观察** 标记的是该节点对在别处发出的请求的响应，例如由您节点自己的屏幕发起的请求。它有跳数但没有往返时间，其在图表上的点为空心圆环。
+- **由 *节点* 追踪** 标记的是该节点对您的节点运行的路由追踪。它显示入站路由及每一跳的 SNR，但没有回程路由、往返时间和地图，并且不会出现在图表上。
 
-A result marked **No Response** means the target didn't answer within two minutes, or the mesh reported that the request couldn't be delivered. The target may be out of range, asleep, or configured not to reply. Wait for the 30-second cooldown to clear and try again; if it keeps failing, send a direct message first to confirm the node is reachable at all.
+标记为 **无响应** 的结果表示目标在两分钟内没有回应，或 mesh 报告该请求无法送达。目标可能超出范围、处于睡眠状态，或被配置为不回复。请等待 10 秒的冷却结束后再试；如果仍然失败，请先发送一条私信，以确认节点是否可以到达。
 
-A result marked **Rate limited** means your node refused the request because it sends one traceroute every 30 seconds. Wait for the cooldown and try again.
+标记为 **请求受限** 的结果表示您的节点拒绝了该请求，因为它每 10 秒只发送一次路由追踪。请等待冷却结束后再试。
 
-## 定位日志
+## 位置日志
 
-The chart button on the **Position** row opens the node's position history: its track on a map, and a list of every position report with latitude, longitude, satellites in view, altitude, speed, heading, and timestamp. From the app bar you can:
+**位置** 一行上的图表按钮会打开节点的位置历史记录：它在地图上的轨迹，以及每条位置报告的列表，包括纬度、经度、可见卫星数、海拔、速度、航向和时间戳。在应用栏中，您可以：
 
-- **Export GPX** to save the track as a GPX file. Reports without a GPS fix are left out.
-- Save the list as CSV.
-- **Clear** the recorded track, after a confirmation. This can't be undone.
-- Ask a remote node for a fresh position.
+- **导出 GPX**，将轨迹保存为 GPX 文件。没有 GPS 定位的报告会被省略。
+- 将列表保存为 CSV。
+- **清除** 已记录的轨迹，需先确认。此操作无法撤销。
+- 向远程节点请求新的位置。
 
 ## 邻居信息
 
-Shows which nodes a given node can directly hear, useful for understanding mesh topology. The **Neighbor Info** row appears once that node's neighbor list has reached the app, or while the module is on for your connected node. Its log charts the neighbor count and mean SNR of each report, and lists each report and each request that got no answer. See [Local Mesh Discovery](discovery#neighbor-info) for turning the module on.
+显示某个节点能直接听到哪些节点，有助于理解 mesh 拓扑。当该节点的邻居列表已到达应用，或已连接节点启用了该模块时，**邻居信息** 一行会出现。其日志绘制每次报告的邻居数量和平均 SNR，并列出每次报告以及每次无人应答的请求。启用该模块的方法见 [本地 mesh 发现](discovery#neighbor-info)。
 
-## 主机测量
+## 主机指标
 
-Nodes that run MT_SW on a Linux host, such as a Raspberry Pi, report the host's own health — free memory, free disk space, one-, five-, and fifteen-minute load averages, and how long the host has been up. The **Host Metrics** row is always listed; its chart button appears once a node has reported them.
+在 Linux 主机（例如树莓派）上运行 MT_SW 的节点会报告主机自身的状况 — 可用内存、可用磁盘空间、一分钟、五分钟和十五分钟的平均负载，以及主机已运行的时间。**主机指标** 一行始终列出；节点报告后，其图表按钮才会出现。
 
-## PAX 计量
+## PAX 指标
 
-A node running the PAX counter module reports how many Wi-Fi and Bluetooth devices it saw nearby, as a crowd-size estimate, and charts the two counts alongside their total. The **PAX Metrics** row is always listed; its chart button appears once a node has reported them. The counts are of devices, not people.
+运行 PAX 计数器模块的节点会报告它附近看到了多少 Wi-Fi 和蓝牙设备，作为人群规模的估计，并将这两个计数及其总数一起绘制成图表。**PAX 指标** 一行始终列出；节点报告后，其图表按钮才会出现。这些计数统计的是设备数量，而不是人数。
 
-## Related Topics
+## 相关主题
 
-- [Nodes](nodes) — node list, filtering, and sorting
-- [Telemetry & Sensors](telemetry-and-sensors) — supported sensors and configuration
-- [Signal Meter](signal-meter) — how signal quality is calculated from SNR and RSSI
-- [Local Mesh Discovery](discovery) — traceroute details and neighbor info
-- [Units & Locale](units-and-locale) — temperature, distance, and speed display formats
+- [节点](nodes) — 节点列表、筛选和排序
+- [遥测与传感器](telemetry-and-sensors) — 支持的传感器和配置
+- [信号仪](signal-meter) — 信号质量如何由 SNR 和 RSSI 计算
+- [本地 mesh 发现](discovery) — 路由追踪详情和邻居信息
+- [单位与地区](units-and-locale) — 温度、距离和速度的显示格式

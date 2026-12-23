@@ -1,6 +1,6 @@
 ---
-title: Map & Waypoints
-parent: User Guide
+title: 地图与航点
+parent: 使用文档
 nav_order: 6
 last_updated: 2026-12-22
 description: View node positions on the map, create and share waypoints, manage map layers, Site Planner and signal surveys, and control position sharing and privacy.
@@ -16,264 +16,239 @@ aliases:
   - kml
 ---
 
-# Map & Waypoints
+# 地图与航点
 
-The Map screen shows the geographic positions of nodes on your mesh, along with shared waypoints.
+地图界面显示您的 mesh 网络中各节点的地理位置，以及共享的航点。
 
-In the web app the map, node maps, tracks, the traceroute map and the discovery map work on MapLibre, and the [Site Planner](#site-planner) and [map layers](#map-layers) work there too. Imported files and coverage estimates last until you reload or close the browser tab, and `.kmz` files can't be imported. Offline terrain downloads are in the Android and desktop apps only, and offline maps and the AR mesh view on Android only.
+在网页版中，地图、节点地图、轨迹、路由追踪地图和发现地图均基于 MapLibre 运行，[站点规划器](#site-planner)和[地图图层](#map-layers)在网页版中同样可用。导入的文件和覆盖范围估算会一直保留，直到您刷新或关闭浏览器标签页，且无法导入 `.kmz` 文件。离线地图和地形下载仅限 Android 和桌面应用。
 
-## Map View
+## 地图视图
 
-The map displays:
+地图显示：
+- **节点位置** — 为每个报告位置的节点显示彩色标记
+- **航点** — 共享的兴趣点
+- **您的位置** — 您当前的 GPS 位置
 
-- **Node positions** — colored markers for each node reporting location
-- **Waypoints** — shared points of interest
-- **Your position** — your current GPS location
+### 节点标记
 
-### Node Markers
+每个报告了位置的节点都会以**节点标签**标记的形式显示，标签上是该节点的短名称。标签颜色取自节点自身的标识颜色（由节点编号推导出的固定颜色），与节点列表中使用的标签相同，因此同一节点在各处外观一致。标记颜色**不**表示在线或离线状态。节点位置实时更新时，其标记会短暂闪烁。点击标签即可打开该节点的详情。
 
-Each node that reports a position is shown as a **node chip** marker displaying the node's short name. The chip is colored by the node's own identity color (a stable color derived from its node number) — the same chip used in the node list, so a node looks the same everywhere. Marker color does **not** encode online/offline status. When a node's position updates live, its marker briefly pulses. Tapping a chip opens that node's details.
+### 地图控制
 
-Nodes within 5 m of each other, which is common when they share a reduced position precision or sit at one site, are drawn as one chip with a count on its corner, showing a favorite or your own node when one is there. Tapping it lists every node at that spot, favorites first. Nearby markers are clustered as you zoom out. Tapping a cluster zooms in to fit its nodes, and a cluster whose nodes all share one spot lists them instead. With **Show Precision Circles** on, each spot's circle stays visible inside a cluster too.
+- **缩放** — 双指捏合或使用 +/- 按钮
+- **平移** — 拖动以浏览
+- **居中** — 点击定位按钮以跟随您的位置
+- **点击节点** — 点击节点标记以查看详情
 
-### Map Controls
+悬浮工具栏可快速访问指南针、地图类型和图层选择器、节点筛选、站点规划器以及位置追踪。点击指南针可将地图恢复为正北朝上，或点击定位按钮以跟随您当前的位置。地图跟随您移动时，指南针则改为开启或关闭朝向锁定，使地图随手机一起旋转。在 **Google Play** 版本中，显示网络图层时，工具栏还会出现刷新按钮；在 **FOSS** 版和**桌面**版中，请改在图层面板中该网络图层自己的一行里进行刷新。
 
-- **Zoom** — pinch or use +/- buttons
-- **Pan** — drag to explore
-- **Center** — tap the location button to follow your position
-- **Node tap** — tap a node marker to view details
+![带有指南针、筛选、刷新和定位控件的地图悬浮工具栏](../../assets/screenshots/map_controls_overlay.png)
 
-The floating toolbar provides quick access to the compass, the map type and layers pickers, node filters, Site Planner, and location tracking. Tap the compass to reorient north-up, or tap the location button to follow your current position. While the map follows you, the compass instead turns heading lock on and off, so the map rotates with the phone. On **Google Play** builds a refresh button joins them while a network layer is showing; on **FOSS** and **Desktop**, refresh a network layer from its own row in the layers sheet instead.
+### 筛选地图
 
-![Map floating toolbar with compass, filter, refresh, and location controls](../../assets/screenshots/map_controls_overlay.png)
+点击悬浮工具栏中的筛选按钮，打开**筛选地图**。**显示**部分控制绘制的内容：**仅收藏**、**显示航点**、**显示精度圈**，以及一个滑块，用于隐藏近期未收到信号的节点。**节点角色**为每种设备角色提供一个标签，另有**全部**标签以显示所有角色；被选中的标签表示显示该角色。**节点**部分可进一步缩小范围，包括**隐藏离线节点**、**仅显示直连节点**、**仅显示已签名**、**仅显示已加密**、**排除 MQTT**、**显示已忽略的节点**和**包括未知节点**，其规则与节点列表的[筛选开关](nodes)相同。
 
-### Filtering the Map
+筛选按钮上的一个圆点表示至少有一项筛选正在隐藏节点，在判断 mesh 网络是否安静之前请先检查它。关闭**显示航点**会隐藏所有航点，包括您自己的航点。**显示已忽略的节点**会将它们加入地图显示，而不是只显示它们——这与节点列表中的**仅显示已忽略的节点**不同。
 
-Tap the filter button in the floating toolbar to open **Filter map**. **Display** controls what is drawn: **Only Favorites**, **Show Waypoints**, **Show Precision Circles**, and a slider that hides nodes not heard from recently. **Node roles** is a chip per device role, plus **All** to show every role; a selected chip means that role is shown. **Nodes** narrows the set further with **Hide offline nodes**, **Only show direct nodes**, **Signed only**, **Encrypted only**, **Exclude MQTT**, **Show ignored nodes**, and **Include unknown** — the same rules as the node list's [filter toggles](nodes).
+## AR mesh 视图
 
-A dot on the filter button means at least one filter is hiding nodes — check it before concluding the mesh is quiet. Turning **Show Waypoints** off hides every waypoint, including your own. **Show ignored nodes** adds them to the map rather than showing only them — unlike the node list's **Only show ignored Nodes**.
+mesh 视图会将节点和航点叠加在手机摄像头画面上，每个节点和航点按其实际方向和高度绘制，并显示其距离和位置的时效。该功能需要后置摄像头和方向传感器，因此仅在同时具备两者的 Android 手机上出现，Google Play 版和 FOSS 版均如此。桌面端不提供此功能。首次打开时，它会先请求摄像头权限，再请求位置权限。
 
-## AR mesh view
+点击地图按钮中与规划器相邻的 mesh 视图按钮（**打开 mesh 视图**），即可查看整个 mesh 网络。视图首先以**地形全景**形式打开：显示从您节点所在位置（其位置和高度）看到的四周天际线，并将节点放置在其前方。您可以通过"起点"按钮更改观察位置：您的节点（默认）、本手机、任何其他有位置的节点，或手动输入的位置。天线高度默认根据节点的海拔（"从节点"）自动计算，也可以手动设置（2、5、10、20、30 米）。节点以地图上的绘制方式显示（带颜色的标签和短名称）：当节点高于其前方的山脊时，外框为**绿色**；被山脊遮挡时，外框为**红色**。拖动可转动视图，选择地形范围（2、5、15、25、40、80 或 100 公里；仅用于加载地形），以及单独的"节点范围"（25、50、100、200、500 或 1000 公里；默认 100 公里；超出地形范围的节点仍会绘制，仅被已加载地形内的山丘遮挡），点击节点即可打开其详情。"选项"可设置所显示节点的天线高度、无线电地平线系数（4/3，或纯几何的 1）、视野范围（60°–360°），以及仅显示视线内的节点和名称。在"选项"中还可以开启**建筑物**（默认关闭）：天际线会加上 OpenStreetMap 的建筑物。您只需下载一次（"下载建筑物"，以已连接的设备为中心：15 公里内的所有建筑物，且仅限高层建筑——八层或 20 米及以上——范围可选 25、50 或 100 公里），之后数据从设备读取，因此打开全景仍然很快；"删除已保存的建筑物"可将其移除。它仅是几何数据：视线内的节点仍可能超出无线电范围，这由规划器中的链路剖面决定。地形与规划器来自相同来源（需要互联网），方法则采用 MeshRF（GPL-3.0）的地平线视图。顶部的摄像头图标可切换到下文所述的摄像头视图，从摄像头返回则回到全景。轨迹或路由追踪会直接在摄像头视图中打开。该视图同样受地图**筛选地图**设置的过滤。节点列表的长按菜单、节点详情页、其指南针面板、位置日志以及路由追踪地图也会打开此视图。从节点打开时，仅显示该节点，以及您所来自的轨迹或路线。全景会随手机转动（**指南针**按钮；触摸视图会关闭指南针，以便您用手自由环顾）。**移动**按钮显示与主地图相同的地图（底图、缩放、带颜色标签的节点），中间有一个十字：移动它并松开，全景便会从新位置重新绘制，可以是该区域内的任意位置（**回到我的节点**可恢复默认位置）。"选项"中的**仅收藏**开关只显示收藏的节点。未报告精确位置的节点会显示**精度圈**：在移动地图上为地面圆圈，在全景中为与不确定范围大小相同的椭圆；可在"选项"中关闭。范围、天线高度、无线电地平线系数和节点范围都会被记住。该视图使用应用其他部分相同的颜色。"选项"中还包括**离线地形**："保存地形"按钮会将观察位置周围的地形保存到设备上，覆盖"要保存多少地形"中所选的所有范围（2、5、15、25、40、80 或 100 公里；默认 100 公里）（大约需要十几到几十 MB，并会显示大小）。已保存的地形无需互联网即可使用，全景和链路规划器都会使用它；"删除已保存的地形"可将其移除。地形的外观（平滑的山脊、山谷薄雾、岩石纹理、森林、温暖的低角度阳光）取决于"更多选项"中的**全景质量**设置：_自动_（默认：从最佳开始，画面卡顿时自动降级）、_最佳_、_很好_或_良好_（轻量）。手动选择后会关闭自动模式。山脊带有玻璃般的渐变和浅色轮廓；岩石和森林纹理（山坡上的颗粒和深色森林）由**岩石与森林纹理**设置单独开启（默认关闭）。
 
-The mesh view draws nodes and waypoints over the phone's camera, each in the direction and at the height where it stands, with its distance and the age of its position. It needs a back camera and an orientation sensor, so it appears only on Android phones that have both, on Google Play and FOSS builds alike. It isn't available on Desktop. On opening, it asks for camera access and then location.
+- **点击**节点可打开其详情页，点击航点则打开其信息。
+- **长按**节点或航点即可找到它。视图会提示需要转动和倾斜多少，手机会随您越来越接近而发出提示，您对准目标后会闪烁一次。
+- 位置不确定范围覆盖您自身位置的节点没有有意义的方向，因此会改为显示在底部的雷达上。将手机朝下可放大雷达。
+- 航点的地理围栏会以轮廓显示，您进入围栏内时视图会提示。
+- 地图上显示的[信号测量](#signal-survey)会话会以相同颜色绘制在您周围的地面上，范围约 300 米。测量记录期间，视图会显示记录的读数数量，您可以沿路线行走，并观察覆盖范围逐步填满。
 
-Tap the mesh view button (**Open mesh view**) in the map's top bar to see the whole mesh, filtered by the same **Filter map** settings as the map. The node list's touch & hold menu, a node's detail page, its compass sheet, its position log, and a traceroute map open the view too. Opened from a node, it shows only that node, plus the track or route you came from.
+当手机位置没有海拔信息时，目标会与您处于同一水平面，视图会提示海拔仅为近似值。若没有摄像头权限，或手机过热，视图将以指南针的形式继续工作。
 
-- **Tap** a node to open its detail page, or a waypoint to open its info.
-- **Touch & hold** a node or waypoint to find it. The view says how far to turn and tilt, the phone ticks as you turn closer, and it pulses once you are on target.
-- A node whose position uncertainty covers your own spot has no meaningful direction, so it goes on the radar at the bottom instead. Point the phone down to enlarge the radar.
-- Waypoint geofences are outlined, and the view says when you are inside one.
-- [Signal survey](#signal-survey) sessions shown on the map are painted on the ground around you, in the same colors, out to about 300 m. While a survey records, the view says so with its reading count, so you can walk a route and watch coverage fill in.
+## 航点
 
-When your phone's position has no altitude, targets sit level with you and the view says elevation is approximate. Without camera access, or while the phone is too hot, the view carries on as a compass.
+航点是共享的兴趣点，mesh 网络中的所有人都可以看到。
 
-## 3D map on Android XR
+### 创建航点
 
-On an Android XR headset, the Google Play build adds a **Full Space** button. Full Space is the headset mode in which the app shares the room with 3D content. There the app stays as its own panel and gains a row of controls:
+您的节点必须已连接——未连接时地图会忽略长按操作，因为保存航点需要广播它。
 
-- **Home Space** leaves Full Space, and **3D map** opens or closes the terrain table.
-- **Map panel** docks the 2D map beside the app. **Open in panel**, at the top of a conversation or a node's details, docks that screen too, up to three at once. In Home Space it opens a separate window instead.
-- **MT_SW Hardware Showcase** puts your mesh's nodes on a wall rack and device models on a table, at real size.
-- **Passthrough** steps between the headset's own setting, a dimmed room and a hidden room, on headsets that let apps change it.
+1. 在所需位置长按地图。
+2. 输入名称和可选的说明。
+3. 为航点选择图标或表情符号。
+4. 点击**发送**以与 mesh 网络共享。
 
-Turn a palm up to see a card with your node's name, connection, battery level and unread messages. Chirpy stands beside the app and reacts to messages, alerts and lost connections, and a new message plays a sound.
+航点始终在主频道上向整个 mesh 网络广播。与消息不同，航点无法指定发送给某个频道，也无法作为私信发送。
 
-Full Space asks for head tracking, and for hand tracking for the palm card. The showcase, setting the table on a desk and scanning QR codes ask for access to the room's surfaces. Everything else works if you refuse. FOSS builds run on a headset as the flat app only.
+### 航点属性
 
-**3D map** stands a terrain table beside the app, built from the positions your nodes have shared and centered on your connected node when it has a position. **Show in 3D** in a node's details opens the table centered on that node. The table shows:
+| 属性 | 说明 |
+|----------|-------------|
+| 名称 | 简短标识（最多 29 个字符） |
+| 说明 | 可选的较长说明 |
+| 图标 | 地图上的标记表情符号 |
+| 锁定 | 锁定后，只有创建者可以编辑或删除 |
+| 过期 | 可选的自动删除日期和时间 |
+| 地理围栏 | 可选的进入/离开提醒区域——请参阅[航点地理围栏](#waypoint-geofences) |
 
-- the terrain in relief, with any of the 2D map's raster base maps draped over it, satellite first, or in elevation colors when you pick **Elevation**
-- elevation contours when you turn on **Contours**, in meters or feet by your [units setting](units-and-locale)
-- buildings, where a downloaded offline region reaches zoom 13 or closer
-- nodes as chips like the 2D map's, with routers and other infrastructure nodes standing as towers
-- comets that fly along the links from each node your node hears, colored by signal quality, and along both directions of the last traceroute that had a route
+### 航点过期
 
-The table's control panel holds the base map and **Elevation** chips, **Contours**, **Buildings** and a **Zoom** slider, plus the credits for what is on the table. **Buildings** appears only when a downloaded region has them. The terrain downloads as the table builds, so it needs a network connection; if that fails the app says the terrain could not be loaded. With no positioned nodes there is no area to show. Where no terrain data exists, the ground is drawn flat.
+除非您在航点编辑器中开启**过期**，否则航点会一直保留，直到被删除。该开关默认将过期时间设为八小时后；您可以使用**日期**和**时间**选择器进行更改。到达该时间后，航点会被移除，适合集合点、危险区域或会合地点等临时标记。
 
-## Waypoints
+过期的航点会自动从地图中隐藏，以免使画面杂乱。过期倒计时基于您选择的绝对时间，而不是从航点创建或接收时开始计算的时长。
 
-Waypoints are shared points of interest, visible to everyone on your mesh.
+### 航点地理围栏
 
-### Creating a Waypoint
+任何航点都可以定义一个**地理围栏**——即提醒区域——这样当某个节点进入或离开该区域时，您或其他人会收到通知：
 
-Your node must be connected — the map ignores a touch & hold while it is not, because saving a waypoint means broadcasting it.
+1. 从预设标签中设置**地理围栏半径**（或选择**关闭**以停用），或点击**在地图上设置区域**，改为绘制自定义的矩形区域。
+2. 设置区域后，开启**进入时通知**和/或**离开时通知**。
+3. 可选择开启**仅收藏**，将提醒限制为您收藏的节点。
 
-1. Touch & hold the map at the desired location.
-2. Enter a name and optional description.
-3. Choose an icon/emoji for the waypoint.
-4. Tap **Send** to share with the mesh.
+由于航点（及其地理围栏）会广播给整个 mesh 网络，默认只有**创建者**会收到提醒。若他人与您共享了带地理围栏的航点，其详情视图会提供**通知我跨越边界**选项，以便您也能收到该航点的进入/离开提醒。
 
-Waypoints always broadcast to the whole mesh on the primary channel. Unlike a message, a waypoint cannot be addressed to one channel or sent as a direct message.
+### 管理航点
 
-### Waypoint Properties
-
-| Property   | 说明                                                                             |
-| ---------- | ------------------------------------------------------------------------------ |
-| 名称         | Short identifier (max 29 characters)                        |
-| 说明         | Optional longer description                                                    |
-| 图标         | Visual marker emoji on the map                                                 |
-| 锁定         | If locked, only the creator can edit or delete                                 |
-| Expiration | Optional auto-remove date and time                                             |
-| 地图围栏       | Optional enter/exit alert area — see [Waypoint Geofences](#waypoint-geofences) |
-
-### Waypoint Expiration
-
-A waypoint stays until it is deleted unless you turn on **Expires** in the waypoint editor. The switch starts the expiry eight hours out; change it with the **Date** and **Time** pickers. Once that time passes, the waypoint is removed, which suits temporary markers such as rally points, hazards, or meeting locations.
-
-Expired waypoints are automatically hidden from the map so they don't clutter the display. The expiration countdown is based on the absolute time you picked, not a duration from when the waypoint was created or received.
-
-### Waypoint Geofences
-
-Any waypoint can also define a **geofence** — an alert area — so you or others get notified when a node enters or leaves it:
-
-1. Set a **geofence radius** from the preset chips (or **Off** to disable), or tap **Set area on map** to draw a custom rectangular area instead.
-2. Once a region is set, toggle **Notify on enter** and/or **Notify on exit**.
-3. Optionally enable **Favorites only** to limit alerts to your favorited nodes.
-
-Since waypoints (and their geofences) are broadcast to the whole mesh, only the **creator** is alerted by default. If someone else shares a geofenced waypoint with you, its detail view offers a **Notify me of crossings** opt-in so you can also receive enter/exit alerts for it.
-
-### Managing Waypoints
-
-- Tap a waypoint to see its name, description, and geofence radius. On **Google Play** builds the first tap opens the marker's info bubble — tap the bubble to open the waypoint itself
-- **Locked waypoints** can only be changed on the mesh by the node that locked them
-- Unlocked waypoints can be edited by any mesh member while connected to a node — saving re-broadcasts the waypoint
-- Confirming a delete removes your own copy. To remove it from everyone else's map too, select **Delete for everyone** in the delete dialog; that box appears only for a waypoint you may change (unlocked, or locked by you) and only while you are connected
+- 点击航点可查看其名称、说明和地理围栏半径。在 **Google Play** 版本中，首次点击会打开标记的信息气泡——点击气泡即可打开航点本身
+- **已锁定的航点**只能由锁定它的节点在 mesh 网络上更改
+- 未锁定的航点在连接到节点时，可由 mesh 网络中的任何成员编辑——保存后会重新广播该航点
+- 确认删除只会移除您自己的副本。若要同时从其他人的地图中删除，请在删除对话框中选择**为所有人删除**；该复选框仅在您可以更改的航点（未锁定，或由您锁定）上出现，且仅在您已连接时出现
 
 ## 地图图层
 
-Tap the layers icon on the map to open **Manage Map Layers**. It imports your own overlays in `.kml`, `.kmz`, or GeoJSON format, including KMZ ground overlays (georeferenced images, such as exported topo or aerial tiles), which drape at their stated bounds. Add one by picking a file with **Add Layer**, opening a file with MT_SW, or sharing it into the app from another app. A file opened or shared this way is refused if it is over 50 MB (10 MB for GeoJSON). **Add Network Layer** instead takes a name and an `https://` URL pointing at a KML or GeoJSON file (`http://` also works on Desktop, but on Android only for `localhost`); that layer then carries its own refresh button in the sheet. The sheet scrolls as one page, so the layer list stays reachable under a long list of downloaded regions. On **Google Play** builds the toolbar's refresh button re-fetches every visible network layer at once.
+点击地图上的图层图标，打开**管理地图图层**。它可以导入您自己的 `.kml`、`.kmz` 或 GeoJSON 格式的叠加层，包括 KMZ 地面叠加层（带地理坐标的图像，例如导出的地形图或航拍瓦片），这些图像会按其标明的边界铺设。添加方式：使用**添加图层**选择文件，用 MT_SW 打开文件，或从其他应用中将文件分享到本应用。以此方式打开或分享的文件，若超过 50 MB（GeoJSON 为 10 MB）将被拒绝。**添加网络图层**则需要输入名称和指向 KML 或 GeoJSON 文件的 `https://` 网址（桌面版也支持 `http://`，但在 Android 上仅对 `localhost` 有效）；该图层随后会在面板中拥有自己的刷新按钮。面板作为一个整体滚动，因此在已下载的大量区域列表之下，图层列表依然可以访问。在 **Google Play** 版本中，工具栏的刷新按钮会一次性重新获取所有可见的网络图层。
 
-A layer's size is capped to protect memory: a GeoJSON layer over 10 MB and a KML or KMZ over 50 MB are refused at import and not drawn, and a `.json` file that isn't GeoJSON is refused. On **Google Play** builds, a layer with more detail than the map has room to draw is left undrawn, and a message names the layer.
+为保护内存，图层大小有上限：GeoJSON 图层超过 10 MB、KML 或 KMZ 图层超过 50 MB，导入时会被拒绝且不会绘制；不是 GeoJSON 的 `.json` 文件也会被拒绝。在 **Google Play** 版本中，若图层的细节超出地图可绘制的范围，该图层将不予绘制，并会显示一条提示，指出是哪个图层。
 
-Imported layers are listed with a toggle to show/hide each one and an option to remove it. Each layer — imported or built-in overlay — carries its own opacity slider while it is switched on, so an overlay can be faded back rather than only switched off. This works on the Google Play build, the FOSS build, and **Desktop**, which shares the same layer store and file picker.
+导入的图层会列出，每个图层都有一个用于显示或隐藏的开关，以及移除选项。每个图层（无论是导入的还是内置的叠加层）在开启时都带有自己的不透明度滑块，因此叠加层可以淡化显示，而不只是关闭。这在 Google Play 版、FOSS 版以及**桌面版**上均可使用；桌面版与之共用相同的图层存储和文件选择器。
 
-### Site Planner
+### 站点规划器
 
-**Site Planner** estimates RF coverage for a transmitter and draws it on the map as a color-coded overlay. Open it from the Site Planner button in the map toolbar, or from a node's detail page with **Estimate coverage** (shown only for nodes with a known position). The form has four sections:
+**站点规划器**会估算某个发射机的无线电覆盖范围，并将其以颜色编码的叠加层形式绘制在地图上。可从地图工具栏中的站点规划器按钮打开，也可以从节点详情页点击**估算覆盖范围**打开（仅对位置已知的节点显示）。表单分为四个部分：
 
-- **Site / Transmitter**: name, latitude and longitude, **TX power (W)**, **Frequency (MHz)**, **Antenna height (m)**, and **Antenna gain (dBi)**. Chips such as **Use current node location** and **Use map center** fill in the coordinates.
-- **Receiver**: **Receiver sensitivity (dBm)** and **Receiver height (m)**.
-- **Simulation Options**: **Max range (km)**, from 1 to 150.
-- **Display**: **Color palette**.
+- **站点 / 发射机**：名称、纬度和经度、**发射功率 (W)**、**频率 (MHz)**、**天线高度 (m)** 以及**天线增益 (dBi)**。**使用当前节点位置**和**使用地图中心**等标签可自动填入坐标。
+- **接收机**：**接收灵敏度 (dBm)** 和**接收机高度 (m)**。
+- **模拟选项**：**最大范围 (km)**，可设置为 1 至 150。
+- **显示**：**调色板**。
 
-Tap **Estimate coverage** to run it. The app computes the estimate itself, using the ITU-R P.1812 propagation model over Mapterhorn terrain, on Google Play, FOSS, Desktop, and the web app alike. The terrain downloads the first time an area is estimated, so that step needs a network connection; if it fails, the form comes back with a note to check your connection. The finished estimate is added under **Manage Map Layers** as a coverage estimate layer, and the map moves to it.
+点击**估算覆盖范围**即可运行。应用自行计算估算结果，使用 Mapterhorn 地形数据上的 ITU-R P.1812 传播模型，在 Google Play 版、FOSS 版、桌面版和网页版中均相同。地形会在首次估算某个区域时下载，因此该步骤需要网络连接；若下载失败，表单会返回并提示您检查网络连接。估算完成后，结果会作为覆盖估算图层添加到**管理地图图层**中，地图随即跳转到该结果。
 
-### Signal Survey
+### 信号测量
 
-Site Planner predicts coverage; **Signal survey** measures it. Turn on **Record** at the bottom of the layers sheet, then walk or drive with your radio. Each packet the radio hears over LoRa is logged with its signal strength (RSSI and SNR) and your phone's location at that moment. The survey only listens: it sends nothing onto the mesh.
+站点规划器用于预测覆盖范围；**信号测量**则用于实际测量。在图层面板底部开启**记录**，然后携带您的设备步行或驾车。设备通过 LoRa 每收到一个数据包，都会记录其信号强度（RSSI 和 SNR）以及当时手机的位置。测量只负责监听：它不会向 mesh 网络发送任何内容。
 
-![Signal survey controls recording a session, with the color legend, the heatmap switch, and two sessions listed](../../assets/screenshots/map_signal_survey.png)
+![信号测量控件记录一次会话，显示颜色图例、热力图开关以及两个会话列表](../../assets/screenshots/map_signal_survey.png)
 
-Each time you turn **Record** on starts a new session, and turning it off ends it. The session draws on the map as it records: colored squares along your route, each standing for the clearest reading taken inside it. Squares are about 50 m across at street level and grow as you zoom out, so a survey stays visible at city scale.
+每次开启**记录**都会开始一个新会话，关闭则结束该会话。会话在记录时即在地图上绘制：沿您的路线显示彩色方块，每个方块代表其内部读数中最清晰的一个。在街道级别，方块约为 50 米宽，缩小地图时会变大，因此测量结果在城市尺度上依然可见。
 
-- **Colors** rate the square's best SNR against the modem preset the session was recorded on, the same rating the signal meter uses: green is good, yellow fair, orange bad, and red too weak to rely on. See [How the Signal Meter Works](signal-meter).
-- **Tap a square** for its SNR and RSSI, how many readings it holds, how many nodes were heard there, and when the last one arrived. Lines run from the square to each node heard there directly, in the color of that node's signal, so you can see which node covers which street. A line ends where the node reports its position, at the precision it shares; a node that shares no position gets no line.
-- **Show as heatmap** swaps the squares for a smooth glow in the same colors. Each color glows where the route passed through squares of that rating, so a spot you stood at for a while glows no brighter than one you drove past. Squares cannot be tapped while the heatmap shows.
-- **In the [AR mesh view](#ar-mesh-view)** the visible sessions are painted on the ground around you.
-- **Sessions** are listed under the switch, newest first. The eye shows or hides a session on the map, the download button exports its readings as CSV to a file you choose, and the trash deletes it.
+- **颜色**依据该会话记录时所用调制解调器预设，对方块内的最佳 SNR 进行评级，与信号仪使用的评级相同：绿色为良好，黄色为一般，橙色为较差，红色为过弱、不可依赖。请参阅[信号仪的工作原理](signal-meter)。
+- **点击方块**可查看其 SNR 和 RSSI、其中包含的读数数量、在该处直接收到了多少个节点的信号，以及最后一次接收的时间。线条从方块连接到在此处直接收到信号的每个节点，颜色与该节点的信号颜色相同，因此您可以看出哪个节点覆盖哪条街道。线条终止于节点报告其位置的位置，精度与其共享的精度相同；不共享位置的节点则不会有线条。
+- **显示为热力图**会用相同颜色的平滑光晕替代方块。每种颜色的光晕出现在路线经过该评级方块的地方，因此您长时间停留的地点，并不会比您只是驶过的地点更亮。热力图显示时，方块无法被点击。
+- **在 [AR mesh 视图](#ar-mesh-view)中**，可见的会话会绘制在您周围的地面上。
+- **会话**列在开关下方，最新的排在最前。眼睛图标可在地图上显示或隐藏某个会话，下载按钮可将其读数导出为 CSV 文件（保存到您选择的位置），垃圾桶图标则将其删除。
 
-Recording is off until you turn it on, and stays on until you turn it off or the app shuts down, so it keeps using location while the app runs in the background. Readings are kept per radio. They stay on your device unless you export them, and they are included in a database backup. A reading is placed where the radio is: by the radio's own GPS while its last fix is under 15 seconds old, otherwise by your phone's fix if that is under 15 seconds old and accurate to 50 m, or reports no accuracy at all. A radio with a fixed position, or a GPS reporting it is standing still, is placed at that position. For a radio connected over the network the phone's location is used only while the radio reports no position of its own, since the radio may be somewhere else. With neither, nothing is logged; the line under **Record** says what is missing, with a button to grant access or open location settings. Recording is also paused while no radio is connected and for the first 15 seconds after connecting. Signal survey is on Android only.
+记录在您开启之前处于关闭状态，并会保持开启，直到您将其关闭或应用退出，因此应用在后台运行时仍会使用位置。读数按设备分别保存。除非您导出，否则它们只保存在您的设备上，并会包含在数据库备份中。读数的位置取决于设备所在的位置：若设备自身 GPS 的最近一次定位不足 15 秒，则使用设备 GPS；否则若手机的定位不足 15 秒且精度在 50 米以内，或未报告精度，则使用手机的定位。若设备位置固定，或 GPS 报告其处于静止状态，则使用该固定位置。对于通过网络连接的设备，仅当设备自身未报告位置时才使用手机的位置，因为设备可能位于别处。两者都没有时，则不会记录任何内容；**记录**下方的一行文字会说明缺少什么，并附有授权或打开位置设置的按钮。在没有连接设备时，以及连接后的前 15 秒内，记录也会暂停。信号测量可在 Android、iPhone/iPad 和桌面端使用。计算机本身没有位置信息，因此仅使用已连接设备的 GPS 位置；在设备报告位置之前，**记录**下方的文字会提示正在等待。
 
-## Position Sharing
+## 位置共享
 
-### Enabling Position Sharing
+### 开启位置共享
 
-Your node shares its GPS position based on:
+您的节点根据以下方式共享其 GPS 位置：
+- **广播间隔** — 按固定的时间间隔共享位置
+- **智能位置** — 仅在您移动到足够远的距离后才共享；**最小间隔**设置两次广播之间的最短间隔，**最小距离**设置您必须移动的距离
+- **固定位置** — 发布您手动输入的纬度、经度和海拔，而不是 GPS 读数
+- **GPS 模式** — **启用**、**禁用**或**此硬件上不存在**；仅当**固定位置**关闭时才提供
 
-- **Broadcast Interval** — share the position on a fixed timer
-- **Smart Position** — share only once you have moved far enough; **Minimum Interval** sets the shortest gap between broadcasts and **Minimum Distance** how far you must move
-- **Fixed Position** — publish a latitude, longitude, and altitude you enter by hand instead of the GPS reading
-- **GPS Mode** — **Enabled**, **Disabled**, or **Not Present** on this hardware; offered only while **Fixed Position** is off
+在**设置 → 设备配置 → 位置**中配置位置行为，保存后节点会重启。未连接时，此界面以只读方式打开，并提示您先连接才能进行更改。有关完整的字段列表，请参阅[设置 — 设备与用户](settings-radio-user)。
 
-Configure position behavior in **Settings → Device configuration → Position**, and saving it reboots the node. Without a connection the screen opens read-only, with a prompt to connect before changing anything. For the full field list, see [Settings — Radio & User](settings-radio-user).
+### 隐私注意事项
 
-### Privacy Considerations
+> 🔒 **隐私：** 位置数据会广播给您频道上的所有节点。如果您不希望共享位置，请将**GPS 模式**设为**禁用**，或在其他地方使用**固定位置**。若想在不精确定位自己的情况下继续共享位置，请在**设置 → 频道**中编辑频道，关闭**精确位置**，并设置其下方的滑块——此时频道会发布一个近似区域，以 ± 距离的形式显示，而不是精确的点。未经安全加密的频道（单字节密钥、默认密钥，或主频道或以这些为主频道的次要频道没有密钥）无法承载精确位置：该开关会被禁用，并显示"在未安全加密的频道上不可用"，滑块则停在 15 位。
 
-> 🔒 **Privacy:** Position data is broadcast to all nodes on your channel. If you don't want your location shared, set **GPS Mode** to **Disabled**, or use a **Fixed Position** somewhere else. To keep sharing a position without pinpointing yourself, edit the channel in **Settings → Channels**, turn **Precise location** off, and set the slider beneath it — the channel then publishes an approximate area, shown as ± a distance, instead of an exact point. A channel that is not securely encrypted (a one-byte key, the default key, or no key on the primary channel or on a secondary whose primary is one of these) cannot carry precise location: the switch is disabled with "Not available on a channel that is not securely encrypted", and the slider stops at 15 bits.
+## 地图来源
 
-## Map Sources
+每个版本都可以从地图工具栏中选择底图。**Google Play** 版本默认使用 Google 自身的地图类型；
+**FOSS** 版和**桌面**版则默认使用 MapLibre 的矢量样式。
+在底图选择器的下方，三个版本都提供相同的栅格底图：
 
-Every build offers a base map picker from the map toolbar. **Google Play** builds open on Google's own
-map types; **FOSS** and **Desktop** builds open on MapLibre's vector styles. Further down the base map
-picker, all three offer the same raster base maps:
+| 底图 | 说明 |
+| --- | --- |
+| 普通 / 卫星 / 地形 / 混合 | 仅限 Google Play——Google 自身的地图类型 |
+| Liberty | FOSS 版和桌面版的默认选项。矢量街道地图 |
+| Positron | 仅限 FOSS 版和桌面版。低对比度矢量地图；使节点标记在其上清晰可辨 |
+| Dark | 仅限 FOSS 版和桌面版。适合深色主题的矢量地图 |
+| OpenStreetMap | 经典栅格街道瓦片 |
+| OpenTopoMap | 栅格地形图 |
+| USGS Topo / USGS Imagery | 仅覆盖美国 |
+| Esri Topo / Esri Imagery | 地形图与卫星影像 |
 
-| Base map                              | 注                                                                                                  |
-| ------------------------------------- | -------------------------------------------------------------------------------------------------- |
-| Normal / Satellite / Terrain / Hybrid | Google Play only — Google's own map types                                                          |
-| Liberty                               | Default on FOSS and Desktop. Vector street map                                     |
-| Positron                              | FOSS and Desktop only. Low-contrast vector map; keeps node markers legible over it |
-| 深色                                    | FOSS and Desktop only. Vector map suited to dark themes                            |
-| OpenStreetMap                         | Classic raster street tiles                                                                        |
-| OpenTopoMap                           | Raster topographic                                                                                 |
-| USGS Topo / USGS Imagery              | US coverage only                                                                                   |
-| Esri Topo / Esri Imagery              | Topographic and satellite imagery                                                                  |
+在任何底图之上，都可以在图层面板中开关叠加层：
 
-Overlays can be toggled on top of any base map, from the layers sheet:
+- **天气雷达** — NOAA NEXRAD 反射率（覆盖美国）
+- **山体阴影** — 来自在线瓦片源的地形起伏，仅限 **FOSS** 版和**桌面**版；
+  Google Play 版则从已下载的离线地形中绘制山体阴影。有助于理解链路为何失败，
+  因为 LoRa 的范围受地形限制
 
-- **Weather radar** — NOAA NEXRAD reflectivity (US coverage)
-- **Hillshade** — terrain relief from an online tile source, on **FOSS** and **Desktop** only; Google
-  Play draws hillshade from downloaded offline terrain instead. Useful for understanding why a link
-  fails, since LoRa range is limited by terrain
+### 添加您自己的瓦片源
 
-### Adding your own tile source
-
-Any XYZ tile endpoint can be added as a base map, on every flavor and on desktop. Open **Manage Custom
-Tile Sources** at the foot of the base map picker and paste a URL template using `{z}`, `{x}` and `{y}`
-— plus `{s}` if the provider uses rotating subdomains. A national mapping service, for example:
+任何 XYZ 瓦片端点都可以作为底图添加，适用于所有版本以及桌面端。
+在底图选择器底部打开**管理自定义瓦片源**，粘贴使用 `{z}`、
+`{x}` 和 `{y}` 的网址模板——若服务商使用轮换子域名，还需加上 `{s}`。例如某国家的地图服务：
 
 ```text
 https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.pixelkarte-farbe/default/current/3857/{z}/{x}/{y}.jpeg
 ```
 
-On **Android** the template must use `https://`; plain `http://` works only for `localhost`.
+在 **Android** 上，模板必须使用 `https://`；普通的 `http://` 仅对 `localhost` 有效。
 
-Tiles are cached on disk, so panning does not re-download what you were just looking at.
+瓦片会缓存到磁盘，因此平移时不会重新下载您刚刚看过的内容。
 
-On **Android**, the same screen also imports a local `.mbtiles` archive for fully offline use.
+在 **Android** 上，同一界面还可以导入本地 `.mbtiles` 归档，以实现完全离线使用。
 
-On **FOSS** builds, select a vector base map first — Liberty, Positron, or Dark — since a download is defined
-against a vector style and **Start Download** stays disabled over a raster one. Frame the area you want on
-screen, then tap **Start Download** in the layers sheet's **Cache Manager** section: that creates a paused pack
-covering the current zoom plus two levels deeper. Press play on the pack's row to download it. While the offline
-database opens, the section shows a progress bar. If it cannot be opened, the section reads **Offline maps are
-unavailable on this device** and **Start Download** stays disabled. If the area cannot be saved, the section
-reads **Couldn't save this area for offline use**.
+在 **FOSS** 版上，请先选择一个矢量底图——Liberty、
+Positron 或 Dark——因为下载是基于矢量样式定义的，因此在栅格底图上**开始下载**保持禁用。
+将您需要的区域调整到屏幕中，然后点击图层面板**缓存管理器**部分中的**开始下载**：
+这会创建一个已暂停的数据包，覆盖当前缩放级别及其下两级。点击该数据包所在行的播放按钮即可开始下载。
+离线数据库打开期间，该部分会显示进度条。若无法打开，
+该部分会显示**此设备无法使用离线地图**，且**开始下载**保持禁用。若区域无法保存，
+该部分会显示**无法保存此区域以供离线使用**。
 
-On **Google Play**, the layers sheet's **Offline Manager** section downloads its own offline regions instead
-— water, roads and administrative boundaries extracted from the public Protomaps basemap dataset, drawn
-directly as map shapes rather than raster tiles. Frame the area you want, tap **Start Download**, and once
-it finishes turn on **Show on map** to draw it. The switch is off by default, so a download never covers up the
-live map unasked. With no network it also names the places and bodies of water in view. **Desktop** has no offline base map downloads, though the offline terrain described next
-does work there.
+在 **Google Play** 版上，
+图层面板的**离线管理器**部分会改为下载其自己的离线区域——从公开的 Protomaps 底图数据集中提取的水域、
+道路和行政边界，直接作为地图形状绘制，而非栅格瓦片。将您需要的区域调整到屏幕中，
+点击**开始下载**，完成后开启**在地图上显示**即可绘制该区域。该开关默认关闭，
+因此下载不会在您未要求时遮住实时地图。没有网络时，它还会标注视野内的地点和水体名称。**桌面版**没有离线底图下载功能，
+但下文所述的离线地形在桌面版上可以使用。
 
-### Offline terrain
+### 离线地形
 
-Hillshade and elevation contours can be downloaded for offline use as well, so a downloaded area still
-shows why a link fails when there is no network. The terrain data comes from Mapterhorn and is credited on
-the map. On **Google Play**, each downloaded region in the **Offline Manager** list has a **Download Terrain**
-button. Terrain attaches to that region and shares its storage limit, and an area too large for terrain asks
-you to zoom in or pick a smaller region. Once the terrain is downloaded, the button gives way to **Hillshade**
-and **Contours** switches, both off until you turn them on. Hillshade draws at full strength to one zoom level past
-the deepest terrain downloaded for that spot, fades to half strength at two levels past and is gone at three; contours keep drawing.
-On **Google Play**, turning on **Hillshade** also offers **Shade Valleys**, off by default, which darkens valleys and
-gorges by how little sky they see, whichever way they face the light. On **FOSS** and **Desktop** builds, the layers sheet
-has an **Offline Terrain** section of its own: frame the area, tap **Start Download**, and the hillshade and
-contours draw automatically from then on, whenever the downloaded area is in view.
+山体阴影和等高线也可以下载用于离线使用，因此在没有网络时，已下载的区域依然能显示链路失败的原因。
+地形数据来自 Mapterhorn，并在地图上注明出处。
+在 **Google Play** 版上，**离线管理器**列表中每个已下载的区域都有一个**下载地形**按钮。
+地形与该区域绑定，并共享其存储限制；若区域过大，无法下载地形，
+则会提示您放大或选择更小的区域。地形下载完成后，该按钮会变为**山体阴影**和**等高线**开关，
+两者默认关闭，需您手动开启。山体阴影在超出该位置已下载的最深地形一级缩放的范围内以全强度绘制，
+在超出两级时减至半强度，超出三级则消失；等高线则持续绘制。在 **Google Play** 版上，
+开启**山体阴影**后还会提供**突显山谷**选项（默认关闭），
+它会根据山谷和峡谷能看到的天空多少将其变暗，无论其朝向哪个方向都适用。在 **FOSS** 版和**桌面**版上，
+图层面板有自己的**离线地形**部分：框选区域，点击**开始下载**，
+此后只要已下载的区域在视野内，山体阴影和等高线就会自动绘制。
 
-On **Google Play**, the **Offline Manager** section also has **Download Terrain Automatically**, on by default. Once you have opened the 3D map or the terrain table on a phone, it keeps terrain for your mesh's area, listed as **3D map area**, and grows it while the app is open. It downloads over mobile data too, so turn it off on a metered plan.
+### 离线使用
 
-### Going offline
+当设备没有网络连接时，地图上方会出现一个提示框，显示**离线——正在显示缓存的地图数据**。
+在 **Google Play** 版上，若您导入了本地 `.mbtiles` 归档，
+网络一断开，地图便会立即自动切换到该归档，无需记住任何开关；重新连接后会切换回来，
+前提是期间您没有自行选择其他底图。在 **FOSS** 版上，已下载的离线区域会自行继续渲染；
+该提示框在此仅供参考。**桌面版**会下载离线地形，但不下载底图包，
+因此该提示框在此同样仅供参考。
 
-A pill reading **Offline — showing cached map data** appears over the map whenever the device has no network connection. On **Google Play**
-builds, if you've imported a local `.mbtiles` archive, the map switches to it automatically the moment the
-network drops — no toggle to remember — and switches back once you're reconnected, as long as you haven't
-picked a different base map yourself in between. On **FOSS** builds, a downloaded offline area keeps rendering on
-its own; the pill is purely informational there. **Desktop** downloads offline terrain but no base-map
-packs, so the pill is informational there too.
+## 相关主题
 
-## Related Topics
+- [节点](nodes) — 查看并筛选您的节点列表
+- [节点指标](node-metrics) — 单个节点的信号质量和位置历史
+- [本地 mesh 发现](discovery) — 路由追踪和邻居信息，用于了解 mesh 网络的拓扑结构
+- [单位与区域设置](units-and-locale) — 距离和坐标的显示格式
 
-- [Nodes](nodes) — view and filter your node list
-- [Node Metrics](node-metrics) — signal quality and position history for individual nodes
-- [Local Mesh Discovery](discovery) — traceroute and neighbor info for understanding mesh topology
-- [Units & Locale](units-and-locale) — distance and coordinate display formats
+## 传播图层
+
+地图图层设置中有一个**传播（天气预报）**部分：一个彩色图层显示天气在哪些区域扩展了您的无线电频段的覆盖范围。它提供多种类型选择、透明度滑块、小时滑块（24 小时预报）以及自动刷新。说明：[MT_SW 功能](mt-sw-features)。数据来源：Open-Meteo.com（CC BY 4.0）。预报按**区域**下载：您可以添加多个区域（最多 8 个），区域可大可小、精细程度可选（**为此视图添加区域**，可选择精细程度：普通、精细、非常精细）。区域之间可以重叠；重叠处会绘制网格更细的那个区域在上层。每个区域都可以命名（添加时有名称输入框；未命名的区域显示为"区域 1、2……"），若有多个区域，其轮廓会一并绘制在地图上。每个区域都可以用其垃圾桶按钮单独删除，**全部更新**则会一次性下载所有区域，每个区域均在其各自的边界内进行。区域保存在设备上；当最旧的预报已有数小时时，自动刷新会将所有区域一起更新。

@@ -1,294 +1,270 @@
 ---
-title: Settings — Radio & User
-parent: User Guide
+title: 设置 — 设备与用户
+parent: 使用文档
 nav_order: 7
 last_updated: 2026-12-18
 description: Configure your node hardware, LoRa presets, user profile, position sharing, power management, and security.
 aliases:
-  - 设置
+  - settings
   - radio-config
   - user-config
   - lora
 ---
 
-# Settings — Radio & User
+# 设置 — 设备与用户
 
-Configure your node's user identity, region and LoRa parameters, position and power behavior, network and Bluetooth connectivity, and security settings.
+配置您的节点的用户身份、地区和 LoRa 参数、位置与电源行为、网络和蓝牙连接以及安全设置。
 
-## How these screens work
+## 这些屏幕如何工作
 
-Everything here is on the **Settings** screen. **User**, **LoRa**, **Channels** and **Security** are
-listed there directly, under **Configuration**. **Device**, **Position**, **Power**, **Network**,
-**Display** and **Bluetooth** are one level down, under **Settings → Device configuration**.
-**Network** appears only on nodes with Wi-Fi or Ethernet, and **Bluetooth** only on nodes with Bluetooth.
+所有内容都在 **设置** 屏幕上。**用户**、**LoRa**、**频道** 和 **安全** 在 **配置** 下直接列在该屏幕上。**设备**、**位置**、**电源**、**网络**、**显示** 和 **蓝牙** 则位于下一级，在 **设置 → 设备配置** 下。**网络** 仅出现在具有 Wi-Fi 或以太网的节点上，**蓝牙** 仅出现在具有蓝牙的节点上。
 
-The **Search settings** field at the top of the **Settings** screen finds a setting by its name, its
-description, or a related term such as _ttl_ for **Hop Limit**. Choosing a result opens the screen
-that holds the setting, scrolls to it, and highlights it for a moment. While you administer a
-remote node, the results leave out this phone's own app settings.
+**设置搜索** 字段位于 **设置** 屏幕顶部，可按名称、说明或相关词查找设置，例如用 *ttl* 查找 **跳数上限**。选择一个结果会打开包含该设置的屏幕，滚动到该设置并短暂高亮显示。管理远程节点时，搜索结果不包括此手机自身的应用设置。
 
-With no node connected, the screens still open and show the settings last read from your own node,
-under the line _Connect to a radio to change these settings._ The controls stay disabled until a
-node connects.
+若未连接任何节点，屏幕仍会打开，并显示您自己的节点上次读取的设置，其下方有一行字 *连接设备以更改这些设置。* 在节点连接之前，控件保持禁用。
 
-Settings use standard preference controls — dropdowns, toggles, and sliders:
+设置使用标准的偏好控件 — 下拉菜单、开关和滑块：
 
-| Control  | Screenshot                                                                                                  |
-| -------- | ----------------------------------------------------------------------------------------------------------- |
-| Dropdown | ![A dropdown setting, expanded to show its list of options](../../assets/screenshots/settings_dropdown.png) |
-| Toggle   | ![A toggle setting in the on position](../../assets/screenshots/settings_switch.png)                        |
-| Slider   | ![A slider setting with its current numeric value shown](../../assets/screenshots/settings_slider.png)      |
+| 控件 | 截图 |
+|---------|------------|
+| 下拉菜单 | ![展开显示其选项列表的下拉设置](../../assets/screenshots/settings_dropdown.png) |
+| 开关 | ![处于开启位置的开关设置](../../assets/screenshots/settings_switch.png) |
+| 滑块 | ![显示当前数值的滑块设置](../../assets/screenshots/settings_slider.png) |
 
 ## 用户设置
 
-### User Profile
+### 用户资料
 
-On **Settings → User**. The screen also shows the read-only **Node ID** and **Hardware model**.
+位于 **设置 → 用户**。该屏幕还会显示只读的 **节点 ID** 和 **硬件型号**。
 
-| Setting      | 说明                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              | 默认                  |
-| ------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------- |
-| 业余无线电模式（Ham） | Turn on if you hold an amateur radio license. Turning it on is staged behind a confirmation dialog, because licensed mode removes the channel encryption keys and sends all traffic as plaintext. On firmware that signs packets, the summary adds that a signed NodeInfo ties your call sign to your node key without proving you hold the license, and that signing detects changes but does not make traffic private or stop replay. On your own node it then relabels **Long Name** as **Call sign** (up to 7 characters) and adds a separate, optional **Long Name** that is appended to the call sign. Over remote admin the field stays **Long Name** | 关闭                  |
-| 长名称          | The name your node broadcasts. Up to 24 bytes on firmware 2.8 or newer, and 39 on older firmware. To rename another node only on this device, see [Display names](nodes#display-names)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          | Set by the firmware |
-| 短名称          | Up to four characters                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           | Set by the firmware |
-| 状态消息         | A short, public free-text status other nodes display alongside your node, up to 80 bytes, cleared with the **✕** in the field. The node broadcasts it to the mesh when you change it and again every 12 hours. Needs firmware 2.7.20 or newer, and is absent otherwise                                                                                                                                                                                                                                                                                                                                                                                                          | 空                   |
-| 无法发送消息       | Marks the node as unmonitored or infrastructure, one nobody should try to message. This app shows it with an icon in the node list. Firmware 2.6.9 or newer is needed to change it                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              | 关闭                  |
+| 设置 | 说明 | 默认值 |
+|---------|-------------|---------|
+| 业余无线电执照（业余无线电台） | 如果您持有业余无线电执照，请开启。开启此项需先经过确认对话框，因为执照模式会移除频道加密密钥，并以明文发送所有流量。在支持数据包签名的固件上，摘要会补充说明：已签名的节点信息会将您的呼号与您的节点密钥关联，但并不证明您持有执照；签名可以检测更改，但并不能使流量保密或防止重放。在您自己的节点上，它会将 **长名称** 改称为 **呼号**（最多 7 个字符），并添加一个单独的、可选的 **长名称**，附加在呼号之后。通过远程管理时，该字段仍为 **长名称** | 关闭 |
+| 长名称 | 您的节点广播的名称。在固件 2.8 或更新版本上最多 24 字节，在旧固件上为 39 字节。若只想在此设备上重命名其他节点，见[显示名称](nodes#display-names) | 由固件设置 |
+| 短名称 | 最多四个字符 | 由固件设置 |
+| 状态消息 | 简短的公开自由文本状态，其他节点会与您的节点一同显示，最多 80 字节，可用字段中的 **✕** 清除。您更改它时节点会将其广播到网状网络，之后每 12 小时再广播一次。需要固件 2.7.20 或更新版本，否则不显示 | 空 |
+| 不可发消息 | 将节点标记为无人监控或基础设施节点，即不应有人尝试向其发消息。本应用会在节点列表中以图标显示它。更改此项需要固件 2.6.9 或更新版本 | 关闭 |
 
-### Applying changes
+### 应用更改
 
-The footer appears as soon as you change something. **Discard** throws the change away, and the other button writes it to the node: it reads **Save & restart** on the screens the firmware applies with a reboot — Position, Network, Bluetooth, Security, and most module screens — and **Save** everywhere else.
+您一更改内容，底部栏就会出现。**放弃** 会丢弃该更改，另一个按钮则将其写入节点：在固件需要重启才能应用的屏幕（位置、网络、蓝牙、安全以及大多数模块屏幕）上，它显示为 **保存并重启**；在其他所有屏幕上显示为 **保存**。
 
-The status message is saved with the same **Save**, but it never reboots the node — and, like the
-rest of this screen, it can be edited on a remote node you administer. For your own node there is a
-shortcut while it is connected: touch & hold your node in the [node list](nodes.md) and choose
-**Update status**. Older firmware and a disconnected node have no shortcut — the field itself is
-still the way in.
+状态消息使用同一个 **保存** 保存，但它从不重启节点 — 并且与本屏幕的其余部分一样，可以在您管理的远程节点上编辑。对于您自己的节点，连接时有一个快捷方式：在[节点列表](nodes.md)中长按您的节点并选择 **更新状态**。较旧的固件和未连接的节点没有此快捷方式 — 字段本身仍是进入的方式。
 
 ## 设备配置
 
-On **Settings → Device configuration → Device**. These settings set the node's role on the mesh and its local hardware behavior.
+位于 **设置 → 设备配置 → 设备**。这些设置决定节点在网状网络中的角色及其本地硬件行为。
 
-| Setting                   | 说明                                                                                                                                                                                                                                                                                                                                                                                                                                               | 默认                                   |
-| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------ |
-| Button GPIO / Buzzer GPIO | Advanced: which pins the user button and the PWM buzzer are wired to                                                                                                                                                                                                                                                                                                                                                             | 0 (board default) |
-| 设备角色                      | Node behavior: **Client**, **Client Mute**, **Client Hidden**, **Client Base**, **Router**, **Router Late**, **Tracker**, **Sensor**, **TAK**, **TAK Tracker**, or **Lost and Found**. The description of the selected role appears under the field. Choosing **Router** or **Router Late** opens a dialog where you confirm you have read the device-role guidance before **Accept** is enabled | 客户端                                  |
-| Disable LED Heartbeat     | Controls the blinking status LED. Despite the label, the switch is on while the LED blinks                                                                                                                                                                                                                                                                                                                                       | On (LED blinks)   |
-| 双击作为按钮                    | Treat a double tap on a supported accelerometer as a button press                                                                                                                                                                                                                                                                                                                                                                                | 关闭                                   |
-| 节点信息广播间隔                  | How often the node re-announces itself. A dropdown of fixed intervals: **Unset**, then 3 to 72 hours                                                                                                                                                                                                                                                                                                             | 3 hours                              |
-| 转播模式                      | Which packets the node relays: **All**, **All Skip Decoding**, **Local Only**, **Known Only**, **None**, or **Core Portnums Only**. The description of the selected mode appears under the field. **None** isn't allowed with the Router roles                                                                                                                                                   | 全部                                   |
-| 时区                        | POSIX time-zone string for dates on the node's screen and in its log. **Use this device's time zone** fills it from the phone or computer running the app, and the **✕** clears it                                                                                                                                                                                                                                               | 空                                    |
-| 快速按3下 向所有节点发送紧急广播         | Send a position on the primary channel when the user button is triple-clicked                                                                                                                                                                                                                                                                                                                                                                    | On                                   |
+| 设置 | 说明 | 默认值 |
+|---------|-------------|---------|
+| 按钮 GPIO / 蜂鸣器 GPIO | 高级：用户按钮和 PWM 蜂鸣器接在哪些引脚上 | 0（主板默认） |
+| 设备角色 | 节点行为：**客户端**、**静音客户端**、**隐藏客户端**、**客户端基站**、**路由器**、**延迟路由器**、**追踪器**、**传感器**、**TAK**、**TAK 追踪器** 或 **失物找回**。所选角色的说明显示在字段下方。选择 **路由器** 或 **延迟路由器** 会打开一个对话框，您需确认已阅读设备角色指南，之后 **接受** 才可用 | 客户端 |
+| 关闭 LED 心跳 | 控制闪烁的状态 LED。尽管标签如此，开关开启时 LED 会闪烁 | 开启（LED 闪烁） |
+| 双击作为按钮 | 将受支持加速度计上的双击视为一次按键 | 关闭 |
+| 节点信息广播间隔 | 节点重新宣告自身的频率。下拉菜单中为固定间隔：**未设置**，然后为 3 至 72 小时 | 3 小时 |
+| 转发模式 | 节点转发哪些数据包：**全部**、**全部（跳过解码）**、**仅本地**、**仅已知**、**无** 或 **仅核心端口号**。所选模式的说明显示在字段下方。路由器角色不允许使用 **无** | 全部 |
+| 时区 | 用于节点屏幕和日志中日期的 POSIX 时区字符串。**使用此设备的时区** 会从运行应用的手机或电脑填入，**✕** 则清除 | 空 |
+| 三击执行临时定位 | 用户按钮被三击时，在主频道上发送位置 | 开启 |
 
 ## LoRa 配置
 
-On **Settings → LoRa**. These settings decide where and how the node transmits. Region, preset and the manual modem settings are on the **Options** card. The rest are on **Advanced**.
+位于 **设置 → LoRa**。这些设置决定节点在何处以及如何发射。地区、预设和手动调制解调器设置位于 **选项** 卡片上，其余设置位于 **高级** 中。
 
-> ⚠️ **Important:** Operating without the correct region may violate local radio regulations. See the [region configuration guide](https://meshtastic.org/docs/getting-started/initial-config) on meshtastic.org for details.
+> ⚠️ **重要：** 使用不正确的地区可能违反当地无线电法规。详情见 meshtastic.org 上的[地区配置指南](https://meshtastic.org/docs/getting-started/initial-config)。
 
-| Setting                            | 说明                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           | 默认                                                                                                                                                 |
-| ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Bandwidth (kHz) | Manual mode only: the channel bandwidth in kHz, typed in directly. On the 2.4 GHz region the app offers a list of the bandwidths your node supports instead, headed by **Default (812.5 kHz)**. A stored value that isn't on that list shows as _Unsupported_ and blocks saving until you pick a supported one                                                                                                                                                                                            | From preset                                                                                                                                        |
-| 编码率                                | Manual mode only: 5 to 8, the denominator of 4/n. More redundancy costs airtime                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              | From preset                                                                                                                                        |
-| Coding Rate Override               | Preset mode only, firmware 2.7.18 or newer: raises the preset's coding rate for more error correction while keeping its bandwidth and spread factor. Only rates above the preset's own are offered, and a preset already at 4/8 has none. Nodes on the same preset still hear each other, but every packet takes longer on air and uses more of the duty cycle. Switching to a preset that already meets the override resets it to the preset default                                                        | Preset default                                                                                                                                     |
-| 频率覆盖                               | Overrides the computed operating frequency outright, in MHz. It doesn't offset the calculated value. While it is 0 the field shows the computed frequency with **Auto** beside it                                                                                                                                                                                                                                                                                                                                                                                            | 0 (use calculated)                                                                                                              |
-| 频率时隙                               | Which slot within the region's band to use. At 0 the region picks the slot, usually from the primary channel name, and the field shows that slot with **Auto** beside it                                                                                                                                                                                                                                                                                                                                                                                                                     | 0 (automatic)                                                                                                                   |
-| 节点数                                | How many times a message may be repeated before it stops being forwarded, 0 to 7                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             | 3                                                                                                                                                  |
-| 忽略 MQTT                            | Drop packets that arrived from MQTT rather than over the air. The firmware turns this on for you whenever you set a region that has a duty-cycle limit — the EU bands, Thailand, and Ukraine 433                                                                                                                                                                                                                                                                                                                                                                                             | Off, until you set a duty-cycle-limited region                                                                                                     |
-| 使用MQTT                             | Allow your packets to be forwarded to MQTT by gateways                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       | 关闭                                                                                                                                                 |
-| 覆盖占空比                              | Ignores the region's duty-cycle limit. Illegal in most regions; turn it on only where your license permits                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   | 关闭                                                                                                                                                 |
-| PA风扇已禁用                            | Turn off the power-amplifier fan. Shown only on hardware that has one                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        | 关闭                                                                                                                                                 |
-| 预设                                 | Speed and range tradeoff, listed by full name such as **Long Range - Fast**. See [Modem presets](#modem-presets)                                                                                                                                                                                                                                                                                                                                                                                                                                                                             | Long Fast. When a node on firmware 2.8 or newer is first set to the United States region, the app picks Long Turbo |
-| 区域                                 | Regulatory region for frequency bands. You must set this before transmitting. On firmware 2.8 or newer, the first region set also creates the node's identity key and gives it a new node number                                                                                                                                                                                                                                                                                                                                                             | Unset (must configure)                                                                                                          |
-| RX 增益                              | Extra receive gain on SX126x radios; costs a little current                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  | On                                                                                                                                                 |
-| 扩散因子                               | Manual mode only: 5 to 12. Higher spreads further but slower. On SX127x (RF95) radios the firmware doesn't accept 5 or 6 and uses 11 instead                                                                                                                                                                                                                                                                                                                                                                                              | From preset                                                                                                                                        |
-| 启用传输                               | Turning this off makes the node receive-only                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 | On                                                                                                                                                 |
-| 发送强度                               | In dBm. 0 uses the highest power legal for the region, which suits most nodes                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                | 0 (region max)                                                                                                                  |
-| Transparent Mode                   | Makes the node a raw LoRa modem for another program such as meshtasticd. The app asks you to confirm before turning it on, because messaging, positions, node updates and remote admin stop working from the app while it is on. You can change it only on the node you are connected to; a remote node that has it on shows it read-only, because remote admin does not reach a node in transparent mode. Firmware that does not support it ignores the setting, and the save says so. See [Transparent mode](connections#transparent-mode) | 关闭                                                                                                                                                 |
-| 使用预设                               | Turn it off to set **Spread Factor**, **Coding Rate** and **Bandwidth** by hand instead of taking them from the modem preset                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 | On                                                                                                                                                 |
+| 设置 | 说明 | 默认值 |
+|---------|-------------|---------|
+| 带宽（kHz） | 仅手动模式：以 kHz 为单位的频道带宽，直接输入。在 2.4 GHz 地区，应用会改为提供节点支持的带宽列表，首项为 **默认（812.5 kHz）**。若已存储的值不在该列表中，则显示为 *不支持*，并在您选择受支持的值之前阻止保存 | 来自预设 |
+| 编码率 | 仅手动模式：5 至 8，即 4/n 中的分母。更多的冗余会占用更多空中时间 | 来自预设 |
+| 编码率覆盖 | 仅预设模式，固件 2.7.18 或更新版本：在保持预设带宽和扩频因子的同时，提高预设的编码率以获得更多纠错。仅提供高于预设自身的编码率，已处于 4/8 的预设则没有可选项。使用同一预设的节点仍能互相听到，但每个数据包的空中时间更长，占用更多的占空比。切换到已满足该覆盖值的预设时，覆盖值会重置为预设默认值 | 预设默认 |
+| 频率覆盖 | 直接覆盖计算出的工作频率，单位 MHz。它不会对计算值进行偏移。当其为 0 时，字段会显示计算出的频率，旁边带有 **自动** | 0（使用计算值） |
+| 频率槽 | 在地区频段内使用哪个槽。为 0 时由地区选择，通常根据主频道名称，字段会显示该槽，旁边带有 **自动** | 0（自动） |
+| 跳数上限 | 一条消息在停止转发前可被重复的次数，0 至 7 | 3 |
+| 忽略 MQTT | 丢弃经由 MQTT 而非空中到达的数据包。每当您设置具有占空比限制的地区（欧盟频段、泰国和乌克兰 433）时，固件都会为您开启此项 | 关闭，直到您设置具有占空比限制的地区 |
+| 允许发送到 MQTT | 允许网关将您的数据包转发到 MQTT | 关闭 |
+| 覆盖占空比 | 忽略地区的占空比限制。在大多数地区是违法的；仅在您的执照允许的地区开启 | 关闭 |
+| 关闭功放风扇 | 关闭功率放大器风扇。仅在配备该风扇的硬件上显示 | 关闭 |
+| 预设 | 速度与距离的权衡，按全名列出，例如 **远距离 - 快速**。参见[调制解调器预设](#modem-presets) | 长距离快速。当固件 2.8 或更新版本的节点首次设置为美国地区时，应用会选择长距离涡轮 |
+| 地区 | 频段的监管地区。发射前必须设置此项。在固件 2.8 或更新版本上，首次设置的地区还会创建节点的身份密钥，并为其分配新的节点编号 | 未设置（必须配置） |
+| RX 增强增益 | SX126x 无线电上的额外接收增益；会增加少量电流 | 开启 |
+| 扩频因子 | 仅手动模式：5 至 12。数值越高传输距离越远，但速度越慢。在 SX127x（RF95）无线电上，固件不接受 5 或 6，改用 11 | 来自预设 |
+| 允许发射 | 关闭后节点仅接收 | 开启 |
+| 发射功率 | 单位 dBm。0 表示使用地区允许的最大功率，适合大多数节点 | 0（地区最大值） |
+| 透明模式 | 使节点成为供其他程序（例如 meshtasticd）使用的原始 LoRa 调制解调器。开启前应用会要求您确认，因为开启期间，应用中的消息、位置、节点更新和远程管理都将停止工作。您只能在所连接的节点上更改此项；已开启该模式的远程节点会以只读方式显示，因为远程管理无法访问处于透明模式的节点。不支持该功能的固件会忽略此设置，并在保存时说明。参见[透明模式](connections#transparent-mode) | 关闭 |
+| 使用预设 | 关闭后，**扩频因子**、**编码率** 和 **带宽** 由您手动设置，而不是取自调制解调器预设 | 开启 |
 
-The preset list is also filtered to what your region legally permits, so a preset allowed in one
-region doesn't appear in another. Changing region can therefore leave your current preset
-illegal — the app repairs it for you, switching to the region's own default rather than leaving an
-unusable setting in place. The region list itself is filtered by what your firmware supports, so
-the regions added in 2.8 appear only on 2.8 or later, alongside whichever region the node already has set.
+预设列表也会按您所在地区法律允许的范围进行筛选，因此在一个地区被允许的预设不会出现在另一个地区。因此，更改地区可能使您当前的预设变为不合法 — 应用会为您修复，切换到该地区自己的默认值，而不会让不可用的设置保留下来。地区列表本身会按您的固件支持的内容进行筛选，因此 2.8 中新增的地区仅在 2.8 或更高版本上出现，并与节点已设置的地区一同显示。
 
-Some regions are amateur radio allocations whose presets only licensed operators may use. On firmware 2.8 or newer the app knows which regions those are and grays the whole **Presets** list out until **Licensed amateur radio (Ham)** is turned on for the node you are configuring; the text under the field says so while it is grayed out.
+有些地区属于业余无线电频段分配，其预设只允许有执照的操作员使用。在固件 2.8 或更新版本上，应用会知道哪些地区属于此类，并在您为所配置的节点开启 **业余无线电执照（业余无线电台）** 之前将整个 **预设** 列表置灰；字段下方的文字在置灰时会说明这一点。
 
-### Modem presets
+### 调制解调器预设
 
-The Lite, Narrow, Medium Turbo, and Tiny presets need firmware 2.8 or newer — the app hides them on older nodes.
+Lite、Narrow、Medium Turbo 和 Tiny 预设需要固件 2.8 或更新版本 — 应用会在较旧的节点上隐藏它们。
 
-This table uses the short names. The **Presets** dropdown spells each one out, such as **Long Range - Fast**, **Short Range - Turbo** and **Lite - Slow**.
+此表使用简称。**预设** 下拉菜单会将每个预设完整拼写出来，例如 **远距离 - 快速**、**近距离 - 涡轮** 和 **Lite - 慢速**。
 
-The **SNR Limit** values are negative on purpose. LoRa can decode signals _below_ the noise floor, so a more-negative limit means the preset tolerates a weaker, noisier signal (more range). See [How the Signal Meter Works](signal-meter) for the full explanation.
+**SNR 限值** 的数值刻意为负。LoRa 可以解码*低于*本底噪声的信号，因此限值越负，表示预设能容忍越弱、越嘈杂的信号（距离越远）。完整说明见[信号计的工作原理](signal-meter)。
 
-| Preset         | Range                   | 速度                        | SNR Limit                | Best For                                                                                                                                                                                                      |
-| -------------- | ----------------------- | ------------------------- | ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Short Turbo    | ~1 km   | 21.9 kbps | −7.5 dB  | Dense urban with line-of-sight; data-heavy applications                                                                                                                                                       |
-| Short Fast     | ~3 km   | 10.9 kbps | −7.5 dB  | Urban neighborhoods; buildings within a few blocks                                                                                                                                                            |
-| Short Slow     | ~5 km   | 6.25 kbps | −10 dB                   | Suburban short-range; moderate building density                                                                                                                                                               |
-| Medium Fast    | ~5 km   | 3.52 kbps | −12.5 dB | Suburban areas; moderate building density                                                                                                                                                                     |
-| Medium Slow    | ~8 km   | 1.95 kbps | −15 dB                   | Suburban/rural; moderate range with slower speed                                                                                                                                                              |
-| Long Turbo     | ~10 km  | 1.34 kbps | −17.5 dB | Similar range to Long Fast but with 500 kHz bandwidth; faster throughput                                                                                                                                      |
-| Long Fast      | ~10 km  | 1.1 kbps  | −17.5 dB | **General use (default)** — balanced range and speed                                                                                                                                       |
-| Long Moderate  | ~20 km  | 0.34 kbps | −17.5 dB | Rural with some terrain; occasional use                                                                                                                                                                       |
-| Lite Fast      | ~5 km   | 1.76 kbps | −12.5 dB | EU 866 MHz SRD band (125 kHz BW); comparable to Medium Fast                                                                                                                                |
-| Lite Slow      | ~10 km  | 0.98 kbps | −15 dB                   | EU 866 MHz SRD band (125 kHz BW); comparable to Long Fast                                                                                                                                  |
-| Narrow Fast    | ~5 km   | 2.28 kbps | −7.5 dB  | EU 868 MHz band (62.5 kHz BW); avoids interference with other devices                                                                                                      |
-| Narrow Slow    | ~10 km  | 1.30 kbps | −10 dB                   | EU 868 MHz band (62.5 kHz BW); comparable to Long Fast                                                                                                                     |
-| Medium Turbo   | ~5 km   | 7.0 kbps  | −12.5 dB | Like Medium Fast but with 500 kHz bandwidth; not legal in every region. Needs firmware 2.8 or newer                                                                           |
-| Tiny Fast      | ~10 km  | 0.68 kbps | −7.5 dB  | Amateur bands that cap occupied bandwidth; these presets use 15.6 kHz. Needs firmware 2.8 or newer, an SX126x or SX127x radio, and a TCXO of ±5 ppm or better |
-| Tiny Slow      | ~20 km  | 0.33 kbps | −10 dB                   | Same band restrictions as Tiny Fast, longer range. Same firmware, node, and TCXO requirements                                                                                                 |
-| Long Slow      | ~30 km  | 0.18 kbps | −20 dB                   | Deprecated. Still selectable, but may be removed in a future firmware release                                                                                                                 |
-| Very Long Slow | ~40+ km | 0.09 kbps | −20 dB                   | Deprecated. Firmware 2.6.5 and newer no longer support it                                                                                                     |
+| 预设 | 距离 | 速度 | SNR 限值 | 最适合 |
+|--------|-------|-------|-----------|----------|
+| 近距离涡轮 | 约 1 km | 21.9 kbps | −7.5 dB | 视线良好的密集城区；数据量大的应用 |
+| 近距离快速 | 约 3 km | 10.9 kbps | −7.5 dB | 城市街区；相隔几个街区内的建筑 |
+| 近距离慢速 | 约 5 km | 6.25 kbps | −10 dB | 郊区短距离；建筑密度中等 |
+| 中距离快速 | 约 5 km | 3.52 kbps | −12.5 dB | 郊区；建筑密度中等 |
+| 中距离慢速 | 约 8 km | 1.95 kbps | −15 dB | 郊区/农村；中等距离，速度较慢 |
+| 长距离涡轮 | 约 10 km | 1.34 kbps | −17.5 dB | 距离与长距离快速相近，但带宽为 500 kHz；吞吐量更高 |
+| 长距离快速 | 约 10 km | 1.1 kbps | −17.5 dB | **通用（默认）** — 距离与速度均衡 |
+| 长距离中速 | 约 20 km | 0.34 kbps | −17.5 dB | 有一定地形的农村；偶尔使用 |
+| Lite 快速 | 约 5 km | 1.76 kbps | −12.5 dB | 欧盟 866 MHz SRD 频段（125 kHz 带宽）；与中距离快速相当 |
+| Lite 慢速 | 约 10 km | 0.98 kbps | −15 dB | 欧盟 866 MHz SRD 频段（125 kHz 带宽）；与长距离快速相当 |
+| Narrow 快速 | 约 5 km | 2.28 kbps | −7.5 dB | 欧盟 868 MHz 频段（62.5 kHz 带宽）；避免与其他设备干扰 |
+| Narrow 慢速 | 约 10 km | 1.30 kbps | −10 dB | 欧盟 868 MHz 频段（62.5 kHz 带宽）；与长距离快速相当 |
+| 中距离涡轮 | 约 5 km | 7.0 kbps | −12.5 dB | 与中距离快速类似，但带宽为 500 kHz；并非在所有地区都合法。需要固件 2.8 或更新版本 |
+| Tiny 快速 | 约 10 km | 0.68 kbps | −7.5 dB | 限制占用带宽的业余频段；这些预设使用 15.6 kHz。需要固件 2.8 或更新版本、SX126x 或 SX127x 无线电，以及 ±5 ppm 或更高精度的 TCXO |
+| Tiny 慢速 | 约 20 km | 0.33 kbps | −10 dB | 与 Tiny 快速相同的频段限制，距离更远。相同的固件、节点和 TCXO 要求 |
+| 超长慢速 | 约 30 km | 0.18 kbps | −20 dB | 已弃用。仍可选择，但可能在未来的固件版本中移除 |
+| 极长慢速 | 约 40+ km | 0.09 kbps | −20 dB | 已弃用。固件 2.6.5 及更新版本不再支持 |
 
-#### Choosing a modem preset
+#### 选择调制解调器预设
 
-The modem preset controls the fundamental tradeoff between **range** and **data rate**:
+调制解调器预设决定**距离**与**数据速率**之间的基本权衡：
 
-- **Slower presets** use more spreading, making signals decodable at weaker signal levels (lower SNR limit). This means longer range but fewer bytes per second.
-- **Faster presets** pack more data per transmission but require a stronger signal to decode.
+- **较慢的预设**使用更多扩频，使信号在更弱的信号水平下仍可解码（SNR 限值更低）。这意味着距离更远，但每秒字节数更少。
+- **较快的预设**每次发射打包更多数据，但需要更强的信号才能解码。
 
-**Practical guidance:**
+**实用建议：**
 
-- **Urban mesh (many nodes, short distances):** Use **Long Fast** (default) or **Short Fast**. Higher speed means less airtime congestion when many nodes share the channel.
-- **Rural/sparse mesh (few nodes, long distances):** Use **Long Moderate**. Range matters more than speed when nodes are far apart.
-- **EU 866/868 MHz regulatory compliance:** Use **Lite Fast**, **Lite Slow**, **Narrow Fast**, or **Narrow Slow** — these are optimized for the EU SRD/868 MHz bands with narrower bandwidths.
-- **Fixed infrastructure links:** Use **Short Turbo** or **Long Turbo** for dedicated point-to-point links with good antennas and line-of-sight.
-- **Mixed environments:** Stick with **Long Fast** — it's the community default and ensures compatibility with others in your area.
+- **城市网状网络（节点多，距离近）：** 使用 **长距离快速**（默认）或 **近距离快速**。速度越高，当许多节点共用频道时，空中时间拥塞越少。
+- **农村/稀疏网状网络（节点少，距离远）：** 使用 **长距离中速**。节点相距较远时，距离比速度更重要。
+- **欧盟 866/868 MHz 监管合规：** 使用 **Lite 快速**、**Lite 慢速**、**Narrow 快速** 或 **Narrow 慢速** — 这些针对欧盟 SRD/868 MHz 频段进行了优化，带宽更窄。
+- **固定基础设施链路：** 对于配有良好天线且视线畅通的专用点对点链路，使用 **近距离涡轮** 或 **长距离涡轮**。
+- **混合环境：** 坚持使用 **长距离快速** — 它是社区默认值，可确保与您所在区域的其他人兼容。
 
-All nodes on the same channel must use the same modem preset. Nodes with mismatched presets can't communicate even if they share the same frequency and encryption key.
+同一频道上的所有节点必须使用相同的调制解调器预设。预设不匹配的节点即使共享相同频率和加密密钥，也无法通信。
 
-The range estimates in the [Modem Presets](#modem-presets) table assume flat terrain and modest antennas. Elevation advantage (hilltop, rooftop) dramatically increases effective range. A well-placed Router with Long Fast can often outperform a ground-level node with Long Slow.
+[调制解调器预设](#modem-presets)表中的距离估计假定地形平坦、天线一般。高度优势（山顶、屋顶）会显著提高有效距离。位置良好的路由器配合长距离快速，通常能胜过地面上使用长距离慢速的节点。
 
-## 屏幕配置
+## 显示配置
 
-On **Settings → Device configuration → Display**. These control the **node's own screen**, not the app's.
+位于 **设置 → 设备配置 → 显示**。这些设置控制**节点自身的屏幕**，而不是应用的屏幕。
 
-| Setting         | 说明                                                                                                                                                                                                                                                                                         | 默认                                                        |
-| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------- |
-| 使用 12 小时制格式     | Show the node's clock as 12-hour rather than 24-hour                                                                                                                                                                                                                                       | 关闭                                                        |
-| 总是朝北            | Shown only for a node on firmware older than 2.7.1, or while the setting is still on. Firmware 2.7.1 and newer ignore it: the compass style is chosen on the node, in its **Compass** menu | 关闭                                                        |
-| 加粗标题            | Draw the screen's heading text in bold                                                                                                                                                                                                                                                     | 关闭                                                        |
-| 轮播间隔            | How often the node moves to its next screen on its own: **Unset** (never), or 15 seconds to 15 minutes                                                                                                                                                  | 未设置                                                       |
-| 罗盘方向            | Rotation offset for the compass rose: **0°**, **90°**, **180°** or **270°**, each with an **Inverted** variant                                                                                                                                                             | 0°                                                        |
-| 显示模式            | Screen layout: **Default 128x64 screen layout**, **Optimized for 2 color displays**, **Inverted top bar for 2 color displays**, or **TFT Full Color Displays**                                                                                                             | Default, or color on nodes with a color screen            |
-| 显示单位            | **Metric** or **Imperial** on the node's screen                                                                                                                                                                                                                                            | 公制                                                        |
-| 翻转屏幕            | Flip the display for an inverted mounting                                                                                                                                                                                                                                                  | 关闭                                                        |
-| Long Node Names | Show full node names on the node's screen instead of short names. Shown for firmware 2.7.13 and later                                                                                                                                      | 关闭                                                        |
-| Message Bubbles | Draw messages on the node's screen as bubbles. Shown for firmware 2.7.19 and later                                                                                                                                                         | On for a color screen 200 pixels or larger, otherwise Off |
-| OLED 类型         | Overrides automatic OLED detection: **Detect Automatically**, **SSD1306**, **SH1106**, **SH1107**, **SH1107 128x128**, or **SH1107 Rotated**                                                                                                                               | Detect Automatically                                      |
-| 开启屏幕            | How long the display stays lit after a button press or a received message: 15 seconds to 1 hour, or **Always On**                                                                                                                                                          | 10 minutes                                                |
-| 点击或移动时唤醒屏幕      | Light the screen when the node is tapped or moved. Needs an accelerometer                                                                                                                                                                                                  | 关闭                                                        |
+| 设置 | 说明 | 默认值 |
+|---------|-------------|---------|
+| 12 小时制时钟 | 以 12 小时制而非 24 小时制显示节点时钟 | 关闭 |
+| 始终指向北方 | 仅对固件版本低于 2.7.1 的节点显示，或在该设置仍开启时显示。固件 2.7.1 及更新版本会忽略它：指南针样式在节点上通过其 **指南针** 菜单选择 | 关闭 |
+| 粗体标题 | 以粗体绘制屏幕上的标题文字 | 关闭 |
+| 轮播间隔 | 节点自动切换到下一屏幕的频率：**未设置**（从不），或 15 秒至 15 分钟 | 未设置 |
+| 指南针方向 | 指南针罗盘的旋转偏移：**0°**、**90°**、**180°** 或 **270°**，每项都有一个 **反转** 变体 | 0° |
+| 显示模式 | 屏幕布局：**默认 128x64 屏幕布局**、**针对 2 色显示屏优化**、**2 色显示屏的反转顶栏** 或 **TFT 全彩显示屏** | 默认，在带彩色屏幕的节点上为彩色 |
+| 显示单位 | 节点屏幕上的 **公制** 或 **英制** | 公制 |
+| 翻转屏幕 | 为倒置安装翻转显示 | 关闭 |
+| 长节点名称 | 在节点屏幕上显示完整节点名称，而非短名称。固件 2.7.13 及更高版本显示 | 关闭 |
+| 消息气泡 | 以气泡形式在节点屏幕上绘制消息。固件 2.7.19 及更高版本显示 | 对于 200 像素或更大的彩色屏幕为开启，否则为关闭 |
+| OLED 类型 | 覆盖自动 OLED 检测：**自动检测**、**SSD1306**、**SH1106**、**SH1107**、**SH1107 128x128** 或 **SH1107 旋转** | 自动检测 |
+| 屏幕点亮时长 | 按键或收到消息后屏幕保持点亮的时长：15 秒至 1 小时，或 **始终开启** | 10 分钟 |
+| 点击或移动时唤醒屏幕 | 节点被点击或移动时点亮屏幕。需要加速度计 | 关闭 |
 
-## 定位配置
+## 位置配置
 
-On **Settings → Device configuration → Position**. These settings decide where the node's position comes from and how often it is shared.
+位于 **设置 → 设备配置 → 位置**。这些设置决定节点的位置从何而来，以及多久共享一次。
 
-| Setting                                                | 说明                                                                                                                                                                                                               | 默认                                                                                                                      |
-| ------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
-| 广播间隔                                                   | The longest the node goes without broadcasting its position: **Unset**, or 1 minute to 72 hours                                                                                                  | 1 小时                                                                                                                    |
-| 固定位置                                                   | Broadcast a manually entered **Latitude**, **Longitude** and **Altitude** instead of a live GPS fix. **Set from this device's location** fills them in from the phone or browser running the app | 关闭                                                                                                                      |
-| GPS Enable GPIO / GPS Receive GPIO / GPS Transmit GPIO | Advanced: the pins an add-on GPS module is wired to. Hidden on boards whose maker wired the GPS, unless a pin already holds a value                                              | 0                                                                                                                       |
-| GPS 模式 (物理硬件)                       | **Enabled**, **Disabled**, or **Not Present**. Hidden while **Fixed Position** is on                                                                                                             | Depends on the hardware                                                                                                 |
-| 自动距离大小                                                 | In meters. With **Smart Position** on, how far you must move before a broadcast is considered                                                                                                    | 100 m                                                                                                                   |
-| 自动时间间隔                                                 | With **Smart Position** on, the shortest gap between broadcasts once the distance is met                                                                                                                         | 5 minutes                                                                                                               |
-| 位置信息数据包                                                | A group of checkboxes choosing which fields ride along with a position, such as altitude, its reference and precision, satellites in view, and timestamp                                                         | **Altitude**, **Altitude is Mean Sea Level**, **Vehicle speed**, **Vehicle heading**, **DOP**, **Number of satellites** |
-| 智能位置                                                   | Broadcast based on movement rather than purely on the clock                                                                                                                                                      | On                                                                                                                      |
-| GPS 轮询间隔                                               | How often the node asks its GPS for a fix. Hidden while **Fixed Position** is on                                                                                                                 | 2 minutes                                                                                                               |
+| 设置 | 说明 | 默认值 |
+|---------|-------------|---------|
+| 广播间隔 | 节点不广播其位置的最长时间：**未设置**，或 1 分钟至 72 小时 | 1 小时 |
+| 固定位置 | 广播手动输入的 **纬度**、**经度** 和 **海拔**，而不是实时 GPS 定位。**从此设备的位置设置** 会从运行应用的手机或浏览器填入这些值 | 关闭 |
+| GPS 启用 GPIO / GPS 接收 GPIO / GPS 发送 GPIO | 高级：外接 GPS 模块所连接的引脚。在主板制造商已连接 GPS 的主板上隐藏，除非某个引脚已有值 | 0 |
+| GPS 模式 | **启用**、**禁用** 或 **不存在**。开启 **固定位置** 时隐藏 | 取决于硬件 |
+| 最小距离 | 单位为米。开启 **智能位置** 时，表示必须移动多远才会考虑广播 | 100 m |
+| 最小间隔 | 开启 **智能位置** 时，达到距离要求后两次广播之间的最短间隔 | 5 分钟 |
+| 位置标志 | 一组复选框，选择位置数据包中附带哪些字段，例如海拔、其参考与精度、可见卫星数以及时间戳 | **海拔**、**海拔为平均海平面**、**车辆速度**、**车辆航向**、**DOP**、**卫星数** |
+| 智能位置 | 基于移动而非仅基于时钟进行广播 | 开启 |
+| 更新间隔 | 节点向其 GPS 请求定位的频率。开启 **固定位置** 时隐藏 | 2 分钟 |
 
 ## 电源配置
 
-On **Settings → Device configuration → Power**. These settings trade battery life against availability.
+位于 **设置 → 设备配置 → 电源**。这些设置在电池寿命与可用性之间进行权衡。
 
-| Setting                                          | 说明                                                                                                                                                                                         | 默认         |
-| ------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------- |
-| ADC 倍数覆盖                                         | Turn on a manual correction for battery-voltage readings                                                                                                                                   | 关闭         |
-| ADC乘数修正比率                                        | The correction factor itself, shown only while the override is on                                                                                                                          | —          |
-| Battery INA_2XX I2C Address | Address of an external INA-series power sensor, if fitted                                                                                                                                  | 0          |
-| 最小唤醒时间                                           | The shortest time the node stays awake once woken                                                                                                                                          | 10 seconds |
-| 启用节能模式                                           | Sleep as much as possible. On the Tracker and Sensor roles this includes the LoRa radio. Not for a node you use with the app, or one without a user button | 关闭         |
-| 断电时关机                                            | How long after external power is removed before the node powers off. **Unset** disables it, and values under 30 seconds are raised to 30                                   | 未设置        |
-| 深度睡眠时间                                           | How long the deepest sleep state lasts                                                                                                                                                     | —          |
-| 等待蓝牙持续时间                                         | How long to wait for a phone to connect before sleeping                                                                                                                                    | 1 minute   |
+| 设置 | 说明 | 默认值 |
+|---------|-------------|---------|
+| ADC 倍率覆盖 | 开启对电池电压读数的手动校正 | 关闭 |
+| ADC 覆盖 | 校正系数本身，仅在覆盖开启时显示 | — |
+| 电池 INA_2XX I2C 地址 | 外接 INA 系列功率传感器的地址（如已安装） | 0 |
+| 最短唤醒时间 | 节点被唤醒后保持清醒的最短时间 | 10 秒 |
+| 省电模式 | 尽可能休眠。在追踪器和传感器角色上，这包括 LoRa 无线电。不适用于您与应用一同使用的节点，或没有用户按钮的节点 | 关闭 |
+| 断电时关机 | 外接电源断开后多久节点关机。**未设置** 将其禁用，低于 30 秒的值会被提高到 30 | 未设置 |
+| 超深度睡眠时长 | 最深睡眠状态持续的时长 | — |
+| 等待蓝牙时长 | 休眠前等待手机连接的时长 | 1 分钟 |
 
 ## 网络配置
 
-On **Settings → Device configuration → Network**, on nodes with Wi-Fi or Ethernet. When the node is
-on a network, a **Current connections:** card at the top shows its **Wi-Fi IP:** or **Ethernet IP:**.
+位于 **设置 → 设备配置 → 网络**，适用于具有 Wi-Fi 或以太网的节点。当节点处于网络中时，顶部的 **当前连接：** 卡片会显示其 **Wi-Fi IP：** 或 **以太网 IP：**。
 
-> ⚠️ **Warning:** Turning on **WiFi Enabled** or **Ethernet Enabled** ends the Bluetooth connection between your phone and the node. Reconnect over the network afterwards from the [Connections](connections) screen, or turn Wi-Fi off again from the node's own screen or over USB. Saving this screen also always reboots the node.
+> ⚠️ **警告：** 开启 **启用 WiFi** 或 **启用以太网** 会断开您的手机与节点之间的蓝牙连接。之后请通过[连接](connections)屏幕重新通过网络连接，或从节点自身的屏幕或通过 USB 再次关闭 Wi-Fi。保存此屏幕也总会重启节点。
 
-| Setting                     | 说明                                                                                                                                                                                                                                                                                                                                                             | 默认                        |
-| --------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------- |
-| IPv4模式                      | **DHCP**, or **Static** with the four address fields that follow                                                                                                                                                                                                                                                                                               | DHCP                      |
-| 启用以太网                       | Use a wired connection. Shown only on hardware that has Ethernet                                                                                                                                                                                                                                                                               | 关闭                        |
-| IP / Gateway / Subnet / DNS | The static address, shown only when **Address Mode** is **Static**                                                                                                                                                                                                                                                                                             | —                         |
-| NTP 服务器                     | Time synchronization server                                                                                                                                                                                                                                                                                                                                    | `meshtastic.pool.ntp.org` |
-| 密码                          | Network password. Appears only once **WiFi Enabled** is on                                                                                                                                                                                                                                                                                     | —                         |
-| rsyslog 服务器                 | Remote logging server                                                                                                                                                                                                                                                                                                                                          | —                         |
-| SSID                        | Network name to connect to. Appears only once **WiFi Enabled** is on. **Scan Wi-Fi QR code** fills it and **Password** from a standard Wi-Fi QR code; on Android, holding the phone against a Wi-Fi NFC tag while this screen is open fills them the same way, and the app offers to open system settings if NFC is turned off | —                         |
-| UDP 广播                      | Share mesh traffic with other nodes over the local network                                                                                                                                                                                                                                                                                                     | 关闭                        |
-| WiFi Enabled                | Connect the node to Wi-Fi                                                                                                                                                                                                                                                                                                                                      | 关闭                        |
+| 设置 | 说明 | 默认值 |
+|---------|-------------|---------|
+| 地址模式 | **DHCP**，或 **静态**，随后为四个地址字段 | DHCP |
+| 启用以太网 | 使用有线连接。仅在配备以太网的硬件上显示 | 关闭 |
+| IP / 网关 / 子网 / DNS | 静态地址，仅当 **地址模式** 为 **静态** 时显示 | — |
+| NTP 服务器 | 时间同步服务器 | `meshtastic.pool.ntp.org` |
+| 密码 | 网络密码。仅在 **启用 WiFi** 开启后出现 | — |
+| Rsyslog 服务器 | 远程日志服务器 | — |
+| SSID | 要连接的网络名称。仅在 **启用 WiFi** 开启后出现。**从列表中选择 Wi-Fi 网络** 会显示手机或电脑周围的 2.4 GHz 网络（当前网络位于顶部，带锁图标的网络需要密码）。选择需要密码的网络后，会弹出单独的窗口要求输入密码；点击 **连接** 后，无线电会立即获得网络和密码并加入（与 **发送** 相同）；无需密码的网络会立即连接。应用从不读取手机上已保存的密码。**扫描 Wi-Fi 二维码** 会从标准 Wi-Fi 二维码填入 **SSID** 和 **密码**；在 Android 上，在此屏幕打开时将手机贴近 Wi-Fi NFC 标签，同样会填入这些值，若 NFC 已关闭，应用会提议打开系统设置 | — |
+| UDP 广播 | 通过本地网络与其他节点共享网状流量 | 关闭 |
+| 启用 WiFi | 将节点连接到 Wi-Fi | 关闭 |
 
-![Network Config with a static IPv4 address entered](../../assets/screenshots/settings_ipv4_field.png)
+![输入了静态 IPv4 地址的网络配置](../../assets/screenshots/settings_ipv4_field.png)
 
 ## 蓝牙配置
 
-On **Settings → Device configuration → Bluetooth**, on nodes with Bluetooth.
+位于 **设置 → 设备配置 → 蓝牙**，适用于具有蓝牙的节点。
 
-| Setting  | 说明                                                                                                                                                                                                                                                                                                                          | 默认                                                                        |
-| -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
-| 启用蓝牙     | Turn the node's Bluetooth on or off                                                                                                                                                                                                                                                                                         | On, except on some nodes with a color screen                              |
-| 固定 PIN 码 | PIN code for pairing, used with **Fixed PIN**. Must be six digits from 100000 to 999999, so a leading zero is not allowed. The field turns red and **Save** stays disabled when you have edited the PIN to an invalid one, or when **Pairing Mode** is **Fixed PIN** and the PIN is invalid | 123456                                                                    |
-| 配对模式     | **Random PIN**, **Fixed PIN**, or **No PIN (Just Works)**                                                                                                                                                                                                                                                | **Random PIN** on nodes with a screen, **Fixed PIN** on nodes without one |
+| 设置 | 说明 | 默认值 |
+|---------|-------------|---------|
+| 启用蓝牙 | 开启或关闭节点的蓝牙 | 开启，但某些带彩色屏幕的节点除外 |
+| 固定 PIN | 配对用的 PIN 码，与 **固定 PIN** 一同使用。必须为从 100000 到 999999 的六位数字，因此不允许以零开头。当您将 PIN 编辑为无效值时，或当 **配对模式** 为 **固定 PIN** 且 PIN 无效时，字段会变红，**保存** 保持禁用 | 123456 |
+| 配对模式 | **随机 PIN**、**固定 PIN** 或 **无 PIN（直接配对）** | 带屏幕的节点为 **随机 PIN**，无屏幕的节点为 **固定 PIN** |
 
 ## 安全配置
 
-On **Settings → Security**. The screen is grouped into cards: **Packet authenticity**, **Direct Message Key** (your node's key pair), **Admin Keys**, **Logs**, and **Administration**.
+位于 **设置 → 安全**。该屏幕分为若干卡片：**数据包真实性**、**直接消息密钥**（您节点的密钥对）、**管理员密钥**、**日志** 和 **管理**。
 
-| Setting    | 说明                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         | 默认                           |
-| ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------- |
-| 管理员密钥      | Public keys permitted to administer this node remotely, up to three                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        | 无                            |
-| 备份密钥       | Save an encrypted backup of the node's keys on this phone. Only for your own node, and not in the desktop app                                                                                                                                                                                                                                                                                                                                                                                                                              | —                            |
-| 启用调试日志 API | Output live debug logging over serial, and view and export position-redacted node logs over Bluetooth                                                                                                                                                                                                                                                                                                                                                                                                                                                      | 关闭                           |
-| 删除密钥备份     | Remove the stored key backup from this phone                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               | —                            |
-| 管理模式       | Locks the whole Configuration list, not only channels — every setting on the node becomes read-only and only an admin can change anything. Only selectable once an **Admin Key** holds a 32-byte key, and saving with no 32-byte admin key left turns it off. The app checks the length only, so confirm an admin device holds the matching private key before you turn this on. If every admin key is lost, the only recovery is to erase the node with the [Web Flasher](https://flasher.meshtastic.org) | 关闭                           |
-| 私钥         | Your node's private key (handle securely). Shown redacted when you are viewing another node over remote admin — the firmware doesn't send it                                                                                                                                                                                                                                                                                                                                                                            | Generated by the node        |
-| 安全等级       | How unsigned packets are treated: **Strict — Require authentication**, **Balanced — Prefer authenticated**, or **Compatible — Accept unsigned**. Needs firmware that supports packet signing; **Strict** asks for confirmation                                                                                                                                                                                                                                                                                             | Compatible                   |
-| 公钥         | Your node's public key (read-only)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | Derived from the private key |
-| 重新生成私钥     | Issues a new keypair for this node, behind a confirmation. Every peer that knew your old key must learn the new one                                                                                                                                                                                                                                                                                                                                                                                                                        | —                            |
-| 恢复密钥       | Write the backed-up keys back to the node (available once a backup exists)                                                                                                                                                                                                                                                                                                                                                                                                                                                              | —                            |
-| 串口控制       | Serial console over the Stream API                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         | On                           |
+| 设置 | 说明 | 默认值 |
+|---------|-------------|---------|
+| 管理员密钥 | 允许远程管理此节点的公钥，最多三个 | 无 |
+| 备份密钥 | 在此手机上保存节点密钥的加密备份。仅适用于您自己的节点，桌面应用中不可用 | — |
+| 调试日志 | 通过串口输出实时调试日志，并通过蓝牙查看和导出已隐去位置的节点日志 | 关闭 |
+| 删除密钥备份 | 从此手机移除已存储的密钥备份 | — |
+| 托管设备 | 锁定整个配置列表，而不仅仅是频道 — 节点上的每项设置都变为只读，只有管理员可以更改任何内容。仅当 **管理员密钥** 中有一个 32 字节的密钥时才可选择，若保存时不再有 32 字节的管理员密钥，则会将其关闭。应用只检查长度，因此在开启此项之前，请确认管理员设备持有相应的私钥。如果所有管理员密钥都丢失，唯一的恢复方法是使用[网页烧录工具](https://flasher.meshtastic.org)擦除节点 | 关闭 |
+| 私钥 | 您节点的私钥（请妥善保管）。当您通过远程管理查看其他节点时会以隐去形式显示 — 固件不会发送它 | 由节点生成 |
+| 保护级别 | 如何处理未签名的数据包：**严格 — 要求认证**、**均衡 — 优先认证** 或 **兼容 — 接受未签名**。需要支持数据包签名的固件；**严格** 会要求确认 | 兼容 |
+| 公钥 | 您节点的公钥（只读） | 由私钥推导 |
+| 重新生成私钥 | 为此节点签发新的密钥对，需经确认。每个了解您旧密钥的对等节点都必须学习新密钥 | — |
+| 恢复密钥 | 将备份的密钥写回节点（备份存在后可用） | — |
+| 串口控制台 | 通过流 API 的串口控制台 | 开启 |
 
-### Lockdown Mode
+### 锁定模式
 
-Lockdown encrypts the device's storage and requires a passphrase for each connection. It needs
-supporting firmware; the row doesn't appear otherwise.
+锁定会加密设备的存储，并要求每次连接都输入密码短语。它需要支持的固件；否则该行不会出现。
 
-> ⚠️ **Warning:** There is no passphrase recovery. Losing it means erasing the device to get it
-> back, which destroys its keys, channels and settings.
+> ⚠️ **警告：** 无法恢复密码短语。一旦丢失，就只能擦除设备才能找回，
+> 这会销毁其密钥、频道和设置。
 
-Enabling it asks you to set and confirm a passphrase, and to acknowledge that **it locks the debug
-(SWD) port on hardware where the lockout takes effect**. That part isn't reversible from the app.
-Turning lockdown off later decrypts your storage and reboots the device, but the port stays locked.
-Reopening it takes a full chip erase with a debug probe, which destroys everything on the device.
+启用它时，系统会要求您设置并确认密码短语，并确认 **在锁定生效的硬件上，它会锁定调试（SWD）端口**。这一部分无法在应用中撤销。之后关闭锁定会解密您的存储并重启设备，但端口仍保持锁定。重新打开它需要使用调试探针进行完整的芯片擦除，这会销毁设备上的一切。
 
-Alongside the passphrase you set the limits that end a session automatically:
+在输入密码短语的同时，您还需设置会自动结束会话的限制：
 
-| Field                        | What it does                                                                              |
-| ---------------------------- | ----------------------------------------------------------------------------------------- |
-| 剩余启动次数                       | How many device boots the unlocked state survives. Starts at 50           |
-| 距离失效还有多少小时                   | Wall-clock lifetime of the unlocked state                                                 |
-| 会话上限 (分钟) | A per-boot uptime cap on the unlocked state. 0, the default, means no cap |
+| 字段 | 作用 |
+|---|---|
+| 剩余启动次数 | 解锁状态能经受的设备启动次数。从 50 开始 |
+| 距离过期的小时数 | 解锁状态的挂钟有效期 |
+| 会话上限（分钟） | 每次启动后解锁状态的运行时间上限。0（默认）表示不限制 |
 
-Once active, the row reads _Active — storage encrypted, this connection authenticated_ when
-unlocked, or _Active — enter your passphrase to unlock this connection_ when not. **Lock Now**
-ends the current session immediately. Repeated wrong passphrases are rate-limited with a
-back-off before you can try again.
+启用后，该行在解锁时显示 *已启用 — 存储已加密，此连接已认证*，未解锁时显示 *已启用 — 输入密码短语以解锁此连接*。**立即锁定** 会立即结束当前会话。重复输入错误的密码短语会受到速率限制，需等待退避时间后才能再次尝试。
 
-## Related Topics
+## 相关主题
 
-- [Settings — Modules & Admin](settings-module-admin) — optional feature modules and device administration
-- [Signal Meter](signal-meter) — how modem presets affect signal quality thresholds
-- [LoRa configuration](https://meshtastic.org/docs/configuration/radio/lora) — detailed LoRa settings reference on meshtastic.org
-- [Initial configuration](https://meshtastic.org/docs/getting-started/initial-config) — region setup guide on meshtastic.org
+- [设置 — 模块与管理](settings-module-admin) — 可选功能模块和设备管理
+- [信号计](signal-meter) — 调制解调器预设如何影响信号质量阈值
+- [LoRa 配置](https://meshtastic.org/docs/configuration/radio/lora) — meshtastic.org 上的详细 LoRa 设置参考
+- [初始配置](https://meshtastic.org/docs/getting-started/initial-config) — meshtastic.org 上的地区设置指南

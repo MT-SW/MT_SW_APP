@@ -1,6 +1,6 @@
 ---
-title: Getting Started
-parent: User Guide
+title: 入门指南
+parent: 使用文档
 nav_order: 1
 last_updated: 2026-12-18
 description: First-launch setup — permissions, onboarding flow, and next steps after connecting your node.
@@ -10,108 +10,105 @@ aliases:
   - intro
 ---
 
-# Getting Started
+# 入门指南
 
-This page covers the first-launch flow of the MT_SW Android app, what each permission is for, and how to revisit them later.
+本页介绍 MT_SW Android 应用的首次启动流程，说明每项权限的用途，以及之后如何重新查看这些权限。
 
-## First Launch
+## 首次启动
 
-When you open the app for the first time, the app guides you through an introductory flow that configures essential permissions and settings. Complete each step in order or skip it — nothing here is a one-time offer. Every permission can be reviewed and granted later from the **Permissions** section of **Settings** inside the app.
+首次打开应用时，应用会引导您完成一个介绍流程，用于配置必要的权限和设置。请按顺序完成每个步骤，或跳过 — 这里没有任何一项是一次性的。每项权限都可以之后在应用内 **设置** 的 **权限** 部分查看并授予。
 
-### Welcome Screen
+### 欢迎页面
 
-The welcome screen introduces MT_SW with three feature rows:
+欢迎页面会用三行功能介绍 MT_SW：
 
-|                               |                                |
-| ----------------------------- | ------------------------------ |
-| **Stay Connected Anywhere**   | 在没有手机服务的情况下与您的朋友和社区进行网外通信。     |
-| **Create Your Own Networks**  | 轻松建立私人网格网络，以便在偏远地区进行安全和可靠的通信。  |
-| **Track and Share Locations** | 实时分享您的位置，并通过集成的GPS功能保持团队的协调一致。 |
+| | |
+|---|---|
+| **随时保持连接** | 无需蜂窝网络，即可与朋友和社群离网通信。 |
+| **建立您自己的网络** | 轻松建立私有 mesh 网络，在偏远地区实现安全可靠的通信。 |
+| **追踪并分享位置** | 实时分享您的位置，并借助集成的 GPS 功能让小组保持协调。 |
 
-Tap **Get started** to proceed through the setup flow.
+点按 **开始使用** 进入设置流程。
 
-![Welcome screen](../../assets/screenshots/onboarding_welcome.png)
+![欢迎页面](../../assets/screenshots/onboarding_welcome.png)
 
-## Permissions
+## 权限
 
-The app requests several permissions during setup. Each one serves a specific purpose, and some are required for core functionality.
+应用在设置期间会请求多项权限。每项都有特定用途，其中一些是核心功能所必需的。
 
-### Bluetooth Permission
+### 蓝牙权限
 
-Bluetooth is the primary connection method between your phone and a MT_SW node. The **Bluetooth** screen shows what the permission buys you:
+蓝牙是您的手机与 mesh 节点之间的主要连接方式。**蓝牙** 页面说明该权限能为您带来什么：
+- **发现** — 查找并识别您附近的 MT_SW 设备。
+- **配置** — 以无线方式管理设备设置和频道。
 
-- **Discovery** — find and identify MT_SW devices near you.
-- **Configuration** — wirelessly manage your device settings and channels.
+在 Android 12 及更新版本上，Android 只会询问一次 **附近的设备**，该授权同时涵盖扫描和连接。如果没有此权限，您需要改用 USB 或 TCP 连接。在不支持低功耗蓝牙的硬件上，设置会跳过此页面。
 
-On Android 12 and newer, Android asks once, for **Nearby devices**, and that one grant covers both scanning and connecting. Without it, you'll need to use USB or TCP connections instead. On hardware with no Bluetooth LE, setup skips this screen.
+### 位置权限
 
-### Location Permission
+> ℹ️ **注意：** 在 Android 12 及更新版本上，蓝牙不需要位置权限。**Android 11 及更旧版本**在蓝牙页面上只显示一个位置步骤，而不是两个 — 这些版本把蓝牙扫描视为一种位置功能，因此应用会请求位置权限，而不是"附近的设备"。两次询问会让您更接近 Android 完全不再弹出对话框的那一点（在 Android 11 上为第二次拒绝；在 Android 10 及更旧版本上为"不再询问"复选框）。在 **Android 12 及更新版本**上，两者是分开的："附近的设备"声明为 `neverForLocation`，拒绝位置权限不会妨碍您找到或连接节点。
 
-> ℹ️ **Note:** Location is not required for Bluetooth on Android 12 and newer. **Android 11 and older** show one location step, on the Bluetooth screen, rather than two — those releases treat a Bluetooth scan as a location capability, so the app asks for Location instead of "Nearby devices". Asking twice would push you toward the point where Android stops offering the dialog at all (a second denial on Android 11; the "Don't ask again" checkbox on Android 10 and older). On **Android 12 and newer** the two are separate: "Nearby devices" is declared `neverForLocation`, and declining Location does not stop you finding or connecting to a node.
+MT_SW 还会将您的位置用于：
+- 在 mesh 地图上显示您的位置
+- 计算与其他节点的距离
+- 与其他 mesh 成员分享您的 GPS 坐标（若已启用）
 
-MT_SW also uses your location for:
+在 Android 12 及更新版本上，若要与 mesh 分享您的位置，请选择 **精确**：大致位置的授权仍会在地图上显示您，但分享位置需要精确定位。
 
-- Showing your position on the mesh map
-- Calculating distances to other nodes
-- Sharing your GPS coordinates with other mesh members (if enabled)
+请授予 **"使用应用时"** 权限。应用不请求后台定位 — 其清单中没有 `ACCESS_BACKGROUND_LOCATION` — 因此 Android 不会提供"始终"选项，位置更新只在应用位于前台或运行其前台服务时进行。
 
-On Android 12 and newer, choose **Precise** to share your position with the mesh: an approximate grant still shows you on the map, but position sharing needs precise location.
+拒绝后，应用其余功能仍可正常使用：在 Android 12 及更新版本上，蓝牙不受影响，只有地图位置和位置分享会被禁用。在 Android 11 及更旧版本上，蓝牙扫描也会停止，因为这是 Android 用来限制它的权限 — 并且必须同时开启系统 **定位服务**，扫描才能返回任何结果。
 
-Grant **"While using the app"**. The app does not request background location — `ACCESS_BACKGROUND_LOCATION` is not in its manifest — so Android will not offer an "Always" option, and position updates happen while the app is in the foreground or running its foreground service.
+### 通知权限
 
-Declining leaves the rest of the app working: on Android 12 and newer, Bluetooth is unaffected and only the map position and position sharing are disabled. On Android 11 and older, Bluetooth scanning also stops, because that is the permission Android gates it behind — and system **Location Services** must also be switched on for a scan to return anything.
+通知会提醒您：
+- 来自频道和私信的新消息
+- 新节点加入 mesh
+- 远程节点电量低
 
-### Notifications Permission
+通知偏好之后可在 Android 系统设置中细化 — 应用会为每个类别（以及后台服务等少数内部类别）创建单独的通知渠道，因此您可以分别开启或静音。
 
-Notifications alert you to:
+### 关键警报权限
 
-- Incoming messages from channels and direct messages
-- New nodes joining the mesh
-- Low battery on a remote node
+关键警报是高优先级通知，可突破"勿扰模式" — 用于紧急 mesh 警报和紧急消息。
 
-Notification preferences can be fine-tuned later in Android system settings — the app creates a separate notification channel per category (plus a few internal ones, like the background service), so you can enable or silence them individually.
+此步骤不是运行时权限提示。没有授予或拒绝的对话框：该按钮会打开应用 **警报通知** 渠道的 Android 系统设置页面，您需要在那里自行开启突破行为。点按 **配置关键警报** 打开该页面，或点按 **跳过** 继续 — 之后也可以在 MT_SW 的 Android 通知设置中找到同一页面。仅当您在上一屏授予了通知权限时才会出现此步骤 — 跳过或拒绝通知，设置就到此结束。
 
-### Critical Alerts Permission
+### 之后查看权限
 
-Critical alerts are high-priority notifications that break through Do Not Disturb — for emergency mesh alerts and urgent messages.
+**设置** 中的 **权限** 部分汇总了每项运行时权限的状态。在 Android 12 及更新版本上共列出五项：**附近设备权限**（蓝牙）、**位置权限**、**应用通知**、**相机权限**（扫描频道、联系人和连接码二维码）以及 **本地网络权限**（在您的 Wi-Fi 网络上查找并访问节点）。在不支持低功耗蓝牙的硬件上，**附近设备权限** 一行会被省略。在 Android 11 及更旧版本上，单独一行 **位置权限** 同时涵盖蓝牙和位置，因此共四项。最后两项从不在设置期间请求，只在某项功能首次需要时才请求。
 
-This step is not a runtime permission prompt. There is no grant/deny dialog: the button opens the Android system settings page for the app's **Alert notifications** channel, where you turn the breakthrough behavior on yourself. Tap **Configure Critical Alerts** to open that page, or **Skip** to move on — you can reach the same page later from Android's notification settings for MT_SW. This step appears only if you granted notifications on the previous screen — skip or decline them and setup ends there.
+当所有权限都已授予时，该部分显示 *全部已允许*；当某些权限从未被请求时显示 *无需您处理*；当某项被拒绝时则显示数量，并且该部分会自动展开。随时点按该行即可展开或收起：
 
-### Reviewing permissions later
+| 状态 | 点按该行的效果 |
+|---|---|
+| **已允许** | 打开系统页面，以便您查看或撤销 |
+| **尚未询问** | 请求该权限 |
+| **已拒绝 — 选择以允许** | 说明该权限的用途，若您同意则再次询问 |
+| **已被阻止 — 选择以打开系统设置** | Android 不会再显示其对话框，因此这会打开可以重新开启它的页面 |
+| **此 Android 版本不需要** | 无任何操作 — 您的设备上不存在该权限 |
+| **仅大致位置** | 在位置行显示，即位置分享已开启但 Android 只授予大致位置时。分享需要精确定位 |
 
-The **Permissions** section of **Settings** summarizes where every runtime permission stands. On Android 12 and newer it lists five: **Nearby devices permission** (Bluetooth), **Location permission**, **App Notifications**, **Camera permission** (scanning channel, contact and connect-code QR codes) and **Local network permission** (finding and reaching nodes on your Wi-Fi network). On hardware with no Bluetooth LE the **Nearby devices permission** row is left out. On Android 11 and older a single **Location permission** row covers both Bluetooth and location, so there are four. The last two are never asked for during setup, only when a feature first needs them.
+这一点对通知最为重要。如果您在设置期间拒绝了通知，此行就是重新开启的途径：一旦您坚决拒绝过（第二次拒绝），Android 就会停止显示对话框，此时该行会切换为 **已被阻止**，并把您带到系统设置页面。通知权限提示仅在 Android 13 及更新版本上存在 — 在较旧版本上通知默认开启，并在 Android 自己的设置中管理。
 
-The section reads _All allowed_ when every permission is granted, _Nothing needs your attention_ when some have never been asked for, and names a count when one is denied — in which case it expands itself. Tap the row to expand or collapse it at any time:
+## 设置之后
 
-| State                                        | What tapping the row does                                                                                                                           |
-| -------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Allowed**                                  | Opens the system page, so you can review or revoke it                                                                                               |
-| **Not asked yet**                            | Requests it                                                                                                                                         |
-| **Denied — select to allow**                 | Explains what the permission is for, then asks again if you agree                                                                                   |
-| **Blocked — select to open system settings** | Android will no longer show its dialog, so this opens the page where you can turn it back on                                                        |
-| **Not required on this version of Android**  | Nothing — the permission does not exist on your device                                                                                              |
-| **Approximate only**                         | Shown on the location row while position sharing is on and Android grants only approximate location. Sharing needs precise location |
+授予权限后，应用会打开主界面。您的第一步应当是连接一个 mesh 节点 — 详细说明见 [连接](connections)。尚未设置 LoRa 区域的节点，在您第一次连接它时会打开引导设置 — 见 [首次连接之后](connections#after-your-first-connection)。
 
-This matters most for notifications. If you decline them during setup, this row is the way back: Android stops showing the dialog once you have declined firmly (a second denial), at which point this row switches to **Blocked** and sends you to the system settings page instead. The notification prompt exists only on Android 13 and newer — on older versions notifications are on by default and managed from Android's own settings.
+> 💡 **提示：** 如果您在设置期间跳过了某些权限，请打开应用中 **设置** 的 **权限** 部分。每项运行时权限都列在那里，并显示当前状态以及重新开启的途径 — 包括通知，系统不会自动再次询问。
 
-## After Setup
+功能也会在具体场景中提出请求。在 **连接** 标签页上，设备列表上方的一张卡片会说明蓝牙权限的用途，并提供 **授予权限** 按钮；一旦 Android 停止提示，该按钮就会变为 **打开设置**。
 
-After you grant permissions, the app opens the main interface. Your first action should be connecting to a MT_SW node — see [Connections](connections) for detailed instructions. A node that has no LoRa region yet opens a guided setup the first time you connect it — see [After your first connection](connections#after-your-first-connection).
+## 在 Google TV 上
 
-> 💡 **Tip:** If you skipped any permissions during setup, open the **Permissions** section of **Settings** in the app. Every runtime permission is listed there with its current state and a way back to it — including notifications, which the system will not prompt for a second time on its own.
+应用可在 Google TV 上安装，仅使用遥控器即可工作。设置在蓝牙步骤后结束。焦点以圆环显示，节点和联系人列表会定位在第一行；在屏幕内容中按 **返回** 会回到当前标签页，再按一次 **返回** 则回到主页。在地图上，**确定** 键配合方向键开始平移，再按一次 **确定** 放大，长按则缩小，**返回** 退出。在 **频道** 中，每个频道旁边都有 **上移**、**下移** 和 **删除** 按钮。
 
-Features also ask in context. On the **Connect** tab, a card above the device list explains what the Bluetooth permission is for and offers **Grant permission**; once Android stops prompting, that button becomes **Open settings**.
+初次接触 mesh 网络？meshtastic.org 上的 [入门指南](https://meshtastic.org/docs/getting-started) 介绍了硬件选择、节点的初始配置以及您的第一个 mesh 设置。
 
-## On Google TV
+## 相关主题
 
-The app installs on Google TV and works with only the remote. Setup ends after the Bluetooth step. Focus shows as a ring, and the node and contact lists open on their first row; **Back** from a screen's content moves to the active tab, and a second **Back** goes home. On the map, **Select** starts panning with the D-pad, **Select** again zooms in, holding it zooms out, and **Back** leaves. In **Channels**, each channel has **Move up**, **Move down** and **Delete** beside it.
-
-New to MT_SW? The [getting started guide](https://meshtastic.org/docs/getting-started) on meshtastic.org covers hardware selection, initial node configuration, and your first mesh setup.
-
-## Related Topics
-
-- [Connections](connections) — pair your first node
-- [Messages & Channels](messages-and-channels) — send your first message
-- [Nodes](nodes) — see who else is on your mesh
-- [Map & Waypoints](map-and-waypoints) — view node positions
-- [Settings — Radio & User](settings-radio-user) — configure your node and user profile
+- [连接](connections) — 配对您的第一个节点
+- [消息与频道](messages-and-channels) — 发送您的第一条消息
+- [节点](nodes) — 查看 mesh 上还有谁
+- [地图与航点](map-and-waypoints) — 查看节点位置
+- [设置 — 设备与用户](settings-radio-user) — 配置您的节点和用户资料

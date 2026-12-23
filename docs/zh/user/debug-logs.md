@@ -1,9 +1,9 @@
 ---
-title: Debug Logs
+title: 调试日志
 parent: 使用文档
 nav_order: 22
-last_updated: 2026-11-15
-description: View and export the app's own debug logs from inside the app, and attach a capture to a GitHub issue to help diagnose bugs — no adb required.
+last_updated: 2026-11-16
+description: View and export the app's own debug logs from inside the app, and attach a capture to a bug report to help diagnose bugs — no adb required.
 aliases:
   - debug-logs
   - logcat
@@ -11,68 +11,69 @@ aliases:
   - bug-report
 ---
 
-# Debug Logs
+# 调试日志
 
-When something misbehaves, the app's debug logs are the single most useful thing you can attach to a bug report. MT_SW can capture them **for you, from inside the app** — you don't need `adb` or any desktop tooling to collect them.
+出现异常时，应用的调试日志是您能附在错误报告中最有用的资料。MT_SW 可以**在应用内为您收集**这些日志，您无需 `adb` 或任何桌面工具即可收集。
 
-Open the **Debug Panel** from **Settings → Advanced → Debug Panel**.
+打开 **设置 → 高级 → 调试面板**，即可进入 **调试面板**。
 
-If you're filing an issue, export your logs (see [Exporting](#exporting)) and attach the `.txt` file to your report on the [Meshtastic-Android issue tracker](https://github.com/meshtastic/Meshtastic-Android/issues). A log capture that covers the moment the problem happened turns "it doesn't work" into something a developer can actually track down.
+如果您要提交问题报告，请导出您的日志（参见 [导出](#exporting)），并将 `.txt` 文件附在报告中：MT_SW 的错误请通过 **设置 → 报告错误或建议**提交（我们的 Discord、群组和 mesh）；只有当同样的错误也出现在原版应用中时，才可以在 [Meshtastic-Android 问题追踪器](https://github.com/meshtastic/Meshtastic-Android/issues) 上报告。一份涵盖问题发生时刻的日志捕获，能让开发者真正追查“不能用”的原因。
 
-## The two tabs
+## 两个标签页
 
-The Debug Panel has three tabs:
+调试面板共有四个标签页（**设备日志** 是 MT_SW 新增的）：
 
-- **Packets** — the decoded mesh traffic your node has sent and received (protocol-level messages). Useful for diagnosing mesh and routing behavior.
-- **App logs** — the app's own diagnostic log (Android _logcat_), including warnings, errors, and stack traces from the app itself. This is usually what a bug report needs.
-- **Mirror** — a live view of the connected node's screen with remote controls; see [Mirror](#mirror).
+- **数据包** — 您的节点收发的已解码 mesh 流量（协议层面的消息）。有助于诊断 mesh 和路由行为。
+- **应用日志** — 应用自身的诊断日志（Android *logcat*），包括应用本身的警告、错误和堆栈跟踪。通常这正是错误报告所需要的内容。
+- **设备日志** — 设备本身实时发送的日志（与其串口输出相同），支持搜索、级别颜色和导出。请先在设备的安全设置中启用“调试日志”。通过蓝牙时，任何固件都可以使用；通过 Wi-Fi 和 USB 时，仅 MT_SW 固件可以使用。
+- **镜像** — 所连接节点屏幕的实时画面，并带有远程控制；参见 [镜像](#mirror)。
 
-The **Packets** and **App logs** tabs each have their own **export** button and produce their own file, so you can grab whichever is relevant — or both.
+**数据包** 和 **应用日志** 两个标签页各自都有**导出**按钮，并生成各自的文件，因此您可以只获取相关的那一个，也可以两个都获取。
 
-## Viewing packets
+## 查看数据包
 
-The **Packets** tab lists each logged packet; tap one to expand it, including its decoded payload where there is one.
+**数据包** 标签页列出每个已记录的数据包；点击其中一个即可展开，若有已解码的载荷，也会一并显示。
 
-- **Search** — type in **Search in logs…** to highlight matches, and step between them with the arrows.
-- **Filters** — add your own text filters, or pick from **Preset Filters**: your own node ID, the broadcast address `!ffffffff`, `decoded`, today's date, and each port name. The match toggle switches between matching any filter and matching all of them.
-- **Settings** — the gear icon shows **Store mesh logs**, which turns writing packets to the log on or off, and **MeshLog retention period**, from one hour to a year, or **Never delete logs**.
-- **Clear Logs** — the delete icon removes every stored packet, after you confirm.
+- **搜索** — 在 **在日志中搜索…** 中输入内容以高亮匹配项，并用箭头在匹配项之间切换。
+- **筛选** — 您可以添加自己的文本筛选条件，也可以从 **预设筛选** 中选择：您自己的节点 ID、广播地址 `!ffffffff`、`decoded`、今天的日期，以及每个端口名称。匹配开关可在“匹配任一筛选条件”和“匹配全部筛选条件”之间切换。
+- **设置** — 齿轮图标中有 **存储 mesh 日志**（用于开启或关闭将数据包写入日志）以及 **MeshLog 保留时间**（从一小时到一年，或 **从不删除日志**）。
+- **清除日志** — 删除图标会在您确认后删除所有已存储的数据包。
 
-## Viewing app logs
+## 查看应用日志
 
-The **App logs** tab shows the most recent log lines from **this app only** — never other apps on your phone.
+**应用日志** 标签页仅显示**本应用**最近的日志行，绝不会显示您手机上其他应用的日志。
 
-- **Search** — type in the search box to filter to matching lines.
-- **Level filter** — the **V / D / I / W / E** chips toggle Verbose, Debug, Info, Warn, and Error lines. Tap a level to hide it; tap again to bring it back. Fatal lines are always shown.
-- **Refresh** — the refresh icon re-reads the latest logs.
+- **搜索** — 在搜索框中输入内容，以筛选出匹配的行。
+- **级别筛选** — **V / D / I / W / E** 芯片可切换 Verbose（详细）、Debug（调试）、Info（信息）、Warn（警告）和 Error（错误）行。点击某个级别可将其隐藏；再次点击即可恢复显示。Fatal（致命）行始终显示。
+- **刷新** — 刷新图标会重新读取最新的日志。
 
-Error and warning lines are tinted so problems stand out.
+错误和警告行会被着色，使问题更加醒目。
 
-## Mirror
+## 镜像
 
-The **Mirror** tab shows the screen of the connected node. It reads **Not connected to a device.** with no connection, and **Screen mirroring needs newer firmware** when the node does not report a display; the D-pad still sends keys in that case.
+**镜像** 标签页显示所连接节点的屏幕。未连接时显示 **未连接到设备。**；若节点没有报告显示屏，则显示 **屏幕镜像需要较新的固件**，此时方向键仍可发送按键。
 
-- **Mirror off / Mirroring** — the switch streams the screen continuously, and **Refresh** fetches one frame. On an e-ink display prefer **Refresh**, since the screen updates slowly.
-- **D-pad** — arrow keys, **OK**, and **Back** press the node's buttons.
-- **Keyboard** — the **Keyboard** chip captures keys: arrows navigate, Enter is OK, Esc is back, and typed text reaches the node. On a node without a touch panel, tapping the mirrored screen toggles it too. On a touch-capable node, a tap or touch & hold on the image sends a touch, and a swipe sends one direction.
+- **镜像关闭 / 镜像中** — 开关会持续推送屏幕画面，**刷新** 则获取一帧。若是电子墨水屏，请优先使用 **刷新**，因为屏幕更新较慢。
+- **方向键** — 方向键、**确定** 和 **返回** 会按下节点上的按钮。
+- **键盘** — **键盘** 芯片会接管按键：方向键用于导航，回车为确定，Esc 为返回，输入的文字会传到节点。在没有触摸屏的节点上，点击镜像画面也会切换它。在支持触摸的节点上，点击或长按图像会发送触摸操作，滑动则发送一个方向。
 
-Mirroring stops when you leave the tab, and the controls are off on a managed node.
+离开该标签页时镜像会停止，而且在受管理的节点上这些控件处于关闭状态。
 
-Mirroring needs firmware newer than 2.8.2 on a node running BaseUI. InkHUD nodes can't be mirrored, and Meshtastic UI (MUI) nodes only on firmware built with MUI mirroring, which no release enables, and only on boards that can also run BaseUI. An MUI node streams to one connection at a time, so a second app gets no picture until the first stops.
+镜像需要运行 BaseUI 的节点使用高于 2.8.2 的固件。InkHUD 节点无法镜像；Meshtastic UI（MUI）节点只有在使用带有 MUI 镜像功能构建的固件时才可以镜像，而目前没有任何正式版本启用该功能，并且仅限于同时能运行 BaseUI 的主板。MUI 节点同一时间只向一个连接推送画面，因此在第一个应用停止之前，第二个应用将收不到画面。
 
-## Exporting
+## 导出
 
-Tap the **download** icon to save the current logs to a file. The app first shows a warning about what the file contains — confirm it, then choose where the file goes through the system file picker. The file is named with a timestamp (for example `meshtastic_logcat_20260701_143312.txt`) so repeated exports never overwrite each other. The same warning guards the **Packets** tab export.
+点击**下载**图标，即可将当前日志保存到文件中。应用会先显示一条关于文件内容的警告，请确认后，再通过系统文件选择器选择文件的保存位置。文件名包含时间戳（例如 `meshtastic_logcat_20260701_143312.txt`），因此重复导出时不会互相覆盖。**数据包** 标签页的导出同样受该警告保护。警告之后，应用会询问格式：文本或 JSON（相同的数据，但不含密钥和密码，并以结构化形式呈现），适用于数据包日志、设备日志和 logcat。
 
-Attach that file to your GitHub issue.
+请将该文件附在您的报告中（发送位置见上文）。
 
-> 🔒 **Privacy:** Exports automatically **redact** private keys, admin keys, session passkeys, and channel PSKs, and suppress raw packet bytes. Everything else stays — the file can contain your message text, precise locations, and node details. Read it before sharing it publicly, and share privately if you have any doubt.
+> 🔒 **隐私：** 导出时会自动**隐去**私钥、管理员密钥、会话密码和频道 PSK，并屏蔽原始数据包字节。其余内容保持不变，因此文件中可能包含您的消息文字、精确位置和节点详情。公开分享前请先阅读，若有任何顾虑，请私下分享。
 
-## Desktop
+## 桌面版
 
-The desktop app has no system logcat, so the **App logs** tab shows the app's own captured log output instead. Search, filtering, and export work the same way. Release builds capture Info, Warn, and Error lines; Verbose and Debug lines appear only in development builds.
+桌面版应用没有系统 logcat，因此 **应用日志** 标签页会改为显示应用自身捕获的日志输出。搜索、筛选和导出的方式相同。正式版构建仅捕获 Info、Warn 和 Error 行；Verbose 和 Debug 行只会出现在开发版构建中。
 
-## Related Topics
+## 相关主题
 
-- [Help & In-App Docs](help-and-docs) — reading this documentation offline inside the app
-- [Connections](connections) — if the problem is getting connected to your node in the first place
+- [帮助与应用内文档](help-and-docs) — 在应用内离线阅读本文档
+- [连接](connections) — 如果问题在于无法连接到您的节点

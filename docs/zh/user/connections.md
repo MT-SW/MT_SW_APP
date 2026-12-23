@@ -1,9 +1,9 @@
 ---
-title: 连接数
-parent: User Guide
+title: 连接
+parent: 使用文档
 nav_order: 2
 last_updated: 2026-12-18
-description: Connect your phone, desktop or browser to a MT_SW node over Bluetooth, USB, TCP/IP or WebSocket.
+description: Connect your phone, desktop or browser to a mesh node over Bluetooth, USB, TCP/IP or WebSocket.
 aliases:
   - bluetooth
   - usb
@@ -12,258 +12,257 @@ aliases:
   - pairing
 ---
 
-# 连接数
+# 连接
 
-MT_SW supports multiple transport methods to communicate between your phone or desktop and a node.
+MT_SW 支持多种传输方式，用于在您的手机或电脑与节点之间通信。
 
-## Bluetooth (BLE)
+## 蓝牙（BLE）
 
-Bluetooth Low Energy is the default and most common connection method on Android.
+蓝牙低功耗是 Android 上默认且最常用的连接方式。
 
-### Pairing a Radio
+### 配对设备
 
-1. Power on your node. Most nodes advertise over Bluetooth as soon as they boot, so there is no pairing mode to enter. Nodes with a color touchscreen ship with Bluetooth switched off, so turn it on from the node's own on-screen menu first.
-2. Open the app and navigate to the **Connect** tab.
-3. Tap **Scan for Bluetooth devices**. Nearby MT_SW nodes appear in the list.
-4. Select your node from the list.
-5. Android asks you to pair. If your node has a screen, it shows a six-digit PIN. Type that into the Android dialog. If your node has no screen, the PIN is `123456`.
+1. 为您的节点开机。大多数节点在启动后会立即通过蓝牙广播，因此无需进入配对模式。带彩色触摸屏的节点出厂时蓝牙是关闭的，请先在节点自己的屏幕菜单中将其开启。
+2. 打开应用，进入 **连接** 标签页。
+3. 点击 **扫描蓝牙设备**。附近的 mesh 节点会出现在列表中。
+4. 从列表中选择您的节点。
+5. Android 会要求您配对。若您的节点有屏幕，它会显示一个六位数的 PIN 码，请将其输入 Android 对话框。若您的节点没有屏幕，PIN 码为 `123456`。
 
-![Scanning for Bluetooth devices, with a discovered node in the list](../../assets/screenshots/connections_bluetooth_scan.png)
+![正在扫描蓝牙设备，列表中显示了一个已发现的节点](../../assets/screenshots/connections_bluetooth_scan.png)
 
-### Connecting from a QR code or NFC tag
+### 通过二维码或 NFC 标签连接
 
-Some nodes come with a connect code, printed on a label or shown on the node's screen. Scan it with your phone's camera, or open the floating button on the **Connect** tab, tap **Scan Connect Code QR Code** and point it at the code. The same button takes the link pasted as a URL. A code can also come from an NFC tag: hold the phone to a tag holding the `meshtastic://meshtastic/connections` form of the link, or pick **Scan Connect Code NFC** from the button first. The app asks whether to connect and shows the node's address, plus its pairing PIN when the code has one. Tap **Connect** and the app copies the PIN and pairs. Up to Android 16 the app enters the PIN for you, and if Android refuses that, the pairing dialog asks instead; on Android 17 the pairing dialog asks, and you paste it.
+部分节点附带连接码，印在标签上，或显示在节点的屏幕上。您可以用手机相机扫描它，或者打开 **连接** 标签页上的悬浮按钮，点击 **扫描连接码二维码**，然后将相机对准该码。同一按钮也可以接受以网址形式粘贴的链接。连接码也可以来自 NFC 标签：将手机靠近写有 `meshtastic://meshtastic/connections` 格式链接的标签，或先从按钮中选择 **扫描连接码 NFC**。应用会询问是否连接，并显示节点的地址；若连接码中包含配对 PIN 码，也会一并显示。点击 **连接**，应用会复制 PIN 码并进行配对。直到 Android 16 为止，应用会替您输入 PIN 码；若 Android 拒绝，则配对对话框会改为要求您输入。在 Android 17 上，配对对话框会要求输入，您将 PIN 码粘贴进去即可。MT_SW 选项：若您在顶栏中开启了导入菜单（设置，MT_SW 功能），则同一菜单会以 **连接** 标签页顶部的加号按钮形式出现，取代悬浮按钮。在 iPhone/iPad 上，该菜单通过相机扫描（iOS 会请求相机权限），或接受网址形式的链接；那里没有 NFC 标签功能。
 
-A scanned code that isn't a MT_SW connect code, or one with an address the app can't use, shows "That code isn't a MT_SW connect code." and connects to nothing. A network address needs a host, and a USB address needs a port name. A PIN in the code that isn't six digits from 100000 to 999999 (so no leading zero) is ignored, and pairing asks for it as usual.
+若扫描到的不是 mesh 连接码，或其中的地址应用无法使用，将显示“该码不是 mesh 连接码。”，且不会连接到任何设备。网络地址需要主机名，USB 地址需要端口名称。若连接码中的 PIN 码不是 100000 至 999999 之间的六位数（即不能以零开头），该 PIN 码会被忽略，配对时仍会照常要求输入。
 
-To make a connect code for the node you are connected to, tap **Print label** on the connection card. It prints a connect label on a Niimbot D110 or B1 label printer, the same way a [contact prints as a name tag](nodes#printing-a-name-tag), with the node's names beside the code under a SCAN TO CONNECT band on every label length. The bottom line says how scanning connects (Bluetooth, Wi-Fi or Ethernet, with "PIN" when the code carries one) and adds the node ID where it fits; a B1's card has the node ID on a line of its own. The button appears on an Android phone with Bluetooth, for a node connected over Bluetooth or the network; a USB connection has no code to share.
+要为您当前连接的节点制作连接码，请点击连接卡片上的 **打印标签**。它会在 Niimbot D110 或 B1 标签打印机上打印连接标签，方式与 [打印名牌](nodes#printing-a-name-tag) 相同：在每种标签长度上，节点名称都会位于 SCAN TO CONNECT 色带下方、连接码旁边。底行说明扫描如何连接（蓝牙、Wi-Fi 或以太网；若连接码包含 PIN 码，则会标注“PIN”），并在合适的位置加上节点 ID；B1 的卡片会将节点 ID 单独放在一行。该按钮只出现在带蓝牙的 Android 手机上，并且节点需通过蓝牙或网络连接；USB 连接没有可分享的连接码。
 
-> 🔒 **Security:** When the node is connected over Bluetooth and pairs with a fixed PIN from 100000 to 999999, the code carries that PIN, and anyone who scans the label can pair with the node. Turn off **Include the pairing PIN** in the print sheet to print the address alone. The PIN is never printed as text, and the app never sets or changes it. A node connected over the network, or one that pairs with a random PIN or none, gets a code with no PIN.
+> 🔒 **安全：** 当节点通过蓝牙连接，并使用 100000 至 999999 之间的固定 PIN 码配对时，连接码会包含该 PIN 码，任何扫描标签的人都可以与该节点配对。若只想打印地址，请关闭打印页面中的 **包含配对 PIN 码**。PIN 码绝不会以文字形式打印，应用也绝不会设置或更改它。通过网络连接的节点，或使用随机 PIN 码或无 PIN 码配对的节点，所获得的连接码不含 PIN 码。
 
-To change the pairing method, or to turn Bluetooth on for a node that ships with it off, open **Settings → Device configuration → Bluetooth**. See [Settings — Radio & User](settings-radio-user). For more information, see [Bluetooth configuration](https://meshtastic.org/docs/configuration/radio/bluetooth) on meshtastic.org.
+若要更改配对方式，或为出厂时关闭蓝牙的节点开启蓝牙，请打开 **设置 → 设备配置 → 蓝牙**。参见 [设置 — 设备与用户](settings-radio-user)。更多信息，请参阅 meshtastic.org 上的 [蓝牙配置](https://meshtastic.org/docs/configuration/radio/bluetooth)。
 
-Use the transport selector — a segmented button row below the connection card — to switch between the Bluetooth, Network, and USB transports (one is active at a time):
+请使用传输方式选择器（连接卡片下方的分段按钮行），在蓝牙、网络和 USB 传输之间切换（同一时间只有一种处于激活状态）：
 
-![Connections screen with the transport selector showing Bluetooth, Network, and USB](../../assets/screenshots/connections_transport_filters.png)
+![连接界面，传输方式选择器显示蓝牙、网络和 USB](../../assets/screenshots/connections_transport_filters.png)
 
-On hardware with no Bluetooth LE the selector leaves out **Bluetooth**, and on hardware with no USB host it leaves out **USB**. With **Network** as the only transport left, the selector is hidden.
+在不支持蓝牙低功耗的硬件上，选择器会省略 **蓝牙**；在没有 USB 主机功能的硬件上，选择器会省略 **USB**。若只剩 **网络** 一种传输方式，则会隐藏选择器。
 
-> 💡 **Tip:** If your node doesn't appear, check that it isn't already connected to another phone, or out of range.
+> 💡 **提示：** 如果您的节点没有出现，请检查它是否已连接到另一部手机，或是否超出了通信范围。
 
-The screen names anything on the app's side that is blocking a scan, with the fix attached:
+若应用这一侧有任何东西阻止扫描，界面会指出该问题，并附上解决办法：
 
-| What you see                                                | What it means                                                                                                                                                              |
-| ----------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| A card asking for **Nearby devices**                        | The permission has not been granted. **Grant permission** requests it; once Android stops prompting, the button becomes **Open settings**. |
-| **Bluetooth is off**                                        | The adapter is disabled — the card opens Bluetooth settings.                                                                                               |
-| **Bluetooth scanning also needs location services**         | Android 11 and older only: the permission is held but the system location toggle is off.                                                   |
-| No card, and **No Bluetooth devices seen** under the header | Nothing on this side is blocking the scan. The node is out of range, off, or already connected elsewhere.                                  |
+| 您看到的内容 | 含义 |
+|---|---|
+| 请求 **附近的设备** 的卡片 | 尚未授予该权限。**授予权限** 会发起请求；一旦 Android 停止提示，该按钮会变为 **打开设置**。 |
+| **蓝牙已关闭** | 适配器已禁用 — 该卡片会打开蓝牙设置。 |
+| **蓝牙扫描还需要位置服务** | 仅限 Android 11 及更旧版本：权限已授予，但系统的位置开关处于关闭状态。 |
+| 没有卡片，且标题下方显示 **未发现蓝牙设备** | 这一侧没有任何东西阻止扫描。节点超出范围、已关闭，或已连接到其他设备。 |
 
-The explanation lives in that card, not in the scan control: tapping **Scan for Bluetooth devices** after you have declined once asks Android again directly.
+相关说明显示在该卡片中，而不是扫描控件上：您拒绝过一次之后，点击 **扫描蓝牙设备** 会直接再次向 Android 发出请求。
 
-### Connection Status
+### 连接状态
 
-The **Connect** tab icon in the navigation bar shows the connection state by color:
+导航栏中的 **连接** 标签页图标会以颜色显示连接状态：
 
-| 图标 | State | 说明                                                                                                                                    |
-| -- | ----- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| 🟢 | 已连接   | Active link to the node. The badge shows the transport in use: Bluetooth, Wi-Fi, or USB               |
-| 🟠 | 正在连接  | Connecting, loading the node's config and node list, or reconnecting after a drop with a countdown to the next attempt                |
-| 🔴 | 已断开连接 | No active connection, or the app stopped trying after a failure. Tap **Connect** to try again                         |
-| 🟡 | 设备休眠中 | A power-saving node dropped its Bluetooth link to sleep. The app is waiting for it to wake and reconnect, not failing |
+| 图标 | 状态 | 说明 |
+|------|-------|-------------|
+| 🟢 | 已连接 | 与节点保持活动链路。徽章会显示所用的传输方式：蓝牙、Wi-Fi 或 USB |
+| 🟠 | 连接中 | 正在连接、正在加载节点的配置和节点列表，或在断开后倒计时重新连接 |
+| 🔴 | 已断开 | 没有活动连接，或应用在失败后已停止尝试。点击 **连接** 可重试 |
+| 🟡 | 设备休眠中 | 省电的节点已断开蓝牙链路进入休眠。应用正在等待它唤醒并重新连接，这不是失败 |
 
-These are the four states the app models. "Device sleeping" is normal on power-saving configurations and needs no action.
+这四种状态是应用所建模的全部状态。“设备休眠中”在省电配置下属于正常现象，无需任何操作。
 
-When connecting, a status indicator shows the current connection state — tap **Stop Connecting** to abandon the attempt:
+连接时，状态指示器会显示当前的连接状态 — 点击 **停止连接** 即可放弃此次尝试：
 
-![Connecting status](../../assets/screenshots/connections_connecting.png)
+![连接状态](../../assets/screenshots/connections_connecting.png)
 
-The status line names the step in progress: connecting to the radio, then loading its config and its node list. A step that lasts under half a second is skipped rather than flashed. After a drop it counts down to the next attempt. When an attempt fails, a line under it says why:
+状态行会显示正在进行的步骤：先连接到设备，然后加载其配置和节点列表。持续时间不到半秒的步骤会被跳过，不会闪现。断开后，它会倒计时直到下一次尝试。当某次尝试失败时，其下方的一行文字会说明原因：
 
-| 信息                                   | What to do                                                                                                                                                             |
-| ------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Radio not found                      | Turn the node on and move closer.                                                                                                                      |
-| Could not connect                    | Disconnect the node from any other app or device. Otherwise move closer, or forget the node in your Bluetooth settings and pair again. |
-| The radio needs pairing              | Pair when the system asks, with the PIN on the node's screen, or its fixed PIN if one is set.                                                          |
-| The radio turned the connection down | Usually a missing pairing: try again and enter the PIN when asked.                                                                     |
-| Pairing failed                       | Check the PIN and pair again.                                                                                                                          |
-| The connection dropped               | Move closer. The app keeps retrying.                                                                                                   |
-| 蓝牙已关闭                                | Turn it on. On Android 11 and older the message also names location services, which scanning needs there.                              |
+| 提示信息 | 应如何处理 |
+|---|---|
+| 未找到设备 | 打开节点电源并靠近一些。 |
+| 无法连接 | 将节点与其他任何应用或设备断开。否则请靠近一些，或在蓝牙设置中忘记该节点后重新配对。 |
+| 设备需要配对 | 在系统提示时配对，输入节点屏幕上的 PIN 码，或其固定 PIN 码（如已设置）。 |
+| 设备拒绝了连接 | 通常是缺少配对：请重试，并在提示时输入 PIN 码。 |
+| 配对失败 | 检查 PIN 码后重新配对。 |
+| 连接已断开 | 请靠近一些。应用会持续重试。 |
+| 蓝牙已关闭 | 请将其开启。在 Android 11 及更旧版本上，该提示还会提到位置服务，因为扫描在那些版本上需要它。 |
 
-The platform's own error text goes to the app log, not the card.
+平台本身的错误文字会记入应用日志，而不会显示在卡片上。
 
-Once connected, the connection card shows the node's name and firmware version, its signal strength over Bluetooth, and its LoRa modem preset and region, for example "Long Range - Fast · United States". A node on custom modem settings shows **Custom** in place of the preset. Tap the preset row to open the LoRa screen.
+连接后，连接卡片会显示节点的名称和固件版本、通过蓝牙的信号强度，以及其 LoRa 调制解调器预设和区域，例如“远距离 - 快速 · 美国”。若节点使用自定义调制解调器设置，则会以 **自定义** 代替预设名称。点击预设行即可打开 LoRa 界面。
 
-With no node chosen yet, the connection card reads **No device selected**. A pane with nothing to list says so under its header, with a hint:
+若尚未选择节点，连接卡片会显示 **未选择设备**。当某个面板没有可列出的内容时，其标题下方会说明这一点，并附带提示：
 
-| Pane | What it shows                                                                                                                                                                                                                                                                |
-| ---- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 蓝牙   | **No Bluetooth devices seen**, and "Ensure you're within range of the device." Start a scan from the header.                                                                                                                                 |
-| 网络   | **No network devices seen**, and "Ensure you're connected to the same network as the device." Shown only while nothing has been discovered and **Recent Network Devices** is empty. **Add device manually…** stays below it. |
-| USB  | **No USB devices detected**, and "Connect a device with a USB data cable to use serial." In a browser, **No serial devices added**, pointing at **Add serial device…**.                                                                      |
+| 面板 | 显示内容 |
+|---|---|
+| 蓝牙 | **未发现蓝牙设备**，以及“请确保您在设备的通信范围内。”从标题处开始扫描。 |
+| 网络 | **未发现网络设备**，以及“请确保您与设备连接到同一网络。”仅在尚未发现任何设备且 **最近的网络设备** 为空时显示。**手动添加设备…** 会保留在其下方。 |
+| USB | **未检测到 USB 设备**，以及“请用 USB 数据线连接设备，以使用串口。”在浏览器中则显示 **未添加串口设备**，并指向 **添加串口设备…**。 |
 
-### Troubleshooting Bluetooth
+### 蓝牙故障排除
 
-- **Node not found:** Turn Bluetooth off and back on. On Android 11 and older, also check that system location services are switched on. Those releases do not return scan results without them.
-- **Bluetooth scan couldn't start:** Try again, and toggle Bluetooth off and on if it repeats.
-- **Connection drops:** Move closer to the node; check for interference.
-- **Pairing failed, or pairing did not complete:** Check that the **Nearby devices** permission is granted, then pair again.
-- **Pairing rejected:** Forget the device in Android Bluetooth settings and retry.
-- **Could not establish a stable connection after repeated attempts:** The app stopped retrying after three failed handshakes. A node that keeps failing here is usually crashing on reconnect. Power-cycle the node, then tap it again on the **Connect** tab to start a fresh attempt.
+- **找不到节点：** 关闭蓝牙后再重新开启。在 Android 11 及更旧版本上，还要检查系统的位置服务是否已开启。这些版本在没有位置服务的情况下不会返回扫描结果。
+- **无法开始蓝牙扫描：** 请重试；若问题反复出现，请关闭再开启蓝牙。
+- **连接中断：** 靠近节点，并检查是否有干扰。
+- **配对失败，或配对未完成：** 检查是否已授予 **附近的设备** 权限，然后重新配对。
+- **配对被拒绝：** 在 Android 蓝牙设置中忘记该设备，然后重试。
+- **多次尝试后仍无法建立稳定连接：** 应用在三次握手失败后停止重试。在此处反复失败的节点，通常是在重新连接时崩溃。请给节点断电重启，然后在 **连接** 标签页上再次点击它，以开始新的尝试。
 
-## USB Serial
+## USB 串口
 
-USB connections provide a wired alternative, useful for desktop or when Bluetooth is unavailable.
+USB 连接提供了有线的替代方式，适用于电脑，或在蓝牙不可用时使用。
 
-### Setup
+### 设置
 
-1. Connect your node to your phone with a USB data cable. Charge-only cables carry no data lines, and a node on one never appears in the list.
-2. The app prompts for USB permission. Tap **Allow**.
-3. The connection is established automatically.
+1. 用 USB 数据线将您的节点连接到手机。仅供充电的数据线没有数据线路，使用这种线缆时，节点永远不会出现在列表中。
+2. 应用会请求 USB 权限。点击 **允许**。
+3. 连接会自动建立。
 
-> ℹ️ **Note:** USB connections require OTG support on Android devices.
+> ℹ️ **注意：** USB 连接需要 Android 设备支持 OTG。
 
-### Troubleshooting USB
+### USB 故障排除
 
-- **USB permission denied:** Unplug the node and plug it back in. Android asks again on reconnect.
-- **No node in the list:** Check that the cable carries data rather than only power, and that the phone supports OTG.
+- **USB 权限被拒绝：** 拔下节点再插回。重新连接时，Android 会再次请求权限。
+- **列表中没有节点：** 检查数据线是否传输数据，而不仅仅是供电，并且手机是否支持 OTG。
 
-## TCP/IP (Network)
+## TCP/IP（网络）
 
-Some MT_SW nodes support Wi-Fi/Ethernet connectivity, allowing TCP-based connections over your local network. Get the node onto your network first. Connect to it over Bluetooth or USB, open **Settings → Device configuration → Network**, and under **Wi-Fi Options** turn on **WiFi Enabled** and enter the **SSID** and **Password**. The Network screen appears only for nodes whose hardware supports Wi-Fi or Ethernet. Once the node has an address, come back and connect to it over the network.
+部分 mesh 节点支持 Wi-Fi/以太网连接，允许通过您的本地网络建立基于 TCP 的连接。请先将节点接入您的网络。通过蓝牙或 USB 连接到节点，打开 **设置 → 设备配置 → 网络**，然后在 **Wi-Fi 选项** 下开启 **WiFi 已启用**，并输入 **SSID** 和 **密码**。只有硬件支持 Wi-Fi 或以太网的节点才会显示网络界面。节点获得地址后，请回到这里，通过网络连接到它。
 
-### Connecting over the Network
+### 通过网络连接
 
-1. Make sure the node is on the same local network as your phone or desktop.
-2. On the **Connect** tab, select **Network** in the transport selector.
-3. Choose the node one of two ways:
-   - **Scan for network devices**: toggle this on to auto-discover nodes that advertise themselves on the local network (mDNS / `_meshtastic._tcp`). Discovered devices appear in the list; tap one to connect.
-   - **Add device manually…**: enter the node's IP address (or hostname) and port (default: `4403`), or a `ws://` or `wss://` URL to reach it over WebSocket (below).
-4. Previously used network addresses are remembered under **Recent Network Devices** for reconnection (touch & hold to remove one).
+1. 确保节点与您的手机或电脑位于同一本地网络。
+2. 在 **连接** 标签页上，于传输方式选择器中选择 **网络**。
+3. 通过以下两种方式之一选择节点：
+   - **扫描网络设备**：开启此项，可自动发现在本地网络上广播自身的节点（mDNS / `_meshtastic._tcp`）。发现的设备会出现在列表中；点击其中一个即可连接。
+   - **手动添加设备…**：输入节点的 IP 地址（或主机名）和端口（默认：`4403`），或输入 `ws://` 或 `wss://` 网址，以通过 WebSocket 连接（见下文）。
+4. 之前使用过的网络地址会保存在 **最近的网络设备** 下，以便重新连接（长按可删除某一项）。
 
 ### WebSocket
 
-A node whose firmware serves the WebSocket phone API answers at `/api/v1/ws`. Released firmware does not serve it yet. Enter its address as a URL, such as `ws://192.168.1.50` or `wss://meshtastic.local:9443`. The path defaults to `/api/v1/ws`, and the port goes in the URL, so the port field is not used. Nodes use a self-signed certificate that the app doesn't trust, so on Android and desktop connect with `ws://`.
+固件提供 WebSocket 手机 API 的节点会在 `/api/v1/ws` 上响应。正式发布的固件目前尚未提供此功能。请以网址形式输入其地址，例如 `ws://192.168.1.50` 或 `wss://meshtastic.local:9443`。路径默认为 `/api/v1/ws`，端口需写在网址中，因此不使用端口字段。节点使用应用不信任的自签名证书，因此在 Android 和桌面版上请使用 `ws://` 连接。
 
-If the node has nothing at `/api/v1/ws`, the app says its firmware doesn't support WebSocket connections yet and to update the firmware or connect over TCP. If it refuses the connection for another reason, or the address has a different path, the app says to check that the path is `/api/v1/ws` and that the node's firmware has the WebSocket API. The app refuses a WebSocket address on port `4403`, the node's TCP API, and one whose scheme doesn't fit the port: `ws://` on `443` or `9443`, the ports firmware serves TLS on. Addresses that differ only in the letter case of the scheme or host, or in a default port (`80` for `ws://`, `443` for `wss://`) are the same device.
+若节点在 `/api/v1/ws` 上没有任何响应，应用会提示其固件尚不支持 WebSocket 连接，并建议您更新固件或改用 TCP 连接。若因其他原因被拒绝连接，或地址的路径不同，应用会提示您检查路径是否为 `/api/v1/ws`，以及节点固件是否具备 WebSocket API。应用会拒绝端口为 `4403`（节点的 TCP API）的 WebSocket 地址，也会拒绝协议与端口不匹配的地址：`ws://` 用于 `443` 或 `9443` 端口，而这些端口是固件提供 TLS 的端口。仅在协议或主机的大小写上不同，或仅在默认端口（`ws://` 为 `80`，`wss://` 为 `443`）上不同的地址，会被视为同一设备。
 
-Network discovery uses mDNS, which only works when both your phone and the node are on the same subnet. If the phone is not on Wi-Fi at all, the app warns that a network scan may find nothing. On Android 17 and newer, the app needs the **Local network permission** to reach a node on your own Wi-Fi at all, not only to discover it, so typing the address by hand does not work around a denied permission. Grant it from the card on the Network pane, or from the **Permissions** section of **Settings**. A node on a public address, or one reached over a VPN, needs no permission.
+网络发现使用 mDNS，只有在您的手机和节点位于同一子网时才能工作。若手机完全没有连接 Wi-Fi，应用会警告网络扫描可能找不到任何设备。在 Android 17 及更新版本上，应用需要 **本地网络权限**，才能访问您自己 Wi-Fi 上的节点，而不仅仅是用于发现，因此手动输入地址无法绕过被拒绝的权限。请在 **网络** 面板的卡片上，或在 **设置** 的 **权限** 部分中授予该权限。位于公网地址上的节点，或通过 VPN 访问的节点，则无需该权限。
 
-### When to Use TCP
+### 何时使用 TCP
 
-- Node is on the same local network
-- Testing with a simulated node
-- Environments where Bluetooth has interference issues
+- 节点位于同一本地网络中
+- 使用模拟节点进行测试
+- 蓝牙存在干扰问题的环境
 
-### MPWRD-OS 系统 Wi-Fi 配置
+### mPWRD-OS 的 Wi-Fi 配网
 
-**Settings → Wi-Fi Provisioning for mPWRD-OS** is a separate, narrower tool. It sends Wi-Fi credentials over Bluetooth to **mPWRD-OS** devices only, using their own protocol. It does not configure Wi-Fi on an ordinary MT_SW node. It is available on Android, desktop and web.
+**设置 → mPWRD-OS 的 Wi-Fi 配网** 是一个单独的、功能更窄的工具。它使用 **mPWRD-OS** 设备自己的协议，通过蓝牙仅向这些设备发送 Wi-Fi 凭据。它不会为普通的 mesh 节点配置 Wi-Fi。此功能可在 Android、桌面版和网页版上使用。
 
-1. Open the screen and wait while the app searches over Bluetooth, then tap your device in the list. Each row shows the device's name and signal strength, and its Bluetooth address where the platform reports one (Android, and desktop on Linux). On macOS, iOS and in the browser the platform hides the address, so choose by name. Tap **Scan again** if the device is not listed. In a browser, **Choose device** opens the browser's own list.
-2. A link that names a device by address shows that address and **Connect** and **Cancel** buttons first. Compare the address with the one on the device, then tap **Connect**. Where the platform does not report addresses, the link can't be used: the screen says so and you choose the device yourself.
-3. Tap **Scan for networks**, then pick a network from **Available networks**, or turn on **Hidden network** and type the name into **Network name (SSID)**.
-4. Enter the **Password** and tap **Apply**.
-When the device joins the network, the screen shows **Device Connected** with its **IP Address** (**IP unavailable** when it didn't report one), and a **Complete Device Setup** card with the default sign-in and an **Open SSH Client** button. 通过 SSH 登录以更改默认用户名和密码。
+1. 打开该界面，等待应用通过蓝牙搜索，然后在列表中点击您的设备。每一行都会显示设备名称和信号强度，若平台提供，还会显示其蓝牙地址（Android 以及 Linux 上的桌面版）。在 macOS、iOS 和浏览器中，平台会隐藏地址，因此请按名称选择。若列表中没有您的设备，请点击 **重新扫描**。在浏览器中，**选择设备** 会打开浏览器自己的列表。
+2. 若链接按地址指定了设备，会先显示该地址，以及 **连接** 和 **取消** 按钮。请将该地址与设备上的地址进行比对，然后点击 **连接**。若平台不提供地址，则无法使用该链接：界面会说明这一点，您需要自行选择设备。
+3. 点击 **扫描网络**，然后在 **可用网络** 中选择一个网络；或开启 **隐藏网络**，并在 **网络名称（SSID）** 中输入名称。
+4. 输入 **密码**，然后点击 **应用**。
+设备加入网络后，界面会显示 **设备已连接** 及其 **IP 地址**（若设备未报告地址，则显示 **IP 不可用**），还会显示 **完成设备设置** 卡片，其中包含默认登录信息和 **打开 SSH 客户端** 按钮。通过 SSH 登录，即可更改默认的用户名和密码。
 
-If the scan reports **No networks found** or fails outright, move the phone closer to the device and scan again. If **Failed to apply Wi-Fi configuration** comes back, check the password and try again.
+若扫描结果为 **未找到网络**，或扫描完全失败，请将手机靠近设备后重新扫描。若出现 **应用 Wi-Fi 配置失败**，请检查密码后重试。
 
-## After Your First Connection
+## 首次连接之后
 
-Being connected is not the same as being able to transmit.
+已连接并不等于能够发送信号。
 
-A node leaves the factory with no LoRa region set, and it does not transmit until you set one. The first time you connect such a node, the app opens a guided setup, and the **Connect** tab shows a **Set your region** card that reopens it. The setup opens on an introduction (**Next**, or **Not now** to leave) and takes you through four choices before a summary:
+节点出厂时未设置 LoRa 区域，在您设置区域之前，它不会发送任何信号。您第一次连接此类节点时，应用会打开引导式设置，**连接** 标签页则会显示一张 **设置您的区域** 卡片，可重新打开该设置。设置首先显示介绍页（点击 **下一步**，或点击 **暂不** 离开），然后在汇总页之前引导您完成四项选择：
 
-1. **Region.** Search the list for the region you are in. The app suggests the one that matches your language and region settings; confirm it or pick another. **Next** stays unavailable until a region is chosen.
-2. **Preset.** The modem preset sets the range and speed of the mesh, and everyone on a mesh uses the same one. **Save** writes the region and the preset together. On firmware older than 2.8 the node restarts after saving, and the setup continues once it reconnects.
-3. **Name.** Enter the names other people see in their node lists and on their maps. On firmware that offers it, the page also has a **Status Message**. **Save** writes the names, and **Skip** moves on without saving. Licensed operators skip this page.
-4. **Nearby meshes.** On a node with the [Mesh Beacon](discovery#mesh-beacon) module, turn on **Listen for beacons** to keep invitations from nearby meshes, then tap **Join** or **Add channel** on one you have heard.
+1. **区域。** 在列表中搜索您所在的区域。应用会根据您的语言和区域设置推荐一个区域；请确认或选择其他区域。在选择区域之前，**下一步** 将保持不可用。
+2. **预设。** 调制解调器预设决定 mesh 的范围和速度，同一 mesh 上的所有人都使用相同的预设。点击 **保存** 会同时写入区域和预设。在 2.8 之前的固件上，节点会在保存后重启，并在重新连接后继续设置。
+3. **名称。** 输入其他人在节点列表和地图上看到的名称。若固件支持，该页面还会显示 **状态消息**。点击 **保存** 会写入名称，**跳过** 则不保存并继续。持有业余无线电执照的操作员可跳过此页。
+4. **附近的 mesh。** 在带有 [Mesh 信标](discovery#mesh-beacon) 模块的节点上，开启 **监听信标**，以接收附近 mesh 的邀请，然后对您听到的某个 mesh 点击 **加入** 或 **添加频道**。
 
-The setup writes only to the node you are connected to, and only while that connection holds. If you close the setup, the app doesn't open it for that node again on its own. Once the region is set, the card reads **Edit radio settings**. The **Settings** screen has a row for your own node that reads **Set up radio** until the region is set and **Edit radio settings** after.
+设置只会写入您所连接的节点，并且仅在该连接保持期间进行。若您关闭设置，应用不会自动再次为该节点打开它。区域设置完成后，该卡片将不再显示。**设置** 界面中有一行显示您自己节点的设置，在区域设置完成之前显示 **设置设备**，之后则显示 **编辑设备设置**。
 
-Once the region is set, the tab also warns you if the node is receive-only: a **Transmit is disabled** card, reading "This device can receive but will not send anything over LoRa." Tap it to open the LoRa screen and turn **Transmit Enabled** back on. An unset region already stops the node transmitting, so the app names that first and holds the transmit card back until you have set a region.
+区域设置完成后，若节点仅能接收，标签页还会发出警告：显示 **发射已禁用** 卡片，内容为“此设备可以接收，但不会通过 LoRa 发送任何内容。”点击该卡片即可打开 LoRa 界面，并重新开启 **允许发射**。未设置区域时，节点本身已经无法发射，因此应用会先说明这一点，并在您设置区域之前暂不显示发射卡片。
 
-These cards appear only for the node you are connected to when it is not in managed mode and its settings are writable.
+这些卡片只会在您所连接的节点上出现，并且该节点不处于托管模式、其设置可以写入时才会显示。
 
-For more information, see [Settings — Radio & User](settings-radio-user#lora-config).
+更多信息，请参见 [设置 — 设备与用户](settings-radio-user#lora-config)。
 
-### Transparent mode
+### 透明模式
 
-A node in transparent mode is the radio for another program, such as meshtasticd. It passes raw LoRa frames to that program and does nothing else, so messaging, positions, node updates and remote admin do not work from the app.
+处于透明模式的节点是另一个程序（例如 meshtasticd）的设备。它将原始 LoRa 数据帧传递给该程序，并且不执行其他任何操作，因此消息、位置、节点更新和远程管理都无法通过应用工作。
 
-When you connect to a node that has transparent mode on, the app shows a notice with two choices:
+当您连接到开启了透明模式的节点时，应用会显示一条提示，并提供两个选项：
 
-- **Turn off** clears transparent mode and leaves every other LoRa setting as it was. This stops any host that is using the node as its radio. The app reports success once the node confirms the setting is off. If the node still reports it on, or does not answer, the notice says so and offers **Retry**.
-- **Leave on** closes the notice. A **Transparent mode is on** card stays on the **Connections** tab for the rest of the connection; tap it to open the notice again. The notice also returns the next time you connect to the node.
+- **关闭** 会清除透明模式，并保留其他所有 LoRa 设置不变。这会停止任何将该节点用作其设备的主机。节点确认该设置已关闭后，应用会报告成功。若节点仍报告其已开启，或没有响应，提示会说明这一点，并提供 **重试**。
+- **保持开启** 会关闭该提示。在本次连接的剩余时间内，**连接** 标签页上会保留一张 **透明模式已开启** 卡片；点击它即可再次打开该提示。下次连接到该节点时，该提示也会再次出现。
 
-While transparent mode is on, the message composer is replaced by a line saying that sending is off, and a resend or a reaction is refused with the same reason. A reply typed into a message notification is refused too, and a notification says why.
+透明模式开启时，消息编辑器会被替换为一行说明发送已关闭的文字；重新发送或添加反应也会因相同的原因被拒绝。在消息通知中输入的回复同样会被拒绝，通知会说明原因。
 
-You can also change the setting on **Settings → LoRa**, on the **Advanced** card, for the node you are connected to. Turning it off there is confirmed the same way: the notice reads the setting back and reports the result. Turning it on is confirmed too: the save finishes once the node reports transparent mode on. Firmware that does not support transparent mode ignores the setting, and the save then says so.
+您也可以在 **设置 → LoRa** 中，于 **高级** 卡片上更改此设置，适用于您所连接的节点。在那里关闭它时，同样会得到确认：提示会读取该设置的实际值，并报告结果。开启它时也会得到确认：只有当节点报告透明模式已开启后，保存才会完成。不支持透明模式的固件会忽略该设置，此时保存会说明这一点。
 
-## Live Update
+## 自适应通知
 
-On Android 16 and newer, the **Connect** tab has a **Live Update** row while you are connected. It puts one thing you choose in the status bar and in the MT_SW notification in the notification shade; nothing changes inside the app:
+在 Android 16 及更新版本上，**设置** 中在信息部分的正上方（紧邻应用的通知管理）有一行 **自适应通知**。它会将您选择的一项内容显示在状态栏和服务通知中：
 
-- **Mesh status:** the connection, how many nodes are online, your unread messages and your node's battery. The status bar shows the nodes online, such as `5/12`.
-- **Track a node:** one node's battery, signal, when it was last heard, its hops and its distance from your node. The status bar shows its battery, or how long ago it was heard when it reports no battery. Pick the node from a list with favorites first, then the most recently heard, or search it by name.
+- **mesh 状态：** 关于您节点的所有信息 — 连接状态、在线节点数量、未读消息、电量、运行时间、频道负载和占用时间、流量（已发送、已接收、错误、重复、已转发）、噪声水平，以及硬件负载：处理器（CPU）、内存（RAM）、闪存、PSRAM 以及 Wi-Fi 信号强度（以节点报告的为准）。状态栏会显示在线节点数，例如 `5/12`。
+- **跟踪节点：** 所选节点的电量、信号、角色、频道负载和占用时间、流量，以及处理器和内存负载（即该节点最后发送的内容）、最后一次收到其信号的时间、其跳数，以及它与您节点的距离。若该节点不报告电量，状态栏则显示其距上次收到信号的时长。从列表中选择节点时，收藏的节点排在最前，然后是最近收到信号的节点，您也可以按名称搜索。
 
-Tap the row to start one or switch to the other. Only one runs at a time, and it is off until you start it. On a node's details, **Track in Live Update** starts tracking that node directly.
+点击该行即可启动某一模式、切换到另一模式或将其停止。同一时间只能运行一种模式，并且在您启动之前它是关闭的。在节点的详情页上，**在自适应通知中跟踪** 可直接开始跟踪该节点。
 
-While one runs, the row says what it shows and has a **Stop** button, and the notification itself has a **Stop Live Update** action. Either ends it and leaves the radio connected; the notification goes back to its usual connection state and mesh statistics.
+运行期间，该行会说明它正在显示什么，并带有 **停止** 按钮；服务通知本身也有 **停止自适应通知** 操作。两者都会结束该模式，并保持设备连接；通知会恢复为平常的连接状态和 mesh 统计信息。
 
-A dropped link keeps it running and shows the connection state until the node is back. Disconnecting, switching nodes, or deleting or ignoring the tracked node stops it. If the row says Live Updates are turned off for MT_SW, Android shows it as an ordinary notification until you allow them in system settings.
+链路断开时，该模式会继续运行，并显示连接状态，直到节点恢复为止。断开连接、切换节点，或删除或忽略被跟踪的节点，都会停止它。若该行显示应用的自适应通知已关闭，Android 会将其显示为普通通知，直到您在系统设置中允许它们为止。
 
-## Reconnection Behavior
+## 重新连接的行为
 
-The app reconnects to the last selected node on startup. You can switch transports from the **Connect** tab at any time.
+应用会在启动时重新连接到您最后选择的节点。您可以随时在 **连接** 标签页上切换传输方式。
 
-A node serves one WebSocket connection at a time. When another app takes it ("Another app took this radio's WebSocket connection"), or the node closes it over a message that was too large, the app does not reconnect on its own, even when the network comes back. Connect again from the **Connect** tab to take it back.
+一个节点同一时间只提供一个 WebSocket 连接。当另一个应用接管了它（“另一个应用接管了该设备的 WebSocket 连接”），或节点因消息过大而关闭了连接时，即使网络恢复，应用也不会自动重新连接。请在 **连接** 标签页上再次连接，以重新接管。
 
-To disconnect, tap the disconnect button on the **Connect** tab:
+要断开连接，请点击 **连接** 标签页上的断开按钮：
 
-![Disconnect from the node](../../assets/screenshots/connections_disconnect.png)
+![从节点断开连接](../../assets/screenshots/connections_disconnect.png)
 
-## Quick Settings Tile
+## 快速设置磁贴
 
-On Android you can add a **MT_SW** tile to Quick Settings: pull down the notification shade, tap the edit (pencil) button, and drag the tile into place.
+在 Android 上，您可以将 **MT_SW_APP** 磁贴添加到快速设置中：下拉通知栏，点击编辑（铅笔）按钮，然后将磁贴拖到合适的位置。
 
-- **Connected** - the tile is on and shows your node's short name. Tap it to disconnect, the same as the disconnect button on the **Connect** tab.
-- **Connecting** - the tile is on and reads "Connecting". Tap it to cancel.
-- **Disconnected** or **Device sleeping** - the tile is off. Tap it to reconnect to the node you last selected.
-- **No device selected** - tap the tile to open the **Connect** tab and pick a node.
+- **已连接** — 磁贴处于开启状态，并显示您节点的短名称。点击即可断开连接，效果与 **连接** 标签页上的断开按钮相同。
+- **连接中** — 磁贴处于开启状态，并显示“连接中”。点击即可取消。
+- **已断开** 或 **设备休眠中** — 磁贴处于关闭状态。点击即可重新连接到您最后选择的节点。
+- **未选择设备** — 点击磁贴即可打开 **连接** 标签页，并选择一个节点。
 
-Disconnecting forgets the selected node, so after a disconnect the tile opens the **Connect** tab. If Android does not let the app reconnect in the background, the tile opens the app instead and the connection starts from there. On a locked phone the tile asks you to unlock first.
+断开连接会忘记所选节点，因此断开后，磁贴会打开 **连接** 标签页。若 Android 不允许应用在后台重新连接，磁贴会改为打开应用，连接将从那里开始。手机锁定时，磁贴会要求您先解锁。
 
-## Desktop Connections
+## 桌面版连接
 
-On Desktop (Linux/macOS/Windows), the app supports:
+在桌面版（Linux/macOS/Windows）上，应用支持：
+- **蓝牙（BLE）** — 通过 Kable 库实现；可在 macOS、Linux 和 Windows 上使用
+- **USB 串口** — 主要的有线连接方式
+- **TCP/IP** — 用于通过网络连接的节点，或使用 `ws://` 网址的 [WebSocket](#websocket)
 
-- **Bluetooth (BLE)** — via the Kable library; works on macOS, Linux, and Windows
-- **USB Serial** — primary wired connection method
-- **TCP/IP** — for network-connected nodes, or [WebSocket](#websocket) with a `ws://` URL
+有关各平台的具体细节和键盘快捷键，请参见 [桌面应用](desktop)。
 
-See [Desktop App](desktop) for platform-specific details and keyboard shortcuts.
+## 网页版连接
 
-## Web Connections
+网页应用通过浏览器自身的蓝牙和串口接口连接设备，并通过网络上的 [WebSocket](#websocket) 连接，因此可用的功能取决于浏览器：
 
-The web app reaches a radio through the browser's own Bluetooth and serial APIs, and over [WebSocket](#websocket) on the network, so what it offers depends on the browser:
+| 传输方式 | 支持的环境 |
+|---|---|
+| 蓝牙 | Windows、macOS、ChromeOS 和 Android 上的 Chrome、Edge 和 Opera。Linux 上的 Chrome 需要 `chrome://flags/#enable-experimental-web-platform-features`。 |
+| USB 串口 | 电脑上的 Chrome、Edge 和 Opera。 |
+| 网络 | 所有浏览器，连接到提供 WebSocket 手机 API 的节点。浏览器无法在 `4403` 端口上打开 TCP 连接。 |
 
-| 传输方式       | Works in                                                                                                                                                                           |
-| ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 蓝牙         | Chrome, Edge and Opera on Windows, macOS, ChromeOS and Android. Chrome on Linux needs `chrome://flags/#enable-experimental-web-platform-features`. |
-| USB serial | Chrome, Edge and Opera on a computer.                                                                                                                              |
-| 网络         | Every browser, to a node that serves the WebSocket phone API. A browser cannot open the TCP connection on port `4403`.                             |
+选择器只显示该浏览器支持的传输方式，卡片会说明缺少什么，以及哪些浏览器支持它。Firefox 和 Safari 既不支持蓝牙也不支持串口，因此它们只提供 **网络**。
 
-The selector shows only the transports this browser has, and a card names what is missing and which browsers have it. Firefox and Safari have neither Bluetooth nor serial, so they offer only **Network**.
+- **蓝牙：** **扫描蓝牙设备** 会打开浏览器的设备选择器。在那里选择节点即为确定选择，应用会立即连接。若节点需要配对，系统会要求输入 PIN 码，即节点屏幕上的 PIN 码或其固定 PIN 码。
+- **USB 串口：** 浏览器只列出您允许此网站使用的端口，因此插入的节点不会自动出现。**添加串口设备…** 会打开浏览器的端口选择器，并过滤为 mesh 节点所用的 USB 串口芯片和主板，然后连接到您选择的端口。**显示所有串口…** 会打开未经过滤的选择器。已知的主板会以名称显示，例如 RAK4631；其他端口则以其芯片或 USB ID 显示。
+- **网络：** **手动添加设备…** 接受 `ws://` 或 `wss://` 网址，或仅主机名。仅主机名若使用固件提供 TLS 的端口 `443` 或 `9443`，则以 `wss://` 连接；若使用端口 `80`，则以 `ws://` 连接；若使用其他任何端口，则当页面本身通过 `https://` 打开时使用 `wss://`，否则使用 `ws://`。在 meshtasticd 上请使用端口 `9443`：除非设置了 `HTTPBindAll`，否则其普通的 `HTTPPort` 只监听节点本身。IPv6 地址需要放在方括号中，例如 `[fd00::1]`。浏览器中不提供网络扫描。`wss://` 地址需要先接受节点的证书：请在浏览器标签页中打开 `https://` 加上节点的地址和端口，例如 `https://192.168.1.50:9443`，然后接受警告。首次从通过 `https://` 打开的页面访问节点时，Chrome 会请求允许本地网络访问；某些浏览器会阻止此类页面访问 `ws://` 地址，因此在这种情况下请使用 `wss://`。浏览器不会告诉页面 WebSocket 失败的原因，因此应用的提示会列出您应检查的、其所尝试地址的相关项目。
 
-- **Bluetooth:** **Scan for Bluetooth devices** opens the browser's device chooser. Picking a node there is the selection, and the app connects at once. A node that needs pairing makes the system ask for its PIN, the one on the node's screen or its fixed PIN.
-- **USB serial:** the browser lists only the ports you have allowed this site to use, so a plugged-in node does not appear on its own. **Add serial device…** opens the browser's port chooser, filtered to the USB serial chips and boards MT_SW nodes use, and connects to the port you pick. **Show all serial ports…** opens it unfiltered. A known board shows by name, such as RAK4631, and other ports by their chip or USB ID.
-- **Network:** **Add device manually…** takes a `ws://` or `wss://` URL, or a bare host. A bare host on port `443` or `9443`, the ports firmware serves TLS on, connects with `wss://`, and on port `80` with `ws://`; on any other port it uses `wss://` when the page itself was opened over `https://` and `ws://` otherwise. On meshtasticd use port `9443`: its plain `HTTPPort` listens only on the node itself unless `HTTPBindAll` is set. An IPv6 address goes in brackets, such as `[fd00::1]`. There is no network scan in a browser. A `wss://` address needs the node's certificate accepted first: open `https://` and the node's address and port in a tab, such as `https://192.168.1.50:9443`, and accept the warning. Chrome asks to allow local network access the first time a page opened over `https://` reaches a node; some browsers block a `ws://` address from such a page, so use `wss://` there. A browser does not tell the page why a WebSocket failed, so the app's message lists what to check for the address it tried.
+## 相关主题
 
-## Related Topics
-
-- [Getting Started](onboarding) — first-launch setup and permissions
-- [Settings — Radio & User](settings-radio-user) — Bluetooth, region, and network configuration
-- [Messages & Channels](messages-and-channels) — send your first message once the node is connected
-- [Nodes](nodes) — see who else is on your mesh
-- [Desktop App](desktop) — desktop-specific connection details
-- [Supported devices](https://meshtastic.org/docs/hardware/devices) — full list of compatible nodes on meshtastic.org
+- [入门指南](onboarding) — 首次启动的设置和权限
+- [设置 — 设备与用户](settings-radio-user) — 蓝牙、区域和网络配置
+- [消息与频道](messages-and-channels) — 节点连接后发送您的第一条消息
+- [节点](nodes) — 查看 mesh 上的其他成员
+- [桌面应用](desktop) — 桌面版专有的连接细节
+- [支持的设备](https://meshtastic.org/docs/hardware/devices) — meshtastic.org 上兼容节点的完整列表

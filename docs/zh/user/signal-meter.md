@@ -1,9 +1,9 @@
 ---
-title: How the MT_SW Signal Meter Works
-parent: User Guide
+title: MT_SW 信号计的工作原理
+parent: 使用文档
 nav_order: 15
-last_updated: 2026-12-02
-description: How the signal meter rates quality from SNR relative to the LoRa modem preset — spread spectrum, presets, and what the bars really mean.
+last_updated: 2026-10-21
+description: How the Signal Meter rates quality from SNR relative to the LoRa modem preset — spread spectrum, presets, and what the bars really mean.
 aliases:
   - signal
   - signal-meter
@@ -11,59 +11,61 @@ aliases:
   - rssi
 ---
 
-# How the MT_SW Signal Meter Works
+# MT_SW 信号计的工作原理
 
-The MT_SW signal meter — the bars or status color next to a node — is calculated differently from the bars on a cell phone or Wi-Fi router. This page explains what it measures and why the same reading can mean something different on another preset.
+节点旁边的信号计 — 即信号格或状态颜色 — 的计算方式不同于手机或 Wi-Fi 路由器上的信号格。本页说明它测量的是什么，以及为什么同一读数在另一个预设上可能意味着不同的含义。
 
-## RSSI and SNR
+## RSSI 与 SNR
 
-Every time the LoRa radio receives a message, it reports two measurements:
+每当 LoRa 无线电收到一条消息时，它都会报告两项测量值：
 
-- **RSSI (Received Signal Strength Indicator)** — the raw power hitting the antenna.
-- **SNR (Signal-to-Noise Ratio)** — how far the signal stands above the background noise.
+- **RSSI（接收信号强度指示）** — 到达天线的原始功率。
+- **SNR（信噪比）** — 信号比背景噪声高出多少。
 
-> 💡 **Tip:** Think of RSSI as how loud a friend is talking and SNR as how easily you can pick their voice out of the noise in the room. A friend shouting at a rock concert can be loud (high RSSI) yet unintelligible (bad SNR), while a whisper in a quiet library is faint (low RSSI) yet perfectly clear (great SNR).
+> 💡 **提示：** 可以把 RSSI 想象成朋友说话的音量，把 SNR 想象成您在房间的噪音中辨认出他声音的难易程度。在摇滚音乐会上大喊的朋友声音可能很大（高 RSSI），却听不清（SNR 很差）；而安静图书馆里的耳语很微弱（低 RSSI），却非常清晰（SNR 极好）。
 
-## Decoding Below the Noise Floor
+## 低于本底噪声的解码
 
-Standard radios such as FM or Wi-Fi lose a signal to static once the background noise is louder than it (a negative SNR). LoRa's spread spectrum modulation lets the radio pull a signal out of the noise even when the noise is louder, so negative SNR values are common and expected in MT_SW — for example, −10 dB means the signal is 10 decibels weaker than the background noise.
+FM 或 Wi-Fi 等标准无线电在背景噪声比信号更响时（即负 SNR），就会被静电淹没。LoRa 的扩频调制让无线电即使在噪声更响时也能从噪声中提取信号，因此负 SNR 值在 LoRa 上很常见，也属正常 — 例如 −10 dB 表示信号比背景噪声弱 10 分贝。
 
-Each modem preset has an SNR limit: the lowest SNR at which that preset can still decode a message. Slower presets tolerate a weaker, noisier signal (a more negative limit, longer range); faster presets need a stronger signal (a less negative limit, shorter range). The limit is set by the spreading factor alone, from −7.5 dB at SF7 to −20 dB at SF12. With custom LoRa settings (**Use modem preset** off), the limit is the one for the spreading factor you set.
+每个调制解调器预设都有一个 SNR 限值：该预设仍能解码一条消息的最低 SNR。较慢的预设能容忍更弱、更嘈杂的信号（限值更负，距离更远）；较快的预设需要更强的信号（限值较不负，距离较近）。
 
-## Rating Signal Quality
+## 评定信号质量
 
-The app rates signal quality (None, Bad, Fair, or Good) from SNR relative to your radio's SNR limit: its preset's, or its spreading factor's on custom LoRa settings. When RSSI and a noise-floor reading are both available, it also rates the difference between them against that limit and uses the worse rating. Otherwise, it uses SNR alone.
+应用根据相对于当前预设 SNR 限值的 SNR 来评定信号质量（无、差、一般或良好）。当 RSSI 和本底噪声读数都可用时，它还会根据二者之差相对于该限值进行评定，并采用较差的那个结果。否则，只使用 SNR。
 
-Because the rating is relative to the preset, the same SNR rates differently on different presets. An SNR of −16 dB rates Good on Long Fast (SNR limit −17.5 dB) but None on Short Fast (SNR limit −7.5 dB). Let `limit` be your radio's SNR limit:
+在手动 LoRa 配置（无预设）下，基准值取自该配置的扩频因子（SF），与具有相同 SF 的预设相同。窄带和 Lite 频段有各自的限值（窄带在 SF7 时为 -3/-7/-12 dB，Lite 在 SF9 时为 -5/-10/-15 dB），并且每提高一级 SF 就降低 2.5 dB。
 
-| Level | Bars | Criteria                                                       | Meaning                                                                                             |
-| ----- | ---- | -------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
-| 良好    | Full | SNR above `limit`                                              | Comfortably above the demodulation floor — a healthy connection.                    |
-| 一般    | 3    | less than 5.5 dB below `limit`                 | Decodable, but approaching the floor.                                               |
-| 差     | 2    | 5.5 dB to 7.5 dB below `limit` | At the edge of what the preset can recover.                                         |
-| 无     | 1    | more than 7.5 dB below `limit`                 | Far below the preset's floor; further packets from this node are likely to be lost. |
+由于评定是相对于预设而言的，相同的 SNR 在不同预设上评定结果也不同。SNR 为 −16 dB 时，在长距离快速（SNR 限值 −17.5 dB）上评定为良好，但在近距离快速（SNR 限值 −7.5 dB）上则为无。设 `limit` 为当前预设的 SNR 限值：
 
-The icon never goes blank, so count the bars carefully: a single bar means None, not a weak but usable link, and Good is a solid wedge rather than a set of bars. A gray three-bar icon labeled Unknown is a different state again — the packet carried no SNR measurement at all, which is not the same as measuring one and finding it too weak.
+| 等级 | 信号格 | 判定标准 | 含义 |
+|-------|---------|----------|---------|
+| 良好 | 满格 | SNR 高于 `limit` | 明显高于解调基准 — 连接状况良好。 |
+| 一般 | 3 格 | 低于 `limit` 5.5 dB 以内 | 可以解码，但接近基准。 |
+| 差 | 2 格 | 低于 `limit` 5.5 dB 至 7.5 dB | 处于该预设能够恢复的边缘。 |
+| 无 | 1 格 | 低于 `limit` 超过 7.5 dB | 远低于该预设的基准；此节点的后续数据包很可能丢失。 |
 
-> ℹ️ **Note:** Traceroute and neighbor-info SNR colors use the same limit. RSSI text has separate strength colors: green above −115 dBm, yellow above −120 dBm, orange above −126 dBm, and red at or below −126 dBm.
+该图标从不留空，因此请仔细数格：只有一格表示无，而不是虽弱但可用的链路；良好则是一个实心楔形，而不是一组格子。标有"未知"的灰色三格图标是另一种状态 — 该数据包没有携带任何 SNR 测量值，这与测量后发现信号太弱并不是一回事。
 
-## Diagnosing Local Interference
+> ℹ️ **注意：** 路由追踪和邻居信息的 SNR 颜色同样使用当前预设的限值。RSSI 文字有单独的强度颜色：高于 −115 dBm 为绿色，高于 −120 dBm 为黄色，高于 −126 dBm 为橙色，等于或低于 −126 dBm 为红色。
 
-A great RSSI paired with a one- or two-bar rating (None or Bad) points to local interference, not distance. A cheap power supply, a noisy computer, or a nearby transmitter can create enough static to drown out an otherwise strong signal.
+## 诊断本地干扰
 
-## Where Signal Information Appears
+很强的 RSSI 配上一到两格的评定（无或差），说明问题出在本地干扰，而不是距离。廉价的电源、嘈杂的电脑或附近的发射器都可能产生足够的静电，淹没原本很强的信号。
 
-In the app, signal data appears in several places:
+## 信号信息显示在哪里
 
-- **Node list** — a signal-bars icon, shown only for nodes your node heard directly over LoRa. A node reached through a relay shows its hop count instead, because the SNR your node measured describes the last hop, not the whole path
-- **Node detail** — SNR, RSSI, and the quality word in the **Details** card at the top of the screen
-- **Traceroute** — per-hop signal quality for each relay node
-- **Signal Quality** — historical SNR and RSSI data in the metrics charts
+在应用中，信号数据出现在以下几个地方：
 
-![Node list entry showing a Good signal rating: 12.5 dB SNR, −42 dBm RSSI, and the green signal-strength icon](../../assets/screenshots/nodes_signal_info.png)
+- **节点列表** — 信号格图标，仅显示您的节点直接通过 LoRa 听到的节点。经由中继到达的节点改为显示其跳数，因为您的节点测得的 SNR 描述的是最后一跳，而不是整条路径
+- **节点详情** — **详情** 卡片顶部的 SNR、RSSI 和质量描述词
+- **路由追踪** — 每个中继节点的逐跳信号质量
+- **信号质量** — 指标图表中的历史 SNR 和 RSSI 数据
 
-## Related Topics
+![节点列表条目，显示良好的信号评定：12.5 dB SNR、−42 dBm RSSI 以及绿色信号强度图标](../../assets/screenshots/nodes_signal_info.png)
 
-- [Nodes](nodes) — where signal bars appear in the node list
-- [Node Metrics](node-metrics) — SNR/RSSI history and the per-node signal quality reference
-- [Settings — Radio & User](settings-radio-user) — modem presets and their SNR limits
+## 相关主题
+
+- [节点](nodes) — 信号格在节点列表中的显示位置
+- [节点指标](node-metrics) — SNR/RSSI 历史以及每个节点的信号质量参考
+- [设置 — 设备与用户](settings-radio-user) — 调制解调器预设及其 SNR 限值
