@@ -45,7 +45,7 @@ internal enum class WindowKind {
     BOTTOM,
 }
 
-private const val CLOSE_MS = 250
+private const val CLOSE_MS = 320
 
 /** A window whose answer did not close it comes back after this long. */
 private const val RETURN_AFTER_MS = 400L

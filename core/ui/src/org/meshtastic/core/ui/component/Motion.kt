@@ -41,12 +41,12 @@ import kotlin.math.roundToInt
 /*
  * The one place for the pace and the curve of the movements inside a screen (between screens: PageTransitions.kt,
  * columns: DesktopThreeColumns.kt). The times here are the ones at the default slider position (×2); they follow the
- * sliders in Look, so "no animation" is really none. The pace to match is switching the tabs (about 600 ms).
+ * sliders in Look, so "no animation" is really none. Parts that slide in take a little longer than switching the tabs.
  * Parts that open and close: ExpandMotion (MotionScale.kt).
  */
 
 /** A part that appears, disappears or changes its size (card and window slider). */
-const val MOTION_APPEAR_MS = 600
+const val MOTION_APPEAR_MS = 750
 
 /** A state that changes in place: a colour, an icon, the fill of a bar (colour changes slider). */
 const val MOTION_CHANGE_MS = 300
