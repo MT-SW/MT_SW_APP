@@ -19,6 +19,7 @@
     android:label="@string/widget_traceroute_label"
     android:description="@string/widget_traceroute_description"
     android:initialLayout="@layout/glance_default_loading_layout"
+    android:previewLayout="@layout/widget_traceroute_preview"
     android:minWidth="180dp"
     android:minHeight="110dp"
     android:targetCellWidth="3"

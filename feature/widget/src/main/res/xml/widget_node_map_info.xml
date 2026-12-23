@@ -19,6 +19,7 @@
     android:label="@string/widget_node_map_label"
     android:description="@string/widget_node_map_description"
     android:initialLayout="@layout/glance_default_loading_layout"
+    android:previewLayout="@layout/widget_node_map_preview"
     android:minWidth="180dp"
     android:minHeight="110dp"
     android:targetCellWidth="3"
