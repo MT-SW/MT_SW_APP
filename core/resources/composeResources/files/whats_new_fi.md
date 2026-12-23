@@ -25,6 +25,7 @@
 - **Varoitus läpinäkyvästä tilasta.** Kun laite vain välittää raakasignaaleja toiselle ohjelmalle, sovellus varoittaa, keskeyttää lähetyksen ja antaa mahdollisuuden poistaa tämän tilan käytöstä.
 - **Punainen avoin lukko keskustelussa.** Kanavan avaimella salattu vastaus pysyy samassa yksityisessä keskustelussa ja on merkitty.
 ## better | Parannukset
+- **Selainversio:** paketit tallentuvat nopeammin hitailla tai kuormitetuilla tietokoneilla.
 - **Uusi karttamoottori.** Kartta käyttää kaikilla laitteilla uudistettua moottoria; ulkoasu ja käyttö pysyvät ennallaan.
 - Tekoälymallit ovat luettelossa pienimmästä suurimpaan.
 - **Tumma kartta tummassa teemassa.** Ennen kuin valitset kartan listalta, kartta on tummassa teemassa tumma; ”OpenStreetMap – Tummempi kartta” on myös listalla.

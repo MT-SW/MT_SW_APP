@@ -25,6 +25,7 @@
 - **Warnung zum Transparenzmodus.** Wenn das Gerät nur rohe Signale an ein anderes Programm weitergibt, warnt die App, hält das Senden an und erlaubt, diesen Modus auszuschalten.
 - **Rotes offenes Schloss im Chat.** Eine mit dem Kanalschlüssel verschlüsselte Antwort bleibt im selben privaten Chat und ist markiert.
 ## better | Verbesserungen
+- **Browserversion:** Pakete werden auf langsamen oder ausgelasteten Computern schneller gespeichert.
 - **Neue Kartenengine.** Die Karte nutzt auf allen Geräten eine neu aufgebaute Engine; Aussehen und Bedienung bleiben gleich.
 - Die KI-Modelle in der Liste sind vom kleinsten zum größten sortiert.
 - **Dunkle Karte bei dunklem Design.** Solange du keine Karte aus der Liste wählst, ist die Karte bei dunklem Design dunkel; „OpenStreetMap – Dunklere Karte“ steht ebenfalls in der Liste.

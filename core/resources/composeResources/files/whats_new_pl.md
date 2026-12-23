@@ -25,6 +25,7 @@
 - **Ostrzeżenie o trybie przezroczystym.** Gdy urządzenie tylko przekazuje surowe sygnały do innego programu, aplikacja ostrzega, wstrzymuje wysyłanie i pozwala wyłączyć ten tryb.
 - **Czerwona otwarta kłódka w rozmowie.** Odpowiedź zaszyfrowana kluczem kanału zostaje w tej samej rozmowie prywatnej i jest oznaczona.
 ## better | Ulepszenia
+- **Wersja w przeglądarce:** pakiety zapisują się szybciej na słabszych lub zajętych komputerach.
 - **Nowy silnik mapy.** Mapa korzysta z przebudowanego silnika na wszystkich urządzeniach; wygląd i obsługa zostają takie same.
 - Modele AI na liście są ułożone od najmniejszego do największego.
 - **Ciemna mapa przy ciemnym motywie.** Dopóki nie wybierzesz mapy z listy, przy ciemnym motywie mapa jest ciemna; „OpenStreetMap – ciemna” jest też na liście.
