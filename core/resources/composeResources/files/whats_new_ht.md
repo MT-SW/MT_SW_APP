@@ -25,6 +25,7 @@
 - **Avètisman mòd transparan.** Lè aparèy la sèlman voye siyal kri bay yon lòt pwogram, aplikasyon an avèti, sispann voye epi kite ou etenn mòd sa a.
 - **Kadna louvri wouj nan konvèsasyon an.** Repons ki chifre ak kle kanal la rete nan menm konvèsasyon prive a e make.
 ## better | Amelyorasyon
+- Modèl IA yo nan lis la klase soti nan pi piti a rive nan pi gwo a.
 - **Kat fonse nan tèm fonse a.** Jiskaske ou chwazi yon kat nan lis la, kat la fonse nan tèm fonse a; « OpenStreetMap – Kat ki pi fonse » se nan lis la tou.
 - **Ekran ki pi dous.** Kat la parèt tou dousman, lis chwa yo louvri anba bouton yo, epi mesaj ak onglè yo deplase san sote.
 - **Vèsyon navigatè a.** Li chaje pi vit, li gen yon jounal pou telechaje ak fonksyon ki te manke, tankou sirèn SOS la, foto kamera wèb la ak etikèt yo.

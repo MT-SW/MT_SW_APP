@@ -25,6 +25,7 @@
 - **Varning för transparent läge.** När enheten bara vidarebefordrar råa signaler till ett annat program varnar appen, pausar sändningen och låter dig stänga av läget.
 - **Rött öppet hänglås i konversationen.** Ett svar krypterat med kanalnyckeln stannar i samma privata konversation och är markerat.
 ## better | Förbättringar
+- AI-modellerna i listan är sorterade från minst till störst.
 - **Mörk karta i mörkt tema.** Tills du väljer en karta i listan är kartan mörk i mörkt tema; „OpenStreetMap – Mörkare karta“ finns också i listan.
 - **Jämnare skärm.** Kartan tonar in lugnt, vallistor fälls ut från under sin knapp, och meddelanden och flikar rör sig utan hack.
 - **Webbläsarversion.** Laddar snabbare, har en logg att ladda ner och de funktioner som saknades, till exempel SOS-sirenen, webbkamerabilder och etiketter.

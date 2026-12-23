@@ -25,6 +25,7 @@
 - **Paralajmërim për modalitetin transparent.** Kur pajisja vetëm përcjell sinjale të papërpunuara te një program tjetër, aplikacioni paralajmëron, ndalon dërgimin dhe të lejon ta çaktivizosh këtë modalitet.
 - **Kyçi i kuq i hapur në bisedë.** Përgjigjja e enkriptuar me çelësin e kanalit mbetet në të njëjtën bisedë private dhe është e shënuar.
 ## better | Përmirësime
+- Modelet e IA-së në listë janë renditur nga më i vogli te më i madhi.
 - **Hartë e errët me temë të errët.** Derisa të zgjidhni një hartë nga lista, me temë të errët harta është e errët; «OpenStreetMap – Hartë më e errët» është gjithashtu në listë.
 - **Ekran më i qetë.** Harta shfaqet butë, listat e zgjedhjes hapen nga poshtë butonit të tyre, dhe mesazhet dhe skedat lëvizin pa tronditje.
 - **Versioni për shfletuesin.** Ngarkohet më shpejt, ka një regjistër për shkarkim dhe veçoritë që i mungonin, si sirena SOS, fotot nga kamera e internetit dhe etiketat.

@@ -25,6 +25,7 @@
 - **Figyelmeztetés átlátszó módra.** Ha az eszköz csak nyers jeleket továbbít egy másik programnak, az alkalmazás figyelmeztet, szünetelteti a küldést, és lehetővé teszi ennek a módnak a kikapcsolását.
 - **Nyitott piros lakat a beszélgetésben.** A csatornakulccsal titkosított válasz ugyanabban a privát beszélgetésben marad, és meg van jelölve.
 ## better | Fejlesztések
+- Az MI-modellek a listában a legkisebbtől a legnagyobbig sorakoznak.
 - **Sötét térkép sötét témánál.** Amíg nem választasz térképet a listából, sötét témánál a térkép sötét; az „OpenStreetMap – Sötétebb térkép” is szerepel a listán.
 - **Simább képernyő.** A térkép finoman megjelenik, a választólisták a gombjuk alól nyílnak ki, az üzenetek és fülek pedig ugrálás nélkül mozognak.
 - **Böngészős változat.** Gyorsabban töltődik be, van letölthető naplója, és azok a funkciók, amelyek hiányoztak, például az SOS-sziréna, a webkamera-képek és a címkék.

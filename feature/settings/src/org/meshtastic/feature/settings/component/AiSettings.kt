@@ -470,10 +470,10 @@ internal fun AiSettings() {
         )
     }
     families.getOrNull(shownIndex)?.let { family ->
-        // The recommended model of the family is always the first one.
+        // Within a family: from the smallest to the biggest.
         models
             .filter { it.family == family }
-            .sortedBy { if (role in it.recommendedFor) 0 else 1 }
+            .sortedBy { it.sizeMb }
             .forEach { model ->
                 ModelRow(
                     model = model,

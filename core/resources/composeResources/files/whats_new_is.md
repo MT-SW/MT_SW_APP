@@ -25,6 +25,7 @@
 - **Viðvörun um gegnsæja ham.** Þegar tækið sendir aðeins hrá merki til annars forrits varar forritið við, stöðvar sendingu og leyfir að slökkva á þessum ham.
 - **Rauður opinn lás í samtali.** Svar dulkóðað með rásarlykli helst í sama einkasamtali og er merkt.
 ## better | Endurbætur
+- Gervigreindarlíkönin á listanum eru röðuð frá því minnsta til þess stærsta.
 - **Dökkt kort í dökku þema.** Þangað til þú velur kort af listanum er kortið dökkt í dökku þema; „OpenStreetMap – Dekkra kort“ er líka á listanum.
 - **Mjúkari skjár.** Kortið birtist hægt og rólega, vallistar opnast undan hnappinum sínum, og skilaboð og flipar hreyfast án hnykkja.
 - **Vafraútgáfa.** Hleðst hraðar, hefur skrá sem hægt er að sækja og þá eiginleika sem vantaði, t.d. SOS-sírenu, myndir úr vefmyndavél og merkimiða.

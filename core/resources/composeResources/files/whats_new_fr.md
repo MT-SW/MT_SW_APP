@@ -25,6 +25,7 @@
 - **Avertissement du mode transparent.** Lorsque l'appareil ne fait que transmettre les signaux bruts à un autre programme, l'application avertit, suspend l'envoi et permet de désactiver ce mode.
 - **Cadenas ouvert rouge dans la conversation.** Une réponse chiffrée avec la clé du canal reste dans la même conversation privée et est signalée.
 ## better | Améliorations
+- Les modèles d’IA de la liste sont classés du plus petit au plus grand.
 - **Carte sombre avec le thème sombre.** Tant qu’on ne choisit pas de carte dans la liste, la carte est sombre avec le thème sombre ; « OpenStreetMap – Carte plus sombre » figure aussi dans la liste.
 - **Écran plus fluide.** La carte apparaît en douceur, les listes de choix se déploient depuis leur bouton, et les messages et onglets se déplacent sans à-coups.
 - **Version navigateur.** Elle se charge plus vite, dispose d’un journal à télécharger et des fonctions qui lui manquaient, comme la sirène SOS, les photos de la webcam et les étiquettes.

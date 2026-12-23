@@ -25,6 +25,7 @@
 - **Läbipaistva režiimi hoiatus.** Kui seade ainult edastab toorsignaale teisele programmile, rakendus hoiatab, peatab saatmise ja lubab selle režiimi välja lülitada.
 - **Punane lahtine lukk vestluses.** Kanali võtmega krüpteeritud vastus jääb samasse privaatvestlusse ja on märgistatud.
 ## better | Täiustused
+- Tehisaru mudelid on loendis järjestatud väikseimast suurimani.
 - **Tume kaart tumedas teemas.** Kuni valid nimekirjast kaardi, on kaart tumedas teemas tume; „OpenStreetMap – Tumedam kaart“ on nimekirjas samuti.
 - **Sujuvam ekraan.** Kaart ilmub pehmelt, valikunimekirjad avanevad oma nupu alt ning sõnumid ja vahelehed liiguvad ilma hüpeteta.
 - **Brauseriversioon.** Laadib kiiremini, sellel on allalaaditav logi ning funktsioonid, mis puudusid, näiteks SOS-sireen, veebikaamera pildid ja sildid.

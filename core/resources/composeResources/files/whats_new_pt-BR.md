@@ -25,6 +25,7 @@
 - **Aviso de modo transparente.** Quando o dispositivo apenas repassa sinais brutos para outro programa, o aplicativo avisa, pausa o envio e permite desligar esse modo.
 - **Cadeado aberto vermelho na conversa.** Resposta criptografada com a chave do canal permanece na mesma conversa privada e fica marcada.
 ## better | Melhorias
+- Os modelos de IA na lista estão ordenados do menor para o maior.
 - **Mapa escuro no tema escuro.** Até você escolher um mapa da lista, o mapa fica escuro no tema escuro; «OpenStreetMap – Mapa mais escuro» também está na lista.
 - **Tela mais suave.** O mapa aparece gradualmente, as listas de escolha se abrem por baixo do botão, e as mensagens e abas se movem sem trancos.
 - **Versão para navegador.** Carrega mais rápido, tem um registro para baixar e os recursos que faltavam, como a sirene SOS, fotos da webcam e rótulos.

@@ -25,6 +25,7 @@
 - **Upozorenje o prozirnom načinu.** Kad uređaj samo prosljeđuje sirove signale drugom programu, aplikacija upozorava, zaustavlja slanje i omogućuje isključivanje tog načina.
 - **Crveni otvoreni lokot u razgovoru.** Odgovor šifriran ključem kanala ostaje u istom privatnom razgovoru i označen je.
 ## better | Poboljšanja
+- Modeli umjetne inteligencije na popisu poredani su od najmanjeg do najvećeg.
 - **Tamna karta uz tamnu temu.** Dok ne odaberete kartu s popisa, uz tamnu temu karta je tamna; „OpenStreetMap – Tamnija karta“ također je na popisu.
 - **Glatkiji zaslon.** Karta se nježno pojavljuje, popisi za odabir otvaraju se ispod svog gumba, a poruke i kartice se pomiču bez trzanja.
 - **Verzija za preglednik.** Brže se učitava, ima dnevnik za preuzimanje i funkcije koje su nedostajale, npr. sirenu SOS, fotografije s web-kamere i oznake.

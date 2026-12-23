@@ -25,6 +25,7 @@
 - **Upozornenie na transparentný režim.** Keď zariadenie len preposiela surové signály inému programu, aplikácia upozorní, pozastaví odosielanie a umožní tento režim vypnúť.
 - **Červený otvorený zámok v konverzácii.** Odpoveď šifrovaná kľúčom kanála zostane v tej istej súkromnej konverzácii a je označená.
 ## better | Vylepšenia
+- Modely AI v zozname sú zoradené od najmenšieho po najväčší.
 - **Tmavá mapa pri tmavej téme.** Kým nevyberiete mapu zo zoznamu, pri tmavej téme je mapa tmavá; „OpenStreetMap – Tmavšia mapa“ je tiež v zozname.
 - **Plynulejšia obrazovka.** Mapa sa jemne objaví, zoznamy na výber sa rozbaľujú spod svojho tlačidla a správy a karty sa posúvajú bez trhania.
 - **Verzia pre prehliadač.** Načítava sa rýchlejšie, má denník na stiahnutie a funkcie, ktoré chýbali, napríklad sirénu SOS, fotky z webkamery a štítky.

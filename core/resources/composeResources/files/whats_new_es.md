@@ -25,6 +25,7 @@
 - **Aviso sobre el modo transparente.** Cuando el dispositivo solo reenvía señales sin procesar a otro programa, la aplicación avisa, detiene el envío y permite desactivar ese modo.
 - **Candado rojo abierto en el chat.** La respuesta cifrada con la clave del canal permanece en la misma conversación privada y está marcada.
 ## better | Mejoras
+- Los modelos de IA de la lista están ordenados del más pequeño al más grande.
 - **Mapa oscuro con tema oscuro.** Hasta que elijas un mapa de la lista, con el tema oscuro el mapa es oscuro; «OpenStreetMap – Mapa más oscuro» también está en la lista.
 - **Pantalla más fluida.** El mapa aparece suavemente, las listas de elección se despliegan desde su botón y los mensajes y pestañas se mueven sin saltos.
 - **Versión para el navegador.** Carga más rápido, tiene un registro descargable y las funciones que le faltaban, como la sirena SOS, las fotos de la webcam y las etiquetas.

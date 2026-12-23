@@ -25,6 +25,7 @@
 - **Avviso sulla modalità trasparente.** Quando il dispositivo si limita a inoltrare segnali grezzi a un altro programma, l'app avvisa, sospende l'invio e permette di disattivare questa modalità.
 - **Lucchetto aperto rosso nella conversazione.** La risposta cifrata con la chiave del canale resta nella stessa conversazione privata ed è contrassegnata.
 ## better | Miglioramenti
+- I modelli IA nell’elenco sono ordinati dal più piccolo al più grande.
 - **Mappa scura con tema scuro.** Finché non scegli una mappa dall’elenco, con il tema scuro la mappa è scura; «OpenStreetMap – Mappa più scura» è presente anche nell’elenco.
 - **Schermata più fluida.** La mappa compare dolcemente, gli elenchi di scelta si aprono da sotto il loro pulsante e messaggi e schede si spostano senza scatti.
 - **Versione per il browser.** Si carica più velocemente, ha un registro da scaricare e le funzioni che mancavano, come la sirena SOS, le foto della webcam e le etichette.
