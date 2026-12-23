@@ -30,6 +30,9 @@ settings:
     # TieredStopAtLevel=4: narzędzie wyłącza pełne przyspieszanie Javy (dobre dla krótkich zadań), a to trwa kilkadziesiąt minut.
     # The toolchain stops the JVM's JIT at level 1 (meant for short jobs); this link runs for tens of minutes.
     _JAVA_OPTIONS: -Xmx12g -XX:TieredStopAtLevel=4
+    # Bez osobnych symboli debugowania (dSYM): biblioteka mapy przychodzi bez nich i Xcode wypisywał setki ostrzeżeń.
+    # No separate dSYM: the map library ships without its object files and dsymutil printed hundreds of warnings.
+    DEBUG_INFORMATION_FORMAT: dwarf
     CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED: YES
     STRING_CATALOG_GENERATE_SYMBOLS: YES
     ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS: YES
