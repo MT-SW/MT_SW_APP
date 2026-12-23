@@ -14,9 +14,48 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
+@file:Suppress(
+    // The js("...") snippet references its Kotlin parameter inside the JS source, which detekt cannot see.
+    "UnusedParameter",
+)
+
 package org.meshtastic.feature.settings.radio.component
 
+import androidx.compose.material3.IconButton
 import androidx.compose.runtime.Composable
+import co.touchlab.kermit.Logger
+import org.jetbrains.compose.resources.stringResource
+import org.khronos.webgl.Int8Array
+import org.khronos.webgl.toInt8Array
+import org.meshtastic.core.resources.Res
+import org.meshtastic.core.resources.play
+import org.meshtastic.core.ui.icon.Icon
+import org.meshtastic.core.ui.icon.MeshtasticIcons
+import org.meshtastic.core.ui.icon.PlayArrow
 
-/** No RTTTL synthesizer here; "Play on node" previews the saved ringtone instead. */
-@Composable internal actual fun RingtonePreviewButton(ringtoneInput: String, enabled: Boolean) = Unit
+/** The browser plays the ringtone itself, through our own RTTTL synthesizer ([RtttlSynth]). */
+@Suppress("TooGenericExceptionCaught")
+@Composable
+internal actual fun RingtonePreviewButton(ringtoneInput: String, enabled: Boolean) {
+    IconButton(
+        onClick = {
+            try {
+                RtttlSynth.toWav(ringtoneInput)?.let { playOnce(it.toInt8Array()) }
+            } catch (e: Exception) {
+                Logger.e(e) { "Failed to play ringtone" }
+            }
+        },
+        enabled = enabled,
+    ) {
+        Icon(MeshtasticIcons.PlayArrow, contentDescription = stringResource(Res.string.play))
+    }
+}
+
+private fun playOnce(wav: Int8Array): Unit = js(
+    """{
+        const url = URL.createObjectURL(new Blob([wav], { type: 'audio/wav' }));
+        const audio = new Audio(url);
+        audio.onended = () => URL.revokeObjectURL(url);
+        audio.play().catch(() => URL.revokeObjectURL(url));
+    }""",
+)
