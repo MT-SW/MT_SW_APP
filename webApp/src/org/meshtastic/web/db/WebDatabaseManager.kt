@@ -18,10 +18,7 @@ package org.meshtastic.web.db
 
 import co.touchlab.kermit.Logger
 import kotlinx.browser.localStorage
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
-import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -29,6 +26,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import org.meshtastic.core.common.database.DatabaseManager
+import org.meshtastic.core.common.di.ApplicationCoroutineScope
 import org.meshtastic.core.common.util.safeCatchingAll
 import org.meshtastic.core.database.DatabaseConstants
 import org.meshtastic.core.database.DatabaseStatsSync
@@ -49,7 +47,10 @@ private const val FIRST_KEY = "mtsw-db-first"
  * [DatabaseManager] over [SingleDatabaseProvider]: one database per radio, named after its address. The same radio
  * reached another way takes over its earlier database from the next connection on; nothing is merged.
  */
-class WebDatabaseManager(private val provider: SingleDatabaseProvider) :
+class WebDatabaseManager(
+    private val provider: SingleDatabaseProvider,
+    private val scope: ApplicationCoroutineScope,
+) :
     DatabaseManager,
     DeviceDatabases {
     // Every radio's database is kept; nothing is evicted.
@@ -124,8 +125,6 @@ class WebDatabaseManager(private val provider: SingleDatabaseProvider) :
         statsSync.value = enabled
     }
 
-    private val statsScope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
-
     /** One statistics sync at a time. */
     private val statsSyncRun = Mutex()
     private var statsSyncWaiting: Job? = null
@@ -133,16 +132,15 @@ class WebDatabaseManager(private val provider: SingleDatabaseProvider) :
     override fun requestStatsSync(reason: String) {
         // Only the wait is cancelled by a newer request.
         statsSyncWaiting?.cancel()
-        statsSyncWaiting =
-            statsScope.launch {
-                delay(STATS_SYNC_DELAY_MS)
-                if (!statsSync.value) return@launch
-                Logger.i { "Statistics sync: $reason" }
-                statsScope.launch {
-                    safeCatchingAll { syncSharedNodeStats() }
-                        .onFailure { Logger.w { "Statistics sync failed: ${it::class.simpleName}" } }
-                }
+        statsSyncWaiting = scope.launch {
+            delay(STATS_SYNC_DELAY_MS)
+            if (!statsSync.value) return@launch
+            Logger.i { "Statistics sync: $reason" }
+            scope.launch {
+                safeCatchingAll { syncSharedNodeStats() }
+                    .onFailure { Logger.w { "Statistics sync failed: ${it::class.simpleName}" } }
             }
+        }
     }
 
     override suspend fun syncSharedNodeStats(): Int = statsSyncRun.withLock {

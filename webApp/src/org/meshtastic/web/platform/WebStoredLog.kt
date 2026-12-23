@@ -19,14 +19,8 @@ package org.meshtastic.web.platform
 import co.touchlab.kermit.LogWriter
 import co.touchlab.kermit.Severity
 import kotlinx.browser.window
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.SupervisorJob
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.launch
 import org.meshtastic.core.common.log.InMemoryLogBuffer
 import org.meshtastic.core.common.log.LogSanitizer
-import kotlin.time.Duration.Companion.seconds
 
 /** The same key `index.html` reads for its `?log` download. */
 private const val KEY = "mtsw-log"
@@ -35,11 +29,10 @@ private const val KEY = "mtsw-log"
 private const val MAX_CHARS = 200_000
 private const val MAX_STACK_LINES = 15
 private const val FLUSH_MS = 2_000.0
-private val FLUSH_EVERY = 2.seconds
 
 /**
- * Keeps the last lines of the log in this browser, so they survive a reload or a frozen tab: the Debug screen shows them
- * with the current ones, and the page's address with `?log` saves them to a file even when the app does not start.
+ * Keeps the last lines of the log in this browser, so they survive a reload or a frozen tab: the Debug screen shows
+ * them with the current ones, and the page's address with `?log` saves them to a file even when the app does not start.
  * Lines pass [LogSanitizer] and never leave the device from here.
  */
 object WebStoredLog : LogWriter() {
@@ -50,17 +43,15 @@ object WebStoredLog : LogWriter() {
 
     /** Takes over the lines of earlier visits; call once, before the first line is logged. */
     fun start() {
-        readStored(KEY).takeIf { it.isNotEmpty() }?.split('\n')?.forEach {
-            keep(it)
-            InMemoryLogBuffer.append(it)
-        }
-        keep("--- ${window.navigator.userAgent} ---")
-        CoroutineScope(SupervisorJob() + Dispatchers.Default).launch {
-            while (true) {
-                delay(FLUSH_EVERY)
-                flush()
+        readStored(KEY)
+            .takeIf { it.isNotEmpty() }
+            ?.split('\n')
+            ?.forEach {
+                keep(it)
+                InMemoryLogBuffer.append(it)
             }
-        }
+        keep("--- ${window.navigator.userAgent} ---")
+        every(FLUSH_MS.toInt()) { flush() }
     }
 
     /** The kept lines, for a report. */
@@ -101,3 +92,7 @@ private fun readStored(key: String): String =
 @Suppress("UnusedParameter") // read by name inside the js() body
 private fun writeStored(key: String, value: String): Unit =
     js("{ try { localStorage.setItem(key, value); } catch (e) {} }")
+
+/** The browser's own timer: the log writer has no owner that could give it a coroutine scope. */
+@Suppress("UnusedParameter") // read by name inside the js() body
+private fun every(millis: Int, tick: () -> Unit): Unit = js("{ setInterval(() => tick(), millis); }")
