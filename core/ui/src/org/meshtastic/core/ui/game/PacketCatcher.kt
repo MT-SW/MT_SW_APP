@@ -20,10 +20,7 @@ package org.meshtastic.core.ui.game
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.focusable
-import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.gestures.detectTapGestures
-import androidx.compose.foundation.interaction.MutableInteractionSource
-import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -76,8 +73,6 @@ import org.meshtastic.core.resources.game_halt
 import org.meshtastic.core.resources.game_run
 import org.meshtastic.core.resources.game_score
 import org.meshtastic.core.resources.game_score_lives
-import org.meshtastic.core.ui.component.Button
-import org.meshtastic.core.ui.component.OutlinedButton
 import kotlin.math.abs
 import kotlin.math.sin
 import kotlin.random.Random
@@ -163,6 +158,9 @@ internal class CatchField {
 /** How much of the field's width the antenna covers in a second while an arrow is held. */
 private const val MOVE_SPEED = 1.3f
 
+/** How far one tap of an arrow moves the antenna. */
+private const val TAP_STEP = 0.06f
+
 @Composable
 @Suppress("LongMethod")
 internal fun PacketCatcher(best: Int, onScore: (Int) -> Unit) {
@@ -178,10 +176,8 @@ internal fun PacketCatcher(best: Int, onScore: (Int) -> Unit) {
     val colors = MaterialTheme.colorScheme
     var keyLeft by remember { mutableStateOf(false) }
     var keyRight by remember { mutableStateOf(false) }
-    val leftTouch = remember { MutableInteractionSource() }
-    val rightTouch = remember { MutableInteractionSource() }
-    val buttonLeft by leftTouch.collectIsPressedAsState()
-    val buttonRight by rightTouch.collectIsPressedAsState()
+    var buttonLeft by remember { mutableStateOf(false) }
+    var buttonRight by remember { mutableStateOf(false) }
     val clock =
         rememberGameClock(field) { seconds ->
             val alive = field.lives > 0
@@ -246,9 +242,9 @@ internal fun PacketCatcher(best: Int, onScore: (Int) -> Unit) {
                 Modifier.aspectRatio(FIELD_RATIO, matchHeightConstraintsFirst = true)
                     .fillMaxWidth()
                     .gameBoard()
-                    .pointerInput(field) { detectTapGestures { field.move(it.x / size.width) } }
                     .pointerInput(field) {
-                        detectDragGestures { change, _ -> field.move(change.position.x / size.width) }
+                        val follow = { at: Offset -> field.move(at.x / size.width) }
+                        boardTouch(onDown = follow, onMove = follow)
                     },
             ) {
                 val time = clock.value
@@ -267,11 +263,13 @@ internal fun PacketCatcher(best: Int, onScore: (Int) -> Unit) {
             }
         }
         Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-            OutlinedButton(onClick = {}, interactionSource = leftTouch) { Text("←", fontSize = 22.sp) }
-            Button(onClick = { running = !running }, enabled = lives > 0) {
+            // A short tap still moves a little; holding it moves on.
+            val nudge = { way: Int -> if (running) field.move(field.antenna + way * TAP_STEP) }
+            GameButton(onPress = { nudge(-1) }, onHold = { buttonLeft = it }) { Text("←", fontSize = 22.sp) }
+            GameButton(onPress = { running = !running }, main = true, enabled = lives > 0) {
                 Text(stringResource(if (running) Res.string.game_halt else Res.string.game_run))
             }
-            OutlinedButton(onClick = {}, interactionSource = rightTouch) { Text("→", fontSize = 22.sp) }
+            GameButton(onPress = { nudge(1) }, onHold = { buttonRight = it }) { Text("→", fontSize = 22.sp) }
         }
     }
 }

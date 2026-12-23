@@ -20,7 +20,6 @@ package org.meshtastic.core.ui.game
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.focusable
-import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -68,8 +67,6 @@ import org.meshtastic.core.resources.game_halt
 import org.meshtastic.core.resources.game_run
 import org.meshtastic.core.resources.game_score
 import org.meshtastic.core.resources.ic_meshtastic
-import org.meshtastic.core.ui.component.Button
-import org.meshtastic.core.ui.component.OutlinedButton
 import kotlin.math.abs
 import kotlin.math.sin
 import kotlin.random.Random
@@ -81,6 +78,7 @@ private const val SLOWEST_MS = 260L
 private const val FASTEST_MS = 110L
 private const val SPEED_UP_MS = 5L
 private const val MAX_TURNS = 3
+private const val SWIPE_DP = 12
 
 private data class Cell(val x: Int, val y: Int) {
     operator fun plus(other: Cell) = Cell(x + other.x, y + other.y)
@@ -231,11 +229,18 @@ internal fun MeshSnake(best: Int, onScore: (Int) -> Unit) {
                 Modifier.aspectRatio(COLUMNS.toFloat() / ROWS, matchHeightConstraintsFirst = true)
                     .gameBoard()
                     .pointerInput(snake) {
-                        detectDragGestures { _, drag ->
-                            if (abs(drag.x) > abs(drag.y)) {
-                                snake.turn(if (drag.x > 0) Right else Left)
-                            } else {
-                                snake.turn(if (drag.y > 0) Down else Up)
+                        // A turn as soon as the finger has gone a little way, then from there again.
+                        val step = SWIPE_DP.dp.toPx()
+                        var from = Offset.Zero
+                        boardTouch(onDown = { from = it }) { at ->
+                            val way = at - from
+                            if (maxOf(abs(way.x), abs(way.y)) >= step) {
+                                if (abs(way.x) > abs(way.y)) {
+                                    snake.turn(if (way.x > 0) Right else Left)
+                                } else {
+                                    snake.turn(if (way.y > 0) Down else Up)
+                                }
+                                from = at
                             }
                         }
                     },
@@ -253,14 +258,14 @@ internal fun MeshSnake(best: Int, onScore: (Int) -> Unit) {
             }
         }
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            OutlinedButton(onClick = { snake.turn(Left) }) { Text("←") }
-            OutlinedButton(onClick = { snake.turn(Up) }) { Text("↑") }
+            GameButton(onPress = { snake.turn(Left) }) { Text("←") }
+            GameButton(onPress = { snake.turn(Up) }) { Text("↑") }
             // Start and Stop in the middle: two arrows for each thumb.
-            Button(onClick = { running = !running }, enabled = !over) {
+            GameButton(onPress = { running = !running }, main = true, enabled = !over) {
                 Text(stringResource(if (running) Res.string.game_halt else Res.string.game_run))
             }
-            OutlinedButton(onClick = { snake.turn(Down) }) { Text("↓") }
-            OutlinedButton(onClick = { snake.turn(Right) }) { Text("→") }
+            GameButton(onPress = { snake.turn(Down) }) { Text("↓") }
+            GameButton(onPress = { snake.turn(Right) }) { Text("→") }
         }
     }
 }

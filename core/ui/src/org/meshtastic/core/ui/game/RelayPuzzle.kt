@@ -20,7 +20,6 @@ package org.meshtastic.core.ui.game
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.focusable
-import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -34,6 +33,7 @@ import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -112,6 +112,8 @@ internal fun RelayPuzzle(solved: Int, onSolved: (Int) -> Unit) {
                 relays
             }
     }
+    // The newest one, for the touch handler that lives as long as the level.
+    val touch by rememberUpdatedState { square: Square -> toggle(square) }
     var sinceFirework by remember(number) { mutableFloatStateOf(0f) }
     val clock =
         rememberGameClock(number) { seconds ->
@@ -181,16 +183,18 @@ internal fun RelayPuzzle(solved: Int, onSolved: (Int) -> Unit) {
                     true
                 }
                 .focusable()
-                .pointerInput(number, relays) {
-                    detectTapGestures {
-                        val cell = size.width.toFloat() / level.columns
-                        toggle(
-                            Square(
-                                (it.x / cell).toInt().coerceIn(0, level.columns - 1),
-                                (it.y / cell).toInt().coerceIn(0, level.lines - 1),
-                            ),
-                        )
-                    }
+                .pointerInput(number) {
+                    boardTouch(
+                        onDown = {
+                            val cell = size.width.toFloat() / level.columns
+                            touch(
+                                Square(
+                                    (it.x / cell).toInt().coerceIn(0, level.columns - 1),
+                                    (it.y / cell).toInt().coerceIn(0, level.lines - 1),
+                                ),
+                            )
+                        },
+                    )
                 },
         ) {
             val cell = size.width / level.columns
