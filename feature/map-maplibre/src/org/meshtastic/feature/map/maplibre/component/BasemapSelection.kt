@@ -17,12 +17,14 @@
 package org.meshtastic.feature.map.maplibre.component
 
 import androidx.compose.foundation.layout.Box
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.graphics.luminance
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.zacsweers.metrox.viewmodel.metroViewModel
 import org.jetbrains.compose.resources.stringResource
@@ -37,6 +39,8 @@ import org.meshtastic.feature.map.component.MapButton
 import org.meshtastic.feature.map.maplibre.style.Basemap
 import org.meshtastic.feature.map.maplibre.style.Basemaps
 import org.meshtastic.feature.map.tiles.BasemapViewModel
+
+private const val DARK_BELOW = 0.5f
 
 /** The basemap in use, everything selectable, and how to change it. */
 @Stable
@@ -75,9 +79,12 @@ internal fun rememberBasemapSelection(
 ): BasemapSelection? {
     val prefs = viewModel.selection.collectAsStateWithLifecycle().value ?: return null
 
+    // Until the person picks a map from the list, our default follows the theme: dark map in a dark theme.
+    val darkTheme = MaterialTheme.colorScheme.background.luminance() < DARK_BELOW
     val current =
         customs.firstOrNull { it.id == prefs.customTileProviderId }
-            ?: Basemaps.all.getOrElse(prefs.styleIndex) { Basemaps.default }
+            ?: Basemaps.all.getOrNull(prefs.styleIndex)
+            ?: if (darkTheme) Basemaps.OpenStreetMapDark else Basemaps.default
 
     return BasemapSelection(
         current = current,
