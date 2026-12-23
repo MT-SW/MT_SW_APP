@@ -1,7 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <string name="guard_wait_active">Send when active</string>
-    <string name="guard_retry_auto_short">Auto retry</string>
-    <string name="guard_retry_in_range">Automatic retry</string>
-    <string name="guard_wait_info_full">“Send when heard”: the message waits on this phone and goes out automatically when our radio hears this person; if they share an activity status, it also waits until they are not marked as away. “Automatic retry”: appears when a message failed while the radio heard nobody. It sends it again by itself (no copy) once our device receives a packet from the mesh over the radio and takes it that we may be in range. Our own packets and those from the internet (MQTT) do not count. One retry; the app must be running and connected to the radio. After 7 days the message is dropped. Check the message status.</string>
-</resources>

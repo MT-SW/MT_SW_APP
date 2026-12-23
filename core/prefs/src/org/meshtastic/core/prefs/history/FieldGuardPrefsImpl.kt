@@ -31,6 +31,7 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import org.meshtastic.core.di.CoroutineDispatchers
 import org.meshtastic.core.prefs.di.UiDataStore
+import org.meshtastic.core.prefs.store.booleanPrefsKey
 import org.meshtastic.core.prefs.store.stringPrefsKey
 import org.meshtastic.core.repository.FieldGuardPrefs
 import org.meshtastic.core.repository.ReturnPlan
@@ -39,9 +40,10 @@ import org.meshtastic.core.repository.WaitingMessage
 private const val FIELD = '\u001F'
 private const val ROW = '\u001E'
 private const val PLAN_FIELDS = 4
+private const val RETRIED_KEPT = 200
 private const val MESSAGE_FIELDS = 5
 
-/** With the message to send again, which rows saved before this did not have. */
+/** With the time to send at, which rows saved before this did not have. */
 private const val MESSAGE_FIELDS_MAX = 6
 
 @SingleIn(AppScope::class)
@@ -54,6 +56,27 @@ class FieldGuardPrefsImpl(private val dataStore: UiDataStore, dispatchers: Corou
 
     override val waiting: StateFlow<List<WaitingMessage>> =
         dataStore.data.map { decodeWaiting(it[WAITING]) }.stateIn(scope, SharingStarted.Eagerly, emptyList())
+
+    override val autoRetry: StateFlow<Boolean> =
+        dataStore.data.map { it[AUTO_RETRY] ?: false }.stateIn(scope, SharingStarted.Eagerly, false)
+
+    override fun setAutoRetry(on: Boolean) {
+        Logger.i { "Automatic retry: ${if (on) "on" else "off"}" }
+        scope.launch { dataStore.edit { it[AUTO_RETRY] = on } }
+    }
+
+    override val retried: StateFlow<Set<Long>> =
+        dataStore.data.map { decodeRetried(it[RETRIED]).toSet() }.stateIn(scope, SharingStarted.Eagerly, emptySet())
+
+    override fun markRetried(uuid: Long) {
+        scope.launch {
+            dataStore.edit { prefs ->
+                prefs[RETRIED] = (decodeRetried(prefs[RETRIED]) + uuid).takeLast(RETRIED_KEPT).joinToString(",")
+            }
+        }
+    }
+
+    private fun decodeRetried(text: String?): List<Long> = text.orEmpty().split(",").mapNotNull { it.toLongOrNull() }
 
     override fun setPlan(plan: ReturnPlan?) {
         // Times and steps only: the note is the user's own.
@@ -97,7 +120,7 @@ class FieldGuardPrefsImpl(private val dataStore: UiDataStore, dispatchers: Corou
                             it.nodeNum,
                             it.queuedAt,
                             it.text.filterNot(::isSeparator),
-                            it.resendUuid,
+                            it.sendAt,
                         )
                             .joinToString("$FIELD")
                     }
@@ -123,12 +146,16 @@ class FieldGuardPrefsImpl(private val dataStore: UiDataStore, dispatchers: Corou
             nodeNum = parts[2].toIntOrNull() ?: return@mapNotNull null,
             queuedAt = parts[3].toIntOrNull() ?: return@mapNotNull null,
             text = parts[4],
-            resendUuid = parts.getOrNull(MESSAGE_FIELDS)?.toLongOrNull() ?: 0,
+            sendAt = parts.getOrNull(MESSAGE_FIELDS)?.toLongOrNull() ?: 0,
         )
     }
 
     private companion object {
         val PLAN = stringPrefsKey("field_return_plan")
         val WAITING = stringPrefsKey("field_waiting_messages")
+
+        // A setting of the person, so it is in the backups; the list of what was retried is not.
+        val AUTO_RETRY = booleanPrefsKey("auto-retry-failed")
+        val RETRIED = stringPrefsKey("field_retried_messages")
     }
 }

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="later_chip">Agendar</string>
+    <string name="later_title">Enviar depois</string>
+    <string name="later_available">Quando estiver disponível</string>
+    <string name="later_in_range">Quando eu tiver sinal</string>
+    <string name="later_at_time">Em um horário</string>
+    <string name="later_schedule">Agendar envio</string>
+    <string name="auto_retry_title">Reenvio automático</string>
+    <string name="later_info">A mensagem espera neste aparelho e sai quando o rádio ouvir a pessoa de novo e ela não constar como ausente (em um canal: quando ouvir alguém), ou no horário escolhido. O app precisa estar aberto e conectado ao rádio; senão sai depois. Dá para cancelar acima do campo de texto. Não entra nos backups.</string>
+    <string name="auto_retry_info">Uma mensagem que não saiu é enviada mais uma vez quando o rádio recebe um pacote da rede (não seu nem da internet). Só uma tentativa.</string>
+</resources>

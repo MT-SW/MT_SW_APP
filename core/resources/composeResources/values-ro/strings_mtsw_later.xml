@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="later_chip">Programează</string>
+    <string name="later_title">Trimite mai târziu</string>
+    <string name="later_available">Când poate fi contactat</string>
+    <string name="later_in_range">Când am acoperire</string>
+    <string name="later_at_time">La o oră</string>
+    <string name="later_schedule">Programează trimiterea</string>
+    <string name="auto_retry_title">Reîncercare automată</string>
+    <string name="later_info">Mesajul așteaptă pe acest dispozitiv și pleacă atunci când radioul aude din nou persoana și ea nu apare ca absentă (pe canal: când aude pe cineva), sau la ora aleasă. Aplicația trebuie să ruleze și să fie conectată la radio; altfel pleacă mai târziu. Se poate anula deasupra câmpului de scris. Nu intră în copiile de rezervă.</string>
+    <string name="auto_retry_info">Un mesaj care nu a plecat este trimis încă o dată când radioul primește un pachet din rețea (nu al tău și nu de pe internet). O singură încercare.</string>
+</resources>

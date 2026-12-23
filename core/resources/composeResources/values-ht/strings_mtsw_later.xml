@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="later_chip">Planifye</string>
+    <string name="later_title">Voye pita</string>
+    <string name="later_available">Lè li disponib</string>
+    <string name="later_in_range">Lè m nan ranje a</string>
+    <string name="later_at_time">Nan yon lè</string>
+    <string name="later_schedule">Planifye voye a</string>
+    <string name="auto_retry_title">Eseye ankò otomatik</string>
+    <string name="later_info">Mesaj la tann sou aparèy sa a epi li soti lè radyo a tande moun nan ankò epi li pa make absan (nan yon kanal: lè li tande nenpòt moun), oswa nan lè ou chwazi a. App la dwe ap mache epi konekte ak radyo a; sinon li soti pita. Ou ka anile li anlè bwat ekriti a. Li pa nan sovgad yo.</string>
+    <string name="auto_retry_info">Yon mesaj ki pa t soti ap voye ankò lè radyo a resevwa yon pake nan rezo a (pa pa ou ni nan entènèt). Yon sèl esè.</string>
+</resources>

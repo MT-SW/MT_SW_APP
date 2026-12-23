@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="later_chip">Planen</string>
+    <string name="later_title">Später senden</string>
+    <string name="later_available">Wenn erreichbar</string>
+    <string name="later_in_range">Wenn ich in Reichweite bin</string>
+    <string name="later_at_time">Zu einer Uhrzeit</string>
+    <string name="later_schedule">Senden planen</string>
+    <string name="auto_retry_title">Automatisch wiederholen</string>
+    <string name="later_info">Die Nachricht wartet auf diesem Gerät und geht hinaus, wenn das Funkgerät die Person wieder hört und sie nicht als abwesend gilt (im Kanal: wenn es irgendjemanden hört), oder zur gewählten Zeit. Die App muss laufen und mit dem Funkgerät verbunden sein; sonst geht sie später hinaus. Abbrechen lässt sie sich über dem Eingabefeld. Sie ist nicht in Sicherungen.</string>
+    <string name="auto_retry_info">Eine nicht gesendete Nachricht wird noch einmal gesendet, sobald das Funkgerät ein Paket aus dem Netz empfängt (kein eigenes, nicht aus dem Internet). Nur ein Versuch.</string>
+</resources>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="later_chip">Ajasta</string>
+    <string name="later_title">Saada hiljem</string>
+    <string name="later_available">Kui ta on kättesaadav</string>
+    <string name="later_in_range">Kui olen levis</string>
+    <string name="later_at_time">Kindlal ajal</string>
+    <string name="later_schedule">Ajasta saatmine</string>
+    <string name="auto_retry_title">Automaatne kordus</string>
+    <string name="later_info">Sõnum ootab selles seadmes ja läheb teele, kui raadio inimest taas kuuleb ja ta pole märgitud eemalolevaks (kanalis: kui kedagi kuuleb), või valitud ajal. Rakendus peab töötama ja olema raadioga ühendatud; muidu läheb hiljem. Tühistada saab sisestusvälja kohal. Varukoopiatesse ei lähe.</string>
+    <string name="auto_retry_info">Teele minemata sõnum saadetakse veel kord, kui raadio võtab võrgust vastu paketi (mitte enda ega internetist). Ainult üks katse.</string>
+</resources>

@@ -1,7 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <string name="guard_wait_active">Aktif olunca gönder</string>
-    <string name="guard_retry_auto_short">Oto yineleme</string>
-    <string name="guard_retry_in_range">Otomatik yineleme</string>
-    <string name="guard_wait_info_full">Mesaj bu telefonda bekler ve radyo bu kişiyi yeniden duyduğunda kendiliğinden gider. Uygulama çalışıyor ve radyoya bağlı olmalıdır. 7 gün sonra silinir. Birinin duyulması iletimi garanti etmez: mesajın durumunu kontrol edin. Kişi etkinlik durumunu paylaşıyorsa mesaj, uzakta olarak işaretli olmayana kadar da bekler. „Otomatik yineleme”: Mesaj gidemediğinde ve telsiziniz kimseyi duymuyorken görünür; birini duyunca mesajı (kopyasız) yeniden gönderir. Yalnızca telsizin havadan aldığı sayılır; internetten gelen ve kendi paketleriniz sayılmaz.</string>
-</resources>

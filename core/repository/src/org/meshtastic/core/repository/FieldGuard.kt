@@ -36,9 +36,9 @@ data class ReturnPlan(val deadline: Long, val note: String = "", val reminded: I
 }
 
 /**
- * A message that waits: until its node is heard again (and is not reported as away), or, when [resendUuid] is set, a
- * message that failed and is sent again once our radio hears anyone. [queuedAt] is epoch seconds, like a node's last
- * heard.
+ * A message that waits to be sent: at the time [sendAt] (epoch seconds) when it is set; otherwise when its node is
+ * heard again and is not reported as away, or, in a channel ([nodeNum] 0), when our radio hears anyone. [queuedAt] is
+ * epoch seconds, like a node's last heard.
  */
 data class WaitingMessage(
     val id: Long,
@@ -46,7 +46,7 @@ data class WaitingMessage(
     val nodeNum: Int,
     val text: String,
     val queuedAt: Int,
-    val resendUuid: Long = 0,
+    val sendAt: Long = 0,
 )
 
 /** Keeps the return plan and the waiting messages of this installation. */
@@ -60,6 +60,16 @@ interface FieldGuardPrefs {
     fun add(message: WaitingMessage)
 
     fun remove(id: Long)
+
+    /** The person's choice: a failed message is sent once more by itself when our radio hears the mesh again. */
+    val autoRetry: StateFlow<Boolean>
+
+    fun setAutoRetry(on: Boolean)
+
+    /** Messages already sent again by themselves, so that none is tried twice. */
+    val retried: StateFlow<Set<Long>>
+
+    fun markRetried(uuid: Long)
 }
 
 /** Watches the return plan and sends the waiting messages. */

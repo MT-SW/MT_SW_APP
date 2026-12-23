@@ -40,6 +40,7 @@ import org.meshtastic.core.resources.app_update_check_title
 import org.meshtastic.core.resources.app_update_tests_title
 import org.meshtastic.core.resources.archive_title
 import org.meshtastic.core.resources.auto_load_chat_images
+import org.meshtastic.core.resources.auto_retry_title
 import org.meshtastic.core.resources.autostart_title
 import org.meshtastic.core.resources.availability_title
 import org.meshtastic.core.resources.background_keepalive_title
@@ -441,6 +442,7 @@ object SettingsSearchCatalog {
             Res.string.track_snr_colors to SettingsRoute.MtSwOtherFeatures,
             Res.string.auto_load_chat_images to SettingsRoute.MtSwFeatures,
             Res.string.skip_bad_time_chart_points to SettingsRoute.MtSwFeatures,
+            Res.string.auto_retry_title to SettingsRoute.MtSwFeatures,
             Res.string.import_menu_in_top_bar to SettingsRoute.ElementLook,
             Res.string.floating_nav_bar to SettingsRoute.ElementLook,
             Res.string.element_look_title to SettingsRoute.ElementLook,

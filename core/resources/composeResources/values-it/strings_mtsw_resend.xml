@@ -1,7 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <string name="guard_wait_active">Invia quando è attivo</string>
-    <string name="guard_retry_auto_short">Riprova auto</string>
-    <string name="guard_retry_in_range">Ritenta automaticamente</string>
-    <string name="guard_wait_info_full">Il messaggio resta in attesa su questo telefono e parte da solo quando la radio sente di nuovo questa persona. L'app deve essere attiva e connessa alla radio. Dopo 7 giorni viene eliminato. Sentire qualcuno non garantisce la consegna: controlla lo stato del messaggio. Se condivide lo stato di attività, il messaggio aspetta anche che non risulti assente. „Ritenta automaticamente”: Compare quando un messaggio non è partito e la tua radio non sentiva nessuno, e lo invia di nuovo (senza copie) quando sente qualcuno. Conta solo ciò che la radio riceve via etere, non da internet né i tuoi pacchetti.</string>
-</resources>

@@ -22,7 +22,6 @@ import org.meshtastic.core.repository.FieldGuardPrefs
 import org.meshtastic.core.repository.FileService
 import org.meshtastic.core.repository.HistorySourcePrefs
 import org.meshtastic.core.repository.InternetHistory
-import org.meshtastic.core.repository.MeshLogRepository
 import org.meshtastic.core.repository.NodeRepository
 import org.meshtastic.core.repository.PacketRepository
 import org.meshtastic.core.repository.RadioConfigRepository
@@ -40,7 +39,6 @@ interface FeatureMessagingCommonMainMtswAccessors {
     val fieldGuardPrefs: FieldGuardPrefs
     val historySourcePrefs: HistorySourcePrefs
     val internetHistory: InternetHistory
-    val meshLogRepository: MeshLogRepository
     val nodeRepository: NodeRepository
     val packetRepository: PacketRepository
     val radioConfigRepository: RadioConfigRepository

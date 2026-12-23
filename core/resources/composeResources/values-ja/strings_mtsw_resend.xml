@@ -1,7 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <string name="guard_wait_active">アクティブになったら送信</string>
-    <string name="guard_retry_auto_short">自動再送</string>
-    <string name="guard_retry_in_range">自動再送</string>
-    <string name="guard_wait_info_full">メッセージはこのスマートフォンで待機し、無線機が再びこの人を受信したときに自動で送信されます。アプリが動作していて無線機に接続されている必要があります。7日後に削除されます。誰かを受信しても配信は保証されません。メッセージの状態を確認してください。 相手がアクティビティ状態を共有している場合は、不在でなくなるまで待ちます。 „自動再送”: メッセージが送れず、無線機が誰も受信していないときに表示され、誰かを受信すると同じメッセージをもう一度送ります（複製なし）。 無線で受信したものだけが対象です。インターネット経由と自分のパケットは含みません。</string>
-</resources>

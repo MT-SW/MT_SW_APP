@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="later_chip">Suplanuoti</string>
+    <string name="later_title">Siųsti vėliau</string>
+    <string name="later_available">Kai bus pasiekiamas</string>
+    <string name="later_in_range">Kai būsiu ryšio zonoje</string>
+    <string name="later_at_time">Nurodytu laiku</string>
+    <string name="later_schedule">Suplanuoti siuntimą</string>
+    <string name="auto_retry_title">Automatinis kartojimas</string>
+    <string name="later_info">Žinutė laukia šiame įrenginyje ir išeina, kai radijas vėl išgirsta žmogų ir jis nepažymėtas kaip nesantis (kanale: kai ką nors išgirsta), arba pasirinktu laiku. Programa turi veikti ir būti sujungta su radiju; kitaip išeis vėliau. Atšaukti galima virš įvesties lauko. Į atsargines kopijas nepatenka.</string>
+    <string name="auto_retry_info">Neišėjusi žinutė išsiunčiama dar kartą, kai radijas priima paketą iš tinklo (ne jūsų ir ne iš interneto). Tik vienas bandymas.</string>
+</resources>

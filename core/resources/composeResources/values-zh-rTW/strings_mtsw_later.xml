@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="later_chip">排程</string>
+    <string name="later_title">稍後傳送</string>
+    <string name="later_available">對方可聯絡時</string>
+    <string name="later_in_range">我回到範圍內時</string>
+    <string name="later_at_time">指定時間</string>
+    <string name="later_schedule">排程傳送</string>
+    <string name="auto_retry_title">自動重試</string>
+    <string name="later_info">訊息在此裝置等待，當無線電再次聽到對方且對方未標示為離開時（頻道中：聽到任何人時），或在指定時間送出。應用程式需執行中並連接無線電；否則稍後送出。可在輸入欄上方取消。不包含在備份中。</string>
+    <string name="auto_retry_info">未送出的訊息會在無線電收到網路封包（不含自己的與網際網路的）時再傳送一次。僅重試一次。</string>
+</resources>

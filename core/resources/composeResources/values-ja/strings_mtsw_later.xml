@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="later_chip">予約</string>
+    <string name="later_title">後で送信</string>
+    <string name="later_available">相手と通信できるとき</string>
+    <string name="later_in_range">圏内に戻ったとき</string>
+    <string name="later_at_time">時刻を指定</string>
+    <string name="later_schedule">送信を予約</string>
+    <string name="auto_retry_title">自動再送</string>
+    <string name="later_info">メッセージはこの端末で待ち、相手を再び受信し不在でないとき（チャンネルでは誰かを受信したとき）、または指定時刻に送られます。アプリが動作し無線機に接続している必要があり、そうでなければ後で送られます。入力欄の上で取り消せます。バックアップには含まれません。</string>
+    <string name="auto_retry_info">送れなかったメッセージは、無線機がネットワークのパケット（自分のものやインターネット経由を除く）を受信したときにもう一度送ります。再送は1回だけです。</string>
+</resources>

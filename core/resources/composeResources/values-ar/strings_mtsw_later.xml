@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="later_chip">جدولة</string>
+    <string name="later_title">إرسال لاحقًا</string>
+    <string name="later_available">عندما يكون متاحًا</string>
+    <string name="later_in_range">عندما أكون في النطاق</string>
+    <string name="later_at_time">في وقت محدد</string>
+    <string name="later_schedule">جدولة الإرسال</string>
+    <string name="auto_retry_title">إعادة تلقائية</string>
+    <string name="later_info">تنتظر الرسالة على هذا الجهاز وتُرسل عندما يسمع راديوك الشخص ولا يكون مُعلَّمًا كغائب (في القناة: عندما يسمع أي أحد)، أو في الوقت المختار. يجب أن يعمل التطبيق ويتصل بالراديو؛ وإلا تُرسل بعد ذلك. يمكن إلغاؤها فوق حقل الكتابة. لا تدخل في النسخ الاحتياطية.</string>
+    <string name="auto_retry_info">تُرسل الرسالة التي لم تخرج مرة أخرى عندما يستقبل راديوك حزمة من الشبكة (ليست حزمتك ولا من الإنترنت). محاولة واحدة فقط.</string>
+</resources>

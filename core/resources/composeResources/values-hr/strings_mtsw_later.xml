@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="later_chip">Zakaži</string>
+    <string name="later_title">Pošalji kasnije</string>
+    <string name="later_available">Kad bude dostupan</string>
+    <string name="later_in_range">Kad budem u dometu</string>
+    <string name="later_at_time">U određeno vrijeme</string>
+    <string name="later_schedule">Zakaži slanje</string>
+    <string name="auto_retry_title">Automatsko ponavljanje</string>
+    <string name="later_info">Poruka čeka na ovom uređaju i izlazi kad radio ponovno čuje osobu i ona nije označena kao odsutna (na kanalu: kad čuje bilo koga), ili u odabrano vrijeme. Aplikacija mora raditi i biti povezana s radiom; inače izlazi kasnije. Može se otkazati iznad polja za unos. Nije u sigurnosnim kopijama.</string>
+    <string name="auto_retry_info">Poruka koja nije izašla šalje se još jednom kad radio primi paket iz mreže (ne vaš i ne s interneta). Samo jedan pokušaj.</string>
+</resources>

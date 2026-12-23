@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="later_chip">תזמון</string>
+    <string name="later_title">שליחה מאוחר יותר</string>
+    <string name="later_available">כשיהיה זמין</string>
+    <string name="later_in_range">כשאהיה בטווח</string>
+    <string name="later_at_time">בשעה מסוימת</string>
+    <string name="later_schedule">תזמן שליחה</string>
+    <string name="auto_retry_title">ניסיון חוזר אוטומטי</string>
+    <string name="later_info">ההודעה מחכה במכשיר הזה ויוצאת כשהרדיו שומע שוב את האדם והוא לא מסומן כלא נמצא (בערוץ: כשנשמע מישהו), או בשעה שנבחרה. האפליקציה צריכה לפעול ולהיות מחוברת לרדיו; אחרת תצא מאוחר יותר. אפשר לבטל מעל שדה ההקלדה. אינה נכללת בגיבויים.</string>
+    <string name="auto_retry_info">הודעה שלא יצאה תישלח שוב כשהרדיו יקלוט חבילה מהרשת (לא שלך ולא מהאינטרנט). ניסיון אחד בלבד.</string>
+</resources>

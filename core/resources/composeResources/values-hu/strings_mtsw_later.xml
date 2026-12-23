@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="later_chip">Ütemezés</string>
+    <string name="later_title">Küldés később</string>
+    <string name="later_available">Amikor elérhető</string>
+    <string name="later_in_range">Amikor hatótávban vagyok</string>
+    <string name="later_at_time">Adott időben</string>
+    <string name="later_schedule">Küldés ütemezése</string>
+    <string name="auto_retry_title">Automatikus újraküldés</string>
+    <string name="later_info">Az üzenet ezen az eszközön vár, és akkor megy ki, amikor a rádió újra hallja az illetőt, és nincs távollévőnek jelölve (csatornán: amikor bárkit hall), vagy a választott időben. Az alkalmazásnak futnia és a rádióhoz csatlakoznia kell; különben később megy ki. A beviteli mező felett törölhető. A biztonsági mentésekben nincs benne.</string>
+    <string name="auto_retry_info">A ki nem ment üzenet még egyszer elküldődik, amikor a rádió csomagot vesz a hálózatból (nem sajátot, nem internetről). Csak egy próbálkozás.</string>
+</resources>

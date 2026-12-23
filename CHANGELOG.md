@@ -37,7 +37,7 @@ Najważniejsze rzeczy każdej wersji, podzielone na rodzaje zmian (to samo pokaz
 * **Poprawione (wszystkie wersje).** Wiadomości wsuwają się płynnie; puszczenie przytrzymanego przycisku SOS nie otwiera już ekranu SOS.
 * **Uzupełnianie: więcej (wszystkie wersje).** Czerwona informacja, gdy wśród pobranych jest SOS; nazwy kanałów zamiast numerów z lorastats.pl (gdy da się je rozpoznać); pasek z propozycją po długiej przerwie radia; sniffer MQTT i bufor korzystają z jednego połączenia.
 * **Strażnik powrotu (wszystkie wersje).** Ustawiasz godzinę powrotu; bez potwierdzenia aplikacja sama wysyła SOS.
-* **Wyślij, gdy będzie słyszany (wszystkie wersje).** Wiadomość do osoby poza zasięgiem czeka i wychodzi sama; uwzględnia status aktywności. Gdy wiadomość nie wyszła, bo nikogo nie słychać, jest „Automatyczne ponawianie” (rusza po odebraniu pakietu przez radio). Mniejsze przyciski, obok siebie, płynnie wysuwane. Niesprawdzone na urządzeniu.
+* **Wyślij później (wszystkie wersje).** Przycisk z zegarem przy pisaniu: gdy będzie dostępny (w kanale: gdy będę w zasięgu) albo o wybranej godzinie; „Automatyczne ponawianie” w menu ⋮ rozmowy i w Funkcjach MT_SW. Niesprawdzone na urządzeniu.
 * **Gierki (wszystkie wersje).** Łowca pakietów (także przy wgrywaniu naszego oprogramowania), Meshowy wąż i Łącznik. Gry ruchome ruszają po „Start” i dają się zatrzymać, przy wyniku widać rekord, a postęp każdej gry można skasować. Na małym ekranie plansza zajmuje prawie cały ekran, a opis jest niżej, po przewinięciu.
 * **Nasze oprogramowanie bez internetu.** MT_SW_FIRMWARE można zapisać na później i wgrać bez sieci.
 * **Przeglądarka.** Rozmowy z asystentem zostają po odświeżeniu strony; przepisana aktualizacja urządzenia przez Bluetooth.
@@ -1288,7 +1288,7 @@ The main things of every version, split by kind of change (the "What's new in th
 * **Fixed (all versions).** Messages slide in smoothly; letting go of a held SOS button no longer opens the SOS screen.
 * **Filling in: more (all versions).** A red note when an SOS is among the downloaded messages; channel names instead of numbers from lorastats.pl (where they can be told); a bar offering to fill in after a long break of the radio; the MQTT sniffer and the buffer share one connection.
 * **Return guard (all versions).** Set your return time; without a confirmation the app sends an SOS by itself.
-* **Send when heard (all versions).** A message to someone out of range waits and goes out by itself; the activity status is taken into account. When a message failed with nobody heard, there is “Automatic retry” (starts once the radio receives a packet). Smaller buttons, side by side, sliding in smoothly. Not tested on a device.
+* **Send later (all versions).** A clock button while typing: when reachable (in a channel: when I am in range) or at a chosen time; “Automatic retry” in the chat’s ⋮ menu and in MT_SW features. Not tested on a device.
 * **Games (all versions).** Packet Catcher (also while our firmware is being written), Mesh Snake and Linker. The moving games begin on Start and can be stopped, the best score is shown beside the current one, and each game's progress can be deleted. On a small screen the board takes nearly the whole screen and the instructions are below, by scrolling.
 * **Our firmware without internet.** MT_SW_FIRMWARE can be saved for later and written without a network.
 * **Browser.** Assistant conversations stay after the page is reloaded; the device update over Bluetooth was rewritten.

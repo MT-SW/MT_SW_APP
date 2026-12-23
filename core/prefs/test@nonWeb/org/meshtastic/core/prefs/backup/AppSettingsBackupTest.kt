@@ -156,12 +156,14 @@ class AppSettingsBackupTest {
         from.ui.edit {
             it[stringPreferencesKey("field_return_plan")] = "plan"
             it[stringPreferencesKey("field_waiting_messages")] = "message"
+            it[stringPreferencesKey("field_retried_messages")] = "1"
         }
 
         val json = from.export(SettingsBackupScope.All).decodeToString()
 
         assertEquals(false, "field_return_plan" in json)
         assertEquals(false, "field_waiting_messages" in json)
+        assertEquals(false, "field_retried_messages" in json)
     }
 
     @Test

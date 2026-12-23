@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="later_chip">Naplánovat</string>
+    <string name="later_title">Odeslat později</string>
+    <string name="later_available">Až bude dostupný</string>
+    <string name="later_in_range">Až budu v dosahu</string>
+    <string name="later_at_time">V daný čas</string>
+    <string name="later_schedule">Naplánovat odeslání</string>
+    <string name="auto_retry_title">Automatické opakování</string>
+    <string name="later_info">Zpráva čeká v tomto zařízení a odejde, až rádio člověka znovu uslyší a nebude označen jako nepřítomný (v kanálu: až někoho uslyší), nebo ve zvolený čas. Aplikace musí běžet a být připojená k rádiu; jinak odejde později. Zrušit ji lze nad polem pro psaní. Není v zálohách.</string>
+    <string name="auto_retry_info">Neodeslaná zpráva se pošle ještě jednou, až rádio přijme paket ze sítě (ne váš a ne z internetu). Jen jeden pokus.</string>
+</resources>

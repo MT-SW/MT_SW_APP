@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="later_chip">Sceidealaigh</string>
+    <string name="later_title">Seol níos déanaí</string>
+    <string name="later_available">Nuair a bheidh sé ar fáil</string>
+    <string name="later_in_range">Nuair atá mé faoi raon</string>
+    <string name="later_at_time">Ag am áirithe</string>
+    <string name="later_schedule">Sceidealaigh an seoladh</string>
+    <string name="auto_retry_title">Atriail uathoibríoch</string>
+    <string name="later_info">Fanann an teachtaireacht ar an ngléas seo agus imíonn sí nuair a chloiseann an raidió an duine arís agus nach bhfuil sé as láthair (i gcainéal: nuair a chloiseann sé duine ar bith), nó ag an am roghnaithe. Caithfidh an aip a bheith ar siúl agus ceangailte leis an raidió; mura bhfuil, imíonn sí níos déanaí. Is féidir í a chealú os cionn an bhosca. Níl sí sna cúltacaí.</string>
+    <string name="auto_retry_info">Seoltar teachtaireacht nár imigh arís nuair a fhaigheann an raidió paicéad ón líonra (ní do cheann féin ná ón idirlíon). Aon iarracht amháin.</string>
+</resources>

@@ -58,6 +58,7 @@ import androidx.compose.ui.semantics.isSensitiveData
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.StringResource
@@ -69,6 +70,8 @@ import org.meshtastic.core.model.NodeAddress
 import org.meshtastic.core.model.QuickChatAction
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.alert_bell_text
+import org.meshtastic.core.resources.auto_retry_info
+import org.meshtastic.core.resources.auto_retry_title
 import org.meshtastic.core.resources.cancel
 import org.meshtastic.core.resources.cancel_reply
 import org.meshtastic.core.resources.clear
@@ -111,6 +114,7 @@ import org.meshtastic.core.ui.component.DropdownMenu
 import org.meshtastic.core.ui.component.DropdownMenuGroup
 import org.meshtastic.core.ui.component.ExtendedFloatingActionButton
 import org.meshtastic.core.ui.component.FloatingActionButton
+import org.meshtastic.core.ui.component.InfoButton
 import org.meshtastic.core.ui.component.MeshtasticDialog
 import org.meshtastic.core.ui.component.MeshtasticTextDialog
 import org.meshtastic.core.ui.component.NodeKeyStatusIcon
@@ -124,6 +128,7 @@ import org.meshtastic.core.ui.component.fabCorner
 import org.meshtastic.core.ui.icon.ArrowBack
 import org.meshtastic.core.ui.icon.ArrowDownward
 import org.meshtastic.core.ui.icon.ChatBubbleOutline
+import org.meshtastic.core.ui.icon.Check
 import org.meshtastic.core.ui.icon.Close
 import org.meshtastic.core.ui.icon.CloudDownload
 import org.meshtastic.core.ui.icon.Copy
@@ -136,6 +141,7 @@ import org.meshtastic.core.ui.icon.KeyboardArrowUp
 import org.meshtastic.core.ui.icon.MeshtasticIcons
 import org.meshtastic.core.ui.icon.More
 import org.meshtastic.core.ui.icon.Muted
+import org.meshtastic.core.ui.icon.Refresh
 import org.meshtastic.core.ui.icon.Reply
 import org.meshtastic.core.ui.icon.Search
 import org.meshtastic.core.ui.icon.SelectAll
@@ -145,11 +151,13 @@ import org.meshtastic.core.ui.icon.Unmuted
 import org.meshtastic.core.ui.icon.Visibility
 import org.meshtastic.core.ui.icon.VisibilityOff
 import org.meshtastic.core.ui.icon.VolumeUp
+import org.meshtastic.core.common.di.graphAccessorOrNull
 import org.meshtastic.feature.messaging.DeliveryInfo
 import org.meshtastic.feature.messaging.InternetHeardButton
 import org.meshtastic.feature.messaging.InternetHeardSection
 import org.meshtastic.feature.messaging.TranslationDialogState
 import org.meshtastic.feature.messaging.canCheckInternet
+import org.meshtastic.feature.messaging.di.FeatureMessagingCommonMainMtswAccessors
 import org.meshtastic.proto.ChannelSet
 
 // region ── ScrollToBottomFab ──
@@ -563,6 +571,29 @@ private fun OverFlowMenu(
             }
             FilterSettingsMenuItem(onDismiss, onNavigateToFilterSettings)
         }
+        AutoRetryMenuGroup()
+    }
+}
+
+/** The lasting switch of sending failed messages again by themselves; the menu stays open, so it shows its new state. */
+@Composable
+private fun AutoRetryMenuGroup() {
+    // No app graph (previews, screenshot tests): no switch.
+    val accessors = remember { graphAccessorOrNull<FeatureMessagingCommonMainMtswAccessors>() } ?: return
+    val prefs = remember { accessors.fieldGuardPrefs }
+    val on by prefs.autoRetry.collectAsStateWithLifecycle()
+    DropdownMenuGroup(shapes = MenuDefaults.groupShapes()) {
+        DropdownMenuItem(
+            text = { Text(stringResource(Res.string.auto_retry_title)) },
+            onClick = { prefs.setAutoRetry(!on) },
+            leadingIcon = { Icon(imageVector = MeshtasticIcons.Refresh, contentDescription = null) },
+            trailingIcon = {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    if (on) Icon(imageVector = MeshtasticIcons.Check, contentDescription = null)
+                    InfoButton(Res.string.auto_retry_title, Res.string.auto_retry_info)
+                }
+            },
+        )
     }
 }
 

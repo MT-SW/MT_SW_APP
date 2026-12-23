@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="later_chip">Запланаваць</string>
+    <string name="later_title">Адправіць пазней</string>
+    <string name="later_available">Калі будзе даступны</string>
+    <string name="later_in_range">Калі буду ў зоне</string>
+    <string name="later_at_time">У пэўны час</string>
+    <string name="later_schedule">Запланаваць адпраўку</string>
+    <string name="auto_retry_title">Аўтаматычны паўтор</string>
+    <string name="later_info">Паведамленне чакае на гэтай прыладзе і выходзіць, калі радыё зноў пачуе чалавека і ён не пазначаны як адсутны (у канале: калі пачуе каго-небудзь), або ў выбраны час. Праграма павінна працаваць і быць злучана з радыё; інакш паведамленне выйдзе пазней. Яго можна скасаваць над полем уводу. У рэзервовыя копіі не трапляе.</string>
+    <string name="auto_retry_info">Паведамленне, якое не выйшла, адпраўляецца яшчэ раз, калі радыё прыме пакет з сеткі (не ваш і не з інтэрнэту). Толькі адна спроба.</string>
+</resources>

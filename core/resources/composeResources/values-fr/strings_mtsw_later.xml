@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="later_chip">Programmer</string>
+    <string name="later_title">Envoyer plus tard</string>
+    <string name="later_available">Quand il sera joignable</string>
+    <string name="later_in_range">Quand je serai à portée</string>
+    <string name="later_at_time">À une heure</string>
+    <string name="later_schedule">Programmer l'envoi</string>
+    <string name="auto_retry_title">Renvoi automatique</string>
+    <string name="later_info">Le message attend sur cet appareil et part quand la radio réentend la personne et qu'elle n'est pas marquée absente (dans un canal : quand elle entend quelqu'un), ou à l'heure choisie. L'application doit fonctionner et être connectée à la radio ; sinon il part plus tard. On peut l'annuler au-dessus du champ de saisie. Il n'est pas dans les sauvegardes.</string>
+    <string name="auto_retry_info">Un message qui n'est pas parti est renvoyé une fois quand la radio reçoit un paquet du réseau (ni le vôtre ni d'internet). Un seul essai.</string>
+</resources>

@@ -1,7 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <string name="guard_wait_active">Pošalji kad bude aktivan</string>
-    <string name="guard_retry_auto_short">Autoponavljanje</string>
-    <string name="guard_retry_in_range">Automatsko ponavljanje</string>
-    <string name="guard_wait_info_full">Poruka čeka na ovom telefonu i sama odlazi kada radio ponovno čuje ovu osobu. Aplikacija mora raditi i biti povezana s radiom. Nakon 7 dana briše se. To što se nekoga čuje ne jamči dostavu: provjerite status poruke. Ako dijeli status aktivnosti, poruka čeka i dok više nije označen kao odsutan. „Automatsko ponavljanje”: Pojavljuje se kad poruka nije izašla, a vaš radio nikoga nije čuo, i šalje je ponovno (bez kopije) kad nekoga čuje. Računa se samo ono što radio primi eterom, ne s interneta ni vaši paketi.</string>
-</resources>

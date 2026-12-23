@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="later_chip">Запланировать</string>
+    <string name="later_title">Отправить позже</string>
+    <string name="later_available">Когда будет доступен</string>
+    <string name="later_in_range">Когда буду в зоне</string>
+    <string name="later_at_time">В заданное время</string>
+    <string name="later_schedule">Запланировать отправку</string>
+    <string name="auto_retry_title">Автоматический повтор</string>
+    <string name="later_info">Сообщение ждёт на этом устройстве и уходит, когда рация снова услышит человека и он не отмечен как отсутствующий (в канале: когда услышит кого угодно), или в выбранное время. Приложение должно работать и быть подключено к рации; иначе уйдёт позже. Отменить можно над полем ввода. В резервные копии не входит.</string>
+    <string name="auto_retry_info">Неотправленное сообщение отправляется ещё раз, когда рация примет пакет из сети (не ваш и не из интернета). Только одна попытка.</string>
+</resources>

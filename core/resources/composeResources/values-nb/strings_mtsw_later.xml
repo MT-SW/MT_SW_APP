@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="later_chip">Planlegg</string>
+    <string name="later_title">Send senere</string>
+    <string name="later_available">Når personen kan nås</string>
+    <string name="later_in_range">Når jeg har dekning</string>
+    <string name="later_at_time">På et klokkeslett</string>
+    <string name="later_schedule">Planlegg sending</string>
+    <string name="auto_retry_title">Automatisk nytt forsøk</string>
+    <string name="later_info">Meldingen venter på denne enheten og går ut når radioen hører personen igjen og den ikke er merket som borte (i en kanal: når den hører noen), eller på valgt tidspunkt. Appen må kjøre og være koblet til radioen; ellers går den ut senere. Den kan avbrytes over skrivefeltet. Den er ikke med i sikkerhetskopier.</string>
+    <string name="auto_retry_info">En melding som ikke gikk ut, sendes én gang til når radioen mottar en pakke fra nettet (ikke din egen, ikke fra internett). Bare ett forsøk.</string>
+</resources>

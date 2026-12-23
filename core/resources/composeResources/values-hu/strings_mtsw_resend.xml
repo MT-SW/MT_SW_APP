@@ -1,7 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <string name="guard_wait_active">Küldés, ha aktív</string>
-    <string name="guard_retry_auto_short">Auto. újraküldés</string>
-    <string name="guard_retry_in_range">Automatikus újraküldés</string>
-    <string name="guard_wait_info_full">Az üzenet ezen a telefonon vár, és magától elmegy, amikor a rádió újra hallja ezt a személyt. Az alkalmazásnak futnia kell és csatlakoznia kell a rádióhoz. 7 nap után törlődik. Valaki hallása nem garantálja a kézbesítést: ellenőrizze az üzenet állapotát. Ha megosztja az aktivitási állapotát, az üzenet arra is vár, hogy ne legyen távollévőnek jelölve. „Automatikus újraküldés”: Akkor jelenik meg, ha egy üzenet nem ment ki, és a rádiód senkit sem hallott; újraküldi (másolat nélkül), amint hall valakit. Csak az számít, amit a rádió az éteren át vesz, az internetről jövő és a saját csomagok nem.</string>
-</resources>

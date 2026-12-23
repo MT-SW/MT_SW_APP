@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="later_chip">Ajasta</string>
+    <string name="later_title">Lähetä myöhemmin</string>
+    <string name="later_available">Kun hän on tavoitettavissa</string>
+    <string name="later_in_range">Kun olen kantamalla</string>
+    <string name="later_at_time">Tiettyyn aikaan</string>
+    <string name="later_schedule">Ajasta lähetys</string>
+    <string name="auto_retry_title">Automaattinen uusinta</string>
+    <string name="later_info">Viesti odottaa tässä laitteessa ja lähtee, kun radio kuulee henkilön taas eikä häntä ole merkitty poissa olevaksi (kanavalla: kun kuulee jonkun), tai valittuna aikana. Sovelluksen on oltava käynnissä ja yhteydessä radioon; muuten viesti lähtee myöhemmin. Sen voi perua kirjoituskentän yläpuolelta. Se ei kuulu varmuuskopioihin.</string>
+    <string name="auto_retry_info">Lähtemätön viesti lähetetään kerran uudelleen, kun radio vastaanottaa verkosta paketin (ei omaa eikä internetistä). Vain yksi yritys.</string>
+</resources>

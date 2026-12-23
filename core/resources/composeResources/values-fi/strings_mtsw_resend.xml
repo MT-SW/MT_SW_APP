@@ -1,7 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <string name="guard_wait_active">Lähetä, kun on aktiivinen</string>
-    <string name="guard_retry_auto_short">Autouusinta</string>
-    <string name="guard_retry_in_range">Automaattinen uusinta</string>
-    <string name="guard_wait_info_full">Viesti odottaa tässä puhelimessa ja lähtee itsestään, kun radio kuulee tämän henkilön uudelleen. Sovelluksen täytyy olla käynnissä ja yhdistettynä radioon. Seitsemän päivän kuluttua viesti poistetaan. Jonkun kuuleminen ei takaa perillemenoa: tarkista viestin tila. Jos hän jakaa aktiivisuustilansa, viesti odottaa myös, kunnes häntä ei ole merkitty poissa olevaksi. „Automaattinen uusinta”: Näkyy, kun viesti ei lähtenyt eikä radiosi kuullut ketään, ja lähettää sen uudelleen (ilman kopiota), kun se kuulee jonkun. Vain radion ilmateitse vastaanottama lasketaan, ei internetistä eivätkä omat paketit.</string>
-</resources>

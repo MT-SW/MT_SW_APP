@@ -1,7 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <string name="guard_wait_active">Pošlji, ko bo aktiven</string>
-    <string name="guard_retry_auto_short">Samoponovitev</string>
-    <string name="guard_retry_in_range">Samodejno ponavljanje</string>
-    <string name="guard_wait_info_full">Sporočilo čaka na tem telefonu in odide samo, ko radio ponovno sliši to osebo. Aplikacija mora teči in biti povezana z radiom. Po 7 dneh se izbriše. Slišanje nekoga ne zagotavlja dostave: preverite stanje sporočila. Če deli stanje dejavnosti, sporočilo čaka tudi, dokler ni več označen kot odsoten. „Samodejno ponavljanje”: Prikaže se, ko sporočilo ni odšlo in vaš radio ni slišal nikogar, ter ga pošlje znova (brez kopije), ko koga sliši. Šteje samo, kar radio sprejme po zraku, ne iz interneta in ne vaši paketi.</string>
-</resources>

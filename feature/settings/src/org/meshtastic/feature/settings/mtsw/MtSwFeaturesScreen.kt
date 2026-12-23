@@ -44,6 +44,7 @@ import org.jetbrains.compose.resources.stringResource
 import org.meshtastic.core.common.background.AppBackgroundControls
 import org.meshtastic.core.common.background.AutostartControls
 import org.meshtastic.core.common.background.SingleInstanceControls
+import org.meshtastic.core.common.di.graphAccessor
 import org.meshtastic.core.model.UiOptions
 import org.meshtastic.core.model.WhatsNewRequest
 import org.meshtastic.core.navigation.ContactsRoute
@@ -59,6 +60,8 @@ import org.meshtastic.core.resources.app_log_title
 import org.meshtastic.core.resources.archive_summary
 import org.meshtastic.core.resources.archive_title
 import org.meshtastic.core.resources.auto_load_chat_images
+import org.meshtastic.core.resources.auto_retry_info
+import org.meshtastic.core.resources.auto_retry_title
 import org.meshtastic.core.resources.autostart_title
 import org.meshtastic.core.resources.background_section_title
 import org.meshtastic.core.resources.backup_app_database
@@ -205,6 +208,7 @@ import org.meshtastic.core.ui.icon.List
 import org.meshtastic.core.ui.icon.MeshRadio
 import org.meshtastic.core.ui.icon.MeshtasticIcons
 import org.meshtastic.core.ui.icon.PinDrop
+import org.meshtastic.core.ui.icon.Refresh
 import org.meshtastic.core.ui.icon.RemoteContacts
 import org.meshtastic.core.ui.icon.Save
 import org.meshtastic.core.ui.icon.Serial
@@ -243,6 +247,7 @@ import org.meshtastic.feature.settings.component.UiScalePickerDialog
 import org.meshtastic.feature.settings.component.WidgetStatsSettingItem
 import org.meshtastic.feature.settings.component.themeSummary
 import org.meshtastic.feature.settings.component.uiScaleLabel
+import org.meshtastic.feature.settings.di.FeatureSettingsCommonMainMtswAccessors
 
 private const val FEATURES_SITE_RADIUS_KM = 2.0
 
@@ -253,6 +258,8 @@ private const val FEATURES_SITE_RADIUS_KM = 2.0
  */
 @Composable
 fun MtSwFeaturesScreen(settingsViewModel: SettingsViewModel, onBack: () -> Unit, onNavigate: (Route) -> Unit) {
+    val fieldGuard = remember { graphAccessor<FeatureSettingsCommonMainMtswAccessors>().fieldGuardPrefs }
+    val autoRetry by fieldGuard.autoRetry.collectAsStateWithLifecycle()
     val autoLoadChatImages by settingsViewModel.autoLoadChatImages.collectAsStateWithLifecycle()
     val skipBadTimes by settingsViewModel.skipBadTimeChartPoints.collectAsStateWithLifecycle()
     val dbStatsSyncEnabled by settingsViewModel.dbStatsSyncEnabled.collectAsStateWithLifecycle()
@@ -283,6 +290,13 @@ fun MtSwFeaturesScreen(settingsViewModel: SettingsViewModel, onBack: () -> Unit,
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
             ExpressiveSection(title = stringResource(Res.string.mt_sw_features_switches)) {
+                SwitchListItem(
+                    text = stringResource(Res.string.auto_retry_title),
+                    leadingIcon = MeshtasticIcons.Refresh,
+                    checked = autoRetry,
+                    supportingText = stringResource(Res.string.auto_retry_info),
+                    onClick = { fieldGuard.setAutoRetry(!autoRetry) },
+                )
                 SwitchListItem(
                     text = stringResource(Res.string.auto_load_chat_images),
                     leadingIcon = MeshtasticIcons.LinkIcon,

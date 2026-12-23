@@ -1,7 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <string name="guard_wait_active">对方活跃时发送</string>
-    <string name="guard_retry_auto_short">自动重试</string>
-    <string name="guard_retry_in_range">自动重试</string>
-    <string name="guard_wait_info_full">消息会在此手机等待，并在电台再次听到此人时自动发出。应用必须运行并连接电台。7 天后删除。听到某人并不保证送达，请查看消息状态。 如果对方共享活动状态，消息还会等到对方不再标记为离开。 „自动重试”: 当消息发不出去且电台听不到任何人时出现；一听到有人就再发送一次（不会重复）。 只计算电台从空中收到的数据包，不含互联网和自己的数据包。</string>
-</resources>

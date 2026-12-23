@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="later_chip">Запланувати</string>
+    <string name="later_title">Надіслати пізніше</string>
+    <string name="later_available">Коли буде доступний</string>
+    <string name="later_in_range">Коли буду в зоні</string>
+    <string name="later_at_time">У заданий час</string>
+    <string name="later_schedule">Запланувати надсилання</string>
+    <string name="auto_retry_title">Автоматичний повтор</string>
+    <string name="later_info">Повідомлення чекає на цьому пристрої й виходить, коли рація знову почує людину і її не позначено відсутньою (у каналі: коли почує будь-кого), або у вибраний час. Застосунок має працювати й бути під'єднаний до рації; інакше вийде пізніше. Скасувати можна над полем введення. До резервних копій не входить.</string>
+    <string name="auto_retry_info">Повідомлення, яке не вийшло, надсилається ще раз, коли рація прийме пакет із мережі (не ваш і не з інтернету). Лише одна спроба.</string>
+</resources>

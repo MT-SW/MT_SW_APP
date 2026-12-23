@@ -161,9 +161,13 @@ W „Funkcjach MT_SW” jest ekran „SOS” z dużym czerwonym przyciskiem (to 
 
 „Funkcje MT_SW” → „Strażnik powrotu” (obok SOS). Ustawiasz, o której wrócisz, i możesz dopisać, dokąd idziesz. 15 minut przed tą godziną i o niej aplikacja przypomina; potwierdzasz przyciskiem „Wszystko w porządku” (na tym ekranie albo na pasku w rozmowie). Bez potwierdzenia po 10 minutach wychodzi SOS z pozycją do odbiorców z ustawień SOS. Działa bez internetu, ale tylko przy włączonym telefonie, działającej aplikacji i połączonym radiu; iPhone i telefon oszczędzający baterię mogą wysłać z opóźnieniem. To nie jest jedyne zabezpieczenie.
 
-## Wyślij, gdy będzie słyszany
+## Wyślij później i automatyczne ponawianie
 
-W rozmowie z jedną osobą, po wpisaniu tekstu, wybierz „Wyślij, gdy będzie słyszany”. Wiadomość czeka w telefonie i wychodzi sama, gdy radio znów usłyszy tę osobę. Po 7 dniach przepada.
+Przy pisaniu obok przycisku „Przetłumacz” pojawia się przycisk z zegarem „Zaplanuj”. W okienku wybierasz: „Gdy będzie dostępny” (radio słyszy tę osobę i nie jest ona oznaczona jako nieobecna; w kanale „Gdy będę w zasięgu”) albo „O godzinie” — dzień (do tygodnia naprzód) i godzinę. Czekające wiadomości widać nad polem wpisywania i można je anulować. Przetrwają ponowne uruchomienie; po 7 dniach od terminu przepadają i nie są w kopiach zapasowych.
+
+„Automatyczne ponawianie” (menu ⋮ rozmowy i „Funkcje MT_SW”, domyślnie wyłączone) wysyła nieudaną wiadomość z ostatnich 24 godzin jeszcze raz, tylko raz, gdy radio odbierze pakiet z sieci.
+
+Aplikacja musi działać i być połączona z radiem. Gdy system ją uśpi (np. na iPhonie), wiadomość wyjdzie po obudzeniu.
 
 ## Strażnik węzła
 

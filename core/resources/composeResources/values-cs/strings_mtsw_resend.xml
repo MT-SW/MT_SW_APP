@@ -1,7 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <string name="guard_wait_active">Odeslat, až bude aktivní</string>
-    <string name="guard_retry_auto_short">Autoopakování</string>
-    <string name="guard_retry_in_range">Automatické opakování</string>
-    <string name="guard_wait_info_full">Zpráva čeká v tomto telefonu a odejde sama, až rádio tuto osobu znovu uslyší. Aplikace musí běžet a být připojena k rádiu. Po 7 dnech se smaže. Slyšení někoho nezaručuje doručení: zkontrolujte stav zprávy. Pokud sdílí stav aktivity, zpráva čeká také, dokud není označen jako nepřítomný. „Automatické opakování”: Objeví se, když zpráva neodešla a vaše rádio nikoho neslyšelo, a pošle ji znovu (bez kopie), až někoho uslyší. Počítá se jen to, co rádio přijalo vzduchem, ne z internetu ani vaše pakety.</string>
-</resources>

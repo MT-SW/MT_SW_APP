@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="later_chip">Zamanla</string>
+    <string name="later_title">Sonra gönder</string>
+    <string name="later_available">Ulaşılabilir olunca</string>
+    <string name="later_in_range">Kapsama alanına girince</string>
+    <string name="later_at_time">Belirli saatte</string>
+    <string name="later_schedule">Gönderimi zamanla</string>
+    <string name="auto_retry_title">Otomatik yineleme</string>
+    <string name="later_info">Mesaj bu cihazda bekler; telsiz kişiyi yeniden duyduğunda ve uzakta olarak işaretli değilse (kanalda: birini duyduğunda) ya da seçilen saatte gider. Uygulama çalışıyor ve telsize bağlı olmalıdır; değilse sonra gider. Yazı alanının üstünden iptal edilebilir. Yedeklere girmez.</string>
+    <string name="auto_retry_info">Gidemeyen mesaj, telsiz ağdan bir paket alınca (kendi paketiniz ve internet hariç) bir kez daha gönderilir.</string>
+</resources>

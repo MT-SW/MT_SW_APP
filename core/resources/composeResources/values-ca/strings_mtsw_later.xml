@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="later_chip">Programa</string>
+    <string name="later_title">Envia més tard</string>
+    <string name="later_available">Quan estigui disponible</string>
+    <string name="later_in_range">Quan tingui cobertura</string>
+    <string name="later_at_time">A una hora</string>
+    <string name="later_schedule">Programa l'enviament</string>
+    <string name="auto_retry_title">Reintent automàtic</string>
+    <string name="later_info">El missatge espera en aquest dispositiu i surt quan la ràdio torna a sentir la persona i no consta com a absent (en un canal: quan sent algú), o a l'hora triada. L'aplicació ha d'estar en marxa i connectada a la ràdio; si no, surt més tard. Es pot cancel·lar damunt del camp d'escriptura. No entra a les còpies de seguretat.</string>
+    <string name="auto_retry_info">Un missatge que no ha sortit s'envia un cop més quan la ràdio rep un paquet de la xarxa (no teu ni d'internet). Només un intent.</string>
+</resources>

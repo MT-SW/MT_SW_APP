@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="later_chip">Tímasetja</string>
+    <string name="later_title">Senda síðar</string>
+    <string name="later_available">Þegar næst í viðkomandi</string>
+    <string name="later_in_range">Þegar ég næ sambandi</string>
+    <string name="later_at_time">Á ákveðnum tíma</string>
+    <string name="later_schedule">Tímasetja sendingu</string>
+    <string name="auto_retry_title">Sjálfvirk endursending</string>
+    <string name="later_info">Skilaboðin bíða í þessu tæki og fara þegar talstöðin heyrir aftur í viðkomandi og hann er ekki merktur fjarverandi (í rás: þegar hún heyrir í einhverjum), eða á völdum tíma. Forritið þarf að vera í gangi og tengt talstöðinni; annars fara þau síðar. Hætta má við fyrir ofan innsláttarreitinn. Þau eru ekki í afritum.</string>
+    <string name="auto_retry_info">Skilaboð sem fóru ekki eru send aftur þegar talstöðin tekur á móti pakka af netinu (ekki eigin og ekki af internetinu). Aðeins ein tilraun.</string>
+</resources>

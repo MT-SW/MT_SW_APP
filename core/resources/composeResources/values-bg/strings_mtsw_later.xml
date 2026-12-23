@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="later_chip">Насрочване</string>
+    <string name="later_title">Изпрати по-късно</string>
+    <string name="later_available">Когато е достъпен</string>
+    <string name="later_in_range">Когато съм в обхват</string>
+    <string name="later_at_time">В определен час</string>
+    <string name="later_schedule">Насрочи изпращане</string>
+    <string name="auto_retry_title">Автоматично повторение</string>
+    <string name="later_info">Съобщението чака на това устройство и излиза, когато радиото отново чуе човека и той не е отбелязан като отсъстващ (в канал: когато чуе някого), или в избрания час. Приложението трябва да работи и да е свързано с радиото; иначе излиза по-късно. Може да се отмени над полето за писане. Не влиза в резервните копия.</string>
+    <string name="auto_retry_info">Неизлязло съобщение се изпраща още веднъж, когато радиото приеме пакет от мрежата (не ваш и не от интернет). Само един опит.</string>
+</resources>
