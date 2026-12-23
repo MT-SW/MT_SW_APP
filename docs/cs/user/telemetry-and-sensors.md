@@ -1,9 +1,9 @@
 ---
-title: Telemetry & Sensors
-parent: Uživatelská příručka
+title: Telemetrie a senzory
+parent: Průvodce uživatele
 nav_order: 9
 last_updated: 2026-11-15
-description: Sensor data on the mesh — supported environment, air quality, and power sensors, plus configuration and viewing guides.
+description: Data ze senzorů v meshi — podporované environmentální, kvalitativní a senzory napájení, plus návody na nastavení a zobrazení.
 aliases:
   - sensors
   - environment
@@ -11,147 +11,147 @@ aliases:
   - power-metrics
 ---
 
-# Telemetry & Sensors
+# Telemetrie a senzory
 
-MT_SW nodes can collect and share sensor data across the mesh network. Telemetry allows nodes equipped with sensors to broadcast environmental, power, and device health information, visible on the node detail screen and logged over time.
+Uzly mesh mohou sbírat a sdílet data ze senzorů napříč meshovou sítí. Telemetrie umožňuje uzlům s senzory vysílat informace o prostředí, napájení a stavu zařízení, které jsou vidět na obrazovce detailu uzlu a zaznamenávají se v čase.
 
-## Device Telemetry
+## Telemetrie zařízení
 
-All MT_SW nodes report basic device telemetry:
+Všechny uzly mesh hlásí základní telemetrii zařízení:
 
-| Metrický      | Popis                                           | Typical Range                                                      |
-| ------------- | ----------------------------------------------- | ------------------------------------------------------------------ |
-| Battery Level | Charge percentage                               | 0–100%                                                             |
-| Napětí        | Battery voltage                                 | 3.0–4.2V (LiPo) |
-| ChUtil        | % of local airtime in use                       | 0–100%                                                             |
-| AirUtil       | % of the last hour this node spent transmitting | 0–100%                                                             |
-| Doba provozu  | Seconds since last boot                         | Varies                                                             |
+| Metrika | Popis | Typický rozsah |
+|--------|-------------|---------------|
+| Úroveň baterie | Procento nabití | 0–100 % |
+| Napětí | Napětí baterie | 3,0–4,2 V (LiPo) |
+| ChUtil | % lokálního vysílacího času v používání | 0–100 % |
+| AirUtil | % poslední hodiny, během kterých uzel vysílal | 0–100 % |
+| Doba běhu | Sekundy od posledního spuštění | Podle situace |
 
-## Environment Sensors
+## Environmentální senzory
 
-Supported environmental sensors:
+Podporované environmentální senzory:
 
-### Temperature & Humidity
+### Teplota a vlhkost
 
-| Senzor  | Teplota | Vlhkost | Tlak | Poznámka                |
-| ------- | ------- | ------- | ---- | ----------------------- |
-| BME280  | ✓       | ✓       | ✓    | Recommended all-in-one  |
-| BME680  | ✓       | ✓       | ✓    | Adds gas resistance/IAQ |
-| SHT31   | ✓       | ✓       | —    | High accuracy           |
-| MCP9808 | ✓       | —       | —    | Precision temperature   |
-| LPS22   | —       | —       | ✓    | Pressure only           |
+| Senzor | Teplota | Vlhkost | Tlak | Poznámky |
+|--------|-------------|----------|----------|-------|
+| BME280 | ✓ | ✓ | ✓ | Doporučený všestranný |
+| BME680 | ✓ | ✓ | ✓ | Přidává odpor plynu/IAQ |
+| SHT31 | ✓ | ✓ | — | Vysoká přesnost |
+| MCP9808 | ✓ | — | — | Přesná teplota |
+| LPS22 | — | — | ✓ | Pouze tlak |
 
-### Air Quality
+### Kvalita vzduchu
 
-| Senzor   | Metrický                                           | Poznámka                                                                                                                                                                                                                   |
-| -------- | -------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| BME680   | Gas Resistance / IAQ                               | Volatile organic compounds                                                                                                                                                                                                 |
-| PMSA003I | PM1.0, PM2.5, PM10 | See [Air Quality Metrics](#air-quality-metrics)                                                                                                                                                                            |
-| SEN55    | PM, VOC, NOx, Temp, Humidity                       | Multi-sensor. Its VOC and NOx indexes show as cards and chart series                                                                                                                                       |
-| SEN6x    | PM, CO₂, Temp, Humidity                            | Its status register is always exported; when it reports a fault (fan, RH&T, gas, CO₂, HCHO or PM), the fault names appear as a Sensor Status card and on each Air Quality log entry |
+| Senzor | Metrika | Poznámky |
+|--------|--------|-------|
+| BME680 | Odpor plynu / IAQ | Těkavé organické látky |
+| PMSA003I | PM1.0, PM2.5, PM10 | Viz [Metriky kvality vzduchu](#air-quality-metrics) |
+| SEN55 | PM, VOC, NOx, teplota, vlhkost | Více senzorů v jednom. Jeho indexy VOC a NOx se zobrazují jako karty a série v grafech |
+| SEN6x | PM, CO₂, teplota, vlhkost | Jeho stavový registr se vždy exportuje; když hlásí chybu (ventilátor, RH&T, plyn, CO₂, HCHO nebo PM), názvy chyb se zobrazí jako karta Stav senzoru a u každého záznamu kvality vzduchu |
 
-### Soil
+### Půda
 
-| Metrický   | Unit    | Poznámka                                        |
-| ---------- | ------- | ----------------------------------------------- |
-| Soil Temp  | °C / °F | Reported alongside soil moisture by soil probes |
-| Soil Moist | %       | Volumetric water content                        |
+| Metrika | Jednotka | Poznámky |
+|--------|------|-------|
+| Teplota půdy | °C / °F | Hlášeno spolu s vlhkostí půdy sondami pro půdu |
+| Vlhkost půdy | % | Objemový obsah vody |
 
-Both appear as info cards on the node detail screen, next to the other environment readings.
+Obě se zobrazují jako informační karty na obrazovce detailu uzlu, vedle ostatních údajů prostředí.
 
-Soil probe and water-quality sonde chemistry (pH, conductivity, salinity, NPK, dissolved oxygen, ORP, turbidity, nitrate, ammonium, oxygen demand, solar irradiance) appears as a **Soil & Water** row of info cards on the node detail screen once a node reports any of it, and is included in the node database export. It has no chart or log screen, and the row has no request button.
+Chemické údaje sond pro půdu a sond pro kvalitu vody (pH, vodivost, slanost, NPK, rozpuštěný kyslík, ORP, zákal, dusičnany, amonné ionty, potřeba kyslíku, sluneční záření) se objeví jako řádek informačních karet **Půda a voda** na obrazovce detailu uzlu, jakmile uzel některý z nich nahlásí, a jsou zahrnuty v exportu databáze uzlů. Nemá graf ani obrazovku záznamu a řádek nemá tlačítko pro vyžádání dat.
 
-### Light & UV
+### Světlo a UV
 
-| Senzor   | Metrický                               |
-| -------- | -------------------------------------- |
-| OPT3001  | Ambient light (lux) |
-| VEML7700 | Ambient light (lux) |
-| LTR390   | UV index                               |
+| Senzor | Metrika |
+|--------|--------|
+| OPT3001 | Okolní světlo (lux) |
+| VEML7700 | Okolní světlo (lux) |
+| LTR390 | UV index |
 
-### Weather and Other Readings
+### Počasí a další údaje
 
-| Metrický                                               | Unit                 | Where it appears                                                                                                                                                                                                              |
-| ------------------------------------------------------ | -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Wind speed                                             | km/h or mph          | Card and chart. Sensors report meters per second; the app converts to match your unit setting, and the chart uses the same unit as the card                                                                   |
-| Wind direction, gust, and lull                         | degrees, km/h or mph | Listed with each reading on the Environment Metrics screen; not charted                                                                                                                                                       |
-| Rainfall, last hour and last 24 hours                  | mm or in             | Listed with each reading on the Environment Metrics screen; not charted                                                                                                                                                       |
-| Lightning, strikes in the last hour and storm distance | count, km or mi      | Card and listed with each reading on the Environment Metrics screen; not charted. From an AS3935 detector. Storm distance is always in km or mi, since the detector resolves whole kilometers |
-| Radiace                                                | µR/h                 | Card and chart                                                                                                                                                                                                                |
-| Hmotnost                                               | kg or lb             | Card only — load cells, such as a beehive scale                                                                                                                                                                               |
-| Vzdálenost                                             | mm or in             | Card only — water level, from a distance sensor                                                                                                                                                                               |
-| Dew point                                              | °C or °F             | Card only — computed from temperature and humidity                                                                                                                                                                            |
-| 1-Wire temperature                                     | °C or °F             | Card and chart, up to eight DS18B20-style probes                                                                                                                                                                              |
-| ADC voltage                                            | V                    | Card and chart, up to eight raw analog channels                                                                                                                                                                               |
+| Metrika | Jednotka | Kde se zobrazuje |
+|--------|------|------------------|
+| Rychlost větru | km/h nebo mph | Karta a graf. Senzory hlásí metry za sekundu; aplikace převádí podle vašeho nastavení jednotek a graf používá stejnou jednotku jako karta |
+| Směr větru, náraz a utišení | stupně, km/h nebo mph | Uvedeno u každého údaje na obrazovce Metriky prostředí; nekreslí se do grafu |
+| Srážky za poslední hodinu a za posledních 24 hodin | mm nebo in | Uvedeno u každého údaje na obrazovce Metriky prostředí; nekreslí se do grafu |
+| Blesky, údery za poslední hodinu a vzdálenost bouře | počet, km nebo mi | Karta a uvedeno u každého údaje na obrazovce Metriky prostředí; nekreslí se do grafu. Z detektoru AS3935. Vzdálenost bouře je vždy v km nebo mi, protože detektor určuje celé kilometry |
+| Záření | µR/h | Karta a graf |
+| Hmotnost | kg nebo lb | Jen karta — tenzometrické snímače, například váha pro úl |
+| Vzdálenost | mm nebo in | Jen karta — výška hladiny, z senzoru vzdálenosti |
+| Rosný bod | °C nebo °F | Jen karta — počítá se z teploty a vlhkosti |
+| Teplota 1-Wire | °C nebo °F | Karta a graf, až osm sond typu DS18B20 |
+| Napětí ADC | V | Karta a graf, až osm surových analogových kanálů |
 
 ## Metriky napájení
 
-Nodes with INA-series power sensors can report:
+Uzly se senzory napájení řady INA mohou hlásit:
 
-| Metrický | Popis                           |
-| -------- | ------------------------------- |
-| Napětí   | Per-channel voltage reading     |
-| Proud    | Per-channel current draw, in mA |
+| Metrika | Popis |
+|--------|-------------|
+| Napětí | Napětí na jednotlivém kanálu |
+| Proud | Odběr proudu jednotlivého kanálu, v mA |
 
-The node detail screen shows read-only cards for every channel that reported data, up to eight. Use the chart button on the **Power Metrics** row to open the chart screen, which lists a chip for every channel that reported data — up to eight — and charts the one you select. Rename a channel there, in the label field under the chips, to something like Solar or Battery. There is no separate wattage reading; the app charts voltage and current, and does not compute power from them.
+Obrazovka detailu uzlu zobrazuje karty jen pro čtení pro každý kanál, který nahlásil data, až osm. Tlačítko grafu u řádku **Metriky napájení** otevře obrazovku grafu, která zobrazuje čip pro každý kanál, který nahlásil data — až osm — a vykreslí zvolený. Kanál tam přejmenujete v popisku pod čipy na něco jako Solár nebo Baterie. Samostatný údaj o výkonu ve wattech neexistuje; aplikace kreslí napětí a proud a výkon z nich nepočítá.
 
-Useful for monitoring solar charging or battery health on remote nodes.
+Užitečné pro sledování nabíjení solárem nebo stavu baterie na vzdálených uzlech.
 
-## Configuring Telemetry
+## Nastavení telemetrie
 
-1. Navigate to **Settings → Module configuration → Telemetry**.
-2. Each metric group has its own enable toggle and its own interval:
+1. Přejděte na **Nastavení → Konfigurace modulů → Telemetrie**.
+2. Každá skupina metrik má vlastní přepínač zapnutí a vlastní interval:
+   - **Metriky zařízení** — baterie, napětí, doba běhu, ChUtil a AirUtil. Jeho přepínač **Vysílat metriky zařízení** se zobrazuje jen u firmwaru 2.7.13 a novějšího. Po vypnutí uzel přestane tyto metriky vysílat do meshe, ale stále je posílá připojené aplikaci; na starším firmwaru lze změnit interval, ale vysílání zastavit nelze
+   - **Metriky prostředí** — teplota, vlhkost, tlak a další údaje senzorů
+   - **Metriky kvality vzduchu** — údaje o částicích a CO₂
+   - **Metriky napájení** — údaje o napětí a proudu pro jednotlivé kanály
 
-   - **Device Metrics** — battery, voltage, uptime, ChUtil, and AirUtil. Its toggle, **Broadcast Device Metrics**, appears only on firmware 2.7.13 and later. Turned off, the node stops broadcasting these metrics to the mesh but still sends them to the connected app; on older firmware you can change the interval but not stop the broadcast
-   - **Environment Metrics** — temperature, humidity, pressure and the other sensor readings
-   - **Air Quality Metrics** — particulate and CO₂ readings
-   - **Power Metrics** — the per-channel voltage and current readings
+   U prostředí je navíc přepínač **Zobrazit na obrazovce zařízení**, který ukáže jeho údaje na obrazovce uzlu, a
+   **Zobrazit ve Fahrenheitech**, který tam zobrazí teploty ve Fahrenheitech. U napájení slouží k témuž účelu
+   **Obrazovka napájení**.
 
-   Environment has an extra toggle, **Show on device screen**, to show its readings on the node's own
-   screen, and **Display Fahrenheit** to show its temperatures there in Fahrenheit. Power has
-   **Power Screen** for the same purpose.
+### Výběr intervalu
 
-### Choosing an Interval
+Tyto hodnoty jsou jmenovité, nejsou to pevné rozvrhy. Na přeplněném meshi firmware automaticky prodlouží intervaly
+podle počtu uzlů online, takže je nemusíte ručně ladit podle velikosti meshe.
+Prodlužujte je záměrně, jen abyste ušetřili baterii.
 
-These are nominal values, not hard schedules. On a congested mesh the firmware automatically
-backs off to longer intervals based on how many nodes are online, so you do not need to
-hand-tune them for mesh size. Lengthen them deliberately only to save battery.
 
-## Air Quality Metrics
+## Metriky kvality vzduchu
 
-Nodes with particulate matter or CO₂ sensors report air quality data:
+Uzly se senzory částic nebo CO₂ hlásí data o kvalitě vzduchu:
 
-| Metrický              | Unit  | Popis                                                              |
-| --------------------- | ----- | ------------------------------------------------------------------ |
-| PM1.0 | µg/m³ | Ultrafine particulate matter                                       |
-| PM2.5 | µg/m³ | Fine particulate matter                                            |
-| PM10                  | µg/m³ | Coarse particulate matter                                          |
-| VOC Index             | 1–500 | Volatile organic compounds, from a Sensirion SGP40, SGP41 or SEN5x |
-| NOx Index             | 1–500 | Nitrogen oxides, from a Sensirion SGP41 or SEN5x                   |
-| CO₂                   | ppm   | Carbon dioxide concentration                                       |
+| Metrika | Jednotka | Popis |
+|--------|------|-------------|
+| PM1.0 | µg/m³ | Ultrajemné částice |
+| PM2.5 | µg/m³ | Jemné částice |
+| PM10 | µg/m³ | Hrubé částice |
+| Index VOC | 1–500 | Těkavé organické látky, ze senzoru Sensirion SGP40, SGP41 nebo SEN5x |
+| Index NOx | 1–500 | Oxidy dusíku, ze senzoru Sensirion SGP41 nebo SEN5x |
+| CO₂ | ppm | Koncentrace oxidu uhličitého |
 
-CO₂ sensors such as the SCD4x also report their own temperature and humidity, which appear alongside the readings above. From PM2.5 history the app additionally derives an **EPA NowCast AQI** value.
+Senzory CO₂, jako SCD4x, také hlásí svou vlastní teplotu a vlhkost, které se zobrazují vedle výše uvedených údajů. Z historie PM2.5 aplikace navíc odvozuje hodnotu **EPA NowCast AQI**.
 
-The CO₂ reading is color-coded by severity (Good → Stuffy → Poor → Unsafe → Evacuate). See [Node Metrics — Air Quality](node-metrics#air-quality-metrics) for the exact ppm bands, colors, and AQI detail.
+Údaj CO₂ je barevně odstupňován podle závažnosti (Dobré → Dusno → Špatné → Nebezpečné → Evakuovat). Přesné hranice ppm, barvy a podrobnosti AQI najdete v [Metriky uzlu — Kvalita vzduchu](node-metrics#air-quality-metrics).
 
-Air quality data can be viewed as info cards on the node detail screen, charted over time, and exported to CSV.
+Data o kvalitě vzduchu lze zobrazit jako informační karty na obrazovce detailu uzlu, vykreslit v čase do grafu a exportovat do CSV.
 
-## Viewing Telemetry
+## Zobrazení telemetrie
 
-1. Navigate to **Nodes** and select a node.
-2. The **Telemetry** section lists a row for each metric type — Device, Environment, Air Quality, Power, Host, PAX, and the rest — whether or not this node has reported it. A row fills in with readings, and grows a chart button, once that node has sent that kind of telemetry. An empty row means nothing has arrived, not that the sensor is missing. **Soil & Water** is the exception: its row appears only after the node reports soil or water readings.
-3. Use the chart button on a row to open that metric's history, where you can pick a time frame. The Device, Environment, Air Quality, Power, Signal Quality, and Position screens also export their readings as CSV.
+1. Přejděte na **Uzly** a vyberte uzel.
+2. Sekce **Telemetrie** vypisuje řádek pro každý typ metriky — Zařízení, Prostředí, Kvalita vzduchu, Napájení, Host, PAX a další — ať už tento uzel nahlásil cokoli, nebo ne. Řádek se naplní údaji a získá tlačítko grafu, jakmile uzel odešle daný druh telemetrie. Prázdný řádek znamená, že nic nedorazilo, ne že senzor chybí. Výjimkou je **Půda a voda**: jeho řádek se objeví, až uzel nahlásí údaje o půdě nebo vodě.
+3. Tlačítkem grafu na řádku otevřete historii dané metriky, kde můžete zvolit časové období. Obrazovky Zařízení, Prostředí, Kvalita vzduchu, Napájení, Kvalita signálu a Poloha také exportují své údaje do CSV.
 
-![Node detail screen with the telemetry chart action menu open](../../assets/screenshots/node-metrics_telemetric_actions.png)
+![Obrazovka detailu uzlu s otevřenou nabídkou akcí telemetrického grafu](../../assets/screenshots/node-metrics_telemetric_actions.png)
 
-## Troubleshooting
+## Řešení potíží
 
-- **No environment data showing?** The remote node needs a physical sensor connected (e.g., BME280 on I2C). Device telemetry (battery, uptime) is always available, but environment metrics require hardware.
-- **Stale readings?** Check the reporting interval — very long intervals (7200s+) mean data updates infrequently. Also verify the remote node is still online.
-- **Sensor conflict on I2C bus?** Some sensors share I2C addresses. If you have multiple sensors on the same bus, check for address collisions in the node's serial debug output.
+- **Nezobrazují se údaje o prostředí?** Vzdálený uzel potřebuje připojený fyzický senzor (např. BME280 na I2C). Telemetrie zařízení (baterie, doba běhu) je vždy k dispozici, ale metriky prostředí vyžadují hardware.
+- **Zastaralé hodnoty?** Zkontrolujte interval hlášení — velmi dlouhé intervaly (7200 s a více) znamenají, že se data aktualizují zřídka. Ověřte také, že vzdálený uzel je stále online.
+- **Konflikt senzorů na sběrnici I2C?** Některé senzory sdílejí adresy I2C. Pokud máte na jedné sběrnici více senzorů, zkontrolujte kolize adres v sériovém ladicím výstupu uzlu.
 
-## Related Topics
+## Související témata
 
-- [Node Metrics](node-metrics) — view telemetry data on the node detail screen
-- [Settings — Modules & Admin](settings-module-admin) — telemetry module configuration
-- [Units & Locale](units-and-locale) — temperature and pressure display units
+- [Metriky uzlu](node-metrics) — zobrazení telemetrie na obrazovce detailu uzlu
+- [Nastavení — Moduly a správa](settings-module-admin) — konfigurace modulu telemetrie
+- [Jednotky a místní nastavení](units-and-locale) — zobrazovací jednotky teploty a tlaku

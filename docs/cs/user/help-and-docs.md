@@ -1,9 +1,9 @@
 ---
-title: Help & In-App Docs
+title: Nápověda a dokumentace v aplikaci
 parent: Uživatelská příručka
 nav_order: 21
 last_updated: 2026-10-21
-description: Browse this documentation inside the app, search it, and ask Chirpy — the on-device AI assistant — questions about MT_SW.
+description: Procházejte tuto dokumentaci přímo v aplikaci, hledejte v ní a ptejte se asistenta Chirpy — AI asistenta v zařízení — na otázky o MT_SW.
 aliases:
   - help
   - docs-browser
@@ -11,41 +11,41 @@ aliases:
   - assistant
 ---
 
-# Help & In-App Docs
+# Nápověda a dokumentace v aplikaci
 
-This same user documentation ships **inside the app**, so you can read it offline without leaving MT_SW. Open it from **Settings → Help & Documentation**.
+Tato stejná uživatelská dokumentace je dodávána **uvnitř aplikace**, takže ji můžete číst i offline, aniž byste opustili MT_SW. Otevřete ji v **Nastavení → Nápověda a dokumentace**.
 
-## Browsing
+## Procházení
 
-The docs browser lists every user-guide page. Tap a page to read it; images and cross-links work as they do here.
+Prohlížeč dokumentace vypisuje každou stránku uživatelské příručky. Klepnutím na stránku ji přečtete; obrázky a odkazy mezi stránkami fungují stejně jako tady.
 
-![In-app documentation browser table of contents](../../assets/screenshots/docs-browser_toc.png)
+![Obsah prohlížeče dokumentace v aplikaci](../../assets/screenshots/docs-browser_toc.png)
 
-### Search
+### Hledání
 
-Tap the search field at the top of the docs browser to open a full-screen search view. Type to filter pages by title and keywords — results update as you type, under the same field. The back arrow, or the keyboard's search action, closes the view. The field hides while you scroll down the page list and comes back when you scroll up.
+Klepněte na vyhledávací pole nahoře v prohlížeči dokumentace a otevřete hledání přes celou obrazovku. Psaním filtrujte stránky podle názvu a klíčových slov — výsledky se aktualizují při psaní, pod stejným polem. Šipka zpět nebo akce hledání na klávesnici hledání zavře. Pole se skryje, když posouváte seznam stránek dolů, a vrátí se, když posouváte nahoru.
 
-![Searching the in-app documentation](../../assets/screenshots/docs-browser_search.png)
+![Hledání v dokumentaci v aplikaci](../../assets/screenshots/docs-browser_search.png)
 
-A page open in the browser:
+Stránka otevřená v prohlížeči:
 
-![A documentation page rendered in the app](../../assets/screenshots/docs-browser_page.png)
+![Stránka dokumentace zobrazená v aplikaci](../../assets/screenshots/docs-browser_page.png)
 
-### Pages in your language
+### Stránky ve vašem jazyce
 
-With the app set to a language other than English, a page that has a community translation opens in that language, labeled **Community translated** under its title. On the Google-flavor Android build, a page with no community translation opens in English and is then machine-translated on the phone, labeled **Auto-translated**. FOSS and desktop builds show such a page in English.
+Když je aplikace nastavena na jiný jazyk než angličtinu, stránka, která má komunitní překlad, se otevře v tomto jazyce a pod nadpisem je označena **Komunitní překlad**. Na verzi Androidu z Google Play se stránka bez komunitního překladu otevře v angličtině a pak se přeloží v telefonu strojově, označena **Automaticky přeloženo**. Verze FOSS a počítačová ukazují takovou stránku vždy v angličtině.
 
-## Chirpy — the AI Assistant
+## Chirpy — AI asistent
 
-**Chirpy** answers plain-language questions about MT_SW using this bundled documentation as its source. Tap the Chirpy button in the docs browser, type a question, and it replies with an answer and links to the relevant pages.
+**Chirpy** odpovídá na otázky o MT_SW prostým jazykem a jako zdroj používá tuto dodanou dokumentaci. Klepněte na tlačítko Chirpy v prohlížeči dokumentace, napište otázku a Chirpy odpoví a uvede odkazy na příslušné stránky.
 
-![Chirpy AI assistant answering a question with page links](../../assets/screenshots/docs-browser_chirpy.png)
+![Asistent Chirpy odpovídá na otázku s odkazy na stránky](../../assets/screenshots/docs-browser_chirpy.png)
 
-Chirpy is Google-flavor Android only. On FOSS and desktop builds the assistant button does not appear at all — the same is true on a phone whose hardware cannot run the on-device model. Browsing and the docs browser's own search work normally on every platform.
+Chirpy je jen pro Android ve verzi Google. Ve verzích FOSS a počítačové aplikaci se tlačítko asistenta vůbec neobjeví — totéž platí v telefonu, jehož hardware nedokáže spustit model v zařízení. Procházení a vlastní hledání v prohlížeči dokumentace fungují normálně na všech platformách.
 
-> 🔒 **Privacy:** On supported phones running the Google-flavor build, Chirpy runs **on-device** using Gemini Nano — your questions never leave your phone. A small model downloads on first use.
+> 🔒 **Soukromí:** Na podporovaných telefonech s verzí Google běží Chirpy **v zařízení** pomocí Gemini Nano — vaše otázky telefon nikdy neopustí. Malý model se stáhne při prvním použití.
 
-## Related Topics
+## Související témata
 
-- [Translate the App](translate) — how these pages get localized into other languages
-- [App Functions](app-functions) — the separate system-AI integration (distinct from Chirpy)
+- [Přeložte aplikaci](translate) — jak se tyto stránky lokalizují do dalších jazyků
+- [Funkce aplikace](app-functions) — samostatná integrace systémové AI (odlišná od Chirpy)

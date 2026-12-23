@@ -1,411 +1,396 @@
 ---
-title: Settings — Modules & Admin
-parent: User Guide
+title: Nastavení — Moduly a správa
+parent: Průvodce uživatele
 nav_order: 8
-last_updated: 2026-11-25
-description: Configure optional feature modules (MQTT, telemetry, canned messages, TAK, and more) and perform device administration.
+last_updated: 2026-11-20
+description: Nastavte volitelné moduly funkcí (MQTT, telemetrie, předpřipravené zprávy, TAK a další) a provádějte správu zařízení.
 aliases:
   - modules
   - module-config
   - administration
 ---
 
-# Settings — Modules & Admin
+# Nastavení — Moduly a správa
 
-Configure optional feature modules and perform device administration. Modules extend MT_SW with specialized capabilities — each can be independently enabled or disabled.
+Nastavte volitelné moduly funkcí a provádějte správu zařízení. Moduly rozšiřují MT_SW o specializované možnosti — každý lze zapnout nebo vypnout nezávisle.
 
-Enable only the modules you use. Disabling unused modules reduces airtime, saves battery, and simplifies your configuration. A module you expect can be missing for three reasons: your node's role doesn't enable it, your firmware is older than the release that added it, or the firmware build excludes it for this hardware.
+Zapněte jen moduly, které používáte. Vypnutí nepoužívaných modulů snižuje vysílací čas, šetří baterii a zjednodušuje nastavení. Modul, který očekáváte, může chybět ze tří důvodů: role vašeho uzlu ho nezapíná, váš firmware je starší než vydání, které ho přidalo, nebo sestavení firmwaru pro tento hardware ho vynechává.
 
-Module settings use a card-based layout with toggle switches, dropdowns, text fields, and sliders:
+Nastavení modulů používá rozložení po kartách s přepínači, rozbalovacími seznamy, textovými poli a posuvníky:
 
-![A toggle setting in the on position](../../assets/screenshots/settings_switch.png)
+![Nastavení typu přepínač v zapnuté poloze](../../assets/screenshots/settings_switch.png)
 
-![A dropdown setting, expanded to show its list of options](../../assets/screenshots/settings_dropdown.png)
+![Nastavení typu rozbalovací seznam, rozbalené na seznam možností](../../assets/screenshots/settings_dropdown.png)
 
-![A text field setting with a value entered](../../assets/screenshots/settings_text_field.png)
+![Nastavení typu textové pole s zadanou hodnotou](../../assets/screenshots/settings_text_field.png)
 
-![A module settings card with its title and grouped controls](../../assets/screenshots/settings_titled_card.png)
+![Karta nastavení modulu s názvem a seskupenými ovládacími prvky](../../assets/screenshots/settings_titled_card.png)
 
-## Nastavení modulů
+## Konfigurace modulů
 
-Every module lives under **Settings → Module configuration**.
+Každý modul je v části **Nastavení → Konfigurace modulů**.
 
-Saving a module screen restarts the node: the button reads **Save & restart**, and the node is unreachable for a few seconds afterwards. External Notification and Mesh Beacon are the exceptions: their button reads **Save**. External Notification may still restart the node for some changes, while a Mesh Beacon change applies without a restart.
+Uložení obrazovky modulu restartuje uzel: tlačítko říká **Uložit a restartovat** a uzel je několik sekund nedostupný. Výjimkou jsou Externí upozornění a Mesh maják: jejich tlačítko říká **Uložit**. Externí upozornění může u některých změn uzel přesto restartovat, zatímco změna Mesh majáku se použije bez restartu.
 
-### MQTT module
+### Modul MQTT
 
-Bridges mesh messages to and from an MQTT broker for internet connectivity. This is how you extend your mesh beyond LoRa range or integrate with home automation systems.
+Propojuje zprávy mesh s brokerem MQTT pro připojení k internetu. Tak můžete rozšířit svůj mesh za dosah LoRa nebo jej propojit se systémy domácí automatizace.
 
-| Nastavení                 | Popis                                                                                                                                                                                                                                                                            | Výchozí               |
-| ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------- |
-| Adresa                    | MQTT broker address                                                                                                                                                                                                                                                              | `mqtt.meshtastic.org` |
-| Šifrování povoleno        | Publish packets still encrypted with the channel key                                                                                                                                                                                                                             | On                    |
-| JSON Output Enabled       | Publish and consume MQTT messages as JSON. Shown only for a node on firmware older than 2.8, which removed JSON support, or while the setting is still on                                                                                        | Vypnuto               |
-| Map Reporting             | Publish position to the public map — see the map reporting card that follows                                                                                                                                                                                                     | Vypnuto               |
-| Proxy na klienta povoleno | Let the connected app carry the node's MQTT traffic, instead of the node reaching the broker itself                                                                                                                                                                              | Vypnuto               |
-| MQTT povoleno             | Turn the MQTT bridge on                                                                                                                                                                                                                                                          | Vypnuto               |
-| MQTT proxy in this app    | The app-side half of **MQTT Client Proxy**: whether this app acts as that relay. It shows whether the relay is running, and can be turned on only while **MQTT Enabled** and **MQTT Client Proxy** are both on. See [MQTT](mqtt) | —                     |
-| Heslo                     | Authentication password                                                                                                                                                                                                                                                          | The public broker's   |
-| Kořenové téma             | Base MQTT topic path                                                                                                                                                                                                                                                             | `msh`                 |
-| TLS povoleno              | Use a secure connection                                                                                                                                                                                                                                                          | Vypnuto               |
-| Uživatelské jméno         | Authentication username                                                                                                                                                                                                                                                          | The public broker's   |
-
-Turning **Map Reporting** on reveals a consent card headed _Consent to Share Unencrypted Node Data
-via MQTT_, with an **I agree.** switch under it. The rest of the card doesn't exist on screen
-until you agree:
+| Nastavení | Popis | Výchozí |
+|---------|-------------|---------|
+| Adresa | Adresa brokeru MQTT | `mqtt.meshtastic.org` |
+| Šifrování zapnuto | Publikované pakety zůstávají šifrované klíčem kanálu | Zapnuto |
+| Výstup JSON zapnut | Publikuje a přijímá zprávy MQTT jako JSON. Zobrazeno jen u uzlu s firmwarem staršího než 2.8, který podporu JSON odstranil, nebo dokud je toto nastavení stále zapnuté | Vypnuto |
+| Hlášení na mapu | Publikuje polohu na veřejnou mapu — viz následující karta hlášení na mapu | Vypnuto |
+| Proxy klienta MQTT | Nechá připojenou aplikaci přenášet provoz MQTT uzlu namísto toho, aby se uzel k brokeru připojoval sám | Vypnuto |
+| MQTT zapnuto | Zapne most MQTT | Vypnuto |
+| MQTT proxy v této aplikaci | Část **Proxy klienta MQTT** na straně aplikace: zda tato aplikace funguje jako toto předávací místo. Ukazuje, zda předávání běží, a lze jej zapnout jen tehdy, když jsou zapnuté **MQTT zapnuto** i **Proxy klienta MQTT**. Viz [MQTT](mqtt) | — |
+| Heslo | Heslo pro ověření | Heslo veřejného brokeru |
+| Kořenové téma | Základní cesta témat MQTT | `msh` |
+| TLS zapnuto | Použít zabezpečené připojení | Vypnuto |
+| Uživatelské jméno | Uživatelské jméno pro ověření | Uživatelské jméno veřejného brokeru |
+
+Zapnutí **Hlášení na mapu** zobrazí souhlasovou kartu s nadpisem *Souhlas se sdílením nešifrovaných dat uzlu
+přes MQTT*, pod ní je přepínač **Souhlasím.** Zbytek karty se na obrazovce
+neobjeví, dokud nesouhlasíte:
 
-| Nastavení                  | Popis                                                                                                                                                                                    |
-| -------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Souhlasím. | Explicit consent to transmit your node data, including an approximate position, unencrypted. Map reporting doesn't start without it                                      |
-| Map Publish Interval       | How often to report. A dropdown of fixed intervals from 1 hour to 72 hours — nothing shorter is offered                                                                  |
-| Precision slider           | The slider has no label of its own. It sets how coarsely your position is published, from 12 to 15; the line beneath reads _±_ the resulting distance, in your own units |
+| Nastavení | Popis |
+|---------|-------------|
+| Souhlasím. | Výslovný souhlas s přenosem dat vašeho uzlu, včetně přibližné polohy, nešifrovaně. Hlášení na mapu bez něj nezačne |
+| Interval publikování na mapu | Jak často hlásit. Rozbalovací seznam pevných intervalů od 1 hodiny do 72 hodin — kratší se nenabízí |
+| Posuvník přesnosti | Posuvník nemá vlastní popisek. Určuje, jak hrubě se vaše poloha publikuje, od 12 do 15; řádek pod ním ukazuje *±* výslednou vzdálenost ve vašich jednotkách |
 
-See [MQTT](mqtt) for a detailed usage guide including encryption, privacy, and broker setup.
+Podrobný návod k použití včetně šifrování, soukromí a nastavení brokeru najdete v [MQTT](mqtt).
 
-### Serial module
-
-Enables serial port communication for external device integrations (GPS modules, sensors, or custom hardware). When enabled, the node's serial port can send and receive protobuf or text data, allowing external microcontrollers or computers to interact with the mesh.
+### Modul sériového portu
+
+Zapíná komunikaci přes sériový port pro externí integrace zařízení (GPS moduly, senzory nebo vlastní hardware). Po zapnutí může port uzlu odesílat a přijímat data protobuf nebo text, takže externí mikrokontroléry nebo počítače mohou komunikovat s meshem.
 
-| Nastavení                                                                                        | Popis                                                                                                                                                                                                                               | Výchozí |
-| ------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
-| Rychlost sériového přenosu                                                                       | Port speed, from **110 Baud** to **921600 Baud**                                                                                                                                                                                    | Výchozí |
-| Povolit echo                                                                                     | Echo packets you send back over the serial port                                                                                                                                                                                     | Vypnuto |
-| Sériový režim                                                                                    | Which protocol the port speaks: **Default**, **Simple**, **Protobufs**, **Text Message**, **NMEA Positions**, or **CalTopo**, plus `WS85`, `VE_DIRECT`, `MS_CONFIG`, `LOG` and `LOGTEXT` under their firmware names | Výchozí |
-| Override Console Serial Port                                                                     | Take over the port the debug console normally uses                                                                                                                                                                                  | Vypnuto |
-| Receive data (rxd) GPIO pin / Transmit data (txd) GPIO pin | GPIO pins for the serial connection                                                                                                                                                                                                 | 0       |
-| Sériová komunikace povolena                                                                      | Turn serial communication on                                                                                                                                                                                                        | Vypnuto |
-| Vypršel čas spojení                                                                              | How long to wait before treating received data as a complete packet. 0 uses 250 ms                                                                                                                                  | 0       |
+| Nastavení | Popis | Výchozí |
+|---------|-------------|---------|
+| Přenosová rychlost | Rychlost portu, od **110 Bd** do **921600 Bd** | Výchozí |
+| Ozvěna | Posílá vaše odeslané pakety zpět přes sériový port | Vypnuto |
+| Režim | Který protokol port používá: **Výchozí**, **Jednoduchý**, **Protobufy**, **Textová zpráva**, **Pozice NMEA** nebo **CalTopo**, plus `WS85`, `VE_DIRECT`, `MS_CONFIG`, `LOG` a `LOGTEXT` pod jejich názvy ve firmwaru | Výchozí |
+| Přepsat sériový port konzole | Převezme port, který obvykle používá ladicí konzole | Vypnuto |
+| Pin GPIO pro příjem dat (rxd) / Pin GPIO pro odesílání dat (txd) | Piny GPIO pro sériové připojení | 0 |
+| Sériový port zapnut | Zapne sériovou komunikaci | Vypnuto |
+| Časový limit | Jak dlouho čekat, než se přijatá data považují za úplný paket. 0 znamená 250 ms | 0 |
 
-### External Notification module
+### Modul externích upozornění
 
-Controls buzzer, LED, or vibration alerts on your node hardware. Useful for devices that need to physically signal when a message arrives — particularly helpful for unattended or outdoor installations.
-
-There are two independent triggers — an incoming **message**, and a received **bell** character —
-and each can drive the LED, the buzzer and the vibration motor separately, giving six toggles. The
-firmware turns the module on, and picks the outputs, on hardware that has a buzzer, vibration motor
-or notification LED; elsewhere everything starts off.
-
-| Nastavení                                                                                                            | Popis                                                                                                                                  |
-| -------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| Výstupní LED aktivní při HIGH                                                                                        | Whether the LED pin is active high or low. Shown once **Output pin GPIO** is set                                       |
-| Alert when receiving a bell / Alert GPIO buzzer when receiving a bell / Alert GPIO vibra motor when receiving a bell | Which outputs fire on a received bell character                                                                                        |
-| Alert when receiving a message / Alert GPIO buzzer when receiving a message / Vibra Motor Alert                      | Which outputs fire on an incoming message                                                                                              |
-| Externí oznámení povoleno                                                                                            | Master toggle for the module                                                                                                           |
-| GPIO Output Duration                                                                                                 | How long a single alert lasts                                                                                                          |
-| Nag Timeout                                                                                                          | Keep repeating the alert for this long until it is acknowledged. **Unset** disables nagging                            |
-| Výstupní LED (GPIO)                                                                               | Pin the LED is wired to                                                                                                                |
-| Výstupní pin bzučáku (GPIO)                                                                       | Pin the buzzer is wired to                                                                                                             |
-| Výstupní pin vybračního motorku (GPIO)                                                            | Pin the vibration motor is wired to                                                                                                    |
-| Vyzváněcí tón                                                                                                        | The tone played on a PWM buzzer, in RTTTL. Can be imported from a file                                                 |
-| Použít I2S jako bzučák                                                                                               | Send the alert through an I2S audio output instead                                                                                     |
-| Použít PWM bzučák                                                                                                    | Drive the buzzer with PWM, which allows tones rather than a single pitch. Shown once **Output pin buzzer GPIO** is set |
+Ovládá zvukový signál, LED nebo vibraci na hardwaru vašeho uzlu. Hodí se u zařízení, která fyzicky signalizují příchod zprávy — zvlášť u instalací bez obsluhy nebo venku.
+
+Existují dva nezávislé spouštěče — příchozí **zpráva** a přijatý znak **zvonku** —
+a každý může ovládat LED, bzučák i vibrační motor zvlášť, což dává šest přepínačů.
+Firmware modul zapne a vybere výstupy
+na hardwaru, který má bzučák, vibrační motor nebo LED upozornění; jinde je vše vypnuto.
+
+| Nastavení | Popis |
+|---------|-------------|
+| Aktivní | Zda je pin LED aktivní v logické 1, nebo 0. Zobrazí se, jakmile je nastaven **Výstupní pin GPIO** |
+| Upozornit při přijetí zvonku / Upozornit bzučákem GPIO při přijetí zvonku / Upozornit vibračním motorem GPIO při přijetí zvonku | Které výstupy se spustí při přijetí znaku zvonku |
+| Upozornit při přijetí zprávy / Upozornit bzučákem GPIO při přijetí zprávy / Upozornění vibračním motorem | Které výstupy se spustí u příchozí zprávy |
+| Externí upozornění zapnuto | Hlavní přepínač modulu |
+| Délka výstupu GPIO | Jak dlouho trvá jedno upozornění |
+| Časový limit opakování | Opakovat upozornění tak dlouho, dokud není potvrzeno. **Nenastaveno** opakování vypne |
+| Výstupní pin GPIO | Pin, ke kterému je připojena LED |
+| Výstupní pin bzučáku GPIO | Pin, ke kterému je připojen bzučák |
+| Výstupní pin vibrací GPIO | Pin, ke kterému je připojen vibrační motor |
+| Melodie | Tón přehrávaný na bzučáku PWM, ve formátu RTTTL. Lze importovat ze souboru |
+| Použít I2S jako bzučák | Místo toho pošle upozornění přes výstup zvuku I2S |
+| Použít bzučák PWM | Řídí bzučák pomocí PWM, což umožňuje tóny, nikoli jen jednu výšku. Zobrazeno, jakmile je nastaven **Výstupní pin bzučáku GPIO** |
 
-### Store & Forward module
+### Modul Uložit a přeposlat
 
-Buffers messages for nodes that were temporarily offline, then replays them when those nodes reconnect. Essential for meshes where nodes go in and out of range regularly — ensures messages aren't lost during brief disconnections. A server needs an ESP32 with PSRAM or a Linux `meshtasticd` node. A node in the Router or Router Late role acts as a server even with the server setting off.
+Ukládá zprávy pro uzly, které byly dočasně offline, a po jejich opětovném připojení je znovu odešle. Nezbytné u meshů, kde uzly pravidelně vypadávají z dosahu — zajišťuje, že se zprávy neztratí při krátkém odpojení. Server potřebuje ESP32 s PSRAM nebo uzel `meshtasticd` na Linuxu. Uzel v roli Router nebo Router Late funguje jako server i tehdy, když je nastavení serveru vypnuté.
 
-| Nastavení                                   | Popis                                                                              | Výchozí |
-| ------------------------------------------- | ---------------------------------------------------------------------------------- | ------- |
-| Max. počet záznamů historie | Most stored messages returned per request. 0 uses 25               | 0       |
-| Časové okno historie                        | How far back, in minutes, stored messages are returned. 0 uses 240 | 0       |
-| Počet záznamů                               | Most messages to store. 0 uses three quarters of the free PSRAM    | 0       |
-| Pulzující LED                               | Periodically announce that this node is a store-and-forward server                 | Vypnuto |
-| Server                                      | Act as a store-and-forward server for the mesh                                     | Vypnuto |
-| Ukládání a předávání povoleno               | Turn store and forward on                                                          | Vypnuto |
+| Nastavení | Popis | Výchozí |
+|---------|-------------|---------|
+| Maximum vrácených zpráv z historie | Nejvíce uložených zpráv vrácených na jeden požadavek. 0 znamená 25 | 0 |
+| Okno historie vrácených zpráv | Jak daleko zpět, v minutách, se uložené zprávy vracejí. 0 znamená 240 | 0 |
+| Počet záznamů | Nejvíce zpráv k uložení. 0 znamená tři čtvrtiny volné PSRAM | 0 |
+| Odesílat srdeční tep | Pravidelně oznamuje, že tento uzel je server pro uložení a přeposlání | Vypnuto |
+| Server | Působí jako server pro uložení a přeposlání pro mesh | Vypnuto |
+| Uložit a přeposlat zapnuto | Zapne uložení a přeposlání | Vypnuto |
 
-### Range Test module
+### Modul testu dosahu
 
-Automated range testing tool for evaluating link quality between nodes. When enabled, the node periodically transmits test messages with incrementing counters. A receiver node logs these messages, allowing you to walk or drive away and later analyze at what distance messages stopped arriving.
+Automatický nástroj pro testování dosahu, který hodnotí kvalitu spojení mezi uzly. Po zapnutí uzel pravidelně vysílá testovací zprávy s rostoucími počítadly. Přijímací uzel tyto zprávy zaznamenává, takže můžete odejít pěšky nebo autem a později analyzovat, na jaké vzdálenosti zprávy přestaly přicházet.
 
-Range Test only works on a secured primary channel. As long as your primary channel still uses the
-default channel key, the interval and CSV controls stay disabled — you can still switch an
-already-enabled module off — and saving force-disables the module if the channel has reverted to
-public.
+Test dosahu funguje jen na zabezpečeném primárním kanálu. Dokud primární kanál používá výchozí klíč kanálu,
+ovládací prvky intervalu a CSV zůstávají nepřístupné —
+už zapnutý modul můžete stále vypnout —
+a uložení modul násilně vypne, pokud se kanál vrátil k veřejnému.
 
-| Nastavení                                                                | Popis                                                                                                               | Výchozí         |
-| ------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------- | --------------- |
-| Test pokrytí povolen                                                     | Turn range testing on                                                                                               | Vypnuto         |
-| Uložit .CSV do úložiště (pouze ESP32) | Log received test data as a CSV on the node's own filesystem. ESP32 nodes only                      | Vypnuto         |
-| Sender Interval                                                          | Time between test transmissions, chosen from a dropdown of fixed intervals. **Unset** stops sending | Žádné nastavení |
+| Nastavení | Popis | Výchozí |
+|---------|-------------|---------|
+| Test dosahu zapnut | Zapne testování dosahu | Vypnuto |
+| Uložit | Ukládá přijatá testovací data jako CSV do vlastního souborového systému uzlu. Jen uzly ESP32 | Vypnuto |
+| Interval odesílatele | Doba mezi testovacími vysíláními, vybraná z rozbalovacího seznamu pevných intervalů. **Nenastaveno** zastaví odesílání | Nenastaveno |
 
-### Telemetry module
+### Modul telemetrie
 
-Controls what telemetry data your node shares with the mesh. Telemetry includes device health (battery, uptime) and environmental sensor data (temperature, humidity, pressure).
+Ovládá, jaká telemetrická data váš uzel sdílí s meshem. Telemetrie zahrnuje stav zařízení (baterie, doba běhu) a data z environmentálních senzorů (teplota, vlhkost, tlak).
 
-Each of the four metric groups has its own enable toggle and its own interval, so you can report
-battery health often and sensors rarely. The intervals run from 30 minutes to 72 hours.
+Každá ze čtyř skupin metrik má vlastní přepínač zapnutí a vlastní interval, takže baterii
+můžete hlásit často a senzory vzácně. Intervaly se pohybují od 30 minut do 72 hodin.
 
-| Nastavení                                       | Popis                                                                                                                                                                                       | Výchozí |
-| ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
-| Modul měření kvality ovzduší povolen            | Report particulate and CO₂ sensor data                                                                                                                                                      | Vypnuto |
-| Interval aktualizace měření kvality ovzduší     | How often to report them                                                                                                                                                                    | —       |
-| Odesílat telemetrii zařízení                    | Send device metrics to the mesh. When it is off, they go only to connected clients. Only shown on firmware 2.7.13 and newer | Vypnuto |
-| Interval aktualizace metrik zařízení            | How often to report battery, uptime and channel utilization                                                                                                                                 | —       |
-| Měření životního prostředí používá Fahrenheit   | Use °F on the device's display. This is the node's screen only — the app follows your phone's locale, see [Units & Locale](units-and-locale)            | Vypnuto |
-| Modul měření životního prostředí povolen        | Report the attached environment sensors                                                                                                                                                     | Vypnuto |
-| Interval aktualizace měření životního prostředí | How often to report them                                                                                                                                                                    | —       |
-| Modul měření spotřeby povolen                   | Report the per-channel voltage and current readings                                                                                                                                         | Vypnuto |
-| Interval aktualizace měření napájení            | How often to report them                                                                                                                                                                    | —       |
-| Měření spotřeby na obrazovce povoleno           | Also show power readings on the device's display                                                                                                                                            | Vypnuto |
-| Show air quality on device screen               | Also show air quality readings on the device's display. Shown for firmware 2.7.18 and later                                                 | Vypnuto |
-| Show environment on device screen               | Also show environment readings on the device's display                                                                                                                                      | Vypnuto |
+| Nastavení | Popis | Výchozí |
+|---------|-------------|---------|
+| Metriky kvality vzduchu zapnuty | Hlásí data senzoru částic a CO₂ | Vypnuto |
+| Interval metrik kvality vzduchu | Jak často je hlásit | — |
+| Vysílat metriky zařízení | Odešle metriky zařízení do meshe. Když je vypnuto, jdou jen připojeným klientům. Zobrazeno jen u firmwaru 2.7.13 a novějšího | Vypnuto |
+| Interval metrik zařízení | Jak často hlásit baterii, dobu běhu a využití kanálu | — |
+| Zobrazit ve Fahrenheitech | Používá °F na displeji zařízení. Týká se jen obrazovky uzlu — aplikace se řídí jazykovým nastavením vašeho telefonu, viz [Jednotky a místní nastavení](units-and-locale) | Vypnuto |
+| Metriky prostředí zapnuty | Hlásí připojené environmentální senzory | Vypnuto |
+| Interval metrik prostředí | Jak často je hlásit | — |
+| Měření napájení zapnuto | Hlásí napětí a proud pro každý kanál | Vypnuto |
+| Interval metrik napájení | Jak často je hlásit | — |
+| Obrazovka napájení | Zobrazí údaje o napájení také na displeji zařízení | Vypnuto |
+| Zobrazit kvalitu vzduchu na obrazovce zařízení | Zobrazí údaje o kvalitě vzduchu také na displeji zařízení. Zobrazeno pro firmware 2.7.18 a novější | Vypnuto |
+| Zobrazit prostředí na obrazovce zařízení | Zobrazí údaje o prostředí také na displeji zařízení | Vypnuto |
 
-See [Telemetry & Sensors](telemetry-and-sensors) for supported sensors and configuration recommendations.
+Podporované senzory a doporučení pro nastavení najdete v [Telemetrie a senzory](telemetry-and-sensors).
 
-### Canned Message module
+### Modul předpřipravených zpráv
 
-Pre-configured messages accessible from the node's physical buttons (for nodes with rotary encoders, keypads, or similar input hardware). Define a list of quick-send messages that can be transmitted without a phone connected — ideal for field use.
+Předem připravené zprávy dostupné z fyzických tlačítek uzlu (pro uzly s otočnými enkodéry, klávesnicemi nebo podobným vstupním hardwarem). Nadefinujte seznam rychle odesílaných zpráv, které lze poslat bez připojeného telefonu — ideální pro terénní použití.
 
-| Nastavení                                                                    | Popis                                                                                                                                              | Výchozí |
-| ---------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
-| Clockwise Rotary Event / Counterclockwise Rotary Event / Encoder Press Event | Which key event each encoder action produces: **None**, **Up**, **Down**, **Left**, **Right**, **Select**, **Back**, or **Cancel** | Žádný   |
-| Zprávy                                                                       | Newline-separated list of messages                                                                                                                 | Empty   |
-| Pin A / Pin B / Press Pin                                                    | The three pins the rotary encoder is wired to                                                                                                      | 0       |
-| Rotary Encoder                                                               | Use a rotary encoder as the input device                                                                                                           | Vypnuto |
-| Odeslat zvonek                                                               | Send a bell character alongside the message, so a receiving node's External Notification module can sound                                          | Vypnuto |
-| Up/Down/Select Input                                                         | A separate, simpler input scheme using up/down/select buttons rather than an encoder                                                               | Vypnuto |
+| Nastavení | Popis | Výchozí |
+|---------|-------------|---------|
+| Událost otočení po směru hodinových ručiček / Událost otočení proti směru hodinových ručiček / Událost stisku enkodéru | Která klávesová událost vznikne při každé akci enkodéru: **Žádná**, **Nahoru**, **Dolů**, **Doleva**, **Doprava**, **Výběr**, **Zpět**, nebo **Zrušit** | Žádná |
+| Zprávy | Seznam zpráv oddělených novým řádkem | Prázdné |
+| Pin A / Pin B / Pin stisku | Tři piny, ke kterým je připojen otočný enkodér | 0 |
+| Otočný enkodér | Použije otočný enkodér jako vstupní zařízení | Vypnuto |
+| Odeslat zvonek | Pošle spolu se zprávou znak zvonku, aby mohl zaznít modul externích upozornění přijímajícího uzlu | Vypnuto |
+| Vstup nahoru/dolů/výběr | Jednodušší vstupní schéma, které místo enkodéru používá tlačítka nahoru/dolů/výběr | Vypnuto |
 
-Some boards with built-in encoders or keys come with the input settings filled in. Two older
-fields, **Canned message enabled** and **Allow input source**, appear only for a node on firmware
-older than 2.7, or while they still hold a value.
+Některé desky s vestavěnými enkodéry nebo klávesami mají vstupní nastavení předvyplněné. Dvě starší pole,
+**Předpřipravená zpráva zapnuta** a **Povolit zdroj vstupu**, se zobrazují jen u uzlu s firmwarem staršího než 2.7,
+nebo dokud v nich je nějaká hodnota.
 
-### Audio module
+### Modul zvuku
 
-Codec2 audio support for low-bandwidth voice communication over the mesh. This is an **experimental** feature that encodes voice into very small data packets using the Codec2 codec. It needs specific hardware, an I2S microphone and speaker, and the voice quality is low.
+Podpora zvuku Codec2 pro hlasovou komunikaci s nízkou přenosovou rychlostí přes mesh. Jde o **experimentální** funkci, která kóduje hlas do velmi malých datových paketů pomocí kodeku Codec2. Vyžaduje specifický hardware, mikrofon a reproduktor I2S, a kvalita hlasu je nízká.
 
-| Nastavení           | Popis                                                                                                                  | Výchozí |
-| ------------------- | ---------------------------------------------------------------------------------------------------------------------- | ------- |
-| Bitrate             | Codec2 bitrate, from **450 bps** to **3200 bps**. Lower rates use less bandwidth and give poorer audio | Výchozí |
-| Codec2 Enabled      | Turn the audio module on                                                                                               | Vypnuto |
-| I2S Clock Pin       | GPIO pin for the I2S bit clock                                                                                         | 0       |
-| I2S Data In Pin     | GPIO pin for I2S data in                                                                                               | 0       |
-| I2S Data Out Pin    | GPIO pin for I2S data out                                                                                              | 0       |
-| I2S Word Select Pin | GPIO pin for I2S word select                                                                                           | 0       |
-| PTT Pin             | GPIO pin for the push-to-talk button. 0 uses GPIO 39                                                   | 0       |
+| Nastavení | Popis | Výchozí |
+|---------|-------------|---------|
+| Přenosová rychlost | Přenosová rychlost Codec2, od **450 bps** do **3200 bps**. Nižší rychlosti šetří šířku pásma, ale zvuk je horší | Výchozí |
+| Codec2 zapnut | Zapne modul zvuku | Vypnuto |
+| Pin hodin I2S | Pin GPIO pro bitové hodiny I2S | 0 |
+| Pin dat vstupu I2S | Pin GPIO pro vstupní data I2S | 0 |
+| Pin dat výstupu I2S | Pin GPIO pro výstupní data I2S | 0 |
+| Pin výběru slova I2S | Pin GPIO pro výběr slova I2S | 0 |
+| Pin PTT | Pin GPIO pro tlačítko mluvení (push-to-talk). 0 použije GPIO 39 | 0 |
 
-### Remote Hardware module
+### Modul vzdáleného hardwaru
 
-GPIO control over the mesh network. Allows a remote node to read or write GPIO pins on another node — useful for activating relays, reading switches, or controlling external hardware from a distance.
+Ovládání GPIO přes mesh. Umožňuje vzdálenému uzlu číst nebo zapisovat piny GPIO na jiném uzlu — hodí se k ovládání relé, čtení spínačů nebo řízení externího hardwaru na dálku.
 
-> ⚠️ **Warning:** Turning on **Allow undefined pin access** gives remote nodes access to all GPIO pins, which could interfere with the node's own hardware. Turn it on only on dedicated GPIO nodes.
+> ⚠️ **Varování:** Zapnutí **Povolit přístup k nedefinovaným pinům** dá vzdáleným uzlům přístup ke všem pinům GPIO, což může zasahovat do vlastního hardwaru uzlu. Zapínejte jen na vyhrazených uzlech GPIO.
 
-| Nastavení                             | Popis                                                           | Výchozí |
-| ------------------------------------- | --------------------------------------------------------------- | ------- |
-| Povolit přiřazení nedefinovaného pinu | Allow access to any GPIO pin (security risk) | Vypnuto |
-| Dostupné piny                         | Up to 4 GPIO pins this node exposes for remote read/write       | Žádný   |
-| Vzdálený modul povolen                | Turn remote GPIO access on                                      | Vypnuto |
+| Nastavení | Popis | Výchozí |
+|---------|-------------|---------|
+| Povolit přístup k nedefinovaným pinům | Povolí přístup k libovolnému pinu GPIO (bezpečnostní riziko) | Vypnuto |
+| Dostupné piny | Až 4 piny GPIO, které tento uzel vystavuje pro vzdálené čtení/zápis | Žádné |
+| Vzdálený hardware zapnut | Zapne vzdálený přístup ke GPIO | Vypnuto |
 
-### Neighbor Info module
+### Modul informací o sousedech
 
-Broadcasts information about directly heard neighbors, enabling mesh topology mapping. Each enabled node periodically shares a list of the other nodes it can hear and their signal quality.
+Vysílá informace o přímo slyšených sousedech, což umožňuje mapovat topologii meshe. Každý zapnutý uzel pravidelně sdílí seznam ostatních uzlů, které slyší, a kvalitu jejich signálu.
 
-| Nastavení                      | Popis                                                                                                                                                | Výchozí                                 |
-| ------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------- |
-| Informace o sousedech povoleny | Turn neighbor broadcasting on                                                                                                                        | Vypnuto                                 |
-| Přenos přes LoRa               | Also broadcast neighbor info over LoRa, not just MQTT and the connected app. Unavailable on a channel using the default key and name | Vypnuto                                 |
-| Interval aktualizace GPS       | How often to broadcast the neighbor list, in seconds. Minimum 4 hours                                                                | 0 (firmware default) |
+| Nastavení | Popis | Výchozí |
+|---------|-------------|---------|
+| Informace o sousedech zapnuty | Zapne vysílání informací o sousedech | Vypnuto |
+| Vysílat přes LoRa | Vysílá informace o sousedech také přes LoRa, ne jen přes MQTT a připojenou aplikaci. Nedostupné na kanálu s výchozím klíčem a názvem | Vypnuto |
+| Interval aktualizace | Jak často vysílat seznam sousedů, v sekundách. Minimum 4 hodiny | 0 (výchozí firmwaru) |
 
-See [Local Mesh Discovery](discovery) for how to use neighbor data for mesh topology exploration.
+Jak využít data o sousedech k průzkumu topologie meshe, viz [Místní objevování meshe](discovery).
 
-### Ambient Lighting module
+### Modul ambientního osvětlení
 
-Controls onboard NeoPixel or other addressable RGB LEDs on supported hardware. Can be used for visual status indicators, notification lights, or decorative effects.
+Ovládá vestavěné LED NeoPixel nebo jiné adresovatelné RGB LED na podporovaném hardwaru. Lze je použít jako vizuální indikátory stavu, světla upozornění nebo dekorativní efekty.
 
-Pick the color with the swatch's **Preset colors** row or the **Red**, **Green** and **Blue** sliders.
-**Advanced** opens number fields for the same three values.
+Barvu vyberte pomocí řádku **Přednastavené barvy** u vzorníku nebo posuvníky **Červená**, **Zelená** a **Modrá**.
+**Pokročilé** otevře číselná pole pro tytéž tři hodnoty.
 
-| Nastavení          | Popis                                     | Výchozí                      |
-| ------------------ | ----------------------------------------- | ---------------------------- |
-| Proud              | LED drive current, 0 to 31                | 10                           |
-| Stav LED           | Turn the LED on or off                    | Vypnuto                      |
-| Red / Green / Blue | Individual color channel values, 0 to 255 | Derived from the node number |
+| Nastavení | Popis | Výchozí |
+|---------|-------------|---------|
+| Proud | Proud pro řízení LED, 0 až 31 | 10 |
+| Stav LED | Zapne nebo vypne LED | Vypnuto |
+| Červená / Zelená / Modrá | Jednotlivé hodnoty barevných kanálů, 0 až 255 | Odvozeno z čísla uzlu |
 
-### Detection Sensor module
+### Modul senzoru detekce
 
-Turns your node into a motion or door sensor alert system. When a GPIO pin detects a state change (motion detected, door opened), the node broadcasts an alert message over the mesh.
+Mění váš uzel na systém upozornění na pohyb nebo otevření dveří. Když pin GPIO zaznamená změnu stavu (zjištěn pohyb, otevřeny dveře), uzel přes mesh vyšle upozornění.
 
-| Nastavení                                 | Popis                                                                                                                                                             | Výchozí                                                                              |
-| ----------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
-| Detekční senzor povolen                   | Turn the detection sensor on. It also has to be on for nodes that receive its alerts or chart its log                                             | Vypnuto                                                                              |
-| GPIO pin ke sledování                     | GPIO pin connected to the sensor. 0 disables the module                                                                                           | 0                                                                                    |
-| Minimum time between detection broadcasts | Minimum time between alert broadcasts                                                                                                                             | 0, which the firmware treats as 1 hour (12 hours on Router roles) |
-| Přezdívka                                 | Custom name for this sensor, used in its messages                                                                                                                 | Empty                                                                                |
-| Odeslat zvonek                            | Include a bell character in alerts                                                                                                                                | Vypnuto                                                                              |
-| State Broadcast Interval                  | How often to send the sensor's state whether or not anything was detected. **Unset** sends only on detection                                      | Žádné nastavení                                                                      |
-| Trigger Type                              | How the pin's state maps to a detection event: **High**, **Low**, **Rising Edge**, **Falling Edge**, **Either Edge High**, or **Either Edge Low** | Vysoká                                                                               |
-| Use Internal Pull-up                      | Enable the pin's internal pull-up resistor                                                                                                                        | Vypnuto                                                                              |
+| Nastavení | Popis | Výchozí |
+|---------|-------------|---------|
+| Senzor detekce zapnut | Zapne senzor detekce. Musí být zapnutý také pro uzly, které přijímají jeho upozornění nebo kreslí jeho záznam | Vypnuto |
+| Pin GPIO ke sledování | Pin GPIO připojený k senzoru. 0 modul vypne | 0 |
+| Nejmenší čas mezi vysíláním detekcí | Nejmenší čas mezi vysíláním upozornění | 0, které firmware bere jako 1 hodinu (12 hodin u rolí Router) |
+| Název | Vlastní název tohoto senzoru, použitý v jeho zprávách | Prázdné |
+| Odeslat zvonek | Zahrnuje do upozornění znak zvonku | Vypnuto |
+| Interval vysílání stavu | Jak často odeslat stav senzoru, ať už něco zjistil, nebo ne. **Nenastaveno** posílá jen při detekci | Nenastaveno |
+| Typ spouštění | Jak stav pinu odpovídá události detekce: **Vysoký**, **Nízký**, **Náběžná hrana**, **Sestupná hrana**, **Obě hrany vysoké** nebo **Obě hrany nízké** | Vysoký |
+| Použít interní pull-up | Zapne interní pull-up rezistor pinu | Vypnuto |
 
-### Paxcounter module
+### Modul počítadla osob
 
-People counter using Wi-Fi and BLE probe requests. Counts nearby devices by passively listening for probe requests that phones and laptops emit when scanning for networks. Available only on ESP32 devices. Counts are approximate, since one person may carry several devices, so the module suits estimating foot traffic at trailheads or event venues.
+Počítadlo lidí pomocí sond Wi-Fi a BLE. Počítá okolní zařízení pasivním poslechem sond, které telefony a notebooky vysílají při hledání sítí. Dostupné jen na zařízeních ESP32. Počty jsou přibližné, protože jeden člověk může nést více zařízení, takže modul se hodí k odhadu pohybu lidí na výchozích místech turistických tras nebo na akcích.
 
-| Nastavení                               | Popis                                                                                                    | Výchozí                                 |
-| --------------------------------------- | -------------------------------------------------------------------------------------------------------- | --------------------------------------- |
-| BLE Threshold (dBm)  | The same cut-off for BLE advertisements                                                                  | 0, which the firmware treats as −80 dBm |
-| Paxcounter povolen                      | Turn people counting on. Wi-Fi and Bluetooth must both be off on the node for it to work | Vypnuto                                 |
-| Interval aktualizace GPS                | How often to report counts                                                                               | —                                       |
-| WiFi Threshold (dBm) | Ignore Wi-Fi probes weaker than this, so distant devices aren't counted                                  | 0, which the firmware treats as −80 dBm |
+| Nastavení | Popis | Výchozí |
+|---------|-------------|---------|
+| Práh BLE (dBm) | Stejná hranice pro reklamy BLE | 0, které firmware bere jako −80 dBm |
+| Počítadlo PAX zapnuto | Zapne počítání lidí. Aby fungovalo, musí být na uzlu vypnuté Wi-Fi i Bluetooth | Vypnuto |
+| Interval aktualizace | Jak často hlásit počty | — |
+| Práh Wi-Fi (dBm) | Ignoruje sondy Wi-Fi slabší než tato hodnota, aby se vzdálená zařízení nepočítala | 0, které firmware bere jako −80 dBm |
 
-### Status Message module
+### Modul stavové zprávy
 
-The status message has no module screen. It is edited with the rest of the node's identity, on
-[Settings — Radio & User](settings-radio-user#user-profile).
+Stavová zpráva nemá obrazovku modulu. Upravuje se spolu se zbytkem identity uzlu v části
+[Nastavení — Rádio a uživatel](settings-radio-user#user-profile).
 
-### Mesh Beacon module
+### Modul Mesh maják
 
-Broadcasts an invitation to your mesh, and receives invitations from others. The entry appears only
-on nodes running firmware 2.8.0 or newer. See [Local Mesh Discovery](discovery) for the full
-walkthrough.
+Vysílá pozvánku do vašeho meshe a přijímá pozvánky od ostatních. Položka se zobrazí jen na uzlech
+s firmwarem 2.8.0 nebo novějším. Kompletní postup najdete
+v [Místním objevování meshe](discovery).
 
-### TAK module
+### Modul TAK
 
-Team Awareness Kit integration for interoperability with ATAK and WinTAK. The entry is labeled
-**TAK (ATAK)**. Two things have to be true before it appears in the module list: the node runs
-firmware 2.8.0 or newer, and its **Device Role** on **Settings → Device configuration → Device** is
-set to **TAK** or **TAK Tracker**. See [TAK Integration](tak) for detailed setup and usage.
+Integrace Team Awareness Kit pro spolupráci s ATAK a WinTAK. Položka se jmenuje **TAK (ATAK)**. Aby se objevila v seznamu modulů, musí platit dvě věci:
+uzel běží na firmwaru 2.8.0 nebo novějším a jeho **Roli zařízení** v **Nastavení → Konfigurace zařízení → Zařízení**
+je nastavena na **TAK** nebo **TAK Tracker**.
+Podrobné nastavení a použití najdete v [Integrace TAK](tak).
 
-## Administrace
+## Správa
 
-### Vzdálená administrace
+### Vzdálená správa
 
-Remote administration changes another node's settings over the mesh. The target node must list your node's public key as one of its **Admin Key** entries, set on its **Settings → Security** screen.
+Vzdálená správa mění nastavení jiného uzlu přes mesh. Cílový uzel musí mít váš veřejný klíč uvedený jako jednu z položek **Klíč správce**, nastavených na obrazovce **Nastavení → Zabezpečení** daného uzlu.
 
-1. Tap the target node in the node list to open its detail screen.
-2. In the **Administration** card, tap **Remote Administration**. The app first establishes a session with the node, showing _Establishing remote session…_, then opens its **Settings**.
-3. Modify configuration.
-4. Tap **Save** or **Save & restart**. The changes are sent over the mesh.
+1. Klepněte na cílový uzel v seznamu uzlů a otevřete jeho detail.
+2. V kartě **Správa** klepněte na **Vzdálená správa**. Aplikace nejdříve naváže relaci s uzlem, zobrazí *Navazuji vzdálenou relaci…*, a potom otevře jeho **Nastavení**.
+3. Upravte konfiguraci.
+4. Klepněte na **Uložit** nebo **Uložit a restartovat**. Změny se odešlou přes mesh.
 
-#### Contacts and favorites on a remote node
+### Akce zařízení
 
-A remote node's **Settings** has a **Contacts and favorites** row that edits that node's own node database, not your radio's. It lists the nodes your radio knows, with your own node first, then your favorites, then the most recently heard. Each has buttons for **Send contact & favorite**, **Unfavorite**, **Ignore**, **Unignore** and **Remove**. **Ignore** and **Remove** ask before sending. To send a node your radio doesn't know, paste its contact URL and use the same button there.
+**Nastavení → Správa** obsahuje jednorázové akce, každou za potvrzovacím dialogem:
 
-- **Send contact & favorite** gives the remote node that node's public key, so the two can exchange direct messages, and favorites it there. It is the only way to favorite a node on the remote node, because a favorite sent on its own does nothing for a node the remote node doesn't know.
-- On a **Client Base** remote node, **Send contact & favorite** sends the contact, waits for the remote node to confirm it, then sends the favorite. If the contact isn't confirmed, the favorite isn't sent. Favorites change what a Client Base rebroadcasts.
-- A node your radio has no trusted public key for stays in the list, but its **Send contact & favorite** button is disabled. It can still be unfavorited, ignored, unignored and removed.
-- **Ignore** makes the remote node drop that node's packets and delete what it stored from it. **Unignore** lifts the block.
-- **Remove** deletes the node from the remote node's database until it hears from it again.
-- The remote node can't report which favorites or contacts it already holds, so the list shows your radio's nodes, not its.
+| Akce | Co dělá |
+|---|---|
+| Nastavit čas | Odešle hodiny vašeho telefonu do uzlu |
+| Restartovat | Restartuje uzel |
+| Restartovat do režimu DFU | Restartuje uzel nRF52 do jeho bootloaderu, kde zůstane mimo mesh, dokud se nenahraje nový firmware nebo se neresetuje. Na bootloaderu 2.6.0 a novějším po 6 minutách bez aktivity aktualizace nastartuje nainstalovaný firmware. Zobrazeno jen u uzlů nRF52 |
+| Vypnout | Vypne uzel |
+| Obnovení továrního nastavení | Vrátí každé nastavení do výchozího továrního stavu |
+| Resetovat databázi uzlů | Vymaže databázi uzlů. Tento dialog obsahuje přepínač **Zachovat oblíbené?** |
 
-Each button shows the result under the node: acknowledged, or no confirmation.
+> ⚠️ **Varování:** Obnovení továrního nastavení smaže všechna nastavení, kanály a klíče a nelze je vrátit zpět. Před resetem použijte **Exportovat konfiguraci**, aby se uložilo nastavení uzlu, a **Zálohovat klíče** na obrazovce Zabezpečení, aby se uložily jeho klíče, abyste je mohli potom vrátit.
 
-### Device Actions
+### Záloha a obnovení
 
-**Settings → Administration** holds one-shot actions, each behind a confirmation dialog:
+**Nastavení → Záloha a obnovení** zapíše celou konfiguraci připojeného uzlu do souboru pomocí
+**Exportovat konfiguraci** a načte uložený soubor zpět pomocí **Importovat konfiguraci**.
+Nastavení řízení provozu se exportuje, ale při importu se neuplatní. Exportujte před továrním resetem,
+nebo abyste zkopírovali nastavení jednoho uzlu na jiný. Sekce se zobrazuje jen pro váš vlastní uzel,
+ne přes vzdálenou správu.
 
-| Action                       | What it does                                                                                                                                                                                                                                                                                                            |
-| ---------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Nastavení času               | Sends your phone's clock to the node                                                                                                                                                                                                                                                                                    |
-| Restartovat                  | Restarts the node                                                                                                                                                                                                                                                                                                       |
-| Reboot into DFU mode         | Restarts an nRF52 node into its bootloader, where it stays off the mesh until new firmware is flashed or it is reset. On bootloader 2.6.0 and later it boots the installed firmware after 6 minutes with no update activity. Shown only for nRF52 nodes |
-| Vypnout                      | Powers the node down                                                                                                                                                                                                                                                                                                    |
-| Obnovení továrního nastavení | Returns every setting to its factory default                                                                                                                                                                                                                                                                            |
-| Reset NodeDB                 | Clears the node database. This dialog carries a **Preserve Favorites?** switch                                                                                                                                                                                                                          |
+Stejná sekce zálohuje data samotné aplikace pro daný uzel: jeho zprávy a uzly tak, jak jsou uložené v aplikaci,
+ne nastavení uzlu.
 
-> ⚠️ **Warning:** Factory reset erases all settings, channels, and keys, and cannot be undone. Before you reset, use **Export configuration** to save the node's settings and **Backup Keys** on the Security screen to save its keys, so you can put both back afterwards.
+- **Zálohovat data aplikace** uloží tato data do souboru pojmenovaného podle uzlu a data.
+- **Obnovit data aplikace** nahradí zprávy a uzly aplikace pro daný uzel zálohou, po potvrzení.
+  Přijme jen nepoškozenou zálohu vytvořenou aplikací se stejnou verzí databáze.
+  Obnovení se projeví, až aplikaci restartujete a znovu se připojíte k danému uzlu.
 
-### Zálohování a obnovení
+Obě akce nejdříve po dotazu odpojí uzel a pracují s daty uzlu, ke kterému bylo připojeno.
+Pokud není připojen žádný uzel, pracují s nejnedávněji připojeným uzlem. Zůstávají vypnuté,
+s řádkem *Nejdříve se připojte k rádiu. Zatím nejsou žádná data aplikace k zálohování nebo obnovení.*,
+dokud aplikace neuloží data pro nějaký uzel.
 
-**Settings → Backup & Restore** writes the connected node's whole configuration to a file with
-**Export configuration**, and reads a saved file back in with **Import configuration**.
-Traffic Management settings are exported but not applied on import. Export before a factory
-reset, or to copy one node's setup onto another. The section is shown for your
-own node only, not over remote admin.
+### Pokročilé
 
-The same section backs up the app's own data for a node: its messages and nodes as stored in the
-app, not the node's settings.
-
-- **Back up app data** saves that data to a file named after the node and the date.
-- **Restore app data** replaces the app's messages and nodes for that node with a backup, after a
-  confirmation. It accepts only an undamaged backup made by an app with the same database version.
-  The restore takes effect after you restart the app and reconnect to that node.
-
-Both disconnect the node first, after asking, and act on the data of the node that was connected.
-With no node connected they act on the most recently connected node. They stay disabled, with
-the line _Connect to a radio first. There is no app data to back up or restore yet._, until the
-app has stored data for some node.
-
-### Rozšířené
-
-**Settings → Advanced** collects the tools that read or rewrite local state, and is likewise shown
-for your own node only: **Firmware Update** on OTA-capable hardware, **Clean Node Database**,
-**TAK Server**, **Local Mesh Discovery**, and the **Debug Panel**.
+**Nastavení → Pokročilé** shromažďuje nástroje, které čtou nebo přepisují místní stav,
+a také se zobrazuje jen pro váš vlastní uzel:
+**Aktualizace firmwaru** u hardwaru s podporou OTA, **Vyčistit databázi uzlů**, **Server TAK**, **Místní objevování meshe** a **Ladicí panel**.
 
 #### Vyčistit databázi uzlů
 
-Prunes nodes from your node database — from the app's copy _and_ from the node's own, so this is
-not a display-only cleanup. The two filters combine rather than acting separately; the screen puts
-it as _Selections are additive_.
+Odebírá uzly z vaší databáze uzlů — z kopie v aplikaci *i* z uzlu samotného, takže nejde jen o úklid
+zobrazení. Oba filtry se kombinují a neuplatňují se odděleně; obrazovka to uvádí jako
+*Výběry se sčítají*.
 
-- **Clean up nodes last seen older than N days** — always applied. The slider runs from 7 days to
-  365 and starts at 30; with **Clean up only unknown nodes** turned on, its floor drops to 0.
-- **Clean up only unknown nodes** — narrows the same purge to nodes that never sent their user
-  info. The age limit still applies on top of it.
+- **Vyčistit uzly, které byly naposledy viděny před více než N dny** — vždy se uplatní. Posuvník jde od 7 dnů do 365
+  a začíná na 30; při zapnutém **Vyčistit jen neznámé uzly** klesne jeho spodní hranice na 0.
+- **Vyčistit jen neznámé uzly** — zúží stejné čištění na uzly, které nikdy neodeslaly své informace o uživateli.
+  Limit stáří se uplatní i nad tím.
 
-The screen lists the nodes queued for deletion as you move the filters. **Clean Now** carries the
-purge out, after one more confirmation, and it can't be undone. Favorited nodes, ignored nodes,
-and nodes with a public key heard in the last seven days are never removed, whatever the filters
-say — that is why the queued list can be shorter than you expect.
+Obrazovka vypisuje uzly zařazené ke smazání, jak posouváte filtry.
+**Vyčistit nyní** čištění provede po ještě jednom potvrzení a nelze jej vrátit zpět.
+Oblíbené uzly, ignorované uzly a uzly s veřejným klíčem slyšené za posledních sedm dní se nikdy neodstraní,
+ať říkají filtry cokoli — proto může být seznam zařazených kratší, než čekáte.
 
-#### Panel pro ladění
+#### Ladicí panel
 
-Opens the **Packets** and **App logs** tabs for viewing, filtering, and exporting diagnostic output. See [Debug Logs](debug-logs) for the full walkthrough.
+Otevře karty **Pakety** a **Záznamy aplikace** pro prohlížení, filtrování a export diagnostického výstupu. Kompletní postup najdete v [Ladicí záznamy](debug-logs).
 
-### App Settings
+### Nastavení aplikace
 
-The **App** section of the **Settings** screen configures the app rather than the node, and
-appears only when your own node is selected. It holds, in order:
+Sekce **Aplikace** na obrazovce **Nastavení** nastavuje aplikaci, ne uzel, a zobrazí se jen tehdy, když je vybrán váš vlastní uzel.
+Obsahuje v tomto pořadí:
 
-- **Allow analytics and crash reporting.** — opt in or out of diagnostics. Google Play build only.
-- **Provide phone location to mesh** — share this phone's position when the node has no GPS fix.
-  It needs precise location: with approximate location allowed, turning it on asks for precise.
-  While the phone lies still its GPS rests: after three fixes in a row in the same area, at the precision your node shares its position at, the app stops asking for location until the phone moves, and the node keeps broadcasting the last position. The GPS stays on when no channel shares a position, at full precision, on the Lost and Found role, or on a phone with no motion sensor.
-- **Compact encoding for Cyrillic** — how look-alike characters in names are handled.
-- **Language**, **Theme**, and **Units**. **Units** is metric, imperial, or follow the system, and
-  is the entry [Units & Locale](units-and-locale) sends you to.
-- **Show full message timestamps**.
-- **Device DB cache limit**, which sets how much history is kept.
-- **Export rangetest packets**, **Export all packets** and **Export node database**.
-- **Node Layout** — how much detail each row of the node list shows.
-- **Wi-Fi Provisioning for mPWRD-OS** — see [Connections](connections).
-- **Message Filter** — hides incoming messages that contain words you list. With no words
-  configured it does nothing.
-- **System AI** — appears only where app functions are available; see
-  [App Functions](app-functions).
+- **Povolit analytiku a hlášení pádů.** — souhlas nebo odmítnutí diagnostiky. Jen verze z Google Play.
+- **Poskytnout polohu telefonu meshi** — sdílí polohu tohoto telefonu, když uzel nemá fixaci GPS.
+  Vyžaduje přesnou polohu: pokud je povolena přibližná poloha, zapnutí vyžádá přesnou.
+  Když telefon leží v klidu, GPS odpočívá: po třech po sobě jdoucích fixacích ve stejné oblasti, na přesnosti, se kterou uzel sdílí svou polohu, aplikace přestane polohu vyžadovat, dokud se telefon nepohne, a uzel dál vysílá poslední známou polohu. GPS zůstává zapnuté, když žádný kanál nesdílí polohu, na plné přesnosti, u role Nalezené a ztracené, nebo u telefonu bez senzoru pohybu.
+- **Kompaktní kódování pro cyrilici** — jak se zacházet se záměnnými znaky v názvech.
+- **Jazyk**, **Motiv** a **Jednotky**. Kromě světlého, tmavého a dynamického má **Motiv** dva **černobílé motivy** (světlý: bílé pozadí a tmavý text, tmavý: černé pozadí a světlý text). V nich je celé vnitřní rozhraní aplikace ve stupních šedé, včetně síly signálu, grafů, barev uzlů a mapy. Dialogy a nabídky mohou stále zobrazovat několik barev. **Jednotky** jsou metrické, imperiální, nebo podle systému, a
+  je to položka, na kterou vás odkazuje [Jednotky a místní nastavení](units-and-locale).
+- **Zobrazit úplná časová razítka zpráv**.
+- **Limit mezipaměti databáze zařízení**, který určuje, kolik historie se uchovává.
+- **Exportovat pakety dosahu**, **Exportovat všechny pakety** a **Exportovat databázi uzlů**.
+- **Rozložení uzlů** — kolik podrobností ukazuje každý řádek seznamu uzlů.
+- **Zřízení Wi-Fi pro mPWRD-OS** — viz [Připojení](connections).
+- **Filtr zpráv** — skryje příchozí zprávy, které obsahují slova, jež zadáte.
+  Bez nastavených slov nedělá nic.
+- **Systémová AI** — zobrazí se jen tam, kde jsou dostupné funkce aplikace; viz
+  [Funkce aplikace](app-functions).
 
-A **Permissions** section sits above **App**, so a user who skipped a permission during
-onboarding can get back to it. **Information** sits below it, with **Show Introduction**,
-**App Notifications**, **System Settings**, **About**, the app version, and **Chirpy Hop**,
-the runner game. **Help & Documentation** closes the screen.
+Sekce **Oprávnění** je nad částí **Aplikace**, aby se uživatel, který oprávnění přeskočil při úvodním nastavení,
+mohl k němu vrátit.
+Pod ní je **Informace** s položkami **Zobrazit úvod**, **Oznámení aplikace**, **Nastavení systému**, **O aplikaci**, verzí aplikace a **Chirpy Hop**, hrou běhu.
+Na konci obrazovky je **Nápověda a dokumentace**.
 
 ### O aplikaci
 
-**Settings → About** carries the app's own identity rather than the node's, in three sections:
+**Nastavení → O aplikaci** nese identitu samotné aplikace, ne uzlu, ve třech sekcích:
 
-- **What is MT_SW?** — a short description of the project.
-- **Apps** — opens with **Need Hardware?**, a rotating carousel of popular devices that links out
-  to where to buy one. It also lists the GitHub repository, the running app version, and
-  **Acknowledgements** (see the next section).
-- **Project information** — links to the website, to this documentation, and to the GNU GPL v3
-  license the app is released under.
+- **Co je MT_SW?** — krátký popis projektu.
+- **Aplikace** — začíná položkou **Potřebujete hardware?**, otáčejícím se kolotočem oblíbených zařízení,
+  které odkazuje na místo, kde si je koupit.
+  Dále uvádí repozitář na GitHubu, běžící verzi aplikace a **Poděkování** (viz další sekce).
+- **Informace o projektu** — odkazy na web, na tuto dokumentaci a na licenci GNU GPL v3,
+  pod kterou je aplikace vydána.
 
-The footer states the copyright and that the app is free software with no warranty, which you
-may redistribute under the same license.
+Zápatí uvádí autorská práva a to, že aplikace je svobodný software bez záruky,
+který smíte šířit za stejné licence.
 
 ### Poděkování
 
-Reached from **About**, this lists every open-source library the app ships, with its license,
-generated at build time by AboutLibraries.
+Otevírá se z **O aplikaci** a vypisuje každou open-source knihovnu, kterou aplikace obsahuje, s její licencí;
+vygenerováno při sestavení pomocí AboutLibraries.
 
-### Troubleshooting remote admin
+### Řešení potíží se vzdálenou správou
 
-- **"Could not reach node — try again or move closer."** The target may be out of range or offline, or it doesn't list your node's public key as an admin key. Check the **Admin Key** entries on the target node.
-- **"Connect to a radio to administer remote nodes."** Your own node isn't connected. Reconnect it from the [Connections](connections) screen.
-- **Changes not applying** — some settings require a reboot to take effect. Try the Reboot action after saving.
-- **"No confirmation from …"** on **Contacts and favorites.** The acknowledgement can be lost on a busy mesh even when the change applied. These changes are safe to send again.
-- **A node removed from a remote node still shows in an app connected to it.** The remote node's firmware doesn't tell its connected clients about the removal, so they keep showing the removed node.
+- **„Nelze se spojit s uzlem — zkuste to znovu nebo se přibližte.“** Cílový uzel může být mimo dosah nebo offline, nebo neuvádí váš veřejný klíč jako klíč správce. Zkontrolujte položky **Klíč správce** na cílovém uzlu.
+- **„Pro správu vzdálených uzlů se připojte k rádiu.“** Váš vlastní uzel není připojen. Znovu jej připojte na obrazovce [Připojení](connections).
+- **Změny se neuplatňují** — některá nastavení vyžadují restart, aby se projevila. Po uložení zkuste akci Restartovat.
 
-## Related Topics
+## Související témata
 
-- [Settings — Radio & User](settings-radio-user) — core node and user profile settings
-- [Module configuration reference](https://meshtastic.org/docs/configuration/module) — detailed module docs on meshtastic.org
-- [FAQ](https://meshtastic.org/docs/faq/) — common questions on meshtastic.org
+- [Nastavení — Rádio a uživatel](settings-radio-user) — hlavní nastavení uzlu a profilu uživatele
+- [Referenční příručka konfigurace modulů](https://meshtastic.org/docs/configuration/module) — podrobná dokumentace modulů na meshtastic.org
+- [FAQ](https://meshtastic.org/docs/faq/) — časté otázky na meshtastic.org

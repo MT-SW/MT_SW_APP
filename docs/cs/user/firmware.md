@@ -1,9 +1,9 @@
 ---
-title: Aktualizace firmware
-parent: Uživatelská příručka
+title: Aktualizace firmwaru
+parent: Průvodce uživatele
 nav_order: 13
 last_updated: 2026-12-18
-description: Update your node's firmware over Bluetooth, Wi-Fi, or USB — OTA process, version channels, pre-flight checks, and recovery.
+description: Aktualizujte firmware svého uzlu přes Bluetooth, Wi-Fi nebo USB — proces OTA, verzní kanály, kontroly před aktualizací a obnova.
 aliases:
   - firmware
   - update
@@ -11,236 +11,297 @@ aliases:
   - flash
 ---
 
-# Aktualizace firmware
+# Aktualizace firmwaru
 
-Keep your MT_SW node up to date with the latest firmware for new features, bug fixes, and security improvements.
+Udržujte svůj mesh uzel aktuální s nejnovějším firmwarem kvůli novým funkcím, opravám chyb a bezpečnostním vylepšením.
 
-## Checking for Updates
+## Kontrola aktualizací
 
-1. Open **Settings** for the connected node and, under **Advanced**, tap **Firmware Update**. The entry appears only for OTA-capable nodes.
-2. The screen opens with a card for your radio: its picture and name, the firmware it runs, and how the selected release compares: **Up to date**, **Version X is available**, or **Version X is older than this firmware** when installing it would downgrade the radio. **Advanced** on the card shows the PlatformIO target and architecture, for support.
-3. Below the card, pick a release channel. The selected release's notes sit under the **Update** button.
+1. Otevřete **Nastavení** pro připojený uzel a v části **Pokročilé** klepněte na **Aktualizace firmwaru**. Položka se zobrazí jen u uzlů, které podporují OTA.
+2. Obrazovka se otevře s kartou vašeho rádia: jeho obrázkem a názvem, firmwarem, který používá, a tím, jak se vybrané vydání srovnává: **Aktuální**, **Verze X je dostupná** nebo **Verze X je starší než tento firmware**, pokud by instalace znamenala downgrade rádia. Tlačítko **Pokročilé** na kartě ukazuje cíl PlatformIO a architekturu pro podporu.
+3. Pod kartou vyberte verzní kanál. Poznámky k vybranému vydání jsou pod tlačítkem **Aktualizovat**.
 
-![The radio card with an update available](../../assets/screenshots/firmware_radio_card.png)
+![Karta rádia s dostupnou aktualizací](../../assets/screenshots/firmware_radio_card.png)
 
-The app also tells you when the connected node is behind the latest stable release. The **Connect** tab shows a **Firmware update available** card naming the installed and the stable version, and a notification says the same once per node and release. Its button reads **Update** when the app can update the node over the current connection, and opens the Firmware Update screen with the stable release selected. It reads **Open MT_SW_APP Flasher** when the app can't.
+Aplikace vás také upozorní, pokud je připojený uzel za nejnovějším stabilním vydáním. Záložka **Připojení** zobrazí kartu **Je dostupná aktualizace firmwaru**, která uvádí nainstalovanou a stabilní verzi, a oznámení totéž jednou pro každý uzel a vydání. Tlačítko na kartě říká **Aktualizovat**, pokud aplikace může uzel aktualizovat přes aktuální připojení, a otevře obrazovku Aktualizace firmwaru s vybraným stabilním vydáním. Pokud to aplikace nezvládne, tlačítko říká **Otevřít MT_SW_APP Flasher**.
 
-## Update Methods
+## Způsoby aktualizace
 
-The Firmware Update screen picks the method from how the node is connected. Its **Update** button carries the method's icon: Bluetooth, Wi-Fi or USB.
+Obrazovka Aktualizace firmwaru vybere způsob podle toho, jak je uzel připojen. Její tlačítko **Aktualizovat** nese ikonu daného způsobu: Bluetooth, Wi-Fi nebo USB.
 
-| Připojení | nRF52                   | ESP32     | RP2040                  |
-| --------- | ----------------------- | --------- | ----------------------- |
-| Bluetooth | BLE OTA                 | BLE OTA   | —                       |
-| Síť       | —                       | Wi-Fi OTA | —                       |
-| USB       | Přenos souborů přes USB | —         | Přenos souborů přes USB |
+| Připojení | nRF52 | ESP32 | RP2040 |
+|---|---|---|---|
+| Bluetooth | BLE OTA | BLE OTA | — |
+| Síť | — | Wi-Fi OTA | — |
+| USB | Přenos souborů přes USB | — | Přenos souborů přes USB |
 
-Where the table has no method, the screen says firmware updates are not supported over this connection. Connect another way, or use the [Web Flasher](https://flasher.meshtastic.org).
+Kde tabulka žádný způsob neuvádí, obrazovka napíše, že aktualizace firmwaru přes toto připojení není podporována. Připojte se jiným způsobem, nebo použijte [webový flasher](https://flasher.meshtastic.org).
 
-### OTA (Over-The-Air) via Bluetooth
+### OTA (bezdrátově) přes Bluetooth
 
-The most common update method for Android users:
+Nejčastější způsob aktualizace u uživatelů Androidu:
 
-> ⚠️ **Warning:** Interrupting a firmware update can leave the node unable to boot. Keep the phone nearby and both devices powered until the update completes.
+> ⚠️ **Varování:** Přerušení aktualizace firmwaru může způsobit, že se uzel nespustí. Mějte telefon nebo počítač po ruce a obě zařízení napájená, dokud aktualizace neskončí.
 
-1. Ensure your node is connected via Bluetooth.
-2. Navigate to the Firmware Update screen.
-3. Pick **Stable**, **Alpha**, **Nightly** or **Local File**, then select the desired firmware version.
-4. Check the **Before you update** list above the button: the radio is charged or plugged in, this device stays close to it, and the app stays open until it finishes. Over Wi-Fi the second line reads "This device and the radio stay on the same network", over USB "The cable stays plugged in".
-5. Tap **Update**. The update starts right away. With **Erase device during update** on, **Erase and update?** asks first. For **Local File** the button reads **Select Local File** and opens the file picker.
-6. Wait for the update to complete. The screen names the step it is on: **Getting your radio ready**, **Sending firmware**, then **Restarting your radio**. While the app is talking to the radio, **Details** shows what it is doing at that moment.
+1. Ujistěte se, že je uzel připojen přes Bluetooth.
+2. Přejděte na obrazovku Aktualizace firmwaru.
+3. Vyberte **Stabilní**, **Alfa**, **Nightly** nebo **Místní soubor** a potom požadovanou verzi firmwaru.
+4. Zkontrolujte seznam **Před aktualizací zkontrolujte, že:** nad tlačítkem: rádio je nabité nebo připojené k napájení, váš telefon nebo počítač zůstává blízko něj a aplikace zůstává otevřená, dokud se aktualizace nedokončí. Přes Wi-Fi druhý řádek zní „váš telefon nebo počítač a zařízení zůstávají ve stejné síti“, přes USB „kabel zůstává zapojený“.
+5. Klepněte na **Aktualizovat**. Aktualizace se spustí hned. Pokud je zapnuté **Vymazat zařízení při aktualizaci**, nejdříve se zeptá **Vymazat a aktualizovat?**. U **Místní soubor** tlačítko říká **Vybrat místní soubor** a otevře výběr souboru.
+6. Počkejte, až se aktualizace dokončí. Obrazovka říká, v jakém je kroku: **Příprava rádia**, **Odesílání firmwaru**, potom **Restartování rádia**. Zatímco aplikace komunikuje s rádiem, **Podrobnosti** ukazují, co zrovna dělá.
 
-![The checklist above the Update button](../../assets/screenshots/firmware_checklist.png)
+![Seznam kontrol nad tlačítkem Aktualizovat](../../assets/screenshots/firmware_checklist.png)
 
-![Sending firmware, with the transfer's progress](../../assets/screenshots/firmware_sending.png)
+![Odesílání firmwaru s průběhem přenosu](../../assets/screenshots/firmware_sending.png)
 
-While the update downloads, processes, uploads or verifies, the screen stays on. During an update, including the bootloader review, the system back button or gesture and the arrow in the top bar ask **Stop update?** with **Stop** and **Keep going**. A node that is mid-update stays in update mode until you finish or recover it. You can also tap **Play Chirpy Hop** to play a short runner game: tap to jump, swipe down to crouch. The update's progress stays visible above the game, and back returns to the update screen. When the update finishes or fails, the game stops and offers **Back to update**. Your best score is kept on this device.
+Zatímco se aktualizace stahuje, zpracovává, nahrává nebo ověřuje, obrazovka zůstává zapnutá. Během aktualizace, včetně kontroly bootloaderu, se systémové tlačítko zpět nebo gesto a šipka v horní liště zeptají **Zastavit aktualizaci?** s volbami **Zastavit** a **Pokračovat**. Uzel, který je uprostřed aktualizace, zůstane v režimu aktualizace, dokud ji nedokončíte nebo neobnovíte. Můžete také klepnout na **Spustit Chirpy Hop**, krátkou hru typu běhu: klepnutím skočíte, přejetím dolů se schováte. Průběh aktualizace zůstane vidět nad hrou a tlačítko zpět vás vrátí na obrazovku aktualizace. Když se aktualizace dokončí nebo selže, hra se zastaví a nabídne **Zpět k aktualizaci**. Vaše nejlepší skóre se uchovává v tomto zařízení.
 
-![Firmware checking for updates](../../assets/screenshots/firmware_checking.png)
+![Firmware kontroluje aktualizace](../../assets/screenshots/firmware_checking.png)
 
-Some boards ship with a bootloader that cannot take a Bluetooth update. For these, the screen shows a warning card before you start, with a hint for the board where one exists. **Don't show again for this device** hides it for that node. When a stock nRF bootloader limits how fast the upload can run, the screen says so during the upload, and again on the success screen, with a link to the MT_SW nRF52 Bootloader, which makes Bluetooth updates much faster.
+Některé desky mají bootloader, který nezvládne aktualizaci přes Bluetooth. U těchto desek obrazovka před začátkem zobrazí varovnou kartu s tipem pro danou desku, pokud existuje. **Znovu nezobrazovat pro toto zařízení** ji skryje pro daný uzel. Pokud standardní nRF bootloader omezuje rychlost nahrávání, obrazovka to během nahrávání a znovu na úspěšné obrazovce uvede spolu s odkazem na Meshtastic nRF52 Bootloader, který výrazně zrychluje aktualizace přes Bluetooth.
 
-#### Vymazat zařízení během aktualizace
+#### Vymazat zařízení při aktualizaci
 
-Where the app offers it, an **Erase device during update** switch appears above the update button. It is a per-update opt-in and is never remembered.
+Tam, kde to aplikace nabízí, se nad tlačítkem aktualizace zobrazí přepínač **Vymazat zařízení při aktualizaci**. Je to volba pro každou aktualizaci zvlášť a nikdy se nepamatuje.
 
-| Method          | What erasing does                                                                                                                      |
-| --------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| BLE / Wi-Fi OTA | Factory-resets the device once the update is verified. All settings and Bluetooth pairing are removed. |
-| USB             | Úplně vymaže paměť zařízení a poté od začátku nainstaluje vybraný firmware.                                            |
+| Způsob | Co vymazání dělá |
+|---|---|
+| BLE / Wi-Fi OTA | Po ověření aktualizace obnoví zařízení do továrního nastavení. Všechna nastavení a párování Bluetooth se odstraní. |
+| USB | Kompletně smaže flash paměť zařízení a potom nainstaluje vybraný firmware od začátku. |
 
-It is not offered for a local firmware file, during a recovery update, or over USB in the desktop app — the USB erase runs the Android-only maintenance sequence below. Over USB it is offered for nRF52 and RP2040 nodes only, and when the app can't erase one safely, the switch is shown disabled with the reason. Afterwards the device needs setting up — and pairing — again.
+Nenabízí se u místního souboru firmwaru ani při obnovovací aktualizaci; vymazání přes USB běží podle postupu údržby níže (Android a počítač). Přes USB se nabízí jen u uzlů nRF52 a RP2040 a pokud aplikace nedokáže zařízení bezpečně vymazat, přepínač je zobrazen jako nepřístupný s uvedeným důvodem. Poté je potřeba zařízení znovu nastavit — a znovu spárovat.
 
-### OTA via Wi-Fi (network-connected ESP32)
+### Neznámý hardware: výběr druhu
 
-When an ESP32 node is connected over the network rather than Bluetooth, the app offers **Wi-Fi OTA**, which pushes the same update over TCP:
+Pokud aplikace nedokáže zjistit, jaký hardware máte (domácí deska / PRIVATE_HW, nebo port či zařízení vybrané bez připojení), obrazovka aktualizace zobrazí tlačítka **ESP32**, **nRF52** a **RP2040**. Volba určí, který instalátor se použije; poté vyberete vlastní soubor. Druh, který nelze nahrát přes aktuální připojení, je zešedlý. Všechny verze (kabelem, kde to systém umožňuje). Bez připojení se tlačítka zobrazí jen tehdy, když na konci seznamu modelů zvolíte **Není v seznamu (DIY nebo jiné)**. Otázka a tato položka se objeví jen u místního souboru, protože pro takovou desku není co stahovat.
 
-1. Connect to the node over the network (see [Connections](connections)).
-2. Open the Firmware Update screen and pick a version.
-3. Tap **Update**. Keep the node and phone on the same network for the whole transfer.
+### ESP32 přes Bluetooth bez připojení k aplikaci
 
-Wi-Fi OTA installs the ESP32 app image, a `.bin` file, rather than the `.uf2` a USB update uses. The app selects the right file from the release for you.
+Funkční ESP32, který není připojen k aplikaci, lze vybrat v seznamu Bluetooth zařízení (záložka „Jiné zařízení“), zadat jeho model a nahrát souborem. Aplikace pak zařízení přímo pošle příkaz pro režim OTA a soubor zapíše přes Bluetooth.
 
-### In-App USB Update
+Funguje to jen tehdy, pokud zařízení už má oddíl OTA (to závisí na tom, jak bylo nainstalováno; aplikace to nemůže změnit). Bez něj zařízení odmítne a nic se nezmění. Nefunguje to ani na zařízení se zapnutým spravovaným režimem. Pokud oddíl OTA chybí, připojte zařízení kabelem a proveďte v aplikaci úplnou instalaci (továrním nebo úplným souborem, případně vlastním úplným souborem z naší distribuce). Úplná instalace smaže nastavení, kanály a klíče, takže nejdříve uložte zálohu svých dat. Po ní je oddíl OTA k dispozici.
 
-When your nRF52 or RP2040 node is connected over **USB/serial** (rather than Bluetooth), the Firmware Update screen offers **USB File Transfer**. The app restarts the device into update mode, then shows **Update over USB** as numbered steps: the first, putting the radio in update mode, is already done, and **Choose drive** asks for the device's drive, then the app writes the `.uf2` file onto it. On desktop that step reads **Save firmware** and saves the file through a file picker. This option appears only on a USB/serial connection. It is not available over Bluetooth, and ESP32 nodes have no USB update path in the app.
+### OTA přes Wi-Fi (ESP32 připojené sítí)
 
-![Update over USB as numbered steps, as desktop shows them](../../assets/screenshots/firmware_usb_steps.png)
+Když je uzel ESP32 připojen přes síť místo Bluetooth, aplikace nabídne **Wi-Fi OTA**, které posílá stejnou aktualizaci přes TCP:
 
-The web app runs the same update over Web Serial: it reboots the node into DFU mode and saves the `.uf2` through the browser's save dialog; pick the node's DFU drive there. Where the browser has no save dialog the file arrives as a download instead, and the update finishes only once you copy it to that drive. It is the only update the web app offers; Bluetooth updates and ESP32 nodes need the Android or desktop app, or the [Web Flasher](https://flasher.meshtastic.org). The release list downloads only on sites the firmware host allows, so a self-hosted copy of the web app updates from a local file.
+1. Připojte se k uzlu přes síť (viz [Připojení](connections)).
+2. Otevřete obrazovku Aktualizace firmwaru a vyberte verzi.
+3. Klepněte na **Aktualizovat**. Uzel i váš telefon nebo počítač musí být po celou dobu přenosu ve stejné síti.
 
-A vendor nRF bootloader supplied as a `.zip` (e.g. RAK WisBlock RAK4631) can't be copied to the drive. Use the app's bootloader upgrade, or flash the `.zip` with a serial DFU tool such as `adafruit-nrfutil`. A bootloader supplied as an `update-....uf2` **can** be installed by copying it to the drive; that is how the app's own bootloader upgrade works. The app surfaces a hint when the serial-only route applies.
+Wi-Fi OTA instaluje obraz aplikace ESP32, soubor `.bin`, místo `.uf2`, který používá aktualizace přes USB. Aplikace vybere správný soubor z vydání za vás.
 
-### Factory Erase and Bootloader Upgrade
+#### Poprvé na ESP32 s firmwarem MT_SW: úplný soubor (`-full.bin`)
 
-On a **USB/serial** connection, nRF52 and RP2040 devices can be wiped as part of an update — that is the **Erase device during update** opt-in described earlier on this page. nRF52 devices additionally offer **Upgrade bootloader** where an upgraded bootloader is published for the board; RP2040 devices run no Adafruit bootloader, so they never see it. The upgrade installs the [MT_SW nRF52 Bootloader](https://github.com/meshtastic/nRF52_Bootloader) release named on the card.
+Aktualizace přes vzduch (OTA) z této aplikace na ESP32 funguje jen poté, co jednou nahrajete speciální úplný soubor (`-full.bin`).
 
-Both are Android-only. They depend on Android's update-drive checks, so the desktop app does not show them — use the [Web Flasher](https://flasher.meshtastic.org) there instead.
+- Nahrajte tento soubor z webové stránky: původním webovým flasherem nebo jiným. Nahrání z této aplikace nebude fungovat.
+- **Varování:** soubor smaže všechna nastavení zařízení. Nejdříve si zálohujte nastavení, pak soubor nahrajte a potom nastavení obnovte.
+- Poté každá další aktualizace přes Wi-Fi z této aplikace funguje.
+- Pokud jste už původní firmware nahráli webovým flasherem a použili volbu vymazání, máte to vyřešeno a můžete hned aktualizovat.
+- Potřebujete-li `-full.bin` pro své zařízení, napište týmu MT_SW a sdělte jim, jaký hardware máte.
 
-Select a firmware version before either one: the app hides both until a release is chosen, because the firmware is reinstalled after the device is wiped or the new bootloader is written.
+Stejné informace se zobrazí na obrazovce Aktualizace firmwaru, když u ESP32 zvolíte **Místní soubor**.
 
-Both a USB erase and a bootloader upgrade write two files in turn, so you are asked to choose the device's update drive twice: once for the erase or bootloader image, then again for the firmware. Each pass shows its numbered steps. An erase starts as soon as you tap **Choose drive** and pick the drive; a bootloader upgrade first shows the installed and latest versions, and nothing is written until you tap **Install bootloader**. **Skip** reinstalls the firmware without it.
+### ESP32 přes USB (Android a počítač)
 
-The app reads `INFO_UF2.TXT` from the drive you select to confirm it really is the device's update drive and to identify the board before writing anything.
+**Volba a nástroje:** „Aktualizace softwaru“ nebo „Úplná instalace“; pokročilé nastavení je za ozubeným kolečkem.
 
-For a bootloader upgrade, the app also reads the installed bootloader version from `INFO_UF2.TXT` and shows it next to the latest release before writing anything. When the running firmware doesn't report its bootloader, the installed version appears only once the device has restarted into update mode. If the two match, the bootloader is left as it is: tap **Next** to reinstall the firmware. Otherwise choose **Install bootloader** to write it, or **Skip** to reinstall the firmware without changing it.
+**Nástroje pro ESP32 (Android a počítač).** Automatická záloha nastavení před nahráním (lze vypnout), kontrola, že soubor se vejde do oddílu, úplná záloha paměti do souboru, informace o čipu a sériový monitor. Na zařízení nebylo vyzkoušeno. Zálohy obsahují klíče zařízení, nesdílejte je.
 
-![The installed and latest bootloader before anything is written](../../assets/screenshots/firmware_bootloader_review.png)
+**Další možnosti USB pro ESP32.** Za ozubeným kolečkem pro ESP32: komprimované nahrávání (ve výchozím stavu zapnuto), rychlost až 921600, předvyplněné adresy pro další soubory a vymazání paměti s potvrzením. Velikost flash paměti se čte z čipu. Na zařízení nebylo vyzkoušeno.
 
-On nRF52 the app must already know which Bluetooth stack your device uses before it starts, because it can't read the bootloader until the device has rebooted. If it can't confirm the stack, it refuses to erase and points you at the [Web Flasher](https://flasher.meshtastic.org) instead. In the Web Flasher, choosing the wrong Bluetooth stack can leave the node recoverable only with a hardware programmer.
+**Čistá instalace z vydání přes USB.** Když je zapnutá úplná instalace, aplikace si sama stáhne soubor .factory.bin zařízení. Na zařízení nebylo vyzkoušeno.
 
-Once the drive is readable, how an nRF52 device is erased depends on its bootloader:
+Připojte zařízení kabelem a připojte se k němu přes USB. Běžný soubor aplikace zapíše jen aplikaci. Továrních a úplných souborů se týká volba „Úplná instalace“. Pokročilý režim umožňuje zadat adresu, další soubory, vymazání paměti (jen u úplné instalace) a rychlejší zápis. iPhone/iPad to neumožňují.
 
-- **Newer bootloaders erase themselves.** A bootloader that advertises factory-erase support in `INFO_UF2.TXT` (OTAFIX 2.4 and later) takes a single, board-agnostic erase file. The bootloader wipes your settings, channels, keys and the stored node list itself, leaves the installed firmware in place, and comes back as an update drive a second or two later for the firmware file. There is no Bluetooth-stack choice to get wrong on this path.
-- **Older bootloaders need a Bluetooth-stack-specific erase.** On these the app writes a small erase program matched to your device's Bluetooth stack, then starts it over the serial port. If the drive reports a different stack than expected, the app refuses rather than guessing.
+### Aktualizace USB v aplikaci
 
-The app picks the path from what the drive reports; you don't choose it.
+Když je uzel nRF52 nebo RP2040 připojen přes **USB/sériový port** (místo Bluetooth), obrazovka Aktualizace firmwaru nabídne **Přenos souborů přes USB**. Aplikace restartuje zařízení do režimu aktualizace a potom zobrazí **Aktualizace přes USB** jako očíslované kroky: první, uvedení rádia do režimu aktualizace, je už hotový, a **Vybrat jednotku** vyžádá jednotku zařízení, potom aplikace na ni zapíše soubor `.uf2`. Na počítači tento krok říká **Uložit firmware** a soubor uloží přes výběr souboru. Tato volba se objeví jen u připojení USB/sériovým portem. Přes Bluetooth nedostupná a uzly ESP32 v aplikaci nemají cestu aktualizace přes USB.
 
-### Bootloader version and upgrade over Bluetooth
+![Aktualizace přes USB jako očíslované kroky, tak jak je zobrazuje počítač](../../assets/screenshots/firmware_usb_steps.png)
 
-An nRF52 node on firmware that reports its bootloader version shows it while it runs. The device card on the firmware screen then shows a **Bootloader** row with the latest release beside it, on any connection. Every bootloader before 2.6.0 reports the same value, so those read **Bootloader: older than 2.6.0**. A node that reports no version shows no row. A node that reports the latest release isn't offered an upgrade.
+Webová aplikace provádí stejnou aktualizaci přes Web Serial: restartuje uzel do režimu DFU a uloží `.uf2` přes uložovací dialog prohlížeče; tam vyberte jednotku DFU uzlu. Pokud prohlížeč uložovací dialog nemá, soubor se místo toho stáhne a aktualizace se dokončí až tehdy, když ho zkopírujete na tuto jednotku. Je to jediná aktualizace, kterou webová aplikace nabízí; aktualizace přes Bluetooth a uzly ESP32 vyžadují aplikaci pro Android nebo počítač, nebo [webový flasher](https://flasher.meshtastic.org). Seznam vydání se stahuje jen na webech, které hostitel firmwaru povoluje, takže vlastní kopie webové aplikace se aktualizuje z místního souboru.
 
-The screen offers **Upgrade bootloader** over Bluetooth when all of these hold:
+Dodavatelský bootloader nRF dodaný jako `.zip` (např. RAK WisBlock RAK4631) se na jednotku nedá zkopírovat. Použijte aktualizaci bootloaderu v aplikaci, nebo soubor `.zip` nahrajte sériovým DFU nástrojem, například `adafruit-nrfutil`. Bootloader dodaný jako `update-....uf2` **lze** nainstalovat zkopírováním na jednotku; tak funguje samotná aktualizace bootloaderu v aplikaci. Aplikace zobrazí nápovědu, když platí cesta jen přes sériový port.
 
-- the node is connected over Bluetooth
-- it reports a bootloader older than the latest release
-- a firmware version is selected
+### Tovární vymazání a aktualizace bootloaderu
 
-Unplug the USB cable before starting. With a cable attached, the new bootloader comes up as an update drive, not over Bluetooth, and the app cannot send the firmware.
+Na připojení **USB/sériovým portem** lze zařízení nRF52 a RP2040 vymazat jako součást aktualizace — to je volba **Vymazat zařízení při aktualizaci** popsaná výše na této stránce. Zařízení nRF52 navíc nabízejí **Aktualizovat bootloader**, pokud je pro desku zveřejněn novější bootloader; zařízení RP2040 žádný bootloader Adafruit nepoužívají, takže tuto volbu nikdy nevidí. Aktualizace nainstaluje [Meshtastic nRF52 Bootloader](https://github.com/meshtastic/nRF52_Bootloader) vydání uvedené na kartě.
 
-The app sends the new bootloader over Bluetooth, then reinstalls the selected firmware, because writing the bootloader erases it. The whole upgrade takes about 10 minutes. Afterward the **Bootloader** row shows the latest release.
+Obojí funguje na Androidu i na počítači (na počítači vyberete složku jednotky zařízení). iPhone/iPad to nemají — na počítači použijte [webový flasher](https://flasher.meshtastic.org).
 
-Before writing, the app verifies the download and reads the board name from the bootloader. If the package fails verification, nothing is written. Over Bluetooth the upgrade works only on a bootloader that uses Legacy DFU. On any other the update stops with nothing written and the app tries to return the node to its firmware. If it stays in update mode, see [Update Stuck](#update-stuck). If the bootloader names a different board or none, nothing is written and the node restarts into its firmware.
+Před oběma zvolte verzi firmwaru: aplikace obě volby skryje, dokud se nevybere vydání, protože firmware se po vymazání zařízení nebo zápisu nového bootloaderu znovu nainstaluje.
 
-A node that doesn't come back over Bluetooth after the bootloader is written can be finished either way: install the firmware from its update drive over USB, or unplug it, reset it, and use **Resume firmware update** on the **Connect** tab.
+Vymazání přes USB i aktualizace bootloaderu zapisují dva soubory po sobě, takže vás aplikace dvakrát požádá o výběr aktualizační jednotky zařízení: jednou pro obraz vymazání nebo bootloaderu, pak znovu pro firmware. Každý průchod zobrazuje své očíslované kroky. Vymazání začne hned, jakmile klepnete na **Vybrat jednotku** a jednotku vyberete; aktualizace bootloaderu nejdříve zobrazí nainstalovanou a nejnovější verzi a nic se nezapíše, dokud neklepnete na **Nainstalovat bootloader**. **Přeskočit** přeinstaluje firmware bez něj.
 
-### What the nRF52 bootloader does
+Aplikace z jednotky, kterou vyberete, přečte soubor `INFO_UF2.TXT`, aby potvrdila, že jde opravdu o aktualizační jednotku zařízení, a před zápisem rozpoznala desku.
 
-Version 2.6.0 and later of the MT_SW nRF52 Bootloader does the following while the update drive is up.
+U aktualizace bootloaderu aplikace z `INFO_UF2.TXT` také přečte nainstalovanou verzi bootloaderu a před zápisem ji zobrazí vedle nejnovějšího vydání. Pokud běžící firmware neuvádí svůj bootloader, nainstalovaná verze se objeví až poté, co se zařízení restartuje do režimu aktualizace. Pokud se obě verze shodují, bootloader zůstane beze změny: klepněte na **Další** a firmware se přeinstaluje. Jinak zvolte **Nainstalovat bootloader**, aby se zapsal, nebo **Přeskočit**, aby se firmware přeinstaloval bez změny bootloaderu.
 
-- **Backup.** `CURRENT.UF2` on the drive is a copy of the installed firmware. Copy it off to back up, or back onto the drive to reinstall.
-- **Screen.** On a node with a screen, the title reads BOOTLOADER, ERASE, WRONG FILE or NO FIRMWARE, and a progress bar shows the copy.
-- **Fault report.** After a fault the bootloader records it once, and the app shows **Bootloader reported a fault:** with the `id`, `pc` and `info` values the first time it reads the drive during a USB update.
-- **Wrong file.** A firmware file the board cannot take is refused as WRONG FILE.
-- **Interrupted copy.** If the cable is pulled mid-copy, the node has no firmware. Plug it in again and copy the firmware once more.
-- **Idle.** After 6 minutes with no update activity, a node with firmware boots it. A node with no firmware keeps waiting.
-- **Single-button boards.** The T1000-E and the MeshTracker X1 have no reset button. Hold the button for about 3 seconds while the node powers on to enter update mode. Eject the drive from the computer to leave without copying a file. The app's USB update needs no button.
+![Nainstalovaný a nejnovější bootloader před jakýmkoli zápisem](../../assets/screenshots/firmware_bootloader_review.png)
 
-### Other Flashing Options
+U nRF52 musí aplikace ještě před startem znát, jaký zásobník Bluetooth vaše zařízení používá, protože bootloader nemůže přečíst, dokud se zařízení nerestartuje. Pokud zásobník nedokáže potvrdit, vymazání odmítne a odkáže vás na [webový flasher](https://flasher.meshtastic.org). Ve webovém flasheru může výběr špatného zásobníku Bluetooth způsobit, že uzel půjde obnovit jen hardwarovým programátorem.
 
-For recovery or when neither OTA nor in-app USB is available:
+Jakmile je jednotka čitelná, způsob vymazání zařízení nRF52 závisí na jeho bootloaderu:
 
-- Use the [Meshtastic Web Flasher](https://flasher.meshtastic.org)
-- Or the [Meshtastic CLI tool](https://meshtastic.org/docs/getting-started/flashing-firmware) on desktop
+- **Novější bootloadery se maží samy.** Bootloader, který v `INFO_UF2.TXT` oznamuje podporu továrního vymazání (OTAFIX 2.4 a novější), přijme jediný souborový vymazávací obraz nezávislý na desce. Bootloader smaže vaše nastavení, kanály, klíče a uložený seznam uzlů sám, ponechá nainstalovaný firmware na místě a za jednu či dvě sekundy se vrátí jako aktualizační jednotka pro soubor firmwaru. Na této cestě není žádná volba zásobníku Bluetooth, kterou by šlo zvolit špatně.
+- **Starší bootloadery potřebují vymazání specifické pro zásobník Bluetooth.** U nich aplikace zapíše malý vymazávací program odpovídající zásobníku Bluetooth vašeho zařízení a potom jej spustí přes sériový port. Pokud jednotka hlásí jiný zásobník, než se očekávalo, aplikace odmítne a nebude hádat.
 
-## Version Channels
+Aplikace vybere cestu podle toho, co jednotka hlásí; vy ji nevybíráte.
 
-| Kanál          | Popis                                                                                                                                                                                             |
-| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Stabilní       | Recommended for most users; tested releases                                                                                                                                                       |
-| Alfa           | Preview releases; may contain bugs                                                                                                                                                                |
-| Lokální soubor | Flash a firmware file you select yourself, instead of a downloaded release. The button reads **Select Local File**, and the app asks you to confirm the file name before flashing |
+Stejně jako přes Bluetooth se u **Aktualizovat bootloader** zeptá, který bootloader nainstalovat (viz níže) a co vrátit zpět: **váš vlastní soubor .uf2** nebo oficiální vydání, které se zapíše jen tehdy, když ho zvolíte, a to až po varování.
 
-## Pre-Update Checklist
+### Verze bootloaderu a aktualizace přes Bluetooth
 
-Before updating:
+Uzel nRF52 s firmwarem, který hlásí verzi svého bootloaderu, ji zobrazuje při běhu. Karta zařízení na obrazovce firmwaru pak ukáže řádek **Bootloader** s nejnovějším vydáním vedle, a to na jakémkoli připojení. Každý bootloader před verzí 2.6.0 hlásí stejnou hodnotu, takže tyto ukazují **Bootloader: starší než 2.6.0**. Uzel, který žádnou verzi nehlásí, žádný řádek nezobrazí.
 
-- [ ] Battery above 50%, recommended. The app itself refuses to start an update only when the node reports 10% or less
-- [ ] A stable connection over the method you're updating with: Bluetooth, Wi-Fi, or USB
-- [ ] Note your current settings (they may reset on major version changes)
-- [ ] Check the release notes for breaking changes
-- [ ] Update the MT_SW app itself, before or alongside firmware updates, to ensure compatibility
+Obrazovka nabídne **Aktualizovat bootloader** přes Bluetooth, když platí všechny tyto podmínky:
 
-## Post-Update
+- uzel je připojen přes Bluetooth
 
-After the firmware is written, the app verifies the update and waits for the device to come back online:
+Po klepnutí na tlačítko vyberete, **který bootloader** nainstalovat:
 
-![Restarting your radio while the app waits for it to reconnect](../../assets/screenshots/firmware_verifying.png)
+- **Nejnovější verze** (výchozí). Pokud ji zařízení už má, nic se nezapíše.
+- **Jiná verze**, včetně starších, ze seznamu vydání načteného z internetu; stažení se ověří kontrolním součtem.
+- **Vlastní soubor bootloaderu**: `.zip` přes Bluetooth, `.uf2` přes USB.
 
-Once the update succeeds:
+Poslední stažený balíček bootloaderu zůstává v aplikaci: stejný lze nainstalovat znovu bez internetu a seznam verzí z posledního stahování zůstává k dispozici. Původní firmware se stále stahuje z internetu.
 
-- The node reboots automatically
-- The Bluetooth connection re-establishes
-- Verify your settings are intact
-- Confirm the new version on the radio card at the top of the Firmware Update screen — it's also shown on the node's detail page and the Connections screen
+Na obrazovce aktualizace **Uložené bootloadery** uchovává balíčky pro až 5 modelů (jedna verze na model) pro místa bez internetu. Uložený balíček se použije automaticky. Když vyjde novější verze, **Aktualizovat** stáhne novou verzi pro uložené modely, **Nahradit** vymění model za jiný a **Smazat** uvolní místo. Vlastní soubor firmwaru přineste sami.
 
-![Firmware update success](../../assets/screenshots/firmware_success.png)
+Při ukládání vyberete **model a verzi**. Když vyjde novější, obrazovka aktualizace se zeptá, zda ji stáhnout pro všechny uložené modely, pro jeden, nebo teď ne. **Bootloader ručně** (domácí deska nRF52 nebo deska bez známého modelu) vám umožní vybrat model a verzi, stáhnout je jednou nebo uložit a nainstalovat vlastním souborem firmwaru. Název modelu se pak nekontroluje: špatná volba může zařízení trvale zablokovat.
 
-## Troubleshooting
+**nRF kabelem** (Android a počítač): u zařízení nRF52, připojeného nebo vybraného ze seznamu, obrazovka aktualizace nabídne **Aktualizovat bootloader** a **Vymazat** (jen vymazat, nebo vymazat a nainstalovat firmware). Aplikace sama restartuje zařízení do režimu aktualizace (připojeného, nebo vybraného ze seznamu portů); pokud se žádná jednotka neobjeví, dvakrát stiskněte RESET. Potom vyberte jednotku. Přes Bluetooth lze bootloader nainstalovat i na zařízení vybrané bez připojení (**Aktualizovat bootloader**).
 
-### Update Stuck
+**Vymazání nRF52 přes Bluetooth (všechny verze).** Tlačítko **Vymazat** funguje i přes Bluetooth, také na iPhone/iPad a bez internetu: aplikace pošle svůj malý program, který na nRF52840 smaže nastavení, kanály, klíče, seznam uzlů a párování, a potom nainstaluje firmware nebo nechá zařízení v režimu aktualizace. Bootloader se nemění; externí paměť se nemaže. Před každým vymazáním (i kabelem) se aplikace zeptá ještě jednou a musíte zaškrtnout políčko. Na zařízení nebylo vyzkoušeno.
 
-If the update appears frozen:
+Aktualizace: restart zařízení během zápisu na jednotku se už nehlásí jako chyba; nápověda žádá odpojit USB během aktualizace bootloaderu. Kvalita vzduchu: indexy VOC a NOx.
 
-- Give it a minute. After writing the image the app waits up to **60 seconds** for the node to come back and report its new version, so a pause at the verify step is expected.
-- If it is still stuck after that, power-cycle the node.
-- Attempt the update again.
+Až 5 oficiálních vydání firmwaru lze uložit pro terén pod ozubeným kolečkem na obrazovce aktualizace; kabelem aplikace nabídne instalaci firmwaru po bootloaderu.
 
-The message **Verification timed out. Device did not reconnect in time.** means the image was written but the node did not come back within that window. **Try again** waits for the node again without writing anything, and **Done** leaves the screen. If the node still doesn't return, power-cycle it, then reopen the Firmware Update screen and check the version on the radio card before re-running the update.
+Vymazávací soubory se ukládají spolu s bootloadery pod ozubeným kolečkem.
 
-### The update didn't finish
+Obrazovka má jedno tlačítko **Aktualizovat bootloader**; výběr modelu a verze ručně se otevře z jeho okna (přes Bluetooth ihned). **Vymazat** je zešedlé, když ho nelze použít.
 
-When an update stops, the screen reads **The update didn't finish** with what to do next. Where the only explanation is a technical error, it says the update stopped before it finished, and **Details** shows that error. **Try again** checks the node again; when a Bluetooth update left it waiting in update mode, the screen offers the recovery update instead.
+Přes Bluetooth tlačítko **Aktualizovat bootloader** restartuje zařízení do režimu aktualizace samo (všechny verze).
 
-![Firmware update error](../../assets/screenshots/firmware_error.png)
+Uložené bootloadery se otevřou z **ozubeného kolečka** v horní liště obrazovky aktualizace, u libovolného zařízení (i ESP32) nebo bez něj.
 
-### Your radio didn't go into update mode
+**Varování:** špatný, poškozený nebo starší bootloader může zařízení natrvalo zablokovat. Jiná verze nebo vlastní soubor vyžaduje volbu „Rozumím riziku“. Aplikace nedokáže ověřit, že váš vlastní soubor sedí k desce.
 
-An nRF52 radio on a bootloader older than 2.6.0 often restarts straight back into its firmware when a Bluetooth update asks it to wait in update mode. The screen says so when all of these hold: the radio took the Bluetooth update's restart request, no scan then found it in update mode, its bootloader is older than 2.6.0 or unreported, and the app has a newer bootloader for that board. Update the bootloader over USB, then try the Bluetooth update again: on Android, connect the radio to the app with a cable and tap **Upgrade bootloader** on **Firmware Updates**; from a computer, follow [Update the nRF52 bootloader](https://meshtastic.org/docs/getting-started/flashing-firmware/nrf52/update-nrf52-bootloader/), the guide **Learn more** opens. If the bootloader is already current, forget the radio in the phone's Bluetooth settings, pair it again and retry: a stale pairing can also keep it from going into update mode.
+Aplikace také po bootloaderu zeptá, co nainstalovat: **váš vlastní soubor OTA .zip** nebo původní vydání. Původní se nainstaluje jen tehdy, když ho zvolíte, a to až po varování, že jiný firmware (např. MT_SW_FIRMWARE) ztratí některé funkce. Pokud zařízení běží na firmwaru novějším než oficiální, nabízí se jen váš vlastní soubor.
 
-### Radio Won't Boot After Update
+Před zahájením odpojte kabel USB. Když je kabel připojen, nový bootloader se objeví jako jednotka pro aktualizaci, ne přes Bluetooth, a aplikace nemůže firmware odeslat.
 
-A Bluetooth update that stops partway can leave the node waiting in bootloader mode. While the app is disconnected, the **Connect** tab then shows a **Finish updating** card naming the node. Tap **Resume firmware update** and keep the node nearby so the app can re-flash it, or dismiss the card if the update can't be finished from the phone.
+Aplikace odešle nový bootloader přes Bluetooth a potom nainstaluje váš soubor nebo původní vydání, protože zápis bootloaderu ho smaže. Celá aktualizace trvá asi 10 minut. Poté řádek **Bootloader** ukáže nejnovější vydání.
 
-If the app told you the Bluetooth update could not be finished, follow the instruction it gave: connect the node over USB and save the firmware onto its update drive. A serial DFU tool such as `adafruit-nrfutil` also works from a computer. A stock nRF bootloader cannot reliably complete an interrupted over-the-air update.
+Před zápisem aplikace ověří stažení a z bootloaderu přečte název desky. Pokud balíček neprojde ověřením, nic se nezapíše. Přes Bluetooth aktualizace funguje jen na bootloaderu, který používá Legacy DFU. U jakéhokoli jiného se aktualizace zastaví bez zápisu a aplikace se pokusí vrátit uzel k jeho firmwaru. Pokud zůstane v režimu aktualizace, viz [Aktualizace uvízla](#update-stuck). Pokud bootloader uvádí jinou desku, nebo žádnou, nic se nezapíše a uzel se restartuje do svého firmwaru.
 
-On the MT_SW nRF52 Bootloader 2.6.0 and later, a dropped Bluetooth update can start over, and where the node waits depends on its power:
+Uzel, který se po zápisu bootloaderu nevrátí přes Bluetooth, lze dokončit kterýmkoli způsobem: nainstalujte firmware z jeho aktualizační jednotky přes USB, nebo ho odpojte, resetujte a na záložce **Připojení** použijte **Pokračovat v aktualizaci firmwaru**.
 
-- On battery, it waits for the Bluetooth update, so **Resume firmware update** can reach it.
-- Plugged into a computer, it shows NO FIRMWARE and comes up as its update drive, not over Bluetooth. Copy your board's firmware `.uf2` onto the drive, or use the [Web Flasher](https://flasher.meshtastic.org). Unplug it to resume over Bluetooth. The app's USB update cannot start here.
+### Co dělá bootloader nRF52
 
-Otherwise, if your node fails to boot:
+Meshtastic nRF52 Bootloader ve verzi 2.6.0 a novější dělá během běhu aktualizační jednotky následující.
 
-1. Try connecting via USB to a computer
-2. Use the web flasher in recovery/DFU mode
-3. Flash a known-good firmware version
-4. Check the MT_SW Discord for device-specific recovery steps
+- **Záloha.** `CURRENT.UF2` na jednotce je kopie nainstalovaného firmwaru. Zkopírujte ho pryč pro zálohu, nebo zpět na jednotku pro přeinstalaci.
+- **Obrazovka.** U uzlu s obrazovkou se v názvu zobrazí BOOTLOADER, ERASE, WRONG FILE nebo NO FIRMWARE a průběh kopírování ukazuje ukazatel.
+- **Hlášení chyby.** Po chybě bootloader ji zaznamená jednou a aplikace při prvním čtení jednotky během aktualizace přes USB zobrazí **Bootloader nahlásil chybu:** s hodnotami `id`, `pc` a `info`.
+- **Špatný soubor.** Soubor firmwaru, který deska nemůže přijmout, je odmítnut jako WRONG FILE.
+- **Přerušené kopírování.** Když se kabel během kopírování vytáhne, uzel nemá firmware. Znovu ho zapojte a firmware zkopírujte ještě jednou.
+- **Nečinnost.** Po 6 minutách bez aktivity aktualizace uzel s firmwarem nastartuje tento firmware. Uzel bez firmwaru čeká dál.
+- **Desky s jedním tlačítkem.** T1000-E a MeshTracker X1 nemají tlačítko reset. Při zapínání uzlu podržte tlačítko asi 3 sekundy, aby přešel do režimu aktualizace. Vysunutím jednotky z počítače odejdete bez kopírování souboru. Aktualizace USB v aplikaci žádné tlačítko nepotřebuje.
 
-### Compatibility Warnings
+### Další možnosti nahrávání
 
-On connecting, the app compares the node's firmware against two thresholds and reacts differently to each:
+Pro obnovu nebo když nejsou k dispozici OTA ani USB v aplikaci:
+- Použijte [webový flasher Meshtastic](https://flasher.meshtastic.org)
+- Nebo nástroj [Meshtastic CLI](https://meshtastic.org/docs/getting-started/flashing-firmware) na počítači
 
-| Verze firmwaru                                                                                                  | What you see                                  | What happens                                                                                                                                                                                                                                                                                         |
-| --------------------------------------------------------------------------------------------------------------- | --------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Below **2.3.15**                                                                | **Firmware update required.** | The app disconnects from the node. It does not operate against firmware this old.                                                                                                                                                                                    |
-| **2.3.15** up to, but not including, **2.5.14** | **Firmware update required**                  | The node stays connected, but the dialog blocks the rest of the app until the firmware is updated. It names the installed, minimum, and latest stable versions. **Update firmware** opens the Firmware Update screen; **Disconnect** drops the node. |
-| **2.5.14** or newer                                                             | Nothing                                       | —                                                                                                                                                                                                                                                                                                    |
+## Verzní kanály
 
-A version string the app cannot parse is ignored rather than treated as too old, so a transient read never disconnects a working node.
+| Kanál | Popis |
+|---------|-------------|
+| Stabilní | Doporučeno pro většinu uživatelů; otestovaná vydání |
+| Alfa | Předběžná vydání; mohou obsahovat chyby |
+| Místní soubor | Nahrajte firmwarový soubor, který vyberete sami, místo staženého vydání. Tlačítko říká **Vybrat místní soubor** a aplikace před nahráním požádá o potvrzení názvu souboru |
+
+## Kontrolní seznam před aktualizací
+
+Před aktualizací:
+- [ ] Baterie nad 50 %, doporučeno. Aplikace sama odmítne aktualizaci spustit, jen když uzel hlásí 10 % nebo méně
+- [ ] Stabilní připojení přes způsob, kterým aktualizujete: Bluetooth, Wi-Fi nebo USB
+- [ ] Poznamenejte si aktuální nastavení (při větších změnách verze se mohou resetovat)
+- [ ] Zkontrolujte poznámky k vydání kvůli nekompatibilním změnám
+- [ ] Aktualizujte samotnou aplikaci MT_SW, před aktualizací firmwaru nebo spolu s ní, aby byla zajištěna kompatibilita
+
+## Po aktualizaci
+
+Poté, co se firmware zapíše, aplikace aktualizaci ověří a čeká, až se zařízení vrátí online:
+
+![Restartování rádia, zatímco aplikace čeká na opětovné připojení](../../assets/screenshots/firmware_verifying.png)
+
+Jakmile aktualizace uspěje:
+- Uzel se sám restartuje
+- Připojení přes Bluetooth se obnoví
+- Ověřte, že vaše nastavení zůstala zachována
+- Potvrďte novou verzi na kartě rádia nahoře na obrazovce Aktualizace firmwaru — zobrazí se také na detailu uzlu a na obrazovce Připojení
+
+![Aktualizace firmwaru proběhla úspěšně](../../assets/screenshots/firmware_success.png)
+
+## Řešení potíží
+
+### Aktualizace uvízla
+
+Pokud aktualizace vypadá zamrzle:
+- Počkejte minutu. Po zápisu obrazu aplikace čeká až **60 sekund**, než se uzel vrátí a nahlásí novou verzi, takže pauza v kroku ověření je normální.
+- Pokud je to stále uvízlé, vypněte uzel a znovu zapněte.
+- Aktualizaci zkuste znovu.
+
+Zpráva **Ověření vypršelo. Zařízení se včas znovu nepřipojilo.** znamená, že obraz byl zapsán, ale uzel se nevrátil v tomto časovém okně. **Zkusit znovu** počká na uzel znovu, aniž by cokoli zapsala, a **Hotovo** opustí obrazovku. Pokud se uzel stále nevrátí, vypněte jej a znovu zapněte, pak znovu otevřete obrazovku Aktualizace firmwaru a před opakováním aktualizace zkontrolujte verzi na kartě rádia.
+
+### Aktualizace neskončila
+
+Když se aktualizace zastaví, obrazovka zobrazí **Aktualizace neskončila** s tím, co dělat dál. Pokud je jediným vysvětlením technická chyba, napíše, že se aktualizace zastavila dříve, než se dokončila, a **Podrobnosti** zobrazí tuto chybu. **Zkusit znovu** zkontroluje uzel znovu; pokud aktualizace přes Bluetooth nechala uzel čekat v režimu aktualizace, obrazovka místo toho nabídne obnovovací aktualizaci.
+
+![Chyba aktualizace firmwaru](../../assets/screenshots/firmware_error.png)
+
+### Rádio nepřešlo do režimu aktualizace
+
+Rádio nRF52 s bootloaderem starším než 2.6.0 se často po požadavku aktualizace přes Bluetooth na čekání v režimu aktualizace restartuje rovnou zpět do svého firmwaru. Obrazovka to uvede, když platí všechny tyto podmínky: rádio přijalo požadavek na restart od aktualizace přes Bluetooth, žádné skenování ho potom nenašlo v režimu aktualizace, jeho bootloader je starší než 2.6.0 nebo není hlášen, a aplikace má pro danou desku novější bootloader. Aktualizujte bootloader přes USB a potom zkuste aktualizaci přes Bluetooth znovu: na Androidu připojte rádio k aplikaci kabelem a na obrazovce **Aktualizace firmwaru** klepněte na **Aktualizovat bootloader**; z počítače postupujte podle [Aktualizace bootloaderu nRF52](https://meshtastic.org/docs/getting-started/flashing-firmware/nrf52/update-nrf52-bootloader/), kterého průvodce **Zjistit více** otevře. Pokud je bootloader už aktuální, v nastavení Bluetooth telefonu zapomeňte rádio, spárujte je znovu a zkuste to znovu: zastaralé párování jej také může zdržet v režimu aktualizace.
+
+### Rádio se po aktualizaci nespustí
+
+Aktualizace přes Bluetooth, která se zastaví uprostřed, může nechat uzel čekat v režimu bootloaderu. Když je aplikace odpojena, záložka **Připojení** pak zobrazí kartu **Dokončit aktualizaci** s názvem uzlu. Klepněte na **Pokračovat v aktualizaci firmwaru** a nechte uzel v dosahu, aby ho aplikace mohla znovu nahrát, nebo kartu zavřete, pokud aktualizaci z telefonu dokončit nejde.
+
+Pokud vám aplikace řekla, že aktualizaci přes Bluetooth nelze dokončit, postupujte podle jejího pokynu: připojte uzel přes USB a uložte firmware na jeho aktualizační jednotku. Sériový DFU nástroj, například `adafruit-nrfutil`, funguje také z počítače. Standardní bootloader nRF nedokáže spolehlivě dokončit přerušenou aktualizaci přes vzduch.
+
+U Meshtastic nRF52 Bootloader 2.6.0 a novějšího může přerušená aktualizace přes Bluetooth začít znovu a to, kde uzel čeká, závisí na jeho napájení:
+
+- Na baterii čeká na aktualizaci přes Bluetooth, takže **Pokračovat v aktualizaci firmwaru** ho dosáhne.
+- Připojený k počítači ukáže NO FIRMWARE a objeví se jako jeho aktualizační jednotka, ne přes Bluetooth. Zkopírujte soubor `.uf2` firmwaru pro vaši desku na jednotku, nebo použijte [webový flasher](https://flasher.meshtastic.org). Pro pokračování přes Bluetooth ho odpojte. Aktualizace přes USB v aplikaci zde nemůže začít.
+
+Jinak, pokud se uzel nespustí:
+1. Zkuste připojení přes USB k počítači
+2. Použijte webový flasher v režimu obnovy/DFU
+3. Nahrajte ověřenou funkční verzi firmwaru
+4. Zkontrolujte Discord původního projektu, kde jsou postupy obnovy pro dané zařízení
+
+### Varování o kompatibilitě
+
+Při připojení aplikace porovná firmware uzlu se dvěma prahy a na každý reaguje jinak:
+
+| Verze firmwaru | Co uvidíte | Co se stane |
+|---|---|---|
+| Nižší než **2.3.15** | **Vyžadována aktualizace firmwaru.** | Aplikace se od uzlu odpojí. S tak starým firmwarem nepracuje. |
+| od **2.3.15** do, bez včetně, **2.5.14** | **Vyžadována aktualizace firmwaru** | Uzel zůstane připojen, ale dialog blokuje zbytek aplikace, dokud se firmware neaktualizuje. Uvádí nainstalovanou, minimální a nejnovější stabilní verzi. **Aktualizovat firmware** otevře obrazovku Aktualizace firmwaru; **Odpojit** uzel odpojí. |
+| **2.5.14** nebo novější | Nic | — |
+
+Řetězec verze, který aplikace nedokáže přečíst, se ignoruje a nebere se jako příliš stará, takže přechodné čtení nikdy neodpojí funkční uzel.
 
 ## Související témata
 
-- [Connections](connections) — reconnecting after a firmware update
-- [Flashing firmware guide](https://meshtastic.org/docs/getting-started/flashing-firmware) — full firmware flashing walkthrough on meshtastic.org
-- [Supported devices](https://meshtastic.org/docs/hardware/devices) — check firmware compatibility by device
-- [FAQ](https://meshtastic.org/docs/faq/) — common questions on meshtastic.org
+- [Připojení](connections) — opětovné připojení po aktualizaci firmwaru
+- [Návod k nahrávání firmwaru](https://meshtastic.org/docs/getting-started/flashing-firmware) — kompletní postup nahrávání firmwaru na meshtastic.org
+- [Podporovaná zařízení](https://meshtastic.org/docs/hardware/devices) — ověření kompatibility firmwaru podle zařízení
+- [FAQ](https://meshtastic.org/docs/faq/) — časté otázky na meshtastic.org

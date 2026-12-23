@@ -1,9 +1,9 @@
 ---
-title: Units, Measurement & Locale
-parent: User Guide
+title: Jednotky, měření a místní nastavení
+parent: Průvodce uživatele
 nav_order: 16
 last_updated: 2026-10-21
-description: How the app formats temperature, distance, speed, and other measurements based on your device locale.
+description: Jak aplikace formátuje teplotu, vzdálenost, rychlost a další veličiny podle místního nastavení vašeho zařízení.
 aliases:
   - measurement
   - units
@@ -12,155 +12,155 @@ aliases:
   - imperial
 ---
 
-# Units, Measurement & Locale
+# Jednotky, měření a místní nastavení
 
-The MT_SW app automatically displays temperatures, distances, speeds, and times in the units your device is configured to use. If your device's settings can't express the units you want, an in-app **Units** setting overrides them.
+Aplikace MT_SW automaticky zobrazuje teploty, vzdálenosti, rychlosti a časy v jednotkách, které má vaše zařízení nastavené. Pokud nastavení vašeho zařízení nedokáže vyjádřit jednotky, které chcete, přepíše je nastavení **Jednotky** v aplikaci.
 
-## How It Works
+## Jak to funguje
 
-MT_SW nodes always transmit data in **metric units** (meters, °C, m/s, hPa, etc.). When the app receives this data, it converts and displays values in whatever unit system your device's locale specifies.
+Uzly mesh vždy přenášejí data v **metrických jednotkách** (metry, °C, m/s, hPa atd.). Když aplikace data přijme, převede je a zobrazí v jednotkovém systému, který určuje místní nastavení vašeho zařízení.
 
-On Android, your measurement preferences are determined by your system **Language & Region** settings. On Desktop (JVM), the app uses the JVM's default `Locale`.
+Na Androidu jsou předvolby měření určeny nastavením systému **Jazyk a oblast**. Na počítači (JVM) aplikace používá výchozí `Locale` JVM.
 
-Units follow your device's **region**, not the display language. Plain languages — like **English** in the app's own Language setting or Android's per-app language — keep the region your device is set to. A choice that names a region of its own, like **English (Canada)**, overrides it and brings that region's units with it. On Android 16+, the system-wide **Measurement system** preference overrides the region for distance, speed, and the other measurements — but not for temperature, which keeps following the region.
+Jednotky se řídí **oblastí** vašeho zařízení, ne jazykem zobrazení. Prosté jazyky — například **English** v nastavení jazyka aplikace nebo v jazyce pro aplikaci v Androidu — ponechávají oblast, kterou máte v zařízení. Volba, která má vlastní oblast, například **English (Canada)**, ji přepíše a přinese s sebou jednotky té oblasti. Na Androidu 16+ systémová předvolba **Systém měření** přepíše oblast u vzdálenosti, rychlosti a dalších veličin — ale ne u teploty, ta se dál řídí oblastí.
 
-> 💡 **Tip:** By default there is nothing to configure — change your system measurement preferences and every screen in MT_SW updates automatically. If your device offers no working region or measurement setting (some manufacturer builds don't), set **Settings → Units** in the app instead.
+> 💡 **Tip:** Ve výchozím stavu není co nastavovat — změníte-li systémové předvolby měření, každá obrazovka v MT_SW se aktualizuje automaticky. Pokud vaše zařízení nenabízí funkční nastavení oblasti nebo měření (některé verze od výrobců ho nemají), nastavte **Nastavení → Jednotky** v aplikaci.
 
-## The node's own screen is separate
+## Obrazovka uzlu je oddělená
 
-**Settings → Device configuration → Display → Display Units** configures the screen on the node, not the app. The **12 Hour Clock** setting does too, and both apply to the node's display only. Temperature on that screen has its own setting, **Display Fahrenheit**, on the node's Telemetry module. See the [Telemetry module reference](https://meshtastic.org/docs/configuration/module/telemetry#display-fahrenheit) on meshtastic.org.
+**Nastavení → Konfigurace zařízení → Displej → Jednotky displeje** nastavuje obrazovku na uzlu, ne aplikaci. Nastavení **12hodinový formát** také, a obě platí jen pro displej uzlu. Teplota na této obrazovce má vlastní nastavení **Zobrazit ve Fahrenheitech** v modulu Telemetrie uzlu. Viz [referenční příručka modulu Telemetrie](https://meshtastic.org/docs/configuration/module/telemetry#display-fahrenheit) na meshtastic.org.
 
-If your node list shows miles while the node's screen shows kilometers, this is why: the two are set in different places. Changing the node's setting never alters what the app displays. See the [Display Config](https://meshtastic.org/docs/configuration/radio/display) guide on meshtastic.org for the device-side options.
+Pokud váš seznam uzlů ukazuje míle, zatímco obrazovka uzlu ukazuje kilometry, je to proto: obě hodnoty se nastavují na různých místech. Změna nastavení uzlu nikdy nemění to, co aplikace zobrazuje. Možnosti na straně zařízení najdete v příručce [Konfigurace displeje](https://meshtastic.org/docs/configuration/radio/display) na meshtastic.org.
 
 ## Teplota
 
-Temperature values from environment sensors are transmitted as **°C** and displayed based on your device's temperature unit preference.
+Hodnoty teploty z environmentálních senzorů se přenášejí jako **°C** a zobrazují se podle předvolby jednotky teploty vašeho zařízení.
 
-![Environment metrics with temperature](../../assets/screenshots/nodes_environment_metrics.png)
+![Metriky prostředí s teplotou](../../assets/screenshots/nodes_environment_metrics.png)
 
-| Your Setting | You See |
-| ------------ | ------- |
-| Celsius      | 22°C    |
-| Fahrenheit   | 72°F    |
+| Vaše nastavení | Uvidíte |
+|---|---|
+| Celsius | 22°C |
+| Fahrenheit | 72°F |
 
-This affects all temperature displays throughout the app: node environment telemetry, soil temperature, dew point, and telemetry chart axes.
+Ovlivňuje to všechna zobrazení teploty v aplikaci: telemetrii prostředí uzlu, teplotu půdy, rosný bod a osy grafů telemetrie.
 
-Temperature follows your locale's **temperature preference**, independent of the distance system. Locales that mix systems work correctly — a UK phone shows miles for distance but **°C** for temperature. On Android 14+, the **Temperature** regional preference (Settings → System → Languages → Regional preferences) overrides the locale default.
+Teplota se řídí předvolbou **teploty** vašeho místního nastavení nezávisle na soustavě vzdáleností. Místní nastavení, která kombinují soustavy, fungují správně — telefon ve Spojeném království ukazuje míle pro vzdálenost, ale **°C** pro teplotu. Na Androidu 14+ předvolba **Teplota** (Nastavení → Systém → Jazyky → Regionální předvolby) přepíše výchozí nastavení místa.
 
-## Distance & Altitude
+## Vzdálenost a nadmořská výška
 
-Distances between nodes and GPS altitudes are transmitted as **meters** and automatically scaled and converted.
+Vzdálenosti mezi uzly a výšky GPS se přenášejí jako **metry** a automaticky se přepočítávají a převádějí.
 
-![Distance info display](../../assets/screenshots/nodes_distance_info.png)
+![Zobrazení informací o vzdálenosti](../../assets/screenshots/nodes_distance_info.png)
 
-| Your Setting                     | Small Distance | Large Distance         | Nadm. výška |
-| -------------------------------- | -------------- | ---------------------- | --------------------------- |
-| Metrický                         | 350 m          | 2.5 km | 1,200 m                     |
-| Imperial (US) | 1,148 ft       | 1.6 mi | 3,937 ft                    |
+| Vaše nastavení | Malá vzdálenost | Velká vzdálenost | Nadmořská výška |
+|---|---|---|---|
+| Metrické | 350 m | 2,5 km | 1 200 m |
+| Imperiální (USA) | 1 148 ft | 1,6 mi | 3 937 ft |
 
-The app uses natural scaling — short distances stay in meters or feet, while longer distances switch to kilometers or miles automatically.
+Aplikace používá přirozené škálování — krátké vzdálenosti zůstávají v metrech nebo stopách, delší se automaticky přepnou na kilometry nebo míle.
 
-### Where these appear
+### Kde se zobrazují
 
-- **Node list** — distance and bearing to each node
-- **Node detail** — altitude, distance from your position
-- **Map** — waypoint distances, traceroute hop distances
-- **Compass** — distance to selected node
+- **Seznam uzlů** — vzdálenost a směr ke každému uzlu
+- **Detail uzlu** — nadmořská výška, vzdálenost od vaší polohy
+- **Mapa** — vzdálenosti k bodům zájmu, vzdálenosti jednotlivých skoků trasování
+- **Kompas** — vzdálenost k vybranému uzlu
 
 ## Rychlost
 
-GPS ground speed is displayed in your locale's preferred speed unit.
+Pozemní rychlost z GPS se zobrazuje v jednotce rychlosti, kterou preferuje vaše místní nastavení.
 
-| Your Setting                     | You See |
-| -------------------------------- | ------- |
-| Metrický                         | 12 km/h |
-| Imperial (US) | 7 mph   |
+| Vaše nastavení | Uvidíte |
+|---|---|
+| Metrické | 12 km/h |
+| Imperiální (USA) | 7 mph |
 
 ## Vítr
 
-Wind speed, gust and lull are transmitted by the sensor as **m/s** and converted for display — the app shows the unit weather forecasts use in your region, not the raw sensor unit.
+Rychlost větru, nárazy a utišení senzor přenáší v **m/s** a aplikace je převádí pro zobrazení — ukazuje jednotku, kterou v dané oblasti používají předpovědi počasí, ne surovou jednotku senzoru.
 
-| Your Setting                     | You See                   |
-| -------------------------------- | ------------------------- |
-| Metrický                         | 18.0 km/h |
-| Imperial (US) | 11.2 mph  |
+| Vaše nastavení | Uvidíte |
+|---|---|
+| Metrické | 18,0 km/h |
+| Imperiální (USA) | 11,2 mph |
 
-All three read in the same unit wherever they appear: the Node Detail environment section, the Environment Telemetry log, and the charts.
+Všechny tři se zobrazují ve stejné jednotce všude: v sekci prostředí na detailu uzlu, v záznamu telemetrie prostředí a v grafech.
 
 ## Hmotnost
 
-Readings from a connected scale are transmitted in **kg** and converted for display.
+Údaje z připojené váhy se přenášejí v **kg** a pro zobrazení se převádějí.
 
-| Your Setting                     | You See                 |
-| -------------------------------- | ----------------------- |
-| Metrický                         | 1.50 kg |
-| Imperial (US) | 3.31 lb |
+| Vaše nastavení | Uvidíte |
+|---|---|
+| Metrické | 1,50 kg |
+| Imperiální (USA) | 3,31 lb |
 
-## Rainfall
+## Srážky
 
-Rainfall measurements (1-hour and 24-hour totals) are transmitted as **mm** and converted for display.
+Měření srážek (součty za 1 hodinu a 24 hodin) se přenášejí v **mm** a pro zobrazení se převádějí.
 
-| Your Setting                     | You See                 |
-| -------------------------------- | ----------------------- |
-| Metrický                         | 12.0 mm |
-| Imperial (US) | 0.47 in |
+| Vaše nastavení | Uvidíte |
+|---|---|
+| Metrické | 12,0 mm |
+| Imperiální (USA) | 0,47 in |
 
-## Units That Never Change
+## Jednotky, které se nikdy nemění
 
-Some units are international standards and are displayed the same way regardless of your locale:
+Některé jednotky jsou mezinárodní standardy a zobrazují se stejně bez ohledu na místní nastavení:
 
-| Measurement                      | Unit                                                                                | Why                                                                                           |
-| -------------------------------- | ----------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
-| Barometrický tlak                | hPa                                                                                 | International meteorological standard                                                         |
-| Heading / bearing                | ° (degrees)                                                      | Universal navigation convention                                                               |
-| Radiace                          | µR/h                                                                                | Standard dosimetry unit                                                                       |
-| GPS coordinates                  | decimal degrees                                                                     | Universal geographic standard                                                                 |
-| Humidity, battery, soil moisture | %                                                                                   | Universal                                                                                     |
-| Data sizes and transfer rates    | B, kB, MB, GB (decimal: 1 MB is 1,000,000 bytes) | Matches the storage figures Android shows; the number itself follows your locale's formatting |
+| Veličina | Jednotka | Proč |
+|---|---|---|
+| Tlak vzduchu | hPa | Mezinárodní meteorologický standard |
+| Směr / azimut | ° (stupně) | Univerzální navigační konvence |
+| Záření | µR/h | Standardní jednotka dozimetrie |
+| Souřadnice GPS | desetinné stupně | Univerzální zeměpisný standard |
+| Vlhkost, baterie, vlhkost půdy | % | Univerzální |
+| Velikosti dat a přenosové rychlosti | B, kB, MB, GB (desítkově: 1 MB je 1 000 000 bajtů) | Odpovídá údajům o úložišti, které zobrazuje Android; samotné číslo se formátuje podle místního nastavení |
 
-## Date & Time
+## Datum a čas
 
-All timestamps throughout the app — last heard, message times, telemetry logs, chart axes — follow your device's date and time preferences.
+Všechny časové údaje v aplikaci — naposledy slyšeno, časy zpráv, záznamy telemetrie, osy grafů — se řídí předvolbami data a času vašeho zařízení.
 
-| Nastavení        | What It Controls | Example                                          |
-| ---------------- | ---------------- | ------------------------------------------------ |
-| **24-Hour Time** | Clock format     | 14:30 vs 2:30 PM |
-| **Date Format**  | Date ordering    | 09/05/2026 vs 05/09/2026                         |
+| Nastavení | Co řídí | Příklad |
+|---|---|---|
+| **24hodinový čas** | Formát času | 14:30 nebo 2:30 PM |
+| **Formát data** | Pořadí dne a měsíce | 09.05.2026 nebo 05.09.2026 |
 
-The app also uses **relative time** where it makes sense — for example, "5 min ago" or "2 hours ago" in the node list — which is automatically localized into your device language.
+Aplikace tam, kde to dává smysl, používá také **relativní čas** — například „před 5 min“ nebo „před 2 hodinami“ v seznamu uzlů — a ten se automaticky přeloží do jazyka vašeho zařízení.
 
-## Changing Your Measurement System
+## Změna soustavy měření
 
-By default the app follows your device, and your measurement system (metric vs imperial) is tied to your region setting:
+Ve výchozím stavu aplikace sleduje vaše zařízení a soustava měření (metrická nebo imperiální) je navázaná na nastavení oblasti:
 
-1. Open **Android Settings → System → Language & Region**
-2. Change your **Region**
-3. Return to MT_SW — values update immediately
+1. Otevřete **Nastavení Androidu → Systém → Jazyk a oblast**
+2. Změňte **Oblast**
+3. Vraťte se do MT_SW — hodnoty se ihned aktualizují
 
-On Android 16+, the system-wide **Measurement system** preference overrides the region for distance, speed, and the other measurements — but not for temperature. Temperature is resolved separately, and on Android 14+ you override it on its own under **Regional preferences → Temperature**.
+Na Androidu 16+ systémová předvolba **Systém měření** přepíše oblast u vzdálenosti, rychlosti a dalších veličin — ale ne u teploty. Teplota se řeší zvlášť a na Androidu 14+ ji přepíšete samostatně v **Regionální předvolby → Teplota**.
 
-Not every English region is fully metric. **English (United Kingdom)** uses miles and feet for distance, so the node list shows miles and altitude in feet. For metric distances, set the app's **Units** setting to Metric (see [Overriding the Units in the App](#overriding-the-units-in-the-app)), or choose a fully metric region such as English (Canada), English (Ireland), or English (New Zealand).
+Ne každá anglická oblast je zcela metrická. **English (United Kingdom)** používá pro vzdálenosti míle a stopy, takže seznam uzlů ukazuje míle a nadmořskou výšku ve stopách. Pro metrické vzdálenosti nastavte v aplikaci **Jednotky** na Metrické (viz [Přepsání jednotek v aplikaci](#overriding-the-units-in-the-app)), nebo zvolte plně metrickou oblast, například English (Canada), English (Ireland) nebo English (New Zealand).
 
-Some phones do not offer the **Regional preferences** menu at all and list only English (United States). On those devices, use the app's **Units** setting (see [Overriding the Units in the App](#overriding-the-units-in-the-app)).
+Některé telefony nenabízejí nabídku **Regionální předvolby** vůbec a uvádějí jen English (United States). Na těchto zařízeních použijte nastavení **Jednotky** v aplikaci (viz [Přepsání jednotek v aplikaci](#overriding-the-units-in-the-app)).
 
-### Overriding the units in the app
+### Přepsání jednotek v aplikaci
 
-Not every device can express every preference — some manufacturer builds ship no regional preferences at all, some
-offer only one English variant, and UK regions are imperial for distance even if you'd rather read altitude in
-meters. For those cases the app has its own switch:
+Ne každé zařízení dokáže vyjádřit každou předvolbu — některé verze od výrobců žádné regionální předvolby nemají, některé nabízejí jen jednu
+anglickou variantu a oblasti Spojeného království jsou pro vzdálenosti imperiální, i když byste raději četli nadmořskou výšku
+v metrech. Pro tyto případy má aplikace vlastní přepínač:
 
-1. In MT_SW, open **Settings → Units**
-2. Choose **System default**, **Metric**, or **Imperial**
-3. Every screen updates immediately — no restart needed
+1. V MT_SW otevřete **Nastavení → Jednotky**
+2. Zvolte **Výchozí systému**, **Metrické**, nebo **Imperiální**
+3. Každá obrazovka se ihned aktualizuje — restart není potřeba
 
-**System default** follows your phone's or computer's region and measurement settings. Forcing **Metric** or **Imperial** applies to
-everything, temperature included (metric → °C, imperial → °F), even where the system's own regional preferences say
-otherwise. The setting exists on Android and Desktop alike.
+**Výchozí systému** sleduje oblast a nastavení měření vašeho telefonu nebo počítače. Vynucené **Metrické** nebo **Imperiální** platí pro
+všechno včetně teploty (metrické → °C, imperiální → °F), i tam, kde systémové regionální předvolby říkají jinak.
+Nastavení existuje na Androidu i na počítači.
 
-## Related Topics
+## Související témata
 
-- [Node Metrics](node-metrics) — where temperature, distance, and sensor values are displayed
-- [Telemetry & Sensors](telemetry-and-sensors) — the sensors that produce these measurements
-- [Measurement & Formatting](../developer/measurement) — developer reference for the formatting utilities
-- [Settings — Radio & User](settings-radio-user) — the Display config that sets units on the node's own screen
-- [Display Config](https://meshtastic.org/docs/configuration/radio/display) — units, clock, and compass settings for the node's own screen, on meshtastic.org
+- [Metriky uzlu](node-metrics) — kde se zobrazují teplota, vzdálenost a hodnoty senzorů
+- [Telemetrie a senzory](telemetry-and-sensors) — senzory, které tato měření vytvářejí
+- [Měření a formátování](../developer/measurement) — referenční dokumentace pro vývojáře k formátovacím nástrojům
+- [Nastavení — Rádio a uživatel](settings-radio-user) — nastavení Displeje, které určuje jednotky na obrazovce uzlu
+- [Konfigurace displeje](https://meshtastic.org/docs/configuration/radio/display) — jednotky, hodiny a nastavení kompasu pro obrazovku uzlu, na meshtastic.org

@@ -1,9 +1,9 @@
 ---
 title: Funkce aplikace
-parent: Uživatelská příručka
+parent: Průvodce uživatele
 nav_order: 19
 last_updated: 2026-10-21
-description: Expose mesh capabilities to the Android system and on-device AI assistants such as Gemini, so they can run mesh workflows without opening the app.
+description: Zpřístupněte funkce meshe systému Android a asistentům s umělou inteligencí na zařízení, jako je Gemini, aby mohli spouštět postupy meshe bez otevření aplikace.
 aliases:
   - app-functions
   - system-ai
@@ -13,50 +13,50 @@ aliases:
 
 # Funkce aplikace
 
-App Functions expose MT_SW capabilities to the Android system and to on-device AI assistants (such as Gemini) through the Android App Functions API. With them enabled, an assistant can discover and trigger mesh workflows for you — for example sending a message or checking your mesh status — without you opening the app. App Functions are available on **Google-flavor Android builds only**.
+Funkce aplikace zpřístupňují možnosti MT_SW systému Android a asistentům s umělou inteligencí na zařízení (například Gemini) přes API funkcí aplikace v Androidu. Když jsou zapnuté, asistent může za vás najít a spustit postupy meshe — například odeslat zprávu nebo zkontrolovat stav meshe — aniž byste aplikaci museli otevřít. Funkce aplikace jsou dostupné **jen ve verzích pro Android s Google**.
 
-> ℹ️ **Note:** This is separate from the in-app **Chirpy** assistant. App Functions let the _system_ AI assistant act on your mesh; Chirpy is a conversational assistant inside the MT_SW app itself.
+> ℹ️ **Poznámka:** Toto je odlišné od vestavěného asistenta **Chirpy** v aplikaci. Funkce aplikace umožňují *systémovému* AI asistentovi jednat s vaším meshem; Chirpy je konverzační asistent uvnitř samotné aplikace MT_SW.
 
-## Enabling App Functions
+## Zapnutí funkcí aplikace
 
-Control App Functions from **Settings → System AI**. The screen has:
+Funkce aplikace ovládáte v **Nastavení → Systémová AI**. Obrazovka obsahuje:
 
-- A **master toggle** labeled **"Allow AI access"**, with the subtitle _"Let system AI assistants (e.g. Gemini) discover and use mesh functions"_. When off, no functions are exposed to the system.
-- An **individual toggle for each function**, so you can expose only the capabilities you want.
+- **Hlavní přepínač** s popiskem **„Povolit přístup AI“**, s podnadpisem *„Nechte systémové AI asistenty (např. Gemini) najít a používat funkce meshe“*. Když je vypnutý, systému se nezpřístupní žádná funkce.
+- **Samostatný přepínač pro každou funkci**, takže můžete zpřístupnit jen ty možnosti, které chcete.
 
-> ⚠️ **Important:** App Functions ship switched on. On a Google-flavor build the master toggle and every individual function, **Send message** included, start enabled — so an assistant can read your mesh data and send messages to your mesh until you turn **Allow AI access** off.
+> ⚠️ **Důležité:** Funkce aplikace jsou při instalaci zapnuté. Ve verzi pro Android s Google jsou hlavní přepínač i každá jednotlivá funkce, včetně **Odeslat zprávu**, zapnuté od začátku — asistent tedy může číst data vašeho meshe a posílat zprávy do meshe, dokud nevypnete **Povolit přístup AI**.
 
-The functions are grouped into a **Write functions** section (functions that change something or send data to your mesh) and a **Read functions** section (functions that only return information).
+Funkce jsou rozdělené do sekce **Funkce zápisu** (funkce, které něco mění nebo posílají data do vašeho meshe) a sekce **Funkce čtení** (funkce, které jen vracejí informace).
 
-![App Functions screen with master and per-function toggles](../../assets/screenshots/app-functions_settings.png)
+![Obrazovka Funkce aplikace s hlavním a jednotlivými přepínači](../../assets/screenshots/app-functions_settings.png)
 
-The screenshot has **Send message** and **Get recent messages** switched off to illustrate per-function control; a fresh install shows every switch on.
+Snímek má vypnuté přepínače **Odeslat zprávu** a **Získat nedávné zprávy**, aby ukázal ovládání jednotlivých funkcí; čerstvá instalace ukazuje všechny přepínače zapnuté.
 
-### Write Functions
+### Funkce zápisu
 
-| Function         | What it does                                                                                                                                                                                                                                |
-| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Send message** | Sends a text message to a contact (direct message) or to a channel. It refuses text over 228 bytes, and sends at most five messages a minute, so keep assistant-composed messages short. |
+| Funkce | Co dělá |
+|----------|--------------|
+| **Odeslat zprávu** | Odešle textovou zprávu kontaktu (přímou zprávu) nebo do kanálu. Odmítne text delší než 228 bajtů a odešle nejvýše pět zpráv za minutu, takže zprávy, které skládá asistent, udržujte krátké. |
 
-### Read Functions
+### Funkce čtení
 
-| Function                | What it returns                                                                    |
-| ----------------------- | ---------------------------------------------------------------------------------- |
-| **Get mesh status**     | Whether you're connected to a node, and how many nodes are online. |
-| **Get node list**       | The list of nodes on your mesh.                                    |
-| **Get channel info**    | Information about your channels.                                   |
-| **Get device status**   | Status of your connected node.                                     |
-| **Get node details**    | Detailed information about a specific node.                        |
-| **Get mesh metrics**    | Telemetry and metrics from your mesh.                              |
-| **Get recent messages** | Recent messages from your conversations.                           |
-| **Get unread summary**  | A summary of unread messages.                                      |
+| Funkce | Co vrací |
+|----------|-----------------|
+| **Získat stav meshe** | Zda jste připojeni k uzlu a kolik uzlů je online. |
+| **Získat seznam uzlů** | Seznam uzlů ve vašem meshi. |
+| **Získat informace o kanálech** | Informace o vašich kanálech. |
+| **Získat stav zařízení** | Stav připojeného uzlu. |
+| **Získat podrobnosti uzlu** | Podrobné informace o konkrétním uzlu. |
+| **Získat metriky meshe** | Telemetrie a metriky z vašeho meshe. |
+| **Získat nedávné zprávy** | Nedávné zprávy z vašich konverzací. |
+| **Získat souhrn nepřečtených** | Souhrn nepřečtených zpráv. |
 
-## Privacy
+## Soukromí
 
-> 🔒 **Privacy:** The **Send message** function lets an assistant send messages to your mesh on your behalf, and the read functions expose node, message, and metric data to it. Because all of them start enabled, the choice you make here is what to turn off rather than what to turn on. Each function has its own toggle, and **Allow AI access** turns all of them off at once.
+> 🔒 **Soukromí:** Funkce **Odeslat zprávu** umožňuje asistentovi posílat zprávy do vašeho meshe jménem vaším a funkce čtení mu zpřístupňují data o uzlech, zprávách a metrikách. Protože všechny jsou zapnuté od začátku, volba, kterou zde děláte, je to, co vypnout, ne to, co zapnout. Každá funkce má vlastní přepínač a **Povolit přístup AI** vypne všechny najednou.
 
 ## Související témata
 
-- [Messages & Channels](messages-and-channels) — sending messages directly in the app
-- [Nodes](nodes) — the node list the read functions draw from
-- [Node Metrics](node-metrics) — the telemetry behind Get mesh metrics
+- [Zprávy a kanály](messages-and-channels) — odesílání zpráv přímo v aplikaci
+- [Uzly](nodes) — seznam uzlů, ze kterého čerpají funkce čtení
+- [Metriky uzlu](node-metrics) — telemetrie, na které stojí Získat metriky meshe

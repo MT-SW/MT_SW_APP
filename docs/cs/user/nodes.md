@@ -1,9 +1,9 @@
 ---
 title: Uzly
-parent: Uživatelská příručka
+parent: Průvodce uživatele
 nav_order: 4
 last_updated: 2026-12-22
-description: Procházet, filtrovat a třídit uzly sítě – zobrazit podrobnosti, kvalitu signálu, role a rychlé akce.
+description: Procházejte, filtrujte a řaďte uzly mesh — zobrazte podrobnosti, kvalitu signálu, role a rychlé akce.
 aliases:
   - node-list
   - mesh-nodes
@@ -15,279 +15,322 @@ aliases:
 
 # Uzly
 
-The Nodes screen lists every node visible on your mesh.
+Obrazovka Uzly zobrazuje každý uzel viditelný ve vaší mesh síti.
 
-## Node list
+## Seznam uzlů
 
-The node list shows every node your node has heard, including:
+Seznam uzlů zobrazuje každý uzel, o kterém váš uzel něco zjistil, včetně:
+- **Název uzlu** — dlouhý název uzlu nebo zobrazovaný název, který jste mu dali (viz [Zobrazované názvy](#display-names))
+- **Krátký název** — 4znakový identifikátor
+- **Kvalita signálu** — SNR, RSSI a slovní hodnocení, zobrazené jen u uzlů, které váš uzel slyšel přímo. V rozložení Úplné se u uzlu, do kterého se dostanete přes převaděč, místo toho ukazuje počet skoků; uzel slyšený jen přes MQTT neukazuje nic z toho
+- **Naposledy slyšen** — čas od poslední komunikace
+- **Vzdálenost** — odhadovaná vzdálenost (pokud se sdílí poloha)
+- **Nadmořská výška** — výška z poslední polohy uzlu, zobrazuje se jen tehdy, když ji poloha obsahuje
+- **Baterie** — úroveň baterie vzdáleného uzlu (pokud je telemetrie zapnutá)
 
-- **Node name** — the node's long name, or the display name you gave it (see [Display names](#display-names))
-- **Short name** — 4-character identifier
-- **Signal quality** — SNR, RSSI, and a quality word, shown only for nodes your node heard directly. In the Complete layout a node reached through a relay shows its hop count here instead; a node heard only over MQTT shows neither
-- **Last heard** — time since last communication
-- **Distance** — estimated distance (if positions are shared)
-- **Elevation** — altitude from the node's last position, shown only when that position carries one
-- **Battery** — remote node battery level (if telemetry is enabled)
+### Co seznam zobrazuje
 
-### Choosing what the list shows
+Seznam má dvě hustoty, nastavují se v **Nastavení → Rozložení uzlů**. **Úplné** zobrazí každé pole, které uzel nahlásil, a skryje ta, která nenahlásil. **Kompaktní** se vejde na obrazovku s více uzly a pole si vyberete sami — **Napájení**, **Čas posledního slyšení**, **Relativní čas posledního slyšení**, **Vzdálenost a směr**, **Skoky pryč**, **Signál (jen přímé)**, **Kanál** a **Zařízení a role**. Přepínač **Metriky prostředí** platí pro obě hustoty. Náhled nad přepínači ukazuje výsledek dřív, než z obrazovky odejdete.
 
-The list has two densities, set at **Settings → Node Layout**. **Complete** shows every field a node has reported and hides the ones it hasn't. **Compact** fits more nodes on screen and lets you pick the fields yourself — **Power**, **Last Heard Time**, **Relative Last Heard Time**, **Distance and Bearing**, **Hops Away**, **Signal (Direct Only)**, **Channel**, and **Device & Role**. The **Environment Metrics** toggle applies to both densities. A preview above the toggles shows the effect before you leave the screen.
+### Doplňková data pod uzlem
 
-### Node Status indicators
+Dodatečný řádek pod každým uzlem má tři části, zapínají se v **Nastavení → Rozložení uzlů**:
 
-| Indikátor                                             | Význam                                                                              |
-| ----------------------------------------------------- | ----------------------------------------------------------------------------------- |
-| Zelený - čas posledního příjmu                        | Uzel byl slyšet během posledních 2 hodin                                            |
-| Běžný - čas posledního příjmu                         | Uzel nebyl slyšet déle než 2 hodiny                                                 |
-| Orange last-heard time with a crossed-out signal icon | Not heard since your node's LoRa settings changed, so it can't be reached from here |
-| Struck-through name                                   | Node you have ignored                                                               |
-| ⭐ Oblíbený                                            | Uzel jste označili jako oblíbený.                                   |
+- **Metriky prostředí** — napětí a proud ze senzoru (z paketu telemetrie prostředí nebo napájení; napětí vedle procenta baterie se neopakuje) nahoře a pod nimi všechny meteorologické senzory (teplota, vlhkost, tlak, vítr, déšť, světlo, UV a další). Zabere tolik řádků, kolik je potřeba.
+- **Další statistiky → Éter** — s krátkými popisky (bez nich, když je zapnuto „Jen ikony“). Uzel s počtem skoků je zobrazuje jen jako ikony, vpravo na řádku „Skoky“, bez extra řádku: využití kanálu a čas vysílání (u uzlů jiných než váš, protože ten ukazuje výš) a šumová hladina (s korekcí LNA, pokud je nastavena).
+- **Další statistiky → Pakety** — samostatný řádek na pravém okraji: TX, RX, B (chybné), D (duplicitní) a Przek. (přeposláno).
+- **Další statistiky → Hardware** — samostatný řádek na pravém okraji: CPU, využitá paměť (RAM), flash a PSRAM a síla Wi-Fi signálu uzlu.
 
-There is no separate "away" tier, but the orange unreachable state takes precedence over the
-green one: a node can be online and still be unreachable on your current settings. Nodes known
-only over MQTT are never shown as unreachable. The orange state needs your node on firmware 2.8.1
-or newer, the first release that reports which nodes it has heard on its current LoRa settings.
+Všechny tři možnosti statistik jsou ve výchozím nastavení zapnuté. Zobrazují se jen nejnovější data z paketů uzlu, bez historie a bez živých měření; pokud poslední paket hodnotu neobsahoval, vezme se z dřívějšího. Pole, která uzel neposílá, se skryjí.
 
-### Role uzlu
+Zobrazení: **Stránky** (vždy jedna stránka; stránky se mění samy a přejetí prstem doleva nebo doprava je změní ručně a na chvíli pozastaví automatickou změnu) nebo **Vše najednou**. Přepínač **Jen ikony (bez popisků)** funguje nezávisle na rozložení; tlačítko (i) vedle něj vysvětluje ikony. Náhled v nastavení odráží všechny přepínače najednou.
 
-Uzlům lze nastavit různé role, které ovlivňují jejich chování v mesh síti:
+### Indikátory stavu uzlu
 
-| Role              | Popis                                                                                                                                                         |
-| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Client            | Standardní uzel pro koncové uživatele                                                                                                                         |
-| Client Base       | Provoz z oblíbených uzlů považuje za prioritu Router Late; veškerý ostatní provoz za Client                                                                   |
-| Client Mute       | Přijímá, ale nepřeposílá                                                                                                                                      |
-| Client Hidden     | Stejně jako Client Mute, navíc skryje uzel ze seznamu uzlů                                                                                                    |
-| Router            | Upřednostňuje přeposílání zpráv a zůstává vzhůru, aby je mohl přeposílat                                                                                      |
-| Router Late       | Infrastrukturní uzel, který jednou přepošle paket, ale až po všech ostatních režimech (poskytuje doplňkové pokrytí)                        |
-| ~~Router Client~~ | ⚠️ **Zastaralé** (odstraněno ve firmwaru 2.3.15) – již nelze vybrat; použijte místo něj Router nebo Client |
-| ~~Repeater~~      | ⚠️ **Zastaralé** (odstraněno ve firmwaru 2.7.11) – již nelze vybrat; použijte místo něj Router             |
-| Tracker           | Optimalizováno pro pravidelné odesílání polohy                                                                                                                |
-| Senzor            | Optimalizováno pro hlášení telemetrie                                                                                                                         |
-| TAK               | Spolupracuje se systémy TAK (odesílá/přijímá CoT)                                                                                          |
-| TAK Tracker       | Pouze odesílání polohy TAK                                                                                                                                    |
-| Lost and Found    | Sends its position to the default channel as a text message at regular intervals, to help recover a lost node                                                 |
+| Indikátor | Význam |
+|-------|---------|
+| Zelený čas posledního slyšení | Uzel byl slyšen během posledních 2 hodin |
+| Obyčejný čas posledního slyšení | Uzel nebyl slyšen déle než 2 hodiny |
+| Oranžový čas posledního slyšení s přeškrtnutou ikonou signálu | Uzel nebyl slyšen od změny LoRa nastavení vašeho uzlu, takže odsud není dosažitelný |
+| Přeškrtnutý název | Uzel, který jste ignorovali |
+| ⭐ Oblíbený | Uzel, který jste označili jako oblíbený. |
 
-### Choosing a role
+Samostatná úroveň „pryč“ neexistuje, ale oranžový stav nedosažitelnosti má přednost před zeleným:
+uzel může být online a přitom být s vaším aktuálním nastavením nedosažitelný. Uzly známé jen přes MQTT
+se nikdy nezobrazují jako nedosažitelné. Oranžový stav vyžaduje, aby váš uzel běžel na firmwaru 2.8.1
+nebo novějším, první verzi, která hlásí, které uzly slyšela na svém aktuálním LoRa nastavení.
 
-Většina uživatelů by měla ponechat výchozí roli **Client**. Zvažte jinou roli, pokud:
+### Barvy baterie v seznamu
 
-- \*\*Router \*\*— Máte uzel na pevném, vyvýšeném místě se spolehlivým napájením (střecha, vrchol kopce). Routery zůstávají nepřetržitě aktivní, aby přeposílaly zprávy ostatních, a jsou klíčové pro rozšiřování pokrytí mesh sítě. Don't use Router on battery-powered handheld nodes.
-- **Router Late** — Infrastrukturní uzel, který vždy jednou přepošle paket, ale až poté, co dostaly prostor všechny ostatní směrovací režimy. Poskytuje doplňkové pokrytí místním skupinám uzlů, aniž by konkuroval hlavním routerům.
-- **Client Base** — Zachází s provozem z/na vaše oblíbené uzly s prioritou Router Late (zajišťuje těmto zprávám dodatečné přeposílání), zatímco vše ostatní zpracovává jako běžný Client.
-- **Client Mute** — Chcete přijímat provoz mesh sítě, ale nechcete se podílet na jeho přeposílání. Useful for monitoring-only nodes or to reduce congestion in dense areas.
-- **Tracker** — An unattended node whose sole purpose is broadcasting its GPS position (e.g., a vehicle, pet, or asset). Sleeps between broadcasts to conserve battery.
-- **Sensor** — An unattended node reporting environmental telemetry (temperature, humidity, air quality). Podobná spotřeba energie jako Tracker.
-- **TAK / TAK Tracker** – Potřebujete pouze pro spolupráci se systémy ATAK/WinTAK. Podrobnosti viz [TAK integrace](tak).
+Úroveň baterie v seznamu uzlů je obarvená, abyste na první pohled viděli stav napájení. Barvy jsou stejné jako všude jinde v aplikaci:
 
-> 💡 **Tip:** Mesh síť funguje nejlépe, když je většina uzlů v roli **Client** nebo **Router**. Příliš mnoho uzlů Client Mute snižuje odolnost mesh sítě; příliš mnoho routerů v hustě osídlené oblasti může způsobit zahlcení. Dobrým orientačním pravidlem je jeden Router na 5–10 uzlů Client ve vaší oblasti.
+| Barva | Úroveň baterie | Význam |
+|-------|---------------|---------|
+| Zlatá | 50 % a výše (a externí napájení) | Dobré |
+| Červená | 20 % až 49 % | Slabé: je čas myslet na nabíjení |
+| Fialová | pod 20 % | Nízké: uzel může brzy vypadnout ze sítě |
 
-### Security indicators
+Uzel na externím napájení (adaptér, solární panel) se zobrazuje jako plně nabitý.
 
-Each node carries one security icon beside its name in the node list. Tap it to read what it means, and choose **Show All Meanings** in that dialog for the full legend. The detail screen shows the same state in words, as a **Security** row that opens the same dialog.
+### Stav sítě a barvy
 
-| Icon                                                      | Meaning                                                                                                                                                                                                                                                                                     | Shown for                                                                                         |
-| --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
-| Person with a shield check (green)     | **Verified contact** — you verified this node's key in person by exchanging contact QR codes, so its identity is confirmed. The strongest trust the list shows. Your own connected node carries it too                                                      | Any firmware version                                                                              |
-| Nodes icon with a shield check (green) | **Signed node** — this node signs its broadcasts with its identity key, so its identity is consistent over time, but you haven't verified it in person. On firmware 2.8 the icon appears from the version alone, before any signed broadcast has been heard | Firmware 2.8 or newer, and any node whose signed broadcast your node has verified |
-| 🔒 Closed lock (green)                 | **Public Key Encryption**: a public key is on file and matches, so direct messages to this node are encrypted, unless your own node is licensed                                                                                                                             | Firmware before 2.8, or no reported version                                       |
-| 🔓 Open lock (yellow)                  | **No public key**: no public key has been received for this node, so it can't be direct messaged unless your own node is licensed. Use **Request User Info** on the node detail page to ask for one                                                         | Firmware before 2.8, or no reported version                                       |
-| Crossed-out key (red)                  | **Public key mismatch** — a different key arrived for this node after one was stored. Investigate before trusting                                                                                                                                                           | Any firmware version                                                                              |
+Obrazovka **Stav sítě** ukazuje, jak si všechny uzly vedou najednou. Nahoře je kruh s podílem uzlů v dobrém stavu, počtem uzlů v každém stavu a počtem uzlů online. Každá záložka (Napájení, Signál, Éter, Prostředí, Zdroje, Provoz, Sousedé) má ikonu v barvě nejhoršího uzlu na této záložce.
 
-Every node on firmware 2.8 or newer signs its broadcasts, so on that firmware the signed state is the baseline and the locks aren't shown.
+| Barva | Význam |
+|-------|---------|
+| Zlatá | Dobré |
+| Červená | Slabé |
+| Fialová | Špatné |
+| Bílá (na světlém motivu černá) | Velmi špatné |
+| Šedá | Není dost dat k hodnocení |
 
-Direct messages use public-key encryption, so your node needs the other node's public key before it can send one. It refuses the send rather than falling back to channel encryption. A licensed (Ham) node needs no key: it never encrypts, so its direct messages go out unencrypted, and only a licensed node accepts them. Keys arrive inside node info, which is why an open lock usually clears itself once that node is heard from properly.
+Hranice na každé záložce:
 
-A mismatch never replaces the key you already hold. The app keeps the first key it recorded and refuses the new one, as the firmware does, so a stray or hostile node info can't silently break encrypted messaging to a contact. The node's detail page shows both keys, **Public Key on File** and **New Public Key**; touch & hold either one to copy it.
+- **Napájení**: dobré: 50 % nebo více, nebo externí napájení; slabé: 20–49 %; špatné: 5–19 %; velmi špatné: pod 5 %.
+- **Signál**: barva vychází z SNR posledního přímého příjmu: dobré od 0 dB; slabé od -7,5 do 0 dB; špatné od -15 do -7,5 dB; velmi špatné pod -15 dB. Uzel bez jakékoli SNR (například váš vlastní) se hodnotí podle šumové hladiny: až -110 dBm dobré, až -100 slabé, až -90 špatné, nad to velmi špatné. Velké číslo v seznamu je šumová hladina, po korekci LNA, pokud je nastavena.
+- **Éter** (využití kanálu): dobré: pod 15 %; slabé: 15–25 %; špatné: 25–40 %; velmi špatné: 40 % a více.
+- **Sousedé**: dobré: 3 nebo více; slabé: 2; špatné: 1; velmi špatné: 0.
+- **Prostředí, Zdroje, Provoz**: bez barevného hodnocení; karta ukazuje, kolik uzlů hlásí data.
 
-On firmware 2.8 the node number is derived from the public key, but a key that produces a chosen number is easy to generate, so a matching number proves nothing. When both keys produce the node number, the warning says so.
+Tlačítko **Jen problémy** ponechá jen uzly hodnocené jako špatné nebo velmi špatné. Tlačítko (i) v horní liště připomene tyto barvy a hranice pro vybranou záložku.
 
-Compare both keys with the owner before trusting either. Only once the owner confirms the new key, for example after resetting a node on firmware older than 2.8, touch & hold the node while connected to your radio, choose **Remove**, and let the two nodes exchange keys again. Removing it any sooner means your node trusts whichever key it hears first, which may not be the owner's key.
+Klepnutím na uzel otevřete jeho podrobnosti. Tam uvidíte stejná data čtyřmi způsoby: **Čára** (s barevnými pásmy), **Ukazatel**, **Sloupce** a **Teplotní mapa**; u baterie, SNR a využití kanálu navíc pásek **Čas v jednotlivých stavech**. Ikona **Souhrn** v horní liště otevře celkový přehled sítě s grafy; můžete ho sdílet nebo uložit jako PDF, HTML stránku, Markdown, text nebo CSV.
+
+### Role uzlů
+
+Uzly lze nastavit na různé role, které ovlivňují jejich chování v mesh síti:
+
+| Role | Popis |
+|------|-------------|
+| Client | Běžný koncový uzel |
+| Client Base | Provoz od oblíbených uzlů považuje za prioritu Router Late; veškerý ostatní provoz jako Client |
+| Client Mute | Přijímá, ale nepřeposílá |
+| Client Hidden | Jako Client Mute, navíc se skrývá v seznamu uzlů |
+| Router | Upřednostňuje předávání zpráv; zůstává vzhůru, aby přeposílal |
+| Router Late | Infrastrukturní uzel, který vysílá znovu jednou, ale až po všech ostatních režimech (poskytuje doplňkové pokrytí) |
+| ~~Router Client~~ | ⚠️ **Zastaralé** (odstraněno ve firmwaru 2.3.15) — už nelze vybrat; použijte Router nebo Client |
+| ~~Repeater~~ | ⚠️ **Zastaralé** (odstraněno ve firmwaru 2.7.11) — už nelze vybrat; použijte Router |
+| Tracker | Optimalizovaný pro hlášení polohy v pravidelných intervalech |
+| Sensor | Optimalizovaný pro hlášení telemetrie |
+| TAK | Spolupracuje se systémy TAK (odesílá a přijímá CoT) |
+| TAK Tracker | Jen hlášení polohy pro TAK |
+| Lost and Found | Posílá svou polohu na výchozí kanál jako textovou zprávu v pravidelných intervalech, aby pomohl najít ztracený uzel |
+
+### Výběr role
+
+Většina uživatelů má ponechat výchozí roli **Client**. Zvažte jinou roli, když:
+
+- **Router** — máte uzel na pevném, vyvýšeném místě se spolehlivým napájením (střecha, kopec). Routery zůstávají stále zapnuté, přeposílají zprávy ostatním a jsou zásadní pro rozšíření pokrytí mesh sítě. Router nepoužívejte na ručních uzlech na baterie.
+- **Router Late** — infrastrukturní uzel, který vždy vysílá pakety znovu jednou, ale až poté, co dostanou šanci všechny ostatní směrovací režimy. Poskytuje doplňkové pokrytí místních skupin bez konkurence s hlavními routery.
+- **Client Base** — provoz od oblíbených uzlů a k nim zpracovává s prioritou Router Late (aby tyto zprávy dostaly extra přeposlání), vše ostatní řeší jako běžný Client.
+- **Client Mute** — chcete přijímat provoz mesh, ale nechcete na přeposílání přispívat. Hodí se pro uzly jen na sledování nebo ke snížení přetížení v hustých oblastech.
+- **Tracker** — bezobslužný uzel, jehož jediným účelem je vysílat GPS polohu (například vozidlo, zvíře nebo majetek). Mezi vysíláním spí, aby šetřil baterii.
+- **Sensor** — bezobslužný uzel hlásící údaje prostředí (teplota, vlhkost, kvalita vzduchu). Podobný profil napájení jako Tracker.
+- **TAK / TAK Tracker** — potřebné jen při spolupráci s ATAK/WinTAK. Podrobnosti viz [Integrace TAK](tak).
+
+> 💡 **Tip:** Mesh funguje nejlépe, když je většina uzlů **Client** nebo **Router**. Příliš mnoho uzlů Client Mute snižuje odolnost mesh sítě; příliš mnoho routerů v husté oblasti může způsobit přetížení. Praktické pravidlo: jeden Router na 5–10 Clientů ve vašem okolí.
+
+### Bezpečnostní indikátory
+
+Každý uzel má u svého jména v seznamu uzlů jednu bezpečnostní ikonu. Klepnutím na ni si přečtete, co znamená, a v tom dialogu zvolte **Zobrazit všechny významy** pro úplnou legendu. Obrazovka s podrobnostmi ukazuje stejný stav slovy, jako řádek **Zabezpečení**, který otevře stejný dialog.
+
+| Ikona | Význam | Zobrazeno u |
+|------|-----------|-----------|
+| Osoba se štítem a fajfkou (zeleně) | **Ověřený kontakt** — ověřili jste klíč tohoto uzlu osobně výměnou QR kódů kontaktů, takže jeho identita je potvrzena. Nejsilnější důvěra v seznamu. Váš připojený uzel ji má také | Libovolná verze firmwaru |
+| Ikona uzlů se štítem a fajfkou (zeleně) | **Podepsaný uzel** — uzel podepisuje svá vysílání svým identitním klíčem, takže jeho identita je v čase konzistentní, ale nejste ji ověřili osobně. Na firmwaru 2.8 se ikona zobrazí jen podle verze, ještě před slyšením jakéhokoli podepsaného vysílání | Firmware 2.8 nebo novější a každý uzel, jehož podepsané vysílání váš uzel ověřil |
+| 🔒 Zavřený zámek (zeleně) | **Šifrování veřejným klíčem**: veřejný klíč je uložen a shoduje se, takže přímé zprávy tomuto uzlu jsou šifrované, pokud váš vlastní uzel není licencovaný | Firmware před 2.8 nebo bez nahlášené verze |
+| 🔓 Otevřený zámek (žlutě) | **Žádný veřejný klíč**: pro tento uzel nebyl přijat žádný veřejný klíč, takže mu nelze posílat přímé zprávy, pokud váš vlastní uzel není licencovaný. Na stránce podrobností uzlu použijte **Vyžádat uživatelské info**, aby ho poslal | Firmware před 2.8 nebo bez nahlášené verze |
+| Přeškrtnutý klíč (červeně) | **Neshoda veřejného klíče** — po uloženém klíči dorazil pro tento uzel jiný klíč. Před důvěrou prověřte | Libovolná verze firmwaru |
+
+Každý uzel na firmwaru 2.8 nebo novějším podepisuje svá vysílání, takže na tom firmwaru je základem podepsaný stav a zámky se nezobrazují.
+
+Přímé zprávy používají šifrování veřejným klíčem, takže váš uzel potřebuje veřejný klíč druhého uzlu, než jej může poslat. Odeslání odmítne a nepřejde na šifrování kanálem. Licencovaný (Ham) uzel klíč nepotřebuje: nešifruje nikdy, takže jeho přímé zprávy odcházejí nešifrované a přijímá je jen licencovaný uzel. Klíče přicházejí v informacích o uzlu, proto se otevřený zámek obvykle sám vyřeší, jakmile se od uzlu řádně něco přijme.
+
+Neshoda nikdy nenahradí klíč, který již máte. Aplikace si ponechá první klíč, který zaznamenala, a nový odmítne, stejně jako firmware. Cizí nebo nepřátelské informace o uzlu tak nemohou tiše rozbít šifrované zprávy s kontaktem. Stránka uzlu ukazuje oba klíče, **Uložený veřejný klíč** a **Nový veřejný klíč**; dlouhým stiskem kteréhokoli z nich ho zkopírujete.
+
+Na firmwaru 2.8 se číslo uzlu odvozuje z veřejného klíče, ale klíč, který dává zvolené číslo, je snadno vygenerovatelný, takže shodné číslo nic nedokazuje. Když oba klíče dávají číslo uzlu, varování to řekne.
+
+Oba klíče porovnejte s vlastníkem, než komukoli z nich věříte. Teprve až vlastník potvrdí nový klíč, například po resetu uzlu na firmwaru starším než 2.8, stiskněte uzel dlouze, když jste připojeni k rádiu, zvolte **Odstranit** a nechte oba uzly znovu vyměnit klíče. Kdybyste to udělali dřív, váš uzel by důvěřoval tomu klíči, který uslyší jako první, a ten nemusí být klíč vlastníka.
 
 ## Rychlé akce
 
-From the node list, you can:
+Ze seznamu uzlů můžete:
+- **Klepnout** na uzel a zobrazit jeho stránku s podrobnostmi
+- **Dlouze stisknout** pro rychlé akce:
+  - **Zpráva**, otevře přímou zprávu
+  - **Nastavit zobrazovaný název**, dá uzlu [místní název](#display-names)
+  - **Přidat k oblíbeným** nebo **Odebrat z oblíbených**
+  - **Ztlumit oznámení** nebo **Zrušit ztlumení**, zobrazí se jen tehdy, když váš uzel nahlásil firmware 2.7.18 nebo novější
+  - **Trasování trasy**, zobrazí se jako **Trasování trasy za** *N* **s** a po každém požadavku na trasování zůstane 10 sekund neaktivní
+  - **Otevřít kompas**, pro uzel s polohou
+  - **Otevřít mesh pohled**, pro uzel s polohou v telefonu, který podporuje [AR mesh pohled](map-and-waypoints#ar-mesh-view)
+  - **Ignorovat** nebo **Odebrat z ignorovaných**
+  - **Odebrat**
 
-- **Tap** a node to view its detail page
-- **Touch & hold** for quick actions:
-  - **Message**, to open a direct message
-  - **Set display name**, to give the node a [local name](#display-names)
-  - **Add to favorites** or **Remove from favorites**
-  - **Mute notifications** or **Unmute**, shown only once your own node has reported firmware 2.7.18 or newer
-  - **Trace Route**, which reads **Trace Route in** _N_ **s** and stays disabled for 30 seconds after any traceroute request
-  - **Open Compass**, for a node with a position
-  - **Open mesh view**, for a node with a position on a phone that supports the [AR mesh view](map-and-waypoints#ar-mesh-view)
-  - **Ignore** or **Remove from ignored**
-  - **Remove**
+Zatímco je uzel ignorován, jsou zablokované akce oblíbené, zpráva, trasování trasy a odebrání.
 
-While a node is ignored, its favorite, message, trace route, and remove actions are disabled.
+Dlouhý stisk **vlastního uzlu** místo toho nabídne jeho vlastní nabídku jen s těmito akcemi, každá se zobrazí jen tehdy, když je uzel připojen:
 
-Touch & hold **your own node** instead and you get a menu of its own, with only these actions, each shown only while the node is connected:
+- **Aktualizovat stav** otevře obrazovku Nastavení uživatele s kurzorem už ve poli Stavová zpráva. Vyžaduje firmware 2.7.20 nebo novější se zahrnutým modulem Stavová zpráva. Samotné pole najdete v [Nastavení — Rádio a uživatel](settings-radio-user).
+- **Upravit jméno** otevře [Nastavení — Rádio a uživatel](settings-radio-user), kde změníte jméno, které váš uzel vysílá všem.
+- **Sdílet kontakt** otevře [dialog kontaktu](#sharing-a-contact), na firmwaru 2.6.8 nebo novějším.
 
-- **Update status** opens the User settings screen with the cursor already in the Status Message field. It needs firmware 2.7.20 or newer with the Status Message module included. See [Settings — Radio & User](settings-radio-user) for the field itself.
-- **Edit name** opens [Settings - Radio & User](settings-radio-user), where you change the name your node broadcasts to everyone.
-- **Share Contact** opens the [contact dialog](#sharing-a-contact), on firmware 2.6.8 or newer.
+## Sdílení kontaktu
 
-## Sharing a contact
+Na obrazovce podrobností uzlu klepněte na **Sdílet kontakt**, čímž vytvoříte odkaz a QR kód pro tento uzel. Z téhož dialogu tlačítko **Sdílet odkaz** otevře sdílecí nabídku Androidu s QR kódem jako obrázkem, aby ho člověk, kterému ho pošlete, mohl naskenovat z jiné obrazovky (na počítači **Uložit QR kód** uloží kód jako PNG). **Zapsat na NFC štítek** ho uloží na zapisovatelný NFC štítek a **Kopírovat** ho vloží do schránky. Dokud je tento dialog otevřený a před vámi, telefon nabízí stejný odkaz i jakékoli NFC čtečce, takže si kontakt může někdo vzít tak, že přiloží svůj telefon k vašemu, bez jakéhokoli štítku.
 
-On a node's detail screen, tap **Share Contact** to produce a link and a QR code for that node. From the same dialog, **Share link** opens the Android share sheet with the QR code attached as an image, so the person you send it to can scan it from another screen (on desktop, **Save QR code** saves the code as a PNG instead), **Write to NFC tag** saves it to a writable NFC tag, and **Copy** puts it on the clipboard. While that dialog is open and in front of you, the phone also offers the same link to any NFC reader, so someone can take the contact by tapping their phone against yours with no tag involved.
+Sdílení vlastního kontaktu tímto způsobem ho označí jako ověřený osobně, takže kdo ho naimportuje, uvidí ikonu **Ověřený kontakt** místo ikony podepsaného uzlu. Předávání cizího kontaktu předá jen to, co vaše aplikace o tomto uzlu už zaznamenala.
 
-Sharing your own contact this way marks it as verified in person, so whoever imports it sees the **Verified contact** icon rather than the signed one. Relaying someone else's contact passes on only what your app had already recorded about them.
+### Tisk jmenovky
 
-### Printing a name tag
+V telefonu s Androidem a Bluetooth vytiskne **Tisk štítku** ve stejném dialogu kontakt jako jmenovku na štítkové tiskárně Niimbot D110 s 12mm vykrajovanými štítky nebo na Niimbot B1 s 50mm širokými vykrajovanými štítky. Jmenovka nese QR kód kontaktu, jeho krátký a dlouhý název a jeho ID uzlu. Na D110 sedí krátký název, který je jediným emoji, vpravo jako špendlík a dlouhý název se stane velkým řádkem.
 
-On an Android phone with Bluetooth, **Print label** in the same dialog prints the contact as a name tag on a Niimbot D110 label printer loaded with 12 mm die-cut labels, or on a Niimbot B1 loaded with 50 mm wide die-cut labels. The tag carries the contact's QR code, its short and long name, and its node ID. On a D110, a short name that is a single emoji sits on the right like a pin, and the long name becomes the big line.
+Náhled tisku ukazuje štítek tak, jak se vytiskne. Zvolte **Délka štítku**, aby odpovídala roli: 30 mm nebo 40 mm na D110, kde 40mm štítek přidá záhlaví, a 30 mm, 50 mm kulatý nebo 80 mm na B1. B1 tiskne kartu s pásem záhlaví nahoře, vlevo jména a ID uzlu, vpravo QR kód; 80mm karta je stejná, jen větší. Kulatý štítek má pás nahoře, krátký název nad QR kódem a dlouhý název a ID uzlu pod ním. Náhled rozloží štítek pro D110, dokud není připojena B1, a od té doby pro tiskárnu použitou naposledy. Zapněte tiskárnu, zavřete aplikaci Niimbot, pokud je otevřená, a klepněte na tiskárnu, až se objeví pod **Tiskárna**, pak klepněte na **Tisk**. Aplikace si pamatuje délku a tiskárnu a při příštím zapnutí tiskárny a otevřeném náhledu se k ní znovu připojí. Tiskárna má vlastní Bluetooth spojení, takže váš uzel zůstane připojen.
 
-The print sheet shows the label as it will print. Pick **Label length** to match the roll: 30 mm or 40 mm on a D110, where a 40 mm label adds a header band, and 30 mm, 50 mm round or 80 mm on a B1. A B1 prints a card with a header band across the top, the names and node ID on the left and the QR code on the right; the 80 mm card is the same one, larger. A round label has the band across its top, the short name over the QR code, and the long name and node ID under it. The sheet lays the label out for the D110 until a B1 has been connected, and from then on for the printer used last. Turn the printer on, close the Niimbot app if it is open, and tap the printer when it appears under **Printer**, then tap **Print**. The app remembers the length and the printer, and connects to that printer again the next time it is on and the sheet is open. The printer has its own Bluetooth connection, so your node stays connected.
+Dlouhý název, který by QR kód udělal příliš hustý na to, aby šel naskenovat, se zkrátí jen uvnitř kódu, ne na štítku. Název, který se na štítek nevejde, se ukončí třemi tečkami (…). Když tiskárna přestane, náhled řekne proč, například otevřený kryt nebo žádné štítky.
 
-A long name that would make the QR code too dense to scan is shortened inside the code only, not on the label. A name too long to fit the label is cut with an ellipsis (…). When the printer stops, the sheet says why, such as an open cover or no labels.
+Chcete-li přidat cizí kontakt, použijte tlačítko importu v seznamu uzlů a zvolte **Naskenovat QR kód sdíleného kontaktu**, **Načíst sdílený kontakt přes NFC** nebo **Zadat URL sdíleného kontaktu**. Aplikace vás požádá o potvrzení **Importovat sdílený kontakt?** a upozorní vás, pokud je kontakt už váš.
 
-To add someone else's contact, use the import button on the node list and choose **Scan Shared Contact QR Code**, **Scan Shared Contact NFC**, or **Input Shared Contact URL**. The app asks you to confirm with **Import Shared Contact?**, and warns you when the contact is one you already have.
+## Zobrazované názvy
 
-## Display names
+Libovolnému uzlu můžete dát místní zobrazovaný název, který nahradí jeho dlouhý název v seznamu uzlů, v podrobnostech uzlu, ve zprávách, oznámeních, mapách a v widgetu sledování uzlů. Nastavíte ho v dlouhé nabídce uzlu (**Nastavit zobrazovaný název**) nebo na kartě **Zobrazovaný název** v podrobnostech uzlu. Uložení prázdného názvu ho zruší. Názvy jsou omezené na 36 bajtů UTF-8, stejně jako v aplikaci Apple.
 
-You can give any node a local display name that replaces its long name in the node list, node details, messages, notifications, maps and the node tracker widget. Set it from the node's long-press menu (**Set display name**) or from the **Display name** card in node details. Saving an empty name clears it. Names are limited to 36 bytes of UTF-8, the same limit as the Apple app.
+Avatar vždy ukazuje krátký název, který uzel vysílá. Když je nastaven zobrazovaný název, podrobnosti uzlu ukazují dlouhý název vysílaný uzlem v řádku **Dlouhý název** pod jménem, takže skutečný název zůstává čitelný.
 
-The avatar always shows the node's broadcast short name. While a display name is set, node details shows the node's broadcast long name in a **Long Name** row under the name, so the real name stays readable.
+Zobrazované názvy se ukládají jen v tomto zařízení. Nikdy se neposílají přes mesh ani nepředávají jiné aplikaci, takže QR kódy, sdílení kontaktů, otevření polohy v mapové aplikaci i exporty zpráv, databáze uzlů a GPX používají skutečný název uzlu. Zálohy aplikace zobrazované názvy obsahují stejně jako poznámky. Odebráním uzlu se odstraní i jeho zobrazovaný název.
 
-Display names are stored only on this device. They are never sent over the mesh or handed to another app, so QR codes, contact sharing, opening a position in a maps app, and the message, node database and GPX exports all use the node's real name. App backups do include display names, the same as notes. Removing a node also removes its display name.
+Také váš vlastní uzel může mít zobrazovaný název, z karty **Zobrazovaný název**. Položka **Upravit jméno** v dlouhé nabídce vlastního uzlu dělá něco jiného: mění název, který váš uzel vysílá všem.
 
-Your own node can have a display name too, from its **Display name** card. The **Edit name** item in your own node's long-press menu does something different: it changes the name your node broadcasts to everyone.
+## Filtrování a řazení
 
-## Filtering & sorting
+### Hledání textu
 
-### Text search
+Do pole **Filtr** napište text a filtrujte uzly podle dlouhého názvu, krátkého názvu, ID uzlu (v hex nebo v desítkové soustavě) nebo stavové zprávy. Seznam se aktualizuje při psaní a řádek nad polem počítá uzly online, zobrazené a celkem.
 
-Type in the **Filter** field to filter nodes by long name, short name, node ID (in hex or decimal), or status message. The list updates as you type, and the line above the field counts the nodes online, shown, and in total.
+### Přepínače filtrů
 
-### Filter toggles
+Tlačítko řazení na konci vyhledávacího pole otevře nabídku s možnostmi řazení pod **Seřadit podle** a těmito přepínači pod **Filtrovat podle**.
 
-The sort button at the end of the search field opens a menu with the sort options under **Sort by** and these toggles under **Filter by**.
+| Filtr | Popis |
+|--------|-------------|
+| **Skrýt offline uzly** | Zobrazí jen uzly slyšené během posledních 2 hodin |
+| **Zobrazit jen přímé uzly** | Zobrazí jen uzly, které váš uzel slyšel přímo přes LoRa, bez převaděče mezi nimi. Uzly slyšené přes MQTT se vynechají |
+| **Zahrnout neznámé** | Zobrazí uzly, které ještě neposlaly informace o uživateli. **Ve výchozím stavu zapnuto**, takže uzel slyšený dřív, než přišly jeho informace, zůstane vidět; tyto uzly mají štítek označující neúplnost a nelze jim posílat přímé zprávy, dokud jejich informace o uživateli nepřinesou veřejný klíč, pokud váš vlastní uzel není licencovaný. Pak zprávu přijme jen licencovaný uzel |
+| **Vyloučit infrastrukturu** | Skryje uzly s rolí infrastruktury (Router, Router Late, Client Base a zastaralé uzly Repeater) a jakýkoli uzel, kterému nelze poslat zprávu, bez ohledu na roli |
+| **Vyloučit MQTT** | Skryje uzly slyšené jen přes internetový most MQTT |
+| **Skrýt neslyšené uzly** | Skryje uzly, které váš vlastní uzel neslyšel od změny LoRa nastavení. Ve výchozím stavu vypnuto a nedělá nic, pokud váš uzel nemá firmware 2.8.1 nebo novější |
+| **Jen podepsané** | Zobrazí jen uzly, jejichž podepsaná vysílání váš uzel skutečně slyšel a ověřil. Přísnější než ikona: uzel na verzi 2.8 se ukazuje jako podepsaný podle verze firmwaru ještě před příchodem jakéhokoli podepsaného vysílání, a kontakt ověřený osobně na starším firmwaru podepsaný vůbec není |
+| **Jen šifrované** | Zobrazí uzly s odpovídajícím veřejným klíčem v paměti, tedy klíčem, který potřebuje šifrovaná přímá zpráva. Uzel s neshodou klíče je vyřazen |
+| **Zobrazit jen ignorované uzly** | Nahradí seznam uzly, které jste ignorovali. Zatímco je to zapnuté, každý jiný uzel je skrytý a nahoře v seznamu se objeví pruh, který vás vrátí zpět |
 
-| Filtr                       | Popis                                                                                                                                                                                                                                                                                                                                          |
-| --------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Hide offline nodes**      | Show only nodes heard within the last 2 hours                                                                                                                                                                                                                                                                                                  |
-| **Only show direct nodes**  | Show only nodes your node heard directly over LoRa, with no relay in between. Nodes heard over MQTT are left out                                                                                                                                                                                                               |
-| **Include unknown**         | Show nodes that haven't sent user info yet. **On by default**, so a node heard before its info arrives stays visible; these carry a badge marking them incomplete, and can't be direct messaged until their user info brings a public key, unless your own node is licensed, and then only a licensed node accepts the message |
-| **Exclude infrastructure**  | Hide infrastructure-role nodes (Router, Router Late, Client Base, and legacy Repeater nodes) and any node that can't be messaged, whatever its role                                                                                                                                                                         |
-| **Exclude MQTT**            | Hide nodes heard only via MQTT internet bridge                                                                                                                                                                                                                                                                                                 |
-| **Hide unheard nodes**      | Hide nodes your own node hasn't heard since its LoRa settings changed. Off by default, and it does nothing unless your node runs firmware 2.8.1 or newer                                                                                                                                       |
-| **Signed only**             | Show only nodes whose signed broadcasts your node has actually heard and verified. Stricter than the icon: a node on 2.8 shows as signed by its firmware version before any signed broadcast arrives, and a contact verified in person on older firmware isn't signed at all                   |
-| **Encrypted only**          | Show nodes with a matching public key on file, the key an encrypted direct message needs. A node with a key mismatch is excluded                                                                                                                                                                                               |
-| **Only show ignored Nodes** | Replace the list with the nodes you have ignored. Every other node is hidden while this is on, and a banner appears at the top of the list to take you back                                                                                                                                                                    |
+### Uzly neslyšené na vašem aktuálním nastavení
 
-### Nodes not heard on your current Settings
+Když se změní LoRa nastavení vašeho uzlu — jiná předvolba, oblast nebo frekvenční slot — zůstanou uzly
+slyšené za starého nastavení v seznamu, ale už je nelze dosáhnout. Na firmwaru 2.8.1 nebo novějším je
+aplikace označí oranžovým časem posledního slyšení a přeškrtnutou ikonou signálu a nahoře v seznamu
+zobrazí pruh: **N uzlů neslyšeno na vašem aktuálním LoRa nastavení**. Počet nezahrnuje vaše oblíbené,
+váš vlastní uzel ani uzly slyšené jen přes MQTT.
 
-When your node's LoRa settings change — a different preset, region or frequency slot — nodes heard
-under the old settings are still in the list but can no longer be reached. On firmware 2.8.1 or
-newer, the app marks them with an orange last-heard time and a crossed-out signal icon, and shows a
-banner at the top of the list: **N nodes not heard on your current LoRa settings**. The count leaves
-out your favorites, your own node, and nodes heard only over MQTT.
+Pruh nabízí dvě akce:
 
-The banner offers two actions:
+- **Ponechat** pruh zavře a nechá každý uzel na místě. Aplikace si volbu pamatuje u každého z těchto uzlů,
+  takže pruh se vrátí jen pro uzly, které jste neponechali. Ponechaný uzel, který váš uzel znovu uslyší,
+  se zapomene a po dalších změnách nastavení se počítá znovu.
+- **Odebrat** požádá o potvrzení a pak smaže každý uzel, který pruh počítal.
 
-- **Keep** dismisses the banner and leaves every node in place. The app remembers the choice for
-  each of those nodes, so the banner returns only for nodes you haven't kept. A kept node that your
-  node hears again is forgotten, and is counted again after a later settings change.
-- **Remove** asks you to confirm, then deletes every node the banner counted.
+**Odebrat** je hromadné smazání a nelze ho vrátit, takže použijte **Ponechat**, pokud počítáte
+s návratem ke starému nastavení. Odebrané uzly se znovu objeví, pokud je váš uzel znovu uslyší.
 
-**Remove** is a bulk delete and there is no undo, so use **Keep** if you expect to switch back to
-the old settings. Removed nodes reappear if your node hears them again.
+Filtr **Skrýt neslyšené uzly** skryje stejné uzly, ale nic nesmaže.
 
-The **Hide unheard nodes** filter does the same hiding without deleting anything.
+### Možnosti řazení
 
-### Sort options
+| Řazení | Popis |
+|------|-------------|
+| **Naposledy slyšené** | Nejdříve uzly slyšené naposledy |
+| **A–Z** | Podle dlouhého názvu uzlu |
+| **Vzdálenost** | Nejbližší uzly první (vyžaduje sdílení polohy) |
+| **Skoky pryč** | Nejdříve nejmenší počet přeposlání |
+| **Kanál** | Seskupeno podle indexu kanálu |
+| **přes MQTT** | Seskupeno podle MQTT a přímého slyšení |
+| **přes oblíbené** (výchozí) | Nejdříve oblíbené uzly, potom zbytek |
 
-| Sort                                          | Popis                                                              |
-| --------------------------------------------- | ------------------------------------------------------------------ |
-| **Last heard**                                | Most recently heard nodes first                                    |
-| **A-Z**                                       | Sorted by node long name                                           |
-| **Distance**                                  | Nearest nodes first (requires position sharing) |
-| **Hops away**                                 | Fewest relay hops first                                            |
-| **Channel**                                   | Grouped by channel index                                           |
-| **via MQTT**                                  | Grouped by MQTT vs. node-heard                     |
-| **via Favorite** (default) | Favorited nodes first, then the rest                               |
+## Počet uzlů podle skoků
 
-## Nodes per hop
+Klepněte na ikonu sloupcového grafu skoků v horní liště seznamu uzlů a otevřete **Uzly podle skoků**, sloupcový graf toho, kolik uzlů je v jaké vzdálenosti přeposlání (0 = přímo, 1 = jeden převaděč daleko, a tak dál). Graf můžete filtrovat na okno posledního slyšení — **Vše**, **1 hodina**, **8 hodin** nebo **24 h** — a porovnat poslední hodinu s delším obdobím a zjistit, jak je vaše místní mesh zaneprázdněná a rozprostřená.
 
-Tap the hop-histogram icon in the node list's app bar to open **Nodes per Hop**, a bar chart of how many nodes sit at each hop distance (0 = direct, 1 = one relay away, and so on). Filter the chart to a last-heard window — **All**, **1 Hour**, **8 Hours** or **24H** — to compare the last hour with a longer period and gauge how busy and spread out your local mesh is.
+## Podrobnosti uzlu
 
-## Node detail
+Klepnutím na uzel otevřete podrobný náhled. Úplné údaje o metrikách a telemetrii najdete v [Metriky uzlu](node-metrics).
 
-Tapping a node opens the detail view with comprehensive information. See [Node Metrics](node-metrics) for full details on metrics and telemetry.
+Kvalita signálu se hodnotí podle vašeho předvolby modemu. Stejné SNR může být na předvolbě dlouhého dosahu dobré a na rychlejší špatné. Barvy SNR v trasování trasy a v informacích o sousedech používají také tuto předvolbu. Text RSSI má vlastní barvy síly; ovlivní hodnocení kvality jen tehdy, když je k dispozici i údaj o šumové hladině.
 
-Signal quality is rated against your radio's demodulation floor: its modem preset's, or its spreading factor's on custom LoRa settings. The same SNR can be good on a long-range preset and poor on a faster one. Traceroute and neighbor-info SNR colors use that floor too. RSSI text has its own strength colors; it affects the quality rating only when a noise-floor reading is also available.
+Karta Podrobnosti obsahuje krátký název uzlu, roli, stavovou zprávu, ID, čas posledního slyšení, počet skoků, dobu provozu, SNR a RSSI, přenosový kanál, po kterém byl naposledy slyšen, jeho stav **Zabezpečení** a veřejný klíč:
 
-The Details card carries the node's short name, role, status message, IDs, last heard time, hops away, uptime, SNR and RSSI, the transport it was last heard over, its **Security** state, and its public key:
+![Sekce podrobností uzlu](../../assets/screenshots/nodes_detail_section.png)
 
-![Node detail section](../../assets/screenshots/nodes_detail_section.png)
+Vložené indikátory stavu ukazují klíčové metriky na první pohled:
 
-Inline status indicators show key metrics at a glance:
+| Indikátor | Snímek obrazovky |
+|-----------|------------|
+| Kvalita signálu | ![Signál](../../assets/screenshots/nodes_signal_info.png) |
+| Úroveň baterie | ![Baterie](../../assets/screenshots/nodes_battery_info.png) |
+| Počet skoků | ![Skoky](../../assets/screenshots/nodes_hops_info.png) |
+| Naposledy slyšen | ![Naposledy slyšen](../../assets/screenshots/nodes_last_heard.png) |
+| Vzdálenost | ![Vzdálenost](../../assets/screenshots/nodes_distance_info.png) |
 
-| Indicator        | Screenshot                                                    |
-| ---------------- | ------------------------------------------------------------- |
-| Signal quality   | ![Signal](../../assets/screenshots/nodes_signal_info.png)     |
-| Battery level    | ![Battery](../../assets/screenshots/nodes_battery_info.png)   |
-| Hop count        | ![Hops](../../assets/screenshots/nodes_hops_info.png)         |
-| Naposledy slyšen | ![Last heard](../../assets/screenshots/nodes_last_heard.png)  |
-| Vzdálenost       | ![Distance](../../assets/screenshots/nodes_distance_info.png) |
+### Stav podpory hardwaru
 
-### Hardware support status
+Když je hardware uzlu rozpoznán, náhled podrobností pojmenuje zařízení a označí jeho stav podpory, převzatý z registru zařízení původního projektu, ne z aplikace:
 
-When a node's hardware is recognized, the detail view names the device and marks its support status, taken from the MT_SW device registry rather than the app:
+| Značka | Význam |
+| --- | --- |
+| Rozeta (zeleně) | **Podporováno** — hardware, který původní projekt aktivně podporuje |
+| Klíč (světle modře) | **Hardware nezávislého výrobce** — postaveno a otestováno nezávislým výrobcem, zobrazuje se jako vlastní stupeň, ať už ho projekt povýšil, nebo ne |
+| Neověřeno (červeně) | **Podporováno komunitou** — hardware, který projekt aktivně nepodporuje, včetně starých desek |
 
-| Mark                                 | Význam                                                                                                                                          |
-| ------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| Rosette (green)   | **Supported** — hardware the MT_SW project actively supports                                                                               |
-| Wrench (sky blue) | **Independent maker hardware** — built and tested by an independent maker, shown as its own rung whether or not the project has promoted it yet |
-| Unverified (red)  | **Supported by the community** — hardware the project does not actively support, including legacy boards                                 |
+Štítek vždy doprovází značku, takže stav není předáván jen barvou.
 
-The label always accompanies the mark, so the status is never conveyed by color alone.
+### 3D model zařízení
 
-### 3D device model
+Když má webový flashovací nástroj Meshtastic 3D model hardwaru uzlu, obrázek zařízení na obrazovce podrobností nese odznak 3D. Klepnutím ho otevřete na celou obrazovku, kde tažením model otáčíte. V sestavách z Google Play je tlačítko **Zobrazit ve vašem prostoru** umístí na skutečný povrch ve skutečné velikosti přes ARCore, a na Androidu 10 a novějším uloží tlačítko spouště pohled do složky Pictures/MT_SW. Sestavy FOSS a pro počítač zobrazí model bez AR pohledu.
 
-When the Meshtastic web flasher has a 3D model of the node's hardware, the device picture on the detail screen carries a 3D badge. Tap it to open the model full screen, where a drag turns it. On Google Play builds, **View in your space** places the model on a real surface at real size through ARCore, and on Android 10 and later the shutter button saves the view to Pictures/MT_SW. FOSS and desktop builds show the model without the AR view.
+Tlačítko banánu (**Banán pro měřítko**) postaví banán ve skutečné velikosti vedle zařízení, v prohlížeči modelu i v AR pohledu. Banán je vysoký 185 mm (7,3 palce), takže ukazuje, jak velké zařízení je. Při každém otevření modelu je vypnutý.
 
-The banana button (**Banana for scale**) stands a real-size banana beside the device, in the model viewer and in the AR view. The banana is 185 mm (7.3 in) tall, so it shows how big the device is. It is off each time you open the model.
+### Odkazy na zařízení („Chci jedno“)
 
-On an Android XR headset, the Google Play build's **View in your space** stands the model in the room beside the app, at real size. The banana comes with it when it is on. Pinch and drag the model to move it.
+Když je hardware uzlu rozpoznán, náhled podrobností zobrazuje sbalitelnou sekci **„Chci jedno“** s odkazy, kde si zařízení koupit nebo se o něm dozvědět víc: stránka produktu u prodejce, varianty produktu a regionální nabídky na tržištích (například AliExpress, Amazon a podporovaní prodejci), filtrované podle vaší země. Každý odkaz se otevírá přes přesměrovací službu `msh.to`. Zařízení bez odpovídajících odkazů sekci nezobrazují.
 
-On Android, the model of the node you are connected to shows that node's live screen on its display, in the model viewer, in the AR view and on an Android XR headset. It is the same picture as the [Mirror](debug-logs#mirror) tab, so it needs the same firmware.
+Úplný prohledatelný adresář všech odkazů je také v **Nastavení → Odkazy na zařízení**. Položka je skrytá, když máte otevřené nastavení vzdáleného uzlu.
 
-### Device links ("I want one")
+Některé z těchto odkazů jsou přidružené. Obě místa to říkají nad odkazy: produktové odkazy mohou být přidružené a nákupy mohou přinést Meshtastic provizi.
 
-When a node's hardware is recognized, the detail view shows a collapsible **"I want one"** section linking to places to buy or learn more about that device: the vendor's product page, product variants, and regional marketplace listings (such as AliExpress, Amazon, and supported retailers), filtered to your country. Each link opens through the `msh.to` redirect service. Devices with no matching links don't show the section.
+### Vzdálený shell
 
-A full, browsable directory of every link is also available at **Settings → Device Links**. The item is hidden while you have Settings open for a remote node.
+**Otevřít terminál** v kartě **Administrace** uzlu otevře shell na uzlu s Linuxem, na kterém běží `meshtasticd` 2.8.2 nebo novější, přenášený přes mesh. Uzel jej přijme jen od uzlu, jehož veřejný klíč je v jeho seznamu **Zabezpečení → Administrátorský klíč**, tedy stejném seznamu, který používá vzdálená správa. Shell je vypnutý, dokud ho provozovatel uzlu nezapne volbou `DMShell: true` v sekci `Security` v jeho `config.yaml`. Aplikace nejdřív spustí administrátorskou relaci, pokud žádná není, a nadpis karty ukazuje, zda je aktivní. Řádek se může objevit u libovolného uzlu `meshtasticd` dřív, než aplikace zná jeho verzi firmwaru; starší uzel shell při otevření odmítne. Terminál zabere celé okno. Pokud uzel nikdy neodpoví, obrazovka to řekne po minutě; uzel s vypnutým shellem neodpoví vůbec.
 
-Some of these are affiliate links. Both places say so above the links: product links may be affiliate links, and purchases may earn Meshtastic a commission.
+Mesh přenáší několik set bajtů za sekundu a terminál je na to postaven:
 
-### Remote shell
+- Jakmile uzel ozvěnou vrátí první znak řádku, to, co napíšete, se zobrazí **podtrženě** u kurzoru, dokud to uzel nevrátí zpět. U výzvy, která neozvěnuje, jako je heslo, se nezobrazí nic z toho, co napíšete; v režimu řádku pole příkazu text maskuje a nedostane se do historie.
+- Podtitul ukazuje změřený čas odezvy. Když uzel přestane odpovídat, řádek nahoře v terminálu řekne, jak dávno byl naposledy slyšen.
+- Dva řádky dodatečných kláves nabízejí **ESC**, **TAB**, šipky, **HOME**, **END**, **PGUP** a **PGDN**. **CTRL** a **ALT** jsou přilepivé: jedním klepnutím se použijí na další klávesu, dvěma se zamknou, třetím se uvolní. **CTRL** a potom **c** přeruší běžící příkaz. Ctrl a Alt na fyzické klávesnici fungují jako obvykle.
+- **Režim řádku**, v nabídce **⋮**, vám dá pole příkazu: každý příkaz odejde v jednom přenosu, **↑** a **↓** vyvolají dřívější příkazy, aniž by se uzlu cokoli ptaly, a čipy nabízejí běžné příkazy pro hostitele `meshtasticd`. Je to nejlevnější způsob, jak použít shell na zaneprázdněném meshi.
+- Nabídka **⋮** také vkládá text ze schránky a mění velikost písma.
 
-**Open terminal**, in the node's **Administration** card, opens a shell on a Linux node running `meshtasticd` 2.8.2 or later, carried over the mesh. The node accepts it only from a node whose public key is in its **Security → Admin key** list, the same list remote administration uses. The shell is off unless the node's operator turns it on, with `DMShell: true` under `Security` in its `config.yaml`. The app starts that admin session first if there isn't one, and the card's title shows whether it is active. The row can appear on any `meshtasticd` node before the app knows its firmware version; an older node refuses the shell when it opens. The terminal takes the whole window. If the node never answers, the screen says so after a minute; a node with the shell off answers nothing.
+Barvy, řádky průběhu a příkaz `clear` se zobrazují tak, jak by v počítačovém terminálu. Celoobrazovkové programy jako `vi` nebo `top` překreslují celou obrazovku při každém stisku klávesy, což mesh nedokáže přenést, proto terminál místo toho ukáže upozornění.
 
-The mesh carries a few hundred bytes a second, and the terminal is built around that:
+## Když se neobjevují žádné uzly
 
-- Once the node has echoed the first character of a line, what you type appears **underlined** at the cursor until the node echoes it back. At a prompt that doesn't echo, such as a password, nothing you type is shown; in line mode the command box masks its text and keeps it out of history.
-- The subtitle shows the measured round trip. When the node stops answering, a line at the top of the terminal says how long ago it was last heard.
-- The two rows of extra keys give **ESC**, **TAB**, arrows, **HOME**, **END**, **PGUP** and **PGDN**. **CTRL** and **ALT** are sticky: tap once to apply to the next key, twice to lock, a third time to release. **CTRL** then **c** interrupts a running command. A hardware keyboard's Ctrl and Alt work as usual.
-- **Line mode**, in the **⋮** menu, gives you a command box: each command goes out in one transmission, **↑** and **↓** recall earlier commands without asking the node, and chips offer common commands for a `meshtasticd` host. It is the cheapest way to use the shell on a busy mesh.
-- The **⋮** menu also pastes from the clipboard and changes the text size.
+Seznam zůstane prázdný, dokud váš uzel neuslyší jiný uzel.
 
-Color, progress lines and `clear` display as they would in a desktop terminal. Full-screen programs such as `vi` or `top` redraw the whole screen for each key, which the mesh cannot carry, so the terminal shows a notice instead.
-
-## When no nodes appear
-
-The list stays empty until your node hears another node.
-
-- **No device connected** — the app isn't connected to a node. See [Connections](connections).
-- **Searching for nodes** — the node is connected and listening, but nothing has arrived yet. Check that its region and modem preset match the mesh around you, and leave **Include unknown** on so a node that hasn't yet sent its name still appears. See [Settings — Radio & User](settings-radio-user).
-- A node you expect is missing — check the filter toggles. **Only show direct nodes**, **Exclude MQTT**, and **Exclude infrastructure** each hide a whole category of node.
+- **Není připojeno žádné zařízení** — aplikace není připojena k uzlu. Viz [Připojení](connections).
+- **Hledání uzlů** — uzel je připojen a poslouchá, ale zatím nic nedorazilo. Zkontrolujte, zda jeho oblast a předvolba modemu odpovídají okolní mesh síti, a nechte zapnuté **Zahrnout neznámé**, aby se uzel, který ještě neposlal své jméno, přesto objevil. Viz [Nastavení — Rádio a uživatel](settings-radio-user).
+- Uzel, který očekáváte, chybí — zkontrolujte přepínače filtrů. **Zobrazit jen přímé uzly**, **Vyloučit MQTT** a **Vyloučit infrastrukturu** každý skryje celou kategorii uzlů.
 
 ## Související témata
 
-- [Node Metrics](node-metrics) — detailed telemetry dashboards for each node
-- [Messages & Channels](messages-and-channels) — send a direct message to a node
-- [Map & Waypoints](map-and-waypoints) — view node positions geographically
-- [Local Mesh Discovery](discovery) — traceroute and neighbor info for topology exploration
-- [Signal Meter](signal-meter) — understand what the signal bars mean
+- [Metriky uzlu](node-metrics) — podrobné přehledy telemetrie pro každý uzel
+- [Zprávy a kanály](messages-and-channels) — pošlete přímou zprávu uzlu
+- [Mapa a body trasy](map-and-waypoints) — zobrazte polohy uzlů na mapě
+- [Objevování místní sítě](discovery) — trasování trasy a informace o sousedech pro průzkum topologie
+- [Měřič signálu](signal-meter) — pochopte, co znamenají sloupky signálu
