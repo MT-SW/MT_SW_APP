@@ -62,11 +62,12 @@ private const val FADE_MS = 400
 
 /**
  * On the iPhone: how long after the first frame the cover waits for the tiles (they do not always report back, so it is
- * short), a moment more for the picture to reach the screen, and the length of the cover's fading away.
+ * short), a moment more for the picture to reach the screen, and how long the map may be awaited before a waiting circle
+ * shows: a quick opening looks as on Android, a slow one is not left as an empty screen.
  */
-private const val IOS_TILES_GRACE_MS = 600L
+private const val IOS_TILES_GRACE_MS = 350L
 private const val IOS_ON_SCREEN_MS = 100L
-private const val IOS_FADE_MS = 250
+private const val IOS_CIRCLE_AFTER_MS = 600L
 
 /**
  * A map kept from the last visit: the cover (without a circle) opens as soon as the screen has come in and the map has
@@ -82,7 +83,7 @@ private const val HIDDEN_ALPHA = 0.01f
  * On the iPhone, the part of the screen's entrance after which the map itself is built (about as long as the way onto
  * the map takes).
  */
-private const val MAP_BUILT_AT = 0.3f
+private const val MAP_BUILT_AT = 0.42f
 
 /**
  * False for a moment on the iPhone. Building the system's map holds the whole app up: done at once, the tap on the tab
@@ -99,8 +100,8 @@ internal fun rememberMapMayBeBuilt(): Boolean {
  *
  * On the iPhone the map is a view of the system behind a hole in the app's drawing. The hole is fully open as soon as
  * the view exists, whatever transparency is set around it: fading the box showed the empty view, a dark screen. So
- * nothing is faded there. An opaque cover with a waiting circle is drawn on top and only it fades away, once the map
- * under it is drawn.
+ * nothing is faded there. A cover in the screen's background colour is drawn on top and only it fades away, once the map
+ * under it is drawn: to the eye the same as the map emerging from the background elsewhere.
  */
 @Composable
 internal fun MapStage(mapState: MapState, modifier: Modifier, content: @Composable BoxScope.() -> Unit) {
@@ -119,6 +120,7 @@ private fun MapCover(mapState: MapState) {
     val scale = rememberMotionScale(UiOptions.PAGE_MOTION_SCALE)
     val cover = remember(mapState) { Animatable(1f) }
     var covered by remember(mapState) { mutableStateOf(true) }
+    var slow by remember(mapState) { mutableStateOf(false) }
     val kept = remember(mapState) { KeptMap.wasShown(mapState) }
     val settled by
         rememberUpdatedState(rememberScreenSettled(if (kept) KEPT_SCREEN_STANDS_AT else MAP_BUILT_AT))
@@ -135,6 +137,10 @@ private fun MapCover(mapState: MapState) {
             Logger.withTag("MapDrawn").i { "map cover: kept map, frame $frame after ${since()} ms" }
         } else {
             Logger.withTag("MapDrawn").i { "map cover: screen ready after ${since()} ms, building the map" }
+            val circle = launch {
+                delay(IOS_CIRCLE_AFTER_MS)
+                slow = true
+            }
             val drawn =
                 withTimeoutOrNull(FIRST_FRAME_TIMEOUT_MS) {
                     mapState.events.first { it is MapEvent.FrameRendered }
@@ -148,8 +154,9 @@ private fun MapCover(mapState: MapState) {
             val idle = withTimeoutOrNull(IOS_TILES_GRACE_MS) { tiles.join() } != null
             Logger.withTag("MapDrawn").i { "map cover: opening after ${since()} ms, tiles ready $idle" }
             delay(IOS_ON_SCREEN_MS)
+            circle.cancel()
         }
-        cover.animateTo(0f, tween((IOS_FADE_MS * scale).roundToInt(), easing = LinearEasing))
+        cover.animateTo(0f, tween((FADE_MS * scale).roundToInt(), easing = LinearEasing))
         covered = false
         KeptMap.shown(mapState)
         Logger.withTag("MapDrawn").i { "map cover: gone after ${since()} ms" }
@@ -159,10 +166,10 @@ private fun MapCover(mapState: MapState) {
             modifier =
             Modifier.fillMaxSize()
                 .graphicsLayer { alpha = cover.value }
-                .background(MaterialTheme.colorScheme.surfaceContainer),
+                .background(MaterialTheme.colorScheme.background),
             contentAlignment = Alignment.Center,
         ) {
-            if (!kept) ProgressSpinner()
+            if (slow) ProgressSpinner()
         }
     }
 }
