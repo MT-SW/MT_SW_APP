@@ -194,7 +194,7 @@ internal fun HostMetricsCard(
                 heapTotalBytes = heapTotalBytes,
             )
         }
-        DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
+        DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }, matchAnchorWidth = false) {
             DeleteItem {
                 onDelete()
                 expanded = false

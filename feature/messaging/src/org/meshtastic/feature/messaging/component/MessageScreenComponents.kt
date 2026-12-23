@@ -547,22 +547,20 @@ private fun OverFlowMenu(
     onNavigateToFilterSettings: () -> Unit,
     bulk: BulkActions?,
 ) {
-    if (expanded) {
-        DropdownMenu(expanded = expanded, onDismissRequest = onDismiss) {
-            if (bulk != null) BulkMenuGroup(bulk, onDismiss)
-            DropdownMenuGroup(shapes = MenuDefaults.groupShapes()) {
-                QuickChatToggleMenuItem(showQuickChat, onDismiss, onToggleQuickChat)
-                QuickChatOptionsMenuItem(onDismiss, onNavigateToQuickChatOptions)
+    DropdownMenu(expanded = expanded, onDismissRequest = onDismiss) {
+        if (bulk != null) BulkMenuGroup(bulk, onDismiss)
+        DropdownMenuGroup(shapes = MenuDefaults.groupShapes()) {
+            QuickChatToggleMenuItem(showQuickChat, onDismiss, onToggleQuickChat)
+            QuickChatOptionsMenuItem(onDismiss, onNavigateToQuickChatOptions)
+        }
+        DropdownMenuGroup(shapes = MenuDefaults.groupShapes()) {
+            if (filteredCount > 0 && !filteringDisabled) {
+                FilteredMessagesMenuItem(showFiltered, filteredCount, onDismiss, onToggleShowFiltered)
             }
-            DropdownMenuGroup(shapes = MenuDefaults.groupShapes()) {
-                if (filteredCount > 0 && !filteringDisabled) {
-                    FilteredMessagesMenuItem(showFiltered, filteredCount, onDismiss, onToggleShowFiltered)
-                }
-                if (showFilterToggle) {
-                    FilterToggleMenuItem(filteringDisabled, onDismiss, onToggleFilteringDisabled)
-                }
-                FilterSettingsMenuItem(onDismiss, onNavigateToFilterSettings)
+            if (showFilterToggle) {
+                FilterToggleMenuItem(filteringDisabled, onDismiss, onToggleFilteringDisabled)
             }
+            FilterSettingsMenuItem(onDismiss, onNavigateToFilterSettings)
         }
     }
 }

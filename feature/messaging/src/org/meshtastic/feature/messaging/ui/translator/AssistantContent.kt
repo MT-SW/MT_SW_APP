@@ -581,7 +581,7 @@ private fun Bubble(
             ) {
                 Box(modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp)) { content() }
             }
-            DropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
+            DropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }, matchAnchorWidth = false) {
                 DropdownMenuItem(
                     text = { Text(stringResource(Res.string.copy)) },
                     onClick = {

@@ -30,7 +30,6 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.ExposedDropdownMenu
 import androidx.compose.material3.ExposedDropdownMenuAnchorType
 import androidx.compose.material3.ExposedDropdownMenuBox
 import androidx.compose.material3.ExposedDropdownMenuDefaults
@@ -58,6 +57,7 @@ import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.planner_error_number
 import org.meshtastic.core.resources.planner_error_range
 import org.meshtastic.core.ui.component.Card
+import org.meshtastic.core.ui.component.DropdownMenu
 import org.meshtastic.core.ui.component.ProvideAppDensity
 import org.meshtastic.core.ui.icon.Icon
 import org.meshtastic.core.ui.icon.Info
@@ -280,7 +280,7 @@ internal fun <T> PlannerDropdown(
             modifier = Modifier.fillMaxWidth().menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable),
         )
         val appDensity = LocalDensity.current
-        ExposedDropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
+        DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
             ProvideAppDensity(appDensity) {
                 options.forEach { (value, text) ->
                     DropdownMenuItem(

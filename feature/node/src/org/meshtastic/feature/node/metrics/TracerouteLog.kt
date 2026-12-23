@@ -341,7 +341,7 @@ private fun TracerouteCard(
         ) {
             TracerouteCardContent(time = time, label = label, summaryText = routeText, icon = icon, point = point)
         }
-        DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
+        DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }, matchAnchorWidth = false) {
             DeleteItem {
                 onLongClick()
                 expanded = false

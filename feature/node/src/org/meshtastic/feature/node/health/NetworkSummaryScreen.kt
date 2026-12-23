@@ -20,6 +20,7 @@ package org.meshtastic.feature.node.health
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
@@ -173,56 +174,59 @@ fun NetworkSummaryScreen(viewModel: NetworkSummaryViewModel, onNavigateUp: () ->
                     ) {
                         Icon(MeshtasticIcons.Share, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
                     }
-                    IconButton(onClick = { menuOpen = true }) {
-                        Icon(
-                            MeshtasticIcons.Download,
-                            contentDescription = null,
-                            tint = MaterialTheme.colorScheme.primary,
-                        )
-                    }
-                    DropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
-                        DropdownMenuItem(
-                            text = { Text(tr("Zapisz jako PDF")) },
-                            onClick = {
-                                menuOpen = false
-                                exportPdf("podsumowanie_sieci.pdf", MIME_PDF)
-                            },
-                        )
-                        DropdownMenuItem(
-                            text = { Text(tr("Zapisz jako strona HTML")) },
-                            onClick = {
-                                menuOpen = false
-                                exportHtml("podsumowanie_sieci.html", MIME_HTML)
-                            },
-                        )
-                        DropdownMenuItem(
-                            text = { Text(tr("Zapisz jako Markdown")) },
-                            onClick = {
-                                menuOpen = false
-                                exportMarkdown("podsumowanie_sieci.md", MIME_MARKDOWN)
-                            },
-                        )
-                        DropdownMenuItem(
-                            text = { Text(tr("Zapisz jako tekst")) },
-                            onClick = {
-                                menuOpen = false
-                                exportText("podsumowanie_sieci.txt", MIME_TEXT)
-                            },
-                        )
-                        DropdownMenuItem(
-                            text = { Text(tr("Zapisz jako CSV (arkusz)")) },
-                            onClick = {
-                                menuOpen = false
-                                exportCsv("podsumowanie_sieci.csv", MIME_CSV)
-                            },
-                        )
-                        DropdownMenuItem(
-                            text = { Text(stringResource(Res.string.coverage_export_all)) },
-                            onClick = {
-                                menuOpen = false
-                                exportCoverage("zasieg_sieci.kml", MIME_KML)
-                            },
-                        )
+                    // The box gives the list the width of its button, not of the whole bar.
+                    Box {
+                        IconButton(onClick = { menuOpen = true }) {
+                            Icon(
+                                MeshtasticIcons.Download,
+                                contentDescription = null,
+                                tint = MaterialTheme.colorScheme.primary,
+                            )
+                        }
+                        DropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
+                            DropdownMenuItem(
+                                text = { Text(tr("Zapisz jako PDF")) },
+                                onClick = {
+                                    menuOpen = false
+                                    exportPdf("podsumowanie_sieci.pdf", MIME_PDF)
+                                },
+                            )
+                            DropdownMenuItem(
+                                text = { Text(tr("Zapisz jako strona HTML")) },
+                                onClick = {
+                                    menuOpen = false
+                                    exportHtml("podsumowanie_sieci.html", MIME_HTML)
+                                },
+                            )
+                            DropdownMenuItem(
+                                text = { Text(tr("Zapisz jako Markdown")) },
+                                onClick = {
+                                    menuOpen = false
+                                    exportMarkdown("podsumowanie_sieci.md", MIME_MARKDOWN)
+                                },
+                            )
+                            DropdownMenuItem(
+                                text = { Text(tr("Zapisz jako tekst")) },
+                                onClick = {
+                                    menuOpen = false
+                                    exportText("podsumowanie_sieci.txt", MIME_TEXT)
+                                },
+                            )
+                            DropdownMenuItem(
+                                text = { Text(tr("Zapisz jako CSV (arkusz)")) },
+                                onClick = {
+                                    menuOpen = false
+                                    exportCsv("podsumowanie_sieci.csv", MIME_CSV)
+                                },
+                            )
+                            DropdownMenuItem(
+                                text = { Text(stringResource(Res.string.coverage_export_all)) },
+                                onClick = {
+                                    menuOpen = false
+                                    exportCoverage("zasieg_sieci.kml", MIME_KML)
+                                },
+                            )
+                        }
                     }
                 },
             )

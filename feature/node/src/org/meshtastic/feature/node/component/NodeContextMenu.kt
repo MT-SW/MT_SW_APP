@@ -101,7 +101,7 @@ fun NodeContextMenu(
     onSetDisplayName: () -> Unit = {},
     onAskPresence: (() -> Unit)? = null,
 ) {
-    DropdownMenu(expanded = expanded, onDismissRequest = onDismiss) {
+    DropdownMenu(expanded = expanded, onDismissRequest = onDismiss, matchAnchorWidth = false) {
         DropdownMenuGroup(shapes = MenuDefaults.groupShapes()) {
             MessageMenuItem(node, ourNode, onMessage, onDismiss)
             MenuItem(
@@ -150,7 +150,7 @@ fun LocalNodeContextMenu(
     onEditName: (() -> Unit)? = null,
     onShareContact: (() -> Unit)? = null,
 ) {
-    DropdownMenu(expanded = expanded, onDismissRequest = onDismiss) {
+    DropdownMenu(expanded = expanded, onDismissRequest = onDismiss, matchAnchorWidth = false) {
         DropdownMenuGroup(shapes = MenuDefaults.groupShapes()) {
             onUpdateStatus?.let { LocalMenuItem(MeshtasticIcons.Notes, Res.string.update_status, it, onDismiss) }
             onEditName?.let { LocalMenuItem(MeshtasticIcons.Edit, Res.string.edit_name, it, onDismiss) }

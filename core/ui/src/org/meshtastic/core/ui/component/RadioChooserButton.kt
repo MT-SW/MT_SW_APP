@@ -36,7 +36,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -53,7 +52,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
@@ -292,7 +290,7 @@ private fun RadioChooserBubble(expanded: Boolean, onDismiss: () -> Unit, content
     val accent = MaterialTheme.colorScheme.primary
     val decor = rememberDecorFor(accent, accent, enabled = true)
     if (!decor.custom) {
-        org.meshtastic.core.ui.component.DropdownMenu(expanded = expanded, onDismissRequest = onDismiss) { content() }
+        DropdownMenu(expanded = expanded, onDismissRequest = onDismiss) { content() }
         return
     }
     val shape = RoundedCornerShape(BUBBLE_CORNER_DP.dp)
@@ -302,10 +300,7 @@ private fun RadioChooserBubble(expanded: Boolean, onDismiss: () -> Unit, content
         expanded = expanded,
         onDismissRequest = onDismiss,
         offset = DpOffset(0.dp, BUBBLE_GAP_DP.dp),
-        shape = RectangleShape,
-        containerColor = Color.Transparent,
-        tonalElevation = 0.dp,
-        shadowElevation = 0.dp,
+        framed = false,
     ) {
         // The margin gives the shadow room, so the menu window does not cut the edges of the bubble.
         ProvideAppDensity(appDensity) {

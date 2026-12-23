@@ -295,48 +295,51 @@ fun OnDemandLogScreen(viewModel: OnDemandLogViewModel, onNavigateUp: () -> Unit)
                     ) {
                         Icon(imageVector = iconShare, contentDescription = stringResource(Res.string.on_demand_share))
                     }
-                    IconButton(enabled = hasAnswers, onClick = { menuOpen = true }) {
-                        Icon(
-                            imageVector = iconDownload,
-                            contentDescription = stringResource(Res.string.on_demand_export),
-                        )
-                    }
-                    DropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
-                        DropdownMenuItem(
-                            text = { Text(stringResource(Res.string.on_demand_export_pdf)) },
-                            onClick = {
-                                menuOpen = false
-                                exportPdf("diagnostyka_na_zadanie.pdf", MIME_PDF)
-                            },
-                        )
-                        DropdownMenuItem(
-                            text = { Text(stringResource(Res.string.on_demand_export_html)) },
-                            onClick = {
-                                menuOpen = false
-                                exportHtml("diagnostyka_na_zadanie.html", MIME_HTML)
-                            },
-                        )
-                        DropdownMenuItem(
-                            text = { Text(stringResource(Res.string.on_demand_export_markdown)) },
-                            onClick = {
-                                menuOpen = false
-                                exportMarkdown("diagnostyka_na_zadanie.md", MIME_MARKDOWN)
-                            },
-                        )
-                        DropdownMenuItem(
-                            text = { Text(stringResource(Res.string.on_demand_export_text)) },
-                            onClick = {
-                                menuOpen = false
-                                exportText("diagnostyka_na_zadanie.txt", MIME_TEXT)
-                            },
-                        )
-                        DropdownMenuItem(
-                            text = { Text(stringResource(Res.string.on_demand_export_csv)) },
-                            onClick = {
-                                menuOpen = false
-                                exportCsv("diagnostyka_na_zadanie.csv", MIME_CSV)
-                            },
-                        )
+                    // The box gives the list the width of its button, not of the whole bar.
+                    Box {
+                        IconButton(enabled = hasAnswers, onClick = { menuOpen = true }) {
+                            Icon(
+                                imageVector = iconDownload,
+                                contentDescription = stringResource(Res.string.on_demand_export),
+                            )
+                        }
+                        DropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
+                            DropdownMenuItem(
+                                text = { Text(stringResource(Res.string.on_demand_export_pdf)) },
+                                onClick = {
+                                    menuOpen = false
+                                    exportPdf("diagnostyka_na_zadanie.pdf", MIME_PDF)
+                                },
+                            )
+                            DropdownMenuItem(
+                                text = { Text(stringResource(Res.string.on_demand_export_html)) },
+                                onClick = {
+                                    menuOpen = false
+                                    exportHtml("diagnostyka_na_zadanie.html", MIME_HTML)
+                                },
+                            )
+                            DropdownMenuItem(
+                                text = { Text(stringResource(Res.string.on_demand_export_markdown)) },
+                                onClick = {
+                                    menuOpen = false
+                                    exportMarkdown("diagnostyka_na_zadanie.md", MIME_MARKDOWN)
+                                },
+                            )
+                            DropdownMenuItem(
+                                text = { Text(stringResource(Res.string.on_demand_export_text)) },
+                                onClick = {
+                                    menuOpen = false
+                                    exportText("diagnostyka_na_zadanie.txt", MIME_TEXT)
+                                },
+                            )
+                            DropdownMenuItem(
+                                text = { Text(stringResource(Res.string.on_demand_export_csv)) },
+                                onClick = {
+                                    menuOpen = false
+                                    exportCsv("diagnostyka_na_zadanie.csv", MIME_CSV)
+                                },
+                            )
+                        }
                     }
                 },
                 onClickChip = {},
