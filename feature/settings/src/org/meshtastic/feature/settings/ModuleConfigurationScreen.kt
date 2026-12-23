@@ -57,8 +57,7 @@ fun ModuleConfigurationScreen(
     val modules =
         remember(state.metadata, deviceRole, hiddenFeaturesUnlocked) {
             if (hiddenFeaturesUnlocked) {
-                // Unlocking bypasses the device's gate, not the platform's: web has no TAK destination.
-                ModuleRoute.entries.filter { it != ModuleRoute.TAK || settingsPlatform.tak }
+                ModuleRoute.entries.toList()
             } else {
                 ModuleRoute.filterExcludedFrom(state.metadata, deviceRole)
             }

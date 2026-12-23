@@ -40,7 +40,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.zacsweers.metrox.viewmodel.metroViewModel
@@ -49,16 +48,11 @@ import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 import org.meshtastic.core.model.Capabilities
 import org.meshtastic.core.model.Channel
-import org.meshtastic.core.model.getColorFrom
 import org.meshtastic.core.repository.TakPrefs
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.back
 import org.meshtastic.core.resources.cancel
 import org.meshtastic.core.resources.export_tak_data_package
-import org.meshtastic.core.resources.schema_tak_role
-import org.meshtastic.core.resources.schema_tak_team
-import org.meshtastic.core.resources.tak
-import org.meshtastic.core.resources.tak_config
 import org.meshtastic.core.resources.tak_server
 import org.meshtastic.core.resources.tak_server_certs_notice
 import org.meshtastic.core.resources.tak_server_channel
@@ -113,87 +107,9 @@ import org.meshtastic.core.ui.icon.PlayArrow
 import org.meshtastic.core.ui.icon.Refresh
 import org.meshtastic.core.ui.icon.Share
 import org.meshtastic.core.ui.icon.Warning
-import org.meshtastic.feature.settings.navigation.ModuleRoute
-import org.meshtastic.feature.settings.radio.RadioConfigViewModel
-import org.meshtastic.feature.settings.radio.RebootBehavior
-import org.meshtastic.feature.settings.radio.ResponseState
-import org.meshtastic.feature.settings.search.SettingsSearchCatalog
 import org.meshtastic.feature.settings.tak.TakPermissionHandler
 import org.meshtastic.feature.settings.tak.TakServerViewModel
 import org.meshtastic.feature.settings.tak.rememberDataPackageExporter
-import org.meshtastic.proto.MemberRole
-import org.meshtastic.proto.ModuleConfig
-import org.meshtastic.proto.Team
-
-// ── TAK Config Screen (Module Settings) ─────────────────────────────────────
-// Shows only the firmware module config: team and role dropdowns.
-
-@Composable
-fun TAKConfigScreen(viewModel: RadioConfigViewModel, onBack: () -> Unit) {
-    val state by viewModel.radioConfigState.collectAsStateWithLifecycle()
-    val takConfig = state.moduleConfig.tak ?: ModuleConfig.TAKConfig.Builder().build()
-    val formState = rememberConfigState(initialValue = takConfig)
-
-    val effectiveResponseState =
-        when (state.responseState) {
-            is ResponseState.Loading -> ResponseState.Empty
-            else -> state.responseState
-        }
-
-    RadioConfigScreenList(
-        rebootBehavior = RebootBehavior.ALWAYS,
-        title = stringResource(Res.string.tak),
-        onBack = onBack,
-        configState = formState,
-        enabled = state.connected,
-        responseState = effectiveResponseState,
-        showConnectPrompt = state.connectPromptVisible,
-        onDismissPacketResponse = viewModel::clearPacketResponse,
-        onSave = {
-            val config = ModuleConfig.Builder().also { wb -> wb.tak = it }.build()
-            viewModel.setModuleConfig(config)
-        },
-    ) {
-        fieldItem(SettingsSearchCatalog.fieldKeys(ModuleRoute.TAK.route)) {
-            TakConfigCard(
-                team = formState.value.team,
-                role = formState.value.role,
-                enabled = state.connected,
-                onTeamSelected = { formState.value = formState.value.newBuilder().also { wb -> wb.team = it }.build() },
-                onRoleSelected = { formState.value = formState.value.newBuilder().also { wb -> wb.role = it }.build() },
-            )
-        }
-    }
-}
-
-/** Stateless TAK team/role config card — previewable without DI. */
-@Composable
-internal fun TakConfigCard(
-    team: Team,
-    role: MemberRole,
-    enabled: Boolean,
-    onTeamSelected: (Team) -> Unit,
-    onRoleSelected: (MemberRole) -> Unit,
-) {
-    TitledCard(title = stringResource(Res.string.tak_config)) {
-        DropDownPreference(
-            title = stringResource(Res.string.schema_tak_team),
-            modifier = Modifier.settingsField(Res.string.schema_tak_team),
-            enabled = enabled,
-            selectedItem = team,
-            itemColor = { Color(getColorFrom(it)) },
-            onItemSelected = onTeamSelected,
-        )
-        HorizontalDivider()
-        DropDownPreference(
-            title = stringResource(Res.string.schema_tak_role),
-            modifier = Modifier.settingsField(Res.string.schema_tak_role),
-            enabled = enabled,
-            selectedItem = role,
-            onItemSelected = onRoleSelected,
-        )
-    }
-}
 
 // ── TAK Server Screen (Settings → Advanced) ─────────────────────────────────
 // App-local TAK server controls: enable/disable, export data package, debug test harness.

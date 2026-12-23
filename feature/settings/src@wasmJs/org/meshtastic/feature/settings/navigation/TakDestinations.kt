@@ -21,11 +21,13 @@ import androidx.navigation3.runtime.EntryProviderScope
 import androidx.navigation3.runtime.NavBackStack
 import androidx.navigation3.runtime.NavKey
 import org.meshtastic.feature.settings.radio.RadioConfigViewModel
+import org.meshtastic.feature.settings.radio.component.TAKConfigScreen
 
-// TAK/ATAK requires an inbound TLS listener core:takserver can never provide on wasmJs; both destinations are
-// already hidden from normal navigation via settingsPlatform.tak (see ModuleRoute.kt / RadioConfig.kt).
-
-@Composable actual fun TakModuleConfigContent(viewModel: RadioConfigViewModel, onBack: () -> Unit) = Unit
+// The TAK server needs an inbound TLS listener, which a browser cannot open, so its screen is not registered (and its
+// entry is hidden through settingsPlatform.tak). The module's team and role are ordinary radio settings.
+@Composable
+actual fun TakModuleConfigContent(viewModel: RadioConfigViewModel, onBack: () -> Unit) =
+    TAKConfigScreen(viewModel, onBack = onBack)
 
 actual fun EntryProviderScope<NavKey>.registerTakServerDestination(backStack: NavBackStack<NavKey>) {
     // Intentionally registers no destination.

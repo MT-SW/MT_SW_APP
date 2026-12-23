@@ -54,7 +54,6 @@ import org.meshtastic.core.resources.store_forward
 import org.meshtastic.core.resources.tak
 import org.meshtastic.core.resources.telemetry
 import org.meshtastic.core.resources.traffic_management
-import org.meshtastic.feature.settings.settingsPlatform
 import org.meshtastic.proto.AdminMessage
 import org.meshtastic.proto.Config
 import org.meshtastic.proto.DeviceMetadata
@@ -156,7 +155,7 @@ enum class ModuleRoute(
         SettingsRoute.TAK,
         Res.drawable.ic_group,
         AdminMessage.ModuleConfigType.TAK_CONFIG.value,
-        isSupported = { it.supportsTakConfig && settingsPlatform.tak },
+        isSupported = { it.supportsTakConfig },
         isApplicable = { it == Config.DeviceConfig.Role.TAK || it == Config.DeviceConfig.Role.TAK_TRACKER },
     ),
 

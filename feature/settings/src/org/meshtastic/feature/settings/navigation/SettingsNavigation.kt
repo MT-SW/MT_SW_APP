@@ -583,7 +583,7 @@ fun EntryProviderScope<NavKey>.settingsGraph(
     }
 }
 
-/** The [ModuleRoute.TAK] screen; empty on web, which hides the entry but can still be deep linked here. */
+/** The [ModuleRoute.TAK] screen: the module's team and role. */
 @Composable expect fun TakModuleConfigContent(viewModel: RadioConfigViewModel, onBack: () -> Unit)
 
 /**
