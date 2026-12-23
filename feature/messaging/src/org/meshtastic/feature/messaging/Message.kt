@@ -19,6 +19,7 @@
 package org.meshtastic.feature.messaging
 
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.expandHorizontally
 import androidx.compose.animation.expandVertically
@@ -66,6 +67,7 @@ import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -89,7 +91,9 @@ import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalClipboard
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
@@ -104,6 +108,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.PreviewLightDark
+import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -158,6 +163,7 @@ import org.meshtastic.core.ui.component.ButtonRow
 import org.meshtastic.core.ui.component.FloatingBarAbove
 import org.meshtastic.core.ui.component.InlineStyle
 import org.meshtastic.core.ui.component.InputFieldShape
+import org.meshtastic.core.ui.component.MESSAGE_ARRIVE_MS
 import org.meshtastic.core.ui.component.ProgressLine
 import org.meshtastic.core.ui.component.ProgressSpinner
 import org.meshtastic.core.ui.component.ShareContactDialog
@@ -767,6 +773,8 @@ fun MessageScreen(
                             )
                         }
                         MessageInput(
+                            newestMessageId =
+                            if (pagedMessages.itemCount > 0) pagedMessages.peek(0)?.uuid else null,
                             isEnabled = connectionState is ConnectionState.Connected,
                             isHomoglyphEncodingEnabled = homoglyphEncodingEnabled,
                             textFieldState = messageInputState,
@@ -1178,8 +1186,37 @@ internal fun MessageInput(
     mentionCandidates: ImmutableMap<String, MentionCandidate>,
     modifier: Modifier = Modifier,
     maxByteSize: Int = MESSAGE_COMPOSER_MAX_BYTES,
+    newestMessageId: Long? = null,
     onSendMessage: () -> Unit,
 ) {
+    // MT_SW: sending empties the box at once, but the message reaches the list a moment later. Closing the room above
+    // and in the box at once moved the bubbles down first and up after. So the room is held until the message is there
+    // and then given back together with its entrance.
+    var holding by remember { mutableStateOf(false) }
+    var followSend by remember { mutableStateOf(false) }
+    var sentOver by remember { mutableStateOf<Long?>(null) }
+    var fieldHeight by remember { mutableIntStateOf(0) }
+    val send: () -> Unit = {
+        sentOver = newestMessageId
+        holding = true
+        followSend = true
+        onSendMessage()
+    }
+    LaunchedEffect(holding, newestMessageId) {
+        if (!holding) return@LaunchedEffect
+        // Nothing may arrive (the message waits or was refused): the room is not held for ever.
+        if (newestMessageId == sentOver) delay(SEND_HOLD_MS)
+        Logger.i { "Wiadomości: po wysłaniu zwalniam miejsce, w liście: ${newestMessageId != sentOver}" }
+        holding = false
+    }
+    val typing = textFieldState.text.isNotBlank()
+    LaunchedEffect(typing) {
+        if (typing) {
+            holding = false
+            followSend = false
+        }
+    }
+
     val currentTextRaw = textFieldState.text.toString()
 
     val currentText =
@@ -1239,7 +1276,7 @@ internal fun MessageInput(
         if (mentionActive) {
             insertMention(suggestions.first())
         } else if (canSend) {
-            onSendMessage()
+            send()
         }
     }
 
@@ -1281,7 +1318,7 @@ internal fun MessageInput(
                         // its progress in the bar above the field.
                         ChatImageUploader.start(bytesToSend, mime) { url ->
                             textFieldState.setTextAndPlaceCursorAtEnd(url)
-                            onSendMessage()
+                            send()
                         }
                     },
                 ) {
@@ -1324,13 +1361,17 @@ internal fun MessageInput(
         // The row takes no room while the field is empty. It opens and closes by its height, so the messages above
         // move with it in one movement, down as well as up.
         val showTools = isEnabled && isFocused && currentText.length >= FORMATTING_TOOLBAR_MIN_CHARS
-        val showRow = isEnabled && (textFieldState.text.isNotBlank() || splitChunkCount > 1 || showTools)
+        val showRow = isEnabled && (textFieldState.text.isNotBlank() || splitChunkCount > 1 || showTools || holding)
         val motion = rememberMotionScale(UiOptions.MESSAGE_MOTION_SCALE)
         val rowMillis = (COMPOSER_ROW_MILLIS * motion).roundToInt()
+        // After sending, the row closes with the timing of the arriving message, so both are one movement.
+        val closeMillis = if (followSend) (MESSAGE_ARRIVE_MS * motion).roundToInt() else rowMillis
+        val closing =
+            tween<IntSize>(closeMillis, if (followSend) FOLLOW_DELAY_MS else 0, easing = FastOutSlowInEasing)
         AnimatedVisibility(
             visible = showRow,
             enter = expandVertically(tween(rowMillis), expandFrom = Alignment.Top) + fadeIn(tween(rowMillis)),
-            exit = shrinkVertically(tween(rowMillis), shrinkTowards = Alignment.Top) + fadeOut(tween(rowMillis)),
+            exit = shrinkVertically(closing, shrinkTowards = Alignment.Top) + fadeOut(tween(closeMillis)),
         ) {
             Row(
                 modifier = Modifier.fillMaxWidth().heightIn(min = COMPOSER_ROW_MIN_HEIGHT),
@@ -1339,7 +1380,7 @@ internal fun MessageInput(
                 OutgoingTranslateAction(
                     textFieldState = textFieldState,
                     isEnabled = isEnabled,
-                    onSendMessage = onSendMessage,
+                    onSendMessage = send,
                 )
                 // MT_SW: the hint that the message will go out as several packets sits between the two.
                 if (isEnabled && splitChunkCount > 1) {
@@ -1389,7 +1430,9 @@ internal fun MessageInput(
             ),
             modifier =
             // A new line of a long message opens gradually, so the messages above do not hop.
-            Modifier.smoothHeight()
+            Modifier.smoothHeight(withArrival = followSend)
+                .heightIn(min = if (holding) with(LocalDensity.current) { fieldHeight.toDp() } else 0.dp)
+                .onSizeChanged { if (!holding) fieldHeight = it.height }
                 .fillMaxWidth()
                 .padding(start = 8.dp, end = 8.dp, top = 4.dp, bottom = INPUT_BOTTOM_GAP)
                 .elementLook(UiOptions.GROUP_INPUT, InputFieldShape)
@@ -1685,4 +1728,10 @@ private const val LIST_SHOW_FALLBACK_MS = 1200L
 
 /** How long the row of tools above the field takes to open or close, at the normal message animation speed. */
 private const val COMPOSER_ROW_MILLIS = 220
+
+/** The longest the room is held after sending, when the message does not show up in the list. */
+private const val SEND_HOLD_MS = 700L
+
+/** About the two frames an arriving message waits before it moves. */
+private const val FOLLOW_DELAY_MS = 32
 private const val SCROLL_FAB_DELAY_MS = 450L

@@ -161,13 +161,16 @@ internal fun rememberMessageReveal(
         state.startedAt = start
     }
 
-    // A message of one's own is never held: sending also means wanting to see the end.
-    var ownShown by remember(contactKey) { mutableStateOf<Long?>(null) }
+    // A message of one's own is never held: sending also means wanting to see the end. The newest message of either side
+    // is remembered, so the first own one after a received one is followed too (it used to stay below the screen).
+    var lastNewest by remember(contactKey) { mutableStateOf<Long?>(null) }
     LaunchedEffect(state, messages.itemCount, listReady) {
         if (!enabled || messages.itemCount == 0) return@LaunchedEffect
-        val newest = messages.peek(0)?.takeIf { it.fromLocal } ?: return@LaunchedEffect
-        if (listReady && ownShown != null && ownShown != newest.uuid) state.showAll(listState, messages)
-        ownShown = newest.uuid
+        val newest = messages.peek(0) ?: return@LaunchedEffect
+        if (listReady && newest.fromLocal && lastNewest != null && lastNewest != newest.uuid) {
+            state.showAll(listState, messages)
+        }
+        lastNewest = newest.uuid
     }
 
     LaunchedEffect(state, enabled, listReady) {
@@ -202,6 +205,10 @@ internal fun rememberMessageReveal(
             try {
                 // Straight there: the message itself grows in and pushes the older ones up.
                 listState.scrollToItem(index)
+                Logger.i {
+                    "Wiadomości: wpuszczam nową, czekało ${waiting.size}, pozycja $index, lista na " +
+                        "${listState.firstVisibleItemIndex}/${listState.firstVisibleItemScrollOffset}"
+                }
             } catch (e: CancellationException) {
                 // A finger on the list stops the slide; the queue waits until the person is back at the end.
                 currentCoroutineContext().ensureActive()

@@ -65,7 +65,7 @@ private const val CHART_STEPS = 8
 private const val NUMBER_MS = 600
 private const val EXPAND_MS = 260
 private const val COLOR_MS = 400
-private const val ARRIVE_MS = 380
+const val MESSAGE_ARRIVE_MS = 380
 private const val ARRIVE_RISE_DP = 40
 private const val ARRIVE_MAX_SCALE = 2f
 private const val ARRIVE_GROW_FROM = 0.7f
@@ -243,7 +243,7 @@ fun Modifier.arriveIn(
             repeat(ARRIVE_PREPARE_FRAMES) { withFrameNanos {} }
             progress.animateTo(
                 1f,
-                tween((ARRIVE_MS * scale).roundToInt().coerceAtLeast(1), easing = FastOutSlowInEasing),
+                tween((MESSAGE_ARRIVE_MS * scale).roundToInt().coerceAtLeast(1), easing = FastOutSlowInEasing),
             )
         } finally {
             running(false)
@@ -309,7 +309,7 @@ fun Modifier.smoothHeight(anchorBottom: Boolean = true, withArrival: Boolean = f
         val height =
             holder.animation ?: Animatable(placeable.height, Int.VectorConverter).also { holder.animation = it }
         if (height.targetValue != placeable.height) {
-            val base = if (withArrival) ARRIVE_MS else SETTLE_HEIGHT_MS
+            val base = if (withArrival) MESSAGE_ARRIVE_MS else SETTLE_HEIGHT_MS
             val millis = (base * scale).roundToInt().coerceAtLeast(1)
             scope.launch {
                 if (withArrival) {
