@@ -8,5 +8,7 @@
     <string name="later_schedule">Programma l'invio</string>
     <string name="auto_retry_title">Ritenta automaticamente</string>
     <string name="later_info">Il messaggio aspetta su questo dispositivo e parte quando la radio risente la persona e non risulta assente (in un canale: quando sente qualcuno), oppure all'ora scelta. L'app deve essere in esecuzione e collegata alla radio; altrimenti parte più tardi. Si può annullare sopra il campo di testo. Non è nei backup.</string>
-    <string name="auto_retry_info">Un messaggio non partito viene inviato ancora una volta quando la radio riceve un pacchetto dalla rete (non tuo e non da internet). Un solo tentativo.</string>
+    <string name="auto_retry_info">Dopo un errore l'app aspetta un pacchetto dalla rete e invia una volta; poi pause di 5, 10 e 15 minuti; poi aspetta 5 pacchetti e ricomincia. Un successo azzera le pause. Un messaggio alla volta, solo delle ultime 24 ore. Se si è persa solo la conferma, il destinatario può riceverlo due volte.</string>
+    <string name="auto_retry_turn_off">Disattiva il nuovo tentativo automatico</string>
+    <string name="auto_retry_turn_on">Attiva il nuovo tentativo automatico</string>
 </resources>

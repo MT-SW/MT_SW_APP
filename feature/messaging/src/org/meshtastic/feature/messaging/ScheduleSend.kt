@@ -52,6 +52,7 @@ import org.jetbrains.compose.resources.stringResource
 import org.meshtastic.core.common.util.DateFormatter
 import org.meshtastic.core.common.util.nowInstant
 import org.meshtastic.core.resources.Res
+import org.meshtastic.core.resources.auto_retry_info
 import org.meshtastic.core.resources.later_at_time
 import org.meshtastic.core.resources.later_available
 import org.meshtastic.core.resources.later_chip
@@ -117,7 +118,7 @@ internal fun ScheduleSendWindow(
         title = stringResource(Res.string.later_title),
         onDismiss = onDismiss,
         compact = true,
-        info = { InfoButton(Res.string.later_title, Res.string.later_info) },
+        info = { InfoButton(Res.string.later_title, Res.string.later_info, Res.string.auto_retry_info) },
     ) {
         Button(onClick = onWhenAvailable, modifier = Modifier.align(Alignment.CenterHorizontally)) {
             Text(stringResource(if (directChat) Res.string.later_available else Res.string.later_in_range))

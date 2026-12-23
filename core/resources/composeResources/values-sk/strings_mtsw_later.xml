@@ -8,5 +8,7 @@
     <string name="later_schedule">Naplánovať odoslanie</string>
     <string name="auto_retry_title">Automatické opakovanie</string>
     <string name="later_info">Správa čaká v tomto zariadení a odíde, keď rádio človeka znova počuje a nie je označený ako neprítomný (v kanáli: keď niekoho začuje), alebo vo zvolený čas. Aplikácia musí bežať a byť pripojená k rádiu; inak odíde neskôr. Zrušiť ju možno nad poľom na písanie. Nie je v zálohách.</string>
-    <string name="auto_retry_info">Neodoslaná správa sa pošle ešte raz, keď rádio prijme paket zo siete (nie váš a nie z internetu). Len jeden pokus.</string>
+    <string name="auto_retry_info">Po chybe aplikácia čaká na paket zo siete a pošle raz; potom prestávky 5, 10 a 15 minút; potom čaká na 5 paketov a začne odznova. Úspech prestávky vynuluje. Po jednej správe, len za posledných 24 hodín. Ak sa stratilo iba potvrdenie, príjemca ju môže dostať dvakrát.</string>
+    <string name="auto_retry_turn_off">Vypnúť automatické opakovanie</string>
+    <string name="auto_retry_turn_on">Zapnúť automatické opakovanie</string>
 </resources>

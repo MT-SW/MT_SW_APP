@@ -278,7 +278,6 @@ class AppSettingsBackupImpl(
                 // A running return plan and messages waiting for a node belong to this installation and radio.
                 "field_return_plan",
                 "field_waiting_messages",
-                "field_retried_messages",
                 "history_gap_since",
                 "whats_new_seen_build",
                 "whats_new_seen_stable",

@@ -61,15 +61,10 @@ interface FieldGuardPrefs {
 
     fun remove(id: Long)
 
-    /** The person's choice: a failed message is sent once more by itself when our radio hears the mesh again. */
+    /** The person's choice: failed messages are sent again by themselves once our radio hears the mesh again. */
     val autoRetry: StateFlow<Boolean>
 
     fun setAutoRetry(on: Boolean)
-
-    /** Messages already sent again by themselves, so that none is tried twice. */
-    val retried: StateFlow<Set<Long>>
-
-    fun markRetried(uuid: Long)
 }
 
 /** Watches the return plan and sends the waiting messages. */

@@ -8,5 +8,7 @@
     <string name="later_schedule">Ajasta lähetys</string>
     <string name="auto_retry_title">Automaattinen uusinta</string>
     <string name="later_info">Viesti odottaa tässä laitteessa ja lähtee, kun radio kuulee henkilön taas eikä häntä ole merkitty poissa olevaksi (kanavalla: kun kuulee jonkun), tai valittuna aikana. Sovelluksen on oltava käynnissä ja yhteydessä radioon; muuten viesti lähtee myöhemmin. Sen voi perua kirjoituskentän yläpuolelta. Se ei kuulu varmuuskopioihin.</string>
-    <string name="auto_retry_info">Lähtemätön viesti lähetetään kerran uudelleen, kun radio vastaanottaa verkosta paketin (ei omaa eikä internetistä). Vain yksi yritys.</string>
+    <string name="auto_retry_info">Virheen jälkeen sovellus odottaa verkosta pakettia ja lähettää kerran; sitten 5, 10 ja 15 minuutin tauot; sitten se odottaa 5 pakettia ja aloittaa alusta. Onnistuminen nollaa tauot. Viesti kerrallaan, vain viimeisen vuorokauden viestit. Jos vain kuittaus katosi, vastaanottaja voi saada viestin kahdesti.</string>
+    <string name="auto_retry_turn_off">Poista automaattinen uusinta käytöstä</string>
+    <string name="auto_retry_turn_on">Ota automaattinen uusinta käyttöön</string>
 </resources>

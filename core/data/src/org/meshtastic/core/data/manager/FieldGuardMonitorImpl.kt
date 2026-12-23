@@ -30,6 +30,7 @@ import org.meshtastic.core.common.util.nowMillis
 import org.meshtastic.core.common.util.nowSeconds
 import org.meshtastic.core.common.util.safeCatching
 import org.meshtastic.core.model.ContactKey
+import org.meshtastic.core.model.Message
 import org.meshtastic.core.model.MessageStatus
 import org.meshtastic.core.model.Node
 import org.meshtastic.core.model.NodePresence
@@ -42,6 +43,7 @@ import org.meshtastic.core.repository.MeshNotificationManager
 import org.meshtastic.core.repository.NodeManager
 import org.meshtastic.core.repository.PacketRepository
 import org.meshtastic.core.repository.ReturnPlan
+import org.meshtastic.core.repository.ServiceRepository
 import org.meshtastic.core.repository.SosController
 import org.meshtastic.core.repository.SosPrefs
 import org.meshtastic.core.repository.WaitingMessage
@@ -72,10 +74,6 @@ private val OUT_OF_RANGE_ERRORS =
 
 private const val RETRY_AGE_MS = 24 * 60 * 60 * 1000L
 
-/** A packet heard this soon after a message was sent says nothing new about the range. */
-private const val SETTLE_SECONDS = 90
-private const val MILLIS_PER_SECOND = 1000L
-
 @SingleIn(AppScope::class)
 @ContributesBinding(AppScope::class)
 class FieldGuardMonitorImpl(
@@ -88,14 +86,25 @@ class FieldGuardMonitorImpl(
     private val notifications: MeshNotificationManager,
     private val meshLogRepository: MeshLogRepository,
     private val packetRepository: PacketRepository,
+    private val serviceRepository: ServiceRepository,
 ) : FieldGuardMonitor {
     /** Ids already handed to the radio; the store removes them a moment later. */
     private val handled = mutableSetOf<Long>()
 
-    /** The newest packet of the mesh that the automatic retry has already answered. */
-    private var retriedUpTo = 0
+    private val backoff = RetryBackoff()
+
+    /** The message sent again whose outcome is awaited, and how often each one was sent in this run of the app. */
+    private var inFlight: Long? = null
+    private val attempts = mutableMapOf<Long, Int>()
 
     override fun start(scope: CoroutineScope) {
+        scope.launch {
+            serviceRepository.meshPacketFlow.collect { packet ->
+                // Only what our radio received from someone else: that says the mesh is in range.
+                val ours = nodeManager.myNodeNum.value
+                if (packet.from != 0 && packet.from != ours && packet.via_mqtt != true) backoff.packetHeard(nowMillis)
+            }
+        }
         scope.launch {
             while (isActive) {
                 safeCatching { checkPlan() }.onFailure { Logger.e(it) { "Return guard failed" } }
@@ -197,29 +206,55 @@ class FieldGuardMonitorImpl(
     }
 
     /**
-     * With the automatic retry on: once our radio hears the mesh after a message has failed to get out, it is sent once
-     * more, in its own place in the chat. Never more than once, and never a message older than a day.
+     * With the automatic retry on: failed messages are sent once more, one at a time, at the pace of [RetryBackoff].
+     * Never a message older than a day.
      */
     private suspend fun retryFailed() {
         if (!prefs.autoRetry.value || connection.connectionState.value !is ConnectionState.Connected) return
-        val heard = newestHeardByRadio()
-        // Nothing new over the air since the last look: there is no reason to read the chats again.
-        if (heard <= retriedUpTo) return
-        retriedUpTo = heard
+        val failed = mutableListOf<Pair<String, Message>>()
+        var found = false
         for (contact in packetRepository.getContacts().first().keys) {
-            val failed =
+            val own =
                 packetRepository
                     .getMessagesFrom(contact, limit = RESEND_LOOKED_AT) { Node(num = 0) }
                     .first()
-                    .filter { it.fromLocal && it.status == MessageStatus.ERROR }
-                    .filter { it.routingError in OUT_OF_RANGE_ERRORS && it.uuid !in prefs.retried.value }
-                    .filter { nowMillis - it.receivedTime < RETRY_AGE_MS }
-                    .filter { heard > it.receivedTime / MILLIS_PER_SECOND + SETTLE_SECONDS }
-            for (message in failed.reversed()) {
-                Logger.i { "Automatic retry: the mesh is heard again, sending a failed message once more" }
-                prefs.markRetried(message.uuid)
-                sendMessage.resend(message.uuid, contact)
+                    .filter { it.fromLocal }
+            val awaited = own.firstOrNull { it.uuid == inFlight }
+            if (awaited != null) found = true
+            when (awaited?.status) {
+                MessageStatus.DELIVERED, MessageStatus.RECEIVED -> {
+                    Logger.i { "Automatic retry: it got through, starting over" }
+                    backoff.reset()
+                    inFlight = null
+                }
+
+                MessageStatus.ERROR -> inFlight = null
+
+                else -> Unit
             }
+            own.filter { it.status == MessageStatus.ERROR && it.routingError in OUT_OF_RANGE_ERRORS }
+                .filter { nowMillis - it.receivedTime < RETRY_AGE_MS }
+                .forEach { failed += contact to it }
         }
+        // A message deleted in the meantime has no outcome to wait for.
+        if (!found) inFlight = null
+        // One at a time: nothing more goes out until the last one has an outcome.
+        if (inFlight != null) return
+        if (failed.isEmpty()) {
+            backoff.reset()
+            return
+        }
+        backoff.failed(nowMillis)
+        if (!backoff.isDue()) return
+        // The one tried least often first, then the oldest: one that cannot get through does not hold back the rest.
+        val (contact, message) =
+            failed.minWith(
+                compareBy<Pair<String, Message>> { attempts[it.second.uuid] ?: 0 }.thenBy { it.second.receivedTime },
+            )
+        Logger.i { "Automatic retry: sending one failed message again (${failed.size} waiting)" }
+        backoff.sent()
+        attempts[message.uuid] = (attempts[message.uuid] ?: 0) + 1
+        inFlight = message.uuid
+        sendMessage.resend(message.uuid, contact)
     }
 }

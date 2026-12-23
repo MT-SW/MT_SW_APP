@@ -8,5 +8,7 @@
     <string name="later_schedule">Tímasetja sendingu</string>
     <string name="auto_retry_title">Sjálfvirk endursending</string>
     <string name="later_info">Skilaboðin bíða í þessu tæki og fara þegar talstöðin heyrir aftur í viðkomandi og hann er ekki merktur fjarverandi (í rás: þegar hún heyrir í einhverjum), eða á völdum tíma. Forritið þarf að vera í gangi og tengt talstöðinni; annars fara þau síðar. Hætta má við fyrir ofan innsláttarreitinn. Þau eru ekki í afritum.</string>
-    <string name="auto_retry_info">Skilaboð sem fóru ekki eru send aftur þegar talstöðin tekur á móti pakka af netinu (ekki eigin og ekki af internetinu). Aðeins ein tilraun.</string>
+    <string name="auto_retry_info">Eftir villu bíður forritið eftir pakka af netinu og sendir einu sinni; síðan hlé í 5, 10 og 15 mínútur; þá bíður það eftir 5 pökkum og byrjar upp á nýtt. Árangur núllstillir hléin. Ein skilaboð í einu, aðeins frá síðustu 24 klukkustundum. Hafi aðeins staðfestingin týnst getur viðtakandinn fengið þau tvisvar.</string>
+    <string name="auto_retry_turn_off">Slökkva á sjálfvirkri endursendingu</string>
+    <string name="auto_retry_turn_on">Kveikja á sjálfvirkri endursendingu</string>
 </resources>

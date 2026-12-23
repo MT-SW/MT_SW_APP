@@ -8,5 +8,7 @@
     <string name="later_schedule">Sceidealaigh an seoladh</string>
     <string name="auto_retry_title">Atriail uathoibríoch</string>
     <string name="later_info">Fanann an teachtaireacht ar an ngléas seo agus imíonn sí nuair a chloiseann an raidió an duine arís agus nach bhfuil sé as láthair (i gcainéal: nuair a chloiseann sé duine ar bith), nó ag an am roghnaithe. Caithfidh an aip a bheith ar siúl agus ceangailte leis an raidió; mura bhfuil, imíonn sí níos déanaí. Is féidir í a chealú os cionn an bhosca. Níl sí sna cúltacaí.</string>
-    <string name="auto_retry_info">Seoltar teachtaireacht nár imigh arís nuair a fhaigheann an raidió paicéad ón líonra (ní do cheann féin ná ón idirlíon). Aon iarracht amháin.</string>
+    <string name="auto_retry_info">Tar éis earráide fanann an aip le paicéad ón líonra agus seolann uair amháin; ansin sosanna 5, 10 agus 15 nóiméad; ansin fanann le 5 phaicéad agus tosaíonn arís. Athshocraíonn rath na sosanna. Teachtaireacht amháin san am, ón 24 uair dheireanacha. Mura gcailltear ach an deimhniú, d'fhéadfadh an faighteoir í a fháil faoi dhó.</string>
+    <string name="auto_retry_turn_off">Múch an atriail uathoibríoch</string>
+    <string name="auto_retry_turn_on">Cuir an atriail uathoibríoch ar siúl</string>
 </resources>

@@ -8,5 +8,7 @@
     <string name="later_schedule">Verzenden plannen</string>
     <string name="auto_retry_title">Automatisch opnieuw</string>
     <string name="later_info">Het bericht wacht op dit apparaat en gaat uit zodra de radio die persoon weer hoort en die niet als afwezig staat (in een kanaal: zodra hij iemand hoort), of op het gekozen tijdstip. De app moet draaien en met de radio verbonden zijn; anders gaat het later uit. Annuleren kan boven het invoerveld. Het zit niet in back-ups.</string>
-    <string name="auto_retry_info">Een niet verzonden bericht wordt nog één keer verzonden zodra de radio een pakket uit het netwerk ontvangt (niet van jezelf of internet). Eén poging.</string>
+    <string name="auto_retry_info">Na een fout wacht de app op een pakket uit het netwerk en verzendt één keer; daarna pauzes van 5, 10 en 15 minuten; dan wacht hij op 5 pakketten en begint opnieuw. Succes zet de pauzes terug. Eén bericht tegelijk, alleen van de laatste 24 uur. Ging alleen de bevestiging verloren, dan kan het dubbel aankomen.</string>
+    <string name="auto_retry_turn_off">Automatisch opnieuw uitschakelen</string>
+    <string name="auto_retry_turn_on">Automatisch opnieuw inschakelen</string>
 </resources>

@@ -64,14 +64,15 @@ import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
+import org.meshtastic.core.common.di.graphAccessorOrNull
 import org.meshtastic.core.model.Message
 import org.meshtastic.core.model.Node
 import org.meshtastic.core.model.NodeAddress
 import org.meshtastic.core.model.QuickChatAction
 import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.alert_bell_text
-import org.meshtastic.core.resources.auto_retry_info
-import org.meshtastic.core.resources.auto_retry_title
+import org.meshtastic.core.resources.auto_retry_turn_off
+import org.meshtastic.core.resources.auto_retry_turn_on
 import org.meshtastic.core.resources.cancel
 import org.meshtastic.core.resources.cancel_reply
 import org.meshtastic.core.resources.clear
@@ -114,7 +115,6 @@ import org.meshtastic.core.ui.component.DropdownMenu
 import org.meshtastic.core.ui.component.DropdownMenuGroup
 import org.meshtastic.core.ui.component.ExtendedFloatingActionButton
 import org.meshtastic.core.ui.component.FloatingActionButton
-import org.meshtastic.core.ui.component.InfoButton
 import org.meshtastic.core.ui.component.MeshtasticDialog
 import org.meshtastic.core.ui.component.MeshtasticTextDialog
 import org.meshtastic.core.ui.component.NodeKeyStatusIcon
@@ -128,7 +128,6 @@ import org.meshtastic.core.ui.component.fabCorner
 import org.meshtastic.core.ui.icon.ArrowBack
 import org.meshtastic.core.ui.icon.ArrowDownward
 import org.meshtastic.core.ui.icon.ChatBubbleOutline
-import org.meshtastic.core.ui.icon.Check
 import org.meshtastic.core.ui.icon.Close
 import org.meshtastic.core.ui.icon.CloudDownload
 import org.meshtastic.core.ui.icon.Copy
@@ -151,7 +150,6 @@ import org.meshtastic.core.ui.icon.Unmuted
 import org.meshtastic.core.ui.icon.Visibility
 import org.meshtastic.core.ui.icon.VisibilityOff
 import org.meshtastic.core.ui.icon.VolumeUp
-import org.meshtastic.core.common.di.graphAccessorOrNull
 import org.meshtastic.feature.messaging.DeliveryInfo
 import org.meshtastic.feature.messaging.InternetHeardButton
 import org.meshtastic.feature.messaging.InternetHeardSection
@@ -571,28 +569,26 @@ private fun OverFlowMenu(
             }
             FilterSettingsMenuItem(onDismiss, onNavigateToFilterSettings)
         }
-        AutoRetryMenuGroup()
+        AutoRetryMenuGroup(onDismiss)
     }
 }
 
-/** The lasting switch of sending failed messages again by themselves; the menu stays open, so it shows its new state. */
+/** The lasting switch of sending failed messages again by themselves, like the other switches of this menu. */
 @Composable
-private fun AutoRetryMenuGroup() {
+private fun AutoRetryMenuGroup(onDismiss: () -> Unit) {
     // No app graph (previews, screenshot tests): no switch.
     val accessors = remember { graphAccessorOrNull<FeatureMessagingCommonMainMtswAccessors>() } ?: return
     val prefs = remember { accessors.fieldGuardPrefs }
     val on by prefs.autoRetry.collectAsStateWithLifecycle()
+    val title = stringResource(if (on) Res.string.auto_retry_turn_off else Res.string.auto_retry_turn_on)
     DropdownMenuGroup(shapes = MenuDefaults.groupShapes()) {
         DropdownMenuItem(
-            text = { Text(stringResource(Res.string.auto_retry_title)) },
-            onClick = { prefs.setAutoRetry(!on) },
-            leadingIcon = { Icon(imageVector = MeshtasticIcons.Refresh, contentDescription = null) },
-            trailingIcon = {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    if (on) Icon(imageVector = MeshtasticIcons.Check, contentDescription = null)
-                    InfoButton(Res.string.auto_retry_title, Res.string.auto_retry_info)
-                }
+            text = { Text(title) },
+            onClick = {
+                onDismiss()
+                prefs.setAutoRetry(!on)
             },
+            leadingIcon = { Icon(imageVector = MeshtasticIcons.Refresh, contentDescription = null) },
         )
     }
 }
