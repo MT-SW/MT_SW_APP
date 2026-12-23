@@ -1,0 +1,1 @@
+../../../../../../../docs/sq/user/settings-module-admin.md

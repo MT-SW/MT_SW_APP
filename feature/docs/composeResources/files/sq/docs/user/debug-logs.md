@@ -1,0 +1,1 @@
+../../../../../../../docs/sq/user/debug-logs.md
