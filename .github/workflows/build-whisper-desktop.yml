@@ -73,7 +73,7 @@ jobs:
   # llama.cpp for Intel Macs (processor only, as the official build used to be); the other systems take the official one.
   llama-mac-intel:
     needs: release
-    runs-on: macos-26
+    runs-on: macos-15
     steps:
       - name: Get llama.cpp
         run: git clone --depth 1 --branch "$LLAMA" https://github.com/ggml-org/llama.cpp llama.cpp
