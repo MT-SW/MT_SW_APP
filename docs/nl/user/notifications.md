@@ -1,9 +1,9 @@
 ---
-title: Notifications
-parent: User Guide
+title: Meldingen
+parent: Gebruikershandleiding
 nav_order: 18
 last_updated: 2026-12-22
-description: What each MT_SW notification is for, how to silence one kind without the others, and what you can do from a message notification or a watch.
+description: Waarvoor elke MT_SW-melding dient, hoe je het ene soort stil zet zonder de andere, en wat je kunt doen vanuit een berichtmelding of een horloge.
 aliases:
   - notifications
   - notification-channels
@@ -11,68 +11,75 @@ aliases:
   - smartwatch
 ---
 
-# Notifications
+# Meldingen
 
-MT_SW posts a notification when something on the mesh needs you while the app is out of sight: a message, a new node, a low battery, or a notice from your node. Each kind is its own Android notification category, so you can silence one and keep the rest.
+MT_SW toont een melding wanneer er op het mesh iets is dat jouw aandacht vraagt terwijl de app buiten zicht is: een bericht, een nieuwe node, een lage batterij of een mededeling van je node. Elk soort is een eigen Android-meldingscategorie, zodat je het ene kunt dempen en de rest kunt houden.
 
-## Notification categories
+## Meldingscategorieën
 
-To see the categories, tap **App Notifications** in the **Information** section of **Settings**. It opens Android's notification settings for MT_SW, where the categories sit in three groups.
+Om de categorieën te zien, tik je in **Instellingen** in de sectie **Informatie** op **App-meldingen**. Dat opent de meldingsinstellingen van Android voor MT_SW, waar de categorieën in drie groepen staan.
 
-| Group     | Category                                                      | Posted for                                                                      | Tapping it opens                                          |
-| --------- | ------------------------------------------------------------- | ------------------------------------------------------------------------------- | --------------------------------------------------------- |
-| Berichten | Direct message notifications                                  | A message sent directly to you                                                  | The conversation                                          |
-| Berichten | Broadcast message notifications                               | A message on one of your channels                                               | The channel                                               |
-| Berichten | Reaction notifications                                        | An emoji reaction to a message in one of your conversations                     | The conversation                                          |
-| Berichten | Waypoint notifications                                        | A waypoint shared on the mesh, or a geofence crossing                           | The waypoint on the map                                   |
-| Berichten | Waarschuwingsmeldingen                                        | A critical alert from a node                                                    | The conversation                                          |
-| Mesh      | Nieuwe node meldingen                                         | A node heard for the first time                                                 | The node's details, or the node list when several are new |
-| Mesh      | Mesh invitation notifications                                 | An invitation to join a nearby mesh                                             | Local Mesh Discovery                                      |
-| Mesh      | Low battery notifications (favorite nodes) | A favorite node's battery running low                                           | The node's details                                        |
-| Apparaat  | Servicemeldingen                                              | The connection to your node while the app runs in the background                | The app                                                   |
-| Apparaat  | Batterij bijna leeg                                           | Your node's battery running low                                                 | The node's details                                        |
-| Apparaat  | Radio notifications                                           | Notices from your node, such as key verification requests and security warnings | The app                                                   |
-| Apparaat  | Update and connection notifications                           | A firmware update for your node, or a problem reconnecting to it                | Firmware update, or Connections                           |
+Op iPhone/iPad heet deze rij **Meldingen (in iPhone-instellingen)** en opent hij de app-pagina in de iPhone-instellingen. Die bevat de systeemmeldingsinstellingen (geluid, banners, badge, vergrendelscherm) en de schakelaars voor welke gebeurtenissen een melding tonen: direct bericht, nieuwe nodes, lage batterij, reacties, waypoints en het geluid terwijl de app open is. Een wijziging in de iPhone-instellingen werkt meteen, en wijzigingen die de app zelf doet (bijvoorbeeld het automatisch uitschakelen van meldingen voor nieuwe nodes bij een evenement) zijn daar zichtbaar.
 
-By default, direct messages, alerts and notices from your node pop up on screen, mesh invitations and the service notification arrive without a sound, and the rest make a sound. Android keeps whatever you change on a category, and the app cannot change it back.
+| Groep | Categorie | Verstuurd voor | Tikken opent |
+|---|---|---|---|
+| Berichten | Meldingen voor directe berichten | Een bericht dat rechtstreeks naar jou is gestuurd | Het gesprek |
+| Berichten | Meldingen voor uitzendberichten | Een bericht op een van je kanalen | Het kanaal |
+| Berichten | Reactiemeldingen | Een emojireactie op een bericht in een van je gesprekken | Het gesprek |
+| Berichten | Waypointmeldingen | Een waypoint dat op het mesh is gedeeld, of een geofence-overschrijding | Het waypoint op de kaart |
+| Berichten | Alarmmeldingen | Een kritieke waarschuwing van een node | Het gesprek |
+| Mesh | Meldingen voor nieuwe nodes | Een node die voor het eerst wordt gehoord | De details van de node, of de nodelijst als er meerdere nieuw zijn |
+| Mesh | Nodebewaking | Een node die langer stil is dan ingesteld in de bewaking | De details van de node |
+| Mesh | Meshuitnodigingen | Een uitnodiging om je bij een nabij mesh aan te sluiten | Lokale meshontdekking |
+| Mesh | Meldingen voor lage batterij (favoriete nodes) | De batterij van een favoriete node raakt bijna leeg | De details van de node |
+| Apparaat | Servicemeldingen | De verbinding met je node terwijl de app op de achtergrond draait | De app |
+| Apparaat | Meldingen voor lage batterij | De batterij van je node raakt bijna leeg | De details van de node |
+| Apparaat | Radiomeldingen | Mededelingen van je node, zoals verzoeken om sleutelverificatie en beveiligingswaarschuwingen | De app |
+| Apparaat | Update- en verbindingsmeldingen | Een firmware-update voor je node, of een probleem bij het opnieuw verbinden ermee | Firmware-update, of Verbindingen |
 
-Alert notifications play an alarm sound. To let them through Do Not Disturb as well, open the category and allow it to override Do Not Disturb, which is the step [Getting Started](onboarding#critical-alerts-permission) offers during setup.
+Standaard verschijnen directe berichten, alarmen en mededelingen van je node in beeld, verschijnen meshuitnodigingen en de servicemelding zonder geluid, en maken de rest geluid. Android onthoudt wat je bij een categorie wijzigt, en de app kan dat niet terugzetten.
 
-New nodes share one notification, which counts them and lists the newest five. It alerts at most once every 15 minutes and updates without a sound in between.
+Alarmmeldingen spelen een alarmgeluid af. Wil je dat ze ook door Niet storen heen komen, open dan de categorie en sta toe dat ze Niet storen overschrijven; dat is de stap die [Aan de slag](onboarding#critical-alerts-permission) tijdens de installatie aanbiedt.
 
-The service notification stays in the shade while MT_SW is connected in the background. It shows the connection state, and also shows progress while a firmware update or a preset scan runs. On Android 16 and newer you can turn it into a [Live Update](connections#live-update) that shows your mesh or one node in the status bar and in this notification, with a **Stop Live Update** action to end it.
+Nieuwe nodes delen één melding, die ze telt en de vijf nieuwste toont. Die meldt zich hooguit één keer per 15 minuten en wordt daartussen zonder geluid bijgewerkt.
 
-On a TV the app disconnects from your node when you leave it, once any firmware update or preset scan has finished, and reconnects when you open it again.
+De servicemelding blijft in het meldingenpaneel staan zolang MT_SW op de achtergrond verbonden is. Ze toont de verbindingsstatus, en ook de voortgang terwijl een firmware-update of een presetscan draait. Op Android 16 en nieuwer kun je haar omzetten in een [adaptieve melding](connections#adaptive-notifications) die je mesh of één node in de statusbalk toont.
 
-> ℹ️ **Note:** The Desktop app has no notification categories. It switches notifications from its own settings instead, described in [Notification Preferences](desktop#notification-preferences).
+Op een tv koppelt de app zich los van je node zodra je hem verlaat, nadat een firmware-update of presetscan is afgerond, en maakt weer verbinding wanneer je de app opnieuw opent.
 
-## When a message notifies you
+> ℹ️ **Opmerking:** De desktopapp heeft geen meldingscategorieën. Hij schakelt meldingen in via zijn eigen instellingen, beschreven in [Meldingsvoorkeuren](desktop#notification-preferences).
 
-One notification collects each conversation's recent messages. Whether a new message adds to it depends on where you are:
+## Wanneer een bericht je meldt
 
-- **Reading that conversation:** nothing is posted, since the message is already on screen.
-- **In the app, on another screen:** the notification updates without a sound.
-- **Anywhere else:** the notification updates and alerts you as its category is set to.
+Eén melding verzamelt de recente berichten van elk gesprek. Of een nieuw bericht eraan wordt toegevoegd, hangt af van waar je bent:
 
-Muting a conversation or a channel stops its notifications, except for a message that mentions you. Muting a node stops its notifications even when it mentions you. How to mute is in [Messages & Channels](messages-and-channels). A critical alert still alerts you while you are reading its conversation, and only muting silences it. A channel muted on the radio is silenced on the phone too, except for a critical alert or a message that mentions you.
+- **Je leest dat gesprek:** er wordt niets getoond, omdat het bericht al op het scherm staat.
+- **In de app, op een ander scherm:** de melding wordt bijgewerkt zonder geluid.
+- **Elders:** de melding wordt bijgewerkt en waarschuwt je zoals de categorie is ingesteld.
 
-## Acting from a notification
+Een gesprek of kanaal dempen stopt de meldingen ervan, behalve voor een bericht dat je noemt. Een node dempen stopt de meldingen ervan, zelfs wanneer die je noemt. Hoe je dempt, staat in [Berichten & kanalen](messages-and-channels). Een kritieke waarschuwing waarschuwt je nog steeds terwijl je het gesprek ervan leest; alleen dempen zwijgt haar. Een kanaal dat op de radio is gedempt, is ook op de telefoon stil, behalve voor een kritieke waarschuwing of een bericht dat je noemt.
 
-A message notification has three actions:
+## Acties vanuit een melding
 
-- **Reply** sends a message to that conversation without opening the app. The notification then updates to show your reply.
-- **Mark as read** clears the conversation's unread count and dismisses the notification.
-- **👍** reacts to the newest message with a thumbs-up.
+Een berichtmelding heeft drie acties:
 
-On Android 11 and newer, a message notification can also open as a floating bubble, described in [Conversation Bubbles](messages-and-channels#conversation-bubbles).
+- **Antwoorden** stuurt een bericht naar dat gesprek zonder de app te openen. De melding wordt daarna bijgewerkt en toont je antwoord.
+- **Als gelezen markeren** wist het aantal ongelezen berichten van het gesprek en verwijdert de melding.
+- **👍** reageert op het nieuwste bericht met een duim omhoog.
 
-## On a watch
+Op Android 11 en nieuwer kan een berichtmelding ook openen als een zwevende bubbel, beschreven in [Gespreksbubbels](messages-and-channels#conversation-bubbles).
 
-A Wear OS watch paired with your phone shows every MT_SW notification except the service notification, which Android keeps on the phone because it never goes away. A message notification keeps its actions on the watch, and **Reply** there can offer suggested replies. The watch's own notification settings decide whether MT_SW appears on it at all.
+## Op een horloge
 
-## Related Topics
+Een Wear OS-horloge dat met je telefoon is gekoppeld, toont elke MT_SW-melding behalve de servicemelding, die Android op de telefoon houdt omdat die nooit verdwijnt. Een berichtmelding behoudt haar acties op het horloge, en **Antwoorden** daar kan voorgestelde antwoorden aanbieden. De eigen meldingsinstellingen van het horloge bepalen of MT_SW er op verschijnt.
 
-- [Messages & Channels](messages-and-channels) — muting conversations and nodes, bubbles, and message states
-- [Getting Started](onboarding) — the notification and critical alert steps of setup
-- [Firmware Updates](firmware) — the screen an update notification opens
-- [Local Mesh Discovery](discovery) — what a mesh invitation offers
+## Testmeldingen
+
+In de instellingen (desktop en telefoon) zijn drie testknoppen: "Testalarm (SOS)", "Testmededeling van de radio" en "Testmelding nieuwe node". Ze tonen meteen hoe die meldingen eruitzien en of ze wel aankomen, zonder op een echte gebeurtenis te wachten. Een soort dat in de instellingen is uitgeschakeld, komt ook niet als test aan. De testmelding van de nodebewaking staat in de details van de node.
+
+## Gerelateerde onderwerpen
+
+- [Berichten & kanalen](messages-and-channels) — gesprekken en nodes dempen, bubbels en berichtstatussen
+- [Aan de slag](onboarding) — de stappen voor meldingen en alarmen tijdens de installatie
+- [Firmware-updates](firmware) — het scherm dat een updatemelding opent
+- [Lokale meshontdekking](discovery) — wat een meshuitnodiging aanbiedt

@@ -1,411 +1,386 @@
 ---
-title: Settings — Modules & Admin
-parent: User Guide
+title: Instellingen — Modules & beheer
+parent: Gebruikershandleiding
 nav_order: 8
-last_updated: 2026-11-25
-description: Configure optional feature modules (MQTT, telemetry, canned messages, TAK, and more) and perform device administration.
+last_updated: 2026-11-20
+description: Configureer optionele functiemodules (MQTT, telemetrie, vooraf opgestelde berichten, TAK en meer) en voer apparaatbeheer uit.
 aliases:
   - modules
   - module-config
   - administration
 ---
 
-# Settings — Modules & Admin
+# Instellingen — Modules & beheer
 
-Configure optional feature modules and perform device administration. Modules extend MT_SW with specialized capabilities — each can be independently enabled or disabled.
+Configureer optionele functiemodules en voer apparaatbeheer uit. Modules breiden MT_SW uit met gespecialiseerde mogelijkheden — elk module kan afzonderlijk aan of uit worden gezet.
 
-Enable only the modules you use. Disabling unused modules reduces airtime, saves battery, and simplifies your configuration. A module you expect can be missing for three reasons: your node's role doesn't enable it, your firmware is older than the release that added it, or the firmware build excludes it for this hardware.
+Schakel alleen de modules in die je gebruikt. Modules die je niet gebruikt uitschakelen vermindert zendtijd, bespaart batterij en vereenvoudigt je configuratie. Een module die je verwacht, kan om drie redenen ontbreken: de rol van je knooppunt schakelt hem niet in, je firmware is ouder dan de release die hem heeft toegevoegd, of de firmwarebuild sluit hem uit voor deze hardware.
 
-Module settings use a card-based layout with toggle switches, dropdowns, text fields, and sliders:
+Modulinstellingen gebruiken een kaartindeling met schakelaars, keuzelijsten, tekstvelden en schuifregelaars:
 
-![A toggle setting in the on position](../../assets/screenshots/settings_switch.png)
+![Een schakelaar in de aan-stand](../../assets/screenshots/settings_switch.png)
 
-![A dropdown setting, expanded to show its list of options](../../assets/screenshots/settings_dropdown.png)
+![Een keuzelijst, uitgeklapt om de lijst met opties te tonen](../../assets/screenshots/settings_dropdown.png)
 
-![A text field setting with a value entered](../../assets/screenshots/settings_text_field.png)
+![Een tekstveld met een ingevoerde waarde](../../assets/screenshots/settings_text_field.png)
 
-![A module settings card with its title and grouped controls](../../assets/screenshots/settings_titled_card.png)
+![Een modulekaart met titel en gegroepeerde bedieningselementen](../../assets/screenshots/settings_titled_card.png)
 
-## Module-configuratie
+## Modulconfiguratie
 
-Every module lives under **Settings → Module configuration**.
+Elke module staat onder **Instellingen → Modulconfiguratie**.
 
-Saving a module screen restarts the node: the button reads **Save & restart**, and the node is unreachable for a few seconds afterwards. External Notification and Mesh Beacon are the exceptions: their button reads **Save**. External Notification may still restart the node for some changes, while a Mesh Beacon change applies without a restart.
+Het opslaan van een modulescherm herstart het knooppunt: de knop leest **Opslaan en herstarten**, en het knooppunt is daarna enkele seconden niet bereikbaar. Externe melding en Mesh-baken zijn de uitzonderingen: hun knop leest **Opslaan**. Externe melding kan voor sommige wijzigingen het knooppunt toch herstarten, terwijl een wijziging van Mesh-baken zonder herstart wordt toegepast.
 
-### MQTT module
+### MQTT-module
 
-Bridges mesh messages to and from an MQTT broker for internet connectivity. This is how you extend your mesh beyond LoRa range or integrate with home automation systems.
+Koppelt meshberichten heen en weer met een MQTT-broker voor internetverbinding. Zo breid je je mesh uit buiten het LoRa-bereik of koppel je hem aan domotica-systemen.
 
-| Setting                      | Beschrijving                                                                                                                                                                                                                                                                     | Standaard             |
-| ---------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------- |
-| Adres                        | MQTT broker address                                                                                                                                                                                                                                                              | `mqtt.meshtastic.org` |
-| Encryptie ingeschakeld       | Publish packets still encrypted with the channel key                                                                                                                                                                                                                             | On                    |
-| JSON Output Enabled          | Publish and consume MQTT messages as JSON. Shown only for a node on firmware older than 2.8, which removed JSON support, or while the setting is still on                                                                                        | Off                   |
-| Map Reporting                | Publish position to the public map — see the map reporting card that follows                                                                                                                                                                                                     | Off                   |
-| Proxy to client ingeschakeld | Let the connected app carry the node's MQTT traffic, instead of the node reaching the broker itself                                                                                                                                                                              | Off                   |
-| MQTT ingeschakeld            | Turn the MQTT bridge on                                                                                                                                                                                                                                                          | Off                   |
-| MQTT proxy in this app       | The app-side half of **MQTT Client Proxy**: whether this app acts as that relay. It shows whether the relay is running, and can be turned on only while **MQTT Enabled** and **MQTT Client Proxy** are both on. See [MQTT](mqtt) | —                     |
-| Wachtwoord                   | Authentication password                                                                                                                                                                                                                                                          | The public broker's   |
-| Root Topic                   | Base MQTT topic path                                                                                                                                                                                                                                                             | `msh`                 |
-| TLS Enabled                  | Use a secure connection                                                                                                                                                                                                                                                          | Off                   |
-| Gebruikersnaam               | Authentication username                                                                                                                                                                                                                                                          | The public broker's   |
-
-Turning **Map Reporting** on reveals a consent card headed _Consent to Share Unencrypted Node Data
-via MQTT_, with an **I agree.** switch under it. The rest of the card doesn't exist on screen
-until you agree:
+| Instelling | Beschrijving | Standaard |
+|---------|-------------|---------|
+| Address | MQTT-brokeradres | `mqtt.meshtastic.org` |
+| Encryption Enabled | Gepubliceerde pakketten blijven versleuteld met de kanaalsleutel | Aan |
+| JSON Output Enabled | MQTT-berichten publiceren en verwerken als JSON. Alleen getoond voor een knooppunt met firmware ouder dan 2.8, die JSON-ondersteuning verwijderde, of zolang de instelling nog aan staat | Uit |
+| Map Reporting | Positie publiceren op de openbare kaart — zie de kaartrapportagekaart hieronder | Uit |
+| MQTT Client Proxy | Laat de verbonden app het MQTT-verkeer van het knooppunt dragen, in plaats van dat het knooppunt de broker zelf bereikt | Uit |
+| MQTT Enabled | Zet de MQTT-brug aan | Uit |
+| MQTT proxy in this app | De app-kant van **MQTT Client Proxy**: of deze app als relais dient. Toont of het relais draait, en kan alleen aan worden gezet terwijl **MQTT Enabled** en **MQTT Client Proxy** beide aan staan. Zie [MQTT](mqtt) | — |
+| Password | Authenticatiewachtwoord | Dat van de openbare broker |
+| Root Topic | Basispad van het MQTT-onderwerp | `msh` |
+| TLS Enabled | Gebruik een beveiligde verbinding | Uit |
+| Username | Authenticatiegebruikersnaam | Die van de openbare broker |
+
+Wanneer je **Map Reporting** aanzet, verschijnt een toestemmingskaart met de kop *Toestemming om niet-versleutelde knooppuntgegevens
+via MQTT te delen*, met daaronder een schakelaar **I agree.** De rest van de kaart is pas op het scherm zichtbaar
+pas nadat je hebt ingestemd:
 
-| Setting                  | Beschrijving                                                                                                                                                                             |
-| ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| I agree. | Explicit consent to transmit your node data, including an approximate position, unencrypted. Map reporting doesn't start without it                                      |
-| Map Publish Interval     | How often to report. A dropdown of fixed intervals from 1 hour to 72 hours — nothing shorter is offered                                                                  |
-| Precision slider         | The slider has no label of its own. It sets how coarsely your position is published, from 12 to 15; the line beneath reads _±_ the resulting distance, in your own units |
+| Instelling | Beschrijving |
+|---------|-------------|
+| I agree. | Expliciete toestemming om je knooppuntgegevens te verzenden, inclusief een benaderde positie, niet-versleuteld. Kaartrapportage start niet zonder deze toestemming |
+| Map Publish Interval | Hoe vaak er wordt gerapporteerd. Een keuzelijst met vaste intervallen van 1 uur tot 72 uur — kortere intervallen worden niet aangeboden |
+| Precision slider | De schuifregelaar heeft geen eigen label. Hij bepaalt hoe grof je positie wordt gepubliceerd, van 12 tot 15; de regel eronder toont *±* de resulterende afstand, in je eigen eenheden |
 
-See [MQTT](mqtt) for a detailed usage guide including encryption, privacy, and broker setup.
+Zie [MQTT](mqtt) voor een uitgebreide gebruikshandleiding, inclusief versleuteling, privacy en brokerinstelling.
 
-### Serial module
-
-Enables serial port communication for external device integrations (GPS modules, sensors, or custom hardware). When enabled, the node's serial port can send and receive protobuf or text data, allowing external microcontrollers or computers to interact with the mesh.
+### Seriële module
+
+Schakelt seriële poortcommunicatie in voor externe apparaatkoppelingen (GPS-modules, sensoren of eigen hardware). Wanneer ingeschakeld, kan de seriële poort van het knooppunt protobuf- of tekstgegevens verzenden en ontvangen, zodat externe microcontrollers of computers met het mesh kunnen communiceren.
 
-| Setting                                                                                          | Beschrijving                                                                                                                                                                                                                        | Standaard |
-| ------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------- |
-| Baud                                                                                             | Port speed, from **110 Baud** to **921600 Baud**                                                                                                                                                                                    | Standaard |
-| Echo ingeschakeld                                                                                | Echo packets you send back over the serial port                                                                                                                                                                                     | Off       |
-| Seriële modus                                                                                    | Which protocol the port speaks: **Default**, **Simple**, **Protobufs**, **Text Message**, **NMEA Positions**, or **CalTopo**, plus `WS85`, `VE_DIRECT`, `MS_CONFIG`, `LOG` and `LOGTEXT` under their firmware names | Standaard |
-| Override Console Serial Port                                                                     | Take over the port the debug console normally uses                                                                                                                                                                                  | Off       |
-| Receive data (rxd) GPIO pin / Transmit data (txd) GPIO pin | GPIO pins for the serial connection                                                                                                                                                                                                 | 0         |
-| Serieel ingeschakeld                                                                             | Turn serial communication on                                                                                                                                                                                                        | Off       |
-| Time-Out                                                                                         | How long to wait before treating received data as a complete packet. 0 uses 250 ms                                                                                                                                  | 0         |
+| Instelling | Beschrijving | Standaard |
+|---------|-------------|---------|
+| Baud | Poortsnelheid, van **110 Baud** tot **921600 Baud** | Standaard |
+| Echo | Verzonden pakketten terugsturen via de seriële poort | Uit |
+| Mode | Welk protocol de poort spreekt: **Standaard**, **Simple**, **Protobufs**, **Text Message**, **NMEA Positions** of **CalTopo**, plus `WS85`, `VE_DIRECT`, `MS_CONFIG`, `LOG` en `LOGTEXT` onder hun firmwarenamen | Standaard |
+| Override Console Serial Port | Neem de poort over die de debugconsole normaal gebruikt | Uit |
+| Receive data (rxd) GPIO pin / Transmit data (txd) GPIO pin | GPIO-pinnen voor de seriële verbinding | 0 |
+| Serial Enabled | Zet seriële communicatie aan | Uit |
+| Timeout | Hoe lang te wachten voordat ontvangen gegevens als compleet pakket worden beschouwd. 0 gebruikt 250 ms | 0 |
 
-### External Notification module
+### Externe meldingsmodule
 
-Controls buzzer, LED, or vibration alerts on your node hardware. Useful for devices that need to physically signal when a message arrives — particularly helpful for unattended or outdoor installations.
-
-There are two independent triggers — an incoming **message**, and a received **bell** character —
-and each can drive the LED, the buzzer and the vibration motor separately, giving six toggles. The
-firmware turns the module on, and picks the outputs, on hardware that has a buzzer, vibration motor
-or notification LED; elsewhere everything starts off.
-
-| Setting                                                                                                              | Beschrijving                                                                                                                           |
-| -------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| Active                                                                                                               | Whether the LED pin is active high or low. Shown once **Output pin GPIO** is set                                       |
-| Alert when receiving a bell / Alert GPIO buzzer when receiving a bell / Alert GPIO vibra motor when receiving a bell | Which outputs fire on a received bell character                                                                                        |
-| Alert when receiving a message / Alert GPIO buzzer when receiving a message / Vibra Motor Alert                      | Which outputs fire on an incoming message                                                                                              |
-| External Notification Enabled                                                                                        | Master toggle for the module                                                                                                           |
-| GPIO Output Duration                                                                                                 | How long a single alert lasts                                                                                                          |
-| Nag Timeout                                                                                                          | Keep repeating the alert for this long until it is acknowledged. **Unset** disables nagging                            |
-| Output pin GPIO                                                                                                      | Pin the LED is wired to                                                                                                                |
-| Output pin buzzer GPIO                                                                                               | Pin the buzzer is wired to                                                                                                             |
-| Output vibra (GPIO)                                                                               | Pin the vibration motor is wired to                                                                                                    |
-| Beltoon                                                                                                              | The tone played on a PWM buzzer, in RTTTL. Can be imported from a file                                                 |
-| Use I2S As Buzzer                                                                                                    | Send the alert through an I2S audio output instead                                                                                     |
-| Gebruik PWM zoemer                                                                                                   | Drive the buzzer with PWM, which allows tones rather than a single pitch. Shown once **Output pin buzzer GPIO** is set |
+Bedient zoemer-, LED- of trilmeldingen op je knooppunthardware. Handig voor apparaten die fysiek moeten signaleren wanneer een bericht binnenkomt — vooral nuttig bij onbewaakte of buitenopstellingen.
+
+Er zijn twee onafhankelijke triggers — een binnenkomend **bericht** en een ontvangen **belteken** —
+en elk kan de LED, de zoemer en de trilmotor afzonderlijk aansturen, wat zes schakelaars oplevert.
+De firmware zet de module aan
+en kiest de uitgangen, op hardware met een zoemer, trilmotor of meldings-LED; elders staat alles uit.
+
+| Instelling | Beschrijving |
+|---------|-------------|
+| Active | Of de LED-pin actief-hoog of actief-laag is. Getoond zodra **Output pin GPIO** is ingesteld |
+| Alert when receiving a bell / Alert GPIO buzzer when receiving a bell / Alert GPIO vibra motor when receiving a bell | Welke uitgangen reageren op een ontvangen belteken |
+| Alert when receiving a message / Alert GPIO buzzer when receiving a message / Vibra Motor Alert | Welke uitgangen reageren op een binnenkomend bericht |
+| External Notification Enabled | Hoofdschakelaar voor de module |
+| GPIO Output Duration | Hoe lang één melding duurt |
+| Nag Timeout | Blijf de melding herhalen zolang tot ze is bevestigd. **Niet ingesteld** schakelt herhalen uit |
+| Output pin GPIO | Pin waarop de LED is aangesloten |
+| Output pin buzzer GPIO | Pin waarop de zoemer is aangesloten |
+| Output pin vibra GPIO | Pin waarop de trilmotor is aangesloten |
+| Ringtone | De toon die op een PWM-zoemer wordt afgespeeld, in RTTTL. Kan uit een bestand worden geïmporteerd |
+| Use I2S As Buzzer | Stuur de melding in plaats daarvan via een I2S-audio-uitgang |
+| Use PWM Buzzer | Stuur de zoemer aan met PWM, waarmee toonhoogtes mogelijk zijn in plaats van één toon. Getoond zodra **Output pin buzzer GPIO** is ingesteld |
 
-### Store & Forward module
+### Opslaan & doorsturen-module
 
-Buffers messages for nodes that were temporarily offline, then replays them when those nodes reconnect. Essential for meshes where nodes go in and out of range regularly — ensures messages aren't lost during brief disconnections. A server needs an ESP32 with PSRAM or a Linux `meshtasticd` node. A node in the Router or Router Late role acts as a server even with the server setting off.
+Slaat berichten op voor knooppunten die tijdelijk offline waren, en speelt ze opnieuw af wanneer die knooppunten weer verbinden. Essentieel voor meshes waarin knooppunten regelmatig in en uit bereik gaan — zorgt dat berichten niet verloren gaan bij korte onderbrekingen. Een server heeft een ESP32 met PSRAM of een Linux-`meshtasticd`-knooppunt nodig. Een knooppunt in de rol Router of Router Late werkt als server, ook als de serverinstelling uit staat.
 
-| Setting                   | Beschrijving                                                                       | Standaard |
-| ------------------------- | ---------------------------------------------------------------------------------- | --------- |
-| History Return Max        | Most stored messages returned per request. 0 uses 25               | 0         |
-| History Return Window     | How far back, in minutes, stored messages are returned. 0 uses 240 | 0         |
-| Aantal records            | Most messages to store. 0 uses three quarters of the free PSRAM    | 0         |
-| Hartslag                  | Periodically announce that this node is a store-and-forward server                 | Off       |
-| Server                    | Act as a store-and-forward server for the mesh                                     | Off       |
-| Store and Forward Enabled | Turn store and forward on                                                          | Off       |
+| Instelling | Beschrijving | Standaard |
+|---------|-------------|---------|
+| History Return Max | Meest opgeslagen berichten die per verzoek worden teruggegeven. 0 gebruikt 25 | 0 |
+| History Return Window | Hoe ver terug, in minuten, opgeslagen berichten worden teruggegeven. 0 gebruikt 240 | 0 |
+| Number of records | Meest op te slaan berichten. 0 gebruikt driekwart van het vrije PSRAM | 0 |
+| Send Heartbeat | Periodiek aankondigen dat dit knooppunt een opslaan-en-doorstuurserver is | Uit |
+| Server | Werk als opslaan-en-doorstuurserver voor de mesh | Uit |
+| Store and Forward Enabled | Zet opslaan en doorsturen aan | Uit |
 
-### Range Test module
+### Bereiktestmodule
 
-Automated range testing tool for evaluating link quality between nodes. When enabled, the node periodically transmits test messages with incrementing counters. A receiver node logs these messages, allowing you to walk or drive away and later analyze at what distance messages stopped arriving.
+Geautomatiseerd hulpmiddel voor het testen van de verbindingskwaliteit tussen knooppunten. Wanneer ingeschakeld, zendt het knooppunt periodiek testberichten met oplopende tellers uit. Een ontvangend knooppunt logt deze berichten, zodat je kunt lopen of rijden en later kunt analyseren op welke afstand berichten niet meer binnenkwamen.
 
-Range Test only works on a secured primary channel. As long as your primary channel still uses the
-default channel key, the interval and CSV controls stay disabled — you can still switch an
-already-enabled module off — and saving force-disables the module if the channel has reverted to
-public.
+Bereiktest werkt alleen op een beveiligd primair kanaal. Zolang je primaire kanaal de standaard kanaalsleutel gebruikt,
+blijven de interval- en CSV-bedieningen uitgeschakeld — je kunt een reeds ingeschakelde module nog wel uitzetten —
+en bij opslaan wordt de module geforceerd uitgeschakeld als het kanaal
+weer openbaar is geworden.
 
-| Setting            | Beschrijving                                                                                                        | Standaard   |
-| ------------------ | ------------------------------------------------------------------------------------------------------------------- | ----------- |
-| Range Test Enabled | Turn range testing on                                                                                               | Off         |
-| Opslaan            | Log received test data as a CSV on the node's own filesystem. ESP32 nodes only                      | Off         |
-| Sender Interval    | Time between test transmissions, chosen from a dropdown of fixed intervals. **Unset** stops sending | Terugzetten |
+| Instelling | Beschrijving | Standaard |
+|---------|-------------|---------|
+| Range Test Enabled | Zet bereiktesten aan | Uit |
+| Save | Registreer ontvangen testgegevens als CSV op het eigen bestandssysteem van het knooppunt. Alleen ESP32-knooppunten | Uit |
+| Sender Interval | Tijd tussen testzendingen, te kiezen uit een keuzelijst met vaste intervallen. **Niet ingesteld** stopt het verzenden | Niet ingesteld |
 
-### Telemetry module
+### Telemetriemodule
 
-Controls what telemetry data your node shares with the mesh. Telemetry includes device health (battery, uptime) and environmental sensor data (temperature, humidity, pressure).
+Bepaalt welke telemetriegegevens je knooppunt met het mesh deelt. Telemetrie omvat de gezondheid van het apparaat (batterij, uptime) en gegevens van omgevingssensoren (temperatuur, luchtvochtigheid, luchtdruk).
 
-Each of the four metric groups has its own enable toggle and its own interval, so you can report
-battery health often and sensors rarely. The intervals run from 30 minutes to 72 hours.
+Elk van de vier meetgroepen heeft een eigen aan/uit-schakelaar en een eigen interval, zodat je batterijgegevens vaak
+en sensorgegevens zelden kunt rapporteren. De intervallen lopen van 30 minuten tot 72 uur.
 
-| Setting                           | Beschrijving                                                                                                                                                                                | Standaard |
-| --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------- |
-| Air Quality Metrics Enabled       | Report particulate and CO₂ sensor data                                                                                                                                                      | Off       |
-| Air Quality Metrics Interval      | How often to report them                                                                                                                                                                    | —         |
-| Broadcast Device Metrics          | Send device metrics to the mesh. When it is off, they go only to connected clients. Only shown on firmware 2.7.13 and newer | Off       |
-| Device Metrics Interval           | How often to report battery, uptime and channel utilization                                                                                                                                 | —         |
-| Display Fahrenheit                | Use °F on the device's display. This is the node's screen only — the app follows your phone's locale, see [Units & Locale](units-and-locale)            | Off       |
-| Environment Metrics Enabled       | Report the attached environment sensors                                                                                                                                                     | Off       |
-| Environment Metrics Interval      | How often to report them                                                                                                                                                                    | —         |
-| Power Measurement Enabled         | Report the per-channel voltage and current readings                                                                                                                                         | Off       |
-| Power Metrics Interval            | How often to report them                                                                                                                                                                    | —         |
-| Power Screen                      | Also show power readings on the device's display                                                                                                                                            | Off       |
-| Show air quality on device screen | Also show air quality readings on the device's display. Shown for firmware 2.7.18 and later                                                 | Off       |
-| Show environment on device screen | Also show environment readings on the device's display                                                                                                                                      | Off       |
+| Instelling | Beschrijving | Standaard |
+|---------|-------------|---------|
+| Air Quality Metrics Enabled | Rapporteer deeltjes- en CO₂-sensorgegevens | Uit |
+| Air Quality Metrics Interval | Hoe vaak ze worden gerapporteerd | — |
+| Broadcast Device Metrics | Stuur apparaatmetingen naar het mesh. Staat dit uit, dan gaan ze alleen naar verbonden apps. Alleen getoond bij firmware 2.7.13 en nieuwer | Uit |
+| Device Metrics Interval | Hoe vaak batterij, uptime en kanaalbezetting worden gerapporteerd | — |
+| Display Fahrenheit | Gebruik °F op het display van het apparaat. Dit geldt alleen voor het scherm van het knooppunt — de app volgt de landinstelling van je telefoon, zie [Eenheden & landinstelling](units-and-locale) | Uit |
+| Environment Metrics Enabled | Rapporteer de aangesloten omgevingssensoren | Uit |
+| Environment Metrics Interval | Hoe vaak ze worden gerapporteerd | — |
+| Power Measurement Enabled | Rapporteer de spannings- en stroomwaarden per kanaal | Uit |
+| Power Metrics Interval | Hoe vaak ze worden gerapporteerd | — |
+| Power Screen | Toon vermogenswaarden ook op het display van het apparaat | Uit |
+| Show air quality on device screen | Toon luchtkwaliteitswaarden ook op het display van het apparaat. Getoond voor firmware 2.7.18 en nieuwer | Uit |
+| Show environment on device screen | Toon omgevingswaarden ook op het display van het apparaat | Uit |
 
-See [Telemetry & Sensors](telemetry-and-sensors) for supported sensors and configuration recommendations.
+Zie [Telemetrie & sensoren](telemetry-and-sensors) voor ondersteunde sensoren en configuratieaanbevelingen.
 
-### Canned Message module
+### Vooraf opgestelde berichten-module
 
-Pre-configured messages accessible from the node's physical buttons (for nodes with rotary encoders, keypads, or similar input hardware). Define a list of quick-send messages that can be transmitted without a phone connected — ideal for field use.
+Vooraf ingestelde berichten die vanaf de fysieke knoppen van het knooppunt bereikbaar zijn (voor knooppunten met draaiknoppen, toetsenborden of vergelijkbare invoerhardware). Definieer een lijst met snelberichten die verzonden kunnen worden zonder verbonden telefoon — ideaal voor gebruik in het veld.
 
-| Setting                                                                      | Beschrijving                                                                                                                                       | Standaard |
-| ---------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- | --------- |
-| Clockwise Rotary Event / Counterclockwise Rotary Event / Encoder Press Event | Which key event each encoder action produces: **None**, **Up**, **Down**, **Left**, **Right**, **Select**, **Back**, or **Cancel** | Geen      |
-| Berichten                                                                    | Newline-separated list of messages                                                                                                                 | Empty     |
-| Pin A / Pin B / Press Pin                                                    | The three pins the rotary encoder is wired to                                                                                                      | 0         |
-| Rotary Encoder                                                               | Use a rotary encoder as the input device                                                                                                           | Off       |
-| Verstuur bel                                                                 | Send a bell character alongside the message, so a receiving node's External Notification module can sound                                          | Off       |
-| Up/Down/Select Input                                                         | A separate, simpler input scheme using up/down/select buttons rather than an encoder                                                               | Off       |
+| Instelling | Beschrijving | Standaard |
+|---------|-------------|---------|
+| Clockwise Rotary Event / Counterclockwise Rotary Event / Encoder Press Event | Welke toetsgebeurtenis elke encoderactie oplevert: **Geen**, **Omhoog**, **Omlaag**, **Links**, **Rechts**, **Selecteren**, **Terug** of **Annuleren** | Geen |
+| Messages | Lijst met berichten, één per regel | Leeg |
+| Pin A / Pin B / Press Pin | De drie pinnen waarop de draaiknop is aangesloten | 0 |
+| Rotary Encoder | Gebruik een draaiknop als invoerapparaat | Uit |
+| Send Bell | Stuur een belteken mee met het bericht, zodat de Externe meldingsmodule van een ontvangend knooppunt kan klinken | Uit |
+| Up/Down/Select Input | Een apart, eenvoudiger invoerschema met omhoog-, omlaag- en selectieknoppen in plaats van een draaiknop | Uit |
 
-Some boards with built-in encoders or keys come with the input settings filled in. Two older
-fields, **Canned message enabled** and **Allow input source**, appear only for a node on firmware
-older than 2.7, or while they still hold a value.
+Sommige borden met ingebouwde draaiknoppen of toetsen worden al met de invoerinstellingen ingevuld geleverd. Twee oudere velden,
+**Canned message enabled** en **Allow input source**, verschijnen alleen voor een knooppunt met firmware ouder dan 2.7,
+of zolang ze nog een waarde bevatten.
 
-### Audio module
+### Audiomodule
 
-Codec2 audio support for low-bandwidth voice communication over the mesh. This is an **experimental** feature that encodes voice into very small data packets using the Codec2 codec. It needs specific hardware, an I2S microphone and speaker, and the voice quality is low.
+Codec2-audioondersteuning voor spraakcommunicatie met lage bandbreedte via het mesh. Dit is een **experimentele** functie die spraak codeert in zeer kleine datapakketten met de Codec2-codec. Ze heeft specifieke hardware nodig, een I2S-microfoon en luidspreker, en de spraakkwaliteit is laag.
 
-| Setting              | Beschrijving                                                                                                           | Standaard |
-| -------------------- | ---------------------------------------------------------------------------------------------------------------------- | --------- |
-| CODEC2 sample rate   | Codec2 bitrate, from **450 bps** to **3200 bps**. Lower rates use less bandwidth and give poorer audio | Standaard |
-| CODEC 2 ingeschakeld | Turn the audio module on                                                                                               | Off       |
-| I2S Clock Pin        | GPIO pin for the I2S bit clock                                                                                         | 0         |
-| I2S Data In Pin      | GPIO pin for I2S data in                                                                                               | 0         |
-| I2S Data Out Pin     | GPIO pin for I2S data out                                                                                              | 0         |
-| I2S Word Select Pin  | GPIO pin for I2S word select                                                                                           | 0         |
-| PTT pin              | GPIO pin for the push-to-talk button. 0 uses GPIO 39                                                   | 0         |
+| Instelling | Beschrijving | Standaard |
+|---------|-------------|---------|
+| Bitrate | Codec2-bitrate, van **450 bps** tot **3200 bps**. Lagere snelheden gebruiken minder bandbreedte en geven slechtere audio | Standaard |
+| Codec2 Enabled | Zet de audiomodule aan | Uit |
+| I2S Clock Pin | GPIO-pin voor de I2S-bitklok | 0 |
+| I2S Data In Pin | GPIO-pin voor I2S-datainvoer | 0 |
+| I2S Data Out Pin | GPIO-pin voor I2S-datauitvoer | 0 |
+| I2S Word Select Pin | GPIO-pin voor I2S-woordselectie | 0 |
+| PTT Pin | GPIO-pin voor de zendknop (push-to-talk). 0 gebruikt GPIO 39 | 0 |
 
-### Remote Hardware module
+### Externe hardwaremodule
 
-GPIO control over the mesh network. Allows a remote node to read or write GPIO pins on another node — useful for activating relays, reading switches, or controlling external hardware from a distance.
+GPIO-besturing via het mesh-netwerk. Maakt het mogelijk dat een extern knooppunt GPIO-pinnen op een ander knooppunt leest of schrijft — handig om relais te activeren, schakelaars uit te lezen, of externe hardware op afstand te bedienen.
 
-> ⚠️ **Warning:** Turning on **Allow undefined pin access** gives remote nodes access to all GPIO pins, which could interfere with the node's own hardware. Turn it on only on dedicated GPIO nodes.
+> ⚠️ **Waarschuwing:** Als je **Allow undefined pin access** aanzet, krijgen externe knooppunten toegang tot alle GPIO-pinnen, wat de eigen hardware van het knooppunt kan verstoren. Zet dit alleen aan op speciale GPIO-knooppunten.
 
-| Setting                       | Beschrijving                                                    | Standaard |
-| ----------------------------- | --------------------------------------------------------------- | --------- |
-| Allow undefined pin access    | Allow access to any GPIO pin (security risk) | Off       |
-| Beschikbare pinnen            | Up to 4 GPIO pins this node exposes for remote read/write       | Geen      |
-| Externe hardware ingeschakeld | Turn remote GPIO access on                                      | Off       |
+| Instelling | Beschrijving | Standaard |
+|---------|-------------|---------|
+| Allow undefined pin access | Sta toegang tot elke GPIO-pin toe (beveiligingsrisico) | Uit |
+| Available pins | Tot 4 GPIO-pinnen die dit knooppunt beschikbaar stelt voor lezen/schrijven op afstand | Geen |
+| Remote Hardware enabled | Zet GPIO-toegang op afstand aan | Uit |
 
-### Neighbor Info module
+### Buurinformatiemodule
 
-Broadcasts information about directly heard neighbors, enabling mesh topology mapping. Each enabled node periodically shares a list of the other nodes it can hear and their signal quality.
+Zendt informatie uit over rechtstreeks gehoorde buren, zodat de mesh-topologie in kaart kan worden gebracht. Elk ingeschakeld knooppunt deelt periodiek een lijst van de andere knooppunten die het kan horen, samen met hun signaalkwaliteit.
 
-| Setting               | Beschrijving                                                                                                                                         | Standaard                               |
-| --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------- |
-| Neighbor Info Enabled | Turn neighbor broadcasting on                                                                                                                        | Off                                     |
-| Zend over LoRa        | Also broadcast neighbor info over LoRa, not just MQTT and the connected app. Unavailable on a channel using the default key and name | Off                                     |
-| Update Interval       | How often to broadcast the neighbor list, in seconds. Minimum 4 hours                                                                | 0 (firmware default) |
+| Instelling | Beschrijving | Standaard |
+|---------|-------------|---------|
+| Neighbor Info Enabled | Zet het uitzenden van buren aan | Uit |
+| Transmit over LoRa | Zend buurinformatie ook via LoRa uit, niet alleen via MQTT en de verbonden app. Niet beschikbaar op een kanaal met de standaardsleutel en -naam | Uit |
+| Update Interval | Hoe vaak de buurlijst wordt uitgezonden, in seconden. Minimum 4 uur | 0 (firmwarestandaard) |
 
-See [Local Mesh Discovery](discovery) for how to use neighbor data for mesh topology exploration.
+Zie [Lokale meshontdekking](discovery) voor hoe je buurgegevens gebruikt om de mesh-topologie te verkennen.
 
-### Ambient Lighting module
+### Sfeerverlichtingmodule
 
-Controls onboard NeoPixel or other addressable RGB LEDs on supported hardware. Can be used for visual status indicators, notification lights, or decorative effects.
+Bedient de ingebouwde NeoPixel- of andere adresseerbare RGB-LED's op ondersteunde hardware. Kan worden gebruikt voor visuele statusindicatoren, meldingslampjes of decoratieve effecten.
 
-Pick the color with the swatch's **Preset colors** row or the **Red**, **Green** and **Blue** sliders.
-**Advanced** opens number fields for the same three values.
+Kies de kleur met de rij **Preset colors** van het kleurvak, of met de schuifregelaars **Rood**, **Groen** en **Blauw**.
+**Geavanceerd** opent getalvelden voor dezelfde drie waarden.
 
-| Setting            | Beschrijving                              | Standaard                    |
-| ------------------ | ----------------------------------------- | ---------------------------- |
-| Huidige            | LED drive current, 0 to 31                | 10                           |
-| LED status         | Turn the LED on or off                    | Off                          |
-| Red / Green / Blue | Individual color channel values, 0 to 255 | Derived from the node number |
+| Instelling | Beschrijving | Standaard |
+|---------|-------------|---------|
+| Current | LED-stroom, 0 tot 31 | 10 |
+| LED State | Zet de LED aan of uit | Uit |
+| Red / Green / Blue | Afzonderlijke kleurkanaalwaarden, 0 tot 255 | Afgeleid van het knooppuntnummer |
 
-### Detection Sensor module
+### Detectiesensormodule
 
-Turns your node into a motion or door sensor alert system. When a GPIO pin detects a state change (motion detected, door opened), the node broadcasts an alert message over the mesh.
+Maakt van je knooppunt een bewegings- of deursensor-alarmsysteem. Wanneer een GPIO-pin een verandering van toestand detecteert (beweging gedetecteerd, deur geopend), zendt het knooppunt een waarschuwingsbericht via het mesh uit.
 
-| Setting                                   | Beschrijving                                                                                                                                                      | Standaard                                                                            |
-| ----------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
-| Bewegingssensor Ingeschakeld              | Turn the detection sensor on. It also has to be on for nodes that receive its alerts or chart its log                                             | Off                                                                                  |
-| GPIO pin om te monitoren                  | GPIO pin connected to the sensor. 0 disables the module                                                                                           | 0                                                                                    |
-| Minimum time between detection broadcasts | Minimum time between alert broadcasts                                                                                                                             | 0, which the firmware treats as 1 hour (12 hours on Router roles) |
-| Weergavenaam                              | Custom name for this sensor, used in its messages                                                                                                                 | Empty                                                                                |
-| Verstuur bel                              | Include a bell character in alerts                                                                                                                                | Off                                                                                  |
-| State Broadcast Interval                  | How often to send the sensor's state whether or not anything was detected. **Unset** sends only on detection                                      | Terugzetten                                                                          |
-| Trigger Type                              | How the pin's state maps to a detection event: **High**, **Low**, **Rising Edge**, **Falling Edge**, **Either Edge High**, or **Either Edge Low** | High                                                                                 |
-| Use Internal Pull-up                      | Enable the pin's internal pull-up resistor                                                                                                                        | Off                                                                                  |
+| Instelling | Beschrijving | Standaard |
+|---------|-------------|---------|
+| Detection Sensor Enabled | Zet de detectiesensor aan. Hij moet ook aan staan voor knooppunten die zijn waarschuwingen ontvangen of zijn logboek in een grafiek tonen | Uit |
+| GPIO Pin to monitor | GPIO-pin die met de sensor is verbonden. 0 schakelt de module uit | 0 |
+| Minimum time between detection broadcasts | Minimale tijd tussen waarschuwingsuitzendingen | 0, wat de firmware als 1 uur behandelt (12 uur bij Router-rollen) |
+| Name | Eigen naam voor deze sensor, gebruikt in de berichten | Leeg |
+| Send Bell | Neem een belteken op in waarschuwingen | Uit |
+| State Broadcast Interval | Hoe vaak de status van de sensor wordt verzonden, of er nu iets is gedetecteerd of niet. **Niet ingesteld** verzendt alleen bij detectie | Niet ingesteld |
+| Trigger Type | Hoe de toestand van de pin wordt omgezet in een detectiegebeurtenis: **High**, **Low**, **Rising Edge**, **Falling Edge**, **Either Edge High** of **Either Edge Low** | High |
+| Use Internal Pull-up | Schakel de interne pull-upweerstand van de pin in | Uit |
 
-### Paxcounter module
+### Paxcounter-module
 
-People counter using Wi-Fi and BLE probe requests. Counts nearby devices by passively listening for probe requests that phones and laptops emit when scanning for networks. Available only on ESP32 devices. Counts are approximate, since one person may carry several devices, so the module suits estimating foot traffic at trailheads or event venues.
+Mensentelling via Wi-Fi- en BLE-probe-requests. Telt apparaten in de buurt door passief te luisteren naar probe-requests die telefoons en laptops uitsturen wanneer ze naar netwerken zoeken. Alleen beschikbaar op ESP32-apparaten. Tellingen zijn benaderend, omdat één persoon meerdere apparaten kan bij zich hebben, dus de module is geschikt om voetgangersstromen bij wandelroutes of evenementenlocaties te schatten.
 
-| Setting                                 | Beschrijving                                                                                             | Standaard                               |
-| --------------------------------------- | -------------------------------------------------------------------------------------------------------- | --------------------------------------- |
-| BLE Threshold (dBm)  | The same cut-off for BLE advertisements                                                                  | 0, which the firmware treats as −80 dBm |
-| Paxcounter ingeschakeld                 | Turn people counting on. Wi-Fi and Bluetooth must both be off on the node for it to work | Off                                     |
-| Update Interval                         | How often to report counts                                                                               | —                                       |
-| WiFi Threshold (dBm) | Ignore Wi-Fi probes weaker than this, so distant devices aren't counted                                  | 0, which the firmware treats as −80 dBm |
+| Instelling | Beschrijving | Standaard |
+|---------|-------------|---------|
+| BLE Threshold (dBm) | Dezelfde afkapwaarde voor BLE-advertenties | 0, wat de firmware als −80 dBm behandelt |
+| PAX Counter Enabled | Zet mensentelling aan. Wi-Fi en Bluetooth moeten beide uit staan op het knooppunt, anders werkt het niet | Uit |
+| Update Interval | Hoe vaak tellingen worden gerapporteerd | — |
+| WiFi Threshold (dBm) | Negeer Wi-Fi-probes die zwakker zijn dan dit, zodat verre apparaten niet worden geteld | 0, wat de firmware als −80 dBm behandelt |
 
-### Status Message module
+### Statusberichtmodule
 
-The status message has no module screen. It is edited with the rest of the node's identity, on
-[Settings — Radio & User](settings-radio-user#user-profile).
+Het statusbericht heeft geen modulescherm. Het wordt bewerkt samen met de rest van de identiteit van het knooppunt, op
+[Instellingen — Radio & gebruiker](settings-radio-user#user-profile).
 
-### Mesh Beacon module
+### Mesh-baken-module
 
-Broadcasts an invitation to your mesh, and receives invitations from others. The entry appears only
-on nodes running firmware 2.8.0 or newer. See [Local Mesh Discovery](discovery) for the full
-walkthrough.
+Zendt een uitnodiging voor je mesh uit, en ontvangt uitnodigingen van anderen. Het item verschijnt alleen op knooppunten
+met firmware 2.8.0 of nieuwer. Zie [Lokale meshontdekking](discovery)
+voor de volledige uitleg.
 
-### TAK module
+### TAK-module
 
-Team Awareness Kit integration for interoperability with ATAK and WinTAK. The entry is labeled
-**TAK (ATAK)**. Two things have to be true before it appears in the module list: the node runs
-firmware 2.8.0 or newer, and its **Device Role** on **Settings → Device configuration → Device** is
-set to **TAK** or **TAK Tracker**. See [TAK Integration](tak) for detailed setup and usage.
+Integratie van Team Awareness Kit voor interoperabiliteit met ATAK en WinTAK. Het item heet **TAK (ATAK)**. Twee dingen moeten
+waar zijn voordat het in de modulelijst verschijnt: het knooppunt draait firmware 2.8.0 of nieuwer, en zijn **Apparaatrol**
+onder **Instellingen → Apparaatconfiguratie → Apparaat** staat op **TAK** of **TAK Tracker**. Zie [TAK-integratie](tak)
+voor gedetailleerde installatie en gebruik.
 
 ## Beheer
 
-### Extern beheer
+### Beheer op afstand
 
-Remote administration changes another node's settings over the mesh. The target node must list your node's public key as one of its **Admin Key** entries, set on its **Settings → Security** screen.
+Beheer op afstand wijzigt de instellingen van een ander knooppunt via het mesh. Het doelknooppunt moet de publieke sleutel van je knooppunt als een van zijn **Admin Key**-items vermelden, ingesteld op zijn scherm **Instellingen → Beveiliging**.
 
-1. Tap the target node in the node list to open its detail screen.
-2. In the **Administration** card, tap **Remote Administration**. The app first establishes a session with the node, showing _Establishing remote session…_, then opens its **Settings**.
-3. Modify configuration.
-4. Tap **Save** or **Save & restart**. The changes are sent over the mesh.
+1. Tik in de knooppuntlijst op het doelknooppunt om het detailscherm te openen.
+2. Tik in de kaart **Beheer** op **Beheer op afstand**. De app legt eerst een sessie met het knooppunt, met *Externe sessie wordt opgezet…*, en opent daarna de **Instellingen**.
+3. Pas de configuratie aan.
+4. Tik op **Opslaan** of **Opslaan en herstarten**. De wijzigingen worden via het mesh verzonden.
 
-#### Contacts and favorites on a remote node
+### Apparaatacties
 
-A remote node's **Settings** has a **Contacts and favorites** row that edits that node's own node database, not your radio's. It lists the nodes your radio knows, with your own node first, then your favorites, then the most recently heard. Each has buttons for **Send contact & favorite**, **Unfavorite**, **Ignore**, **Unignore** and **Remove**. **Ignore** and **Remove** ask before sending. To send a node your radio doesn't know, paste its contact URL and use the same button there.
+**Instellingen → Beheer** bevat eenmalige acties, die elk achter een bevestigingsvenster staan:
 
-- **Send contact & favorite** gives the remote node that node's public key, so the two can exchange direct messages, and favorites it there. It is the only way to favorite a node on the remote node, because a favorite sent on its own does nothing for a node the remote node doesn't know.
-- On a **Client Base** remote node, **Send contact & favorite** sends the contact, waits for the remote node to confirm it, then sends the favorite. If the contact isn't confirmed, the favorite isn't sent. Favorites change what a Client Base rebroadcasts.
-- A node your radio has no trusted public key for stays in the list, but its **Send contact & favorite** button is disabled. It can still be unfavorited, ignored, unignored and removed.
-- **Ignore** makes the remote node drop that node's packets and delete what it stored from it. **Unignore** lifts the block.
-- **Remove** deletes the node from the remote node's database until it hears from it again.
-- The remote node can't report which favorites or contacts it already holds, so the list shows your radio's nodes, not its.
+| Actie | Wat het doet |
+|---|---|
+| Set time | Stuurt de klok van je telefoon naar het knooppunt |
+| Reboot | Herstart het knooppunt |
+| Reboot into DFU mode | Herstart een nRF52-knooppunt in zijn bootloader, waar het offline blijft totdat nieuwe firmware is geflasht of het is gereset. Op bootloader 2.6.0 en nieuwer start het de geïnstalleerde firmware na 6 minuten zonder updateactiviteit. Alleen getoond voor nRF52-knooppunten |
+| Shutdown | Schakelt het knooppunt uit |
+| Factory reset | Zet elke instelling terug naar de fabrieksstandaard |
+| NodeDB reset | Wist de knooppuntdatabase. Dit dialoogvenster heeft een schakelaar **Preserve Favorites?** |
 
-Each button shows the result under the node: acknowledged, or no confirmation.
+> ⚠️ **Waarschuwing:** Een fabrieksreset wist alle instellingen, kanalen en sleutels, en kan niet ongedaan worden gemaakt. Gebruik vóór je reset **Configuratie exporteren** om de instellingen van het knooppunt op te slaan, en **Sleutels back-uppen** op het scherm Beveiliging om de sleutels op te slaan, zodat je ze daarna weer kunt terugzetten.
 
-### Device Actions
+### Back-up & herstellen
 
-**Settings → Administration** holds one-shot actions, each behind a confirmation dialog:
+**Instellingen → Back-up & herstellen** schrijft de volledige configuratie van het verbonden knooppunt naar een bestand met
+**Configuratie exporteren**, en leest een opgeslagen bestand terug met **Configuratie importeren**. Verkeersbeheerinstellingen worden
+geëxporteerd maar niet toegepast bij het importeren. Exporteer vóór een fabrieksreset, of om de instelling van het ene knooppunt
+naar het andere te kopiëren. Het gedeelte wordt alleen getoond voor je eigen knooppunt, niet via beheer op afstand.
 
-| Action                          | What it does                                                                                                                                                                                                                                                                                                            |
-| ------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Set time                        | Sends your phone's clock to the node                                                                                                                                                                                                                                                                                    |
-| Herstart                        | Restarts the node                                                                                                                                                                                                                                                                                                       |
-| Reboot into DFU mode            | Restarts an nRF52 node into its bootloader, where it stays off the mesh until new firmware is flashed or it is reset. On bootloader 2.6.0 and later it boots the installed firmware after 6 minutes with no update activity. Shown only for nRF52 nodes |
-| Zet uit                         | Powers the node down                                                                                                                                                                                                                                                                                                    |
-| Reset naar fabrieksinstellingen | Returns every setting to its factory default                                                                                                                                                                                                                                                                            |
-| NodeDB reset                    | Clears the node database. This dialog carries a **Preserve Favorites?** switch                                                                                                                                                                                                                          |
+Hetzelfde gedeelte maakt ook een back-up van de eigen gegevens van de app voor een knooppunt: de berichten en knooppunten
+zoals ze in de app zijn opgeslagen, niet de instellingen van het knooppunt.
 
-> ⚠️ **Warning:** Factory reset erases all settings, channels, and keys, and cannot be undone. Before you reset, use **Export configuration** to save the node's settings and **Backup Keys** on the Security screen to save its keys, so you can put both back afterwards.
+- **App-gegevens back-uppen** slaat die gegevens op in een bestand met de naam van het knooppunt en de datum.
+- **App-gegevens herstellen** vervangt de berichten en knooppunten van de app voor dat knooppunt door een back-up, na een bevestiging. Het accepteert alleen een onbeschadigde back-up die is gemaakt door een app met dezelfde databaseversie. Het herstel werkt pas nadat je de app opnieuw hebt gestart en opnieuw verbinding hebt gemaakt met dat knooppunt.
 
-### Back-up & Herstellen
+Beide verbreken eerst de verbinding met het knooppunt, na een vraag, en werken op de gegevens van het knooppunt dat verbonden was.
+Is er geen knooppunt verbonden, dan werken ze op het laatst verbonden knooppunt. Ze blijven uitgeschakeld, met de regel
+*Maak eerst verbinding met een radio. Er zijn nog geen appgegevens om te back-uppen of te herstellen.*, totdat de app gegevens voor een knooppunt heeft opgeslagen.
 
-**Settings → Backup & Restore** writes the connected node's whole configuration to a file with
-**Export configuration**, and reads a saved file back in with **Import configuration**.
-Traffic Management settings are exported but not applied on import. Export before a factory
-reset, or to copy one node's setup onto another. The section is shown for your
-own node only, not over remote admin.
+### Geavanceerd
 
-The same section backs up the app's own data for a node: its messages and nodes as stored in the
-app, not the node's settings.
+**Instellingen → Geavanceerd** verzamelt de hulpmiddelen die lokale status lezen of herschrijven, en wordt ook alleen voor je eigen knooppunt getoond:
+**Firmware-update** op OTA-hardware, **Knooppuntdatabase opschonen**, **TAK-server**, **Lokale meshontdekking** en het **Foutopsporingspaneel**.
 
-- **Back up app data** saves that data to a file named after the node and the date.
-- **Restore app data** replaces the app's messages and nodes for that node with a backup, after a
-  confirmation. It accepts only an undamaged backup made by an app with the same database version.
-  The restore takes effect after you restart the app and reconnect to that node.
+#### Knooppuntdatabase opschonen
 
-Both disconnect the node first, after asking, and act on the data of the node that was connected.
-With no node connected they act on the most recently connected node. They stay disabled, with
-the line _Connect to a radio first. There is no app data to back up or restore yet._, until the
-app has stored data for some node.
+Verwijdert knooppunten uit je knooppuntdatabase — uit de kopie van de app *en* uit die van het knooppunt zelf, dus dit is
+geen opschoning die alleen het scherm betreft. De twee filters werken samen in plaats van los van elkaar; het scherm noemt
+dit *Selections are additive*.
 
-### Advanced
+- **Knooppunten opschonen die langer dan N dagen niet zijn gezien** — geldt altijd. De schuifregelaar loopt van 7 dagen tot 365 en begint op 30; met **Alleen onbekende knooppunten opschonen** aan, daalt de ondergrens naar 0.
+- **Alleen onbekende knooppunten opschonen** — beperkt dezelfde opschoning tot knooppunten die nooit hun gebruikersinformatie hebben verzonden. De leeftijdsgrens geldt daarbovenop.
 
-**Settings → Advanced** collects the tools that read or rewrite local state, and is likewise shown
-for your own node only: **Firmware Update** on OTA-capable hardware, **Clean Node Database**,
-**TAK Server**, **Local Mesh Discovery**, and the **Debug Panel**.
+Het scherm toont de knooppunten die voor verwijdering in de wachtrij staan terwijl je de filters verplaatst. **Nu opschonen**
+voert de verwijdering uit, na nog een bevestiging, en dat kan niet ongedaan worden gemaakt. Favoriete knooppunten, genegeerde
+knooppunten en knooppunten met een publieke sleutel die in de afgelopen zeven dagen is gehoord, worden nooit verwijderd, wat de
+filters ook zeggen — daarom kan de wachtrijlijst korter zijn dan je verwacht.
 
-#### Clean Node Database
+#### Foutopsporingspaneel
 
-Prunes nodes from your node database — from the app's copy _and_ from the node's own, so this is
-not a display-only cleanup. The two filters combine rather than acting separately; the screen puts
-it as _Selections are additive_.
+Opent de tabbladen **Pakketten** en **App-logboeken** om diagnostische uitvoer te bekijken, te filteren en te exporteren. Zie [Foutopsporingslogboeken](debug-logs) voor de volledige uitleg.
 
-- **Clean up nodes last seen older than N days** — always applied. The slider runs from 7 days to
-  365 and starts at 30; with **Clean up only unknown nodes** turned on, its floor drops to 0.
-- **Clean up only unknown nodes** — narrows the same purge to nodes that never sent their user
-  info. The age limit still applies on top of it.
+### App-instellingen
 
-The screen lists the nodes queued for deletion as you move the filters. **Clean Now** carries the
-purge out, after one more confirmation, and it can't be undone. Favorited nodes, ignored nodes,
-and nodes with a public key heard in the last seven days are never removed, whatever the filters
-say — that is why the queued list can be shorter than you expect.
+Het gedeelte **App** van het scherm **Instellingen** configureert de app in plaats van het knooppunt, en verschijnt alleen wanneer je eigen knooppunt is geselecteerd.
+Het bevat, in volgorde:
 
-#### Debug-paneel
+- **Analyse en crashrapportage toestaan.** — kies voor of tegen diagnostiek. Alleen Google Play-versie.
+- **Telefoonlocatie aan het mesh geven** — deel de positie van deze telefoon wanneer het knooppunt geen GPS-fix heeft.
+  Dit vereist precieze locatie: staat alleen de geschatte locatie toe, dan vraagt het inschakelen om precieze locatie.
+  Terwijl de telefoon stilligt, rust zijn GPS: na drie fixes achter elkaar in hetzelfde gebied, op de nauwkeurigheid waarmee je knooppunt zijn positie deelt, vraagt de app niet meer om locatie tot de telefoon beweegt, en blijft het knooppunt de laatste positie uitzenden. De GPS blijft aan wanneer geen enkel kanaal een positie deelt, op volledige nauwkeurigheid, bij de rol Lost and Found, of op een telefoon zonder bewegingssensor.
+- **Compacte codering voor Cyrillisch** — hoe op elkaar lijkende tekens in namen worden behandeld.
+- **Taal**, **Thema** en **Eenheden**. Naast licht, donker en dynamisch heeft **Thema** twee **zwart-wit**-thema's
+  (licht: witte achtergrond en donkere tekst, donker: zwarte achtergrond en lichte tekst). Daarin is het hele binnenste van de app in grijstinten, inclusief signaal, grafieken, knooppuntkleuren en de kaart. Dialoogvensters en menu's kunnen nog enkele kleuren tonen. **Eenheden** is metrisch, imperiaal, of volgt het systeem, en is het item waarnaar [Eenheden & landinstelling](units-and-locale) verwijst.
+- **Volledige tijdstempels van berichten tonen**.
+- **Limiet voor de cache van de apparaatdatabase**, die bepaalt hoeveel geschiedenis wordt bewaard.
+- **Bereiktestpakketten exporteren**, **Alle pakketten exporteren** en **Knooppuntdatabase exporteren**.
+- **Knooppuntweergave** — hoeveel detail elke rij van de knooppuntlijst toont.
+- **Wi-Fi-instelling voor mPWRD-OS** — zie [Verbindingen](connections).
+- **Berichtenfilter** — verbergt binnenkomende berichten die woorden bevatten die je opgeeft.
+  Zonder ingestelde woorden doet het niets.
+- **Systeem-AI** — verschijnt alleen waar app-functies beschikbaar zijn; zie
+  [App-functies](app-functions).
 
-Opens the **Packets** and **App logs** tabs for viewing, filtering, and exporting diagnostic output. See [Debug Logs](debug-logs) for the full walkthrough.
-
-### App Settings
-
-The **App** section of the **Settings** screen configures the app rather than the node, and
-appears only when your own node is selected. It holds, in order:
-
-- **Allow analytics and crash reporting.** — opt in or out of diagnostics. Google Play build only.
-- **Provide phone location to mesh** — share this phone's position when the node has no GPS fix.
-  It needs precise location: with approximate location allowed, turning it on asks for precise.
-  While the phone lies still its GPS rests: after three fixes in a row in the same area, at the precision your node shares its position at, the app stops asking for location until the phone moves, and the node keeps broadcasting the last position. The GPS stays on when no channel shares a position, at full precision, on the Lost and Found role, or on a phone with no motion sensor.
-- **Compact encoding for Cyrillic** — how look-alike characters in names are handled.
-- **Language**, **Theme**, and **Units**. **Units** is metric, imperial, or follow the system, and
-  is the entry [Units & Locale](units-and-locale) sends you to.
-- **Show full message timestamps**.
-- **Device DB cache limit**, which sets how much history is kept.
-- **Export rangetest packets**, **Export all packets** and **Export node database**.
-- **Node Layout** — how much detail each row of the node list shows.
-- **Wi-Fi Provisioning for mPWRD-OS** — see [Connections](connections).
-- **Message Filter** — hides incoming messages that contain words you list. With no words
-  configured it does nothing.
-- **System AI** — appears only where app functions are available; see
-  [App Functions](app-functions).
-
-A **Permissions** section sits above **App**, so a user who skipped a permission during
-onboarding can get back to it. **Information** sits below it, with **Show Introduction**,
-**App Notifications**, **System Settings**, **About**, the app version, and **Chirpy Hop**,
-the runner game. **Help & Documentation** closes the screen.
+Een gedeelte **Machtigingen** staat boven **App**, zodat een gebruiker die tijdens de introductie een machtiging oversloeg, daar alsnog bij kan.
+**Informatie** staat eronder, met **Introductie tonen**, **App-meldingen**, **Systeeminstellingen**, **Over**, de appversie en **Chirpy Hop**,
+het hardloopspel. **Help & documentatie** sluit het scherm af.
 
 ### Over
 
-**Settings → About** carries the app's own identity rather than the node's, in three sections:
+**Instellingen → Over** toont de eigen identiteit van de app in plaats van die van het knooppunt, in drie gedeelten:
 
-- **What is MT_SW?** — a short description of the project.
-- **Apps** — opens with **Need Hardware?**, a rotating carousel of popular devices that links out
-  to where to buy one. It also lists the GitHub repository, the running app version, and
-  **Acknowledgements** (see the next section).
-- **Project information** — links to the website, to this documentation, and to the GNU GPL v3
-  license the app is released under.
+- **Wat is MT_SW?** — een korte beschrijving van het project.
+- **Apps** — opent met **Hardware nodig?**, een roulerende carrousel van populaire apparaten die doorlinkt naar waar je er een kunt kopen.
+  Ook staan hier de GitHub-repository, de lopende appversie en **Dankbetuigingen** (zie het volgende gedeelte).
+- **Projectinformatie** — links naar de website, naar deze documentatie, en naar de GNU GPL v3-licentie waaronder de app wordt uitgebracht.
 
-The footer states the copyright and that the app is free software with no warranty, which you
-may redistribute under the same license.
+De voettekst vermeldt het auteursrecht en dat de app vrije software is zonder garantie,
+die je onder dezelfde licentie mag verspreiden.
 
-### Acknowledgements
+### Dankbetuigingen
 
-Reached from **About**, this lists every open-source library the app ships, with its license,
-generated at build time by AboutLibraries.
+Bereikbaar vanuit **Over**; dit toont elke open-sourcebibliotheek die de app bevat, met de licentie,
+gegenereerd tijdens het bouwen door AboutLibraries.
 
-### Troubleshooting remote admin
+### Problemen oplossen bij beheer op afstand
 
-- **"Could not reach node — try again or move closer."** The target may be out of range or offline, or it doesn't list your node's public key as an admin key. Check the **Admin Key** entries on the target node.
-- **"Connect to a radio to administer remote nodes."** Your own node isn't connected. Reconnect it from the [Connections](connections) screen.
-- **Changes not applying** — some settings require a reboot to take effect. Try the Reboot action after saving.
-- **"No confirmation from …"** on **Contacts and favorites.** The acknowledgement can be lost on a busy mesh even when the change applied. These changes are safe to send again.
-- **A node removed from a remote node still shows in an app connected to it.** The remote node's firmware doesn't tell its connected clients about the removal, so they keep showing the removed node.
+- **"Kan knooppunt niet bereiken — probeer opnieuw of kom dichterbij."** Het doel is misschien buiten bereik of offline, of het vermeldt de publieke sleutel van je knooppunt niet als beheerderssleutel. Controleer de **Admin Key**-items op het doelknooppunt.
+- **"Maak verbinding met een radio om externe knooppunten te beheren."** Je eigen knooppunt is niet verbonden. Verbind het opnieuw vanaf het scherm [Verbindingen](connections).
+- **Wijzigingen worden niet toegepast** — sommige instellingen vereisen een herstart om effect te hebben. Probeer de actie Opnieuw opstarten na het opslaan.
 
-## Related Topics
+## Gerelateerde onderwerpen
 
-- [Settings — Radio & User](settings-radio-user) — core node and user profile settings
-- [Module configuration reference](https://meshtastic.org/docs/configuration/module) — detailed module docs on meshtastic.org
-- [FAQ](https://meshtastic.org/docs/faq/) — common questions on meshtastic.org
+- [Instellingen — Radio & gebruiker](settings-radio-user) — kerninstellingen van het knooppunt en het gebruikersprofiel
+- [Referentie modulconfiguratie](https://meshtastic.org/docs/configuration/module) — gedetailleerde moduledocumentatie op meshtastic.org
+- [FAQ](https://meshtastic.org/docs/faq/) — veelgestelde vragen op meshtastic.org

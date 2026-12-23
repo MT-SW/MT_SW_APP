@@ -1,9 +1,9 @@
 ---
-title: Telemetry & Sensors
-parent: User Guide
+title: Telemetrie & sensoren
+parent: Gebruikershandleiding
 nav_order: 9
 last_updated: 2026-11-15
-description: Sensor data on the mesh — supported environment, air quality, and power sensors, plus configuration and viewing guides.
+description: Sensordata op het mesh — ondersteunde omgevings-, luchtkwaliteits- en vermogenssensoren, plus gidsen voor configuratie en weergave.
 aliases:
   - sensors
   - environment
@@ -11,147 +11,142 @@ aliases:
   - power-metrics
 ---
 
-# Telemetry & Sensors
+# Telemetrie & sensoren
 
-MT_SW nodes can collect and share sensor data across the mesh network. Telemetry allows nodes equipped with sensors to broadcast environmental, power, and device health information, visible on the node detail screen and logged over time.
+Mesh-knooppunten kunnen sensorgegevens verzamelen en delen via het mesh-netwerk. Telemetrie laat knooppunten met sensoren omgevings-, vermogens- en apparaatgezondheidsinformatie uitzenden, zichtbaar op het knooppuntdetailscherm en over tijd gelogd.
 
-## Device Telemetry
+## Apparaattelemetrie
 
-All MT_SW nodes report basic device telemetry:
+Alle mesh-knooppunten rapporteren basale apparaattelemetrie:
 
-| Metric        | Beschrijving                                    | Typical Range                                                      |
-| ------------- | ----------------------------------------------- | ------------------------------------------------------------------ |
-| Battery Level | Charge percentage                               | 0–100%                                                             |
-| Spanning      | Battery voltage                                 | 3.0–4.2V (LiPo) |
-| ChUtil        | % of local airtime in use                       | 0–100%                                                             |
-| AirUtil       | % of the last hour this node spent transmitting | 0–100%                                                             |
-| Tijd online   | Seconds since last boot                         | Varies                                                             |
+| Meting | Beschrijving | Typisch bereik |
+|--------|-------------|---------------|
+| Batterijniveau | Ladingspercentage | 0–100% |
+| Spanning | Batterijspanning | 3,0–4,2 V (LiPo) |
+| ChUtil | % van de lokale zendtijd in gebruik | 0–100% |
+| AirUtil | % van het laatste uur dat dit knooppunt zendde | 0–100% |
+| Uptime | Seconden sinds de laatste start | Varieert |
 
-## Environment Sensors
+## Omgevingssensoren
 
-Supported environmental sensors:
+Ondersteunde omgevingssensoren:
 
-### Temperature & Humidity
+### Temperatuur & luchtvochtigheid
 
-| Sensor  | Temperatuur | Vochtigheid | Druk | Notes                   |
-| ------- | ----------- | ----------- | ---- | ----------------------- |
-| BME280  | ✓           | ✓           | ✓    | Recommended all-in-one  |
-| BME680  | ✓           | ✓           | ✓    | Adds gas resistance/IAQ |
-| SHT31   | ✓           | ✓           | —    | High accuracy           |
-| MCP9808 | ✓           | —           | —    | Precision temperature   |
-| LPS22   | —           | —           | ✓    | Pressure only           |
+| Sensor | Temperatuur | Luchtvochtigheid | Luchtdruk | Opmerkingen |
+|--------|-------------|----------|----------|-------|
+| BME280 | ✓ | ✓ | ✓ | Aanbevolen alles-in-één |
+| BME680 | ✓ | ✓ | ✓ | Voegt gasweerstand/IAQ toe |
+| SHT31 | ✓ | ✓ | — | Hoge nauwkeurigheid |
+| MCP9808 | ✓ | — | — | Precisietemperatuur |
+| LPS22 | — | — | ✓ | Alleen luchtdruk |
 
-### Air Quality
+### Luchtkwaliteit
 
-| Sensor   | Metric                                             | Notes                                                                                                                                                                                                                      |
-| -------- | -------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| BME680   | Gas Resistance / IAQ                               | Volatile organic compounds                                                                                                                                                                                                 |
-| PMSA003I | PM1.0, PM2.5, PM10 | See [Air Quality Metrics](#air-quality-metrics)                                                                                                                                                                            |
-| SEN55    | PM, VOC, NOx, Temp, Humidity                       | Multi-sensor. Its VOC and NOx indexes show as cards and chart series                                                                                                                                       |
-| SEN6x    | PM, CO₂, Temp, Humidity                            | Its status register is always exported; when it reports a fault (fan, RH&T, gas, CO₂, HCHO or PM), the fault names appear as a Sensor Status card and on each Air Quality log entry |
+| Sensor | Meting | Opmerkingen |
+|--------|--------|-------|
+| BME680 | Gasweerstand / IAQ | Vluchtige organische stoffen |
+| PMSA003I | PM1.0, PM2.5, PM10 | Zie [Luchtkwaliteitsmetingen](#air-quality-metrics) |
+| SEN55 | PM, VOC, NOx, Temp, luchtvochtigheid | Multisensor. De VOC- en NOx-indexen verschijnen als kaarten en grafiekreeksen |
+| SEN6x | PM, CO₂, Temp, luchtvochtigheid | Het statusregister wordt altijd geëxporteerd; meldt het een fout (ventilator, RH&T, gas, CO₂, HCHO of PM), dan verschijnen de foutnamen als Sensorstatuskaart en bij elk luchtkwaliteitslogboekitem |
 
-### Soil
+### Bodem
 
-| Metric     | Unit    | Notes                                           |
-| ---------- | ------- | ----------------------------------------------- |
-| Soil Temp  | °C / °F | Reported alongside soil moisture by soil probes |
-| Soil Moist | %       | Volumetric water content                        |
+| Meting | Eenheid | Opmerkingen |
+|--------|--------|-------|
+| Bodemtemp | °C / °F | Gemeld naast bodemvochtigheid door bodemsondes |
+| Bodemvocht | % | Volumetrisch watergehalte |
 
-Both appear as info cards on the node detail screen, next to the other environment readings.
+Beide verschijnen als infokaarten op het knooppuntdetailscherm, naast de andere omgevingsmetingen.
 
-Soil probe and water-quality sonde chemistry (pH, conductivity, salinity, NPK, dissolved oxygen, ORP, turbidity, nitrate, ammonium, oxygen demand, solar irradiance) appears as a **Soil & Water** row of info cards on the node detail screen once a node reports any of it, and is included in the node database export. It has no chart or log screen, and the row has no request button.
+Bodemsonde- en waterkwaliteitssondechemie (pH, geleidbaarheid, saliniteit, NPK, opgeloste zuurstof, ORP, troebelheid, nitraat, ammonium, zuurstofvraag, zonnestraling) verschijnt als een rij **Bodem & water** van infokaarten op het knooppuntdetailscherm zodra een knooppunt daarvan iets meldt, en is opgenomen in de export van de knooppuntdatabase. Er is geen grafiek- of logscherm, en de rij heeft geen aanvraagknop.
 
-### Light & UV
+### Licht & UV
 
-| Sensor   | Metric                                 |
-| -------- | -------------------------------------- |
-| OPT3001  | Ambient light (lux) |
-| VEML7700 | Ambient light (lux) |
-| LTR390   | UV index                               |
+| Sensor | Meting |
+|--------|--------|
+| OPT3001 | Omgevingslicht (lux) |
+| VEML7700 | Omgevingslicht (lux) |
+| LTR390 | UV-index |
 
-### Weather and Other Readings
+### Weer en andere metingen
 
-| Metric                                                 | Unit                 | Where it appears                                                                                                                                                                                                              |
-| ------------------------------------------------------ | -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Wind speed                                             | km/h or mph          | Card and chart. Sensors report meters per second; the app converts to match your unit setting, and the chart uses the same unit as the card                                                                   |
-| Wind direction, gust, and lull                         | degrees, km/h or mph | Listed with each reading on the Environment Metrics screen; not charted                                                                                                                                                       |
-| Rainfall, last hour and last 24 hours                  | mm or in             | Listed with each reading on the Environment Metrics screen; not charted                                                                                                                                                       |
-| Lightning, strikes in the last hour and storm distance | count, km or mi      | Card and listed with each reading on the Environment Metrics screen; not charted. From an AS3935 detector. Storm distance is always in km or mi, since the detector resolves whole kilometers |
-| Straling                                               | µR/h                 | Card and chart                                                                                                                                                                                                                |
-| Gewicht                                                | kg or lb             | Card only — load cells, such as a beehive scale                                                                                                                                                                               |
-| Afstand                                                | mm or in             | Card only — water level, from a distance sensor                                                                                                                                                                               |
-| Dew point                                              | °C or °F             | Card only — computed from temperature and humidity                                                                                                                                                                            |
-| 1-Wire temperature                                     | °C or °F             | Card and chart, up to eight DS18B20-style probes                                                                                                                                                                              |
-| ADC voltage                                            | V                    | Card and chart, up to eight raw analog channels                                                                                                                                                                               |
+| Meting | Eenheid | Waar het verschijnt |
+|--------|--------|------------------|
+| Windsnelheid | km/u of mph | Kaart en grafiek. Sensoren rapporteren meter per seconde; de app rekent om naar je eenheidsinstelling, en de grafiek gebruikt dezelfde eenheid als de kaart |
+| Windrichting, windstoot en windstilte | graden, km/u of mph | Vermeld bij elke meting op het scherm Omgevingsmetingen; niet in een grafiek |
+| Neerslag, laatste uur en laatste 24 uur | mm of in | Vermeld bij elke meting op het scherm Omgevingsmetingen; niet in een grafiek |
+| Bliksem, inslagen in het laatste uur en stormafstand | aantal, km of mi | Kaart en vermeld bij elke meting op het scherm Omgevingsmetingen; niet in een grafiek. Van een AS3935-detector. Stormafstand is altijd in km of mi, omdat de detector hele kilometers bepaalt |
+| Straling | µR/h | Kaart en grafiek |
+| Gewicht | kg of lb | Alleen kaart — loadcells, zoals een bijenkorfweegschaal |
+| Afstand | mm of in | Alleen kaart — waterstand, van een afstandssensor |
+| Dauwpunt | °C of °F | Alleen kaart — berekend uit temperatuur en luchtvochtigheid |
+| 1-Wire-temperatuur | °C of °F | Kaart en grafiek, tot acht DS18B20-achtige sondes |
+| ADC-spanning | V | Kaart en grafiek, tot acht ruwe analoge kanalen |
 
-## Power Metrics
+## Vermogensmetingen
 
-Nodes with INA-series power sensors can report:
+Knooppunten met INA-serie vermogenssensoren kunnen rapporteren:
 
-| Metric   | Beschrijving                    |
-| -------- | ------------------------------- |
-| Spanning | Per-channel voltage reading     |
-| Huidige  | Per-channel current draw, in mA |
+| Meting | Beschrijving |
+|--------|--------------|
+| Spanning | Spanningsmeting per kanaal |
+| Stroom | Stroomverbruik per kanaal, in mA |
 
-The node detail screen shows read-only cards for every channel that reported data, up to eight. Use the chart button on the **Power Metrics** row to open the chart screen, which lists a chip for every channel that reported data — up to eight — and charts the one you select. Rename a channel there, in the label field under the chips, to something like Solar or Battery. There is no separate wattage reading; the app charts voltage and current, and does not compute power from them.
+Het knooppuntdetailscherm toont alleen-lezen kaarten voor elk kanaal dat gegevens heeft gemeld, tot acht. Gebruik de grafiekknop op de rij **Vermogensmetingen** om het grafiekscherm te openen, dat een chip toont voor elk kanaal dat gegevens heeft gemeld — tot acht — en het gekozen kanaal grafisch weergeeft. Hernoem een kanaal daar, in het labelveld onder de chips, naar bijvoorbeeld Zon of Accu. Er is geen aparte wattmeting; de app toont spanning en stroom in grafieken en berekent het vermogen daaruit niet.
 
-Useful for monitoring solar charging or battery health on remote nodes.
+Handig voor het bewaken van zonnelading of accugezondheid op afgelegen knooppunten.
 
-## Configuring Telemetry
+## Telemetrie configureren
 
-1. Navigate to **Settings → Module configuration → Telemetry**.
-2. Each metric group has its own enable toggle and its own interval:
+1. Ga naar **Instellingen → Modulconfiguratie → Telemetrie**.
+2. Elke meetgroep heeft een eigen aan/uit-schakelaar en een eigen interval:
+   - **Apparaatmetingen** — accu, spanning, uptime, ChUtil en AirUtil. De schakelaar **Apparaatmetingen uitzenden** verschijnt alleen op firmware 2.7.13 en nieuwer. Staat hij uit, dan stopt het knooppunt met het uitzenden van deze metingen naar het mesh, maar stuurt het ze nog steeds naar de verbonden app; op oudere firmware kun je het interval wijzigen maar niet het uitzenden stoppen
+   - **Omgevingsmetingen** — temperatuur, luchtvochtigheid, luchtdruk en de andere sensorwaarden
+   - **Luchtkwaliteitsmetingen** — deeltjes- en CO₂-waarden
+   - **Vermogensmetingen** — de spannings- en stroomwaarden per kanaal
 
-   - **Device Metrics** — battery, voltage, uptime, ChUtil, and AirUtil. Its toggle, **Broadcast Device Metrics**, appears only on firmware 2.7.13 and later. Turned off, the node stops broadcasting these metrics to the mesh but still sends them to the connected app; on older firmware you can change the interval but not stop the broadcast
-   - **Environment Metrics** — temperature, humidity, pressure and the other sensor readings
-   - **Air Quality Metrics** — particulate and CO₂ readings
-   - **Power Metrics** — the per-channel voltage and current readings
+   Omgeving heeft een extra schakelaar, **Show on device screen**, om de waarden op het eigen scherm van het knooppunt te tonen, en **Display Fahrenheit** om de temperaturen daar in Fahrenheit te tonen. Vermogen heeft **Power Screen** voor hetzelfde doel.
 
-   Environment has an extra toggle, **Show on device screen**, to show its readings on the node's own
-   screen, and **Display Fahrenheit** to show its temperatures there in Fahrenheit. Power has
-   **Power Screen** for the same purpose.
+### Een interval kiezen
 
-### Choosing an Interval
+Dit zijn richtwaarden, geen vaste schema's. Op een druk mesh schakelt de firmware automatisch over op langere intervallen, afhankelijk van hoeveel knooppunten online zijn, dus je hoeft ze niet voor elke meshgrootte met de hand af te stellen. Verlaag het interval alleen bewust om batterij te sparen.
 
-These are nominal values, not hard schedules. On a congested mesh the firmware automatically
-backs off to longer intervals based on how many nodes are online, so you do not need to
-hand-tune them for mesh size. Lengthen them deliberately only to save battery.
+## Luchtkwaliteitsmetingen
 
-## Air Quality Metrics
+Knooppunten met deeltjes- of CO₂-sensoren rapporteren luchtkwaliteitsgegevens:
 
-Nodes with particulate matter or CO₂ sensors report air quality data:
+| Meting | Eenheid | Beschrijving |
+|--------|--------|-------------|
+| PM1.0 | µg/m³ | Ultrafijn stof |
+| PM2.5 | µg/m³ | Fijn stof |
+| PM10 | µg/m³ | Grof stof |
+| VOC-index | 1–500 | Vluchtige organische stoffen, van een Sensirion SGP40, SGP41 of SEN5x |
+| NOx-index | 1–500 | Stikstofoxiden, van een Sensirion SGP41 of SEN5x |
+| CO₂ | ppm | Koolstofdioxideconcentratie |
 
-| Metric                | Unit  | Beschrijving                                                       |
-| --------------------- | ----- | ------------------------------------------------------------------ |
-| PM1.0 | µg/m³ | Ultrafine particulate matter                                       |
-| PM2.5 | µg/m³ | Fine particulate matter                                            |
-| PM10                  | µg/m³ | Coarse particulate matter                                          |
-| VOC Index             | 1–500 | Volatile organic compounds, from a Sensirion SGP40, SGP41 or SEN5x |
-| NOx Index             | 1–500 | Nitrogen oxides, from a Sensirion SGP41 or SEN5x                   |
-| CO₂                   | ppm   | Carbon dioxide concentration                                       |
+CO₂-sensoren zoals de SCD4x rapporteren ook hun eigen temperatuur en luchtvochtigheid, die naast de hierboven genoemde waarden verschijnen. Op basis van PM2.5-geschiedenis berekent de app daarnaast een **EPA NowCast AQI**-waarde.
 
-CO₂ sensors such as the SCD4x also report their own temperature and humidity, which appear alongside the readings above. From PM2.5 history the app additionally derives an **EPA NowCast AQI** value.
+De CO₂-waarde wordt kleurgecodeerd naar ernst (Goed → Benauwd → Slecht → Onveilig → Evacueren). Zie [Knooppuntmetingen — Luchtkwaliteit](node-metrics#air-quality-metrics) voor de exacte ppm-bereiken, kleuren en AQI-details.
 
-The CO₂ reading is color-coded by severity (Good → Stuffy → Poor → Unsafe → Evacuate). See [Node Metrics — Air Quality](node-metrics#air-quality-metrics) for the exact ppm bands, colors, and AQI detail.
+Luchtkwaliteitsgegevens kunnen als infokaarten op het knooppuntdetailscherm worden bekeken, over tijd in een grafiek worden weergegeven en naar CSV worden geëxporteerd.
 
-Air quality data can be viewed as info cards on the node detail screen, charted over time, and exported to CSV.
+## Telemetrie bekijken
 
-## Viewing Telemetry
+1. Ga naar **Knooppunten** en selecteer een knooppunt.
+2. De sectie **Telemetrie** toont een rij voor elk meettype — Apparaat, Omgeving, Luchtkwaliteit, Vermogen, Host, PAX en de rest — of het knooppunt dat nu al heeft gemeld of niet. Een rij vult zich met waarden en krijgt een grafiekknop zodra dat knooppunt dat soort telemetrie heeft verzonden. Een lege rij betekent dat er niets is aangekomen, niet dat de sensor ontbreekt. **Bodem & water** is de uitzondering: die rij verschijnt pas nadat het knooppunt bodem- of waterwaarden heeft gemeld.
+3. Gebruik de grafiekknop op een rij om de geschiedenis van die meting te openen, waar je een tijdsbereik kunt kiezen. De schermen Apparaat, Omgeving, Luchtkwaliteit, Vermogen, Signaalkwaliteit en Positie exporteren hun waarden ook als CSV.
 
-1. Navigate to **Nodes** and select a node.
-2. The **Telemetry** section lists a row for each metric type — Device, Environment, Air Quality, Power, Host, PAX, and the rest — whether or not this node has reported it. A row fills in with readings, and grows a chart button, once that node has sent that kind of telemetry. An empty row means nothing has arrived, not that the sensor is missing. **Soil & Water** is the exception: its row appears only after the node reports soil or water readings.
-3. Use the chart button on a row to open that metric's history, where you can pick a time frame. The Device, Environment, Air Quality, Power, Signal Quality, and Position screens also export their readings as CSV.
+![Knooppuntdetailscherm met het actiemenu van de telemetriegrafiek geopend](../../assets/screenshots/node-metrics_telemetric_actions.png)
 
-![Node detail screen with the telemetry chart action menu open](../../assets/screenshots/node-metrics_telemetric_actions.png)
+## Problemen oplossen
 
-## Troubleshooting
+- **Geen omgevingsgegevens zichtbaar?** Het externe knooppunt heeft een fysieke sensor nodig (bijv. een BME280 via I2C). Apparaattelemetrie (batterij, uptime) is altijd beschikbaar, maar omgevingsmetingen vereisen hardware.
+- **Verouderde waarden?** Controleer het rapportage-interval — heel lange intervallen (7200 s en meer) betekenen dat gegevens zelden worden bijgewerkt. Controleer ook of het externe knooppunt nog online is.
+- **Sensorconflict op de I2C-bus?** Sommige sensoren delen I2C-adressen. Heb je meerdere sensoren op dezelfde bus, controleer dan op adresconflicten in de seriële debugoutput van het knooppunt.
 
-- **No environment data showing?** The remote node needs a physical sensor connected (e.g., BME280 on I2C). Device telemetry (battery, uptime) is always available, but environment metrics require hardware.
-- **Stale readings?** Check the reporting interval — very long intervals (7200s+) mean data updates infrequently. Also verify the remote node is still online.
-- **Sensor conflict on I2C bus?** Some sensors share I2C addresses. If you have multiple sensors on the same bus, check for address collisions in the node's serial debug output.
+## Gerelateerde onderwerpen
 
-## Related Topics
-
-- [Node Metrics](node-metrics) — view telemetry data on the node detail screen
-- [Settings — Modules & Admin](settings-module-admin) — telemetry module configuration
-- [Units & Locale](units-and-locale) — temperature and pressure display units
+- [Knooppuntmetingen](node-metrics) — telemetrie bekijken op het knooppuntdetailscherm
+- [Instellingen — Modules & beheer](settings-module-admin) — configuratie van de telemetriemodule
+- [Eenheden & landinstelling](units-and-locale) — weergave-eenheden voor temperatuur en luchtdruk

@@ -1,9 +1,9 @@
 ---
-title: Map & Waypoints
-parent: User Guide
+title: Kaart & waypoints
+parent: Gebruikershandleiding
 nav_order: 6
 last_updated: 2026-12-22
-description: View node positions on the map, create and share waypoints, manage map layers, Site Planner and signal surveys, and control position sharing and privacy.
+description: Bekijk nodeposities op de kaart, maak en deel waypoints, beheer kaartlagen, Site Planner en signaalmetingen, en bepaal het delen van positie en privacy.
 aliases:
   - map
   - waypoints
@@ -16,264 +16,239 @@ aliases:
   - kml
 ---
 
-# Map & Waypoints
+# Kaart & waypoints
 
-The Map screen shows the geographic positions of nodes on your mesh, along with shared waypoints.
+Het kaartscherm toont de geografische posities van nodes op je mesh, samen met gedeelde waypoints.
 
-In the web app the map, node maps, tracks, the traceroute map and the discovery map work on MapLibre, and the [Site Planner](#site-planner) and [map layers](#map-layers) work there too. Imported files and coverage estimates last until you reload or close the browser tab, and `.kmz` files can't be imported. Offline terrain downloads are in the Android and desktop apps only, and offline maps and the AR mesh view on Android only.
+In de webapp werken de kaart, nodekaarten, tracks, de traceroute-kaart en de ontdekkingskaart op MapLibre, en werken de [Site Planner](#site-planner) en [kaartlagen](#map-layers) daar ook. Geïmporteerde bestanden en dekkingsschattingen blijven tot je de browsertab herlaadt of sluit, en `.kmz`-bestanden kun je niet importeren. Offline kaarten en terreindownloads zijn alleen beschikbaar in de Android- en desktopapp.
 
-## Map View
+## Kaartweergave
 
-The map displays:
+De kaart toont:
+- **Nodeposities** — gekleurde markers voor elke node die een locatie doorgeeft
+- **Waypoints** — gedeelde interessante punten
+- **Jouw positie** — je huidige GPS-locatie
 
-- **Node positions** — colored markers for each node reporting location
-- **Waypoints** — shared points of interest
-- **Your position** — your current GPS location
+### Nodemarkers
 
-### Node Markers
+Elke node die een positie doorgeeft, verschijnt als een **nodechip** met de korte naam van de node. De chip heeft de eigen identiteitskleur van de node (een vaste kleur afgeleid van het nodenummer) — dezelfde chip als in de nodelijst, dus een node ziet er overal hetzelfde uit. De markerkleur geeft **niet** de online- of offlinestatus aan. Wanneer de positie van een node live wordt bijgewerkt, pulseert de marker even. Tik op een chip om de details van die node te openen.
 
-Each node that reports a position is shown as a **node chip** marker displaying the node's short name. The chip is colored by the node's own identity color (a stable color derived from its node number) — the same chip used in the node list, so a node looks the same everywhere. Marker color does **not** encode online/offline status. When a node's position updates live, its marker briefly pulses. Tapping a chip opens that node's details.
+### Kaartbediening
 
-Nodes within 5 m of each other, which is common when they share a reduced position precision or sit at one site, are drawn as one chip with a count on its corner, showing a favorite or your own node when one is there. Tapping it lists every node at that spot, favorites first. Nearby markers are clustered as you zoom out. Tapping a cluster zooms in to fit its nodes, and a cluster whose nodes all share one spot lists them instead. With **Show Precision Circles** on, each spot's circle stays visible inside a cluster too.
+- **Zoomen** — knijp of gebruik de knoppen +/-
+- **Verschuiven** — sleep om te verkennen
+- **Centreren** — tik op de locatieknop om je positie te volgen
+- **Node tikken** — tik op een nodemarker om de details te zien
 
-### Map Controls
+De zwevende werkbalk geeft snel toegang tot het kompas, de kiezers voor kaarttype en lagen, nodefilters, Site Planner en locatietracking. Tik op het kompas om het weer noord-boven te zetten, of tik op de locatieknop om je huidige positie te volgen. Terwijl de kaart je volgt, zet het kompas in plaats daarvan de koerslock aan en uit, zodat de kaart meedraait met de telefoon. Op **Google Play**-versies komt er een vernieuwingsknop bij zodra een netwerklaag wordt getoond; op **FOSS** en **Desktop** vernieuw je een netwerklaag via de eigen regel in het lagenvenster.
 
-- **Zoom** — pinch or use +/- buttons
-- **Pan** — drag to explore
-- **Center** — tap the location button to follow your position
-- **Node tap** — tap a node marker to view details
+![Zwevende kaartwerkbalk met kompas, filter, vernieuwen en locatiebediening](../../assets/screenshots/map_controls_overlay.png)
 
-The floating toolbar provides quick access to the compass, the map type and layers pickers, node filters, Site Planner, and location tracking. Tap the compass to reorient north-up, or tap the location button to follow your current position. While the map follows you, the compass instead turns heading lock on and off, so the map rotates with the phone. On **Google Play** builds a refresh button joins them while a network layer is showing; on **FOSS** and **Desktop**, refresh a network layer from its own row in the layers sheet instead.
+### De kaart filteren
 
-![Map floating toolbar with compass, filter, refresh, and location controls](../../assets/screenshots/map_controls_overlay.png)
+Tik op de filterknop in de zwevende werkbalk om **Kaart filteren** te openen. **Weergave** bepaalt wat wordt getekend: **Alleen favorieten**, **Waypoints tonen**, **Precisiecirkels tonen**, en een schuifregelaar die nodes verbergt die al lang niets meer hebben laten horen. **Noderollen** is een chip per apparaatrol, plus **Alles** om elke rol te tonen; een geselecteerde chip betekent dat die rol wordt getoond. **Nodes** beperkt de set verder met **Offline nodes verbergen**, **Alleen directe nodes tonen**, **Alleen ondertekende**, **Alleen versleutelde**, **MQTT uitsluiten**, **Genegeerde nodes tonen** en **Onbekende meenemen** — dezelfde regels als de [filterschakelaars](nodes) van de nodelijst.
 
-### Filtering the Map
+Een stip op de filterknop betekent dat minstens één filter nodes verbergt — controleer dat voordat je concludeert dat het mesh stil is. Als je **Waypoints tonen** uitzet, verbergt dat elk waypoint, ook je eigen. **Genegeerde nodes tonen** voegt ze aan de kaart toe in plaats van alleen die te tonen — anders dan **Alleen genegeerde nodes tonen** in de nodelijst.
 
-Tap the filter button in the floating toolbar to open **Filter map**. **Display** controls what is drawn: **Only Favorites**, **Show Waypoints**, **Show Precision Circles**, and a slider that hides nodes not heard from recently. **Node roles** is a chip per device role, plus **All** to show every role; a selected chip means that role is shown. **Nodes** narrows the set further with **Hide offline nodes**, **Only show direct nodes**, **Signed only**, **Encrypted only**, **Exclude MQTT**, **Show ignored nodes**, and **Include unknown** — the same rules as the node list's [filter toggles](nodes).
+## AR-meshweergave
 
-A dot on the filter button means at least one filter is hiding nodes — check it before concluding the mesh is quiet. Turning **Show Waypoints** off hides every waypoint, including your own. **Show ignored nodes** adds them to the map rather than showing only them — unlike the node list's **Only show ignored Nodes**.
+De meshweergave tekent nodes en waypoints over de camerabeeld van de telefoon, elk in de richting en op de hoogte waar het zich bevindt, met de afstand en de leeftijd van de positie. Ze heeft een achtercamera en een oriëntatiesensor nodig, dus ze verschijnt alleen op Android-telefoons die beide hebben, zowel in de Google Play- als in de FOSS-versie. Ze is niet beschikbaar op Desktop. Bij het openen vraagt ze eerst om cameratoegang en daarna om locatie.
 
-## AR mesh view
+Tik op de knop van de meshweergave (**Meshweergave openen**) tussen de knoppen van de kaart, naast de planner, om het hele mesh te zien. De weergave opent eerst als het **terreinpanorama**: de horizon rondom, gezien vanaf de plek waar je node staat (zijn positie en hoogte), met de nodes ertegen geplaatst. Je wijzigt de plek met de knop "Van": je node (de standaard), deze telefoon, elke andere node met een positie, of een zelf ingetypte positie. De antennehoogte wordt standaard berekend uit de hoogte van de node ("Van node") en kan met de hand worden ingesteld (2, 5, 10, 20, 30 m). Nodes worden getekend zoals op de kaart (een gekleurd badge met de korte naam), met een **groene** omlijning als ze boven de rug voor hen uitsteken en een **rode** als een heuvelrug ze verbergt. Sleep om de weergave te draaien, kies het terreinbereik (2, 5, 15, 25, 40, 80 of 100 km; het laadt alleen terrein) en apart "Nodes tot" (25, 50, 100, 200, 500 of 1000 km; standaard 100 km). Nodes buiten het terreinbereik worden nog steeds getekend en alleen verborgen door heuvels binnen het geladen terrein. Tik op een node om de details te openen. Via "Opties" stel je de hoogte van de antennes van de getoonde nodes in, de radiohorizonfactor (4/3, of 1 voor een puur geometrische), het gezichtsveld (60°–360°), en of je alleen de nodes in zicht en de namen toont. In "Opties" kun je ook **Gebouwen** aanzetten (standaard uit): de horizon wordt dan verhoogd door de gebouwen uit OpenStreetMap. Je downloadt ze één keer ("Gebouwen downloaden", rond je verbonden radio: alle gebouwen tot 15 km, alleen de hoge — acht verdiepingen of 20 m en hoger — bij 25, 50 of 100 km) en ze worden van het apparaat gelezen, zodat het openen van het panorama snel blijft; "Opgeslagen gebouwen verwijderen" wist ze. Het is alleen geometrie: een node in zicht kan nog buiten radiobereik zijn, wat het verbindingsprofiel in de planner bepaalt. Het terrein komt van dezelfde bron als de planner (er is internet nodig) en de methode van de Horizon-weergave van MeshRF (GPL-3.0). De cameraknop bovenaan schakelt over naar de cameraweergave die hieronder wordt beschreven, en vanuit de camera keer je terug naar het panorama. Een track of traceroute opent meteen in de cameraweergave. De weergave wordt gefilterd met dezelfde instellingen van **Kaart filteren** als de kaart. Het touch & hold-menu van de nodelijst, de detailpagina van een node, het kompasblad, het positielogboek en een traceroute-kaart openen de weergave ook. Vanaf een node toont ze alleen die node, plus de track of route waar je vandaan kwam. Het panorama draait mee met de telefoon (de knop **Kompas**; het aanraken van de weergave zet het kompas uit, zodat je met de hand kunt rondkijken). De knop **Verplaatsen** toont dezelfde kaart als de hoofdkaart (basiskaart, zoom, nodes als gekleurde badges) met een kruis in het midden: verplaats het en laat los, dan wordt het panorama opnieuw getekend vanaf de nieuwe plek, overal in het gebied (**Terug naar mijn node** herstelt de standaardplek). De schakelaar **Alleen favorieten** in "Opties" toont alleen favoriete nodes. Nodes die geen exacte positie doorgeven krijgen **nauwkeurigheidscirkels**: een grondcirkel op de verplaatskaart, en een ovaal ter grootte van de onzekerheid in het panorama; zet ze uit via "Opties". Het bereik, de antennehoogten, de radiohorizonfactor en het nodebereik worden onthouden. De weergave gebruikt dezelfde kleuren als de rest van de app. In "Opties" staat ook **Offline terrein**: de knop "Terrein opslaan" bewaart op het apparaat het terrein rond de plek vanwaar je kijkt, voor elk bereik tot het gekozen bereik in "Hoeveel terrein opslaan" (2, 5, 15, 25, 40, 80 of 100 km; standaard 100 km) (het kost ongeveer tien tot enkele tientallen MB, en de grootte wordt getoond). Het opgeslagen terrein werkt zonder internet, en zowel het panorama als de verbindingsplanner gebruiken het; met "Opgeslagen terrein verwijderen" wis je het. Het uiterlijk van het terrein (afgeronde heuvelruggen, dalmist, rotstextuur, bossen, warm licht van een lage zon) hangt af van de instelling **Panoramakwaliteit** in "Meer opties": _Automatisch_ (standaard: begint bij de beste en schakelt zelf omlaag als het beeld gaat haperen), _Beste_, _Zeer goed_ of _Goed_ (licht). Een handmatige keuze zet de automatische modus uit. De heuvelruggen hebben een glasachtige verloop met een lichte omlijning; de rots- en bostextuur (korrel en donkere bossen op de hellingen) wordt apart aangezet met de instelling **Rots- en bostextuur** (standaard uit).
 
-The mesh view draws nodes and waypoints over the phone's camera, each in the direction and at the height where it stands, with its distance and the age of its position. It needs a back camera and an orientation sensor, so it appears only on Android phones that have both, on Google Play and FOSS builds alike. It isn't available on Desktop. On opening, it asks for camera access and then location.
+- **Tik** op een node om de detailpagina te openen, of op een waypoint om de info te zien.
+- **Houd een node of waypoint ingedrukt** om het te vinden. De weergave zegt hoe ver je moet draaien en kantelen, de telefoon tikt als je dichterbij komt, en hij pulseert zodra je op het doel bent.
+- Een node waarvan de positieonzekerheid jouw eigen plek omvat, heeft geen zinvolle richting, dus komt hij onderin op de radar te staan. Houd de telefoon naar beneden om de radar te vergroten.
+- Geofences van waypoints worden omlijnd, en de weergave zegt wanneer je binnen één bent.
+- [Signaalmetingen](#signal-survey) die op de kaart staan, worden op de grond rond je geschilderd, in dezelfde kleuren, tot ongeveer 300 m. Terwijl een meting opneemt, zegt de weergave dat met het aantal metingen, zodat je een route kunt lopen en kunt zien hoe de dekking zich vult.
 
-Tap the mesh view button (**Open mesh view**) in the map's top bar to see the whole mesh, filtered by the same **Filter map** settings as the map. The node list's touch & hold menu, a node's detail page, its compass sheet, its position log, and a traceroute map open the view too. Opened from a node, it shows only that node, plus the track or route you came from.
-
-- **Tap** a node to open its detail page, or a waypoint to open its info.
-- **Touch & hold** a node or waypoint to find it. The view says how far to turn and tilt, the phone ticks as you turn closer, and it pulses once you are on target.
-- A node whose position uncertainty covers your own spot has no meaningful direction, so it goes on the radar at the bottom instead. Point the phone down to enlarge the radar.
-- Waypoint geofences are outlined, and the view says when you are inside one.
-- [Signal survey](#signal-survey) sessions shown on the map are painted on the ground around you, in the same colors, out to about 300 m. While a survey records, the view says so with its reading count, so you can walk a route and watch coverage fill in.
-
-When your phone's position has no altitude, targets sit level with you and the view says elevation is approximate. Without camera access, or while the phone is too hot, the view carries on as a compass.
-
-## 3D map on Android XR
-
-On an Android XR headset, the Google Play build adds a **Full Space** button. Full Space is the headset mode in which the app shares the room with 3D content. There the app stays as its own panel and gains a row of controls:
-
-- **Home Space** leaves Full Space, and **3D map** opens or closes the terrain table.
-- **Map panel** docks the 2D map beside the app. **Open in panel**, at the top of a conversation or a node's details, docks that screen too, up to three at once. In Home Space it opens a separate window instead.
-- **MT_SW Hardware Showcase** puts your mesh's nodes on a wall rack and device models on a table, at real size.
-- **Passthrough** steps between the headset's own setting, a dimmed room and a hidden room, on headsets that let apps change it.
-
-Turn a palm up to see a card with your node's name, connection, battery level and unread messages. Chirpy stands beside the app and reacts to messages, alerts and lost connections, and a new message plays a sound.
-
-Full Space asks for head tracking, and for hand tracking for the palm card. The showcase, setting the table on a desk and scanning QR codes ask for access to the room's surfaces. Everything else works if you refuse. FOSS builds run on a headset as the flat app only.
-
-**3D map** stands a terrain table beside the app, built from the positions your nodes have shared and centered on your connected node when it has a position. **Show in 3D** in a node's details opens the table centered on that node. The table shows:
-
-- the terrain in relief, with any of the 2D map's raster base maps draped over it, satellite first, or in elevation colors when you pick **Elevation**
-- elevation contours when you turn on **Contours**, in meters or feet by your [units setting](units-and-locale)
-- buildings, where a downloaded offline region reaches zoom 13 or closer
-- nodes as chips like the 2D map's, with routers and other infrastructure nodes standing as towers
-- comets that fly along the links from each node your node hears, colored by signal quality, and along both directions of the last traceroute that had a route
-
-The table's control panel holds the base map and **Elevation** chips, **Contours**, **Buildings** and a **Zoom** slider, plus the credits for what is on the table. **Buildings** appears only when a downloaded region has them. The terrain downloads as the table builds, so it needs a network connection; if that fails the app says the terrain could not be loaded. With no positioned nodes there is no area to show. Where no terrain data exists, the ground is drawn flat.
+Als de positie van je telefoon geen hoogte heeft, staan doelen gelijk met jou en zegt de weergave dat de hoogte benaderend is. Zonder cameratoegang, of wanneer de telefoon te heet is, werkt de weergave gewoon als kompas verder.
 
 ## Waypoints
 
-Waypoints are shared points of interest, visible to everyone on your mesh.
+Waypoints zijn gedeelde interessante punten, zichtbaar voor iedereen op je mesh.
 
-### Creating a Waypoint
+### Een waypoint maken
 
-Your node must be connected — the map ignores a touch & hold while it is not, because saving a waypoint means broadcasting it.
+Je node moet verbonden zijn — de kaart negeert een touch & hold zolang dat niet zo is, omdat een waypoint opslaan betekent dat het wordt uitgezonden.
 
-1. Touch & hold the map at the desired location.
-2. Enter a name and optional description.
-3. Choose an icon/emoji for the waypoint.
-4. Tap **Send** to share with the mesh.
+1. Houd de kaart op de gewenste plek ingedrukt.
+2. Voer een naam en eventueel een beschrijving in.
+3. Kies een pictogram/emoji voor het waypoint.
+4. Tik op **Verzenden** om het met het mesh te delen.
 
-Waypoints always broadcast to the whole mesh on the primary channel. Unlike a message, a waypoint cannot be addressed to one channel or sent as a direct message.
+Waypoints worden altijd naar het hele mesh op het primaire kanaal uitgezonden. Anders dan een bericht kan een waypoint niet naar één kanaal worden geadresseerd of als direct bericht worden verstuurd.
 
-### Waypoint Properties
+### Eigenschappen van een waypoint
 
-| Property     | Beschrijving                                                                   |
-| ------------ | ------------------------------------------------------------------------------ |
-| Naam         | Short identifier (max 29 characters)                        |
-| Beschrijving | Optional longer description                                                    |
-| Icon         | Visual marker emoji on the map                                                 |
-| Vergrendeld  | If locked, only the creator can edit or delete                                 |
-| Expiration   | Optional auto-remove date and time                                             |
-| Geofence     | Optional enter/exit alert area — see [Waypoint Geofences](#waypoint-geofences) |
+| Eigenschap | Beschrijving |
+|------------|--------------|
+| Naam | Korte aanduiding (maximaal 29 tekens) |
+| Beschrijving | Optionele, langere omschrijving |
+| Pictogram | Visuele markeringsemoji op de kaart |
+| Vergrendeld | Als het is vergrendeld, kan alleen de maker het bewerken of verwijderen |
+| Verlooptijd | Optioneel tijdstip en datum waarop het automatisch verdwijnt |
+| Geofence | Optioneel gebied voor een melding bij binnenkomst of vertrek — zie [Geofences van waypoints](#waypoint-geofences) |
 
-### Waypoint Expiration
+### Verlooptijd van een waypoint
 
-A waypoint stays until it is deleted unless you turn on **Expires** in the waypoint editor. The switch starts the expiry eight hours out; change it with the **Date** and **Time** pickers. Once that time passes, the waypoint is removed, which suits temporary markers such as rally points, hazards, or meeting locations.
+Een waypoint blijft staan tot het wordt verwijderd, tenzij je **Verloopt** aanzet in de waypointeditor. De schakelaar stelt de vervaldatum acht uur vooruit in; pas die aan met de kiezers **Datum** en **Tijd**. Zodra dat tijdstip voorbij is, wordt het waypoint verwijderd. Dat is handig voor tijdelijke markeringen, zoals verzamelpunten, gevaren of ontmoetingsplekken.
 
-Expired waypoints are automatically hidden from the map so they don't clutter the display. The expiration countdown is based on the absolute time you picked, not a duration from when the waypoint was created or received.
+Verlopen waypoints worden automatisch van de kaart verborgen, zodat het beeld overzichtelijk blijft. De aftelling is gebaseerd op het absolute tijdstip dat je koos, niet op een duur vanaf het moment dat het waypoint werd gemaakt of ontvangen.
 
-### Waypoint Geofences
+### Geofences van waypoints
 
-Any waypoint can also define a **geofence** — an alert area — so you or others get notified when a node enters or leaves it:
+Elk waypoint kan ook een **geofence** bepalen — een waarschuwingsgebied — zodat jij of anderen een melding krijgen wanneer een node het binnengaat of verlaat:
 
-1. Set a **geofence radius** from the preset chips (or **Off** to disable), or tap **Set area on map** to draw a custom rectangular area instead.
-2. Once a region is set, toggle **Notify on enter** and/or **Notify on exit**.
-3. Optionally enable **Favorites only** to limit alerts to your favorited nodes.
+1. Stel een **straal van de geofence** in met de voorkeurchips (of **Uit** om het uit te zetten), of tik op **Gebied op kaart instellen** om in plaats daarvan een eigen rechthoekig gebied te tekenen.
+2. Zodra een gebied is ingesteld, zet je **Melden bij binnenkomst** en/of **Melden bij vertrek** aan.
+3. Optioneel kun je **Alleen favorieten** aanzetten om meldingen te beperken tot je favoriete nodes.
 
-Since waypoints (and their geofences) are broadcast to the whole mesh, only the **creator** is alerted by default. If someone else shares a geofenced waypoint with you, its detail view offers a **Notify me of crossings** opt-in so you can also receive enter/exit alerts for it.
+Omdat waypoints (en hun geofences) naar het hele mesh worden uitgezonden, krijgt standaard alleen de **maker** een melding. Als iemand anders een waypoint met geofence met jou deelt, biedt de detailweergave een **Meld me bij overschrijdingen**-keuze aan, zodat je ook meldingen van binnenkomst en vertrek voor dat waypoint kunt ontvangen.
 
-### Managing Waypoints
+### Waypoints beheren
 
-- Tap a waypoint to see its name, description, and geofence radius. On **Google Play** builds the first tap opens the marker's info bubble — tap the bubble to open the waypoint itself
-- **Locked waypoints** can only be changed on the mesh by the node that locked them
-- Unlocked waypoints can be edited by any mesh member while connected to a node — saving re-broadcasts the waypoint
-- Confirming a delete removes your own copy. To remove it from everyone else's map too, select **Delete for everyone** in the delete dialog; that box appears only for a waypoint you may change (unlocked, or locked by you) and only while you are connected
+- Tik op een waypoint om de naam, beschrijving en straal van de geofence te zien. Op **Google Play**-versies opent de eerste tik de infobel van de markering — tik op de bel om het waypoint zelf te openen
+- **Vergrendelde waypoints** kunnen op het mesh alleen worden gewijzigd door de node die ze heeft vergrendeld
+- Niet-vergrendelde waypoints kunnen door elk mesh-lid worden bewerkt zolang het verbonden is met een node — opslaan zendt het waypoint opnieuw uit
+- Bij het bevestigen van een verwijdering wordt alleen je eigen exemplaar verwijderd. Om het ook van de kaart van iedereen anders te halen, selecteer je **Voor iedereen verwijderen** in het verwijderdialoog; dat vakje verschijnt alleen voor een waypoint dat je mag wijzigen (niet vergrendeld, of door jou vergrendeld) en alleen terwijl je verbonden bent
 
-## Map Layers
+## Kaartlagen
 
-Tap the layers icon on the map to open **Manage Map Layers**. It imports your own overlays in `.kml`, `.kmz`, or GeoJSON format, including KMZ ground overlays (georeferenced images, such as exported topo or aerial tiles), which drape at their stated bounds. Add one by picking a file with **Add Layer**, opening a file with MT_SW, or sharing it into the app from another app. A file opened or shared this way is refused if it is over 50 MB (10 MB for GeoJSON). **Add Network Layer** instead takes a name and an `https://` URL pointing at a KML or GeoJSON file (`http://` also works on Desktop, but on Android only for `localhost`); that layer then carries its own refresh button in the sheet. The sheet scrolls as one page, so the layer list stays reachable under a long list of downloaded regions. On **Google Play** builds the toolbar's refresh button re-fetches every visible network layer at once.
+Tik op het lagenpictogram op de kaart om **Kaartlagen beheren** te openen. Hier importeer je je eigen overlays in `.kml`-, `.kmz`- of GeoJSON-formaat, inclusief KMZ-grondoverlays (georefereerde afbeeldingen, zoals geëxporteerde topo- of luchtfoto-tegels), die op hun aangegeven grenzen worden getekend. Voeg er één toe door een bestand te kiezen met **Laag toevoegen**, door een bestand met MT_SW te openen, of door het vanuit een andere app met de app te delen. Een bestand dat zo wordt geopend of gedeeld, wordt geweigerd als het groter is dan 50 MB (10 MB voor GeoJSON). **Netwerklaag toevoegen** vraagt in plaats daarvan om een naam en een `https://`-URL die naar een KML- of GeoJSON-bestand verwijst (`http://` werkt ook op Desktop, maar op Android alleen voor `localhost`); die laag krijgt dan zijn eigen vernieuwingsknop in het blad. Het blad scrolt als één pagina, zodat de lijst met lagen bereikbaar blijft onder een lange lijst met gedownloade gebieden. Op **Google Play**-versies vernieuwt de vernieuwingsknop van de werkbalk meteen alle zichtbare netwerklagen.
 
-A layer's size is capped to protect memory: a GeoJSON layer over 10 MB and a KML or KMZ over 50 MB are refused at import and not drawn, and a `.json` file that isn't GeoJSON is refused. On **Google Play** builds, a layer with more detail than the map has room to draw is left undrawn, and a message names the layer.
+De grootte van een laag is beperkt om het geheugen te beschermen: een GeoJSON-laag groter dan 10 MB en een KML- of KMZ-laag groter dan 50 MB worden bij het importeren geweigerd en niet getekend, en een `.json`-bestand dat geen GeoJSON is, wordt geweigerd. Op **Google Play**-versies wordt een laag met meer detail dan de kaart kan tonen niet getekend, en een melding noemt de laag.
 
-Imported layers are listed with a toggle to show/hide each one and an option to remove it. Each layer — imported or built-in overlay — carries its own opacity slider while it is switched on, so an overlay can be faded back rather than only switched off. This works on the Google Play build, the FOSS build, and **Desktop**, which shares the same layer store and file picker.
+Geïmporteerde lagen staan in een lijst met een schakelaar om elke laag te tonen of verbergen en een optie om hem te verwijderen. Elke laag — geïmporteerd of ingebouwd als overlay — heeft een eigen dekkingsschuifregelaar zolang hij aan staat, zodat een overlay kan worden uitgefaded in plaats van alleen uitgeschakeld. Dit werkt op de Google Play-versie, de FOSS-versie en **Desktop**, die dezelfde laagopslag en bestandskiezer gebruikt.
 
 ### Site Planner
 
-**Site Planner** estimates RF coverage for a transmitter and draws it on the map as a color-coded overlay. Open it from the Site Planner button in the map toolbar, or from a node's detail page with **Estimate coverage** (shown only for nodes with a known position). The form has four sections:
+**Site Planner** schat de RF-dekking voor een zender en tekent die als een kleurgecodeerde overlay op de kaart. Open hem via de knop Site Planner in de kaartwerkbalk, of vanaf de detailpagina van een node met **Dekking schatten** (alleen getoond bij nodes met een bekende positie). Het formulier heeft vier secties:
 
-- **Site / Transmitter**: name, latitude and longitude, **TX power (W)**, **Frequency (MHz)**, **Antenna height (m)**, and **Antenna gain (dBi)**. Chips such as **Use current node location** and **Use map center** fill in the coordinates.
-- **Receiver**: **Receiver sensitivity (dBm)** and **Receiver height (m)**.
-- **Simulation Options**: **Max range (km)**, from 1 to 150.
-- **Display**: **Color palette**.
+- **Locatie / zender**: naam, breedte- en lengtegraad, **Zendervermogen (W)**, **Frequentie (MHz)**, **Antennehoogte (m)** en **Antennewinst (dBi)**. Chips zoals **Huidige nodelocatie gebruiken** en **Kaartmidden gebruiken** vullen de coördinaten in.
+- **Ontvanger**: **Gevoeligheid ontvanger (dBm)** en **Hoogte ontvanger (m)**.
+- **Simulatie-opties**: **Max. bereik (km)**, van 1 tot 150.
+- **Weergave**: **Kleurenpalet**.
 
-Tap **Estimate coverage** to run it. The app computes the estimate itself, using the ITU-R P.1812 propagation model over Mapterhorn terrain, on Google Play, FOSS, Desktop, and the web app alike. The terrain downloads the first time an area is estimated, so that step needs a network connection; if it fails, the form comes back with a note to check your connection. The finished estimate is added under **Manage Map Layers** as a coverage estimate layer, and the map moves to it.
+Tik op **Dekking schatten** om hem uit te voeren. De app berekent de schatting zelf, met het ITU-R P.1812-propagatiemodel over Mapterhorn-terrein, op Google Play, FOSS, Desktop en de webapp allemaal. Het terrein wordt de eerste keer dat een gebied wordt geschat gedownload, dus die stap heeft een netwerkverbinding nodig; lukt dat niet, dan komt het formulier terug met een melding om je verbinding te controleren. De voltooide schatting wordt toegevoegd onder **Kaartlagen beheren** als dekkingslaag, en de kaart springt ernaar toe.
 
-### Signal Survey
+### Signaalmeting
 
-Site Planner predicts coverage; **Signal survey** measures it. Turn on **Record** at the bottom of the layers sheet, then walk or drive with your radio. Each packet the radio hears over LoRa is logged with its signal strength (RSSI and SNR) and your phone's location at that moment. The survey only listens: it sends nothing onto the mesh.
+Site Planner voorspelt de dekking; **Signaalmeting** meet haar. Zet **Opnemen** onderaan het lagenblad aan, en loop of rijd dan met je radio rond. Elk pakket dat de radio via LoRa hoort, wordt geregistreerd met zijn signaalsterkte (RSSI en SNR) en de locatie van je telefoon op dat moment. De meting luistert alleen: ze verstuurt niets op het mesh.
 
-![Signal survey controls recording a session, with the color legend, the heatmap switch, and two sessions listed](../../assets/screenshots/map_signal_survey.png)
+![Bediening van de signaalmeting die een sessie opneemt, met de kleurenlegenda, de heatmap-schakelaar en twee sessies in de lijst](../../assets/screenshots/map_signal_survey.png)
 
-Each time you turn **Record** on starts a new session, and turning it off ends it. The session draws on the map as it records: colored squares along your route, each standing for the clearest reading taken inside it. Squares are about 50 m across at street level and grow as you zoom out, so a survey stays visible at city scale.
+Elke keer dat je **Opnemen** aanzet, begint een nieuwe sessie, en wanneer je het uitzet, eindigt ze. De sessie wordt tijdens het opnemen op de kaart getekend: gekleurde vierkanten langs je route, elk met de duidelijkste meting die erin is gedaan. De vierkanten zijn op straatniveau ongeveer 50 m breed en worden groter als je uitzoomt, zodat een meting op stadsschaal zichtbaar blijft.
 
-- **Colors** rate the square's best SNR against the modem preset the session was recorded on, the same rating the signal meter uses: green is good, yellow fair, orange bad, and red too weak to rely on. See [How the Signal Meter Works](signal-meter).
-- **Tap a square** for its SNR and RSSI, how many readings it holds, how many nodes were heard there, and when the last one arrived. Lines run from the square to each node heard there directly, in the color of that node's signal, so you can see which node covers which street. A line ends where the node reports its position, at the precision it shares; a node that shares no position gets no line.
-- **Show as heatmap** swaps the squares for a smooth glow in the same colors. Each color glows where the route passed through squares of that rating, so a spot you stood at for a while glows no brighter than one you drove past. Squares cannot be tapped while the heatmap shows.
-- **In the [AR mesh view](#ar-mesh-view)** the visible sessions are painted on the ground around you.
-- **Sessions** are listed under the switch, newest first. The eye shows or hides a session on the map, the download button exports its readings as CSV to a file you choose, and the trash deletes it.
+- **Kleuren** beoordelen de beste SNR van het vierkant tegen de modemvoorinstelling waarop de sessie werd opgenomen, dezelfde beoordeling als de signaalmeter: groen is goed, geel redelijk, oranje slecht en rood te zwak om op te vertrouwen. Zie [Hoe de signaalmeter werkt](signal-meter).
+- **Tik op een vierkant** voor de SNR en RSSI, hoeveel metingen het bevat, hoeveel nodes er daar zijn gehoord, en wanneer de laatste binnenkwam. Lijnen lopen van het vierkant naar elke node die daar rechtstreeks werd gehoord, in de kleur van het signaal van die node, zodat je ziet welke node welke straat dekt. Een lijn eindigt waar de node zijn positie doorgeeft, met de nauwkeurigheid die hij deelt; een node die geen positie deelt krijgt geen lijn.
+- **Als heatmap tonen** vervangt de vierkanten door een zachte gloed in dezelfde kleuren. Elke kleur gloeit waar de route door vierkanten van die beoordeling ging, dus een plek waar je lang stond, gloeit niet feller dan een plek waar je alleen langs reed. Vierkanten kunnen niet worden aangetikt terwijl de heatmap wordt getoond.
+- **In de [AR-meshweergave](#ar-mesh-view)** worden de zichtbare sessies op de grond rond je geschilderd.
+- **Sessies** staan onder de schakelaar, het nieuwste eerst. Het oogje toont of verbergt een sessie op de kaart, de downloadknop exporteert de metingen als CSV naar een bestand dat je kiest, en de prullenbak verwijdert haar.
 
-Recording is off until you turn it on, and stays on until you turn it off or the app shuts down, so it keeps using location while the app runs in the background. Readings are kept per radio. They stay on your device unless you export them, and they are included in a database backup. A reading is placed where the radio is: by the radio's own GPS while its last fix is under 15 seconds old, otherwise by your phone's fix if that is under 15 seconds old and accurate to 50 m, or reports no accuracy at all. A radio with a fixed position, or a GPS reporting it is standing still, is placed at that position. For a radio connected over the network the phone's location is used only while the radio reports no position of its own, since the radio may be somewhere else. With neither, nothing is logged; the line under **Record** says what is missing, with a button to grant access or open location settings. Recording is also paused while no radio is connected and for the first 15 seconds after connecting. Signal survey is on Android only.
+Opnemen staat uit tot je het aanzet, en blijft aan tot je het uitzet of de app sluit, dus het gebruikt de locatie ook terwijl de app op de achtergrond draait. Metingen worden per radio bewaard. Ze blijven op je apparaat tenzij je ze exporteert, en ze zijn opgenomen in een databaseback-up. Een meting wordt geplaatst waar de radio is: door de eigen GPS van de radio zolang diens laatste fix minder dan 15 seconden oud is, anders door de fix van je telefoon als die minder dan 15 seconden oud is en nauwkeurig tot 50 m, of geen nauwkeurigheid opgeeft. Een radio met een vaste positie, of een GPS die meldt dat hij stilstaat, wordt op die positie geplaatst. Voor een radio die via het netwerk is verbonden, wordt de locatie van de telefoon alleen gebruikt zolang de radio geen eigen positie doorgeeft, omdat de radio ergens anders kan staan. Zonder een van beide wordt niets gelogd; de regel onder **Opnemen** zegt wat ontbreekt, met een knop om toegang te geven of de locatie-instellingen te openen. Opnemen wordt ook gepauzeerd zolang geen radio is verbonden en de eerste 15 seconden na het verbinden. Signaalmeting werkt op Android, iPhone/iPad en desktop. Een computer heeft geen eigen locatie, dus die gebruikt alleen de GPS-positie van de verbonden radio; totdat de radio er een heeft doorgegeven, zegt de regel onder **Opnemen** dat hij daarop wacht.
 
-## Position Sharing
+## Positie delen
 
-### Enabling Position Sharing
+### Het delen van positie inschakelen
 
-Your node shares its GPS position based on:
+Je node deelt zijn GPS-positie op basis van:
+- **Uitzendinterval** — deel de positie op een vaste timer
+- **Slimme positie** — deel alleen als je ver genoeg bent verplaatst; **Minimuminterval** bepaalt de kortste tijd tussen uitzendingen en **Minimale afstand** hoe ver je moet bewegen
+- **Vaste positie** — publiceer een breedte-, lengte- en hoogtegraad die je met de hand invoert, in plaats van de GPS-meting
+- **GPS-modus** — **Ingeschakeld**, **Uitgeschakeld** of **Niet aanwezig** op deze hardware; alleen aangeboden zolang **Vaste positie** uit staat
 
-- **Broadcast Interval** — share the position on a fixed timer
-- **Smart Position** — share only once you have moved far enough; **Minimum Interval** sets the shortest gap between broadcasts and **Minimum Distance** how far you must move
-- **Fixed Position** — publish a latitude, longitude, and altitude you enter by hand instead of the GPS reading
-- **GPS Mode** — **Enabled**, **Disabled**, or **Not Present** on this hardware; offered only while **Fixed Position** is off
+Stel het positiegedrag in via **Instellingen → Apparaatconfiguratie → Positie**; opslaan herstart de node. Zonder verbinding opent het scherm alleen-lezen, met een melding om eerst te verbinden voordat je iets wijzigt. Voor de volledige lijst met velden, zie [Instellingen — Radio & gebruiker](settings-radio-user).
 
-Configure position behavior in **Settings → Device configuration → Position**, and saving it reboots the node. Without a connection the screen opens read-only, with a prompt to connect before changing anything. For the full field list, see [Settings — Radio & User](settings-radio-user).
+### Privacy
 
-### Privacy Considerations
+> 🔒 **Privacy:** Positiegegevens worden naar alle nodes op je kanaal uitgezonden. Wil je je locatie niet delen, zet dan **GPS-modus** op **Uitgeschakeld**, of gebruik een **Vaste positie** ergens anders. Om een positie te blijven delen zonder jezelf precies aan te wijzen, bewerk je het kanaal in **Instellingen → Kanalen**, zet je **Exacte locatie** uit en stel je de schuifregelaar eronder in — het kanaal publiceert dan een benaderd gebied, weergegeven als ± een afstand, in plaats van een exact punt. Een kanaal dat niet veilig versleuteld is (een sleutel van één byte, de standaardsleutel, of geen sleutel op het primaire kanaal of op een secundair kanaal waarvan het primaire kanaal er een van deze is) kan geen exacte locatie dragen: de schakelaar is uitgeschakeld met "Niet beschikbaar op een kanaal dat niet veilig versleuteld is", en de schuifregelaar stopt bij 15 bit.
 
-> 🔒 **Privacy:** Position data is broadcast to all nodes on your channel. If you don't want your location shared, set **GPS Mode** to **Disabled**, or use a **Fixed Position** somewhere else. To keep sharing a position without pinpointing yourself, edit the channel in **Settings → Channels**, turn **Precise location** off, and set the slider beneath it — the channel then publishes an approximate area, shown as ± a distance, instead of an exact point. A channel that is not securely encrypted (a one-byte key, the default key, or no key on the primary channel or on a secondary whose primary is one of these) cannot carry precise location: the switch is disabled with "Not available on a channel that is not securely encrypted", and the slider stops at 15 bits.
+## Kaartbronnen
 
-## Map Sources
+Elke versie biedt een kiezer voor de basiskaart in de kaartwerkbalk. **Google Play**-versies openen met de eigen kaarttypen van Google;
+**FOSS**- en **Desktop**-versies openen met de vectorstijlen van MapLibre.
+Verder naar beneden in de kiezer voor de basiskaart bieden alle drie dezelfde rasterbasiskaarten:
 
-Every build offers a base map picker from the map toolbar. **Google Play** builds open on Google's own
-map types; **FOSS** and **Desktop** builds open on MapLibre's vector styles. Further down the base map
-picker, all three offer the same raster base maps:
+| Basiskaart | Opmerkingen |
+| --- | --- |
+| Normaal / Satelliet / Terrein / Hybride | Alleen Google Play — de eigen kaarttypen van Google |
+| Liberty | Standaard op FOSS en Desktop. Vectorstraatkaart |
+| Positron | Alleen FOSS en Desktop. Vectorkaart met lage contrasten; houdt nodemarkers leesbaar |
+| Donker | Alleen FOSS en Desktop. Vectorkaart geschikt voor donkere thema's |
+| OpenStreetMap | Klassieke raster-straattegels |
+| OpenTopoMap | Rastertopografisch |
+| USGS Topo / USGS-luchtfoto | Alleen Verenigde Staten |
+| Esri Topo / Esri-luchtfoto | Topografisch en satellietbeelden |
 
-| Base map                              | Notes                                                                                              |
-| ------------------------------------- | -------------------------------------------------------------------------------------------------- |
-| Normal / Satellite / Terrain / Hybrid | Google Play only — Google's own map types                                                          |
-| Liberty                               | Default on FOSS and Desktop. Vector street map                                     |
-| Positron                              | FOSS and Desktop only. Low-contrast vector map; keeps node markers legible over it |
-| Donker                                | FOSS and Desktop only. Vector map suited to dark themes                            |
-| OpenStreetMap                         | Classic raster street tiles                                                                        |
-| OpenTopoMap                           | Raster topographic                                                                                 |
-| USGS Topo / USGS Imagery              | US coverage only                                                                                   |
-| Esri Topo / Esri Imagery              | Topographic and satellite imagery                                                                  |
+Overlays kun je bovenop elke basiskaart aan- en uitzetten, via het lagenblad:
 
-Overlays can be toggled on top of any base map, from the layers sheet:
+- **Weerradar** — NOAA NEXRAD-reflectiviteit (alleen Verenigde Staten)
+- **Reliëfschaduw** — terreinreliëf uit een online tilebron, alleen op **FOSS** en **Desktop**;
+Google Play tekent reliëfschaduw uit gedownload offline terrein.
+Handig om te begrijpen waarom een verbinding faalt, omdat het LoRa-bereik door het terrein wordt beperkt
 
-- **Weather radar** — NOAA NEXRAD reflectivity (US coverage)
-- **Hillshade** — terrain relief from an online tile source, on **FOSS** and **Desktop** only; Google
-  Play draws hillshade from downloaded offline terrain instead. Useful for understanding why a link
-  fails, since LoRa range is limited by terrain
+### Je eigen tilebron toevoegen
 
-### Adding your own tile source
-
-Any XYZ tile endpoint can be added as a base map, on every flavor and on desktop. Open **Manage Custom
-Tile Sources** at the foot of the base map picker and paste a URL template using `{z}`, `{x}` and `{y}`
-— plus `{s}` if the provider uses rotating subdomains. A national mapping service, for example:
+Elke XYZ-tile-eindpunt kan als basiskaart worden toegevoegd, op elke versie en op desktop.
+Open **Eigen tilebronnen beheren** onderaan de kiezer voor de basiskaart en plak een URL-sjabloon met `{z}`, `{x}` en `{y}`
+— plus `{s}` als de aanbieder roterende subdomeinen gebruikt. Bijvoorbeeld een nationale kaartdienst:
 
 ```text
 https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.pixelkarte-farbe/default/current/3857/{z}/{x}/{y}.jpeg
 ```
 
-On **Android** the template must use `https://`; plain `http://` works only for `localhost`.
+Op **Android** moet het sjabloon `https://` gebruiken; gewoon `http://` werkt alleen voor `localhost`.
 
-Tiles are cached on disk, so panning does not re-download what you were just looking at.
+Tiles worden op schijf opgeslagen in de cache, dus verschuiven kost niet opnieuw downloaden van wat je net bekeek.
 
-On **Android**, the same screen also imports a local `.mbtiles` archive for fully offline use.
+Op **Android** importeert hetzelfde scherm ook een lokaal `.mbtiles`-archief voor volledig offline gebruik.
 
-On **FOSS** builds, select a vector base map first — Liberty, Positron, or Dark — since a download is defined
-against a vector style and **Start Download** stays disabled over a raster one. Frame the area you want on
-screen, then tap **Start Download** in the layers sheet's **Cache Manager** section: that creates a paused pack
-covering the current zoom plus two levels deeper. Press play on the pack's row to download it. While the offline
-database opens, the section shows a progress bar. If it cannot be opened, the section reads **Offline maps are
-unavailable on this device** and **Start Download** stays disabled. If the area cannot be saved, the section
-reads **Couldn't save this area for offline use**.
+Op **FOSS**-versies kies je eerst een vectorbasiskaart — Liberty, Positron of Dark —
+omdat een download is gedefinieerd voor een vectorstijl, en **Download starten** blijft uitgeschakeld boven een rasterstijl.
+Zet het gewenste gebied op het scherm en tik in het lagenblad in de sectie **Cachebeheer** op **Download starten**: dat maakt een gepauzeerd pakket aan voor het huidige zoomniveau plus twee niveaus dieper.
+Druk op play in de rij van het pakket om te downloaden.
+Terwijl de offlinedatabase opent, toont de sectie een voortgangsbalk.
+Als die niet kan worden geopend, staat er in de sectie **Offlinekaarten zijn niet beschikbaar op dit apparaat** en blijft **Download starten** uitgeschakeld.
+Als het gebied niet kan worden opgeslagen, staat er in de sectie **Dit gebied kan niet offline worden opgeslagen**.
 
-On **Google Play**, the layers sheet's **Offline Manager** section downloads its own offline regions instead
-— water, roads and administrative boundaries extracted from the public Protomaps basemap dataset, drawn
-directly as map shapes rather than raster tiles. Frame the area you want, tap **Start Download**, and once
-it finishes turn on **Show on map** to draw it. The switch is off by default, so a download never covers up the
-live map unasked. With no network it also names the places and bodies of water in view. **Desktop** has no offline base map downloads, though the offline terrain described next
-does work there.
+Op **Google Play** downloadt de sectie **Offlinebeheer** in het lagenblad in plaats daarvan eigen offlinegebieden
+— water, wegen en administratieve grenzen, geëxtraheerd uit de openbare Protomaps-basiskaartdataset en direct als kaartvormen getekend in plaats van als rastertegels.
+Stel het gewenste gebied in, tik op **Download starten**, en zet, zodra het klaar is, **Op kaart tonen** aan om het te tekenen.
+De schakelaar staat standaard uit, zodat een download de live kaart nooit ongevraagd bedekt.
+Zonder netwerk noemt hij ook de plaatsen en wateren in beeld.
+**Desktop** heeft geen downloads van offline basiskaarten, al werkt het offline terrein hieronder daar wel.
 
-### Offline terrain
+### Offline terrein
 
-Hillshade and elevation contours can be downloaded for offline use as well, so a downloaded area still
-shows why a link fails when there is no network. The terrain data comes from Mapterhorn and is credited on
-the map. On **Google Play**, each downloaded region in the **Offline Manager** list has a **Download Terrain**
-button. Terrain attaches to that region and shares its storage limit, and an area too large for terrain asks
-you to zoom in or pick a smaller region. Once the terrain is downloaded, the button gives way to **Hillshade**
-and **Contours** switches, both off until you turn them on. Hillshade draws at full strength to one zoom level past
-the deepest terrain downloaded for that spot, fades to half strength at two levels past and is gone at three; contours keep drawing.
-On **Google Play**, turning on **Hillshade** also offers **Shade Valleys**, off by default, which darkens valleys and
-gorges by how little sky they see, whichever way they face the light. On **FOSS** and **Desktop** builds, the layers sheet
-has an **Offline Terrain** section of its own: frame the area, tap **Start Download**, and the hillshade and
-contours draw automatically from then on, whenever the downloaded area is in view.
+Reliëfschaduw en hoogtelijnen kunnen ook voor offlinegebruik worden gedownload, zodat een gedownload gebied nog steeds laat zien waarom een verbinding faalt wanneer er geen netwerk is. De terreingegevens komen van Mapterhorn en worden op de kaart vermeld. Op **Google Play** heeft elk gedownload gebied in de lijst **Offlinebeheer** een knop **Terrein downloaden**.
+Het terrein hoort bij dat gebied en deelt diens opslaglimiet, en een gebied dat te groot is voor terrein vraagt je om in te zoomen of een kleiner gebied te kiezen.
+Zodra het terrein is gedownload, maakt de knop plaats voor de schakelaars **Reliëfschaduw** en **Hoogtelijnen**, die beide uit staan tot je ze aanzet.
+Reliëfschaduw wordt op volle sterkte getekend tot één zoomniveau voorbij het diepste gedownloade terrein voor die plek,
+valt terug tot de halve sterkte op twee niveaus verder en verdwijnt op drie;
+hoogtelijnen blijven getekend.
+Op **Google Play** biedt het aanzetten van **Reliëfschaduw** ook **Dalen verduisteren** aan, standaard uit, dat dalen en kloven donkerder maakt naarmate ze minder lucht zien,
+ongeacht waar ze naartoe liggen ten opzichte van het licht.
+Op **FOSS**- en **Desktop**-versies heeft het lagenblad een eigen sectie **Offline terrein**:
+stel het gebied in, tik op **Download starten**, en de reliëfschaduw en hoogtelijnen worden vanaf dan automatisch getekend
+zodra het gedownloade gebied in beeld is.
 
-On **Google Play**, the **Offline Manager** section also has **Download Terrain Automatically**, on by default. Once you have opened the 3D map or the terrain table on a phone, it keeps terrain for your mesh's area, listed as **3D map area**, and grows it while the app is open. It downloads over mobile data too, so turn it off on a metered plan.
+### Offline gaan
 
-### Going offline
+Een pil met **Offline — toont opgeslagen kaartgegevens** verschijnt boven de kaart wanneer het apparaat geen netwerkverbinding heeft.
+Op **Google Play**-versies schakelt de kaart,
+als je een lokaal `.mbtiles`-archief hebt geïmporteerd, er automatisch naartoe op het moment dat het netwerk wegvalt — er is geen schakelaar om aan te denken —
+en schakelt hij terug zodra je weer verbonden bent, zolang je tussendoor geen andere basiskaart zelf hebt gekozen.
+Op **FOSS**-versies blijft een gedownload offlinegebied gewoon werken; de pil is daar alleen informatief.
+**Desktop** downloadt offline terrein maar geen basiskaartpakketten, dus ook daar is de pil alleen informatief.
 
-A pill reading **Offline — showing cached map data** appears over the map whenever the device has no network connection. On **Google Play**
-builds, if you've imported a local `.mbtiles` archive, the map switches to it automatically the moment the
-network drops — no toggle to remember — and switches back once you're reconnected, as long as you haven't
-picked a different base map yourself in between. On **FOSS** builds, a downloaded offline area keeps rendering on
-its own; the pill is purely informational there. **Desktop** downloads offline terrain but no base-map
-packs, so the pill is informational there too.
+## Gerelateerde onderwerpen
 
-## Related Topics
+- [Nodes](nodes) — bekijk en filter je nodelijst
+- [Nodemetingen](node-metrics) — signaalkwaliteit en positiegeschiedenis per node
+- [Lokale meshontdekking](discovery) — traceroute en buurinformatie om de mesh-topologie te begrijpen
+- [Eenheden & landinstellingen](units-and-locale) — weergave van afstanden en coördinaten
 
-- [Nodes](nodes) — view and filter your node list
-- [Node Metrics](node-metrics) — signal quality and position history for individual nodes
-- [Local Mesh Discovery](discovery) — traceroute and neighbor info for understanding mesh topology
-- [Units & Locale](units-and-locale) — distance and coordinate display formats
+## Propagatielaag
+
+De instellingen van de kaartlagen hebben een sectie **Propagatie (weersverwachting)**: een gekleurde laag toont waar het weer het bereik van je radioband uitbreidt. Er is een keuze van soort, een transparantieschuifregelaar, een uurschuifregelaar (een verwachting van 24 uur) en automatisch vernieuwen. Beschrijving: [MT_SW-functies](mt-sw-features). Gegevens: Open-Meteo.com (CC BY 4.0). De verwachting wordt gedownload voor **gebieden**: je kunt er meerdere toevoegen (tot 8), kleiner, groter, met meer of minder detail (**Gebied voor deze weergave toevoegen**, met een keuze van detailniveau: normaal, gedetailleerd, zeer gedetailleerd). Gebieden mogen overlappen; waar dat gebeurt, wordt het gebied met het fijnere raster bovenop getekend. Elk gebied kan een naam krijgen (een naamveld bij het toevoegen; naamloze gebieden heten "Gebied 1, 2…"), en bij meerdere gebieden worden hun omtrekken op de kaart getekend. Elk gebied wordt afzonderlijk verwijderd met de prullenbakknop, en **Alle gebieden bijwerken** downloadt ze allemaal tegelijk, elk binnen de eigen grenzen. Gebieden worden op het apparaat opgeslagen; automatisch vernieuwen werkt ze samen bij zodra de oudste verwachting een paar uur oud is.

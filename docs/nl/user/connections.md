@@ -1,9 +1,9 @@
 ---
-title: Connections
-parent: User Guide
+title: Verbindingen
+parent: Gebruikershandleiding
 nav_order: 2
 last_updated: 2026-12-18
-description: Connect your phone, desktop or browser to a MT_SW node over Bluetooth, USB, TCP/IP or WebSocket.
+description: Verbind je telefoon, desktop of browser met een mesh-node via Bluetooth, USB, TCP/IP of WebSocket.
 aliases:
   - bluetooth
   - usb
@@ -12,258 +12,257 @@ aliases:
   - pairing
 ---
 
-# Connections
+# Verbindingen
 
-MT_SW supports multiple transport methods to communicate between your phone or desktop and a node.
+MT_SW ondersteunt meerdere transportmethoden om te communiceren tussen je telefoon of desktop en een node.
 
 ## Bluetooth (BLE)
 
-Bluetooth Low Energy is the default and most common connection method on Android.
+Bluetooth Low Energy is de standaard en meest gebruikte verbindingsmethode op Android.
 
-### Pairing a Radio
+### Een radio koppelen
 
-1. Power on your node. Most nodes advertise over Bluetooth as soon as they boot, so there is no pairing mode to enter. Nodes with a color touchscreen ship with Bluetooth switched off, so turn it on from the node's own on-screen menu first.
-2. Open the app and navigate to the **Connect** tab.
-3. Tap **Scan for Bluetooth devices**. Nearby MT_SW nodes appear in the list.
-4. Select your node from the list.
-5. Android asks you to pair. If your node has a screen, it shows a six-digit PIN. Type that into the Android dialog. If your node has no screen, the PIN is `123456`.
+1. Zet je node aan. De meeste nodes zenden via Bluetooth zodra ze opstarten, dus er is geen koppelmodus om in te gaan. Nodes met een kleur-aanraakscherm worden met Bluetooth uit geleverd, dus zet het eerst aan via het eigen schermmenu van de node.
+2. Open de app en ga naar het tabblad **Verbinden**.
+3. Tik op **Zoeken naar Bluetooth-apparaten**. Nabije mesh-nodes verschijnen in de lijst.
+4. Kies je node uit de lijst.
+5. Android vraagt om koppelen. Als je node een scherm heeft, toont het een pincode van zes cijfers. Typ die in het Android-venster. Heeft je node geen scherm, dan is de pincode `123456`.
 
-![Scanning for Bluetooth devices, with a discovered node in the list](../../assets/screenshots/connections_bluetooth_scan.png)
+![Zoeken naar Bluetooth-apparaten, met een gevonden node in de lijst](../../assets/screenshots/connections_bluetooth_scan.png)
 
-### Connecting from a QR code or NFC tag
+### Verbinden via een QR-code of NFC-tag
 
-Some nodes come with a connect code, printed on a label or shown on the node's screen. Scan it with your phone's camera, or open the floating button on the **Connect** tab, tap **Scan Connect Code QR Code** and point it at the code. The same button takes the link pasted as a URL. A code can also come from an NFC tag: hold the phone to a tag holding the `meshtastic://meshtastic/connections` form of the link, or pick **Scan Connect Code NFC** from the button first. The app asks whether to connect and shows the node's address, plus its pairing PIN when the code has one. Tap **Connect** and the app copies the PIN and pairs. Up to Android 16 the app enters the PIN for you, and if Android refuses that, the pairing dialog asks instead; on Android 17 the pairing dialog asks, and you paste it.
+Sommige nodes worden geleverd met een verbindingscode, gedrukt op een label of getoond op het scherm van de node. Scan hem met de camera van je telefoon, of open de zwevende knop op het tabblad **Verbinden**, tik op **Verbindingscode-QR-code scannen** en richt de camera op de code. Dezelfde knop accepteert ook de link als geplakte URL. Een code kan ook van een NFC-tag komen: houd de telefoon tegen een tag met de vorm `meshtastic://meshtastic/connections` van de link, of kies eerst **Verbindingscode-NFC scannen** uit de knop. De app vraagt of hij verbinding moet maken en toont het adres van de node, plus de koppelpincode als de code die heeft. Tik op **Verbinden** en de app kopieert de pincode en koppelt. Tot Android 16 vult de app de pincode voor je in, en als Android dat weigert, vraagt het koppelvenster ernaar; op Android 17 vraagt het koppelvenster ernaar en plak je hem. MT_SW-optie: als je het importmenu in de bovenbalk hebt aangezet (Instellingen, MT_SW-functies), staat hetzelfde menu als de plusknop bovenaan het tabblad **Verbinden**, in plaats van de zwevende knop. Op iPhone/iPad scant het menu met de camera (iOS vraagt om cameratoestemming) of neemt de link als URL; NFC-tags zijn daar niet beschikbaar.
 
-A scanned code that isn't a MT_SW connect code, or one with an address the app can't use, shows "That code isn't a MT_SW connect code." and connects to nothing. A network address needs a host, and a USB address needs a port name. A PIN in the code that isn't six digits from 100000 to 999999 (so no leading zero) is ignored, and pairing asks for it as usual.
+Een gescande code die geen mesh-verbindingscode is, of een code met een adres dat de app niet kan gebruiken, toont "Die code is geen mesh-verbindingscode." en verbindt met niets. Een netwerkadres heeft een host nodig, en een USB-adres een poortnaam. Een pincode in de code die niet uit zes cijfers van 100000 tot 999999 bestaat (dus zonder voorloopnul), wordt genegeerd, en het koppelen vraagt er gewoon om zoals gebruikelijk.
 
-To make a connect code for the node you are connected to, tap **Print label** on the connection card. It prints a connect label on a Niimbot D110 or B1 label printer, the same way a [contact prints as a name tag](nodes#printing-a-name-tag), with the node's names beside the code under a SCAN TO CONNECT band on every label length. The bottom line says how scanning connects (Bluetooth, Wi-Fi or Ethernet, with "PIN" when the code carries one) and adds the node ID where it fits; a B1's card has the node ID on a line of its own. The button appears on an Android phone with Bluetooth, for a node connected over Bluetooth or the network; a USB connection has no code to share.
+Om een verbindingscode te maken voor de node waarmee je bent verbonden, tik op **Label afdrukken** op de verbindingskaart. Het drukt een verbindingslabel af op een Niimbot D110- of B1-labelprinter, net zoals een [contact als naamkaartje wordt afgedrukt](nodes#printing-a-name-tag), met de namen van de node naast de code onder een band SCAN OM TE VERBINDEN op elke labelgrootte. De onderste regel zegt hoe scannen verbindt (Bluetooth, Wi-Fi of Ethernet, met "PIN" wanneer de code er een bevat) en voegt het node-ID toe waar het past; de kaart van een B1 heeft het node-ID op een eigen regel. De knop verschijnt op een Android-telefoon met Bluetooth, voor een node die via Bluetooth of het netwerk is verbonden; een USB-verbinding heeft geen code om te delen.
 
-> 🔒 **Security:** When the node is connected over Bluetooth and pairs with a fixed PIN from 100000 to 999999, the code carries that PIN, and anyone who scans the label can pair with the node. Turn off **Include the pairing PIN** in the print sheet to print the address alone. The PIN is never printed as text, and the app never sets or changes it. A node connected over the network, or one that pairs with a random PIN or none, gets a code with no PIN.
+> 🔒 **Beveiliging:** Wanneer de node via Bluetooth is verbonden en koppelt met een vaste pincode van 100000 tot 999999, bevat de code die PIN, en wie het label scant, kan met de node koppelen. Zet **Koppelpincode meenemen** in het afdrukvenster uit om alleen het adres af te drukken. De PIN wordt nooit als tekst afgedrukt, en de app stelt de PIN nooit in of wijzigt hem. Een node die via het netwerk is verbonden, of een node die met een willekeurige PIN of zonder PIN koppelt, krijgt een code zonder PIN.
 
-To change the pairing method, or to turn Bluetooth on for a node that ships with it off, open **Settings → Device configuration → Bluetooth**. See [Settings — Radio & User](settings-radio-user). For more information, see [Bluetooth configuration](https://meshtastic.org/docs/configuration/radio/bluetooth) on meshtastic.org.
+Om de koppelmethode te wijzigen, of Bluetooth aan te zetten voor een node die het uit heeft staan, open **Instellingen → Apparaatconfiguratie → Bluetooth**. Zie [Instellingen — Radio & gebruiker](settings-radio-user). Voor meer informatie, zie [Bluetooth-configuratie](https://meshtastic.org/docs/configuration/radio/bluetooth) op meshtastic.org.
 
-Use the transport selector — a segmented button row below the connection card — to switch between the Bluetooth, Network, and USB transports (one is active at a time):
+Gebruik de transportkiezer — een rij met gesegmenteerde knoppen onder de verbindingskaart — om te wisselen tussen de transporten Bluetooth, Netwerk en USB (er is er altijd één actief):
 
-![Connections screen with the transport selector showing Bluetooth, Network, and USB](../../assets/screenshots/connections_transport_filters.png)
+![Scherm Verbindingen met de transportkiezer met Bluetooth, Netwerk en USB](../../assets/screenshots/connections_transport_filters.png)
 
-On hardware with no Bluetooth LE the selector leaves out **Bluetooth**, and on hardware with no USB host it leaves out **USB**. With **Network** as the only transport left, the selector is hidden.
+Op hardware zonder Bluetooth LE laat de kiezer **Bluetooth** weg, en op hardware zonder USB-host laat hij **USB** weg. Als **Netwerk** het enige overgebleven transport is, is de kiezer verborgen.
 
-> 💡 **Tip:** If your node doesn't appear, check that it isn't already connected to another phone, or out of range.
+> 💡 **Tip:** Als je node niet verschijnt, controleer of hij niet al met een andere telefoon verbonden is, of buiten bereik is.
 
-The screen names anything on the app's side that is blocking a scan, with the fix attached:
+Het scherm noemt alles aan de kant van de app dat een zoekactie blokkeert, met de oplossing erbij:
 
-| What you see                                                | What it means                                                                                                                                                              |
-| ----------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| A card asking for **Nearby devices**                        | The permission has not been granted. **Grant permission** requests it; once Android stops prompting, the button becomes **Open settings**. |
-| **Bluetooth is off**                                        | The adapter is disabled — the card opens Bluetooth settings.                                                                                               |
-| **Bluetooth scanning also needs location services**         | Android 11 and older only: the permission is held but the system location toggle is off.                                                   |
-| No card, and **No Bluetooth devices seen** under the header | Nothing on this side is blocking the scan. The node is out of range, off, or already connected elsewhere.                                  |
+| Wat je ziet | Wat het betekent |
+|---|---|
+| Een kaart die om **Apparaten in de buurt** vraagt | De toestemming is niet verleend. **Toestemming verlenen** vraagt haar aan; zodra Android niet meer vraagt, wordt de knop **Instellingen openen**. |
+| **Bluetooth is uit** | De adapter is uitgeschakeld — de kaart opent de Bluetooth-instellingen. |
+| **Bluetooth-zoeken heeft ook locatievoorzieningen nodig** | Alleen Android 11 en ouder: de toestemming is gegeven, maar de systeemschakelaar voor locatie staat uit. |
+| Geen kaart, en **Geen Bluetooth-apparaten gezien** onder de kop | Niets aan deze kant blokkeert het zoeken. De node is buiten bereik, uit, of al elders verbonden. |
 
-The explanation lives in that card, not in the scan control: tapping **Scan for Bluetooth devices** after you have declined once asks Android again directly.
+De uitleg staat in die kaart, niet bij de zoekknop: als je **Zoeken naar Bluetooth-apparaten** tikt nadat je het één keer hebt geweigerd, vraagt Android rechtstreeks opnieuw.
 
-### Connection Status
+### Verbindingsstatus
 
-The **Connect** tab icon in the navigation bar shows the connection state by color:
+Het pictogram **Verbinden** in de navigatiebalk toont de verbindingsstatus met een kleur:
 
-| Icon | State                  | Beschrijving                                                                                                                          |
-| ---- | ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| 🟢   | Verbonden              | Active link to the node. The badge shows the transport in use: Bluetooth, Wi-Fi, or USB               |
-| 🟠   | Bezig met verbinden    | Connecting, loading the node's config and node list, or reconnecting after a drop with a countdown to the next attempt                |
-| 🔴   | Niet verbonden         | No active connection, or the app stopped trying after a failure. Tap **Connect** to try again                         |
-| 🟡   | Apparaat in slaapstand | A power-saving node dropped its Bluetooth link to sleep. The app is waiting for it to wake and reconnect, not failing |
+| Pictogram | Status | Beschrijving |
+|------|-------|-------------|
+| 🟢 | Verbonden | Actieve verbinding met de node. Het label toont het gebruikte transport: Bluetooth, Wi-Fi of USB |
+| 🟠 | Verbinden | Bezig met verbinden, het laden van de configuratie en de nodelijst van de node, of opnieuw verbinden na een onderbreking met een aftelling tot de volgende poging |
+| 🔴 | Niet verbonden | Geen actieve verbinding, of de app is gestopt met proberen na een fout. Tik op **Verbinden** om het opnieuw te proberen |
+| 🟡 | Apparaat slaapt | Een node met energiebesparing heeft zijn Bluetooth-verbinding verbroken om te slapen. De app wacht tot hij wakker wordt en opnieuw verbindt, en faalt niet |
 
-These are the four states the app models. "Device sleeping" is normal on power-saving configurations and needs no action.
+Dit zijn de vier statussen die de app modelleert. "Apparaat slaapt" is normaal bij configuraties met energiebesparing en vereist geen actie.
 
-When connecting, a status indicator shows the current connection state — tap **Stop Connecting** to abandon the attempt:
+Tijdens het verbinden toont een statusindicator de huidige verbindingsstatus — tik op **Verbinden stoppen** om de poging te staken:
 
-![Connecting status](../../assets/screenshots/connections_connecting.png)
+![Verbindingsstatus bezig met verbinden](../../assets/screenshots/connections_connecting.png)
 
-The status line names the step in progress: connecting to the radio, then loading its config and its node list. A step that lasts under half a second is skipped rather than flashed. After a drop it counts down to the next attempt. When an attempt fails, a line under it says why:
+De statusregel noemt de stap die bezig is: verbinden met de radio, daarna het laden van de configuratie en de nodelijst. Een stap die korter dan een halve seconde duurt, wordt overgeslagen in plaats van even te flitsen. Na een onderbreking telt hij af tot de volgende poging. Wanneer een poging mislukt, staat er een regel onder die zegt waarom:
 
-| Bericht                              | What to do                                                                                                                                                             |
-| ------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Radio not found                      | Turn the node on and move closer.                                                                                                                      |
-| Could not connect                    | Disconnect the node from any other app or device. Otherwise move closer, or forget the node in your Bluetooth settings and pair again. |
-| The radio needs pairing              | Pair when the system asks, with the PIN on the node's screen, or its fixed PIN if one is set.                                                          |
-| The radio turned the connection down | Usually a missing pairing: try again and enter the PIN when asked.                                                                     |
-| Pairing failed                       | Check the PIN and pair again.                                                                                                                          |
-| The connection dropped               | Move closer. The app keeps retrying.                                                                                                   |
-| Bluetooth is off                     | Turn it on. On Android 11 and older the message also names location services, which scanning needs there.                              |
+| Melding | Wat te doen |
+|---|---|
+| Radio niet gevonden | Zet de node aan en ga dichterbij staan. |
+| Kon niet verbinden | Koppel de node los van elke andere app of apparaat. Anders: ga dichterbij, of vergeet de node in je Bluetooth-instellingen en koppel opnieuw. |
+| De radio heeft koppelen nodig | Koppel wanneer het systeem erom vraagt, met de pincode op het scherm van de node, of zijn vaste PIN als die is ingesteld. |
+| De radio heeft de verbinding geweigerd | Meestal ontbreekt een koppeling: probeer opnieuw en voer de PIN in als daarom gevraagd wordt. |
+| Koppelen mislukt | Controleer de PIN en koppel opnieuw. |
+| De verbinding is verbroken | Ga dichterbij. De app blijft opnieuw proberen. |
+| Bluetooth is uit | Zet het aan. Op Android 11 en ouder noemt de melding ook de locatievoorzieningen, die het zoeken daar nodig heeft. |
 
-The platform's own error text goes to the app log, not the card.
+De eigen foutmelding van het platform gaat naar het logboek van de app, niet naar de kaart.
 
-Once connected, the connection card shows the node's name and firmware version, its signal strength over Bluetooth, and its LoRa modem preset and region, for example "Long Range - Fast · United States". A node on custom modem settings shows **Custom** in place of the preset. Tap the preset row to open the LoRa screen.
+Zodra je verbonden bent, toont de verbindingskaart de naam en firmwareversie van de node, de signaalsterkte via Bluetooth, en zijn LoRa-modem-preset en regio, bijvoorbeeld "Long Range - Fast · Verenigde Staten". Een node met eigen modeminstellingen toont **Aangepast** in plaats van de preset. Tik op de presetrij om het scherm LoRa te openen.
 
-With no node chosen yet, the connection card reads **No device selected**. A pane with nothing to list says so under its header, with a hint:
+Zolang je nog geen node hebt gekozen, staat op de verbindingskaart **Geen apparaat geselecteerd**. Een paneel zonder iets om te tonen zegt dat onder zijn kop, met een hint:
 
-| Pane      | What it shows                                                                                                                                                                                                                                                                |
-| --------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Bluetooth | **No Bluetooth devices seen**, and "Ensure you're within range of the device." Start a scan from the header.                                                                                                                                 |
-| Netwerk   | **No network devices seen**, and "Ensure you're connected to the same network as the device." Shown only while nothing has been discovered and **Recent Network Devices** is empty. **Add device manually…** stays below it. |
-| USB       | **No USB devices detected**, and "Connect a device with a USB data cable to use serial." In a browser, **No serial devices added**, pointing at **Add serial device…**.                                                                      |
+| Paneel | Wat het toont |
+|---|---|
+| Bluetooth | **Geen Bluetooth-apparaten gezien**, en "Zorg dat je binnen bereik van het apparaat bent." Start een zoekopdracht vanuit de kop. |
+| Netwerk | **Geen netwerkapparaten gezien**, en "Zorg dat je op hetzelfde netwerk als het apparaat zit." Alleen getoond zolang er niets is gevonden en **Recente netwerkapparaten** leeg is. **Handmatig apparaat toevoegen…** blijft eronder staan. |
+| USB | **Geen USB-apparaten gedetecteerd**, en "Sluit een apparaat aan met een USB-datakabel om via seriële verbinding te gebruiken." In een browser: **Geen seriële apparaten toegevoegd**, met een verwijzing naar **Seriëel apparaat toevoegen…**. |
 
-### Troubleshooting Bluetooth
+### Problemen met Bluetooth oplossen
 
-- **Node not found:** Turn Bluetooth off and back on. On Android 11 and older, also check that system location services are switched on. Those releases do not return scan results without them.
-- **Bluetooth scan couldn't start:** Try again, and toggle Bluetooth off and on if it repeats.
-- **Connection drops:** Move closer to the node; check for interference.
-- **Pairing failed, or pairing did not complete:** Check that the **Nearby devices** permission is granted, then pair again.
-- **Pairing rejected:** Forget the device in Android Bluetooth settings and retry.
-- **Could not establish a stable connection after repeated attempts:** The app stopped retrying after three failed handshakes. A node that keeps failing here is usually crashing on reconnect. Power-cycle the node, then tap it again on the **Connect** tab to start a fresh attempt.
+- **Node niet gevonden:** Zet Bluetooth uit en weer aan. Controleer op Android 11 en ouder ook of de systeemlocatievoorzieningen aan staan. Die versies geven zonder die voorzieningen geen zoekresultaten.
+- **Bluetooth-zoeken kon niet starten:** Probeer het opnieuw, en zet Bluetooth uit en weer aan als het zich herhaalt.
+- **Verbinding valt weg:** Ga dichter bij de node; let op storing.
+- **Koppelen mislukt, of koppelen is niet voltooid:** Controleer of de toestemming **Apparaten in de buurt** is verleend, en koppel daarna opnieuw.
+- **Koppelen geweigerd:** Vergeet het apparaat in de Bluetooth-instellingen van Android en probeer opnieuw.
+- **Geen stabiele verbinding na herhaalde pogingen:** De app is gestopt met opnieuw proberen na drie mislukte handshakes. Een node die hier steeds faalt, crasht meestal bij het opnieuw verbinden. Zet de node uit en weer aan, en tik daarna op het tabblad **Verbinden** erop om een nieuwe poging te starten.
 
-## USB Serial
+## USB-serieel
 
-USB connections provide a wired alternative, useful for desktop or when Bluetooth is unavailable.
+USB-verbindingen zijn een bedrade vervanging, handig voor de desktop of wanneer Bluetooth niet beschikbaar is.
 
-### Setup
+### Instellen
 
-1. Connect your node to your phone with a USB data cable. Charge-only cables carry no data lines, and a node on one never appears in the list.
-2. The app prompts for USB permission. Tap **Allow**.
-3. The connection is established automatically.
+1. Verbind je node met je telefoon via een USB-datakabel. Kabels die alleen opladen hebben geen datalijnen, en een node op zo'n kabel verschijnt nooit in de lijst.
+2. De app vraagt om USB-toestemming. Tik op **Toestaan**.
+3. De verbinding wordt automatisch tot stand gebracht.
 
-> ℹ️ **Note:** USB connections require OTG support on Android devices.
+> ℹ️ **Opmerking:** USB-verbindingen vereisen OTG-ondersteuning op Android-apparaten.
 
-### Troubleshooting USB
+### Problemen met USB oplossen
 
-- **USB permission denied:** Unplug the node and plug it back in. Android asks again on reconnect.
-- **No node in the list:** Check that the cable carries data rather than only power, and that the phone supports OTG.
+- **USB-toestemming geweigerd:** Haal de node eruit en steek hem weer in. Android vraagt bij opnieuw verbinden opnieuw.
+- **Geen node in de lijst:** Controleer of de kabel data overbrengt en niet alleen stroom, en of de telefoon OTG ondersteunt.
 
-## TCP/IP (Network)
+## TCP/IP (netwerk)
 
-Some MT_SW nodes support Wi-Fi/Ethernet connectivity, allowing TCP-based connections over your local network. Get the node onto your network first. Connect to it over Bluetooth or USB, open **Settings → Device configuration → Network**, and under **Wi-Fi Options** turn on **WiFi Enabled** and enter the **SSID** and **Password**. The Network screen appears only for nodes whose hardware supports Wi-Fi or Ethernet. Once the node has an address, come back and connect to it over the network.
+Sommige mesh-nodes ondersteunen Wi-Fi/Ethernet-verbinding, waardoor TCP-verbindingen over je lokale netwerk mogelijk zijn. Zet de node eerst op je netwerk. Verbind via Bluetooth of USB, open **Instellingen → Apparaatconfiguratie → Netwerk**, en zet onder **Wi-Fi-opties** **Wi-Fi ingeschakeld** aan en vul de **SSID** en het **Wachtwoord** in. Het scherm Netwerk verschijnt alleen voor nodes waarvan de hardware Wi-Fi of Ethernet ondersteunt. Zodra de node een adres heeft, kom je terug en verbind je er via het netwerk mee.
 
-### Connecting over the Network
+### Verbinden via het netwerk
 
-1. Make sure the node is on the same local network as your phone or desktop.
-2. On the **Connect** tab, select **Network** in the transport selector.
-3. Choose the node one of two ways:
-   - **Scan for network devices**: toggle this on to auto-discover nodes that advertise themselves on the local network (mDNS / `_meshtastic._tcp`). Discovered devices appear in the list; tap one to connect.
-   - **Add device manually…**: enter the node's IP address (or hostname) and port (default: `4403`), or a `ws://` or `wss://` URL to reach it over WebSocket (below).
-4. Previously used network addresses are remembered under **Recent Network Devices** for reconnection (touch & hold to remove one).
+1. Zorg dat de node op hetzelfde lokale netwerk zit als je telefoon of desktop.
+2. Kies op het tabblad **Verbinden** **Netwerk** in de transportkiezer.
+3. Kies de node op een van twee manieren:
+   - **Zoeken naar netwerkapparaten**: zet dit aan om nodes automatisch te vinden die zich op het lokale netwerk aankondigen (mDNS / `_meshtastic._tcp`). Gevonden apparaten verschijnen in de lijst; tik op er een om verbinding te maken.
+   - **Handmatig apparaat toevoegen…**: voer het IP-adres (of de hostnaam) en de poort van de node in (standaard: `4403`), of een `ws://`- of `wss://`-URL om via WebSocket te bereiken (hieronder).
+4. Eerder gebruikte netwerkadressen worden onthouden onder **Recente netwerkapparaten** voor opnieuw verbinden (houd ingedrukt om er een te verwijderen).
 
 ### WebSocket
 
-A node whose firmware serves the WebSocket phone API answers at `/api/v1/ws`. Released firmware does not serve it yet. Enter its address as a URL, such as `ws://192.168.1.50` or `wss://meshtastic.local:9443`. The path defaults to `/api/v1/ws`, and the port goes in the URL, so the port field is not used. Nodes use a self-signed certificate that the app doesn't trust, so on Android and desktop connect with `ws://`.
+Een node waarvan de firmware de WebSocket-telefoon-API aanbiedt, antwoordt op `/api/v1/ws`. Uitgebrachte firmware biedt dit nog niet aan. Voer het adres in als URL, zoals `ws://192.168.1.50` of `wss://meshtastic.local:9443`. Het pad staat standaard op `/api/v1/ws`, en de poort gaat in de URL, dus het poortveld wordt niet gebruikt. Nodes gebruiken een zelfondertekend certificaat dat de app niet vertrouwt, dus op Android en desktop verbind je met `ws://`.
 
-If the node has nothing at `/api/v1/ws`, the app says its firmware doesn't support WebSocket connections yet and to update the firmware or connect over TCP. If it refuses the connection for another reason, or the address has a different path, the app says to check that the path is `/api/v1/ws` and that the node's firmware has the WebSocket API. The app refuses a WebSocket address on port `4403`, the node's TCP API, and one whose scheme doesn't fit the port: `ws://` on `443` or `9443`, the ports firmware serves TLS on. Addresses that differ only in the letter case of the scheme or host, or in a default port (`80` for `ws://`, `443` for `wss://`) are the same device.
+Als de node niets heeft op `/api/v1/ws`, zegt de app dat zijn firmware WebSocket-verbindingen nog niet ondersteunt en dat je de firmware moet bijwerken of via TCP moet verbinden. Als hij de verbinding om een andere reden weigert, of het adres een ander pad heeft, zegt de app dat je moet controleren of het pad `/api/v1/ws` is en of de firmware van de node de WebSocket-API heeft. De app weigert een WebSocket-adres op poort `4403`, de TCP-API van de node, en een adres waarvan het schema niet bij de poort past: `ws://` op `443` of `9443`, de poorten waarop de firmware TLS aanbiedt. Adressen die alleen verschillen in de hoofdletters van het schema of de host, of in een standaardpoort (`80` voor `ws://`, `443` voor `wss://`) zijn hetzelfde apparaat.
 
-Network discovery uses mDNS, which only works when both your phone and the node are on the same subnet. If the phone is not on Wi-Fi at all, the app warns that a network scan may find nothing. On Android 17 and newer, the app needs the **Local network permission** to reach a node on your own Wi-Fi at all, not only to discover it, so typing the address by hand does not work around a denied permission. Grant it from the card on the Network pane, or from the **Permissions** section of **Settings**. A node on a public address, or one reached over a VPN, needs no permission.
+Netwerkdetectie gebruikt mDNS, wat alleen werkt wanneer zowel je telefoon als de node op hetzelfde subnet zitten. Als de telefoon helemaal niet op Wi-Fi zit, waarschuwt de app dat een netwerkzoekopdracht mogelijk niets vindt. Op Android 17 en nieuwer heeft de app de **toestemming voor het lokale netwerk** nodig om een node op je eigen Wi-Fi uberhaupt te bereiken, niet alleen om hem te vinden, dus het met de hand intypen van het adres omzeilt een geweigerde toestemming niet. Verleen haar via de kaart op het paneel Netwerk, of via het deel **Toestemmingen** van **Instellingen**. Een node op een publiek adres, of die via een VPN wordt bereikt, heeft geen toestemming nodig.
 
-### When to Use TCP
+### Wanneer TCP gebruiken
 
-- Node is on the same local network
-- Testing with a simulated node
-- Environments where Bluetooth has interference issues
+- De node zit op hetzelfde lokale netwerk
+- Testen met een gesimuleerde node
+- Omgevingen waar Bluetooth last heeft van storing
 
-### Wi-Fi Provisioning for mPWRD-OS
+### Wi-Fi-instelling voor mPWRD-OS
 
-**Settings → Wi-Fi Provisioning for mPWRD-OS** is a separate, narrower tool. It sends Wi-Fi credentials over Bluetooth to **mPWRD-OS** devices only, using their own protocol. It does not configure Wi-Fi on an ordinary MT_SW node. It is available on Android, desktop and web.
+**Instellingen → Wi-Fi-instelling voor mPWRD-OS** is een apart, beperkter hulpmiddel. Het stuurt Wi-Fi-gegevens via Bluetooth naar uitsluitend **mPWRD-OS**-apparaten, met hun eigen protocol. Het configureert geen Wi-Fi op een gewone mesh-node. Het is beschikbaar op Android, desktop en web.
 
-1. Open the screen and wait while the app searches over Bluetooth, then tap your device in the list. Each row shows the device's name and signal strength, and its Bluetooth address where the platform reports one (Android, and desktop on Linux). On macOS, iOS and in the browser the platform hides the address, so choose by name. Tap **Scan again** if the device is not listed. In a browser, **Choose device** opens the browser's own list.
-2. A link that names a device by address shows that address and **Connect** and **Cancel** buttons first. Compare the address with the one on the device, then tap **Connect**. Where the platform does not report addresses, the link can't be used: the screen says so and you choose the device yourself.
-3. Tap **Scan for networks**, then pick a network from **Available networks**, or turn on **Hidden network** and type the name into **Network name (SSID)**.
-4. Enter the **Password** and tap **Apply**.
-When the device joins the network, the screen shows **Device Connected** with its **IP Address** (**IP unavailable** when it didn't report one), and a **Complete Device Setup** card with the default sign-in and an **Open SSH Client** button. Sign in over SSH to change the default username and password.
+1. Open het scherm en wacht terwijl de app via Bluetooth zoekt, en tik daarna op je apparaat in de lijst. Elke rij toont de naam van het apparaat en de signaalsterkte, en zijn Bluetooth-adres waar het platform dat meldt (Android, en desktop op Linux). Op macOS, iOS en in de browser verbergt het platform het adres, dus kies op naam. Tik op **Opnieuw zoeken** als het apparaat niet in de lijst staat. In een browser opent **Apparaat kiezen** de eigen lijst van de browser.
+2. Een link die een apparaat op adres noemt, toont eerst dat adres en de knoppen **Verbinden** en **Annuleren**. Vergelijk het adres met dat op het apparaat, en tik daarna op **Verbinden**. Waar het platform geen adressen meldt, kan de link niet worden gebruikt: het scherm zegt dat, en jij kiest het apparaat zelf.
+3. Tik op **Netwerken zoeken**, en kies daarna een netwerk uit **Beschikbare netwerken**, of zet **Verborgen netwerk** aan en typ de naam in **Netwerknaam (SSID)**.
+4. Voer het **Wachtwoord** in en tik op **Toepassen**.
+Wanneer het apparaat zich bij het netwerk voegt, toont het scherm **Apparaat verbonden** met zijn **IP-adres** (**IP niet beschikbaar** wanneer het er geen meldde), en een kaart **Apparaatinstelling voltooien** met de standaardinlog en een knop **SSH-client openen**. Log in via SSH om de standaardgebruikersnaam en het standaardwachtwoord te wijzigen.
 
-If the scan reports **No networks found** or fails outright, move the phone closer to the device and scan again. If **Failed to apply Wi-Fi configuration** comes back, check the password and try again.
+Als het zoeken **Geen netwerken gevonden** meldt of helemaal mislukt, ga dan dichter bij het apparaat staan en zoek opnieuw. Als **Wi-Fi-configuratie toepassen mislukt** verschijnt, controleer dan het wachtwoord en probeer opnieuw.
 
-## After Your First Connection
+## Na je eerste verbinding
 
-Being connected is not the same as being able to transmit.
+Verbonden zijn is niet hetzelfde als kunnen zenden.
 
-A node leaves the factory with no LoRa region set, and it does not transmit until you set one. The first time you connect such a node, the app opens a guided setup, and the **Connect** tab shows a **Set your region** card that reopens it. The setup opens on an introduction (**Next**, or **Not now** to leave) and takes you through four choices before a summary:
+Een node verlaat de fabriek zonder ingestelde LoRa-regio, en zendt niet totdat je er een instelt. De eerste keer dat je zo'n node verbindt, opent de app een begeleide installatie, en het tabblad **Verbinden** toont een kaart **Stel je regio in** die haar opnieuw opent. De installatie opent met een inleiding (**Volgende**, of **Nu niet** om te stoppen) en leidt je langs vier keuzes voordat er een overzicht komt:
 
-1. **Region.** Search the list for the region you are in. The app suggests the one that matches your language and region settings; confirm it or pick another. **Next** stays unavailable until a region is chosen.
-2. **Preset.** The modem preset sets the range and speed of the mesh, and everyone on a mesh uses the same one. **Save** writes the region and the preset together. On firmware older than 2.8 the node restarts after saving, and the setup continues once it reconnects.
-3. **Name.** Enter the names other people see in their node lists and on their maps. On firmware that offers it, the page also has a **Status Message**. **Save** writes the names, and **Skip** moves on without saving. Licensed operators skip this page.
-4. **Nearby meshes.** On a node with the [Mesh Beacon](discovery#mesh-beacon) module, turn on **Listen for beacons** to keep invitations from nearby meshes, then tap **Join** or **Add channel** on one you have heard.
+1. **Regio.** Zoek in de lijst naar de regio waarin je bent. De app stelt de regio voor die past bij je taal- en regio-instellingen; bevestig hem of kies een andere. **Volgende** blijft niet beschikbaar totdat er een regio is gekozen.
+2. **Preset.** De modem-preset bepaalt het bereik en de snelheid van het mesh, en iedereen in een mesh gebruikt dezelfde. **Opslaan** schrijft de regio en de preset samen weg. Op firmware ouder dan 2.8 herstart de node na het opslaan, en gaat de installatie verder zodra hij opnieuw verbinding maakt.
+3. **Naam.** Voer de namen in die andere mensen zien in hun nodelijsten en op hun kaarten. Op firmware die het aanbiedt, heeft de pagina ook een **Statusbericht**. **Opslaan** schrijft de namen weg, en **Overslaan** gaat verder zonder op te slaan. Vergunde operators slaan deze pagina over.
+4. **Mesh in de buurt.** Op een node met de module [Mesh-baken](discovery#mesh-beacon) zet je **Naar bakens luisteren** aan om uitnodigingen van meshes in de buurt te ontvangen, en tik daarna op **Deelnemen** of **Kanaal toevoegen** bij een mesh die je hebt gehoord.
 
-The setup writes only to the node you are connected to, and only while that connection holds. If you close the setup, the app doesn't open it for that node again on its own. Once the region is set, the card reads **Edit radio settings**. The **Settings** screen has a row for your own node that reads **Set up radio** until the region is set and **Edit radio settings** after.
+De installatie schrijft alleen naar de node waarmee je verbonden bent, en alleen zolang die verbinding standhoudt. Als je de installatie sluit, opent de app hem voor die node niet opnieuw uit zichzelf. Zodra de regio is ingesteld, wordt de kaart niet meer getoond. Het scherm **Instellingen** heeft een rij voor je eigen node die **Radio instellen** leest zolang de regio niet is ingesteld en daarna **Radio-instellingen bewerken**.
 
-Once the region is set, the tab also warns you if the node is receive-only: a **Transmit is disabled** card, reading "This device can receive but will not send anything over LoRa." Tap it to open the LoRa screen and turn **Transmit Enabled** back on. An unset region already stops the node transmitting, so the app names that first and holds the transmit card back until you have set a region.
+Zodra de regio is ingesteld, waarschuwt het tabblad je ook als de node alleen kan ontvangen: een kaart **Zenden is uitgeschakeld**, met de tekst "Dit apparaat kan ontvangen, maar stuurt niets via LoRa." Tik erop om het scherm LoRa te openen en zet **Zenden ingeschakeld** weer aan. Een niet-ingestelde regio stopt de node al met zenden, dus de app noemt dat eerst en houdt de zendkaart achter totdat je een regio hebt ingesteld.
 
-These cards appear only for the node you are connected to when it is not in managed mode and its settings are writable.
+Deze kaarten verschijnen alleen voor de node waarmee je bent verbonden wanneer die niet in de beheerde modus staat en zijn instellingen schrijfbaar zijn.
 
-For more information, see [Settings — Radio & User](settings-radio-user#lora-config).
+Voor meer informatie, zie [Instellingen — Radio & gebruiker](settings-radio-user#lora-config).
 
-### Transparent mode
+### Transparante modus
 
-A node in transparent mode is the radio for another program, such as meshtasticd. It passes raw LoRa frames to that program and does nothing else, so messaging, positions, node updates and remote admin do not work from the app.
+Een node in transparante modus is de radio voor een ander programma, zoals meshtasticd. Die stuurt ruwe LoRa-frames door naar dat programma en doet verder niets, dus berichten, posities, nodeupdates en beheer op afstand werken niet vanuit de app.
 
-When you connect to a node that has transparent mode on, the app shows a notice with two choices:
+Wanneer je verbinding maakt met een node waarop transparante modus aanstaat, toont de app een melding met twee keuzes:
 
-- **Turn off** clears transparent mode and leaves every other LoRa setting as it was. This stops any host that is using the node as its radio. The app reports success once the node confirms the setting is off. If the node still reports it on, or does not answer, the notice says so and offers **Retry**.
-- **Leave on** closes the notice. A **Transparent mode is on** card stays on the **Connections** tab for the rest of the connection; tap it to open the notice again. The notice also returns the next time you connect to the node.
+- **Uitzetten** wist de transparante modus en laat elke andere LoRa-instelling zoals die was. Dit stopt elke host die de node als zijn radio gebruikt. De app meldt succes zodra de node bevestigt dat de instelling uit is. Als de node nog meldt dat hij aan staat, of niet antwoordt, zegt de melding dat en biedt **Opnieuw proberen** aan.
+- **Aanlaten** sluit de melding. Een kaart **Transparante modus is aan** blijft het hele verbindingsmoment op het tabblad **Verbindingen** staan; tik erop om de melding opnieuw te openen. De melding komt ook terug de volgende keer dat je met de node verbinding maakt.
 
-While transparent mode is on, the message composer is replaced by a line saying that sending is off, and a resend or a reaction is refused with the same reason. A reply typed into a message notification is refused too, and a notification says why.
+Zolang de transparante modus aan staat, wordt het berichtenveld vervangen door een regel die zegt dat verzenden uit staat, en wordt een opnieuw verzenden of een reactie geweigerd met dezelfde reden. Een antwoord dat je typt in een berichtmelding wordt ook geweigerd, en een melding zegt waarom.
 
-You can also change the setting on **Settings → LoRa**, on the **Advanced** card, for the node you are connected to. Turning it off there is confirmed the same way: the notice reads the setting back and reports the result. Turning it on is confirmed too: the save finishes once the node reports transparent mode on. Firmware that does not support transparent mode ignores the setting, and the save then says so.
+Je kunt de instelling ook wijzigen op **Instellingen → LoRa**, op de kaart **Geavanceerd**, voor de node waarmee je bent verbonden. Uitzetten daar wordt op dezelfde manier bevestigd: de melding leest de instelling terug en meldt het resultaat. Aanzetten wordt ook bevestigd: het opslaan is klaar zodra de node meldt dat de transparante modus aan staat. Firmware die de transparante modus niet ondersteunt, negeert de instelling, en het opslaan meldt dat.
 
-## Live Update
+## Adaptieve meldingen
 
-On Android 16 and newer, the **Connect** tab has a **Live Update** row while you are connected. It puts one thing you choose in the status bar and in the MT_SW notification in the notification shade; nothing changes inside the app:
+Op Android 16 en nieuwer heeft **Instellingen** een rij **Adaptieve meldingen** net boven het infogedeelte (naast het beheer van meldingen van de app). Die zet één ding dat je kiest in de statusbalk en de servicemelding:
 
-- **Mesh status:** the connection, how many nodes are online, your unread messages and your node's battery. The status bar shows the nodes online, such as `5/12`.
-- **Track a node:** one node's battery, signal, when it was last heard, its hops and its distance from your node. The status bar shows its battery, or how long ago it was heard when it reports no battery. Pick the node from a list with favorites first, then the most recently heard, or search it by name.
+- **Mesh-status:** alles over je node — de verbinding, hoeveel nodes online zijn, ongelezen berichten, batterij, uptime, kanaalbelasting en zendtijd, verkeer (verzonden, ontvangen, slecht, duplicaten, doorgestuurd), ruisniveau en de belasting van de hardware: processor (CPU), RAM, flash, PSRAM en Wi-Fi-signaalsterkte (wat de node ook rapporteert). De statusbalk toont de nodes die online zijn, zoals `5/12`.
+- **Een node volgen:** de batterij, het signaal, de rol, kanaalbelasting en zendtijd, het verkeer en de belasting van processor en geheugen van de gekozen node (wat die laatst heeft verzonden), wanneer hij het laatst is gehoord, zijn hops en zijn afstand tot je node. De statusbalk toont zijn batterij, of hoe lang geleden hij is gehoord wanneer hij geen batterij meldt. Kies de node uit een lijst met eerst favorieten, dan de laatst gehoorde, of zoek hem op naam.
 
-Tap the row to start one or switch to the other. Only one runs at a time, and it is off until you start it. On a node's details, **Track in Live Update** starts tracking that node directly.
+Tik op de rij om er een te starten, naar de andere te wisselen, of te stoppen. Er draait er maar één tegelijk, en hij staat uit totdat je hem start. Op de details van een node start **Volgen in adaptieve meldingen** direct het volgen van die node.
 
-While one runs, the row says what it shows and has a **Stop** button, and the notification itself has a **Stop Live Update** action. Either ends it and leaves the radio connected; the notification goes back to its usual connection state and mesh statistics.
+Terwijl er een draait, zegt de rij wat hij toont en heeft een knop **Stoppen**, en de servicemelding zelf heeft een actie **Adaptieve meldingen stoppen**. Beide beëindigen hem en laten de radio verbonden; de melding keert terug naar de gebruikelijke verbindingsstatus en mesh-statistieken.
 
-A dropped link keeps it running and shows the connection state until the node is back. Disconnecting, switching nodes, or deleting or ignoring the tracked node stops it. If the row says Live Updates are turned off for MT_SW, Android shows it as an ordinary notification until you allow them in system settings.
+Een onderbroken verbinding laat hem doorlopen en toont de verbindingsstatus totdat de node terug is. Verbreken, van node wisselen, of de gevolgde node verwijderen of negeren stopt hem. Als de rij zegt dat adaptieve meldingen voor de app zijn uitgeschakeld, toont Android het als een gewone melding totdat je ze in de systeeminstellingen toestaat.
 
-## Reconnection Behavior
+## Gedrag bij opnieuw verbinden
 
-The app reconnects to the last selected node on startup. You can switch transports from the **Connect** tab at any time.
+De app verbindt bij het opstarten opnieuw met de laatst gekozen node. Je kunt op elk moment van transport wisselen via het tabblad **Verbinden**.
 
-A node serves one WebSocket connection at a time. When another app takes it ("Another app took this radio's WebSocket connection"), or the node closes it over a message that was too large, the app does not reconnect on its own, even when the network comes back. Connect again from the **Connect** tab to take it back.
+Een node bedient één WebSocket-verbinding tegelijk. Wanneer een andere app die overneemt ("Een andere app heeft de WebSocket-verbinding van deze radio overgenomen"), of de node sluit hem na een bericht dat te groot was, verbindt de app niet vanzelf opnieuw, ook niet wanneer het netwerk terugkomt. Verbind opnieuw vanaf het tabblad **Verbinden** om hem terug te nemen.
 
-To disconnect, tap the disconnect button on the **Connect** tab:
+Om de verbinding te verbreken, tik op de knop verbreken op het tabblad **Verbinden**:
 
-![Disconnect from the node](../../assets/screenshots/connections_disconnect.png)
+![Verbinding met de node verbreken](../../assets/screenshots/connections_disconnect.png)
 
-## Quick Settings Tile
+## Snelinstellingstegel
 
-On Android you can add a **MT_SW** tile to Quick Settings: pull down the notification shade, tap the edit (pencil) button, and drag the tile into place.
+Op Android kun je een tegel **MT_SW_APP** aan Snelle instellingen toevoegen: trek het meldingenpaneel omlaag, tik op de bewerkingsknop (potlood) en sleep de tegel op zijn plek.
 
-- **Connected** - the tile is on and shows your node's short name. Tap it to disconnect, the same as the disconnect button on the **Connect** tab.
-- **Connecting** - the tile is on and reads "Connecting". Tap it to cancel.
-- **Disconnected** or **Device sleeping** - the tile is off. Tap it to reconnect to the node you last selected.
-- **No device selected** - tap the tile to open the **Connect** tab and pick a node.
+- **Verbonden** - de tegel staat aan en toont de korte naam van je node. Tik erop om te verbreken, hetzelfde als de knop verbreken op het tabblad **Verbinden**.
+- **Verbinden** - de tegel staat aan en zegt "Verbinden". Tik erop om te annuleren.
+- **Niet verbonden** of **Apparaat slaapt** - de tegel staat uit. Tik erop om opnieuw te verbinden met de node die je het laatst koos.
+- **Geen apparaat geselecteerd** - tik op de tegel om het tabblad **Verbinden** te openen en een node te kiezen.
 
-Disconnecting forgets the selected node, so after a disconnect the tile opens the **Connect** tab. If Android does not let the app reconnect in the background, the tile opens the app instead and the connection starts from there. On a locked phone the tile asks you to unlock first.
+Verbreken vergeet de gekozen node, dus na een verbreking opent de tegel het tabblad **Verbinden**. Als Android de app niet toestaat op de achtergrond opnieuw te verbinden, opent de tegel in plaats daarvan de app, en begint de verbinding vanaf daar. Op een vergrendelde telefoon vraagt de tegel eerst om ontgrendelen.
 
-## Desktop Connections
+## Desktopverbindingen
 
-On Desktop (Linux/macOS/Windows), the app supports:
+Op de desktop (Linux/macOS/Windows) ondersteunt de app:
+- **Bluetooth (BLE)** — via de bibliotheek Kable; werkt op macOS, Linux en Windows
+- **USB-serieel** — de belangrijkste bedrade verbindingsmethode
+- **TCP/IP** — voor nodes die via het netwerk verbonden zijn, of [WebSocket](#websocket) met een `ws://`-URL
 
-- **Bluetooth (BLE)** — via the Kable library; works on macOS, Linux, and Windows
-- **USB Serial** — primary wired connection method
-- **TCP/IP** — for network-connected nodes, or [WebSocket](#websocket) with a `ws://` URL
+Zie [Desktop-app](desktop) voor platformspecifieke details en sneltoetsen.
 
-See [Desktop App](desktop) for platform-specific details and keyboard shortcuts.
+## Webverbindingen
 
-## Web Connections
+De webapp bereikt een radio via de eigen Bluetooth- en seriële API's van de browser, en via [WebSocket](#websocket) op het netwerk, dus wat hij aanbiedt hangt af van de browser:
 
-The web app reaches a radio through the browser's own Bluetooth and serial APIs, and over [WebSocket](#websocket) on the network, so what it offers depends on the browser:
+| Transport | Werkt in |
+|---|---|
+| Bluetooth | Chrome, Edge en Opera op Windows, macOS, ChromeOS en Android. Chrome op Linux heeft `chrome://flags/#enable-experimental-web-platform-features` nodig. |
+| USB-serieel | Chrome, Edge en Opera op een computer. |
+| Netwerk | Elke browser, naar een node die de WebSocket-telefoon-API aanbiedt. Een browser kan de TCP-verbinding op poort `4403` niet openen. |
 
-| Transport  | Works in                                                                                                                                                                           |
-| ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Bluetooth  | Chrome, Edge and Opera on Windows, macOS, ChromeOS and Android. Chrome on Linux needs `chrome://flags/#enable-experimental-web-platform-features`. |
-| USB serial | Chrome, Edge and Opera on a computer.                                                                                                                              |
-| Netwerk    | Every browser, to a node that serves the WebSocket phone API. A browser cannot open the TCP connection on port `4403`.                             |
+De kiezer toont alleen de transporten die deze browser heeft, en een kaart noemt wat ontbreekt en welke browsers het hebben. Firefox en Safari hebben geen Bluetooth en geen serieel, dus zij bieden alleen **Netwerk** aan.
 
-The selector shows only the transports this browser has, and a card names what is missing and which browsers have it. Firefox and Safari have neither Bluetooth nor serial, so they offer only **Network**.
+- **Bluetooth:** **Zoeken naar Bluetooth-apparaten** opent de apparatenkiezer van de browser. Het kiezen van een node daar is de selectie, en de app verbindt meteen. Een node die moet koppelen laat het systeem om zijn PIN vragen, die op het scherm van de node staat of zijn vaste PIN.
+- **USB-serieel:** de browser toont alleen de poorten die je deze site hebt toegestaan te gebruiken, dus een aangesloten node verschijnt niet vanzelf. **Seriëel apparaat toevoegen…** opent de poortenkiezer van de browser, gefilterd op de USB-seriële chips en borden die mesh-nodes gebruiken, en verbindt met de poort die je kiest. **Alle seriële poorten tonen…** opent hem ongefilterd. Een bekend bord toont zich met naam, zoals RAK4631, en andere poorten met hun chip- of USB-ID.
+- **Netwerk:** **Handmatig apparaat toevoegen…** neemt een `ws://`- of `wss://`-URL, of een kale host. Een kale host op poort `443` of `9443`, de poorten waarop de firmware TLS aanbiedt, verbindt met `wss://`, en op poort `80` met `ws://`; op elke andere poort gebruikt hij `wss://` wanneer de pagina zelf via `https://` is geopend en anders `ws://`. Op meshtasticd gebruik je poort `9443`: de gewone `HTTPPort` luistert alleen op de node zelf, tenzij `HTTPBindAll` is ingesteld. Een IPv6-adres gaat tussen haakjes, zoals `[fd00::1]`. Er is geen netwerkzoekopdracht in een browser. Een `wss://`-adres vereist dat het certificaat van de node eerst is geaccepteerd: open `https://` en het adres en de poort van de node in een tabblad, zoals `https://192.168.1.50:9443`, en accepteer de waarschuwing. Chrome vraagt de eerste keer dat een pagina die via `https://` is geopend een node bereikt, toegang tot het lokale netwerk toe te staan; sommige browsers blokkeren een `ws://`-adres vanaf zo'n pagina, dus gebruik daar `wss://`. Een browser vertelt de pagina niet waarom een WebSocket is mislukt, dus de melding van de app somt op wat je moet controleren voor het adres dat hij probeerde.
 
-- **Bluetooth:** **Scan for Bluetooth devices** opens the browser's device chooser. Picking a node there is the selection, and the app connects at once. A node that needs pairing makes the system ask for its PIN, the one on the node's screen or its fixed PIN.
-- **USB serial:** the browser lists only the ports you have allowed this site to use, so a plugged-in node does not appear on its own. **Add serial device…** opens the browser's port chooser, filtered to the USB serial chips and boards MT_SW nodes use, and connects to the port you pick. **Show all serial ports…** opens it unfiltered. A known board shows by name, such as RAK4631, and other ports by their chip or USB ID.
-- **Network:** **Add device manually…** takes a `ws://` or `wss://` URL, or a bare host. A bare host on port `443` or `9443`, the ports firmware serves TLS on, connects with `wss://`, and on port `80` with `ws://`; on any other port it uses `wss://` when the page itself was opened over `https://` and `ws://` otherwise. On meshtasticd use port `9443`: its plain `HTTPPort` listens only on the node itself unless `HTTPBindAll` is set. An IPv6 address goes in brackets, such as `[fd00::1]`. There is no network scan in a browser. A `wss://` address needs the node's certificate accepted first: open `https://` and the node's address and port in a tab, such as `https://192.168.1.50:9443`, and accept the warning. Chrome asks to allow local network access the first time a page opened over `https://` reaches a node; some browsers block a `ws://` address from such a page, so use `wss://` there. A browser does not tell the page why a WebSocket failed, so the app's message lists what to check for the address it tried.
+## Gerelateerde onderwerpen
 
-## Related Topics
-
-- [Getting Started](onboarding) — first-launch setup and permissions
-- [Settings — Radio & User](settings-radio-user) — Bluetooth, region, and network configuration
-- [Messages & Channels](messages-and-channels) — send your first message once the node is connected
-- [Nodes](nodes) — see who else is on your mesh
-- [Desktop App](desktop) — desktop-specific connection details
-- [Supported devices](https://meshtastic.org/docs/hardware/devices) — full list of compatible nodes on meshtastic.org
+- [Aan de slag](onboarding) — installatie bij de eerste start en toestemmingen
+- [Instellingen — Radio & gebruiker](settings-radio-user) — Bluetooth-, regio- en netwerkconfiguratie
+- [Berichten & kanalen](messages-and-channels) — stuur je eerste bericht zodra de node verbonden is
+- [Nodes](nodes) — zie wie er verder in je mesh zit
+- [Desktop-app](desktop) — verbindingsdetails specifiek voor de desktop
+- [Ondersteunde apparaten](https://meshtastic.org/docs/hardware/devices) — volledige lijst met compatibele nodes op meshtastic.org

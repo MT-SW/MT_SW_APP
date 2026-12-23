@@ -1,9 +1,9 @@
 ---
-title: Desktop App
-parent: User Guide
+title: Desktop-app
+parent: Gebruikershandleiding
 nav_order: 14
 last_updated: 2026-12-22
-description: Install and use the MT_SW Desktop app on Linux, macOS, and Windows — connections, feature parity, and keyboard shortcuts.
+description: Installeer en gebruik de MT_SW-desktop-app op Linux, macOS en Windows — verbindingen, functiegelijkheid en sneltoetsen.
 aliases:
   - desktop
   - linux
@@ -12,124 +12,124 @@ aliases:
   - jvm
 ---
 
-# Desktop App
+# Desktop-app
 
-This page covers installing the MT_SW desktop app, connecting a node, and how it differs from Android. The desktop app shares its core codebase with Android via Kotlin Multiplatform, so most features work identically across Linux, macOS, and Windows.
+Deze pagina beschrijft het installeren van de MT_SW-desktop-app, het verbinden van een node, en hoe hij verschilt van Android. De desktop-app deelt zijn kernbroncode met Android via Kotlin Multiplatform, dus de meeste functies werken hetzelfde op Linux, macOS en Windows.
 
-## Installation
+## Installatie
 
 ### Linux
 
-- Download the `.deb`, `.rpm`, or `.AppImage` package from the [releases page](https://github.com/meshtastic/Meshtastic-Android/releases). Each comes in an x86_64 and an arm64 (aarch64) build.
-- The `.deb` recommends the `fonts-noto-color-emoji` package. Emoji are drawn from the system's fonts, so on a minimal desktop without a color emoji font, such as Raspberry Pi OS, install it or emoji show as boxes. The `.rpm` and `.AppImage` carry no such recommendation.
-- The AppImage carries its own update information, so AppImageUpdate and other zsync-based updaters can update it in place to the latest production release.
-- Or install from Flathub: `flatpak install flathub org.meshtastic.MeshtasticDesktop`
-- Or build from source using `./kotlin run -m desktopApp`
+- Download het `.deb`-, `.rpm`- of `.AppImage`-pakket van de [releasepagina](https://github.com/meshtastic/Meshtastic-Android/releases). Elk komt in een x86_64- en een arm64 (aarch64)-versie.
+- Het `.deb`-pakket raadt het pakket `fonts-noto-color-emoji` aan. Emoji worden getekend met de lettertypen van het systeem, dus op een minimaal bureaublad zonder kleuren-emojilettertype, zoals Raspberry Pi OS, installeer je dat of zien emoji eruit als vakjes. Het `.rpm`- en `.AppImage`-pakket bevatten zo'n aanbeveling niet.
+- De AppImage bevat zijn eigen updateinformatie, dus AppImageUpdate en andere op zsync gebaseerde updaters kunnen hem ter plekke bijwerken naar de nieuwste productieversie.
+- Of installeer via Flathub: `flatpak install flathub org.meshtastic.MeshtasticDesktop`
+- Of bouw vanuit de broncode met `./kotlin run -m desktopApp`
 
 ### macOS
 
-- Download the `.dmg` package from the [releases page](https://github.com/meshtastic/Meshtastic-Android/releases). It is built for Apple silicon only.
-- Or build from source
+- Download het `.dmg`-pakket van de [releasepagina](https://github.com/meshtastic/Meshtastic-Android/releases). Het is alleen gebouwd voor Apple silicon.
+- Of bouw vanuit de broncode
 
 ### Windows
 
-- Download the `.msi` or `.exe` installer from the [releases page](https://github.com/meshtastic/Meshtastic-Android/releases). Both are x64 builds.
-- Or build from source
+- Download het `.msi`- of `.exe`-installatiebestand van de [releasepagina](https://github.com/meshtastic/Meshtastic-Android/releases). Beide zijn x64-versies.
+- Of bouw vanuit de broncode
 
-## Connecting your node
+## Je node verbinden
 
-All three transports live on the **Connect** tab, the same as on Android. Pick one with the transport selector. See [Connections](connections) for the full walkthrough.
+Alle drie de transporten staan op het tabblad **Verbinden**, net als op Android. Kies er een met de transportkiezer. Zie [Verbindingen](connections) voor de volledige uitleg.
 
-### USB Serial (Primary)
+### USB-serieel (primair)
 
-The most reliable connection method on desktop:
+De betrouwbaarste verbindingsmethode op de desktop:
 
-Connect your node by USB, select **USB** in the transport selector, and click the node's serial port in the list. The list refreshes on its own as ports appear and disappear.
+Verbind je node via USB, kies **USB** in de transportkiezer en klik op de seriële poort van de node in de lijst. De lijst ververst zichzelf zodra poorten verschijnen en verdwijnen.
 
 ### TCP/IP
 
-For network-connected nodes, select **Network** in the transport selector, then either:
+Voor nodes die via het netwerk zijn verbonden, kies **Netwerk** in de transportkiezer en kies daarna:
 
-1. Turn on **Scan for network devices** and click a node the scan finds, or
-2. Click **Add device manually…** and enter the node's IP address or hostname and port (default: `4403`).
+1. Zet **Zoeken naar netwerkapparaten** aan en klik op een node die de zoekactie vindt, of
+2. Klik op **Handmatig apparaat toevoegen…** en voer het IP-adres of de hostnaam en de poort van de node in (standaard: `4403`).
 
 ### Bluetooth (BLE)
 
-Bluetooth Low Energy is supported on desktop via the [Kable](https://github.com/JuulLabs/kable) library:
+Bluetooth Low Energy wordt op de desktop ondersteund via de bibliotheek [Kable](https://github.com/JuulLabs/kable):
 
-1. Ensure your system has a Bluetooth adapter, and select **Bluetooth** in the transport selector.
-2. Click **Scan for Bluetooth devices**, then select your node from the list.
+1. Controleer of je systeem een Bluetooth-adapter heeft, en kies **Bluetooth** in de transportkiezer.
+2. Klik op **Zoeken naar Bluetooth-apparaten** en kies daarna je node uit de lijst.
 
-## Feature Parity
+## Functiegelijkheid
 
-| Feature                                               | Android | Desktop | Notes                                                                                                                                                                                                                                           |
-| ----------------------------------------------------- | ------- | ------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Messaging                                             | ✓       | ✓       | Full parity                                                                                                                                                                                                                                     |
-| Node List                                             | ✓       | ✓       | Full parity                                                                                                                                                                                                                                     |
-| Kaart                                                 | ✓       | ✓       | Interactive MapLibre map, with base map and overlay pickers and custom tile sources. Offline terrain (hillshade and contours) can be downloaded; offline base-map packs and local `.mbtiles` archives cannot |
-| Map layers (`.kml`/`.kmz`/GeoJSON) | ✓       | ✓       | Same layer store and sheet as Android; imported files draw on the desktop map                                                                                                                                                                   |
-| Site Planner                                          | ✓       | ✓       | Computes the coverage estimate in the app and adds it to the map as a layer, as on Android                                                                                                                                                      |
-| Instellingen                                          | ✓       | ✓       | Full parity                                                                                                                                                                                                                                     |
-| Bluetooth (BLE)                    | ✓       | ✓       | Via Kable on desktop                                                                                                                                                                                                                            |
-| Firmware Update                                       | ✓       | ✓       | In-app USB, BLE, and Wi-Fi (ESP32) update work the same as Android. The USB maintenance flow — nRF52/RP2040 factory erase and bootloader upgrade — is Android-only                                           |
-| Notifications                                         | ✓       | ✓       | Native OS notifications                                                                                                                                                                                                                         |
-| Widgets                                               | ✓       | ✗       | Android-only                                                                                                                                                                                                                                    |
-| AI Assistant (Chirpy)              | ✓\*     | ✗       | Google flavor Android only                                                                                                                                                                                                                      |
-| App Functions (system AI)          | ✓†      | ✗       | Google flavor Android only                                                                                                                                                                                                                      |
+| Functie | Android | Desktop | Opmerkingen |
+|---------|---------|---------|-------|
+| Berichten | ✓ | ✓ | Volledige gelijkheid |
+| Nodelijst | ✓ | ✓ | Volledige gelijkheid |
+| Kaart | ✓ | ✓ | Interactieve MapLibre-kaart, met keuzes voor basiskaart en overlays en eigen tegelbronnen. Offline terrein (arcering en hoogtelijnen) kan worden gedownload; offline basiskaartpakketten en lokale `.mbtiles`-archieven kunnen dat niet |
+| Kaartlagen (`.kml`/`.kmz`/GeoJSON) | ✓ | ✓ | Dezelfde laagopslag en hetzelfde paneel als op Android; geïmporteerde bestanden worden op de desktopkaart getekend |
+| Zendmastplanner | ✓ | ✓ | Berekent de dekkingsschatting in de app en voegt die als laag aan de kaart toe, zoals op Android |
+| Instellingen | ✓ | ✓ | Volledige gelijkheid |
+| Bluetooth (BLE) | ✓ | ✓ | Via Kable op de desktop |
+| Firmware-update | ✓ | ✓ | Firmware-updates via USB, BLE en Wi-Fi (ESP32) in de app werken hetzelfde als op Android. De USB-onderhoudsstroom — nRF52/RP2040 fabriekswissing en bootloader-upgrade — is alleen op Android |
+| Meldingen | ✓ | ✓ | Systeemeigen besturingssysteemmeldingen |
+| Widgets | ✓ | ✗ | Alleen Android |
+| AI-assistent (Chirpy) | ✓* | ✗ | Alleen Android-Google-versie |
+| App-functies (AI van het systeem) | ✓† | ✗ | Alleen Android-Google-versie |
 
-\*Chirpy AI requires Android 14+ on Google flavor builds with supported hardware.
+*Chirpy AI vereist Android 14+ op Google-builds met ondersteunde hardware.
 
-†App Functions exposes app actions to the Android system AI on Google flavor builds. See [App Functions](app-functions).
+†App-functies stellen app-acties beschikbaar aan de AI van het Android-systeem op Google-builds. Zie [App-functies](app-functions).
 
-## UI Differences
+## UI-verschillen
 
-The desktop app uses the same Compose Multiplatform UI with adaptations for larger screens and desktop interaction.
+De desktop-app gebruikt dezelfde Compose Multiplatform-UI, met aanpassingen voor grotere schermen en desktop-interactie.
 
-### Keyboard Shortcuts
+### Sneltoetsen
 
-Shortcuts use **⌘** (Command) on macOS and **Ctrl** on Windows and Linux. (The Super / Windows key is not bound.)
+Sneltoetsen gebruiken **⌘** (Command) op macOS en **Ctrl** op Windows en Linux. (De Super-/Windows-toets is niet toegewezen.)
 
-| Shortcut     | Action                 |
-| ------------ | ---------------------- |
-| **⌘/Ctrl+Q** | Quit the app           |
-| **⌘/Ctrl+,** | Open Settings          |
-| **⌘/Ctrl+1** | Switch to Messages tab |
-| **⌘/Ctrl+2** | Switch to Nodes tab    |
-| **⌘/Ctrl+3** | Switch to Map tab      |
-| **⌘/Ctrl+4** | Switch to Connect tab  |
-| **⌘/Ctrl+/** | Open About             |
+| Sneltoets | Actie |
+|----------|--------|
+| **⌘/Ctrl+Q** | De app afsluiten |
+| **⌘/Ctrl+,** | Instellingen openen |
+| **⌘/Ctrl+1** | Naar het tabblad Berichten gaan |
+| **⌘/Ctrl+2** | Naar het tabblad Nodes gaan |
+| **⌘/Ctrl+3** | Naar het tabblad Kaart gaan |
+| **⌘/Ctrl+4** | Naar het tabblad Verbinden gaan |
+| **⌘/Ctrl+/** | Over openen |
 
-### Window & System Tray
+### Venster & systeemvak
 
-- **Window resizing** — responsive layout adapts to window dimensions
-- **System tray** — closing the window minimizes to the system tray for background mesh operation, provided the tray icon can be clicked to bring the window back. On Linux that needs a desktop environment with a StatusNotifierItem tray. Where there is no such tray, closing quits the app instead
-- **Tray menu** — right-click the tray icon for **Show MT_SW** or **Quit**. While a node is connected, the menu also shows its name, unread messages and battery level
-- **Unread count** — on macOS, the Dock icon shows how many messages are unread
-- **More windows** — **Window → Open Map in New Window** opens the map in a window of its own, and **Open in panel** at the top of a conversation or a node's details does the same for that screen
-- **Pinned boards** — **Window → Pin board** pins **Telemetry**, **Node Tracker** or **Trace Route** as a small window that stays on top of other apps. Buttons along its top turn **Always on top** off, step the opacity down to 40%, and close it
-- **Remembered layout** — windows and boards that are open when you quit come back where they were at the next start
-- **Sleep** — the computer stays awake during a firmware update, and during a mesh discovery scan that is set to keep the device awake, for as long as the scan screen stays open
-- **Mouse interaction** — hover states and standard desktop navigation
+- **Venster aanpassen** — de responsieve indeling past zich aan de afmetingen van het venster aan
+- **Systeemvak** — het venster sluiten minimaliseert het naar het systeemvak voor achtergrondwerking van het mesh, mits het pictogram in het vak kan worden aangeklikt om het venster terug te halen. Op Linux heeft dat een bureaublad-omgeving met een StatusNotifierItem-vak nodig. Waar zo'n vak ontbreekt, sluit het afsluiten de app af
+- **Menu van het vak** — klik met de rechtermuisknop op het pictogram in het vak voor **MT_SW tonen** of **Afsluiten**. Zolang een node is verbonden, toont het menu ook zijn naam, ongelezen berichten en batterijniveau
+- **Aantal ongelezen** — op macOS toont het Dock-pictogram hoeveel berichten ongelezen zijn
+- **Meer vensters** — **Venster → Kaart in nieuw venster openen** opent de kaart in een eigen venster, en **In paneel openen** bovenaan een gesprek of de details van een node doet hetzelfde voor dat scherm
+- **Vastgezette borden** — **Venster → Bord vastzetten** zet **Telemetrie**, **Node-tracker** of **Traceroute** vast als een klein venster dat boven andere apps blijft. Knoppen langs de bovenkant zetten **Altijd bovenaan** uit, verlagen de dekking tot 40% en sluiten het
+- **Onthouden indeling** — vensters en borden die open staan wanneer je afsluit, komen bij de volgende start terug op dezelfde plek
+- **Slaapstand** — de computer blijft wakker tijdens een firmware-update, en tijdens een zoekopdracht naar mesh-apparaten die is ingesteld om het apparaat wakker te houden, zolang het zoekscherm open blijft
+- **Muisinteractie** — hover-statussen en gebruikelijke bureaubladnavigatie
 
-### Notification Preferences
+### Voorkeuren voor meldingen
 
-The desktop app provides in-app toggles for controlling which notifications are shown. Find them in the **App Notifications** section of the Settings screen: **Direct message notifications**, **New node notifications**, **Low battery notifications**, **Reaction notifications**, and **Waypoint notifications**.
+De desktop-app biedt schakelaars in de app om te bepalen welke meldingen worden getoond. Je vindt ze in het gedeelte **Meldingen van de app** op het scherm Instellingen: **Meldingen voor directe berichten**, **Meldingen voor nieuwe node**, **Meldingen voor lage batterij**, **Meldingen voor reacties**, **Meldingen voor waypoints**, **Nodebewaking (een node is stil)**, **Alarmmeldingen** (berichten met de bel), **Mededelingen van de radio** en **Updatemeldingen**.
 
-## Built-in Documentation Browser
+## Ingebouwde documentatiebrowser
 
-The desktop app includes a built-in documentation browser for quick access to help content without leaving the app.
+De desktop-app bevat een ingebouwde documentatiebrowser voor snelle toegang tot hulpinhoud zonder de app te verlaten.
 
-![Docs browser with table of contents](../../assets/screenshots/docs-browser_toc.png)
+![Documentatiebrowser met inhoudsopgave](../../assets/screenshots/docs-browser_toc.png)
 
-The browser searches page titles and keywords across all documentation:
+De browser doorzoekt paginatitels en trefwoorden in alle documentatie:
 
-![Searching the docs browser](../../assets/screenshots/docs-browser_search.png)
+![Zoeken in de documentatiebrowser](../../assets/screenshots/docs-browser_search.png)
 
-Individual doc pages render with full formatting:
+Afzonderlijke documentatiepagina's worden met volledige opmaak weergegeven:
 
-![A documentation page](../../assets/screenshots/docs-browser_page.png)
+![Een documentatiepagina](../../assets/screenshots/docs-browser_page.png)
 
-## Building from Source
+## Bouwen vanuit de broncode
 
 ```shell
 git clone https://github.com/meshtastic/Meshtastic-Android.git
@@ -137,25 +137,24 @@ cd Meshtastic-Android
 ./kotlin run -m desktopApp
 ```
 
-Requirements:
+Vereisten:
+- Niets te installeren voor de JDK: de `./kotlin`-wrapper downloadt de Kotlin Toolchain en zorgt zelf voor zijn JDK
+- Geen Android SDK nodig voor builds die alleen voor de desktop zijn
 
-- Nothing to install for the JDK: the `./kotlin` wrapper downloads the Kotlin Toolchain and provisions its own JDK
-- No Android SDK required for desktop-only builds
+## Bekende beperkingen
 
-## Known Limitations
+- Offline downloads van de basiskaart en lokale `.mbtiles`-archieven zijn op de desktop niet beschikbaar. Offline
+terrein wel — zie [Kaart & waypoints](map-and-waypoints). - Import van `.kml`/`.kmz`/GeoJSON-lagen werkt — zie  
+[Kaart & waypoints](map-and-waypoints#map-layers). Aangepaste tegelbronnen op het netwerk werken ook —   zie [Kaart & waypoints](map-and-waypoints#adding-your-own-tile-source)
+- De USB-onderhoudsstroom — nRF52/RP2040 fabriekswissing en bootloader-upgrade — is alleen op Android, en de desktop-app
+biedt die niet aan. Gebruik in plaats daarvan de [Web Flasher](https://flasher.meshtastic.org) - Sommige Android-specifieke functies (widgets,
+specifieke meldingskanalen) zijn niet beschikbaar - De prestaties kunnen verschillen op hardware met weinig capaciteit die
+Compose Desktop draait. De app mag tot 90% van het RAM van de machine voor zijn heap
+gebruiken (het model van de assistent en de kaarten hebben ruimte nodig); de JVM neemt alleen
+wat hij werkelijk gebruikt - BLE-koppelingsbinding wordt op de desktop niet ondersteund (koppelen werkt zonder binding)
 
-- Offline base-map downloads and local `.mbtiles` archives are not available on desktop. Offline terrain is — see [Map & Waypoints](map-and-waypoints).
-- `.kml`/`.kmz`/GeoJSON layer import works — see
-  [Map & Waypoints](map-and-waypoints#map-layers). Custom network tile sources work
-  too — see [Map & Waypoints](map-and-waypoints#adding-your-own-tile-source)
-- The USB maintenance flow — nRF52/RP2040 factory erase and bootloader upgrade — is Android-only, and the
-  desktop app does not offer it. Use the [Web Flasher](https://flasher.meshtastic.org) instead
-- Some Android-specific features (widgets, specific notification channels) are unavailable
-- Performance may vary on low-spec hardware running Compose Desktop. The JVM sizes the heap itself, at most a quarter of the machine's RAM, so a small board gets a small heap and a large mesh slows it down
-- BLE bonding is not supported on desktop (pairing works without bonding)
+## Gerelateerde onderwerpen
 
-## Related Topics
-
-- [Connections](connections) — connection methods overview
-- [Firmware Updates](firmware) — in-app USB, BLE, and Wi-Fi update all work the same as on Android
-- [Map & Waypoints](map-and-waypoints) — base maps, layers, custom tile sources, and what the desktop map does not do
+- [Verbindingen](connections) — overzicht van verbindingsmethoden
+- [Firmware-updates](firmware) — updates via USB, BLE en Wi-Fi werken allemaal hetzelfde als op Android
+- [Kaart & waypoints](map-and-waypoints) — basiskaarten, lagen, eigen tegelbronnen en wat de desktopkaart niet kan

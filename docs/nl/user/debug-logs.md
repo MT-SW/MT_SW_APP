@@ -1,9 +1,9 @@
 ---
-title: Debug Logs
-parent: User Guide
+title: Foutopsporingslogboeken
+parent: Gebruikershandleiding
 nav_order: 22
-last_updated: 2026-11-15
-description: View and export the app's own debug logs from inside the app, and attach a capture to a GitHub issue to help diagnose bugs — no adb required.
+last_updated: 2026-11-16
+description: Bekijk en exporteer de eigen foutopsporingslogboeken van de app binnen de app, en voeg een opname toe aan een foutmelding om fouten te onderzoeken — zonder adb.
 aliases:
   - debug-logs
   - logcat
@@ -11,68 +11,69 @@ aliases:
   - bug-report
 ---
 
-# Debug Logs
+# Foutopsporingslogboeken
 
-When something misbehaves, the app's debug logs are the single most useful thing you can attach to a bug report. MT_SW can capture them **for you, from inside the app** — you don't need `adb` or any desktop tooling to collect them.
+Wanneer iets niet goed werkt, zijn de foutopsporingslogboeken van de app het nuttigste wat je aan een foutmelding kunt toevoegen. MT_SW kan ze **voor je verzamelen, binnen de app** — je hebt geen `adb` of desktop-hulpmiddelen nodig om ze te verzamelen.
 
-Open the **Debug Panel** from **Settings → Advanced → Debug Panel**.
+Open het **Foutopsporingspaneel** via **Instellingen → Geavanceerd → Foutopsporingspaneel**.
 
-If you're filing an issue, export your logs (see [Exporting](#exporting)) and attach the `.txt` file to your report on the [Meshtastic-Android issue tracker](https://github.com/meshtastic/Meshtastic-Android/issues). A log capture that covers the moment the problem happened turns "it doesn't work" into something a developer can actually track down.
+Meld je een probleem, exporteer dan je logboeken (zie [Exporteren](#exporting)) en voeg het `.txt`-bestand toe aan je melding: meld MT_SW-fouten via **Instellingen → Fout of idee melden** (onze Discord, groepen en het mesh); alleen als de fout ook in de originele app voorkomt, kun je hem melden op de [issuetracker van Meshtastic-Android](https://github.com/meshtastic/Meshtastic-Android/issues). Een logopname die het moment van het probleem omvat, maakt van "het werkt niet" iets waarmee een ontwikkelaar echt aan de slag kan.
 
-## The two tabs
+## De twee tabbladen
 
-The Debug Panel has three tabs:
+Het foutopsporingspaneel heeft vier tabbladen (**Apparaatlogboeken** is een MT_SW-toevoeging):
 
-- **Packets** — the decoded mesh traffic your node has sent and received (protocol-level messages). Useful for diagnosing mesh and routing behavior.
-- **App logs** — the app's own diagnostic log (Android _logcat_), including warnings, errors, and stack traces from the app itself. This is usually what a bug report needs.
-- **Mirror** — a live view of the connected node's screen with remote controls; see [Mirror](#mirror).
+- **Pakketten** — het gedecodeerde meshverkeer dat je node heeft verstuurd en ontvangen (berichten op protocolniveau). Nuttig om mesh- en routeringsgedrag te diagnosticeren.
+- **App-logboeken** — het eigen diagnostische logboek van de app (Android *logcat*), inclusief waarschuwingen, fouten en stacktraces van de app zelf. Dit is meestal wat een foutmelding nodig heeft.
+- **Apparaatlogboeken** — live logboeken die de radio zelf verstuurt (hetzelfde als op zijn seriële poort), met zoeken, kleuren per niveau en exporteren. Schakel eerst "Foutopsporingslogboeken" in bij de beveiligingsinstellingen van het apparaat. Via Bluetooth werkt het met elke firmware; via wifi en USB alleen met MT_SW-firmware.
+- **Spiegel** — een live beeld van het scherm van de verbonden node met afstandsbediening; zie [Spiegel](#mirror).
 
-The **Packets** and **App logs** tabs each have their own **export** button and produce their own file, so you can grab whichever is relevant — or both.
+De tabbladen **Pakketten** en **App-logboeken** hebben elk hun eigen exportknop en maken elk een eigen bestand, zodat je pakt wat relevant is — of beide.
 
-## Viewing packets
+## Pakketten bekijken
 
-The **Packets** tab lists each logged packet; tap one to expand it, including its decoded payload where there is one.
+Het tabblad **Pakketten** toont elk vastgelegd pakket; tik er één aan om hem uit te klappen, inclusief de gedecodeerde inhoud als die er is.
 
-- **Search** — type in **Search in logs…** to highlight matches, and step between them with the arrows.
-- **Filters** — add your own text filters, or pick from **Preset Filters**: your own node ID, the broadcast address `!ffffffff`, `decoded`, today's date, and each port name. The match toggle switches between matching any filter and matching all of them.
-- **Settings** — the gear icon shows **Store mesh logs**, which turns writing packets to the log on or off, and **MeshLog retention period**, from one hour to a year, or **Never delete logs**.
-- **Clear Logs** — the delete icon removes every stored packet, after you confirm.
+- **Zoeken** — typ in **Zoeken in logboeken…** om treffers te markeren, en wissel ertussen met de pijltjes.
+- **Filters** — voeg je eigen tekstfilters toe, of kies uit **Vooraf ingestelde filters**: je eigen node-ID, het broadcastadres `!ffffffff`, `decoded`, de datum van vandaag, en elke poortnaam. De schakelaar voor overeenkomst wisselt tussen treffers op elk filter of op alle filters.
+- **Instellingen** — het tandwielpictogram toont **Meshlogboeken opslaan**, waarmee het schrijven van pakketten naar het logboek aan of uit gaat, en **Bewaarperiode meshlogboeken**, van één uur tot een jaar, of **Logboeken nooit verwijderen**.
+- **Logboeken wissen** — het verwijderpictogram verwijdert elk opgeslagen pakket, na bevestiging.
 
-## Viewing app logs
+## App-logboeken bekijken
 
-The **App logs** tab shows the most recent log lines from **this app only** — never other apps on your phone.
+Het tabblad **App-logboeken** toont de meest recente logregels van **alleen deze app** — nooit van andere apps op je telefoon.
 
-- **Search** — type in the search box to filter to matching lines.
-- **Level filter** — the **V / D / I / W / E** chips toggle Verbose, Debug, Info, Warn, and Error lines. Tap a level to hide it; tap again to bring it back. Fatal lines are always shown.
-- **Refresh** — the refresh icon re-reads the latest logs.
+- **Zoeken** — typ in het zoekveld om de regels te filteren op overeenkomst.
+- **Niveaufilter** — de chips **V / D / I / W / E** schakelen de niveaus Verbose, Debug, Info, Waarschuwing en Fout aan en uit. Tik op een niveau om het te verbergen; tik opnieuw om het terug te zetten. Fatale regels worden altijd getoond.
+- **Vernieuwen** — het vernieuwpictogram leest de nieuwste logboeken opnieuw in.
 
-Error and warning lines are tinted so problems stand out.
+Fout- en waarschuwingsregels zijn gekleurd, zodat problemen opvallen.
 
-## Mirror
+## Spiegel
 
-The **Mirror** tab shows the screen of the connected node. It reads **Not connected to a device.** with no connection, and **Screen mirroring needs newer firmware** when the node does not report a display; the D-pad still sends keys in that case.
+Het tabblad **Spiegel** toont het scherm van de verbonden node. Er staat **Niet verbonden met een apparaat.** zonder verbinding, en **Schermspiegeling vereist nieuwere firmware** wanneer de node geen scherm meldt; de D-pad stuurt dan nog steeds toetsen.
 
-- **Mirror off / Mirroring** — the switch streams the screen continuously, and **Refresh** fetches one frame. On an e-ink display prefer **Refresh**, since the screen updates slowly.
-- **D-pad** — arrow keys, **OK**, and **Back** press the node's buttons.
-- **Keyboard** — the **Keyboard** chip captures keys: arrows navigate, Enter is OK, Esc is back, and typed text reaches the node. On a node without a touch panel, tapping the mirrored screen toggles it too. On a touch-capable node, a tap or touch & hold on the image sends a touch, and a swipe sends one direction.
+- **Spiegel uit / Spiegelen** — de schakelaar streamt het scherm voortdurend, en **Vernieuwen** haalt één beeld op. Gebruik bij een e-inktscherm liever **Vernieuwen**, omdat het scherm traag wordt bijgewerkt.
+- **D-pad** — pijltjestoetsen, **OK** en **Terug** drukken op de knoppen van de node.
+- **Toetsenbord** — de chip **Toetsenbord** vangt toetsen op: pijltjes navigeren, Enter is OK, Esc is terug, en getypte tekst komt bij de node aan. Op een node zonder touchpaneel schakelt tikken op het gespiegelde scherm dat ook om. Op een node met touch stuurt een tik of ingedrukt houden op het beeld een aanraking, en een veeg stuurt één richting.
 
-Mirroring stops when you leave the tab, and the controls are off on a managed node.
+Spiegelen stopt zodra je het tabblad verlaat, en de bediening is uit op een beheerde node.
 
-Mirroring needs firmware newer than 2.8.2 on a node running BaseUI. InkHUD nodes can't be mirrored, and Meshtastic UI (MUI) nodes only on firmware built with MUI mirroring, which no release enables, and only on boards that can also run BaseUI. An MUI node streams to one connection at a time, so a second app gets no picture until the first stops.
+Spiegelen vereist firmware nieuwer dan 2.8.2 op een node die BaseUI draait. InkHUD-nodes kunnen niet worden gespiegeld, en Meshtastic UI (MUI)-nodes alleen met firmware die met MUI-spiegeling is gebouwd, wat geen enkele release inschakelt, en alleen op boards die ook BaseUI kunnen draaien. Een MUI-node streamt naar één verbinding tegelijk, dus een tweede app krijgt geen beeld totdat de eerste stopt.
 
-## Exporting
+## Exporteren
 
-Tap the **download** icon to save the current logs to a file. The app first shows a warning about what the file contains — confirm it, then choose where the file goes through the system file picker. The file is named with a timestamp (for example `meshtastic_logcat_20260701_143312.txt`) so repeated exports never overwrite each other. The same warning guards the **Packets** tab export.
+Tik op het pictogram **downloaden** om de huidige logboeken naar een bestand op te slaan. De app toont eerst een waarschuwing over wat het bestand bevat — bevestig die, en kies daarna via de systeembestandskiezer waar het bestand heen gaat. Het bestand krijgt een tijdstempel in de naam (bijvoorbeeld `meshtastic_logcat_20260701_143312.txt`), zodat herhaalde exports elkaar nooit overschrijven. Dezelfde waarschuwing geldt voor de export van het tabblad **Pakketten**. Na de waarschuwing vraagt de app naar het formaat: tekst of JSON (dezelfde gegevens, zonder sleutels en wachtwoorden, in een gestructureerde vorm), voor de pakketlogboeken, de apparaatlogboeken en de logcat.
 
-Attach that file to your GitHub issue.
+Voeg dat bestand toe aan je melding (zie hierboven waar je hem naartoe stuurt).
 
-> 🔒 **Privacy:** Exports automatically **redact** private keys, admin keys, session passkeys, and channel PSKs, and suppress raw packet bytes. Everything else stays — the file can contain your message text, precise locations, and node details. Read it before sharing it publicly, and share privately if you have any doubt.
+> 🔒 **Privacy:** Exports **maken automatisch onleesbaar** wat privé is: privésleutels, beheersleutels, sessiewachtwoorden en kanaal-PSK's, en ze onderdrukken ruwe pakketbytes. Al het andere blijft — het bestand kan je berichttekst, precieze locaties en nodegegevens bevatten. Lees het voordat je het openbaar deelt, en deel het privé als je twijfelt.
 
 ## Desktop
 
-The desktop app has no system logcat, so the **App logs** tab shows the app's own captured log output instead. Search, filtering, and export work the same way. Release builds capture Info, Warn, and Error lines; Verbose and Debug lines appear only in development builds.
+De desktopapp heeft geen systeem-logcat, dus het tabblad **App-logboeken** toont in plaats daarvan de eigen opgevangen loguitvoer van de app. Zoeken, filteren en exporteren werken hetzelfde. Releasebuilds leggen Info-, Waarschuwing- en Fout-regels vast; Verbose- en Debug-regels verschijnen alleen in ontwikkelbuilds.
 
-## Related Topics
+## Gerelateerde onderwerpen
 
-- [Help & In-App Docs](help-and-docs) — reading this documentation offline inside the app
-- [Connections](connections) — if the problem is getting connected to your node in the first place
+- [Hulp & documentatie in de app](help-and-docs) — deze documentatie offline lezen in de app
+- [Verbindingen](connections) — als het probleem al bij het verbinden met je node begint

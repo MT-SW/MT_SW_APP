@@ -1,9 +1,9 @@
 ---
-title: App Functions
-parent: User Guide
+title: App-functies
+parent: Gebruikershandleiding
 nav_order: 19
 last_updated: 2026-10-21
-description: Expose mesh capabilities to the Android system and on-device AI assistants such as Gemini, so they can run mesh workflows without opening the app.
+description: Maak mesh-mogelijkheden beschikbaar voor het Android-systeem en AI-assistenten op het apparaat, zoals Gemini, zodat ze meshworkflows kunnen uitvoeren zonder de app te openen.
 aliases:
   - app-functions
   - system-ai
@@ -11,52 +11,52 @@ aliases:
   - assistant
 ---
 
-# App Functions
+# App-functies
 
-App Functions expose MT_SW capabilities to the Android system and to on-device AI assistants (such as Gemini) through the Android App Functions API. With them enabled, an assistant can discover and trigger mesh workflows for you — for example sending a message or checking your mesh status — without you opening the app. App Functions are available on **Google-flavor Android builds only**.
+App-functies maken MT_SW-mogelijkheden beschikbaar voor het Android-systeem en voor AI-assistenten op het apparaat (zoals Gemini), via de Android App Functions-API. Zijn ze ingeschakeld, dan kan een assistent meshworkflows voor je vinden en uitvoeren — bijvoorbeeld een bericht versturen of je meshstatus opvragen — zonder dat je de app opent. App-functies zijn alleen beschikbaar in **Android-versies voor Google**.
 
-> ℹ️ **Note:** This is separate from the in-app **Chirpy** assistant. App Functions let the _system_ AI assistant act on your mesh; Chirpy is a conversational assistant inside the MT_SW app itself.
+> ℹ️ **Opmerking:** Dit staat los van de assistent **Chirpy** in de app. Met App-functies kan de *systeem*-AI-assistent op jouw mesh handelen; Chirpy is een gesprekassistent in de MT_SW-app zelf.
 
-## Enabling App Functions
+## App-functies inschakelen
 
-Control App Functions from **Settings → System AI**. The screen has:
+Beheer App-functies via **Instellingen → Systeem-AI**. Het scherm heeft:
 
-- A **master toggle** labeled **"Allow AI access"**, with the subtitle _"Let system AI assistants (e.g. Gemini) discover and use mesh functions"_. When off, no functions are exposed to the system.
-- An **individual toggle for each function**, so you can expose only the capabilities you want.
+- Een **hoofdschakelaar** met het label **"Toegang voor AI toestaan"**, met de ondertitel *"Laat systeem-AI-assistenten (bijv. Gemini) mesh-functies vinden en gebruiken"*. Staat hij uit, dan wordt geen enkele functie aan het systeem getoond.
+- Een **afzonderlijke schakelaar voor elke functie**, zodat je alleen de mogelijkheden toont die je wilt.
 
-> ⚠️ **Important:** App Functions ship switched on. On a Google-flavor build the master toggle and every individual function, **Send message** included, start enabled — so an assistant can read your mesh data and send messages to your mesh until you turn **Allow AI access** off.
+> ⚠️ **Belangrijk:** App-functies staan standaard aan. Op een Android-versie voor Google staan de hoofdschakelaar en elke afzonderlijke functie aan, inclusief **Bericht versturen** — zodat een assistent je meshdata kan lezen en berichten naar je mesh kan sturen totdat je **Toegang voor AI toestaan** uitzet.
 
-The functions are grouped into a **Write functions** section (functions that change something or send data to your mesh) and a **Read functions** section (functions that only return information).
+De functies zijn gegroepeerd in de sectie **Schrijffuncties** (functies die iets wijzigen of gegevens naar je mesh sturen) en de sectie **Leesfuncties** (functies die alleen informatie teruggeven).
 
-![App Functions screen with master and per-function toggles](../../assets/screenshots/app-functions_settings.png)
+![Scherm App-functies met hoofd- en functieschakelaars](../../assets/screenshots/app-functions_settings.png)
 
-The screenshot has **Send message** and **Get recent messages** switched off to illustrate per-function control; a fresh install shows every switch on.
+Op de schermafbeelding staan **Bericht versturen** en **Recente berichten ophalen** uit, om de instelling per functie te illustreren; een verse installatie toont alle schakelaars aan.
 
-### Write Functions
+### Schrijffuncties
 
-| Function         | What it does                                                                                                                                                                                                                                |
-| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Send message** | Sends a text message to a contact (direct message) or to a channel. It refuses text over 228 bytes, and sends at most five messages a minute, so keep assistant-composed messages short. |
+| Functie | Wat het doet |
+|---------|--------------|
+| **Bericht versturen** | Stuurt een tekstbericht naar een contact (direct bericht) of naar een kanaal. Het weigert tekst van meer dan 228 bytes, en verstuurt hooguit vijf berichten per minuut, dus houd door de assistent opgestelde berichten kort. |
 
-### Read Functions
+### Leesfuncties
 
-| Function                | What it returns                                                                    |
-| ----------------------- | ---------------------------------------------------------------------------------- |
-| **Get mesh status**     | Whether you're connected to a node, and how many nodes are online. |
-| **Get node list**       | The list of nodes on your mesh.                                    |
-| **Get channel info**    | Information about your channels.                                   |
-| **Get device status**   | Status of your connected node.                                     |
-| **Get node details**    | Detailed information about a specific node.                        |
-| **Get mesh metrics**    | Telemetry and metrics from your mesh.                              |
-| **Get recent messages** | Recent messages from your conversations.                           |
-| **Get unread summary**  | A summary of unread messages.                                      |
+| Functie | Wat het teruggeeft |
+|---------|--------------------|
+| **Meshstatus ophalen** | Of je met een node verbonden bent, en hoeveel nodes online zijn. |
+| **Nodelijst ophalen** | De lijst met nodes op je mesh. |
+| **Kanaalinfo ophalen** | Informatie over je kanalen. |
+| **Apparaatstatus ophalen** | De status van je verbonden node. |
+| **Nodedetails ophalen** | Gedetailleerde informatie over een bepaalde node. |
+| **Meshmetingen ophalen** | Telemetrie en metingen van je mesh. |
+| **Recente berichten ophalen** | Recente berichten uit je gesprekken. |
+| **Samenvatting ongelezen ophalen** | Een samenvatting van ongelezen berichten. |
 
 ## Privacy
 
-> 🔒 **Privacy:** The **Send message** function lets an assistant send messages to your mesh on your behalf, and the read functions expose node, message, and metric data to it. Because all of them start enabled, the choice you make here is what to turn off rather than what to turn on. Each function has its own toggle, and **Allow AI access** turns all of them off at once.
+> 🔒 **Privacy:** Met de functie **Bericht versturen** kan een assistent namens jou berichten naar je mesh sturen, en de leesfuncties geven node-, bericht- en meetgegevens aan de assistent. Omdat ze allemaal standaard aanstaan, is je keuze hier wat je uitzet, niet wat je aanzet. Elke functie heeft een eigen schakelaar, en **Toegang voor AI toestaan** zet ze allemaal tegelijk uit.
 
-## Related Topics
+## Gerelateerde onderwerpen
 
-- [Messages & Channels](messages-and-channels) — sending messages directly in the app
-- [Nodes](nodes) — the node list the read functions draw from
-- [Node Metrics](node-metrics) — the telemetry behind Get mesh metrics
+- [Berichten & kanalen](messages-and-channels) — rechtstreeks in de app berichten versturen
+- [Nodes](nodes) — de nodelijst waaruit de leesfuncties putten
+- [Nodemetingen](node-metrics) — de telemetrie achter Meshmetingen ophalen
