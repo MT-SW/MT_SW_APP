@@ -145,7 +145,7 @@ private fun BoxScope.MapPanButtons(mapState: MapState) {
                 shown.height * (HALF + down * PAN_PART),
             )
         val target = viewport.positionFromScreenLocation(spot) ?: return
-        scope.launch { mapState.animateCamera(CameraUpdate(target = target), CameraAnimation.Ease.Standard) }
+        scope.launch { mapState.animateCamera(CameraUpdate(center = target), CameraAnimation.Ease.Standard) }
     }
 
     Row(
