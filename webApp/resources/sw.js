@@ -23,9 +23,10 @@ const SCOPE = new URL(self.registration.scope);
 const INDEX = new URL("./", SCOPE).href;
 const OPEN_PARAM = "open";
 
-// The build keeps the scripts and wasm modules under the same names across deploys, so they come from the network
-// first, as the page does: a cached webApp.mjs or webApp.wasm would load the previous build once more after every deploy.
-const SCRIPT = /\.(js|mjs|wasm)$/;
+// The build keeps the scripts, wasm modules and string tables (.cvr) under the same names across deploys, so they come
+// from the network first, as the page does: a cached webApp.wasm would load the previous build once more after every
+// deploy, and a cached .cvr, read by offsets the new module knows, would show the wrong texts.
+const SCRIPT = /\.(js|mjs|wasm|cvr)$/;
 const SHELL = /\.(wasm|js|mjs|css|png|svg|ico|webmanifest|json|cvr|xml|ttf|otf|woff2?)$/;
 
 self.addEventListener("install", (event) => {
