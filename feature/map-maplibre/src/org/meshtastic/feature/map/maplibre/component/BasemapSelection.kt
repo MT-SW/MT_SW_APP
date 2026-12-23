@@ -79,14 +79,12 @@ internal fun rememberBasemapSelection(
 ): BasemapSelection? {
     val prefs = viewModel.selection.collectAsStateWithLifecycle().value ?: return null
 
-    // Until the person picks a map from the list, our default follows the theme: light or dark.
+    // Until the person picks a map from the list, our default follows the theme: dark map in a dark theme.
     val darkTheme = MaterialTheme.colorScheme.background.luminance() < DARK_BELOW
-    val themeDefault = rememberThemeBasemap(darkTheme)
     val current =
         customs.firstOrNull { it.id == prefs.customTileProviderId }
             ?: Basemaps.all.getOrNull(prefs.styleIndex)
-            ?: themeDefault
-            ?: return null
+            ?: if (darkTheme) Basemaps.OpenStreetMapDark else Basemaps.default
 
     return BasemapSelection(
         current = current,

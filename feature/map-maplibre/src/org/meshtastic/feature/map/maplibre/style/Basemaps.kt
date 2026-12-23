@@ -68,13 +68,6 @@ object Basemaps {
     val OpenStreetMapDark =
         Basemap.Raster(id = "osm-dark", label = "OpenStreetMap Dark", spec = MapTileCatalogue.OpenStreetMap.spec)
 
-    /**
-     * The default map in a dark theme: drawn on the device, so its names stay sharp, dark blue-grey with roads and
-     * names that can be read (the plain "Dark" style is nearly black). OpenStreetMap data and fonts as the others.
-     */
-    val Fiord =
-        Basemap.Vector(id = "fiord", label = "Fiord", styleUri = "https://tiles.openfreemap.org/styles/fiord")
-
     /** The shared catalogue's rasters, as basemaps this renderer can draw. */
     private val catalogueRasters: List<Basemap.Raster> =
         MapTileCatalogue.basemaps.map { Basemap.Raster(id = it.id, label = it.label, spec = it.spec) }
@@ -89,13 +82,11 @@ object Basemaps {
         } +
             // Last on purpose: the chosen map is remembered by its place in this list, so the places never move. The menu
             // shows its own order, see [inMenuOrder].
-            OpenStreetMapDark +
-            Fiord
+            OpenStreetMapDark
 
-    /** The order in the menu: the two dark maps stand right under our default one. */
+    /** The order in the menu: the dark version of our default map stands right under it. */
     val inMenuOrder: List<Basemap> =
-        listOf(all.first(), Fiord, OpenStreetMapDark) +
-            all.drop(1).filterNot { it.id == Fiord.id || it.id == OpenStreetMapDark.id }
+        listOf(all.first(), OpenStreetMapDark) + all.drop(1).filterNot { it.id == OpenStreetMapDark.id }
 
     val default: Basemap = all.first { it.id == MapTileCatalogue.OpenStreetMap.id }
 
