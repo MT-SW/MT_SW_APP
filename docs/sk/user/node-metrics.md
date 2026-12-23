@@ -1,8 +1,8 @@
 ---
-title: Node Metrics
-parent: User Guide
+title: Metriky uzla
+parent: Používateľská príručka
 nav_order: 5
-last_updated: 2026-12-03
+last_updated: 2026-11-20
 description: Telemetry dashboards for each mesh node — device health, environment sensors, air quality, signal quality, power, traceroute, and position history.
 aliases:
   - metrics
@@ -11,203 +11,203 @@ aliases:
   - signal
 ---
 
-# Node Metrics
+# Metriky uzla
 
-The node detail screen provides comprehensive telemetry and metrics for each node on your mesh.
+Obrazovka podrobností uzla poskytuje komplexnú telemetriu a metriky pre každý uzol vo vašej mesh sieti.
 
-## Viewing Metrics
+## Zobrazenie metrík
 
-1. Navigate to **Nodes**.
-2. Tap the node you want to inspect.
-3. Scroll to the **Telemetry** section and find the category you want — **Signal Quality**, **Device Metrics**, **Environment Metrics**, **Air-Quality Metrics**, **Power Metrics**, **Position**, and the rest.
-4. Tap the refresh button on a row to ask the node for a fresh reading. The chart button beside it opens that category's history, and appears once the node has reported that kind of telemetry.
+1. Prejdite na **Uzly**.
+2. Klepnite na uzol, ktorý chcete skontrolovať.
+3. Posuňte sa do sekcie **Telemetria** a nájdite kategóriu, ktorú chcete — **Kvalita signálu**, **Metriky zariadenia**, **Metriky prostredia**, **Metriky kvality vzduchu**, **Metriky napájania**, **Poloha** a ďalšie.
+4. Klepnutím na tlačidlo obnovenia na riadku si vyžiadate od uzla nové meranie. Vedľajšie tlačidlo grafu otvorí históriu danej kategórie a zobrazí sa, keď uzol odošle tento typ telemetrie.
 
-![Node detail — local device](../../assets/screenshots/nodes_detail_local.png)
+![Podrobnosti uzla — lokálne zariadenie](../../assets/screenshots/nodes_detail_local.png)
 
-The **Position** row expands to show location data for nodes that share GPS:
+Riadok **Poloha** sa rozbalí a zobrazí údaje o polohe pre uzly, ktoré zdieľajú GPS:
 
-![Position inline content](../../assets/screenshots/nodes_position.png)
+![Obsah polohy priamo v riadku](../../assets/screenshots/nodes_position.png)
 
-> ℹ️ **Note:** Metrics are only available when they have been reported by the remote node. Metrics update at intervals configured on each node's telemetry settings.
+> ℹ️ **Poznámka:** Metriky sú dostupné iba vtedy, keď ich odošle vzdialený uzol. Metriky sa aktualizujú v intervaloch nastavených v telemetrii každého uzla.
 
-## Device Metrics
+## Metriky zariadenia
 
-Basic operating information reported by each node:
+Základné prevádzkové informácie, ktoré posiela každý uzol:
 
-| Metric         | Popis                                                    |
-| -------------- | -------------------------------------------------------- |
-| Battery Level  | Current battery percentage                               |
-| Napätie        | Battery voltage reading                                  |
-| ChUtil         | Percentage of local airtime in use                       |
-| AirUtil        | Percentage of the last hour this node spent transmitting |
-| Doba prevádzky | Time since last reboot                                   |
+| Metrika | Popis |
+|--------|-------------|
+| Úroveň batérie | Aktuálne percento batérie |
+| Napätie | Hodnota napätia batérie |
+| ChUtil | Percento lokálneho času vysielania, ktorý je využitý |
+| AirUtil | Percento poslednej hodiny, počas ktorej uzol vysielal |
+| Doba behu | Čas od posledného reštartu |
 
-Device Metrics has no cards on the node detail screen. Use the chart button on its row to open the Device Metrics screen, where battery level, voltage, ChUtil, and AirUtil are plotted over time and every reading — uptime included — is listed with its timestamp underneath. Pick a time frame at the top of the screen, and use the save icon in the app bar to export the visible history as CSV.
+Metriky zariadenia nemajú karty na obrazovke podrobností uzla. Na otvorenie obrazovky Metriky zariadenia použite tlačidlo grafu na jeho riadku. Tam sa úroveň batérie, napätie, ChUtil a AirUtil vykresľujú v čase a pod nimi je s časovou značkou uvedené každé meranie — vrátane doby behu. Hore na obrazovke vyberte časový rozsah a ikonou uloženia na lište aplikácie exportujte zobrazenú históriu ako CSV.
 
-> 💡 **Tip:** Where a category does show cards — Environment, Air Quality, and Power — touch & hold a card to copy its value to the clipboard. On a chart screen, pinch to zoom the time axis.
+> 💡 **Tip:** Tam, kde kategória karty zobrazuje — Prostredie, Kvalita vzduchu a Napájanie — podržte kartu, aby sa jej hodnota skopírovala do schránky. Na obrazovke grafu priblížte časovú os stiahnutím dvoch prstov.
 
-## Environment Metrics
+## Metriky prostredia
 
-Environmental sensor data (requires compatible hardware):
+Údaje z environmentálnych senzorov (vyžaduje kompatibilný hardvér):
 
-| Metric                               | Sensor Examples       |
-| ------------------------------------ | --------------------- |
-| Teplota                              | BME280, BME680, SHT31 |
-| Vlhkosť                              | BME280, BME680, SHT31 |
-| Barometrický tlak                    | BME280, BMP280        |
-| Gas Resistance                       | BME680                |
-| IAQ (Air Quality) | BME680                |
+| Metrika | Príklady senzorov |
+|--------|-----------------|
+| Teplota | BME280, BME680, SHT31 |
+| Vlhkosť | BME280, BME680, SHT31 |
+| Barometrický tlak | BME280, BMP280 |
+| Odpor plynu | BME680 |
+| IAQ (kvalita vzduchu) | BME680 |
 
-Environment metrics are charted over time, one chart per unit, stacked: temperature, humidity, pressure, and each other reading the node reports get their own chart with the unit on the Y axis. Humidity and soil moisture run from 0 to 100%. A unit with no data gets no chart.
+Metriky prostredia sa zobrazujú v grafoch v čase, jeden graf na jednotku, pod sebou: teplota, vlhkosť, tlak a každé ďalšie meranie, ktoré uzol odosiela, má vlastný graf s jednotkou na osi Y. Vlhkosť vzduchu a vlhkosť pôdy sú v rozsahu 0 až 100 %. Jednotka bez údajov nemá graf.
 
-The BME680 **IAQ (Indoor Air Quality)** index is a single 0–500+ value derived from gas resistance, shown against a seven-band scale. Each band has a color and a label:
+Index **IAQ (kvalita vzduchu v interiéri)** senzora BME680 je jediná hodnota 0–500+ odvodená z odporu plynu, zobrazená na sedemstupňovej stupnici. Každý stupeň má farbu a popis:
 
-| IAQ        | Label               |
-| ---------- | ------------------- |
-| 0–50       | Excellent           |
-| 51–100     | Dobrý               |
-| 101–150    | Lightly Polluted    |
-| 151–200    | Moderately Polluted |
-| 201–250    | Heavily Polluted    |
-| 251–350    | Severely Polluted   |
-| 351 and up | Extremely Polluted  |
+| IAQ | Popis |
+|-----|-------|
+| 0–50 | Výborná |
+| 51–100 | Dobrá |
+| 101–150 | Mierne znečistená |
+| 151–200 | Stredne znečistená |
+| 201–250 | Silno znečistená |
+| 251–350 | Veľmi silno znečistená |
+| 351 a viac | Extrémne znečistená |
 
-On a node's detail screen the **IAQ** tile leads the environment readings. It shows the value with its band label, such as **120 (Lightly Polluted)**, in the band's color, with a gradient bar marking where the value falls on the scale. Tap it to open the legend.
+Na obrazovke podrobností uzla dlaždica **IAQ** vedie medzi údajmi prostredia. Zobrazuje hodnotu s popisom stupňa, napríklad **120 (Mierne znečistená)**, vo farbe stupňa, s farebným pruhom, ktorý ukazuje, kde hodnota leží na stupnici. Klepnutím na ňu otvoríte legendu.
 
-![IAQ legend listing the seven bands with their colors](../../assets/screenshots/node-metrics_iaq_scale.png)
+![Legenda IAQ so siedmimi stupňami a ich farbami](../../assets/screenshots/node-metrics_iaq_scale.png)
 
-> 💡 **Tip:** Environment metrics require a sensor connected to the remote node. Not all nodes report environmental data. See [Telemetry & Sensors](telemetry-and-sensors) for a full list of supported sensors.
+> 💡 **Tip:** Metriky prostredia vyžadujú senzor pripojený k vzdialenému uzlu. Nie všetky uzly odosielajú environmentálne údaje. Úplný zoznam podporovaných senzorov nájdete v časti [Telemetria a senzory](telemetry-and-sensors).
 
-## Air Quality Metrics
+## Metriky kvality vzduchu
 
-Air Quality is a dedicated metrics view for nodes equipped with a particulate-matter, gas index or CO₂ sensor. It is **separate from the BME680 IAQ reading** listed under Environment Metrics — IAQ is a single gas-resistance-derived index, while the Air Quality view charts the particulate, VOC, NOx and CO₂ measurements.
+Kvalita vzduchu je samostatný prehľad metrík pre uzly vybavené senzorom prachových častíc, plynového indexu alebo CO₂. Je **oddelený od hodnoty IAQ senzora BME680**, uvedenej v časti Metriky prostredia — IAQ je jediný index odvodený z odporu plynu, zatiaľ čo prehľad kvality vzduchu zobrazuje v grafoch merania prachových častíc, VOC, NOx a CO₂.
 
-The indexes come first, then CO₂, then the raw particulate readings: AQI, VOC Index, NOx Index, CO₂, PM2.5, PM1.0, PM10.
+Indexy sú na prvom mieste, potom CO₂ a na záver surové údaje o prachových časticiach: AQI, VOC Index, NOx Index, CO₂, PM2.5, PM1.0, PM10.
 
-| Metric                | Unit      | Popis                                                                                                                                                                                                                                                                                           |
-| --------------------- | --------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| AQI                   | EPA index | EPA **NowCast** AQI computed from the node's recent PM2.5 history, with a color-coded severity label and a gradient bar. Readings are averaged per clock hour, as EPA does, and the AQI shows while 2 of the last 3 clock hours have a reading. |
-| VOC Index             | 1–500     | Sensirion VOC index (SGP40, SGP41, SEN5x): **Normal** up to 100, **Moderate** up to 250, **High** up to 400, **Very High** above, with a gradient bar                                                                                                        |
-| NOx Index             | 1–500     | Sensirion NOx index (SGP41, SEN5x): **Normal** up to 20, **Moderate** up to 150, **High** up to 300, **Very High** above, with a gradient bar                                                                                                                |
-| CO₂                   | ppm       | Carbon dioxide concentration                                                                                                                                                                                                                                                                    |
-| PM2.5 | µg/m³     | Particulate matter up to 2.5 microns                                                                                                                                                                                                                                            |
-| PM1.0 | µg/m³     | Particulate matter up to 1.0 micron                                                                                                                                                                                                                                             |
-| PM10                  | µg/m³     | Particulate matter up to 10 microns                                                                                                                                                                                                                                                             |
-| CO₂ temperature       | °C / °F   | Temperature reported by the CO₂ sensor itself (e.g. SCD4x)                                                                                                                                                                                   |
-| CO₂ humidity          | %         | Relative humidity reported by the CO₂ sensor                                                                                                                                                                                                                                                    |
+| Metrika | Jednotka | Popis |
+|--------|------|-------------|
+| AQI | index EPA | AQI EPA **NowCast** vypočítané z nedávnej histórie PM2.5 uzla, s popisom závažnosti podľa farby a farebným pruhom. Údaje sa priemerujú za každú hodinu, ako to robí EPA, a AQI sa zobrazuje, kým má údaj 2 z posledných 3 hodín. |
+| VOC Index | 1–500 | Index VOC od Sensirion (SGP40, SGP41, SEN5x): **Normálny** do 100, **Stredný** do 250, **Vysoký** do 400, **Veľmi vysoký** nad tým, s farebným pruhom |
+| NOx Index | 1–500 | Index NOx od Sensirion (SGP41, SEN5x): **Normálny** do 20, **Stredný** do 150, **Vysoký** do 300, **Veľmi vysoký** nad tým, s farebným pruhom |
+| CO₂ | ppm | Koncentrácia oxidu uhličitého |
+| PM2.5 | µg/m³ | Prachové častice do veľkosti 2,5 mikrometra |
+| PM1.0 | µg/m³ | Prachové častice do veľkosti 1,0 mikrometra |
+| PM10 | µg/m³ | Prachové častice do veľkosti 10 mikrometrov |
+| Teplota CO₂ | °C / °F | Teplota, ktorú odosiela samotný senzor CO₂ (napr. SCD4x) |
+| Vlhkosť CO₂ | % | Relatívna vlhkosť, ktorú odosiela senzor CO₂ |
 
-CO₂ readings are color-coded by severity so you can read air quality at a glance:
+Údaje CO₂ sú farebne označené podľa závažnosti, aby ste kvalitu vzduchu vedeli odčítať na prvý pohľad:
 
-| Band     | CO₂ Range (ppm) | Color    |
-| -------- | ---------------------------------- | -------- |
-| Dobrý    | < 1000    | Zelená   |
-| Stuffy   | < 2000    | Amber    |
-| Poor     | < 5000    | Orange   |
-| Unsafe   | < 30000   | Červená  |
-| Evacuate | ≥ 30000                            | Dark red |
+| Stupeň | Rozsah CO₂ (ppm) | Farba |
+|------|-----------------|-------|
+| Dobrá | < 1000 | Zelená |
+| Dusná | < 2000 | Jantárová |
+| Zlá | < 5000 | Oranžová |
+| Nebezpečná | < 30000 | Červená |
+| Evakuovať | ≥ 30000 | Tmavočervená |
 
-![Air quality readings with color-coded CO₂ severity](../../assets/screenshots/node-metrics_air_quality.png)
+![Údaje o kvalite vzduchu s farebne označenou závažnosťou CO₂](../../assets/screenshots/node-metrics_air_quality.png)
 
-The **Air-Quality Metrics** row is always listed on the node detail screen; its chart button appears once the node has reported air-quality telemetry. From the Air Quality view you can:
+Riadok **Metriky kvality vzduchu** je na obrazovke podrobností uzla vždy uvedený; jeho tlačidlo grafu sa zobrazí, keď uzol odošle telemetriu kvality vzduchu. V prehľade Kvalita vzduchu môžete:
 
-- Select a **time frame** for the charts. Particulate readings share one axis scaled so zero readings stay visible, and CO₂ has its own axis on the right so it can't flatten them.
-- Filter with **metric chips** — only metrics that have data are shown. While the log has an AQI, the chart starts on the indexes and CO₂, and the particulate readings stay off the chart and out of the log entries that have an AQI. A chip you turn on or off stays that way the next time you open the view; the Environment chart's legend chips work the same way.
-- Tap the **AQI**, **VOC Index** or **NOx Index** tile on the node's detail screen to open its legend.
-- **Refresh / request** the latest air-quality telemetry.
-- **Export to CSV** for analysis in a spreadsheet.
+- Vyberte **časový rozsah** pre grafy. Údaje o prachových časticiach zdieľajú jednu os upravenú tak, aby nulové hodnoty zostali viditeľné, a CO₂ má vlastnú os vpravo, aby ich nemohla zploštiť.
+- Filtrujte pomocou **štítkov metrík** — zobrazia sa iba metriky, ktoré majú údaje. Kým má záznam AQI, graf začína indexmi a CO₂ a údaje o prachových časticiach zostávajú mimo grafu a mimo záznamov, ktoré majú AQI. Štítok, ktorý zapnete alebo vypnete, zostane taký aj pri ďalšom otvorení prehľadu; štítky v legende grafu Prostredie fungujú rovnako.
+- Klepnutím na dlaždicu **AQI**, **VOC Index** alebo **NOx Index** na obrazovke podrobností uzla otvoríte jej legendu.
+- **Obnoviť / vyžiadať** najnovšiu telemetriu kvality vzduchu.
+- **Export do CSV** na analýzu v tabuľkovom editore.
 
-See [Telemetry & Sensors](telemetry-and-sensors) for supported air-quality hardware.
+Podporovaný hardvér pre kvalitu vzduchu nájdete v časti [Telemetria a senzory](telemetry-and-sensors).
 
 ## Kvalita signálu
 
-Radio signal quality information:
+Informácie o kvalite rádiového signálu:
 
-| Metric      | Popis                                                                          |
-| ----------- | ------------------------------------------------------------------------------ |
-| SNR         | Signal-to-Noise Ratio (higher is better)                    |
-| RSSI        | Received Signal Strength Indicator (closer to 0 is better)  |
-| Noise Floor | Local background RF noise in dBm (more negative is quieter) |
+| Metrika | Popis |
+|--------|-------------|
+| SNR | Pomer signálu k šumu (vyššie je lepšie) |
+| RSSI | Indikátor sily prijatého signálu (čím bližšie k 0, tým lepšie) |
+| Hladina šumu | Lokálny rádiový šum na pozadí v dBm (čím zápornejšie, tým tichšie) |
 
-### Signal Quality Reference
+### Referencia kvality signálu
 
-Signal quality is rated from **SNR relative to your radio's demodulation floor** (its modem preset's, or its spreading factor's on custom LoRa settings), not from fixed thresholds — a given SNR means different things on different presets (for example, −16 dB rates Good on Long Fast but None on Short Fast). When RSSI and a noise-floor reading are both available, the app also rates their difference against the same limit and uses the worse rating. Otherwise, RSSI is display-only. In the table, _limit_ is that SNR limit.
+Kvalita signálu sa hodnotí podľa **SNR vzhľadom na dolnú hranicu demodulácie aktívnej predvoľby LoRa modemu**, nie podľa pevných prahov — rovnaká hodnota SNR znamená na rôznych predvoľbách niečo iné (napríklad −16 dB je hodnotené ako Dobré pri Long Fast, ale ako Žiadne pri Short Fast). Ak sú k dispozícii RSSI aj údaj o hladine šumu, aplikácia hodnotí aj ich rozdiel voči limitu predvoľby a použije horšie hodnotenie. Inak je RSSI iba zobrazované. V tabuľke je *limit* SNR limit predvoľby.
 
-| Quality   | Criteria                                                         |
-| --------- | ---------------------------------------------------------------- |
-| Dobrý     | SNR above the limit                                              |
-| Primeraný | less than 5.5 dB below the limit                 |
-| Zlý       | 5.5 dB to 7.5 dB below the limit |
-| Žiadny    | more than 7.5 dB below the limit                 |
+| Kvalita | Kritérium |
+|---------|---------|
+| Dobrá | SNR nad limitom predvoľby |
+| Priemerná | menej ako 5,5 dB pod limitom |
+| Slabá | 5,5 dB až 7,5 dB pod limitom |
+| Žiadna | viac ako 7,5 dB pod limitom |
 
-See [Understanding the Signal Meter](signal-meter) for the full explanation.
+Úplné vysvetlenie nájdete v časti [Merač signálu](signal-meter).
 
-Local Stats from your connected node are also shown in Signal Quality when available. These logs include noise floor, traffic counters, relay counters, online node counts, and uptime. The noise floor chart uses a dashed reference line at −85 dBm to help identify a busy RF environment.
+Lokálne štatistiky z pripojeného uzla sa tiež zobrazujú v Kvalite signálu, ak sú k dispozícii. Tieto záznamy obsahujú hladinu šumu, počítadlá prevádzky, počítadlá preposielania, počet online uzlov a dobu behu. Graf hladiny šumu používa prerušovanú referenčnú čiaru pri −85 dBm, ktorá pomáha rozpoznať rušné rádiové prostredie.
 
-- **Request** — ask the connected node for a fresh Local Stats telemetry report
-- **Clear** — remove Local Stats logs for that node
-- **Save** — export the visible Local Stats history as CSV
+- **Vyžiadať** — požiadajte pripojený uzol o nový telemetrický záznam Lokálnych štatistík
+- **Vymazať** — odstráni záznamy Lokálnych štatistík pre daný uzol
+- **Uložiť** — exportuje zobrazenú históriu Lokálnych štatistík do CSV
 
-## Power Metrics
+## Metriky napájania
 
-Power management telemetry (requires INA sensor or compatible hardware):
+Telemetria správy napájania (vyžaduje senzor INA alebo kompatibilný hardvér):
 
-| Metric  | Popis                          |
-| ------- | ------------------------------ |
-| Napätie | Per-channel voltage reading    |
-| Prúd    | Per-channel draw, in milliamps |
+| Metrika | Popis |
+|--------|-------------|
+| Napätie | Hodnota napätia pre každý kanál |
+| Prúd | Odber pre každý kanál v miliampéroch |
 
-The node detail screen shows a card for every channel that reported data, up to eight, under the name you gave the channel or **Channel** _N_. A channel that reported only voltage or only current shows only that reading. The chart button on the **Power Metrics** row opens the chart screen. It lists a chip for every channel that reported data, up to eight, and charts the one you select. Use the label field under the chips to give a channel a name of your own, such as Solar or Battery. The app does not derive a wattage figure from voltage and current.
+Na obrazovke podrobností uzla sa zobrazí karta pre každý kanál, ktorý odoslal údaje, najviac osem, pod názvom, ktorý ste kanálu dali, alebo **Kanál** *N*. Kanál, ktorý odoslal iba napätie alebo iba prúd, zobrazuje iba tento údaj. Tlačidlo grafu na riadku **Metriky napájania** otvorí obrazovku grafu. Zobrazí štítok pre každý kanál, ktorý odoslal údaje, najviac osem, a graf vykreslí ten, ktorý vyberiete. Pomocou poľa s popisom pod štítkami dajte kanálu vlastný názov, napríklad Solár alebo Batéria. Aplikácia nepočíta výkon vo wattoch z napätia a prúdu.
 
-## Trasovanie
+## Traceroute
 
-Traceroute shows the path a message takes through the mesh:
+Traceroute zobrazuje cestu, ktorou správa prechádza sieťou mesh:
 
-1. From the node detail screen's **Telemetry** section, tap the refresh button on the **Traceroute** row. You cannot traceroute your own node. The app sends at most one traceroute every 30 seconds, to any node, and **Trace Route** in the node list's touch & hold menu shares that cooldown.
-2. The app sends a traceroute request to the target node. The request reads **Waiting for response** in the history until it settles.
-3. Results show each hop with its SNR.
+1. V sekcii **Telemetria** na obrazovke podrobností uzla klepnite na tlačidlo obnovenia na riadku **Traceroute**. Traceroute nemôžete spustiť pre svoj vlastný uzol. Aplikácia odošle najviac jeden traceroute každých 10 sekúnd, na ktorýkoľvek uzol, a **Sledovať trasu** v podržaní ponuke zoznamu uzlov zdieľa túto čakaciu dobu.
+2. Aplikácia odošle žiadosť o traceroute cieľovému uzlu. Žiadosť má v histórii stav **Čaká sa na odpoveď**, kým sa neukončí.
+3. Výsledky zobrazujú každý skok spolu s jeho SNR.
 
-The ring on the traceroute button shows the seconds left until the next request is allowed, and the node list's **Trace Route** reads **Trace Route in** _N_ **s** over the same wait.
+Kruh na tlačidle Traceroute ukazuje, koľko sekúnd zostáva do ďalšej povolenej žiadosti, a v zozname uzlov text **Sledovať trasu** počas tej istej čakacej doby zobrazuje **Sledovať trasu o** *N* **s**.
 
-### Reading Traceroute Results
+### Čítanie výsledkov traceroute
 
-A traceroute is a round trip, so each saved result carries a hop count in each direction, **Forward Hops** and **Return Hops**, plus the **Round Trip** time in seconds. A result marked **Direct** reached the target with no relay in between. Tap a result to read the route traced toward the destination and the route traced back to you, with the SNR of every hop. That view offers **View on map**, which draws the same path with the route toward the destination solid and the route back to you dashed, as long as the start and destination nodes have both shared a position.
+Traceroute je cesta tam a späť, preto každý uložený výsledok obsahuje počet skokov v každom smere, **Skoky tam** a **Skoky späť**, a čas **Cesta tam a späť** v sekundách. Výsledok označený **Priamo** dosiahol cieľ bez prostredníka. Klepnutím na výsledok si prečítate trasu smerom k cieľu a trasu späť k vám, spolu s SNR každého skoku. Tento pohľad ponúka **Zobraziť na mape**, ktorá vykreslí rovnakú cestu: trasa smerom k cieľu plnou čiarou a trasa späť k vám prerušovanou čiarou, ak uzly začiatku aj cieľa zdieľali polohu.
 
-A relay that didn't record itself in the route shows as **Unknown hop**, and a relay your node has no record of shows as its node ID, such as `!a1b2c3d4`. A hop whose node was last heard over MQTT is marked `(MQTT)`.
+Prostredník, ktorý sa na trase nezaznamenal, sa zobrazí ako **Neznámy skok**, a prostredník, o ktorom váš uzol nemá záznam, sa zobrazí ako jeho ID uzla, napríklad `!a1b2c3d4`. Skok, ktorého uzol bol naposledy počutý cez MQTT, je označený `(MQTT)`.
 
-The history also keeps traceroutes this app didn't request:
+História uchováva aj traceroute, ktoré táto aplikácia nevyžiadala:
 
-- **Observed** marks a response from this node to a request made elsewhere, such as one started from your node's own screen. It has hop counts but no round-trip time, and its points on the chart are hollow rings.
-- **Traced by** _node_ marks a traceroute that node ran to yours. It shows the inbound route with the SNR of each hop, but no return route, no round-trip time, and no map, and it stays off the chart.
+- **Zistené** označuje odpoveď tohto uzla na žiadosť odoslanú inde, napríklad spustenú zo samotného uzla. Má počty skokov, ale nie čas cesty tam a späť, a jeho body v grafe sú duté krúžky.
+- **Sledoval** *uzol* označuje traceroute, ktorý tento uzol spustil k vášmu. Zobrazuje prichádzajúcu trasu s SNR každého skoku, ale bez trasy späť, bez času cesty tam a späť a bez mapy, a v grafe sa nezobrazuje.
 
-A result marked **No Response** means the target didn't answer within two minutes, or the mesh reported that the request couldn't be delivered. The target may be out of range, asleep, or configured not to reply. Wait for the 30-second cooldown to clear and try again; if it keeps failing, send a direct message first to confirm the node is reachable at all.
+Výsledok označený **Bez odpovede** znamená, že cieľ neodpovedal do dvoch minút alebo mesh hlásil, že žiadosť sa nedala doručiť. Cieľ môže byť mimo dosahu, spať alebo nastavený tak, aby neodpovedal. Počkajte, kým uplynie 10-sekundová čakacia doba, a skúste znova; ak zlyháva aj potom, najprv odošlite priamu správu, aby ste potvrdili, že uzol je vôbec dostupný.
 
-A result marked **Rate limited** means your node refused the request because it sends one traceroute every 30 seconds. Wait for the cooldown and try again.
+Výsledok označený **Obmedzené počtom žiadostí** znamená, že váš uzol žiadosť odmietol, pretože odosiela jeden traceroute každých 10 sekúnd. Počkajte na uplynutie čakacej doby a skúste znova.
 
-## Log pozície
+## Záznam polohy
 
-The chart button on the **Position** row opens the node's position history: its track on a map, and a list of every position report with latitude, longitude, satellites in view, altitude, speed, heading, and timestamp. From the app bar you can:
+Tlačidlo grafu na riadku **Poloha** otvorí históriu polohy uzla: jeho trasu na mape a zoznam každej správy o polohe so zemepisnou šírkou, dĺžkou, počtom viditeľných satelitov, nadmorskou výškou, rýchlosťou, smerom a časovou značkou. Na lište aplikácie môžete:
 
-- **Export GPX** to save the track as a GPX file. Reports without a GPS fix are left out.
-- Save the list as CSV.
-- **Clear** the recorded track, after a confirmation. This can't be undone.
-- Ask a remote node for a fresh position.
+- **Export GPX** — uloží trasu ako súbor GPX. Správy bez GPS signálu sa vynechajú.
+- Uložiť zoznam ako CSV.
+- **Vymazať** zaznamenanú trasu po potvrdení. Túto akciu nie je možné vrátiť späť.
+- Požiadať vzdialený uzol o novú polohu.
 
-## Informácia o susedoch
+## Informácie o susedoch
 
-Shows which nodes a given node can directly hear, useful for understanding mesh topology. The **Neighbor Info** row appears once that node's neighbor list has reached the app, or while the module is on for your connected node. Its log charts the neighbor count and mean SNR of each report, and lists each report and each request that got no answer. See [Local Mesh Discovery](discovery#neighbor-info) for turning the module on.
+Ukazuje, ktoré uzly môže daný uzol priamo počuť, čo pomáha pochopiť topológiu mesh siete. Riadok **Informácie o susedoch** sa zobrazí vtedy, keď zoznam susedov daného uzla dorazil do aplikácie, alebo keď je modul zapnutý pre váš pripojený uzol. Jeho záznam zobrazuje v grafe počet susedov a priemerné SNR každej správy a uvádza každú správu a každú žiadosť, na ktorú nepribudla odpoveď. Zapnutie modulu nájdete v časti [Lokálne objavovanie mesh](discovery#neighbor-info).
 
-## Host Metrics
+## Metriky hostiteľa
 
-Nodes that run MT_SW on a Linux host, such as a Raspberry Pi, report the host's own health — free memory, free disk space, one-, five-, and fifteen-minute load averages, and how long the host has been up. The **Host Metrics** row is always listed; its chart button appears once a node has reported them.
+Uzly, ktoré spúšťajú MT_SW na hostiteľovi s Linuxom, napríklad na Raspberry Pi, odosielajú vlastný stav hostiteľa — voľnú pamäť, voľné miesto na disku, priemerné zaťaženie za jednu, päť a pätnásť minút a to, ako dlho hostiteľ beží. Riadok **Metriky hostiteľa** je vždy uvedený; jeho tlačidlo grafu sa zobrazí, keď uzol tieto údaje odošle.
 
-## PAX Metrics
+## Metriky PAX
 
-A node running the PAX counter module reports how many Wi-Fi and Bluetooth devices it saw nearby, as a crowd-size estimate, and charts the two counts alongside their total. The **PAX Metrics** row is always listed; its chart button appears once a node has reported them. The counts are of devices, not people.
+Uzol s modulom počítadla PAX odosiela, koľko zariadení Wi-Fi a Bluetooth zachytil v okolí, ako odhad veľkosti davu, a v grafe zobrazuje oba počty spolu s ich súčtom. Riadok **Metriky PAX** je vždy uvedený; jeho tlačidlo grafu sa zobrazí, keď uzol tieto údaje odošle. Počty sa týkajú zariadení, nie ľudí.
 
-## Related Topics
+## Súvisiace témy
 
-- [Nodes](nodes) — node list, filtering, and sorting
-- [Telemetry & Sensors](telemetry-and-sensors) — supported sensors and configuration
-- [Signal Meter](signal-meter) — how signal quality is calculated from SNR and RSSI
-- [Local Mesh Discovery](discovery) — traceroute details and neighbor info
-- [Units & Locale](units-and-locale) — temperature, distance, and speed display formats
+- [Uzly](nodes) — zoznam uzlov, filtrovanie a triedenie
+- [Telemetria a senzory](telemetry-and-sensors) — podporované senzory a nastavenie
+- [Merač signálu](signal-meter) — ako sa kvalita signálu počíta zo SNR a RSSI
+- [Lokálne objavovanie mesh](discovery) — podrobnosti o traceroute a informácie o susedoch
+- [Jednotky a lokalizácia](units-and-locale) — formáty zobrazenia teploty, vzdialenosti a rýchlosti

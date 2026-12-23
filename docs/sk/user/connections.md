@@ -1,9 +1,9 @@
 ---
-title: Connections
-parent: User Guide
+title: Pripojenia
+parent: Používateľská príručka
 nav_order: 2
 last_updated: 2026-12-18
-description: Connect your phone, desktop or browser to a MT_SW node over Bluetooth, USB, TCP/IP or WebSocket.
+description: Connect your phone, desktop or browser to a mesh node over Bluetooth, USB, TCP/IP or WebSocket.
 aliases:
   - bluetooth
   - usb
@@ -12,258 +12,257 @@ aliases:
   - pairing
 ---
 
-# Connections
+# Pripojenia
 
-MT_SW supports multiple transport methods to communicate between your phone or desktop and a node.
+MT_SW podporuje viacero spôsobov prenosu, aby mohli váš telefón alebo počítač komunikovať s uzlom.
 
 ## Bluetooth (BLE)
 
-Bluetooth Low Energy is the default and most common connection method on Android.
+Bluetooth Low Energy je predvolený a najbežnejší spôsob pripojenia na Androide.
 
-### Pairing a Radio
+### Párovanie rádia
 
-1. Power on your node. Most nodes advertise over Bluetooth as soon as they boot, so there is no pairing mode to enter. Nodes with a color touchscreen ship with Bluetooth switched off, so turn it on from the node's own on-screen menu first.
-2. Open the app and navigate to the **Connect** tab.
-3. Tap **Scan for Bluetooth devices**. Nearby MT_SW nodes appear in the list.
-4. Select your node from the list.
-5. Android asks you to pair. If your node has a screen, it shows a six-digit PIN. Type that into the Android dialog. If your node has no screen, the PIN is `123456`.
+1. Zapnite svoj uzol. Väčšina uzlov začne vysielať cez Bluetooth hneď po štarte, takže nie je potrebné prepínať do režimu párovania. Uzly s farebným dotykovým displejom sa dodávajú s vypnutým Bluetooth, preto ho najprv zapnite v ponuke uzla na displeji.
+2. Otvorte aplikáciu a prejdite na záložku **Pripojiť**.
+3. Ťuknite na **Vyhľadať zariadenia Bluetooth**. V zozname sa zobrazia uzly mesh v dosahu.
+4. Vyberte svoj uzol zo zoznamu.
+5. Android vás vyzve na párovanie. Ak má váš uzol displej, zobrazí sa šesťmiestny PIN. Zadajte ho do dialógu Androidu. Ak uzol nemá displej, PIN je `123456`.
 
-![Scanning for Bluetooth devices, with a discovered node in the list](../../assets/screenshots/connections_bluetooth_scan.png)
+![Vyhľadávanie zariadení Bluetooth, s nájdeným uzlom v zozname](../../assets/screenshots/connections_bluetooth_scan.png)
 
-### Connecting from a QR code or NFC tag
+### Pripojenie cez QR kód alebo NFC štítok
 
-Some nodes come with a connect code, printed on a label or shown on the node's screen. Scan it with your phone's camera, or open the floating button on the **Connect** tab, tap **Scan Connect Code QR Code** and point it at the code. The same button takes the link pasted as a URL. A code can also come from an NFC tag: hold the phone to a tag holding the `meshtastic://meshtastic/connections` form of the link, or pick **Scan Connect Code NFC** from the button first. The app asks whether to connect and shows the node's address, plus its pairing PIN when the code has one. Tap **Connect** and the app copies the PIN and pairs. Up to Android 16 the app enters the PIN for you, and if Android refuses that, the pairing dialog asks instead; on Android 17 the pairing dialog asks, and you paste it.
+Niektoré uzly prichádzajú s pripojovacím kódom, vytlačeným na štítku alebo zobrazeným na displeji uzla. Naskenujte ho fotoaparátom telefónu alebo otvorte plávajúce tlačidlo na záložke **Pripojiť**, ťuknite na **Skenovať QR kód pripojenia** a namierte ho na kód. Rovnaké tlačidlo prijme aj odkaz vložený ako URL. Kód môže prísť aj z NFC štítku: priložte telefón k štítku, ktorý obsahuje odkaz vo tvare `meshtastic://meshtastic/connections`, alebo najprv vyberte z tlačidla **Skenovať NFC kód pripojenia**. Aplikácia sa opýta, či sa má pripojiť, a zobrazí adresu uzla a jeho PIN na párovanie, ak ho kód obsahuje. Ťuknite na **Pripojiť**, aplikácia skopíruje PIN a spáruje sa. Až do Androidu 16 aplikácia zadá PIN za vás, a ak to Android odmietne, dialóg párovania sa spýta; na Androide 17 dialóg párovania sa spýta vždy a PIN vložíte vy. Možnosť MT_SW: ak ste v hornej lište zapli ponuku importu (Nastavenia, Funkcie MT_SW), rovnaká ponuka je namiesto plávajúceho tlačidla znamienko plus v hornej časti záložky **Pripojiť**. Na iPhone/iPad ponuka skenuje fotoaparátom (iOS si vyžiada povolenie na fotoaparát) alebo prijme odkaz ako URL; NFC štítky tam nie sú dostupné.
 
-A scanned code that isn't a MT_SW connect code, or one with an address the app can't use, shows "That code isn't a MT_SW connect code." and connects to nothing. A network address needs a host, and a USB address needs a port name. A PIN in the code that isn't six digits from 100000 to 999999 (so no leading zero) is ignored, and pairing asks for it as usual.
+Naskenovaný kód, ktorý nie je pripojovacím kódom mesh, alebo kód s adresou, ktorú aplikácia nevie použiť, zobrazí hlásenie „Tento kód nie je pripojovací kód mesh.“ a nikam sa nepripojí. Sieťová adresa potrebuje hostiteľa a adresa USB potrebuje názov portu. PIN v kóde, ktorý nie je šesťmiestne číslo od 100000 do 999999 (teda bez úvodnej nuly), sa ignoruje a párovanie si ho vyžiada ako obvykle.
 
-To make a connect code for the node you are connected to, tap **Print label** on the connection card. It prints a connect label on a Niimbot D110 or B1 label printer, the same way a [contact prints as a name tag](nodes#printing-a-name-tag), with the node's names beside the code under a SCAN TO CONNECT band on every label length. The bottom line says how scanning connects (Bluetooth, Wi-Fi or Ethernet, with "PIN" when the code carries one) and adds the node ID where it fits; a B1's card has the node ID on a line of its own. The button appears on an Android phone with Bluetooth, for a node connected over Bluetooth or the network; a USB connection has no code to share.
+Ak chcete vytvoriť pripojovací kód pre uzol, ku ktorému ste pripojení, ťuknite na **Vytlačiť štítok** na karte pripojenia. Vytlačí pripojovací štítok na tlačiarni štítkov Niimbot D110 alebo B1, rovnako ako [kontakt sa tlačí ako menovka](nodes#printing-a-name-tag), s menami uzla vedľa kódu pod pásom SCAN TO CONNECT na každej dĺžke štítku. Spodný riadok hovorí, ako sa pripojí skenovanie (Bluetooth, Wi-Fi alebo Ethernet, s „PIN“, ak kód obsahuje PIN) a pridá ID uzla, kde sa zmestí; na karte B1 je ID uzla na vlastnom riadku. Tlačidlo sa zobrazí na telefóne s Androidom s Bluetooth, pri uzle pripojenom cez Bluetooth alebo sieť; pri pripojení cez USB nie je žiadny kód na zdieľanie.
 
-> 🔒 **Security:** When the node is connected over Bluetooth and pairs with a fixed PIN from 100000 to 999999, the code carries that PIN, and anyone who scans the label can pair with the node. Turn off **Include the pairing PIN** in the print sheet to print the address alone. The PIN is never printed as text, and the app never sets or changes it. A node connected over the network, or one that pairs with a random PIN or none, gets a code with no PIN.
+> 🔒 **Bezpečnosť:** Ak je uzol pripojený cez Bluetooth a páruje sa pevným PIN od 100000 do 999999, kód obsahuje tento PIN a ktokoľvek, kto štítok naskenuje, sa môže s uzlom spárovať. Vypnite **Zahrnúť PIN na párovanie** v náhľade tlače, ak chcete vytlačiť iba adresu. PIN sa nikdy netlačí ako text a aplikácia ho nikdy nenastaví ani nezmení. Uzol pripojený cez sieť, alebo uzol, ktorý sa páruje náhodným PIN alebo bez PIN, dostane kód bez PIN.
 
-To change the pairing method, or to turn Bluetooth on for a node that ships with it off, open **Settings → Device configuration → Bluetooth**. See [Settings — Radio & User](settings-radio-user). For more information, see [Bluetooth configuration](https://meshtastic.org/docs/configuration/radio/bluetooth) on meshtastic.org.
+Ak chcete zmeniť spôsob párovania alebo zapnúť Bluetooth pre uzol, ktorý ho má vypnutý, otvorte **Nastavenia → Konfigurácia zariadenia → Bluetooth**. Pozri [Nastavenia — Rádio a používateľ](settings-radio-user). Viac informácií nájdete v [Konfigurácia Bluetooth](https://meshtastic.org/docs/configuration/radio/bluetooth) na meshtastic.org.
 
-Use the transport selector — a segmented button row below the connection card — to switch between the Bluetooth, Network, and USB transports (one is active at a time):
+Použite prepínač prenosu — riadok segmentových tlačidiel pod kartou pripojenia — na prepínanie medzi prenosmi Bluetooth, Sieť a USB (aktívny je vždy jeden):
 
-![Connections screen with the transport selector showing Bluetooth, Network, and USB](../../assets/screenshots/connections_transport_filters.png)
+![Obrazovka Pripojenia s prepínačom prenosu zobrazujúcim Bluetooth, Sieť a USB](../../assets/screenshots/connections_transport_filters.png)
 
-On hardware with no Bluetooth LE the selector leaves out **Bluetooth**, and on hardware with no USB host it leaves out **USB**. With **Network** as the only transport left, the selector is hidden.
+Na hardvéri bez Bluetooth LE prepínač vynecháva **Bluetooth** a na hardvéri bez USB hostiteľa vynecháva **USB**. Ak zostane ako jediný prenos **Sieť**, prepínač sa skryje.
 
-> 💡 **Tip:** If your node doesn't appear, check that it isn't already connected to another phone, or out of range.
+> 💡 **Tip:** Ak sa váš uzol nezobrazuje, skontrolujte, či nie je už pripojený k inému telefónu alebo mimo dosahu.
 
-The screen names anything on the app's side that is blocking a scan, with the fix attached:
+Obrazovka pomenuje všetko na strane aplikácie, čo bráni vyhľadávaniu, a pripojí k tomu riešenie:
 
-| What you see                                                | What it means                                                                                                                                                              |
-| ----------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| A card asking for **Nearby devices**                        | The permission has not been granted. **Grant permission** requests it; once Android stops prompting, the button becomes **Open settings**. |
-| **Bluetooth is off**                                        | The adapter is disabled — the card opens Bluetooth settings.                                                                                               |
-| **Bluetooth scanning also needs location services**         | Android 11 and older only: the permission is held but the system location toggle is off.                                                   |
-| No card, and **No Bluetooth devices seen** under the header | Nothing on this side is blocking the scan. The node is out of range, off, or already connected elsewhere.                                  |
+| Čo vidíte | Čo to znamená |
+|---|---|
+| Karta s výzvou **Zariadenia v okolí** | Povolenie nebolo udelené. **Udeliť povolenie** ho vyžiada; keď Android prestane výzvu zobrazovať, tlačidlo sa zmení na **Otvoriť nastavenia**. |
+| **Bluetooth je vypnuté** | Adaptér je vypnutý — karta otvorí nastavenia Bluetooth. |
+| **Vyhľadávanie Bluetooth tiež potrebuje služby polohy** | Iba Android 11 a staršie: povolenie je udelené, ale systémový prepínač polohy je vypnutý. |
+| Žiadna karta a pod nadpisom **Nenašli sa žiadne zariadenia Bluetooth** | Na tejto strane nič nebráni vyhľadávaniu. Uzol je mimo dosahu, vypnutý alebo je už pripojený inde. |
 
-The explanation lives in that card, not in the scan control: tapping **Scan for Bluetooth devices** after you have declined once asks Android again directly.
+Vysvetlenie je na tejto karte, nie v ovládacom prvku vyhľadávania: ťuknutie na **Vyhľadať zariadenia Bluetooth** po tom, čo ste jednu výzvu odmietli, pýta Android znova priamo.
 
-### Connection Status
+### Stav pripojenia
 
-The **Connect** tab icon in the navigation bar shows the connection state by color:
+Ikona záložky **Pripojiť** na navigačnej lište ukazuje stav pripojenia farbou:
 
-| Icon | State               | Popis                                                                                                                                 |
-| ---- | ------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| 🟢   | Pripojený           | Active link to the node. The badge shows the transport in use: Bluetooth, Wi-Fi, or USB               |
-| 🟠   | Prebieha pripájanie | Connecting, loading the node's config and node list, or reconnecting after a drop with a countdown to the next attempt                |
-| 🔴   | Odpojené            | No active connection, or the app stopped trying after a failure. Tap **Connect** to try again                         |
-| 🟡   | Vysielač uspaný     | A power-saving node dropped its Bluetooth link to sleep. The app is waiting for it to wake and reconnect, not failing |
+| Ikona | Stav | Popis |
+|------|-------|-------|
+| 🟢 | Pripojené | Aktívne spojenie s uzlom. Odznak ukazuje použitý prenos: Bluetooth, Wi-Fi alebo USB |
+| 🟠 | Pripája sa | Pripája sa, načítava konfiguráciu uzla a zoznam uzlov, alebo sa znovu pripája po výpadku s odpočtom do ďalšieho pokusu |
+| 🔴 | Odpojené | Žiadne aktívne spojenie, alebo aplikácia po chybe prestala pokúšať. Ťuknite na **Pripojiť** a skúste znova |
+| 🟡 | Zariadenie spí | Uzol úspornému režimu prerušil spojenie Bluetooth, aby spal. Aplikácia čaká, kým sa prebudí a znovu pripojí, nie je to chyba |
 
-These are the four states the app models. "Device sleeping" is normal on power-saving configurations and needs no action.
+Toto sú štyri stavy, ktoré aplikácia rozlišuje. „Zariadenie spí“ je bežné pri úsporných konfiguráciách a nevyžaduje žiadny zásah.
 
-When connecting, a status indicator shows the current connection state — tap **Stop Connecting** to abandon the attempt:
+Pri pripájaní ukazuje indikátor stavu aktuálny stav spojenia — ťuknutím na **Zastaviť pripájanie** pokus zrušíte:
 
-![Connecting status](../../assets/screenshots/connections_connecting.png)
+![Stav pripájania](../../assets/screenshots/connections_connecting.png)
 
-The status line names the step in progress: connecting to the radio, then loading its config and its node list. A step that lasts under half a second is skipped rather than flashed. After a drop it counts down to the next attempt. When an attempt fails, a line under it says why:
+Stavový riadok pomenuje krok, ktorý prebieha: pripojenie k rádiu, potom načítanie jeho konfigurácie a zoznamu uzlov. Krok, ktorý trvá menej než pol sekundy, sa preskočí a neblikne. Po výpadku odpočítava do ďalšieho pokusu. Keď pokus zlyhá, riadok pod ním vysvetlí prečo:
 
-| Správa                               | What to do                                                                                                                                                             |
-| ------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Radio not found                      | Turn the node on and move closer.                                                                                                                      |
-| Could not connect                    | Disconnect the node from any other app or device. Otherwise move closer, or forget the node in your Bluetooth settings and pair again. |
-| The radio needs pairing              | Pair when the system asks, with the PIN on the node's screen, or its fixed PIN if one is set.                                                          |
-| The radio turned the connection down | Usually a missing pairing: try again and enter the PIN when asked.                                                                     |
-| Pairing failed                       | Check the PIN and pair again.                                                                                                                          |
-| The connection dropped               | Move closer. The app keeps retrying.                                                                                                   |
-| Bluetooth is off                     | Turn it on. On Android 11 and older the message also names location services, which scanning needs there.                              |
+| Hlásenie | Čo robiť |
+|---|---|
+| Rádio sa nenašlo | Zapnite uzol a priblížte sa. |
+| Nepodarilo sa pripojiť | Odpojte uzol od inej aplikácie alebo zariadenia. Inak sa priblížte, alebo zabudnite uzol v nastaveniach Bluetooth a spárujte ho znova. |
+| Rádio vyžaduje párovanie | Spárujte, keď to systém vyžiada, s PIN na displeji uzla, alebo s jeho pevným PIN, ak je nastavený. |
+| Rádio ukončilo spojenie | Zvyčajne chýba párovanie: skúste znova a keď sa vyžiada, zadajte PIN. |
+| Párovanie zlyhalo | Skontrolujte PIN a spárujte znova. |
+| Spojenie sa prerušilo | Priblížte sa. Aplikácia pokusy opakuje. |
+| Bluetooth je vypnuté | Zapnite ho. Na Androide 11 a staršom hlásenie tiež uvádza služby polohy, ktoré tam vyhľadávanie potrebuje. |
 
-The platform's own error text goes to the app log, not the card.
+Platformová chybová správa ide do protokolu aplikácie, nie na kartu.
 
-Once connected, the connection card shows the node's name and firmware version, its signal strength over Bluetooth, and its LoRa modem preset and region, for example "Long Range - Fast · United States". A node on custom modem settings shows **Custom** in place of the preset. Tap the preset row to open the LoRa screen.
+Po pripojení karta pripojenia ukazuje názov uzla a verziu firmvéru, jeho silu signálu cez Bluetooth a jeho predvoľbu modemu LoRa a región, napríklad „Long Range - Fast · United States“. Uzol s vlastnými nastaveniami modemu zobrazí namiesto predvoľby **Vlastné**. Ťuknutím na riadok predvoľby otvoríte obrazovku LoRa.
 
-With no node chosen yet, the connection card reads **No device selected**. A pane with nothing to list says so under its header, with a hint:
+Ak ešte nie je vybraný žiadny uzol, karta pripojenia hovorí **Nie je vybrané žiadne zariadenie**. Panel bez položiek pod svojim nadpisom to povie, s nápovedou:
 
-| Pane      | What it shows                                                                                                                                                                                                                                                                |
-| --------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Bluetooth | **No Bluetooth devices seen**, and "Ensure you're within range of the device." Start a scan from the header.                                                                                                                                 |
-| Sieť      | **No network devices seen**, and "Ensure you're connected to the same network as the device." Shown only while nothing has been discovered and **Recent Network Devices** is empty. **Add device manually…** stays below it. |
-| USB       | **No USB devices detected**, and "Connect a device with a USB data cable to use serial." In a browser, **No serial devices added**, pointing at **Add serial device…**.                                                                      |
+| Panel | Čo zobrazuje |
+|---|---|
+| Bluetooth | **Nenašli sa žiadne zariadenia Bluetooth** a „Uistite sa, že ste v dosahu zariadenia.“ Vyhľadávanie spustíte z hlavičky. |
+| Sieť | **Nenašli sa žiadne sieťové zariadenia** a „Uistite sa, že ste pripojení k rovnakej sieti ako zariadenie.“ Zobrazí sa, iba kým nič nebolo nájdené a **Nedávne sieťové zariadenia** sú prázdne. **Pridať zariadenie ručne…** zostáva pod ním. |
+| USB | **Nenašli sa žiadne zariadenia USB** a „Na použitie sériovej linky pripojte zariadenie káblom USB s dátami.“ V prehliadači **Nie sú pridané žiadne sériové zariadenia**, s odkazom na **Pridať sériové zariadenie…**. |
 
-### Troubleshooting Bluetooth
+### Riešenie problémov s Bluetooth
 
-- **Node not found:** Turn Bluetooth off and back on. On Android 11 and older, also check that system location services are switched on. Those releases do not return scan results without them.
-- **Bluetooth scan couldn't start:** Try again, and toggle Bluetooth off and on if it repeats.
-- **Connection drops:** Move closer to the node; check for interference.
-- **Pairing failed, or pairing did not complete:** Check that the **Nearby devices** permission is granted, then pair again.
-- **Pairing rejected:** Forget the device in Android Bluetooth settings and retry.
-- **Could not establish a stable connection after repeated attempts:** The app stopped retrying after three failed handshakes. A node that keeps failing here is usually crashing on reconnect. Power-cycle the node, then tap it again on the **Connect** tab to start a fresh attempt.
+- **Uzol sa nenašiel:** Vypnite a znova zapnite Bluetooth. Na Androide 11 a staršom skontrolujte aj zapnuté služby polohy systému. Tieto verzie bez nich nevracajú výsledky vyhľadávania.
+- **Vyhľadávanie Bluetooth sa nespustilo:** Skúste znova a ak sa to opakuje, vypnite a zapnite Bluetooth.
+- **Spojenie sa preruší:** Priblížte sa k uzlu; skontrolujte rušenie.
+- **Párovanie zlyhalo alebo sa nedokončilo:** Skontrolujte, či je udelené povolenie **Zariadenia v okolí**, a spárujte znova.
+- **Párovanie bolo odmietnuté:** Zabudnite zariadenie v nastaveniach Bluetooth Androidu a skúste znova.
+- **Nepodarilo sa vytvoriť stabilné spojenie ani po opakovaných pokusoch:** Aplikácia prestala opakovať po troch neúspešných handshakoch. Uzol, ktorý tu opakovane zlyháva, zvyčajne padá pri opätovnom pripojení. Vypnite a znova zapnite napájanie uzla a potom ho na záložke **Pripojiť** znova ťuknite, aby sa spustil nový pokus.
 
-## USB Serial
+## USB sériová linka
 
-USB connections provide a wired alternative, useful for desktop or when Bluetooth is unavailable.
+Pripojenia cez USB sú káblovou alternatívou, užitočnou pre počítač alebo keď Bluetooth nie je k dispozícii.
 
-### Setup
+### Nastavenie
 
-1. Connect your node to your phone with a USB data cable. Charge-only cables carry no data lines, and a node on one never appears in the list.
-2. The app prompts for USB permission. Tap **Allow**.
-3. The connection is established automatically.
+1. Pripojte uzol k telefónu káblom USB s dátami. Nabíjacie káble nemajú dátové vodiče a uzol na takom kábli sa v zozname nikdy neobjaví.
+2. Aplikácia si vyžiada povolenie USB. Ťuknite na **Povoliť**.
+3. Spojenie sa vytvorí automaticky.
 
-> ℹ️ **Note:** USB connections require OTG support on Android devices.
+> ℹ️ **Poznámka:** Pripojenia USB vyžadujú podporu OTG na zariadeniach s Androidom.
 
-### Troubleshooting USB
+### Riešenie problémov s USB
 
-- **USB permission denied:** Unplug the node and plug it back in. Android asks again on reconnect.
-- **No node in the list:** Check that the cable carries data rather than only power, and that the phone supports OTG.
+- **Povolenie USB zamietnuté:** Odpojte uzol a znova ho zapojte. Android sa pri opätovnom pripojení opýta znova.
+- **Uzol nie je v zozname:** Skontrolujte, či kábel prenáša dáta a nie iba napájanie, a či telefón podporuje OTG.
 
-## TCP/IP (Network)
+## TCP/IP (sieť)
 
-Some MT_SW nodes support Wi-Fi/Ethernet connectivity, allowing TCP-based connections over your local network. Get the node onto your network first. Connect to it over Bluetooth or USB, open **Settings → Device configuration → Network**, and under **Wi-Fi Options** turn on **WiFi Enabled** and enter the **SSID** and **Password**. The Network screen appears only for nodes whose hardware supports Wi-Fi or Ethernet. Once the node has an address, come back and connect to it over the network.
+Niektoré uzly mesh podporujú pripojenie cez Wi-Fi/Ethernet, čo umožňuje spojenia cez TCP vo vašej lokálnej sieti. Najprv dostaňte uzol do svojej siete. Pripojte sa k nemu cez Bluetooth alebo USB, otvorte **Nastavenia → Konfigurácia zariadenia → Sieť** a v časti **Možnosti Wi-Fi** zapnite **Wi-Fi povolené** a zadajte **SSID** a **Heslo**. Obrazovka Sieť sa zobrazí iba pri uzloch, ktorých hardvér podporuje Wi-Fi alebo Ethernet. Keď má uzol adresu, vráťte sa a pripojte sa k nemu cez sieť.
 
-### Connecting over the Network
+### Pripojenie cez sieť
 
-1. Make sure the node is on the same local network as your phone or desktop.
-2. On the **Connect** tab, select **Network** in the transport selector.
-3. Choose the node one of two ways:
-   - **Scan for network devices**: toggle this on to auto-discover nodes that advertise themselves on the local network (mDNS / `_meshtastic._tcp`). Discovered devices appear in the list; tap one to connect.
-   - **Add device manually…**: enter the node's IP address (or hostname) and port (default: `4403`), or a `ws://` or `wss://` URL to reach it over WebSocket (below).
-4. Previously used network addresses are remembered under **Recent Network Devices** for reconnection (touch & hold to remove one).
+1. Uistite sa, že uzol je v rovnakej lokálnej sieti ako váš telefón alebo počítač.
+2. Na záložke **Pripojiť** vyberte v prepínači prenosu **Sieť**.
+3. Uzol vyberte jedným z dvoch spôsobov:
+   - **Vyhľadať sieťové zariadenia**: zapnite to, aby sa automaticky našli uzly, ktoré sa ohlasujú v lokálnej sieti (mDNS / `_meshtastic._tcp`). Nájdené zariadenia sa zobrazia v zozname; ťuknutím na jedno sa pripojíte.
+   - **Pridať zariadenie ručne…**: zadajte IP adresu uzla (alebo názov hostiteľa) a port (predvolený: `4403`), alebo URL `ws://` či `wss://` na pripojenie cez WebSocket (nižšie).
+4. Naposledy použité sieťové adresy sa pamätajú pod **Nedávne sieťové zariadenia** na opätovné pripojenie (podržte prst na položke, ak ju chcete odstrániť).
 
 ### WebSocket
 
-A node whose firmware serves the WebSocket phone API answers at `/api/v1/ws`. Released firmware does not serve it yet. Enter its address as a URL, such as `ws://192.168.1.50` or `wss://meshtastic.local:9443`. The path defaults to `/api/v1/ws`, and the port goes in the URL, so the port field is not used. Nodes use a self-signed certificate that the app doesn't trust, so on Android and desktop connect with `ws://`.
+Uzol, ktorého firmvér poskytuje WebSocket API pre telefón, odpovedá na `/api/v1/ws`. Vydaný firmvér ho zatiaľ neposkytuje. Zadajte jeho adresu ako URL, napríklad `ws://192.168.1.50` alebo `wss://meshtastic.local:9443`. Cesta predvolene je `/api/v1/ws` a port sa zadáva v URL, takže políčko portu sa nepoužíva. Uzly používajú self-signed certifikát, ktorému aplikácia nedôveruje, preto na Androide a počítači pripájajte cez `ws://`.
 
-If the node has nothing at `/api/v1/ws`, the app says its firmware doesn't support WebSocket connections yet and to update the firmware or connect over TCP. If it refuses the connection for another reason, or the address has a different path, the app says to check that the path is `/api/v1/ws` and that the node's firmware has the WebSocket API. The app refuses a WebSocket address on port `4403`, the node's TCP API, and one whose scheme doesn't fit the port: `ws://` on `443` or `9443`, the ports firmware serves TLS on. Addresses that differ only in the letter case of the scheme or host, or in a default port (`80` for `ws://`, `443` for `wss://`) are the same device.
+Ak uzol na `/api/v1/ws` nemá nič, aplikácia oznámi, že jeho firmvér zatiaľ nepodporuje pripojenia WebSocket, a odporučí aktualizovať firmvér alebo sa pripojiť cez TCP. Ak odmietne spojenie z iného dôvodu, alebo adresa má inú cestu, aplikácia odporučí skontrolovať, či je cesta `/api/v1/ws` a či firmvér uzla má WebSocket API. Aplikácia odmietne WebSocket adresu na porte `4403`, čo je TCP API uzla, a adresu, ktorej schéma nezodpovedá portu: `ws://` na `443` alebo `9443`, na portoch, kde firmvér obsluhuje TLS. Adresy, ktoré sa líšia iba veľkosťou písmen v schéme alebo hostiteľovi, alebo predvoleným portom (`80` pre `ws://`, `443` pre `wss://`), sú to isté zariadenie.
 
-Network discovery uses mDNS, which only works when both your phone and the node are on the same subnet. If the phone is not on Wi-Fi at all, the app warns that a network scan may find nothing. On Android 17 and newer, the app needs the **Local network permission** to reach a node on your own Wi-Fi at all, not only to discover it, so typing the address by hand does not work around a denied permission. Grant it from the card on the Network pane, or from the **Permissions** section of **Settings**. A node on a public address, or one reached over a VPN, needs no permission.
+Vyhľadávanie v sieti používa mDNS, ktoré funguje iba vtedy, keď sú telefón aj uzol v tej istej podsieti. Ak telefón nie je vôbec na Wi-Fi, aplikácia upozorní, že sieťové vyhľadávanie nemusí nič nájsť. Na Androide 17 a novších aplikácia potrebuje **povolenie Lokálna sieť**, aby sa vôbec dostala k uzlu vo vašej Wi-Fi, nielen aby ho našla, takže zadanie adresy ručne neobíde odmietnuté povolenie. Udeľte ho z karty na paneli Sieť alebo v časti **Povolenia** v **Nastaveniach**. Uzol s verejnou adresou alebo dosiahnutý cez VPN povolenie nepotrebuje.
 
-### When to Use TCP
+### Kedy použiť TCP
 
-- Node is on the same local network
-- Testing with a simulated node
-- Environments where Bluetooth has interference issues
+- Uzol je v rovnakej lokálnej sieti
+- Testovanie so simulovaným uzlom
+- Prostredie, kde má Bluetooth problémy s rušením
 
-### Wi-Fi Provisioning for mPWRD-OS
+### Nastavenie Wi-Fi pre mPWRD-OS
 
-**Settings → Wi-Fi Provisioning for mPWRD-OS** is a separate, narrower tool. It sends Wi-Fi credentials over Bluetooth to **mPWRD-OS** devices only, using their own protocol. It does not configure Wi-Fi on an ordinary MT_SW node. It is available on Android, desktop and web.
+**Nastavenia → Nastavenie Wi-Fi pre mPWRD-OS** je samostatný, užší nástroj. Posiela údaje o Wi-Fi cez Bluetooth iba zariadeniam **mPWRD-OS**, vlastným protokolom. Nekonfiguruje Wi-Fi na bežnom mesh uzle. Je dostupný na Androide, počítači a webe.
 
-1. Open the screen and wait while the app searches over Bluetooth, then tap your device in the list. Each row shows the device's name and signal strength, and its Bluetooth address where the platform reports one (Android, and desktop on Linux). On macOS, iOS and in the browser the platform hides the address, so choose by name. Tap **Scan again** if the device is not listed. In a browser, **Choose device** opens the browser's own list.
-2. A link that names a device by address shows that address and **Connect** and **Cancel** buttons first. Compare the address with the one on the device, then tap **Connect**. Where the platform does not report addresses, the link can't be used: the screen says so and you choose the device yourself.
-3. Tap **Scan for networks**, then pick a network from **Available networks**, or turn on **Hidden network** and type the name into **Network name (SSID)**.
-4. Enter the **Password** and tap **Apply**.
-When the device joins the network, the screen shows **Device Connected** with its **IP Address** (**IP unavailable** when it didn't report one), and a **Complete Device Setup** card with the default sign-in and an **Open SSH Client** button. Sign in over SSH to change the default username and password.
+1. Otvorte obrazovku a počkajte, kým aplikácia hľadá cez Bluetooth, potom ťuknite na svoje zariadenie v zozname. Každý riadok ukazuje názov zariadenia, silu signálu a jeho adresu Bluetooth, ak ju platforma hlási (Android a počítač s Linuxom). Na macOS, iOS a v prehliadači platforma adresu skrýva, preto vyberte podľa názvu. Ak zariadenie v zozname nie je, ťuknite na **Vyhľadať znova**. V prehliadači **Vybrať zariadenie** otvorí vlastný zoznam prehliadača.
+2. Odkaz, ktorý zariadenie označuje adresou, najprv zobrazí túto adresu a tlačidlá **Pripojiť** a **Zrušiť**. Porovnajte adresu s adresou na zariadení a potom ťuknite na **Pripojiť**. Ak platforma adresy nehlási, odkaz sa nedá použiť: obrazovka to povie a zariadenie vyberiete sami.
+3. Ťuknite na **Vyhľadať siete**, potom vyberte sieť zo zoznamu **Dostupné siete**, alebo zapnite **Skrytá sieť** a zadajte názov do **Názov siete (SSID)**.
+4. Zadajte **Heslo** a ťuknite na **Použiť**.
+Keď sa zariadenie pripojí k sieti, obrazovka zobrazí **Zariadenie pripojené** s jeho **IP adresou** (**IP nedostupná**, ak ju nenahlásilo) a kartu **Dokončiť nastavenie zariadenia** s predvoleným prihlásením a tlačidlom **Otvoriť SSH klienta**. Prihláste sa cez SSH, aby ste zmenili predvolené používateľské meno a heslo.
 
-If the scan reports **No networks found** or fails outright, move the phone closer to the device and scan again. If **Failed to apply Wi-Fi configuration** comes back, check the password and try again.
+Ak sken hlási **Nenašli sa žiadne siete** alebo úplne zlyhá, priblížte telefón k zariadeniu a skenujte znova. Ak sa zobrazí **Nepodarilo sa použiť konfiguráciu Wi-Fi**, skontrolujte heslo a skúste znova.
 
-## After Your First Connection
+## Po prvom pripojení
 
-Being connected is not the same as being able to transmit.
+Byť pripojený nie je to isté ako byť schopný vysielať.
 
-A node leaves the factory with no LoRa region set, and it does not transmit until you set one. The first time you connect such a node, the app opens a guided setup, and the **Connect** tab shows a **Set your region** card that reopens it. The setup opens on an introduction (**Next**, or **Not now** to leave) and takes you through four choices before a summary:
+Uzol opúšťa výrobu bez nastavenej oblasti LoRa a nevysiela, kým ju nenastavíte. Pri prvom pripojení takého uzla aplikácia otvorí sprievodcu nastavením a záložka **Pripojiť** zobrazí kartu **Nastavte región**, ktorá ho znova otvorí. Nastavenie sa otvorí úvodom (**Ďalej**, alebo **Teraz nie** na odchod) a prevedie vás štyrmi voľbami pred súhrnom:
 
-1. **Region.** Search the list for the region you are in. The app suggests the one that matches your language and region settings; confirm it or pick another. **Next** stays unavailable until a region is chosen.
-2. **Preset.** The modem preset sets the range and speed of the mesh, and everyone on a mesh uses the same one. **Save** writes the region and the preset together. On firmware older than 2.8 the node restarts after saving, and the setup continues once it reconnects.
-3. **Name.** Enter the names other people see in their node lists and on their maps. On firmware that offers it, the page also has a **Status Message**. **Save** writes the names, and **Skip** moves on without saving. Licensed operators skip this page.
-4. **Nearby meshes.** On a node with the [Mesh Beacon](discovery#mesh-beacon) module, turn on **Listen for beacons** to keep invitations from nearby meshes, then tap **Join** or **Add channel** on one you have heard.
+1. **Región.** Vyhľadajte v zozname región, v ktorom sa nachádzate. Aplikácia navrhne ten, ktorý zodpovedá nastaveniam jazyka a regiónu; potvrďte ho alebo vyberte iný. **Ďalej** zostane nedostupné, kým nie je vybraný región.
+2. **Predvoľba.** Predvoľba modemu nastavuje dosah a rýchlosť mesh a všetci v mesh používajú tú istú. **Uložiť** zapíše región a predvoľbu spolu. Na firmvéri staršom ako 2.8 sa uzol po uložení reštartuje a nastavenie pokračuje, keď sa znova pripojí.
+3. **Názov.** Zadajte názvy, ktoré ostatní vidia v zoznamoch uzlov a na mapách. Na firmvéri, ktorý to ponúka, stránka má aj **Stavovú správu**. **Uložiť** zapíše názvy a **Preskočiť** pokračuje bez uloženia. Licencovaní operátori túto stránku preskočia.
+4. **Blízke mesh siete.** Na uzle s modulom [Mesh Beacon](discovery#mesh-beacon) zapnite **Počúvať majáky**, aby ste dostávali pozvánky z blízkych mesh sietí, potom ťuknite na **Pripojiť** alebo **Pridať kanál** pri tej, ktorú ste počuli.
 
-The setup writes only to the node you are connected to, and only while that connection holds. If you close the setup, the app doesn't open it for that node again on its own. Once the region is set, the card reads **Edit radio settings**. The **Settings** screen has a row for your own node that reads **Set up radio** until the region is set and **Edit radio settings** after.
+Nastavenie zapisuje iba do uzla, ku ktorému ste pripojení, a iba kým toto spojenie trvá. Ak nastavenie zatvoríte, aplikácia ho pre tento uzol sama znova neotvorí. Keď je región nastavený, karta sa už nezobrazuje. Obrazovka **Nastavenia** má riadok pre váš vlastný uzol, ktorý hovorí **Nastaviť rádio**, kým nie je región nastavený, a **Upraviť nastavenia rádia** potom.
 
-Once the region is set, the tab also warns you if the node is receive-only: a **Transmit is disabled** card, reading "This device can receive but will not send anything over LoRa." Tap it to open the LoRa screen and turn **Transmit Enabled** back on. An unset region already stops the node transmitting, so the app names that first and holds the transmit card back until you have set a region.
+Keď je región nastavený, záložka tiež upozorní, ak je uzol iba na príjem: karta **Vysielanie je vypnuté** s textom „Toto zariadenie môže prijímať, ale nič nevysiela cez LoRa.“ Ťuknutím ju otvoríte obrazovku LoRa a znova zapnete **Vysielanie povolené**. Nenastavený región uzol už aj tak zastaví, preto aplikácia najprv pomenuje to a kartu vysielania zadrží, kým nenastavíte región.
 
-These cards appear only for the node you are connected to when it is not in managed mode and its settings are writable.
+Tieto karty sa zobrazia iba pre uzol, ku ktorému ste pripojení, keď nie je v spravovanom režime a jeho nastavenia sa dajú zapisovať.
 
-For more information, see [Settings — Radio & User](settings-radio-user#lora-config).
+Viac informácií nájdete v [Nastavenia — Rádio a používateľ](settings-radio-user#lora-config).
 
-### Transparent mode
+### Transparentný režim
 
-A node in transparent mode is the radio for another program, such as meshtasticd. It passes raw LoRa frames to that program and does nothing else, so messaging, positions, node updates and remote admin do not work from the app.
+Uzol v transparentnom režime je rádio pre iný program, napríklad meshtasticd. Preposiela surové rámce LoRa tomuto programu a nerobí nič iné, takže správy, polohy, aktualizácie uzlov a vzdialená správa z aplikácie nefungujú.
 
-When you connect to a node that has transparent mode on, the app shows a notice with two choices:
+Keď sa pripojíte k uzlu, na ktorom je transparentný režim zapnutý, aplikácia zobrazí upozornenie s dvoma možnosťami:
 
-- **Turn off** clears transparent mode and leaves every other LoRa setting as it was. This stops any host that is using the node as its radio. The app reports success once the node confirms the setting is off. If the node still reports it on, or does not answer, the notice says so and offers **Retry**.
-- **Leave on** closes the notice. A **Transparent mode is on** card stays on the **Connections** tab for the rest of the connection; tap it to open the notice again. The notice also returns the next time you connect to the node.
+- **Vypnúť** vypne transparentný režim a ostatné nastavenia LoRa nechá, ako boli. Tým sa zastaví každý hostiteľ, ktorý uzol používa ako rádio. Aplikácia oznámi úspech, keď uzol potvrdí, že nastavenie je vypnuté. Ak uzol stále hlási zapnuté, alebo neodpovedá, upozornenie to povie a ponúkne **Skúsiť znova**.
+- **Nechať zapnuté** zavrie upozornenie. Karta **Transparentný režim je zapnutý** zostane na záložke **Pripojenia** po zvyšok spojenia; ťuknutím ju otvoríte znova. Upozornenie sa tiež zobrazí pri ďalšom pripojení k uzlu.
 
-While transparent mode is on, the message composer is replaced by a line saying that sending is off, and a resend or a reaction is refused with the same reason. A reply typed into a message notification is refused too, and a notification says why.
+Kým je transparentný režim zapnutý, editor správ je nahradený riadkom, ktorý hovorí, že odosielanie je vypnuté, a opätovné odoslanie alebo reakcia sa odmietnu s rovnakým dôvodom. Odpoveď napísaná do upozornenia na správu sa tiež odmietne a upozornenie povie prečo.
 
-You can also change the setting on **Settings → LoRa**, on the **Advanced** card, for the node you are connected to. Turning it off there is confirmed the same way: the notice reads the setting back and reports the result. Turning it on is confirmed too: the save finishes once the node reports transparent mode on. Firmware that does not support transparent mode ignores the setting, and the save then says so.
+Nastavenie môžete zmeniť aj v **Nastavenia → LoRa**, v karte **Rozšírené**, pre uzol, ku ktorému ste pripojení. Vypnutie tam sa potvrdí rovnako: upozornenie nastavenie znova načíta a oznámi výsledok. Zapnutie sa tiež potvrdí: uloženie sa dokončí, keď uzol nahlási transparentný režim zapnutý. Firmvér, ktorý transparentný režim nepodporuje, nastavenie ignoruje a uloženie to potom oznámi.
 
-## Live Update
+## Adaptívne upozornenia
 
-On Android 16 and newer, the **Connect** tab has a **Live Update** row while you are connected. It puts one thing you choose in the status bar and in the MT_SW notification in the notification shade; nothing changes inside the app:
+Na Androide 16 a novších má **Nastavenia** riadok **Adaptívne upozornenia** tesne nad informačnou časťou (vedľa správy upozornení aplikácie). Dáva jednu vec, ktorú zvolíte, do stavového riadku a do upozornenia služby:
 
-- **Mesh status:** the connection, how many nodes are online, your unread messages and your node's battery. The status bar shows the nodes online, such as `5/12`.
-- **Track a node:** one node's battery, signal, when it was last heard, its hops and its distance from your node. The status bar shows its battery, or how long ago it was heard when it reports no battery. Pick the node from a list with favorites first, then the most recently heard, or search it by name.
+- **Stav mesh:** všetko o vašom uzle — pripojenie, koľko uzlov je online, neprečítané správy, batéria, čas od štartu, zaťaženie kanála a vysielací čas, prevádzka (odoslané, prijaté, chybné, duplicitné, preposlané), úroveň šumu a zaťaženie hardvéru: procesor (CPU), RAM, flash, PSRAM a sila signálu Wi-Fi (čokoľvek uzol hlási). Stavový riadok ukazuje uzly online, napríklad `5/12`.
+- **Sledovať uzol:** batéria vybraného uzla, signál, rola, zaťaženie kanála a vysielací čas, prevádzka a zaťaženie procesora a pamäte (čo uzol naposledy odoslal), kedy bol naposledy počutý, jeho skoky a vzdialenosť od vášho uzla. Stavový riadok ukazuje jeho batériu, alebo ako dávno bol počutý, ak batériu nehlási. Uzol vyberte zo zoznamu, najprv obľúbené, potom naposledy počuté, alebo ho vyhľadajte podľa názvu.
 
-Tap the row to start one or switch to the other. Only one runs at a time, and it is off until you start it. On a node's details, **Track in Live Update** starts tracking that node directly.
+Ťuknutím na riadok ho spustíte, prepnete na druhý, alebo zastavíte. Beží vždy iba jeden a je vypnutý, kým ho nespustíte. Na detailoch uzla **Sledovať v adaptívnych upozorneniach** spustí sledovanie priamo tohto uzla.
 
-While one runs, the row says what it shows and has a **Stop** button, and the notification itself has a **Stop Live Update** action. Either ends it and leaves the radio connected; the notification goes back to its usual connection state and mesh statistics.
+Kým beží, riadok hovorí, čo zobrazuje, a má tlačidlo **Zastaviť**; samotné upozornenie služby má akciu **Zastaviť adaptívne upozornenia**. Ktorákoľvek ukončí režim a rádio zostane pripojené; upozornenie sa vráti do obvyklého stavu pripojenia a štatistík mesh.
 
-A dropped link keeps it running and shows the connection state until the node is back. Disconnecting, switching nodes, or deleting or ignoring the tracked node stops it. If the row says Live Updates are turned off for MT_SW, Android shows it as an ordinary notification until you allow them in system settings.
+Prerušené spojenie ho nechá bežať a zobrazuje stav pripojenia, kým sa uzol nevráti. Odpojenie, prepnutie uzla, alebo vymazanie či ignorovanie sledovaného uzla ho zastaví. Ak riadok hovorí, že adaptívne upozornenia sú pre aplikáciu vypnuté, Android ho zobrazí ako bežné upozornenie, kým ich nepovolíte v systémových nastaveniach.
 
-## Reconnection Behavior
+## Správanie pri opätovnom pripojení
 
-The app reconnects to the last selected node on startup. You can switch transports from the **Connect** tab at any time.
+Aplikácia sa pri štarte znova pripojí k naposledy vybranému uzlu. Prenos môžete kedykoľvek prepnúť na záložke **Pripojiť**.
 
-A node serves one WebSocket connection at a time. When another app takes it ("Another app took this radio's WebSocket connection"), or the node closes it over a message that was too large, the app does not reconnect on its own, even when the network comes back. Connect again from the **Connect** tab to take it back.
+Uzol obsluhuje naraz jedno spojenie WebSocket. Keď si ho vezme iná aplikácia („Iná aplikácia prevzala WebSocket spojenie tohto rádia“), alebo ho uzol zatvorí kvôli správe, ktorá bola príliš veľká, aplikácia sa sama znova nepripojí, ani keď sa sieť vráti. Pripojte sa znova z karty **Pripojiť**, aby ste ho znova získali.
 
-To disconnect, tap the disconnect button on the **Connect** tab:
+Ak sa chcete odpojiť, ťuknite na tlačidlo odpojenia na záložke **Pripojiť**:
 
-![Disconnect from the node](../../assets/screenshots/connections_disconnect.png)
+![Odpojenie od uzla](../../assets/screenshots/connections_disconnect.png)
 
-## Quick Settings Tile
+## Dlaždica rýchlych nastavení
 
-On Android you can add a **MT_SW** tile to Quick Settings: pull down the notification shade, tap the edit (pencil) button, and drag the tile into place.
+Na Androide môžete pridať do Rýchlych nastavení dlaždicu **MT_SW_APP**: stiahnite panel oznámení, ťuknite na tlačidlo úprav (ceruzka) a presuňte dlaždicu na miesto.
 
-- **Connected** - the tile is on and shows your node's short name. Tap it to disconnect, the same as the disconnect button on the **Connect** tab.
-- **Connecting** - the tile is on and reads "Connecting". Tap it to cancel.
-- **Disconnected** or **Device sleeping** - the tile is off. Tap it to reconnect to the node you last selected.
-- **No device selected** - tap the tile to open the **Connect** tab and pick a node.
+- **Pripojené** - dlaždica je zapnutá a ukazuje krátky názov vášho uzla. Ťuknutím sa odpojíte, rovnako ako tlačidlom odpojenia na záložke **Pripojiť**.
+- **Pripája sa** - dlaždica je zapnutá a hovorí „Pripája sa“. Ťuknutím pokus zrušíte.
+- **Odpojené** alebo **Zariadenie spí** - dlaždica je vypnutá. Ťuknutím sa pripojíte k uzlu, ktorý ste naposledy vybrali.
+- **Nie je vybrané žiadne zariadenie** - ťuknutím na dlaždicu otvoríte záložku **Pripojiť** a vyberiete uzol.
 
-Disconnecting forgets the selected node, so after a disconnect the tile opens the **Connect** tab. If Android does not let the app reconnect in the background, the tile opens the app instead and the connection starts from there. On a locked phone the tile asks you to unlock first.
+Odpojenie zabudne vybraný uzol, takže po odpojení dlaždica otvorí záložku **Pripojiť**. Ak Android neumožní aplikácii pripojiť sa na pozadí, dlaždica namiesto toho otvorí aplikáciu a spojenie sa začne odtiaľ. Na zamknutom telefóne dlaždica najprv požiada o odomknutie.
 
-## Desktop Connections
+## Pripojenia na počítači
 
-On Desktop (Linux/macOS/Windows), the app supports:
+Na počítači (Linux/macOS/Windows) aplikácia podporuje:
+- **Bluetooth (BLE)** — cez knižnicu Kable; funguje na macOS, Linuxe a Windows
+- **Sériová linka USB** — hlavný káblový spôsob pripojenia
+- **TCP/IP** — pre uzly pripojené do siete, alebo [WebSocket](#websocket) s URL `ws://`
 
-- **Bluetooth (BLE)** — via the Kable library; works on macOS, Linux, and Windows
-- **USB Serial** — primary wired connection method
-- **TCP/IP** — for network-connected nodes, or [WebSocket](#websocket) with a `ws://` URL
+Pozri [Aplikácia pre počítač](desktop) pre podrobnosti o platforme a klávesové skratky.
 
-See [Desktop App](desktop) for platform-specific details and keyboard shortcuts.
+## Pripojenia cez web
 
-## Web Connections
+Webová aplikácia dosiahne rádio cez vlastné rozhrania Bluetooth a sériovej linky prehliadača a cez [WebSocket](#websocket) v sieti, takže ponuka závisí od prehliadača:
 
-The web app reaches a radio through the browser's own Bluetooth and serial APIs, and over [WebSocket](#websocket) on the network, so what it offers depends on the browser:
+| Prenos | Funguje v |
+|---|---|
+| Bluetooth | Chrome, Edge a Opera na Windows, macOS, ChromeOS a Androide. Chrome na Linuxe potrebuje `chrome://flags/#enable-experimental-web-platform-features`. |
+| Sériová linka USB | Chrome, Edge a Opera na počítači. |
+| Sieť | Každý prehliadač, k uzlu, ktorý poskytuje WebSocket API pre telefón. Prehliadač nemôže otvoriť spojenie TCP na porte `4403`. |
 
-| Transport  | Works in                                                                                                                                                                           |
-| ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Bluetooth  | Chrome, Edge and Opera on Windows, macOS, ChromeOS and Android. Chrome on Linux needs `chrome://flags/#enable-experimental-web-platform-features`. |
-| USB serial | Chrome, Edge and Opera on a computer.                                                                                                                              |
-| Sieť       | Every browser, to a node that serves the WebSocket phone API. A browser cannot open the TCP connection on port `4403`.                             |
+Prepínač zobrazuje iba prenosy, ktoré tento prehliadač má, a karta pomenuje, čo chýba a ktoré prehliadače to majú. Firefox a Safari nemajú ani Bluetooth, ani sériovú linku, takže ponúkajú iba **Sieť**.
 
-The selector shows only the transports this browser has, and a card names what is missing and which browsers have it. Firefox and Safari have neither Bluetooth nor serial, so they offer only **Network**.
+- **Bluetooth:** **Vyhľadať zariadenia Bluetooth** otvorí výber zariadení prehliadača. Výber uzla tam je zároveň výberom a aplikácia sa hneď pripojí. Uzol, ktorý vyžaduje párovanie, nechá systém vyžiadať jeho PIN, ten na displeji uzla alebo jeho pevný PIN.
+- **Sériová linka USB:** prehliadač zobrazí iba porty, ktoré ste tejto stránke povolili, takže pripojený uzol sa sám neobjaví. **Pridať sériové zariadenie…** otvorí výber portov prehliadača, filtrovaný na čipy a dosky sériovej linky USB, ktoré uzly mesh používajú, a pripojí sa k portu, ktorý vyberiete. **Zobraziť všetky sériové porty…** ho otvorí bez filtra. Známa doska sa zobrazí podľa názvu, napríklad RAK4631, a ostatné porty podľa čipu alebo ID USB.
+- **Sieť:** **Pridať zariadenie ručne…** prijme URL `ws://` alebo `wss://`, alebo samotný názov hostiteľa. Samotný hostiteľ na porte `443` alebo `9443`, na portoch, kde firmvér obsluhuje TLS, sa pripojí cez `wss://`, a na porte `80` cez `ws://`; na ktoromkoľvek inom porte použije `wss://`, keď bola stránka otvorená cez `https://`, a inak `ws://`. Na meshtasticd použite port `9443`: jeho obyčajný `HTTPPort` počúva iba na samotnom uzle, pokiaľ nie je nastavené `HTTPBindAll`. IPv6 adresa sa píše do hranatých zátvoriek, napríklad `[fd00::1]`. V prehliadači nie je sieťové vyhľadávanie. Adresa `wss://` najprv potrebuje certifikát uzla prijatý: otvorte v karte `https://` a adresu a port uzla, napríklad `https://192.168.1.50:9443`, a prijmite varovanie. Chrome pri prvom spojení stránky otvorenej cez `https://` s uzlom sa opýta na povolenie prístupu do lokálnej siete; niektoré prehliadače blokujú adresu `ws://` z takej stránky, preto tam použite `wss://`. Prehliadač nehlási stránke, prečo WebSocket zlyhal, takže správa aplikácie vypíše, čo skontrolovať pre adresu, ktorú skúsila.
 
-- **Bluetooth:** **Scan for Bluetooth devices** opens the browser's device chooser. Picking a node there is the selection, and the app connects at once. A node that needs pairing makes the system ask for its PIN, the one on the node's screen or its fixed PIN.
-- **USB serial:** the browser lists only the ports you have allowed this site to use, so a plugged-in node does not appear on its own. **Add serial device…** opens the browser's port chooser, filtered to the USB serial chips and boards MT_SW nodes use, and connects to the port you pick. **Show all serial ports…** opens it unfiltered. A known board shows by name, such as RAK4631, and other ports by their chip or USB ID.
-- **Network:** **Add device manually…** takes a `ws://` or `wss://` URL, or a bare host. A bare host on port `443` or `9443`, the ports firmware serves TLS on, connects with `wss://`, and on port `80` with `ws://`; on any other port it uses `wss://` when the page itself was opened over `https://` and `ws://` otherwise. On meshtasticd use port `9443`: its plain `HTTPPort` listens only on the node itself unless `HTTPBindAll` is set. An IPv6 address goes in brackets, such as `[fd00::1]`. There is no network scan in a browser. A `wss://` address needs the node's certificate accepted first: open `https://` and the node's address and port in a tab, such as `https://192.168.1.50:9443`, and accept the warning. Chrome asks to allow local network access the first time a page opened over `https://` reaches a node; some browsers block a `ws://` address from such a page, so use `wss://` there. A browser does not tell the page why a WebSocket failed, so the app's message lists what to check for the address it tried.
+## Súvisiace témy
 
-## Related Topics
-
-- [Getting Started](onboarding) — first-launch setup and permissions
-- [Settings — Radio & User](settings-radio-user) — Bluetooth, region, and network configuration
-- [Messages & Channels](messages-and-channels) — send your first message once the node is connected
-- [Nodes](nodes) — see who else is on your mesh
-- [Desktop App](desktop) — desktop-specific connection details
-- [Supported devices](https://meshtastic.org/docs/hardware/devices) — full list of compatible nodes on meshtastic.org
+- [Začíname](onboarding) — prvé spustenie a povolenia
+- [Nastavenia — Rádio a používateľ](settings-radio-user) — Bluetooth, región a konfigurácia siete
+- [Správy a kanály](messages-and-channels) — pošlite prvú správu, keď je uzol pripojený
+- [Uzly](nodes) — pozrite, kto ďalší je vo vašom mesh
+- [Aplikácia pre počítač](desktop) — podrobnosti pripojenia pre počítač
+- [Podporované zariadenia](https://meshtastic.org/docs/hardware/devices) — úplný zoznam kompatibilných uzlov na meshtastic.org

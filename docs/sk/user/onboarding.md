@@ -1,6 +1,6 @@
 ---
-title: Getting Started
-parent: User Guide
+title: Prvé kroky
+parent: Používateľská príručka
 nav_order: 1
 last_updated: 2026-12-18
 description: First-launch setup — permissions, onboarding flow, and next steps after connecting your node.
@@ -10,108 +10,105 @@ aliases:
   - intro
 ---
 
-# Getting Started
+# Prvé kroky
 
-This page covers the first-launch flow of the MT_SW Android app, what each permission is for, and how to revisit them later.
+Táto stránka popisuje prvé spustenie aplikácie MT_SW pre Android, na čo slúži každé oprávnenie a ako sa k nim neskôr vrátiť.
 
-## First Launch
+## Prvé spustenie
 
-When you open the app for the first time, the app guides you through an introductory flow that configures essential permissions and settings. Complete each step in order or skip it — nothing here is a one-time offer. Every permission can be reviewed and granted later from the **Permissions** section of **Settings** inside the app.
+Pri prvom otvorení aplikácie vás sprievodca úvodom prevedie nastavením základných oprávnení a možností. Každý krok dokončite v poradí, alebo ho preskočte — nič tu nie je ponúkané iba raz. Každé oprávnenie môžete neskôr prezrieť a udeliť v sekcii **Oprávnenia** v **Nastaveniach** aplikácie.
 
-### Welcome Screen
+### Uvítacia obrazovka
 
-The welcome screen introduces MT_SW with three feature rows:
+Uvítacia obrazovka predstavuje MT_SW tromi riadkami funkcií:
 
-|                               |                                                                                                                |
-| ----------------------------- | -------------------------------------------------------------------------------------------------------------- |
-| **Stay Connected Anywhere**   | Communicate off-the-grid with your friends and community without cell service.                 |
-| **Create Your Own Networks**  | Easily set up private mesh networks for secure and reliable communication in remote areas.     |
-| **Track and Share Locations** | Share your location in real-time and keep your group coordinated with integrated GPS features. |
+| | |
+|---|---|
+| **Zostaňte spojení kdekoľvek** | Komunikujte mimo siete s priateľmi a komunitou bez mobilného signálu. |
+| **Vytvárajte vlastné siete** | Jednoducho nastavte súkromné mesh siete pre bezpečnú a spoľahlivú komunikáciu v odľahlých oblastiach. |
+| **Sledujte a zdieľajte polohy** | Zdieľajte svoju polohu v reálnom čase a udržujte skupinu koordinovanú pomocou integrovaných funkcií GPS. |
 
-Tap **Get started** to proceed through the setup flow.
+Klepnutím na **Začať** pokračujte nastavením.
 
-![Welcome screen](../../assets/screenshots/onboarding_welcome.png)
+![Uvítacia obrazovka](../../assets/screenshots/onboarding_welcome.png)
 
-## Permissions
+## Oprávnenia
 
-The app requests several permissions during setup. Each one serves a specific purpose, and some are required for core functionality.
+Aplikácia si počas nastavenia vyžiada niekoľko oprávnení. Každé slúži konkrétnemu účelu a niektoré sú nevyhnutné pre základné funkcie.
 
-### Bluetooth Permission
+### Oprávnenie Bluetooth
 
-Bluetooth is the primary connection method between your phone and a MT_SW node. The **Bluetooth** screen shows what the permission buys you:
+Bluetooth je hlavný spôsob pripojenia medzi telefónom a mesh uzlom. Obrazovka **Bluetooth** ukazuje, čo vám oprávnenie prináša:
+- **Vyhľadávanie** — nájdenie a rozpoznanie zariadení MT_SW vo vašom okolí.
+- **Konfigurácia** — bezdrôtová správa nastavení a kanálov vášho zariadenia.
 
-- **Discovery** — find and identify MT_SW devices near you.
-- **Configuration** — wirelessly manage your device settings and channels.
+Na Androide 12 a novšom sa systém pýta raz na **Zariadenia v okolí** a jedno udelenie pokrýva vyhľadávanie aj pripájanie. Bez neho budete musieť použiť pripojenie cez USB alebo TCP. Na hardvéri bez Bluetooth LE nastavenie túto obrazovku preskočí.
 
-On Android 12 and newer, Android asks once, for **Nearby devices**, and that one grant covers both scanning and connecting. Without it, you'll need to use USB or TCP connections instead. On hardware with no Bluetooth LE, setup skips this screen.
+### Oprávnenie polohy
 
-### Location Permission
+> ℹ️ **Poznámka:** Poloha nie je pre Bluetooth na Androide 12 a novšom potrebná. **Android 11 a staršie** zobrazia jeden krok polohy na obrazovke Bluetooth namiesto dvoch — tieto verzie považujú vyhľadávanie Bluetooth za funkciu polohy, preto aplikácia žiada o Polohu namiesto „Zariadenia v okolí“. Dvojité žiadanie by vás priblížilo k bodu, keď Android prestane dialóg ponúkať úplne (druhé odmietnutie na Androide 11; začiarkavacie políčko „Už sa nepýtať“ na Androide 10 a starších). Na **Androide 12 a novšom** sú tieto dva oprávnenia oddelené: „Zariadenia v okolí“ je deklarované ako `neverForLocation` a odmietnutie Polohy vás nezastaví v hľadaní alebo pripájaní uzla.
 
-> ℹ️ **Note:** Location is not required for Bluetooth on Android 12 and newer. **Android 11 and older** show one location step, on the Bluetooth screen, rather than two — those releases treat a Bluetooth scan as a location capability, so the app asks for Location instead of "Nearby devices". Asking twice would push you toward the point where Android stops offering the dialog at all (a second denial on Android 11; the "Don't ask again" checkbox on Android 10 and older). On **Android 12 and newer** the two are separate: "Nearby devices" is declared `neverForLocation`, and declining Location does not stop you finding or connecting to a node.
+MT_SW použije vašu polohu aj na:
+- Zobrazenie vašej polohy na mape mesh siete
+- Výpočet vzdialeností k ostatným uzlom
+- Zdieľanie vašich súradníc GPS s ostatnými členmi mesh siete (ak je zapnuté)
 
-MT_SW also uses your location for:
+Na Androide 12 a novšom vyberte **Presná**, aby ste svoju polohu zdieľali s mesh sieťou: približné udelenie vás na mape síce ukáže, ale zdieľanie polohy vyžaduje presnú polohu.
 
-- Showing your position on the mesh map
-- Calculating distances to other nodes
-- Sharing your GPS coordinates with other mesh members (if enabled)
+Udeľte **„Počas používania aplikácie“**. Aplikácia nežiada o polohu na pozadí — `ACCESS_BACKGROUND_LOCATION` nie je v jej manifeste — takže Android neponúkne možnosť „Vždy“ a aktualizácie polohy prebiehajú, kým je aplikácia v popredí alebo beží jej služba v popredí.
 
-On Android 12 and newer, choose **Precise** to share your position with the mesh: an approximate grant still shows you on the map, but position sharing needs precise location.
+Odmietnutie nechá zvyšok aplikácie funkčný: na Androide 12 a novšom Bluetooth nie je ovplyvnené a vypnuté sú iba zobrazenie polohy na mape a zdieľanie polohy. Na Androide 11 a staršom sa zastaví aj vyhľadávanie Bluetooth, pretože práve za týmto oprávnením ho Android skrýva — a aby vyhľadávanie niečo vrátilo, musia byť zapnuté aj systémové **Služby určovania polohy**.
 
-Grant **"While using the app"**. The app does not request background location — `ACCESS_BACKGROUND_LOCATION` is not in its manifest — so Android will not offer an "Always" option, and position updates happen while the app is in the foreground or running its foreground service.
+### Oprávnenie oznámení
 
-Declining leaves the rest of the app working: on Android 12 and newer, Bluetooth is unaffected and only the map position and position sharing are disabled. On Android 11 and older, Bluetooth scanning also stops, because that is the permission Android gates it behind — and system **Location Services** must also be switched on for a scan to return anything.
+Oznámenia vás upozornia na:
+- Prichádzajúce správy z kanálov a priame správy
+- Nové uzly, ktoré sa pripoja k mesh sieti
+- Nízku batériu na vzdialenom uzle
 
-### Notifications Permission
+Nastavenia oznámení môžete neskôr doladiť v systémových nastaveniach Androidu — aplikácia vytvára samostatný kanál oznámení pre každú kategóriu (plus niekoľko interných, napríklad pre službu na pozadí), takže ich môžete zapínať alebo stíšiť jednotlivo.
 
-Notifications alert you to:
+### Oprávnenie kritických upozornení
 
-- Incoming messages from channels and direct messages
-- New nodes joining the mesh
-- Low battery on a remote node
+Kritické upozornenia sú oznámenia s vysokou prioritou, ktoré prerušia režim Nerušiť — pre núdzové mesh upozornenia a naliehavé správy.
 
-Notification preferences can be fine-tuned later in Android system settings — the app creates a separate notification channel per category (plus a few internal ones, like the background service), so you can enable or silence them individually.
+Tento krok nie je výzva na oprávnenie počas behu. Nie je tu dialóg na udelenie alebo odmietnutie: tlačidlo otvorí stránku systémových nastavení Androidu pre kanál **Upozornenia** aplikácie, kde režim prerušenia zapnete sami. Klepnutím na **Nastaviť kritické upozornenia** otvoríte túto stránku, alebo na **Preskočiť** pokračujete ďalej — rovnakú stránku nájdete neskôr v oznámeniach Androidu pre MT_SW. Tento krok sa zobrazí, iba ak ste na predchádzajúcej obrazovke udelili oznámenia; ak ich preskočíte alebo odmietnete, nastavenie sa tu skončí.
 
-### Critical Alerts Permission
+### Kontrola oprávnení neskôr
 
-Critical alerts are high-priority notifications that break through Do Not Disturb — for emergency mesh alerts and urgent messages.
+Sekcia **Oprávnenia** v **Nastaveniach** zhŕňa stav každého oprávnenia za behu. Na Androide 12 a novšom uvádza päť: **Oprávnenie Zariadenia v okolí** (Bluetooth), **Oprávnenie polohy**, **Oznámenia aplikácie**, **Oprávnenie fotoaparátu** (skenovanie QR kódov kanálov, kontaktov a kódov pripojenia) a **Oprávnenie lokálnej siete** (hľadanie a dosahovanie uzlov vo vašej sieti Wi-Fi). Na hardvéri bez Bluetooth LE sa riadok **Oprávnenie Zariadenia v okolí** vynechá. Na Androide 11 a staršom jeden riadok **Oprávnenie polohy** pokrýva Bluetooth aj polohu, takže ich je štyri. Posledné dve sa počas nastavenia nikdy nepýtajú, iba vtedy, keď ich funkcia prvýkrát potrebuje.
 
-This step is not a runtime permission prompt. There is no grant/deny dialog: the button opens the Android system settings page for the app's **Alert notifications** channel, where you turn the breakthrough behavior on yourself. Tap **Configure Critical Alerts** to open that page, or **Skip** to move on — you can reach the same page later from Android's notification settings for MT_SW. This step appears only if you granted notifications on the previous screen — skip or decline them and setup ends there.
+Sekcia zobrazí *Všetko povolené*, keď je udelené každé oprávnenie, *Nevyžaduje vašu pozornosť*, keď niektoré ešte neboli vyžiadané, a pri odmietnutom oprávnení uvedie počet — vtedy sa sama rozbalí. Riadok môžete kedykoľvek rozbaliť alebo zbaliť klepnutím:
 
-### Reviewing permissions later
+| Stav | Čo robí klepnutie na riadok |
+|---|---|
+| **Povolené** | Otvorí systémovú stránku, kde ho môžete skontrolovať alebo odobrať |
+| **Ešte nevyžiadané** | Vyžiada ho |
+| **Odmietnuté — vyberte na povolenie** | Vysvetlí, na čo oprávnenie slúži, a potom sa opýta znova, ak súhlasíte |
+| **Zablokované — vyberte na otvorenie systémových nastavení** | Android už neukáže svoj dialóg, preto sa otvorí stránka, kde ho môžete znova zapnúť |
+| **Na tejto verzii Androidu nie je potrebné** | Nič — oprávnenie vo vašom zariadení neexistuje |
+| **Iba približne** | Zobrazí sa na riadku polohy, keď je zdieľanie polohy zapnuté a Android udelí iba približnú polohu. Zdieľanie vyžaduje presnú polohu |
 
-The **Permissions** section of **Settings** summarizes where every runtime permission stands. On Android 12 and newer it lists five: **Nearby devices permission** (Bluetooth), **Location permission**, **App Notifications**, **Camera permission** (scanning channel, contact and connect-code QR codes) and **Local network permission** (finding and reaching nodes on your Wi-Fi network). On hardware with no Bluetooth LE the **Nearby devices permission** row is left out. On Android 11 and older a single **Location permission** row covers both Bluetooth and location, so there are four. The last two are never asked for during setup, only when a feature first needs them.
+Najviac to platí pre oznámenia. Ak ich počas nastavenia odmietnete, tento riadok je cesta späť: Android prestane dialóg ukazovať, keď ho dôrazne odmietnete (druhé odmietnutie), a v tom prípade sa tento riadok prepne na **Zablokované** a pošle vás do systémových nastavení. Výzva na oznámenia existuje iba na Androide 13 a novšom — na starších verziách sú oznámenia predvolene zapnuté a spravujú sa v nastaveniach samotného Androidu.
 
-The section reads _All allowed_ when every permission is granted, _Nothing needs your attention_ when some have never been asked for, and names a count when one is denied — in which case it expands itself. Tap the row to expand or collapse it at any time:
+## Po nastavení
 
-| State                                        | What tapping the row does                                                                                                                           |
-| -------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Allowed**                                  | Opens the system page, so you can review or revoke it                                                                                               |
-| **Not asked yet**                            | Requests it                                                                                                                                         |
-| **Denied — select to allow**                 | Explains what the permission is for, then asks again if you agree                                                                                   |
-| **Blocked — select to open system settings** | Android will no longer show its dialog, so this opens the page where you can turn it back on                                                        |
-| **Not required on this version of Android**  | Nothing — the permission does not exist on your device                                                                                              |
-| **Approximate only**                         | Shown on the location row while position sharing is on and Android grants only approximate location. Sharing needs precise location |
+Po udelení oprávnení aplikácia otvorí hlavné rozhranie. Vaším prvým krokom by malo byť pripojenie k mesh uzlu — podrobné pokyny nájdete v časti [Pripojenia](connections). Uzol, ktorý ešte nemá región LoRa, pri prvom pripojení otvorí sprievodcu nastavením — pozrite [Po prvom pripojení](connections#after-your-first-connection).
 
-This matters most for notifications. If you decline them during setup, this row is the way back: Android stops showing the dialog once you have declined firmly (a second denial), at which point this row switches to **Blocked** and sends you to the system settings page instead. The notification prompt exists only on Android 13 and newer — on older versions notifications are on by default and managed from Android's own settings.
+> 💡 **Tip:** Ak ste počas nastavenia preskočili nejaké oprávnenia, otvorte v aplikácii sekciu **Oprávnenia** v **Nastaveniach**. Každé oprávnenie za behu je tam uvedené s aktuálnym stavom a cestou späť — vrátane oznámení, o ktoré sa systém sám druhýkrát nepýta.
 
-## After Setup
+Funkcie sa pýtajú aj priamo v súvislosti. Na karte **Pripojiť** karta nad zoznamom zariadení vysvetlí, na čo slúži oprávnenie Bluetooth, a ponúkne **Udeliť oprávnenie**; keď Android prestane výzvy zobrazovať, toto tlačidlo sa zmení na **Otvoriť nastavenia**.
 
-After you grant permissions, the app opens the main interface. Your first action should be connecting to a MT_SW node — see [Connections](connections) for detailed instructions. A node that has no LoRa region yet opens a guided setup the first time you connect it — see [After your first connection](connections#after-your-first-connection).
+## Na Google TV
 
-> 💡 **Tip:** If you skipped any permissions during setup, open the **Permissions** section of **Settings** in the app. Every runtime permission is listed there with its current state and a way back to it — including notifications, which the system will not prompt for a second time on its own.
+Aplikácia sa nainštaluje na Google TV a ovláda sa iba diaľkovým ovládačom. Nastavenie sa skončí po kroku Bluetooth. Zameranie sa zobrazuje ako krúžok a zoznamy uzlov a kontaktov sa otvoria na prvom riadku; **Späť** z obsahu obrazovky presunie na aktívnu záložku a druhé **Späť** vás vráti domov. Na mape **Výber** spustí posúvanie smerovými tlačidlami, ďalší **Výber** priblíži, podržanie ho oddiali a **Späť** opustí mapu. V **Kanáloch** má každý kanál vedľa seba **Posunúť nahor**, **Posunúť nadol** a **Odstrániť**.
 
-Features also ask in context. On the **Connect** tab, a card above the device list explains what the Bluetooth permission is for and offers **Grant permission**; once Android stops prompting, that button becomes **Open settings**.
+Prvýkrát v mesh sieťach? [Príručka pre začiatočníkov](https://meshtastic.org/docs/getting-started) na meshtastic.org popisuje výber hardvéru, prvotné nastavenie uzla a vaše prvé nastavenie mesh siete.
 
-## On Google TV
+## Súvisiace témy
 
-The app installs on Google TV and works with only the remote. Setup ends after the Bluetooth step. Focus shows as a ring, and the node and contact lists open on their first row; **Back** from a screen's content moves to the active tab, and a second **Back** goes home. On the map, **Select** starts panning with the D-pad, **Select** again zooms in, holding it zooms out, and **Back** leaves. In **Channels**, each channel has **Move up**, **Move down** and **Delete** beside it.
-
-New to MT_SW? The [getting started guide](https://meshtastic.org/docs/getting-started) on meshtastic.org covers hardware selection, initial node configuration, and your first mesh setup.
-
-## Related Topics
-
-- [Connections](connections) — pair your first node
-- [Messages & Channels](messages-and-channels) — send your first message
-- [Nodes](nodes) — see who else is on your mesh
-- [Map & Waypoints](map-and-waypoints) — view node positions
-- [Settings — Radio & User](settings-radio-user) — configure your node and user profile
+- [Pripojenia](connections) — spárujte svoj prvý uzol
+- [Správy a kanály](messages-and-channels) — pošlite svoju prvú správu
+- [Uzly](nodes) — pozrite, kto ďalší je vo vašej mesh sieti
+- [Mapa a body trasy](map-and-waypoints) — zobrazte polohy uzlov
+- [Nastavenia — Rádio a používateľ](settings-radio-user) — nastavte svoj uzol a profil používateľa

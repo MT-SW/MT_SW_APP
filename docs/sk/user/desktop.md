@@ -1,6 +1,6 @@
 ---
-title: Desktop App
-parent: User Guide
+title: Desktopová aplikácia
+parent: Používateľská príručka
 nav_order: 14
 last_updated: 2026-12-22
 description: Install and use the MT_SW Desktop app on Linux, macOS, and Windows — connections, feature parity, and keyboard shortcuts.
@@ -12,124 +12,124 @@ aliases:
   - jvm
 ---
 
-# Desktop App
+# Desktopová aplikácia
 
-This page covers installing the MT_SW desktop app, connecting a node, and how it differs from Android. The desktop app shares its core codebase with Android via Kotlin Multiplatform, so most features work identically across Linux, macOS, and Windows.
+Táto stránka popisuje inštaláciu desktopovej aplikácie MT_SW, pripojenie uzla a to, v čom sa líši od Androidu. Desktopová aplikácia zdieľa svoj základný kód s Androidom vďaka Kotlin Multiplatform, takže väčšina funkcií funguje rovnako v Linuxe, macOS a Windows.
 
-## Installation
+## Inštalácia
 
 ### Linux
 
-- Download the `.deb`, `.rpm`, or `.AppImage` package from the [releases page](https://github.com/meshtastic/Meshtastic-Android/releases). Each comes in an x86_64 and an arm64 (aarch64) build.
-- The `.deb` recommends the `fonts-noto-color-emoji` package. Emoji are drawn from the system's fonts, so on a minimal desktop without a color emoji font, such as Raspberry Pi OS, install it or emoji show as boxes. The `.rpm` and `.AppImage` carry no such recommendation.
-- The AppImage carries its own update information, so AppImageUpdate and other zsync-based updaters can update it in place to the latest production release.
-- Or install from Flathub: `flatpak install flathub org.meshtastic.MeshtasticDesktop`
-- Or build from source using `./kotlin run -m desktopApp`
+- Stiahnite balík `.deb`, `.rpm` alebo `.AppImage` zo [stránky vydaní](https://github.com/meshtastic/Meshtastic-Android/releases). Každý je dostupný ako zostavenie pre x86_64 aj arm64 (aarch64).
+- Balík `.deb` odporúča balík `fonts-noto-color-emoji`. Emoji sa vykresľujú pomocou systémových písiem, takže na minimálnej ploche bez farebného písma emoji, napríklad na Raspberry Pi OS, ho nainštalujte, inak sa emoji zobrazia ako štvorčeky. Balíky `.rpm` a `.AppImage` takéto odporúčanie neobsahujú.
+- AppImage nesie vlastné informácie o aktualizácii, takže AppImageUpdate a ďalšie aktualizátory založené na zsync ho dokážu aktualizovať na najnovšie produkčné vydanie priamo na mieste.
+- Alebo nainštalujte z Flathubu: `flatpak install flathub org.meshtastic.MeshtasticDesktop`
+- Alebo zostavte zo zdrojového kódu pomocou `./kotlin run -m desktopApp`
 
 ### macOS
 
-- Download the `.dmg` package from the [releases page](https://github.com/meshtastic/Meshtastic-Android/releases). It is built for Apple silicon only.
-- Or build from source
+- Stiahnite balík `.dmg` zo [stránky vydaní](https://github.com/meshtastic/Meshtastic-Android/releases). Je zostavený iba pre Apple silicon.
+- Alebo zostavte zo zdrojového kódu
 
 ### Windows
 
-- Download the `.msi` or `.exe` installer from the [releases page](https://github.com/meshtastic/Meshtastic-Android/releases). Both are x64 builds.
-- Or build from source
+- Stiahnite inštalátor `.msi` alebo `.exe` zo [stránky vydaní](https://github.com/meshtastic/Meshtastic-Android/releases). Oba sú zostavenia pre x64.
+- Alebo zostavte zo zdrojového kódu
 
-## Connecting your node
+## Pripojenie uzla
 
-All three transports live on the **Connect** tab, the same as on Android. Pick one with the transport selector. See [Connections](connections) for the full walkthrough.
+Všetky tri spôsoby prenosu sú na karte **Pripojiť**, rovnako ako na Androide. Vyberte jeden pomocou prepínača spôsobu prenosu. Podrobný postup nájdete v [Pripojeniach](connections).
 
-### USB Serial (Primary)
+### USB sériový port (hlavný)
 
-The most reliable connection method on desktop:
+Najspoľahlivejší spôsob pripojenia na počítači:
 
-Connect your node by USB, select **USB** in the transport selector, and click the node's serial port in the list. The list refreshes on its own as ports appear and disappear.
+Pripojte uzol cez USB, v prepínači spôsobu prenosu vyberte **USB** a kliknite na sériový port uzla v zozname. Zoznam sa obnovuje sám, keď sa porty objavujú a miznú.
 
 ### TCP/IP
 
-For network-connected nodes, select **Network** in the transport selector, then either:
+Pre uzly pripojené do siete vyberte v prepínači spôsobu prenosu **Sieť** a potom buď:
 
-1. Turn on **Scan for network devices** and click a node the scan finds, or
-2. Click **Add device manually…** and enter the node's IP address or hostname and port (default: `4403`).
+1. Zapnite **Hľadať sieťové zariadenia** a kliknite na uzol, ktorý sken nájde, alebo
+2. Kliknite na **Pridať zariadenie ručne…** a zadajte IP adresu alebo názov hostiteľa uzla a port (predvolene: `4403`).
 
 ### Bluetooth (BLE)
 
-Bluetooth Low Energy is supported on desktop via the [Kable](https://github.com/JuulLabs/kable) library:
+Bluetooth Low Energy je na počítači podporovaný pomocou knižnice [Kable](https://github.com/JuulLabs/kable):
 
-1. Ensure your system has a Bluetooth adapter, and select **Bluetooth** in the transport selector.
-2. Click **Scan for Bluetooth devices**, then select your node from the list.
+1. Uistite sa, že váš systém má Bluetooth adaptér, a v prepínači spôsobu prenosu vyberte **Bluetooth**.
+2. Kliknite na **Hľadať Bluetooth zariadenia** a potom vyberte svoj uzol zo zoznamu.
 
-## Feature Parity
+## Paritné funkcie
 
-| Feature                                               | Android | Desktop | Notes                                                                                                                                                                                                                                           |
-| ----------------------------------------------------- | ------- | ------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Messaging                                             | ✓       | ✓       | Full parity                                                                                                                                                                                                                                     |
-| Node List                                             | ✓       | ✓       | Full parity                                                                                                                                                                                                                                     |
-| Mapa                                                  | ✓       | ✓       | Interactive MapLibre map, with base map and overlay pickers and custom tile sources. Offline terrain (hillshade and contours) can be downloaded; offline base-map packs and local `.mbtiles` archives cannot |
-| Map layers (`.kml`/`.kmz`/GeoJSON) | ✓       | ✓       | Same layer store and sheet as Android; imported files draw on the desktop map                                                                                                                                                                   |
-| Site Planner                                          | ✓       | ✓       | Computes the coverage estimate in the app and adds it to the map as a layer, as on Android                                                                                                                                                      |
-| Nastavenia                                            | ✓       | ✓       | Full parity                                                                                                                                                                                                                                     |
-| Bluetooth (BLE)                    | ✓       | ✓       | Via Kable on desktop                                                                                                                                                                                                                            |
-| Firmware Update                                       | ✓       | ✓       | In-app USB, BLE, and Wi-Fi (ESP32) update work the same as Android. The USB maintenance flow — nRF52/RP2040 factory erase and bootloader upgrade — is Android-only                                           |
-| Notifications                                         | ✓       | ✓       | Native OS notifications                                                                                                                                                                                                                         |
-| Widgets                                               | ✓       | ✗       | Android-only                                                                                                                                                                                                                                    |
-| AI Assistant (Chirpy)              | ✓\*     | ✗       | Google flavor Android only                                                                                                                                                                                                                      |
-| App Functions (system AI)          | ✓†      | ✗       | Google flavor Android only                                                                                                                                                                                                                      |
+| Funkcia | Android | Počítač | Poznámky |
+|---------|---------|---------|-------|
+| Správy | ✓ | ✓ | Úplná zhoda |
+| Zoznam uzlov | ✓ | ✓ | Úplná zhoda |
+| Mapa | ✓ | ✓ | Interaktívna mapa MapLibre s výberom podkladovej mapy a prekryvov a vlastnými zdrojmi dlaždíc. Offline terén (tieňovanie a vrstevnice) je možné stiahnuť; offline balíky podkladových máp a lokálne archívy `.mbtiles` nie |
+| Vrstvy mapy (`.kml`/`.kmz`/GeoJSON) | ✓ | ✓ | Rovnaký úložisko vrstiev a panel ako na Androide; importované súbory sa kreslia na desktopovej mape |
+| Plánovač lokality | ✓ | ✓ | Výpočet odhadu pokrytia prebieha v aplikácii a pridá sa na mapu ako vrstva, ako na Androide |
+| Nastavenia | ✓ | ✓ | Úplná zhoda |
+| Bluetooth (BLE) | ✓ | ✓ | Cez Kable na počítači |
+| Aktualizácia firmvéru | ✓ | ✓ | Aktualizácia cez USB, BLE a Wi-Fi (ESP32) v aplikácii funguje rovnako ako na Androide. Postup údržby cez USB — výmaz do továrenského stavu a aktualizácia zavádzača pre nRF52/RP2040 — je iba na Androide |
+| Upozornenia | ✓ | ✓ | Natívne upozornenia systému |
+| Widgety | ✓ | ✗ | Iba Android |
+| Asistent AI (Chirpy) | ✓* | ✗ | Iba Android, verzia Google |
+| Funkcie aplikácie (systémová AI) | ✓† | ✗ | Iba Android, verzia Google |
 
-\*Chirpy AI requires Android 14+ on Google flavor builds with supported hardware.
+*Chirpy AI vyžaduje Android 14+ vo verziách Google s podporovaným hardvérom.
 
-†App Functions exposes app actions to the Android system AI on Google flavor builds. See [App Functions](app-functions).
+†Funkcie aplikácie sprístupňujú akcie aplikácie systémovej AI Androidu vo verziách Google. Pozrite [Funkcie aplikácie](app-functions).
 
-## UI Differences
+## Rozdiely v používateľskom rozhraní
 
-The desktop app uses the same Compose Multiplatform UI with adaptations for larger screens and desktop interaction.
+Desktopová aplikácia používa rovnaké používateľské rozhranie Compose Multiplatform s úpravami pre väčšie obrazovky a ovládanie myšou a klávesnicou.
 
-### Keyboard Shortcuts
+### Klávesové skratky
 
-Shortcuts use **⌘** (Command) on macOS and **Ctrl** on Windows and Linux. (The Super / Windows key is not bound.)
+Skratky používajú **⌘** (Command) na macOS a **Ctrl** vo Windows a Linuxe. (Klávesa Super / Windows nie je priradená.)
 
-| Shortcut     | Action                 |
-| ------------ | ---------------------- |
-| **⌘/Ctrl+Q** | Quit the app           |
-| **⌘/Ctrl+,** | Open Settings          |
-| **⌘/Ctrl+1** | Switch to Messages tab |
-| **⌘/Ctrl+2** | Switch to Nodes tab    |
-| **⌘/Ctrl+3** | Switch to Map tab      |
-| **⌘/Ctrl+4** | Switch to Connect tab  |
-| **⌘/Ctrl+/** | Open About             |
+| Skratka | Akcia |
+|----------|--------|
+| **⌘/Ctrl+Q** | Ukončiť aplikáciu |
+| **⌘/Ctrl+,** | Otvoriť Nastavenia |
+| **⌘/Ctrl+1** | Prepnúť na kartu Správy |
+| **⌘/Ctrl+2** | Prepnúť na kartu Uzly |
+| **⌘/Ctrl+3** | Prepnúť na kartu Mapa |
+| **⌘/Ctrl+4** | Prepnúť na kartu Pripojiť |
+| **⌘/Ctrl+/** | Otvoriť O aplikácii |
 
-### Window & System Tray
+### Okno a systémová lišta
 
-- **Window resizing** — responsive layout adapts to window dimensions
-- **System tray** — closing the window minimizes to the system tray for background mesh operation, provided the tray icon can be clicked to bring the window back. On Linux that needs a desktop environment with a StatusNotifierItem tray. Where there is no such tray, closing quits the app instead
-- **Tray menu** — right-click the tray icon for **Show MT_SW** or **Quit**. While a node is connected, the menu also shows its name, unread messages and battery level
-- **Unread count** — on macOS, the Dock icon shows how many messages are unread
-- **More windows** — **Window → Open Map in New Window** opens the map in a window of its own, and **Open in panel** at the top of a conversation or a node's details does the same for that screen
-- **Pinned boards** — **Window → Pin board** pins **Telemetry**, **Node Tracker** or **Trace Route** as a small window that stays on top of other apps. Buttons along its top turn **Always on top** off, step the opacity down to 40%, and close it
-- **Remembered layout** — windows and boards that are open when you quit come back where they were at the next start
-- **Sleep** — the computer stays awake during a firmware update, and during a mesh discovery scan that is set to keep the device awake, for as long as the scan screen stays open
-- **Mouse interaction** — hover states and standard desktop navigation
+- **Zmena veľkosti okna** — responzívne rozloženie sa prispôsobuje rozmerom okna
+- **Systémová lišta** — zatvorenie okna ho minimalizuje do systémovej lišty, aby mesh pokračoval na pozadí, pokiaľ sa ikonu v lište dá kliknúť a okno tak znovu otvoriť. V Linuxe to vyžaduje desktopové prostredie s lištou StatusNotifierItem. Kde takáto lišta nie je, zatvorenie aplikáciu ukončí
+- **Ponuka lišty** — kliknutím pravým tlačidlom na ikonu v lište zobrazíte **Zobraziť MT_SW** alebo **Ukončiť**. Keď je pripojený uzol, ponuka zobrazuje aj jeho názov, neprečítané správy a stav batérie
+- **Počet neprečítaných** — na macOS ikona v Docku ukazuje, koľko správ je neprečítaných
+- **Ďalšie okná** — **Okno → Otvoriť mapu v novom okne** otvorí mapu vo vlastnom okne a **Otvoriť v paneli** na vrchu konverzácie alebo podrobností uzla urobí to isté pre danú obrazovku
+- **Pripnuté panely** — **Okno → Pripnúť panel** pripne **Telemetriu**, **Sledovač uzlov** alebo **Trasu** ako malé okno, ktoré zostáva navrchu ostatných aplikácií. Tlačidlá na jeho vrchu vypnú **Vždy navrchu**, znížia nepriehľadnosť na 40 % a zatvoria ho
+- **Zapamätané rozloženie** — okná a panely, ktoré sú otvorené pri ukončení, sa pri ďalšom spustení vrátia na svoje miesto
+- **Spánok** — počítač zostáva zapnutý počas aktualizácie firmvéru a počas skenovania objavovania mesh siete, ktoré má nastavené na udržanie zariadenia v prevádzke, dokým je obrazovka skenovania otvorená
+- **Interakcia myšou** — stavy pri prejdení kurzorom a štandardná navigácia desktopu
 
-### Notification Preferences
+### Nastavenia upozornení
 
-The desktop app provides in-app toggles for controlling which notifications are shown. Find them in the **App Notifications** section of the Settings screen: **Direct message notifications**, **New node notifications**, **Low battery notifications**, **Reaction notifications**, and **Waypoint notifications**.
+Desktopová aplikácia poskytuje prepínače v aplikácii na riadenie toho, ktoré upozornenia sa zobrazia. Nájdete ich v sekcii **Upozornenia aplikácie** na obrazovke Nastavenia: **Upozornenia na priame správy**, **Upozornenia na nové uzly**, **Upozornenia na nízku batériu**, **Upozornenia na reakcie**, **Upozornenia na body záujmu**, **Strážca uzla (uzol je ticho)**, **Upozornenia na alarm** (správy so zvoncom), **Oznámenia z rádia** a **Upozornenia na aktualizácie**.
 
-## Built-in Documentation Browser
+## Vstavaný prehliadač dokumentácie
 
-The desktop app includes a built-in documentation browser for quick access to help content without leaving the app.
+Desktopová aplikácia obsahuje vstavaný prehliadač dokumentácie pre rýchly prístup k pomocnému obsahu bez opustenia aplikácie.
 
-![Docs browser with table of contents](../../assets/screenshots/docs-browser_toc.png)
+![Prehliadač dokumentácie s obsahom](../../assets/screenshots/docs-browser_toc.png)
 
-The browser searches page titles and keywords across all documentation:
+Prehliadač hľadá v názvoch stránok a kľúčových slovách vo všetkej dokumentácii:
 
-![Searching the docs browser](../../assets/screenshots/docs-browser_search.png)
+![Vyhľadávanie v prehliadači dokumentácie](../../assets/screenshots/docs-browser_search.png)
 
-Individual doc pages render with full formatting:
+Jednotlivé stránky dokumentácie sa zobrazujú s plným formátovaním:
 
-![A documentation page](../../assets/screenshots/docs-browser_page.png)
+![Stránka dokumentácie](../../assets/screenshots/docs-browser_page.png)
 
-## Building from Source
+## Zostavenie zo zdrojového kódu
 
 ```shell
 git clone https://github.com/meshtastic/Meshtastic-Android.git
@@ -137,25 +137,24 @@ cd Meshtastic-Android
 ./kotlin run -m desktopApp
 ```
 
-Requirements:
+Požiadavky:
+- Nič netreba inštalovať pre JDK: obal `./kotlin` stiahne Kotlin Toolchain a zabezpečí vlastné JDK
+- Pre zostavenia iba pre počítač nie je potrebný Android SDK
 
-- Nothing to install for the JDK: the `./kotlin` wrapper downloads the Kotlin Toolchain and provisions its own JDK
-- No Android SDK required for desktop-only builds
+## Známe obmedzenia
 
-## Known Limitations
+- Offline sťahovanie podkladových máp a lokálne archívy `.mbtiles` nie sú na počítači dostupné. Offline terén áno — pozrite [Mapa a body záujmu](map-and-waypoints).
+- Import `.kml`/`.kmz`/GeoJSON vrstiev funguje — pozrite
+  [Mapa a body záujmu](map-and-waypoints#map-layers). Vlastné zdroje dlaždíc zo siete fungujú
+  tiež — pozrite [Mapa a body záujmu](map-and-waypoints#adding-your-own-tile-source)
+- Postup údržby cez USB — výmaz do továrenského stavu a aktualizácia zavádzača pre nRF52/RP2040 — je iba na Androide a desktopová
+  aplikácia ho neponúka. Namiesto toho použite [webový flasher](https://flasher.meshtastic.org)
+- Niektoré funkcie špecifické pre Android (widgety, niektoré kanály upozornení) nie sú dostupné
+- Výkon sa môže líšiť na slabšom hardvéri s Compose Desktop. Aplikácia môže pre svoju haldu použiť až 90 % operačnej pamäte počítača (model asistenta a mapy potrebujú miesto); JVM berie iba to, čo skutočne používa
+- Párovanie BLE nie je na počítači podporované (spárovanie funguje bez uloženia väzby)
 
-- Offline base-map downloads and local `.mbtiles` archives are not available on desktop. Offline terrain is — see [Map & Waypoints](map-and-waypoints).
-- `.kml`/`.kmz`/GeoJSON layer import works — see
-  [Map & Waypoints](map-and-waypoints#map-layers). Custom network tile sources work
-  too — see [Map & Waypoints](map-and-waypoints#adding-your-own-tile-source)
-- The USB maintenance flow — nRF52/RP2040 factory erase and bootloader upgrade — is Android-only, and the
-  desktop app does not offer it. Use the [Web Flasher](https://flasher.meshtastic.org) instead
-- Some Android-specific features (widgets, specific notification channels) are unavailable
-- Performance may vary on low-spec hardware running Compose Desktop. The JVM sizes the heap itself, at most a quarter of the machine's RAM, so a small board gets a small heap and a large mesh slows it down
-- BLE bonding is not supported on desktop (pairing works without bonding)
+## Súvisiace témy
 
-## Related Topics
-
-- [Connections](connections) — connection methods overview
-- [Firmware Updates](firmware) — in-app USB, BLE, and Wi-Fi update all work the same as on Android
-- [Map & Waypoints](map-and-waypoints) — base maps, layers, custom tile sources, and what the desktop map does not do
+- [Pripojenia](connections) — prehľad spôsobov pripojenia
+- [Aktualizácie firmvéru](firmware) — aktualizácia cez USB, BLE a Wi-Fi v aplikácii funguje rovnako ako na Androide
+- [Mapa a body záujmu](map-and-waypoints) — podkladové mapy, vrstvy, vlastné zdroje dlaždíc a to, čo desktopová mapa nerobí

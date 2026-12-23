@@ -1,8 +1,8 @@
 ---
-title: Local Mesh Discovery
-parent: User Guide
+title: Lokálne objavovanie mesh siete
+parent: Používateľská príručka
 nav_order: 12
-last_updated: 2026-12-03
+last_updated: 2026-11-20
 description: Explore your mesh network — the Local Mesh Discovery scanner, traceroute paths, neighbor maps, and node discovery tools.
 aliases:
   - discovery
@@ -14,125 +14,125 @@ aliases:
   - neighbor-info
 ---
 
-# Local Mesh Discovery
+# Lokálne objavovanie mesh siete
 
-Discovery tools help you understand **how** your mesh network is connected — which nodes can hear each other, what paths messages take, and where bottlenecks or weak links exist.
+Nástroje objavovania vám pomôžu pochopiť, **ako** je vaša mesh sieť prepojená — ktoré uzly sa navzájom počujú, akými cestami idú správy a kde sú úzke miesta alebo slabé spoje.
 
-The app offers two complementary approaches:
+Aplikácia ponúka dva doplnkové prístupy:
 
-- **Local Mesh Discovery (Scanner)** — an automated mode that cycles your connected node through different LoRa presets, listens on each, and ranks which preset performs best at your location.
-- **Manual exploration** — traceroute, Neighbor Info, and the node list, which you can use at any time to investigate specific paths and topology.
+- **Lokálne objavovanie mesh siete (skener)** — automatický režim, ktorý prepína váš pripojený uzol medzi rôznymi LoRa predvoľbami, na každej počúva a zoradí, ktorá predvoľba si na vašom mieste vedie najlepšie.
+- **Manuálne skúmanie** — traceroute, Informácie o susedoch a zoznam uzlov, ktoré môžete kedykoľvek použiť na preskúmanie konkrétnych ciest a topológie.
 
-## Local Mesh Discovery (Scanner)
+## Lokálne objavovanie mesh siete (skener)
 
-Local Mesh Discovery is a dedicated scanning mode that helps you find the best LoRa modem preset for your location and see which nodes are active on each preset. It cycles your connected node through one or more presets you choose, dwells on each one — listens for a set time — to collect packets, then analyzes and ranks the results.
+Lokálne objavovanie mesh siete je samostatný režim skenovania, ktorý vám pomôže nájsť najlepšiu LoRa predvoľbu modemu pre vaše miesto a zistiť, ktoré uzly sú aktívne na každej predvoľbe. Prepína pripojený uzol medzi jednou alebo viacerými predvoľbami, ktoré si zvolíte, na každej zostáva určený čas — počúva — aby zbieral pakety, a potom výsledky analyzuje a zoradí.
 
-Connect your node, then open **Settings → Advanced → Local Mesh Discovery**. On Android the **Advanced** section appears only for a locally connected node, never over remote admin, and stays grayed out until the app has finished reading the node's configuration. On a managed device its entries are disabled, except **Debug Panel**, which reads app-local logs and stays available. On desktop, Local Mesh Discovery has its own entry on the Settings screen, with no such gate.
+Pripojte uzol a potom otvorte **Nastavenia → Pokročilé → Lokálne objavovanie mesh siete**. Na Androide sa sekcia **Pokročilé** zobrazí iba pre lokálne pripojený uzol, nikdy cez vzdialenú správu, a zostane sivá, kým aplikácia nedočíta konfiguráciu uzla. Na spravovanom zariadení sú jej položky vypnuté, okrem **Panelu ladenia**, ktorý číta logy aplikácie uložené lokálne a zostáva dostupný. Na počítači má Lokálne objavovanie mesh siete vlastnú položku na obrazovke Nastavenia, bez tohto obmedzenia.
 
-Discovery changes your node's LoRa settings while it scans, then restores your original configuration when it finishes.
+Objavovanie počas skenovania mení LoRa nastavenia vášho uzla a po skončení obnoví vašu pôvodnú konfiguráciu.
 
-Each preset is scanned on the public mesh: the default frequency slot for that preset, decoded with the default public channel. If your node uses a custom frequency slot, the scan uses the default slot and puts your slot back when it finishes. If your primary channel has a custom name or key, the scan switches it to the default public channel before the first preset change and restores your channel when the scan ends, whether it completes, you stop it, or it fails. Channel changes don't reboot the node, so this happens at once at the start and end of the scan.
+Každá predvoľba sa skenuje na verejnej mesh sieti: predvolený frekvenčný slot pre danú predvoľbu, dekódovaný predvoleným verejným kanálom. Ak váš uzol používa vlastný frekvenčný slot, sken použije predvolený slot a po skončení vráti váš slot späť. Ak má váš primárny kanál vlastný názov alebo kľúč, sken pred prvou zmenou predvoľby prepne na predvolený verejný kanál a po skončení skenovania obnoví váš kanál — či už sa skenovanie dokončí, zastavíte ho alebo zlyhá. Zmena kanála uzol nereštartuje, takže sa to deje okamžite na začiatku a na konci skenovania.
 
-### Setting up a scan
+### Nastavenie skenovania
 
-Before starting, configure these controls:
+Pred spustením nastavte tieto ovládacie prvky:
 
-| Control               | Popis                                                                                                                                                                                                                                                    |
-| --------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **LoRa Presets**      | Select one or more presets to scan. Discovery dwells on each selected preset in turn.                                                                                                                                    |
-| **Dwell Time**        | Time to listen on each preset. Choose from 1, 5, 15, 30, 45, 60, 90, 120, or 180 minutes. Longer dwell times collect more packets and give a clearer picture, but take longer.                           |
-| **Keep screen awake** | Keeps the display on for the scan. The scan itself holds a CPU wake lock for its whole run and posts a **Scanning LoRa presets…** notification, so it keeps collecting with the screen off or the app in the background. |
+| Ovládací prvok | Popis |
+|---------|-------------|
+| **LoRa predvoľby** | Vyberte jednu alebo viac predvolieb na skenovanie. Objavovanie zostáva na každej vybranej predvoľbe postupne. |
+| **Čas počúvania** | Čas počúvania na každej predvoľbe. Vyberte z 1, 5, 15, 30, 45, 60, 90, 120 alebo 180 minút. Dlhší čas zachytí viac paketov a poskytne jasnejší obraz, ale trvá dlhšie. |
+| **Nechať obrazovku zapnutú** | Udrží displej zapnutý počas skenovania. Samotné skenovanie drží počas celého behu zámok procesora a zobrazuje upozornenie **Skenovanie LoRa predvolieb…**, takže zbiera ďalej aj pri vypnutej obrazovke alebo keď je aplikácia na pozadí. |
 
-The **Start Scan** button stays disabled — with an explanation of why — until the scan can run. Common reasons it's disabled:
+Tlačidlo **Spustiť skenovanie** zostane vypnuté — s vysvetlením, prečo — dovtedy, kým sa skenovanie nemôže spustiť. Najčastejšie dôvody, prečo je vypnuté:
 
-- The node is **not connected**.
-- **No presets** have been selected to scan.
-- The selected preset uses **2.4 GHz**, which your hardware doesn't support.
+- Uzol **nie je pripojený**.
+- **Nie sú vybrané žiadne predvoľby** na skenovanie.
+- Vybraná predvoľba používa **2,4 GHz**, ktoré váš hardvér nepodporuje.
 
-### Live progress
+### Priebeh v reálnom čase
 
-While a scan runs, Discovery shows its current stage:
+Počas behu skenovania objavovanie zobrazuje aktuálnu fázu:
 
-| Stage                                                                  | What's happening                                                                                                                                                                                                                  |
-| ---------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Preparing scan**                                                     | Saving your current LoRa configuration and primary channel and getting ready to scan.                                                                                                                             |
-| **Shifting to \<preset\>**                  | Switching the node to the next preset to test.                                                                                                                                                                    |
-| **Reconnecting on \<preset\>**              | Re-establishing the connection after the preset change.                                                                                                                                                           |
-| **Dwelling on \<preset\>**                  | Listening on the current preset to collect packets, with a countdown to the next step.                                                                                                                            |
-| **Analyzing results**                                                  | Processing the collected packets and ranking the presets.                                                                                                                                                         |
-| **Restoring home preset**                                              | Putting your original LoRa configuration back.                                                                                                                                                                    |
-| **Cancelling scan**                                                    | You tapped **Stop Scan**; partial results are saved before the original preset is restored.                                                                                                                       |
-| **Scan failed: \<reason\>** | The scan could not continue — most often the node didn't come back within a minute of a preset change. The results collected so far are saved, and the original preset is restored automatically. |
+| Fáza | Čo sa deje |
+|-------|------------------|
+| **Príprava skenovania** | Ukladá sa vaša aktuálna LoRa konfigurácia a primárny kanál a pripravuje sa skenovanie. |
+| **Prechod na \<predvoľba\>** | Uzol sa prepína na ďalšiu predvoľbu na otestovanie. |
+| **Opätovné pripojenie na \<predvoľba\>** | Po zmene predvoľby sa znovu nadviazuje spojenie. |
+| **Počúvanie na \<predvoľba\>** | Počúva sa na aktuálnej predvoľbe a zbierajú sa pakety, s odpočítavaním do ďalšieho kroku. |
+| **Analýza výsledkov** | Spracúvajú sa zozbierané pakety a predvoľby sa zoraďujú. |
+| **Obnovenie domácej predvoľby** | Vracia sa vaša pôvodná LoRa konfigurácia. |
+| **Rušenie skenovania** | Klepli ste na **Zastaviť skenovanie**; čiastočné výsledky sa uložia skôr, ako sa obnoví pôvodná predvoľba. |
+| **Skenovanie zlyhalo: \<dôvod\>** | Skenovanie nemohlo pokračovať — najčastejšie preto, že uzol sa po zmene predvoľby neobjavil do jednej minúty. Doteraz zozbierané výsledky sa uložia a pôvodná predvoľba sa obnoví automaticky. |
 
-![Dwell countdown showing time remaining on the current preset](../../assets/screenshots/discovery_dwell_progress.png)
+![Odpočítavanie počúvania ukazujúce zostávajúci čas na aktuálnej predvoľbe](../../assets/screenshots/discovery_dwell_progress.png)
 
-If a scan is interrupted — the app is closed, or the node goes away — the app restores your original preset and primary channel the next time it reconnects to that node, and tells you it has done so. Reconnect the same node to let that happen; until you do, the node stays on whichever preset and channel the scan left it on.
+Ak sa skenovanie preruší — aplikácia sa zavrie alebo uzol zmizne — aplikácia pri ďalšom pripojení na ten uzol obnoví vašu pôvodnú predvoľbu a primárny kanál a oznámi vám to. Pripojte ten istý uzol, aby sa to stalo; dovtedy zostane uzol na predvoľbe a kanáli, na ktorých ho skenovanie nechalo.
 
-### Reading the results
+### Čítanie výsledkov
 
-When the scan completes, Discovery presents a per-preset result card for each preset it tested, plus an overall summary.
+Keď sa skenovanie dokončí, objavovanie zobrazí kartu výsledkov pre každú otestovanú predvoľbu a celkový súhrn.
 
-![Per-preset result card with ranking and collected metrics](../../assets/screenshots/discovery_preset_result.png)
+![Karta výsledkov predvoľby s poradím a zozbieranými metrikami](../../assets/screenshots/discovery_preset_result.png)
 
-Metrics include:
+Metriky zahŕňajú:
 
-| Metric                                   | What it tells you                                                                              |
-| ---------------------------------------- | ---------------------------------------------------------------------------------------------- |
-| RF health                                | Overall quality of the radio environment on that preset.                       |
-| Channel utilization                      | How busy the airwaves were during the dwell.                                   |
-| Airtime                                  | Transmission time observed.                                                    |
-| Direct vs. relayed nodes | How many mesh nodes were heard directly versus via a relay.                    |
-| Bad / duplicate packets                  | Counts of corrupt and repeated packets, indicating congestion or interference. |
+| Metrika | Čo vám hovorí |
+|--------|-------------------|
+| RF stav | Celková kvalita rádiového prostredia na tej predvoľbe. |
+| Využitie kanála | Ako veľmi bolo vysielanie vyťažené počas počúvania. |
+| Čas vysielania | Pozorovaný čas vysielania. |
+| Priame a preposlané uzly | Koľko mesh uzlov sa počulo priamo a koľko cez relé. |
+| Chybné / duplicitné pakety | Počet poškodených a opakovaných paketov, ktoré naznačujú preťaženie alebo rušenie. |
 
-Additional features available from the results:
+Ďalšie funkcie dostupné z výsledkov:
 
-- **Scan History** — saved sessions you can revisit; view or delete past scans.
-- **Discovery Map** — a map of the nodes found during the scan.
-- **Report export** — export a report as a PDF on Android, or as text on other platforms.
+- **História skenovaní** — uložené relácie, ku ktorým sa môžete vrátiť; minulé skenovania si môžete pozrieť alebo vymazať.
+- **Mapa objavovania** — mapa uzlov nájdených počas skenovania.
+- **Export správy** — správu exportujete ako PDF v Androide alebo ako text na ostatných platformách.
 
-On **Google Play** builds, Discovery can generate an on-device AI summary (Gemini Nano) of your results. FOSS builds always use the algorithmic summary, because that flavor leaves out the proprietary ML Kit dependency, so every build gives a readable interpretation of the scan.
+Vo verziách z **Google Play** môže objavovanie vytvoriť súhrn výsledkov pomocou AI priamo v zariadení (Gemini Nano). Verzie FOSS vždy používajú algoritmický súhrn, pretože táto verzia nemá proprietárnu závislosť ML Kit, takže každá verzia poskytuje zrozumiteľný výklad skenovania.
 
-## Mesh Beacon
+## Mesh maják
 
-Mesh Beacon lets nodes invite others to join their mesh. A beaconing node periodically broadcasts an invitation — optionally advertising a channel, region, and modem preset — that nearby nodes can hear even before they share a configuration.
+Mesh maják umožňuje uzlom pozývať ďalších do svojej mesh siete. Uzol s majákom pravidelne vysiela pozvánku — prípadne s ponukou kanála, oblasti a LoRa predvoľby — ktorú môžu zachytiť okolité uzly ešte predtým, než zdieľajú konfiguráciu.
 
-Configure it under **Settings → Module configuration → Mesh Beacon**. The entry appears only on nodes running firmware 2.8.0 or newer. A read-only **Region** row at the top of the screen shows the region the beacon advertises: that region, and the preset, are always the ones the node itself uses, so a beacon can't invite anyone onto settings your node isn't running.
+Nastavte ho v **Nastavenia → Konfigurácia modulov → Mesh maják**. Položka sa zobrazí iba na uzloch s firmvérom 2.8.0 alebo novším. Len na čítanie zobrazený riadok **Oblasť** na vrchu obrazovky ukazuje oblasť, ktorú maják ponúka: táto oblasť a predvoľba sú vždy tie, ktoré používa samotný uzol, takže maják nemôže pozvať nikoho na nastavenia, aké váš uzol nepoužíva.
 
-- **Listen for beacons** — receive invitations broadcast by other nodes.
-- **Broadcast a beacon** — periodically advertise this mesh to nearby nodes, with an optional **Message** of up to 60 bytes, a **Broadcast interval** picked from fixed intervals between 1 hour and 72 hours, and an **Offered channel** chosen from your node's own channels. The offered channel is required, and defaults to your primary channel. Over remote admin the picker offers the primary channel only.
-- **Broadcast targets** — where the beacon actually transmits. The list always holds at least one row: the first is the beacon's own transmission, not an extra. Each row picks a **Channel** and a **Transmit preset**. **Add target** appends a row, and **Remove target** deletes one — removing the last row replaces it with a fresh default rather than emptying the list.
+- **Počúvať majáky** — prijímať pozvánky, ktoré vysielajú iné uzly.
+- **Vysielať maják** — pravidelne ponúkať túto mesh sieť okolitým uzlom, s voliteľnou **Správou** do 60 bajtov, **Intervalom vysielania** vybraným z pevných intervalov medzi 1 a 72 hodinami a **Ponúkaným kanálom** vybraným z kanálov vášho uzla. Ponúkaný kanál je povinný a predvolene je to váš primárny kanál. Pri vzdialenej správe ponúka výber iba primárny kanál.
+- **Ciele vysielania** — kam maják skutočne vysiela. Zoznam má vždy aspoň jeden riadok: prvý je vysielanie samotného majáka, nie ďalší navyše. Každý riadok vyberá **Kanál** a **Vysielaciu predvoľbu**. **Pridať cieľ** pridá riadok a **Odstrániť cieľ** ho zmaže — odstránenie posledného riadku ho nahradí novým predvoleným, takže zoznam nikdy nezostane prázdny.
 
-Two conditions block beacon setup:
+Dve podmienky blokujú nastavenie majáka:
 
-- **The node has no region set.** The screen shows nothing but _Set your radio's region before setting up a beacon._ Set the region on **Settings → LoRa** first.
-- **The node uses custom LoRa settings.** A beacon advertises a modem preset for others to join, so a node with **Use Preset** turned off has no standard preset to offer. In that state **Broadcast a beacon** can be turned off but not on, and the broadcast settings are read-only. Listening for beacons is unaffected.
+- **Uzol nemá nastavenú oblasť.** Obrazovka zobrazuje iba text *Pred nastavením majáka nastavte oblasť svojho rádia.* Najprv nastavte oblasť v **Nastavenia → LoRa**.
+- **Uzol používa vlastné LoRa nastavenia.** Maják ponúka LoRa predvoľbu, aby sa mohli ostatní pripojiť, takže uzol s vypnutým **Použiť predvoľbu** nemá štandardnú predvoľbu na ponuku. V tomto stave sa **Vysielať maják** dá vypnúť, ale nie zapnúť, a nastavenia vysielania sú len na čítanie. Počúvanie majákov tým nie je ovplyvnené.
 
-Received invitations appear as **Mesh invitations** cards on the Discovery screen. Each card shows the sender's message plus the offered channel, region, preset, and signal quality, with these actions:
+Prijaté pozvánky sa na obrazovke Objavovanie zobrazia ako karty **Pozvánky do mesh siete**. Každá karta ukazuje správu odosielateľa spolu s ponúkaným kanálom, oblasťou, predvoľbou a kvalitou signálu, s týmito akciami:
 
-- **Join** — switch to the offered channel and preset (retunes the node and reboots). When the offer matches your current frequency slot, an **Add channel** action adds it without a reboot.
-- **Discover** — seed a Discovery scan with the offered preset so you can survey that mesh before joining (shown only when the beacon offers a preset).
-- **Dismiss** — ignore the invitation.
+- **Pripojiť sa** — prepnúť sa na ponúkaný kanál a predvoľbu (uzol sa preladí a reštartuje). Ak ponuka zodpovedá vášmu aktuálnemu frekvenčnému slotu, akcia **Pridať kanál** ho pridá bez reštartu.
+- **Objaviť** — spustiť skenovanie objavovania s ponúkanou predvoľbou, aby ste si mohli pred pripojením prezrieť danú mesh sieť (zobrazí sa iba vtedy, keď maják ponúka predvoľbu).
+- **Odmietnuť** — pozvánku ignorovať.
 
-Channels advertised by beacons also show up in the scan setup as **Beacon channels** — select one to include it as a scan target.
+Kanály, ktoré majáky ponúkajú, sa tiež zobrazia pri nastavení skenovania ako **Kanály z majákov** — vyberte jeden, aby bol zaradený ako cieľ skenovania.
 
-An invitation to a mesh your node is already on is suppressed: no card, no notification, and no **Beacon channels** entry. A channel counts as one you already have only when both its name and its key match a channel on your node — the same name with a different key is a different mesh, so that invitation still reaches you.
+Pozvánka do mesh siete, v ktorej je váš uzol už zapojený, sa potlačí: žiadna karta, žiadne upozornenie a žiadna položka **Kanály z majákov**. Kanál sa považuje za kanál, ktorý už máte, iba ak sa zhoduje jeho názov aj kľúč s kanálom na vašom uzle — rovnaký názov s iným kľúčom znamená inú mesh sieť, takže vám táto pozvánka aj tak príde.
 
-## Manual exploration
+## Manuálne skúmanie
 
-The following tools are available at any time from the node list and node detail screens. Use them to investigate specific paths and build a topology picture, alongside or instead of a full scan.
+Tieto nástroje sú kedykoľvek dostupné zo zoznamu uzlov a obrazoviek podrobností uzla. Použite ich na preskúmanie konkrétnych ciest a zostavenie obrazu topológie, popri úplnom skenovaní alebo namiesto neho.
 
-### Trasovanie
+### Traceroute
 
-Traceroute reveals the exact path a message takes from your node to any other node on the mesh, which makes it the first tool to reach for when debugging connectivity problems.
+Traceroute ukáže presnú cestu, ktorou správa ide z vášho uzla na ľubovoľný iný uzol v mesh sieti, a preto je to prvý nástroj, po ktorom siahnete pri hľadaní problémov s pripojením.
 
-#### Running a Traceroute
+#### Spustenie Traceroute
 
-1. Navigate to **Nodes** and tap the node you want to trace.
-2. On the node detail screen, find **Traceroute** in the **Telemetry** section and tap its request button. Once a result arrives, a second button on the same row opens the traceroute log, where each hop is listed with its signal quality.
+1. Prejdite na **Uzly** a klepnite na uzol, ktorý chcete sledovať.
+2. Na obrazovke podrobností uzla nájdite **Traceroute** v sekcii **Telemetria** a klepnite na jeho tlačidlo žiadosti. Keď príde výsledok, druhé tlačidlo na tom istom riadku otvorí záznam traceroute, v ktorom je každý skok uvedený spolu s kvalitou signálu.
 
-#### Reading the results
+#### Čítanie výsledkov
 
-A traceroute result looks like this:
+Výsledok traceroute vyzerá takto:
 
 ```text
 Route traced toward destination:
@@ -144,79 +144,79 @@ Route traced toward destination:
 ■ Target Node (TGT1)
 ```
 
-Each `⇊` line between two nodes is one relay hop, and the SNR on that line is the quality of that segment alone. The app colors it against your radio's demodulation floor (its preset's, or its spreading factor's on custom LoRa settings), not a fixed number: green above the floor, yellow within 5.5 dB below it, orange within 7.5 dB, and red beyond that. The floor is −7.5 dB on Short Fast and improves 2.5 dB per spreading-factor step, so it is −17.5 dB on Long Fast — the same SNR reads differently on different presets. See [Signal Meter](signal-meter). A request that also gets a reply adds a second block under **Route traced back to us:**.
+Každý riadok `⇊` medzi dvoma uzlami je jeden preposielací skok a SNR na tomto riadku je kvalita iba tohto úseku. Aplikácia ho farbí podľa demodulačnej hranice predvoľby, ktorá sa používa, nie podľa pevného čísla: zelená nad hranicou, žltá do 5,5 dB pod ňou, oranžová do 7,5 dB a červená za tým. Hranica je −7,5 dB pri Short Fast a zlepšuje sa o 2,5 dB na každý krok spreading factor, takže pri Long Fast je −17,5 dB — rovnaké SNR sa na rôznych predvoľbách číta inak. Pozrite [Merač signálu](signal-meter). Žiadosť, na ktorú príde aj odpoveď, pridá druhý blok pod **Trasa sledovaná späť k nám:**.
 
-| What to look for                                            | What it means                                                  |
-| ----------------------------------------------------------- | -------------------------------------------------------------- |
-| All hops show Good SNR (green)           | Healthy path — messages flow reliably                          |
-| One hop shows a poor SNR (orange or red) | Weak link — this relay segment is fragile                      |
-| Many hops (4+)                           | Long path — consider repositioning a node to shorten it        |
-| Different path on retry                                     | Mesh is adapting — multiple routes exist, a sign of redundancy |
+| Čo hľadať | Čo to znamená |
+|------------------|---------------|
+| Všetky skoky ukazujú dobré SNR (zelená) | Zdravá cesta — správy idú spoľahlivo |
+| Jeden skok ukazuje slabé SNR (oranžová alebo červená) | Slabý spoj — tento úsek relé je krehký |
+| Veľa skokov (4+) | Dlhá cesta — zvážte premiestnenie uzla, aby sa skrátila |
+| Iná cesta pri opakovaní | Mesh sa prispôsobuje — existuje viac trás, čo svedčí o redundancii |
 
-Run traceroute several times over a few minutes, waiting out the 30-second cooldown between requests. If the path changes, your mesh has redundant routes, a sign of a well-connected network. A relay that didn't record itself in the route shows as **Unknown hop**.
+Spustite traceroute niekoľkokrát počas niekoľkých minút a počkajte 10-sekundovú pauzu medzi žiadosťami. Ak sa cesta mení, vaša mesh sieť má redundantné trasy, čo je znak dobre prepojenej siete. Relé, ktoré sa v trase nezaznamenalo, sa zobrazí ako **Neznámy skok**.
 
-#### Troubleshooting with Traceroute
+#### Riešenie problémov s Traceroute
 
-- **No Response** — The traceroute got nothing back. The target node may be offline, out of range, or on a different channel. Check that both nodes share at least one channel with the same encryption key.
-- **Rate limited** — Your node refused the request because it sends one traceroute every 30 seconds. The ring on the traceroute button counts down until the next one is allowed.
-- **Traceroute times out** — The path may be too long (exceeds hop limit) or a relay node is congested. Try increasing the hop limit in **Settings → LoRa**.
-- **Cannot show traceroute map because the start or destination node has no position information** — The path was traced, but one end has never shared a position.
-- **Asymmetric paths** — A traceroute from A→B may take a different path than B→A. This is normal — radio propagation isn't always symmetric.
+- **Žiadna odpoveď** — traceroute nedostal nič späť. Cieľový uzol môže byť offline, mimo dosahu alebo na inom kanáli. Skontrolujte, či oba uzly zdieľajú aspoň jeden kanál s rovnakým šifrovacím kľúčom.
+- **Obmedzená frekvencia** — váš uzol žiadosť odmietol, pretože posiela jeden traceroute každých 10 sekúnd. Kruh na tlačidle traceroute odpočítava, kedy bude ďalší povolený.
+- **Traceroute vypršal** — cesta môže byť príliš dlhá (presiahne limit skokov) alebo je relé preťažené. Skúste zvýšiť limit skokov v **Nastavenia → LoRa**.
+- **Mapu traceroute nie je možné zobraziť, pretože začiatočný alebo cieľový uzol nemá informáciu o polohe** — trasa bola sledovaná, ale jeden koniec nikdy nezdieľal svoju polohu.
+- **Asymetrické cesty** — traceroute z A→B môže ísť inou cestou než B→A. To je normálne — šírenie rádiových vĺn nie je vždy symetrické.
 
-### Informácia o susedoch
+### Informácie o susedoch
 
-The Neighbor Info module lets each node broadcast a list of the nodes it can **directly hear** (single-hop). When multiple nodes share their neighbor lists, you can piece together a topology map of the entire mesh.
+Modul Informácie o susedoch umožňuje každému uzlu vysielať zoznam uzlov, ktoré **priamo počuje** (jeden skok). Keď zoznamy susedov zdieľa viac uzlov, môžete zo všetkého dokopy zostaviť mapu topológie celej mesh siete.
 
-#### Enabling Neighbor Info
+#### Zapnutie Informácií o susedoch
 
-1. Navigate to **Settings → Module configuration → Neighbor Info**.
-2. Enable the module.
-3. Set **Update Interval**. The app accepts whatever you type; the firmware enforces its own minimum and resets a value below it.
-4. Turn on **Transmit over LoRa**. Without it, your neighbor list goes only to MQTT and to this app, never over the air.
+1. Prejdite na **Nastavenia → Konfigurácia modulov → Informácie o susedoch**.
+2. Zapnite modul.
+3. Nastavte **Interval aktualizácie**. Aplikácia prijme čokoľvek, čo napíšete; firmvér vynucuje vlastné minimum a hodnotu pod ním resetuje.
+4. Zapnite **Vysielať cez LoRa**. Bez toho sa váš zoznam susedov pošle iba na MQTT a do tejto aplikácie, nikdy nie cez éter.
 
-Once enabled and transmitting over LoRa, your node periodically broadcasts its neighbor list. Other nodes with Neighbor Info enabled do the same.
+Keď je modul zapnutý a vysiela cez LoRa, váš uzol pravidelne vysiela svoj zoznam susedov. Ostatné uzly s Informáciami o susedoch zapnutými robia to isté.
 
-#### Viewing neighbor data
+#### Zobrazenie údajov o susedoch
 
-- Open a node's detail screen and find **Neighbor Info** in the **Telemetry** section. The row appears once the app has received that node's neighbor list, or while the Neighbor Info module is on for your connected node. Its request button asks the node for a fresh list, and appears only while your connected node has the module on, because firmware drops neighbor info on a node that has it off. Its log button opens the node's [Neighbor Info log](node-metrics#neighbor-info).
-- Each neighbor entry shows the node that was directly heard and its signal quality.
-- Combine neighbor data from multiple nodes to understand the full mesh topology.
+- Otvorte obrazovku podrobností uzla a v sekcii **Telemetria** nájdite **Informácie o susedoch**. Riadok sa zobrazí, keď aplikácia dostane zoznam susedov tohto uzla, alebo keď je modul Informácie o susedoch zapnutý na vašom pripojenom uzle. Jeho tlačidlo žiadosti požiada uzol o čerstvý zoznam a zobrazí sa iba vtedy, keď má váš pripojený uzol modul zapnutý, pretože firmvér zahodí informácie o susedoch na uzle, ktorý ho má vypnutý. Jeho tlačidlo záznamu otvorí [záznam Informácií o susedoch](node-metrics#neighbor-info) daného uzla.
+- Každá položka suseda ukazuje uzol, ktorý bol priamo počutý, a jeho kvalitu signálu.
+- Spojte údaje o susedoch z viacerých uzlov, aby ste pochopili celú topológiu mesh siete.
 
-> ℹ️ **Note:** Neighbor Info increases airtime usage because every enabled node periodically broadcasts its neighbor list. The firmware doesn't accept an interval shorter than 14400 seconds (4 hours) for this reason; on busy meshes, leave it at the 21600-second default or raise it further.
+> ℹ️ **Poznámka:** Informácie o susedoch zvyšujú využitie vysielacieho času, pretože každý zapnutý uzol pravidelne vysiela svoj zoznam susedov. Firmvér z tohto dôvodu neprijme interval kratší ako 14400 sekúnd (4 hodiny); na vyťažených sieťach ho nechajte na predvolenej hodnote 21600 sekúnd alebo ju ešte zvýšte.
 
-### Node list as a discovery tool
+### Zoznam uzlov ako nástroj objavovania
 
-The node list's filtering and sorting make it a discovery tool of its own.
+Filtrovanie a triedenie zoznamu uzlov z neho robí samostatný nástroj objavovania.
 
-#### Finding new nodes
+#### Hľadanie nových uzlov
 
-- Sort by **Last heard** to see the most recently active nodes at the top.
-- Enable **Include unknown** to see nodes that have appeared on the mesh but haven't sent user info yet — these are often newly powered-on nodes.
+- Triedením podľa **Naposledy počutý** zobrazíte na vrchu najnedávnejšie aktívne uzly.
+- Zapnutím **Zahrnúť neznáme** uvidíte uzly, ktoré sa objavili v mesh sieti, ale ešte neposlali svoje používateľské údaje — sú to často čerstvo zapnuté uzly.
 
-#### Assessing connectivity
+#### Posúdenie pripojenia
 
-- Sort by **Hops away** to see which nodes are directly reachable (0 hops) versus relayed.
-- Sort by **Distance** to find nearby nodes and verify they're reachable.
-- Use **Exclude MQTT** to focus on nodes reachable over LoRa (not via internet bridge).
+- Triedením podľa **Počet skokov** zistíte, ktoré uzly sú dosiahnuteľné priamo (0 skokov) a ktoré cez relé.
+- Triedením podľa **Vzdialenosť** nájdete blízke uzly a overíte, že sú dosiahnuteľné.
+- Použite **Vylúčiť MQTT**, aby ste sa sústredili na uzly dosiahnuteľné cez LoRa (nie cez internetový most).
 
-#### Infrastructure audit
+#### Audit infraštruktúry
 
-- Disable **Exclude infrastructure** to see Router, Router Late, and Client Base nodes.
-- Check their signal quality and last-heard times to verify your infrastructure nodes are healthy.
+- Vypnite **Vylúčiť infraštruktúru**, aby ste videli uzly Router, Router Late a Client Base.
+- Skontrolujte ich kvalitu signálu a čas posledného počutia, aby ste overili, že vaše infraštruktúrne uzly sú v poriadku.
 
-See [Nodes](nodes) for full details on filtering and sorting options.
+Úplné podrobnosti o možnostiach filtrovania a triedenia nájdete v [Uzly](nodes).
 
-## Tips for Mesh exploration
+## Tipy na prieskum mesh siete
 
-- **Start with traceroute** — it gives you immediate, actionable information about a specific path.
-- **Enable Neighbor Info on key nodes** — especially routers, to build a picture of the backbone.
-- **Check the map** — node positions on the [Map](map-and-waypoints) combined with signal data help you understand why some links are strong and others are weak.
-- **Compare signal over time** — use the [Signal Meter](signal-meter) guide to interpret SNR and RSSI values correctly.
+- **Začnite s traceroute** — dá vám okamžitú a použiteľnú informáciu o konkrétnej ceste.
+- **Zapnite Informácie o susedoch na kľúčových uzloch** — najmä na routeroch, aby ste si vytvorili obraz chrbtice siete.
+- **Pozrite si mapu** — polohy uzlov na [Mape](map-and-waypoints) spolu s údajmi o signáli vám pomôžu pochopiť, prečo sú niektoré spoje silné a iné slabé.
+- **Porovnávajte signál v čase** — použite návod [Merač signálu](signal-meter) na správny výklad hodnôt SNR a RSSI.
 
-## Related Topics
+## Súvisiace témy
 
-- [Nodes](nodes) — the node list these scans populate
-- [Map & Waypoints](map-and-waypoints) — see discovered nodes geographically
-- [Signal Meter](signal-meter) — interpret the SNR and RSSI a scan reports
-- [Settings — Modules & Admin](settings-module-admin) — configure the Mesh Beacon and Neighbor Info modules
-- [Messages & Channels](messages-and-channels) — join a mesh you found and start talking
+- [Uzly](nodes) — zoznam uzlov, ktorý sa týmito skenmi plní
+- [Mapa a body záujmu](map-and-waypoints) — zobrazenie objavených uzlov geograficky
+- [Merač signálu](signal-meter) — výklad SNR a RSSI, ktoré hlási sken
+- [Nastavenia — moduly a správa](settings-module-admin) — nastavenie modulov Mesh maják a Informácie o susedoch
+- [Správy a kanály](messages-and-channels) — pripojte sa k nájdenej mesh sieti a začnite komunikovať

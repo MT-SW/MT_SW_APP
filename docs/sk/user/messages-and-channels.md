@@ -1,6 +1,6 @@
 ---
-title: Messages & Channels
-parent: User Guide
+title: Správy a kanály
+parent: Používateľská príručka
 nav_order: 3
 last_updated: 2026-12-22
 description: Send and receive messages, manage channels, configure encryption, search conversations, and use quick chat, reactions, and message actions.
@@ -11,302 +11,271 @@ aliases:
   - conversations
 ---
 
-# Messages & Channels
+# Správy a kanály
 
-MT_SW supports two communication modes: **channel broadcasts** and **direct messages**.
+MT_SW podporuje dva režimy komunikácie: **vysielanie na kanáli** a **priame správy**.
 
-## Kanále
+## Kanály
 
-Channels are shared communication groups. All nodes configured with the same channel key can read and send messages on that channel.
+Kanály sú zdieľané komunikačné skupiny. Všetky uzly nastavené na rovnaký kľúč kanála môžu na tomto kanáli čítať a posielať správy.
 
-### Default Channel
+### Predvolený kanál
 
-Every MT_SW node comes with a default **LongFast** channel. It is encrypted with a well-known default key, so anyone running MT_SW on the same preset can read it.
+Každý uzol meshu prichádza s predvoleným kanálom **LongFast**. Je šifrovaný dobre známym predvoleným kľúčom, takže ho môže čítať ktokoľvek na rovnakej predvoľbe.
 
-### Channel Security
+### Zabezpečenie kanála
 
-Each channel carries a lock icon that shows how well it is protected. Tap the icon to see the same explanation inside the app.
+Každý kanál má ikonu zámku, ktorá ukazuje, ako dobre je chránený. Klepnite na ikonu a uvidíte rovnaké vysvetlenie v aplikácii.
 
-| Icon                               | What it means                                                                                                                                         |
-| ---------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Green closed lock                  | The channel is securely encrypted, with either a 128-bit or a 256-bit AES key.                                                        |
-| Yellow open lock                   | The channel is not securely encrypted — it uses no key at all, or a well-known one-byte key — and it does not carry precise location. |
-| Red open lock                      | Not securely encrypted, and the channel carries precise location data.                                                                |
-| Red open lock with a warning badge | Not securely encrypted, carrying precise location data, and uplinking that data to the internet over MQTT.                            |
+| Ikona | Čo to znamená |
+|------|---------------|
+| Zelený zatvorený zámok | Kanál je bezpečne šifrovaný kľúčom AES s 128 alebo 256 bitmi. |
+| Žltý otvorený zámok | Kanál nie je bezpečne šifrovaný — nepoužíva žiadny kľúč alebo dobre známy jednobajtový kľúč — a nenesie presnú polohu. |
+| Červený otvorený zámok | Nie je bezpečne šifrovaný a kanál nesie presné údaje o polohe. |
+| Červený otvorený zámok s výstražným odznakom | Nie je bezpečne šifrovaný, nesie presné údaje o polohe a posiela tieto údaje na internet cez MQTT. |
 
-Key length alone does not change the icon: a 128-bit key and a 256-bit key both show the green lock.
+Samotná dĺžka kľúča ikonu nemení: kľúč s 128 bitmi aj kľúč s 256 bitmi zobrazia zelený zámok.
 
-> 🔒 **Security:** Always configure a unique PSK for private communications. The default channel is intentionally open so new users can discover the mesh — but you should create a separate encrypted channel for anything sensitive.
+> 🔒 **Zabezpečenie:** Pre súkromnú komunikáciu vždy nastavte jedinečný PSK. Predvolený kanál je úmyselne otvorený, aby sa noví používatelia mohli k meshu pripojiť — ale pre všetko citlivé vytvorte samostatný šifrovaný kanál.
 
-### Adding a Channel
+### Pridanie kanála
 
-1. Connect to your node. The **Channels** row stays grayed out until the app has a connection — see [Connections](connections).
-2. Go to **Settings**, then tap **Channels** under **Configuration**.
-3. Tap the **+** button to add a channel. The editor opens on the new entry.
-4. Set the channel name and the **PSK**, and choose whether the channel uses MQTT uplink and downlink. Naming a new channel generates a fresh 256-bit key for you; the refresh icon beside **PSK** generates another one.
-5. Tap **Save** to close the editor. The change is still only on your phone.
-6. Tap **Send** at the bottom of the channel list to write the changes to the node. **Cancel**, or leaving the screen without tapping **Send**, throws them away.
-7. Optional: share the channels with the people who need access — see [Sharing and importing channels](#sharing-and-importing-channels).
+1. Pripojte sa k svojmu uzlu. Riadok **Kanály** zostáva šedý, kým aplikácia nemá spojenie — pozri [Pripojenia](connections).
+2. Prejdite do **Nastavenia** a klepnite na **Kanály** v časti **Konfigurácia**.
+3. Klepnite na tlačidlo **+**, aby ste pridali kanál. Editor sa otvorí na novom zázname.
+4. Nastavte názov kanála a **PSK** a vyberte, či kanál používa uplink a downlink cez MQTT. Pri pomenovaní nového kanála sa za vás vygeneruje čerstvý 256-bitový kľúč; ikona obnovenia vedľa **PSK** vygeneruje ďalší.
+5. Klepnite na **Uložiť**, aby sa editor zavrel. Zmena je zatiaľ len vo vašom telefóne.
+6. Klepnite na **Odoslať** na spodku zoznamu kanálov, aby sa zmeny zapísali do uzla. **Zrušiť** alebo odchod z obrazovky bez klepnutia na **Odoslať** zmeny zahodí.
+7. Voliteľné: zdieľajte kanály s ľuďmi, ktorí potrebujú prístup — pozri [Zdieľanie a import kanálov](#sharing-and-importing-channels).
 
-Tapping an existing channel opens the same editor, where you can change the name, the PSK, MQTT uplink and downlink, and position precision. On a channel that is not securely encrypted, **Precise location** is disabled and the precision slider stops at 15 bits. On firmware 2.7.13 or newer the editor also has **Mute on radio**, for your own node and over remote admin. It silences the channel's buzzer, LED and screen alerts on the radio, and its notifications in every app connected to it, except a critical alert or a message that mentions you. A message with a bell character still sets off the radio's bell alerts, if those are on. On the **Messages** tab such a channel shows the mute icon, and its **Mute notifications** dialog says it is muted on the radio. A shared channel code never carries a mute, and an import keeps the mutes the app last read from your node. Every edit on this screen — adding, editing, deleting, or dragging a channel into a new order — waits on **Send** the same way.
+Klepnutie na existujúci kanál otvorí rovnaký editor, kde môžete zmeniť názov, PSK, uplink a downlink MQTT a presnosť polohy. Na kanáli, ktorý nie je bezpečne šifrovaný, je **Presná poloha** vypnutá a posuvník presnosti sa zastaví na 15 bitoch. Vo firmvéri 2.7.13 alebo novšom editor obsahuje aj **Stlmiť v rádiu** pre váš vlastný uzol a cez vzdialenú správu. Umlčí bzučiak, LED a upozornenia obrazovky kanála na rádiu a jeho oznámenia vo všetkých aplikáciách pripojených k nemu, okrem kritického upozornenia alebo správy, ktorá sa týka vás. Správa so zvončekovým znakom stále spustí zvonkové upozornenia rádia, ak sú zapnuté. Na karte **Správy** takýto kanál zobrazí ikonu stlmenia a jeho dialóg **Stlmiť oznámenia** uvedie, že je stlmený v rádiu. Zdieľaný kód kanála nikdy nenesie stlmenie a import ponechá stlmenia, ktoré aplikácia naposledy načítala z vášho uzla. Každá úprava na tejto obrazovke — pridanie, úprava, mazanie alebo presúvanie kanála do nového poradia — čaká na **Odoslať** rovnako.
 
-### Sharing and importing channels
+### Zdieľanie a import kanálov
 
-On the **Channels** screen, tap **Share Channels** to show a QR code and a link for the channels on your node. On Android, sharing the link attaches the QR code as an image too. On desktop, **Save QR code** saves the code as a PNG, as it does in a browser that can't share text. Choose what the code does on the other person's node before you hand it out:
+Na obrazovke **Kanály** klepnite na **Zdieľať kanály**, aby sa zobrazil QR kód a odkaz na kanály vášho uzla. Na Androide zdieľanie odkazu pripojí aj QR kód ako obrázok. Na počítači **Uložiť QR kód** uloží kód ako PNG, rovnako ako v prehliadači, ktorý nedokáže zdieľať text. Pred odovzdaním vyberte, čo kód urobí na uzle druhej osoby:
 
-- **Replace** overwrites every channel on their node with yours and applies your LoRa settings.
-- **Add** keeps their channels and LoRa settings and appends yours.
+- **Nahradiť** prepíše každý kanál na ich uzle vašimi a použije vaše nastavenia LoRa.
+- **Pridať** ponechá ich kanály a nastavenia LoRa a pripojí k nim vaše.
 
-On an Android phone with Bluetooth, **Print label** in that dialog prints the code as a channel label on a Niimbot D110 or B1 label printer, the same way a [contact prints as a name tag](nodes#printing-a-name-tag). The label names the first channel, its region and preset, and says whether scanning it adds channels or replaces them. A set of channels whose QR code would be too dense to scan from the label is not printed; share fewer channels to print one.
+Na telefóne Android s Bluetooth **Tlačiť štítok** v tomto dialógu vytlačí kód ako štítok kanála na tlačiarni štítkov Niimbot D110 alebo B1, rovnako ako sa [kontakt tlačí ako menovka](nodes#printing-a-name-tag). Štítok uvádza prvý kanál, jeho región a predvoľbu a hovorí, či skenovanie pridá kanály alebo ich nahradí. Sada kanálov, ktorej QR kód by bol zo štítka príliš hustý na skenovanie, sa netlačí; na vytlačenie zdieľajte menej kanálov.
 
-To take in someone else's channels, use the import button on the same screen: **Scan Shared Channels QR Code**, **Input Shared Channels URL**, or, on a phone with NFC, **Scan Shared Channels NFC**. The **Import channels** dialog lists the incoming channels. A code made with **Replace** opens with **Replace** selected, a code made with **Add** offers only **Add**, and the **Replace** and **Add** control only picks the mode: nothing changes on your node until you tap **Replace channels** or **Add channels**. A channel that forwards messages to or from MQTT, or shares your location, says so on its row.
+Na prevzatie cudzích kanálov použite tlačidlo importu na tej istej obrazovke: **Skenovať QR kód zdieľaných kanálov**, **Zadať URL zdieľaných kanálov** alebo na telefóne s NFC **Skenovať zdieľané kanály cez NFC**. Dialóg **Importovať kanály** vypíše prichádzajúce kanály. Kód vytvorený s **Nahradiť** sa otvorí s vybraným **Nahradiť**, kód vytvorený s **Pridať** ponúka len **Pridať**, a ovládanie **Nahradiť** a **Pridať** iba vyberá režim: na vašom uzle sa nič nezmení, kým neklepnete na **Nahradiť kanály** alebo **Pridať kanály**. Kanál, ktorý preposiela správy do alebo z MQTT alebo zdieľa vašu polohu, to uvedie na svojom riadku.
 
-- **Replace** removes the channels on your node, then lists every LoRa setting that will change. Changes to sending and receiving, such as turning transmit off, come first in their own group.
-- **Add** keeps your node's channels and LoRa settings, lets you select the incoming channels you want, and shows how many channel slots are in use. If the selection doesn't fit, a line says how many new channels to uncheck. Only when your node is full can you uncheck a channel already on it to make room, and a red line then says how many of your channels will be removed. An incoming channel with the same name as one of yours but a different key is marked on its row.
+- **Nahradiť** odstráni kanály na vašom uzle a potom vypíše každé nastavenie LoRa, ktoré sa zmení. Zmeny odosielania a prijímania, napríklad vypnutie vysielania, idú prvé vo vlastnej skupine.
+- **Pridať** ponechá kanály a nastavenia LoRa vášho uzla, umožní vybrať prichádzajúce kanály, ktoré chcete, a ukáže, koľko kanálových miest je obsadených. Ak výber nevojde, riadok povie, koľko nových kanálov odznačiť. Len keď je váš uzol plný, môžete odznačiť kanál, ktorý už na ňom je, aby sa uvoľnilo miesto, a červený riadok potom povie, koľko vašich kanálov sa odstráni. Prichádzajúci kanál s rovnakým názvom ako jeden z vašich, ale iným kľúčom, je na svojom riadku označený.
 
-The title and the **Cancel** and confirm buttons stay in view while the list scrolls. If the import fails, for example because the node disconnected, a message says so with a **Retry** button. Until the app has read your node's channels, the dialog says so and neither confirm button can be tapped.
+Nadpis a tlačidlá **Zrušiť** a potvrdenia zostávajú vidieť, kým sa zoznam posúva. Ak import zlyhá, napríklad preto, že sa uzol odpojil, správa to povie s tlačidlom **Skúsiť znova**. Kým aplikácia neprečíta kanály vášho uzla, dialóg to uvádza a žiadne z tlačidiel potvrdenia sa nedá klepnúť.
 
-A channel link shared into MT_SW from another app, on its own, opens the same **Import channels** dialog. Any other shared text opens as a message to send.
+Odkaz na kanál zdieľaný do MT_SW z inej aplikácie sa sám osebe otvorí v rovnakom dialógu **Importovať kanály**. Akýkoľvek iný zdieľaný text sa otvorí ako správa na odoslanie.
 
-### Archived Channels
+### Archivované kanály
 
-A conversation belongs to the channel it was held on, not to the slot that channel occupied. When a channel leaves your node — you scan a different channel QR, replace a channel's key, or switch the modem preset — its conversation is **archived** rather than deleted or merged into whatever takes the slot.
+Konverzácia patrí kanálu, na ktorom prebehla, nie miestu, ktoré tento kanál zaberal. Keď kanál opustí váš uzol — naskenujete iný QR kód kanála, nahradíte kľúč kanála alebo prepnete predvoľbu modemu —, jeho konverzácia sa **archivuje**, nie zmaže ani nezlúči s tým, čo zaberie miesto.
 
-An archived conversation:
+Archivovaná konverzácia:
 
-- stays in the **Channels** list under the name the channel had, below the channels on your node, marked with a history icon;
-- keeps its full message history, searchable as usual;
-- is read-only — you cannot send, reply, or react, because the channel is no longer on the node to send on, and it is not offered as a share target;
-- comes back automatically if you re-add that exact channel, taking its messages back to the live slot.
+- zostane v zozname **Kanály** pod názvom, ktorý kanál mal, pod kanálmi na vašom uzle, označená ikonou histórie;
+- si zachová celú históriu správ, prehľadateľnú ako obvykle;
+- je len na čítanie — nemôžete posielať, odpovedať ani reagovať, pretože kanál už nie je na uzle, na ktorom by sa dalo vysielať, a nie je ponúkaný ako cieľ zdieľania;
+- sa automaticky vráti, ak znovu pridáte presne ten istý kanál, a jeho správy vrátite do aktívneho miesta.
 
-Changing the modem preset archives the channel too: the preset is part of a default channel's identity, so **LongFast** and **MediumFast** are different channels even though neither the name nor the key changed. Changing only the region does not archive anything.
+Zmena predvoľby modemu tiež archivuje kanál: predvoľba je súčasťou identity predvoleného kanála, takže **LongFast** a **MediumFast** sú rôzne kanály, hoci sa nezmenil ani názov, ani kľúč. Zmena iba regiónu nič nearchivuje.
 
-To remove an archived conversation for good, swipe it left in the conversation list, or touch & hold it and delete it from the action bar.
+Na trvalé odstránenie archivovanej konverzácie ju potiahnite doľava v zozname konverzácií, alebo ju podržte dotykom a zmažte ju z panela akcií.
 
-## Direct Messages
+## Priame správy
 
-Direct messages (DMs) go to one specific node. When both nodes hold each other's public keys, your node encrypts the message to the other node's public key, so no one else on the mesh can read it — not even nodes that share your channel. A licensed (Ham) node never encrypts: its direct messages go out unencrypted, readable by anyone in range, and only a licensed node accepts them.
+Priame správy (DM) idú na jeden konkrétny uzol. Keď obidva uzly majú verejné kľúče toho druhého, váš uzol zašifruje správu verejným kľúčom druhého uzla, takže ju nikto iný na meshi nemôže prečítať — ani uzly, ktoré zdieľajú váš kanál. Licencovaný (Ham) uzol nikdy nešifruje: jeho priame správy odchádzajú nešifrované, čitateľné pre každého v dosahu, a prijíma ich len licencovaný uzol.
 
-Unless your node is licensed, it must already hold the other node's public key before it can send a DM. Keys travel inside node info, which nodes broadcast periodically, so the key usually arrives on its own once you have heard from that node. Until it does, a node that has its own key pair — the default — refuses the send rather than falling back to channel encryption, and the message shows **Recipient key unavailable**.
+Pokiaľ váš uzol nie je licencovaný, musí už mať verejný kľúč druhého uzla, kým môže poslať DM. Kľúče putujú v informáciách o uzle, ktoré uzly pravidelne vysielajú, takže kľúč zvyčajne príde sám, keď ste už od toho uzla niečo počuli. Kým nepríde, uzol, ktorý má vlastný pár kľúčov — predvolene —, odmietne odoslanie namiesto návratu na šifrovanie kanála, a správa ukáže **Kľúč príjemcu nie je dostupný**.
 
-A public-key conversation carries an encryption icon in its top bar. A green closed lock means the direct message is protected by public-key encryption; a red crossed-out key means the node's public key changed and no longer matches the one your node stored. Tap the icon for the details. This icon describes the conversation's encryption, so it keeps the locks at every firmware version rather than showing the signed or verified badges from the node list. A reply that arrives encrypted with a channel key instead of public-key encryption stays in the same conversation and carries a yellow open lock beside its signal details; anyone with that channel key can read it. Long-press the message for the details.
+Konverzácia s verejným kľúčom má v hornom paneli ikonu šifrovania. Zelený zatvorený zámok znamená, že priama správa je chránená šifrovaním verejným kľúčom; červený prečiarknutý kľúč znamená, že sa verejný kľúč uzla zmenil a už sa nezhoduje s tým, ktorý si váš uzol uložil. Klepnutím na ikonu zobrazíte podrobnosti. Táto ikona popisuje šifrovanie konverzácie, takže zámky zobrazuje pri každej verzii firmvéru a neukazuje odznaky podpísané alebo overené zo zoznamu uzlov. Odpoveď, ktorá dorazí zašifrovaná kľúčom kanála namiesto šifrovania verejným kľúčom, zostane v tej istej konverzácii a pri podrobnostiach signálu nesie žltý otvorený zámok; ktokoľvek s týmto kľúčom kanála ju môže prečítať. Podržte správu dlho pre podrobnosti.
 
-### Sending a Direct Message
+### Odoslanie priamej správy
 
-1. Open the **Messages** tab and select a conversation, or touch & hold a node in the node list and choose **Message**.
-2. Type your message and tap **Send**.
+1. Otvorte kartu **Správy** a vyberte konverzáciu, alebo podržte uzol v zozname uzlov dotykom a vyberte **Správa**.
+2. Napíšte správu a klepnite na **Odoslať**.
 
-On a hardware keyboard, Enter sends the message and Shift+Enter starts a new line. The on-screen keyboard's Enter key always starts a new line.
+Na fyzickej klávesnici Enter odošle správu a Shift+Enter začne nový riadok. Enter na klávesnici na obrazovke vždy začne nový riadok.
 
-### Managing the Conversation List
+### Správa zoznamu konverzácií
 
-The **Messages** tab lists your conversations. Each row shows what you need at a glance, and you
-can act on it directly:
+Karta **Správy** vypisuje vaše konverzácie. Každý riadok ukazuje, čo potrebujete vidieť na prvý pohľad, a môžete s ním hneď pracovať:
 
-- **Unsent drafts survive.** Type into a conversation and leave without sending, and the text is
-  still there when you come back. The row shows it as `Draft: …` in place of the last message —
-  an unsent draft is the thing the row is waiting on _you_ for.
-- **Unread badge.** A count sits on the row until you open the conversation.
-- **Swipe right to mute** (swipe again to unmute) and **swipe left to delete**. A swipe mutes
-  until you unmute. Deleting asks first; muting shows a snackbar with **Undo**. These mutes are
-  the phone's own; a channel muted on the radio stays muted until you turn off **Mute on radio** in
-  the [channel editor](#adding-a-channel).
-- **Touch & hold to select** one or more conversations, then use the action bar to **Pin**,
-  **Mark unread**, mute or delete them together. The action bar's mute opens **Mute notifications**,
-  where you choose **8 hours**, **1 week**, or **Always**, or **Unmute**. When every selected conversation is already
-  pinned, **Pin** becomes **Unpin**. Pinned conversations carry a pin marker and rise to the top
-  of **their own section**.
-- **The list is split into Channels and Direct Messages**, each with a collapsible header and each
-  sorted independently — so a pinned direct message rises within its own section, not above the
-  Channels one.
+- **Neodoslané koncepty ostávajú.** Napíšte niečo do konverzácie a odídite bez odoslania; text tam bude, keď sa vrátite. Riadok ho zobrazí ako `Koncept: …` namiesto poslednej správy — neodoslaný koncept je to, na čo riadok čaká *od vás*.
+- **Odznak neprečítaného.** Počet sa zobrazí na riadku, kým konverzáciu neotvoríte.
+- **Potiahnite doprava pre stlmenie** (znovu potiahnite pre zrušenie) a **potiahnite doľava pre zmazanie**. Potiahnutie stlmí, kým ho nezrušíte. Zmazanie sa najprv opýta; stlmenie zobrazí lištu s **Späť**. Tieto stlmenia sú telefónu; kanál stlmený v rádiu zostane stlmený, kým nevypnete **Stlmiť v rádiu** v [editore kanála](#adding-a-channel).
+- **Podržte dotykom, aby ste vybrali** jednu alebo viac konverzácií a potom v paneli akcií ich **pripnete**, **označíte ako neprečítané**, stlmíte alebo zmažete naraz. Stlmenie v paneli akcií otvorí **Stlmiť oznámenia**, kde vyberiete **8 hodín**, **1 týždeň** alebo **Navždy**, alebo **Zrušiť stlmenie**. Keď sú všetky vybrané konverzácie už pripnuté, **Pripnúť** sa zmení na **Odopnúť**. Pripnuté konverzácie majú značku špendlíka a stúpajú na vrch **svojej vlastnej sekcie**.
+- **Ikona (i) na vrchu zoznamu** otvorí krátky návod: čo robí klepnutie, podržanie dotykom a potiahnutie, ako stlmiť a čo znamenajú štítky doručenia.
+- **Dĺžky stlmenia sú všade rovnaké:** 1 hodina, 24 hodín, 2 dni, 1 týždeň, 2 týždne, 1 mesiac alebo navždy (súkromné chaty, kanály a zariadenie na kanáli). Staršie 8-hodinové stlmenia fungujú, kým nevypršia. Stlmené správy sa aj tak ukladajú; vypnuté sú len oznámenia a zvuk.
+- **Zoznam je rozdelený na Kanály a Priame správy**, každý s zbaliteľnou hlavičkou a každý zoradený samostatne — takže pripnutá priama správa stúpa iba v rámci svojej sekcie, nie nad sekciou Kanály.
 
-### Conversation Bubbles
+### Bubliny konverzácií
 
-On Android 11 and later, a message notification can be opened as a floating **bubble** that
-stays on top of whatever else you are doing. Tap the bubble icon on the notification to promote
-a conversation; Android remembers the choice per conversation, and the system Bubbles settings
-control whether they are offered at all.
+Na Androide 11 a novšom sa oznámenie o správe dá otvoriť ako plávajúca **bublina**, ktorá zostáva navrchu nad tým, čo ešte robíte. Klepnite na ikonu bubliny na oznámení a povýšite konverzáciu; Android si voľbu pamätá pre každú konverzáciu a nastavenia Bubliny v systéme určujú, či sa vôbec ponúkajú.
 
-### Message States
+### Stavy správ
 
-A status label appears under **your own** outgoing messages only (incoming messages from others show no status label):
+Stavový štítok sa zobrazí pod **vašimi vlastnými** odchádzajúcimi správami iba (prichádzajúce správy od ostatných stavový štítok nemajú):
 
-| State                                                      | Meaning                                                                                                                                                                                                                                  |
-| ---------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Sending... | Queued or already handed to your node, not yet resolved either way. Both stages share this text, but the icon and color change as it progresses — a yellow upload cloud while queued, a blue arrow once your node has it |
-| Delivered to recipient                                     | An acknowledgment came back for a direct message                                                                                                                                                                                         |
-| Delivered to recipient · proven                            | The strongest confirmation. The acknowledgment carried a proof that only the recipient could have produced. Needs firmware 2.8.1 or newer                                |
-| Delivery proof failed                                      | Something acknowledged the message without the key only the recipient holds, so the acknowledgment doesn't show that the recipient received it                                                                                           |
-| Delivered to mesh                                          | For a channel broadcast, the message reached the mesh (broadcasts have no per-recipient ack)                                                                                                                          |
-| Relayed, not confirmed by recipient                        | For a direct message, shown in a warning color — the message was relayed but no acknowledgment has come back yet                                                                                                                         |
-| Routing via SF++ chain…                                    | Being routed/buffered by the Store & Forward Plus Plus chain                                                                                                                                                         |
-| Confirmed on SF++ chain                                    | Confirmed delivered via the SF++ chain                                                                                                                                                                                                   |
-| Chyba                                                      | Delivery failed — tap the status for the specific reason (see [Delivery Errors](#delivery-errors))                                                                                                                    |
+| Stav | Význam |
+|-------|---------|
+| Odosiela sa... | Zaradená alebo už odovzdaná vášmu uzlu, zatiaľ nevyriešená žiadnym spôsobom. Obidve fázy zdieľajú tento text, ale ikona a farba sa menia podľa priebehu — žltý oblak nahrávania pri zaradení, modrá šípka, keď ju váš uzol má |
+| Doručené príjemcovi | Prišlo potvrdenie pre priamu správu |
+| Doručené príjemcovi · overené | Najsilnejšie potvrdenie. Potvrdenie nieslo dôkaz, ktorý mohol vytvoriť iba príjemca. Vyžaduje firmvér 2.8.1 alebo novší |
+| Dôkaz doručenia zlyhal | Niečo potvrdilo správu bez kľúča, ktorý drží len príjemca, takže potvrdenie nedokazuje, že ju príjemca dostal |
+| Doručené do meshu | Pri vysielaní na kanál správa dosiahla mesh (vysielania nemajú potvrdenie pre každého príjemcu) |
+| Preposlané, príjemcom nepotvrdené | Pri priamej správe, zobrazené vo výstražnej farbe — správa bola preposlaná, ale ešte neprišlo žiadne potvrdenie |
+| Smerovanie cez reťaz SF++… | Smerovaná alebo ukladaná reťazcom Store & Forward Plus Plus |
+| Potvrdené na reťazi SF++ | Doručenie potvrdené cez reťaz SF++ |
+| Chyba | Doručenie zlyhalo — klepnite na stav a zistíte konkrétny dôvod (pozri [Chyby doručenia](#delivery-errors)) |
 
-Tap the status under any message you sent to open its delivery details. For a failed message, or a direct message marked **Relayed, not confirmed by recipient**, choose **Resend** to send it again. The message keeps its place in the conversation and its status starts over. **Resend** isn't offered for **Channel/key mismatch** or **Message is too large to send**, which a second attempt can't fix, or in an archived conversation.
+Klepnite na stav pod ľubovoľnou správou, ktorú ste odoslali, a otvorte jej podrobnosti doručenia. Pri neúspešnej správe alebo pri priamej správe označenej **Preposlané, príjemcom nepotvrdené** vyberte **Odoslať znova**, aby sa poslala znova. Správa si zachová svoje miesto v konverzácii a jej stav začne odznova. **Odoslať znova** sa neponúka pri **Nesúlad kanála/kľúča** alebo **Správa je príliš veľká na odoslanie**, ktoré druhý pokus nevyrieši, ani v archivovanej konverzácii.
 
-The same dialog names the relaying node: for a channel message the node that relayed it, and for a direct message the node that relayed the acknowledgment back, such as **Ack relayed by Ridge (0x5A)**. A packet carries only the last byte of the relay's node ID, so the name is the app's best match among the nodes it knows and can be wrong. No line appears when no relay was recorded, when the acknowledgment came straight back from the recipient, or when your node got it over MQTT. An acknowledgment that crossed an MQTT bridge and then reached your node over LoRa names its last LoRa relay, if your node runs firmware 2.7.5 or later.
+Ten istý dialóg pomenuje uzol, ktorý správu preposlal: pri správe na kanál uzol, ktorý ju preposlal, a pri priamej správe uzol, ktorý preposlal potvrdenie späť, napríklad **Potvrdenie preposlal Ridge (0x5A)**. Paket nesie len posledný bajt ID uzla preposielača, takže názov je najlepšia zhoda aplikácie medzi uzlami, ktoré pozná, a môže byť nesprávny. Riadok sa nezobrazí, ak sa preposielač nezaznamenal, ak potvrdenie prišlo priamo od príjemcu alebo ak ho váš uzol dostal cez MQTT. Potvrdenie, ktoré prešlo mostom MQTT a potom sa k vášmu uzlu dostalo cez LoRa, pomenuje svoj posledný preposielač LoRa, ak váš uzol beží na firmvéri 2.7.5 alebo novšom.
 
-### Delivery Errors
+### Chyby doručenia
 
-When a message fails to deliver, the error indicator shows what went wrong:
+Keď správa nedoručí, indikátor chyby ukáže, čo sa pokazilo:
 
-| Chyba                            | Meaning                                                                                                                                                                                                                                                                                                                                   | What to Do                                                                                                                            |
-| -------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| Žiadna trasa                     | No path exists to the destination node                                                                                                                                                                                                                                                                                                    | The recipient may be offline or out of mesh range. Try later or move closer.                          |
-| No radio interface               | No radio interface available to send                                                                                                                                                                                                                                                                                                      | Check that your node is connected and available.                                                                      |
-| Failed to deliver to mesh        | Retries exhausted. The same label covers three underlying causes — a relay refusing (NAK), a plain timeout, and running out of retransmits. A message a relay already acknowledged keeps **Delivered to mesh** or **Relayed, not confirmed by recipient** when its retransmits run out | Move closer, improve signal, or wait for conditions to improve. Tap the error for the specific cause. |
-| Rate limited                     | The mesh is throttling you for sending too fast                                                                                                                                                                                                                                                                                           | Wait before sending again.                                                                                            |
-| Not authorized                   | The destination refused the request                                                                                                                                                                                                                                                                                                       | Check you have the right channel and keys for that node.                                                              |
-| Recipient needs your key         | Direct-message encryption could not complete because the other node does not have your public key yet                                                                                                                                                                                                                                     | Exchange node info — the key travels with it. Common on a first DM to a new contact.                  |
-| Recipient key unavailable        | You do not have the recipient's public key                                                                                                                                                                                                                                                                                                | Wait for their node info to arrive, or ask them to broadcast it.                                                      |
-| Could not send encrypted message | Encryption failed for this direct message                                                                                                                                                                                                                                                                                                 | Verify both nodes have exchanged keys and are on compatible firmware.                                                 |
-| Admin session expired            | A remote-admin session timed out                                                                                                                                                                                                                                                                                                          | Reopen the remote node's settings to start a new session.                                                             |
-| Admin key not authorized         | The target node does not accept your admin key                                                                                                                                                                                                                                                                                            | Verify the admin key matches on both nodes.                                                                           |
-| Channel/key mismatch             | Destination channel/key does not match                                                                                                                                                                                                                                                                                                    | Verify both nodes share the same channel and PSK.                                                                     |
-| Message is too large to send     | Message exceeds maximum payload size                                                                                                                                                                                                                                                                                                      | Shorten the message and try again.                                                                                    |
-| No app response                  | App or plugin did not respond to the request                                                                                                                                                                                                                                                                                              | Retry or check the destination app or module state.                                                                   |
-| Duty cycle limit                 | Regional airtime limit reached                                                                                                                                                                                                                                                                                                            | Wait for the duty cycle window to reset.                                                                              |
-| Invalid request                  | Malformed or invalid request                                                                                                                                                                                                                                                                                                              | Retry after updating or restarting the app if this persists.                                                          |
+| Chyba | Význam | Čo robiť |
+|-------|---------|------------|
+| Žiadna trasa | K cieľovému uzlu neexistuje cesta | Príjemca môže byť offline alebo mimo dosahu meshu. Skúste neskôr alebo sa priblížte. |
+| Žiadne rádiové rozhranie | Nie je dostupné rádiové rozhranie na odoslanie | Skontrolujte, či je váš uzol pripojený a dostupný. |
+| Nepodarilo sa doručiť do meshu | Pokusy sa vyčerpali. Rovnaký štítok pokrýva tri príčiny — preposielač odmietol (NAK), prostý časový limit a vyčerpanie opakovaní. Správa, ktorú preposielač už potvrdil, si ponechá **Doručené do meshu** alebo **Preposlané, príjemcom nepotvrdené**, keď sa jej opakovania vyčerpajú | Priblížte sa, zlepšite signál alebo počkajte, kým sa podmienky zlepšia. Klepnutím na chybu zistíte konkrétnu príčinu. |
+| Obmedzená rýchlosť | Mesh vás spomaľuje, lebo posielate príliš rýchlo | Pred ďalším odoslaním počkajte. |
+| Nie je oprávnenie | Cieľ žiadosť odmietol | Skontrolujte, či máte správny kanál a kľúče pre daný uzol. |
+| Príjemca potrebuje váš kľúč | Šifrovanie priamej správy sa nedokončilo, lebo druhý uzol ešte nemá váš verejný kľúč | Vymeňte si informácie o uzle — kľúč putuje s nimi. Bežné pri prvej DM novému kontaktu. |
+| Kľúč príjemcu nie je dostupný | Nemáte verejný kľúč príjemcu | Počkajte, kým príde jeho informácia o uzle, alebo ho požiadajte, aby ju vysielal. |
+| Šifrovanú správu nebolo možné odoslať | Šifrovanie tejto priamej správy zlyhalo | Overte, či si obidva uzly vymenili kľúče a bežia na kompatibilnom firmvéri. |
+| Relácia správcu vypršala | Relácia vzdialenej správy vypršala | Znovu otvorte nastavenia vzdialeného uzla, aby ste začali novú reláciu. |
+| Kľúč správcu nie je oprávnený | Cieľový uzol neprijíma váš kľúč správcu | Overte, že kľúč správcu sa zhoduje na obidvoch uzloch. |
+| Nesúlad kanála/kľúča | Cieľový kanál alebo kľúč sa nezhoduje | Overte, že obidva uzly zdieľajú rovnaký kanál a PSK. |
+| Správa je príliš veľká na odoslanie | Správa presahuje maximálnu veľkosť dát | Skráťte správu a skúste znova. |
+| Žiadna odpoveď aplikácie | Aplikácia alebo modul na žiadosť neodpovedal | Skúste znova alebo skontrolujte stav aplikácie alebo modulu na cieli. |
+| Limit duty cycle | Dosiahnutý regionálny limit vysielacieho času | Počkajte, kým sa okno duty cycle resetuje. |
+| Neplatná žiadosť | Poškodená alebo neplatná žiadosť | Skúste znova po aktualizácii alebo reštarte aplikácie, ak problém pretrváva. |
 
-> 💡 **Tip:** Most delivery errors resolve themselves. If a node is intermittently reachable, the mesh will retry. For persistent **No route** errors, check that intermediate Router nodes are online.
+> 💡 **Tip:** Väčšina chýb doručenia sa vyrieši sama. Ak je uzol občas dosiahnuteľný, mesh to zopakuje. Pri pretrvávajúcej chybe **Žiadna trasa** skontrolujte, či sú dostupné medziľahlé uzly typu Router.
 
-## Message Features
+## Funkcie správ
 
-### Quick Chat
+### Rýchly chat
 
-Pre-configured messages for rapid communication, useful when typing is impractical (gloves, small screen, urgent):
+Vopred nastavené správy pre rýchlu komunikáciu, užitočné, keď písanie nie je praktické (rukavice, malá obrazovka, naliehavosť):
 
-- The quick chat row is hidden until you turn it on. Open a conversation, tap the overflow menu in the top bar, then tap **Show quick chat menu**. **Hide quick chat menu** puts the row away again.
-- The row carries one built-in entry, the 🔔 alert bell. It appends an alert message that includes a bell character, which clients that support it flag as an alert. Every other button on the row is one you created.
-- Add, edit, reorder, and delete your own entries from the same overflow menu — tap **Quick chat options**.
+- Riadok rýchleho chatu je skrytý, kým ho nezapnete. Otvorte konverzáciu, klepnite na ponuku s tromi bodkami na hornom paneli a potom klepnite na **Zobraziť ponuku rýchleho chatu**. **Skryť ponuku rýchleho chatu** riadok zase schová.
+- Riadok nesie jednu vstavanú položku, zvonček 🔔 upozornenia. Pripojí správu s upozornením, ktorá obsahuje znak zvončeka; klienti, ktorí to podporujú, ju označia ako upozornenie. Každé ďalšie tlačidlo na riadku je také, ktoré ste vytvorili vy.
+- Pridávajte, upravujte, preraďujte a mažte vlastné položky z tej istej ponuky s tromi bodkami — klepnite na **Možnosti rýchleho chatu**.
 
-![Quick chat option](../../assets/screenshots/messages_quick_chat.png)
+![Voľba rýchleho chatu](../../assets/screenshots/messages_quick_chat.png)
 
-Each quick chat entry has a **Name** — the button label, capped at five characters, forced to uppercase, and filled in for you from the message text — and the **Message** it carries. A switch decides what tapping the button does. A new entry starts on **Instantly send**, so a tap sends the message straight away; turn the switch off and the label changes to **Append to message**, which puts the text in the input field for you to edit first.
+Každá položka rýchleho chatu má **Názov** — popis tlačidla, najviac päť znakov, vždy veľkými písmenami, a doplní sa za vás z textu správy — a **Správu**, ktorú prenáša. Prepínač určí, čo urobí klepnutie na tlačidlo. Nová položka začína na **Okamžite odoslať**, takže klepnutie pošle správu hneď; vypnite prepínač a štítok sa zmení na **Pripojiť k správe**, čo vloží text do vstupného poľa, aby ste ho mohli najprv upraviť.
 
-![New quick chat dialog with name, message, and instantly-send toggle](../../assets/screenshots/messages_edit_quick_chat.png)
+![Nový dialóg rýchleho chatu s názvom, správou a prepínačom okamžitého odoslania](../../assets/screenshots/messages_edit_quick_chat.png)
 
-### Searching Messages
+### Vyhľadávanie správ
 
-Search covers the full history of any conversation, from the chat screen:
+Hľadanie pokrýva celú históriu ľubovoľnej konverzácie z obrazovky chatu:
 
-1. Open a conversation (a channel or a direct message).
-2. Tap the **search icon** in the top bar.
-3. Type into the **Search messages…** field. The search runs as you type, across all stored messages in that conversation.
-4. Use the **N / M** result counter and the **previous / next arrows** to jump between matches, which are highlighted in the conversation.
+1. Otvorte konverzáciu (kanál alebo priamu správu).
+2. Klepnite na **ikonu hľadania** na hornom paneli.
+3. Píšte do poľa **Hľadať správy…**. Hľadanie beží, ako píšete, cez všetky uložené správy v tej konverzácii.
+4. Použite počítadlo výsledkov **N / M** a šípky **predchádzajúci / nasledujúci**, aby ste skočili medzi zhodami, ktoré sa zvýraznia v konverzácii.
 
-![Message search bar with result counter and previous/next arrows](../../assets/screenshots/messages_search_bar.png)
+![Lišta hľadania správ s počítadlom výsledkov a šípkami predchádzajúci/nasledujúci](../../assets/screenshots/messages_search_bar.png)
 
-Search stays within the conversation you opened it from and doesn't reach other channels or contacts. It matches the messages stored on your phone, so it works offline.
+Hľadanie zostáva v konverzácii, z ktorej ste ho otvorili, a nedosiahne na iné kanály ani kontakty. Prehľadáva správy uložené v telefóne, takže funguje aj offline.
 
-### Message filter
+### Filter správ
 
-The conversation's overflow menu also reaches the message filter, which hides messages containing words you list. **Message Filter** opens its settings, **Show N filtered** reveals what it hid in this conversation, and **Disable filter here** turns it off for this conversation alone. See [Settings — Modules & Admin](settings-module-admin) for the word list.
+Ponuka s tromi bodkami konverzácie tiež vedie k filtru správ, ktorý skrýva správy obsahujúce slová, ktoré uvediete. **Filter správ** otvorí jeho nastavenia, **Zobraziť N filtrovaných** odhalí, čo skryl v tejto konverzácii, a **Vypnúť filter tu** ho vypne len pre túto konverzáciu. Zoznam slov nájdete v [Nastavenia — Moduly a správca](settings-module-admin).
 
-### Message Bubbles
+### Bubliny správ
 
-Messages appear as chat bubbles — sent messages on the right, received messages on the left. Each bubble shows the sender, timestamp, and delivery status. Messages with replies include a quoted preview of the original message above the response.
+Správy sa zobrazujú ako bubliny chatu — odoslané vpravo, prijaté vľavo. Každá bublina ukazuje odosielateľa, čas a stav doručenia. Správy s odpoveďami obsahujú citovaný náhľad pôvodnej správy nad odpoveďou.
 
-### Text Formatting
+### Formátovanie textu
 
-Messages support lightweight inline **Markdown**. Received messages render the styling with the syntax characters removed:
+Správy podporujú ľahký inline **Markdown**. Prijaté správy zobrazia štýl bez syntaktických znakov:
 
-| Typ           | Syntax                         | Renders as           |
-| ------------- | ------------------------------ | -------------------- |
-| Bold          | `**bold**`                     | **bold**             |
-| Italic        | `*italic*`                     | _italic_             |
-| Strikethrough | `~~strike~~`                   | ~~strike~~           |
-| Inline code   | `` `code` ``                   | monospace `code`     |
-| Link          | `[label](https://example.com)` | a tappable **label** |
+| Typ | Syntax | Zobrazí sa ako |
+|------|--------|------------|
+| Tučné | `**tučné**` | **tučné** |
+| Kurzíva | `*kurzíva*` | *kurzíva* |
+| Prečiarknutie | `~~prečiarknuté~~` | ~~prečiarknuté~~ |
+| Inline kód | `` `kód` `` | monospace `kód` |
+| Odkaz | `[popis](https://example.com)` | klikateľný **popis** |
 
-When composing, focus the message field and type at least three characters to reveal a **formatting toolbar** below the input. Select text and tap a style to wrap it (tap again to remove it); with no selection, a style inserts an empty pair with the cursor between the markers. The link button opens a dialog to enter a URL. As you type, the field shows the styled text, but the message you send still contains the Markdown characters.
+Pri písaní sa zamerajte do poľa správy a napíšte aspoň tri znaky, aby sa pod vstupom zobrazil **panel formátovania**. Označte text a klepnite na štýl, aby sa obalil (klepnutím znova sa odstráni); bez označenia štýl vloží prázdny pár s kurzorom medzi značkami. Tlačidlo odkazu otvorí dialóg na zadanie URL. Pole počas písania zobrazuje naformátovaný text, ale odoslaná správa stále obsahuje znaky Markdown.
 
-Formatting is carried as literal characters on the mesh, the same bytes the Apple client sends. Clients that don't support Markdown (older apps, plain firmware clients) show the raw `**`/`~~` characters. URLs, email addresses, and phone numbers are auto-linked whether or not you use Markdown.
+Formátovanie sa prenáša ako doslovné znaky na mesh, rovnaké bajty, aké posiela klient Apple. Klienti bez podpory Markdown (staršie aplikácie, čistí klienti firmvéru) zobrazia surové znaky `**`/`~~`. URL adresy, e-mailové adresy a telefónne čísla sa automaticky odkazujú, či používate Markdown alebo nie.
 
-### Mentions
+### Zmienky
 
-Type `@` while composing to mention a node — a picker suggests matching contacts as you type. In a received message, a mention appears as a highlighted chip showing the node's name; tap it to jump straight to that node's detail page.
+Napíšte `@` pri písaní, aby ste spomenuli uzol — výber navrhne zodpovedajúce kontakty, ako píšete. V prijatej správe sa zmienka zobrazí ako zvýraznený čip s menom uzla; klepnutím naň prejdete priamo na jeho stránku podrobností.
 
-### Reactions
+### Reakcie
 
-React to messages with emoji:
+Reagujte na správy emodži:
+- **Podržte dotykom** správu — alebo na ňu dvakrát klepnite — a nad bublinou sa zobrazí lišta rýchlych reakcií. Otvorenie lišty nič neodošle.
+- Lišta sa číta zľava: **Ďalšie akcie správy** (tri bodky), **Ďalšie reakcie** (pridať), potom vaše najpoužívanejšie emodži, najpoužívanejšie hneď vedľa tlačidla pridania.
+- Klepnutím na emodži na lište ho odošlete; klepnite na **Ďalšie reakcie**, aby ste otvorili celý výber, alebo kdekoľvek mimo lišty, aby ste ju zavreli bez odoslania. Reakcia je skutočný paket meshu, takže sa odošle, až keď vyberiete emodži.
+- Reakcie sa zobrazia pod bublinou správy
+- Na tú istú správu môže reagovať viacero používateľov
+- Reagovať môžete na vlastné aj na cudzie správy
+- Klepnutím na odznak reakcie zistíte, kto reagoval. Prijatá reakcia pomenuje uzol, ktorý ju preposlal, a podrobnosti doručenia vašej reakcie pomenujú preposielač rovnako ako odoslaná správa
 
-- **Touch & hold** a message — or double-tap it — to raise a quick reaction bar above the bubble. Opening the bar sends nothing.
-- Tap an emoji in the bar to send it; tap **More reactions** to open the full picker, or anywhere outside
-  the bar to dismiss it without sending. A reaction is a real mesh packet, so it only goes out
-  when you pick an emoji.
-- Reactions appear below the message bubble
-- Multiple users can react to the same message
-- React to your own messages or others' messages
-- Tap a reaction badge to see who reacted. A received reaction names the node that relayed it, and the delivery details of your own reaction name the relay the same way a sent message does
+![Odznaky emodži reakcií zobrazené pod správou](../../assets/screenshots/messages_reaction.png)
 
-![Emoji reaction badges displayed beneath a message](../../assets/screenshots/messages_reaction.png)
+Reakcie využívajú menej šírky pásma meshu ako plné textové správy.
 
-Reactions use less mesh bandwidth than full text messages.
+### Odpovedanie
 
-### Replying
+**Potiahnite správu doprava**, aby ste na ňu odpovedali — písací panel sa otvorí s citovanou správou.
+Potiahnutie za prah odpovede aktivuje akciu; pustenie pred ním sa vráti späť bez odoslania.
+Odpoveď je tiež v paneli akcií, ktorý sa otvára podržaním dotykom a potom klepnutím na **Ďalšie akcie správy**.
 
-**Swipe a message to the right** to reply to it — the composer opens with that message quoted.
-Swiping past the reply threshold arms the action; releasing before it springs back with nothing sent.
-Reply is also in the actions sheet, reached by touching & holding and then tapping **More message actions**.
+### Oddeľovače dní
 
-### Day Separators
+Správy sú zoskupené podľa dňa. Oddeľovač nad prvou správou každého dňa hovorí **Dnes** alebo **Včera** pre dva najnovšie dni a pre staršie dátum.
 
-Messages are grouped by day. The separator above the first message of each day reads **Today**
-or **Yesterday** for the two most recent days, and the date itself for older ones.
+### Prejsť na najnovšie
 
-### Jump to Latest
+Keď sa prechádza späť v konverzácii, objaví sa ovládanie prechodu na najnovšie. Keď prídu správy, kým ste posunutí hore, pomenuje posledného odosielateľa a pripočíta počet ďalších neprečítaných správ. Ten počet sú správy, nie osoby: päť neprečítaných od jednej osoby sa zobrazí ako jej meno **+4**.
 
-Scrolling back through a conversation raises a jump-to-latest control. When messages arrive
-while you are scrolled up, it names the most recent sender and adds a count of the other unread
-messages. That count is messages, not people — five unread from one person reads as their name
-**+4**.
+### Akcie so správou
 
-### Message Actions
+Podržte správu dotykom alebo na ňu dvakrát klepnite, aby sa otvorila lišta rýchlych reakcií, potom klepnite na **Ďalšie akcie správy** (ikona s tromi bodkami na tejto lište), aby sa otvoril panel akcií. Riadok emodži vedie navrchu panela — tam sú reakcie. Pod ním sa na správe, ktorej podpis váš uzol overil voči kľúču odosielateľa, zobrazí **Podpísané · overené**, a **Doručenie overené**, **Dôkaz doručenia zlyhal** alebo **Dôkaz doručenia nekontrolovaný** sa zobrazí, keď potvrdenie vašej správy nieslo dôkaz doručenia. Nasleduje čas správy a stav doručenia a pri prijatej správe uzol, ktorý vám ju preposlal, napríklad **Preposlal Ridge (0x5A)**. Žiadny preposielač sa nezobrazí pri správe priamo od odosielateľa alebo pri správe, ktorú váš uzol dostal cez MQTT. Správa, ktorá prešla mostom MQTT a potom sa k vášmu uzlu dostala cez LoRa, ukáže svoj posledný preposielač LoRa, ak váš uzol beží na firmvéri 2.7.5 alebo novšom. Potom sú tu tieto akcie:
 
-Touch & hold or double-tap a message to open the quick reaction bar, then tap **More message actions**
-(the overflow icon on that bar) to open the actions sheet. The emoji row runs across the top of the
-sheet — that is where reactions live. Beneath it, **Signed · verified** appears on a message whose
-signature your node checked against the sender's key, and **Delivery proven**, **Delivery proof
-failed**, or **Delivery proof unchecked** appears when the acknowledgment for your message carried
-a delivery proof. The message's timestamp and delivery status follow, and for a received message
-the node that relayed it to you, such as **Relayed by Ridge (0x5A)**. No relay shows for a message
-heard directly from its sender or one your node got over MQTT. A message that crossed an MQTT bridge
-and then reached your node over LoRa shows its last LoRa relay, if your node runs firmware 2.7.5 or
-later. Then these actions:
+- **Odpovedať** — citovať správu vo vašej odpovedi
+- **Kopírovať** — skopírovať text správy do schránky
+- **Preložiť** — preložiť prijatú správu do jazyka vášho zariadenia a prepínať medzi originálom a prekladom (len zostava Google Play; používa preklad v zariadení). Prvý preklad do jazyka vyzve na stiahnutie jednorazového jazykového modelu a povie jeho veľkosť, potom preloží, keď sťahovanie skončí. Ak sťahovanie zlyhá alebo je správa už vo vašom jazyku, aplikácia to povie namiesto prekladu
+- **Vybrať** — spustiť výber viacerých, aby ste mohli naraz pracovať s viacerými správami
+- **Stlmiť správy z tohto zariadenia na tomto kanáli** — (len kanály, nie vaše vlastné správy) vyberte dĺžku stlmenia zo zoznamu. Správy sa aj tak ukladajú a zostávajú viditeľné; vypnuté sú len oznámenia a zvuk, a iba na tomto jednom kanáli. Vedľa názvu stlmeného zariadenia sa zobrazí malá ikona reproduktora a tá istá položka ponuky sa zmení na **Zrušiť stlmenie tohto zariadenia na tomto kanáli**. Stlmenie prežije reštart aplikácie
+- **Zmazať** — odstrániť správu z tohto telefónu. Funguje pri ľubovoľnej správe v konverzácii, vašej alebo cudzej, a neodstráni ju z uzla ani telefónu nikoho iného
 
-- **Reply** — quote the message in your response
-- **Copy** — copy the message text to the clipboard
-- **Translate** — translate a received message into your device language, and toggle between the original and translated text (Google Play build only; uses on-device translation). The first translation into a language asks to download a one-time language model and tells you its size, then translates once the download finishes. If the download fails, or the message is already in your language, the app says so instead of translating
-- **Select** — start multi-select, so you can act on several messages at once
-- **Delete** — remove the message from this phone. It works on any message in the conversation, yours or not, and does not remove it from anyone else's node or phone
+### Priorita správ
 
-### Message Priority
+Aplikácia posiela každú správu, ktorú napíšete, s rovnakou predvolenou prioritou — neexistuje žiadna núdzová ani výstražná úroveň na výber a nič v aplikácii nepovýši priamu správu nad vysielanie na kanál. Akékoľvek uprednostňovanie medzi nimi sa deje vo firmvéri, nie tu. (Aplikácia označuje niektoré svoje interné dáta, napríklad pakety správcu a traceroute, ako spoľahlivé alebo na pozadí, ale to nie je niečo, čo ovládate z písacieho panela správ.)
 
-The app sends every message you compose at the same, default priority — there is no
-emergency or alert tier to choose, and nothing in the app raises a direct message above a
-channel broadcast. Any prioritizing between them happens in firmware, not here. (The app
-does mark some of its own internal traffic, such as admin and traceroute packets, as
-reliable or background, but that is not something you control from the message composer.)
+### Limity správ
 
-### Message Limits
+- **Maximálna dĺžka:** 200 bajtov (zhruba 200 znakov pre ASCII text)
+- Limit 200 bajtov platí pre písací panel v aplikácii — samotný limit dát meshu je 233 bajtov, takže správy od iných odosielateľov (napr. App Functions) môžu prísť o niečo dlhšie
+- **Obmedzenie rýchlosti:** Mesh vynucuje spravodlivosť vysielacieho času; vysoký objem správ môže byť spomalený
+- **Doručenie:** Správy sa automaticky opakujú, ak sa neprijme potvrdenie
 
-- **Maximum length:** 200 bytes (approximately 200 characters for ASCII text)
-- The 200-byte cap applies to the in-app composer — the mesh payload limit itself is 233 bytes, so messages from other senders (e.g., App Functions) may arrive slightly longer
-- **Rate limiting:** The mesh enforces airtime fairness; heavy message volume may be throttled
-- **Delivery:** Messages are retried automatically if no acknowledgment is received
+## Osvedčené postupy
 
-## Best Practices
+- Kanály používajte na skupinovú koordináciu
+- Priame správy používajte na súkromnú komunikáciu medzi dvoma osobami
+- Správy držte krátke — šírka pásma meshu je obmedzená
+- Nastavte šifrovanie pre citlivú komunikáciu
 
-- Use channels for group coordination
-- Use direct messages for private person-to-person communication
-- Keep messages short — mesh bandwidth is limited
-- Configure encryption for sensitive communications
+## Súvisiace témy
 
-## Related Topics
-
-- [Nodes](nodes) — tap a node to start a direct message
-- [Settings — Radio & User](settings-radio-user) — configure channel encryption and presets
-- [MQTT](mqtt) — bridge channel messages to the internet
-- [Channel configuration](https://meshtastic.org/docs/configuration/radio/channels) — detailed channel settings on meshtastic.org
+- [Uzly](nodes) — klepnutím na uzol začnete priamu správu
+- [Nastavenia — Rádio a používateľ](settings-radio-user) — nastavte šifrovanie kanálov a predvoľby
+- [MQTT](mqtt) — premostite správy kanálov na internet
+- [Konfigurácia kanálov](https://meshtastic.org/docs/configuration/radio/channels) — podrobné nastavenia kanálov na meshtastic.org

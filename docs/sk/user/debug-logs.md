@@ -1,9 +1,9 @@
 ---
-title: Debug Logs
-parent: User Guide
+title: Ladiace protokoly
+parent: Používateľská príručka
 nav_order: 22
-last_updated: 2026-11-15
-description: View and export the app's own debug logs from inside the app, and attach a capture to a GitHub issue to help diagnose bugs — no adb required.
+last_updated: 2026-11-16
+description: View and export the app's own debug logs from inside the app, and attach a capture to a bug report to help diagnose bugs — no adb required.
 aliases:
   - debug-logs
   - logcat
@@ -11,68 +11,69 @@ aliases:
   - bug-report
 ---
 
-# Debug Logs
+# Ladiace protokoly
 
-When something misbehaves, the app's debug logs are the single most useful thing you can attach to a bug report. MT_SW can capture them **for you, from inside the app** — you don't need `adb` or any desktop tooling to collect them.
+Keď sa niečo správa chybne, ladiace protokoly aplikácie sú najužitočnejšia vec, akú môžete priložiť k hláseniu chyby. MT_SW ich dokáže zachytiť **za vás, priamo v aplikácii** — na ich zber nepotrebujete `adb` ani žiadne nástroje pre počítač.
 
-Open the **Debug Panel** from **Settings → Advanced → Debug Panel**.
+Otvorte **Ladiaci panel** cez **Nastavenia → Rozšírené → Ladiaci panel**.
 
-If you're filing an issue, export your logs (see [Exporting](#exporting)) and attach the `.txt` file to your report on the [Meshtastic-Android issue tracker](https://github.com/meshtastic/Meshtastic-Android/issues). A log capture that covers the moment the problem happened turns "it doesn't work" into something a developer can actually track down.
+Ak zakladáte hlásenie, exportujte si protokoly (pozri [Export](#exporting)) a priložte súbor `.txt` k hláseniu: chyby MT_SW hláste cez **Nastavenia → Nahlásiť chybu alebo nápad** (náš Discord, skupiny a mesh); iba keď sa chyba vyskytne aj v pôvodnej aplikácii, môžete ju nahlásiť v [zozname problémov Meshtastic-Android](https://github.com/meshtastic/Meshtastic-Android/issues). Zachytený záznam, ktorý pokrýva moment, keď problém nastal, premení „nefunguje to“ na niečo, čo vývojár naozaj dokáže vysledovať.
 
-## The two tabs
+## Dve záložky
 
-The Debug Panel has three tabs:
+Ladiaci panel má štyri záložky (**Protokoly zariadenia** je doplnok MT_SW):
 
-- **Packets** — the decoded mesh traffic your node has sent and received (protocol-level messages). Useful for diagnosing mesh and routing behavior.
-- **App logs** — the app's own diagnostic log (Android _logcat_), including warnings, errors, and stack traces from the app itself. This is usually what a bug report needs.
-- **Mirror** — a live view of the connected node's screen with remote controls; see [Mirror](#mirror).
+- **Pakety** — dekódovaná sieťová komunikácia mesh, ktorú váš uzol odoslal a prijal (správy na úrovni protokolu). Užitočné na diagnostiku správania mesh a smerovania.
+- **Protokoly aplikácie** — diagnostický protokol samotnej aplikácie (Androidový _logcat_), vrátane varovaní, chýb a výpisov zásobníka z aplikácie. Zvyčajne to hlásenie chyby potrebuje.
+- **Protokoly zariadenia** — živé protokoly, ktoré posiela samotné rádio (rovnaké ako na jeho sériovom porte), s hľadaním, farbami úrovní a exportom. Najprv zapnite „Ladiace protokoly“ v bezpečnostných nastaveniach zariadenia. Cez Bluetooth funguje s ľubovoľným firmvérom; cez Wi-Fi a USB iba s firmvérom MT_SW.
+- **Zrkadlo** — živý pohľad na displej pripojeného uzla s diaľkovým ovládaním; pozri [Zrkadlo](#mirror).
 
-The **Packets** and **App logs** tabs each have their own **export** button and produce their own file, so you can grab whichever is relevant — or both.
+Záložky **Pakety** a **Protokoly aplikácie** majú každá vlastné tlačidlo **export** a vytvárajú vlastný súbor, takže si môžete vziať, ktorý je relevantný — alebo oba.
 
-## Viewing packets
+## Prezeranie paketov
 
-The **Packets** tab lists each logged packet; tap one to expand it, including its decoded payload where there is one.
+Záložka **Pakety** vypíše každý zaznamenaný paket; ťuknutím ho rozbalíte, vrátane dekódovaného obsahu, ak nejaký je.
 
-- **Search** — type in **Search in logs…** to highlight matches, and step between them with the arrows.
-- **Filters** — add your own text filters, or pick from **Preset Filters**: your own node ID, the broadcast address `!ffffffff`, `decoded`, today's date, and each port name. The match toggle switches between matching any filter and matching all of them.
-- **Settings** — the gear icon shows **Store mesh logs**, which turns writing packets to the log on or off, and **MeshLog retention period**, from one hour to a year, or **Never delete logs**.
-- **Clear Logs** — the delete icon removes every stored packet, after you confirm.
+- **Hľadanie** — napíšte do **Hľadať v protokoloch…** a zvýraznia sa zhody; šípkami medzi nimi prechádzate.
+- **Filtre** — pridajte vlastné textové filtre, alebo vyberte z **Predvolených filtrov**: vaše vlastné ID uzla, všesmerovú adresu `!ffffffff`, `decoded`, dnešný dátum a názov každého portu. Prepínač zhody určuje, či sa zhoduje ktorýkoľvek filter, alebo všetky.
+- **Nastavenia** — ikona ozubeného kolieska zobrazí **Ukladať mesh protokoly**, ktoré zapína alebo vypína zapisovanie paketov do protokolu, a **Doba uchovania protokolu MeshLog**, od jednej hodiny do roka, alebo **Nikdy nemazať protokoly**.
+- **Vymazať protokoly** — ikona mazania odstráni každý uložený paket po potvrdení.
 
-## Viewing app logs
+## Prezeranie protokolov aplikácie
 
-The **App logs** tab shows the most recent log lines from **this app only** — never other apps on your phone.
+Záložka **Protokoly aplikácie** zobrazuje najnovšie riadky protokolu iba z **tejto aplikácie** — nikdy z iných aplikácií v telefóne.
 
-- **Search** — type in the search box to filter to matching lines.
-- **Level filter** — the **V / D / I / W / E** chips toggle Verbose, Debug, Info, Warn, and Error lines. Tap a level to hide it; tap again to bring it back. Fatal lines are always shown.
-- **Refresh** — the refresh icon re-reads the latest logs.
+- **Hľadanie** — napíšte do vyhľadávacieho poľa, aby ste filtrovali na zodpovedajúce riadky.
+- **Filter úrovne** — čipy **V / D / I / W / E** prepínajú riadky Verbose, Debug, Info, Warn a Error. Ťuknutím na úroveň ju skryjete; ďalším ťuknutím ju vrátite. Riadky Fatal sa zobrazujú vždy.
+- **Obnoviť** — ikona obnovenia znovu načíta najnovšie protokoly.
 
-Error and warning lines are tinted so problems stand out.
+Riadky chýb a varovaní sú zafarbené, aby problémy vynikli.
 
-## Mirror
+## Zrkadlo
 
-The **Mirror** tab shows the screen of the connected node. It reads **Not connected to a device.** with no connection, and **Screen mirroring needs newer firmware** when the node does not report a display; the D-pad still sends keys in that case.
+Záložka **Zrkadlo** zobrazuje displej pripojeného uzla. Bez pripojenia hovorí **Nie je pripojené k zariadeniu.**, a keď uzol nehlási displej, **Zrkadlenie obrazovky vyžaduje novší firmvér**; smerové tlačidlá v tom prípade stále posielajú klávesy.
 
-- **Mirror off / Mirroring** — the switch streams the screen continuously, and **Refresh** fetches one frame. On an e-ink display prefer **Refresh**, since the screen updates slowly.
-- **D-pad** — arrow keys, **OK**, and **Back** press the node's buttons.
-- **Keyboard** — the **Keyboard** chip captures keys: arrows navigate, Enter is OK, Esc is back, and typed text reaches the node. On a node without a touch panel, tapping the mirrored screen toggles it too. On a touch-capable node, a tap or touch & hold on the image sends a touch, and a swipe sends one direction.
+- **Zrkadlo vypnuté / Zrkadlenie** — prepínač streamuje obrazovku nepretržite a **Obnoviť** načíta jeden snímok. Na e-ink displeji dávajte prednosť **Obnoviť**, lebo obrazovka sa aktualizuje pomaly.
+- **Smerové tlačidlá** — šípky, **OK** a **Späť** stlačia tlačidlá uzla.
+- **Klávesnica** — čip **Klávesnica** zachytáva klávesy: šípky navigujú, Enter je OK, Esc je späť a napísaný text sa dostane do uzla. Na uzle bez dotykového panela ťuknutie na zrkadlený obraz tiež prepína klávesnicu. Na uzle s dotykom ťuknutie alebo podržanie prstu na obraze pošle dotyk a potiahnutie pošle jeden smer.
 
-Mirroring stops when you leave the tab, and the controls are off on a managed node.
+Zrkadlenie sa zastaví, keď opustíte záložku, a ovládacie prvky sú na spravovanom uzle vypnuté.
 
-Mirroring needs firmware newer than 2.8.2 on a node running BaseUI. InkHUD nodes can't be mirrored, and Meshtastic UI (MUI) nodes only on firmware built with MUI mirroring, which no release enables, and only on boards that can also run BaseUI. An MUI node streams to one connection at a time, so a second app gets no picture until the first stops.
+Zrkadlenie vyžaduje firmvér novší ako 2.8.2 na uzle s BaseUI. Uzly InkHUD sa nedajú zrkadliť a uzly Meshtastic UI (MUI) iba s firmvérom zostaveným so zrkadlením MUI, ktoré žiadne vydanie nezapína, a iba na doskách, ktoré vedia bežať aj na BaseUI. Uzol MUI streamuje do jedného spojenia naraz, takže druhá aplikácia nedostane obraz, kým sa prvá nezastaví.
 
-## Exporting
+## Export
 
-Tap the **download** icon to save the current logs to a file. The app first shows a warning about what the file contains — confirm it, then choose where the file goes through the system file picker. The file is named with a timestamp (for example `meshtastic_logcat_20260701_143312.txt`) so repeated exports never overwrite each other. The same warning guards the **Packets** tab export.
+Ťuknutím na ikonu **sťahovania** uložíte aktuálne protokoly do súboru. Aplikácia najprv zobrazí varovanie o tom, čo súbor obsahuje — potvrďte ho a potom vyberte, kam súbor pôjde, cez systémový výber súborov. Súbor je pomenovaný časovou pečiatkou (napríklad `meshtastic_logcat_20260701_143312.txt`), takže opakované exporty si nikdy neprepíšu. Rovnaké varovanie chráni aj export záložky **Pakety**. Po varovaní aplikácia pýta formát: text alebo JSON (rovnaké údaje, bez kľúčov a hesiel, v štruktúrovanej podobe) pre protokoly paketov, protokoly zariadenia a logcat.
 
-Attach that file to your GitHub issue.
+Priložte ten súbor k hláseniu (pozri vyššie, kam ho poslať).
 
-> 🔒 **Privacy:** Exports automatically **redact** private keys, admin keys, session passkeys, and channel PSKs, and suppress raw packet bytes. Everything else stays — the file can contain your message text, precise locations, and node details. Read it before sharing it publicly, and share privately if you have any doubt.
+> 🔒 **Ochrana súkromia:** Exporty automaticky **zakryjú** súkromné kľúče, kľúče správcu, relačné prístupové kódy a kanálové PSK a potláčajú surové bajty paketov. Všetko ostatné zostáva — súbor môže obsahovať text vašich správ, presné polohy a údaje o uzloch. Prečítajte si ho pred verejným zdieľaním a ak máte pochybnosti, zdieľajte ho súkromne.
 
-## Desktop
+## Počítač
 
-The desktop app has no system logcat, so the **App logs** tab shows the app's own captured log output instead. Search, filtering, and export work the same way. Release builds capture Info, Warn, and Error lines; Verbose and Debug lines appear only in development builds.
+Aplikácia pre počítač nemá systémový logcat, takže záložka **Protokoly aplikácie** zobrazuje namiesto toho zachytený výstup protokolu samotnej aplikácie. Hľadanie, filtrovanie a export fungujú rovnako. Vydané zostavy zachytávajú riadky Info, Warn a Error; riadky Verbose a Debug sa zobrazia iba vo vývojových zostavách.
 
-## Related Topics
+## Súvisiace témy
 
-- [Help & In-App Docs](help-and-docs) — reading this documentation offline inside the app
-- [Connections](connections) — if the problem is getting connected to your node in the first place
+- [Pomoc a dokumentácia v aplikácii](help-and-docs) — čítanie tejto dokumentácie offline v aplikácii
+- [Pripojenia](connections) — ak je problém v tom, že sa vôbec pripojiť k uzlu

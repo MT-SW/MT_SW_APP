@@ -1,6 +1,6 @@
 ---
-title: Map & Waypoints
-parent: User Guide
+title: Mapa a waypointy
+parent: Používateľská príručka
 nav_order: 6
 last_updated: 2026-12-22
 description: View node positions on the map, create and share waypoints, manage map layers, Site Planner and signal surveys, and control position sharing and privacy.
@@ -16,264 +16,208 @@ aliases:
   - kml
 ---
 
-# Map & Waypoints
+# Mapa a waypointy
 
-The Map screen shows the geographic positions of nodes on your mesh, along with shared waypoints.
+Obrazovka Mapa zobrazuje geografické polohy uzlov vo vašom meshi spolu so zdieľanými waypointmi.
 
-In the web app the map, node maps, tracks, the traceroute map and the discovery map work on MapLibre, and the [Site Planner](#site-planner) and [map layers](#map-layers) work there too. Imported files and coverage estimates last until you reload or close the browser tab, and `.kmz` files can't be imported. Offline terrain downloads are in the Android and desktop apps only, and offline maps and the AR mesh view on Android only.
+V webovej aplikácii mapa, mapy uzlov, trasy, mapa traceroute a mapa objavovania fungujú na MapLibre a [Plánovač lokalít](#site-planner) aj [vrstvy mapy](#map-layers) fungujú tam tiež. Importované súbory a odhady pokrytia vydržia, kým obnovíte stránku alebo zatvoríte kartu prehliadača, a súbory `.kmz` sa nedajú importovať. Offline mapy a sťahovanie terénu sú len v aplikáciách pre Android a počítač.
 
-## Map View
+## Zobrazenie mapy
 
-The map displays:
+Mapa zobrazuje:
+- **Polohy uzlov** — farebné značky pre každý uzol, ktorý hlási polohu
+- **Waypointy** — zdieľané body záujmu
+- **Vaša poloha** — vaša aktuálna GPS poloha
 
-- **Node positions** — colored markers for each node reporting location
-- **Waypoints** — shared points of interest
-- **Your position** — your current GPS location
+### Značky uzlov
 
-### Node Markers
+Každý uzol, ktorý hlási polohu, sa zobrazuje ako značka **čip uzla** s krátkym názvom uzla. Čip má farbu vlastnej identity uzla (stálu farbu odvodenú z jeho čísla uzla) — je to ten istý čip ako v zozname uzlov, takže uzol vyzerá všade rovnako. Farba značky **nekóduje** stav online/offline. Keď sa poloha uzla aktualizuje živo, jeho značka na chvíľu pulzuje. Klepnutím na čip sa otvoria podrobnosti o uzle.
 
-Each node that reports a position is shown as a **node chip** marker displaying the node's short name. The chip is colored by the node's own identity color (a stable color derived from its node number) — the same chip used in the node list, so a node looks the same everywhere. Marker color does **not** encode online/offline status. When a node's position updates live, its marker briefly pulses. Tapping a chip opens that node's details.
+### Ovládanie mapy
 
-Nodes within 5 m of each other, which is common when they share a reduced position precision or sit at one site, are drawn as one chip with a count on its corner, showing a favorite or your own node when one is there. Tapping it lists every node at that spot, favorites first. Nearby markers are clustered as you zoom out. Tapping a cluster zooms in to fit its nodes, and a cluster whose nodes all share one spot lists them instead. With **Show Precision Circles** on, each spot's circle stays visible inside a cluster too.
+- **Priblíženie** — štipnutím alebo tlačidlami +/-
+- **Posúvanie** — potiahnite a preskúmajte
+- **Stred** — klepnite na tlačidlo polohy a mapa bude sledovať vašu polohu
+- **Klepnutie na uzol** — klepnite na značku uzla a zobrazíte podrobnosti
 
-### Map Controls
+Plávajúci panel nástrojov poskytuje rýchly prístup ku kompasu, výberu typu mapy a vrstiev, filtrom uzlov, Plánovaču lokalít a sledovaniu polohy. Klepnutím na kompas obnovíte orientáciu na sever, alebo klepnutím na tlačidlo polohy budete sledovať svoju aktuálnu polohu. Keď mapa sleduje vás, kompas namiesto toho zapína a vypína zámok smeru, takže sa mapa otáča spolu s telefónom. V zostavách **Google Play** sa k nim pridá tlačidlo obnovenia, kým sa zobrazuje sieťová vrstva; v zostavách **FOSS** a **Desktop** obnovte sieťovú vrstvu z jej vlastného riadku v paneli vrstiev.
 
-- **Zoom** — pinch or use +/- buttons
-- **Pan** — drag to explore
-- **Center** — tap the location button to follow your position
-- **Node tap** — tap a node marker to view details
+![Plávajúci panel nástrojov mapy s ovládaním kompasu, filtra, obnovenia a polohy](../../assets/screenshots/map_controls_overlay.png)
 
-The floating toolbar provides quick access to the compass, the map type and layers pickers, node filters, Site Planner, and location tracking. Tap the compass to reorient north-up, or tap the location button to follow your current position. While the map follows you, the compass instead turns heading lock on and off, so the map rotates with the phone. On **Google Play** builds a refresh button joins them while a network layer is showing; on **FOSS** and **Desktop**, refresh a network layer from its own row in the layers sheet instead.
+### Filtrovanie mapy
 
-![Map floating toolbar with compass, filter, refresh, and location controls](../../assets/screenshots/map_controls_overlay.png)
+Klepnite na tlačidlo filtra v plávajúcom paneli nástrojov a otvorte **Filtrovať mapu**. **Zobrazenie** určuje, čo sa kreslí: **Iba obľúbené**, **Zobraziť waypointy**, **Zobraziť kruhy presnosti** a posuvník, ktorý skryje uzly, o ktorých sa dlho nič nepočulo. **Roly uzlov** je čip pre každú rolu zariadenia plus **Všetky**, aby sa zobrazili všetky roly; vybraný čip znamená, že sa rola zobrazuje. **Uzly** ďalej zužujú výber pomocou **Skryť offline uzly**, **Zobraziť iba priame uzly**, **Iba podpísané**, **Iba šifrované**, **Vylúčiť MQTT**, **Zobraziť ignorované uzly** a **Zahrnúť neznáme** — rovnaké pravidlá ako [prepínače filtrov](nodes) v zozname uzlov.
 
-### Filtering the Map
+Bodka na tlačidle filtra znamená, že aspoň jeden filter skrýva uzly — skontrolujte ju, skôr než usúdite, že mesh je ticho. Vypnutie **Zobraziť waypointy** skryje všetky waypointy vrátane vašich vlastných. **Zobraziť ignorované uzly** ich pridá na mapu namiesto toho, aby zobrazil iba ich — na rozdiel od **Zobraziť iba ignorované uzly** v zozname uzlov.
 
-Tap the filter button in the floating toolbar to open **Filter map**. **Display** controls what is drawn: **Only Favorites**, **Show Waypoints**, **Show Precision Circles**, and a slider that hides nodes not heard from recently. **Node roles** is a chip per device role, plus **All** to show every role; a selected chip means that role is shown. **Nodes** narrows the set further with **Hide offline nodes**, **Only show direct nodes**, **Signed only**, **Encrypted only**, **Exclude MQTT**, **Show ignored nodes**, and **Include unknown** — the same rules as the node list's [filter toggles](nodes).
+## Zobrazenie AR siete
 
-A dot on the filter button means at least one filter is hiding nodes — check it before concluding the mesh is quiet. Turning **Show Waypoints** off hides every waypoint, including your own. **Show ignored nodes** adds them to the map rather than showing only them — unlike the node list's **Only show ignored Nodes**.
+Zobrazenie siete kreslí uzly a waypointy cez kameru telefónu, každý v smere a vo výške, kde sa nachádza, s jeho vzdialenosťou a vekom jeho polohy. Potrebuje zadnú kameru a senzor orientácie, preto sa zobrazuje iba na telefónoch Android, ktoré majú oboje, v zostavách Google Play aj FOSS. Na počítači nie je dostupné. Pri otvorení sa najprv pýta na prístup ku kamere a potom na polohu.
 
-## AR mesh view
+Klepnite na tlačidlo zobrazenia siete (**Otvoriť zobrazenie siete**) medzi tlačidlami mapy, vedľa plánovača, aby ste videli celú mesh sieť. Zobrazenie sa najprv otvorí ako **panoráma terénu**: horizont do všetkých strán, tak ako ho vidno z miesta, kde stojí váš uzol (jeho poloha a výška), s uzlami umiestnenými na ňom. Miesto zmeníte tlačidlom „Z“: váš uzol (predvolene), tento telefón, akýkoľvek iný uzol s polohou alebo ručne zadaná poloha. Výška antény sa predvolene odvodí z nadmorskej výšky uzla („Z uzla“) a dá sa nastaviť ručne (2, 5, 10, 20, 30 m). Uzly sa kreslia ako na mape (farebný štítok s krátkym názvom) s **zeleným** obrysom, keď stoja nad hrebeňom pred nimi, a **červeným**, keď ich hrebeň zakrýva. Potiahnutím otáčate pohľad, vyberiete rozsah terénu (2, 5, 15, 25, 40, 80 alebo 100 km; načíta iba terén) a samostatne „Uzly do“ (25, 50, 100, 200, 500 alebo 1000 km; predvolene 100 km; uzly za rozsahom terénu sa stále kreslia a skrývajú ich len kopce v načítanom teréne), a klepnutím na uzol otvoríte jeho podrobnosti. „Možnosti“ nastavujú výšku antén zobrazených uzlov, faktor rádiového horizontu (4/3, alebo 1 pre čisto geometrický), zorné pole (60°–360°) a zobrazenie len uzlov v dohľade a názvov. V „Možnostiach“ môžete tiež zapnúť **Budovy** (predvolene vypnuté): horizont sa zdvihne o budovy z OpenStreetMap. Stiahnete ich raz („Stiahnuť budovy“, okolo pripojeného rádia: všetky budovy do 15 km, len vysoké — osem poschodí alebo 20 m a viac — pri 25, 50 alebo 100 km) a čítajú sa zo zariadenia, takže otvorenie panorámy zostáva rýchle; „Vymazať uložené budovy“ ich odstráni. Je to len geometria: uzol v dohľade môže byť stále mimo dosahu rádia, o čom rozhoduje profil spoja v plánovači. Terén pochádza z rovnakého zdroja ako plánovač (potrebný je internet) a metóda z zobrazenia Horizon v MeshRF (GPL-3.0). Ikona kamery hore prepína na zobrazenie kamery opísané nižšie a späť z kamery sa vrátite na panorámu. Trasa alebo traceroute sa otvorí rovno v zobrazení kamery. Zobrazenie je filtrované rovnakými nastaveniami **Filtrovať mapu** ako mapa. Ponuka podržania v zozname uzlov, stránka podrobností uzla, jeho list kompasu, jeho záznam polohy a mapa traceroute tiež otvárajú zobrazenie. Otvorené z uzla zobrazuje iba ten uzol, plus trasu alebo cestu, odkiaľ ste prišli. Panoráma sa otáča s telefónom (tlačidlo **Kompas**; dotyk zobrazenia kompas vypne, aby ste sa mohli rozhliadať rukou). Tlačidlo **Presunúť** zobrazuje tú istú mapu ako hlavná (podklad, priblíženie, uzly ako farebné štítky) s krížom v strede: presuňte ju a pustite, a panoráma sa prekreslí z nového miesta, kdekoľvek v oblasti (**Späť na môj uzol** obnoví predvolené miesto). Prepínač **Iba obľúbené** v „Možnostiach“ zobrazí len obľúbené uzly. Uzly, ktoré nehlásia presnú polohu, dostanú **kruhy presnosti**: pozemný kruh na mape presunu, elipsu s veľkosťou neistoty v panoráme; vypnete ich v „Možnostiach“. Rozsah, výšky antén, faktor rádiového horizontu a rozsah uzlov sa pamätajú. Zobrazenie používa rovnaké farby ako zvyšok aplikácie. „Možnosti“ obsahujú aj **Offline terén**: tlačidlo „Uložiť terén“ uloží do zariadenia terén okolo miesta, odkiaľ sa díva, pre každý rozsah až po ten zvolený v „Koľko terénu uložiť“ (2, 5, 15, 25, 40, 80 alebo 100 km; predvolene 100 km) (zaberie približne desiatky až niekoľko desiatok MB a veľkosť sa zobrazí). Uložený terén funguje bez internetu a panoráma aj plánovač spojov ho používajú; „Vymazať uložený terén“ ho odstráni. Vzhľad terénu (vyhladené hrebene, údolná hmla, textúra skál, lesy, teplé nízke slnečné svetlo) závisí od nastavenia **Kvalita panorámy** v „Ďalších možnostiach“: _Automaticky_ (predvolene: začne na najlepšej a sama sa stupňuje nadol, keď obraz trhá), _Najlepšia_, _Veľmi dobrá_ alebo _Dobrá_ (ľahká). Ručný výber vypne automatický režim. Hrebene majú sklenený prechod s jemným obrysom; textúru skál a lesa (zrnitosť a tmavý les na svahoch) zapína samostatne nastavenie **Textúra skál a lesa** (predvolene vypnuté).
 
-The mesh view draws nodes and waypoints over the phone's camera, each in the direction and at the height where it stands, with its distance and the age of its position. It needs a back camera and an orientation sensor, so it appears only on Android phones that have both, on Google Play and FOSS builds alike. It isn't available on Desktop. On opening, it asks for camera access and then location.
+- **Klepnutie** na uzol otvorí jeho stránku podrobností, alebo na waypoint otvorí jeho info.
+- **Podržte dotykom** uzol alebo waypoint a nájdite ho. Zobrazenie ukáže, o koľko sa otočiť a naklonit, telefón cvakne, ako sa približujete, a jednorazovo pulzuje, keď ste na cieli.
+- Uzol, ktorého neistota polohy pokrýva vaše vlastné miesto, nemá zmysluplný smer, preto ide namiesto toho na radar dole. Namierte telefón nadol, aby sa radar zväčšil.
+- Geofencie waypointov sú vyznačené obrysom a zobrazenie oznámi, keď ste vnútri jedného.
+- [Prieskum signálu](#signal-survey) zobrazené na mape sa kreslia na zemi okolo vás, rovnakými farbami, až do asi 300 m. Keď prieskum zaznamenáva, zobrazenie to oznámi počtom odčítaní, takže môžete prejsť trasu a sledovať, ako sa pokrytie dopĺňa.
 
-Tap the mesh view button (**Open mesh view**) in the map's top bar to see the whole mesh, filtered by the same **Filter map** settings as the map. The node list's touch & hold menu, a node's detail page, its compass sheet, its position log, and a traceroute map open the view too. Opened from a node, it shows only that node, plus the track or route you came from.
+Keď poloha vášho telefónu nemá nadmorskú výšku, ciele sú v rovnej úrovni s vami a zobrazenie uvádza, že výška je približná. Bez prístupu ku kamere alebo keď je telefón príliš horúci, zobrazenie pokračuje ako kompas.
 
-- **Tap** a node to open its detail page, or a waypoint to open its info.
-- **Touch & hold** a node or waypoint to find it. The view says how far to turn and tilt, the phone ticks as you turn closer, and it pulses once you are on target.
-- A node whose position uncertainty covers your own spot has no meaningful direction, so it goes on the radar at the bottom instead. Point the phone down to enlarge the radar.
-- Waypoint geofences are outlined, and the view says when you are inside one.
-- [Signal survey](#signal-survey) sessions shown on the map are painted on the ground around you, in the same colors, out to about 300 m. While a survey records, the view says so with its reading count, so you can walk a route and watch coverage fill in.
+## Waypointy
 
-When your phone's position has no altitude, targets sit level with you and the view says elevation is approximate. Without camera access, or while the phone is too hot, the view carries on as a compass.
+Waypointy sú zdieľané body záujmu, viditeľné pre všetkých vo vašom meshi.
 
-## 3D map on Android XR
+### Vytvorenie waypointu
 
-On an Android XR headset, the Google Play build adds a **Full Space** button. Full Space is the headset mode in which the app shares the room with 3D content. There the app stays as its own panel and gains a row of controls:
+Váš uzol musí byť pripojený — mapa ignoruje podržanie dotykom, keď nie je, lebo uloženie waypointu znamená jeho vysielanie.
 
-- **Home Space** leaves Full Space, and **3D map** opens or closes the terrain table.
-- **Map panel** docks the 2D map beside the app. **Open in panel**, at the top of a conversation or a node's details, docks that screen too, up to three at once. In Home Space it opens a separate window instead.
-- **MT_SW Hardware Showcase** puts your mesh's nodes on a wall rack and device models on a table, at real size.
-- **Passthrough** steps between the headset's own setting, a dimmed room and a hidden room, on headsets that let apps change it.
+1. Podržte prst na mape na požadovanom mieste.
+2. Zadajte názov a voliteľný popis.
+3. Vyberte ikonu/emodži pre waypoint.
+4. Klepnite na **Odoslať**, aby ste ho zdieľali s meshom.
 
-Turn a palm up to see a card with your node's name, connection, battery level and unread messages. Chirpy stands beside the app and reacts to messages, alerts and lost connections, and a new message plays a sound.
+Waypointy sa vždy vysielajú celému meshu na primárnom kanáli. Na rozdiel od správy nemôže byť waypoint adresovaný jednému kanálu ani poslaný ako priama správa.
 
-Full Space asks for head tracking, and for hand tracking for the palm card. The showcase, setting the table on a desk and scanning QR codes ask for access to the room's surfaces. Everything else works if you refuse. FOSS builds run on a headset as the flat app only.
+### Vlastnosti waypointu
 
-**3D map** stands a terrain table beside the app, built from the positions your nodes have shared and centered on your connected node when it has a position. **Show in 3D** in a node's details opens the table centered on that node. The table shows:
+| Vlastnosť | Popis |
+|----------|-------------|
+| Názov | Krátky identifikátor (najviac 29 znakov) |
+| Popis | Voliteľný dlhší popis |
+| Ikona | Emodži ako vizuálna značka na mape |
+| Uzamknutý | Ak je uzamknutý, upraviť alebo zmazať ho môže iba tvorca |
+| Expirácia | Voliteľný dátum a čas automatického odstránenia |
+| Geofencie | Voliteľná oblasť upozornenia na vstup/výstup — pozri [Geofencie waypointov](#waypoint-geofences) |
 
-- the terrain in relief, with any of the 2D map's raster base maps draped over it, satellite first, or in elevation colors when you pick **Elevation**
-- elevation contours when you turn on **Contours**, in meters or feet by your [units setting](units-and-locale)
-- buildings, where a downloaded offline region reaches zoom 13 or closer
-- nodes as chips like the 2D map's, with routers and other infrastructure nodes standing as towers
-- comets that fly along the links from each node your node hears, colored by signal quality, and along both directions of the last traceroute that had a route
+### Expirácia waypointu
 
-The table's control panel holds the base map and **Elevation** chips, **Contours**, **Buildings** and a **Zoom** slider, plus the credits for what is on the table. **Buildings** appears only when a downloaded region has them. The terrain downloads as the table builds, so it needs a network connection; if that fails the app says the terrain could not be loaded. With no positioned nodes there is no area to show. Where no terrain data exists, the ground is drawn flat.
+Waypoint zostáva, kým ho nezmažete, pokiaľ v editore waypointu nezapnete **Vyprší**. Prepínač nastaví expiráciu na osem hodín vopred; zmeňte ju pomocou výberov **Dátum** a **Čas**. Keď čas uplynie, waypoint sa odstráni, čo vyhovuje dočasným značkám, ako sú zborové body, nebezpečenstvá alebo miesta stretnutia.
 
-## Waypoints
+Expirované waypointy sa automaticky skryjú z mapy, aby nezahlcovali zobrazenie. Odpočet expirácie vychádza z absolútneho času, ktorý ste zvolili, a nie z trvania od vytvorenia alebo prijatia waypointu.
 
-Waypoints are shared points of interest, visible to everyone on your mesh.
+### Geofencie waypointov
 
-### Creating a Waypoint
+Ľubovoľný waypoint môže tiež definovať **geofenciu** — oblasť upozornenia —, aby ste vy alebo iní dostali oznámenie, keď uzol do nej vstúpi alebo z nej odíde:
 
-Your node must be connected — the map ignores a touch & hold while it is not, because saving a waypoint means broadcasting it.
+1. Nastavte **polomer geofencie** z predvolieb (alebo **Vypnúť**, aby ste ju zakázali), alebo klepnite na **Nastaviť oblasť na mape**, aby ste namiesto toho nakreslili vlastnú obdĺžnikovú oblasť.
+2. Keď je oblasť nastavená, zapnite **Oznámiť pri vstupe** a/alebo **Oznámiť pri výstupe**.
+3. Voliteľne zapnite **Iba obľúbené**, aby sa upozornenia týkali len vašich obľúbených uzlov.
 
-1. Touch & hold the map at the desired location.
-2. Enter a name and optional description.
-3. Choose an icon/emoji for the waypoint.
-4. Tap **Send** to share with the mesh.
+Keďže waypointy (a ich geofencie) sa vysielajú celému meshu, predvolene upozorňuje iba **tvorca**. Ak vám niekto iný zdieľa waypoint s geofenciou, jeho podrobnosti ponúknu voľbu **Oznámiť mi prechody**, aby ste aj vy mohli dostávať upozornenia na vstup a výstup.
 
-Waypoints always broadcast to the whole mesh on the primary channel. Unlike a message, a waypoint cannot be addressed to one channel or sent as a direct message.
+### Správa waypointov
 
-### Waypoint Properties
+- Klepnutím na waypoint zobrazíte jeho názov, popis a polomer geofencie. V zostavách **Google Play** prvé klepnutie otvorí informačnú bublinu značky — klepnite na bublinu, aby ste otvorili samotný waypoint
+- **Uzamknuté waypointy** môže na mesh zmeniť iba uzol, ktorý ich uzamkol
+- Odomknuté waypointy môže upraviť ktorýkoľvek člen meshu, keď je pripojený k uzlu — uloženie waypoint znovu vysiela
+- Potvrdením zmazania sa odstráni vaša vlastná kópia. Ak ho chcete odstrániť aj z máp všetkých ostatných, v dialógu zmazania vyberte **Zmazať pre všetkých**; toto políčko sa objaví iba pri waypointe, ktorý smiete meniť (odomknutý alebo uzamknutý vami), a len keď ste pripojení
 
-| Property   | Popis                                                                          |
-| ---------- | ------------------------------------------------------------------------------ |
-| Názov      | Short identifier (max 29 characters)                        |
-| Popis      | Optional longer description                                                    |
-| Icon       | Visual marker emoji on the map                                                 |
-| Zamknuté   | If locked, only the creator can edit or delete                                 |
-| Expiration | Optional auto-remove date and time                                             |
-| Geofence   | Optional enter/exit alert area — see [Waypoint Geofences](#waypoint-geofences) |
+## Vrstvy mapy
 
-### Waypoint Expiration
+Klepnite na ikonu vrstiev na mape a otvorte **Spravovať vrstvy mapy**. Importuje vaše vlastné prekrytia vo formáte `.kml`, `.kmz` alebo GeoJSON, vrátane prekrytí KMZ na zemi (georeferencované obrázky, napríklad exportované topografické alebo letecké dlaždice), ktoré sa prekrývajú na ich uvedených hraniciach. Pridajte ju výberom súboru cez **Pridať vrstvu**, otvorením súboru v MT_SW alebo zdieľaním do aplikácie z inej aplikácie. Súbor otvorený alebo zdieľaný týmto spôsobom sa odmietne, ak má viac ako 50 MB (10 MB pre GeoJSON). **Pridať sieťovú vrstvu** namiesto toho vezme názov a URL `https://` smerujúcu na súbor KML alebo GeoJSON (`http://` funguje aj na počítači, ale na Androide len pre `localhost`); táto vrstva potom má vlastné tlačidlo obnovenia v paneli. Panel sa posúva ako jedna stránka, takže zoznam vrstiev zostane dostupný aj pod dlhým zoznamom stiahnutých oblastí. V zostavách **Google Play** tlačidlo obnovenia na paneli nástrojov znovu načíta naraz všetky viditeľné sieťové vrstvy.
 
-A waypoint stays until it is deleted unless you turn on **Expires** in the waypoint editor. The switch starts the expiry eight hours out; change it with the **Date** and **Time** pickers. Once that time passes, the waypoint is removed, which suits temporary markers such as rally points, hazards, or meeting locations.
+Veľkosť vrstvy je obmedzená kvôli pamäti: vrstva GeoJSON nad 10 MB a KML alebo KMZ nad 50 MB sa pri importe odmietne a nekreslí sa a súbor `.json`, ktorý nie je GeoJSON, sa odmietne. V zostavách **Google Play** vrstva s väčším množstvom detailov, než mapa dokáže nakresliť, sa nevykreslí a správa uvedie jej názov.
 
-Expired waypoints are automatically hidden from the map so they don't clutter the display. The expiration countdown is based on the absolute time you picked, not a duration from when the waypoint was created or received.
+Importované vrstvy sú v zozname s prepínačom na zobrazenie/skrytie každej a možnosťou odstrániť ju. Každá vrstva — importovaná alebo vstavané prekrytie — má vlastný posuvník nepriehľadnosti, kým je zapnutá, takže prekrytie možno stlmiť, nielen vypnúť. Funguje to v zostave Google Play, zostave FOSS a na **Desktop**, ktorý zdieľa rovnaké úložisko vrstiev a výber súborov.
 
-### Waypoint Geofences
+### Plánovač lokalít
 
-Any waypoint can also define a **geofence** — an alert area — so you or others get notified when a node enters or leaves it:
+**Plánovač lokalít** odhaduje pokrytie RF pre vysielač a kreslí ho na mapu ako farebne odlíšené prekrytie. Otvorte ho tlačidlom Plánovač lokalít na paneli nástrojov mapy alebo z podrobností uzla tlačidlom **Odhadnúť pokrytie** (zobrazené len pre uzly so známou polohou). Formulár má štyri časti:
 
-1. Set a **geofence radius** from the preset chips (or **Off** to disable), or tap **Set area on map** to draw a custom rectangular area instead.
-2. Once a region is set, toggle **Notify on enter** and/or **Notify on exit**.
-3. Optionally enable **Favorites only** to limit alerts to your favorited nodes.
+- **Lokalita / vysielač**: názov, zemepisná šírka a dĺžka, **Výkon TX (W)**, **Frekvencia (MHz)**, **Výška antény (m)** a **Zisk antény (dBi)**. Čipy ako **Použiť polohu aktuálneho uzla** a **Použiť stred mapy** vyplnia súradnice.
+- **Prijímač**: **Citlivosť prijímača (dBm)** a **Výška prijímača (m)**.
+- **Možnosti simulácie**: **Maximálny dosah (km)**, od 1 do 150.
+- **Zobrazenie**: **Farebná paleta**.
 
-Since waypoints (and their geofences) are broadcast to the whole mesh, only the **creator** is alerted by default. If someone else shares a geofenced waypoint with you, its detail view offers a **Notify me of crossings** opt-in so you can also receive enter/exit alerts for it.
+Klepnite na **Odhadnúť pokrytie**, aby sa spustil. Aplikácia odhad počíta sama podľa modelu šírenia ITU-R P.1812 nad terénom Mapterhorn, rovnako v zostavách Google Play, FOSS, Desktop aj webovej aplikácii. Terén sa stiahne pri prvom odhade oblasti, takže tento krok potrebuje sieťové pripojenie; ak zlyhá, formulár sa vráti s poznámkou, aby ste skontrolovali pripojenie. Hotový odhad sa pridá pod **Spravovať vrstvy mapy** ako vrstva odhadu pokrytia a mapa sa presunie na ňu.
 
-### Managing Waypoints
+### Prieskum signálu
 
-- Tap a waypoint to see its name, description, and geofence radius. On **Google Play** builds the first tap opens the marker's info bubble — tap the bubble to open the waypoint itself
-- **Locked waypoints** can only be changed on the mesh by the node that locked them
-- Unlocked waypoints can be edited by any mesh member while connected to a node — saving re-broadcasts the waypoint
-- Confirming a delete removes your own copy. To remove it from everyone else's map too, select **Delete for everyone** in the delete dialog; that box appears only for a waypoint you may change (unlocked, or locked by you) and only while you are connected
+Plánovač lokalít predpovedá pokrytie; **Prieskum signálu** ho meria. Zapnite **Zaznamenávať** dole v paneli vrstiev a potom choďte alebo jedzte so svojím rádiom. Každý paket, ktorý rádio počuje cez LoRa, sa zaznamená so silou signálu (RSSI a SNR) a polohou vášho telefónu v tom okamihu. Prieskum iba počúva: nič neposiela do meshu.
 
-## Map Layers
+![Ovládanie prieskumu signálu zaznamenávajúce reláciu, s farebnou legendou, prepínačom teplotnej mapy a dvoma zoznamami relácií](../../assets/screenshots/map_signal_survey.png)
 
-Tap the layers icon on the map to open **Manage Map Layers**. It imports your own overlays in `.kml`, `.kmz`, or GeoJSON format, including KMZ ground overlays (georeferenced images, such as exported topo or aerial tiles), which drape at their stated bounds. Add one by picking a file with **Add Layer**, opening a file with MT_SW, or sharing it into the app from another app. A file opened or shared this way is refused if it is over 50 MB (10 MB for GeoJSON). **Add Network Layer** instead takes a name and an `https://` URL pointing at a KML or GeoJSON file (`http://` also works on Desktop, but on Android only for `localhost`); that layer then carries its own refresh button in the sheet. The sheet scrolls as one page, so the layer list stays reachable under a long list of downloaded regions. On **Google Play** builds the toolbar's refresh button re-fetches every visible network layer at once.
+Každé zapnutie **Zaznamenávať** spustí novú reláciu a vypnutie ju ukončí. Relácia sa kreslí na mapu počas záznamu: farebné štvorce pozdĺž vašej trasy, každý predstavuje najjasnejšie odčítanie vnútri neho. Štvorce majú na úrovni ulíc asi 50 m a pri oddialení sa zväčšujú, takže prieskum zostane viditeľný v mierke mesta.
 
-A layer's size is capped to protect memory: a GeoJSON layer over 10 MB and a KML or KMZ over 50 MB are refused at import and not drawn, and a `.json` file that isn't GeoJSON is refused. On **Google Play** builds, a layer with more detail than the map has room to draw is left undrawn, and a message names the layer.
+- **Farby** hodnotia najlepší SNR štvorca voči predvoľbe modemu, na ktorej sa relácia zaznamenala, rovnakým hodnotením ako merač signálu: zelená je dobrá, žltá prijateľná, oranžová zlá a červená príliš slabá na spoľahnutie. Pozri [Ako funguje merač signálu](signal-meter).
+- **Klepnite na štvorec** pre jeho SNR a RSSI, koľko odčítaní obsahuje, koľko uzlov tam bolo počutých a kedy prišiel posledný. Čiary vedú od štvorca ku každému uzlu počutému priamo tam, farbou signálu toho uzla, takže vidíte, ktorý uzol pokrýva ktorú ulicu. Čiara končí tam, kde uzol hlási svoju polohu, s presnosťou, ktorú zdieľa; uzol, ktorý nezdieľa polohu, čiaru nedostane.
+- **Zobraziť ako teplotnú mapu** nahradí štvorce hladkou žiarou v rovnakých farbách. Každá farba žiari tam, kde trasa prešla štvorcami s daným hodnotením, takže miesto, kde ste stáli dlhšie, nežiari jasnejšie ako to, okolo ktorého ste len prešli. Štvorce sa nedajú klepnúť, kým je zobrazená teplotná mapa.
+- **V [zobrazení AR siete](#ar-mesh-view)** sa viditeľné relácie kreslia na zem okolo vás.
+- **Relácie** sú vypísané pod prepínačom, najnovšie prvé. Oko zobrazí alebo skryje reláciu na mape, tlačidlo sťahovania exportuje jej odčítania ako CSV do súboru, ktorý zvolíte, a kôš ju zmaže.
 
-Imported layers are listed with a toggle to show/hide each one and an option to remove it. Each layer — imported or built-in overlay — carries its own opacity slider while it is switched on, so an overlay can be faded back rather than only switched off. This works on the Google Play build, the FOSS build, and **Desktop**, which shares the same layer store and file picker.
+Záznam je vypnutý, kým ho nezapnete, a zostáva zapnutý, kým ho nevypnete alebo sa aplikácia neukončí, takže používa polohu aj keď aplikácia beží na pozadí. Odčítania sa ukladajú pre každé rádio. Zostávajú v zariadení, pokiaľ ich nevyexportujete, a sú zahrnuté v zálohe databázy. Odčítanie sa umiestni tam, kde je rádio: podľa vlastnej GPS rádia, kým jeho posledné určenie polohy nemá menej ako 15 sekúnd, inak podľa polohy vášho telefónu, ak má menej ako 15 sekúnd a je presná na 50 m, alebo nehlási žiadnu presnosť. Rádio s pevnou polohou alebo GPS, ktorá hlási, že stojí, sa umiestni na túto polohu. Pri rádiu pripojenom cez sieť sa poloha telefónu používa iba vtedy, keď rádio nehlási vlastnú polohu, lebo rádio môže byť inde. Ak nie je k dispozícii ani jedno, nič sa nezaznamená; riadok pod **Zaznamenávať** uvedie, čo chýba, s tlačidlom na udelenie prístupu alebo otvorenie nastavení polohy. Záznam sa tiež pozastaví, kým nie je pripojené žiadne rádio, a prvých 15 sekúnd po pripojení. Prieskum signálu funguje na Androide, iPhone/iPad a počítači. Počítač nemá vlastnú polohu, takže používa iba GPS polohu pripojeného rádia; kým rádio nehlási polohu, riadok pod **Zaznamenávať** uvádza, že na ňu čaká.
 
-### Site Planner
+## Zdieľanie polohy
 
-**Site Planner** estimates RF coverage for a transmitter and draws it on the map as a color-coded overlay. Open it from the Site Planner button in the map toolbar, or from a node's detail page with **Estimate coverage** (shown only for nodes with a known position). The form has four sections:
+### Zapnutie zdieľania polohy
 
-- **Site / Transmitter**: name, latitude and longitude, **TX power (W)**, **Frequency (MHz)**, **Antenna height (m)**, and **Antenna gain (dBi)**. Chips such as **Use current node location** and **Use map center** fill in the coordinates.
-- **Receiver**: **Receiver sensitivity (dBm)** and **Receiver height (m)**.
-- **Simulation Options**: **Max range (km)**, from 1 to 150.
-- **Display**: **Color palette**.
+Váš uzol zdieľa svoju GPS polohu podľa:
+- **Interval vysielania** — zdieľa polohu v pevnom časovači
+- **Inteligentná poloha** — zdieľa len vtedy, keď sa dostatočne posuniete; **Minimálny interval** nastavuje najkratší odstup medzi vysielaniami a **Minimálna vzdialenosť**, ako ďaleko sa musíte posunúť
+- **Pevná poloha** — zverejní zemepisnú šírku, dĺžku a nadmorskú výšku, ktoré zadáte ručne, namiesto údaja GPS
+- **Režim GPS** — **Zapnuté**, **Vypnuté** alebo **Nie je prítomné** na tomto hardvéri; ponúka sa len vtedy, keď je **Pevná poloha** vypnutá
 
-Tap **Estimate coverage** to run it. The app computes the estimate itself, using the ITU-R P.1812 propagation model over Mapterhorn terrain, on Google Play, FOSS, Desktop, and the web app alike. The terrain downloads the first time an area is estimated, so that step needs a network connection; if it fails, the form comes back with a note to check your connection. The finished estimate is added under **Manage Map Layers** as a coverage estimate layer, and the map moves to it.
+Správanie polohy nastavíte v **Nastavenia → Konfigurácia zariadenia → Poloha**; uloženie reštartuje uzol. Bez pripojenia sa obrazovka otvorí len na čítanie s výzvou na pripojenie pred zmenami. Úplný zoznam polí nájdete v [Nastavenia — Rádio a používateľ](settings-radio-user).
 
-### Signal Survey
+### Ohľady na súkromie
 
-Site Planner predicts coverage; **Signal survey** measures it. Turn on **Record** at the bottom of the layers sheet, then walk or drive with your radio. Each packet the radio hears over LoRa is logged with its signal strength (RSSI and SNR) and your phone's location at that moment. The survey only listens: it sends nothing onto the mesh.
+> 🔒 **Súkromie:** Údaje o polohe sa vysielajú všetkým uzlom na vašom kanáli. Ak nechcete zdieľať svoju polohu, nastavte **Režim GPS** na **Vypnuté**, alebo použite **Pevnú polohu** niekde inde. Ak chcete zdieľať polohu bez presného určenia, upravte kanál v **Nastavenia → Kanály**, vypnite **Presná poloha** a nastavte posuvník pod ňou — kanál potom zverejní približnú oblasť, zobrazenú ako ± vzdialenosť, namiesto presného bodu. Kanál, ktorý nie je bezpečne šifrovaný (kľúč s jedným bajtom, predvolený kľúč alebo žiadny kľúč na primárnom kanáli alebo na sekundárnom, ktorého primárny je jeden z týchto), nemôže niesť presnú polohu: prepínač je vypnutý s hlásením „Nie je dostupné na kanáli, ktorý nie je bezpečne šifrovaný“ a posuvník sa zastaví na 15 bitoch.
 
-![Signal survey controls recording a session, with the color legend, the heatmap switch, and two sessions listed](../../assets/screenshots/map_signal_survey.png)
+## Zdroje máp
 
-Each time you turn **Record** on starts a new session, and turning it off ends it. The session draws on the map as it records: colored squares along your route, each standing for the clearest reading taken inside it. Squares are about 50 m across at street level and grow as you zoom out, so a survey stays visible at city scale.
+Každá zostava ponúka výber podkladovej mapy z panela nástrojov mapy. Zostavy **Google Play** sa otvoria na vlastných typoch máp Google; zostavy **FOSS** a **Desktop** sa otvoria na vektorových štýloch MapLibre. Ďalej vo výbere podkladovej mapy ponúkajú všetky tri rovnaké rastrové podkladové mapy:
 
-- **Colors** rate the square's best SNR against the modem preset the session was recorded on, the same rating the signal meter uses: green is good, yellow fair, orange bad, and red too weak to rely on. See [How the Signal Meter Works](signal-meter).
-- **Tap a square** for its SNR and RSSI, how many readings it holds, how many nodes were heard there, and when the last one arrived. Lines run from the square to each node heard there directly, in the color of that node's signal, so you can see which node covers which street. A line ends where the node reports its position, at the precision it shares; a node that shares no position gets no line.
-- **Show as heatmap** swaps the squares for a smooth glow in the same colors. Each color glows where the route passed through squares of that rating, so a spot you stood at for a while glows no brighter than one you drove past. Squares cannot be tapped while the heatmap shows.
-- **In the [AR mesh view](#ar-mesh-view)** the visible sessions are painted on the ground around you.
-- **Sessions** are listed under the switch, newest first. The eye shows or hides a session on the map, the download button exports its readings as CSV to a file you choose, and the trash deletes it.
+| Podkladová mapa | Poznámky |
+| --- | --- |
+| Normálna / Satelit / Terén / Hybridná | Len Google Play — vlastné typy máp Google |
+| Liberty | Predvolená na FOSS a Desktop. Vektorová uličná mapa |
+| Positron | Len FOSS a Desktop. Vektorová mapa s nízkym kontrastom; uzlové značky na nej zostávajú čitateľné |
+| Dark | Len FOSS a Desktop. Vektorová mapa vhodná pre tmavé témy |
+| OpenStreetMap | Klasické rastrové uličné dlaždice |
+| OpenTopoMap | Rastrová topografická |
+| USGS Topo / USGS Imagery | Len pokrytie USA |
+| Esri Topo / Esri Imagery | Topografické a satelitné snímky |
 
-Recording is off until you turn it on, and stays on until you turn it off or the app shuts down, so it keeps using location while the app runs in the background. Readings are kept per radio. They stay on your device unless you export them, and they are included in a database backup. A reading is placed where the radio is: by the radio's own GPS while its last fix is under 15 seconds old, otherwise by your phone's fix if that is under 15 seconds old and accurate to 50 m, or reports no accuracy at all. A radio with a fixed position, or a GPS reporting it is standing still, is placed at that position. For a radio connected over the network the phone's location is used only while the radio reports no position of its own, since the radio may be somewhere else. With neither, nothing is logged; the line under **Record** says what is missing, with a button to grant access or open location settings. Recording is also paused while no radio is connected and for the first 15 seconds after connecting. Signal survey is on Android only.
+Ďalšie prekrytia možno zapnúť nad ľubovoľnou podkladovou mapou z panela vrstiev:
 
-## Position Sharing
+- **Radar počasia** — odrazivosť NOAA NEXRAD (pokrytie USA)
+- **Tieňovanie reliéfu** — reliéf terénu z online zdroja dlaždíc, len na **FOSS** a **Desktop**; Google
+  Play kreslí tieňovanie z stiahnutého offline terénu. Je užitočné na pochopenie, prečo spoj zlyhá, lebo dosah LoRa obmedzuje terén
 
-### Enabling Position Sharing
+### Pridanie vlastného zdroja dlaždíc
 
-Your node shares its GPS position based on:
-
-- **Broadcast Interval** — share the position on a fixed timer
-- **Smart Position** — share only once you have moved far enough; **Minimum Interval** sets the shortest gap between broadcasts and **Minimum Distance** how far you must move
-- **Fixed Position** — publish a latitude, longitude, and altitude you enter by hand instead of the GPS reading
-- **GPS Mode** — **Enabled**, **Disabled**, or **Not Present** on this hardware; offered only while **Fixed Position** is off
-
-Configure position behavior in **Settings → Device configuration → Position**, and saving it reboots the node. Without a connection the screen opens read-only, with a prompt to connect before changing anything. For the full field list, see [Settings — Radio & User](settings-radio-user).
-
-### Privacy Considerations
-
-> 🔒 **Privacy:** Position data is broadcast to all nodes on your channel. If you don't want your location shared, set **GPS Mode** to **Disabled**, or use a **Fixed Position** somewhere else. To keep sharing a position without pinpointing yourself, edit the channel in **Settings → Channels**, turn **Precise location** off, and set the slider beneath it — the channel then publishes an approximate area, shown as ± a distance, instead of an exact point. A channel that is not securely encrypted (a one-byte key, the default key, or no key on the primary channel or on a secondary whose primary is one of these) cannot carry precise location: the switch is disabled with "Not available on a channel that is not securely encrypted", and the slider stops at 15 bits.
-
-## Map Sources
-
-Every build offers a base map picker from the map toolbar. **Google Play** builds open on Google's own
-map types; **FOSS** and **Desktop** builds open on MapLibre's vector styles. Further down the base map
-picker, all three offer the same raster base maps:
-
-| Base map                              | Notes                                                                                              |
-| ------------------------------------- | -------------------------------------------------------------------------------------------------- |
-| Normal / Satellite / Terrain / Hybrid | Google Play only — Google's own map types                                                          |
-| Liberty                               | Default on FOSS and Desktop. Vector street map                                     |
-| Positron                              | FOSS and Desktop only. Low-contrast vector map; keeps node markers legible over it |
-| Tmavá                                 | FOSS and Desktop only. Vector map suited to dark themes                            |
-| OpenStreetMap                         | Classic raster street tiles                                                                        |
-| OpenTopoMap                           | Raster topographic                                                                                 |
-| USGS Topo / USGS Imagery              | US coverage only                                                                                   |
-| Esri Topo / Esri Imagery              | Topographic and satellite imagery                                                                  |
-
-Overlays can be toggled on top of any base map, from the layers sheet:
-
-- **Weather radar** — NOAA NEXRAD reflectivity (US coverage)
-- **Hillshade** — terrain relief from an online tile source, on **FOSS** and **Desktop** only; Google
-  Play draws hillshade from downloaded offline terrain instead. Useful for understanding why a link
-  fails, since LoRa range is limited by terrain
-
-### Adding your own tile source
-
-Any XYZ tile endpoint can be added as a base map, on every flavor and on desktop. Open **Manage Custom
-Tile Sources** at the foot of the base map picker and paste a URL template using `{z}`, `{x}` and `{y}`
-— plus `{s}` if the provider uses rotating subdomains. A national mapping service, for example:
+Ľubovoľný koncový bod dlaždíc XYZ možno pridať ako podkladovú mapu, na každej verzii aj na počítači. Otvorte **Spravovať vlastné zdroje dlaždíc** na päte výberu podkladovej mapy a vložte šablónu URL s `{z}`, `{x}` a `{y}` — a `{s}`, ak poskytovateľ používa rotujúce subdomény. Napríklad národná mapová služba:
 
 ```text
 https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.pixelkarte-farbe/default/current/3857/{z}/{x}/{y}.jpeg
 ```
 
-On **Android** the template must use `https://`; plain `http://` works only for `localhost`.
+Na **Androide** šablóna musí používať `https://`; obyčajné `http://` funguje len pre `localhost`.
 
-Tiles are cached on disk, so panning does not re-download what you were just looking at.
+Dlaždice sa ukladajú do vyrovnávacej pamäte na disku, takže posúvanie nesťahuje znova to, čo ste práve videli.
 
-On **Android**, the same screen also imports a local `.mbtiles` archive for fully offline use.
+Na **Androide** rovnaká obrazovka importuje aj lokálny archív `.mbtiles` pre úplne offline použitie.
 
-On **FOSS** builds, select a vector base map first — Liberty, Positron, or Dark — since a download is defined
-against a vector style and **Start Download** stays disabled over a raster one. Frame the area you want on
-screen, then tap **Start Download** in the layers sheet's **Cache Manager** section: that creates a paused pack
-covering the current zoom plus two levels deeper. Press play on the pack's row to download it. While the offline
-database opens, the section shows a progress bar. If it cannot be opened, the section reads **Offline maps are
-unavailable on this device** and **Start Download** stays disabled. If the area cannot be saved, the section
-reads **Couldn't save this area for offline use**.
+V zostavách **FOSS** najprv vyberte vektorovú podkladovú mapu — Liberty, Positron alebo Dark —, keďže sťahovanie je definované voči vektorovému štýlu a **Spustiť sťahovanie** zostáva vypnuté nad rastrovou. Nastavte na obrazovke oblasť, ktorú chcete, a potom klepnite na **Spustiť sťahovanie** v sekcii **Správca vyrovnávacej pamäte** v paneli vrstiev: vytvorí sa pozastavený balík pokrývajúci aktuálne priblíženie plus dve úrovne hlbšie. Stlačte prehrať na riadku balíka a stiahne sa. Kým sa offline databáza otvára, sekcia zobrazuje ukazovateľ priebehu. Ak sa nedá otvoriť, sekcia zobrazuje **Offline mapy na tomto zariadení nie sú dostupné** a **Spustiť sťahovanie** zostáva vypnuté. Ak oblasť nemožno uložiť, sekcia zobrazí **Túto oblasť sa nepodarilo uložiť na offline použitie**.
 
-On **Google Play**, the layers sheet's **Offline Manager** section downloads its own offline regions instead
-— water, roads and administrative boundaries extracted from the public Protomaps basemap dataset, drawn
-directly as map shapes rather than raster tiles. Frame the area you want, tap **Start Download**, and once
-it finishes turn on **Show on map** to draw it. The switch is off by default, so a download never covers up the
-live map unasked. With no network it also names the places and bodies of water in view. **Desktop** has no offline base map downloads, though the offline terrain described next
-does work there.
+V zostave **Google Play** sekcia **Správca offline** v paneli vrstiev sťahuje vlastné offline oblasti — vodu, cesty a administratívne hranice extrahované z verejného dátového súboru podkladovej mapy Protomaps, kreslené priamo ako tvary mapy namiesto rastrových dlaždíc. Nastavte oblasť, klepnite na **Spustiť sťahovanie** a keď skončí, zapnite **Zobraziť na mape**, aby sa nakreslila. Prepínač je predvolene vypnutý, takže sťahovanie nikdy nezakryje živú mapu bez vašej žiadosti. Bez siete pomenúva aj miesta a vodné plochy v zábere. **Desktop** nemá sťahovanie offline podkladových máp, hoci offline terén opísaný ďalej tam funguje.
 
-### Offline terrain
+### Offline terén
 
-Hillshade and elevation contours can be downloaded for offline use as well, so a downloaded area still
-shows why a link fails when there is no network. The terrain data comes from Mapterhorn and is credited on
-the map. On **Google Play**, each downloaded region in the **Offline Manager** list has a **Download Terrain**
-button. Terrain attaches to that region and shares its storage limit, and an area too large for terrain asks
-you to zoom in or pick a smaller region. Once the terrain is downloaded, the button gives way to **Hillshade**
-and **Contours** switches, both off until you turn them on. Hillshade draws at full strength to one zoom level past
-the deepest terrain downloaded for that spot, fades to half strength at two levels past and is gone at three; contours keep drawing.
-On **Google Play**, turning on **Hillshade** also offers **Shade Valleys**, off by default, which darkens valleys and
-gorges by how little sky they see, whichever way they face the light. On **FOSS** and **Desktop** builds, the layers sheet
-has an **Offline Terrain** section of its own: frame the area, tap **Start Download**, and the hillshade and
-contours draw automatically from then on, whenever the downloaded area is in view.
+Tieňovanie reliéfu a vrstevnice výšok možno tiež stiahnuť na offline použitie, takže stiahnutá oblasť stále ukáže, prečo spoj zlyhá, keď nie je sieť. Údaje o teréne pochádzajú z Mapterhorn a sú uvedené na mape. V zostave **Google Play** každý stiahnutý región v zozname **Správca offline** má tlačidlo **Stiahnuť terén**. Terén patrí k tomuto regiónu a zdieľa jeho limit úložiska; oblasť, ktorá je pre terén príliš veľká, vás vyzve na priblíženie alebo výber menšieho regiónu. Keď je terén stiahnutý, tlačidlo ustúpi prepínačom **Tieňovanie reliéfu** a **Vrstevnice**, obidva vypnuté, kým ich nezapnete. Tieňovanie reliéfu sa kreslí v plnej sile až o jednu úroveň priblíženia za najhlbším stiahnutým terénom pre dané miesto, na polovičnú silu sa stlmí o dve úrovne a o tri zmizne; vrstevnice sa kreslia ďalej. V zostave **Google Play** zapnutie **Tieňovanie reliéfu** tiež ponúka **Stieňovať doliny**, predvolene vypnuté, ktoré stmavuje doliny a rokliny podľa toho, koľko oblohy vidia, bez ohľadu na to, ktorým smerom sú obrátené voči svetlu. V zostavách **FOSS** a **Desktop** má panel vrstiev vlastnú sekciu **Offline terén**: nastavte oblasť, klepnite na **Spustiť sťahovanie** a tieňovanie reliéfu a vrstevnice sa odvtedy kreslia automaticky, kedykoľvek je stiahnutá oblasť vo výhľade.
 
-On **Google Play**, the **Offline Manager** section also has **Download Terrain Automatically**, on by default. Once you have opened the 3D map or the terrain table on a phone, it keeps terrain for your mesh's area, listed as **3D map area**, and grows it while the app is open. It downloads over mobile data too, so turn it off on a metered plan.
+### Práca offline
 
-### Going offline
+Pilulka s nápisom **Offline — zobrazujú sa uložené údaje mapy** sa objaví nad mapou vždy, keď zariadenie nemá sieťové pripojenie. V zostavách **Google Play**, ak ste importovali lokálny archív `.mbtiles`, mapa sa naň automaticky prepne v okamihu, keď sa sieť preruší — nie je potrebný žiadny prepínač — a prepne sa späť po opätovnom pripojení, pokiaľ ste medzitým nevybrali inú podkladovú mapu. V zostavách **FOSS** stiahnutá offline oblasť sa vykresľuje sama; pilulka je tam len informatívna. **Desktop** sťahuje offline terén, ale žiadne balíky podkladových máp, takže aj tam je pilulka len informatívna.
 
-A pill reading **Offline — showing cached map data** appears over the map whenever the device has no network connection. On **Google Play**
-builds, if you've imported a local `.mbtiles` archive, the map switches to it automatically the moment the
-network drops — no toggle to remember — and switches back once you're reconnected, as long as you haven't
-picked a different base map yourself in between. On **FOSS** builds, a downloaded offline area keeps rendering on
-its own; the pill is purely informational there. **Desktop** downloads offline terrain but no base-map
-packs, so the pill is informational there too.
+## Súvisiace témy
 
-## Related Topics
+- [Uzly](nodes) — prezerajte a filtrujte zoznam uzlov
+- [Metriky uzla](node-metrics) — kvalita signálu a história polohy jednotlivých uzlov
+- [Lokálne objavovanie meshu](discovery) — traceroute a informácie o susedoch na pochopenie topológie meshu
+- [Jednotky a jazyk](units-and-locale) — formáty zobrazenia vzdialenosti a súradníc
 
-- [Nodes](nodes) — view and filter your node list
-- [Node Metrics](node-metrics) — signal quality and position history for individual nodes
-- [Local Mesh Discovery](discovery) — traceroute and neighbor info for understanding mesh topology
-- [Units & Locale](units-and-locale) — distance and coordinate display formats
+## Vrstva šírenia
+
+Nastavenia vrstiev mapy majú sekciu **Šírenie (predpoveď počasia)**: farebná vrstva ukazuje, kde počasie rozširuje dosah vášho rádiového pásma. Má výber druhu, posuvník priehľadnosti, posuvník hodín (24-hodinová predpoveď) a automatické obnovenie. Popis: [Funkcie MT_SW](mt-sw-features). Údaje: Open-Meteo.com (CC BY 4.0). Predpoveď sa sťahuje pre **oblasti**: môžete pridať viacero (až 8), menších, väčších, viac alebo menej podrobných (**Pridať oblasť pre toto zobrazenie**, s výberom podrobnosti: normálna, podrobná, veľmi podrobná). Oblasti sa môžu prekrývať; kde sa prekrývajú, na vrchu sa kreslí tá s jemnejšou mriežkou. Každá oblasť môže mať názov (pole na názov pri pridávaní; nepomenované sú „Oblasť 1, 2…“) a pri viacerých sa ich obrysy kreslia na mapu. Každá oblasť sa odstraňuje osobitne svojím tlačidlom koša a **Aktualizovať všetky oblasti** stiahne všetky naraz, každú v jej vlastných hraniciach. Oblasti sa ukladajú do zariadenia; automatické obnovenie ich aktualizuje všetky naraz, keď je najstaršia predpoveď staršia ako niekoľko hodín.
