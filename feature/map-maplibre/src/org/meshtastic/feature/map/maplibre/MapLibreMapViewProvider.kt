@@ -164,7 +164,8 @@ class MapLibreMapViewProvider(
         // open on a default and then jump, nor frame the mesh over a view the user chose.
         val basemaps = rememberBasemapSelection(customBasemaps())
         val restored = rememberRestoredCamera()
-        if (basemaps == null || restored == null) return
+        // The plain cover of the map stands in from the first frame, so nothing appears suddenly later (see MapReveal).
+        if (basemaps == null || restored == null) return MapNotReady(modifier)
 
         val location = rememberLocationControls()
         val waypoints = rememberWaypointEditing()
@@ -289,6 +290,9 @@ class MapLibreMapViewProvider(
             )
 
             SignalSurveyCellInfo(modifier = Modifier.align(Alignment.BottomStart))
+
+            // Last, over the map, its credit and every button: all of it comes into view in one even dissolve.
+            MapReveal(mapState, basemaps.current)
         }
     }
 }
