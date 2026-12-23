@@ -45,7 +45,7 @@ Android-specific tests that run on the JVM, in `test@android` or in the Android 
 - Repository tests with Room fakes
 - Android-specific integration tests
 
-The Toolchain gives these no AGP-merged resources and no libraries' `R` classes, so a test that needs Android resources fails; see `APPS-PLAN.md`.
+The Toolchain gives these no AGP-merged resources and no libraries' `R` classes, so a test that needs Android resources fails.
 
 ### Compose UI tests
 
