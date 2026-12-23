@@ -1,6 +1,6 @@
 ---
-title: Nodes
-parent: User Guide
+title: Node yo
+parent: Gid Itilizatè
 nav_order: 4
 last_updated: 2026-12-22
 description: Browse, filter, and sort mesh nodes — view details, signal quality, roles, and quick actions.
@@ -13,281 +13,324 @@ aliases:
   - terminal
 ---
 
-# Nodes
+# Node yo
 
-The Nodes screen lists every node visible on your mesh.
+Ekran Node yo montre tout node ki vizib sou mesh ou an.
 
-## Node list
+## Lis node yo
 
-The node list shows every node your node has heard, including:
+Lis node yo montre tout node ke node ou a tande, ki gen ladan:
+- **Non node a** — long non node a, oswa non ou te bay li (gade [Non afichaj yo](#display-names))
+- **Kout non** — idantifyan 4 karaktè
+- **Kalite siyal** — SNR, RSSI, ak yon mo kalite, yo montre sèlman pou node ke node ou a tande dirèkteman. Nan disposisyon Konplè, yon node ki rive pa yon relè montre kantite hop li isit la; yon node ke yo tande sèlman sou MQTT pa montre ni youn ni lòt
+- **Dènyèman tande** — tan depi dènye kominikasyon
+- **Distans** — distans estime (si pozisyon yo pataje)
+- **Elevasyon** — altitid nan dènye pozisyon node a, yo montre sèlman lè pozisyon an gen youn
+- **Batri** — nivo batri node a alwen (si telemetri aktive)
 
-- **Node name** — the node's long name, or the display name you gave it (see [Display names](#display-names))
-- **Short name** — 4-character identifier
-- **Signal quality** — SNR, RSSI, and a quality word, shown only for nodes your node heard directly. In the Complete layout a node reached through a relay shows its hop count here instead; a node heard only over MQTT shows neither
-- **Last heard** — time since last communication
-- **Distance** — estimated distance (if positions are shared)
-- **Elevation** — altitude from the node's last position, shown only when that position carries one
-- **Battery** — remote node battery level (if telemetry is enabled)
+### Chwazi sa lis la montre
 
-### Choosing what the list shows
+Lis la gen de dansite, mete nan **Paramèt → Disposisyon Node**. **Konplè** montre tout chan node a rapòte epi kache sa li pa rapòte. **Konpak** mete plis node sou ekran an epi kite ou chwazi chan yo tèt ou — **Pouvwa**, **Lè dènyèman tande**, **Lè dènyèman tande relatif**, **Distans ak Direksyon**, **Hop lwen**, **Siyal (sèlman dirèk)**, **Kanal**, ak **Aparèy & Wòl**. Bouton **Metrik anviwònman** an aplike pou tou de dansite yo. Yon apèsi anlè bouton yo montre efè a anvan ou kite ekran an.
 
-The list has two densities, set at **Settings → Node Layout**. **Complete** shows every field a node has reported and hides the ones it hasn't. **Compact** fits more nodes on screen and lets you pick the fields yourself — **Power**, **Last Heard Time**, **Relative Last Heard Time**, **Distance and Bearing**, **Hops Away**, **Signal (Direct Only)**, **Channel**, and **Device & Role**. The **Environment Metrics** toggle applies to both densities. A preview above the toggles shows the effect before you leave the screen.
+### Done siplemantè anba yon node
 
-### Node Status indicators
+Liy siplemantè anba chak node gen twa pati, yo limen yo nan **Paramèt → Disposisyon node**:
 
-| Indicator                                             | Meaning                                                                             |
-| ----------------------------------------------------- | ----------------------------------------------------------------------------------- |
-| Green last-heard time                                 | Node heard within the last 2 hours                                                  |
-| Plain last-heard time                                 | Node not heard for over 2 hours                                                     |
-| Orange last-heard time with a crossed-out signal icon | Not heard since your node's LoRa settings changed, so it can't be reached from here |
-| Struck-through name                                   | Node you have ignored                                                               |
-| ⭐ Favorite                                            | Node you marked as a favorite.                                      |
+- **Metrik anviwònman** — vòltaj ak kouran nan kapteur a (nan pake telemetri anviwònman oswa pouvwa a; vòltaj ki bò pousantaj batri a pa repete) anlè, ak tout kapteur tan yo anba yo (tanperati, imidite, presyon, van, lapli, limyè, UV ak lòt). Li pran tout liy ki nesesè.
+- **Estatistik siplemantè → Eter** — ak etikèt kout (san yo lè "Sèlman ikòn" aktive). Yon node ki gen kantite hop montre yo sèlman kòm ikòn, sou bò dwat liy "Hop" la, san liy siplemantè: itilizasyon kanal ak tan nan lè (pou node ki pa pa ou, paske pa ou a deja montre yo pi wo) ak nivo bri plansè a (ak korijans LNA, si yon sèl li mete).
+- **Estatistik siplemantè → Pake** — yon liy separe sou bò dwat: TX, RX, B (move), D (doublon) ak Relè (transmèt).
+- **Estatistik siplemantè → Materyèl** — yon liy separe sou bò dwat: CPU, memwa ki itilize (RAM), flash ak PSRAM, ak fòs siyal Wi-Fi node a.
 
-There is no separate "away" tier, but the orange unreachable state takes precedence over the
-green one: a node can be online and still be unreachable on your current settings. Nodes known
-only over MQTT are never shown as unreachable. The orange state needs your node on firmware 2.8.1
-or newer, the first release that reports which nodes it has heard on its current LoRa settings.
+Twa opsyon estatistik yo aktive pa defo. Se sèlman dènye done pake node a yo montre, san istorik ni mezi dirèk; si dènye pake a pa t gen yon valè, yo pran li nan yon pake pi ansyen. Chan ke yon node pa voye yo kache.
 
-### Node roles
+Afichaj: **Paj** (yon paj nan yon fwa; paj yo chanje poukont yo, epi glise dwat oswa goch chanje yo ak men epi kanpe chanjman otomatik la pou yon ti moman) oswa **Tout ansanm**. Bouton **Sèlman ikòn (san etikèt)** travay poukont li, kèlkeswa disposisyon an; bouton (i) ki akote li eksplike ikòn yo. Apèsi nan paramèt yo reflete tout bouton yo an menm tan.
 
-Nodes can be configured with different roles that affect their mesh behavior:
+### Endikatè Eta Node
 
-| Role              | Deskripsyon                                                                                                                                            |
-| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Client            | Standard end-user node                                                                                                                                 |
-| Client Base       | Treats favorited-node traffic as Router Late priority; all other traffic as Client                                                                     |
-| Client Mute       | Receives but doesn't retransmit                                                                                                                        |
-| Client Hidden     | Like Client Mute, plus hides from node list                                                                                                            |
-| Router            | Prioritizes message forwarding; stays awake to relay                                                                                                   |
-| Router Late       | Infrastructure node that rebroadcasts once, but only after all other modes (provides supplemental coverage)                         |
-| ~~Router Client~~ | ⚠️ **Deprecated** (removed in firmware 2.3.15) — no longer selectable; use Router or Client instead |
-| ~~Repeater~~      | ⚠️ **Deprecated** (removed in firmware 2.7.11) — no longer selectable; use Router instead           |
-| Tracker           | Optimized for position reporting at regular intervals                                                                                                  |
-| Sensor            | Optimized for telemetry reporting                                                                                                                      |
-| TAK               | Interoperates with TAK systems (sends/receives CoT)                                                                                 |
-| TAK Tracker       | TAK position reporting only                                                                                                                            |
-| Lost and Found    | Sends its position to the default channel as a text message at regular intervals, to help recover a lost node                                          |
+| Endikatè | Sa li vle di |
+|-------|---------|
+| Tan dènyèman tande an vèt | Node tande nan 2 dènye èdtan yo |
+| Tan dènyèman tande nòmal | Node pa tande depi plis pase 2 èdtan |
+| Tan dènyèman tande an oranj ak ikòn siyal bare | Pa tande depi paramèt LoRa node ou a chanje, konsa li pa ka rive isit la |
+| Non bare | Node ou te ignore |
+| ⭐ Favori | Node ke ou make kòm favori. |
 
-### Choosing a role
+Pa gen yon nivo "absan" separe, men eta oranj san ka rive a priyorite sou eta vèt la: yon node ka an liy
+epi toujou pa ka rive sou paramèt aktyèl ou yo. Node ke yo konnen sèlman sou MQTT yo pa janm montre kòm pa ka rive.
+Eta oranj lan mande node ou a sou mikwojisyèl 2.8.1 oswa pi resan, premye vèsyon ki rapòte
+ki node li tande sou paramèt LoRa aktyèl li yo.
 
-Most users should keep the default **Client** role. Consider a different role when:
+### Koulè batri sou lis la
 
-- **Router** — You have a node in a fixed, elevated location with reliable power (rooftop, hilltop). Routers stay awake continuously to relay messages for others and are essential for extending mesh coverage. Don't use Router on battery-powered handheld nodes.
-- **Router Late** — An infrastructure node that always rebroadcasts packets once but only after all other routing modes have had their turn. Provides supplemental coverage for local clusters without competing with primary routers.
-- **Client Base** — Treats traffic from/to your favorited nodes with Router Late priority (ensuring those messages get extra relay coverage) while handling everything else as a normal Client.
-- **Client Mute** — You want to receive mesh traffic but not contribute to relaying. Useful for monitoring-only nodes or to reduce congestion in dense areas.
-- **Tracker** — An unattended node whose sole purpose is broadcasting its GPS position (e.g., a vehicle, pet, or asset). Sleeps between broadcasts to conserve battery.
-- **Sensor** — An unattended node reporting environmental telemetry (temperature, humidity, air quality). Similar power profile to Tracker.
-- **TAK / TAK Tracker** — Only needed if interoperating with ATAK/WinTAK systems. See [TAK Integration](tak) for details.
+Nivo batri sou lis node yo gen koulè pou ou ka wè sitiyasyon kouran an dapre yon sèl gade. Koulè yo menm jan ak tout lòt kote nan aplikasyon an:
 
-> 💡 **Tip:** The mesh works best when most nodes are **Client** or **Router**. Too many Client Mute nodes reduce mesh resilience; too many Routers in a dense area can cause congestion. A good rule of thumb: one Router per 5–10 Clients in your area.
+| Koulè | Nivo batri | Sa li vle di |
+|-------|---------------|---------|
+| Lò | 50% ak plis (ak kouran ekstèn) | Bon |
+| Wouj | 20% a 49% | Pase pas: lè pou panse chaje |
+| Vyolèt | Anba 20% | Ba: node a ka tonbe sou rezo a talè |
 
-### Security indicators
+Yon node sou kouran ekstèn (adaptè, panno solè) parèt chaje nèt.
 
-Each node carries one security icon beside its name in the node list. Tap it to read what it means, and choose **Show All Meanings** in that dialog for the full legend. The detail screen shows the same state in words, as a **Security** row that opens the same dialog.
+### Sante rezo a ak koulè yo
 
-| Icon                                                      | Meaning                                                                                                                                                                                                                                                                                     | Shown for                                                                                         |
-| --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
-| Person with a shield check (green)     | **Verified contact** — you verified this node's key in person by exchanging contact QR codes, so its identity is confirmed. The strongest trust the list shows. Your own connected node carries it too                                                      | Any firmware version                                                                              |
-| Nodes icon with a shield check (green) | **Signed node** — this node signs its broadcasts with its identity key, so its identity is consistent over time, but you haven't verified it in person. On firmware 2.8 the icon appears from the version alone, before any signed broadcast has been heard | Firmware 2.8 or newer, and any node whose signed broadcast your node has verified |
-| 🔒 Closed lock (green)                 | **Public Key Encryption**: a public key is on file and matches, so direct messages to this node are encrypted, unless your own node is licensed                                                                                                                             | Firmware before 2.8, or no reported version                                       |
-| 🔓 Open lock (yellow)                  | **No public key**: no public key has been received for this node, so it can't be direct messaged unless your own node is licensed. Use **Request User Info** on the node detail page to ask for one                                                         | Firmware before 2.8, or no reported version                                       |
-| Crossed-out key (red)                  | **Public key mismatch** — a different key arrived for this node after one was stored. Investigate before trusting                                                                                                                                                           | Any firmware version                                                                              |
+Ekran **Sante Rezo** montre kijan tout node yo ap fè an menm tan. Anlè gen yon sèk ak pwopòsyon node ki nan bon eta, kantite node nan chak eta, ak konbyen ki an liy. Chak onglè (Kouran, Siyal, Eter, Anviwònman, Resous, Trafik, Vwazen) gen yon ikòn nan koulè node ki pi mal nan onglè sa a.
 
-Every node on firmware 2.8 or newer signs its broadcasts, so on that firmware the signed state is the baseline and the locks aren't shown.
+| Koulè | Sa li vle di |
+|-------|-------------|
+| Lò | Bon |
+| Wouj | Pase pas |
+| Vyolèt | Pòv |
+| Blan (nwa sou tèm klè) | Trè pòv |
+| Gri | Pa gen done pou jije |
 
-Direct messages use public-key encryption, so your node needs the other node's public key before it can send one. It refuses the send rather than falling back to channel encryption. A licensed (Ham) node needs no key: it never encrypts, so its direct messages go out unencrypted, and only a licensed node accepts them. Keys arrive inside node info, which is why an open lock usually clears itself once that node is heard from properly.
+Limit sou chak onglè:
 
-A mismatch never replaces the key you already hold. The app keeps the first key it recorded and refuses the new one, as the firmware does, so a stray or hostile node info can't silently break encrypted messaging to a contact. The node's detail page shows both keys, **Public Key on File** and **New Public Key**; touch & hold either one to copy it.
+- **Kouran**: bon: 50% oswa plis, oswa kouran ekstèn; pase pas: 20-49%; pòv: 5-19%; trè pòv: anba 5%.
+- **Siyal**: koulè a soti nan SNR dènye resepsyon dirèk la: bon depi 0 dB; pase pas depi -7.5 a 0 dB; pòv depi -15 a -7.5 dB; trè pòv anba -15 dB. Yon node ki pa gen okenn SNR (pou egzanp pa ou) jije dapre nivo bri plansè li: jiska -110 dBm bon, jiska -100 pase pas, jiska -90 pòv, pi wo pase sa trè pòv. Gwo nimewo ki sou lis la se nivo bri plansè a, apre korijans LNA si yon sèl li mete.
+- **Eter** (itilizasyon kanal): bon: anba 15%; pase pas: 15-25%; pòv: 25-40%; trè pòv: 40% oswa plis.
+- **Vwazen**: bon: 3 oswa plis; pase pas: 2; pòv: 1; trè pòv: 0.
+- **Anviwònman, Resous, Trafik**: pa gen jijman koulè; kat la montre konbyen node ki rapòte done.
 
-On firmware 2.8 the node number is derived from the public key, but a key that produces a chosen number is easy to generate, so a matching number proves nothing. When both keys produce the node number, the warning says so.
+Bouton **Sèlman pwoblèm** kenbe sèlman node yo jije pòv oswa trè pòv. Bouton (i) nan tèt ekran an raple ou koulè sa yo ak limit yo pou onglè ou chwazi a.
 
-Compare both keys with the owner before trusting either. Only once the owner confirms the new key, for example after resetting a node on firmware older than 2.8, touch & hold the node while connected to your radio, choose **Remove**, and let the two nodes exchange keys again. Removing it any sooner means your node trusts whichever key it hears first, which may not be the owner's key.
+Lè ou tape sou yon node, detay li louvri. La ou ka wè menm done a nan kat fason: **Liy** (ak zòn koulè), **Jojomèt**, **Ba** ak **Kat chalè**, epi pou batri, SNR ak itilizasyon kanal tou yon bann **Tan nan chak eta**. Ikòn **Rezime** nan tèt ekran an louvri yon rezime tout rezo a ak graf; ou ka pataje li oswa sove li kòm PDF, paj HTML, Markdown, tèks oswa CSV.
 
-## Quick Actions
+### Wòl node yo
 
-From the node list, you can:
+Node yo ka konfigire ak diferan wòl ki afekte konpòtman yo nan mesh la:
 
-- **Tap** a node to view its detail page
-- **Touch & hold** for quick actions:
-  - **Message**, to open a direct message
-  - **Set display name**, to give the node a [local name](#display-names)
-  - **Add to favorites** or **Remove from favorites**
-  - **Mute notifications** or **Unmute**, shown only once your own node has reported firmware 2.7.18 or newer
-  - **Trace Route**, which reads **Trace Route in** _N_ **s** and stays disabled for 30 seconds after any traceroute request
-  - **Open Compass**, for a node with a position
-  - **Open mesh view**, for a node with a position on a phone that supports the [AR mesh view](map-and-waypoints#ar-mesh-view)
-  - **Ignore** or **Remove from ignored**
-  - **Remove**
+| Wòl | Deskripsyon |
+|------|-------------|
+| Kliyan | Node estanda pou itilizatè final |
+| Baz Kliyan | Trete trafik node favori yo kòm priyorite Routeur Ta; tout lòt trafik kòm Kliyan |
+| Kliyan Silans | Resevwa men pa revoye |
+| Kliyan Kache | Tankou Kliyan Silans, plis li kache nan lis node yo |
+| Routeur | Priyorize transmisyon mesaj; rete reveye pou relè |
+| Routeur Ta | Node enfrastrikti ki re-difize yon sèl fwa, men sèlman apre tout lòt mòd yo (bay kouvèti siplemantè) |
+| ~~Routeur Kliyan~~ | ⚠️ **Pa itilize ankò** (retire nan mikwojisyèl 2.3.15) — pa ka chwazi ankò; itilize Routeur oswa Kliyan olye |
+| ~~Repeater~~ | ⚠️ **Pa itilize ankò** (retire nan mikwojisyèl 2.7.11) — pa ka chwazi ankò; itilize Routeur olye |
+| Tracker | Optimize pou rapò pozisyon ak entèval regilye |
+| Kapteur | Optimize pou rapò telemetri |
+| TAK | Travay ak sistèm TAK (voye/resevwa CoT) |
+| TAK Tracker | Rapò pozisyon TAK sèlman |
+| Pèdi ak Jwenn | Voye pozisyon li sou kanal defo a kòm mesaj tèks ak entèval regilye, pou ede rekipere yon node ki pèdi |
 
-While a node is ignored, its favorite, message, trace route, and remove actions are disabled.
+### Chwazi yon wòl
 
-Touch & hold **your own node** instead and you get a menu of its own, with only these actions, each shown only while the node is connected:
+Pifò itilizatè dwe kenbe wòl **Kliyan** pa defo a. Konsidere yon lòt wòl lè:
 
-- **Update status** opens the User settings screen with the cursor already in the Status Message field. It needs firmware 2.7.20 or newer with the Status Message module included. See [Settings — Radio & User](settings-radio-user) for the field itself.
-- **Edit name** opens [Settings - Radio & User](settings-radio-user), where you change the name your node broadcasts to everyone.
-- **Share Contact** opens the [contact dialog](#sharing-a-contact), on firmware 2.6.8 or newer.
+- **Routeur** — Ou gen yon node nan yon kote fiks, wo, ak kouran ki fiab (sou do kay, sou tèt yon mòn). Routeur yo rete reveye tout tan pou relè mesaj pou lòt yo epi yo esansyèl pou elaji kouvèti mesh la. Pa itilize Routeur sou node pòtab ki sou batri.
+- **Routeur Ta** — Yon node enfrastrikti ki toujou re-difize pake yon sèl fwa, men sèlman apre tout lòt mòd routaj yo fin pase. Bay kouvèti siplemantè pou gwoup lokal san konpetisyon ak routeur prensipal yo.
+- **Baz Kliyan** — Trete trafik ki soti ak ki ale nan node favori ou yo ak priyorite Routeur Ta (pou mesaj sa yo resevwa kouvèti relè siplemantè) pandan li trete tout lòt bagay kòm yon Kliyan nòmal.
+- **Kliyan Silans** — Ou vle resevwa trafik mesh men pa kontribye nan relè. Itil pou node ki sèlman pou siveyans oswa pou redwi anbouteyaj nan zòn ki gen anpil moun.
+- **Tracker** — Yon node san sipèvizyon ki gen yon sèl objektif: difize pozisyon GPS li (pou egzanp yon machin, yon bèt, oswa yon byen). Li dòmi ant difizyon yo pou konsève batri.
+- **Kapteur** — Yon node san sipèvizyon ki rapòte telemetri anviwònman (tanperati, imidite, kalite lè). Pwofil kouran sanblab ak Tracker.
+- **TAK / TAK Tracker** — Sèlman nesesè si ou travay ak sistèm ATAK/WinTAK. Gade [Entegrasyon TAK](tak) pou detay yo.
 
-## Sharing a contact
+> 💡 **Konsèy:** Mesh la mache pi byen lè pifò node yo se **Kliyan** oswa **Routeur**. Twòp node Kliyan Silans redwi solidite mesh la; twòp Routeur nan yon zòn ki gen anpil moun ka lakòz anbouteyaj. Yon bon règ: yon Routeur pou chak 5–10 Kliyan nan zòn ou.
 
-On a node's detail screen, tap **Share Contact** to produce a link and a QR code for that node. From the same dialog, **Share link** opens the Android share sheet with the QR code attached as an image, so the person you send it to can scan it from another screen (on desktop, **Save QR code** saves the code as a PNG instead), **Write to NFC tag** saves it to a writable NFC tag, and **Copy** puts it on the clipboard. While that dialog is open and in front of you, the phone also offers the same link to any NFC reader, so someone can take the contact by tapping their phone against yours with no tag involved.
+### Endikatè sekirite
 
-Sharing your own contact this way marks it as verified in person, so whoever imports it sees the **Verified contact** icon rather than the signed one. Relaying someone else's contact passes on only what your app had already recorded about them.
+Chak node gen yon sèl ikòn sekirite akote non li nan lis node yo. Tape sou li pou li sa li vle di, epi chwazi **Montre tout siyifikasyon** nan fenèt sa a pou lejann nan konplè. Ekran detay la montre menm eta a an mo, kòm yon liy **Sekirite** ki louvri menm fenèt la.
 
-### Printing a name tag
+| Ikòn | Sa li vle di | Montre pou |
+|------|-----------|-----------|
+| Moun ak bouclier verifye (vèt) | **Kontak verifye** — ou verifye kle node sa a an pèsòn lè ou echanje kòd QR kontak yo, kidonk idantite li konfime. Se pi gwo konfyans lis la montre. Node konekte pa ou a gen li tou | Nenpòt vèsyon mikwojisyèl |
+| Ikòn node ak bouclier verifye (vèt) | **Node siyen** — node sa a siyen difizyon li yo ak kle idantite li, kidonk idantite li rete menm nan tan, men ou pa verifye li an pèsòn. Sou mikwojisyèl 2.8 ikòn nan parèt dapre vèsyon an sèlman, anvan okenn difizyon siyen pa tande | Mikwojisyèl 2.8 oswa pi resan, ak nenpòt node ki difizyon siyen li node ou a verifye |
+| 🔒 Kadna fèmen (vèt) | **Chifreman kle piblik**: yon kle piblik nan dosye epi li kòresponn, kidonk mesaj dirèk pou node sa a chifre, sof si node pa ou gen lisans | Mikwojisyèl anvan 2.8, oswa pa gen vèsyon rapòte |
+| 🔓 Kadna louvri (jòn) | **Pa gen kle piblik**: yo pa resevwa okenn kle piblik pou node sa a, kidonk yo pa ka voye l mesaj dirèk sof si node pa ou gen lisans. Sèvi ak **Mande Enfòmasyon Itilizatè** nan paj detay node a pou mande youn | Mikwojisyèl anvan 2.8, oswa pa gen vèsyon rapòte |
+| Kle bare (wouj) | **Kle piblik pa kòresponn** — yon lòt kle rive pou node sa a apre yon sèl te sere. Verifye anvan ou fè konfyans | Nenpòt vèsyon mikwojisyèl |
 
-On an Android phone with Bluetooth, **Print label** in the same dialog prints the contact as a name tag on a Niimbot D110 label printer loaded with 12 mm die-cut labels, or on a Niimbot B1 loaded with 50 mm wide die-cut labels. The tag carries the contact's QR code, its short and long name, and its node ID. On a D110, a short name that is a single emoji sits on the right like a pin, and the long name becomes the big line.
+Chak node sou mikwojisyèl 2.8 oswa pi resan siyen difizyon li yo, kidonk sou mikwojisyèl sa a eta siyen an se baz la epi kadna yo pa parèt.
 
-The print sheet shows the label as it will print. Pick **Label length** to match the roll: 30 mm or 40 mm on a D110, where a 40 mm label adds a header band, and 30 mm, 50 mm round or 80 mm on a B1. A B1 prints a card with a header band across the top, the names and node ID on the left and the QR code on the right; the 80 mm card is the same one, larger. A round label has the band across its top, the short name over the QR code, and the long name and node ID under it. The sheet lays the label out for the D110 until a B1 has been connected, and from then on for the printer used last. Turn the printer on, close the Niimbot app if it is open, and tap the printer when it appears under **Printer**, then tap **Print**. The app remembers the length and the printer, and connects to that printer again the next time it is on and the sheet is open. The printer has its own Bluetooth connection, so your node stays connected.
+Mesaj dirèk itilize chifreman kle piblik, kidonk node ou a bezwen kle piblik node lòt la anvan li ka voye youn. Li refize voye a olye li tonbe sou chifreman kanal. Yon node ki gen lisans (radyo amatè) pa bezwen kle: li pa janm chifre, kidonk mesaj dirèk li yo ale san chifreman, epi se sèlman yon node ki gen lisans ki aksepte yo. Kle yo rive andedan enfòmasyon node a, se poutèt sa yon kadna louvri anjeneral disparèt poukont li lè node sa a tande pwopman.
 
-A long name that would make the QR code too dense to scan is shortened inside the code only, not on the label. A name too long to fit the label is cut with an ellipsis (…). When the printer stops, the sheet says why, such as an open cover or no labels.
+Yon kontradiksyon pa janm ranplase kle ou deja genyen. Aplikasyon an kenbe premye kle li anrejistre epi refize nouvo a, tankou mikwojisyèl la fè, kidonk yon enfòmasyon node ki pèdi oswa move pa ka kase mesaj chifre ak yon kontak an silans. Paj detay node a montre de kle yo, **Kle Piblik nan dosye** ak **Nouvo Kle Piblik**; tape epi kenbe youn nan yo pou kopye li.
 
-To add someone else's contact, use the import button on the node list and choose **Scan Shared Contact QR Code**, **Scan Shared Contact NFC**, or **Input Shared Contact URL**. The app asks you to confirm with **Import Shared Contact?**, and warns you when the contact is one you already have.
+Sou mikwojisyèl 2.8 nimewo node a soti nan kle piblik la, men yon kle ki pwodui yon nimewo chwazi fasil pou fè, kidonk yon nimewo ki matche pa pwouve anyen. Lè de kle yo pwodui nimewo node a, avètisman an di sa.
 
-## Display names
+Konpare de kle yo ak pwopriyetè a anvan ou fè konfyans ak youn nan yo. Sèlman lè pwopriyetè a konfime nouvo kle a, pa egzanp apre yo reyinisyalize yon node sou yon mikwojisyèl ki pi ansyen pase 2.8, tape epi kenbe node a pandan ou konekte ak aparèy ou, chwazi **Retire**, epi kite de node yo echanje kle yo ankò. Retire li pi bonè pase sa vle di node ou a fè konfyans ak nenpòt kle li tande premye, ki ka pa kle pwopriyetè a.
 
-You can give any node a local display name that replaces its long name in the node list, node details, messages, notifications, maps and the node tracker widget. Set it from the node's long-press menu (**Set display name**) or from the **Display name** card in node details. Saving an empty name clears it. Names are limited to 36 bytes of UTF-8, the same limit as the Apple app.
+## Aksyon rapid
 
-The avatar always shows the node's broadcast short name. While a display name is set, node details shows the node's broadcast long name in a **Long Name** row under the name, so the real name stays readable.
+Nan lis node yo, ou ka:
+- **Tape** yon node pou wè paj detay li
+- **Tape epi kenbe** pou aksyon rapid:
+  - **Mesaj**, pou louvri yon mesaj dirèk
+  - **Mete non afichaj**, pou bay node a yon [non lokal](#display-names)
+  - **Ajoute nan favori** oswa **Retire nan favori**
+  - **Bare notifikasyon** oswa **Debare**, montre sèlman lè node ou te rapòte mikwojisyèl 2.7.18 oswa pi resan
+  - **Trace Route**, ki li **Trace Route nan** *N* **s** epi rete dezaktive pandan 10 segonn apre nenpòt demann traceroute
+  - **Louvri Konpas**, pou yon node ki gen yon pozisyon
+  - **Louvri vi mesh**, pou yon node ki gen yon pozisyon sou yon telefòn ki sipòte [vi mesh AR](map-and-waypoints#ar-mesh-view)
+  - **Ignore** oswa **Retire nan ignore**
+  - **Retire**
 
-Display names are stored only on this device. They are never sent over the mesh or handed to another app, so QR codes, contact sharing, opening a position in a maps app, and the message, node database and GPX exports all use the node's real name. App backups do include display names, the same as notes. Removing a node also removes its display name.
+Pandan yon node ignore, aksyon favori, mesaj, trace route ak retire li yo dezaktive.
 
-Your own node can have a display name too, from its **Display name** card. The **Edit name** item in your own node's long-press menu does something different: it changes the name your node broadcasts to everyone.
+Olye tape epi kenbe **node pa ou**, ou jwenn yon meni pa li, ak sèlman aksyon sa yo, chak montre sèlman lè node a konekte:
 
-## Filtering & sorting
+- **Mete estati ajou** louvri ekran paramèt Itilizatè a ak kursè a deja nan chan Mesaj Estati a. Li mande mikwojisyèl 2.7.20 oswa pi resan ak modil Mesaj Estati a. Gade [Paramèt — Aparèy & Itilizatè](settings-radio-user) pou chan an tèt li.
+- **Modifye non** louvri [Paramèt - Aparèy & Itilizatè](settings-radio-user), kote ou chanje non node ou a difize bay tout moun.
+- **Pataje Kontak** louvri [fenèt kontak la](#sharing-a-contact), sou mikwojisyèl 2.6.8 oswa pi resan.
 
-### Text search
+## Pataje yon kontak
 
-Type in the **Filter** field to filter nodes by long name, short name, node ID (in hex or decimal), or status message. The list updates as you type, and the line above the field counts the nodes online, shown, and in total.
+Sou ekran detay yon node, tape **Pataje Kontak** pou pwodui yon lyen ak yon kòd QR pou node sa a. Nan menm fenèt la, **Pataje lyen** louvri fèy pataj Android la ak kòd QR la kòm imaj, konsa moun ou voye l bay ka eskane li sou yon lòt ekran (sou òdinatè, **Sove kòd QR** sove kòd la kòm PNG olye), **Ekri sou etikèt NFC** sove li sou yon etikèt NFC ki ka ekri, epi **Kopye** mete l sou presipitasyon an. Pandan fenèt sa a louvri epi devan ou, telefòn lan ofri menm lyen an tou bay nenpòt lektè NFC, kidonk yon moun ka pran kontak la lè li touche telefòn li ak pa ou san okenn etikèt.
 
-### Filter toggles
+Pataje kontak pa ou konsa make li kòm verifye an pèsòn, kidonk moun ki enpòte li wè ikòn **Kontak verifye** olye ikòn siyen an. Pataje kontak yon lòt moun pase sèlman sa aplikasyon ou a te deja anrejistre sou li.
 
-The sort button at the end of the search field opens a menu with the sort options under **Sort by** and these toggles under **Filter by**.
+### Enprime yon etikèt non
 
-| Filtre                      | Deskripsyon                                                                                                                                                                                                                                                                                                                                    |
-| --------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Hide offline nodes**      | Show only nodes heard within the last 2 hours                                                                                                                                                                                                                                                                                                  |
-| **Only show direct nodes**  | Show only nodes your node heard directly over LoRa, with no relay in between. Nodes heard over MQTT are left out                                                                                                                                                                                                               |
-| **Include unknown**         | Show nodes that haven't sent user info yet. **On by default**, so a node heard before its info arrives stays visible; these carry a badge marking them incomplete, and can't be direct messaged until their user info brings a public key, unless your own node is licensed, and then only a licensed node accepts the message |
-| **Exclude infrastructure**  | Hide infrastructure-role nodes (Router, Router Late, Client Base, and legacy Repeater nodes) and any node that can't be messaged, whatever its role                                                                                                                                                                         |
-| **Exclude MQTT**            | Hide nodes heard only via MQTT internet bridge                                                                                                                                                                                                                                                                                                 |
-| **Hide unheard nodes**      | Hide nodes your own node hasn't heard since its LoRa settings changed. Off by default, and it does nothing unless your node runs firmware 2.8.1 or newer                                                                                                                                       |
-| **Signed only**             | Show only nodes whose signed broadcasts your node has actually heard and verified. Stricter than the icon: a node on 2.8 shows as signed by its firmware version before any signed broadcast arrives, and a contact verified in person on older firmware isn't signed at all                   |
-| **Encrypted only**          | Show nodes with a matching public key on file, the key an encrypted direct message needs. A node with a key mismatch is excluded                                                                                                                                                                                               |
-| **Only show ignored Nodes** | Replace the list with the nodes you have ignored. Every other node is hidden while this is on, and a banner appears at the top of the list to take you back                                                                                                                                                                    |
+Sou yon telefòn Android ak Bluetooth, **Enprime etikèt** nan menm fenèt la enprime kontak la kòm yon etikèt non sou yon enprimant etikèt Niimbot D110 ki chaje ak etikèt koupe 12 mm, oswa sou yon Niimbot B1 ki chaje ak etikèt koupe 50 mm. Etikèt la pote kòd QR kontak la, kout non ak long non li, ak ID node li. Sou D110, yon kout non ki se yon sèl emoji chita sou bò dwat tankou yon epenn, epi long non an vin liy gwo a.
 
-### Nodes not heard on your current Settings
+Fèy enpresyon an montre etikèt la jan li pral enprime. Chwazi **Longè etikèt** pou matche woulo a: 30 mm oswa 40 mm sou D110, kote yon etikèt 40 mm ajoute yon bann antèt, ak 30 mm, 50 mm won oswa 80 mm sou B1. Yon B1 enprime yon kat ak yon bann antèt anlè, non yo ak ID node a sou bò goch, ak kòd QR a sou bò dwat; kat 80 mm lan se menm bagay la, pi gwo. Yon etikèt won gen bann lan anlè, kout non an sou kòd QR la, epi long non ak ID node a anba. Fèy la aranje etikèt la pou D110 jouk yon B1 konekte, epi apre sa pou enprimant ki te itilize dènyèman. Limen enprimant lan, fèmen aplikasyon Niimbot la si li louvri, epi tape enprimant lan lè li parèt anba **Enprimant**, epi tape **Enprime**. Aplikasyon an sonje longè a ak enprimant lan, epi li konekte ankò ak enprimant sa a pwochen fwa li limen epi fèy la louvri. Enprimant lan gen pwòp koneksyon Bluetooth li, kidonk node ou a rete konekte.
 
-When your node's LoRa settings change — a different preset, region or frequency slot — nodes heard
-under the old settings are still in the list but can no longer be reached. On firmware 2.8.1 or
-newer, the app marks them with an orange last-heard time and a crossed-out signal icon, and shows a
-banner at the top of the list: **N nodes not heard on your current LoRa settings**. The count leaves
-out your favorites, your own node, and nodes heard only over MQTT.
+Yon long non ki ta fè kòd QR la twò dans pou eskane yo kout andedan kòd la sèlman, pa sou etikèt la. Yon non ki twò long pou etikèt la koupe ak twa pwen (…). Lè enprimant lan sispann, fèy la di poukisa, tankou kouvèti louvri oswa pa gen etikèt.
 
-The banner offers two actions:
+Pou ajoute kontak yon lòt moun, itilize bouton enpòte nan lis node yo epi chwazi **Eskane kòd QR Kontak Pataje**, **Eskane Kontak Pataje NFC**, oswa **Antre URL Kontak Pataje**. Aplikasyon an mande ou konfime ak **Enpòte Kontak Pataje?**, epi li avèti ou lè kontak la se yon ou deja genyen.
 
-- **Keep** dismisses the banner and leaves every node in place. The app remembers the choice for
-  each of those nodes, so the banner returns only for nodes you haven't kept. A kept node that your
-  node hears again is forgotten, and is counted again after a later settings change.
-- **Remove** asks you to confirm, then deletes every node the banner counted.
+## Non afichaj yo
 
-**Remove** is a bulk delete and there is no undo, so use **Keep** if you expect to switch back to
-the old settings. Removed nodes reappear if your node hears them again.
+Ou ka bay nenpòt node yon non afichaj lokal ki ranplase long non li nan lis node yo, detay node yo, mesaj yo, notifikasyon yo, kat yo ak widget tracker node a. Mete li nan meni tape-epi-kenbe node a (**Mete non afichaj**) oswa nan kat **Non afichaj** nan detay node yo. Sove yon non vid efase li. Non yo limite a 36 bayt UTF-8, menm limit ak aplikasyon Apple a.
 
-The **Hide unheard nodes** filter does the same hiding without deleting anything.
+Avatar la toujou montre kout non node a difize. Pandan yon non afichaj mete, detay node a montre long non difize node a nan yon liy **Long Non** anba non an, kidonk vrè non an rete lizib.
 
-### Sort options
+Non afichaj yo sove sèlman sou aparèy sa a. Yo pa janm voye sou mesh la oswa bay yon lòt aplikasyon, kidonk kòd QR yo, pataje kontak, louvri yon pozisyon nan yon aplikasyon kat, ak ekspòtasyon mesaj, baz done node yo ak GPX yo tout itilize vrè non node a. Sovgad aplikasyon yo gen ladan non afichaj yo, menm jan ak nòt yo. Retire yon node efase tou non afichaj li.
 
-| Sort                                          | Deskripsyon                                                        |
-| --------------------------------------------- | ------------------------------------------------------------------ |
-| **Last heard**                                | Most recently heard nodes first                                    |
-| **A-Z**                                       | Sorted by node long name                                           |
-| **Distance**                                  | Nearest nodes first (requires position sharing) |
-| **Hops away**                                 | Fewest relay hops first                                            |
-| **Channel**                                   | Grouped by channel index                                           |
-| **via MQTT**                                  | Grouped by MQTT vs. node-heard                     |
-| **via Favorite** (default) | Favorited nodes first, then the rest                               |
+Node pa ou a ka gen yon non afichaj tou, nan kat **Non afichaj** li. Atik **Modifye non** nan meni tape-epi-kenbe node pa ou a fè yon lòt bagay: li chanje non node ou a difize bay tout moun.
 
-## Nodes per hop
+## Filtre & triye
 
-Tap the hop-histogram icon in the node list's app bar to open **Nodes per Hop**, a bar chart of how many nodes sit at each hop distance (0 = direct, 1 = one relay away, and so on). Filter the chart to a last-heard window — **All**, **1 Hour**, **8 Hours** or **24H** — to compare the last hour with a longer period and gauge how busy and spread out your local mesh is.
+### Rechèch tèks
 
-## Node detail
+Tape nan chan **Filtre** pou filtre node yo pa long non, kout non, ID node (an hex oswa desimal), oswa mesaj estati. Lis la mete ajou pandan ou ap tape, epi liy ki anlè chan an konte node ki an liy, ki montre, ak total la.
 
-Tapping a node opens the detail view with comprehensive information. See [Node Metrics](node-metrics) for full details on metrics and telemetry.
+### Bouton filtre
 
-Signal quality is rated against your radio's demodulation floor: its modem preset's, or its spreading factor's on custom LoRa settings. The same SNR can be good on a long-range preset and poor on a faster one. Traceroute and neighbor-info SNR colors use that floor too. RSSI text has its own strength colors; it affects the quality rating only when a noise-floor reading is also available.
+Bouton triye nan fen chan rechèch la louvri yon meni ak opsyon triye anba **Triye pa** ak bouton sa yo anba **Filtre pa**.
 
-The Details card carries the node's short name, role, status message, IDs, last heard time, hops away, uptime, SNR and RSSI, the transport it was last heard over, its **Security** state, and its public key:
+| Filtre | Deskripsyon |
+|--------|-------------|
+| **Kache node ki pa an liy** | Montre sèlman node ke yo tande nan 2 dènye èdtan yo |
+| **Montre sèlman node dirèk** | Montre sèlman node ke node ou a tande dirèkteman sou LoRa, san relè nan mitan. Node yo tande sou MQTT yo kite deyò |
+| **Enkli enkoni** | Montre node ki poko voye enfòmasyon itilizatè. **Aktive pa defo**, konsa yon node tande anvan enfòmasyon li rive rete vizib; yo gen yon badj ki make yo enkonplè, epi yo pa ka resevwa mesaj dirèk jouk enfòmasyon itilizatè yo pote yon kle piblik, sof si node pa ou gen lisans, epi lè sa a sèlman yon node ki gen lisans aksepte mesaj la |
+| **Eskli enfrastrikti** | Kache node ki gen wòl enfrastrikti (Routeur, Routeur Ta, Baz Kliyan, ak node Repeater ansyen) ak nenpòt node ki pa ka resevwa mesaj, kèlkeswa wòl li |
+| **Eskli MQTT** | Kache node ke yo tande sèlman atravè pon entènèt MQTT la |
+| **Kache node ki pa tande** | Kache node ke node pa ou a pa tande depi paramèt LoRa li yo chanje. Pa aktive pa defo, epi li pa fè anyen sof si node ou a sou mikwojisyèl 2.8.1 oswa pi resan |
+| **Sèlman siyen** | Montre sèlman node ki difizyon siyen yo node ou a vre tande epi verifye. Pi strik pase ikòn nan: yon node sou 2.8 parèt siyen dapre vèsyon mikwojisyèl li anvan okenn difizyon siyen rive, epi yon kontak verifye an pèsòn sou ansyen mikwojisyèl pa siyen ditou |
+| **Sèlman chifre** | Montre node ki gen yon kle piblik kòresponn nan dosye, kle ke yon mesaj dirèk chifre bezwen. Yon node ki gen yon kontradiksyon kle eksklu |
+| **Montre sèlman node ignore** | Ranplase lis la ak node ou te ignore yo. Tout lòt node yo kache pandan sa aktive, epi yon banyè parèt anlè lis la pou ramennen ou |
 
-![Node detail section](../../assets/screenshots/nodes_detail_section.png)
+### Node ki pa tande sou paramèt aktyèl ou yo
 
-Inline status indicators show key metrics at a glance:
+Lè paramèt LoRa node ou a chanje — yon lòt preset, rejyon oswa slot frekans — node ki tande anba
+ansyen paramèt yo toujou nan lis la men yo pa ka rive ankò. Sou mikwojisyèl 2.8.1 oswa pi resan,
+aplikasyon an make yo ak yon tan dènyèman tande oranj ak yon ikòn siyal bare, epi li montre yon
+banyè anlè lis la: **N node pa tande sou paramèt LoRa aktyèl ou yo**. Konte a pa gen ladan
+favori ou yo, node pa ou a, ak node ke yo tande sèlman sou MQTT.
 
-| Indicator          | Screenshot                                                    |
-| ------------------ | ------------------------------------------------------------- |
-| Signal quality     | ![Signal](../../assets/screenshots/nodes_signal_info.png)     |
-| Battery level      | ![Battery](../../assets/screenshots/nodes_battery_info.png)   |
-| Hop count          | ![Hops](../../assets/screenshots/nodes_hops_info.png)         |
-| Dènye fwa li tande | ![Last heard](../../assets/screenshots/nodes_last_heard.png)  |
-| Distans            | ![Distance](../../assets/screenshots/nodes_distance_info.png) |
+Banyè a ofri de aksyon:
 
-### Hardware support status
+- **Kenbe** fè banyè a disparèt epi kite chak node nan plas li. Aplikasyon an sonje chwa a pou chak node sa yo,
+  kidonk banyè a retounen sèlman pou node ou pa kenbe. Yon node ou kenbe ke node ou a tande ankò,
+  yo bliye li, epi yo konte l ankò apre yon chanjman paramèt pita.
+- **Retire** mande ou konfime, epi apre sa efase chak node banyè a te konte.
 
-When a node's hardware is recognized, the detail view names the device and marks its support status, taken from the MT_SW device registry rather than the app:
+**Retire** se yon efasman an mas epi pa gen dega; konsa itilize **Kenbe** si ou espere retounen nan ansyen paramèt yo.
+Node ki retire yo retounen si node ou a tande yo ankò.
 
-| Mark                                 | Meaning                                                                                                                                         |
-| ------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| Rosette (green)   | **Supported** — hardware the MT_SW project actively supports                                                                               |
-| Wrench (sky blue) | **Independent maker hardware** — built and tested by an independent maker, shown as its own rung whether or not the project has promoted it yet |
-| Unverified (red)  | **Supported by the community** — hardware the project does not actively support, including legacy boards                                 |
+Filtre **Kache node ki pa tande** fè menm kache a san efase anyen.
 
-The label always accompanies the mark, so the status is never conveyed by color alone.
+### Opsyon triye
 
-### 3D device model
+| Triye | Deskripsyon |
+|------|-------------|
+| **Dènyèman tande** | Node ki tande pi resan yo premye |
+| **A-Z** | Triye pa long non node a |
+| **Distans** | Node ki pi pre yo premye (mande pataje pozisyon) |
+| **Hop lwen** | Ti kantite relè hop yo premye |
+| **Kanal** | Gwoupe pa indèks kanal |
+| **via MQTT** | Gwoupe MQTT kont node ki tande |
+| **via Favori** (defo) | Node favori yo premye, epi lòt yo |
 
-When the Meshtastic web flasher has a 3D model of the node's hardware, the device picture on the detail screen carries a 3D badge. Tap it to open the model full screen, where a drag turns it. On Google Play builds, **View in your space** places the model on a real surface at real size through ARCore, and on Android 10 and later the shutter button saves the view to Pictures/MT_SW. FOSS and desktop builds show the model without the AR view.
+## Node pa hop
 
-The banana button (**Banana for scale**) stands a real-size banana beside the device, in the model viewer and in the AR view. The banana is 185 mm (7.3 in) tall, so it shows how big the device is. It is off each time you open the model.
+Tape ikòn istogram hop nan bar aplikasyon lis node yo pou louvri **Node pa Hop**, yon graf ba kantite node ki chita nan chak distans hop (0 = dirèk, 1 = yon relè lwen, epi konsa de suite). Filtre graf la nan yon fenèt dènyèman tande — **Tout**, **1 Èdtan**, **8 Èdtan** oswa **24H** — pou konpare dènyè èdtan an ak yon peryòd pi long epi evalye konbyen mesh lokal ou a okipe ak konbyen li gaye.
 
-On an Android XR headset, the Google Play build's **View in your space** stands the model in the room beside the app, at real size. The banana comes with it when it is on. Pinch and drag the model to move it.
+## Detay node
 
-On Android, the model of the node you are connected to shows that node's live screen on its display, in the model viewer, in the AR view and on an Android XR headset. It is the same picture as the [Mirror](debug-logs#mirror) tab, so it needs the same firmware.
+Tape yon node louvri vi detay la ak enfòmasyon konplè. Gade [Metrik Node](node-metrics) pou detay konplè sou metrik ak telemetri.
 
-### Device links ("I want one")
+Kalite siyal evalye kont preset modem ou a. Menm SNR ka bon sou yon preset long-ranje epi pòv sou yon ki pi rapid. Koulè SNR a trace-route ak enfòmasyon vwazen yo itilize preset sa a tou. Tèks RSSI a gen pwòp koulè fòs li; li afekte evalyasyon kalite a sèlman lè yon lekti nivo bri plansè disponib tou.
 
-When a node's hardware is recognized, the detail view shows a collapsible **"I want one"** section linking to places to buy or learn more about that device: the vendor's product page, product variants, and regional marketplace listings (such as AliExpress, Amazon, and supported retailers), filtered to your country. Each link opens through the `msh.to` redirect service. Devices with no matching links don't show the section.
+Kat Detay yo pote kout non node a, wòl, mesaj estati, ID yo, dènye tan tande, hop lwen, tan ki ap mache, SNR ak RSSI, transpò ki te tande l dènyèman, eta **Sekirite** li, ak kle piblik li:
 
-A full, browsable directory of every link is also available at **Settings → Device Links**. The item is hidden while you have Settings open for a remote node.
+![Seksyon detay node](../../assets/screenshots/nodes_detail_section.png)
 
-Some of these are affiliate links. Both places say so above the links: product links may be affiliate links, and purchases may earn Meshtastic a commission.
+Endikatè eta nan liy montre metrik kle yo dapre yon gade:
 
-### Remote shell
+| Endikatè | Kaptire ekran |
+|-----------|------------|
+| Kalite siyal | ![Siyal](../../assets/screenshots/nodes_signal_info.png) |
+| Nivo batri | ![Batri](../../assets/screenshots/nodes_battery_info.png) |
+| Kantite hop | ![Hop](../../assets/screenshots/nodes_hops_info.png) |
+| Dènyèman tande | ![Dènyèman tande](../../assets/screenshots/nodes_last_heard.png) |
+| Distans | ![Distans](../../assets/screenshots/nodes_distance_info.png) |
 
-**Open terminal**, in the node's **Administration** card, opens a shell on a Linux node running `meshtasticd` 2.8.2 or later, carried over the mesh. The node accepts it only from a node whose public key is in its **Security → Admin key** list, the same list remote administration uses. The shell is off unless the node's operator turns it on, with `DMShell: true` under `Security` in its `config.yaml`. The app starts that admin session first if there isn't one, and the card's title shows whether it is active. The row can appear on any `meshtasticd` node before the app knows its firmware version; an older node refuses the shell when it opens. The terminal takes the whole window. If the node never answers, the screen says so after a minute; a node with the shell off answers nothing.
+### Eta sipò materyèl
 
-The mesh carries a few hundred bytes a second, and the terminal is built around that:
+Lè materyèl yon node rekonèt, vi detay la bay non aparèy la epi make eta sipò li, pran nan rejis aparèy pwojè orijinal la, pa nan aplikasyon an:
 
-- Once the node has echoed the first character of a line, what you type appears **underlined** at the cursor until the node echoes it back. At a prompt that doesn't echo, such as a password, nothing you type is shown; in line mode the command box masks its text and keeps it out of history.
-- The subtitle shows the measured round trip. When the node stops answering, a line at the top of the terminal says how long ago it was last heard.
-- The two rows of extra keys give **ESC**, **TAB**, arrows, **HOME**, **END**, **PGUP** and **PGDN**. **CTRL** and **ALT** are sticky: tap once to apply to the next key, twice to lock, a third time to release. **CTRL** then **c** interrupts a running command. A hardware keyboard's Ctrl and Alt work as usual.
-- **Line mode**, in the **⋮** menu, gives you a command box: each command goes out in one transmission, **↑** and **↓** recall earlier commands without asking the node, and chips offer common commands for a `meshtasticd` host. It is the cheapest way to use the shell on a busy mesh.
-- The **⋮** menu also pastes from the clipboard and changes the text size.
+| Mak | Sa li vle di |
+| --- | --- |
+| Wozèt (vèt) | **Sipòte** — materyèl ke pwojè orijinal la sipòte aktivman |
+| Kle (ble syèl) | **Materyèl fabrikan endepandan** — bati ak teste pa yon fabrikan endepandan, montre kòm pwòp ranje li, mèt pwojè a te pwomouvwa l oswa non |
+| Pa verifye (wouj) | **Sipòte pa kominote a** — materyèl ke pwojè a pa sipòte aktivman, enkli ansyen kat |
 
-Color, progress lines and `clear` display as they would in a desktop terminal. Full-screen programs such as `vi` or `top` redraw the whole screen for each key, which the mesh cannot carry, so the terminal shows a notice instead.
+Etikèt la toujou akonpaye mak la, kidonk eta a pa janm transmèt sèlman pa koulè.
 
-## When no nodes appear
+### Modèl 3D aparèy la
 
-The list stays empty until your node hears another node.
+Lè flashè entènèt Meshtastic la gen yon modèl 3D materyèl node a, imaj aparèy la sou ekran detay la pote yon badj 3D. Tape li pou louvri modèl la plen ekran, kote yon glise fè l vire. Sou vèsyon Google Play, **Gade nan espas ou** mete modèl la sou yon sifas reyèl nan gwosè reyèl ak ARCore, epi sou Android 10 ak pi resan bouton obtirasyon an sove vi a nan Pictures/MT_SW. Vèsyon FOSS ak òdinatè montre modèl la san vi AR la.
 
-- **No device connected** — the app isn't connected to a node. See [Connections](connections).
-- **Searching for nodes** — the node is connected and listening, but nothing has arrived yet. Check that its region and modem preset match the mesh around you, and leave **Include unknown** on so a node that hasn't yet sent its name still appears. See [Settings — Radio & User](settings-radio-user).
-- A node you expect is missing — check the filter toggles. **Only show direct nodes**, **Exclude MQTT**, and **Exclude infrastructure** each hide a whole category of node.
+Bouton banann nan (**Banann pou echèl**) mete yon banann gwosè reyèl bò kote aparèy la, nan vizyonè modèl la ak nan vi AR la. Banann lan gen 185 mm (7.3 pous) wotè, kidonk li montre ki gwo aparèy la. Li etenn chak fwa ou louvri modèl la.
 
-## Related Topics
+### Lyen aparèy ("Mwen ta vle youn")
 
-- [Node Metrics](node-metrics) — detailed telemetry dashboards for each node
-- [Messages & Channels](messages-and-channels) — send a direct message to a node
-- [Map & Waypoints](map-and-waypoints) — view node positions geographically
-- [Local Mesh Discovery](discovery) — traceroute and neighbor info for topology exploration
-- [Signal Meter](signal-meter) — understand what the signal bars mean
+Lè materyèl yon node rekonèt, vi detay la montre yon seksyon **"Mwen ta vle youn"** ki ka plye ki lye ak kote pou achte oswa aprann plis sou aparèy sa a: paj pwodui fabrikan an, varyant pwodui yo, ak lis mache rejyonal (tankou AliExpress, Amazon, ak machann sipòte yo), filtre pou peyi ou. Chak lyen louvri pa sèvis redirèksyon `msh.to` la. Aparèy ki pa gen lyen ki matche pa montre seksyon an.
+
+Yon répertwa konplè ak ki ka navige nan tout lyen yo disponib tou nan **Paramèt → Lyen Aparèy**. Eleman an kache pandan ou gen Paramèt ouvè pou yon node lwen.
+
+Kèk nan lyen sa yo se lyen afilye. De kote yo di sa anlè lyen yo: lyen pwodui yo ka lyen afilye, epi achte ka fè Meshtastic yon komisyon.
+
+### Shell lwen
+
+**Louvri terminal**, nan kat **Administrasyon** node a, louvri yon shell sou yon node Linux ki kouri `meshtasticd` 2.8.2 oswa pi resan, transpòte sou mesh la. Node a aksepte l sèlman depi yon node ki kle piblik li nan lis **Sekirite → Kle admin** li, menm lis administrasyon lwen itilize. Shell la etenn sof si operatè node a limen l, ak `DMShell: true` anba `Security` nan `config.yaml` li. Aplikasyon an kòmanse sesyon admin sa a an premye si pa gen youn, epi tit kat la montre si li aktif. Liy lan ka parèt sou nenpòt node `meshtasticd` anvan aplikasyon an konnen vèsyon mikwojisyèl li; yon ansyen node refize shell la lè li louvri. Terminal la pran tout fenèt la. Si node a pa janm reponn, ekran an di sa apre yon minit; yon node ak shell etenn pa reponn anyen.
+
+Mesh la pote kèk santèn bayt chak segonn, epi terminal la fèt pou sa:
+
+- Lè node a fin repete premye karaktè yon liy, sa ou tape parèt **soulinye** nan kurseur la jouk node a repete l. Nan yon prompt ki pa repete, tankou yon modpas, pa gen anyen ou tape ki montre; nan mòd liy, bwat kòmand lan kache tèks li epi gade l deyò istorik la.
+- Sou sou-tit la gen tan wonn mezire a. Lè node a sispann reponn, yon liy anlè terminal la di konbyen tan depi yo tande l dènyèman.
+- De ranje touch siplemantè yo bay **ESC**, **TAB**, flèch, **HOME**, **END**, **PGUP** ak **PGDN**. **CTRL** ak **ALT** rete: tape yon fwa pou aplike sou pwochen touch la, de fwa pou bloke, yon twazyèm fwa pou lage. **CTRL** epi apre sa **c** kanpe yon kòmand k ap kouri. Ctrl ak Alt sou yon klavye fizik mache nòmalman.
+- **Mòd liy**, nan meni **⋮**, bay ou yon bwat kòmand: chak kòmand ale nan yon sèl transmisyon, **↑** ak **↓** rapèl kòmand anvan yo san mande node a, epi chip ofri kòmand komen pou yon sèvè `meshtasticd`. Se fason ki pi bon mache pou sèvi ak shell la sou yon mesh ki okipe anpil.
+- Meni **⋮** a pèmèt tou kole soti nan presipitasyon an ak chanje gwosè tèks la.
+
+Koulè, liy pwogrè ak `clear` parèt tankou nan yon terminal òdinatè. Pwogram plen ekran tankou `vi` oswa `top` redesine tout ekran an pou chak touch, sa mesh la pa ka pote, kidonk terminal la montre yon avi olye.
+
+## Lè pa gen node ki parèt
+
+Lis la rete vid jouk node ou a tande yon lòt node.
+
+- **Pa gen aparèy konekte** — aplikasyon an pa konekte ak yon node. Gade [Koneksyon yo](connections).
+- **Ap chèche node yo** — node a konekte epi li koute, men pa gen anyen ki rive ankò. Verifye ke rejyon li ak preset modem li matche ak mesh ki otou ou, epi kite **Enkli enkoni** aktive pou yon node ki poko voye non li parèt. Gade [Paramèt — Aparèy & Itilizatè](settings-radio-user).
+- Yon node ou tann manke — verifye bouton filtre yo. **Montre sèlman node dirèk**, **Eskli MQTT**, ak **Eskli enfrastrikti** kache chak yon yon kategori antye node.
+
+## Sijè ki gen rapò
+
+- [Metrik Node](node-metrics) — tablo bò telemetri detaye pou chak node
+- [Mesaj & Kanal](messages-and-channels) — voye yon mesaj dirèk bay yon node
+- [Kat & Wèpwen](map-and-waypoints) — gade pozisyon node yo sou kat
+- [Dekouvèt Mesh Lokal](discovery) — traceroute ak enfòmasyon vwazen pou eksplore topoloji
+- [Mèt Siyal](signal-meter) — konprann sa baton siyal yo vle di

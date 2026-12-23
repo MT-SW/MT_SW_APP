@@ -1,9 +1,9 @@
 ---
-title: Help & In-App Docs
-parent: User Guide
+title: Ed & dokimantasyon nan aplikasyon an
+parent: Gid Itilizatè
 nav_order: 21
 last_updated: 2026-10-21
-description: Browse this documentation inside the app, search it, and ask Chirpy — the on-device AI assistant — questions about MT_SW.
+description: Navige nan dokimantasyon sa a andedan aplikasyon an, chèche nan li, epi poze Chirpy — asistan IA sou aparèy la — kesyon sou MT_SW.
 aliases:
   - help
   - docs-browser
@@ -11,41 +11,41 @@ aliases:
   - assistant
 ---
 
-# Help & In-App Docs
+# Ed & dokimantasyon nan aplikasyon an
 
-This same user documentation ships **inside the app**, so you can read it offline without leaving MT_SW. Open it from **Settings → Help & Documentation**.
+Menm dokimantasyon itilizatè sa a vini **andedan aplikasyon an**, kidonk ou ka li l san entènèt san ou pa kite MT_SW. Louvri l nan **Paramèt → Ed & Dokimantasyon**.
 
-## Browsing
+## Navige
 
-The docs browser lists every user-guide page. Tap a page to read it; images and cross-links work as they do here.
+Navigatè dokimantasyon an fè lis chak paj gid itilizatè a. Tape yon paj pou li l; imaj yo ak lyen ant paj yo mache menm jan ak isit la.
 
-![In-app documentation browser table of contents](../../assets/screenshots/docs-browser_toc.png)
+![Tab matyè navigatè dokimantasyon andedan aplikasyon an](../../assets/screenshots/docs-browser_toc.png)
 
-### Search
+### Chèche
 
-Tap the search field at the top of the docs browser to open a full-screen search view. Type to filter pages by title and keywords — results update as you type, under the same field. The back arrow, or the keyboard's search action, closes the view. The field hides while you scroll down the page list and comes back when you scroll up.
+Tape chan rechèch ki anwo navigatè dokimantasyon an pou louvri yon ekran rechèch plen ekran. Tape pou filtre paj yo pa tit ak mo kle — rezilta yo mete ajou pandan ou ap tape, anba menm chan an. Flèch retou a, oswa aksyon rechèch klavye a, fèmen ekran an. Chan an kache pandan ou defile lis paj yo bas e li tounen lè ou defile monte.
 
-![Searching the in-app documentation](../../assets/screenshots/docs-browser_search.png)
+![Ap chèche nan dokimantasyon andedan aplikasyon an](../../assets/screenshots/docs-browser_search.png)
 
-A page open in the browser:
+Yon paj louvri nan navigatè a:
 
-![A documentation page rendered in the app](../../assets/screenshots/docs-browser_page.png)
+![Yon paj dokimantasyon ki rann nan aplikasyon an](../../assets/screenshots/docs-browser_page.png)
 
-### Pages in your language
+### Paj nan lang ou
 
-With the app set to a language other than English, a page that has a community translation opens in that language, labeled **Community translated** under its title. On the Google-flavor Android build, a page with no community translation opens in English and is then machine-translated on the phone, labeled **Auto-translated**. FOSS and desktop builds show such a page in English.
+Lè aplikasyon an mete nan yon lang ki pa angle, yon paj ki gen yon tradiksyon kominotè louvri nan lang sa a, make **Tradui pa kominote a** anba tit li. Sou vèsyon Android Google, yon paj ki pa gen tradiksyon kominotè louvri an angle epi apre sa tradui pa machin nan telefòn nan, make **Tradui otomatikman**. Vèsyon FOSS ak òdinatè montre yon paj konsa an angle.
 
-## Chirpy — the AI Assistant
+## Chirpy — Asistan IA a
 
-**Chirpy** answers plain-language questions about MT_SW using this bundled documentation as its source. Tap the Chirpy button in the docs browser, type a question, and it replies with an answer and links to the relevant pages.
+**Chirpy** reponn kesyon ki ekri nan lang senp sou MT_SW, lè l sèvi ak dokimantasyon sa a ki vini ansanm kòm sous li. Tape bouton Chirpy nan navigatè dokimantasyon an, tape yon kesyon, epi li reponn ak yon repons ak lyen pou paj ki gen rapò yo.
 
-![Chirpy AI assistant answering a question with page links](../../assets/screenshots/docs-browser_chirpy.png)
+![Asistan IA Chirpy ki reponn yon kesyon ak lyen paj yo](../../assets/screenshots/docs-browser_chirpy.png)
 
-Chirpy is Google-flavor Android only. On FOSS and desktop builds the assistant button does not appear at all — the same is true on a phone whose hardware cannot run the on-device model. Browsing and the docs browser's own search work normally on every platform.
+Chirpy se sèlman pou Android vèsyon Google. Sou vèsyon FOSS ak òdinatè, bouton asistan an pa parèt ditou — menm bagay la rive sou yon telefòn ki materyèl li pa kapab kouri modèl ki sou aparèy la. Navige ak rechèch navigatè dokimantasyon an mache nòmalman sou tout platfòm.
 
-> 🔒 **Privacy:** On supported phones running the Google-flavor build, Chirpy runs **on-device** using Gemini Nano — your questions never leave your phone. A small model downloads on first use.
+> 🔒 **Konfidansyalite:** Sou telefòn ki sipòte vèsyon Google la, Chirpy mache **sou aparèy la** ak Gemini Nano — kesyon ou yo pa janm sòti sou telefòn ou. Yon ti modèl telechaje nan premye itilizasyon an.
 
-## Related Topics
+## Tèm ki gen rapò
 
-- [Translate the App](translate) — how these pages get localized into other languages
-- [App Functions](app-functions) — the separate system-AI integration (distinct from Chirpy)
+- [Tradui aplikasyon an](translate) — kijan paj sa yo lokalize nan lòt lang
+- [Fonksyon aplikasyon an](app-functions) — entegrasyon IA sistèm nan separe (diferan de Chirpy)

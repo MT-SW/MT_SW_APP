@@ -1,8 +1,8 @@
 ---
-title: Local Mesh Discovery
-parent: User Guide
+title: Dekouvèt Mesh Lokal
+parent: Gid Itilizatè
 nav_order: 12
-last_updated: 2026-12-03
+last_updated: 2026-11-20
 description: Explore your mesh network — the Local Mesh Discovery scanner, traceroute paths, neighbor maps, and node discovery tools.
 aliases:
   - discovery
@@ -14,125 +14,125 @@ aliases:
   - neighbor-info
 ---
 
-# Local Mesh Discovery
+# Dekouvèt Mesh Lokal
 
-Discovery tools help you understand **how** your mesh network is connected — which nodes can hear each other, what paths messages take, and where bottlenecks or weak links exist.
+Zouti dekouvèt yo ede ou konprann **kijan** rezo mesh ou a konekte — ki node ki ka tande youn lòt, ki chemen mesaj yo pran, epi kote ki gen goulo bouteye oswa lyen fèb.
 
-The app offers two complementary approaches:
+Aplikasyon an ofri de apwòch ki konplete youn lòt:
 
-- **Local Mesh Discovery (Scanner)** — an automated mode that cycles your connected node through different LoRa presets, listens on each, and ranks which preset performs best at your location.
-- **Manual exploration** — traceroute, Neighbor Info, and the node list, which you can use at any time to investigate specific paths and topology.
+- **Dekouvèt Mesh Lokal (Skanè)** — yon mòd otomatik ki fè node ki konekte ou a pase nan diferan preset LoRa, koute sou chak, epi klasifye ki preset ki pi bon kote ou ye a.
+- **Eksplorasyon manyèl** — trace route, Enfòmasyon Vwazen, ak lis node yo, ke ou ka itilize nenpòt kilè pou envestige chemen espesifik ak topoloji.
 
-## Local Mesh Discovery (Scanner)
+## Dekouvèt Mesh Lokal (Skanè)
 
-Local Mesh Discovery is a dedicated scanning mode that helps you find the best LoRa modem preset for your location and see which nodes are active on each preset. It cycles your connected node through one or more presets you choose, dwells on each one — listens for a set time — to collect packets, then analyzes and ranks the results.
+Dekouvèt Mesh Lokal se yon mòd eskanè espesyal ki ede ou jwenn pi bon preset modem LoRa pou kote ou ye a epi wè ki node ki aktif sou chak preset. Li fè node ou konekte a pase nan yon oswa plizyè preset ou chwazi, rete sou chak — koute pandan yon tan fiks — pou ranmase pake, epi apre sa analize epi klasifye rezilta yo.
 
-Connect your node, then open **Settings → Advanced → Local Mesh Discovery**. On Android the **Advanced** section appears only for a locally connected node, never over remote admin, and stays grayed out until the app has finished reading the node's configuration. On a managed device its entries are disabled, except **Debug Panel**, which reads app-local logs and stays available. On desktop, Local Mesh Discovery has its own entry on the Settings screen, with no such gate.
+Konekte node ou, epi louvri **Paramèt → Avanse → Dekouvèt Mesh Lokal**. Sou Android seksyon **Avanse** parèt sèlman pou yon node konekte lokalman, pa janm sou administrasyon lwen, epi li rete grize jouk aplikasyon an fini li konfigirasyon node a. Sou yon aparèy jere, antre li yo dezaktive, eksepte **Panèl Debug**, ki li jounal lokal aplikasyon an epi rete disponib. Sou òdinatè, Dekouvèt Mesh Lokal gen pwòp antre li sou ekran Paramèt la, san baryè sa.
 
-Discovery changes your node's LoRa settings while it scans, then restores your original configuration when it finishes.
+Dekouvèt chanje paramèt LoRa node ou a pandan li eskane, epi apre sa li retabli konfigirasyon orijinal ou a lè li fini.
 
-Each preset is scanned on the public mesh: the default frequency slot for that preset, decoded with the default public channel. If your node uses a custom frequency slot, the scan uses the default slot and puts your slot back when it finishes. If your primary channel has a custom name or key, the scan switches it to the default public channel before the first preset change and restores your channel when the scan ends, whether it completes, you stop it, or it fails. Channel changes don't reboot the node, so this happens at once at the start and end of the scan.
+Chak preset eskane sou mesh piblik la: slot frekans defo pou preset sa a, dekode ak kanal piblik defo a. Si node ou itilize yon slot frekans pèsonalize, eskanè a itilize slot defo a epi remete slot ou a lè li fini. Si kanal prensipal ou gen yon non oswa kle pèsonalize, eskanè a chanje l pou kanal piblik defo a anvan premye chanjman preset la epi remete kanal ou a lè eskanè a fini, kèlkeswa si li fini, ou kanpe l, oswa li echwe. Chanjman kanal pa rekòmanse node a, kidonk sa rive touswit nan kòmansman ak nan fen eskanè a.
 
-### Setting up a scan
+### Mete yon eskanè an plas
 
-Before starting, configure these controls:
+Anvan ou kòmanse, konfigire kontwòl sa yo:
 
-| Control               | Deskripsyon                                                                                                                                                                                                                                              |
-| --------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **LoRa Presets**      | Select one or more presets to scan. Discovery dwells on each selected preset in turn.                                                                                                                                    |
-| **Dwell Time**        | Time to listen on each preset. Choose from 1, 5, 15, 30, 45, 60, 90, 120, or 180 minutes. Longer dwell times collect more packets and give a clearer picture, but take longer.                           |
-| **Keep screen awake** | Keeps the display on for the scan. The scan itself holds a CPU wake lock for its whole run and posts a **Scanning LoRa presets…** notification, so it keeps collecting with the screen off or the app in the background. |
+| Kontwòl | Deskripsyon |
+|---------|-------------|
+| **Preset LoRa** | Chwazi yon oswa plizyè preset pou eskane. Dekouvèt rete sou chak preset chwazi a nan lòd. |
+| **Tan koute** | Tan pou koute sou chak preset. Chwazi nan 1, 5, 15, 30, 45, 60, 90, 120, oswa 180 minit. Tan koute ki pi long ranmase plis pake epi bay yon foto ki pi klè, men li pran plis tan. |
+| **Kenbe ekran reveye** | Kenbe ekran an limen pou eskanè a. Eskanè a menm kenbe yon kadna CPU pandan tout kous li epi li afiche yon notifikasyon **Ap eskane preset LoRa…**, kidonk li kontinye ranmase done ak ekran an etenn oswa aplikasyon an nan background. |
 
-The **Start Scan** button stays disabled — with an explanation of why — until the scan can run. Common reasons it's disabled:
+Bouton **Kòmanse Eskanè** rete dezaktive — ak yon eksplikasyon poukisa — jouk eskanè a ka mache. Rezon ki pi komen pou li dezaktive:
 
-- The node is **not connected**.
-- **No presets** have been selected to scan.
-- The selected preset uses **2.4 GHz**, which your hardware doesn't support.
+- Node a **pa konekte**.
+- **Pa gen preset** ki chwazi pou eskane.
+- Preset chwazi a itilize **2.4 GHz**, ke materyèl ou a pa sipòte.
 
-### Live progress
+### Pwogrè dirèk
 
-While a scan runs, Discovery shows its current stage:
+Pandan yon eskanè mache, Dekouvèt montre etap aktyèl li:
 
-| Stage                                                                  | What's happening                                                                                                                                                                                                                  |
-| ---------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Preparing scan**                                                     | Saving your current LoRa configuration and primary channel and getting ready to scan.                                                                                                                             |
-| **Shifting to \<preset\>**                  | Switching the node to the next preset to test.                                                                                                                                                                    |
-| **Reconnecting on \<preset\>**              | Re-establishing the connection after the preset change.                                                                                                                                                           |
-| **Dwelling on \<preset\>**                  | Listening on the current preset to collect packets, with a countdown to the next step.                                                                                                                            |
-| **Analyzing results**                                                  | Processing the collected packets and ranking the presets.                                                                                                                                                         |
-| **Restoring home preset**                                              | Putting your original LoRa configuration back.                                                                                                                                                                    |
-| **Cancelling scan**                                                    | You tapped **Stop Scan**; partial results are saved before the original preset is restored.                                                                                                                       |
-| **Scan failed: \<reason\>** | The scan could not continue — most often the node didn't come back within a minute of a preset change. The results collected so far are saved, and the original preset is restored automatically. |
+| Etap | Sa k ap pase |
+|-------|------------------|
+| **Preparasyon eskanè** | Sove konfigirasyon LoRa aktyèl ou a ak kanal prensipal la epi prepare pou eskane. |
+| **Chanje pou \<preset\>** | Chanje node a pou pwochen preset pou tès. |
+| **Rekonekte sou \<preset\>** | Retabli koneksyon an apre chanjman preset la. |
+| **Koute sou \<preset\>** | Koute sou preset aktyèl la pou ranmase pake, ak yon kont ka pou pwochen etap la. |
+| **Analize rezilta yo** | Trete pake yo ranmase yo epi klasifye preset yo. |
+| **Retabli preset lakay** | Remete konfigirasyon LoRa orijinal ou a. |
+| **Anile eskanè a** | Ou tape **Kanpe Eskanè**; rezilta pasyèl yo sove anvan yo retabli preset orijinal la. |
+| **Eskanè echwe: \<rezon\>** | Eskanè a pa ka kontinye — pi souvan node a pa t retounen nan yon minit apre yon chanjman preset. Rezilta yo ranmase jouk lè sa a sove, epi preset orijinal la retabli otomatikman. |
 
-![Dwell countdown showing time remaining on the current preset](../../assets/screenshots/discovery_dwell_progress.png)
+![Kont ka koute ki montre tan ki rete sou preset aktyèl la](../../assets/screenshots/discovery_dwell_progress.png)
 
-If a scan is interrupted — the app is closed, or the node goes away — the app restores your original preset and primary channel the next time it reconnects to that node, and tells you it has done so. Reconnect the same node to let that happen; until you do, the node stays on whichever preset and channel the scan left it on.
+Si yon eskanè entèwonpi — aplikasyon an fèmen, oswa node a ale — aplikasyon an retabli preset orijinal ou ak kanal prensipal la pwochen fwa li rekonekte ak node sa a, epi li di ou li fè sa. Rekonekte menm node a pou kite sa rive; jouk ou fè sa, node a rete sou preset ak kanal eskanè a kite l la.
 
-### Reading the results
+### Li rezilta yo
 
-When the scan completes, Discovery presents a per-preset result card for each preset it tested, plus an overall summary.
+Lè eskanè a fini, Dekouvèt montre yon kat rezilta pou chak preset li teste, plis yon rezime jeneral.
 
-![Per-preset result card with ranking and collected metrics](../../assets/screenshots/discovery_preset_result.png)
+![Kat rezilta pa preset ak klasman ak metrik ki ranmase](../../assets/screenshots/discovery_preset_result.png)
 
-Metrics include:
+Metrik yo gen ladan:
 
-| Metric                                   | What it tells you                                                                              |
-| ---------------------------------------- | ---------------------------------------------------------------------------------------------- |
-| RF health                                | Overall quality of the radio environment on that preset.                       |
-| Channel utilization                      | How busy the airwaves were during the dwell.                                   |
-| Airtime                                  | Transmission time observed.                                                    |
-| Direct vs. relayed nodes | How many mesh nodes were heard directly versus via a relay.                    |
-| Bad / duplicate packets                  | Counts of corrupt and repeated packets, indicating congestion or interference. |
+| Metrik | Sa li di ou |
+|--------|-------------------|
+| Sante RF | Kalite jeneral anviwònman radyo a sou preset sa a. |
+| Itilizasyon kanal | Konbyen anpil moun ki te sou lè a pandan tan koute a. |
+| Tan nan lè | Tan transmisyon yo obsève. |
+| Node dirèk vs. relè | Konbyen node mesh yo ki te tande dirèkteman oswa atravè yon relè. |
+| Pake move / doub | Kont pake kore ak repete, ki montre konjesyon oswa entèferans. |
 
-Additional features available from the results:
+Lòt fonksyon ki disponib nan rezilta yo:
 
-- **Scan History** — saved sessions you can revisit; view or delete past scans.
-- **Discovery Map** — a map of the nodes found during the scan.
-- **Report export** — export a report as a PDF on Android, or as text on other platforms.
+- **Istorik Eskanè** — sesyon sove ke ou ka retounen wè; gade oswa efase eskanè pase yo.
+- **Kat Dekouvèt** — yon kat node yo jwenn pandan eskanè a.
+- **Ekspòte rapò** — ekspòte yon rapò kòm PDF sou Android, oswa kòm tèks sou lòt platfòm yo.
 
-On **Google Play** builds, Discovery can generate an on-device AI summary (Gemini Nano) of your results. FOSS builds always use the algorithmic summary, because that flavor leaves out the proprietary ML Kit dependency, so every build gives a readable interpretation of the scan.
+Sou bati **Google Play**, Dekouvèt ka jenere yon rezime IA sou aparèy la (Gemini Nano) pou rezilta ou yo. Bati FOSS yo toujou itilize rezime algoritmik la, paske vèsyon sa a pa gen depandans ML Kit ki pa lib la, kidonk chak bati bay yon entèpretasyon ki ka li sou eskanè a.
 
-## Mesh Beacon
+## Balis Mesh
 
-Mesh Beacon lets nodes invite others to join their mesh. A beaconing node periodically broadcasts an invitation — optionally advertising a channel, region, and modem preset — that nearby nodes can hear even before they share a configuration.
+Balis Mesh pèmèt node yo envite lòt moun pou antre nan mesh yo. Yon node balis difize peryodikman yon envitasyon — ki opsyonèlman anonse yon kanal, rejyon, ak preset modem — ke node ki toupre yo ka tande menm anvan yo pataje yon konfigirasyon.
 
-Configure it under **Settings → Module configuration → Mesh Beacon**. The entry appears only on nodes running firmware 2.8.0 or newer. A read-only **Region** row at the top of the screen shows the region the beacon advertises: that region, and the preset, are always the ones the node itself uses, so a beacon can't invite anyone onto settings your node isn't running.
+Konfigire l anba **Paramèt → Konfigirasyon modil → Balis Mesh**. Antre a parèt sèlman sou node ki fè mache mikwojisyèl 2.8.0 oswa pi resan. Yon liy **Rejyon** sèlman pou li anlè ekran an montre rejyon balis la anonse a: rejyon sa a ak preset la se toujou sa node a menm itilize, kidonk yon balis pa ka envite nenpòt moun sou paramèt node ou a pa fè mache.
 
-- **Listen for beacons** — receive invitations broadcast by other nodes.
-- **Broadcast a beacon** — periodically advertise this mesh to nearby nodes, with an optional **Message** of up to 60 bytes, a **Broadcast interval** picked from fixed intervals between 1 hour and 72 hours, and an **Offered channel** chosen from your node's own channels. The offered channel is required, and defaults to your primary channel. Over remote admin the picker offers the primary channel only.
-- **Broadcast targets** — where the beacon actually transmits. The list always holds at least one row: the first is the beacon's own transmission, not an extra. Each row picks a **Channel** and a **Transmit preset**. **Add target** appends a row, and **Remove target** deletes one — removing the last row replaces it with a fresh default rather than emptying the list.
+- **Koute balis yo** — resevwa envitasyon ki difize pa lòt node yo.
+- **Difize yon balis** — anonse peryodikman mesh sa a bay node ki toupre yo, ak yon **Mesaj** opsyonèl ki gen jiska 60 bayt, yon **Entèval difizyon** chwazi nan entèval fiks ant 1 èdtan ak 72 èdtan, ak yon **Kanal ofri** chwazi nan kanal node ou a pwòp. Kanal ofri a obligatwa, epi li defo sou kanal prensipal ou a. Sou administrasyon lwen chwazisè a ofri sèlman kanal prensipal la.
+- **Sib difizyon** — kote balis la vre transmèt. Lis la toujou gen omwen yon liy: premye a se pwòp transmisyon balis la, li pa yon bagay siplemantè. Chak liy chwazi yon **Kanal** ak yon **Preset transmisyon**. **Ajoute sib** mete yon liy nan fen, epi **Retire sib** efase youn — retire dènye liy lan ranplase l ak yon nouvo defo olye pou vide lis la.
 
-Two conditions block beacon setup:
+De kondisyon bloke konfigirasyon balis:
 
-- **The node has no region set.** The screen shows nothing but _Set your radio's region before setting up a beacon._ Set the region on **Settings → LoRa** first.
-- **The node uses custom LoRa settings.** A beacon advertises a modem preset for others to join, so a node with **Use Preset** turned off has no standard preset to offer. In that state **Broadcast a beacon** can be turned off but not on, and the broadcast settings are read-only. Listening for beacons is unaffected.
+- **Node a pa gen rejyon mete.** Ekran an montre sèlman *Mete rejyon aparèy ou a anvan ou konfigire yon balis.* Mete rejyon an sou **Paramèt → LoRa** davans.
+- **Node a itilize paramèt LoRa pèsonalize.** Yon balis anonse yon preset modem pou lòt moun rantre ladann, kidonk yon node ak **Itilize Preset** etenn pa gen preset estanda pou ofri. Nan eta sa a **Difize yon balis** ka etenn men pa limen, epi paramèt difizyon yo se sèlman pou li. Koute balis yo pa afekte.
 
-Received invitations appear as **Mesh invitations** cards on the Discovery screen. Each card shows the sender's message plus the offered channel, region, preset, and signal quality, with these actions:
+Envitasyon ki resevwa parèt kòm kat **Envitasyon mesh** sou ekran Dekouvèt la. Chak kat montre mesaj moun ki voye a plis kanal ofri a, rejyon, preset, ak kalite siyal la, ak aksyon sa yo:
 
-- **Join** — switch to the offered channel and preset (retunes the node and reboots). When the offer matches your current frequency slot, an **Add channel** action adds it without a reboot.
-- **Discover** — seed a Discovery scan with the offered preset so you can survey that mesh before joining (shown only when the beacon offers a preset).
-- **Dismiss** — ignore the invitation.
+- **Antre** — chanje sou kanal ak preset ki ofri yo (retune node a epi li rekòmanse). Lè ofri a matche ak slot frekans aktyèl ou a, yon aksyon **Ajoute kanal** ajoute li san rekòmansman.
+- **Dekouvri** — plante yon eskanè Dekouvèt ak preset ki ofri a pou ou ka gade mesh sa a anvan ou antre (parèt sèlman lè balis la ofri yon preset).
+- **Kache** — inyore envitasyon an.
 
-Channels advertised by beacons also show up in the scan setup as **Beacon channels** — select one to include it as a scan target.
+Kanal ke balis yo anonse parèt tou nan konfigirasyon eskanè a kòm **Kanal balis** — chwazi youn pou mete l kòm sib eskanè.
 
-An invitation to a mesh your node is already on is suppressed: no card, no notification, and no **Beacon channels** entry. A channel counts as one you already have only when both its name and its key match a channel on your node — the same name with a different key is a different mesh, so that invitation still reaches you.
+Yon envitasyon pou yon mesh node ou a deja sou li koupe: pa gen kat, pa gen notifikasyon, ak pa gen antre **Kanal balis**. Yon kanal kont kòm youn ou deja genyen sèlman lè non li ak kle li tou de matche ak yon kanal sou node ou a — menm non ak yon lòt kle se yon lòt mesh, kidonk envitasyon sa a rive toujou nan ou.
 
-## Manual exploration
+## Eksplorasyon manyèl
 
-The following tools are available at any time from the node list and node detail screens. Use them to investigate specific paths and build a topology picture, alongside or instead of a full scan.
+Zouti sa yo disponib nenpòt kilè nan lis node yo ak ekran detay node yo. Itilize yo pou envestige chemen espesifik epi konstwi yon imaj topoloji, pandan yon eskanè konplè oswa olye de sa.
 
-### Traceroute
+### Trace route
 
-Traceroute reveals the exact path a message takes from your node to any other node on the mesh, which makes it the first tool to reach for when debugging connectivity problems.
+Trace route montre chemen egzak yon mesaj pran soti nan node ou rive nenpòt lòt node sou mesh la, sa ki fè li premye zouti pou pran lè w ap debogue pwoblèm koneksyon.
 
-#### Running a Traceroute
+#### Lanse yon Trace route
 
-1. Navigate to **Nodes** and tap the node you want to trace.
-2. On the node detail screen, find **Traceroute** in the **Telemetry** section and tap its request button. Once a result arrives, a second button on the same row opens the traceroute log, where each hop is listed with its signal quality.
+1. Ale nan **Node yo** epi tape node ou vle trase a.
+2. Sou ekran detay node a, jwenn **Trace route** nan seksyon **Telemetri** epi tape bouton demann li. Yon fwa yon rezilta rive, yon dezyèm bouton sou menm liy lan louvri jounal trace route a, kote chak hop ap parèt ak kalite siyal li.
 
-#### Reading the results
+#### Li rezilta yo
 
-A traceroute result looks like this:
+Yon rezilta trace route sanble ak sa a:
 
 ```text
 Route traced toward destination:
@@ -144,79 +144,79 @@ Route traced toward destination:
 ■ Target Node (TGT1)
 ```
 
-Each `⇊` line between two nodes is one relay hop, and the SNR on that line is the quality of that segment alone. The app colors it against your radio's demodulation floor (its preset's, or its spreading factor's on custom LoRa settings), not a fixed number: green above the floor, yellow within 5.5 dB below it, orange within 7.5 dB, and red beyond that. The floor is −7.5 dB on Short Fast and improves 2.5 dB per spreading-factor step, so it is −17.5 dB on Long Fast — the same SNR reads differently on different presets. See [Signal Meter](signal-meter). A request that also gets a reply adds a second block under **Route traced back to us:**.
+Chak liy `⇊` ant de node se yon hop relè, epi SNR sou liy sa a se kalite pati sa a sèlman. Aplikasyon an kolore li kont plansè demodilasyon preset ap itilize a, pa yon nimewo fiks: vèt pi wo pase plansè a, jòn nan 5.5 dB anba l, oranj nan 7.5 dB, ak wouj pi lwen pase sa. Plansè a se −7.5 dB sou Short Fast epi li amelyore 2.5 dB pou chak etap faktè gwoupe, kidonk li se −17.5 dB sou Long Fast — menm SNR la li yon fason diferan sou preset diferan. Gade [Mèt Siyal](signal-meter). Yon demann ki resevwa tou yon repons ajoute yon dezyèm blòk anba **Chemen tras retounen nan nou:**.
 
-| What to look for                                            | What it means                                                  |
-| ----------------------------------------------------------- | -------------------------------------------------------------- |
-| All hops show Good SNR (green)           | Healthy path — messages flow reliably                          |
-| One hop shows a poor SNR (orange or red) | Weak link — this relay segment is fragile                      |
-| Many hops (4+)                           | Long path — consider repositioning a node to shorten it        |
-| Different path on retry                                     | Mesh is adapting — multiple routes exist, a sign of redundancy |
+| Sa pou gade | Sa li vle di |
+|------------------|---------------|
+| Tout hop yo montre SNR Bon (vèt) | Chemen an sante — mesaj yo kouri fyab |
+| Yon hop montre yon SNR pòv (oranj oswa wouj) | Lyen fèb — segman relè sa a fragil |
+| Anpil hop (4+) | Chemen long — konsidere repozisyone yon node pou raccourcir li |
+| Chemen diferan nan yon nouvo eseye | Mesh la ap adapte — gen plizyè chemen, yon siy redondans |
 
-Run traceroute several times over a few minutes, waiting out the 30-second cooldown between requests. If the path changes, your mesh has redundant routes, a sign of a well-connected network. A relay that didn't record itself in the route shows as **Unknown hop**.
+Lanse trace route plizyè fwa sou plizyè minit, epi tann pandan 10 segonn refwadisman ant demann yo. Si chemen an chanje, mesh ou a gen chemen redondan, yon siy yon rezo byen konekte. Yon relè ki pa anrejistre tèt li nan chemen an parèt kòm **Hop enkoni**.
 
-#### Troubleshooting with Traceroute
+#### Rezoud pwoblèm ak Trace route
 
-- **No Response** — The traceroute got nothing back. The target node may be offline, out of range, or on a different channel. Check that both nodes share at least one channel with the same encryption key.
-- **Rate limited** — Your node refused the request because it sends one traceroute every 30 seconds. The ring on the traceroute button counts down until the next one is allowed.
-- **Traceroute times out** — The path may be too long (exceeds hop limit) or a relay node is congested. Try increasing the hop limit in **Settings → LoRa**.
-- **Cannot show traceroute map because the start or destination node has no position information** — The path was traced, but one end has never shared a position.
-- **Asymmetric paths** — A traceroute from A→B may take a different path than B→A. This is normal — radio propagation isn't always symmetric.
+- **Pa gen repons** — trace route a pa jwenn anyen. Node sib la ka hors liy, andeyò distans, oswa sou yon lòt kanal. Verifye si tou de node yo pataje omwen yon kanal ak menm kle chifreman an.
+- **Limite pousantaj** — node ou a refize demann nan paske li voye yon trace route chak 10 segonn. Sèk ki sou bouton trace route a kont anrè jouk pwochen an pèmèt.
+- **Trace route depase delè** — chemen an ka twò long (depase limit hop) oswa yon node relè konjesyone. Eseye ogmante limit hop nan **Paramèt → LoRa**.
+- **Pa ka montre kat trace route paske node kòmansman oswa destinasyon an pa gen enfòmasyon pozisyon** — chemen an te trase, men yon bout pa janm pataje yon pozisyon.
+- **Chemen asimetrik** — yon trace route soti nan A→B ka pran yon lòt chemen pase B→A. Sa nòmal — pwopagasyon radyo a pa toujou simetrik.
 
-### Neighbor Info
+### Enfòmasyon Vwazen
 
-The Neighbor Info module lets each node broadcast a list of the nodes it can **directly hear** (single-hop). When multiple nodes share their neighbor lists, you can piece together a topology map of the entire mesh.
+Modil Enfòmasyon Vwazen pèmèt chak node difize yon lis node li ka **tande dirèkteman** (yon sèl hop). Lè plizyè node pataje lis vwazen yo, ou ka rekonstwi yon kat topoloji tout mesh la.
 
-#### Enabling Neighbor Info
+#### Aktive Enfòmasyon Vwazen
 
-1. Navigate to **Settings → Module configuration → Neighbor Info**.
-2. Enable the module.
-3. Set **Update Interval**. The app accepts whatever you type; the firmware enforces its own minimum and resets a value below it.
-4. Turn on **Transmit over LoRa**. Without it, your neighbor list goes only to MQTT and to this app, never over the air.
+1. Ale nan **Paramèt → Konfigirasyon modil → Enfòmasyon Vwazen**.
+2. Aktive modil la.
+3. Mete **Entèval mizajou**. Aplikasyon an aksepte sa ou tape; mikwojisyèl la aplike pwòp minimòm li epi li remete yon valè ki pi ba pase l a.
+4. Limen **Transmèt sou LoRa**. San li, lis vwazen ou a ale sèlman sou MQTT ak nan aplikasyon sa a, jamè pa sou lè a.
 
-Once enabled and transmitting over LoRa, your node periodically broadcasts its neighbor list. Other nodes with Neighbor Info enabled do the same.
+Yon fwa aktive epi li transmèt sou LoRa, node ou a difize lis vwazen li yo peryodikman. Lòt node ki gen Enfòmasyon Vwazen aktive fè menm bagay la.
 
-#### Viewing neighbor data
+#### Gade done vwazen yo
 
-- Open a node's detail screen and find **Neighbor Info** in the **Telemetry** section. The row appears once the app has received that node's neighbor list, or while the Neighbor Info module is on for your connected node. Its request button asks the node for a fresh list, and appears only while your connected node has the module on, because firmware drops neighbor info on a node that has it off. Its log button opens the node's [Neighbor Info log](node-metrics#neighbor-info).
-- Each neighbor entry shows the node that was directly heard and its signal quality.
-- Combine neighbor data from multiple nodes to understand the full mesh topology.
+- Louvri ekran detay yon node epi jwenn **Enfòmasyon Vwazen** nan seksyon **Telemetri**. Liy lan parèt yon fwa aplikasyon an resevwa lis vwazen node sa a, oswa pandan modil Enfòmasyon Vwazen limen pou node ou konekte a. Bouton demann li mande node a yon nouvo lis, epi li parèt sèlman pandan node ou konekte a gen modil la limen, paske mikwojisyèl retire enfòmasyon vwazen sou yon node ki etenn li. Bouton jounal li louvri [jounal Enfòmasyon Vwazen](node-metrics#neighbor-info) node a.
+- Chak antre vwazen montre node ki te tande dirèkteman ak kalite siyal li.
+- Konbine done vwazen soti nan plizyè node pou konprann tout topoloji mesh la.
 
-> ℹ️ **Note:** Neighbor Info increases airtime usage because every enabled node periodically broadcasts its neighbor list. The firmware doesn't accept an interval shorter than 14400 seconds (4 hours) for this reason; on busy meshes, leave it at the 21600-second default or raise it further.
+> ℹ️ **Nòt:** Enfòmasyon Vwazen ogmante itilizasyon tan nan lè paske chak node ki aktive difize lis vwazen li peryodikman. Mikwojisyèl la pa aksepte yon entèval ki pi kout pase 14400 segonn (4 èdtan) pou rezon sa a; sou mesh ki okipe anpil, kite l nan defo 21600 segonn lan oswa ogmante l toujou.
 
-### Node list as a discovery tool
+### Lis node kòm zouti dekouvèt
 
-The node list's filtering and sorting make it a discovery tool of its own.
+Filtraj ak triye lis node yo fè li yon zouti dekouvèt pou kont li.
 
-#### Finding new nodes
+#### Jwenn nouvo node yo
 
-- Sort by **Last heard** to see the most recently active nodes at the top.
-- Enable **Include unknown** to see nodes that have appeared on the mesh but haven't sent user info yet — these are often newly powered-on nodes.
+- Triye pa **Dènyèman tande** pou wè node ki pi aktif resamman yo anlè.
+- Aktive **Enkli enkoni** pou wè node ki parèt sou mesh la men ki poko voye enfòmasyon itilizatè — sa yo souvan se node ki fèk limen.
 
-#### Assessing connectivity
+#### Evalye koneksyon
 
-- Sort by **Hops away** to see which nodes are directly reachable (0 hops) versus relayed.
-- Sort by **Distance** to find nearby nodes and verify they're reachable.
-- Use **Exclude MQTT** to focus on nodes reachable over LoRa (not via internet bridge).
+- Triye pa **Hop lwen** pou wè ki node ki rive dirèkteman (0 hop) kont sa ki pase pa yon relè.
+- Triye pa **Distans** pou jwenn node ki tou pre epi verifye yo rive.
+- Itilize **Eskli MQTT** pou konsantre sou node ki rive sou LoRa (non atravè pon entènèt).
 
-#### Infrastructure audit
+#### Odit enfrastrikti
 
-- Disable **Exclude infrastructure** to see Router, Router Late, and Client Base nodes.
-- Check their signal quality and last-heard times to verify your infrastructure nodes are healthy.
+- Dezaktive **Eskli enfrastrikti** pou wè node Routeur, Routeur Ta, ak Baz Kliyan yo.
+- Verifye kalite siyal yo ak dènye tan yo tande yo pou verifye node enfrastrikti ou yo an sante.
 
-See [Nodes](nodes) for full details on filtering and sorting options.
+Gade [Node yo](nodes) pou detay konplè sou opsyon filtraj ak triye yo.
 
-## Tips for Mesh exploration
+## Konsèy pou eksplorasyon mesh la
 
-- **Start with traceroute** — it gives you immediate, actionable information about a specific path.
-- **Enable Neighbor Info on key nodes** — especially routers, to build a picture of the backbone.
-- **Check the map** — node positions on the [Map](map-and-waypoints) combined with signal data help you understand why some links are strong and others are weak.
-- **Compare signal over time** — use the [Signal Meter](signal-meter) guide to interpret SNR and RSSI values correctly.
+- **Kòmanse ak trace route** — li bay ou yon enfòmasyon imedya ak ki ka aji sou yon chemen espesifik.
+- **Aktive Enfòmasyon Vwazen sou node kle yo** — sitou routeur yo, pou konstwi yon imaj kolòn vètebral la.
+- **Gade kat la** — pozisyon node yo sou [Kat](map-and-waypoints) ansanm ak done siyal yo ede ou konprann poukisa gen kèk lyen ki fò epi lòt ki fèb.
+- **Konpare siyal nan tan** — itilize gid [Mèt Siyal](signal-meter) pou entèprete valè SNR ak RSSI yo kòrèkteman.
 
-## Related Topics
+## Sijè ki gen rapò
 
-- [Nodes](nodes) — the node list these scans populate
-- [Map & Waypoints](map-and-waypoints) — see discovered nodes geographically
-- [Signal Meter](signal-meter) — interpret the SNR and RSSI a scan reports
-- [Settings — Modules & Admin](settings-module-admin) — configure the Mesh Beacon and Neighbor Info modules
-- [Messages & Channels](messages-and-channels) — join a mesh you found and start talking
+- [Node yo](nodes) — lis node eskanè yo ranpli yo
+- [Kat & Wèpwen](map-and-waypoints) — wè node yo jwenn yo jewografikman
+- [Mèt Siyal](signal-meter) — entèprete SNR ak RSSI yon eskanè rapòte
+- [Paramèt — Modil & Administrasyon](settings-module-admin) — konfigire modil Balis Mesh ak Enfòmasyon Vwazen yo
+- [Mesaj & Kanal](messages-and-channels) — antre nan yon mesh ou jwenn epi kòmanse pale

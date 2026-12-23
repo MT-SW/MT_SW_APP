@@ -1,6 +1,6 @@
 ---
-title: Getting Started
-parent: User Guide
+title: Kòmanse
+parent: Gid Itilizatè
 nav_order: 1
 last_updated: 2026-12-18
 description: First-launch setup — permissions, onboarding flow, and next steps after connecting your node.
@@ -10,108 +10,105 @@ aliases:
   - intro
 ---
 
-# Getting Started
+# Kòmanse
 
-This page covers the first-launch flow of the MT_SW Android app, what each permission is for, and how to revisit them later.
+Paj sa a kouvri pwosesis premye lansman aplikasyon Android MT_SW la, sa chak pèmisyon ye pou, ak ki jan pou retounen jwenn yo pita.
 
-## First Launch
+## Premye lansman
 
-When you open the app for the first time, the app guides you through an introductory flow that configures essential permissions and settings. Complete each step in order or skip it — nothing here is a one-time offer. Every permission can be reviewed and granted later from the **Permissions** section of **Settings** inside the app.
+Lè ou louvri aplikasyon an pou premye fwa, aplikasyon an gide ou nan yon pwosesis entwodiksyon ki konfigire pèmisyon ak paramèt esansyèl yo. Fè chak etap nan lòd oswa sote l — pa gen anyen isit la ki yon òf yon sèl fwa. Chak pèmisyon ka revize epi bay pita nan seksyon **Pèmisyon** nan **Paramèt** andedan aplikasyon an.
 
-### Welcome Screen
+### Ekran akeyi
 
-The welcome screen introduces MT_SW with three feature rows:
+Ekran akeyi a prezante MT_SW ak twa liy fonksyon:
 
-|                               |                                                                                                                |
-| ----------------------------- | -------------------------------------------------------------------------------------------------------------- |
-| **Stay Connected Anywhere**   | Communicate off-the-grid with your friends and community without cell service.                 |
-| **Create Your Own Networks**  | Easily set up private mesh networks for secure and reliable communication in remote areas.     |
-| **Track and Share Locations** | Share your location in real-time and keep your group coordinated with integrated GPS features. |
+| | |
+|---|---|
+| **Rete konekte nenpòt kote** | Kominike san siyal telefòn ak zanmi ou ak kominote ou a. |
+| **Kreye pwòp rezo ou** | Fasilman mete an plas rezo mesh prive pou kominikasyon an sekirite ak fyab nan zòn lwen. |
+| **Swiv ak pataje kote** | Pataje kote ou an tan reyèl epi kenbe gwoup ou an òdonnen ak fonksyon GPS entegre yo. |
 
-Tap **Get started** to proceed through the setup flow.
+Tape **Kòmanse** pou kontinye nan pwosesis konfigirasyon an.
 
-![Welcome screen](../../assets/screenshots/onboarding_welcome.png)
+![Ekran akeyi](../../assets/screenshots/onboarding_welcome.png)
 
-## Permissions
+## Pèmisyon
 
-The app requests several permissions during setup. Each one serves a specific purpose, and some are required for core functionality.
+Aplikasyon an mande plizyè pèmisyon pandan konfigirasyon an. Chak youn sèvi yon objektif espesifik, epi gen kèk ki nesesè pou fonksyon debaz yo.
 
-### Bluetooth Permission
+### Pèmisyon Bluetooth
 
-Bluetooth is the primary connection method between your phone and a MT_SW node. The **Bluetooth** screen shows what the permission buys you:
+Bluetooth se metòd koneksyon prensipal ant telefòn ou ak yon node mesh. Ekran **Bluetooth** montre ki sa pèmisyon an ba ou:
+- **Dekouvèt** — jwenn ak idantifye aparèy MT_SW ki toupre ou.
+- **Konfigirasyon** — jere paramèt aparèy ou ak kanal yo san fil.
 
-- **Discovery** — find and identify MT_SW devices near you.
-- **Configuration** — wirelessly manage your device settings and channels.
+Sou Android 12 ak pi resan, Android mande yon sèl fwa, pou **Aparèy toupre**, epi sèl sa a kouvri tou de eskanè ak koneksyon. San li, ou pral bezwen itilize koneksyon USB oswa TCP. Sou materyèl ki pa gen Bluetooth LE, konfigirasyon an sote ekran sa a.
 
-On Android 12 and newer, Android asks once, for **Nearby devices**, and that one grant covers both scanning and connecting. Without it, you'll need to use USB or TCP connections instead. On hardware with no Bluetooth LE, setup skips this screen.
+### Pèmisyon Kote
 
-### Location Permission
+> ℹ️ **Nòt:** Kote pa obligatwa pou Bluetooth sou Android 12 ak pi resan. **Android 11 ak pi ansyen** montre yon sèl etap kote, sou ekran Bluetooth lan, olye de de — vèsyon sa yo trete yon eskanè Bluetooth kòm yon kapasite kote, kidonk aplikasyon an mande Kote olye "Aparèy toupre". Mande de fwa ta pouse ou jouk nan pwen kote Android sispann ofri dyalòg la nèt (yon dezyèm refi sou Android 11; kazye "Pa mande ankò" sou Android 10 ak pi ansyen). Sou **Android 12 ak pi resan** de yo separe: "Aparèy toupre" deklare `neverForLocation`, epi refize Kote pa anpeche ou jwenn oswa konekte ak yon node.
 
-> ℹ️ **Note:** Location is not required for Bluetooth on Android 12 and newer. **Android 11 and older** show one location step, on the Bluetooth screen, rather than two — those releases treat a Bluetooth scan as a location capability, so the app asks for Location instead of "Nearby devices". Asking twice would push you toward the point where Android stops offering the dialog at all (a second denial on Android 11; the "Don't ask again" checkbox on Android 10 and older). On **Android 12 and newer** the two are separate: "Nearby devices" is declared `neverForLocation`, and declining Location does not stop you finding or connecting to a node.
+MT_SW itilize tou kote ou pou:
+- Montre pozisyon ou sou kat mesh la
+- Kalkile distans ak lòt node yo
+- Pataje kowòdone GPS ou ak lòt manm mesh la (si sa aktive)
 
-MT_SW also uses your location for:
+Sou Android 12 ak pi resan, chwazi **Egzak** pou pataje pozisyon ou ak mesh la: yon pèmisyon apwoksimatif toujou montre ou sou kat la, men pataje pozisyon mande kote egzak.
 
-- Showing your position on the mesh map
-- Calculating distances to other nodes
-- Sharing your GPS coordinates with other mesh members (if enabled)
+Bay **"Pandan w ap itilize aplikasyon an"**. Aplikasyon an pa mande kote nan background — `ACCESS_BACKGROUND_LOCATION` pa nan manifest li — kidonk Android pa pral ofri yon opsyon "Toujou", epi mizajou pozisyon yo fèt pandan aplikasyon an nan premye plan oswa ap kouri sèvis premye plan li.
 
-On Android 12 and newer, choose **Precise** to share your position with the mesh: an approximate grant still shows you on the map, but position sharing needs precise location.
+Si ou refize, rès aplikasyon an kontinye mache: sou Android 12 ak pi resan, Bluetooth pa afekte, epi se sèlman pozisyon sou kat la ak pataj pozisyon ki dezaktive. Sou Android 11 ak pi ansyen, eskanè Bluetooth a kanpe tou, paske se pèmisyon sa Android kondisyone li ak li — epi **Sèvis Kote** sistèm nan dwe limen tou pou yon eskanè retounen anyen.
 
-Grant **"While using the app"**. The app does not request background location — `ACCESS_BACKGROUND_LOCATION` is not in its manifest — so Android will not offer an "Always" option, and position updates happen while the app is in the foreground or running its foreground service.
+### Pèmisyon Notifikasyon
 
-Declining leaves the rest of the app working: on Android 12 and newer, Bluetooth is unaffected and only the map position and position sharing are disabled. On Android 11 and older, Bluetooth scanning also stops, because that is the permission Android gates it behind — and system **Location Services** must also be switched on for a scan to return anything.
+Notifikasyon avèti ou pou:
+- Mesaj ki rive nan kanal ak mesaj dirèk
+- Nouvo node ki rantre nan mesh la
+- Batri ba sou yon node lwen
 
-### Notifications Permission
+Ou ka fin ajiste preferans notifikasyon yo pita nan paramèt sistèm Android yo — aplikasyon an kreye yon kanal notifikasyon separe pou chak kategori (plis kèk kanal entèn, tankou sèvis background lan), kidonk ou ka aktive oswa silans yo youn pa youn.
 
-Notifications alert you to:
+### Alèt Kritik Pèmisyon
 
-- Incoming messages from channels and direct messages
-- New nodes joining the mesh
-- Low battery on a remote node
+Alèt kritik yo se notifikasyon gwo priyorite ki pase Pa Deranje — pou alèt ijans mesh ak mesaj ijan.
 
-Notification preferences can be fine-tuned later in Android system settings — the app creates a separate notification channel per category (plus a few internal ones, like the background service), so you can enable or silence them individually.
+Etap sa a pa yon mande pèmisyon pandan aplikasyon an ap mache. Pa gen dyalòg akòde/refize: bouton an louvri paj paramèt sistèm Android pou kanal **Notifikasyon alèt** aplikasyon an, kote ou mete konpòtman pase a tèt ou. Tape **Konfigire Alèt Kritik** pou louvri paj sa a, oswa **Sote** pou kontinye — ou ka rive nan menm paj la pita nan paramèt notifikasyon Android pou MT_SW. Etap sa a parèt sèlman si ou te akòde notifikasyon sou ekran anvan an — si ou sote yo oswa refize yo, konfigirasyon an fini la.
 
-### Critical Alerts Permission
+### Revize pèmisyon yo pita
 
-Critical alerts are high-priority notifications that break through Do Not Disturb — for emergency mesh alerts and urgent messages.
+Seksyon **Pèmisyon** nan **Paramèt** rezime kote chak pèmisyon pandan an ye. Sou Android 12 ak pi resan li lis senk: **Pèmisyon aparèy toupre** (Bluetooth), **Pèmisyon kote**, **Notifikasyon aplikasyon yo**, **Pèmisyon kamera** (eskane kòd QR kanal, kontak ak kòd konèksyon) ak **Pèmisyon rezo lokal** (jwenn ak rive nan node sou rezo Wi-Fi ou an). Sou materyèl ki pa gen Bluetooth LE, liy **Pèmisyon aparèy toupre** a kite deyò. Sou Android 11 ak pi ansyen yon sèl liy **Pèmisyon kote** kouvri Bluetooth ak kote, kidonk gen kat. De dènye yo pa janm mande pandan konfigirasyon an, sèlman lè yon fonksyon bezwen yo pou premye fwa.
 
-This step is not a runtime permission prompt. There is no grant/deny dialog: the button opens the Android system settings page for the app's **Alert notifications** channel, where you turn the breakthrough behavior on yourself. Tap **Configure Critical Alerts** to open that page, or **Skip** to move on — you can reach the same page later from Android's notification settings for MT_SW. This step appears only if you granted notifications on the previous screen — skip or decline them and setup ends there.
+Seksyon an li *Tout otorize* lè tout pèmisyon yo akòde, *Pa gen anyen ki bezwen atansyon ou* lè gen kèk ki pa janm mande, epi li site yon kantite lè yon moun refize — nan ka sa a li louvri tèt li. Tape liy lan pou louvri oswa fèmen l nenpòt ki lè:
 
-### Reviewing permissions later
+| Eta | Sa tape liy lan fè |
+|---|---|
+| **Otorize** | Louvri paj sistèm nan, pou ou revize oswa retire l |
+| **Pa mande ankò** | Mande l |
+| **Refize — chwazi pou otorize** | Eksplike pou sa pèmisyon an sèvi, epi mande ankò si ou dakò |
+| **Bloke — chwazi pou louvri paramèt sistèm** | Android pa montre dyalòg li ankò, kidonk sa louvri paj kote ou ka mete l sou la ankò |
+| **Pa nesesè sou vèsyon Android sa a** | Pa gen anyen — pèmisyon an pa egziste sou aparèy ou a |
+| **Apwoksimatif sèlman** | Parèt sou liy kote a lè pataj pozisyon limen epi Android bay sèlman kote apwoksimatif. Pataj mande kote egzak |
 
-The **Permissions** section of **Settings** summarizes where every runtime permission stands. On Android 12 and newer it lists five: **Nearby devices permission** (Bluetooth), **Location permission**, **App Notifications**, **Camera permission** (scanning channel, contact and connect-code QR codes) and **Local network permission** (finding and reaching nodes on your Wi-Fi network). On hardware with no Bluetooth LE the **Nearby devices permission** row is left out. On Android 11 and older a single **Location permission** row covers both Bluetooth and location, so there are four. The last two are never asked for during setup, only when a feature first needs them.
+Sa gen plis enpòtans pou notifikasyon yo. Si ou refize yo pandan konfigirasyon an, liy sa a se chemen pou retounen: Android sispann montre dyalòg la lè ou fin refize fèm (yon dezyèm refi), e nan moman sa a liy sa a chanje pou **Bloke** epi voye ou nan paj paramèt sistèm nan. Mande notifikasyon an egziste sèlman sou Android 13 ak pi resan — sou vèsyon ki pi ansyen yo, notifikasyon aktive pa defo epi yo jere nan paramèt pwòp Android yo.
 
-The section reads _All allowed_ when every permission is granted, _Nothing needs your attention_ when some have never been asked for, and names a count when one is denied — in which case it expands itself. Tap the row to expand or collapse it at any time:
+## Apre konfigirasyon an
 
-| State                                        | What tapping the row does                                                                                                                           |
-| -------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Allowed**                                  | Opens the system page, so you can review or revoke it                                                                                               |
-| **Not asked yet**                            | Requests it                                                                                                                                         |
-| **Denied — select to allow**                 | Explains what the permission is for, then asks again if you agree                                                                                   |
-| **Blocked — select to open system settings** | Android will no longer show its dialog, so this opens the page where you can turn it back on                                                        |
-| **Not required on this version of Android**  | Nothing — the permission does not exist on your device                                                                                              |
-| **Approximate only**                         | Shown on the location row while position sharing is on and Android grants only approximate location. Sharing needs precise location |
+Apre ou akòde pèmisyon yo, aplikasyon an louvri antèfas prensipal la. Premye aksyon ou ta dwe konekte ak yon node mesh — gade [Koneksyon yo](connections) pou detay enstriksyon yo. Yon node ki poko gen rejyon LoRa louvri yon konfigirasyon ki gide premye fwa ou konekte li — gade [Apre premye koneksyon ou an](connections#after-your-first-connection).
 
-This matters most for notifications. If you decline them during setup, this row is the way back: Android stops showing the dialog once you have declined firmly (a second denial), at which point this row switches to **Blocked** and sends you to the system settings page instead. The notification prompt exists only on Android 13 and newer — on older versions notifications are on by default and managed from Android's own settings.
+> 💡 **Konsèy:** Si ou sote nenpòt pèmisyon pandan konfigirasyon an, louvri seksyon **Pèmisyon** nan **Paramèt** andedan aplikasyon an. Chak pèmisyon lè l ap mache lis la ak eta aktyèl li ak yon chemen pou retounen l — notifikasyon yo tou, ke sistèm nan pa pral mande ankò poukont li.
 
-## After Setup
+Fonksyon yo mande tou nan kontèks. Sou tab **Konekte**, yon kat anlè lis aparèy la eksplike ki sa pèmisyon Bluetooth lan ye pou epi ofri **Bay pèmisyon**; yon fwa Android sispann mande, bouton sa a vin **Louvri paramèt**.
 
-After you grant permissions, the app opens the main interface. Your first action should be connecting to a MT_SW node — see [Connections](connections) for detailed instructions. A node that has no LoRa region yet opens a guided setup the first time you connect it — see [After your first connection](connections#after-your-first-connection).
+## Sou Google TV
 
-> 💡 **Tip:** If you skipped any permissions during setup, open the **Permissions** section of **Settings** in the app. Every runtime permission is listed there with its current state and a way back to it — including notifications, which the system will not prompt for a second time on its own.
+Aplikasyon an enstale sou Google TV epi li mache ak telekòmann sèlman. Konfigirasyon an fini apre etap Bluetooth lan. Foka a parèt kòm yon sèk, epi lis node yo ak kontak yo louvri sou premye liy yo; **Retounen** depi kontni yon ekran ale nan tab aktif la, epi yon dezyèm **Retounen** ale lakay. Sou kat la, **Chwazi** kòmanse deplase ak D-pad la, **Chwazi** ankò zoom ann avan, kenbe l zoom deyò, epi **Retounen** kite. Nan **Kanal yo**, chak kanal gen **Moute**, **Desann** ak **Efase** kote li.
 
-Features also ask in context. On the **Connect** tab, a card above the device list explains what the Bluetooth permission is for and offers **Grant permission**; once Android stops prompting, that button becomes **Open settings**.
+Ou nouvo nan rezo mesh? [Gid kòmansman an](https://meshtastic.org/docs/getting-started) sou meshtastic.org kouvri chwa materyèl, konfigirasyon inisyal node a, ak premye konfigirasyon mesh ou a.
 
-## On Google TV
+## Sijè ki gen rapò
 
-The app installs on Google TV and works with only the remote. Setup ends after the Bluetooth step. Focus shows as a ring, and the node and contact lists open on their first row; **Back** from a screen's content moves to the active tab, and a second **Back** goes home. On the map, **Select** starts panning with the D-pad, **Select** again zooms in, holding it zooms out, and **Back** leaves. In **Channels**, each channel has **Move up**, **Move down** and **Delete** beside it.
-
-New to MT_SW? The [getting started guide](https://meshtastic.org/docs/getting-started) on meshtastic.org covers hardware selection, initial node configuration, and your first mesh setup.
-
-## Related Topics
-
-- [Connections](connections) — pair your first node
-- [Messages & Channels](messages-and-channels) — send your first message
-- [Nodes](nodes) — see who else is on your mesh
-- [Map & Waypoints](map-and-waypoints) — view node positions
-- [Settings — Radio & User](settings-radio-user) — configure your node and user profile
+- [Koneksyon yo](connections) — kouple premye node ou a
+- [Mesaj & Kanal](messages-and-channels) — voye premye mesaj ou a
+- [Node yo](nodes) — wè ki lòt moun ki sou mesh ou a
+- [Kat & Wèpwen](map-and-waypoints) — wè pozisyon node yo
+- [Paramèt — Aparèy & Itilizatè](settings-radio-user) — konfigire node ou ak pwofil itilizatè ou a

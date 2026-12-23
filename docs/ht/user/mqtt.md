@@ -1,6 +1,6 @@
 ---
 title: MQTT
-parent: User Guide
+parent: Gid Itilizatè
 nav_order: 11
 last_updated: 2026-12-22
 description: Bridge your mesh to the internet — MQTT broker setup, encryption layers, and map reporting.
@@ -12,181 +12,160 @@ aliases:
 
 # MQTT
 
-MQTT bridges your mesh network to the internet, enabling long-range communication beyond radio range.
+MQTT konekte rezo mesh ou a ak entènèt, sa ki pèmèt kominikasyon sou distans lontan pi lwen pase pòte radyo a.
 
-## Overview
+## Apèsi
 
-The MQTT module connects your node to an MQTT broker, allowing:
+Modil MQTT konekte node ou a ak yon kourtye MQTT, sa ki pèmèt:
+- Mesaj rive ba node ki sou lòt mesh fizik yo atravè entènèt
+- Entegrasyon ak sistèm otomatizasyon kay ak sistèm siveyans
+- Pibliye pozisyon node yo sou kat piblik mesh la
+- Chèn done pèsonalize pou jounalizasyon ak alèt
 
-- Messages to reach nodes on different physical meshes via the internet
-- Integration with home automation and monitoring systems
-- Publishing node positions to the public MT_SW map
-- Custom data pipelines for logging and alerting
-
-## How It Works
+## Ki jan li mache
 
 ```text
-[Your Node] → Radio → [Gateway Node with Wi-Fi] → MQTT Broker → [Remote Gateway] → Radio → [Remote Node]
+[Node ou] → Radyo → [Node pòtay ak Wi-Fi] → Kourtye MQTT → [Pòtay lwen] → Radyo → [Node lwen]
 ```
 
-A gateway node with internet access (Wi-Fi or Ethernet) publishes mesh messages to an MQTT topic. Remote gateways subscribed to the same topic inject those messages into their local mesh.
+Yon node pòtay ki gen aksè entènèt (Wi-Fi oswa Ethernet) pibliye mesaj mesh yo sou yon sijè MQTT. Pòtay lwen ki abonnen nan menm sijè a mete mesaj sa yo nan mesh lokal yo.
 
-## Configuration
+## Konfigirasyon
 
-### Enabling MQTT
+### Aktive MQTT
 
-1. Navigate to **Settings → Module configuration → MQTT**.
-2. Turn on **MQTT Enabled**.
-3. Configure the broker connection:
+1. Ale nan **Paramèt → Konfigirasyon modil → MQTT**.
+2. Limen **MQTT Aktive**.
+3. Konfigire koneksyon ak kourtye a:
 
-| Setting                 | Deskripsyon                                                                                                                                                 | Default                                                                                                |
-| ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
-| **Address**             | MQTT broker hostname. Empty means the public broker                                                                                         | mqtt.meshtastic.org                                                    |
-| **Username**            | Broker authentication                                                                                                                                       | meshdev                                                                                                |
-| **Password**            | Broker authentication                                                                                                                                       | large4cats                                                                                             |
-| **Encryption Enabled**  | Publish packets still encrypted with the channel key                                                                                                        | Enabled                                                                                                |
-| **JSON Output Enabled** | Shown only for a node on firmware older than 2.8, or while the setting is still on. See [Message Formats](#message-formats) | Disabled                                                                                               |
-| **TLS Enabled**         | Secure connection to broker                                                                                                                                 | Disabled                                                                                               |
-| **Root Topic**          | Base topic for messages. Letters in any script are accepted. An empty field uses the firmware default                       | `msh`, which the node rewrites to `msh/<REGION>` when you set a region while it uses the public broker |
-| **MQTT Client Proxy**   | Relay MQTT through the connected app                                                                                                                        | Disabled                                                                                               |
-| **Map Reporting**       | Report position to public map                                                                                                                               | Disabled                                                                                               |
+| Paramèt | Deskripsyon | Defo |
+|---------|-------------|---------|
+| **Adrès** | Non lame kourtye MQTT la. Vid vle di kourtye piblik la | mqtt.meshtastic.org |
+| **Non itilizatè** | Otantifikasyon kourtye a | meshdev |
+| **Modpas** | Otantifikasyon kourtye a | large4cats |
+| **Chifreman aktive** | Pake pibliye yo rete chifre ak kle kanal la | Aktive |
+| **Sòti JSON aktive** | Montre sèlman pou yon node sou mikwojisyèl ki pi ansyen pase 2.8, oswa pandan paramèt la toujou limen. Gade [Fòma mesaj yo](#message-formats) | Dezaktive |
+| **TLS Aktive** | Koneksyon sekirize ak kourtye a | Dezaktive |
+| **Sijè Rasin** | Sijè debaz pou mesaj yo. Lèt nan nenpòt script yo aksepte. Yon chan vid itilize defo mikwojisyèl la | `msh`, node a rekri l kòm `msh/<REGION>` lè ou mete yon rejyon pandan li itilize kourtye piblik la |
+| **Pwoksi kliyan MQTT** | Relè MQTT atravè aplikasyon konekte a | Dezaktive |
+| **Rapò kat** | Rapòte pozisyon sou kat piblik la | Dezaktive |
 
-A root the node would reject turns the field red and blocks **Save**: spaces or control characters, `+` or `#`, a trailing slash, two slashes in a row, or a last segment of `2`. The field takes at most 31 bytes (æ, ø and å count as two) and ignores typing past that.
+Yon rasin node a ta rejte fè chan an vin wouj epi bloke **Sove**: espas oswa karaktè kontwòl, `+` oswa `#`, yon bwa oblik nan fen, de bwa oblik youn dèyè lòt, oswa yon dènye segman `2`. Chan an aksepte 31 bayt pou pi plis (æ, ø ak å konte pou de) epi li inyore tape ki pase lè sa.
 
-### Connection Status and Test Connection
+### Estati koneksyon ak Teste koneksyon
 
-The top of the MQTT settings screen shows the status of the relay this app runs:
-**Connected**, **Connecting…**, **Reconnecting…**, **Disconnected**, or **Inactive**. It reads
-**Inactive** whenever the app is not relaying, which includes the normal case of a node
-reaching the broker over its own Wi-Fi or Ethernet. The node's own connection to the broker is
-not reported here.
+Anlè ekran paramèt MQTT la montre estati relè aplikasyon sa a fè mache a: **Konekte**, **Ap konekte…**, **Ap rekonekte…**, **Dekonekte**, oswa **Inaktif**. Li di **Inaktif** chak fwa aplikasyon an pa relè, ki gen ladan ka nòmal kote node a rive kourtye a pa pwòp Wi-Fi oswa Ethernet li. Koneksyon pwòp node a ak kourtye a pa rapòte isit la.
 
-When the broker accepts the connection but refuses a subscription, the status names the refused
-topics and the broker's reason: _Connected, but the broker refused every topic_ when nothing was
-granted, or _Connected, but the broker refused_ followed by the topics when only some were. A
-broker's access-control list is the usual cause.
+Lè kourtye a aksepte koneksyon an men li refize yon abònman, estati a di non sijè yo refize ak rezon kourtye a: *Konekte, men kourtye a refize tout sijè yo* lè pa gen youn ki aksepte, oswa *Konekte, men kourtye a refize* ki swiv sijè yo lè se sèlman kèk. Lis kontwòl aksè kourtye a se kòz ki pi komen an.
 
-**Test connection** probes the broker before you commit the settings to the node, and
-distinguishes the failure modes: the hostname not resolving, the TCP connection being refused,
-TLS failing, the attempt timing out, or the broker rejecting your credentials with a reason.
+**Teste koneksyon** tcheke kourtye a anvan ou voye paramèt yo nan node a, epi li fè diferans ant pwoblèm yo: non lame a pa rezoud, koneksyon TCP refize, TLS echwe, tantativ la depase delè a, oswa kourtye a rejte non itilizatè ak modpas ou yo epi di rezon an.
 
-On desktop, a broker whose certificate comes from a private certificate authority works once that
-authority is trusted by the operating system. Restart the app after adding the authority.
+Sou òdinatè, yon kourtye ki gen sètifika ki sòti nan yon otorite sètifika prive mache lè sistèm opere a fè konfyans ak otorite sa a. Rekòmanse aplikasyon an apre ou ajoute otorite a.
 
-In the web app, the browser reaches a broker only over WebSocket. With a bare broker address,
-the default `mqtt.meshtastic.org` included, **Test connection** and **Find topics near you** stop
-with "A browser reaches MQTT only over WebSocket. Set the broker address to its wss:// URL.", and
-so does the status once **MQTT Client Proxy** has the app relay; without it the status stays
-**Inactive**. This covers only what the app itself connects to; a node reaching the broker over
-its own Wi-Fi is unaffected.
+Nan aplikasyon web la, navigatè a rive ak yon kourtye sèlman pa WebSocket. Ak yon adrès kourtye ki pa gen anyen, tankou `mqtt.meshtastic.org` ki gen ladan, **Teste koneksyon** ak **Jwenn sijè bò kote ou** sispann ak mesaj "Yon navigatè rive MQTT sèlman pa WebSocket. Mete adrès kourtye a nan URL wss:// li.", epi estati a fè menm bagay la yon fwa **Pwoksi kliyan MQTT** fè aplikasyon an relè; san li, estati a rete **Inaktif**. Sa kouvri sèlman sa aplikasyon an menm konekte ak li; yon node ki rive kourtye a pa pwòp Wi-Fi li pa afekte.
 
-### Find Topics Near You
+### Jwenn sijè bò kote ou
 
-The region topic (`msh/US`) carries every gateway in the region. **Find topics near you**, under
-the root topic field, listens to the broker for one minute and lists the narrower roots in use
-around you, with the number of nodes heard on each.
+Sijè rejyon an (`msh/US`) pote tout pòtay nan rejyon an. **Jwenn sijè bò kote ou**, anba chan sijè rasin lan, koute kourtye a pandan yon minit epi li lis rasin ki pi etwat ki itilize bò kote ou, ak kantite node ke yo tande sou chak.
 
-- **Near you** lists the region, then the country when the broker shows it in use (`msh/EU_868/DE`),
-  then your state or province and city, named from the node's position or, failing that, the
-  location of the phone or computer you use. Place names come from that device's geocoder where it has
-  one (Android), which may look them up online; the location itself never reaches the broker. Community roots whose names don't say where they are (`msh/US/DMV`)
-  follow when they serve your area, from a directory the app refreshes from the Meshtastic API.
-- **Active topics** lists every other root heard. Roots under your state or city come first, then
-  roots in neighboring states, then the rest.
-- **Custom topic** takes any root the node accepts: up to 31 bytes (letters like æ, ø and å take
-  two), no trailing slash, no `+` or `#`. Suggestions keep your place's own letters, so
-  a root like `msh/EU_868/NO/Østlandet` is offered and saved as written.
+- **Bò kote ou** lis rejyon an, apre sa peyi a lè kourtye a montre l ap itilize (`msh/EU_868/DE`),
+  apre sa eta oubyen pwovens ou ak vil ou, yo rele yo dapre pozisyon node a
+  oswa, si pa gen youn, dapre kote telefòn oswa òdinatè ou itilize a.
+  Non kote yo soti nan geocoder aparèy sa a lè li gen youn (Android), ki ka chèche yo sou entènèt; pozisyon an menm pa janm rive nan kourtye a.
+  Rasin kominote ki pa di kote yo ye nan non yo (`msh/US/DMV`) swiv lè yo sèvi zòn ou, soti nan yon répertwa aplikasyon an mete ajou nan API Meshtastic la.
+- **Sijè aktif** lis tout lòt rasin yo tande. Rasin ki anba eta oubyen vil ou yo parèt premye,
+  apre sa rasin nan eta vwazen yo, epi lòt yo.
+- **Sijè pèsonalize** aksepte nenpòt rasin node a aksepte: jiska 31 bayt (lèt tankou æ, ø ak å pran de),
+  san bwa oblik nan fen, san `+` oswa `#`.
+  Sijesyon yo kenbe lèt pwòp kote ou a, kidonk yon rasin tankou `msh/EU_868/NO/Østlandet` ofri epi sove jan li ekri.
 
-The finder only subscribes and publishes nothing. Picking a topic fills in the root topic field,
-and nothing reaches the node until you save. It needs the LoRa region to be set. Without a
-location, or on desktop, it still lists the region and every root it hears.
+Jwenn lan sèlman abònen epi pa pibliye anyen. Chwazi yon sijè ranpli chan sijè rasin lan, epi anyen pa rive nan node a jouk ou sove. Li mande rejyon LoRa a mete. San pozisyon, oswa sou òdinatè, li lis rejyon an ak tout rasin li tande.
 
-### MQTT Proxy in This App
+### Pwoksi MQTT nan aplikasyon sa a
 
-If your node has no internet access of its own, it can use the app as its MQTT gateway. Turn on **MQTT Enabled** and **MQTT Client Proxy** in the module config. The app then relays MQTT traffic between the node and the broker over your phone's or computer's internet connection.
+Si node ou pa gen aksè entènèt pa pwòp li, li ka itilize aplikasyon an kòm pòtay MQTT li. Limen **MQTT Aktive** ak **Pwoksi kliyan MQTT** nan konfigirasyon modil la. Aplikasyon an apre sa relè trafik MQTT ant node a ak kourtye a atravè koneksyon entènèt telefòn oswa òdinatè ou a.
 
-The **MQTT proxy in this app** toggle at the top of the MQTT settings screen shows whether this relay is running and lets you cut it off (or restart it) immediately, without editing and re-saving the node's MQTT configuration. A root topic containing `+` or `#` stops the relay with **MQTT stopped: the root topic contains + or #. Remove it in MQTT settings.** Remove the character, save the MQTT settings, and turn the relay back on once the node reconnects.
+Bouton **Pwoksi MQTT nan aplikasyon sa a** anlè ekran paramèt MQTT la montre si relè sa a ap mache epi li ba ou pouvwa pou koupe l (oswa rekòmanse l) touswit, san modifye ak resovgade konfigirasyon MQTT node a. Yon sijè rasin ki gen `+` oswa `#` kanpe relè a ak **MQTT kanpe: sijè rasin lan gen + oswa #. Retire l nan paramèt MQTT.** Retire karaktè a, sove paramèt MQTT yo, epi limen relè a ankò lè node a rekonekte.
 
-### Default MT_SW Broker
+### Kourtye piblik pa defo
 
-The community maintains a public broker at `mqtt.meshtastic.org`. This is intended for general use and testing.
+Kominote a jere yon kourtye piblik nan `mqtt.meshtastic.org`. Li fèt pou itilizasyon jeneral ak tès.
 
-When this app relays MQTT for the node, connections to that broker always use TLS on port 8883 even if **TLS Enabled** is off. That upgrade is the app's own, and the switch says so. A node that reaches the broker over its own Wi-Fi or Ethernet forces nothing: it uses **TLS Enabled** as stored, so turn it on yourself or the node connects in the clear on port 1883. For any other broker the toggle decides in both cases. A port written in the address, as in `broker.example.com:8884`, is kept; without one, TLS uses port 8883 and plain connections use 1883.
+Lè aplikasyon sa a relè MQTT pou node a, koneksyon ak kourtye sa a toujou itilize TLS sou pò 8883 menm lè **TLS Aktive** etenn. Mizajou sa a se pa aplikasyon an, epi bouton an di sa. Yon node ki rive kourtye a pa pwòp Wi-Fi oswa Ethernet li pa fòse anyen: li itilize **TLS Aktive** jan li sere l, kidonk limen l tèt ou oswa node a konekte san chifreman sou pò 1883. Pou nenpòt lòt kourtye, bouton an deside nan tou de ka. Yon pò ki ekri nan adrès la, tankou `broker.example.com:8884`, rete; san youn, TLS itilize pò 8883 epi koneksyon senp itilize 1883.
 
-> 🔒 **Privacy:** Messages on the public broker are readable by anyone subscribed. Always use channel encryption for private communications.
+> 🔒 **Konfidansyalite:** Mesaj sou kourtye piblik la ka li pa nenpòt moun ki abonnen. Toujou itilize chifreman kanal pou kominikasyon prive.
 
-### Private Broker
+### Kourtye prive
 
-For better privacy and control, you can run your own MQTT broker:
-
-- Mosquitto (lightweight, open-source)
+Pou plis konfidansyalite ak kontwòl, ou ka fè kourtye MQTT pa pwòp ou:
+- Mosquitto (lejè, lib)
 - HiveMQ
 - EMQX
 
-Configure your node to point to your private broker with appropriate credentials.
+Konfigire node ou pou li pwente sou kourtye prive ou a ak non itilizatè ak modpas ki bon.
 
-## Map Reporting
+## Rapò kat
 
-When **Map Reporting** is on, your node periodically publishes a map report to the broker. The report goes out unencrypted, whatever keys your channels use, and carries your node id, long and short name, approximate location, hardware model, role, firmware version, LoRa region, modem preset, and primary channel name.
+Lè **Rapò kat** limen, node ou a pibliye yon rapò kat peryodikman sou kourtye a. Rapò a sòti san chifreman, kèlkeswa kle kanal ou yo itilize, epi li pote ID node ou, long non ak kout non, pozisyon apwoksimatif, modèl materyèl, wòl, vèsyon mikwojisyèl, rejyon LoRa, preset modem, ak non kanal prensipal la.
 
-Turning it on opens a consent card. Turn on **I agree.** and choose a **Map Publish Interval** of one hour or more — the screen will not save until you do. A slider, with no label of its own, sets the position precision from 12 to 15, and the app shows the resulting accuracy as a ± distance, so you can publish an approximate location rather than an exact one.
+Lè ou limen l, yon kat konsantman louvri. Limen **Mwen dakò.** epi chwazi yon **Entèval pibliye kat** nan yon èdtan oswa plis — ekran an pa sove jouk ou fè sa. Yon glisè, san etikèt pwòp li, mete presizyon pozisyon an soti nan 12 a 15, epi aplikasyon an montre presizyon ki rezilte a kòm yon distans ±, kidonk ou ka pibliye yon pozisyon apwoksimatif olye yon pozisyon egzak.
 
-Reports appear at [meshmap.net](https://meshmap.net) and similar community map services.
+Rapò yo parèt sou [meshmap.net](https://meshmap.net) ak sèvis kat kominote sanblab yo.
 
-> 🔒 **Privacy:** A map report is readable by anyone subscribed to the broker. Leave **Map Reporting** off if you do not want your approximate location published.
+> 🔒 **Konfidansyalite:** Yon rapò kat ka li pa nenpòt moun ki abonnen nan kourtye a. Kite **Rapò kat** etenn si ou pa vle pibliye pozisyon apwoksimatif ou.
 
 ## Uplink vs Downlink
 
-| Direction    | Deskripsyon                      |
-| ------------ | -------------------------------- |
-| **Uplink**   | Messages from mesh → MQTT broker |
-| **Downlink** | Messages from MQTT broker → mesh |
+| Direksyon | Deskripsyon |
+|-----------|-------------|
+| **Uplink** | Mesaj soti nan mesh → kourtye MQTT la |
+| **Downlink** | Mesaj soti nan kourtye MQTT la → mesh |
 
-Uplink and downlink are per-channel settings, not MQTT module settings. Open **Settings → Channels**, tap the channel, and use **MQTT Uplink Enabled** and **MQTT Downlink Enabled**. Every channel you want bridged out needs uplink on, and every channel you want MQTT traffic injected into needs downlink on.
+Uplink ak downlink se paramèt pa kanal, pa paramèt modil MQTT la. Louvri **Paramèt → Kanal**, tape kanal la, epi itilize **Uplink MQTT aktive** ak **Downlink MQTT aktive**. Chak kanal ou vle pase deyò bezwen uplink limen, epi chak kanal ou vle trafik MQTT antre andedan bezwen downlink limen.
 
-## Message Formats
+## Fòma mesaj yo
 
-Gateways publish packets as binary MT_SW protobufs on the `/2/e/` topic, which is what node-to-node mesh bridging uses.
+Pòtay yo pibliye pake kòm pwotobuf mesh binè sou sijè `/2/e/`, sa ki se sa pon mesh nod-a-nod la itilize.
 
-Firmware 2.7 and older can also publish human-readable JSON on the `/2/json/` topic for consumers outside the mesh, such as dashboards and home automation, when `json_enabled` is on. Firmware 2.8 removed JSON support and ignores the field. The app shows **JSON Output Enabled** only for a node on older firmware, or while the setting is still on, and while it is on the app's own MQTT proxy also subscribes to the `/2/json/` topic and decodes those payloads.
+Mikwojisyèl 2.7 ak pi ansyen ka pibliye tou JSON ki ka li pa moun sou sijè `/2/json/` pou itilizatè andeyò mesh la, tankou tablo bò ak otomatizasyon kay, lè `json_enabled` limen. Mikwojisyèl 2.8 retire sipò JSON epi inyore chan an. Aplikasyon an montre **Sòti JSON aktive** sèlman pou yon node sou ansyen mikwojisyèl, oswa pandan paramèt la toujou limen, epi pandan li limen, pwoksi MQTT pwòp aplikasyon an abonnen tou sijè `/2/json/` epi dekode chaj sa yo.
 
-## Encryption & Privacy
+## Chifreman ak konfidansyalite
 
-Understanding the layered encryption model:
+Konprann modèl chifreman an kouch yo:
 
-1. **Channel encryption** happens on the mesh _before_ MQTT. If your channel has a PSK, the MQTT payload is already encrypted — the broker and any subscribers see only the ciphertext.
-2. **Encryption Enabled** (the module setting) decides which copy of the packet the gateway publishes — it is not an extra layer. Leave it on and the broker receives the packet still encrypted with your channel key. Turn it off and the gateway publishes the decrypted packet, so anyone subscribed to the topic reads your messages in the clear. Turn it off only when you own the broker and want plain payloads for a dashboard.
-3. **TLS** encrypts the TCP connection to the broker itself, preventing network-level eavesdropping.
+1. **Chifreman kanal** fèt sou mesh la *anvan* MQTT. Si kanal ou a gen yon PSK, chaj MQTT lan deja chifre — kourtye a ak nenpòt abonnen wè sèlman tèks chifre a.
+2. **Chifreman aktive** (paramèt modil la) deside ki kopi pake pòtay la pibliye — se pa yon kouch siplemantè. Kite l limen epi kourtye a resevwa pake a toujou chifre ak kle kanal ou a. Etenn li epi pòtay la pibliye pake dechifre a, kidonk nenpòt moun ki abonnen sou sijè a li mesaj ou yo nan tèks klè. Etenn li sèlman lè ou posede kourtye a epi ou vle chaj senp pou yon tablo bò.
+3. **TLS** chifre koneksyon TCP ak kourtye a menm, sa ki anpeche moun espyone nan nivo rezo a.
 
-> 🔒 **Security:** The default public channel has a well-known key. Messages on the default channel sent via MQTT are effectively **unencrypted** — anyone can decode them. Always use a custom PSK for private communications.
+> 🔒 **Sekirite:** Kanal piblik pa defo a gen yon kle li konnen byen. Mesaj sou kanal pa defo ki voye via MQTT se **pa chifre** an reyalite — nenpòt moun ka dekode yo. Toujou itilize yon PSK pèsonalize pou kominikasyon prive.
 
-## Best Practices
+## Bon pratik
 
-- Use channel-level encryption (PSK) on channels that bridge to MQTT
-- Don't enable MQTT on a node with no internet access of its own unless **MQTT Client Proxy** is on (the node queues messages it can't send and wastes memory)
-- Use a private broker for sensitive deployments
-- Be mindful of airtime when downlinking messages from busy MQTT topics — every downlinked message consumes radio airtime on your local mesh
-- Consider enabling uplink-only if you only need to monitor your mesh remotely without injecting messages back
+- Itilize chifreman nivo kanal (PSK) sou kanal ki pase nan MQTT
+- Pa limen MQTT sou yon node ki pa gen aksè entènèt pa pwòp li, sòf si **Pwoksi kliyan MQTT** limen (node a mete mesaj li pa ka voye nan fil epi li gaspiye memwa)
+- Itilize yon kourtye prive pou enstalasyon ki sansib
+- Pran swen tan nan lè lè ou downlink mesaj ki soti nan sijè MQTT ki okipe anpil — chak mesaj downlink konsome tan nan lè sou mesh lokal ou a
+- Konsidere limen uplink sèlman si ou bezwen sèlman siveye mesh ou a alwen san fè mesaj retounen
 
-## Troubleshooting
+## Rezoud pwoblèm
 
-### MQTT Not Connecting
+### MQTT pa konekte
 
-- **Check Wi-Fi** — the gateway node must have an active internet connection (Wi-Fi or Ethernet). MQTT does not work over the LoRa radio link itself.
-- **Verify credentials** — with incorrect credentials, most brokers fail silently — double-check for trailing spaces.
-- **Firewall** — port 1883 (MQTT) or 8883 (MQTT over TLS) must be reachable. Some networks allow only web traffic (ports 80 and 443).
-- **DNS resolution** — if using a custom broker hostname, verify the node can resolve it. Try the broker's IP address directly.
+- **Tcheke Wi-Fi** — node pòtay la dwe gen yon koneksyon entènèt aktif (Wi-Fi oswa Ethernet). MQTT pa mache sou lyen radyo LoRa a menm.
+- **Verifye non itilizatè ak modpas** — ak move non itilizatè ak modpas, pifò kourtye echwe san yo pa di anyen — tcheke ankò pou espas ki rete nan fen.
+- **Paravan dife** — pò 1883 (MQTT) oswa 8883 (MQTT sou TLS) dwe aksesib. Gen kèk rezo ki pèmèt sèlman trafik web (pò 80 ak 443).
+- **Rezolisyon DNS** — si w ap itilize yon non lame kourtye pèsonalize, verifye node a ka rezoud li. Eseye adrès IP kourtye a dirèkteman.
 
-### Messages Not Bridging
+### Mesaj pa pase
 
-- **Check uplink/downlink settings** — if only uplink is enabled, messages flow from mesh to MQTT but not back. Enable downlink on the receiving gateway.
-- **Channel mismatch** — both gateways must share the same channel with the same PSK. A mismatch means messages are encrypted with different keys and appear as garbage.
-- **Topic mismatch** — both gateways must use exactly the same root topic. On the public broker, setting a region rewrites a default root to `msh/<REGION>` (for example `msh/US`), so gateways in different regions do not meet until you give both the same explicit root. Firmware 2.8.0 and older also rewrite a root starting with `msh` on a private broker.
-- **Ignore MQTT is on** — in a region with a duty-cycle limit, the node turns on **Ignore MQTT** (LoRa config, **Advanced**) when you set the region, and then drops every packet that reached it via MQTT. Turn it off on the receiving nodes, not only on the gateway.
-- **OK to MQTT is off** — on a public broker a gateway uplinks other nodes' packets only when the sending node has **OK to MQTT** (LoRa config, **Advanced**) on. Your own traffic bridges either way; your neighbors' does not until they opt in.
+- **Tcheke paramèt uplink/downlink** — si se sèlman uplink ki aktive, mesaj yo ale soti nan mesh pou ale nan MQTT men yo pa retounen. Aktive downlink sou pòtay k ap resevwa a.
+- **Kanal ki pa matche** — tou de pòtay yo dwe pataje menm kanal ak menm PSK. Yon pa matche vle di mesaj yo chifre ak kle diferan epi parèt kòm fatra.
+- **Sijè ki pa matche** — tou de pòtay yo dwe itilize egzakteman menm sijè rasin lan. Sou kourtye piblik la, mete yon rejyon reekri yon rasin defo nan `msh/<REGION>` (pou egzanp `msh/US`), kidonk pòtay nan diferan rejyon pa rankontre jouk ou bay tou de menm rasin eksplicit la. Mikwojisyèl 2.8.0 ak pi ansyen reekri tou yon rasin ki kòmanse ak `msh` sou yon kourtye prive.
+- **Ignore MQTT limen** — nan yon rejyon ki gen limit sik devwa, node a limen **Ignore MQTT** (konfigirasyon LoRa, **Avanse**) lè ou mete rejyon an, epi apre sa li jete chak pake ki te rive l pa MQTT. Etenn li sou node k ap resevwa yo, pa sèlman sou pòtay la.
+- **OK pou MQTT etenn** — sou yon kourtye piblik, yon pòtay monte pake lòt node yo sèlman lè node ki voye a gen **OK pou MQTT** (konfigirasyon LoRa, **Avanse**) limen. Pwòp trafik ou pase nan tou de fason; sa vwazen ou yo pa pase jouk yo chwazi l.
 
-## Related Topics
+## Sijè ki gen rapò
 
-- [Settings — Modules & Admin](settings-module-admin) — MQTT module configuration reference
-- [Messages & Channels](messages-and-channels) — channel encryption and PSK setup
-- [MQTT integration guide](https://meshtastic.org/docs/software/integrations/mqtt) — detailed MQTT documentation on meshtastic.org
+- [Paramèt — Modil & Administrasyon](settings-module-admin) — referans konfigirasyon modil MQTT la
+- [Mesaj & Kanal](messages-and-channels) — chifreman kanal ak konfigirasyon PSK
+- [Gid entegrasyon MQTT](https://meshtastic.org/docs/software/integrations/mqtt) — dokumantasyon MQTT detaye sou meshtastic.org

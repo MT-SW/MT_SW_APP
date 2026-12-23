@@ -1,9 +1,9 @@
 ---
-title: How the MT_SW Signal Meter Works
-parent: User Guide
+title: Ki jan Mèt Siyal MT_SW la mache
+parent: Gid Itilizatè
 nav_order: 15
-last_updated: 2026-12-02
-description: How the signal meter rates quality from SNR relative to the LoRa modem preset — spread spectrum, presets, and what the bars really mean.
+last_updated: 2026-10-21
+description: How the Signal Meter rates quality from SNR relative to the LoRa modem preset — spread spectrum, presets, and what the bars really mean.
 aliases:
   - signal
   - signal-meter
@@ -11,59 +11,61 @@ aliases:
   - rssi
 ---
 
-# How the MT_SW Signal Meter Works
+# Ki jan Mèt Siyal MT_SW la mache
 
-The MT_SW signal meter — the bars or status color next to a node — is calculated differently from the bars on a cell phone or Wi-Fi router. This page explains what it measures and why the same reading can mean something different on another preset.
+Mèt siyal la — baton yo oswa koulè estati a akote yon node — kalkile yon fason ki diferan de baton sou yon telefòn selilè oswa yon routeur Wi-Fi. Paj sa a eksplike sa li mezire ak poukisa menm lekti a ka vle di yon lòt bagay sou yon lòt preset.
 
-## RSSI and SNR
+## RSSI ak SNR
 
-Every time the LoRa radio receives a message, it reports two measurements:
+Chak fwa aparèy LoRa a resevwa yon mesaj, li rapòte de mezi:
 
-- **RSSI (Received Signal Strength Indicator)** — the raw power hitting the antenna.
-- **SNR (Signal-to-Noise Ratio)** — how far the signal stands above the background noise.
+- **RSSI (Endikatè Fòs Siyal Resevwa)** — pouvwa brit ki frape antèn nan.
+- **SNR (Rapò Siyal-a-Bri)** — konbyen siyal la kanpe pi wo pase bri lame a.
 
-> 💡 **Tip:** Think of RSSI as how loud a friend is talking and SNR as how easily you can pick their voice out of the noise in the room. A friend shouting at a rock concert can be loud (high RSSI) yet unintelligible (bad SNR), while a whisper in a quiet library is faint (low RSSI) yet perfectly clear (great SNR).
+> 💡 **Konsèy:** Panse RSSI kòm konbyen fò yon zanmi ap pale ak SNR kòm konbyen fasil ou ka distenge vwa l nan bri nan chanm nan. Yon zanmi ki ap rele nan yon konsè wòch ka fò (RSSI ki wo) men pa konprann (SNR move), pandan yon chichotman nan yon bibliyotèk kalm febli (RSSI ki ba) men klè nèt (SNR ekselan).
 
-## Decoding Below the Noise Floor
+## Dekode anba nivo bri a
 
-Standard radios such as FM or Wi-Fi lose a signal to static once the background noise is louder than it (a negative SNR). LoRa's spread spectrum modulation lets the radio pull a signal out of the noise even when the noise is louder, so negative SNR values are common and expected in MT_SW — for example, −10 dB means the signal is 10 decibels weaker than the background noise.
+Radyo estanda tankou FM oswa Wi-Fi pèdi yon siyal nan bri lè bri a vin pi fò pase li (yon SNR negatif). Modilasyon spread spectrum LoRa a pèmèt aparèy la rale yon siyal soti nan bri a menm lè bri a pi fò, kidonk valè SNR negatif yo kòmen epi yo nòmal sou LoRa — pou egzanp, −10 dB vle di siyal la se 10 desibèl pi fèb pase bri lame a.
 
-Each modem preset has an SNR limit: the lowest SNR at which that preset can still decode a message. Slower presets tolerate a weaker, noisier signal (a more negative limit, longer range); faster presets need a stronger signal (a less negative limit, shorter range). The limit is set by the spreading factor alone, from −7.5 dB at SF7 to −20 dB at SF12. With custom LoRa settings (**Use modem preset** off), the limit is the one for the spreading factor you set.
+Chak preset modem gen yon limit SNR: pi ba SNR kote preset sa a ka toujou dekode yon mesaj. Preset ki pi dousman tolere yon siyal ki pi fèb, pi bri (limit ki pi negatif, distans ki pi long); preset ki pi vit bezwen yon siyal ki pi fò (limit ki mwens negatif, distans ki pi kout).
 
-## Rating Signal Quality
+## Evalye kalite siyal la
 
-The app rates signal quality (None, Bad, Fair, or Good) from SNR relative to your radio's SNR limit: its preset's, or its spreading factor's on custom LoRa settings. When RSSI and a noise-floor reading are both available, it also rates the difference between them against that limit and uses the worse rating. Otherwise, it uses SNR alone.
+Aplikasyon an evalye kalite siyal la (Pa gen, Move, Pase pas, oswa Bon) dapre SNR kont limit SNR preset aktif la. Lè RSSI ak yon lekti nivo bri plansè disponib tou, li evalye tou diferans ant yo kont limit sa a epi li itilize evalyasyon ki pi mal la. Si non, li itilize SNR sèl.
 
-Because the rating is relative to the preset, the same SNR rates differently on different presets. An SNR of −16 dB rates Good on Long Fast (SNR limit −17.5 dB) but None on Short Fast (SNR limit −7.5 dB). Let `limit` be your radio's SNR limit:
+Ak yon konfigirasyon LoRa manyèl (san preset) plansè a sòti nan faktè gwoupe (SF) konfigirasyon sa a, menm jan ak preset ki gen menm SF la. Bann narrow ak lite gen pwòp limit yo (narrow soti nan -3/-7/-12 dB nan SF7, lite soti nan -5/-10/-15 dB nan SF9), redwi pa 2.5 dB pou chak SF ki pi wo.
 
-| Level  | Bars | Criteria                                                       | Meaning                                                                                             |
-| ------ | ---- | -------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
-| Bon    | Full | SNR above `limit`                                              | Comfortably above the demodulation floor — a healthy connection.                    |
-| Mwayen | 3    | less than 5.5 dB below `limit`                 | Decodable, but approaching the floor.                                               |
-| Move   | 2    | 5.5 dB to 7.5 dB below `limit` | At the edge of what the preset can recover.                                         |
-| Pa gen | 1    | more than 7.5 dB below `limit`                 | Far below the preset's floor; further packets from this node are likely to be lost. |
+Depi evalyasyon an relatif ak preset la, menm SNR evalye yon fason diferan sou preset diferan. Yon SNR de −16 dB evalye Bon sou Long Fast (limit SNR −17.5 dB) men Pa gen sou Short Fast (limit SNR −7.5 dB). Kite `limit` se limit SNR preset aktif la:
 
-The icon never goes blank, so count the bars carefully: a single bar means None, not a weak but usable link, and Good is a solid wedge rather than a set of bars. A gray three-bar icon labeled Unknown is a different state again — the packet carried no SNR measurement at all, which is not the same as measuring one and finding it too weak.
+| Nivo | Baton | Kritè | Sa li vle di |
+|-------|------|----------|---------|
+| Bon | Plen | SNR pi wo pase `limit` | Byen pi wo pase plansè demodilasyon an — yon koneksyon an sante. |
+| Pase pas | 3 | mwens pase 5.5 dB anba `limit` | Ka dekode, men ap apwoche plansè a. |
+| Move | 2 | 5.5 dB a 7.5 dB anba `limit` | Sou bò sa preset la ka rekipere. |
+| Pa gen | 1 | plis pase 7.5 dB anba `limit` | Lwen anba plansè preset la; lòt pake ki soti nan node sa a gen anpil chans pou yo pèdi. |
 
-> ℹ️ **Note:** Traceroute and neighbor-info SNR colors use the same limit. RSSI text has separate strength colors: green above −115 dBm, yellow above −120 dBm, orange above −126 dBm, and red at or below −126 dBm.
+Ikòn nan pa janm vid, kidonk konte baton yo ak anpil atansyon: yon sèl baton vle di Pa gen, pa yon koneksyon fèb men ki ka itilize, epi Bon se yon kòn plen, pa yon seri baton. Yon ikòn gri twa baton ki make Enkoni se yon lòt eta ankò — pake a pa t pote okenn mezi SNR, sa ki pa menm bagay ak mezire l epi jwenn li twò fèb.
 
-## Diagnosing Local Interference
+> ℹ️ **Nòt:** Koulè SNR trace route ak enfòmasyon vwazen yo itilize limit preset aktif la tou. Tèks RSSI a gen koulè fòs separe: vè pi wo pase −115 dBm, jòn pi wo pase −120 dBm, oranj pi wo pase −126 dBm, ak wouj a −126 dBm oswa pi ba.
 
-A great RSSI paired with a one- or two-bar rating (None or Bad) points to local interference, not distance. A cheap power supply, a noisy computer, or a nearby transmitter can create enough static to drown out an otherwise strong signal.
+## Dyagnostike entèferans lokal
 
-## Where Signal Information Appears
+Yon RSSI trè bon ki koresponn ak yon evalyasyon yon oswa de baton (Pa gen oswa Move) montre entèferans lokal, non distans. Yon alimantasyon ki bon mache, yon òdinatè ki bri, oswa yon emetè toupre ka kreye ase bri pou nwaye yon siyal ki fò nan yon lòt kote.
 
-In the app, signal data appears in several places:
+## Kote enfòmasyon siyal la parèt
 
-- **Node list** — a signal-bars icon, shown only for nodes your node heard directly over LoRa. A node reached through a relay shows its hop count instead, because the SNR your node measured describes the last hop, not the whole path
-- **Node detail** — SNR, RSSI, and the quality word in the **Details** card at the top of the screen
-- **Traceroute** — per-hop signal quality for each relay node
-- **Signal Quality** — historical SNR and RSSI data in the metrics charts
+Nan aplikasyon an, done siyal la parèt nan plizyè kote:
 
-![Node list entry showing a Good signal rating: 12.5 dB SNR, −42 dBm RSSI, and the green signal-strength icon](../../assets/screenshots/nodes_signal_info.png)
+- **Lis node** — yon ikòn baton siyal, montre sèlman pou node ke node ou a tande dirèkteman sou LoRa. Yon node ki rive pa yon relè montre kantite hop li olye, paske SNR node ou a mezire a dekri dènye hop la, pa tout chemen an
+- **Detay node** — SNR, RSSI, ak mo kalite a nan kat **Detay** anlè ekran an
+- **Trace route** — kalite siyal pa hop pou chak node relè
+- **Kalite Siyal** — done istorik SNR ak RSSI nan graf metrik yo
 
-## Related Topics
+![Antre lis node ki montre yon evalyasyon siyal Bon: SNR 12.5 dB, RSSI −42 dBm, ak ikòn fòs siyal vèt la](../../assets/screenshots/nodes_signal_info.png)
 
-- [Nodes](nodes) — where signal bars appear in the node list
-- [Node Metrics](node-metrics) — SNR/RSSI history and the per-node signal quality reference
-- [Settings — Radio & User](settings-radio-user) — modem presets and their SNR limits
+## Sijè ki gen rapò
+
+- [Node yo](nodes) — kote baton siyal yo parèt nan lis node yo
+- [Metrik Node](node-metrics) — istorik SNR/RSSI ak referans kalite siyal pou chak node
+- [Paramèt — Aparèy & Itilizatè](settings-radio-user) — preset modem yo ak limit SNR yo

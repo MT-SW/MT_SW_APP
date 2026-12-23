@@ -1,9 +1,9 @@
 ---
-title: App Functions
-parent: User Guide
+title: Fonksyon aplikasyon an
+parent: Gid Itilizatè
 nav_order: 19
 last_updated: 2026-10-21
-description: Expose mesh capabilities to the Android system and on-device AI assistants such as Gemini, so they can run mesh workflows without opening the app.
+description: Ekspoze kapasite mesh yo bay sistèm Android la ak asistan IA sou aparèy la tankou Gemini, pou yo ka fè travay mesh san yo pa louvri aplikasyon an.
 aliases:
   - app-functions
   - system-ai
@@ -11,52 +11,52 @@ aliases:
   - assistant
 ---
 
-# App Functions
+# Fonksyon aplikasyon an
 
-App Functions expose MT_SW capabilities to the Android system and to on-device AI assistants (such as Gemini) through the Android App Functions API. With them enabled, an assistant can discover and trigger mesh workflows for you — for example sending a message or checking your mesh status — without you opening the app. App Functions are available on **Google-flavor Android builds only**.
+Fonksyon aplikasyon an ekspoze kapasite MT_SW yo bay sistèm Android la ak asistan IA sou aparèy la (tankou Gemini) pa API Android App Functions. Lè yo aktive, yon asistan ka dekouvri epi deklanche travay mesh pou ou — pa egzanp voye yon mesaj oswa tcheke estati mesh ou a — san ou pa louvri aplikasyon an. Fonksyon aplikasyon an disponib sou **vèsyon Android Google sèlman**.
 
-> ℹ️ **Note:** This is separate from the in-app **Chirpy** assistant. App Functions let the _system_ AI assistant act on your mesh; Chirpy is a conversational assistant inside the MT_SW app itself.
+> ℹ️ **Nòt:** Sa a apa de asistan **Chirpy** ki nan aplikasyon an. Fonksyon aplikasyon an pèmèt asistan IA *sistèm nan* aji sou mesh ou a; Chirpy se yon asistan konvèsasyon andedan aplikasyon MT_SW la menm.
 
-## Enabling App Functions
+## Aktive Fonksyon aplikasyon an
 
-Control App Functions from **Settings → System AI**. The screen has:
+Kontwole Fonksyon aplikasyon an soti nan **Paramèt → Sistèm IA**. Ekran an gen:
 
-- A **master toggle** labeled **"Allow AI access"**, with the subtitle _"Let system AI assistants (e.g. Gemini) discover and use mesh functions"_. When off, no functions are exposed to the system.
-- An **individual toggle for each function**, so you can expose only the capabilities you want.
+- Yon **swich jeneral** ki make **"Pèmèt aksè IA"**, ak sou-tit *"Kite asistan IA sistèm yo (pa egzanp Gemini) dekouvri ak itilize fonksyon mesh yo"*. Lè li etenn, pa gen fonksyon ki ekspoze bay sistèm nan.
+- Yon **swich endividyèl pou chak fonksyon**, pou ou ka ekspoze sèlman kapasite ou vle yo.
 
-> ⚠️ **Important:** App Functions ship switched on. On a Google-flavor build the master toggle and every individual function, **Send message** included, start enabled — so an assistant can read your mesh data and send messages to your mesh until you turn **Allow AI access** off.
+> ⚠️ **Enpòtan:** Fonksyon aplikasyon an vini limen. Sou yon vèsyon Google, swich jeneral la ak chak fonksyon endividyèl, **Voye mesaj** enkli, kòmanse aktive — kidonk yon asistan ka li done mesh ou yo epi voye mesaj sou mesh ou a jiskaske ou etenn **Pèmèt aksè IA**.
 
-The functions are grouped into a **Write functions** section (functions that change something or send data to your mesh) and a **Read functions** section (functions that only return information).
+Fonksyon yo gwoupe nan yon seksyon **Fonksyon ekri** (fonksyon ki chanje yon bagay oswa voye done sou mesh ou a) ak yon seksyon **Fonksyon lekti** (fonksyon ki sèlman retounen enfòmasyon).
 
-![App Functions screen with master and per-function toggles](../../assets/screenshots/app-functions_settings.png)
+![Ekran Fonksyon aplikasyon an ak swich jeneral ak swich chak fonksyon](../../assets/screenshots/app-functions_settings.png)
 
-The screenshot has **Send message** and **Get recent messages** switched off to illustrate per-function control; a fresh install shows every switch on.
+Ekran kapti a gen **Voye mesaj** ak **Jwenn dènye mesaj yo** etenn pou montre kontwòl chak fonksyon; yon enstalasyon nèf montre tout swich yo limen.
 
-### Write Functions
+### Fonksyon ekri
 
-| Function         | What it does                                                                                                                                                                                                                                |
-| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Send message** | Sends a text message to a contact (direct message) or to a channel. It refuses text over 228 bytes, and sends at most five messages a minute, so keep assistant-composed messages short. |
+| Fonksyon | Sa li fè |
+|----------|--------------|
+| **Voye mesaj** | Voye yon mesaj tèks bay yon kontak (mesaj dirèk) oswa bay yon kanal. Li refize tèks ki gwo pase 228 byte, e li voye pi plis senk mesaj chak minit, kidonk kenbe mesaj asistan ekri yo kout. |
 
-### Read Functions
+### Fonksyon lekti
 
-| Function                | What it returns                                                                    |
-| ----------------------- | ---------------------------------------------------------------------------------- |
-| **Get mesh status**     | Whether you're connected to a node, and how many nodes are online. |
-| **Get node list**       | The list of nodes on your mesh.                                    |
-| **Get channel info**    | Information about your channels.                                   |
-| **Get device status**   | Status of your connected node.                                     |
-| **Get node details**    | Detailed information about a specific node.                        |
-| **Get mesh metrics**    | Telemetry and metrics from your mesh.                              |
-| **Get recent messages** | Recent messages from your conversations.                           |
-| **Get unread summary**  | A summary of unread messages.                                      |
+| Fonksyon | Sa li retounen |
+|----------|-----------------|
+| **Jwenn estati mesh** | Si ou konekte ak yon nœud, ak konbyen nœud ki an liy. |
+| **Jwenn lis nœud** | Lis nœud ki sou mesh ou a. |
+| **Jwenn enfòmasyon kanal** | Enfòmasyon sou kanal ou yo. |
+| **Jwenn estati aparèy** | Estati nœud konekte ou a. |
+| **Jwenn detay nœud** | Enfòmasyon detaye sou yon nœud espesifik. |
+| **Jwenn metrik mesh** | Telemetri ak metrik ki sòti nan mesh ou a. |
+| **Jwenn dènye mesaj yo** | Dènye mesaj nan konvèsasyon ou yo. |
+| **Jwenn rezime ki pa li** | Yon rezime mesaj ki pa li yo. |
 
-## Privacy
+## Konfidansyalite
 
-> 🔒 **Privacy:** The **Send message** function lets an assistant send messages to your mesh on your behalf, and the read functions expose node, message, and metric data to it. Because all of them start enabled, the choice you make here is what to turn off rather than what to turn on. Each function has its own toggle, and **Allow AI access** turns all of them off at once.
+> 🔒 **Konfidansyalite:** Fonksyon **Voye mesaj** a kite yon asistan voye mesaj sou mesh ou a nan non ou, e fonksyon lekti yo ekspoze done nœud, mesaj ak metrik bay li. Piske yo tout kòmanse aktive, chwa ou fè isit la se sa pou etenn olye de sa pou limen. Chak fonksyon gen pwòp swich li, e **Pèmèt aksè IA** etenn yo tout an menm tan.
 
-## Related Topics
+## Tèm ki gen rapò
 
-- [Messages & Channels](messages-and-channels) — sending messages directly in the app
-- [Nodes](nodes) — the node list the read functions draw from
-- [Node Metrics](node-metrics) — the telemetry behind Get mesh metrics
+- [Mesaj ak kanal](messages-and-channels) — voye mesaj dirèkteman nan aplikasyon an
+- [Nœud](nodes) — lis nœud ke fonksyon lekti yo itilize
+- [Metrik nœud](node-metrics) — telemetri ki dèyè Jwenn metrik mesh

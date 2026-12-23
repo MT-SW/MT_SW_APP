@@ -1,9 +1,9 @@
 ---
-title: Messages & Channels
-parent: User Guide
+title: Mesaj ak kanal yo
+parent: Gid Itilizatè
 nav_order: 3
 last_updated: 2026-12-22
-description: Send and receive messages, manage channels, configure encryption, search conversations, and use quick chat, reactions, and message actions.
+description: Voye ak resevwa mesaj, jere kanal yo, konfigire chifreman, chèche konvèsasyon yo, epi itilize chat rapid, reyaksyon ak aksyon mesaj yo.
 aliases:
   - channels
   - direct-messages
@@ -11,302 +11,272 @@ aliases:
   - conversations
 ---
 
-# Messages & Channels
+# Mesaj ak kanal yo
 
-MT_SW supports two communication modes: **channel broadcasts** and **direct messages**.
+MT_SW sipòte de mòd kominikasyon: **difizyon sou kanal** ak **mesaj dirèk**.
 
-## Channels
+## Kanal yo
 
-Channels are shared communication groups. All nodes configured with the same channel key can read and send messages on that channel.
+Kanal yo se gwoup kominikasyon pataje. Tout nœud ki konfigire ak menm kle kanal la ka li ak voye mesaj sou kanal sa a.
 
-### Default Channel
+### Kanal default la
 
-Every MT_SW node comes with a default **LongFast** channel. It is encrypted with a well-known default key, so anyone running MT_SW on the same preset can read it.
+Chak nœud mesh vini ak yon kanal default **LongFast**. Li chifre ak yon kle default ke tout moun konnen, kidonk nenpòt moun sou menm preset la ka li l.
 
-### Channel Security
+### Sekirite kanal
 
-Each channel carries a lock icon that shows how well it is protected. Tap the icon to see the same explanation inside the app.
+Chak kanal gen yon ikòn kadna ki montre jan li pwoteje byen. Tape ikòn nan pou wè menm eksplikasyon an andedan aplikasyon an.
 
-| Icon                               | What it means                                                                                                                                         |
-| ---------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Green closed lock                  | The channel is securely encrypted, with either a 128-bit or a 256-bit AES key.                                                        |
-| Yellow open lock                   | The channel is not securely encrypted — it uses no key at all, or a well-known one-byte key — and it does not carry precise location. |
-| Red open lock                      | Not securely encrypted, and the channel carries precise location data.                                                                |
-| Red open lock with a warning badge | Not securely encrypted, carrying precise location data, and uplinking that data to the internet over MQTT.                            |
+| Ikòn | Sa li vle di |
+|------|---------------|
+| Kadna vèt fèmen | Kanal la chifre ak sekirite, ak yon kle AES 128-bit oswa 256-bit. |
+| Kadna jòn ouvè | Kanal la pa chifre ak sekirite — li pa itilize okenn kle, oswa yon kle yon-bayt ke tout moun konnen — e li pa pote lokalizasyon presi. |
+| Kadna wouj ouvè | Pa chifre ak sekirite, e kanal la pote done lokalizasyon presi. |
+| Kadna wouj ouvè ak yon badj avètisman | Pa chifre ak sekirite, pote done lokalizasyon presi, e voye done sa a sou entènèt pa MQTT. |
 
-Key length alone does not change the icon: a 128-bit key and a 256-bit key both show the green lock.
+Longè kle a pou kont li pa chanje ikòn nan: yon kle 128-bit ak yon kle 256-bit montre tou de kadna vèt la.
 
-> 🔒 **Security:** Always configure a unique PSK for private communications. The default channel is intentionally open so new users can discover the mesh — but you should create a separate encrypted channel for anything sensitive.
+> 🔒 **Sekirite:** Toujou konfigire yon PSK inik pou kominikasyon prive. Kanal default la louvri entansyonèlman pou nouvo itilizatè ka dekouvri mesh la — men ou dwe kreye yon kanal chifre separe pou nenpòt bagay ki sansib.
 
-### Adding a Channel
+### Ajoute yon kanal
 
-1. Connect to your node. The **Channels** row stays grayed out until the app has a connection — see [Connections](connections).
-2. Go to **Settings**, then tap **Channels** under **Configuration**.
-3. Tap the **+** button to add a channel. The editor opens on the new entry.
-4. Set the channel name and the **PSK**, and choose whether the channel uses MQTT uplink and downlink. Naming a new channel generates a fresh 256-bit key for you; the refresh icon beside **PSK** generates another one.
-5. Tap **Save** to close the editor. The change is still only on your phone.
-6. Tap **Send** at the bottom of the channel list to write the changes to the node. **Cancel**, or leaving the screen without tapping **Send**, throws them away.
-7. Optional: share the channels with the people who need access — see [Sharing and importing channels](#sharing-and-importing-channels).
+1. Konekte ak nœud ou a. Liy **Kanal yo** rete grizi jiskaske aplikasyon an gen yon koneksyon — gade [Koneksyon](connections).
+2. Ale nan **Paramèt**, epi tape **Kanal yo** anba **Konfigirasyon**.
+3. Tape bouton **+** pou ajoute yon kanal. Editè a louvri sou nouvo antre a.
+4. Mete non kanal la ak **PSK**, epi chwazi si kanal la itilize liyen MQTT monte ak desann. Bay yon nouvo kanal yon non kreye yon nouvo kle 256-bit pou ou; ikòn rafrechi a bò **PSK** kreye yon lòt.
+5. Tape **Sove** pou fèmen editè a. Chanjman an toujou sèlman sou telefòn ou.
+6. Tape **Voye** anba lis kanal yo pou ekri chanjman yo sou nœud la. **Anile**, oswa kite ekran an san tape **Voye**, jete yo.
+7. Si ou vle: pataje kanal yo ak moun ki bezwen aksè — gade [Pataje ak enpòte kanal yo](#pataje-ak-enpòte-kanal-yo).
 
-Tapping an existing channel opens the same editor, where you can change the name, the PSK, MQTT uplink and downlink, and position precision. On a channel that is not securely encrypted, **Precise location** is disabled and the precision slider stops at 15 bits. On firmware 2.7.13 or newer the editor also has **Mute on radio**, for your own node and over remote admin. It silences the channel's buzzer, LED and screen alerts on the radio, and its notifications in every app connected to it, except a critical alert or a message that mentions you. A message with a bell character still sets off the radio's bell alerts, if those are on. On the **Messages** tab such a channel shows the mute icon, and its **Mute notifications** dialog says it is muted on the radio. A shared channel code never carries a mute, and an import keeps the mutes the app last read from your node. Every edit on this screen — adding, editing, deleting, or dragging a channel into a new order — waits on **Send** the same way.
+Tape yon kanal ki egziste deja louvri menm editè a, kote ou ka chanje non an, PSK la, liyen MQTT monte ak desann, ak presizyon pozisyon an. Sou yon kanal ki pa chifre ak sekirite, **Lokalizasyon presi** dezaktive e glisyè presizyon an sispann nan 15 bit. Sou firmware 2.7.13 oswa pi resan editè a gen tou **Silansye sou aparèy la**, pou nœud pa ou ak sou administrasyon alwen. Li fè silans alèt bip, LED ak ekran kanal la sou aparèy la, ak notifikasyon li nan chak aplikasyon konekte, eksepte yon alèt kritik oswa yon mesaj ki mansyone ou. Yon mesaj ak yon karaktè kloch toujou deklanche alèt kloch aparèy la, si yo limen. Sou onglet **Mesaj**, yon kanal konsa montre ikòn silans lan, e dyalòg **Silansye notifikasyon yo** li di li silansye sou aparèy la. Yon kòd kanal pataje pa janm pote yon silans, e yon enpòtasyon konsève silans aplikasyon an te li dènyèman sou nœud ou a. Chak modifikasyon nan ekran sa a — ajoute, modifye, efase, oswa trennen yon kanal nan yon nouvo lòd — tann **Voye** menm jan an.
 
-### Sharing and importing channels
+### Pataje ak enpòte kanal yo
 
-On the **Channels** screen, tap **Share Channels** to show a QR code and a link for the channels on your node. On Android, sharing the link attaches the QR code as an image too. On desktop, **Save QR code** saves the code as a PNG, as it does in a browser that can't share text. Choose what the code does on the other person's node before you hand it out:
+Sou ekran **Kanal yo**, tape **Pataje kanal yo** pou montre yon kòd QR ak yon lyen pou kanal yo sou nœud ou a. Sou Android, pataje lyen an mete kòd QR la kòm imaj tou. Sou òdinatè, **Sove kòd QR** sove kòd la kòm PNG, jan li fè nan yon navigatè ki pa kapab pataje tèks. Chwazi sa kòd la fè sou nœud lòt moun nan anvan ou bay li:
 
-- **Replace** overwrites every channel on their node with yours and applies your LoRa settings.
-- **Add** keeps their channels and LoRa settings and appends yours.
+- **Ranplase** ekri sou tout kanal ki sou nœud yo ak pa ou, epi aplike paramèt LoRa ou yo.
+- **Ajoute** kenbe kanal yo ak paramèt LoRa yo, epi mete pa ou yo nan fen.
 
-On an Android phone with Bluetooth, **Print label** in that dialog prints the code as a channel label on a Niimbot D110 or B1 label printer, the same way a [contact prints as a name tag](nodes#printing-a-name-tag). The label names the first channel, its region and preset, and says whether scanning it adds channels or replaces them. A set of channels whose QR code would be too dense to scan from the label is not printed; share fewer channels to print one.
+Sou yon telefòn Android ki gen Bluetooth, **Enprime etikèt** nan dyalòg sa a enprime kòd la kòm yon etikèt kanal sou yon enprimant etikèt Niimbot D110 oswa B1, menm jan ak [yon kontak ki enprime kòm badj non](nodes#printing-a-name-tag). Etikèt la non premye kanal la, rejyon ak preset li, epi li di si eskanaj li ajoute kanal yo oswa ranplase yo. Yon seri kanal ki gen yon kòd QR twò dans pou eskane sou etikèt la pa enprime; pataje mwens kanal pou enprime youn.
 
-To take in someone else's channels, use the import button on the same screen: **Scan Shared Channels QR Code**, **Input Shared Channels URL**, or, on a phone with NFC, **Scan Shared Channels NFC**. The **Import channels** dialog lists the incoming channels. A code made with **Replace** opens with **Replace** selected, a code made with **Add** offers only **Add**, and the **Replace** and **Add** control only picks the mode: nothing changes on your node until you tap **Replace channels** or **Add channels**. A channel that forwards messages to or from MQTT, or shares your location, says so on its row.
+Pou resevwa kanal lòt moun, sèvi ak bouton enpòte ki sou menm ekran an: **Eskane kòd QR kanal pataje yo**, **Antre URL kanal pataje a**, oswa, sou yon telefòn ki gen NFC, **Eskane kanal pataje NFC**. Dyalòg **Enpòte kanal yo** fè lis kanal ki ap vini yo. Yon kòd ki fèt ak **Ranplase** louvri ak **Ranplase** chwazi, yon kòd ki fèt ak **Ajoute** pwopoze sèlman **Ajoute**, e kontwòl **Ranplase** ak **Ajoute** chwazi sèlman mòd la: pa gen anyen ki chanje sou nœud ou jiskaske ou tape **Ranplase kanal yo** oswa **Ajoute kanal yo**. Yon kanal ki voye mesaj nan oswa soti nan MQTT, oswa ki pataje pozisyon ou, di sa sou liy li.
 
-- **Replace** removes the channels on your node, then lists every LoRa setting that will change. Changes to sending and receiving, such as turning transmit off, come first in their own group.
-- **Add** keeps your node's channels and LoRa settings, lets you select the incoming channels you want, and shows how many channel slots are in use. If the selection doesn't fit, a line says how many new channels to uncheck. Only when your node is full can you uncheck a channel already on it to make room, and a red line then says how many of your channels will be removed. An incoming channel with the same name as one of yours but a different key is marked on its row.
+- **Ranplase** retire kanal yo sou nœud ou a, epi apre sa fè lis chak paramèt LoRa ki pral chanje. Chanjman sou voye ak resevwa, tankou etenn transmisyon, vin premye nan pwòp gwoup yo.
+- **Ajoute** kenbe kanal yo ak paramèt LoRa nœud ou a, pèmèt ou chwazi kanal ki ap vini yo ke ou vle, epi montre konbyen plas kanal ki okipe. Si seleksyon an pa antre, yon liy di konbyen nouvo kanal pou dekoche. Se sèlman lè nœud ou a plen ou ka dekoche yon kanal deja sou li pou fè plas, epi yon liy wouj Lè sa a di konbyen nan kanal ou yo ki pral retire. Yon kanal ki ap vini ak menm non ak youn nan pa ou men yon lòt kle make sou liy li.
 
-The title and the **Cancel** and confirm buttons stay in view while the list scrolls. If the import fails, for example because the node disconnected, a message says so with a **Retry** button. Until the app has read your node's channels, the dialog says so and neither confirm button can be tapped.
+Tit la, ak bouton **Anile** ak bouton konfimasyon yo rete vizib pandan lis la defile. Si enpòtasyon an echwe, pou egzanp paske nœud la dekonekte, yon mesaj di sa ak yon bouton **Eseye ankò**. Jiskaske aplikasyon an li kanal nœud ou yo, dyalòg la di sa e pa gen ni youn ni lòt bouton konfimasyon ki ka tape.
 
-A channel link shared into MT_SW from another app, on its own, opens the same **Import channels** dialog. Any other shared text opens as a message to send.
+Yon lyen kanal pataje nan MT_SW soti nan yon lòt aplikasyon, pou kont li, louvri menm dyalòg **Enpòte kanal yo**. Nenpòt lòt tèks pataje louvri kòm yon mesaj pou voye.
 
-### Archived Channels
+### Kanal achive
 
-A conversation belongs to the channel it was held on, not to the slot that channel occupied. When a channel leaves your node — you scan a different channel QR, replace a channel's key, or switch the modem preset — its conversation is **archived** rather than deleted or merged into whatever takes the slot.
+Yon konvèsasyon fè pati kanal kote li te fèt, pa slot kanal sa a te okipe. Lè yon kanal kite nœud ou a — ou eskane yon lòt kòd QR kanal, ou ranplase kle yon kanal, oswa ou chanje preset modem lan — konvèsasyon li **achive** olye de efase oswa fizyone nan nenpòt sa ki pran slot la.
 
-An archived conversation:
+Yon konvèsasyon achive:
 
-- stays in the **Channels** list under the name the channel had, below the channels on your node, marked with a history icon;
-- keeps its full message history, searchable as usual;
-- is read-only — you cannot send, reply, or react, because the channel is no longer on the node to send on, and it is not offered as a share target;
-- comes back automatically if you re-add that exact channel, taking its messages back to the live slot.
+- rete nan lis **Kanal yo** ak non kanal la te genyen, anba kanal ki sou nœud ou yo, make ak yon ikòn istwa;
+- kenbe tout istwa mesaj li, ka chèche tankou dabitid;
+- li sèlman — ou pa ka voye, repon, oswa reyaji, paske kanal la pa sou nœud la ankò pou voye sou li, e li pa ofri kòm sib pataj;
+- retounen otomatikman si ou ajoute ankò egzakteman kanal sa a, epi li mennen mesaj li yo tounen nan slot aktif la.
 
-Changing the modem preset archives the channel too: the preset is part of a default channel's identity, so **LongFast** and **MediumFast** are different channels even though neither the name nor the key changed. Changing only the region does not archive anything.
+Chanje preset modem lan achive kanal la tou: preset la fè pati idantite yon kanal default, kidonk **LongFast** ak **MediumFast** se de kanal diferan menm lè ni non ni kle pa chanje. Chanje rejyon sèlman pa achive anyen.
 
-To remove an archived conversation for good, swipe it left in the conversation list, or touch & hold it and delete it from the action bar.
+Pou efase yon konvèsasyon achive pou toujou, glise l sou gòch nan lis konvèsasyon yo, oswa kenbe dwèt sou li epi efase l nan ba aksyon an.
 
-## Direct Messages
+## Mesaj dirèk
 
-Direct messages (DMs) go to one specific node. When both nodes hold each other's public keys, your node encrypts the message to the other node's public key, so no one else on the mesh can read it — not even nodes that share your channel. A licensed (Ham) node never encrypts: its direct messages go out unencrypted, readable by anyone in range, and only a licensed node accepts them.
+Mesaj dirèk (DM) ale bay yon nœud espesifik. Lè de nœud yo gen kle piblik lòt la, nœud ou a chifre mesaj la ak kle piblik nœud lòt la, kidonk pa gen okenn lòt moun sou mesh la ki ka li l — menm pa nœud ki pataje kanal ou a. Yon nœud lisansye (Ham) pa janm chifre: mesaj dirèk li yo ale san chifreman, lisib pa tout moun ki nan pòtè, e se sèlman yon nœud lisansye ki aksepte yo.
 
-Unless your node is licensed, it must already hold the other node's public key before it can send a DM. Keys travel inside node info, which nodes broadcast periodically, so the key usually arrives on its own once you have heard from that node. Until it does, a node that has its own key pair — the default — refuses the send rather than falling back to channel encryption, and the message shows **Recipient key unavailable**.
+Sof si nœud ou a lisansye, li dwe deja gen kle piblik nœud lòt la anvan li kapab voye yon DM. Kle yo vwayaje andedan enfòmasyon nœud, ke nœud yo difize peryodikman, kidonk kle a anjeneral rive pou kont li yon fwa ou fin tande nœud sa a. Jiskaske sa rive, yon nœud ki gen pwòp pè kle li — default la — refize voye a olye de tonbe sou chifreman kanal, e mesaj la montre **Kle resevè a pa disponib**.
 
-A public-key conversation carries an encryption icon in its top bar. A green closed lock means the direct message is protected by public-key encryption; a red crossed-out key means the node's public key changed and no longer matches the one your node stored. Tap the icon for the details. This icon describes the conversation's encryption, so it keeps the locks at every firmware version rather than showing the signed or verified badges from the node list. A reply that arrives encrypted with a channel key instead of public-key encryption stays in the same conversation and carries a yellow open lock beside its signal details; anyone with that channel key can read it. Long-press the message for the details.
+Yon konvèsasyon ak kle piblik gen yon ikòn chifreman nan baryè anwo a. Yon kadna vèt fèmen vle di mesaj dirèk la pwoteje ak chifreman kle piblik; yon kle wouj bare vle di kle piblik nœud la chanje e li pa koresponn ankò ak sa nœud ou a te sere a. Tape ikòn nan pou detay yo. Ikòn sa dekri chifreman konvèsasyon an, kidonk li kenbe kadna yo nan chak vèsyon firmware olye de montre badj siyen oswa verifye ki nan lis nœud yo. Yon repons ki rive chifre ak yon kle kanal olye de chifreman kle piblik rete nan menm konvèsasyon an epi li gen yon kadna jòn ouvè bò detay siyal li yo; nenpòt moun ki gen kle kanal sa a ka li l. Peze long sou mesaj la pou wè detay yo.
 
-### Sending a Direct Message
+### Voye yon mesaj dirèk
 
-1. Open the **Messages** tab and select a conversation, or touch & hold a node in the node list and choose **Message**.
-2. Type your message and tap **Send**.
+1. Louvri onglet **Mesaj** epi chwazi yon konvèsasyon, oswa kenbe dwèt sou yon nœud nan lis nœud yo epi chwazi **Mesaj**.
+2. Tape mesaj ou a epi tape **Voye**.
 
-On a hardware keyboard, Enter sends the message and Shift+Enter starts a new line. The on-screen keyboard's Enter key always starts a new line.
+Sou klavye materyèl, Enter voye mesaj la epi Shift+Enter kòmanse yon nouvo liy. Bouton Enter klavye ekran an toujou kòmanse yon nouvo liy.
 
-### Managing the Conversation List
+### Jere lis konvèsasyon yo
 
-The **Messages** tab lists your conversations. Each row shows what you need at a glance, and you
-can act on it directly:
+Onglet **Mesaj** fè lis konvèsasyon ou yo. Chak liy montre sa ou bezwen yon sèl kou dèy, epi ou ka aji sou li dirèkteman:
 
-- **Unsent drafts survive.** Type into a conversation and leave without sending, and the text is
-  still there when you come back. The row shows it as `Draft: …` in place of the last message —
-  an unsent draft is the thing the row is waiting on _you_ for.
-- **Unread badge.** A count sits on the row until you open the conversation.
-- **Swipe right to mute** (swipe again to unmute) and **swipe left to delete**. A swipe mutes
-  until you unmute. Deleting asks first; muting shows a snackbar with **Undo**. These mutes are
-  the phone's own; a channel muted on the radio stays muted until you turn off **Mute on radio** in
-  the [channel editor](#adding-a-channel).
-- **Touch & hold to select** one or more conversations, then use the action bar to **Pin**,
-  **Mark unread**, mute or delete them together. The action bar's mute opens **Mute notifications**,
-  where you choose **8 hours**, **1 week**, or **Always**, or **Unmute**. When every selected conversation is already
-  pinned, **Pin** becomes **Unpin**. Pinned conversations carry a pin marker and rise to the top
-  of **their own section**.
-- **The list is split into Channels and Direct Messages**, each with a collapsible header and each
-  sorted independently — so a pinned direct message rises within its own section, not above the
-  Channels one.
+- **Brouillon ki pa voye yo rete.** Tape nan yon konvèsasyon epi kite san voye, tèks la toujou la lè ou tounen. Liy lan montre l kòm `Brouillon: …` olye de dènye mesaj la — yon brouillon ki pa voye se bagay liy lan ap tann *ou* pou li.
+- **Badj ki pa li.** Yon kont parèt sou liy lan jiskaske ou louvri konvèsasyon an.
+- **Glise adwat pou silansye** (glise ankò pou anile silans) ak **glise agoch pou efase**. Yon glisman silansye jiskaske ou anile l. Efasman mande premye; silans montre yon snackbar ak **Anile**. Silans sa yo se pa telefòn lan pwòp; yon kanal silansye sou aparèy la rete silansye jiskaske ou etenn **Silansye sou aparèy la** nan [editè kanal la](#ajoute-yon-kanal).
+- **Kenbe dwèt sou pou chwazi** youn oswa plizyè konvèsasyon, epi itilize ba aksyon an pou **Kole anlè**, **Make kòm pa li**, silansye oswa efase yo ansanm. Silans ba aksyon an louvri **Silansye notifikasyon yo**, kote ou chwazi **8 èdtan**, **1 semèn**, oswa **Toujou**, oswa **Retire silans**. Lè chak konvèsasyon chwazi deja kole anlè, **Kole anlè** vin **Retire anlè**. Konvèsasyon kole anlè yo gen yon mak pwen e yo monte o pi wo nan **pwòp seksyon yo**.
+- **Ikòn (i) anlè lis la** louvri yon gid kout: sa tap, kenbe dwèt ak glise fè, kijan pou silansye, ak sa etikèt livrezon yo vle di.
+- **Longè silans yo se menm bagay pou tout kote:** 1 èdtan, 24 èdtan, 2 jou, 1 semèn, 2 semèn, 1 mwa oswa toujou (chat prive, kanal ak yon aparèy sou yon kanal). Silans 8 èdtan ki pi ansyen yo kontinye mache jiskaske yo fini. Mesaj silansye yo toujou sove; se sèlman notifikasyon ak son ki etenn.
+- **Lis la divize an Kanal yo ak Mesaj dirèk**, chak ak yon tèt ki ka pliye ak chak sotre endepandan — kidonk yon mesaj dirèk kole anlè monte nan pwòp seksyon l, pa anlè seksyon Kanal yo.
 
-### Conversation Bubbles
+### Bul konvèsasyon
 
-On Android 11 and later, a message notification can be opened as a floating **bubble** that
-stays on top of whatever else you are doing. Tap the bubble icon on the notification to promote
-a conversation; Android remembers the choice per conversation, and the system Bubbles settings
-control whether they are offered at all.
+Sou Android 11 ak pi resan, yon notifikasyon mesaj ka louvri kòm yon **bul** flotan ki rete sou tèt tout lòt bagay ou ap fè. Tape ikòn bul la sou notifikasyon an pou promouvwa yon konvèsasyon; Android sonje chwa a pou chak konvèsasyon, e paramèt Bul sistèm yo kontwole si yo ofri yo ditou.
 
-### Message States
+### Eta mesaj yo
 
-A status label appears under **your own** outgoing messages only (incoming messages from others show no status label):
+Yon etikèt estati parèt sou mesaj **pa ou** ki ap sòti sèlman (mesaj ki rive de lòt moun pa montre etikèt estati):
 
-| State                                                      | Meaning                                                                                                                                                                                                                                  |
-| ---------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Sending... | Queued or already handed to your node, not yet resolved either way. Both stages share this text, but the icon and color change as it progresses — a yellow upload cloud while queued, a blue arrow once your node has it |
-| Delivered to recipient                                     | An acknowledgment came back for a direct message                                                                                                                                                                                         |
-| Delivered to recipient · proven                            | The strongest confirmation. The acknowledgment carried a proof that only the recipient could have produced. Needs firmware 2.8.1 or newer                                |
-| Delivery proof failed                                      | Something acknowledged the message without the key only the recipient holds, so the acknowledgment doesn't show that the recipient received it                                                                                           |
-| Delivered to mesh                                          | For a channel broadcast, the message reached the mesh (broadcasts have no per-recipient ack)                                                                                                                          |
-| Relayed, not confirmed by recipient                        | For a direct message, shown in a warning color — the message was relayed but no acknowledgment has come back yet                                                                                                                         |
-| Routing via SF++ chain…                                    | Being routed/buffered by the Store & Forward Plus Plus chain                                                                                                                                                         |
-| Confirmed on SF++ chain                                    | Confirmed delivered via the SF++ chain                                                                                                                                                                                                   |
-| Erè                                                        | Delivery failed — tap the status for the specific reason (see [Delivery Errors](#delivery-errors))                                                                                                                    |
+| Eta | Sa li vle di |
+|-------|---------|
+| Ap voye... | Mete nan fil oswa deja bay nœud ou a, pa rezoud nan ni yon fason ni lòt. De etap yo pataje tèks sa a, men ikòn lan ak koulè a chanje pandan l ap avanse — yon nyaj telechajman jòn pandan li nan fil, yon flèch ble yon fwa nœud ou a resevwa li |
+| Livre bay moun ki resevwa a | Yon konfimasyon retounen pou yon mesaj dirèk |
+| Livre bay moun ki resevwa a · pwouve | Konfimasyon ki pi fò a. Konfimasyon an te pote yon prèv ke sèl moun ki resevwa a te kapab pwodui. Bezwen firmware 2.8.1 oswa pi resan |
+| Prèv livrezon echwe | Yon bagay konfime mesaj la san kle ke sèl moun ki resevwa a genyen, kidonk konfimasyon an pa montre ke moun ki resevwa a te resevwa l |
+| Livre bay mesh la | Pou yon difizyon sou kanal, mesaj la rive nan mesh la (difizyon yo pa gen konfimasyon pou chak moun) |
+| Relaye, pa konfime pa moun ki resevwa a | Pou yon mesaj dirèk, montre nan koulè avètisman — mesaj la te relaye men yo pa retounen okenn konfimasyon ankò |
+| Wout pa SF++ chèn… | Y ap wout/bufere pa chèn Store & Forward Plus Plus la |
+| Konfime sou chèn SF++ | Konfime livre pa chèn SF++ la |
+| Erè | Livrezon echwe — tape estati a pou rezon espesifik la (gade [Erè livrezon](#erè-livrezon)) |
 
-Tap the status under any message you sent to open its delivery details. For a failed message, or a direct message marked **Relayed, not confirmed by recipient**, choose **Resend** to send it again. The message keeps its place in the conversation and its status starts over. **Resend** isn't offered for **Channel/key mismatch** or **Message is too large to send**, which a second attempt can't fix, or in an archived conversation.
+Tape estati anba nenpòt mesaj ou te voye pou louvri detay livrezon li. Pou yon mesaj ki echwe, oswa yon mesaj dirèk make **Relaye, pa konfime pa moun ki resevwa a**, chwazi **Voye ankò** pou voye l ankò. Mesaj la kenbe plas li nan konvèsasyon an epi estati li rekòmanse. **Voye ankò** pa ofri pou **Pa konkòdans kanal/kle** oswa **Mesaj twò gwo pou voye**, ke yon dezyèm tantativ pa ka korije, oswa nan yon konvèsasyon achive.
 
-The same dialog names the relaying node: for a channel message the node that relayed it, and for a direct message the node that relayed the acknowledgment back, such as **Ack relayed by Ridge (0x5A)**. A packet carries only the last byte of the relay's node ID, so the name is the app's best match among the nodes it knows and can be wrong. No line appears when no relay was recorded, when the acknowledgment came straight back from the recipient, or when your node got it over MQTT. An acknowledgment that crossed an MQTT bridge and then reached your node over LoRa names its last LoRa relay, if your node runs firmware 2.7.5 or later.
+Dyalòg la menm nonmen nœud ki relaye a: pou yon mesaj kanal, nœud ki relaye li, ak pou yon mesaj dirèk, nœud ki relaye konfimasyon an tounen, tankou **Konfimasyon relaye pa Ridge (0x5A)**. Yon pakè pote sèlman dènye oktè ID nœud relè a, kidonk non an se pi bon konkòdans aplikasyon an nan nœud ki konnen li yo e li ka make erè. Pa gen liy ki parèt lè pa gen relè ki te anrejistre, lè konfimasyon an te vini dirèk soti nan moun ki resevwa a, oswa lè nœud ou a te resevwa l pa MQTT. Yon konfimasyon ki te travèse yon pon MQTT epi ki apre sa rive nan nœud ou a pa LoRa nonmen dènye relè LoRa li, si nœud ou a mache ak firmware 2.7.5 oswa pi resan.
 
-### Delivery Errors
+### Erè livrezon
 
-When a message fails to deliver, the error indicator shows what went wrong:
+Lè yon mesaj pa livre, endikatè erè a montre ki pwoblèm ki te rive:
 
-| Erè                              | Meaning                                                                                                                                                                                                                                                                                                                                   | What to Do                                                                                                                            |
-| -------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| Pa gen wout                      | No path exists to the destination node                                                                                                                                                                                                                                                                                                    | The recipient may be offline or out of mesh range. Try later or move closer.                          |
-| No radio interface               | No radio interface available to send                                                                                                                                                                                                                                                                                                      | Check that your node is connected and available.                                                                      |
-| Failed to deliver to mesh        | Retries exhausted. The same label covers three underlying causes — a relay refusing (NAK), a plain timeout, and running out of retransmits. A message a relay already acknowledged keeps **Delivered to mesh** or **Relayed, not confirmed by recipient** when its retransmits run out | Move closer, improve signal, or wait for conditions to improve. Tap the error for the specific cause. |
-| Rate limited                     | The mesh is throttling you for sending too fast                                                                                                                                                                                                                                                                                           | Wait before sending again.                                                                                            |
-| Not authorized                   | The destination refused the request                                                                                                                                                                                                                                                                                                       | Check you have the right channel and keys for that node.                                                              |
-| Recipient needs your key         | Direct-message encryption could not complete because the other node does not have your public key yet                                                                                                                                                                                                                                     | Exchange node info — the key travels with it. Common on a first DM to a new contact.                  |
-| Recipient key unavailable        | You do not have the recipient's public key                                                                                                                                                                                                                                                                                                | Wait for their node info to arrive, or ask them to broadcast it.                                                      |
-| Could not send encrypted message | Encryption failed for this direct message                                                                                                                                                                                                                                                                                                 | Verify both nodes have exchanged keys and are on compatible firmware.                                                 |
-| Admin session expired            | A remote-admin session timed out                                                                                                                                                                                                                                                                                                          | Reopen the remote node's settings to start a new session.                                                             |
-| Admin key not authorized         | The target node does not accept your admin key                                                                                                                                                                                                                                                                                            | Verify the admin key matches on both nodes.                                                                           |
-| Channel/key mismatch             | Destination channel/key does not match                                                                                                                                                                                                                                                                                                    | Verify both nodes share the same channel and PSK.                                                                     |
-| Message is too large to send     | Message exceeds maximum payload size                                                                                                                                                                                                                                                                                                      | Shorten the message and try again.                                                                                    |
-| No app response                  | App or plugin did not respond to the request                                                                                                                                                                                                                                                                                              | Retry or check the destination app or module state.                                                                   |
-| Duty cycle limit                 | Regional airtime limit reached                                                                                                                                                                                                                                                                                                            | Wait for the duty cycle window to reset.                                                                              |
-| Invalid request                  | Malformed or invalid request                                                                                                                                                                                                                                                                                                              | Retry after updating or restarting the app if this persists.                                                          |
+| Erè | Sa li vle di | Sa pou fè |
+|-------|---------|------------|
+| Pa gen wout | Pa gen chemen ki ale nan nœud destinasyon an | Moun ki resevwa a ka deyò liy oswa deyò pòtè mesh la. Eseye pita oswa pwoche pi pre. |
+| Pa gen entèfas radyo | Pa gen entèfas aparèy disponib pou voye | Verifye si nœud ou a konekte epi disponib. |
+| Echèk livrezon sou mesh la | Tantativ yo fini. Menm etikèt la kouvri twa kòz anba-a — yon relè ki refize (NAK), yon depas tan senp, ak fini retransmisyon yo. Yon mesaj yon relè deja konfime kenbe **Livre bay mesh la** oswa **Relaye, pa konfime pa moun ki resevwa a** lè retransmisyon li yo fini | Pwoche pi pre, amelyore siyal la, oswa tann kondisyon yo amelyore. Tape erè a pou kòz espesifik la. |
+| Limite pousantaj | Mesh la ralanti ou paske ou voye twò vit | Tann anvan ou voye ankò. |
+| Pa otorize | Destinasyon an refize demann lan | Verifye si ou gen bon kanal ak kle pou nœud sa a. |
+| Moun ki resevwa a bezwen kle ou | Chifreman mesaj dirèk la pa t ka fini paske nœud lòt la poko gen kle piblik ou a | Echanj enfòmasyon nœud — kle a vwayaje avèk li. Komen sou premye DM bay yon nouvo kontak. |
+| Kle moun ki resevwa a pa disponib | Ou pa gen kle piblik moun ki resevwa a | Tann pou enfòmasyon nœud yo rive, oswa mande yo difize l. |
+| Pa t kapab voye mesaj chifre | Chifreman an echwe pou mesaj dirèk sa a | Verifye si tou de nœud yo echanje kle yo epi yo sou firmware konpatib. |
+| Sesyon admin ekspire | Yon sesyon administrasyon alwen depase tan | Louvri ankò paramèt nœud alwen an pou kòmanse yon nouvo sesyon. |
+| Kle admin pa otorize | Nœud sib la pa aksepte kle admin ou a | Verifye si kle admin lan konkòde sou tou de nœud yo. |
+| Pa konkòdans kanal/kle | Kanal/kle destinasyon an pa konkòde | Verifye si tou de nœud yo pataje menm kanal ak menm PSK. |
+| Mesaj twò gwo pou voye | Mesaj depase gwosè chaj maksimòm nan | Kout mesaj la epi eseye ankò. |
+| Pa gen repons aplikasyon | Aplikasyon oswa plugin la pa reponn a demann lan | Eseye ankò oswa tcheke estati aplikasyon oswa modil destinasyon an. |
+| Limit sik devwa | Limit tan lè rejyonal la rive | Tann jiskaske fenèt sik devwa a reyinisyalize. |
+| Demann ki pa valab | Demann mal fòme oswa ki pa valab | Eseye ankò apre yo fin mete ajou oswa redemare aplikasyon an si pwoblèm nan kontinye. |
 
-> 💡 **Tip:** Most delivery errors resolve themselves. If a node is intermittently reachable, the mesh will retry. For persistent **No route** errors, check that intermediate Router nodes are online.
+> 💡 **Konsèy:** Pifò erè livrezon rezoud tèt yo. Si yon nœud pa toujou ka rive, mesh la ap eseye ankò. Pou erè **Pa gen wout** ki kontinye, verifye si nœud Router entèmedyè yo an liy.
 
-## Message Features
+## Fonksyon mesaj yo
 
-### Quick Chat
+### Chat rapid
 
-Pre-configured messages for rapid communication, useful when typing is impractical (gloves, small screen, urgent):
+Mesaj ki preconfigire pou kominikasyon rapid, itil lè tape a pa pratik (gan, ekran piti, ijan):
 
-- The quick chat row is hidden until you turn it on. Open a conversation, tap the overflow menu in the top bar, then tap **Show quick chat menu**. **Hide quick chat menu** puts the row away again.
-- The row carries one built-in entry, the 🔔 alert bell. It appends an alert message that includes a bell character, which clients that support it flag as an alert. Every other button on the row is one you created.
-- Add, edit, reorder, and delete your own entries from the same overflow menu — tap **Quick chat options**.
+- Liy chat rapid la kache jiskaske ou limen l. Louvri yon konvèsasyon, tape meni plis nan baryè anwo a, epi tape **Montre meni chat rapid**. **Kache meni chat rapid** mete liy lan tounen.
+- Liy lan gen yon sèl antre entegre, kloch alèt 🔔. Li ajoute yon mesaj alèt ki gen yon karaktè kloch, ke kliyan ki sipòte l make kòm alèt. Chak lòt bouton sou liy lan se yon sèl ou kreye.
+- Ajoute, modifye, reòdone, ak efase pwòp antre ou yo nan menm meni plis la — tape **Opsyon chat rapid**.
 
-![Quick chat option](../../assets/screenshots/messages_quick_chat.png)
+![Opsyon chat rapid](../../assets/screenshots/messages_quick_chat.png)
 
-Each quick chat entry has a **Name** — the button label, capped at five characters, forced to uppercase, and filled in for you from the message text — and the **Message** it carries. A switch decides what tapping the button does. A new entry starts on **Instantly send**, so a tap sends the message straight away; turn the switch off and the label changes to **Append to message**, which puts the text in the input field for you to edit first.
+Chak antre chat rapid gen yon **Non** — etikèt bouton an, limite a senk karaktè, fòse an majiskil, e ranpli pou ou nan tèks mesaj la — ak **Mesaj** li pote a. Yon swich deside kisa tape bouton an fè. Yon nouvo antre kòmanse sou **Voye touswit**, kidonk yon tap voye mesaj la dirèkteman; etenn swich la epi etikèt la chanje a **Ajoute nan mesaj**, ki mete tèks la nan chan antre a pou ou modifye avan.
 
-![New quick chat dialog with name, message, and instantly-send toggle](../../assets/screenshots/messages_edit_quick_chat.png)
+![Nouvo dyalòg chat rapid ak non, mesaj, ak baskil voye touswit](../../assets/screenshots/messages_edit_quick_chat.png)
 
-### Searching Messages
+### Chèche mesaj yo
 
-Search covers the full history of any conversation, from the chat screen:
+Rechèch la kouvri tout istwa yon konvèsasyon, depi ekran chat la:
 
-1. Open a conversation (a channel or a direct message).
-2. Tap the **search icon** in the top bar.
-3. Type into the **Search messages…** field. The search runs as you type, across all stored messages in that conversation.
-4. Use the **N / M** result counter and the **previous / next arrows** to jump between matches, which are highlighted in the conversation.
+1. Louvri yon konvèsasyon (yon kanal oswa yon mesaj dirèk).
+2. Tape **ikòn rechèch** nan baryè anwo a.
+3. Tape nan chan **Chèche mesaj…**. Rechèch la kouri pandan ou ap tape, sou tout mesaj ki sove nan konvèsasyon an.
+4. Sèvi ak kontè rezilta **N / M** ak **flèch anvan / apre** yo pou ale nan chak matche, ki klere nan konvèsasyon an.
 
-![Message search bar with result counter and previous/next arrows](../../assets/screenshots/messages_search_bar.png)
+![Bar rechèch mesaj ak kontè rezilta ak flèch anvan/apre](../../assets/screenshots/messages_search_bar.png)
 
-Search stays within the conversation you opened it from and doesn't reach other channels or contacts. It matches the messages stored on your phone, so it works offline.
+Rechèch la rete andedan konvèsasyon ou te louvri li a epi li pa ale nan lòt kanal oswa kontak yo. Li matche mesaj ki sove sou telefòn ou, kidonk li mache san entènèt.
 
-### Message filter
+### Filtre mesaj
 
-The conversation's overflow menu also reaches the message filter, which hides messages containing words you list. **Message Filter** opens its settings, **Show N filtered** reveals what it hid in this conversation, and **Disable filter here** turns it off for this conversation alone. See [Settings — Modules & Admin](settings-module-admin) for the word list.
+Meni plis konvèsasyon an rive tou nan filtre mesaj la, ki kache mesaj ki gen mo ou fè lis yo. **Filtre mesaj** louvri paramèt li yo, **Montre N ki filtre** montre sa li te kache nan konvèsasyon sa a, epi **Dezaktive filtre la isit la** etenn li pou konvèsasyon sa a sèlman. Gade [Paramèt — Modil ak Administrasyon](settings-module-admin) pou lis mo yo.
 
-### Message Bubbles
+### Bul mesaj yo
 
-Messages appear as chat bubbles — sent messages on the right, received messages on the left. Each bubble shows the sender, timestamp, and delivery status. Messages with replies include a quoted preview of the original message above the response.
+Mesaj parèt kòm bul chat — mesaj ki voye adwat, mesaj ki resevwa agoch. Chak bul montre moun ki voye a, lè a, ak estati livrezon an. Mesaj ki gen repons gen yon apèsi site nan mesaj orijinal la anlè repons lan.
 
-### Text Formatting
+### Fòmatage tèks
 
-Messages support lightweight inline **Markdown**. Received messages render the styling with the syntax characters removed:
+Mesaj yo sipòte **Markdown** lejè andedan liy. Mesaj ki resevwa montre style a ak karaktè sentaks yo retire:
 
-| Type          | Syntax                         | Renders as           |
-| ------------- | ------------------------------ | -------------------- |
-| Bold          | `**bold**`                     | **bold**             |
-| Italic        | `*italic*`                     | _italic_             |
-| Strikethrough | `~~strike~~`                   | ~~strike~~           |
-| Inline code   | `` `code` ``                   | monospace `code`     |
-| Link          | `[label](https://example.com)` | a tappable **label** |
+| Kalite | Sentaks | Parèt kòm |
+|------|--------|------------|
+| Gra | `**bold**` | **gra** |
+| Italik | `*italic*` | *italik* |
+| Bare | `~~strike~~` | ~~bare~~ |
+| Kòd ann liy | `` `code` `` | `kòd` nan monospas |
+| Lyen | `[label](https://example.com)` | yon **etikèt** ki ka tape |
 
-When composing, focus the message field and type at least three characters to reveal a **formatting toolbar** below the input. Select text and tap a style to wrap it (tap again to remove it); with no selection, a style inserts an empty pair with the cursor between the markers. The link button opens a dialog to enter a URL. As you type, the field shows the styled text, but the message you send still contains the Markdown characters.
+Lè w ap ekri, mete kurseur sou chan mesaj la epi tape omwen twa karaktè pou fè yon **barye fòmatage** parèt anba antre a. Chwazi tèks la epi tape yon style pou mete l anba-a (tape ankò pou retire l); san seleksyon, yon style mete yon pè vid ak kurseur a ant makè yo. Bouton lyen an louvri yon dyalòg pou antre yon URL. Pandan w ap tape, chan an montre tèks ak style, men mesaj ou voye a toujou gen karaktè Markdown yo.
 
-Formatting is carried as literal characters on the mesh, the same bytes the Apple client sends. Clients that don't support Markdown (older apps, plain firmware clients) show the raw `**`/`~~` characters. URLs, email addresses, and phone numbers are auto-linked whether or not you use Markdown.
+Fòmatage a vwayaje kòm karaktè literal sou mesh la, menm oktè ke kliyan Apple voye a. Kliyan ki pa sipòte Markdown (aplikasyon ansyen yo, kliyan firmware senp) montre karaktè brit `**`/`~~` yo. URL, adrès imèl, ak nimewo telefòn yo lye otomatikman, ou itilize Markdown oswa non.
 
-### Mentions
+### Mansyon
 
-Type `@` while composing to mention a node — a picker suggests matching contacts as you type. In a received message, a mention appears as a highlighted chip showing the node's name; tap it to jump straight to that node's detail page.
+Tape `@` pandan w ap ekri pou mansyone yon nœud — yon chwazè pwopoze kontak ki matche pandan ou tape. Nan yon mesaj ki resevwa, yon mansyon parèt kòm yon chip ki klere ki montre non nœud la; tape li pou ale dirèkteman nan paj detay nœud sa a.
 
-### Reactions
+### Reyaksyon
 
-React to messages with emoji:
+Reyaji ak mesaj yo ak emoji:
+- **Kenbe dwèt sou** yon mesaj — oswa double tap li — pou leve yon ba reyaksyon rapid anlè bul la. Louvri ba a pa voye anyen.
+- Ba a di, soti agoch: **Plis aksyon mesaj** (twa pwen yo), **Plis reyaksyon** (ajoute), epi apre sa emoji ou itilize plis yo, plis itilize a dirèkteman akote bouton ajoute a.
+- Tape yon emoji nan ba a pou voye l; tape **Plis reyaksyon** pou louvri chwazè konplè a, oswa nenpòt kote andeyò
+  ba a pou fèmen l san voye anyen. Yon reyaksyon se yon vrai pakè mesh, kidonk li pati sèlman lè ou chwazi yon emoji.
+- Reyaksyon yo parèt anba bul mesaj la
+- Plizyè itilizatè ka reyaji ak menm mesaj la
+- Reyaji ak pwòp mesaj ou yo oswa ak mesaj lòt moun yo
+- Tape yon badj reyaksyon pou wè ki moun ki reyaji. Yon reyaksyon ki resevwa non nœud ki relaye li, e detay livrezon reyaksyon pa ou nonmen relè a menm jan ak yon mesaj voye.
 
-- **Touch & hold** a message — or double-tap it — to raise a quick reaction bar above the bubble. Opening the bar sends nothing.
-- Tap an emoji in the bar to send it; tap **More reactions** to open the full picker, or anywhere outside
-  the bar to dismiss it without sending. A reaction is a real mesh packet, so it only goes out
-  when you pick an emoji.
-- Reactions appear below the message bubble
-- Multiple users can react to the same message
-- React to your own messages or others' messages
-- Tap a reaction badge to see who reacted. A received reaction names the node that relayed it, and the delivery details of your own reaction name the relay the same way a sent message does
+![Badj reyaksyon emoji ki parèt anba yon mesaj](../../assets/screenshots/messages_reaction.png)
 
-![Emoji reaction badges displayed beneath a message](../../assets/screenshots/messages_reaction.png)
+Reyaksyon itilize mwens bann pasant mesh pase mesaj tèks konplè yo.
 
-Reactions use less mesh bandwidth than full text messages.
+### Repon
 
-### Replying
+**Glise yon mesaj adwat** pou reponn ba li — konpozè a louvri ak mesaj sa a site.
+Glise pase limit repons lan aktive aksyon an; lage anvan sa retounen ak pa gen anyen voye.
+Repons lan tou nan fèy aksyon yo, ki rive lè ou kenbe dwèt sou epi apre sa tape **Plis aksyon mesaj**.
 
-**Swipe a message to the right** to reply to it — the composer opens with that message quoted.
-Swiping past the reply threshold arms the action; releasing before it springs back with nothing sent.
-Reply is also in the actions sheet, reached by touching & holding and then tapping **More message actions**.
+### Separatè jou yo
 
-### Day Separators
+Mesaj yo gwoupe pa jou. Separatè ki anwo premye mesaj chak jou li di **Jodi a** oswa **Yè** pou de dènye jou yo, epi dat la menm pou pi ansyen yo.
 
-Messages are grouped by day. The separator above the first message of each day reads **Today**
-or **Yesterday** for the two most recent days, and the date itself for older ones.
+### Ale nan dènye a
 
-### Jump to Latest
+Lè ou defile tounen nan yon konvèsasyon, yon kontwòl ale nan dènye a parèt. Lè mesaj rive pandan ou ap monte, li non dènye moun ki voye a epi li ajoute yon kont lòt mesaj ki pa li yo. Kont sa a se mesaj, pa moun: senk mesaj ki pa li soti nan yon sèl moun parèt kòm non li **+4**.
 
-Scrolling back through a conversation raises a jump-to-latest control. When messages arrive
-while you are scrolled up, it names the most recent sender and adds a count of the other unread
-messages. That count is messages, not people — five unread from one person reads as their name
-**+4**.
+### Aksyon mesaj yo
 
-### Message Actions
+Kenbe dwèt sou oswa double tap yon mesaj pou louvri ba reyaksyon rapid la, epi tape **Plis aksyon mesaj** (ikòn twa pwen sou ba a) pou louvri fèy aksyon an. Ranje emoji a monte anlè fèy la — se la reyaksyon yo ye. Anba li, **Siyen · verifye** parèt sou yon mesaj ki gen siyati nœud ou a verifye kont kle moun ki voye a, e **Livrezon pwouve**, **Prèv livrezon echwe**, oswa **Prèv livrezon pa verifye** parèt lè konfimasyon mesaj ou a te pote yon prèv livrezon. Dat ak lè mesaj la ak estati livrezon li vin apre, e pou yon mesaj ki resevwa, nœud ki relaye li a, tankou **Relaye pa Ridge (0x5A)**. Pa gen relè ki parèt pou yon mesaj ki te tande dirèkteman soti nan moun ki voye a oswa ke nœud ou a te resevwa pa MQTT. Yon mesaj ki te travèse yon pon MQTT epi apre sa rive nan nœud ou pa LoRa montre dènye relè LoRa li, si nœud ou a mache ak firmware 2.7.5 oswa pi resan. Apre sa vini aksyon sa yo:
 
-Touch & hold or double-tap a message to open the quick reaction bar, then tap **More message actions**
-(the overflow icon on that bar) to open the actions sheet. The emoji row runs across the top of the
-sheet — that is where reactions live. Beneath it, **Signed · verified** appears on a message whose
-signature your node checked against the sender's key, and **Delivery proven**, **Delivery proof
-failed**, or **Delivery proof unchecked** appears when the acknowledgment for your message carried
-a delivery proof. The message's timestamp and delivery status follow, and for a received message
-the node that relayed it to you, such as **Relayed by Ridge (0x5A)**. No relay shows for a message
-heard directly from its sender or one your node got over MQTT. A message that crossed an MQTT bridge
-and then reached your node over LoRa shows its last LoRa relay, if your node runs firmware 2.7.5 or
-later. Then these actions:
+- **Repon** — site mesaj la nan repons ou
+- **Kopye** — kopye tèks mesaj la nan presepapye a
+- **Tradui** — tradui yon mesaj ki resevwa nan lang aparèy ou, epi chanje ant tèks orijinal la ak tèks tradui a (sèlman vèsyon Google Play; itilize tradiksyon sou aparèy la). Premye tradiksyon nan yon lang mande pou telechaje yon modèl lang yon sèl fwa epi li di ou gwosè li, apre sa li tradui yon fwa telechajman an fini. Si telechajman an echwe, oswa mesaj la deja nan lang ou, aplikasyon an di sa olye de tradui
+- **Chwazi** — kòmanse seleksyon plizyè, pou ou ka aji sou plizyè mesaj an menm tan
+- **Silansye mesaj ki soti nan aparèy sa a sou kanal sa a** — (sèlman kanal yo, pa sou pwòp mesaj ou yo) chwazi yon longè silans nan lis la. Mesaj yo toujou sove epi yo vizib; se sèlman notifikasyon ak son ki etenn, e sèlman sou kanal sa a. Yon ti ikòn ojanlè parèt akote non aparèy silansye a, epi menm antre meni an vin **Retire silans aparèy sa a sou kanal sa a**. Silans lan kenbe apre yon redemaraj aplikasyon an
+- **Efase** — retire mesaj la nan telefòn sa a. Li mache sou nenpòt mesaj nan konvèsasyon an, pa ou oswa pa lòt moun, e li pa retire l nan nœud oswa telefòn lòt moun
 
-- **Reply** — quote the message in your response
-- **Copy** — copy the message text to the clipboard
-- **Translate** — translate a received message into your device language, and toggle between the original and translated text (Google Play build only; uses on-device translation). The first translation into a language asks to download a one-time language model and tells you its size, then translates once the download finishes. If the download fails, or the message is already in your language, the app says so instead of translating
-- **Select** — start multi-select, so you can act on several messages at once
-- **Delete** — remove the message from this phone. It works on any message in the conversation, yours or not, and does not remove it from anyone else's node or phone
+### Priyorite mesaj
 
-### Message Priority
+Aplikasyon an voye chak mesaj ou ekri ak menm priyorite default la — pa gen okenn nivo ijans oswa alèt pou chwazi, e pa gen anyen nan aplikasyon an ki mete yon mesaj dirèk pi wo pase yon difizyon sou kanal. Nenpòt priyorite ant yo fèt nan firmware, pa isit la. (Aplikasyon an make kèk nan pwòp trafik entèn li yo, tankou pakè admin ak traceroute, kòm fyab oswa anviwònman, men sa pa yon bagay ou kontwole soti nan ekriti mesaj la.)
 
-The app sends every message you compose at the same, default priority — there is no
-emergency or alert tier to choose, and nothing in the app raises a direct message above a
-channel broadcast. Any prioritizing between them happens in firmware, not here. (The app
-does mark some of its own internal traffic, such as admin and traceroute packets, as
-reliable or background, but that is not something you control from the message composer.)
+### Limit mesaj yo
 
-### Message Limits
+- **Longè maksimòm:** 200 byte (apeprè 200 karaktè pou tèks ASCII)
+- Limit 200 byte a aplike nan konpozè andedan aplikasyon an — limit chaj mesh la pwòp li se 233 byte, kidonk mesaj ki soti nan lòt moun ki voye (pa egzanp App Functions) ka rive yon ti kras pi long
+- **Limit pousantaj:** Mesh la aplike ekite tan lè; gwo volim mesaj ka ralanti
+- **Livrezon:** Mesaj yo eseye ankò otomatikman si yo pa resevwa konfimasyon
 
-- **Maximum length:** 200 bytes (approximately 200 characters for ASCII text)
-- The 200-byte cap applies to the in-app composer — the mesh payload limit itself is 233 bytes, so messages from other senders (e.g., App Functions) may arrive slightly longer
-- **Rate limiting:** The mesh enforces airtime fairness; heavy message volume may be throttled
-- **Delivery:** Messages are retried automatically if no acknowledgment is received
+## Bon pratik
 
-## Best Practices
+- Sèvi ak kanal pou kowòdinasyon gwoup
+- Sèvi ak mesaj dirèk pou kominikasyon prive ant de moun
+- Kenbe mesaj yo kout — bann pasant mesh la limite
+- Konfigire chifreman pou kominikasyon sansib
 
-- Use channels for group coordination
-- Use direct messages for private person-to-person communication
-- Keep messages short — mesh bandwidth is limited
-- Configure encryption for sensitive communications
+## Tèm ki gen rapò
 
-## Related Topics
-
-- [Nodes](nodes) — tap a node to start a direct message
-- [Settings — Radio & User](settings-radio-user) — configure channel encryption and presets
-- [MQTT](mqtt) — bridge channel messages to the internet
-- [Channel configuration](https://meshtastic.org/docs/configuration/radio/channels) — detailed channel settings on meshtastic.org
+- [Nœud](nodes) — tape yon nœud pou kòmanse yon mesaj dirèk
+- [Paramèt — Aparèy ak Itilizatè](settings-radio-user) — konfigire chifreman kanal ak preset yo
+- [MQTT](mqtt) — konekte mesaj kanal yo ak entènèt
+- [Konfigirasyon kanal](https://meshtastic.org/docs/configuration/radio/channels) — paramèt kanal detaye sou meshtastic.org

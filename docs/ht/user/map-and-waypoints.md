@@ -1,9 +1,9 @@
 ---
-title: Map & Waypoints
-parent: User Guide
+title: Kat ak pwen wout
+parent: Gid Itilizatè
 nav_order: 6
 last_updated: 2026-12-22
-description: View node positions on the map, create and share waypoints, manage map layers, Site Planner and signal surveys, and control position sharing and privacy.
+description: Gade pozisyon nœud yo sou kat la, kreye ak pataje pwen wout, jere kouch kat yo, Planifikatè sit ak sondaj siyal, epi kontwole pataj pozisyon ak konfidansyalite.
 aliases:
   - map
   - waypoints
@@ -16,264 +16,209 @@ aliases:
   - kml
 ---
 
-# Map & Waypoints
+# Kat ak pwen wout
 
-The Map screen shows the geographic positions of nodes on your mesh, along with shared waypoints.
+Ekran Kat la montre pozisyon jeyografik nœud yo sou mesh ou a, ansanm ak pwen wout ki pataje yo.
 
-In the web app the map, node maps, tracks, the traceroute map and the discovery map work on MapLibre, and the [Site Planner](#site-planner) and [map layers](#map-layers) work there too. Imported files and coverage estimates last until you reload or close the browser tab, and `.kmz` files can't be imported. Offline terrain downloads are in the Android and desktop apps only, and offline maps and the AR mesh view on Android only.
+Nan aplikasyon web la kat la, kat nœud yo, tras yo, kat traceroute la ak kat dekouvèt la mache sou MapLibre, e [Planifikatè sit](#planifikatè-sit) ak [kouch kat yo](#kouch-kat-la) mache la tou. Fichye ki enpòte ak estimasyon kouvèti dire jiskaske ou rechaje oswa fèmen onglè navigatè a, e fichye `.kmz` pa kapab enpòte. Kat ki pa konekte ak entènèt ak telechajman teren yo sèlman nan aplikasyon Android ak òdinatè.
 
-## Map View
+## Gade kat la
 
-The map displays:
+Kat la montre:
+- **Pozisyon nœud yo** — mak ki gen koulè pou chak nœud ki rapòte yon kote
+- **Pwen wout** — pwen enterè pataje
+- **Pozisyon ou** — kote GPS ou ye kounye a
 
-- **Node positions** — colored markers for each node reporting location
-- **Waypoints** — shared points of interest
-- **Your position** — your current GPS location
+### Mak nœud yo
 
-### Node Markers
+Chak nœud ki rapòte yon pozisyon parèt kòm yon mak **etikèt nœud** ki montre kout non nœud la. Etikèt la gen koulè idantite pwòp nœud la (yon koulè ki estab ki sòti nan nimewo nœud la) — menm etikèt ki sou lis nœud yo, kidonk yon nœud parèt menm jan pa tout kote. Koulè mak la **pa** montre si nœud la an liy oswa pa an liy. Lè pozisyon yon nœud chanje dirèk, mak li a klinye yon ti kout tan. Lè ou tape yon etikèt, detay nœud la louvri.
 
-Each node that reports a position is shown as a **node chip** marker displaying the node's short name. The chip is colored by the node's own identity color (a stable color derived from its node number) — the same chip used in the node list, so a node looks the same everywhere. Marker color does **not** encode online/offline status. When a node's position updates live, its marker briefly pulses. Tapping a chip opens that node's details.
+### Kontwòl kat la
 
-Nodes within 5 m of each other, which is common when they share a reduced position precision or sit at one site, are drawn as one chip with a count on its corner, showing a favorite or your own node when one is there. Tapping it lists every node at that spot, favorites first. Nearby markers are clustered as you zoom out. Tapping a cluster zooms in to fit its nodes, and a cluster whose nodes all share one spot lists them instead. With **Show Precision Circles** on, each spot's circle stays visible inside a cluster too.
+- **Zoom** — pensèt oswa itilize bouton +/-
+- **Deplase** — trennen pou eksplore
+- **Sant** — tape bouton kote a pou swiv pozisyon ou
+- **Tap nœud** — tape yon mak nœud pou wè detay
 
-### Map Controls
+Baryè flotan an bay aksè rapid a bousòl la, chwazè tip kat ak kouch yo, filtre nœud yo, Planifikatè sit la, ak swivi kote a. Tape bousòl la pou remete nò anwo, oswa tape bouton kote a pou swiv pozisyon aktyèl ou. Pandan kat la ap swiv ou, bousòl la mete kenbe direksyon an limen oswa etenn, kidonk kat la vire ak telefòn nan. Sou vèsyon **Google Play** yon bouton aktyalize rantre ak yo pandan yon kouch rezo ap parèt; sou **FOSS** ak **Òdinatè**, aktyalize yon kouch rezo nan pwòp liy li nan fèy kouch yo.
 
-- **Zoom** — pinch or use +/- buttons
-- **Pan** — drag to explore
-- **Center** — tap the location button to follow your position
-- **Node tap** — tap a node marker to view details
+![Baryè flotan kat la ak bousòl, filtre, aktyalizasyon ak kontwòl kote](../../assets/screenshots/map_controls_overlay.png)
 
-The floating toolbar provides quick access to the compass, the map type and layers pickers, node filters, Site Planner, and location tracking. Tap the compass to reorient north-up, or tap the location button to follow your current position. While the map follows you, the compass instead turns heading lock on and off, so the map rotates with the phone. On **Google Play** builds a refresh button joins them while a network layer is showing; on **FOSS** and **Desktop**, refresh a network layer from its own row in the layers sheet instead.
+### Filtre kat la
 
-![Map floating toolbar with compass, filter, refresh, and location controls](../../assets/screenshots/map_controls_overlay.png)
+Tape bouton filt nan baryè flotan an pou louvri **Filtre kat**. **Afichaj** kontwole sa ki desine: **Sèlman favori yo**, **Montre pwen wout yo**, **Montre sèk presizyon yo**, ak yon glisyè ki kache nœud yo pa tande depi lontan. **Wòl nœud yo** se yon chip pou chak wòl aparèy, plis **Tout** pou montre tout wòl; yon chip chwazi vle di wòl sa a parèt. **Nœud yo** redui seleksyon an ankò ak **Kache nœud ki pa an liy**, **Montre sèlman nœud dirèk yo**, **Sèlman siyen**, **Sèlman chifre**, **Ekskli MQTT**, **Montre nœud ignore yo**, ak **Enkli enkoni** — menm règ yo ki nan [bouton filt lis nœud yo](nodes).
 
-### Filtering the Map
+Yon pwen sou bouton filt la vle di omwen yon filtre ap kache nœud — verifye li anvan ou konkli mesh la trankil. Etenn **Montre pwen wout yo** kache tout pwen wout, menm pa pa ou. **Montre nœud ignore yo** ajoute yo sou kat la olye de montre sèlman yo — kontrèman ak **Montre sèlman nœud ignore yo** nan lis nœud yo.
 
-Tap the filter button in the floating toolbar to open **Filter map**. **Display** controls what is drawn: **Only Favorites**, **Show Waypoints**, **Show Precision Circles**, and a slider that hides nodes not heard from recently. **Node roles** is a chip per device role, plus **All** to show every role; a selected chip means that role is shown. **Nodes** narrows the set further with **Hide offline nodes**, **Only show direct nodes**, **Signed only**, **Encrypted only**, **Exclude MQTT**, **Show ignored nodes**, and **Include unknown** — the same rules as the node list's [filter toggles](nodes).
+## Gade mesh AR
 
-A dot on the filter button means at least one filter is hiding nodes — check it before concluding the mesh is quiet. Turning **Show Waypoints** off hides every waypoint, including your own. **Show ignored nodes** adds them to the map rather than showing only them — unlike the node list's **Only show ignored Nodes**.
+Gade mesh la desine nœud yo ak pwen wout yo sou kamera telefòn nan, chak nan direksyon ak wotè kote li ye, ak distans li ak laj pozisyon li. Li bezwen yon kamera dèyè ak yon kapte oryantasyon, kidonk li parèt sèlman sou telefòn Android ki gen de yo, sou vèsyon Google Play ak FOSS tou. Li pa disponib sou Òdinatè. Lè ou louvri l, li mande aksè kamera epi apre sa lokalizasyon.
 
-## AR mesh view
+Tape bouton gade mesh la (**Louvri gade mesh**) nan mitan bouton kat yo, akote planifikatè a, pou wè tout mesh la. Gade a louvri premye kòm **panorama teren an**: liy ciel tout alantou jan li parèt depi kote nœud ou ye (pozisyon ak wotè li), ak nœud yo plase kont li. Ou chanje kote ak bouton "Soti nan": nœud ou (default), telefòn sa a, nenpòt lòt nœud ki gen yon pozisyon, oswa yon pozisyon ou antre manyèlman. Wotè antèn lan kalkile pa default nan altitid nœud la ("Soti nan nœud") e ou ka mete l manyèlman (2, 5, 10, 20, 30 m). Nœud yo desine tankou sou kat la (yon badj ki gen koulè ak non kout la) ak yon kontou **vèt** lè yo kanpe anwo ti mòn ki devan yo, ak yon kontou **wouj** lè yon ti mòn kache yo. Trennen pou vire gade a, chwazi laj teren an (2, 5, 15, 25, 40, 80 oswa 100 km; li sèlman chaje teren), ak apa, "Nœud jiska" (25, 50, 100, 200, 500 oswa 1000 km; 100 km nan default; nœud ki pi lwen pase laj teren an desine toujou, e yo kache yo sèlman pa mòn andedan teren chaje a), epi tape yon nœud pou louvri detay li. "Opsyon" mete wotè antèn nœud yo ki montre yo, faktè orizon radyo a (4/3, oswa 1 pou yon sèl jeyometrik), chan vizyon an (60°–360°), ak montre sèlman nœud ki nan vi a ak non yo. Nan "Opsyon" ou ka limen tou **Batiman** (etenn nan default): liy ciel la leve pa batiman OpenStreetMap yo. Ou telechaje yo yon sèl fwa ("Telechaje batiman yo", toupre aparèy ou konekte a: tout batiman jiska 15 km, sèlman wo yo — uit etaj oswa 20 m ak plis — nan 25, 50 oswa 100 km) epi yo li yo sou aparèy la, kidonk louvri panorama a rete rapid; "Efase batiman sove yo" retire yo. Se sèlman jewometri: yon nœud ki nan vi ka toujou deyò pòtè radyo a, sa profil lyen nan planifikatè a deside. Teren an sòti nan menm sous ak planifikatè a (entènèt nesesè) ak metòd la sòti nan gade Orizon MeshRF (GPL-3.0). Ikòn kamera anwo a chanje nan gade kamera ki dekri pi ba a, epi retounen soti nan kamera a retounen nan panorama a. Yon tras oswa yon traceroute louvri dirèkteman nan gade kamera a. Gade a filtre ak menm paramèt **Filtre kat** ki sou kat la. Meni tap ak kenbe lis nœud yo, paj detay yon nœud, fèy bousòl li, jounal pozisyon li, ak kat traceroute louvri gade a tou. Lè yo louvri l sou yon nœud, li montre sèlman nœud sa a, plis tras oswa wout ou te soti ladann. Panorama a vire ak telefòn nan (bouton **Bousòl**; tape gade a etenn bousòl la pou ou ka gade ak men ou). Bouton **Deplase** montre menm kat ak kat prensipal la (kouch debaz, zoom, nœud yo kòm badj ki gen koulè) ak yon kwa nan mitan: deplase l epi lage, epi panorama a refèt soti nan nouvo kote a, kote ki nan zòn nan (**Retounen nan nœud mwen** remete kote default la). Swich **Sèlman favori yo** nan "Opsyon" montre sèlman nœud favori yo. Nœud ki pa rapòte yon pozisyon egzak resevwa **sèk presizyon**: yon sèk sou tè sou kat Deplase a, yon oval ki gen gwosè dout la nan panorama a; etenn yo nan "Opsyon". Laj, wotè antèn yo, faktè orizon radyo a ak laj nœud yo sonje. Gade a itilize menm koulè ak rès aplikasyon an. "Opsyon" yo gen tou **Teren san entènèt**: bouton "Sove teren" sove sou aparèy la teren ki antoure kote ou ap gade soti a, pou chak laj jiska sa ki chwazi nan "Konbyen teren pou sove" (2, 5, 15, 25, 40, 80 oswa 100 km; 100 km nan default) (li pran de dizèn a plizyè dizèn MB, e gwosè a parèt). Teren sove a mache san entènèt, e panorama a ak planifikatè lyen an itilize l tou; "Efase teren sove a" retire l. Aparans teren an (kòt ki lis, bram nan vallée, tèks wòch, forè, limyè cho nan solèy ki ba) depann de paramèt **Kalite panorama** nan "Plis opsyon": _Otomatik_ (default: kòmanse ak pi bon an epi desann pou kont li lè imaj la tranble), _Pi bon_, _Trè bon_ oswa _Bon_ (limyè). Yon chwa manyèl etenn mòd otomatik la. Ti mòn yo gen yon degrade vè ak yon kontou limyè; tèks wòch ak forè (grenn ak forè nwa sou kòt yo) limen separeman ak paramèt **Tèks wòch ak forè** (etenn nan default).
 
-The mesh view draws nodes and waypoints over the phone's camera, each in the direction and at the height where it stands, with its distance and the age of its position. It needs a back camera and an orientation sensor, so it appears only on Android phones that have both, on Google Play and FOSS builds alike. It isn't available on Desktop. On opening, it asks for camera access and then location.
+- **Tape** yon nœud pou louvri paj detay li, oswa yon pwen wout pou louvri enfòmasyon li.
+- **Kenbe dwèt sou** yon nœud oswa yon pwen wout pou jwenn li. Gade a di konbyen pou vire ak enkline, telefòn nan fè tik pandan ou vire pi pre, epi li klinye yon fwa lè ou sou sib la.
+- Yon nœud ki gen yon ensètitid pozisyon ki kouvri pwòp kote ou pa gen yon direksyon serye, kidonk li ale sou radar ki anba a. Pwente telefòn nan an ba pou agrandi radar la.
+- Jeofans pwen wout yo gen yon kontou, e gade a di lè ou nan yonn.
+- Sesyon [sondaj siyal](#sondaj-siyal) ki montre sou kat la pentire sou tè otou ou, nan menm koulè yo, jiska 300 m. Pandan yon sondaj ap anrejistre, gade a di sa ak konte lekti li yo, pou ou ka mache yon wout epi gade kouvèti a ranpli.
 
-Tap the mesh view button (**Open mesh view**) in the map's top bar to see the whole mesh, filtered by the same **Filter map** settings as the map. The node list's touch & hold menu, a node's detail page, its compass sheet, its position log, and a traceroute map open the view too. Opened from a node, it shows only that node, plus the track or route you came from.
+Lè pozisyon telefòn ou pa gen altitid, sib yo parèt nan menm nivo ak ou epi gade a di elevasyon an apwoksimatif. San aksè kamera, oswa lè telefòn nan twò cho, gade a kontinye kòm bousòl.
 
-- **Tap** a node to open its detail page, or a waypoint to open its info.
-- **Touch & hold** a node or waypoint to find it. The view says how far to turn and tilt, the phone ticks as you turn closer, and it pulses once you are on target.
-- A node whose position uncertainty covers your own spot has no meaningful direction, so it goes on the radar at the bottom instead. Point the phone down to enlarge the radar.
-- Waypoint geofences are outlined, and the view says when you are inside one.
-- [Signal survey](#signal-survey) sessions shown on the map are painted on the ground around you, in the same colors, out to about 300 m. While a survey records, the view says so with its reading count, so you can walk a route and watch coverage fill in.
+## Pwen wout
 
-When your phone's position has no altitude, targets sit level with you and the view says elevation is approximate. Without camera access, or while the phone is too hot, the view carries on as a compass.
+Pwen wout yo se pwen enterè pataje, ke tout moun sou mesh ou a ka wè.
 
-## 3D map on Android XR
+### Kreye yon pwen wout
 
-On an Android XR headset, the Google Play build adds a **Full Space** button. Full Space is the headset mode in which the app shares the room with 3D content. There the app stays as its own panel and gains a row of controls:
+Nœud ou a dwe konekte — kat la inyore yon kenbe dwèt lè li pa konekte, paske sove yon pwen wout vle di difize l.
 
-- **Home Space** leaves Full Space, and **3D map** opens or closes the terrain table.
-- **Map panel** docks the 2D map beside the app. **Open in panel**, at the top of a conversation or a node's details, docks that screen too, up to three at once. In Home Space it opens a separate window instead.
-- **MT_SW Hardware Showcase** puts your mesh's nodes on a wall rack and device models on a table, at real size.
-- **Passthrough** steps between the headset's own setting, a dimmed room and a hidden room, on headsets that let apps change it.
+1. Kenbe dwèt sou kat la nan kote ou vle a.
+2. Antre yon non ak yon deskripsyon si ou vle.
+3. Chwazi yon ikòn/emoji pou pwen wout la.
+4. Tape **Voye** pou pataje l ak mesh la.
 
-Turn a palm up to see a card with your node's name, connection, battery level and unread messages. Chirpy stands beside the app and reacts to messages, alerts and lost connections, and a new message plays a sound.
+Pwen wout yo toujou difize bay tout mesh la sou kanal prensipal la. Kontrèman ak yon mesaj, yon pwen wout pa kapab adrese yon sèl kanal oswa voye kòm mesaj dirèk.
 
-Full Space asks for head tracking, and for hand tracking for the palm card. The showcase, setting the table on a desk and scanning QR codes ask for access to the room's surfaces. Everything else works if you refuse. FOSS builds run on a headset as the flat app only.
+### Pwopriyete pwen wout
 
-**3D map** stands a terrain table beside the app, built from the positions your nodes have shared and centered on your connected node when it has a position. **Show in 3D** in a node's details opens the table centered on that node. The table shows:
+| Pwopriyete | Deskripsyon |
+|----------|-------------|
+| Non | Idantifikatè kout (maksimòm 29 karaktè) |
+| Deskripsyon | Deskripsyon opsyonèl ki pi long |
+| Ikòn | Emoji mak vizyèl sou kat la |
+| Bloke | Si li bloke, se sèlman kreyatè a ki ka modifye oswa efase l |
+| Ekspirasyon | Dat ak lè opsyonèl pou retire l otomatikman |
+| Jeofans | Zòn opsyonèl pou alèt antre/sòti — gade [Jeofans pwen wout](#jeofans-pwen-wout) |
 
-- the terrain in relief, with any of the 2D map's raster base maps draped over it, satellite first, or in elevation colors when you pick **Elevation**
-- elevation contours when you turn on **Contours**, in meters or feet by your [units setting](units-and-locale)
-- buildings, where a downloaded offline region reaches zoom 13 or closer
-- nodes as chips like the 2D map's, with routers and other infrastructure nodes standing as towers
-- comets that fly along the links from each node your node hears, colored by signal quality, and along both directions of the last traceroute that had a route
+### Ekspirasyon pwen wout
 
-The table's control panel holds the base map and **Elevation** chips, **Contours**, **Buildings** and a **Zoom** slider, plus the credits for what is on the table. **Buildings** appears only when a downloaded region has them. The terrain downloads as the table builds, so it needs a network connection; if that fails the app says the terrain could not be loaded. With no positioned nodes there is no area to show. Where no terrain data exists, the ground is drawn flat.
+Yon pwen wout rete jiskaske yo efase l, sòf si ou limen **Ekspire** nan editè pwen wout la. Swich la kòmanse ekspirasyon an uit èdtan pi devan; chanje l ak chwazè **Dat** ak **Lè**. Lè lè sa a pase, pwen wout la retire, sa ki bon pou mak tanpwoblèm tankou pwen randevou, danje, oswa kote pou rankontre.
 
-## Waypoints
+Pwen wout ki ekspire yo kache otomatikman sou kat la pou yo pa anmèdre ekran an. Kont ekspirasyon an baze sou lè egzak ou chwazi a, pa yon dire depi lè pwen wout la te kreye oswa resevwa.
 
-Waypoints are shared points of interest, visible to everyone on your mesh.
+### Jeofans pwen wout
 
-### Creating a Waypoint
+Nenpòt pwen wout ka defini tou yon **jeofans** — yon zòn alèt — pou ou oswa lòt moun jwenn yon notifikasyon lè yon nœud antre oswa soti nan li:
 
-Your node must be connected — the map ignores a touch & hold while it is not, because saving a waypoint means broadcasting it.
+1. Mete yon **radyis jeofans** ak chip preset yo (oswa **Etenn** pou dezaktive), oswa tape **Mete zòn sou kat** pou desine yon zòn rektangilè pèsonalize.
+2. Yon fwa yon rejyon mete, baskile **Avèti lè antre** ak/oswa **Avèti lè soti**.
+3. Si ou vle, limen **Sèlman favori yo** pou limite alèt yo a nœud ou favori yo.
 
-1. Touch & hold the map at the desired location.
-2. Enter a name and optional description.
-3. Choose an icon/emoji for the waypoint.
-4. Tap **Send** to share with the mesh.
+Piske pwen wout yo (ak jeofans yo) difize bay tout mesh la, se sèlman **kreyatè a** ki resevwa alèt pa default. Si yon lòt moun pataje yon pwen wout jeofans ak ou, detay li ofri yon opsyon **Avèti m sou travèse yo** pou ou ka resevwa alèt antre/sòti tou.
 
-Waypoints always broadcast to the whole mesh on the primary channel. Unlike a message, a waypoint cannot be addressed to one channel or sent as a direct message.
+### Jere pwen wout yo
 
-### Waypoint Properties
+- Tape yon pwen wout pou wè non li, deskripsyon li ak radyis jeofans li. Sou vèsyon **Google Play** premye tap la louvri bul enfòmasyon mak la — tape bul la pou louvri pwen wout la menm
+- **Pwen wout ki bloke** yo ka chanje sèlman sou mesh la pa nœud ki bloke yo
+- Pwen wout ki pa bloke yo ka modifye pa nenpòt manm mesh pandan ou konekte ak yon nœud — sove a revwa pwen wout la
+- Konfime yon efasman retire pwòp kopi ou. Pou retire l tou sou kat tout lòt moun, chwazi **Efase pou tout moun** nan bwat dyalòg efasman an; bwat sa a parèt sèlman pou yon pwen wout ou kapab modifye (ki pa bloke, oswa ki bloke pa ou) epi sèlman pandan ou konekte
 
-| Property    | Deskripsyon                                                                    |
-| ----------- | ------------------------------------------------------------------------------ |
-| Non         | Short identifier (max 29 characters)                        |
-| Deskripsyon | Optional longer description                                                    |
-| Icon        | Visual marker emoji on the map                                                 |
-| Loken       | If locked, only the creator can edit or delete                                 |
-| Expiration  | Optional auto-remove date and time                                             |
-| Geofence    | Optional enter/exit alert area — see [Waypoint Geofences](#waypoint-geofences) |
+## Kouch kat la
 
-### Waypoint Expiration
+Tape ikòn kouch yo sou kat la pou louvri **Jere kouch kat yo**. Li enpòte pwòp kouch ou yo nan fòma `.kml`, `.kmz` oswa GeoJSON, tou ak kouch sou tè KMZ (imaj ki gen referans jeyografik, tankou tuile topo oswa lè ki sòti nan eksportasyon), ki pandye nan limit yo deklare. Ajoute youn ak chwazi yon fichye ak **Ajoute kouch**, louvri yon fichye ak MT_SW, oswa pataje l nan aplikasyon an soti nan yon lòt aplikasyon. Yon fichye ki louvri oswa pataje konsa refize si li gen plis pase 50 MB (10 MB pou GeoJSON). **Ajoute kouch rezo** pran olye de sa yon non ak yon URL `https://` ki mennen nan yon fichye KML oswa GeoJSON (`http://` mache tou sou Òdinatè, men sou Android sèlman pou `localhost`); kouch sa a gen answit pwòp bouton aktyalize l nan fèy la. Fèy la defile kòm yon sèl paj, kidonk lis kouch yo rete aksesib anba yon lis long rejyon telechaje. Sou vèsyon **Google Play** bouton aktyalize baryè a retelechaje tout kouch rezo vizib yo an menm tan.
 
-A waypoint stays until it is deleted unless you turn on **Expires** in the waypoint editor. The switch starts the expiry eight hours out; change it with the **Date** and **Time** pickers. Once that time passes, the waypoint is removed, which suits temporary markers such as rally points, hazards, or meeting locations.
+Gwosè yon kouch limite pou pwoteje memwa: yon kouch GeoJSON ki gen plis pase 10 MB ak yon KML oswa KMZ ki gen plis pase 50 MB refize lè yo enpòte yo epi yo pa desine, e yon fichye `.json` ki pa GeoJSON refize. Sou vèsyon **Google Play**, yon kouch ki gen plis detay pase kat la gen plas pou desine l pa desine, e yon mesaj rele non kouch la.
 
-Expired waypoints are automatically hidden from the map so they don't clutter the display. The expiration countdown is based on the absolute time you picked, not a duration from when the waypoint was created or received.
+Kouch enpòte yo parèt nan yon lis ak yon bouton pou montre/kache chak yonn ak yon opsyon pou retire l. Chak kouch — enpòte oswa ansanm konstwi — gen pwòp glisyè opasite li pandan li limen, kidonk yon kouch ka vin pal olye de sèlman etenn. Sa mache sou vèsyon Google Play, vèsyon FOSS, ak **Òdinatè**, ki pataje menm depo kouch ak menm chwazè fichye a.
 
-### Waypoint Geofences
+### Planifikatè sit
 
-Any waypoint can also define a **geofence** — an alert area — so you or others get notified when a node enters or leaves it:
+**Planifikatè sit** estime kouvèti RF pou yon transmetè epi desine l sou kat la kòm yon kouch ki gen koulè. Louvri l ak bouton Planifikatè sit nan baryè kat la, oswa soti nan paj detay yon nœud ak **Estime kouvèti** (parèt sèlman pou nœud ki gen yon pozisyon ki konnen). Fòm nan gen kat seksyon:
 
-1. Set a **geofence radius** from the preset chips (or **Off** to disable), or tap **Set area on map** to draw a custom rectangular area instead.
-2. Once a region is set, toggle **Notify on enter** and/or **Notify on exit**.
-3. Optionally enable **Favorites only** to limit alerts to your favorited nodes.
+- **Sit / Transmetè**: non, latitid ak longitid, **Pouvwa TX (W)**, **Frekans (MHz)**, **Wotè antèn (m)**, ak **Gain antèn (dBi)**. Chip tankou **Itilize pozisyon nœud aktyèl la** ak **Itilize sant kat la** ranpli kowòdone yo.
+- **Resevwa**: **Sansiblite resevwa (dBm)** ak **Wotè resevwa (m)**.
+- **Opsyon simulasyon**: **Laj maksimòm (km)**, soti nan 1 rive 150.
+- **Afichaj**: **Palèt koulè**.
 
-Since waypoints (and their geofences) are broadcast to the whole mesh, only the **creator** is alerted by default. If someone else shares a geofenced waypoint with you, its detail view offers a **Notify me of crossings** opt-in so you can also receive enter/exit alerts for it.
+Tape **Estime kouvèti** pou kouri l. Aplikasyon an kalkile estimasyon an pwòp li, lè l sèvi ak modèl pwopagasyon ITU-R P.1812 sou teren Mapterhorn, sou Google Play, FOSS, Òdinatè, ak aplikasyon web la menm jan. Teren an telechaje premye fwa yon zòn estime, kidonk etap sa a bezwen koneksyon entènèt; si l echwe, fòm nan retounen ak yon nòt pou verifye koneksyon ou. Estimasyon fini an ajoute anba **Jere kouch kat yo** kòm yon kouch estimasyon kouvèti, epi kat la deplase sou li.
 
-### Managing Waypoints
+### Sondaj siyal
 
-- Tap a waypoint to see its name, description, and geofence radius. On **Google Play** builds the first tap opens the marker's info bubble — tap the bubble to open the waypoint itself
-- **Locked waypoints** can only be changed on the mesh by the node that locked them
-- Unlocked waypoints can be edited by any mesh member while connected to a node — saving re-broadcasts the waypoint
-- Confirming a delete removes your own copy. To remove it from everyone else's map too, select **Delete for everyone** in the delete dialog; that box appears only for a waypoint you may change (unlocked, or locked by you) and only while you are connected
+Planifikatè sit prevwa kouvèti; **Sondaj siyal** mezire l. Limen **Anrejistre** anba fèy kouch yo, epi mache oswa kondwi ak aparèy radyo ou. Chak pakè aparèy la tande sou LoRa anrejistre ak fòs siyal li (RSSI ak SNR) ak pozisyon telefòn ou nan moman sa a. Sondaj la koute sèlman: li pa voye anyen sou mesh la.
 
-## Map Layers
+![Kontwòl sondaj siyal ki anrejistre yon sesyon, ak lejand koulè a, swich kat chalè a, ak de sesyon ki lis](../../assets/screenshots/map_signal_survey.png)
 
-Tap the layers icon on the map to open **Manage Map Layers**. It imports your own overlays in `.kml`, `.kmz`, or GeoJSON format, including KMZ ground overlays (georeferenced images, such as exported topo or aerial tiles), which drape at their stated bounds. Add one by picking a file with **Add Layer**, opening a file with MT_SW, or sharing it into the app from another app. A file opened or shared this way is refused if it is over 50 MB (10 MB for GeoJSON). **Add Network Layer** instead takes a name and an `https://` URL pointing at a KML or GeoJSON file (`http://` also works on Desktop, but on Android only for `localhost`); that layer then carries its own refresh button in the sheet. The sheet scrolls as one page, so the layer list stays reachable under a long list of downloaded regions. On **Google Play** builds the toolbar's refresh button re-fetches every visible network layer at once.
+Chak fwa ou limen **Anrejistre** li kòmanse yon nouvo sesyon, epi etenn li fini l. Sesyon an desine sou kat la pandan l ap anrejistre: kare ki gen koulè sou wout ou, chak reprezante pi bon lekti ki pran andedan l. Kare yo gen anviwon 50 m alò nan nivo lari, epi yo grandi lè ou zoom deyò, kidonk yon sondaj rete vizib nan nivo vil.
 
-A layer's size is capped to protect memory: a GeoJSON layer over 10 MB and a KML or KMZ over 50 MB are refused at import and not drawn, and a `.json` file that isn't GeoJSON is refused. On **Google Play** builds, a layer with more detail than the map has room to draw is left undrawn, and a message names the layer.
+- **Koulè** evalye pi bon SNR kare a kont preset modem sesyon an te anrejistre sou li, menm evalyasyon ke metriks siyal la itilize: vèt se bon, jòn pase, oranj move, ak wouj twò fèb pou yon fè konfyans. Gade [Kijan metriks siyal la travay](signal-meter).
+- **Tape yon kare** pou SNR ak RSSI li, konbyen lekti li gen, konbyen nœud yo tande la, ak lè dènye a rive. Liy kouri soti nan kare a jiska chak nœud tande la dirèkteman, nan koulè siyal nœud sa a, pou ou ka wè ki nœud kouvri ki lari. Yon liy fini kote nœud la rapòte pozisyon li, nan presizyon li pataje a; yon nœud ki pa pataje pozisyon pa gen liy.
+- **Montre kòm kat chalè** ranplase kare yo ak yon lè doukou nan menm koulè yo. Chak koulè klere kote wout la pase nan kare ki gen evalyasyon sa a, kidonk yon kote ou te rete pandan yon tan pa klere pi fò pase yon kote ou te pase ak machin nan. Kare yo pa ka tape pandan kat chalè a montre.
+- **Nan [gade mesh AR](#gade-mesh-ar)** sesyon ki vizib yo pentire sou tè otou ou.
+- **Sesyon yo** lis anba swich la, pi nouvo an premye. Zye a montre oswa kache yon sesyon sou kat la, bouton telechaje a ekspòte lekti li yo kòm CSV nan yon fichye ou chwazi, epi pòbèl la efase l.
 
-Imported layers are listed with a toggle to show/hide each one and an option to remove it. Each layer — imported or built-in overlay — carries its own opacity slider while it is switched on, so an overlay can be faded back rather than only switched off. This works on the Google Play build, the FOSS build, and **Desktop**, which shares the same layer store and file picker.
+Anrejistreman an etenn jiskaske ou limen l, epi li rete limen jiskaske ou etenn li oswa aplikasyon an fèmen, kidonk li kontinye itilize lokalizasyon pandan aplikasyon an mache nan background. Lekti yo kenbe pa aparèy. Yo rete sou aparèy ou sof si ou ekspòte yo, e yo enkli nan yon sovgad baz done. Yon lekti mete kote aparèy radyo a ye: pa GPS aparèy radyo a pwòp si dènye pozisyon li gen mwens pase 15 segonn, sinon pa pozisyon telefòn ou si sa gen mwens pase 15 segonn e li presi jiska 50 m, oswa li pa rapòte presizyon ditou. Yon aparèy radyo ak yon pozisyon fiks, oswa yon GPS ki rapòte l ap rete tou dwat, mete lekti a nan pozisyon sa a. Pou yon aparèy radyo konekte sou rezo, lokalizasyon telefòn lan sèvi sèlman pandan aparèy radyo a pa rapòte pwòp pozisyon li, paske li ka nan yon lòt kote. Si de yo pa disponib, pa gen anyen ki anrejistre; liy anba **Anrejistre** di sa ki manke, ak yon bouton pou bay aksè oswa louvri paramèt lokalizasyon. Anrejistreman tou kanpe pandan pa gen okenn aparèy radyo konekte ak pandan 15 segonn premye apre koneksyon. Sondaj siyal mache sou Android, iPhone/iPad ak òdinatè. Yon òdinatè pa gen lokalizasyon pwòp li, kidonk li itilize sèlman pozisyon GPS aparèy radyo konekte a; jiska aparèy radyo a rapòte youn, liy anba **Anrejistre** di li ap tann li.
 
-### Site Planner
+## Pataj pozisyon
 
-**Site Planner** estimates RF coverage for a transmitter and draws it on the map as a color-coded overlay. Open it from the Site Planner button in the map toolbar, or from a node's detail page with **Estimate coverage** (shown only for nodes with a known position). The form has four sections:
+### Aktive pataj pozisyon
 
-- **Site / Transmitter**: name, latitude and longitude, **TX power (W)**, **Frequency (MHz)**, **Antenna height (m)**, and **Antenna gain (dBi)**. Chips such as **Use current node location** and **Use map center** fill in the coordinates.
-- **Receiver**: **Receiver sensitivity (dBm)** and **Receiver height (m)**.
-- **Simulation Options**: **Max range (km)**, from 1 to 150.
-- **Display**: **Color palette**.
+Nœud ou pataje pozisyon GPS li baze sou:
+- **Entèval difizyon** — pataje pozisyon an sou yon minutè fiks
+- **Pozisyon entelijan** — pataje sèlman lè ou deplase ase lwen; **Entèval minimòm** mete ti kout pi kout ant difizyon yo ak **Distans minimòm** kijan lwen ou dwe ale
+- **Pozisyon fiks** — pibliye yon latitid, longitid ak altitid ou antre manyèlman olye de lekti GPS la
+- **Mòd GPS** — **Limen**, **Etenn**, oswa **Pa prezan** sou materyèl sa a; ofri sèlman pandan **Pozisyon fiks** etenn
 
-Tap **Estimate coverage** to run it. The app computes the estimate itself, using the ITU-R P.1812 propagation model over Mapterhorn terrain, on Google Play, FOSS, Desktop, and the web app alike. The terrain downloads the first time an area is estimated, so that step needs a network connection; if it fails, the form comes back with a note to check your connection. The finished estimate is added under **Manage Map Layers** as a coverage estimate layer, and the map moves to it.
+Konfigire konpòtman pozisyon nan **Paramèt → Konfigirasyon aparèy → Pozisyon**, e sove l rekòmanse nœud la. San koneksyon, ekran an louvri an lekti sèlman, ak yon envit pou konekte anvan ou chanje anyen. Pou lis konplè chan yo, gade [Paramèt — Aparèy ak Itilizatè](settings-radio-user).
 
-### Signal Survey
+### Konsiderasyon konfidansyalite
 
-Site Planner predicts coverage; **Signal survey** measures it. Turn on **Record** at the bottom of the layers sheet, then walk or drive with your radio. Each packet the radio hears over LoRa is logged with its signal strength (RSSI and SNR) and your phone's location at that moment. The survey only listens: it sends nothing onto the mesh.
+> 🔒 **Konfidansyalite:** Done pozisyon difize bay tout nœud sou kanal ou an. Si ou pa vle lokalizasyon ou pataje, mete **Mòd GPS** sou **Etenn**, oswa itilize yon **Pozisyon fiks** yon lòt kote. Pou kontinye pataje yon pozisyon san pwen egzak kote ou ye, modifye kanal la nan **Paramèt → Kanal**, etenn **Lokalizasyon presi**, epi mete glisyè ki anba l — kanal la pibliye lè sa a yon zòn apwoksimatif, ki parèt kòm ± yon distans, olye de yon pwen egzak. Yon kanal ki pa chifre an sekirite (yon kle yon-bayt, kle default lan, oswa pa gen kle sou kanal prensipal la oswa sou yon kanal segondè ki gen youn nan sa yo kòm prensipal) pa kapab pote lokalizasyon presi: swich la dezaktive ak "Pa disponib sou yon kanal ki pa chifre an sekirite", e glisyè a sispann nan 15 bit.
 
-![Signal survey controls recording a session, with the color legend, the heatmap switch, and two sessions listed](../../assets/screenshots/map_signal_survey.png)
+## Sous kat yo
 
-Each time you turn **Record** on starts a new session, and turning it off ends it. The session draws on the map as it records: colored squares along your route, each standing for the clearest reading taken inside it. Squares are about 50 m across at street level and grow as you zoom out, so a survey stays visible at city scale.
+Chak vèsyon ofri yon chwazè kat debaz nan baryè kat la. Vèsyon **Google Play** louvri ak tip kat Google pa yo; **FOSS** ak **Òdinatè** louvri ak estil vektè MapLibre yo. Pi ba nan chwazè kat debaz la, twa yo ofri menm kat debaz raster yo:
 
-- **Colors** rate the square's best SNR against the modem preset the session was recorded on, the same rating the signal meter uses: green is good, yellow fair, orange bad, and red too weak to rely on. See [How the Signal Meter Works](signal-meter).
-- **Tap a square** for its SNR and RSSI, how many readings it holds, how many nodes were heard there, and when the last one arrived. Lines run from the square to each node heard there directly, in the color of that node's signal, so you can see which node covers which street. A line ends where the node reports its position, at the precision it shares; a node that shares no position gets no line.
-- **Show as heatmap** swaps the squares for a smooth glow in the same colors. Each color glows where the route passed through squares of that rating, so a spot you stood at for a while glows no brighter than one you drove past. Squares cannot be tapped while the heatmap shows.
-- **In the [AR mesh view](#ar-mesh-view)** the visible sessions are painted on the ground around you.
-- **Sessions** are listed under the switch, newest first. The eye shows or hides a session on the map, the download button exports its readings as CSV to a file you choose, and the trash deletes it.
+| Kat debaz | Nòt |
+| --- | --- |
+| Nòmal / Satelit / Teren / Idrid | Google Play sèlman — tip kat Google pa yo |
+| Liberty | Default sou FOSS ak Òdinatè. Kat vektè lari |
+| Positron | FOSS ak Òdinatè sèlman. Kat vektè ki gen ti kontras; kenbe mak nœud yo lizib sou li |
+| Nwa | FOSS ak Òdinatè sèlman. Kat vektè ki bon pou tèm nwa |
+| OpenStreetMap | Tuile lari raster klasik |
+| OpenTopoMap | Raster topografik |
+| USGS Topo / USGS Imagery | Kouvèti Etazini sèlman |
+| Esri Topo / Esri Imagery | Imaj topografik ak satelit |
 
-Recording is off until you turn it on, and stays on until you turn it off or the app shuts down, so it keeps using location while the app runs in the background. Readings are kept per radio. They stay on your device unless you export them, and they are included in a database backup. A reading is placed where the radio is: by the radio's own GPS while its last fix is under 15 seconds old, otherwise by your phone's fix if that is under 15 seconds old and accurate to 50 m, or reports no accuracy at all. A radio with a fixed position, or a GPS reporting it is standing still, is placed at that position. For a radio connected over the network the phone's location is used only while the radio reports no position of its own, since the radio may be somewhere else. With neither, nothing is logged; the line under **Record** says what is missing, with a button to grant access or open location settings. Recording is also paused while no radio is connected and for the first 15 seconds after connecting. Signal survey is on Android only.
+Ou ka limen oswa etenn kouch sipèpoze sou nenpòt kat debaz, nan fèy kouch yo:
 
-## Position Sharing
+- **Radar tan** — reflektivite NOAA NEXRAD (kouvèti Etazini)
+- **Ombraj kolin** — relief teren ki sòti nan yon sous tuile sou entènèt, sou **FOSS** ak **Òdinatè** sèlman; Google
+  Play desine ombraj kolin nan teren san entènèt ke ou telechaje. Itil pou konprann poukisa yon lyen
+  echwe, paske pòte LoRa limite pa teren an
 
-### Enabling Position Sharing
+### Ajoute pwòp sous tuile ou
 
-Your node shares its GPS position based on:
-
-- **Broadcast Interval** — share the position on a fixed timer
-- **Smart Position** — share only once you have moved far enough; **Minimum Interval** sets the shortest gap between broadcasts and **Minimum Distance** how far you must move
-- **Fixed Position** — publish a latitude, longitude, and altitude you enter by hand instead of the GPS reading
-- **GPS Mode** — **Enabled**, **Disabled**, or **Not Present** on this hardware; offered only while **Fixed Position** is off
-
-Configure position behavior in **Settings → Device configuration → Position**, and saving it reboots the node. Without a connection the screen opens read-only, with a prompt to connect before changing anything. For the full field list, see [Settings — Radio & User](settings-radio-user).
-
-### Privacy Considerations
-
-> 🔒 **Privacy:** Position data is broadcast to all nodes on your channel. If you don't want your location shared, set **GPS Mode** to **Disabled**, or use a **Fixed Position** somewhere else. To keep sharing a position without pinpointing yourself, edit the channel in **Settings → Channels**, turn **Precise location** off, and set the slider beneath it — the channel then publishes an approximate area, shown as ± a distance, instead of an exact point. A channel that is not securely encrypted (a one-byte key, the default key, or no key on the primary channel or on a secondary whose primary is one of these) cannot carry precise location: the switch is disabled with "Not available on a channel that is not securely encrypted", and the slider stops at 15 bits.
-
-## Map Sources
-
-Every build offers a base map picker from the map toolbar. **Google Play** builds open on Google's own
-map types; **FOSS** and **Desktop** builds open on MapLibre's vector styles. Further down the base map
-picker, all three offer the same raster base maps:
-
-| Base map                              | Notes                                                                                              |
-| ------------------------------------- | -------------------------------------------------------------------------------------------------- |
-| Normal / Satellite / Terrain / Hybrid | Google Play only — Google's own map types                                                          |
-| Liberty                               | Default on FOSS and Desktop. Vector street map                                     |
-| Positron                              | FOSS and Desktop only. Low-contrast vector map; keeps node markers legible over it |
-| Fènwa                                 | FOSS and Desktop only. Vector map suited to dark themes                            |
-| OpenStreetMap                         | Classic raster street tiles                                                                        |
-| OpenTopoMap                           | Raster topographic                                                                                 |
-| USGS Topo / USGS Imagery              | US coverage only                                                                                   |
-| Esri Topo / Esri Imagery              | Topographic and satellite imagery                                                                  |
-
-Overlays can be toggled on top of any base map, from the layers sheet:
-
-- **Weather radar** — NOAA NEXRAD reflectivity (US coverage)
-- **Hillshade** — terrain relief from an online tile source, on **FOSS** and **Desktop** only; Google
-  Play draws hillshade from downloaded offline terrain instead. Useful for understanding why a link
-  fails, since LoRa range is limited by terrain
-
-### Adding your own tile source
-
-Any XYZ tile endpoint can be added as a base map, on every flavor and on desktop. Open **Manage Custom
-Tile Sources** at the foot of the base map picker and paste a URL template using `{z}`, `{x}` and `{y}`
-— plus `{s}` if the provider uses rotating subdomains. A national mapping service, for example:
+Nenpòt pwen fen tuile XYZ ka ajoute kòm kat debaz, sou chak vèsyon ak sou òdinatè. Louvri **Jere sous tuile pèsonalize yo** nan pye chwazè kat debaz la epi kole yon modèl URL ki itilize `{z}`, `{x}` ak `{y}` — plis `{s}` si founisè a itilize sou-domèn ki chanje. Pa egzanp yon sèvis kat nasyonal:
 
 ```text
 https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.pixelkarte-farbe/default/current/3857/{z}/{x}/{y}.jpeg
 ```
 
-On **Android** the template must use `https://`; plain `http://` works only for `localhost`.
+Sou **Android** modèl la dwe itilize `https://`; `http://` brit mache sèlman pou `localhost`.
 
-Tiles are cached on disk, so panning does not re-download what you were just looking at.
+Tuile yo sere sou disk, kidonk deplase kat la pa telechaje ankò sa ou t ap gade a.
 
-On **Android**, the same screen also imports a local `.mbtiles` archive for fully offline use.
+Sou **Android**, menm ekran an enpòte tou yon achiv lokal `.mbtiles` pou itilizasyon san entènèt tout bagay.
 
-On **FOSS** builds, select a vector base map first — Liberty, Positron, or Dark — since a download is defined
-against a vector style and **Start Download** stays disabled over a raster one. Frame the area you want on
-screen, then tap **Start Download** in the layers sheet's **Cache Manager** section: that creates a paused pack
-covering the current zoom plus two levels deeper. Press play on the pack's row to download it. While the offline
-database opens, the section shows a progress bar. If it cannot be opened, the section reads **Offline maps are
-unavailable on this device** and **Start Download** stays disabled. If the area cannot be saved, the section
-reads **Couldn't save this area for offline use**.
+Sou vèsyon **FOSS**, chwazi yon kat debaz vektè anvan — Liberty, Positron, oswa Nwa — paske yon telechajman defini kont yon stil vektè epi **Kòmanse telechajman** rete dezaktive sou yon raster. Kadre zòn ou vle sou ekran an, epi tape **Kòmanse telechajman** nan seksyon **Jesyon cache** fèy kouch yo: sa kreye yon pakè pause ki kouvri zoom aktyèl la plis de nivo pi fon. Peze bouton lekti sou liy pakè a pou telechaje l. Pandan baz done san entènèt la ap louvri, seksyon an montre yon bann pwogrè. Si li pa kapab louvri, seksyon an di **Kat san entènèt pa disponib sou aparèy sa a** epi **Kòmanse telechajman** rete dezaktive. Si zòn nan pa kapab sove, seksyon an di **Pa t kapab sove zòn sa a pou itilizasyon san entènèt**.
 
-On **Google Play**, the layers sheet's **Offline Manager** section downloads its own offline regions instead
-— water, roads and administrative boundaries extracted from the public Protomaps basemap dataset, drawn
-directly as map shapes rather than raster tiles. Frame the area you want, tap **Start Download**, and once
-it finishes turn on **Show on map** to draw it. The switch is off by default, so a download never covers up the
-live map unasked. With no network it also names the places and bodies of water in view. **Desktop** has no offline base map downloads, though the offline terrain described next
-does work there.
+Sou **Google Play**, seksyon **Jesyon san entènèt** fèy kouch yo telechaje pwòp rejyon san entènèt li yo — dlo, wout ak limit administratif ekstrè nan done baz kat piblik Protomaps la, desine dirèkteman kòm fòm kat olye de tuile raster. Kadre zòn ou vle, tape **Kòmanse telechajman**, epi lè l fini limen **Montre sou kat** pou desine l. Swich la etenn pa default, kidonk yon telechajman pa janm kache kat ap viv la san ou pa mande. San rezo li montre tou non kote ak kò dlo ki nan vi a. **Òdinatè** pa gen telechajman kat debaz san entènèt, men teren san entènèt ki dekri pi ba a mache la menm.
 
-### Offline terrain
+### Teren san entènèt
 
-Hillshade and elevation contours can be downloaded for offline use as well, so a downloaded area still
-shows why a link fails when there is no network. The terrain data comes from Mapterhorn and is credited on
-the map. On **Google Play**, each downloaded region in the **Offline Manager** list has a **Download Terrain**
-button. Terrain attaches to that region and shares its storage limit, and an area too large for terrain asks
-you to zoom in or pick a smaller region. Once the terrain is downloaded, the button gives way to **Hillshade**
-and **Contours** switches, both off until you turn them on. Hillshade draws at full strength to one zoom level past
-the deepest terrain downloaded for that spot, fades to half strength at two levels past and is gone at three; contours keep drawing.
-On **Google Play**, turning on **Hillshade** also offers **Shade Valleys**, off by default, which darkens valleys and
-gorges by how little sky they see, whichever way they face the light. On **FOSS** and **Desktop** builds, the layers sheet
-has an **Offline Terrain** section of its own: frame the area, tap **Start Download**, and the hillshade and
-contours draw automatically from then on, whenever the downloaded area is in view.
+Ombraj kolin ak kontou elevasyon ka telechaje pou itilizasyon san entènèt tou, kidonk yon zòn telechaje toujou montre poukisa yon lyen echwe lè pa gen rezo. Done teren an sòti nan Mapterhorn e yo kredite l sou kat la. Sou **Google Play**, chak rejyon telechaje nan lis **Jesyon san entènèt** gen yon bouton **Telechaje teren**. Teren an mete tèt li nan rejyon sa a epi li pataje limit depo li, epi yon zòn ki twò gwo pou teren mande ou zoom pi pre oswa chwazi yon pi piti rejyon. Yon fwa teren an telechaje, bouton an bay plas a swich **Ombraj kolin** ak **Kontou**, tou de etenn jiskaske ou limen yo. Ombraj kolin desine nan fòs total jiska yon nivo zoom pi lwen pase teren ki pi fon telechaje pou kote sa a, disparèt a mwatye fòs de nivo pi lwen, epi li disparèt nèt a twa nivo; kontou kontinye desine. Sou **Google Play**, limen **Ombraj kolin** ofri tou **Ombre Vallée yo**, etenn pa default, ki fè vallée ak gorj yo pi nwa selon ki kantite syèl yo wè, kèlkeswa ki bò yo fè fas ak limyè a. Sou vèsyon **FOSS** ak **Òdinatè**, fèy kouch yo gen yon seksyon pwòp li **Teren san entènèt**: kadre zòn nan, tape **Kòmanse telechajman**, epi ombraj kolin ak kontou yo desine otomatikman apati lè sa a, chak fwa zòn telechaje a nan ekran an.
 
-On **Google Play**, the **Offline Manager** section also has **Download Terrain Automatically**, on by default. Once you have opened the 3D map or the terrain table on a phone, it keeps terrain for your mesh's area, listed as **3D map area**, and grows it while the app is open. It downloads over mobile data too, so turn it off on a metered plan.
+### Ale san entènèt
 
-### Going offline
+Yon pastil ki di **Deyò entènèt — ap montre done kat sere** parèt sou kat la chak fwa aparèy la pa gen koneksyon rezo. Sou vèsyon **Google Play**, si ou te enpòte yon achiv lokal `.mbtiles`, kat la chanje sou li touswit lè rezo a koupe — pa gen okenn bouton pou sonje — epi li retounen lè ou rekonekte, sa ki mache sèlman si ou pa chwazi yon lòt kat debaz ou menm nan entèval la. Sou vèsyon **FOSS**, yon zòn san entènèt telechaje kontinye desine pou kont li; pastil la sèlman enfòmatif la. **Òdinatè** telechaje teren san entènèt men pa pakè kat debaz, kidonk pastil la enfòmatif la tou.
 
-A pill reading **Offline — showing cached map data** appears over the map whenever the device has no network connection. On **Google Play**
-builds, if you've imported a local `.mbtiles` archive, the map switches to it automatically the moment the
-network drops — no toggle to remember — and switches back once you're reconnected, as long as you haven't
-picked a different base map yourself in between. On **FOSS** builds, a downloaded offline area keeps rendering on
-its own; the pill is purely informational there. **Desktop** downloads offline terrain but no base-map
-packs, so the pill is informational there too.
+## Tèm ki gen rapò
 
-## Related Topics
+- [Nœud](nodes) — gade ak filtre lis nœud ou a
+- [Metrik nœud](node-metrics) — kalite siyal ak istwa pozisyon pou nœud endividyèl yo
+- [Dekouvèt Mesh lokal](discovery) — traceroute ak enfòmasyon vwazen pou konprann topoloji mesh la
+- [Inite ak lokal](units-and-locale) — fòma afichaj distans ak kowòdone
 
-- [Nodes](nodes) — view and filter your node list
-- [Node Metrics](node-metrics) — signal quality and position history for individual nodes
-- [Local Mesh Discovery](discovery) — traceroute and neighbor info for understanding mesh topology
-- [Units & Locale](units-and-locale) — distance and coordinate display formats
+## Kouch pwopagasyon
+
+Paramèt kouch kat yo gen yon seksyon **Pwopagasyon (prevwa tan)**: yon kouch ki gen koulè montre ki kote tan an lonje pòte bann radyo ou an. Li gen yon chwa kalite, yon glisyè transparans, yon glisyè lè (yon prevwa 24 èdtan) ak aktyalizasyon otomatik. Deskripsyon: [Fonksyon MT_SW](mt-sw-features). Done: Open-Meteo.com (CC BY 4.0). Prevwa a telechaje pou **zòn**: ou ka ajoute plizyè (jiska 8), pi piti, pi gwo, pi plis oswa mwens detaye (**Ajoute zòn pou gad sa a**, ak yon chwa detay: nòmal, detaye, trè detaye). Zòn yo ka chevoge; kote yo fè sa, sa ki gen kwadriyaj ki pi fen desine pi wo a. Chak zòn ka gen yon non (yon chan non lè ou ajoute l; ki pa gen non yo rele "Zòn 1, 2…"), e avèk plizyè nan yo, kontou yo desine sou kat la. Chak zòn retire separeman ak bouton poubèl li, epi **Aktyalize tout zòn yo** telechaje yo tout an menm tan, chak nan limit pa l. Zòn yo sove sou aparèy la; aktyalizasyon otomatik mete yo ajou ansanm lè pi ansyen prevwa a gen kèk èdtan.

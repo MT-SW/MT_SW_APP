@@ -1,9 +1,9 @@
 ---
-title: Firmware Updates
-parent: User Guide
+title: Mizajou firmware
+parent: Gid Itilizatè
 nav_order: 13
 last_updated: 2026-12-18
-description: Update your node's firmware over Bluetooth, Wi-Fi, or USB — OTA process, version channels, pre-flight checks, and recovery.
+description: Mete ajou firmware nœud ou a pa Bluetooth, Wi-Fi oswa USB — pwosesis OTA, chèn vèsyon, verifikasyon anvan ak rekiperasyon.
 aliases:
   - firmware
   - update
@@ -11,236 +11,297 @@ aliases:
   - flash
 ---
 
-# Firmware Updates
+# Mizajou firmware
 
-Keep your MT_SW node up to date with the latest firmware for new features, bug fixes, and security improvements.
+Kenbe nœud mesh ou a ajou ak dènye firmware a pou nouvo fonksyon, koreksyon erè ak amelyorasyon sekirite.
 
-## Checking for Updates
+## Chèche mizajou
 
-1. Open **Settings** for the connected node and, under **Advanced**, tap **Firmware Update**. The entry appears only for OTA-capable nodes.
-2. The screen opens with a card for your radio: its picture and name, the firmware it runs, and how the selected release compares: **Up to date**, **Version X is available**, or **Version X is older than this firmware** when installing it would downgrade the radio. **Advanced** on the card shows the PlatformIO target and architecture, for support.
-3. Below the card, pick a release channel. The selected release's notes sit under the **Update** button.
+1. Louvri **Paramèt** pou nœud konekte a epi, anba **Avanse**, tape **Mizajou firmware**. Antre sa a parèt sèlman pou nœud ki kapab OTA.
+2. Ekran an louvri ak yon kat pou aparèy ou a: imaj li ak non li, firmware li kouri, ak jan vèsyon chwazi a konpare: **Ajou**, **Vèsyon X disponib**, oswa **Vèsyon X pi ansyen pase firmware sa a** lè enstale l ta fè aparèy la retounen an aryè. **Avanse** sou kat la montre sib PlatformIO ak achitekti a, pou sipò.
+3. Anba kat la, chwazi yon chèn vèsyon. Nòt vèsyon chwazi a parèt anba bouton **Mete ajou**.
 
-![The radio card with an update available](../../assets/screenshots/firmware_radio_card.png)
+![Kat aparèy la ak yon mizajou disponib](../../assets/screenshots/firmware_radio_card.png)
 
-The app also tells you when the connected node is behind the latest stable release. The **Connect** tab shows a **Firmware update available** card naming the installed and the stable version, and a notification says the same once per node and release. Its button reads **Update** when the app can update the node over the current connection, and opens the Firmware Update screen with the stable release selected. It reads **Open MT_SW_APP Flasher** when the app can't.
+Aplikasyon an di ou tou lè nœud konekte a dèyè dènye vèsyon stab la. Onglet **Konekte** montre yon kat **Mizajou firmware disponib** ki non vèsyon enstale a ak vèsyon stab la, epi yon notifikasyon di menm bagay la yon sèl fwa pou chak nœud ak vèsyon. Bouton an di **Mete ajou** lè aplikasyon an ka mete ajou nœud la sou koneksyon aktyèl la, epi li louvri ekran Mizajou firmware a ak vèsyon stab la chwazi. Li di **Louvri MT_SW_APP Flasher** lè aplikasyon an pa ka.
 
-## Update Methods
+## Metòd mizajou
 
-The Firmware Update screen picks the method from how the node is connected. Its **Update** button carries the method's icon: Bluetooth, Wi-Fi or USB.
+Ekran Mizajou firmware a chwazi metòd la selon jan nœud la konekte. Bouton **Mete ajou** a gen ikòn metòd la: Bluetooth, Wi-Fi oswa USB.
 
-| Connection | nRF52             | ESP32     | RP2040            |
-| ---------- | ----------------- | --------- | ----------------- |
-| Bluetooth  | BLE OTA           | BLE OTA   | —                 |
-| Network    | —                 | Wi-Fi OTA | —                 |
-| USB        | USB File Transfer | —         | USB File Transfer |
+| Koneksyon | nRF52 | ESP32 | RP2040 |
+|---|---|---|---|
+| Bluetooth | BLE OTA | BLE OTA | — |
+| Rezo | — | Wi-Fi OTA | — |
+| USB | USB File Transfer | — | USB File Transfer |
 
-Where the table has no method, the screen says firmware updates are not supported over this connection. Connect another way, or use the [Web Flasher](https://flasher.meshtastic.org).
+Kote tablo a pa gen metòd, ekran an di mizajou firmware pa sipòte sou koneksyon sa a. Konekte yon lòt fason, oswa itilize [Web Flasher](https://flasher.meshtastic.org).
 
-### OTA (Over-The-Air) via Bluetooth
+### OTA (Over-The-Air) pa Bluetooth
 
-The most common update method for Android users:
+Metòd mizajou ki pi komen pou itilizatè Android yo:
 
-> ⚠️ **Warning:** Interrupting a firmware update can leave the node unable to boot. Keep the phone nearby and both devices powered until the update completes.
+> ⚠️ **Avètisman:** Si ou entèwonp yon mizajou firmware, nœud la ka pa kapab demare. Kenbe telefòn oswa òdinatè a toupre epi tou de aparèy yo ak kouran jiskaske mizajou a fini.
 
-1. Ensure your node is connected via Bluetooth.
-2. Navigate to the Firmware Update screen.
-3. Pick **Stable**, **Alpha**, **Nightly** or **Local File**, then select the desired firmware version.
-4. Check the **Before you update** list above the button: the radio is charged or plugged in, this device stays close to it, and the app stays open until it finishes. Over Wi-Fi the second line reads "This device and the radio stay on the same network", over USB "The cable stays plugged in".
-5. Tap **Update**. The update starts right away. With **Erase device during update** on, **Erase and update?** asks first. For **Local File** the button reads **Select Local File** and opens the file picker.
-6. Wait for the update to complete. The screen names the step it is on: **Getting your radio ready**, **Sending firmware**, then **Restarting your radio**. While the app is talking to the radio, **Details** shows what it is doing at that moment.
+1. Asire ou ke nœud ou a konekte pa Bluetooth.
+2. Ale nan ekran Mizajou firmware a.
+3. Chwazi **Stab**, **Alpha**, **Nightly** oswa **Fichye lokal**, epi chwazi vèsyon firmware ou vle a.
+4. Verifye lis **Anvan ou mete ajou, asire ou ke:** ki anwo bouton an: aparèy la chaje oswa branche, telefòn oswa òdinatè ou rete toupre l, epi aplikasyon an rete louvri jiskaske l fini. Sou Wi-Fi dezyèm liy lan di "telefòn oswa òdinatè ou ak aparèy la rete sou menm rezo a", sou USB "kab la rete branche".
+5. Tape **Mete ajou**. Mizajou a kòmanse touswit. Ak **Efase aparèy pandan mizajou** limen, **Efase epi mete ajou?** mande premye. Pou **Fichye lokal**, bouton an di **Chwazi fichye lokal** epi louvri chwazè fichye a.
+6. Tann mizajou a fini. Ekran an di etap li ye a: **Prepare aparèy ou**, **Voye firmware**, epi apre sa **Rekòmanse aparèy ou**. Pandan aplikasyon an ap pale ak aparèy la, **Detay** montre sa li ap fè nan moman sa a.
 
-![The checklist above the Update button](../../assets/screenshots/firmware_checklist.png)
+![Lis verifikasyon ki anwo bouton Mete ajou a](../../assets/screenshots/firmware_checklist.png)
 
-![Sending firmware, with the transfer's progress](../../assets/screenshots/firmware_sending.png)
+![Ap voye firmware, ak pwogrè transfè a](../../assets/screenshots/firmware_sending.png)
 
-While the update downloads, processes, uploads or verifies, the screen stays on. During an update, including the bootloader review, the system back button or gesture and the arrow in the top bar ask **Stop update?** with **Stop** and **Keep going**. A node that is mid-update stays in update mode until you finish or recover it. You can also tap **Play Chirpy Hop** to play a short runner game: tap to jump, swipe down to crouch. The update's progress stays visible above the game, and back returns to the update screen. When the update finishes or fails, the game stops and offers **Back to update**. Your best score is kept on this device.
+Pandan mizajou a ap telechaje, trete, voye oswa verifye, ekran an rete limen. Pandan yon mizajou, ansanm ak revizyon bootloader a, bouton retou sistèm nan oswa jès retou a ak flèch anwo a mande **Sispann mizajou?** ak **Sispann** ak **Kontinye**. Yon nœud ki nan mitan yon mizajou rete nan mòd mizajou jiskaske ou fini oswa rekipere l. Ou ka tou tape **Jwe Chirpy Hop** pou jwe yon ti jwèt kouri: tape pou sote, glise anba pou bese. Pwogrè mizajou a rete vizib anba jwèt la, epi retou a retounen sou ekran mizajou a. Lè mizajou a fini oswa echwe, jwèt la kanpe epi li ofri **Retounen nan mizajou**. Pi bon pwen ou a sove sou aparèy sa a.
 
-![Firmware checking for updates](../../assets/screenshots/firmware_checking.png)
+![Firmware ap cheche mizajou](../../assets/screenshots/firmware_checking.png)
 
-Some boards ship with a bootloader that cannot take a Bluetooth update. For these, the screen shows a warning card before you start, with a hint for the board where one exists. **Don't show again for this device** hides it for that node. When a stock nRF bootloader limits how fast the upload can run, the screen says so during the upload, and again on the success screen, with a link to the MT_SW nRF52 Bootloader, which makes Bluetooth updates much faster.
+Gen kèk kat ki vini ak yon bootloader ki pa kapab resevwa yon mizajou Bluetooth. Pou yo, ekran an montre yon kat avètisman anvan ou kòmanse, ak yon konsèy pou kat la lè li egziste. **Pa montre ankò pou aparèy sa a** kache li pou nœud sa a. Lè yon bootloader nRF estòk limite vitès telechajman an, ekran an di sa pandan telechajman an, epi ankò sou ekran siksè a, ak yon lyen ki mennen nan Meshtastic nRF52 Bootloader, ki fè mizajou Bluetooth yo pi rapid.
 
-#### Erase device during update
+#### Efase aparèy pandan mizajou
 
-Where the app offers it, an **Erase device during update** switch appears above the update button. It is a per-update opt-in and is never remembered.
+Kote aplikasyon an ofri l, yon bouton **Efase aparèy pandan mizajou** parèt anwo bouton mizajou a. Se yon chwa pou chak mizajou epi li pa janm sonje.
 
-| Method          | What erasing does                                                                                                                      |
-| --------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| BLE / Wi-Fi OTA | Factory-resets the device once the update is verified. All settings and Bluetooth pairing are removed. |
-| USB             | Wipes the device's flash completely, then installs the selected firmware from scratch.                                 |
+| Metòd | Sa efasman an fè |
+|---|---|
+| BLE / Wi-Fi OTA | Remèt aparèy la nan konfigirasyon faktori apre yo fin verifye mizajou a. Tout paramèt ak jimelaj Bluetooth yo retire. |
+| USB | Efase tout flash aparèy la nèt, epi enstale firmware chwazi a depi nan konmansman. |
 
-It is not offered for a local firmware file, during a recovery update, or over USB in the desktop app — the USB erase runs the Android-only maintenance sequence below. Over USB it is offered for nRF52 and RP2040 nodes only, and when the app can't erase one safely, the switch is shown disabled with the reason. Afterwards the device needs setting up — and pairing — again.
+Yo pa ofri l pou yon fichye firmware lokal oswa pandan yon mizajou rekiperasyon; efasman USB a mache ak sekans antretyen ki anba a (Android ak òdinatè). Sou USB yo ofri l sèlman pou nœud nRF52 ak RP2040, e lè aplikasyon an pa kapab efase youn san danje, bouton an parèt dezaktive ak rezon an. Apre sa, aparèy la bezwen konfigirasyon ak jimelaj ankò.
 
-### OTA via Wi-Fi (network-connected ESP32)
+### Materyèl ki pa konnen: chwazi kalite a
 
-When an ESP32 node is connected over the network rather than Bluetooth, the app offers **Wi-Fi OTA**, which pushes the same update over TCP:
+Lè aplikasyon an pa kapab di ki materyèl sa a ye (yon kat fèt nan kay / PRIVATE_HW, oswa yon pò oswa aparèy chwazi san koneksyon), ekran mizajou a montre bouton **ESP32**, **nRF52** ak **RP2040**. Chwa a detèmine ki enstalatè ki itilize; apre sa ou chwazi pwòp fichye ou. Yon kalite ki pa kapab flash sou koneksyon aktyèl la parèt grizi. Tout vèsyon (kab kote sistèm nan sipòte l). San koneksyon, bouton yo parèt sèlman apre ou chwazi **Pa sou lis la (DIY oswa lòt)** nan fen lis modèl yo. Kestyon an ak antre sa a parèt sèlman ak fichye lokal la, paske pa gen anyen pou telechaje pou yon kat konsa.
 
-1. Connect to the node over the network (see [Connections](connections)).
-2. Open the Firmware Update screen and pick a version.
-3. Tap **Update**. Keep the node and phone on the same network for the whole transfer.
+### ESP32 pa Bluetooth san koneksyon ak aplikasyon an
 
-Wi-Fi OTA installs the ESP32 app image, a `.bin` file, rather than the `.uf2` a USB update uses. The app selects the right file from the release for you.
+Yon ESP32 ki mache men ki pa konekte ak aplikasyon an ka chwazi nan lis aparèy Bluetooth yo (onglet "Lòt aparèy"), bay modèl li, epi flash ak yon fichye. Aplikasyon an voye aparèy la dirèkteman lòd mòd OTA a epi li ekri fichye a pa Bluetooth.
 
-### In-App USB Update
+Li mache sèlman si aparèy la deja gen yon patisyon OTA (sa depann de jan li te enstale; aplikasyon an pa kapab chanje l). San l, aparèy la refize epi pa gen anyen ki chanje. Li mache tou pa sou yon aparèy ki gen mòd jere limen. Si pa gen patisyon OTA, konekte aparèy la ak yon kab epi fè yon enstalasyon konplè nan aplikasyon an (faktori / fichye konplè, ak pwòp fichye konplè ou soti nan distribisyon nou an). Yon enstalasyon konplè efase paramèt, kanal ak kle yo, kidonk sove yon kopi sovgad done ou anvan. Apre sa patisyon OTA a la.
 
-When your nRF52 or RP2040 node is connected over **USB/serial** (rather than Bluetooth), the Firmware Update screen offers **USB File Transfer**. The app restarts the device into update mode, then shows **Update over USB** as numbered steps: the first, putting the radio in update mode, is already done, and **Choose drive** asks for the device's drive, then the app writes the `.uf2` file onto it. On desktop that step reads **Save firmware** and saves the file through a file picker. This option appears only on a USB/serial connection. It is not available over Bluetooth, and ESP32 nodes have no USB update path in the app.
+### OTA pa Wi-Fi (ESP32 konekte sou rezo)
 
-![Update over USB as numbered steps, as desktop shows them](../../assets/screenshots/firmware_usb_steps.png)
+Lè yon nœud ESP32 konekte sou rezo olye de Bluetooth, aplikasyon an ofri **Wi-Fi OTA**, ki voye menm mizajou a sou TCP:
 
-The web app runs the same update over Web Serial: it reboots the node into DFU mode and saves the `.uf2` through the browser's save dialog; pick the node's DFU drive there. Where the browser has no save dialog the file arrives as a download instead, and the update finishes only once you copy it to that drive. It is the only update the web app offers; Bluetooth updates and ESP32 nodes need the Android or desktop app, or the [Web Flasher](https://flasher.meshtastic.org). The release list downloads only on sites the firmware host allows, so a self-hosted copy of the web app updates from a local file.
+1. Konekte ak nœud la sou rezo (gade [Koneksyon](connections)).
+2. Louvri ekran Mizajou firmware a epi chwazi yon vèsyon.
+3. Tape **Mete ajou**. Kenbe nœud la ak telefòn oswa òdinatè ou sou menm rezo a pandan tout transfè a.
 
-A vendor nRF bootloader supplied as a `.zip` (e.g. RAK WisBlock RAK4631) can't be copied to the drive. Use the app's bootloader upgrade, or flash the `.zip` with a serial DFU tool such as `adafruit-nrfutil`. A bootloader supplied as an `update-....uf2` **can** be installed by copying it to the drive; that is how the app's own bootloader upgrade works. The app surfaces a hint when the serial-only route applies.
+Wi-Fi OTA enstale imaj aplikasyon ESP32 la, yon fichye `.bin`, olye de `.uf2` yon mizajou USB itilize. Aplikasyon an chwazi fichye ki kòrèk la nan vèsyon an pou ou.
 
-### Factory Erase and Bootloader Upgrade
+#### Premye fwa sou yon ESP32 ak firmware MT_SW: fichye konplè a (`-full.bin`)
 
-On a **USB/serial** connection, nRF52 and RP2040 devices can be wiped as part of an update — that is the **Erase device during update** opt-in described earlier on this page. nRF52 devices additionally offer **Upgrade bootloader** where an upgraded bootloader is published for the board; RP2040 devices run no Adafruit bootloader, so they never see it. The upgrade installs the [MT_SW nRF52 Bootloader](https://github.com/meshtastic/nRF52_Bootloader) release named on the card.
+Mizajou sou lè (OTA) ki soti nan aplikasyon sa a mache sou yon ESP32 sèlman apre ou fin flash yon fichye konplè espesyal (`-full.bin`) yon sèl fwa.
 
-Both are Android-only. They depend on Android's update-drive checks, so the desktop app does not show them — use the [Web Flasher](https://flasher.meshtastic.org) there instead.
+- Flash fichye sa a soti nan yon paj web: web flasher orijinal la oswa yon lòt. Flash li soti nan aplikasyon sa a pa pral mache.
+- **Avètisman:** fichye a efase tout paramèt aparèy la. Premyèman fè yon sovgad paramèt yo, apre sa flash fichye a, apre sa restore paramèt yo.
+- Apre sa, chak mizajou ki vini sou Wi-Fi mache nan aplikasyon sa a.
+- Si ou deja flash firmware orijinal la ak web flasher la epi ou itilize opsyon efasman an, ou gen sa deja e ou ka mete ajou touswit.
+- Si ou bezwen yon `-full.bin` pou aparèy ou a, mande ekip MT_SW la epi di yo ki materyèl ou genyen.
 
-Select a firmware version before either one: the app hides both until a release is chosen, because the firmware is reinstalled after the device is wiped or the new bootloader is written.
+Menm enfòmasyon an parèt sou ekran Mizajou firmware a lè ou chwazi **Fichye lokal** pou yon ESP32.
 
-Both a USB erase and a bootloader upgrade write two files in turn, so you are asked to choose the device's update drive twice: once for the erase or bootloader image, then again for the firmware. Each pass shows its numbered steps. An erase starts as soon as you tap **Choose drive** and pick the drive; a bootloader upgrade first shows the installed and latest versions, and nothing is written until you tap **Install bootloader**. **Skip** reinstalls the firmware without it.
+### ESP32 pa USB (Android ak òdinatè)
 
-The app reads `INFO_UF2.TXT` from the drive you select to confirm it really is the device's update drive and to identify the board before writing anything.
+**Chwa ak zouti:** "Mizajou lojisyèl" oswa "Enstalasyon konplè"; paramèt avanse yo dèyè roulman an.
 
-For a bootloader upgrade, the app also reads the installed bootloader version from `INFO_UF2.TXT` and shows it next to the latest release before writing anything. When the running firmware doesn't report its bootloader, the installed version appears only once the device has restarted into update mode. If the two match, the bootloader is left as it is: tap **Next** to reinstall the firmware. Otherwise choose **Install bootloader** to write it, or **Skip** to reinstall the firmware without changing it.
+**Zouti ESP32 (Android ak òdinatè).** Sovgad otomatik paramèt anvan flash (ou ka etenn li), verifye si fichye a antre nan patisyon an, sovgad konplè memwa nan yon fichye, enfòmasyon chip ak yon monitè seri. Poko eseye sou yon aparèy. Sovgad yo gen kle aparèy la, pa pataje yo.
 
-![The installed and latest bootloader before anything is written](../../assets/screenshots/firmware_bootloader_review.png)
+**Lòt opsyon USB ESP32.** Dèyè roulman ESP32 la: telechajman konprese (aktive pa default), vitès jiska 921600, adrès pare pou fichye siplemantè ak efasman memwa ak konfimasyon. Gwosè flash la li nan chip la. Poko eseye sou yon aparèy.
 
-On nRF52 the app must already know which Bluetooth stack your device uses before it starts, because it can't read the bootloader until the device has rebooted. If it can't confirm the stack, it refuses to erase and points you at the [Web Flasher](https://flasher.meshtastic.org) instead. In the Web Flasher, choosing the wrong Bluetooth stack can leave the node recoverable only with a hardware programmer.
+**Enstalasyon pwòp soti nan yon vèsyon pa USB.** Ak enstalasyon konplè limen, aplikasyon an telechaje .factory.bin aparèy la pou kont li. Poko eseye sou yon aparèy.
 
-Once the drive is readable, how an nRF52 device is erased depends on its bootloader:
+Konekte aparèy la ak yon kab epi konekte ak li pa USB. Yon fichye aplikasyon senp ekri sèlman aplikasyon an. Fichye faktori ak konplè bezwen "Enstalasyon konplè". Mòd avanse a pèmèt yon adrès, plis fichye, efase flash la (sèlman enstalasyon konplè) ak ekriti pi rapid. iPhone/iPad pa pèmèt sa.
 
-- **Newer bootloaders erase themselves.** A bootloader that advertises factory-erase support in `INFO_UF2.TXT` (OTAFIX 2.4 and later) takes a single, board-agnostic erase file. The bootloader wipes your settings, channels, keys and the stored node list itself, leaves the installed firmware in place, and comes back as an update drive a second or two later for the firmware file. There is no Bluetooth-stack choice to get wrong on this path.
-- **Older bootloaders need a Bluetooth-stack-specific erase.** On these the app writes a small erase program matched to your device's Bluetooth stack, then starts it over the serial port. If the drive reports a different stack than expected, the app refuses rather than guessing.
+### Mizajou USB nan aplikasyon an
 
-The app picks the path from what the drive reports; you don't choose it.
+Lè nœud nRF52 oswa RP2040 ou konekte sou **USB/seri** (olye de Bluetooth), ekran Mizajou firmware a ofri **USB File Transfer**. Aplikasyon an rekòmanse aparèy la nan mòd mizajou, epi li montre **Mizajou sou USB** kòm etap ki nimewote: premye a, mete aparèy la nan mòd mizajou, fèt deja, epi **Chwazi lektè** mande lektè aparèy la, apre sa aplikasyon an ekri fichye `.uf2` la sou li. Sou òdinatè etap sa a di **Sove firmware** epi li sove fichye a ak yon chwazè fichye. Opsyon sa a parèt sèlman sou yon koneksyon USB/seri. Li pa disponib pa Bluetooth, e nœud ESP32 yo pa gen chemen mizajou USB nan aplikasyon an.
 
-### Bootloader version and upgrade over Bluetooth
+![Mizajou sou USB kòm etap ki nimewote, jan òdinatè a montre yo](../../assets/screenshots/firmware_usb_steps.png)
 
-An nRF52 node on firmware that reports its bootloader version shows it while it runs. The device card on the firmware screen then shows a **Bootloader** row with the latest release beside it, on any connection. Every bootloader before 2.6.0 reports the same value, so those read **Bootloader: older than 2.6.0**. A node that reports no version shows no row. A node that reports the latest release isn't offered an upgrade.
+Aplikasyon web la fè menm mizajou a sou Web Serial: li rekòmanse nœud la nan mòd DFU epi li sove `.uf2` la ak fenèt sove navigatè a; chwazi lektè DFU nœud la la. Kote navigatè a pa gen fenèt sove a, fichye a rive kòm telechajman, epi mizajou a fini sèlman lè ou kopye l sou lektè sa a. Se sèl mizajou aplikasyon web la ofri; mizajou Bluetooth ak nœud ESP32 bezwen aplikasyon Android oswa òdinatè a, oswa [Web Flasher](https://flasher.meshtastic.org). Lis vèsyon yo telechaje sèlman sou sit ki pèmèt sèvè firmware a; yon kopi pwòp aplikasyon web la mete ajou soti nan yon fichye lokal.
 
-The screen offers **Upgrade bootloader** over Bluetooth when all of these hold:
+Yon bootloader nRF vendè ki bay kòm yon `.zip` (pa egzanp RAK WisBlock RAK4631) pa ka kopye sou lektè a. Itilize mizajou bootloader aplikasyon an, oswa flash `.zip` la ak yon zouti DFU seri tankou `adafruit-nrfutil`. Yon bootloader ki bay kòm yon `update-....uf2` **ka** enstale lè ou kopye l sou lektè a; se konsa mizajou bootloader aplikasyon an pwòp fonksyone. Aplikasyon an montre yon konsèy lè chemen sèlman seri a aplike.
 
-- the node is connected over Bluetooth
-- it reports a bootloader older than the latest release
-- a firmware version is selected
+### Efasman faktori ak mizajou bootloader
 
-Unplug the USB cable before starting. With a cable attached, the new bootloader comes up as an update drive, not over Bluetooth, and the app cannot send the firmware.
+Sou yon koneksyon **USB/seri**, aparèy nRF52 ak RP2040 yo ka efase kòm yon pati nan yon mizajou — sa a se opsyon **Efase aparèy pandan mizajou** ki dekri pi wo sou paj sa a. Aparèy nRF52 ofri anplis **Mete bootloader ajou** lè yon bootloader amelyore pibliye pou kat la; aparèy RP2040 pa gen bootloader Adafruit, kidonk yo pa janm wè l. Mizajou an enstale [Meshtastic nRF52 Bootloader](https://github.com/meshtastic/nRF52_Bootloader) vèsyon ki nonmen sou kat la.
 
-The app sends the new bootloader over Bluetooth, then reinstalls the selected firmware, because writing the bootloader erases it. The whole upgrade takes about 10 minutes. Afterward the **Bootloader** row shows the latest release.
+Tou de mache sou Android ak òdinatè (sou òdinatè ou chwazi dosye lektè aparèy la). iPhone/iPad pa gen yo — itilize [Web Flasher](https://flasher.meshtastic.org) sou yon òdinatè.
 
-Before writing, the app verifies the download and reads the board name from the bootloader. If the package fails verification, nothing is written. Over Bluetooth the upgrade works only on a bootloader that uses Legacy DFU. On any other the update stops with nothing written and the app tries to return the node to its firmware. If it stays in update mode, see [Update Stuck](#update-stuck). If the bootloader names a different board or none, nothing is written and the node restarts into its firmware.
+Chwazi yon vèsyon firmware anvan youn oswa lòt: aplikasyon an kache tou de jiskaske yo chwazi yon vèsyon, paske firmware a reenstale apre aparèy la efase oswa apre yo ekri nouvo bootloader la.
 
-A node that doesn't come back over Bluetooth after the bootloader is written can be finished either way: install the firmware from its update drive over USB, or unplug it, reset it, and use **Resume firmware update** on the **Connect** tab.
+Yon efasman USB ak yon mizajou bootloader ekri de fichye youn apre lòt, kidonk yo mande ou chwazi lektè mizajou aparèy la de fwa: yon fwa pou imaj efasman an oswa bootloader la, ankò apre pou firmware a. Chak pasaj montre etap ki nimewote li yo. Yon efasman kòmanse touswit ke ou tape **Chwazi lektè** epi chwazi lektè a; yon mizajou bootloader montre anvan tout bagay vèsyon ki enstale ak dènye vèsyon an, epi pa gen anyen ki ekri jiskaske ou tape **Enstale bootloader**. **Sote** reenstale firmware a san l.
 
-### What the nRF52 bootloader does
+Aplikasyon an li `INFO_UF2.TXT` nan lektè ou chwazi a pou konfime ke se vre lektè mizajou aparèy la epi pou idantifye kat la anvan li ekri anyen.
 
-Version 2.6.0 and later of the MT_SW nRF52 Bootloader does the following while the update drive is up.
+Pou yon mizajou bootloader, aplikasyon an li tou vèsyon bootloader ki enstale a nan `INFO_UF2.TXT` epi li montre l akote dènye vèsyon an anvan li ekri anyen. Lè firmware k ap mache a pa rapòte bootloader li, vèsyon ki enstale a parèt sèlman apre aparèy la fin rekòmanse nan mòd mizajou. Si de yo koresponn, bootloader la rete jan li ye: tape **Swivan** pou reenstale firmware a. Otreman, chwazi **Enstale bootloader** pou ekri l, oswa **Sote** pou reenstale firmware a san chanje l.
 
-- **Backup.** `CURRENT.UF2` on the drive is a copy of the installed firmware. Copy it off to back up, or back onto the drive to reinstall.
-- **Screen.** On a node with a screen, the title reads BOOTLOADER, ERASE, WRONG FILE or NO FIRMWARE, and a progress bar shows the copy.
-- **Fault report.** After a fault the bootloader records it once, and the app shows **Bootloader reported a fault:** with the `id`, `pc` and `info` values the first time it reads the drive during a USB update.
-- **Wrong file.** A firmware file the board cannot take is refused as WRONG FILE.
-- **Interrupted copy.** If the cable is pulled mid-copy, the node has no firmware. Plug it in again and copy the firmware once more.
-- **Idle.** After 6 minutes with no update activity, a node with firmware boots it. A node with no firmware keeps waiting.
-- **Single-button boards.** The T1000-E and the MeshTracker X1 have no reset button. Hold the button for about 3 seconds while the node powers on to enter update mode. Eject the drive from the computer to leave without copying a file. The app's USB update needs no button.
+![Bootloader ki enstale a ak dènye a anvan anyen pa ekri](../../assets/screenshots/firmware_bootloader_review.png)
 
-### Other Flashing Options
+Sou nRF52 aplikasyon an dwe deja konnen ki pil Bluetooth aparèy ou a itilize anvan li kòmanse, paske li pa kapab li bootloader la jiskaske aparèy la fin rekòmanse. Si li pa kapab konfime pil la, li refize efase epi li voye ou nan [Web Flasher](https://flasher.meshtastic.org) olye. Nan Web Flasher, chwazi move pil Bluetooth ka kite nœud la rekiperab sèlman ak yon pwogramè materyèl.
 
-For recovery or when neither OTA nor in-app USB is available:
+Lè lektè a ka li, fason yon aparèy nRF52 efase depann de bootloader li:
 
-- Use the [Meshtastic Web Flasher](https://flasher.meshtastic.org)
-- Or the [Meshtastic CLI tool](https://meshtastic.org/docs/getting-started/flashing-firmware) on desktop
+- **Bootloader pi resan yo efase tèt yo.** Yon bootloader ki anonse sipò efasman faktori nan `INFO_UF2.TXT` (OTAFIX 2.4 ak pi resan) pran yon sèl fichye efasman, ki pa depann de kat la. Bootloader la efase paramèt ou, kanal, kle ak lis nœud ki sove a pou kont li, kite firmware ki enstale a la, epi li tounen kòm yon lektè mizajou yon oswa de segonn apre pou fichye firmware a. Pa gen chwa pil Bluetooth pou fè erè sou chemen sa a.
+- **Bootloader pi ansyen yo bezwen yon efasman ki espesifik a pil Bluetooth.** Sou yo, aplikasyon an ekri yon ti pwogram efasman ki matche ak pil Bluetooth aparèy ou a, epi li kòmanse l sou pò seri a. Si lektè a rapòte yon lòt pil pase sa ki te atann, aplikasyon an refize olye de devine.
 
-## Version Channels
+Aplikasyon an chwazi chemen an dapre sa lektè a rapòte; ou pa chwazi l.
 
-| kanal      | Deskripsyon                                                                                                                                                                                       |
-| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Stable     | Recommended for most users; tested releases                                                                                                                                                       |
-| Alpha      | Preview releases; may contain bugs                                                                                                                                                                |
-| Local File | Flash a firmware file you select yourself, instead of a downloaded release. The button reads **Select Local File**, and the app asks you to confirm the file name before flashing |
+Menm jan ak Bluetooth, **Mete bootloader ajou** mande ki bootloader pou enstale (gade anba a) ak sa pou mete tounen: **pwòp fichye .uf2 ou** oswa vèsyon ofisyèl la, ki ekri sèlman lè ou chwazi l, apre yon avètisman.
 
-## Pre-Update Checklist
+### Vèsyon bootloader ak mizajou sou Bluetooth
 
-Before updating:
+Yon nœud nRF52 sou firmware ki rapòte vèsyon bootloader li montre l pandan l ap mache. Kat aparèy la sou ekran firmware a montre lè sa a yon liy **Bootloader** ak dènye vèsyon an akote, sou nenpòt koneksyon. Tout bootloader anvan 2.6.0 rapòte menm valè a, kidonk yo parèt **Bootloader: pi ansyen pase 2.6.0**. Yon nœud ki pa rapòte okenn vèsyon montre pa gen liy.
 
-- [ ] Battery above 50%, recommended. The app itself refuses to start an update only when the node reports 10% or less
-- [ ] A stable connection over the method you're updating with: Bluetooth, Wi-Fi, or USB
-- [ ] Note your current settings (they may reset on major version changes)
-- [ ] Check the release notes for breaking changes
-- [ ] Update the MT_SW app itself, before or alongside firmware updates, to ensure compatibility
+Ekran an ofri **Mete bootloader ajou** sou Bluetooth lè tout bagay sa yo vre:
 
-## Post-Update
+- nœud la konekte pa Bluetooth
 
-After the firmware is written, the app verifies the update and waits for the device to come back online:
+Apre ou tape bouton an, ou chwazi **ki bootloader** pou enstale:
 
-![Restarting your radio while the app waits for it to reconnect](../../assets/screenshots/firmware_verifying.png)
+- **Dènye vèsyon** (default). Si aparèy la deja genyen l, pa gen anyen ki ekri.
+- **Lòt vèsyon**, ansyen yo tou, soti nan lis vèsyon yo ki li sou entènèt; telechajman an verifye ak sòm kontwòl li.
+- **Pwòp fichye bootloader ou**: `.zip` sou Bluetooth, `.uf2` sou USB.
 
-Once the update succeeds:
+Dènye pakè bootloader telechaje a rete nan aplikasyon an: menm yon an ka enstale ankò san entènèt, epi lis vèsyon yo nan dènye telechajman an rete disponib. Firmware orijinal la toujou telechaje soti sou entènèt.
 
-- The node reboots automatically
-- The Bluetooth connection re-establishes
-- Verify your settings are intact
-- Confirm the new version on the radio card at the top of the Firmware Update screen — it's also shown on the node's detail page and the Connections screen
+Sou ekran mizajou a, **Bootloader ki sove** kenbe pakè pou jiska 5 modèl (yon vèsyon pou chak modèl) pou kote ki pa gen entènèt. Yon pakè ki sove itilize pou kont li. Lè yon vèsyon pi nouvo sòti, **Mete ajou** telechaje l pou modèl ki sove yo, **Ranplase** chanje yon modèl pou yon lòt, epi **Efase** libere yon plas. Pote pwòp fichye firmware ou.
 
-![Firmware update success](../../assets/screenshots/firmware_success.png)
+Lè ou sove, ou chwazi **modèl ak vèsyon**. Lè yon pi nouvo sòti, ekran mizajou a mande si li dwe telechaje l pou tout modèl ki sove yo, pou yonn, oswa pa kounye a. **Bootloader ak men** (yon kat nRF52 fèt nan kay oswa yon ki pa gen modèl li konnen) pèmèt ou chwazi yon modèl ak vèsyon, telechaje l yon fwa oswa sove l, epi enstale l ak pwòp fichye firmware ou. Non modèl la pa verifye lè sa a: yon move chwa ka rann aparèy la enitil.
 
-## Troubleshooting
+**nRF pa kab** (Android ak òdinatè): ak yon aparèy nRF52, konekte oswa chwazi nan lis la, ekran mizajou a ofri **Mete bootloader ajou** ak **Efase** (efase sèlman, oswa efase epi enstale firmware a). Aplikasyon an rekòmanse aparèy la nan mòd mizajou pou kont li (konekte, oswa chwazi nan lis pò yo); si pa gen lektè ki parèt, peze RESET de fwa. Apre sa chwazi lektè a. Sou Bluetooth yo ka enstale yon bootloader tou sou yon aparèy chwazi san koneksyon (**Mete bootloader ajou**).
 
-### Update Stuck
+**Efasman nRF52 sou Bluetooth (tout vèsyon).** Bouton **Efase** an mache tou sou Bluetooth, tou sou iPhone/iPad ak san entènèt: aplikasyon an voye pwòp ti pwogram li, ki efase paramèt, kanal, kle, lis nœud ak jimelaj sou nRF52840, epi apre sa enstale firmware a oswa kite aparèy la nan mòd mizajou. Bootloader a pa chanje; memwa ekstèn lan pa efase. Anvan nenpòt efasman (kab tou) aplikasyon an mande yon dezyèm fwa epi ou dwe tcheke yon bwat. Poko eseye sou yon aparèy.
 
-If the update appears frozen:
+Mizajou: yon aparèy ki rekòmanse pandan yon ekriti lektè a pa rapòte ankò kòm yon echèk; yon konsèy pou debranche USB pandan yon mizajou bootloader. Kalite lè: endis VOC ak NOx.
 
-- Give it a minute. After writing the image the app waits up to **60 seconds** for the node to come back and report its new version, so a pause at the verify step is expected.
-- If it is still stuck after that, power-cycle the node.
-- Attempt the update again.
+Jiska 5 vèsyon firmware ofisyèl ka sove pou sèvis sou teren anba roulman ekran mizajou a; pa kab, aplikasyon an ofri pou enstale firmware a apre bootloader la.
 
-The message **Verification timed out. Device did not reconnect in time.** means the image was written but the node did not come back within that window. **Try again** waits for the node again without writing anything, and **Done** leaves the screen. If the node still doesn't return, power-cycle it, then reopen the Firmware Update screen and check the version on the radio card before re-running the update.
+Fichye efasman yo sove ak bootloader yo anba roulman an.
 
-### The update didn't finish
+Ekran an gen yon sèl bouton **Mete bootloader ajou**; chwazi modèl ak vèsyon ak men louvri nan fenèt pa l (touswit sou Bluetooth). **Efase** grize lè li pa kapab itilize.
 
-When an update stops, the screen reads **The update didn't finish** with what to do next. Where the only explanation is a technical error, it says the update stopped before it finished, and **Details** shows that error. **Try again** checks the node again; when a Bluetooth update left it waiting in update mode, the screen offers the recovery update instead.
+Sou Bluetooth bouton **Mete bootloader ajou** rekòmanse aparèy la nan mòd mizajou pou kont li (tout vèsyon).
 
-![Firmware update error](../../assets/screenshots/firmware_error.png)
+Bootloader ki sove louvri soti nan **roulman** ki nan baryè anwo ekran mizajou a, ak nenpòt aparèy (ESP32 tou) oswa pa gen.
 
-### Your radio didn't go into update mode
+**Avètisman:** yon bootloader move, andomaje oswa pi ansyen ka rann aparèy la enitil pou tout tan. Yon lòt vèsyon oswa yon fichye pa pa ou mande "Mwen konprann risk la". Aplikasyon an pa kapab verifye si pwòp fichye ou a konvni ak kat la.
 
-An nRF52 radio on a bootloader older than 2.6.0 often restarts straight back into its firmware when a Bluetooth update asks it to wait in update mode. The screen says so when all of these hold: the radio took the Bluetooth update's restart request, no scan then found it in update mode, its bootloader is older than 2.6.0 or unreported, and the app has a newer bootloader for that board. Update the bootloader over USB, then try the Bluetooth update again: on Android, connect the radio to the app with a cable and tap **Upgrade bootloader** on **Firmware Updates**; from a computer, follow [Update the nRF52 bootloader](https://meshtastic.org/docs/getting-started/flashing-firmware/nrf52/update-nrf52-bootloader/), the guide **Learn more** opens. If the bootloader is already current, forget the radio in the phone's Bluetooth settings, pair it again and retry: a stale pairing can also keep it from going into update mode.
+Aplikasyon an mande tou kisa pou enstale apre bootloader la: **pwòp fichye OTA .zip ou** oswa vèsyon orijinal la. Orijinal la enstale sèlman lè ou chwazi l, apre yon avètisman ki di ke lòt firmware (pa egzanp MT_SW_FIRMWARE) ta pèdi kèk fonksyon. Lè aparèy la mache ak yon firmware ki pi nouvo pase ofisyèl yo, se sèlman pwòp fichye ou ki ofri.
 
-### Radio Won't Boot After Update
+Debranche kab USB a anvan ou kòmanse. Ak yon kab branche, nouvo bootloader la parèt kòm yon lektè mizajou, pa sou Bluetooth, epi aplikasyon an pa kapab voye firmware a.
 
-A Bluetooth update that stops partway can leave the node waiting in bootloader mode. While the app is disconnected, the **Connect** tab then shows a **Finish updating** card naming the node. Tap **Resume firmware update** and keep the node nearby so the app can re-flash it, or dismiss the card if the update can't be finished from the phone.
+Aplikasyon an voye nouvo bootloader la sou Bluetooth, apre sa enstale fichye ou a oswa vèsyon orijinal la, paske ekri bootloader la efase l. Tout mizajou a pran anviwon 10 minit. Apre sa liy **Bootloader** a montre dènye vèsyon an.
 
-If the app told you the Bluetooth update could not be finished, follow the instruction it gave: connect the node over USB and save the firmware onto its update drive. A serial DFU tool such as `adafruit-nrfutil` also works from a computer. A stock nRF bootloader cannot reliably complete an interrupted over-the-air update.
+Anvan li ekri, aplikasyon an verifye telechajman an epi li li non kat la nan bootloader la. Si pakè a echwe verifikasyon, pa gen anyen ki ekri. Sou Bluetooth mizajou a mache sèlman sou yon bootloader ki itilize Legacy DFU. Sou nenpòt lòt, mizajou a kanpe san anyen ki ekri epi aplikasyon an eseye remete nœud la nan firmware li. Si li rete nan mòd mizajou, gade [Mizajou bloke](#mizajou-bloke). Si bootloader la nonmen yon lòt kat oswa pa nonmen okenn, pa gen anyen ki ekri epi nœud la rekòmanse nan firmware li.
 
-On the MT_SW nRF52 Bootloader 2.6.0 and later, a dropped Bluetooth update can start over, and where the node waits depends on its power:
+Yon nœud ki pa retounen sou Bluetooth apre bootloader la ekri ka fini nan youn nan de fason: enstale firmware a soti nan lektè mizajou li pa USB, oswa debranche l, rekòmanse l, epi itilize **Repran mizajou firmware** nan onglet **Konekte**.
 
-- On battery, it waits for the Bluetooth update, so **Resume firmware update** can reach it.
-- Plugged into a computer, it shows NO FIRMWARE and comes up as its update drive, not over Bluetooth. Copy your board's firmware `.uf2` onto the drive, or use the [Web Flasher](https://flasher.meshtastic.org). Unplug it to resume over Bluetooth. The app's USB update cannot start here.
+### Sa bootloader nRF52 la fè
 
-Otherwise, if your node fails to boot:
+Vèsyon 2.6.0 ak pi resan nan Meshtastic nRF52 Bootloader fè bagay sa yo pandan lektè mizajou a ap mache.
 
-1. Try connecting via USB to a computer
-2. Use the web flasher in recovery/DFU mode
-3. Flash a known-good firmware version
-4. Check the MT_SW Discord for device-specific recovery steps
+- **Sovgad.** `CURRENT.UF2` sou lektè a se yon kopi firmware ki enstale a. Kopye l pou fè sovgad, oswa mete l tounen sou lektè a pou reenstale.
+- **Ekran.** Sou yon nœud ki gen ekran, tit la di BOOTLOADER, ERASE, WRONG FILE oswa NO FIRMWARE, epi yon bann pwogrè montre kopi a.
+- **Rapò erè.** Apre yon erè, bootloader enrejistre l yon fwa, epi aplikasyon an montre **Bootloader rapòte yon erè:** ak valè `id`, `pc` ak `info` yo premye fwa li li lektè a pandan yon mizajou USB.
+- **Move fichye.** Yon fichye firmware kat la pa kapab pran refize kòm WRONG FILE.
+- **Kopi entèwonp.** Si yo rale kab la pandan yon kopi, nœud la pa gen firmware. Branche l ankò epi kopye firmware a yon fwa ankò.
+- **Repo.** Apre 6 minit san aktivite mizajou, yon nœud ki gen firmware demare l. Yon nœud ki pa gen firmware kontinye ap tann.
+- **Kat ak yon sèl bouton.** T1000-E ak MeshTracker X1 pa gen bouton reset. Kenbe bouton an pandan 3 segonn oswa konsa pandan nœud la ap limen pou antre nan mòd mizajou. Ejekte lektè a nan òdinatè a pou sòti san kopye yon fichye. Mizajou USB aplikasyon an pa bezwen bouton.
 
-### Compatibility Warnings
+### Lòt opsyon flash
 
-On connecting, the app compares the node's firmware against two thresholds and reacts differently to each:
+Pou rekiperasyon oswa lè ni OTA ni USB nan aplikasyon an pa disponib:
+- Itilize [Meshtastic Web Flasher](https://flasher.meshtastic.org)
+- Oswa [zouti CLI Meshtastic](https://meshtastic.org/docs/getting-started/flashing-firmware) sou òdinatè
 
-| Firmware version                                                                                                | What you see                                  | What happens                                                                                                                                                                                                                                                                                         |
-| --------------------------------------------------------------------------------------------------------------- | --------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Below **2.3.15**                                                                | **Firmware update required.** | The app disconnects from the node. It does not operate against firmware this old.                                                                                                                                                                                    |
-| **2.3.15** up to, but not including, **2.5.14** | **Firmware update required**                  | The node stays connected, but the dialog blocks the rest of the app until the firmware is updated. It names the installed, minimum, and latest stable versions. **Update firmware** opens the Firmware Update screen; **Disconnect** drops the node. |
-| **2.5.14** or newer                                                             | Nothing                                       | —                                                                                                                                                                                                                                                                                                    |
+## Chèn vèsyon
 
-A version string the app cannot parse is ignored rather than treated as too old, so a transient read never disconnects a working node.
+| Chèn | Deskripsyon |
+|---------|-------------|
+| Stab | Rekòmande pou pifò itilizatè yo; vèsyon ki teste |
+| Alpha | Vèsyon apèsi; ka gen erè |
+| Fichye lokal | Flash yon fichye firmware ou chwazi ou menm, olye de yon vèsyon telechaje. Bouton an di **Chwazi fichye lokal**, epi aplikasyon an mande ou konfime non fichye a anvan flash |
 
-## Related Topics
+## Lis verifikasyon anvan mizajou
 
-- [Connections](connections) — reconnecting after a firmware update
-- [Flashing firmware guide](https://meshtastic.org/docs/getting-started/flashing-firmware) — full firmware flashing walkthrough on meshtastic.org
-- [Supported devices](https://meshtastic.org/docs/hardware/devices) — check firmware compatibility by device
-- [FAQ](https://meshtastic.org/docs/faq/) — common questions on meshtastic.org
+Anvan ou mete ajou:
+- [ ] Batri pi wo pase 50%, rekòmande. Aplikasyon an pwòp li refize kòmanse yon mizajou sèlman lè nœud la rapòte 10% oswa mwens
+- [ ] Yon koneksyon ki estab pa metòd ou ap itilize pou mete ajou a: Bluetooth, Wi-Fi, oswa USB
+- [ ] Note paramèt aktyèl ou yo (yo ka remete nan default sou gwo chanjman vèsyon)
+- [ ] Gade nòt vèsyon yo pou chanjman ki kase bagay
+- [ ] Mete ajou aplikasyon MT_SW ou a menm, avan oswa ansanm ak mizajou firmware yo, pou asire konpatibilite
+
+## Apre mizajou
+
+Apre firmware a ekri, aplikasyon an verifye mizajou a epi li tann aparèy la retounen sou liy:
+
+![Rekòmanse aparèy ou pandan aplikasyon an ap tann li rekonekte](../../assets/screenshots/firmware_verifying.png)
+
+Lè mizajou a reyisi:
+- Nœud la rekòmanse pou kont li
+- Koneksyon Bluetooth lan tabli ankò
+- Verifye si paramèt ou yo rete entak
+- Konfime nouvo vèsyon an sou kat aparèy la anwo ekran Mizajou firmware a — li parèt tou sou paj detay nœud la ak sou ekran Koneksyon yo
+
+![Mizajou firmware reyisi](../../assets/screenshots/firmware_success.png)
+
+## Rezoud pwoblèm
+
+### Mizajou bloke
+
+Si mizajou a parèt jele:
+- Bay li yon minit. Apre yo fin ekri imaj la, aplikasyon an tann jiska **60 segonn** pou nœud la retounen epi rapòte nouvo vèsyon li, kidonk yon pozisyon nan etap verifikasyon an nòmal.
+- Si li toujou bloke apre sa, etenn epi limen nœud la.
+- Eseye mete ajou a ankò.
+
+Mesaj **Verifikasyon depase delè a. Aparèy la pa rekonekte alè.** vle di imaj la te ekri men nœud la pa retounen nan fenèt sa a. **Eseye ankò** tann nœud la ankò san ekri anyen, epi **Fini** fèmen ekran an. Si nœud la toujou pa retounen, etenn l, apre sa louvri ankò ekran Mizajou firmware a epi verifye vèsyon an sou kat aparèy la anvan ou re-kouri mizajou a.
+
+### Mizajou a pa fini
+
+Lè yon mizajou kanpe, ekran an di **Mizajou a pa fini** ak sa pou fè apre. Lè sèl eksplikasyon an se yon erè teknik, li di mizajou a kanpe anvan li fini, epi **Detay** montre erè a. **Eseye ankò** tcheke nœud la ankò; lè yon mizajou Bluetooth te kite l ap tann nan mòd mizajou, ekran an ofri mizajou rekiperasyon an olye de sa.
+
+![Erè mizajou firmware](../../assets/screenshots/firmware_error.png)
+
+### Aparèy ou a pa antre nan mòd mizajou
+
+Yon aparèy nRF52 sou yon bootloader pi ansyen pase 2.6.0 souvan rekòmanse dirèk nan firmware li lè yon mizajou Bluetooth mande li tann nan mòd mizajou. Ekran an di sa lè tout bagay sa yo vre: aparèy la te aksepte demand rekòmansman mizajou Bluetooth la, pa gen okenn eskanè ki te jwenn li nan mòd mizajou, bootloader li pi ansyen pase 2.6.0 oswa pa rapòte, epi aplikasyon an gen yon bootloader pi nouvo pou kat sa a. Mete bootloader la ajou sou USB, epi apre sa eseye mizajou Bluetooth la ankò: sou Android, konekte aparèy la ak aplikasyon an ak yon kab epi tape **Mete bootloader ajou** sou **Mizajou firmware**; sou yon òdinatè, swiv [Mete ajou bootloader nRF52 la](https://meshtastic.org/docs/getting-started/flashing-firmware/nrf52/update-nrf52-bootloader/), gid la **Aprann plis** louvri. Si bootloader la deja aktyèl, bliye aparèy la nan paramèt Bluetooth telefòn nan, jimele l ankò epi eseye ankò: yon jimelaj ki vye ka tou anpeche l antre nan mòd mizajou.
+
+### Aparèy la pa demare apre mizajou
+
+Yon mizajou Bluetooth ki kanpe a mitan chemen ka kite nœud la ap tann nan mòd bootloader. Pandan aplikasyon an dekonekte, onglet **Konekte** montre yon kat **Fini mizajou** ki non nœud la. Tape **Repran mizajou firmware** epi kenbe nœud la toupre pou aplikasyon an ka re-flash li, oswa fèmen kat la si mizajou a pa ka fini soti nan telefòn nan.
+
+Si aplikasyon an di ou mizajou Bluetooth la pa t kapab fini, swiv enstriksyon li bay: konekte nœud la sou USB epi sove firmware a sou lektè mizajou li. Yon zouti DFU seri tankou `adafruit-nrfutil` mache tou soti nan yon òdinatè. Yon bootloader nRF ki an estòk pa kapab fini yon mizajou sou lè ki kanpe pa fason serye.
+
+Sou Meshtastic nRF52 Bootloader 2.6.0 ak pi resan, yon mizajou Bluetooth ki koupe ka rekòmanse, e kote nœud la ap tann depann de kouran li:
+
+- Sou batri, li ap tann mizajou Bluetooth la, kidonk **Repran mizajou firmware** ka rive jwenn li.
+- Branche nan yon òdinatè, li montre NO FIRMWARE epi li parèt kòm lektè mizajou li, pa sou Bluetooth. Kopye fichye `.uf2` firmware kat ou a sou lektè a, oswa itilize [Web Flasher](https://flasher.meshtastic.org). Debranche l pou repran sou Bluetooth. Mizajou USB aplikasyon an pa kapab kòmanse isit la.
+
+Sinon, si nœud ou a pa demare:
+1. Eseye konekte pa USB ak yon òdinatè
+2. Itilize web flasher nan mòd rekiperasyon/DFU
+3. Flash yon vèsyon firmware ki konnen ki bon
+4. Tcheke Discord pwojè orijinal la pou etap rekiperasyon pou aparèy espesifik la
+
+### Avètisman konpatibilite
+
+Lè l ap konekte, aplikasyon an konpare firmware nœud la ak de limit e li reyaji diferan ak chak:
+
+| Vèsyon firmware | Sa ou wè | Sa ki fèt |
+|---|---|---|
+| Anba **2.3.15** | **Mizajou firmware obligatwa.** | Aplikasyon an dekonekte ak nœud la. Li pa travay ak firmware ki sa vye a. |
+| **2.3.15** jiska, san konte, **2.5.14** | **Mizajou firmware obligatwa** | Nœud la rete konekte, men fenèt la bloke rès aplikasyon an jiskaske firmware a mete ajou. Li nonmen vèsyon ki enstale a, minimòm nan ak dènye vèsyon stab la. **Mete firmware ajou** louvri ekran Mizajou firmware a; **Dekonekte** lage nœud la. |
+| **2.5.14** oswa pi resan | Pa gen anyen | — |
+
+Yon chèn vèsyon aplikasyon an pa kapab li yo inyore, olye de trete l kòm twò ansyen, kidonk yon lekti tranzitwa pa dekonekte yon nœud ki mache.
+
+## Tèm ki gen rapò
+
+- [Koneksyon](connections) — rekonekte apre yon mizajou firmware
+- [Gid flash firmware](https://meshtastic.org/docs/getting-started/flashing-firmware) — gid konplè pou flash firmware sou meshtastic.org
+- [Aparèy ki sipòte](https://meshtastic.org/docs/hardware/devices) — tcheke konpatibilite firmware pa aparèy
+- [FAQ](https://meshtastic.org/docs/faq/) — kesyon ki pi komen sou meshtastic.org

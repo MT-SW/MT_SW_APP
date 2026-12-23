@@ -1,9 +1,9 @@
 ---
-title: Desktop App
-parent: User Guide
+title: Aplikasyon òdinatè a
+parent: Gid Itilizatè
 nav_order: 14
 last_updated: 2026-12-22
-description: Install and use the MT_SW Desktop app on Linux, macOS, and Windows — connections, feature parity, and keyboard shortcuts.
+description: Enstale epi itilize aplikasyon Òdinatè MT_SW la sou Linux, macOS ak Windows — koneksyon, menm fonksyon yo, ak rakourci klavye.
 aliases:
   - desktop
   - linux
@@ -12,124 +12,124 @@ aliases:
   - jvm
 ---
 
-# Desktop App
+# Aplikasyon òdinatè a
 
-This page covers installing the MT_SW desktop app, connecting a node, and how it differs from Android. The desktop app shares its core codebase with Android via Kotlin Multiplatform, so most features work identically across Linux, macOS, and Windows.
+Paj sa a kouvri enstalasyon aplikasyon òdinatè MT_SW la, konekte yon nœud, ak kijan li diferan de Android. Aplikasyon òdinatè a pataje kod debaz li ak Android nan Kotlin Multiplatform, kidonk pifò fonksyon mache menm jan sou Linux, macOS ak Windows.
 
-## Installation
+## Enstalasyon
 
 ### Linux
 
-- Download the `.deb`, `.rpm`, or `.AppImage` package from the [releases page](https://github.com/meshtastic/Meshtastic-Android/releases). Each comes in an x86_64 and an arm64 (aarch64) build.
-- The `.deb` recommends the `fonts-noto-color-emoji` package. Emoji are drawn from the system's fonts, so on a minimal desktop without a color emoji font, such as Raspberry Pi OS, install it or emoji show as boxes. The `.rpm` and `.AppImage` carry no such recommendation.
-- The AppImage carries its own update information, so AppImageUpdate and other zsync-based updaters can update it in place to the latest production release.
-- Or install from Flathub: `flatpak install flathub org.meshtastic.MeshtasticDesktop`
-- Or build from source using `./kotlin run -m desktopApp`
+- Telechaje pakè `.deb`, `.rpm` oswa `.AppImage` la soti nan [paj lage yo](https://github.com/meshtastic/Meshtastic-Android/releases). Chak vini nan yon vèsyon x86_64 ak yon vèsyon arm64 (aarch64).
+- `.deb` la rekòmande pakè `fonts-noto-color-emoji`. Emoji yo desine ak polis sistèm nan, kidonk sou yon òdinatè minimal ki pa gen polis emoji koulè, tankou Raspberry Pi OS, enstale l oswa emoji yo parèt kòm bwat. `.rpm` ak `.AppImage` pa gen rekòmandasyon sa a.
+- AppImage a gen pwòp enfòmasyon mizajou li, kidonk AppImageUpdate ak lòt zouti mizajou ki baze sou zsync ka mete l ajou sou plas nan dènye vèsyon pwodiksyon an.
+- Oswa enstale soti nan Flathub: `flatpak install flathub org.meshtastic.MeshtasticDesktop`
+- Oswa konstwi soti nan sous kòd la ak `./kotlin run -m desktopApp`
 
 ### macOS
 
-- Download the `.dmg` package from the [releases page](https://github.com/meshtastic/Meshtastic-Android/releases). It is built for Apple silicon only.
-- Or build from source
+- Telechaje pakè `.dmg` la soti nan [paj lage yo](https://github.com/meshtastic/Meshtastic-Android/releases). Li konstwi sèlman pou Apple silicon.
+- Oswa konstwi soti nan sous kòd la
 
 ### Windows
 
-- Download the `.msi` or `.exe` installer from the [releases page](https://github.com/meshtastic/Meshtastic-Android/releases). Both are x64 builds.
-- Or build from source
+- Telechaje enstalatè `.msi` oswa `.exe` la soti nan [paj lage yo](https://github.com/meshtastic/Meshtastic-Android/releases). Tou de se vèsyon x64.
+- Oswa konstwi soti nan sous kòd la
 
-## Connecting your node
+## Konekte nœud ou a
 
-All three transports live on the **Connect** tab, the same as on Android. Pick one with the transport selector. See [Connections](connections) for the full walkthrough.
+Tout twa transpò yo sou onglet **Konekte**, menm jan ak sou Android. Chwazi youn ak chwazè transpò a. Gade [Koneksyon](connections) pou gid konplè a.
 
-### USB Serial (Primary)
+### USB Seri (prensipal)
 
-The most reliable connection method on desktop:
+Metòd koneksyon ki pi fyab sou òdinatè a:
 
-Connect your node by USB, select **USB** in the transport selector, and click the node's serial port in the list. The list refreshes on its own as ports appear and disappear.
+Konekte nœud ou a pa USB, chwazi **USB** nan chwazè transpò a, epi klike sou pò seri nœud la nan lis la. Lis la mete tèt li ajou pou kont li lè pò parèt ak disparèt.
 
 ### TCP/IP
 
-For network-connected nodes, select **Network** in the transport selector, then either:
+Pou nœud ki konekte sou rezo, chwazi **Rezo** nan chwazè transpò a, epi:
 
-1. Turn on **Scan for network devices** and click a node the scan finds, or
-2. Click **Add device manually…** and enter the node's IP address or hostname and port (default: `4403`).
+1. Limen **Chèche aparèy rezo** epi klike sou yon nœud chèch la jwenn, oswa
+2. Klike sou **Ajoute aparèy manyèlman…** epi antre adrès IP oswa non host nœud la ak pò a (default: `4403`).
 
 ### Bluetooth (BLE)
 
-Bluetooth Low Energy is supported on desktop via the [Kable](https://github.com/JuulLabs/kable) library:
+Bluetooth Low Energy sipòte sou òdinatè atravè bibliyotèk [Kable](https://github.com/JuulLabs/kable):
 
-1. Ensure your system has a Bluetooth adapter, and select **Bluetooth** in the transport selector.
-2. Click **Scan for Bluetooth devices**, then select your node from the list.
+1. Asire ke sistèm ou a gen yon adaptè Bluetooth, epi chwazi **Bluetooth** nan chwazè transpò a.
+2. Klike sou **Chèche aparèy Bluetooth**, epi chwazi nœud ou a nan lis la.
 
-## Feature Parity
+## Menm fonksyon yo
 
-| Feature                                               | Android | Desktop | Notes                                                                                                                                                                                                                                           |
-| ----------------------------------------------------- | ------- | ------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Messaging                                             | ✓       | ✓       | Full parity                                                                                                                                                                                                                                     |
-| Node List                                             | ✓       | ✓       | Full parity                                                                                                                                                                                                                                     |
-| Map                                                   | ✓       | ✓       | Interactive MapLibre map, with base map and overlay pickers and custom tile sources. Offline terrain (hillshade and contours) can be downloaded; offline base-map packs and local `.mbtiles` archives cannot |
-| Map layers (`.kml`/`.kmz`/GeoJSON) | ✓       | ✓       | Same layer store and sheet as Android; imported files draw on the desktop map                                                                                                                                                                   |
-| Site Planner                                          | ✓       | ✓       | Computes the coverage estimate in the app and adds it to the map as a layer, as on Android                                                                                                                                                      |
-| Settings                                              | ✓       | ✓       | Full parity                                                                                                                                                                                                                                     |
-| Bluetooth (BLE)                    | ✓       | ✓       | Via Kable on desktop                                                                                                                                                                                                                            |
-| Firmware Update                                       | ✓       | ✓       | In-app USB, BLE, and Wi-Fi (ESP32) update work the same as Android. The USB maintenance flow — nRF52/RP2040 factory erase and bootloader upgrade — is Android-only                                           |
-| Notifications                                         | ✓       | ✓       | Native OS notifications                                                                                                                                                                                                                         |
-| Widgets                                               | ✓       | ✗       | Android-only                                                                                                                                                                                                                                    |
-| AI Assistant (Chirpy)              | ✓\*     | ✗       | Google flavor Android only                                                                                                                                                                                                                      |
-| App Functions (system AI)          | ✓†      | ✗       | Google flavor Android only                                                                                                                                                                                                                      |
+| Fonksyon | Android | Òdinatè | Nòt |
+|---------|---------|---------|-------|
+| Mesaj | ✓ | ✓ | Menm bagay konplètman |
+| Lis nœud | ✓ | ✓ | Menm bagay konplètman |
+| Kat | ✓ | ✓ | Kat MapLibre entèaktif, ak chwazè kat debaz ak kouch sipèpoze ak sous tuile pèsonalize. Teren san entènèt (ombraj kolin ak kontou) ka telechaje; pakè kat debaz san entènèt ak achiv lokal `.mbtiles` pa ka |
+| Kouch kat (`.kml`/`.kmz`/GeoJSON) | ✓ | ✓ | Menm depo kouch ak fèy ke Android; fichye enpòte yo desine sou kat òdinatè a |
+| Planifikatè sit | ✓ | ✓ | Kalkile estimasyon kouvèti a nan aplikasyon an epi ajoute l sou kat la kòm yon kouch, menm jan ak Android |
+| Paramèt | ✓ | ✓ | Menm bagay konplètman |
+| Bluetooth (BLE) | ✓ | ✓ | Pa Kable sou òdinatè |
+| Mizajou firmware | ✓ | ✓ | Mizajou USB, BLE, ak Wi-Fi (ESP32) nan aplikasyon an mache menm jan ak Android. Fliyè antretyen USB la — efasman faktori nRF52/RP2040 ak mizajou bootloader — se sèlman Android |
+| Notifikasyon | ✓ | ✓ | Notifikasyon OS natif |
+| Widget yo | ✓ | ✗ | Sèlman Android |
+| Asistan IA (Chirpy) | ✓* | ✗ | Sèlman Android vèsyon Google |
+| Fonksyon aplikasyon an (IA sistèm) | ✓† | ✗ | Sèlman Android vèsyon Google |
 
-\*Chirpy AI requires Android 14+ on Google flavor builds with supported hardware.
+*Chirpy AI mande Android 14+ sou vèsyon Google ak materyèl ki sipòte.
 
-†App Functions exposes app actions to the Android system AI on Google flavor builds. See [App Functions](app-functions).
+†Fonksyon aplikasyon an ekspoze aksyon aplikasyon yo bay IA sistèm Android sou vèsyon Google. Gade [Fonksyon aplikasyon an](app-functions).
 
-## UI Differences
+## Diferans nan entèfas la
 
-The desktop app uses the same Compose Multiplatform UI with adaptations for larger screens and desktop interaction.
+Aplikasyon òdinatè a sèvi ak menm entèfas Compose Multiplatform ak adaptasyon pou ekran pi gwo ak entèraksyon òdinatè.
 
-### Keyboard Shortcuts
+### Rakourci klavye
 
-Shortcuts use **⌘** (Command) on macOS and **Ctrl** on Windows and Linux. (The Super / Windows key is not bound.)
+Rakourci yo itilize **⌘** (Command) sou macOS ak **Ctrl** sou Windows ak Linux. (Bouton Super / Windows pa konsène.)
 
-| Shortcut     | Action                 |
-| ------------ | ---------------------- |
-| **⌘/Ctrl+Q** | Quit the app           |
-| **⌘/Ctrl+,** | Open Settings          |
-| **⌘/Ctrl+1** | Switch to Messages tab |
-| **⌘/Ctrl+2** | Switch to Nodes tab    |
-| **⌘/Ctrl+3** | Switch to Map tab      |
-| **⌘/Ctrl+4** | Switch to Connect tab  |
-| **⌘/Ctrl+/** | Open About             |
+| Rakourci | Aksyon |
+|----------|--------|
+| **⌘/Ctrl+Q** | Fèmen aplikasyon an |
+| **⌘/Ctrl+,** | Louvri Paramèt |
+| **⌘/Ctrl+1** | Ale nan onglet Mesaj |
+| **⌘/Ctrl+2** | Ale nan onglet Nœud yo |
+| **⌘/Ctrl+3** | Ale nan onglet Kat |
+| **⌘/Ctrl+4** | Ale nan onglet Konekte |
+| **⌘/Ctrl+/** | Louvri Sou |
 
-### Window & System Tray
+### Fenèt & Baryè sistèm
 
-- **Window resizing** — responsive layout adapts to window dimensions
-- **System tray** — closing the window minimizes to the system tray for background mesh operation, provided the tray icon can be clicked to bring the window back. On Linux that needs a desktop environment with a StatusNotifierItem tray. Where there is no such tray, closing quits the app instead
-- **Tray menu** — right-click the tray icon for **Show MT_SW** or **Quit**. While a node is connected, the menu also shows its name, unread messages and battery level
-- **Unread count** — on macOS, the Dock icon shows how many messages are unread
-- **More windows** — **Window → Open Map in New Window** opens the map in a window of its own, and **Open in panel** at the top of a conversation or a node's details does the same for that screen
-- **Pinned boards** — **Window → Pin board** pins **Telemetry**, **Node Tracker** or **Trace Route** as a small window that stays on top of other apps. Buttons along its top turn **Always on top** off, step the opacity down to 40%, and close it
-- **Remembered layout** — windows and boards that are open when you quit come back where they were at the next start
-- **Sleep** — the computer stays awake during a firmware update, and during a mesh discovery scan that is set to keep the device awake, for as long as the scan screen stays open
-- **Mouse interaction** — hover states and standard desktop navigation
+- **Chanje gwosè fenèt la** — layout responsif la adapte l a dimansyon fenèt la
+- **Baryè sistèm** — fèmen fenèt la mete l sou baryè sistèm nan pou mesh la mache nan background, sou kondisyon ke ou ka klike sou ikòn baryè a pou remete fenèt la. Sou Linux sa mande yon anviwònman desktop ak yon baryè StatusNotifierItem. Kote pa gen okenn baryè konsa, fèmen fèmen aplikasyon an olye de sa
+- **Meni baryè** — klik dwat sou ikòn baryè a pou **Montre MT_SW** oswa **Fèmen**. Pandan yon nœud konekte, meni an montre tou non li, mesaj ki pa li yo ak nivo batri a
+- **Kont mesaj ki pa li** — sou macOS, ikòn Dock la montre konbyen mesaj ki pa li
+- **Plis fenèt** — **Fenèt → Louvri kat nan nouvo fenèt** louvri kat la nan yon fenèt pa l, epi **Louvri nan panno** anwo yon konvèsasyon oswa detay yon nœud fè menm bagay pou ekran sa a
+- **Tablo kole** — **Fenèt → Kole tablo** kole **Telemetri**, **Tracker nœud** oswa **Trase wout** kòm yon ti fenèt ki rete sou tèt lòt aplikasyon yo. Bouton anlè li fè **Toujou anlè** tounen, bese opasite a jiska 40%, epi fèmen li
+- **Layout sonje** — fenèt ak tablo ki louvri lè ou kite yo tounen nan pozisyon yo nan pwochen demaraj la
+- **Dòmi** — òdinatè a rete reveye pandan yon mizajou firmware, ak pandan yon eskanè dekouvèt mesh ki mete aparèy la reveye, pou jiskaske ekran eskanè a rete louvri
+- **Entèraksyon ak sourit** — eta survòl ak navigasyon òdinatè estanda
 
-### Notification Preferences
+### Preferans notifikasyon
 
-The desktop app provides in-app toggles for controlling which notifications are shown. Find them in the **App Notifications** section of the Settings screen: **Direct message notifications**, **New node notifications**, **Low battery notifications**, **Reaction notifications**, and **Waypoint notifications**.
+Aplikasyon òdinatè a bay bouton pou kontwole ki notifikasyon yo montre. Jwenn yo nan seksyon **Notifikasyon aplikasyon** nan ekran Paramèt la: **Notifikasyon mesaj dirèk**, **Notifikasyon nouvo nœud**, **Notifikasyon batri ki prèske vid**, **Notifikasyon reyaksyon**, **Notifikasyon pwen wout**, **Kontwolè nœud (yon nœud silans)**, **Notifikasyon alam** (mesaj ak kloch la), **Avi nan aparèy la** ak **Notifikasyon mizajou**.
 
-## Built-in Documentation Browser
+## Navigatè dokimantasyon entegre
 
-The desktop app includes a built-in documentation browser for quick access to help content without leaving the app.
+Aplikasyon òdinatè a gen yon navigatè dokimantasyon entegre pou aksè rapid a kontni ed san ou pa kite aplikasyon an.
 
-![Docs browser with table of contents](../../assets/screenshots/docs-browser_toc.png)
+![Navigatè dokiman ak tab matyè](../../assets/screenshots/docs-browser_toc.png)
 
-The browser searches page titles and keywords across all documentation:
+Navigatè a chèche tit paj ak mo kle nan tout dokimantasyon an:
 
-![Searching the docs browser](../../assets/screenshots/docs-browser_search.png)
+![Ap chèche nan navigatè dokiman an](../../assets/screenshots/docs-browser_search.png)
 
-Individual doc pages render with full formatting:
+Chak paj dokiman rann ak fòmatage konplè:
 
-![A documentation page](../../assets/screenshots/docs-browser_page.png)
+![Yon paj dokimantasyon](../../assets/screenshots/docs-browser_page.png)
 
-## Building from Source
+## Konstwi soti nan sous kòd la
 
 ```shell
 git clone https://github.com/meshtastic/Meshtastic-Android.git
@@ -137,25 +137,24 @@ cd Meshtastic-Android
 ./kotlin run -m desktopApp
 ```
 
-Requirements:
+Kondisyon:
+- Pa gen anyen pou enstale pou JDK la: anvlòp `./kotlin` la telechaje Kotlin Toolchain epi prepare pwòp JDK li
+- Pa bezwen Android SDK pou konstwiksyon ki sèlman pou òdinatè
 
-- Nothing to install for the JDK: the `./kotlin` wrapper downloads the Kotlin Toolchain and provisions its own JDK
-- No Android SDK required for desktop-only builds
+## Limit ki konnen yo
 
-## Known Limitations
+- Telechajman pakè kat debaz san entènèt ak achiv lokal `.mbtiles` pa disponib sou òdinatè. Teren san entènèt disponib — gade [Kat ak pwen wout yo](map-and-waypoints).
+- Enpòtasyon kouch `.kml`/`.kmz`/GeoJSON mache — gade
+  [Kat ak pwen wout yo](map-and-waypoints#kouch-kat-la). Sous tuile rezo pèsonalize mache
+  tou — gade [Kat ak pwen wout yo](map-and-waypoints#ajoute-pwòp-sous-tuile-ou)
+- Fliyè antretyen USB la — efasman faktori nRF52/RP2040 ak mizajou bootloader — se sèlman Android, e
+  aplikasyon òdinatè a pa ofri l. Itilize [Web Flasher](https://flasher.meshtastic.org) olye de sa
+- Gen kèk fonksyon espesifik a Android (widget yo, kanal notifikasyon espesifik) ki pa disponib
+- Pèfòmans ka varye sou materyèl ki gen ti resous k ap mache ak Compose Desktop. Aplikasyon an ka itilize jiska 90% RAM machin nan pou tas memwa li (modèl asistan an ak kat yo bezwen plas); JVM pran sèlman sa li reyèlman itilize
+- Bonding BLE pa sipòte sou òdinatè (jimelaj mache san bonding)
 
-- Offline base-map downloads and local `.mbtiles` archives are not available on desktop. Offline terrain is — see [Map & Waypoints](map-and-waypoints).
-- `.kml`/`.kmz`/GeoJSON layer import works — see
-  [Map & Waypoints](map-and-waypoints#map-layers). Custom network tile sources work
-  too — see [Map & Waypoints](map-and-waypoints#adding-your-own-tile-source)
-- The USB maintenance flow — nRF52/RP2040 factory erase and bootloader upgrade — is Android-only, and the
-  desktop app does not offer it. Use the [Web Flasher](https://flasher.meshtastic.org) instead
-- Some Android-specific features (widgets, specific notification channels) are unavailable
-- Performance may vary on low-spec hardware running Compose Desktop. The JVM sizes the heap itself, at most a quarter of the machine's RAM, so a small board gets a small heap and a large mesh slows it down
-- BLE bonding is not supported on desktop (pairing works without bonding)
+## Tèm ki gen rapò
 
-## Related Topics
-
-- [Connections](connections) — connection methods overview
-- [Firmware Updates](firmware) — in-app USB, BLE, and Wi-Fi update all work the same as on Android
-- [Map & Waypoints](map-and-waypoints) — base maps, layers, custom tile sources, and what the desktop map does not do
+- [Koneksyon](connections) — aperçu metòd koneksyon yo
+- [Mizajou firmware](firmware) — mizajou USB, BLE ak Wi-Fi nan aplikasyon an mache menm jan ak sou Android
+- [Kat ak pwen wout yo](map-and-waypoints) — kat debaz, kouch, sous tuile pèsonalize, ak sa kat òdinatè a pa fè

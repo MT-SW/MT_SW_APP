@@ -1,9 +1,9 @@
 ---
-title: Connections
-parent: User Guide
+title: Koneksyon
+parent: Gid Itilizatè
 nav_order: 2
 last_updated: 2026-12-18
-description: Connect your phone, desktop or browser to a MT_SW node over Bluetooth, USB, TCP/IP or WebSocket.
+description: Konekte telefòn, òdinatè oswa navigatè ou ak yon nœud mesh pa Bluetooth, USB, TCP/IP oswa WebSocket.
 aliases:
   - bluetooth
   - usb
@@ -12,258 +12,257 @@ aliases:
   - pairing
 ---
 
-# Connections
+# Koneksyon
 
-MT_SW supports multiple transport methods to communicate between your phone or desktop and a node.
+MT_SW sipòte plizyè metòd transpò pou kominike ant telefòn oswa òdinatè ou ak yon nœud.
 
 ## Bluetooth (BLE)
 
-Bluetooth Low Energy is the default and most common connection method on Android.
+Bluetooth Low Energy se metòd koneksyon default ak pi komen sou Android.
 
-### Pairing a Radio
+### Jimele yon aparèy
 
-1. Power on your node. Most nodes advertise over Bluetooth as soon as they boot, so there is no pairing mode to enter. Nodes with a color touchscreen ship with Bluetooth switched off, so turn it on from the node's own on-screen menu first.
-2. Open the app and navigate to the **Connect** tab.
-3. Tap **Scan for Bluetooth devices**. Nearby MT_SW nodes appear in the list.
-4. Select your node from the list.
-5. Android asks you to pair. If your node has a screen, it shows a six-digit PIN. Type that into the Android dialog. If your node has no screen, the PIN is `123456`.
+1. Limen nœud ou a. Pifò nœud yo anonse sou Bluetooth touswit yo fin demare, kidonk pa gen mòd jimelaj pou antre. Nœud ki gen ekran koulè yo livre ak Bluetooth etenn, kidonk limen l anvan nan meni sou ekran nœud la.
+2. Louvri aplikasyon an epi ale nan onglet **Konekte**.
+3. Tape **Chèche aparèy Bluetooth**. Nœud mesh ki toupre yo parèt nan lis la.
+4. Chwazi nœud ou a nan lis la.
+5. Android mande ou jimele. Si nœud ou a gen yon ekran, li montre yon PIN sis chif. Tape l nan fenèt Android la. Si nœud ou a pa gen ekran, PIN an se `123456`.
 
-![Scanning for Bluetooth devices, with a discovered node in the list](../../assets/screenshots/connections_bluetooth_scan.png)
+![Ap chache aparèy Bluetooth, ak yon nœud jwenn nan lis la](../../assets/screenshots/connections_bluetooth_scan.png)
 
-### Connecting from a QR code or NFC tag
+### Konekte ak yon kòd QR oswa yon etikèt NFC
 
-Some nodes come with a connect code, printed on a label or shown on the node's screen. Scan it with your phone's camera, or open the floating button on the **Connect** tab, tap **Scan Connect Code QR Code** and point it at the code. The same button takes the link pasted as a URL. A code can also come from an NFC tag: hold the phone to a tag holding the `meshtastic://meshtastic/connections` form of the link, or pick **Scan Connect Code NFC** from the button first. The app asks whether to connect and shows the node's address, plus its pairing PIN when the code has one. Tap **Connect** and the app copies the PIN and pairs. Up to Android 16 the app enters the PIN for you, and if Android refuses that, the pairing dialog asks instead; on Android 17 the pairing dialog asks, and you paste it.
+Gen kèk nœud ki vini ak yon kòd koneksyon, enprime sou yon etikèt oswa montre sou ekran nœud la. Eskane l ak kamera telefòn ou, oswa louvri bouton flotan an sou onglet **Konekte**, tape **Eskane kòd QR koneksyon** epi pwente l sou kòd la. Menm bouton an aksepte lyen ki kole kòm URL. Yon kòd ka vini tou nan yon etikèt NFC: mete telefòn ou sou etikèt ki gen lyen `meshtastic://meshtastic/connections` la, oswa chwazi **Eskane kòd koneksyon NFC** nan bouton an anvan. Aplikasyon an mande si li dwe konekte epi montre adrès nœud la, ansanm ak PIN jimelaj li si kòd la gen youn. Tape **Konekte** epi aplikasyon an kopye PIN an epi jimele. Jiska Android 16, aplikasyon an antre PIN an pou ou, e si Android refize sa, fenèt jimelaj la mande l olye de sa; sou Android 17, fenèt jimelaj la mande l, epi ou kole l. Opsyon MT_SW: si ou mete meni enpòte nan baryè anwo a (Paramèt, Fonksyon MT_SW), menm meni sa a se bouton plis anwo onglet **Konekte** olye de bouton flotan an. Sou iPhone/iPad meni an eskane ak kamera (iOS mande pèmisyon kamera) oswa pran lyen an kòm URL; etikèt NFC pa disponib la.
 
-A scanned code that isn't a MT_SW connect code, or one with an address the app can't use, shows "That code isn't a MT_SW connect code." and connects to nothing. A network address needs a host, and a USB address needs a port name. A PIN in the code that isn't six digits from 100000 to 999999 (so no leading zero) is ignored, and pairing asks for it as usual.
+Yon kòd eskane ki pa yon kòd koneksyon mesh, oswa ki gen yon adrès aplikasyon an pa ka itilize, montre "Kod sa a pa yon kòd koneksyon mesh." epi li pa konekte ak anyen. Yon adrès rezo bezwen yon host, e yon adrès USB bezwen yon non pò. Yon PIN nan kòd la ki pa sis chif soti 100000 rive 999999 (kidonk pa gen zewo devan) inyore, epi jimelaj mande l jan li konn fè.
 
-To make a connect code for the node you are connected to, tap **Print label** on the connection card. It prints a connect label on a Niimbot D110 or B1 label printer, the same way a [contact prints as a name tag](nodes#printing-a-name-tag), with the node's names beside the code under a SCAN TO CONNECT band on every label length. The bottom line says how scanning connects (Bluetooth, Wi-Fi or Ethernet, with "PIN" when the code carries one) and adds the node ID where it fits; a B1's card has the node ID on a line of its own. The button appears on an Android phone with Bluetooth, for a node connected over Bluetooth or the network; a USB connection has no code to share.
+Pou fè yon kòd koneksyon pou nœud ou konekte ak li, tape **Enprime etikèt** sou kat koneksyon an. Li enprime yon etikèt koneksyon sou enprimant etikèt Niimbot D110 oswa B1, menm jan ak [yon kontak ki enprime kòm badj non](nodes#printing-a-name-tag), ak non nœud la bò kòd la anba yon bann SCAN TO CONNECT sou chak longè etikèt. Liy anba a di ki jan eskanaj konekte (Bluetooth, Wi-Fi oswa Ethernet, ak "PIN" lè kòd la pote youn) e ajoute ID nœud la kote li kapab; kat B1 la gen ID nœud la sou yon liy pa l. Bouton an parèt sou telefòn Android ki gen Bluetooth, pou yon nœud konekte pa Bluetooth oswa rezo; yon koneksyon USB pa gen kòd pou pataje.
 
-> 🔒 **Security:** When the node is connected over Bluetooth and pairs with a fixed PIN from 100000 to 999999, the code carries that PIN, and anyone who scans the label can pair with the node. Turn off **Include the pairing PIN** in the print sheet to print the address alone. The PIN is never printed as text, and the app never sets or changes it. A node connected over the network, or one that pairs with a random PIN or none, gets a code with no PIN.
+> 🔒 **Sekirite:** Lè nœud la konekte pa Bluetooth epi li jimele ak yon PIN fiks soti 100000 rive 999999, kòd la pote PIN sa a, epi nenpòt moun ki eskane etikèt la ka jimele ak nœud la. Etenn **Mete PIN jimelaj la** nan fèy enprime a pou enprime adrès sèlman. PIN an pa janm enprime kòm tèks, e aplikasyon an pa janm mete l oswa chanje l. Yon nœud ki konekte sou rezo, oswa ki jimele ak yon PIN o aza oswa pa gen PIN, jwenn yon kòd san PIN.
 
-To change the pairing method, or to turn Bluetooth on for a node that ships with it off, open **Settings → Device configuration → Bluetooth**. See [Settings — Radio & User](settings-radio-user). For more information, see [Bluetooth configuration](https://meshtastic.org/docs/configuration/radio/bluetooth) on meshtastic.org.
+Pou chanje metòd jimelaj la, oswa limen Bluetooth pou yon nœud ki livre ak li etenn, louvri **Paramèt → Konfigirasyon aparèy → Bluetooth**. Gade [Paramèt — Aparèy ak Itilizatè](settings-radio-user). Pou plis enfòmasyon, gade [konfigirasyon Bluetooth](https://meshtastic.org/docs/configuration/radio/bluetooth) sou meshtastic.org.
 
-Use the transport selector — a segmented button row below the connection card — to switch between the Bluetooth, Network, and USB transports (one is active at a time):
+Sèvi ak chwazè transpò a — yon ranje bouton segmante anba kat koneksyon an — pou switch ant transpò Bluetooth, Rezo ak USB (yonn sèlman aktif an menm tan):
 
-![Connections screen with the transport selector showing Bluetooth, Network, and USB](../../assets/screenshots/connections_transport_filters.png)
+![Ekran koneksyon ak chwazè transpò a ki montre Bluetooth, Rezo ak USB](../../assets/screenshots/connections_transport_filters.png)
 
-On hardware with no Bluetooth LE the selector leaves out **Bluetooth**, and on hardware with no USB host it leaves out **USB**. With **Network** as the only transport left, the selector is hidden.
+Sou materyèl ki pa gen Bluetooth LE, chwazè a retire **Bluetooth**, e sou materyèl ki pa gen host USB, li retire **USB**. Lè **Rezo** se sèl transpò ki rete, chwazè a kache.
 
-> 💡 **Tip:** If your node doesn't appear, check that it isn't already connected to another phone, or out of range.
+> 💡 **Konsèy:** Si nœud ou a pa parèt, verifye si li pa konekte deja ak yon lòt telefòn, oswa si li pa twò lwen.
 
-The screen names anything on the app's side that is blocking a scan, with the fix attached:
+Ekran an montre non nenpòt bagay nan bò aplikasyon an ki bloke yon chèche, ak solisyon an ankò:
 
-| What you see                                                | What it means                                                                                                                                                              |
-| ----------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| A card asking for **Nearby devices**                        | The permission has not been granted. **Grant permission** requests it; once Android stops prompting, the button becomes **Open settings**. |
-| **Bluetooth is off**                                        | The adapter is disabled — the card opens Bluetooth settings.                                                                                               |
-| **Bluetooth scanning also needs location services**         | Android 11 and older only: the permission is held but the system location toggle is off.                                                   |
-| No card, and **No Bluetooth devices seen** under the header | Nothing on this side is blocking the scan. The node is out of range, off, or already connected elsewhere.                                  |
+| Sa ou wè | Sa li vle di |
+|---|---|
+| Yon kat ki mande **Aparèy ki toupre** | Pèmisyon an pa bay. **Bay pèmisyon** mande l; lè Android sispann mande, bouton an vin **Louvri paramèt**. |
+| **Bluetooth etenn** | Adaptè a dezaktive — kat la louvri paramèt Bluetooth yo. |
+| **Chèche Bluetooth bezwen sèvis lokalizasyon tou** | Android 11 ak pi ansyen sèlman: pèmisyon an ansanm men baskil lokalizasyon sistèm nan etenn. |
+| Pa gen kat, e **Pa wè okenn aparèy Bluetooth** anba tèt la | Pa gen anyen sou bò sa a ki bloke chèche a. Nœud la lwen, etenn, oswa deja konekte nan yon lòt kote. |
 
-The explanation lives in that card, not in the scan control: tapping **Scan for Bluetooth devices** after you have declined once asks Android again directly.
+Eksplikasyon an nan kat sa a, pa nan kontwòl chèche a: tape **Chèche aparèy Bluetooth** apre ou fin refize yon fwa, Android mande ankò dirèkteman.
 
-### Connection Status
+### Stati koneksyon
 
-The **Connect** tab icon in the navigation bar shows the connection state by color:
+Ikòn onglet **Konekte** nan baryè navigasyon an montre eta koneksyon an pa koulè:
 
-| Icon | State          | Deskripsyon                                                                                                                           |
-| ---- | -------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| 🟢   | Connected      | Active link to the node. The badge shows the transport in use: Bluetooth, Wi-Fi, or USB               |
-| 🟠   | Connecting     | Connecting, loading the node's config and node list, or reconnecting after a drop with a countdown to the next attempt                |
-| 🔴   | Dekonekte      | No active connection, or the app stopped trying after a failure. Tap **Connect** to try again                         |
-| 🟡   | Aparèy ap dòmi | A power-saving node dropped its Bluetooth link to sleep. The app is waiting for it to wake and reconnect, not failing |
+| Ikòn | Eta | Deskripsyon |
+|------|-----|-------------|
+| 🟢 | Konekte | Lyen aktif ak nœud la. Badj la montre transpò ki sèvi: Bluetooth, Wi-Fi oswa USB |
+| 🟠 | Ap konekte | Ap konekte, ap chaje konfigirasyon nœud la ak lis nœud yo, oswa ap rekonekte apre yon koupe ak yon kontwa jiska tantativ pwochen an |
+| 🔴 | Dekonekte | Pa gen koneksyon aktif, oswa aplikasyon an sispann eseye apre yon echèk. Tape **Konekte** pou eseye ankò |
+| 🟡 | Aparèy dòmi | Yon nœud ki ekonomize enèji koupe lyen Bluetooth li pou l dòmi. Aplikasyon an ap tann li leve epi rekonekte, li pa echwe |
 
-These are the four states the app models. "Device sleeping" is normal on power-saving configurations and needs no action.
+Sa yo se kat eta aplikasyon an modle. "Aparèy dòmi" nòmal sou konfigirasyon ki ekonomize enèji epi li pa bezwen okenn aksyon.
 
-When connecting, a status indicator shows the current connection state — tap **Stop Connecting** to abandon the attempt:
+Lè l ap konekte, yon endikatè montre eta koneksyon aktyèl la — tape **Sispann konekte** pou abandone tantativ la:
 
-![Connecting status](../../assets/screenshots/connections_connecting.png)
+![Stati ap konekte](../../assets/screenshots/connections_connecting.png)
 
-The status line names the step in progress: connecting to the radio, then loading its config and its node list. A step that lasts under half a second is skipped rather than flashed. After a drop it counts down to the next attempt. When an attempt fails, a line under it says why:
+Liy stati a di ki etap ap fèt: ap konekte ak aparèy la, epi apre sa ap chaje konfigirasyon li ak lis nœud li. Yon etap ki dire mwens pase demi segonn saute, li pa klinye. Apre yon koupe, li kontwe jiska tantativ pwochen an. Lè yon tantativ echwe, yon liy anba l di poukisa:
 
-| Mesaj                                | What to do                                                                                                                                                             |
-| ------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Radio not found                      | Turn the node on and move closer.                                                                                                                      |
-| Could not connect                    | Disconnect the node from any other app or device. Otherwise move closer, or forget the node in your Bluetooth settings and pair again. |
-| The radio needs pairing              | Pair when the system asks, with the PIN on the node's screen, or its fixed PIN if one is set.                                                          |
-| The radio turned the connection down | Usually a missing pairing: try again and enter the PIN when asked.                                                                     |
-| Pairing failed                       | Check the PIN and pair again.                                                                                                                          |
-| The connection dropped               | Move closer. The app keeps retrying.                                                                                                   |
-| Bluetooth is off                     | Turn it on. On Android 11 and older the message also names location services, which scanning needs there.                              |
+| Mesaj | Sa pou fè |
+|---|---|
+| Aparèy pa jwenn | Limen nœud la epi pwoche pi pre. |
+| Pa t kapab konekte | Dekonekte nœud la de nenpòt lòt aplikasyon oswa aparèy. Sinon pwoche pi pre, oswa bliye nœud la nan paramèt Bluetooth ou epi jimele ankò. |
+| Aparèy la bezwen jimelaj | Jimele lè sistèm nan mande, ak PIN ki sou ekran nœud la, oswa ak PIN fiks li si yon PIN fiks mete. |
+| Aparèy la koupe koneksyon an | Anjeneral se yon jimelaj ki manke: eseye ankò epi antre PIN an lè li mande. |
+| Jimelaj echwe | Verifye PIN an epi jimele ankò. |
+| Koneksyon an koupe | Pwoche pi pre. Aplikasyon an kontinye eseye. |
+| Bluetooth etenn | Limen l. Sou Android 11 ak pi ansyen, mesaj la mansyone tou sèvis lokalizasyon, ke chèche a bezwen la. |
 
-The platform's own error text goes to the app log, not the card.
+Mesaj erè pwòp platfòm lan ale nan jounal aplikasyon an, pa nan kat la.
 
-Once connected, the connection card shows the node's name and firmware version, its signal strength over Bluetooth, and its LoRa modem preset and region, for example "Long Range - Fast · United States". A node on custom modem settings shows **Custom** in place of the preset. Tap the preset row to open the LoRa screen.
+Yon fwa konekte, kat koneksyon an montre non nœud la ak vèsyon firmware li, fòs siyal li sou Bluetooth, ak preset modem LoRa ak rejyon li, pa egzanp "Long Range - Fast · United States". Yon nœud ki sou paramèt modem pèsonalize montre **Pèsonalize** olye de preset la. Tape liy preset la pou louvri ekran LoRa a.
 
-With no node chosen yet, the connection card reads **No device selected**. A pane with nothing to list says so under its header, with a hint:
+Si ou poko chwazi yon nœud, kat koneksyon an di **Pa gen aparèy chwazi**. Yon panno ki pa gen anyen pou montre di sa anba tèt li, ak yon konsèy:
 
-| Pane      | What it shows                                                                                                                                                                                                                                                                |
-| --------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Bluetooth | **No Bluetooth devices seen**, and "Ensure you're within range of the device." Start a scan from the header.                                                                                                                                 |
-| Network   | **No network devices seen**, and "Ensure you're connected to the same network as the device." Shown only while nothing has been discovered and **Recent Network Devices** is empty. **Add device manually…** stays below it. |
-| USB       | **No USB devices detected**, and "Connect a device with a USB data cable to use serial." In a browser, **No serial devices added**, pointing at **Add serial device…**.                                                                      |
+| Panno | Sa li montre |
+|---|---|
+| Bluetooth | **Pa wè okenn aparèy Bluetooth**, ak "Asire ou ke ou toupre aparèy la." Kòmanse yon chèche nan tèt la. |
+| Rezo | **Pa wè okenn aparèy rezo**, ak "Asire ou ke ou konekte nan menm rezo ak aparèy la." Li montre sèlman lè pa gen anyen ki dekouvri ankò e **Dènye aparèy rezo** vid. **Ajoute aparèy manyèlman…** rete anba li. |
+| USB | **Pa detekte okenn aparèy USB**, ak "Konekte yon aparèy ak yon kab done USB pou itilize seri." Nan navigatè, **Pa gen aparèy seri ajoute**, ki vize **Ajoute aparèy seri…**. |
 
-### Troubleshooting Bluetooth
+### Rezoud pwoblèm Bluetooth
 
-- **Node not found:** Turn Bluetooth off and back on. On Android 11 and older, also check that system location services are switched on. Those releases do not return scan results without them.
-- **Bluetooth scan couldn't start:** Try again, and toggle Bluetooth off and on if it repeats.
-- **Connection drops:** Move closer to the node; check for interference.
-- **Pairing failed, or pairing did not complete:** Check that the **Nearby devices** permission is granted, then pair again.
-- **Pairing rejected:** Forget the device in Android Bluetooth settings and retry.
-- **Could not establish a stable connection after repeated attempts:** The app stopped retrying after three failed handshakes. A node that keeps failing here is usually crashing on reconnect. Power-cycle the node, then tap it again on the **Connect** tab to start a fresh attempt.
+- **Nœud pa jwenn:** Etenn Bluetooth epi limen l ankò. Sou Android 11 ak pi ansyen, verifye tou si sèvis lokalizasyon sistèm nan limen. Vèsyon sa yo pa retounen rezilta chèche san yo.
+- **Chèche Bluetooth pa t kapab kòmanse:** Eseye ankò, epi etenn Bluetooth epi limen l si li repete.
+- **Koneksyon an koupe:** Pwoche pi pre nœud la; gade si gen entèferans.
+- **Jimelaj echwe, oswa jimelaj pa t fini:** Verifye si pèmisyon **Aparèy ki toupre** bay, epi jimele ankò.
+- **Jimelaj refize:** Bliye aparèy la nan paramèt Bluetooth Android epi eseye ankò.
+- **Pa t kapab etabli yon koneksyon ki estab apre plizyè tantativ:** Aplikasyon an sispann eseye apre twa echèk nan shake men. Yon nœud ki kontinye echwe isit la anjeneral ap plante lè l rekonekte. Etenn nœud la epi tape l ankò sou onglet **Konekte** pou kòmanse yon nouvo tantativ.
 
-## USB Serial
+## Seri USB
 
-USB connections provide a wired alternative, useful for desktop or when Bluetooth is unavailable.
+Koneksyon USB bay yon altènatif ak fil, itil pou òdinatè oswa lè Bluetooth pa disponib.
 
-### Setup
+### Konfigirasyon
 
-1. Connect your node to your phone with a USB data cable. Charge-only cables carry no data lines, and a node on one never appears in the list.
-2. The app prompts for USB permission. Tap **Allow**.
-3. The connection is established automatically.
+1. Konekte nœud ou a ak telefòn ou ak yon kab done USB. Kab ki sèlman pou chaje pa gen liy done, epi yon nœud sou yon kab konsa pa janm parèt nan lis la.
+2. Aplikasyon an mande pèmisyon USB. Tape **Pèmèt**.
+3. Koneksyon an etabli otomatikman.
 
-> ℹ️ **Note:** USB connections require OTG support on Android devices.
+> ℹ️ **Nòt:** Koneksyon USB mande sipò OTG sou aparèy Android yo.
 
-### Troubleshooting USB
+### Rezoud pwoblèm USB
 
-- **USB permission denied:** Unplug the node and plug it back in. Android asks again on reconnect.
-- **No node in the list:** Check that the cable carries data rather than only power, and that the phone supports OTG.
+- **Pèmisyon USB refize:** Debranche nœud la epi rebranche l. Android mande ankò lè l rekonekte.
+- **Pa gen nœud nan lis la:** Verifye si kab la pote done e pa sèlman kouran, epi si telefòn nan sipòte OTG.
 
-## TCP/IP (Network)
+## TCP/IP (Rezo)
 
-Some MT_SW nodes support Wi-Fi/Ethernet connectivity, allowing TCP-based connections over your local network. Get the node onto your network first. Connect to it over Bluetooth or USB, open **Settings → Device configuration → Network**, and under **Wi-Fi Options** turn on **WiFi Enabled** and enter the **SSID** and **Password**. The Network screen appears only for nodes whose hardware supports Wi-Fi or Ethernet. Once the node has an address, come back and connect to it over the network.
+Gen kèk nœud mesh ki sipòte koneksyon Wi-Fi/Ethernet, sa ki pèmèt koneksyon ki baze sou TCP sou rezo lokal ou. Premyèman mete nœud la sou rezo ou a. Konekte ak li pa Bluetooth oswa USB, louvri **Paramèt → Konfigirasyon aparèy → Rezo**, epi anba **Opsyon Wi-Fi** limen **WiFi aktive** epi antre **SSID** ak **Modpas**. Ekran Rezo a parèt sèlman pou nœud ki gen materyèl ki sipòte Wi-Fi oswa Ethernet. Lè nœud la gen yon adrès, retounen epi konekte ak li pa rezo.
 
-### Connecting over the Network
+### Konekte sou Rezo
 
-1. Make sure the node is on the same local network as your phone or desktop.
-2. On the **Connect** tab, select **Network** in the transport selector.
-3. Choose the node one of two ways:
-   - **Scan for network devices**: toggle this on to auto-discover nodes that advertise themselves on the local network (mDNS / `_meshtastic._tcp`). Discovered devices appear in the list; tap one to connect.
-   - **Add device manually…**: enter the node's IP address (or hostname) and port (default: `4403`), or a `ws://` or `wss://` URL to reach it over WebSocket (below).
-4. Previously used network addresses are remembered under **Recent Network Devices** for reconnection (touch & hold to remove one).
+1. Asire ou ke nœud la sou menm rezo lokal ak telefòn oswa òdinatè ou.
+2. Sou onglet **Konekte**, chwazi **Rezo** nan chwazè transpò a.
+3. Chwazi nœud la nan youn nan de fason sa yo:
+   - **Chèche aparèy rezo**: limen sa a pou dekouvri otomatikman nœud ki anonse tèt yo sou rezo lokal la (mDNS / `_meshtastic._tcp`). Aparèy yo dekouvri parèt nan lis la; tape youn pou konekte.
+   - **Ajoute aparèy manyèlman…**: antre adrès IP nœud la (oswa non host la) ak pò a (default: `4403`), oswa yon URL `ws://` oswa `wss://` pou rive ladan l sou WebSocket (anba a).
+4. Adrès rezo ki te itilize deja yo sonje anba **Dènye aparèy rezo** pou rekonèksyon (kenbe dwèt sou youn pou retire l).
 
 ### WebSocket
 
-A node whose firmware serves the WebSocket phone API answers at `/api/v1/ws`. Released firmware does not serve it yet. Enter its address as a URL, such as `ws://192.168.1.50` or `wss://meshtastic.local:9443`. The path defaults to `/api/v1/ws`, and the port goes in the URL, so the port field is not used. Nodes use a self-signed certificate that the app doesn't trust, so on Android and desktop connect with `ws://`.
+Yon nœud ki firmware li sèvi API telefòn WebSocket la reponn nan `/api/v1/ws`. Firmware ki pibliye a pa sèvi li toujou. Antre adrès li kòm URL, tankou `ws://192.168.1.50` oswa `wss://meshtastic.local:9443`. Chemen an default a se `/api/v1/ws`, e pò a ale nan URL la, kidonk chan pò a pa itilize. Nœud yo itilize yon sètifika ki siyen tèt li ke aplikasyon an pa fè konfyans, kidonk sou Android ak òdinatè konekte ak `ws://`.
 
-If the node has nothing at `/api/v1/ws`, the app says its firmware doesn't support WebSocket connections yet and to update the firmware or connect over TCP. If it refuses the connection for another reason, or the address has a different path, the app says to check that the path is `/api/v1/ws` and that the node's firmware has the WebSocket API. The app refuses a WebSocket address on port `4403`, the node's TCP API, and one whose scheme doesn't fit the port: `ws://` on `443` or `9443`, the ports firmware serves TLS on. Addresses that differ only in the letter case of the scheme or host, or in a default port (`80` for `ws://`, `443` for `wss://`) are the same device.
+Si nœud la pa gen anyen nan `/api/v1/ws`, aplikasyon an di firmware li pa sipòte koneksyon WebSocket ankò epi pou ou mete firmware a ajou oswa konekte pa TCP. Si li refize koneksyon an pou yon lòt rezon, oswa si adrès la gen yon lòt chemen, aplikasyon an di ou verifye si chemen an se `/api/v1/ws` epi si firmware nœud la gen API WebSocket la. Aplikasyon an refize yon adrès WebSocket sou pò `4403`, API TCP nœud la, ak yon adrès ki pa konvni ak pò a: `ws://` sou `443` oswa `9443`, pò firmware sèvi TLS sou yo. Adrès ki diferan sèlman nan lèt majiskil/miniskil nan schème oswa nan host, oswa nan yon pò default (`80` pou `ws://`, `443` pou `wss://`), se menm aparèy.
 
-Network discovery uses mDNS, which only works when both your phone and the node are on the same subnet. If the phone is not on Wi-Fi at all, the app warns that a network scan may find nothing. On Android 17 and newer, the app needs the **Local network permission** to reach a node on your own Wi-Fi at all, not only to discover it, so typing the address by hand does not work around a denied permission. Grant it from the card on the Network pane, or from the **Permissions** section of **Settings**. A node on a public address, or one reached over a VPN, needs no permission.
+Dekouvèt rezo itilize mDNS, ki mache sèlman lè telefòn ou ak nœud la sou menm subnet. Si telefòn nan pa sou Wi-Fi ditou, aplikasyon an avèti ke yon chèche rezo ka jwenn pa anyen. Sou Android 17 ak pi resan, aplikasyon an bezwen **Pèmisyon rezo lokal** pou rive nan yon nœud sou pwòp Wi-Fi ou, pa sèlman pou dekouvri l, kidonk antre adrès la ak men pa kontoune yon pèmisyon ki refize. Bay li nan kat ki sou panno Rezo a, oswa nan seksyon **Pèmisyon** nan **Paramèt**. Yon nœud ki sou yon adrès piblik, oswa ki rive pa VPN, pa bezwen pèmisyon.
 
-### When to Use TCP
+### Lè pou itilize TCP
 
-- Node is on the same local network
-- Testing with a simulated node
-- Environments where Bluetooth has interference issues
+- Nœud la sou menm rezo lokal la
+- Tès ak yon nœud simile
+- Anviwònman kote Bluetooth gen pwoblèm entèferans
 
-### Wi-Fi Provisioning for mPWRD-OS
+### Konfigirasyon Wi-Fi pou mPWRD-OS
 
-**Settings → Wi-Fi Provisioning for mPWRD-OS** is a separate, narrower tool. It sends Wi-Fi credentials over Bluetooth to **mPWRD-OS** devices only, using their own protocol. It does not configure Wi-Fi on an ordinary MT_SW node. It is available on Android, desktop and web.
+**Paramèt → Konfigirasyon Wi-Fi pou mPWRD-OS** se yon zouti separe, pi etwat. Li voye done Wi-Fi pa Bluetooth sou aparèy **mPWRD-OS** sèlman, ak pwòp pwotokòl yo. Li pa konfigire Wi-Fi sou yon nœud mesh òdinè. Li disponib sou Android, òdinatè ak web.
 
-1. Open the screen and wait while the app searches over Bluetooth, then tap your device in the list. Each row shows the device's name and signal strength, and its Bluetooth address where the platform reports one (Android, and desktop on Linux). On macOS, iOS and in the browser the platform hides the address, so choose by name. Tap **Scan again** if the device is not listed. In a browser, **Choose device** opens the browser's own list.
-2. A link that names a device by address shows that address and **Connect** and **Cancel** buttons first. Compare the address with the one on the device, then tap **Connect**. Where the platform does not report addresses, the link can't be used: the screen says so and you choose the device yourself.
-3. Tap **Scan for networks**, then pick a network from **Available networks**, or turn on **Hidden network** and type the name into **Network name (SSID)**.
-4. Enter the **Password** and tap **Apply**.
-When the device joins the network, the screen shows **Device Connected** with its **IP Address** (**IP unavailable** when it didn't report one), and a **Complete Device Setup** card with the default sign-in and an **Open SSH Client** button. Sign in over SSH to change the default username and password.
+1. Louvri ekran an epi tann pandan aplikasyon an chache sou Bluetooth, epi tape aparèy ou a nan lis la. Chak liy montre non aparèy la ak fòs siyal li, ak adrès Bluetooth li kote platfòm nan bay li (Android, ak òdinatè sou Linux). Sou macOS, iOS ak navigatè a platfòm nan kache adrès la, kidonk chwazi pa non. Tape **Chèche ankò** si aparèy la pa nan lis la. Nan navigatè, **Chwazi aparèy** louvri lis pwòp navigatè a.
+2. Yon lyen ki nonmen yon aparèy pa adrès montre adrès sa a ak bouton **Konekte** ak **Anile** anvan. Konpare adrès la ak sa ki sou aparèy la, epi tape **Konekte**. Lè platfòm nan pa bay adrès yo, lyen an pa ka itilize: ekran an di sa, epi ou chwazi aparèy la ou menm.
+3. Tape **Chèche rezo yo**, epi chwazi yon rezo nan **Rezo ki disponib**, oswa limen **Rezo kache** epi tape non an nan **Non rezo (SSID)**.
+4. Antre **Modpas** epi tape **Aplike**.
+Lè aparèy la antre nan rezo a, ekran an montre **Aparèy konekte** ak **Adrès IP** li (**IP pa disponib** lè li pa t bay youn), ak yon kat **Konplete konfigirasyon aparèy** ak koneksyon default ak yon bouton **Louvri kliyan SSH**. Konekte pa SSH pou chanje non itilizatè ak modpas default yo.
 
-If the scan reports **No networks found** or fails outright, move the phone closer to the device and scan again. If **Failed to apply Wi-Fi configuration** comes back, check the password and try again.
+Si chèche a di **Pa jwenn okenn rezo** oswa echwe nèt, pwoche telefòn nan pi pre aparèy la epi chèche ankò. Si **Konfigirasyon Wi-Fi an echwe** parèt, verifye modpas la epi eseye ankò.
 
-## After Your First Connection
+## Apre premye koneksyon ou
 
-Being connected is not the same as being able to transmit.
+Konekte pa vle di ke ou ka transmèt.
 
-A node leaves the factory with no LoRa region set, and it does not transmit until you set one. The first time you connect such a node, the app opens a guided setup, and the **Connect** tab shows a **Set your region** card that reopens it. The setup opens on an introduction (**Next**, or **Not now** to leave) and takes you through four choices before a summary:
+Yon nœud ki sòti nan faktori a pa gen rejyon LoRa mete, e li pa transmèt jiskaske ou mete youn. Premye fwa ou konekte yon nœud konsa, aplikasyon an louvri yon konfigirasyon gide, epi onglet **Konekte** montre yon kat **Mete rejyon ou** ki louvri l ankò. Konfigirasyon an louvri ak yon prezantasyon (**Swivan**, oswa **Pa kounye a** pou kite) epi mennen ou nan kat chwa anvan yon rezime:
 
-1. **Region.** Search the list for the region you are in. The app suggests the one that matches your language and region settings; confirm it or pick another. **Next** stays unavailable until a region is chosen.
-2. **Preset.** The modem preset sets the range and speed of the mesh, and everyone on a mesh uses the same one. **Save** writes the region and the preset together. On firmware older than 2.8 the node restarts after saving, and the setup continues once it reconnects.
-3. **Name.** Enter the names other people see in their node lists and on their maps. On firmware that offers it, the page also has a **Status Message**. **Save** writes the names, and **Skip** moves on without saving. Licensed operators skip this page.
-4. **Nearby meshes.** On a node with the [Mesh Beacon](discovery#mesh-beacon) module, turn on **Listen for beacons** to keep invitations from nearby meshes, then tap **Join** or **Add channel** on one you have heard.
+1. **Rejyon.** Chèche rejyon ou ye a nan lis la. Aplikasyon an sijere sa ki koresponn ak paramèt lang ak rejyon ou; konfime l oswa chwazi yon lòt. **Swivan** rete pa disponib jiskaske yon rejyon chwazi.
+2. **Preset.** Preset modem lan detèmine pòte ak vitès mesh la, epi tout moun sou yon mesh itilize menm sa a. **Sove** ekri rejyon an ak preset la ansanm. Sou firmware ki pi ansyen pase 2.8, nœud la rekòmanse apre sovgad, epi konfigirasyon an kontinye lè l rekonekte.
+3. **Non.** Antre non ki pral parèt nan lis nœud yo ak sou kat lòt moun yo. Sou firmware ki ofri li, paj la gen tou yon **Mesaj estati**. **Sove** ekri non yo, e **Sote** kontinye san sove. Operatè ki gen lisans sote paj sa a.
+4. **Mesh toupre yo.** Sou yon nœud ki gen modil [Mesh Beacon](discovery#mesh-beacon), limen **Koute baliz yo** pou resevwa envitasyon ki soti nan mesh toupre yo, epi tape **Jwenn** oswa **Ajoute kanal** sou youn ou tande.
 
-The setup writes only to the node you are connected to, and only while that connection holds. If you close the setup, the app doesn't open it for that node again on its own. Once the region is set, the card reads **Edit radio settings**. The **Settings** screen has a row for your own node that reads **Set up radio** until the region is set and **Edit radio settings** after.
+Konfigirasyon an ekri sèlman nan nœud ou konekte a, e sèlman pandan koneksyon sa a kenbe. Si ou fèmen konfigirasyon an, aplikasyon an pa louvri l ankò pou nœud sa a poukont li. Lè rejyon an fin mete, kat la pa montre ankò. Ekran **Paramèt** a gen yon liy pou pwòp nœud ou ki di **Konfigire aparèy** jiskaske rejyon an mete, epi **Modifye paramèt aparèy** apre sa.
 
-Once the region is set, the tab also warns you if the node is receive-only: a **Transmit is disabled** card, reading "This device can receive but will not send anything over LoRa." Tap it to open the LoRa screen and turn **Transmit Enabled** back on. An unset region already stops the node transmitting, so the app names that first and holds the transmit card back until you have set a region.
+Lè rejyon an fin mete, onglet la avèti ou tou si nœud la se resevwa sèlman: yon kat **Transmisyon dezaktive**, ki di "Aparèy sa a ka resevwa men li p ap voye anyen sou LoRa." Tape l pou louvri ekran LoRa a epi retabli **Transmisyon aktive**. Yon rejyon ki pa mete deja anpeche nœud la transmèt, kidonk aplikasyon an nonmen sa an premye epi kenbe kat transmisyon an jiskaske ou fin mete yon rejyon.
 
-These cards appear only for the node you are connected to when it is not in managed mode and its settings are writable.
+Kat sa yo parèt sèlman pou nœud ou konekte a lè li pa nan mòd jere e paramèt li yo ka modifye.
 
-For more information, see [Settings — Radio & User](settings-radio-user#lora-config).
+Pou plis enfòmasyon, gade [Paramèt — Aparèy ak Itilizatè](settings-radio-user#lora-config).
 
-### Transparent mode
+### Mòd transparan
 
-A node in transparent mode is the radio for another program, such as meshtasticd. It passes raw LoRa frames to that program and does nothing else, so messaging, positions, node updates and remote admin do not work from the app.
+Yon nœud nan mòd transparan se aparèy la pou yon lòt pwogram, tankou meshtasticd. Li pase kad LoRa brit bay pwogram sa a epi li pa fè anyen lòt, kidonk mesaj, pozisyon, mizajou nœud ak administrasyon alwen pa mache nan aplikasyon an.
 
-When you connect to a node that has transparent mode on, the app shows a notice with two choices:
+Lè ou konekte ak yon nœud ki gen mòd transparan limen, aplikasyon an montre yon avi ak de chwa:
 
-- **Turn off** clears transparent mode and leaves every other LoRa setting as it was. This stops any host that is using the node as its radio. The app reports success once the node confirms the setting is off. If the node still reports it on, or does not answer, the notice says so and offers **Retry**.
-- **Leave on** closes the notice. A **Transparent mode is on** card stays on the **Connections** tab for the rest of the connection; tap it to open the notice again. The notice also returns the next time you connect to the node.
+- **Etenn** efase mòd transparan epi kite tout lòt paramèt LoRa jan yo te ye. Sa sispann nenpòt òt ki itilize nœud la kòm aparèy li. Aplikasyon an rapòte siksè lè nœud la konfime paramèt la etenn. Si nœud la toujou di l limen, oswa li pa reponn, avi a di sa epi ofri **Eseye ankò**.
+- **Kite limen** fèmen avi a. Yon kat **Mòd transparan limen** rete sou onglet **Koneksyon** pandan tout koneksyon an; tape l pou louvri avi a ankò. Avi a tou retounen chak fwa ou konekte ak nœud la ankò.
 
-While transparent mode is on, the message composer is replaced by a line saying that sending is off, and a resend or a reaction is refused with the same reason. A reply typed into a message notification is refused too, and a notification says why.
+Pandan mòd transparan limen, zòn kreyasyon mesaj la ranplase ak yon liy ki di ke voye a etenn, epi yon re-voye oswa yon reyaksyon refize ak menm rezon an. Yon repons ki tape nan yon notifikasyon mesaj refize tou, epi yon notifikasyon di poukisa.
 
-You can also change the setting on **Settings → LoRa**, on the **Advanced** card, for the node you are connected to. Turning it off there is confirmed the same way: the notice reads the setting back and reports the result. Turning it on is confirmed too: the save finishes once the node reports transparent mode on. Firmware that does not support transparent mode ignores the setting, and the save then says so.
+Ou ka chanje paramèt sa a tou nan **Paramèt → LoRa**, nan kat **Avanse**, pou nœud ou konekte a. Etenn li la konfime menm jan an: avi a li paramèt la epi rapòte rezilta a. Limen l tou konfime: anrejistreman an fini lè nœud la rapòte mòd transparan limen. Firmware ki pa sipòte mòd transparan inyore paramèt la, epi anrejistreman an di sa.
 
-## Live Update
+## Notifikasyon adaptatif
 
-On Android 16 and newer, the **Connect** tab has a **Live Update** row while you are connected. It puts one thing you choose in the status bar and in the MT_SW notification in the notification shade; nothing changes inside the app:
+Sou Android 16 ak pi resan, **Paramèt** gen yon liy **Notifikasyon adaptatif** tou dessus seksyon enfòmasyon an (akote jesyon notifikasyon aplikasyon an). Li mete yon sèl bagay ou chwazi nan baryè estati a ak nan notifikasyon sèvis la:
 
-- **Mesh status:** the connection, how many nodes are online, your unread messages and your node's battery. The status bar shows the nodes online, such as `5/12`.
-- **Track a node:** one node's battery, signal, when it was last heard, its hops and its distance from your node. The status bar shows its battery, or how long ago it was heard when it reports no battery. Pick the node from a list with favorites first, then the most recently heard, or search it by name.
+- **Estati mesh:** tout bagay sou nœud ou — koneksyon an, konbyen nœud ki an liy, mesaj ki pa li, batri, tan depi limen, chaj kanal ak tan lè, trafik (voye, resevwa, move, doub, relè), nivo bri ak chaj materyèl la: pwosesè (CPU), RAM, flash, PSRAM ak fòs siyal Wi-Fi (sa nœud la rapòte). Baryè estati a montre nœud ki an liy, tankou `5/12`.
+- **Swiv yon nœud:** batri, siyal, wòl, chaj kanal ak tan lè, trafik ak chaj pwosesè ak memwa nœud chwazi a (sa li voye dènyèman), ki lè yo tande l dènyèman, saut li yo ak distans li nan nœud ou. Baryè estati a montre batri li, oswa konbyen tan depi yo tande l lè li pa rapòte batri. Chwazi nœud la nan yon lis ki mete favori yo an premye, epi apre sa sa ki tande dènyèman, oswa chèche l pa non.
 
-Tap the row to start one or switch to the other. Only one runs at a time, and it is off until you start it. On a node's details, **Track in Live Update** starts tracking that node directly.
+Tape liy lan pou kòmanse yon, chanje pou lòt la, oswa sispann. Se yon sèl ki mache an menm tan, epi li etenn jiskaske ou kòmanse l. Sou detay yon nœud, **Swiv nan notifikasyon adaptatif** kòmanse swiv nœud sa a dirèkteman.
 
-While one runs, the row says what it shows and has a **Stop** button, and the notification itself has a **Stop Live Update** action. Either ends it and leaves the radio connected; the notification goes back to its usual connection state and mesh statistics.
+Pandan youn ap mache, liy lan di sa l ap montre epi li gen yon bouton **Sispann**, epi aksyon sèvis notifikasyon an gen tou yon aksyon **Sispann notifikasyon adaptatif**. Youn oswa lòt fini l epi kite aparèy la konekte; notifikasyon an retounen nan eta koneksyon òdinè li ak estatistik mesh yo.
 
-A dropped link keeps it running and shows the connection state until the node is back. Disconnecting, switching nodes, or deleting or ignoring the tracked node stops it. If the row says Live Updates are turned off for MT_SW, Android shows it as an ordinary notification until you allow them in system settings.
+Yon lyen ki koupe kenbe l ap mache epi montre eta koneksyon an jiskaske nœud la retounen. Dekonekte, chanje nœud, oswa efase oswa ignore nœud swiv la, sispann li. Si liy lan di notifikasyon adaptatif etenn pou aplikasyon an, Android montre li kòm yon notifikasyon òdinè jiskaske ou pèmèt yo nan paramèt sistèm nan.
 
-## Reconnection Behavior
+## Konpòtman rekonèksyon
 
-The app reconnects to the last selected node on startup. You can switch transports from the **Connect** tab at any time.
+Aplikasyon an rekonekte ak dènye nœud ou chwazi a lè l kòmanse. Ou ka chanje transpò nan onglet **Konekte** nenpòt lè.
 
-A node serves one WebSocket connection at a time. When another app takes it ("Another app took this radio's WebSocket connection"), or the node closes it over a message that was too large, the app does not reconnect on its own, even when the network comes back. Connect again from the **Connect** tab to take it back.
+Yon nœud sèvi yon sèl koneksyon WebSocket an menm tan. Lè yon lòt aplikasyon pran li ("Yon lòt aplikasyon pran koneksyon WebSocket aparèy sa a"), oswa nœud la fèmen l sou yon mesaj ki twò gwo, aplikasyon an pa rekonekte poukont li, menm lè rezo a retounen. Konekte ankò soti nan onglet **Konekte** pou repran li.
 
-To disconnect, tap the disconnect button on the **Connect** tab:
+Pou dekonekte, tape bouton dekonekte sou onglet **Konekte**:
 
-![Disconnect from the node](../../assets/screenshots/connections_disconnect.png)
+![Dekonekte de nœud la](../../assets/screenshots/connections_disconnect.png)
 
-## Quick Settings Tile
+## Tuile paramèt rapid
 
-On Android you can add a **MT_SW** tile to Quick Settings: pull down the notification shade, tap the edit (pencil) button, and drag the tile into place.
+Sou Android ou ka ajoute yon tuile **MT_SW_APP** nan Paramèt rapid: tire panèl notifikasyon an anba, tape bouton modifye (kreyon an), epi trennen tuile a nan plas li.
 
-- **Connected** - the tile is on and shows your node's short name. Tap it to disconnect, the same as the disconnect button on the **Connect** tab.
-- **Connecting** - the tile is on and reads "Connecting". Tap it to cancel.
-- **Disconnected** or **Device sleeping** - the tile is off. Tap it to reconnect to the node you last selected.
-- **No device selected** - tap the tile to open the **Connect** tab and pick a node.
+- **Konekte** - tuile a aktif epi montre kout non nœud ou an. Tape l pou dekonekte, menm jan ak bouton dekonekte sou onglet **Konekte**.
+- **Ap konekte** - tuile a aktif epi li di "Ap konekte". Tape l pou anile.
+- **Dekonekte** oswa **Aparèy dòmi** - tuile a etenn. Tape l pou rekonekte ak nœud ou te chwazi dènyèman.
+- **Pa gen aparèy chwazi** - tape tuile a pou louvri onglet **Konekte** epi chwazi yon nœud.
 
-Disconnecting forgets the selected node, so after a disconnect the tile opens the **Connect** tab. If Android does not let the app reconnect in the background, the tile opens the app instead and the connection starts from there. On a locked phone the tile asks you to unlock first.
+Dekonekte bliye nœud ki chwazi a, kidonk apre yon dekonekte tuile a louvri onglet **Konekte**. Si Android pa pèmèt aplikasyon an rekonekte nan background, tuile a louvri aplikasyon an olye de sa epi koneksyon an kòmanse de la. Sou yon telefòn ki bloke, tuile a mande ou debloke l anvan.
 
-## Desktop Connections
+## Koneksyon òdinatè
 
-On Desktop (Linux/macOS/Windows), the app supports:
+Sou òdinatè (Linux/macOS/Windows), aplikasyon an sipòte:
+- **Bluetooth (BLE)** — pa bibliyotèk Kable; mache sou macOS, Linux ak Windows
+- **USB Serial** — prensipal koneksyon ak fil la
+- **TCP/IP** — pou nœud ki konekte ak rezo, oswa [WebSocket](#websocket) ak yon URL `ws://`
 
-- **Bluetooth (BLE)** — via the Kable library; works on macOS, Linux, and Windows
-- **USB Serial** — primary wired connection method
-- **TCP/IP** — for network-connected nodes, or [WebSocket](#websocket) with a `ws://` URL
+Gade [Aplikasyon òdinatè a](desktop) pou detay ki espesifik a platfòm yo ak rakourci klavye yo.
 
-See [Desktop App](desktop) for platform-specific details and keyboard shortcuts.
+## Koneksyon navigatè
 
-## Web Connections
+Aplikasyon web la rive jwenn yon aparèy pa API Bluetooth ak seri navigatè a, ak sou rezo pa [WebSocket](#websocket), kidonk sa li ofri depann de navigatè a:
 
-The web app reaches a radio through the browser's own Bluetooth and serial APIs, and over [WebSocket](#websocket) on the network, so what it offers depends on the browser:
+| Transpò | Mache nan |
+|---|---|
+| Bluetooth | Chrome, Edge ak Opera sou Windows, macOS, ChromeOS ak Android. Chrome sou Linux bezwen `chrome://flags/#enable-experimental-web-platform-features`. |
+| USB seri | Chrome, Edge ak Opera sou yon òdinatè. |
+| Rezo | Chak navigatè, pou yon nœud ki sèvi API telefòn WebSocket la. Yon navigatè pa ka louvri koneksyon TCP sou pò `4403`. |
 
-| Transport  | Works in                                                                                                                                                                           |
-| ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Bluetooth  | Chrome, Edge and Opera on Windows, macOS, ChromeOS and Android. Chrome on Linux needs `chrome://flags/#enable-experimental-web-platform-features`. |
-| USB serial | Chrome, Edge and Opera on a computer.                                                                                                                              |
-| Network    | Every browser, to a node that serves the WebSocket phone API. A browser cannot open the TCP connection on port `4403`.                             |
+Chwazè a montre sèlman transpò navigatè sa a genyen, epi yon kat di kisa ki manke ak ki navigatè ki gen li. Firefox ak Safari pa gen ni Bluetooth ni seri, kidonk yo ofri sèlman **Rezo**.
 
-The selector shows only the transports this browser has, and a card names what is missing and which browsers have it. Firefox and Safari have neither Bluetooth nor serial, so they offer only **Network**.
+- **Bluetooth:** **Chèche aparèy Bluetooth** louvri chwazè aparèy navigatè a. Chwazi yon nœud la a se seleksyon an, epi aplikasyon an konekte touswit. Yon nœud ki bezwen jimelaj fè sistèm nan mande PIN li, sa ki sou ekran nœud la oswa PIN fiks li.
+- **USB seri:** navigatè a montre sèlman pò ou pèmèt sit sa a itilize, kidonk yon nœud ki branche pa parèt poukont li. **Ajoute aparèy seri…** louvri chwazè pò navigatè a, filtre pou chip ak kat USB seri ke nœud mesh yo itilize, epi konekte ak pò ou chwazi a. **Montre tout pò seri…** louvri li san filtre. Yon kat ki konnen parèt ak non li, tankou RAK4631, epi lòt pò parèt ak chip oswa ID USB yo.
+- **Rezo:** **Ajoute aparèy manyèlman…** pran yon URL `ws://` oswa `wss://`, oswa yon host san prefiks. Yon host san prefiks sou pò `443` oswa `9443`, pò firmware sèvi TLS sou yo, konekte ak `wss://`, e sou pò `80` ak `ws://`; sou nenpòt lòt pò li itilize `wss://` si paj la menm te louvri sou `https://`, e `ws://` sinon. Sou meshtasticd itilize pò `9443`: pò `HTTPPort` li ki senp koute sèlman sou nœud la menm sof si `HTTPBindAll` mete. Yon adrès IPv6 mete nan krochè, tankou `[fd00::1]`. Pa gen chèche rezo nan navigatè. Yon adrès `wss://` bezwen sètifika nœud la aksepte davans: louvri `https://` ak adrès ak pò nœud la nan yon onglet, tankou `https://192.168.1.50:9443`, epi aksepte avètisman an. Chrome mande pèmisyon pou aksè rezo lokal la premye fwa yon paj louvri sou `https://` rive jwenn yon nœud; gen kèk navigatè ki bloke yon adrès `ws://` sou paj sa a, kidonk itilize `wss://` la. Yon navigatè pa di paj la poukisa yon WebSocket echwe, kidonk mesaj aplikasyon an bay lis sa pou verifye pou adrès li eseye a.
 
-- **Bluetooth:** **Scan for Bluetooth devices** opens the browser's device chooser. Picking a node there is the selection, and the app connects at once. A node that needs pairing makes the system ask for its PIN, the one on the node's screen or its fixed PIN.
-- **USB serial:** the browser lists only the ports you have allowed this site to use, so a plugged-in node does not appear on its own. **Add serial device…** opens the browser's port chooser, filtered to the USB serial chips and boards MT_SW nodes use, and connects to the port you pick. **Show all serial ports…** opens it unfiltered. A known board shows by name, such as RAK4631, and other ports by their chip or USB ID.
-- **Network:** **Add device manually…** takes a `ws://` or `wss://` URL, or a bare host. A bare host on port `443` or `9443`, the ports firmware serves TLS on, connects with `wss://`, and on port `80` with `ws://`; on any other port it uses `wss://` when the page itself was opened over `https://` and `ws://` otherwise. On meshtasticd use port `9443`: its plain `HTTPPort` listens only on the node itself unless `HTTPBindAll` is set. An IPv6 address goes in brackets, such as `[fd00::1]`. There is no network scan in a browser. A `wss://` address needs the node's certificate accepted first: open `https://` and the node's address and port in a tab, such as `https://192.168.1.50:9443`, and accept the warning. Chrome asks to allow local network access the first time a page opened over `https://` reaches a node; some browsers block a `ws://` address from such a page, so use `wss://` there. A browser does not tell the page why a WebSocket failed, so the app's message lists what to check for the address it tried.
+## Tèm ki gen rapò
 
-## Related Topics
-
-- [Getting Started](onboarding) — first-launch setup and permissions
-- [Settings — Radio & User](settings-radio-user) — Bluetooth, region, and network configuration
-- [Messages & Channels](messages-and-channels) — send your first message once the node is connected
-- [Nodes](nodes) — see who else is on your mesh
-- [Desktop App](desktop) — desktop-specific connection details
-- [Supported devices](https://meshtastic.org/docs/hardware/devices) — full list of compatible nodes on meshtastic.org
+- [Kòmanse](onboarding) — konfigirasyon premye lansman ak pèmisyon yo
+- [Paramèt — Aparèy ak Itilizatè](settings-radio-user) — konfigirasyon Bluetooth, rejyon ak rezo
+- [Mesaj ak kanal](messages-and-channels) — voye premye mesaj ou lè nœud la konekte
+- [Nœud](nodes) — wè ki lòt moun ki sou mesh ou a
+- [Aplikasyon òdinatè](desktop) — detay koneksyon espesifik a òdinatè a
+- [Aparèy ki sipòte](https://meshtastic.org/docs/hardware/devices) — lis konplè nœud ki konpatib sou meshtastic.org

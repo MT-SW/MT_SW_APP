@@ -1,9 +1,9 @@
 ---
-title: Debug Logs
-parent: User Guide
+title: Jounal debug
+parent: Gid Itilizatè
 nav_order: 22
-last_updated: 2026-11-15
-description: View and export the app's own debug logs from inside the app, and attach a capture to a GitHub issue to help diagnose bugs — no adb required.
+last_updated: 2026-11-16
+description: Gade ak ekspòte pwòp jounal debug aplikasyon an andedan aplikasyon an, epi mete yon kaptire nan yon rapò erè pou ede dyagnostik erè yo — pa bezwen adb.
 aliases:
   - debug-logs
   - logcat
@@ -11,68 +11,69 @@ aliases:
   - bug-report
 ---
 
-# Debug Logs
+# Jounal debug
 
-When something misbehaves, the app's debug logs are the single most useful thing you can attach to a bug report. MT_SW can capture them **for you, from inside the app** — you don't need `adb` or any desktop tooling to collect them.
+Lè yon bagay mache mal, jounal debug aplikasyon an se pi itil bagay ou ka mete nan yon rapò erè. MT_SW ka kaptire yo **pou ou, andedan aplikasyon an** — ou pa bezwen `adb` oswa nenpòt zouti òdinatè pou ranmase yo.
 
-Open the **Debug Panel** from **Settings → Advanced → Debug Panel**.
+Louvri **Panno debug** nan **Paramèt → Avanse → Panno debug**.
 
-If you're filing an issue, export your logs (see [Exporting](#exporting)) and attach the `.txt` file to your report on the [Meshtastic-Android issue tracker](https://github.com/meshtastic/Meshtastic-Android/issues). A log capture that covers the moment the problem happened turns "it doesn't work" into something a developer can actually track down.
+Si ou ap voye yon pwoblèm, ekspòte jounal ou yo (gade [Ekspòte](#ekspòte)) epi mete fichye `.txt` la nan rapò ou: rapòte erè MT_SW yo nan **Paramèt → Rapòte yon erè oswa lide** (Discord nou an, gwoup yo ak mesh la); sèlman lè erè a rive tou nan aplikasyon orijinal la ou ka rapòte l sou [lis pwoblèm Meshtastic-Android la](https://github.com/meshtastic/Meshtastic-Android/issues). Yon kaptire jounal ki kouvri moman pwoblèm nan rive fè "li pa mache" vin yon bagay yon devlopè ka vrèman swiv.
 
-## The two tabs
+## De onglè yo
 
-The Debug Panel has three tabs:
+Panno debug a gen kat onglè (**Jounal aparèy** se yon ajout MT_SW):
 
-- **Packets** — the decoded mesh traffic your node has sent and received (protocol-level messages). Useful for diagnosing mesh and routing behavior.
-- **App logs** — the app's own diagnostic log (Android _logcat_), including warnings, errors, and stack traces from the app itself. This is usually what a bug report needs.
-- **Mirror** — a live view of the connected node's screen with remote controls; see [Mirror](#mirror).
+- **Pakè** — trafik mesh dekode ke nœud ou a voye ak resevwa (mesaj nivo pwotokòl). Itil pou dyagnostik konpòtman mesh ak woutaj.
+- **Jounal aplikasyon** — pwòp jounal dyagnostik aplikasyon an (Android *logcat*), ki gen avètisman, erè ak trase pile nan aplikasyon an menm. Anjeneral se sa yon rapò erè bezwen.
+- **Jounal aparèy** — jounal dirèk ke aparèy la menm voye (menm bagay ki sou pò seri li a), ak rechèch, koulè nivo ak ekspòtasyon. Limen "Jounal debug" nan paramèt sekirite aparèy la anvan. Sou Bluetooth li mache ak nenpòt firmware; sou Wi-Fi ak USB sèlman ak firmware MT_SW.
+- **Miwa** — yon vi dirèk ekran nœud konekte a ak kontwòl alwen; gade [Miwa](#miwa).
 
-The **Packets** and **App logs** tabs each have their own **export** button and produce their own file, so you can grab whichever is relevant — or both.
+Onglè **Pakè** ak **Jounal aplikasyon** chak gen pwòp bouton **ekspòte** yo epi yo pwodui pwòp fichye yo, kidonk ou ka pran sa ki enpòtan pou ou — oswa tou de.
 
-## Viewing packets
+## Gade pakè yo
 
-The **Packets** tab lists each logged packet; tap one to expand it, including its decoded payload where there is one.
+Onglet **Pakè** a fè lis chak pakè ki anrejistre; tape youn pou ouvri l, ansanm ak kontni dekode li si li gen youn.
 
-- **Search** — type in **Search in logs…** to highlight matches, and step between them with the arrows.
-- **Filters** — add your own text filters, or pick from **Preset Filters**: your own node ID, the broadcast address `!ffffffff`, `decoded`, today's date, and each port name. The match toggle switches between matching any filter and matching all of them.
-- **Settings** — the gear icon shows **Store mesh logs**, which turns writing packets to the log on or off, and **MeshLog retention period**, from one hour to a year, or **Never delete logs**.
-- **Clear Logs** — the delete icon removes every stored packet, after you confirm.
+- **Chèche** — tape nan **Chèche nan jounal yo…** pou mete antre ki matche an evidans, epi pase ant yo ak flèch yo.
+- **Filtre** — ajoute pwòp filtre tèks ou yo, oswa chwazi nan **Filtre preset**: ID nœud pa ou, adrès difizyon an `!ffffffff`, `decoded`, dat jodi a, ak chak non pò. Bouton matche a chanje ant matche nenpòt filtre ak matche tout yo.
+- **Paramèt** — ikòn zoban an montre **Sove jounal mesh yo**, ki limen oswa etenn ekri pakè yo nan jounal la, ak **Peryòd konsèvasyon MeshLog**, soti yon èdtan rive yon ane, oswa **Pa janm efase jounal yo**.
+- **Efase jounal yo** — ikòn efase a retire tout pakè ki sove, apre ou konfime.
 
-## Viewing app logs
+## Gade jounal aplikasyon yo
 
-The **App logs** tab shows the most recent log lines from **this app only** — never other apps on your phone.
+Onglet **Jounal aplikasyon** montre dènye liy jounal yo nan **aplikasyon sa a sèlman** — pa lòt aplikasyon sou telefòn ou.
 
-- **Search** — type in the search box to filter to matching lines.
-- **Level filter** — the **V / D / I / W / E** chips toggle Verbose, Debug, Info, Warn, and Error lines. Tap a level to hide it; tap again to bring it back. Fatal lines are always shown.
-- **Refresh** — the refresh icon re-reads the latest logs.
+- **Chèche** — tape nan bwat rechèch la pou filtre sou liy ki matche yo.
+- **Filtre nivo** — chip **V / D / I / W / E** yo chanje liy Verbose, Debug, Info, Warn ak Error. Tape yon nivo pou kache l; tape ankò pou remete l. Liy Fatal yo toujou parèt.
+- **Aktyalize** — ikòn aktyalizasyon an li dènye jounal yo ankò.
 
-Error and warning lines are tinted so problems stand out.
+Liy erè ak avètisman yo koloré pou pwoblèm yo parèt.
 
-## Mirror
+## Miwa
 
-The **Mirror** tab shows the screen of the connected node. It reads **Not connected to a device.** with no connection, and **Screen mirroring needs newer firmware** when the node does not report a display; the D-pad still sends keys in that case.
+Onglet **Miwa** a montre ekran nœud konekte a. Li di **Pa konekte ak yon aparèy.** lè pa gen koneksyon, e **Miwa ekran bezwen yon firmware pi resan** lè nœud la pa rapòte yon ekran; nanka sa a D-pad la voye toujou kle yo.
 
-- **Mirror off / Mirroring** — the switch streams the screen continuously, and **Refresh** fetches one frame. On an e-ink display prefer **Refresh**, since the screen updates slowly.
-- **D-pad** — arrow keys, **OK**, and **Back** press the node's buttons.
-- **Keyboard** — the **Keyboard** chip captures keys: arrows navigate, Enter is OK, Esc is back, and typed text reaches the node. On a node without a touch panel, tapping the mirrored screen toggles it too. On a touch-capable node, a tap or touch & hold on the image sends a touch, and a swipe sends one direction.
+- **Miwa etenn / Ap miwa** — switch la voye ekran an kontinyèlman, e **Aktyalize** pote yon sèl imaj. Sou ekran e-ink, pito **Aktyalize**, paske ekran an mete tan pou chanje.
+- **D-pad** — flèch yo, **OK**, ak **Retounen** peze bouton nœud la yo.
+- **Klavye** — chip **Klavye** a kaptire kle yo: flèch yo navige, Enter se OK, Esc se retounen, epi tèks ou tape ale nan nœud la. Sou yon nœud ki pa gen panèl tactil, tape ekran miwa a chanje l tou. Sou yon nœud ki kapab tactil, yon tap oswa kenbe dwèt sou imaj la voye yon tactil, epi yon glisman voye yon direksyon.
 
-Mirroring stops when you leave the tab, and the controls are off on a managed node.
+Miwa a sispann lè ou kite onglet la, epi kontwòl yo dezaktive sou yon nœud jere.
 
-Mirroring needs firmware newer than 2.8.2 on a node running BaseUI. InkHUD nodes can't be mirrored, and Meshtastic UI (MUI) nodes only on firmware built with MUI mirroring, which no release enables, and only on boards that can also run BaseUI. An MUI node streams to one connection at a time, so a second app gets no picture until the first stops.
+Miwa mande yon firmware ki pi resan pase 2.8.2 sou yon nœud ki mache ak BaseUI. Nœud InkHUD yo pa ka miwa, e nœud Meshtastic UI (MUI) yo sèlman sou firmware ki konstwi ak miwa MUI, ke pa gen okenn vèsyon ki aktive, e sèlman sou kat ki kapab mache ak BaseUI tou. Yon nœud MUI voye bay yon sèl koneksyon an menm tan, kidonk yon dezyèm aplikasyon pa resevwa imaj jiskaske premye a sispann.
 
-## Exporting
+## Ekspòte
 
-Tap the **download** icon to save the current logs to a file. The app first shows a warning about what the file contains — confirm it, then choose where the file goes through the system file picker. The file is named with a timestamp (for example `meshtastic_logcat_20260701_143312.txt`) so repeated exports never overwrite each other. The same warning guards the **Packets** tab export.
+Tape ikòn **telechaje** a pou sove jounal aktyèl yo nan yon fichye. Aplikasyon an montre dabord yon avètisman sou sa fichye a genyen — konfime l, epi chwazi kote fichye a ale ak chwazè fichye sistèm nan. Fichye a gen yon non ak yon dat ak lè (pa egzanp `meshtastic_logcat_20260701_143312.txt`), kidonk ekspòtasyon ki repete pa janm ranplase youn ak lòt. Menm avètisman an pwoteje ekspòtasyon onglet **Pakè** a. Apre avètisman an, aplikasyon an mande format: tèks oswa JSON (menm done a, san kle ak modpas, nan yon fòm estriktire), pou jounal pakè yo, jounal aparèy yo ak logcat la.
 
-Attach that file to your GitHub issue.
+Mete fichye sa a nan rapò ou (gade pi wo a kote pou voye l).
 
-> 🔒 **Privacy:** Exports automatically **redact** private keys, admin keys, session passkeys, and channel PSKs, and suppress raw packet bytes. Everything else stays — the file can contain your message text, precise locations, and node details. Read it before sharing it publicly, and share privately if you have any doubt.
+> 🔒 **Sekirite:** Ekspòtasyon yo **kache** otomatikman kle prive yo, kle admin yo, kòd sesyon yo ak PSK kanal yo, e yo sipprime oktè pakè brit yo. Tout lòt bagay rete — fichye a ka gen tèks mesaj ou, pozisyon egzak ak detay nœud yo. Li l anvan ou pataje l piblikman, epi pataje l pwiveman si ou gen dout.
 
-## Desktop
+## Òdinatè
 
-The desktop app has no system logcat, so the **App logs** tab shows the app's own captured log output instead. Search, filtering, and export work the same way. Release builds capture Info, Warn, and Error lines; Verbose and Debug lines appear only in development builds.
+Aplikasyon òdinatè a pa gen logcat sistèm, kidonk onglet **Jounal aplikasyon** montre pwòp sòti jounal aplikasyon an kaptire. Rechèch, filtraj ak ekspòtasyon mache menm jan. Vèsyon lage yo kaptire liy Info, Warn ak Error; liy Verbose ak Debug parèt sèlman nan vèsyon devlopman yo.
 
-## Related Topics
+## Tèm ki gen rapò
 
-- [Help & In-App Docs](help-and-docs) — reading this documentation offline inside the app
-- [Connections](connections) — if the problem is getting connected to your node in the first place
+- [Ed ak dokimantasyon nan aplikasyon an](help-and-docs) — li dokimantasyon sa a san entènèt andedan aplikasyon an
+- [Koneksyon](connections) — si pwoblèm lan se premyèman konekte ak nœud ou a

@@ -1,98 +1,98 @@
 ---
-title: Translate the App
-parent: User Guide
+title: Tradui aplikasyon an
+parent: Gid Itilizatè
 nav_order: 17
 last_updated: 2026-10-21
-description: How the app and its documentation are translated via Crowdin, and guidelines for contributing translations.
+description: Kijan aplikasyon an ak dokimantasyon li tradui atravè Crowdin, ak regleman pou kontribye tradiksyon.
 aliases:
   - translate
   - crowdin
   - localization
 ---
 
-# Translate the App
+# Tradui aplikasyon an
 
-The app and its in-app docs are translated on Crowdin — this page shows how to contribute. The app uses [Crowdin](https://crowdin.com/) to manage community translations for both the user interface and in-app documentation.
+Aplikasyon an ak dokimantasyon andedan li tradui sou Crowdin — paj sa a montre kijan pou kontribye. Aplikasyon an sèvi ak [Crowdin](https://crowdin.com/) pou jere tradiksyon kominotè yo pou entèfas itilizatè a ak dokimantasyon andedan aplikasyon an.
 
-## What Gets Translated
+## Sa ki tradui
 
-| Resource          | Source Location                                             | Notes                                                                                  |
-| ----------------- | ----------------------------------------------------------- | -------------------------------------------------------------------------------------- |
-| UI strings        | `core/resources/composeResources/values/strings.xml`        | Buttons, labels, messages, and all user-visible text                                   |
-| Setting names     | `core/resources/composeResources/values/schema_strings.xml` | Names and descriptions of the node's settings, generated from the MT_SW protobufs |
-| User Guide pages  | `docs/en/user/*.md`                                         | In-app documentation shown in Help & Documentation                 |
-| Fastlane metadata | `fastlane/metadata/android/en-US/`                          | Google Play listing title, description, and changelogs                                 |
+| Resous | Kote sous la ye | Nòt |
+|---|---|---|
+| Tèks entèfas | `core/resources/composeResources/values/strings.xml` | Bouton, etikèt, mesaj, ak tout tèks ki vizib pou itilizatè a |
+| Non paramèt yo | `core/resources/composeResources/values/schema_strings.xml` | Non ak deskripsyon paramèt nœud yo, ki jenere soti nan protobufs mesh yo |
+| Paj Gid Itilizatè | `docs/en/user/*.md` | Dokimantasyon andedan aplikasyon an ki parèt nan Ed & Dokimantasyon |
+| Metadone Fastlane | `fastlane/metadata/android/en-US/` | Tit, deskripsyon, ak chanjman Google Play |
 
-> ℹ️ **Note:** Developer Guide pages are English-only. Code-focused documentation targeting contributors is not translated.
+> ℹ️ **Nòt:** Paj Gid Developè yo sèlman an angle. Dokimantasyon ki konsantre sou kòd pou kontribitè yo pa tradui.
 
-## How to Contribute
+## Ki jan kontribye
 
-1. **Visit the Crowdin project.** Open the [MT_SW Android Crowdin project](https://crowdin.com/project/meshtastic-android) and sign in or create a free account.
-2. **Choose your language.** Select an existing language or request a new one by opening a [GitHub issue](https://github.com/meshtastic/Meshtastic-Android/issues/new).
-3. **Translate strings.** Crowdin shows the English source on the left and your translation on the right. Translate each string and save.
-4. **Review context.** Many strings include screenshots or context comments — check these to understand where the text appears in the app. A scheduled job pulls translations from Crowdin and opens a pull request; they ship once a maintainer merges it and a new build goes out.
+1. **Vizite pwojè Crowdin lan.** Louvri [pwojè Crowdin aplikasyon orijinal la](https://crowdin.com/project/meshtastic-android) epi konekte oswa kreye yon kont gratis.
+2. **Chwazi lang ou.** Chwazi yon lang ki egziste deja oswa mande yon nouvo lang lè w louvri yon pwoblèm nan pwojè orijinal la sou [GitHub](https://github.com/meshtastic/Meshtastic-Android/issues/new) (tradiksyon yo kouri nan pwojè aplikasyon orijinal la; pou bagay ki konsène MT_SW li menm, rapòte bay nou: Paramèt → Rapòte yon erè oswa lide).
+3. **Tradui tèks yo.** Crowdin montre sous angle a sou bò gòch epi tradiksyon ou a sou bò dwat. Tradui chak tèks epi sove.
+4. **Revize kontèks la.** Anpil tèks gen imaj oswa kòmantè kontèks — gade yo pou konprann kote tèks la parèt nan aplikasyon an. Yon travay planifye rale tradiksyon yo soti nan Crowdin epi louvri yon pull request; yo pibliye yo yon fwa yon mentni fizyone l epi yon nouvo bild sòti.
 
-> 💡 **Tip:** Keep translations short. UI strings often appear in buttons, chips, or narrow columns. If a translation is significantly longer than the English original, consider abbreviating where the meaning stays clear.
+> 💡 **Konsèy:** Kenbe tradiksyon yo kout. Tèks entèfas yo souvan parèt nan bouton, chip, oswa kolòn etwat. Si yon tradiksyon long anpil pase orijinal angle a, konsidere abreje l lè sans lan rete klè.
 
-## Adding a New Language
+## Ajoute yon nouvo lang
 
-If your language is not listed on Crowdin:
+Si lang ou pa nan lis Crowdin:
 
-1. Open an issue on [GitHub](https://github.com/meshtastic/Meshtastic-Android/issues/new) requesting the new locale.
-2. A maintainer adds the language to the Crowdin project.
-3. Once added, you can begin translating. The app offers every language that has a strings folder, so the first sync that brings yours in adds it to the app.
+1. Louvri yon pwoblèm nan pwojè orijinal la sou [GitHub](https://github.com/meshtastic/Meshtastic-Android/issues/new) pou mande nouvo lokal la.
+2. Yon mentni ajoute lang lan nan pwojè Crowdin lan.
+3. Yon fwa li ajoute, ou ka kòmanse tradui. Aplikasyon an ofri chak lang ki gen yon dosye tèks, kidonk premye senkronizasyon ki pote pa ou a ajoute l nan aplikasyon an.
 
-## How Translations Are Organized
+## Ki jan tradiksyon yo òganize
 
-The Android app uses **Compose Multiplatform resources** for all user-visible strings:
+Aplikasyon Android a sèvi ak **resous Compose Multiplatform** pou tout tèks ki vizib pou itilizatè yo:
 
 ```text
 core/resources/composeResources/
-├── values/              ← English (default)
+├── values/              ← Angle (default)
 │   └── strings.xml
-├── values-de/           ← German
+├── values-de/           ← Alman
 │   └── strings.xml
-├── values-fr/           ← French
+├── values-fr/           ← Franse
 │   └── strings.xml
 └── ...
 ```
 
-In-app documentation follows a similar pattern under `docs/`:
+Dokimantasyon andedan aplikasyon an swiv yon modèl ki sanble anba `docs/`:
 
 ```text
 docs/
-├── en/user/             ← English source (default)
+├── en/user/             ← Sous angle (default)
 │   ├── onboarding.md
 │   └── ...
-├── fr/user/             ← French
+├── fr/user/             ← Franse
 │   ├── onboarding.md
 │   └── ...
-├── de/user/             ← German
+├── de/user/             ← Alman
 │   └── ...
 └── ...
 ```
 
-App strings and doc pages use the same locale names, so `values-de` and `docs/de` hold the same language. Most are a bare language code, which covers every region of that language. A few name a region or script where the language needs it: `pt-rBR` (Portuguese, Brazil), `zh-rTW` (Chinese, Traditional, where plain `zh` is Simplified), and `b+sr+Latn` for Serbian in Latin script, where plain `sr` is Cyrillic. Serbian Latin app strings are on hold for now; its doc pages are translated as usual. Norwegian Bokmål is `nb`.
+Tèks aplikasyon an ak paj dokimantasyon yo itilize menm non lokal yo, kidonk `values-de` ak `docs/de` kenbe menm lang lan. Pifò se yon kòd lang senp, ki kouvri tout rejyon lang sa a. Gen kèk ki nonmen yon rejyon oswa yon script kote lang lan bezwen l: `pt-rBR` (Pòtigè, Brezil), `zh-rTW` (Chinwa, tradisyonèl, kote `zh` senp se senplifye), ak `b+sr+Latn` pou Sèb ki ekri ak alfabè Latin, kote `sr` senp se kirilik. Tèks aplikasyon Sèb Latin yo ap tann pou kounye a; paj dokimantasyon yo tradui nòmalman. Nòvejyen Bokmål se `nb`.
 
-The app follows your phone's language unless you pick one under **Language** in the app's settings.
+Aplikasyon an swiv lang telefòn ou a sof si ou chwazi youn anba **Lang** nan paramèt aplikasyon an.
 
-A page that came from Crowdin is labeled **Community translated** under its title in the app. If a page has no Crowdin translation for your language, the Google-flavor Android build machine-translates the English source on the fly and labels it **Auto-translated** instead; FOSS and desktop builds show the English page. Your Crowdin translation replaces the machine one as soon as it lands.
+Yon paj ki soti nan Crowdin make **Tradui pa kominote a** anba tit li nan aplikasyon an. Si yon paj pa gen tradiksyon Crowdin pou lang ou, vèsyon Android Google la tradui sous angle a pa machin nan sou vòl epi make l **Tradui otomatikman** olye de sa; vèsyon FOSS ak òdinatè montre paj angle a. Tradiksyon Crowdin ou aranplase tradiksyon machin nan an menm tan li rive.
 
-## Translation Guidelines
+## Regleman tradiksyon
 
-- **Do not translate** technical terms like "LoRa", "MQTT", "BLE", "TAK", "SNR", or "RSSI" — these are universal.
-- **Keep placeholders intact.** Strings like `%1$s` or `%d` are filled in at runtime. Do not remove or reorder them unless the grammar of your language requires it.
-- **Match tone.** The app uses a friendly, direct voice. Avoid overly formal language.
-- **Test if possible.** Switch your phone's language and open the app to see how translations look in context.
+- **Pa tradui** tèm teknik tankou "LoRa", "MQTT", "BLE", "TAK", "SNR" oswa "RSSI" — yo inivèsèl.
+- **Kenbe placeholder yo entak.** Tèks tankou `%1$s` oswa `%d` ranpli pandan aplikasyon an ap mache. Pa retire oswa chanje lòd yo sof si gramè lang ou a mande sa.
+- **Matche ton lan.** Aplikasyon an sèvi ak yon vwa zanmi ak dirèk. Evite langaj twò fòmèl.
+- **Teste si w kapab.** Chanje lang telefòn ou epi louvri aplikasyon an pou wè kijan tradiksyon yo parèt nan kontèks.
 
-## Questions?
+## Kesyon?
 
-If you have questions about a specific string's context or need help getting started, open a discussion on the [MT_SW GitHub Discussions](https://github.com/orgs/meshtastic/discussions) page.
+Si ou gen kesyon sou kontèks yon tèks espesifik oswa ou bezwen èd pou kòmanse, louvri yon diskisyon sou paj [GitHub Discussions](https://github.com/orgs/meshtastic/discussions) pwojè orijinal la.
 
-Thank you for helping expand the reach of MT_SW.
+Mèsi paske w ap ede gaye MT_SW pi lwen.
 
-## Related Topics
+## Tèm ki gen rapò
 
-- [Units & Locale](units-and-locale) — how the app picks number, date, and unit formats for your region
-- [Help & Documentation](help-and-docs) — the in-app docs browser these pages are published to
-- [Onboarding](onboarding) — where a new user first meets the translated strings
+- [Inite ak lokal](units-and-locale) — kijan aplikasyon an chwazi fòma nimewo, dat, ak inite pou rejyon ou
+- [Ed & Dokimantasyon](help-and-docs) — navigatè dokimantasyon andedan aplikasyon an kote paj sa yo pibliye
+- [Kòmanse](onboarding) — kote yon nouvo itilizatè premyèman rankontre tèks tradui yo

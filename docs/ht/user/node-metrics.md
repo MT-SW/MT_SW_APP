@@ -1,8 +1,8 @@
 ---
-title: Node Metrics
-parent: User Guide
+title: Metrik Node
+parent: Gid Itilizatè
 nav_order: 5
-last_updated: 2026-12-03
+last_updated: 2026-11-20
 description: Telemetry dashboards for each mesh node — device health, environment sensors, air quality, signal quality, power, traceroute, and position history.
 aliases:
   - metrics
@@ -11,203 +11,203 @@ aliases:
   - signal
 ---
 
-# Node Metrics
+# Metrik Node
 
-The node detail screen provides comprehensive telemetry and metrics for each node on your mesh.
+Ekran detay node a bay telemetri ak metrik konplè pou chak node sou mesh ou a.
 
-## Viewing Metrics
+## Gade metrik yo
 
-1. Navigate to **Nodes**.
-2. Tap the node you want to inspect.
-3. Scroll to the **Telemetry** section and find the category you want — **Signal Quality**, **Device Metrics**, **Environment Metrics**, **Air-Quality Metrics**, **Power Metrics**, **Position**, and the rest.
-4. Tap the refresh button on a row to ask the node for a fresh reading. The chart button beside it opens that category's history, and appears once the node has reported that kind of telemetry.
+1. Ale nan **Node yo**.
+2. Tape node ou vle enspekte a.
+3. Defile jouk seksyon **Telemetri** epi jwenn kategori ou vle a — **Kalite Siyal**, **Metrik Aparèy**, **Metrik Anviwònman**, **Metrik Kalite Lè**, **Metrik Pouvwa**, **Pozisyon**, ak rès yo.
+4. Tape bouton rafrechi sou yon liy pou mande node a yon nouvo lekti. Bouton tablo akote l louvri istorik kategori sa a, epi li parèt yon fwa node a fin rapòte kalite telemetri sa a.
 
-![Node detail — local device](../../assets/screenshots/nodes_detail_local.png)
+![Detay node — aparèy lokal](../../assets/screenshots/nodes_detail_local.png)
 
-The **Position** row expands to show location data for nodes that share GPS:
+Liy **Pozisyon** a louvri pou montre done lokalizasyon pou node ki pataje GPS:
 
-![Position inline content](../../assets/screenshots/nodes_position.png)
+![Kontni pozisyon nan liy lan](../../assets/screenshots/nodes_position.png)
 
-> ℹ️ **Note:** Metrics are only available when they have been reported by the remote node. Metrics update at intervals configured on each node's telemetry settings.
+> ℹ️ **Nòt:** Metrik yo disponib sèlman lè node lwen an rapòte yo. Metrik yo mete ajou nan entèval konfigire sou paramèt telemetri chak node.
 
-## Device Metrics
+## Metrik Aparèy
 
-Basic operating information reported by each node:
+Enfòmasyon debaz sou fonksyonman ki rapòte pa chak node:
 
-| Metric        | Deskripsyon                                              |
-| ------------- | -------------------------------------------------------- |
-| Battery Level | Current battery percentage                               |
-| Voltage       | Battery voltage reading                                  |
-| ChUtil        | Percentage of local airtime in use                       |
-| AirUtil       | Percentage of the last hour this node spent transmitting |
-| Uptime        | Time since last reboot                                   |
+| Metrik | Deskripsyon |
+|--------|-------------|
+| Nivo batri | Pousantaj batri aktyèl la |
+| Vòltaj | Lekti vòltaj batri a |
+| ChUtil | Pousantaj tan nan lè lokal ki itilize |
+| AirUtil | Pousantaj dènyè èdtan node sa a pase ap transmèt |
+| Tan ki ap mache | Tan depi dènye rekòmansman |
 
-Device Metrics has no cards on the node detail screen. Use the chart button on its row to open the Device Metrics screen, where battery level, voltage, ChUtil, and AirUtil are plotted over time and every reading — uptime included — is listed with its timestamp underneath. Pick a time frame at the top of the screen, and use the save icon in the app bar to export the visible history as CSV.
+Metrik Aparèy pa gen kat sou ekran detay node a. Itilize bouton tablo sou liy li a pou louvri ekran Metrik Aparèy la, kote nivo batri, vòltaj, ChUtil, ak AirUtil trase sou tan epi chak lekti — tan ki ap mache tou — parèt ak tanpon dat li anba. Chwazi yon peryòd tan anlè ekran an, epi itilize ikòn sove nan bar aplikasyon an pou ekspòte istorik ki wè a kòm CSV.
 
-> 💡 **Tip:** Where a category does show cards — Environment, Air Quality, and Power — touch & hold a card to copy its value to the clipboard. On a chart screen, pinch to zoom the time axis.
+> 💡 **Konsèy:** Kote yon kategori montre kat — Anviwònman, Kalite Lè, ak Pouvwa — tape epi kenbe yon kat pou kopye valè li nan presipitasyon an. Sou yon ekran graf, pinse pou zoum sou aks tan an.
 
-## Environment Metrics
+## Metrik Anviwònman
 
-Environmental sensor data (requires compatible hardware):
+Done kapteur anviwònman (mande materyèl konpatib):
 
-| Metric                               | Sensor Examples       |
-| ------------------------------------ | --------------------- |
-| Tanperati                            | BME280, BME680, SHT31 |
-| Imidite                              | BME280, BME680, SHT31 |
-| Barometric Pressure                  | BME280, BMP280        |
-| Gas Resistance                       | BME680                |
-| IAQ (Air Quality) | BME680                |
+| Metrik | Egzanp kapteur |
+|--------|-----------------|
+| Tanperati | BME280, BME680, SHT31 |
+| Imidite | BME280, BME680, SHT31 |
+| Presyon barometrik | BME280, BMP280 |
+| Rezistans gaz | BME680 |
+| IAQ (Kalite Lè) | BME680 |
 
-Environment metrics are charted over time, one chart per unit, stacked: temperature, humidity, pressure, and each other reading the node reports get their own chart with the unit on the Y axis. Humidity and soil moisture run from 0 to 100%. A unit with no data gets no chart.
+Metrik anviwònman yo trase sou tan, yon graf pou chak inite, anpile: tanperati, imidite, presyon, ak chak lòt lekti node a rapòte yo jwenn pwòp graf yo ak inite a sou aks Y la. Imidite ak imidite tè kouri soti 0 a 100%. Yon inite ki pa gen done pa jwenn okenn graf.
 
-The BME680 **IAQ (Indoor Air Quality)** index is a single 0–500+ value derived from gas resistance, shown against a seven-band scale. Each band has a color and a label:
+Endèks **IAQ (Kalite Lè Anndan)** BME680 a se yon sèl valè 0–500+ ki soti nan rezistans gaz, epi li montre kont yon echèl sèt bann. Chak bann gen yon koulè ak yon etikèt:
 
-| IAQ        | Label               |
-| ---------- | ------------------- |
-| 0–50       | Excellent           |
-| 51–100     | Bon                 |
-| 101–150    | Lightly Polluted    |
-| 151–200    | Moderately Polluted |
-| 201–250    | Heavily Polluted    |
-| 251–350    | Severely Polluted   |
-| 351 and up | Extremely Polluted  |
+| IAQ | Etikèt |
+|-----|-------|
+| 0–50 | Eksètan |
+| 51–100 | Bon |
+| 101–150 | Yon ti polisyon |
+| 151–200 | Polisyon modere |
+| 201–250 | Gwo polisyon |
+| 251–350 | Polisyon grav |
+| 351 e pi wo | Polisyon ekstrèm |
 
-On a node's detail screen the **IAQ** tile leads the environment readings. It shows the value with its band label, such as **120 (Lightly Polluted)**, in the band's color, with a gradient bar marking where the value falls on the scale. Tap it to open the legend.
+Sou ekran detay node a, kat **IAQ** a dirije lekti anviwònman yo. Li montre valè a ak etikèt bann li, tankou **120 (Yon ti polisyon)**, nan koulè bann lan, ak yon bar degradé ki make kote valè a tonbe sou echèl la. Tape li pou louvri lejann lan.
 
-![IAQ legend listing the seven bands with their colors](../../assets/screenshots/node-metrics_iaq_scale.png)
+![Lejann IAQ ki bay lis sèt bann yo ak koulè yo](../../assets/screenshots/node-metrics_iaq_scale.png)
 
-> 💡 **Tip:** Environment metrics require a sensor connected to the remote node. Not all nodes report environmental data. See [Telemetry & Sensors](telemetry-and-sensors) for a full list of supported sensors.
+> 💡 **Konsèy:** Metrik anviwònman mande yon kapteur ki konekte ak node lwen an. Se pa tout node ki rapòte done anviwònman. Gade [Telemetri & Kapteur](telemetry-and-sensors) pou yon lis konplè kapteur ki sipòte yo.
 
-## Air Quality Metrics
+## Metrik Kalite Lè
 
-Air Quality is a dedicated metrics view for nodes equipped with a particulate-matter, gas index or CO₂ sensor. It is **separate from the BME680 IAQ reading** listed under Environment Metrics — IAQ is a single gas-resistance-derived index, while the Air Quality view charts the particulate, VOC, NOx and CO₂ measurements.
+Kalite Lè se yon vi metrik espesyal pou node ki gen yon kapteur patikil, endèks gaz oswa CO₂. Li **separe de lekti IAQ BME680 la** ki lis anba Metrik Anviwònman — IAQ se yon sèl endèks ki soti nan rezistans gaz, pandan vi Kalite Lè a trase mezi patikil, VOC, NOx ak CO₂ yo.
 
-The indexes come first, then CO₂, then the raw particulate readings: AQI, VOC Index, NOx Index, CO₂, PM2.5, PM1.0, PM10.
+Endèks yo parèt premye, apre sa CO₂, epi apre lekti patikil brit yo: AQI, Endèks VOC, Endèks NOx, CO₂, PM2.5, PM1.0, PM10.
 
-| Metric                | Unit      | Deskripsyon                                                                                                                                                                                                                                                                                     |
-| --------------------- | --------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| AQI                   | EPA index | EPA **NowCast** AQI computed from the node's recent PM2.5 history, with a color-coded severity label and a gradient bar. Readings are averaged per clock hour, as EPA does, and the AQI shows while 2 of the last 3 clock hours have a reading. |
-| VOC Index             | 1–500     | Sensirion VOC index (SGP40, SGP41, SEN5x): **Normal** up to 100, **Moderate** up to 250, **High** up to 400, **Very High** above, with a gradient bar                                                                                                        |
-| NOx Index             | 1–500     | Sensirion NOx index (SGP41, SEN5x): **Normal** up to 20, **Moderate** up to 150, **High** up to 300, **Very High** above, with a gradient bar                                                                                                                |
-| CO₂                   | ppm       | Carbon dioxide concentration                                                                                                                                                                                                                                                                    |
-| PM2.5 | µg/m³     | Particulate matter up to 2.5 microns                                                                                                                                                                                                                                            |
-| PM1.0 | µg/m³     | Particulate matter up to 1.0 micron                                                                                                                                                                                                                                             |
-| PM10                  | µg/m³     | Particulate matter up to 10 microns                                                                                                                                                                                                                                                             |
-| CO₂ temperature       | °C / °F   | Temperature reported by the CO₂ sensor itself (e.g. SCD4x)                                                                                                                                                                                   |
-| CO₂ humidity          | %         | Relative humidity reported by the CO₂ sensor                                                                                                                                                                                                                                                    |
+| Metrik | Inite | Deskripsyon |
+|--------|------|-------------|
+| AQI | Endèks EPA | AQI EPA **NowCast** kalkile soti nan istorik PM2.5 resan node a, ak yon etikèt grav ki gen koulè ak yon bar degradé. Lekti yo mwayen pa èdtan revèy, jan EPA fè, epi AQI a parèt pandan 2 sou 3 dènye èdtan revèy yo gen yon lekti. |
+| Endèks VOC | 1–500 | Endèks VOC Sensirion (SGP40, SGP41, SEN5x): **Nòmal** jiska 100, **Modere** jiska 250, **Wo** jiska 400, **Trè Wo** pi wo, ak yon bar degradé |
+| Endèks NOx | 1–500 | Endèks NOx Sensirion (SGP41, SEN5x): **Nòmal** jiska 20, **Modere** jiska 150, **Wo** jiska 300, **Trè Wo** pi wo, ak yon bar degradé |
+| CO₂ | ppm | Konsantrasyon gaz kabonik |
+| PM2.5 | µg/m³ | Patikil matyè jiska 2.5 mikron |
+| PM1.0 | µg/m³ | Patikil matyè jiska 1.0 mikron |
+| PM10 | µg/m³ | Patikil matyè jiska 10 mikron |
+| Tanperati CO₂ | °C / °F | Tanperati kapteur CO₂ a menm rapòte (pou egzanp SCD4x) |
+| Imidite CO₂ | % | Imidite relatif kapteur CO₂ a rapòte |
 
-CO₂ readings are color-coded by severity so you can read air quality at a glance:
+Lekti CO₂ yo gen koulè selon gravite yo, pou ou ka li kalite lè a dapre yon sèl gade:
 
-| Band     | CO₂ Range (ppm) | Color    |
-| -------- | ---------------------------------- | -------- |
-| Bon      | < 1000    | Green    |
-| Stuffy   | < 2000    | Amber    |
-| Poor     | < 5000    | Orange   |
-| Unsafe   | < 30000   | Red      |
-| Evacuate | ≥ 30000                            | Dark red |
+| Bann | Echèl CO₂ (ppm) | Koulè |
+|------|-----------------|-------|
+| Bon | < 1000 | Vèt |
+| Fatige | < 2000 | Anm |
+| Pòv | < 5000 | Oranj |
+| Danjere | < 30000 | Wouj |
+| Evakye | ≥ 30000 | Wouj fonse |
 
-![Air quality readings with color-coded CO₂ severity](../../assets/screenshots/node-metrics_air_quality.png)
+![Lekti kalite lè ak gravite CO₂ kode ak koulè](../../assets/screenshots/node-metrics_air_quality.png)
 
-The **Air-Quality Metrics** row is always listed on the node detail screen; its chart button appears once the node has reported air-quality telemetry. From the Air Quality view you can:
+Liy **Metrik Kalite Lè** a toujou lis sou ekran detay node a; bouton tablo li parèt yon fwa node a fin rapòte telemetri kalite lè. Soti nan vi Kalite Lè a ou ka:
 
-- Select a **time frame** for the charts. Particulate readings share one axis scaled so zero readings stay visible, and CO₂ has its own axis on the right so it can't flatten them.
-- Filter with **metric chips** — only metrics that have data are shown. While the log has an AQI, the chart starts on the indexes and CO₂, and the particulate readings stay off the chart and out of the log entries that have an AQI. A chip you turn on or off stays that way the next time you open the view; the Environment chart's legend chips work the same way.
-- Tap the **AQI**, **VOC Index** or **NOx Index** tile on the node's detail screen to open its legend.
-- **Refresh / request** the latest air-quality telemetry.
-- **Export to CSV** for analysis in a spreadsheet.
+- Chwazi yon **peryòd tan** pou graf yo. Lekti patikil yo pataje yon sèl aks ki ajiste pou lekti zewo rete vizib, epi CO₂ gen pwòp aks li sou bò dwat pou li pa ka aplati yo.
+- Filtre ak **pastiy metrik** — sèlman metrik ki gen done parèt. Pandan jounal la gen yon AQI, graf la kòmanse ak endèks yo ak CO₂, epi lekti patikil yo rete deyò graf la ak deyò antre jounal ki gen yon AQI. Yon pastiy ou limen oswa etenn rete konsa lè ou louvri vi a ankò; pastiy lejann graf Anviwònman an fonksyone menm jan an.
+- Tape kat **AQI**, **Endèks VOC** oswa **Endèks NOx** sou ekran detay node a pou louvri lejann li.
+- **Rafrechi / mande** telemetri kalite lè ki pi resan an.
+- **Ekspòte nan CSV** pou analiz nan yon fèy kalkil.
 
-See [Telemetry & Sensors](telemetry-and-sensors) for supported air-quality hardware.
+Gade [Telemetri & Kapteur](telemetry-and-sensors) pou materyèl kalite lè ki sipòte yo.
 
-## Kalite Siynal
+## Kalite Siyal
 
-Radio signal quality information:
+Enfòmasyon sou kalite siyal LoRa a:
 
-| Metric      | Deskripsyon                                                                    |
-| ----------- | ------------------------------------------------------------------------------ |
-| SNR         | Signal-to-Noise Ratio (higher is better)                    |
-| RSSI        | Received Signal Strength Indicator (closer to 0 is better)  |
-| Noise Floor | Local background RF noise in dBm (more negative is quieter) |
+| Metrik | Deskripsyon |
+|--------|-------------|
+| SNR | Rapò Siyal-a-Bri (pi wo se pi bon) |
+| RSSI | Endikatè Fòs Siyal Resevwa (pi pre 0 se pi bon) |
+| Plansè bri | Bri RF lokal anba a an dBm (pi negatif se pi trankil) |
 
-### Signal Quality Reference
+### Referans kalite siyal
 
-Signal quality is rated from **SNR relative to your radio's demodulation floor** (its modem preset's, or its spreading factor's on custom LoRa settings), not from fixed thresholds — a given SNR means different things on different presets (for example, −16 dB rates Good on Long Fast but None on Short Fast). When RSSI and a noise-floor reading are both available, the app also rates their difference against the same limit and uses the worse rating. Otherwise, RSSI is display-only. In the table, _limit_ is that SNR limit.
+Kalite siyal evalye apati **SNR kont plansè demodilasyon preset modem LoRa aktif la**, pa apati seyil fiks — yon SNR bay de bagay diferan sou preset diferan (pou egzanp, −16 dB evalye Bon sou Long Fast men Pa gen sou Short Fast). Lè RSSI ak yon lekti plansè bri disponib tou de, aplikasyon an evalye diferans yo tou kont limit preset la epi li itilize evalyasyon ki pi mal la. Si non, RSSI se sèlman pou afichaj. Nan tablo a, *limit* se limit SNR preset la.
 
-| Quality | Criteria                                                         |
-| ------- | ---------------------------------------------------------------- |
-| Bon     | SNR above the limit                                              |
-| Mwayen  | less than 5.5 dB below the limit                 |
-| Move    | 5.5 dB to 7.5 dB below the limit |
-| Pa gen  | more than 7.5 dB below the limit                 |
+| Kalite | Kritè |
+|---------|----------|
+| Bon | SNR pi wo pase limit preset la |
+| Pase pas | mwens pase 5.5 dB anba limit la |
+| Pòv | 5.5 dB a 7.5 dB anba limit la |
+| Pa gen | plis pase 7.5 dB anba limit la |
 
-See [Understanding the Signal Meter](signal-meter) for the full explanation.
+Gade [Konprann Mèt Siyal la](signal-meter) pou eksplikasyon konplè a.
 
-Local Stats from your connected node are also shown in Signal Quality when available. These logs include noise floor, traffic counters, relay counters, online node counts, and uptime. The noise floor chart uses a dashed reference line at −85 dBm to help identify a busy RF environment.
+Statistik lokal soti nan node ou konekte a parèt tou nan Kalite Siyal lè yo disponib. Jounal sa yo gen plansè bri, konteur trafik, konteur relè, kantite node an liy, ak tan ki ap mache. Graf plansè bri a gen yon liy referans tirete nan −85 dBm pou ede idantifye yon anviwònman RF ki okipe anpil.
 
-- **Request** — ask the connected node for a fresh Local Stats telemetry report
-- **Clear** — remove Local Stats logs for that node
-- **Save** — export the visible Local Stats history as CSV
+- **Mande** — mande node konekte a yon nouvo rapò telemetri Statistik Lokal
+- **Efase** — retire jounal Statistik Lokal yo pou node sa a
+- **Sove** — ekspòte istorik Statistik Lokal ki wè a kòm CSV
 
-## Power Metrics
+## Metrik Pouvwa
 
-Power management telemetry (requires INA sensor or compatible hardware):
+Telemetri jesyon pouvwa (mande kapteur INA oswa materyèl konpatib):
 
-| Metric  | Deskripsyon                    |
-| ------- | ------------------------------ |
-| Voltage | Per-channel voltage reading    |
-| Current | Per-channel draw, in milliamps |
+| Metrik | Deskripsyon |
+|--------|-------------|
+| Vòltaj | Lekti vòltaj pou chak kanal |
+| Kouran | Kantite kouran pou chak kanal, an milyanpè |
 
-The node detail screen shows a card for every channel that reported data, up to eight, under the name you gave the channel or **Channel** _N_. A channel that reported only voltage or only current shows only that reading. The chart button on the **Power Metrics** row opens the chart screen. It lists a chip for every channel that reported data, up to eight, and charts the one you select. Use the label field under the chips to give a channel a name of your own, such as Solar or Battery. The app does not derive a wattage figure from voltage and current.
+Ekran detay node a montre yon kat pou chak kanal ki rapòte done, jiska uit, anba non ou bay kanal la oswa **Kanal** *N*. Yon kanal ki rapòte sèlman vòltaj oswa sèlman kouran montre sèlman lekti sa a. Bouton tablo sou liy **Metrik Pouvwa** a louvri ekran graf la. Li lis yon pastiy pou chak kanal ki rapòte done, jiska uit, epi li trase sèl ou chwazi a. Itilize chan etikèt anba pastiy yo pou bay yon kanal yon non pa ou, tankou Solè oswa Batri. Aplikasyon an pa kalkile yon valè watt ak vòltaj ak kouran.
 
 ## Traceroute
 
-Traceroute shows the path a message takes through the mesh:
+Traceroute montre chemen yon mesaj pran nan mesh la:
 
-1. From the node detail screen's **Telemetry** section, tap the refresh button on the **Traceroute** row. You cannot traceroute your own node. The app sends at most one traceroute every 30 seconds, to any node, and **Trace Route** in the node list's touch & hold menu shares that cooldown.
-2. The app sends a traceroute request to the target node. The request reads **Waiting for response** in the history until it settles.
-3. Results show each hop with its SNR.
+1. Soti nan seksyon **Telemetri** ekran detay node a, tape bouton rafrechi sou liy **Traceroute** a. Ou pa ka trace node pa ou a. Aplikasyon an voye pi plis yon traceroute chak 10 segonn, nenpòt kote, epi **Trace Route** nan meni tape-epi-kenbe lis node yo pataje refwadisman sa a.
+2. Aplikasyon an voye yon demann traceroute bay node sib la. Demann lan li **Ap tann repons** nan istorik la jouk li estabilize.
+3. Rezilta yo montre chak hop ak SNR li.
 
-The ring on the traceroute button shows the seconds left until the next request is allowed, and the node list's **Trace Route** reads **Trace Route in** _N_ **s** over the same wait.
+Sèk ki sou bouton traceroute a montre kantite segonn ki rete anvan demann swivan an pèmèt, epi **Trace Route** nan lis node yo li **Trace Route nan** *N* **s** pandan menm tan an ap tann.
 
-### Reading Traceroute Results
+### Li rezilta Traceroute yo
 
-A traceroute is a round trip, so each saved result carries a hop count in each direction, **Forward Hops** and **Return Hops**, plus the **Round Trip** time in seconds. A result marked **Direct** reached the target with no relay in between. Tap a result to read the route traced toward the destination and the route traced back to you, with the SNR of every hop. That view offers **View on map**, which draws the same path with the route toward the destination solid and the route back to you dashed, as long as the start and destination nodes have both shared a position.
+Yon traceroute se yon vwayaj aller-retou, kidonk chak rezilta sove pote yon kantite hop nan chak direksyon, **Hop Avan** ak **Hop Retou**, plis tan **Aller-Retou** an segonn. Yon rezilta make **Dirèk** rive nan sib la san okenn relè nan mitan. Tape yon rezilta pou li chemen ki trase vè destinasyon an ak chemen ki trase tounen vè ou, ak SNR chak hop. Vi sa a ofri **Gade sou kat**, ki trase menm chemen an ak chemen ki vè destinasyon an plen ak chemen ki tounen vè ou a tirete, pou tout tan node kòmansman ak destinasyon an tou de te pataje yon pozisyon.
 
-A relay that didn't record itself in the route shows as **Unknown hop**, and a relay your node has no record of shows as its node ID, such as `!a1b2c3d4`. A hop whose node was last heard over MQTT is marked `(MQTT)`.
+Yon relè ki pa t anrejistre tèt li nan chemen an parèt kòm **Hop enkoni**, ak yon relè ke node ou a pa gen dosye sou li parèt kòm ID node li, tankou `!a1b2c3d4`. Yon hop ki node li te tande dènyèman sou MQTT make `(MQTT)`.
 
-The history also keeps traceroutes this app didn't request:
+Istorik la kenbe tou traceroute ke aplikasyon sa a pa t mande yo:
 
-- **Observed** marks a response from this node to a request made elsewhere, such as one started from your node's own screen. It has hop counts but no round-trip time, and its points on the chart are hollow rings.
-- **Traced by** _node_ marks a traceroute that node ran to yours. It shows the inbound route with the SNR of each hop, but no return route, no round-trip time, and no map, and it stays off the chart.
+- **Obsève** make yon repons de node sa a bay yon demann ki te fèt yon lòt kote, tankou yon ki te kòmanse nan ekran node pa ou a. Li gen konte hop men pa gen tan aller-retou, epi pwen li yo sou graf la se sèk vid.
+- **Trase pa** *node* make yon traceroute ke node sa a te fè pou ou. Li montre chemen ki rantre a ak SNR chak hop, men pa gen chemen retou, pa gen tan aller-retou, ak pa gen kat, epi li rete deyò graf la.
 
-A result marked **No Response** means the target didn't answer within two minutes, or the mesh reported that the request couldn't be delivered. The target may be out of range, asleep, or configured not to reply. Wait for the 30-second cooldown to clear and try again; if it keeps failing, send a direct message first to confirm the node is reachable at all.
+Yon rezilta make **Pa gen repons** vle di sib la pa reponn nan dis minit, oswa mesh la rapòte ke demann lan pa ka livre. Sib la ka andeyò distans, dòmi, oswa konfigire pou pa reponn. Tann refwadisman 10 segonn lan fini epi eseye ankò; si li kontinye echwe, voye yon mesaj dirèk davans pou konfime si node a rive nan tout.
 
-A result marked **Rate limited** means your node refused the request because it sends one traceroute every 30 seconds. Wait for the cooldown and try again.
+Yon rezilta make **Limite pousantaj** vle di node ou a refize demann lan paske li voye yon traceroute chak 10 segonn. Tann refwadisman an epi eseye ankò.
 
 ## Jounal Pozisyon
 
-The chart button on the **Position** row opens the node's position history: its track on a map, and a list of every position report with latitude, longitude, satellites in view, altitude, speed, heading, and timestamp. From the app bar you can:
+Bouton tablo sou liy **Pozisyon** a louvri istorik pozisyon node a: chemen li sou yon kat, ak yon lis chak rapò pozisyon ak latitid, longitid, satelit ki vizib, altitid, vitès, direksyon, ak tanpon dat. Nan bar aplikasyon an ou ka:
 
-- **Export GPX** to save the track as a GPX file. Reports without a GPS fix are left out.
-- Save the list as CSV.
-- **Clear** the recorded track, after a confirmation. This can't be undone.
-- Ask a remote node for a fresh position.
+- **Ekspòte GPX** pou sove chemen an kòm yon fichye GPX. Rapò ki pa gen yon fiks GPS yo pa enkli.
+- Sove lis la kòm CSV.
+- **Efase** chemen anrejistre a, apre yon konfimasyon. Sa pa ka anile.
+- Mande yon node lwen yon nouvo pozisyon.
 
-## Neighbor Info
+## Enfòmasyon Vwazen
 
-Shows which nodes a given node can directly hear, useful for understanding mesh topology. The **Neighbor Info** row appears once that node's neighbor list has reached the app, or while the module is on for your connected node. Its log charts the neighbor count and mean SNR of each report, and lists each report and each request that got no answer. See [Local Mesh Discovery](discovery#neighbor-info) for turning the module on.
+Montre ki node yon node bay ka tande dirèkteman, sa ki itil pou konprann topoloji mesh la. Liy **Enfòmasyon Vwazen** a parèt yon fwa lis vwazen node sa a rive nan aplikasyon an, oswa pandan modil la limen pou node ou konekte a. Jounal li trase kantite vwazen ak SNR mwayen chak rapò, epi li lis chak rapò ak chak demann ki pa t resevwa repons. Gade [Dekouvèt Mesh Lokal](discovery#neighbor-info) pou limen modil la.
 
-## Host Metrics
+## Metrik Lame
 
-Nodes that run MT_SW on a Linux host, such as a Raspberry Pi, report the host's own health — free memory, free disk space, one-, five-, and fifteen-minute load averages, and how long the host has been up. The **Host Metrics** row is always listed; its chart button appears once a node has reported them.
+Node ki fè mache MT_SW sou yon lame Linux, tankou yon Raspberry Pi, rapòte pwòp sante lame a — memwa lib, espas disk lib, mwayèn chaj yon minit, senk minit, ak kenz minit, ak konbyen tan lame a ap mache. Liy **Metrik Lame** a toujou lis; bouton tablo li parèt yon fwa yon node fin rapòte yo.
 
-## PAX Metrics
+## Metrik PAX
 
-A node running the PAX counter module reports how many Wi-Fi and Bluetooth devices it saw nearby, as a crowd-size estimate, and charts the two counts alongside their total. The **PAX Metrics** row is always listed; its chart button appears once a node has reported them. The counts are of devices, not people.
+Yon node ki fè mache modil konteur PAX la rapòte konbyen aparèy Wi-Fi ak Bluetooth li te wè tou pre, kòm yon estimasyon gwosè foul, epi li trase de kont yo ansanm ak total yo. Liy **Metrik PAX** a toujou lis; bouton tablo li parèt yon fwa yon node fin rapòte yo. Kont yo se pou aparèy, pa pou moun.
 
-## Related Topics
+## Sijè ki gen rapò
 
-- [Nodes](nodes) — node list, filtering, and sorting
-- [Telemetry & Sensors](telemetry-and-sensors) — supported sensors and configuration
-- [Signal Meter](signal-meter) — how signal quality is calculated from SNR and RSSI
-- [Local Mesh Discovery](discovery) — traceroute details and neighbor info
-- [Units & Locale](units-and-locale) — temperature, distance, and speed display formats
+- [Node yo](nodes) — lis node, filtraj, ak triye
+- [Telemetri & Kapteur](telemetry-and-sensors) — kapteur ki sipòte yo ak konfigirasyon
+- [Mèt Siyal](signal-meter) — kijan kalite siyal kalkile apati SNR ak RSSI
+- [Dekouvèt Mesh Lokal](discovery) — detay traceroute ak enfòmasyon vwazen
+- [Inite & Lokal](units-and-locale) — fòma afichaj tanperati, distans, ak vitès
