@@ -823,6 +823,7 @@ class MeshDataHandlerImpl(
 
     companion object {
         private const val HOPS_AWAY_UNAVAILABLE = -1
+        private const val BURST_MS = 1_000L
 
         /** An SOS older than this when it arrives is history, not an alarm. */
         private const val SOS_MAX_AGE_MS = 15 * 60_000L
