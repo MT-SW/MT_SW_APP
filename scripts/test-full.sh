@@ -16,7 +16,9 @@ echo "Wynik zapisuje się w build/logs/testFull.log"
 bledy=()
 krok() { echo; echo "=== $* ==="; "$@" || bledy+=("$*"); }
 krok ./kotlin do lintFormat
-krok ./kotlin check detekt lint
+# Bez „lint”: lintFormat wyżej robi te same sprawdzenia (ktfmt, ktlint, nagłówki, nazwy testów) i też kończy się błędem.
+# No "lint": lintFormat above runs the same checks and fails on whatever it cannot fix.
+krok ./kotlin check detekt
 krok ./kotlin build -p jvm -p android
 krok ./kotlin test -p jvm -p android
 krok bash scripts/kotlin-wasm.sh build -m webApp -p wasmJs -v release
