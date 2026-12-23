@@ -269,13 +269,13 @@ Wbudowane wskaźniki stanu pokazują najważniejsze metryki na pierwszy rzut oka
 
 ### Status wsparcia sprzętu
 
-Gdy sprzęt węzła zostanie rozpoznany, widok szczegółów podaje nazwę urządzenia i oznacza jego status wsparcia, pobrany z rejestru urządzeń MT_SW, a nie z aplikacji:
+Gdy sprzęt węzła zostanie rozpoznany, widok szczegółów podaje nazwę urządzenia i oznacza jego status wsparcia, pobrany z rejestru urządzeń oryginału, a nie z aplikacji:
 
 | Oznaczenie | Znaczenie |
 | --- | --- |
-| Rozeta (zielona) | **Wspierany** — sprzęt aktywnie wspierany przez projekt MT_SW |
+| Rozeta (zielona) | **Wspierany** — sprzęt aktywnie wspierany przez projekt oryginału |
 | Klucz francuski (błękitny) | **Sprzęt niezależnego producenta** — zbudowany i przetestowany przez niezależnego producenta, pokazywany jako osobny szczebel niezależnie od tego, czy projekt już go awansował |
-| Niezweryfikowany (czerwony) | **Wspierany przez społeczność MT_SW** — sprzęt, którego projekt aktywnie nie wspiera, w tym starsze płytki |
+| Niezweryfikowany (czerwony) | **Wspierany przez społeczność** — sprzęt, którego projekt aktywnie nie wspiera, w tym starsze płytki |
 
 Etykieta zawsze towarzyszy oznaczeniu, więc status nigdy nie jest przekazywany samym kolorem.
 
@@ -291,7 +291,7 @@ Gdy sprzęt węzła zostanie rozpoznany, widok szczegółów pokazuje zwijaną s
 
 Pełny, przeglądalny katalog wszystkich linków jest też dostępny w **Ustawienia → Linki urządzenia**. Pozycja jest ukryta, gdy ustawienia są otwarte dla zdalnego węzła.
 
-Niektóre z tych linków są linkami afiliacyjnymi. Oba miejsca informują o tym nad linkami: linki do produktów mogą być afiliacyjne, a zakupy mogą przynosić MT_SW prowizję.
+Niektóre z tych linków są linkami afiliacyjnymi. Oba miejsca informują o tym nad linkami: linki do produktów mogą być afiliacyjne, a zakupy mogą przynosić twórcom oryginału prowizję.
 
 ### Zdalny terminal
 

@@ -10,7 +10,7 @@ Nie przekraczaj 27 dBm mocy wejściowej filtra. Sprawdź zgodność złączy, ni
 Słowa: montaż filtra, u.FL, moc maksymalna, 27 dBm, SenseCAP Solar, ogniwa 18650, zginanie kabla
 Źródło: https://www.passion-radio.com/mesh-accessories/f4nlv-868-saw-3217.html (sprawdzono 2026-10)
 
-### Czy wzmacniacz LNA z filtrem (868 MHz) nadaje się do węzła MT_SW?
+### Czy wzmacniacz LNA z filtrem (868 MHz) nadaje się do węzła mesh?
 Typowy filtrowany przedwzmacniacz 868 MHz (The Pi Hut): wzmocnienie co najmniej 16 dB (MiniCircuits PSA4-5043+), współczynnik szumów 0,75 dB, filtr SAW 15 MHz, zasilanie przez bias-tee do 5 V lub USB-C, złącza SMA. Jest przeznaczony do odbiorników SDR (RTL-SDR, Airspy) i NIE ma obejścia toru nadawania: nadawanie przez niego nie zadziała i może go uszkodzić. Do węzła, który nadaje, potrzebny jest LNA z obejściem nadawania (TX bypass), inaczej nie wolno go wpinać między radio a antenę.
 Słowa: LNA, przedwzmacniacz, preamp, wzmacniacz odbioru, bypass, TX bypass, bias-tee, SDR, PSA4-5043, współczynnik szumów, noise figure
 Źródło: https://thepihut.com/products/868mhz-filtered-preamplifier (sprawdzono 2026-10)

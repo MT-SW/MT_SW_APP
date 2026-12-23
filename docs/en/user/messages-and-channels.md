@@ -21,7 +21,7 @@ Channels are shared communication groups. All nodes configured with the same cha
 
 ### Default Channel
 
-Every MT_SW node comes with a default **LongFast** channel. It is encrypted with a well-known default key, so anyone running MT_SW on the same preset can read it.
+Every mesh node comes with a default **LongFast** channel. It is encrypted with a well-known default key, so anyone on the same preset can read it.
 
 ### Channel Security
 

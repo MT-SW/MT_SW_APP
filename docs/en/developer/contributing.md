@@ -12,7 +12,7 @@ aliases:
 
 # Contributing
 
-Guidelines for contributing to the MT_SW Android/Desktop project (a KMP codebase that also compiles for iOS).
+Guidelines for contributing to the Android/Desktop project (a KMP codebase that also compiles for iOS).
 
 ## Branch Naming
 
@@ -112,6 +112,6 @@ Prose in `docs/en/` follows Section 11 of the [Meshtastic Client Design Standard
 
 ## Getting Help
 
-- [MT_SW Discord](https://discord.gg/meshtastic) — `#app-development` channel
+- [original project's Discord](https://discord.gg/meshtastic) — `#app-development` channel
 - GitHub Issues — for bug reports and feature requests
 - [GitHub Discussions](https://github.com/orgs/meshtastic/discussions/categories/android) — for questions and ideas

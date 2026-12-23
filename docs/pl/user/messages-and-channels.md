@@ -21,7 +21,7 @@ Kanały to wspólne grupy komunikacyjne. Wszystkie węzły skonfigurowane z tym 
 
 ### Kanał domyślny
 
-Każdy węzeł z firmware MT_SW ma domyślny kanał **LongFast**. Jest on szyfrowany powszechnie znanym kluczem domyślnym, więc każdy, kto używa tego samego presetu, może go czytać.
+Każdy węzeł ma domyślny kanał **LongFast**. Jest on szyfrowany powszechnie znanym kluczem domyślnym, więc każdy, kto używa tego samego presetu, może go czytać.
 
 ### Bezpieczeństwo kanału
 

@@ -3,7 +3,7 @@ title: Testing
 parent: Developer Guide
 nav_order: 7
 last_updated: 2026-12-15
-description: Testing strategy for the MT_SW KMP project — test categories, commands, what is not on the Toolchain yet, and CI integration.
+description: Testing strategy for this KMP project — test categories, commands, what is not on the Toolchain yet, and CI integration.
 aliases:
   - tests
   - unit-tests
@@ -12,7 +12,7 @@ aliases:
 
 # Testing
 
-Testing strategy and practices for the MT_SW KMP project.
+Testing strategy and practices for this KMP project.
 
 ## Test categories
 

@@ -12,11 +12,11 @@ aliases:
 
 # TAK Integration
 
-MT_SW integrates with the Team Awareness Kit (TAK) ecosystem, enabling interoperability between MT_SW nodes and TAK applications like ATAK and WinTAK.
+MT_SW integrates with the Team Awareness Kit (TAK) ecosystem, enabling interoperability between mesh nodes and TAK applications like ATAK and WinTAK.
 
 ## Overview
 
-The TAK module allows MT_SW nodes to:
+The TAK module allows mesh nodes to:
 - Share position data in TAK-compatible CoT (Cursor on Target) format
 - Appear as team members on TAK map displays
 - Receive TAK PLI (Position Location Information) messages
@@ -32,7 +32,7 @@ The TAK module allows MT_SW nodes to:
   stores it, so the app hides the TAK module entry below that version even when the role is set
   correctly. See [Firmware Updates](firmware)
 
-> ⚠️ **Warning:** The old **MT_SW ATAK Plugin** is no longer part of this path and cannot
+> ⚠️ **Warning:** The old **old ATAK plugin** is no longer part of this path and cannot
 > work. It bridged through the cross-process AIDL API, which was removed in app 2.8.0; the mesh
 > service runs in-process only. Do not install it. Interop runs over the app's own local
 > TAK server plus the Mesh to CoT Converter, both described in the following sections, with stock ATAK on the same phone or WinTAK on the same computer.
@@ -64,11 +64,11 @@ Open **Settings → Advanced → TAK Server**. These are app settings stored on 
 - **Status** — under the toggle: *Off*, *Starting TAK Server*, *Listening on 127.0.0.1:8089 — waiting for ATAK*, the count of local client connections, *TAK Server is not running*, or *Unable to start TAK Server. Turn it off and on to retry.* If a client is turned away because its certificate does not belong to this install, a warning appears under the status; export the data package again and import it in ATAK.
 - **Mesh to CoT Converter** — off by default. With the server
   running, this synthesizes a CoT contact for every node in your node database, so ordinary
-  MT_SW nodes appear on the ATAK map as contacts. **This is what replaced the old plugin's
+  mesh nodes appear on the ATAK map as contacts. **This is what replaced the old plugin's
   node visibility** — without it, only TAK-role nodes show up. When the connected node runs
   firmware older than 2.8.0 and the switch is on, a notice under it says that only location and chat messages
   bridge to ATAK.
-- **TAK Mesh Channel** — selects which MT_SW channel outgoing TAK traffic is sent on (default: the primary channel, index 0). Incoming TAK traffic is accepted from any channel. Matches the equivalent setting on iOS and in the legacy ATAK plugin.
+- **TAK Mesh Channel** — selects which mesh channel outgoing TAK traffic is sent on (default: the primary channel, index 0). Incoming TAK traffic is accepted from any channel. Matches the equivalent setting on iOS and in the legacy ATAK plugin.
 - **Export TAK Data Package** — generates a `.zip` data package that ATAK can import to connect to this server. The share icon in the top bar does the same. The certificates in the package are unique to this install.
 - **Regenerate Certificates** — issues a new server and client identity after you confirm. Every package you exported before stops working, so export it again and re-import it in ATAK.
 ## TAK Roles
@@ -100,7 +100,7 @@ A node still relays legacy V1 packets from older nodes even while running V2 its
 ## Usage with ATAK
 
 Once configured:
-- MT_SW nodes appear as markers on the ATAK map with callsign labels
+- mesh nodes appear as markers on the ATAK map with callsign labels
 - Chat messages can bridge between mesh and TAK networks
 - Position updates flow bidirectionally between MT_SW and TAK
 - TAK Tracker nodes broadcast PLI automatically — their positions appear on ATAK maps without any ATAK-side configuration
@@ -121,7 +121,7 @@ Once configured:
 ## Security Considerations
 
 > 🔒 **Privacy:** TAK data shares your position and callsign information. The TAK module respects
-> the same channel encryption as other MT_SW messages — in sensitive environments, use a
+> the same channel encryption as other mesh messages — in sensitive environments, use a
 > channel with a non-default key.
 
 ## Related Topics

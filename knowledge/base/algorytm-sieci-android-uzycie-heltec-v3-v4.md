@@ -6,7 +6,7 @@ Słowa: managed flooding, rebroadcast, SNR, okno rywalizacji, ROUTER, interwał 
 Źródło: https://meshtastic.org/docs/overview/mesh-algo/ (sprawdzono 2026-10)
 
 ### Hop limit, potwierdzenia i ponowienia
-HopLimit to 3-bitowe pole zmniejszane przy każdej retransmisji; pakiet z zerem nie jest przekazywany dalej. Osobne 3-bitowe pole HopStart pamięta oryginalny limit. Zwykłe ACK dla rozgłoszeń jest wyłączone, żeby nie zalewać kanału; nadawca uznaje za niejawne potwierdzenie usłyszenie, jak jakiś węzeł MT_SW przekazuje jego pakiet. Pewne rozgłoszenia wysyła się najwyżej 3 razy łącznie, pewne wiadomości bezpośrednie najwyżej 5 razy. Bez ACK lub NAK węzeł lokalny sam generuje wewnętrzny NAK; limit czasu uwzględnia czas antenowy, zajętość kanału i opóźnienie obliczeń. Przy wiadomościach bezpośrednich odbiorca odsyła prawdziwe ACK, a nadawca ponawia tylko, gdy nie dostanie żadnego.
+HopLimit to 3-bitowe pole zmniejszane przy każdej retransmisji; pakiet z zerem nie jest przekazywany dalej. Osobne 3-bitowe pole HopStart pamięta oryginalny limit. Zwykłe ACK dla rozgłoszeń jest wyłączone, żeby nie zalewać kanału; nadawca uznaje za niejawne potwierdzenie usłyszenie, jak jakiś węzeł mesh przekazuje jego pakiet. Pewne rozgłoszenia wysyła się najwyżej 3 razy łącznie, pewne wiadomości bezpośrednie najwyżej 5 razy. Bez ACK lub NAK węzeł lokalny sam generuje wewnętrzny NAK; limit czasu uwzględnia czas antenowy, zajętość kanału i opóźnienie obliczeń. Przy wiadomościach bezpośrednich odbiorca odsyła prawdziwe ACK, a nadawca ponawia tylko, gdy nie dostanie żadnego.
 Słowa: hop limit, HopStart, ACK, NAK, retransmisja, implicit ACK, wiadomość bezpośrednia, ponowienia, 3 razy, 5 razy
 Źródło: https://meshtastic.org/docs/overview/mesh-algo/ (sprawdzono 2026-10)
 
@@ -31,7 +31,7 @@ Słowa: Heltec V3, Heltec V4, V3.1, SX1262, ESP32-S3, V4-R8, GPIO41, GPIO42, ła
 Źródło: https://meshtastic.org/docs/hardware/devices/heltec-automation/lora32/ (sprawdzono 2026-10)
 
 ### Integracje MT_SW: MQTT, Home Assistant, Node-RED, ATAK, CalTopo
-Według strony integracji: MQTT łączy sieci mesh przez internet i z innymi platformami (Home Assistant, Node-RED, Adafruit IO). Wtyczka ATAK to oficjalny dodatek przesyłający ruch Cursor on Target przez sieć do klienta TAK na Androidzie. CalTopo i SARTopo śledzą węzły MT_SW na mapach. Wsparcie dla integracji powinno pochodzić od ich autorów lub dostawców. Discorda strona nie opisuje. Wpisy o MQTT i Home Assistant w tej bazie opisują naszą własną konfigurację szczegółowo.
+Według strony integracji: MQTT łączy sieci mesh przez internet i z innymi platformami (Home Assistant, Node-RED, Adafruit IO). Wtyczka ATAK to oficjalny dodatek przesyłający ruch Cursor on Target przez sieć do klienta TAK na Androidzie. CalTopo i SARTopo śledzą węzły mesh na mapach. Wsparcie dla integracji powinno pochodzić od ich autorów lub dostawców. Discorda strona nie opisuje. Wpisy o MQTT i Home Assistant w tej bazie opisują naszą własną konfigurację szczegółowo.
 Słowa: integracje, ATAK, CalTopo, SARTopo, Node-RED, Adafruit IO, MQTT, Home Assistant
 Źródło: https://meshtastic.org/docs/software/integrations/ (sprawdzono 2026-10)
 

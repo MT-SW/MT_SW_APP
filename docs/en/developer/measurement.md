@@ -16,7 +16,7 @@ How the MT_SW Android/KMP app formats numbers, units, and locale-sensitive value
 
 ## Overview
 
-All measurement data transmitted by MT_SW nodes uses **metric units** (meters, °C, hPa, m/s, etc.). The app converts and formats these values for display with these utilities:
+All measurement data transmitted by mesh nodes uses **metric units** (meters, °C, hPa, m/s, etc.). The app converts and formats these values for display with these utilities:
 
 | Utility | Location | Purpose |
 |---|---|---|

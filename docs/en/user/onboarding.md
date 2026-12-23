@@ -38,7 +38,7 @@ The app requests several permissions during setup. Each one serves a specific pu
 
 ### Bluetooth Permission
 
-Bluetooth is the primary connection method between your phone and a MT_SW node. The **Bluetooth** screen shows what the permission buys you:
+Bluetooth is the primary connection method between your phone and a mesh node. The **Bluetooth** screen shows what the permission buys you:
 - **Discovery** — find and identify MT_SW devices near you.
 - **Configuration** — wirelessly manage your device settings and channels.
 
@@ -93,7 +93,7 @@ This matters most for notifications. If you decline them during setup, this row 
 
 ## After Setup
 
-After you grant permissions, the app opens the main interface. Your first action should be connecting to a MT_SW node — see [Connections](connections) for detailed instructions. A node that has no LoRa region yet opens a guided setup the first time you connect it — see [After your first connection](connections#after-your-first-connection).
+After you grant permissions, the app opens the main interface. Your first action should be connecting to a mesh node — see [Connections](connections) for detailed instructions. A node that has no LoRa region yet opens a guided setup the first time you connect it — see [After your first connection](connections#after-your-first-connection).
 
 > 💡 **Tip:** If you skipped any permissions during setup, open the **Permissions** section of **Settings** in the app. Every runtime permission is listed there with its current state and a way back to it — including notifications, which the system will not prompt for a second time on its own.
 
@@ -103,7 +103,7 @@ Features also ask in context. On the **Connect** tab, a card above the device li
 
 The app installs on Google TV and works with only the remote. Setup ends after the Bluetooth step. Focus shows as a ring, and the node and contact lists open on their first row; **Back** from a screen's content moves to the active tab, and a second **Back** goes home. On the map, **Select** starts panning with the D-pad, **Select** again zooms in, holding it zooms out, and **Back** leaves. In **Channels**, each channel has **Move up**, **Move down** and **Delete** beside it.
 
-New to MT_SW? The [getting started guide](https://meshtastic.org/docs/getting-started) on meshtastic.org covers hardware selection, initial node configuration, and your first mesh setup.
+New to mesh networks? The [getting started guide](https://meshtastic.org/docs/getting-started) on meshtastic.org covers hardware selection, initial node configuration, and your first mesh setup.
 
 ## Related Topics
 

@@ -1,7 +1,7 @@
 <!-- Baza wiedzy MT_SW: monitoring telemetrii sieci (Grafana, InfluxDB, MQTT). Źródła w każdym wpisie. -->
 # Monitoring telemetrii: Grafana, InfluxDB i MQTT
 
-### Jak pokazać dane z węzłów MT_SW na wykresach w Grafanie?
+### Jak pokazać dane z węzłów mesh na wykresach w Grafanie?
 Grafana to platforma do budowania pulpitów (dashboardów) i przeglądania metryk, logów oraz śladów, niezależnie od tego, gdzie dane są przechowywane. Sama nie zbiera danych z radia, więc potrzebuje źródła danych. Najczęściej w domowym monitoringu to baza szeregów czasowych, np. InfluxDB albo Prometheus, a Grafana odczytuje ją i rysuje wykresy. Jeśli węzły wysyłają dane przez MQTT, to między węzłem a Grafaną stoi zwykle brokier MQTT i program, który zapisuje wiadomości do bazy. Taki łańcuch trzeba złożyć samodzielnie. Źródło opisuje Grafanę i jej wtyczki, ale nie opisuje konkretnego połączenia z MT_SW, więc szczegóły zapisu (który temat MQTT, jaki format) sprawdź w konfiguracji MQTT własnego węzła i w swojej bazie. Wnioski o łańcuchu są z ogólnej wiedzy, nie ze źródła.
 Słowa: grafana, dashboard, pulpit, wykresy, metryki, monitoring, mqtt, influx, prometheus, telemetria, wizualizacja, grafa
 Źródło: https://grafana.com/docs/grafana/latest/ (sprawdzono 2026-10)

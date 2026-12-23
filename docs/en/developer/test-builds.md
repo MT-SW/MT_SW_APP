@@ -3,7 +3,7 @@ title: Test Builds & Obtainium
 parent: Developer Guide
 nav_order: 10
 last_updated: 2026-10-21
-description: Install and auto-update MT_SW test builds from GitHub releases with Obtainium — channel configurations, APK selection, and the shareable config format.
+description: Install and auto-update test builds of the original app from GitHub releases with Obtainium — channel configurations, APK selection, and the shareable config format.
 aliases:
   - test-builds
   - obtainium

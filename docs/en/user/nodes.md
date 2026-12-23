@@ -281,11 +281,11 @@ Inline status indicators show key metrics at a glance:
 
 ### Hardware support status
 
-When a node's hardware is recognized, the detail view names the device and marks its support status, taken from the MT_SW device registry rather than the app:
+When a node's hardware is recognized, the detail view names the device and marks its support status, taken from the original project's device registry rather than the app:
 
 | Mark | Meaning |
 | --- | --- |
-| Rosette (green) | **Supported** — hardware the MT_SW project actively supports |
+| Rosette (green) | **Supported** — hardware the original project actively supports |
 | Wrench (sky blue) | **Independent maker hardware** — built and tested by an independent maker, shown as its own rung whether or not the project has promoted it yet |
 | Unverified (red) | **Supported by the community** — hardware the project does not actively support, including legacy boards |
 

@@ -12,7 +12,7 @@ aliases:
 
 # Współtworzenie
 
-Wytyczne dotyczące współtworzenia projektu MT_SW Android/Desktop (bazy kodu KMP, która kompiluje się także dla iOS).
+Wytyczne dotyczące współtworzenia projektu Android/Desktop (bazy kodu KMP, która kompiluje się także dla iOS).
 
 ## Nazewnictwo gałęzi
 

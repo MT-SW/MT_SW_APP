@@ -1,7 +1,7 @@
 # Powerbank: pojemność rzeczywista, sprawność, przewóz w samolocie
 
 ### Dlaczego powerbank daje mniej niż napisano na obudowie?
-Podana pojemność dotyczy ogniw w środku (zwykle 3,7 V), a wyjście ma 5 V, więc użyteczne mAh to w przybliżeniu 74% deklarowanych. Źródło podaje przykład: deklarowane 26 800 mAh to teoretycznie 19 832 mAh na wyjściu, a zmierzono 15 682 mAh, czyli około 78% wartości teoretycznej; różnicę przypisano oporowi wewnętrznemu ogniw i stratom przetwornicy. W 2023 przeciętny powerbank oddawał urządzeniu około dwóch trzecich (67%) zgromadzonej energii. Dla węzła MT_SW liczy się więc nie deklarowana pojemność, lecz mniej więcej 60 do 75% z niej (wniosek z tych liczb, nie dokładny pomiar).
+Podana pojemność dotyczy ogniw w środku (zwykle 3,7 V), a wyjście ma 5 V, więc użyteczne mAh to w przybliżeniu 74% deklarowanych. Źródło podaje przykład: deklarowane 26 800 mAh to teoretycznie 19 832 mAh na wyjściu, a zmierzono 15 682 mAh, czyli około 78% wartości teoretycznej; różnicę przypisano oporowi wewnętrznemu ogniw i stratom przetwornicy. W 2023 przeciętny powerbank oddawał urządzeniu około dwóch trzecich (67%) zgromadzonej energii. Dla węzła mesh liczy się więc nie deklarowana pojemność, lecz mniej więcej 60 do 75% z niej (wniosek z tych liczb, nie dokładny pomiar).
 Słowa: powerbank, pojemność, mAh, Wh, sprawność, przetwornica, straty, rzeczywista pojemność, zasilanie węzła
 Źródło: https://en.wikipedia.org/wiki/Power_bank (sprawdzono 2026-10)
 

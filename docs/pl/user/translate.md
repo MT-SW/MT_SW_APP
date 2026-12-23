@@ -19,7 +19,7 @@ Aplikacja i jej dokumentacja w aplikacji są tłumaczone na Crowdin — ta stron
 | Zasób | Lokalizacja źródła | Uwagi |
 |---|---|---|
 | Teksty interfejsu | `core/resources/src/commonMain/composeResources/values/strings.xml` | Przyciski, etykiety, komunikaty i cały tekst widoczny dla użytkownika |
-| Nazwy ustawień | `core/resources/src/commonMain/composeResources/values/schema_strings.xml` | Nazwy i opisy ustawień węzła, generowane z protobufów MT_SW |
+| Nazwy ustawień | `core/resources/src/commonMain/composeResources/values/schema_strings.xml` | Nazwy i opisy ustawień węzła, generowane z protobufów mesh |
 | Strony Przewodnika użytkownika | `docs/en/user/*.md` | Dokumentacja w aplikacji, pokazywana w Pomoc i dokumentacja |
 | Metadane Fastlane | `fastlane/metadata/android/en-US/` | Tytuł, opis i dzienniki zmian w Google Play |
 
@@ -27,7 +27,7 @@ Aplikacja i jej dokumentacja w aplikacji są tłumaczone na Crowdin — ta stron
 
 ## Jak pomóc
 
-1. **Wejdź do projektu Crowdin.** Otwórz [projekt MT_SW Android na Crowdin](https://crowdin.com/project/meshtastic-android) i zaloguj się lub załóż darmowe konto.
+1. **Wejdź do projektu Crowdin.** Otwórz [projekt tłumaczeń oryginału na Crowdin](https://crowdin.com/project/meshtastic-android) i zaloguj się lub załóż darmowe konto.
 2. **Wybierz język.** Wybierz istniejący język albo poproś o nowy, zakładając zgłoszenie w oryginalnym projekcie na [GitHubie](https://github.com/meshtastic/Meshtastic-Android/issues/new) (tłumaczenia prowadzi się w projekcie oryginalnej aplikacji; sprawy dotyczące samego MT_SW zgłaszaj u nas: Ustawienia → Zgłoś błąd lub pomysł).
 3. **Tłumacz teksty.** Crowdin pokazuje angielski oryginał po lewej, a Twoje tłumaczenie po prawej. Przetłumacz każdy tekst i zapisz.
 4. **Sprawdź kontekst.** Wiele tekstów ma zrzuty ekranu lub komentarze z kontekstem — zajrzyj do nich, aby zrozumieć, gdzie tekst pojawia się w aplikacji. Zaplanowane zadanie pobiera tłumaczenia z Crowdin i otwiera pull request; trafiają do aplikacji, gdy opiekun go zatwierdzi i wyjdzie nowa wersja.
@@ -87,7 +87,7 @@ Strona pochodząca z Crowdin jest oznaczona **Tłumaczenie społeczności** pod 
 
 ## Pytania?
 
-Jeśli masz pytania o kontekst konkretnego tekstu albo potrzebujesz pomocy na start, otwórz dyskusję na stronie [MT_SW GitHub Discussions](https://github.com/orgs/meshtastic/discussions).
+Jeśli masz pytania o kontekst konkretnego tekstu albo potrzebujesz pomocy na start, otwórz dyskusję na stronie [dyskusje oryginału na GitHubie](https://github.com/orgs/meshtastic/discussions).
 
 Dziękujemy za pomoc w poszerzaniu zasięgu aplikacji.
 

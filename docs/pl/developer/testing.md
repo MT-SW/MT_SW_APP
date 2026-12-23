@@ -3,7 +3,7 @@ title: Testowanie
 parent: Przewodnik dewelopera
 nav_order: 7
 last_updated: 2026-10-21
-description: Strategia testowania projektu MT_SW KMP — kategorie testów, potok zrzutów ekranu, profile bazowe i integracja z CI.
+description: Strategia testowania tego projektu KMP — kategorie testów, potok zrzutów ekranu, profile bazowe i integracja z CI.
 aliases:
   - tests
   - unit-tests
@@ -12,7 +12,7 @@ aliases:
 
 # Testowanie
 
-Strategia i praktyki testowania projektu MT_SW KMP.
+Strategia i praktyki testowania tego projektu KMP.
 
 ## Kategorie testów
 

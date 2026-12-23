@@ -12,7 +12,7 @@ aliases:
 
 # Adding a Feature Module
 
-Step-by-step guide for creating a new KMP feature module in the MT_SW project.
+Step-by-step guide for creating a new KMP feature module in this project.
 
 ## Create the Module Directory
 

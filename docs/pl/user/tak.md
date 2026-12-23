@@ -16,7 +16,7 @@ MT_SW integruje się z ekosystemem Team Awareness Kit (TAK), umożliwiając wsp�
 
 ## Przegląd
 
-Moduł TAK pozwala węzłom MT_SW:
+Moduł TAK pozwala węzłom mesh:
 - Udostępniać dane o pozycji w formacie CoT (Cursor on Target) zgodnym z TAK
 - Pojawiać się jako członkowie zespołu na mapach TAK
 - Odbierać wiadomości TAK PLI (Position Location Information)
@@ -64,7 +64,7 @@ Otwórz **Ustawienia → Zaawansowane → Serwer TAK**. To ustawienia aplikacji 
 - **Stan** — pod przełącznikiem: *Wyłączony*, *Uruchamianie serwera TAK*, *Nasłuchuje na 127.0.0.1:8089 — czeka na ATAK*, liczba lokalnych połączeń klientów, *Serwer TAK nie jest uruchomiony* albo *Nie udało się uruchomić serwera TAK. Wyłącz go i włącz ponownie, aby spróbować jeszcze raz.* Jeśli klient zostanie odrzucony, bo jego certyfikat nie należy do tej instalacji, pod stanem pojawia się ostrzeżenie; wyeksportuj pakiet danych ponownie i zaimportuj go w ATAK.
 - **Konwerter Mesh na CoT** — domyślnie wyłączony. Przy uruchomionym serwerze
   tworzy kontakt CoT dla każdego węzła w Twojej bazie węzłów, więc zwykłe
-  węzły MT_SW pojawiają się na mapie ATAK jako kontakty. **To właśnie zastąpiło widoczność
+  węzły mesh pojawiają się na mapie ATAK jako kontakty. **To właśnie zastąpiło widoczność
   węzłów starej wtyczki** — bez tego pokazują się tylko węzły z rolą TAK. Gdy połączony węzeł ma firmware starsze niż 2.8.0, a przełącznik jest włączony, uwaga pod nim mówi, że do ATAK przechodzą tylko pozycje i wiadomości czatu.
 - **Kanał sieci TAK** — wybiera, na którym kanale MT_SW wysyłany jest wychodzący ruch TAK (domyślnie: kanał podstawowy, indeks 0). Przychodzący ruch TAK jest przyjmowany z dowolnego kanału. Odpowiada analogicznemu ustawieniu w iOS i w starszej wtyczce ATAK.
 - **Eksportuj pakiet danych TAK** — generuje pakiet danych `.zip`, który ATAK może zaimportować, aby połączyć się z tym serwerem. To samo robi ikona udostępniania na górnym pasku. Certyfikaty w pakiecie są unikalne dla tej instalacji.

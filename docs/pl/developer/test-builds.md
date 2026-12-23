@@ -3,7 +3,7 @@ title: Kompilacje testowe i Obtainium
 parent: Przewodnik dewelopera
 nav_order: 10
 last_updated: 2026-10-21
-description: Instalacja i automatyczna aktualizacja kompilacji testowych MT_SW z wydań GitHub za pomocą Obtainium — konfiguracje kanałów, wybór APK i format konfiguracji do udostępniania.
+description: Instalacja i automatyczna aktualizacja kompilacji testowych oryginału z wydań GitHub za pomocą Obtainium — konfiguracje kanałów, wybór APK i format konfiguracji do udostępniania.
 aliases:
   - test-builds
   - obtainium
