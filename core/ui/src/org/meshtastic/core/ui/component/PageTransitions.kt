@@ -23,6 +23,7 @@ import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.core.CubicBezierEasing
 import androidx.compose.animation.core.FastOutLinearInEasing
 import androidx.compose.animation.core.FiniteAnimationSpec
+import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -108,8 +109,7 @@ private const val TAB_ENTER_MS = 300
 private const val TAB_EXIT_MS = 150
 private const val FADE_ENTER_MS = 220
 private const val FADE_EXIT_MS = 140
-private const val MAP_HOLD_MS = 400
-private const val MAP_FADE_MS = 300
+private const val MAP_FADE_MS = 350
 
 /** Not zero: a map that is not drawn at all would not start drawing until the fade begins. */
 private const val MAP_START_ALPHA = 0.01f
@@ -154,16 +154,15 @@ private fun fadeTransition(style: Int, specs: PageSpecs, originalFade: FiniteAni
     }
 
 /**
- * Onto the map: the old screen stays until the engine has had time to draw, then dissolves straight into the map. With
- * both fading at once (or the old one gone first) the dark background showed through, so it looked like going black.
- * Going back, the old screen lies on top and it is the one that fades; otherwise the map lies on top and fades in.
+ * Onto the map: it starts dissolving in at once, over the old screen, which stays solid underneath (with both fading
+ * the dark background showed through). Going back, the old screen lies on top and it is the one that fades.
  */
 private fun mapEnterTransition(back: Boolean, d: PageSpecs): ContentTransform {
-    val fade = tween<Float>(d.ms(MAP_FADE_MS), MAP_HOLD_MS)
+    val fade = tween<Float>(d.ms(MAP_FADE_MS), easing = LinearEasing)
     return if (back) {
         ContentTransform(EnterTransition.None, fadeOut(fade))
     } else {
-        // The old screen "fades" from full to full: it stays solid underneath for as long as the map fades in.
+        // The old screen "fades" from full to full: it stays for as long as the map fades in.
         ContentTransform(fadeIn(fade, initialAlpha = MAP_START_ALPHA), fadeOut(fade, targetAlpha = 1f))
     }
 }

@@ -145,7 +145,7 @@ internal fun SecondaryMapSurface(
                 },
             )
         }
-        MapReveal(mapState)
+        MapReveal(mapState, basemaps.current)
         MapRenderFailureOverlay(mapState)
     }
 }
