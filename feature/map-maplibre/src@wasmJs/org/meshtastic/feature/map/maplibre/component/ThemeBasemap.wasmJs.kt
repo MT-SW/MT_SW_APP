@@ -18,8 +18,7 @@ package org.meshtastic.feature.map.maplibre.component
 
 import androidx.compose.runtime.Composable
 import org.meshtastic.feature.map.maplibre.style.Basemap
-import org.meshtastic.feature.map.maplibre.style.Basemaps
 
 /** The browser keeps no downloaded maps, so there is nothing to wait for. */
 @Composable
-internal actual fun rememberDarkBasemap(): Basemap? = Basemaps.Fiord
+internal actual fun rememberUsableOffline(drawn: Basemap.Vector, picture: Basemap): Basemap? = drawn

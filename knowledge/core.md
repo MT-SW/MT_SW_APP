@@ -5,7 +5,7 @@
 
 ## PL
 - Przyciski są domyślnie po prawej; dla leworęcznych: Funkcje MT_SW → Wygląd → „Przyciski po lewej (dla leworęcznych)”.
-- Ciemna mapa: przy ciemnym motywie domyślna sama; ręczny wybór (przycisk rodzaju mapy, m.in. „Fiord” i „OpenStreetMap – ciemna”) zostaje. Ciemna domyślna to „Fiord” (wyraźna); kto ma pobrane tylko mapy z obrazków, ma nadal „OpenStreetMap – ciemna”.
+- Ciemna mapa: przy ciemnym motywie domyślna sama; ręczny wybór (przycisk rodzaju mapy, m.in. „Fiord” i „OpenStreetMap – ciemna”) zostaje. Domyślne mapy mają ostre napisy: ciemny motyw „Fiord”, jasny „Liberty”; przy pobranych tylko mapach z obrazków i w motywach czarno-białych zostają mapy OpenStreetMap.
 - MT_SW to regionalny projekt sieci mesh LoRa (MT_SW) dla województwa świętokrzyskiego; strona: mt-sw.pl; organizacja MT-SW na GitHubie. Autorzy: Spontaniczne Majsterkowanie i cheaterenator.
 - Części projektu: aplikacja MT_SW_APP (ta aplikacja: Android i telewizor z Androidem, komputer, iPhone i iPad oraz przeglądarka; fork aplikacji MT_SW), firmware MT_SW_FIRMWARE (fork oficjalnego firmware), integracja MT_SW_INTEGRATION (Home Assistant). Protobufów nie rozwijamy: używamy oryginalnych.
 - Ustawienia sieci w województwie świętokrzyskim: oficjalny preset Narrow Fast, region EU_N_868, częstotliwość 869,44165 MHz. MT_SW nie ma własnego presetu ani regionu. Firmware MT_SW startuje domyślnie z presetem Narrow Fast, ale region trzeba wybrać.
@@ -42,7 +42,7 @@
 
 ## EN
 - Buttons are on the right by default; for the left-handed: MT_SW features → Look → "Buttons on the left (left-handed)".
-- Dark map: default in a dark theme; a map picked with the map type button (e.g. “Fiord” or “OpenStreetMap – dark”) stays. The dark default is “Fiord” (sharp); if the only offline downloads are picture maps, “OpenStreetMap – dark” stays.
+- Dark map: default in a dark theme; a map picked with the map type button (e.g. “Fiord” or “OpenStreetMap – dark”) stays. The defaults are sharp: “Fiord” in a dark theme, “Liberty” in a light one; with only picture-map offline downloads and in black-and-white themes the OpenStreetMap maps stay.
 - Home screen widgets (Android and iPhone/iPad): MT_SW statistics, SOS, and from the original app local stats, node tracker and telemetry (for the last two you choose the node; on iPhone with "Edit Widget").
 - More widgets (Android, iPhone/iPad): messages, traceroute, node map; tiles in Android quick settings (SOS, connection, Messages, Map) and buttons in the iPhone Control Center (iOS 18); on iPhone a Live Activity of the connected radio (lock screen, Notification Center, Dynamic Island; switch in Settings next to notifications) and maps from MBTiles files (map → tile sources).
 - MT_SW is a regional LoRa mesh (MT_SW) project for the Świętokrzyskie region of Poland; site: mt-sw.pl; MT-SW organisation on GitHub. Authors: Spontaniczne Majsterkowanie and cheaterenator.

@@ -227,7 +227,7 @@ Tryb pokazujący ruch w eterze, który normalnie by zniknął — wszystkie paki
 ## Branding i personalizacja
 
 - **Przyciski po lewej (dla leworęcznych)** — Funkcje MT_SW → Wygląd. Domyślnie przyciski są po prawej; po włączeniu przyciski w oknach i na kartach oraz pływające przyciski są po lewej, na wszystkich wersjach. Ustawienie jest w kopii ustawień.
-- **Ciemna mapa** — przy ciemnym motywie domyślna mapa jest ciemna i wyraźna („Fiord”, ostre napisy), dopóki nie wybierzesz innej z listy („OpenStreetMap – ciemna” też tam jest; zostaje domyślna, gdy masz pobrane tylko mapy z obrazków).
+- **Ciemna mapa** — domyślna mapa ma ostre napisy i pasuje do motywu (ciemny: „Fiord”, jasny: „Liberty”), dopóki nie wybierzesz innej z listy. Mapy OpenStreetMap też tam są i zostają domyślne, gdy masz pobrane tylko mapy z obrazków albo motyw czarno-biały.
 - **Spokojny napis „Nowe wiadomości poniżej”** — wjeżdża razem z wiadomością, zostaje chwilę po przeczytaniu i powoli zanika.
 - **Listy wyboru rozwijają się spod przycisku (wszystkie wersje)** — Lista ma szerokość przycisku i wysuwa się spod niego wolniej, tak że widać rozwijanie; przy zamykaniu zwija się z powrotem. Gdy tekst się nie mieści, lista płynnie rozszerza się z szerokości przycisku. Długie listy się przewijają i nie wychodzą poza ekran.
 - Własny `applicationId`, dzięki czemu appka instaluje się obok oryginalnej aplikacji bez konfliktu (osobne dane, można mieć obie naraz).
@@ -565,7 +565,7 @@ A mode that surfaces air traffic that would normally just vanish — every packe
 
 ## Branding and customization
 - **Buttons on the left (left-handed)** — MT_SW features → Look. Buttons are on the right by default; when turned on, the buttons of windows and cards and the floating buttons are on the left, on every version. The setting is in the settings backup.
-- **Dark map** — in a dark theme the default map is a dark, sharp one (“Fiord”) until you pick another from the list (“OpenStreetMap – dark” is there too and stays the default if your only offline downloads are picture maps).
+- **Dark map** — the default map has sharp names and follows the theme (dark: “Fiord”, light: “Liberty”) until you pick another from the list. The OpenStreetMap maps are there too and stay the default if your only offline downloads are picture maps or the theme is black-and-white.
 - **A calm “New messages below” line** — it comes in with the message, stays a moment after it is read and fades slowly.
 - **Lists unroll from under their button (all versions)** — A list is as wide as its button and slides out from under it more slowly, so the unrolling is visible; on closing it rolls back. When a text does not fit, the list widens smoothly from the width of the button. Long lists scroll and never leave the screen.
 - **Color-coded device connection status icon** — gold when connected, white while connecting/reconnecting, red when disconnected, purple when the device is asleep; plus a brief flash of the icon itself and a matching glow, green when transmitting and blue when receiving data.
