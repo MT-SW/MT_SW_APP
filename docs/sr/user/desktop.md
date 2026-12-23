@@ -1,6 +1,6 @@
 ---
-title: Desktop App
-parent: User Guide
+title: Апликација за рачунар
+parent: Упутство за корисника
 nav_order: 14
 last_updated: 2026-12-22
 description: Install and use the MT_SW Desktop app on Linux, macOS, and Windows — connections, feature parity, and keyboard shortcuts.
@@ -12,124 +12,124 @@ aliases:
   - jvm
 ---
 
-# Desktop App
+# Апликација за рачунар
 
-This page covers installing the MT_SW desktop app, connecting a node, and how it differs from Android. The desktop app shares its core codebase with Android via Kotlin Multiplatform, so most features work identically across Linux, macOS, and Windows.
+Ова страница описује инсталацију MT_SW апликације за рачунар, повезивање чвора и то по чему се разликује од Android-а. Апликација за рачунар дели основни код са Android-ом преко Kotlin Multiplatform-а, па већина функција ради једнако на Linux-у, macOS-у и Windows-у.
 
-## Installation
+## Инсталација
 
 ### Linux
 
-- Download the `.deb`, `.rpm`, or `.AppImage` package from the [releases page](https://github.com/meshtastic/Meshtastic-Android/releases). Each comes in an x86_64 and an arm64 (aarch64) build.
-- The `.deb` recommends the `fonts-noto-color-emoji` package. Emoji are drawn from the system's fonts, so on a minimal desktop without a color emoji font, such as Raspberry Pi OS, install it or emoji show as boxes. The `.rpm` and `.AppImage` carry no such recommendation.
-- The AppImage carries its own update information, so AppImageUpdate and other zsync-based updaters can update it in place to the latest production release.
-- Or install from Flathub: `flatpak install flathub org.meshtastic.MeshtasticDesktop`
-- Or build from source using `./kotlin run -m desktopApp`
+- Преузмите `.deb`, `.rpm` или `.AppImage` пакет са [странице издања](https://github.com/meshtastic/Meshtastic-Android/releases). Сваки долази као x86_64 и arm64 (aarch64) верзија.
+- `.deb` препоручује пакет `fonts-noto-color-emoji`. Емотикони се цртају фонтовима система, па на минималној радној површини без фонта за емотиконе у боји, као што је Raspberry Pi OS, инсталирајте га или ће се емотикони приказивати као квадратићи. `.rpm` и `.AppImage` немају такву препоруку.
+- AppImage носи сопствене податке за ажурирање, па га AppImageUpdate и други ажуриачи засновани на zsync-у могу ажурирати на најновије стабилно издање.
+- Или инсталирајте преко Flathub-а: `flatpak install flathub org.meshtastic.MeshtasticDesktop`
+- Или направите из изворног кода помоћу `./kotlin run -m desktopApp`
 
 ### macOS
 
-- Download the `.dmg` package from the [releases page](https://github.com/meshtastic/Meshtastic-Android/releases). It is built for Apple silicon only.
-- Or build from source
+- Преузмите `.dmg` пакет са [странице издања](https://github.com/meshtastic/Meshtastic-Android/releases). Направљен је само за Apple silicon.
+- Или направите из изворног кода
 
 ### Windows
 
-- Download the `.msi` or `.exe` installer from the [releases page](https://github.com/meshtastic/Meshtastic-Android/releases). Both are x64 builds.
-- Or build from source
+- Преузмите `.msi` или `.exe` инсталатер са [странице издања](https://github.com/meshtastic/Meshtastic-Android/releases). Оба су x64 верзије.
+- Или направите из изворног кода
 
-## Connecting your node
+## Повезивање вашег чвора
 
-All three transports live on the **Connect** tab, the same as on Android. Pick one with the transport selector. See [Connections](connections) for the full walkthrough.
+Сва три преноса налазе се на картици **Повежи**, исто као на Android-у. Један изаберите бирачем преноса. За цео поступак погледајте [Повезивање](connections).
 
-### USB Serial (Primary)
+### USB Serial (главни)
 
-The most reliable connection method on desktop:
+Најпоузданији начин повезивања на рачунару:
 
-Connect your node by USB, select **USB** in the transport selector, and click the node's serial port in the list. The list refreshes on its own as ports appear and disappear.
+Повежите чвор преко USB-а, изаберите **USB** у бирачу преноса и кликните на serial порт чвора на списку. Списак се сам освежава када се портови појављују и нестају.
 
 ### TCP/IP
 
-For network-connected nodes, select **Network** in the transport selector, then either:
+За чворове повезане на мрежу изаберите **Мрежа** у бирачу преноса, па или:
 
-1. Turn on **Scan for network devices** and click a node the scan finds, or
-2. Click **Add device manually…** and enter the node's IP address or hostname and port (default: `4403`).
+1. Укључите **Тражи мрежне уређаје** и кликните на чвор који тражење пронађе, или
+2. Кликните **Додај уређај ручно…** и унесите IP адресу или назив домаћина чвора и порт (подразумевано: `4403`).
 
 ### Bluetooth (BLE)
 
-Bluetooth Low Energy is supported on desktop via the [Kable](https://github.com/JuulLabs/kable) library:
+Bluetooth Low Energy се на рачунару подржава преко библиотеке [Kable](https://github.com/JuulLabs/kable):
 
-1. Ensure your system has a Bluetooth adapter, and select **Bluetooth** in the transport selector.
-2. Click **Scan for Bluetooth devices**, then select your node from the list.
+1. Уверите се да систем има Bluetooth адаптер и изаберите **Bluetooth** у бирачу преноса.
+2. Кликните **Тражи Bluetooth уређаје**, па изаберите свој чвор са списка.
 
-## Feature Parity
+## Једнакост функција
 
-| Feature                                               | Android | Desktop | Белешке                                                                                                                                                                                                                                         |
-| ----------------------------------------------------- | ------- | ------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Messaging                                             | ✓       | ✓       | Full parity                                                                                                                                                                                                                                     |
-| Node List                                             | ✓       | ✓       | Full parity                                                                                                                                                                                                                                     |
-| Мапа                                                  | ✓       | ✓       | Interactive MapLibre map, with base map and overlay pickers and custom tile sources. Offline terrain (hillshade and contours) can be downloaded; offline base-map packs and local `.mbtiles` archives cannot |
-| Map layers (`.kml`/`.kmz`/GeoJSON) | ✓       | ✓       | Same layer store and sheet as Android; imported files draw on the desktop map                                                                                                                                                                   |
-| Site Planner                                          | ✓       | ✓       | Computes the coverage estimate in the app and adds it to the map as a layer, as on Android                                                                                                                                                      |
-| Подешавања                                            | ✓       | ✓       | Full parity                                                                                                                                                                                                                                     |
-| Bluetooth (BLE)                    | ✓       | ✓       | Via Kable on desktop                                                                                                                                                                                                                            |
-| Firmware Update                                       | ✓       | ✓       | In-app USB, BLE, and Wi-Fi (ESP32) update work the same as Android. The USB maintenance flow — nRF52/RP2040 factory erase and bootloader upgrade — is Android-only                                           |
-| Notifications                                         | ✓       | ✓       | Native OS notifications                                                                                                                                                                                                                         |
-| Widgets                                               | ✓       | ✗       | Android-only                                                                                                                                                                                                                                    |
-| AI Assistant (Chirpy)              | ✓\*     | ✗       | Google flavor Android only                                                                                                                                                                                                                      |
-| App Functions (system AI)          | ✓†      | ✗       | Google flavor Android only                                                                                                                                                                                                                      |
+| Функција | Android | Рачунар | Напомене |
+|---------|---------|---------|-------|
+| Дописивање | ✓ | ✓ | Потпуна једнакост |
+| Списак чворова | ✓ | ✓ | Потпуна једнакост |
+| Мапа | ✓ | ✓ | Интерактивна MapLibre мапа, са бирачима основне мапе и преклапања и прилагођеним изворима плочица. Ван мреже се може преузети терен (сенчење и изохипсе), али пакети основне мапе ван мреже и локалне `.mbtiles` архиве не могу |
+| Слојеви мапе (`.kml`/`.kmz`/GeoJSON) | ✓ | ✓ | Исто спремиште слојева и лист као на Android-у; увезене датотеке се исцртавају на мапи рачунара |
+| Планер локације | ✓ | ✓ | Израчунава процену покривености у апликацији и додаје је на мапу као слој, као на Android-у |
+| Подешавања | ✓ | ✓ | Потпуна једнакост |
+| Bluetooth (BLE) | ✓ | ✓ | Преко Kable-а на рачунару |
+| Ажурирање фирмвера | ✓ | ✓ | Ажурирање у апликацији преко USB-а, BLE-а и Wi-Fi-ја (ESP32) ради исто као на Android-у. USB ток одржавања — фабричко брисање nRF52/RP2040 и ажурирање покретача — је само на Android-у |
+| Обавештења | ✓ | ✓ | Изворна обавештења оперативног система |
+| Виџети | ✓ | ✗ | Само Android |
+| AI асистент (Chirpy) | ✓* | ✗ | Само Android Google верзија |
+| Функције апликације (системски AI) | ✓† | ✗ | Само Android Google верзија |
 
-\*Chirpy AI requires Android 14+ on Google flavor builds with supported hardware.
+*Chirpy AI захтева Android 14+ на Google верзијама са подржаним хардвером.
 
-†App Functions exposes app actions to the Android system AI on Google flavor builds. See [App Functions](app-functions).
+†Функције апликације показују радње апликације системском AI на Android Google верзијама. Погледајте [Функције апликације](app-functions).
 
-## UI Differences
+## Разлике у корисничком интерфејсу
 
-The desktop app uses the same Compose Multiplatform UI with adaptations for larger screens and desktop interaction.
+Апликација за рачунар користи исти Compose Multiplatform интерфејс као и Android, прилагођен већим екранима и раду мишем.
 
-### Keyboard Shortcuts
+### Пречице на тастатури
 
-Shortcuts use **⌘** (Command) on macOS and **Ctrl** on Windows and Linux. (The Super / Windows key is not bound.)
+Пречице користе **⌘** (Command) на macOS-у и **Ctrl** на Windows-у и Linux-у. (Тастер Super / Windows није додељен.)
 
-| Shortcut     | Action                 |
-| ------------ | ---------------------- |
-| **⌘/Ctrl+Q** | Quit the app           |
-| **⌘/Ctrl+,** | Отвори подешавања      |
-| **⌘/Ctrl+1** | Switch to Messages tab |
-| **⌘/Ctrl+2** | Switch to Nodes tab    |
-| **⌘/Ctrl+3** | Switch to Map tab      |
-| **⌘/Ctrl+4** | Switch to Connect tab  |
-| **⌘/Ctrl+/** | Open About             |
+| Пречица | Радња |
+|----------|--------|
+| **⌘/Ctrl+Q** | Затвара апликацију |
+| **⌘/Ctrl+,** | Отвара Подешавања |
+| **⌘/Ctrl+1** | Прелази на картицу Поруке |
+| **⌘/Ctrl+2** | Прелази на картицу Чворови |
+| **⌘/Ctrl+3** | Прелази на картицу Мапа |
+| **⌘/Ctrl+4** | Прелази на картицу Повежи |
+| **⌘/Ctrl+/** | Отвара О апликацији |
 
-### Window & System Tray
+### Прозор и системска палета
 
-- **Window resizing** — responsive layout adapts to window dimensions
-- **System tray** — closing the window minimizes to the system tray for background mesh operation, provided the tray icon can be clicked to bring the window back. On Linux that needs a desktop environment with a StatusNotifierItem tray. Where there is no such tray, closing quits the app instead
-- **Tray menu** — right-click the tray icon for **Show MT_SW** or **Quit**. While a node is connected, the menu also shows its name, unread messages and battery level
-- **Unread count** — on macOS, the Dock icon shows how many messages are unread
-- **More windows** — **Window → Open Map in New Window** opens the map in a window of its own, and **Open in panel** at the top of a conversation or a node's details does the same for that screen
-- **Pinned boards** — **Window → Pin board** pins **Telemetry**, **Node Tracker** or **Trace Route** as a small window that stays on top of other apps. Buttons along its top turn **Always on top** off, step the opacity down to 40%, and close it
-- **Remembered layout** — windows and boards that are open when you quit come back where they were at the next start
-- **Sleep** — the computer stays awake during a firmware update, and during a mesh discovery scan that is set to keep the device awake, for as long as the scan screen stays open
-- **Mouse interaction** — hover states and standard desktop navigation
+- **Промена величине прозора** — распоред који се прилагођава мења се са димензијама прозора
+- **Системска палета** — затварање прозора га смањује у системску палету за рад мреже у позадини, под условом да се иконица у палети може кликнути да би се прозор вратио. На Linux-у је за то потребно радно окружење са StatusNotifierItem палетом. Где такве палете нема, затварање уместо тога гаси апликацију
+- **Мени палете** — кликните десним тастером на иконицу палете за **Прикажи MT_SW** или **Затвори**. Док је чвор повезан, мени такође приказује његов назив, непрочитане поруке и ниво батерије
+- **Број непрочитаних** — на macOS-у иконица у Dock-у показује колико порука није прочитано
+- **Још прозора** — **Прозор → Отвори мапу у новом прозору** отвара мапу у сопственом прозору, а **Отвори у панелу** на врху разговора или детаља чвора чини исто за тај екран
+- **Закачене табле** — **Прозор → Закачи таблу** закачи **Телеметрију**, **Праћење чвора** или **Праћење руте** као мали прозор који остаје изнад других апликација. Дугмад на његовом врху искључују **Увек изнад**, смањују провидност на 40% и затварају га
+- **Запамћен распоред** — прозори и табле који су отворени кад затворите апликацију враћају се на своје место при следећем покретању
+- **Спавање** — рачунар остаје будан током ажурирања фирмвера и током скенирања откривања мреже које је подешено да држи уређај будним, док год је екран скенирања отворен
+- **Интеракција мишем** — стања при задржавању показивача и стандардна навигација за рачунар
 
-### Notification Preferences
+### Подешавања обавештења
 
-The desktop app provides in-app toggles for controlling which notifications are shown. Find them in the **App Notifications** section of the Settings screen: **Direct message notifications**, **New node notifications**, **Low battery notifications**, **Reaction notifications**, and **Waypoint notifications**.
+Апликација за рачунар има прекидаче у апликацији за то која обавештења се приказују. Налазе се у одељку **Обавештења апликације** на екрану Подешавања: **Обавештења о директним порукама**, **Обавештења о новим чворовима**, **Обавештења о слабој батерији**, **Обавештења о реакцијама**, **Обавештења о тачкама пута**, **Надзор чвора (чвор је тих)**, **Обавештења о упозорењима** (поруке са звоником), **Напомене са уређаја** и **Обавештења о ажурирању**.
 
-## Built-in Documentation Browser
+## Уграђени прегледач документације
 
-The desktop app includes a built-in documentation browser for quick access to help content without leaving the app.
+Апликација за рачунар укључује уграђени прегледач документације за брз приступ садржају помоћи без напуштања апликације.
 
-![Docs browser with table of contents](../../assets/screenshots/docs-browser_toc.png)
+![Прегледач документације са садржајем](../../assets/screenshots/docs-browser_toc.png)
 
-The browser searches page titles and keywords across all documentation:
+Прегледач претражује наслове страница и кључне речи кроз сву документацију:
 
-![Searching the docs browser](../../assets/screenshots/docs-browser_search.png)
+![Претрага у прегледачу документације](../../assets/screenshots/docs-browser_search.png)
 
-Individual doc pages render with full formatting:
+Појединачне странице документације приказују се са пуним обликовањем:
 
-![A documentation page](../../assets/screenshots/docs-browser_page.png)
+![Страница документације](../../assets/screenshots/docs-browser_page.png)
 
-## Building from Source
+## Прављење из изворног кода
 
 ```shell
 git clone https://github.com/meshtastic/Meshtastic-Android.git
@@ -137,25 +137,24 @@ cd Meshtastic-Android
 ./kotlin run -m desktopApp
 ```
 
-Requirements:
+Захтеви:
+- Ништа за инсталирање за JDK: омотач `./kotlin` преузима Kotlin Toolchain и сам набавља свој JDK
+- Није потребан Android SDK за изградње само за рачунар
 
-- Nothing to install for the JDK: the `./kotlin` wrapper downloads the Kotlin Toolchain and provisions its own JDK
-- No Android SDK required for desktop-only builds
+## Познате ограничења
 
-## Known Limitations
+- Ван мреже преузимања основне мапе и локалне `.mbtiles` архиве нису доступни на рачунару. Терен ван мреже јесте — видите [Мапа и тачке пута](map-and-waypoints).
+- Увоз `.kml`/`.kmz`/GeoJSON слојева ради — видите
+  [Мапа и тачке пута](map-and-waypoints#map-layers). Прилагођени мрежни извори плочица такође
+  раде — видите [Мапа и тачке пута](map-and-waypoints#adding-your-own-tile-source)
+- USB ток одржавања — фабричко брисање nRF52/RP2040 и ажурирање покретача — је само на Android-у, а
+  апликација за рачунар га не нуди. Уместо тога користите [веб Flasher](https://flasher.meshtastic.org)
+- Неке функције специфичне за Android (виџети, одређени канали обавештења) нису доступне
+- Перформансе могу варирати на слабом хардверу са Compose Desktop-ом. Апликација може користити до 90% RAM-а машине за своју меморију (модел асистента и мапе треба да имају простора); JVM узима само оно што стварно користи
+- BLE везивање није подржано на рачунару (упаривање ради без везивања)
 
-- Offline base-map downloads and local `.mbtiles` archives are not available on desktop. Offline terrain is — see [Map & Waypoints](map-and-waypoints).
-- `.kml`/`.kmz`/GeoJSON layer import works — see
-  [Map & Waypoints](map-and-waypoints#map-layers). Custom network tile sources work
-  too — see [Map & Waypoints](map-and-waypoints#adding-your-own-tile-source)
-- The USB maintenance flow — nRF52/RP2040 factory erase and bootloader upgrade — is Android-only, and the
-  desktop app does not offer it. Use the [Web Flasher](https://flasher.meshtastic.org) instead
-- Some Android-specific features (widgets, specific notification channels) are unavailable
-- Performance may vary on low-spec hardware running Compose Desktop. The JVM sizes the heap itself, at most a quarter of the machine's RAM, so a small board gets a small heap and a large mesh slows it down
-- BLE bonding is not supported on desktop (pairing works without bonding)
+## Повезане теме
 
-## Related Topics
-
-- [Connections](connections) — connection methods overview
-- [Firmware Updates](firmware) — in-app USB, BLE, and Wi-Fi update all work the same as on Android
-- [Map & Waypoints](map-and-waypoints) — base maps, layers, custom tile sources, and what the desktop map does not do
+- [Повезивање](connections) — преглед начина повезивања
+- [Ажурирања фирмвера](firmware) — ажурирање преко USB-а, BLE-а и Wi-Fi-ја у апликацији ради исто као на Android-у
+- [Мапа и тачке пута](map-and-waypoints) — основне мапе, слојеви, прилагођени извори плочица и оно што мапа на рачунару не ради

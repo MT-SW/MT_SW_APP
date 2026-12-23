@@ -1,157 +1,153 @@
 ---
-title: Telemetry & Sensors
-parent: User Guide
+title: Телеметрија и сензори
+parent: Упутство за корисника
 nav_order: 9
 last_updated: 2026-11-15
 description: Sensor data on the mesh — supported environment, air quality, and power sensors, plus configuration and viewing guides.
 aliases:
   - sensors
-  - окружење
+  - environment
   - weather
   - power-metrics
 ---
 
-# Telemetry & Sensors
+# Телеметрија и сензори
 
-MT_SW nodes can collect and share sensor data across the mesh network. Telemetry allows nodes equipped with sensors to broadcast environmental, power, and device health information, visible on the node detail screen and logged over time.
+Чворови мреже могу прикупљати и делити податке са сензора кроз мрежу. Телеметрија омогућава чворовима опремљеним сензорима да емитују податке о околини, снази и здрављу уређаја, који су видљиви на екрану детаља чвора и бележе се током времена.
 
-## Device Telemetry
+## Телеметрија уређаја
 
-All MT_SW nodes report basic device telemetry:
+Сви чворови мреже јављају основну телеметрију уређаја:
 
-| Метрика       | Опис                                            | Typical Range                                                      |
-| ------------- | ----------------------------------------------- | ------------------------------------------------------------------ |
-| Ниво батерије | Charge percentage                               | 0–100%                                                             |
-| Напон         | Battery voltage                                 | 3.0–4.2V (LiPo) |
-| ChUtil        | % of local airtime in use                       | 0–100%                                                             |
-| AirUtil       | % of the last hour this node spent transmitting | 0–100%                                                             |
-| Време рада    | Seconds since last boot                         | Varies                                                             |
+| Метрика | Опис | Уобичајени опсег |
+|--------|-------------|---------------|
+| Ниво батерије | Проценат напуњености | 0–100% |
+| Напон | Напон батерије | 3,0–4,2 V (LiPo) |
+| ChUtil | % локалног времена преноса у употреби | 0–100% |
+| AirUtil | % последњег сата у којем је овај чвор преносио | 0–100% |
+| Време рада | Секунде од последњег покретања | Зависи |
 
-## Environment Sensors
+## Сензори околине
 
-Supported environmental sensors:
+Подржани сензори околине:
 
-### Temperature & Humidity
+### Температура и влажност
 
-| Сензор  | Температура | Влажност | Pressure | Белешке                 |
-| ------- | ----------- | -------- | -------- | ----------------------- |
-| BME280  | ✓           | ✓        | ✓        | Recommended all-in-one  |
-| BME680  | ✓           | ✓        | ✓        | Adds gas resistance/IAQ |
-| SHT31   | ✓           | ✓        | —        | High accuracy           |
-| MCP9808 | ✓           | —        | —        | Precision temperature   |
-| LPS22   | —           | —        | ✓        | Pressure only           |
+| Сензор | Температура | Влажност | Притисак | Напомене |
+|--------|-------------|----------|----------|-------|
+| BME280 | ✓ | ✓ | ✓ | Препоручен све-у-једном |
+| BME680 | ✓ | ✓ | ✓ | Додаје отпор гаса/IAQ |
+| SHT31 | ✓ | ✓ | — | Висока тачност |
+| MCP9808 | ✓ | — | — | Прецизна температура |
+| LPS22 | — | — | ✓ | Само притисак |
 
-### Air Quality
+### Квалитет ваздуха
 
-| Сензор   | Метрика                                            | Белешке                                                                                                                                                                                                                    |
-| -------- | -------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| BME680   | Gas Resistance / IAQ                               | Volatile organic compounds                                                                                                                                                                                                 |
-| PMSA003I | PM1.0, PM2.5, PM10 | See [Air Quality Metrics](#air-quality-metrics)                                                                                                                                                                            |
-| SEN55    | PM, VOC, NOx, Temp, Humidity                       | Multi-sensor. Its VOC and NOx indexes show as cards and chart series                                                                                                                                       |
-| SEN6x    | PM, CO₂, Temp, Humidity                            | Its status register is always exported; when it reports a fault (fan, RH&T, gas, CO₂, HCHO or PM), the fault names appear as a Sensor Status card and on each Air Quality log entry |
+| Сензор | Метрика | Напомене |
+|--------|--------|-------|
+| BME680 | Отпор гаса / IAQ | Испарљива органска једињења |
+| PMSA003I | PM1.0, PM2.5, PM10 | Видите [Метрике квалитета ваздуха](#air-quality-metrics) |
+| SEN55 | PM, VOC, NOx, температура, влажност | Више сензора у једном. Његови VOC и NOx индекси се приказују као картице и серије графикона |
+| SEN6x | PM, CO₂, температура, влажност | Његов регистар статуса се увек извози; кад јави квар (вентилатор, RH&T, гас, CO₂, HCHO или PM), називи квара се појављују као картица Статус сензора и уз сваки унос дневника квалитета ваздуха |
 
-### Soil
+### Земљиште
 
-| Метрика    | Unit    | Белешке                                         |
-| ---------- | ------- | ----------------------------------------------- |
-| Soil Temp  | °C / °F | Reported alongside soil moisture by soil probes |
-| Soil Moist | %       | Volumetric water content                        |
+| Метрика | Јединица | Напомене |
+|--------|------|-------|
+| Температура земљишта | °C / °F | Јављају је сонде за земљиште заједно са влагом земљишта |
+| Влажност земљишта | % | Запреминска количина воде |
 
-Both appear as info cards on the node detail screen, next to the other environment readings.
+Обе се појављују као информативне картице на екрану детаља чвора, уз остала очитавања околине.
 
-Soil probe and water-quality sonde chemistry (pH, conductivity, salinity, NPK, dissolved oxygen, ORP, turbidity, nitrate, ammonium, oxygen demand, solar irradiance) appears as a **Soil & Water** row of info cards on the node detail screen once a node reports any of it, and is included in the node database export. It has no chart or log screen, and the row has no request button.
+Хемијски подаци сонди за земљиште и сонди за квалитет воде (pH, проводљивост, сланост, NPK, растворени кисеоник, ORP, мутноћа, нитрати, амонијум, потрошња кисеоника, соларно зрачење) појављују се као ред **Земљиште и вода** информативних картица на екрану детаља чвора чим чвор јави било шта од тога, и укључени су у извоз базе чворова. Нема екран графикона или дневника, а ред нема дугме за захтев.
 
-### Light & UV
+### Светлост и UV
 
-| Сензор   | Метрика                                |
-| -------- | -------------------------------------- |
-| OPT3001  | Ambient light (lux) |
-| VEML7700 | Ambient light (lux) |
-| LTR390   | UV index                               |
+| Сензор | Метрика |
+|--------|--------|
+| OPT3001 | Амбијентална светлост (lux) |
+| VEML7700 | Амбијентална светлост (lux) |
+| LTR390 | UV индекс |
 
-### Weather and Other Readings
+### Временске и друге вредности
 
-| Метрика                                                | Unit                 | Where it appears                                                                                                                                                                                                              |
-| ------------------------------------------------------ | -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Wind speed                                             | km/h or mph          | Card and chart. Sensors report meters per second; the app converts to match your unit setting, and the chart uses the same unit as the card                                                                   |
-| Wind direction, gust, and lull                         | degrees, km/h or mph | Listed with each reading on the Environment Metrics screen; not charted                                                                                                                                                       |
-| Rainfall, last hour and last 24 hours                  | mm or in             | Listed with each reading on the Environment Metrics screen; not charted                                                                                                                                                       |
-| Lightning, strikes in the last hour and storm distance | count, km or mi      | Card and listed with each reading on the Environment Metrics screen; not charted. From an AS3935 detector. Storm distance is always in km or mi, since the detector resolves whole kilometers |
-| Radiation                                              | µR/h                 | Card and chart                                                                                                                                                                                                                |
-| Weight                                                 | kg or lb             | Card only — load cells, such as a beehive scale                                                                                                                                                                               |
-| Раздаљина                                              | mm or in             | Card only — water level, from a distance sensor                                                                                                                                                                               |
-| Dew point                                              | °C or °F             | Card only — computed from temperature and humidity                                                                                                                                                                            |
-| 1-Wire temperature                                     | °C or °F             | Card and chart, up to eight DS18B20-style probes                                                                                                                                                                              |
-| ADC voltage                                            | V                    | Card and chart, up to eight raw analog channels                                                                                                                                                                               |
+| Метрика | Јединица | Где се појављује |
+|--------|------|------------------|
+| Брзина ветра | km/h или mph | Картица и графикон. Сензори јављају метре у секунди; апликација претвара у јединицу вашег подешавања, а графикон користи исту јединицу као картица |
+| Смер ветра, налет и затишје | степени, km/h или mph | Наведено уз свако очитавање на екрану Метрике околине; није на графикону |
+| Падавине, последњи сат и последњих 24 сата | mm или in | Наведено уз свако очитавање на екрану Метрике околине; није на графикону |
+| Муње, удари у последњем сату и удаљеност олује | број, km или mi | Картица и наведено уз свако очитавање на екрану Метрике околине; није на графикону. Са AS3935 детектора. Удаљеност олује је увек у km или mi, јер детектор разликује само целе километре |
+| Зрачење | µR/h | Картица и графикон |
+| Тежина | kg или lb | Само картица — ћелије оптерећења, као вага за кошнице |
+| Растојање | mm или in | Само картица — ниво воде, са сензора растојања |
+| Тачка росе | °C или °F | Само картица — израчунава се из температуре и влажности |
+| 1-Wire температура | °C или °F | Картица и графикон, до осам сонди типа DS18B20 |
+| ADC напон | V | Картица и графикон, до осам сирових аналогних канала |
 
-## Мерни подаци о снази
+## Метрике снаге
 
-Nodes with INA-series power sensors can report:
+Чворови са сензорима снаге серије INA могу јавити:
 
-| Метрика | Опис                            |
-| ------- | ------------------------------- |
-| Напон   | Per-channel voltage reading     |
-| Струја  | Per-channel current draw, in mA |
+| Метрика | Опис |
+|--------|-------------|
+| Напон | Очитавање напона по каналу |
+| Струја | Потрошња струје по каналу, у mA |
 
-The node detail screen shows read-only cards for every channel that reported data, up to eight. Use the chart button on the **Power Metrics** row to open the chart screen, which lists a chip for every channel that reported data — up to eight — and charts the one you select. Rename a channel there, in the label field under the chips, to something like Solar or Battery. There is no separate wattage reading; the app charts voltage and current, and does not compute power from them.
+Екран детаља чвора приказује картице само за читање за сваки канал који је јавио податке, до осам. Користите дугме графикона у реду **Метрике снаге** да отворите екран графикона, који наводи чип за сваки канал који је јавио податке — до осам — и исцртава онај који изаберете. Преименујте канал тамо, у пољу за ознаку испод чипова, на нешто као Соларни или Батерија. Не постоји посебно очитавање у ватима; апликација исцртава напон и струју, и не рачуна снагу из њих.
 
-Useful for monitoring solar charging or battery health on remote nodes.
+Корисно за праћење пуњења соларних панела или здравља батерије на удаљеним чворовима.
 
-## Configuring Telemetry
+## Подешавање телеметрије
 
-1. Navigate to **Settings → Module configuration → Telemetry**.
-2. Each metric group has its own enable toggle and its own interval:
+1. Идите на **Подешавања → Конфигурација модула → Telemetry**.
+2. Свака група метрика има свој прекидач за укључивање и свој интервал:
+   - **Метрике уређаја** — батерија, напон, време рада, ChUtil и AirUtil. Њен прекидач, **Емитуј метрике уређаја**, појављује се само на фирмверу 2.7.13 и новијем. Кад је искључен, чвор престаје да емитује ове метрике мрежи, али их и даље шаље повезаној апликацији; на старијем фирмверу можете мењати интервал, али не и зауставити емитовање
+   - **Метрике околине** — температура, влажност, притисак и остала очитавања сензора
+   - **Метрике квалитета ваздуха** — очитавања честица и CO₂
+   - **Метрике снаге** — очитавања напона и струје по каналу
 
-   - **Device Metrics** — battery, voltage, uptime, ChUtil, and AirUtil. Its toggle, **Broadcast Device Metrics**, appears only on firmware 2.7.13 and later. Turned off, the node stops broadcasting these metrics to the mesh but still sends them to the connected app; on older firmware you can change the interval but not stop the broadcast
-   - **Environment Metrics** — temperature, humidity, pressure and the other sensor readings
-   - **Air Quality Metrics** — particulate and CO₂ readings
-   - **Power Metrics** — the per-channel voltage and current readings
+   Околина има додатни прекидач, **Прикажи на екрану уређаја**, за приказ њених очитавања на екрану самог чвора, и **Приказ у Фаренхајту** за приказ њених температура у Фаренхајтима на том екрану. Снага има **Екран снаге** у исту сврху.
 
-   Environment has an extra toggle, **Show on device screen**, to show its readings on the node's own
-   screen, and **Display Fahrenheit** to show its temperatures there in Fahrenheit. Power has
-   **Power Screen** for the same purpose.
+### Избор интервала
 
-### Choosing an Interval
+Ово су номиналне вредности, а не чврсти распореди. На загушеној мрежи фирмвер аутоматски успорава на дуже интервале у зависности од тога колико је чворова на мрежи, па их не морате ручно подешавати за величину мреже. Продужавајте их намерно само да бисте уштедели батерију.
 
-These are nominal values, not hard schedules. On a congested mesh the firmware automatically
-backs off to longer intervals based on how many nodes are online, so you do not need to
-hand-tune them for mesh size. Lengthen them deliberately only to save battery.
 
-## Air Quality Metrics
+## Метрике квалитета ваздуха
 
-Nodes with particulate matter or CO₂ sensors report air quality data:
+Чворови са сензорима честица или CO₂ јављају податке о квалитету ваздуха:
 
-| Метрика               | Unit  | Опис                                                               |
-| --------------------- | ----- | ------------------------------------------------------------------ |
-| PM1.0 | µg/m³ | Ultrafine particulate matter                                       |
-| PM2.5 | µg/m³ | Fine particulate matter                                            |
-| PM10                  | µg/m³ | Coarse particulate matter                                          |
-| VOC Index             | 1–500 | Volatile organic compounds, from a Sensirion SGP40, SGP41 or SEN5x |
-| NOx Index             | 1–500 | Nitrogen oxides, from a Sensirion SGP41 or SEN5x                   |
-| CO₂                   | ppm   | Carbon dioxide concentration                                       |
+| Метрика | Јединица | Опис |
+|--------|------|-------------|
+| PM1.0 | µg/m³ | Ултрафине честице |
+| PM2.5 | µg/m³ | Фине честице |
+| PM10 | µg/m³ | Грубе честице |
+| VOC индекс | 1–500 | Испарљива органска једињења, са Sensirion SGP40, SGP41 или SEN5x |
+| NOx индекс | 1–500 | Азотни оксиди, са Sensirion SGP41 или SEN5x |
+| CO₂ | ppm | Концентрација угљен-диоксида |
 
-CO₂ sensors such as the SCD4x also report their own temperature and humidity, which appear alongside the readings above. From PM2.5 history the app additionally derives an **EPA NowCast AQI** value.
+CO₂ сензори као SCD4x такође јављају сопствену температуру и влажност, које се појављују уз очитавања изнад. Из историје PM2.5 апликација додатно израчунава вредност **EPA NowCast AQI**.
 
-The CO₂ reading is color-coded by severity (Good → Stuffy → Poor → Unsafe → Evacuate). See [Node Metrics — Air Quality](node-metrics#air-quality-metrics) for the exact ppm bands, colors, and AQI detail.
+Очитавање CO₂ је обојено према озбиљности (Добро → Загушено → Лоше → Опасно → Евакуисати). Видите [Метрике чвора — Квалитет ваздуха](node-metrics#air-quality-metrics) за тачне ppm опсеге, боје и детаље AQI-ја.
 
-Air quality data can be viewed as info cards on the node detail screen, charted over time, and exported to CSV.
+Подаци о квалитету ваздуха могу се видети као информативне картице на екрану детаља чвора, исцртати током времена и извести у CSV.
 
-## Viewing Telemetry
+## Преглед телеметрије
 
-1. Navigate to **Nodes** and select a node.
-2. The **Telemetry** section lists a row for each metric type — Device, Environment, Air Quality, Power, Host, PAX, and the rest — whether or not this node has reported it. A row fills in with readings, and grows a chart button, once that node has sent that kind of telemetry. An empty row means nothing has arrived, not that the sensor is missing. **Soil & Water** is the exception: its row appears only after the node reports soil or water readings.
-3. Use the chart button on a row to open that metric's history, where you can pick a time frame. The Device, Environment, Air Quality, Power, Signal Quality, and Position screens also export their readings as CSV.
+1. Идите на **Чворови** и изаберите чвор.
+2. Одељак **Телеметрија** приказује ред за сваку врсту метрике — Уређај, Околина, Квалитет ваздуха, Снага, Домаћин, PAX и остале — без обзира на то да ли га је овај чвор јавио. Ред се попуњава очитавањима и добија дугме графикона чим тај чвор пошаље тај тип телеметрије. Празан ред значи да ништа није стигло, а не да сензор недостаје. **Земљиште и вода** је изузетак: његов ред се појављује тек кад чвор јави очитавања земљишта или воде.
+3. Користите дугме графикона у реду да отворите историју те метрике, где можете изабрати временски оквир. Екрани Уређај, Околина, Квалитет ваздуха, Снага, Квалитет сигнала и Положај такође извозе своја очитавања у CSV.
 
-![Node detail screen with the telemetry chart action menu open](../../assets/screenshots/node-metrics_telemetric_actions.png)
+![Екран детаља чвора са отвореним менијем радњи графикона телеметрије](../../assets/screenshots/node-metrics_telemetric_actions.png)
 
-## Troubleshooting
+## Решавање проблема
 
-- **No environment data showing?** The remote node needs a physical sensor connected (e.g., BME280 on I2C). Device telemetry (battery, uptime) is always available, but environment metrics require hardware.
-- **Stale readings?** Check the reporting interval — very long intervals (7200s+) mean data updates infrequently. Also verify the remote node is still online.
-- **Sensor conflict on I2C bus?** Some sensors share I2C addresses. If you have multiple sensors on the same bus, check for address collisions in the node's serial debug output.
+- **Не приказују се подаци о околини?** Удаљени чвор мора имати физички повезан сензор (нпр. BME280 на I2C). Телеметрија уређаја (батерија, време рада) је увек доступна, али метрике околине захтевају хардвер.
+- **Застарела очитавања?** Проверите интервал јављања — врло дуги интервали (7200 s и више) значе да се подаци ретко освежавају. Проверите и да је удаљени чвор још увек на мрежи.
+- **Сукоб сензора на I2C магистрали?** Неки сензори деле I2C адресе. Ако имате више сензора на истој магистрали, проверите да ли има сукоба адреса у серијском излазу за отклањање грешака чвора.
 
-## Related Topics
+## Повезане теме
 
-- [Node Metrics](node-metrics) — view telemetry data on the node detail screen
-- [Settings — Modules & Admin](settings-module-admin) — telemetry module configuration
-- [Units & Locale](units-and-locale) — temperature and pressure display units
+- [Метрике чвора](node-metrics) — прегледајте податке телеметрије на екрану детаља чвора
+- [Подешавања — Модули и администрација](settings-module-admin) — конфигурација модула телеметрије
+- [Јединице и локалитет](units-and-locale) — јединице приказа температуре и притиска

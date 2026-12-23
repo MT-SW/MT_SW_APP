@@ -1,9 +1,9 @@
 ---
-title: How the MT_SW Signal Meter Works
-parent: User Guide
+title: Како мерач сигнала MT_SW ради
+parent: Упутство за корисника
 nav_order: 15
-last_updated: 2026-12-02
-description: How the signal meter rates quality from SNR relative to the LoRa modem preset — spread spectrum, presets, and what the bars really mean.
+last_updated: 2026-10-21
+description: How the Signal Meter rates quality from SNR relative to the LoRa modem preset — spread spectrum, presets, and what the bars really mean.
 aliases:
   - signal
   - signal-meter
@@ -11,59 +11,61 @@ aliases:
   - rssi
 ---
 
-# How the MT_SW Signal Meter Works
+# Како мерач сигнала MT_SW ради
 
-The MT_SW signal meter — the bars or status color next to a node — is calculated differently from the bars on a cell phone or Wi-Fi router. This page explains what it measures and why the same reading can mean something different on another preset.
+Мерач сигнала — стубићи или боја статуса поред чвора — израчунава се другачије од стубића на мобилном телефону или Wi-Fi рутеру. Ова страница објашњава шта мери и зашто исто очитавање може значити нешто друго на другом предсету.
 
-## RSSI and SNR
+## RSSI и SNR
 
-Every time the LoRa radio receives a message, it reports two measurements:
+Сваки пут кад LoRa радио прими поруку, јавља два мерења:
 
-- **RSSI (Received Signal Strength Indicator)** — the raw power hitting the antenna.
-- **SNR (Signal-to-Noise Ratio)** — how far the signal stands above the background noise.
+- **RSSI (индикатор јачине примљеног сигнала)** — сира снага која стиже до антене.
+- **SNR (однос сигнала и шума)** — колико сигнал стоји изнад позадинског шума.
 
-> 💡 **Tip:** Think of RSSI as how loud a friend is talking and SNR as how easily you can pick their voice out of the noise in the room. A friend shouting at a rock concert can be loud (high RSSI) yet unintelligible (bad SNR), while a whisper in a quiet library is faint (low RSSI) yet perfectly clear (great SNR).
+> 💡 **Савет:** Замислите RSSI као колико гласно вам пријатељ прича, а SNR као колико лако из буке у просторији можете да препознате његов глас. Пријатељ који виче на рок концерту може бити гласан (висок RSSI), а ипак неразумљив (лош SNR), док је шапат у тихој библиотеци слаб (низак RSSI), а савршено јасан (одличан SNR).
 
-## Decoding Below the Noise Floor
+## Декодирање испод нивоа шума
 
-Standard radios such as FM or Wi-Fi lose a signal to static once the background noise is louder than it (a negative SNR). LoRa's spread spectrum modulation lets the radio pull a signal out of the noise even when the noise is louder, so negative SNR values are common and expected in MT_SW — for example, −10 dB means the signal is 10 decibels weaker than the background noise.
+Стандардни радио-уређаји, као FM или Wi-Fi, губе сигнал у шуму чим позадински шум постане гласнији од њега (негативан SNR). LoRa-ина модулација са ширењем спектра омогућава радио-уређају да извуче сигнал из шума чак и кад је шум гласнији, па су негативне SNR вредности на LoRa-и честе и очекиване — на пример, −10 dB значи да је сигнал 10 децибела слабији од позадинског шума.
 
-Each modem preset has an SNR limit: the lowest SNR at which that preset can still decode a message. Slower presets tolerate a weaker, noisier signal (a more negative limit, longer range); faster presets need a stronger signal (a less negative limit, shorter range). The limit is set by the spreading factor alone, from −7.5 dB at SF7 to −20 dB at SF12. With custom LoRa settings (**Use modem preset** off), the limit is the one for the spreading factor you set.
+Сваки предсет модема има границу SNR-а: најнижи SNR при којем тај предсет и даље може да декодира поруку. Спорији предсети подносе слабији, бучнији сигнал (негативнија граница, већи домет); бржи предсети захтевају јачи сигнал (мање негативна граница, краћи домет).
 
-## Rating Signal Quality
+## Оцена квалитета сигнала
 
-The app rates signal quality (None, Bad, Fair, or Good) from SNR relative to your radio's SNR limit: its preset's, or its spreading factor's on custom LoRa settings. When RSSI and a noise-floor reading are both available, it also rates the difference between them against that limit and uses the worse rating. Otherwise, it uses SNR alone.
+Апликација оцењује квалитет сигнала (Нема, Лош, Задовољавајући или Добар) према SNR-у у односу на границу SNR-а активног предсета. Кад су доступни и RSSI и очитавање нивоа шума, оцењује и разлику између њих у односу на ту границу и користи лошију оцену. Иначе користи само SNR.
 
-Because the rating is relative to the preset, the same SNR rates differently on different presets. An SNR of −16 dB rates Good on Long Fast (SNR limit −17.5 dB) but None on Short Fast (SNR limit −7.5 dB). Let `limit` be your radio's SNR limit:
+При ручној LoRa конфигурацији (без предсета) подлога долази из фактора ширења (SF) те конфигурације, као за предсет са истим SF-ом. Уски и лаки опсези имају своје границе (уски од −3/−7/−12 dB при SF7, лаки од −5/−10/−15 dB при SF9), снижене за 2,5 dB за сваки виши SF.
 
-| Ниво       | Bars | Criteria                                                       | Meaning                                                                                             |
-| ---------- | ---- | -------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
-| Добро      | Full | SNR above `limit`                                              | Comfortably above the demodulation floor — a healthy connection.                    |
-| Прихватљив | 3    | less than 5.5 dB below `limit`                 | Decodable, but approaching the floor.                                               |
-| Лош        | 2    | 5.5 dB to 7.5 dB below `limit` | At the edge of what the preset can recover.                                         |
-| Ништа      | 1    | more than 7.5 dB below `limit`                 | Far below the preset's floor; further packets from this node are likely to be lost. |
+Пошто је оцена везана за предсет, исти SNR се различито оцењује на различитим предсетима. SNR од −16 dB оцењује се као Добар на Long Fast (граница SNR-а −17,5 dB), а као Нема на Short Fast (граница SNR-а −7,5 dB). Нека `limit` буде граница SNR-а активног предсета:
 
-The icon never goes blank, so count the bars carefully: a single bar means None, not a weak but usable link, and Good is a solid wedge rather than a set of bars. A gray three-bar icon labeled Unknown is a different state again — the packet carried no SNR measurement at all, which is not the same as measuring one and finding it too weak.
+| Ниво | Стубићи | Критеријум | Значење |
+|-------|------|----------|---------|
+| Добар | Пуно | SNR изнад `limit` | Удобно изнад подлоге за демодулацију — здрава веза. |
+| Задовољавајући | 3 | мање од 5,5 dB испод `limit` | Може да се декодира, али се приближава подлози. |
+| Лош | 2 | од 5,5 dB до 7,5 dB испод `limit` | На ивици онога што предсет може да поврати. |
+| Нема | 1 | више од 7,5 dB испод `limit` | Далеко испод подлоге предсета; даљи пакети са овог чвора вероватно се губе. |
 
-> ℹ️ **Note:** Traceroute and neighbor-info SNR colors use the same limit. RSSI text has separate strength colors: green above −115 dBm, yellow above −120 dBm, orange above −126 dBm, and red at or below −126 dBm.
+Икона никад није празна, па пажљиво бројте стубиће: један стубић значи Нема, а не слаба али употребљива веза, а Добар је пун клин, а не низ стубића. Сива икона са три стубића означена као Непознато је посебно стање — пакет није носио никакво мерење SNR-а, што није исто као кад га измерите и нађете да је превише слаб.
 
-## Diagnosing Local Interference
+> ℹ️ **Напомена:** Боје SNR-а у трасирању путање и подацима о суседима такође користе границе активног предсета. RSSI текст има засебне боје јачине: зелена изнад −115 dBm, жута изнад −120 dBm, наранџаста изнад −126 dBm, а црвена на −126 dBm или ниже.
 
-A great RSSI paired with a one- or two-bar rating (None or Bad) points to local interference, not distance. A cheap power supply, a noisy computer, or a nearby transmitter can create enough static to drown out an otherwise strong signal.
+## Откривање локалних сметњи
 
-## Where Signal Information Appears
+Одличан RSSI уз оцену са једним или два стубића (Нема или Лош) указује на локалну сметњу, а не на удаљеност. Јефтино напајање, бучан рачунар или оближњи предајник могу створити довољно шума да заглуше иначе јак сигнал.
 
-In the app, signal data appears in several places:
+## Где се појављују подаци о сигналу
 
-- **Node list** — a signal-bars icon, shown only for nodes your node heard directly over LoRa. A node reached through a relay shows its hop count instead, because the SNR your node measured describes the last hop, not the whole path
-- **Node detail** — SNR, RSSI, and the quality word in the **Details** card at the top of the screen
-- **Traceroute** — per-hop signal quality for each relay node
-- **Signal Quality** — historical SNR and RSSI data in the metrics charts
+У апликацији се подаци о сигналу појављују на неколико места:
 
-![Node list entry showing a Good signal rating: 12.5 dB SNR, −42 dBm RSSI, and the green signal-strength icon](../../assets/screenshots/nodes_signal_info.png)
+- **Списак чворова** — икона стубића сигнала, приказана само за чворове које је ваш чвор чуо директно преко LoRa-е. Чвор до којег се долази преко релеја уместо тога приказује свој број скокова, јер SNR који је измерио ваш чвор описује последњи скок, а не цео пут
+- **Детаљи чвора** — SNR, RSSI и реч о квалитету у картици **Детаљи** на врху екрана
+- **Трасирање путање** — квалитет сигнала по скоку за сваки прослеђујући чвор
+- **Квалитет сигнала** — историјски подаци о SNR-у и RSSI-ју у графиконима метрика
 
-## Related Topics
+![Ставка на списку чворова са оценом Добар сигнал: SNR 12,5 dB, RSSI −42 dBm и зелена икона јачине сигнала](../../assets/screenshots/nodes_signal_info.png)
 
-- [Nodes](nodes) — where signal bars appear in the node list
-- [Node Metrics](node-metrics) — SNR/RSSI history and the per-node signal quality reference
-- [Settings — Radio & User](settings-radio-user) — modem presets and their SNR limits
+## Повезане теме
+
+- [Чворови](nodes) — где се стубићи сигнала појављују на списку чворова
+- [Метрике чвора](node-metrics) — историја SNR/RSSI и референца квалитета сигнала по чвору
+- [Подешавања — Уређај и корисник](settings-radio-user) — предсети модема и њихове границе SNR-а

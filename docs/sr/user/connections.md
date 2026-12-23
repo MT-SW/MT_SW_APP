@@ -1,9 +1,9 @@
 ---
-title: Connections
-parent: User Guide
+title: Повезивање
+parent: Упутство за корисника
 nav_order: 2
 last_updated: 2026-12-18
-description: Connect your phone, desktop or browser to a MT_SW node over Bluetooth, USB, TCP/IP or WebSocket.
+description: Connect your phone, desktop or browser to a mesh node over Bluetooth, USB, TCP/IP or WebSocket.
 aliases:
   - bluetooth
   - usb
@@ -12,258 +12,257 @@ aliases:
   - pairing
 ---
 
-# Connections
+# Повезивање
 
-MT_SW supports multiple transport methods to communicate between your phone or desktop and a node.
+MT_SW подржава више начина преноса за комуникацију између вашег телефона или рачунара и чвора.
 
 ## Bluetooth (BLE)
 
-Bluetooth Low Energy is the default and most common connection method on Android.
+Bluetooth Low Energy је подразумевани и најчешћи начин повезивања на Android-у.
 
-### Pairing a Radio
+### Упаривање уређаја
 
-1. Power on your node. Most nodes advertise over Bluetooth as soon as they boot, so there is no pairing mode to enter. Nodes with a color touchscreen ship with Bluetooth switched off, so turn it on from the node's own on-screen menu first.
-2. Open the app and navigate to the **Connect** tab.
-3. Tap **Scan for Bluetooth devices**. Nearby MT_SW nodes appear in the list.
-4. Select your node from the list.
-5. Android asks you to pair. If your node has a screen, it shows a six-digit PIN. Type that into the Android dialog. If your node has no screen, the PIN is `123456`.
+1. Укључите свој чвор. Већина чворова се оглашава преко Bluetooth-а чим се покрене, тако да не постоји режим упаривања који треба укључити. Чворови са цветним екраном на додир испоручују се са искљученим Bluetooth-ом, па га прво укључите из сопственог менија чвора на екрану.
+2. Отворите апликацију и идите на картицу **Повежи**.
+3. Додирните **Тражи Bluetooth уређаје**. Чворови мреже у близини се појављују на списку.
+4. Изаберите свој чвор са списка.
+5. Android вас пита за упаривање. Ако ваш чвор има екран, на њему се приказује шестоцифрени PIN. Унесите га у Android прозор. Ако ваш чвор нема екран, PIN је `123456`.
 
-![Scanning for Bluetooth devices, with a discovered node in the list](../../assets/screenshots/connections_bluetooth_scan.png)
+![Тражење Bluetooth уређаја, са пронађеним чвором на списку](../../assets/screenshots/connections_bluetooth_scan.png)
 
-### Connecting from a QR code or NFC tag
+### Повезивање помоћу QR кода или NFC ознаке
 
-Some nodes come with a connect code, printed on a label or shown on the node's screen. Scan it with your phone's camera, or open the floating button on the **Connect** tab, tap **Scan Connect Code QR Code** and point it at the code. The same button takes the link pasted as a URL. A code can also come from an NFC tag: hold the phone to a tag holding the `meshtastic://meshtastic/connections` form of the link, or pick **Scan Connect Code NFC** from the button first. The app asks whether to connect and shows the node's address, plus its pairing PIN when the code has one. Tap **Connect** and the app copies the PIN and pairs. Up to Android 16 the app enters the PIN for you, and if Android refuses that, the pairing dialog asks instead; on Android 17 the pairing dialog asks, and you paste it.
+Неки чворови долазе са кодом за повезивање, одштампаним на налепници или приказаним на екрану чвора. Скенирајте га камером телефона или отворите плутајуће дугме на картици **Повежи**, додирните **Скенирај QR код за повезивање** и усмерите га на код. Исто дугме прихвата и везу налепљену као адресу. Код може доћи и из NFC ознаке: приближите телефон ознаци која садржи облик везе `meshtastic://meshtastic/connections`, или прво изаберите **Скенирај NFC код за повезивање** из дугмета. Апликација пита да ли да се повеже и приказује адресу чвора, као и његов PIN за упаривање када га код садржи. Додирните **Повежи** и апликација копира PIN и упари уређаје. До Android 16 апликација сама уноси PIN, а ако Android то одбије, прозор за упаривање га тражи; на Android 17 прозор за упаривање га тражи и ви га налепите. Опција у MT_SW: ако сте укључили мени за увоз у горњој траци (Подешавања, функције MT_SW), исти мени је дугме са знаком плус на врху картице **Повежи**, уместо плутајућег дугмета. На iPhone/iPad уређајима мени скенира камером (iOS тражи дозволу за камеру) или прихвата везу као адресу; NFC ознаке ту нису доступне.
 
-A scanned code that isn't a MT_SW connect code, or one with an address the app can't use, shows "That code isn't a MT_SW connect code." and connects to nothing. A network address needs a host, and a USB address needs a port name. A PIN in the code that isn't six digits from 100000 to 999999 (so no leading zero) is ignored, and pairing asks for it as usual.
+Скенирани код који није код за повезивање мреже, или код са адресом коју апликација не може да користи, приказује поруку „Тај код није код за повезивање мреже.“ и ни на шта се не повезује. Мрежна адреса мора имати домаћина, а USB адреса мора имати назив порта. PIN у коду који није шестоцифрен број од 100000 до 999999 (дакле без нуле на почетку) се занемарује, а упаривање га тражи као и обично.
 
-To make a connect code for the node you are connected to, tap **Print label** on the connection card. It prints a connect label on a Niimbot D110 or B1 label printer, the same way a [contact prints as a name tag](nodes#printing-a-name-tag), with the node's names beside the code under a SCAN TO CONNECT band on every label length. The bottom line says how scanning connects (Bluetooth, Wi-Fi or Ethernet, with "PIN" when the code carries one) and adds the node ID where it fits; a B1's card has the node ID on a line of its own. The button appears on an Android phone with Bluetooth, for a node connected over Bluetooth or the network; a USB connection has no code to share.
+Да направите код за повезивање за чвор са којим сте повезани, додирните **Штампај налепницу** на картици везе. Штампа налепницу за повезивање на штампачу налепница Niimbot D110 или B1, на исти начин на који се [контакт штампа као значка са именом](nodes#printing-a-name-tag), са називима чвора поред кода испод траке СКЕНИРАЈТЕ ЗА ПОВЕЗИВАЊЕ на свакој дужини налепнице. Последњи ред говори како се скенирањем повезује (Bluetooth, Wi-Fi или Ethernet, са „PIN“ када код садржи PIN) и по потреби додаје ИД чвора; картица B1 штампача има ИД чвора у посебном реду. Дугме се појављује на Android телефону са Bluetooth-ом, за чвор повезан преко Bluetooth-а или мреже; USB веза нема код за дељење.
 
-> 🔒 **Security:** When the node is connected over Bluetooth and pairs with a fixed PIN from 100000 to 999999, the code carries that PIN, and anyone who scans the label can pair with the node. Turn off **Include the pairing PIN** in the print sheet to print the address alone. The PIN is never printed as text, and the app never sets or changes it. A node connected over the network, or one that pairs with a random PIN or none, gets a code with no PIN.
+> 🔒 **Безбедност:** Када је чвор повезан преко Bluetooth-а и упарује се фиксним PIN-ом од 100000 до 999999, код садржи тај PIN и свако ко скенира налепницу може да се упари са чвором. Искључите **Укључи PIN за упаривање** у листу за штампање да бисте одштампали само адресу. PIN се никад не штампа као текст, а апликација га никад не поставља нити мења. Чвор повезан преко мреже, или онај који се упарује насумичним PIN-ом или без PIN-а, добија код без PIN-а.
 
-To change the pairing method, or to turn Bluetooth on for a node that ships with it off, open **Settings → Device configuration → Bluetooth**. See [Settings — Radio & User](settings-radio-user). For more information, see [Bluetooth configuration](https://meshtastic.org/docs/configuration/radio/bluetooth) on meshtastic.org.
+Да промените начин упаривања или укључите Bluetooth за чвор који га има искљученог, отворите **Подешавања → Подешавање уређаја → Bluetooth**. Погледајте [Подешавања — Уређај и корисник](settings-radio-user). За више информација погледајте [Bluetooth подешавање](https://meshtastic.org/docs/configuration/radio/bluetooth) на meshtastic.org.
 
-Use the transport selector — a segmented button row below the connection card — to switch between the Bluetooth, Network, and USB transports (one is active at a time):
+Користите бирач преноса, ред дугмади испод картице везе, да пребацујете између Bluetooth, мрежног и USB преноса (у једном тренутку је активан само један):
 
-![Connections screen with the transport selector showing Bluetooth, Network, and USB](../../assets/screenshots/connections_transport_filters.png)
+![Екран повезивања са бирачем преноса који приказује Bluetooth, мрежу и USB](../../assets/screenshots/connections_transport_filters.png)
 
-On hardware with no Bluetooth LE the selector leaves out **Bluetooth**, and on hardware with no USB host it leaves out **USB**. With **Network** as the only transport left, the selector is hidden.
+На хардверу без Bluetooth LE-а бирач изоставља **Bluetooth**, а на хардверу без USB домаћина изоставља **USB**. Када је **Мрежа** једини преостали начин, бирач је скривен.
 
-> 💡 **Tip:** If your node doesn't appear, check that it isn't already connected to another phone, or out of range.
+> 💡 **Савет:** Ако се ваш чвор не појављује, проверите да ли је већ повезан са другим телефоном или да ли је ван домашаја.
 
-The screen names anything on the app's side that is blocking a scan, with the fix attached:
+Екран именује све на страни апликације што блокира тражење, уз решење:
 
-| What you see                                                | What it means                                                                                                                                                              |
-| ----------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| A card asking for **Nearby devices**                        | The permission has not been granted. **Grant permission** requests it; once Android stops prompting, the button becomes **Open settings**. |
-| **Bluetooth is off**                                        | The adapter is disabled — the card opens Bluetooth settings.                                                                                               |
-| **Bluetooth scanning also needs location services**         | Android 11 and older only: the permission is held but the system location toggle is off.                                                   |
-| No card, and **No Bluetooth devices seen** under the header | Nothing on this side is blocking the scan. The node is out of range, off, or already connected elsewhere.                                  |
+| Шта видите | Шта то значи |
+|---|---|
+| Картица која тражи **Уређаји у близини** | Дозвола није одобрена. **Одобри дозволу** је тражи; када Android престане да пита, дугме постаје **Отвори подешавања**. |
+| **Bluetooth је искључен** | Адаптер је искључен — картица отвара подешавања Bluetooth-а. |
+| **Bluetooth тражење такође захтева услуге локације** | Само Android 11 и старији: дозвола је одобрена, али је системски прекидач локације искључен. |
+| Нема картице, а испод заглавља **Нема виђених Bluetooth уређаја** | Ништа са ваше стране не блокира тражење. Чвор је ван домашаја, искључен или већ повезан на другом месту. |
 
-The explanation lives in that card, not in the scan control: tapping **Scan for Bluetooth devices** after you have declined once asks Android again directly.
+Објашњење се налази у тој картици, а не у дугмету за тражење: додиривање **Тражи Bluetooth уређаје** након што сте једном одбили дозволу поново директно пита Android.
 
-### Connection Status
+### Стање везе
 
-The **Connect** tab icon in the navigation bar shows the connection state by color:
+Икона картице **Повежи** на траци за навигацију показује стање везе бојом:
 
-| Иконица | State                     | Опис                                                                                                                                  |
-| ------- | ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| 🟢      | Блутут повезан            | Active link to the node. The badge shows the transport in use: Bluetooth, Wi-Fi, or USB               |
-| 🟠      | Connecting                | Connecting, loading the node's config and node list, or reconnecting after a drop with a countdown to the next attempt                |
-| 🔴      | Раскачено                 | No active connection, or the app stopped trying after a failure. Tap **Connect** to try again                         |
-| 🟡      | Уређај је у стању спавања | A power-saving node dropped its Bluetooth link to sleep. The app is waiting for it to wake and reconnect, not failing |
+| Икона | Стање | Опис |
+|------|-------|-------------|
+| 🟢 | Повезано | Активна веза са чвором. Значка приказује коришћени пренос: Bluetooth, Wi-Fi или USB |
+| 🟠 | Повезивање | Повезивање, учитавање подешавања чвора и списка чворова или поновно повезивање после прекида, са одбројавањем до следећег покушаја |
+| 🔴 | Веза прекинута | Нема активне везе или је апликација прекинула покушаје после неуспеха. Додирните **Повежи** да покушате поново |
+| 🟡 | Уређај спава | Чвор који штеди енергију прекинуо је Bluetooth везу да би спавао. Апликација чека да се пробуди и поново повеже, а не ради грешку |
 
-These are the four states the app models. "Device sleeping" is normal on power-saving configurations and needs no action.
+Ово су четири стања која апликација користи. „Уређај спава“ је уобичајено код конфигурација које штеде енергију и не захтева никакву радњу.
 
-When connecting, a status indicator shows the current connection state — tap **Stop Connecting** to abandon the attempt:
+Док се повезујете, индикатор стања показује тренутно стање везе — додирните **Прекини повезивање** да одустанете од покушаја:
 
-![Connecting status](../../assets/screenshots/connections_connecting.png)
+![Стање повезивања](../../assets/screenshots/connections_connecting.png)
 
-The status line names the step in progress: connecting to the radio, then loading its config and its node list. A step that lasts under half a second is skipped rather than flashed. After a drop it counts down to the next attempt. When an attempt fails, a line under it says why:
+Ред стања именује корак који је у току: повезивање са уређајем, затим учитавање његовог подешавања и списка чворова. Корак који траје мање од пола секунде се прескаче, а не привремено приказује. После прекида одбројава до следећег покушаја. Када покушај не успе, испод њега се налази ред који објашњава зашто:
 
-| Порука                               | What to do                                                                                                                                                             |
-| ------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Radio not found                      | Turn the node on and move closer.                                                                                                                      |
-| Could not connect                    | Disconnect the node from any other app or device. Otherwise move closer, or forget the node in your Bluetooth settings and pair again. |
-| The radio needs pairing              | Pair when the system asks, with the PIN on the node's screen, or its fixed PIN if one is set.                                                          |
-| The radio turned the connection down | Usually a missing pairing: try again and enter the PIN when asked.                                                                     |
-| Pairing failed                       | Check the PIN and pair again.                                                                                                                          |
-| The connection dropped               | Move closer. The app keeps retrying.                                                                                                   |
-| Блутут је искључен                   | Turn it on. On Android 11 and older the message also names location services, which scanning needs there.                              |
+| Порука | Шта да радите |
+|---|---|
+| Уређај није пронађен | Укључите чвор и приђите ближе. |
+| Не могу да се повежем | Искључите чвор из друге апликације или уређаја. Иначе приђите ближе или заборавите чвор у Bluetooth подешавањима и упарите га поново. |
+| Уређају је потребно упаривање | Упарите када систем тражи, са PIN-ом са екрана чвора или његовим фиксним PIN-ом ако је постављен. |
+| Уређај је одбио везу | Обично недостаје упаривање: покушајте поново и унесите PIN када се затражи. |
+| Упаривање није успело | Проверите PIN и упарите поново. |
+| Веза је прекинута | Приђите ближе. Апликација наставља да покушава. |
+| Bluetooth је искључен | Укључите га. На Android 11 и старијем порука такође помиње услуге локације, које тражење тамо захтева. |
 
-The platform's own error text goes to the app log, not the card.
+Платформски текст грешке иде у дневник апликације, а не у картицу.
 
-Once connected, the connection card shows the node's name and firmware version, its signal strength over Bluetooth, and its LoRa modem preset and region, for example "Long Range - Fast · United States". A node on custom modem settings shows **Custom** in place of the preset. Tap the preset row to open the LoRa screen.
+Када сте повезани, картица везе приказује назив чвора и верзију фирмвера, јачину сигнала преко Bluetooth-а, као и LoRa пресет модема и регион, на пример „Дуги домет - брзо · Сједињене Државе“. Чвор са прилагођеним подешавањима модема уместо пресета приказује **Прилагођено**. Додирните ред пресета да отворите LoRa екран.
 
-With no node chosen yet, the connection card reads **No device selected**. A pane with nothing to list says so under its header, with a hint:
+Док чвор још није изабран, картица везе каже **Нема изабраног уређаја**. Окно без ствари за приказ то каже испод заглавља, са напоменом:
 
-| Pane   | What it shows                                                                                                                                                                                                                                                                |
-| ------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Блутут | **No Bluetooth devices seen**, and "Ensure you're within range of the device." Start a scan from the header.                                                                                                                                 |
-| Мрежа  | **No network devices seen**, and "Ensure you're connected to the same network as the device." Shown only while nothing has been discovered and **Recent Network Devices** is empty. **Add device manually…** stays below it. |
-| USB    | **No USB devices detected**, and "Connect a device with a USB data cable to use serial." In a browser, **No serial devices added**, pointing at **Add serial device…**.                                                                      |
+| Окно | Шта приказује |
+|---|---|
+| Bluetooth | **Нема виђених Bluetooth уређаја**, и „Проверите да ли сте у домашају уређаја.“ Покрените тражење из заглавља. |
+| Мрежа | **Нема виђених мрежних уређаја**, и „Проверите да ли сте повезани на исту мрежу као и уређај.“ Приказује се само док ништа није откривено и **Недавни мрежни уређаји** је празно. **Додај уређај ручно…** стоји испод. |
+| USB | **Нема откривених USB уређаја**, и „Повежите уређај USB кабловом за податке да бисте користили serial.“ У прегледачу, **Нема додатих serial уређаја**, уз упутство на **Додај serial уређај…**. |
 
-### Troubleshooting Bluetooth
+### Решавање проблема са Bluetooth-ом
 
-- **Node not found:** Turn Bluetooth off and back on. On Android 11 and older, also check that system location services are switched on. Those releases do not return scan results without them.
-- **Bluetooth scan couldn't start:** Try again, and toggle Bluetooth off and on if it repeats.
-- **Connection drops:** Move closer to the node; check for interference.
-- **Pairing failed, or pairing did not complete:** Check that the **Nearby devices** permission is granted, then pair again.
-- **Pairing rejected:** Forget the device in Android Bluetooth settings and retry.
-- **Could not establish a stable connection after repeated attempts:** The app stopped retrying after three failed handshakes. A node that keeps failing here is usually crashing on reconnect. Power-cycle the node, then tap it again on the **Connect** tab to start a fresh attempt.
+- **Чвор није пронађен:** Искључите Bluetooth и поново га укључите. На Android 11 и старијем проверите и да су услуге локације система укључене. Те верзије не враћају резултате тражења без њих.
+- **Тражење Bluetooth уређаја није могло да почне:** Покушајте поново, а ако се понавља, искључите и укључите Bluetooth.
+- **Веза се прекида:** Приђите ближе чвору; проверите сметње.
+- **Упаривање није успело или није завршено:** Проверите да ли је дозвола **Уређаји у близини** одобрена, па се упарите поново.
+- **Упаривање је одбијено:** Заборавите уређај у Android Bluetooth подешавањима и покушајте поново.
+- **Стабилна веза није успостављена после више покушаја:** Апликација је прекинула покушаје после три неуспешна руковања. Чвор који овде стално не успева обично се руши при поновном повезивању. Искључите и поново укључите чвор, па га поново додирните на картици **Повежи** да почнете нови покушај.
 
-## USB Serial
+## USB serial
 
-USB connections provide a wired alternative, useful for desktop or when Bluetooth is unavailable.
+USB веза је жичани начин повезивања, користан за рачунар или када Bluetooth није доступан.
 
-### Setup
+### Подешавање
 
-1. Connect your node to your phone with a USB data cable. Charge-only cables carry no data lines, and a node on one never appears in the list.
-2. The app prompts for USB permission. Tap **Allow**.
-3. The connection is established automatically.
+1. Повежите чвор са телефоном USB кабловом за податке. Кабл само за пуњење нема линије за податке, па чвор на таквом каблу никад не долази на списак.
+2. Апликација тражи дозволу за USB. Додирните **Дозволи**.
+3. Веза се успоставља аутоматски.
 
-> ℹ️ **Note:** USB connections require OTG support on Android devices.
+> ℹ️ **Напомена:** USB везе захтевају OTG подршку на Android уређајима.
 
-### Troubleshooting USB
+### Решавање проблема са USB-ом
 
-- **USB permission denied:** Unplug the node and plug it back in. Android asks again on reconnect.
-- **No node in the list:** Check that the cable carries data rather than only power, and that the phone supports OTG.
+- **USB дозвола је одбијена:** Искључите чвор и поново га укључите. Android поново пита при поновном повезивању.
+- **Нема чвора на списку:** Проверите да кабл преноси податке, а не само струју, и да телефон подржава OTG.
 
-## TCP/IP (Network)
+## TCP/IP (мрежа)
 
-Some MT_SW nodes support Wi-Fi/Ethernet connectivity, allowing TCP-based connections over your local network. Get the node onto your network first. Connect to it over Bluetooth or USB, open **Settings → Device configuration → Network**, and under **Wi-Fi Options** turn on **WiFi Enabled** and enter the **SSID** and **Password**. The Network screen appears only for nodes whose hardware supports Wi-Fi or Ethernet. Once the node has an address, come back and connect to it over the network.
+Неки чворови мреже подржавају Wi-Fi/Ethernet повезивање, што омогућава TCP везе преко ваше локалне мреже. Прво доведите чвор на своју мрежу. Повежите се са њим преко Bluetooth-а или USB-а, отворите **Подешавања → Подешавање уређаја → Мрежа** и у одељку **Wi-Fi опције** укључите **WiFi је укључен**, па унесите **SSID** и **Лозинку**. Екран Мрежа се појављује само за чворове чији хардвер подржава Wi-Fi или Ethernet. Када чвор добије адресу, вратите се и повежите се с њим преко мреже.
 
-### Connecting over the Network
+### Повезивање преко мреже
 
-1. Make sure the node is on the same local network as your phone or desktop.
-2. On the **Connect** tab, select **Network** in the transport selector.
-3. Choose the node one of two ways:
-   - **Scan for network devices**: toggle this on to auto-discover nodes that advertise themselves on the local network (mDNS / `_meshtastic._tcp`). Discovered devices appear in the list; tap one to connect.
-   - **Add device manually…**: enter the node's IP address (or hostname) and port (default: `4403`), or a `ws://` or `wss://` URL to reach it over WebSocket (below).
-4. Previously used network addresses are remembered under **Recent Network Devices** for reconnection (touch & hold to remove one).
+1. Уверите се да је чвор на истој локалној мрежи као и ваш телефон или рачунар.
+2. На картици **Повежи** изаберите **Мрежа** у бирачу преноса.
+3. Изаберите чвор на један од два начина:
+   - **Тражи мрежне уређаје**: укључите ово да аутоматски откривате чворове који се оглашавају на локалној мрежи (mDNS / `_meshtastic._tcp`). Откривени уређаји се појављују на списку; додирните један да се повежете.
+   - **Додај уређај ручно…**: унесите IP адресу (или назив домаћина) и порт чвора (подразумевано: `4403`), или `ws://` или `wss://` адресу да га достигнете преко WebSocket-а (испод).
+4. Раније коришћене мрежне адресе памте се под **Недавни мрежни уређаји** за поновно повезивање (додирните и задржите да уклоните једну).
 
 ### WebSocket
 
-A node whose firmware serves the WebSocket phone API answers at `/api/v1/ws`. Released firmware does not serve it yet. Enter its address as a URL, such as `ws://192.168.1.50` or `wss://meshtastic.local:9443`. The path defaults to `/api/v1/ws`, and the port goes in the URL, so the port field is not used. Nodes use a self-signed certificate that the app doesn't trust, so on Android and desktop connect with `ws://`.
+Чвор чији фирмвер служи WebSocket телефонски API одговара на `/api/v1/ws`. Објављени фирмвер га још не служи. Унесите његову адресу као адресу, на пример `ws://192.168.1.50` или `wss://meshtastic.local:9443`. Путања се подразумевано поставља на `/api/v1/ws`, а порт иде у адресу, па поље за порт није у употреби. Чворови користе самопотписани сертификат којем апликација не верује, па на Android-у и рачунару се повезујте са `ws://`.
 
-If the node has nothing at `/api/v1/ws`, the app says its firmware doesn't support WebSocket connections yet and to update the firmware or connect over TCP. If it refuses the connection for another reason, or the address has a different path, the app says to check that the path is `/api/v1/ws` and that the node's firmware has the WebSocket API. The app refuses a WebSocket address on port `4403`, the node's TCP API, and one whose scheme doesn't fit the port: `ws://` on `443` or `9443`, the ports firmware serves TLS on. Addresses that differ only in the letter case of the scheme or host, or in a default port (`80` for `ws://`, `443` for `wss://`) are the same device.
+Ако чвор на `/api/v1/ws` нема ништа, апликација каже да његов фирмвер још не подржава WebSocket везе и да треба ажурирати фирмвер или се повезати преко TCP-а. Ако одбије везу из другог разлога, или адреса има другу путању, апликација каже да проверите да је путања `/api/v1/ws` и да фирмвер чвора има WebSocket API. Апликација одбија WebSocket адресу на порту `4403`, TCP API-ју чвора, као и адресу чија шема не одговара порту: `ws://` на `443` или `9443`, портовима на којима фирмвер служи TLS. Адресе које се разликују само по величини слова у шеми или домаћину, или по подразумеваном порту (`80` за `ws://`, `443` за `wss://`), су исти уређај.
 
-Network discovery uses mDNS, which only works when both your phone and the node are on the same subnet. If the phone is not on Wi-Fi at all, the app warns that a network scan may find nothing. On Android 17 and newer, the app needs the **Local network permission** to reach a node on your own Wi-Fi at all, not only to discover it, so typing the address by hand does not work around a denied permission. Grant it from the card on the Network pane, or from the **Permissions** section of **Settings**. A node on a public address, or one reached over a VPN, needs no permission.
+Откривање мреже користи mDNS, који ради само када су и ваш телефон и чвор на истој подмрежи. Ако телефон уопште није на Wi-Fi-ју, апликација упозорава да мрежно тражење можда неће ништа пронаћи. На Android 17 и новијем апликација треба **дозволу за локалну мрежу** да би уопште достигла чвор на вашем Wi-Fi-ју, а не само да би га открила, па ручно куцање адресе не заобилази одбијену дозволу. Одобрите је из картице на окну Мрежа или из одељка **Дозволе** у **Подешавањима**. Чвор на јавној адреси, или до којег се долази преко VPN-а, не треба дозволу.
 
-### When to Use TCP
+### Када користити TCP
 
-- Node is on the same local network
-- Testing with a simulated node
-- Environments where Bluetooth has interference issues
+- Чвор је на истој локалној мрежи
+- Тестирање са симулираним чвором
+- Окружења у којима Bluetooth има проблема са сметњама
 
-### Wi-Fi Provisioning for mPWRD-OS
+### Wi-Fi подешавање за mPWRD-OS
 
-**Settings → Wi-Fi Provisioning for mPWRD-OS** is a separate, narrower tool. It sends Wi-Fi credentials over Bluetooth to **mPWRD-OS** devices only, using their own protocol. It does not configure Wi-Fi on an ordinary MT_SW node. It is available on Android, desktop and web.
+**Подешавања → Wi-Fi подешавање за mPWRD-OS** је посебна, ужа алатка. Преко Bluetooth-а шаље Wi-Fi податке само **mPWRD-OS** уређајима, по њиховом сопственом протоколу. Не подешава Wi-Fi на обичном чвору мреже. Доступна је на Android-у, рачунару и вебу.
 
-1. Open the screen and wait while the app searches over Bluetooth, then tap your device in the list. Each row shows the device's name and signal strength, and its Bluetooth address where the platform reports one (Android, and desktop on Linux). On macOS, iOS and in the browser the platform hides the address, so choose by name. Tap **Scan again** if the device is not listed. In a browser, **Choose device** opens the browser's own list.
-2. A link that names a device by address shows that address and **Connect** and **Cancel** buttons first. Compare the address with the one on the device, then tap **Connect**. Where the platform does not report addresses, the link can't be used: the screen says so and you choose the device yourself.
-3. Tap **Scan for networks**, then pick a network from **Available networks**, or turn on **Hidden network** and type the name into **Network name (SSID)**.
-4. Enter the **Password** and tap **Apply**.
-When the device joins the network, the screen shows **Device Connected** with its **IP Address** (**IP unavailable** when it didn't report one), and a **Complete Device Setup** card with the default sign-in and an **Open SSH Client** button. Sign in over SSH to change the default username and password.
+1. Отворите екран и сачекајте док апликација тражи преко Bluetooth-а, па додирните свој уређај на списку. Сваки ред показује назив уређаја и јачину сигнала, и његову Bluetooth адресу тамо где је платформа приказује (Android, и рачунар на Linux-у). На macOS-у, iOS-у и у прегледачу платформа скрива адресу, па бирате по имену. Додирните **Тражи поново** ако уређај није на списку. У прегледачу, **Изабери уређај** отвара сопствени списак прегледача.
+2. Веза која именује уређај адресом прво приказује ту адресу и дугмад **Повежи** и **Откажи**. Упоредите адресу са оном на уређају, па додирните **Повежи**. Тамо где платформа не приказује адресе, веза се не може користити: екран то каже и уређај бирате сами.
+3. Додирните **Тражи мреже**, па изаберите мрежу из **Доступне мреже**, или укључите **Скривена мрежа** и укуцајте назив у **Назив мреже (SSID)**.
+4. Унесите **Лозинку** и додирните **Примени**.
+Када се уређај придружи мрежи, екран приказује **Уређај је повезан** са његовом **IP адресом** (**IP није доступан** када је није пријавио), и картицу **Довршите подешавање уређаја** са подразумеваном пријавом и дугметом **Отвори SSH клијент**. Пријавите се преко SSH-а да промените подразумевано корисничко име и лозинку.
 
-If the scan reports **No networks found** or fails outright, move the phone closer to the device and scan again. If **Failed to apply Wi-Fi configuration** comes back, check the password and try again.
+Ако тражење јави **Нису пронађене мреже** или потпуно не успе, приђите уређају ближе и тражите поново. Ако се појави **Примена Wi-Fi подешавања није успела**, проверите лозинку и покушајте поново.
 
-## After Your First Connection
+## После прве везе
 
-Being connected is not the same as being able to transmit.
+Бити повезан није исто што и моћи да се преноси.
 
-A node leaves the factory with no LoRa region set, and it does not transmit until you set one. The first time you connect such a node, the app opens a guided setup, and the **Connect** tab shows a **Set your region** card that reopens it. The setup opens on an introduction (**Next**, or **Not now** to leave) and takes you through four choices before a summary:
+Чвор из фабрике нема постављен LoRa регион и не преноси док га не подесите. Први пут када повежете такав чвор, апликација отвара водич за подешавање, а картица **Повежи** приказује картицу **Постави свој регион** која га поново отвара. Подешавање се отвара уводом (**Даље**, или **Не сада** да изађете) и води вас кроз четири избора пре сажетка:
 
-1. **Region.** Search the list for the region you are in. The app suggests the one that matches your language and region settings; confirm it or pick another. **Next** stays unavailable until a region is chosen.
-2. **Preset.** The modem preset sets the range and speed of the mesh, and everyone on a mesh uses the same one. **Save** writes the region and the preset together. On firmware older than 2.8 the node restarts after saving, and the setup continues once it reconnects.
-3. **Name.** Enter the names other people see in their node lists and on their maps. On firmware that offers it, the page also has a **Status Message**. **Save** writes the names, and **Skip** moves on without saving. Licensed operators skip this page.
-4. **Nearby meshes.** On a node with the [Mesh Beacon](discovery#mesh-beacon) module, turn on **Listen for beacons** to keep invitations from nearby meshes, then tap **Join** or **Add channel** on one you have heard.
+1. **Регион.** Претражите списак за регион у којем сте. Апликација предлаже онај који одговара вашим подешавањима језика и региона; потврдите или изаберите други. **Даље** остаје недоступно док се не изабере регион.
+2. **Пресет.** Пресет модема одређује домет и брзину мреже, а сви на мрежи користе исти. **Сачувај** уписује регион и пресет заједно. На фирмверу старијем од 2.8 чвор се поново покреће након чувања, а подешавање се наставља када се поново повеже.
+3. **Назив.** Унесите називе које други виде на списку чворова и на својим мапама. На фирмверу који то нуди, страница има и **Статусна порука**. **Сачувај** уписује називе, а **Прескочи** прелази даље без чувања. Лиценцирани оператери прескачу ову страницу.
+4. **Чворови у близини.** На чвору са модулом [Mesh Beacon](discovery#mesh-beacon) укључите **Слушај сигнале** да бисте задржали позивнице мрежа у близини, па додирните **Придружи се** или **Додај канал** на некој коју сте чули.
 
-The setup writes only to the node you are connected to, and only while that connection holds. If you close the setup, the app doesn't open it for that node again on its own. Once the region is set, the card reads **Edit radio settings**. The **Settings** screen has a row for your own node that reads **Set up radio** until the region is set and **Edit radio settings** after.
+Подешавање пише само на чвор са којим сте повезани и само док та веза траје. Ако затворите подешавање, апликација га за тај чвор сама поново не отвара. Када се регион постави, картица се више не приказује. Екран **Подешавања** има ред за ваш чвор који гласи **Подеси уређај** док регион није постављен, а **Измени подешавања уређаја** после тога.
 
-Once the region is set, the tab also warns you if the node is receive-only: a **Transmit is disabled** card, reading "This device can receive but will not send anything over LoRa." Tap it to open the LoRa screen and turn **Transmit Enabled** back on. An unset region already stops the node transmitting, so the app names that first and holds the transmit card back until you have set a region.
+Када је регион постављен, картица такође упозорава ако је чвор само за пријем: картица **Преношење је искључено**, са текстом „Овај уређај може да прима, али ништа не шаље преко LoRa-е.“ Додирните је да отворите LoRa екран и поново укључите **Преношење је укључено**. Непостављен регион већ зауставља преношење чвора, па апликација прво то именује и задржава картицу за преношење док не поставите регион.
 
-These cards appear only for the node you are connected to when it is not in managed mode and its settings are writable.
+Ове картице се појављују само за чвор са којим сте повезани када није у управљаном режиму и када су његова подешавања могућа за упис.
 
-For more information, see [Settings — Radio & User](settings-radio-user#lora-config).
+За више информација погледајте [Подешавања — Уређај и корисник](settings-radio-user#lora-config).
 
-### Transparent mode
+### Транспарентни режим
 
-A node in transparent mode is the radio for another program, such as meshtasticd. It passes raw LoRa frames to that program and does nothing else, so messaging, positions, node updates and remote admin do not work from the app.
+Чвор у транспарентном режиму је уређај за други програм, на пример meshtasticd. Прослеђује сирове LoRa оквире том програму и ништа више не ради, па поруке, позиције, ажурирања чворова и удаљена администрација не функционишу из апликације.
 
-When you connect to a node that has transparent mode on, the app shows a notice with two choices:
+Када се повежете са чвором на којем је транспарентни режим укључен, апликација приказује обавештење са два избора:
 
-- **Turn off** clears transparent mode and leaves every other LoRa setting as it was. This stops any host that is using the node as its radio. The app reports success once the node confirms the setting is off. If the node still reports it on, or does not answer, the notice says so and offers **Retry**.
-- **Leave on** closes the notice. A **Transparent mode is on** card stays on the **Connections** tab for the rest of the connection; tap it to open the notice again. The notice also returns the next time you connect to the node.
+- **Искључи** брише транспарентни режим и оставља сва остала LoRa подешавања каква су била. Ово зауставља сваки домаћин који користи чвор као свој уређај. Апликација јавља успех када чвор потврди да је подешавање искључено. Ако чвор и даље јавља да је укључено, или не одговара, обавештење то каже и нуди **Покушај поново**.
+- **Остави укључено** затвара обавештење. Картица **Транспарентни режим је укључен** остаје на картици **Везе** до краја те везе; додирните је да поново отворите обавештење. Обавештење се такође враћа при следећем повезивању са чвором.
 
-While transparent mode is on, the message composer is replaced by a line saying that sending is off, and a resend or a reaction is refused with the same reason. A reply typed into a message notification is refused too, and a notification says why.
+Док је транспарентни режим укључен, писање поруке замењује ред који каже да је слање искључено, а поновно слање или реакција се одбијају из истог разлога. Одговор укуцан у обавештењу о поруци такође се одбија, а обавештење каже зашто.
 
-You can also change the setting on **Settings → LoRa**, on the **Advanced** card, for the node you are connected to. Turning it off there is confirmed the same way: the notice reads the setting back and reports the result. Turning it on is confirmed too: the save finishes once the node reports transparent mode on. Firmware that does not support transparent mode ignores the setting, and the save then says so.
+Подешавање можете променити и у **Подешавања → LoRa**, на картици **Напредно**, за чвор са којим сте повезани. Искључивање тамо се потврђује на исти начин: обавештење чита подешавање назад и јавља резултат. Укључивање се такође потврђује: чување се завршава тек када чвор јави да је транспарентни режим укључен. Фирмвер који транспарентни режим не подржава занемарује подешавање, а чување то тада каже.
 
-## Live Update
+## Адаптивна обавештења
 
-On Android 16 and newer, the **Connect** tab has a **Live Update** row while you are connected. It puts one thing you choose in the status bar and in the MT_SW notification in the notification shade; nothing changes inside the app:
+На Android 16 и новијем, **Подешавања** имају ред **Адаптивна обавештења** одмах изнад информативног одељка (уз управљање обавештењима апликације). Он у траку статуса и обавештење услуге ставља једну ствар коју бирате:
 
-- **Mesh status:** the connection, how many nodes are online, your unread messages and your node's battery. The status bar shows the nodes online, such as `5/12`.
-- **Track a node:** one node's battery, signal, when it was last heard, its hops and its distance from your node. The status bar shows its battery, or how long ago it was heard when it reports no battery. Pick the node from a list with favorites first, then the most recently heard, or search it by name.
+- **Стање мреже:** све о вашем чвору — веза, колико чворова је на мрежи, непрочитане поруке, батерија, време рада, оптерећење канала и трајање преноса, саобраћај (послато, примљено, лоше, дупликати, прослеђено), ниво шума и оптерећење хардвера: процесор (CPU), RAM, flash, PSRAM и јачина Wi-Fi сигнала (шта год чвор јави). Трака статуса приказује чворове на мрежи, као `5/12`.
+- **Прати чвор:** батерија, сигнал, улога, оптерећење канала и трајање преноса, саобраћај и оптерећење процесора и меморије изабраног чвора (шта је тај чвор последњи послао), када је последњи пут чуо, његови скокови и даљина од вашег чвора. Трака статуса приказује његову батерију, или колико је прошло од последњег пријема када не јави батерију. Изаберите чвор са списка, где су прво омиљени, па најскорије чути, или га потражите по називу.
 
-Tap the row to start one or switch to the other. Only one runs at a time, and it is off until you start it. On a node's details, **Track in Live Update** starts tracking that node directly.
+Додирните ред да покренете један, пређете на други или га зауставите. Истовремено ради само један, и искључен је док га не покренете. На детаљима чвора, **Прати у адаптивним обавештењима** одмах почиње праћење тог чвора.
 
-While one runs, the row says what it shows and has a **Stop** button, and the notification itself has a **Stop Live Update** action. Either ends it and leaves the radio connected; the notification goes back to its usual connection state and mesh statistics.
+Док један ради, ред каже шта приказује и има дугме **Заустави**, а сама обавештење услуге има радњу **Заустави адаптивна обавештења**. Било која од њих га завршава и оставља уређај повезан; обавештење се враћа на уобичајено стање везе и статистику мреже.
 
-A dropped link keeps it running and shows the connection state until the node is back. Disconnecting, switching nodes, or deleting or ignoring the tracked node stops it. If the row says Live Updates are turned off for MT_SW, Android shows it as an ordinary notification until you allow them in system settings.
+Прекинута веза га оставља да ради и приказује стање везе док се чвор не врати. Прекид везе, промена чвора, или брисање или игнорисање праћеног чвора га зауставља. Ако ред каже да су адаптивна обавештења искључена за апликацију, Android га приказује као обично обавештење док их не дозволите у системским подешавањима.
 
-## Reconnection Behavior
+## Понашање при поновном повезивању
 
-The app reconnects to the last selected node on startup. You can switch transports from the **Connect** tab at any time.
+Апликација се при покретању поново повезује са последњим изабраним чвором. Пренос можете променити са картице **Повежи** у било ком тренутку.
 
-A node serves one WebSocket connection at a time. When another app takes it ("Another app took this radio's WebSocket connection"), or the node closes it over a message that was too large, the app does not reconnect on its own, even when the network comes back. Connect again from the **Connect** tab to take it back.
+Чвор служи једну WebSocket везу у једном тренутку. Када је друга апликација преузме („Друга апликација је преузела WebSocket везу овог уређаја“), или је чвор затвори због поруке која је била превелика, апликација се сама не повезује поново, чак ни када се мрежа врати. Поново се повежите са картице **Повежи** да је вратите.
 
-To disconnect, tap the disconnect button on the **Connect** tab:
+Да прекинете везу, додирните дугме за прекид на картици **Повежи**:
 
-![Disconnect from the node](../../assets/screenshots/connections_disconnect.png)
+![Прекид везе са чвором](../../assets/screenshots/connections_disconnect.png)
 
-## Quick Settings Tile
+## Плочица у брзим подешавањима
 
-On Android you can add a **MT_SW** tile to Quick Settings: pull down the notification shade, tap the edit (pencil) button, and drag the tile into place.
+На Android-у можете додати плочицу **MT_SW_APP** у брза подешавања: повуците надоле засенчење обавештења, додирните дугме за измену (оловку) и превуците плочицу на место.
 
-- **Connected** - the tile is on and shows your node's short name. Tap it to disconnect, the same as the disconnect button on the **Connect** tab.
-- **Connecting** - the tile is on and reads "Connecting". Tap it to cancel.
-- **Disconnected** or **Device sleeping** - the tile is off. Tap it to reconnect to the node you last selected.
-- **No device selected** - tap the tile to open the **Connect** tab and pick a node.
+- **Повезано** — плочица је укључена и приказује кратак назив вашег чвора. Додирните је да прекинете везу, исто као дугме за прекид на картици **Повежи**.
+- **Повезивање** — плочица је укључена и гласи „Повезивање“. Додирните је да откажете.
+- **Веза прекинута** или **Уређај спава** — плочица је искључена. Додирните је да се повежете са последњим изабраним чвором.
+- **Нема изабраног уређаја** — додирните плочицу да отворите картицу **Повежи** и изаберете чвор.
 
-Disconnecting forgets the selected node, so after a disconnect the tile opens the **Connect** tab. If Android does not let the app reconnect in the background, the tile opens the app instead and the connection starts from there. On a locked phone the tile asks you to unlock first.
+Прекид везе заборавља изабрани чвор, па после прекида плочица отвара картицу **Повежи**. Ако Android не дозвољава апликацији да се повеже у позадини, плочица уместо тога отвара апликацију и повезивање почиње одатле. На закључаном телефону плочица прво тражи да га откључате.
 
-## Desktop Connections
+## Везе на рачунару
 
-On Desktop (Linux/macOS/Windows), the app supports:
+На рачунару (Linux/macOS/Windows) апликација подржава:
+- **Bluetooth (BLE)** — преко библиотеке Kable; ради на macOS-у, Linux-у и Windows-у
+- **USB serial** — главни жичани начин повезивања
+- **TCP/IP** — за чворове повезане на мрежу, или [WebSocket](#websocket) са `ws://` адресом
 
-- **Bluetooth (BLE)** — via the Kable library; works on macOS, Linux, and Windows
-- **USB Serial** — primary wired connection method
-- **TCP/IP** — for network-connected nodes, or [WebSocket](#websocket) with a `ws://` URL
+Погледајте [Апликација за рачунар](desktop) за детаље за платформу и пречице на тастатури.
 
-See [Desktop App](desktop) for platform-specific details and keyboard shortcuts.
+## Везе у вебу
 
-## Web Connections
+Веб апликација доспева до уређаја преко сопствених Bluetooth и serial API-ја прегледача, и преко [WebSocket](#websocket) на мрежи, па оно што нуди зависи од прегледача:
 
-The web app reaches a radio through the browser's own Bluetooth and serial APIs, and over [WebSocket](#websocket) on the network, so what it offers depends on the browser:
+| Пренос | Ради у |
+|---|---|
+| Bluetooth | Chrome, Edge и Opera на Windows-у, macOS-у, ChromeOS-у и Android-у. Chrome на Linux-у захтева `chrome://flags/#enable-experimental-web-platform-features`. |
+| USB serial | Chrome, Edge и Opera на рачунару. |
+| Мрежа | Сваки прегледач, до чвора који служи WebSocket телефонски API. Прегледач не може да отвори TCP везу на порту `4403`. |
 
-| Transport  | Works in                                                                                                                                                                           |
-| ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Блутут     | Chrome, Edge and Opera on Windows, macOS, ChromeOS and Android. Chrome on Linux needs `chrome://flags/#enable-experimental-web-platform-features`. |
-| USB serial | Chrome, Edge and Opera on a computer.                                                                                                                              |
-| Мрежа      | Every browser, to a node that serves the WebSocket phone API. A browser cannot open the TCP connection on port `4403`.                             |
+Бирач приказује само начине преноса које овај прегледач има, а картица каже шта недостаје и који прегледачи то имају. Firefox и Safari немају ни Bluetooth ни serial, па нуде само **Мрежа**.
 
-The selector shows only the transports this browser has, and a card names what is missing and which browsers have it. Firefox and Safari have neither Bluetooth nor serial, so they offer only **Network**.
+- **Bluetooth:** **Тражи Bluetooth уређаје** отвара бирач уређаја прегледача. Избор чвора у њему је и избор, а апликација се одмах повезује. Чвор који захтева упаривање тражи од система PIN, онај са екрана чвора или његов фиксни PIN.
+- **USB serial:** прегледач приказује само портове које сте дозволили овом сајту, па се повезани чвор не појављује сам од себе. **Додај serial уређај…** отвара бирач портова прегледача, филтриран на USB serial чипове и плоче које чворови мреже користе, и повезује се са портом који изаберете. **Прикажи све serial портове…** га отвара без филтера. Позната плоча се приказује по имену, као RAK4631, а остали портови по свом чипу или USB ИД-у.
+- **Мрежа:** **Додај уређај ручно…** прихвата `ws://` или `wss://` адресу, или само домаћина. Голи домаћин на порту `443` или `9443`, портовима на којима фирмвер служи TLS, повезује се са `wss://`, а на порту `80` са `ws://`; на било ком другом порту користи `wss://` када је сама страница отворена преко `https://`, а иначе `ws://`. На meshtasticd користите порт `9443`: његов обични `HTTPPort` слуша само на самом чвору осим ако није постављен `HTTPBindAll`. IPv6 адреса иде у угаоне заграде, као `[fd00::1]`. У прегледачу нема мрежног тражења. Адреса `wss://` захтева да се прво прихвати сертификат чвора: отворите у картици `https://` и адресу и порт чвора, као `https://192.168.1.50:9443`, и прихватите упозорење. Chrome при првом приступу чвору са странице отворене преко `https://` пита да ли да дозволи приступ локалној мрежи; неки прегледачи блокирају `ws://` адресу са такве странице, па тамо користите `wss://`. Прегледач страници не јавља зашто WebSocket није успео, па порука апликације наводи шта да проверите за адресу коју је покушала.
 
-- **Bluetooth:** **Scan for Bluetooth devices** opens the browser's device chooser. Picking a node there is the selection, and the app connects at once. A node that needs pairing makes the system ask for its PIN, the one on the node's screen or its fixed PIN.
-- **USB serial:** the browser lists only the ports you have allowed this site to use, so a plugged-in node does not appear on its own. **Add serial device…** opens the browser's port chooser, filtered to the USB serial chips and boards MT_SW nodes use, and connects to the port you pick. **Show all serial ports…** opens it unfiltered. A known board shows by name, such as RAK4631, and other ports by their chip or USB ID.
-- **Network:** **Add device manually…** takes a `ws://` or `wss://` URL, or a bare host. A bare host on port `443` or `9443`, the ports firmware serves TLS on, connects with `wss://`, and on port `80` with `ws://`; on any other port it uses `wss://` when the page itself was opened over `https://` and `ws://` otherwise. On meshtasticd use port `9443`: its plain `HTTPPort` listens only on the node itself unless `HTTPBindAll` is set. An IPv6 address goes in brackets, such as `[fd00::1]`. There is no network scan in a browser. A `wss://` address needs the node's certificate accepted first: open `https://` and the node's address and port in a tab, such as `https://192.168.1.50:9443`, and accept the warning. Chrome asks to allow local network access the first time a page opened over `https://` reaches a node; some browsers block a `ws://` address from such a page, so use `wss://` there. A browser does not tell the page why a WebSocket failed, so the app's message lists what to check for the address it tried.
+## Повезане теме
 
-## Related Topics
-
-- [Getting Started](onboarding) — first-launch setup and permissions
-- [Settings — Radio & User](settings-radio-user) — Bluetooth, region, and network configuration
-- [Messages & Channels](messages-and-channels) — send your first message once the node is connected
-- [Nodes](nodes) — see who else is on your mesh
-- [Desktop App](desktop) — desktop-specific connection details
-- [Supported devices](https://meshtastic.org/docs/hardware/devices) — full list of compatible nodes on meshtastic.org
+- [Први кораци](onboarding) — подешавање и дозволе при првом покретању
+- [Подешавања — Уређај и корисник](settings-radio-user) — Bluetooth, регион и подешавање мреже
+- [Поруке и канали](messages-and-channels) — пошаљите прву поруку чим је чвор повезан
+- [Чворови](nodes) — погледајте ко је још на вашој мрежи
+- [Апликација за рачунар](desktop) — детаљи о повезивању на рачунару
+- [Подржани уређаји](https://meshtastic.org/docs/hardware/devices) — пун списак компатибилних чворова на meshtastic.org

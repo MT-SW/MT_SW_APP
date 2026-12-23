@@ -1,6 +1,6 @@
 ---
-title: Map & Waypoints
-parent: User Guide
+title: Мапа и тачке пута
+parent: Упутство за корисника
 nav_order: 6
 last_updated: 2026-12-22
 description: View node positions on the map, create and share waypoints, manage map layers, Site Planner and signal surveys, and control position sharing and privacy.
@@ -16,264 +16,210 @@ aliases:
   - kml
 ---
 
-# Map & Waypoints
+# Мапа и тачке пута
 
-The Map screen shows the geographic positions of nodes on your mesh, along with shared waypoints.
+Екран Мапа приказује географске положаје чворова у вашој мрежи, заједно са подељеним тачкама пута.
 
-In the web app the map, node maps, tracks, the traceroute map and the discovery map work on MapLibre, and the [Site Planner](#site-planner) and [map layers](#map-layers) work there too. Imported files and coverage estimates last until you reload or close the browser tab, and `.kmz` files can't be imported. Offline terrain downloads are in the Android and desktop apps only, and offline maps and the AR mesh view on Android only.
+У веб апликацији мапа, мапе чворова, путање, мапа праћења руте и мапа откривања раде на MapLibre-у, а [Планер локације](#site-planner) и [слојеви мапе](#map-layers) раде и ту. Увезене датотеке и процене покривености трају док не освежите или не затворите картицу прегледача, а датотеке `.kmz` се не могу увести. Мапе ван мреже и преузимања терена су само у Android и апликацији за рачунар.
 
-## Map View
+## Приказ мапе
 
-The map displays:
+Мапа приказује:
+- **Положаје чворова** — обојене маркере за сваки чвор који јавља локацију
+- **Тачке пута** — подељене тачке од интереса
+- **Ваш положај** — ваша тренутна GPS локација
 
-- **Node positions** — colored markers for each node reporting location
-- **Waypoints** — shared points of interest
-- **Your position** — your current GPS location
+### Маркери чворова
 
-### Node Markers
+Сваки чвор који јавља положај приказује се као маркер **чипа чвора** са кратким називом чвора. Чип је обојен бојом идентитета самог чвора (стабилна боја изведена из његовог броја чвора) — исти чип који се користи на списку чворова, па чвор изгледа исто свуда. Боја маркера **не** показује да ли је чвор на вези или ван ње. Када се положај чвора ажурира уживо, његов маркер накратко пулсира. Додиром на чип отвара се детаљи тог чвора.
 
-Each node that reports a position is shown as a **node chip** marker displaying the node's short name. The chip is colored by the node's own identity color (a stable color derived from its node number) — the same chip used in the node list, so a node looks the same everywhere. Marker color does **not** encode online/offline status. When a node's position updates live, its marker briefly pulses. Tapping a chip opens that node's details.
+### Контроле мапе
 
-Nodes within 5 m of each other, which is common when they share a reduced position precision or sit at one site, are drawn as one chip with a count on its corner, showing a favorite or your own node when one is there. Tapping it lists every node at that spot, favorites first. Nearby markers are clustered as you zoom out. Tapping a cluster zooms in to fit its nodes, and a cluster whose nodes all share one spot lists them instead. With **Show Precision Circles** on, each spot's circle stays visible inside a cluster too.
+- **Увећање** — раширите или стиснете прстима, или користите дугмад +/-
+- **Померање** — превуците да истражујете
+- **Центрирање** — додирните дугме за локацију да пратите свој положај
+- **Додир чвора** — додирните маркер чвора да видите детаље
 
-### Map Controls
+Плутајућа трака са алаткама даје брз приступ компасу, бирачима типа мапе и слојева, филтерима чворова, Планеру локације и праћењу локације. Додирните компас да поново поравнате север нагоре, или додирните дугме за локацију да пратите свој текући положај. Док мапа прати вас, компас уместо тога укључује и искључује закључавање правца, па се мапа окреће са телефоном. На верзијама **Google Play** дугме за освежавање им се придружује док је приказан мрежни слој; на **FOSS** и **Рачунару** освежите мрежни слој из његовог реда у листу слојева.
 
-- **Zoom** — pinch or use +/- buttons
-- **Pan** — drag to explore
-- **Center** — tap the location button to follow your position
-- **Node tap** — tap a node marker to view details
+![Плутајућа трака мапе са компасом, филтером, освежавањем и контролама локације](../../assets/screenshots/map_controls_overlay.png)
 
-The floating toolbar provides quick access to the compass, the map type and layers pickers, node filters, Site Planner, and location tracking. Tap the compass to reorient north-up, or tap the location button to follow your current position. While the map follows you, the compass instead turns heading lock on and off, so the map rotates with the phone. On **Google Play** builds a refresh button joins them while a network layer is showing; on **FOSS** and **Desktop**, refresh a network layer from its own row in the layers sheet instead.
+### Филтрирање мапе
 
-![Map floating toolbar with compass, filter, refresh, and location controls](../../assets/screenshots/map_controls_overlay.png)
+Додирните дугме за филтер у плутајућој траци да отворите **Филтер мапе**. **Приказ** одређује шта се исцртава: **Само омиљени**, **Прикажи тачке пута**, **Прикажи кругове прецизности** и клизач који сакрива чворове о којима се није чуло скоро. **Улоге чворова** је чип за сваку улогу уређаја, плус **Све** да прикаже сваку улогу; изабран чип значи да се та улога приказује. **Чворови** додатно сужава скуп са **Сакриј чворове ван мреже**, **Прикажи само директне чворове**, **Само потписани**, **Само шифровани**, **Искључи MQTT**, **Прикажи игнорисане чворове** и **Укључи непознате** — иста правила као код [филтера](nodes) на списку чворова.
 
-### Filtering the Map
+Тачка на дугмету филтера значи да бар један филтер скрива чворове — проверите то пре закључка да је мрежа тиха. Искључивање **Прикажи тачке пута** сакрива све тачке пута, укључујући ваше. **Прикажи игнорисане чворове** их додаје на мапу, а не приказује само њих — за разлику од **Прикажи само игнорисане чворове** на списку чворова.
 
-Tap the filter button in the floating toolbar to open **Filter map**. **Display** controls what is drawn: **Only Favorites**, **Show Waypoints**, **Show Precision Circles**, and a slider that hides nodes not heard from recently. **Node roles** is a chip per device role, plus **All** to show every role; a selected chip means that role is shown. **Nodes** narrows the set further with **Hide offline nodes**, **Only show direct nodes**, **Signed only**, **Encrypted only**, **Exclude MQTT**, **Show ignored nodes**, and **Include unknown** — the same rules as the node list's [filter toggles](nodes).
+## Приказ AR мреже
 
-A dot on the filter button means at least one filter is hiding nodes — check it before concluding the mesh is quiet. Turning **Show Waypoints** off hides every waypoint, including your own. **Show ignored nodes** adds them to the map rather than showing only them — unlike the node list's **Only show ignored Nodes**.
+Приказ мреже црта чворове и тачке пута преко камере телефона, сваки у смеру и на висини на којој се налази, са његовом даљином и старошћу његовог положаја. Треба му задња камера и сензор оријентације, па се појављује само на Android телефонима који имају оба, и у Google Play и FOSS верзијама. Није доступан на рачунару. При отварању тражи приступ камери, а затим локацији.
 
-## AR mesh view
+Додирните дугме приказа мреже (**Отвори приказ мреже**) међу дугмадима мапе, поред планера, да видите целу мрежу. Приказ се прво отвара као **панорама терена**: хоризонт у свим правцима гледано са места где стоји ваш чвор (његов положај и висина), са чворовима постављеним према њему. Место мењате дугметом „Од“: ваш чвор (подразумевано), овај телефон, било који други чвор са положајем, или положај унесен ручно. Висина антене се подразумевано рачуна из надморске висине чвора („Од чвора“) и може се поставити ручно (2, 5, 10, 20, 30 m). Чворови се цртају као на мапи (обојена значка са кратким називом) са **зеленим** обрубом када стоје изнад гребена испред себе, а **црвеним** када их гребен крије. Превуците да окренете приказ, изаберите опсег терена (2, 5, 15, 25, 40, 80 или 100 km; учитава само терен) и, посебно, „Чворови до“ (25, 50, 100, 200, 500 или 1000 km; подразумевано 100 km; чворови ван опсега терена и даље се цртају и сакривају их само брда унутар учитаног терена), па додирните чвор да отворите његове детаље. „Опције“ постављају висину антена приказаних чворова, фактор радио-хоризонта (4/3, или 1 за чисто геометријски), видно поље (60°–360°), и приказ само чворова у видокругу и назива. У „Опцијама“ можете укључити и **Зграде** (подразумевано искључено): хоризонт се подиже зградама из OpenStreetMap-а. Преузимате их једном („Преузми зграде“, око вашег повезаног уређаја: свака зграда до 15 km, само високе — осам спратова или 20 m и више — на 25, 50 или 100 km), а читају се са уређаја, па отварање панораме остаје брзо; „Обриши сачуване зграде“ их уклања. То је само геометрија: чвор у видокругу може и даље бити ван домета радија, што одлучује профил везе у планеру. Терен долази из истог извора као планер (потребан је интернет), а метода из приказа Horizon из MeshRF-а (GPL-3.0). Иконица камере на врху прелази на приказ камере описан испод, а из камере се враћа на панораму. Праћење или трасирање руте отвара се право у приказу камере. Приказ је филтриран истим подешавањима **Филтер мапе** као и мапа. Мени задржавања на списку чворова, страница детаља чвора, његов лист компаса, његов дневник положаја и мапа трасирања руте такође отварају приказ. Отворен из чвора, приказује само тај чвор, плус праћење или руту из које сте дошли. Панорама се окреће са телефоном (дугме **Компас**; додир приказа искључује компас да можете сами да гледате около). Дугме **Помери** приказује исту мапу као главна (основна мапа, увећање, чворови као обојене значке) са крстом у средини: померите је и пустите, па се панорама поново исцрта са новог места, било где у подручју (**Назад на мој чвор** враћа подразумевано место). Прекидач **Само омиљени** у „Опцијама“ приказује само омиљене чворове. Чворови који не јављају тачан положај добијају **кругове тачности**: кружницу на земљи на мапи померања, овал величине сумње у панорами; искључите их у „Опцијама“. Опсег, висине антена, фактор радио-хоризонта и опсег чворова се памте. Приказ користи исте боје као остатак апликације. У „Опцијама“ је и **Терен ван мреже**: дугме **Сачувај терен** чува на уређају терен око места са којег гледате, за сваки опсег до оног изабраног у „Колико терена сачувати“ (2, 5, 15, 25, 40, 80 или 100 km; подразумевано 100 km) (заузима од десетак до неколико десетина MB, а величина се приказује). Сачувани терен ради без интернета, а панорама и планер везе га обоје користе; **Обриши сачувани терен** га уклања. Изглед терена (углађени гребени, магла у долинама, текстура стена, шуме, топла светлост ниског сунца) зависи од подешавања **Квалитет панораме** у „Још опција“: _Аутоматски_ (подразумевано: почиње од најбољег и сам смањује када слика штуца), _Најбољи_, _Врло добар_ или _Добар_ (лаган). Ручни избор искључује аутоматски режим. Гребени имају стаклени прелаз са светлим обрубом; текстура стена и шуме (зрно и тамна шума на падинама) укључује се посебно подешавањем **Текстура стена и шуме** (подразумевано искључено).
 
-The mesh view draws nodes and waypoints over the phone's camera, each in the direction and at the height where it stands, with its distance and the age of its position. It needs a back camera and an orientation sensor, so it appears only on Android phones that have both, on Google Play and FOSS builds alike. It isn't available on Desktop. On opening, it asks for camera access and then location.
+- **Додирните** чвор да отворите његову страницу детаља, или тачку пута да отворите њене податке.
+- **Задржите додир** на чвору или тачки пута да га пронађете. Приказ каже колико да окренете и нагнете, телефон откуцава док се приближавате, а пулсира једном када сте на циљу.
+- Чвор чија несигурност положаја обухвата ваше место нема смислен правац, па се уместо тога приказује на радару при дну. Усмерите телефон надоле да увећате радар.
+- Ограде геоограде тачака пута су оцртане, а приказ каже када сте унутар њих.
+- [Сесије мерења сигнала](#signal-survey) приказане на мапи исцртавају се на земљи око вас, у истим бојама, до отприлике 300 m. Док мерење снима, приказ то показује бројачем очитавања, па можете ићи трасом и гледати како се покривеност попуњава.
 
-Tap the mesh view button (**Open mesh view**) in the map's top bar to see the whole mesh, filtered by the same **Filter map** settings as the map. The node list's touch & hold menu, a node's detail page, its compass sheet, its position log, and a traceroute map open the view too. Opened from a node, it shows only that node, plus the track or route you came from.
+Када положај вашег телефона нема надморску висину, циљеви су у нивоу са вама и приказ каже да је висина приближна. Без приступа камери, или док је телефон прегрејан, приказ се наставља као компас.
 
-- **Tap** a node to open its detail page, or a waypoint to open its info.
-- **Touch & hold** a node or waypoint to find it. The view says how far to turn and tilt, the phone ticks as you turn closer, and it pulses once you are on target.
-- A node whose position uncertainty covers your own spot has no meaningful direction, so it goes on the radar at the bottom instead. Point the phone down to enlarge the radar.
-- Waypoint geofences are outlined, and the view says when you are inside one.
-- [Signal survey](#signal-survey) sessions shown on the map are painted on the ground around you, in the same colors, out to about 300 m. While a survey records, the view says so with its reading count, so you can walk a route and watch coverage fill in.
+## Тачке пута
 
-When your phone's position has no altitude, targets sit level with you and the view says elevation is approximate. Without camera access, or while the phone is too hot, the view carries on as a compass.
+Тачке пута су подељене тачке од интереса, видљиве свима у вашој мрежи.
 
-## 3D map on Android XR
+### Прављење тачке пута
 
-On an Android XR headset, the Google Play build adds a **Full Space** button. Full Space is the headset mode in which the app shares the room with 3D content. There the app stays as its own panel and gains a row of controls:
+Ваш чвор мора бити повезан — мапа занемарује задржавање додиром док није, јер чување тачке пута значи њено слање у мрежу.
 
-- **Home Space** leaves Full Space, and **3D map** opens or closes the terrain table.
-- **Map panel** docks the 2D map beside the app. **Open in panel**, at the top of a conversation or a node's details, docks that screen too, up to three at once. In Home Space it opens a separate window instead.
-- **MT_SW Hardware Showcase** puts your mesh's nodes on a wall rack and device models on a table, at real size.
-- **Passthrough** steps between the headset's own setting, a dimmed room and a hidden room, on headsets that let apps change it.
+1. Задржите додир на мапи на жељеном месту.
+2. Унесите назив и необавезан опис.
+3. Изаберите икону/емотикон за тачку пута.
+4. Додирните **Пошаљи** да је поделите са мрежом.
 
-Turn a palm up to see a card with your node's name, connection, battery level and unread messages. Chirpy stands beside the app and reacts to messages, alerts and lost connections, and a new message plays a sound.
+Тачке пута се увек шаљу целој мрежи на главном каналу. За разлику од поруке, тачка пута не може бити адресирана на један канал нити послата као директна порука.
 
-Full Space asks for head tracking, and for hand tracking for the palm card. The showcase, setting the table on a desk and scanning QR codes ask for access to the room's surfaces. Everything else works if you refuse. FOSS builds run on a headset as the flat app only.
+### Својства тачке пута
 
-**3D map** stands a terrain table beside the app, built from the positions your nodes have shared and centered on your connected node when it has a position. **Show in 3D** in a node's details opens the table centered on that node. The table shows:
+| Својство | Опис |
+|----------|-------------|
+| Назив | Кратка ознака (највише 29 знакова) |
+| Опис | Необавезан дужи опис |
+| Икона | Емотикон визуелног маркера на мапи |
+| Закључано | Ако је закључано, само творац може да мења или брише |
+| Истек | Необавезан датум и време аутоматског уклањања |
+| Ограда | Необавезна зона упозорења при уласку/изласку — видите [Ограде тачака пута](#waypoint-geofences) |
 
-- the terrain in relief, with any of the 2D map's raster base maps draped over it, satellite first, or in elevation colors when you pick **Elevation**
-- elevation contours when you turn on **Contours**, in meters or feet by your [units setting](units-and-locale)
-- buildings, where a downloaded offline region reaches zoom 13 or closer
-- nodes as chips like the 2D map's, with routers and other infrastructure nodes standing as towers
-- comets that fly along the links from each node your node hears, colored by signal quality, and along both directions of the last traceroute that had a route
+### Истек тачке пута
 
-The table's control panel holds the base map and **Elevation** chips, **Contours**, **Buildings** and a **Zoom** slider, plus the credits for what is on the table. **Buildings** appears only when a downloaded region has them. The terrain downloads as the table builds, so it needs a network connection; if that fails the app says the terrain could not be loaded. With no positioned nodes there is no area to show. Where no terrain data exists, the ground is drawn flat.
+Тачка пута остаје док се не избрише, осим ако не укључите **Истиче** у уреднику тачке пута. Прекидач истек поставља за осам сати унапред; промените га помоћу бирача **Датум** и **Време**. Када тај час прође, тачка пута се уклања, што одговара привременим ознакама као што су места окупљања, опасности или састанци.
 
-## Waypoints
+Истекле тачке пута се аутоматски сакривају са мапе да не би преоптерећивале приказ. Одбројавање истека заснива се на апсолутном времену које сте изабрали, а не на трајању од тренутка када је тачка пута направљена или примљена.
 
-Waypoints are shared points of interest, visible to everyone on your mesh.
+### Ограде тачака пута
 
-### Creating a Waypoint
+Свака тачка пута може такође да одреди **геоограду** — зону упозорења — па се вама или другима јавља када чвор уђе у њу или изађе из ње:
 
-Your node must be connected — the map ignores a touch & hold while it is not, because saving a waypoint means broadcasting it.
+1. Поставите **полупречник геоограде** из чипова са унапред подешеним вредностима (или **Искључено** да је искључите), или додирните **Постави област на мапи** да уместо тога нацртате правоугаону област по вољи.
+2. Када је зона постављена, укључите **Обавести при уласку** и/или **Обавести при изласку**.
+3. По жељи укључите **Само омиљени** да ограничите упозорења на своје омиљене чворове.
 
-1. Touch & hold the map at the desired location.
-2. Enter a name and optional description.
-3. Choose an icon/emoji for the waypoint.
-4. Tap **Send** to share with the mesh.
+Пошто се тачке пута (и њихове ограде) шаљу целој мрежи, подразумевано се упозорава само **творац**. Ако неко други подели са вама тачку пута са оградом, њен приказ детаља нуди опцију **Обавести ме о преласцима** да и ви примате упозорења о уласку/изласку за њу.
 
-Waypoints always broadcast to the whole mesh on the primary channel. Unlike a message, a waypoint cannot be addressed to one channel or sent as a direct message.
+### Управљање тачкама пута
 
-### Waypoint Properties
+- Додирните тачку пута да видите њен назив, опис и полупречник геоограде. На верзијама **Google Play** први додир отвара балон са подацима о маркеру — додирните балон да отворите саму тачку пута
+- **Закључане тачке пута** на мрежи може да мења само чвор који их је закључао
+- Откључане тачке пута може да мења сваки члан мреже док сте повезани са чвором — чување поново шаље тачку пута
+- Потврда брисања уклања вашу властиту копију. Да је уклоните и са мапе свих осталих, изаберите **Обриши за све** у прозору за брисање; тај квадратић се појављује само за тачку пута коју смете да мењате (откључану, или коју сте ви закључали) и само док сте повезани
 
-| Property   | Опис                                                                           |
-| ---------- | ------------------------------------------------------------------------------ |
-| Име        | Short identifier (max 29 characters)                        |
-| Опис       | Optional longer description                                                    |
-| Иконица    | Visual marker emoji on the map                                                 |
-| Закључан   | If locked, only the creator can edit or delete                                 |
-| Expiration | Optional auto-remove date and time                                             |
-| Geofence   | Optional enter/exit alert area — see [Waypoint Geofences](#waypoint-geofences) |
+## Слојеви мапе
 
-### Waypoint Expiration
+Додирните иконицу слојева на мапи да отворите **Управљање слојевима мапе**. Ту увозите своје преклопе у формату `.kml`, `.kmz` или GeoJSON, укључујући KMZ земаљске преклопе (слике са географским референцама, као што су извезене топографске или аерофото плочице), које се наносе у њиховим наведеним границама. Додајте један бирањем датотеке са **Додај слој**, отварањем датотеке помоћу MT_SW-а, или дељењем у апликацију из друге апликације. Датотека отворена или дељена на овај начин се одбија ако је већа од 50 MB (10 MB за GeoJSON). **Додај мрежни слој** уместо тога узима назив и адресу `https://` која показује на KML или GeoJSON датотеку (`http://` ради и на рачунару, али на Android-у само за `localhost`); тај слој тада има сопствено дугме за освежавање у листу. Лист се помера као једна страница, па је списак слојева доступан и испод дугачког списка преузетих области. На верзијама **Google Play** дугме за освежавање на траци поново преузима сваки видљиви мрежни слој одједном.
 
-A waypoint stays until it is deleted unless you turn on **Expires** in the waypoint editor. The switch starts the expiry eight hours out; change it with the **Date** and **Time** pickers. Once that time passes, the waypoint is removed, which suits temporary markers such as rally points, hazards, or meeting locations.
+Величина слоја је ограничена ради заштите меморије: GeoJSON слој преко 10 MB и KML или KMZ преко 50 MB се одбијају при увозу и не исцртавају се, а датотека `.json` која није GeoJSON се одбија. На верзијама **Google Play**, слој са више детаља него што мапа има простора да исцрта не исцртава се, а порука именује слој.
 
-Expired waypoints are automatically hidden from the map so they don't clutter the display. The expiration countdown is based on the absolute time you picked, not a duration from when the waypoint was created or received.
+Увезени слојеви су на списку са прекидачем за приказ/скривање сваког и опцијом за уклањање. Сваки слој — увезени или уграђени преклоп — има сопствени клизач провидности док је укључен, па се преклоп може утишати а не само искључити. Ово ради на верзији Google Play, FOSS верзији и на **Рачунару**, који дели исто спремиште слојева и бирач датотека.
 
-### Waypoint Geofences
+### Планер локације
 
-Any waypoint can also define a **geofence** — an alert area — so you or others get notified when a node enters or leaves it:
+**Планер локације** процењује RF покривеност предајника и исцртава је на мапи као обојени преклоп. Отворите га дугметом Планер локације на траци мапе, или са странице детаља чвора помоћу **Процени покривеност** (приказано само за чворове са познатим положајем). Образац има четири одељка:
 
-1. Set a **geofence radius** from the preset chips (or **Off** to disable), or tap **Set area on map** to draw a custom rectangular area instead.
-2. Once a region is set, toggle **Notify on enter** and/or **Notify on exit**.
-3. Optionally enable **Favorites only** to limit alerts to your favorited nodes.
+- **Место / предајник**: назив, географска ширина и дужина, **Снага предајника (W)**, **Учестаност (MHz)**, **Висина антене (m)** и **Појачање антене (dBi)**. Чипови као што су **Користи тренутни положај чвора** и **Користи центар мапе** попуњавају координате.
+- **Пријемник**: **Осетљивост пријемника (dBm)** и **Висина пријемника (m)**.
+- **Опције симулације**: **Највећи домет (km)**, од 1 до 150.
+- **Приказ**: **Палета боја**.
 
-Since waypoints (and their geofences) are broadcast to the whole mesh, only the **creator** is alerted by default. If someone else shares a geofenced waypoint with you, its detail view offers a **Notify me of crossings** opt-in so you can also receive enter/exit alerts for it.
+Додирните **Процени покривеност** да га покренете. Апликација сама израчунава процену, користећи модел простирања ITU-R P.1812 преко терена Mapterhorn, подједнако у верзијама Google Play, FOSS, рачунару и веб апликацији. Терен се преузима први пут када се област процењује, па тај корак треба мрежну везу; ако не успе, образац се враћа са напоменом да проверите везу. Готова процена се додаје под **Управљање слојевима мапе** као слој процене покривености, а мапа се помера на њу.
 
-### Managing Waypoints
+### Мерење сигнала
 
-- Tap a waypoint to see its name, description, and geofence radius. On **Google Play** builds the first tap opens the marker's info bubble — tap the bubble to open the waypoint itself
-- **Locked waypoints** can only be changed on the mesh by the node that locked them
-- Unlocked waypoints can be edited by any mesh member while connected to a node — saving re-broadcasts the waypoint
-- Confirming a delete removes your own copy. To remove it from everyone else's map too, select **Delete for everyone** in the delete dialog; that box appears only for a waypoint you may change (unlocked, or locked by you) and only while you are connected
+Планер локације предвиђа покривеност; **мерење сигнала** је мери. Укључите **Снимај** при дну листа слојева, па ходајте или возите са својим уређајем. Сваки пакет који уређај чује преко LoRa-е бележи се са јачином сигнала (RSSI и SNR) и локацијом вашег телефона у том тренутку. Мерење само слуша: ништа не шаље у мрежу.
 
-## Map Layers
+![Контроле мерења сигнала које снимају сесију, са легендом боја, прекидачем топлотне мапе и две наведене сесије](../../assets/screenshots/map_signal_survey.png)
 
-Tap the layers icon on the map to open **Manage Map Layers**. It imports your own overlays in `.kml`, `.kmz`, or GeoJSON format, including KMZ ground overlays (georeferenced images, such as exported topo or aerial tiles), which drape at their stated bounds. Add one by picking a file with **Add Layer**, opening a file with MT_SW, or sharing it into the app from another app. A file opened or shared this way is refused if it is over 50 MB (10 MB for GeoJSON). **Add Network Layer** instead takes a name and an `https://` URL pointing at a KML or GeoJSON file (`http://` also works on Desktop, but on Android only for `localhost`); that layer then carries its own refresh button in the sheet. The sheet scrolls as one page, so the layer list stays reachable under a long list of downloaded regions. On **Google Play** builds the toolbar's refresh button re-fetches every visible network layer at once.
+Сваки пут када укључите **Снимај** почиње нова сесија, а искључивање је завршава. Сесија се исцртава на мапи док се снима: обојени квадрати дуж ваше руте, од којих сваки представља најјасније очитавање унутар њега. Квадрати су око 50 m широки на нивоу улице и расту када се одмичете, па мерење остаје видљиво на нивоу града.
 
-A layer's size is capped to protect memory: a GeoJSON layer over 10 MB and a KML or KMZ over 50 MB are refused at import and not drawn, and a `.json` file that isn't GeoJSON is refused. On **Google Play** builds, a layer with more detail than the map has room to draw is left undrawn, and a message names the layer.
+- **Боје** оцењују најбољи SNR квадрата у односу на пресет модема на којем је сесија снимљена, истом оценом коју користи мерач сигнала: зелено је добро, жуто задовољавајуће, наранџасто лоше, а црвено сувише слабо да би се на њега ослањало. Видите [Како ради мерач сигнала](signal-meter).
+- **Додирните квадрат** за његов SNR и RSSI, колико очитавања садржи, колико чворова је тамо чуто и када је стигло последње. Линије воде од квадрата до сваког чвора чутог тамо директно, у боји сигнала тог чвора, па видите који чвор покрива коју улицу. Линија се завршава тамо где чвор јавља свој положај, с прецизношћу коју дели; чвор који не дели положај добија без линије.
+- **Прикажи као топлотну мапу** мења квадрате за глатки сјај у истим бојама. Свака боја светли тамо где је рута прошла кроз квадрате те оцене, па место на којем сте дуже стајали не светли јаче од оног крај којег сте само прошли. Квадрати се не могу додирнути док је приказана топлотна мапа.
+- **У [приказу AR мреже](#ar-mesh-view)** видљиве сесије се исцртавају на земљи око вас.
+- **Сесије** су наведене испод прекидача, најновије прве. Око приказује или сакрива сесију на мапи, дугме за преузимање извози очитавања као CSV у датотеку коју изаберете, а канта је брише.
 
-Imported layers are listed with a toggle to show/hide each one and an option to remove it. Each layer — imported or built-in overlay — carries its own opacity slider while it is switched on, so an overlay can be faded back rather than only switched off. This works on the Google Play build, the FOSS build, and **Desktop**, which shares the same layer store and file picker.
+Снимање је искључено док га не укључите, и остаје укључено док га не искључите или се апликација не угаси, па и даље користи локацију док апликација ради у позадини. Очитавања се чувају по уређају. Остају на вашем уређају док их не извезете, а укључена су у резервну копију базе података. Очитавање се смешта тамо где је уређај: по сопственом GPS-у уређаја док је његов последњи фиксни положај старији од 15 секунди, иначе по фиксном положају вашег телефона ако је млађи од 15 секунди и тачан до 50 m, или ако не јавља тачност уопште. Уређај са фиксним положајем, или GPS који јавља да стоји мирно, смешта се на тај положај. За уређај повезан преко мреже користи се положај телефона само док уређај сам не јавља положај, јер уређај може бити негде другде. Без обоје ништа се не бележи; ред испод **Снимај** каже шта недостаје, уз дугме за давање приступа или отварање подешавања локације. Снимање је такође паузирано док ниједан уређај није повезан и првих 15 секунди после повезивања. Мерење сигнала ради на Android-у, iPhone/iPad-у и рачунару. Рачунар нема сопствену локацију, па користи само GPS положај повезаног уређаја; док уређај не јави положај, ред испод **Снимај** каже да га чека.
 
-### Site Planner
+## Дељење положаја
 
-**Site Planner** estimates RF coverage for a transmitter and draws it on the map as a color-coded overlay. Open it from the Site Planner button in the map toolbar, or from a node's detail page with **Estimate coverage** (shown only for nodes with a known position). The form has four sections:
+### Укључивање дељења положаја
 
-- **Site / Transmitter**: name, latitude and longitude, **TX power (W)**, **Frequency (MHz)**, **Antenna height (m)**, and **Antenna gain (dBi)**. Chips such as **Use current node location** and **Use map center** fill in the coordinates.
-- **Receiver**: **Receiver sensitivity (dBm)** and **Receiver height (m)**.
-- **Simulation Options**: **Max range (km)**, from 1 to 150.
-- **Display**: **Color palette**.
+Ваш чвор дели свој GPS положај на основу:
+- **Интервал слања** — дели положај на фиксном тајмеру
+- **Паметни положај** — дели тек када се померите довољно далеко; **Најмањи интервал** одређује најкраћи размак између слања, а **Најмања удаљеност** колико морате да се померите
+- **Фиксни положај** — објављује географску ширину, дужину и надморску висину које унесете ручно, уместо GPS очитавања
+- **GPS режим** — **Укључено**, **Искључено** или **Није присутно** на овом хардверу; нуди се само док је **Фиксни положај** искључен
 
-Tap **Estimate coverage** to run it. The app computes the estimate itself, using the ITU-R P.1812 propagation model over Mapterhorn terrain, on Google Play, FOSS, Desktop, and the web app alike. The terrain downloads the first time an area is estimated, so that step needs a network connection; if it fails, the form comes back with a note to check your connection. The finished estimate is added under **Manage Map Layers** as a coverage estimate layer, and the map moves to it.
+Подешавање понашања положаја је у **Подешавања → Подешавање уређаја → Положај**, а његово чување поново покреће чвор. Без везе екран се отвара само за читање, уз упит да се повежете пре било какве промене. За пун списак поља видите [Подешавања — Уређај и корисник](settings-radio-user).
 
-### Signal Survey
+### Питања приватности
 
-Site Planner predicts coverage; **Signal survey** measures it. Turn on **Record** at the bottom of the layers sheet, then walk or drive with your radio. Each packet the radio hears over LoRa is logged with its signal strength (RSSI and SNR) and your phone's location at that moment. The survey only listens: it sends nothing onto the mesh.
+> 🔒 **Приватност:** Подаци о положају шаљу се свим чворовима на вашем каналу. Ако не желите да се ваша локација дели, подесите **GPS режим** на **Искључено**, или користите **Фиксни положај** негде другде. Да и даље делите положај без тачног одређивања, уредите канал у **Подешавања → Канали**, искључите **Прецизна локација** и поставите клизач испод ње — канал тада објављује приближну област, приказану као ± удаљеност, уместо тачне тачке. Канал који није безбедно шифрован (кључ од једног бајта, подразумевани кључ, или без кључа на главном каналу или на секундарном чија је основа један од ових) не може да носи прецизан положај: прекидач је онемогућен са „Није доступно на каналу који није безбедно шифрован“, а клизач стаје на 15 бита.
 
-![Signal survey controls recording a session, with the color legend, the heatmap switch, and two sessions listed](../../assets/screenshots/map_signal_survey.png)
+## Изворе мапе
 
-Each time you turn **Record** on starts a new session, and turning it off ends it. The session draws on the map as it records: colored squares along your route, each standing for the clearest reading taken inside it. Squares are about 50 m across at street level and grow as you zoom out, so a survey stays visible at city scale.
+Свака изградња нуди бирач основне мапе са траке мапе. Верзије **Google Play** се отварају на Google-овим сопственим типовима мапа; **FOSS** и **Рачунар** се отварају на MapLibre-овим векторским стиловима. Ниже у бирачу основне мапе, сва три нуде исте растерске основне мапе:
 
-- **Colors** rate the square's best SNR against the modem preset the session was recorded on, the same rating the signal meter uses: green is good, yellow fair, orange bad, and red too weak to rely on. See [How the Signal Meter Works](signal-meter).
-- **Tap a square** for its SNR and RSSI, how many readings it holds, how many nodes were heard there, and when the last one arrived. Lines run from the square to each node heard there directly, in the color of that node's signal, so you can see which node covers which street. A line ends where the node reports its position, at the precision it shares; a node that shares no position gets no line.
-- **Show as heatmap** swaps the squares for a smooth glow in the same colors. Each color glows where the route passed through squares of that rating, so a spot you stood at for a while glows no brighter than one you drove past. Squares cannot be tapped while the heatmap shows.
-- **In the [AR mesh view](#ar-mesh-view)** the visible sessions are painted on the ground around you.
-- **Sessions** are listed under the switch, newest first. The eye shows or hides a session on the map, the download button exports its readings as CSV to a file you choose, and the trash deletes it.
+| Основна мапа | Напомене |
+| --- | --- |
+| Normal / Satellite / Terrain / Hybrid | Само Google Play — Google-ови сопствени типови мапа |
+| Liberty | Подразумевано на FOSS-у и рачунару. Векторска уличная мапа |
+| Positron | Само FOSS и рачунар. Векторска мапа ниског контраста; чини ознаке чворова читљивим преко ње |
+| Dark | Само FOSS и рачунар. Векторска мапа погодна за тамне теме |
+| OpenStreetMap | Класичне растерске уличне плочице |
+| OpenTopoMap | Растерска топографска |
+| USGS Topo / USGS Imagery | Само покривеност САД |
+| Esri Topo / Esri Imagery | Топографске и сателитске слике |
 
-Recording is off until you turn it on, and stays on until you turn it off or the app shuts down, so it keeps using location while the app runs in the background. Readings are kept per radio. They stay on your device unless you export them, and they are included in a database backup. A reading is placed where the radio is: by the radio's own GPS while its last fix is under 15 seconds old, otherwise by your phone's fix if that is under 15 seconds old and accurate to 50 m, or reports no accuracy at all. A radio with a fixed position, or a GPS reporting it is standing still, is placed at that position. For a radio connected over the network the phone's location is used only while the radio reports no position of its own, since the radio may be somewhere else. With neither, nothing is logged; the line under **Record** says what is missing, with a button to grant access or open location settings. Recording is also paused while no radio is connected and for the first 15 seconds after connecting. Signal survey is on Android only.
+Преклопи се могу укључити изнад било које основне мапе, из листа слојева:
 
-## Position Sharing
+- **Радар временских прилика** — NOAA NEXRAD рефлективност (покривеност САД)
+- **Сенчење рељефа** — рељеф терена из онлајн извора плочица, само на **FOSS** и **Рачунару**; Google
+  Play сенчење рељефа црта из преузетог терена ван мреже. Корисно за разумевање зашто веза
+  не успева, јер је LoRa домет ограничен тереном
 
-### Enabling Position Sharing
+### Додавање сопственог извора плочица
 
-Your node shares its GPS position based on:
-
-- **Broadcast Interval** — share the position on a fixed timer
-- **Smart Position** — share only once you have moved far enough; **Minimum Interval** sets the shortest gap between broadcasts and **Minimum Distance** how far you must move
-- **Fixed Position** — publish a latitude, longitude, and altitude you enter by hand instead of the GPS reading
-- **GPS Mode** — **Enabled**, **Disabled**, or **Not Present** on this hardware; offered only while **Fixed Position** is off
-
-Configure position behavior in **Settings → Device configuration → Position**, and saving it reboots the node. Without a connection the screen opens read-only, with a prompt to connect before changing anything. For the full field list, see [Settings — Radio & User](settings-radio-user).
-
-### Privacy Considerations
-
-> 🔒 **Privacy:** Position data is broadcast to all nodes on your channel. If you don't want your location shared, set **GPS Mode** to **Disabled**, or use a **Fixed Position** somewhere else. To keep sharing a position without pinpointing yourself, edit the channel in **Settings → Channels**, turn **Precise location** off, and set the slider beneath it — the channel then publishes an approximate area, shown as ± a distance, instead of an exact point. A channel that is not securely encrypted (a one-byte key, the default key, or no key on the primary channel or on a secondary whose primary is one of these) cannot carry precise location: the switch is disabled with "Not available on a channel that is not securely encrypted", and the slider stops at 15 bits.
-
-## Map Sources
-
-Every build offers a base map picker from the map toolbar. **Google Play** builds open on Google's own
-map types; **FOSS** and **Desktop** builds open on MapLibre's vector styles. Further down the base map
-picker, all three offer the same raster base maps:
-
-| Base map                              | Белешке                                                                                            |
-| ------------------------------------- | -------------------------------------------------------------------------------------------------- |
-| Normal / Satellite / Terrain / Hybrid | Google Play only — Google's own map types                                                          |
-| Liberty                               | Default on FOSS and Desktop. Vector street map                                     |
-| Positron                              | FOSS and Desktop only. Low-contrast vector map; keeps node markers legible over it |
-| Тамна                                 | FOSS and Desktop only. Vector map suited to dark themes                            |
-| OpenStreetMap                         | Classic raster street tiles                                                                        |
-| OpenTopoMap                           | Raster topographic                                                                                 |
-| USGS Topo / USGS Imagery              | US coverage only                                                                                   |
-| Esri Topo / Esri Imagery              | Topographic and satellite imagery                                                                  |
-
-Overlays can be toggled on top of any base map, from the layers sheet:
-
-- **Weather radar** — NOAA NEXRAD reflectivity (US coverage)
-- **Hillshade** — terrain relief from an online tile source, on **FOSS** and **Desktop** only; Google
-  Play draws hillshade from downloaded offline terrain instead. Useful for understanding why a link
-  fails, since LoRa range is limited by terrain
-
-### Adding your own tile source
-
-Any XYZ tile endpoint can be added as a base map, on every flavor and on desktop. Open **Manage Custom
-Tile Sources** at the foot of the base map picker and paste a URL template using `{z}`, `{x}` and `{y}`
-— plus `{s}` if the provider uses rotating subdomains. A national mapping service, for example:
+Било која XYZ крајња тачка плочица може се додати као основна мапа, на свакој верзији и на рачунару. Отворите **Управљање прилагођеним изворима плочица** на дну бирача основне мапе и налепите шаблон адресе са `{z}`, `{x}` и `{y}` — плус `{s}` ако давалац користи померајуће поддомене. На пример, национална картографска служба:
 
 ```text
 https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.pixelkarte-farbe/default/current/3857/{z}/{x}/{y}.jpeg
 ```
 
-On **Android** the template must use `https://`; plain `http://` works only for `localhost`.
+На **Android**-у шаблон мора користити `https://`; обично `http://` ради само за `localhost`.
 
-Tiles are cached on disk, so panning does not re-download what you were just looking at.
+Плочице се чувају на диску, па померање не преузима поново оно што сте тек гледали.
 
-On **Android**, the same screen also imports a local `.mbtiles` archive for fully offline use.
+На **Android**-у, исти екран такође увози локалну архиву `.mbtiles` за потпуно рад ван мреже.
 
-On **FOSS** builds, select a vector base map first — Liberty, Positron, or Dark — since a download is defined
-against a vector style and **Start Download** stays disabled over a raster one. Frame the area you want on
-screen, then tap **Start Download** in the layers sheet's **Cache Manager** section: that creates a paused pack
-covering the current zoom plus two levels deeper. Press play on the pack's row to download it. While the offline
-database opens, the section shows a progress bar. If it cannot be opened, the section reads **Offline maps are
-unavailable on this device** and **Start Download** stays disabled. If the area cannot be saved, the section
-reads **Couldn't save this area for offline use**.
+На **FOSS** верзијама прво изаберите векторску основну мапу — Liberty, Positron или Dark — јер је преузимање дефинисано према векторском стилу и **Покрени преузимање** остаје онемогућено над растерским. Упоредите област коју желите на екрану, па додирните **Покрени преузимање** у одељку **Менаџер кеша** листа слојева: тиме се прави паузирани пакет који покрива текуће увећање плус два нивоа дубље. Притисните пуштање у реду пакета да га преузмете. Док се база ван мреже отвара, одељак приказује траку напретка. Ако се не може отворити, одељак гласи **Мапе ван мреже нису доступне на овом уређају** и **Покрени преузимање** остаје онемогућено. Ако се област не може сачувати, одељак гласи **Не могу да сачувам ову област за рад ван мреже**.
 
-On **Google Play**, the layers sheet's **Offline Manager** section downloads its own offline regions instead
-— water, roads and administrative boundaries extracted from the public Protomaps basemap dataset, drawn
-directly as map shapes rather than raster tiles. Frame the area you want, tap **Start Download**, and once
-it finishes turn on **Show on map** to draw it. The switch is off by default, so a download never covers up the
-live map unasked. With no network it also names the places and bodies of water in view. **Desktop** has no offline base map downloads, though the offline terrain described next
-does work there.
+На **Google Play**-у одељак **Менаџер ван мреже** у листу слојева сам преузима своје области ван мреже — воду, путеве и административне границе извучене из јавног скупа података основне мапе Protomaps, исцртане директно као облици на мапи, а не као растерске плочице. Упоредите област коју желите, додирните **Покрени преузимање**, а када се заврши укључите **Прикажи на мапи** да је нацртате. Прекидач је подразумевано искључен, па преузимање никад не прекрива живу мапу без вашег захтева. Без мреже такође наводи места и водена тела у виду. **Рачунар** нема преузимања основне мапе ван мреже, иако терен ван мреже описан у наставку тамо ради.
 
-### Offline terrain
+### Терен ван мреже
 
-Hillshade and elevation contours can be downloaded for offline use as well, so a downloaded area still
-shows why a link fails when there is no network. The terrain data comes from Mapterhorn and is credited on
-the map. On **Google Play**, each downloaded region in the **Offline Manager** list has a **Download Terrain**
-button. Terrain attaches to that region and shares its storage limit, and an area too large for terrain asks
-you to zoom in or pick a smaller region. Once the terrain is downloaded, the button gives way to **Hillshade**
-and **Contours** switches, both off until you turn them on. Hillshade draws at full strength to one zoom level past
-the deepest terrain downloaded for that spot, fades to half strength at two levels past and is gone at three; contours keep drawing.
-On **Google Play**, turning on **Hillshade** also offers **Shade Valleys**, off by default, which darkens valleys and
-gorges by how little sky they see, whichever way they face the light. On **FOSS** and **Desktop** builds, the layers sheet
-has an **Offline Terrain** section of its own: frame the area, tap **Start Download**, and the hillshade and
-contours draw automatically from then on, whenever the downloaded area is in view.
+Сенчење рељефа и висинске изохипсе могу се такође преузети за рад ван мреже, па преузета област и даље показује зашто веза не успева када нема мреже. Подаци о терену долазе од Mapterhorn-а и наведени су на мапи. На **Google Play**-у свака преузета област на списку **Менаџер ван мреже** има дугме **Преузми терен**. Терен се везује за ту област и дели њено ограничење простора, а област превелика за терен тражи да увећате или изаберете мању. Када је терен преузет, дугме уступа место прекидачима **Сенчење рељефа** и **Изохипсе**, оба искључена док их не укључите. Сенчење рељефа се црта пуном јачином до једног нивоа увећања дубље од најдубљег преузетог терена за то место, избледи на половину јачине на два нивоа дубље и нестане на три; изохипсе се и даље цртају.
+На **Google Play**-у, укључивање **Сенчење рељефа** такође нуди **Затамни долине**, искључено подразумевано, које затамњује долине и клисуре према томе колико неба виде, без обзира на то којим правцем су окренуте према светлу. На **FOSS** и **Рачунару** верзијама, лист слојева има сопствени одељак **Терен ван мреже**: упоредите област, додирните **Покрени преузимање**, а сенчење рељефа и изохипсе се од тада аутоматски црта кад год је преузета област на екрану.
 
-On **Google Play**, the **Offline Manager** section also has **Download Terrain Automatically**, on by default. Once you have opened the 3D map or the terrain table on a phone, it keeps terrain for your mesh's area, listed as **3D map area**, and grows it while the app is open. It downloads over mobile data too, so turn it off on a metered plan.
+### Рад ван мреже
 
-### Going offline
+Пилула са натписом **Ван мреже — приказујем сачуване податке мапе** појављује се преко мапе кад год уређај нема мрежну везу. На верзијама **Google Play**, ако сте увезли локалну архиву `.mbtiles`, мапа се пребацује на њу аутоматски чим мрежа нестане — без прекидача који треба да запамтите — и враћа се кад се поново повежете, све док у међувремену нисте сами изабрали другу основну мапу. На **FOSS** верзијама преузета област ван мреже остаје да се исцртава сама; пилула је ту само информативна. **Рачунар** преузима терен ван мреже, али не и пакете основне мапе, па је и пилула тамо само информативна.
 
-A pill reading **Offline — showing cached map data** appears over the map whenever the device has no network connection. On **Google Play**
-builds, if you've imported a local `.mbtiles` archive, the map switches to it automatically the moment the
-network drops — no toggle to remember — and switches back once you're reconnected, as long as you haven't
-picked a different base map yourself in between. On **FOSS** builds, a downloaded offline area keeps rendering on
-its own; the pill is purely informational there. **Desktop** downloads offline terrain but no base-map
-packs, so the pill is informational there too.
+## Повезане теме
 
-## Related Topics
+- [Чворови](nodes) — преглед и филтрирање списка чворова
+- [Метрике чворова](node-metrics) — квалитет сигнала и историја положаја за појединачне чворове
+- [Откривање мрежа у близини](discovery) — трасирање руте и подаци о суседима за разумевање топологије мреже
+- [Јединице и локална подешавања](units-and-locale) — формати приказа даљине и координата
 
-- [Nodes](nodes) — view and filter your node list
-- [Node Metrics](node-metrics) — signal quality and position history for individual nodes
-- [Local Mesh Discovery](discovery) — traceroute and neighbor info for understanding mesh topology
-- [Units & Locale](units-and-locale) — distance and coordinate display formats
+## Слој простирања
+
+Подешавања слојева мапе имају одељак **Простирање (прогноза времена)**: обојени слој показује где временска прогноза продужава домет вашег радио опсега. Има избор врсте, клизач провидности, клизач сата (прогноза за 24 сата) и аутоматско освежавање. Опис: [Функције MT_SW](mt-sw-features). Подаци: Open-Meteo.com (CC BY 4.0). Прогноза се преузима за **области**: можете додати више њих (до 8), мање, веће, више или мање детаљне (**Додај област за овај приказ**, са избором детаљности: обична, детаљна, врло детаљна). Области се могу преклапати; где се преклапају, она са финијом мрежом се црта изнад. Свака област може добити назив (поље за назив при додавању; области без назива су „Област 1, 2…“), а са више њих њихове ивице се цртају на мапи. Свака област се уклања посебно својим дугметом канте, а **Ажурирај све области** преузима све одједном, сваку у њеним границама. Области се чувају на уређају; аутоматско освежавање их све ажурира заједно чим је најстарија прогноза стара неколико сати.

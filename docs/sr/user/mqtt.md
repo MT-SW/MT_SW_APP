@@ -1,6 +1,6 @@
 ---
 title: MQTT
-parent: User Guide
+parent: Упутство за корисника
 nav_order: 11
 last_updated: 2026-12-22
 description: Bridge your mesh to the internet — MQTT broker setup, encryption layers, and map reporting.
@@ -12,181 +12,174 @@ aliases:
 
 # MQTT
 
-MQTT bridges your mesh network to the internet, enabling long-range communication beyond radio range.
+MQTT повезује вашу мрежу са интернетом, омогућавајући комуникацију на већим растојањима од радио домета.
 
-## Overview
+## Преглед
 
-The MQTT module connects your node to an MQTT broker, allowing:
+MQTT модул повезује ваш чвор са MQTT брокером, што омогућава:
+- Да поруке стижу до чворова на различитим физичким мрежама преко интернета
+- Повезивање са системима кућне аутоматизације и праћења
+- Слање положаја чворова на јавну мапу мреже
+- Прилагођене токове података за бележење и упозорења
 
-- Messages to reach nodes on different physical meshes via the internet
-- Integration with home automation and monitoring systems
-- Publishing node positions to the public MT_SW map
-- Custom data pipelines for logging and alerting
-
-## How It Works
+## Како ради
 
 ```text
 [Your Node] → Radio → [Gateway Node with Wi-Fi] → MQTT Broker → [Remote Gateway] → Radio → [Remote Node]
 ```
 
-A gateway node with internet access (Wi-Fi or Ethernet) publishes mesh messages to an MQTT topic. Remote gateways subscribed to the same topic inject those messages into their local mesh.
+Пролазни чвор са приступом интернету (Wi-Fi или Ethernet) објављује поруке мреже на MQTT тему. Удаљени пролази претплаћени на исту тему убацују те поруке у своју локалну мрежу.
 
-## Configuration
+## Подешавање
 
-### Enabling MQTT
+### Укључивање MQTT-а
 
-1. Navigate to **Settings → Module configuration → MQTT**.
-2. Turn on **MQTT Enabled**.
-3. Configure the broker connection:
+1. Идите на **Подешавања → Конфигурација модула → MQTT**.
+2. Укључите **MQTT укључен**.
+3. Подесите везу са брокером:
 
-| Setting                 | Опис                                                                                                                                                        | Подразумевано                                                                                          |
-| ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
-| **Address**             | MQTT broker hostname. Empty means the public broker                                                                                         | mqtt.meshtastic.org                                                    |
-| **Username**            | Broker authentication                                                                                                                                       | meshdev                                                                                                |
-| **Password**            | Broker authentication                                                                                                                                       | large4cats                                                                                             |
-| **Encryption Enabled**  | Publish packets still encrypted with the channel key                                                                                                        | Омогућено                                                                                              |
-| **JSON Output Enabled** | Shown only for a node on firmware older than 2.8, or while the setting is still on. See [Message Formats](#message-formats) | Онемогућено                                                                                            |
-| **TLS Enabled**         | Secure connection to broker                                                                                                                                 | Онемогућено                                                                                            |
-| **Root Topic**          | Base topic for messages. Letters in any script are accepted. An empty field uses the firmware default                       | `msh`, which the node rewrites to `msh/<REGION>` when you set a region while it uses the public broker |
-| **MQTT Client Proxy**   | Relay MQTT through the connected app                                                                                                                        | Онемогућено                                                                                            |
-| **Map Reporting**       | Report position to public map                                                                                                                               | Онемогућено                                                                                            |
+| Подешавање | Опис | Подразумевано |
+|---------|-------------|---------|
+| **Адреса** | Име хоста MQTT брокера. Празно значи јавни брокер | mqtt.meshtastic.org |
+| **Корисничко име** | Пријава на брокер | meshdev |
+| **Лозинка** | Пријава на брокер | large4cats |
+| **Шифровање укључено** | Објављени пакети и даље су шифровани кључем канала | Укључено |
+| **JSON излаз укључен** | Приказује се само за чвор са фирмвером старијим од 2.8, или док је подешавање још укључено. Видите [Формати порука](#message-formats) | Искључено |
+| **TLS укључен** | Безбедна веза са брокером | Искључено |
+| **Основна тема** | Основна тема порука. Прихватају се слова било ког писма. Празно поље користи подразумевану вредност фирмвера | `msh`, коју чвор пребацује у `msh/<REGION>` кад поставите регион док користи јавни брокер |
+| **MQTT проки клијента** | Прослеђује MQTT кроз повезану апликацију | Искључено |
+| **Извештавање на мапу** | Шаље положај на јавну мапу | Искључено |
 
-A root the node would reject turns the field red and blocks **Save**: spaces or control characters, `+` or `#`, a trailing slash, two slashes in a row, or a last segment of `2`. The field takes at most 31 bytes (æ, ø and å count as two) and ignores typing past that.
+Корен који би чвор одбио претвара поље у црвено и блокира **Сачувај**: размаке или контролне знакове, `+` или `#`, косу црту на крају, две косе црте једну за другом, или последњи сегмент `2`. Поље прихвата највише 31 бајт (æ, ø и å броје се као два) и занемарује куцање преко тога.
 
-### Connection Status and Test Connection
+### Статус везе и провера везе
 
-The top of the MQTT settings screen shows the status of the relay this app runs:
-**Connected**, **Connecting…**, **Reconnecting…**, **Disconnected**, or **Inactive**. It reads
-**Inactive** whenever the app is not relaying, which includes the normal case of a node
-reaching the broker over its own Wi-Fi or Ethernet. The node's own connection to the broker is
-not reported here.
+Врх екрана MQTT подешавања приказује статус посредника који ова апликација покреће:
+**Повезано**, **Повезивање…**, **Поновно повезивање…**, **Веза прекинута** или **Неактивно**. Пише
+**Неактивно** кад год апликација не прослеђује, што укључује уобичајен случај када чвор
+долази до брокера преко сопственог Wi-Fi-ја или Ethernet-а. Сопствена веза чвора са брокером
+овде се не приказује.
 
-When the broker accepts the connection but refuses a subscription, the status names the refused
-topics and the broker's reason: _Connected, but the broker refused every topic_ when nothing was
-granted, or _Connected, but the broker refused_ followed by the topics when only some were. A
-broker's access-control list is the usual cause.
+Када брокер прихвати везу, али одбије претплату, статус наводи одбијене
+теме и разлог брокера: *Повезано, али брокер је одбио све теме* када ништа није одобрено, или
+*Повезано, али брокер је одбио* па теме када су само неке. Најчешћи узрок је
+листа контроле приступа брокера.
 
-**Test connection** probes the broker before you commit the settings to the node, and
-distinguishes the failure modes: the hostname not resolving, the TCP connection being refused,
-TLS failing, the attempt timing out, or the broker rejecting your credentials with a reason.
+**Провери везу** проверава брокер пре него што сачувате подешавања на чвор, и разликује начине на које може да не успе: име хоста се не преводи, TCP веза је одбијена,
+TLS не успева, покушај истиче због времена или брокер одбија ваше податке уз разлог.
 
-On desktop, a broker whose certificate comes from a private certificate authority works once that
-authority is trusted by the operating system. Restart the app after adding the authority.
+На рачунару, брокер чији сертификат долази од приватног сертификационог тела ради кад оперативни систем том телу верује. Поново покрените апликацију после додавања тела.
 
-In the web app, the browser reaches a broker only over WebSocket. With a bare broker address,
-the default `mqtt.meshtastic.org` included, **Test connection** and **Find topics near you** stop
-with "A browser reaches MQTT only over WebSocket. Set the broker address to its wss:// URL.", and
-so does the status once **MQTT Client Proxy** has the app relay; without it the status stays
-**Inactive**. This covers only what the app itself connects to; a node reaching the broker over
-its own Wi-Fi is unaffected.
+У веб апликацији прегледач се са брокером повезује само преко WebSocket-а. Са голом адресом брокера,
+укључујући подразумевани `mqtt.meshtastic.org`, **Провери везу** и **Нађи теме у близини** стају са
+поруком „Прегледач се са MQTT-ом повезује само преко WebSocket-а. Поставите адресу брокера на његов wss:// УРЛ.”, а
+тако и статус кад **MQTT проки клијента** има апликацију као посредника; без тога статус остаје
+**Неактивно**. Ово важи само за оно са чиме се сама апликација повезује; чвор који долази до брокера
+преко сопственог Wi-Fi-ја није погођен.
 
-### Find Topics Near You
+### Нађи теме у близини
 
-The region topic (`msh/US`) carries every gateway in the region. **Find topics near you**, under
-the root topic field, listens to the broker for one minute and lists the narrower roots in use
-around you, with the number of nodes heard on each.
+Регионална тема (`msh/US`) носи сваки пролаз у региону. **Нађи теме у близини**, испод поља основне
+теме, слуша брокер један минут и исписује ужи корен који се користи око вас, са бројем чворова
+чутих на сваком.
 
-- **Near you** lists the region, then the country when the broker shows it in use (`msh/EU_868/DE`),
-  then your state or province and city, named from the node's position or, failing that, the
-  location of the phone or computer you use. Place names come from that device's geocoder where it has
-  one (Android), which may look them up online; the location itself never reaches the broker. Community roots whose names don't say where they are (`msh/US/DMV`)
-  follow when they serve your area, from a directory the app refreshes from the Meshtastic API.
-- **Active topics** lists every other root heard. Roots under your state or city come first, then
-  roots in neighboring states, then the rest.
-- **Custom topic** takes any root the node accepts: up to 31 bytes (letters like æ, ø and å take
-  two), no trailing slash, no `+` or `#`. Suggestions keep your place's own letters, so
-  a root like `msh/EU_868/NO/Østlandet` is offered and saved as written.
+- **У близини** исписује регион, па државу ако је брокер показује у употреби (`msh/EU_868/DE`),
+  затим вашу област или покрајину и град, назване по положају чвора или, ако га нема, по положају
+  телефона или рачунара који користите. Називе места даје геокодер тог уређаја где га има (Android), који их може тражити на интернету; сам положај никад не стиже до брокера. Заједничке основне теме чији називи не говоре где су (`msh/US/DMV`)
+  следе кад покривају ваше подручје, из директоријума који апликација освежава са Meshtastic API-ја.
+- **Активне теме** исписује сваки други чуо корен. Први су корени у вашој области или граду, затим
+  корени у суседним државама, па остали.
+- **Прилагођена тема** прихвата било који корен који чвор прихвата: до 31 бајт (слова попут æ, ø и å
+  броје се као два), без косе црте на крају, без `+` или `#`. Предлози задржавају слова вашег места, па
+  се корен попут `msh/EU_868/NO/Østlandet` нуди и чува онако како је написан.
 
-The finder only subscribes and publishes nothing. Picking a topic fills in the root topic field,
-and nothing reaches the node until you save. It needs the LoRa region to be set. Without a
-location, or on desktop, it still lists the region and every root it hears.
+Тражилац само се претплаћује и ништа не објављује. Избор теме попуњава поље основне теме, а ништа не стиже до чвора док не сачувате. Потребно је да регион LoRa-е буде постављен. Без положаја, или на рачунару, и даље исписује регион и сваки корен који чује.
 
-### MQTT Proxy in This App
+### MQTT проки у овој апликацији
 
-If your node has no internet access of its own, it can use the app as its MQTT gateway. Turn on **MQTT Enabled** and **MQTT Client Proxy** in the module config. The app then relays MQTT traffic between the node and the broker over your phone's or computer's internet connection.
+Ако ваш чвор нема сопствени приступ интернету, може користити апликацију као свој MQTT пролаз. Укључите **MQTT укључен** и **MQTT проки клијента** у конфигурацији модула. Апликација тада прослеђује MQTT саобраћај између чвора и брокера преко интернет везе вашег телефона или рачунара.
 
-The **MQTT proxy in this app** toggle at the top of the MQTT settings screen shows whether this relay is running and lets you cut it off (or restart it) immediately, without editing and re-saving the node's MQTT configuration. A root topic containing `+` or `#` stops the relay with **MQTT stopped: the root topic contains + or #. Remove it in MQTT settings.** Remove the character, save the MQTT settings, and turn the relay back on once the node reconnects.
+Прекидач **MQTT проки у овој апликацији** на врху MQTT екрана показује да ли овај посредник ради и омогућава вам да га одмах искључите (или поново покренете), без уређивања и поновног чувања MQTT конфигурације чвора. Основна тема која садржи `+` или `#` зауставља посредника уз поруку **MQTT заустављен: основна тема садржи + или #. Уклоните је у MQTT подешавањима.** Уклоните знак, сачувајте MQTT подешавања и укључите посредника поново кад се чвор поново повеже.
 
-### Default MT_SW Broker
+### Подразумевани јавни брокер
 
-The community maintains a public broker at `mqtt.meshtastic.org`. This is intended for general use and testing.
+Заједница одржава јавни брокер на `mqtt.meshtastic.org`. Он је намењен општој употреби и испробавању.
 
-When this app relays MQTT for the node, connections to that broker always use TLS on port 8883 even if **TLS Enabled** is off. That upgrade is the app's own, and the switch says so. A node that reaches the broker over its own Wi-Fi or Ethernet forces nothing: it uses **TLS Enabled** as stored, so turn it on yourself or the node connects in the clear on port 1883. For any other broker the toggle decides in both cases. A port written in the address, as in `broker.example.com:8884`, is kept; without one, TLS uses port 8883 and plain connections use 1883.
+Кад ова апликација прослеђује MQTT за чвор, везе са тим брокером увек користе TLS на порту 8883, чак и ако је **TLS укључен** искључен. То подизање је сопствено за апликацију, а прекидач то и каже. Чвор који до брокера долази преко свог Wi-Fi-ја или Ethernet-а ништа не приморава: користи **TLS укључен** како је сачувано, па га сами укључите или се чвор повезује без заштите на порту 1883. За сваки други брокер прекидач одлучује у оба случаја. Порт написан у адреси, као у `broker.example.com:8884`, задржава се; без њега TLS користи порт 8883, а обичне везе 1883.
 
-> 🔒 **Privacy:** Messages on the public broker are readable by anyone subscribed. Always use channel encryption for private communications.
+> 🔒 **Приватност:** Поруке на јавном брокеру може да чита свако ко је претплаћен. Увек користите шифровање канала за приватну комуникацију.
 
-### Private Broker
+### Приватни брокер
 
-For better privacy and control, you can run your own MQTT broker:
-
-- Mosquitto (lightweight, open-source)
+За бољу приватност и контролу можете покренути сопствени MQTT брокер:
+- Mosquitto (лаган, отвореног кода)
 - HiveMQ
 - EMQX
 
-Configure your node to point to your private broker with appropriate credentials.
+Подесите свој чвор да упућује на приватни брокер са одговарајућим подацима за пријаву.
 
-## Map Reporting
+## Извештавање на мапу
 
-When **Map Reporting** is on, your node periodically publishes a map report to the broker. The report goes out unencrypted, whatever keys your channels use, and carries your node id, long and short name, approximate location, hardware model, role, firmware version, LoRa region, modem preset, and primary channel name.
+Када је **Извештавање на мапу** укључено, ваш чвор периодично објављује извештај за мапу на брокер. Извештај се шаље нешифрован, који год кључеви да се користе на вашим каналима, и садржи ID чвора, дуго и кратко име, приближан положај, модел хардвера, улогу, верзију фирмвера, LoRa регион, предсет модема и назив основног канала.
 
-Turning it on opens a consent card. Turn on **I agree.** and choose a **Map Publish Interval** of one hour or more — the screen will not save until you do. A slider, with no label of its own, sets the position precision from 12 to 15, and the app shows the resulting accuracy as a ± distance, so you can publish an approximate location rather than an exact one.
+Укључивање отвара картицу за пристанак. Укључите **Слажем се.** и изаберите **Интервал објављивања на мапу** од једног сата или више — екран неће сачувати док то не урадите. Клизач, без сопствене ознаке, поставља прецизност положаја од 12 до 15, а апликација приказује добијену тачност као растојање ±, па можете објавити приближан положај уместо тачног.
 
-Reports appear at [meshmap.net](https://meshmap.net) and similar community map services.
+Извештаји се појављују на [meshmap.net](https://meshmap.net) и сличним мапама заједнице.
 
-> 🔒 **Privacy:** A map report is readable by anyone subscribed to the broker. Leave **Map Reporting** off if you do not want your approximate location published.
+> 🔒 **Приватност:** Извештај за мапу може да чита свако ко је претплаћен на брокер. Оставите **Извештавање на мапу** искључено ако не желите да се ваш приближан положај објављује.
 
-## Uplink vs Downlink
+## Узлазна веза и силазна веза
 
-| Direction    | Опис                             |
-| ------------ | -------------------------------- |
-| **Uplink**   | Messages from mesh → MQTT broker |
-| **Downlink** | Messages from MQTT broker → mesh |
+| Смер | Опис |
+|-----------|-------------|
+| **Узлазна веза** | Поруке из мреже → MQTT брокер |
+| **Силазна веза** | Поруке из MQTT брокера → мрежа |
 
-Uplink and downlink are per-channel settings, not MQTT module settings. Open **Settings → Channels**, tap the channel, and use **MQTT Uplink Enabled** and **MQTT Downlink Enabled**. Every channel you want bridged out needs uplink on, and every channel you want MQTT traffic injected into needs downlink on.
+Узлазна и силазна веза су подешавања по каналу, а не подешавања MQTT модула. Отворите **Подешавања → Канали**, додирните канал и користите **MQTT узлазна веза укључена** и **MQTT силазна веза укључена**. Сваки канал који желите да прослеђујете ван мреже мора имати укључену узлазну везу, а сваки канал у који желите да убацујете MQTT саобраћај мора имати укључену силазну везу.
 
-## Message Formats
+## Формати порука
 
-Gateways publish packets as binary MT_SW protobufs on the `/2/e/` topic, which is what node-to-node mesh bridging uses.
+Пролази објављују пакете као бинарне protobuf поруке мреже на теми `/2/e/`, што користи премошћавање мреже између чворова.
 
-Firmware 2.7 and older can also publish human-readable JSON on the `/2/json/` topic for consumers outside the mesh, such as dashboards and home automation, when `json_enabled` is on. Firmware 2.8 removed JSON support and ignores the field. The app shows **JSON Output Enabled** only for a node on older firmware, or while the setting is still on, and while it is on the app's own MQTT proxy also subscribes to the `/2/json/` topic and decodes those payloads.
+Фирмвер 2.7 и старији могу такође објављивати читљив JSON на теми `/2/json/` за кориснике ван мреже, као што су контролне табле и кућна аутоматизација, кад је `json_enabled` укључено. Фирмвер 2.8 је уклонио подршку за JSON и занемарује то поље. Апликација приказује **JSON излаз укључен** само за чвор са старијим фирмвером, или док је подешавање још укључено, а док је укључено, MQTT пролаз апликације се такође претплаћује на тему `/2/json/` и декодира те податке.
 
-## Encryption & Privacy
+## Шифровање и приватност
 
-Understanding the layered encryption model:
+Разумевање слојевитог модела шифровања:
 
-1. **Channel encryption** happens on the mesh _before_ MQTT. If your channel has a PSK, the MQTT payload is already encrypted — the broker and any subscribers see only the ciphertext.
-2. **Encryption Enabled** (the module setting) decides which copy of the packet the gateway publishes — it is not an extra layer. Leave it on and the broker receives the packet still encrypted with your channel key. Turn it off and the gateway publishes the decrypted packet, so anyone subscribed to the topic reads your messages in the clear. Turn it off only when you own the broker and want plain payloads for a dashboard.
-3. **TLS** encrypts the TCP connection to the broker itself, preventing network-level eavesdropping.
+1. **Шифровање канала** се дешава у мрежи *пре* MQTT-а. Ако ваш канал има PSK, MQTT податак је већ шифрован — брокер и сваки претплатник виде само шифрат.
+2. **Шифровање укључено** (подешавање модула) одлучује коју копију пакета пролаз објављује — то није додатни слој. Оставите га укљученим и брокер добија пакет још шифрован кључем вашег канала. Искључите га и пролаз објављује дешифровани пакет, па свако ко је претплаћен на тему чита ваше поруке без заштите. Искључите га само кад сами поседујете брокер и желите обичне податке за контролну таблу.
+3. **TLS** шифрује TCP везу са самим брокером, спречавајући прислушкивање на мрежном нивоу.
 
-> 🔒 **Security:** The default public channel has a well-known key. Messages on the default channel sent via MQTT are effectively **unencrypted** — anyone can decode them. Always use a custom PSK for private communications.
+> 🔒 **Безбедност:** Подразумевани јавни канал има познат кључ. Поруке на подразумеваном каналу послате преко MQTT-а су у суштини **нешифроване** — свако их може декодирати. За приватну комуникацију увек користите сопствени PSK.
 
-## Best Practices
+## Добре праксе
 
-- Use channel-level encryption (PSK) on channels that bridge to MQTT
-- Don't enable MQTT on a node with no internet access of its own unless **MQTT Client Proxy** is on (the node queues messages it can't send and wastes memory)
-- Use a private broker for sensitive deployments
-- Be mindful of airtime when downlinking messages from busy MQTT topics — every downlinked message consumes radio airtime on your local mesh
-- Consider enabling uplink-only if you only need to monitor your mesh remotely without injecting messages back
+- Користите шифровање на нивоу канала (PSK) на каналима који се премошћавају на MQTT
+- Не укључујте MQTT на чвору без сопственог приступа интернету, осим ако је **MQTT проки клијента** укључен (чвор ставља у ред поруке које не може да пошаље и троши меморију)
+- За осетљива постројења користите приватни брокер
+- Водите рачуна о времену преноса кад силазно шаљете поруке са заузетих MQTT тема — сваки силазно послат поруку троши време преноса у вашој локалној мрежи
+- Размислите о укључивању само узлазне везе ако желите само да надгледате мрежу на даљину, без убацивања порука назад
 
-## Troubleshooting
+## Решавање проблема
 
-### MQTT Not Connecting
+### MQTT се не повезује
 
-- **Check Wi-Fi** — the gateway node must have an active internet connection (Wi-Fi or Ethernet). MQTT does not work over the LoRa radio link itself.
-- **Verify credentials** — with incorrect credentials, most brokers fail silently — double-check for trailing spaces.
-- **Firewall** — port 1883 (MQTT) or 8883 (MQTT over TLS) must be reachable. Some networks allow only web traffic (ports 80 and 443).
-- **DNS resolution** — if using a custom broker hostname, verify the node can resolve it. Try the broker's IP address directly.
+- **Проверите Wi-Fi** — пролазни чвор мора имати активну везу са интернетом (Wi-Fi или Ethernet). MQTT не ради преко самог LoRa радио-линка.
+- **Проверите податке за пријаву** — са неисправним подацима већина брокера тихо откаже — поново проверите размаке на крају.
+- **Заштитни зид** — порт 1883 (MQTT) или 8883 (MQTT преко TLS-а) мора бити доступан. Неке мреже пропуштају само веб саобраћај (портови 80 и 443).
+- **Превођење DNS-а** — ако користите прилагођено име брокера, проверите да чвор може да га преведе. Покушајте директно са IP адресом брокера.
 
-### Messages Not Bridging
+### Поруке се не премошћавају
 
-- **Check uplink/downlink settings** — if only uplink is enabled, messages flow from mesh to MQTT but not back. Enable downlink on the receiving gateway.
-- **Channel mismatch** — both gateways must share the same channel with the same PSK. A mismatch means messages are encrypted with different keys and appear as garbage.
-- **Topic mismatch** — both gateways must use exactly the same root topic. On the public broker, setting a region rewrites a default root to `msh/<REGION>` (for example `msh/US`), so gateways in different regions do not meet until you give both the same explicit root. Firmware 2.8.0 and older also rewrite a root starting with `msh` on a private broker.
-- **Ignore MQTT is on** — in a region with a duty-cycle limit, the node turns on **Ignore MQTT** (LoRa config, **Advanced**) when you set the region, and then drops every packet that reached it via MQTT. Turn it off on the receiving nodes, not only on the gateway.
-- **OK to MQTT is off** — on a public broker a gateway uplinks other nodes' packets only when the sending node has **OK to MQTT** (LoRa config, **Advanced**) on. Your own traffic bridges either way; your neighbors' does not until they opt in.
+- **Проверите подешавања узлазне и силазне везе** — ако је укључена само узлазна веза, поруке иду из мреже на MQTT, али не и назад. Укључите силазну везу на пријемном пролазу.
+- **Неусаглашен канал** — оба пролаза морају делити исти канал са истим PSK-ом. Неусаглашеност значи да су поруке шифроване различитим кључевима и појављују се као неразумљив низ.
+- **Неусаглашена тема** — оба пролаза морају користити потпуно исти основни корен. На јавном брокеру, постављање региона преписује подразумевани корен у `msh/<REGION>` (на пример `msh/US`), па пролази у различитим регионима се не срећу док обојици не дате исти експлицитни корен. Фирмвер 2.8.0 и старији такође преписују корен који почиње са `msh` на приватном брокеру.
+- **„Игнориши MQTT“ је укључено** — у региону са ограничењем цикличног трајања, чвор укључује **Игнориши MQTT** (LoRa конфигурација, **Напредно**) кад поставите регион, а затим одбацује сваки пакет који је стигао до њега преко MQTT-а. Искључите га на пријемним чворовима, не само на пролазу.
+- **„У реду за MQTT“ је искључено** — на јавном брокеру пролаз узлазно шаље пакете других чворова само кад чвор пошиљалац има укључено **У реду за MQTT** (LoRa конфигурација, **Напредно**). Ваш сопствени саобраћај се премошћава у сваком случају; саобраћај ваших суседа не, док се они не одлуче.
 
-## Related Topics
+## Повезане теме
 
-- [Settings — Modules & Admin](settings-module-admin) — MQTT module configuration reference
-- [Messages & Channels](messages-and-channels) — channel encryption and PSK setup
-- [MQTT integration guide](https://meshtastic.org/docs/software/integrations/mqtt) — detailed MQTT documentation on meshtastic.org
+- [Подешавања — Модули и администрација](settings-module-admin) — референца конфигурације MQTT модула
+- [Поруке и канали](messages-and-channels) — шифровање канала и подешавање PSK-а
+- [MQTT водич за интеграцију](https://meshtastic.org/docs/software/integrations/mqtt) — детаљна MQTT документација на meshtastic.org

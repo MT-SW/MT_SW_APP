@@ -1,6 +1,6 @@
 ---
 title: Ажурирања фирмвера
-parent: User Guide
+parent: Упутство за корисника
 nav_order: 13
 last_updated: 2026-12-18
 description: Update your node's firmware over Bluetooth, Wi-Fi, or USB — OTA process, version channels, pre-flight checks, and recovery.
@@ -13,234 +13,295 @@ aliases:
 
 # Ажурирања фирмвера
 
-Keep your MT_SW node up to date with the latest firmware for new features, bug fixes, and security improvements.
+Држите свој чвор мреже ажурним најновијим фирмвером ради нових функција, поправки грешака и побољшања безбедности.
 
-## Checking for Updates
+## Провера ажурирања
 
-1. Open **Settings** for the connected node and, under **Advanced**, tap **Firmware Update**. The entry appears only for OTA-capable nodes.
-2. The screen opens with a card for your radio: its picture and name, the firmware it runs, and how the selected release compares: **Up to date**, **Version X is available**, or **Version X is older than this firmware** when installing it would downgrade the radio. **Advanced** on the card shows the PlatformIO target and architecture, for support.
-3. Below the card, pick a release channel. The selected release's notes sit under the **Update** button.
+1. Отворите **Подешавања** за повезани чвор и, у одељку **Напредно**, додирните **Ажурирање фирмвера**. Ставка се појављује само за чворове који подржавају OTA.
+2. Екран се отвара са картицом за ваш уређај: његова слика и назив, фирмвер који покреће и како се изабрано издање пореди: **Ажурирано**, **Верзија X је доступна** или **Верзија X је старија од овог фирмвера** када би њено инсталирање вратило уређај на старију верзију. **Напредно** на картици показује PlatformIO циљ и архитектуру, за подршку.
+3. Испод картице изаберите канал издања. Белешке изабраног издања налазе се испод дугмета **Ажурирај**.
 
-![The radio card with an update available](../../assets/screenshots/firmware_radio_card.png)
+![Картица уређаја са доступним ажурирањем](../../assets/screenshots/firmware_radio_card.png)
 
-The app also tells you when the connected node is behind the latest stable release. The **Connect** tab shows a **Firmware update available** card naming the installed and the stable version, and a notification says the same once per node and release. Its button reads **Update** when the app can update the node over the current connection, and opens the Firmware Update screen with the stable release selected. It reads **Open MT_SW_APP Flasher** when the app can't.
+Апликација вас такође обавештава када је повезани чвор иза најновијег стабилног издања. Картица **Повежи** приказује картицу **Доступно је ажурирање фирмвера** са именом инсталиране и стабилне верзије, а обавештење каже исто једном по чвору и издању. Дугме гласи **Ажурирај** када апликација може да ажурира чвор преко актуелне везе, и отвара екран Ажурирање фирмвера са изабраним стабилним издањем. Гласи **Отвори MT_SW_APP Flasher** када апликација то не може.
 
-## Update Methods
+## Начини ажурирања
 
-The Firmware Update screen picks the method from how the node is connected. Its **Update** button carries the method's icon: Bluetooth, Wi-Fi or USB.
+Екран Ажурирање фирмвера бира начин према томе како је чвор повезан. Дугме **Ажурирај** има икону тог начина: Bluetooth, Wi-Fi или USB.
 
-| Connection | nRF52             | ESP32     | RP2040            |
-| ---------- | ----------------- | --------- | ----------------- |
-| Блутут     | BLE OTA           | BLE OTA   | —                 |
-| Мрежа      | —                 | Wi-Fi OTA | —                 |
-| USB        | USB File Transfer | —         | USB File Transfer |
+| Веза | nRF52 | ESP32 | RP2040 |
+|---|---|---|---|
+| Bluetooth | BLE OTA | BLE OTA | — |
+| Мрежа | — | Wi-Fi OTA | — |
+| USB | USB File Transfer | — | USB File Transfer |
 
-Where the table has no method, the screen says firmware updates are not supported over this connection. Connect another way, or use the [Web Flasher](https://flasher.meshtastic.org).
+Тамо где табела нема начин, екран каже да ажурирања фирмвера нису подржана преко ове везе. Повежите се на други начин или користите [веб Flasher](https://flasher.meshtastic.org).
 
-### OTA (Over-The-Air) via Bluetooth
+### OTA (ажурирање преко ваздуха) преко Bluetooth-а
 
-The most common update method for Android users:
+Најчешћи начин ажурирања за кориснике Android-а:
 
-> ⚠️ **Warning:** Interrupting a firmware update can leave the node unable to boot. Keep the phone nearby and both devices powered until the update completes.
+> ⚠️ **Упозорење:** Прекид ажурирања фирмвера може оставити чвор без могућности покретања. Држите телефон или рачунар у близини и оба уређаја укључена док се ажурирање не заврши.
 
-1. Ensure your node is connected via Bluetooth.
-2. Navigate to the Firmware Update screen.
-3. Pick **Stable**, **Alpha**, **Nightly** or **Local File**, then select the desired firmware version.
-4. Check the **Before you update** list above the button: the radio is charged or plugged in, this device stays close to it, and the app stays open until it finishes. Over Wi-Fi the second line reads "This device and the radio stay on the same network", over USB "The cable stays plugged in".
-5. Tap **Update**. The update starts right away. With **Erase device during update** on, **Erase and update?** asks first. For **Local File** the button reads **Select Local File** and opens the file picker.
-6. Wait for the update to complete. The screen names the step it is on: **Getting your radio ready**, **Sending firmware**, then **Restarting your radio**. While the app is talking to the radio, **Details** shows what it is doing at that moment.
+1. Уверите се да је чвор повезан преко Bluetooth-а.
+2. Идите на екран Ажурирање фирмвера.
+3. Изаберите **Стабилно**, **Алфа**, **Ноћно** или **Локална датотека**, па изаберите жељену верзију фирмвера.
+4. Проверите списак **Пре ажурирања, уверите се да:** изнад дугмета: уређај је напуњен или прикључен, ваш телефон или рачунар остаје близу њега, а апликација остаје отворена док се не заврши. Преко Wi-Fi-ја други ред гласи „ваш телефон или рачунар и уређај остају на истој мрежи“, а преко USB-а „кабл остаје прикључен“.
+5. Додирните **Ажурирај**. Ажурирање почиње одмах. Са укљученим **Обриши уређај при ажурирању**, **Обрисати и ажурирати?** пита први. За **Локална датотека** дугме гласи **Изабери локалну датотеку** и отвара бирач датотека.
+6. Сачекајте да се ажурирање заврши. Екран именује корак у којем је: **Припрема уређаја**, **Слање фирмвера**, затим **Поновно покретање уређаја**. Док апликација разговара са уређајем, **Детаљи** приказују шта тренутно ради.
 
-![The checklist above the Update button](../../assets/screenshots/firmware_checklist.png)
+![Списак изнад дугмета Ажурирај](../../assets/screenshots/firmware_checklist.png)
 
-![Sending firmware, with the transfer's progress](../../assets/screenshots/firmware_sending.png)
+![Слање фирмвера, са напретком преноса](../../assets/screenshots/firmware_sending.png)
 
-While the update downloads, processes, uploads or verifies, the screen stays on. During an update, including the bootloader review, the system back button or gesture and the arrow in the top bar ask **Stop update?** with **Stop** and **Keep going**. A node that is mid-update stays in update mode until you finish or recover it. You can also tap **Play Chirpy Hop** to play a short runner game: tap to jump, swipe down to crouch. The update's progress stays visible above the game, and back returns to the update screen. When the update finishes or fails, the game stops and offers **Back to update**. Your best score is kept on this device.
+Док се ажурирање преузима, обрађује, шаље или проверава, екран остаје укључен. Током ажурирања, укључујући проверу покретача, системско дугме или гест за назад и стрелица на горњој траци траже **Зауставити ажурирање?** са дугмадима **Заустави** и **Настави**. Чвор који је усред ажурирања остаје у режиму ажурирања док га не завршите или не опоравите. Можете и да додирнете **Покрени Chirpy Hop** да пустите кратку игру трчања: додирните да скочите, превуците надоле да се сагнете. Напредак ажурирања остаје видљив изнад игре, а назад враћа на екран ажурирања. Када се ажурирање заврши или не успе, игра се зауставља и нуди **Назад на ажурирање**. Ваш најбољи резултат се чува на овом уређају.
 
-![Firmware checking for updates](../../assets/screenshots/firmware_checking.png)
+![Фирмвер проверава ажурирања](../../assets/screenshots/firmware_checking.png)
 
-Some boards ship with a bootloader that cannot take a Bluetooth update. For these, the screen shows a warning card before you start, with a hint for the board where one exists. **Don't show again for this device** hides it for that node. When a stock nRF bootloader limits how fast the upload can run, the screen says so during the upload, and again on the success screen, with a link to the MT_SW nRF52 Bootloader, which makes Bluetooth updates much faster.
+Неке плоче долазе са покретачем који не може да прими ажурирање преко Bluetooth-а. За њих екран пре почетка приказује картицу упозорења, са саветом за плочу тамо где постоји. **Не приказуј поново за овај уређај** је сакрива за тај чвор. Када стандардни nRF покретач ограничава брзину отпремања, екран то каже током отпремања, и поново на екрану успеха, са везом на Meshtastic nRF52 Bootloader, који Bluetooth ажурирања знатно убрзава.
 
-#### Erase device during update
+#### Обриши уређај при ажурирању
 
-Where the app offers it, an **Erase device during update** switch appears above the update button. It is a per-update opt-in and is never remembered.
+Тамо где апликација то нуди, прекидач **Обриши уређај при ажурирању** се појављује изнад дугмета за ажурирање. Укључује се за свако ажурирање посебно и никад се не памти.
 
-| Method          | What erasing does                                                                                                                      |
-| --------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| BLE / Wi-Fi OTA | Factory-resets the device once the update is verified. All settings and Bluetooth pairing are removed. |
-| USB             | Wipes the device's flash completely, then installs the selected firmware from scratch.                                 |
+| Начин | Шта брисање ради |
+|---|---|
+| BLE / Wi-Fi OTA | Враћа уређај на фабричка подешавања када се ажурирање провери. Сва подешавања и Bluetooth упаривање се уклањају. |
+| USB | Потпуно брише флеш меморију уређаја, па инсталира изабрани фирмвер испочетка. |
 
-It is not offered for a local firmware file, during a recovery update, or over USB in the desktop app — the USB erase runs the Android-only maintenance sequence below. Over USB it is offered for nRF52 and RP2040 nodes only, and when the app can't erase one safely, the switch is shown disabled with the reason. Afterwards the device needs setting up — and pairing — again.
+Не нуди се за локалну датотеку фирмвера или током ажурирања за опоравак; брисање преко USB-а покреће доле наведени низ одржавања (Android и рачунар). Преко USB-а се нуди само за чворове nRF52 и RP2040, а када апликација не може безбедно да обрише неки чвор, прекидач је приказан као неактиван са разлогом. После тога уређај треба поново подесити — и упарити.
 
-### OTA via Wi-Fi (network-connected ESP32)
+### Непознат хардвер: избор врсте
 
-When an ESP32 node is connected over the network rather than Bluetooth, the app offers **Wi-Fi OTA**, which pushes the same update over TCP:
+Када апликација не може да утврди шта је хардвер (плоча направљена код куће / PRIVATE_HW, или порт или уређај изабран без везе), екран ажурирања приказује дугмад **ESP32**, **nRF52** и **RP2040**. Избор одређује који инсталер се користи; затим бирате своју датотеку. Врста која се не може отпремити преко актуелне везе је засивљена. Све верзије (кабл тамо где систем то подржава). Без везе дугмад се појављују тек након избора **Није на листи (DIY или друго)** на крају списка модела. Питање и тај унос се појављују само уз локалну датотеку, јер за такву плочу нема шта да се преузме.
 
-1. Connect to the node over the network (see [Connections](connections)).
-2. Open the Firmware Update screen and pick a version.
-3. Tap **Update**. Keep the node and phone on the same network for the whole transfer.
+### ESP32 преко Bluetooth-а без везе са апликацијом
 
-Wi-Fi OTA installs the ESP32 app image, a `.bin` file, rather than the `.uf2` a USB update uses. The app selects the right file from the release for you.
+Исправан ESP32 који није повезан са апликацијом може се изабрати на списку Bluetooth уређаја (картица „Други уређај“), наведе му се модел, и отпреми датотеком. Апликација затим уређају директно шаље команду за OTA режим и пише датотеку преко Bluetooth-а.
 
-### In-App USB Update
+Ради само ако уређај већ има OTA партицију (ово зависи од тога како је инсталиран; апликација то не може променити). Без ње уређај одбија и ништа се не мења. Не ради ни на уређају са укљученим управљаним режимом. Ако OTA партиције нема, повежите уређај каблом и урадите пуну инсталацију у апликацији (фабричка / пуна датотека, или своју пуну датотеку из наше дистрибуције). Пуна инсталација брише подешавања, канале и кључеве, па прво сачувајте резервну копију података. После ње OTA партиција постоји.
 
-When your nRF52 or RP2040 node is connected over **USB/serial** (rather than Bluetooth), the Firmware Update screen offers **USB File Transfer**. The app restarts the device into update mode, then shows **Update over USB** as numbered steps: the first, putting the radio in update mode, is already done, and **Choose drive** asks for the device's drive, then the app writes the `.uf2` file onto it. On desktop that step reads **Save firmware** and saves the file through a file picker. This option appears only on a USB/serial connection. It is not available over Bluetooth, and ESP32 nodes have no USB update path in the app.
+### OTA преко Wi-Fi-ја (ESP32 повезан на мрежу)
 
-![Update over USB as numbered steps, as desktop shows them](../../assets/screenshots/firmware_usb_steps.png)
+Када је ESP32 чвор повезан преко мреже, а не Bluetooth-а, апликација нуди **Wi-Fi OTA**, који шаље исто ажурирање преко TCP-а:
 
-The web app runs the same update over Web Serial: it reboots the node into DFU mode and saves the `.uf2` through the browser's save dialog; pick the node's DFU drive there. Where the browser has no save dialog the file arrives as a download instead, and the update finishes only once you copy it to that drive. It is the only update the web app offers; Bluetooth updates and ESP32 nodes need the Android or desktop app, or the [Web Flasher](https://flasher.meshtastic.org). The release list downloads only on sites the firmware host allows, so a self-hosted copy of the web app updates from a local file.
+1. Повежите се са чвором преко мреже (погледајте [Повезивање](connections)).
+2. Отворите екран Ажурирање фирмвера и изаберите верзију.
+3. Додирните **Ажурирај**. Држите чвор и свој телефон или рачунар на истој мрежи током целог преноса.
 
-A vendor nRF bootloader supplied as a `.zip` (e.g. RAK WisBlock RAK4631) can't be copied to the drive. Use the app's bootloader upgrade, or flash the `.zip` with a serial DFU tool such as `adafruit-nrfutil`. A bootloader supplied as an `update-....uf2` **can** be installed by copying it to the drive; that is how the app's own bootloader upgrade works. The app surfaces a hint when the serial-only route applies.
+Wi-Fi OTA инсталира ESP32 слику апликације, датотеку `.bin`, а не `.uf2` који користи USB ажурирање. Апликација за вас бира исправну датотеку из издања.
 
-### Factory Erase and Bootloader Upgrade
+#### Први пут на ESP32 са MT_SW фирмвером: пуна датотека (`-full.bin`)
 
-On a **USB/serial** connection, nRF52 and RP2040 devices can be wiped as part of an update — that is the **Erase device during update** opt-in described earlier on this page. nRF52 devices additionally offer **Upgrade bootloader** where an upgraded bootloader is published for the board; RP2040 devices run no Adafruit bootloader, so they never see it. The upgrade installs the [MT_SW nRF52 Bootloader](https://github.com/meshtastic/nRF52_Bootloader) release named on the card.
+Ажурирање преко ваздуха (OTA) из ове апликације ради на ESP32 тек након што једном уписете посебну пуну датотеку (`-full.bin`).
 
-Both are Android-only. They depend on Android's update-drive checks, so the desktop app does not show them — use the [Web Flasher](https://flasher.meshtastic.org) there instead.
+- Уписите ту датотеку са веб странице: оригиналног веб Flasher-а или неког другог. Уписивање из ове апликације неће радити.
+- **Упозорење:** датотека брише сва подешавања уређаја. Прво направите резервну копију подешавања, затим упишите датотеку, па вратите подешавања.
+- После тога, свако следеће ажурирање преко Wi-Fi-ја ради из ове апликације.
+- Ако сте већ уписали оригинални фирмвер веб Flasher-ом и користили опцију брисања, то је покривено и можете одмах да ажурирате.
+- Ако вам треба `-full.bin` за свој уређај, питајте MT_SW тим и реците им који хардвер имате.
 
-Select a firmware version before either one: the app hides both until a release is chosen, because the firmware is reinstalled after the device is wiped or the new bootloader is written.
+Иста информација се приказује на екрану Ажурирање фирмвера када за ESP32 изаберете **Локална датотека**.
 
-Both a USB erase and a bootloader upgrade write two files in turn, so you are asked to choose the device's update drive twice: once for the erase or bootloader image, then again for the firmware. Each pass shows its numbered steps. An erase starts as soon as you tap **Choose drive** and pick the drive; a bootloader upgrade first shows the installed and latest versions, and nothing is written until you tap **Install bootloader**. **Skip** reinstalls the firmware without it.
+### ESP32 преко USB-а (Android и рачунар)
 
-The app reads `INFO_UF2.TXT` from the drive you select to confirm it really is the device's update drive and to identify the board before writing anything.
+**Избор и алати:** „Ажурирање софтвера“ или „Пуна инсталација“; напредна подешавања су иза зупчаника.
 
-For a bootloader upgrade, the app also reads the installed bootloader version from `INFO_UF2.TXT` and shows it next to the latest release before writing anything. When the running firmware doesn't report its bootloader, the installed version appears only once the device has restarted into update mode. If the two match, the bootloader is left as it is: tap **Next** to reinstall the firmware. Otherwise choose **Install bootloader** to write it, or **Skip** to reinstall the firmware without changing it.
+**ESP32 алати (Android и рачунар).** Аутоматска резервна копија подешавања пре уписивања (може се искључити), провера да датотека стаје у партицију, пуна резервна копија меморије у датотеку, подаци о чипу и серијски монитор. Није испробано на уређају. Резервне копије садрже кључеве уређаја, не делите их.
 
-![The installed and latest bootloader before anything is written](../../assets/screenshots/firmware_bootloader_review.png)
+**Више USB опција за ESP32.** Иза зупчаника за ESP32: сажето отпремање (укључено по подразумеваном), брзина до 921600, спремне адресе за додатне датотеке и брисање меморије уз потврду. Величина флеш меморије се чита из чипа. Није испробано на уређају.
 
-On nRF52 the app must already know which Bluetooth stack your device uses before it starts, because it can't read the bootloader until the device has rebooted. If it can't confirm the stack, it refuses to erase and points you at the [Web Flasher](https://flasher.meshtastic.org) instead. In the Web Flasher, choosing the wrong Bluetooth stack can leave the node recoverable only with a hardware programmer.
+**Чиста инсталација из издања преко USB-а.** Када је пуна инсталација укључена, апликација сама преузима .factory.bin уређаја. Није испробано на уређају.
 
-Once the drive is readable, how an nRF52 device is erased depends on its bootloader:
+Повежите уређај каблом и повежите се с њим преко USB-а. Обична датотека апликације уписује само апликацију. Фабричке и пуне датотеке захтевају „Пуну инсталацију“. Напредни режим омогућава адресу, више датотека, брисање флеш меморије (само пуна инсталација) и бржи упис. iPhone/iPad то не дозвољавају.
 
-- **Newer bootloaders erase themselves.** A bootloader that advertises factory-erase support in `INFO_UF2.TXT` (OTAFIX 2.4 and later) takes a single, board-agnostic erase file. The bootloader wipes your settings, channels, keys and the stored node list itself, leaves the installed firmware in place, and comes back as an update drive a second or two later for the firmware file. There is no Bluetooth-stack choice to get wrong on this path.
-- **Older bootloaders need a Bluetooth-stack-specific erase.** On these the app writes a small erase program matched to your device's Bluetooth stack, then starts it over the serial port. If the drive reports a different stack than expected, the app refuses rather than guessing.
+### Ажурирање преко USB-а у апликацији
 
-The app picks the path from what the drive reports; you don't choose it.
+Када је ваш чвор nRF52 или RP2040 повезан преко **USB/serial** (а не Bluetooth-а), екран Ажурирање фирмвера нуди **USB File Transfer**. Апликација поново покреће уређај у режим ажурирања, па приказује **Ажурирање преко USB-а** као нумерисане кораке: први, стављање уређаја у режим ажурирања, је већ урађен, а **Изабери диск** тражи диск уређаја, после чега апликација на њега уписује `.uf2` датотеку. На рачунару тај корак гласи **Сачувај фирмвер** и датотеку чува преко бирача датотека. Ова опција се појављује само на USB/serial вези. Није доступна преко Bluetooth-а, а ESP32 чворови немају USB пут ажурирања у апликацији.
 
-### Bootloader version and upgrade over Bluetooth
+![Ажурирање преко USB-а као нумерисани кораци, како их приказује рачунар](../../assets/screenshots/firmware_usb_steps.png)
 
-An nRF52 node on firmware that reports its bootloader version shows it while it runs. The device card on the firmware screen then shows a **Bootloader** row with the latest release beside it, on any connection. Every bootloader before 2.6.0 reports the same value, so those read **Bootloader: older than 2.6.0**. A node that reports no version shows no row. A node that reports the latest release isn't offered an upgrade.
+Веб апликација извршава исто ажурирање преко Web Serial-а: поново покреће чвор у DFU режим и чува `.uf2` кроз прозор за чување прегледача; тамо изаберите DFU диск чвора. Тамо где прегледач нема прозор за чување, датотека стиже као преузимање, а ажурирање се завршава тек када је копирате на тај диск. То је једино ажурирање које веб апликација нуди; ажурирања преко Bluetooth-а и ESP32 чворови захтевају Android или рачунарску апликацију, или [веб Flasher](https://flasher.meshtastic.org). Списак издања се преузима само на сајтовима које сервер фирмвера дозвољава, па се самостално постављена копија веб апликације ажурира из локалне датотеке.
 
-The screen offers **Upgrade bootloader** over Bluetooth when all of these hold:
+Произвођачки nRF покретач испоручен као `.zip` (нпр. RAK WisBlock RAK4631) не може се копирати на диск. Користите ажурирање покретача у апликацији, или уписујте `.zip` алатом за serial DFU, као што је `adafruit-nrfutil`. Покретач испоручен као `update-....uf2` **може** да се инсталира копирањем на диск; тако ради и сопствено ажурирање покретача у апликацији. Апликација приказује савет када важи пут само преко serial-а.
 
-- the node is connected over Bluetooth
-- it reports a bootloader older than the latest release
-- a firmware version is selected
+### Фабричко брисање и ажурирање покретача
 
-Unplug the USB cable before starting. With a cable attached, the new bootloader comes up as an update drive, not over Bluetooth, and the app cannot send the firmware.
+На **USB/serial** вези, уређаји nRF52 и RP2040 могу се обрисати као део ажурирања — то је опција **Обриши уређај при ажурирању** описана раније на овој страници. Уређаји nRF52 додатно нуде **Ажурирај покретач** тамо где је за плочу објављен новији покретач; уређаји RP2040 не користе Adafruit покретач, па га никад не виде. Ажурирање инсталира [Meshtastic nRF52 Bootloader](https://github.com/meshtastic/nRF52_Bootloader) издање наведено на картици.
 
-The app sends the new bootloader over Bluetooth, then reinstalls the selected firmware, because writing the bootloader erases it. The whole upgrade takes about 10 minutes. Afterward the **Bootloader** row shows the latest release.
+Оба раде на Android-у и рачунару (на рачунару бирате фасциклу диска уређаја). iPhone/iPad их немају — користите [веб Flasher](https://flasher.meshtastic.org) на рачунару.
 
-Before writing, the app verifies the download and reads the board name from the bootloader. If the package fails verification, nothing is written. Over Bluetooth the upgrade works only on a bootloader that uses Legacy DFU. On any other the update stops with nothing written and the app tries to return the node to its firmware. If it stays in update mode, see [Update Stuck](#update-stuck). If the bootloader names a different board or none, nothing is written and the node restarts into its firmware.
+Пре било које од ове две опције изаберите верзију фирмвера: апликација их сакрива док се не изабере издање, јер се фирмвер поново инсталира после брисања уређаја или уписивања новог покретача.
 
-A node that doesn't come back over Bluetooth after the bootloader is written can be finished either way: install the firmware from its update drive over USB, or unplug it, reset it, and use **Resume firmware update** on the **Connect** tab.
+И USB брисање и ажурирање покретача редом уписују две датотеке, па се два пута тражи да изаберете диск за ажурирање уређаја: први пут за слику брисања или покретача, па затим за фирмвер. Сваки пролаз приказује своје нумерисане кораке. Брисање почиње чим додирнете **Изабери диск** и изаберете диск; ажурирање покретача прво приказује инсталирану и најновију верзију, а ништа се не уписује док не додирнете **Инсталирај покретач**. **Прескочи** поново инсталира фирмвер без њега.
 
-### What the nRF52 bootloader does
+Апликација чита `INFO_UF2.TXT` са диска који изаберете да потврди да је то заиста диск за ажурирање уређаја и да препозна плочу пре уписивања било чега.
 
-Version 2.6.0 and later of the MT_SW nRF52 Bootloader does the following while the update drive is up.
+За ажурирање покретача, апликација из `INFO_UF2.TXT` чита и инсталирану верзију покретача и приказује је поред најновијег издања пре уписивања било чега. Када покренути фирмвер не јави свој покретач, инсталирана верзија се појављује тек након што се уређај поново покрене у режим ажурирања. Ако се две верзије поклапају, покретач остаје како јесте: додирните **Даље** да поново инсталирате фирмвер. Иначе изаберите **Инсталирај покретач** да га уписете, или **Прескочи** да поново инсталирате фирмвер без промене.
 
-- **Backup.** `CURRENT.UF2` on the drive is a copy of the installed firmware. Copy it off to back up, or back onto the drive to reinstall.
-- **Screen.** On a node with a screen, the title reads BOOTLOADER, ERASE, WRONG FILE or NO FIRMWARE, and a progress bar shows the copy.
-- **Fault report.** After a fault the bootloader records it once, and the app shows **Bootloader reported a fault:** with the `id`, `pc` and `info` values the first time it reads the drive during a USB update.
-- **Wrong file.** A firmware file the board cannot take is refused as WRONG FILE.
-- **Interrupted copy.** If the cable is pulled mid-copy, the node has no firmware. Plug it in again and copy the firmware once more.
-- **Idle.** After 6 minutes with no update activity, a node with firmware boots it. A node with no firmware keeps waiting.
-- **Single-button boards.** The T1000-E and the MeshTracker X1 have no reset button. Hold the button for about 3 seconds while the node powers on to enter update mode. Eject the drive from the computer to leave without copying a file. The app's USB update needs no button.
+![Инсталирани и најновији покретач пре уписивања било чега](../../assets/screenshots/firmware_bootloader_review.png)
 
-### Other Flashing Options
+На nRF52 апликација мора већ да зна који Bluetooth стек уређај користи пре почетка, јер не може да прочита покретач док се уређај не поново покрене. Ако не може да потврди стек, одбија брисање и упућује вас на [веб Flasher](https://flasher.meshtastic.org). У веб Flasher-у, избор погрешног Bluetooth стека може оставити чвор који се може опоравити само хардверским програмером.
 
-For recovery or when neither OTA nor in-app USB is available:
+Када диск може да се чита, начин брисања nRF52 уређаја зависи од његовог покретача:
 
-- Use the [Meshtastic Web Flasher](https://flasher.meshtastic.org)
-- Or the [Meshtastic CLI tool](https://meshtastic.org/docs/getting-started/flashing-firmware) on desktop
+- **Новији покретачи се бришу сами.** Покретач који у `INFO_UF2.TXT` најављује подршку за фабричко брисање (OTAFIX 2.4 и новији) прихвата једну датотеку брисања, независну од плоче. Покретач брише ваша подешавања, канале, кључеве и сачувани списак чворова сам, оставља инсталирани фирмвер на месту и враћа се као диск за ажурирање за секунду-две ради датотеке фирмвера. На овом путу нема избора Bluetooth стека који може да се погреши.
+- **Старији покретачи захтевају брисање специфично за Bluetooth стек.** Тада апликација уписује мали програм за брисање прилагођен Bluetooth стеку вашег уређаја, па га покреће преко serial порта. Ако диск јави други стек од очекиваног, апликација одбија, а не погађа.
 
-## Version Channels
+Апликација бира пут према томе шта диск јавља; ви га не бирате.
 
-| Канал      | Опис                                                                                                                                                                                              |
-| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Stable     | Recommended for most users; tested releases                                                                                                                                                       |
-| Alpha      | Preview releases; may contain bugs                                                                                                                                                                |
-| Local File | Flash a firmware file you select yourself, instead of a downloaded release. The button reads **Select Local File**, and the app asks you to confirm the file name before flashing |
+Као и преко Bluetooth-а, **Ажурирај покретач** пита који покретач да инсталира (видите испод) и шта да врати: **вашу сопствену .uf2 датотеку** или званично издање, које се уписује само када га изаберете, после упозорења.
 
-## Pre-Update Checklist
+### Верзија покретача и ажурирање преко Bluetooth-а
 
-Before updating:
+Чвор nRF52 са фирмвером који јавља верзију свог покретача приказује је док ради. Картица уређаја на екрану фирмвера тада приказује ред **Покретач** са најновијим издањем поред њега, на било којој вези. Сваки покретач пре 2.6.0 јавља исту вредност, па ти читају **Покретач: старији од 2.6.0**. Чвор који не јавља верзију не приказује ред.
 
-- [ ] Battery above 50%, recommended. The app itself refuses to start an update only when the node reports 10% or less
-- [ ] A stable connection over the method you're updating with: Bluetooth, Wi-Fi, or USB
-- [ ] Note your current settings (they may reset on major version changes)
-- [ ] Check the release notes for breaking changes
-- [ ] Update the MT_SW app itself, before or alongside firmware updates, to ensure compatibility
+Екран нуди **Ажурирај покретач** преко Bluetooth-а када важи све ово:
 
-## Post-Update
+- чвор је повезан преко Bluetooth-а
 
-After the firmware is written, the app verifies the update and waits for the device to come back online:
+После додиривања дугмета бирате **који покретач** да инсталирате:
 
-![Restarting your radio while the app waits for it to reconnect](../../assets/screenshots/firmware_verifying.png)
+- **Најновија верзија** (подразумевано). Ако уређај већ има њу, ништа се не уписује.
+- **Друга верзија**, укључујући старије, са списка издања преузетог са интернета; преузимање се проверава помоћу контролног збира.
+- **Сопствена датотека покретача**: `.zip` преко Bluetooth-а, `.uf2` преко USB-а.
 
-Once the update succeeds:
+Последњи преузети пакет покретача остаје у апликацији: исти може поново да се инсталира без интернета, а списак верзија из последњег преузимања остаје доступан. Оригинални фирмвер се и даље преузима са интернета.
 
-- The node reboots automatically
-- The Bluetooth connection re-establishes
-- Verify your settings are intact
-- Confirm the new version on the radio card at the top of the Firmware Update screen — it's also shown on the node's detail page and the Connections screen
+На екрану ажурирања **Сачувани покретачи** чува пакете за до 5 модела (по једна верзија за сваки модел) за места без интернета. Сачувани пакет се користи аутоматски. Када изађе новија верзија, **Ажурирај** је преузима за сачуване моделе, **Замени** мења један модел за други, а **Обриши** ослобађа место. Донесите сопствену датотеку фирмвера.
 
-![Firmware update success](../../assets/screenshots/firmware_success.png)
+Када чувате, бирате **модел и верзију**. Када изађе новија, екран ажурирања пита да ли да је преузме за све сачуване моделе, за један, или не сада. **Покретач ручно** (плоча направљена код куће или без познатог модела nRF52) омогућава избор модела и верзије, преузимање једном или чување, и инсталацију са вашом сопственом датотеком фирмвера. Назив модела се тада не проверава: погрешан избор може да онеспособи уређај.
 
-## Troubleshooting
+**nRF каблом** (Android и рачунар): са уређајем nRF52, повезаним или изабраним са списка, екран ажурирања нуди **Ажурирај покретач** и **Обриши** (само брисање, или брисање и инсталација фирмвера). Апликација сама поново покреће уређај у режим ажурирања (повезан или изабран са списка портова); ако се диск не појави, притисните RESET два пута. Затим изаберите диск. Преко Bluetooth-а покретач се може инсталирати и на уређај изабран без везе (**Ажурирај покретач**).
 
-### Update Stuck
+**Брисање nRF52 преко Bluetooth-а (све верзије).** Дугме **Обриши** ради и преко Bluetooth-а, такође на iPhone/iPad и без интернета: апликација шаље свој мали програм који на nRF52840 брише подешавања, канале, кључеве, списак чворова и упаривања, па инсталира фирмвер или оставља уређај у режиму ажурирања. Покретач се не дира; спољна меморија се не брише. Пре било каквог брисања (и каблом) апликација пита други пут и морате да означите поље. Није испробано на уређају.
 
-If the update appears frozen:
+Ажурирање: уређај који се поново покреће током уписа на диск више се не пријављује као грешка; савет да искључите USB током ажурирања покретача. Квалитет ваздуха: индекси VOC и NOx.
 
-- Give it a minute. After writing the image the app waits up to **60 seconds** for the node to come back and report its new version, so a pause at the verify step is expected.
-- If it is still stuck after that, power-cycle the node.
-- Attempt the update again.
+До 5 званичних издања фирмвера може се сачувати за терен под зупчаником на екрану ажурирања; каблом апликација нуди да инсталира фирмвер после покретача.
 
-The message **Verification timed out. Device did not reconnect in time.** means the image was written but the node did not come back within that window. **Try again** waits for the node again without writing anything, and **Done** leaves the screen. If the node still doesn't return, power-cycle it, then reopen the Firmware Update screen and check the version on the radio card before re-running the update.
+Датотеке за брисање се чувају заједно са покретачима под зупчаником.
 
-### The update didn't finish
+Екран има једно дугме **Ажурирај покретач**; избор модела и верзије ручно се отвара из његовог прозора (одмах преко Bluetooth-а). **Обриши** је засивљено када се не може користити.
 
-When an update stops, the screen reads **The update didn't finish** with what to do next. Where the only explanation is a technical error, it says the update stopped before it finished, and **Details** shows that error. **Try again** checks the node again; when a Bluetooth update left it waiting in update mode, the screen offers the recovery update instead.
+Преко Bluetooth-а дугме **Ажурирај покретач** само поново покреће уређај у режим ажурирања (све верзије).
 
-![Firmware update error](../../assets/screenshots/firmware_error.png)
+Сачувани покретачи се отварају из **зупчаника** на горњој траци екрана ажурирања, уз било који уређај (и ESP32) или без њега.
 
-### Your radio didn't go into update mode
+**Упозорење:** погрешан, оштећен или старији покретач може трајно да онеспособи уређај. Друга верзија или сопствена датотека захтевају „Разумем ризик“. Апликација не може проверити да ли ваша датотека одговара плочи.
 
-An nRF52 radio on a bootloader older than 2.6.0 often restarts straight back into its firmware when a Bluetooth update asks it to wait in update mode. The screen says so when all of these hold: the radio took the Bluetooth update's restart request, no scan then found it in update mode, its bootloader is older than 2.6.0 or unreported, and the app has a newer bootloader for that board. Update the bootloader over USB, then try the Bluetooth update again: on Android, connect the radio to the app with a cable and tap **Upgrade bootloader** on **Firmware Updates**; from a computer, follow [Update the nRF52 bootloader](https://meshtastic.org/docs/getting-started/flashing-firmware/nrf52/update-nrf52-bootloader/), the guide **Learn more** opens. If the bootloader is already current, forget the radio in the phone's Bluetooth settings, pair it again and retry: a stale pairing can also keep it from going into update mode.
+Апликација такође пита шта да инсталира после покретача: **вашу сопствену OTA .zip датотеку** или оригинално издање. Оригинално се инсталира само када га изаберете, после упозорења да би други фирмвер (нпр. MT_SW_FIRMWARE) изгубио неке функције. Када уређај ради фирмвер новији од званичних, нуди се само ваша сопствена датотека.
 
-### Radio Won't Boot After Update
+Пре почетка искључите USB кабл. Са прикљученим каблом нови покретач се појављује као диск за ажурирање, а не преко Bluetooth-а, и апликација не може послати фирмвер.
 
-A Bluetooth update that stops partway can leave the node waiting in bootloader mode. While the app is disconnected, the **Connect** tab then shows a **Finish updating** card naming the node. Tap **Resume firmware update** and keep the node nearby so the app can re-flash it, or dismiss the card if the update can't be finished from the phone.
+Апликација шаље нови покретач преко Bluetooth-а, затим инсталира вашу датотеку или оригинално издање, јер уписивање покретача брише фирмвер. Цело ажурирање траје око 10 минута. После тога ред **Покретач** приказује најновије издање.
 
-If the app told you the Bluetooth update could not be finished, follow the instruction it gave: connect the node over USB and save the firmware onto its update drive. A serial DFU tool such as `adafruit-nrfutil` also works from a computer. A stock nRF bootloader cannot reliably complete an interrupted over-the-air update.
+Пре уписивања апликација проверава преузимање и из покретача чита назив плоче. Ако пакет не прође проверу, ништа се не уписује. Преко Bluetooth-а ажурирање ради само на покретачу који користи Legacy DFU. На било ком другом ажурирање се зауставља без уписивања, а апликација покушава да врати чвор на његов фирмвер. Ако остане у режиму ажурирања, видите [Ажурирање заглавило](#update-stuck). Ако покретач наводи другу плочу или ниједну, ништа се не уписује и чвор се поново покреће у свом фирмверу.
 
-On the MT_SW nRF52 Bootloader 2.6.0 and later, a dropped Bluetooth update can start over, and where the node waits depends on its power:
+Чвор који се не врати преко Bluetooth-а после уписивања покретача може се довршити на било који начин: инсталирајте фирмвер са његовог диска за ажурирање преко USB-а, или га искључите, ресетујте и користите **Настави ажурирање фирмвера** на картици **Повежи**.
 
-- On battery, it waits for the Bluetooth update, so **Resume firmware update** can reach it.
-- Plugged into a computer, it shows NO FIRMWARE and comes up as its update drive, not over Bluetooth. Copy your board's firmware `.uf2` onto the drive, or use the [Web Flasher](https://flasher.meshtastic.org). Unplug it to resume over Bluetooth. The app's USB update cannot start here.
+### Шта ради nRF52 покретач
 
-Otherwise, if your node fails to boot:
+Верзија 2.6.0 и новија Meshtastic nRF52 Bootloader ради следеће док је диск за ажурирање активан.
 
-1. Try connecting via USB to a computer
-2. Use the web flasher in recovery/DFU mode
-3. Flash a known-good firmware version
-4. Check the MT_SW Discord for device-specific recovery steps
+- **Резервна копија.** `CURRENT.UF2` на диску је копија инсталираног фирмвера. Копирајте га ради резервне копије, или назад на диск да поново инсталирате.
+- **Екран.** На чвору са екраном, наслов гласи BOOTLOADER, ERASE, WRONG FILE или NO FIRMWARE, а трака напретка приказује копирање.
+- **Извештај о грешци.** После грешке покретач је једном бележи, а апликација приказује **Покретач је пријавио грешку:** са вредностима `id`, `pc` и `info` при првом читању диска током USB ажурирања.
+- **Погрешна датотека.** Датотека фирмвера коју плоча не може да прими одбија се као WRONG FILE.
+- **Прекинуто копирање.** Ако се кабл извуче усред копирања, чвор нема фирмвер. Поново га прикључите и копирајте фирмвер још једном.
+- **Мировање.** После 6 минута без активности ажурирања, чвор са фирмвером га покреће. Чвор без фирмвера наставља да чека.
+- **Плоче са једним дугметом.** T1000-E и MeshTracker X1 немају дугме за ресет. Држите дугме око 3 секунде док се чвор укључује да уђете у режим ажурирања. Избаците диск са рачунара да изађете без копирања датотеке. USB ажурирање из апликације не треба дугме.
 
-### Compatibility Warnings
+### Друге опције уписивања
 
-On connecting, the app compares the node's firmware against two thresholds and reacts differently to each:
+За опоравак или када ни OTA ни USB ажурирање у апликацији нису доступни:
+- Користите [Meshtastic веб Flasher](https://flasher.meshtastic.org)
+- Или [Meshtastic CLI алат](https://meshtastic.org/docs/getting-started/flashing-firmware) на рачунару
 
-| Firmware version                                                                                                | What you see                                  | What happens                                                                                                                                                                                                                                                                                         |
-| --------------------------------------------------------------------------------------------------------------- | --------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Below **2.3.15**                                                                | **Firmware update required.** | The app disconnects from the node. It does not operate against firmware this old.                                                                                                                                                                                    |
-| **2.3.15** up to, but not including, **2.5.14** | **Firmware update required**                  | The node stays connected, but the dialog blocks the rest of the app until the firmware is updated. It names the installed, minimum, and latest stable versions. **Update firmware** opens the Firmware Update screen; **Disconnect** drops the node. |
-| **2.5.14** or newer                                                             | Nothing                                       | —                                                                                                                                                                                                                                                                                                    |
+## Канали издања
 
-A version string the app cannot parse is ignored rather than treated as too old, so a transient read never disconnects a working node.
+| Канал | Опис |
+|---------|-------------|
+| Стабилно | Препоручено за већину корисника; тестирана издања |
+| Алфа | Пробна издања; могу садржати грешке |
+| Локална датотека | Уписујете датотеку фирмвера коју сами изаберете, уместо преузетог издања. Дугме гласи **Изабери локалну датотеку**, а апликација пре уписивања тражи да потврдите назив датотеке |
 
-## Related Topics
+## Контролна листа пре ажурирања
 
-- [Connections](connections) — reconnecting after a firmware update
-- [Flashing firmware guide](https://meshtastic.org/docs/getting-started/flashing-firmware) — full firmware flashing walkthrough on meshtastic.org
-- [Supported devices](https://meshtastic.org/docs/hardware/devices) — check firmware compatibility by device
-- [FAQ](https://meshtastic.org/docs/faq/) — common questions on meshtastic.org
+Пре ажурирања:
+- [ ] Батерија преко 50%, препоручено. Апликација сама одбија да покрене ажурирање тек када чвор јави 10% или мање
+- [ ] Стабилна веза преко начина којим ажурирате: Bluetooth, Wi-Fi или USB
+- [ ] Запишите актуелна подешавања (могу се вратити на почетна при великим променама верзије)
+- [ ] Проверите белешке издања за неспојиве промене
+- [ ] Ажурирајте саму MT_SW апликацију, пре или уз ажурирања фирмвера, ради компатибилности
+
+## После ажурирања
+
+Након што се фирмвер упише, апликација проверава ажурирање и чека да се уређај поново јави на мрежи:
+
+![Поновно покретање уређаја док апликација чека да се поново повеже](../../assets/screenshots/firmware_verifying.png)
+
+Када ажурирање успе:
+- Чвор се сам поново покреће
+- Bluetooth веза се поново успоставља
+- Проверите да су подешавања сачувана
+- Потврдите нову верзију на картици уређаја на врху екрана Ажурирање фирмвера — приказује се и на страници детаља чвора и на екрану Повезивање
+
+![Успех ажурирања фирмвера](../../assets/screenshots/firmware_success.png)
+
+## Решавање проблема
+
+### Ажурирање заглавило
+
+Ако ажурирање изгледа замрзнуто:
+- Сачекајте минут. После уписивања слике апликација чека до **60 секунди** да се чвор врати и јави своју нову верзију, па је пауза на кораку провере очекивана.
+- Ако је и после тога заглављено, искључите и укључите чвор.
+- Покушајте ажурирање поново.
+
+Порука **Истекло је време провере. Уређај се није поново повезао на време.** значи да је слика уписана, али се чвор није вратио у том временском прозору. **Покушај поново** поново чека чвор без уписивања ичега, а **Готово** затвара екран. Ако се чвор и даље не врати, искључите га и укључите, па поново отворите екран Ажурирање фирмвера и проверите верзију на картици уређаја пре понављања ажурирања.
+
+### Ажурирање није завршено
+
+Када се ажурирање заустави, екран пише **Ажурирање није завршено** са оним што треба да урадите следеће. Тамо где је једино објашњење техничка грешка, пише да се ажурирање зауставило пре краја, а **Детаљи** приказују ту грешку. **Покушај поново** поново проверава чвор; када је ажурирање преко Bluetooth-а оставило уређај да чека у режиму ажурирања, екран уместо тога нуди ажурирање за опоравак.
+
+![Грешка ажурирања фирмвера](../../assets/screenshots/firmware_error.png)
+
+### Ваш уређај није ушао у режим ажурирања
+
+Уређај nRF52 са покретачем старијим од 2.6.0 често се одмах врати у свој фирмвер када ажурирање преко Bluetooth-а затражи да чека у режиму ажурирања. Екран то каже када важи све ово: уређај је прихватио захтев за поновно покретање ажурирања преко Bluetooth-а, ниједно тражење га после тога није нашло у режиму ажурирања, његов покретач је старији од 2.6.0 или није јављен, а апликација има новији покретач за ту плочу. Ажурирајте покретач преко USB-а, па поново покушајте ажурирање преко Bluetooth-а: на Android-у повежите уређај са апликацијом каблом и додирните **Ажурирај покретач** на **Ажурирањима фирмвера**; са рачунара следите [Ажурирање nRF52 покретача](https://meshtastic.org/docs/getting-started/flashing-firmware/nrf52/update-nrf52-bootloader/), на који води **Сазнај више**. Ако је покретач већ актуелан, заборавите уређај у Bluetooth подешавањима телефона, упарите га поново и покушајте: застарело упаривање такође може да спречи улазак у режим ажурирања.
+
+### Уређај се не покреће после ажурирања
+
+Ажурирање преко Bluetooth-а које се заустави на пола може оставити чвор да чека у режиму покретача. Док је апликација искључена, картица **Повежи** тада приказује картицу **Довршите ажурирање** са називом чвора. Додирните **Настави ажурирање фирмвера** и држите чвор у близини да апликација може поново да га упише, или одбаците картицу ако се ажурирање не може довршити са телефона.
+
+Ако вам је апликација рекла да ажурирање преко Bluetooth-а није могло да се доврши, пратите упутство које је дала: повежите чвор преко USB-а и сачувајте фирмвер на његов диск за ажурирање. Алат за serial DFU, као што је `adafruit-nrfutil`, такође ради са рачунара. Стандардни nRF покретач не може поуздано да доврши прекинуто ажурирање преко ваздуха.
+
+На Meshtastic nRF52 Bootloader 2.6.0 и новијем, прекинуто ажурирање преко Bluetooth-а може да почне испочетка, а где чвор чека зависи од напајања:
+
+- На батерији чека ажурирање преко Bluetooth-а, па **Настави ажурирање фирмвера** може да га достигне.
+- Прикључен на рачунар, приказује NO FIRMWARE и појављује се као свој диск за ажурирање, а не преко Bluetooth-а. Копирајте `.uf2` фирмвер ваше плоче на диск, или користите [веб Flasher](https://flasher.meshtastic.org). Искључите га да наставите преко Bluetooth-а. USB ажурирање из апликације ту не може да почне.
+
+Иначе, ако се чвор не покреће:
+1. Покушајте да се повежете преко USB-а на рачунар
+2. Користите веб Flasher у режиму опоравка/DFU
+3. Уписите познату исправну верзију фирмвера
+4. Проверите Discord оригиналног пројекта за кораке опоравка за уређај
+
+### Упозорења о компатибилности
+
+При повезивању апликација пореди фирмвер чвора са два прага и различито реагује на сваки:
+
+| Верзија фирмвера | Шта видите | Шта се дешава |
+|---|---|---|
+| Испод **2.3.15** | **Потребно је ажурирање фирмвера.** | Апликација прекида везу са чвором. Не ради са тако старим фирмвером. |
+| Од **2.3.15** до, али не укључујући, **2.5.14** | **Потребно је ажурирање фирмвера** | Чвор остаје повезан, али прозор блокира остатак апликације док се фирмвер не ажурира. Наводи инсталирану, минималну и најновију стабилну верзију. **Ажурирај фирмвер** отвара екран Ажурирање фирмвера; **Прекини везу** раскида везу са чвором. |
+| **2.5.14** или новија | Ништа | — |
+
+Стринг верзије који апликација не може да протумачи се занемарује, а не сматра старим, па привремено читање никад не прекида везу са исправним чвором.
+
+## Повезане теме
+
+- [Повезивање](connections) — поновно повезивање после ажурирања фирмвера
+- [Водич за уписивање фирмвера](https://meshtastic.org/docs/getting-started/flashing-firmware) — цео водич за уписивање фирмвера на meshtastic.org
+- [Подржани уређаји](https://meshtastic.org/docs/hardware/devices) — провера компатибилности фирмвера по уређају
+- [ЧПП](https://meshtastic.org/docs/faq/) — чест питања на meshtastic.org
