@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="firmware_update_get_hint">אפשר להתקין את MT_SW_FIRMWARE מכאן: בחרו גרסה מהרשימה. אפשר גם להוריד קובץ מ-GitHub ולהתקין אותו כקובץ מקומי.</string>
+    <string name="firmware_update_get_pick">בחירה מהרשימה</string>
+    <string name="firmware_update_get_download">הורדה מ-GitHub</string>
+</resources>

@@ -1855,7 +1855,6 @@
     <string name="firmware_update_disconnect_warning">Напомена: ово ће привремено прекинути везу са уређајем током ажурирања.</string>
     <string name="firmware_update_do_not_close">Не затварајте апликацију.</string>
     <string name="firmware_update_done">Готово</string>
-    <string name="firmware_update_download_hint">Да бисте инсталирали MT_SW_FIRMWARE, прво га преузмите из изабраног издања пројекта на GitHub-у.</string>
     <string name="firmware_update_downloading">Преузимање фирмвера...</string>
     <string name="firmware_update_downloading_percent">Преузимање фирмвера... %1$d%</string>
     <string name="firmware_update_enabling_dfu">Укључивање DFU режима...</string>

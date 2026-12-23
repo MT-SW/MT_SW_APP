@@ -1764,7 +1764,6 @@
     <string name="firmware_update_disconnect_warning">Megjegyzés: a frissítés idejére az eszköz ideiglenesen lecsatlakozik.</string>
     <string name="firmware_update_do_not_close">Ne zárd be az alkalmazást.</string>
     <string name="firmware_update_done">Kész</string>
-    <string name="firmware_update_download_hint">A MT_SW_FIRMWARE telepítéséhez előbb töltsd le a projekt GitHubon kiadott verziói közül a kiválasztottat.</string>
     <string name="firmware_update_downloading">Firmware letöltése...</string>
     <string name="firmware_update_downloading_percent">Firmware letöltése... %1$d%</string>
     <string name="firmware_update_enabling_dfu">DFU mód bekapcsolása...</string>

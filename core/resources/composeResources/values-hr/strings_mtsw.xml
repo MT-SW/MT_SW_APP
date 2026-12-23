@@ -1938,7 +1938,6 @@
     <string name="firmware_update_disconnect_warning">Napomena: ovo će privremeno prekinuti vezu s uređajem tijekom ažuriranja.</string>
     <string name="firmware_update_do_not_close">Ne zatvarajte aplikaciju.</string>
     <string name="firmware_update_done">Gotovo</string>
-    <string name="firmware_update_download_hint">Za instalaciju MT_SW_FIRMWARE najprije ga preuzmite s odabranog izdanja projekta na GitHubu.</string>
     <string name="firmware_update_downloading">Preuzimanje firmwarea...</string>
     <string name="firmware_update_downloading_percent">Preuzimanje firmwarea... %1$d%</string>
     <string name="firmware_update_enabling_dfu">Uključivanje DFU načina...</string>

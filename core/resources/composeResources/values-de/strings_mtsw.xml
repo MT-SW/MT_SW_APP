@@ -1491,7 +1491,6 @@
     <string name="firmware_update_disclaimer_title">Aktualisierungswarnung</string>
     <string name="firmware_update_disconnect_warning">Hinweis: Dies trennt Ihr Gerät während der Aktualisierung vorübergehend.</string>
     <string name="firmware_update_do_not_close">Schließen Sie die App nicht.</string>
-    <string name="firmware_update_download_hint">Um MT_SW_FIRMWARE zu installieren, laden Sie es zuerst von einem gewählten Release des Projekts auf GitHub herunter.</string>
     <string name="firmware_update_downloading">Firmware wird heruntergeladen...</string>
     <string name="firmware_update_error">Fehler: %1$s</string>
     <string name="firmware_update_esp_full_bin_body">Die Aktualisierung per Funk (OTA) aus dieser App funktioniert bei einem ESP32 erst, nachdem Sie einmal die spezielle vollständige Datei (-full.bin) geflasht haben. Diese Datei muss von einer Webseite aus geflasht werden (dem originalen mesh-Web-Flasher oder einem anderen); ein Flashen aus dieser App funktioniert nicht. WARNUNG: Es löscht alle Einstellungen des Geräts. Sichern Sie daher zuerst die Einstellungen, flashen Sie die Datei und stellen Sie die Einstellungen wieder her. Danach funktioniert jede weitere Aktualisierung über WLAN aus dieser App. Wenn Sie die originale Firmware bereits mit dem Web-Flasher geflasht und die Löschoption verwendet haben, ist das erledigt und Sie können sofort aktualisieren. Wenn Sie eine -full.bin für Ihr Gerät benötigen, fragen Sie das MT_SW-Team und nennen Sie Ihre Hardware.</string>

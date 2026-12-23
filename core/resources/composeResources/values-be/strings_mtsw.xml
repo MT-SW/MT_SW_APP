@@ -1929,7 +1929,6 @@
     <string name="firmware_update_disconnect_warning">Заўвага: гэта на час адключыць прыладу падчас абнаўлення.</string>
     <string name="firmware_update_do_not_close">Не закрывайце праграму.</string>
     <string name="firmware_update_done">Гатова</string>
-    <string name="firmware_update_download_hint">Каб усталяваць MT_SW_FIRMWARE, спачатку спампуйце яго з выбранага выпуска праекта на GitHub.</string>
     <string name="firmware_update_downloading">Спампоўванне прашыўкі...</string>
     <string name="firmware_update_downloading_percent">Спампоўванне прашыўкі... %1$d%</string>
     <string name="firmware_update_enabling_dfu">Уключэнне рэжыму DFU...</string>

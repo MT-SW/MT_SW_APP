@@ -1480,7 +1480,6 @@
     <string name="firmware_update_disclaimer_title">Avertissement de mise à jour</string>
     <string name="firmware_update_disconnect_warning">Note : cette opération va temporairement déconnecter votre appareil durant la mise à jour.</string>
     <string name="firmware_update_do_not_close">Ne fermez pas l'application.</string>
-    <string name="firmware_update_download_hint">Pour installer MT_SW_FIRMWARE, téléchargez-le d'abord depuis la version choisie du projet sur GitHub.</string>
     <string name="firmware_update_downloading">Téléchargement du firmware...</string>
     <string name="firmware_update_error">Erreur : %1$s</string>
     <string name="firmware_update_esp_full_bin_body">La mise à jour OTA (over the air) depuis cette application ne fonctionne sur un ESP32 qu'après avoir flashé une fois le fichier complet spécial (-full.bin). Ce fichier doit être flashé depuis une page web (le flasheur web original de mesh ou un autre) : le flasher depuis cette application ne fonctionnera pas. ATTENTION : il efface tous les réglages de l'appareil, faites donc d'abord une sauvegarde des réglages, puis flashez le fichier et restaurez les réglages. Ensuite, chaque mise à jour suivante via Wi-Fi fonctionne depuis cette application. Si vous avez déjà flashé le firmware d'origine avec le flasheur web et utilisé l'option d'effacement, c'est déjà couvert et vous pouvez mettre à jour immédiatement. Si vous avez besoin d'un -full.bin pour votre appareil, demandez à l'équipe MT_SW en indiquant votre matériel.</string>

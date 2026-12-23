@@ -1716,7 +1716,6 @@
     <string name="firmware_update_disclaimer_title">Avertisment privind actualizarea</string>
     <string name="firmware_update_disconnect_warning">Atenție: aceasta va deconecta temporar dispozitivul în timpul actualizării.</string>
     <string name="firmware_update_do_not_close">Nu închideți aplicația.</string>
-    <string name="firmware_update_download_hint">Pentru a instala MT_SW_FIRMWARE, descărcați-l mai întâi dintr-o versiune aleasă a proiectului pe GitHub.</string>
     <string name="firmware_update_downloading">Se descarcă firmware...</string>
     <string name="firmware_update_error">Eroare: %1$s</string>
     <string name="firmware_update_esp_full_bin_body">Actualizarea prin aer (OTA) din această aplicație funcționează pe un ESP32 doar după ce ați flashat o dată fișierul special full (-full.bin). Acel fișier trebuie flashat de pe o pagină web (flasher-ul web original mesh sau altul); flasharea lui din această aplicație nu va funcționa. ATENȚIE: șterge toate setările dispozitivului, deci mai întâi faceți o copie de rezervă a setărilor, apoi flashați fișierul și restabiliți setările. După aceea, fiecare actualizare următoare prin Wi-Fi funcționează din această aplicație. Dacă ați flashat deja firmware-ul original cu flasher-ul web și ați folosit opțiunea de ștergere, aveți deja acoperit și puteți actualiza imediat. Dacă aveți nevoie de un -full.bin pentru dispozitivul dvs., cereți echipei MT_SW și spuneți ce echipament aveți.</string>

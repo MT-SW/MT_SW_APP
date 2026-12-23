@@ -1455,7 +1455,6 @@
     <string name="firmware_update_disclaimer_title">Avviso di aggiornamento</string>
     <string name="firmware_update_disconnect_warning">Nota: questo disconnetterà temporaneamente il dispositivo durante l'aggiornamento.</string>
     <string name="firmware_update_do_not_close">Non chiudere l'app.</string>
-    <string name="firmware_update_download_hint">Per installare MT_SW_FIRMWARE, prima scaricalo dalla versione scelta del progetto su GitHub.</string>
     <string name="firmware_update_downloading">Download del firmware...</string>
     <string name="firmware_update_error">Errore: %1$s</string>
     <string name="firmware_update_esp_full_bin_body">L'aggiornamento via aria (OTA) da questa app funziona su ESP32 solo dopo aver installato una volta il file completo speciale (-full.bin). Quel file va installato da una pagina web (il web flasher originale di mesh o un altro); installarlo da questa app non funzionerà. ATTENZIONE: cancella tutte le impostazioni del dispositivo, quindi prima fai una copia di sicurezza delle impostazioni, poi installa il file e ripristinale. Dopo, ogni aggiornamento successivo via Wi-Fi funziona da questa app. Se hai già installato il firmware originale con il web flasher e usato l'opzione di cancellazione, sei a posto e puoi aggiornare subito. Se ti serve un -full.bin per il tuo dispositivo, chiedi al team MT_SW e indica quale hardware hai.</string>

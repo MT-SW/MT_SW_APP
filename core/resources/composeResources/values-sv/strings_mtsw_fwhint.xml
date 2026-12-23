@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="firmware_update_get_hint">Du kan installera MT_SW_FIRMWARE här: välj en version i listan. Du kan också ladda ned en fil från GitHub och installera den som lokal fil.</string>
+    <string name="firmware_update_get_pick">Välj i listan</string>
+    <string name="firmware_update_get_download">Ladda ned från GitHub</string>
+</resources>

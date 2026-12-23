@@ -1384,7 +1384,6 @@
     <string name="firmware_update_disclaimer_title">Päivitysvaroitus</string>
     <string name="firmware_update_disconnect_warning">Huom: tämä katkaisee laitteen yhteyden väliaikaisesti päivityksen ajaksi.</string>
     <string name="firmware_update_do_not_close">Älä sulje sovellusta.</string>
-    <string name="firmware_update_download_hint">MT_SW_FIRMWAREn asentamiseksi lataa se ensin GitHubista projektin valitsemasta julkaisusta.</string>
     <string name="firmware_update_downloading">Ladataan laiteohjelmistoa...</string>
     <string name="firmware_update_error">Virhe: %1$s</string>
     <string name="firmware_update_esp_full_bin_body">OTA-päivitys tästä sovelluksesta toimii ESP32-laitteella vasta, kun olet kerran asentanut erityisen täyden tiedoston (-full.bin). Tiedosto on asennettava verkkosivun kautta (alkuperäinen mesh-flasher tai muu); sen asentaminen tästä sovelluksesta ei onnistu. VAROITUS: tämä tiedosto poistaa kaikki laitteen asetukset, joten tee ensin asetusten varmuuskopio, asenna tiedosto ja palauta asetukset. Sen jälkeen jokainen seuraava päivitys Wi-Fi:n kautta toimii tästä sovelluksesta. Jos olet aiemmin asentanut alkuperäisen laiteohjelmiston flasher-sivun kautta ja käyttänyt tyhjennysvaihtoehtoa, asia on jo kunnossa ja voit päivittää heti. Jos tarvitset laitteellesi -full.bin-tiedoston, ota yhteyttä MT_SW-tiimiin ja kerro, mikä laitteisto sinulla on.</string>

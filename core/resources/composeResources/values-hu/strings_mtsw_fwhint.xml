@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="firmware_update_get_hint">Az MT_SW_FIRMWARE itt telepíthető: válassz verziót a listából. Letölthetsz fájlt a GitHubról is, és helyi fájlként telepítheted.</string>
+    <string name="firmware_update_get_pick">Választás a listából</string>
+    <string name="firmware_update_get_download">Letöltés a GitHubról</string>
+</resources>

@@ -1949,7 +1949,6 @@
     <string name="firmware_update_disconnect_warning">Nóta: Idirscaoilfidh sé seo an gléas go sealadach le linn an nuashonraithe.</string>
     <string name="firmware_update_do_not_close">Ná dún an aip.</string>
     <string name="firmware_update_done">Déanta</string>
-    <string name="firmware_update_download_hint">Chun MT_SW_FIRMWARE a shuiteáil, íoslódáil ar dtús é ó scaoileadh roghnaithe den tionscadal ar GitHub.</string>
     <string name="firmware_update_downloading">Firmware á íoslódáil...</string>
     <string name="firmware_update_downloading_percent">Firmware á íoslódáil... %1$d%</string>
     <string name="firmware_update_enabling_dfu">Mód DFU á chumasú...</string>

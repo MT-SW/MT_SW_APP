@@ -1447,7 +1447,6 @@
     <string name="firmware_update_disclaimer_title">更新警告</string>
     <string name="firmware_update_disconnect_warning">注意：更新期间设备将暂时断开连接。</string>
     <string name="firmware_update_do_not_close">请勿关闭应用。</string>
-    <string name="firmware_update_download_hint">要安装MT_SW_FIRMWARE，请先从GitHub上项目所选的发布版本中下载。</string>
     <string name="firmware_update_downloading">正在下载固件…</string>
     <string name="firmware_update_error">错误：%1$s</string>
     <string name="firmware_update_esp_full_bin_body">通过无线网络（OTA）从本应用更新，在ESP32上只有在您已经用特殊的完整文件（-full.bin）刷写过一次之后才可行。该文件必须通过网页刷写（原版Meshtastic网页刷写工具或其他工具）；通过本应用刷写将不起作用。警告：这会清除设备上的所有设置，因此请先备份设置，再刷写该文件并恢复设置。之后，每次通过Wi-Fi的更新都可以从本应用完成。如果您已用原版固件通过网页刷写工具刷写过并使用了擦除选项，那么已经满足条件，可以直接更新。如果您的设备需要-full.bin文件，请联系MT_SW团队并说明您的硬件型号。</string>

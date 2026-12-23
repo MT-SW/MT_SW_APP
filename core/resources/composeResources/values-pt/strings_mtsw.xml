@@ -1479,7 +1479,6 @@
     <string name="firmware_update_disclaimer_title">Aviso de atualização</string>
     <string name="firmware_update_disconnect_warning">Nota: isto vai desligar temporariamente o dispositivo durante a atualização.</string>
     <string name="firmware_update_do_not_close">Não feche a aplicação.</string>
-    <string name="firmware_update_download_hint">Para instalar o MT_SW_FIRMWARE, transfira-o primeiro de um lançamento escolhido do projeto no GitHub.</string>
     <string name="firmware_update_downloading">A transferir firmware...</string>
     <string name="firmware_update_downloading_percent">A transferir firmware... %1$d%</string>
     <string name="firmware_update_enabling_dfu">A ativar o modo DFU...</string>

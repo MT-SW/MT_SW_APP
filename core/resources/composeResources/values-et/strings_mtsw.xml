@@ -1403,7 +1403,6 @@
     <string name="firmware_update_disclaimer_title">Uuenduse hoiatus</string>
     <string name="firmware_update_disconnect_warning">Märkus: see katkestab seadme ühenduse uuenduse ajaks ajutiselt.</string>
     <string name="firmware_update_do_not_close">Ära sulge rakendust.</string>
-    <string name="firmware_update_download_hint">MT_SW_FIRMWARE paigaldamiseks laadi see esmalt alla projekti valitud väljaandest GitHubis.</string>
     <string name="firmware_update_downloading">Püsivara allalaadimine...</string>
     <string name="firmware_update_error">Viga: %1$s</string>
     <string name="firmware_update_esp_full_bin_body">OTA-uuendus (õhu kaudu) selle rakendusega töötab ESP32 seadmel alles pärast spetsiaalse täisfaili (-full.bin) ühekordset paigaldamist. See fail tuleb paigaldada veebilehelt (originaalne mesh flasher või mõni muu); selle paigaldamine seda rakendust kasutades ei tööta. HOIATUS: see fail kustutab seadme kõik seaded, seega tee esmalt seadete varukoopia, paigalda fail ja taasta seaded. Pärast seda töötab iga järgmine uuendus Wi-Fi kaudu sellest rakendusest. Kui oled juba originaalse püsivara paigaldanud veebiflasheriga ja kasutanud kustutamise valikut, on see juba tehtud ja võid kohe uuendada. Kui vajad oma seadme jaoks -full.bin faili, küsi MT_SW meeskonnalt ja ütle, millist riistvara sul on.</string>

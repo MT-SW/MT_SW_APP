@@ -1877,7 +1877,6 @@
     <string name="firmware_update_disconnect_warning">Poznámka: Počas aktualizácie sa zariadenie dočasne odpojí.</string>
     <string name="firmware_update_do_not_close">Nezatvárajte aplikáciu.</string>
     <string name="firmware_update_done">Done</string>
-    <string name="firmware_update_download_hint">Ak chcete nainštalovať MT_SW_FIRMWARE, najprv ho stiahnite z vybraného vydania projektu na GitHube.</string>
     <string name="firmware_update_downloading">Sťahovanie firmvéru...</string>
     <string name="firmware_update_downloading_percent">Sťahovanie firmvéru... %1$d%</string>
     <string name="firmware_update_enabling_dfu">Zapínanie režimu DFU...</string>

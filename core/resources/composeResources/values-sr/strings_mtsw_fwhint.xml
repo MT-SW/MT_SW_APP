@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="firmware_update_get_hint">MT_SW_FIRMWARE можете инсталирати овде: изаберите верзију са листе. Можете и да преузмете датотеку са GitHub-а и инсталирате је као локалну датотеку.</string>
+    <string name="firmware_update_get_pick">Изабери са листе</string>
+    <string name="firmware_update_get_download">Преузми са GitHub-а</string>
+</resources>

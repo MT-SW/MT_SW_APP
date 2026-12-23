@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="firmware_update_get_hint">يمكنك تثبيت MT_SW_FIRMWARE من هنا: اختر إصدارًا من القائمة. ويمكنك أيضًا تنزيل ملف من GitHub وتثبيته كملف محلي.</string>
+    <string name="firmware_update_get_pick">اختر من القائمة</string>
+    <string name="firmware_update_get_download">تنزيل من GitHub</string>
+</resources>

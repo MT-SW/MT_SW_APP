@@ -93,7 +93,6 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigationevent.NavigationEventInfo
@@ -148,7 +147,6 @@ import org.meshtastic.core.resources.firmware_maintenance_upgrade_bootloader_act
 import org.meshtastic.core.resources.firmware_maintenance_upgrade_confirm_text
 import org.meshtastic.core.resources.firmware_maintenance_upgrade_confirm_title
 import org.meshtastic.core.resources.firmware_nrf_tools_bootloader
-import org.meshtastic.core.resources.firmware_pick_version_manual
 import org.meshtastic.core.resources.firmware_recovery_button
 import org.meshtastic.core.resources.firmware_recovery_explanation
 import org.meshtastic.core.resources.firmware_source_mtsw
@@ -188,9 +186,11 @@ import org.meshtastic.core.resources.firmware_update_dfu_stop
 import org.meshtastic.core.resources.firmware_update_dfu_title
 import org.meshtastic.core.resources.firmware_update_dfu_update_mode
 import org.meshtastic.core.resources.firmware_update_done
-import org.meshtastic.core.resources.firmware_update_download_hint
 import org.meshtastic.core.resources.firmware_update_esp_full_bin_body
 import org.meshtastic.core.resources.firmware_update_esp_full_bin_title
+import org.meshtastic.core.resources.firmware_update_get_download
+import org.meshtastic.core.resources.firmware_update_get_hint
+import org.meshtastic.core.resources.firmware_update_get_pick
 import org.meshtastic.core.resources.firmware_update_keep_going
 import org.meshtastic.core.resources.firmware_update_local_file
 import org.meshtastic.core.resources.firmware_update_mode_bluetooth
@@ -271,6 +271,7 @@ import org.meshtastic.core.resources.skip
 import org.meshtastic.core.resources.unknown
 import org.meshtastic.core.resources.unknown_device
 import org.meshtastic.core.ui.component.Button
+import org.meshtastic.core.ui.component.ButtonRow
 import org.meshtastic.core.ui.component.DeviceHardwareImage
 import org.meshtastic.core.ui.component.DropdownMenu
 import org.meshtastic.core.ui.component.FloatingBarUnderlap
@@ -857,7 +858,17 @@ private fun FirmwareContentColumn(
             Spacer(Modifier.height(16.dp))
         }
         if (state is FirmwareUpdateState.Ready || state is FirmwareUpdateState.ChoosePort) {
-            FirmwareDownloadHint()
+            // A connected board the app does not know takes only an own file, so the list is not offered to it.
+            val ready = state as? FirmwareUpdateState.Ready
+            val listOffered =
+                ready != null &&
+                    !ready.isRecovery &&
+                    selectedReleaseType != FirmwareReleaseType.MTSW &&
+                    (LocalStandaloneChoice.current != null || !ready.deviceHardware.isUnidentified)
+            FirmwareDownloadHint(
+                onPickFromList =
+                { actions.onReleaseTypeSelect(FirmwareReleaseType.MTSW) }.takeIf { listOffered },
+            )
             Spacer(Modifier.height(16.dp))
         }
         // Held here so an opened Details stays open as the run moves on, and into the failure that ends it.
@@ -1120,27 +1131,27 @@ private fun ReadyState(
         Spacer(Modifier.height(16.dp))
     }
 
-    // Without a connection the list stands next to the model; with one it is offered here.
-    if (!state.isRecovery && LocalStandaloneChoice.current == null && actions.versions.isNotEmpty()) {
-        val ownFileMode = selectedReleaseType == FirmwareReleaseType.LOCAL
-        // The model (ours, and instead of an own file) and the version: two small fields side by side.
+    // Without a connection the list stands next to the model; with one it is offered here. An own file has no choice
+    // of model or version: it goes to the connected device, and another one is picked in "Other device".
+    val fromRelease = !state.isRecovery && selectedReleaseType != FirmwareReleaseType.LOCAL
+    if (fromRelease && LocalStandaloneChoice.current == null && actions.versions.isNotEmpty()) {
+        // The model (ours only) and the version: two small fields side by side.
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            if (ownFileMode || selectedReleaseType == FirmwareReleaseType.MTSW) {
+            if (selectedReleaseType == FirmwareReleaseType.MTSW) {
                 ModelPicker(state.deviceHardware, actions.connectedModels, actions.onSelectModel, Modifier.weight(1f))
             }
             VersionPicker(
                 releases = actions.versions,
-                selected = state.release.takeUnless { ownFileMode },
+                selected = state.release,
                 loading = false,
                 onSelect = actions.onSelectRelease,
-                emptyLabel = if (ownFileMode) Res.string.firmware_pick_version_manual else null,
                 modifier = Modifier.weight(1f),
             )
         }
         Spacer(Modifier.height(16.dp))
     }
 
-    if (!state.isRecovery) SavedFirmwareChoice(actions, device.platformioTarget, state.release?.id)
+    if (fromRelease) SavedFirmwareChoice(actions, device.platformioTarget, state.release?.id)
 
     if ((device.isNrf52Arc || device.isUnidentified) && !state.isRecovery) {
         // Over Bluetooth the bootloader itself says which eraser fits, so any known nRF52 will do.
@@ -1583,7 +1594,6 @@ private fun VersionPicker(
     selected: FirmwareRelease?,
     loading: Boolean,
     onSelect: (FirmwareRelease) -> Unit,
-    emptyLabel: StringResource? = null,
     modifier: Modifier = Modifier,
 ) {
     // Both sources can share a list: ours are marked, the version numbers alone would not tell.
@@ -1601,12 +1611,11 @@ private fun VersionPicker(
             value =
             selected?.let(::label)
                 ?: stringResource(
-                    emptyLabel
-                        ?: if (loading) {
-                            Res.string.firmware_update_models_loading
-                        } else {
-                            Res.string.firmware_update_version_none
-                        },
+                    if (loading) {
+                        Res.string.firmware_update_models_loading
+                    } else {
+                        Res.string.firmware_update_version_none
+                    },
                 ),
             enabled = releases.isNotEmpty(),
             onClick = { versionMenu = true },
@@ -1691,38 +1700,46 @@ private fun RowScope.DeviceModeLabel(icon: ImageVector, label: String) {
     Text(label, maxLines = 2, textAlign = TextAlign.Center, modifier = Modifier.weight(1f, fill = false))
 }
 
-/** Where MT_SW_FIRMWARE is installed from: it has to be downloaded first, from a chosen release of its project. */
+/** How to get MT_SW_FIRMWARE: a version picked from the list in this updater, or a file downloaded from GitHub. */
 @Composable
-private fun FirmwareDownloadHint() {
+private fun FirmwareDownloadHint(onPickFromList: (() -> Unit)?) {
     val uriHandler = LocalUriHandler.current
     StyledCard(
         baseColor = MaterialTheme.colorScheme.surfaceVariant,
         modifier = Modifier.fillMaxWidth(),
     ) {
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(12.dp),
-            modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+        Column(
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+            modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp),
         ) {
-            Icon(MeshtasticIcons.Info, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
-            Column(modifier = Modifier.weight(1f)) {
+            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                Icon(MeshtasticIcons.Info, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
                 Text(
-                    stringResource(Res.string.firmware_update_download_hint),
+                    stringResource(Res.string.firmware_update_get_hint),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.weight(1f),
                 )
-                Text(
-                    FIRMWARE_RELEASES_URL.removePrefix("https://"),
-                    modifier =
-                    Modifier.clickable(role = Role.Button) {
+            }
+            ButtonRow {
+                if (onPickFromList != null) {
+                    Button(
+                        onClick = {
+                            Logger.i { "Firmware update: MT_SW_FIRMWARE list opened from the hint" }
+                            onPickFromList()
+                        },
+                    ) {
+                        Text(stringResource(Res.string.firmware_update_get_pick))
+                    }
+                }
+                OutlinedButton(
+                    onClick = {
                         Logger.i { "Firmware update: link to the MT_SW_FIRMWARE releases opened" }
                         uriHandler.openUri(FIRMWARE_RELEASES_URL)
-                    }
-                        .padding(vertical = 4.dp),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.primary,
-                    textDecoration = TextDecoration.Underline,
-                )
+                    },
+                ) {
+                    Text(stringResource(Res.string.firmware_update_get_download))
+                }
             }
         }
     }

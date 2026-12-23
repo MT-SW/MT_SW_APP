@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="firmware_update_get_hint">Podeu instal·lar MT_SW_FIRMWARE aquí mateix: trieu una versió de la llista. També podeu baixar un fitxer de GitHub i instal·lar-lo com a fitxer local.</string>
+    <string name="firmware_update_get_pick">Tria de la llista</string>
+    <string name="firmware_update_get_download">Baixa de GitHub</string>
+</resources>

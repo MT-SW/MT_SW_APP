@@ -1603,7 +1603,6 @@
     <string name="firmware_update_disclaimer_title">更新警告</string>
     <string name="firmware_update_disconnect_warning">注意：更新期間，裝置會暫時斷線。</string>
     <string name="firmware_update_do_not_close">請勿關閉應用程式。</string>
-    <string name="firmware_update_download_hint">若要安裝 MT_SW_FIRMWARE，請先從 GitHub 上專案所選的發行版本下載。</string>
     <string name="firmware_update_downloading">正在下載韌體……</string>
     <string name="firmware_update_error">錯誤：%1$s</string>
     <string name="firmware_update_esp_full_bin_body">從本應用程式透過空中無線更新（OTA）在 ESP32 上運作，前提是您已經燒錄過一次特殊的完整檔案（-full.bin）。該檔案必須透過網頁燒錄（原版 mesh 網頁燒錄工具或其他工具）燒錄；透過本應用程式燒錄將無法運作。警告：此檔案會清除裝置的所有設定，因此請先備份設定，再燒錄檔案並還原設定。之後，每次透過 Wi-Fi 的更新都能從本應用程式進行。如果您已用網頁燒錄工具燒錄過原版韌體並使用過清除選項，則已經符合條件，可以立即更新。如果您需要適用於您裝置的 -full.bin，請聯絡 MT_SW 團隊，並說明您使用的硬體。</string>

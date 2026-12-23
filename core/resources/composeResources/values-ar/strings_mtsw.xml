@@ -1959,7 +1959,6 @@
     <string name="firmware_update_disconnect_warning">ملاحظة: سيُفصل جهازك مؤقتاً أثناء التحديث.</string>
     <string name="firmware_update_do_not_close">لا تُغلق التطبيق.</string>
     <string name="firmware_update_done">تم</string>
-    <string name="firmware_update_download_hint">لتثبيت MT_SW_FIRMWARE، نزّله أولاً من الإصدار المختار للمشروع على GitHub.</string>
     <string name="firmware_update_downloading">جارٍ تنزيل firmware...</string>
     <string name="firmware_update_downloading_percent">جارٍ تنزيل firmware... %1$d%</string>
     <string name="firmware_update_enabling_dfu">جارٍ تفعيل وضع DFU...</string>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="firmware_update_get_hint">Þú getur sett MT_SW_FIRMWARE upp hér: veldu útgáfu af listanum. Þú getur líka sótt skrá af GitHub og sett hana upp sem staðbundna skrá.</string>
+    <string name="firmware_update_get_pick">Velja af listanum</string>
+    <string name="firmware_update_get_download">Sækja af GitHub</string>
+</resources>

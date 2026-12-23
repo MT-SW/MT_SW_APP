@@ -1610,7 +1610,6 @@
     <string name="firmware_update_disclaimer_title">Varning vid uppdatering</string>
     <string name="firmware_update_disconnect_warning">Obs: Detta kopplar tillfälligt bort din enhet under uppdateringen.</string>
     <string name="firmware_update_do_not_close">Stäng inte appen.</string>
-    <string name="firmware_update_download_hint">Om du vill installera MT_SW_FIRMWARE, ladda först ner den från en vald utgåva av projektet på GitHub.</string>
     <string name="firmware_update_downloading">Laddar ner firmware...</string>
     <string name="firmware_update_enabling_dfu">Aktiverar DFU-läge...</string>
     <string name="firmware_update_error">Fel: %1$s</string>
