@@ -106,11 +106,16 @@ Nyttig for å overvåke solladning eller batterihelse på fjerntliggende noder.
    - **Air Quality Metrics** — partikkel- og CO₂-avlesninger
    - **Power Metrics** — spennings- og strømavlesninger per kanal
 
-   Environment har en ekstra bryter, **Show on device screen**, for å vise avlesningene på nodens egen skjerm, og **Display Fahrenheit** for å vise temperaturene der i Fahrenheit. Power har **Power Screen** til samme formål.
+   Environment har en ekstra bryter, **Show on device screen**, for å vise avlesningene på nodens egen
+   skjerm, og **Display Fahrenheit** for å vise temperaturene der i Fahrenheit. Power har
+   **Power Screen** til samme formål.
 
 ### Velge intervall
 
-Dette er veiledende verdier, ikke faste tidsplaner. På et overbelastet mesh-nett går fastvaren automatisk over til lengre intervaller basert på hvor mange noder som er på nett, så du trenger ikke å justere dem manuelt etter nettstørrelse. Forleng dem bevisst bare for å spare batteri.
+Dette er veiledende verdier, ikke faste tidsplaner. På et overbelastet mesh-nett går fastvaren automatisk over til lengre
+intervaller basert på hvor mange noder som er på nett, så du trenger ikke å justere dem manuelt etter nettstørrelse.
+Forleng dem bevisst bare for å spare batteri.
+
 
 ## Luftkvalitetsmålinger
 

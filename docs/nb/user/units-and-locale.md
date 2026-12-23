@@ -145,13 +145,17 @@ Noen telefoner tilbyr ikke menyen **Regional preferences** i det hele tatt, og v
 
 ### Overstyr enhetene i appen
 
-Ikke alle enheter kan uttrykke alle innstillinger — noen produsentversjoner har ingen regionale innstillinger i det hele tatt, noen tilbyr bare én engelsk variant, og britiske regioner er imperiske for avstand selv om du heller vil lese høyde i meter. For disse tilfellene har appen sin egen bryter:
+Ikke alle enheter kan uttrykke alle innstillinger — noen produsentversjoner har ingen regionale innstillinger i det hele tatt, noen tilbyr
+bare én engelsk variant, og britiske regioner er imperiske for avstand selv om du heller vil lese høyde i
+meter. For disse tilfellene har appen sin egen bryter:
 
 1. I MT_SW åpner du **Settings → Units**
 2. Velg **System default**, **Metric** eller **Imperial**
 3. Alle skjermer oppdateres med en gang — ingen omstart nødvendig
 
-**System default** følger telefonens eller datamaskinens region- og måleinnstillinger. Tvinger du **Metric** eller **Imperial**, gjelder det for alt, også temperatur (metrisk → °C, imperisk → °F), selv der systemets egne regionale innstillinger sier noe annet. Innstillingen finnes både på Android og på desktop.
+**System default** følger telefonens eller datamaskinens region- og måleinnstillinger. Tvinger du **Metric** eller **Imperial**,
+gjelder det for alt, også temperatur (metrisk → °C, imperisk → °F), selv der systemets egne regionale innstillinger sier noe annet.
+Innstillingen finnes både på Android og på desktop.
 
 ## Relaterte emner
 

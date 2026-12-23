@@ -132,7 +132,8 @@ offentlig.
 
 Styrer hvilke telemetridata noden deler med mesh-nettet. Telemetri omfatter enhetens helse (batteri, oppetid) og data fra miljøsensorer (temperatur, luftfuktighet, trykk).
 
-Hver av de fire måle-gruppene har sin egen bryter og sitt eget intervall, slik at du kan rapportere batterihelse ofte og sensorer sjelden. Intervallene går fra 30 minutter til 72 timer.
+Hver av de fire måle-gruppene har sin egen bryter og sitt eget intervall, slik at du kan rapportere batterihelse ofte og
+sensorer sjelden. Intervallene går fra 30 minutter til 72 timer.
 
 | Innstilling | Beskrivelse | Standard |
 |---------|-------------|---------|
@@ -165,7 +166,8 @@ Forhåndsdefinerte meldinger som kan velges med nodens fysiske knapper (for node
 | Up/Down/Select Input | Et eget, enklere inndataoppsett med opp-/ned-/velg-knapper i stedet for en koder | Av |
 
 Noen kort med innebygde dreiekodere eller taster leveres med inndatainnstillingene allerede fylt ut. To eldre felt,
-**Canned message enabled** og **Allow input source**, vises bare for en node med fastvare eldre enn 2.7, eller mens de fortsatt har en verdi.
+**Canned message enabled** og **Allow input source**, vises bare for en node med fastvare eldre enn 2.7,
+eller mens de fortsatt har en verdi.
 
 ### Audio-modul
 
@@ -251,7 +253,8 @@ Statusmeldingen har ingen modulskjerm. Den redigeres sammen med resten av nodens
 
 ### Mesh Beacon-modul
 
-Kringkaster en invitasjon til mesh-nettet ditt, og mottar invitasjoner fra andre. Oppføringen vises bare på noder med fastvare 2.8.0 eller nyere. Se [Local Mesh Discovery](discovery) for hele
+Kringkaster en invitasjon til mesh-nettet ditt, og mottar invitasjoner fra andre. Oppføringen vises bare
+på noder med fastvare 2.8.0 eller nyere. Se [Local Mesh Discovery](discovery) for hele
 gjennomgangen.
 
 ### TAK-modul
@@ -291,16 +294,22 @@ Fjernadministrasjon endrer en annen nodes innstillinger over mesh-nettet. Målno
 
 **Settings → Backup & Restore** skriver hele konfigurasjonen til den tilkoblede noden til en fil med
 **Export configuration**, og leser en lagret fil inn igjen med **Import configuration**.
-Innstillinger for Traffic Management eksporteres, men brukes ikke ved import. Eksporter før en fabrikkinnstilling, eller for å kopiere ett nodeoppsett over på en annen. Seksjonen vises bare for din egen node, ikke ved fjernadministrasjon.
+Innstillinger for Traffic Management eksporteres, men brukes ikke ved import. Eksporter før en fabrikkinnstilling,
+eller for å kopiere ett nodeoppsett over på en annen. Seksjonen vises bare for din egen node,
+ikke ved fjernadministrasjon.
 
 Den samme seksjonen sikkerhetskopierer appens egne data for en node: meldingene og nodene slik de er lagret i appen,
 ikke nodens innstillinger.
 
 - **Back up app data** lagrer disse dataene i en fil som er oppkalt etter noden og datoen.
-- **Restore app data** erstatter appens meldinger og noder for den noden med en sikkerhetskopi, etter en bekreftelse. Den godtar bare en uskadet sikkerhetskopi laget av en app med samme databaseversjon.
-  Gjenopprettingen trer i kraft etter at du har startet appen på nytt og koblet til den noden igjen.
+- **Restore app data** erstatter appens meldinger og noder for den noden med en sikkerhetskopi, etter en bekreftelse. Den godtar bare
+  en uskadet sikkerhetskopi laget av en app med samme databaseversjon. Gjenopprettingen trer i kraft
+  etter at du har startet appen på nytt og koblet til den noden igjen.
 
-Begge kobler først fra noden, etter å ha spurt, og virker på dataene til noden som var tilkoblet. Uten tilkoblet node virker de på noden som sist var tilkoblet. De er deaktivert, med linjen *Connect to a radio first. There is no app data to back up or restore yet.*, til appen har lagret data for en eller annen node.
+Begge kobler først fra noden, etter å ha spurt, og virker på dataene til noden som var tilkoblet.
+Uten tilkoblet node virker de på noden som sist var tilkoblet.
+De er deaktivert, med linjen
+*Connect to a radio first. There is no app data to back up or restore yet.*, til appen har lagret data for en eller annen node.
 
 ### Avansert
 
@@ -314,10 +323,15 @@ Rydder noder ut av nodedatabasen din — fra appens kopi *og* fra nodens egen, s
 visningen. De to filtrene kombineres i stedet for å virke hver for seg; skjermen sier det som
 *Selections are additive*.
 
-- **Clean up nodes last seen older than N days** — brukes alltid. Glideren går fra 7 dager til 365 og starter på 30; med **Clean up only unknown nodes** på synker minimumsverdien til 0.
-- **Clean up only unknown nodes** — begrenser den samme rydding til noder som aldri har sendt brukerinformasjonen sin. Aldersgrensen gjelder fortsatt i tillegg.
+- **Clean up nodes last seen older than N days** — brukes alltid. Glideren går fra 7 dager til 365 og starter på 30;
+  med **Clean up only unknown nodes** på synker minimumsverdien til 0.
+- **Clean up only unknown nodes** — begrenser den samme rydding til noder som aldri har sendt brukerinformasjonen sin.
+  Aldersgrensen gjelder fortsatt i tillegg.
 
-Skjermen viser nodene som står i kø for sletting når du endrer filtrene. **Clean Now** utfører rydding, etter en ny bekreftelse, og det kan ikke angres. Favorittnoder, ignorerte noder og noder med en offentlig nøkkel hørt de siste sju dagene fjernes aldri, uansett filtrene — derfor kan køen være kortere enn du forventer.
+Skjermen viser nodene som står i kø for sletting når du endrer filtrene. **Clean Now** utfører rydding, etter en ny
+bekreftelse, og det kan ikke angres. Favorittnoder, ignorerte noder og noder med en offentlig nøkkel
+hørt de siste sju dagene fjernes aldri, uansett filtrene —
+derfor kan køen være kortere enn du forventer.
 
 #### Debug Panel
 
@@ -340,7 +354,8 @@ bare når din egen node er valgt. Den inneholder, i rekkefølge:
 - **Export rangetest packets**, **Export all packets** og **Export node database**.
 - **Node Layout** — hvor mye detalj hver rad i nodelisten viser.
 - **Wi-Fi Provisioning for mPWRD-OS** — se [Connections](connections).
-- **Message Filter** — skjuler innkommende meldinger som inneholder ord du lister opp. Uten konfigurerte ord gjør den ingenting.
+- **Message Filter** — skjuler innkommende meldinger som inneholder ord du lister opp. Uten konfigurerte ord
+  gjør den ingenting.
 - **System AI** — vises bare der appfunksjoner er tilgjengelig; se
   [App Functions](app-functions).
 
@@ -354,15 +369,19 @@ avslutter skjermen.
 **Settings → About** viser appens egen identitet i stedet for nodens, i tre seksjoner:
 
 - **What is MT_SW?** — en kort beskrivelse av prosjektet.
-- **Apps** — åpnes med **Need Hardware?**, et roterende karusell med populære enheter som lenker til der du kan kjøpe en. Den viser også GitHub-depotet, den kjørende appversjonen og
+- **Apps** — åpnes med **Need Hardware?**, et roterende karusell med populære enheter som lenker til der du kan kjøpe en.
+  Den viser også GitHub-depotet, den kjørende appversjonen og
   **Acknowledgements** (se neste avsnitt).
-- **Project information** — lenker til nettsiden, til denne dokumentasjonen og til GNU GPL v3-lisensen appen er utgitt under.
+- **Project information** — lenker til nettsiden, til denne dokumentasjonen og til GNU GPL v3-lisensen
+  appen er utgitt under.
 
-Bunnteksten oppgir opphavsretten og at appen er fri programvare uten garanti, som du kan videredistribuere under samme lisens.
+Bunnteksten oppgir opphavsretten og at appen er fri programvare uten garanti, som du kan
+videredistribuere under samme lisens.
 
 ### Acknowledgements
 
-Åpnes fra **About**, og lister opp alle åpen kildekode-biblioteker appen inneholder, med lisensen deres, generert ved bygging med AboutLibraries.
+Åpnes fra **About**, og lister opp alle åpen kildekode-biblioteker appen inneholder, med lisensen deres,
+generert ved bygging med AboutLibraries.
 
 ### Feilsøking av fjernadministrasjon
 
