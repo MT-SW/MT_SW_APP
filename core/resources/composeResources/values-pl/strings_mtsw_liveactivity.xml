@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="live_activity_info">Gdy radio jest połączone, iPhone pokazuje kartę z liczbami o sieci na ekranie blokady, w centrum powiadomień i na Dynamic Island. Wyłącz, aby się nie pojawiała. iPhone nie pozwala ustawiać tych miejsc osobno.</string>
+    <string name="live_activity_info">Gdy radio jest połączone, iPhone pokazuje kartę z danymi o sieci na ekranie blokady, w centrum powiadomień i na Dynamic Island. Wyłącz, aby się nie pojawiała. iPhone nie pozwala włączać ani wyłączać tych miejsc osobno.</string>
     <string name="live_activity_switch">Karta na ekranie blokady i Dynamic Island</string>
 </resources>
