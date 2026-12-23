@@ -112,7 +112,7 @@
     <string name="ai_desc_07">A small model that handles tools and reasoning well; its Polish is weaker than the Google and Bielik models.</string>
     <string name="ai_desc_08">A mid-size model that uses the app\'s tools well.</string>
     <string name="ai_desc_09">A very large model that uses only part of itself while working (3 billion parameters). Only for computers with a lot of RAM.</string>
-    <string name="ai_desc_10">The biggest and newest Qwen in this list. Needs a lot of memory (about 20 GB).</string>
+    <string name="ai_desc_10">A large Qwen model. Needs a lot of memory (about 20 GB).</string>
     <string name="ai_desc_11">The smallest Polish model from SpeakLeash: light, handles Polish well in simple conversations.</string>
     <string name="ai_desc_12">A Polish model from SpeakLeash, small; very good Polish.</string>
     <string name="ai_desc_13">A Polish model from SpeakLeash, a slimmed-down 11B: good Polish, lower requirements.</string>
