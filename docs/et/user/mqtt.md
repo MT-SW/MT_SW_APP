@@ -3,7 +3,7 @@ title: MQTT
 parent: Kasutusjuhend
 nav_order: 11
 last_updated: 2026-12-22
-description: Silda oma võrk internetiga – MQTT maakleri seadistamine, krüpteerimiskihid ja kaardiaruandlus.
+description: Bridge your mesh to the internet — MQTT broker setup, encryption layers, and map reporting.
 aliases:
   - mqtt
   - internet-bridge
@@ -12,181 +12,154 @@ aliases:
 
 # MQTT
 
-MQTT ühendab MT_SW võrgu internetiga, võimaldades raadiolevi ulatusest kaugemale ulatuvat pikamaasidet.
+MQTT ühendab sinu kärgvõrgu internetiga ja võimaldab suhtlust väljaspool raadiolevi ulatust.
 
 ## Ülevaade
 
-MQTT moodul ühendab sinu sõlme MQTT vahendajaga, võimaldades:
-
-- Sõnumid interneti kaudu erinevate füüsiliste võrkude sõlmedeni jõudmiseks
-- Integration with home automation and monitoring systems
-- Sõlmede asukoha avaldamine avalikul MT_SW kaardil
-- Custom data pipelines for logging and alerting
+MQTT moodul ühendab sinu sõlme MQTT-vahendajaga (broker) ja võimaldab:
+- sõnumitel jõuda internetikaudu teistel füüsilistel kärgvõrkudel asuvate sõlmedeni
+- integreerida koduautomaatika ja jälgimissüsteemidega
+- avaldada sõlmede asukohti avalikule kaardile
+- luua kohandatud andmevoogusid logimiseks ja häiretele
 
 ## Kuidas see toimib
 
 ```text
-[Your Node] → Radio → [Gateway Node with Wi-Fi] → MQTT Broker → [Remote Gateway] → Radio → [Remote Node]
+[Sinu sõlm] → Raadio → [Lüüsisõlm WiFi-ga] → MQTT-vahendaja → [Kaugel lüüs] → Raadio → [Kaugsõlm]
 ```
 
-A gateway node with internet access (Wi-Fi or Ethernet) publishes mesh messages to an MQTT topic. Sama teemaga liitunud kauglüüsid sisestavad need sõnumid oma kohalikku kärgvõrku.
+Internetiühendusega (WiFi või Ethernet) lüüsisõlm avaldab kärgvõrgu sõnumid MQTT-teemale. Samale teemale tellinud kaugsõlmed lisavad need sõnumid oma kohalikku kärgvõrku.
 
-## Sätted
+## Seadistus
 
-### Luba MQTT
+### MQTT sisselülitamine
 
-1. Navigate to **Settings → Module configuration → MQTT**.
-2. Turn on **MQTT Enabled**.
-3. Configure the broker connection:
+1. Ava **Seaded → Mooduli seadistus → MQTT**.
+2. Lülita sisse **MQTT lubatud**.
+3. Seadista vahendajaga ühendus:
 
-| Sätted                  | Kirjeldus                                                                                                                                                   | Vaikimisi                                                                                              |
-| ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
-| **Address**             | MQTT broker hostname. Empty means the public broker                                                                                         | mqtt.meshtastic.org                                                    |
-| **Username**            | Broker authentication                                                                                                                                       | meshdev                                                                                                |
-| **Password**            | Broker authentication                                                                                                                                       | large4cats                                                                                             |
-| **Encryption Enabled**  | Publish packets still encrypted with the channel key                                                                                                        | Lubatud                                                                                                |
-| **JSON Output Enabled** | Shown only for a node on firmware older than 2.8, or while the setting is still on. See [Message Formats](#message-formats) | Keelatud                                                                                               |
-| **TLS Enabled**         | Secure connection to broker                                                                                                                                 | Keelatud                                                                                               |
-| **Root Topic**          | Base topic for messages. Letters in any script are accepted. An empty field uses the firmware default                       | `msh`, which the node rewrites to `msh/<REGION>` when you set a region while it uses the public broker |
-| **MQTT Client Proxy**   | Relay MQTT through the connected app                                                                                                                        | Keelatud                                                                                               |
-| **Map Reporting**       | Teavita asukoht avalikul kaardil                                                                                                                            | Keelatud                                                                                               |
+| Seade | Kirjeldus | Vaikimisi |
+|---------|-------------|---------|
+| **Aadress** | MQTT-vahendaja hostinimi. Tühi väli tähendab avalikku vahendajat | mqtt.meshtastic.org |
+| **Kasutajanimi** | Vahendaja autentimine | meshdev |
+| **Parool** | Vahendaja autentimine | large4cats |
+| **Krüpteerimine lubatud** | Avaldatavad paketid on endiselt krüpteeritud kanali võtmega | Lubatud |
+| **JSON-väljund lubatud** | Näidatakse ainult sõlmele püsivaraga vanem kui 2.8 või kui seade on veel sees. Vt [Sõnumivormingud](#message-formats) | Keelatud |
+| **TLS lubatud** | Turvaline ühendus vahendajaga | Keelatud |
+| **Juurteema** | Sõnumite põhiteema. Igas kirjasüsteemis tähed on lubatud. Tühi väli kasutab püsivara vaikeväärtust | `msh`, mille sõlm kirjutab ümber `msh/<REGION>`-iks, kui seadistad piirkonna avaliku vahendaja kasutamisel |
+| **MQTT kliendi puhverserver** | Edasta MQTT ühendatud rakenduse kaudu | Keelatud |
+| **Kaardiaruanded** | Edasta asukoht avalikule kaardile | Keelatud |
 
-A root the node would reject turns the field red and blocks **Save**: spaces or control characters, `+` or `#`, a trailing slash, two slashes in a row, or a last segment of `2`. The field takes at most 31 bytes (æ, ø and å count as two) and ignores typing past that.
+Juurteema, mille sõlm tagasi lükkaks, muudab välja punaseks ja blokeerib nupu **Salvesta**: tühikud või juhtmärgid, `+` või `#`, lõpus kaldkriips, kaks kaldkriipsu järjest või viimane osa `2`. Väljale mahub kuni 31 baiti (æ, ø ja å loevad kahe baidina) ja rohkem sisestamist ei võeta vastu.
 
-### Connection Status and Test Connection
+### Ühenduse olek ja ühenduse katse
 
-The top of the MQTT settings screen shows the status of the relay this app runs:
-**Connected**, **Connecting…**, **Reconnecting…**, **Disconnected**, or **Inactive**. It reads
-**Inactive** whenever the app is not relaying, which includes the normal case of a node
-reaching the broker over its own Wi-Fi or Ethernet. The node's own connection to the broker is
-not reported here.
+MQTT seadete ekraani ülaosas näidatakse selle rakenduse käitatava edastuse olekut:
+**Ühendatud**, **Ühendamine…**, **Ühendus taastub…**, **Ühendus katkes** või **Pole aktiivne**. Olek on **Pole aktiivne** alati, kui rakendus ei edasta, sealhulgas tavalisel juhul, kui sõlm jõuab vahendajani oma WiFi või Ethernetiga. Sõlme enda ühendust vahendajaga siin ei näidata.
 
-When the broker accepts the connection but refuses a subscription, the status names the refused
-topics and the broker's reason: _Connected, but the broker refused every topic_ when nothing was
-granted, or _Connected, but the broker refused_ followed by the topics when only some were. A
-broker's access-control list is the usual cause.
+Kui vahendaja aktsepteerib ühenduse, kuid keeldub tellimisest, nimetab olek keeldutud teemad ja vahendaja põhjenduse: *Ühendatud, kuid vahendaja keeldus kõigist teemadest*, kui midagi ei lubatud, või *Ühendatud, kuid vahendaja keeldus*, millele järgnevad teemad, kui ainult osa. Tavaliselt on põhjuseks vahendaja juurdepääsuloend.
 
-**Test connection** probes the broker before you commit the settings to the node, and
-distinguishes the failure modes: the hostname not resolving, the TCP connection being refused,
-TLS failing, the attempt timing out, or the broker rejecting your credentials with a reason.
+**Testi ühendust** kontrollib vahendajat enne, kui seaded sõlme salvestad, ja eristab tõrkeid: hostinimi ei lahene, TCP-ühendus keeldub, TLS ebaõnnestub, katse aegub või vahendaja lükkab sinu andmed põhjusega tagasi.
 
-On desktop, a broker whose certificate comes from a private certificate authority works once that
-authority is trusted by the operating system. Restart the app after adding the authority.
+Töölaual töötab vahendaja, mille sertifikaat tuleb privaatsest sertifikaadiasutusest, niipea kui operatsioonisüsteem seda asutust usaldab. Pärast asutuse lisamist taaskäivita rakendus.
 
-In the web app, the browser reaches a broker only over WebSocket. With a bare broker address,
-the default `mqtt.meshtastic.org` included, **Test connection** and **Find topics near you** stop
-with "A browser reaches MQTT only over WebSocket. Set the broker address to its wss:// URL.", and
-so does the status once **MQTT Client Proxy** has the app relay; without it the status stays
-**Inactive**. This covers only what the app itself connects to; a node reaching the broker over
-its own Wi-Fi is unaffected.
+Veebirakenduses ühendub brauser vahendajaga ainult WebSocketi kaudu. Paljaste vahendaja aadressidega, sealhulgas vaikimisi `mqtt.meshtastic.org`, peatuvad **Testi ühendust** ja **Leia teemad sinu lähedal** teatega „Brauser pääseb MQTT-le ligi ainult WebSocketi kaudu. Määra vahendaja aadressiks selle wss:// URL.", ja samamoodi peatub olek, kui **MQTT kliendi puhverserver** rakendusel edastada; ilma selleta jääb olek **Pole aktiivne**. See kehtib ainult sellele, millega rakendus ise ühendub; sõlme ühendus vahendajaga oma WiFi kaudu ei muutu.
 
-### Find Topics Near You
+### Leia teemad sinu lähedal
 
-The region topic (`msh/US`) carries every gateway in the region. **Find topics near you**, under
-the root topic field, listens to the broker for one minute and lists the narrower roots in use
-around you, with the number of nodes heard on each.
+Piirkonna teema (`msh/US`) kannab kõiki selle piirkonna lüüse. **Leia teemad sinu lähedal** juurteema välja all kuulab vahendajat üks minut ja loetleb sinu ümber kasutusel olevad kitsamad juurteemad koos igal teemal kuulnud sõlmede arvuga.
 
-- **Near you** lists the region, then the country when the broker shows it in use (`msh/EU_868/DE`),
-  then your state or province and city, named from the node's position or, failing that, the
-  location of the phone or computer you use. Place names come from that device's geocoder where it has
-  one (Android), which may look them up online; the location itself never reaches the broker. Community roots whose names don't say where they are (`msh/US/DMV`)
-  follow when they serve your area, from a directory the app refreshes from the Meshtastic API.
-- **Active topics** lists every other root heard. Roots under your state or city come first, then
-  roots in neighboring states, then the rest.
-- **Custom topic** takes any root the node accepts: up to 31 bytes (letters like æ, ø and å take
-  two), no trailing slash, no `+` or `#`. Suggestions keep your place's own letters, so
-  a root like `msh/EU_868/NO/Østlandet` is offered and saved as written.
+- **Sinu lähedal** loetleb piirkonna, siis riigi, kui vahendaja seda kasutuses näitab (`msh/EU_868/DE`), siis sinu osariigi või provintsi ja linna, mis on nimetatud sõlme asukoha või, selle puudumisel, sinu kasutatava telefoni või arvuti asukoha järgi. Kohanimed tulevad selle seadme geokoodijast, kui seal on (Android), mis võib neid otsida internetist; asukoht ise ei jõua kunagi vahendajani. Kogukonna juurteemad, mille nimi ei ütle, kus nad asuvad (`msh/US/DMV`), ilmuvad siis, kui nad teenindavad sinu piirkonda, kataloogist, mida rakendus uuendab MT_SW API-st.
+- **Aktiivsed teemad** loetleb kõik muud kuuldud juurteemad. Sinu osariigi või linna juurteemad tulevad esimesena, seejärel naaberosariikide juurteemad ja ülejäänud.
+- **Oma teema** lubab mis tahes juurteema, mille sõlm aktsepteerib: kuni 31 baiti (tähed nagu æ, ø ja å võtavad kaks), lõpus kaldkriipsu pole, ei `+` ega `#`. Soovitused säilitavad sinu koha omad tähed, nii et juurteema nagu `msh/EU_868/NO/Østlandet` pakutakse ja salvestatakse nii, nagu on kirjutatud.
 
-The finder only subscribes and publishes nothing. Picking a topic fills in the root topic field,
-and nothing reaches the node until you save. It needs the LoRa region to be set. Without a
-location, or on desktop, it still lists the region and every root it hears.
+Leidja ainult tellib ja ei avalda midagi. Teema valimine täidab juurteema välja, ja miski ei jõua sõlmeni enne, kui salvestad. Leidja vajab LoRa piirkonna seadistamist. Ilma asukohata või töölaual loetleb ta siiski piirkonna ja kõik juurteemad, mida kuuleb.
 
-### MQTT Proxy in This App
+### MQTT puhverserver selles rakenduses
 
-If your node has no internet access of its own, it can use the app as its MQTT gateway. Turn on **MQTT Enabled** and **MQTT Client Proxy** in the module config. The app then relays MQTT traffic between the node and the broker over your phone's or computer's internet connection.
+Kui sinu sõlmel pole oma internetiühendust, saab ta kasutada MQTT lüüsina rakendust. Lülita mooduli seadistuses sisse **MQTT lubatud** ja **MQTT kliendi puhverserver**. Rakendus edastab siis MQTT-liikluse sõlme ja vahendaja vahel üle sinu telefoni või arvuti internetiühenduse.
 
-The **MQTT proxy in this app** toggle at the top of the MQTT settings screen shows whether this relay is running and lets you cut it off (or restart it) immediately, without editing and re-saving the node's MQTT configuration. A root topic containing `+` or `#` stops the relay with **MQTT stopped: the root topic contains + or #. Remove it in MQTT settings.** Remove the character, save the MQTT settings, and turn the relay back on once the node reconnects.
+Lüliti **MQTT puhverserver selles rakenduses** MQTT seadete ekraani ülaosas näitab, kas see edastus töötab, ning võimaldab selle kohe välja lülitada (või taaskäivitada), ilma sõlme MQTT-seadistust muutmata ja uuesti salvestamata. Juurteema, mis sisaldab `+` või `#`, peatab edastuse teatega **MQTT peatatud: juurteema sisaldab + või #. Eemalda see MQTT seadetes.** Eemalda märk, salvesta MQTT seaded ja lülita edastus uuesti sisse, kui sõlm on taas ühendatud.
 
-### MT_SW vaikemaakler
+### Vaikimisi avalik vahendaja
 
-Kogukond haldab avaliku vahendajat aadressil `mqtt.meshtastic.org`. This is intended for general use and testing.
+Kogukond haldab avalikku vahendajat aadressil `mqtt.meshtastic.org`. See on mõeldud üldiseks kasutamiseks ja katsetamiseks.
 
-When this app relays MQTT for the node, connections to that broker always use TLS on port 8883 even if **TLS Enabled** is off. That upgrade is the app's own, and the switch says so. A node that reaches the broker over its own Wi-Fi or Ethernet forces nothing: it uses **TLS Enabled** as stored, so turn it on yourself or the node connects in the clear on port 1883. For any other broker the toggle decides in both cases. A port written in the address, as in `broker.example.com:8884`, is kept; without one, TLS uses port 8883 and plain connections use 1883.
+Kui see rakendus edastab sõlme MQTT-d, kasutavad ühendused selle vahendajaga alati TLS-i pordil 8883, isegi kui **TLS lubatud** on väljas. Selle täiustuse teeb rakendus ise ja lüliti ütleb seda. Sõlm, mis jõuab vahendajani oma WiFi või Ethernetiga, ei sunni midagi: ta kasutab **TLS lubatud** väärtust nii, nagu see on salvestatud, seega lülita see ise sisse, muidu ühendub sõlm avalikult pordil 1883. Mis tahes muu vahendaja puhul otsustab lüliti mõlemal juhul. Aadressi sisse kirjutatud port, nagu `broker.example.com:8884`, jääb alles; ilma selleta kasutab TLS porti 8883 ja tavaline ühendus porti 1883.
 
-> 🔒 **Privaatsus:** Avaliku vahendaja sõnumeid saavad lugeda kõik tellijad. Privaatse suhtluse jaoks kasuta alati kanali krüpteerimist.
+> 🔒 **Privaatsus:** Avalikul vahendajal on sõnumid loetavad igale tellijale. Privaatse suhtluse jaoks kasuta alati kanali krüpteerimist.
 
-### Private Broker
+### Privaatne vahendaja
 
-Parema privaatsuse ja kontrolli tagamiseks saad hallata oma MQTT maaklerit:
-
+Parema privaatsuse ja kontrolli jaoks saad käitada oma MQTT-vahendajat:
 - Mosquitto (kerge, avatud lähtekoodiga)
 - HiveMQ
 - EMQX
 
-Konfigureeri oma sõlm nii, et see osutaks sinu privaatsele maaklerile sobivate volitustega.
+Seadista oma sõlm osutama privaatsele vahendajale sobivate andmetega.
 
-## Kaardiaruannete koostamine
+## Kaardiaruanded
 
-When **Map Reporting** is on, your node periodically publishes a map report to the broker. The report goes out unencrypted, whatever keys your channels use, and carries your node id, long and short name, approximate location, hardware model, role, firmware version, LoRa region, modem preset, and primary channel name.
+Kui **Kaardiaruanded** on sisse lülitatud, avaldab sinu sõlm perioodiliselt vahendajale kaardiaruande. Aruanne läheb krüpteerimata, olenemata sellest, milliseid võtmeid sinu kanalid kasutavad, ja sisaldab sinu sõlme ID-d, pikka ja lühikest nime, ligikaudset asukohta, riistvaramudelit, rolli, püsivara versiooni, LoRa piirkonda, modemi eelseadet ja peamise kanali nime.
 
-Turning it on opens a consent card. Turn on **I agree.** and choose a **Map Publish Interval** of one hour or more — the screen will not save until you do. A slider, with no label of its own, sets the position precision from 12 to 15, and the app shows the resulting accuracy as a ± distance, so you can publish an approximate location rather than an exact one.
+Sisselülitamine avab nõusoleku kaardi. Lülita sisse **Nõustun.** ja vali **Kaardi avaldamise intervall** vähemalt üks tund — ekraan ei salvesta enne, kui seda teed. Liugur, millel pole oma silti, seab asukoha täpsuse 12 kuni 15; rakendus näitab tulemuseks olevat täpsust ± vahemaana, nii et saad avaldada ligikaudse asukoha täpse asemel.
 
-Reports appear at [meshmap.net](https://meshmap.net) and similar community map services.
+Aruanded ilmuvad lehele [meshmap.net](https://meshmap.net) ja sarnastele kogukonna kaarditeenustele.
 
-> 🔒 **Privacy:** A map report is readable by anyone subscribed to the broker. Leave **Map Reporting** off if you do not want your approximate location published.
+> 🔒 **Privaatsus:** Kaardiaruanne on loetav igale vahendaja tellijale. Jäta **Kaardiaruanded** välja lülitatuks, kui ei soovi oma ligikaudset asukohta avaldada.
 
 ## Üleslink vs allalink
 
-| Suund        | Kirjeldus                          |
-| ------------ | ---------------------------------- |
-| **Üleslink** | Sõnumid kärgvõrgust → MQTT maakler |
-| **Allalink** | Sõnumid MQTT maaklerist → kärgvõrk |
+| Suund | Kirjeldus |
+|-----------|-------------|
+| **Üleslink** | Sõnumid kärgvõrgust → MQTT-vahendajasse |
+| **Allalink** | Sõnumid MQTT-vahendajast → kärgvõrku |
 
-Uplink and downlink are per-channel settings, not MQTT module settings. Open **Settings → Channels**, tap the channel, and use **MQTT Uplink Enabled** and **MQTT Downlink Enabled**. Every channel you want bridged out needs uplink on, and every channel you want MQTT traffic injected into needs downlink on.
+Üleslink ja allalink on kanaliti seaded, mitte MQTT mooduli seaded. Ava **Seaded → Kanalid**, puuduta kanalit ja kasuta **MQTT üleslink lubatud** ja **MQTT allalink lubatud**. Iga kanal, mida soovid välja siduda, vajab üleslinki sisse ja iga kanal, kuhu soovid MQTT-liiklust sisestada, vajab allalinki sisse.
 
 ## Sõnumivormingud
 
-Gateways publish packets as binary MT_SW protobufs on the `/2/e/` topic, which is what node-to-node mesh bridging uses.
+Lüüsid avaldavad paketid binaarsete kärgvõrgu protobufidena teemal `/2/e/`, mida kasutatakse sõlmedevahelise kärgvõrgu sidumiseks.
 
-Firmware 2.7 and older can also publish human-readable JSON on the `/2/json/` topic for consumers outside the mesh, such as dashboards and home automation, when `json_enabled` is on. Firmware 2.8 removed JSON support and ignores the field. The app shows **JSON Output Enabled** only for a node on older firmware, or while the setting is still on, and while it is on the app's own MQTT proxy also subscribes to the `/2/json/` topic and decodes those payloads.
+Püsivara 2.7 ja vanemad võivad avaldada ka inimloetavat JSON-i teemal `/2/json/` kärgvõrgust väljapoole jäävatele tarbijatele, näiteks töölaudadele ja koduautomaatikale, kui `json_enabled` on sees. Püsivara 2.8 eemaldas JSON-toe ja ignoreerib selle välja. Rakendus näitab **JSON-väljund lubatud** ainult vanema püsivaraga sõlmele või kui seade on veel sees; kui see on sees, tellib rakenduse oma MQTT puhverserver ka teema `/2/json/` ja dekodeerib need andmed.
 
-## Encryption & Privacy
+## Krüpteerimine ja privaatsus
 
-Understanding the layered encryption model:
+Mõista kihilist krüpteerimismudelit:
 
-1. **Kanali krüptimine** toimub kärgvõrgus _enne_ MQTT. Kui kanalil on PSK, on ​​MQTT liiklus juba krüptitud – maakler ja kõik tellijad näevad ainult šifriteksti.
-2. **Encryption Enabled** (the module setting) decides which copy of the packet the gateway publishes — it is not an extra layer. Leave it on and the broker receives the packet still encrypted with your channel key. Turn it off and the gateway publishes the decrypted packet, so anyone subscribed to the topic reads your messages in the clear. Turn it off only when you own the broker and want plain payloads for a dashboard.
-3. **TLS** krüpteerib TCP ühenduse vahendaja endaga, takistades võrgutasandil pealtkuulamist.
+1. **Kanali krüpteerimine** toimub kärgvõrgus *enne* MQTT-d. Kui su kanalil on PSK, on MQTT andmed juba krüpteeritud — vahendaja ja tellijad näevad ainult šifrit.
+2. **Krüpteerimine lubatud** (mooduli seade) otsustab, millist paketi koopiat lüüs avaldab — see ei ole lisakiht. Kui see on sees, saab vahendaja paketi, mis on ikka krüpteeritud sinu kanali võtmega. Kui see on väljas, avaldab lüüs dekrüpteeritud paketi ja iga teemat tellinu loeb sinu sõnumeid lihtsa tekstina. Lülita see välja ainult siis, kui oled vahendaja omanik ja soovid töölaua jaoks lihtsaid andmeid.
+3. **TLS** krüpteerib ühenduse vahendajaga, kaitstes võrgutasandi pealtkuulamise eest.
 
-> 🔒 **Security:** The default public channel has a well-known key. MQTT kaudu saadetud vaikekanalil olevad sõnumid on sisuliselt **krüpteerimata** – igaüks saab neid dekodeerida. Always use a custom PSK for private communications.
+> 🔒 **Turvalisus:** Avalikul vaikekanalil on tuntud võti. MQTT kaudu saadetud sõnumid vaikekanalil on sisuliselt **krüpteerimata** — igaüks saab need dekodeerida. Privaatse suhtluse jaoks kasuta alati oma PSK-d.
 
 ## Parimad tavad
 
-- Kasuta kanali krüptimist (PSK), kanalitel mis on sillatud MQTT-ga
-- Don't enable MQTT on a node with no internet access of its own unless **MQTT Client Proxy** is on (the node queues messages it can't send and wastes memory)
-- Use a private broker for sensitive deployments
-- MQTT sõnumite allalaadimisel arvesta eetriaja kuluga – iga allalingitud sõnum tarbib sinu kohalikus võrgus raadioeetriaega
-- Kaalu ainult üleslingi lubamist, kui sul on vaja oma kärgvõrku eemalt jälgida ilma sõnumeid tagasi tõmbamata
+- Kasuta kanali tasemel krüpteerimist (PSK) kanalitel, mis on seotud MQTT-ga
+- Ära luba MQTT-d sõlmel, millel pole oma internetiühendust, kui **MQTT kliendi puhverserver** pole sees (sõlm koondab sõnumeid, mida ei saa saata, ja raiskab mälu)
+- Tundlike paigalduste jaoks kasuta privaatset vahendajat
+- Jälgi õhuaega, kui allingid sõnumeid hõivatud MQTT-teemadelt — iga allingitud sõnum kulutab sinu kohaliku kärgvõrgu raadioaega
+- Kaalu ainult üleslingi lubamist, kui soovid oma kärgvõrku kaugelt jälgida ilma sõnumeid tagasi sisestamata
 
-## Veaotsing
+## Tõrkeotsing
 
 ### MQTT ei ühendu
 
-- **Check Wi-Fi** — the gateway node must have an active internet connection (Wi-Fi or Ethernet). MQTT ei tööta LoRa raadiolingi enda kaudu.
-- **Verify credentials** — with incorrect credentials, most brokers fail silently — double-check for trailing spaces.
-- **Firewall** — port 1883 (MQTT) or 8883 (MQTT over TLS) must be reachable. Some networks allow only web traffic (ports 80 and 443).
-- **DNS-i lahendamine** – kui kasutad kohandatud maakleri hostinime, veenduge, et sõlm suudab seda lahendada. Try the broker's IP address directly.
+- **Kontrolli WiFi-d** — lüüsisõlmel peab olema aktiivne internetiühendus (WiFi või Ethernet). MQTT ei tööta läbi LoRa raadiolingi enda.
+- **Kontrolli volitusi** — vale kasutajanime ja parooli korral enamik vahendajaid ebaõnnestub vaikselt — kontrolli tühikuid lõpus.
+- **Tulemüür** — port 1883 (MQTT) või 8883 (MQTT TLS-iga) peab olema kättesaadav. Mõned võrgud lubavad ainult veebiliiklust (pordid 80 ja 443).
+- **DNS-lahendus** — kui kasutad oma vahendaja hostinime, kontrolli, kas sõlm suudab selle lahendada. Proovi vahendaja IP-aadressi otse.
 
-### Messages Not Bridging
+### Sõnumid ei sildu
 
-- **Kontrolli üleslingi/allalingi seadeid** — kui lubatud on ainult üleslink, liiguvad sõnumid võrgust MQTT-sse, aga mitte tagasi. Luba vastuvõtval lüüsil allalink.
-- **Kanali mittevastavus** – mõlemad lüüsid peavad jagama sama kanalit sama PSK-ga. Vastuolu tähendab, et sõnumid on krüpteeritud erinevate võtmetega ja kuvatakse prügina.
-- **Topic mismatch** — both gateways must use exactly the same root topic. On the public broker, setting a region rewrites a default root to `msh/<REGION>` (for example `msh/US`), so gateways in different regions do not meet until you give both the same explicit root. Firmware 2.8.0 and older also rewrite a root starting with `msh` on a private broker.
-- **Ignore MQTT is on** — in a region with a duty-cycle limit, the node turns on **Ignore MQTT** (LoRa config, **Advanced**) when you set the region, and then drops every packet that reached it via MQTT. Turn it off on the receiving nodes, not only on the gateway.
-- **OK to MQTT is off** — on a public broker a gateway uplinks other nodes' packets only when the sending node has **OK to MQTT** (LoRa config, **Advanced**) on. Your own traffic bridges either way; your neighbors' does not until they opt in.
+- **Kontrolli üleslingi/allingi seadeid** — kui on lubatud ainult üleslink, liiguvad sõnumid kärgvõrgust MQTT-sse, kuid mitte tagasi. Lülita allink sisse vastuvõtvas lüüsis.
+- **Kanali ebakõla** — mõlemad lüüsid peavad jagama sama kanalit sama PSK-ga. Ebakõla korral on sõnumid krüpteeritud erinevate võtmetega ja näevad välja nagu sodi.
+- **Teema ebakõla** — mõlemad lüüsid peavad kasutama täpselt sama juurteemat. Avalikul vahendajal kirjutab piirkonna seadmine vaikejuurteema ümber `msh/<REGION>`-iks (näiteks `msh/US`), seega lüüsid erinevates piirkondades ei kohtu enne, kui annad mõlemale sama selgesõnalise juurteema. Püsivara 2.8.0 ja vanemad kirjutavad privaatsel vahendajal ümber ka juurteema, mis algab `msh`-ga.
+- **Ignoreeri MQTT-d on sees** — töötsükli piiranguga piirkonnas lülitab sõlm piirkonna seadmisel sisse **Ignoreeri MQTT-d** (LoRa seadistus, **Täpsemad**) ja hülgab seejärel iga paketi, mis jõudis sõlmeni MQTT kaudu. Lülita see välja vastuvõtvatel sõlmedel, mitte ainult lüüsil.
+- **MQTT-le lubatud on väljas** — avalikul vahendajal edastab lüüs teiste sõlmede pakette üles ainult siis, kui saatev sõlm on sisse lülitanud **MQTT-le lubatud** (LoRa seadistus, **Täpsemad**). Sinu oma liiklus sildub igal juhul; naabrite oma ei sildu, kuni nad seda lubavad.
 
 ## Seotud teemad
 
-- [Seaded — Moodulid ja administreerimine](settings-module-admin) — MQTT mooduli konfi viide
-- [Sõnumid ja kanalid](messages-and-channels) — kanali krüptimine ja PSK seadistamine
-- [MQTT integratsioonijuhend](https://meshtastic.org/docs/software/integrations/mqtt) — üksikasjalik MQTT dokumentatsioon aadressil meshtastic.org
+- [Seaded — Moodulid ja admin](settings-module-admin) — MQTT mooduli seadistuse viide
+- [Sõnumid ja kanalid](messages-and-channels) — kanali krüpteerimine ja PSK seadistus
+- [MQTT integratsiooni juhend](https://meshtastic.org/docs/software/integrations/mqtt) — üksikasjalik MQTT dokumentatsioon meshtastic.org-il

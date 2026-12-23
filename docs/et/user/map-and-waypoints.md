@@ -5,275 +5,220 @@ nav_order: 6
 last_updated: 2026-12-22
 description: View node positions on the map, create and share waypoints, manage map layers, Site Planner and signal surveys, and control position sharing and privacy.
 aliases:
-  - kaart
-  - teekonnapunkt
+  - map
+  - waypoints
   - gps
-  - asukoht
-  - saidi planeerija
+  - location
+  - site-planner
   - signal-survey
-  - kaardi-kihid
+  - map-layers
   - geojson
   - kml
 ---
 
 # Kaart ja teekonnapunktid
 
-Kaardiekraan näitab kärgvõrgu sõlmede geograafilisi asukohti koos jagatud teekonnapunktidega.
+Kaardi ekraan näitab sinu mesh-i sõlmede geograafilisi asukohti koos jagatud teekonnapunktidega.
 
-In the web app the map, node maps, tracks, the traceroute map and the discovery map work on MapLibre, and the [Site Planner](#site-planner) and [map layers](#map-layers) work there too. Imported files and coverage estimates last until you reload or close the browser tab, and `.kmz` files can't be imported. Offline terrain downloads are in the Android and desktop apps only, and offline maps and the AR mesh view on Android only.
+Veebirakenduses töötavad kaart, sõlmede kaardid, rajad, marsruudikaart ja avastamiskaart MapLibre peal ning [Asukohaplaneerija](#site-planner) ja [kaardikihid](#map-layers) töötavad seal samuti. Imporditud failid ja levialahinnangud kestavad seni, kuni brauseri vahekaarti uuesti laadid või sulged, ning `.kmz`-faile ei saa importida. Võrguvälised kaardid ja maastiku allalaadimised on ainult Androidi ja töölaua rakendustes.
 
-## Kaardi vaade
+## Kaardivaade
 
-Kaardil kuvatakse:
+Kaart näitab:
+- **Sõlmede asukohti** — värvilised markerid igale asukohta teatavale sõlmele
+- **Teekonnapunkte** — jagatud huvipunkte
+- **Sinu asukohta** — sinu praegust GPS-asukohta
 
-- **Sõlmede asukohad** — värvilised markerid iga sõlme asukoha kohta
-- **Waypoints** — shared points of interest
-- **Teie asukoht** — teie praegune GPS asukoht
+### Sõlmede markerid
 
-### Node Markers
+Iga sõlm, mis teatab asukoha, kuvatakse **sõlme sildina**, mis näitab sõlme lühinime. Silt on värvitud sõlme enda identiteedivärviga (sõlme numbrist tuletatud püsiv värv) — sama silt, mis sõlmede loendis, nii et sõlm näeb igal pool ühesugune. Markeri värv **ei** näita võrgus olekut. Kui sõlme asukoht uueneb reaalajas, markeri vilgub hetkeks. Sildi puudutamine avab selle sõlme üksikasjad.
 
-Iga asukohta teavitav sõlm kuvatakse **sõlme kiibi** markerina, mis kuvab sõlme lühinime. Kiip on värvitud sõlme enda identiteedivärviga (stabiilne värv, mis on tuletatud sõlme numbrist) – sama kiip, mida kasutatakse sõlmede loendis, seega näeb sõlm kõikjal ühesugune välja. Markeri värv **ei kodeeri** võrguühenduseta/võrguühenduseta olekut. Kui sõlme asukoht reaalajas uueneb, pulseerib selle marker lühidalt. Tapping a chip opens that node's details.
+### Kaardi juhtimine
 
-Nodes within 5 m of each other, which is common when they share a reduced position precision or sit at one site, are drawn as one chip with a count on its corner, showing a favorite or your own node when one is there. Tapping it lists every node at that spot, favorites first. Nearby markers are clustered as you zoom out. Tapping a cluster zooms in to fit its nodes, and a cluster whose nodes all share one spot lists them instead. With **Show Precision Circles** on, each spot's circle stays visible inside a cluster too.
+- **Suumimine** — näpista või kasuta +/- nuppe
+- **Liikumine** — lohista, et uurida
+- **Keskmine** — puuduta asukohanuppu, et jälgida oma asukohta
+- **Sõlme puudutamine** — puuduta sõlme markerit, et näha üksikasju
 
-### Kaardi juhtnupud
+Ujuv tööriistariba annab kiire ligipääsu kompassile, kaardi tüübi ja kihtide valijale, sõlmede filtritele, asukohaplaneerijale ja asukoha jälgimisele. Puuduta kompassi, et pöörata kaart põhjapoolsesse suunda, või puuduta asukohanuppu, et jälgida oma praegust asukohta. Kui kaart sind jälgib, lülitab kompass selle asemel suuna lukustuse sisse ja välja, nii et kaart pöörleb koos telefoniga. **Google Play** versioonides ilmub nende hulka värskendusnupp, kui on näha võrgukiht; **FOSS**-is ja **töölaual** värskenda võrgukihti selle enda reast kihtide paneelil.
 
-- **Suumi** – näpista või +/- nuppude kasutamine
-- **Pan** — drag to explore
-- **Center** — tap the location button to follow your position
-- **Sõlme puudutamine** – üksikasjade kuvamiseks puuduta sõlmel
+![Kaardi ujuv tööriistariba kompassi, filtri, värskenduse ja asukohanuppudega](../../assets/screenshots/map_controls_overlay.png)
 
-The floating toolbar provides quick access to the compass, the map type and layers pickers, node filters, Site Planner, and location tracking. Tap the compass to reorient north-up, or tap the location button to follow your current position. While the map follows you, the compass instead turns heading lock on and off, so the map rotates with the phone. On **Google Play** builds a refresh button joins them while a network layer is showing; on **FOSS** and **Desktop**, refresh a network layer from its own row in the layers sheet instead.
+### Kaardi filtreerimine
 
-![Map floating toolbar with compass, filter, refresh, and location controls](../../assets/screenshots/map_controls_overlay.png)
+Puuduta ujuvas tööriistaribas filtrinuppu, et avada **Filtreeri kaarti**. **Kuva** juhib, mida joonistatakse: **Ainult lemmikud**, **Näita teekonnapunkte**, **Näita täpsusringe** ja liugur, mis peidab sõlmed, mida on hiljuti kuuldud. **Sõlme rollid** on kiip iga seadme rolli kohta ning **Kõik** näitab kõiki rolle; valitud kiip tähendab, et see roll on näha. **Sõlmed** kitsendab hulka veel: **Peida võrguvälised sõlmed**, **Näita ainult otseühenduses olevaid sõlmi**, **Ainult allkirjastatud**, **Ainult krüpteeritud**, **Jäta MQTT välja**, **Näita ignoreeritud sõlmi** ja **Kaasa tundmatud** — samad reeglid nagu sõlmede loendi [filtrilülitid](nodes).
 
-### Filtering the Map
+Filtrinupu täpp tähendab, et vähemalt üks filter peidab sõlmi — kontrolli seda, enne kui järeldad, et mesh on vaikne. Kui lülitad **Näita teekonnapunkte** välja, peidab see kõik teekonnapunktid, sealhulgas sinu enda. **Näita ignoreeritud sõlmi** lisab need kaardile, mitte ei näita ainult neid — erinevalt sõlmede loendi valikust **Näita ainult ignoreeritud sõlmi**.
 
-Tap the filter button in the floating toolbar to open **Filter map**. **Display** controls what is drawn: **Only Favorites**, **Show Waypoints**, **Show Precision Circles**, and a slider that hides nodes not heard from recently. **Node roles** is a chip per device role, plus **All** to show every role; a selected chip means that role is shown. **Nodes** narrows the set further with **Hide offline nodes**, **Only show direct nodes**, **Signed only**, **Encrypted only**, **Exclude MQTT**, **Show ignored nodes**, and **Include unknown** — the same rules as the node list's [filter toggles](nodes).
+## AR-mesh-vaade
 
-A dot on the filter button means at least one filter is hiding nodes — check it before concluding the mesh is quiet. Turning **Show Waypoints** off hides every waypoint, including your own. **Show ignored nodes** adds them to the map rather than showing only them — unlike the node list's **Only show ignored Nodes**.
+Mesh-vaade joonistab sõlmed ja teekonnapunktid üle telefoni kaamerapildi, igaüks selles suunas ja kõrgusel, kus ta asub, koos kauguse ja tema asukoha vanusega. See vajab tagakaamerat ja orientatsioonisensorit, seega ilmub see ainult Androidi telefonidesse, millel on mõlemad, nii Google Play kui FOSS versioonis. Töölaual seda pole. Avamisel küsib see kõigepealt kaameraluba ja seejärel asukohta.
 
-## AR mesh view
+Puuduta kaardi nuppude hulgas planeerija kõrval mesh-vaate nuppu (**Ava mesh-vaade**), et näha kogu mesh-i. Vaade avaneb esmalt **maastiku panoraamina**: taevajoon ümberringi nii, nagu see paistab sinu sõlme asukohast (asukoht ja kõrgus), sõlmed on sellele paigutatud. Kohta muudad nupuga "Algus": sinu sõlm (vaikimisi), see telefon, mõni muu sõlm asukohaga või käsitsi sisestatud asukoht. Antenni kõrgus arvutatakse vaikimisi sõlme kõrgusest ("Sõlmest") ja seda saab seada käsitsi (2, 5, 10, 20, 30 m). Sõlmed joonistatakse nagu kaardil (värviline silt lühinimega), **rohelise** joonega, kui nad seisavad ees oleva harja kohal, ja **punase**, kui hari neid varjab. Lohista, et vaadet pöörata, vali maastiku ulatus (2, 5, 15, 25, 40, 80 või 100 km; see laadib ainult maastikku) ja eraldi "Sõlmed kuni" (25, 50, 100, 200, 500 või 1000 km; vaikimisi 100 km), sõlmed maastiku ulatusest kaugemal joonistatakse ka, kuid neid varjavad ainult laaditud maastikul olevad mäed, ning puuduta sõlme, et avada selle üksikasjad. "Valikud" määrab näidatavate sõlmede antennide kõrguse, raadiohorisondi teguri (4/3 või 1 puhtalt geomeetrilise jaoks), vaatevälja (60°–360°) ning ainult nähtavate sõlmede ja nimede näitamise. "Valikutes" saad sisse lülitada ka **Hooned** (vaikimisi väljas): taevajoont tõstavad OpenStreetMapi hooned. Need laadid alla üks kord ("Laadi hooned alla", ühendatud seadme ümber: kõik hooned kuni 15 km kaugusel, ainult kõrged — kaheksa korrust või 20 m ja rohkem — 25, 50 või 100 km raadiuses) ja need loetakse seadmest, nii et panoraami avamine jääb kiireks; "Kustuta salvestatud hooned" eemaldab need. See on ainult geomeetria: nähtav sõlm võib ikka olla raadiokauguse väljas, mille otsustab planeerija lingiprofiil. Maastik tuleb samast allikast mis planeerija (vajalik on internet) ja meetod MeshRF-i Horizon-vaatest (GPL-3.0). Ülal olev kaameraikoon lülitab kaameravaatesse, kirjeldatud allpool, ja kaamerast tagasi naasmine viib panoraami. Rada või marsruudi jälgimine avaneb otse kaameravaates. Vaadet filtreerivad samad **Filtreeri kaarti** seaded mis kaarti. Sõlmede loendi puudutamise ja hoidmise menüü, sõlme üksikasjade leht, selle kompassi leht, asukohalogi ja marsruudikaart avavad samuti vaate. Sõlmest avades näidatakse ainult seda sõlme ning rada või marsruuti, kust tulid. Panoraam pöörleb koos telefoniga (nupp **Kompass**; vaate puudutamine lülitab kompassi välja, nii et saad ringi vaadata käsitsi). Nupp **Liiguta** näitab sama kaarti nagu põhikaart (taustkaart, suum, sõlmed värviliste siltidena) keskel ristiga: liiguta seda ja lase lahti, ning panoraam joonistatakse uuesti uuest kohast, kuhu iganes alal (**Tagasi minu sõlme juurde** taastab vaikimisi koha). Lüliti **Ainult lemmikud** valikutes näitab ainult lemmiksõlmi. Sõlmed, mis ei teata täpset asukohta, saavad **täpsusringid**: maapinna ring liikumiskaardil, ovaal panoraamil, mida suuruse järgi näed kahtluse ulatust; lülita need valikutes välja. Ulatus, antennide kõrgused, raadiohorisondi tegur ja sõlmede ulatus jäävad meelde. Vaade kasutab samu värve nagu kogu rakendus. Valikutes on ka **Võrguvälise maastik**: nupp "Salvesta maastik" salvestab seadmesse maastiku ümber vaatepunkti kõigi ulatuste jaoks kuni valitud ulatuseni jaotises "Kui palju maastikku salvestada" (2, 5, 15, 25, 40, 80 või 100 km; vaikimisi 100 km) (see võtab umbes kümme kuni mõnikümmend MB, suurus näidatakse). Salvestatud maastik töötab ilma internetita ning panoraam ja lingiplaneerija kasutavad mõlemad seda; "Kustuta salvestatud maastik" eemaldab selle. Maastiku välimus (silutud harjad, oru udu, kivitekstuur, metsad, madala päikese soe valgus) sõltub seadest **Panoraami kvaliteet** jaotises "Rohkem valikuid": _Automaatne_ (vaikimisi: alustab parimast ja astub ise alla, kui pilt hakkab kõikuma), _Parim_, _Väga hea_ või _Hea_ (kerge). Käsitsi valik lülitab automaatrežiimi välja. Hargid on klaasjas gradiendiga ja heleda kontuuriga; kivi- ja metsatekstuur (tera ja tume mets nõlvadel) lülitatakse eraldi sisse seadega **Kivi- ja metsatekstuur** (vaikimisi väljas).
 
-The mesh view draws nodes and waypoints over the phone's camera, each in the direction and at the height where it stands, with its distance and the age of its position. It needs a back camera and an orientation sensor, so it appears only on Android phones that have both, on Google Play and FOSS builds alike. It isn't available on Desktop. On opening, it asks for camera access and then location.
+- **Puuduta** sõlme, et avada selle üksikasjade leht, või teekonnapunkti, et avada selle teave.
+- **Puuduta ja hoia all** sõlme või teekonnapunkti, et seda leida. Vaade ütleb, kui palju pöörata ja kallutada, telefon kriipsutab, kui lähened, ning vibreerib korra, kui oled sihtmärgil.
+- Sõlm, kelle asukoha ebakindlus katab sinu enda koha, ei oma mõttekat suunda, seega läheb see selle asemel radarile all. Suuna telefon allapoole, et radarit suurendada.
+- Teekonnapunkti geoaiad on joonistatud kontuuriga ja vaade ütleb, kui oled ühe sees.
+- [Signaali mõõdistuse](#signal-survey) seansid, mis on kaardil, joonistatakse sinu ümber maapinnale samade värvidega, umbes 300 m raadiuses. Kui mõõdistus salvestab, ütleb vaade seda oma lugemiste arvuga, et saaksid kõndida marsruudil ja jälgida, kuidas levi täitub.
 
-Tap the mesh view button (**Open mesh view**) in the map's top bar to see the whole mesh, filtered by the same **Filter map** settings as the map. The node list's touch & hold menu, a node's detail page, its compass sheet, its position log, and a traceroute map open the view too. Opened from a node, it shows only that node, plus the track or route you came from.
+Kui sinu telefoni asukohal pole kõrgust, on sihtmärgid sinuga samal tasapinnal ja vaade ütleb, et kõrgus on ligikaudne. Ilma kaameraloata või siis, kui telefon on liiga kuum, jätkab vaade kompassina.
 
-- **Tap** a node to open its detail page, or a waypoint to open its info.
-- **Touch & hold** a node or waypoint to find it. The view says how far to turn and tilt, the phone ticks as you turn closer, and it pulses once you are on target.
-- A node whose position uncertainty covers your own spot has no meaningful direction, so it goes on the radar at the bottom instead. Point the phone down to enlarge the radar.
-- Waypoint geofences are outlined, and the view says when you are inside one.
-- [Signal survey](#signal-survey) sessions shown on the map are painted on the ground around you, in the same colors, out to about 300 m. While a survey records, the view says so with its reading count, so you can walk a route and watch coverage fill in.
+## Teekonnapunktid
 
-When your phone's position has no altitude, targets sit level with you and the view says elevation is approximate. Without camera access, or while the phone is too hot, the view carries on as a compass.
+Teekonnapunktid on jagatud huvipunktid, mis on nähtavad kõigile sinu mesh-is.
 
-## 3D map on Android XR
+### Teekonnapunkti loomine
 
-On an Android XR headset, the Google Play build adds a **Full Space** button. Full Space is the headset mode in which the app shares the room with 3D content. There the app stays as its own panel and gains a row of controls:
+Sinu sõlm peab olema ühendatud — kaart ignoreerib puudutamist ja hoidmist, kui see pole, sest teekonnapunkti salvestamine tähendab selle saatmist eetrisse.
 
-- **Home Space** leaves Full Space, and **3D map** opens or closes the terrain table.
-- **Map panel** docks the 2D map beside the app. **Open in panel**, at the top of a conversation or a node's details, docks that screen too, up to three at once. In Home Space it opens a separate window instead.
-- **MT_SW Hardware Showcase** puts your mesh's nodes on a wall rack and device models on a table, at real size.
-- **Passthrough** steps between the headset's own setting, a dimmed room and a hidden room, on headsets that let apps change it.
-
-Turn a palm up to see a card with your node's name, connection, battery level and unread messages. Chirpy stands beside the app and reacts to messages, alerts and lost connections, and a new message plays a sound.
-
-Full Space asks for head tracking, and for hand tracking for the palm card. The showcase, setting the table on a desk and scanning QR codes ask for access to the room's surfaces. Everything else works if you refuse. FOSS builds run on a headset as the flat app only.
-
-**3D map** stands a terrain table beside the app, built from the positions your nodes have shared and centered on your connected node when it has a position. **Show in 3D** in a node's details opens the table centered on that node. The table shows:
-
-- the terrain in relief, with any of the 2D map's raster base maps draped over it, satellite first, or in elevation colors when you pick **Elevation**
-- elevation contours when you turn on **Contours**, in meters or feet by your [units setting](units-and-locale)
-- buildings, where a downloaded offline region reaches zoom 13 or closer
-- nodes as chips like the 2D map's, with routers and other infrastructure nodes standing as towers
-- comets that fly along the links from each node your node hears, colored by signal quality, and along both directions of the last traceroute that had a route
-
-The table's control panel holds the base map and **Elevation** chips, **Contours**, **Buildings** and a **Zoom** slider, plus the credits for what is on the table. **Buildings** appears only when a downloaded region has them. The terrain downloads as the table builds, so it needs a network connection; if that fails the app says the terrain could not be loaded. With no positioned nodes there is no area to show. Where no terrain data exists, the ground is drawn flat.
-
-## Teekonnapunkt
-
-Waypoints are shared points of interest, visible to everyone on your mesh.
-
-### Loo teekonnapunkt
-
-Your node must be connected — the map ignores a touch & hold while it is not, because saving a waypoint means broadcasting it.
-
-1. Touch & hold the map at the desired location.
-2. Sisestage nimi ja valikuline kirjeldus.
+1. Puuduta ja hoia kaarti soovitud kohas all.
+2. Sisesta nimi ja valikuline kirjeldus.
 3. Vali teekonnapunktile ikoon/emoji.
-4. Puuduta **Saada** jagamiseks kärgvõrku.
+4. Puuduta **Saada**, et jagada mesh-iga.
 
-Waypoints always broadcast to the whole mesh on the primary channel. Unlike a message, a waypoint cannot be addressed to one channel or sent as a direct message.
+Teekonnapunktid saadetakse alati kogu mesh-ile põhikanalil. Erinevalt sõnumist ei saa teekonnapunkti suunata ühele kanalile ega saata otsesõnumina.
 
-### Waypoint Properties
+### Teekonnapunkti omadused
 
-| Property   | Kirjeldus                                                                      |
-| ---------- | ------------------------------------------------------------------------------ |
-| Nimi       | Lühike identifikaator (max 29 tähemärki)                    |
-| Kirjeldus  | Optional longer description                                                    |
-| Ikoon      | Visuaalse markeri emotikon kaardil                                             |
-| Lukustatud | If locked, only the creator can edit or delete                                 |
-| Expiration | Optional auto-remove date and time                                             |
-| Geopiire   | Optional enter/exit alert area — see [Waypoint Geofences](#waypoint-geofences) |
+| Omadus | Kirjeldus |
+|----------|-------------|
+| Nimi | Lühike identifikaator (kuni 29 tähemärki) |
+| Kirjeldus | Valikuline pikem kirjeldus |
+| Ikoon | Kaardil nähtav markeri emoji |
+| Lukustatud | Kui lukustatud, saab muuta või kustutada ainult looja |
+| Aegumine | Valikuline automaatse eemaldamise kuupäev ja kellaaeg |
+| Geoaed | Valikuline sisenemis-/väljumishoiatuse ala — vt [Teekonnapunkti geoaiad](#waypoint-geofences) |
 
-### Waypoint Expiration
+### Teekonnapunkti aegumine
 
-A waypoint stays until it is deleted unless you turn on **Expires** in the waypoint editor. The switch starts the expiry eight hours out; change it with the **Date** and **Time** pickers. Once that time passes, the waypoint is removed, which suits temporary markers such as rally points, hazards, or meeting locations.
+Teekonnapunkt jääb alles, kuni see kustutatakse, kui just teekonnapunkti redaktoris ei lülita sisse **Aegub**. Lüliti seab aegumise kaheksa tunni pärast; muuda seda kuupäeva ja kellaaja valijaga. Kui see aeg möödub, eemaldatakse teekonnapunkt, mis sobib ajutistele märkidele, näiteks kogunemiskohtadele, ohtudele või kohtumiskohtadele.
 
-Aegunud teekonnapunktid peidetakse kaardilt automaatselt, et need ekraani ei risustaks. The expiration countdown is based on the absolute time you picked, not a duration from when the waypoint was created or received.
+Aegunud teekonnapunktid peidetakse kaardilt automaatselt, et need ekraani ei segaks. Aegumise loendus põhineb sinu valitud absoluutsel ajal, mitte kestusel alates teekonnapunkti loomisest või vastuvõtmisest.
 
-### Teekonnapunktide geopiirded
+### Teekonnapunkti geoaiad
 
-Iga teekonnapunkt saab määratleda ka **geopiirde** – hoiatusala –, et teid või teisi teavitataks, kui sõlm sinna siseneb või sealt lahkub:
+Iga teekonnapunkt võib määrata ka **geoaia** — hoiatusala —, et sind või teisi teavitataks, kui sõlm sellesse siseneb või sealt lahkub:
 
-1. Määra **geopiirde raadius** eelmääratletud kiipide hulgast (või keelamiseks **Väljas**) või puuduta kohandatud ristkülikukujulise ala joonistamiseks **Määra kaardile ala**.
-2. Kui piirkond on määratud, lülita sisse **Teavita sisenemisel** ja/või **Teavita väljumisel**.
-3. Soovi korral luba **Ainult lemmikud**, et piirata märguandeid oma lemmiksõlmedega.
+1. Määra **geoaia raadius** eelseadistatud kiipidest (või **Väljas**, et keelata), või puuduta **Määra ala kaardil**, et joonistada hoopis kohandatud ristkülikukujuline ala.
+2. Kui piirkond on määratud, lülita sisse **Teata sisenemisest** ja/või **Teata väljumisest**.
+3. Valikuliselt lülita sisse **Ainult lemmikud**, et piirata hoiatusi lemmiksõlmedega.
 
-Kuna teekonnapunktid (ja nende geopiirded) edastatakse kogu kärgvõrgule, teavitatakse vaikimisi ainult **loojat**. If someone else shares a geofenced waypoint with you, its detail view offers a **Notify me of crossings** opt-in so you can also receive enter/exit alerts for it.
+Kuna teekonnapunkte (ja nende geoaedu) saadetakse kogu mesh-ile, hoiatatakse vaikimisi ainult **looja**. Kui keegi teine jagab sinuga geoaiaga teekonnapunkti, pakub selle üksikasjade vaade valikut **Teata mulle ületamistest**, et saaksid selle puhul samuti sisenemis- ja väljumishoiatusi.
 
-### Managing Waypoints
+### Teekonnapunktide haldamine
 
-- Tap a waypoint to see its name, description, and geofence radius. On **Google Play** builds the first tap opens the marker's info bubble — tap the bubble to open the waypoint itself
-- **Locked waypoints** can only be changed on the mesh by the node that locked them
-- Unlocked waypoints can be edited by any mesh member while connected to a node — saving re-broadcasts the waypoint
-- Confirming a delete removes your own copy. To remove it from everyone else's map too, select **Delete for everyone** in the delete dialog; that box appears only for a waypoint you may change (unlocked, or locked by you) and only while you are connected
+- Puuduta teekonnapunkti, et näha selle nime, kirjeldust ja geoaia raadiust. **Google Play** versioonis avab esimene puudutus markeri teabemulli — puuduta mullit, et avada teekonnapunkt ise
+- **Lukustatud teekonnapunkte** saab mesh-is muuta ainult sõlm, mis need lukustas
+- Lukustamata teekonnapunkte saab muuta iga mesh-i liige, kui oled sõlmega ühendatud — salvestamine saadab teekonnapunkti uuesti laiali
+- Kustutamise kinnitamine eemaldab sinu enda koopia. Et see eemaldada ka kõigi teiste kaardilt, vali kustutamisdialoogis **Kustuta kõigilt**; see märkeruut ilmub ainult teekonnapunktile, mida sa võid muuta (lukustamata või sinu lukustatud), ja ainult siis, kui oled ühendatud
 
 ## Kaardikihid
 
-Tap the layers icon on the map to open **Manage Map Layers**. It imports your own overlays in `.kml`, `.kmz`, or GeoJSON format, including KMZ ground overlays (georeferenced images, such as exported topo or aerial tiles), which drape at their stated bounds. Add one by picking a file with **Add Layer**, opening a file with MT_SW, or sharing it into the app from another app. A file opened or shared this way is refused if it is over 50 MB (10 MB for GeoJSON). **Add Network Layer** instead takes a name and an `https://` URL pointing at a KML or GeoJSON file (`http://` also works on Desktop, but on Android only for `localhost`); that layer then carries its own refresh button in the sheet. The sheet scrolls as one page, so the layer list stays reachable under a long list of downloaded regions. On **Google Play** builds the toolbar's refresh button re-fetches every visible network layer at once.
+Puuduta kaardil kihtide ikooni, et avada **Halda kaardikihte**. Siin saad importida oma kattekihte formaatides `.kml`, `.kmz` või GeoJSON, sealhulgas KMZ maapealseid katteid (geograafiliselt seotud pilte, näiteks eksporditud topo- või õhufotosid), mis paigutuvad nende deklareeritud piiridesse. Lisa kiht, valides faili nupuga **Lisa kiht**, avades faili MT_SW-ga või jagades seda teisest rakendusest rakendusse. Sel viisil avatud või jagatud faili keeldutakse, kui see on üle 50 MB (GeoJSON puhul üle 10 MB). **Lisa võrgukiht** võtab selle asemel nime ja `https://` URL-i, mis viitab KML- või GeoJSON-failile (`http://` töötab ka töölaual, Androidis aga ainult `localhost` puhul); see kiht saab siis lehel oma värskendusnupu. Leht kerib ühe lehena, nii et kihtide loend jääb kättesaadavaks ka pikal allalaaditud piirkondade loendil. **Google Play** versioonides laadib tööriistariba värskendusnupp kõik nähtavad võrgukihid korraga uuesti.
 
-A layer's size is capped to protect memory: a GeoJSON layer over 10 MB and a KML or KMZ over 50 MB are refused at import and not drawn, and a `.json` file that isn't GeoJSON is refused. On **Google Play** builds, a layer with more detail than the map has room to draw is left undrawn, and a message names the layer.
+Kihi suurus on mälu kaitseks piiratud: GeoJSON-kiht üle 10 MB ning KML või KMZ üle 50 MB keeldutakse importimast ja ei joonistata, ning `.json`-fail, mis pole GeoJSON, keeldutakse. **Google Play** versioonides jäetakse kiht, mille detailsus on suurem, kui kaart jõuab joonistada, joonistamata ja teade nimetab kihi.
 
-Imporditud kihid on loetletud koos lülitiga iga kihi kuvamiseks/peitmiseks ja valikuga selle eemaldamiseks. Each layer — imported or built-in overlay — carries its own opacity slider while it is switched on, so an overlay can be faded back rather than only switched off. This works on the Google Play build, the FOSS build, and **Desktop**, which shares the same layer store and file picker.
+Imporditud kihid on loetletud lülitiga, et iga kiht kuvada või peita, ning valikuga see eemaldada. Igal kihil — imporditud või sisseehitatud kattekihil — on sisselülitatuna oma läbipaistvuse liugur, nii et kattekihti saab hääbutada, mitte ainult välja lülitada. See töötab Google Play versioonis, FOSS versioonis ja **töölaual**, mis jagab sama kihtide salvestust ja failivalijat.
 
-### Saidi planeerija
+### Asukohaplaneerija
 
-**Asukoha planeerija** hindab saatja raadiosageduslikku leviala ja joonistab selle kaardile värvikoodiga kihina. Open it from the Site Planner button in the map toolbar, or from a node's detail page with **Estimate coverage** (shown only for nodes with a known position). The form has four sections:
+**Asukohaplaneerija** hindab raadioleviala saatja jaoks ja joonistab selle kaardile värvikoodiga katteni. Ava see kaardi tööriistariba nupust Asukohaplaneerija või sõlme üksikasjade lehelt nupuga **Hinda levi** (näidatakse ainult sõlmedele, mille asukoht on teada). Vorm koosneb neljast jaotisest:
 
-- **Site / Transmitter**: name, latitude and longitude, **TX power (W)**, **Frequency (MHz)**, **Antenna height (m)**, and **Antenna gain (dBi)**. Chips such as **Use current node location** and **Use map center** fill in the coordinates.
-- **Receiver**: **Receiver sensitivity (dBm)** and **Receiver height (m)**.
-- **Simulation Options**: **Max range (km)**, from 1 to 150.
-- **Display**: **Color palette**.
+- **Asukoht / saatja**: nimi, laiuskraad ja pikkuskraad, **Saatja võimsus (W)**, **Sagedus (MHz)**, **Antenni kõrgus (m)** ja **Antenni võimendus (dBi)**. Kiibid nagu **Kasuta praeguse sõlme asukohta** ja **Kasuta kaardi keskpunkti** täidavad koordinaadid.
+- **Vastuvõtja**: **Vastuvõtja tundlikkus (dBm)** ja **Vastuvõtja kõrgus (m)**.
+- **Simulatsiooni valikud**: **Maksimaalne ulatus (km)**, vahemikus 1 kuni 150.
+- **Kuvamine**: **Värvipalett**.
 
-Tap **Estimate coverage** to run it. The app computes the estimate itself, using the ITU-R P.1812 propagation model over Mapterhorn terrain, on Google Play, FOSS, Desktop, and the web app alike. The terrain downloads the first time an area is estimated, so that step needs a network connection; if it fails, the form comes back with a note to check your connection. The finished estimate is added under **Manage Map Layers** as a coverage estimate layer, and the map moves to it.
+Puuduta **Hinda levi**, et see käivitada. Rakendus arvutab hinnangu ise, kasutades ITU-R P.1812 levimudelit Mapterhorni maastiku kohal, nii Google Play, FOSS, töölaua kui ka veebirakenduses. Maastik laaditakse alla esimesel korral, kui ala hinnatakse, seega see samm vajab võrguühendust; kui see ebaõnnestub, tuleb vorm tagasi koos märkusega kontrollida ühendust. Valmis hinnang lisatakse jaotisse **Halda kaardikihte** levialahinnangu kihina ja kaart liigub sinna.
 
-### Signal Survey
+### Signaali mõõdistus
 
-Site Planner predicts coverage; **Signal survey** measures it. Turn on **Record** at the bottom of the layers sheet, then walk or drive with your radio. Each packet the radio hears over LoRa is logged with its signal strength (RSSI and SNR) and your phone's location at that moment. The survey only listens: it sends nothing onto the mesh.
+Asukohaplaneerija ennustab katet; **Signaali mõõdistus** mõõdab seda. Lülita kihtide paneeli all sisse **Salvesta** ja kõnni või sõida oma seadmega. Iga pakett, mida seade kuuleb LoRa kaudu, logitakse koos signaalitugevusega (RSSI ja SNR) ja sinu telefoni asukohaga sel hetkel. Mõõdistus ainult kuulab: see ei saada midagi mesh-i.
 
-![Signal survey controls recording a session, with the color legend, the heatmap switch, and two sessions listed](../../assets/screenshots/map_signal_survey.png)
+![Signaali mõõdistuse juhtnupud seansi salvestamisel, värviselgituse, heatmap-lüliti ja kahe seansiga loend](../../assets/screenshots/map_signal_survey.png)
 
-Each time you turn **Record** on starts a new session, and turning it off ends it. The session draws on the map as it records: colored squares along your route, each standing for the clearest reading taken inside it. Squares are about 50 m across at street level and grow as you zoom out, so a survey stays visible at city scale.
+Iga kord, kui **Salvesta** sisse lülitad, algab uus seanss ja selle väljalülitamine lõpetab selle. Seanss joonistub kaardile salvestamise ajal: värvilised ruudud mööda sinu marsruuti, igaüks tähistab selles tehtud kõige selgemat lugemist. Ruudud on tänavatasemel umbes 50 m laiused ja suurenevad, kui suumid välja, nii et mõõdistus jääb nähtavaks linnatasemel.
 
-- **Colors** rate the square's best SNR against the modem preset the session was recorded on, the same rating the signal meter uses: green is good, yellow fair, orange bad, and red too weak to rely on. See [How the Signal Meter Works](signal-meter).
-- **Tap a square** for its SNR and RSSI, how many readings it holds, how many nodes were heard there, and when the last one arrived. Lines run from the square to each node heard there directly, in the color of that node's signal, so you can see which node covers which street. A line ends where the node reports its position, at the precision it shares; a node that shares no position gets no line.
-- **Show as heatmap** swaps the squares for a smooth glow in the same colors. Each color glows where the route passed through squares of that rating, so a spot you stood at for a while glows no brighter than one you drove past. Squares cannot be tapped while the heatmap shows.
-- **In the [AR mesh view](#ar-mesh-view)** the visible sessions are painted on the ground around you.
-- **Sessions** are listed under the switch, newest first. The eye shows or hides a session on the map, the download button exports its readings as CSV to a file you choose, and the trash deletes it.
+- **Värvid** hindavad ruudu parimat SNR-i selle modemi eelseadistuse järgi, millel seanss salvestati, sama hinnang, mida kasutab signaalimõõdik: roheline on hea, kollane rahuldav, oranž halb ja punane liiga nõrk, et sellele loota. Vt [Kuidas signaalimõõdik töötab](signal-meter).
+- **Puuduta ruutu**, et näha selle SNR-i ja RSSI-d, mitu lugemist see sisaldab, mitu sõlme seal kuuldi ja millal viimane saabus. Jooned lähevad ruudust iga sinna otse kuuldud sõlmeni, selle sõlme signaali värvis, nii et näed, milline sõlm millist tänavat katab. Joon lõpeb seal, kus sõlm teatab oma asukoha, jagatud täpsusega; sõlm, mis ei jaga asukohta, ei saa joont.
+- **Näita soojuskaardina** vahetab ruudud sujuva hõõguga samades värvides. Iga värv hõõgub seal, kus marsruut läbis selle hinnangu ruute, seega koht, kus seisid kaua, ei hõõgu heledamalt kui see, mida mööda sõitsid. Ruute ei saa puudutada, kui soojuskaart on näha.
+- **[AR-mesh-vaates](#ar-mesh-view)** joonistatakse nähtavad seansid sinu ümber maapinnale.
+- **Seansid** on loetletud lüliti all, uusimad esimesena. Silm näitab või peidab seansi kaardil, allalaadimisnupp ekspordib lugemised CSV-failina failile, mille valid, ja prügikast kustutab selle.
 
-Recording is off until you turn it on, and stays on until you turn it off or the app shuts down, so it keeps using location while the app runs in the background. Readings are kept per radio. They stay on your device unless you export them, and they are included in a database backup. A reading is placed where the radio is: by the radio's own GPS while its last fix is under 15 seconds old, otherwise by your phone's fix if that is under 15 seconds old and accurate to 50 m, or reports no accuracy at all. A radio with a fixed position, or a GPS reporting it is standing still, is placed at that position. For a radio connected over the network the phone's location is used only while the radio reports no position of its own, since the radio may be somewhere else. With neither, nothing is logged; the line under **Record** says what is missing, with a button to grant access or open location settings. Recording is also paused while no radio is connected and for the first 15 seconds after connecting. Signal survey is on Android only.
+Salvestamine on välja lülitatud, kuni sisse lülitad, ning jääb sisse, kuni välja lülitad või rakendus sulgub, seega jätkab asukoha kasutamist ka siis, kui rakendus töötab taustal. Lugemised hoitakse seadme kohta. Need jäävad sinu seadmesse, kui neid ei ekspordi, ja need on kaasatud andmebaasi varukoopiasse. Lugem paigutatakse sinna, kus seade asub: seadme enda GPS-iga, kui selle viimane asukohaparandus on alla 15 sekundi vana; muidu sinu telefoni asukohaga, kui see on alla 15 sekundi vana ja täpne 50 m piires või ei teata üldse täpsust. Kindla asukohaga seade või GPS, mis teatab, et seisab paigal, paigutatakse selle asukohta. Võrgu kaudu ühendatud seadme puhul kasutatakse telefoni asukohta ainult siis, kui seade ei teata enda asukohta, sest seade võib olla mujal. Kui kumbagi pole, ei logita midagi; rea all **Salvesta** ütleb, mis puudu on, nupuga loa andmiseks või asukohaseadete avamiseks. Salvestamine on peatatud ka siis, kui ühtegi seadet pole ühendatud, ja esimesed 15 sekundit pärast ühendumist. Signaali mõõdistus töötab Androidis, iPhone'is/iPadis ja töölaual. Arvutil pole enda asukohta, seega kasutab see ainult ühendatud seadme GPS-asukohta; kuni seade seda pole teatanud, ütleb rea all **Salvesta**, et ootab seda.
 
-## Position Sharing
+## Asukoha jagamine
 
-### Enabling Position Sharing
+### Asukoha jagamise sisselülitamine
 
-Sõlm jagab oma GPS asukohta järgmise alusel:
+Sinu sõlm jagab oma GPS-asukohta järgmise põhjal:
+- **Edastusintervall** — jagab asukohta fikseeritud ajastijaga
+- **Nutikas asukoht** — jagab ainult siis, kui oled piisavalt liikunud; **Minimaalne intervall** määrab lühima vahe edastuste vahel ja **Minimaalne kaugus** selle, kui kaugele pead liikuma
+- **Fikseeritud asukoht** — avaldab laiuskraadi, pikkuskraadi ja kõrguse, mille sisestad käsitsi GPS-näidu asemel
+- **GPS-režiim** — **Sisse lülitatud**, **Välja lülitatud** või **Pole sellel riistvaral**; pakutakse ainult siis, kui **Fikseeritud asukoht** on väljas
 
-- **Broadcast Interval** — share the position on a fixed timer
-- **Smart Position** — share only once you have moved far enough; **Minimum Interval** sets the shortest gap between broadcasts and **Minimum Distance** how far you must move
-- **Fixed Position** — publish a latitude, longitude, and altitude you enter by hand instead of the GPS reading
-- **GPS Mode** — **Enabled**, **Disabled**, or **Not Present** on this hardware; offered only while **Fixed Position** is off
+Asukoha käitumist seadistatakse jaotises **Seaded → Seadme sätted → Asukoht**, ja selle salvestamine taaskäivitab sõlme. Ilma ühenduseta avaneb ekraan ainult lugemiseks, koos palvega ühenduda enne midagi muutmist. Täieliku väljade loendi leiad lehelt [Seaded — seade ja kasutaja](settings-radio-user).
 
-Configure position behavior in **Settings → Device configuration → Position**, and saving it reboots the node. Without a connection the screen opens read-only, with a prompt to connect before changing anything. For the full field list, see [Settings — Radio & User](settings-radio-user).
+### Privaatsuse kaalutlused
 
-### Privacy Considerations
-
-> 🔒 **Privaatsus:** asukoha andmed levitatakse kõigile sinu kanali sõlmedele. If you don't want your location shared, set **GPS Mode** to **Disabled**, or use a **Fixed Position** somewhere else. To keep sharing a position without pinpointing yourself, edit the channel in **Settings → Channels**, turn **Precise location** off, and set the slider beneath it — the channel then publishes an approximate area, shown as ± a distance, instead of an exact point. A channel that is not securely encrypted (a one-byte key, the default key, or no key on the primary channel or on a secondary whose primary is one of these) cannot carry precise location: the switch is disabled with "Not available on a channel that is not securely encrypted", and the slider stops at 15 bits.
+> 🔒 **Privaatsus:** Asukohaandmeid edastatakse kõigile sinu kanali sõlmedele. Kui ei soovi oma asukohta jagada, sea **GPS-režiim** väärtusele **Välja lülitatud** või kasuta mujal **Fikseeritud asukohta**. Et asukohta jagada ilma täpselt end näitamata, muuda kanalit jaotises **Seaded → Kanalid**, lülita välja **Täpne asukoht** ja sea selle all olev liugur — kanal avaldab siis ligikaudse ala, mida näidatakse kui ± kaugus, mitte täpse punktina. Kanal, mis pole kindlalt krüpteeritud (ühebaidine võti, vaikevõti või võti puudub põhikanalil või teisesel kanalil, mille põhikanal on üks neist), ei saa edastada täpset asukohta: lüliti on keelatud teatega "Pole saadaval kanalil, mis pole kindlalt krüpteeritud" ja liugur peatub 15 bitis.
 
 ## Kaardi allikad
 
-Every build offers a base map picker from the map toolbar. **Google Play** builds open on Google's own
-map types; **FOSS** and **Desktop** builds open on MapLibre's vector styles. Further down the base map
-picker, all three offer the same raster base maps:
+Iga versioon pakub kaardi tööriistaribalt taustkaardi valijat. **Google Play** versioonid avanevad Google'i enda kaardi tüüpidega; **FOSS** ja **töölaud** avanevad MapLibre vektorstiilidega. Taustkaardi valija allosas pakuvad kõik kolm sama rastertaustkaarti:
 
-| Base map                              | Sõnumid                                                                                            |
-| ------------------------------------- | -------------------------------------------------------------------------------------------------- |
-| Normal / Satellite / Terrain / Hybrid | Google Play only — Google's own map types                                                          |
-| Liberty                               | Default on FOSS and Desktop. Vector street map                                     |
-| Positron                              | FOSS and Desktop only. Low-contrast vector map; keeps node markers legible over it |
-| Tume                                  | FOSS and Desktop only. Vector map suited to dark themes                            |
-| OpenStreetMap                         | Classic raster street tiles                                                                        |
-| OpenTopoMap                           | Raster topographic                                                                                 |
-| USGS Topo / USGS Imagery              | US coverage only                                                                                   |
-| Esri Topo / Esri Imagery              | Topographic and satellite imagery                                                                  |
+| Taustkaart | Märkused |
+| --- | --- |
+| Tavaline / Satelliit / Maastik / Hübriid | Ainult Google Play — Google'i enda kaardi tüübid |
+| Liberty | Vaikimisi FOSS-is ja töölaual. Vektortänavakaart |
+| Positron | Ainult FOSS ja töölaud. Madala kontrastsusega vektorkaart; hoiab sõlmede markerid selgelt loetavana |
+| Dark | Ainult FOSS ja töölaud. Tumedale teemale sobiv vektorkaart |
+| OpenStreetMap | Klassikalised rastertänavaplaadid |
+| OpenTopoMap | Rasterkujutis topograafiline |
+| USGS Topo / USGS Imagery | Ainult USA |
+| Esri Topo / Esri Imagery | Topograafiline ja satelliidikujutis |
 
-Overlays can be toggled on top of any base map, from the layers sheet:
+Kattekihte saab taustkaardi peale sisse lülitada kihtide paneelilt:
 
-- **Weather radar** — NOAA NEXRAD reflectivity (US coverage)
-- **Hillshade** — terrain relief from an online tile source, on **FOSS** and **Desktop** only; Google
-  Play draws hillshade from downloaded offline terrain instead. Useful for understanding why a link
-  fails, since LoRa range is limited by terrain
+- **Ilmaradar** — NOAA NEXRAD peegeldus (ainult USA)
+- **Varjutus** — maastiku reljeef veebipõhisest plaadiallikast, ainult **FOSS**-is ja **töölaual**; Google
+  Play joonistab varjutuse selle asemel allalaaditud võrguvälisest maastikust. Kasulik, et mõista, miks link
+  ebaõnnestub, sest LoRa ulatust piirab maastik
 
-### Adding your own tile source
+### Oma plaadiallika lisamine
 
-Any XYZ tile endpoint can be added as a base map, on every flavor and on desktop. Open **Manage Custom
-Tile Sources** at the foot of the base map picker and paste a URL template using `{z}`, `{x}` and `{y}`
-— plus `{s}` if the provider uses rotating subdomains. A national mapping service, for example:
+Iga XYZ-plaadi lõpp-punkti saab lisada taustkaardina igal versioonil ja töölaual. Ava taustkaardi valija all **Halda kohandatud plaadiallikaid** ja kleebi URL-mall, kasutades `{z}`, `{x}` ja `{y}` — ning `{s}`, kui pakkuja kasutab pöörlevaid alamdomeene. Näiteks riigi kaardiplatvorm:
 
 ```text
 https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.pixelkarte-farbe/default/current/3857/{z}/{x}/{y}.jpeg
 ```
 
-On **Android** the template must use `https://`; plain `http://` works only for `localhost`.
+**Androidis** peab mall kasutama `https://`-i; tavaline `http://` töötab ainult `localhost`-i puhul.
 
-Tiles are cached on disk, so panning does not re-download what you were just looking at.
+Plaadid vahemällu salvestatakse kettale, nii et liikumine ei lae uuesti alla seda, mida just vaatasid.
 
-On **Android**, the same screen also imports a local `.mbtiles` archive for fully offline use.
+**Androidis** impordib sama ekraan ka kohaliku `.mbtiles`-arhiivi täielikuks võrguvabaks kasutamiseks.
 
-On **FOSS** builds, select a vector base map first — Liberty, Positron, or Dark — since a download is defined
-against a vector style and **Start Download** stays disabled over a raster one. Frame the area you want on
-screen, then tap **Start Download** in the layers sheet's **Cache Manager** section: that creates a paused pack
-covering the current zoom plus two levels deeper. Press play on the pack's row to download it. While the offline
-database opens, the section shows a progress bar. If it cannot be opened, the section reads **Offline maps are
-unavailable on this device** and **Start Download** stays disabled. If the area cannot be saved, the section
-reads **Couldn't save this area for offline use**.
+**FOSS**-i versioonides vali kõigepealt vektortaustkaart — Liberty, Positron või Dark —, sest allalaadimine on määratud vektorstiili järgi ja **Alusta allalaadimist** jääb rastertaustkaardi juures keelatuks. Too ekraanile ala, mida soovid, ja puuduta kihtide paneeli jaotises **Vahemälu haldur** nuppu **Alusta allalaadimist**: see loob peatatud paketi, mis katab praeguse suumi ja kaks taset sügavamale. Vajuta paketi reas mängunuppu, et alla laadida. Kui võrguvaba andmebaas avatakse, näitab jaotis edenemisriba. Kui seda ei saa avada, loeb jaotis **Võrguvälised kaardid pole selles seadmes saadaval** ja **Alusta allalaadimist** jääb keelatuks. Kui ala ei saa salvestada, loeb jaotis **Seda ala ei saanud võrguväliseks kasutamiseks salvestada**.
 
-On **Google Play**, the layers sheet's **Offline Manager** section downloads its own offline regions instead
-— water, roads and administrative boundaries extracted from the public Protomaps basemap dataset, drawn
-directly as map shapes rather than raster tiles. Frame the area you want, tap **Start Download**, and once
-it finishes turn on **Show on map** to draw it. The switch is off by default, so a download never covers up the
-live map unasked. With no network it also names the places and bodies of water in view. **Desktop** has no offline base map downloads, though the offline terrain described next
-does work there.
+**Google Play** versioonis laadib kihtide paneeli jaotis **Võrguvälise haldur** alla oma võrguvälised piirkonnad — vee, teede ja halduspiiride andmed, mis on eraldatud avalikust Protomapsi taustkaardi andmestikust ja joonistatud otse kaardikujunditena, mitte rasterplaatidena. Too ekraanile soovitud ala, puuduta **Alusta allalaadimist** ja kui see lõpeb, lülita sisse **Näita kaardil**, et see joonistada. Lüliti on vaikimisi väljas, nii et allalaadimine ei kata elavat kaarti ilma küsimata. Võrguühenduseta nimetab see ka vaates olevad kohad ja veekogud. **Töölaual** ei ole võrguvälisi taustkaardi allalaadimisi, kuigi allpool kirjeldatud võrguvaline maastik seal töötab.
 
-### Offline terrain
+### Võrguvaline maastik
 
-Hillshade and elevation contours can be downloaded for offline use as well, so a downloaded area still
-shows why a link fails when there is no network. The terrain data comes from Mapterhorn and is credited on
-the map. On **Google Play**, each downloaded region in the **Offline Manager** list has a **Download Terrain**
-button. Terrain attaches to that region and shares its storage limit, and an area too large for terrain asks
-you to zoom in or pick a smaller region. Once the terrain is downloaded, the button gives way to **Hillshade**
-and **Contours** switches, both off until you turn them on. Hillshade draws at full strength to one zoom level past
-the deepest terrain downloaded for that spot, fades to half strength at two levels past and is gone at three; contours keep drawing.
-On **Google Play**, turning on **Hillshade** also offers **Shade Valleys**, off by default, which darkens valleys and
-gorges by how little sky they see, whichever way they face the light. On **FOSS** and **Desktop** builds, the layers sheet
-has an **Offline Terrain** section of its own: frame the area, tap **Start Download**, and the hillshade and
-contours draw automatically from then on, whenever the downloaded area is in view.
+Varjutust ja kõrgusjooni saab samuti alla laadida võrguvaliseks kasutamiseks, nii et allalaaditud ala näitab ka võrguühenduseta, miks link ebaõnnestub. Maastikuandmed pärinevad Mapterhornist ja on kaardil tunnustatud. **Google Play** versioonis on igal allalaaditud piirkonnal jaotises **Võrguvaline haldur** nupp **Laadi maastik alla**. Maastik kuulub selle piirkonna külge ja jagab selle salvestuspiirangut, ning liiga suur ala maastiku jaoks palub sul suumida sisse või valida väiksem piirkond. Kui maastik on alla laaditud, asendub nupp lülititega **Varjutus** ja **Kontuurid**, mõlemad väljas, kuni sisse lülitad. Varjutus joonistub täistugevusega kuni ühe suumitaseme kaugusele sügavaimast sellele kohale allalaaditud maastikust, hääbub poole tugevuseni kahe taseme kaugusel ja kaob kolme taseme kaugusel; kontuurid joonistuvad edasi. **Google Play** versioonis pakub **Varjutus** sisselülitamisel ka **Varjuta orud**, vaikimisi väljas, mis tumestab orud ja kurud selle järgi, kui vähe taevast nad näevad, sõltumata sellest, millisesse suunda nad valguse poole jäävad. **FOSS**-i ja **töölaua** versioonides on kihtide paneelil oma jaotis **Võrguvaline maastik**: too ala ekraanile, puuduta **Alusta allalaadimist** ja varjutus ning kontuurid joonistuvad sellest hetkest automaatselt, kui allalaaditud ala on nähtaval.
 
-On **Google Play**, the **Offline Manager** section also has **Download Terrain Automatically**, on by default. Once you have opened the 3D map or the terrain table on a phone, it keeps terrain for your mesh's area, listed as **3D map area**, and grows it while the app is open. It downloads over mobile data too, so turn it off on a metered plan.
+### Võrguühenduseta olek
 
-### Going offline
-
-A pill reading **Offline — showing cached map data** appears over the map whenever the device has no network connection. On **Google Play**
-builds, if you've imported a local `.mbtiles` archive, the map switches to it automatically the moment the
-network drops — no toggle to remember — and switches back once you're reconnected, as long as you haven't
-picked a different base map yourself in between. On **FOSS** builds, a downloaded offline area keeps rendering on
-its own; the pill is purely informational there. **Desktop** downloads offline terrain but no base-map
-packs, so the pill is informational there too.
+Pilt tekstiga **Võrguvaline — näitab vahemällu salvestatud kaardiandmeid** ilmub kaardi peale alati, kui seadmel pole võrguühendust. **Google Play** versioonides, kui oled importinud kohaliku `.mbtiles`-arhiivi, lülitub kaart sellele automaatselt samal hetkel, kui võrk katkeb — lülitit meeles pidada ei ole — ja lülitub tagasi, kui oled uuesti ühendatud, kui just vahepeal pole valinud mõnda muud taustkaarti. **FOSS**-i versioonides joonistub allalaaditud võrguvaline ala ise edasi; pilt on seal ainult teaberiba. **Töölaud** laadib alla võrguvalise maastiku, kuid mitte taustkaardi pakette, seega on pilt seal samuti ainult teavitav.
 
 ## Seotud teemad
 
 - [Sõlmed](nodes) — vaata ja filtreeri oma sõlmede loendit
-- [Node Metrics](node-metrics) — signal quality and position history for individual nodes
-- [Local Mesh Discovery](discovery) — traceroute and neighbor info for understanding mesh topology
-- [Ühikud ja lokaat](units-and-locale) — kauguse ja koordinaatide kuvamise ühikud
+- [Sõlme mõõdikud](node-metrics) — signaali kvaliteet ja asukohaajalugu üksikute sõlmede kohta
+- [Kohalik mesh-i avastamine](discovery) — marsruudikaart ja naabriinfo mesh-i ülesehituse mõistmiseks
+- [Ühikud ja keel](units-and-locale) — kauguste ja koordinaatide kuvamise vormingud
+
+## Levikukiht
+
+Kaardikihtide seadetes on jaotis **Levi (ilmaprognoos)**: värviline kiht näitab, kus ilm pikendab sinu raadioriba ulatust. Seal on valik liigi, läbipaistvuse liugur, tunnivalija (24-tunnine prognoos) ja automaatne värskendamine. Kirjeldus: [MT_SW funktsioonid](mt-sw-features). Andmed: Open-Meteo.com (CC BY 4.0). Prognoos laaditakse alla **aladele**: võid lisada mitu (kuni 8), väiksemaid, suuremaid, rohkem või vähem üksikasjalikke (**Lisa ala sellele vaatele**, detailsuse valikuga: tavaline, üksikasjalik, väga üksikasjalik). Alad võivad kattuda; kui kattuvad, joonistatakse peale see, millel on peenem võrk. Igale alale saab anda nime (nimeväli lisamisel; nimetamata alad on "Ala 1, 2…"), ja kui neid on mitu, joonistatakse nende piirjooned kaardile. Iga ala eemaldatakse eraldi oma prügikasti nupuga ning **Uuenda kõiki alasid** laadib need kõik korraga alla, igaüks oma piiride piires. Alad salvestatakse seadmesse; automaatne värskendamine uuendab need kõik koos, kui vanim prognoos on mõne tunni vana.

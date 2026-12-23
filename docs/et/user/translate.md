@@ -1,98 +1,98 @@
 ---
-title: Tõlgi rakendus
+title: Rakenduse tõlkimine
 parent: Kasutusjuhend
 nav_order: 17
 last_updated: 2026-10-21
-description: Kuidas rakendust ja selle dokumentatsiooni Crowdini kaudu tõlgitakse ja tõlgete panustamise juhised.
+description: How the app and its documentation are translated via Crowdin, and guidelines for contributing translations.
 aliases:
-  - tõlgi
+  - translate
   - crowdin
   - localization
 ---
 
-# Tõlgi rakendus
+# Rakenduse tõlkimine
 
-The app and its in-app docs are translated on Crowdin — this page shows how to contribute. Rakendus kasutab nii kasutajaliidese kui ka rakendusesisese dokumentatsiooni kogukonna tõlgete haldamiseks [Crowdinit](https://crowdin.com/).
+Rakendus ja selle sisseehitatud dokumentatsioon tõlgitakse Crowdinis — see leht näitab, kuidas tõlkimisele kaasa aidata. Rakendus kasutab [Crowdin](https://crowdin.com/) platvormi nii kasutajaliidese kui sisseehitatud dokumentatsiooni kogukonnatõlgete haldamiseks.
 
-## Mida tõlgitakse
+## Mis tõlgitakse
 
-| Resource             | Allika asukoht                                              | Sõnumid                                                                                |
-| -------------------- | ----------------------------------------------------------- | -------------------------------------------------------------------------------------- |
-| UI strings           | `core/resources/composeResources/values/strings.xml`        | Nupud, sildid, sõnumid ja kogu kasutajale nähtav tekst                                 |
-| Setting names        | `core/resources/composeResources/values/schema_strings.xml` | Names and descriptions of the node's settings, generated from the MT_SW protobufs |
-| Kasutusjuhendi lehed | `docs/en/user/*.md`                                         | Rakendusesisene dokumentatsioon kuvatakse jaotises Abi ja dokumentatsioon              |
-| Fastlane metadata    | `fastlane/metadata/android/en-US/`                          | Google Play listing title, description, and changelogs                                 |
+| Ressurss | Allikas | Märkused |
+|---|---|---|
+| Kasutajaliidese tekstid | `core/resources/composeResources/values/strings.xml` | Nupud, sildid, teated ja kogu kasutajale nähtav tekst |
+| Seadete nimed | `core/resources/composeResources/values/schema_strings.xml` | Sõlme seadete nimed ja kirjeldused, genereeritud mesh-i protobuf'idest |
+| Kasutusjuhendi lehed | `docs/en/user/*.md` | Sisseehitatud dokumentatsioon, mida kuvatakse Abi ja dokumentatsioonis |
+| Fastlane'i metaandmed | `fastlane/metadata/android/en-US/` | Google Play loendi pealkiri, kirjeldus ja muudatuste logid |
 
-> ℹ️ **Note:** Developer Guide pages are English-only. Kaastöölistele suunatud koodikeskset dokumentatsiooni ei tõlgita.
+> ℹ️ **Märkus:** Arendaja juhendi lehed on ainult inglise keeles. Kaasautoritele mõeldud koodikeskset dokumentatsiooni ei tõlgita.
 
-## How to Contribute
+## Kuidas kaasa aidata
 
-1. **Külasta Crowdini projekti.** Ava [MT_SW Android Crowdini projekt](https://crowdin.com/project/meshtastic-android) ja logi sisse või loo tasuta konto.
-2. **Vali keel.** Vali olemasolev keel või taotle uut, avades [GitHubi probleemi](https://github.com/meshtastic/Meshtastic-Android/issues/new).
-3. **Tõlgi stringe.** Crowdin kuvab ingliskeelse allika vasakul ja sinu tõlke paremal. Tõlki iga string ja salvesta.
-4. **Review context.** Many strings include screenshots or context comments — check these to understand where the text appears in the app. A scheduled job pulls translations from Crowdin and opens a pull request; they ship once a maintainer merges it and a new build goes out.
+1. **Külasta Crowdini projekti.** Ava [algse rakenduse Crowdini projekt](https://crowdin.com/project/meshtastic-android) ja logi sisse või loo tasuta konto.
+2. **Vali oma keel.** Vali olemasolev keel või palu uut, avades probleemi algses projektis [GitHubis](https://github.com/meshtastic/Meshtastic-Android/issues/new) (tõlkeid haldab algse rakenduse projekt; MT_SW enda asjade kohta teata meile: Seaded → Teata veast või ideest).
+3. **Tõlgi tekstid.** Crowdin näitab vasakul inglisekeelset algteksti ja paremal sinu tõlget. Tõlgi iga tekst ja salvesta.
+4. **Vaata kontekst üle.** Paljud tekstid sisaldavad ekraanipilte või kontekstikommentaare — vaata neid, et mõista, kus tekst rakenduses ilmub. Ajastatud töö toob tõlked Crowdinist ja avab pull requesti; need jõuavad väljalaskesse, kui haldaja selle ühendab ja uus ehitus välja läheb.
 
-> 💡 \*\*Vihje." Hoia tõlked lühikesed. UI strings often appear in buttons, chips, or narrow columns. Kui tõlge on oluliselt pikem kui ingliskeelne originaal, kaaluge lühendamist kohtades, kus tähendus jääb selgeks.
+> 💡 **Nõuanne:** Hoia tõlked lühikesed. Kasutajaliidese tekstid ilmuvad sageli nuppudes, siltides või kitsastes veergudes. Kui tõlge on inglisekeelsest originaalist oluliselt pikem, lühenda seda, kui tähendus jääb selgeks.
 
-## Lisa uus keel
+## Uue keele lisamine
 
-If your language is not listed on Crowdin:
+Kui sinu keelt Crowdinis pole:
 
-1. Ava probleem [GitHubis](https://github.com/meshtastic/Meshtastic-Android/issues/new) ja taotle uut lokaati.
-2. A maintainer adds the language to the Crowdin project.
-3. Once added, you can begin translating. The app offers every language that has a strings folder, so the first sync that brings yours in adds it to the app.
+1. Ava algses projektis [GitHubis](https://github.com/meshtastic/Meshtastic-Android/issues/new) probleem, mis palub uut lokaati.
+2. Haldaja lisab keele Crowdini projekti.
+3. Kui keel on lisatud, saad hakata tõlkima. Rakendus pakub iga keelt, millel on tekstikaust, seega esimene sünkroonimine, mis sinu keele toob, lisab selle rakendusse.
 
-## How Translations Are Organized
+## Kuidas tõlked on korraldatud
 
-The Android app uses **Compose Multiplatform resources** for all user-visible strings:
+Androidi rakendus kasutab kõigi kasutajale nähtavate tekstide jaoks **Compose Multiplatformi ressursse**:
 
 ```text
 core/resources/composeResources/
-├── values/              ← English (default)
+├── values/              ← inglise (vaikimisi)
 │   └── strings.xml
-├── values-de/           ← German
+├── values-de/           ← saksa
 │   └── strings.xml
-├── values-fr/           ← French
+├── values-fr/           ← prantsuse
 │   └── strings.xml
 └── ...
 ```
 
-Rakendusesisene dokumentatsioon järgib sarnast mustrit jaotises `docs/`:
+Sisseehitatud dokumentatsioon järgib sarnast mustrit kaustas `docs/`:
 
 ```text
 docs/
-├── en/user/             ← English source (default)
+├── en/user/             ← inglise algallikas (vaikimisi)
 │   ├── onboarding.md
 │   └── ...
-├── fr/user/             ← French
+├── fr/user/             ← prantsuse
 │   ├── onboarding.md
 │   └── ...
-├── de/user/             ← German
+├── de/user/             ← saksa
 │   └── ...
 └── ...
 ```
 
-App strings and doc pages use the same locale names, so `values-de` and `docs/de` hold the same language. Most are a bare language code, which covers every region of that language. A few name a region or script where the language needs it: `pt-rBR` (Portuguese, Brazil), `zh-rTW` (Chinese, Traditional, where plain `zh` is Simplified), and `b+sr+Latn` for Serbian in Latin script, where plain `sr` is Cyrillic. Serbian Latin app strings are on hold for now; its doc pages are translated as usual. Norwegian Bokmål is `nb`.
+Rakenduse tekstid ja dokumendilehed kasutavad samu lokaadinimesid, seega `values-de` ja `docs/de` hoiavad sama keelt. Enamik on paljas keelekood, mis katab selle keele kõik piirkonnad. Mõned nimetavad piirkonna või kirjasüsteemi, kui keel seda vajab: `pt-rBR` (portugali, Brasiilia), `zh-rTW` (hiina, traditsiooniline; tavaline `zh` on lihtsustatud) ning `b+sr+Latn` serbia ladina kirjas, kui tavaline `sr` on kirillitsa. Serbia ladina kirja rakenduse tekstid on praegu ootel; selle dokumendilehti tõlgitakse tavapäraselt. Norra bokmål on `nb`.
 
-The app follows your phone's language unless you pick one under **Language** in the app's settings.
+Rakendus järgib sinu telefoni keelt, välja arvatud juhul, kui valid selle rakenduse seadetes jaotises **Keel**.
 
-A page that came from Crowdin is labeled **Community translated** under its title in the app. If a page has no Crowdin translation for your language, the Google-flavor Android build machine-translates the English source on the fly and labels it **Auto-translated** instead; FOSS and desktop builds show the English page. Your Crowdin translation replaces the machine one as soon as it lands.
+Crowdinist pärit leht on pealkirja all märgitud **Kogukonna tõlge**. Kui lehel pole sinu keele Crowdini tõlget, tõlgib Google-versiooni Androidi ehitus inglisekeelse algteksti kohapeal masintõlkega ja märgib selle **Automaattõlge**; FOSS- ja töölaua ehitused näitavad inglisekeelset lehte. Sinu Crowdini tõlge asendab masintõlke niipea, kui see jõuab kohale.
 
-## Translation Guidelines
+## Tõlkimise juhised
 
-- **Ära tõlgi** tehnilisi termineid nagu "LoRa", "MQTT", "BLE", "TAK", "SNR", or "RSSI" — need on universaalsed.
-- **Jäta kohatäited puutumata.** Stringid nagu `%1$s` või `%d` täidetakse käitusajal. Do not remove or reorder them unless the grammar of your language requires it.
-- **Match tone.** The app uses a friendly, direct voice. Avoid overly formal language.
-- **Test if possible.** Switch your phone's language and open the app to see how translations look in context.
+- **Ära tõlgi** tehnilisi termineid nagu "LoRa", "MQTT", "BLE", "TAK", "SNR" või "RSSI" — need on üldised.
+- **Hoia kohatäiteid puutumatuna.** Sõned nagu `%1$s` või `%d` täidetakse käitusajal. Ära eemalda neid ega muuda nende järjekorda, kui sinu keele grammatika seda ei nõua.
+- **Hoia ühtset tooni.** Rakendus kasutab sõbralikku ja otsekohest keelt. Väldi liiga ametlikku väljendust.
+- **Testi, kui võimalik.** Vaheta telefoni keelt ja ava rakendus, et näha, kuidas tõlked kontekstis välja näevad.
 
-## Küsimusi?
+## Küsimused?
 
-Kui on küsimusi konkreetse stringi konteksti kohta või vajad abi alustamiseks, ava arutelu lehel [MT_SW GitHub Discussions](https://github.com/orgs/meshtastic/discussions).
+Kui sul on küsimusi konkreetse teksti konteksti kohta või vajad abi alustamisel, ava arutelu algse projekti [GitHubi arutelude](https://github.com/orgs/meshtastic/discussions) lehel.
 
-Thank you for helping expand the reach of MT_SW.
+Aitäh, et aitad MT_SW-d laiemalt tuntuks teha.
 
 ## Seotud teemad
 
-- [Units & Locale](units-and-locale) — how the app picks number, date, and unit formats for your region
-- [Help & Documentation](help-and-docs) — the in-app docs browser these pages are published to
-- [Onboarding](onboarding) — where a new user first meets the translated strings
+- [Ühikud ja keel](units-and-locale) — kuidas rakendus valib sinu piirkonna arvu-, kuupäeva- ja ühikuvormingud
+- [Abi ja dokumentatsioon](help-and-docs) — rakendusesisene dokumentide sirvija, kuhu need lehed avaldatakse
+- [Alustamine](onboarding) — koht, kus uus kasutaja esimest korda tõlgitud tekstidega kokku puutub

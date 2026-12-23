@@ -1,62 +1,62 @@
 ---
 title: Rakenduse funktsioonid
-parent: Kasutaja juhis
+parent: Kasutusjuhend
 nav_order: 19
 last_updated: 2026-10-21
 description: Expose mesh capabilities to the Android system and on-device AI assistants such as Gemini, so they can run mesh workflows without opening the app.
 aliases:
-  - rakenduse funktsioonid
-  - süsteemi-ti
+  - app-functions
+  - system-ai
   - gemini
-  - assistent
+  - assistant
 ---
 
 # Rakenduse funktsioonid
 
-Rakendusfunktsioonid avaldavad MT_SW võimalused Androidi süsteemile ja seadmesisestele TI assistentidele (näiteks Gemini) Androidi rakenduste funktsioonide API kaudu. Kui need on lubatud, saab assistent sinu eest kärgvõrgu töövooge avastada ja käivitada – näiteks sõnumi saata või kärgvõrgu olekut kontrollida – ilma, et peaksid rakendust avama. App Functions are available on **Google-flavor Android builds only**.
+Rakenduse funktsioonid avavad MT_SW võimalused Androidi süsteemile ja seadmesisestele tehisintellekti assistentidele (näiteks Gemini) Androidi App Functions API kaudu. Kui need on sisse lülitatud, saab assistent sinu eest leida mesh-i tegevused ja neid käivitada — näiteks sõnumi saata või mesh-i olekut kontrollida — ilma et sa rakendust avaksid. Rakenduse funktsioonid on saadaval **ainult Google-versiooni Androidi ehitustes**.
 
-> ℹ️ **Note:** This is separate from the in-app **Chirpy** assistant. Rakenduse funktsioonid lasevad _süsteemi_ TI assistendil kärgvõrgu kallal tegutseda; Chirpy on vestlusassistent MT_SW rakenduses endas.
+> ℹ️ **Märkus:** See on eraldi rakendusesisesest assistendist **Chirpy**. Rakenduse funktsioonid lubavad *süsteemi* tehisintellekti assistendil tegutseda sinu mesh-is; Chirpy on vestlev assistent MT_SW rakenduse sees.
 
-## Luba rakenduse funktsioonid
+## Rakenduse funktsioonide sisselülitamine
 
-Control App Functions from **Settings → System AI**. The screen has:
+Rakenduse funktsioone juhid menüüst **Seaded → Süsteemi tehisintellekt**. Ekraanil on:
 
-- **Pealüliti** sildiga **"Luba tehisintellektile juurdepääs"** alapealkirjaga _"Luba süsteemi TI assistentidel (nt Gemini) kärgvõrgu funktsioone avastada ja kasutada"_. Väljalülitatud olekus pole süsteemile ühtegi funktsiooni avatud.
-- **Iga funktsiooni jaoks on eraldi lüliti**, nii et saad kuvada ainult soovitud võimalusi.
+- **Peamine lüliti** nimega **"Luba tehisintellekti juurdepääs"** koos alapealkirjaga *"Luba süsteemi tehisintellekti assistentidel (nt Gemini) leida ja kasutada mesh-i funktsioone"*. Kui see on väljas, ei ole ükski funktsioon süsteemile nähtav.
+- **Iga funktsiooni oma lüliti**, nii et saad avada ainult need võimalused, mida soovid.
 
-> ⚠️ **Important:** App Functions ship switched on. On a Google-flavor build the master toggle and every individual function, **Send message** included, start enabled — so an assistant can read your mesh data and send messages to your mesh until you turn **Allow AI access** off.
+> ⚠️ **Oluline:** Rakenduse funktsioonid on tarnimisel sisse lülitatud. Google-versioonis on peamine lüliti ja iga funktsioon, sealhulgas **Saada sõnum**, algselt sisse lülitatud — nii et assistent saab lugeda sinu mesh-i andmeid ja saata sõnumeid sinu mesh-i, kuni lülitad **Luba tehisintellekti juurdepääs** välja.
 
-The functions are grouped into a **Write functions** section (functions that change something or send data to your mesh) and a **Read functions** section (functions that only return information).
+Funktsioonid on jaotatud rühmadesse **Kirjutusfunktsioonid** (funktsioonid, mis muudavad midagi või saadavad andmeid sinu mesh-i) ja **Lugemisfunktsioonid** (funktsioonid, mis ainult tagastavad teavet).
 
-![Rakenduse funktsioonide ekraan põhi- ja funktsioonipõhiste lülititega](../../assets/screenshots/app-functions_settings.png)
+![Rakenduse funktsioonide ekraan peamise lüliti ja funktsioonide lülititega](../../assets/screenshots/app-functions_settings.png)
 
-The screenshot has **Send message** and **Get recent messages** switched off to illustrate per-function control; a fresh install shows every switch on.
+Ekraanipildil on **Saada sõnum** ja **Hangi hiljutised sõnumid** väljas, et näidata funktsioonide eraldi juhtimist; värske paigaldus näitab kõiki lüliteid sisselülitatuna.
 
-### Kirjutamis funktsioonid
+### Kirjutusfunktsioonid
 
-| Funktsioon       | What it does                                                                                                                                                                                                                                |
-| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Send message** | Sends a text message to a contact (direct message) or to a channel. It refuses text over 228 bytes, and sends at most five messages a minute, so keep assistant-composed messages short. |
+| Funktsioon | Mida see teeb |
+|----------|--------------|
+| **Saada sõnum** | Saadab tekstisõnumi kontaktile (otsesõnum) või kanalile. Keeldub üle 228 baidi pikkusest tekstist ja saadab kõige rohkem viis sõnumit minutis, seega hoia assistendi koostatud sõnumid lühikesed. |
 
-### Lugemis funktsioonid
+### Lugemisfunktsioonid
 
-| Funktsioon              | What it returns                                                                    |
-| ----------------------- | ---------------------------------------------------------------------------------- |
-| **Get mesh status**     | Whether you're connected to a node, and how many nodes are online. |
-| **Get node list**       | Teie kärgvõrgu sõlmede loend.                                      |
-| **Get channel info**    | Teave kanalite kohta.                                              |
-| **Get device status**   | Status of your connected node.                                     |
-| **Get node details**    | Detailed information about a specific node.                        |
-| **Get mesh metrics**    | Telemetry and metrics from your mesh.                              |
-| **Get recent messages** | Recent messages from your conversations.                           |
-| **Get unread summary**  | A summary of unread messages.                                      |
+| Funktsioon | Mida see tagastab |
+|----------|-----------------|
+| **Hangi mesh-i olek** | Kas oled sõlmega ühendatud ja mitu sõlme on võrgus. |
+| **Hangi sõlmede loend** | Sinu mesh-i sõlmede loend. |
+| **Hangi kanali teave** | Teave sinu kanalite kohta. |
+| **Hangi seadme olek** | Ühendatud sõlme olek. |
+| **Hangi sõlme üksikasjad** | Üksikasjalik teave konkreetse sõlme kohta. |
+| **Hangi mesh-i mõõdikud** | Telemeetria ja mõõdikud sinu mesh-ist. |
+| **Hangi hiljutised sõnumid** | Hiljutised sõnumid sinu vestlustest. |
+| **Hangi lugemata kokkuvõte** | Kokkuvõte lugemata sõnumitest. |
 
-## Privacy
+## Privaatsus
 
-> 🔒 **Privacy:** The **Send message** function lets an assistant send messages to your mesh on your behalf, and the read functions expose node, message, and metric data to it. Because all of them start enabled, the choice you make here is what to turn off rather than what to turn on. Each function has its own toggle, and **Allow AI access** turns all of them off at once.
+> 🔒 **Privaatsus:** Funktsioon **Saada sõnum** lubab assistendil saata sinu nimel sõnumeid sinu mesh-i ning lugemisfunktsioonid avavad sellele sõlmede, sõnumite ja mõõdikute andmed. Kuna kõik on algselt sisse lülitatud, on siin tehtav valik see, mida välja lülitada, mitte see, mida sisse lülitada. Igal funktsioonil on oma lüliti ja **Luba tehisintellekti juurdepääs** lülitab need kõik korraga välja.
 
 ## Seotud teemad
 
-- [Sõnumid ja kanalid](user/messages-and-channels)— sõnumite saatmine otse rakenduses
-- [Sõlmed](nodes) — sõlmede loend, millest lugemisfunktsioonid ammutavad
-- [Node Metrics](node-metrics) — the telemetry behind Get mesh metrics
+- [Sõnumid ja kanalid](messages-and-channels) — sõnumite saatmine otse rakenduses
+- [Sõlmed](nodes) — sõlmede loend, millest lugemisfunktsioonid andmeid võtavad
+- [Sõlme mõõdikud](node-metrics) — telemeetria, mille põhjal töötab Hangi mesh-i mõõdikud

@@ -1,69 +1,71 @@
 ---
-title: Kuidas MT_SW signaalimõõtur töötab
+title: Kuidas MT_SW signaalimõõtja töötab
 parent: Kasutusjuhend
 nav_order: 15
-last_updated: 2026-12-02
-description: How the signal meter rates quality from SNR relative to the LoRa modem preset — spread spectrum, presets, and what the bars really mean.
+last_updated: 2026-10-21
+description: How the Signal Meter rates quality from SNR relative to the LoRa modem preset — spread spectrum, presets, and what the bars really mean.
 aliases:
-  - signaal
-  - signaali-mõõtur
+  - signal
+  - signal-meter
   - snr
   - rssi
 ---
 
-# Kuidas MT_SW signaalimõõtur töötab
+# Kuidas MT_SW signaalimõõtja töötab
 
-The MT_SW signal meter — the bars or status color next to a node — is calculated differently from the bars on a cell phone or Wi-Fi router. This page explains what it measures and why the same reading can mean something different on another preset.
+Signaalimõõtja — sõlme kõrval olevad ribad või olekuvärv — arvutatakse teisiti kui mobiiltelefoni või WiFi-ruuteri ribad. See leht selgitab, mida see mõõdab ja miks sama näit võib teisel eelseadel tähendada midagi muud.
 
-## RSSI and SNR
+## RSSI ja SNR
 
-Every time the LoRa radio receives a message, it reports two measurements:
+Iga kord, kui LoRa raadio sõnumi vastu võtab, annab see kaks mõõtmist:
 
-- **RSSI (Received Signal Strength Indicator)** — the raw power hitting the antenna.
-- **SNR (Signal-to-Noise Ratio)** — how far the signal stands above the background noise.
+- **RSSI (Received Signal Strength Indicator)** — antennile jõudev toorvõimsus.
+- **SNR (Signal-to-Noise Ratio)** — kui palju signaal ületab taustamüra.
 
-> 💡 **Tip:** Think of RSSI as how loud a friend is talking and SNR as how easily you can pick their voice out of the noise in the room. A friend shouting at a rock concert can be loud (high RSSI) yet unintelligible (bad SNR), while a whisper in a quiet library is faint (low RSSI) yet perfectly clear (great SNR).
+> 💡 **Nipp:** Mõtle RSSI-le kui sellele, kui valjult sõber räägib, ja SNR-ile kui sellele, kui kergesti eristad tema häält ruumi mürast. Sõber rokkkontserdil võib olla vali (kõrge RSSI), kuid arusaamatu (halb SNR), samas kui vaikses raamatukogus sosistatu on nõrk (madal RSSI), kuid täiesti selge (väga hea SNR).
 
-## Decoding Below the Noise Floor
+## Dekodeerimine alla müratasemi
 
-Standard radios such as FM or Wi-Fi lose a signal to static once the background noise is louder than it (a negative SNR). LoRa's spread spectrum modulation lets the radio pull a signal out of the noise even when the noise is louder, so negative SNR values are common and expected in MT_SW — for example, −10 dB means the signal is 10 decibels weaker than the background noise.
+Tavalised raadiod, näiteks FM või WiFi, kaotavad signaali mürasse, kui taustamüra on sellest valjem (negatiivne SNR). LoRa hajusspektri modulatsioon laseb raadiol signaali müra seest välja tõmmata isegi siis, kui müra on valjem, seega negatiivsed SNR-i väärtused on LoRa puhul tavalised ja oodatud — näiteks −10 dB tähendab, et signaal on taustamürast 10 detsibelli nõrgem.
 
-Each modem preset has an SNR limit: the lowest SNR at which that preset can still decode a message. Slower presets tolerate a weaker, noisier signal (a more negative limit, longer range); faster presets need a stronger signal (a less negative limit, shorter range). The limit is set by the spreading factor alone, from −7.5 dB at SF7 to −20 dB at SF12. With custom LoRa settings (**Use modem preset** off), the limit is the one for the spreading factor you set.
+Igal modemi eelseadel on SNR-i piir: madalaim SNR, mille juures see eelseade veel sõnumi dekodeerida suudab. Aeglasemad eelseaded talusid nõrgemat ja mürarikkamat signaali (negatiivsem piir, pikem ulatus); kiiremad eelseaded vajavad tugevamat signaali (vähem negatiivne piir, lühem ulatus).
 
-## Rating Signal Quality
+## Signaali kvaliteedi hindamine
 
-The app rates signal quality (None, Bad, Fair, or Good) from SNR relative to your radio's SNR limit: its preset's, or its spreading factor's on custom LoRa settings. When RSSI and a noise-floor reading are both available, it also rates the difference between them against that limit and uses the worse rating. Otherwise, it uses SNR alone.
+Rakendus hindab signaali kvaliteeti (Puudub, Halb, Rahuldav või Hea) SNR-i järgi võrreldes aktiivse eelseade SNR-i piiriga. Kui RSSI ja müratasemi näit on mõlemad kättesaadavad, hindab ta ka nende vahet selle piiri suhtes ja kasutab halvemat hinnangut. Vastasel juhul kasutab ta ainult SNR-i.
 
-Because the rating is relative to the preset, the same SNR rates differently on different presets. An SNR of −16 dB rates Good on Long Fast (SNR limit −17.5 dB) but None on Short Fast (SNR limit −7.5 dB). Let `limit` be your radio's SNR limit:
+Käsitsi LoRa seadistusega (ilma eelseadeta) tuleb põhipiir sellest seadistuse hajutustegurist (SF), nagu sama SF-iga eelseadele. Kitsad ja lite-ribad on omad piirid (kitsas −3/−7/−12 dB SF7 juures, lite −5/−10/−15 dB SF9 juures), mida langetatakse iga kõrgema SF puhul 2,5 dB võrra.
 
-| Level    | Bars | Criteria                                                       | Tähendus                                                                                            |
-| -------- | ---- | -------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
-| Hea      | Full | SNR above `limit`                                              | Comfortably above the demodulation floor — a healthy connection.                    |
-| Rahuldav | 3    | less than 5.5 dB below `limit`                 | Decodable, but approaching the floor.                                               |
-| Halb     | 2    | 5.5 dB to 7.5 dB below `limit` | At the edge of what the preset can recover.                                         |
-| Puudub   | 1    | more than 7.5 dB below `limit`                 | Far below the preset's floor; further packets from this node are likely to be lost. |
+Kuna hinnang on seotud eelseadega, hinnatakse sama SNR-i eri eelseadetel erinevalt. SNR −16 dB saab Long Fast'il (SNR-i piir −17,5 dB) hinnanguks Hea, kuid Short Fast'il (SNR-i piir −7,5 dB) Puudub. Olgu `limit` aktiivse eelseade SNR-i piir:
 
-The icon never goes blank, so count the bars carefully: a single bar means None, not a weak but usable link, and Good is a solid wedge rather than a set of bars. A gray three-bar icon labeled Unknown is a different state again — the packet carried no SNR measurement at all, which is not the same as measuring one and finding it too weak.
+| Tase | Ribad | Kriteerium | Tähendus |
+|-------|------|----------|---------|
+| Hea | Täis | SNR on üle `limit` | Mugavalt demodulatsioonipiirist kõrgemal — terve ühendus. |
+| Rahuldav | 3 | vähem kui 5,5 dB allpool `limit`'it | Dekodeeritav, kuid läheneb piirile. |
+| Halb | 2 | 5,5 dB kuni 7,5 dB allpool `limit`'it | Eelseade saab hädapäraselt veel tuvastada. |
+| Puudub | 1 | rohkem kui 7,5 dB allpool `limit`'it | Kaugel eelseade piirist allpool; sellelt sõlmelt tulevad edasised paketid tõenäoliselt kaduma. |
 
-> ℹ️ **Note:** Traceroute and neighbor-info SNR colors use the same limit. RSSI text has separate strength colors: green above −115 dBm, yellow above −120 dBm, orange above −126 dBm, and red at or below −126 dBm.
+Ikoon ei jää kunagi tühjaks, seega loe ribasid hoolikalt: üks riba tähendab Puudub, mitte nõrka, kuid kasutatavat ühendust, ja Hea on tugev kiil, mitte hulk ribasid. Hall kolmeribaline ikoon sildiga Teadmata on veel eraldi olek — pakett ei kandnud üldse SNR-i mõõtmist, mis ei ole sama mis mõõta ja leida, et see on liiga nõrk.
 
-## Diagnosing Local Interference
+> ℹ️ **Märkus:** Marsruudi jälgimise ja naabriinfo SNR-i värvid kasutavad samuti aktiivse eelseade piire. RSSI tekstil on eraldi tugevusvärvid: roheline üle −115 dBm, kollane üle −120 dBm, oranž üle −126 dBm ning punane −126 dBm või madalam.
 
-A great RSSI paired with a one- or two-bar rating (None or Bad) points to local interference, not distance. A cheap power supply, a noisy computer, or a nearby transmitter can create enough static to drown out an otherwise strong signal.
+## Kohaliku häire diagnoosimine
 
-## Where Signal Information Appears
+Suur RSSI koos ühe- või kahe ribaga hinnanguga (Puudub või Halb) viitab kohalikule häirele, mitte kaugusele. Odav toiteallikas, müraga arvuti või lähedal asuv saatja võivad tekitada piisavalt müra, et uputada muidu tugeva signaali.
 
-In the app, signal data appears in several places:
+## Kus signaaliandmed ilmuvad
 
-- **Node list** — a signal-bars icon, shown only for nodes your node heard directly over LoRa. A node reached through a relay shows its hop count instead, because the SNR your node measured describes the last hop, not the whole path
-- **Node detail** — SNR, RSSI, and the quality word in the **Details** card at the top of the screen
-- **Traceroute** — iga vahendussõlme signaali kvaliteet hüppe kohta
-- **Signal Quality** — historical SNR and RSSI data in the metrics charts
+Rakenduses ilmuvad signaaliandmed mitmes kohas:
 
-![Node list entry showing a Good signal rating: 12.5 dB SNR, −42 dBm RSSI, and the green signal-strength icon](../../assets/screenshots/nodes_signal_info.png)
+- **Sõlmede loend** — signaalriba ikoon, näidatakse ainult sõlmedele, mida sinu sõlm kuulis otse LoRa kaudu. Edastaja kaudu jõudnud sõlm näitab selle asemel oma hüpete arvu, sest sinu sõlme mõõdetud SNR kirjeldab viimast hüpet, mitte kogu teed
+- **Sõlme üksikasjad** — SNR, RSSI ja kvaliteedisõna kaardil **Üksikasjad** ekraani ülaosas
+- **Marsruudi jälgimine** — iga hüppe signaali kvaliteet iga edastaja sõlme kohta
+- **Signaali kvaliteet** — ajaloolised SNR- ja RSSI-andmed mõõdikute graafikutel
+
+![Sõlmede loendi kirje, mis näitab head signaali hinnangut: 12,5 dB SNR, −42 dBm RSSI ja rohelist signaalitugevuse ikooni](../../assets/screenshots/nodes_signal_info.png)
 
 ## Seotud teemad
 
-- [Nodes](nodes) — where signal bars appear in the node list
-- [Node Metrics](node-metrics) — SNR/RSSI history and the per-node signal quality reference
-- [Seaded — Raadio ja kasutaja](settings-radio-user) — modemi eelseadistused ja nende signaali-müra piirangud
+- [Sõlmed](nodes) — kus signaaliribad sõlmede loendis ilmuvad
+- [Sõlme mõõdikud](node-metrics) — SNR/RSSI ajalugu ja sõlmepõhine signaali kvaliteedi viide
+- [Seaded — Seade ja kasutaja](settings-radio-user) — modemi eelseaded ja nende SNR-i piirid

@@ -1,246 +1,307 @@
 ---
-title: Püsivara värskendus
+title: Püsivara uuendused
 parent: Kasutusjuhend
 nav_order: 13
 last_updated: 2026-12-18
 description: Update your node's firmware over Bluetooth, Wi-Fi, or USB — OTA process, version channels, pre-flight checks, and recovery.
 aliases:
-  - püsivara
-  - värskendus
+  - firmware
+  - update
   - ota
-  - püsivarauuendus
+  - flash
 ---
 
-# Püsivara värskendus
+# Püsivara uuendused
 
-Keep your MT_SW node up to date with the latest firmware for new features, bug fixes, and security improvements.
+Hoia oma mesh-i sõlm ajakohasena uusima püsivaraga, et saada uusi funktsioone, veaparandusi ja turvauuendusi.
 
-## Kontrollin värskendust
+## Uuenduste kontrollimine
 
-1. Open **Settings** for the connected node and, under **Advanced**, tap **Firmware Update**. The entry appears only for OTA-capable nodes.
-2. The screen opens with a card for your radio: its picture and name, the firmware it runs, and how the selected release compares: **Up to date**, **Version X is available**, or **Version X is older than this firmware** when installing it would downgrade the radio. **Advanced** on the card shows the PlatformIO target and architecture, for support.
-3. Below the card, pick a release channel. The selected release's notes sit under the **Update** button.
+1. Ava ühendatud sõlme **Seaded** ja puuduta jaotises **Täpsemad** nuppu **Püsivara uuendus**. Kirje ilmub ainult sõlmedele, mis toetavad õhu kaudu (OTA) uuendamist.
+2. Ekraan avaneb kaardiga sinu seadme kohta: selle pilt ja nimi, püsivara, mida see käitab, ning kuidas valitud väljalase võrdleb: **Ajakohane**, **Versioon X on saadaval** või **Versioon X on vanem kui see püsivara**, kui selle paigaldamine seadme versiooni alandaks. Kaardi **Täpsemad** näitab toe jaoks PlatformIO sihtmärki ja arhitektuuri.
+3. Kaardi all vali väljalaskekanal. Valitud väljalaske märkmed asuvad nupu **Uuenda** all.
 
-![The radio card with an update available](../../assets/screenshots/firmware_radio_card.png)
+![Seade kaardiga, kus uuendus on saadaval](../../assets/screenshots/firmware_radio_card.png)
 
-The app also tells you when the connected node is behind the latest stable release. The **Connect** tab shows a **Firmware update available** card naming the installed and the stable version, and a notification says the same once per node and release. Its button reads **Update** when the app can update the node over the current connection, and opens the Firmware Update screen with the stable release selected. It reads **Open MT_SW_APP Flasher** when the app can't.
+Rakendus teatab ka siis, kui ühendatud sõlm on jäänud uusimast stabiilsest väljalaskest maha. Vahekaart **Ühendused** näitab kaarti **Püsivara uuendus saadaval**, mis nimetab paigaldatud ja stabiilse versiooni, ning teavitus ütleb sama üks kord sõlme ja väljalaske kohta. Nupp loeb **Uuenda**, kui rakendus saab sõlme uuendada praeguse ühenduse kaudu, ja avab ekraani Püsivara uuendus, kus stabiilne väljalase on valitud. Kui ei saa, loeb ta **Ava MT_SW_APP kirjutaja**.
 
-## Värskendamise meetod
+## Uuendusviisid
 
-The Firmware Update screen picks the method from how the node is connected. Its **Update** button carries the method's icon: Bluetooth, Wi-Fi or USB.
+Ekraan Püsivara uuendus valib viisi sõlme ühenduse järgi. Nupul **Uuenda** on viisi ikoon: Bluetooth, Wi-Fi või USB.
 
-| Ühendus    | nRF52            | ESP32     | RP2040           |
-| ---------- | ---------------- | --------- | ---------------- |
-| Sinihammas | BLE OTA          | BLE OTA   | —                |
-| Võrk       | —                | Wi-Fi OTA | —                |
-| USB        | USB failiedastus | —         | USB failiedastus |
+| Ühendus | nRF52 | ESP32 | RP2040 |
+|---|---|---|---|
+| Bluetooth | BLE OTA | BLE OTA | — |
+| Võrk | — | Wi-Fi OTA | — |
+| USB | USB-failiedastus | — | USB-failiedastus |
 
-Where the table has no method, the screen says firmware updates are not supported over this connection. Connect another way, or use the [Web Flasher](https://flasher.meshtastic.org).
+Kui tabelis viisi pole, ütleb ekraan, et selle ühenduse kaudu püsivara uuendusi ei toetata. Ühenda mõnel muul viisil või kasuta [veebikirjutajat](https://flasher.meshtastic.org).
 
-### OTA (Over-The-Air) sinihamba abil
+### OTA (õhu kaudu) Bluetoothi kaudu
 
-Kõige levinum värskendamisviis Androidi kasutajate seas:
+Androidi kasutajate kõige levinum uuendusviis:
 
-> ⚠️ **Warning:** Interrupting a firmware update can leave the node unable to boot. Keep the phone nearby and both devices powered until the update completes.
+> ⚠️ **Hoiatus:** Püsivara uuenduse katkestamine võib jätta sõlme käivitumisvõimetuks. Hoia telefon või arvuti läheduses ja mõlemad seadmed sisselülitatuna, kuni uuendus on lõppenud.
 
-1. Ensure your node is connected via Bluetooth.
-2. Mine püsivara värskenduse lehele.
-3. Pick **Stable**, **Alpha**, **Nightly** or **Local File**, then select the desired firmware version.
-4. Check the **Before you update** list above the button: the radio is charged or plugged in, this device stays close to it, and the app stays open until it finishes. Over Wi-Fi the second line reads "This device and the radio stay on the same network", over USB "The cable stays plugged in".
-5. Tap **Update**. The update starts right away. With **Erase device during update** on, **Erase and update?** asks first. For **Local File** the button reads **Select Local File** and opens the file picker.
-6. Wait for the update to complete. The screen names the step it is on: **Getting your radio ready**, **Sending firmware**, then **Restarting your radio**. While the app is talking to the radio, **Details** shows what it is doing at that moment.
+1. Veendu, et sõlm on ühendatud Bluetoothi kaudu.
+2. Liigu ekraanile Püsivara uuendus.
+3. Vali **Stabiilne**, **Alpha**, **Igaööne** või **Kohalik fail** ja seejärel soovitud püsivara versioon.
+4. Kontrolli nupu kohal olevat loendit **Enne uuendamist veendu, et:** seade on laetud või vooluvõrgus, sinu telefon või arvuti jääb selle lähedale ja rakendus jääb lahti, kuni see lõpeb. Wi-Fi kaudu loeb teine rida "sinu telefon või arvuti ja seade jäävad samasse võrku", USB kaudu "kaabel jääb ühendatuks".
+5. Puuduta **Uuenda**. Uuendus algab kohe. Kui **Kustuta seade uuenduse ajal** on sisse lülitatud, küsib **Kustutada ja uuendada?** enne. Valiku **Kohalik fail** korral loeb nupp **Vali kohalik fail** ja avab failivalija.
+6. Oota, kuni uuendus lõpeb. Ekraan nimetab sammu, millel ta on: **Valmistan seadet ette**, **Saadan püsivara**, seejärel **Taaskäivitan seadet**. Kui rakendus suhtleb seadmega, näitab **Üksikasjad**, mida ta sel hetkel teeb.
 
-![The checklist above the Update button](../../assets/screenshots/firmware_checklist.png)
+![Kontrollloend nupu Uuenda kohal](../../assets/screenshots/firmware_checklist.png)
 
-![Sending firmware, with the transfer's progress](../../assets/screenshots/firmware_sending.png)
+![Püsivara saatmine, ülekande edenemisega](../../assets/screenshots/firmware_sending.png)
 
-While the update downloads, processes, uploads or verifies, the screen stays on. During an update, including the bootloader review, the system back button or gesture and the arrow in the top bar ask **Stop update?** with **Stop** and **Keep going**. A node that is mid-update stays in update mode until you finish or recover it. You can also tap **Play Chirpy Hop** to play a short runner game: tap to jump, swipe down to crouch. The update's progress stays visible above the game, and back returns to the update screen. When the update finishes or fails, the game stops and offers **Back to update**. Your best score is kept on this device.
+Kui uuendus laadib alla, töötleb, laeb üles või kontrollib, jääb ekraan sisselülitatuks. Uuenduse ajal, sealhulgas käivituslaaduri ülevaatuse ajal, küsivad süsteemne tagasinupp või žest ja ülariba nool küsimust **Peatada uuendus?** nuppudega **Peata** ja **Jätka**. Uuendusega keskel olev sõlm jääb uuenduse režiimi, kuni lõpetad või taastad selle. Võid puudutada ka **Mängi Chirpy Hopi**, et mängida lühikest jooksumängu: puuduta hüppamiseks, libista alla kükitamiseks. Uuenduse edenemine jääb mängu kohal nähtavaks ja tagasinupp viib tagasi uuenduse ekraanile. Kui uuendus lõpeb või ebaõnnestub, mäng peatub ja pakub **Tagasi uuenduse juurde**. Sinu parim tulemus jääb sellesse seadmesse.
 
-![Püsivara kontrollib värskendusi](../../assets/screenshots/firmware_checking.png)
+![Püsivara kontrollib uuendusi](../../assets/screenshots/firmware_checking.png)
 
-Some boards ship with a bootloader that cannot take a Bluetooth update. For these, the screen shows a warning card before you start, with a hint for the board where one exists. **Don't show again for this device** hides it for that node. When a stock nRF bootloader limits how fast the upload can run, the screen says so during the upload, and again on the success screen, with a link to the MT_SW nRF52 Bootloader, which makes Bluetooth updates much faster.
+Mõned plaadid tarnitakse käivituslaaduriga, mis ei saa Bluetoothi uuendust vastu võtta. Nende jaoks näitab ekraan enne alustamist hoiatuskaarti, kus on vihje plaadi kohta, kui see on olemas. **Ära näita seadme jaoks uuesti** peidab selle selle sõlme jaoks. Kui standardne nRF-käivituslaadur piirab üleslaadimise kiirust, ütleb ekraan seda üleslaadimise ajal ja uuesti edukuse ekraanil, koos lingiga Meshtastic nRF52 käivituslaaduri juurde, mis teeb Bluetoothi uuendused palju kiiremaks.
 
-#### Tühjendada seade uuendamise käigus
+#### Kustuta seade uuenduse ajal
 
-Where the app offers it, an **Erase device during update** switch appears above the update button. It is a per-update opt-in and is never remembered.
+Kus rakendus seda pakub, ilmub nupu Uuenda kohale lüliti **Kustuta seade uuenduse ajal**. See on iga uuenduse jaoks eraldi valik ja seda ei jäeta meelde.
 
-| Method          | What erasing does                                                                                                                      |
-| --------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| BLE / Wi-Fi OTA | Factory-resets the device once the update is verified. All settings and Bluetooth pairing are removed. |
-| USB             | Puhastab seadme välkmälu täielikult ja paigaldab seejärel valitud püsivara nullist.                                    |
+| Viis | Mida kustutamine teeb |
+|---|---|
+| BLE / Wi-Fi OTA | Lähtestab seadme tehase seadetele, kui uuendus on kontrollitud. Kõik seaded ja Bluetoothi sidumine eemaldatakse. |
+| USB | Puhastab seadme välgumälu täielikult ja paigaldab seejärel valitud püsivara algusest peale. |
 
-It is not offered for a local firmware file, during a recovery update, or over USB in the desktop app — the USB erase runs the Android-only maintenance sequence below. Over USB it is offered for nRF52 and RP2040 nodes only, and when the app can't erase one safely, the switch is shown disabled with the reason. Afterwards the device needs setting up — and pairing — again.
+Kohaliku püsivarafaili või taastamisuuenduse ajal seda ei pakuta; USB-kustutus käivitab allpool oleva hooldusjada (Android ja töölaud). USB kaudu pakutakse seda ainult nRF52 ja RP2040 sõlmedele ning kui rakendus ei saa seadet ohutult kustutada, kuvatakse lüliti keelatuna koos põhjusega. Pärast seda tuleb seade uuesti seadistada ja siduda.
 
-### OTA via Wi-Fi (network-connected ESP32)
+### Tundmatu riistvara: tüübi valimine
 
-When an ESP32 node is connected over the network rather than Bluetooth, the app offers **Wi-Fi OTA**, which pushes the same update over TCP:
+Kui rakendus ei saa aru, mis riistvara see on (kodutehtud plaat / PRIVATE_HW või port või seade, mis valiti ilma ühenduseta), näitab uuenduse ekraan nuppe **ESP32**, **nRF52** ja **RP2040**. Valik määrab, millist paigaldajat kasutatakse; seejärel valid oma faili. Tüüp, mida praeguse ühenduse kaudu ei saa kirjutada, on hallina. Kõik versioonid (kaabel seal, kus süsteem seda toetab). Ilma ühenduseta ilmuvad nupud alles pärast valiku **Pole loendis (DIY või muu)** tegemist mudelite loendi lõpus. Küsimus ja see kirje ilmuvad ainult kohaliku failiga, sest sellise plaadi jaoks pole allalaadimiseks midagi.
 
-1. Connect to the node over the network (see [Connections](connections)).
-2. Open the Firmware Update screen and pick a version.
-3. Tap **Update**. Keep the node and phone on the same network for the whole transfer.
+### ESP32 Bluetoothi kaudu ilma ühenduseta rakendusega
 
-Wi-Fi OTA installs the ESP32 app image, a `.bin` file, rather than the `.uf2` a USB update uses. The app selects the right file from the release for you.
+Töötav ESP32, mis pole rakendusega ühendatud, saab valida Bluetooth-seadmete loendist (vahekaart "Muu seade"), määrata mudeli ja kirjutada faili. Rakendus saadab seadmele seejärel OTA-režiimi käsu otse ja kirjutab faili Bluetoothi kaudu.
 
-### Rakendusesisene USB värskendus
+See töötab ainult siis, kui seadmel on juba OTA partitsioon (see sõltub sellest, kuidas see paigaldati; rakendus ei saa seda muuta). Ilma selleta seade keeldub ja midagi ei muutu. See ei tööta ka seadmel, kus on sisse lülitatud hallatud režiim. Kui OTA partitsiooni pole, ühenda seade kaabliga ja tee rakenduses täielik paigaldus (tehase- / täisfail, samuti oma täisfail meie levitusest). Täielik paigaldus kustutab seaded, kanalid ja võtmed, seega salvesta esmalt andmete varukoopia. Pärast seda OTA partitsioon on olemas.
 
-When your nRF52 or RP2040 node is connected over **USB/serial** (rather than Bluetooth), the Firmware Update screen offers **USB File Transfer**. The app restarts the device into update mode, then shows **Update over USB** as numbered steps: the first, putting the radio in update mode, is already done, and **Choose drive** asks for the device's drive, then the app writes the `.uf2` file onto it. On desktop that step reads **Save firmware** and saves the file through a file picker. This option appears only on a USB/serial connection. It is not available over Bluetooth, and ESP32 nodes have no USB update path in the app.
+### OTA Wi-Fi kaudu (võrku ühendatud ESP32)
 
-![Update over USB as numbered steps, as desktop shows them](../../assets/screenshots/firmware_usb_steps.png)
+Kui ESP32 sõlm on ühendatud võrgu kaudu, mitte Bluetoothi kaudu, pakub rakendus **Wi-Fi OTA**, mis saadab sama uuenduse TCP kaudu:
 
-The web app runs the same update over Web Serial: it reboots the node into DFU mode and saves the `.uf2` through the browser's save dialog; pick the node's DFU drive there. Where the browser has no save dialog the file arrives as a download instead, and the update finishes only once you copy it to that drive. It is the only update the web app offers; Bluetooth updates and ESP32 nodes need the Android or desktop app, or the [Web Flasher](https://flasher.meshtastic.org). The release list downloads only on sites the firmware host allows, so a self-hosted copy of the web app updates from a local file.
+1. Ühenda sõlmega võrgu kaudu (vt [Ühendus](connections)).
+2. Ava ekraan Püsivara uuendus ja vali versioon.
+3. Puuduta **Uuenda**. Hoia sõlm ja oma telefon või arvuti kogu ülekande ajal samas võrgus.
 
-A vendor nRF bootloader supplied as a `.zip` (e.g. RAK WisBlock RAK4631) can't be copied to the drive. Use the app's bootloader upgrade, or flash the `.zip` with a serial DFU tool such as `adafruit-nrfutil`. Failina pakutavat alglaadur `update-....uf2` **saab** installida selle kettale kopeerimise teel; nii töötabki rakenduse enda alglaaduri uuendamine. The app surfaces a hint when the serial-only route applies.
+Wi-Fi OTA paigaldab ESP32 rakenduse pildi, `.bin`-faili, mitte `.uf2`, mida USB-uuendus kasutab. Rakendus valib väljalaskest sinu eest õige faili.
 
-### Factory Erase and Bootloader Upgrade
+#### Esimene kord ESP32-l MT_SW püsivaraga: täisfail (`-full.bin`)
 
-On a **USB/serial** connection, nRF52 and RP2040 devices can be wiped as part of an update — that is the **Erase device during update** opt-in described earlier on this page. nRF52 devices additionally offer **Upgrade bootloader** where an upgraded bootloader is published for the board; RP2040 devices run no Adafruit bootloader, so they never see it. The upgrade installs the [MT_SW nRF52 Bootloader](https://github.com/meshtastic/nRF52_Bootloader) release named on the card.
+Õhu kaudu (OTA) uuendamine sellest rakendusest töötab ESP32-l alles pärast seda, kui oled ühe korra kirjutanud spetsiaalse täisfaili (`-full.bin`).
 
-Both are Android-only. They depend on Android's update-drive checks, so the desktop app does not show them — use the [Web Flasher](https://flasher.meshtastic.org) there instead.
+- Kirjuta see fail veebilehelt: algne veebikirjutaja või mõni muu. Selle kirjutamine sellest rakendusest ei tööta.
+- **Hoiatus:** fail kustutab seadme kõik seaded. Tee esmalt seadete varukoopia, kirjuta fail, seejärel taasta seaded.
+- Pärast seda töötab iga järgmine uuendus Wi-Fi kaudu sellest rakendusest.
+- Kui oled juba algse püsivara kirjutanud veebikirjutajaga ja kasutanud kustutusvalikut, on see juba tehtud ja saad kohe uuendada.
+- Kui vajad oma seadme jaoks `-full.bin`-i, küsi MT_SW meeskonnalt ja ütle, milline riistvara sul on.
 
-Select a firmware version before either one: the app hides both until a release is chosen, because the firmware is reinstalled after the device is wiped or the new bootloader is written.
+Sama teave kuvatakse ekraanil Püsivara uuendus, kui valid ESP32 jaoks **Kohalik fail**.
 
-Both a USB erase and a bootloader upgrade write two files in turn, so you are asked to choose the device's update drive twice: once for the erase or bootloader image, then again for the firmware. Each pass shows its numbered steps. An erase starts as soon as you tap **Choose drive** and pick the drive; a bootloader upgrade first shows the installed and latest versions, and nothing is written until you tap **Install bootloader**. **Skip** reinstalls the firmware without it.
+### ESP32 USB kaudu (Android ja töölaud)
 
-Rakendus loeb valitud kettalt faili `INFO_UF2.TXT`, et veenduda, kas see on tõepoolest seadme uuendusketas ja enne millegi kirjutamist plaat tuvastada.
+**Valik ja tööriistad:** "Tarkvara uuendus" või "Täielik paigaldus"; täpsemad seaded on hammasratta taga.
 
-For a bootloader upgrade, the app also reads the installed bootloader version from `INFO_UF2.TXT` and shows it next to the latest release before writing anything. When the running firmware doesn't report its bootloader, the installed version appears only once the device has restarted into update mode. If the two match, the bootloader is left as it is: tap **Next** to reinstall the firmware. Otherwise choose **Install bootloader** to write it, or **Skip** to reinstall the firmware without changing it.
+**ESP32 tööriistad (Android ja töölaud).** Automaatne seadete varukoopia enne kirjutamist (saab välja lülitada), kontroll, et fail mahub partitsiooni, täielik mälu varukoopia failina, kiibi teave ja jadamonitor. Seadmel pole proovitud. Varukoopiad sisaldavad seadme võtmeid, ära jaga neid.
 
-![The installed and latest bootloader before anything is written](../../assets/screenshots/firmware_bootloader_review.png)
+**Rohkem ESP32 USB valikuid.** Hammasratta taga ESP32 jaoks: tihendatud üleslaadimine (vaikimisi sees), kiirus kuni 921600, valmis aadressid lisafailide jaoks ja mälu kustutamine kinnitusega. Välgumälu suurus loetakse kiibilt. Seadmel pole proovitud.
 
-On nRF52 the app must already know which Bluetooth stack your device uses before it starts, because it can't read the bootloader until the device has rebooted. If it can't confirm the stack, it refuses to erase and points you at the [Web Flasher](https://flasher.meshtastic.org) instead. In the Web Flasher, choosing the wrong Bluetooth stack can leave the node recoverable only with a hardware programmer.
+**Puhas paigaldus väljalaskest USB kaudu.** Kui täielik paigaldus on sees, laeb rakendus seadme .factory.bin-faili ise alla. Seadmel pole proovitud.
 
-Once the drive is readable, how an nRF52 device is erased depends on its bootloader:
+Ühenda seade kaabliga ja ühendu sellega USB kaudu. Tavaline rakendusefail kirjutab ainult rakenduse. Tehase- ja täisfailid vajavad valikut "Täielik paigaldus". Täpsemas režiimis saab määrata aadressi, rohkem faile, välgumälu kustutada (ainult täielik paigaldus) ja kirjutada kiiremini. iPhone ja iPad seda ei luba.
 
-- **Newer bootloaders erase themselves.** A bootloader that advertises factory-erase support in `INFO_UF2.TXT` (OTAFIX 2.4 and later) takes a single, board-agnostic erase file. The bootloader wipes your settings, channels, keys and the stored node list itself, leaves the installed firmware in place, and comes back as an update drive a second or two later for the firmware file. There is no Bluetooth-stack choice to get wrong on this path.
-- **Older bootloaders need a Bluetooth-stack-specific erase.** On these the app writes a small erase program matched to your device's Bluetooth stack, then starts it over the serial port. If the drive reports a different stack than expected, the app refuses rather than guessing.
+### Rakendusesisene USB uuendus
 
-The app picks the path from what the drive reports; you don't choose it.
+Kui sinu nRF52 või RP2040 sõlm on ühendatud **USB/jadaliidese** kaudu (mitte Bluetoothi kaudu), pakub ekraan Püsivara uuendus valikut **USB-failiedastus**. Rakendus taaskäivitab seadme uuenduse režiimis ja näitab **Uuenda USB kaudu** nummerdatud sammudena: esimene, seadme viimine uuenduse režiimi, on juba tehtud, ning **Vali draiv** küsib seadme draivi, seejärel kirjutab rakendus sinna `.uf2`-faili. Töölaual loeb see samm **Salvesta püsivara** ja salvestab faili failivalija kaudu. See valik ilmub ainult USB/jadaliidese ühenduse korral. Bluetoothi kaudu seda ei ole ja ESP32 sõlmedel pole rakenduses USB-uuenduse teed.
 
-### Bootloader version and upgrade over Bluetooth
+![USB kaudu uuendus nummerdatud sammudena, nii nagu töölaud neid näitab](../../assets/screenshots/firmware_usb_steps.png)
 
-An nRF52 node on firmware that reports its bootloader version shows it while it runs. The device card on the firmware screen then shows a **Bootloader** row with the latest release beside it, on any connection. Every bootloader before 2.6.0 reports the same value, so those read **Bootloader: older than 2.6.0**. A node that reports no version shows no row. A node that reports the latest release isn't offered an upgrade.
+Veebirakendus teeb sama uuenduse Web Serial kaudu: see taaskäivitab sõlme DFU režiimi ja salvestab `.uf2`-faili brauseri salvestusdialoogi kaudu; vali seal sõlme DFU draiv. Kus brauseril salvestusdialoogi pole, saabub fail allalaadimisena ja uuendus lõpeb alles siis, kui kopeerid selle sellele draivile. See on ainus uuendus, mida veebirakendus pakub; Bluetoothi uuendused ja ESP32 sõlmed vajavad Androidi või töölaua rakendust või [veebikirjutajat](https://flasher.meshtastic.org). Väljalasete loend laaditakse alla ainult saitidelt, mida püsivara server lubab, seega veebirakenduse isehostitud koopia uuendab kohalikust failist.
 
-The screen offers **Upgrade bootloader** over Bluetooth when all of these hold:
+Tarnija nRF-käivituslaadurit, mis on antud `.zip`-failina (näiteks RAK WisBlock RAK4631), ei saa draivile kopeerida. Kasuta rakenduse käivituslaaduri uuendust või kirjuta `.zip` jadaliidese DFU tööriistaga, näiteks `adafruit-nrfutil`. Käivituslaadurit, mis on antud failina `update-....uf2`, **saab** paigaldada, kopeerides selle draivile; nii töötab ka rakenduse enda käivituslaaduri uuendus. Rakendus näitab vihjet, kui kehtib ainult jadaliidese tee.
 
-- the node is connected over Bluetooth
-- it reports a bootloader older than the latest release
-- a firmware version is selected
+### Tehase kustutamine ja käivituslaaduri uuendus
 
-Unplug the USB cable before starting. With a cable attached, the new bootloader comes up as an update drive, not over Bluetooth, and the app cannot send the firmware.
+USB/jadaliidese ühenduse korral saab nRF52 ja RP2040 seadmed uuenduse osana tühjendada — see on eespool selles lehes kirjeldatud valik **Kustuta seade uuenduse ajal**. nRF52 seadmetel pakutakse lisaks **Uuenda käivituslaadurit**, kui plaadi jaoks on avaldatud uuendatud käivituslaadur; RP2040 seadmed ei käita Adafruiti käivituslaadurit, seega nad seda ei näe. Uuendus paigaldab kaardil nimetatud [Meshtastic nRF52 käivituslaaduri](https://github.com/meshtastic/nRF52_Bootloader) väljalaske.
 
-The app sends the new bootloader over Bluetooth, then reinstalls the selected firmware, because writing the bootloader erases it. The whole upgrade takes about 10 minutes. Afterward the **Bootloader** row shows the latest release.
+Mõlemad töötavad Androidis ja töölaual (töölaual valid seadme draivi kausta). iPhone ja iPad neid ei ole — kasuta arvutis [veebikirjutajat](https://flasher.meshtastic.org).
 
-Before writing, the app verifies the download and reads the board name from the bootloader. If the package fails verification, nothing is written. Over Bluetooth the upgrade works only on a bootloader that uses Legacy DFU. On any other the update stops with nothing written and the app tries to return the node to its firmware. If it stays in update mode, see [Update Stuck](#update-stuck). If the bootloader names a different board or none, nothing is written and the node restarts into its firmware.
+Vali enne kumbagi püsivara versioon: rakendus peidab mõlemad, kuni väljalase on valitud, sest püsivara paigaldatakse uuesti pärast seadme tühjendamist või uue käivituslaaduri kirjutamist.
 
-A node that doesn't come back over Bluetooth after the bootloader is written can be finished either way: install the firmware from its update drive over USB, or unplug it, reset it, and use **Resume firmware update** on the **Connect** tab.
+USB-kustutus ja käivituslaaduri uuendus kirjutavad järjest kaks faili, seetõttu palutakse sul valida seadme uuenduse draiv kaks korda: kord kustutamise või käivituslaaduri pildi jaoks ja siis veel kord püsivara jaoks. Iga käik näitab oma nummerdatud samme. Kustutus algab kohe, kui puudutad **Vali draiv** ja valid draivi; käivituslaaduri uuendus näitab esmalt paigaldatud ja uusimat versiooni ning midagi ei kirjutata enne, kui puudutad **Paigalda käivituslaadur**. **Jäta vahele** paigaldab püsivara uuesti ilma selleta.
 
-### What the nRF52 bootloader does
+Rakendus loeb valitud draivilt faili `INFO_UF2.TXT`, et kinnitada, et see on tõesti seadme uuenduse draiv, ja tuvastada plaat enne kirjutamist.
 
-Version 2.6.0 and later of the MT_SW nRF52 Bootloader does the following while the update drive is up.
+Käivituslaaduri uuenduse korral loeb rakendus paigaldatud käivituslaaduri versiooni ka failist `INFO_UF2.TXT` ja näitab seda uusima väljalaske kõrval enne kirjutamist. Kui töötav püsivara ei teata oma käivituslaaduri versiooni, ilmub paigaldatud versioon alles siis, kui seade on uuenduse režiimis taaskäivitunud. Kui need kaks ühtivad, jäetakse käivituslaadur nii, nagu on: puuduta **Järgmine**, et püsivara uuesti paigaldada. Muidu vali **Paigalda käivituslaadur**, et see kirjutada, või **Jäta vahele**, et paigaldada püsivara uuesti ilma seda muutmata.
 
-- **Backup.** `CURRENT.UF2` on the drive is a copy of the installed firmware. Copy it off to back up, or back onto the drive to reinstall.
-- **Screen.** On a node with a screen, the title reads BOOTLOADER, ERASE, WRONG FILE or NO FIRMWARE, and a progress bar shows the copy.
-- **Fault report.** After a fault the bootloader records it once, and the app shows **Bootloader reported a fault:** with the `id`, `pc` and `info` values the first time it reads the drive during a USB update.
-- **Wrong file.** A firmware file the board cannot take is refused as WRONG FILE.
-- **Interrupted copy.** If the cable is pulled mid-copy, the node has no firmware. Plug it in again and copy the firmware once more.
-- **Idle.** After 6 minutes with no update activity, a node with firmware boots it. A node with no firmware keeps waiting.
-- **Single-button boards.** The T1000-E and the MeshTracker X1 have no reset button. Hold the button for about 3 seconds while the node powers on to enter update mode. Eject the drive from the computer to leave without copying a file. The app's USB update needs no button.
+![Paigaldatud ja uusim käivituslaadur enne kui midagi kirjutatakse](../../assets/screenshots/firmware_bootloader_review.png)
 
-### Muud püsivarauuenduse valikud
+nRF52 puhul peab rakendus enne alustamist juba teadma, millist Bluetooth-virna sinu seade kasutab, sest käivituslaadurit ei saa lugeda enne, kui seade on taaskäivitunud. Kui ta ei saa virna kinnitada, keeldub ta kustutamast ja suunab sind [veebikirjutajale](https://flasher.meshtastic.org). Veebikirjutajas võib vale Bluetooth-virna valimine jätta sõlme taastatavaks ainult riistvaralise programmeerijaga.
 
-For recovery or when neither OTA nor in-app USB is available:
+Kui draiv on loetav, sõltub nRF52 seadme kustutamise viis selle käivituslaadurist:
 
-- Kasuta [Meshtastic Web Flasherit](https://flasher.meshtastic.org)
-- Või arvutil [Meshtastic CLI tööriist](https://meshtastic.org/docs/getting-started/flashing-firmware)
+- **Uuemad käivituslaadurid kustutavad end ise.** Käivituslaadur, mis kuulutab `INFO_UF2.TXT`-s tehase kustutuse toetust (OTAFIX 2.4 ja uuemad), võtab ühe plaadist sõltumatu kustutusfaili. Käivituslaadur puhastab seaded, kanalid, võtmed ja salvestatud sõlmede loendi ise, jätab paigaldatud püsivara alles ja tuleb sekund või paar hiljem tagasi uuenduse draivina püsivara faili jaoks. Sellel teel pole Bluetooth-virna valikut, mida võiks valesti teha.
+- **Vanemad käivituslaadurid vajavad Bluetooth-virnaspetsiifilist kustutust.** Nendel kirjutab rakendus väikese kustutusprogrammi, mis sobib sinu seadme Bluetooth-virnaga, ja käivitab selle jadaporti kaudu. Kui draiv teatab teistsugusest virnast kui oodatud, keeldub rakendus oletamast.
 
-## Versioonikanalid
+Tee valib rakendus selle järgi, mida draiv teatab; sina seda ei vali.
 
-| Kanal     | Kirjeldus                                                                                                                                                                                         |
-| --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Stabiilne | Soovitatav enamusele kasutajatele; testitud versioonid                                                                                                                                            |
-| Alfa      | Eelvaateversioonid; võivad sisaldada vigu                                                                                                                                                         |
-| Lokaalne  | Flash a firmware file you select yourself, instead of a downloaded release. The button reads **Select Local File**, and the app asks you to confirm the file name before flashing |
+Nagu Bluetoothi kaudu, küsib **Uuenda käivituslaadurit**, mida käivituslaadurit paigaldada (vt allpool), ja mida tagasi panna: **sinu oma .uf2-fail** või ametlik väljalase, mis kirjutatakse ainult siis, kui valid selle, pärast hoiatust.
 
-## Eelvärskenduse kontrollnimekiri
+### Käivituslaaduri versioon ja uuendus Bluetoothi kaudu
+
+nRF52 sõlm püsivaral, mis teatab oma käivituslaaduri versiooni, näitab seda töötamise ajal. Püsivara ekraani seadmekaart näitab seejärel rida **Käivituslaadur** koos uusima väljalasdega kõrvuti, igal ühendusel. Kõik käivituslaadurid enne 2.6.0 teatavad sama väärtuse, seega need loevad **Käivituslaadur: vanem kui 2.6.0**. Sõlm, mis ei teata versiooni, ei näita rida.
+
+Ekraan pakub **Uuenda käivituslaadurit** Bluetoothi kaudu, kui kõik need kehtivad:
+
+- sõlm on ühendatud Bluetoothi kaudu
+
+Pärast nupu puudutamist valid, **milline käivituslaadur** paigaldada:
+
+- **Uusim versioon** (vaikimisi). Kui seadmel see juba on, ei kirjutata midagi.
+- **Muu versioon**, ka vanemad, väljalaskete loendist, mis loetakse internetist; allalaadimine kontrollitakse kontrollsumma järgi.
+- **Oma käivituslaaduri fail**: `.zip` Bluetoothi kaudu, `.uf2` USB kaudu.
+
+Viimane allalaaditud käivituslaaduri pakett jääb rakendusse: sama saab uuesti paigaldada ilma internetita ja versioonide loend viimasest allalaadimisest jääb saadavaks. Algne püsivara laaditakse endiselt internetist alla.
+
+Uuenduse ekraanil hoiab **Salvestatud käivituslaadurid** pakette kuni 5 mudeli jaoks (üks versioon mudeli kohta) kohtades, kus internetti pole. Salvestatud paketti kasutatakse automaatselt. Kui ilmub uuem versioon, laeb **Uuenda** selle salvestatud mudelite jaoks alla, **Asenda** vahetab mudeli teise vastu ja **Kustuta** vabastab koha. Too oma püsivarafail.
+
+Salvestades valid **mudeli ja versiooni**. Kui ilmub uuem, küsib uuenduse ekraan, kas laadida see alla kõigi salvestatud mudelite jaoks, ühe jaoks või mitte praegu. **Käivituslaadur käsitsi** (kodutehtud nRF52 plaat või plaat ilma tuntud mudelita) lubab valida mudeli ja versiooni, laadida alla ühe korra või salvestada ja paigaldada oma püsivarafailiga. Mudeli nime ei kontrollita siis: vale valik võib seadme kasutuskõlbmatuks muuta.
+
+**nRF kaabliga** (Android ja töölaud): nRF52 seadme puhul, kas ühendatud või loendist valitud, pakub uuenduse ekraan **Uuenda käivituslaadurit** ja **Kustuta** (ainult kustuta või kustuta ja paigalda püsivara). Rakendus taaskäivitab seadme ise uuenduse režiimi (ühendatud või portide loendist valitud); kui draiv ei ilmu, vajuta RESET kaks korda. Seejärel vali draiv. Bluetoothi kaudu saab käivituslaadurit paigaldada ka seadmele, mis on valitud ilma ühenduseta (**Uuenda käivituslaadurit**).
+
+**nRF52 kustutus Bluetoothi kaudu (kõik versioonid).** Nupp **Kustuta** töötab ka Bluetoothi kaudu, samuti iPhone'is ja iPadis ning ilma internetita: rakendus saadab oma väikese programmi, mis puhastab nRF52840 seaded, kanalid, võtmed, sõlmede loendi ja sidumised, seejärel paigaldab püsivara või jätab seadme uuenduse režiimi. Käivituslaadurit ei puudutata; välismälu ei kustutata. Enne mis tahes kustutust (ka kaabliga) küsib rakendus teist korda ja pead linnukese ära märkima. Seadmel pole proovitud.
+
+Uuendus: seadme taaskäivitumist draivi kirjutamise ajal ei loeta enam veana; vihje ütleb, et käivituslaaduri uuenduse ajal tuleb USB lahti ühendada. Õhukvaliteet: VOC ja NOx indeksid.
+
+Kuni 5 ametlikku püsivara väljalaset saab väljas kasutamiseks salvestada uuenduse ekraani hammasratta all; kaabliga pakub rakendus püsivara paigaldamist pärast käivituslaadurit.
+
+Kustutusfailid salvestatakse käivituslaaduritega koos hammasratta all.
+
+Ekraanil on üks nupp **Uuenda käivituslaadurit**; mudeli ja versiooni käsitsi valimine avaneb selle aknast (Bluetoothi kaudu kohe). **Kustuta** on hallina, kui seda ei saa kasutada.
+
+Bluetoothi kaudu taaskäivitab nupp **Uuenda käivituslaadurit** seadme ise uuenduse režiimi (kõik versioonid).
+
+Salvestatud käivituslaadurid avanevad uuenduse ekraani ülaribal oleva **hammasratta** alt, mis tahes seadmega (ka ESP32) või ilma.
+
+**Hoiatus:** vale, vigane või vanem käivituslaadur võib seadme püsivalt kasutuskõlbmatuks muuta. Muu versioon või oma fail nõuab kinnitust "Ma mõistan riski". Rakendus ei saa kontrollida, kas sinu fail sobib plaadile.
+
+Rakendus küsib ka, mida paigaldada pärast käivituslaadurit: **sinu oma OTA .zip-fail** või algne väljalase. Algset paigaldatakse ainult siis, kui valid selle, pärast hoiatust, et teine püsivara (nt MT_SW_FIRMWARE) kaotaks osa funktsioone. Kui seade töötab uuemat püsivara kui ametlikud, pakutakse ainult sinu oma faili.
+
+Ühenda USB-kaabel enne alustamist lahti. Kui kaabel on ühendatud, ilmub uus käivituslaadur uuenduse draivina, mitte Bluetoothi kaudu, ja rakendus ei saa püsivara saata.
+
+Rakendus saadab uue käivituslaaduri Bluetoothi kaudu, seejärel paigaldab sinu faili või algse väljalaske, sest käivituslaaduri kirjutamine kustutab selle. Kogu uuendus võtab umbes 10 minutit. Pärast seda näitab rida **Käivituslaadur** uusimat väljalaset.
+
+Enne kirjutamist kontrollib rakendus allalaadimist ja loeb käivituslaaduri järgi plaadi nime. Kui pakett kontrollimisest läbi ei kuku, ei kirjutata midagi. Bluetoothi kaudu töötab uuendus ainult käivituslaaduril, mis kasutab Legacy DFU-d. Igal muul katkeb uuendus, midagi ei kirjutata ja rakendus proovib seadme püsivarasse tagasi viia. Kui see jääb uuenduse režiimi, vaata [Uuendus on kinni jäänud](#update-stuck). Kui käivituslaadur nimetab teise plaadi või ei nimeta ühtegi, ei kirjutata midagi ja sõlm taaskäivitub oma püsivarasse.
+
+Sõlm, mis ei tule Bluetoothi kaudu tagasi pärast käivituslaaduri kirjutamist, saab lõpetada kummagi viisiga: paigalda püsivara selle uuenduse draivilt USB kaudu või ühenda lahti, lähtesta ja kasuta vahekaardil **Ühendus** nuppu **Jätka püsivara uuendust**.
+
+### Mida nRF52 käivituslaadur teeb
+
+Meshtastic nRF52 käivituslaadur versioon 2.6.0 ja uuemad teevad järgmist, kui uuenduse draiv on üleval.
+
+- **Varukoopia.** Draivil olev `CURRENT.UF2` on paigaldatud püsivara koopia. Kopeeri see varukoopiaks ära või tagasi draivile, et uuesti paigaldada.
+- **Ekraan.** Sõlmel, millel on ekraan, on pealkiri BOOTLOADER, ERASE, WRONG FILE või NO FIRMWARE ja edenemisriba näitab kopeerimist.
+- **Vearaport.** Pärast tõrget salvestab käivituslaadur selle ühe korra ning rakendus näitab **Käivituslaadur teatas veast:** koos väärtustega `id`, `pc` ja `info`, kui ta esimest korda USB-uuenduse ajal draivi loeb.
+- **Vale fail.** Püsivarafail, mida plaat ei saa vastu võtta, lükatakse tagasi kui WRONG FILE.
+- **Katkestatud kopeerimine.** Kui kaabel tõmmatakse kopeerimise keskel välja, pole sõlmel püsivara. Ühenda uuesti ja kopeeri püsivara veel kord.
+- **Ootamine.** Pärast 6 minutit ilma uuenduse tegevuseta käivitab sõlm, millel on püsivara, selle. Sõlm ilma püsivarata ootab edasi.
+- **Ühe nupuga plaadid.** T1000-E ja MeshTracker X1 pole lähtestusnuppu. Hoia nuppu umbes 3 sekundit all, kui sõlm sisse lülitub, et siseneda uuenduse režiimi. Väljumiseks ilma faili kopeerimata eemalda draiv arvutist. Rakenduse USB-uuendus nuppu ei vaja.
+
+### Muud kirjutamisvõimalused
+
+Taastamiseks või kui pole saadaval ei OTA ega rakendusesisene USB:
+- Kasuta [Meshtastic veebikirjutajat](https://flasher.meshtastic.org)
+- Või [Meshtastic CLI tööriista](https://meshtastic.org/docs/getting-started/flashing-firmware) töölaual
+
+## Väljalaskekanalid
+
+| Kanal | Kirjeldus |
+|---------|-------------|
+| Stabiilne | Soovitatav enamikule kasutajatele; testitud väljalasked |
+| Alpha | Eelvaate väljalasked; võivad sisaldada vigu |
+| Kohalik fail | Kirjuta sinu enda valitud püsivarafail allalaaditud väljalaske asemel. Nupp loeb **Vali kohalik fail** ja rakendus palub enne kirjutamist kinnitada faili nime |
+
+## Uuendusele eelnev kontrollloend
 
 Enne uuendamist:
+- [ ] Aku üle 50%, soovitatav. Rakendus ise keeldub uuenduse alustamisest ainult siis, kui sõlm teatab 10% või vähem
+- [ ] Stabiilne ühendus viisiga, mida uuendad: Bluetooth, Wi-Fi või USB
+- [ ] Märgi üles praegused seaded (need võivad suurte versioonimuutuste korral lähtestuda)
+- [ ] Vaata väljalaske märkmeid katkestavate muudatuste suhtes
+- [ ] Uuenda MT_SW rakendust ise enne püsivara uuendusi või nendega koos, et tagada ühilduvus
 
-- [ ] Battery above 50%, recommended. The app itself refuses to start an update only when the node reports 10% or less
-- [ ] A stable connection over the method you're updating with: Bluetooth, Wi-Fi, or USB
-- [ ] Pane tähele oma praeguseid seadeid (need võivad oluliste versioonimuudatuste korral lähtestuda)
-- [ ] Check the release notes for breaking changes
-- [ ] Update the MT_SW app itself, before or alongside firmware updates, to ensure compatibility
+## Pärast uuendust
 
-## Eelvärskendus
+Pärast püsivara kirjutamist kontrollib rakendus uuenduse ja ootab, kuni seade tuleb tagasi võrku:
 
-Pärast püsivara kirjutamist kontrollib rakendus värskendust ja ootab, kuni seade taas võrku lülitub:
+![Seade taaskäivitub, rakendus ootab, et see uuesti ühenduks](../../assets/screenshots/firmware_verifying.png)
 
-![Restarting your radio while the app waits for it to reconnect](../../assets/screenshots/firmware_verifying.png)
+Kui uuendus õnnestub:
+- Sõlm taaskäivitub automaatselt
+- Bluetoothi ühendus luuakse uuesti
+- Kontrolli, et seaded on alles
+- Kinnita uus versioon seadmekaardil ekraani Püsivara uuendus ülaosas — see on näha ka sõlme üksikasjade lehel ja ekraanil Ühendused
 
-Kui värskendus õnnestub:
+![Püsivara uuendus õnnestus](../../assets/screenshots/firmware_success.png)
 
-- The node reboots automatically
-- The Bluetooth connection re-establishes
-- Veendu, et seaded on puutumatud
-- Confirm the new version on the radio card at the top of the Firmware Update screen — it's also shown on the node's detail page and the Connections screen
+## Tõrkeotsing
 
-![Püsivara värskendus õnnestus](/assets/screenshots/firmware_success.png)
+### Uuendus on kinni jäänud
 
-## Veaotsing
+Kui uuendus näib külmunud:
+- Anna sellele minut aega. Pärast pildi kirjutamist ootab rakendus kuni **60 sekundit**, et sõlm tuleb tagasi ja teataks oma uuest versioonist, seega kontrollimise sammu paus on oodatav.
+- Kui see on pärast seda ikka kinni, lülita sõlm välja ja uuesti sisse.
+- Proovi uuendust uuesti.
 
-### Värskendus on ummikus
+Teade **Kontrollimise aegumine. Seade ei ühendunud õigeks ajaks uuesti.** tähendab, et pilt kirjutati, kuid sõlm ei tulnud selle aja jooksul tagasi. **Proovi uuesti** ootab sõlme uuesti ilma midagi kirjutamata ja **Valmis** lahkub ekraanilt. Kui sõlm ikka ei tule tagasi, lülita see välja ja uuesti sisse, seejärel ava ekraan Püsivara uuendus ja kontrolli versiooni seadmekaardil enne uuenduse uuesti käivitamist.
 
-Kui värskendus näib olevat hangunud:
+### Uuendus ei lõppenud
 
-- Give it a minute. After writing the image the app waits up to **60 seconds** for the node to come back and report its new version, so a pause at the verify step is expected.
-- If it is still stuck after that, power-cycle the node.
-- Attempt the update again.
+Kui uuendus peatub, ütleb ekraan **Uuendus ei lõppenud** koos sellega, mida järgmiseks teha. Kui ainus selgitus on tehniline viga, ütleb ta, et uuendus peatus enne lõppu, ja **Üksikasjad** näitab seda viga. **Proovi uuesti** kontrollib sõlme uuesti; kui Bluetoothi uuendus jättis sõlme ootama uuenduse režiimis, pakub ekraan selle asemel taastamisuuendust.
 
-The message **Verification timed out. Device did not reconnect in time.** means the image was written but the node did not come back within that window. **Try again** waits for the node again without writing anything, and **Done** leaves the screen. If the node still doesn't return, power-cycle it, then reopen the Firmware Update screen and check the version on the radio card before re-running the update.
+![Püsivara uuenduse viga](../../assets/screenshots/firmware_error.png)
 
-### The update didn't finish
+### Sinu seade ei läinud uuenduse režiimi
 
-When an update stops, the screen reads **The update didn't finish** with what to do next. Where the only explanation is a technical error, it says the update stopped before it finished, and **Details** shows that error. **Try again** checks the node again; when a Bluetooth update left it waiting in update mode, the screen offers the recovery update instead.
+nRF52 seade vanema kui 2.6.0 käivituslaaduriga taaskäivitub sageli kohe tagasi oma püsivarasse, kui Bluetoothi uuendus palub tal oodata uuenduse režiimis. Ekraan ütleb seda, kui kõik need kehtivad: seade võttis vastu Bluetoothi uuenduse taaskäivitamise päringu, ühtegi skaneerimist ei leidnud seda uuenduse režiimis, selle käivituslaadur on vanem kui 2.6.0 või teatamata, ja rakendusel on selle plaadi jaoks uuem käivituslaadur. Uuenda käivituslaadurit USB kaudu ja proovi Bluetoothi uuendust uuesti: Androidis ühenda seade rakendusega kaabliga ja puuduta **Püsivara uuendused** all nuppu **Uuenda käivituslaadurit**; arvutist järgi juhendit [Uuenda nRF52 käivituslaadurit](https://meshtastic.org/docs/getting-started/flashing-firmware/nrf52/update-nrf52-bootloader/), mille **Vaata lähemalt** avab. Kui käivituslaadur on juba ajakohane, unusta seade telefoni Bluetoothi seadetes, seo uuesti ja proovi uuesti: vananenud sidumine võib samuti takistada uuenduse režiimi minekut.
 
-![Püsivara uuendamise viga](../../assets/screenshots/firmware_error.png)
+### Seade ei käivitu pärast uuendust
 
-### Your radio didn't go into update mode
+Bluetoothi uuendus, mis peatub pooleli, võib jätta sõlme ootama käivituslaaduri režiimis. Kui rakendus on lahti ühendatud, näitab vahekaart **Ühendus** siis kaarti **Lõpeta uuendamine**, mis nimetab sõlme. Puuduta **Jätka püsivara uuendust** ja hoia sõlm läheduses, et rakendus saaks selle uuesti kirjutada, või sulge kaart, kui uuendust ei saa telefonist lõpetada.
 
-An nRF52 radio on a bootloader older than 2.6.0 often restarts straight back into its firmware when a Bluetooth update asks it to wait in update mode. The screen says so when all of these hold: the radio took the Bluetooth update's restart request, no scan then found it in update mode, its bootloader is older than 2.6.0 or unreported, and the app has a newer bootloader for that board. Update the bootloader over USB, then try the Bluetooth update again: on Android, connect the radio to the app with a cable and tap **Upgrade bootloader** on **Firmware Updates**; from a computer, follow [Update the nRF52 bootloader](https://meshtastic.org/docs/getting-started/flashing-firmware/nrf52/update-nrf52-bootloader/), the guide **Learn more** opens. If the bootloader is already current, forget the radio in the phone's Bluetooth settings, pair it again and retry: a stale pairing can also keep it from going into update mode.
+Kui rakendus ütles, et Bluetoothi uuendust ei saanud lõpetada, järgi antud juhist: ühenda sõlm USB kaudu ja salvesta püsivara selle uuenduse draivile. Ka jadaliidese DFU tööriist, nagu `adafruit-nrfutil`, töötab arvutist. Standardne nRF käivituslaadur ei suuda katkenud õhu kaudu uuendust usaldusväärselt lõpetada.
 
-### Radio Won't Boot After Update
+Meshtastic nRF52 käivituslaadur 2.6.0 ja uuemad suudavad katkenud Bluetoothi uuendust alustada uuesti, ja see, kus sõlm ootab, sõltub selle toitest:
 
-A Bluetooth update that stops partway can leave the node waiting in bootloader mode. While the app is disconnected, the **Connect** tab then shows a **Finish updating** card naming the node. Tap **Resume firmware update** and keep the node nearby so the app can re-flash it, or dismiss the card if the update can't be finished from the phone.
+- Akutoitel ootab see Bluetoothi uuendust, nii et **Jätka püsivara uuendust** saab sinna jõuda.
+- Arvutiga ühendatuna näitab see NO FIRMWARE ja tuleb üles oma uuenduse draivina, mitte Bluetoothi kaudu. Kopeeri oma plaadi püsivara `.uf2` draivile või kasuta [veebikirjutajat](https://flasher.meshtastic.org). Jätkamiseks Bluetoothi kaudu eemalda see vooluvõrgust. Rakenduse USB-uuendus ei saa siin alata.
 
-If the app told you the Bluetooth update could not be finished, follow the instruction it gave: connect the node over USB and save the firmware onto its update drive. A serial DFU tool such as `adafruit-nrfutil` also works from a computer. A stock nRF bootloader cannot reliably complete an interrupted over-the-air update.
+Muidu, kui sinu sõlm ei käivitu:
+1. Proovi ühendada USB kaudu arvutiga
+2. Kasuta veebikirjutajat taastamise/DFU režiimis
+3. Kirjuta teadaolevalt töötav püsivara versioon
+4. Vaata algse projekti Discordist seadmepõhiseid taastamisjuhiseid
 
-On the MT_SW nRF52 Bootloader 2.6.0 and later, a dropped Bluetooth update can start over, and where the node waits depends on its power:
+### Ühilduvuse hoiatused
 
-- On battery, it waits for the Bluetooth update, so **Resume firmware update** can reach it.
-- Plugged into a computer, it shows NO FIRMWARE and comes up as its update drive, not over Bluetooth. Copy your board's firmware `.uf2` onto the drive, or use the [Web Flasher](https://flasher.meshtastic.org). Unplug it to resume over Bluetooth. The app's USB update cannot start here.
+Ühendamisel võrdleb rakendus sõlme püsivara kahe piiriga ja reageerib kummalegi erinevalt:
 
-Otherwise, if your node fails to boot:
+| Püsivara versioon | Mida näed | Mis juhtub |
+|---|---|---|
+| Alla **2.3.15** | **Vajalik püsivara uuendus.** | Rakendus katkestab ühenduse sõlmega. See ei tööta selle vana püsivaraga. |
+| **2.3.15** kuni, kuid mitte kaasa arvatud **2.5.14** | **Vajalik püsivara uuendus** | Sõlm jääb ühendatuks, kuid dialoog blokeerib ülejäänud rakenduse, kuni püsivara on uuendatud. See nimetab paigaldatud, minimaalse ja uusima stabiilse versiooni. **Uuenda püsivara** avab ekraani Püsivara uuendus; **Katkesta ühendus** lahutab sõlme. |
+| **2.5.14** või uuem | Mitte midagi | — |
 
-1. Try connecting via USB to a computer
-2. Kasuta veebi püsivarauuendust taaste/DFU režiimis
-3. Püsivarauuenda teadaolevalt toimiva püsivara versiooniga
-4. Seadmepõhiste taastamissammude kohta vaata MT_SW Discordist
-
-### Compatibility Warnings
-
-On connecting, the app compares the node's firmware against two thresholds and reacts differently to each:
-
-| Püsivara versioon                                                                                               | What you see                                  | What happens                                                                                                                                                                                                                                                                                         |
-| --------------------------------------------------------------------------------------------------------------- | --------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Below **2.3.15**                                                                | **Firmware update required.** | The app disconnects from the node. It does not operate against firmware this old.                                                                                                                                                                                    |
-| **2.3.15** up to, but not including, **2.5.14** | **Firmware update required**                  | The node stays connected, but the dialog blocks the rest of the app until the firmware is updated. It names the installed, minimum, and latest stable versions. **Update firmware** opens the Firmware Update screen; **Disconnect** drops the node. |
-| **2.5.14** or newer                                                             | Nothing                                       | —                                                                                                                                                                                                                                                                                                    |
-
-A version string the app cannot parse is ignored rather than treated as too old, so a transient read never disconnects a working node.
+Versiooni stringi, mida rakendus ei oska lugeda, ei käsitleta liiga vanana, nii et ajutine lugemisviga ei katkesta töötava sõlme ühendust.
 
 ## Seotud teemad
 
-- [Ühendused](connections) — ühenduse loomine pärast püsivara värskendamist
-- [Püsivara uuendamise juhend](https://meshtastic.org/docs/getting-started/flashing-firmware) — täielik püsivara uuendamise juhend meshtastic.org lehel
-- [Toetatud seadmed](https://meshtastic.org/docs/hardware/devices) — ühilduvate raadiote täielik loetelu on leitav aadressilt meshtastic.org
-- [KKK](https://meshtastic.org/docs/faq/) — meshtastic.org sageli esitatavad küsimused
+- [Ühendus](connections) — uuesti ühendamine pärast püsivara uuendust
+- [Püsivara kirjutamise juhend](https://meshtastic.org/docs/getting-started/flashing-firmware) — täielik püsivara kirjutamise juhend meshtastic.org-is
+- [Toetatud seadmed](https://meshtastic.org/docs/hardware/devices) — kontrolli püsivara ühilduvust seadmete kaupa
+- [KKK](https://meshtastic.org/docs/faq/) — levinud küsimused meshtastic.org-is

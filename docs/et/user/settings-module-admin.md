@@ -1,411 +1,346 @@
 ---
-title: Sätted - moodulid & admin
+title: Seaded — Moodulid ja admin
 parent: Kasutusjuhend
 nav_order: 8
-last_updated: 2026-11-25
-description: Muuda valikulisi funktsioonimooduleid (MQTT, telemeetria, salvestatud sõnumid, TAK ja palju muud) ja teosta seadme haldamist.
+last_updated: 2026-11-20
+description: Configure optional feature modules (MQTT, telemetry, canned messages, TAK, and more) and perform device administration.
 aliases:
-  - moodul
-  - mooduli sätted
-  - administratsioon
+  - modules
+  - module-config
+  - administration
 ---
 
-# Sätted - moodulid & admin
+# Seaded — Moodulid ja admin
 
-Konfi valikulisi funktsioonimooduleid ja teosta seadme haldamist. Moodulid laiendavad MT_SW spetsiaalsete võimalustega – igaüht saab eraldi lubada või keelata.
+Seadista valikulisi funktsioonimooduleid ja tee seadme administreerimist. Moodulid laiendavad MT_SW-d spetsiaalsete võimalustega — igaüht saab eraldi sisse või välja lülitada.
 
-Enable only the modules you use. Kasutamata moodulite keelamine vähendab eetriaega, säästab akut ja lihtsustab seadistamist. A module you expect can be missing for three reasons: your node's role doesn't enable it, your firmware is older than the release that added it, or the firmware build excludes it for this hardware.
+Luba ainult moodulid, mida kasutad. Kasutamata moodulite väljalülitamine vähendab õhuaega, säästab akut ja lihtsustab seadistust. Moodul, mida ootad, võib puududa kolmel põhjusel: sinu sõlme roll ei luba seda, sinu püsivara on vanem kui väljaanne, mis selle lisas, või püsivara järk ei sisalda seda sellele riistvarale.
 
-Mooduli seaded kasutavad kaardipõhist paigutust koos lülitite, rippmenüüde, tekstiväljade ja liuguritega:
+Mooduli seaded kasutavad kaardipõhist paigutust lülitite, rippmenüüde, tekstiväljade ja liugurite jaoks:
 
-![A toggle setting in the on position](../../assets/screenshots/settings_switch.png)
+![Lüliti seade sisselülitatud asendis](../../assets/screenshots/settings_switch.png)
 
-![A dropdown setting, expanded to show its list of options](../../assets/screenshots/settings_dropdown.png)
+![Rippmenüü seade, laiendatud valikute loendiga](../../assets/screenshots/settings_dropdown.png)
 
-![A text field setting with a value entered](../../assets/screenshots/settings_text_field.png)
+![Tekstivälja seade sisestatud väärtusega](../../assets/screenshots/settings_text_field.png)
 
-![A module settings card with its title and grouped controls](../../assets/screenshots/settings_titled_card.png)
+![Mooduli seadete kaart pealkirja ja rühmitatud juhtelementidega](../../assets/screenshots/settings_titled_card.png)
 
-## Mooduli sätted
+## Mooduli seadistus
 
-Every module lives under **Settings → Module configuration**.
+Iga moodul asub jaotises **Seaded → Mooduli seadistus**.
 
-Saving a module screen restarts the node: the button reads **Save & restart**, and the node is unreachable for a few seconds afterwards. External Notification and Mesh Beacon are the exceptions: their button reads **Save**. External Notification may still restart the node for some changes, while a Mesh Beacon change applies without a restart.
+Mooduli ekraani salvestamine taaskäivitab sõlme: nupp ütleb **Salvesta ja taaskäivita** ja sõlm ei ole mõneks sekundiks pärast seda kättesaadav. Välised teavitused ja Mesh Beacon on erandid: nende nupu tekst on **Salvesta**. Välised teavitused võivad mõne muudatuse korral siiski sõlme taaskäivitada, Mesh Beaconi muudatus aga rakendub ilma taaskäivituseta.
 
-### MQTT module
+### MQTT moodul
 
-Sildab võrgusõnumeid MQTT vahendajasse ja sealt internetiühenduse loomiseks. This is how you extend your mesh beyond LoRa range or integrate with home automation systems.
+Ühendab kärgvõrgu sõnumid MQTT-vahendajaga ja vastupidi, et saavutada internetiühendus. Nii laiendad oma kärgvõrku LoRa ulatusest kaugemale või ühendad selle koduautomaatika süsteemidega.
 
-| Sätted                     | Kirjeldus                                                                                                                                                                                                                                                                        | Vaikimisi             |
-| -------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------- |
-| Aadress                    | MQTT vahendaja aadress                                                                                                                                                                                                                                                           | `mqtt.meshtastic.org` |
-| Krüpteerimine lubatud      | Publish packets still encrypted with the channel key                                                                                                                                                                                                                             | On                    |
-| JSON Output Enabled        | Publish and consume MQTT messages as JSON. Shown only for a node on firmware older than 2.8, which removed JSON support, or while the setting is still on                                                                                        | Väljas                |
-| Kaardiaruannete koostamine | Publish position to the public map — see the map reporting card that follows                                                                                                                                                                                                     | Väljas                |
-| Kliendi proksi lubatud     | Let the connected app carry the node's MQTT traffic, instead of the node reaching the broker itself                                                                                                                                                                              | Väljas                |
-| MQTT lubatud               | Turn the MQTT bridge on                                                                                                                                                                                                                                                          | Väljas                |
-| MQTT proxy in this app     | The app-side half of **MQTT Client Proxy**: whether this app acts as that relay. It shows whether the relay is running, and can be turned on only while **MQTT Enabled** and **MQTT Client Proxy** are both on. See [MQTT](mqtt) | —                     |
-| Parool                     | Authentication password                                                                                                                                                                                                                                                          | The public broker's   |
-| Juurteema                  | Baas MQTT teema teekond                                                                                                                                                                                                                                                          | `msh`                 |
-| TLS Enabled                | Use a secure connection                                                                                                                                                                                                                                                          | Väljas                |
-| Kasutajatunnus             | Authentication username                                                                                                                                                                                                                                                          | The public broker's   |
-
-Turning **Map Reporting** on reveals a consent card headed _Consent to Share Unencrypted Node Data
-via MQTT_, with an **I agree.** switch under it. The rest of the card doesn't exist on screen
-until you agree:
+| Seade | Kirjeldus | Vaikimisi |
+|---------|-------------|---------|
+| Aadress | MQTT-vahendaja aadress | `mqtt.meshtastic.org` |
+| Krüpteerimine lubatud | Avaldatavad paketid on endiselt krüpteeritud kanali võtmega | Sees |
+| JSON-väljund lubatud | Avalda ja võta vastu MQTT-sõnumeid JSON-ina. Näidatakse ainult püsivaraga vanemale sõlmele kui 2.8, mis eemaldas JSON-toe, või kui seade on veel sees | Väljas |
+| Kaardiaruanded | Avalda asukoht avalikule kaardile — vt järgnevat kaardiaruannete kaarti | Väljas |
+| MQTT kliendi puhverserver | Lase ühendatud rakendusel kanda sõlme MQTT-liiklust, selle asemel et sõlm jõuaks vahendajani ise | Väljas |
+| MQTT lubatud | Lülita MQTT sild sisse | Väljas |
+| MQTT puhverserver selles rakenduses | Rakenduse poolne osa **MQTT kliendi puhverserverist**: kas see rakendus toimib sellise edastajana. Näitab, kas edastaja töötab, ja seda saab sisse lülitada ainult siis, kui **MQTT lubatud** ja **MQTT kliendi puhverserver** on mõlemad sees. Vt [MQTT](mqtt) | — |
+| Parool | Autentimise parool | Avaliku vahendaja oma |
+| Juurteema | MQTT teema põhitee | `msh` |
+| TLS lubatud | Kasuta turvalist ühendust | Väljas |
+| Kasutajanimi | Autentimise kasutajanimi | Avaliku vahendaja oma |
 
-| Sätted                   | Kirjeldus                                                                                                                                                                                |
-| ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Nõustun. | Explicit consent to transmit your node data, including an approximate position, unencrypted. Map reporting doesn't start without it                                      |
-| Map Publish Interval     | How often to report. A dropdown of fixed intervals from 1 hour to 72 hours — nothing shorter is offered                                                                  |
-| Precision slider         | The slider has no label of its own. It sets how coarsely your position is published, from 12 to 15; the line beneath reads _±_ the resulting distance, in your own units |
+**Kaardiaruannete** sisselülitamine avab nõusoleku kaardi pealkirjaga *Nõusolek krüpteerimata sõlmeandmete jagamiseks MQTT kaudu*, mille all on lüliti **Nõustun.**. Kaardi ülejäänud osa ei ilmu ekraanile enne, kui nõustud:
 
-Vaata [MQTT](mqtt) üksikasjalikumat kasutusjuhendit, mis sisaldab teavet krüpteerimise, privaatsuse ja vahendaja seadistamise kohta,.
+| Seade | Kirjeldus |
+|---------|-------------|
+| Nõustun. | Selgesõnaline nõusolek sinu sõlme andmete edastamiseks, sealhulgas ligikaudse asukoha, krüpteerimata. Ilma selleta kaardiaruanded ei käivitu |
+| Kaardi avaldamise intervall | Kui tihti aruandeid saata. Rippmenüü fikseeritud intervallidega 1 tunnist 72 tunnini — lühemaid ei pakuta |
+| Täpsuse liugur | Liugurile ei ole oma silti. See seab, kui üldistatult sinu asukoht avaldatakse, vahemikus 12 kuni 15; rida all näitab *±* tulemuseks olevat vahemaad sinu enda ühikutes |
 
-### Serial module
-
-Võimaldab jadapordi sidet väliste seadmete integreerimiseks (GPS-moodulid, andurid või kohandatud riistvara). Kui lubatud, saab sõlme jadaühendus saata ja vastu võtta protobuf- või tekstiandmeid, võimaldades välistel mikrokontrolleritel või arvutitel võrguga suhelda.
+Vaata [MQTT](mqtt) üksikasjalikku kasutusjuhendit, sealhulgas krüpteerimist, privaatsust ja vahendaja seadistust.
 
-| Sätted                                                                                           | Kirjeldus                                                                                                                                                                                                                           | Vaikimisi |
-| ------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------- |
-| Jadapordi kiirus                                                                                 | Port speed, from **110 Baud** to **921600 Baud**                                                                                                                                                                                    | Vaikimisi |
-| Kaja lubatud                                                                                     | Echo packets you send back over the serial port                                                                                                                                                                                     | Väljas    |
-| Jadapordi režiim                                                                                 | Which protocol the port speaks: **Default**, **Simple**, **Protobufs**, **Text Message**, **NMEA Positions**, or **CalTopo**, plus `WS85`, `VE_DIRECT`, `MS_CONFIG`, `LOG` and `LOGTEXT` under their firmware names | Vaikimisi |
-| Override Console Serial Port                                                                     | Take over the port the debug console normally uses                                                                                                                                                                                  | Väljas    |
-| Receive data (rxd) GPIO pin / Transmit data (txd) GPIO pin | GPIO pins for the serial connection                                                                                                                                                                                                 | 0         |
-| Jadaport lubatud                                                                                 | Turn serial communication on                                                                                                                                                                                                        | Väljas    |
-| Aegunud                                                                                          | How long to wait before treating received data as a complete packet. 0 uses 250 ms                                                                                                                                  | 0         |
+### Jadamoodul
 
-### External Notification module
+Lubab jadaporti suhtlust väliste seadmete integratsioonideks (GPS-moodulid, andurid või kohandatud riistvara). Kui see on sisse lülitatud, saab sõlme jadaport saata ja vastu võtta protobuf- või tekstiandmeid, mis võimaldab välistel mikrokontrolleritel või arvutitel kärgvõrguga suhelda.
 
-Controls buzzer, LED, or vibration alerts on your node hardware. Kasulik seadmetele, mis peavad sõnumi saabumisest füüsiliselt märku andma – eriti kasulik järelevalveta või välistingimustes paigaldamise korral.
-
-There are two independent triggers — an incoming **message**, and a received **bell** character —
-and each can drive the LED, the buzzer and the vibration motor separately, giving six toggles. The
-firmware turns the module on, and picks the outputs, on hardware that has a buzzer, vibration motor
-or notification LED; elsewhere everything starts off.
-
-| Sätted                                                                                                               | Kirjeldus                                                                                                                              |
-| -------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| Väljund LED aktiivne                                                                                                 | Whether the LED pin is active high or low. Shown once **Output pin GPIO** is set                                       |
-| Alert when receiving a bell / Alert GPIO buzzer when receiving a bell / Alert GPIO vibra motor when receiving a bell | Which outputs fire on a received bell character                                                                                        |
-| Alert when receiving a message / Alert GPIO buzzer when receiving a message / Vibra Motor Alert                      | Which outputs fire on an incoming message                                                                                              |
-| Luba Välised teated                                                                                                  | Master toggle for the module                                                                                                           |
-| GPIO Output Duration                                                                                                 | How long a single alert lasts                                                                                                          |
-| Nag Timeout                                                                                                          | Keep repeating the alert for this long until it is acknowledged. **Unset** disables nagging                            |
-| Väljund LED (GPIO)                                                                                | Pin the LED is wired to                                                                                                                |
-| Väljund summer (GPIO)                                                                             | Pin the buzzer is wired to                                                                                                             |
-| Väljund värin (GPIO)                                                                              | Pin the vibration motor is wired to                                                                                                    |
-| Helin                                                                                                                | The tone played on a PWM buzzer, in RTTTL. Can be imported from a file                                                 |
-| Kasuta I2S summerina                                                                                                 | Send the alert through an I2S audio output instead                                                                                     |
-| Kasuta PWM summerit                                                                                                  | Drive the buzzer with PWM, which allows tones rather than a single pitch. Shown once **Output pin buzzer GPIO** is set |
+| Seade | Kirjeldus | Vaikimisi |
+|---------|-------------|---------|
+| Kiirus | Pordi kiirus, **110 Baud** kuni **921600 Baud** | Vaikimisi |
+| Kaja | Saada sinu saadetud paketid tagasi üle jadaporti | Väljas |
+| Režiim | Millist protokolli port kasutab: **Vaikimisi**, **Lihtne**, **Protobufid**, **Tekstisõnum**, **NMEA asukohad** või **CalTopo**, lisaks `WS85`, `VE_DIRECT`, `MS_CONFIG`, `LOG` ja `LOGTEXT` nende püsivaranimedega | Vaikimisi |
+| Alista konsooli jadaport | Võta üle port, mida silumiskonsool tavaliselt kasutab | Väljas |
+| Vastuvõtvate andmete (rxd) GPIO kontakt / Saadetavate andmete (txd) GPIO kontakt | GPIO kontaktid jadaühenduse jaoks | 0 |
+| Jada lubatud | Lülita jadasuhtlus sisse | Väljas |
+| Ajalõpp | Kui kaua oodata, enne kui vastuvõetud andmeid käsitletakse täieliku paketina. 0 kasutab 250 ms | 0 |
 
-### Store & Forward module
+### Välise teavituse moodul
 
-Puhverdab ajutiselt võrguühenduseta olnud sõlmede sõnumeid ja esitab need uuesti, kui need sõlmed taasühenduvad. Hädavajalik kärgvõrgu jaoks, kus sõlmed regulaarselt levialasse lähevad ja levialast välja lähevad — tagab, et lühikeste katkestuste ajal sõnumid kaotsi ei lähe. A server needs an ESP32 with PSRAM or a Linux `meshtasticd` node. A node in the Router or Router Late role acts as a server even with the server setting off.
+Juhib summerit, LED-i või vibratsiooni hoiatusi sinu sõlme riistvaral. Kasulik seadmetele, mis peavad füüsiliselt signaliseerima, kui sõnum saabub — eriti järelevalveta või välitingimustes paigaldatud seadmetele.
 
-| Sätted                                                | Kirjeldus                                                                          | Vaikimisi |
-| ----------------------------------------------------- | ---------------------------------------------------------------------------------- | --------- |
-| Ajalookirjete maksimaalne arv                         | Most stored messages returned per request. 0 uses 25               | 0         |
-| Ajalookirjete aken                                    | How far back, in minutes, stored messages are returned. 0 uses 240 | 0         |
-| Kirjete arv                                           | Most messages to store. 0 uses three quarters of the free PSRAM    | 0         |
-| Südamelöögid                                          | Periodically announce that this node is a store-and-forward server                 | Väljas    |
-| Server                                                | Act as a store-and-forward server for the mesh                                     | Väljas    |
-| Salvesta &amp; edastamine lubatud | Turn store and forward on                                                          | Väljas    |
+Kaks sõltumatut käivitajat — saabuv **sõnum** ja vastuvõetud **kella** märk — ning kumbki saab eraldi juhtida LED-i, summerit ja vibramootorit, mis annab kuus lülitit. Püsivara lülitab mooduli sisse ja valib väljundid riistvaral, millel on summer, vibramootor või teavitus-LED; mujal on kõik alguses väljas.
 
-### Range Test module
+| Seade | Kirjeldus |
+|---------|-------------|
+| Aktiivne | Kas LED-i kontakt on aktiivne kõrgel või madalal. Näidatakse, kui **Väljundi kontakti GPIO** on määratud |
+| Hoiata kella vastuvõtul / Hoiata GPIO summerit kella vastuvõtul / Hoiata GPIO vibramootorit kella vastuvõtul | Millised väljundid käivituvad vastuvõetud kellamärgi peale |
+| Hoiata sõnumi vastuvõtul / Hoiata GPIO summerit sõnumi vastuvõtul / Vibramootori hoiatus | Millised väljundid käivituvad saabuva sõnumi peale |
+| Välised teavitused lubatud | Mooduli peamine lüliti |
+| GPIO väljundi kestus | Kui kaua üks hoiatus kestab |
+| Kordushoiatuse ajalõpp | Korda hoiatust nii kaua, kuni seda kinnitatakse. **Määramata** keelab kordamise |
+| Väljundi kontakt GPIO | Kontakt, millele LED on ühendatud |
+| Väljundi kontakt summer GPIO | Kontakt, millele summer on ühendatud |
+| Väljundi kontakt vibra GPIO | Kontakt, millele vibramootor on ühendatud |
+| Helin | PWM-summeril mängitav toon RTTTL-vormingus. Saab importida failist |
+| Kasuta I2S-i summerina | Saada hoiatus hoopis läbi I2S-i helivälju |
+| Kasuta PWM-summerit | Juhi summerit PWM-iga, mis lubab toone, mitte ainult ühte kõrgust. Näidatakse, kui **Väljundi kontakt summer GPIO** on määratud |
 
-Automatiseeritud vahemiku testimise tööriist sõlmede vahelise ühenduse kvaliteedi hindamiseks. Kui lubatud, edastab sõlm perioodiliselt testsõnumeid kasvavate loenduritega. Vastuvõtusõlm logib need sõnumid, võimaldades kõndida või minema sõita ning hiljem analüüsida, millisel kaugusel sõnumite saabumine lakkas.
+### Salvesta ja edasta moodul
 
-Range Test only works on a secured primary channel. As long as your primary channel still uses the
-default channel key, the interval and CSV controls stay disabled — you can still switch an
-already-enabled module off — and saving force-disables the module if the channel has reverted to
-public.
+Puhverdab sõnumeid ajutiselt võrguväljas olnud sõlmedele ja mängib need uuesti, kui sõlmed taas ühenduvad. Oluline kärgvõrkudes, kus sõlmed käivad regulaarselt ulatusest välja ja sisse — tagab, et lühikeste katkestuste ajal sõnumeid ei kao. Server vajab ESP32-d PSRAM-iga või Linuxi `meshtasticd` sõlme. Router- või Router Late-rolli sõlm toimib serverina isegi siis, kui serveri seade on väljas.
 
-| Sätted                                                                | Kirjeldus                                                                                                           | Vaikimisi  |
-| --------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- | ---------- |
-| Ulatustest lubatud                                                    | Turn range testing on                                                                                               | Väljas     |
-| Salvesta .CSV faili (ainult ESP32) | Log received test data as a CSV on the node's own filesystem. ESP32 nodes only                      | Väljas     |
-| Sender Interval                                                       | Time between test transmissions, chosen from a dropdown of fixed intervals. **Unset** stops sending | Määramatta |
+| Seade | Kirjeldus | Vaikimisi |
+|---------|-------------|---------|
+| Ajaloo tagastamise maksimum | Suurim salvestatud sõnumite arv päringu kohta. 0 kasutab 25 | 0 |
+| Ajaloo tagastamise aken | Kui kaugele tagasi, minutites, salvestatud sõnumeid tagastatakse. 0 kasutab 240 | 0 |
+| Kirjete arv | Suurim salvestatavate sõnumite arv. 0 kasutab kolmveerandit vabast PSRAM-ist | 0 |
+| Saada südamelöök | Teatab perioodiliselt, et see sõlm on salvesta-ja-edasta server | Väljas |
+| Server | Toimi kärgvõrgu salvesta-ja-edasta serverina | Väljas |
+| Salvesta ja edasta lubatud | Lülita salvesta-ja-edasta sisse | Väljas |
 
-### Telemetry module
+### Ulatustesti moodul
 
-Juhib, milliseid telemeetriaandmeid sõlm võrguga jagab. Telemeetria sisaldab seadme tervist (aku, tööaeg) ja keskkonnaandurite andmeid (temperatuur, niiskus, rõhk).
+Automaatne ulatustesti tööriist lingi kvaliteedi hindamiseks sõlmede vahel. Kui see on sisse lülitatud, saadab sõlm perioodiliselt testsõnumeid kasvavate loendurite abil. Vastuvõtja sõlm logib need sõnumid, nii et saad kõndida või sõita eemale ja hiljem analüüsida, mis kaugusel sõnumid lakkasid saabumast.
 
-Each of the four metric groups has its own enable toggle and its own interval, so you can report
-battery health often and sensors rarely. The intervals run from 30 minutes to 72 hours.
+Ulatustest töötab ainult turvatud peamisel kanalil. Kuni su peamine kanal kasutab vaikimisi kanali võtit, jäävad intervalli ja CSV juhtelemendid keelatuks — sisse lülitatud mooduli saad ikka välja lülitada — ja salvestamine lülitab mooduli sunniviisiliselt välja, kui kanal on taas avalikuks muutunud.
 
-| Sätted                                          | Kirjeldus                                                                                                                                                                                   | Vaikimisi |
-| ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------- |
-| Õhukvaliteedi moodul on lubatud                 | Report particulate and CO₂ sensor data                                                                                                                                                      | Väljas    |
-| Õhukvaliteedi näidikute värskendamise intervall | How often to report them                                                                                                                                                                    | —         |
-| Saada seadme telemeetria                        | Send device metrics to the mesh. When it is off, they go only to connected clients. Only shown on firmware 2.7.13 and newer | Väljas    |
-| Seadme mõõdikute värskendamise intervall        | How often to report battery, uptime and channel utilization                                                                                                                                 | —         |
-| Keskkonnamõõdikud kasutavad Fahrenheiti         | Use °F on the device's display. This is the node's screen only — the app follows your phone's locale, see [Units & Locale](units-and-locale)            | Väljas    |
-| Keskkonnamõõdikute lubamine                     | Report the attached environment sensors                                                                                                                                                     | Väljas    |
-| Keskkonnamõõdikute värskendamise intervall      | How often to report them                                                                                                                                                                    | —         |
-| Toitemõõdiku moodul on lubatud                  | Report the per-channel voltage and current readings                                                                                                                                         | Väljas    |
-| Toitemõõdikute värskendamise intervall          | How often to report them                                                                                                                                                                    | —         |
-| Toitemõõdiku ekraanil kuvamine lubatud          | Also show power readings on the device's display                                                                                                                                            | Väljas    |
-| Show air quality on device screen               | Also show air quality readings on the device's display. Shown for firmware 2.7.18 and later                                                 | Väljas    |
-| Show environment on device screen               | Also show environment readings on the device's display                                                                                                                                      | Väljas    |
+| Seade | Kirjeldus | Vaikimisi |
+|---------|-------------|---------|
+| Ulatustest lubatud | Lülita ulatustestimine sisse | Väljas |
+| Salvesta | Logi vastuvõetud testandmed CSV-na sõlme enda failisüsteemi. Ainult ESP32 sõlmed | Väljas |
+| Saatja intervall | Aeg testedastuste vahel, valitud rippmenüüst fikseeritud intervallidest. **Määramata** lõpetab saatmise | Määramata |
 
-Vaata [Telemeetria & Sensorid](telemetry-and-sensors) toetatud andurite ja sätete soovituste kohta.
+### Telemeetria moodul
 
-### Canned Message module
+Juhib, millist telemeetria andmeid sinu sõlm kärgvõrgus jagab. Telemeetria hõlmab seadme tervist (aku, tööaeg) ja keskkonnaandurite andmeid (temperatuur, õhuniiskus, rõhk).
 
-Pre-configured messages accessible from the node's physical buttons (for nodes with rotary encoders, keypads, or similar input hardware). Määra nimekiri kiirsõnumitest, mida saab edastada ilma telefoni ühendamata – ideaalne välitöödeks.
+Igal neljal mõõdikurühmal on oma sisselülitamise lüliti ja oma intervall, nii et saad aku tervise edastada sageli ja andurite omad harva. Intervallid ulatuvad 30 minutist 72 tunnini.
 
-| Sätted                                                                       | Kirjeldus                                                                                                                                          | Vaikimisi |
-| ---------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- | --------- |
-| Clockwise Rotary Event / Counterclockwise Rotary Event / Encoder Press Event | Which key event each encoder action produces: **None**, **Up**, **Down**, **Left**, **Right**, **Select**, **Back**, or **Cancel** | Puudub    |
-| Sõnumid                                                                      | Reavahetusega eraldatud sõnumite loend                                                                                                             | Empty     |
-| Pin A / Pin B / Press Pin                                                    | The three pins the rotary encoder is wired to                                                                                                      | 0         |
-| Pöördkooder                                                                  | Use a rotary encoder as the input device                                                                                                           | Väljas    |
-| Saada Kõll                                                                   | Send a bell character alongside the message, so a receiving node's External Notification module can sound                                          | Väljas    |
-| Up/Down/Select Input                                                         | A separate, simpler input scheme using up/down/select buttons rather than an encoder                                                               | Väljas    |
+| Seade | Kirjeldus | Vaikimisi |
+|---------|-------------|---------|
+| Õhukvaliteedi mõõdikud lubatud | Edasta tahkete osakeste ja CO₂ anduri andmed | Väljas |
+| Õhukvaliteedi mõõdikute intervall | Kui tihti neid edastada | — |
+| Edasta seadme mõõdikud | Saada seadme mõõdikud kärgvõrku. Kui see on väljas, saadetakse need ainult ühendatud klientidele. Näidatakse ainult püsivaral 2.7.13 ja uuematel | Väljas |
+| Seadme mõõdikute intervall | Kui tihti aku, tööaja ja kanali kasutuse andmeid edastada | — |
+| Kuva Fahrenheit | Kasuta °F seadme ekraanil. See on ainult sõlme ekraan — rakendus järgib sinu telefoni lokaati, vt [Ühikud ja lokaat](units-and-locale) | Väljas |
+| Keskkonnamõõdikud lubatud | Edasta külgnevad keskkonnaandurid | Väljas |
+| Keskkonnamõõdikute intervall | Kui tihti neid edastada | — |
+| Toitemõõtmine lubatud | Edasta kanaliti pinge- ja voolunäidud | Väljas |
+| Toitemõõdikute intervall | Kui tihti neid edastada | — |
+| Toite ekraan | Näita toitenäite ka seadme ekraanil | Väljas |
+| Näita õhukvaliteeti seadme ekraanil | Näita õhukvaliteedi näite ka seadme ekraanil. Näidatakse püsivaral 2.7.18 ja uuematel | Väljas |
+| Näita keskkonda seadme ekraanil | Näita keskkonna näite ka seadme ekraanil | Väljas |
 
-Some boards with built-in encoders or keys come with the input settings filled in. Two older
-fields, **Canned message enabled** and **Allow input source**, appear only for a node on firmware
-older than 2.7, or while they still hold a value.
+Toetatud andurite ja seadistussoovituste kohta vaata [Telemeetria ja andurid](telemetry-and-sensors).
 
-### Audio module
+### Valmissõnumi moodul
 
-Codec2 audio support for low-bandwidth voice communication over the mesh. See on **eksperimentaalne** funktsioon, mis kodeerib hääle Codec2 koodeki abil väga väikesteks andmepakettideks. It needs specific hardware, an I2S microphone and speaker, and the voice quality is low.
+Eelseadistatud sõnumid, millele pääseb ligi sõlme füüsiliste nuppude kaudu (sõlmedele pöörleva kodeerija, klahvistiku või sarnase sisendriistvaraga). Määra kiirsaadetavate sõnumite loend, mida saab saata ilma ühendatud telefonita — ideaalne välitingimustes kasutamiseks.
 
-| Sätted              | Kirjeldus                                                                                                              | Vaikimisi |
-| ------------------- | ---------------------------------------------------------------------------------------------------------------------- | --------- |
-| CODEC2 test sagedus | Codec2 bitrate, from **450 bps** to **3200 bps**. Lower rates use less bandwidth and give poorer audio | Vaikimisi |
-| CODEC 2 lubatud     | Turn the audio module on                                                                                               | Väljas    |
-| I2S Clock Pin       | GPIO pin for the I2S bit clock                                                                                         | 0         |
-| I2S Data In Pin     | GPIO pin for I2S data in                                                                                               | 0         |
-| I2S Data Out Pin    | GPIO pin for I2S data out                                                                                              | 0         |
-| I2S Word Select Pin | GPIO pin for I2S word select                                                                                           | 0         |
-| PTT klemm           | GPIO pin for the push-to-talk button. 0 uses GPIO 39                                                   | 0         |
+| Seade | Kirjeldus | Vaikimisi |
+|---------|-------------|---------|
+| Päripäeva pöörlemissündmus / Vastupäeva pöörlemissündmus / Kodeerija vajutussündmus | Millise klahvisündmuse iga kodeerija tegevus tekitab: **Puudub**, **Üles**, **Alla**, **Vasak**, **Parem**, **Vali**, **Tagasi** või **Tühista** | Puudub |
+| Sõnumid | Reavahetusega eraldatud sõnumite loend | Tühi |
+| Kontakt A / Kontakt B / Vajutuskontakt | Kolm kontakti, millele pöörlev kodeerija on ühendatud | 0 |
+| Pöörlev kodeerija | Kasuta pöörlevat kodeerijat sisendseadmena | Väljas |
+| Saada kell | Saada kellamärk sõnumi kõrval, et vastuvõtva sõlme välise teavituse moodul saaks helisema panna | Väljas |
+| Üles/Alla/Vali sisend | Eraldi, lihtsam sisendskeem, kasutades üles/alla/vali nuppe kodeerija asemel | Väljas |
 
-### Remote Hardware module
+Mõned plaadid sisseehitatud kodeerijate või klahvidega tulevad sisendseadetega täidetult. Kaks vanemat välja, **Valmissõnum lubatud** ja **Luba sisendallikas**, ilmuvad ainult sõlmele püsivaraga vanem kui 2.7 või kui need hoiavad veel väärtust.
 
-GPIO juhtimine kärgvõrgu kaudu. Võimaldab kaugsõlmel lugeda või kirjutada GPIO sisendkontakte teisel sõlmel – kasulik releede aktiveerimiseks, lülitite lugemiseks või välise riistvara kaugjuhtimiseks.
+### Heli moodul
 
-> ⚠️ **Warning:** Turning on **Allow undefined pin access** gives remote nodes access to all GPIO pins, which could interfere with the node's own hardware. Turn it on only on dedicated GPIO nodes.
+Codec2 heli tugi madala ribalaiusega hääle edastamiseks kärgvõrgus. See on **katseline** funktsioon, mis kodeerib hääle väga väikesteks andmepakettideks Codec2 koodeki abil. See vajab kindlat riistvara, I2S-mikrofoni ja kõlarit ning häälekvaliteet on madal.
 
-| Sätted                              | Kirjeldus                                                               | Vaikimisi |
-| ----------------------------------- | ----------------------------------------------------------------------- | --------- |
-| Luba määratlemata klemmi juurdepääs | Luba juurdepääs mis tahes GPIO sisendile (turvarisk) | Väljas    |
-| Saadaval klemmid                    | Kuni 4 GPIO sisendit, mida see sõlm kauglugemiseks/-kirjutamiseks avab  | Puudub    |
-| Kaug riistvara lubatud              | Turn remote GPIO access on                                              | Väljas    |
+| Seade | Kirjeldus | Vaikimisi |
+|---------|-------------|---------|
+| Bitikiirus | Codec2 bitikiirus, **450 bps** kuni **3200 bps**. Madalamad kiirused kasutavad vähem ribalaiust ja annavad kehvema heli | Vaikimisi |
+| Codec2 lubatud | Lülita heli moodul sisse | Väljas |
+| I2S-i kellakontakt | GPIO kontakt I2S-i bitikella jaoks | 0 |
+| I2S-i andmesisendi kontakt | GPIO kontakt I2S-i andmete sisendiks | 0 |
+| I2S-i andmeväljundi kontakt | GPIO kontakt I2S-i andmete väljundiks | 0 |
+| I2S-i sõnavaliku kontakt | GPIO kontakt I2S-i sõnavaliku jaoks | 0 |
+| PTT kontakt | GPIO kontakt rääkimisnupule. 0 kasutab GPIO 39 | 0 |
 
-### Neighbor Info module
+### Kaugriistvara moodul
 
-Levitab teavet otse kuuldud naabrite kohta, võimaldades kärgvõrgu topoloogia kaardistamist. Iga lubatud sõlm jagab perioodiliselt nimekirja teistest sõlmedest, mida ta kuuleb ja nende signaali kvaliteedist.
+GPIO juhtimine kärgvõrgu kaudu. Lubab kaugsõlmel lugeda või kirjutada teise sõlme GPIO kontakte — kasulik releede aktiveerimiseks, lülitite lugemiseks või väliste seadmete juhtimiseks kaugelt.
 
-| Sätted                     | Kirjeldus                                                                                                                                            | Vaikimisi                               |
-| -------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------- |
-| Naabruskonna teave lubatud | Turn neighbor broadcasting on                                                                                                                        | Väljas                                  |
-| Saada LoRa kaudu           | Also broadcast neighbor info over LoRa, not just MQTT and the connected app. Vaikimisi võtit ja nime kasutavat kanalit pole saadaval | Väljas                                  |
-| GPS-i küsimise intervall   | How often to broadcast the neighbor list, in seconds. Minimum 4 hours                                                                | 0 (firmware default) |
+> ⚠️ **Hoiatus:** Kui lülitad sisse **Luba määratlemata kontaktide juurdepääs**, annab see kaugsõlmedele ligipääsu kõigile GPIO kontaktidele, mis võib segada sõlme enda riistvara. Lülita see sisse ainult spetsiaalsetel GPIO sõlmedel.
 
-See [Local Mesh Discovery](discovery) for how to use neighbor data for mesh topology exploration.
+| Seade | Kirjeldus | Vaikimisi |
+|---------|-------------|---------|
+| Luba määratlemata kontaktide juurdepääs | Luba juurdepääs mis tahes GPIO kontaktile (turvarisk) | Väljas |
+| Saadaolevad kontaktid | Kuni 4 GPIO kontakti, mida see sõlm avab kauglugemiseks/-kirjutamiseks | Puudub |
+| Kaugriistvara lubatud | Lülita GPIO kaugjuurdepääs sisse | Väljas |
 
-### Ambient Lighting module
+### Naabriinfo moodul
 
-Juhib toetatud riistvaral NeoPixeli või muid adresseeritavaid RGB LEDe. Saab kasutada visuaalsete olekuindikaatorite, märgutulede või dekoratiivsete efektide jaoks.
+Edastab teavet otseselt kuuldud naabrite kohta, võimaldades kärgvõrgu topoloogia kaardistamist. Iga lubatud sõlm jagab perioodiliselt loendit teistest sõlmedest, mida ta kuuleb, ja nende signaali kvaliteeti.
 
-Pick the color with the swatch's **Preset colors** row or the **Red**, **Green** and **Blue** sliders.
-**Advanced** opens number fields for the same three values.
+| Seade | Kirjeldus | Vaikimisi |
+|---------|-------------|---------|
+| Naabriinfo lubatud | Lülita naabrite edastamine sisse | Väljas |
+| Edasta LoRa kaudu | Edasta naabriinfo ka LoRa kaudu, mitte ainult MQTT-d ja ühendatud rakendust. Pole saadaval kanalil, mis kasutab vaikimisi võtit ja nime | Väljas |
+| Värskenduse intervall | Kui tihti naabriloendit edastada, sekundites. Miinimum 4 tundi | 0 (püsivara vaikeväärtus) |
 
-| Sätted                     | Kirjeldus                                 | Vaikimisi                    |
-| -------------------------- | ----------------------------------------- | ---------------------------- |
-| Pinge                      | LED drive current, 0 to 31                | 10                           |
-| LED olek                   | Turn the LED on or off                    | Väljas                       |
-| Punane / Roheline / Sinine | Individual color channel values, 0 to 255 | Derived from the node number |
+Vaata, kuidas kasutada naabriandmeid kärgvõrgu topoloogia uurimiseks, lehelt [Kohalik kärgvõrgu avastamine](discovery).
 
-### Detection Sensor module
+### Ümbritseva valguse moodul
 
-Muudab sõlme liikumis- või ukseanduri hoiatussüsteemiks. Kui GPIO sisend tuvastab oleku muutuse (liikumine tuvastatud, uks avatud), levitab sõlm kärgvõrgu kaudu hoiatusteate.
+Juhib kaasasolevaid NeoPixel- või muid adresseeritavaid RGB LED-e toetatud riistvaral. Kasutatav olekunäidikutena, teavitustuledena või dekoratiivsete efektidena.
 
-| Sätted                                    | Kirjeldus                                                                                                                                                         | Vaikimisi                                                                            |
-| ----------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
-| Tuvastusandur lubatud                     | Turn the detection sensor on. It also has to be on for nodes that receive its alerts or chart its log                                             | Väljas                                                                               |
-| GPIO klemmi jälgimine                     | GPIO pin connected to the sensor. 0 disables the module                                                                                           | 0                                                                                    |
-| Minimum time between detection broadcasts | Minimaalne aeg hoiatusteadete levitamisel                                                                                                                         | 0, which the firmware treats as 1 hour (12 hours on Router roles) |
-| Kasutajasõbralik nimi                     | Custom name for this sensor, used in its messages                                                                                                                 | Empty                                                                                |
-| Saada Kõll                                | Include a bell character in alerts                                                                                                                                | Väljas                                                                               |
-| State Broadcast Interval                  | How often to send the sensor's state whether or not anything was detected. **Unset** sends only on detection                                      | Määramatta                                                                           |
-| Trigger Type                              | How the pin's state maps to a detection event: **High**, **Low**, **Rising Edge**, **Falling Edge**, **Either Edge High**, or **Either Edge Low** | Kõrge                                                                                |
-| Use Internal Pull-up                      | Enable the pin's internal pull-up resistor                                                                                                                        | Väljas                                                                               |
+Vali värv värvinäidise rea **Eelseadete värvid** või punase, rohelise ja sinise liuguritega.
+**Täpsemad** avab numbriväljad samade kolme väärtuse jaoks.
 
-### Paxcounter module
+| Seade | Kirjeldus | Vaikimisi |
+|---------|-------------|---------|
+| Vool | LED-i juhtvool, 0 kuni 31 | 10 |
+| LED-i olek | Lülita LED sisse või välja | Väljas |
+| Punane / Roheline / Sinine | Üksikud värvikanali väärtused, 0 kuni 255 | Tuletatud sõlme numbrist |
 
-People counter using Wi-Fi and BLE probe requests. Loendab lähedalasuvaid seadmeid, kuulates passiivselt sondimistaotlusi, mida telefonid ja sülearvutid võrkude skannimisel edastavad. Available only on ESP32 devices. Counts are approximate, since one person may carry several devices, so the module suits estimating foot traffic at trailheads or event venues.
+### Tuvastusanduri moodul
 
-| Sätted                                  | Kirjeldus                                                                                                | Vaikimisi                               |
-| --------------------------------------- | -------------------------------------------------------------------------------------------------------- | --------------------------------------- |
-| BLE Threshold (dBm)  | The same cut-off for BLE advertisements                                                                  | 0, which the firmware treats as −80 dBm |
-| Paxcounter lubatud                      | Turn people counting on. Wi-Fi and Bluetooth must both be off on the node for it to work | Väljas                                  |
-| GPS-i küsimise intervall                | Kui tihti loendeid esitada                                                                               | —                                       |
-| WiFi Threshold (dBm) | Ignore Wi-Fi probes weaker than this, so distant devices aren't counted                                  | 0, which the firmware treats as −80 dBm |
+Muudab sinu sõlme liikumis- või ukseanduri hoiatussüsteemiks. Kui GPIO kontakt tuvastab olekumuutuse (liikumine tuvastatud, uks avatud), saadab sõlm kärgvõrku hoiatussõnumi.
 
-### Status Message module
+| Seade | Kirjeldus | Vaikimisi |
+|---------|-------------|---------|
+| Tuvastusandur lubatud | Lülita tuvastusandur sisse. See peab olema sisse lülitatud ka sõlmedele, mis saavad selle hoiatusi või joonistavad selle logi graafikuid | Väljas |
+| Jälgitav GPIO kontakt | Anduriga ühendatud GPIO kontakt. 0 lülitab mooduli välja | 0 |
+| Minimaalne aeg tuvastusedastuste vahel | Minimaalne aeg hoiatusedastuste vahel | 0, mida püsivara käsitleb kui 1 tunni (Router-rollidel 12 tundi) |
+| Nimi | Selle anduri kohandatud nimi, mida kasutatakse tema sõnumites | Tühi |
+| Saada kell | Lisa hoiatustesse kellamärk | Väljas |
+| Oleku edastamise intervall | Kui tihti saata anduri olekut, olenemata sellest, kas midagi tuvastati. **Määramata** saadab ainult tuvastuse korral | Määramata |
+| Käivitustüüp | Kuidas kontakti olek vastab tuvastussündmusele: **Kõrge**, **Madal**, **Tõusev serv**, **Langev serv**, **Kumbki serv kõrge** või **Kumbki serv madal** | Kõrge |
+| Kasuta sisemist tõmbetakistust | Lülita kontakti sisemine tõmbetakisti sisse | Väljas |
 
-The status message has no module screen. It is edited with the rest of the node's identity, on
-[Settings — Radio & User](settings-radio-user#user-profile).
+### Paxcounteri moodul
 
-### Mesh Beacon module
+Inimeste loendur WiFi- ja BLE-sondpäringute abil. Loeb läheduses olevaid seadmeid, kuulates passiivselt sondpäringuid, mida telefonid ja sülearvutid saadavad võrkude otsimisel. Saadaval ainult ESP32 seadmetel. Arvud on ligikaudsed, sest ühel inimesel võib olla mitu seadet, seega moodul sobib jalgsiliikluse hindamiseks matkaradadel või üritustel.
 
-Broadcasts an invitation to your mesh, and receives invitations from others. The entry appears only
-on nodes running firmware 2.8.0 or newer. See [Local Mesh Discovery](discovery) for the full
-walkthrough.
+| Seade | Kirjeldus | Vaikimisi |
+|---------|-------------|---------|
+| BLE-lävi (dBm) | Sama piir BLE-reklaamidele | 0, mida püsivara käsitleb kui −80 dBm |
+| PAX-loendur lubatud | Lülita inimeste loendamine sisse. Töötamiseks peavad sõlmel olema WiFi ja Bluetooth mõlemad väljas | Väljas |
+| Värskenduse intervall | Kui tihti loendeid edastada | — |
+| WiFi-lävi (dBm) | Ignoreeri WiFi sondid, mis on sellest nõrgemad, et kaugeid seadmeid ei loetaks | 0, mida püsivara käsitleb kui −80 dBm |
 
-### TAK module
+### Olekusõnumi moodul
 
-Meeskonna teadlikkuse komplekti integratsioon ATAKi ja WinTAKi koostalitlusvõime tagamiseks. The entry is labeled
-**TAK (ATAK)**. Two things have to be true before it appears in the module list: the node runs
-firmware 2.8.0 or newer, and its **Device Role** on **Settings → Device configuration → Device** is
-set to **TAK** or **TAK Tracker**. Vaata [TAK Integration](tak) täpsema seadistamise ja kasutamise kohta.
+Olekusõnumil ei ole mooduli ekraani. Seda muudetakse koos ülejäänud sõlme identiteediga jaotises [Seaded — Seade ja kasutaja](settings-radio-user#user-profile).
 
-## Haldus
+### Mesh Beacon moodul
 
-### Kaughaldus
+Edastab kutse sinu kärgvõrku ja võtab vastu teiste kutseid. Kirje ilmub ainult sõlmedele, kus töötab püsivara 2.8.0 või uuem. Täieliku juhendi leiad lehelt [Kohalik kärgvõrgu avastamine](discovery).
 
-Remote administration changes another node's settings over the mesh. The target node must list your node's public key as one of its **Admin Key** entries, set on its **Settings → Security** screen.
+### TAK moodul
 
-1. Tap the target node in the node list to open its detail screen.
-2. In the **Administration** card, tap **Remote Administration**. The app first establishes a session with the node, showing _Establishing remote session…_, then opens its **Settings**.
+Team Awareness Kit integratsioon ATAK-i ja WinTAK-iga koostalitlusvõimeks. Kirjet nimetatakse **TAK (ATAK)**. Enne kui see mooduli loendis ilmub, peavad olema täidetud kaks tingimust: sõlm töötab püsivaraga 2.8.0 või uuemaga ja selle **Seadme roll** jaotises **Seaded → Seadme seadistus → Seade** on **TAK** või **TAK Tracker**. Üksikasjaliku seadistuse ja kasutuse leiad lehelt [TAK-integratsioon](tak).
+
+## Administreerimine
+
+### Kaugadministreerimine
+
+Kaugadministreerimine muudab teise sõlme seadeid kärgvõrgu kaudu. Sihtsõlm peab loetlema sinu sõlme avaliku võtme ühe oma **Administraatorivõtme** kirjena, mis on seatud tema ekraanil **Seaded → Turvalisus**.
+
+1. Puuduta sihtsõlme sõlmede loendis, et avada selle üksikasjade ekraan.
+2. Jaotises **Administreerimine** puuduta **Kaugadministreerimine**. Rakendus loob kõigepealt sõlmega seansi, näidates *Kaugseansi loomine…*, ja avab seejärel selle **Seaded**.
 3. Muuda seadistust.
-4. Tap **Save** or **Save & restart**. The changes are sent over the mesh.
+4. Puuduta **Salvesta** või **Salvesta ja taaskäivita**. Muudatused saadetakse kärgvõrgu kaudu.
 
-#### Contacts and favorites on a remote node
+### Seadme toimingud
 
-A remote node's **Settings** has a **Contacts and favorites** row that edits that node's own node database, not your radio's. It lists the nodes your radio knows, with your own node first, then your favorites, then the most recently heard. Each has buttons for **Send contact & favorite**, **Unfavorite**, **Ignore**, **Unignore** and **Remove**. **Ignore** and **Remove** ask before sending. To send a node your radio doesn't know, paste its contact URL and use the same button there.
+**Seaded → Administreerimine** sisaldab ühekordseid toiminguid, igaüks kinnitusdialoogi taga:
 
-- **Send contact & favorite** gives the remote node that node's public key, so the two can exchange direct messages, and favorites it there. It is the only way to favorite a node on the remote node, because a favorite sent on its own does nothing for a node the remote node doesn't know.
-- On a **Client Base** remote node, **Send contact & favorite** sends the contact, waits for the remote node to confirm it, then sends the favorite. If the contact isn't confirmed, the favorite isn't sent. Favorites change what a Client Base rebroadcasts.
-- A node your radio has no trusted public key for stays in the list, but its **Send contact & favorite** button is disabled. It can still be unfavorited, ignored, unignored and removed.
-- **Ignore** makes the remote node drop that node's packets and delete what it stored from it. **Unignore** lifts the block.
-- **Remove** deletes the node from the remote node's database until it hears from it again.
-- The remote node can't report which favorites or contacts it already holds, so the list shows your radio's nodes, not its.
+| Toiming | Mida see teeb |
+|---|---|
+| Määra aeg | Saadab sinu telefoni kella sõlmele |
+| Taaskäivita | Taaskäivitab sõlme |
+| Taaskäivita DFU režiimis | Taaskäivitab nRF52 sõlme selle alglaadurisse, kus see jääb kärgvõrgust välja, kuni uus püsivara on üle kantud või see lähtestatakse. Alglaaduri versioonil 2.6.0 ja uuematel käivitab see paigaldatud püsivara pärast 6 minutit ilma värskendustegevuseta. Näidatakse ainult nRF52 sõlmedel |
+| Välja lülitamine | Lülitab sõlme välja |
+| Tehase lähtestamine | Taastab kõik seaded tehasevaikeväärtustele |
+| NodeDB lähtestamine | Tühjendab sõlmede andmebaasi. Selles dialoogis on lüliti **Säilita lemmikud?** |
 
-Each button shows the result under the node: acknowledged, or no confirmation.
+> ⚠️ **Hoiatus:** Tehase lähtestamine kustutab kõik seaded, kanalid ja võtmed, eikä seda saa tagasi võtta. Enne lähtestamist kasuta **Ekspordi seadistus**, et salvestada sõlme seaded, ja jaotises Turvalisus **Varukoopia võtmed**, et salvestada selle võtmed, nii et saad need hiljem tagasi panna.
 
-### Device Actions
+### Varundamine ja taastamine
 
-**Settings → Administration** holds one-shot actions, each behind a confirmation dialog:
+**Seaded → Varundamine ja taastamine** kirjutab ühendatud sõlme kogu seadistuse faili **Ekspordi seadistus** abil ja loeb salvestatud faili tagasi **Impordi seadistus** abil. Liiklushaldus seaded eksporditakse, kuid importimisel neid ei rakendata. Ekspordi enne tehase lähtestamist või selleks, et kopeerida ühe sõlme seadistus teisele. Jaotis on nähtav ainult sinu oma sõlmele, mitte kaugadministreerimisel.
 
-| Action               | What it does                                                                                                                                                                                                                                                                                                            |
-| -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Määra aeg            | Sends your phone's clock to the node                                                                                                                                                                                                                                                                                    |
-| Taaskäivita          | Restarts the node                                                                                                                                                                                                                                                                                                       |
-| Reboot into DFU mode | Restarts an nRF52 node into its bootloader, where it stays off the mesh until new firmware is flashed or it is reset. On bootloader 2.6.0 and later it boots the installed firmware after 6 minutes with no update activity. Shown only for nRF52 nodes |
-| Lülita välja         | Powers the node down                                                                                                                                                                                                                                                                                                    |
-| Tehasesätted         | Returns every setting to its factory default                                                                                                                                                                                                                                                                            |
-| NodeDB lähtestamine  | Clears the node database. This dialog carries a **Preserve Favorites?** switch                                                                                                                                                                                                                          |
+Sama jaotis varundab rakenduse enda andmed sõlme jaoks: selle sõnumid ja sõlmed, nagu need on salvestatud rakendusse, mitte sõlme seaded.
 
-> ⚠️ **Warning:** Factory reset erases all settings, channels, and keys, and cannot be undone. Before you reset, use **Export configuration** to save the node's settings and **Backup Keys** on the Security screen to save its keys, so you can put both back afterwards.
+- **Varunda rakenduse andmed** salvestab need andmed faili, mille nimi sisaldab sõlme ja kuupäeva.
+- **Taasta rakenduse andmed** asendab selle sõlme sõnumid ja sõlmed rakenduses varukoopiaga pärast kinnitust. Aktsepteeritakse ainult kahjustamata varukoopiat, mis on tehtud sama andmebaasi versiooniga rakendusest. Taastamine jõustub pärast rakenduse taaskäivitamist ja uuesti selle sõlmega ühendumist.
 
-### Varunda ja taasta
+Mõlemad ühendavad sõlme esmalt lahti, pärast küsimist, ja tegutsevad ühendatud sõlme andmetega. Kui ühtegi sõlme pole ühendatud, tegutsevad need viimati ühendatud sõlmega. Need jäävad keelatuks, rea *Ühenda seade enne. Varundada ega taastada pole veel rakenduse andmeid.* all, kuni rakendusel on mõne sõlme andmed salvestatud.
 
-**Settings → Backup & Restore** writes the connected node's whole configuration to a file with
-**Export configuration**, and reads a saved file back in with **Import configuration**.
-Traffic Management settings are exported but not applied on import. Export before a factory
-reset, or to copy one node's setup onto another. The section is shown for your
-own node only, not over remote admin.
+### Täpsemad
 
-The same section backs up the app's own data for a node: its messages and nodes as stored in the
-app, not the node's settings.
+**Seaded → Täpsemad** koondab tööriistad, mis loevad või kirjutavad kohalikku olekut, ja seda näidatakse samuti ainult sinu oma sõlmele: **Püsivara värskendus** OTA-võimelisel riistvaral, **Puhasta sõlmede andmebaas**, **TAK server**, **Kohalik kärgvõrgu avastamine** ja **Silumispaneel**.
 
-- **Back up app data** saves that data to a file named after the node and the date.
-- **Restore app data** replaces the app's messages and nodes for that node with a backup, after a
-  confirmation. It accepts only an undamaged backup made by an app with the same database version.
-  The restore takes effect after you restart the app and reconnect to that node.
+#### Puhasta sõlmede andmebaas
 
-Both disconnect the node first, after asking, and act on the data of the node that was connected.
-With no node connected they act on the most recently connected node. They stay disabled, with
-the line _Connect to a radio first. There is no app data to back up or restore yet._, until the
-app has stored data for some node.
+Eemaldab sõlmed sinu sõlmede andmebaasist — rakenduse koopiast *ja* sõlme enda omast, seega see ei ole ainult kuvamise puhastus. Kaks filtrit kombineeruvad, mitte ei toimi eraldi; ekraan ütleb selle kohta *Valikud on liitvalikud*.
 
-### Täpsem
+- **Puhasta sõlmed, mida nähti viimati üle N päeva tagasi** — rakendatakse alati. Liugur kulgeb 7 päevast 365 päevani ja algab 30-st; kui **Puhasta ainult tundmatud sõlmed** on sisse lülitatud, langeb selle alumine piir 0-ni.
+- **Puhasta ainult tundmatud sõlmed** — kitsendab sama puhastuse nendele sõlmedele, mis ei saatnud kunagi oma kasutajateavet. Vanusepiirang kehtib ikka selle peale.
 
-**Settings → Advanced** collects the tools that read or rewrite local state, and is likewise shown
-for your own node only: **Firmware Update** on OTA-capable hardware, **Clean Node Database**,
-**TAK Server**, **Local Mesh Discovery**, and the **Debug Panel**.
+Ekraan loetleb kustutamiseks järjestatud sõlmed, kui liigutad filtreid. **Puhasta kohe** viib puhastuse lõpuni pärast veel ühte kinnitust, eikä seda saa tagasi võtta. Lemmiksõlmi, ignoreeritud sõlmi ja sõlmi, kellelt on viimase seitsme päeva jooksul kuuldud avalikku võtit, ei eemaldata kunagi, olenemata filtritest — sellepärast võib järjekorras olev loend olla lühem, kui arvad.
 
-#### Tühjenda sõlmede andmebaas
+#### Silumispaneel
 
-Prunes nodes from your node database — from the app's copy _and_ from the node's own, so this is
-not a display-only cleanup. The two filters combine rather than acting separately; the screen puts
-it as _Selections are additive_.
+Avab kahe vahelehe **Paketid** ja **Rakenduse logid**, et vaadata, filtreerida ja eksportida diagnostikaväljundit. Täieliku juhendi leiad lehelt [Silumislogid](debug-logs).
 
-- **Clean up nodes last seen older than N days** — always applied. The slider runs from 7 days to
-  365 and starts at 30; with **Clean up only unknown nodes** turned on, its floor drops to 0.
-- **Clean up only unknown nodes** — narrows the same purge to nodes that never sent their user
-  info. The age limit still applies on top of it.
+### Rakenduse seaded
 
-The screen lists the nodes queued for deletion as you move the filters. **Clean Now** carries the
-purge out, after one more confirmation, and it can't be undone. Favorited nodes, ignored nodes,
-and nodes with a public key heard in the last seven days are never removed, whatever the filters
-say — that is why the queued list can be shorter than you expect.
+Jaotis **Rakendus** ekraanil **Seaded** seadistab rakendust, mitte sõlme, ja ilmub ainult siis, kui sinu oma sõlm on valitud. See sisaldab järjekorras:
 
-#### Arendaja paneel
+- **Luba analüütika ja krahhiaruanded.** — vali, kas osaled diagnostikas. Ainult Google Play versioon.
+- **Edasta telefoni asukoht kärgvõrku** — jaga selle telefoni asukohta, kui sõlmel pole GPS-i fiksi. See vajab täpset asukohta: kui ligikaudne asukoht on lubatud, küsib sisselülitamine täpset. Kui telefon on paigal, peatub selle GPS: pärast kolme järjestikust fiksi samas piirkonnas, sinu sõlme asukoha jagamise täpsusega, lõpetab rakendus asukoha küsimise, kuni telefon liigub, ja sõlm edastab viimase asukoha. GPS jääb sisse, kui ükski kanal ei jaga asukohta, täieliku täpsusega, rollil Lost and Found või telefonil ilma liikumisanduri.
+- **Kirillitsa tihendatud kodeering** — kuidas nimedes sarnaseid tähti käsitletakse.
+- **Keel**, **Teema** ja **Ühikud**. Lisaks heledale, tumedale ja dünaamilisele on teemal kaks **mustvalget** teemat (hele: valge taust ja tumedad tekstid, tume: must taust ja heledad tekstid). Neis on kogu rakenduse sisu hallitoonides, kaasa arvatud signaal, graafikud, sõlmede värvid ja kaart. Dialoogid ja menüüd võivad siiski näidata mõnda värvi. **Ühikud** on meetriline, inglise või süsteemi järgi, ja see on kirje, kuhu viib [Ühikud ja lokaat](units-and-locale).
+- **Näita täielikke sõnumite ajatemplid**.
+- **Seadme andmebaasi vahemälu piir**, mis määrab, kui palju ajalugu hoitakse.
+- **Ekspordi ulatustesti paketid**, **Ekspordi kõik paketid** ja **Ekspordi sõlmede andmebaas**.
+- **Sõlmede paigutus** — kui palju detaile iga sõlmede loendi rida näitab.
+- **WiFi seadistamine mPWRD-OS-ile** — vt [Ühendused](connections).
+- **Sõnumifilter** — peidab saabuvad sõnumid, mis sisaldavad sinu loetletud sõnu. Kui sõnu pole seadistatud, ei tee ta midagi.
+- **Süsteemi AI** — ilmub ainult seal, kus rakenduse funktsioonid on saadaval; vt [Rakenduse funktsioonid](app-functions).
 
-Avab vahekaardid **Paketid** ja **Rakenduse logid** diagnostilise väljundi vaatamiseks, filtreerimiseks ja eksportimiseks. See [Debug Logs](debug-logs) for the full walkthrough.
+Jaotis **Load** on jaotise **Rakendus** kohal, nii et kasutaja, kes jättis õppimise ajal loa vahele, saab sinna tagasi. **Teave** on sellest allpool koos **Näita tutvustust**, **Rakenduse teavitused**, **Süsteemiseaded**, **Teave rakenduse kohta**, rakenduse versiooni ja mänguga **Chirpy Hop**. Ekraani lõpetab **Abi ja dokumentatsioon**.
 
-### App Settings
+### Teave rakenduse kohta
 
-The **App** section of the **Settings** screen configures the app rather than the node, and
-appears only when your own node is selected. It holds, in order:
+**Seaded → Teave rakenduse kohta** kannab rakenduse enda identiteeti, mitte sõlme oma, kolmes jaotises:
 
-- **Allow analytics and crash reporting.** — opt in or out of diagnostics. Google Play build only.
-- **Provide phone location to mesh** — share this phone's position when the node has no GPS fix.
-  It needs precise location: with approximate location allowed, turning it on asks for precise.
-  While the phone lies still its GPS rests: after three fixes in a row in the same area, at the precision your node shares its position at, the app stops asking for location until the phone moves, and the node keeps broadcasting the last position. The GPS stays on when no channel shares a position, at full precision, on the Lost and Found role, or on a phone with no motion sensor.
-- **Compact encoding for Cyrillic** — how look-alike characters in names are handled.
-- **Language**, **Theme**, and **Units**. **Units** is metric, imperial, or follow the system, and
-  is the entry [Units & Locale](units-and-locale) sends you to.
-- **Show full message timestamps**.
-- **Device DB cache limit**, which sets how much history is kept.
-- **Export rangetest packets**, **Export all packets** and **Export node database**.
-- **Node Layout** — how much detail each row of the node list shows.
-- **Wi-Fi Provisioning for mPWRD-OS** — see [Connections](connections).
-- **Message Filter** — hides incoming messages that contain words you list. With no words
-  configured it does nothing.
-- **System AI** — appears only where app functions are available; see
-  [App Functions](app-functions).
+- **Mis on MT_SW?** — projekti lühikirjeldus.
+- **Rakendused** — avaneb küsimusega **Vajad riistvara?**, populaarsete seadmete pöörleva karusselliga, mis viitab kohtadele, kust seda osta. Samuti loetleb see GitHubi hoidla, käitatava rakenduse versiooni ja **Tänusõnad** (vt järgmist jaotist).
+- **Projekti teave** — lingid veebisaidile, sellele dokumentatsioonile ja GNU GPL v3 litsentsile, mille all rakendus on avaldatud.
 
-A **Permissions** section sits above **App**, so a user who skipped a permission during
-onboarding can get back to it. **Information** sits below it, with **Show Introduction**,
-**App Notifications**, **System Settings**, **About**, the app version, and **Chirpy Hop**,
-the runner game. **Help & Documentation** closes the screen.
-
-### Teave
-
-**Settings → About** carries the app's own identity rather than the node's, in three sections:
-
-- **What is MT_SW?** — a short description of the project.
-- **Apps** — opens with **Need Hardware?**, a rotating carousel of popular devices that links out
-  to where to buy one. It also lists the GitHub repository, the running app version, and
-  **Acknowledgements** (see the next section).
-- **Project information** — links to the website, to this documentation, and to the GNU GPL v3
-  license the app is released under.
-
-The footer states the copyright and that the app is free software with no warranty, which you
-may redistribute under the same license.
+Jalus märgib autoriõiguse ja ütleb, et rakendus on vaba tarkvara ilma garantiita, mida võib levitada samal litsentsil.
 
 ### Tänusõnad
 
-Reached from **About**, this lists every open-source library the app ships, with its license,
-generated at build time by AboutLibraries.
+Jõuad siia jaotisest **Teave rakenduse kohta**. See loetleb iga avatud lähtekoodiga teegi, mida rakendus sisaldab, koos litsentsiga; loend genereeritakse ehitamise ajal AboutLibrariesi abil.
 
-### Troubleshooting remote admin
+### Kaugadministreerimise tõrkeotsing
 
-- **"Could not reach node — try again or move closer."** The target may be out of range or offline, or it doesn't list your node's public key as an admin key. Check the **Admin Key** entries on the target node.
-- **"Connect to a radio to administer remote nodes."** Your own node isn't connected. Reconnect it from the [Connections](connections) screen.
-- **Muudatused ei rakendu** — mõnede sätete jõustumiseks on vaja taaskäivitada. Pärast salvestamist proovi taaskäivitust.
-- **"No confirmation from …"** on **Contacts and favorites.** The acknowledgement can be lost on a busy mesh even when the change applied. These changes are safe to send again.
-- **A node removed from a remote node still shows in an app connected to it.** The remote node's firmware doesn't tell its connected clients about the removal, so they keep showing the removed node.
+- **„Sõlmeni ei jõutud — proovi uuesti või tule lähemale."** Sihtsõlm võib olla ulatusest väljas või võrguühenduseta või ei loetle sinu sõlme avalikku võtit administraatorivõtmena. Kontrolli sihtsõlmel kirjeid **Administraatorivõti**.
+- **„Kaugsõlmede haldamiseks ühenda seade."** Sinu oma sõlm pole ühendatud. Ühenda see uuesti lehelt [Ühendused](connections).
+- **Muudatused ei rakendu** — mõned seaded vajavad mõjuvaks saamiseks taaskäivitust. Proovi pärast salvestamist toimingut Taaskäivita.
 
 ## Seotud teemad
 
-- [Settings — Radio & User](settings-radio-user) — core node and user profile settings
-- [Mooduli konfiguratsiooni viide](https://meshtastic.org/docs/configuration/module) — üksikasjalik mooduli dokumentatsioon aadressil meshtastic.org
-- [KKK](https://meshtastic.org/docs/faq/) — meshtastic.org sageli esitatavad küsimused
+- [Seaded — Seade ja kasutaja](settings-radio-user) — sõlme ja kasutajaprofiili põhiseaded
+- [Mooduli seadistuse viide](https://meshtastic.org/docs/configuration/module) — üksikasjalikud mooduli dokumendid meshtastic.org-il
+- [KKK](https://meshtastic.org/docs/faq/) — levinumad küsimused meshtastic.org-il

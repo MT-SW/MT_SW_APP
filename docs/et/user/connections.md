@@ -3,267 +3,266 @@ title: Ühendus
 parent: Kasutusjuhend
 nav_order: 2
 last_updated: 2026-12-18
-description: Connect your phone, desktop or browser to a MT_SW node over Bluetooth, USB, TCP/IP or WebSocket.
+description: Connect your phone, desktop or browser to a mesh node over Bluetooth, USB, TCP/IP or WebSocket.
 aliases:
-  - sinihammas
+  - bluetooth
   - usb
   - tcp
   - websocket
-  - seon
+  - pairing
 ---
 
 # Ühendus
 
-MT_SW supports multiple transport methods to communicate between your phone or desktop and a node.
+MT_SW toetab mitut edastusviisi, et suhelda sinu telefoni või töölaua ja sõlme vahel.
 
-## Sinihammas (BLE)
+## Bluetooth (BLE)
 
-Sinihamba madal voolutarve on Androidi vaike- ja levinuim ühendusviis.
+Bluetooth Low Energy on Androidi vaikimisi ja levinuim ühendusviis.
 
-### Pairing a Radio
+### Seadme sidumine
 
-1. Power on your node. Most nodes advertise over Bluetooth as soon as they boot, so there is no pairing mode to enter. Nodes with a color touchscreen ship with Bluetooth switched off, so turn it on from the node's own on-screen menu first.
-2. Ava rakendus ja navigeeri vahekaardile **Ühendused**.
-3. Tap **Scan for Bluetooth devices**. Nearby MT_SW nodes appear in the list.
-4. Select your node from the list.
-5. Android asks you to pair. If your node has a screen, it shows a six-digit PIN. Type that into the Android dialog. If your node has no screen, the PIN is `123456`.
+1. Lülita sõlm sisse. Enamik sõlmi kuulutab end Bluetoothi kaudu kohe pärast käivitumist, seega pole sidumisrežiimi vaja sisse lülitada. Värvilise puuteekraaniga sõlmed tarnitakse Bluetooth välja lülitatuna, seega lülita see kõigepealt sisse sõlme enda ekraanimenüüst.
+2. Ava rakendus ja liigu vahekaardile **Ühendused**.
+3. Puuduta **Otsi Bluetooth-seadmeid**. Lähedalasuvad MT_SW sõlmed ilmuvad loendisse.
+4. Vali loendist oma sõlm.
+5. Android palub sind siduda. Kui sinu sõlmel on ekraan, näitab see kuuekohalist PIN-koodi. Sisesta see Androidi dialoogi. Kui sinu sõlmel ekraani pole, on PIN-kood `123456`.
 
-![Scanning for Bluetooth devices, with a discovered node in the list](../../assets/screenshots/connections_bluetooth_scan.png)
+![Bluetooth-seadmete otsimine, loendis leitud sõlm](../../assets/screenshots/connections_bluetooth_scan.png)
 
-### Connecting from a QR code or NFC tag
+### Ühendamine QR-koodi või NFC-sildi kaudu
 
-Some nodes come with a connect code, printed on a label or shown on the node's screen. Scan it with your phone's camera, or open the floating button on the **Connect** tab, tap **Scan Connect Code QR Code** and point it at the code. The same button takes the link pasted as a URL. A code can also come from an NFC tag: hold the phone to a tag holding the `meshtastic://meshtastic/connections` form of the link, or pick **Scan Connect Code NFC** from the button first. The app asks whether to connect and shows the node's address, plus its pairing PIN when the code has one. Tap **Connect** and the app copies the PIN and pairs. Up to Android 16 the app enters the PIN for you, and if Android refuses that, the pairing dialog asks instead; on Android 17 the pairing dialog asks, and you paste it.
+Mõnel sõlmel on ühendamiskood, mis on trükitud sildile või kuvatud sõlme ekraanil. Skaneeri see oma telefoni kaameraga või ava vahekaardil **Ühendused** ujuv nupp, puuduta **Skaneeri ühendamiskoodi QR-kood** ja suuna kaamera koodile. Sama nupp võtab vastu ka URL-ina kleebitud lingi. Kood võib tulla ka NFC-sildilt: hoia telefon vastu sildit, millel on lingi kuju `meshtastic://meshtastic/connections`, või vali nupust enne **Skaneeri ühendamiskood NFC-ga**. Rakendus küsib, kas ühenduda, ja näitab sõlme aadressi ning koodi sidumis-PIN-i, kui see on koodis. Puuduta **Ühenda** ja rakendus kopeerib PIN-i ja seob. Kuni Androidi 16-ni sisestab rakendus PIN-i ise, ja kui Android selle keeldub vastu võtmast, küsib sidumisdialoog selle hoopis; Androidi 17-ga küsib sidumisdialoog ja sina kleepid PIN-i. MT_SW valik: kui oled lubanud ülaribal importimismenüü (Seaded, MT_SW funktsioonid), on sama menüü vahekaardi **Ühendused** ülaosas pluss-nupp ujuva nupu asemel. iPhone'is ja iPadis skaneerib menüü kaameraga (iOS küsib kaamera luba) või võtab lingi URL-ina; NFC-sildid seal ei ole saadaval.
 
-A scanned code that isn't a MT_SW connect code, or one with an address the app can't use, shows "That code isn't a MT_SW connect code." and connects to nothing. A network address needs a host, and a USB address needs a port name. A PIN in the code that isn't six digits from 100000 to 999999 (so no leading zero) is ignored, and pairing asks for it as usual.
+Skaneeritud kood, mis ei ole mesh-i ühendamiskood, või kood, mille aadressi rakendus ei saa kasutada, näitab teadet "See kood ei ole mesh-i ühendamiskood." ega ühenda kuhugi. Võrguaadress vajab hosti ja USB-aadress vajab pordi nime. PIN-kood koodis, mis ei ole kuus numbrit vahemikus 100000 kuni 999999 (seega ilma alguse nullita), jäetakse arvestamata ja sidumine küsib seda nagu tavaliselt.
 
-To make a connect code for the node you are connected to, tap **Print label** on the connection card. It prints a connect label on a Niimbot D110 or B1 label printer, the same way a [contact prints as a name tag](nodes#printing-a-name-tag), with the node's names beside the code under a SCAN TO CONNECT band on every label length. The bottom line says how scanning connects (Bluetooth, Wi-Fi or Ethernet, with "PIN" when the code carries one) and adds the node ID where it fits; a B1's card has the node ID on a line of its own. The button appears on an Android phone with Bluetooth, for a node connected over Bluetooth or the network; a USB connection has no code to share.
+Et teha ühendamiskood sõlmele, millega oled ühendatud, puuduta ühenduse kaardil **Prindi silt**. See prindib Niimbot D110 või B1 sildiprinteril ühendamissildi samamoodi, nagu [kontakt prinditakse nimesildina](nodes#printing-a-name-tag), koos sõlme nimedega koodi kõrval rea SKANNI ÜHENDAMISEKS all igal sildi pikkusel. Alumine rida ütleb, kuidas skaneerimine ühendab (Bluetooth, Wi-Fi või Ethernet, koos "PIN-iga", kui kood seda sisaldab), ja lisab sõlme ID sinna, kus see mahub; B1 kaardil on sõlme ID omal real. Nupp ilmub Bluetoothiga Androidi telefonis, Bluetoothi või võrgu kaudu ühendatud sõlme puhul; USB-ühendusel pole jagatavat koodi.
 
-> 🔒 **Security:** When the node is connected over Bluetooth and pairs with a fixed PIN from 100000 to 999999, the code carries that PIN, and anyone who scans the label can pair with the node. Turn off **Include the pairing PIN** in the print sheet to print the address alone. The PIN is never printed as text, and the app never sets or changes it. A node connected over the network, or one that pairs with a random PIN or none, gets a code with no PIN.
+> 🔒 **Turvalisus:** Kui sõlm on ühendatud Bluetoothi kaudu ja siduda püsiva PIN-iga vahemikus 100000 kuni 999999, sisaldab kood seda PIN-i ning igaüks, kes sildi skaneerib, saab sõlmega siduda. Lülita prinditavas lehes välja **Lisa sidumise PIN**, et printida ainult aadress. PIN-i ei prindita kunagi tekstina ning rakendus ei sea ega muuda seda kunagi. Võrgu kaudu ühendatud sõlm või sõlm, mis seob juhusliku PIN-iga või ilma PIN-ita, saab koodi ilma PIN-ita.
 
-To change the pairing method, or to turn Bluetooth on for a node that ships with it off, open **Settings → Device configuration → Bluetooth**. See [Settings — Radio & User](settings-radio-user). For more information, see [Bluetooth configuration](https://meshtastic.org/docs/configuration/radio/bluetooth) on meshtastic.org.
+Sidumisviisi muutmiseks või Bluetooth'i sisselülitamiseks sõlmel, kus see on välja lülitatud, ava **Seaded → Seadme sätted → Bluetooth**. Vt [Seaded — seade ja kasutaja](settings-radio-user). Täpsemat teavet leiad lehelt [Bluetoothi seadistus](https://meshtastic.org/docs/configuration/radio/bluetooth) meshtastic.org-is.
 
-Sinihamba, võrgu ja USB-transpordi vahel vahetamiseks (üks on korraga aktiivne) kasutage transpordivalijat – ühenduskaardi all asuvat segmenteeritud nuppude rida:
+Kasuta edastusvalijat — nupurida ühenduse kaardi all — et vahetada Bluetoothi, Võrgu ja USB edastuse vahel (korraga on aktiivne üks):
 
-![Connections screen with the transport selector showing Bluetooth, Network, and USB](../../assets/screenshots/connections_transport_filters.png)
+![Ühenduste ekraan, edastusvalijaga Bluetooth, Võrk ja USB](../../assets/screenshots/connections_transport_filters.png)
 
-On hardware with no Bluetooth LE the selector leaves out **Bluetooth**, and on hardware with no USB host it leaves out **USB**. With **Network** as the only transport left, the selector is hidden.
+Riistvaras ilma Bluetooth LE-ta jätab valija välja **Bluetooth**, ja riistvaras ilma USB-hostita jätab välja **USB**. Kui **Võrk** on ainus järelejäänud edastus, valija peidetakse.
 
-> 💡 **Tip:** If your node doesn't appear, check that it isn't already connected to another phone, or out of range.
+> 💡 **Nõuanne:** Kui sinu sõlm ei ilmu, kontrolli, kas see ei ole juba ühendatud mõne teise telefoniga või ei ole liiga kaugel.
 
-The screen names anything on the app's side that is blocking a scan, with the fix attached:
+Ekraan nimetab kõik rakenduse poolel, mis otsingut takistab, ja lisab parandusviisi:
 
-| What you see                                                | What it means                                                                                                                                                              |
-| ----------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| A card asking for **Nearby devices**                        | The permission has not been granted. **Grant permission** requests it; once Android stops prompting, the button becomes **Open settings**. |
-| **Bluetooth is off**                                        | The adapter is disabled — the card opens Bluetooth settings.                                                                                               |
-| **Bluetooth scanning also needs location services**         | Android 11 and older only: the permission is held but the system location toggle is off.                                                   |
-| No card, and **No Bluetooth devices seen** under the header | Nothing on this side is blocking the scan. The node is out of range, off, or already connected elsewhere.                                  |
+| Mida näed | Mida see tähendab |
+|---|---|
+| Kaart, mis küsib **Lähedalasuvad seadmed** | Luba pole antud. **Anna luba** küsib seda; kui Android enam ei küsi, muutub nupp **Ava seaded**-ks. |
+| **Bluetooth on välja lülitatud** | Adapter on keelatud — kaart avab Bluetoothi seaded. |
+| **Bluetooth-skaneerimine vajab ka asukohateenuseid** | Ainult Androidi 11 ja vanemad: luba on antud, aga süsteemi asukohalüliti on väljas. |
+| Kaarti pole ja päise all on **Bluetooth-seadmeid ei ole näha** | Selle poole pealt ei takista miski otsingut. Sõlm on kauged, välja lülitatud või juba ühendatud mujal. |
 
-The explanation lives in that card, not in the scan control: tapping **Scan for Bluetooth devices** after you have declined once asks Android again directly.
+Selgitus on selles kaardis, mitte otsingunupus: kui oled ühe korra keeldunud, küsib puudutamine **Otsi Bluetooth-seadmeid** Androidilt uuesti otse.
 
 ### Ühenduse olek
 
-The **Connect** tab icon in the navigation bar shows the connection state by color:
+Navigeerimisribal olev ikoon **Ühendused** näitab ühenduse olekut värviga:
 
-| Ikoon | Olek                 | Kirjeldus                                                                                                                             |
-| ----- | -------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| 🟢    | Ühendatud            | Active link to the node. The badge shows the transport in use: Bluetooth, Wi-Fi, or USB               |
-| 🟠    | Ühendan              | Connecting, loading the node's config and node list, or reconnecting after a drop with a countdown to the next attempt                |
-| 🔴    | Ühendus katkenud     | No active connection, or the app stopped trying after a failure. Tap **Connect** to try again                         |
-| 🟡    | Seade on unerežiimis | A power-saving node dropped its Bluetooth link to sleep. The app is waiting for it to wake and reconnect, not failing |
+| Ikoon | Olek | Kirjeldus |
+|------|-------|-------------|
+| 🟢 | Ühendatud | Aktiivne side sõlmega. Märgis näitab kasutatavat edastust: Bluetooth, Wi-Fi või USB |
+| 🟠 | Ühendamine | Ühendamine, sõlme seadistuse ja sõlmede loendi laadimine või uuesti ühendamine pärast katkestust koos loendusega järgmise katseni |
+| 🔴 | Ühendus katkestatud | Aktiivset ühendust pole või rakendus lõpetas pärast ebaõnnestumist proovimise. Puuduta **Ühenda**, et uuesti proovida |
+| 🟡 | Seade magab | Energiasäästlik sõlm katkestas Bluetoothi ühenduse, et magada. Rakendus ootab, et see ärkaks ja ühenduks uuesti, ta ei ebaõnnestu |
 
-These are the four states the app models. "Device sleeping" is normal on power-saving configurations and needs no action.
+Need on neli olekut, mida rakendus mudeldab. "Seade magab" on energiasäästlikel seadistustel tavaline ega vaja tegevust.
 
-When connecting, a status indicator shows the current connection state — tap **Stop Connecting** to abandon the attempt:
+Ühendamise ajal näitab olekunäidik praegust ühenduse olekut — puuduta **Lõpeta ühendamine**, et katse katkestada:
 
-![Ühenduse olek](../../assets/screenshots/connections_connecting.png)
+![Ühendamise olek](../../assets/screenshots/connections_connecting.png)
 
-The status line names the step in progress: connecting to the radio, then loading its config and its node list. A step that lasts under half a second is skipped rather than flashed. After a drop it counts down to the next attempt. When an attempt fails, a line under it says why:
+Olekurida nimetab käimasoleva sammu: seadmega ühendamine, seejärel selle seadistuse ja sõlmede loendi laadimine. Samm, mis kestab alla poole sekundi, jäetakse vahele ega välgata. Pärast katkestust loeb see järgmise katseni. Kui katse ebaõnnestub, ütleb selle all olev rida põhjuse:
 
-| Sõnum                                | What to do                                                                                                                                                             |
-| ------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Radio not found                      | Turn the node on and move closer.                                                                                                                      |
-| Could not connect                    | Disconnect the node from any other app or device. Otherwise move closer, or forget the node in your Bluetooth settings and pair again. |
-| The radio needs pairing              | Pair when the system asks, with the PIN on the node's screen, or its fixed PIN if one is set.                                                          |
-| The radio turned the connection down | Usually a missing pairing: try again and enter the PIN when asked.                                                                     |
-| Pairing failed                       | Check the PIN and pair again.                                                                                                                          |
-| The connection dropped               | Move closer. The app keeps retrying.                                                                                                   |
-| Bluetooth is off                     | Turn it on. On Android 11 and older the message also names location services, which scanning needs there.                              |
+| Teade | Mida teha |
+|---|---|
+| Seadet ei leitud | Lülita sõlm sisse ja tule lähemale. |
+| Ühendamine ebaõnnestus | Ühenda sõlm lahti mõnest teisest rakendusest või seadmest. Muidu tule lähemale või unusta sõlm Bluetoothi seadetes ja seo uuesti. |
+| Seade vajab sidumist | Seo siis, kui süsteem küsib, PIN-iga sõlme ekraanilt või selle püsiva PIN-iga, kui see on seatud. |
+| Seade katkestas ühenduse | Tavaliselt puudub sidumine: proovi uuesti ja sisesta PIN, kui seda küsitakse. |
+| Sidumine ebaõnnestus | Kontrolli PIN-i ja seo uuesti. |
+| Ühendus katkes | Tule lähemale. Rakendus proovib jätkuvalt uuesti. |
+| Bluetooth on välja lülitatud | Lülita see sisse. Androidi 11 ja vanemal nimetab teade ka asukohateenused, mida skaneerimine seal vajab. |
 
-The platform's own error text goes to the app log, not the card.
+Platvormi enda veatekst läheb rakenduse logisse, mitte kaardile.
 
-Once connected, the connection card shows the node's name and firmware version, its signal strength over Bluetooth, and its LoRa modem preset and region, for example "Long Range - Fast · United States". A node on custom modem settings shows **Custom** in place of the preset. Tap the preset row to open the LoRa screen.
+Kui oled ühendatud, näitab ühenduse kaart sõlme nime ja püsivara versiooni, selle signaalitugevust Bluetoothi kaudu ning LoRa modemi eelseadistust ja piirkonda, näiteks "Pikk ulatus – kiire · Ameerika Ühendriigid". Sõlm kohandatud modemi seadetega näitab eelseadistuse asemel **Kohandatud**. Puuduta eelseadistuse rida, et avada LoRa ekraan.
 
-With no node chosen yet, the connection card reads **No device selected**. A pane with nothing to list says so under its header, with a hint:
+Kui sõlme pole veel valitud, ütleb ühenduse kaart **Seadet pole valitud**. Paan, millel pole midagi loetleda, ütleb seda päise all vihjega:
 
-| Pane       | What it shows                                                                                                                                                                                                                                                                |
-| ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Sinihammas | **No Bluetooth devices seen**, and "Ensure you're within range of the device." Start a scan from the header.                                                                                                                                 |
-| Võrk       | **No network devices seen**, and "Ensure you're connected to the same network as the device." Shown only while nothing has been discovered and **Recent Network Devices** is empty. **Add device manually…** stays below it. |
-| USB        | **No USB devices detected**, and "Connect a device with a USB data cable to use serial." In a browser, **No serial devices added**, pointing at **Add serial device…**.                                                                      |
+| Paan | Mida see näitab |
+|---|---|
+| Bluetooth | **Bluetooth-seadmeid ei ole näha** ja "Veendu, et oled seadme ulatuses." Alusta otsingut päisest. |
+| Võrk | **Võrguseadmeid ei ole näha** ja "Veendu, et oled ühendatud samasse võrku kui seade." Näidatakse ainult siis, kui midagi pole avastatud ja **Hiljutised võrguseadmed** on tühi. Allpool jääb **Lisa seade käsitsi…**. |
+| USB | **USB-seadmeid ei tuvastatud** ja "Ühenda seade USB-andmekaabliga, et kasutada jadaühendust." Brauseris **Jadaseadmeid pole lisatud**, viidates nupule **Lisa jadaseade…**. |
 
-### Sinihamba veaotsing
+### Bluetoothi tõrkeotsing
 
-- **Node not found:** Turn Bluetooth off and back on. On Android 11 and older, also check that system location services are switched on. Those releases do not return scan results without them.
-- **Bluetooth scan couldn't start:** Try again, and toggle Bluetooth off and on if it repeats.
-- **Connection drops:** Move closer to the node; check for interference.
-- **Pairing failed, or pairing did not complete:** Check that the **Nearby devices** permission is granted, then pair again.
-- **Sidumine tagasi lükatud:** Unusta seade Androidi sinihamba ​​seadetes ja proovi uuesti.
-- **Could not establish a stable connection after repeated attempts:** The app stopped retrying after three failed handshakes. A node that keeps failing here is usually crashing on reconnect. Power-cycle the node, then tap it again on the **Connect** tab to start a fresh attempt.
+- **Sõlme ei leita:** Lülita Bluetooth välja ja uuesti sisse. Androidi 11 ja vanemal kontrolli ka, et süsteemi asukohateenused oleksid sisse lülitatud. Need versioonid ei anna ilma nendeta otsingutulemusi.
+- **Bluetooth-otsing ei saanud alata:** Proovi uuesti ja kui see kordub, lülita Bluetooth välja ja uuesti sisse.
+- **Ühendus katkeb:** Tule sõlme lähemale; kontrolli häireid.
+- **Sidumine ebaõnnestus või ei lõppenud:** Kontrolli, et luba **Lähedalasuvad seadmed** on antud, ja seo siis uuesti.
+- **Sidumine lükati tagasi:** Unusta seade Androidi Bluetoothi seadetes ja proovi uuesti.
+- **Stabiilset ühendust ei saadud korduvate katsete järel:** Rakendus lõpetas uuesti proovimise pärast kolme ebaõnnestunud käepigistust. Sõlm, mis siin korduvalt ebaõnnestub, jookseb tavaliselt uuesti ühendudes kokku. Lülita sõlm välja ja uuesti sisse ning puuduta seda vahekaardil **Ühendused** uuesti, et alustada uut katset.
 
-## USB port
+## USB-jadaühendus
 
-USB ühendused pakuvad juhtmega alternatiivi, mis on kasulik lauaarvutite puhul või kui sinihammas pole saadaval.
+USB-ühendus on juhtmega alternatiiv, kasulik töölauale või siis, kui Bluetooth pole saadaval.
 
 ### Seadistamine
 
-1. Connect your node to your phone with a USB data cable. Charge-only cables carry no data lines, and a node on one never appears in the list.
-2. The app prompts for USB permission. Tap **Allow**.
-3. The connection is established automatically.
+1. Ühenda sõlm telefoniga USB-andmekaabliga. Ainult laadimiseks mõeldud kaablid andmejuhtmeid ei kanna ja sõlm sellel ei ilmu loendisse.
+2. Rakendus küsib USB-luba. Puuduta **Luba**.
+3. Ühendus luuakse automaatselt.
 
-> ℹ️ **Note:** USB connections require OTG support on Android devices.
+> ℹ️ **Märkus:** USB-ühendused nõuavad Androidi seadmetel OTG-toetust.
 
-### Troubleshooting USB
+### USB tõrkeotsing
 
-- **USB permission denied:** Unplug the node and plug it back in. Android asks again on reconnect.
-- **No node in the list:** Check that the cable carries data rather than only power, and that the phone supports OTG.
+- **USB-luba keelati:** Eemalda sõlm ja ühenda uuesti. Android küsib uuesti, kui ühendus taastub.
+- **Sõlme pole loendis:** Kontrolli, et kaabel kannab andmeid, mitte ainult toidet, ja et telefon toetab OTG-d.
 
 ## TCP/IP (võrk)
 
-Some MT_SW nodes support Wi-Fi/Ethernet connectivity, allowing TCP-based connections over your local network. Get the node onto your network first. Connect to it over Bluetooth or USB, open **Settings → Device configuration → Network**, and under **Wi-Fi Options** turn on **WiFi Enabled** and enter the **SSID** and **Password**. The Network screen appears only for nodes whose hardware supports Wi-Fi or Ethernet. Once the node has an address, come back and connect to it over the network.
+Mõned mesh-i sõlmed toetavad Wi-Fi/Ethernet ühendust, mis võimaldab TCP-põhiseid ühendusi üle sinu kohtvõrgu. Too sõlm esmalt oma võrku. Ühenda sellega Bluetoothi või USB kaudu, ava **Seaded → Seadme sätted → Võrk** ja jaotises **Wi-Fi valikud** lülita sisse **WiFi lubatud** ning sisesta **SSID** ja **Parool**. Ekraan Võrk ilmub ainult sõlmedele, mille riistvara toetab Wi-Fi-d või Ethernetit. Kui sõlmel on aadress, tule tagasi ja ühenda sellega võrgu kaudu.
 
-### Connecting over the Network
+### Ühendamine võrgu kaudu
 
-1. Make sure the node is on the same local network as your phone or desktop.
-2. On the **Connect** tab, select **Network** in the transport selector.
-3. Choose the node one of two ways:
-   - **Scan for network devices**: toggle this on to auto-discover nodes that advertise themselves on the local network (mDNS / `_meshtastic._tcp`). Leitud seadmed kuvatakse loendis; ühenduse loomiseks puuduta neist ühte.
-   - **Add device manually…**: enter the node's IP address (or hostname) and port (default: `4403`), or a `ws://` or `wss://` URL to reach it over WebSocket (below).
-4. Previously used network addresses are remembered under **Recent Network Devices** for reconnection (touch & hold to remove one).
+1. Veendu, et sõlm on samas kohtvõrgus, kus sinu telefon või töölaud.
+2. Vahekaardil **Ühendused** vali edastusvalijas **Võrk**.
+3. Vali sõlm ühel kahest viisist:
+   - **Otsi võrguseadmeid**: lülita see sisse, et leida automaatselt sõlmed, mis kuulutavad end kohtvõrgus (mDNS / `_meshtastic._tcp`). Avastatud seadmed ilmuvad loendisse; puuduta ühte, et ühenduda.
+   - **Lisa seade käsitsi…**: sisesta sõlme IP-aadress (või hostinimi) ja port (vaikimisi: `4403`), või `ws://` või `wss://` URL, et jõuda sõlmeni WebSocketi kaudu (allpool).
+4. Varem kasutatud võrguaadressid jäetakse meelde jaotises **Hiljutised võrguseadmed**, et uuesti ühenduda (puuduta ja hoia all, et ühe eemaldada).
 
 ### WebSocket
 
-A node whose firmware serves the WebSocket phone API answers at `/api/v1/ws`. Released firmware does not serve it yet. Enter its address as a URL, such as `ws://192.168.1.50` or `wss://meshtastic.local:9443`. The path defaults to `/api/v1/ws`, and the port goes in the URL, so the port field is not used. Nodes use a self-signed certificate that the app doesn't trust, so on Android and desktop connect with `ws://`.
+Sõlm, mille püsivara pakub WebSocketi telefoni API-t, vastab aadressil `/api/v1/ws`. Väljalastud püsivara seda veel ei paku. Sisesta selle aadress URL-ina, näiteks `ws://192.168.1.50` või `wss://meshtastic.local:9443`. Tee vaikimisi on `/api/v1/ws` ja port läheb URL-i sisse, seega porti väli ei kasutata. Sõlmed kasutavad isesertifitseeritud sertifikaati, mida rakendus ei usalda, seega Androidil ja töölaual ühenda `ws://`-iga.
 
-If the node has nothing at `/api/v1/ws`, the app says its firmware doesn't support WebSocket connections yet and to update the firmware or connect over TCP. If it refuses the connection for another reason, or the address has a different path, the app says to check that the path is `/api/v1/ws` and that the node's firmware has the WebSocket API. The app refuses a WebSocket address on port `4403`, the node's TCP API, and one whose scheme doesn't fit the port: `ws://` on `443` or `9443`, the ports firmware serves TLS on. Addresses that differ only in the letter case of the scheme or host, or in a default port (`80` for `ws://`, `443` for `wss://`) are the same device.
+Kui sõlmel pole midagi aadressil `/api/v1/ws`, ütleb rakendus, et selle püsivara ei toeta veel WebSocketi ühendusi, ja et uuenda püsivara või ühenda TCP kaudu. Kui see keeldub ühendusest muul põhjusel või aadressil on teine tee, ütleb rakendus kontrollida, et tee on `/api/v1/ws` ja et sõlme püsivaral on WebSocketi API. Rakendus keeldub WebSocketi aadressist pordil `4403`, sõlme TCP API-st, ja sellest, mille skeem ei sobi pordiga: `ws://` pordil `443` või `9443`, millel püsivara pakub TLS-i. Aadressid, mis erinevad ainult skeemi või hosti tähesuuruse poolest või vaikeporti poolest (`80` `ws://`-ile, `443` `wss://`-ile), on sama seade.
 
-Network discovery uses mDNS, which only works when both your phone and the node are on the same subnet. If the phone is not on Wi-Fi at all, the app warns that a network scan may find nothing. On Android 17 and newer, the app needs the **Local network permission** to reach a node on your own Wi-Fi at all, not only to discover it, so typing the address by hand does not work around a denied permission. Grant it from the card on the Network pane, or from the **Permissions** section of **Settings**. A node on a public address, or one reached over a VPN, needs no permission.
+Võrgu avastamine kasutab mDNS-i, mis töötab ainult siis, kui nii sinu telefon kui sõlm on samas alamvõrgus. Kui telefon pole üldse Wi-Fi-s, hoiatab rakendus, et võrgu otsing ei pruugi midagi leida. Androidi 17 ja uuemal vajab rakendus **Kohtvõrgu luba**, et jõuda sõlmeni sinu enda Wi-Fi-s üldse, mitte ainult avastamiseks, seega aadressi käsitsi sisestamine ei aita keelatud loa ümber. Anna luba Võrgu paani kaardilt või jaotisest **Load** ekraanil **Seaded**. Sõlm avalikul aadressil või VPN-i kaudu ei vaja luba.
 
-### Millal kasutada TCP
+### Millal kasutada TCP-d
 
-- Node is on the same local network
-- Testing with a simulated node
-- Asukohad kus sinihambal on häireid
+- Sõlm on samas kohtvõrgus
+- Testimine simuleeritud sõlmega
+- Keskkonnad, kus Bluetoothil on häiretega probleeme
 
-### WiFi ühenduse loomine mPWRD-OS-i jaoks
+### Wi-Fi seadistamine mPWRD-OS-ile
 
-**Settings → Wi-Fi Provisioning for mPWRD-OS** is a separate, narrower tool. It sends Wi-Fi credentials over Bluetooth to **mPWRD-OS** devices only, using their own protocol. It does not configure Wi-Fi on an ordinary MT_SW node. It is available on Android, desktop and web.
+**Seaded → Wi-Fi seadistamine mPWRD-OS-ile** on eraldi ja kitsam tööriist. See saadab Wi-Fi andmed Bluetoothi kaudu ainult **mPWRD-OS** seadmetele, nende enda protokolliga. See ei seadista Wi-Fi-d tavalises mesh-i sõlmes. See on saadaval Androidil, töölaual ja veebis.
 
-1. Open the screen and wait while the app searches over Bluetooth, then tap your device in the list. Each row shows the device's name and signal strength, and its Bluetooth address where the platform reports one (Android, and desktop on Linux). On macOS, iOS and in the browser the platform hides the address, so choose by name. Tap **Scan again** if the device is not listed. In a browser, **Choose device** opens the browser's own list.
-2. A link that names a device by address shows that address and **Connect** and **Cancel** buttons first. Compare the address with the one on the device, then tap **Connect**. Where the platform does not report addresses, the link can't be used: the screen says so and you choose the device yourself.
-3. Tap **Scan for networks**, then pick a network from **Available networks**, or turn on **Hidden network** and type the name into **Network name (SSID)**.
-4. Enter the **Password** and tap **Apply**.
-When the device joins the network, the screen shows **Device Connected** with its **IP Address** (**IP unavailable** when it didn't report one), and a **Complete Device Setup** card with the default sign-in and an **Open SSH Client** button. Logi sisse SSH kaudu, et muuta vaike kasutajanime ja -parooli.
+1. Ava ekraan ja oota, kuni rakendus otsib Bluetoothi kaudu, seejärel puuduta loendis oma seadet. Iga rida näitab seadme nime ja signaalitugevust ning selle Bluetoothi aadressi, kui platvorm seda esitab (Android ja Linuxi töölaud). macOS-is, iOS-is ja brauseris platvorm aadressi peidab, seega vali nime järgi. Puuduta **Otsi uuesti**, kui seadet loendis pole. Brauseris avab **Vali seade** brauseri enda loendi.
+2. Link, mis nimetab seadet aadressi järgi, näitab kõigepealt seda aadressi ning nupud **Ühenda** ja **Tühista**. Võrdle aadressi seadmel olevaga ja puuduta seejärel **Ühenda**. Kui platvorm aadresse ei esita, ei saa linki kasutada: ekraan ütleb seda ja sa valid seadme ise.
+3. Puuduta **Otsi võrke** ja vali võrk loendist **Saadaolevad võrgud** või lülita sisse **Peidetud võrk** ning sisesta nimi väljale **Võrgu nimi (SSID)**.
+4. Sisesta **Parool** ja puuduta **Rakenda**.
+Kui seade liitub võrguga, näitab ekraan **Seade on ühendatud** koos **IP-aadressiga** (**IP pole saadaval**, kui seade seda ei teatanud), ning kaarti **Lõpeta seadme seadistamine** vaikimisi sisselogimise ja nupuga **Ava SSH-klient**. Logi SSH kaudu sisse, et muuta vaikimisi kasutajanime ja parooli.
 
-If the scan reports **No networks found** or fails outright, move the phone closer to the device and scan again. If **Failed to apply Wi-Fi configuration** comes back, check the password and try again.
+Kui skaneerimine teatab **Võrke ei leitud** või ebaõnnestub täielikult, too telefon seadmele lähemale ja skaneeri uuesti. Kui tuleb **Wi-Fi seadistuse rakendamine ebaõnnestus**, kontrolli parooli ja proovi uuesti.
 
-## After Your First Connection
+## Pärast esimest ühendust
 
-Being connected is not the same as being able to transmit.
+Ühendatud olemine ei tähenda, et saad edastada.
 
-A node leaves the factory with no LoRa region set, and it does not transmit until you set one. The first time you connect such a node, the app opens a guided setup, and the **Connect** tab shows a **Set your region** card that reopens it. The setup opens on an introduction (**Next**, or **Not now** to leave) and takes you through four choices before a summary:
+Sõlm tuleb tehasest ilma LoRa piirkonnata ja ei edasta enne, kui sa selle seaded. Kui ühendad sellise sõlme esimest korda, avab rakendus juhendatud seadistuse ning vahekaardil **Ühendused** näitab kaart **Sea oma piirkond**, mis selle uuesti avab. Seadistus algab tutvustusega (**Edasi** või **Mitte praegu**, et loobuda) ja viib sind läbi neli valikut enne kokkuvõtet:
 
-1. **Region.** Search the list for the region you are in. The app suggests the one that matches your language and region settings; confirm it or pick another. **Next** stays unavailable until a region is chosen.
-2. **Preset.** The modem preset sets the range and speed of the mesh, and everyone on a mesh uses the same one. **Save** writes the region and the preset together. On firmware older than 2.8 the node restarts after saving, and the setup continues once it reconnects.
-3. **Name.** Enter the names other people see in their node lists and on their maps. On firmware that offers it, the page also has a **Status Message**. **Save** writes the names, and **Skip** moves on without saving. Licensed operators skip this page.
-4. **Nearby meshes.** On a node with the [Mesh Beacon](discovery#mesh-beacon) module, turn on **Listen for beacons** to keep invitations from nearby meshes, then tap **Join** or **Add channel** on one you have heard.
+1. **Piirkond.** Otsi loendist piirkond, kus oled. Rakendus pakub seda, mis vastab sinu keele ja piirkonna seadetele; kinnita see või vali mõni muu. **Edasi** jääb kättesaamatuks, kuni piirkond on valitud.
+2. **Eelseadistus.** Modemi eelseadistus määrab mesh-i ulatuse ja kiiruse ning kõik mesh-is kasutavad sama. **Salvesta** kirjutab piirkonna ja eelseadistuse koos. Püsivaral vanem kui 2.8 taaskäivitub sõlm pärast salvestamist ja seadistus jätkub, kui see uuesti ühendub.
+3. **Nimi.** Sisesta nimed, mida teised näevad oma sõlmede loendites ja kaartidel. Püsivaral, mis seda pakub, on lehel ka **Olekuteade**. **Salvesta** kirjutab nimed ja **Jäta vahele** liigub edasi salvestamata. Litsentseeritud operaatorid jätavad selle lehe vahele.
+4. **Lähedased mesh-id.** Sõlmel, millel on [Mesh Beacon](discovery#mesh-beacon) moodul, lülita sisse **Kuula majakaid**, et hoida lähedastest mesh-idest saadud kutseid, seejärel puuduta **Liitu** või **Lisa kanal** ühel, mida oled kuulnud.
 
-The setup writes only to the node you are connected to, and only while that connection holds. If you close the setup, the app doesn't open it for that node again on its own. Once the region is set, the card reads **Edit radio settings**. The **Settings** screen has a row for your own node that reads **Set up radio** until the region is set and **Edit radio settings** after.
+Seadistus kirjutab ainult sinuga ühendatud sõlme ja ainult siis, kui see ühendus kestab. Kui seadistuse sulged, ei ava rakendus seda selle sõlme jaoks enda algatusel uuesti. Kui piirkond on seatud, ei kuvata kaarti enam. Ekraanil **Seaded** on rida oma sõlme jaoks, mis ütleb **Seadista seade**, kuni piirkond on seatud, ja pärast seda **Muuda seadme seadeid**.
 
-Once the region is set, the tab also warns you if the node is receive-only: a **Transmit is disabled** card, reading "This device can receive but will not send anything over LoRa." Tap it to open the LoRa screen and turn **Transmit Enabled** back on. An unset region already stops the node transmitting, so the app names that first and holds the transmit card back until you have set a region.
+Kui piirkond on seatud, hoiatab vahekaart ka siis, kui sõlm on ainult vastuvõtja: kaart **Edastus on keelatud** teatab "See seade võib vastu võtta, kuid ei saada LoRa kaudu midagi." Puuduta seda, et avada LoRa ekraan ja lülitada sisse **Edastus lubatud**. Seadmata piirkond peatab sõlme edastuse juba, seega rakendus nimetab selle esimesena ja hoiab edastuskaarti tagasi, kuni oled piirkonna seadnud.
 
-These cards appear only for the node you are connected to when it is not in managed mode and its settings are writable.
+Need kaardid ilmuvad ainult sinuga ühendatud sõlmele, kui see ei ole hallatud režiimis ja selle seaded on muudetavad.
 
-For more information, see [Settings — Radio & User](settings-radio-user#lora-config).
+Täpsemat teavet leiad jaotisest [Seaded — seade ja kasutaja](settings-radio-user#lora-config).
 
-### Transparent mode
+### Läbipaistev režiim
 
-A node in transparent mode is the radio for another program, such as meshtasticd. It passes raw LoRa frames to that program and does nothing else, so messaging, positions, node updates and remote admin do not work from the app.
+Läbipaistvas režiimis olev sõlm on teise programmi, näiteks meshtasticd, seade. See edastab toorelt LoRa kaadreid sellele programmile ega tee midagi muud, seega sõnumid, asukohad, sõlmede uuendused ja kaugadministreerimine rakendusest ei tööta.
 
-When you connect to a node that has transparent mode on, the app shows a notice with two choices:
+Kui ühendud sõlmega, millel läbipaistev režiim on sisse lülitatud, näitab rakendus teadet kahe valikuga:
 
-- **Turn off** clears transparent mode and leaves every other LoRa setting as it was. This stops any host that is using the node as its radio. The app reports success once the node confirms the setting is off. If the node still reports it on, or does not answer, the notice says so and offers **Retry**.
-- **Leave on** closes the notice. A **Transparent mode is on** card stays on the **Connections** tab for the rest of the connection; tap it to open the notice again. The notice also returns the next time you connect to the node.
+- **Lülita välja** tühjendab läbipaistva režiimi ja jätab kõik muud LoRa seaded nii, nagu need olid. See peatab iga hosti, mis kasutab sõlme oma seadmena. Rakendus teatab edust, kui sõlm kinnitab, et seade on väljas. Kui sõlm ütleb endiselt, et see on sees, või ei vasta, teade ütleb seda ja pakub **Proovi uuesti**.
+- **Jäta sisse** sulgeb teate. Kaart **Läbipaistev režiim on sisse lülitatud** jääb vahekaardile **Ühendused** kogu ühenduse ajaks; puuduta seda, et teade uuesti avada. Teade ilmub ka järgmisel korral, kui sõlmega ühendud.
 
-While transparent mode is on, the message composer is replaced by a line saying that sending is off, and a resend or a reaction is refused with the same reason. A reply typed into a message notification is refused too, and a notification says why.
+Kui läbipaistev režiim on sisse lülitatud, asendatakse sõnumikoostaja reaga, mis ütleb, et saatmine on väljas, ja uuesti saatmine või reaktsioon lükatakse tagasi sama põhjusega. Ka sõnumi teavitusse kirjutatud vastus lükatakse tagasi ning teavitus ütleb, miks.
 
-You can also change the setting on **Settings → LoRa**, on the **Advanced** card, for the node you are connected to. Turning it off there is confirmed the same way: the notice reads the setting back and reports the result. Turning it on is confirmed too: the save finishes once the node reports transparent mode on. Firmware that does not support transparent mode ignores the setting, and the save then says so.
+Seda seadet saad muuta ka jaotises **Seaded → LoRa**, kaardil **Täpsemad**, sinuga ühendatud sõlme jaoks. Selle väljalülitamist kinnitatakse samamoodi: teade loeb seadet tagasi ja teatab tulemusest. Sisselülitamist kinnitatakse ka: salvestamine lõpeb, kui sõlm teatab, et läbipaistev režiim on sees. Püsivara, mis ei toeta läbipaistvat režiimi, ignoreerib seadet ja salvestamine seda ütleb.
 
-## Live Update
+## Kohanduvad teavitused
 
-On Android 16 and newer, the **Connect** tab has a **Live Update** row while you are connected. It puts one thing you choose in the status bar and in the MT_SW notification in the notification shade; nothing changes inside the app:
+Androidi 16 ja uuemal on jaotises **Seaded** rida **Kohanduvad teavitused** vahetult teabe-jaotise kohal (teavituste haldamise kõrval). See paneb olekuribale ja teenuseteavitusse ühe asja, mille valid:
 
-- **Mesh status:** the connection, how many nodes are online, your unread messages and your node's battery. The status bar shows the nodes online, such as `5/12`.
-- **Track a node:** one node's battery, signal, when it was last heard, its hops and its distance from your node. The status bar shows its battery, or how long ago it was heard when it reports no battery. Pick the node from a list with favorites first, then the most recently heard, or search it by name.
+- **Mesh-i olek:** kõik sinu sõlme kohta — ühendus, mitu sõlme on võrgus, lugemata sõnumid, aku, tööaeg, kanali koormus ja õhuaeg, liiklus (saadetud, vastu võetud, vigased, dubleeritud, edastatud), müratase ja riistvara koormus: protsessor (CPU), RAM, välk, PSRAM ja Wi-Fi signaalitugevus (mida iganes sõlm teatab). Olekuriba näitab võrgus olevaid sõlmi, näiteks `5/12`.
+- **Jälgi sõlme:** valitud sõlme aku, signaal, roll, kanali koormus ja õhuaeg, liiklus ning protsessori ja mälu koormus (mida see sõlm viimati saatis), millal seda viimati kuuldi, selle hüpped ja kaugus sinu sõlmest. Olekuriba näitab selle akut või seda, kui kaua tagasi seda kuuldi, kui see akut ei teata. Vali sõlm loendist, kus lemmikud on esimesed, seejärel viimati kuulduna, või otsi nime järgi.
 
-Tap the row to start one or switch to the other. Only one runs at a time, and it is off until you start it. On a node's details, **Track in Live Update** starts tracking that node directly.
+Puuduta rida, et alustada, teisele lülituda või peatada. Korraga töötab ainult üks ja see on väljas, kuni alustad. Sõlme üksikasjades alustab **Jälgi kohanduvates teavitustes** selle sõlme jälgimist otse.
 
-While one runs, the row says what it shows and has a **Stop** button, and the notification itself has a **Stop Live Update** action. Either ends it and leaves the radio connected; the notification goes back to its usual connection state and mesh statistics.
+Kui üks töötab, ütleb rida, mida see näitab, ja sellel on nupp **Peata**, ning teenuseteavitusel endal on tegevus **Peata kohanduvad teavitused**. Kumbki lõpetab selle ja jätab seadme ühendatuks; teavitus läheb tagasi oma tavapärasesse ühendusolekusse ja mesh-i statistikasse.
 
-A dropped link keeps it running and shows the connection state until the node is back. Disconnecting, switching nodes, or deleting or ignoring the tracked node stops it. If the row says Live Updates are turned off for MT_SW, Android shows it as an ordinary notification until you allow them in system settings.
+Katkenud link jätab selle töötama ja näitab ühenduse olekut, kuni sõlm on tagasi. Ühenduse katkestamine, sõlmede vahetamine või jälgitava sõlme kustutamine või ignoreerimine peatab selle. Kui rida ütleb, et kohanduvad teavitused on rakenduse jaoks välja lülitatud, näitab Android seda tavalise teavitusena, kuni lubad need süsteemi seadetes.
 
-## Reconnection Behavior
+## Uuesti ühendamise käitumine
 
-The app reconnects to the last selected node on startup. You can switch transports from the **Connect** tab at any time.
+Rakendus ühendub käivitumisel uuesti viimati valitud sõlmega. Edastust saad vahetada vahekaardilt **Ühendused** igal ajal.
 
-A node serves one WebSocket connection at a time. When another app takes it ("Another app took this radio's WebSocket connection"), or the node closes it over a message that was too large, the app does not reconnect on its own, even when the network comes back. Connect again from the **Connect** tab to take it back.
+Sõlm teenindab korraga ühte WebSocketi ühendust. Kui mõni teine rakendus selle enda kätte võtab ("Teine rakendus võttis selle seadme WebSocketi ühenduse"), või sõlm sulgeb selle liiga suure sõnumi tõttu, ei ühenda rakendus end ise uuesti, isegi kui võrk taastub. Ühenda uuesti vahekaardilt **Ühendused**, et see tagasi võtta.
 
-To disconnect, tap the disconnect button on the **Connect** tab:
+Ühenduse katkestamiseks puuduta vahekaardil **Ühendused** katkestamisnuppu:
 
-![Disconnect from the node](../../assets/screenshots/connections_disconnect.png)
+![Sõlmest lahtiühendamine](../../assets/screenshots/connections_disconnect.png)
 
-## Quick Settings Tile
+## Kiirseadete plaat
 
-On Android you can add a **MT_SW** tile to Quick Settings: pull down the notification shade, tap the edit (pencil) button, and drag the tile into place.
+Androidil saad lisada kiirseadetesse plaadi **MT_SW_APP**: tõmba teavituspaneel alla, puuduta muutmisnuppu (pliiats) ja lohista plaat paika.
 
-- **Connected** - the tile is on and shows your node's short name. Tap it to disconnect, the same as the disconnect button on the **Connect** tab.
-- **Connecting** - the tile is on and reads "Connecting". Tap it to cancel.
-- **Disconnected** or **Device sleeping** - the tile is off. Tap it to reconnect to the node you last selected.
-- **No device selected** - tap the tile to open the **Connect** tab and pick a node.
+- **Ühendatud** - plaat on sees ja näitab sinu sõlme lühinime. Puuduta seda, et ühendus katkestada, sama nagu vahekaardi **Ühendused** katkestamisnupp.
+- **Ühendamine** - plaat on sees ja ütleb "Ühendamine". Puuduta, et katkestada.
+- **Ühendus katkestatud** või **Seade magab** - plaat on väljas. Puuduta seda, et uuesti ühenduda viimati valitud sõlmega.
+- **Seadet pole valitud** - puuduta plaati, et avada vahekaart **Ühendused** ja valida sõlm.
 
-Disconnecting forgets the selected node, so after a disconnect the tile opens the **Connect** tab. If Android does not let the app reconnect in the background, the tile opens the app instead and the connection starts from there. On a locked phone the tile asks you to unlock first.
+Ühenduse katkestamine unustab valitud sõlme, seega pärast katkestamist avab plaat vahekaardi **Ühendused**. Kui Android ei lase rakendusel taustal uuesti ühenduda, avab plaat selle asemel rakenduse ja ühendus algab sealt. Lukustatud telefonis palub plaat enne avada.
 
-## Desktop Connections
+## Töölaua ühendused
 
-On Desktop (Linux/macOS/Windows), the app supports:
+Töölaual (Linux/macOS/Windows) toetab rakendus:
+- **Bluetooth (BLE)** — Kable teegi kaudu; töötab macOS-is, Linuxis ja Windowsis
+- **USB-jadaühendus** — peamine juhtmega ühendusviis
+- **TCP/IP** — võrku ühendatud sõlmedele või [WebSocket](#websocket) `ws://` URL-iga
 
-- **Sinihammas (BLE)** — Kable'i teegi kaudu; töötab macOS-is, Linuxis ja Windowsis
-- **USB port** – peamine juhtmega ühendusmeetod
-- **TCP/IP** — for network-connected nodes, or [WebSocket](#websocket) with a `ws://` URL
+Platvormipõhiste üksikasjade ja klaviatuurikäskude kohta vt [Töölaua rakendus](desktop).
 
-Platvormipõhiste üksikasjade ja kiirklahvide kohta vaata [Töölauarakendus] (desktop).
+## Veebiühendused
 
-## Web Connections
+Veebirakendus pääseb seadmeni brauseri enda Bluetoothi ja jadaliideste kaudu ning [WebSocketi](#websocket) kaudu võrgus, seega sõltub pakutav brauserist:
 
-The web app reaches a radio through the browser's own Bluetooth and serial APIs, and over [WebSocket](#websocket) on the network, so what it offers depends on the browser:
+| Edastus | Töötab |
+|---|---|
+| Bluetooth | Chrome, Edge ja Opera Windowsis, macOS-is, ChromeOS-is ja Androidis. Chrome Linuxis vajab `chrome://flags/#enable-experimental-web-platform-features`. |
+| USB-jadaliides | Chrome, Edge ja Opera arvutis. |
+| Võrk | Iga brauser sõlmeni, mis teenindab WebSocketi telefoni API-t. Brauser ei saa avada TCP-ühendust pordil `4403`. |
 
-| Transport  | Works in                                                                                                                                                                           |
-| ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Sinihammas | Chrome, Edge and Opera on Windows, macOS, ChromeOS and Android. Chrome on Linux needs `chrome://flags/#enable-experimental-web-platform-features`. |
-| USB serial | Chrome, Edge and Opera on a computer.                                                                                                                              |
-| Võrk       | Every browser, to a node that serves the WebSocket phone API. A browser cannot open the TCP connection on port `4403`.                             |
+Valija näitab ainult selle brauseri edastusi ning kaart ütleb, mis puudub ja milline brauser seda omab. Firefoxil ja Safaril pole ei Bluetooth'i ega jadaliidest, seega pakuvad nad ainult **Võrku**.
 
-The selector shows only the transports this browser has, and a card names what is missing and which browsers have it. Firefox and Safari have neither Bluetooth nor serial, so they offer only **Network**.
-
-- **Bluetooth:** **Scan for Bluetooth devices** opens the browser's device chooser. Picking a node there is the selection, and the app connects at once. A node that needs pairing makes the system ask for its PIN, the one on the node's screen or its fixed PIN.
-- **USB serial:** the browser lists only the ports you have allowed this site to use, so a plugged-in node does not appear on its own. **Add serial device…** opens the browser's port chooser, filtered to the USB serial chips and boards MT_SW nodes use, and connects to the port you pick. **Show all serial ports…** opens it unfiltered. A known board shows by name, such as RAK4631, and other ports by their chip or USB ID.
-- **Network:** **Add device manually…** takes a `ws://` or `wss://` URL, or a bare host. A bare host on port `443` or `9443`, the ports firmware serves TLS on, connects with `wss://`, and on port `80` with `ws://`; on any other port it uses `wss://` when the page itself was opened over `https://` and `ws://` otherwise. On meshtasticd use port `9443`: its plain `HTTPPort` listens only on the node itself unless `HTTPBindAll` is set. An IPv6 address goes in brackets, such as `[fd00::1]`. There is no network scan in a browser. A `wss://` address needs the node's certificate accepted first: open `https://` and the node's address and port in a tab, such as `https://192.168.1.50:9443`, and accept the warning. Chrome asks to allow local network access the first time a page opened over `https://` reaches a node; some browsers block a `ws://` address from such a page, so use `wss://` there. A browser does not tell the page why a WebSocket failed, so the app's message lists what to check for the address it tried.
+- **Bluetooth:** **Otsi Bluetooth-seadmeid** avab brauseri seadmevalija. Sõlme valimine seal ongi valik ja rakendus ühendab kohe. Sõlm, mis vajab sidumist, paneb süsteemi küsima oma PIN-i, selle, mis on sõlme ekraanil, või püsiva PIN-i.
+- **USB-jadaliides:** brauser loetleb ainult pordid, mida oled sellel saidil kasutada lubanud, seega sisse lülitatud sõlm ei ilmu iseenesest. **Lisa jadaseade…** avab brauseri pordivalija, filtreeritud USB-jadakiipide ja plaatide järgi, mida mesh-i sõlmed kasutavad, ning ühendab valitud pordiga. **Näita kõiki jadaporte…** avab selle filtrita. Tuntud plaat kuvatakse nime järgi, näiteks RAK4631, ja muud pordid oma kiibi või USB ID järgi.
+- **Võrk:** **Lisa seade käsitsi…** võtab vastu `ws://` või `wss://` URL-i või lihtsa hosti. Lihtne host pordil `443` või `9443`, millel püsivara pakub TLS-i, ühendub `wss://`-iga ja pordil `80` `ws://`-iga; mistahes muul pordil kasutab see `wss://`-i, kui leht ise avati `https://`-i kaudu, ja muidu `ws://`-i. meshtasticd puhul kasuta porti `9443`: selle tavaline `HTTPPort` kuulab ainult sõlme endaga, kui `HTTPBindAll` pole seatud. IPv6 aadress läheb sulgudesse, näiteks `[fd00::1]`. Brauseris võrguskaneerimist pole. `wss://` aadress vajab kõigepealt sõlme sertifikaadi aktsepteerimist: ava vahelehel `https://` ja sõlme aadress ning port, näiteks `https://192.168.1.50:9443`, ja aktsepteeri hoiatus. Chrome küsib luba kohtvõrgu juurdepääsuks, kui `https://`-i kaudu avatud leht jõuab esimest korda sõlmeni; mõned brauserid blokeerivad sellisest lehest `ws://` aadressi, seega kasuta seal `wss://`. Brauser ei ütle lehele, miks WebSocket ebaõnnestus, seega rakenduse teade loetleb, mida kontrollida selle aadressi jaoks, mida ta proovis.
 
 ## Seotud teemad
 
-- [Alustamine](onboarding) — esmakäivituse seadistamine ja load
-- [Settings — Radio & User](settings-radio-user) — Bluetooth, region, and network configuration
-- [Messages & Channels](messages-and-channels) — send your first message once the node is connected
-- [Nodes](nodes) — see who else is on your mesh
-- [Desktop App](desktop) — desktop-specific connection details
-- [Supported devices](https://meshtastic.org/docs/hardware/devices) — full list of compatible nodes on meshtastic.org
+- [Alustamine](onboarding) — esimese käivituse seadistus ja load
+- [Seaded — seade ja kasutaja](settings-radio-user) — Bluetooth, piirkond ja võrgu seadistus
+- [Sõnumid ja kanalid](messages-and-channels) — saada esimene sõnum, kui sõlm on ühendatud
+- [Sõlmed](nodes) — vaata, kes veel on sinu mesh-is
+- [Töölaua rakendus](desktop) — töölauale omased ühendusedetailid
+- [Toetatud seadmed](https://meshtastic.org/docs/hardware/devices) — täielik ühilduvate sõlmede loend meshtastic.org-is

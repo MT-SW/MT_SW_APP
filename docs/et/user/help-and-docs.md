@@ -1,51 +1,51 @@
 ---
-title: Help & In-App Docs
-parent: Kasutaja juhis
+title: Abi ja rakendusesisesed dokumendid
+parent: Kasutusjuhend
 nav_order: 21
 last_updated: 2026-10-21
-description: Sirvi seda dokumentatsiooni rakenduses, otsi seda ja küsi Chirpylt – seadmesisesele TI assistendile – küsimusi MT_SW kohta.
+description: Browse this documentation inside the app, search it, and ask Chirpy — the on-device AI assistant — questions about MT_SW.
 aliases:
-  - abi
+  - help
   - docs-browser
   - chirpy
-  - assistent
+  - assistant
 ---
 
-# Help & In-App Docs
+# Abi ja rakendusesisesed dokumendid
 
-Sama kasutajadokumentatsioon on **rakenduse sees**, nii et saate seda lugeda võrguühenduseta ilma MT_SW lahkumata. Ava see menüüst **Seaded → Abi ja dokumentatsioon**.
+See sama kasutusjuhend on lisatud **rakenduse sisse**, nii et saad seda lugeda võrguühenduseta, lahkumata MT_SW-st. Ava see menüüst **Seaded → Abi ja dokumentatsioon**.
 
-## Browsing
+## Sirvimine
 
-Dokumendibrauser loetleb kõik kasutusjuhendi lehed. Tap a page to read it; images and cross-links work as they do here.
+Dokumentide sirvija loetleb iga kasutusjuhendi lehe. Puuduta lehte, et seda lugeda; pildid ja ristlingid töötavad nii nagu siin.
 
-![Rakendusesisese dokumentatsiooni brauseri sisukord](../../assets/screenshots/docs-browser_toc.png)
+![Rakendusesisese dokumentatsiooni sirvija sisukord](../../assets/screenshots/docs-browser_toc.png)
 
-### Otsi
+### Otsing
 
-Tap the search field at the top of the docs browser to open a full-screen search view. Type to filter pages by title and keywords — results update as you type, under the same field. The back arrow, or the keyboard's search action, closes the view. The field hides while you scroll down the page list and comes back when you scroll up.
+Puuduta dokumentide sirvija ülaosas otsinguväljale, et avada täisekraanil otsinguvaade. Kirjuta, et filtreerida lehti pealkirja ja märksõnade järgi — tulemused uuenevad kirjutamise ajal samas väljas. Tagasinool või klaviatuuri otsinguklahv sulgeb vaate. Väli peidetakse, kui kerid lehtede loendis alla, ja ilmub uuesti, kui kerid üles.
 
-![Rakendusesisese dokumentatsiooni otsimine](../../assets/screenshots/docs-browser_search.png)
+![Rakendusesisese dokumentatsiooni otsing](../../assets/screenshots/docs-browser_search.png)
 
-A page open in the browser:
+Sirvijas avatud leht:
 
-![Rakenduses kuvatav dokumentatsioonileht(../../assets/screenshots/docs-browser_page.png)
+![Rakenduses kuvatud dokumentatsioonileht](../../assets/screenshots/docs-browser_page.png)
 
-### Pages in your language
+### Lehed sinu keeles
 
-With the app set to a language other than English, a page that has a community translation opens in that language, labeled **Community translated** under its title. On the Google-flavor Android build, a page with no community translation opens in English and is then machine-translated on the phone, labeled **Auto-translated**. FOSS and desktop builds show such a page in English.
+Kui rakendus on seadistatud mõnele muule keelele kui inglise keel, avaneb leht, millel on kogukonna tõlge, selles keeles ja selle pealkirja all on märge **Kogukonna tõlge**. Google-versiooni Androidi ehituses avaneb leht, millel pole kogukonna tõlget, inglise keeles ja tõlgitakse seejärel telefonis masintõlkega, märgitult **Automaattõlge**. FOSS- ja töölaua ehitused näitavad sellist lehte inglise keeles.
 
-## Chirpy — TI assistent
+## Chirpy — tehisintellekti assistent
 
-**Chirpy** vastab MT_SW kohta käivatele lihtsatele küsimustele, kasutades allikana seda komplekti kuuluvat dokumentatsiooni. Klõpsai dokumendibrauseris nuppu Chirpy, sisesta küsimus ja see vastab vastuse ja linkidega asjakohastele lehtedele.
+**Chirpy** vastab lihtsas keeles küsimustele MT_SW kohta, kasutades allikana seda kaasasolevat dokumentatsiooni. Puuduta dokumentide sirvijas nuppu Chirpy, kirjuta küsimus ja see vastab vastusega ning lingib asjakohastele lehtedele.
 
-![Chirpy TI assistent vastab küsimusele lehelinkide abil](../../assets/screenshots/docs-browser_chirpy.png)
+![Chirpy tehisintellekti assistent vastamas küsimusele lehtede linkidega](../../assets/screenshots/docs-browser_chirpy.png)
 
-Chirpy is Google-flavor Android only. On FOSS and desktop builds the assistant button does not appear at all — the same is true on a phone whose hardware cannot run the on-device model. Browsing and the docs browser's own search work normally on every platform.
+Chirpy on ainult Google-versiooni Android. FOSS- ja töölaua ehitustes assistendi nuppu üldse ei ole — sama on telefonis, mille riistvara ei suuda seadmesisest mudelit käitada. Sirvimine ja dokumentide sirvija enda otsing töötavad igal platvormil tavapäraselt.
 
-> 🔒 **Privacy:** On supported phones running the Google-flavor build, Chirpy runs **on-device** using Gemini Nano — your questions never leave your phone. Väike mudel laetakse alla esmakordsel kasutamisel.
+> 🔒 **Privaatsus:** Toetatud telefonides Google-versiooni ehitusega töötab Chirpy **seadmes** Gemini Nano abil — sinu küsimused ei lahku kunagi telefonist. Väike mudel laaditakse alla esimesel kasutamisel.
 
 ## Seotud teemad
 
-- [Tõlgi rakendus] (translate) — kuidas need lehed teistesse keeltesse lokaliseeritakse
-- [Rakenduse funktsioonid](app-functions) — eraldi süsteemi ja tehisintellekti integratsioon (erineb Chirpyst)
+- [Rakenduse tõlkimine](translate) — kuidas need lehed teistesse keeltesse lokaliseeritakse
+- [Rakenduse funktsioonid](app-functions) — eraldi süsteemi-AI liides (erinev Chirpy-st)

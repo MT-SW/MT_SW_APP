@@ -1,294 +1,270 @@
 ---
-title: Seaded — raadio ja kasutaja
+title: Seaded — Seade ja kasutaja
 parent: Kasutusjuhend
 nav_order: 7
 last_updated: 2026-12-18
 description: Configure your node hardware, LoRa presets, user profile, position sharing, power management, and security.
 aliases:
-  - sätted
-  - raadio-sätted
-  - kasutaja-sätted
+  - settings
+  - radio-config
+  - user-config
   - lora
 ---
 
-# Seaded — raadio ja kasutaja
+# Seaded — Seade ja kasutaja
 
-Configure your node's user identity, region and LoRa parameters, position and power behavior, network and Bluetooth connectivity, and security settings.
+Seadista oma sõlme kasutajatunnus, piirkond ja LoRa-parameetrid, asukoha- ja toitekäitumine, võrgu- ja Bluetooth-ühendus ning turvaseaded.
 
-## How these screens work
+## Kuidas need ekraanid toimivad
 
-Everything here is on the **Settings** screen. **User**, **LoRa**, **Channels** and **Security** are
-listed there directly, under **Configuration**. **Device**, **Position**, **Power**, **Network**,
-**Display** and **Bluetooth** are one level down, under **Settings → Device configuration**.
-**Network** appears only on nodes with Wi-Fi or Ethernet, and **Bluetooth** only on nodes with Bluetooth.
+Kõik siin on ekraanil **Seaded**. **Kasutaja**, **LoRa**, **Kanalid** ja **Turvalisus** on seal otse loetletud jaotises **Seadistus**. **Seade**, **Asukoht**, **Toide**, **Võrk**, **Ekraan** ja **Bluetooth** on ühe taseme võrra allpool, jaotises **Seaded → Seadme seadistus**. **Võrk** ilmub ainult sõlmedele, millel on WiFi või Ethernet, ja **Bluetooth** ainult sõlmedele, millel on Bluetooth.
 
-The **Search settings** field at the top of the **Settings** screen finds a setting by its name, its
-description, or a related term such as _ttl_ for **Hop Limit**. Choosing a result opens the screen
-that holds the setting, scrolls to it, and highlights it for a moment. While you administer a
-remote node, the results leave out this phone's own app settings.
+Ekraani **Seaded** ülaosas olev väli **Otsi seadeid** leiab seade nime, kirjelduse või seotud termini järgi, näiteks *ttl* **Hüpete piirang** puhul. Tulemuse valimine avab ekraani, kus seade asub, kerib selle juurde ja tõstab selle hetkeks esile. Kui haldad kaugsõlme, jätab tulemustest välja selle telefoni enda rakenduse seaded.
 
-With no node connected, the screens still open and show the settings last read from your own node,
-under the line _Connect to a radio to change these settings._ The controls stay disabled until a
-node connects.
+Kui ükski sõlm pole ühendatud, avanevad ekraanid ikka ja näitavad viimati sinu sõlmest loetud seadeid rea *Ühenda seade, et neid seadeid muuta.* all. Juhtelemendid on keelatud, kuni sõlm ühendub.
 
-Seaded kasutavad standardseid eelistuste juhtelemente – rippmenüüsid, lülitid ja liugurid:
+Seadetes kasutatakse tavalisi juhtelemente — rippmenüüd, lülitid ja liugurid:
 
-| Control  | Screenshot                                                                                                  |
-| -------- | ----------------------------------------------------------------------------------------------------------- |
-| Dropdown | ![A dropdown setting, expanded to show its list of options](../../assets/screenshots/settings_dropdown.png) |
-| Toggle   | ![A toggle setting in the on position](../../assets/screenshots/settings_switch.png)                        |
-| Slider   | ![A slider setting with its current numeric value shown](../../assets/screenshots/settings_slider.png)      |
+| Juhtelement | Ekraanipilt |
+|---------|------------|
+| Rippmenüü | ![Rippmenüü seade, laiendatud valikute loendiga](../../assets/screenshots/settings_dropdown.png) |
+| Lüliti | ![Lüliti seade sisselülitatud asendis](../../assets/screenshots/settings_switch.png) |
+| Liugur | ![Liugur seade praeguse numbrilise väärtusega](../../assets/screenshots/settings_slider.png) |
 
 ## Kasutaja seaded
 
 ### Kasutajaprofiil
 
-On **Settings → User**. The screen also shows the read-only **Node ID** and **Hardware model**.
+Jaotises **Seaded → Kasutaja**. Ekraan näitab ka kirjutuskaitsega **Sõlme ID** ja **Riistvaramudel**.
 
-| Sätted                                                 | Kirjeldus                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       | Vaikimisi           |
-| ------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------- |
-| Litsentseeritud raadioamatöör (Ham) | Turn on if you hold an amateur radio license. Turning it on is staged behind a confirmation dialog, because licensed mode removes the channel encryption keys and sends all traffic as plaintext. On firmware that signs packets, the summary adds that a signed NodeInfo ties your call sign to your node key without proving you hold the license, and that signing detects changes but does not make traffic private or stop replay. On your own node it then relabels **Long Name** as **Call sign** (up to 7 characters) and adds a separate, optional **Long Name** that is appended to the call sign. Over remote admin the field stays **Long Name** | Väljas              |
-| Täis nimi                                              | The name your node broadcasts. Up to 24 bytes on firmware 2.8 or newer, and 39 on older firmware. To rename another node only on this device, see [Display names](nodes#display-names)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          | Set by the firmware |
-| Lühi nimi                                              | Up to four characters                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           | Set by the firmware |
-| Oleku teavitus                                         | A short, public free-text status other nodes display alongside your node, up to 80 bytes, cleared with the **✕** in the field. The node broadcasts it to the mesh when you change it and again every 12 hours. Needs firmware 2.7.20 or newer, and is absent otherwise                                                                                                                                                                                                                                                                                                                                                                                                          | Empty               |
-| Ei võta sõnumeid vastu                                 | Marks the node as unmonitored or infrastructure, one nobody should try to message. This app shows it with an icon in the node list. Firmware 2.6.9 or newer is needed to change it                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              | Väljas              |
+| Seade | Kirjeldus | Vaikimisi |
+|---------|-------------|---------|
+| Litsentsitud raadioamatöör (Ham) | Lülita sisse, kui sul on raadioamatööri luba. Sisselülitamine nõuab kinnitusdialoogi, sest litsentsitud režiim eemaldab kanalite krüpteerimisvõtmed ja saadab kogu liikluse lihtsa tekstina. Püsivaral, mis allkirjastab pakette, lisab kokkuvõte, et allkirjastatud sõlmeteave seob sinu kutsungi sõlme võtmega, kuid ei tõesta, et sul on luba, ning et allkirjastamine tuvastab muudatused, kuid ei muuda liiklust privaatseks ega peata taasesitust. Oma sõlmel muudab see seejärel nime **Pikk nimi** sildi **Kutsung** vastu (kuni 7 märki) ning lisab eraldi, valikulise välja **Pikk nimi**, mis lisatakse kutsungile. Kaugadministreerimisel jääb väli **Pikk nimi** | Väljas |
+| Pikk nimi | Nimi, mida sinu sõlm edastab. Kuni 24 baiti püsivaral 2.8 või uuemal ja 39 vanemal püsivaral. Teise sõlme nime muutmiseks ainult sel seadmel vaata [Kuvanimed](nodes#display-names) | Püsivara määrab |
+| Lühinimi | Kuni neli märki | Püsivara määrab |
+| Olekusõnum | Lühike avalik vabateksti olek, mida teised sõlmed näevad sinu sõlme kõrval; kuni 80 baiti, tühjendatakse väljal oleva **✕**-nupuga. Sõlm edastab selle kärgvõrku, kui muudad seda, ja uuesti iga 12 tunni järel. Vajab püsivara 2.7.20 või uuemat, muidu puudub | Tühi |
+| Sõnumivastuvõtmatu | Märgib sõlme jälgimata või infrastruktuurina, kellele ei tohiks keegi sõnumit saata. Rakendus näitab seda sõlmede loendis ikooniga. Muutmiseks on vaja püsivara 2.6.9 või uuemat | Väljas |
 
-### Applying changes
+### Muudatuste rakendamine
 
-The footer appears as soon as you change something. **Discard** throws the change away, and the other button writes it to the node: it reads **Save & restart** on the screens the firmware applies with a reboot — Position, Network, Bluetooth, Security, and most module screens — and **Save** everywhere else.
+Muudatuse tegemisel ilmub allservas riba. **Loobu** viskab muudatuse minema ja teine nupp kirjutab selle sõlme: ekraanidel, mida püsivara rakendab taaskäivitusega — Asukoht, Võrk, Bluetooth, Turvalisus ja enamik moodulite ekraane — on nupu tekst **Salvesta ja taaskäivita**, kõigil teistel **Salvesta**.
 
-The status message is saved with the same **Save**, but it never reboots the node — and, like the
-rest of this screen, it can be edited on a remote node you administer. For your own node there is a
-shortcut while it is connected: touch & hold your node in the [node list](nodes.md) and choose
-**Update status**. Older firmware and a disconnected node have no shortcut — the field itself is
-still the way in.
+Olekusõnum salvestatakse sama nupuga **Salvesta**, kuid see ei taaskäivita sõlme kunagi — ja nagu kogu see ekraan, saab seda muuta ka kaugsõlmel, mida haldad. Oma sõlme jaoks on ühendatud olekus otsetee: puuduta oma sõlme [sõlmede loendis](nodes.md) ja hoia all ning vali **Uuenda olekut**. Vanemal püsivaral ja ühenduseta sõlmel otseteed pole — väli ise on ikka tee sinna.
 
-## Seadme sätted
+## Seadme seadistus
 
-On **Settings → Device configuration → Device**. These settings set the node's role on the mesh and its local hardware behavior.
+Jaotises **Seaded → Seadme seadistus → Seade**. Need seaded määravad sõlme rolli kärgvõrgus ja selle kohaliku riistvara käitumise.
 
-| Sätted                           | Kirjeldus                                                                                                                                                                                                                                                                                                                                                                                                                                        | Vaikimisi                            |
-| -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------ |
-| Button GPIO / Buzzer GPIO        | Advanced: which pins the user button and the PWM buzzer are wired to                                                                                                                                                                                                                                                                                                                                                             | 0 (board default) |
-| Seadme roll                      | Node behavior: **Client**, **Client Mute**, **Client Hidden**, **Client Base**, **Router**, **Router Late**, **Tracker**, **Sensor**, **TAK**, **TAK Tracker**, or **Lost and Found**. The description of the selected role appears under the field. Choosing **Router** or **Router Late** opens a dialog where you confirm you have read the device-role guidance before **Accept** is enabled | Klient                               |
-| Disable LED Heartbeat            | Controls the blinking status LED. Despite the label, the switch is on while the LED blinks                                                                                                                                                                                                                                                                                                                                       | On (LED blinks)   |
-| Topeltpuudutus nupuna            | Treat a double tap on a supported accelerometer as a button press                                                                                                                                                                                                                                                                                                                                                                                | Väljas                               |
-| Sõlme teabe edastamise intervall | How often the node re-announces itself. A dropdown of fixed intervals: **Unset**, then 3 to 72 hours                                                                                                                                                                                                                                                                                                             | 3 hours                              |
-| Kordusülekannete režiim          | Which packets the node relays: **All**, **All Skip Decoding**, **Local Only**, **Known Only**, **None**, or **Core Portnums Only**. The description of the selected mode appears under the field. **None** isn't allowed with the Router roles                                                                                                                                                   | Kõik                                 |
-| Ajavöönd                         | POSIX time-zone string for dates on the node's screen and in its log. **Use this device's time zone** fills it from the phone or computer running the app, and the **✕** clears it                                                                                                                                                                                                                                               | Empty                                |
-| Kolmekordne klõps Ad Hoc Ping    | Send a position on the primary channel when the user button is triple-clicked                                                                                                                                                                                                                                                                                                                                                                    | On                                   |
+| Seade | Kirjeldus | Vaikimisi |
+|---------|-------------|---------|
+| Nupu GPIO / Summeri GPIO | Täpsemad: millistele kontaktidele on kasutajanupp ja PWM-summer ühendatud | 0 (plaadi vaikeväärtus) |
+| Seadme roll | Sõlme käitumine: **Client**, **Client Mute**, **Client Hidden**, **Client Base**, **Router**, **Router Late**, **Tracker**, **Sensor**, **TAK**, **TAK Tracker** või **Lost and Found**. Valitud rolli kirjeldus ilmub välja alla. Kui valid **Router** või **Router Late**, avaneb dialoog, kus kinnitad, et oled lugenud seadmerolli juhised, enne kui **Nõustun** muutub aktiivseks | Client |
+| Keela LED-i südamelöök | Juhib vilkuvat olek-LED-i. Vaatamata sildile on lüliti sees, kui LED vilgub | Sees (LED vilgub) |
+| Topeltpuudutus nupuna | Käsitle kiirendusanduril topeltpuudutust nupuvajutusena | Väljas |
+| Sõlme info edastamise intervall | Kui tihti sõlm end uuesti teatab. Rippmenüü fikseeritud intervallidega: **Määramata**, seejärel 3 kuni 72 tundi | 3 tundi |
+| Edastusrežiim | Millised paketid sõlm edastab: **Kõik**, **Kõik ilma dekodeerimiseta**, **Ainult kohalik**, **Ainult tuntud**, **Mitte ükski** või **Ainult põhilised portnumbrid**. Valitud režiimi kirjeldus ilmub välja alla. **Mitte ükski** ei ole lubatud rollidega Router | Kõik |
+| Ajavöönd | POSIX-i ajavööndi string kuupäevadeks sõlme ekraanil ja logis. **Kasuta selle seadme ajavööndit** täidab selle rakendust käivitava telefoni või arvuti järgi ja **✕** tühjendab selle | Tühi |
+| Kolmikklõps kiirpinguks | Saada asukoht peamisel kanalil, kui kasutajanuppu vajutatakse kolm korda järjest | Sees |
 
-## LoRa sätted
+## LoRa seadistus
 
-On **Settings → LoRa**. These settings decide where and how the node transmits. Region, preset and the manual modem settings are on the **Options** card. The rest are on **Advanced**.
+Jaotises **Seaded → LoRa**. Need seaded määravad, kus ja kuidas sõlm edastab. Piirkond, eelseade ja käsitsi modemi seaded on kaardil **Valikud**. Ülejäänud on kaardil **Täpsemad**.
 
-> ⚠️ **Important:** Operating without the correct region may violate local radio regulations. Lisateabe saamiseks vaadake [regiooni seadistamise juhendit](https://meshtastic.org/docs/getting-started/initial-config) aadressil meshtastic.org.
+> ⚠️ **Oluline:** Töötamine ilma õige piirkonnata võib rikkuda kohalikke raadiosagedusnõudeid. Üksikasjad leiad meshtastic.org-i [piirkonna seadistamise juhendist](https://meshtastic.org/docs/getting-started/initial-config).
 
-| Sätted                             | Kirjeldus                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    | Vaikimisi                                                                                                                                          |
-| ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Bandwidth (kHz) | Manual mode only: the channel bandwidth in kHz, typed in directly. On the 2.4 GHz region the app offers a list of the bandwidths your node supports instead, headed by **Default (812.5 kHz)**. A stored value that isn't on that list shows as _Unsupported_ and blocks saving until you pick a supported one                                                                                                                                                                                            | From preset                                                                                                                                        |
-| Kodeerimiskiirus                   | Manual mode only: 5 to 8, the denominator of 4/n. More redundancy costs airtime                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              | From preset                                                                                                                                        |
-| Coding Rate Override               | Preset mode only, firmware 2.7.18 or newer: raises the preset's coding rate for more error correction while keeping its bandwidth and spread factor. Only rates above the preset's own are offered, and a preset already at 4/8 has none. Nodes on the same preset still hear each other, but every packet takes longer on air and uses more of the duty cycle. Switching to a preset that already meets the override resets it to the preset default                                                        | Preset default                                                                                                                                     |
-| Tühista sagedus                    | Overrides the computed operating frequency outright, in MHz. It doesn't offset the calculated value. While it is 0 the field shows the computed frequency with **Auto** beside it                                                                                                                                                                                                                                                                                                                                                                                            | 0 (use calculated)                                                                                                              |
-| Sageduspesa                        | Which slot within the region's band to use. At 0 the region picks the slot, usually from the primary channel name, and the field shows that slot with **Auto** beside it                                                                                                                                                                                                                                                                                                                                                                                                                     | 0 (automatic)                                                                                                                   |
-| Hüpete arv                         | How many times a message may be repeated before it stops being forwarded, 0 to 7                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             | 3                                                                                                                                                  |
-| Keela MQTT                         | Drop packets that arrived from MQTT rather than over the air. The firmware turns this on for you whenever you set a region that has a duty-cycle limit — the EU bands, Thailand, and Ukraine 433                                                                                                                                                                                                                                                                                                                                                                                             | Off, until you set a duty-cycle-limited region                                                                                                     |
-| MQTT kasutuses                     | Allow your packets to be forwarded to MQTT by gateways                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       | Väljas                                                                                                                                             |
-| Töötsükli tühistamine              | Ignores the region's duty-cycle limit. Illegal in most regions; turn it on only where your license permits                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   | Väljas                                                                                                                                             |
-| PA ventilaator keelatud            | Turn off the power-amplifier fan. Shown only on hardware that has one                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        | Väljas                                                                                                                                             |
-| Eelseadistused                     | Speed and range tradeoff, listed by full name such as **Long Range - Fast**. See [Modem presets](#modem-presets)                                                                                                                                                                                                                                                                                                                                                                                                                                                                             | Long Fast. When a node on firmware 2.8 or newer is first set to the United States region, the app picks Long Turbo |
-| Regioon                            | Regulatory region for frequency bands. You must set this before transmitting. On firmware 2.8 or newer, the first region set also creates the node's identity key and gives it a new node number                                                                                                                                                                                                                                                                                                                                                             | Määramata (tuleb seadistada)                                                                                                    |
-| RX võimendatud võimendus           | Extra receive gain on SX126x radios; costs a little current                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  | On                                                                                                                                                 |
-| Levitustegur                       | Manual mode only: 5 to 12. Higher spreads further but slower. On SX127x (RF95) radios the firmware doesn't accept 5 or 6 and uses 11 instead                                                                                                                                                                                                                                                                                                                                                                                              | From preset                                                                                                                                        |
-| Edastus lubatud                    | Turning this off makes the node receive-only                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 | On                                                                                                                                                 |
-| Saatevõimsus                       | In dBm. 0 uses the highest power legal for the region, which suits most nodes                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                | 0 (regiooni maks)                                                                                                               |
-| Transparent Mode                   | Makes the node a raw LoRa modem for another program such as meshtasticd. The app asks you to confirm before turning it on, because messaging, positions, node updates and remote admin stop working from the app while it is on. You can change it only on the node you are connected to; a remote node that has it on shows it read-only, because remote admin does not reach a node in transparent mode. Firmware that does not support it ignores the setting, and the save says so. See [Transparent mode](connections#transparent-mode) | Väljas                                                                                                                                             |
-| Kasuta eelseadistust               | Turn it off to set **Spread Factor**, **Coding Rate** and **Bandwidth** by hand instead of taking them from the modem preset                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 | On                                                                                                                                                 |
+| Seade | Kirjeldus | Vaikimisi |
+|---------|-------------|---------|
+| Ribalaius (kHz) | Ainult käsitsi režiim: kanali ribalaius kHz-des, sisestatakse otse. 2,4 GHz piirkonnas pakub rakendus selle asemel loendit ribalaiustest, mida sinu sõlm toetab, ülal **Vaikimisi (812,5 kHz)**. Salvestatud väärtus, mis sellel loendil pole, kuvatakse kui *Toetamata* ja blokeerib salvestamise, kuni valid toetatud väärtuse | Eelseadest |
+| Kodeerimismäär | Ainult käsitsi režiim: 5 kuni 8, murdu 4/n nimetaja. Rohkem liiasust maksab õhuaega | Eelseadest |
+| Kodeerimismäära alistamine | Ainult eelseadete režiim, püsivara 2.7.18 või uuem: tõstab eelseadete kodeerimismäära veakindluse suurendamiseks, hoides ribalaiust ja hajutustegurit. Pakutakse ainult määrasid, mis on eelseadest kõrgemad; eelseadet, mis on juba 4/8, pole üldse. Sama eelseadet kasutavad sõlmed kuulevad ikka üksteist, kuid iga pakett kestab õhus kauem ja kasutab rohkem töötsüklit. Lülitumine eelseadele, mis juba vastab alistamisele, lähtestab selle eelseade vaikeväärtusele | Eelseade vaikimisi |
+| Sageduse alistamine | Alistab arvutatud töösageduse otse, MHz-des. Ei nihuta arvutatud väärtust. Kui see on 0, näitab väli arvutatud sagedust ja selle kõrval **Automaatne** | 0 (kasuta arvutatud) |
+| Sageduspesa | Milline pesa piirkonna ribast kasutada. Väärtusel 0 valib piirkond pesa, tavaliselt peamise kanali nime järgi, ja väli näitab seda pesa koos **Automaatne** märgiga | 0 (automaatne) |
+| Hüpete piirang | Mitu korda võib sõnumit korrata, enne kui seda enam ei edastata, 0 kuni 7 | 3 |
+| Ignoreeri MQTT-d | Hülga paketid, mis tulid MQTT kaudu, mitte õhu kaudu. Püsivara lülitab selle sinu eest sisse, kui seadistad piirkonna, millel on töötsükli piirang — EL-i sagedusalad, Tai ja Ukraina 433 | Väljas, kuni seadistad piirkonna töötsükli piiranguga |
+| MQTT-le lubatud | Luba lüüsidel edastada sinu paketid MQTT-le | Väljas |
+| Alista töötsükkel | Ignoreerib piirkonna töötsükli piirangu. Enamikus piirkondades on see keelatud; lülita sisse ainult seal, kus sinu luba seda lubab | Väljas |
+| PA ventilaator keelatud | Lülita võimendi ventilaator välja. Näidatakse ainult riistvaral, millel see on | Väljas |
+| Eelseaded | Kiiruse ja ulatuse kompromiss, loetletud täisnimega, näiteks **Long Range - Fast**. Vt [Modemi eelseaded](#modem-presets) | Long Fast. Kui püsivaral 2.8 või uuem sõlm seatakse esmakordselt piirkonnale Ameerika Ühendriigid, valib rakendus Long Turbo |
+| Piirkond | Sagedusalade regulatiivne piirkond. Peab seadistama enne edastamist. Püsivaral 2.8 või uuemal loob esimene seatud piirkond ka sõlme identiteedivõtme ja annab sellele uue sõlme numbri | Määramata (tuleb seadistada) |
+| RX võimendus | Lisavõimendus vastuvõtul SX126x raadiotel; maksab natuke voolu | Sees |
+| Hajutustegur | Ainult käsitsi režiim: 5 kuni 12. Suurem hajutab kaugemale, kuid aeglasemalt. SX127x (RF95) raadiotel püsivara ei aktsepteeri 5 ega 6 ja kasutab selle asemel 11 | Eelseadest |
+| Edastus lubatud | Selle väljalülitamine muudab sõlme ainult vastuvõtvaks | Sees |
+| Edastusvõimsus | dBm-ides. 0 kasutab piirkonnale lubatud suurimat võimsust, mis sobib enamikule sõlmedele | 0 (piirkonna maksimum) |
+| Läbipaistev režiim | Muudab sõlme teise programmi, näiteks meshtasticd, jaoks lihtsaks LoRa-modemiks. Rakendus palub enne sisselülitamist kinnitust, sest sõnumid, asukohad, sõlmede uuendused ja kaugadministreerimine rakendusest sel ajal ei tööta. Seda saab muuta ainult sõlmel, millega oled ühendatud; kaugsõlm, millel see on sees, näitab seda ainult lugemiseks, sest kaugadministreerimine ei jõua läbipaistvas režiimis olevale sõlmele. Püsivara, mis seda ei toeta, ignoreerib seadet ja salvestamine teatab sellest. Vt [Läbipaistev režiim](connections#transparent-mode) | Väljas |
+| Kasuta eelseadet | Lülita välja, et seada **Hajutustegur**, **Kodeerimismäär** ja **Ribalaius** käsitsi, mitte võtta neid modemi eelseadest | Sees |
 
-The preset list is also filtered to what your region legally permits, so a preset allowed in one
-region doesn't appear in another. Changing region can therefore leave your current preset
-illegal — the app repairs it for you, switching to the region's own default rather than leaving an
-unusable setting in place. The region list itself is filtered by what your firmware supports, so
-the regions added in 2.8 appear only on 2.8 or later, alongside whichever region the node already has set.
+Eelseadete loend on filtreeritud ka vastavalt sellele, mida sinu piirkond seaduslikult lubab, nii et ühes piirkonnas lubatud eelseade ei ilmu teises. Piirkonna muutmine võib seetõttu muuta sinu praeguse eelseade lubamatuks — rakendus parandab selle sinu eest, lülitades piirkonna enda vaikeväärtusele, ega jäta kasutamatut seadet alles. Piirkondade loend ise on filtreeritud sellega, mida sinu püsivara toetab, seega piirkonnad, mis on lisatud versioonis 2.8, ilmuvad ainult versioonil 2.8 või uuemal koos piirkonnaga, mis sõlmel juba on.
 
-Some regions are amateur radio allocations whose presets only licensed operators may use. On firmware 2.8 or newer the app knows which regions those are and grays the whole **Presets** list out until **Licensed amateur radio (Ham)** is turned on for the node you are configuring; the text under the field says so while it is grayed out.
+Mõned piirkonnad on raadioamatööride eraldised, kus eelseadeid tohivad kasutada ainult litsentsitud operaatorid. Püsivaral 2.8 või uuemal teab rakendus, millised piirkonnad need on, ja muudab kogu loendi **Eelseaded** halliks, kuni **Litsentsitud raadioamatöör (Ham)** on seadistatava sõlme jaoks sisse lülitatud; väli all ütleb seda, kui loend on hallis.
 
-### Modem presets
+### Modemi eelseaded
 
-The Lite, Narrow, Medium Turbo, and Tiny presets need firmware 2.8 or newer — the app hides them on older nodes.
+Eelseaded Lite, Narrow, Medium Turbo ja Tiny vajavad püsivara 2.8 või uuemat — rakendus peidab need vanemal sõlmel.
 
-This table uses the short names. The **Presets** dropdown spells each one out, such as **Long Range - Fast**, **Short Range - Turbo** and **Lite - Slow**.
+Selles tabelis on lühinimed. Rippmenüü **Eelseaded** kirjutab igaühe välja, näiteks **Long Range - Fast**, **Short Range - Turbo** ja **Lite - Slow**.
 
-The **SNR Limit** values are negative on purpose. LoRa can decode signals _below_ the noise floor, so a more-negative limit means the preset tolerates a weaker, noisier signal (more range). See [How the Signal Meter Works](signal-meter) for the full explanation.
+Väärtused **SNR-i piir** on tahtlikult negatiivsed. LoRa suudab dekodeerida signaale *alla* müratasemi, seega rangem (negatiivsem) piir tähendab, et eelseade talub nõrgemat ja mürarikkamat signaali (suurem ulatus). Täielik selgitus on lehel [Kuidas signaalimõõtja töötab](signal-meter).
 
-| Preset         | Range                   | Kiirus                    | SNR limiit | Parim                                                                                                                                                                                                         |
-| -------------- | ----------------------- | ------------------------- | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Short Turbo    | ~1 km   | 21,9 kbps                 | −7,5 dB    | Dense urban with line-of-sight; data-heavy applications                                                                                                                                                       |
-| Short Fast     | ~3 km   | 10,9 kbps                 | −7,5 dB    | Linnaosad; hooned mõne kvartali raadiuses                                                                                                                                                                     |
-| Short Slow     | ~5 km   | 6.25 kbps | −10 dB     | Äärelinna lühimaa; mõõdukas hoonestustihedus                                                                                                                                                                  |
-| Medium Fast    | ~5 km   | 3.52 kbps | −12,5 dB   | Suburban areas; moderate building density                                                                                                                                                                     |
-| Medium Slow    | ~8 km   | 1.95 kbps | −15 dB     | Suburban/rural; moderate range with slower speed                                                                                                                                                              |
-| Long Turbo     | ~10 km  | 1.34 kbps | −17,5 dB   | Sarnane ulatus kui Pikk Kauge, aga 500 kHz ribalaiusega; kiirem läbilaskevõime                                                                                                                                |
-| Long Fast      | ~10 km  | 1,1 kbps                  | −17,5 dB   | **General use (default)** — balanced range and speed                                                                                                                                       |
-| Long Moderate  | ~20 km  | 0,34 kbps                 | −17,5 dB   | Maapiirkond, mõningase maastikuga; aeg-ajalt kasutatav                                                                                                                                                        |
-| Lite Fast      | ~5 km   | 1.76 kbps | −12,5 dB   | EL 866 MHz SRD sagedusala (125 kHz ribalaius); võrreldav Medium Fast                                                                                                                       |
-| Lite Slow      | ~10 km  | 0.98 kbps | −15 dB     | EL 866 MHz SRD sagedusala (125 kHz ribalaius); võrreldav Long Fast                                                                                                                         |
-| Narrow Fast    | ~5 km   | 2.28 kbps | −7,5 dB    | EL 868 MHz sagedusala (62,5 kHz sagedusriba); väldib häireid teiste seadmetega                                                                                                             |
-| Narrow Slow    | ~10 km  | 1.30 kbps | −10 dB     | EL 868 MHz sagedusala (62,5 kHz ribalaius); võrreldav Long Fast                                                                                                                            |
-| Medium Turbo   | ~5 km   | 7.0 kbps  | −12,5 dB   | Like Medium Fast but with 500 kHz bandwidth; not legal in every region. Needs firmware 2.8 or newer                                                                           |
-| Tiny Fast      | ~10 km  | 0.68 kbps | −7,5 dB    | Amateur bands that cap occupied bandwidth; these presets use 15.6 kHz. Needs firmware 2.8 or newer, an SX126x or SX127x radio, and a TCXO of ±5 ppm or better |
-| Tiny Slow      | ~20 km  | 0.33 kbps | −10 dB     | Same band restrictions as Tiny Fast, longer range. Same firmware, node, and TCXO requirements                                                                                                 |
-| Long Slow      | ~30 km  | 0,18 kbps                 | −20 dB     | Deprecated. Still selectable, but may be removed in a future firmware release                                                                                                                 |
-| Very Long Slow | ~40+ km | 0,09 kbps                 | −20 dB     | Deprecated. Firmware 2.6.5 and newer no longer support it                                                                                                     |
+| Eelseade | Ulatus | Kiirus | SNR-i piir | Sobib kõige paremini |
+|--------|-------|-------|-----------|----------|
+| Short Turbo | ~1 km | 21,9 kbps | −7,5 dB | Tihe linn nähtava otseühendusega; andmemahukad rakendused |
+| Short Fast | ~3 km | 10,9 kbps | −7,5 dB | Linnaosad; hooned mõne ploki ulatuses |
+| Short Slow | ~5 km | 6,25 kbps | −10 dB | Eeslinna lühiulatus; mõõdukas hoonete tihedus |
+| Medium Fast | ~5 km | 3,52 kbps | −12,5 dB | Eeslinnad; mõõdukas hoonete tihedus |
+| Medium Slow | ~8 km | 1,95 kbps | −15 dB | Eeslinn/maa; mõõdukas ulatus aeglasema kiirusega |
+| Long Turbo | ~10 km | 1,34 kbps | −17,5 dB | Sama ulatus kui Long Fast, kuid 500 kHz ribalaiusega; kiirem läbilaskevõime |
+| Long Fast | ~10 km | 1,1 kbps | −17,5 dB | **Üldine kasutus (vaikimisi)** — tasakaalustatud ulatus ja kiirus |
+| Long Moderate | ~20 km | 0,34 kbps | −17,5 dB | Maaelu mõne maastikuga; aeg-ajalt kasutamine |
+| Lite Fast | ~5 km | 1,76 kbps | −12,5 dB | EL-i 866 MHz SRD-riba (125 kHz BW); võrreldav Medium Fastiga |
+| Lite Slow | ~10 km | 0,98 kbps | −15 dB | EL-i 866 MHz SRD-riba (125 kHz BW); võrreldav Long Fastiga |
+| Narrow Fast | ~5 km | 2,28 kbps | −7,5 dB | EL-i 868 MHz riba (62,5 kHz BW); väldib häireid teiste seadmetega |
+| Narrow Slow | ~10 km | 1,30 kbps | −10 dB | EL-i 868 MHz riba (62,5 kHz BW); võrreldav Long Fastiga |
+| Medium Turbo | ~5 km | 7,0 kbps | −12,5 dB | Nagu Medium Fast, kuid 500 kHz ribalaiusega; kõigis piirkondades ei ole lubatud. Vajab püsivara 2.8 või uuemat |
+| Tiny Fast | ~10 km | 0,68 kbps | −7,5 dB | Amatöörribad, mis piiravad hõivatud ribalaiust; need eelseaded kasutavad 15,6 kHz. Vajab püsivara 2.8 või uuemat, SX126x või SX127x raadiot ja TCXO-d ±5 ppm või parem |
+| Tiny Slow | ~20 km | 0,33 kbps | −10 dB | Samad ribapiirangud nagu Tiny Fastil, pikem ulatus. Sama püsivara, sõlme ja TCXO nõuded |
+| Long Slow | ~30 km | 0,18 kbps | −20 dB | Aegunud. Veel valitav, kuid võidakse tulevases püsivaraväljaandes eemaldada |
+| Very Long Slow | ~40+ km | 0,09 kbps | −20 dB | Aegunud. Püsivara 2.6.5 ja uuemad seda enam ei toeta |
 
-#### Choosing a modem preset
+#### Modemi eelseade valimine
 
-The modem preset controls the fundamental tradeoff between **range** and **data rate**:
+Modemi eelseade juhib põhilist kompromissi **ulatuse** ja **andmekiiruse** vahel:
 
-- **Slower presets** use more spreading, making signals decodable at weaker signal levels (lower SNR limit). See tähendab pikemat ulatust, aga vähem baite sekundis.
-- **Faster presets** pack more data per transmission but require a stronger signal to decode.
+- **Aeglasemad eelseaded** kasutavad rohkem hajutust, mistõttu signaale saab dekodeerida nõrgemal signaali tasemel (madalam SNR-i piir). See tähendab pikemat ulatust, kuid vähem baite sekundis.
+- **Kiiremad eelseaded** pakuvad rohkem andmeid igas edastuses, kuid vajavad dekodeerimiseks tugevamat signaali.
 
-**Practical guidance:**
+**Praktilised soovitused:**
 
-- **Linnavõrk (palju sõlmi, lühikesed vahemaad):** Kasutage valikut **Long Fast** (vaikimisi) või **Short Fast**. Suurem kiirus tähendab väiksemat eetriaega, kui kanalit jagavad paljud sõlmed.
-- **Rural/sparse mesh (few nodes, long distances):** Use **Long Moderate**. Range matters more than speed when nodes are far apart.
-- **Vastavus EL 866/868 MHz regulatsioonidele:** Kasuta **Lite Fast**, **Lite Slow**, **Narrow Fast** või **Narrow Slow** – need on optimeeritud kitsama ribalaiusega EL SRD/868 MHz sagedusaladele.
-- **Fikseeritud taristuühendused:** Kasutage **Short Turbo** või **Long Turbo** spetsiaalsete punkt-punkti ühenduste jaoks, millel on head antennid ja otsenähtavus.
-- **Mixed environments:** Stick with **Long Fast** — it's the community default and ensures compatibility with others in your area.
+- **Linna kärgvõrk (palju sõlmi, lühikesed vahemaad):** Kasuta **Long Fast** (vaikimisi) või **Short Fast**. Suurem kiirus tähendab vähem õhuaja ummikut, kui paljud sõlmed jagavad kanalit.
+- **Maaelu/hõre kärgvõrk (vähe sõlmi, pikad vahemaad):** Kasuta **Long Moderate**. Kui sõlmed on kaugel, on ulatus olulisem kui kiirus.
+- **EL-i 866/868 MHz regulatiivne vastavus:** Kasuta **Lite Fast**, **Lite Slow**, **Narrow Fast** või **Narrow Slow** — need on optimeeritud EL-i SRD/868 MHz sagedusaladele kitsamate ribalaiustega.
+- **Püsivad infrastruktuurilingid:** Kasuta **Short Turbo** või **Long Turbo** kindlate punkt-punkti lingide jaoks hea antenni ja nähtava otseühendusega.
+- **Segakeskkonnad:** Jää **Long Fast** juurde — see on kogukonna vaikeväärtus ja tagab ühilduvuse teistega sinu piirkonnas.
 
-All nodes on the same channel must use the same modem preset. Nodes with mismatched presets can't communicate even if they share the same frequency and encryption key.
+Kõik sama kanali sõlmed peavad kasutama sama modemi eelseadet. Erinevate eelseadetega sõlmed ei saa omavahel suhelda isegi siis, kui neil on sama sagedus ja krüpteerimisvõti.
 
-The range estimates in the [Modem Presets](#modem-presets) table assume flat terrain and modest antennas. Kõrguse eelis (mäetipp, katus) suurendab märgatavalt efektiivset ulatust. A well-placed Router with Long Fast can often outperform a ground-level node with Long Slow.
+Vahemiku hinnangud tabelis [Modemi eelseaded](#modem-presets) eeldavad tasast maastikku ja tagasihoidlikke antenne. Kõrgusest saadav eelis (mäetipp, katus) suurendab tõhusat ulatust oluliselt. Hästi paigutatud Router eelseadega Long Fast võib sageli ületada maapinnal oleva sõlme eelseadega Long Slow.
 
-## Ekraani sätted
+## Ekraani seadistus
 
-On **Settings → Device configuration → Display**. These control the **node's own screen**, not the app's.
+Jaotises **Seaded → Seadme seadistus → Ekraan**. Need juhivad **sõlme enda ekraani**, mitte rakenduse ekraani.
 
-| Sätted                            | Kirjeldus                                                                                                                                                                                                                                                                                  | Vaikimisi                                                 |
-| --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------- |
-| Kasuta 12 tunni formaati          | Show the node's clock as 12-hour rather than 24-hour                                                                                                                                                                                                                                       | Väljas                                                    |
-| Suund alati põhi                  | Shown only for a node on firmware older than 2.7.1, or while the setting is still on. Firmware 2.7.1 and newer ignore it: the compass style is chosen on the node, in its **Compass** menu | Väljas                                                    |
-| Paks pealkiri                     | Draw the screen's heading text in bold                                                                                                                                                                                                                                                     | Väljas                                                    |
-| Karusselli intervall              | How often the node moves to its next screen on its own: **Unset** (never), or 15 seconds to 15 minutes                                                                                                                                                  | Määramatta                                                |
-| Kompassi suund                    | Rotation offset for the compass rose: **0°**, **90°**, **180°** or **270°**, each with an **Inverted** variant                                                                                                                                                             | 0°                                                        |
-| Ekraani režiim                    | Screen layout: **Default 128x64 screen layout**, **Optimized for 2 color displays**, **Inverted top bar for 2 color displays**, or **TFT Full Color Displays**                                                                                                             | Default, or color on nodes with a color screen            |
-| Ekraani ühikud                    | **Metric** or **Imperial** on the node's screen                                                                                                                                                                                                                                            | Meetriline                                                |
-| Keera ekraani                     | Flip the display for an inverted mounting                                                                                                                                                                                                                                                  | Väljas                                                    |
-| Long Node Names                   | Show full node names on the node's screen instead of short names. Shown for firmware 2.7.13 and later                                                                                                                                      | Väljas                                                    |
-| Sõnumimullid                      | Draw messages on the node's screen as bubbles. Shown for firmware 2.7.19 and later                                                                                                                                                         | On for a color screen 200 pixels or larger, otherwise Off |
-| OLED tüüp                         | Overrides automatic OLED detection: **Detect Automatically**, **SSD1306**, **SH1106**, **SH1107**, **SH1107 128x128**, or **SH1107 Rotated**                                                                                                                               | Detect Automatically                                      |
-| Ekraan sisse lülitatud            | How long the display stays lit after a button press or a received message: 15 seconds to 1 hour, or **Always On**                                                                                                                                                          | 10 minutes                                                |
-| Ärata puudutusega või liigutusega | Light the screen when the node is tapped or moved. Needs an accelerometer                                                                                                                                                                                                  | Väljas                                                    |
+| Seade | Kirjeldus | Vaikimisi |
+|---------|-------------|---------|
+| 12-tunnine kell | Näita sõlme kella 12-tunnisena, mitte 24-tunnisena | Väljas |
+| Alati põhja poole | Näidatakse ainult vanemal kui 2.7.1 püsivaraga sõlmel või kui seade on veel sees. Püsivara 2.7.1 ja uuemad seda ignoreerivad: kompassi stiil valitakse sõlmel, selle menüüs **Kompass** | Väljas |
+| Paks pealkiri | Joonista ekraani pealkiri paksus kirjas | Väljas |
+| Karusselli intervall | Kui tihti sõlm liigub iseseisvalt järgmisele ekraanile: **Määramata** (mitte kunagi) või 15 sekundit kuni 15 minutit | Määramata |
+| Kompassi suund | Pöördenihe kompassiroosile: **0°**, **90°**, **180°** või **270°**, igaühega variant **Ümber pööratud** | 0° |
+| Ekraanirežiim | Ekraani paigutus: **Vaikepaigutus 128x64 ekraanile**, **Optimeeritud 2-värvilistele ekraanidele**, **Ümberpööratud ülariba 2-värvilistele ekraanidele** või **TFT täisvärvilised ekraanid** | Vaikimisi, või värviline sõlmedel, millel on värviekraan |
+| Ekraani ühikud | **Meetriline** või **Inglise** ühikud sõlme ekraanil | Meetriline |
+| Pööra ekraani | Pööra ekraan ümber pööratud paigalduse jaoks | Väljas |
+| Pikad sõlmenimed | Näita sõlme ekraanil täisnimesid lühinimede asemel. Näidatakse alates püsivarast 2.7.13 | Väljas |
+| Sõnumimullid | Joonista sõnumid sõlme ekraanile mullidena. Näidatakse alates püsivarast 2.7.19 | Sees värviekraanil, mis on 200 pikslit või suurem, muidu Väljas |
+| OLED-i tüüp | Alistab automaatse OLED-i tuvastuse: **Tuvasta automaatselt**, **SSD1306**, **SH1106**, **SH1107**, **SH1107 128x128** või **SH1107 pööratud** | Tuvasta automaatselt |
+| Ekraan sees | Kui kaua ekraan põleb pärast nupuvajutust või vastuvõetud sõnumit: 15 sekundit kuni 1 tund või **Alati sees** | 10 minutit |
+| Äratus puudutusel või liigutusel | Süüta ekraan, kui sõlme puudutatakse või liigutatakse. Vajab kiirendusandurit | Väljas |
 
-## Asukoha sätted
+## Asukoha seadistus
 
-On **Settings → Device configuration → Position**. These settings decide where the node's position comes from and how often it is shared.
+Jaotises **Seaded → Seadme seadistus → Asukoht**. Need seaded määravad, kust sõlme asukoht tuleb ja kui tihti seda jagatakse.
 
-| Sätted                                                 | Kirjeldus                                                                                                                                                                                                        | Vaikimisi                                                                                                               |
-| ------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
-| Levitamise inteintervall                               | The longest the node goes without broadcasting its position: **Unset**, or 1 minute to 72 hours                                                                                                  | 1 tund                                                                                                                  |
-| Määratud asukoht                                       | Broadcast a manually entered **Latitude**, **Longitude** and **Altitude** instead of a live GPS fix. **Set from this device's location** fills them in from the phone or browser running the app | Väljas                                                                                                                  |
-| GPS Enable GPIO / GPS Receive GPIO / GPS Transmit GPIO | Advanced: the pins an add-on GPS module is wired to. Hidden on boards whose maker wired the GPS, unless a pin already holds a value                                              | 0                                                                                                                       |
-| GPS-režiim (riistvara)              | **Enabled**, **Disabled**, or **Not Present**. Hidden while **Fixed Position** is on                                                                                                             | Depends on the hardware                                                                                                 |
-| Nutikas kaugus                                         | In meters. With **Smart Position** on, how far you must move before a broadcast is considered                                                                                                    | 100 m                                                                                                                   |
-| Nutikas intervall                                      | With **Smart Position** on, the shortest gap between broadcasts once the distance is met                                                                                                                         | 5 minutes                                                                                                               |
-| Asukoha lipp                                           | A group of checkboxes choosing which fields ride along with a position, such as altitude, its reference and precision, satellites in view, and timestamp                                                         | **Altitude**, **Altitude is Mean Sea Level**, **Vehicle speed**, **Vehicle heading**, **DOP**, **Number of satellites** |
-| Nutikas asukoht                                        | Broadcast based on movement rather than purely on the clock                                                                                                                                                      | On                                                                                                                      |
-| GPS-i küsimise intervall                               | How often the node asks its GPS for a fix. Hidden while **Fixed Position** is on                                                                                                                 | 2 minutes                                                                                                               |
+| Seade | Kirjeldus | Vaikimisi |
+|---------|-------------|---------|
+| Edastuse intervall | Pikim aeg, mille sõlm läbib ilma oma asukohta edastamata: **Määramata** või 1 minut kuni 72 tundi | 1 tund |
+| Fikseeritud asukoht | Edasta käsitsi sisestatud **Laiuskraad**, **Pikkuskraad** ja **Kõrgus** elava GPS-i asukoha asemel. **Määra selle seadme asukoha järgi** täidab need rakendust käivitavast telefonist või brauserist | Väljas |
+| GPS-i lubamise GPIO / GPS-i vastuvõtu GPIO / GPS-i edastuse GPIO | Täpsemad: kontaktid, millele lisa-GPS-moodul on ühendatud. Peidetud plaatidel, mille tootja on GPS ise ühendanud, välja arvatud juhul, kui kontaktil on juba väärtus | 0 |
+| GPS-i režiim | **Lubatud**, **Keelatud** või **Puudub**. Peidetud, kui **Fikseeritud asukoht** on sees | Sõltub riistvarast |
+| Minimaalne vahemaa | Meetrites. Kui **Nutikas asukoht** on sees, siis kui palju pead liikuma, enne kui edastust arvestatakse | 100 m |
+| Minimaalne intervall | Kui **Nutikas asukoht** on sees, siis lühim vahe edastuste vahel, kui vahemaa on täidetud | 5 minutit |
+| Asukoha lipud | Rühm märkeruute, mis valivad, millised väljad asukohaga kaasa lähevad, näiteks kõrgus, selle viide ja täpsus, nähtavad satelliidid ja ajatempel | **Kõrgus**, **Kõrgus on merepinnast**, **Sõiduki kiirus**, **Sõiduki suund**, **DOP**, **Satelliitide arv** |
+| Nutikas asukoht | Edasta liikumise, mitte ainult kella põhjal | Sees |
+| Värskenduse intervall | Kui tihti sõlm küsib oma GPS-ilt asukohta. Peidetud, kui **Fikseeritud asukoht** on sees | 2 minutit |
 
-## Toite sätted
+## Toite seadistus
 
-On **Settings → Device configuration → Power**. These settings trade battery life against availability.
+Jaotises **Seaded → Seadme seadistus → Toide**. Need seaded vahetavad aku kestvust kättesaadavuse vastu.
 
-| Sätted                                           | Kirjeldus                                                                                                                                                                                  | Vaikimisi  |
-| ------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------- |
-| ADC kordaja tühistamine                          | Turn on a manual correction for battery-voltage readings                                                                                                                                   | Väljas     |
-| Asenda ADC kordistaja suhe                       | The correction factor itself, shown only while the override is on                                                                                                                          | —          |
-| Battery INA_2XX I2C Address | Address of an external INA-series power sensor, if fitted                                                                                                                                  | 0          |
-| Minimum Wake Time                                | The shortest time the node stays awake once woken                                                                                                                                          | 10 seconds |
-| Luba energiasäästurežiim                         | Sleep as much as possible. On the Tracker and Sensor roles this includes the LoRa radio. Not for a node you use with the app, or one without a user button | Väljas     |
-| Väljalülitamine voolukatkestuse korral           | How long after external power is removed before the node powers off. **Unset** disables it, and values under 30 seconds are raised to 30                                   | Määramatta |
-| Super Deep Sleep Duration                        | How long the deepest sleep state lasts                                                                                                                                                     | —          |
-| Oota Bluetoothi ​​kestust                        | How long to wait for a phone to connect before sleeping                                                                                                                                    | 1 minut    |
+| Seade | Kirjeldus | Vaikimisi |
+|---------|-------------|---------|
+| ADC kordaja alistamine | Lülita sisse käsitsi parandus akupinge näitudele | Väljas |
+| ADC alistamine | Parandustegur ise, näidatakse ainult siis, kui alistamine on sees | — |
+| Aku INA_2XX I2C aadress | Välise INA-sarja toitesensori aadress, kui see on paigaldatud | 0 |
+| Minimaalne ärkvelolek | Lühim aeg, mille sõlm pärast äratamist ärkvel püsib | 10 sekundit |
+| Energiasäästurežiim | Maga nii palju, kui võimalik. Rollidel Tracker ja Sensor hõlmab see ka LoRa-raadio. Ei sobi sõlmele, mida kasutad rakendusega, ega sõlmele ilma kasutajanuputa | Väljas |
+| Välja lülitamine toite kadumisel | Kui kaua pärast välise toite eemaldamist sõlm välja lülitub. **Määramata** keelab selle, ja alla 30 sekundi väärtused tõstetakse 30-ni | Määramata |
+| Super sügava une kestus | Kui kaua kõige sügavam unerežiim kestab | — |
+| Oota Bluetooth-i kestust | Kui kaua oodata, et telefon ühendaks, enne magama minekut | 1 minut |
 
-## Võrgu sätted
+## Võrgu seadistus
 
-On **Settings → Device configuration → Network**, on nodes with Wi-Fi or Ethernet. When the node is
-on a network, a **Current connections:** card at the top shows its **Wi-Fi IP:** or **Ethernet IP:**.
+Jaotises **Seaded → Seadme seadistus → Võrk**, sõlmedel, millel on WiFi või Ethernet. Kui sõlm on võrgus, näitab ülaosas kaart **Praegused ühendused:** sinu **WiFi IP:** või **Ethernet IP:**.
 
-> ⚠️ **Warning:** Turning on **WiFi Enabled** or **Ethernet Enabled** ends the Bluetooth connection between your phone and the node. Reconnect over the network afterwards from the [Connections](connections) screen, or turn Wi-Fi off again from the node's own screen or over USB. Saving this screen also always reboots the node.
+> ⚠️ **Hoiatus:** Kui lülitad sisse **WiFi lubatud** või **Ethernet lubatud**, katkeb Bluetooth-ühendus telefoni ja sõlme vahel. Ühenda seejärel uuesti üle võrgu lehelt [Ühendused](connections) või lülita WiFi uuesti välja sõlme enda ekraanilt või USB kaudu. Selle ekraani salvestamine taaskäivitab alati ka sõlme.
 
-| Sätted                      | Kirjeldus                                                                                                                                                                                                                                                                                                                                                      | Vaikimisi                 |
-| --------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------- |
-| IPv4 režiim                 | **DHCP**, or **Static** with the four address fields that follow                                                                                                                                                                                                                                                                                               | DHCP                      |
-| Ethernet lubatud            | Use a wired connection. Shown only on hardware that has Ethernet                                                                                                                                                                                                                                                                               | Väljas                    |
-| IP / Gateway / Subnet / DNS | The static address, shown only when **Address Mode** is **Static**                                                                                                                                                                                                                                                                                             | —                         |
-| NTP server                  | Time synchronization server                                                                                                                                                                                                                                                                                                                                    | `meshtastic.pool.ntp.org` |
-| Parool                      | Network password. Appears only once **WiFi Enabled** is on                                                                                                                                                                                                                                                                                     | —                         |
-| rsyslog server              | Kauglogimise server                                                                                                                                                                                                                                                                                                                                            | —                         |
-| SSID                        | Network name to connect to. Appears only once **WiFi Enabled** is on. **Scan Wi-Fi QR code** fills it and **Password** from a standard Wi-Fi QR code; on Android, holding the phone against a Wi-Fi NFC tag while this screen is open fills them the same way, and the app offers to open system settings if NFC is turned off | —                         |
-| UDP levitamine              | Share mesh traffic with other nodes over the local network                                                                                                                                                                                                                                                                                                     | Väljas                    |
-| Wi-Fi lubatud               | Connect the node to Wi-Fi                                                                                                                                                                                                                                                                                                                                      | Väljas                    |
+| Seade | Kirjeldus | Vaikimisi |
+|---------|-------------|---------|
+| Aadressirežiim | **DHCP** või **Staatiline** koos järgnevate nelja aadressiväljaga | DHCP |
+| Ethernet lubatud | Kasuta juhtmega ühendust. Näidatakse ainult riistvaral, millel on Ethernet | Väljas |
+| IP / Lüüs / Alamvõrk / DNS | Staatiline aadress, näidatakse ainult siis, kui **Aadressirežiim** on **Staatiline** | — |
+| NTP-server | Ajasünkroonimise server | `meshtastic.pool.ntp.org` |
+| Parool | Võrgu parool. Ilmub alles siis, kui **WiFi lubatud** on sees | — |
+| Rsyslog-server | Kaugjuurdepääsuga logimise server | — |
+| SSID | Võrgu nimi, millega ühendada. Ilmub alles siis, kui **WiFi lubatud** on sees. **Vali WiFi-võrk loendist** näitab telefoni või arvuti ümber olevaid 2,4 GHz võrke (praegune võrk on üleval, lukuikoon märgib parooliga võrke). Kui valid parooliga võrgu, küsib eraldi aken parooli, ja pärast **Ühenda** saab seade võrgu ja parooli kohe ning liitub (nagu **Saada**); paroolita võrk ühendatakse kohe. Rakendus ei loe telefoni salvestatud paroole kunagi. **Skaneeri WiFi QR-kood** täidab selle ja **Parooli** standardsest WiFi QR-koodist; Androidis täidab selle samamoodi, kui selle ekraani ollessa hoiad telefoni WiFi NFC-sildi vastu, ja rakendus pakub süsteemiseadete avamist, kui NFC on välja lülitatud | — |
+| UDP-edastus | Jaga kärgvõrgu liiklust teiste sõlmedega kohtvõrgu kaudu | Väljas |
+| WiFi lubatud | Ühenda sõlm WiFi-ga | Väljas |
 
-![Network Config with a static IPv4 address entered](../../assets/screenshots/settings_ipv4_field.png)
+![Võrgu seadistus staatilise IPv4 aadressiga](../../assets/screenshots/settings_ipv4_field.png)
 
-## Sinihamba sätted
+## Bluetooth-i seadistus
 
-On **Settings → Device configuration → Bluetooth**, on nodes with Bluetooth.
+Jaotises **Seaded → Seadme seadistus → Bluetooth**, sõlmedel, millel on Bluetooth.
 
-| Sätted             | Kirjeldus                                                                                                                                                                                                                                                                                                                   | Vaikimisi                                                                 |
-| ------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
-| Sinihammas lubatud | Turn the node's Bluetooth on or off                                                                                                                                                                                                                                                                                         | On, except on some nodes with a color screen                              |
-| Fixed Pin          | PIN code for pairing, used with **Fixed PIN**. Must be six digits from 100000 to 999999, so a leading zero is not allowed. The field turns red and **Save** stays disabled when you have edited the PIN to an invalid one, or when **Pairing Mode** is **Fixed PIN** and the PIN is invalid | 123456                                                                    |
-| Sidumine           | **Random PIN**, **Fixed PIN**, or **No PIN (Just Works)**                                                                                                                                                                                                                                                | **Random PIN** on nodes with a screen, **Fixed PIN** on nodes without one |
+| Seade | Kirjeldus | Vaikimisi |
+|---------|-------------|---------|
+| Bluetooth lubatud | Lülita sõlme Bluetooth sisse või välja | Sees, välja arvatud mõned värviekraaniga sõlmed |
+| Fikseeritud PIN | Sidumise PIN-kood, mida kasutatakse koos **Fikseeritud PIN**iga. Peab olema kuus numbrit vahemikus 100000 kuni 999999, seega alguses null ei ole lubatud. Väli muutub punaseks ja **Salvesta** jääb keelatuks, kui oled PIN-i muutnud kehtetuks või kui **Sidumisrežiim** on **Fikseeritud PIN** ja PIN on kehtetu | 123456 |
+| Sidumisrežiim | **Juhuslik PIN**, **Fikseeritud PIN** või **PIN-i pole (Just Works)** | **Juhuslik PIN** sõlmedel, millel on ekraan, **Fikseeritud PIN** sõlmedel ilma ekraanita |
 
-## Turva sätted
+## Turvaseade
 
-On **Settings → Security**. The screen is grouped into cards: **Packet authenticity**, **Direct Message Key** (your node's key pair), **Admin Keys**, **Logs**, and **Administration**.
+Jaotises **Seaded → Turvalisus**. Ekraan on jagatud kaartideks: **Paketi autentsus**, **Otsesõnumi võti** (sinu sõlme võtmepaar), **Administraatorivõtmed**, **Logid** ja **Administreerimine**.
 
-| Sätted                  | Kirjeldus                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  | Vaikimisi                    |
-| ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------- |
-| Administraatori võti    | Public keys permitted to administer this node remotely, up to three                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        | Puudub                       |
-| Taastevõtmed            | Save an encrypted backup of the node's keys on this phone. Only for your own node, and not in the desktop app                                                                                                                                                                                                                                                                                                                                                                                                                              | —                            |
-| Silumislogi API lubatud | Output live debug logging over serial, and view and export position-redacted node logs over Bluetooth                                                                                                                                                                                                                                                                                                                                                                                                                                                      | Väljas                       |
-| Kustuta taastevõtmed    | Remove the stored key backup from this phone                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               | —                            |
-| Hallatud režiim         | Locks the whole Configuration list, not only channels — every setting on the node becomes read-only and only an admin can change anything. Only selectable once an **Admin Key** holds a 32-byte key, and saving with no 32-byte admin key left turns it off. The app checks the length only, so confirm an admin device holds the matching private key before you turn this on. If every admin key is lost, the only recovery is to erase the node with the [Web Flasher](https://flasher.meshtastic.org) | Väljas                       |
-| Salajane võti           | Your node's private key (handle securely). Shown redacted when you are viewing another node over remote admin — the firmware doesn't send it                                                                                                                                                                                                                                                                                                                                                                            | Generated by the node        |
-| Kaitsetase              | How unsigned packets are treated: **Strict — Require authentication**, **Balanced — Prefer authenticated**, or **Compatible — Accept unsigned**. Needs firmware that supports packet signing; **Strict** asks for confirmation                                                                                                                                                                                                                                                                                             | Compatible                   |
-| Avalik võti             | Sinu sõlme avalik võti (kirjutuskaitstud)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               | Derived from the private key |
-| Loo uus privaatvõti     | Issues a new keypair for this node, behind a confirmation. Every peer that knew your old key must learn the new one                                                                                                                                                                                                                                                                                                                                                                                                                        | —                            |
-| Taasta võtmed           | Kirjuta varundatud võtmed tagasi sõlme (saadaval siis, kui varukoopia on olemas)                                                                                                                                                                                                                                                                                                                                                                                                                                                        | —                            |
-| Jadapordi konsool       | Serial console over the Stream API                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         | On                           |
+| Seade | Kirjeldus | Vaikimisi |
+|---------|-------------|---------|
+| Administraatorivõti | Avalikud võtmed, mil lubatakse seda sõlme kaugelt hallata, kuni kolm | Puudub |
+| Varukoopia võtmed | Salvesta krüpteeritud varukoopia sõlme võtmetest sellesse telefoni. Ainult sinu oma sõlmele ja mitte töölauarakenduses | — |
+| Silumislogid | Väljasta elav silumislogi jadaliidese kaudu ning vaata ja ekspordi Bluetooth-i kaudu asukohaga varjatud sõlmelogisid | Väljas |
+| Kustuta võtmete varukoopia | Eemalda salvestatud võtmete varukoopia sellest telefonist | — |
+| Hallatud seade | Lukustab kogu seadistuste loendi, mitte ainult kanalid — iga sõlme seade muutub ainult lugemiseks ja ainult administraator saab midagi muuta. Valitav alles siis, kui **Administraatorivõti** sisaldab 32-baidist võtit, ja salvestamine ilma ühegi 32-baidise administraatorivõtmeta lülitab selle välja. Rakendus kontrollib ainult pikkust, seega enne sisselülitamist veendu, et administraatori seade hoiab vastavat privaatvõtit. Kui kõik administraatorivõtmed kaovad, on ainus taastamisviis sõlme kustutamine [veebi-flasheriga](https://flasher.meshtastic.org) | Väljas |
+| Privaatvõti | Sinu sõlme privaatvõti (hoia turvaliselt). Kui vaatad teist sõlme kaughalduse kaudu, on see varjatud — püsivara seda ei saada | Sõlm genereerib |
+| Kaitsetase | Kuidas allkirjastamata paketid käsitletakse: **Range — nõua autentimist**, **Tasakaalustatud — eelista autentimist** või **Ühilduv — võta vastu allkirjastamata**. Vajab püsivara, mis toetab paketi allkirjastamist; **Range** nõuab kinnitust | Ühilduv |
+| Avalik võti | Sinu sõlme avalik võti (ainult lugemiseks) | Tuletatud privaatvõtmest |
+| Genereeri privaatvõti uuesti | Väljastab selle sõlme jaoks uue võtmepaari kinnitusdialoogi järel. Iga partner, kes tundis sinu vana võtit, peab õppima uue | — |
+| Taasta võtmed | Kirjuta varukoopia võtmed tagasi sõlme (saadaval, kui varukoopia on olemas) | — |
+| Jadakonsool | Jadakonsool Stream API kaudu | Sees |
 
-### Lockdown Mode
+### Lukustusrežiim
 
-Lockdown encrypts the device's storage and requires a passphrase for each connection. It needs
-supporting firmware; the row doesn't appear otherwise.
+Lukustus krüpteerib seadme salvestusruumi ja nõuab iga ühenduse jaoks paroolilauset. See vajab toetavat püsivara; muidu seda rida ei ilmu.
 
-> ⚠️ **Warning:** There is no passphrase recovery. Losing it means erasing the device to get it
-> back, which destroys its keys, channels and settings.
+> ⚠️ **Hoiatus:** Paroolilauset ei saa taastada. Kui see kaob, tuleb seade kustutada, et see tagasi saada,
+> ja see hävitab selle võtmed, kanalid ja seaded.
 
-Enabling it asks you to set and confirm a passphrase, and to acknowledge that **it locks the debug
-(SWD) port on hardware where the lockout takes effect**. That part isn't reversible from the app.
-Turning lockdown off later decrypts your storage and reboots the device, but the port stays locked.
-Reopening it takes a full chip erase with a debug probe, which destroys everything on the device.
+Lubamisel palub see sul paroolilause seada ja kinnitada ning kinnitada, et **see lukustab silumispordi (SWD) riistvaral, kus lukustus jõustub**. Seda osa ei saa rakendusest tagasi pöörata. Lukustuse hiljem väljalülitamine dekrüpteerib sinu salvestusruumi ja taaskäivitab seadme, kuid port jääb lukustatuks. Selle uuesti avamiseks on vaja täielikku kiipi kustutamist silumissondiga, mis hävitab kõik seadmel.
 
-Alongside the passphrase you set the limits that end a session automatically:
+Paroolilausega koos seadistad piirid, mis lõpetavad seansi automaatselt:
 
-| Field                                      | What it does                                                                              |
-| ------------------------------------------ | ----------------------------------------------------------------------------------------- |
-| Käivitusi alles                            | How many device boots the unlocked state survives. Starts at 50           |
-| Tunde kuni kehtivusaja lõpuni              | Wall-clock lifetime of the unlocked state                                                 |
-| Seansi limiit (minutid) | A per-boot uptime cap on the unlocked state. 0, the default, means no cap |
+| Väli | Mida see teeb |
+|---|---|
+| Käivitusi järel | Mitu seadme käivitust avatud olek kestab. Algab 50-st |
+| Tunde kuni aegumiseni | Avatud oleku eluiga kellaaja järgi |
+| Seansi piir (minutit) | Käivituse kohta uptime-piir avatud olekule. 0, vaikeväärtus, tähendab piiranguta |
 
-Once active, the row reads _Active — storage encrypted, this connection authenticated_ when
-unlocked, or _Active — enter your passphrase to unlock this connection_ when not. **Lock Now**
-ends the current session immediately. Repeated wrong passphrases are rate-limited with a
-back-off before you can try again.
+Kui lukustus on aktiivne, loeb rida *Aktiivne — salvestusruum krüpteeritud, see ühendus autenditud*, kui avatud, või *Aktiivne — sisesta paroolilause, et see ühendus avada*, kui mitte. Nupp **Lukusta kohe** lõpetab praeguse seansi kohe. Korduvad valed paroolilaused on kiirusega piiratud: enne uut katset tuleb oodata.
 
 ## Seotud teemad
 
-- [Seaded — moodulid ja admin](settings-module-admin) — valikulised funktsioonimoodulid ja seadme haldamine
-- [Signal Meter](signal-meter) — how modem presets affect signal quality thresholds
-- [LoRa konfiguratsioon](https://meshtastic.org/docs/configuration/radio/lora) — üksikasjalik LoRa sätete juhend aadressil meshtastic.org
-- [Esialgne konfiguratsioon](https://meshtastic.org/docs/getting-started/initial-config) — piirkonna seadistamise juhend meshtastic.org lehel
+- [Seaded — Moodulid ja admin](settings-module-admin) — valikulised funktsioonimoodulid ja seadme administreerimine
+- [Signaalimõõtja](signal-meter) — kuidas modemi eelseaded mõjutavad signaali kvaliteedi piire
+- [LoRa seadistus](https://meshtastic.org/docs/configuration/radio/lora) — üksikasjalik LoRa-seadete viide meshtastic.org-il
+- [Esialgne seadistamine](https://meshtastic.org/docs/getting-started/initial-config) — piirkonna seadistuse juhend meshtastic.org-il

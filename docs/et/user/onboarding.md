@@ -1,117 +1,114 @@
 ---
-title: Getting Started
+title: Alustamine
 parent: Kasutusjuhend
 nav_order: 1
 last_updated: 2026-12-18
 description: First-launch setup — permissions, onboarding flow, and next steps after connecting your node.
 aliases:
   - first-launch
-  - seadistamine
-  - sissejuhatus
+  - setup
+  - intro
 ---
 
-# Getting Started
+# Alustamine
 
-This page covers the first-launch flow of the MT_SW Android app, what each permission is for, and how to revisit them later.
+See leht käsitleb MT_SW Androidi rakenduse esmakäivitamise voogu, seda, milleks iga luba on, ja seda, kuidas neid hiljem uuesti vaadata.
 
-## First Launch
+## Esmakäivitus
 
-When you open the app for the first time, the app guides you through an introductory flow that configures essential permissions and settings. Complete each step in order or skip it — nothing here is a one-time offer. Every permission can be reviewed and granted later from the **Permissions** section of **Settings** inside the app.
+Kui avad rakenduse esimest korda, juhendab see sind tutvustava voo kaudu, mis seadistab olulised load ja seaded. Täida iga samm järjekorras või jäta see vahele — ükski siinne samm ei ole ainult ühekordne pakkumine. Iga luba saab hiljem üle vaadata ja anda rakenduse sees jaotisest **Seaded → Load**.
 
-### Tervituskuva
+### Tervitusekraan
 
-The welcome screen introduces MT_SW with three feature rows:
+Tervitusekraan tutvustab MT_SW-d kolme funktsiooniga reaga:
 
-|                               |                                                                                                                       |
-| ----------------------------- | --------------------------------------------------------------------------------------------------------------------- |
-| **Stay Connected Anywhere**   | Saada sõnumeid sõpradele ja kommuunile ilma võrguühenduse või mobiilivõrguta.                         |
-| **Create Your Own Networks**  | Loo hõlpsalt privaatseid kärgvõrke turvaliseks ja usaldusväärseks suhtluseks asustamata piirkondades. |
-| **Track and Share Locations** | Jaga reaalajas oma asukohta ja hoia oma grupp ühtsena integreeritud GPS funktsioonide abil.           |
+| | |
+|---|---|
+| **Püsi ühenduses kõikjal** | Suhtle ilma mobiilivõrguta sõprade ja kogukonnaga kaugemates paikades. |
+| **Loo oma võrgud** | Seadista lihtsalt privaatsed kärgvõrgud turvaliseks ja usaldusväärseks suhtluseks kaugetes piirkondades. |
+| **Jälgi ja jaga asukohti** | Jaga oma asukohta reaalajas ja hoia oma rühm koos integreeritud GPS-funktsioonide abil. |
 
-Tap **Get started** to proceed through the setup flow.
+Seadistusvooga edasi liikumiseks puuduta **Alusta**.
 
-![Tervituskuva](../../assets/screenshots/onboarding_welcome.png)
+![Tervitusekraan](../../assets/screenshots/onboarding_welcome.png)
 
-## Permissions
+## Load
 
-Rakendus küsib seadistamise ajal mitmeid lube. Igal neist on kindel eesmärk ja mõned on vajalikud põhifunktsioonide täitmiseks.
+Rakendus küsib seadistamise ajal mitut luba. Igaühel on oma konkreetne eesmärk ja mõned on põhifunktsioonide jaoks vajalikud.
 
-### Sinihamba load
+### Bluetooth-i luba
 
-Bluetooth is the primary connection method between your phone and a MT_SW node. The **Bluetooth** screen shows what the permission buys you:
+Bluetooth on sinu telefoni ja kärgvõrgu sõlme peamine ühendusviis. Ekraan **Bluetooth** näitab, mida luba sulle annab:
+- **Avastamine** — leia ja tuvasta lähedal olevad MT_SW seadmed.
+- **Seadistamine** — halda juhtmevabalt oma seadme seadeid ja kanaleid.
 
-- **Discovery** — find and identify MT_SW devices near you.
-- **Configuration** — wirelessly manage your device settings and channels.
+Androidis 12 ja uuemal küsib Android ühe korra loa **Lähedalasuvad seadmed** eest ja see üks luba katab nii otsingu kui ühendamise. Ilma selleta tuleb kasutada USB- või TCP-ühendust. Riistvaral ilma Bluetooth LE-ta jäetakse see ekraan seadistusest välja.
 
-On Android 12 and newer, Android asks once, for **Nearby devices**, and that one grant covers both scanning and connecting. Without it, you'll need to use USB or TCP connections instead. On hardware with no Bluetooth LE, setup skips this screen.
+### Asukohaluba
 
-### Asukoha luba
+> ℹ️ **Märkus:** Androidis 12 ja uuemal asukohta Bluetooth-i jaoks ei nõuta. **Androidis 11 ja vanemal** näidatakse üks asukohasamm Bluetooth-i ekraanil, mitte kaks — need versioonid käsitlevad Bluetooth-i otsingut asukohafunktsioonina, seega rakendus küsib asukohta, mitte „Lähedalasuvaid seadmeid". Kahekordne küsimine viiks sind punkti, kus Android ei pakuta dialoogi enam üldse (teine keeldumine Androidis 11; märkeruut „Ära küsi uuesti" Androidis 10 ja vanemal). **Androidis 12 ja uuemal** on need kaks eraldi: „Lähedalasuvad seadmed" on deklareeritud `neverForLocation`, ja asukoha keeldumine ei takista sul sõlme leidmast ega sellega ühendumast.
 
-> ℹ️ **Note:** Location is not required for Bluetooth on Android 12 and newer. **Android 11 and older** show one location step, on the Bluetooth screen, rather than two — those releases treat a Bluetooth scan as a location capability, so the app asks for Location instead of "Nearby devices". Asking twice would push you toward the point where Android stops offering the dialog at all (a second denial on Android 11; the "Don't ask again" checkbox on Android 10 and older). On **Android 12 and newer** the two are separate: "Nearby devices" is declared `neverForLocation`, and declining Location does not stop you finding or connecting to a node.
+MT_SW kasutab sinu asukohta ka:
+- sinu positsiooni näitamiseks kärgvõrgu kaardil
+- kauguste arvutamiseks teiste sõlmedeni
+- sinu GPS-koordinaatide jagamiseks teiste kärgvõrgu liikmetega (kui see on sisse lülitatud)
 
-MT_SW kasutab sinu asukohta ka järgmiseks:
+Androidis 12 ja uuemal vali oma asukoha jagamiseks kärgvõrguga **Täpne**: ligikaudne luba näitab sind küll kaardil, kuid asukoha jagamine vajab täpset asukohta.
 
-- Kuvatakse asukoht kärgvõrgu kaardil
-- Calculating distances to other nodes
-- GPS koordinaatide jagamine teiste kärgvõrgu liikmetega (kui lubatud)
+Anna luba **„Kui rakendust kasutatakse"**. Rakendus ei küsi taustal asukohta — `ACCESS_BACKGROUND_LOCATION` pole tema manifestis —, seega Android ei paku valikut „Alati", ja asukohauuendused toimuvad siis, kui rakendus on esiplaanil või töötab oma esiplaani teenusena.
 
-On Android 12 and newer, choose **Precise** to share your position with the mesh: an approximate grant still shows you on the map, but position sharing needs precise location.
+Keeldumine jätab ülejäänud rakenduse toimima: Androidis 12 ja uuemal ei mõjuta see Bluetooth-i ning ainult kaardi asukoht ja asukoha jagamine lähevad välja. Androidis 11 ja vanemal peatub ka Bluetooth-i otsing, sest selle taha Android selle loa paneb — ja skaneerimine ei tagasta midagi enne, kui süsteemi **Asukohateenused** on samuti sisse lülitatud.
 
-Grant **"While using the app"**. The app does not request background location — `ACCESS_BACKGROUND_LOCATION` is not in its manifest — so Android will not offer an "Always" option, and position updates happen while the app is in the foreground or running its foreground service.
+### Teadistuste luba
 
-Declining leaves the rest of the app working: on Android 12 and newer, Bluetooth is unaffected and only the map position and position sharing are disabled. On Android 11 and older, Bluetooth scanning also stops, because that is the permission Android gates it behind — and system **Location Services** must also be switched on for a scan to return anything.
+Teavitused hoiatavad sind:
+- sõnumite eest kanalitelt ja otsesõnumitest
+- uute sõlmede eest, mis kärgvõrku liituvad
+- kaugsõlme madala aku eest
 
-### Märguannete load
+Teavituste eelistusi saab hiljem Androidi süsteemiseadetes peenhäälestada — rakendus loob iga kategooria jaoks eraldi teavituskanali (ja mõned sisemised, näiteks taustateenuse oma), nii et saad need eraldi lubada või vaigistada.
 
-Märguanded teavitavad teid järgmisest:
+### Kriitiliste hoiatuste luba
 
-- Sissetulevad sõnumid kanalitelt ja otsesõnumid
-- New nodes joining the mesh
-- Kaugsõlmel on aku tühjenenud
+Kriitilised hoiatused on kõrge prioriteediga teavitused, mis läbivad režiimi Mitte segada — hädaolukordade kärgvõrgu hoiatuste ja kiireloomuliste sõnumite jaoks.
 
-Notification preferences can be fine-tuned later in Android system settings — the app creates a separate notification channel per category (plus a few internal ones, like the background service), so you can enable or silence them individually.
+See samm ei ole käitusaegne loakküsimus. Ei ole nuppu lubamiseks ega keeldumiseks: nupp avab rakenduse **Hoiatusteavitused** kanali Androidi süsteemiseadete lehe, kus sa ise lülitad läbimurde-režiimi sisse. Puuduta **Seadista kriitilised hoiatused**, et avada see leht, või **Jäta vahele**, et edasi liikuda — sama lehe leiad hiljem MT_SW Androidi teavitusseadetest. See samm ilmub ainult siis, kui lubasid teavitused eelmisel ekraanil; jäta need vahele või keeldu neist ja seadistus lõpeb seal.
 
-### Critical Alerts Permission
+### Lubade hilisem ülevaatamine
 
-Critical alerts are high-priority notifications that break through Do Not Disturb — for emergency mesh alerts and urgent messages.
+Jaotis **Load** jaotises **Seaded** näitab kokkuvõtet, kus iga käitusaegne luba seisab. Androidis 12 ja uuemal on seal viis rida: **Lähedalasuvate seadmete luba** (Bluetooth), **Asukohaluba**, **Rakenduse teavitused**, **Kaamera luba** (kanalite, kontaktide ja ühendamiskoodide QR-koodide skannimiseks) ning **Kohaliku võrgu luba** (sõlmede leidmiseks ja nendeni jõudmiseks sinu WiFi-võrgus). Riistvaral ilma Bluetooth LE-ta jäetakse rida **Lähedalasuvate seadmete luba** välja. Androidis 11 ja vanemal katab üks rida **Asukohaluba** nii Bluetooth-i kui asukoha, seega on neid neli. Viimased kaks ei küsita seadistamise ajal kunagi — ainult siis, kui funktsioon neid esmakordselt vajab.
 
-This step is not a runtime permission prompt. There is no grant/deny dialog: the button opens the Android system settings page for the app's **Alert notifications** channel, where you turn the breakthrough behavior on yourself. Tap **Configure Critical Alerts** to open that page, or **Skip** to move on — you can reach the same page later from Android's notification settings for MT_SW. This step appears only if you granted notifications on the previous screen — skip or decline them and setup ends there.
+Jaotis ütleb *Kõik lubatud*, kui iga luba on antud, *Miski ei vaja sinu tähelepanu*, kui mõnda ei ole kunagi küsitud, ja nimetab arvu, kui mõni on keelatud — sel juhul laieneb jaotis ise. Puuduta rida, et seda igal ajal laiendada või kokku voltida:
 
-### Reviewing permissions later
+| Olek | Mis juhtub rea puudutamisel |
+|---|---|
+| **Lubatud** | Avab süsteemilehe, kus saad seda üle vaadata või tühistada |
+| **Pole veel küsitud** | Küsib seda |
+| **Keelatud — vali lubamiseks** | Selgitab, milleks luba on, ja küsib uuesti, kui nõustud |
+| **Blokeeritud — vali süsteemiseadete avamiseks** | Android ei näita oma dialoogi enam, seega see avab lehe, kus saad luba tagasi sisse lülitada |
+| **Pole sellel Androidi versioonil vajalik** | Ei midagi — luba seadmel ei eksisteeri |
+| **Ainult ligikaudne** | Näidatakse asukohareal, kui asukoha jagamine on sees ja Android annab ainult ligikaudse asukoha. Jagamine vajab täpset asukohta |
 
-The **Permissions** section of **Settings** summarizes where every runtime permission stands. On Android 12 and newer it lists five: **Nearby devices permission** (Bluetooth), **Location permission**, **App Notifications**, **Camera permission** (scanning channel, contact and connect-code QR codes) and **Local network permission** (finding and reaching nodes on your Wi-Fi network). On hardware with no Bluetooth LE the **Nearby devices permission** row is left out. On Android 11 and older a single **Location permission** row covers both Bluetooth and location, so there are four. The last two are never asked for during setup, only when a feature first needs them.
+See on kõige olulisem teavituste puhul. Kui keeldud neist seadistamise ajal, on see rida tagasitee: Android lõpetab dialoogi näitamise, kui oled kindlalt keeldunud (teine keeldumine), ja siis muutub see rida olekuks **Blokeeritud** ning saadab sind süsteemiseadete lehele. Teavituste küsimise dialoog on olemas ainult Androidis 13 ja uuemal — vanemates versioonides on teavitused vaikimisi sees ja neid haldab Androidi oma seadete kaudu.
 
-The section reads _All allowed_ when every permission is granted, _Nothing needs your attention_ when some have never been asked for, and names a count when one is denied — in which case it expands itself. Tap the row to expand or collapse it at any time:
+## Pärast seadistamist
 
-| Olek                                         | What tapping the row does                                                                                                                           |
-| -------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Allowed**                                  | Opens the system page, so you can review or revoke it                                                                                               |
-| **Not asked yet**                            | Requests it                                                                                                                                         |
-| **Denied — select to allow**                 | Explains what the permission is for, then asks again if you agree                                                                                   |
-| **Blocked — select to open system settings** | Android will no longer show its dialog, so this opens the page where you can turn it back on                                                        |
-| **Not required on this version of Android**  | Nothing — the permission does not exist on your device                                                                                              |
-| **Approximate only**                         | Shown on the location row while position sharing is on and Android grants only approximate location. Sharing needs precise location |
+Kui oled load andnud, avab rakendus põhiliidese. Sinu esimene tegevus peaks olema ühendumine kärgvõrgu sõlmega — täpsed juhised leiad lehelt [Ühendused](connections). Sõlm, millel pole veel LoRa piirkonda, avab esimesel ühendamisel juhendatud seadistuse — vt [Pärast esimest ühendust](connections#after-your-first-connection).
 
-This matters most for notifications. If you decline them during setup, this row is the way back: Android stops showing the dialog once you have declined firmly (a second denial), at which point this row switches to **Blocked** and sends you to the system settings page instead. The notification prompt exists only on Android 13 and newer — on older versions notifications are on by default and managed from Android's own settings.
+> 💡 **Nipp:** Kui jätsid seadistamise ajal mõned load vahele, ava rakenduses jaotis **Load** jaotisest **Seaded**. Iga käitusaegne luba on seal loetletud oma praeguse olekuga ja teega tagasi — sealhulgas teavitused, mille süsteem ei küsi uuesti omal algatusel.
 
-## Peale seadistamist
+Funktsioonid küsivad luba ka kontekstis. Vahelehel **Ühenda** näitab seadmete loendi kohal kaart, mis selgitab, milleks Bluetooth-i luba on, ja pakub nuppu **Anna luba**; kui Android ei küsi enam, muutub see nupp **Ava seaded**-ks.
 
-After you grant permissions, the app opens the main interface. Your first action should be connecting to a MT_SW node — see [Connections](connections) for detailed instructions. A node that has no LoRa region yet opens a guided setup the first time you connect it — see [After your first connection](connections#after-your-first-connection).
+## Google TV-l
 
-> 💡 **Tip:** If you skipped any permissions during setup, open the **Permissions** section of **Settings** in the app. Every runtime permission is listed there with its current state and a way back to it — including notifications, which the system will not prompt for a second time on its own.
+Rakendus paigaldub Google TV-le ja töötab ainult pultiga. Seadistus lõpeb pärast Bluetooth-i sammu. Fookus näitatakse rõngana ning sõlmede ja kontaktide loendid avanevad oma esimesel real; **Tagasi** sisu seest viib aktiivsesse vahelehte ja teine **Tagasi** viib avalehele. Kaardil alustab **Vali** suunapuldiga liigutamist, teine **Vali** suumib sisse, hoides all suumib välja ja **Tagasi** lahkub. Jaotises **Kanalid** on igaühe kõrval **Liiguta üles**, **Liiguta alla** ja **Kustuta**.
 
-Features also ask in context. On the **Connect** tab, a card above the device list explains what the Bluetooth permission is for and offers **Grant permission**; once Android stops prompting, that button becomes **Open settings**.
-
-## On Google TV
-
-The app installs on Google TV and works with only the remote. Setup ends after the Bluetooth step. Focus shows as a ring, and the node and contact lists open on their first row; **Back** from a screen's content moves to the active tab, and a second **Back** goes home. On the map, **Select** starts panning with the D-pad, **Select** again zooms in, holding it zooms out, and **Back** leaves. In **Channels**, each channel has **Move up**, **Move down** and **Delete** beside it.
-
-Kas oled MT_SW algaja? The [getting started guide](https://meshtastic.org/docs/getting-started) on meshtastic.org covers hardware selection, initial node configuration, and your first mesh setup.
+Uus kärgvõrkudega? Juhend [alustamiseks](https://meshtastic.org/docs/getting-started) meshtastic.org-il käsitleb riistvara valikut, sõlme esialgset seadistamist ja sinu esimest kärgvõrgu seadistust.
 
 ## Seotud teemad
 
-- [Connections](connections) — pair your first node
+- [Ühendused](connections) — seo oma esimene sõlm
 - [Sõnumid ja kanalid](messages-and-channels) — saada oma esimene sõnum
-- [Nodes](nodes) — see who else is on your mesh
+- [Sõlmed](nodes) — vaata, kes veel sinu kärgvõrgus on
 - [Kaart ja teekonnapunktid](map-and-waypoints) — vaata sõlmede asukohti
-- [Settings — Radio & User](settings-radio-user) — configure your node and user profile
+- [Seaded — Seade ja kasutaja](settings-radio-user) — seadista oma sõlm ja kasutajaprofiil

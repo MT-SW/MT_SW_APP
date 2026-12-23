@@ -1,135 +1,135 @@
 ---
-title: Desktop App
+title: Töölaua rakendus
 parent: Kasutusjuhend
 nav_order: 14
 last_updated: 2026-12-22
-description: MT_SW arvuti rakendus pakub samu võrgusuhtluse funktsioone Linuxis, macOS-is ja Windowsis.
+description: Install and use the MT_SW Desktop app on Linux, macOS, and Windows — connections, feature parity, and keyboard shortcuts.
 aliases:
-  - töölaud
+  - desktop
   - linux
   - macos
   - windows
   - jvm
 ---
 
-# Desktop App
+# Töölaua rakendus
 
-This page covers installing the MT_SW desktop app, connecting a node, and how it differs from Android. The desktop app shares its core codebase with Android via Kotlin Multiplatform, so most features work identically across Linux, macOS, and Windows.
+See leht käsitleb MT_SW töölaua rakenduse paigaldamist, sõlme ühendamist ja seda, kuidas see erineb Androidist. Töölaua rakendus jagab oma tuumkoodi Androidiga Kotlin Multiplatformi kaudu, seega enamik funktsioone töötab Linuxis, macOS-is ja Windowsis ühtemoodi.
 
-## Paigaldus
+## Paigaldamine
 
 ### Linux
 
-- Download the `.deb`, `.rpm`, or `.AppImage` package from the [releases page](https://github.com/meshtastic/Meshtastic-Android/releases). Each comes in an x86_64 and an arm64 (aarch64) build.
-- The `.deb` recommends the `fonts-noto-color-emoji` package. Emoji are drawn from the system's fonts, so on a minimal desktop without a color emoji font, such as Raspberry Pi OS, install it or emoji show as boxes. The `.rpm` and `.AppImage` carry no such recommendation.
-- The AppImage carries its own update information, so AppImageUpdate and other zsync-based updaters can update it in place to the latest production release.
-- Or install from Flathub: `flatpak install flathub org.meshtastic.MeshtasticDesktop`
-- Or build from source using `./kotlin run -m desktopApp`
+- Laadi alla `.deb`-, `.rpm`- või `.AppImage`-pakett [väljalasete lehelt](https://github.com/meshtastic/Meshtastic-Android/releases). Igaüks on saadaval x86_64 ja arm64 (aarch64) versioonis.
+- `.deb` soovitab paketti `fonts-noto-color-emoji`. Emoji joonistatakse süsteemi fontidega, seega minimaalses töölauas ilma värviemoji fondita, näiteks Raspberry Pi OS-is, paigalda see või emoji kuvatakse ruutudena. `.rpm`-il ja `.AppImage`-il sellist soovitust pole.
+- AppImage kannab enda uuendusteavet, seega AppImageUpdate ja muud zsync-põhised uuendajad saavad selle kohapeal uusimale tootmisväljalasele uuendada.
+- Või paigalda Flathubist: `flatpak install flathub org.meshtastic.MeshtasticDesktop`
+- Või ehita lähtekoodist käsuga `./kotlin run -m desktopApp`
 
 ### macOS
 
-- Download the `.dmg` package from the [releases page](https://github.com/meshtastic/Meshtastic-Android/releases). It is built for Apple silicon only.
-- Or build from source
+- Laadi alla `.dmg`-pakett [väljalasete lehelt](https://github.com/meshtastic/Meshtastic-Android/releases). See on ehitatud ainult Apple silicon'ile.
+- Või ehita lähtekoodist
 
 ### Windows
 
-- Download the `.msi` or `.exe` installer from the [releases page](https://github.com/meshtastic/Meshtastic-Android/releases). Both are x64 builds.
+- Laadi alla `.msi`- või `.exe`-paigaldaja [väljalasete lehelt](https://github.com/meshtastic/Meshtastic-Android/releases). Mõlemad on x64 versioonid.
 - Või ehita lähtekoodist
 
-## Connecting your node
+## Sõlme ühendamine
 
-All three transports live on the **Connect** tab, the same as on Android. Pick one with the transport selector. See [Connections](connections) for the full walkthrough.
+Kõik kolm edastusviisi asuvad vahekaardil **Ühendused**, nagu Androidis. Vali üks edastusvalijaga. Täieliku juhendi leiad lehelt [Ühendus](connections).
 
-### USB port (esmane)
+### USB-jadaühendus (peamine)
 
-The most reliable connection method on desktop:
+Töölaua kõige usaldusväärsem ühendusviis:
 
-Connect your node by USB, select **USB** in the transport selector, and click the node's serial port in the list. The list refreshes on its own as ports appear and disappear.
+Ühenda sõlm USB-ga, vali edastusvalijas **USB** ja klõpsa sõlme jadaporti loendis. Loend uueneb ise, kui pordid ilmuvad ja kaovad.
 
 ### TCP/IP
 
-For network-connected nodes, select **Network** in the transport selector, then either:
+Võrku ühendatud sõlmede jaoks vali edastusvalijas **Võrk** ja tee siis üks järgmistest:
 
-1. Turn on **Scan for network devices** and click a node the scan finds, or
-2. Click **Add device manually…** and enter the node's IP address or hostname and port (default: `4403`).
+1. Lülita sisse **Otsi võrguseadmeid** ja klõpsa skaneerimise leitud sõlmel, või
+2. Klõpsa **Lisa seade käsitsi…** ja sisesta sõlme IP-aadress või hostinimi ning port (vaikimisi: `4403`).
 
-### Sinihammas (BLE)
+### Bluetooth (BLE)
 
-Bluetooth Low Energy is supported on desktop via the [Kable](https://github.com/JuulLabs/kable) library:
+Bluetooth Low Energy töötab töölaual [Kable](https://github.com/JuulLabs/kable) teegi kaudu:
 
-1. Ensure your system has a Bluetooth adapter, and select **Bluetooth** in the transport selector.
-2. Click **Scan for Bluetooth devices**, then select your node from the list.
+1. Veendu, et süsteemil on Bluetooth-adapter, ja vali edastusvalijas **Bluetooth**.
+2. Klõpsa **Otsi Bluetooth-seadmeid** ja vali loendist oma sõlm.
 
-## Feature Parity
+## Funktsioonide vastavus
 
-| Feature                                                | Android | Desktop | Sõnumid                                                                                                                                                                                                                                         |
-| ------------------------------------------------------ | ------- | ------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Messaging                                              | ✓       | ✓       | Full parity                                                                                                                                                                                                                                     |
-| Sõlmede loend                                          | ✓       | ✓       | Full parity                                                                                                                                                                                                                                     |
-| Kaart                                                  | ✓       | ✓       | Interactive MapLibre map, with base map and overlay pickers and custom tile sources. Offline terrain (hillshade and contours) can be downloaded; offline base-map packs and local `.mbtiles` archives cannot |
-| Map layers (`.kml`/`.kmz`/GeoJSON)  | ✓       | ✓       | Same layer store and sheet as Android; imported files draw on the desktop map                                                                                                                                                                   |
-| Saidi planeerija                                       | ✓       | ✓       | Computes the coverage estimate in the app and adds it to the map as a layer, as on Android                                                                                                                                                      |
-| Sätted                                                 | ✓       | ✓       | Full parity                                                                                                                                                                                                                                     |
-| Sinihammas (BLE)                    | ✓       | ✓       | Kable'i kaudu töölauale                                                                                                                                                                                                                         |
-| Püsivara uuendus                                       | ✓       | ✓       | In-app USB, BLE, and Wi-Fi (ESP32) update work the same as Android. The USB maintenance flow — nRF52/RP2040 factory erase and bootloader upgrade — is Android-only                                           |
-| Märguanded                                             | ✓       | ✓       | Emakeelsed op.süsteemi märguanded                                                                                                                                                                                               |
-| Widgets                                                | ✓       | ✗       | Android-only                                                                                                                                                                                                                                    |
-| TI assistent (Chirpy)               | ✓\*     | ✗       | Google flavor Android only                                                                                                                                                                                                                      |
-| Rakenduse funktsioonid (süstemi TI) | ✓†      | ✗       | Google flavor Android only                                                                                                                                                                                                                      |
+| Funktsioon | Android | Töölaud | Märkused |
+|---------|---------|---------|-------|
+| Sõnumid | ✓ | ✓ | Täielik vastavus |
+| Sõlmede loend | ✓ | ✓ | Täielik vastavus |
+| Kaart | ✓ | ✓ | Interaktiivne MapLibre kaart koos taustkaardi ja kattekihtide valijatega ning kohandatud plaadiallikatega. Võrguvaline maastik (varjutus ja kontuurid) saab alla laadida; võrguvalisi taustkaardi pakette ja kohalikke `.mbtiles`-arhiive ei saa |
+| Kaardikihid (`.kml`/`.kmz`/GeoJSON) | ✓ | ✓ | Sama kihisalvestus ja paneel mis Androidis; imporditud failid joonistuvad töölaua kaardile |
+| Asukohaplaneerija | ✓ | ✓ | Arvutab levihinnangu rakenduses ja lisab selle kaardile kihina, nagu Androidis |
+| Seaded | ✓ | ✓ | Täielik vastavus |
+| Bluetooth (BLE) | ✓ | ✓ | Töölaual Kable kaudu |
+| Püsivara uuendus | ✓ | ✓ | Rakendusesisene USB, BLE ja Wi-Fi (ESP32) uuendus toimivad nagu Androidis. USB hooldusvoog — nRF52/RP2040 tehase kustutus ja käivituslaaduri uuendus — on ainult Androidis |
+| Teavitused | ✓ | ✓ | Operatsioonisüsteemi enda teavitused |
+| Vidinad | ✓ | ✗ | Ainult Android |
+| AI assistent (Chirpy) | ✓* | ✗ | Ainult Google-versiooni Android |
+| Rakenduse funktsioonid (süsteemi AI) | ✓† | ✗ | Ainult Google-versiooni Android |
 
-\*Chirpy tehisintellekti jaoks on vaja Google'i eriversioonidel Android 14+ ja toetatud riistvaraga.
+*Chirpy AI nõuab Androidi 14+ Google-versioonis ja toetatud riistvaral.
 
-†Rakendusfunktsioonid paljastavad rakenduse toimingud Androidi süsteemi tehisintellektile Google'i eri versioonides. Vaata [Rakenduse funktsioonid](app-functions).
+†Rakenduse funktsioonid avavad rakenduse tegevused Android-süsteemi AI-le Google-versioonides. Vt [Rakenduse funktsioonid](app-functions).
 
-## UI Differences
+## Kasutajaliidese erinevused
 
-The desktop app uses the same Compose Multiplatform UI with adaptations for larger screens and desktop interaction.
+Töölaua rakendus kasutab sama Compose Multiplatformi kasutajaliidest, kohandatud suurematele ekraanidele ja töölaua suhtlusele.
 
-### Kiirklahvid
+### Klaviatuurikäsud
 
-Otseteed kasutavad macOS-is **⌘** (Command) ja Windowsis ning Linuxis **Ctrl**. (Super/Windowsi võti pole seotud.)
+Kiirklahvid kasutavad macOS-is **⌘** (Command) klahvi ja Windowsis ning Linuxis **Ctrl** klahvi. (Super / Windowsi klahvi pole seotud.)
 
-| Otsetee      | Action                     |
-| ------------ | -------------------------- |
-| **⌘/Ctrl+Q** | Quit the app               |
-| **⌘/Ctrl+,** | Ava sätted                 |
-| **⌘/Ctrl+1** | Switch to Messages tab     |
-| **⌘/Ctrl+2** | Switch to Nodes tab        |
-| **⌘/Ctrl+3** | Lülitu kaardi vahekaardile |
-| **⌘/Ctrl+4** | Switch to Connect tab      |
-| **⌘/Ctrl+/** | Open About                 |
+| Kiirklahv | Tegevus |
+|----------|--------|
+| **⌘/Ctrl+Q** | Sulge rakendus |
+| **⌘/Ctrl+,** | Ava Seaded |
+| **⌘/Ctrl+1** | Lülitu vahekaardile Sõnumid |
+| **⌘/Ctrl+2** | Lülitu vahekaardile Sõlmed |
+| **⌘/Ctrl+3** | Lülitu vahekaardile Kaart |
+| **⌘/Ctrl+4** | Lülitu vahekaardile Ühenda |
+| **⌘/Ctrl+/** | Ava Teave |
 
-### Window & System Tray
+### Aken ja süsteemisalv
 
-- **Window resizing** — responsive layout adapts to window dimensions
-- **System tray** — closing the window minimizes to the system tray for background mesh operation, provided the tray icon can be clicked to bring the window back. On Linux that needs a desktop environment with a StatusNotifierItem tray. Where there is no such tray, closing quits the app instead
-- **Tray menu** — right-click the tray icon for **Show MT_SW** or **Quit**. While a node is connected, the menu also shows its name, unread messages and battery level
-- **Unread count** — on macOS, the Dock icon shows how many messages are unread
-- **More windows** — **Window → Open Map in New Window** opens the map in a window of its own, and **Open in panel** at the top of a conversation or a node's details does the same for that screen
-- **Pinned boards** — **Window → Pin board** pins **Telemetry**, **Node Tracker** or **Trace Route** as a small window that stays on top of other apps. Buttons along its top turn **Always on top** off, step the opacity down to 40%, and close it
-- **Remembered layout** — windows and boards that are open when you quit come back where they were at the next start
-- **Sleep** — the computer stays awake during a firmware update, and during a mesh discovery scan that is set to keep the device awake, for as long as the scan screen stays open
-- **Hiire interaktsioon** — hõljumisseisundid ja standardne töölaua navigeerimine
+- **Akna suuruse muutmine** — reageeriv paigutus kohandub akna mõõtmetega
+- **Süsteemisalv** — akna sulgemine minimeerib selle süsteemisalve, et mesh töötaks taustal, eeldusel et salve ikooni saab klõpsates akna tagasi tuua. Linuxis on selleks vaja töölauakeskkonda StatusNotifierItem-salvega. Kui sellist salve pole, sulgeb sulgemine hoopis rakenduse
+- **Salve menüü** — paremklõps salve ikoonil annab **Näita MT_SW**- või **Sulge**-valiku. Kui sõlm on ühendatud, näitab menüü ka selle nime, lugemata sõnumeid ja aku taset
+- **Lugemata arv** — macOS-is näitab Docki ikoon, mitu sõnumit on lugemata
+- **Rohkem aknaid** — **Aken → Ava kaart uues aknas** avab kaardi omaette aknas ning **Ava paneelis** vestluse või sõlme üksikasjade ülaosas teeb sama selle ekraani jaoks
+- **Kinnitatud paneelid** — **Aken → Kinnita paneel** kinnitab **Telemeetria**, **Sõlme jälgija** või **Marsruudi jälgimine** väikese aknana, mis jääb teiste rakenduste peale. Selle ülaosas olevad nupud lülitavad **Alati peal** välja, vähendavad läbipaistmatust 40%-ni ja sulgevad selle
+- **Meeldejääv paigutus** — aknad ja paneelid, mis on lahti, kui lahkud, ilmuvad järgmisel käivitamisel samasse kohta tagasi
+- **Uni** — arvuti jääb ärkvel püsivara uuenduse ajal ja mesh-i avastamise skaneerimise ajal, mis on seadistatud seadet ärkvel hoidma, nii kaua kui skaneerimise ekraan on lahti
+- **Hiire kasutamine** — hõljumise olekud ja tavaline töölaua navigeerimine
 
-### Notification Preferences
+### Teavituste eelistused
 
-The desktop app provides in-app toggles for controlling which notifications are shown. Find them in the **App Notifications** section of the Settings screen: **Direct message notifications**, **New node notifications**, **Low battery notifications**, **Reaction notifications**, and **Waypoint notifications**.
+Töölaua rakendus pakub rakendusesiseseid lüliteid selle juhtimiseks, milliseid teavitusi näidatakse. Leiad need ekraani Seaded jaotisest **Rakenduse teated**: **Otsesõnumite teavitused**, **Uute sõlmede teavitused**, **Madala aku teavitused**, **Reaktsioonide teavitused**, **Teekonnapunktide teavitused**, **Sõlme valvur (sõlm on vaikne)**, **Hoiatusteavitused** (sõnumid kellaga), **Teated seadmelt** ja **Uuenduste teavitused**.
 
-## Sisseehitatud dokumentatsioonibrauser
+## Sisseehitatud dokumentatsiooni sirvija
 
-The desktop app includes a built-in documentation browser for quick access to help content without leaving the app.
+Töölaua rakendus sisaldab sisseehitatud dokumentatsiooni sirvijat, et abisisu kiiresti avada ilma rakendusest lahkumata.
 
-![Dokumentide brauser sisukorraga](../../assets/screenshots/docs-browser_toc.png)
+![Dokumentatsiooni sirvija sisukorraga](../../assets/screenshots/docs-browser_toc.png)
 
-The browser searches page titles and keywords across all documentation:
+Sirvija otsib lehtede pealkirju ja märksõnu kogu dokumentatsioonist:
 
-![Dokumentide brauserist otsimine](../../assets/screenshots/docs-browser_search.png)
+![Otsing dokumentatsiooni sirvijas](../../assets/screenshots/docs-browser_search.png)
 
-Individual doc pages render with full formatting:
+Üksikud dokumentatsioonilehed kuvatakse täieliku vormindusega:
 
 ![Dokumentatsioonileht](../../assets/screenshots/docs-browser_page.png)
 
-## Building from Source
+## Ehitamine lähtekoodist
 
 ```shell
 git clone https://github.com/meshtastic/Meshtastic-Android.git
@@ -138,24 +138,22 @@ cd Meshtastic-Android
 ```
 
 Nõuded:
+- JDK-d pole vaja eraldi paigaldada: `./kotlin` wrapper laadib alla Kotlin Toolchaini ja hangib sellele oma JDK
+- Ainult töölauale mõeldud ehituste jaoks pole Androidi SDK vajalik
 
-- Nothing to install for the JDK: the `./kotlin` wrapper downloads the Kotlin Toolchain and provisions its own JDK
-- No Android SDK required for desktop-only builds
+## Teadaolevad piirangud
 
-## Known Limitations
-
-- Offline base-map downloads and local `.mbtiles` archives are not available on desktop. Offline terrain is — see [Map & Waypoints](map-and-waypoints).
-- `.kml`/`.kmz`/GeoJSON layer import works — see
-  [Map & Waypoints](map-and-waypoints#map-layers). Custom network tile sources work
-  too — see [Map & Waypoints](map-and-waypoints#adding-your-own-tile-source)
-- The USB maintenance flow — nRF52/RP2040 factory erase and bootloader upgrade — is Android-only, and the
-  desktop app does not offer it. Use the [Web Flasher](https://flasher.meshtastic.org) instead
-- Mõned Androidile omased funktsioonid (vidinad, kindlad teavituskanalid) pole saadaval
-- Performance may vary on low-spec hardware running Compose Desktop. The JVM sizes the heap itself, at most a quarter of the machine's RAM, so a small board gets a small heap and a large mesh slows it down
-- BLE bonding is not supported on desktop (pairing works without bonding)
+- Võrguvabad taustkaardi allalaadimised ja kohalikud `.mbtiles`-arhiivid pole töölaual saadaval. Võrguvaline maastik on — vt [Kaart ja teekonnapunktid](map-and-waypoints).
+- `.kml`/`.kmz`/GeoJSON kihtide import töötab — vt
+  [Kaart ja teekonnapunktid](map-and-waypoints#map-layers). Kohandatud võrgu plaadiallikad töötavad
+  samuti — vt [Kaart ja teekonnapunktid](map-and-waypoints#adding-your-own-tile-source)
+- USB hooldusvoog — nRF52/RP2040 tehase kustutus ja käivituslaaduri uuendus — on ainult Androidis ega ole töölaual pakutav. Kasuta selle asemel [veebikirjutajat](https://flasher.meshtastic.org)
+- Mõned Androidile omased funktsioonid (vidinad, teatud teavituskanalid) pole saadaval
+- Jõudlus võib erineda madala tasemega riistvaral, mis käitab Compose Desktopi. Rakendus võib kasutada kuni 90% masina RAM-ist oma mälu jaoks (assistendi mudelile ja kaartidele on vaja ruumi); JVM võtab ainult selle, mida tegelikult kasutab
+- BLE sidumine (bonding) ei ole töölaual toetatud (sidumine töötab ilma bonding'uta)
 
 ## Seotud teemad
 
-- [Ühendused] (connections) — ühendusmeetodite ülevaade
-- [Firmware Updates](firmware) — in-app USB, BLE, and Wi-Fi update all work the same as on Android
-- [Map & Waypoints](map-and-waypoints) — base maps, layers, custom tile sources, and what the desktop map does not do
+- [Ühendus](connections) — ühendusviiside ülevaade
+- [Püsivara uuendused](firmware) — rakendusesisene USB, BLE ja Wi-Fi uuendus töötavad kõik nagu Androidis
+- [Kaart ja teekonnapunktid](map-and-waypoints) — taustkaardid, kihid, kohandatud plaadiallikad ja see, mida töölaua kaart ei tee

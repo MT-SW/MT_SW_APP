@@ -1,9 +1,9 @@
 ---
-title: Ühikud, mõõtühikud ja lokaat
+title: Ühikud, mõõtmine ja lokaat
 parent: Kasutusjuhend
 nav_order: 16
 last_updated: 2026-10-21
-description: Kuidas rakendus vormindab temperatuuri, vahemaad, kiirust ja muid mõõtmisi vastavalt seadme lokaadile.
+description: How the app formats temperature, distance, speed, and other measurements based on your device locale.
 aliases:
   - measurement
   - units
@@ -12,155 +12,151 @@ aliases:
   - imperial
 ---
 
-# Ühikud, mõõtühikud ja lokaat
+# Ühikud, mõõtmine ja lokaat
 
-The MT_SW app automatically displays temperatures, distances, speeds, and times in the units your device is configured to use. If your device's settings can't express the units you want, an in-app **Units** setting overrides them.
+MT_SW rakendus kuvab temperatuure, vahemaid, kiiruseid ja aegu automaatselt selles ühikusüsteemis, mida sinu seade kasutab. Kui seadme seaded ei suuda väljendada soovitud ühikuid, alistab rakenduse sisene seade **Ühikud** need.
 
 ## Kuidas see toimib
 
-MT_SW nodes always transmit data in **metric units** (meters, °C, m/s, hPa, etc.). Kui rakendus need andmed vastu võtab, teisendab ja kuvab see väärtused seadme lokaadi määratud ühikutes.
+Kärgvõrgu sõlmed edastavad andmeid alati **meetrilistes ühikutes** (meetrid, °C, m/s, hPa jne). Kui rakendus need andmed saab, teisendab ja kuvab ta väärtused selles ühikusüsteemis, mille määrab sinu seadme lokaat.
 
-Androidis määravad mõõteseaded süsteemi **Keel ja piirkond** seaded. Töölaual (JVM) kasutab rakendus JVM-i vaikesätet „lokaat”.
+Androidis määravad sinu mõõtmiseelistused süsteemi seaded **Keel ja piirkond**. Töölaual (JVM) kasutab rakendus JVM-i vaikimisi `Locale`'it.
 
-Units follow your device's **region**, not the display language. Plain languages — like **English** in the app's own Language setting or Android's per-app language — keep the region your device is set to. A choice that names a region of its own, like **English (Canada)**, overrides it and brings that region's units with it. On Android 16+, the system-wide **Measurement system** preference overrides the region for distance, speed, and the other measurements — but not for temperature, which keeps following the region.
+Ühikud järgivad sinu seadme **piirkonda**, mitte kuvamiskeelt. Lihtsad keeled — näiteks **inglise** rakenduse enda keelevalikus või Androidi rakendusepõhises keeles — jätavad alles seadme piirkonna. Valik, mis nimetab oma piirkonna, näiteks **inglise (Kanada)**, alistab selle ja toob kaasa selle piirkonna ühikud. Androidis 16+ alistab kogu süsteemi seade **Mõõtühikute süsteem** piirkonna vahemaa, kiiruse ja muude mõõtmiste puhul — aga mitte temperatuuri puhul, mis järgib jätkuvalt piirkonda.
 
-> 💡 **Tip:** By default there is nothing to configure — change your system measurement preferences and every screen in MT_SW updates automatically. If your device offers no working region or measurement setting (some manufacturer builds don't), set **Settings → Units** in the app instead.
+> 💡 **Nipp:** Vaikimisi pole midagi seadistada — muuda süsteemi mõõtmiseelistusi ja iga MT_SW ekraan uueneb automaatselt. Kui sinu seade ei paku toimivat piirkonna ega mõõtmise seadet (mõned tootjate versioonid ei paku), sea selle asemel rakenduses **Seaded → Ühikud**.
 
-## The node's own screen is separate
+## Sõlme enda ekraan on eraldi
 
-**Settings → Device configuration → Display → Display Units** configures the screen on the node, not the app. The **12 Hour Clock** setting does too, and both apply to the node's display only. Temperature on that screen has its own setting, **Display Fahrenheit**, on the node's Telemetry module. See the [Telemetry module reference](https://meshtastic.org/docs/configuration/module/telemetry#display-fahrenheit) on meshtastic.org.
+**Seaded → Seadme seadistus → Ekraan → Ekraani ühikud** seadistab sõlme ekraani, mitte rakendust. Sama kehtib seadele **12-tunnine kell**; mõlemad mõjutavad ainult sõlme ekraani. Sellel ekraanil on temperatuuril oma seade **Kuva Fahrenheit**, mis asub sõlme telemeetria moodulis. Vaata [telemeetria mooduli viidet](https://meshtastic.org/docs/configuration/module/telemetry#display-fahrenheit) meshtastic.org-il.
 
-If your node list shows miles while the node's screen shows kilometers, this is why: the two are set in different places. Changing the node's setting never alters what the app displays. See the [Display Config](https://meshtastic.org/docs/configuration/radio/display) guide on meshtastic.org for the device-side options.
+Kui sinu sõlmede loend näitab miile, aga sõlme ekraan kilomeetreid, on põhjus see: need kaks on seadistatud eri kohtades. Sõlme seadistuse muutmine ei muuda kunagi seda, mida rakendus kuvab. Seadme poolsete valikute kohta vaata meshtastic.org-i juhendit [Ekraani seadistus](https://meshtastic.org/docs/configuration/radio/display).
 
 ## Temperatuur
 
-Temperature values from environment sensors are transmitted as **°C** and displayed based on your device's temperature unit preference.
+Keskkonnaandurite temperatuuriväärtused edastatakse **°C** ja kuvatakse sinu seadme temperatuuriühiku eelistuse järgi.
 
-![Keskkonna mõõdikud koos temperatuuriga](../../assets/screenshots/nodes_environment_metrics.png)
+![Keskkonnanäitajad temperatuuriga](../../assets/screenshots/nodes_environment_metrics.png)
 
-| Sinu sätted | Teadmiseks |
-| ----------- | ---------- |
-| Celsius     | 22°C       |
-| Fahrenheit  | 72°F       |
+| Sinu seade | Sa näed |
+|---|---|
+| Celsius | 22°C |
+| Fahrenheit | 72°F |
 
-This affects all temperature displays throughout the app: node environment telemetry, soil temperature, dew point, and telemetry chart axes.
+See mõjutab kõiki temperatuuri kuvasid rakenduses: sõlme keskkonnatelemeetriat, pinnase temperatuuri, kastepunkti ja telemeetriagraafikute telgi.
 
-Temperature follows your locale's **temperature preference**, independent of the distance system. Locales that mix systems work correctly — a UK phone shows miles for distance but **°C** for temperature. Android 14+ puhul tühistab **Temperatuuri** piirkondlik eelistus (Seaded → Süsteem → Keeled → Piirkondlikud eelistused) lokaalse vaikesätte.
+Temperatuur järgib sinu lokaadi **temperatuurieelistust**, sõltumata vahemaasüsteemist. Segasüsteemidega lokaadid töötavad korrektselt — Suurbritannia telefon näitab vahemaa jaoks miile, aga temperatuuri jaoks **°C**. Androidis 14+ alistab piirkondlik eelistus **Temperatuur** (Seaded → Süsteem → Keeled → Piirkondlikud eelistused) lokaadi vaikeväärtuse.
 
-## Distance & Altitude
+## Vahemaa ja kõrgus
 
-Sõlmede vahelised kaugused ja GPS kõrgused edastatakse **meetrites** ning skaleeritakse ja teisendatakse automaatselt.
+Sõlmede vahelised kaugused ja GPS-i kõrgused edastatakse **meetrites** ning need skaleeritakse ja teisendatakse automaatselt.
 
-![Vahemaa info kuvamine](../../assets/screenshots/nodes_distance_info.png)
+![Vahemaa teave](../../assets/screenshots/nodes_distance_info.png)
 
-| Sinu sätted                      | Small Distance | Large Distance         | Kõrgus   |
-| -------------------------------- | -------------- | ---------------------- | -------- |
-| Meetriline                       | 350 m          | 2.5 km | 1200 m   |
-| Imperial (US) | 1,148 ft       | 1.6 mi | 3,937 ft |
+| Sinu seade | Lühike vahemaa | Pikk vahemaa | Kõrgus |
+|---|---|---|---|
+| Meetriline | 350 m | 2,5 km | 1200 m |
+| Inglise (USA) | 1148 ft | 1,6 mi | 3937 ft |
 
-The app uses natural scaling — short distances stay in meters or feet, while longer distances switch to kilometers or miles automatically.
+Rakendus kasutab loomulikku skaleerimist — lühikesed vahemaad jäävad meetriteks või jalgadeks, pikemad vahetuvad automaatselt kilomeetriteks või miilideks.
 
-### Where these appear
+### Kus need ilmuvad
 
-- **Node list** — distance and bearing to each node
-- **Sõlme detail** — kõrgus, kaugus asukohast
-- **Kaart** — teekonnapunktide vahemaad, traceroute'i hüppevahemaad
+- **Sõlmede loend** — vahemaa ja suund igani sõlmeni
+- **Sõlme üksikasjad** — kõrgus, kaugus sinu asukohast
+- **Kaart** — teekonnapunktide vahemaad, marsruudi jälgimise hüpete vahemaad
 - **Kompass** — kaugus valitud sõlmeni
 
 ## Kiirus
 
-GPSi maapealne kiirus kuvatakse lokaadi eelistatud kiiruseühikus.
+GPS-i maapinnakiirus kuvatakse sinu lokaadi eelistatud kiiruseühikus.
 
-| Sinu sätted                      | Teadmiseks |
-| -------------------------------- | ---------- |
-| Meetriline                       | 12 km/h    |
-| Imperial (US) | 7 mph      |
+| Sinu seade | Sa näed |
+|---|---|
+| Meetriline | 12 km/h |
+| Inglise (USA) | 7 mph |
 
 ## Tuul
 
-Wind speed, gust and lull are transmitted by the sensor as **m/s** and converted for display — the app shows the unit weather forecasts use in your region, not the raw sensor unit.
+Tuule kiirus, puhang ja vaikus edastatakse andurilt **m/s** ning teisendatakse kuvamiseks — rakendus näitab ühikut, mida sinu piirkonna ilmaprognoosid kasutavad, mitte anduri algset ühikut.
 
-| Sinu sätted                      | Teadmiseks                |
-| -------------------------------- | ------------------------- |
-| Meetriline                       | 18.0 km/h |
-| Imperial (US) | 11.2 mph  |
+| Sinu seade | Sa näed |
+|---|---|
+| Meetriline | 18,0 km/h |
+| Inglise (USA) | 11,2 mph |
 
-All three read in the same unit wherever they appear: the Node Detail environment section, the Environment Telemetry log, and the charts.
+Kõik kolm on samas ühikus, kus iganes need ilmuvad: sõlme üksikasjade keskkonnaosas, keskkonnatelemeetria logis ja graafikutel.
 
 ## Kaal
 
-Readings from a connected scale are transmitted in **kg** and converted for display.
+Ühendatud kaalu näidud edastatakse **kg** ja teisendatakse kuvamiseks.
 
-| Sinu sätted                      | Teadmiseks              |
-| -------------------------------- | ----------------------- |
-| Meetriline                       | 1.50 kg |
-| Imperial (US) | 3.31 lb |
+| Sinu seade | Sa näed |
+|---|---|
+| Meetriline | 1,50 kg |
+| Inglise (USA) | 3,31 lb |
 
-## Rainfall
+## Sademed
 
-Rainfall measurements (1-hour and 24-hour totals) are transmitted as **mm** and converted for display.
+Sademete mõõtmised (1-tunni ja 24-tunni summad) edastatakse **mm** ja teisendatakse kuvamiseks.
 
-| Sinu sätted                      | Teadmiseks              |
-| -------------------------------- | ----------------------- |
-| Meetriline                       | 12.0 mm |
-| Imperial (US) | 0.47 in |
+| Sinu seade | Sa näed |
+|---|---|
+| Meetriline | 12,0 mm |
+| Inglise (USA) | 0,47 in |
 
-## Units That Never Change
+## Ühikud, mis ei muutu
 
-Mõned ühikud on rahvusvahelised standardid ja neid kuvatakse ühtemoodi olenemata lokaat:
+Mõned ühikud on rahvusvahelised standardid ja neid kuvatakse sama viisiga sõltumata sinu lokaadist:
 
-| Measurement                   | Unit                                                                                | Why                                                                                           |
-| ----------------------------- | ----------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
-| Baromeetrii rõhk              | hPa                                                                                 | International meteorological standard                                                         |
-| Heading / bearing             | ° (degrees)                                                      | Universal navigation convention                                                               |
-| Radiatsioon                   | µR/h                                                                                | Standard dosimetry unit                                                                       |
-| GPS koordinaadid              | decimal degrees                                                                     | Universal geographic standard                                                                 |
-| Niiskus, aku, mulla niiskus   | %                                                                                   | Universal                                                                                     |
-| Data sizes and transfer rates | B, kB, MB, GB (decimal: 1 MB is 1,000,000 bytes) | Matches the storage figures Android shows; the number itself follows your locale's formatting |
+| Mõõtmine | Ühik | Miks |
+|---|---|---|
+| Õhurõhk | hPa | Rahvusvaheline meteoroloogiline standard |
+| Suund / peilimine | ° (kraadid) | Universaalne navigatsioonikonventsioon |
+| Kiirgus | µR/h | Standardne dosimeetria ühik |
+| GPS-koordinaadid | kümnendkraadid | Universaalne geograafiline standard |
+| Niiskus, aku, pinnase niiskus | % | Universaalne |
+| Andmemahud ja siirdekiirused | B, kB, MB, GB (kümnendsüsteemis: 1 MB on 1 000 000 baiti) | Vastab Androidi näidatud mäluhulkadele; arv ise järgib sinu lokaadi vormindust |
 
-## Date & Time
+## Kuupäev ja kellaaeg
 
-All timestamps throughout the app — last heard, message times, telemetry logs, chart axes — follow your device's date and time preferences.
+Kõik ajatemplid kogu rakenduses — viimati kuuldud, sõnumite ajad, telemeetria logid, graafikute teljed — järgivad sinu seadme kuupäeva- ja kellaaja eelistusi.
 
-| Sätted               | What It Controls | Example                                           |
-| -------------------- | ---------------- | ------------------------------------------------- |
-| **24 tunnine aeg**   | Kella vorming    | 14:30 või 2:30 PM |
-| **Kuupäeva vorming** | Date ordering    | 09/05/2026 või 05/09/2026                         |
+| Seade | Mida see juhib | Näide |
+|---|---|---|
+| **24-tunnine kell** | Kellaaja vorming | 14:30 vs 2:30 PM |
+| **Kuupäeva vorming** | Kuupäeva järjekord | 09.05.2026 vs 05.09.2026 |
 
-The app also uses **relative time** where it makes sense — for example, "5 min ago" or "2 hours ago" in the node list — which is automatically localized into your device language.
+Rakendus kasutab ka **suhtelist aega**, kui see on mõistlik — näiteks „5 min tagasi" või „2 tundi tagasi" sõlmede loendis — ning see lokaliseeritakse automaatselt sinu seadme keelde.
 
-## Changing Your Measurement System
+## Mõõtühikute süsteemi muutmine
 
-By default the app follows your device, and your measurement system (metric vs imperial) is tied to your region setting:
+Vaikimisi järgib rakendus sinu seadet ja mõõtühikute süsteem (meetriline või inglise) on seotud sinu piirkonna seadega:
 
 1. Ava **Androidi seaded → Süsteem → Keel ja piirkond**
-2. Change your **Region**
-3. Tagasi MT_SW juurde — väärtused värskendatakse kohe
+2. Muuda oma **Piirkonda**
+3. Mine tagasi MT_SW-sse — väärtused uuenevad kohe
 
-On Android 16+, the system-wide **Measurement system** preference overrides the region for distance, speed, and the other measurements — but not for temperature. Temperature is resolved separately, and on Android 14+ you override it on its own under **Regional preferences → Temperature**.
+Androidis 16+ alistab kogu süsteemi seade **Mõõtühikute süsteem** piirkonna vahemaa, kiiruse ja muude mõõtmiste puhul — aga mitte temperatuuri puhul. Temperatuur lahendatakse eraldi ja Androidis 14+ alistad selle ise jaotises **Piirkondlikud eelistused → Temperatuur**.
 
-Not every English region is fully metric. **English (United Kingdom)** uses miles and feet for distance, so the node list shows miles and altitude in feet. For metric distances, set the app's **Units** setting to Metric (see [Overriding the Units in the App](#overriding-the-units-in-the-app)), or choose a fully metric region such as English (Canada), English (Ireland), or English (New Zealand).
+Mitte iga inglise piirkond pole täielikult meetriline. **Inglise (Suurbritannia)** kasutab vahemaa jaoks miile ja jalgu, seega sõlmede loend näitab miile ja kõrgust jalgades. Meetrilise vahemaa jaoks sea rakenduse seade **Ühikud** väärtusele Meetriline (vt [Ühikute alistamine rakenduses](#overriding-the-units-in-the-app)) või vali täielikult meetriline piirkond, näiteks inglise (Kanada), inglise (Iirimaa) või inglise (Uus-Meremaa).
 
-Some phones do not offer the **Regional preferences** menu at all and list only English (United States). On those devices, use the app's **Units** setting (see [Overriding the Units in the App](#overriding-the-units-in-the-app)).
+Mõned telefonid ei paku menüüd **Piirkondlikud eelistused** üldse ning loetlevad ainult inglise (USA). Neil seadmetel kasuta rakenduse seadet **Ühikud** (vt [Ühikute alistamine rakenduses](#overriding-the-units-in-the-app)).
 
-### Overriding the units in the app
+### Ühikute alistamine rakenduses
 
-Not every device can express every preference — some manufacturer builds ship no regional preferences at all, some
-offer only one English variant, and UK regions are imperial for distance even if you'd rather read altitude in
-meters. For those cases the app has its own switch:
+Mitte iga seade ei suuda väljendada iga eelistust — mõned tootjate versioonid ei sisalda piirkondlikke eelistusi üldse, mõned pakuvad ainult ühte inglise keele varianti ning Suurbritannia piirkonnad on vahemaa jaoks inglise ühikutes isegi siis, kui eelistaksid kõrgust meetrites lugeda. Nende juhtumite jaoks on rakendusel oma lüliti:
 
-1. In MT_SW, open **Settings → Units**
-2. Choose **System default**, **Metric**, or **Imperial**
-3. Every screen updates immediately — no restart needed
+1. MT_SW-s ava **Seaded → Ühikud**
+2. Vali **Süsteemi vaikimisi**, **Meetriline** või **Inglise**
+3. Iga ekraan uueneb kohe — taaskäivitust pole vaja
 
-**System default** follows your phone's or computer's region and measurement settings. Forcing **Metric** or **Imperial** applies to
-everything, temperature included (metric → °C, imperial → °F), even where the system's own regional preferences say
-otherwise. The setting exists on Android and Desktop alike.
+**Süsteemi vaikimisi** järgib sinu telefoni või arvuti piirkonna ja mõõtmise seadeid. Kui sunnid **Meetrilise** või **Inglise** ühikud, kehtivad need kõigele, sealhulgas temperatuurile (meetriline → °C, inglise → °F), isegi siis, kui süsteemi enda piirkondlikud eelistused ütlevad teisiti. Seade on olemas nii Androidis kui töölaual.
 
 ## Seotud teemad
 
-- [Node Metrics](node-metrics) — where temperature, distance, and sensor values are displayed
-- [Telemeetia & Sensorid](telemetry-and-sensors) — andurid, mis neid mõõtmisi teevad
-- [Measurement & Formatting](../developer/measurement) — developer reference for the formatting utilities
-- [Settings — Radio & User](settings-radio-user) — the Display config that sets units on the node's own screen
-- [Display Config](https://meshtastic.org/docs/configuration/radio/display) — units, clock, and compass settings for the node's own screen, on meshtastic.org
+- [Sõlme mõõdikud](node-metrics) — kus temperatuur, vahemaa ja andurite näidud kuvatakse
+- [Telemeetria ja andurid](telemetry-and-sensors) — andurid, mis neid mõõtmisi annavad
+- [Mõõtmine ja vormindus](../developer/measurement) — arendaja viide vormindamise abivahenditele
+- [Seaded — Seade ja kasutaja](settings-radio-user) — Ekraani seadistus, mis määrab ühikud sõlme enda ekraanil
+- [Ekraani seadistus](https://meshtastic.org/docs/configuration/radio/display) — ühikute, kella ja kompassi seaded sõlme enda ekraanil meshtastic.org-il

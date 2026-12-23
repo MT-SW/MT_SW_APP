@@ -1,5 +1,5 @@
 ---
-title: Märguanded
+title: Teavitused
 parent: Kasutusjuhend
 nav_order: 18
 last_updated: 2026-12-22
@@ -11,68 +11,75 @@ aliases:
   - smartwatch
 ---
 
-# Märguanded
+# Teavitused
 
-MT_SW posts a notification when something on the mesh needs you while the app is out of sight: a message, a new node, a low battery, or a notice from your node. Each kind is its own Android notification category, so you can silence one and keep the rest.
+MT_SW saadab teavituse, kui mesh-is midagi vajab sinu tähelepanu, kuigi rakendus pole silmapiiril: sõnum, uus sõlm, madal aku või teade sinu sõlmelt. Iga liik on oma Androidi teavituskategooria, nii et võid ühe vaigistada ja ülejäänud jätta.
 
-## Notification categories
+## Teavituskategooriad
 
-To see the categories, tap **App Notifications** in the **Information** section of **Settings**. It opens Android's notification settings for MT_SW, where the categories sit in three groups.
+Kategooriate nägemiseks puuduta **Seaded** jaotises **Teave** nuppu **Rakenduse teated**. See avab MT_SW Androidi teavitusseaded, kus kategooriad on kolmes rühmas.
 
-| Group    | Category                                                  | Posted for                                                                      | Tapping it opens                                          |
-| -------- | --------------------------------------------------------- | ------------------------------------------------------------------------------- | --------------------------------------------------------- |
-| Sõnumid  | Otsesõnumi märguanded                                     | A message sent directly to you                                                  | The conversation                                          |
-| Sõnumid  | Ringhäälingusõnumi teated                                 | A message on one of your channels                                               | The channel                                               |
-| Sõnumid  | Reaction notifications                                    | An emoji reaction to a message in one of your conversations                     | The conversation                                          |
-| Sõnumid  | Teekonnapunktide teavitused                               | A waypoint shared on the mesh, or a geofence crossing                           | The waypoint on the map                                   |
-| Sõnumid  | Märguteated                                               | A critical alert from a node                                                    | The conversation                                          |
-| Kärgvõrk | Uue sõlme teade                                           | A node heard for the first time                                                 | The node's details, or the node list when several are new |
-| Kärgvõrk | Kärgvõrgu kutse märguanne                                 | An invitation to join a nearby mesh                                             | Kohalik kärgvõrgu avastaja                                |
-| Kärgvõrk | Madala akupinge teated (lemmik sõlmed) | A favorite node's battery running low                                           | The node's details                                        |
-| Seade    | Teenuse märguanded                                        | The connection to your node while the app runs in the background                | The app                                                   |
-| Seade    | Madala akupinge hoiatus                                   | Your node's battery running low                                                 | The node's details                                        |
-| Seade    | Radio notifications                                       | Notices from your node, such as key verification requests and security warnings | The app                                                   |
-| Seade    | Update and connection notifications                       | A firmware update for your node, or a problem reconnecting to it                | Firmware update, or Connections                           |
+iPhone/iPadis on see rida nimega **Teavitused (iPhone'i seadetes)** ning avab rakenduse lehe iPhone'i seadetes. Seal on süsteemsed teavitusseaded (heli, bännerid, märgis, lukustuskuva) ning lülitid, mis sündmused teavitust näitavad: otsesõnum, uued sõlmed, madal aku, reaktsioonid, teekonnapunktid ja heli rakenduse avatuna olles. Muudatus iPhone'i seadetes mõjub kohe ja rakenduse enda muudatused (näiteks uute sõlmede teavituste automaatne väljalülitamine sündmusel) ilmuvad seal.
 
-By default, direct messages, alerts and notices from your node pop up on screen, mesh invitations and the service notification arrive without a sound, and the rest make a sound. Android keeps whatever you change on a category, and the app cannot change it back.
+| Rühm | Kategooria | Saadetud | Puudutamisel avaneb |
+|---|---|---|---|
+| Sõnumid | Otsesõnumi teavitused | Sulle otse saadetud sõnum | Vestlus |
+| Sõnumid | Üldsõnumi teavitused | Sõnum ühel sinu kanalil | Kanal |
+| Sõnumid | Reaktsioonide teavitused | Emoji-reaktsioon ühe sinu vestluse sõnumile | Vestlus |
+| Sõnumid | Teekonnapunkti teavitused | Mesh-is jagatud teekonnapunkt või geoaia ületamine | Teekonnapunkt kaardil |
+| Sõnumid | Hoiatusteavitused | Kriitiline hoiatus sõlmelt | Vestlus |
+| Mesh | Uue sõlme teavitused | Sõlm, mida kuuldi esimest korda | Sõlme üksikasjad või sõlmede loend, kui neid on mitu uut |
+| Mesh | Sõlme valvur | Sõlm, mis on vaikinud kauem kui valvuris sellele seatud aeg | Sõlme üksikasjad |
+| Mesh | Mesh-i kutse teavitused | Kutse liituda lähedal oleva mesh-iga | Kohalik mesh-i avastamine |
+| Mesh | Madala aku teavitused (lemmiksõlmed) | Lemmiksõlme aku hakkab otsa saama | Sõlme üksikasjad |
+| Seade | Teenuseteavitused | Ühendus sinu sõlmega, kui rakendus töötab taustal | Rakendus |
+| Seade | Madala aku teavitused | Sinu sõlme aku hakkab otsa saama | Sõlme üksikasjad |
+| Seade | Seadme teavitused | Teated sinu sõlmelt, näiteks võtmete kinnitamise nõuded ja turvahoiatused | Rakendus |
+| Seade | Uuenduse ja ühenduse teavitused | Sinu sõlme püsivara uuendus või probleem sellega uuesti ühenduse loomisel | Püsivara uuendus või Ühendus |
 
-Alert notifications play an alarm sound. To let them through Do Not Disturb as well, open the category and allow it to override Do Not Disturb, which is the step [Getting Started](onboarding#critical-alerts-permission) offers during setup.
+Vaikimisi ilmuvad otsesõnumid, hoiatused ja teated sinu sõlmelt ekraanile, mesh-i kutsed ja teenuseteavitus tulevad ilma helita ning ülejäänud teevad heli. Androidi salvestab kõik, mida kategooria kohta muudad, ja rakendus ei saa seda tagasi muuta.
 
-New nodes share one notification, which counts them and lists the newest five. It alerts at most once every 15 minutes and updates without a sound in between.
+Hoiatusteavitused mängivad alarmi heli. Selleks, et need läbiksid ka režiimi Mitte segada, ava kategooria ja luba tal režiim Mitte segada tühistada — seda sammu pakub [Alustamine](onboarding#critical-alerts-permission) seadistuse ajal.
 
-The service notification stays in the shade while MT_SW is connected in the background. It shows the connection state, and also shows progress while a firmware update or a preset scan runs. On Android 16 and newer you can turn it into a [Live Update](connections#live-update) that shows your mesh or one node in the status bar and in this notification, with a **Stop Live Update** action to end it.
+Uued sõlmed jagavad ühte teavitust, mis loeb neid ja loetleb viis uuemat. See hoiatab kõige rohkem kord 15 minuti jooksul ja uueneb vahepeal ilma helita.
 
-On a TV the app disconnects from your node when you leave it, once any firmware update or preset scan has finished, and reconnects when you open it again.
+Teenuseteavitus jääb teavituspaneeli, kui MT_SW on taustal ühendatud. See näitab ühenduse olekut ning näitab edenemist püsivara uuendamise või eelseadistuse skaneerimise ajal. Androidi 16 ja uuemal saad selle muuta [kohanduvaks teavituseks](connections#adaptive-notifications), mis näitab olekuribal sinu mesh-i või ühte sõlme.
 
-> ℹ️ **Note:** The Desktop app has no notification categories. It switches notifications from its own settings instead, described in [Notification Preferences](desktop#notification-preferences).
+Teleris lahutab rakendus sinu sõlmest ühenduse, kui lahkud, kui püsivara uuendus või eelseadistuse skaneerimine on lõppenud, ja loob ühenduse uuesti, kui rakenduse uuesti avad.
 
-## When a message notifies you
+> ℹ️ **Märkus:** Töölaua rakendusel pole teavituskategooriaid. Selle asemel lülitab ta teavitusi oma seadetest, nagu kirjeldatud jaotises [Teavituste eelistused](desktop#notification-preferences).
 
-One notification collects each conversation's recent messages. Whether a new message adds to it depends on where you are:
+## Millal sõnum sind teavitab
 
-- **Reading that conversation:** nothing is posted, since the message is already on screen.
-- **In the app, on another screen:** the notification updates without a sound.
-- **Anywhere else:** the notification updates and alerts you as its category is set to.
+Üks teavitus koondab iga vestluse hiljutised sõnumid. Kas uus sõnum sellele lisandub, sõltub sellest, kus sa oled:
 
-Muting a conversation or a channel stops its notifications, except for a message that mentions you. Muting a node stops its notifications even when it mentions you. How to mute is in [Messages & Channels](messages-and-channels). A critical alert still alerts you while you are reading its conversation, and only muting silences it. A channel muted on the radio is silenced on the phone too, except for a critical alert or a message that mentions you.
+- **Loed seda vestlust:** midagi ei saadeta, sest sõnum on juba ekraanil.
+- **Rakenduses, teisel ekraanil:** teavitus uueneb ilma helita.
+- **Mujal:** teavitus uueneb ja hoiatab sind nii, nagu selle kategooria on seatud.
 
-## Acting from a notification
+Vestluse või kanali vaigistamine peatab selle teavitused, välja arvatud sõnum, mis sind mainib. Sõlme vaigistamine peatab selle teavitused isegi siis, kui see sind mainib. Kuidas vaigistada, on kirjeldatud jaotises [Sõnumid ja kanalid](messages-and-channels). Kriitiline hoiatus hoiatab sind ka siis, kui loed selle vestlust, ja ainult vaigistamine seda vaigistab. Kanal, mis on seadmes vaigistatud, vaigistatakse ka telefonis, välja arvatud kriitiline hoiatus või sõnum, mis sind mainib.
 
-A message notification has three actions:
+## Tegutsemine teavitusest
 
-- **Reply** sends a message to that conversation without opening the app. The notification then updates to show your reply.
-- **Mark as read** clears the conversation's unread count and dismisses the notification.
-- **👍** reacts to the newest message with a thumbs-up.
+Sõnumi teavitusel on kolm tegevust:
 
-On Android 11 and newer, a message notification can also open as a floating bubble, described in [Conversation Bubbles](messages-and-channels#conversation-bubbles).
+- **Vasta** saadab sõnumi sellesse vestlusse ilma rakendust avamata. Teavitus uueneb ja näitab sinu vastust.
+- **Märgi loetuks** tühjendab vestluse lugemata arvu ja sulgeb teavituse.
+- **👍** reageerib uusimale sõnumile pöidla üles.
 
-## On a watch
+Androidi 11 ja uuemal võib sõnumi teavitus avaneda ka ujuva mullina, mida kirjeldatakse jaotises [Vestluse mullid](messages-and-channels#conversation-bubbles).
 
-A Wear OS watch paired with your phone shows every MT_SW notification except the service notification, which Android keeps on the phone because it never goes away. A message notification keeps its actions on the watch, and **Reply** there can offer suggested replies. The watch's own notification settings decide whether MT_SW appears on it at all.
+## Kellas
+
+Wear OS-i kell, mis on telefoniga seotud, näitab kõiki MT_SW teavitusi, välja arvatud teenuseteavitust, mida Android hoiab telefonis, sest see ei kao kunagi. Sõnumi teavitus säilitab oma tegevused kellal ning **Vasta** seal võib pakkuda soovitatud vastuseid. Kas MT_SW kellal üldse ilmub, otsustavad kella enda teavitusseaded.
+
+## Katseteavitused
+
+Seadetes (töölaual ja telefonis) on kolm katsenuppu: "Testi alarm (SOS)", "Testi teade seadmelt" ja "Testi uue sõlme teavitus". Need näitavad kohe, kuidas need teavitused välja näevad ja kas need üldse kohale jõuavad, ilma et peaksid ootama päris sündmust. Liik, mis seadetes on välja lülitatud, ei jõua kohale ka katsena. Sõlme valvuri test on sõlme üksikasjades.
 
 ## Seotud teemad
 
-- [Messages & Channels](messages-and-channels) — muting conversations and nodes, bubbles, and message states
-- [Getting Started](onboarding) — the notification and critical alert steps of setup
-- [Firmware Updates](firmware) — the screen an update notification opens
-- [Local Mesh Discovery](discovery) — what a mesh invitation offers
+- [Sõnumid ja kanalid](messages-and-channels) — vestluste ja sõlmede vaigistamine, mullid ja sõnumite olekud
+- [Alustamine](onboarding) — teavituste ja kriitiliste hoiatuste sammud seadistuses
+- [Püsivara uuendused](firmware) — ekraan, mida uuenduse teavitus avab
+- [Kohalik mesh-i avastamine](discovery) — mida mesh-i kutse pakub

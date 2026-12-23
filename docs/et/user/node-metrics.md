@@ -2,212 +2,212 @@
 title: Sõlme mõõdikud
 parent: Kasutusjuhend
 nav_order: 5
-last_updated: 2026-12-03
-description: Telemeetria armatuurlauad iga võrgusõlme kohta – seadme tervis, keskkonnaandurid, õhu kvaliteet, signaali kvaliteet, võimsus, marsruut ja asukoha ajalugu.
+last_updated: 2026-11-20
+description: Telemetry dashboards for each mesh node — device health, environment sensors, air quality, signal quality, power, traceroute, and position history.
 aliases:
-  - meetriline
-  - telemeetria
-  - sõlme-mõõdikud
-  - signaal
+  - metrics
+  - telemetry
+  - device-metrics
+  - signal
 ---
 
 # Sõlme mõõdikud
 
-Sõlme detailvaates on iga kärgvõrgu sõlme kohta põhjalikud telemeetria ja mõõdikud.
+Sõlme üksikasjade ekraan annab sinu kärgvõrgu iga sõlme kohta põhjaliku telemeetria ja mõõdikud.
 
-## Viewing Metrics
+## Mõõdikute vaatamine
 
-1. Mine **Seadmed**.
-2. Puuduta sõlme, mida soovite kontrollida.
-3. Scroll to the **Telemetry** section and find the category you want — **Signal Quality**, **Device Metrics**, **Environment Metrics**, **Air-Quality Metrics**, **Power Metrics**, **Position**, and the rest.
-4. Tap the refresh button on a row to ask the node for a fresh reading. The chart button beside it opens that category's history, and appears once the node has reported that kind of telemetry.
+1. Ava **Sõlmed**.
+2. Puuduta sõlme, mida soovid vaadata.
+3. Kerige jaotisse **Telemeetria** ja leia soovitud kategooria — **Signaali kvaliteet**, **Seadme mõõdikud**, **Keskkonnamõõdikud**, **Õhukvaliteedi mõõdikud**, **Toitemõõdikud**, **Asukoht** ja ülejäänud.
+4. Puuduta rea värskendusnuppu, et paluda sõlmelt uus näit. Selle kõrval olev graafikunupp avab selle kategooria ajaloo ja ilmub siis, kui sõlm on seda tüüpi telemeetriat edastanud.
 
-![Sõlme detailid — kohalik seade](../../assets/screenshots/nodes_detail_local.png)
+![Sõlme üksikasjad — kohalik seade](../../assets/screenshots/nodes_detail_local.png)
 
-The **Position** row expands to show location data for nodes that share GPS:
+Rida **Asukoht** avab GPS-i jagavate sõlmede asukohaandmed:
 
-![Asukoha tekstisisene sisu](../../assets/screenshots/nodes_position.png)
+![Asukoha sisu reas](../../assets/screenshots/nodes_position.png)
 
-> ℹ️ **Note:** Metrics are only available when they have been reported by the remote node. Mõõdikud värskendatakse iga sõlme telemeetria sätetes seadistatud intervallidega.
+> ℹ️ **Märkus:** Mõõdikud on saadaval ainult siis, kui kaugsõlm on need edastanud. Mõõdikud uuenevad iga sõlme telemeetria seadetes määratud intervalliga.
 
 ## Seadme mõõdikud
 
-Basic operating information reported by each node:
+Iga sõlme edastatud põhiline tööteave:
 
-| Meetriline     | Kirjeldus                                                |
-| -------------- | -------------------------------------------------------- |
-| Aku tase       | Praegune aku protsent                                    |
-| Vool           | Aku pinge näit                                           |
-| Kanali kasutus | Percentage of local airtime in use                       |
-| Saate kasutus  | Percentage of the last hour this node spent transmitting |
-| Töötamise aeg  | Viimasest taaskäivitamisest möödunud aeg                 |
+| Mõõdik | Kirjeldus |
+|--------|-------------|
+| Akutase | Praegune akuprotsent |
+| Pinge | Aku pingenäit |
+| ChUtil | Protsent kohalikust õhuajast, mis on kasutusel |
+| AirUtil | Protsent viimasest tunnist, mille see sõlm edastas |
+| Tööaeg | Aeg viimasest taaskäivitusest |
 
-Device Metrics has no cards on the node detail screen. Use the chart button on its row to open the Device Metrics screen, where battery level, voltage, ChUtil, and AirUtil are plotted over time and every reading — uptime included — is listed with its timestamp underneath. Pick a time frame at the top of the screen, and use the save icon in the app bar to export the visible history as CSV.
+Seadme mõõdikutel ei ole kaarte sõlme üksikasjade ekraanil. Kasuta selle rea graafikunuppu, et avada seadme mõõdikute ekraan, kus akutase, pinge, ChUtil ja AirUtil on joonistatud ajas ning iga näit — sealhulgas tööaeg — on loetletud koos ajatempliga all. Vali ekraani ülaosas ajavahemik ja kasuta tegevusriba salvestamisikooni, et eksportida nähtav ajalugu CSV-na.
 
-> 💡 **Tip:** Where a category does show cards — Environment, Air Quality, and Power — touch & hold a card to copy its value to the clipboard. On a chart screen, pinch to zoom the time axis.
+> 💡 **Nipp:** Kus kategoorias on kaardid — Keskkond, Õhukvaliteet ja Toide —, puuduta kaarti ja hoia all, et kopeerida selle väärtus lõikelauale. Graafikute ekraanil suumi ajatelge näppudega.
 
 ## Keskkonnamõõdikud
 
-Environmental sensor data (requires compatible hardware):
+Keskkonnaandurite andmed (nõuab ühilduvat riistvara):
 
-| Meetriline                           | Sensor Examples       |
-| ------------------------------------ | --------------------- |
-| Temperatuur                          | BME280, BME680, SHT31 |
-| Niiskus                              | BME280, BME680, SHT31 |
-| Baromeetri rõhk                      | BME280, BMP280        |
-| Gaasi surve                          | BME680                |
-| IAQ (Air Quality) | BME680                |
+| Mõõdik | Anduri näited |
+|--------|-----------------|
+| Temperatuur | BME280, BME680, SHT31 |
+| Õhuniiskus | BME280, BME680, SHT31 |
+| Õhurõhk | BME280, BMP280 |
+| Gaasitakistus | BME680 |
+| IAQ (õhukvaliteet) | BME680 |
 
-Environment metrics are charted over time, one chart per unit, stacked: temperature, humidity, pressure, and each other reading the node reports get their own chart with the unit on the Y axis. Humidity and soil moisture run from 0 to 100%. A unit with no data gets no chart.
+Keskkonnamõõdikuid joonistatakse graafikutena ajas, üks graafik ühiku kohta, üksteise peal: temperatuur, õhuniiskus, rõhk ja iga muu näit, mida sõlm edastab, saavad oma graafiku, mille Y-teljel on ühik. Õhuniiskus ja pinnase niiskus ulatuvad 0 kuni 100%. Ühik, millel andmeid pole, graafikut ei saa.
 
-The BME680 **IAQ (Indoor Air Quality)** index is a single 0–500+ value derived from gas resistance, shown against a seven-band scale. Each band has a color and a label:
+BME680 **IAQ (siseõhu kvaliteet)** indeks on üks 0–500+ väärtus, mis tuletatakse gaasitakistusest ja mida näidatakse seitsmeastmelise skaala järgi. Igal astmel on oma värv ja silt:
 
-| IAQ        | Label               |
-| ---------- | ------------------- |
-| 0–50       | Suurepärane         |
-| 51–100     | Hea                 |
-| 101–150    | Lightly Polluted    |
-| 151–200    | Moderately Polluted |
-| 201–250    | Heavily Polluted    |
-| 251–350    | Severely Polluted   |
-| 351 and up | Extremely Polluted  |
+| IAQ | Silt |
+|-----|-------|
+| 0–50 | Suurepärane |
+| 51–100 | Hea |
+| 101–150 | Kergelt saastunud |
+| 151–200 | Mõõdukalt saastunud |
+| 201–250 | Tugevalt saastunud |
+| 251–350 | Väga tugevalt saastunud |
+| 351 ja üle selle | Äärmiselt saastunud |
 
-On a node's detail screen the **IAQ** tile leads the environment readings. It shows the value with its band label, such as **120 (Lightly Polluted)**, in the band's color, with a gradient bar marking where the value falls on the scale. Tap it to open the legend.
+Sõlme üksikasjade ekraanil juhib **IAQ** plaat keskkonnanäitude loetelu. See näitab väärtust koos astme sildiga, näiteks **120 (Kergelt saastunud)**, astme värvis, ning gradientriba näitab, kus väärtus skaalal asub. Puuduta seda, et avada legend.
 
-![IAQ legend listing the seven bands with their colors](../../assets/screenshots/node-metrics_iaq_scale.png)
+![IAQ legend, mis loetleb seitse astet nende värvidega](../../assets/screenshots/node-metrics_iaq_scale.png)
 
-> 💡 **Vihje:** Keskkonnamõõdikute jaoks on vaja kaugsõlmega ühendatud andurit. Not all nodes report environmental data. Vaata [Telemeetria & Sensorid](telemetry-and-sensors), et näha toetatud andurite täieliku loendit.
+> 💡 **Nipp:** Keskkonnamõõdikud nõuavad, et kaugsõlmega oleks ühendatud andur. Kõik sõlmed ei edasta keskkonnaandmeid. Toetatud andurite täieliku loendi leiad lehelt [Telemeetria ja andurid](telemetry-and-sensors).
 
-## Air Quality Metrics
+## Õhukvaliteedi mõõdikud
 
-Air Quality is a dedicated metrics view for nodes equipped with a particulate-matter, gas index or CO₂ sensor. It is **separate from the BME680 IAQ reading** listed under Environment Metrics — IAQ is a single gas-resistance-derived index, while the Air Quality view charts the particulate, VOC, NOx and CO₂ measurements.
+Õhukvaliteet on eraldi mõõdikute vaade sõlmedele, millel on tahkete osakeste, gaasiindeksi või CO₂ andur. See on **eraldi BME680 IAQ näidust**, mis on loetletud keskkonnamõõdikute all — IAQ on üks gaasitakistusest tuletatud indeks, samas kui õhukvaliteedi vaade joonistab tahkete osakeste, VOC-, NOx- ja CO₂ mõõtmisi.
 
-The indexes come first, then CO₂, then the raw particulate readings: AQI, VOC Index, NOx Index, CO₂, PM2.5, PM1.0, PM10.
+Indeksid tulevad esimesena, seejärel CO₂ ja siis toorosakeste näidud: AQI, VOC indeks, NOx indeks, CO₂, PM2.5, PM1.0, PM10.
 
-| Meetriline            | Unit       | Kirjeldus                                                                                                                                                                                                                                                                                       |
-| --------------------- | ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| AQI                   | EPA indeks | EPA **NowCast** AQI computed from the node's recent PM2.5 history, with a color-coded severity label and a gradient bar. Readings are averaged per clock hour, as EPA does, and the AQI shows while 2 of the last 3 clock hours have a reading. |
-| VOC Index             | 1–500      | Sensirion VOC index (SGP40, SGP41, SEN5x): **Normal** up to 100, **Moderate** up to 250, **High** up to 400, **Very High** above, with a gradient bar                                                                                                        |
-| NOx Index             | 1–500      | Sensirion NOx index (SGP41, SEN5x): **Normal** up to 20, **Moderate** up to 150, **High** up to 300, **Very High** above, with a gradient bar                                                                                                                |
-| CO₂                   | ppm        | Süsinikdioksiidi kontsentratsioon                                                                                                                                                                                                                                                               |
-| PM2,5                 | µg/m³      | Particulate matter up to 2.5 microns                                                                                                                                                                                                                                            |
-| PM1.0 | µg/m³      | Particulate matter up to 1.0 micron                                                                                                                                                                                                                                             |
-| PM10                  | µg/m³      | Particulate matter up to 10 microns                                                                                                                                                                                                                                                             |
-| CO₂ temperatuur       | °C / °F    | Temperature reported by the CO₂ sensor itself (e.g. SCD4x)                                                                                                                                                                                   |
-| CO₂ niiskus           | %          | Relative humidity reported by the CO₂ sensor                                                                                                                                                                                                                                                    |
+| Mõõdik | Ühik | Kirjeldus |
+|--------|------|-------------|
+| AQI | EPA indeks | EPA **NowCast** AQI, arvutatud sõlme viimasest PM2.5 ajaloost, värvikoodiga raskusastme sildi ja gradientriba abil. Näidud keskmistatakse kellaaja tunniti, nagu EPA teeb, ja AQI kuvatakse, kui viimase 3 kellaaja tunni hulgas on 2 näitu |
+| VOC indeks | 1–500 | Sensirioni VOC indeks (SGP40, SGP41, SEN5x): **Normaalne** kuni 100, **Mõõdukas** kuni 250, **Kõrge** kuni 400, sellest kõrgem **Väga kõrge**, gradientriba abil |
+| NOx indeks | 1–500 | Sensirioni NOx indeks (SGP41, SEN5x): **Normaalne** kuni 20, **Mõõdukas** kuni 150, **Kõrge** kuni 300, sellest kõrgem **Väga kõrge**, gradientriba abil |
+| CO₂ | ppm | Süsinikdioksiidi kontsentratsioon |
+| PM2.5 | µg/m³ | Tahked osakesed kuni 2,5 mikronit |
+| PM1.0 | µg/m³ | Tahked osakesed kuni 1,0 mikronit |
+| PM10 | µg/m³ | Tahked osakesed kuni 10 mikronit |
+| CO₂ temperatuur | °C / °F | CO₂ anduri enda edastatud temperatuur (nt SCD4x) |
+| CO₂ õhuniiskus | % | CO₂ anduri edastatud suhteline õhuniiskus |
 
-CO₂ readings are color-coded by severity so you can read air quality at a glance:
+CO₂ näidud on raskusastme järgi värvikoodiga, et saaksid õhukvaliteedi ühe pilguga lugeda:
 
-| Band         | CO₂ ulatus (ppm) | Värv        |
-| ------------ | ----------------------------------- | ----------- |
-| Hea          | < 1000     | Roheline    |
-| Stuffy       | < 2000     | Merevaik    |
-| Kehv         | < 5000     | Oranž       |
-| Ebaturvaline | < 30000    | Punane      |
-| Evakueeru    | ≥ 30000                             | Tume punane |
+| Aste | CO₂ vahemik (ppm) | Värv |
+|------|-----------------|-------|
+| Hea | < 1000 | Roheline |
+| Umbne | < 2000 | Merevaik |
+| Halb | < 5000 | Oranž |
+| Ohtlik | < 30000 | Punane |
+| Evakueeru | ≥ 30000 | Tumepunane |
 
-![Õhukvaliteedi näidud koos värvikoodiga CO₂ sisalduse raskusastme kohta](../../assets/screenshots/node-metrics_air_quality.png)
+![Õhukvaliteedi näidud CO₂ raskusastme värvikoodiga](../../assets/screenshots/node-metrics_air_quality.png)
 
-The **Air-Quality Metrics** row is always listed on the node detail screen; its chart button appears once the node has reported air-quality telemetry. From the Air Quality view you can:
+Rida **Õhukvaliteedi mõõdikud** on sõlme üksikasjade ekraanil alati loetletud; selle graafikunupp ilmub siis, kui sõlm on edastanud õhukvaliteedi telemeetriat. Õhukvaliteedi vaatest saad:
 
-- Vali diagrammide jaoks **ajaraam**. Particulate readings share one axis scaled so zero readings stay visible, and CO₂ has its own axis on the right so it can't flatten them.
-- Filtreeri **mõõdikute kiipide** abil — kuvatakse ainult andmeid sisaldavad mõõdikud. While the log has an AQI, the chart starts on the indexes and CO₂, and the particulate readings stay off the chart and out of the log entries that have an AQI. A chip you turn on or off stays that way the next time you open the view; the Environment chart's legend chips work the same way.
-- Tap the **AQI**, **VOC Index** or **NOx Index** tile on the node's detail screen to open its legend.
-- **Refresh / request** the latest air-quality telemetry.
-- **Ekspordi CSV** analüüsimiseks arvutustabeli vaates.
+- Valida graafikutele **ajavahemiku**. Tahkete osakeste näidud jagavad ühte telge, mis on skaleeritud nii, et nullnäidud jääksid nähtavaks, ja CO₂-l on oma telg paremal, nii et see ei lameda neid.
+- Filtreerida **mõõdikuvalikutega** — näidatakse ainult mõõdikuid, millel on andmeid. Kui logis on AQI, algab graafik indeksite ja CO₂-ga ning tahkete osakeste näidud jäävad graafikust ja nende logikirjetest välja, millel on AQI. Mõõdikuvalik, mille sisse või välja lülitad, jääb samaks järgmisel vaatamisel; keskkonnagraafiku legendi valikud töötavad samamoodi.
+- Puuduta sõlme üksikasjade ekraanil plaati **AQI**, **VOC indeks** või **NOx indeks**, et avada selle legend.
+- **Värskenda / küsi** viimast õhukvaliteedi telemeetriat.
+- **Ekspordi CSV-na** analüüsiks tabelarvutuses.
 
-See [Telemetry & Sensors](telemetry-and-sensors) for supported air-quality hardware.
+Toetatud õhukvaliteedi riistvara kohta vaata [Telemeetria ja andurid](telemetry-and-sensors).
 
-## Levi Kvaliteet
+## Signaali kvaliteet
 
-Radio signal quality information:
+Raadiosignaali kvaliteedi teave:
 
-| Meetriline  | Kirjeldus                                                                      |
-| ----------- | ------------------------------------------------------------------------------ |
-| SNR         | Signal-to-Noise Ratio (higher is better)                    |
-| RSSI        | Received Signal Strength Indicator (closer to 0 is better)  |
-| Noise Floor | Local background RF noise in dBm (more negative is quieter) |
+| Mõõdik | Kirjeldus |
+|--------|-------------|
+| SNR | Signaali ja müra suhe (kõrgem on parem) |
+| RSSI | Vastuvõetud signaali tugevuse näitaja (lähemal 0-le on parem) |
+| Müratase | Kohaliku taustamüra RF tase dBm-ides (negatiivsem on vaiksem) |
 
-### Signal Quality Reference
+### Signaali kvaliteedi viide
 
-Signal quality is rated from **SNR relative to your radio's demodulation floor** (its modem preset's, or its spreading factor's on custom LoRa settings), not from fixed thresholds — a given SNR means different things on different presets (for example, −16 dB rates Good on Long Fast but None on Short Fast). When RSSI and a noise-floor reading are both available, the app also rates their difference against the same limit and uses the worse rating. Otherwise, RSSI is display-only. In the table, _limit_ is that SNR limit.
+Signaali kvaliteet hinnatakse **SNR-i järgi võrreldes aktiivse LoRa modemi eelseade demodulatsiooni piiriga**, mitte fikseeritud lävedega — antud SNR tähendab eri eelseadetel erinevat asja (näiteks −16 dB hinnatakse Long Fast'il heaks, kuid Short Fast'il puuduvaks). Kui RSSI ja müratasemi näit on mõlemad kättesaadavad, hindab rakendus ka nende vahet eelseade piiri suhtes ja kasutab halvemat hinnangut. Vastasel juhul on RSSI ainult kuvamiseks. Tabelis on *piir* eelseade SNR-i piir.
 
-| Kvaliteet | Kriteerium                                |
-| --------- | ----------------------------------------- |
-| Hea       | SNR above the limit                       |
-| Rahuldav  | vähem kui 5,5 dB piirväärtusest allpool   |
-| Halb      | 5,5 dB kuni 7,5 dB piirväärtusest allpool |
-| Puudub    | üle 7,5 dB piirväärtusest allpool         |
+| Kvaliteet | Kriteerium |
+|---------|----------|
+| Hea | SNR on eelseade piirist kõrgem |
+| Rahuldav | vähem kui 5,5 dB piirist allpool |
+| Halb | 5,5 dB kuni 7,5 dB piirist allpool |
+| Puudub | rohkem kui 7,5 dB piirist allpool |
 
-See [Understanding the Signal Meter](signal-meter) for the full explanation.
+Täieliku selgituse leiad lehelt [Signaalimõõtja mõistmine](signal-meter).
 
-Local Stats from your connected node are also shown in Signal Quality when available. These logs include noise floor, traffic counters, relay counters, online node counts, and uptime. The noise floor chart uses a dashed reference line at −85 dBm to help identify a busy RF environment.
+Ühendatud sõlme kohalikud statistikud kuvatakse signaali kvaliteedi all, kui need on saadaval. Need logid sisaldavad müratasemet, liiklusloendureid, edastusloendureid, võrgus olevate sõlmede arvu ja tööaega. Müratasemete graafikul on katkendjoon −85 dBm juures, et aidata tuvastada hõivatud RF-keskkonda.
 
-- **Request** — ask the connected node for a fresh Local Stats telemetry report
-- **Clear** — remove Local Stats logs for that node
-- **Save** — export the visible Local Stats history as CSV
+- **Küsi** — palu ühendatud sõlmelt värsket kohalike statistikute telemeetria aruannet
+- **Tühjenda** — eemalda selle sõlme kohalike statistikute logid
+- **Salvesta** — ekspordi nähtav kohalike statistikute ajalugu CSV-na
 
-## Võimsusnäitajad
+## Toitemõõdikud
 
-Power management telemetry (requires INA sensor or compatible hardware):
+Toitehaldusega seotud telemeetria (nõuab INA andurit või ühilduvat riistvara):
 
-| Meetriline | Kirjeldus                      |
-| ---------- | ------------------------------ |
-| Vool       | Per-channel voltage reading    |
-| Pinge      | Per-channel draw, in milliamps |
+| Mõõdik | Kirjeldus |
+|--------|-------------|
+| Pinge | Kanali kaupa pinge näit |
+| Vool | Kanali kaupa tarbimine milliamprites |
 
-The node detail screen shows a card for every channel that reported data, up to eight, under the name you gave the channel or **Channel** _N_. A channel that reported only voltage or only current shows only that reading. The chart button on the **Power Metrics** row opens the chart screen. It lists a chip for every channel that reported data, up to eight, and charts the one you select. Use the label field under the chips to give a channel a name of your own, such as Solar or Battery. The app does not derive a wattage figure from voltage and current.
+Sõlme üksikasjade ekraan näitab kaarti iga kanali kohta, mis on andmeid edastanud, kuni kaheksa, selle nime all, mille oled kanalile andnud, või **Kanal** *N*. Kanal, mis edastas ainult pinge või ainult voolu, näitab ainult seda näitu. Rea **Toitemõõdikud** graafikunupp avab graafikute ekraani. See loetleb iga andmeid edastanud kanali jaoks valiku, kuni kaheksa, ja joonistab valitud kanali. Kasuta valikute all olevat sildivälja, et anda kanalile oma nimi, näiteks Päike või Aku. Rakendus ei arvuta pinge ja voolu põhjal vatte.
 
-## Marsruudi
+## Traceroute
 
-Traceroute näitab sõnumi teed läbi kärgvõrgu:
+Marsruudi jälgimine näitab teed, mida sõnum käib läbi kärgvõrgu:
 
-1. From the node detail screen's **Telemetry** section, tap the refresh button on the **Traceroute** row. You cannot traceroute your own node. The app sends at most one traceroute every 30 seconds, to any node, and **Trace Route** in the node list's touch & hold menu shares that cooldown.
-2. Rakendus saadab sihtsõlmele traceroute-päringu. The request reads **Waiting for response** in the history until it settles.
-3. Results show each hop with its SNR.
+1. Sõlme üksikasjade ekraani jaotises **Telemeetria** puuduta rea **Marsruudi jälgimine** värskendusnuppu. Oma sõlme ei saa marsruudi jälgida. Rakendus saadab kõige rohkem ühe marsruudi jälgimise iga 10 sekundi tagant, mistahes sõlmele, ja sõlmede loendi hoia-all menüü **Marsruudi jälgimine** jagab sama jahtumisaega.
+2. Rakendus saadab marsruudi jälgimise päringu sihtsõlmele. Päring näitab ajaloos teksti **Ootan vastust**, kuni see lahendub.
+3. Tulemused näitavad iga hüpet koos selle SNR-iga.
 
-The ring on the traceroute button shows the seconds left until the next request is allowed, and the node list's **Trace Route** reads **Trace Route in** _N_ **s** over the same wait.
+Marsruudi jälgimise nupu rõngas näitab sekundeid, mis on jäänud enne järgmise päringu lubamist, ja sõlmede loendi **Marsruudi jälgimine** näitab sama ooteaja jooksul teksti **Marsruudi jälgimine N s pärast**.
 
-### Traceroute'i tulemuste lugemine
+### Marsruudi jälgimise tulemuste lugemine
 
-A traceroute is a round trip, so each saved result carries a hop count in each direction, **Forward Hops** and **Return Hops**, plus the **Round Trip** time in seconds. A result marked **Direct** reached the target with no relay in between. Tap a result to read the route traced toward the destination and the route traced back to you, with the SNR of every hop. That view offers **View on map**, which draws the same path with the route toward the destination solid and the route back to you dashed, as long as the start and destination nodes have both shared a position.
+Marsruudi jälgimine on edasi-tagasi ring, seega igal salvestatud tulemusel on mõlemas suunas hüpete arv, **Edasi hüpped** ja **Tagasi hüpped**, ning **Edasi-tagasi aeg** sekundites. Tulemus, mis on märgitud **Otse**, jõudis sihtmärgini ilma vahelüliti. Puuduta tulemust, et lugeda sihtmärgi suunas jäljitud teed ja sulle tagasi jäljitud teed, koos iga hüppe SNR-iga. See vaade pakub **Vaata kaardil**, mis joonistab sama tee: sihtmärgi suunas oleva tee tahkena ja sinu suunas tagasi oleva tee katkendjoonena, niikaua kui algus- ja sihtsõlm on mõlemad asukoha jaganud.
 
-A relay that didn't record itself in the route shows as **Unknown hop**, and a relay your node has no record of shows as its node ID, such as `!a1b2c3d4`. A hop whose node was last heard over MQTT is marked `(MQTT)`.
+Edastaja, mis ei salvestanud end marsruudile, ilmub kui **Tundmatu hüpe**, ja edastaja, mille kohta sinu sõlmel pole kirjet, ilmub oma sõlme ID-na, näiteks `!a1b2c3d4`. Hüpe, mille sõlme viimati kuuldi MQTT kaudu, on märgitud `(MQTT)`.
 
-The history also keeps traceroutes this app didn't request:
+Ajalugu hoiab ka marsruudi jälgimisi, mida see rakendus ei tellinud:
 
-- **Observed** marks a response from this node to a request made elsewhere, such as one started from your node's own screen. It has hop counts but no round-trip time, and its points on the chart are hollow rings.
-- **Traced by** _node_ marks a traceroute that node ran to yours. It shows the inbound route with the SNR of each hop, but no return route, no round-trip time, and no map, and it stays off the chart.
+- **Täheldatud** märgib selle sõlme vastust päringule, mis tehti mujal, näiteks sinu sõlme enda ekraanilt algatatud päringule. Sellel on hüpete arv, aga mitte edasi-tagasi aega, ja selle punktid graafikul on õõnsad rõngad.
+- **Jälitas** *sõlm* märgib marsruudi jälgimist, mille see sõlm tegi sinu sõlmeni. See näitab sissetulevat teed koos iga hüppe SNR-iga, aga mitte tagasiteed, mitte edasi-tagasi aega ega kaarti, ja jääb graafikust välja.
 
-A result marked **No Response** means the target didn't answer within two minutes, or the mesh reported that the request couldn't be delivered. The target may be out of range, asleep, or configured not to reply. Wait for the 30-second cooldown to clear and try again; if it keeps failing, send a direct message first to confirm the node is reachable at all.
+Tulemus, mis on märgitud **Vastust pole**, tähendab, et sihtmärk ei vastanud kahe minuti jooksul või kärgvõrk teatas, et päringut ei saanud kohale toimetada. Sihtmärk võib olla ulatusest väljas, magamas või seadistatud mitte vastama. Oota, kuni 10-sekundiline jahtumisaeg möödub, ja proovi uuesti; kui see jätkuvalt ebaõnnestub, saada kõigepealt otsesõnum, et kinnitada, kas sõlm on üldse kättesaadav.
 
-A result marked **Rate limited** means your node refused the request because it sends one traceroute every 30 seconds. Wait for the cooldown and try again.
+Tulemus, mis on märgitud **Päringute piirang**, tähendab, et sinu sõlm keeldus päringust, sest see saadab ühe marsruudi jälgimise iga 10 sekundi tagant. Oota jahtumisaeg läbi ja proovi uuesti.
 
 ## Asukoha logi
 
-The chart button on the **Position** row opens the node's position history: its track on a map, and a list of every position report with latitude, longitude, satellites in view, altitude, speed, heading, and timestamp. From the app bar you can:
+Rea **Asukoht** graafikunupp avab sõlme asukoha ajaloo: selle rada kaardil ja loendi iga asukohateate kohta laiuskraadi, pikkuskraadi, nähtavate satelliitide, kõrguse, kiiruse, suuna ja ajatempliga. Tegevusribalt saad:
 
-- **Export GPX** to save the track as a GPX file. Reports without a GPS fix are left out.
-- Save the list as CSV.
-- **Clear** the recorded track, after a confirmation. This can't be undone.
-- Ask a remote node for a fresh position.
+- **Ekspordi GPX** salvestamaks raja GPX-failina. GPS-i fiksita teated jäetakse välja.
+- Salvestada loendi CSV-na.
+- **Tühjenda** salvestatud rada pärast kinnitust. Seda ei saa tagasi võtta.
+- Paluda kaugsõlmelt värsket asukohta.
 
-## Naabruse teave
+## Naabriinfo
 
-Näitab, milliseid sõlmi antud sõlm otse kuuleb, kasulik kärgvõrgu topoloogia mõistmiseks. The **Neighbor Info** row appears once that node's neighbor list has reached the app, or while the module is on for your connected node. Its log charts the neighbor count and mean SNR of each report, and lists each report and each request that got no answer. See [Local Mesh Discovery](discovery#neighbor-info) for turning the module on.
+Näitab, milliseid sõlmi antud sõlm saab otse kuulda, mis aitab mõista kärgvõrgu topoloogiat. Rida **Naabriinfo** ilmub siis, kui selle sõlme naabriloend on jõudnud rakendusse, või kui moodul on sinu ühendatud sõlmel sees. Selle logi joonistab naabrite arvu ja iga aruande keskmise SNR-i ning loetleb iga aruande ja iga päringu, millele ei tulnud vastust. Mooduli sisselülitamiseks vt [Kohalik kärgvõrgu avastamine](discovery#neighbor-info).
 
-## Hosti mõõdik
+## Hosti mõõdikud
 
-Nodes that run MT_SW on a Linux host, such as a Raspberry Pi, report the host's own health — free memory, free disk space, one-, five-, and fifteen-minute load averages, and how long the host has been up. The **Host Metrics** row is always listed; its chart button appears once a node has reported them.
+Sõlmed, mis töötavad MT_SW-ga Linuxi hostil, näiteks Raspberry Pi, edastavad hosti enda tervise — vaba mälu, vaba kettaruumi, ühe, viie ja viieteistkümne minuti keskmise koormuse ning selle, kui kaua host on töötanud. Rida **Hosti mõõdikud** on alati loetletud; selle graafikunupp ilmub, kui sõlm on need edastanud.
 
-## Pax mõõdiku logi
+## PAX mõõdikud
 
-A node running the PAX counter module reports how many Wi-Fi and Bluetooth devices it saw nearby, as a crowd-size estimate, and charts the two counts alongside their total. The **PAX Metrics** row is always listed; its chart button appears once a node has reported them. The counts are of devices, not people.
+PAX-loenduri moodulit käitav sõlm edastab, mitu WiFi- ja Bluetooth-seadet ta lähedal nägi, rahvahulga suuruse hinnanguna, ja joonistab kaks arvu koos nende summaga. Rida **PAX mõõdikud** on alati loetletud; selle graafikunupp ilmub, kui sõlm on need edastanud. Arvud on seadmete, mitte inimeste arvud.
 
 ## Seotud teemad
 
-- [Nodes](nodes) — node list, filtering, and sorting
-- [Telemeetria & Sensorid](telemetry-and-sensors) — toetatud andurid ja seadistus
-- [Signal Meter](signal-meter) — how signal quality is calculated from SNR and RSSI
-- [Local Mesh Discovery](discovery) — traceroute details and neighbor info
-- [Ühikud ja lokaat](units-and-locale) — temperatuuri, kauguse ja kiiruse kuvamise ühikud
+- [Sõlmed](nodes) — sõlmede loend, filtreerimine ja sortimine
+- [Telemeetria ja andurid](telemetry-and-sensors) — toetatud andurid ja seadistus
+- [Signaalimõõtja](signal-meter) — kuidas signaali kvaliteet arvutatakse SNR-i ja RSSI järgi
+- [Kohalik kärgvõrgu avastamine](discovery) — marsruudi jälgimise üksikasjad ja naabriinfo
+- [Ühikud ja lokaat](units-and-locale) — temperatuuri, vahemaa ja kiiruse kuvamise vormingud
