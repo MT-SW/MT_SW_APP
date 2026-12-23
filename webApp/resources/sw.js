@@ -23,6 +23,16 @@ const SCOPE = new URL(self.registration.scope);
 const INDEX = new URL("./", SCOPE).href;
 const OPEN_PARAM = "open";
 
+// Map and terrain tiles already looked at, kept so the map works without internet. Weather and search answers are not
+// kept: they go stale. The oldest tiles are let go past the limit.
+const MAP_CACHE = "mtsw-map-v1";
+const MAP_LIMIT = 4000;
+const MAP_HOSTS = new Set([
+    "tiles.openfreemap.org", "tile.openstreetmap.org", "tile.opentopomap.org", "server.arcgisonline.com",
+    "clarity.maptiles.arcgis.com", "basemap.nationalmap.gov", "s3.amazonaws.com", "download.mapterhorn.com",
+]);
+let mapWrites = 0;
+
 // The build keeps the scripts, wasm modules and string tables (.cvr) under the same names across deploys, so they come
 // from the network first, as the page does: a cached webApp.wasm would load the previous build once more after every
 // deploy, and a cached .cvr, read by offsets the new module knows, would show the wrong texts.
@@ -67,8 +77,13 @@ function store(cache, request, response) {
 
 self.addEventListener("fetch", (event) => {
     const request = event.request;
-    if (request.method !== "GET" || request.headers.has("range")) return;
+    if (request.method !== "GET") return;
     const url = new URL(request.url);
+    if (isMap(url)) {
+        event.respondWith(mapResponse(event, request, url));
+        return;
+    }
+    if (request.headers.has("range")) return;
 
     // Any other page on the origin, such as a host's sign-in form, passes by and is never cached.
     if (request.mode === "navigate") {
@@ -81,6 +96,48 @@ self.addEventListener("fetch", (event) => {
     if (SCRIPT.test(url.pathname)) event.respondWith(networkFirst(request, request));
     else event.respondWith(staleWhileRevalidate(event, request));
 });
+
+/** A map host, asked directly or through the page's own relay (/fw?u=…). */
+function isMap(url) {
+    if (url.origin !== SCOPE.origin) return MAP_HOSTS.has(url.hostname);
+    if (url.pathname !== SCOPE.pathname + "fw") return false;
+    try {
+        return MAP_HOSTS.has(new URL(url.searchParams.get("u")).hostname);
+    } catch (e) {
+        return false;
+    }
+}
+
+/**
+ * Tiles never change under one address in a way that matters here, so the kept copy answers first. A part of a file
+ * (terrain) is kept under its range, as a whole answer, and given back as the part it is.
+ */
+async function mapResponse(event, request, url) {
+    const range = request.headers.get("range");
+    const key = range ? url.href + (url.search ? "&" : "?") + "mtsw-range=" + encodeURIComponent(range) : url.href;
+    const cache = await caches.open(MAP_CACHE);
+    const kept = await cache.match(key);
+    if (kept) {
+        if (!range) return kept;
+        const headers = new Headers(kept.headers);
+        return new Response(await kept.blob(), {status: 206, headers});
+    }
+    const response = await fetch(request);
+    // Answers a page may not read (opaque) are left alone: they cannot be checked and weigh far more when kept.
+    if (response.ok && response.type !== "opaque") {
+        const copy = response.clone();
+        event.waitUntil(copy.blob()
+            .then((body) => cache.put(key, new Response(body, {status: 200, headers: copy.headers})))
+            .then(() => (++mapWrites % 200 === 0 ? trim(cache) : undefined))
+            .catch(() => undefined));
+    }
+    return response;
+}
+
+async function trim(cache) {
+    const keys = await cache.keys();
+    await Promise.all(keys.slice(0, Math.max(0, keys.length - MAP_LIMIT)).map((k) => cache.delete(k)));
+}
 
 /** The page itself: the network's copy when there is one, so a deploy shows on the next load. */
 function networkFirstIndex(request) {
