@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="guard_wait_active">Odoslať, keď bude aktívny</string>
-    <string name="guard_retry_in_range">Zopakovať, keď budem v dosahu</string>
-    <string name="guard_wait_info_full">Správa čaká v tomto telefóne a odíde sama, keď rádio znovu počuje túto osobu. Aplikácia musí bežať a byť pripojená k rádiu. Po 7 dňoch sa vymaže. Počutie niekoho nezaručuje doručenie: skontrolujte stav správy. Ak zdieľa stav aktivity, správa čaká aj dovtedy, kým nie je označený ako neprítomný. „Zopakovať, keď budem v dosahu”: Zobrazí sa, keď správa neodišla a vaše rádio nikoho nepočulo, a pošle ju znova (bez kópie), keď niekoho začuje.</string>
+    <string name="guard_retry_auto_short">Autoopakovanie</string>
+    <string name="guard_retry_in_range">Automatické opakovanie</string>
+    <string name="guard_wait_info_full">Správa čaká v tomto telefóne a odíde sama, keď rádio znovu počuje túto osobu. Aplikácia musí bežať a byť pripojená k rádiu. Po 7 dňoch sa vymaže. Počutie niekoho nezaručuje doručenie: skontrolujte stav správy. Ak zdieľa stav aktivity, správa čaká aj dovtedy, kým nie je označený ako neprítomný. „Automatické opakovanie”: Zobrazí sa, keď správa neodišla a vaše rádio nikoho nepočulo, a pošle ju znova (bez kópie), keď niekoho začuje. Počíta sa len to, čo rádio prijalo vzduchom, nie z internetu ani vaše pakety.</string>
 </resources>

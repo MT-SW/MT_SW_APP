@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="guard_wait_active">對方活躍時傳送</string>
-    <string name="guard_retry_in_range">回到範圍內時重送</string>
-    <string name="guard_wait_info_full">訊息會在此手機等待，並在無線電再次聽到此人時自動發出。應用程式必須執行中並連接無線電。7 天後刪除。聽到某人並不保證送達，請查看訊息狀態。 若對方分享活動狀態，訊息也會等到對方不再標示為離開。 „回到範圍內時重送”: 當訊息送不出去且無線電聽不到任何人時出現；一聽到有人就再傳送一次（不會重複）。</string>
+    <string name="guard_retry_auto_short">自動重試</string>
+    <string name="guard_retry_in_range">自動重試</string>
+    <string name="guard_wait_info_full">訊息會在此手機等待，並在無線電再次聽到此人時自動發出。應用程式必須執行中並連接無線電。7 天後刪除。聽到某人並不保證送達，請查看訊息狀態。 若對方分享活動狀態，訊息也會等到對方不再標示為離開。 „自動重試”: 當訊息送不出去且無線電聽不到任何人時出現；一聽到有人就再傳送一次（不會重複）。 只計算無線電從空中收到的封包，不含網際網路與自己的封包。</string>
 </resources>

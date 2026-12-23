@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="guard_wait_active">Envia quan estigui actiu</string>
-    <string name="guard_retry_in_range">Reenvia quan tingui cobertura</string>
-    <string name="guard_wait_info_full">El missatge espera en aquest telèfon i s'envia sol quan la ràdio torni a sentir aquesta persona. L'aplicació ha d'estar en marxa i connectada a la ràdio. Després de 7 dies s'esborra. Sentir algú no garanteix el lliurament: comprova l'estat del missatge. Si comparteix el seu estat d'activitat, també espera fins que no consti com a absent. „Reenvia quan tingui cobertura”: Apareix quan un missatge no ha sortit i la teva ràdio no sentia ningú, i el torna a enviar (sense còpia) quan senti algú.</string>
+    <string name="guard_retry_auto_short">Autoreintent</string>
+    <string name="guard_retry_in_range">Reintent automàtic</string>
+    <string name="guard_wait_info_full">El missatge espera en aquest telèfon i s'envia sol quan la ràdio torni a sentir aquesta persona. L'aplicació ha d'estar en marxa i connectada a la ràdio. Després de 7 dies s'esborra. Sentir algú no garanteix el lliurament: comprova l'estat del missatge. Si comparteix el seu estat d'activitat, també espera fins que no consti com a absent. „Reintent automàtic”: Apareix quan un missatge no ha sortit i la teva ràdio no sentia ningú, i el torna a enviar (sense còpia) quan senti algú. Només compta el que la teva ràdio rep per l'aire, no per internet ni els teus paquets.</string>
 </resources>

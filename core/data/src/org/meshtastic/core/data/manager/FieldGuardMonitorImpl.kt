@@ -167,7 +167,10 @@ class FieldGuardMonitorImpl(
     private suspend fun resendWhenInRange(message: WaitingMessage) {
         val ours = nodeManager.myNodeNum.value
         val heardAnyone =
-            nodeManager.nodeDBbyNodeNum.values.any { it.num != ours && it.lastHeard > message.queuedAt }
+            // Only what our radio itself received: not our own packets and not what came over the internet.
+            nodeManager.nodeDBbyNodeNum.values.any {
+                it.num != ours && !it.viaMqtt && it.lastHeard > message.queuedAt
+            }
         if (!heardAnyone) return
         // Once: a second failure is offered to the person again instead of being repeated by itself.
         handled += message.id

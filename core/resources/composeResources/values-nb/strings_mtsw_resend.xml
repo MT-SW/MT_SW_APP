@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="guard_wait_active">Send når aktiv</string>
-    <string name="guard_retry_in_range">Send på nytt når jeg har dekning</string>
-    <string name="guard_wait_info_full">Meldingen venter på denne telefonen og går av seg selv når radioen hører denne personen igjen. Appen må kjøre og være koblet til radioen. Etter 7 dager slettes den. Å høre noen garanterer ikke levering: sjekk status på meldingen. Hvis personen deler aktivitetsstatus, venter meldingen også til de ikke er merket som borte. „Send på nytt når jeg har dekning”: Vises når en melding ikke gikk ut og radioen din ikke hørte noen, og sender den på nytt (uten kopi) når den hører noen.</string>
+    <string name="guard_retry_auto_short">Auto-forsøk</string>
+    <string name="guard_retry_in_range">Automatisk nytt forsøk</string>
+    <string name="guard_wait_info_full">Meldingen venter på denne telefonen og går av seg selv når radioen hører denne personen igjen. Appen må kjøre og være koblet til radioen. Etter 7 dager slettes den. Å høre noen garanterer ikke levering: sjekk status på meldingen. Hvis personen deler aktivitetsstatus, venter meldingen også til de ikke er merket som borte. „Automatisk nytt forsøk”: Vises når en melding ikke gikk ut og radioen din ikke hørte noen, og sender den på nytt (uten kopi) når den hører noen. Bare det radioen mottar over radio teller, ikke internett eller egne pakker.</string>
 </resources>

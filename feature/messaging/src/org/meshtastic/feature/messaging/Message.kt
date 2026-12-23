@@ -802,6 +802,7 @@ fun MessageScreen(
                             failed != null &&
                                 nodes.none {
                                     it.num != ourNode?.num &&
+                                        !it.viaMqtt &&
                                         it.lastHeard > failed.receivedTime / MILLIS_PER_SECOND - SILENCE_BEFORE_SECONDS
                                 }
                         WaitingMessages(

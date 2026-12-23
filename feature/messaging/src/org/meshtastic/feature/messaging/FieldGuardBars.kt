@@ -52,6 +52,7 @@ import org.meshtastic.core.resources.Res
 import org.meshtastic.core.resources.cancel
 import org.meshtastic.core.resources.guard_armed
 import org.meshtastic.core.resources.guard_ok
+import org.meshtastic.core.resources.guard_retry_auto_short
 import org.meshtastic.core.resources.guard_retry_in_range
 import org.meshtastic.core.resources.guard_wait_active
 import org.meshtastic.core.resources.guard_wait_info_full
@@ -132,7 +133,12 @@ internal fun WaitingMessages(
                         onQueue,
                     )
                 }
-                if (shown.resend) LaterButton(Res.string.guard_retry_in_range, onResend)
+                if (shown.resend) {
+                    // The full name does not fit beside the other button on a phone.
+                    val label =
+                        if (shown.queue) Res.string.guard_retry_auto_short else Res.string.guard_retry_in_range
+                    LaterButton(label, onResend)
+                }
                 InfoButton(Res.string.guard_wait_send, Res.string.guard_wait_info_full)
             }
         }

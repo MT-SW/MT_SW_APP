@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="guard_wait_active">Dërgo kur të jetë aktiv</string>
-    <string name="guard_retry_in_range">Ridërgo kur të jem në rreze</string>
-    <string name="guard_wait_info_full">Mesazhi pret në këtë telefon dhe del vetë kur radio e dëgjon sërish këtë person. Aplikacioni duhet të jetë në punë dhe i lidhur me radion. Pas 7 ditësh fshihet. Dëgjimi i dikujt nuk garanton dorëzimin: kontrolloni gjendjen e mesazhit. Nëse ndan statusin e aktivitetit, mesazhi pret edhe derisa të mos shënohet si mungues. „Ridërgo kur të jem në rreze”: Shfaqet kur një mesazh nuk u nis dhe radioja juaj nuk dëgjonte askënd, dhe e dërgon përsëri (pa kopje) kur dëgjon dikë.</string>
+    <string name="guard_retry_auto_short">Autoriprovim</string>
+    <string name="guard_retry_in_range">Riprovim automatik</string>
+    <string name="guard_wait_info_full">Mesazhi pret në këtë telefon dhe del vetë kur radio e dëgjon sërish këtë person. Aplikacioni duhet të jetë në punë dhe i lidhur me radion. Pas 7 ditësh fshihet. Dëgjimi i dikujt nuk garanton dorëzimin: kontrolloni gjendjen e mesazhit. Nëse ndan statusin e aktivitetit, mesazhi pret edhe derisa të mos shënohet si mungues. „Riprovim automatik”: Shfaqet kur një mesazh nuk u nis dhe radioja juaj nuk dëgjonte askënd, dhe e dërgon përsëri (pa kopje) kur dëgjon dikë. Llogaritet vetëm ajo që radioja merr përmes ajrit, jo nga interneti as paketat tuaja.</string>
 </resources>

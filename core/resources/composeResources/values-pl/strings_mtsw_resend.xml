@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="guard_wait_active">Wyślij, gdy będzie aktywny</string>
-    <string name="guard_retry_in_range">Ponów, gdy będę w zasięgu</string>
-    <string name="guard_wait_info_full">„Wyślij, gdy będzie słyszany”: wiadomość czeka w tym telefonie i wychodzi, gdy Twoje radio znów usłyszy tę osobę; jeśli udostępnia status aktywności, czeka też, aż nie będzie oznaczona jako nieobecna. „Ponów, gdy będę w zasięgu”: pojawia się, gdy wiadomość nie wyszła, a Twoje radio nikogo nie słyszało; wyśle ją jeszcze raz (bez kopii), gdy kogoś usłyszy. Aplikacja musi działać i być połączona z radiem. Po 7 dniach wiadomość przepada. Sprawdzaj status wiadomości.</string>
+    <string name="guard_retry_auto_short">Auto-ponawianie</string>
+    <string name="guard_retry_in_range">Automatyczne ponawianie</string>
+    <string name="guard_wait_info_full">„Wyślij, gdy będzie słyszany”: wiadomość czeka w tym telefonie i wychodzi automatycznie, gdy nasze radio odbierze coś od tej osoby; jeśli udostępnia status aktywności, czeka też, aż nie będzie oznaczona jako nieobecna. „Automatyczne ponawianie”: pojawia się, gdy wiadomość nie wyszła, a radio nikogo nie słyszało. Ponowi ją sama (bez kopii), gdy nasze urządzenie odbierze przez radio pakiet z sieci i uzna, że możemy być w zasięgu. Nie liczą się własne pakiety ani te z internetu (MQTT). Jedno ponowienie; aplikacja musi działać i być połączona z radiem. Po 7 dniach wiadomość przepada. Sprawdzaj status wiadomości.</string>
 </resources>

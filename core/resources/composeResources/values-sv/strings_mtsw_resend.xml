@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="guard_wait_active">Skicka när aktiv</string>
-    <string name="guard_retry_in_range">Skicka igen när jag har täckning</string>
-    <string name="guard_wait_info_full">Meddelandet väntar i den här telefonen och skickas av sig självt när radion hör den här personen igen. Appen måste vara igång och ansluten till radion. Efter 7 dagar tas det bort. Att höra någon garanterar inte leverans: kontrollera meddelandets status. Om personen delar aktivitetsstatus väntar meddelandet också tills den inte är markerad som borta. „Skicka igen när jag har täckning”: Visas när ett meddelande inte gick iväg och din radio inte hörde någon, och skickar det igen (utan kopia) när den hör någon.</string>
+    <string name="guard_retry_auto_short">Autoförsök</string>
+    <string name="guard_retry_in_range">Automatiskt nytt försök</string>
+    <string name="guard_wait_info_full">Meddelandet väntar i den här telefonen och skickas av sig självt när radion hör den här personen igen. Appen måste vara igång och ansluten till radion. Efter 7 dagar tas det bort. Att höra någon garanterar inte leverans: kontrollera meddelandets status. Om personen delar aktivitetsstatus väntar meddelandet också tills den inte är markerad som borta. „Automatiskt nytt försök”: Visas när ett meddelande inte gick iväg och din radio inte hörde någon, och skickar det igen (utan kopia) när den hör någon. Bara det radion tar emot via radio räknas, inte internet eller egna paket.</string>
 </resources>

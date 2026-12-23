@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="guard_wait_active">Senden, wenn aktiv</string>
-    <string name="guard_retry_in_range">Erneut senden, wenn in Reichweite</string>
-    <string name="guard_wait_info_full">Die Nachricht wartet auf diesem Telefon und wird von selbst gesendet, sobald das Funkgerät diese Person wieder hört. Die App muss laufen und mit dem Funkgerät verbunden sein. Nach 7 Tagen wird sie gelöscht. Das Hören einer Person garantiert keine Zustellung: Prüfe den Status der Nachricht. Teilt die Person ihren Aktivitätsstatus, wartet die Nachricht auch, bis sie nicht mehr als abwesend gilt. „Erneut senden, wenn in Reichweite”: Erscheint, wenn eine Nachricht nicht hinausging und dein Funkgerät niemanden hörte, und sendet sie noch einmal (ohne Kopie), sobald es jemanden hört.</string>
+    <string name="guard_retry_auto_short">Auto-Wiederholung</string>
+    <string name="guard_retry_in_range">Automatisch wiederholen</string>
+    <string name="guard_wait_info_full">Die Nachricht wartet auf diesem Telefon und wird von selbst gesendet, sobald das Funkgerät diese Person wieder hört. Die App muss laufen und mit dem Funkgerät verbunden sein. Nach 7 Tagen wird sie gelöscht. Das Hören einer Person garantiert keine Zustellung: Prüfe den Status der Nachricht. Teilt die Person ihren Aktivitätsstatus, wartet die Nachricht auch, bis sie nicht mehr als abwesend gilt. „Automatisch wiederholen”: Erscheint, wenn eine Nachricht nicht hinausging und dein Funkgerät niemanden hörte, und sendet sie noch einmal (ohne Kopie), sobald es jemanden hört. Es zählt nur, was dein Funkgerät per Funk empfängt, nicht aus dem Internet und nicht eigene Pakete.</string>
 </resources>

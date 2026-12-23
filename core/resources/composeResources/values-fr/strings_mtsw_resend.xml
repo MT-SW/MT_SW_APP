@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="guard_wait_active">Envoyer quand actif</string>
-    <string name="guard_retry_in_range">Renvoyer quand je serai à portée</string>
-    <string name="guard_wait_info_full">Le message attend sur ce téléphone et part tout seul quand la radio entend de nouveau cette personne. L'application doit être ouverte et connectée à la radio. Après 7 jours, il est supprimé. Entendre quelqu'un ne garantit pas la remise : vérifiez l'état du message. S'il partage son statut d'activité, le message attend aussi qu'il ne soit plus marqué absent. „Renvoyer quand je serai à portée”: Apparaît quand un message n'est pas parti alors que votre radio n'entendait personne, et le renvoie (sans copie) dès qu'elle entend quelqu'un.</string>
+    <string name="guard_retry_auto_short">Renvoi auto</string>
+    <string name="guard_retry_in_range">Renvoi automatique</string>
+    <string name="guard_wait_info_full">Le message attend sur ce téléphone et part tout seul quand la radio entend de nouveau cette personne. L'application doit être ouverte et connectée à la radio. Après 7 jours, il est supprimé. Entendre quelqu'un ne garantit pas la remise : vérifiez l'état du message. S'il partage son statut d'activité, le message attend aussi qu'il ne soit plus marqué absent. „Renvoi automatique”: Apparaît quand un message n'est pas parti alors que votre radio n'entendait personne, et le renvoie (sans copie) dès qu'elle entend quelqu'un. Seul compte ce que votre radio reçoit par les ondes, ni internet ni vos propres paquets.</string>
 </resources>

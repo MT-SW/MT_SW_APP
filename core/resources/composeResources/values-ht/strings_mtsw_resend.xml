@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="guard_wait_active">Voye lè li aktif</string>
-    <string name="guard_retry_in_range">Voye ankò lè m nan ranje a</string>
-    <string name="guard_wait_info_full">Mesaj la ap tann sou telefòn sa a epi li ale poukont li lè radyo a tande moun sa a ankò. Aplikasyon an dwe ap kouri e konekte ak radyo a. Apre 7 jou yo efase l. Tande yon moun pa garanti livrezon: tcheke eta mesaj la. Si li pataje estati aktivite li, mesaj la tann tou jiskaske li pa make kòm absan. „Voye ankò lè m nan ranje a”: Li parèt lè yon mesaj pa soti epi radyo ou pa t tande pèsonn, epi li voye l ankò (san kopi) lè li tande yon moun.</string>
+    <string name="guard_retry_auto_short">Oto-eseye</string>
+    <string name="guard_retry_in_range">Eseye ankò otomatik</string>
+    <string name="guard_wait_info_full">Mesaj la ap tann sou telefòn sa a epi li ale poukont li lè radyo a tande moun sa a ankò. Aplikasyon an dwe ap kouri e konekte ak radyo a. Apre 7 jou yo efase l. Tande yon moun pa garanti livrezon: tcheke eta mesaj la. Si li pataje estati aktivite li, mesaj la tann tou jiskaske li pa make kòm absan. „Eseye ankò otomatik”: Li parèt lè yon mesaj pa soti epi radyo ou pa t tande pèsonn, epi li voye l ankò (san kopi) lè li tande yon moun. Se sèlman sa radyo ou resevwa nan lè a ki konte, pa entènèt ni pwòp pake ou.</string>
 </resources>
