@@ -39,7 +39,9 @@ class WebCameraPoseProvider : CameraPoseProvider {
         trySend(CameraPoseState())
         val watch =
             watchPose(
-                onPose = { alpha, beta, gamma, screen -> trySend(CameraPoseState(pose = pose(alpha, beta, gamma, screen))) },
+                onPose = { alpha, beta, gamma, screen ->
+                    trySend(CameraPoseState(pose = pose(alpha, beta, gamma, screen)))
+                },
                 onUnavailable = { trySend(CameraPoseState(hasSensor = false)) },
             )
         awaitClose { stopPose(watch) }
@@ -54,10 +56,19 @@ private fun pose(alpha: Double, beta: Double, gamma: Double, screen: Int): Camer
     val a = alpha * PI / 180
     val b = beta * PI / 180
     val g = gamma * PI / 180
-    val x = Vec3(cos(a) * cos(g) - sin(a) * sin(b) * sin(g), sin(a) * cos(g) + cos(a) * sin(b) * sin(g), -cos(b) * sin(g))
+    val x =
+        Vec3(
+            cos(a) * cos(g) - sin(a) * sin(b) * sin(g),
+            sin(a) * cos(g) + cos(a) * sin(b) * sin(g),
+            -cos(b) * sin(g),
+        )
     val y = Vec3(-sin(a) * cos(b), cos(a) * cos(b), sin(b))
     val forward =
-        Vec3(-(cos(a) * sin(g) + sin(a) * sin(b) * cos(g)), -(sin(a) * sin(g) - cos(a) * sin(b) * cos(g)), -(cos(b) * cos(g)))
+        Vec3(
+            -(cos(a) * sin(g) + sin(a) * sin(b) * cos(g)),
+            -(sin(a) * sin(g) - cos(a) * sin(b) * cos(g)),
+            -(cos(b) * cos(g)),
+        )
     val (right, up) =
         when (screen) {
             90 -> negated(y) to x

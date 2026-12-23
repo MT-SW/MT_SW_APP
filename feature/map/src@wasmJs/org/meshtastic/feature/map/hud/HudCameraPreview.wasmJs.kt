@@ -48,8 +48,8 @@ import org.jetbrains.skia.Image as SkiaImage
 private val FRAME_EVERY = 100.milliseconds
 
 /**
- * The back camera in the browser. The app draws on one canvas, which a video element cannot lie under, so the frames are
- * copied into an ordinary picture, about ten a second.
+ * The back camera in the browser. The app draws on one canvas, which a video element cannot lie under, so the
+ * frames are copied into an ordinary picture, about ten a second.
  */
 @Composable
 actual fun HudCameraPreview(
