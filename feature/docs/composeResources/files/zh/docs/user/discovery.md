@@ -1,0 +1,1 @@
+../../../../../../../docs/zh/user/discovery.md
