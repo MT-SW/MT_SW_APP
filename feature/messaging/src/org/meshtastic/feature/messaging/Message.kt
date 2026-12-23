@@ -160,13 +160,17 @@ import org.meshtastic.core.resources.unknown_channel
 import org.meshtastic.core.ui.component.AlertDialog
 import org.meshtastic.core.ui.component.Button
 import org.meshtastic.core.ui.component.ButtonRow
+import org.meshtastic.core.ui.component.ExpandMotion
+import org.meshtastic.core.ui.component.FadeMotion
 import org.meshtastic.core.ui.component.FloatingBarAbove
 import org.meshtastic.core.ui.component.InlineStyle
 import org.meshtastic.core.ui.component.InputFieldShape
 import org.meshtastic.core.ui.component.MESSAGE_ARRIVE_MS
+import org.meshtastic.core.ui.component.MOTION_CHANGE_MS
 import org.meshtastic.core.ui.component.ProgressLine
 import org.meshtastic.core.ui.component.ProgressSpinner
 import org.meshtastic.core.ui.component.ShareContactDialog
+import org.meshtastic.core.ui.component.SwitchMotion
 import org.meshtastic.core.ui.component.TextButton
 import org.meshtastic.core.ui.component.elementLook
 import org.meshtastic.core.ui.component.holdBuzz
@@ -637,7 +641,9 @@ fun MessageScreen(
     Scaffold(
         modifier = modifier.fillMaxSize(),
         topBar = {
-            if (inSelectionMode) {
+            val barKind = if (inSelectionMode) BAR_SELECTION else if (isSearchActive) BAR_SEARCH else BAR_TITLE
+            SwitchMotion(targetState = barKind, baseMs = MOTION_CHANGE_MS) { bar ->
+            if (bar == BAR_SELECTION) {
                 ActionModeTopBar(
                     selectedCount = selectedMessageIds.value.size,
                     onAction = { action ->
@@ -672,7 +678,7 @@ fun MessageScreen(
                         }
                     },
                 )
-            } else if (isSearchActive) {
+            } else if (bar == BAR_SEARCH) {
                 MessageSearchBar(
                     query = searchQuery,
                     onQueryChange = viewModel::setSearchQuery,
@@ -726,6 +732,7 @@ fun MessageScreen(
                         },
                     ),
                 )
+            }
             }
         },
         bottomBar = {
@@ -859,37 +866,45 @@ fun MessageScreen(
                     quickEmojis = viewModel.frequentEmojis,
                 )
             }
-            if (gapHours != null && historySources.isNotEmpty() && isChannelChat) {
+            FadeMotion(
+                value = gapHours?.takeIf { historySources.isNotEmpty() && isChannelChat },
+                modifier = Modifier.align(Alignment.TopCenter),
+            ) { hours ->
                 InternetGapBar(
-                    hours = gapHours,
+                    hours = hours,
                     onFill = { showInternetHistory = true },
                     onDismiss = historySourcePrefs::dismissGap,
-                    modifier = Modifier.align(Alignment.TopCenter),
                 )
             }
-            returnPlan
-                ?.takeIf { !it.sent && it.isDue(nowMillis) }
-                ?.let { plan ->
-                    ReturnDueBar(
-                        plan = plan,
-                        onConfirm = { fieldGuard.setPlan(null) },
-                        modifier = Modifier.align(Alignment.TopCenter),
+            FadeMotion(
+                value = returnPlan?.takeIf { !it.sent && it.isDue(nowMillis) },
+                modifier = Modifier.align(Alignment.TopCenter),
+            ) { plan ->
+                ReturnDueBar(plan = plan, onConfirm = { fieldGuard.setPlan(null) })
+            }
+            // Show FAB if we can scroll towards the newest messages (index 0).
+            val showPill = reveal != null && pendingCount > 0 && !reveal.following
+            FadeMotion(
+                value = pendingCount.takeIf { showPill },
+                modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 8.dp),
+            ) { count ->
+                PendingMessagesPill(
+                    count = count,
+                    onClick = { coroutineScope.launch { reveal?.resume(listState, pagedMessages) } },
+                )
+            }
+            FadeMotion(
+                visible = !showPill && showScrollFab && pendingCount == 0,
+                modifier = Modifier.matchParentSize(),
+            ) {
+                Box(modifier = Modifier.fillMaxSize()) {
+                    ScrollToBottomFab(
+                        coroutineScope = coroutineScope,
+                        listState = listState,
+                        unreadCount = unreadCount,
+                        newestUnreadSender = newestUnreadSender,
                     )
                 }
-            // Show FAB if we can scroll towards the newest messages (index 0).
-            if (reveal != null && pendingCount > 0 && !reveal.following) {
-                PendingMessagesPill(
-                    count = pendingCount,
-                    onClick = { coroutineScope.launch { reveal.resume(listState, pagedMessages) } },
-                    modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 8.dp),
-                )
-            } else if (showScrollFab && pendingCount == 0) {
-                ScrollToBottomFab(
-                    coroutineScope = coroutineScope,
-                    listState = listState,
-                    unreadCount = unreadCount,
-                    newestUnreadSender = newestUnreadSender,
-                )
             }
         }
     }
@@ -1354,9 +1369,9 @@ internal fun MessageInput(
 
     Column(modifier = modifier.fillMaxWidth()) {
         val imageUpload by ChatImageUploader.state.collectAsState()
-        ImageUploadBar(imageUpload)
-        if (mentionActive) {
-            MentionSuggestions(suggestions = suggestions, onPick = ::insertMention)
+        SwitchMotion(targetState = imageUpload, contentKey = { it::class }) { ImageUploadBar(it) }
+        ExpandMotion(value = suggestions.takeIf { mentionActive }) { shown ->
+            MentionSuggestions(suggestions = shown, onPick = ::insertMention)
         }
         // One row above the field: the translate chip on the left, the formatting buttons on the right edge.
         // The row takes no room while the field is empty. It opens and closes by its height, so the messages above
@@ -1732,6 +1747,9 @@ private fun ImageUploadBar(state: ImageUploadState) {
     }
 }
 
+private const val BAR_TITLE = 0
+private const val BAR_SEARCH = 1
+private const val BAR_SELECTION = 2
 private const val INPUT_PERCENT = 100f
 private const val INPUT_MIN_ALPHA = 0.12f
 

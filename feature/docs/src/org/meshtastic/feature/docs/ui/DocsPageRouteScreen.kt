@@ -16,7 +16,6 @@
  */
 package org.meshtastic.feature.docs.ui
 
-import org.meshtastic.core.ui.component.fabPosition
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -58,10 +57,12 @@ import org.meshtastic.core.resources.doc_page_not_found
 import org.meshtastic.core.resources.doc_page_not_found_detail
 import org.meshtastic.core.resources.documentation
 import org.meshtastic.core.resources.navigate_back
+import org.meshtastic.core.ui.component.ExpandMotion
 import org.meshtastic.core.ui.component.FloatingBarUnderlap
 import org.meshtastic.core.ui.component.ProgressSpinner
 import org.meshtastic.core.ui.component.SosBarAction
 import org.meshtastic.core.ui.component.TextButton
+import org.meshtastic.core.ui.component.fabPosition
 import org.meshtastic.core.ui.component.floatingBarEndPadding
 import org.meshtastic.core.ui.component.verticalScrollWithBar
 import org.meshtastic.core.ui.icon.ArrowBack
@@ -144,9 +145,9 @@ fun DocsPageRouteScreen(
                                 TranslationSource.BUNDLED -> Res.string.doc_community_translated
                                 TranslationSource.UNTRANSLATED -> null
                             }
-                        if (isNonEnglish && !isLoading && content != null && translationLabel != null) {
+                        ExpandMotion(value = translationLabel?.takeIf { isNonEnglish && !isLoading && content != null }) { label ->
                             Text(
-                                text = stringResource(translationLabel),
+                                text = stringResource(label),
                                 style = MaterialTheme.typography.labelSmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )

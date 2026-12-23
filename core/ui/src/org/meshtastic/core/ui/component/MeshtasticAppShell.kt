@@ -191,7 +191,7 @@ fun MeshtasticAppShell(
                 content()
                 // The waiting screen while another device is being shown: a big loading circle over everything.
                 val switching by radioChooser.switching.collectAsStateWithLifecycle()
-                if (switching) {
+                FadeMotion(visible = switching) {
                     Surface(
                         modifier = Modifier.fillMaxSize().pointerInput(Unit) { detectTapGestures {} },
                         color = MaterialTheme.colorScheme.background.copy(alpha = SWITCH_SCRIM_ALPHA),

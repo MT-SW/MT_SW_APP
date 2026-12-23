@@ -117,6 +117,7 @@ import org.meshtastic.core.ui.component.NodeKeyStatusIcon
 import org.meshtastic.core.ui.component.OpenInPanelButton
 import org.meshtastic.core.ui.component.ProgressSpinner
 import org.meshtastic.core.ui.component.SecurityIcon
+import org.meshtastic.core.ui.component.SideMotion
 import org.meshtastic.core.ui.component.SosBarAction
 import org.meshtastic.core.ui.component.SosBarScreen
 import org.meshtastic.core.ui.component.fabCorner
@@ -904,7 +905,8 @@ fun MessageSearchBar(
             )
         },
         actions = {
-            if (query.isNotEmpty() && resultCount > 0) {
+            SideMotion(visible = query.isNotEmpty() && resultCount > 0) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
                     text = "${currentIndex + 1} / $resultCount",
                     style = MaterialTheme.typography.bodySmall,
@@ -923,8 +925,9 @@ fun MessageSearchBar(
                         contentDescription = stringResource(Res.string.search_messages),
                     )
                 }
+                }
             }
-            if (query.isNotEmpty()) {
+            SideMotion(visible = query.isNotEmpty()) {
                 IconButton(onClick = { onQueryChange("") }) {
                     Icon(imageVector = MeshtasticIcons.Close, contentDescription = stringResource(Res.string.clear))
                 }

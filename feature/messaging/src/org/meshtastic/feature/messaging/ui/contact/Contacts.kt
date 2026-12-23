@@ -131,6 +131,7 @@ import org.meshtastic.core.resources.swipe_action_unmute
 import org.meshtastic.core.resources.undo
 import org.meshtastic.core.resources.unmute
 import org.meshtastic.core.resources.unmute_selected
+import org.meshtastic.core.ui.component.ExpandMotion
 import org.meshtastic.core.ui.component.FloatingBarUnderlap
 import org.meshtastic.core.ui.component.LocalFloatingBarInset
 import org.meshtastic.core.ui.component.MainAppBar
@@ -339,7 +340,7 @@ fun ContactsScreen(
         },
     ) { paddingValues ->
         Column(modifier = Modifier.padding(paddingValues)) {
-            if (isSelectionModeActive) {
+            ExpandMotion(visible = isSelectionModeActive) {
                 // Display selection toolbar when in selection mode
                 SelectionToolbar(
                     selectedCount = selectedContactKeys.size,

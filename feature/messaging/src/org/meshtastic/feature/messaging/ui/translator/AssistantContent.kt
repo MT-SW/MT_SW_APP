@@ -129,8 +129,10 @@ import org.meshtastic.core.ui.assistant.AssistantLinks
 import org.meshtastic.core.ui.assistant.SettingHighlight
 import org.meshtastic.core.ui.component.Button
 import org.meshtastic.core.ui.component.DropdownMenu
+import org.meshtastic.core.ui.component.MOTION_CHANGE_MS
 import org.meshtastic.core.ui.component.OutlinedButton
 import org.meshtastic.core.ui.component.ScrollbarLazyColumn
+import org.meshtastic.core.ui.component.SwitchMotion
 import org.meshtastic.core.ui.component.TextButton
 import org.meshtastic.core.ui.component.buttonsArrangement
 import org.meshtastic.core.ui.component.elementLook
@@ -531,11 +533,13 @@ fun AssistantContent(viewModel: AssistantViewModel, modifier: Modifier = Modifie
                     )
                 }
             }
-            if (state.busy) {
-                OutlinedButton(onClick = viewModel::stop) { Text(stringResource(Res.string.assistant_stop)) }
-            } else {
-                Button(onClick = viewModel::send, enabled = state.input.isNotBlank()) {
-                    Text(stringResource(Res.string.assistant_send))
+            SwitchMotion(targetState = state.busy, baseMs = MOTION_CHANGE_MS) { busy ->
+                if (busy) {
+                    OutlinedButton(onClick = viewModel::stop) { Text(stringResource(Res.string.assistant_stop)) }
+                } else {
+                    Button(onClick = viewModel::send, enabled = state.input.isNotBlank()) {
+                        Text(stringResource(Res.string.assistant_send))
+                    }
                 }
             }
         }

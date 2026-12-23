@@ -232,7 +232,7 @@ fun <T : Any> ExpandMotion(
     ExpandMotion(visible = value != null, modifier = modifier, spacing = spacing) { last.value?.let { content(it) } }
 }
 
-private class LastValue<T> {
+internal class LastValue<T> {
     var value: T? = null
 }
 

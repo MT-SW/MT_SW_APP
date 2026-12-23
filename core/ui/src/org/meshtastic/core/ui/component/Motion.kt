@@ -33,6 +33,7 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkHorizontally
 import androidx.compose.animation.togetherWith
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import org.meshtastic.core.model.UiOptions
 import kotlin.math.roundToInt
@@ -79,6 +80,14 @@ fun FadeMotion(visible: Boolean, modifier: Modifier = Modifier, content: @Compos
     }
 }
 
+/** [FadeMotion] for a part that shows a [value]: while it fades out, it still shows the last one. */
+@Composable
+fun <T : Any> FadeMotion(value: T?, modifier: Modifier = Modifier, content: @Composable (T) -> Unit) {
+    val last = remember { LastValue<T>() }
+    if (value != null) last.value = value
+    FadeMotion(visible = value != null, modifier = modifier) { last.value?.let { content(it) } }
+}
+
 /** An item of a row (a mark beside a name): the row makes room for it sideways while it fades in. */
 @Composable
 fun SideMotion(visible: Boolean, modifier: Modifier = Modifier, content: @Composable () -> Unit) {
@@ -112,9 +121,10 @@ fun <T> SwitchMotion(
     targetState: T,
     modifier: Modifier = Modifier,
     contentKey: (T) -> Any? = { it },
+    baseMs: Int = MOTION_APPEAR_MS,
     content: @Composable (T) -> Unit,
 ) {
-    val ms = rememberMotionMillis(MOTION_APPEAR_MS, UiOptions.POP_MOTION_SCALE)
+    val ms = rememberMotionMillis(baseMs, UiOptions.POP_MOTION_SCALE)
     AnimatedContent(
         targetState = targetState,
         modifier = modifier,
