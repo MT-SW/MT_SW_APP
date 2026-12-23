@@ -84,7 +84,9 @@ internal fun GameOverCard(points: String, onAgain: () -> Unit, modifier: Modifie
             val tv = LocalTvMode.current
             val again = remember { FocusRequester() }
             if (tv) LaunchedEffect(Unit) { again.requestFocusAfterLayout() }
-            Button(onClick = onAgain, modifier = Modifier.focusRequester(again)) { Text(stringResource(Res.string.game_again)) }
+            Button(onClick = onAgain, modifier = Modifier.focusRequester(again)) {
+                Text(stringResource(Res.string.game_again))
+            }
         }
     }
 }

@@ -74,8 +74,9 @@ class BrowserAssistantMemory : AssistantMemory {
         .sortedBy { it.name }
 
     private fun keep(all: List<MemoryNote>) {
-        val saved =
-            runCatching { localStorage.setItem(NOTES_KEY, json.encodeToString(all.associate { it.name to it.text })) }
+        val saved = runCatching {
+            localStorage.setItem(NOTES_KEY, json.encodeToString(all.associate { it.name to it.text }))
+        }
         if (saved.isFailure) Logger.w { "Assistant memory: the browser storage is full" }
         state.value = all
     }

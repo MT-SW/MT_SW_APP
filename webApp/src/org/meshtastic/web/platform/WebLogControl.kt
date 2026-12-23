@@ -47,26 +47,28 @@ object WebLogControl : AppLogControl {
     override val reportIsDownload: Boolean = true
 
     @Suppress("TooGenericExceptionCaught")
-    override suspend fun buildReport(note: String, withLogs: Boolean, extras: List<Pair<String, ByteArray>>): ReportFile? =
-        try {
-            val text = buildString {
-                appendLine("MT_SW_APP (web) ${MtswRelease.displayName(WebBuildConfig.VERSION_NAME)}")
-                appendLine(window.navigator.userAgent)
-                appendLine("${window.location.protocol} online=${window.navigator.onLine}")
-                appendLine("\n=== Opis ===\n$note")
-                extras.forEach { (name, bytes) ->
-                    appendLine("\n=== $name ===\n${LogSanitizer.sanitize(bytes.decodeToString())}")
-                }
-                if (withLogs) appendLine("\n=== Log ===\n${WebStoredLog.text()}")
+    override suspend fun buildReport(
+        note: String,
+        withLogs: Boolean,
+        extras: List<Pair<String, ByteArray>>,
+    ): ReportFile? = try {
+        val text = buildString {
+            appendLine("MT_SW_APP (web) ${MtswRelease.displayName(WebBuildConfig.VERSION_NAME)}")
+            appendLine(window.navigator.userAgent)
+            appendLine("${window.location.protocol} online=${window.navigator.onLine}")
+            appendLine("\n=== Opis ===\n$note")
+            extras.forEach { (name, bytes) ->
+                appendLine("\n=== $name ===\n${LogSanitizer.sanitize(bytes.decodeToString())}")
             }
-            downloadTextFile(REPORT_NAME, text)
-            ReportFile(REPORT_NAME, REPORT_NAME, text.encodeToByteArray().size / BYTES_PER_KB + 1)
-        } catch (e: Exception) {
-            Logger.w(e) { "Report could not be built" }
-            null
+            if (withLogs) appendLine("\n=== Log ===\n${WebStoredLog.text()}")
         }
+        downloadTextFile(REPORT_NAME, text)
+        ReportFile(REPORT_NAME, REPORT_NAME, text.encodeToByteArray().size / BYTES_PER_KB + 1)
+    } catch (e: Exception) {
+        Logger.w(e) { "Report could not be built" }
+        null
+    }
 
     /** The file is already downloaded; the dialog opens the group. */
-    override fun shareReport(report: ReportFile, target: ReportTarget, text: String) =
-        false
+    override fun shareReport(report: ReportFile, target: ReportTarget, text: String) = false
 }

@@ -137,9 +137,11 @@ fun <T> SwitchMotion(
         contentKey = contentKey,
         transitionSpec = {
             if (ms <= 0) {
-                EnterTransition.None togetherWith ExitTransition.None using SizeTransform(clip = false) { _, _ ->
-                    snap()
-                }
+                EnterTransition.None togetherWith
+                    ExitTransition.None using
+                    SizeTransform(clip = false) { _, _ ->
+                        snap()
+                    }
             } else {
                 val half = ms / 2
                 fadeIn(tween(half, delayMillis = half, easing = Decelerate)) togetherWith

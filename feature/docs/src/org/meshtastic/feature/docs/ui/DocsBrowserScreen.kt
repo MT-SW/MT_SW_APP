@@ -16,7 +16,6 @@
  */
 package org.meshtastic.feature.docs.ui
 
-import org.meshtastic.core.ui.component.fabPosition
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -59,6 +58,7 @@ import org.meshtastic.core.ui.component.ProgressSpinner
 import org.meshtastic.core.ui.component.ScrollbarLazyColumn
 import org.meshtastic.core.ui.component.SosBarAction
 import org.meshtastic.core.ui.component.collapseThen
+import org.meshtastic.core.ui.component.fabPosition
 import org.meshtastic.core.ui.component.rememberMeshtasticSearchBarState
 import org.meshtastic.core.ui.icon.ArrowBack
 import org.meshtastic.core.ui.icon.Icon

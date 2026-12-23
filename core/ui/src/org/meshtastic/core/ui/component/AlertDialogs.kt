@@ -204,7 +204,10 @@ fun MeshtasticDialog(
             ) {
                 Box {
                     if (choices.isNotEmpty() && dismissable && onDismiss != null) {
-                        IconButton(onClick = { dismiss?.invoke() }, modifier = Modifier.align(Alignment.TopEnd).padding(4.dp)) {
+                        IconButton(
+                            onClick = { dismiss?.invoke() },
+                            modifier = Modifier.align(Alignment.TopEnd).padding(4.dp),
+                        ) {
                             Icon(
                                 imageVector = MeshtasticIcons.Close,
                                 contentDescription = stringResource(Res.string.close),
@@ -262,8 +265,7 @@ fun MeshtasticDialog(
                         if (choices.isEmpty() && (onDismiss != null || onConfirm != null)) {
                             if (tvMode) LaunchedEffect(Unit) { initialFocus.requestFocusAfterLayout() }
                             Row(
-                                modifier =
-                                Modifier.fillMaxWidth().padding(top = 20.dp).offset(x = buttonsEdgeShift()),
+                                modifier = Modifier.fillMaxWidth().padding(top = 20.dp).offset(x = buttonsEdgeShift()),
                                 horizontalArrangement = buttonsArrangement(0.dp),
                             ) {
                                 // A remote starts on the safe button: the dismiss one, or the only one there is.
@@ -297,8 +299,7 @@ fun MeshtasticDialog(
 }
 
 /** The buttons of a window stand closer to its edge than the text does. */
-@Composable
-private fun buttonsEdgeShift(): Dp = if (buttonsOnLeft()) -BUTTONS_SHIFT_DP.dp else BUTTONS_SHIFT_DP.dp
+@Composable private fun buttonsEdgeShift(): Dp = if (buttonsOnLeft()) -BUTTONS_SHIFT_DP.dp else BUTTONS_SHIFT_DP.dp
 
 private const val BUTTONS_SHIFT_DP = 12
 

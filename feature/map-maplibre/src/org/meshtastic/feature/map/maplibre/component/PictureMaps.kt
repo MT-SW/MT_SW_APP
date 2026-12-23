@@ -19,5 +19,4 @@ package org.meshtastic.feature.map.maplibre.component
 import androidx.compose.runtime.Composable
 
 /** Whether maps made of pictures are downloaded for use without network. Null while that is being read. */
-@Composable
-internal expect fun rememberHasPictureMaps(): Boolean?
+@Composable internal expect fun rememberHasPictureMaps(): Boolean?

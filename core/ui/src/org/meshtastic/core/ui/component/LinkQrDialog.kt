@@ -56,7 +56,8 @@ fun LinkQrDialog(url: String, onDismiss: () -> Unit, modifier: Modifier = Modifi
         text = {
             Column(
                 // An address too long for a QR code can be taller than the screen; focus lets a TV remote scroll it.
-                modifier = Modifier.fillMaxWidth().verticalScrollWithBar(rememberScrollState()).focusable(enabled = !showsQr),
+                modifier =
+                Modifier.fillMaxWidth().verticalScrollWithBar(rememberScrollState()).focusable(enabled = !showsQr),
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {

@@ -123,8 +123,7 @@ fun WaypointInfoDialog(
                 if (onDeleteForMe != null) {
                     TextButton(
                         onClick = onDeleteForMe,
-                        colors =
-                        ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.error),
+                        colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.error),
                     ) {
                         Text(text = stringResource(Res.string.delete_for_me))
                     }

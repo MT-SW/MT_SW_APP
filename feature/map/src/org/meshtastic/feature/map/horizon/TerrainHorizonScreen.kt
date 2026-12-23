@@ -224,6 +224,7 @@ private val BandShares = listOf(0.5f, 0.38f, 0.26f, 0.15f)
 private val BuildingColor = Color(0xFF9AA5B1)
 
 // MT_SW: glass look of the buildings (wall gradient, outline, sheen on the roof).
+
 /** How far one press of a remote arrow turns the view. */
 private const val REMOTE_TURN_DEG = 15
 

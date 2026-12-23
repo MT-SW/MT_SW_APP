@@ -153,7 +153,8 @@ class MeshService : Service() {
     }
 
     private fun currentServiceType(): Int = ForegroundStartPolicy.foregroundServiceType(
-        // MT_SW: always claimed, as before. SOS, route recording and the node guard read the position in the background
+        // MT_SW: always claimed, as before. SOS, route recording and the node guard read the position in the
+        // background
         // too, and BackgroundLocationUse does not know about them.
         locationInUse = true,
         hasLocationPermission = hasLocationPermission(precise = true),

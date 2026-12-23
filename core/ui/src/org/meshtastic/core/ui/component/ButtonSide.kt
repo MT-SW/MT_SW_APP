@@ -31,12 +31,10 @@ import org.meshtastic.core.model.UiOptions
 import org.meshtastic.core.ui.theme.rememberUiOptions
 
 /** MT_SW: true when the person asked for the buttons on the left (for the left-handed). */
-@Composable
-fun buttonsOnLeft(): Boolean = rememberUiOptions()[UiOptions.BUTTON_SIDE] == UiOptions.BUTTON_SIDE_LEFT
+@Composable fun buttonsOnLeft(): Boolean = rememberUiOptions()[UiOptions.BUTTON_SIDE] == UiOptions.BUTTON_SIDE_LEFT
 
 /** The edge of a column the buttons stand at: the right one, or the left one for the left-handed. */
-@Composable
-fun buttonsAlignment(): Alignment.Horizontal = if (buttonsOnLeft()) Alignment.Start else Alignment.End
+@Composable fun buttonsAlignment(): Alignment.Horizontal = if (buttonsOnLeft()) Alignment.Start else Alignment.End
 
 /** The arrangement of a row of buttons at the chosen edge. */
 @Composable

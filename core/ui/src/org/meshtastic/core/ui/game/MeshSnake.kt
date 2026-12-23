@@ -202,7 +202,8 @@ internal fun MeshSnake(best: Int, onScore: (Int) -> Unit) {
             .onFocusChanged { boardFocused = it.isFocused }
             .onPreviewKeyEvent { event ->
                 if (tv) {
-                    // A remote: OK starts and stops; while the game stands, the arrows leave the board for its buttons.
+                    // A remote: OK starts and stops; while the game stands, the arrows leave the board for its
+                    // buttons.
                     if (boardFocused && event.key.isRemoteOk()) {
                         if (event.type == KeyEventType.KeyDown && !over) running = !running
                         return@onPreviewKeyEvent true

@@ -189,7 +189,11 @@ fun NeighborInfoLogScreen(viewModel: MetricsViewModel, onNavigateUp: () -> Unit,
                                     }
                             },
                         )
-                        DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }, matchAnchorWidth = false) {
+                        DropdownMenu(
+                            expanded = expanded,
+                            onDismissRequest = { expanded = false },
+                            matchAnchorWidth = false,
+                        ) {
                             DeleteItem {
                                 // A request's reply goes too, or it would reappear as received.
                                 viewModel.deleteLog(entry.log.uuid)

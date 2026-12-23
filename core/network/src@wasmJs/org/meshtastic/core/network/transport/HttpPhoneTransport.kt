@@ -177,6 +177,7 @@ class HttpPhoneTransport(private val baseUrls: List<String>, override val identi
         const val MAX_FAILURES = 5
         val PROTOBUF = ContentType("application", "x-protobuf")
         val CONNECT_TIMEOUT: Duration = 30.seconds
+
         // A radio's web server answers one request at a time, and over a VPN an answer can take long.
         val REQUEST_TIMEOUT: Duration = 30.seconds
         val MIN_POLL: Duration = 100.milliseconds

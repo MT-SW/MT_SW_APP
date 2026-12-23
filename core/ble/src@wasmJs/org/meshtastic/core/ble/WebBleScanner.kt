@@ -64,8 +64,10 @@ class WebBleScanner(private val loggingConfig: BleLoggingConfig) : BleScanner {
         val peripheral =
             when {
                 address != null -> grantedPeripheral(address)
+
                 // Only the label printer looks without a service: it advertises none, so it is picked by its name.
                 serviceUuid == null -> pickLabelPrinter()
+
                 else -> pick(serviceUuid)
             }
         if (peripheral != null) emit(peripheral.toBleDevice())

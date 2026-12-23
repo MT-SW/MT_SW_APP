@@ -183,15 +183,13 @@ fun Modifier.revealFromStart(key: Any? = Unit): Modifier {
 
 /** A colour that changes smoothly to [target] (signal quality and the like); at once when the animations are off. */
 @Composable
-fun rememberAnimatedColor(target: Color): Color {
-    return animateColorAsState(target, motionSpec(COLOR_MS), label = "valueColor").value
-}
+fun rememberAnimatedColor(target: Color): Color =
+    animateColorAsState(target, motionSpec(COLOR_MS), label = "valueColor").value
 
 /** A number that counts smoothly to [target] (battery level and the like); at once when the animations are off. */
 @Composable
-fun rememberAnimatedFloat(target: Float): Float {
-    return animateFloatAsState(target, motionSpec(NUMBER_MS), label = "valueNumber").value
-}
+fun rememberAnimatedFloat(target: Float): Float =
+    animateFloatAsState(target, motionSpec(NUMBER_MS), label = "valueNumber").value
 
 /**
  * An expandable part (a section, a card's details) that opens and closes smoothly, by the card and window animation
@@ -214,7 +212,12 @@ fun ExpandMotion(
         } else {
             expandVertically(tween(ms, easing = Decelerate)) + fadeIn(tween(ms, easing = Decelerate))
         },
-        exit = if (ms <= 0) ExitTransition.None else shrinkVertically(tween(ms, easing = Decelerate)) + fadeOut(tween(ms, easing = Decelerate)),
+        exit =
+        if (ms <= 0) {
+            ExitTransition.None
+        } else {
+            shrinkVertically(tween(ms, easing = Decelerate)) + fadeOut(tween(ms, easing = Decelerate))
+        },
     ) {
         Column(verticalArrangement = Arrangement.spacedBy(spacing)) { content() }
     }

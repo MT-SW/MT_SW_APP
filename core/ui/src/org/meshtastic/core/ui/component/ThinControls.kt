@@ -131,7 +131,8 @@ private fun ThinSwitch(
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
 ) {
-    val progress by animateFloatAsState(if (checked) 1f else 0f, motionSpec(SWITCH_ANIMATION_MILLIS), label = "thinSwitch")
+    val progress by
+        animateFloatAsState(if (checked) 1f else 0f, motionSpec(SWITCH_ANIMATION_MILLIS), label = "thinSwitch")
     val alpha = if (enabled) 1f else DISABLED_ALPHA
     val edge = lerp(thinTrackColor(), themeAccent(), progress).copy(alpha = alpha)
     val tint = themeAccent().copy(alpha = ON_TINT_ALPHA * progress * alpha)
@@ -197,7 +198,8 @@ private fun ThinCheckbox(
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
 ) {
-    val progress by animateFloatAsState(if (checked) 1f else 0f, motionSpec(SWITCH_ANIMATION_MILLIS), label = "thinCheckbox")
+    val progress by
+        animateFloatAsState(if (checked) 1f else 0f, motionSpec(SWITCH_ANIMATION_MILLIS), label = "thinCheckbox")
     val alpha = if (enabled) 1f else DISABLED_ALPHA
     val edge = lerp(thinTrackColor(), themeAccent(), progress).copy(alpha = alpha)
     val mark = themeAccent().copy(alpha = progress * alpha)
@@ -349,7 +351,8 @@ private fun ThinRadioButton(
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
 ) {
-    val progress by animateFloatAsState(if (selected) 1f else 0f, motionSpec(SWITCH_ANIMATION_MILLIS), label = "thinRadio")
+    val progress by
+        animateFloatAsState(if (selected) 1f else 0f, motionSpec(SWITCH_ANIMATION_MILLIS), label = "thinRadio")
     val alpha = if (enabled) 1f else DISABLED_ALPHA
     val edge = lerp(thinTrackColor(), themeAccent(), progress).copy(alpha = alpha)
     val mark = themeAccent().copy(alpha = progress * alpha)

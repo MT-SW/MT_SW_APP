@@ -46,15 +46,16 @@ object WebSosAlarmSound : SosAlarmSound {
 }
 
 @Suppress("UnusedParameter") // read by name inside the js() body
-private fun playLoop(wav: Int8Array, onRefused: () -> Unit): JsAny = js(
-    """{
+private fun playLoop(wav: Int8Array, onRefused: () -> Unit): JsAny =
+    js(
+        """{
         const url = URL.createObjectURL(new Blob([wav], { type: 'audio/wav' }));
         const audio = new Audio(url);
         audio.loop = true;
         audio.play().catch(() => onRefused());
         return audio;
     }""",
-)
+    )
 
 @Suppress("UnusedParameter") // read by name inside the js() body
 private fun stopPlayer(player: JsAny): Unit = js("{ player.pause(); URL.revokeObjectURL(player.src); }")

@@ -168,10 +168,18 @@ private fun GlassMenuItem(
     val ms = rememberMotionMillis(MOTION_APPEAR_MS, UiOptions.POP_MOTION_SCALE)
     AnimatedVisibility(
         visible = expanded,
-        enter = if (ms > 0) fadeIn(tween(ms, easing = Decelerate)) + scaleIn(tween(ms, easing = Decelerate)) else
-            EnterTransition.None,
-        exit = if (ms > 0) fadeOut(tween(ms, easing = Decelerate)) + scaleOut(tween(ms, easing = Decelerate)) else
-            ExitTransition.None,
+        enter =
+        if (ms > 0) {
+            fadeIn(tween(ms, easing = Decelerate)) + scaleIn(tween(ms, easing = Decelerate))
+        } else {
+            EnterTransition.None
+        },
+        exit =
+        if (ms > 0) {
+            fadeOut(tween(ms, easing = Decelerate)) + scaleOut(tween(ms, easing = Decelerate))
+        } else {
+            ExitTransition.None
+        },
     ) {
         Row(
             modifier =

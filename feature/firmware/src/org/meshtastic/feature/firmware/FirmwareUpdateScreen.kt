@@ -1630,7 +1630,6 @@ private fun VersionPicker(
     }
 }
 
-
 /** A label with a line in a long list: the maker of the boards below it, or the series of the versions below it. */
 @Composable
 private fun GroupHeader(label: String) {

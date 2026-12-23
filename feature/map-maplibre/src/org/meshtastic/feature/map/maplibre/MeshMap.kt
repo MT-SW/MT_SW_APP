@@ -445,9 +445,11 @@ fun MeshMap(
                                     val finger = event.screenOffset.dividedBy(scale)
                                     val tap = event.correctedPosition(mapState, shown)
                                     logTap(event, tap, shown, mapState, scale)
-                                    // A tap on a node's name bubble belongs to the node, whatever the zoom or rotation;
+                                    // A tap on a node's name bubble belongs to the node, whatever the zoom or
+                                    // rotation;
                                     // the
-                                    // check needs the map's answer, so it runs beside the event and the rest of the tap
+                                    // check needs the map's answer, so it runs beside the event and the rest of the
+                                    // tap
                                     // (waypoints, planner) is only given the taps that hit no node.
                                     scope.launch {
                                         val onNode =

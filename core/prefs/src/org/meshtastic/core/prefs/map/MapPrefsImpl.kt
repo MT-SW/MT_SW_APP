@@ -48,7 +48,9 @@ class MapPrefsImpl(private val dataStore: MapDataStore, dispatchers: CoroutineDi
     private val scope = CoroutineScope(SupervisorJob() + dispatchers.default)
 
     override val mapStyle: StateFlow<Int> =
-        dataStore.data.map { it[KEY_MAP_STYLE_PREF] ?: NO_MAP_CHOSEN }.stateIn(scope, SharingStarted.Eagerly, NO_MAP_CHOSEN)
+        dataStore.data
+            .map { it[KEY_MAP_STYLE_PREF] ?: NO_MAP_CHOSEN }
+            .stateIn(scope, SharingStarted.Eagerly, NO_MAP_CHOSEN)
 
     override fun setMapStyle(style: Int) {
         scope.launch { dataStore.edit { it[KEY_MAP_STYLE_PREF] = style } }
@@ -271,6 +273,7 @@ class MapPrefsImpl(private val dataStore: MapDataStore, dispatchers: CoroutineDi
         private const val DEFAULT_COVERAGE_RANGE_KM = 20
 
         val KEY_MESH_HUD_COACH_SEEN_PREF = booleanPrefsKey("mesh_hud_coach_seen")
+
         /** Nothing picked from the list yet: the map then follows the light or dark theme. */
         const val NO_MAP_CHOSEN = -1
         val KEY_MAP_STYLE_PREF = intPrefsKey("map_style_id")

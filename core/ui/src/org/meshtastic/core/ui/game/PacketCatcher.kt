@@ -223,7 +223,8 @@ internal fun PacketCatcher(best: Int, onScore: (Int) -> Unit) {
             .onPreviewKeyEvent { event ->
                 val down = event.type == KeyEventType.KeyDown
                 if (tv) {
-                    // A remote: OK starts and stops; while the game stands, the arrows leave the board for its buttons.
+                    // A remote: OK starts and stops; while the game stands, the arrows leave the board for its
+                    // buttons.
                     if (boardFocused && event.key.isRemoteOk()) {
                         if (down && lives > 0) running = !running
                         return@onPreviewKeyEvent true

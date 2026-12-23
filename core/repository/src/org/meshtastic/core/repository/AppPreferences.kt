@@ -244,7 +244,10 @@ interface UiPrefs {
 
     fun setAndroidWidgetSecond(content: Int)
 
-    /** MT_SW: iPhone/iPad show the card of a connected radio (lock screen, notification centre, Dynamic Island). Null until read. */
+    /**
+     * MT_SW: iPhone/iPad show the card of a connected radio (lock screen, notification centre, Dynamic Island). Null
+     * until read.
+     */
     val liveActivity: StateFlow<Boolean?>
 
     fun setLiveActivity(enabled: Boolean)

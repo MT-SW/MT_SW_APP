@@ -907,24 +907,24 @@ fun MessageSearchBar(
         actions = {
             SideMotion(visible = query.isNotEmpty() && resultCount > 0) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(
-                    text = "${currentIndex + 1} / $resultCount",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.padding(end = 4.dp),
-                )
-                IconButton(onClick = onPrevious) {
-                    Icon(
-                        imageVector = MeshtasticIcons.KeyboardArrowUp,
-                        contentDescription = stringResource(Res.string.search_messages),
+                    Text(
+                        text = "${currentIndex + 1} / $resultCount",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.padding(end = 4.dp),
                     )
-                }
-                IconButton(onClick = onNext) {
-                    Icon(
-                        imageVector = MeshtasticIcons.KeyboardArrowDown,
-                        contentDescription = stringResource(Res.string.search_messages),
-                    )
-                }
+                    IconButton(onClick = onPrevious) {
+                        Icon(
+                            imageVector = MeshtasticIcons.KeyboardArrowUp,
+                            contentDescription = stringResource(Res.string.search_messages),
+                        )
+                    }
+                    IconButton(onClick = onNext) {
+                        Icon(
+                            imageVector = MeshtasticIcons.KeyboardArrowDown,
+                            contentDescription = stringResource(Res.string.search_messages),
+                        )
+                    }
                 }
             }
             SideMotion(visible = query.isNotEmpty()) {

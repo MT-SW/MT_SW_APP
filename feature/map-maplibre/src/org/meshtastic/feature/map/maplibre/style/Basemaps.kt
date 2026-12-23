@@ -80,7 +80,8 @@ object Basemaps {
         (listOf(Liberty, Positron, Dark) + catalogueRasters).sortedByDescending {
             it.id == MapTileCatalogue.OpenStreetMap.id
         } +
-            // Last on purpose: the chosen map is remembered by its place in this list, so the places never move. The menu
+            // Last on purpose: the chosen map is remembered by its place in this list, so the places never move. The
+            // menu
             // shows its own order, see [inMenuOrder].
             OpenStreetMapDark
 

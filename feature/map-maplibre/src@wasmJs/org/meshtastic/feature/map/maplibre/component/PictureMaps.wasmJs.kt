@@ -19,5 +19,4 @@ package org.meshtastic.feature.map.maplibre.component
 import androidx.compose.runtime.Composable
 
 /** The browser keeps no downloaded maps. */
-@Composable
-internal actual fun rememberHasPictureMaps(): Boolean? = false
+@Composable internal actual fun rememberHasPictureMaps(): Boolean? = false

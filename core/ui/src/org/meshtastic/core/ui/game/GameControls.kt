@@ -45,7 +45,8 @@ internal fun Key.isRemoteOk(): Boolean =
 /** The widest the row of buttons under a board gets, so on a big screen they stay near each other. */
 internal val GameButtonsWidth = 420.dp
 
-/** A button under a game board: it acts the moment a finger lands on it, not when the finger is lifted, and the finger
+/**
+ * A button under a game board: it acts the moment a finger lands on it, not when the finger is lifted, and the finger
  * stays with it (the page under it does not scroll away). [onHold] tells when it is pressed and let go.
  */
 @Composable
@@ -96,8 +97,8 @@ internal fun GameButton(
 }
 
 /**
- * A game board under a finger: [onDown] at once where it lands, then [onMove] while it moves. The finger belongs to
- * the board until it is lifted, so the page does not scroll away with it.
+ * A game board under a finger: [onDown] at once where it lands, then [onMove] while it moves. The finger belongs to the
+ * board until it is lifted, so the page does not scroll away with it.
  */
 internal suspend fun PointerInputScope.boardTouch(onDown: (Offset) -> Unit, onMove: (Offset) -> Unit = {}) {
     awaitEachGesture {

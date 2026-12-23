@@ -17,9 +17,6 @@
 package org.meshtastic.ios.widget
 
 import co.touchlab.kermit.Logger
-import kotlin.time.Clock
-import kotlin.time.Duration.Companion.minutes
-import kotlin.time.Duration.Companion.seconds
 import kotlinx.cinterop.BetaInteropApi
 import kotlinx.cinterop.ExperimentalForeignApi
 import kotlinx.coroutines.coroutineScope
@@ -49,6 +46,9 @@ import platform.Foundation.NSUTF8StringEncoding
 import platform.Foundation.NSUserDefaults
 import platform.Foundation.create
 import platform.Foundation.writeToURL
+import kotlin.time.Clock
+import kotlin.time.Duration.Companion.minutes
+import kotlin.time.Duration.Companion.seconds
 
 /** The shared folder of the app and its widget (App Group). */
 internal const val WIDGET_APP_GROUP = "group.pl.sw.mt"
