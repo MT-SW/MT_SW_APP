@@ -18,6 +18,8 @@ package org.meshtastic.core.ui.component
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.withFrameNanos
 import co.touchlab.kermit.Logger
 import kotlin.time.TimeSource
@@ -51,8 +53,9 @@ private const val NANOS_PER_MS = 1_000_000L
  */
 @Composable
 internal fun ScreenTransitionLog(key: Any?, what: () -> String) {
+    val describe by rememberUpdatedState(what)
     LaunchedEffect(key) {
-        val change = what()
+        val change = describe()
         val began = TimeSource.Monotonic.markNow()
         val before = memorySnapshot()
         var firstFrame = -1L
@@ -74,21 +77,20 @@ internal fun ScreenTransitionLog(key: Any?, what: () -> String) {
         } finally {
             val heavy = ScreenFacts.settledAt?.let { (it - began).inWholeMilliseconds }
             val after = memorySnapshot()
-            val line =
-                buildString {
-                    append(change)
-                    append(", first frame $firstFrame ms")
-                    heavy?.let { append(", heavy parts $it ms") }
-                    append(", slow frames $slow, longest $longest ms")
-                    ScreenFacts.items?.let { append(", items $it") }
-                    if (after != null) {
-                        append(", memory ${after.usedMb} MB")
-                        before?.let { append(" (${after.usedMb - it.usedMb} MB)") }
-                        val was = before?.cleanings
-                        if (was != null && after.cleanings != null) append(", cleanings ${after.cleanings - was}")
-                    }
-                    if (!complete) append(", left after ${began.elapsedNow().inWholeMilliseconds} ms")
+            val line = buildString {
+                append(change)
+                append(", first frame $firstFrame ms")
+                heavy?.let { append(", heavy parts $it ms") }
+                append(", slow frames $slow, longest $longest ms")
+                ScreenFacts.items?.let { append(", items $it") }
+                if (after != null) {
+                    append(", memory ${after.usedMb} MB")
+                    before?.let { append(" (${after.usedMb - it.usedMb} MB)") }
+                    val was = before?.cleanings
+                    if (was != null && after.cleanings != null) append(", cleanings ${after.cleanings - was}")
                 }
+                if (!complete) append(", left after ${began.elapsedNow().inWholeMilliseconds} ms")
+            }
             val log = Logger.withTag("Transition")
             if (longest >= STALL_MS) log.w { line } else log.i { line }
         }

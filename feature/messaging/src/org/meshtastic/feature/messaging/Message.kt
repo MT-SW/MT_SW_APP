@@ -1225,10 +1225,10 @@ internal fun MessageInput(
     isHomoglyphEncodingEnabled: Boolean,
     textFieldState: TextFieldState,
     mentionCandidates: ImmutableMap<String, MentionCandidate>,
+    onSendMessage: () -> Unit,
     modifier: Modifier = Modifier,
     maxByteSize: Int = MESSAGE_COMPOSER_MAX_BYTES,
     newestMessageId: Long? = null,
-    onSendMessage: () -> Unit,
     onSchedule: (() -> Unit)? = null,
 ) {
     // MT_SW: sending empties the box at once, but the message reaches the list a moment later. Closing the room above

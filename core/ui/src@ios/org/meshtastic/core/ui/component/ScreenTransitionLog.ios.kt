@@ -24,7 +24,7 @@ private const val BYTES_PER_MB = 1024L * 1024L
 // The objects of the app as they stood after the last cleaning, and how many cleanings there have been.
 @OptIn(NativeRuntimeApi::class, ExperimentalStdlibApi::class)
 internal actual fun memorySnapshot(): MemorySnapshot? {
-    val info = GC.lastGCInfo ?: return null
-    val heap = info.memoryUsageAfter["heap"]?.totalObjectsSizeBytes ?: return null
-    return MemorySnapshot(heap / BYTES_PER_MB, info.epoch)
+    val info = GC.lastGCInfo
+    val heap = info?.memoryUsageAfter?.get("heap")?.totalObjectsSizeBytes
+    return if (info == null || heap == null) null else MemorySnapshot(heap / BYTES_PER_MB, info.epoch)
 }

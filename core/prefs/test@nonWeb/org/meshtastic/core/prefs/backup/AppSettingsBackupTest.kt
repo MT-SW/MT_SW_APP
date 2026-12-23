@@ -127,7 +127,7 @@ class AppSettingsBackupTest {
         val to = stores("to")
         val restored = to.backup.import(SettingsBackupScope.All, Buffer().write(from.export(SettingsBackupScope.All)))
 
-        assertEquals(7, restored)
+        assertEquals(8, restored)
         val ui = to.ui.data.first()
         assertEquals(true, ui[booleanPreferencesKey("floating-nav-bar")])
         assertEquals(3, ui[intPreferencesKey("ui-option-navbar.look")])

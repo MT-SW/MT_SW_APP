@@ -200,9 +200,8 @@ class FieldGuardMonitorImpl(
     /** When our radio itself last heard someone else: not our own packets and not what came over the internet. */
     private fun newestHeardByRadio(): Int {
         val ours = nodeManager.myNodeNum.value
-        return nodeManager.nodeDBbyNodeNum.values
-            .filter { it.num != ours && !it.viaMqtt }
-            .maxOfOrNull { it.lastHeard } ?: 0
+        return nodeManager.nodeDBbyNodeNum.values.filter { it.num != ours && !it.viaMqtt }.maxOfOrNull { it.lastHeard }
+            ?: 0
     }
 
     /**
@@ -211,6 +210,17 @@ class FieldGuardMonitorImpl(
      */
     private suspend fun retryFailed() {
         if (!prefs.autoRetry.value || connection.connectionState.value !is ConnectionState.Connected) return
+        val failed = failedMessages()
+        // One at a time: nothing more goes out until the last one has an outcome.
+        when {
+            inFlight != null -> Unit
+            failed.isEmpty() -> backoff.reset()
+            else -> retryOne(failed)
+        }
+    }
+
+    /** The failed messages of the last day, after taking in how the one sent last has ended. */
+    private suspend fun failedMessages(): List<Pair<String, Message>> {
         val failed = mutableListOf<Pair<String, Message>>()
         var found = false
         for (contact in packetRepository.getContacts().first().keys) {
@@ -222,7 +232,9 @@ class FieldGuardMonitorImpl(
             val awaited = own.firstOrNull { it.uuid == inFlight }
             if (awaited != null) found = true
             when (awaited?.status) {
-                MessageStatus.DELIVERED, MessageStatus.RECEIVED -> {
+                MessageStatus.DELIVERED,
+                MessageStatus.RECEIVED,
+                -> {
                     Logger.i { "Automatic retry: it got through, starting over" }
                     backoff.reset()
                     inFlight = null
@@ -238,12 +250,10 @@ class FieldGuardMonitorImpl(
         }
         // A message deleted in the meantime has no outcome to wait for.
         if (!found) inFlight = null
-        // One at a time: nothing more goes out until the last one has an outcome.
-        if (inFlight != null) return
-        if (failed.isEmpty()) {
-            backoff.reset()
-            return
-        }
+        return failed
+    }
+
+    private suspend fun retryOne(failed: List<Pair<String, Message>>) {
         backoff.failed()
         if (!backoff.isDue()) return
         // The one tried least often first, then the oldest: one that cannot get through does not hold back the rest.
