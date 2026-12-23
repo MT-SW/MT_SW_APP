@@ -1,9 +1,9 @@
 ---
-title: How the MT_SW Signal Meter Works
-parent: User Guide
+title: Comment fonctionne le compteur de signal MT_SW
+parent: Guide de l'utilisateur
 nav_order: 15
-last_updated: 2026-12-02
-description: How the signal meter rates quality from SNR relative to the LoRa modem preset — spread spectrum, presets, and what the bars really mean.
+last_updated: 2026-10-21
+description: Comment le compteur de signal note la qualité à partir du SNR par rapport au préréglage du modem LoRa — étalement de spectre, préréglages et ce que signifient vraiment les barres.
 aliases:
   - signal
   - signal-meter
@@ -11,59 +11,61 @@ aliases:
   - rssi
 ---
 
-# How the MT_SW Signal Meter Works
+# Comment fonctionne le compteur de signal MT_SW
 
-The MT_SW signal meter — the bars or status color next to a node — is calculated differently from the bars on a cell phone or Wi-Fi router. This page explains what it measures and why the same reading can mean something different on another preset.
+Le compteur de signal — les barres ou la couleur d'état à côté d'un nœud — se calcule différemment des barres d'un téléphone portable ou d'un routeur Wi-Fi. Cette page explique ce qu'il mesure et pourquoi le même relevé peut signifier autre chose avec un autre préréglage.
 
-## RSSI and SNR
+## RSSI et SNR
 
-Every time the LoRa radio receives a message, it reports two measurements:
+Chaque fois que la radio LoRa reçoit un message, elle rapporte deux mesures :
 
-- **RSSI (Received Signal Strength Indicator)** — the raw power hitting the antenna.
-- **SNR (Signal-to-Noise Ratio)** — how far the signal stands above the background noise.
+- **RSSI (Received Signal Strength Indicator)** — la puissance brute qui atteint l'antenne.
+- **SNR (Signal-to-Noise Ratio)** — de combien le signal dépasse le bruit de fond.
 
-> 💡 **Tip:** Think of RSSI as how loud a friend is talking and SNR as how easily you can pick their voice out of the noise in the room. A friend shouting at a rock concert can be loud (high RSSI) yet unintelligible (bad SNR), while a whisper in a quiet library is faint (low RSSI) yet perfectly clear (great SNR).
+> 💡 **Astuce :** pensez au RSSI comme à la force de la voix d'un ami, et au SNR comme à la facilité avec laquelle vous distinguez sa voix du bruit dans la pièce. Un ami qui crie dans un concert de rock peut être fort (RSSI élevé) mais incompréhensible (mauvais SNR), tandis qu'un murmure dans une bibliothèque silencieuse est faible (RSSI bas) mais parfaitement clair (excellent SNR).
 
-## Decoding Below the Noise Floor
+## Décoder sous le plancher de bruit
 
-Standard radios such as FM or Wi-Fi lose a signal to static once the background noise is louder than it (a negative SNR). LoRa's spread spectrum modulation lets the radio pull a signal out of the noise even when the noise is louder, so negative SNR values are common and expected in MT_SW — for example, −10 dB means the signal is 10 decibels weaker than the background noise.
+Les radios classiques comme la FM ou le Wi-Fi perdent un signal dans les parasites dès que le bruit de fond est plus fort que lui (un SNR négatif). L'étalement de spectre de LoRa permet à la radio d'extraire un signal du bruit même lorsque celui-ci est plus fort, donc les valeurs de SNR négatives sont courantes et normales sur LoRa — par exemple, −10 dB signifie que le signal est 10 décibels plus faible que le bruit de fond.
 
-Each modem preset has an SNR limit: the lowest SNR at which that preset can still decode a message. Slower presets tolerate a weaker, noisier signal (a more negative limit, longer range); faster presets need a stronger signal (a less negative limit, shorter range). The limit is set by the spreading factor alone, from −7.5 dB at SF7 to −20 dB at SF12. With custom LoRa settings (**Use modem preset** off), the limit is the one for the spreading factor you set.
+Chaque préréglage de modem a une limite de SNR : le SNR le plus bas auquel ce préréglage peut encore décoder un message. Les préréglages plus lents tolèrent un signal plus faible et plus bruyant (une limite plus négative, une portée plus longue) ; les préréglages plus rapides exigent un signal plus fort (une limite moins négative, une portée plus courte).
 
-## Rating Signal Quality
+## Noter la qualité du signal
 
-The app rates signal quality (None, Bad, Fair, or Good) from SNR relative to your radio's SNR limit: its preset's, or its spreading factor's on custom LoRa settings. When RSSI and a noise-floor reading are both available, it also rates the difference between them against that limit and uses the worse rating. Otherwise, it uses SNR alone.
+L'application note la qualité du signal (Aucun, Mauvais, Moyen ou Bon) à partir du SNR par rapport à la limite de SNR du préréglage actif. Lorsque le RSSI et une mesure du plancher de bruit sont tous deux disponibles, elle note aussi l'écart entre les deux par rapport à cette limite et retient la note la plus faible. Sinon, elle n'utilise que le SNR.
 
-Because the rating is relative to the preset, the same SNR rates differently on different presets. An SNR of −16 dB rates Good on Long Fast (SNR limit −17.5 dB) but None on Short Fast (SNR limit −7.5 dB). Let `limit` be your radio's SNR limit:
+Avec une configuration LoRa manuelle (sans préréglage), le plancher provient du facteur d'étalement (SF) de cette configuration, comme pour le préréglage ayant le même SF. Les bandes étroite et lite ont leurs propres limites (étroite de -3/-7/-12 dB en SF7, lite de -5/-10/-15 dB en SF9), réduites de 2,5 dB pour chaque SF plus élevé.
 
-| Level    | Bars | Criteria                                                       | Meaning                                                                                             |
-| -------- | ---- | -------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
-| Bon      | Full | SNR above `limit`                                              | Comfortably above the demodulation floor — a healthy connection.                    |
-| Passable | 3    | less than 5.5 dB below `limit`                 | Decodable, but approaching the floor.                                               |
-| Mauvais  | 2    | 5.5 dB to 7.5 dB below `limit` | At the edge of what the preset can recover.                                         |
-| Aucun    | 1    | more than 7.5 dB below `limit`                 | Far below the preset's floor; further packets from this node are likely to be lost. |
+Comme la note est relative au préréglage, le même SNR n'obtient pas la même note selon le préréglage. Un SNR de −16 dB obtient Bon sur Long Fast (limite de SNR −17,5 dB) mais Aucun sur Short Fast (limite de SNR −7,5 dB). Soit `limit` la limite de SNR du préréglage actif :
 
-The icon never goes blank, so count the bars carefully: a single bar means None, not a weak but usable link, and Good is a solid wedge rather than a set of bars. A gray three-bar icon labeled Unknown is a different state again — the packet carried no SNR measurement at all, which is not the same as measuring one and finding it too weak.
+| Niveau | Barres | Critère | Signification |
+|-------|----------|----------|---------|
+| Bon | Pleine | SNR supérieur à `limit` | Nettement au-dessus du plancher de démodulation — une liaison saine. |
+| Moyen | 3 | moins de 5,5 dB sous `limit` | Décodable, mais proche du plancher. |
+| Mauvais | 2 | de 5,5 dB à 7,5 dB sous `limit` | À la limite de ce que le préréglage peut récupérer. |
+| Aucun | 1 | plus de 7,5 dB sous `limit` | Très en dessous du plancher du préréglage ; les paquets suivants de ce nœud risquent d'être perdus. |
 
-> ℹ️ **Note:** Traceroute and neighbor-info SNR colors use the same limit. RSSI text has separate strength colors: green above −115 dBm, yellow above −120 dBm, orange above −126 dBm, and red at or below −126 dBm.
+L'icône n'est jamais vide, donc comptez bien les barres : une seule barre signifie Aucun, et non une liaison faible mais utilisable, et Bon est un coin plein plutôt qu'un ensemble de barres. Une icône grise à trois barres étiquetée Inconnu est un autre état encore — le paquet ne portait aucune mesure de SNR, ce qui n'est pas la même chose que d'en mesurer une et de la trouver trop faible.
 
-## Diagnosing Local Interference
+> ℹ️ **Remarque :** les couleurs du SNR du traceroute et des informations sur les voisins utilisent elles aussi les limites du préréglage actif. Le texte du RSSI a des couleurs d'intensité distinctes : vert au-dessus de −115 dBm, jaune au-dessus de −120 dBm, orange au-dessus de −126 dBm, et rouge à −126 dBm ou en dessous.
 
-A great RSSI paired with a one- or two-bar rating (None or Bad) points to local interference, not distance. A cheap power supply, a noisy computer, or a nearby transmitter can create enough static to drown out an otherwise strong signal.
+## Diagnostiquer les interférences locales
 
-## Where Signal Information Appears
+Un excellent RSSI associé à une note d'une ou deux barres (Aucun ou Mauvais) signale des interférences locales, et non la distance. Une alimentation électrique bon marché, un ordinateur bruyant ou un émetteur à proximité peuvent créer assez de parasites pour noyer un signal par ailleurs fort.
 
-In the app, signal data appears in several places:
+## Où apparaissent les informations de signal
 
-- **Node list** — a signal-bars icon, shown only for nodes your node heard directly over LoRa. A node reached through a relay shows its hop count instead, because the SNR your node measured describes the last hop, not the whole path
-- **Node detail** — SNR, RSSI, and the quality word in the **Details** card at the top of the screen
-- **Traceroute** — per-hop signal quality for each relay node
-- **Signal Quality** — historical SNR and RSSI data in the metrics charts
+Dans l'application, les données de signal apparaissent à plusieurs endroits :
 
-![Node list entry showing a Good signal rating: 12.5 dB SNR, −42 dBm RSSI, and the green signal-strength icon](../../assets/screenshots/nodes_signal_info.png)
+- **Liste des nœuds** — une icône de barres de signal, affichée uniquement pour les nœuds que votre nœud a entendus directement par LoRa. Un nœud atteint par un relais affiche à la place son nombre de sauts, car le SNR mesuré par votre nœud décrit le dernier saut, et non le chemin complet
+- **Détail du nœud** — SNR, RSSI et le mot de qualité dans la carte **Détails** en haut de l'écran
+- **Traceroute** — qualité du signal par saut pour chaque nœud relais
+- **Qualité du signal** — historique des données SNR et RSSI dans les graphiques de mesures
 
-## Related Topics
+![Entrée de la liste des nœuds affichant une note de signal Bon : SNR de 12,5 dB, RSSI de −42 dBm, et l'icône verte d'intensité du signal](../../assets/screenshots/nodes_signal_info.png)
 
-- [Nodes](nodes) — where signal bars appear in the node list
-- [Node Metrics](node-metrics) — SNR/RSSI history and the per-node signal quality reference
-- [Settings — Radio & User](settings-radio-user) — modem presets and their SNR limits
+## Sujets connexes
+
+- [Nœuds](nodes) — où apparaissent les barres de signal dans la liste des nœuds
+- [Métriques du nœud](node-metrics) — historique SNR/RSSI et référence de qualité du signal par nœud
+- [Paramètres — Radio et utilisateur](settings-radio-user) — préréglages du modem et leurs limites de SNR

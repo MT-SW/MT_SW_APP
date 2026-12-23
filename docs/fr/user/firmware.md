@@ -1,9 +1,9 @@
 ---
-title: Firmware Updates
-parent: User Guide
+title: Mises à jour du micrologiciel
+parent: Guide de l'utilisateur
 nav_order: 13
 last_updated: 2026-12-18
-description: Update your node's firmware over Bluetooth, Wi-Fi, or USB — OTA process, version channels, pre-flight checks, and recovery.
+description: Mettez à jour le micrologiciel de votre nœud par Bluetooth, Wi-Fi ou USB — processus OTA, canaux de version, vérifications préalables et récupération.
 aliases:
   - firmware
   - update
@@ -11,236 +11,297 @@ aliases:
   - flash
 ---
 
-# Firmware Updates
+# Mises à jour du micrologiciel
 
-Keep your MT_SW node up to date with the latest firmware for new features, bug fixes, and security improvements.
+Gardez votre nœud mesh à jour avec le dernier micrologiciel pour les nouvelles fonctions, les corrections de bogues et les améliorations de sécurité.
 
-## Checking for Updates
+## Vérifier les mises à jour
 
-1. Open **Settings** for the connected node and, under **Advanced**, tap **Firmware Update**. The entry appears only for OTA-capable nodes.
-2. The screen opens with a card for your radio: its picture and name, the firmware it runs, and how the selected release compares: **Up to date**, **Version X is available**, or **Version X is older than this firmware** when installing it would downgrade the radio. **Advanced** on the card shows the PlatformIO target and architecture, for support.
-3. Below the card, pick a release channel. The selected release's notes sit under the **Update** button.
+1. Ouvrez les **Paramètres** du nœud connecté et, sous **Avancé**, appuyez sur **Mise à jour du micrologiciel**. Cette entrée n'apparaît que pour les nœuds compatibles OTA.
+2. L'écran s'ouvre avec une carte pour votre radio : son image et son nom, le micrologiciel qu'elle exécute, et la comparaison avec la version choisie : **À jour**, **La version X est disponible**, ou **La version X est plus ancienne que ce micrologiciel** lorsque l'installation rétrograderait la radio. **Avancé** sur la carte affiche la cible PlatformIO et l'architecture, pour l'assistance.
+3. Sous la carte, choisissez un canal de version. Les notes de la version sélectionnée se trouvent sous le bouton **Mettre à jour**.
 
-![The radio card with an update available](../../assets/screenshots/firmware_radio_card.png)
+![La carte de la radio avec une mise à jour disponible](../../assets/screenshots/firmware_radio_card.png)
 
-The app also tells you when the connected node is behind the latest stable release. The **Connect** tab shows a **Firmware update available** card naming the installed and the stable version, and a notification says the same once per node and release. Its button reads **Update** when the app can update the node over the current connection, and opens the Firmware Update screen with the stable release selected. It reads **Open MT_SW_APP Flasher** when the app can't.
+L'application vous indique aussi lorsque le nœud connecté est en retard sur la dernière version stable. L'onglet **Connexion** affiche une carte **Mise à jour du micrologiciel disponible** indiquant la version installée et la version stable, et une notification le signale une fois par nœud et par version. Son bouton affiche **Mettre à jour** lorsque l'application peut mettre à jour le nœud par la connexion actuelle, et ouvre l'écran Mise à jour du micrologiciel avec la version stable sélectionnée. Il affiche **Ouvrir le programmateur MT_SW** lorsque l'application ne le peut pas.
 
-## Update Methods
+## Méthodes de mise à jour
 
-The Firmware Update screen picks the method from how the node is connected. Its **Update** button carries the method's icon: Bluetooth, Wi-Fi or USB.
+L'écran Mise à jour du micrologiciel choisit la méthode selon la façon dont le nœud est connecté. Son bouton **Mettre à jour** porte l'icône de la méthode : Bluetooth, Wi-Fi ou USB.
 
-| Connexion | nRF52                     | ESP32                     | RP2040                   |
-| --------- | ------------------------- | ------------------------- | ------------------------ |
-| Bluetooth | Mise à jour via Bluetooth | Mise à jour via Bluetooth | —                        |
-| Réseau    | —                         | Wi-Fi OTA                 | —                        |
-| USB       | Transfert de fichier USB  | —                         | Transfert de fichier USB |
+| Connexion | nRF52 | ESP32 | RP2040 |
+|---|---|---|---|
+| Bluetooth | BLE OTA | BLE OTA | — |
+| Réseau | — | Wi-Fi OTA | — |
+| USB | Transfert de fichiers USB | — | Transfert de fichiers USB |
 
-Where the table has no method, the screen says firmware updates are not supported over this connection. Connect another way, or use the [Web Flasher](https://flasher.meshtastic.org).
+Lorsque le tableau n'indique aucune méthode, l'écran précise que les mises à jour du micrologiciel ne sont pas prises en charge par cette connexion. Connectez-vous autrement, ou utilisez le [Web Flasher](https://flasher.meshtastic.org).
 
-### OTA (Over-The-Air) via Bluetooth
+### OTA (par les airs) via Bluetooth
 
-The most common update method for Android users:
+La méthode de mise à jour la plus courante pour les utilisateurs Android :
 
-> ⚠️ **Warning:** Interrupting a firmware update can leave the node unable to boot. Keep the phone nearby and both devices powered until the update completes.
+> ⚠️ **Attention :** interrompre une mise à jour du micrologiciel peut empêcher le nœud de démarrer. Gardez le téléphone ou l'ordinateur à proximité et les deux appareils alimentés jusqu'à la fin de la mise à jour.
 
-1. Ensure your node is connected via Bluetooth.
-2. Navigate to the Firmware Update screen.
-3. Pick **Stable**, **Alpha**, **Nightly** or **Local File**, then select the desired firmware version.
-4. Check the **Before you update** list above the button: the radio is charged or plugged in, this device stays close to it, and the app stays open until it finishes. Over Wi-Fi the second line reads "This device and the radio stay on the same network", over USB "The cable stays plugged in".
-5. Tap **Update**. The update starts right away. With **Erase device during update** on, **Erase and update?** asks first. For **Local File** the button reads **Select Local File** and opens the file picker.
-6. Wait for the update to complete. The screen names the step it is on: **Getting your radio ready**, **Sending firmware**, then **Restarting your radio**. While the app is talking to the radio, **Details** shows what it is doing at that moment.
+1. Vérifiez que votre nœud est connecté par Bluetooth.
+2. Ouvrez l'écran Mise à jour du micrologiciel.
+3. Choisissez **Stable**, **Alpha**, **Nightly** ou **Fichier local**, puis sélectionnez la version du micrologiciel souhaitée.
+4. Vérifiez la liste **Avant de mettre à jour, assurez-vous que :** au-dessus du bouton : la radio est chargée ou branchée, votre téléphone ou ordinateur reste à proximité, et l'application reste ouverte jusqu'à la fin. Par Wi-Fi, la deuxième ligne indique « votre téléphone ou ordinateur et l'appareil restent sur le même réseau », par USB « le câble reste branché ».
+5. Appuyez sur **Mettre à jour**. La mise à jour démarre immédiatement. Si **Effacer l'appareil pendant la mise à jour** est activé, **Effacer et mettre à jour ?** demande d'abord confirmation. Pour **Fichier local**, le bouton affiche **Sélectionner le fichier local** et ouvre le sélecteur de fichiers.
+6. Attendez la fin de la mise à jour. L'écran indique l'étape en cours : **Préparation de votre radio**, **Envoi du micrologiciel**, puis **Redémarrage de votre radio**. Pendant que l'application communique avec la radio, **Détails** montre ce qu'elle fait à ce moment.
 
-![The checklist above the Update button](../../assets/screenshots/firmware_checklist.png)
+![La liste de contrôle au-dessus du bouton Mettre à jour](../../assets/screenshots/firmware_checklist.png)
 
-![Sending firmware, with the transfer's progress](../../assets/screenshots/firmware_sending.png)
+![Envoi du micrologiciel, avec la progression du transfert](../../assets/screenshots/firmware_sending.png)
 
-While the update downloads, processes, uploads or verifies, the screen stays on. During an update, including the bootloader review, the system back button or gesture and the arrow in the top bar ask **Stop update?** with **Stop** and **Keep going**. A node that is mid-update stays in update mode until you finish or recover it. You can also tap **Play Chirpy Hop** to play a short runner game: tap to jump, swipe down to crouch. The update's progress stays visible above the game, and back returns to the update screen. When the update finishes or fails, the game stops and offers **Back to update**. Your best score is kept on this device.
+Pendant que la mise à jour se télécharge, se traite, s'envoie ou se vérifie, l'écran reste allumé. Pendant une mise à jour, y compris la vérification du chargeur de démarrage, le bouton retour du système ou le geste, ainsi que la flèche de la barre supérieure, affichent **Arrêter la mise à jour ?** avec **Arrêter** et **Continuer**. Un nœud en cours de mise à jour reste en mode mise à jour jusqu'à ce que vous terminiez ou récupériez la mise à jour. Vous pouvez aussi appuyer sur **Lancer Chirpy Hop** pour jouer à un court jeu de course : appuyez pour sauter, glissez vers le bas pour vous accroupir. La progression de la mise à jour reste visible au-dessus du jeu, et le retour ramène à l'écran de mise à jour. Lorsque la mise à jour se termine ou échoue, le jeu s'arrête et propose **Retour à la mise à jour**. Votre meilleur score est conservé sur cet appareil.
 
-![Firmware checking for updates](../../assets/screenshots/firmware_checking.png)
+![Le micrologiciel recherche des mises à jour](../../assets/screenshots/firmware_checking.png)
 
-Some boards ship with a bootloader that cannot take a Bluetooth update. For these, the screen shows a warning card before you start, with a hint for the board where one exists. **Don't show again for this device** hides it for that node. When a stock nRF bootloader limits how fast the upload can run, the screen says so during the upload, and again on the success screen, with a link to the MT_SW nRF52 Bootloader, which makes Bluetooth updates much faster.
+Certaines cartes sont livrées avec un chargeur de démarrage qui ne peut pas recevoir une mise à jour Bluetooth. Pour celles-ci, l'écran affiche une carte d'avertissement avant de commencer, avec une indication pour la carte lorsqu'elle existe. **Ne plus afficher pour cet appareil** la masque pour ce nœud. Lorsqu'un chargeur de démarrage nRF d'origine limite la vitesse de l'envoi, l'écran le signale pendant l'envoi, puis à nouveau sur l'écran de réussite, avec un lien vers le Meshtastic nRF52 Bootloader, qui rend les mises à jour Bluetooth beaucoup plus rapides.
 
-#### Erase device during update
+#### Effacer l'appareil pendant la mise à jour
 
-Where the app offers it, an **Erase device during update** switch appears above the update button. It is a per-update opt-in and is never remembered.
+Lorsque l'application le propose, un interrupteur **Effacer l'appareil pendant la mise à jour** apparaît au-dessus du bouton de mise à jour. C'est une option activée pour chaque mise à jour, et elle n'est jamais mémorisée.
 
-| Method          | What erasing does                                                                                                                      |
-| --------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| BLE / Wi-Fi OTA | Factory-resets the device once the update is verified. All settings and Bluetooth pairing are removed. |
-| USB             | Wipes the device's flash completely, then installs the selected firmware from scratch.                                 |
+| Méthode | Ce que fait l'effacement |
+|---|---|
+| OTA BLE / Wi-Fi | Rétablit les réglages d'usine de l'appareil une fois la mise à jour vérifiée. Tous les réglages et l'appairage Bluetooth sont supprimés. |
+| USB | Efface complètement la mémoire flash de l'appareil, puis installe le micrologiciel choisi à partir de zéro. |
 
-It is not offered for a local firmware file, during a recovery update, or over USB in the desktop app — the USB erase runs the Android-only maintenance sequence below. Over USB it is offered for nRF52 and RP2040 nodes only, and when the app can't erase one safely, the switch is shown disabled with the reason. Afterwards the device needs setting up — and pairing — again.
+Cette option n'est pas proposée pour un fichier de micrologiciel local ni pendant une mise à jour de récupération ; l'effacement USB suit la séquence de maintenance ci-dessous (Android et ordinateur). Par USB, elle n'est proposée que pour les nœuds nRF52 et RP2040, et lorsque l'application ne peut pas effacer un appareil en toute sécurité, l'interrupteur apparaît désactivé avec la raison. Ensuite, l'appareil doit de nouveau être configuré, puis appairé.
 
-### OTA via Wi-Fi (network-connected ESP32)
+### Matériel inconnu : choisir le type
 
-When an ESP32 node is connected over the network rather than Bluetooth, the app offers **Wi-Fi OTA**, which pushes the same update over TCP:
+Lorsque l'application ne peut pas déterminer le matériel (une carte artisanale / PRIVATE_HW, ou un port ou un appareil choisi sans connexion), l'écran de mise à jour affiche les boutons **ESP32**, **nRF52** et **RP2040**. Le choix détermine l'installeur utilisé ; vous choisissez ensuite votre propre fichier. Un type qui ne peut pas être flashé par la connexion actuelle est grisé. Toutes les versions (par câble lorsque le système le permet). Sans connexion, les boutons n'apparaissent qu'après avoir choisi **Non listé (DIY ou autre)** à la fin de la liste des modèles. La question et cette entrée n'apparaissent qu'avec le fichier local, car il n'existe rien à télécharger pour une telle carte.
 
-1. Connect to the node over the network (see [Connections](connections)).
-2. Open the Firmware Update screen and pick a version.
-3. Tap **Update**. Keep the node and phone on the same network for the whole transfer.
+### ESP32 par Bluetooth sans connexion à l'application
 
-Wi-Fi OTA installs the ESP32 app image, a `.bin` file, rather than the `.uf2` a USB update uses. The app selects the right file from the release for you.
+Un ESP32 fonctionnel qui n'est pas connecté à l'application peut être choisi dans la liste des appareils Bluetooth (onglet « Autre appareil »), avec son modèle, puis flashé avec un fichier. L'application envoie ensuite directement à l'appareil la commande du mode OTA et écrit le fichier par Bluetooth.
 
-### In-App USB Update
+Cela ne fonctionne que si l'appareil possède déjà une partition OTA (cela dépend de la façon dont il a été installé ; l'application ne peut pas la modifier). Sans elle, l'appareil refuse et rien n'est modifié. Cela ne fonctionne pas non plus sur un appareil dont le mode géré est activé. S'il n'y a pas de partition OTA, connectez l'appareil avec un câble et effectuez une installation complète dans l'application (fichier d'usine / complet, ou votre propre fichier complet provenant de notre distribution). Une installation complète efface les réglages, les canaux et les clés, donc sauvegardez d'abord vos données. Ensuite, la partition OTA est présente.
 
-When your nRF52 or RP2040 node is connected over **USB/serial** (rather than Bluetooth), the Firmware Update screen offers **USB File Transfer**. The app restarts the device into update mode, then shows **Update over USB** as numbered steps: the first, putting the radio in update mode, is already done, and **Choose drive** asks for the device's drive, then the app writes the `.uf2` file onto it. On desktop that step reads **Save firmware** and saves the file through a file picker. This option appears only on a USB/serial connection. It is not available over Bluetooth, and ESP32 nodes have no USB update path in the app.
+### OTA par Wi-Fi (ESP32 connecté au réseau)
 
-![Update over USB as numbered steps, as desktop shows them](../../assets/screenshots/firmware_usb_steps.png)
+Lorsqu'un nœud ESP32 est connecté par le réseau plutôt que par Bluetooth, l'application propose **Wi-Fi OTA**, qui envoie la même mise à jour par TCP :
 
-The web app runs the same update over Web Serial: it reboots the node into DFU mode and saves the `.uf2` through the browser's save dialog; pick the node's DFU drive there. Where the browser has no save dialog the file arrives as a download instead, and the update finishes only once you copy it to that drive. It is the only update the web app offers; Bluetooth updates and ESP32 nodes need the Android or desktop app, or the [Web Flasher](https://flasher.meshtastic.org). The release list downloads only on sites the firmware host allows, so a self-hosted copy of the web app updates from a local file.
+1. Connectez-vous au nœud par le réseau (voir [Connexions](connections)).
+2. Ouvrez l'écran Mise à jour du micrologiciel et choisissez une version.
+3. Appuyez sur **Mettre à jour**. Gardez le nœud et votre téléphone ou ordinateur sur le même réseau pendant tout le transfert.
 
-A vendor nRF bootloader supplied as a `.zip` (e.g. RAK WisBlock RAK4631) can't be copied to the drive. Use the app's bootloader upgrade, or flash the `.zip` with a serial DFU tool such as `adafruit-nrfutil`. A bootloader supplied as an `update-....uf2` **can** be installed by copying it to the drive; that is how the app's own bootloader upgrade works. The app surfaces a hint when the serial-only route applies.
+Le Wi-Fi OTA installe l'image de l'application ESP32, un fichier `.bin`, plutôt que le `.uf2` utilisé par une mise à jour USB. L'application sélectionne pour vous le bon fichier dans la version.
 
-### Factory Erase and Bootloader Upgrade
+#### Première fois sur un ESP32 avec le micrologiciel MT_SW : le fichier complet (`-full.bin`)
 
-On a **USB/serial** connection, nRF52 and RP2040 devices can be wiped as part of an update — that is the **Erase device during update** opt-in described earlier on this page. nRF52 devices additionally offer **Upgrade bootloader** where an upgraded bootloader is published for the board; RP2040 devices run no Adafruit bootloader, so they never see it. The upgrade installs the [MT_SW nRF52 Bootloader](https://github.com/meshtastic/nRF52_Bootloader) release named on the card.
+La mise à jour à distance (OTA) depuis cette application ne fonctionne sur un ESP32 qu'après avoir flashé une fois un fichier complet spécial (`-full.bin`).
 
-Both are Android-only. They depend on Android's update-drive checks, so the desktop app does not show them — use the [Web Flasher](https://flasher.meshtastic.org) there instead.
+- Flashez ce fichier depuis une page web : le web flasher d'origine ou un autre. Le flasher depuis cette application ne fonctionnera pas.
+- **Attention :** ce fichier efface tous les réglages de l'appareil. Faites d'abord une sauvegarde des réglages, puis flashez le fichier, puis restaurez les réglages.
+- Ensuite, chaque mise à jour suivante par Wi-Fi fonctionne depuis cette application.
+- Si vous avez déjà flashé le micrologiciel d'origine avec le web flasher et utilisé l'option d'effacement, c'est déjà fait et vous pouvez mettre à jour immédiatement.
+- Si vous avez besoin d'un `-full.bin` pour votre appareil, demandez à l'équipe MT_SW et indiquez le matériel que vous avez.
 
-Select a firmware version before either one: the app hides both until a release is chosen, because the firmware is reinstalled after the device is wiped or the new bootloader is written.
+Les mêmes informations s'affichent sur l'écran Mise à jour du micrologiciel lorsque vous choisissez **Fichier local** pour un ESP32.
 
-Both a USB erase and a bootloader upgrade write two files in turn, so you are asked to choose the device's update drive twice: once for the erase or bootloader image, then again for the firmware. Each pass shows its numbered steps. An erase starts as soon as you tap **Choose drive** and pick the drive; a bootloader upgrade first shows the installed and latest versions, and nothing is written until you tap **Install bootloader**. **Skip** reinstalls the firmware without it.
+### ESP32 par USB (Android et ordinateur)
 
-The app reads `INFO_UF2.TXT` from the drive you select to confirm it really is the device's update drive and to identify the board before writing anything.
+**Choix et outils :** « Mise à jour logicielle » ou « Installation complète » ; les réglages avancés se trouvent derrière l'engrenage.
 
-For a bootloader upgrade, the app also reads the installed bootloader version from `INFO_UF2.TXT` and shows it next to the latest release before writing anything. When the running firmware doesn't report its bootloader, the installed version appears only once the device has restarted into update mode. If the two match, the bootloader is left as it is: tap **Next** to reinstall the firmware. Otherwise choose **Install bootloader** to write it, or **Skip** to reinstall the firmware without changing it.
+**Outils ESP32 (Android et ordinateur).** Sauvegarde automatique des réglages avant le flashage (désactivable), vérification que le fichier correspond à la partition, sauvegarde complète de la mémoire dans un fichier, informations sur la puce et moniteur série. Non testé sur un appareil. Les sauvegardes contiennent les clés de l'appareil, ne les partagez pas.
 
-![The installed and latest bootloader before anything is written](../../assets/screenshots/firmware_bootloader_review.png)
+**Autres options USB pour ESP32.** Derrière l'engrenage ESP32 : envoi compressé (activé par défaut), vitesse jusqu'à 921600, adresses prêtes pour des fichiers supplémentaires et effacement de la mémoire avec confirmation. La taille de la mémoire flash est lue depuis la puce. Non testé sur un appareil.
 
-On nRF52 the app must already know which Bluetooth stack your device uses before it starts, because it can't read the bootloader until the device has rebooted. If it can't confirm the stack, it refuses to erase and points you at the [Web Flasher](https://flasher.meshtastic.org) instead. In the Web Flasher, choosing the wrong Bluetooth stack can leave the node recoverable only with a hardware programmer.
+**Installation propre depuis une version par USB.** Lorsque l'installation complète est activée, l'application télécharge elle-même le fichier .factory.bin de l'appareil. Non testé sur un appareil.
 
-Once the drive is readable, how an nRF52 device is erased depends on its bootloader:
+Connectez l'appareil avec un câble et connectez-vous à lui par USB. Un simple fichier d'application n'écrit que l'application. Les fichiers d'usine et complets nécessitent « Installation complète ». Le mode avancé permet une adresse, des fichiers supplémentaires, l'effacement de la mémoire flash (installation complète uniquement) et une écriture plus rapide. L'iPhone et l'iPad ne le permettent pas.
 
-- **Newer bootloaders erase themselves.** A bootloader that advertises factory-erase support in `INFO_UF2.TXT` (OTAFIX 2.4 and later) takes a single, board-agnostic erase file. The bootloader wipes your settings, channels, keys and the stored node list itself, leaves the installed firmware in place, and comes back as an update drive a second or two later for the firmware file. There is no Bluetooth-stack choice to get wrong on this path.
-- **Older bootloaders need a Bluetooth-stack-specific erase.** On these the app writes a small erase program matched to your device's Bluetooth stack, then starts it over the serial port. If the drive reports a different stack than expected, the app refuses rather than guessing.
+### Mise à jour USB dans l'application
 
-The app picks the path from what the drive reports; you don't choose it.
+Lorsque votre nœud nRF52 ou RP2040 est connecté par **USB/série** (et non par Bluetooth), l'écran Mise à jour du micrologiciel propose **Transfert de fichiers USB**. L'application redémarre l'appareil en mode mise à jour, puis affiche **Mise à jour par USB** sous forme d'étapes numérotées : la première, mettre la radio en mode mise à jour, est déjà faite, et **Choisir le lecteur** demande le lecteur de l'appareil, puis l'application écrit le fichier `.uf2` dessus. Sur ordinateur, cette étape s'intitule **Enregistrer le micrologiciel** et enregistre le fichier via un sélecteur de fichiers. Cette option n'apparaît que sur une connexion USB/série. Elle n'est pas disponible par Bluetooth, et les nœuds ESP32 n'ont pas de chemin de mise à jour USB dans l'application.
 
-### Bootloader version and upgrade over Bluetooth
+![Mise à jour par USB en étapes numérotées, telle qu'affichée sur ordinateur](../../assets/screenshots/firmware_usb_steps.png)
 
-An nRF52 node on firmware that reports its bootloader version shows it while it runs. The device card on the firmware screen then shows a **Bootloader** row with the latest release beside it, on any connection. Every bootloader before 2.6.0 reports the same value, so those read **Bootloader: older than 2.6.0**. A node that reports no version shows no row. A node that reports the latest release isn't offered an upgrade.
+L'application web effectue la même mise à jour par Web Serial : elle redémarre le nœud en mode DFU et enregistre le `.uf2` par la boîte d'enregistrement du navigateur ; choisissez là le lecteur DFU du nœud. Lorsque le navigateur n'a pas de boîte d'enregistrement, le fichier arrive sous forme de téléchargement, et la mise à jour ne se termine qu'une fois vous l'avez copié sur ce lecteur. C'est la seule mise à jour proposée par l'application web ; les mises à jour Bluetooth et les nœuds ESP32 nécessitent l'application Android ou ordinateur, ou le [Web Flasher](https://flasher.meshtastic.org). La liste des versions ne se télécharge que sur les sites autorisés par l'hôte des micrologiciels, donc une copie auto-hébergée de l'application web se met à jour depuis un fichier local.
 
-The screen offers **Upgrade bootloader** over Bluetooth when all of these hold:
+Un chargeur de démarrage nRF du fabricant fourni sous forme de `.zip` (par ex. RAK WisBlock RAK4631) ne peut pas être copié sur le lecteur. Utilisez la mise à niveau du chargeur de démarrage de l'application, ou flashez le `.zip` avec un outil DFU série comme `adafruit-nrfutil`. Un chargeur de démarrage fourni sous forme de `update-....uf2` **peut** être installé en le copiant sur le lecteur ; c'est ainsi que fonctionne la mise à niveau du chargeur de démarrage de l'application. L'application affiche une indication lorsque la voie série seule s'applique.
 
-- the node is connected over Bluetooth
-- it reports a bootloader older than the latest release
-- a firmware version is selected
+### Effacement d'usine et mise à niveau du chargeur de démarrage
 
-Unplug the USB cable before starting. With a cable attached, the new bootloader comes up as an update drive, not over Bluetooth, and the app cannot send the firmware.
+Sur une connexion **USB/série**, les appareils nRF52 et RP2040 peuvent être effacés dans le cadre d'une mise à jour : c'est l'option **Effacer l'appareil pendant la mise à jour** décrite plus haut sur cette page. Les appareils nRF52 proposent en plus **Mettre à niveau le chargeur de démarrage** lorsqu'un chargeur de démarrage mis à niveau est publié pour la carte ; les appareils RP2040 n'utilisent aucun chargeur de démarrage Adafruit, donc ils ne le voient jamais. La mise à niveau installe la version du [Meshtastic nRF52 Bootloader](https://github.com/meshtastic/nRF52_Bootloader) indiquée sur la carte.
 
-The app sends the new bootloader over Bluetooth, then reinstalls the selected firmware, because writing the bootloader erases it. The whole upgrade takes about 10 minutes. Afterward the **Bootloader** row shows the latest release.
+Les deux fonctionnent sur Android et ordinateur (sur ordinateur, vous choisissez le dossier du lecteur de l'appareil). L'iPhone et l'iPad ne les ont pas : utilisez le [Web Flasher](https://flasher.meshtastic.org) sur un ordinateur.
 
-Before writing, the app verifies the download and reads the board name from the bootloader. If the package fails verification, nothing is written. Over Bluetooth the upgrade works only on a bootloader that uses Legacy DFU. On any other the update stops with nothing written and the app tries to return the node to its firmware. If it stays in update mode, see [Update Stuck](#update-stuck). If the bootloader names a different board or none, nothing is written and the node restarts into its firmware.
+Sélectionnez une version du micrologiciel avant l'une ou l'autre action : l'application masque les deux tant qu'aucune version n'est choisie, car le micrologiciel est réinstallé après l'effacement de l'appareil ou l'écriture du nouveau chargeur de démarrage.
 
-A node that doesn't come back over Bluetooth after the bootloader is written can be finished either way: install the firmware from its update drive over USB, or unplug it, reset it, and use **Resume firmware update** on the **Connect** tab.
+Un effacement USB comme une mise à niveau du chargeur de démarrage écrivent tour à tour deux fichiers ; on vous demande donc de choisir le lecteur de mise à jour de l'appareil deux fois : une fois pour l'image d'effacement ou du chargeur de démarrage, puis de nouveau pour le micrologiciel. Chaque passe affiche ses étapes numérotées. Un effacement commence dès que vous appuyez sur **Choisir le lecteur** et sélectionnez le lecteur ; une mise à niveau du chargeur de démarrage affiche d'abord les versions installée et la plus récente, et rien n'est écrit tant que vous n'appuyez pas sur **Installer le chargeur de démarrage**. **Ignorer** réinstalle le micrologiciel sans lui.
 
-### What the nRF52 bootloader does
+L'application lit `INFO_UF2.TXT` sur le lecteur que vous avez sélectionné pour confirmer qu'il s'agit bien du lecteur de mise à jour de l'appareil et pour identifier la carte avant d'écrire quoi que ce soit.
 
-Version 2.6.0 and later of the MT_SW nRF52 Bootloader does the following while the update drive is up.
+Pour une mise à niveau du chargeur de démarrage, l'application lit aussi la version installée du chargeur dans `INFO_UF2.TXT` et l'affiche à côté de la dernière version publiée avant d'écrire quoi que ce soit. Lorsque le micrologiciel en cours d'exécution ne signale pas son chargeur de démarrage, la version installée n'apparaît qu'une fois l'appareil redémarré en mode mise à jour. Si les deux correspondent, le chargeur de démarrage reste tel quel : appuyez sur **Suivant** pour réinstaller le micrologiciel. Sinon, choisissez **Installer le chargeur de démarrage** pour l'écrire, ou **Ignorer** pour réinstaller le micrologiciel sans le modifier.
 
-- **Backup.** `CURRENT.UF2` on the drive is a copy of the installed firmware. Copy it off to back up, or back onto the drive to reinstall.
-- **Screen.** On a node with a screen, the title reads BOOTLOADER, ERASE, WRONG FILE or NO FIRMWARE, and a progress bar shows the copy.
-- **Fault report.** After a fault the bootloader records it once, and the app shows **Bootloader reported a fault:** with the `id`, `pc` and `info` values the first time it reads the drive during a USB update.
-- **Wrong file.** A firmware file the board cannot take is refused as WRONG FILE.
-- **Interrupted copy.** If the cable is pulled mid-copy, the node has no firmware. Plug it in again and copy the firmware once more.
-- **Idle.** After 6 minutes with no update activity, a node with firmware boots it. A node with no firmware keeps waiting.
-- **Single-button boards.** The T1000-E and the MeshTracker X1 have no reset button. Hold the button for about 3 seconds while the node powers on to enter update mode. Eject the drive from the computer to leave without copying a file. The app's USB update needs no button.
+![Le chargeur de démarrage installé et le plus récent avant toute écriture](../../assets/screenshots/firmware_bootloader_review.png)
 
-### Other Flashing Options
+Sur nRF52, l'application doit déjà connaître la pile Bluetooth utilisée par votre appareil avant de commencer, car elle ne peut pas lire le chargeur de démarrage tant que l'appareil n'a pas redémarré. Si elle ne peut pas confirmer la pile, elle refuse d'effacer et vous renvoie vers le [Web Flasher](https://flasher.meshtastic.org). Dans le Web Flasher, choisir la mauvaise pile Bluetooth peut ne laisser le nœud récupérable qu'avec un programmateur matériel.
 
-For recovery or when neither OTA nor in-app USB is available:
+Une fois le lecteur lisible, la façon dont un appareil nRF52 est effacé dépend de son chargeur de démarrage :
 
-- Use the [Meshtastic Web Flasher](https://flasher.meshtastic.org)
-- Or the [Meshtastic CLI tool](https://meshtastic.org/docs/getting-started/flashing-firmware) on desktop
+- **Les chargeurs de démarrage récents s'effacent eux-mêmes.** Un chargeur de démarrage qui annonce la prise en charge de l'effacement d'usine dans `INFO_UF2.TXT` (OTAFIX 2.4 et ultérieur) accepte un seul fichier d'effacement indépendant de la carte. Le chargeur de démarrage efface lui-même vos réglages, canaux, clés et la liste des nœuds enregistrés, laisse le micrologiciel installé en place, et revient comme lecteur de mise à jour une ou deux secondes plus tard pour le fichier du micrologiciel. Il n'y a aucun choix de pile Bluetooth à faire sur ce chemin.
+- **Les anciens chargeurs de démarrage nécessitent un effacement propre à la pile Bluetooth.** Sur ces appareils, l'application écrit un petit programme d'effacement adapté à la pile Bluetooth de votre appareil, puis le lance par le port série. Si le lecteur signale une autre pile que celle attendue, l'application refuse au lieu de deviner.
 
-## Version Channels
+L'application choisit le chemin d'après ce que signale le lecteur ; vous ne le choisissez pas.
 
-| Canal         | Description                                                                                                                                                                                       |
-| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Stable        | Recommended for most users; tested releases                                                                                                                                                       |
-| Alpha         | Preview releases; may contain bugs                                                                                                                                                                |
-| Fichier local | Flash a firmware file you select yourself, instead of a downloaded release. The button reads **Select Local File**, and the app asks you to confirm the file name before flashing |
+Comme sur Bluetooth, **Mettre à niveau le chargeur de démarrage** demande quel chargeur installer (voir plus bas) et ce qu'il faut remettre : **votre propre fichier .uf2** ou la version officielle, qui n'est écrite que lorsque vous la choisissez, après un avertissement.
 
-## Pre-Update Checklist
+### Version du chargeur de démarrage et mise à niveau par Bluetooth
 
-Before updating:
+Un nœud nRF52 dont le micrologiciel signale la version de son chargeur de démarrage l'affiche pendant son fonctionnement. La carte de l'appareil sur l'écran du micrologiciel affiche alors une ligne **Chargeur de démarrage** avec la dernière version publiée à côté, quelle que soit la connexion. Tous les chargeurs de démarrage antérieurs à 2.6.0 signalent la même valeur, donc ils affichent **Chargeur de démarrage : antérieur à 2.6.0**. Un nœud qui ne signale aucune version n'affiche aucune ligne.
 
-- [ ] Battery above 50%, recommended. The app itself refuses to start an update only when the node reports 10% or less
-- [ ] A stable connection over the method you're updating with: Bluetooth, Wi-Fi, or USB
-- [ ] Note your current settings (they may reset on major version changes)
-- [ ] Check the release notes for breaking changes
-- [ ] Update the MT_SW app itself, before or alongside firmware updates, to ensure compatibility
+L'écran propose **Mettre à niveau le chargeur de démarrage** par Bluetooth lorsque toutes ces conditions sont réunies :
 
-## Post-Update
+- le nœud est connecté par Bluetooth
 
-After the firmware is written, the app verifies the update and waits for the device to come back online:
+Après avoir appuyé sur le bouton, vous choisissez **quel chargeur de démarrage** installer :
 
-![Restarting your radio while the app waits for it to reconnect](../../assets/screenshots/firmware_verifying.png)
+- **Dernière version** (par défaut). Si l'appareil l'a déjà, rien n'est écrit.
+- **Autre version**, y compris les plus anciennes, depuis la liste des versions lue sur Internet ; le téléchargement est vérifié par sa somme de contrôle.
+- **Fichier de chargeur de démarrage personnel** : `.zip` par Bluetooth, `.uf2` par USB.
 
-Once the update succeeds:
+Le dernier paquet de chargeur de démarrage téléchargé reste dans l'application : le même peut être réinstallé sans Internet, et la liste des versions du dernier téléchargement reste disponible. Le micrologiciel d'origine est toujours téléchargé depuis Internet.
 
-- The node reboots automatically
-- The Bluetooth connection re-establishes
-- Verify your settings are intact
-- Confirm the new version on the radio card at the top of the Firmware Update screen — it's also shown on the node's detail page and the Connections screen
+Sur l'écran de mise à jour, **Chargeurs enregistrés** conserve les paquets pour jusqu'à 5 modèles (une version par modèle) pour les endroits sans Internet. Un paquet enregistré est utilisé automatiquement. Lorsqu'une version plus récente sort, **Mettre à jour** la télécharge pour les modèles enregistrés, **Remplacer** remplace un modèle par un autre et **Supprimer** libère une place. Apportez votre propre fichier de micrologiciel.
 
-![Firmware update success](../../assets/screenshots/firmware_success.png)
+Lors de l'enregistrement, vous choisissez le **modèle et la version**. Lorsqu'une version plus récente sort, l'écran de mise à jour demande s'il faut la télécharger pour tous les modèles enregistrés, pour un seul, ou pas maintenant. **Chargeur de démarrage manuel** (une carte nRF52 artisanale ou sans modèle connu) permet de choisir un modèle et une version, de télécharger une fois ou d'enregistrer, et de l'installer avec votre propre fichier de micrologiciel. Le nom du modèle n'est alors pas vérifié : un mauvais choix peut rendre l'appareil inutilisable.
 
-## Troubleshooting
+**nRF par câble** (Android et ordinateur) : avec un appareil nRF52, connecté ou choisi dans la liste, l'écran de mise à jour propose **Mettre à jour le chargeur de démarrage** et **Effacer** (effacer seulement, ou effacer et installer le micrologiciel). L'application redémarre elle-même l'appareil en mode mise à jour (connecté, ou choisi dans la liste des ports) ; si aucun lecteur n'apparaît, appuyez deux fois sur RESET. Choisissez ensuite le lecteur. Par Bluetooth, un chargeur de démarrage peut aussi être installé sur un appareil choisi sans connexion (**Mettre à jour le chargeur de démarrage**).
 
-### Update Stuck
+**Effacement nRF52 par Bluetooth (toutes les versions).** Le bouton **Effacer** fonctionne aussi par Bluetooth, également sur iPhone/iPad et sans Internet : l'application envoie son propre petit programme, qui efface les réglages, canaux, clés, la liste des nœuds et les appairages sur un nRF52840, puis installe le micrologiciel ou laisse l'appareil en mode mise à jour. Le chargeur de démarrage n'est pas touché ; la mémoire externe n'est pas effacée. Avant tout effacement (même par câble), l'application demande une seconde fois et vous devez cocher une case. Non testé sur un appareil.
 
-If the update appears frozen:
+Mise à jour : un appareil qui redémarre pendant l'écriture sur le lecteur n'est plus signalé comme une erreur ; une indication demande de débrancher l'USB pendant une mise à jour du chargeur de démarrage. Qualité de l'air : indices COV et NOx.
 
-- Give it a minute. After writing the image the app waits up to **60 seconds** for the node to come back and report its new version, so a pause at the verify step is expected.
-- If it is still stuck after that, power-cycle the node.
-- Attempt the update again.
+Jusqu'à 5 versions officielles du micrologiciel peuvent être enregistrées pour le terrain sous l'engrenage de l'écran de mise à jour ; par câble, l'application propose d'installer le micrologiciel après le chargeur de démarrage.
 
-The message **Verification timed out. Device did not reconnect in time.** means the image was written but the node did not come back within that window. **Try again** waits for the node again without writing anything, and **Done** leaves the screen. If the node still doesn't return, power-cycle it, then reopen the Firmware Update screen and check the version on the radio card before re-running the update.
+Les fichiers d'effacement sont enregistrés avec les chargeurs de démarrage sous l'engrenage.
 
-### The update didn't finish
+L'écran n'a qu'un bouton **Mettre à jour le chargeur de démarrage** ; choisir le modèle et la version à la main s'ouvre depuis sa fenêtre (immédiatement par Bluetooth). **Effacer** est grisé lorsqu'il ne peut pas être utilisé.
 
-When an update stops, the screen reads **The update didn't finish** with what to do next. Where the only explanation is a technical error, it says the update stopped before it finished, and **Details** shows that error. **Try again** checks the node again; when a Bluetooth update left it waiting in update mode, the screen offers the recovery update instead.
+Par Bluetooth, le bouton **Mettre à jour le chargeur de démarrage** redémarre lui-même l'appareil en mode mise à jour (toutes les versions).
 
-![Firmware update error](../../assets/screenshots/firmware_error.png)
+Les chargeurs de démarrage enregistrés s'ouvrent depuis l'**engrenage** de la barre supérieure de l'écran de mise à jour, avec n'importe quel appareil (ESP32 aussi) ou sans appareil.
 
-### Your radio didn't go into update mode
+**Attention :** un chargeur de démarrage erroné, endommagé ou plus ancien peut rendre l'appareil définitivement inutilisable. Une autre version ou un fichier personnel nécessite « Je comprends le risque ». L'application ne peut pas vérifier que votre propre fichier convient à la carte.
 
-An nRF52 radio on a bootloader older than 2.6.0 often restarts straight back into its firmware when a Bluetooth update asks it to wait in update mode. The screen says so when all of these hold: the radio took the Bluetooth update's restart request, no scan then found it in update mode, its bootloader is older than 2.6.0 or unreported, and the app has a newer bootloader for that board. Update the bootloader over USB, then try the Bluetooth update again: on Android, connect the radio to the app with a cable and tap **Upgrade bootloader** on **Firmware Updates**; from a computer, follow [Update the nRF52 bootloader](https://meshtastic.org/docs/getting-started/flashing-firmware/nrf52/update-nrf52-bootloader/), the guide **Learn more** opens. If the bootloader is already current, forget the radio in the phone's Bluetooth settings, pair it again and retry: a stale pairing can also keep it from going into update mode.
+L'application demande aussi quoi installer après le chargeur de démarrage : **votre propre fichier OTA .zip** ou la version officielle. La version officielle n'est installée que si vous la choisissez, après un avertissement indiquant que d'autres micrologiciels (par ex. MT_SW_FIRMWARE) perdraient certaines fonctions. Lorsque l'appareil exécute un micrologiciel plus récent que les versions officielles, seul votre propre fichier est proposé.
 
-### Radio Won't Boot After Update
+Débranchez le câble USB avant de commencer. Avec un câble branché, le nouveau chargeur de démarrage apparaît comme lecteur de mise à jour, et non par Bluetooth, et l'application ne peut pas envoyer le micrologiciel.
 
-A Bluetooth update that stops partway can leave the node waiting in bootloader mode. While the app is disconnected, the **Connect** tab then shows a **Finish updating** card naming the node. Tap **Resume firmware update** and keep the node nearby so the app can re-flash it, or dismiss the card if the update can't be finished from the phone.
+L'application envoie le nouveau chargeur de démarrage par Bluetooth, puis installe votre fichier ou la version officielle, car l'écriture du chargeur de démarrage efface celui-ci. L'ensemble de la mise à niveau dure environ 10 minutes. Ensuite, la ligne **Chargeur de démarrage** affiche la dernière version publiée.
 
-If the app told you the Bluetooth update could not be finished, follow the instruction it gave: connect the node over USB and save the firmware onto its update drive. A serial DFU tool such as `adafruit-nrfutil` also works from a computer. A stock nRF bootloader cannot reliably complete an interrupted over-the-air update.
+Avant d'écrire, l'application vérifie le téléchargement et lit le nom de la carte depuis le chargeur de démarrage. Si le paquet échoue à la vérification, rien n'est écrit. Par Bluetooth, la mise à niveau ne fonctionne que sur un chargeur de démarrage qui utilise le DFU Legacy. Sur tout autre, la mise à jour s'arrête sans rien écrire et l'application tente de remettre le nœud sur son micrologiciel. S'il reste en mode mise à jour, voir [Mise à jour bloquée](#update-stuck). Si le chargeur de démarrage indique une autre carte ou aucune, rien n'est écrit et le nœud redémarre sur son micrologiciel.
 
-On the MT_SW nRF52 Bootloader 2.6.0 and later, a dropped Bluetooth update can start over, and where the node waits depends on its power:
+Un nœud qui ne revient pas par Bluetooth après l'écriture du chargeur de démarrage peut être terminé de l'une des deux façons : installez le micrologiciel depuis son lecteur de mise à jour par USB, ou débranchez-le, réinitialisez-le, et utilisez **Reprendre la mise à jour du micrologiciel** dans l'onglet **Connexion**.
 
-- On battery, it waits for the Bluetooth update, so **Resume firmware update** can reach it.
-- Plugged into a computer, it shows NO FIRMWARE and comes up as its update drive, not over Bluetooth. Copy your board's firmware `.uf2` onto the drive, or use the [Web Flasher](https://flasher.meshtastic.org). Unplug it to resume over Bluetooth. The app's USB update cannot start here.
+### Ce que fait le chargeur de démarrage nRF52
 
-Otherwise, if your node fails to boot:
+La version 2.6.0 et ultérieures du Meshtastic nRF52 Bootloader fait ce qui suit pendant que le lecteur de mise à jour est actif.
 
-1. Try connecting via USB to a computer
-2. Use the web flasher in recovery/DFU mode
-3. Flash a known-good firmware version
-4. Check the MT_SW Discord for device-specific recovery steps
+- **Sauvegarde.** `CURRENT.UF2` sur le lecteur est une copie du micrologiciel installé. Copiez-le ailleurs pour sauvegarder, ou remettez-le sur le lecteur pour réinstaller.
+- **Écran.** Sur un nœud avec écran, le titre affiche BOOTLOADER, ERASE, WRONG FILE ou NO FIRMWARE, et une barre de progression montre la copie.
+- **Rapport de panne.** Après une panne, le chargeur de démarrage l'enregistre une seule fois, et l'application affiche **Le chargeur de démarrage a signalé une panne :** avec les valeurs `id`, `pc` et `info` la première fois qu'elle lit le lecteur pendant une mise à jour USB.
+- **Mauvais fichier.** Un fichier de micrologiciel que la carte ne peut pas accepter est refusé avec WRONG FILE.
+- **Copie interrompue.** Si le câble est retiré pendant la copie, le nœud n'a plus de micrologiciel. Rebranchez-le et copiez de nouveau le micrologiciel.
+- **Inactif.** Après 6 minutes sans activité de mise à jour, un nœud qui a un micrologiciel le démarre. Un nœud sans micrologiciel continue d'attendre.
+- **Cartes à un seul bouton.** Le T1000-E et le MeshTracker X1 n'ont pas de bouton de réinitialisation. Maintenez le bouton enfoncé pendant environ 3 secondes pendant la mise sous tension du nœud pour entrer en mode mise à jour. Éjectez le lecteur depuis l'ordinateur pour quitter sans copier de fichier. La mise à jour USB de l'application n'a pas besoin de bouton.
 
-### Compatibility Warnings
+### Autres options de flashage
 
-On connecting, the app compares the node's firmware against two thresholds and reacts differently to each:
+Pour la récupération, ou lorsque ni l'OTA ni la mise à jour USB dans l'application ne sont disponibles :
+- Utilisez le [Meshtastic Web Flasher](https://flasher.meshtastic.org)
+- Ou l'[outil CLI Meshtastic](https://meshtastic.org/docs/getting-started/flashing-firmware) sur ordinateur
 
-| Version du microprogramme                                                                                       | What you see                                  | What happens                                                                                                                                                                                                                                                                                         |
-| --------------------------------------------------------------------------------------------------------------- | --------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Below **2.3.15**                                                                | **Firmware update required.** | The app disconnects from the node. It does not operate against firmware this old.                                                                                                                                                                                    |
-| **2.3.15** up to, but not including, **2.5.14** | **Firmware update required**                  | The node stays connected, but the dialog blocks the rest of the app until the firmware is updated. It names the installed, minimum, and latest stable versions. **Update firmware** opens the Firmware Update screen; **Disconnect** drops the node. |
-| **2.5.14** or newer                                                             | Nothing                                       | —                                                                                                                                                                                                                                                                                                    |
+## Canaux de version
 
-A version string the app cannot parse is ignored rather than treated as too old, so a transient read never disconnects a working node.
+| Canal | Description |
+|---------|-------------|
+| Stable | Recommandé pour la plupart des utilisateurs ; versions testées |
+| Alpha | Versions de prévisualisation ; peuvent contenir des bogues |
+| Fichier local | Flasher un fichier de micrologiciel que vous sélectionnez vous-même, au lieu d'une version téléchargée. Le bouton affiche **Sélectionner le fichier local**, et l'application vous demande de confirmer le nom du fichier avant le flashage |
 
-## Related Topics
+## Liste de contrôle avant la mise à jour
 
-- [Connections](connections) — reconnecting after a firmware update
-- [Flashing firmware guide](https://meshtastic.org/docs/getting-started/flashing-firmware) — full firmware flashing walkthrough on meshtastic.org
-- [Supported devices](https://meshtastic.org/docs/hardware/devices) — check firmware compatibility by device
-- [FAQ](https://meshtastic.org/docs/faq/) — common questions on meshtastic.org
+Avant de mettre à jour :
+- [ ] Batterie au-dessus de 50 %, recommandé. L'application elle-même refuse de démarrer une mise à jour uniquement lorsque le nœud indique 10 % ou moins
+- [ ] Une connexion stable par la méthode que vous utilisez pour la mise à jour : Bluetooth, Wi-Fi ou USB
+- [ ] Notez vos réglages actuels (ils peuvent être réinitialisés lors des changements de version majeure)
+- [ ] Lisez les notes de version pour les changements incompatibles
+- [ ] Mettez à jour l'application MT_SW elle-même, avant ou en même temps que le micrologiciel, pour assurer la compatibilité
+
+## Après la mise à jour
+
+Une fois le micrologiciel écrit, l'application vérifie la mise à jour et attend que l'appareil revienne en ligne :
+
+![Redémarrage de votre radio pendant que l'application attend de la reconnecter](../../assets/screenshots/firmware_verifying.png)
+
+Une fois la mise à jour réussie :
+- Le nœud redémarre automatiquement
+- La connexion Bluetooth se rétablit
+- Vérifiez que vos réglages sont intacts
+- Confirmez la nouvelle version sur la carte de la radio en haut de l'écran Mise à jour du micrologiciel — elle est aussi affichée sur la page de détail du nœud et sur l'écran Connexions
+
+![Mise à jour du micrologiciel réussie](../../assets/screenshots/firmware_success.png)
+
+## Dépannage
+
+### Mise à jour bloquée
+
+Si la mise à jour semble figée :
+- Patientez une minute. Après l'écriture de l'image, l'application attend jusqu'à **60 secondes** que le nœud revienne et signale sa nouvelle version ; une pause à l'étape de vérification est donc normale.
+- S'il est toujours bloqué après cela, éteignez puis rallumez le nœud.
+- Relancez la mise à jour.
+
+Le message **La vérification a expiré. L'appareil ne s'est pas reconnecté à temps.** signifie que l'image a été écrite mais que le nœud n'est pas revenu dans ce délai. **Réessayer** attend de nouveau le nœud sans rien écrire, et **Terminé** quitte l'écran. Si le nœud ne revient toujours pas, éteignez-le puis rallumez-le, rouvrez ensuite l'écran Mise à jour du micrologiciel et vérifiez la version sur la carte de la radio avant de relancer la mise à jour.
+
+### La mise à jour ne s'est pas terminée
+
+Lorsqu'une mise à jour s'arrête, l'écran affiche **La mise à jour ne s'est pas terminée** avec la marche à suivre. Lorsque la seule explication est une erreur technique, il indique que la mise à jour s'est arrêtée avant la fin, et **Détails** affiche cette erreur. **Réessayer** vérifie de nouveau le nœud ; lorsqu'une mise à jour Bluetooth l'a laissé en attente en mode mise à jour, l'écran propose à la place la mise à jour de récupération.
+
+![Erreur de mise à jour du micrologiciel](../../assets/screenshots/firmware_error.png)
+
+### Votre radio n'est pas passée en mode mise à jour
+
+Une radio nRF52 dotée d'un chargeur de démarrage antérieur à 2.6.0 redémarre souvent directement sur son micrologiciel lorsqu'une mise à jour Bluetooth lui demande d'attendre en mode mise à jour. L'écran l'indique lorsque toutes ces conditions sont réunies : la radio a accepté la demande de redémarrage de la mise à jour Bluetooth, aucune recherche n'a alors permis de la trouver en mode mise à jour, son chargeur de démarrage est antérieur à 2.6.0 ou non signalé, et l'application dispose d'un chargeur plus récent pour cette carte. Mettez le chargeur de démarrage à jour par USB, puis relancez la mise à jour Bluetooth : sur Android, connectez la radio à l'application avec un câble et appuyez sur **Mettre à niveau le chargeur de démarrage** dans **Mises à jour du micrologiciel** ; depuis un ordinateur, suivez [Mettre à jour le chargeur de démarrage nRF52](https://meshtastic.org/docs/getting-started/flashing-firmware/nrf52/update-nrf52-bootloader/), le guide qu'ouvre **En savoir plus**. Si le chargeur de démarrage est déjà à jour, oubliez la radio dans les réglages Bluetooth du téléphone, appairez-la de nouveau et réessayez : un appairage périmé peut aussi l'empêcher de passer en mode mise à jour.
+
+### La radio ne démarre pas après la mise à jour
+
+Une mise à jour Bluetooth interrompue en cours de route peut laisser le nœud en attente en mode chargeur de démarrage. Lorsque l'application est déconnectée, l'onglet **Connexion** affiche alors une carte **Terminer la mise à jour** qui nomme le nœud. Appuyez sur **Reprendre la mise à jour du micrologiciel** et gardez le nœud à proximité pour que l'application puisse le reflasher, ou fermez la carte si la mise à jour ne peut pas être terminée depuis le téléphone.
+
+Si l'application vous a indiqué que la mise à jour Bluetooth n'a pas pu être terminée, suivez ses instructions : connectez le nœud par USB et enregistrez le micrologiciel sur son lecteur de mise à jour. Un outil DFU série comme `adafruit-nrfutil` fonctionne aussi depuis un ordinateur. Un chargeur de démarrage nRF d'origine ne peut pas de manière fiable terminer une mise à jour à distance interrompue.
+
+Sur le Meshtastic nRF52 Bootloader 2.6.0 et ultérieur, une mise à jour Bluetooth interrompue peut recommencer depuis le début, et l'endroit où attend le nœud dépend de son alimentation :
+
+- Sur batterie, il attend la mise à jour Bluetooth, donc **Reprendre la mise à jour du micrologiciel** peut l'atteindre.
+- Branché à un ordinateur, il affiche NO FIRMWARE et apparaît comme son lecteur de mise à jour, et non par Bluetooth. Copiez le fichier `.uf2` du micrologiciel de votre carte sur le lecteur, ou utilisez le [Web Flasher](https://flasher.meshtastic.org). Débranchez-le pour reprendre par Bluetooth. La mise à jour USB de l'application ne peut pas démarrer ici.
+
+Sinon, si votre nœud ne démarre pas :
+1. Essayez de le connecter par USB à un ordinateur
+2. Utilisez le web flasher en mode récupération/DFU
+3. Flashez une version du micrologiciel connue pour fonctionner
+4. Consultez le Discord du projet d'origine pour les étapes de récupération propres à l'appareil
+
+### Avertissements de compatibilité
+
+À la connexion, l'application compare le micrologiciel du nœud à deux seuils et réagit différemment à chacun :
+
+| Version du micrologiciel | Ce que vous voyez | Ce qui se passe |
+|---|---|---|
+| Inférieure à **2.3.15** | **Mise à jour du micrologiciel requise.** | L'application se déconnecte du nœud. Elle ne fonctionne pas avec un micrologiciel aussi ancien. |
+| **2.3.15** jusqu'à **2.5.14** exclu | **Mise à jour du micrologiciel requise** | Le nœud reste connecté, mais la boîte de dialogue bloque le reste de l'application jusqu'à la mise à jour du micrologiciel. Elle indique les versions installée, minimale et stable la plus récente. **Mettre à jour le micrologiciel** ouvre l'écran Mise à jour du micrologiciel ; **Déconnecter** déconnecte le nœud. |
+| **2.5.14** ou plus récente | Rien | — |
+
+Une chaîne de version que l'application ne peut pas lire est ignorée au lieu d'être considérée comme trop ancienne, donc une lecture passagère ne déconnecte jamais un nœud qui fonctionne.
+
+## Sujets connexes
+
+- [Connexions](connections) — reconnexion après une mise à jour du micrologiciel
+- [Guide de flashage du micrologiciel](https://meshtastic.org/docs/getting-started/flashing-firmware) — guide complet de flashage sur meshtastic.org
+- [Appareils pris en charge](https://meshtastic.org/docs/hardware/devices) — vérifiez la compatibilité du micrologiciel par appareil
+- [FAQ](https://meshtastic.org/docs/faq/) — questions courantes sur meshtastic.org

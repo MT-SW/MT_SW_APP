@@ -1,9 +1,9 @@
 ---
-title: Debug Logs
+title: Journaux de débogage
 parent: Guide de l'utilisateur
 nav_order: 22
-last_updated: 2026-11-15
-description: View and export the app's own debug logs from inside the app, and attach a capture to a GitHub issue to help diagnose bugs — no adb required.
+last_updated: 2026-11-16
+description: Consulter et exporter les journaux de débogage de l'application depuis l'application elle-même, et joindre une capture à un rapport de bogue pour aider à diagnostiquer les problèmes — sans adb.
 aliases:
   - debug-logs
   - logcat
@@ -11,68 +11,69 @@ aliases:
   - bug-report
 ---
 
-# Debug Logs
+# Journaux de débogage
 
-When something misbehaves, the app's debug logs are the single most useful thing you can attach to a bug report. MT_SW can capture them **for you, from inside the app** — you don't need `adb` or any desktop tooling to collect them.
+Lorsque quelque chose ne fonctionne pas correctement, les journaux de débogage de l'application sont la chose la plus utile à joindre à un rapport de bogue. MT_SW peut les capturer **pour vous, depuis l'application** — vous n'avez pas besoin d'`adb` ni d'aucun outil sur ordinateur pour les collecter.
 
-Open the **Debug Panel** from **Settings → Advanced → Debug Panel**.
+Ouvrez le **Panneau de débogage** depuis **Réglages → Avancé → Panneau de débogage**.
 
-If you're filing an issue, export your logs (see [Exporting](#exporting)) and attach the `.txt` file to your report on the [Meshtastic-Android issue tracker](https://github.com/meshtastic/Meshtastic-Android/issues). A log capture that covers the moment the problem happened turns "it doesn't work" into something a developer can actually track down.
+Si vous signalez un problème, exportez vos journaux (voir [Exporter](#exporting)) et joignez le fichier `.txt` à votre rapport : signalez les bogues de MT_SW via **Réglages → Signaler un bogue ou une idée** (notre Discord, les groupes et le mesh) ; ce n'est que si le bogue se produit aussi dans l'application d'origine que vous pouvez le signaler sur le [gestionnaire de tickets de Meshtastic-Android](https://github.com/meshtastic/Meshtastic-Android/issues). Une capture de journal qui couvre le moment du problème transforme « ça ne marche pas » en quelque chose qu'un développeur peut vraiment suivre.
 
-## The two tabs
+## Les deux onglets
 
-The Debug Panel has three tabs:
+Le Panneau de débogage comporte quatre onglets (**Journaux de l'appareil** est un ajout de MT_SW) :
 
-- **Packets** — the decoded mesh traffic your node has sent and received (protocol-level messages). Useful for diagnosing mesh and routing behavior.
-- **App logs** — the app's own diagnostic log (Android _logcat_), including warnings, errors, and stack traces from the app itself. This is usually what a bug report needs.
-- **Mirror** — a live view of the connected node's screen with remote controls; see [Mirror](#mirror).
+- **Paquets** — le trafic mesh décodé que votre nœud a envoyé et reçu (messages au niveau du protocole). Utile pour diagnostiquer le comportement du mesh et du routage.
+- **Journaux de l'application** — le journal de diagnostic de l'application elle-même (*logcat* Android), avec les avertissements, erreurs et traces de pile de l'application. C'est généralement ce dont a besoin un rapport de bogue.
+- **Journaux de l'appareil** — journaux en direct envoyés par la radio elle-même (comme sur son port série), avec recherche, couleurs par niveau et export. Activez d'abord « Journaux de débogage » dans les réglages de sécurité de l'appareil. Via Bluetooth, cela fonctionne avec n'importe quel firmware ; via Wi-Fi et USB, seulement avec le firmware MT_SW.
+- **Miroir** — une vue en direct de l'écran du nœud connecté, avec des commandes à distance ; voir [Miroir](#mirror).
 
-The **Packets** and **App logs** tabs each have their own **export** button and produce their own file, so you can grab whichever is relevant — or both.
+Les onglets **Paquets** et **Journaux de l'application** ont chacun leur propre bouton d'**export** et produisent leur propre fichier, donc vous pouvez prendre celui qui est utile — ou les deux.
 
-## Viewing packets
+## Consulter les paquets
 
-The **Packets** tab lists each logged packet; tap one to expand it, including its decoded payload where there is one.
+L'onglet **Paquets** liste chaque paquet journalisé ; appuyez sur l'un d'eux pour le déployer, y compris sa charge utile décodée lorsqu'il y en a une.
 
-- **Search** — type in **Search in logs…** to highlight matches, and step between them with the arrows.
-- **Filters** — add your own text filters, or pick from **Preset Filters**: your own node ID, the broadcast address `!ffffffff`, `decoded`, today's date, and each port name. The match toggle switches between matching any filter and matching all of them.
-- **Settings** — the gear icon shows **Store mesh logs**, which turns writing packets to the log on or off, and **MeshLog retention period**, from one hour to a year, or **Never delete logs**.
-- **Clear Logs** — the delete icon removes every stored packet, after you confirm.
+- **Recherche** — tapez dans **Rechercher dans les journaux…** pour surligner les correspondances, et passez de l'une à l'autre avec les flèches.
+- **Filtres** — ajoutez vos propres filtres de texte, ou choisissez dans les **Filtres prédéfinis** : l'identifiant de votre propre nœud, l'adresse de diffusion `!ffffffff`, `decoded`, la date du jour, et chaque nom de port. L'interrupteur de correspondance permet de choisir entre une correspondance avec n'importe quel filtre ou avec tous.
+- **Réglages** — l'icône en forme d'engrenage affiche **Enregistrer les journaux du mesh**, qui active ou désactive l'écriture des paquets dans le journal, et **Durée de conservation du journal MeshLog**, d'une heure à un an, ou **Ne jamais supprimer les journaux**.
+- **Effacer les journaux** — l'icône de suppression efface tous les paquets enregistrés, après confirmation.
 
-## Viewing app logs
+## Consulter les journaux de l'application
 
-The **App logs** tab shows the most recent log lines from **this app only** — never other apps on your phone.
+L'onglet **Journaux de l'application** affiche les lignes de journal les plus récentes de **cette application uniquement** — jamais des autres applications de votre téléphone.
 
-- **Search** — type in the search box to filter to matching lines.
-- **Level filter** — the **V / D / I / W / E** chips toggle Verbose, Debug, Info, Warn, and Error lines. Tap a level to hide it; tap again to bring it back. Fatal lines are always shown.
-- **Refresh** — the refresh icon re-reads the latest logs.
+- **Recherche** — tapez dans le champ de recherche pour filtrer sur les lignes correspondantes.
+- **Filtre de niveau** — les puces **V / D / I / W / E** activent ou désactivent les lignes Verbose, Debug, Info, Warn et Error. Appuyez sur un niveau pour le masquer ; appuyez à nouveau pour le réafficher. Les lignes Fatal sont toujours affichées.
+- **Actualiser** — l'icône d'actualisation relit les derniers journaux.
 
-Error and warning lines are tinted so problems stand out.
+Les lignes d'erreur et d'avertissement sont teintées pour que les problèmes ressortent.
 
-## Mirror
+## Miroir
 
-The **Mirror** tab shows the screen of the connected node. It reads **Not connected to a device.** with no connection, and **Screen mirroring needs newer firmware** when the node does not report a display; the D-pad still sends keys in that case.
+L'onglet **Miroir** affiche l'écran du nœud connecté. Il indique **Non connecté à un appareil.** sans connexion, et **Le miroir d'écran nécessite un firmware plus récent** lorsque le nœud ne signale pas d'écran ; la croix directionnelle envoie quand même les touches dans ce cas.
 
-- **Mirror off / Mirroring** — the switch streams the screen continuously, and **Refresh** fetches one frame. On an e-ink display prefer **Refresh**, since the screen updates slowly.
-- **D-pad** — arrow keys, **OK**, and **Back** press the node's buttons.
-- **Keyboard** — the **Keyboard** chip captures keys: arrows navigate, Enter is OK, Esc is back, and typed text reaches the node. On a node without a touch panel, tapping the mirrored screen toggles it too. On a touch-capable node, a tap or touch & hold on the image sends a touch, and a swipe sends one direction.
+- **Miroir désactivé / Miroir actif** — l'interrupteur diffuse l'écran en continu, et **Actualiser** récupère une seule image. Sur un écran e-ink, préférez **Actualiser**, car l'écran se met à jour lentement.
+- **Croix directionnelle** — les flèches, **OK** et **Retour** appuient sur les boutons du nœud.
+- **Clavier** — la puce **Clavier** capte les touches : les flèches naviguent, Entrée correspond à OK, Échap à Retour, et le texte tapé est transmis au nœud. Sur un nœud sans écran tactile, appuyer sur l'écran en miroir bascule aussi cette fonction. Sur un nœud doté d'un écran tactile, un appui ou un appui prolongé sur l'image envoie un toucher, et un glissement envoie une direction.
 
-Mirroring stops when you leave the tab, and the controls are off on a managed node.
+Le miroir s'arrête lorsque vous quittez l'onglet, et les commandes sont désactivées sur un nœud géré.
 
-Mirroring needs firmware newer than 2.8.2 on a node running BaseUI. InkHUD nodes can't be mirrored, and Meshtastic UI (MUI) nodes only on firmware built with MUI mirroring, which no release enables, and only on boards that can also run BaseUI. An MUI node streams to one connection at a time, so a second app gets no picture until the first stops.
+Le miroir nécessite un firmware plus récent que 2.8.2 sur un nœud qui exécute BaseUI. Les nœuds InkHUD ne peuvent pas être mis en miroir, et les nœuds Meshtastic UI (MUI) seulement avec un firmware compilé avec le miroir MUI, qu'aucune version n'active, et seulement sur les cartes capables aussi d'exécuter BaseUI. Un nœud MUI diffuse vers une seule connexion à la fois, donc une seconde application n'obtient aucune image tant que la première ne s'arrête pas.
 
-## Exporting
+## Exporter
 
-Tap the **download** icon to save the current logs to a file. The app first shows a warning about what the file contains — confirm it, then choose where the file goes through the system file picker. The file is named with a timestamp (for example `meshtastic_logcat_20260701_143312.txt`) so repeated exports never overwrite each other. The same warning guards the **Packets** tab export.
+Appuyez sur l'icône **télécharger** pour enregistrer les journaux actuels dans un fichier. L'application affiche d'abord un avertissement sur le contenu du fichier — confirmez-le, puis choisissez l'emplacement du fichier avec le sélecteur de fichiers du système. Le fichier porte un horodatage (par exemple `meshtastic_logcat_20260701_143312.txt`), pour que des exports répétés ne s'écrasent jamais. Le même avertissement protège l'export de l'onglet **Paquets**. Après l'avertissement, l'application demande le format : texte ou JSON (les mêmes données, sans les clés ni les mots de passe, sous une forme structurée), pour les journaux de paquets, les journaux de l'appareil et le logcat.
 
-Attach that file to your GitHub issue.
+Joignez ce fichier à votre rapport (voir plus haut où l'envoyer).
 
-> 🔒 **Privacy:** Exports automatically **redact** private keys, admin keys, session passkeys, and channel PSKs, and suppress raw packet bytes. Everything else stays — the file can contain your message text, precise locations, and node details. Read it before sharing it publicly, and share privately if you have any doubt.
+> 🔒 **Confidentialité :** Les exports **masquent automatiquement** les clés privées, les clés d'administration, les mots de passe de session et les PSK des canaux, et suppriment les octets bruts des paquets. Le reste reste : le fichier peut contenir le texte de vos messages, des positions précises et des informations sur les nœuds. Relisez-le avant de le partager publiquement, et partagez-le en privé si vous avez le moindre doute.
 
-## Desktop
+## Ordinateur
 
-The desktop app has no system logcat, so the **App logs** tab shows the app's own captured log output instead. Search, filtering, and export work the same way. Release builds capture Info, Warn, and Error lines; Verbose and Debug lines appear only in development builds.
+L'application de bureau n'a pas de logcat système, donc l'onglet **Journaux de l'application** affiche à la place la sortie de journal capturée par l'application elle-même. La recherche, le filtrage et l'export fonctionnent de la même façon. Les versions de production capturent les lignes Info, Warn et Error ; les lignes Verbose et Debug n'apparaissent que dans les versions de développement.
 
-## Related Topics
+## Sujets connexes
 
-- [Help & In-App Docs](help-and-docs) — reading this documentation offline inside the app
-- [Connections](connections) — if the problem is getting connected to your node in the first place
+- [Aide et documentation intégrée](help-and-docs) — lire cette documentation hors ligne dans l'application
+- [Connexions](connections) — si le problème est la connexion à votre nœud
