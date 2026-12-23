@@ -1,0 +1,1 @@
+../../../../../../../docs/es/user/map-and-waypoints.md

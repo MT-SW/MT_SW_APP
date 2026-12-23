@@ -1,0 +1,1 @@
+../../../../../../../docs/pt/user/messages-and-channels.md
