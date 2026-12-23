@@ -54,6 +54,8 @@ import org.meshtastic.core.ui.icon.ArrowDownward
 import org.meshtastic.core.ui.icon.Icon
 import org.meshtastic.core.ui.icon.MeshtasticIcons
 import kotlin.math.max
+import kotlin.time.TimeMark
+import kotlin.time.TimeSource
 
 /** The list settles on its first place before scrolls count as the person's own. */
 private const val SETTLE_MS = 600L
@@ -85,6 +87,12 @@ class MessageRevealState {
     var following by mutableStateOf(true)
 
     internal var scrollingItself = false
+
+    /** The wait after opening the conversation is over; coming back to the end does not wait again. */
+    internal var settled = false
+
+    /** When the last message was let in: only the next one of a queue waits for its turn. */
+    internal var lastShown: TimeMark? = null
 
     fun holds(message: Message): Boolean = cutoff?.let { !message.fromLocal && message.receivedTime > it } ?: false
 
@@ -174,14 +182,20 @@ internal fun rememberMessageReveal(
 
     LaunchedEffect(state, enabled, listReady, resumed, state.following) {
         if (!enabled || !listReady || !resumed || !state.following) return@LaunchedEffect
-        delay(SETTLE_MS)
+        if (!state.settled) {
+            delay(SETTLE_MS)
+            state.settled = true
+        }
         while (true) {
             val waiting = snapshotFlow { state.held(messages).takeIf { it.isNotEmpty() } }.filterNotNull().first()
             val oldestFirst = waiting.sortedBy { it.receivedTime }
             val next = oldestFirst[max(0, oldestFirst.size - MAX_ONE_BY_ONE)]
-            delay((QUEUE_TIME_MS / waiting.size).coerceIn(MIN_STEP_MS, MAX_STEP_MS))
+            val step = (QUEUE_TIME_MS / waiting.size).coerceIn(MIN_STEP_MS, MAX_STEP_MS)
+            val sinceLast = state.lastShown?.elapsedNow()?.inWholeMilliseconds ?: step
+            if (sinceLast < step) delay(step - sinceLast)
             if (listState.isScrollInProgress) continue
             state.cutoff = next.receivedTime
+            state.lastShown = TimeSource.Monotonic.markNow()
             val index = messages.itemSnapshotList.indexOfFirst { it?.uuid == next.uuid }
             if (index < 0) continue
             state.scrollingItself = true

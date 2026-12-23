@@ -70,6 +70,7 @@ private const val ARRIVE_RISE_DP = 40
 private const val ARRIVE_MAX_SCALE = 2f
 private const val ARRIVE_GROW_FROM = 0.7f
 private const val ARRIVE_SIDE_FACTOR = 3f
+private const val ARRIVE_PREPARE_FRAMES = 2
 internal const val ITEM_MS = 280
 private const val ITEM_FADE_MS = 200
 
@@ -237,6 +238,9 @@ fun Modifier.arriveIn(
     LaunchedEffect(key, scale) {
         running(true)
         try {
+            // Building the bubble and the list takes the first frames; a clock started with them would skip that part
+            // of the movement and the message would jump in.
+            repeat(ARRIVE_PREPARE_FRAMES) { withFrameNanos {} }
             progress.animateTo(
                 1f,
                 tween((ARRIVE_MS * scale).roundToInt().coerceAtLeast(1), easing = FastOutSlowInEasing),

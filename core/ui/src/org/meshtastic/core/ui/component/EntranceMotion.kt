@@ -19,15 +19,18 @@ package org.meshtastic.core.ui.component
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.ExitTransition
+import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.MutableTransitionState
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
-import androidx.compose.animation.slideInVertically
+import androidx.compose.foundation.layout.Box
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
-import androidx.compose.ui.Alignment
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.graphicsLayer
 import org.meshtastic.core.model.UiOptions
 import kotlin.math.roundToInt
 
@@ -58,29 +61,29 @@ fun NewNodeEntrance(isNew: Boolean, modifier: Modifier = Modifier, content: @Com
 }
 
 /**
- * A bar at the bottom of a screen (the message field) that slides up from the bottom edge when the screen opens, and
- * makes room for itself smoothly, so the content above it does not jump. The time follows the cards and windows scale.
+ * A bar at the bottom of a screen (the message field) that slides up from the bottom edge when the screen opens. Its
+ * place is reserved from the first frame and only the drawing moves, so the screen above is not laid out again on every
+ * frame (that made the movement jerky). The time follows the cards and windows scale.
  */
 @Composable
 fun BottomBarEntrance(content: @Composable () -> Unit) {
     val scale = rememberMotionScale(UiOptions.POP_MOTION_SCALE)
-    val animate = scale > 0f
     val ms = (BOTTOM_BAR_MS * scale).roundToInt().coerceAtLeast(1)
-    val state = remember { MutableTransitionState(!animate).apply { targetState = true } }
-    AnimatedVisibility(
-        visibleState = state,
-        enter =
-        if (animate) {
-            expandVertically(tween(ms, easing = Decelerate), expandFrom = Alignment.Bottom) +
-                slideInVertically(tween(ms, easing = Decelerate)) { it / 2 } +
-                fadeIn(tween(ms, easing = Decelerate))
-        } else {
-            EnterTransition.None
+    val progress = remember { Animatable(if (scale > 0f) 0f else 1f) }
+    LaunchedEffect(Unit) {
+        // The screen is being built during the first frames; the movement starts after them.
+        repeat(BOTTOM_BAR_PREPARE_FRAMES) { withFrameNanos {} }
+        progress.animateTo(1f, tween(ms, easing = Decelerate))
+    }
+    Box(
+        Modifier.graphicsLayer {
+            translationY = (1f - progress.value) * size.height
+            alpha = progress.value
         },
-        exit = ExitTransition.None,
     ) {
         content()
     }
 }
 
-private const val BOTTOM_BAR_MS = 260
+private const val BOTTOM_BAR_PREPARE_FRAMES = 3
+private const val BOTTOM_BAR_MS = 320
