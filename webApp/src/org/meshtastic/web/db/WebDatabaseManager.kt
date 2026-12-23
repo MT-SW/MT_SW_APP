@@ -16,17 +16,30 @@
  */
 package org.meshtastic.web.db
 
+import co.touchlab.kermit.Logger
 import kotlinx.browser.localStorage
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import org.meshtastic.core.common.database.DatabaseManager
+import org.meshtastic.core.common.util.safeCatchingAll
 import org.meshtastic.core.database.DatabaseConstants
+import org.meshtastic.core.database.DatabaseStatsSync
 import org.meshtastic.core.database.DeviceDatabases
 import org.meshtastic.core.database.MeshtasticDatabase
 import org.meshtastic.core.database.SingleDatabaseProvider
 import org.meshtastic.core.database.buildDbName
 
 private const val ADDRESS_KEY = "mtsw-db:"
+private const val STATS_SYNC_KEY = "mtsw_db_stats_sync"
+private const val STATS_SYNC_DELAY_MS = 10_000L
 private const val NODE_KEY = "mtsw-node:"
 
 /** The database a radio connected before there was one per radio keeps: the first address seen claims it. */
@@ -103,8 +116,51 @@ class WebDatabaseManager(private val provider: SingleDatabaseProvider) :
         return block(provider.database(name))
     }
 
-    // Statistics are not copied between the databases in the browser, and no database is ever removed.
-    override fun requestStatsSync(reason: String) = Unit
+    private val statsSync = MutableStateFlow(localStorage.getItem(STATS_SYNC_KEY) != "false")
+    override val statsSyncEnabled: StateFlow<Boolean> = statsSync
+
+    override fun setStatsSyncEnabled(enabled: Boolean) {
+        localStorage.setItem(STATS_SYNC_KEY, enabled.toString())
+        statsSync.value = enabled
+    }
+
+    private val statsScope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
+
+    /** One statistics sync at a time. */
+    private val statsSyncRun = Mutex()
+    private var statsSyncWaiting: Job? = null
+
+    override fun requestStatsSync(reason: String) {
+        // Only the wait is cancelled by a newer request.
+        statsSyncWaiting?.cancel()
+        statsSyncWaiting =
+            statsScope.launch {
+                delay(STATS_SYNC_DELAY_MS)
+                if (!statsSync.value) return@launch
+                Logger.i { "Statistics sync: $reason" }
+                statsScope.launch {
+                    safeCatchingAll { syncSharedNodeStats() }
+                        .onFailure { Logger.w { "Statistics sync failed: ${it::class.simpleName}" } }
+                }
+            }
+    }
+
+    override suspend fun syncSharedNodeStats(): Int = statsSyncRun.withLock {
+        val databases =
+            (0 until localStorage.length)
+                .mapNotNull { localStorage.key(it) }
+                .filter { it.startsWith(ADDRESS_KEY) }
+                .mapNotNull { localStorage.getItem(it) }
+                .distinct()
+                .map { provider.database(it) }
+        var written = 0
+        for (i in databases.indices) {
+            for (j in i + 1 until databases.size) {
+                written += DatabaseStatsSync.sync(databases[i], databases[j], requireSameRadioSettings = true)
+            }
+        }
+        written
+    }
 
     override fun setProtectedAddresses(addresses: Set<String>) = Unit
 
