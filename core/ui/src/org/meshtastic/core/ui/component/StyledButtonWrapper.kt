@@ -23,6 +23,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.AssistChipDefaults
 import androidx.compose.material3.ButtonColors
 import androidx.compose.material3.ButtonDefaults
@@ -429,6 +430,16 @@ private fun WithoutTouchBox(off: Boolean, content: @Composable () -> Unit) {
     }
 }
 
+/**
+ * MT_SW: without the Material touch box (see [WithoutTouchBox]) a button has no room of its own, so two of them touched
+ * each other and their glow ran into the text above. This gives the room back, around whatever size was asked for.
+ */
+private fun Modifier.withGap(on: Boolean): Modifier =
+    if (on) Modifier.padding(horizontal = BUTTON_GAP_SIDE_DP.dp, vertical = BUTTON_GAP_TOP_DP.dp).then(this) else this
+
+private const val BUTTON_GAP_SIDE_DP = 2
+private const val BUTTON_GAP_TOP_DP = 4
+
 @Composable
 fun Button(
     onClick: () -> Unit,
@@ -449,7 +460,7 @@ fun Button(
     WithoutTouchBox(!flat || decor.custom) {
         MaterialButton(
             onClick = onClick,
-            modifier = modifier.filledLook(decor, group, shape),
+            modifier = modifier.withGap(!flat || decor.custom).filledLook(decor, group, shape),
             enabled = enabled,
             shape = shape,
             colors = remember(colors, styled, decor) { colors.filledColors(styled, decor) },
@@ -483,7 +494,7 @@ fun FilledTonalButton(
     WithoutTouchBox(!flat || decor.custom) {
         MaterialFilledTonalButton(
             onClick = onClick,
-            modifier = modifier.filledLook(decor, group, shape),
+            modifier = modifier.withGap(!flat || decor.custom).filledLook(decor, group, shape),
             enabled = enabled,
             shape = shape,
             colors = remember(colors, styled, decor) { colors.filledColors(styled, decor) },
@@ -522,9 +533,9 @@ fun OutlinedButton(
             onClick = onClick,
             modifier =
             if (decor.custom) {
-                modifier.outlineGlassSurface(shape, decor)
+                modifier.withGap(true).outlineGlassSurface(shape, decor)
             } else {
-                modifier.buttonStyle(group, shape)
+                modifier.withGap(!flat).buttonStyle(group, shape)
             },
             enabled = enabled,
             shape = shape,
@@ -567,7 +578,7 @@ fun Button(
         MaterialButton(
             onClick = onClick,
             shapes = shapes,
-            modifier = modifier.filledLook(decor, group, shapes.shape),
+            modifier = modifier.withGap(!flat || decor.custom).filledLook(decor, group, shapes.shape),
             enabled = enabled,
             colors = remember(colors, styled, decor) { colors.filledColors(styled, decor) },
             // No shadow under a button in the glass and depth looks (it looked like a shifted plate).
@@ -602,7 +613,7 @@ fun FilledTonalButton(
         MaterialFilledTonalButton(
             onClick = onClick,
             shapes = shapes,
-            modifier = modifier.filledLook(decor, group, shapes.shape),
+            modifier = modifier.withGap(!flat || decor.custom).filledLook(decor, group, shapes.shape),
             enabled = enabled,
             colors = remember(colors, styled, decor) { colors.filledColors(styled, decor) },
             // No shadow under a button in the glass and depth looks (it looked like a shifted plate).
@@ -640,9 +651,9 @@ fun OutlinedButton(
             shapes = shapes,
             modifier =
             if (decor.custom) {
-                modifier.outlineGlassSurface(shapes.shape, decor)
+                modifier.withGap(true).outlineGlassSurface(shapes.shape, decor)
             } else {
-                modifier.buttonStyle(group, shapes.shape)
+                modifier.withGap(!flat).buttonStyle(group, shapes.shape)
             },
             enabled = enabled,
             colors =
