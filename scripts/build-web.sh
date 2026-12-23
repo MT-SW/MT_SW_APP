@@ -3,9 +3,9 @@
 # of webApp/import-map.json into the site's import map. A release build also optimizes the wasm module. The site is
 # left in build/tasks/_webApp_buildWasmJsAppWasmJs<Release|Debug>, which this script prints on its last line.
 #
-#   scripts/build-web.sh [--debug]      release unless --debug; Binaryen runs on Linux x64 only
+#   scripts/build-web.sh [--debug]      release unless --debug; Binaryen runs on Linux x64 and macOS
 #
-# The Toolchain does not run Binaryen, which cuts the wasm module roughly in half; skiko.wasm is the library's own
+# The Toolchain does not run Binaryen, which cuts the wasm module roughly in half (it also drops the function names); skiko.wasm is the library's own
 # build and is shipped as is. The build goes through scripts/kotlin-wasm.sh for its npm .bin retry.
 set -euo pipefail
 
@@ -18,7 +18,6 @@ case "${1:-}" in
 esac
 site=build/tasks/_webApp_buildWasmJsAppWasmJs$Variant
 binaryen_version=version_133
-binaryen_sha256=2dc9c7813f5375db93d96ead4b78222fcc3e2677bbb832297af4797782a37489
 tmp=${RUNNER_TEMP:-$(mktemp -d)}
 
 scripts/kotlin-wasm.sh build -m webApp -p wasmJs -v "$variant"
@@ -29,17 +28,22 @@ if [ "$variant" = debug ]; then
   exit 0
 fi
 
-# Binaryen is downloaded as a Linux x64 binary; elsewhere the site is built without this size optimization.
-if [ "$(uname -s)-$(uname -m)" != Linux-x86_64 ]; then
-  echo "$site"
-  exit 0
-fi
+# Binaryen is downloaded once, checked against the release's own digest; elsewhere the site is built without it.
+case "$(uname -s)-$(uname -m)" in
+  Linux-x86_64) binaryen_platform=x86_64-linux; binaryen_sha256=2dc9c7813f5375db93d96ead4b78222fcc3e2677bbb832297af4797782a37489 ;;
+  Darwin-arm64) binaryen_platform=arm64-macos; binaryen_sha256=ad66da82ac13f163e424b1643f16c6dfcccc98b5966296b43e52d3cab04f84a8 ;;
+  Darwin-x86_64) binaryen_platform=x86_64-macos; binaryen_sha256=13a9b90be775c6389ce3d1f879cb8627bea56708ba8c122983941d53a8199b95 ;;
+  *) echo "no Binaryen for this system: webApp.wasm is not optimized" >&2; echo "$site"; exit 0 ;;
+esac
 
-curl -fsSL --retry 5 --retry-delay 10 "https://github.com/WebAssembly/binaryen/releases/download/$binaryen_version/binaryen-$binaryen_version-x86_64-linux.tar.gz" \
-  -o "$tmp/binaryen.tar.gz"
-echo "$binaryen_sha256  $tmp/binaryen.tar.gz" | sha256sum -c -
-tar -xzf "$tmp/binaryen.tar.gz" -C "$tmp"
-before=$(stat -c%s "$site/webApp.wasm")
+archive=$tmp/binaryen.tar.gz
+curl -fsSL --retry 5 --retry-delay 10 "https://github.com/WebAssembly/binaryen/releases/download/$binaryen_version/binaryen-$binaryen_version-$binaryen_platform.tar.gz" \
+  -o "$archive"
+# macOS has shasum instead of sha256sum.
+if command -v sha256sum > /dev/null; then check=(sha256sum -c -); else check=(shasum -a 256 -c -); fi
+echo "$binaryen_sha256  $archive" | "${check[@]}" >&2
+tar -xzf "$archive" -C "$tmp"
+before=$(wc -c < "$site/webApp.wasm")
 # -all would enable the proposals this Binaryen knows and Chrome does not yet read (custom descriptors and compact
 # imports fail to compile there), so the newer ones stay off.
 newer=(--disable-custom-descriptors --disable-compact-imports --disable-custom-page-sizes
@@ -49,5 +53,5 @@ newer=(--disable-custom-descriptors --disable-compact-imports --disable-custom-p
 "$tmp/binaryen-$binaryen_version/bin/wasm-opt" -all "${newer[@]}" --closed-world --traps-never-happen -O3 \
   "$site/webApp.wasm" -o "$tmp/webApp.opt.wasm"
 mv "$tmp/webApp.opt.wasm" "$site/webApp.wasm"
-echo "webApp.wasm: $before -> $(stat -c%s "$site/webApp.wasm") bytes" >&2
+echo "webApp.wasm: $before -> $(wc -c < "$site/webApp.wasm") bytes" >&2
 echo "$site"

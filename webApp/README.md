@@ -7,7 +7,7 @@ The Compose Multiplatform browser host, built with Kotlin/Wasm (`wasmJs`). It ru
 `webApp` is a `wasm-js/app` product of the Kotlin Toolchain. `scripts/build-web.sh` is the one way every path builds it: the Toolchain build, a retry past the npm `.bin` failure (`scripts/kotlin-wasm.sh`), the merge of `webApp/import-map.json` into the site's import map (`scripts/merge-web-import-map.py`), and for a release build Binaryen's `wasm-opt`.
 
 ```shell
-# Release site (Linux x64: the Binaryen download), in build/tasks/_webApp_buildWasmJsAppWasmJsRelease
+# Release site (optimized with Binaryen on Linux x64 and macOS), in build/tasks/_webApp_buildWasmJsAppWasmJsRelease
 scripts/build-web.sh
 
 # Debug site, in build/tasks/_webApp_buildWasmJsAppWasmJsDebug
