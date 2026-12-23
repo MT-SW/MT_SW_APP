@@ -22,6 +22,7 @@ import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.focusGroup
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -42,6 +43,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusProperties
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.text.font.FontWeight
@@ -65,6 +69,8 @@ import org.meshtastic.core.resources.sos_button
 import org.meshtastic.core.resources.sos_reply_button_calling_help
 import org.meshtastic.core.resources.sos_reply_button_coming
 import org.meshtastic.core.ui.di.CoreUiCommonMainMtswAccessors
+import org.meshtastic.core.ui.util.LocalTvMode
+import org.meshtastic.core.ui.util.requestFocusAfterLayout
 import org.meshtastic.core.ui.viewmodel.UIViewModel
 
 /** A ready answer of the alarm window: white outline on the red, sent to the sender as a direct message. */
@@ -101,6 +107,12 @@ fun SosAlarmOverlay(uiViewModel: UIViewModel) {
     }
     LaunchedEffect(current.id) { if (!current.test) openConversation() }
 
+    // A remote: the alarm takes the focus, on "confirm", and keeps it until it is confirmed.
+    val tv = LocalTvMode.current
+    val confirm = remember { FocusRequester() }
+    if (tv) LaunchedEffect(current.id) { confirm.requestFocusAfterLayout() }
+    val keepFocus = if (tv) Modifier.focusProperties { onExit = { cancelFocusChange() } }.focusGroup() else Modifier
+
     val pulse =
         rememberInfiniteTransition()
             .animateFloat(
@@ -119,7 +131,7 @@ fun SosAlarmOverlay(uiViewModel: UIViewModel) {
         contentAlignment = Alignment.Center,
     ) {
         Column(
-            modifier = Modifier.verticalScrollWithBar(rememberScrollState()),
+            modifier = keepFocus.verticalScrollWithBar(rememberScrollState()),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
@@ -151,7 +163,7 @@ fun SosAlarmOverlay(uiViewModel: UIViewModel) {
             }
             Button(
                 onClick = { center.acknowledge() },
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier.fillMaxWidth().focusRequester(confirm),
                 colors = ButtonDefaults.buttonColors(containerColor = Color.White, contentColor = AlarmRed),
             ) {
                 Text(
