@@ -1,9 +1,9 @@
 ---
-title: Units, Measurement & Locale
-parent: User Guide
+title: Njësitë, matjet dhe gjuha
+parent: Udhëzuesi i përdoruesit
 nav_order: 16
 last_updated: 2026-10-21
-description: How the app formats temperature, distance, speed, and other measurements based on your device locale.
+description: Si e formaton aplikacioni temperaturën, distancën, shpejtësinë dhe matjet e tjera sipas gjuhës dhe rajonit të pajisjes suaj.
 aliases:
   - measurement
   - units
@@ -12,155 +12,151 @@ aliases:
   - imperial
 ---
 
-# Units, Measurement & Locale
+# Njësitë, matjet dhe gjuha
 
-The MT_SW app automatically displays temperatures, distances, speeds, and times in the units your device is configured to use. If your device's settings can't express the units you want, an in-app **Units** setting overrides them.
+Aplikacioni MT_SW shfaq automatikisht temperaturat, distancat, shpejtësitë dhe kohët në njësitë që përdor pajisja juaj. Nëse cilësimet e pajisjes sate nuk mund t'i shprehin njësitë që dëshironi, një cilësim **Njësitë** brenda aplikacionit i mbivendos ato.
 
-## How It Works
+## Si funksionon
 
-MT_SW nodes always transmit data in **metric units** (meters, °C, m/s, hPa, etc.). When the app receives this data, it converts and displays values in whatever unit system your device's locale specifies.
+Nyjat e rrjetit mesh transmetojnë gjithmonë të dhëna në **njësi metrike** (metra, °C, m/s, hPa, etj.). Kur aplikacioni i merr këto të dhëna, i konverton dhe i shfaq vlerat në sistemin e njësive që përcakton gjuha e pajisjes suaj.
 
-On Android, your measurement preferences are determined by your system **Language & Region** settings. On Desktop (JVM), the app uses the JVM's default `Locale`.
+Në Android, preferencat tuaja të matjes caktohen nga cilësimet e sistemit **Gjuha dhe rajoni**. Në kompjuter (JVM), aplikacioni përdor `Locale` parazgjedhur të JVM-së.
 
-Units follow your device's **region**, not the display language. Plain languages — like **English** in the app's own Language setting or Android's per-app language — keep the region your device is set to. A choice that names a region of its own, like **English (Canada)**, overrides it and brings that region's units with it. On Android 16+, the system-wide **Measurement system** preference overrides the region for distance, speed, and the other measurements — but not for temperature, which keeps following the region.
+Njësitë ndjekin **rajonin** e pajisjes suaj, jo gjuhën e shfaqjes. Gjuhët e thjeshta — si **Anglisht** te cilësimi i gjuhës së vetë aplikacionit ose gjuha për aplikacion e Android — e mbajnë rajonin që keni vendosur në pajisje. Një zgjedhje që emëron një rajon të vetin, si **Anglisht (Kanada)**, e mbivendos atë dhe sjell me vete njësitë e atij rajoni. Në Android 16+, preferenca e sistemit **Sistemi i matjes** mbivendos rajonin për distancën, shpejtësinë dhe matjet e tjera — por jo për temperaturën, që vazhdon të ndjekë rajonin.
 
-> 💡 **Tip:** By default there is nothing to configure — change your system measurement preferences and every screen in MT_SW updates automatically. If your device offers no working region or measurement setting (some manufacturer builds don't), set **Settings → Units** in the app instead.
+> 💡 **Këshillë:** Si parazgjedhje nuk ka asgjë për të konfiguruar — ndryshoni preferencat e matjes së sistemit dhe çdo ekran në MT_SW përditësohet automatikisht. Nëse pajisja juaj nuk ofron asnjë cilësim rajoni ose matjeje që funksionon (disa versione të prodhuesve nuk e kanë), vendosni **Cilësimet → Njësitë** brenda aplikacionit.
 
-## The node's own screen is separate
+## Ekrani i vetë nyjës është i veçantë
 
-**Settings → Device configuration → Display → Display Units** configures the screen on the node, not the app. The **12 Hour Clock** setting does too, and both apply to the node's display only. Temperature on that screen has its own setting, **Display Fahrenheit**, on the node's Telemetry module. See the [Telemetry module reference](https://meshtastic.org/docs/configuration/module/telemetry#display-fahrenheit) on meshtastic.org.
+**Cilësimet → Konfigurimi i pajisjes → Ekrani → Njësitë e ekranit** konfiguron ekranin e nyjës, jo të aplikacionit. Cilësimi **Orë 12-orëshe** bën të njëjtën gjë, dhe të dyja zbatohen vetëm për ekranin e nyjës. Temperatura në atë ekran ka cilësimin e vet, **Shfaq Fahrenheit**, te moduli i Telemetrisë së nyjës. Shih [referencën e modulit të telemetrisë](https://meshtastic.org/docs/configuration/module/telemetry#display-fahrenheit) në meshtastic.org.
 
-If your node list shows miles while the node's screen shows kilometers, this is why: the two are set in different places. Changing the node's setting never alters what the app displays. See the [Display Config](https://meshtastic.org/docs/configuration/radio/display) guide on meshtastic.org for the device-side options.
+Nëse lista juaj e nyjave tregon milje ndërsa ekrani i nyjës tregon kilometra, kjo është arsyeja: të dyja vendosen në vende të ndryshme. Ndryshimi i cilësimit të nyjës nuk e ndryshon kurrë atë që shfaq aplikacioni. Shih udhëzuesin [Konfigurimi i ekranit](https://meshtastic.org/docs/configuration/radio/display) në meshtastic.org për opsionet në anën e pajisjes.
 
 ## Temperatura
 
-Temperature values from environment sensors are transmitted as **°C** and displayed based on your device's temperature unit preference.
+Vlerat e temperaturës nga sensorët e mjedisit transmetohen si **°C** dhe shfaqen sipas preferencës së njësisë së temperaturës të pajisjes suaj.
 
-![Environment metrics with temperature](../../assets/screenshots/nodes_environment_metrics.png)
+![Metrikat e mjedisit me temperaturë](../../assets/screenshots/nodes_environment_metrics.png)
 
-| Your Setting | You See |
-| ------------ | ------- |
-| Celsius      | 22°C    |
-| Fahrenheit   | 72°F    |
+| Cilësimi juaj | Çfarë shihni |
+|---|---|
+| Celsius | 22°C |
+| Fahrenheit | 72°F |
 
-This affects all temperature displays throughout the app: node environment telemetry, soil temperature, dew point, and telemetry chart axes.
+Kjo prek të gjitha shfaqjet e temperaturës në aplikacion: telemetrinë mjedisore të nyjës, temperaturën e tokës, pikën e vesës dhe boshtet e grafikëve të telemetrisë.
 
-Temperature follows your locale's **temperature preference**, independent of the distance system. Locales that mix systems work correctly — a UK phone shows miles for distance but **°C** for temperature. On Android 14+, the **Temperature** regional preference (Settings → System → Languages → Regional preferences) overrides the locale default.
+Temperatura ndjek **preferencën e temperaturës** të gjuhës suaj, e pavarur nga sistemi i distancës. Gjuhët që përzierin sisteme funksionojnë saktë — një telefon në Britani tregon milje për distancën, por **°C** për temperaturën. Në Android 14+, preferenca rajonale **Temperatura** (Cilësimet → Sistemi → Gjuhët → Preferencat rajonale) mbivendos parazgjedhjen e gjuhës.
 
-## Distance & Altitude
+## Distanca dhe lartësia
 
-Distances between nodes and GPS altitudes are transmitted as **meters** and automatically scaled and converted.
+Distancat midis nyjave dhe lartësitë GPS transmetohen si **metra** dhe shkallëzohen e konvertohen automatikisht.
 
-![Distance info display](../../assets/screenshots/nodes_distance_info.png)
+![Shfaqja e informacionit të distancës](../../assets/screenshots/nodes_distance_info.png)
 
-| Your Setting                     | Small Distance | Large Distance         | Altitude |
-| -------------------------------- | -------------- | ---------------------- | -------- |
-| Metric                           | 350 m          | 2.5 km | 1,200 m  |
-| Imperial (US) | 1,148 ft       | 1.6 mi | 3,937 ft |
+| Cilësimi juaj | Distancë e shkurtër | Distancë e gjatë | Lartësia |
+|---|---|---|---|
+| Metrike | 350 m | 2.5 km | 1,200 m |
+| Imperiale (SHBA) | 1,148 ft | 1.6 mi | 3,937 ft |
 
-The app uses natural scaling — short distances stay in meters or feet, while longer distances switch to kilometers or miles automatically.
+Aplikacioni përdor shkallëzim natyral — distancat e shkurtra mbeten në metra ose këmbë, ndërsa ato më të gjata kalojnë automatikisht në kilometra ose milje.
 
-### Where these appear
+### Ku shfaqen këto
 
-- **Node list** — distance and bearing to each node
-- **Node detail** — altitude, distance from your position
-- **Map** — waypoint distances, traceroute hop distances
-- **Compass** — distance to selected node
+- **Lista e nyjave** — distanca dhe drejtimi për çdo nyjë
+- **Detajet e nyjës** — lartësia, distanca nga pozicioni juaj
+- **Harta** — distancat e pikave referuese, distancat e hop-eve të traceroute
+- **Busulla** — distanca deri te nyja e zgjedhur
 
-## Speed
+## Shpejtësia
 
-GPS ground speed is displayed in your locale's preferred speed unit.
+Shpejtësia GPS mbi tokë shfaqet në njësinë e shpejtësisë së preferuar të gjuhës suaj.
 
-| Your Setting                     | You See |
-| -------------------------------- | ------- |
-| Metric                           | 12 km/h |
-| Imperial (US) | 7 mph   |
+| Cilësimi juaj | Çfarë shihni |
+|---|---|
+| Metrike | 12 km/h |
+| Imperiale (SHBA) | 7 mph |
 
-## Wind
+## Era
 
-Wind speed, gust and lull are transmitted by the sensor as **m/s** and converted for display — the app shows the unit weather forecasts use in your region, not the raw sensor unit.
+Shpejtësia e erës, rrebesha dhe qetësia transmetohen nga sensori si **m/s** dhe konvertohen për shfaqje — aplikacioni tregon njësinë që përdoren parashikimet e motit në rajonin tuaj, jo njësinë e papërpunuar të sensorit.
 
-| Your Setting                     | You See                   |
-| -------------------------------- | ------------------------- |
-| Metric                           | 18.0 km/h |
-| Imperial (US) | 11.2 mph  |
+| Cilësimi juaj | Çfarë shihni |
+|---|---|
+| Metrike | 18.0 km/h |
+| Imperiale (SHBA) | 11.2 mph |
 
-All three read in the same unit wherever they appear: the Node Detail environment section, the Environment Telemetry log, and the charts.
+Të tre lexohen në të njëjtën njësi kudo që shfaqen: te seksioni i mjedisit të Detajeve të nyjës, te regjistri i telemetrisë së mjedisit dhe te grafikët.
 
-## Weight
+## Pesha
 
-Readings from a connected scale are transmitted in **kg** and converted for display.
+Leximet nga një peshore e lidhur transmetohen në **kg** dhe konvertohen për shfaqje.
 
-| Your Setting                     | You See                 |
-| -------------------------------- | ----------------------- |
-| Metric                           | 1.50 kg |
-| Imperial (US) | 3.31 lb |
+| Cilësimi juaj | Çfarë shihni |
+|---|---|
+| Metrike | 1.50 kg |
+| Imperiale (SHBA) | 3.31 lb |
 
-## Rainfall
+## Reshjet
 
-Rainfall measurements (1-hour and 24-hour totals) are transmitted as **mm** and converted for display.
+Matjet e reshjeve (totalet 1-orëshe dhe 24-orëshe) transmetohen si **mm** dhe konvertohen për shfaqje.
 
-| Your Setting                     | You See                 |
-| -------------------------------- | ----------------------- |
-| Metric                           | 12.0 mm |
-| Imperial (US) | 0.47 in |
+| Cilësimi juaj | Çfarë shihni |
+|---|---|
+| Metrike | 12.0 mm |
+| Imperiale (SHBA) | 0.47 in |
 
-## Units That Never Change
+## Njësi që nuk ndryshojnë kurrë
 
-Some units are international standards and are displayed the same way regardless of your locale:
+Disa njësi janë standarde ndërkombëtare dhe shfaqen njësoj pavarësisht nga gjuha juaj:
 
-| Measurement                      | Unit                                                                                | Why                                                                                           |
-| -------------------------------- | ----------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
-| Barometric pressure              | hPa                                                                                 | International meteorological standard                                                         |
-| Heading / bearing                | ° (degrees)                                                      | Universal navigation convention                                                               |
-| Radiation                        | µR/h                                                                                | Standard dosimetry unit                                                                       |
-| GPS coordinates                  | decimal degrees                                                                     | Universal geographic standard                                                                 |
-| Humidity, battery, soil moisture | %                                                                                   | Universal                                                                                     |
-| Data sizes and transfer rates    | B, kB, MB, GB (decimal: 1 MB is 1,000,000 bytes) | Matches the storage figures Android shows; the number itself follows your locale's formatting |
+| Matja | Njësia | Pse |
+|---|---|---|
+| Presioni atmosferik | hPa | Standard ndërkombëtar meteorologjik |
+| Drejtimi / azimuti | ° (shkallë) | Konvencion universal i navigimit |
+| Rrezatimi | µR/h | Njësi standarde dozimetrie |
+| Koordinatat GPS | shkallë dhjetore | Standard universal gjeografik |
+| Lagështia, bateria, lagështia e tokës | % | Universale |
+| Madhësia e të dhënave dhe shpejtësia e transferimit | B, kB, MB, GB (dhjetore: 1 MB është 1,000,000 bajt) | Përputhet me shifrat e hapësirës që tregon Android; vetë numri ndjek formatimin e gjuhës suaj |
 
-## Date & Time
+## Data dhe ora
 
-All timestamps throughout the app — last heard, message times, telemetry logs, chart axes — follow your device's date and time preferences.
+Të gjitha vulat kohore në aplikacion — koha e fundit e dëgjimit, kohët e mesazheve, regjistrat e telemetrisë, boshtet e grafikëve — ndjekin preferencat e datës dhe orës së pajisjes suaj.
 
-| Setting          | What It Controls | Example                                          |
-| ---------------- | ---------------- | ------------------------------------------------ |
-| **24-Hour Time** | Clock format     | 14:30 vs 2:30 PM |
-| **Date Format**  | Date ordering    | 09/05/2026 vs 05/09/2026                         |
+| Cilësimi | Çfarë kontrollon | Shembull |
+|---|---|---|
+| **Orë 24-orëshe** | Formati i orës | 14:30 kundrejt 2:30 PM |
+| **Formati i datës** | Renditja e datës | 09/05/2026 kundrejt 05/09/2026 |
 
-The app also uses **relative time** where it makes sense — for example, "5 min ago" or "2 hours ago" in the node list — which is automatically localized into your device language.
+Aplikacioni përdor gjithashtu **kohë relative** aty ku ka kuptim — për shembull, "para 5 min" ose "para 2 orësh" te lista e nyjave — e cila lokalizohet automatikisht në gjuhën e pajisjes suaj.
 
-## Changing Your Measurement System
+## Ndryshimi i sistemit të matjes
 
-By default the app follows your device, and your measurement system (metric vs imperial) is tied to your region setting:
+Si parazgjedhje, aplikacioni ndjek pajisjen tuaj, dhe sistemi juaj i matjes (metrik kundrejt imperial) është i lidhur me cilësimin e rajonit:
 
-1. Open **Android Settings → System → Language & Region**
-2. Change your **Region**
-3. Return to MT_SW — values update immediately
+1. Hapni **Cilësimet e Android → Sistemi → Gjuha dhe rajoni**
+2. Ndryshoni **Rajonin** tuaj
+3. Kthehuni te MT_SW — vlerat përditësohen menjëherë
 
-On Android 16+, the system-wide **Measurement system** preference overrides the region for distance, speed, and the other measurements — but not for temperature. Temperature is resolved separately, and on Android 14+ you override it on its own under **Regional preferences → Temperature**.
+Në Android 16+, preferenca e sistemit **Sistemi i matjes** mbivendos rajonin për distancën, shpejtësinë dhe matjet e tjera — por jo për temperaturën. Temperatura caktohet veçmas, dhe në Android 14+ e mbivendosni vetë te **Preferencat rajonale → Temperatura**.
 
-Not every English region is fully metric. **English (United Kingdom)** uses miles and feet for distance, so the node list shows miles and altitude in feet. For metric distances, set the app's **Units** setting to Metric (see [Overriding the Units in the App](#overriding-the-units-in-the-app)), or choose a fully metric region such as English (Canada), English (Ireland), or English (New Zealand).
+Jo çdo rajon anglisht është plotësisht metrik. **Anglisht (Mbretëria e Bashkuar)** përdor milje dhe këmbë për distancën, kështu që lista e nyjave tregon milje dhe lartësinë në këmbë. Për distanca metrike, vendosni cilësimin **Njësitë** të aplikacionit në Metrike (shih [Mbivendosja e njësive në aplikacion](#overriding-the-units-in-the-app)), ose zgjidhni një rajon plotësisht metrik, si Anglisht (Kanada), Anglisht (Irlandë) ose Anglisht (Zelanda e Re).
 
-Some phones do not offer the **Regional preferences** menu at all and list only English (United States). On those devices, use the app's **Units** setting (see [Overriding the Units in the App](#overriding-the-units-in-the-app)).
+Disa telefona nuk ofrojnë aspak menunë **Preferencat rajonale** dhe listojnë vetëm Anglisht (Shtetet e Bashkuara). Në ato pajisje, përdorni cilësimin **Njësitë** të aplikacionit (shih [Mbivendosja e njësive në aplikacion](#overriding-the-units-in-the-app)).
 
-### Overriding the units in the app
+### Mbivendosja e njësive në aplikacion
 
-Not every device can express every preference — some manufacturer builds ship no regional preferences at all, some
-offer only one English variant, and UK regions are imperial for distance even if you'd rather read altitude in
-meters. For those cases the app has its own switch:
+Jo çdo pajisje mund t'i shprehë çdo preferencë — disa versione të prodhuesve nuk kanë fare preferenca rajonale, disa ofrojnë vetëm një variant anglisht, dhe rajonet e Britanisë janë imperiale për distancën edhe nëse dëshironi ta lexoni lartësinë në metra. Për këto raste, aplikacioni ka ndërrimin e vet:
 
-1. In MT_SW, open **Settings → Units**
-2. Choose **System default**, **Metric**, or **Imperial**
-3. Every screen updates immediately — no restart needed
+1. Në MT_SW, hapni **Cilësimet → Njësitë**
+2. Zgjidhni **Parazgjedhja e sistemit**, **Metrike**, ose **Imperiale**
+3. Çdo ekran përditësohet menjëherë — nuk nevojitet rinisje
 
-**System default** follows your phone's or computer's region and measurement settings. Forcing **Metric** or **Imperial** applies to
-everything, temperature included (metric → °C, imperial → °F), even where the system's own regional preferences say
-otherwise. The setting exists on Android and Desktop alike.
+**Parazgjedhja e sistemit** ndjek cilësimet e rajonit dhe të matjes të telefonit ose kompjuterit tuaj. Zgjedhja e detyruar **Metrike** ose **Imperiale** zbatohet për gjithçka, përfshi temperaturën (metrike → °C, imperiale → °F), edhe kur preferencat rajonale të sistemit thonë ndryshe. Cilësimi ekziston si në Android ashtu edhe në kompjuter.
 
-## Related Topics
+## Tema të lidhura
 
-- [Node Metrics](node-metrics) — where temperature, distance, and sensor values are displayed
-- [Telemetry & Sensors](telemetry-and-sensors) — the sensors that produce these measurements
-- [Measurement & Formatting](../developer/measurement) — developer reference for the formatting utilities
-- [Settings — Radio & User](settings-radio-user) — the Display config that sets units on the node's own screen
-- [Display Config](https://meshtastic.org/docs/configuration/radio/display) — units, clock, and compass settings for the node's own screen, on meshtastic.org
+- [Metrikat e nyjës](node-metrics) — ku shfaqen vlerat e temperaturës, distancës dhe sensorëve
+- [Telemetria dhe sensorët](telemetry-and-sensors) — sensorët që prodhojnë këto matje
+- [Matja dhe formatimi](../developer/measurement) — referencë për zhvilluesit mbi mjetet e formatimit
+- [Cilësimet — Pajisja dhe përdoruesi](settings-radio-user) — Konfigurimi i ekranit që vendos njësitë në ekranin e vetë nyjës
+- [Konfigurimi i ekranit](https://meshtastic.org/docs/configuration/radio/display) — cilësimet e njësive, orës dhe busullës për ekranin e vetë nyjës, në meshtastic.org

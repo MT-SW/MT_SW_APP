@@ -1,411 +1,345 @@
 ---
-title: Settings — Modules & Admin
-parent: User Guide
+title: Cilësimet — Modulet dhe administrimi
+parent: Udhëzuesi i përdoruesit
 nav_order: 8
-last_updated: 2026-11-25
-description: Configure optional feature modules (MQTT, telemetry, canned messages, TAK, and more) and perform device administration.
+last_updated: 2026-11-20
+description: Konfiguroni modulet opsionale të veçorive (MQTT, telemetria, mesazhet e gatshme, TAK dhe të tjera) dhe kryeni administrimin e pajisjes.
 aliases:
   - modules
   - module-config
   - administration
 ---
 
-# Settings — Modules & Admin
+# Cilësimet — Modulet dhe administrimi
 
-Configure optional feature modules and perform device administration. Modules extend MT_SW with specialized capabilities — each can be independently enabled or disabled.
+Konfiguroni modulet opsionale të veçorive dhe kryeni administrimin e pajisjes. Modulet e zgjerojnë MT_SW me aftësi të specializuara — secili mund të aktivizohet ose çaktivizohet në mënyrë të pavarur.
 
-Enable only the modules you use. Disabling unused modules reduces airtime, saves battery, and simplifies your configuration. A module you expect can be missing for three reasons: your node's role doesn't enable it, your firmware is older than the release that added it, or the firmware build excludes it for this hardware.
+Aktivizoni vetëm modulet që përdorni. Çaktivizimi i moduleve të pa përdorura zvogëlon kohën në ajër, kursen baterinë dhe e thjeshton konfigurimin. Një modul që prisni mund të mungojë për tri arsye: roli i nyjës suaj nuk e aktivizon, firmware-i juaj është më i vjetër se versioni që e shtoi, ose versioni i firmware-it e përjashton për këtë harduer.
 
-Module settings use a card-based layout with toggle switches, dropdowns, text fields, and sliders:
+Cilësimet e moduleve përdorin një paraqitje me kartela, me ndërrues, lista zbritëse, fusha teksti dhe rrëshqitës:
 
-![A toggle setting in the on position](../../assets/screenshots/settings_switch.png)
+![Një cilësim ndërrues në pozicionin e ndezur](../../assets/screenshots/settings_switch.png)
 
-![A dropdown setting, expanded to show its list of options](../../assets/screenshots/settings_dropdown.png)
+![Një cilësim me listë zbritëse, i hapur për të shfaqur listën e opsioneve](../../assets/screenshots/settings_dropdown.png)
 
-![A text field setting with a value entered](../../assets/screenshots/settings_text_field.png)
+![Një cilësim me fushë teksti me një vlerë të futur](../../assets/screenshots/settings_text_field.png)
 
-![A module settings card with its title and grouped controls](../../assets/screenshots/settings_titled_card.png)
+![Një kartelë cilësimesh moduli me titullin dhe kontrollet e grupuara](../../assets/screenshots/settings_titled_card.png)
 
-## Konfigurimi i modulit
+## Konfigurimi i moduleve
 
-Every module lives under **Settings → Module configuration**.
+Çdo modul gjendet te **Cilësimet → Konfigurimi i moduleve**.
 
-Saving a module screen restarts the node: the button reads **Save & restart**, and the node is unreachable for a few seconds afterwards. External Notification and Mesh Beacon are the exceptions: their button reads **Save**. External Notification may still restart the node for some changes, while a Mesh Beacon change applies without a restart.
+Ruajtja e një ekrani moduli e rinis nyjën: butoni shkruhet **Ruaj dhe rinis**, dhe nyja nuk arrihet për disa sekonda pas kësaj. Njoftimi i jashtëm dhe Beacon-i i rrjetit mesh janë përjashtimet: butoni i tyre shkruhet **Ruaj**. Njoftimi i jashtëm mund ta rinisë ende nyjën për disa ndryshime, ndërsa një ndryshim i Beacon-it të rrjetit mesh zbatohet pa rinisje.
 
-### MQTT module
+### Moduli MQTT
 
-Bridges mesh messages to and from an MQTT broker for internet connectivity. This is how you extend your mesh beyond LoRa range or integrate with home automation systems.
+Lidh mesazhet e rrjetit me një broker MQTT, për lidhje me internetin. Kështu e zgjeroni rrjetin tuaj përtej rrezes LoRa ose e integroni me sistemet e automatizimit të shtëpisë.
 
-| Setting                | Përshkrimi                                                                                                                                                                                                                                                                       | Default               |
-| ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------- |
-| Address                | MQTT broker address                                                                                                                                                                                                                                                              | `mqtt.meshtastic.org` |
-| Encryption Enabled     | Publish packets still encrypted with the channel key                                                                                                                                                                                                                             | On                    |
-| JSON Output Enabled    | Publish and consume MQTT messages as JSON. Shown only for a node on firmware older than 2.8, which removed JSON support, or while the setting is still on                                                                                        | Off                   |
-| Map Reporting          | Publish position to the public map — see the map reporting card that follows                                                                                                                                                                                                     | Off                   |
-| MQTT Client Proxy      | Let the connected app carry the node's MQTT traffic, instead of the node reaching the broker itself                                                                                                                                                                              | Off                   |
-| MQTT Enabled           | Turn the MQTT bridge on                                                                                                                                                                                                                                                          | Off                   |
-| MQTT proxy in this app | The app-side half of **MQTT Client Proxy**: whether this app acts as that relay. It shows whether the relay is running, and can be turned on only while **MQTT Enabled** and **MQTT Client Proxy** are both on. See [MQTT](mqtt) | —                     |
-| Password               | Authentication password                                                                                                                                                                                                                                                          | The public broker's   |
-| Root Topic             | Base MQTT topic path                                                                                                                                                                                                                                                             | `msh`                 |
-| TLS Enabled            | Use a secure connection                                                                                                                                                                                                                                                          | Off                   |
-| Username               | Authentication username                                                                                                                                                                                                                                                          | The public broker's   |
-
-Turning **Map Reporting** on reveals a consent card headed _Consent to Share Unencrypted Node Data
-via MQTT_, with an **I agree.** switch under it. The rest of the card doesn't exist on screen
-until you agree:
+| Cilësimi | Përshkrimi | Parazgjedhja |
+|---------|-------------|---------|
+| Adresa | Adresa e brokerit MQTT | `mqtt.meshtastic.org` |
+| Enkriptimi i aktivizuar | Paketat e publikuara mbeten të enkriptuara me çelësin e kanalit | Të ndezur |
+| Dalja JSON e aktivizuar | Publikon dhe konsumon mesazhe MQTT si JSON. Shfaqet vetëm për një nyjë me firmware më të vjetër se 2.8, i cili e hoqi mbështetjen për JSON, ose kur cilësimi është ende i ndezur | Të fikur |
+| Raportimi në hartë | Publikon pozicionin në hartën publike — shih kartelën e raportimit në hartë që vijon | Të fikur |
+| Përfaqësuesi MQTT i klientit | Lejon aplikacionin e lidhur të mbajë trafikun MQTT të nyjës, në vend që nyja të arrijë vetë brokerin | Të fikur |
+| MQTT Enabled | Ndez urën MQTT | Të fikur |
+| Përfaqësuesi MQTT në këtë aplikacion | Pjesa e **Përfaqësuesit MQTT të klientit** që punon në aplikacion: nëse ky aplikacion vepron si ai përcjellës. Tregon nëse përcjellësi po punon, dhe mund të ndizet vetëm ndërsa **MQTT Enabled** dhe **Përfaqësuesi MQTT i klientit** janë të dy të ndezur. Shih [MQTT](mqtt) | — |
+| Fjalëkalimi | Fjalëkalimi i vërtetimit | I brokerit publik |
+| Tema rrënjë | Shtegu bazë i temës MQTT | `msh` |
+| TLS Enabled | Përdor lidhje të sigurt | Të fikur |
+| Përdoruesi | Emri i përdoruesit për vërtetim | I brokerit publik |
 
-| Setting                  | Përshkrimi                                                                                                                                                                               |
-| ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| I agree. | Explicit consent to transmit your node data, including an approximate position, unencrypted. Map reporting doesn't start without it                                      |
-| Map Publish Interval     | How often to report. A dropdown of fixed intervals from 1 hour to 72 hours — nothing shorter is offered                                                                  |
-| Precision slider         | The slider has no label of its own. It sets how coarsely your position is published, from 12 to 15; the line beneath reads _±_ the resulting distance, in your own units |
+Ndezja e **Raportimit në hartë** shfaq një kartelë pëlqimi me titullin *Pëlqim për ndarjen e të dhënave të pa enkriptuara të nyjës përmes MQTT*, me një ndërrues **Pranoj.** poshtë. Pjesa tjetër e kartelës nuk shfaqet në ekran derisa të pranoni:
 
-See [MQTT](mqtt) for a detailed usage guide including encryption, privacy, and broker setup.
+| Cilësimi | Përshkrimi |
+|---------|-------------|
+| Pranoj. | Pëlqim i qartë për të transmetuar të dhënat e nyjës suaj, përfshirë një pozicion të përafërt, të pa enkriptuara. Raportimi në hartë nuk nisët pa të |
+| Intervali i publikimit në hartë | Sa shpesh raportohet. Listë zbritëse me intervale fikse nga 1 orë deri në 72 orë — asnjë më i shkurtër nuk ofrohet |
+| Rrëshqitësi i saktësisë | Rrëshqitësi nuk ka etiketë të vet. Cakton sa imët publikohet pozicioni juaj, nga 12 deri në 15; rreshti poshtë tregon *±* distancën që rezulton, në njësitë tuaja |
 
-### Serial module
-
-Enables serial port communication for external device integrations (GPS modules, sensors, or custom hardware). When enabled, the node's serial port can send and receive protobuf or text data, allowing external microcontrollers or computers to interact with the mesh.
+Shih [MQTT](mqtt) për një udhëzues të detajuar përdorimi, duke përfshirë enkriptimin, privatësinë dhe konfigurimin e brokerit.
 
-| Setting                                                                                          | Përshkrimi                                                                                                                                                                                                                          | Default |
-| ------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
-| Baud                                                                                             | Port speed, from **110 Baud** to **921600 Baud**                                                                                                                                                                                    | Default |
-| Echo                                                                                             | Echo packets you send back over the serial port                                                                                                                                                                                     | Off     |
-| Mode                                                                                             | Which protocol the port speaks: **Default**, **Simple**, **Protobufs**, **Text Message**, **NMEA Positions**, or **CalTopo**, plus `WS85`, `VE_DIRECT`, `MS_CONFIG`, `LOG` and `LOGTEXT` under their firmware names | Default |
-| Override Console Serial Port                                                                     | Take over the port the debug console normally uses                                                                                                                                                                                  | Off     |
-| Receive data (rxd) GPIO pin / Transmit data (txd) GPIO pin | GPIO pins for the serial connection                                                                                                                                                                                                 | 0       |
-| Serial Enabled                                                                                   | Turn serial communication on                                                                                                                                                                                                        | Off     |
-| Koha e skaduar                                                                                   | How long to wait before treating received data as a complete packet. 0 uses 250 ms                                                                                                                                  | 0       |
+### Moduli Serial
 
-### External Notification module
+Aktivizon komunikimin përmes portës serike për integrime me pajisje të jashtme (modulet GPS, sensorët ose harduer i personalizuar). Kur është i aktivizuar, porta serike e nyjës mund të dërgojë dhe të marrë të dhëna protobuf ose tekst, duke lejuar mikrokontrollerë ose kompjuterë të jashtëm të ndërveprojnë me rrjetin mesh.
 
-Controls buzzer, LED, or vibration alerts on your node hardware. Useful for devices that need to physically signal when a message arrives — particularly helpful for unattended or outdoor installations.
-
-There are two independent triggers — an incoming **message**, and a received **bell** character —
-and each can drive the LED, the buzzer and the vibration motor separately, giving six toggles. The
-firmware turns the module on, and picks the outputs, on hardware that has a buzzer, vibration motor
-or notification LED; elsewhere everything starts off.
-
-| Setting                                                                                                              | Përshkrimi                                                                                                                             |
-| -------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| Active                                                                                                               | Whether the LED pin is active high or low. Shown once **Output pin GPIO** is set                                       |
-| Alert when receiving a bell / Alert GPIO buzzer when receiving a bell / Alert GPIO vibra motor when receiving a bell | Which outputs fire on a received bell character                                                                                        |
-| Alert when receiving a message / Alert GPIO buzzer when receiving a message / Vibra Motor Alert                      | Which outputs fire on an incoming message                                                                                              |
-| External Notification Enabled                                                                                        | Master toggle for the module                                                                                                           |
-| GPIO Output Duration                                                                                                 | How long a single alert lasts                                                                                                          |
-| Nag Timeout                                                                                                          | Keep repeating the alert for this long until it is acknowledged. **Unset** disables nagging                            |
-| Output pin GPIO                                                                                                      | Pin the LED is wired to                                                                                                                |
-| Output pin buzzer GPIO                                                                                               | Pin the buzzer is wired to                                                                                                             |
-| Output pin vibra GPIO                                                                                                | Pin the vibration motor is wired to                                                                                                    |
-| Ringtone                                                                                                             | The tone played on a PWM buzzer, in RTTTL. Can be imported from a file                                                 |
-| Use I2S As Buzzer                                                                                                    | Send the alert through an I2S audio output instead                                                                                     |
-| Use PWM Buzzer                                                                                                       | Drive the buzzer with PWM, which allows tones rather than a single pitch. Shown once **Output pin buzzer GPIO** is set |
+| Cilësimi | Përshkrimi | Parazgjedhja |
+|---------|-------------|---------|
+| Baud | Shpejtësia e portës, nga **110 Baud** deri në **921600 Baud** | Parazgjedhja |
+| Jehona | Ktheni në portën serike paketat që dërgoni | Të fikur |
+| Mënyra | Cilin protokoll flet porta: **Parazgjedhja**, **E thjeshtë**, **Protobufs**, **Mesazh teksti**, **Pozicionet NMEA**, ose **CalTopo**, plus `WS85`, `VE_DIRECT`, `MS_CONFIG`, `LOG` dhe `LOGTEXT` me emrat e tyre në firmware | Parazgjedhja |
+| Mbivendos portën serike të konsolës | Merr përsipër portën që zakonisht përdor konsola e korrigjimit | Të fikur |
+| Pin-i GPIO i marrjes së të dhënave (rxd) / Pin-i GPIO i dërgimit të të dhënave (txd) | Pin-et GPIO për lidhjen serike | 0 |
+| Serial Enabled | Ndez komunikimin serial | Të fikur |
+| Koha e pritjes | Sa pret para se të trajtojë të dhënat e marra si paketë të plotë. 0 përdor 250 ms | 0 |
 
-### Store & Forward module
+### Moduli i njoftimit të jashtëm
 
-Buffers messages for nodes that were temporarily offline, then replays them when those nodes reconnect. Essential for meshes where nodes go in and out of range regularly — ensures messages aren't lost during brief disconnections. A server needs an ESP32 with PSRAM or a Linux `meshtasticd` node. A node in the Router or Router Late role acts as a server even with the server setting off.
+Kontrollon alarmet me zumer, LED ose dridhje në harduerin e nyjës. I dobishëm për pajisje që duhet t'i sinjalizojnë fizikisht kur mbërrin një mesazh — veçanërisht i dobishëm për instalime pa mbikëqyrje ose jashtë.
 
-| Setting                   | Përshkrimi                                                                         | Default |
-| ------------------------- | ---------------------------------------------------------------------------------- | ------- |
-| History Return Max        | Most stored messages returned per request. 0 uses 25               | 0       |
-| History Return Window     | How far back, in minutes, stored messages are returned. 0 uses 240 | 0       |
-| Number of records         | Most messages to store. 0 uses three quarters of the free PSRAM    | 0       |
-| Send Heartbeat            | Periodically announce that this node is a store-and-forward server                 | Off     |
-| Server                    | Act as a store-and-forward server for the mesh                                     | Off     |
-| Store and Forward Enabled | Turn store and forward on                                                          | Off     |
+Ka dy nxitës të pavarur — një **mesazh** që vjen, dhe një karakter **zile** i marrë — dhe secili mund të drejtojë veçmas LED-in, zumerin dhe motorin e dridhjes, duke dhënë gjashtë ndërrues. Firmware-i e ndez modulin, dhe zgjedh daljet, në harduer që ka zumer, motor dridhjeje ose LED njoftimi; kudo tjetër gjithçka fillon e fikur.
 
-### Range Test module
+| Cilësimi | Përshkrimi |
+|---------|-------------|
+| Aktiv | Nëse pin-i i LED-it është aktiv i lartë ose i ulët. Shfaqet pasi të vendoset **Pin-i GPIO i daljes** |
+| Alarm kur merr zile / Alarm GPIO zumer kur merr zile / Alarm GPIO motor dridhjeje kur merr zile | Cilat dalje ndizen kur merret një karakter zile |
+| Alarm kur merr mesazh / Alarm GPIO zumer kur merr mesazh / Alarm i motorit të dridhjes | Cilat dalje ndizen kur vjen një mesazh |
+| External Notification Enabled | Ndërruesi kryesor i modulit |
+| Kohëzgjatja e daljes GPIO | Sa zgjat një alarm i vetëm |
+| Koha e pritjes së përsëritjes | Vazhdon ta përsërisë alarmin për këtë kohë, derisa të pranohet. **Pa caktuar** e çaktivizon përsëritjen |
+| Pin-i GPIO i daljes | Pin-i me të cilin është i lidhur LED-i |
+| Pin-i GPIO i daljes së zumerit | Pin-i me të cilin është i lidhur zumeri |
+| Pin-i GPIO i daljes së dridhjes | Pin-i me të cilin është i lidhur motori i dridhjes |
+| Zilja | Tingulli që luhet në një zumer PWM, në RTTTL. Mund të importohet nga një skedar |
+| Përdor I2S si zumer | Dërgon alarmin përmes një dalje audio I2S |
+| Përdor zumer PWM | Drejton zumerin me PWM, që lejon tone në vend të një lartësie të vetme. Shfaqet pasi të vendoset **Pin-i GPIO i daljes së zumerit** |
 
-Automated range testing tool for evaluating link quality between nodes. When enabled, the node periodically transmits test messages with incrementing counters. A receiver node logs these messages, allowing you to walk or drive away and later analyze at what distance messages stopped arriving.
+### Moduli Store & Forward
 
-Range Test only works on a secured primary channel. As long as your primary channel still uses the
-default channel key, the interval and CSV controls stay disabled — you can still switch an
-already-enabled module off — and saving force-disables the module if the channel has reverted to
-public.
+Ruan përkohësisht mesazhet për nyjat që ishin jashtë linje për pak, pastaj i ridërgon kur ato rilidhen. Thelbësor për rrjetet ku nyjat hyjnë dhe dalin nga rrezja rregullisht — siguron që mesazhet të mos humbin gjatë shkëputjeve të shkurtra. Një server ka nevojë për një ESP32 me PSRAM ose për një nyjë Linux `meshtasticd`. Një nyjë me rolin Router ose Router Late vepron si server edhe kur cilësimi i serverit është i fikur.
 
-| Setting            | Përshkrimi                                                                                                          | Default          |
-| ------------------ | ------------------------------------------------------------------------------------------------------------------- | ---------------- |
-| Range Test Enabled | Turn range testing on                                                                                               | Off              |
-| Ruaj               | Log received test data as a CSV on the node's own filesystem. ESP32 nodes only                      | Off              |
-| Sender Interval    | Time between test transmissions, chosen from a dropdown of fixed intervals. **Unset** stops sending | I pa konfiguruar |
+| Cilësimi | Përshkrimi | Parazgjedhja |
+|---------|-------------|---------|
+| Kthimi maksimal i historikut | Numri më i madh i mesazheve të ruajtura që kthehen për çdo kërkesë. 0 përdor 25 | 0 |
+| Dritarja e kthimit të historikut | Sa larg mbrapa, në minuta, kthehen mesazhet e ruajtura. 0 përdor 240 | 0 |
+| Numri i regjistrimeve | Numri më i madh i mesazheve për t'u ruajtur. 0 përdor tre të katërtat e PSRAM-it të lirë | 0 |
+| Dërgo rrahje zemre | Njofton periodikisht se kjo nyjë është server ruaj-dhe-përcill | Të fikur |
+| Server | Vepron si server ruaj-dhe-përcill për rrjetin mesh | Të fikur |
+| Store and Forward Enabled | Ndez ruajtjen dhe përcjelljen | Të fikur |
 
-### Telemetry module
+### Moduli i testit të rrezes
 
-Controls what telemetry data your node shares with the mesh. Telemetry includes device health (battery, uptime) and environmental sensor data (temperature, humidity, pressure).
+Mjet automatik për testimin e rrezes, për të vlerësuar cilësinë e lidhjes mes nyjave. Kur është i aktivizuar, nyja transmeton periodikisht mesazhe testi me numërues në rritje. Një nyjë marrëse i regjistron këto mesazhe, dhe ju lejon të ecni ose të udhëtoni larg dhe më vonë të analizoni në çfarë distance pushuan së arritur mesazhet.
 
-Each of the four metric groups has its own enable toggle and its own interval, so you can report
-battery health often and sensors rarely. The intervals run from 30 minutes to 72 hours.
+Testi i rrezes punon vetëm në një kanal kryesor të siguruar. Për sa kohë kanali juaj kryesor përdor ende çelësin parazgjedhur të kanalit, kontrollet e intervalit dhe CSV mbeten joaktive — ende mund ta fikni modulin nëse është i aktivizuar — dhe ruajtja e detyron modulin të fiket nëse kanali është kthyer në publik.
 
-| Setting                           | Përshkrimi                                                                                                                                                                                  | Default |
-| --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
-| Air Quality Metrics Enabled       | Report particulate and CO₂ sensor data                                                                                                                                                      | Off     |
-| Air Quality Metrics Interval      | How often to report them                                                                                                                                                                    | —       |
-| Broadcast Device Metrics          | Send device metrics to the mesh. When it is off, they go only to connected clients. Only shown on firmware 2.7.13 and newer | Off     |
-| Device Metrics Interval           | How often to report battery, uptime and channel utilization                                                                                                                                 | —       |
-| Display Fahrenheit                | Use °F on the device's display. This is the node's screen only — the app follows your phone's locale, see [Units & Locale](units-and-locale)            | Off     |
-| Environment Metrics Enabled       | Report the attached environment sensors                                                                                                                                                     | Off     |
-| Environment Metrics Interval      | How often to report them                                                                                                                                                                    | —       |
-| Power Measurement Enabled         | Report the per-channel voltage and current readings                                                                                                                                         | Off     |
-| Power Metrics Interval            | How often to report them                                                                                                                                                                    | —       |
-| Power Screen                      | Also show power readings on the device's display                                                                                                                                            | Off     |
-| Show air quality on device screen | Also show air quality readings on the device's display. Shown for firmware 2.7.18 and later                                                 | Off     |
-| Show environment on device screen | Also show environment readings on the device's display                                                                                                                                      | Off     |
+| Cilësimi | Përshkrimi | Parazgjedhja |
+|---------|-------------|---------|
+| Range Test Enabled | Ndez testimin e rrezes | Të fikur |
+| Ruaj | Regjistron të dhënat e testit të marra si CSV në sistemin e skedarëve të vetë nyjës. Vetëm nyjat ESP32 | Të fikur |
+| Intervali i dërguesit | Koha ndërmjet transmetimeve të testit, e zgjedhur nga një listë zbritëse me intervale fikse. **Pa caktuar** ndalon dërgimin | Pa caktuar |
 
-See [Telemetry & Sensors](telemetry-and-sensors) for supported sensors and configuration recommendations.
+### Moduli i telemetrisë
 
-### Canned Message module
+Kontrollon çfarë të dhënash telemetrie ndan nyja juaj me rrjetin. Telemetria përfshin shëndetin e pajisjes (bateria, koha e punës) dhe të dhënat e sensorëve mjedisorë (temperatura, lagështia, presioni).
 
-Pre-configured messages accessible from the node's physical buttons (for nodes with rotary encoders, keypads, or similar input hardware). Define a list of quick-send messages that can be transmitted without a phone connected — ideal for field use.
+Secila nga katër grupet e metrikave ka ndërruesin e vet të aktivizimit dhe intervalin e vet, kështu që mund të raportoni shëndetin e baterisë shpesh dhe sensorët rrallë. Intervalet shkojnë nga 30 minuta deri në 72 orë.
 
-| Setting                                                                      | Përshkrimi                                                                                                                                         | Default |
-| ---------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
-| Clockwise Rotary Event / Counterclockwise Rotary Event / Encoder Press Event | Which key event each encoder action produces: **None**, **Up**, **Down**, **Left**, **Right**, **Select**, **Back**, or **Cancel** | Asnjë   |
-| 訊息                                                                           | Newline-separated list of messages                                                                                                                 | Empty   |
-| Pin A / Pin B / Press Pin                                                    | The three pins the rotary encoder is wired to                                                                                                      | 0       |
-| Rotary Encoder                                                               | Use a rotary encoder as the input device                                                                                                           | Off     |
-| Send Bell                                                                    | Send a bell character alongside the message, so a receiving node's External Notification module can sound                                          | Off     |
-| Up/Down/Select Input                                                         | A separate, simpler input scheme using up/down/select buttons rather than an encoder                                                               | Off     |
+| Cilësimi | Përshkrimi | Parazgjedhja |
+|---------|-------------|---------|
+| Metrikat e cilësisë së ajrit të aktivizuara | Raporton të dhënat e sensorit të grimcave dhe CO₂ | Të fikur |
+| Intervali i metrikave të cilësisë së ajrit | Sa shpesh raportohen | — |
+| Transmeto metrikat e pajisjes | Dërgon metrikat e pajisjes në rrjet. Kur është e fikur, shkojnë vetëm te klientët e lidhur. Shfaqet vetëm në firmware 2.7.13 dhe më të ri | Të fikur |
+| Intervali i metrikave të pajisjes | Sa shpesh raportohen bateria, koha e punës dhe shfrytëzimi i kanalit | — |
+| Shfaq Fahrenheit | Përdor °F në ekranin e pajisjes. Kjo është vetëm për ekranin e nyjës — aplikacioni ndjek gjuhën e telefonit tuaj, shih [Njësitë dhe gjuha](units-and-locale) | Të fikur |
+| Metrikat e mjedisit të aktivizuara | Raporton sensorët e mjedisit të lidhur | Të fikur |
+| Intervali i metrikave të mjedisit | Sa shpesh raportohen | — |
+| Matja e energjisë e aktivizuar | Raporton leximet e tensionit dhe të rrymës për çdo kanal | Të fikur |
+| Intervali i metrikave të energjisë | Sa shpesh raportohen | — |
+| Ekrani i energjisë | Shfaq edhe leximet e energjisë në ekranin e pajisjes | Të fikur |
+| Shfaq cilësinë e ajrit në ekranin e pajisjes | Shfaq edhe leximet e cilësisë së ajrit në ekranin e pajisjes. Shfaqet për firmware 2.7.18 dhe më të ri | Të fikur |
+| Shfaq mjedisin në ekranin e pajisjes | Shfaq edhe leximet e mjedisit në ekranin e pajisjes | Të fikur |
 
-Some boards with built-in encoders or keys come with the input settings filled in. Two older
-fields, **Canned message enabled** and **Allow input source**, appear only for a node on firmware
-older than 2.7, or while they still hold a value.
+Shih [Telemetria dhe sensorët](telemetry-and-sensors) për sensorët e mbështetur dhe rekomandimet e konfigurimit.
 
-### Audio module
+### Moduli i mesazheve të gatshme
 
-Codec2 audio support for low-bandwidth voice communication over the mesh. This is an **experimental** feature that encodes voice into very small data packets using the Codec2 codec. It needs specific hardware, an I2S microphone and speaker, and the voice quality is low.
+Mesazhe të paracaktuara të arritshme nga butonat fizikë të nyjës (për nyjat me koduesa rrotullues, tastierë ose harduer të ngjashëm hyrjeje). Përcaktoni një listë mesazhesh të dërgimit të shpejtë që mund të transmetohen pa telefon të lidhur — ideale për përdorim në terren.
 
-| Setting             | Përshkrimi                                                                                                             | Default |
-| ------------------- | ---------------------------------------------------------------------------------------------------------------------- | ------- |
-| Bitrate             | Codec2 bitrate, from **450 bps** to **3200 bps**. Lower rates use less bandwidth and give poorer audio | Default |
-| Codec2 Enabled      | Turn the audio module on                                                                                               | Off     |
-| I2S Clock Pin       | GPIO pin for the I2S bit clock                                                                                         | 0       |
-| I2S Data In Pin     | GPIO pin for I2S data in                                                                                               | 0       |
-| I2S Data Out Pin    | GPIO pin for I2S data out                                                                                              | 0       |
-| I2S Word Select Pin | GPIO pin for I2S word select                                                                                           | 0       |
-| PTT Pin             | GPIO pin for the push-to-talk button. 0 uses GPIO 39                                                   | 0       |
+| Cilësimi | Përshkrimi | Parazgjedhja |
+|---------|-------------|---------|
+| Ngjarja e rrotullimit në orën e akrepave / Ngjarja e rrotullimit kundër orës / Ngjarja e shtypjes së koduesit | Cilën ngjarje tastiere prodhon çdo veprim i koduesit: **Asnjë**, **Lart**, **Poshtë**, **Majtas**, **Djathtas**, **Zgjidh**, **Prapa**, ose **Anulo** | Asnjë |
+| Mesazhet | Listë mesazhesh e ndarë me rresht të ri | Bosh |
+| Pin A / Pin B / Pin i shtypjes | Tre pin-et me të cilët është i lidhur koduesi rrotullues | 0 |
+| Kodues rrotullues | Përdor një koduesi rrotullues si pajisje hyrjeje | Të fikur |
+| Dërgo zile | Dërgon një karakter zile bashkë me mesazhin, që moduli i njoftimit të jashtëm të nyjës marrëse të bjerë zilja | Të fikur |
+| Hyrja lart/poshtë/zgjidh | Një skemë e veçantë, më e thjeshtë hyrjeje që përdor butona lart/poshtë/zgjidh në vend të një koduesi | Të fikur |
 
-### Remote Hardware module
+Disa pllaka me koduesa ose tasta të integruar vijnë me cilësimet e hyrjes të plotësuara. Dy fusha më të vjetra, **Mesazhet e gatshme të aktivizuara** dhe **Lejo burimin e hyrjes**, shfaqen vetëm për një nyjë me firmware më të vjetër se 2.7, ose kur ende mbajnë një vlerë.
 
-GPIO control over the mesh network. Allows a remote node to read or write GPIO pins on another node — useful for activating relays, reading switches, or controlling external hardware from a distance.
+### Moduli Audio
 
-> ⚠️ **Warning:** Turning on **Allow undefined pin access** gives remote nodes access to all GPIO pins, which could interfere with the node's own hardware. Turn it on only on dedicated GPIO nodes.
+Mbështetje audio Codec2 për komunikim zanor me bandwidth të ulët përmes rrjetit mesh. Ky është një veçori **eksperimentale** që e koduar zërin në paketa shumë të vogla të dhënash duke përdorur kodekun Codec2. Kërkon harduer të caktuar, një mikrofon dhe altoparlant I2S, dhe cilësia e zërit është e ulët.
 
-| Setting                    | Përshkrimi                                                      | Default |
-| -------------------------- | --------------------------------------------------------------- | ------- |
-| Allow undefined pin access | Allow access to any GPIO pin (security risk) | Off     |
-| Available pins             | Up to 4 GPIO pins this node exposes for remote read/write       | Asnjë   |
-| Remote Hardware enabled    | Turn remote GPIO access on                                      | Off     |
+| Cilësimi | Përshkrimi | Parazgjedhja |
+|---------|-------------|---------|
+| Shpejtësia e bitëve | Shpejtësia e bitëve Codec2, nga **450 bps** deri në **3200 bps**. Shpejtësitë më të ulëta përdorin më pak bandwidth dhe japin zë më të dobët | Parazgjedhja |
+| Codec2 Enabled | Ndez modulin audio | Të fikur |
+| Pin-i i orës I2S | Pin-i GPIO për orën e bitëve I2S | 0 |
+| Pin-i i të dhënave hyrëse I2S | Pin-i GPIO për të dhënat hyrëse I2S | 0 |
+| Pin-i i të dhënave dalëse I2S | Pin-i GPIO për të dhënat dalëse I2S | 0 |
+| Pin-i i zgjedhjes së fjalës I2S | Pin-i GPIO për zgjedhjen e fjalës I2S | 0 |
+| Pin-i PTT | Pin-i GPIO për butonin shtyp-për-të-folur. 0 përdor GPIO 39 | 0 |
 
-### Neighbor Info module
+### Moduli i harduerit në distancë
 
-Broadcasts information about directly heard neighbors, enabling mesh topology mapping. Each enabled node periodically shares a list of the other nodes it can hear and their signal quality.
+Kontroll GPIO përmes rrjetit mesh. Lejon një nyjë të largët të lexojë ose të shkruajë pin-e GPIO në një nyjë tjetër — e dobishme për aktivizimin e releve, leximin e çelësave ose kontrollin e harduerit të jashtëm nga larg.
 
-| Setting               | Përshkrimi                                                                                                                                           | Default                                 |
-| --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------- |
-| Neighbor Info Enabled | Turn neighbor broadcasting on                                                                                                                        | Off                                     |
-| Transmit over LoRa    | Also broadcast neighbor info over LoRa, not just MQTT and the connected app. Unavailable on a channel using the default key and name | Off                                     |
-| Update Interval       | How often to broadcast the neighbor list, in seconds. Minimum 4 hours                                                                | 0 (firmware default) |
+> ⚠️ **Kujdes:** Ndezja e **Lejo qasjen te pin-et e papërcaktuar** u jep nyjave të largëta qasje te të gjitha pin-et GPIO, gjë që mund të ndërhyjë në harduerin e vetë nyjës. Ndezeni vetëm në nyje GPIO të dedikuara.
 
-See [Local Mesh Discovery](discovery) for how to use neighbor data for mesh topology exploration.
+| Cilësimi | Përshkrimi | Parazgjedhja |
+|---------|-------------|---------|
+| Lejo qasjen te pin-et e papërcaktuar | Lejon qasje te çdo pin GPIO (rrezik sigurie) | Të fikur |
+| Pin-et e disponueshme | Deri në 4 pin-e GPIO që kjo nyjë i ekspozon për lexim/shkrim nga larg | Asnjë |
+| Harduer në distancë i aktivizuar | Ndez qasjen GPIO nga larg | Të fikur |
 
-### Ambient Lighting module
+### Moduli i informacionit të fqinjëve
 
-Controls onboard NeoPixel or other addressable RGB LEDs on supported hardware. Can be used for visual status indicators, notification lights, or decorative effects.
+Transmeton informacion për fqinjët e dëgjuar drejtpërdrejt, duke mundësuar hartëzimin e topologjisë së rrjetit mesh. Çdo nyjë e aktivizuar ndan periodikisht një listë me nyjat e tjera që mund t'i dëgjojë dhe cilësinë e sinjalit të tyre.
 
-Pick the color with the swatch's **Preset colors** row or the **Red**, **Green** and **Blue** sliders.
-**Advanced** opens number fields for the same three values.
+| Cilësimi | Përshkrimi | Parazgjedhja |
+|---------|-------------|---------|
+| Informacioni i fqinjëve i aktivizuar | Ndez transmetimin e fqinjëve | Të fikur |
+| Transmeto përmes LoRa | Transmeton informacionin e fqinjëve edhe përmes LoRa, jo vetëm MQTT dhe aplikacionit të lidhur. E padisponueshme në një kanal që përdor çelësin dhe emrin parazgjedhur | Të fikur |
+| Intervali i përditësimit | Sa shpesh transmetohet lista e fqinjëve, në sekonda. Minimumi 4 orë | 0 (parazgjedhja e firmware-it) |
 
-| Setting            | Përshkrimi                                | Default                      |
-| ------------------ | ----------------------------------------- | ---------------------------- |
-| Current            | LED drive current, 0 to 31                | 10                           |
-| LED State          | Turn the LED on or off                    | Off                          |
-| Red / Green / Blue | Individual color channel values, 0 to 255 | Derived from the node number |
+Shih [Zbulimi lokal i rrjetit mesh](discovery) për mënyrën e përdorimit të të dhënave të fqinjëve për eksplorimin e topologjisë së rrjetit mesh.
 
-### Detection Sensor module
+### Moduli i ndriçimit të ambientit
 
-Turns your node into a motion or door sensor alert system. When a GPIO pin detects a state change (motion detected, door opened), the node broadcasts an alert message over the mesh.
+Kontrollon LED-et RGB të adresueshme NeoPixel ose të tjera në harduer të mbështetur. Mund të përdoret për tregues vizualë statusi, drita njoftimi ose efekte dekorative.
 
-| Setting                                   | Përshkrimi                                                                                                                                                        | Default                                                                              |
-| ----------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
-| Detection Sensor Enabled                  | Turn the detection sensor on. It also has to be on for nodes that receive its alerts or chart its log                                             | Off                                                                                  |
-| GPIO Pin to monitor                       | GPIO pin connected to the sensor. 0 disables the module                                                                                           | 0                                                                                    |
-| Minimum time between detection broadcasts | Minimum time between alert broadcasts                                                                                                                             | 0, which the firmware treats as 1 hour (12 hours on Router roles) |
-| Emri                                      | Custom name for this sensor, used in its messages                                                                                                                 | Empty                                                                                |
-| Send Bell                                 | Include a bell character in alerts                                                                                                                                | Off                                                                                  |
-| State Broadcast Interval                  | How often to send the sensor's state whether or not anything was detected. **Unset** sends only on detection                                      | I pa konfiguruar                                                                     |
-| Trigger Type                              | How the pin's state maps to a detection event: **High**, **Low**, **Rising Edge**, **Falling Edge**, **Either Edge High**, or **Either Edge Low** | High                                                                                 |
-| Use Internal Pull-up                      | Enable the pin's internal pull-up resistor                                                                                                                        | Off                                                                                  |
+Zgjidhni ngjyrën me rreshtin **Ngjyrat e gatshme** të mostrës ose me rrëshqitësit **E kuqe**, **E gjelbër** dhe **Blu**. **Të avancuara** hap fusha numerike për të njëjtat tre vlera.
 
-### Paxcounter module
+| Cilësimi | Përshkrimi | Parazgjedhja |
+|---------|-------------|---------|
+| Rrjedha | Rrymë e drejtimit të LED-it, 0 deri në 31 | 10 |
+| Gjendja e LED-it | Ndez ose fik LED-in | Të fikur |
+| E kuqe / E gjelbër / Blu | Vlerat individuale të kanaleve të ngjyrës, 0 deri në 255 | Nxjerrë nga numri i nyjës |
 
-People counter using Wi-Fi and BLE probe requests. Counts nearby devices by passively listening for probe requests that phones and laptops emit when scanning for networks. Available only on ESP32 devices. Counts are approximate, since one person may carry several devices, so the module suits estimating foot traffic at trailheads or event venues.
+### Moduli i sensorit të zbulimit
 
-| Setting                                 | Përshkrimi                                                                                               | Default                                 |
-| --------------------------------------- | -------------------------------------------------------------------------------------------------------- | --------------------------------------- |
-| BLE Threshold (dBm)  | The same cut-off for BLE advertisements                                                                  | 0, which the firmware treats as −80 dBm |
-| PAX Counter Enabled                     | Turn people counting on. Wi-Fi and Bluetooth must both be off on the node for it to work | Off                                     |
-| Update Interval                         | How often to report counts                                                                               | —                                       |
-| WiFi Threshold (dBm) | Ignore Wi-Fi probes weaker than this, so distant devices aren't counted                                  | 0, which the firmware treats as −80 dBm |
+E kthen nyjën tuaj në një sistem alarmi për sensor lëvizjeje ose dere. Kur një pin GPIO zbulon një ndryshim gjendjeje (lëvizje e zbuluar, derë e hapur), nyja transmeton një mesazh alarmi në rrjetin mesh.
 
-### Status Message module
+| Cilësimi | Përshkrimi | Parazgjedhja |
+|---------|-------------|---------|
+| Sensori i zbulimit i aktivizuar | Ndez sensorin e zbulimit. Duhet të jetë i ndezur edhe për nyjat që marrin alarmet e tij ose grafikojnë regjistrin e tij | Të fikur |
+| Pin-i GPIO për monitorim | Pin-i GPIO i lidhur me sensorin. 0 e çaktivizon modulin | 0 |
+| Koha minimale ndërmjet transmetimeve të zbulimit | Koha minimale ndërmjet transmetimeve të alarmit | 0, që firmware-i e trajton si 1 orë (12 orë te rolet Router) |
+| Emri | Emër i personalizuar për këtë sensor, i përdorur në mesazhet e tij | Bosh |
+| Dërgo zile | Përfshin një karakter zile në alarme | Të fikur |
+| Intervali i transmetimit të gjendjes | Sa shpesh dërgohet gjendja e sensorit, qoftë ose jo zbuluar diçka. **Pa caktuar** dërgon vetëm në zbulim | Pa caktuar |
+| Lloji i nxitjes | Si lidhet gjendja e pin-it me një ngjarje zbulimi: **E lartë**, **E ulët**, **Buzë rritëse**, **Buzë rënëse**, **Të dyja buzët e lartë**, ose **Të dyja buzët e ulët** | E lartë |
+| Përdor rezistencën e brendshme pull-up | Ndez rezistencën e brendshme pull-up të pin-it | Të fikur |
 
-The status message has no module screen. It is edited with the rest of the node's identity, on
-[Settings — Radio & User](settings-radio-user#user-profile).
+### Moduli Paxcounter
 
-### Mesh Beacon module
+Numërues njerëzish me kërkesa probe Wi-Fi dhe BLE. Numëron pajisjet afër duke dëgjuar në mënyrë pasive kërkesat probe që telefonat dhe laptopët dërgojnë kur kërkojnë rrjete. Ofrohet vetëm në pajisjet ESP32. Numrat janë të përafërt, sepse një person mund të mbajë disa pajisje, kështu që moduli përshtatet për vlerësimin e trafikut të këmbësorëve në fillim të shtigjeve ose në vende ngjarjesh.
 
-Broadcasts an invitation to your mesh, and receives invitations from others. The entry appears only
-on nodes running firmware 2.8.0 or newer. See [Local Mesh Discovery](discovery) for the full
-walkthrough.
+| Cilësimi | Përshkrimi | Parazgjedhja |
+|---------|-------------|---------|
+| Pragu BLE (dBm) | I njëjti kufi për reklamat BLE | 0, që firmware-i e trajton si −80 dBm |
+| PAX Counter Enabled | Ndez numërimin e njerëzve. Wi-Fi dhe Bluetooth duhet të jenë të dy të fikur në nyjë që të punojë | Të fikur |
+| Intervali i përditësimit | Sa shpesh raportohen numërimet | — |
+| Pragu WiFi (dBm) | Injoro kërkesat probe Wi-Fi më të dobëta se kjo, që pajisjet e largëta të mos numërohen | 0, që firmware-i e trajton si −80 dBm |
 
-### TAK module
+### Moduli i mesazhit të statusit
 
-Team Awareness Kit integration for interoperability with ATAK and WinTAK. The entry is labeled
-**TAK (ATAK)**. Two things have to be true before it appears in the module list: the node runs
-firmware 2.8.0 or newer, and its **Device Role** on **Settings → Device configuration → Device** is
-set to **TAK** or **TAK Tracker**. See [TAK Integration](tak) for detailed setup and usage.
+Mesazhi i statusit nuk ka ekran moduli. Redaktohet së bashku me pjesën tjetër të identitetit të nyjës, te [Cilësimet — Pajisja dhe përdoruesi](settings-radio-user#user-profile).
 
-## Administratë
+### Moduli i Beacon-it të rrjetit mesh
 
-### Administratë e Largët
+Transmeton një ftesë për rrjetin tuaj mesh, dhe merr ftesa nga të tjerët. Hyrja shfaqet vetëm te nyjat me firmware 2.8.0 ose më të ri. Shih [Zbulimin lokal të rrjetit mesh](discovery) për udhëzuesin e plotë.
 
-Remote administration changes another node's settings over the mesh. The target node must list your node's public key as one of its **Admin Key** entries, set on its **Settings → Security** screen.
+### Moduli TAK
 
-1. Tap the target node in the node list to open its detail screen.
-2. In the **Administration** card, tap **Remote Administration**. The app first establishes a session with the node, showing _Establishing remote session…_, then opens its **Settings**.
-3. Modify configuration.
-4. Tap **Save** or **Save & restart**. The changes are sent over the mesh.
+Integrim i Team Awareness Kit për ndërveprim me ATAK dhe WinTAK. Hyrja shënohet **TAK (ATAK)**. Duhet të jenë të vërteta dy gjëra përpara se të shfaqet te lista e moduleve: nyja të ketë firmware 2.8.0 ose më të ri, dhe **Roli i pajisjes** te **Cilësimet → Konfigurimi i pajisjes → Pajisja** të jetë vendosur në **TAK** ose **TAK Tracker**. Shih [Integrimi TAK](tak) për konfigurimin dhe përdorimin e detajuar.
 
-#### Contacts and favorites on a remote node
+## Administrimi
 
-A remote node's **Settings** has a **Contacts and favorites** row that edits that node's own node database, not your radio's. It lists the nodes your radio knows, with your own node first, then your favorites, then the most recently heard. Each has buttons for **Send contact & favorite**, **Unfavorite**, **Ignore**, **Unignore** and **Remove**. **Ignore** and **Remove** ask before sending. To send a node your radio doesn't know, paste its contact URL and use the same button there.
+### Administrimi nga larg
 
-- **Send contact & favorite** gives the remote node that node's public key, so the two can exchange direct messages, and favorites it there. It is the only way to favorite a node on the remote node, because a favorite sent on its own does nothing for a node the remote node doesn't know.
-- On a **Client Base** remote node, **Send contact & favorite** sends the contact, waits for the remote node to confirm it, then sends the favorite. If the contact isn't confirmed, the favorite isn't sent. Favorites change what a Client Base rebroadcasts.
-- A node your radio has no trusted public key for stays in the list, but its **Send contact & favorite** button is disabled. It can still be unfavorited, ignored, unignored and removed.
-- **Ignore** makes the remote node drop that node's packets and delete what it stored from it. **Unignore** lifts the block.
-- **Remove** deletes the node from the remote node's database until it hears from it again.
-- The remote node can't report which favorites or contacts it already holds, so the list shows your radio's nodes, not its.
+Administrimi nga larg ndryshon cilësimet e një nyjeje tjetër përmes rrjetit mesh. Nyja e synuar duhet ta listojë çelësin publik të nyjës suaj si një nga hyrjet e saj **Çelësi i administratorit**, të vendosur te ekrani i saj **Cilësimet → Siguria**.
 
-Each button shows the result under the node: acknowledged, or no confirmation.
+1. Prekni nyjën e synuar në listën e nyjave për të hapur ekranin e saj të detajeve.
+2. Te kartela **Administrimi**, prekni **Administrimi nga larg**. Aplikacioni vendos së pari një seancë me nyjën, duke shfaqur *Duke krijuar seancën nga larg…*, pastaj hap **Cilësimet** e saj.
+3. Ndryshoni konfigurimin.
+4. Prekni **Ruaj** ose **Ruaj dhe rinis**. Ndryshimet dërgohen përmes rrjetit mesh.
 
-### Device Actions
+### Veprimet e pajisjes
 
-**Settings → Administration** holds one-shot actions, each behind a confirmation dialog:
+**Cilësimet → Administrimi** mban veprime të njëhershme, secila pas një dritareje konfirmimi:
 
-| Action                | What it does                                                                                                                                                                                                                                                                                                            |
-| --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Set time              | Sends your phone's clock to the node                                                                                                                                                                                                                                                                                    |
-| Rindiz                | Restarts the node                                                                                                                                                                                                                                                                                                       |
-| Reboot into DFU mode  | Restarts an nRF52 node into its bootloader, where it stays off the mesh until new firmware is flashed or it is reset. On bootloader 2.6.0 and later it boots the installed firmware after 6 minutes with no update activity. Shown only for nRF52 nodes |
-| Fik                   | Powers the node down                                                                                                                                                                                                                                                                                                    |
-| Përditësim i fabrikës | Returns every setting to its factory default                                                                                                                                                                                                                                                                            |
-| Përditësimi i NodeDB  | Clears the node database. This dialog carries a **Preserve Favorites?** switch                                                                                                                                                                                                                          |
+| Veprimi | Çfarë bën |
+|---|---|
+| Vendos kohën | Dërgon orën e telefonit tuaj në nyjë |
+| Rinis | Rinis nyjën |
+| Rinis në modalitetin DFU | Rinis një nyjë nRF52 në ngarkuesin e saj të nisjes, ku qëndron jashtë rrjetit mesh derisa të flashohet firmware i ri ose të rivendoset. Te ngarkuesi 2.6.0 dhe më i ri nis firmware-in e instaluar pas 6 minutash pa asnjë aktivitet përditësimi. Shfaqet vetëm për nyjat nRF52 |
+| Fik | Fik nyjën |
+| Rivendosja e fabrikës | Kthen çdo cilësim në parazgjedhjen e fabrikës |
+| Rivendosja e NodeDB | Pastron bazën e të dhënave të nyjave. Ky dialog ka një ndërrues **Ruaj të preferuarat?** |
 
-> ⚠️ **Warning:** Factory reset erases all settings, channels, and keys, and cannot be undone. Before you reset, use **Export configuration** to save the node's settings and **Backup Keys** on the Security screen to save its keys, so you can put both back afterwards.
+> ⚠️ **Kujdes:** Rivendosja e fabrikës fshin të gjitha cilësimet, kanalet dhe çelësat, dhe nuk mund të zhbëhet. Përpara se të rivendosni, përdorni **Eksporto konfigurimin** për të ruajtur cilësimet e nyjës dhe **Kopjet rezervë të çelësave** te ekrani i Sigurisë për të ruajtur çelësat e saj, që t'i rikthehen të dyja më pas.
 
-### Backup & Restore
+### Kopjimi rezervë dhe rikthimi
 
-**Settings → Backup & Restore** writes the connected node's whole configuration to a file with
-**Export configuration**, and reads a saved file back in with **Import configuration**.
-Traffic Management settings are exported but not applied on import. Export before a factory
-reset, or to copy one node's setup onto another. The section is shown for your
-own node only, not over remote admin.
+**Cilësimet → Kopjimi rezervë dhe rikthimi** shkruan të gjithë konfigurimin e nyjës së lidhur në një skedar me **Eksporto konfigurimin**, dhe lexon përsëri një skedar të ruajtur me **Importo konfigurimin**. Cilësimet e Menaxhimit të trafikut eksportohen, por nuk zbatohen gjatë importit. Eksportoni para një rivendosjeje të fabrikës, ose për të kopjuar konfigurimin e një nyjeje në një tjetër. Seksioni shfaqet vetëm për nyjën tuaj, jo përmes administrimit nga larg.
 
-The same section backs up the app's own data for a node: its messages and nodes as stored in the
-app, not the node's settings.
+I njëjti seksion ruan kopjet rezervë të të dhënave të vetë aplikacionit për një nyjë: mesazhet dhe nyjat e tij siç janë ruajtur në aplikacion, jo cilësimet e nyjës.
 
-- **Back up app data** saves that data to a file named after the node and the date.
-- **Restore app data** replaces the app's messages and nodes for that node with a backup, after a
-  confirmation. It accepts only an undamaged backup made by an app with the same database version.
-  The restore takes effect after you restart the app and reconnect to that node.
+- **Ruaj të dhënat e aplikacionit** ruan ato të dhëna në një skedar me emrin e nyjës dhe datën.
+- **Rikthe të dhënat e aplikacionit** zëvendëson mesazhet dhe nyjat e aplikacionit për atë nyjë me një kopje rezervë, pas konfirmimit. Pranon vetëm një kopje rezervë të paprekur, të bërë nga një aplikacion me të njëjtën version të bazës së të dhënave. Rikthimi hyn në fuqi pasi të rinisni aplikacionin dhe të rilidheni me atë nyjë.
 
-Both disconnect the node first, after asking, and act on the data of the node that was connected.
-With no node connected they act on the most recently connected node. They stay disabled, with
-the line _Connect to a radio first. There is no app data to back up or restore yet._, until the
-app has stored data for some node.
+Të dyja e shkëpusin fillimisht nyjën, pasi pyesin, dhe veprojnë mbi të dhënat e nyjës që ishte e lidhur. Pa asnjë nyjë të lidhur veprojnë mbi nyjën e lidhur së fundmi. Mbeten joaktive, me rreshtin *Lidheni fillimisht një pajisje. Ende nuk ka të dhëna të aplikacionit për të ruajtur ose rikthyer.*, derisa aplikacioni të ketë ruajtur të dhëna për ndonjë nyjë.
 
-### Advanced
+### Të avancuara
 
-**Settings → Advanced** collects the tools that read or rewrite local state, and is likewise shown
-for your own node only: **Firmware Update** on OTA-capable hardware, **Clean Node Database**,
-**TAK Server**, **Local Mesh Discovery**, and the **Debug Panel**.
+**Cilësimet → Të avancuara** mban mjetet që lexojnë ose rishkruajnë gjendjen lokale, dhe shfaqet gjithashtu vetëm për nyjën tuaj: **Përditësimi i firmware-it** në harduer që mbështet OTA, **Pastro bazën e të dhënave të nyjave**, **Serveri TAK**, **Zbulimi lokal i rrjetit mesh**, dhe **Paneli i korrigjimit**.
 
-#### Clean Node Database
+#### Pastro bazën e të dhënave të nyjave
 
-Prunes nodes from your node database — from the app's copy _and_ from the node's own, so this is
-not a display-only cleanup. The two filters combine rather than acting separately; the screen puts
-it as _Selections are additive_.
+Heq nyjat nga baza juaj e të dhënave të nyjave — nga kopja e aplikacionit *dhe* nga ajo e vetë nyjës, kështu që nuk është pastrim vetëm për shfaqje. Të dy filtrat kombinohen, në vend që të veprojnë veçmas; ekrani e thotë këtë si *Zgjedhjet janë shtuese*.
 
-- **Clean up nodes last seen older than N days** — always applied. The slider runs from 7 days to
-  365 and starts at 30; with **Clean up only unknown nodes** turned on, its floor drops to 0.
-- **Clean up only unknown nodes** — narrows the same purge to nodes that never sent their user
-  info. The age limit still applies on top of it.
+- **Pastro nyjat e parë të paktën N ditë më parë** — zbatohet gjithmonë. Rrëshqitësi shkon nga 7 ditë deri në 365 dhe fillon nga 30; me **Pastro vetëm nyjat e panjohura** të ndezur, minimumi i tij bie në 0.
+- **Pastro vetëm nyjat e panjohura** — e ngushton të njëjtin pastrim te nyjat që nuk kanë dërguar kurrë informacionin e përdoruesit. Kufiri i moshës zbatohet edhe mbi të.
 
-The screen lists the nodes queued for deletion as you move the filters. **Clean Now** carries the
-purge out, after one more confirmation, and it can't be undone. Favorited nodes, ignored nodes,
-and nodes with a public key heard in the last seven days are never removed, whatever the filters
-say — that is why the queued list can be shorter than you expect.
+Ekrani liston nyjat e vendosura në radhë për fshirje ndërsa lëvizni filtrat. **Pastro tani** e kryen pastrimin, pas edhe një konfirmimi, dhe nuk mund të zhbëhet. Nyjat e preferuara, nyjat e injoruara, dhe nyjat me një çelës publik të dëgjuar gjatë shtatë ditëve të fundit nuk hiqen kurrë, çfarëdo që thonë filtrat — kjo është arsyeja pse lista në radhë mund të jetë më e shkurtër nga sa prisni.
 
-#### Paneli i debug-ut
+#### Paneli i korrigjimit
 
-Opens the **Packets** and **App logs** tabs for viewing, filtering, and exporting diagnostic output. See [Debug Logs](debug-logs) for the full walkthrough.
+Hap skedat **Paketat** dhe **Regjistrat e aplikacionit** për shikimin, filtrimin dhe eksportimin e daljes diagnostikuese. Shih [Regjistrat e korrigjimit](debug-logs) për udhëzuesin e plotë.
 
-### App Settings
+### Cilësimet e aplikacionit
 
-The **App** section of the **Settings** screen configures the app rather than the node, and
-appears only when your own node is selected. It holds, in order:
+Seksioni **Aplikacioni** i ekranit **Cilësimet** konfiguron aplikacionin, jo nyjën, dhe shfaqet vetëm kur është zgjedhur nyja juaj. Përmban, sipas radhës:
 
-- **Allow analytics and crash reporting.** — opt in or out of diagnostics. Google Play build only.
-- **Provide phone location to mesh** — share this phone's position when the node has no GPS fix.
-  It needs precise location: with approximate location allowed, turning it on asks for precise.
-  While the phone lies still its GPS rests: after three fixes in a row in the same area, at the precision your node shares its position at, the app stops asking for location until the phone moves, and the node keeps broadcasting the last position. The GPS stays on when no channel shares a position, at full precision, on the Lost and Found role, or on a phone with no motion sensor.
-- **Compact encoding for Cyrillic** — how look-alike characters in names are handled.
-- **Language**, **Theme**, and **Units**. **Units** is metric, imperial, or follow the system, and
-  is the entry [Units & Locale](units-and-locale) sends you to.
-- **Show full message timestamps**.
-- **Device DB cache limit**, which sets how much history is kept.
-- **Export rangetest packets**, **Export all packets** and **Export node database**.
-- **Node Layout** — how much detail each row of the node list shows.
-- **Wi-Fi Provisioning for mPWRD-OS** — see [Connections](connections).
-- **Message Filter** — hides incoming messages that contain words you list. With no words
-  configured it does nothing.
-- **System AI** — appears only where app functions are available; see
-  [App Functions](app-functions).
+- **Lejo analitikën dhe raportimin e rrëzimeve.** — zgjidhni të përfshiheni ose jo në diagnostikim. Vetëm version Google Play.
+- **Ofro vendndodhjen e telefonit në rrjet** — ndaj pozicionin e këtij telefoni kur nyja nuk ka fiksim GPS. Kërkon vendndodhje të saktë: me vendndodhje të përafërt të lejuar, ndezja kërkon atë të saktë. Ndërsa telefoni është i palëvizur, GPS-i i tij pushon: pas tre fiksimesh radhazi në të njëjtën zonë, me saktësinë me të cilën nyja juaj ndan pozicionin, aplikacioni pushon së kërkuari vendndodhjen derisa telefoni të lëvizë, dhe nyja vazhdon të transmetojë pozicionin e fundit. GPS-i mbetet i ndezur kur asnjë kanal nuk ndan një pozicion, me saktësi të plotë, te roli Lost and Found, ose në një telefon pa sensor lëvizjeje.
+- **Kodimi kompakt për cirilikën** — si trajtohen karakteret që duken të ngjashme në emra.
+- **Gjuha**, **Tema** dhe **Njësitë**. Përveç temave të çelëta, të errëta dhe dinamike, **Tema** ka dy tema **të zeza dhe të bardha** (të çelëta: sfond i bardhë dhe tekst i errët, të errëta: sfond i zi dhe tekst i çelët). Në to i gjithë brendësi i aplikacionit është në nuanca gri, përfshi sinjalin, grafikët, ngjyrat e nyjave dhe hartën. Dialogët dhe menutë mund të tregojnë ende disa ngjyra. **Njësitë** janë metrike, imperiale, ose ndjekin sistemin, dhe është hyrja ku të dërgon [Njësitë dhe gjuha](units-and-locale).
+- **Shfaq kohën e plotë të mesazheve**.
+- **Kufiri i memories së cache-it të bazës së pajisjes**, që cakton sa histori mbahet.
+- **Eksporto paketat e rangetest**, **Eksporto të gjitha paketat** dhe **Eksporto bazën e të dhënave të nyjave**.
+- **Paraqitja e nyjave** — sa detaj tregon çdo rresht i listës së nyjave.
+- **Konfigurimi Wi-Fi për mPWRD-OS** — shih [Lidhjet](connections).
+- **Filtri i mesazheve** — fsheh mesazhet e ardhura që përmbajnë fjalë që listoni. Pa fjalë të konfiguruara nuk bën asgjë.
+- **AI e sistemit** — shfaqet vetëm aty ku ofrohen funksionet e aplikacionit; shih [Funksionet e aplikacionit](app-functions).
 
-A **Permissions** section sits above **App**, so a user who skipped a permission during
-onboarding can get back to it. **Information** sits below it, with **Show Introduction**,
-**App Notifications**, **System Settings**, **About**, the app version, and **Chirpy Hop**,
-the runner game. **Help & Documentation** closes the screen.
+Seksioni **Lejet** ndodhet mbi **Aplikacionin**, që një përdorues që e kaloi një leje gjatë fillimit të mund të kthehet te ajo. **Informacioni** ndodhet poshtë tij, me **Shfaq prezantimin**, **Njoftimet e aplikacionit**, **Cilësimet e sistemit**, **Rreth**, versionin e aplikacionit, dhe **Chirpy Hop**, lojën me vrap. **Ndihma dhe dokumentacioni** e mbyll ekranin.
 
 ### Rreth
 
-**Settings → About** carries the app's own identity rather than the node's, in three sections:
+**Cilësimet → Rreth** mban identitetin e vetë aplikacionit, jo të nyjës, në tre seksione:
 
-- **What is MT_SW?** — a short description of the project.
-- **Apps** — opens with **Need Hardware?**, a rotating carousel of popular devices that links out
-  to where to buy one. It also lists the GitHub repository, the running app version, and
-  **Acknowledgements** (see the next section).
-- **Project information** — links to the website, to this documentation, and to the GNU GPL v3
-  license the app is released under.
+- **Çfarë është MT_SW?** — një përshkrim i shkurtër i projektit.
+- **Aplikacionet** — hapet me **Keni nevojë për harduer?**, një karusel rrotullues i pajisjeve të njohura që lidhet me vendin ku blihen. Gjithashtu liston depon e GitHub-it, versionin e aplikacionit që po punon, dhe **Falënderimet** (shih seksionin pasardhës).
+- **Informacioni i projektit** — lidhje me faqen e internetit, me këtë dokumentacion, dhe me licencën GNU GPL v3 me të cilën lëshohet aplikacioni.
 
-The footer states the copyright and that the app is free software with no warranty, which you
-may redistribute under the same license.
+Footer-i shpall të drejtat e autorit dhe që aplikacioni është softuer i lirë pa garanci, që mund ta ripërhapni sipas së njëjtës licencë.
 
-### Acknowledgements
+### Falënderimet
 
-Reached from **About**, this lists every open-source library the app ships, with its license,
-generated at build time by AboutLibraries.
+Arrihet nga **Rreth**, dhe liston çdo bibliotekë me burim të hapur që përfshin aplikacioni, me licencën e saj, e gjeneruar gjatë ndërtimit nga AboutLibraries.
 
-### Troubleshooting remote admin
+### Zgjidhja e problemeve të administrimit nga larg
 
-- **"Could not reach node — try again or move closer."** The target may be out of range or offline, or it doesn't list your node's public key as an admin key. Check the **Admin Key** entries on the target node.
-- **"Connect to a radio to administer remote nodes."** Your own node isn't connected. Reconnect it from the [Connections](connections) screen.
-- **Changes not applying** — some settings require a reboot to take effect. Try the Reboot action after saving.
-- **"No confirmation from …"** on **Contacts and favorites.** The acknowledgement can be lost on a busy mesh even when the change applied. These changes are safe to send again.
-- **A node removed from a remote node still shows in an app connected to it.** The remote node's firmware doesn't tell its connected clients about the removal, so they keep showing the removed node.
+- **"Nuk u arrit nyja — provoni përsëri ose afrohuni."** Nyja e synuar mund të jetë jashtë rrezes ose jashtë linje, ose nuk e liston çelësin publik të nyjës suaj si çelës administratori. Kontrolloni hyrjet **Çelësi i administratorit** te nyja e synuar.
+- **"Lidheni një pajisje për të administruar nyjat e largëta."** Nyja juaj nuk është e lidhur. Rilidheni nga ekrani [Lidhjet](connections).
+- **Ndryshimet nuk zbatohen** — disa cilësime kërkojnë rinisje për të hyrë në fuqi. Provoni veprimin Rinis pas ruajtjes.
 
-## Related Topics
+## Tema të lidhura
 
-- [Settings — Radio & User](settings-radio-user) — core node and user profile settings
-- [Module configuration reference](https://meshtastic.org/docs/configuration/module) — detailed module docs on meshtastic.org
-- [FAQ](https://meshtastic.org/docs/faq/) — common questions on meshtastic.org
+- [Cilësimet — Pajisja dhe përdoruesi](settings-radio-user) — cilësimet bazë të nyjës dhe profili i përdoruesit
+- [Referenca e konfigurimit të moduleve](https://meshtastic.org/docs/configuration/module) — dokumentacion i detajuar i moduleve në meshtastic.org
+- [Pyetjet e shpeshta](https://meshtastic.org/docs/faq/) — pyetje të shpeshta në meshtastic.org

@@ -1,6 +1,6 @@
 ---
-title: Messages & Channels
-parent: User Guide
+title: Mesazhet dhe kanalet
+parent: Udhëzuesi i përdoruesit
 nav_order: 3
 last_updated: 2026-12-22
 description: Send and receive messages, manage channels, configure encryption, search conversations, and use quick chat, reactions, and message actions.
@@ -11,302 +11,293 @@ aliases:
   - conversations
 ---
 
-# Messages & Channels
+# Mesazhet dhe kanalet
 
-MT_SW supports two communication modes: **channel broadcasts** and **direct messages**.
+MT_SW mbështet dy mënyra komunikimi: **transmetimet në kanal** dhe **mesazhet direkte**.
 
-## Channels
+## Kanalet
 
-Channels are shared communication groups. All nodes configured with the same channel key can read and send messages on that channel.
+Kanalet janë grupe të përbashkëta komunikimi. Të gjitha nyjet e konfiguruara me të njëjtin çelës kanali mund të lexojnë dhe dërgojnë mesazhe në atë kanal.
 
-### Default Channel
+### Kanali i parazgjedhur
 
-Every MT_SW node comes with a default **LongFast** channel. It is encrypted with a well-known default key, so anyone running MT_SW on the same preset can read it.
+Çdo nyje mesh vjen me një kanal të parazgjedhur **LongFast**. Ai është i enkriptuar me një çelës të parazgjedhur të njohur, prandaj kushdo në të njëjtin preset mund ta lexojë.
 
-### Channel Security
+### Siguria e kanalit
 
-Each channel carries a lock icon that shows how well it is protected. Tap the icon to see the same explanation inside the app.
+Çdo kanal ka një ikonë bllokimi që tregon sa mirë është i mbrojtur. Prekni ikonën për të parë të njëjtin shpjegim brenda aplikacionit.
 
-| Icon                               | What it means                                                                                                                                         |
-| ---------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Green closed lock                  | The channel is securely encrypted, with either a 128-bit or a 256-bit AES key.                                                        |
-| Yellow open lock                   | The channel is not securely encrypted — it uses no key at all, or a well-known one-byte key — and it does not carry precise location. |
-| Red open lock                      | Not securely encrypted, and the channel carries precise location data.                                                                |
-| Red open lock with a warning badge | Not securely encrypted, carrying precise location data, and uplinking that data to the internet over MQTT.                            |
+| Ikona | Çfarë do të thotë |
+|------|---------------|
+| Bllokim i gjelbër i mbyllur | Kanali është i enkriptuar me siguri, me një çelës AES 128-bit ose 256-bit. |
+| Bllokim i verdhë i hapur | Kanali nuk është i enkriptuar me siguri — nuk përdor fare çelës, ose përdor një çelës të njohur një-bajtësh — dhe nuk mban vendndodhje të saktë. |
+| Bllokim i kuq i hapur | Nuk është i enkriptuar me siguri, dhe kanali mban të dhëna të sakta vendndodhjeje. |
+| Bllokim i kuq i hapur me shenjë paralajmërimi | Nuk është i enkriptuar me siguri, mban të dhëna të sakta vendndodhjeje, dhe i dërgon ato të dhëna në internet përmes MQTT. |
 
-Key length alone does not change the icon: a 128-bit key and a 256-bit key both show the green lock.
+Vetëm gjatësia e çelësit nuk e ndryshon ikonën: një çelës 128-bit dhe një 256-bit të dy shfaqin bllokimin e gjelbër.
 
-> 🔒 **Security:** Always configure a unique PSK for private communications. The default channel is intentionally open so new users can discover the mesh — but you should create a separate encrypted channel for anything sensitive.
+> 🔒 **Siguria:** Konfiguroni gjithmonë një PSK unik për komunikimet private. Kanali i parazgjedhur është i hapur me qëllim, që përdoruesit e rinj të zbulojnë mesh-in — por për çdo gjë të ndjeshme duhet të krijoni një kanal të veçantë të enkriptuar.
 
-### Adding a Channel
+### Shtimi i një kanali
 
-1. Connect to your node. The **Channels** row stays grayed out until the app has a connection — see [Connections](connections).
-2. Go to **Settings**, then tap **Channels** under **Configuration**.
-3. Tap the **+** button to add a channel. The editor opens on the new entry.
-4. Set the channel name and the **PSK**, and choose whether the channel uses MQTT uplink and downlink. Naming a new channel generates a fresh 256-bit key for you; the refresh icon beside **PSK** generates another one.
-5. Tap **Save** to close the editor. The change is still only on your phone.
-6. Tap **Send** at the bottom of the channel list to write the changes to the node. **Cancel**, or leaving the screen without tapping **Send**, throws them away.
-7. Optional: share the channels with the people who need access — see [Sharing and importing channels](#sharing-and-importing-channels).
+1. Lidhuni me nyjen tuaj. Rreshti **Kanalet** mbetet gri derisa aplikacioni të ketë lidhje — shihni [Lidhjet](connections).
+2. Shkoni te **Cilësimet**, pastaj prekni **Kanalet** nën **Konfigurimi**.
+3. Prekni butonin **+** për të shtuar një kanal. Redaktuesi hapet te hyrja e re.
+4. Caktoni emrin e kanalit dhe **PSK**-në, dhe zgjidhni nëse kanali përdor transmetim MQTT lart dhe poshtë. Emërtimi i një kanali të ri krijon për ju një çelës të ri 256-bit; ikona e rifreskimit pranë **PSK** krijon një tjetër.
+5. Prekni **Ruaj** për ta mbyllur redaktuesin. Ndryshimi është akoma vetëm në telefonin tuaj.
+6. Prekni **Dërgo** në fund të listës së kanaleve për t'i shkruar ndryshimet te nyja. **Anulo**, ose largimi nga ekrani pa prekur **Dërgo**, i hedh ato.
+7. Opsionale: ndani kanalet me njerëzit që kanë nevojë për qasje — shihni [Ndarja dhe importimi i kanaleve](#sharing-and-importing-channels).
 
-Tapping an existing channel opens the same editor, where you can change the name, the PSK, MQTT uplink and downlink, and position precision. On a channel that is not securely encrypted, **Precise location** is disabled and the precision slider stops at 15 bits. On firmware 2.7.13 or newer the editor also has **Mute on radio**, for your own node and over remote admin. It silences the channel's buzzer, LED and screen alerts on the radio, and its notifications in every app connected to it, except a critical alert or a message that mentions you. A message with a bell character still sets off the radio's bell alerts, if those are on. On the **Messages** tab such a channel shows the mute icon, and its **Mute notifications** dialog says it is muted on the radio. A shared channel code never carries a mute, and an import keeps the mutes the app last read from your node. Every edit on this screen — adding, editing, deleting, or dragging a channel into a new order — waits on **Send** the same way.
+Prekja e një kanali ekzistues hap të njëjtin redaktues, ku mund të ndryshoni emrin, PSK-në, transmetimin MQTT lart dhe poshtë, dhe saktësinë e pozicionit. Te një kanal që nuk është i enkriptuar me siguri, **Vendndodhja e saktë** është e çaktivizuar dhe rrëshqitësi i saktësisë ndalet te 15 bit. Në firmware 2.7.13 ose më të ri, redaktuesi ka edhe **Hesht te pajisja**, për nyjen tuaj dhe përmes administrimit nga larg. Ai heshton zilen, LED-in dhe alarmet në ekran të kanalit te pajisja, dhe njoftimet e tij në çdo aplikacion të lidhur me të, me përjashtim të një alarmi kritik ose një mesazhi që ju përmend. Një mesazh me karakterin e zilës akoma aktivizon alarmet me zile të pajisjes, nëse ato janë të ndezura. Te skeda **Mesazhet** një kanal i tillë shfaq ikonën e heshtjes, dhe dialogu i tij **Hesht njoftimet** thotë se është i heshtur te pajisja. Një kod kanali i ndarë nuk mban kurrë heshtje, dhe një importim i mban heshtjet që aplikacioni lexoi për herë të fundit nga nyja juaj. Çdo ndryshim në këtë ekran — shtimi, redaktimi, fshirja, ose tërheqja e një kanali në një renditje të re — pret **Dërgo** në të njëjtën mënyrë.
 
-### Sharing and importing channels
+### Ndarja dhe importimi i kanaleve
 
-On the **Channels** screen, tap **Share Channels** to show a QR code and a link for the channels on your node. On Android, sharing the link attaches the QR code as an image too. On desktop, **Save QR code** saves the code as a PNG, as it does in a browser that can't share text. Choose what the code does on the other person's node before you hand it out:
+Te ekrani **Kanalet**, prekni **Ndaj kanalet** për të shfaqur një kod QR dhe një lidhje për kanalet në nyjen tuaj. Në Android, ndarja e lidhjes bashkëngjit edhe kodin QR si imazh. Në kompjuter, **Ruaj kodin QR** e ruan kodin si PNG, njëlloj si në një shfletues që nuk mund ta ndajë tekstin. Zgjidhni çfarë bën kodi në nyjen e personit tjetër përpara se ta jepni:
 
-- **Replace** overwrites every channel on their node with yours and applies your LoRa settings.
-- **Add** keeps their channels and LoRa settings and appends yours.
+- **Zëvendëso** shkruan mbi çdo kanal në nyjen e tyre me tuajat dhe aplikon cilësimet tuaja LoRa.
+- **Shto** i mban kanalet dhe cilësimet LoRa të tyre dhe shton tuajat.
 
-On an Android phone with Bluetooth, **Print label** in that dialog prints the code as a channel label on a Niimbot D110 or B1 label printer, the same way a [contact prints as a name tag](nodes#printing-a-name-tag). The label names the first channel, its region and preset, and says whether scanning it adds channels or replaces them. A set of channels whose QR code would be too dense to scan from the label is not printed; share fewer channels to print one.
+Te një telefon Android me Bluetooth, **Shtyp etiketën** në atë dialog e shtyp kodin si etiketë kanali në printerin e etiketave Niimbot D110 ose B1, në të njëjtën mënyrë si [kontakti shtypet si etiketë emri](nodes#printing-a-name-tag). Etiketa emëron kanalin e parë, rajonin dhe presetin e tij, dhe thotë nëse skanimi i saj shton kanale ose i zëvendëson ato. Një grup kanalesh kodi QR i të cilit do të ishte shumë i dendur për t'u skanuar nga etiketa nuk shtypet; ndani më pak kanale për të shtypur një të tillë.
 
-To take in someone else's channels, use the import button on the same screen: **Scan Shared Channels QR Code**, **Input Shared Channels URL**, or, on a phone with NFC, **Scan Shared Channels NFC**. The **Import channels** dialog lists the incoming channels. A code made with **Replace** opens with **Replace** selected, a code made with **Add** offers only **Add**, and the **Replace** and **Add** control only picks the mode: nothing changes on your node until you tap **Replace channels** or **Add channels**. A channel that forwards messages to or from MQTT, or shares your location, says so on its row.
+Për të pranuar kanalet e dikujt tjetër, përdorni butonin e importimit në të njëjtin ekran: **Skano kodin QR të kanaleve të ndara**, **Fut URL-në e kanaleve të ndara**, ose, në një telefon me NFC, **Skano kanalet e ndara me NFC**. Dialogu **Importo kanalet** liston kanalet që vijnë. Një kod i bërë me **Zëvendëso** hapet me **Zëvendëso** të zgjedhur, një kod i bërë me **Shto** ofron vetëm **Shto**, dhe kontrolli **Zëvendëso** dhe **Shto** vetëm zgjedh mënyrën: asgjë nuk ndryshon te nyja juaj derisa të prekni **Zëvendëso kanalet** ose **Shto kanalet**. Një kanal që përcjell mesazhe nga ose për te MQTT, ose ndan vendndodhjen tuaj, e thotë këtë në rreshtin e vet.
 
-- **Replace** removes the channels on your node, then lists every LoRa setting that will change. Changes to sending and receiving, such as turning transmit off, come first in their own group.
-- **Add** keeps your node's channels and LoRa settings, lets you select the incoming channels you want, and shows how many channel slots are in use. If the selection doesn't fit, a line says how many new channels to uncheck. Only when your node is full can you uncheck a channel already on it to make room, and a red line then says how many of your channels will be removed. An incoming channel with the same name as one of yours but a different key is marked on its row.
+- **Zëvendëso** heq kanalet në nyjen tuaj, pastaj liston çdo cilësim LoRa që do të ndryshojë. Ndryshimet e dërgimit dhe të marrjes, si fikja e transmetimit, vijnë të parat në grupin e vet.
+- **Shto** i mban kanalet dhe cilësimet LoRa të nyjes tuaj, ju lë të zgjidhni kanalet që vijnë që dëshironi, dhe shfaq sa vende kanalesh janë në përdorim. Nëse zgjedhja nuk përshtatet, një rresht thotë sa kanale të reja të hiqni nga zgjedhja. Vetëm kur nyja juaj është plot mund të hiqni nga zgjedhja një kanal që është tashmë në të për të bërë vend, dhe një rresht i kuq atëherë thotë sa nga kanalet tuaja do të hiqen. Një kanal që vjen me të njëjtin emër si një nga tuajat, por me çelës tjetër, shënohet në rreshtin e vet.
 
-The title and the **Cancel** and confirm buttons stay in view while the list scrolls. If the import fails, for example because the node disconnected, a message says so with a **Retry** button. Until the app has read your node's channels, the dialog says so and neither confirm button can be tapped.
+Titulli dhe butonat **Anulo** dhe konfirmimi qëndrojnë të dukshëm ndërsa lista lëviz. Nëse importimi dështon, p.sh. sepse nyja u shkëput, një mesazh e thotë këtë me një buton **Provo përsëri**. Derisa aplikacioni të ketë lexuar kanalet e nyjes suaj, dialogu e thotë këtë dhe asnjë buton konfirmimi nuk mund të preken.
 
-A channel link shared into MT_SW from another app, on its own, opens the same **Import channels** dialog. Any other shared text opens as a message to send.
+Një lidhje kanali e ndarë te MT_SW nga një aplikacion tjetër, vetëm, hap të njëjtin dialog **Importo kanalet**. Çdo tekst tjetër i ndarë hapet si mesazh për t'u dërguar.
 
-### Archived Channels
+### Kanalet e arkivuara
 
-A conversation belongs to the channel it was held on, not to the slot that channel occupied. When a channel leaves your node — you scan a different channel QR, replace a channel's key, or switch the modem preset — its conversation is **archived** rather than deleted or merged into whatever takes the slot.
+Një bisedë i takon kanalit në të cilin u zhvillua, jo vendit që zinte ai kanal. Kur një kanal del nga nyja juaj — skanoni një kod QR tjetër të kanalit, zëvendësoni çelësin e një kanali, ose ndryshoni presetin e modemit — biseda e tij **arkivohet** në vend që të fshihet ose të bashkohet me çfarëdo që zë vendin.
 
-An archived conversation:
+Një bisedë e arkivuar:
 
-- stays in the **Channels** list under the name the channel had, below the channels on your node, marked with a history icon;
-- keeps its full message history, searchable as usual;
-- is read-only — you cannot send, reply, or react, because the channel is no longer on the node to send on, and it is not offered as a share target;
-- comes back automatically if you re-add that exact channel, taking its messages back to the live slot.
+- qëndron në listën **Kanalet** me emrin që kishte kanali, nën kanalet në nyjen tuaj, e shënuar me një ikonë historiku;
+- mban historinë e plotë të mesazheve, e kërkueshme si zakonisht;
+- është vetëm për lexim — nuk mund të dërgoni, të përgjigjeni, ose të reagoni, sepse kanali nuk është më në nyje për të dërguar përmes tij, dhe nuk ofrohet si objektiv ndarjeje;
+- kthehet automatikisht nëse e shtoni sërish saktësisht atë kanal, duke i kthyer mesazhet e tij te vendi aktiv.
 
-Changing the modem preset archives the channel too: the preset is part of a default channel's identity, so **LongFast** and **MediumFast** are different channels even though neither the name nor the key changed. Changing only the region does not archive anything.
+Ndryshimi i presetit të modemit arkivon kanalin gjithashtu: preseti është pjesë e identitetit të një kanali të parazgjedhur, prandaj **LongFast** dhe **MediumFast** janë kanale të ndryshme edhe pse as emri as çelësi nuk ndryshuan. Ndryshimi vetëm i rajonit nuk arkivon asgjë.
 
-To remove an archived conversation for good, swipe it left in the conversation list, or touch & hold it and delete it from the action bar.
+Për të hequr përgjithmonë një bisedë të arkivuar, rrëshqitni majtas në listën e bisedave, ose prekni gjatë dhe fshijeni nga shiriti i veprimeve.
 
-## Direct Messages
+## Mesazhet direkte
 
-Direct messages (DMs) go to one specific node. When both nodes hold each other's public keys, your node encrypts the message to the other node's public key, so no one else on the mesh can read it — not even nodes that share your channel. A licensed (Ham) node never encrypts: its direct messages go out unencrypted, readable by anyone in range, and only a licensed node accepts them.
+Mesazhet direkte (DM) shkojnë te një nyje e caktuar. Kur të dy nyjet mbajnë çelësat publikë të njëra-tjetrës, nyja juaj e enkripton mesazhin me çelësin publik të nyjes tjetër, kështu që askush tjetër në mesh nuk mund ta lexojë — as nyjet që ndajnë kanalin tuaj. Një nyje e licencuar (Ham) nuk enkripton kurrë: mesazhet e saj direkte dalin të pa enkriptuara, të lexueshme nga kushdo në rreze, dhe vetëm një nyje e licencuar i pranon ato.
 
-Unless your node is licensed, it must already hold the other node's public key before it can send a DM. Keys travel inside node info, which nodes broadcast periodically, so the key usually arrives on its own once you have heard from that node. Until it does, a node that has its own key pair — the default — refuses the send rather than falling back to channel encryption, and the message shows **Recipient key unavailable**.
+Përveç nëse nyja juaj është e licencuar, ajo duhet të ketë tashmë çelësin publik të nyjes tjetër para se të dërgojë një DM. Çelësat udhëtojnë brenda informacionit të nyjes, që nyjet e transmetojnë periodikisht, prandaj çelësi zakonisht arrin vetë sapo të keni dëgjuar nga ajo nyje. Deri atëherë, një nyje që ka çift çelësash të vet — parazgjedhja — e refuzon dërgimin në vend që të kthehet te enkriptimi i kanalit, dhe mesazhi shfaq **Çelësi i marrësit nuk është i disponueshëm**.
 
-A public-key conversation carries an encryption icon in its top bar. A green closed lock means the direct message is protected by public-key encryption; a red crossed-out key means the node's public key changed and no longer matches the one your node stored. Tap the icon for the details. This icon describes the conversation's encryption, so it keeps the locks at every firmware version rather than showing the signed or verified badges from the node list. A reply that arrives encrypted with a channel key instead of public-key encryption stays in the same conversation and carries a yellow open lock beside its signal details; anyone with that channel key can read it. Long-press the message for the details.
+Një bisedë me çelës publik mban një ikonë enkriptimi në shiritin e sipërm. Një bllokim i gjelbër i mbyllur do të thotë se mesazhi direkt mbrohet nga enkriptimi me çelës publik; një çelës i kryqëzuar i kuq do të thotë se çelësi publik i nyjes ndryshoi dhe nuk përputhet më me atë që ruajti nyja juaj. Prekni ikonën për detajet. Kjo ikonë përshkruan enkriptimin e bisedës, prandaj i mban bllokimet në çdo version firmware në vend që të shfaqë shenjat e nënshkruara ose të verifikuara nga lista e nyjeve. Një përgjigje që vjen e enkriptuar me një çelës kanali në vend të enkriptimit me çelës publik qëndron në të njëjtën bisedë dhe mban një bllokim të verdhë të hapur pranë detajeve të sinjalit të saj; kushdo me atë çelës kanali mund ta lexojë. Mbajeni shtypur mesazhin për detajet.
 
-### Sending a Direct Message
+### Dërgimi i një mesazhi direkt
 
-1. Open the **Messages** tab and select a conversation, or touch & hold a node in the node list and choose **Message**.
-2. Type your message and tap **Send**.
+1. Hapni skedën **Mesazhet** dhe zgjidhni një bisedë, ose prekni gjatë një nyje në listën e nyjeve dhe zgjidhni **Mesazh**.
+2. Shkruani mesazhin tuaj dhe prekni **Dërgo**.
 
-On a hardware keyboard, Enter sends the message and Shift+Enter starts a new line. The on-screen keyboard's Enter key always starts a new line.
+Në një tastierë fizike, Enter e dërgon mesazhin dhe Shift+Enter nis një rresht të ri. Tasti Enter i tastierës në ekran nis gjithmonë një rresht të ri.
 
-### Managing the Conversation List
+### Menaxhimi i listës së bisedave
 
-The **Messages** tab lists your conversations. Each row shows what you need at a glance, and you
-can act on it directly:
+Skeda **Mesazhet** liston bisedat tuaja. Çdo rresht tregon me një vështrim atë që ju duhet, dhe mund të
+veproni drejtpërdrejt mbi të:
 
-- **Unsent drafts survive.** Type into a conversation and leave without sending, and the text is
-  still there when you come back. The row shows it as `Draft: …` in place of the last message —
-  an unsent draft is the thing the row is waiting on _you_ for.
-- **Unread badge.** A count sits on the row until you open the conversation.
-- **Swipe right to mute** (swipe again to unmute) and **swipe left to delete**. A swipe mutes
-  until you unmute. Deleting asks first; muting shows a snackbar with **Undo**. These mutes are
-  the phone's own; a channel muted on the radio stays muted until you turn off **Mute on radio** in
-  the [channel editor](#adding-a-channel).
-- **Touch & hold to select** one or more conversations, then use the action bar to **Pin**,
-  **Mark unread**, mute or delete them together. The action bar's mute opens **Mute notifications**,
-  where you choose **8 hours**, **1 week**, or **Always**, or **Unmute**. When every selected conversation is already
-  pinned, **Pin** becomes **Unpin**. Pinned conversations carry a pin marker and rise to the top
-  of **their own section**.
-- **The list is split into Channels and Direct Messages**, each with a collapsible header and each
-  sorted independently — so a pinned direct message rises within its own section, not above the
-  Channels one.
+- **Draftet e pa dërguara mbeten.** Shkruani në një bisedë dhe largohuni pa dërguar, dhe teksti është akoma aty kur ktheheni. Rreshti e shfaq atë si `Draft: …` në vend të mesazhit të fundit — një draft i pa dërguar është ajo për të cilën rreshti pret *ju*.
+- **Shenja e palexuarve.** Një numër qëndron në rresht deri sa ta hapni bisedën.
+- **Rrëshqitni djathtas për të heshtur** (rrëshqitni sërish për ta çheshtur) dhe **rrëshqitni majtas për të fshirë**. Një rrëshqitje heshton deri sa ta çheshtni. Fshirja pyet më parë; heshtimi shfaq një shirit me **Zhbëj**. Këto heshtje janë të telefonit tuaj; një kanal i heshtur te pajisja mbetet i heshtur deri sa ta fikni **Hesht te pajisja** te [redaktuesi i kanalit](#adding-a-channel).
+- **Prekja e gjatë për të zgjedhur** një ose më shumë biseda, pastaj përdorni shiritin e veprimeve për t'i **Fiksuar**, **Shënuar si të palexuar**, heshtuar ose fshirë bashkë. Heshtimi i shiritit të veprimeve hap **Hesht njoftimet**, ku zgjidhni **8 orë**, **1 javë**, ose **Përherë**, ose **Çheshto**. Kur çdo bisedë e zgjedhur është tashmë e fiksuar, **Fiksoje** bëhet **Hiqe fiksimin**. Bisedat e fiksuara mbajnë një shenjë fiksimi dhe ngrihen në krye të **seksionit të tyre**.
+- **Ikona (i) në krye të listës** hap një udhëzues të shkurtër: çfarë bëjnë prekja, prekja e gjatë dhe rrëshqitja, si të heshtni, dhe çfarë do të thonë etiketat e dorëzimit.
+- **Gjatësitë e heshtjes janë të njëjta kudo:** 1 orë, 24 orë, 2 ditë, 1 javë, 2 javë, 1 muaj ose përherë (bisedat private, kanalet dhe një pajisje në një kanal). Heshtjet e vjetra 8-orëshe vazhdojnë të punojnë deri sa të skadojnë. Mesazhet e heshtura ruhen akoma; vetëm njoftimet dhe tingulli janë fikur.
+- **Lista ndahet në Kanalet dhe Mesazhet direkte**, secila me një titull që palosët dhe renditet veç e veç — kështu që një mesazh direkt i fiksuar ngrihet brenda seksionit të vet, jo mbi atë të Kanaleve.
 
-### Conversation Bubbles
+### Flluskat e bisedave
 
-On Android 11 and later, a message notification can be opened as a floating **bubble** that
-stays on top of whatever else you are doing. Tap the bubble icon on the notification to promote
-a conversation; Android remembers the choice per conversation, and the system Bubbles settings
-control whether they are offered at all.
+Në Android 11 dhe më të reja, një njoftim mesazhi mund të hapet si një **flluskë**
+lundruese që qëndron mbi çfarëdo tjetër që po bëni. Prekni ikonën e flluskës te njoftimi për
+të promovuar një bisedë; Android e mban mend zgjedhjen për çdo bisedë, dhe cilësimet e sistemit
+për Flluskat përcaktojnë nëse ato ofrohen fare.
 
-### Message States
+### Gjendjet e mesazhit
 
-A status label appears under **your own** outgoing messages only (incoming messages from others show no status label):
+Një etiketë statusi shfaqet vetëm nën mesazhet **tuaja** dalëse (mesazhet e të tjerëve nuk shfaqin etiketë statusi):
 
-| State                                                      | Meaning                                                                                                                                                                                                                                  |
-| ---------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Sending... | Queued or already handed to your node, not yet resolved either way. Both stages share this text, but the icon and color change as it progresses — a yellow upload cloud while queued, a blue arrow once your node has it |
-| Delivered to recipient                                     | An acknowledgment came back for a direct message                                                                                                                                                                                         |
-| Delivered to recipient · proven                            | The strongest confirmation. The acknowledgment carried a proof that only the recipient could have produced. Needs firmware 2.8.1 or newer                                |
-| Delivery proof failed                                      | Something acknowledged the message without the key only the recipient holds, so the acknowledgment doesn't show that the recipient received it                                                                                           |
-| Delivered to mesh                                          | For a channel broadcast, the message reached the mesh (broadcasts have no per-recipient ack)                                                                                                                          |
-| Relayed, not confirmed by recipient                        | For a direct message, shown in a warning color — the message was relayed but no acknowledgment has come back yet                                                                                                                         |
-| Routing via SF++ chain…                                    | Being routed/buffered by the Store & Forward Plus Plus chain                                                                                                                                                         |
-| Confirmed on SF++ chain                                    | Confirmed delivered via the SF++ chain                                                                                                                                                                                                   |
-| Gabim                                                      | Delivery failed — tap the status for the specific reason (see [Delivery Errors](#delivery-errors))                                                                                                                    |
+| Gjendja | Çfarë do të thotë |
+|-------|---------|
+| Po dërgohet... | Në radhë, ose tashmë i dorëzuar nyjes suaj, pa u zgjidhur ende në asnjë drejtim. Të dy fazat e kanë këtë tekst, por ikona dhe ngjyra ndryshojnë ndërsa përparon — një re e verdhë ngarkimi kur është në radhë, një shigjetë blu sapo nyja juaj e ka |
+| U dorëzua te marrësi | Erdhi një konfirmim për një mesazh direkt |
+| U dorëzua te marrësi · e vërtetuar | Konfirmimi më i fortë. Konfirmimi mbante një provë që vetëm marrësi mund ta prodhonte. Kërkon firmware 2.8.1 ose më të ri |
+| Prova e dorëzimit dështoi | Diçka e konfirmoi mesazhin pa çelësin që mban vetëm marrësi, kështu që konfirmimi nuk tregon se marrësi e mori |
+| U dorëzua në mesh | Për një transmetim kanali, mesazhi arriti në mesh (transmetimet nuk kanë konfirmim për çdo marrës) |
+| Përcjellë, jo konfirmuar nga marrësi | Për një mesazh direkt, shfaqet me ngjyrë paralajmërimi — mesazhi u përcoll, por ende nuk ka ardhur konfirmim |
+| Po dërgohet nëpër zinxhirin SF++... | Po dërgohet/ruhet përkohësisht nga zinxhiri Store & Forward Plus Plus |
+| Konfirmuar në zinxhirin SF++ | U konfirmua i dorëzuar nëpërmjet zinxhirit SF++ |
+| Gabim | Dorëzimi dështoi — prekni statusin për arsyen e saktë (shihni [Gabimet e dorëzimit](#delivery-errors)) |
 
-Tap the status under any message you sent to open its delivery details. For a failed message, or a direct message marked **Relayed, not confirmed by recipient**, choose **Resend** to send it again. The message keeps its place in the conversation and its status starts over. **Resend** isn't offered for **Channel/key mismatch** or **Message is too large to send**, which a second attempt can't fix, or in an archived conversation.
+Prekni statusin nën çdo mesazh që keni dërguar për të hapur detajet e dorëzimit. Për një mesazh të dështuar, ose një mesazh direkt të shënuar **Përcjellë, jo konfirmuar nga marrësi**, zgjidhni **Dërgo sërish** për ta dërguar përsëri. Mesazhi mban vendin e vet në bisedë dhe statusi nis nga e para. **Dërgo sërish** nuk ofrohet për **Mospërputhje kanali/çelësi** ose **Mesazhi është shumë i madh për t'u dërguar**, gjëra që një tentativë e dytë nuk i zgjidh, ose në një bisedë të arkivuar.
 
-The same dialog names the relaying node: for a channel message the node that relayed it, and for a direct message the node that relayed the acknowledgment back, such as **Ack relayed by Ridge (0x5A)**. A packet carries only the last byte of the relay's node ID, so the name is the app's best match among the nodes it knows and can be wrong. No line appears when no relay was recorded, when the acknowledgment came straight back from the recipient, or when your node got it over MQTT. An acknowledgment that crossed an MQTT bridge and then reached your node over LoRa names its last LoRa relay, if your node runs firmware 2.7.5 or later.
+I njëjti dialog emëron nyjen që e ka përcjellë: për një mesazh kanali nyjen që e përcolli, dhe për një mesazh direkt nyjen që e përcolli konfirmimin prapa, si **Konfirmimi u përcoll nga Ridge (0x5A)**. Një paketë mbart vetëm bajtin e fundit të ID-së së nyjes përcjellëse, prandaj emri është përputhja më e mirë e aplikacionit mes nyjeve që njeh dhe mund të jetë i gabuar. Nuk shfaqet asnjë rresht kur nuk është regjistruar asnjë përcjellës, kur konfirmimi erdhi drejtpërdrejt nga marrësi, ose kur nyja juaj e mori përmes MQTT. Një konfirmim që kaloi një urë MQTT dhe pastaj arriti te nyja juaj përmes LoRa emëron përcjellësin e tij të fundit LoRa, nëse nyja juaj ka firmware 2.7.5 ose më të ri.
 
-### Delivery Errors
+### Gabimet e dorëzimit
 
-When a message fails to deliver, the error indicator shows what went wrong:
+Kur një mesazh nuk dorëzohet, treguesi i gabimit thotë çfarë shkoi keq:
 
-| Gabim                            | Meaning                                                                                                                                                                                                                                                                                                                                   | What to Do                                                                                                                            |
-| -------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| Nuk ka rrugë                     | No path exists to the destination node                                                                                                                                                                                                                                                                                                    | The recipient may be offline or out of mesh range. Try later or move closer.                          |
-| No radio interface               | No radio interface available to send                                                                                                                                                                                                                                                                                                      | Check that your node is connected and available.                                                                      |
-| Failed to deliver to mesh        | Retries exhausted. The same label covers three underlying causes — a relay refusing (NAK), a plain timeout, and running out of retransmits. A message a relay already acknowledged keeps **Delivered to mesh** or **Relayed, not confirmed by recipient** when its retransmits run out | Move closer, improve signal, or wait for conditions to improve. Tap the error for the specific cause. |
-| Rate limited                     | The mesh is throttling you for sending too fast                                                                                                                                                                                                                                                                                           | Wait before sending again.                                                                                            |
-| Not authorized                   | The destination refused the request                                                                                                                                                                                                                                                                                                       | Check you have the right channel and keys for that node.                                                              |
-| Recipient needs your key         | Direct-message encryption could not complete because the other node does not have your public key yet                                                                                                                                                                                                                                     | Exchange node info — the key travels with it. Common on a first DM to a new contact.                  |
-| Recipient key unavailable        | You do not have the recipient's public key                                                                                                                                                                                                                                                                                                | Wait for their node info to arrive, or ask them to broadcast it.                                                      |
-| Could not send encrypted message | Encryption failed for this direct message                                                                                                                                                                                                                                                                                                 | Verify both nodes have exchanged keys and are on compatible firmware.                                                 |
-| Admin session expired            | A remote-admin session timed out                                                                                                                                                                                                                                                                                                          | Reopen the remote node's settings to start a new session.                                                             |
-| Admin key not authorized         | The target node does not accept your admin key                                                                                                                                                                                                                                                                                            | Verify the admin key matches on both nodes.                                                                           |
-| Channel/key mismatch             | Destination channel/key does not match                                                                                                                                                                                                                                                                                                    | Verify both nodes share the same channel and PSK.                                                                     |
-| Message is too large to send     | Message exceeds maximum payload size                                                                                                                                                                                                                                                                                                      | Shorten the message and try again.                                                                                    |
-| No app response                  | App or plugin did not respond to the request                                                                                                                                                                                                                                                                                              | Retry or check the destination app or module state.                                                                   |
-| Duty cycle limit                 | Regional airtime limit reached                                                                                                                                                                                                                                                                                                            | Wait for the duty cycle window to reset.                                                                              |
-| Invalid request                  | Malformed or invalid request                                                                                                                                                                                                                                                                                                              | Retry after updating or restarting the app if this persists.                                                          |
+| Gabimi | Çfarë do të thotë | Çfarë të bëni |
+|-------|------------|------------|
+| Pa rrugë | Nuk ekziston shteg për te nyja e destinacionit | Marrësi mund të jetë jashtë linje ose jashtë rrezes së mesh-it. Provoni më vonë ose afrohuni. |
+| Nuk ka ndërfaqe radio | Nuk ka ndërfaqe radio të disponueshme për dërgim | Kontrolloni që nyja juaj të jetë e lidhur dhe e gatshme. |
+| Nuk u dorëzua në mesh | Tentativat u shteruan. E njëjta etiketë mbulon tri shkaqe themelore — një përcjellës që refuzon (NAK), një kohë e tepërt e thjeshtë, dhe mbarimi i ritransmetimeve. Një mesazh që një përcjellës e ka konfirmuar tashmë mban **U dorëzua në mesh** ose **Përcjellë, jo konfirmuar nga marrësi** kur ritransmetimet e tij mbarojnë | Afrohuni, përmirësoni sinjalin, ose prisni që kushtet të përmirësohen. Prekni gabimin për shkakun e saktë. |
+| Kufizuar për shpejtësinë | Mesh-i po ju kufizon sepse dërgoni shumë shpejt | Prisni para se të dërgoni sërish. |
+| Nuk është i autorizuar | Destinacioni e refuzoi kërkesën | Kontrolloni që keni kanalin dhe çelësat e duhur për atë nyje. |
+| Marrësi ka nevojë për çelësin tuaj | Enkriptimi i mesazhit direkt nuk mund të përfundonte sepse nyja tjetër nuk e ka ende çelësin tuaj publik | Shkëmbeni informacionin e nyjes — çelësi udhëton me të. Zakonisht në DM-në e parë me një kontakt të ri. |
+| Çelësi i marrësit nuk është i disponueshëm | Ju nuk e keni çelësin publik të marrësit | Prisni që informacioni i nyjes së tyre të arrijë, ose kërkojini ta transmetojnë atë. |
+| Mesazhi i enkriptuar nuk mund të dërgohej | Enkriptimi dështoi për këtë mesazh direkt | Verifikoni që të dy nyjet kanë shkëmbyer çelësat dhe janë në firmware të përputhshëm. |
+| Sesioni i administratorit skadoi | Një sesion administrimi nga larg mbaroi kohën | Hapni sërish cilësimet e nyjes nga larg për të nisur një sesion të ri. |
+| Çelësi i administratorit nuk është i autorizuar | Nyja e synuar nuk e pranon çelësin tuaj të administratorit | Verifikoni që çelësi i administratorit përputhet në të dy nyjet. |
+| Mospërputhje kanali/çelësi | Kanali/çelësi i destinacionit nuk përputhet | Verifikoni që të dy nyjet e ndajnë të njëjtin kanal dhe PSK. |
+| Mesazhi është shumë i madh për t'u dërguar | Mesazhi kalon madhësinë maksimale të ngarkesës | Shkurtoni mesazhin dhe provoni përsëri. |
+| Nuk ka përgjigje nga aplikacioni | Aplikacioni ose shtojca nuk iu përgjigj kërkesës | Provoni përsëri ose kontrolloni gjendjen e aplikacionit ose modulit të destinacionit. |
+| Kufiri i ciklit të punës | U arrit kufiri rajonal i kohës së transmetimit | Prisni që dritarja e ciklit të punës të rifillojë. |
+| Kërkesë e pavlefshme | Kërkesë e prishur ose e pavlefshme | Provoni përsëri pasi të përditësoni ose rinisni aplikacionin, nëse vazhdon. |
 
-> 💡 **Tip:** Most delivery errors resolve themselves. If a node is intermittently reachable, the mesh will retry. For persistent **No route** errors, check that intermediate Router nodes are online.
+> 💡 **Këshillë:** Shumica e gabimeve të dorëzimit zgjidhen vetë. Nëse një nyje është e arritshme herë pas here, mesh-i do të provojë përsëri. Për gabime **Pa rrugë** të vazhdueshme, kontrolloni që nyjet ndërmjetëse të Router-it të jenë në linjë.
 
-## Message Features
+## Veçoritë e mesazheve
 
-### Quick Chat
+### Bisedë e shpejtë
 
-Pre-configured messages for rapid communication, useful when typing is impractical (gloves, small screen, urgent):
+Mesazhe të para-konfiguruara për komunikim të shpejtë, të dobishme kur shkrimi nuk është praktik (dorashka, ekran i vogël, urgjencë):
 
-- The quick chat row is hidden until you turn it on. Open a conversation, tap the overflow menu in the top bar, then tap **Show quick chat menu**. **Hide quick chat menu** puts the row away again.
-- The row carries one built-in entry, the 🔔 alert bell. It appends an alert message that includes a bell character, which clients that support it flag as an alert. Every other button on the row is one you created.
-- Add, edit, reorder, and delete your own entries from the same overflow menu — tap **Quick chat options**.
+- Rreshti i bisedës së shpejtë fshihet deri sa ta ndizni. Hapni një bisedë, prekni menynë e mbivendosur në shiritin e sipërm, pastaj prekni **Shfaq menynë e bisedës së shpejtë**. **Fshih menynë e bisedës së shpejtë** e fsheh sërish rreshtin.
+- Rreshti mban një hyrje të integruar, zilen e alarmit 🔔. Ajo shton një mesazh alarmi që përmban karakterin e zilës, që klientët që e mbështesin e shënojnë si alarm. Çdo buton tjetër në rresht është një që e keni krijuar ju.
+- Shtoni, redaktoni, renditni dhe fshini hyrjet tuaja nga e njëjta meny e mbivendosur — prekni **Opsionet e bisedës së shpejtë**.
 
-![Quick chat option](../../assets/screenshots/messages_quick_chat.png)
+![Opsioni i bisedës së shpejtë](../../assets/screenshots/messages_quick_chat.png)
 
-Each quick chat entry has a **Name** — the button label, capped at five characters, forced to uppercase, and filled in for you from the message text — and the **Message** it carries. A switch decides what tapping the button does. A new entry starts on **Instantly send**, so a tap sends the message straight away; turn the switch off and the label changes to **Append to message**, which puts the text in the input field for you to edit first.
+Çdo hyrje e bisedës së shpejtë ka një **Emër** — etiketa e butonit, e kufizuar në pesë karaktere, e detyruar në shkronja të mëdha, dhe e plotësuar për ju nga teksti i mesazhit — dhe **Mesazhin** që mban. Një ndërrues vendos çfarë bën prekja e butonit. Një hyrje e re nis me **Dërgo menjëherë**, kështu që një prekje e dërgon mesazhin menjëherë; fikeni ndërruesin dhe etiketa ndryshon në **Shto në mesazh**, që e vendos tekstin në fushën e shkrimit për ta redaktuar më parë.
 
-![New quick chat dialog with name, message, and instantly-send toggle](../../assets/screenshots/messages_edit_quick_chat.png)
+![Dialogu i ri i bisedës së shpejtë me emrin, mesazhin dhe ndërruesin e dërgimit të menjëhershëm](../../assets/screenshots/messages_edit_quick_chat.png)
 
-### Searching Messages
+### Kërkimi i mesazheve
 
-Search covers the full history of any conversation, from the chat screen:
+Kërkimi mbulon historinë e plotë të çdo bisede, nga ekrani i bisedës:
 
-1. Open a conversation (a channel or a direct message).
-2. Tap the **search icon** in the top bar.
-3. Type into the **Search messages…** field. The search runs as you type, across all stored messages in that conversation.
-4. Use the **N / M** result counter and the **previous / next arrows** to jump between matches, which are highlighted in the conversation.
+1. Hapni një bisedë (një kanal ose një mesazh direkt).
+2. Prekni **ikonën e kërkimit** në shiritin e sipërm.
+3. Shkruani në fushën **Kërko mesazhet…**. Kërkimi nis ndërsa shkruani, në të gjitha mesazhet e ruajtura në atë bisedë.
+4. Përdorni numëruesin e rezultateve **N / M** dhe **shigjetat para / pas** për të kaluar mes përputhjeve, që theksohen në bisedë.
 
-![Message search bar with result counter and previous/next arrows](../../assets/screenshots/messages_search_bar.png)
+![Shiriti i kërkimit të mesazheve me numëruesin e rezultateve dhe shigjetat para/pas](../../assets/screenshots/messages_search_bar.png)
 
-Search stays within the conversation you opened it from and doesn't reach other channels or contacts. It matches the messages stored on your phone, so it works offline.
+Kërkimi qëndron brenda bisedës nga e hapët dhe nuk shkon te kanalet ose kontaktet e tjera. Kërkon mesazhet e ruajtura në telefonin tuaj, prandaj punon jashtë linje.
 
-### Message filter
+### Filtri i mesazheve
 
-The conversation's overflow menu also reaches the message filter, which hides messages containing words you list. **Message Filter** opens its settings, **Show N filtered** reveals what it hid in this conversation, and **Disable filter here** turns it off for this conversation alone. See [Settings — Modules & Admin](settings-module-admin) for the word list.
+Menyja e mbivendosur e bisedës arrin edhe filtrin e mesazheve, që fsheh mesazhet që përmbajnë fjalë që listoni. **Filtri i mesazheve** hap cilësimet e tij, **Shfaq N të filtruara** zbulon çfarë fshehu në këtë bisedë, dhe **Çaktivizo filtrin këtu** e fik vetëm për këtë bisedë. Shihni [Cilësimet — Modulet dhe administrimi](settings-module-admin) për listën e fjalëve.
 
-### Message Bubbles
+### Flluskat e mesazheve
 
-Messages appear as chat bubbles — sent messages on the right, received messages on the left. Each bubble shows the sender, timestamp, and delivery status. Messages with replies include a quoted preview of the original message above the response.
+Mesazhet shfaqen si flluska bisede — mesazhet e dërguara në të djathtë, ato të marra në të majtë. Çdo flluskë tregon dërguesin, kohën dhe statusin e dorëzimit. Mesazhet me përgjigje përfshijnë një pamje paraprake të citueshme të mesazhit origjinal mbi përgjigjen.
 
-### Text Formatting
+### Formatimi i tekstit
 
-Messages support lightweight inline **Markdown**. Received messages render the styling with the syntax characters removed:
+Mesazhet mbështesin **Markdown** të lehtë brenda rreshtit. Mesazhet e marra shfaqin stilin me karakteret e sintaksës të hequra:
 
-| Type          | Syntax                         | Renders as           |
-| ------------- | ------------------------------ | -------------------- |
-| Bold          | `**bold**`                     | **bold**             |
-| Italic        | `*italic*`                     | _italic_             |
-| Strikethrough | `~~strike~~`                   | ~~strike~~           |
-| Inline code   | `` `code` ``                   | monospace `code`     |
-| Link          | `[label](https://example.com)` | a tappable **label** |
+| Lloji | Sintaksa | Shfaqet si |
+|------|--------|------------|
+| Të trasha | `**bold**` | **e trashë** |
+| Të pjerrëta | `*italic*` | *e pjerrët* |
+| Të prera | `~~strike~~` | ~~e prerë~~ |
+| Kod brenda rreshtit | `` `code` `` | `code` me shkronja të njëtrajtshme |
+| Lidhje | `[label](https://example.com)` | një **etiketë** e prekshme |
 
-When composing, focus the message field and type at least three characters to reveal a **formatting toolbar** below the input. Select text and tap a style to wrap it (tap again to remove it); with no selection, a style inserts an empty pair with the cursor between the markers. The link button opens a dialog to enter a URL. As you type, the field shows the styled text, but the message you send still contains the Markdown characters.
+Gjatë shkrimit, fokusoni fushën e mesazhit dhe shkruani të paktën tre karaktere për të shfaqur një **shiriti të formatimit** nën fushën e shkrimit. Zgjidhni tekstin dhe prekni një stil për ta mbështjellë (prekeni sërish për ta hequr); pa zgjedhje, një stil fut një çift bosh me kursorin mes shenjave. Butoni i lidhjes hap një dialog për të futur një URL. Ndërsa shkruani, fusha shfaq tekstin e stilizuar, por mesazhi që dërgoni përmban akoma karakteret e Markdown-it.
 
-Formatting is carried as literal characters on the mesh, the same bytes the Apple client sends. Clients that don't support Markdown (older apps, plain firmware clients) show the raw `**`/`~~` characters. URLs, email addresses, and phone numbers are auto-linked whether or not you use Markdown.
+Formatimi mbartet si karaktere të thjeshta në mesh, të njëjtat bajt që dërgon klienti Apple. Klientët që nuk e mbështesin Markdown-in (aplikacionet e vjetra, klientët e firmware-it të thjeshtë) shfaqin karakteret e papërpunuara `**`/`~~`. URL-të, adresat e email-it dhe numrat e telefonit lidhen automatikisht, me ose pa Markdown.
 
-### Mentions
+### Përmendjet
 
-Type `@` while composing to mention a node — a picker suggests matching contacts as you type. In a received message, a mention appears as a highlighted chip showing the node's name; tap it to jump straight to that node's detail page.
+Shkruani `@` gjatë shkrimit për të përmendur një nyje — një zgjedhës sugjeron kontaktet që përputhen ndërsa shkruani. Në një mesazh të marrë, një përmendje shfaqet si një çip i theksuar me emrin e nyjes; prekeni për të kaluar drejt faqes së detajeve të asaj nyjeje.
 
-### Reactions
+### Reagimet
 
-React to messages with emoji:
+Reagoni ndaj mesazheve me emoji:
+- **Prekja e gjatë** e një mesazhi — ose prekja dy herë — ngre një shirit të shpejtë reagimi mbi flluskë. Hapja e shiritit nuk dërgon asgjë.
+- Shiriti lexohet, nga e majta: **Më shumë veprime të mesazhit** (tre pikat), **Më shumë reagime** (shto), pastaj emoji-t tuaj më të përdorura, më e përdorura pranë butonit të shtimit.
+- Prekni një emoji në shirit për ta dërguar; prekni **Më shumë reagime** për të hapur zgjedhësin e plotë, ose çfarëdo vendi jashtë
+  shiritit për ta mbyllur pa dërguar. Një reagim është një paketë e vërtetë mesh, prandaj del vetëm kur zgjidhni një emoji.
+- Reagimet shfaqen nën flluskën e mesazhit
+- Disa përdorues mund të reagojnë ndaj të njëjtit mesazh
+- Reagoni ndaj mesazheve tuaja ose të të tjerëve
+- Prekni një shenjë reagimi për të parë kush reagoi. Një reagim i marrë emëron nyjen që e përcolli, dhe detajet e dorëzimit të reagimit tuaj emërojnë përcjellësin në të njëjtën mënyrë si një mesazh i dërguar
 
-- **Touch & hold** a message — or double-tap it — to raise a quick reaction bar above the bubble. Opening the bar sends nothing.
-- Tap an emoji in the bar to send it; tap **More reactions** to open the full picker, or anywhere outside
-  the bar to dismiss it without sending. A reaction is a real mesh packet, so it only goes out
-  when you pick an emoji.
-- Reactions appear below the message bubble
-- Multiple users can react to the same message
-- React to your own messages or others' messages
-- Tap a reaction badge to see who reacted. A received reaction names the node that relayed it, and the delivery details of your own reaction name the relay the same way a sent message does
+![Shenjat e reagimeve me emoji të shfaqura nën një mesazh](../../assets/screenshots/messages_reaction.png)
 
-![Emoji reaction badges displayed beneath a message](../../assets/screenshots/messages_reaction.png)
+Reagimet përdorin më pak gjerësi bandë mesh-i se mesazhet e plota tekst.
 
-Reactions use less mesh bandwidth than full text messages.
+### Përgjigjia
 
-### Replying
+**Rrëshqitni një mesazh djathtas** për t'iu përgjigjur — redaktuesi hapet me atë mesazh të citueshëm.
+Kalimi i pragut të përgjigjes e aktivizon veprimin; lëshimi përpara tij kthehet prapa pa dërguar asgjë.
+Përgjigjia është edhe te fleta e veprimeve, e arritshme duke prekur gjatë dhe pastaj duke prekur **Më shumë veprime të mesazhit**.
 
-**Swipe a message to the right** to reply to it — the composer opens with that message quoted.
-Swiping past the reply threshold arms the action; releasing before it springs back with nothing sent.
-Reply is also in the actions sheet, reached by touching & holding and then tapping **More message actions**.
+### Ndarësit e ditëve
 
-### Day Separators
+Mesazhet grupohen sipas ditës. Ndarësi mbi mesazhin e parë të çdo dite lexon **Sot** ose **Dje**
+për dy ditët më të fundit, dhe vetë datën për ditët më të vjetra.
 
-Messages are grouped by day. The separator above the first message of each day reads **Today**
-or **Yesterday** for the two most recent days, and the date itself for older ones.
+### Kalo te më e fundit
 
-### Jump to Latest
-
-Scrolling back through a conversation raises a jump-to-latest control. When messages arrive
-while you are scrolled up, it names the most recent sender and adds a count of the other unread
-messages. That count is messages, not people — five unread from one person reads as their name
+Lëvizja mbrapa përmes një bisede ngre një kontroll kalo-te-më-të-fundit. Kur mesazhet arrijnë ndërsa keni lëvizur lart,
+ai emëron dërguesin më të fundit dhe shton një numërim të mesazheve të tjera të palexuara.
+Ky numërim janë mesazhe, jo persona: pesë të palexuara nga një person shfaqen si emri i personit
 **+4**.
 
-### Message Actions
+### Veprimet e mesazhit
 
-Touch & hold or double-tap a message to open the quick reaction bar, then tap **More message actions**
-(the overflow icon on that bar) to open the actions sheet. The emoji row runs across the top of the
-sheet — that is where reactions live. Beneath it, **Signed · verified** appears on a message whose
-signature your node checked against the sender's key, and **Delivery proven**, **Delivery proof
-failed**, or **Delivery proof unchecked** appears when the acknowledgment for your message carried
-a delivery proof. The message's timestamp and delivery status follow, and for a received message
-the node that relayed it to you, such as **Relayed by Ridge (0x5A)**. No relay shows for a message
-heard directly from its sender or one your node got over MQTT. A message that crossed an MQTT bridge
-and then reached your node over LoRa shows its last LoRa relay, if your node runs firmware 2.7.5 or
-later. Then these actions:
+Prekni gjatë ose prekni dy herë një mesazh për të hapur shiritin e shpejtë të reagimeve, pastaj prekni **Më
+shumë veprime të mesazhit** (ikona e menusë në atë shirit) për të hapur fletën e veprimeve. Rreshti i emoji-ve
+shtrihet në krye të fletës — aty janë reagimet. Poshtë tij, **Nënshkruar · verifikuar** shfaqet te një mesazh,
+nënshkrimin e të cilit nyja juaj e kontrolloi me çelësin e dërguesit, dhe **Dorëzimi i vërtetuar**, **Prova e
+dorëzimit dështoi**, ose **Prova e dorëzimit e pakontrolluar** shfaqet kur konfirmimi për mesazhin tuaj mbante një provë dorëzimi. Pasojnë
+koha e mesazhit dhe statusi i dorëzimit, dhe për një mesazh të marrë nyja që ua përcolli, si
+**Përcjellë nga Ridge (0x5A)**. Nuk shfaqet përcjellës për një mesazh të dëgjuar drejtpërdrejt nga dërguesi i tij ose që
+nyja juaj e mori përmes MQTT. Një mesazh që kaloi një urë MQTT dhe pastaj arriti te nyja
+juaj përmes LoRa tregon përcjellësin e tij të fundit LoRa, nëse nyja juaj ka firmware 2.7.5 ose më të
+ri. Pastaj vijnë këto veprime:
 
-- **Reply** — quote the message in your response
-- **Copy** — copy the message text to the clipboard
-- **Translate** — translate a received message into your device language, and toggle between the original and translated text (Google Play build only; uses on-device translation). The first translation into a language asks to download a one-time language model and tells you its size, then translates once the download finishes. If the download fails, or the message is already in your language, the app says so instead of translating
-- **Select** — start multi-select, so you can act on several messages at once
-- **Delete** — remove the message from this phone. It works on any message in the conversation, yours or not, and does not remove it from anyone else's node or phone
+- **Përgjigju** — citoni mesazhin në përgjigjen tuaj
+- **Kopjo** — kopjoni tekstin e mesazhit në kujtesën e fragmenteve
+- **Përkthe** — përktheni një mesazh të marrë në gjuhën e pajisjes tuaj, dhe kaloni mes tekstit origjinal dhe të përkthyer (vetëm versioni Google Play; përdor përkthimin në pajisje). Përkthimi i parë në një gjuhë pyet për shkarkimin e një modeli gjuhe një herë dhe ju tregon madhësinë e tij, pastaj përkthen një herë kur shkarkimi përfundon. Nëse shkarkimi dështon, ose mesazhi është tashmë në gjuhën tuaj, aplikacioni e thotë këtë në vend që të përkthejë
+- **Zgjidh** — nis zgjedhjen e shumëfishtë, që të veproni mbi disa mesazhe njëherësh
+- **Hesht mesazhet nga kjo pajisje në këtë kanal** — (vetëm kanale, jo te mesazhet tuaja) zgjidhni një gjatësi heshtjeje nga lista. Mesazhet akoma ruhen dhe shihen; vetëm njoftimet dhe tingulli janë fikur, dhe vetëm në atë kanal. Një ikonë e vogël altoparlanti shfaqet pranë emrit të pajisjes së heshtur, dhe i njëjti hyrje e menysë bëhet **Çheshto këtë pajisje në këtë kanal**. Heshtja mbijeton rinisjen e aplikacionit
+- **Fshi** — hiqni mesazhin nga ky telefon. Funksionon në çdo mesazh të bisedës, tuajin ose jo, dhe nuk e heq nga nyja ose telefoni i askujt tjetër
 
-### Message Priority
+### Prioriteti i mesazhit
 
-The app sends every message you compose at the same, default priority — there is no
-emergency or alert tier to choose, and nothing in the app raises a direct message above a
-channel broadcast. Any prioritizing between them happens in firmware, not here. (The app
-does mark some of its own internal traffic, such as admin and traceroute packets, as
-reliable or background, but that is not something you control from the message composer.)
+Aplikacioni dërgon çdo mesazh që shkruani me të njëjtin prioritet të parazgjedhur — nuk ka
+një nivel emergjence ose alarmi për të zgjedhur, dhe asgjë në aplikacion nuk e ngre një
+mesazh direkt mbi një transmetim kanali. Çdo renditje ndërmjet tyre ndodh në firmware, jo këtu. (Aplikacioni
+shënon disa nga trafiku i vet i brendshëm, si paketat e administrimit dhe traceroute, si
+të besueshme ose në sfond, por kjo nuk është diçka që kontrolloni nga shkruesi i mesazheve.)
 
-### Message Limits
+### Kufijtë e mesazheve
 
-- **Maximum length:** 200 bytes (approximately 200 characters for ASCII text)
-- The 200-byte cap applies to the in-app composer — the mesh payload limit itself is 233 bytes, so messages from other senders (e.g., App Functions) may arrive slightly longer
-- **Rate limiting:** The mesh enforces airtime fairness; heavy message volume may be throttled
-- **Delivery:** Messages are retried automatically if no acknowledgment is received
+- **Gjatësia maksimale:** 200 bajt (rreth 200 karaktere për tekst ASCII)
+- Kufiri 200-bajtësh zbatohet për redaktuesin brenda aplikacionit — kufiri i ngarkesës së mesh-it vetë është 233 bajt, prandaj mesazhet nga dërguesit e tjerë (p.sh. Funksionet e aplikacionit) mund të arrijnë pak më të gjata
+- **Kufizimi i shpejtësisë:** Mesh-i zbaton drejtësinë e kohës së transmetimit; një vëllim i madh mesazhesh mund të kufizohet
+- **Dorëzimi:** Mesazhet riprovohen automatikisht nëse nuk merret konfirmim
 
-## Best Practices
+## Praktika të mira
 
-- Use channels for group coordination
-- Use direct messages for private person-to-person communication
-- Keep messages short — mesh bandwidth is limited
-- Configure encryption for sensitive communications
+- Përdorni kanalet për koordinim në grup
+- Përdorni mesazhet direkte për komunikim privat person-me-person
+- Mbajini mesazhet të shkurtra — gjerësia e bandës së mesh-it është e kufizuar
+- Konfiguroni enkriptimin për komunikime të ndjeshme
 
-## Related Topics
+## Tema të lidhura
 
-- [Nodes](nodes) — tap a node to start a direct message
-- [Settings — Radio & User](settings-radio-user) — configure channel encryption and presets
-- [MQTT](mqtt) — bridge channel messages to the internet
-- [Channel configuration](https://meshtastic.org/docs/configuration/radio/channels) — detailed channel settings on meshtastic.org
+- [Nyjet](nodes) — prekni një nyje për të nisur një mesazh direkt
+- [Cilësimet — Pajisja dhe përdoruesi](settings-radio-user) — konfiguroni enkriptimin e kanalit dhe presetet
+- [MQTT](mqtt) — lidhni mesazhet e kanalit me internetin
+- [Konfigurimi i kanalit](https://meshtastic.org/docs/configuration/radio/channels) — cilësimet e detajuara të kanalit në meshtastic.org

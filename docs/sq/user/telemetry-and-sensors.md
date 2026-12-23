@@ -1,9 +1,9 @@
 ---
-title: Telemetry & Sensors
-parent: User Guide
+title: Telemetria dhe sensorët
+parent: Udhëzuesi i përdoruesit
 nav_order: 9
 last_updated: 2026-11-15
-description: Sensor data on the mesh — supported environment, air quality, and power sensors, plus configuration and viewing guides.
+description: Të dhënat e sensorëve në rrjetin mesh — sensorët e mbështetur të mjedisit, cilësisë së ajrit dhe energjisë, plus udhëzues konfigurimi dhe shikimi.
 aliases:
   - sensors
   - environment
@@ -11,147 +11,143 @@ aliases:
   - power-metrics
 ---
 
-# Telemetry & Sensors
+# Telemetria dhe sensorët
 
-MT_SW nodes can collect and share sensor data across the mesh network. Telemetry allows nodes equipped with sensors to broadcast environmental, power, and device health information, visible on the node detail screen and logged over time.
+Nyjat mesh mund të mbledhin dhe të ndajnë të dhëna sensorësh përmes rrjetit mesh. Telemetria lejon nyjat e pajisura me sensorë të transmetojnë informacion mjedisor, energjie dhe shëndeti të pajisjes, që shihet te ekrani i detajeve të nyjës dhe regjistrohet në kohë.
 
-## Device Telemetry
+## Telemetria e pajisjes
 
-All MT_SW nodes report basic device telemetry:
+Të gjitha nyjat mesh raportojnë telemetri bazë të pajisjes:
 
-| Metric        | Përshkrimi                                      | Typical Range                                                      |
-| ------------- | ----------------------------------------------- | ------------------------------------------------------------------ |
-| Battery Level | Charge percentage                               | 0–100%                                                             |
-| Voltage       | Battery voltage                                 | 3.0–4.2V (LiPo) |
-| ChUtil        | % of local airtime in use                       | 0–100%                                                             |
-| AirUtil       | % of the last hour this node spent transmitting | 0–100%                                                             |
-| Uptime        | Seconds since last boot                         | Varies                                                             |
+| Metrika | Përshkrimi | Diapazoni tipik |
+|--------|-------------|---------------|
+| Niveli i baterisë | Përqindja e karikimit | 0–100% |
+| Tensioni | Tensioni i baterisë | 3.0–4.2V (LiPo) |
+| ChUtil | % e kohës lokale në ajër që përdoret | 0–100% |
+| AirUtil | % e orës së fundit që kjo nyjë e kaloi duke transmetuar | 0–100% |
+| Koha e punës | Sekonda që nga nisja e fundit | Ndryshon |
 
-## Environment Sensors
+## Sensorët e mjedisit
 
-Supported environmental sensors:
+Sensorët mjedisorë të mbështetur:
 
-### Temperature & Humidity
+### Temperatura dhe lagështia
 
-| Sensor  | Temperatura | Lagështia | Pressure | Notes                   |
-| ------- | ----------- | --------- | -------- | ----------------------- |
-| BME280  | ✓           | ✓         | ✓        | Recommended all-in-one  |
-| BME680  | ✓           | ✓         | ✓        | Adds gas resistance/IAQ |
-| SHT31   | ✓           | ✓         | —        | High accuracy           |
-| MCP9808 | ✓           | —         | —        | Precision temperature   |
-| LPS22   | —           | —         | ✓        | Pressure only           |
+| Sensori | Temperatura | Lagështia | Presioni | Shënime |
+|--------|-------------|----------|----------|-------|
+| BME280 | ✓ | ✓ | ✓ | Më i rekomanduar, i plotë |
+| BME680 | ✓ | ✓ | ✓ | Shton rezistencën e gazit/IAQ |
+| SHT31 | ✓ | ✓ | — | Saktësi e lartë |
+| MCP9808 | ✓ | — | — | Temperaturë me precizion |
+| LPS22 | — | — | ✓ | Vetëm presion |
 
-### Air Quality
+### Cilësia e ajrit
 
-| Sensor   | Metric                                             | Notes                                                                                                                                                                                                                      |
-| -------- | -------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| BME680   | Gas Resistance / IAQ                               | Volatile organic compounds                                                                                                                                                                                                 |
-| PMSA003I | PM1.0, PM2.5, PM10 | See [Air Quality Metrics](#air-quality-metrics)                                                                                                                                                                            |
-| SEN55    | PM, VOC, NOx, Temp, Humidity                       | Multi-sensor. Its VOC and NOx indexes show as cards and chart series                                                                                                                                       |
-| SEN6x    | PM, CO₂, Temp, Humidity                            | Its status register is always exported; when it reports a fault (fan, RH&T, gas, CO₂, HCHO or PM), the fault names appear as a Sensor Status card and on each Air Quality log entry |
+| Sensori | Metrika | Shënime |
+|--------|--------|-------|
+| BME680 | Rezistenca e gazit / IAQ | Përbërës organikë të paqëndrueshëm |
+| PMSA003I | PM1.0, PM2.5, PM10 | Shih [Metrikat e cilësisë së ajrit](#air-quality-metrics) |
+| SEN55 | PM, VOC, NOx, Temp, Lagështia | Sensor me shumë funksione. Indekset e tij VOC dhe NOx shfaqen si kartela dhe seri grafiku |
+| SEN6x | PM, CO₂, Temp, Lagështia | Regjistri i tij i statusit eksportohet gjithmonë; kur raporton një defekt (ventilatori, RH&T, gazi, CO₂, HCHO ose PM), emrat e defekteve shfaqen si kartelë Statusi i sensorit dhe te çdo hyrje e regjistrit të Cilësisë së ajrit |
 
-### Soil
+### Toka
 
-| Metric     | Unit    | Notes                                           |
-| ---------- | ------- | ----------------------------------------------- |
-| Soil Temp  | °C / °F | Reported alongside soil moisture by soil probes |
-| Soil Moist | %       | Volumetric water content                        |
+| Metrika | Njësia | Shënime |
+|--------|------|-------|
+| Temperatura e tokës | °C / °F | Raportohet së bashku me lagështinë e tokës nga sondat e tokës |
+| Lagështia e tokës | % | Përmbajtja volumetrike e ujit |
 
-Both appear as info cards on the node detail screen, next to the other environment readings.
+Të dyja shfaqen si kartela informacioni te ekrani i detajeve të nyjës, pranë leximeve të tjera të mjedisit.
 
-Soil probe and water-quality sonde chemistry (pH, conductivity, salinity, NPK, dissolved oxygen, ORP, turbidity, nitrate, ammonium, oxygen demand, solar irradiance) appears as a **Soil & Water** row of info cards on the node detail screen once a node reports any of it, and is included in the node database export. It has no chart or log screen, and the row has no request button.
+Kimia e sondës së tokës dhe e sondës së cilësisë së ujit (pH, përçueshmëria, kripësia, NPK, oksigjeni i tretur, ORP, turbiditeti, nitrati, amoniaku, kërkesa për oksigjen, rrezatimi diellor) shfaqet si një rresht **Toka dhe uji** me kartela informacioni te ekrani i detajeve të nyjës, sapo një nyjë raporton ndonjë prej tyre, dhe përfshihet në eksportin e bazës së të dhënave të nyjave. Nuk ka ekran grafiku apo regjistri, dhe rreshti nuk ka buton kërkese.
 
-### Light & UV
+### Drita dhe UV
 
-| Sensor   | Metric                                 |
-| -------- | -------------------------------------- |
-| OPT3001  | Ambient light (lux) |
-| VEML7700 | Ambient light (lux) |
-| LTR390   | UV index                               |
+| Sensori | Metrika |
+|--------|--------|
+| OPT3001 | Drita e ambientit (lux) |
+| VEML7700 | Drita e ambientit (lux) |
+| LTR390 | Indeksi UV |
 
-### Weather and Other Readings
+### Moti dhe lexime të tjera
 
-| Metric                                                 | Unit                 | Where it appears                                                                                                                                                                                                              |
-| ------------------------------------------------------ | -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Wind speed                                             | km/h or mph          | Card and chart. Sensors report meters per second; the app converts to match your unit setting, and the chart uses the same unit as the card                                                                   |
-| Wind direction, gust, and lull                         | degrees, km/h or mph | Listed with each reading on the Environment Metrics screen; not charted                                                                                                                                                       |
-| Rainfall, last hour and last 24 hours                  | mm or in             | Listed with each reading on the Environment Metrics screen; not charted                                                                                                                                                       |
-| Lightning, strikes in the last hour and storm distance | count, km or mi      | Card and listed with each reading on the Environment Metrics screen; not charted. From an AS3935 detector. Storm distance is always in km or mi, since the detector resolves whole kilometers |
-| Radiation                                              | µR/h                 | Card and chart                                                                                                                                                                                                                |
-| Weight                                                 | kg or lb             | Card only — load cells, such as a beehive scale                                                                                                                                                                               |
-| Distanca                                               | mm or in             | Card only — water level, from a distance sensor                                                                                                                                                                               |
-| Dew point                                              | °C or °F             | Card only — computed from temperature and humidity                                                                                                                                                                            |
-| 1-Wire temperature                                     | °C or °F             | Card and chart, up to eight DS18B20-style probes                                                                                                                                                                              |
-| ADC voltage                                            | V                    | Card and chart, up to eight raw analog channels                                                                                                                                                                               |
+| Metrika | Njësia | Ku shfaqet |
+|--------|--------|------------------|
+| Shpejtësia e erës | km/h ose mph | Kartelë dhe grafik. Sensorët raportojnë metra në sekondë; aplikacioni konverton që të përputhet me cilësimin tuaj të njësisë, dhe grafiku përdor të njëjtën njësi si kartela |
+| Drejtimi i erës, rrebeshi dhe qetësia | shkallë, km/h ose mph | Listohen me çdo lexim te ekrani i Metrikave të mjedisit; nuk vizatohen në grafik |
+| Reshjet, e fundit ora dhe 24 orët e fundit | mm ose in | Listohen me çdo lexim te ekrani i Metrikave të mjedisit; nuk vizatohen në grafik |
+| Rrufetë, goditjet në orën e fundit dhe distanca e stuhisë | numër, km ose mi | Kartelë dhe listohen me çdo lexim te ekrani i Metrikave të mjedisit; nuk vizatohen në grafik. Nga një detektor AS3935. Distanca e stuhisë është gjithmonë në km ose mi, sepse detektori tregon kilometra të plotë |
+| Rrezatimi | µR/h | Kartelë dhe grafik |
+| Pesha | kg ose lb | Vetëm kartelë — qeliza ngarkese, si një peshore për koshere |
+| Distanca | mm ose in | Vetëm kartelë — niveli i ujit, nga një sensor distance |
+| Pika e vesës | °C ose °F | Vetëm kartelë — llogaritet nga temperatura dhe lagështia |
+| Temperatura 1-Wire | °C ose °F | Kartelë dhe grafik, deri në tetë sonda të tipit DS18B20 |
+| Tensioni ADC | V | Kartelë dhe grafik, deri në tetë kanale analoge të papërpunuara |
 
-## Power Metrics
+## Metrikat e energjisë
 
-Nodes with INA-series power sensors can report:
+Nyjat me sensorë energjie të serisë INA mund të raportojnë:
 
-| Metric  | Përshkrimi                      |
-| ------- | ------------------------------- |
-| Voltage | Per-channel voltage reading     |
-| Current | Per-channel current draw, in mA |
+| Metrika | Përshkrimi |
+|--------|-------------|
+| Tensioni | Leximi i tensionit për çdo kanal |
+| Rryma | Konsumi i rrymës për çdo kanal, në mA |
 
-The node detail screen shows read-only cards for every channel that reported data, up to eight. Use the chart button on the **Power Metrics** row to open the chart screen, which lists a chip for every channel that reported data — up to eight — and charts the one you select. Rename a channel there, in the label field under the chips, to something like Solar or Battery. There is no separate wattage reading; the app charts voltage and current, and does not compute power from them.
+Ekrani i detajeve të nyjës shfaq kartela vetëm për lexim për çdo kanal që raportoi të dhëna, deri në tetë. Përdorni butonin e grafikut te rreshti **Metrikat e energjisë** për të hapur ekranin e grafikut, që liston një çip për çdo kanal që raportoi të dhëna — deri në tetë — dhe vizaton atë që zgjidhni. Riemërojeni kanalin atje, te fusha e etiketës nën çipa, me diçka si Dielli ose Bateria. Nuk ka lexim të veçantë vatësh; aplikacioni vizaton tensionin dhe rrymën, dhe nuk e llogarit energjinë prej tyre.
 
-Useful for monitoring solar charging or battery health on remote nodes.
+E dobishme për monitorimin e karikimit me diell ose të shëndetit të baterisë në nyje të largëta.
 
-## Configuring Telemetry
+## Konfigurimi i telemetrisë
 
-1. Navigate to **Settings → Module configuration → Telemetry**.
-2. Each metric group has its own enable toggle and its own interval:
+1. Shkoni te **Cilësimet → Konfigurimi i moduleve → Telemetria**.
+2. Çdo grup metrikash ka ndërruesin e vet të aktivizimit dhe intervalin e vet:
+   - **Metrikat e pajisjes** — bateria, tensioni, koha e punës, ChUtil dhe AirUtil. Ndërruesi i saj, **Transmeto metrikat e pajisjes**, shfaqet vetëm në firmware 2.7.13 dhe më të ri. Kur është i fikur, nyja pushon së transmetuari këto metrika në rrjet, por vazhdon t'ia dërgojë aplikacionit të lidhur; në firmware më të vjetër mund ta ndryshoni intervalin, por jo ta ndaloni transmetimin
+   - **Metrikat e mjedisit** — temperatura, lagështia, presioni dhe leximet e tjera të sensorëve
+   - **Metrikat e cilësisë së ajrit** — leximet e grimcave dhe të CO₂
+   - **Metrikat e energjisë** — leximet e tensionit dhe të rrymës për çdo kanal
 
-   - **Device Metrics** — battery, voltage, uptime, ChUtil, and AirUtil. Its toggle, **Broadcast Device Metrics**, appears only on firmware 2.7.13 and later. Turned off, the node stops broadcasting these metrics to the mesh but still sends them to the connected app; on older firmware you can change the interval but not stop the broadcast
-   - **Environment Metrics** — temperature, humidity, pressure and the other sensor readings
-   - **Air Quality Metrics** — particulate and CO₂ readings
-   - **Power Metrics** — the per-channel voltage and current readings
+   Mjedisi ka një ndërrues shtesë, **Shfaq në ekranin e pajisjes**, për t'i shfaqur leximet e veta në ekranin e vetë nyjës, dhe **Shfaq Fahrenheit** për t'i shfaqur temperaturat aty në Fahrenheit. Energjia ka **Ekranin e energjisë** për të njëjtin qëllim.
 
-   Environment has an extra toggle, **Show on device screen**, to show its readings on the node's own
-   screen, and **Display Fahrenheit** to show its temperatures there in Fahrenheit. Power has
-   **Power Screen** for the same purpose.
+### Zgjedhja e një intervali
 
-### Choosing an Interval
+Këto janë vlera nominale, jo orare të ngurta. Në një rrjet mesh të ngarkuar, firmware-i zvogëlon automatikisht shpejtësinë dhe kalon në intervale më të gjata sipas numrit të nyjave në linjë, prandaj nuk keni nevojë t'i rregulloni me dorë sipas madhësisë së rrjetit. Zgjatini me vetëdije vetëm për të kursyer baterinë.
 
-These are nominal values, not hard schedules. On a congested mesh the firmware automatically
-backs off to longer intervals based on how many nodes are online, so you do not need to
-hand-tune them for mesh size. Lengthen them deliberately only to save battery.
 
-## Air Quality Metrics
+## Metrikat e cilësisë së ajrit
 
-Nodes with particulate matter or CO₂ sensors report air quality data:
+Nyjat me sensorë të lëndës grimcore ose CO₂ raportojnë të dhëna të cilësisë së ajrit:
 
-| Metric                | Unit  | Përshkrimi                                                         |
-| --------------------- | ----- | ------------------------------------------------------------------ |
-| PM1.0 | µg/m³ | Ultrafine particulate matter                                       |
-| PM2.5 | µg/m³ | Fine particulate matter                                            |
-| PM10                  | µg/m³ | Coarse particulate matter                                          |
-| VOC Index             | 1–500 | Volatile organic compounds, from a Sensirion SGP40, SGP41 or SEN5x |
-| NOx Index             | 1–500 | Nitrogen oxides, from a Sensirion SGP41 or SEN5x                   |
-| CO₂                   | ppm   | Carbon dioxide concentration                                       |
+| Metrika | Njësia | Përshkrimi |
+|--------|------|-------------|
+| PM1.0 | µg/m³ | Lëndë grimcore ultra-e imët |
+| PM2.5 | µg/m³ | Lëndë grimcore e imët |
+| PM10 | µg/m³ | Lëndë grimcore e trashë |
+| Indeksi VOC | 1–500 | Përbërës organikë të paqëndrueshëm, nga një Sensirion SGP40, SGP41 ose SEN5x |
+| Indeksi NOx | 1–500 | Oksidet e azotit, nga një Sensirion SGP41 ose SEN5x |
+| CO₂ | ppm | Përqendrimi i dioksidit të karbonit |
 
-CO₂ sensors such as the SCD4x also report their own temperature and humidity, which appear alongside the readings above. From PM2.5 history the app additionally derives an **EPA NowCast AQI** value.
+Sensorët e CO₂ si SCD4x raportojnë edhe temperaturën dhe lagështinë e tyre, që shfaqen pranë leximeve më sipër. Nga historiku i PM2.5 aplikacioni nxjerr edhe një vlerë **EPA NowCast AQI**.
 
-The CO₂ reading is color-coded by severity (Good → Stuffy → Poor → Unsafe → Evacuate). See [Node Metrics — Air Quality](node-metrics#air-quality-metrics) for the exact ppm bands, colors, and AQI detail.
+Leximi i CO₂ ka ngjyra sipas ashpërsisë (Mirë → I mbyllur → I dobët → I pasigurt → Evakuo). Shih [Metrikat e nyjës — Cilësia e ajrit](node-metrics#air-quality-metrics) për brezat e saktë të ppm, ngjyrat dhe detajet e AQI.
 
-Air quality data can be viewed as info cards on the node detail screen, charted over time, and exported to CSV.
+Të dhënat e cilësisë së ajrit mund të shikohen si kartela informacioni te ekrani i detajeve të nyjës, të vizatohen në kohë dhe të eksportohen në CSV.
 
-## Viewing Telemetry
+## Shikimi i telemetrisë
 
-1. Navigate to **Nodes** and select a node.
-2. The **Telemetry** section lists a row for each metric type — Device, Environment, Air Quality, Power, Host, PAX, and the rest — whether or not this node has reported it. A row fills in with readings, and grows a chart button, once that node has sent that kind of telemetry. An empty row means nothing has arrived, not that the sensor is missing. **Soil & Water** is the exception: its row appears only after the node reports soil or water readings.
-3. Use the chart button on a row to open that metric's history, where you can pick a time frame. The Device, Environment, Air Quality, Power, Signal Quality, and Position screens also export their readings as CSV.
+1. Shkoni te **Nyjat** dhe zgjidhni një nyjë.
+2. Seksioni **Telemetria** liston një rresht për çdo lloj metrike — Pajisja, Mjedisi, Cilësia e ajrit, Energjia, Hosti, PAX, dhe të tjerat — qoftë se kjo nyjë e ka raportuar apo jo. Një rresht plotësohet me lexime dhe merr një buton grafiku, sapo ajo nyjë të ketë dërguar atë lloj telemetrie. Një rresht bosh do të thotë që nuk ka mbërritur asgjë, jo që sensori mungon. **Toka dhe uji** është përjashtimi: rreshti i tij shfaqet vetëm pasi nyja të raportojë lexime të tokës ose të ujit.
+3. Përdorni butonin e grafikut në një rresht për të hapur historikun e asaj metrike, ku mund të zgjidhni një periudhë kohore. Ekranet e Pajisjes, Mjedisit, Cilësisë së ajrit, Energjisë, Cilësisë së sinjalit dhe Pozicionit eksportojnë gjithashtu leximet e tyre si CSV.
 
-![Node detail screen with the telemetry chart action menu open](../../assets/screenshots/node-metrics_telemetric_actions.png)
+![Ekrani i detajeve të nyjës me menunë e veprimeve të grafikut të telemetrisë të hapur](../../assets/screenshots/node-metrics_telemetric_actions.png)
 
-## Troubleshooting
+## Zgjidhja e problemeve
 
-- **No environment data showing?** The remote node needs a physical sensor connected (e.g., BME280 on I2C). Device telemetry (battery, uptime) is always available, but environment metrics require hardware.
-- **Stale readings?** Check the reporting interval — very long intervals (7200s+) mean data updates infrequently. Also verify the remote node is still online.
-- **Sensor conflict on I2C bus?** Some sensors share I2C addresses. If you have multiple sensors on the same bus, check for address collisions in the node's serial debug output.
+- **Nuk shfaqen të dhëna mjedisi?** Nyja e largët ka nevojë për një sensor fizik të lidhur (p.sh. BME280 në I2C). Telemetria e pajisjes (bateria, koha e punës) është gjithmonë e disponueshme, por metrikat e mjedisit kërkojnë harduer.
+- **Lexime të vjetruara?** Kontrolloni intervalin e raportimit — intervalet shumë të gjata (7200s+) do të thonë që të dhënat përditësohen rrallë. Verifikoni gjithashtu që nyja e largët është ende në linjë.
+- **Konflikt sensorësh në shtegun I2C?** Disa sensorë ndajnë adresa I2C. Nëse keni disa sensorë në të njëjtin shteg, kontrolloni për përplasje adresash në daljen serike të korrigjimit të nyjës.
 
-## Related Topics
+## Tema të lidhura
 
-- [Node Metrics](node-metrics) — view telemetry data on the node detail screen
-- [Settings — Modules & Admin](settings-module-admin) — telemetry module configuration
-- [Units & Locale](units-and-locale) — temperature and pressure display units
+- [Metrikat e nyjës](node-metrics) — shikoni të dhënat e telemetrisë te ekrani i detajeve të nyjës
+- [Cilësimet — Modulet dhe administrimi](settings-module-admin) — konfigurimi i modulit të telemetrisë
+- [Njësitë dhe gjuha](units-and-locale) — njësitë e shfaqjes së temperaturës dhe presionit

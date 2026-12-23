@@ -1,6 +1,6 @@
 ---
-title: Desktop App
-parent: User Guide
+title: Aplikacioni për kompjuter
+parent: Udhëzuesi i përdoruesit
 nav_order: 14
 last_updated: 2026-12-22
 description: Install and use the MT_SW Desktop app on Linux, macOS, and Windows — connections, feature parity, and keyboard shortcuts.
@@ -12,124 +12,124 @@ aliases:
   - jvm
 ---
 
-# Desktop App
+# Aplikacioni për kompjuter
 
-This page covers installing the MT_SW desktop app, connecting a node, and how it differs from Android. The desktop app shares its core codebase with Android via Kotlin Multiplatform, so most features work identically across Linux, macOS, and Windows.
+Kjo faqe mbulon instalimin e aplikacionit MT_SW për kompjuter, lidhjen e një nyjeje, dhe si ndryshon nga Android. Aplikacioni për kompjuter e ndan bazën e kodit me Android përmes Kotlin Multiplatform, prandaj shumica e veçorive punojnë njësoj në Linux, macOS dhe Windows.
 
-## Installation
+## Instalimi
 
 ### Linux
 
-- Download the `.deb`, `.rpm`, or `.AppImage` package from the [releases page](https://github.com/meshtastic/Meshtastic-Android/releases). Each comes in an x86_64 and an arm64 (aarch64) build.
-- The `.deb` recommends the `fonts-noto-color-emoji` package. Emoji are drawn from the system's fonts, so on a minimal desktop without a color emoji font, such as Raspberry Pi OS, install it or emoji show as boxes. The `.rpm` and `.AppImage` carry no such recommendation.
-- The AppImage carries its own update information, so AppImageUpdate and other zsync-based updaters can update it in place to the latest production release.
-- Or install from Flathub: `flatpak install flathub org.meshtastic.MeshtasticDesktop`
-- Or build from source using `./kotlin run -m desktopApp`
+- Shkarkoni paketën `.deb`, `.rpm` ose `.AppImage` nga [faqja e publikimeve](https://github.com/meshtastic/Meshtastic-Android/releases). Secila vjen në një version x86_64 dhe një version arm64 (aarch64).
+- `.deb` rekomandon paketën `fonts-noto-color-emoji`. Emoji-t vizatohen nga fontet e sistemit, prandaj në një kompjuter minimal pa font emoji me ngjyra, si Raspberry Pi OS, instalojeni atë ose emoji-t shfaqen si kutiza. `.rpm` dhe `.AppImage` nuk kanë një rekomandim të tillë.
+- AppImage mban informacionin e vet për përditësim, kështu që AppImageUpdate dhe përditësues të tjerë të bazuar në zsync mund ta përditësojnë në vend deri te publikimi më i fundit në prodhim.
+- Ose instaloni nga Flathub: `flatpak install flathub org.meshtastic.MeshtasticDesktop`
+- Ose ndërtoni nga burimi me `./kotlin run -m desktopApp`
 
 ### macOS
 
-- Download the `.dmg` package from the [releases page](https://github.com/meshtastic/Meshtastic-Android/releases). It is built for Apple silicon only.
-- Or build from source
+- Shkarkoni paketën `.dmg` nga [faqja e publikimeve](https://github.com/meshtastic/Meshtastic-Android/releases). Është ndërtuar vetëm për Apple silicon.
+- Ose ndërtoni nga burimi
 
 ### Windows
 
-- Download the `.msi` or `.exe` installer from the [releases page](https://github.com/meshtastic/Meshtastic-Android/releases). Both are x64 builds.
-- Or build from source
+- Shkarkoni instaluesin `.msi` ose `.exe` nga [faqja e publikimeve](https://github.com/meshtastic/Meshtastic-Android/releases). Të dy janë versione x64.
+- Ose ndërtoni nga burimi
 
-## Connecting your node
+## Lidhja e nyjes suaj
 
-All three transports live on the **Connect** tab, the same as on Android. Pick one with the transport selector. See [Connections](connections) for the full walkthrough.
+Të tre transportet ndodhen te skeda **Lidh**, njëlloj si në Android. Zgjidhni një me përzgjedhësin e transportit. Shihni [Lidhjet](connections) për udhëzuesin e plotë.
 
-### USB Serial (Primary)
+### USB Serial (kryesore)
 
-The most reliable connection method on desktop:
+Mënyra më e besueshme e lidhjes në kompjuter:
 
-Connect your node by USB, select **USB** in the transport selector, and click the node's serial port in the list. The list refreshes on its own as ports appear and disappear.
+Lidheni nyjen me USB, zgjidhni **USB** te përzgjedhësi i transportit, dhe klikoni portën serike të nyjes në listë. Lista rifreskohet vetvetiu kur portat shfaqen dhe zhduken.
 
 ### TCP/IP
 
-For network-connected nodes, select **Network** in the transport selector, then either:
+Për nyje të lidhura me rrjetin, zgjidhni **Rrjeti** te përzgjedhësi i transportit, pastaj ose:
 
-1. Turn on **Scan for network devices** and click a node the scan finds, or
-2. Click **Add device manually…** and enter the node's IP address or hostname and port (default: `4403`).
+1. Ndizni **Kërko pajisje rrjeti** dhe klikoni një nyje që e gjen kërkimi, ose
+2. Klikoni **Shto pajisje me dorë…** dhe shkruani adresën IP ose emrin e strehuesit të nyjes dhe portën (parazgjedhur: `4403`).
 
 ### Bluetooth (BLE)
 
-Bluetooth Low Energy is supported on desktop via the [Kable](https://github.com/JuulLabs/kable) library:
+Bluetooth Low Energy mbështetet në kompjuter përmes bibliotekës [Kable](https://github.com/JuulLabs/kable):
 
-1. Ensure your system has a Bluetooth adapter, and select **Bluetooth** in the transport selector.
-2. Click **Scan for Bluetooth devices**, then select your node from the list.
+1. Sigurohuni që sistemi juaj ka një përshtatës Bluetooth, dhe zgjidhni **Bluetooth** te përzgjedhësi i transportit.
+2. Klikoni **Kërko pajisje Bluetooth**, pastaj zgjidhni nyjen tuaj nga lista.
 
-## Feature Parity
+## Barazia e veçorive
 
-| Feature                                               | Android | Desktop | Notes                                                                                                                                                                                                                                           |
-| ----------------------------------------------------- | ------- | ------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Messaging                                             | ✓       | ✓       | Full parity                                                                                                                                                                                                                                     |
-| Node List                                             | ✓       | ✓       | Full parity                                                                                                                                                                                                                                     |
-| Map                                                   | ✓       | ✓       | Interactive MapLibre map, with base map and overlay pickers and custom tile sources. Offline terrain (hillshade and contours) can be downloaded; offline base-map packs and local `.mbtiles` archives cannot |
-| Map layers (`.kml`/`.kmz`/GeoJSON) | ✓       | ✓       | Same layer store and sheet as Android; imported files draw on the desktop map                                                                                                                                                                   |
-| Site Planner                                          | ✓       | ✓       | Computes the coverage estimate in the app and adds it to the map as a layer, as on Android                                                                                                                                                      |
-| Settings                                              | ✓       | ✓       | Full parity                                                                                                                                                                                                                                     |
-| Bluetooth (BLE)                    | ✓       | ✓       | Via Kable on desktop                                                                                                                                                                                                                            |
-| Firmware Update                                       | ✓       | ✓       | In-app USB, BLE, and Wi-Fi (ESP32) update work the same as Android. The USB maintenance flow — nRF52/RP2040 factory erase and bootloader upgrade — is Android-only                                           |
-| Notifications                                         | ✓       | ✓       | Native OS notifications                                                                                                                                                                                                                         |
-| Widgets                                               | ✓       | ✗       | Android-only                                                                                                                                                                                                                                    |
-| AI Assistant (Chirpy)              | ✓\*     | ✗       | Google flavor Android only                                                                                                                                                                                                                      |
-| App Functions (system AI)          | ✓†      | ✗       | Google flavor Android only                                                                                                                                                                                                                      |
+| Veçoria | Android | Kompjuter | Shënime |
+|---------|---------|---------|-------|
+| Mesazhet | ✓ | ✓ | Barazi e plotë |
+| Lista e nyjeve | ✓ | ✓ | Barazi e plotë |
+| Harta | ✓ | ✓ | Hartë interaktive MapLibre, me zgjedhësit e hartës bazë dhe të mbivendosjeve dhe burime personale pllakash. Terreni jashtë linje (hijëzimi i reliefit dhe kurbat) mund të shkarkohet; paketat e hartës bazë jashtë linje dhe arkivat lokale `.mbtiles` nuk mund të shkarkohen |
+| Shtresat e hartës (`.kml`/`.kmz`/GeoJSON) | ✓ | ✓ | I njëjti depo shtresash dhe fletë si në Android; skedarët e importuar vizatohen në hartën e kompjuterit |
+| Planifikuesi i vendit | ✓ | ✓ | Llogarit vlerësimin e mbulimit në aplikacion dhe e shton në hartë si shtresë, si në Android |
+| Cilësimet | ✓ | ✓ | Barazi e plotë |
+| Bluetooth (BLE) | ✓ | ✓ | Përmes Kable në kompjuter |
+| Përditësimi i firmware-it | ✓ | ✓ | Përditësimi USB, BLE dhe Wi-Fi (ESP32) brenda aplikacionit punon njësoj si në Android. Rrjedha e mirëmbajtjes USB — fshirja e fabrikës dhe përmirësimi i bootloader-it për nRF52/RP2040 — është vetëm në Android |
+| Njoftimet | ✓ | ✓ | Njoftimet vendase të sistemit operativ |
+| Miniaplikacionet | ✓ | ✗ | Vetëm Android |
+| Asistenti AI (Chirpy) | ✓* | ✗ | Vetëm Android me stilin Google |
+| Funksionet e aplikacionit (AI e sistemit) | ✓† | ✗ | Vetëm Android me stilin Google |
 
-\*Chirpy AI requires Android 14+ on Google flavor builds with supported hardware.
+*Chirpy AI kërkon Android 14+ në versionet me stilin Google, me harduer të mbështetur.
 
-†App Functions exposes app actions to the Android system AI on Google flavor builds. See [App Functions](app-functions).
+†Funksionet e aplikacionit ekspozojnë veprime të aplikacionit te AI-ja e sistemit Android në versionet me stilin Google. Shihni [Funksionet e aplikacionit](app-functions).
 
-## UI Differences
+## Ndryshimet e ndërfaqes
 
-The desktop app uses the same Compose Multiplatform UI with adaptations for larger screens and desktop interaction.
+Aplikacioni për kompjuter përdor të njëjtën ndërfaqe Compose Multiplatform si Android, me përshtatje për ekrane më të mëdha dhe ndërveprim me kompjuterin.
 
-### Keyboard Shortcuts
+### Shkurtoret e tastierës
 
-Shortcuts use **⌘** (Command) on macOS and **Ctrl** on Windows and Linux. (The Super / Windows key is not bound.)
+Shkurtoret përdorin **⌘** (Command) në macOS dhe **Ctrl** në Windows dhe Linux. (Tasti Super / Windows nuk është i lidhur me asgjë.)
 
-| Shortcut     | Action                 |
-| ------------ | ---------------------- |
-| **⌘/Ctrl+Q** | Quit the app           |
-| **⌘/Ctrl+,** | Open Settings          |
-| **⌘/Ctrl+1** | Switch to Messages tab |
-| **⌘/Ctrl+2** | Switch to Nodes tab    |
-| **⌘/Ctrl+3** | Switch to Map tab      |
-| **⌘/Ctrl+4** | Switch to Connect tab  |
-| **⌘/Ctrl+/** | Open About             |
+| Shkurtorja | Veprimi |
+|----------|--------|
+| **⌘/Ctrl+Q** | Mbyll aplikacionin |
+| **⌘/Ctrl+,** | Hap Cilësimet |
+| **⌘/Ctrl+1** | Kalo te skeda Mesazhet |
+| **⌘/Ctrl+2** | Kalo te skeda Nyjet |
+| **⌘/Ctrl+3** | Kalo te skeda Harta |
+| **⌘/Ctrl+4** | Kalo te skeda Lidh |
+| **⌘/Ctrl+/** | Hap Rreth |
 
-### Window & System Tray
+### Dritarja dhe shiriti i sistemit
 
-- **Window resizing** — responsive layout adapts to window dimensions
-- **System tray** — closing the window minimizes to the system tray for background mesh operation, provided the tray icon can be clicked to bring the window back. On Linux that needs a desktop environment with a StatusNotifierItem tray. Where there is no such tray, closing quits the app instead
-- **Tray menu** — right-click the tray icon for **Show MT_SW** or **Quit**. While a node is connected, the menu also shows its name, unread messages and battery level
-- **Unread count** — on macOS, the Dock icon shows how many messages are unread
-- **More windows** — **Window → Open Map in New Window** opens the map in a window of its own, and **Open in panel** at the top of a conversation or a node's details does the same for that screen
-- **Pinned boards** — **Window → Pin board** pins **Telemetry**, **Node Tracker** or **Trace Route** as a small window that stays on top of other apps. Buttons along its top turn **Always on top** off, step the opacity down to 40%, and close it
-- **Remembered layout** — windows and boards that are open when you quit come back where they were at the next start
-- **Sleep** — the computer stays awake during a firmware update, and during a mesh discovery scan that is set to keep the device awake, for as long as the scan screen stays open
-- **Mouse interaction** — hover states and standard desktop navigation
+- **Ndryshimi i madhësisë së dritares** — paraqitja e përgjegjshme përshtatet me përmasat e dritares
+- **Shiriti i sistemit** — mbyllja e dritares e minimizon në shiritin e sistemit për punë mesh në sfond, me kusht që ikona e shiritit të mund të klikohet për ta kthyer dritaren. Në Linux kjo kërkon një mjedis desktopi me një shirit StatusNotifierItem. Aty ku nuk ka një shirit të tillë, mbyllja e mbyll aplikacionin
+- **Menyja e shiritit** — klikoni me të djathtën ikonën e shiritit për **Shfaq MT_SW** ose **Mbyll**. Ndërsa një nyje është e lidhur, meny shfaq edhe emrin e saj, mesazhet e palexuara dhe nivelin e baterisë
+- **Numërimi i palexuarve** — në macOS, ikona e Dock tregon sa mesazhe janë të palexuara
+- **Më shumë dritare** — **Dritarja → Hap hartën në dritare të re** e hap hartën në një dritare të vet, dhe **Hap në panel** në krye të një bisede ose të detajeve të një nyjeje bën të njëjtën gjë për atë ekran
+- **Dërrasat e fiksuara** — **Dritarja → Fikso dërrasën** e fikson **Telemetrinë**, **Gjurmuesin e nyjeve** ose **Rrugën e gjurmimit** si një dritare të vogël që qëndron mbi aplikacionet e tjera. Butonat përgjatë krye të saj e fikin **Gjithmonë lart**, e ulin errësirën deri në 40%, dhe e mbyllin
+- **Paraqitja e mbajtur mend** — dritaret dhe dërrasat që janë hapur kur mbyllni aplikacionin kthehen në vendin e tyre në nisjen e radhës
+- **Gjumi** — kompjuteri mbetet zgjuar gjatë një përditësimi firmware-i, dhe gjatë një kërkimi zbulimi mesh-i të vendosur të mbajë pajisjen zgjuar, për aq kohë sa ekrani i kërkimit mbetet i hapur
+- **Ndërveprimi me miun** — gjendjet e kalimit të miut dhe navigimi standard i kompjuterit
 
-### Notification Preferences
+### Preferencat e njoftimeve
 
-The desktop app provides in-app toggles for controlling which notifications are shown. Find them in the **App Notifications** section of the Settings screen: **Direct message notifications**, **New node notifications**, **Low battery notifications**, **Reaction notifications**, and **Waypoint notifications**.
+Aplikacioni për kompjuter ofron ndërrues brenda aplikacionit për të kontrolluar cilat njoftime shfaqen. I gjeni te seksioni **Njoftimet e aplikacionit** të ekranit të Cilësimeve: **Njoftimet e mesazheve direkte**, **Njoftimet për nyje të reja**, **Njoftimet e baterisë së ulët**, **Njoftimet e reagimeve**, **Njoftimet e pikave**, **Roja e nyjes (një nyje është e heshtur)**, **Njoftimet e alarmeve** (mesazhet me zilen), **Njoftimet nga pajisja** dhe **Njoftimet e përditësimit**.
 
-## Built-in Documentation Browser
+## Shfletuesi i dokumentacionit të integruar
 
-The desktop app includes a built-in documentation browser for quick access to help content without leaving the app.
+Aplikacioni për kompjuter përfshin një shfletues dokumentacioni të integruar për qasje të shpejtë te përmbajtja e ndihmës pa dalë nga aplikacioni.
 
-![Docs browser with table of contents](../../assets/screenshots/docs-browser_toc.png)
+![Shfletuesi i dokumentacionit me tabelën e përmbajtjes](../../assets/screenshots/docs-browser_toc.png)
 
-The browser searches page titles and keywords across all documentation:
+Shfletuesi kërkon te titujt e faqeve dhe fjalët kyçe në të gjithë dokumentacionin:
 
-![Searching the docs browser](../../assets/screenshots/docs-browser_search.png)
+![Kërkimi në shfletuesin e dokumentacionit](../../assets/screenshots/docs-browser_search.png)
 
-Individual doc pages render with full formatting:
+Faqet individuale të dokumentacionit shfaqen me formatim të plotë:
 
-![A documentation page](../../assets/screenshots/docs-browser_page.png)
+![Një faqe dokumentacioni](../../assets/screenshots/docs-browser_page.png)
 
-## Building from Source
+## Ndërtimi nga burimi
 
 ```shell
 git clone https://github.com/meshtastic/Meshtastic-Android.git
@@ -137,25 +137,24 @@ cd Meshtastic-Android
 ./kotlin run -m desktopApp
 ```
 
-Requirements:
+Kërkesat:
+- Asgjë për të instaluar për JDK: mbështjellësi `./kotlin` shkarkon Kotlin Toolchain dhe përgatit JDK-në e vet
+- Nuk nevojitet Android SDK për ndërtimet vetëm për kompjuter
 
-- Nothing to install for the JDK: the `./kotlin` wrapper downloads the Kotlin Toolchain and provisions its own JDK
-- No Android SDK required for desktop-only builds
+## Kufizimet e njohura
 
-## Known Limitations
+- Shkarkimet e hartës bazë jashtë linje dhe arkivat lokale `.mbtiles` nuk janë të disponueshme në kompjuter. Terreni jashtë linje është — shihni [Harta dhe pikat e referimit](map-and-waypoints).
+- Importimi i shtresave `.kml`/`.kmz`/GeoJSON punon — shihni
+  [Harta dhe pikat e referimit](map-and-waypoints#map-layers). Burimet personale të pllakave të rrjetit punojnë
+  gjithashtu — shihni [Harta dhe pikat e referimit](map-and-waypoints#adding-your-own-tile-source)
+- Rrjedha e mirëmbajtjes USB — fshirja e fabrikës dhe përmirësimi i bootloader-it për nRF52/RP2040 — është vetëm në Android, dhe
+  aplikacioni për kompjuter nuk e ofron. Përdorni [Flasher-in në web](https://flasher.meshtastic.org) në vend të kësaj
+- Disa veçori të Android-it (miniaplikacionet, kanale të caktuara njoftimesh) nuk janë të disponueshme
+- Performanca mund të ndryshojë në harduer me specifikime të ulëta që punon me Compose Desktop. Aplikacioni mund të përdorë deri në 90% të RAM-it të makinës për heap-in e vet (modeli i asistentit dhe hartat kanë nevojë për hapësirë); JVM merr vetëm atë që përdor realisht
+- Lidhja BLE (bonding) nuk mbështetet në kompjuter (çiftimi punon pa bonding)
 
-- Offline base-map downloads and local `.mbtiles` archives are not available on desktop. Offline terrain is — see [Map & Waypoints](map-and-waypoints).
-- `.kml`/`.kmz`/GeoJSON layer import works — see
-  [Map & Waypoints](map-and-waypoints#map-layers). Custom network tile sources work
-  too — see [Map & Waypoints](map-and-waypoints#adding-your-own-tile-source)
-- The USB maintenance flow — nRF52/RP2040 factory erase and bootloader upgrade — is Android-only, and the
-  desktop app does not offer it. Use the [Web Flasher](https://flasher.meshtastic.org) instead
-- Some Android-specific features (widgets, specific notification channels) are unavailable
-- Performance may vary on low-spec hardware running Compose Desktop. The JVM sizes the heap itself, at most a quarter of the machine's RAM, so a small board gets a small heap and a large mesh slows it down
-- BLE bonding is not supported on desktop (pairing works without bonding)
+## Tema të lidhura
 
-## Related Topics
-
-- [Connections](connections) — connection methods overview
-- [Firmware Updates](firmware) — in-app USB, BLE, and Wi-Fi update all work the same as on Android
-- [Map & Waypoints](map-and-waypoints) — base maps, layers, custom tile sources, and what the desktop map does not do
+- [Lidhjet](connections) — përmbledhje e metodave të lidhjes
+- [Përditësimet e firmware-it](firmware) — përditësimi USB, BLE dhe Wi-Fi brenda aplikacionit punojnë të gjitha njësoj si në Android
+- [Harta dhe pikat e referimit](map-and-waypoints) — hartat bazë, shtresat, burimet personale të pllakave, dhe çfarë nuk bën harta e kompjuterit

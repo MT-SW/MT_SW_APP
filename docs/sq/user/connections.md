@@ -1,9 +1,9 @@
 ---
-title: Connections
-parent: User Guide
+title: Lidhjet
+parent: Udhëzuesi i përdoruesit
 nav_order: 2
 last_updated: 2026-12-18
-description: Connect your phone, desktop or browser to a MT_SW node over Bluetooth, USB, TCP/IP or WebSocket.
+description: Connect your phone, desktop or browser to a mesh node over Bluetooth, USB, TCP/IP or WebSocket.
 aliases:
   - bluetooth
   - usb
@@ -12,258 +12,257 @@ aliases:
   - pairing
 ---
 
-# Connections
+# Lidhjet
 
-MT_SW supports multiple transport methods to communicate between your phone or desktop and a node.
+MT_SW mbështet disa mënyra transporti për të komunikuar mes telefonit ose kompjuterit tuaj dhe një nyjeje.
 
 ## Bluetooth (BLE)
 
-Bluetooth Low Energy is the default and most common connection method on Android.
+Bluetooth Low Energy është mënyra e parazgjedhur dhe më e zakonshme e lidhjes në Android.
 
-### Pairing a Radio
+### Çiftimi i një pajisjeje
 
-1. Power on your node. Most nodes advertise over Bluetooth as soon as they boot, so there is no pairing mode to enter. Nodes with a color touchscreen ship with Bluetooth switched off, so turn it on from the node's own on-screen menu first.
-2. Open the app and navigate to the **Connect** tab.
-3. Tap **Scan for Bluetooth devices**. Nearby MT_SW nodes appear in the list.
-4. Select your node from the list.
-5. Android asks you to pair. If your node has a screen, it shows a six-digit PIN. Type that into the Android dialog. If your node has no screen, the PIN is `123456`.
+1. Ndizni nyjen tuaj. Shumica e nyjeve transmetojnë përmes Bluetooth sapo nisen, prandaj nuk ka modalitet çiftimi që duhet hyrë në të. Nyjet me ekran me ngjyra dalin nga fabrika me Bluetooth të fikur, prandaj së pari e ndizni nga menyja e vetë nyjes në ekran.
+2. Hapni aplikacionin dhe shkoni te skeda **Lidh**.
+3. Prekni **Kërko pajisje Bluetooth**. Nyjet e mesh afër shfaqen në listë.
+4. Zgjidhni nyjen tuaj nga lista.
+5. Android ju kërkon ta çiftoni. Nëse nyja juaj ka ekran, ai shfaq një PIN gjashtëshifror. Shkruajeni atë në dritaren e Android. Nëse nyja juaj nuk ka ekran, PIN-i është `123456`.
 
-![Scanning for Bluetooth devices, with a discovered node in the list](../../assets/screenshots/connections_bluetooth_scan.png)
+![Kërkimi i pajisjeve Bluetooth, me një nyje të gjetur në listë](../../assets/screenshots/connections_bluetooth_scan.png)
 
-### Connecting from a QR code or NFC tag
+### Lidhja me kod QR ose etiketë NFC
 
-Some nodes come with a connect code, printed on a label or shown on the node's screen. Scan it with your phone's camera, or open the floating button on the **Connect** tab, tap **Scan Connect Code QR Code** and point it at the code. The same button takes the link pasted as a URL. A code can also come from an NFC tag: hold the phone to a tag holding the `meshtastic://meshtastic/connections` form of the link, or pick **Scan Connect Code NFC** from the button first. The app asks whether to connect and shows the node's address, plus its pairing PIN when the code has one. Tap **Connect** and the app copies the PIN and pairs. Up to Android 16 the app enters the PIN for you, and if Android refuses that, the pairing dialog asks instead; on Android 17 the pairing dialog asks, and you paste it.
+Disa nyje vijnë me një kod lidhjeje, të shtypur në etiketë ose të shfaqur në ekranin e nyjes. Skanojeni me kamerën e telefonit, ose hapni butonin lundrues në skedën **Lidh**, prekni **Skano kodin QR të lidhjes** dhe drejtojeni nga kodi. I njëjti buton pranon edhe lidhjen e ngjitur si URL. Një kod mund të vijë edhe nga një etiketë NFC: afrojeni telefonin te një etiketë që e ka formën `meshtastic://meshtastic/connections` të lidhjes, ose zgjidhni së pari nga butoni **Skano kodin NFC të lidhjes**. Aplikacioni ju pyet nëse të lidhet dhe shfaq adresën e nyjes, si dhe PIN-in e çiftimit kur kodi e ka. Prekni **Lidhu** dhe aplikacioni kopjon PIN-in dhe çifton. Deri në Android 16 aplikacioni e fut vetë PIN-in, dhe nëse Android e refuzon këtë, dritarja e çiftimit ju e kërkon në vend të tij; në Android 17 dritarja e çiftimit ju e kërkon dhe e ngjitni ju. Opsion MT_SW: nëse keni ndezur menynë e importit në shiritin e sipërm (Cilësimet, veçoritë MT_SW), e njëjta meny është butoni plus në krye të skedës **Lidh**, në vend të butonit lundrues. Në iPhone/iPad, menyja skanon me kamerë (iOS kërkon leje për kamerën) ose e merr lidhjen si URL; etiketat NFC nuk janë të disponueshme atje.
 
-A scanned code that isn't a MT_SW connect code, or one with an address the app can't use, shows "That code isn't a MT_SW connect code." and connects to nothing. A network address needs a host, and a USB address needs a port name. A PIN in the code that isn't six digits from 100000 to 999999 (so no leading zero) is ignored, and pairing asks for it as usual.
+Një kod i skanuar që nuk është kod lidhjeje mesh, ose që ka një adresë që aplikacioni nuk mund ta përdorë, shfaq "Ai kod nuk është kod lidhjeje mesh." dhe nuk lidh me asgjë. Një adresë rrjeti kërkon një strehues, ndërsa një adresë USB kërkon emrin e portës. Një PIN në kod që nuk është gjashtë shifra nga 100000 deri në 999999 (pra pa zero në fillim) injorohet, dhe çiftimi e kërkon atë si zakonisht.
 
-To make a connect code for the node you are connected to, tap **Print label** on the connection card. It prints a connect label on a Niimbot D110 or B1 label printer, the same way a [contact prints as a name tag](nodes#printing-a-name-tag), with the node's names beside the code under a SCAN TO CONNECT band on every label length. The bottom line says how scanning connects (Bluetooth, Wi-Fi or Ethernet, with "PIN" when the code carries one) and adds the node ID where it fits; a B1's card has the node ID on a line of its own. The button appears on an Android phone with Bluetooth, for a node connected over Bluetooth or the network; a USB connection has no code to share.
+Për të bërë një kod lidhjeje për nyjen me të cilën jeni lidhur, prekni **Shtyp etiketën** në kartelën e lidhjes. Ajo shtyp një etiketë lidhjeje në printerin e etiketave Niimbot D110 ose B1, në të njëjtën mënyrë si [kontakti shtypet si etiketë emri](nodes#printing-a-name-tag), me emrat e nyjes pranë kodit nën një shirit SCAN TO CONNECT në çdo gjatësi etikete. Rreshti i fundit tregon si lidhet skanimi (Bluetooth, Wi-Fi ose Ethernet, me "PIN" kur kodi e mban) dhe shton ID-në e nyjes aty ku përshtatet; kartela e B1 ka ID-në e nyjes në një rresht të veçantë. Butoni shfaqet në telefon Android me Bluetooth, për një nyje të lidhur përmes Bluetooth ose rrjetit; një lidhje USB nuk ka kod për të ndarë.
 
-> 🔒 **Security:** When the node is connected over Bluetooth and pairs with a fixed PIN from 100000 to 999999, the code carries that PIN, and anyone who scans the label can pair with the node. Turn off **Include the pairing PIN** in the print sheet to print the address alone. The PIN is never printed as text, and the app never sets or changes it. A node connected over the network, or one that pairs with a random PIN or none, gets a code with no PIN.
+> 🔒 **Siguria:** Kur nyja është e lidhur përmes Bluetooth dhe çiftohet me një PIN fiks nga 100000 deri në 999999, kodi e mban atë PIN, dhe kushdo që skanon etiketën mund të çiftohet me nyjen. Fikni **Përfshi PIN-in e çiftimit** në fletën e shtypjes për të shtypur vetëm adresën. PIN-i nuk shtypet kurrë si tekst, dhe aplikacioni nuk e cakton apo ndryshon kurrë atë. Një nyje e lidhur përmes rrjetit, ose një që çiftohet me PIN të rastësishëm ose pa PIN, merr kod pa PIN.
 
-To change the pairing method, or to turn Bluetooth on for a node that ships with it off, open **Settings → Device configuration → Bluetooth**. See [Settings — Radio & User](settings-radio-user). For more information, see [Bluetooth configuration](https://meshtastic.org/docs/configuration/radio/bluetooth) on meshtastic.org.
+Për të ndryshuar mënyrën e çiftimit, ose për të ndezur Bluetooth për një nyje që del nga fabrika me të fikur, hapni **Cilësimet → Konfigurimi i pajisjes → Bluetooth**. Shihni [Cilësimet — Pajisja dhe përdoruesi](settings-radio-user). Për më shumë informacion, shihni [Konfigurimi i Bluetooth](https://meshtastic.org/docs/configuration/radio/bluetooth) në meshtastic.org.
 
-Use the transport selector — a segmented button row below the connection card — to switch between the Bluetooth, Network, and USB transports (one is active at a time):
+Përdorni përzgjedhësin e transportit — një rresht butonash të ndarë nën kartelën e lidhjes — për të kaluar mes transporteve Bluetooth, Rrjet dhe USB (njëri është aktiv në një kohë):
 
-![Connections screen with the transport selector showing Bluetooth, Network, and USB](../../assets/screenshots/connections_transport_filters.png)
+![Ekrani i lidhjeve me përzgjedhësin e transportit që shfaq Bluetooth, Rrjet dhe USB](../../assets/screenshots/connections_transport_filters.png)
 
-On hardware with no Bluetooth LE the selector leaves out **Bluetooth**, and on hardware with no USB host it leaves out **USB**. With **Network** as the only transport left, the selector is hidden.
+Në harduer pa Bluetooth LE, përzgjedhësi e heq **Bluetooth**, dhe në harduer pa pritës USB e heq **USB**. Kur **Rrjeti** është i vetmi transport që mbetet, përzgjedhësi fshihet.
 
-> 💡 **Tip:** If your node doesn't appear, check that it isn't already connected to another phone, or out of range.
+> 💡 **Këshillë:** Nëse nyja juaj nuk shfaqet, kontrolloni që të mos jetë e lidhur tashmë me një telefon tjetër, ose që të mos jetë jashtë rrezes.
 
-The screen names anything on the app's side that is blocking a scan, with the fix attached:
+Ekrani emëron çdo gjë në anën e aplikacionit që po e pengon skanimin, dhe bashkë me të zgjidhjen:
 
-| What you see                                                | What it means                                                                                                                                                              |
-| ----------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| A card asking for **Nearby devices**                        | The permission has not been granted. **Grant permission** requests it; once Android stops prompting, the button becomes **Open settings**. |
-| **Bluetooth is off**                                        | The adapter is disabled — the card opens Bluetooth settings.                                                                                               |
-| **Bluetooth scanning also needs location services**         | Android 11 and older only: the permission is held but the system location toggle is off.                                                   |
-| No card, and **No Bluetooth devices seen** under the header | Nothing on this side is blocking the scan. The node is out of range, off, or already connected elsewhere.                                  |
+| Çfarë shihni | Çfarë do të thotë |
+|---|---|
+| Një kartelë që kërkon **Pajisjet pranë** | Leja nuk është dhënë. **Jep lejen** e kërkon; kur Android pushon së kërkuari, butoni bëhet **Hap cilësimet**. |
+| **Bluetooth është i fikur** | Përshtatësi është i çaktivizuar — kartela hap cilësimet e Bluetooth. |
+| **Skanimi Bluetooth kërkon edhe shërbimet e vendndodhjes** | Vetëm Android 11 dhe më i vjetër: leja është e dhënë, por çelësi i vendndodhjes së sistemit është i fikur. |
+| Nuk ka kartelë, dhe **Nuk janë parë pajisje Bluetooth** nën titull | Asgjë në këtë anë nuk e pengon skanimin. Nyja është jashtë rrezes, e fikur, ose e lidhur diku tjetër. |
 
-The explanation lives in that card, not in the scan control: tapping **Scan for Bluetooth devices** after you have declined once asks Android again directly.
+Shpjegimi gjendet në atë kartelë, jo te kontrolli i skanimit: prekja e **Kërko pajisje Bluetooth** pasi e keni refuzuar një herë, e pyet Android përsëri drejtpërdrejt.
 
-### Connection Status
+### Gjendja e lidhjes
 
-The **Connect** tab icon in the navigation bar shows the connection state by color:
+Ikona e skedës **Lidh** në shiritin e navigimit tregon gjendjen e lidhjes me ngjyrë:
 
-| Icon | State          | Përshkrimi                                                                                                                            |
-| ---- | -------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| 🟢   | Connected      | Active link to the node. The badge shows the transport in use: Bluetooth, Wi-Fi, or USB               |
-| 🟠   | Connecting     | Connecting, loading the node's config and node list, or reconnecting after a drop with a countdown to the next attempt                |
-| 🔴   | I shkëputur    | No active connection, or the app stopped trying after a failure. Tap **Connect** to try again                         |
-| 🟡   | Pajisja po fle | A power-saving node dropped its Bluetooth link to sleep. The app is waiting for it to wake and reconnect, not failing |
+| Ikona | Gjendja | Përshkrimi |
+|------|-------|-------------|
+| 🟢 | I lidhur | Lidhje aktive me nyjen. Etiketa tregon transportin në përdorim: Bluetooth, Wi-Fi ose USB |
+| 🟠 | Duke u lidhur | Lidhje në vazhdim, ngarkim i konfigurimit dhe i listës së nyjeve të nyjes, ose rilidhje pas një ndërprerjeje me numërim mbrapsht deri te tentativa e radhës |
+| 🔴 | I shkëputur | Pa lidhje aktive, ose aplikacioni ndaloi së provuari pas një dështimi. Prekni **Lidh** për të provuar përsëri |
+| 🟡 | Pajisja fle | Një nyje me kursim energjie e ka ndërprerë lidhjen Bluetooth për të fjetur. Aplikacioni po pret që të zgjohet dhe të rilidhet, nuk dështon |
 
-These are the four states the app models. "Device sleeping" is normal on power-saving configurations and needs no action.
+Këto janë katër gjendjet që aplikacioni i modelon. "Pajisja fle" është normale në konfigurime me kursim energjie dhe nuk kërkon veprim.
 
-When connecting, a status indicator shows the current connection state — tap **Stop Connecting** to abandon the attempt:
+Gjatë lidhjes, një tregues shfaq gjendjen e tanishme të lidhjes — prekni **Ndalo lidhjen** për të braktisur tentativën:
 
-![Connecting status](../../assets/screenshots/connections_connecting.png)
+![Gjendja e lidhjes](../../assets/screenshots/connections_connecting.png)
 
-The status line names the step in progress: connecting to the radio, then loading its config and its node list. A step that lasts under half a second is skipped rather than flashed. After a drop it counts down to the next attempt. When an attempt fails, a line under it says why:
+Rreshti i gjendjes emëron hapin që po zhvillohet: lidhja me pajisjen, pastaj ngarkimi i konfigurimit dhe i listës së nyjeve të saj. Një hap që zgjat më pak se gjysmë sekondë kalohet e nuk shfaqet. Pas një ndërprerjeje, numërohet mbrapsht deri te tentativa e radhës. Kur një tentativë dështon, një rresht nën të thotë pse:
 
-| Mesazh                               | What to do                                                                                                                                                             |
-| ------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Radio not found                      | Turn the node on and move closer.                                                                                                                      |
-| Could not connect                    | Disconnect the node from any other app or device. Otherwise move closer, or forget the node in your Bluetooth settings and pair again. |
-| The radio needs pairing              | Pair when the system asks, with the PIN on the node's screen, or its fixed PIN if one is set.                                                          |
-| The radio turned the connection down | Usually a missing pairing: try again and enter the PIN when asked.                                                                     |
-| Pairing failed                       | Check the PIN and pair again.                                                                                                                          |
-| The connection dropped               | Move closer. The app keeps retrying.                                                                                                   |
-| Bluetooth is off                     | Turn it on. On Android 11 and older the message also names location services, which scanning needs there.                              |
+| Mesazhi | Çfarë të bëni |
+|---|---|
+| Pajisja nuk u gjet | Ndizni nyjen dhe afrohuni. |
+| Nuk u arrit lidhja | Shkëputeni nyjen nga çdo aplikacion ose pajisje tjetër. Përndryshe, afrohuni, ose harroni nyjen te cilësimet e Bluetooth dhe çiftojeni përsëri. |
+| Pajisja kërkon çiftim | Çiftoni kur pyet sistemi, me PIN-in në ekranin e nyjes, ose me PIN-in e saj fiks nëse është caktuar. |
+| Pajisja e ktheu lidhjen mbrapsht | Zakonisht mungon çiftimi: provoni përsëri dhe shkruani PIN-in kur kërkohet. |
+| Çiftimi dështoi | Kontrolloni PIN-in dhe çiftoni përsëri. |
+| Lidhja u ndërpre | Afrohuni. Aplikacioni vazhdon të provojë. |
+| Bluetooth është i fikur | Ndizeni. Në Android 11 dhe më të vjetër, mesazhi përmend edhe shërbimet e vendndodhjes, të cilat skanimi i kërkon atje. |
 
-The platform's own error text goes to the app log, not the card.
+Teksti i gabimit të platformës shkon te regjistri i aplikacionit, jo te kartela.
 
-Once connected, the connection card shows the node's name and firmware version, its signal strength over Bluetooth, and its LoRa modem preset and region, for example "Long Range - Fast · United States". A node on custom modem settings shows **Custom** in place of the preset. Tap the preset row to open the LoRa screen.
+Pasi të lidheni, kartela e lidhjes shfaq emrin e nyjes dhe versionin e firmware-it, fuqinë e sinjalit përmes Bluetooth, dhe presetin e modemit LoRa dhe rajonin, për shembull "Rreze e gjatë - e shpejtë · Shtetet e Bashkuara". Një nyje me cilësime modemi të personalizuara shfaq **Personalizuar** në vend të presetit. Prekni rreshtin e presetit për të hapur ekranin LoRa.
 
-With no node chosen yet, the connection card reads **No device selected**. A pane with nothing to list says so under its header, with a hint:
+Kur nuk është zgjedhur ende asnjë nyje, kartela e lidhjes thotë **Nuk është zgjedhur pajisje**. Një panel pa asgjë për të listuar e thotë këtë nën titullin e tij, me një ndihmës:
 
-| Pane      | What it shows                                                                                                                                                                                                                                                                |
-| --------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Bluetooth | **No Bluetooth devices seen**, and "Ensure you're within range of the device." Start a scan from the header.                                                                                                                                 |
-| Network   | **No network devices seen**, and "Ensure you're connected to the same network as the device." Shown only while nothing has been discovered and **Recent Network Devices** is empty. **Add device manually…** stays below it. |
-| USB       | **No USB devices detected**, and "Connect a device with a USB data cable to use serial." In a browser, **No serial devices added**, pointing at **Add serial device…**.                                                                      |
+| Paneli | Çfarë shfaq |
+|---|---|
+| Bluetooth | **Nuk janë parë pajisje Bluetooth**, dhe "Sigurohuni që jeni brenda rrezes së pajisjes." Nisni një skanim nga titulli. |
+| Rrjeti | **Nuk janë parë pajisje rrjeti**, dhe "Sigurohuni që jeni lidhur me të njëjtin rrjet si pajisja." Shfaqet vetëm kur asgjë nuk është gjetur ende dhe **Pajisjet e fundit të rrjetit** është bosh. **Shto pajisje me dorë…** mbetet poshtë tij. |
+| USB | **Nuk u zbuluan pajisje USB**, dhe "Lidhni një pajisje me kabllo USB për të dhëna për të përdorur serialin." Në shfletues, **Nuk është shtuar asnjë pajisje serike**, duke treguar te **Shto pajisje serike…**. |
 
-### Troubleshooting Bluetooth
+### Zgjidhja e problemeve të Bluetooth
 
-- **Node not found:** Turn Bluetooth off and back on. On Android 11 and older, also check that system location services are switched on. Those releases do not return scan results without them.
-- **Bluetooth scan couldn't start:** Try again, and toggle Bluetooth off and on if it repeats.
-- **Connection drops:** Move closer to the node; check for interference.
-- **Pairing failed, or pairing did not complete:** Check that the **Nearby devices** permission is granted, then pair again.
-- **Pairing rejected:** Forget the device in Android Bluetooth settings and retry.
-- **Could not establish a stable connection after repeated attempts:** The app stopped retrying after three failed handshakes. A node that keeps failing here is usually crashing on reconnect. Power-cycle the node, then tap it again on the **Connect** tab to start a fresh attempt.
+- **Nyja nuk u gjet:** Fikeni Bluetooth dhe ndizeni përsëri. Në Android 11 dhe më të vjetër, kontrolloni edhe që shërbimet e vendndodhjes të jenë të ndezura. Ato versione nuk kthejnë rezultate skanimi pa to.
+- **Skanimi Bluetooth nuk mund të nisej:** Provoni përsëri, dhe nëse përsëritet, fikeni dhe ndizeni Bluetooth.
+- **Lidhja ndërpritet:** Afrohuni nyjes; kontrolloni për ndërhyrje.
+- **Çiftimi dështoi, ose çiftimi nuk u përfundua:** Kontrolloni që leja **Pajisjet pranë** të jetë e dhënë, pastaj çiftoni përsëri.
+- **Çiftimi u refuzua:** Harroni pajisjen te cilësimet Bluetooth të Android dhe provoni përsëri.
+- **Nuk u krijua një lidhje e qëndrueshme pas tentativave të përsëritura:** Aplikacioni ndaloi së provuari pas tri dorëzimeve të dështuara. Një nyje që vazhdon të dështojë këtu zakonisht përplaset gjatë rilidhjes. Fikeni dhe ndizeni nyjen, pastaj prekeni përsëri te skeda **Lidh** për të nisur një tentativë të re.
 
-## USB Serial
+## USB serial
 
-USB connections provide a wired alternative, useful for desktop or when Bluetooth is unavailable.
+Lidhjet USB janë një alternativë me kabllo, e dobishme për kompjuter ose kur Bluetooth nuk është në dispozicion.
 
-### Setup
+### Konfigurimi
 
-1. Connect your node to your phone with a USB data cable. Charge-only cables carry no data lines, and a node on one never appears in the list.
-2. The app prompts for USB permission. Tap **Allow**.
-3. The connection is established automatically.
+1. Lidhni nyjen me telefonin me një kabllo USB për të dhëna. Kabllot vetëm për karikim nuk kanë kanale të dhënash, dhe një nyje me një kabllo të tillë nuk shfaqet kurrë në listë.
+2. Aplikacioni kërkon leje për USB. Prekni **Lejo**.
+3. Lidhja krijohet automatikisht.
 
-> ℹ️ **Note:** USB connections require OTG support on Android devices.
+> ℹ️ **Shënim:** Lidhjet USB kërkojnë mbështetje OTG në pajisjet Android.
 
-### Troubleshooting USB
+### Zgjidhja e problemeve të USB
 
-- **USB permission denied:** Unplug the node and plug it back in. Android asks again on reconnect.
-- **No node in the list:** Check that the cable carries data rather than only power, and that the phone supports OTG.
+- **Leja USB u refuzua:** Shkëputeni nyjen dhe lidheni përsëri. Android pyet përsëri kur rilidheni.
+- **Nuk ka nyje në listë:** Kontrolloni që kablloja të mbajë të dhëna, jo vetëm energji, dhe që telefoni të mbështesë OTG.
 
-## TCP/IP (Network)
+## TCP/IP (Rrjeti)
 
-Some MT_SW nodes support Wi-Fi/Ethernet connectivity, allowing TCP-based connections over your local network. Get the node onto your network first. Connect to it over Bluetooth or USB, open **Settings → Device configuration → Network**, and under **Wi-Fi Options** turn on **WiFi Enabled** and enter the **SSID** and **Password**. The Network screen appears only for nodes whose hardware supports Wi-Fi or Ethernet. Once the node has an address, come back and connect to it over the network.
+Disa nyje mesh mbështesin lidhshmëri Wi-Fi/Ethernet, duke lejuar lidhje me bazë TCP përmes rrjetit tuaj lokal. Më parë vendoseni nyjen në rrjetin tuaj. Lidhuni me të përmes Bluetooth ose USB, hapni **Cilësimet → Konfigurimi i pajisjes → Rrjeti**, dhe te **Opsionet e Wi-Fi** ndizni **WiFi aktivizuar** dhe shkruani **SSID** dhe **Fjalëkalimin**. Ekrani i Rrjetit shfaqet vetëm për nyjet me harduer që mbështet Wi-Fi ose Ethernet. Kur nyja të ketë një adresë, kthehuni dhe lidhuni me të përmes rrjetit.
 
-### Connecting over the Network
+### Lidhja përmes rrjetit
 
-1. Make sure the node is on the same local network as your phone or desktop.
-2. On the **Connect** tab, select **Network** in the transport selector.
-3. Choose the node one of two ways:
-   - **Scan for network devices**: toggle this on to auto-discover nodes that advertise themselves on the local network (mDNS / `_meshtastic._tcp`). Discovered devices appear in the list; tap one to connect.
-   - **Add device manually…**: enter the node's IP address (or hostname) and port (default: `4403`), or a `ws://` or `wss://` URL to reach it over WebSocket (below).
-4. Previously used network addresses are remembered under **Recent Network Devices** for reconnection (touch & hold to remove one).
+1. Sigurohuni që nyja të jetë në të njëjtin rrjet lokal me telefonin ose kompjuterin tuaj.
+2. Te skeda **Lidh**, zgjidhni **Rrjeti** te përzgjedhësi i transportit.
+3. Zgjidhni nyjen në një nga dy mënyrat:
+   - **Kërko pajisje rrjeti**: ndizeni për të zbuluar automatikisht nyjet që njoftojnë veten në rrjetin lokal (mDNS / `_meshtastic._tcp`). Pajisjet e gjetura shfaqen në listë; prekni një për t'u lidhur.
+   - **Shto pajisje me dorë…**: shkruani adresën IP (ose emrin e strehuesit) të nyjes dhe portën (parazgjedhur: `4403`), ose një URL `ws://` ose `wss://` për t'u arritur përmes WebSocket (më poshtë).
+4. Adresat e përdorura më parë të rrjetit mbahen mend nën **Pajisjet e fundit të rrjetit** për rilidhje (prekni dhe mbani për të hequr një).
 
 ### WebSocket
 
-A node whose firmware serves the WebSocket phone API answers at `/api/v1/ws`. Released firmware does not serve it yet. Enter its address as a URL, such as `ws://192.168.1.50` or `wss://meshtastic.local:9443`. The path defaults to `/api/v1/ws`, and the port goes in the URL, so the port field is not used. Nodes use a self-signed certificate that the app doesn't trust, so on Android and desktop connect with `ws://`.
+Një nyje me firmware që shërben API-n e telefonit WebSocket përgjigjet te `/api/v1/ws`. Firmware-i i publikuar nuk e shërben ende. Shkruani adresën e saj si URL, për shembull `ws://192.168.1.50` ose `wss://meshtastic.local:9443`. Shtegu parazgjidhet `/api/v1/ws`, dhe porta shkruhet te URL-ja, prandaj fusha e portës nuk përdoret. Nyjet përdorin një certifikatë të vetënënshkruar që aplikacioni nuk e beson, prandaj në Android dhe kompjuter lidhuni me `ws://`.
 
-If the node has nothing at `/api/v1/ws`, the app says its firmware doesn't support WebSocket connections yet and to update the firmware or connect over TCP. If it refuses the connection for another reason, or the address has a different path, the app says to check that the path is `/api/v1/ws` and that the node's firmware has the WebSocket API. The app refuses a WebSocket address on port `4403`, the node's TCP API, and one whose scheme doesn't fit the port: `ws://` on `443` or `9443`, the ports firmware serves TLS on. Addresses that differ only in the letter case of the scheme or host, or in a default port (`80` for `ws://`, `443` for `wss://`) are the same device.
+Nëse nyja nuk ka asgjë te `/api/v1/ws`, aplikacioni thotë se firmware-i i saj nuk mbështet ende lidhjet WebSocket dhe të përditësoni firmware-in ose të lidheni përmes TCP. Nëse e refuzon lidhjen për një arsye tjetër, ose adresa ka një shteg tjetër, aplikacioni thotë të kontrolloni që shtegu të jetë `/api/v1/ws` dhe që firmware-i i nyjes ta ketë API-n WebSocket. Aplikacioni refuzon një adresë WebSocket në portën `4403`, që është API-ja TCP e nyjes, dhe atë ku skema nuk i përshtatet portës: `ws://` në `443` ose `9443`, portat ku firmware-i shërben TLS. Adresat që ndryshojnë vetëm në shkronjat e skemës ose të strehuesit, ose në një port parazgjedhur (`80` për `ws://`, `443` për `wss://`), janë e njëjta pajisje.
 
-Network discovery uses mDNS, which only works when both your phone and the node are on the same subnet. If the phone is not on Wi-Fi at all, the app warns that a network scan may find nothing. On Android 17 and newer, the app needs the **Local network permission** to reach a node on your own Wi-Fi at all, not only to discover it, so typing the address by hand does not work around a denied permission. Grant it from the card on the Network pane, or from the **Permissions** section of **Settings**. A node on a public address, or one reached over a VPN, needs no permission.
+Zbulimi i rrjetit përdor mDNS, që funksionon vetëm kur telefoni dhe nyja janë në të njëjtën nënrrjet. Nëse telefoni nuk është fare në Wi-Fi, aplikacioni paralajmëron që një skanim rrjeti mund të mos gjejë asgjë. Në Android 17 dhe më të reja, aplikacioni ka nevojë për **lejen e rrjetit lokal** për të arritur një nyje në Wi-Fi-n tuaj, jo vetëm për ta zbuluar, prandaj shkrimi i adresës me dorë nuk e anashkalon një leje të refuzuar. Jepeni nga kartela te paneli i Rrjetit, ose nga seksioni **Lejet** i **Cilësimeve**. Një nyje me adresë publike, ose e arritur përmes VPN, nuk ka nevojë për leje.
 
-### When to Use TCP
+### Kur të përdoret TCP
 
-- Node is on the same local network
-- Testing with a simulated node
-- Environments where Bluetooth has interference issues
+- Nyja është në të njëjtin rrjet lokal
+- Testimi me një nyje të simuluar
+- Mjedise ku Bluetooth ka probleme ndërhyrjesh
 
-### Wi-Fi Provisioning for mPWRD-OS
+### Konfigurimi Wi-Fi për mPWRD-OS
 
-**Settings → Wi-Fi Provisioning for mPWRD-OS** is a separate, narrower tool. It sends Wi-Fi credentials over Bluetooth to **mPWRD-OS** devices only, using their own protocol. It does not configure Wi-Fi on an ordinary MT_SW node. It is available on Android, desktop and web.
+**Cilësimet → Konfigurimi Wi-Fi për mPWRD-OS** është një mjet i veçantë dhe më i ngushtë. Ai dërgon kredencialet Wi-Fi përmes Bluetooth vetëm te pajisjet **mPWRD-OS**, duke përdorur protokollin e tyre. Nuk konfiguron Wi-Fi në një nyje të zakonshme mesh. Është i disponueshëm në Android, kompjuter dhe web.
 
-1. Open the screen and wait while the app searches over Bluetooth, then tap your device in the list. Each row shows the device's name and signal strength, and its Bluetooth address where the platform reports one (Android, and desktop on Linux). On macOS, iOS and in the browser the platform hides the address, so choose by name. Tap **Scan again** if the device is not listed. In a browser, **Choose device** opens the browser's own list.
-2. A link that names a device by address shows that address and **Connect** and **Cancel** buttons first. Compare the address with the one on the device, then tap **Connect**. Where the platform does not report addresses, the link can't be used: the screen says so and you choose the device yourself.
-3. Tap **Scan for networks**, then pick a network from **Available networks**, or turn on **Hidden network** and type the name into **Network name (SSID)**.
-4. Enter the **Password** and tap **Apply**.
-When the device joins the network, the screen shows **Device Connected** with its **IP Address** (**IP unavailable** when it didn't report one), and a **Complete Device Setup** card with the default sign-in and an **Open SSH Client** button. Sign in over SSH to change the default username and password.
+1. Hapni ekranin dhe prisni derisa aplikacioni të kërkojë përmes Bluetooth, pastaj prekni pajisjen tuaj në listë. Çdo rresht shfaq emrin e pajisjes dhe fuqinë e sinjalit, dhe adresën e saj Bluetooth aty ku platforma e raporton një (Android, dhe kompjuteri në Linux). Në macOS, iOS dhe në shfletues platforma e fsheh adresën, prandaj zgjidhni sipas emrit. Prekni **Kërko përsëri** nëse pajisja nuk është në listë. Në shfletues, **Zgjidh pajisjen** hap listën e vetë shfletuesit.
+2. Një lidhje që emëron një pajisje me adresë shfaq fillimisht atë adresë dhe butonat **Lidhu** dhe **Anulo**. Krahasoni adresën me atë në pajisje, pastaj prekni **Lidhu**. Aty ku platforma nuk raporton adresa, lidhja nuk mund të përdoret: ekrani e thotë këtë dhe ju zgjidhni vetë pajisjen.
+3. Prekni **Kërko rrjete**, pastaj zgjidhni një rrjet nga **Rrjetet e disponueshme**, ose ndizni **Rrjet i fshehur** dhe shkruani emrin te **Emri i rrjetit (SSID)**.
+4. Shkruani **Fjalëkalimin** dhe prekni **Zbato**.
+Kur pajisja hyn në rrjet, ekrani shfaq **Pajisja u lidh** me **Adresën IP** të saj (**IP nuk është e disponueshme** kur nuk e ka raportuar), dhe një kartelë **Plotëso konfigurimin e pajisjes** me hyrjen e parazgjedhur dhe butonin **Hap klientin SSH**. Hyni përmes SSH për të ndryshuar emrin dhe fjalëkalimin e parazgjedhur.
 
-If the scan reports **No networks found** or fails outright, move the phone closer to the device and scan again. If **Failed to apply Wi-Fi configuration** comes back, check the password and try again.
+Nëse skanimi raporton **Nuk u gjetën rrjete** ose dështon krejtësisht, afrojeni telefonin pajisjes dhe skanoni përsëri. Nëse del **Konfigurimi Wi-Fi nuk u zbatua**, kontrolloni fjalëkalimin dhe provoni përsëri.
 
-## After Your First Connection
+## Pas lidhjes së parë
 
-Being connected is not the same as being able to transmit.
+Të jesh i lidhur nuk do të thotë të jesh në gjendje të transmetosh.
 
-A node leaves the factory with no LoRa region set, and it does not transmit until you set one. The first time you connect such a node, the app opens a guided setup, and the **Connect** tab shows a **Set your region** card that reopens it. The setup opens on an introduction (**Next**, or **Not now** to leave) and takes you through four choices before a summary:
+Një nyje del nga fabrika pa rajon LoRa të caktuar, dhe nuk transmeton derisa ta caktoni një. Herën e parë që lidhni një nyje të tillë, aplikacioni hap një konfigurim të udhëzuar, dhe skeda **Lidh** shfaq një kartelë **Caktoni rajonin tuaj** që e hap sërish. Konfigurimi hapet me një hyrje (**Tjetër**, ose **Jo tani** për të dalë) dhe ju çon përmes katër zgjedhjeve para një përmbledhjeje:
 
-1. **Region.** Search the list for the region you are in. The app suggests the one that matches your language and region settings; confirm it or pick another. **Next** stays unavailable until a region is chosen.
-2. **Preset.** The modem preset sets the range and speed of the mesh, and everyone on a mesh uses the same one. **Save** writes the region and the preset together. On firmware older than 2.8 the node restarts after saving, and the setup continues once it reconnects.
-3. **Name.** Enter the names other people see in their node lists and on their maps. On firmware that offers it, the page also has a **Status Message**. **Save** writes the names, and **Skip** moves on without saving. Licensed operators skip this page.
-4. **Nearby meshes.** On a node with the [Mesh Beacon](discovery#mesh-beacon) module, turn on **Listen for beacons** to keep invitations from nearby meshes, then tap **Join** or **Add channel** on one you have heard.
+1. **Rajoni.** Kërkoni në listë rajonin ku jeni. Aplikacioni sugjeron atë që përputhet me cilësimet tuaja të gjuhës dhe rajonit; konfirmojeni ose zgjidhni një tjetër. **Tjetër** mbetet e padisponueshme derisa të zgjidhet një rajon.
+2. **Preseti.** Presetit i modemit cakton rrezen dhe shpejtësinë e mesh-it, dhe të gjithë në një mesh përdorin të njëjtin. **Ruaj** shkruan rajonin dhe presetin së bashku. Në firmware më të vjetër se 2.8, nyja rinisët pas ruajtjes, dhe konfigurimi vazhdon kur rilidhet.
+3. **Emri.** Shkruani emrat që të tjerët i shohin në listat e nyjeve dhe në hartat e tyre. Në firmware që e ofron, faqja ka edhe një **Mesazh statusi**. **Ruaj** shkruan emrat, dhe **Kalo** kalon tutje pa ruajtur. Operatorët e licencuar e kalojnë këtë faqe.
+4. **Mesh-et afër.** Te një nyje me modulin [Mesh Beacon](discovery#mesh-beacon), ndizni **Dëgjo sinjalet** për të mbajtur ftesat nga mesh-et afër, pastaj prekni **Bashkohu** ose **Shto kanal** te një prej atyre që keni dëgjuar.
 
-The setup writes only to the node you are connected to, and only while that connection holds. If you close the setup, the app doesn't open it for that node again on its own. Once the region is set, the card reads **Edit radio settings**. The **Settings** screen has a row for your own node that reads **Set up radio** until the region is set and **Edit radio settings** after.
+Konfigurimi shkruan vetëm te nyja me të cilën jeni lidhur, dhe vetëm për aq sa lidhja mbahet. Nëse e mbyllni konfigurimin, aplikacioni nuk e hap sërish për atë nyje vetë. Pasi të caktohet rajoni, kartela nuk shfaqet më. Ekrani i **Cilësimeve** ka një rresht për nyjen tuaj që thotë **Konfiguro pajisjen** derisa të caktohet rajoni, dhe **Ndrysho cilësimet e pajisjes** pas tij.
 
-Once the region is set, the tab also warns you if the node is receive-only: a **Transmit is disabled** card, reading "This device can receive but will not send anything over LoRa." Tap it to open the LoRa screen and turn **Transmit Enabled** back on. An unset region already stops the node transmitting, so the app names that first and holds the transmit card back until you have set a region.
+Pasi të caktohet rajoni, skeda gjithashtu ju paralajmëron nëse nyja është vetëm për marrje: një kartelë **Transmetimi është çaktivizuar**, me tekstin "Kjo pajisje mund të marrë, por nuk do të dërgojë asgjë përmes LoRa." Prekeni për të hapur ekranin LoRa dhe për të ndezur sërish **Transmetimi aktivizuar**. Një rajon i paarritur e ndalon tashmë nyjen që të transmetojë, prandaj aplikacioni e emëron atë të parën dhe e mban kartelën e transmetimit mbrapa derisa të caktoni një rajon.
 
-These cards appear only for the node you are connected to when it is not in managed mode and its settings are writable.
+Këto kartela shfaqen vetëm për nyjen me të cilën jeni lidhur kur ajo nuk është në modalitetin e menaxhuar dhe cilësimet e saj janë të shkrueshme.
 
-For more information, see [Settings — Radio & User](settings-radio-user#lora-config).
+Për më shumë informacion, shihni [Cilësimet — Pajisja dhe përdoruesi](settings-radio-user#lora-config).
 
-### Transparent mode
+### Modaliteti transparent
 
-A node in transparent mode is the radio for another program, such as meshtasticd. It passes raw LoRa frames to that program and does nothing else, so messaging, positions, node updates and remote admin do not work from the app.
+Një nyje në modalitet transparent shërben si radio për një program tjetër, si meshtasticd. Ajo i kalon kornizat e papërpunuara LoRa atij programi dhe nuk bën asgjë tjetër, prandaj mesazhet, pozicionet, përditësimet e nyjeve dhe administrimi nga largësia nuk funksionojnë nga aplikacioni.
 
-When you connect to a node that has transparent mode on, the app shows a notice with two choices:
+Kur lidheni me një nyje që ka modalitetin transparent të ndezur, aplikacioni shfaq një njoftim me dy zgjedhje:
 
-- **Turn off** clears transparent mode and leaves every other LoRa setting as it was. This stops any host that is using the node as its radio. The app reports success once the node confirms the setting is off. If the node still reports it on, or does not answer, the notice says so and offers **Retry**.
-- **Leave on** closes the notice. A **Transparent mode is on** card stays on the **Connections** tab for the rest of the connection; tap it to open the notice again. The notice also returns the next time you connect to the node.
+- **Fike** e çaktivizon modalitetin transparent dhe lë çdo cilësim tjetër LoRa siç ishte. Kjo ndalon çdo host që e përdor nyjen si radion e vet. Aplikacioni raporton sukses kur nyja konfirmon se cilësimi është çaktivizuar. Nëse nyja akoma raporton se është i ndezur, ose nuk përgjigjet, njoftimi e thotë këtë dhe ofron **Provo përsëri**.
+- **Lëre të ndezur** e mbyll njoftimin. Një kartelë **Modaliteti transparent është i ndezur** qëndron në skedën **Lidhjet** gjatë gjithë lidhjes; prekeni për ta hapur sërish njoftimin. Njoftimi kthehet edhe herën tjetër që lidheni me nyjen.
 
-While transparent mode is on, the message composer is replaced by a line saying that sending is off, and a resend or a reaction is refused with the same reason. A reply typed into a message notification is refused too, and a notification says why.
+Ndërsa modaliteti transparent është i ndezur, redaktuesi i mesazheve zëvendësohet nga një rresht që thotë se dërgimi është i çaktivizuar, dhe ri-dërgimi ose një reagim refuzohet me të njëjtën arsye. Një përgjigje e shkruar në një njoftim mesazhi refuzohet gjithashtu, dhe një njoftim thotë pse.
 
-You can also change the setting on **Settings → LoRa**, on the **Advanced** card, for the node you are connected to. Turning it off there is confirmed the same way: the notice reads the setting back and reports the result. Turning it on is confirmed too: the save finishes once the node reports transparent mode on. Firmware that does not support transparent mode ignores the setting, and the save then says so.
+Mund ta ndryshoni cilësimin edhe te **Cilësimet → LoRa**, në kartelën **Të avancuara**, për nyjen me të cilën jeni lidhur. Fikja e tij atje konfirmohet në të njëjtën mënyrë: njoftimi e lexon cilësimin përsëri dhe raporton rezultatin. Ndezja gjithashtu konfirmohet: ruajtja përfundon kur nyja raporton se modaliteti transparent është i ndezur. Firmware-i që nuk e mbështet modalitetin transparent e injoron cilësimin, dhe ruajtja atëherë e thotë këtë.
 
-## Live Update
+## Njoftimet adaptive
 
-On Android 16 and newer, the **Connect** tab has a **Live Update** row while you are connected. It puts one thing you choose in the status bar and in the MT_SW notification in the notification shade; nothing changes inside the app:
+Në Android 16 dhe më të reja, **Cilësimet** kanë një rresht **Njoftimet adaptive** menjëherë mbi seksionin e informacionit (pranë menaxhimit të njoftimeve të aplikacionit). Ai vendos një gjë që zgjidhni në shiritin e statusit dhe në njoftimin e shërbimit:
 
-- **Mesh status:** the connection, how many nodes are online, your unread messages and your node's battery. The status bar shows the nodes online, such as `5/12`.
-- **Track a node:** one node's battery, signal, when it was last heard, its hops and its distance from your node. The status bar shows its battery, or how long ago it was heard when it reports no battery. Pick the node from a list with favorites first, then the most recently heard, or search it by name.
+- **Statusi i mesh-it:** çdo gjë për nyjen tuaj — lidhjen, sa nyje janë në linjë, mesazhet e palexuara, baterinë, kohën e punës, ngarkesën e kanalit dhe kohën e transmetimit, trafikun (të dërguara, të marra, të dëmtuara, të dyfishta, të përcjella), nivelin e zhurmës dhe ngarkesën e harduerit: procesorin (CPU), RAM, flash, PSRAM dhe fuqinë e sinjalit Wi-Fi (çfarëdo që raporton nyja). Shiriti i statusit shfaq nyjet në linjë, si `5/12`.
+- **Ndiq një nyje:** baterinë, sinjalin, rolin, ngarkesën dhe kohën e transmetimit të nyjes së zgjedhur, trafikun dhe ngarkesën e procesorit dhe të memories (çfarë dërgoi për herë të fundit ajo nyje), kur u dëgjua për herë të fundit, kërcimet e saj dhe largësinë nga nyja juaj. Shiriti i statusit shfaq baterinë e saj, ose sa kohë më parë u dëgjua kur nuk raporton baterinë. Zgjidhni nyjen nga një listë me të preferuarat e para, pastaj ajo që u dëgjua më së fundi, ose kërkojeni me emër.
 
-Tap the row to start one or switch to the other. Only one runs at a time, and it is off until you start it. On a node's details, **Track in Live Update** starts tracking that node directly.
+Prekni rreshtin për të nisur një mënyrë, për të kaluar tek tjetra, ose për ta ndalur. Vetëm një mënyrë punon në një kohë, dhe është e çaktivizuar derisa ta nisni ju. Te detajet e një nyjeje, **Ndiq në njoftimet adaptive** e fillon ndjekjen e asaj nyjeje drejtpërdrejt.
 
-While one runs, the row says what it shows and has a **Stop** button, and the notification itself has a **Stop Live Update** action. Either ends it and leaves the radio connected; the notification goes back to its usual connection state and mesh statistics.
+Ndërsa një mënyrë punon, rreshti thotë çfarë shfaq dhe ka një buton **Ndalo**, ndërsa vetë njoftimi i shërbimit ka një veprim **Ndalo njoftimet adaptive**. Secili prej tyre e mbyll dhe e lë pajisjen të lidhur; njoftimi kthehet te gjendja e tij e zakonshme e lidhjes dhe statistikat e mesh-it.
 
-A dropped link keeps it running and shows the connection state until the node is back. Disconnecting, switching nodes, or deleting or ignoring the tracked node stops it. If the row says Live Updates are turned off for MT_SW, Android shows it as an ordinary notification until you allow them in system settings.
+Një lidhje e ndërprerë e mban mënyrën në punë dhe shfaq gjendjen e lidhjes deri sa nyja të kthehet. Shkëputja, ndërrimi i nyjeve, ose fshirja ose injorimi i nyjes së ndjekur e ndalon atë. Nëse rreshti thotë se njoftimet adaptive janë çaktivizuar për aplikacionin, Android e shfaq si njoftim të zakonshëm derisa t'i lejoni në cilësimet e sistemit.
 
-## Reconnection Behavior
+## Sjellja e rilidhjes
 
-The app reconnects to the last selected node on startup. You can switch transports from the **Connect** tab at any time.
+Aplikacioni rilidhet me nyjen e fundit të zgjedhur në nisje. Mund të ndërroni transportet nga skeda **Lidh** në çdo kohë.
 
-A node serves one WebSocket connection at a time. When another app takes it ("Another app took this radio's WebSocket connection"), or the node closes it over a message that was too large, the app does not reconnect on its own, even when the network comes back. Connect again from the **Connect** tab to take it back.
+Një nyje shërben një lidhje WebSocket në një kohë. Kur një aplikacion tjetër e merr ("Një aplikacion tjetër mori lidhjen WebSocket të kësaj pajisjeje"), ose nyja e mbyll përmes një mesazhi shumë të madh, aplikacioni nuk rilidhet vetë, edhe kur rrjeti kthehet. Lidhuni sërish nga skeda **Lidh** për ta marrë përsëri.
 
-To disconnect, tap the disconnect button on the **Connect** tab:
+Për t'u shkëputur, prekni butonin e shkëputjes te skeda **Lidh**:
 
-![Disconnect from the node](../../assets/screenshots/connections_disconnect.png)
+![Shkëputja nga nyja](../../assets/screenshots/connections_disconnect.png)
 
-## Quick Settings Tile
+## Kartela e cilësimeve të shpejta
 
-On Android you can add a **MT_SW** tile to Quick Settings: pull down the notification shade, tap the edit (pencil) button, and drag the tile into place.
+Në Android mund të shtoni një kartelë **MT_SW_APP** te Cilësimet e shpejta: tërhiqni poshtë kartelën e njoftimeve, prekni butonin e redaktimit (laps), dhe tërhiqeni kartelën në vend.
 
-- **Connected** - the tile is on and shows your node's short name. Tap it to disconnect, the same as the disconnect button on the **Connect** tab.
-- **Connecting** - the tile is on and reads "Connecting". Tap it to cancel.
-- **Disconnected** or **Device sleeping** - the tile is off. Tap it to reconnect to the node you last selected.
-- **No device selected** - tap the tile to open the **Connect** tab and pick a node.
+- **I lidhur** - kartela është e ndezur dhe shfaq emrin e shkurtër të nyjes tuaj. Prekeni për t'u shkëputur, njëlloj si butoni i shkëputjes te skeda **Lidh**.
+- **Duke u lidhur** - kartela është e ndezur dhe thotë "Duke u lidhur". Prekeni për ta anuluar.
+- **I shkëputur** ose **Pajisja fle** - kartela është e fikur. Prekeni për t'u rilidhur me nyjen që zgjodhët së fundi.
+- **Nuk është zgjedhur pajisje** - prekni kartelën për të hapur skedën **Lidh** dhe zgjidhni një nyje.
 
-Disconnecting forgets the selected node, so after a disconnect the tile opens the **Connect** tab. If Android does not let the app reconnect in the background, the tile opens the app instead and the connection starts from there. On a locked phone the tile asks you to unlock first.
+Shkëputja harron nyjen e zgjedhur, prandaj pas një shkëputjeje kartela hap skedën **Lidh**. Nëse Android nuk e lejon aplikacionin të rilidhet në sfond, kartela hap aplikacionin, dhe lidhja nis që andej. Në një telefon të kyçur, kartela ju kërkon të zhbllokoni më parë.
 
-## Desktop Connections
+## Lidhjet në kompjuter
 
-On Desktop (Linux/macOS/Windows), the app supports:
+Në kompjuter (Linux/macOS/Windows), aplikacioni mbështet:
+- **Bluetooth (BLE)** — përmes bibliotekës Kable; punon në macOS, Linux dhe Windows
+- **USB Serial** — lidhja kryesore me kabllo
+- **TCP/IP** — për nyje të lidhura me rrjetin, ose [WebSocket](#websocket) me një URL `ws://`
 
-- **Bluetooth (BLE)** — via the Kable library; works on macOS, Linux, and Windows
-- **USB Serial** — primary wired connection method
-- **TCP/IP** — for network-connected nodes, or [WebSocket](#websocket) with a `ws://` URL
+Shihni [Aplikacioni për kompjuter](desktop) për detajet e secilës platformë dhe shkurtoret e tastierës.
 
-See [Desktop App](desktop) for platform-specific details and keyboard shortcuts.
+## Lidhjet në web
 
-## Web Connections
+Aplikacioni web arrin një pajisje përmes API-ve të vetë shfletuesit për Bluetooth dhe serial, dhe përmes [WebSocket](#websocket) në rrjet, prandaj ajo që ofron varet nga shfletuesi:
 
-The web app reaches a radio through the browser's own Bluetooth and serial APIs, and over [WebSocket](#websocket) on the network, so what it offers depends on the browser:
+| Transporti | Punon në |
+|---|---|
+| Bluetooth | Chrome, Edge dhe Opera në Windows, macOS, ChromeOS dhe Android. Chrome në Linux ka nevojë për `chrome://flags/#enable-experimental-web-platform-features`. |
+| USB serial | Chrome, Edge dhe Opera në kompjuter. |
+| Rrjeti | Çdo shfletues, te një nyje që shërben API-n e telefonit WebSocket. Një shfletues nuk mund ta hapë lidhjen TCP në portën `4403`. |
 
-| Transport  | Works in                                                                                                                                                                           |
-| ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Bluetooth  | Chrome, Edge and Opera on Windows, macOS, ChromeOS and Android. Chrome on Linux needs `chrome://flags/#enable-experimental-web-platform-features`. |
-| USB serial | Chrome, Edge and Opera on a computer.                                                                                                                              |
-| Network    | Every browser, to a node that serves the WebSocket phone API. A browser cannot open the TCP connection on port `4403`.                             |
+Përzgjedhësi shfaq vetëm transportet që ka ky shfletues, dhe një kartelë thotë çfarë mungon dhe cilët shfletues e kanë. Firefox dhe Safari nuk kanë as Bluetooth as serial, prandaj ofrojnë vetëm **Rrjetin**.
 
-The selector shows only the transports this browser has, and a card names what is missing and which browsers have it. Firefox and Safari have neither Bluetooth nor serial, so they offer only **Network**.
+- **Bluetooth:** **Kërko pajisje Bluetooth** hap zgjedhësin e pajisjeve të shfletuesit. Zgjedhja e një nyje atje është përzgjedhja, dhe aplikacioni lidhet menjëherë. Një nyje që ka nevojë për çiftim e bën sistemin të kërkojë PIN-in e saj, atë në ekranin e nyjes ose PIN-in e saj fiks.
+- **USB serial:** shfletuesi liston vetëm portat që i keni lejuar këtij sajti të përdorë, prandaj një nyje e lidhur nuk shfaqet vetë. **Shto pajisje serike…** hap zgjedhësin e portave të shfletuesit, të filtruar në çipat dhe pllakat serike USB që përdorin nyjet mesh, dhe lidhet me portën që zgjidhni. **Shfaq të gjitha portat serike…** e hap pa filtër. Një pllakë e njohur shfaqet me emër, si RAK4631, dhe portat e tjera me çipin ose ID-në USB.
+- **Rrjeti:** **Shto pajisje me dorë…** merr një URL `ws://` ose `wss://`, ose vetëm një strehues. Një strehues i thjeshtë në portën `443` ose `9443`, portat ku firmware-i shërben TLS, lidhet me `wss://`, dhe në portën `80` me `ws://`; në çdo port tjetër përdor `wss://` kur faqja vetë është hapur me `https://`, dhe `ws://` përndryshe. Në meshtasticd përdorni portën `9443`: `HTTPPort` i tij i thjeshtë dëgjon vetëm te vetë nyja, përveç nëse është caktuar `HTTPBindAll`. Një adresë IPv6 vendoset në kllapa, si `[fd00::1]`. Në shfletues nuk ka skanim rrjeti. Një adresë `wss://` kërkon që certifikata e nyjes të pranohet më parë: hapni te një skedë `https://` dhe adresën e nyjes me portën, si `https://192.168.1.50:9443`, dhe pranoni paralajmërimin. Chrome kërkon leje për qasje në rrjetin lokal herën e parë që një faqe e hapur me `https://` arrin një nyje; disa shfletues bllokojnë një adresë `ws://` nga një faqe e tillë, prandaj përdorni `wss://` atje. Shfletuesi nuk i thotë faqes pse dështoi një WebSocket, prandaj mesazhi i aplikacionit liston çfarë të kontrolloni për adresën që provoi.
 
-- **Bluetooth:** **Scan for Bluetooth devices** opens the browser's device chooser. Picking a node there is the selection, and the app connects at once. A node that needs pairing makes the system ask for its PIN, the one on the node's screen or its fixed PIN.
-- **USB serial:** the browser lists only the ports you have allowed this site to use, so a plugged-in node does not appear on its own. **Add serial device…** opens the browser's port chooser, filtered to the USB serial chips and boards MT_SW nodes use, and connects to the port you pick. **Show all serial ports…** opens it unfiltered. A known board shows by name, such as RAK4631, and other ports by their chip or USB ID.
-- **Network:** **Add device manually…** takes a `ws://` or `wss://` URL, or a bare host. A bare host on port `443` or `9443`, the ports firmware serves TLS on, connects with `wss://`, and on port `80` with `ws://`; on any other port it uses `wss://` when the page itself was opened over `https://` and `ws://` otherwise. On meshtasticd use port `9443`: its plain `HTTPPort` listens only on the node itself unless `HTTPBindAll` is set. An IPv6 address goes in brackets, such as `[fd00::1]`. There is no network scan in a browser. A `wss://` address needs the node's certificate accepted first: open `https://` and the node's address and port in a tab, such as `https://192.168.1.50:9443`, and accept the warning. Chrome asks to allow local network access the first time a page opened over `https://` reaches a node; some browsers block a `ws://` address from such a page, so use `wss://` there. A browser does not tell the page why a WebSocket failed, so the app's message lists what to check for the address it tried.
+## Tema të lidhura
 
-## Related Topics
-
-- [Getting Started](onboarding) — first-launch setup and permissions
-- [Settings — Radio & User](settings-radio-user) — Bluetooth, region, and network configuration
-- [Messages & Channels](messages-and-channels) — send your first message once the node is connected
-- [Nodes](nodes) — see who else is on your mesh
-- [Desktop App](desktop) — desktop-specific connection details
-- [Supported devices](https://meshtastic.org/docs/hardware/devices) — full list of compatible nodes on meshtastic.org
+- [Fillimi](onboarding) — konfigurimi i parë dhe lejet
+- [Cilësimet — Pajisja dhe përdoruesi](settings-radio-user) — Bluetooth, rajoni dhe konfigurimi i rrjetit
+- [Mesazhet dhe kanalet](messages-and-channels) — dërgoni mesazhin tuaj të parë sapo nyja të jetë e lidhur
+- [Nyjet](nodes) — shihni kush tjetër është në mesh-in tuaj
+- [Aplikacioni për kompjuter](desktop) — detajet e lidhjes specifike për kompjuter
+- [Pajisjet e mbështetura](https://meshtastic.org/docs/hardware/devices) — lista e plotë e nyjeve të përputhshme në meshtastic.org

@@ -1,6 +1,6 @@
 ---
-title: Firmware Updates
-parent: User Guide
+title: Përditësimet e firmware-it
+parent: Udhëzuesi i përdoruesit
 nav_order: 13
 last_updated: 2026-12-18
 description: Update your node's firmware over Bluetooth, Wi-Fi, or USB — OTA process, version channels, pre-flight checks, and recovery.
@@ -11,236 +11,297 @@ aliases:
   - flash
 ---
 
-# Firmware Updates
+# Përditësimet e firmware-it
 
-Keep your MT_SW node up to date with the latest firmware for new features, bug fixes, and security improvements.
+Mbajeni nyjen tuaj të mesh-it të përditësuar me firmware-in më të fundit për veçori të reja, rregullime gabimesh dhe përmirësime sigurie.
 
-## Checking for Updates
+## Kontrollimi për përditësime
 
-1. Open **Settings** for the connected node and, under **Advanced**, tap **Firmware Update**. The entry appears only for OTA-capable nodes.
-2. The screen opens with a card for your radio: its picture and name, the firmware it runs, and how the selected release compares: **Up to date**, **Version X is available**, or **Version X is older than this firmware** when installing it would downgrade the radio. **Advanced** on the card shows the PlatformIO target and architecture, for support.
-3. Below the card, pick a release channel. The selected release's notes sit under the **Update** button.
+1. Hapni **Cilësimet** për nyjen e lidhur dhe, nën **Të avancuara**, prekni **Përditësimi i firmware-it**. Kjo hyrje shfaqet vetëm për nyjet që mbështesin përditësim OTA.
+2. Ekrani hapet me një kartelë për pajisjen tuaj: fotografinë dhe emrin e saj, firmware-in që përdor, dhe si krahasohet versioni i zgjedhur: **Është e përditësuar**, **Versioni X është i disponueshëm**, ose **Versioni X është më i vjetër se ky firmware** kur instalimi i tij do ta kthente pajisjen mbrapsht. **Të avancuara** te kartela tregon objektivin PlatformIO dhe arkitekturën, për mbështetje.
+3. Nën kartelën, zgjidhni një kanal publikimi. Shënimet e versionit të zgjedhur ndodhen nën butonin **Përditëso**.
 
-![The radio card with an update available](../../assets/screenshots/firmware_radio_card.png)
+![Kartela e pajisjes me një përditësim të disponueshëm](../../assets/screenshots/firmware_radio_card.png)
 
-The app also tells you when the connected node is behind the latest stable release. The **Connect** tab shows a **Firmware update available** card naming the installed and the stable version, and a notification says the same once per node and release. Its button reads **Update** when the app can update the node over the current connection, and opens the Firmware Update screen with the stable release selected. It reads **Open MT_SW_APP Flasher** when the app can't.
+Aplikacioni ju tregon gjithashtu kur nyja e lidhur është prapa versionit më të fundit stabil. Skeda **Lidh** shfaq një kartelë **Përditësimi i firmware-it është i disponueshëm** që emëron versionin e instaluar dhe atë stabil, dhe një njoftim thotë të njëjtën gjë një herë për çdo nyje dhe publikim. Butoni i saj thotë **Përditëso** kur aplikacioni mund ta përditësojë nyjen përmes lidhjes aktuale, dhe hap ekranin e Përditësimit të firmware-it me versionin stabil të zgjedhur. Thotë **Hap MT_SW_Flasher** kur aplikacioni nuk mund ta bëjë këtë.
 
-## Update Methods
+## Metodat e përditësimit
 
-The Firmware Update screen picks the method from how the node is connected. Its **Update** button carries the method's icon: Bluetooth, Wi-Fi or USB.
+Ekrani i Përditësimit të firmware-it zgjedh metodën sipas mënyrës se si është lidhur nyja. Butoni i tij **Përditëso** e mban ikonën e metodës: Bluetooth, Wi-Fi ose USB.
 
-| Connection | nRF52             | ESP32     | RP2040            |
-| ---------- | ----------------- | --------- | ----------------- |
-| Bluetooth  | BLE OTA           | BLE OTA   | —                 |
-| Network    | —                 | Wi-Fi OTA | —                 |
-| USB        | USB File Transfer | —         | USB File Transfer |
+| Lidhja | nRF52 | ESP32 | RP2040 |
+|---|---|---|---|
+| Bluetooth | BLE OTA | BLE OTA | — |
+| Rrjeti | — | Wi-Fi OTA | — |
+| USB | Transferimi i skedarëve USB | — | Transferimi i skedarëve USB |
 
-Where the table has no method, the screen says firmware updates are not supported over this connection. Connect another way, or use the [Web Flasher](https://flasher.meshtastic.org).
+Aty ku tabela nuk ka metodë, ekrani thotë se përditësimet e firmware-it nuk mbështeten në këtë lidhje. Lidhuni në një mënyrë tjetër, ose përdorni [Flasher-in në web](https://flasher.meshtastic.org).
 
-### OTA (Over-The-Air) via Bluetooth
+### OTA (Over-The-Air) përmes Bluetooth
 
-The most common update method for Android users:
+Metoda më e zakonshme e përditësimit për përdoruesit Android:
 
-> ⚠️ **Warning:** Interrupting a firmware update can leave the node unable to boot. Keep the phone nearby and both devices powered until the update completes.
+> ⚠️ **Kujdes:** Ndërprerja e një përditësimi të firmware-it mund ta lërë nyjen pa mundësi të niset. Mbajeni telefonin ose kompjuterin afër dhe të dyja pajisjet me energji deri sa të përfundojë përditësimi.
 
-1. Ensure your node is connected via Bluetooth.
-2. Navigate to the Firmware Update screen.
-3. Pick **Stable**, **Alpha**, **Nightly** or **Local File**, then select the desired firmware version.
-4. Check the **Before you update** list above the button: the radio is charged or plugged in, this device stays close to it, and the app stays open until it finishes. Over Wi-Fi the second line reads "This device and the radio stay on the same network", over USB "The cable stays plugged in".
-5. Tap **Update**. The update starts right away. With **Erase device during update** on, **Erase and update?** asks first. For **Local File** the button reads **Select Local File** and opens the file picker.
-6. Wait for the update to complete. The screen names the step it is on: **Getting your radio ready**, **Sending firmware**, then **Restarting your radio**. While the app is talking to the radio, **Details** shows what it is doing at that moment.
+1. Sigurohuni që nyja juaj të jetë e lidhur përmes Bluetooth.
+2. Shkoni te ekrani i Përditësimit të firmware-it.
+3. Zgjidhni **Stabil**, **Alfa**, **Natën** ose **Skedar lokal**, pastaj zgjidhni versionin e dëshiruar të firmware-it.
+4. Kontrolloni listën **Përpara se të përditësoni, sigurohuni që:** mbi butonin: pajisja është e karikuar ose e lidhur me rrymë, telefoni ose kompjuteri juaj mbetet afër saj, dhe aplikacioni mbetet i hapur deri sa të përfundojë. Përmes Wi-Fi-t rreshti i dytë thotë "telefoni ose kompjuteri juaj dhe pajisja mbeten në të njëjtin rrjet", përmes USB "kablli mbetet i lidhur".
+5. Prekni **Përditëso**. Përditësimi fillon menjëherë. Me **Fshi pajisjen gjatë përditësimit** të ndezur, **Fshi dhe përditëso?** pyet më parë. Për **Skedar lokal** butoni thotë **Zgjidh skedarin lokal** dhe hap zgjedhësin e skedarëve.
+6. Prisni që përditësimi të përfundojë. Ekrani emëron hapin ku ndodhet: **Përgatitja e pajisjes suaj**, pastaj **Dërgimi i firmware-it**, pastaj **Rinisja e pajisjes suaj**. Ndërsa aplikacioni po flet me pajisjen, **Detajet** tregon çfarë po bën në atë moment.
 
-![The checklist above the Update button](../../assets/screenshots/firmware_checklist.png)
+![Lista kontrolluese mbi butonin Përditëso](../../assets/screenshots/firmware_checklist.png)
 
-![Sending firmware, with the transfer's progress](../../assets/screenshots/firmware_sending.png)
+![Dërgimi i firmware-it, me progresin e transferimit](../../assets/screenshots/firmware_sending.png)
 
-While the update downloads, processes, uploads or verifies, the screen stays on. During an update, including the bootloader review, the system back button or gesture and the arrow in the top bar ask **Stop update?** with **Stop** and **Keep going**. A node that is mid-update stays in update mode until you finish or recover it. You can also tap **Play Chirpy Hop** to play a short runner game: tap to jump, swipe down to crouch. The update's progress stays visible above the game, and back returns to the update screen. When the update finishes or fails, the game stops and offers **Back to update**. Your best score is kept on this device.
+Ndërsa përditësimi shkarkohet, përpunohet, ngarkohet ose verifikohet, ekrani mbetet i ndezur. Gjatë një përditësimi, përfshirë shqyrtimin e bootloader-it, butoni i kthimit të sistemit ose gjesti dhe shigjeta në shiritin e sipërm pyesin **Ndalo përditësimin?** me **Ndalo** dhe **Vazhdo**. Një nyje që është në mes të përditësimit mbetet në modalitetin e përditësimit deri sa ta përfundoni ose rikuperoni. Mund të prekni edhe **Luaj Chirpy Hop** për të luajtur një lojë të shkurtër vrapimi: prekni për të kërcyer, lëvizni me gisht poshtë për t'u përkulur. Progresi i përditësimit mbetet i dukshëm mbi lojë, dhe kthimi të çon te ekrani i përditësimit. Kur përditësimi përfundon ose dështon, loja ndalet dhe ofron **Kthehu te përditësimi**. Rezultati juaj më i mirë ruhet në këtë pajisje.
 
-![Firmware checking for updates](../../assets/screenshots/firmware_checking.png)
+![Firmware-i duke kërkuar për përditësime](../../assets/screenshots/firmware_checking.png)
 
-Some boards ship with a bootloader that cannot take a Bluetooth update. For these, the screen shows a warning card before you start, with a hint for the board where one exists. **Don't show again for this device** hides it for that node. When a stock nRF bootloader limits how fast the upload can run, the screen says so during the upload, and again on the success screen, with a link to the MT_SW nRF52 Bootloader, which makes Bluetooth updates much faster.
+Disa pllaka dalin nga fabrika me një bootloader që nuk mund të marrë një përditësim Bluetooth. Për to, ekrani shfaq një kartelë paralajmërimi përpara se të nisni, me një ndihmës për pllakën aty ku ekziston. **Mos e shfaq përsëri për këtë pajisje** e fsheh për atë nyje. Kur një bootloader i nRF që del nga fabrika kufizon shpejtësinë me të cilën mund të ngarkohet, ekrani e thotë këtë gjatë ngarkimit, dhe përsëri te ekrani i suksesit, me një lidhje te Bootloader-i nRF52 i Meshtastic, që e bën përditësimin Bluetooth shumë më të shpejtë.
 
-#### Erase device during update
+#### Fshi pajisjen gjatë përditësimit
 
-Where the app offers it, an **Erase device during update** switch appears above the update button. It is a per-update opt-in and is never remembered.
+Aty ku aplikacioni e ofron, një ndërrues **Fshi pajisjen gjatë përditësimit** shfaqet mbi butonin e përditësimit. Është një zgjedhje për çdo përditësim veç e veç dhe nuk mbahet mend kurrë.
 
-| Method          | What erasing does                                                                                                                      |
-| --------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| BLE / Wi-Fi OTA | Factory-resets the device once the update is verified. All settings and Bluetooth pairing are removed. |
-| USB             | Wipes the device's flash completely, then installs the selected firmware from scratch.                                 |
+| Metoda | Çfarë bën fshirja |
+|---|---|
+| BLE / Wi-Fi OTA | Rivendos pajisjen në gjendjen e fabrikës pasi përditësimi të verifikohet. Të gjitha cilësimet dhe çiftimi Bluetooth hiqen. |
+| USB | Fshin plotësisht memorien flash të pajisjes, pastaj instalon firmware-in e zgjedhur nga e para. |
 
-It is not offered for a local firmware file, during a recovery update, or over USB in the desktop app — the USB erase runs the Android-only maintenance sequence below. Over USB it is offered for nRF52 and RP2040 nodes only, and when the app can't erase one safely, the switch is shown disabled with the reason. Afterwards the device needs setting up — and pairing — again.
+Nuk ofrohet për një skedar lokal firmware-i ose gjatë një përditësimi rikuperimi; fshirja USB ekzekuton sekuencën e mirëmbajtjes më poshtë (Android dhe kompjuter). Përmes USB ofrohet vetëm për nyjet nRF52 dhe RP2040, dhe kur aplikacioni nuk mund ta fshijë një nyje në mënyrë të sigurt, ndërruesi shfaqet i çaktivizuar me arsyen. Më pas pajisja duhet konfiguruar sërish, dhe të çiftohet sërish.
 
-### OTA via Wi-Fi (network-connected ESP32)
+### Harduer i panjohur: zgjedhja e llojit
 
-When an ESP32 node is connected over the network rather than Bluetooth, the app offers **Wi-Fi OTA**, which pushes the same update over TCP:
+Kur aplikacioni nuk mund të dallojë çfarë është harduerë (një pllakë e bërë në shtëpi / PRIVATE_HW, ose një port ose pajisje e zgjedhur pa lidhje), ekrani i përditësimit shfaq butonat **ESP32**, **nRF52** dhe **RP2040**. Zgjedhja cakton cilin instalues përdoret; pastaj zgjidhni skedarin tuaj. Një lloj që nuk mund të ngarkohet mbi lidhjen aktuale del i zbehtë. Të gjitha versionet (me kabllo aty ku sistemi e mbështet). Pa lidhje, butonat shfaqen vetëm pasi zgjidhet **Jo në listë (DIY ose tjetër)** në fund të listës së modeleve. Pyetja dhe ai zgjedhje shfaqen vetëm me skedarin lokal, sepse për një pllakë të tillë nuk ka asgjë për të shkarkuar.
 
-1. Connect to the node over the network (see [Connections](connections)).
-2. Open the Firmware Update screen and pick a version.
-3. Tap **Update**. Keep the node and phone on the same network for the whole transfer.
+### ESP32 përmes Bluetooth pa lidhje me aplikacionin
 
-Wi-Fi OTA installs the ESP32 app image, a `.bin` file, rather than the `.uf2` a USB update uses. The app selects the right file from the release for you.
+Një ESP32 që funksionon e që nuk është e lidhur me aplikacionin mund të zgjidhet në listën e pajisjeve Bluetooth (skeda "Pajisje tjetër"), t'i jepet modeli i saj, dhe të ngarkohet me një skedar. Aplikacioni atëherë i dërgon pajisjes komandën e modalitetit OTA drejtpërdrejt dhe e shkruan skedarin përmes Bluetooth.
 
-### In-App USB Update
+Punon vetëm nëse pajisja ka tashmë një particion OTA (kjo varet nga mënyra si është instaluar; aplikacioni nuk mund ta ndryshojë). Pa të, pajisja e refuzon dhe asgjë nuk ndryshohet. Gjithashtu nuk punon te një pajisje me modalitetin e menaxhuar të ndezur. Nëse nuk ka particion OTA, lidheni pajisjen me kabllo dhe bëni një instalim të plotë në aplikacion (fabrike / skedar i plotë, edhe skedarin tuaj të plotë nga shpërndarja jonë). Një instalim i plotë fshin cilësimet, kanalet dhe çelësat, prandaj ruani më parë një kopje rezervë të të dhënave tuaja. Pas tij particioni OTA është aty.
 
-When your nRF52 or RP2040 node is connected over **USB/serial** (rather than Bluetooth), the Firmware Update screen offers **USB File Transfer**. The app restarts the device into update mode, then shows **Update over USB** as numbered steps: the first, putting the radio in update mode, is already done, and **Choose drive** asks for the device's drive, then the app writes the `.uf2` file onto it. On desktop that step reads **Save firmware** and saves the file through a file picker. This option appears only on a USB/serial connection. It is not available over Bluetooth, and ESP32 nodes have no USB update path in the app.
+### OTA përmes Wi-Fi (ESP32 i lidhur me rrjetin)
 
-![Update over USB as numbered steps, as desktop shows them](../../assets/screenshots/firmware_usb_steps.png)
+Kur një nyje ESP32 është e lidhur me rrjetin dhe jo me Bluetooth, aplikacioni ofron **Wi-Fi OTA**, që dërgon të njëjtin përditësim përmes TCP:
 
-The web app runs the same update over Web Serial: it reboots the node into DFU mode and saves the `.uf2` through the browser's save dialog; pick the node's DFU drive there. Where the browser has no save dialog the file arrives as a download instead, and the update finishes only once you copy it to that drive. It is the only update the web app offers; Bluetooth updates and ESP32 nodes need the Android or desktop app, or the [Web Flasher](https://flasher.meshtastic.org). The release list downloads only on sites the firmware host allows, so a self-hosted copy of the web app updates from a local file.
+1. Lidhuni me nyjen përmes rrjetit (shihni [Lidhjet](connections)).
+2. Hapni ekranin e Përditësimit të firmware-it dhe zgjidhni një version.
+3. Prekni **Përditëso**. Mbani nyjen dhe telefonin ose kompjuterin tuaj në të njëjtin rrjet gjatë gjithë transferimit.
 
-A vendor nRF bootloader supplied as a `.zip` (e.g. RAK WisBlock RAK4631) can't be copied to the drive. Use the app's bootloader upgrade, or flash the `.zip` with a serial DFU tool such as `adafruit-nrfutil`. A bootloader supplied as an `update-....uf2` **can** be installed by copying it to the drive; that is how the app's own bootloader upgrade works. The app surfaces a hint when the serial-only route applies.
+Wi-Fi OTA instalon imazhin e aplikacionit ESP32, një skedar `.bin`, në vend të `.uf2` që përdor një përditësim USB. Aplikacioni zgjedh skedarin e duhur nga publikimi për ju.
 
-### Factory Erase and Bootloader Upgrade
+#### Herën e parë në një ESP32 me firmware të MT_SW: skedari i plotë (`-full.bin`)
 
-On a **USB/serial** connection, nRF52 and RP2040 devices can be wiped as part of an update — that is the **Erase device during update** opt-in described earlier on this page. nRF52 devices additionally offer **Upgrade bootloader** where an upgraded bootloader is published for the board; RP2040 devices run no Adafruit bootloader, so they never see it. The upgrade installs the [MT_SW nRF52 Bootloader](https://github.com/meshtastic/nRF52_Bootloader) release named on the card.
+Përditësimi në ajër (OTA) nga ky aplikacion punon në një ESP32 vetëm pasi të keni ngarkuar një herë një skedar të veçantë të plotë (`-full.bin`).
 
-Both are Android-only. They depend on Android's update-drive checks, so the desktop app does not show them — use the [Web Flasher](https://flasher.meshtastic.org) there instead.
+- Ngarkojeni atë skedar nga një faqe web: flasher-i origjinal në web ose një tjetër. Ngarkimi i tij nga ky aplikacion nuk do të punojë.
+- **Kujdes:** skedari fshin të gjitha cilësimet e pajisjes. Së pari bëni një kopje rezervë të cilësimeve, pastaj ngarkoni skedarin, pastaj rikthejeni cilësimet.
+- Pas kësaj, çdo përditësim i radhës përmes Wi-Fi punon nga ky aplikacion.
+- Nëse e keni ngarkuar tashmë firmware-in origjinal me flasher-in në web dhe keni përdorur opsionin e fshirjes, kjo është e mbuluar dhe mund të përditësoni menjëherë.
+- Nëse ju duhet një `-full.bin` për pajisjen tuaj, kërkoni ekipin e MT_SW dhe thoni cilin harduer keni.
 
-Select a firmware version before either one: the app hides both until a release is chosen, because the firmware is reinstalled after the device is wiped or the new bootloader is written.
+Të njëjtat informacione shfaqen te ekrani i Përditësimit të firmware-it kur zgjidhni **Skedar lokal** për një ESP32.
 
-Both a USB erase and a bootloader upgrade write two files in turn, so you are asked to choose the device's update drive twice: once for the erase or bootloader image, then again for the firmware. Each pass shows its numbered steps. An erase starts as soon as you tap **Choose drive** and pick the drive; a bootloader upgrade first shows the installed and latest versions, and nothing is written until you tap **Install bootloader**. **Skip** reinstalls the firmware without it.
+### ESP32 përmes USB (Android dhe kompjuter)
 
-The app reads `INFO_UF2.TXT` from the drive you select to confirm it really is the device's update drive and to identify the board before writing anything.
+**Zgjedhja dhe mjetet:** "Përditësim softueri" ose "Instalim i plotë"; cilësimet e avancuara janë pas ingranazhit.
 
-For a bootloader upgrade, the app also reads the installed bootloader version from `INFO_UF2.TXT` and shows it next to the latest release before writing anything. When the running firmware doesn't report its bootloader, the installed version appears only once the device has restarted into update mode. If the two match, the bootloader is left as it is: tap **Next** to reinstall the firmware. Otherwise choose **Install bootloader** to write it, or **Skip** to reinstall the firmware without changing it.
+**Mjetet ESP32 (Android dhe kompjuter).** Kopjim rezervë automatik i cilësimeve para ngarkimit (mund të fikej), kontroll që skedari përshtatet në particion, kopjim i plotë i memories në një skedar, informacion për çipin dhe një monitor serik. Nuk është provuar në një pajisje. Kopjet e rezervës përmbajnë çelësat e pajisjes, mos i ndani.
 
-![The installed and latest bootloader before anything is written](../../assets/screenshots/firmware_bootloader_review.png)
+**Opsione të tjera USB për ESP32.** Pas ingranazhit të ESP32: ngarkim i ngjeshur (i ndezur si parazgjedhje), shpejtësi deri në 921600, adresa gati për skedarë shtesë dhe fshirje memorie me konfirmim. Madhësia e flash-it lexohet nga çipi. Nuk është provuar në një pajisje.
 
-On nRF52 the app must already know which Bluetooth stack your device uses before it starts, because it can't read the bootloader until the device has rebooted. If it can't confirm the stack, it refuses to erase and points you at the [Web Flasher](https://flasher.meshtastic.org) instead. In the Web Flasher, choosing the wrong Bluetooth stack can leave the node recoverable only with a hardware programmer.
+**Instalim i pastër nga një publikim përmes USB.** Me instalimin e plotë të ndezur, aplikacioni shkarkon vetë .factory.bin të pajisjes. Nuk është provuar në një pajisje.
 
-Once the drive is readable, how an nRF52 device is erased depends on its bootloader:
+Lidheni pajisjen me kabllo dhe lidhuni me të përmes USB. Një skedar i thjeshtë aplikacioni shkruan vetëm aplikacionin. Skedarët e fabrikës dhe të plotë kërkojnë "Instalim i plotë". Modaliteti i avancuar lejon një adresë, më shumë skedarë, fshirjen e flash-it (vetëm instalim i plotë) dhe shkrim më të shpejtë. iPhone/iPad nuk e lejojnë këtë.
 
-- **Newer bootloaders erase themselves.** A bootloader that advertises factory-erase support in `INFO_UF2.TXT` (OTAFIX 2.4 and later) takes a single, board-agnostic erase file. The bootloader wipes your settings, channels, keys and the stored node list itself, leaves the installed firmware in place, and comes back as an update drive a second or two later for the firmware file. There is no Bluetooth-stack choice to get wrong on this path.
-- **Older bootloaders need a Bluetooth-stack-specific erase.** On these the app writes a small erase program matched to your device's Bluetooth stack, then starts it over the serial port. If the drive reports a different stack than expected, the app refuses rather than guessing.
+### Përditësimi USB brenda aplikacionit
 
-The app picks the path from what the drive reports; you don't choose it.
+Kur nyja juaj nRF52 ose RP2040 është e lidhur përmes **USB/serik** (jo përmes Bluetooth), ekrani i Përditësimit të firmware-it ofron **Transferimi i skedarëve USB**. Aplikacioni e rinis pajisjen në modalitetin e përditësimit, pastaj shfaq **Përditëso përmes USB** si hapa të numëruar: i pari, vendosja e pajisjes në modalitetin e përditësimit, është tashmë i kryer, dhe **Zgjidh diskun** kërkon diskun e pajisjes, pastaj aplikacioni shkruan skedarin `.uf2` mbi të. Në kompjuter ai hap **Ruaj firmware-in** dhe e ruan skedarin përmes një zgjedhësi skedarësh. Kjo mundësi shfaqet vetëm në një lidhje USB/serike. Nuk është e disponueshme përmes Bluetooth, dhe nyjet ESP32 nuk kanë rrugë përditësimi USB në aplikacion.
 
-### Bootloader version and upgrade over Bluetooth
+![Përditësimi përmes USB si hapa të numëruar, ashtu si i shfaq kompjuteri](../../assets/screenshots/firmware_usb_steps.png)
 
-An nRF52 node on firmware that reports its bootloader version shows it while it runs. The device card on the firmware screen then shows a **Bootloader** row with the latest release beside it, on any connection. Every bootloader before 2.6.0 reports the same value, so those read **Bootloader: older than 2.6.0**. A node that reports no version shows no row. A node that reports the latest release isn't offered an upgrade.
+Aplikacioni web e kryen të njëjtin përditësim përmes Web Serial: e rinis nyjen në modalitetin DFU dhe e ruan `.uf2` përmes dialogut të ruajtjes të shfletuesit; zgjidhni aty diskun DFU të nyjes. Aty ku shfletuesi nuk ka dialog ruajtjeje, skedari vjen si shkarkim, dhe përditësimi përfundon vetëm kur ta kopjoni në atë disk. Është i vetmi përditësim që ofron aplikacioni web; përditësimet Bluetooth dhe nyjet ESP32 kërkojnë aplikacionin për Android ose kompjuter, ose [Flasher-in në web](https://flasher.meshtastic.org). Lista e publikimeve shkarkohet vetëm në faqet që serveri i firmware-it i lejon, prandaj një kopje e vetë-strehuar e aplikacionit web përditësohet nga një skedar lokal.
 
-The screen offers **Upgrade bootloader** over Bluetooth when all of these hold:
+Një bootloader nRF i prodhuesit i dhënë si `.zip` (p.sh. RAK WisBlock RAK4631) nuk mund të kopjohet në disk. Përdorni përmirësimin e bootloader-it të aplikacionit, ose ngarkoni `.zip`-in me një mjet serik DFU si `adafruit-nrfutil`. Një bootloader i dhënë si `update-....uf2` **mund** të instalohet duke e kopjuar në disk; kështu punon vetë përmirësimi i bootloader-it të aplikacionit. Aplikacioni shfaq një këshillë kur zbatohet rruga vetëm serike.
 
-- the node is connected over Bluetooth
-- it reports a bootloader older than the latest release
-- a firmware version is selected
+### Fshirja e fabrikës dhe përmirësimi i bootloader-it
 
-Unplug the USB cable before starting. With a cable attached, the new bootloader comes up as an update drive, not over Bluetooth, and the app cannot send the firmware.
+Në një lidhje **USB/serike**, pajisjet nRF52 dhe RP2040 mund të pastrohen si pjesë e një përditësimi — ky është zgjedhja **Fshi pajisjen gjatë përditësimit** e përshkruar më parë në këtë faqe. Pajisjet nRF52 ofrojnë edhe **Përmirëso bootloader-in** aty ku për pllakën është publikuar një bootloader i përmirësuar; pajisjet RP2040 nuk përdorin bootloader Adafruit, prandaj kurrë nuk e shohin. Përmirësimi instalon publikimin [Bootloader-i nRF52 i Meshtastic](https://github.com/meshtastic/nRF52_Bootloader) të emëruar në kartelë.
 
-The app sends the new bootloader over Bluetooth, then reinstalls the selected firmware, because writing the bootloader erases it. The whole upgrade takes about 10 minutes. Afterward the **Bootloader** row shows the latest release.
+Të dyja punojnë në Android dhe në kompjuter (në kompjuter zgjidhni dosjen e diskut të pajisjes). Nuk i kanë iPhone/iPad — përdorni [Flasher-in në web](https://flasher.meshtastic.org) në kompjuter.
 
-Before writing, the app verifies the download and reads the board name from the bootloader. If the package fails verification, nothing is written. Over Bluetooth the upgrade works only on a bootloader that uses Legacy DFU. On any other the update stops with nothing written and the app tries to return the node to its firmware. If it stays in update mode, see [Update Stuck](#update-stuck). If the bootloader names a different board or none, nothing is written and the node restarts into its firmware.
+Zgjidhni një version firmware-i para secilës prej tyre: aplikacioni i fsheh të dyja derisa të zgjidhet një publikim, sepse firmware-i ri-instalohet pasi pajisja pastrohet ose kur shkruhet bootloader-i i ri.
 
-A node that doesn't come back over Bluetooth after the bootloader is written can be finished either way: install the firmware from its update drive over USB, or unplug it, reset it, and use **Resume firmware update** on the **Connect** tab.
+Si fshirja USB, ashtu edhe përmirësimi i bootloader-it shkruajnë dy skedarë njëri pas tjetrit, prandaj ju kërkohet të zgjidhni diskun e përditësimit të pajisjes dy herë: një herë për imazhin e fshirjes ose të bootloader-it, pastaj sërish për firmware-in. Çdo kalim shfaq hapat e tij të numëruar. Një fshirje fillon sapo prekni **Zgjidh diskun** dhe zgjidhni diskun; një përmirësim bootloader-i fillimisht shfaq versionet e instaluara dhe më të fundit, dhe asgjë nuk shkruhet derisa të prekni **Instalo bootloader-in**. **Kalo** ri-instalon firmware-in pa të.
 
-### What the nRF52 bootloader does
+Aplikacioni lexon `INFO_UF2.TXT` nga disku që zgjidhni për të konfirmuar që është me të vërtetë disku i përditësimit të pajisjes dhe për të identifikuar pllakën para se të shkruajë diçka.
 
-Version 2.6.0 and later of the MT_SW nRF52 Bootloader does the following while the update drive is up.
+Për një përmirësim bootloader-i, aplikacioni lexon edhe versionin e instaluar të bootloader-it nga `INFO_UF2.TXT` dhe e shfaq pranë publikimit më të fundit para se të shkruajë diçka. Kur firmware-i që punon nuk e raporton bootloader-in e vet, versioni i instaluar shfaqet vetëm pasi pajisja është rinisur në modalitetin e përditësimit. Nëse të dy përputhen, bootloader-i lihet ashtu siç është: prekni **Tjetër** për të ri-instaluar firmware-in. Përndryshe zgjidhni **Instalo bootloader-in** për ta shkruajtur, ose **Kalo** për ta ri-instaluar firmware-in pa e ndryshuar.
 
-- **Backup.** `CURRENT.UF2` on the drive is a copy of the installed firmware. Copy it off to back up, or back onto the drive to reinstall.
-- **Screen.** On a node with a screen, the title reads BOOTLOADER, ERASE, WRONG FILE or NO FIRMWARE, and a progress bar shows the copy.
-- **Fault report.** After a fault the bootloader records it once, and the app shows **Bootloader reported a fault:** with the `id`, `pc` and `info` values the first time it reads the drive during a USB update.
-- **Wrong file.** A firmware file the board cannot take is refused as WRONG FILE.
-- **Interrupted copy.** If the cable is pulled mid-copy, the node has no firmware. Plug it in again and copy the firmware once more.
-- **Idle.** After 6 minutes with no update activity, a node with firmware boots it. A node with no firmware keeps waiting.
-- **Single-button boards.** The T1000-E and the MeshTracker X1 have no reset button. Hold the button for about 3 seconds while the node powers on to enter update mode. Eject the drive from the computer to leave without copying a file. The app's USB update needs no button.
+![Bootloader-i i instaluar dhe më i fundit para se të shkruhet diçka](../../assets/screenshots/firmware_bootloader_review.png)
 
-### Other Flashing Options
+Në nRF52 aplikacioni duhet të dijë që në fillim cilin stack Bluetooth përdor pajisja juaj, sepse nuk mund ta lexojë bootloader-in derisa pajisja të jetë rindezur. Nëse nuk mund ta konfirmojë stack-un, refuzon të fshijë dhe ju drejton te [Flasher-i në web](https://flasher.meshtastic.org). Te Flasher-i në web, zgjedhja e stack-ut të gabuar Bluetooth mund ta lërë nyjen të rikuperueshme vetëm me një programues harduerik.
 
-For recovery or when neither OTA nor in-app USB is available:
+Kur disku është i lexueshëm, mënyra si fshihet një pajisje nRF52 varet nga bootloader-i i saj:
 
-- Use the [Meshtastic Web Flasher](https://flasher.meshtastic.org)
-- Or the [Meshtastic CLI tool](https://meshtastic.org/docs/getting-started/flashing-firmware) on desktop
+- **Bootloader-at më të rinj fshihen vetë.** Një bootloader që shpall mbështetje për fshirjen e fabrikës në `INFO_UF2.TXT` (OTAFIX 2.4 e më të reja) merr një skedar të vetëm fshirjeje, i pavarur nga pllaka. Bootloader-i pastron cilësimet, kanalet, çelësat dhe listën e ruajtur të nyjeve vetë, lë firmware-in e instaluar në vend, dhe kthehet si disk përditësimi një ose dy sekonda më vonë për skedarin e firmware-it. Në këtë rrugë nuk ka zgjedhje të stack-ut Bluetooth që mund të gabohet.
+- **Bootloader-at më të vjetër kërkojnë fshirje specifike për stack-un Bluetooth.** Në këto, aplikacioni shkruan një program të vogël fshirjeje që përshtatet me stack-un Bluetooth të pajisjes suaj, pastaj e nis përmes portës serike. Nëse disku raporton një stack tjetër nga ai që pritej, aplikacioni refuzon në vend që të supozojë.
 
-## Version Channels
+Aplikacioni zgjedh rrugën nga ajo që raporton disku; ju nuk e zgjidhni.
 
-| Kanal      | Përshkrimi                                                                                                                                                                                        |
-| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Stable     | Recommended for most users; tested releases                                                                                                                                                       |
-| Alpha      | Preview releases; may contain bugs                                                                                                                                                                |
-| Local File | Flash a firmware file you select yourself, instead of a downloaded release. The button reads **Select Local File**, and the app asks you to confirm the file name before flashing |
+Si përmes Bluetooth, **Përmirëso bootloader-in** pyet cilin bootloader të instalohet (shihni më poshtë) dhe çfarë të vendoset pas: **skedarin tuaj .uf2** ose publikimin zyrtar, që shkruhet vetëm kur ta zgjidhni, pasi shfaqet një paralajmërim.
 
-## Pre-Update Checklist
+### Versioni i bootloader-it dhe përmirësimi përmes Bluetooth
 
-Before updating:
+Një nyje nRF52 me firmware që raporton versionin e bootloader-it e shfaq atë ndërsa punon. Kartela e pajisjes te ekrani i firmware-it shfaq atëherë një rresht **Bootloader** me publikimin më të fundit pranë, në çdo lidhje. Çdo bootloader para 2.6.0 raporton të njëjtën vlerë, prandaj këta shfaqen si **Bootloader: më i vjetër se 2.6.0**. Një nyje që nuk raporton version nuk shfaq rresht.
 
-- [ ] Battery above 50%, recommended. The app itself refuses to start an update only when the node reports 10% or less
-- [ ] A stable connection over the method you're updating with: Bluetooth, Wi-Fi, or USB
-- [ ] Note your current settings (they may reset on major version changes)
-- [ ] Check the release notes for breaking changes
-- [ ] Update the MT_SW app itself, before or alongside firmware updates, to ensure compatibility
+Ekrani ofron **Përmirëso bootloader-in** përmes Bluetooth kur plotësohen të gjitha këto:
 
-## Post-Update
+- nyja është e lidhur përmes Bluetooth
 
-After the firmware is written, the app verifies the update and waits for the device to come back online:
+Pasi prekni butonin, zgjidhni **cilin bootloader** të instaloni:
 
-![Restarting your radio while the app waits for it to reconnect](../../assets/screenshots/firmware_verifying.png)
+- **Versioni më i fundit** (parazgjedhur). Nëse pajisja e ka tashmë, asgjë nuk shkruhet.
+- **Version tjetër**, përfshirë ata më të vjetër, nga lista e publikimeve e lexuar nga interneti; shkarkimi kontrollohet me shumën e tij kontrolluese.
+- **Skedari im i bootloader-it**: `.zip` përmes Bluetooth, `.uf2` përmes USB.
 
-Once the update succeeds:
+Paketa e fundit e shkarkuar e bootloader-it mbetet në aplikacion: e njëjta mund të instalohet sërish pa internet, dhe lista e versioneve nga shkarkimi i fundit mbetet e disponueshme. Firmware-i origjinal shkarkohet akoma nga interneti.
 
-- The node reboots automatically
-- The Bluetooth connection re-establishes
-- Verify your settings are intact
-- Confirm the new version on the radio card at the top of the Firmware Update screen — it's also shown on the node's detail page and the Connections screen
+Në ekranin e përditësimit, **Bootloader-at e ruajtur** mban paketa për deri në 5 modele (një version për model) për vende pa internet. Një paketë e ruajtur përdoret automatikisht. Kur del një version më i ri, **Përditëso** e shkarkon për modelet e ruajtura, **Zëvendëso** ndërron një model me një tjetër dhe **Fshi** liron vend. Sillni firmware-in tuaj.
 
-![Firmware update success](../../assets/screenshots/firmware_success.png)
+Kur ruani, zgjidhni **modelin dhe versionin**. Kur del një më i ri, ekrani i përditësimit pyet nëse ta shkarkojë për të gjitha modelet e ruajtura, për një, ose jo tani. **Bootloader me dorë** (një pllakë nRF52 e bërë në shtëpi ose pa model të njohur) ju lejon të zgjidhni një model dhe version, ta shkarkoni një herë ose ta ruani, dhe ta instaloni me firmware-in tuaj. Emri i modelit nuk kontrollohet atëherë: një zgjedhje e gabuar mund ta bëjë pajisjen të papërdorshme.
 
-## Troubleshooting
+**nRF me kabllo** (Android dhe kompjuter): me një pajisje nRF52, të lidhur ose të zgjedhur nga lista, ekrani i përditësimit ofron **Përditëso bootloader-in** dhe **Fshi** (vetëm fshirje, ose fshirje dhe instalim i firmware-it). Aplikacioni e rinis vetë pajisjen në modalitetin e përditësimit (e lidhur, ose e zgjedhur nga lista e porteve); nëse nuk shfaqet disk, shtypni RESET dy herë. Pastaj zgjidhni diskun. Përmes Bluetooth një bootloader mund të instalohet edhe te një pajisje e zgjedhur pa lidhje (**Përditëso bootloader-in**).
 
-### Update Stuck
+**Fshirja nRF52 përmes Bluetooth (të gjitha versionet).** Butoni **Fshi** punon edhe përmes Bluetooth, gjithashtu në iPhone/iPad dhe pa internet: aplikacioni dërgon programin e vet të vogël, që pastron cilësimet, kanalet, çelësat, listën e nyjeve dhe çiftimet në një nRF52840, pastaj instalon firmware-in ose e lë pajisjen në modalitetin e përditësimit. Bootloader-i nuk preket; memoria e jashtme nuk fshihet. Para çdo fshirjeje (edhe me kabllo) aplikacioni pyet edhe një herë dhe ju duhet të shënoni një kutizë. Nuk është provuar në një pajisje.
 
-If the update appears frozen:
+Përditësimi: një pajisje që rinisët gjatë shkrimit në disk nuk raportohet më si dështim; një këshillë për të hequr USB gjatë një përditësimi bootloader-i. Cilësia e ajrit: indekset VOC dhe NOx.
 
-- Give it a minute. After writing the image the app waits up to **60 seconds** for the node to come back and report its new version, so a pause at the verify step is expected.
-- If it is still stuck after that, power-cycle the node.
-- Attempt the update again.
+Deri në 5 publikime zyrtare të firmware-it mund të ruhen për terren nën ingranazhin e ekranit të përditësimit; me kabllo aplikacioni ofron të instalojë firmware-in pas bootloader-it.
 
-The message **Verification timed out. Device did not reconnect in time.** means the image was written but the node did not come back within that window. **Try again** waits for the node again without writing anything, and **Done** leaves the screen. If the node still doesn't return, power-cycle it, then reopen the Firmware Update screen and check the version on the radio card before re-running the update.
+Skedarët e fshirjes ruhen bashkë me bootloader-at nën ingranazh.
 
-### The update didn't finish
+Ekrani ka një buton të vetëm **Përditëso bootloader-in**; zgjedhja e modelit dhe versionit me dorë hapet nga dritarja e tij (menjëherë përmes Bluetooth). **Fshi** është gri kur nuk mund të përdoret.
 
-When an update stops, the screen reads **The update didn't finish** with what to do next. Where the only explanation is a technical error, it says the update stopped before it finished, and **Details** shows that error. **Try again** checks the node again; when a Bluetooth update left it waiting in update mode, the screen offers the recovery update instead.
+Përmes Bluetooth butoni **Përditëso bootloader-in** e rinis vetë pajisjen në modalitetin e përditësimit (të gjitha versionet).
 
-![Firmware update error](../../assets/screenshots/firmware_error.png)
+Bootloader-at e ruajtur hapen nga **ingranazhi** në shiritin e sipërm të ekranit të përditësimit, me çdo pajisje (edhe ESP32) ose pa asnjë.
 
-### Your radio didn't go into update mode
+**Kujdes:** një bootloader i gabuar, i dëmtuar ose më i vjetër mund ta bëjë pajisjen të papërdorshme përgjithmonë. Një version tjetër ose skedari juaj kërkon "E kuptoj rrezikun". Aplikacioni nuk mund të kontrollojë që skedari juaj i përshtatet pllakës.
 
-An nRF52 radio on a bootloader older than 2.6.0 often restarts straight back into its firmware when a Bluetooth update asks it to wait in update mode. The screen says so when all of these hold: the radio took the Bluetooth update's restart request, no scan then found it in update mode, its bootloader is older than 2.6.0 or unreported, and the app has a newer bootloader for that board. Update the bootloader over USB, then try the Bluetooth update again: on Android, connect the radio to the app with a cable and tap **Upgrade bootloader** on **Firmware Updates**; from a computer, follow [Update the nRF52 bootloader](https://meshtastic.org/docs/getting-started/flashing-firmware/nrf52/update-nrf52-bootloader/), the guide **Learn more** opens. If the bootloader is already current, forget the radio in the phone's Bluetooth settings, pair it again and retry: a stale pairing can also keep it from going into update mode.
+Aplikacioni pyet gjithashtu çfarë të instalohet pas bootloader-it: **skedarin tuaj OTA .zip** ose publikimin origjinal. Origjinali instalohet vetëm kur e zgjidhni, pas një paralajmërimi që firmware-i tjetër (p.sh. MT_SW_FIRMWARE) do të humbiste disa funksione. Kur pajisja punon me firmware më të ri se ai zyrtar, ofrohet vetëm skedari juaj.
 
-### Radio Won't Boot After Update
+Hiqeni kablloin USB para se të nisni. Me kabllon të lidhur, bootloader-i i ri del si disk përditësimi, jo përmes Bluetooth, dhe aplikacioni nuk mund ta dërgojë firmware-in.
 
-A Bluetooth update that stops partway can leave the node waiting in bootloader mode. While the app is disconnected, the **Connect** tab then shows a **Finish updating** card naming the node. Tap **Resume firmware update** and keep the node nearby so the app can re-flash it, or dismiss the card if the update can't be finished from the phone.
+Aplikacioni e dërgon bootloader-in e ri përmes Bluetooth, pastaj instalon skedarin tuaj ose publikimin origjinal, sepse shkrimi i bootloader-it e fshin atë. E gjithë përmirësimi zgjat rreth 10 minuta. Më pas rreshti **Bootloader** tregon publikimin më të fundit.
 
-If the app told you the Bluetooth update could not be finished, follow the instruction it gave: connect the node over USB and save the firmware onto its update drive. A serial DFU tool such as `adafruit-nrfutil` also works from a computer. A stock nRF bootloader cannot reliably complete an interrupted over-the-air update.
+Para shkrimit, aplikacioni verifikon shkarkimin dhe lexon emrin e pllakës nga bootloader-i. Nëse paketa dështon verifikimin, asgjë nuk shkruhet. Përmes Bluetooth përmirësimi punon vetëm në një bootloader që përdor DFU të Trashëgimisë. Në çdo tjetër përditësimi ndalet pa shkruar asgjë, dhe aplikacioni tenton ta kthejë nyjen te firmware-i i saj. Nëse qëndron në modalitetin e përditësimit, shihni [Përditësimi u ngec](#update-stuck). Nëse bootloader-i emëron një pllakë tjetër ose asnjë, asgjë nuk shkruhet dhe nyja rinisët në firmware-in e vet.
 
-On the MT_SW nRF52 Bootloader 2.6.0 and later, a dropped Bluetooth update can start over, and where the node waits depends on its power:
+Një nyje që nuk kthehet përmes Bluetooth pasi shkruhet bootloader-i mund të përfundohet në njërën nga dy mënyrat: instaloni firmware-in nga disku i saj i përditësimit përmes USB, ose hiqeni, rivendoseni, dhe përdorni **Vazhdo përditësimin e firmware-it** te skeda **Lidh**.
 
-- On battery, it waits for the Bluetooth update, so **Resume firmware update** can reach it.
-- Plugged into a computer, it shows NO FIRMWARE and comes up as its update drive, not over Bluetooth. Copy your board's firmware `.uf2` onto the drive, or use the [Web Flasher](https://flasher.meshtastic.org). Unplug it to resume over Bluetooth. The app's USB update cannot start here.
+### Çfarë bën bootloader-i nRF52
 
-Otherwise, if your node fails to boot:
+Versioni 2.6.0 dhe ai më i ri i Bootloader-it nRF52 të Meshtastic bën sa vijon ndërsa disku i përditësimit është i ngritur.
 
-1. Try connecting via USB to a computer
-2. Use the web flasher in recovery/DFU mode
-3. Flash a known-good firmware version
-4. Check the MT_SW Discord for device-specific recovery steps
+- **Kopja rezervë.** `CURRENT.UF2` në disk është një kopje e firmware-it të instaluar. Kopjojeni jashtë për ta ruajtur, ose mbrapsht në disk për ta ri-instaluar.
+- **Ekrani.** Te një nyje me ekran, titulli shkruan BOOTLOADER, ERASE, WRONG FILE ose NO FIRMWARE, dhe një shirit progresi tregon kopjimin.
+- **Raporti i defektit.** Pas një defekti bootloader-i e regjistron një herë, dhe aplikacioni shfaq **Bootloader-i raportoi një defekt:** me vlerat `id`, `pc` dhe `info` herën e parë që lexon diskun gjatë një përditësimi USB.
+- **Skedar i gabuar.** Një skedar firmware-i që pllaka nuk mund ta marrë refuzohet si WRONG FILE.
+- **Kopjim i ndërprerë.** Nëse kablli hiqet gjatë kopjimit, nyja nuk ka firmware. Lidheni sërish dhe kopjoni firmware-in edhe një herë.
+- **Pritje.** Pas 6 minutash pa aktivitet përditësimi, një nyje me firmware e nis atë. Një nyje pa firmware vazhdon të presë.
+- **Pllaka me një buton.** T1000-E dhe MeshTracker X1 nuk kanë buton rivendosjeje. Mbajeni butonin rreth 3 sekonda ndërsa nyja ndizet për të hyrë në modalitetin e përditësimit. Nxirreni diskun nga kompjuteri për të dalë pa kopjuar një skedar. Përditësimi USB i aplikacionit nuk ka nevojë për buton.
 
-### Compatibility Warnings
+### Opsione të tjera ngarkimi
 
-On connecting, the app compares the node's firmware against two thresholds and reacts differently to each:
+Për rikuperim ose kur as OTA as USB brenda aplikacionit nuk janë të disponueshme:
+- Përdorni [Flasher-in web të Meshtastic](https://flasher.meshtastic.org)
+- Ose [mjetin CLI të Meshtastic](https://meshtastic.org/docs/getting-started/flashing-firmware) në kompjuter
 
-| Firmware version                                                                                                | What you see                                  | What happens                                                                                                                                                                                                                                                                                         |
-| --------------------------------------------------------------------------------------------------------------- | --------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Below **2.3.15**                                                                | **Firmware update required.** | The app disconnects from the node. It does not operate against firmware this old.                                                                                                                                                                                    |
-| **2.3.15** up to, but not including, **2.5.14** | **Firmware update required**                  | The node stays connected, but the dialog blocks the rest of the app until the firmware is updated. It names the installed, minimum, and latest stable versions. **Update firmware** opens the Firmware Update screen; **Disconnect** drops the node. |
-| **2.5.14** or newer                                                             | Nothing                                       | —                                                                                                                                                                                                                                                                                                    |
+## Kanalet e versioneve
 
-A version string the app cannot parse is ignored rather than treated as too old, so a transient read never disconnects a working node.
+| Kanali | Përshkrimi |
+|---------|-------------|
+| Stabil | I rekomanduar për shumicën e përdoruesve; publikime të testuara |
+| Alfa | Publikime paraprake; mund të përmbajnë gabime |
+| Skedar lokal | Ngarko një skedar firmware-i që zgjidhni vetë, në vend të një publikimi të shkarkuar. Butoni thotë **Zgjidh skedarin lokal**, dhe aplikacioni ju kërkon të konfirmoni emrin e skedarit para ngarkimit |
 
-## Related Topics
+## Lista para përditësimit
 
-- [Connections](connections) — reconnecting after a firmware update
-- [Flashing firmware guide](https://meshtastic.org/docs/getting-started/flashing-firmware) — full firmware flashing walkthrough on meshtastic.org
-- [Supported devices](https://meshtastic.org/docs/hardware/devices) — check firmware compatibility by device
-- [FAQ](https://meshtastic.org/docs/faq/) — common questions on meshtastic.org
+Para se të përditësoni:
+- [ ] Bateria mbi 50%, e rekomanduar. Aplikacioni vetë refuzon të nisë një përditësim vetëm kur nyja raporton 10% ose më pak
+- [ ] Një lidhje e qëndrueshme me metodën me të cilën po përditësoni: Bluetooth, Wi-Fi ose USB
+- [ ] Shënoni cilësimet tuaja aktuale (mund të rivendosen te ndryshimet e mëdha të versionit)
+- [ ] Kontrolloni shënimet e versionit për ndryshime që prishin përputhshmërinë
+- [ ] Përditësoni vetë aplikacionin MT_SW, para ose së bashku me përditësimet e firmware-it, për përputhshmëri
+
+## Pas përditësimit
+
+Pasi firmware-i shkruhet, aplikacioni verifikon përditësimin dhe pret që pajisja të kthehet në linjë:
+
+![Rinisja e pajisjes suaj ndërsa aplikacioni pret që të rilidhet](../../assets/screenshots/firmware_verifying.png)
+
+Kur përditësimi të ketë sukses:
+- Nyja rinisët automatikisht
+- Lidhja Bluetooth rivendoset
+- Kontrolloni që cilësimet tuaja të jenë të paprekura
+- Konfirmoni versionin e ri te kartela e pajisjes në krye të ekranit të Përditësimit të firmware-it — shfaqet edhe në faqen e detajeve të nyjes dhe në ekranin e Lidhjeve
+
+![Përditësimi i firmware-it u krye me sukses](../../assets/screenshots/firmware_success.png)
+
+## Zgjidhja e problemeve
+
+### Përditësimi u ngec
+
+Nëse përditësimi duket i ngrirë:
+- Jepini një minutë. Pasi shkruan imazhin, aplikacioni pret deri në **60 sekonda** që nyja të kthehet dhe të raportojë versionin e ri, prandaj një pauzë në hapin e verifikimit është e pritshme.
+- Nëse është ende i ngecur pas kësaj, fikeni dhe ndizeni nyjen.
+- Provoni përsëri përditësimin.
+
+Mesazhi **Verifikimi skadoi. Pajisja nuk u rilidh në kohë.** do të thotë se imazhi u shkrua, por nyja nuk u kthye brenda këtij intervali. **Provo përsëri** pret sërish nyjen pa shkruar asgjë, dhe **U krye** mbyll ekranin. Nëse nyja akoma nuk kthehet, fikeni dhe ndizeni, pastaj hapni sërish ekranin e Përditësimit të firmware-it dhe kontrolloni versionin te kartela e pajisjes përpara se të ri-ekzekutoni përditësimin.
+
+### Përditësimi nuk u përfundua
+
+Kur një përditësim ndalet, ekrani shkruan **Përditësimi nuk u përfundua** me atë që duhet të bëni më pas. Kur e vetmja shpjegim është një gabim teknik, thotë se përditësimi u ndal para se të përfundonte, dhe **Detajet** tregon atë gabim. **Provo përsëri** kontrollon sërish nyjen; kur një përditësim Bluetooth e ka lënë atë duke pritur në modalitetin e përditësimit, ekrani ofron përditësimin e rikuperimit.
+
+![Gabimi i përditësimit të firmware-it](../../assets/screenshots/firmware_error.png)
+
+### Pajisja juaj nuk hyri në modalitetin e përditësimit
+
+Një pajisje nRF52 me bootloader më të vjetër se 2.6.0 shpesh rinisët direkt te firmware-i i saj kur një përditësim Bluetooth i kërkon të presë në modalitetin e përditësimit. Ekrani e thotë këtë kur plotësohen të gjitha këto: pajisja e pranoi kërkesën e rinisjes nga përditësimi Bluetooth, asnjë skanim nuk e gjeti pastaj në modalitetin e përditësimit, bootloader-i i saj është më i vjetër se 2.6.0 ose nuk raportohet, dhe aplikacioni ka një bootloader më të ri për atë pllakë. Përmirësoni bootloader-in përmes USB, pastaj provoni sërish përditësimin Bluetooth: në Android, lidhni pajisjen me aplikacionin me kabllo dhe prekni **Përmirëso bootloader-in** te **Përditësimet e firmware-it**; nga një kompjuter, ndiqni [Përditësoni bootloader-in nRF52](https://meshtastic.org/docs/getting-started/flashing-firmware/nrf52/update-nrf52-bootloader/), udhëzuesi që hapet me **Mëso më shumë**. Nëse bootloader-i është tashmë i fundit, harroni pajisjen te cilësimet Bluetooth të telefonit, çiftoni sërish dhe provoni: një çiftim i vjetër mund ta mbajë gjithashtu pajisjen jashtë modalitetit të përditësimit.
+
+### Pajisja nuk nisët pas përditësimit
+
+Një përditësim Bluetooth që ndalet në mes mund ta lërë nyjen duke pritur në modalitetin e bootloader-it. Ndërsa aplikacioni është i shkëputur, skeda **Lidh** shfaq atëherë një kartelë **Përfundo përditësimin** me emrin e nyjes. Prekni **Vazhdo përditësimin e firmware-it** dhe mbajeni nyjen afër që aplikacioni ta ri-ngarkojë, ose mbylleni kartelën nëse përditësimi nuk mund të përfundohet nga telefoni.
+
+Nëse aplikacioni ju tha se përditësimi Bluetooth nuk mund të përfundohej, ndiqeni udhëzimin që dha: lidheni nyjen përmes USB dhe ruajeni firmware-in në diskun e saj të përditësimit. Një mjet serik DFU si `adafruit-nrfutil` funksionon edhe nga një kompjuter. Një bootloader nRF që del nga fabrika nuk mund ta përfundojë me siguri një përditësim në ajër të ndërprerë.
+
+Te Bootloader-i nRF52 i Meshtastic 2.6.0 dhe ai më i ri, një përditësim Bluetooth i ndërprerë mund të nisë nga e para, dhe vendi ku pret nyja varet nga energjia e saj:
+
+- Me bateri, pret përditësimin Bluetooth, kështu që **Vazhdo përditësimin e firmware-it** mund ta arrijë.
+- E lidhur me një kompjuter, shfaq NO FIRMWARE dhe del si disku i përditësimit, jo përmes Bluetooth. Kopjoni `.uf2` të firmware-it të pllakës suaj në disk, ose përdorni [Flasher-in në web](https://flasher.meshtastic.org). Hiqeni për të vazhduar përmes Bluetooth. Përditësimi USB i aplikacionit nuk mund të nisë këtu.
+
+Përndryshe, nëse nyja juaj nuk niset:
+1. Provoni lidhjen përmes USB me një kompjuter
+2. Përdorni flasher-in në web në modalitetin rikuperim/DFU
+3. Ngarkoni një version firmware-i që dihet se punon
+4. Kontrolloni kanalin Discord të projektit origjinal për hapa rikuperimi specifikë të pajisjes
+
+### Paralajmërimet e përputhshmërisë
+
+Kur lidhet, aplikacioni krahason firmware-in e nyjes me dy pragje dhe reagon ndryshe ndaj secilit:
+
+| Versioni i firmware-it | Çfarë shihni | Çfarë ndodh |
+|---|---|---|
+| Nën **2.3.15** | **Nevojitet përditësim i firmware-it.** | Aplikacioni shkëputet nga nyja. Nuk punon me firmware kaq të vjetër. |
+| Nga **2.3.15** deri, pa përfshirë, **2.5.14** | **Nevojitet përditësim i firmware-it** | Nyja mbetet e lidhur, por dialogu bllokon pjesën tjetër të aplikacionit deri sa të përditësohet firmware-i. Emëron versionet e instaluar, minimale dhe më të fundit stabile. **Përditëso firmware-in** hap ekranin e Përditësimit të firmware-it; **Shkëput** e shkëput nyjen. |
+| **2.5.14** ose më i ri | Asgjë | — |
+
+Një tekst versioni që aplikacioni nuk mund ta lexojë injorohet, në vend që të trajtohet si i vjetër, kështu që një lexim kalimtar nuk shkëput kurrë një nyje që punon.
+
+## Tema të lidhura
+
+- [Lidhjet](connections) — rilidhja pas një përditësimi të firmware-it
+- [Udhëzuesi për ngarkimin e firmware-it](https://meshtastic.org/docs/getting-started/flashing-firmware) — udhëzuesi i plotë i ngarkimit të firmware-it në meshtastic.org
+- [Pajisjet e mbështetura](https://meshtastic.org/docs/hardware/devices) — kontrolloni përputhshmërinë e firmware-it sipas pajisjes
+- [FAQ](https://meshtastic.org/docs/faq/) — pyetjet e shpeshta në meshtastic.org

@@ -1,6 +1,6 @@
 ---
 title: Home Screen Widget
-parent: User Guide
+parent: Udhëzuesi i përdoruesit
 nav_order: 20
 last_updated: 2026-11-20
 description: Add MT_SW home screen widgets to glance at your connected node's local stats, keep an eye on one node you pick, or read one node's sensors, without opening the app.

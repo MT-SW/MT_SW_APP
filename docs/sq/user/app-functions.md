@@ -1,6 +1,6 @@
 ---
-title: App Functions
-parent: User Guide
+title: Funksionet e aplikacionit
+parent: Udhëzuesi i përdoruesit
 nav_order: 19
 last_updated: 2026-10-21
 description: Expose mesh capabilities to the Android system and on-device AI assistants such as Gemini, so they can run mesh workflows without opening the app.
@@ -11,52 +11,52 @@ aliases:
   - assistant
 ---
 
-# App Functions
+# Funksionet e aplikacionit
 
-App Functions expose MT_SW capabilities to the Android system and to on-device AI assistants (such as Gemini) through the Android App Functions API. With them enabled, an assistant can discover and trigger mesh workflows for you — for example sending a message or checking your mesh status — without you opening the app. App Functions are available on **Google-flavor Android builds only**.
+Funksionet e aplikacionit i ekspozojnë aftësitë e MT_SW sistemit Android dhe asistentëve të AI-së në pajisje (si Gemini) përmes API-t të Funksioneve të aplikacionit të Android. Kur janë të aktivizuara, një asistent mund të zbulojë dhe nisë për ju punë mesh — për shembull dërgimin e një mesazhi ose kontrollimin e statusit të mesh-it tuaj — pa e hapur aplikacionin. Funksionet e aplikacionit janë të disponueshme **vetëm në versionet Android me stilin Google**.
 
-> ℹ️ **Note:** This is separate from the in-app **Chirpy** assistant. App Functions let the _system_ AI assistant act on your mesh; Chirpy is a conversational assistant inside the MT_SW app itself.
+> ℹ️ **Shënim:** Kjo është e ndarë nga asistenti **Chirpy** brenda aplikacionit. Funksionet e aplikacionit e lejojnë AI-në *e sistemit* të veprojë në mesh-in tuaj; Chirpy është një asistent bisedor brenda vetë aplikacionit MT_SW.
 
-## Enabling App Functions
+## Aktivizimi i funksioneve të aplikacionit
 
-Control App Functions from **Settings → System AI**. The screen has:
+Funksionet e aplikacionit i kontrolloni nga **Cilësimet → AI e sistemit**. Ekrani ka:
 
-- A **master toggle** labeled **"Allow AI access"**, with the subtitle _"Let system AI assistants (e.g. Gemini) discover and use mesh functions"_. When off, no functions are exposed to the system.
-- An **individual toggle for each function**, so you can expose only the capabilities you want.
+- Një **ndërrues kryesor** me etiketën **"Lejo qasjen e AI"**, me nëntitullin *"Lejo asistentët e AI-së të sistemit (p.sh. Gemini) të zbulojnë dhe përdorin funksionet e mesh-it"*. Kur është i fikur, asnjë funksion nuk ekspozohet te sistemi.
+- Një **ndërrues individual për çdo funksion**, që të ekspozoni vetëm aftësitë që doni.
 
-> ⚠️ **Important:** App Functions ship switched on. On a Google-flavor build the master toggle and every individual function, **Send message** included, start enabled — so an assistant can read your mesh data and send messages to your mesh until you turn **Allow AI access** off.
+> ⚠️ **E rëndësishme:** Funksionet e aplikacionit dalin të ndezura. Në versionin me stilin Google, ndërruesi kryesor dhe çdo funksion individual, përfshirë **Dërgo mesazh**, fillojnë të aktivizuar — kështu që një asistent mund të lexojë të dhënat tuaja të mesh-it dhe të dërgojë mesazhe në mesh-in tuaj deri sa ta fikni **Lejo qasjen e AI**.
 
-The functions are grouped into a **Write functions** section (functions that change something or send data to your mesh) and a **Read functions** section (functions that only return information).
+Funksionet janë grupuar në seksionin **Funksionet e shkrimit** (funksione që ndryshojnë diçka ose dërgojnë të dhëna në mesh-in tuaj) dhe seksionin **Funksionet e leximit** (funksione që kthejnë vetëm informacion).
 
-![App Functions screen with master and per-function toggles](../../assets/screenshots/app-functions_settings.png)
+![Ekrani i Funksioneve të aplikacionit me ndërruesin kryesor dhe ata për secilin funksion](../../assets/screenshots/app-functions_settings.png)
 
-The screenshot has **Send message** and **Get recent messages** switched off to illustrate per-function control; a fresh install shows every switch on.
+Pamja ka **Dërgo mesazh** dhe **Merr mesazhet e fundit** të fikura, për të ilustruar kontrollin për çdo funksion; një instalim i ri shfaq çdo ndërrues të ndezur.
 
-### Write Functions
+### Funksionet e shkrimit
 
-| Function         | What it does                                                                                                                                                                                                                                |
-| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Send message** | Sends a text message to a contact (direct message) or to a channel. It refuses text over 228 bytes, and sends at most five messages a minute, so keep assistant-composed messages short. |
+| Funksioni | Çfarë bën |
+|----------|--------------|
+| **Dërgo mesazh** | Dërgon një mesazh tekst te një kontakt (mesazh direkt) ose te një kanal. Refuzon tekstin mbi 228 bajt, dhe dërgon më së shumti pesë mesazhe në minutë, prandaj mbajini mesazhet e shkruara nga asistenti të shkurtra. |
 
-### Read Functions
+### Funksionet e leximit
 
-| Function                | What it returns                                                                    |
-| ----------------------- | ---------------------------------------------------------------------------------- |
-| **Get mesh status**     | Whether you're connected to a node, and how many nodes are online. |
-| **Get node list**       | The list of nodes on your mesh.                                    |
-| **Get channel info**    | Information about your channels.                                   |
-| **Get device status**   | Status of your connected node.                                     |
-| **Get node details**    | Detailed information about a specific node.                        |
-| **Get mesh metrics**    | Telemetry and metrics from your mesh.                              |
-| **Get recent messages** | Recent messages from your conversations.                           |
-| **Get unread summary**  | A summary of unread messages.                                      |
+| Funksioni | Çfarë kthen |
+|----------|-----------------|
+| **Merr statusin e mesh-it** | Nëse jeni lidhur me një nyje, dhe sa nyje janë në linjë. |
+| **Merr listën e nyjeve** | Lista e nyjeve në mesh-in tuaj. |
+| **Merr informacionin e kanaleve** | Informacion për kanalet tuaja. |
+| **Merr statusin e pajisjes** | Statusi i nyjes suaj të lidhur. |
+| **Merr detajet e nyjes** | Informacion i detajuar për një nyje të caktuar. |
+| **Merr matjet e mesh-it** | Telemetria dhe matjet nga mesh-i juaj. |
+| **Merr mesazhet e fundit** | Mesazhet e fundit nga bisedat tuaja. |
+| **Merr përmbledhjen e palexuarve** | Një përmbledhje e mesazheve të palexuara. |
 
-## Privacy
+## Privatësia
 
-> 🔒 **Privacy:** The **Send message** function lets an assistant send messages to your mesh on your behalf, and the read functions expose node, message, and metric data to it. Because all of them start enabled, the choice you make here is what to turn off rather than what to turn on. Each function has its own toggle, and **Allow AI access** turns all of them off at once.
+> 🔒 **Privatësia:** Funksioni **Dërgo mesazh** i lejon një asistenti të dërgojë mesazhe në mesh-in tuaj në emrin tuaj, dhe funksionet e leximit ia ekspozojnë të dhënat e nyjeve, mesazheve dhe matjeve. Meqenëse të gjitha fillojnë të aktivizuara, zgjedhja që bëni këtu është ajo që fikni, jo ajo që ndezni. Çdo funksion ka ndërruesin e vet, dhe **Lejo qasjen e AI** i fik të gjitha njëherësh.
 
-## Related Topics
+## Tema të lidhura
 
-- [Messages & Channels](messages-and-channels) — sending messages directly in the app
-- [Nodes](nodes) — the node list the read functions draw from
-- [Node Metrics](node-metrics) — the telemetry behind Get mesh metrics
+- [Mesazhet dhe kanalet](messages-and-channels) — dërgimi i mesazheve drejtpërdrejt në aplikacion
+- [Nyjet](nodes) — lista e nyjeve nga e cila lexojnë funksionet e leximit
+- [Matjet e nyjes](node-metrics) — telemetria pas "Merr matjet e mesh-it"

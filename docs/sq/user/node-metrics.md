@@ -1,9 +1,9 @@
 ---
-title: Node Metrics
-parent: User Guide
+title: Metrikat e nyjës
+parent: Udhëzuesi i përdoruesit
 nav_order: 5
-last_updated: 2026-12-03
-description: Telemetry dashboards for each mesh node — device health, environment sensors, air quality, signal quality, power, traceroute, and position history.
+last_updated: 2026-11-20
+description: Panele telemetrie për çdo nyjë mesh — shëndeti i pajisjes, sensorët e mjedisit, cilësia e ajrit, cilësia e sinjalit, energjia, traceroute dhe historiku i pozicionit.
 aliases:
   - metrics
   - telemetry
@@ -11,203 +11,203 @@ aliases:
   - signal
 ---
 
-# Node Metrics
+# Metrikat e nyjës
 
-The node detail screen provides comprehensive telemetry and metrics for each node on your mesh.
+Ekrani i detajeve të nyjës ofron telemetri dhe metrika të plota për çdo nyjë të rrjetit tuaj mesh.
 
-## Viewing Metrics
+## Shikimi i metrikave
 
-1. Navigate to **Nodes**.
-2. Tap the node you want to inspect.
-3. Scroll to the **Telemetry** section and find the category you want — **Signal Quality**, **Device Metrics**, **Environment Metrics**, **Air-Quality Metrics**, **Power Metrics**, **Position**, and the rest.
-4. Tap the refresh button on a row to ask the node for a fresh reading. The chart button beside it opens that category's history, and appears once the node has reported that kind of telemetry.
+1. Shkoni te **Nyjat**.
+2. Prekni nyjën që doni ta inspektoni.
+3. Lëvizni te seksioni **Telemetria** dhe gjeni kategorinë që dëshironi — **Cilësia e sinjalit**, **Metrikat e pajisjes**, **Metrikat e mjedisit**, **Metrikat e cilësisë së ajrit**, **Metrikat e energjisë**, **Pozicioni**, dhe të tjerat.
+4. Prekni butonin e rifreskimit në një rresht për t'i kërkuar nyjës një lexim të ri. Butoni i grafikut pranë tij hap historikun e asaj kategorie, dhe shfaqet pasi nyja të ketë raportuar atë lloj telemetrie.
 
-![Node detail — local device](../../assets/screenshots/nodes_detail_local.png)
+![Detajet e nyjës — pajisja lokale](../../assets/screenshots/nodes_detail_local.png)
 
-The **Position** row expands to show location data for nodes that share GPS:
+Rreshti **Pozicioni** zgjerohet për të shfaqur të dhënat e vendndodhjes për nyjat që ndajnë GPS:
 
-![Position inline content](../../assets/screenshots/nodes_position.png)
+![Përmbajtja e pozicionit në rresht](../../assets/screenshots/nodes_position.png)
 
-> ℹ️ **Note:** Metrics are only available when they have been reported by the remote node. Metrics update at intervals configured on each node's telemetry settings.
+> ℹ️ **Shënim:** Metrikat janë të disponueshme vetëm kur janë raportuar nga nyja e largët. Metrikat përditësohen në intervalet e caktuara te cilësimet e telemetrisë të çdo nyjeje.
 
-## Device Metrics
+## Metrikat e pajisjes
 
-Basic operating information reported by each node:
+Informacion bazë operacional i raportuar nga çdo nyjë:
 
-| Metric        | Përshkrimi                                               |
-| ------------- | -------------------------------------------------------- |
-| Battery Level | Current battery percentage                               |
-| Voltage       | Battery voltage reading                                  |
-| ChUtil        | Percentage of local airtime in use                       |
-| AirUtil       | Percentage of the last hour this node spent transmitting |
-| Uptime        | Time since last reboot                                   |
+| Metrika | Përshkrimi |
+|--------|-------------|
+| Niveli i baterisë | Përqindja aktuale e baterisë |
+| Tensioni | Leximi i tensionit të baterisë |
+| ChUtil | Përqindja e kohës lokale në ajër që përdoret |
+| AirUtil | Përqindja e orës së fundit që kjo nyjë e kaloi duke transmetuar |
+| Koha e punës | Koha që nga rinisja e fundit |
 
-Device Metrics has no cards on the node detail screen. Use the chart button on its row to open the Device Metrics screen, where battery level, voltage, ChUtil, and AirUtil are plotted over time and every reading — uptime included — is listed with its timestamp underneath. Pick a time frame at the top of the screen, and use the save icon in the app bar to export the visible history as CSV.
+Metrikat e pajisjes nuk kanë kartela te ekrani i detajeve të nyjës. Përdorni butonin e grafikut në rreshtin e tyre për të hapur ekranin e Metrikave të pajisjes, ku niveli i baterisë, tensioni, ChUtil dhe AirUtil vizatohen në kohë dhe çdo lexim — përfshirë kohën e punës — listohet me vulën e tij kohore poshtë. Zgjidhni një periudhë kohore në krye të ekranit, dhe përdorni ikonën e ruajtjes në shiritin e sipërm për të eksportuar historikun e dukshëm si CSV.
 
-> 💡 **Tip:** Where a category does show cards — Environment, Air Quality, and Power — touch & hold a card to copy its value to the clipboard. On a chart screen, pinch to zoom the time axis.
+> 💡 **Këshillë:** Aty ku një kategori shfaq kartela — Mjedisi, Cilësia e ajrit dhe Energjia — mbajeni shtypur një kartelë për të kopjuar vlerën e saj në kujtesën e fragmenteve. Në një ekran grafiku, ngjeshni për të zmadhuar boshtin kohor.
 
-## Environment Metrics
+## Metrikat e mjedisit
 
-Environmental sensor data (requires compatible hardware):
+Të dhëna nga sensorët mjedisorë (kërkon harduer të përshtatshëm):
 
-| Metric                               | Sensor Examples       |
-| ------------------------------------ | --------------------- |
-| Temperatura                          | BME280, BME680, SHT31 |
-| Lagështia                            | BME280, BME680, SHT31 |
-| Barometric Pressure                  | BME280, BMP280        |
-| Gas Resistance                       | BME680                |
-| IAQ (Air Quality) | BME680                |
+| Metrika | Shembuj sensorësh |
+|--------|-----------------|
+| Temperatura | BME280, BME680, SHT31 |
+| Lagështia | BME280, BME680, SHT31 |
+| Presioni atmosferik | BME280, BMP280 |
+| Rezistenca e gazit | BME680 |
+| IAQ (Cilësia e ajrit) | BME680 |
 
-Environment metrics are charted over time, one chart per unit, stacked: temperature, humidity, pressure, and each other reading the node reports get their own chart with the unit on the Y axis. Humidity and soil moisture run from 0 to 100%. A unit with no data gets no chart.
+Metrikat e mjedisit vizatohen në kohë, një grafik për çdo njësi, të vendosur njëri mbi tjetrin: temperatura, lagështia, presioni dhe çdo lexim tjetër që raporton nyja merr grafikun e vet me njësinë në boshtin Y. Lagështia dhe lagështia e tokës shkojnë nga 0 deri në 100%. Një njësi pa të dhëna nuk merr grafik.
 
-The BME680 **IAQ (Indoor Air Quality)** index is a single 0–500+ value derived from gas resistance, shown against a seven-band scale. Each band has a color and a label:
+Indeksi **IAQ (Cilësia e ajrit në ambiente)** i BME680 është një vlerë e vetme 0–500+, e nxjerrë nga rezistenca e gazit, e shfaqur mbi një shkallë me shtatë brez. Çdo brez ka një ngjyrë dhe një etiketë:
 
-| IAQ        | Label               |
-| ---------- | ------------------- |
-| 0–50       | Excellent           |
-| 51–100     | Mirë                |
-| 101–150    | Lightly Polluted    |
-| 151–200    | Moderately Polluted |
-| 201–250    | Heavily Polluted    |
-| 251–350    | Severely Polluted   |
-| 351 and up | Extremely Polluted  |
+| IAQ | Etiketa |
+|-----|-------|
+| 0–50 | Shkëlqyer |
+| 51–100 | Mirë |
+| 101–150 | Pak i ndotur |
+| 151–200 | Mesatarisht i ndotur |
+| 201–250 | Shumë i ndotur |
+| 251–350 | Rëndë i ndotur |
+| 351 e lart | Jashtëzakonisht i ndotur |
 
-On a node's detail screen the **IAQ** tile leads the environment readings. It shows the value with its band label, such as **120 (Lightly Polluted)**, in the band's color, with a gradient bar marking where the value falls on the scale. Tap it to open the legend.
+Te ekrani i detajeve të nyjës, pllakëza **IAQ** udhëheq leximet e mjedisit. Ajo shfaq vlerën me etiketën e brezit, si **120 (Pak i ndotur)**, në ngjyrën e brezit, me një shirit gradient që tregon ku bie vlera në shkallë. Prekeni për të hapur legjendën.
 
-![IAQ legend listing the seven bands with their colors](../../assets/screenshots/node-metrics_iaq_scale.png)
+![Legjenda e IAQ që liston shtatë brezat me ngjyrat e tyre](../../assets/screenshots/node-metrics_iaq_scale.png)
 
-> 💡 **Tip:** Environment metrics require a sensor connected to the remote node. Not all nodes report environmental data. See [Telemetry & Sensors](telemetry-and-sensors) for a full list of supported sensors.
+> 💡 **Këshillë:** Metrikat e mjedisit kërkojnë një sensor të lidhur me nyjën e largët. Jo çdo nyjë raporton të dhëna mjedisore. Shih [Telemetria dhe sensorët](telemetry-and-sensors) për listën e plotë të sensorëve të mbështetur.
 
-## Air Quality Metrics
+## Metrikat e cilësisë së ajrit
 
-Air Quality is a dedicated metrics view for nodes equipped with a particulate-matter, gas index or CO₂ sensor. It is **separate from the BME680 IAQ reading** listed under Environment Metrics — IAQ is a single gas-resistance-derived index, while the Air Quality view charts the particulate, VOC, NOx and CO₂ measurements.
+Cilësia e ajrit është një pamje e veçantë metrikash për nyjat e pajisura me një sensor të lëndës grimcore, të indeksit të gazit ose CO₂. Është **e ndarë nga leximi IAQ i BME680** që listohet te Metrikat e mjedisit — IAQ është një indeks i vetëm i nxjerrë nga rezistenca e gazit, ndërsa pamja e Cilësisë së ajrit vizaton matjet e grimcave, VOC, NOx dhe CO₂.
 
-The indexes come first, then CO₂, then the raw particulate readings: AQI, VOC Index, NOx Index, CO₂, PM2.5, PM1.0, PM10.
+Indekset vijnë të parat, pastaj CO₂, pastaj leximet e papërpunuara të grimcave: AQI, Indeksi VOC, Indeksi NOx, CO₂, PM2.5, PM1.0, PM10.
 
-| Metric                | Unit      | Përshkrimi                                                                                                                                                                                                                                                                                      |
-| --------------------- | --------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| AQI                   | EPA index | EPA **NowCast** AQI computed from the node's recent PM2.5 history, with a color-coded severity label and a gradient bar. Readings are averaged per clock hour, as EPA does, and the AQI shows while 2 of the last 3 clock hours have a reading. |
-| VOC Index             | 1–500     | Sensirion VOC index (SGP40, SGP41, SEN5x): **Normal** up to 100, **Moderate** up to 250, **High** up to 400, **Very High** above, with a gradient bar                                                                                                        |
-| NOx Index             | 1–500     | Sensirion NOx index (SGP41, SEN5x): **Normal** up to 20, **Moderate** up to 150, **High** up to 300, **Very High** above, with a gradient bar                                                                                                                |
-| CO₂                   | ppm       | Carbon dioxide concentration                                                                                                                                                                                                                                                                    |
-| PM2.5 | µg/m³     | Particulate matter up to 2.5 microns                                                                                                                                                                                                                                            |
-| PM1.0 | µg/m³     | Particulate matter up to 1.0 micron                                                                                                                                                                                                                                             |
-| PM10                  | µg/m³     | Particulate matter up to 10 microns                                                                                                                                                                                                                                                             |
-| CO₂ temperature       | °C / °F   | Temperature reported by the CO₂ sensor itself (e.g. SCD4x)                                                                                                                                                                                   |
-| CO₂ humidity          | %         | Relative humidity reported by the CO₂ sensor                                                                                                                                                                                                                                                    |
+| Metrika | Njësia | Përshkrimi |
+|--------|------|-------------|
+| AQI | Indeksi EPA | AQI EPA **NowCast**, i llogaritur nga historiku i fundit PM2.5 i nyjës, me një etiketë ashpërsie me ngjyra dhe një shirit gradient. Leximet mesatarizohen për çdo orë të orës, siç bën EPA, dhe AQI shfaqet kur 2 nga 3 orët e fundit kanë një lexim. |
+| Indeksi VOC | 1–500 | Indeksi VOC i Sensirion (SGP40, SGP41, SEN5x): **Normal** deri në 100, **Mesatar** deri në 250, **I lartë** deri në 400, **Shumë i lartë** mbi këtë, me një shirit gradient |
+| Indeksi NOx | 1–500 | Indeksi NOx i Sensirion (SGP41, SEN5x): **Normal** deri në 20, **Mesatar** deri në 150, **I lartë** deri në 300, **Shumë i lartë** mbi këtë, me një shirit gradient |
+| CO₂ | ppm | Përqendrimi i dioksidit të karbonit |
+| PM2.5 | µg/m³ | Lëndë grimcore deri në 2.5 mikrometra |
+| PM1.0 | µg/m³ | Lëndë grimcore deri në 1.0 mikrometër |
+| PM10 | µg/m³ | Lëndë grimcore deri në 10 mikrometra |
+| Temperatura e CO₂ | °C / °F | Temperatura e raportuar nga vetë sensori i CO₂ (p.sh. SCD4x) |
+| Lagështia e CO₂ | % | Lagështia relative e raportuar nga sensori i CO₂ |
 
-CO₂ readings are color-coded by severity so you can read air quality at a glance:
+Leximet e CO₂ kanë ngjyra sipas ashpërsisë, që të lexoni cilësinë e ajrit me një shikim:
 
-| Band     | CO₂ Range (ppm) | Color    |
-| -------- | ---------------------------------- | -------- |
-| Mirë     | < 1000    | Green    |
-| Stuffy   | < 2000    | Amber    |
-| Poor     | < 5000    | Orange   |
-| Unsafe   | < 30000   | Red      |
-| Evacuate | ≥ 30000                            | Dark red |
+| Brezi | Diapazoni i CO₂ (ppm) | Ngjyra |
+|------|-----------------|-------|
+| Mirë | < 1000 | Jeshile |
+| I mbyllur | < 2000 | Qelibari |
+| I dobët | < 5000 | Portokalli |
+| I pasigurt | < 30000 | E kuqe |
+| Evakuo | ≥ 30000 | E kuqe e errët |
 
-![Air quality readings with color-coded CO₂ severity](../../assets/screenshots/node-metrics_air_quality.png)
+![Leximet e cilësisë së ajrit me ashpërsinë e CO₂ të shënuar me ngjyra](../../assets/screenshots/node-metrics_air_quality.png)
 
-The **Air-Quality Metrics** row is always listed on the node detail screen; its chart button appears once the node has reported air-quality telemetry. From the Air Quality view you can:
+Rreshti **Metrikat e cilësisë së ajrit** listohet gjithmonë te ekrani i detajeve të nyjës; butoni i grafikut të tij shfaqet pasi nyja të ketë raportuar telemetri të cilësisë së ajrit. Nga pamja e Cilësisë së ajrit mund të:
 
-- Select a **time frame** for the charts. Particulate readings share one axis scaled so zero readings stay visible, and CO₂ has its own axis on the right so it can't flatten them.
-- Filter with **metric chips** — only metrics that have data are shown. While the log has an AQI, the chart starts on the indexes and CO₂, and the particulate readings stay off the chart and out of the log entries that have an AQI. A chip you turn on or off stays that way the next time you open the view; the Environment chart's legend chips work the same way.
-- Tap the **AQI**, **VOC Index** or **NOx Index** tile on the node's detail screen to open its legend.
-- **Refresh / request** the latest air-quality telemetry.
-- **Export to CSV** for analysis in a spreadsheet.
+- Zgjidhni një **periudhë kohore** për grafikët. Leximet e grimcave ndajnë një bosht të vetëm të shkallëzuar që leximet zero të mbeten të dukshme, dhe CO₂ ka boshtin e vet në të djathtë që të mos i shtypë ato.
+- Filtroni me **çipa metrikash** — shfaqen vetëm metrikat që kanë të dhëna. Ndërsa regjistri ka një AQI, grafiku nis me indekset dhe CO₂, dhe leximet e grimcave mbeten jashtë grafikut dhe jashtë hyrjeve të regjistrit që kanë një AQI. Një çip që e ndezni ose e fikni mbetet ashtu herën tjetër që hapni pamjen; çipat e legjendës së grafikut të Mjedisit funksionojnë në të njëjtën mënyrë.
+- Prekni pllakëzën **AQI**, **Indeksi VOC** ose **Indeksi NOx** në ekranin e detajeve të nyjës për të hapur legjendën e saj.
+- **Rifreskoni / kërkoni** telemetrinë më të fundit të cilësisë së ajrit.
+- **Eksportoni në CSV** për analizë në një fletëllogaritëse.
 
-See [Telemetry & Sensors](telemetry-and-sensors) for supported air-quality hardware.
+Shih [Telemetria dhe sensorët](telemetry-and-sensors) për harduerin e mbështetur të cilësisë së ajrit.
 
-## Cilësia e Sinjalit
+## Cilësia e sinjalit
 
-Radio signal quality information:
+Informacion mbi cilësinë e sinjalit radio:
 
-| Metric      | Përshkrimi                                                                     |
-| ----------- | ------------------------------------------------------------------------------ |
-| SNR         | Signal-to-Noise Ratio (higher is better)                    |
-| RSSI        | Received Signal Strength Indicator (closer to 0 is better)  |
-| Noise Floor | Local background RF noise in dBm (more negative is quieter) |
+| Metrika | Përshkrimi |
+|--------|-------------|
+| SNR | Raporti sinjal-zhurmë (më i lartë është më mirë) |
+| RSSI | Indikatori i fuqisë së sinjalit të marrë (sa më afër 0, aq më mirë) |
+| Niveli i zhurmës | Zhurma RF e sfondit lokal në dBm (sa më negative, aq më e qetë) |
 
-### Signal Quality Reference
+### Referenca e cilësisë së sinjalit
 
-Signal quality is rated from **SNR relative to your radio's demodulation floor** (its modem preset's, or its spreading factor's on custom LoRa settings), not from fixed thresholds — a given SNR means different things on different presets (for example, −16 dB rates Good on Long Fast but None on Short Fast). When RSSI and a noise-floor reading are both available, the app also rates their difference against the same limit and uses the worse rating. Otherwise, RSSI is display-only. In the table, _limit_ is that SNR limit.
+Cilësia e sinjalit vlerësohet nga **SNR në raport me pragun e demodulimit të preset-it aktiv të modemit LoRa**, jo nga pragje fikse — një SNR i caktuar do të thotë gjëra të ndryshme në preset-e të ndryshme (për shembull, −16 dB vlerësohet Mirë në Long Fast, por Asnjë në Short Fast). Kur RSSI dhe një lexim i nivelit të zhurmës janë të dy të disponueshëm, aplikacioni vlerëson gjithashtu diferencën e tyre në raport me kufirin e preset-it dhe përdor vlerësimin më të dobët. Përndryshe, RSSI është vetëm për shfaqje. Në tabelë, *kufiri* është kufiri SNR i preset-it.
 
-| Quality | Criteria                                                         |
-| ------- | ---------------------------------------------------------------- |
-| Mirë    | SNR above the limit                                              |
-| Mesatar | less than 5.5 dB below the limit                 |
-| I Keq   | 5.5 dB to 7.5 dB below the limit |
-| Asnjë   | more than 7.5 dB below the limit                 |
+| Cilësia | Kriteri |
+|---------|----------|
+| Mirë | SNR mbi kufirin e preset-it |
+| Mesatare | më pak se 5.5 dB nën kufirin |
+| E dobët | 5.5 dB deri në 7.5 dB nën kufirin |
+| Asnjë | më shumë se 7.5 dB nën kufirin |
 
-See [Understanding the Signal Meter](signal-meter) for the full explanation.
+Shih [Si funksionon matësi i sinjalit](signal-meter) për shpjegimin e plotë.
 
-Local Stats from your connected node are also shown in Signal Quality when available. These logs include noise floor, traffic counters, relay counters, online node counts, and uptime. The noise floor chart uses a dashed reference line at −85 dBm to help identify a busy RF environment.
+Statistikat lokale nga nyja juaj e lidhur shfaqen gjithashtu te Cilësia e sinjalit, kur janë të disponueshme. Këta regjistra përfshijnë nivelin e zhurmës, numëruesit e trafikut, numëruesit e përcjelljes, numrin e nyjave në linjë dhe kohën e punës. Grafiku i nivelit të zhurmës ka një vijë referimi me pika në −85 dBm për të ndihmuar në identifikimin e një mjedisi RF të zënë.
 
-- **Request** — ask the connected node for a fresh Local Stats telemetry report
-- **Clear** — remove Local Stats logs for that node
-- **Save** — export the visible Local Stats history as CSV
+- **Kërko** — kërko nga nyja e lidhur një raport të ri telemetrie të Statistikave lokale
+- **Pastro** — hiq regjistrat e Statistikave lokale për atë nyjë
+- **Ruaj** — eksporto historikun e dukshëm të Statistikave lokale si CSV
 
-## Power Metrics
+## Metrikat e energjisë
 
-Power management telemetry (requires INA sensor or compatible hardware):
+Telemetria e menaxhimit të energjisë (kërkon sensor INA ose harduer të përputhshëm):
 
-| Metric  | Përshkrimi                     |
-| ------- | ------------------------------ |
-| Voltage | Per-channel voltage reading    |
-| Current | Per-channel draw, in milliamps |
+| Metrika | Përshkrimi |
+|--------|-------------|
+| Tensioni | Leximi i tensionit për çdo kanal |
+| Rryma | Konsumi për çdo kanal, në miliamper |
 
-The node detail screen shows a card for every channel that reported data, up to eight, under the name you gave the channel or **Channel** _N_. A channel that reported only voltage or only current shows only that reading. The chart button on the **Power Metrics** row opens the chart screen. It lists a chip for every channel that reported data, up to eight, and charts the one you select. Use the label field under the chips to give a channel a name of your own, such as Solar or Battery. The app does not derive a wattage figure from voltage and current.
+Ekrani i detajeve të nyjës shfaq një kartelë për çdo kanal që raportoi të dhëna, deri në tetë, nën emrin që i keni dhënë kanalit ose **Kanali** *N*. Një kanal që raportoi vetëm tensionin ose vetëm rrymën shfaq vetëm atë lexim. Butoni i grafikut te rreshti **Metrikat e energjisë** hap ekranin e grafikut. Ai liston një çip për çdo kanal që raportoi të dhëna, deri në tetë, dhe vizaton atë që zgjidhni. Përdorni fushën e etiketës nën çipa për t'i dhënë një kanali emrin tuaj, si Dielli ose Bateria. Aplikacioni nuk nxjerr një shifër vatësh nga tensioni dhe rryma.
 
 ## Traceroute
 
-Traceroute shows the path a message takes through the mesh:
+Traceroute tregon rrugën që ndjek një mesazh përmes rrjetit mesh:
 
-1. From the node detail screen's **Telemetry** section, tap the refresh button on the **Traceroute** row. You cannot traceroute your own node. The app sends at most one traceroute every 30 seconds, to any node, and **Trace Route** in the node list's touch & hold menu shares that cooldown.
-2. The app sends a traceroute request to the target node. The request reads **Waiting for response** in the history until it settles.
-3. Results show each hop with its SNR.
+1. Nga seksioni **Telemetria** i ekranit të detajeve të nyjës, prekni butonin e rifreskimit te rreshti **Traceroute**. Nuk mund të bëni traceroute për nyjën tuaj. Aplikacioni dërgon të shumtën një traceroute çdo 10 sekonda, për çdo nyjë, dhe **Gjurmo rrugën** te menuja e mbajtjes së shtypur e listës së nyjave e ndan të njëjtën pritje.
+2. Aplikacioni dërgon një kërkesë traceroute te nyja e synuar. Kërkesa shkruan **Duke pritur përgjigjen** në historik derisa të stabilizohet.
+3. Rezultatet tregojnë çdo hop me SNR-in e tij.
 
-The ring on the traceroute button shows the seconds left until the next request is allowed, and the node list's **Trace Route** reads **Trace Route in** _N_ **s** over the same wait.
+Unaza te butoni i traceroute tregon sekondat që mbeten deri në lejimin e kërkesës së radhës, dhe **Gjurmo rrugën** te lista e nyjave shkruan **Gjurmo rrugën pas** *N* **s** gjatë së njëjtës pritje.
 
-### Reading Traceroute Results
+### Leximi i rezultateve të Traceroute
 
-A traceroute is a round trip, so each saved result carries a hop count in each direction, **Forward Hops** and **Return Hops**, plus the **Round Trip** time in seconds. A result marked **Direct** reached the target with no relay in between. Tap a result to read the route traced toward the destination and the route traced back to you, with the SNR of every hop. That view offers **View on map**, which draws the same path with the route toward the destination solid and the route back to you dashed, as long as the start and destination nodes have both shared a position.
+Një traceroute është një udhëtim i plotë, kështu që çdo rezultat i ruajtur mban një numër hop-esh për secilin drejtim, **Hop-et përpara** dhe **Hop-et e kthimit**, plus kohën e **Udhëtimit të plotë** në sekonda. Një rezultat i shënuar **Direkt** arriti te synimi pa përcjellës në mes. Prekni një rezultat për të lexuar rrugën e gjurmuar drejt destinacionit dhe rrugën e gjurmuar që kthehet te ju, me SNR-in e çdo hop-i. Ai pamje ofron **Shiko në hartë**, që vizaton të njëjtën rrugë me rrugën drejt destinacionit të plotë dhe rrugën e kthimit te ju me vija të ndërprera, me kusht që nyjat e fillimit dhe të destinacionit të kenë ndarë një pozicion.
 
-A relay that didn't record itself in the route shows as **Unknown hop**, and a relay your node has no record of shows as its node ID, such as `!a1b2c3d4`. A hop whose node was last heard over MQTT is marked `(MQTT)`.
+Një përcjellës që nuk e regjistroi veten në rrugë shfaqet si **Hop i panjohur**, dhe një përcjellës për të cilin nyja juaj nuk ka asnjë regjistrim shfaqet si ID-ja e tij e nyjës, si `!a1b2c3d4`. Një hop, nyja e të cilit u dëgjua për herë të fundit përmes MQTT, shënohet me `(MQTT)`.
 
-The history also keeps traceroutes this app didn't request:
+Historiku mban edhe traceroute që këtë aplikacion nuk e kërkoi:
 
-- **Observed** marks a response from this node to a request made elsewhere, such as one started from your node's own screen. It has hop counts but no round-trip time, and its points on the chart are hollow rings.
-- **Traced by** _node_ marks a traceroute that node ran to yours. It shows the inbound route with the SNR of each hop, but no return route, no round-trip time, and no map, and it stays off the chart.
+- **Vërejtur** shënon një përgjigje nga kjo nyjë ndaj një kërkese të bërë diku tjetër, si ajo e nisur nga ekrani i vetë nyjës suaj. Ka numër hop-esh, por pa kohë udhëtimi të plotë, dhe pikat e saj në grafik janë unaza të zbrazëta.
+- **Gjurmuar nga** *nyja* shënon një traceroute që ajo nyjë e kreu drejt asaj tuajës. Shfaq rrugën hyrëse me SNR-in e çdo hop-i, por jo rrugën e kthimit, jo kohën e udhëtimit të plotë, dhe jo hartën, dhe qëndron jashtë grafikut.
 
-A result marked **No Response** means the target didn't answer within two minutes, or the mesh reported that the request couldn't be delivered. The target may be out of range, asleep, or configured not to reply. Wait for the 30-second cooldown to clear and try again; if it keeps failing, send a direct message first to confirm the node is reachable at all.
+Një rezultat i shënuar **Pa përgjigje** do të thotë që synimi nuk u përgjigj brenda dy minutash, ose që rrjeti raportoi se kërkesa nuk mund të dorëzohej. Synimi mund të jetë jashtë rrezes, në gjumë, ose i konfiguruar të mos përgjigjet. Prisni që pritja 10-sekondëshe të përfundojë dhe provoni përsëri; nëse vazhdon të dështojë, dërgoni së pari një mesazh të drejtpërdrejtë për të konfirmuar nëse nyja është e arritshme fare.
 
-A result marked **Rate limited** means your node refused the request because it sends one traceroute every 30 seconds. Wait for the cooldown and try again.
+Një rezultat i shënuar **Kufizuar për shkak të kërkesave të shumta** do të thotë që nyja juaj e refuzoi kërkesën, sepse dërgon një traceroute çdo 10 sekonda. Prisni pritjen dhe provoni përsëri.
 
-## Regjistri i Pozitës
+## Regjistri i pozicionit
 
-The chart button on the **Position** row opens the node's position history: its track on a map, and a list of every position report with latitude, longitude, satellites in view, altitude, speed, heading, and timestamp. From the app bar you can:
+Butoni i grafikut te rreshti **Pozicioni** hap historikun e pozicionit të nyjës: gjurmën e saj në hartë, dhe një listë të çdo raporti pozicioni me gjerësinë, gjatësinë, satelitët në shikim, lartësinë, shpejtësinë, drejtimin dhe vulën kohore. Nga shiriti i sipërm mund të:
 
-- **Export GPX** to save the track as a GPX file. Reports without a GPS fix are left out.
-- Save the list as CSV.
-- **Clear** the recorded track, after a confirmation. This can't be undone.
-- Ask a remote node for a fresh position.
+- **Eksportoni GPX** për të ruajtur gjurmën si skedar GPX. Raportet pa fiksim GPS lihen jashtë.
+- Ruani listën si CSV.
+- **Pastroni** gjurmën e regjistruar, pas konfirmimit. Kjo nuk mund të zhbëhet.
+- Kërkoni nga një nyjë e largët një pozicion të ri.
 
-## Neighbor Info
+## Informacioni i fqinjëve
 
-Shows which nodes a given node can directly hear, useful for understanding mesh topology. The **Neighbor Info** row appears once that node's neighbor list has reached the app, or while the module is on for your connected node. Its log charts the neighbor count and mean SNR of each report, and lists each report and each request that got no answer. See [Local Mesh Discovery](discovery#neighbor-info) for turning the module on.
+Tregon cilat nyje mund t'i dëgjojë drejtpërdrejt një nyjë e caktuar, gjë që është e dobishme për të kuptuar topologjinë e rrjetit mesh. Rreshti **Informacioni i fqinjëve** shfaqet pasi lista e fqinjëve të asaj nyjeje ka arritur te aplikacioni, ose ndërsa moduli është i ndezur për nyjën tuaj të lidhur. Regjistri i tij vizaton numrin e fqinjëve dhe SNR-in mesatar të çdo raporti, dhe liston çdo raport dhe çdo kërkesë që nuk mori përgjigje. Shih [Zbulimin lokal të rrjetit mesh](discovery#neighbor-info) për ndezjen e modulit.
 
-## Host Metrics
+## Metrikat e hostit
 
-Nodes that run MT_SW on a Linux host, such as a Raspberry Pi, report the host's own health — free memory, free disk space, one-, five-, and fifteen-minute load averages, and how long the host has been up. The **Host Metrics** row is always listed; its chart button appears once a node has reported them.
+Nyjat që ekzekutojnë MT_SW në një host Linux, si një Raspberry Pi, raportojnë shëndetin e vetë hostit — memorien e lirë, hapësirën e lirë në disk, mesataret e ngarkesës për një, pesë dhe pesëmbëdhjetë minuta, dhe sa kohë ka që host është ndezur. Rreshti **Metrikat e hostit** listohet gjithmonë; butoni i grafikut të tij shfaqet pasi një nyjë t'i ketë raportuar.
 
-## PAX Metrics
+## Metrikat PAX
 
-A node running the PAX counter module reports how many Wi-Fi and Bluetooth devices it saw nearby, as a crowd-size estimate, and charts the two counts alongside their total. The **PAX Metrics** row is always listed; its chart button appears once a node has reported them. The counts are of devices, not people.
+Një nyjë që ekzekuton modulin e numëruesit PAX raporton sa pajisje Wi-Fi dhe Bluetooth pa afër, si vlerësim i madhësisë së turmës, dhe vizaton të dy numërimet bashkë me totalin e tyre. Rreshti **Metrikat PAX** listohet gjithmonë; butoni i grafikut të tij shfaqet pasi një nyjë t'i ketë raportuar. Numërimet janë të pajisjeve, jo të njerëzve.
 
-## Related Topics
+## Tema të lidhura
 
-- [Nodes](nodes) — node list, filtering, and sorting
-- [Telemetry & Sensors](telemetry-and-sensors) — supported sensors and configuration
-- [Signal Meter](signal-meter) — how signal quality is calculated from SNR and RSSI
-- [Local Mesh Discovery](discovery) — traceroute details and neighbor info
-- [Units & Locale](units-and-locale) — temperature, distance, and speed display formats
+- [Nyjat](nodes) — lista e nyjave, filtrimi dhe renditja
+- [Telemetria dhe sensorët](telemetry-and-sensors) — sensorët e mbështetur dhe konfigurimi
+- [Matësi i sinjalit](signal-meter) — si llogaritet cilësia e sinjalit nga SNR dhe RSSI
+- [Zbulimi lokal i rrjetit mesh](discovery) — detajet e traceroute dhe informacioni i fqinjëve
+- [Njësitë dhe gjuha](units-and-locale) — formatet e shfaqjes së temperaturës, distancës dhe shpejtësisë

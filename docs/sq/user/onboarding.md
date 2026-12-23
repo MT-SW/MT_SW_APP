@@ -1,117 +1,114 @@
 ---
-title: Getting Started
-parent: User Guide
+title: Si të filloni
+parent: Udhëzuesi i përdoruesit
 nav_order: 1
 last_updated: 2026-12-18
-description: First-launch setup — permissions, onboarding flow, and next steps after connecting your node.
+description: Konfigurimi i nisjes së parë — lejet, rrjedha e fillimit dhe hapat e radhës pasi të lidhni nyjën tuaj.
 aliases:
   - first-launch
   - setup
   - intro
 ---
 
-# Getting Started
+# Si të filloni
 
-This page covers the first-launch flow of the MT_SW Android app, what each permission is for, and how to revisit them later.
+Kjo faqe mbulon rrjedhën e nisjes së parë të aplikacionit Android MT_SW, çfarë shërben secila leje dhe si t'i rishikoni më vonë.
 
-## First Launch
+## Nisja e parë
 
-When you open the app for the first time, the app guides you through an introductory flow that configures essential permissions and settings. Complete each step in order or skip it — nothing here is a one-time offer. Every permission can be reviewed and granted later from the **Permissions** section of **Settings** inside the app.
+Kur hapni aplikacionin për herë të parë, ai ju udhëheq përmes një rrjedhe hyrëse që konfiguron lejet dhe cilësimet thelbësore. Plotësoni çdo hap me radhë ose kaloni — asgjë këtu nuk është një ofertë që vlen vetëm një herë. Çdo leje mund të shqyrtohet dhe të jepet më vonë nga seksioni **Lejet** i **Cilësimeve** brenda aplikacionit.
 
-### Welcome Screen
+### Ekrani i mirëseardhjes
 
-The welcome screen introduces MT_SW with three feature rows:
+Ekrani i mirëseardhjes e prezanton MT_SW me tre rreshta veçorish:
 
-|                               |                                                                                                                |
-| ----------------------------- | -------------------------------------------------------------------------------------------------------------- |
-| **Stay Connected Anywhere**   | Communicate off-the-grid with your friends and community without cell service.                 |
-| **Create Your Own Networks**  | Easily set up private mesh networks for secure and reliable communication in remote areas.     |
-| **Track and Share Locations** | Share your location in real-time and keep your group coordinated with integrated GPS features. |
+| | |
+|---|---|
+| **Qëndroni të lidhur kudo** | Komunikoni jashtë rrjetit me miqtë dhe komunitetin tuaj pa shërbim celular. |
+| **Krijoni rrjetet tuaja** | Ngrini lehtësisht rrjete mesh private për komunikim të sigurt dhe të besueshëm në zona të largëta. |
+| **Gjurmoni dhe ndani vendndodhjet** | Ndani vendndodhjen tuaj në kohë reale dhe mbajeni grupin tuaj të koordinuar me veçoritë e integruara GPS. |
 
-Tap **Get started** to proceed through the setup flow.
+Prekni **Fillo** për të kaluar nëpër rrjedhën e konfigurimit.
 
-![Welcome screen](../../assets/screenshots/onboarding_welcome.png)
+![Ekrani i mirëseardhjes](../../assets/screenshots/onboarding_welcome.png)
 
-## Permissions
+## Lejet
 
-The app requests several permissions during setup. Each one serves a specific purpose, and some are required for core functionality.
+Aplikacioni kërkon disa leje gjatë konfigurimit. Secila shërben një qëllim të caktuar, dhe disa janë të domosdoshme për funksionimin bazë.
 
-### Bluetooth Permission
+### Leja e Bluetooth
 
-Bluetooth is the primary connection method between your phone and a MT_SW node. The **Bluetooth** screen shows what the permission buys you:
+Bluetooth është mënyra kryesore e lidhjes mes telefonit tuaj dhe një nyjeje mesh. Ekrani **Bluetooth** tregon çfarë ju jep kjo leje:
+- **Zbulimi** — gjen dhe identifikon pajisjet MT_SW afër jush.
+- **Konfigurimi** — menaxhoni pa tel cilësimet dhe kanalet e pajisjes suaj.
 
-- **Discovery** — find and identify MT_SW devices near you.
-- **Configuration** — wirelessly manage your device settings and channels.
+Në Android 12 dhe më të ri, Android pyet një herë, për **Pajisjet afër**, dhe ky një leje mbulon si skanimin ashtu edhe lidhjen. Pa të, do t'ju duhet të përdorni lidhje USB ose TCP. Në harduer pa Bluetooth LE, konfigurimi e kalon këtë ekran.
 
-On Android 12 and newer, Android asks once, for **Nearby devices**, and that one grant covers both scanning and connecting. Without it, you'll need to use USB or TCP connections instead. On hardware with no Bluetooth LE, setup skips this screen.
+### Leja e vendndodhjes
 
-### Location Permission
+> ℹ️ **Shënim:** Vendndodhja nuk kërkohet për Bluetooth në Android 12 dhe më të ri. **Android 11 dhe më të vjetër** shfaqin një hap vendndodhjeje, te ekrani i Bluetooth, në vend të dy — ato versione e trajtojnë skanimin Bluetooth si aftësi vendndodhjeje, prandaj aplikacioni kërkon Vendndodhjen në vend të "Pajisjeve afër". Pyetja dy herë do t'ju shtynte drejt pikës ku Android ndalon së shfaquri dialogun fare (refuzimi i dytë në Android 11; kutia "Mos pyet përsëri" në Android 10 dhe më të vjetër). Në **Android 12 dhe më të ri** të dyja janë të ndara: "Pajisjet afër" është deklaruar si `neverForLocation`, dhe refuzimi i Vendndodhjes nuk ju pengon të gjeni ose të lidheni me një nyjë.
 
-> ℹ️ **Note:** Location is not required for Bluetooth on Android 12 and newer. **Android 11 and older** show one location step, on the Bluetooth screen, rather than two — those releases treat a Bluetooth scan as a location capability, so the app asks for Location instead of "Nearby devices". Asking twice would push you toward the point where Android stops offering the dialog at all (a second denial on Android 11; the "Don't ask again" checkbox on Android 10 and older). On **Android 12 and newer** the two are separate: "Nearby devices" is declared `neverForLocation`, and declining Location does not stop you finding or connecting to a node.
+MT_SW e përdor gjithashtu vendndodhjen tuaj për:
+- Shfaqjen e pozicionit tuaj në hartën e rrjetit mesh
+- Llogaritjen e distancave deri te nyjat e tjera
+- Ndarjen e koordinatave tuaja GPS me anëtarët e tjerë të rrjetit (nëse aktivizohet)
 
-MT_SW also uses your location for:
+Në Android 12 dhe më të ri, zgjidhni **Të saktë** për të ndarë pozicionin tuaj me rrjetin: një leje e përafërt ju shfaq prapë në hartë, por ndarja e pozicionit kërkon vendndodhje të saktë.
 
-- Showing your position on the mesh map
-- Calculating distances to other nodes
-- Sharing your GPS coordinates with other mesh members (if enabled)
+Jepni **"Ndërsa përdorni aplikacionin"**. Aplikacioni nuk kërkon vendndodhje në sfond — `ACCESS_BACKGROUND_LOCATION` nuk është në manifestin e tij — kështu që Android nuk ofron opsionin "Gjithmonë", dhe përditësimet e pozicionit ndodhin ndërsa aplikacioni është në plan të parë ose po punon me shërbimin e tij në plan të parë.
 
-On Android 12 and newer, choose **Precise** to share your position with the mesh: an approximate grant still shows you on the map, but position sharing needs precise location.
+Refuzimi e lë pjesën tjetër të aplikacionit të punojë: në Android 12 dhe më të ri, Bluetooth nuk preket dhe vetëm pozicioni në hartë dhe ndarja e pozicionit çaktivizohen. Në Android 11 dhe më të vjetër, skanimi Bluetooth ndalon gjithashtu, sepse ky është leja nën të cilën Android e kufizon atë — dhe **Shërbimet e vendndodhjes** të sistemit duhet të jenë gjithashtu të ndezura që një skanim të kthejë diçka.
 
-Grant **"While using the app"**. The app does not request background location — `ACCESS_BACKGROUND_LOCATION` is not in its manifest — so Android will not offer an "Always" option, and position updates happen while the app is in the foreground or running its foreground service.
+### Leja e njoftimeve
 
-Declining leaves the rest of the app working: on Android 12 and newer, Bluetooth is unaffected and only the map position and position sharing are disabled. On Android 11 and older, Bluetooth scanning also stops, because that is the permission Android gates it behind — and system **Location Services** must also be switched on for a scan to return anything.
+Njoftimet ju njoftojnë për:
+- Mesazhet që vijnë nga kanalet dhe mesazhet e drejtpërdrejta
+- Nyjat e reja që hyjnë në rrjet
+- Bateri të ulët në një nyjë të largët
 
-### Notifications Permission
+Preferencat e njoftimeve mund të rregullohen më vonë te cilësimet e sistemit Android — aplikacioni krijon një kanal të veçantë njoftimi për çdo kategori (plus disa të brendshëm, si shërbimi në sfond), kështu që mund t'i aktivizoni ose heshtni një nga një.
 
-Notifications alert you to:
+### Leja e alarmeve kritike
 
-- Incoming messages from channels and direct messages
-- New nodes joining the mesh
-- Low battery on a remote node
+Alarmet kritike janë njoftime me prioritet të lartë që kalojnë Mos shqetëso — për alarme urgjente të rrjetit mesh dhe mesazhe të ngutshme.
 
-Notification preferences can be fine-tuned later in Android system settings — the app creates a separate notification channel per category (plus a few internal ones, like the background service), so you can enable or silence them individually.
+Ky hap nuk është një kërkesë leje gjatë punës. Nuk ka dialog pranimi/refuzimi: butoni hap faqen e cilësimeve të sistemit Android për kanalin **Njoftimet e alarmit** të aplikacionit, ku e ndizni vetë sjelljen e kalimit. Prekni **Konfiguro alarmet kritike** për të hapur atë faqe, ose **Kalo** për të vazhduar — mund ta arrini të njëjtën faqe më vonë nga cilësimet e njoftimeve të Android për MT_SW. Ky hap shfaqet vetëm nëse keni dhënë leje për njoftimet te ekrani i mëparshëm — nëse i kaloni ose i refuzoni, konfigurimi mbaron aty.
 
-### Critical Alerts Permission
+### Rishikimi i lejeve më vonë
 
-Critical alerts are high-priority notifications that break through Do Not Disturb — for emergency mesh alerts and urgent messages.
+Seksioni **Lejet** i **Cilësimeve** përmbledh gjendjen e secilës leje gjatë punës. Në Android 12 dhe më të ri lista ka pesë: **Leja për pajisjet afër** (Bluetooth), **Leja e vendndodhjes**, **Njoftimet e aplikacionit**, **Leja e kamerës** (për skanimin e kodeve QR të kanaleve, kontakteve dhe kodeve të lidhjes) dhe **Leja e rrjetit lokal** (për gjetjen dhe arritjen e nyjave në rrjetin tuaj Wi-Fi). Në harduer pa Bluetooth LE rreshti **Leja për pajisjet afër** mungon. Në Android 11 dhe më të vjetër një rresht i vetëm **Leja e vendndodhjes** mbulon Bluetooth dhe vendndodhjen, kështu që janë katër. Dy të fundit nuk kërkohen kurrë gjatë konfigurimit, por vetëm kur një veçori i nevojiten për herë të parë.
 
-This step is not a runtime permission prompt. There is no grant/deny dialog: the button opens the Android system settings page for the app's **Alert notifications** channel, where you turn the breakthrough behavior on yourself. Tap **Configure Critical Alerts** to open that page, or **Skip** to move on — you can reach the same page later from Android's notification settings for MT_SW. This step appears only if you granted notifications on the previous screen — skip or decline them and setup ends there.
+Seksioni shfaq *Të gjitha të lejuara* kur çdo leje është dhënë, *Asgjë nuk kërkon vëmendjen tuaj* kur disa nuk janë kërkuar ende kurrë, dhe emëron një numër kur një leje është refuzuar — në atë rast zgjerohet vetvetiu. Prekni rreshtin për ta zgjeruar ose mbyllur në çdo kohë:
 
-### Reviewing permissions later
+| Gjendja | Çfarë bën prekja e rreshtit |
+|---|---|
+| **E lejuar** | Hap faqen e sistemit, që ta shqyrtoni ose ta revokoni |
+| **Nuk është kërkuar ende** | E kërkon |
+| **E refuzuar — prekni për ta lejuar** | Shpjegon për çfarë shërben leja, pastaj pyet sërish nëse pajtoheni |
+| **E bllokuar — prekni për të hapur cilësimet e sistemit** | Android nuk do ta shfaqë më dialogun, ndaj kjo hap faqen ku mund ta ndizni përsëri |
+| **Nuk kërkohet në këtë version të Android** | Asgjë — leja nuk ekziston në pajisjen tuaj |
+| **Vetëm e përafërt** | Shfaqet te rreshti i vendndodhjes ndërsa ndarja e pozicionit është e ndezur dhe Android jep vetëm vendndodhje të përafërt. Ndarja kërkon vendndodhje të saktë |
 
-The **Permissions** section of **Settings** summarizes where every runtime permission stands. On Android 12 and newer it lists five: **Nearby devices permission** (Bluetooth), **Location permission**, **App Notifications**, **Camera permission** (scanning channel, contact and connect-code QR codes) and **Local network permission** (finding and reaching nodes on your Wi-Fi network). On hardware with no Bluetooth LE the **Nearby devices permission** row is left out. On Android 11 and older a single **Location permission** row covers both Bluetooth and location, so there are four. The last two are never asked for during setup, only when a feature first needs them.
+Kjo ka rëndësi më së shumti për njoftimet. Nëse i refuzoni gjatë konfigurimit, ky rresht është rruga e kthimit: Android ndalon së shfaquri dialogun pasi ta refuzoni qartë (refuzim i dytë), dhe në atë pikë ky rresht kalon në **E bllokuar** dhe ju dërgon te faqja e cilësimeve të sistemit. Kërkesa për njoftime ekziston vetëm në Android 13 dhe më të ri — në versione më të vjetra njoftimet janë të ndezura si parazgjedhje dhe menaxhohen nga cilësimet e vetë Android.
 
-The section reads _All allowed_ when every permission is granted, _Nothing needs your attention_ when some have never been asked for, and names a count when one is denied — in which case it expands itself. Tap the row to expand or collapse it at any time:
+## Pas konfigurimit
 
-| State                                        | What tapping the row does                                                                                                                           |
-| -------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Allowed**                                  | Opens the system page, so you can review or revoke it                                                                                               |
-| **Not asked yet**                            | Requests it                                                                                                                                         |
-| **Denied — select to allow**                 | Explains what the permission is for, then asks again if you agree                                                                                   |
-| **Blocked — select to open system settings** | Android will no longer show its dialog, so this opens the page where you can turn it back on                                                        |
-| **Not required on this version of Android**  | Nothing — the permission does not exist on your device                                                                                              |
-| **Approximate only**                         | Shown on the location row while position sharing is on and Android grants only approximate location. Sharing needs precise location |
+Pasi të jepni lejet, aplikacioni hap ndërfaqen kryesore. Veprimi juaj i parë duhet të jetë lidhja me një nyjë mesh — shih [Lidhjet](connections) për udhëzime të detajuara. Një nyjë që nuk ka ende rajon LoRa hap një konfigurim të udhëzuar herën e parë që e lidhni — shih [Pas lidhjes së parë](connections#after-your-first-connection).
 
-This matters most for notifications. If you decline them during setup, this row is the way back: Android stops showing the dialog once you have declined firmly (a second denial), at which point this row switches to **Blocked** and sends you to the system settings page instead. The notification prompt exists only on Android 13 and newer — on older versions notifications are on by default and managed from Android's own settings.
+> 💡 **Këshillë:** Nëse keni kaluar ndonjë leje gjatë konfigurimit, hapni seksionin **Lejet** të **Cilësimeve** në aplikacion. Çdo leje gjatë punës listohet atje me gjendjen e saj aktuale dhe një rrugë kthimi — përfshirë njoftimet, për të cilat sistemi nuk do t'ju pyesë përsëri vetë.
 
-## After Setup
+Veçoritë pyesin edhe sipas kontekstit. Te skeda **Lidhu**, një kartelë mbi listën e pajisjeve shpjegon për çfarë shërben leja e Bluetooth dhe ofron **Jep lejen**; pasi Android të ndalojë së pyeturi, ky buton bëhet **Hap cilësimet**.
 
-After you grant permissions, the app opens the main interface. Your first action should be connecting to a MT_SW node — see [Connections](connections) for detailed instructions. A node that has no LoRa region yet opens a guided setup the first time you connect it — see [After your first connection](connections#after-your-first-connection).
+## Në Google TV
 
-> 💡 **Tip:** If you skipped any permissions during setup, open the **Permissions** section of **Settings** in the app. Every runtime permission is listed there with its current state and a way back to it — including notifications, which the system will not prompt for a second time on its own.
+Aplikacioni instalohet në Google TV dhe punon vetëm me telekomandën. Konfigurimi mbaron pas hapit të Bluetooth. Fokusi shfaqet si unazë, dhe listat e nyjave dhe kontakteve hapen te rreshti i parë; **Mbrapa** nga përmbajtja e një ekrani të kthen te skeda aktive, dhe një **Mbrapa** i dytë të çon në fillim. Në hartë, **Zgjidh** fillon lëvizjen me D-pad, **Zgjidh** përsëri zmadhon, mbajtja e tij zvogëlon, dhe **Mbrapa** del. Te **Kanalet**, çdo kanal ka pranë vetes **Lëviz lart**, **Lëviz poshtë** dhe **Fshi**.
 
-Features also ask in context. On the **Connect** tab, a card above the device list explains what the Bluetooth permission is for and offers **Grant permission**; once Android stops prompting, that button becomes **Open settings**.
+Të reja me rrjetet mesh? [Udhëzuesi për fillim](https://meshtastic.org/docs/getting-started) në meshtastic.org mbulon zgjedhjen e harduerit, konfigurimin fillestar të nyjës dhe konfigurimin tuaj të parë mesh.
 
-## On Google TV
+## Tema të lidhura
 
-The app installs on Google TV and works with only the remote. Setup ends after the Bluetooth step. Focus shows as a ring, and the node and contact lists open on their first row; **Back** from a screen's content moves to the active tab, and a second **Back** goes home. On the map, **Select** starts panning with the D-pad, **Select** again zooms in, holding it zooms out, and **Back** leaves. In **Channels**, each channel has **Move up**, **Move down** and **Delete** beside it.
-
-New to MT_SW? The [getting started guide](https://meshtastic.org/docs/getting-started) on meshtastic.org covers hardware selection, initial node configuration, and your first mesh setup.
-
-## Related Topics
-
-- [Connections](connections) — pair your first node
-- [Messages & Channels](messages-and-channels) — send your first message
-- [Nodes](nodes) — see who else is on your mesh
-- [Map & Waypoints](map-and-waypoints) — view node positions
-- [Settings — Radio & User](settings-radio-user) — configure your node and user profile
+- [Lidhjet](connections) — çiftoni nyjën tuaj të parë
+- [Mesazhet dhe kanalet](messages-and-channels) — dërgoni mesazhin tuaj të parë
+- [Nyjat](nodes) — shihni kush tjetër është në rrjetin tuaj mesh
+- [Harta dhe pikat referuese](map-and-waypoints) — shihni pozicionet e nyjave
+- [Cilësimet — Pajisja dhe përdoruesi](settings-radio-user) — konfiguroni nyjën dhe profilin tuaj të përdoruesit

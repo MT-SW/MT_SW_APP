@@ -1,9 +1,9 @@
 ---
-title: Debug Logs
-parent: User Guide
+title: Regjistrat e debugimit
+parent: Udhëzuesi i përdoruesit
 nav_order: 22
-last_updated: 2026-11-15
-description: View and export the app's own debug logs from inside the app, and attach a capture to a GitHub issue to help diagnose bugs — no adb required.
+last_updated: 2026-11-16
+description: View and export the app's own debug logs from inside the app, and attach a capture to a bug report to help diagnose bugs — no adb required.
 aliases:
   - debug-logs
   - logcat
@@ -11,68 +11,69 @@ aliases:
   - bug-report
 ---
 
-# Debug Logs
+# Regjistrat e debugimit
 
-When something misbehaves, the app's debug logs are the single most useful thing you can attach to a bug report. MT_SW can capture them **for you, from inside the app** — you don't need `adb` or any desktop tooling to collect them.
+Kur diçka nuk punon siç duhet, regjistrat e debugimit të aplikacionit janë gjëja më e dobishme që mund t'i bashkëngjitni një raporti gabimi. MT_SW mund t'i mbledhë **për ju, nga brenda aplikacionit** — nuk ju duhet `adb` ose ndonjë mjet në kompjuter për t'i mbledhur.
 
-Open the **Debug Panel** from **Settings → Advanced → Debug Panel**.
+Hapni **Panelin e debugimit** nga **Cilësimet → Të avancuara → Paneli i debugimit**.
 
-If you're filing an issue, export your logs (see [Exporting](#exporting)) and attach the `.txt` file to your report on the [Meshtastic-Android issue tracker](https://github.com/meshtastic/Meshtastic-Android/issues). A log capture that covers the moment the problem happened turns "it doesn't work" into something a developer can actually track down.
+Nëse po dërgoni një problem, eksportoni regjistrat tuaj (shihni [Eksportimi](#exporting)) dhe bashkëngjitni skedarin `.txt` te raporti juaj: raportoni gabimet e MT_SW përmes **Cilësimet → Raporto një gabim ose ide** (Discord-i ynë, grupet dhe mesh-i); vetëm kur gabimi ndodh edhe në aplikacionin origjinal, mund ta raportoni te [gjurmuesi i problemeve të Meshtastic-Android](https://github.com/meshtastic/Meshtastic-Android/issues). Një regjistrim që mbulon momentin kur ndodhi problemi e kthen "nuk punon" në diçka që një zhvillues realisht mund ta gjurmojë.
 
-## The two tabs
+## Dy skedat
 
-The Debug Panel has three tabs:
+Paneli i debugimit ka katër skeda (**Regjistrat e pajisjes** është shtesë e MT_SW):
 
-- **Packets** — the decoded mesh traffic your node has sent and received (protocol-level messages). Useful for diagnosing mesh and routing behavior.
-- **App logs** — the app's own diagnostic log (Android _logcat_), including warnings, errors, and stack traces from the app itself. This is usually what a bug report needs.
-- **Mirror** — a live view of the connected node's screen with remote controls; see [Mirror](#mirror).
+- **Paketat** — trafiku i dekoduar i mesh-it që nyja juaj ka dërguar dhe marrë (mesazhe në nivel protokolli). Është e dobishme për diagnostikimin e sjelljes së mesh-it dhe të drejtimit.
+- **Regjistrat e aplikacionit** — regjistri diagnostikues i vetë aplikacionit (Android *logcat*), përfshirë paralajmërimet, gabimet dhe gjurmët e gabimeve nga vetë aplikacioni. Zakonisht kjo është ajo që i duhet një raporti gabimi.
+- **Regjistrat e pajisjes** — regjistra të drejtpërdrejtë që dërgon vetë pajisja (njëlloj si në portën e saj serike), me kërkim, ngjyra sipas nivelit dhe eksport. Së pari aktivizoni "Regjistrat e debugimit" te cilësimet e sigurisë së pajisjes. Përmes Bluetooth punon me çdo firmware; përmes Wi-Fi dhe USB vetëm me firmware të MT_SW.
+- **Pasqyrimi** — pamje e drejtpërdrejtë e ekranit të nyjes së lidhur me kontrolle nga larg; shihni [Pasqyrimi](#mirror).
 
-The **Packets** and **App logs** tabs each have their own **export** button and produce their own file, so you can grab whichever is relevant — or both.
+Skedat **Paketat** dhe **Regjistrat e aplikacionit** kanë secila butonin e vet **eksporto** dhe krijojnë skedarin e tyre, kështu që mund të merrni atë që ju intereson — ose të dyja.
 
-## Viewing packets
+## Shikimi i paketave
 
-The **Packets** tab lists each logged packet; tap one to expand it, including its decoded payload where there is one.
+Skeda **Paketat** liston çdo paketë të regjistruar; prekeni një për ta zgjeruar, përfshirë ngarkesën e dekoduar kur ka një.
 
-- **Search** — type in **Search in logs…** to highlight matches, and step between them with the arrows.
-- **Filters** — add your own text filters, or pick from **Preset Filters**: your own node ID, the broadcast address `!ffffffff`, `decoded`, today's date, and each port name. The match toggle switches between matching any filter and matching all of them.
-- **Settings** — the gear icon shows **Store mesh logs**, which turns writing packets to the log on or off, and **MeshLog retention period**, from one hour to a year, or **Never delete logs**.
-- **Clear Logs** — the delete icon removes every stored packet, after you confirm.
+- **Kërkimi** — shkruani te **Kërko në regjistra…** për të theksuar përputhjet, dhe kaloni mes tyre me shigjetat.
+- **Filtrat** — shtoni filtrat tuaj me tekst, ose zgjidhni nga **Filtrat e gatshëm**: ID-në e nyjes tuaj, adresën e transmetimit `!ffffffff`, `decoded`, datën e sotme, dhe çdo emër porte. Ndërrimi i përputhjes kalon nga përputhja me çdo filtër te përputhja me të gjithë.
+- **Cilësimet** — ikona e ingranazhit shfaq **Ruaj regjistrat e mesh-it**, që e ndez ose e fik shkrimin e paketave në regjistër, dhe **Periudha e mbajtjes së MeshLog**, nga një orë deri në një vit, ose **Mos fshi kurrë regjistrat**.
+- **Pastro regjistrat** — ikona e fshirjes heq çdo paketë të ruajtur, pasi të konfirmoni.
 
-## Viewing app logs
+## Shikimi i regjistrave të aplikacionit
 
-The **App logs** tab shows the most recent log lines from **this app only** — never other apps on your phone.
+Skeda **Regjistrat e aplikacionit** shfaq rreshtat më të fundit të regjistrit **vetëm nga ky aplikacion** — kurrë nga aplikacionet e tjera në telefonin tuaj.
 
-- **Search** — type in the search box to filter to matching lines.
-- **Level filter** — the **V / D / I / W / E** chips toggle Verbose, Debug, Info, Warn, and Error lines. Tap a level to hide it; tap again to bring it back. Fatal lines are always shown.
-- **Refresh** — the refresh icon re-reads the latest logs.
+- **Kërkimi** — shkruani në kutinë e kërkimit për të filtruar rreshtat që përputhen.
+- **Filtri i nivelit** — çipat **V / D / I / W / E** ndërrojnë rreshtat Verbose, Debug, Info, Warn dhe Error. Prekni një nivel për ta fshehur; prekeni përsëri për ta kthyer. Rreshtat Fatal shfaqen gjithmonë.
+- **Rifresko** — ikona e rifreskimit lexon sërish regjistrat më të fundit.
 
-Error and warning lines are tinted so problems stand out.
+Rreshtat e gabimeve dhe paralajmërimeve janë me ngjyrë, që problemet të dallohen.
 
-## Mirror
+## Pasqyrimi
 
-The **Mirror** tab shows the screen of the connected node. It reads **Not connected to a device.** with no connection, and **Screen mirroring needs newer firmware** when the node does not report a display; the D-pad still sends keys in that case.
+Skeda **Pasqyrimi** shfaq ekranin e nyjes së lidhur. Shfaq **Nuk jeni lidhur me një pajisje.** kur nuk ka lidhje, dhe **Pasqyrimi i ekranit kërkon firmware më të ri** kur nyja nuk raporton një ekran; në atë rast tastierat e drejtimit ende dërgojnë tastet.
 
-- **Mirror off / Mirroring** — the switch streams the screen continuously, and **Refresh** fetches one frame. On an e-ink display prefer **Refresh**, since the screen updates slowly.
-- **D-pad** — arrow keys, **OK**, and **Back** press the node's buttons.
-- **Keyboard** — the **Keyboard** chip captures keys: arrows navigate, Enter is OK, Esc is back, and typed text reaches the node. On a node without a touch panel, tapping the mirrored screen toggles it too. On a touch-capable node, a tap or touch & hold on the image sends a touch, and a swipe sends one direction.
+- **Pasqyrimi i fikur / Pasqyrohet** — ndërruesi transmeton ekranin vazhdimisht, dhe **Rifresko** merr një kornizë. Në një ekran e-ink preferoni **Rifresko**, sepse ekrani përditësohet ngadalë.
+- **Tastiera e drejtimit** — tastet me shigjeta, **OK** dhe **Prapa** shtypin butonat e nyjes.
+- **Tastiera** — çipi **Tastiera** kap tastet: shigjetat lëvizin, Enter është OK, Esc është prapa, dhe teksti i shkruar arrin te nyja. Te një nyje pa panel prekës, prekja e ekranit të pasqyruar e ndez ose e fik edhe ajo. Te një nyje me prekje, një prekje ose prekje e mbajtur mbi imazh dërgon një prekje, dhe një lëvizje me gisht dërgon një drejtim.
 
-Mirroring stops when you leave the tab, and the controls are off on a managed node.
+Pasqyrimi ndalet kur largoheni nga skeda, dhe kontrollet janë të fikura te një nyje e menaxhuar.
 
-Mirroring needs firmware newer than 2.8.2 on a node running BaseUI. InkHUD nodes can't be mirrored, and Meshtastic UI (MUI) nodes only on firmware built with MUI mirroring, which no release enables, and only on boards that can also run BaseUI. An MUI node streams to one connection at a time, so a second app gets no picture until the first stops.
+Pasqyrimi kërkon firmware më të ri se 2.8.2 në një nyje që punon me BaseUI. Nyjet InkHUD nuk mund të pasqyrohen, dhe nyjet Meshtastic UI (MUI) vetëm me firmware të ndërtuar me pasqyrim MUI, që asnjë publikim nuk e aktivizon, dhe vetëm në pllaka që mund të punojnë edhe me BaseUI. Një nyje MUI transmeton në një lidhje në një kohë, prandaj një aplikacion i dytë nuk merr imazh derisa i pari të ndalet.
 
-## Exporting
+## Eksportimi
 
-Tap the **download** icon to save the current logs to a file. The app first shows a warning about what the file contains — confirm it, then choose where the file goes through the system file picker. The file is named with a timestamp (for example `meshtastic_logcat_20260701_143312.txt`) so repeated exports never overwrite each other. The same warning guards the **Packets** tab export.
+Prekni ikonën **shkarko** për të ruajtur regjistrat aktualë në një skedar. Aplikacioni së pari shfaq një paralajmërim për atë që përmban skedari — konfirmojeni, pastaj zgjidhni ku shkon skedari përmes zgjedhësit të skedarëve të sistemit. Skedari emërohet me një vulë kohore (për shembull `meshtastic_logcat_20260701_143312.txt`), kështu që eksportimet e përsëritura nuk e mbishkruajnë njëri-tjetrin. I njëjti paralajmërim mbron edhe eksportin e skedës **Paketat**. Pas paralajmërimit aplikacioni pyet për formatin: tekst ose JSON (të njëjtat të dhëna, pa çelësa dhe fjalëkalime, në formë të strukturuar), për regjistrat e paketave, regjistrat e pajisjes dhe logcat.
 
-Attach that file to your GitHub issue.
+Bashkëngjitni atë skedar te raporti juaj (shihni më lart ku ta dërgoni).
 
-> 🔒 **Privacy:** Exports automatically **redact** private keys, admin keys, session passkeys, and channel PSKs, and suppress raw packet bytes. Everything else stays — the file can contain your message text, precise locations, and node details. Read it before sharing it publicly, and share privately if you have any doubt.
+> 🔒 **Privatësia:** Eksportet **heqin automatikisht** çelësat private, çelësat e administratorit, kodet e sesionit dhe PSK-të e kanaleve, dhe pengojnë bajtet e papërpunuara të paketave. Gjithçka tjetër mbetet — skedari mund të përmbajë tekstin e mesazheve tuaja, vendndodhje të sakta dhe të dhëna për nyjet. Lexojeni para se ta ndani publikisht, dhe ndajeni privatisht nëse keni dyshim.
 
-## Desktop
+## Kompjuteri
 
-The desktop app has no system logcat, so the **App logs** tab shows the app's own captured log output instead. Search, filtering, and export work the same way. Release builds capture Info, Warn, and Error lines; Verbose and Debug lines appear only in development builds.
+Aplikacioni për kompjuter nuk ka logcat të sistemit, prandaj skeda **Regjistrat e aplikacionit** shfaq në vend të tij daljen e regjistrit të vetë aplikacionit. Kërkimi, filtrimi dhe eksporti funksionojnë në të njëjtën mënyrë. Versionet e publikuara regjistrojnë rreshtat Info, Warn dhe Error; rreshtat Verbose dhe Debug shfaqen vetëm në versionet e zhvillimit.
 
-## Related Topics
+## Tema të lidhura
 
-- [Help & In-App Docs](help-and-docs) — reading this documentation offline inside the app
-- [Connections](connections) — if the problem is getting connected to your node in the first place
+- [Ndihma dhe dokumentacioni brenda aplikacionit](help-and-docs) — leximi i kësaj dokumentacioni jashtë linje, brenda aplikacionit
+- [Lidhjet](connections) — nëse problemi është që të lidheni fare me nyjen tuaj

@@ -1,6 +1,6 @@
 ---
-title: Map & Waypoints
-parent: User Guide
+title: Harta dhe pikat e referimit
+parent: Udhëzuesi i përdoruesit
 nav_order: 6
 last_updated: 2026-12-22
 description: View node positions on the map, create and share waypoints, manage map layers, Site Planner and signal surveys, and control position sharing and privacy.
@@ -16,264 +16,239 @@ aliases:
   - kml
 ---
 
-# Map & Waypoints
+# Harta dhe pikat e referimit
 
-The Map screen shows the geographic positions of nodes on your mesh, along with shared waypoints.
+Ekrani i Hartës shfaq pozicionet gjeografike të nyjeve në mesh-in tuaj, bashkë me pikat e referimit të ndara.
 
-In the web app the map, node maps, tracks, the traceroute map and the discovery map work on MapLibre, and the [Site Planner](#site-planner) and [map layers](#map-layers) work there too. Imported files and coverage estimates last until you reload or close the browser tab, and `.kmz` files can't be imported. Offline terrain downloads are in the Android and desktop apps only, and offline maps and the AR mesh view on Android only.
+Në aplikacionin web harta, hartat e nyjeve, gjurmët, harta e traceroute dhe harta e zbulimit punojnë mbi MapLibre, dhe [Planifikuesi i vendit](#site-planner) dhe [shtresat e hartës](#map-layers) punojnë edhe ato atje. Skedarët e importuar dhe vlerësimet e mbulimit zgjasin deri sa të rifreskoni ose mbyllni skedën e shfletuesit, dhe skedarët `.kmz` nuk mund të importohen. Hartat jashtë linje dhe shkarkimet e terrenit janë vetëm në aplikacionet Android dhe për kompjuter.
 
-## Map View
+## Pamja e hartës
 
-The map displays:
+Harta shfaq:
+- **Pozicionet e nyjeve** — shenja me ngjyra për çdo nyje që raporton vendndodhje
+- **Pikat e referimit** — pika interesi të ndara
+- **Pozicioni juaj** — vendndodhja juaj aktuale GPS
 
-- **Node positions** — colored markers for each node reporting location
-- **Waypoints** — shared points of interest
-- **Your position** — your current GPS location
+### Shenjat e nyjeve
 
-### Node Markers
+Çdo nyje që raporton një pozicion shfaqet si një shenjë **çipi i nyjes** që tregon emrin e shkurtër të nyjes. Çipi ka ngjyrën e identitetit të vet të nyjes (një ngjyrë e qëndrueshme e nxjerrë nga numri i nyjes) — i njëjti çip që përdoret në listën e nyjeve, kështu që një nyje duket njësoj kudo. Ngjyra e shenjës **nuk** tregon statusin në linjë/jashtë linje. Kur pozicioni i një nyjeje përditësohet drejtpërdrejt, shenja e saj pulson shkurtimisht. Prekja e një çipi hap detajet e asaj nyjeje.
 
-Each node that reports a position is shown as a **node chip** marker displaying the node's short name. The chip is colored by the node's own identity color (a stable color derived from its node number) — the same chip used in the node list, so a node looks the same everywhere. Marker color does **not** encode online/offline status. When a node's position updates live, its marker briefly pulses. Tapping a chip opens that node's details.
+### Kontrollet e hartës
 
-Nodes within 5 m of each other, which is common when they share a reduced position precision or sit at one site, are drawn as one chip with a count on its corner, showing a favorite or your own node when one is there. Tapping it lists every node at that spot, favorites first. Nearby markers are clustered as you zoom out. Tapping a cluster zooms in to fit its nodes, and a cluster whose nodes all share one spot lists them instead. With **Show Precision Circles** on, each spot's circle stays visible inside a cluster too.
+- **Zmadhimi** — me shtypje me dy gishta ose me butonat +/-
+- **Lëvizja** — tërhiqni për të eksploruar
+- **Qendra** — prekni butonin e vendndodhjes për të ndjekur pozicionin tuaj
+- **Prekja e nyjes** — prekni një shenjë nyjeje për të parë detajet
 
-### Map Controls
+Shiriti lundrues i veglave ofron qasje të shpejtë te busulla, zgjedhësit e llojit dhe shtresave të hartës, filtrat e nyjeve, Planifikuesi i vendit dhe gjurmimi i vendndodhjes. Prekni busullën për ta orientuar sërish me veriun lart, ose prekni butonin e vendndodhjes për të ndjekur pozicionin tuaj aktual. Ndërsa harta ju ndjek, busulla në vend të kësaj e ndez dhe e fik kyçjen e drejtimit, kështu që harta rrotullohet me telefonin. Te versionet **Google Play** i bashkohet edhe një buton rifreskimi ndërsa shfaqet një shtresë rrjeti; te **FOSS** dhe **Kompjuteri**, rifreskoni një shtresë rrjeti nga rreshti i vet në fletën e shtresave.
 
-- **Zoom** — pinch or use +/- buttons
-- **Pan** — drag to explore
-- **Center** — tap the location button to follow your position
-- **Node tap** — tap a node marker to view details
+![Shiriti lundrues i hartës me kontrollet e busullës, filtrit, rifreskimit dhe vendndodhjes](../../assets/screenshots/map_controls_overlay.png)
 
-The floating toolbar provides quick access to the compass, the map type and layers pickers, node filters, Site Planner, and location tracking. Tap the compass to reorient north-up, or tap the location button to follow your current position. While the map follows you, the compass instead turns heading lock on and off, so the map rotates with the phone. On **Google Play** builds a refresh button joins them while a network layer is showing; on **FOSS** and **Desktop**, refresh a network layer from its own row in the layers sheet instead.
+### Filtrimi i hartës
 
-![Map floating toolbar with compass, filter, refresh, and location controls](../../assets/screenshots/map_controls_overlay.png)
+Prekni butonin e filtrit në shiritin lundrues për të hapur **Filtro hartën**. **Shfaqja** kontrollon çfarë vizatohet: **Vetëm të preferuarat**, **Shfaq pikat e referimit**, **Shfaq rrathët e saktësisë**, dhe një rrëshqitës që fsheh nyjet nga të cilat nuk është dëgjuar së fundmi. **Rolet e nyjeve** është një çip për çdo rol pajisjeje, plus **Të gjitha** për të shfaqur çdo rol; një çip i zgjedhur do të thotë se ai rol shfaqet. **Nyjet** e ngushton edhe më shumë me **Fshih nyjet jashtë linje**, **Shfaq vetëm nyjet e drejtpërdrejta**, **Vetëm të nënshkruara**, **Vetëm të enkriptuara**, **Përjashto MQTT**, **Shfaq nyjet e injoruara**, dhe **Përfshi të panjohura** — të njëjtat rregulla si [ndërruesit e filtrit](nodes) të listës së nyjeve.
 
-### Filtering the Map
+Një pikë në butonin e filtrit do të thotë se të paktën një filtër po fsheh nyje — kontrolloni atë përpara se të konkludoni se mesh-i është i heshtur. Fikja e **Shfaq pikat e referimit** fsheh çdo pikë referimi, duke përfshirë edhe tuajat. **Shfaq nyjet e injoruara** i shton ato në hartë në vend që të shfaqë vetëm ato — ndryshe nga **Shfaq vetëm nyjet e injoruara** të listës së nyjeve.
 
-Tap the filter button in the floating toolbar to open **Filter map**. **Display** controls what is drawn: **Only Favorites**, **Show Waypoints**, **Show Precision Circles**, and a slider that hides nodes not heard from recently. **Node roles** is a chip per device role, plus **All** to show every role; a selected chip means that role is shown. **Nodes** narrows the set further with **Hide offline nodes**, **Only show direct nodes**, **Signed only**, **Encrypted only**, **Exclude MQTT**, **Show ignored nodes**, and **Include unknown** — the same rules as the node list's [filter toggles](nodes).
+## Pamja AR e mesh-it
 
-A dot on the filter button means at least one filter is hiding nodes — check it before concluding the mesh is quiet. Turning **Show Waypoints** off hides every waypoint, including your own. **Show ignored nodes** adds them to the map rather than showing only them — unlike the node list's **Only show ignored Nodes**.
+Pamja e mesh-it vizaton nyjet dhe pikat e referimit mbi kamerën e telefonit, secila në drejtimin dhe lartësinë ku ndodhet, me largësinë e saj dhe moshën e pozicionit të saj. Ajo ka nevojë për kamerën e pasme dhe një sensor orientimi, prandaj shfaqet vetëm në telefonët Android që i kanë të dyja, si te versionet Google Play ashtu edhe FOSS. Nuk është e disponueshme në Kompjuter. Kur hapet, kërkon qasje në kamerë dhe pastaj në vendndodhje.
 
-## AR mesh view
+Prekni butonin e pamjes së mesh-it (**Hap pamjen e mesh-it**) mes butonave të hartës, pranë planifikuesit, për të parë të gjithë mesh-in. Pamja hapet fillimisht si **panorama e terrenit**: horizonti përreth, siç shihet nga vendi ku ndodhet nyja juaj (pozicioni dhe lartësia e saj), me nyjet e vendosura përballë tij. Vendin e ndryshoni me butonin "Nga": nyja juaj (parazgjedhja), ky telefon, çdo nyje tjetër me pozicion, ose një pozicion të shkruar me dorë. Lartësia e antenës llogaritet si parazgjedhje nga lartësia mbi nivelin e detit të nyjes ("Nga nyja") dhe mund të caktohet me dorë (2, 5, 10, 20, 30 m). Nyjet vizatohen si në hartë (një shenjë me ngjyrë me emrin e shkurtër), me një kontur **jeshil** kur qëndrojnë mbi kreshtën përballë tyre dhe **të kuq** kur një kreshtë i fsheh. Tërhiqni për të rrotulluar pamjen, zgjidhni gamën e terrenit (2, 5, 15, 25, 40, 80 ose 100 km; ajo vetëm ngarkon terrenin), dhe veç e veç "Nyjet deri në" (25, 50, 100, 200, 500 ose 1000 km; 100 km si parazgjedhje; nyjet përtej gamës së terrenit vizatohen akoma dhe fshihen vetëm nga kodrat brenda terrenit të ngarkuar), dhe prekni një nyje për të hapur detajet e saj. "Opsionet" cakton lartësinë e antenave të nyjeve të shfaqura, faktorin e horizontit radio (4/3, ose 1 për një faktor krejt gjeometrik), fushën e shikimit (60°–360°), dhe shfaqjen vetëm të nyjeve në shikim dhe të emrave. Te "Opsionet" mund të ndezni edhe **Ndërtesat** (fikur si parazgjedhje): horizonti ngrihet nga ndërtesat e OpenStreetMap. I shkarkoni një herë ("Shkarko ndërtesat", përreth pajisjes tuaj të lidhur: çdo ndërtesë deri në 15 km, vetëm ato të larta — tetë kate ose 20 m e lart — në 25, 50 ose 100 km), dhe lexohen nga pajisja, kështu që hapja e panoramës mbetet e shpejtë; "Fshi ndërtesat e ruajtura" i heq ato. Është vetëm gjeometri: një nyje në shikim mund të jetë akoma jashtë rrezes radio, çfarë vendos profili i lidhjes te planifikuesi. Terreni vjen nga i njëjti burim si planifikuesi (nevojitet interneti) dhe metoda nga pamja e Horizontit të MeshRF (GPL-3.0). Ikona e kamerës lart kalon te pamja e kamerës e përshkruar më poshtë, dhe nga kamera kthehet te panorama. Një gjurmë ose një traceroute hapet drejt e në pamjen e kamerës. Pamja filtrohet nga të njëjtat cilësime **Filtro hartën** si harta. Menuja e prekjes së gjatë të listës së nyjeve, faqja e detajeve të një nyjeje, fleta e busullës së saj, regjistri i pozicionit të saj dhe harta e traceroute gjithashtu e hapin pamjen. Të hapur nga një nyje, shfaq vetëm atë nyje, plus gjurmën ose rrugën nga e cila keni ardhur. Panorama rrotullohet me telefonin (butoni **Busulla**; prekja e pamjes e fik busullën që të shikoni me dorë). Butoni **Lëviz** shfaq të njëjtën hartë si ajo kryesore (harta bazë, zmadhimi, nyjet si shenja me ngjyra) me një kryq në mes: zhvendoseni dhe lëshoni, dhe panorama vizatohet sërish nga vendi i ri, kudo në zonë (**Kthehu te nyja ime** rikthen vendin e parazgjedhur). Ndërrimi **Vetëm të preferuarat** te "Opsionet" shfaq vetëm nyjet e preferuara. Nyjet që nuk raportojnë një pozicion të saktë marrin **rrathë saktësie**: një rreth në tokë në hartën e lëvizjes, një elips me madhësinë e pasigurisë në panoramë; fikini te "Opsionet". Gama, lartësitë e antenave, faktori i horizontit radio dhe gama e nyjeve mbahen mend. Pamja përdor të njëjtat ngjyra si pjesa tjetër e aplikacionit. "Opsionet" mbajnë edhe **Terrenin jashtë linje**: butoni "Ruaj terrenin" ruan në pajisje terrenin rreth vendit nga ku shikoni, për çdo gamë deri te ajo e zgjedhur te "Sa terren të ruhet" (2, 5, 15, 25, 40, 80 ose 100 km; 100 km si parazgjedhje) (zë nga rreth dhjetë deri në disa dhjetëra MB, dhe madhësia shfaqet). Terreni i ruajtur punon pa internet, dhe panorama dhe planifikuesi i lidhjes e përdorin të dy; "Fshi terrenin e ruajtur" e heq. Pamja e terrenit (kreshta të butësuara, mjegulla e luginave, tekstura e shkëmbit, pyjet, drita e ngrohtë e diellit të ulët) varet nga cilësimi **Cilësia e panoramës** te "Më shumë opsione": _Automatike_ (parazgjedhja: fillon me më të mirën dhe zbret vetë kur imazhi ngec), _Më e mira_, _Shumë e mirë_ ose _E mirë_ (e lehtë). Një zgjedhje manuale e fik modalitetin automatik. Kreshtat kanë një gradient xhami me kontur të lehtë; tekstura e shkëmbit dhe e pyjeve (kokrrizë dhe pyll i errët në shpatet) ndizet veç e veç me cilësimin **Tekstura e shkëmbit dhe e pyllit** (fikur si parazgjedhje).
 
-The mesh view draws nodes and waypoints over the phone's camera, each in the direction and at the height where it stands, with its distance and the age of its position. It needs a back camera and an orientation sensor, so it appears only on Android phones that have both, on Google Play and FOSS builds alike. It isn't available on Desktop. On opening, it asks for camera access and then location.
+- **Prekni** një nyje për të hapur faqen e saj të detajeve, ose një pikë referimi për të hapur informacionin e saj.
+- **Prekja e gjatë** e një nyjeje ose pike referimi për ta gjetur. Pamja tregon sa të kthehet dhe të ngrihet, telefoni bën zë kur i afroheni më shumë, dhe pulson një herë kur jeni në objektiv.
+- Një nyje, pozicioni i së cilës ka pasiguri që mbulon vendin tuaj, nuk ka drejtim të qartë, prandaj shkon në radarin në fund. Drejtoni telefonin poshtë për ta zmadhuar radarin.
+- Gardhet gjeografike të pikave të referimit kanë kontur, dhe pamja thotë kur jeni brenda njërit.
+- Sesionet e [matjes së sinjalit](#signal-survey) që shfaqen në hartë vizatohen në tokë rreth jush, me të njëjtat ngjyra, deri në rreth 300 m. Ndërsa një matje regjistron, pamja e thotë këtë me numrin e leximeve, që të ecni një rrugë dhe të shihni mbulimin duke u mbushur.
 
-Tap the mesh view button (**Open mesh view**) in the map's top bar to see the whole mesh, filtered by the same **Filter map** settings as the map. The node list's touch & hold menu, a node's detail page, its compass sheet, its position log, and a traceroute map open the view too. Opened from a node, it shows only that node, plus the track or route you came from.
+Kur pozicioni i telefonit tuaj nuk ka lartësi mbi nivelin e detit, objektivat qëndrojnë në të njëjtin nivel me ju, dhe pamja thotë se lartësia është e përafërt. Pa qasje në kamerë, ose kur telefoni është tepër i nxehtë, pamja vazhdon si busull.
 
-- **Tap** a node to open its detail page, or a waypoint to open its info.
-- **Touch & hold** a node or waypoint to find it. The view says how far to turn and tilt, the phone ticks as you turn closer, and it pulses once you are on target.
-- A node whose position uncertainty covers your own spot has no meaningful direction, so it goes on the radar at the bottom instead. Point the phone down to enlarge the radar.
-- Waypoint geofences are outlined, and the view says when you are inside one.
-- [Signal survey](#signal-survey) sessions shown on the map are painted on the ground around you, in the same colors, out to about 300 m. While a survey records, the view says so with its reading count, so you can walk a route and watch coverage fill in.
+## Pikat e referimit
 
-When your phone's position has no altitude, targets sit level with you and the view says elevation is approximate. Without camera access, or while the phone is too hot, the view carries on as a compass.
+Pikat e referimit janë pika interesi të ndara, të dukshme për të gjithë në mesh-in tuaj.
 
-## 3D map on Android XR
+### Krijimi i një pike referimi
 
-On an Android XR headset, the Google Play build adds a **Full Space** button. Full Space is the headset mode in which the app shares the room with 3D content. There the app stays as its own panel and gains a row of controls:
+Nyja juaj duhet të jetë e lidhur — harta injoron prekjen e gjatë kur nuk është, sepse ruajtja e një pike referimi do të thotë ta transmetosh atë.
 
-- **Home Space** leaves Full Space, and **3D map** opens or closes the terrain table.
-- **Map panel** docks the 2D map beside the app. **Open in panel**, at the top of a conversation or a node's details, docks that screen too, up to three at once. In Home Space it opens a separate window instead.
-- **MT_SW Hardware Showcase** puts your mesh's nodes on a wall rack and device models on a table, at real size.
-- **Passthrough** steps between the headset's own setting, a dimmed room and a hidden room, on headsets that let apps change it.
+1. Prekni gjatë hartën te vendndodhja e dëshiruar.
+2. Shkruani një emër dhe një përshkrim opsional.
+3. Zgjidhni një ikonë/emoji për pikën e referimit.
+4. Prekni **Dërgo** për ta ndarë me mesh-in.
 
-Turn a palm up to see a card with your node's name, connection, battery level and unread messages. Chirpy stands beside the app and reacts to messages, alerts and lost connections, and a new message plays a sound.
+Pikat e referimit transmetohen gjithmonë te i gjithë mesh-i në kanalin kryesor. Ndryshe nga një mesazh, një pikë referimi nuk mund t'i drejtohet një kanali të vetëm, as të dërgohet si mesazh direkt.
 
-Full Space asks for head tracking, and for hand tracking for the palm card. The showcase, setting the table on a desk and scanning QR codes ask for access to the room's surfaces. Everything else works if you refuse. FOSS builds run on a headset as the flat app only.
+### Vetitë e pikës së referimit
 
-**3D map** stands a terrain table beside the app, built from the positions your nodes have shared and centered on your connected node when it has a position. **Show in 3D** in a node's details opens the table centered on that node. The table shows:
+| Vetia | Përshkrimi |
+|----------|-------------|
+| Emri | Identifikues i shkurtër (maks. 29 karaktere) |
+| Përshkrimi | Përshkrim opsional më i gjatë |
+| Ikona | Emoji shenjë vizuale në hartë |
+| I kyçur | Nëse është i kyçur, vetëm krijuesi mund ta ndryshojë ose fshijë |
+| Skadimi | Datë dhe orë opsionale për heqje automatike |
+| Gardhi gjeografik | Zonë opsionale alarmi për hyrje/dalje — shihni [Gardhet gjeografike të pikave](#waypoint-geofences) |
 
-- the terrain in relief, with any of the 2D map's raster base maps draped over it, satellite first, or in elevation colors when you pick **Elevation**
-- elevation contours when you turn on **Contours**, in meters or feet by your [units setting](units-and-locale)
-- buildings, where a downloaded offline region reaches zoom 13 or closer
-- nodes as chips like the 2D map's, with routers and other infrastructure nodes standing as towers
-- comets that fly along the links from each node your node hears, colored by signal quality, and along both directions of the last traceroute that had a route
+### Skadimi i pikës së referimit
 
-The table's control panel holds the base map and **Elevation** chips, **Contours**, **Buildings** and a **Zoom** slider, plus the credits for what is on the table. **Buildings** appears only when a downloaded region has them. The terrain downloads as the table builds, so it needs a network connection; if that fails the app says the terrain could not be loaded. With no positioned nodes there is no area to show. Where no terrain data exists, the ground is drawn flat.
+Një pikë referimi mbetet deri sa të fshihet, përveç nëse ndezni **Skadon** te redaktuesi i pikës së referimit. Ndërrimi e fillon skadimin tetë orë më vonë; e ndryshoni me zgjedhësit **Data** dhe **Ora**. Kur kalon ai çast, pika e referimit hiqet, që i shkon shenjave të përkohshme si pikat e takimit, rreziqet ose vendet e takimit.
 
-## Waypoints
+Pikat e referimit të skaduara fshihen automatikisht nga harta, që të mos e mbushin ekranin. Numërimi i skadimit bazohet në orën absolute që zgjodhët, jo në një kohëzgjatje nga çasti kur pika u krijua ose u mor.
 
-Waypoints are shared points of interest, visible to everyone on your mesh.
+### Gardhet gjeografike të pikave të referimit
 
-### Creating a Waypoint
+Çdo pikë referimi mund të përcaktojë gjithashtu një **gardh gjeografik** — një zonë alarmi — që ju ose të tjerët të njoftoheni kur një nyje hyn ose del nga ai:
 
-Your node must be connected — the map ignores a touch & hold while it is not, because saving a waypoint means broadcasting it.
+1. Caktoni një **rreze të gardhit gjeografik** nga çipat e gatshëm (ose **Fikur** për ta çaktivizuar), ose prekni **Cakto zonën në hartë** për të vizatuar një zonë drejtkëndëshe me dorë.
+2. Pasi të jetë caktuar një zonë, ndizni **Njofto në hyrje** dhe/ose **Njofto në dalje**.
+3. Opsionalisht aktivizoni **Vetëm të preferuarat** për ta kufizuar alarmin te nyjet tuaja të preferuara.
 
-1. Touch & hold the map at the desired location.
-2. Enter a name and optional description.
-3. Choose an icon/emoji for the waypoint.
-4. Tap **Send** to share with the mesh.
+Meqenëse pikat e referimit (dhe gardhet e tyre gjeografike) transmetohen te i gjithë mesh-i, si parazgjedhje vetëm **krijuesi** njoftohet. Nëse dikush tjetër ju ndan një pikë referimi me gardh gjeografik, pamja e detajeve të saj ofron një zgjedhje **Më njofto për kalimet** që të merrni edhe ju alarme hyrjeje/daljeje për të.
 
-Waypoints always broadcast to the whole mesh on the primary channel. Unlike a message, a waypoint cannot be addressed to one channel or sent as a direct message.
+### Menaxhimi i pikave të referimit
 
-### Waypoint Properties
+- Prekni një pikë referimi për të parë emrin, përshkrimin dhe rrezen e gardhit gjeografik. Te versionet **Google Play** prekja e parë hap flluskën e informacionit të shenjës — prekeni flluskën për të hapur vetë pikën e referimit
+- **Pikat e kyçura** mund të ndryshohen në mesh vetëm nga nyja që i ka kyçur
+- Pikat e pakyçura mund t'i redaktojë çdo anëtar i mesh-it ndërsa jeni të lidhur me një nyje — ruajtja e ricakton pikën e referimit
+- Konfirmimi i fshirjes heq kopjen tuaj. Për ta hequr edhe nga harta e të tjerëve, zgjidhni **Fshi për të gjithë** te dialogu i fshirjes; ai kuadrat shfaqet vetëm për një pikë referimi që mund ta ndryshoni (e pakyçur, ose e kyçur nga ju) dhe vetëm ndërsa jeni të lidhur
 
-| Property   | Përshkrimi                                                                     |
-| ---------- | ------------------------------------------------------------------------------ |
-| Emri       | Short identifier (max 29 characters)                        |
-| Përshkrimi | Optional longer description                                                    |
-| Icon       | Visual marker emoji on the map                                                 |
-| I bllokuar | If locked, only the creator can edit or delete                                 |
-| Expiration | Optional auto-remove date and time                                             |
-| Geofence   | Optional enter/exit alert area — see [Waypoint Geofences](#waypoint-geofences) |
+## Shtresat e hartës
 
-### Waypoint Expiration
+Prekni ikonën e shtresave në hartë për të hapur **Menaxho shtresat e hartës**. Ajo importon mbivendosjet tuaja në formatin `.kml`, `.kmz` ose GeoJSON, përfshirë mbivendosjet tokësore KMZ (imazhe me koordinata gjeografike, si pllaka topografike ose ajrore të eksportuara), që shtrihen sipas kufijve të deklaruar. Shtoni një shtresë duke zgjedhur një skedar me **Shto shtresë**, duke hapur një skedar me MT_SW, ose duke e ndarë me aplikacionin nga një aplikacion tjetër. Një skedar i hapur ose i ndarë kështu refuzohet nëse është mbi 50 MB (10 MB për GeoJSON). **Shto shtresë rrjeti** në vend të kësaj merr një emër dhe një URL `https://` që tregon një skedar KML ose GeoJSON (`http://` punon edhe në Kompjuter, por në Android vetëm për `localhost`); kjo shtresë atëherë ka butonin e vet të rifreskimit në fletë. Fleta lëviz si një faqe e vetme, kështu që lista e shtresave mbetet e arritshme nën një listë të gjatë rajonesh të shkarkuara. Te versionet **Google Play** butoni i rifreskimit të shiritit rifillon të gjitha shtresat e rrjetit të dukshme njëherësh.
 
-A waypoint stays until it is deleted unless you turn on **Expires** in the waypoint editor. The switch starts the expiry eight hours out; change it with the **Date** and **Time** pickers. Once that time passes, the waypoint is removed, which suits temporary markers such as rally points, hazards, or meeting locations.
+Madhësia e një shtrese kufizohet për të mbrojtur memorien: një shtresë GeoJSON mbi 10 MB dhe një KML ose KMZ mbi 50 MB refuzohen në import dhe nuk vizatohen, dhe një skedar `.json` që nuk është GeoJSON refuzohet. Te versionet **Google Play**, një shtresë me më shumë detaje nga sa ka hartë vend për të vizatuar, lihet e pavizatuar, dhe një mesazh emëron shtresën.
 
-Expired waypoints are automatically hidden from the map so they don't clutter the display. The expiration countdown is based on the absolute time you picked, not a duration from when the waypoint was created or received.
+Shtresat e importuara listohen me një ndërrues për të shfaqur/fshehur secilën dhe një opsion për ta hequr. Çdo shtresë — e importuar ose mbivendosje e integruar — ka rrëshqitësin e vet të opacitetit ndërsa është e ndezur, kështu që një mbivendosje mund të zbehet në vend që vetëm të fiket. Kjo punon te versioni Google Play, te versioni FOSS, dhe te **Kompjuteri**, që ndan të njëjtin depo shtresash dhe zgjedhësin e skedarëve.
 
-### Waypoint Geofences
+### Planifikuesi i vendit
 
-Any waypoint can also define a **geofence** — an alert area — so you or others get notified when a node enters or leaves it:
+**Planifikuesi i vendit** vlerëson mbulimin RF për një transmetues dhe e vizaton në hartë si një mbivendosje me ngjyra. E hapni nga butoni i Planifikuesit të vendit në shiritin e hartës, ose nga faqja e detajeve të një nyjeje me **Vlerëso mbulimin** (shfaqet vetëm për nyjet me pozicion të njohur). Formulari ka katër seksione:
 
-1. Set a **geofence radius** from the preset chips (or **Off** to disable), or tap **Set area on map** to draw a custom rectangular area instead.
-2. Once a region is set, toggle **Notify on enter** and/or **Notify on exit**.
-3. Optionally enable **Favorites only** to limit alerts to your favorited nodes.
+- **Vendi / Transmetuesi**: emri, gjerësia dhe gjatësia gjeografike, **Fuqia TX (W)**, **Frekuenca (MHz)**, **Lartësia e antenës (m)** dhe **Fitimi i antenës (dBi)**. Çipat si **Përdor vendndodhjen aktuale të nyjes** dhe **Përdor qendrën e hartës** i plotësojnë koordinatat.
+- **Marrësi**: **Ndjeshmëria e marrësit (dBm)** dhe **Lartësia e marrësit (m)**.
+- **Opsionet e simulimit**: **Rrezja maksimale (km)**, nga 1 deri në 150.
+- **Shfaqja**: **Paleta e ngjyrave**.
 
-Since waypoints (and their geofences) are broadcast to the whole mesh, only the **creator** is alerted by default. If someone else shares a geofenced waypoint with you, its detail view offers a **Notify me of crossings** opt-in so you can also receive enter/exit alerts for it.
+Prekni **Vlerëso mbulimin** për ta nisur. Aplikacioni e llogarit vlerësimin vetë, duke përdorur modelin e përhapjes ITU-R P.1812 mbi terrenin e Mapterhorn, si në versionet Google Play, FOSS, Kompjuter dhe në aplikacionin web. Terreni shkarkohet herën e parë që vlerësohet një zonë, kështu që ky hap kërkon lidhje me rrjetin; nëse dështon, formulari kthehet me një shënim për të kontrolluar lidhjen tuaj. Vlerësimi i përfunduar shtohet nën **Menaxho shtresat e hartës** si një shtresë vlerësimi mbulimi, dhe harta lëviz te ajo.
 
-### Managing Waypoints
+### Matja e sinjalit
 
-- Tap a waypoint to see its name, description, and geofence radius. On **Google Play** builds the first tap opens the marker's info bubble — tap the bubble to open the waypoint itself
-- **Locked waypoints** can only be changed on the mesh by the node that locked them
-- Unlocked waypoints can be edited by any mesh member while connected to a node — saving re-broadcasts the waypoint
-- Confirming a delete removes your own copy. To remove it from everyone else's map too, select **Delete for everyone** in the delete dialog; that box appears only for a waypoint you may change (unlocked, or locked by you) and only while you are connected
+Planifikuesi i vendit parashikon mbulimin; **Matja e sinjalit** e mat atë. Ndizni **Regjistro** në fund të fletës së shtresave, pastaj ecni ose vozitni me pajisjen tuaj. Çdo paketë që pajisja dëgjon përmes LoRa regjistrohet me fuqinë e sinjalit (RSSI dhe SNR) dhe vendndodhjen e telefonit tuaj në atë çast. Matja vetëm dëgjon: nuk dërgon asgjë në mesh.
 
-## Map Layers
+![Kontrollet e matjes së sinjalit që regjistrojnë një sesion, me legjendën e ngjyrave, ndërruesin e harta termike dhe dy sesione të listuara](../../assets/screenshots/map_signal_survey.png)
 
-Tap the layers icon on the map to open **Manage Map Layers**. It imports your own overlays in `.kml`, `.kmz`, or GeoJSON format, including KMZ ground overlays (georeferenced images, such as exported topo or aerial tiles), which drape at their stated bounds. Add one by picking a file with **Add Layer**, opening a file with MT_SW, or sharing it into the app from another app. A file opened or shared this way is refused if it is over 50 MB (10 MB for GeoJSON). **Add Network Layer** instead takes a name and an `https://` URL pointing at a KML or GeoJSON file (`http://` also works on Desktop, but on Android only for `localhost`); that layer then carries its own refresh button in the sheet. The sheet scrolls as one page, so the layer list stays reachable under a long list of downloaded regions. On **Google Play** builds the toolbar's refresh button re-fetches every visible network layer at once.
+Çdo herë që ndizni **Regjistro** fillon një sesion të ri, dhe fikja e tij e mbyll. Sesioni vizatohet në hartë ndërsa regjistrohet: katrorë me ngjyra përgjatë rrugës tuaj, secili që përfaqëson leximin më të qartë të marrë brenda tij. Katrorët janë rreth 50 m të gjerë në nivelin e rrugës dhe rriten kur zmadhoni, prandaj një matje mbetet e dukshme në shkallë qyteti.
 
-A layer's size is capped to protect memory: a GeoJSON layer over 10 MB and a KML or KMZ over 50 MB are refused at import and not drawn, and a `.json` file that isn't GeoJSON is refused. On **Google Play** builds, a layer with more detail than the map has room to draw is left undrawn, and a message names the layer.
+- **Ngjyrat** vlerësojnë SNR-in më të mirë të katrorit krahasuar me presetin e modemit ku u regjistrua sesioni, e njëjta vlerësim që përdor matësi i sinjalit: jeshile do të thotë e mirë, e verdhë e mesme, portokalli e dobët, dhe e kuqe shumë e dobët për t'u mbështetur. Shihni [Si punon matësi i sinjalit](signal-meter).
+- **Prekni një katror** për SNR-in dhe RSSI-n e tij, sa lexime përmban, sa nyje janë dëgjuar aty, dhe kur mbërriti i fundit. Vija shkojnë nga katrori te çdo nyje e dëgjuar drejtpërdrejt aty, me ngjyrën e sinjalit të asaj nyjeje, që të shihni cila nyje mbulon cilën rrugë. Një vijë përfundon aty ku nyja raporton pozicionin e vet, me saktësinë që ndan; një nyje që nuk ndan pozicion nuk merr vijë.
+- **Shfaq si hartë termike** i zëvendëson katrorët me një shkëlqim të butë në të njëjtat ngjyra. Çdo ngjyrë shkëlqen aty ku rruga kaloi nëpër katrorë me atë vlerësim, kështu që një vend ku qëndruat për një kohë nuk shkëlqen më fort se një ku kaluat me makinë. Katrorët nuk mund të preken ndërsa shfaqet harta termike.
+- **Te [pamja AR e mesh-it](#ar-mesh-view)** sesionet e dukshme vizatohen në tokë rreth jush.
+- **Sesionet** listohen nën ndërrues, më të rejat e para. Syri shfaq ose fsheh një sesion në hartë, butoni i shkarkimit eksporton leximet e tij si CSV në një skedar që zgjidhni, dhe koshi e fshin atë.
 
-Imported layers are listed with a toggle to show/hide each one and an option to remove it. Each layer — imported or built-in overlay — carries its own opacity slider while it is switched on, so an overlay can be faded back rather than only switched off. This works on the Google Play build, the FOSS build, and **Desktop**, which shares the same layer store and file picker.
+Regjistrimi është i fikur deri sa ta ndizni, dhe mbetet i ndezur deri sa ta fikni ose deri sa mbyllet aplikacioni, kështu që vazhdon të përdorë vendndodhjen ndërsa aplikacioni punon në sfond. Leximet mbahen për çdo pajisje. Ato mbeten në pajisjen tuaj përveç nëse i eksportoni, dhe përfshihen në kopjen rezervë të bazës së të dhënave. Një lexim vendoset aty ku është pajisja: nga GPS-i i vet pajisjes kur fiksimi i fundit i saj është më i ri se 15 sekonda, përndryshe nga fiksimi i telefonit tuaj nëse është më i ri se 15 sekonda dhe i saktë deri në 50 m, ose nuk raporton fare saktësi. Një pajisje me pozicion fiks, ose një GPS që raporton se është e palëvizur, vendoset te ai pozicion. Për një pajisje të lidhur përmes rrjetit, vendndodhja e telefonit përdoret vetëm kur pajisja nuk raporton pozicion të vet, sepse pajisja mund të jetë diku tjetër. Me asnjërin, asgjë nuk regjistrohet; rreshti nën **Regjistro** thotë çfarë mungon, me një buton për të dhënë qasje ose për të hapur cilësimet e vendndodhjes. Regjistrimi pauzohet edhe kur asnjë pajisje nuk është e lidhur dhe për 15 sekondat e para pas lidhjes. Matja e sinjalit punon në Android, iPhone/iPad dhe kompjuter. Një kompjuter nuk ka vendndodhje të vet, prandaj përdor vetëm pozicionin GPS të pajisjes së lidhur; deri sa pajisja të ketë raportuar një, rreshti nën **Regjistro** thotë se po pret.
 
-### Site Planner
+## Ndarja e pozicionit
 
-**Site Planner** estimates RF coverage for a transmitter and draws it on the map as a color-coded overlay. Open it from the Site Planner button in the map toolbar, or from a node's detail page with **Estimate coverage** (shown only for nodes with a known position). The form has four sections:
+### Aktivizimi i ndarjes së pozicionit
 
-- **Site / Transmitter**: name, latitude and longitude, **TX power (W)**, **Frequency (MHz)**, **Antenna height (m)**, and **Antenna gain (dBi)**. Chips such as **Use current node location** and **Use map center** fill in the coordinates.
-- **Receiver**: **Receiver sensitivity (dBm)** and **Receiver height (m)**.
-- **Simulation Options**: **Max range (km)**, from 1 to 150.
-- **Display**: **Color palette**.
+Nyja juaj ndan pozicionin e vet GPS bazuar në:
+- **Intervali i transmetimit** — ndan pozicionin me një kohëmatës fiks
+- **Pozicioni i zgjuar** — ndan vetëm kur keni lëvizur mjaft larg; **Intervali minimal** cakton hapësirën më të shkurtër mes transmetimeve dhe **Distanca minimale** sa duhet të lëvizni
+- **Pozicioni fiks** — publikon një gjerësi, gjatësi dhe lartësi që shkruani me dorë në vend të leximit GPS
+- **Modaliteti GPS** — **Aktivizuar**, **Çaktivizuar**, ose **Nuk ekziston** në këtë harduer; ofrohet vetëm kur **Pozicioni fiks** është i fikur
 
-Tap **Estimate coverage** to run it. The app computes the estimate itself, using the ITU-R P.1812 propagation model over Mapterhorn terrain, on Google Play, FOSS, Desktop, and the web app alike. The terrain downloads the first time an area is estimated, so that step needs a network connection; if it fails, the form comes back with a note to check your connection. The finished estimate is added under **Manage Map Layers** as a coverage estimate layer, and the map moves to it.
+Konfiguroni sjelljen e pozicionit te **Cilësimet → Konfigurimi i pajisjes → Pozicioni**, dhe ruajtja e tij rinis nyjen. Pa lidhje, ekrani hapet vetëm për lexim, me një kërkesë për t'u lidhur para se të ndryshoni çdo gjë. Për listën e plotë të fushave, shihni [Cilësimet — Pajisja dhe përdoruesi](settings-radio-user).
 
-### Signal Survey
+### Konsiderata të privatësisë
 
-Site Planner predicts coverage; **Signal survey** measures it. Turn on **Record** at the bottom of the layers sheet, then walk or drive with your radio. Each packet the radio hears over LoRa is logged with its signal strength (RSSI and SNR) and your phone's location at that moment. The survey only listens: it sends nothing onto the mesh.
+> 🔒 **Privatësia:** Të dhënat e pozicionit transmetohen te të gjitha nyjet në kanalin tuaj. Nëse nuk doni që vendndodhja juaj të ndahet, vendosni **Modaliteti GPS** në **Çaktivizuar**, ose përdorni një **Pozicion fiks** diku tjetër. Për të vazhduar ndarjen e një pozicioni pa u gjetur saktësisht, redaktoni kanalin te **Cilësimet → Kanalet**, fikni **Vendndodhjen e saktë**, dhe caktoni rrëshqitësin nën të — atëherë kanali publikon një zonë të përafërt, shfaqur si ± një distancë, në vend të një pike të saktë. Një kanal që nuk është enkriptuar me siguri (një çelës një-bajtësh, çelësi i parazgjedhur, ose pa çelës në kanalin kryesor ose në një kanal dytësor kur kryesori është një nga këto) nuk mund të mbajë vendndodhje të saktë: ndërruesi çaktivizohet me "Nuk ofrohet në një kanal që nuk është enkriptuar me siguri", dhe rrëshqitësi ndalet te 15 bit.
 
-![Signal survey controls recording a session, with the color legend, the heatmap switch, and two sessions listed](../../assets/screenshots/map_signal_survey.png)
+## Burimet e hartës
 
-Each time you turn **Record** on starts a new session, and turning it off ends it. The session draws on the map as it records: colored squares along your route, each standing for the clearest reading taken inside it. Squares are about 50 m across at street level and grow as you zoom out, so a survey stays visible at city scale.
+Çdo version ofron një zgjedhës të hartës bazë nga shiriti i hartës. Versionet **Google Play** hapen me llojet e
+vetë hartës së Google; versionet **FOSS** dhe **Kompjuteri** hapen me stilet vektoriale të MapLibre. Më poshtë në zgjedhësin e hartës
+bazë, të tre ofrojnë të njëjtat harta bazë rastër:
 
-- **Colors** rate the square's best SNR against the modem preset the session was recorded on, the same rating the signal meter uses: green is good, yellow fair, orange bad, and red too weak to rely on. See [How the Signal Meter Works](signal-meter).
-- **Tap a square** for its SNR and RSSI, how many readings it holds, how many nodes were heard there, and when the last one arrived. Lines run from the square to each node heard there directly, in the color of that node's signal, so you can see which node covers which street. A line ends where the node reports its position, at the precision it shares; a node that shares no position gets no line.
-- **Show as heatmap** swaps the squares for a smooth glow in the same colors. Each color glows where the route passed through squares of that rating, so a spot you stood at for a while glows no brighter than one you drove past. Squares cannot be tapped while the heatmap shows.
-- **In the [AR mesh view](#ar-mesh-view)** the visible sessions are painted on the ground around you.
-- **Sessions** are listed under the switch, newest first. The eye shows or hides a session on the map, the download button exports its readings as CSV to a file you choose, and the trash deletes it.
+| Harta bazë | Shënime |
+| --- | --- |
+| Normale / Satelitore / Terreni / Hibride | Vetëm Google Play — llojet e vetë hartës së Google |
+| Liberty | Parazgjedhja në FOSS dhe Kompjuter. Hartë vektoriale rrugësh |
+| Positron | Vetëm FOSS dhe Kompjuter. Hartë vektoriale me kontrast të ulët; i mban shenjat e nyjeve të lexueshme mbi të |
+| Dark | Vetëm FOSS dhe Kompjuter. Hartë vektoriale e përshtatshme për tema të errëta |
+| OpenStreetMap | Pllaka klasike rrugësh rastër |
+| OpenTopoMap | Topografike rastër |
+| USGS Topo / USGS Imagery | Vetëm mbulimi i SHBA-së |
+| Esri Topo / Esri Imagery | Imazhe topografike dhe satelitore |
 
-Recording is off until you turn it on, and stays on until you turn it off or the app shuts down, so it keeps using location while the app runs in the background. Readings are kept per radio. They stay on your device unless you export them, and they are included in a database backup. A reading is placed where the radio is: by the radio's own GPS while its last fix is under 15 seconds old, otherwise by your phone's fix if that is under 15 seconds old and accurate to 50 m, or reports no accuracy at all. A radio with a fixed position, or a GPS reporting it is standing still, is placed at that position. For a radio connected over the network the phone's location is used only while the radio reports no position of its own, since the radio may be somewhere else. With neither, nothing is logged; the line under **Record** says what is missing, with a button to grant access or open location settings. Recording is also paused while no radio is connected and for the first 15 seconds after connecting. Signal survey is on Android only.
+Mbivendosjet mund të ndizen mbi çdo hartë bazë, nga fleta e shtresave:
 
-## Position Sharing
+- **Radari i motit** — reflektiviteti NOAA NEXRAD (mbulimi i SHBA-së)
+- **Hijëzimi i reliefit** — relievi i terrenit nga një burim pllakash në internet, vetëm në **FOSS** dhe **Kompjuter**; Google
+  Play e vizaton hijëzimin nga terreni i shkarkuar jashtë linje në vend të kësaj. E dobishme për të kuptuar pse dështon një
+  lidhje, sepse rrezja LoRa kufizohet nga terreni
 
-### Enabling Position Sharing
+### Shtimi i burimit tuaj të pllakave
 
-Your node shares its GPS position based on:
-
-- **Broadcast Interval** — share the position on a fixed timer
-- **Smart Position** — share only once you have moved far enough; **Minimum Interval** sets the shortest gap between broadcasts and **Minimum Distance** how far you must move
-- **Fixed Position** — publish a latitude, longitude, and altitude you enter by hand instead of the GPS reading
-- **GPS Mode** — **Enabled**, **Disabled**, or **Not Present** on this hardware; offered only while **Fixed Position** is off
-
-Configure position behavior in **Settings → Device configuration → Position**, and saving it reboots the node. Without a connection the screen opens read-only, with a prompt to connect before changing anything. For the full field list, see [Settings — Radio & User](settings-radio-user).
-
-### Privacy Considerations
-
-> 🔒 **Privacy:** Position data is broadcast to all nodes on your channel. If you don't want your location shared, set **GPS Mode** to **Disabled**, or use a **Fixed Position** somewhere else. To keep sharing a position without pinpointing yourself, edit the channel in **Settings → Channels**, turn **Precise location** off, and set the slider beneath it — the channel then publishes an approximate area, shown as ± a distance, instead of an exact point. A channel that is not securely encrypted (a one-byte key, the default key, or no key on the primary channel or on a secondary whose primary is one of these) cannot carry precise location: the switch is disabled with "Not available on a channel that is not securely encrypted", and the slider stops at 15 bits.
-
-## Map Sources
-
-Every build offers a base map picker from the map toolbar. **Google Play** builds open on Google's own
-map types; **FOSS** and **Desktop** builds open on MapLibre's vector styles. Further down the base map
-picker, all three offer the same raster base maps:
-
-| Base map                              | Notes                                                                                              |
-| ------------------------------------- | -------------------------------------------------------------------------------------------------- |
-| Normal / Satellite / Terrain / Hybrid | Google Play only — Google's own map types                                                          |
-| Liberty                               | Default on FOSS and Desktop. Vector street map                                     |
-| Positron                              | FOSS and Desktop only. Low-contrast vector map; keeps node markers legible over it |
-| Errësirë                              | FOSS and Desktop only. Vector map suited to dark themes                            |
-| OpenStreetMap                         | Classic raster street tiles                                                                        |
-| OpenTopoMap                           | Raster topographic                                                                                 |
-| USGS Topo / USGS Imagery              | US coverage only                                                                                   |
-| Esri Topo / Esri Imagery              | Topographic and satellite imagery                                                                  |
-
-Overlays can be toggled on top of any base map, from the layers sheet:
-
-- **Weather radar** — NOAA NEXRAD reflectivity (US coverage)
-- **Hillshade** — terrain relief from an online tile source, on **FOSS** and **Desktop** only; Google
-  Play draws hillshade from downloaded offline terrain instead. Useful for understanding why a link
-  fails, since LoRa range is limited by terrain
-
-### Adding your own tile source
-
-Any XYZ tile endpoint can be added as a base map, on every flavor and on desktop. Open **Manage Custom
-Tile Sources** at the foot of the base map picker and paste a URL template using `{z}`, `{x}` and `{y}`
-— plus `{s}` if the provider uses rotating subdomains. A national mapping service, for example:
+Çdo pikë fundore pllakash XYZ mund të shtohet si hartë bazë, në çdo version dhe në kompjuter. Hapni **Menaxho
+burimet e pllakave personale** në fund të zgjedhësit të hartës bazë dhe ngjitni një model URL duke përdorur `{z}`,
+`{x}` dhe `{y}` — plus `{s}` nëse ofruesi përdor nënshtjellime rrotulluese. Për shembull, një shërbim kombëtar hartash:
 
 ```text
 https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.pixelkarte-farbe/default/current/3857/{z}/{x}/{y}.jpeg
 ```
 
-On **Android** the template must use `https://`; plain `http://` works only for `localhost`.
+Në **Android** modeli duhet të përdorë `https://`; `http://` i thjeshtë punon vetëm për `localhost`.
 
-Tiles are cached on disk, so panning does not re-download what you were just looking at.
+Pllakat ruhen në disk, kështu që lëvizja nuk shkarkon sërish atë që sapo keni shikuar.
 
-On **Android**, the same screen also imports a local `.mbtiles` archive for fully offline use.
+Në **Android**, e njëjta faqe importon edhe një arkiv lokal `.mbtiles` për përdorim krejtësisht jashtë linje.
 
-On **FOSS** builds, select a vector base map first — Liberty, Positron, or Dark — since a download is defined
-against a vector style and **Start Download** stays disabled over a raster one. Frame the area you want on
-screen, then tap **Start Download** in the layers sheet's **Cache Manager** section: that creates a paused pack
-covering the current zoom plus two levels deeper. Press play on the pack's row to download it. While the offline
-database opens, the section shows a progress bar. If it cannot be opened, the section reads **Offline maps are
-unavailable on this device** and **Start Download** stays disabled. If the area cannot be saved, the section
-reads **Couldn't save this area for offline use**.
+Te versionet **FOSS**, zgjidhni së pari një hartë bazë vektoriale — Liberty, Positron ose Dark — sepse një shkarkim përcaktohet
+mbi një stil vektorial, dhe **Fillo shkarkimin** mbetet i çaktivizuar mbi një rastër. Përfshini në ekran zonën që doni, pastaj
+prekni **Fillo shkarkimin** te seksioni **Menaxheri i fshehtinës** i fletës së shtresave: kjo krijon një paketë të pauzuar që mbulon
+zmadhimin aktual plus dy nivele më të thella. Shtypni butonin e luajtjes te rreshti i paketës për ta shkarkuar. Ndërsa hapet baza e
+të dhënave jashtë linje, seksioni shfaq një shirit progresi. Nëse nuk mund të hapet, seksioni thotë **Hartat jashtë linje nuk
+janë të disponueshme në këtë pajisje** dhe **Fillo shkarkimin** mbetet i çaktivizuar. Nëse zona nuk mund të ruhet, seksioni thotë
+**Nuk u ruajt kjo zonë për përdorim jashtë linje**.
 
-On **Google Play**, the layers sheet's **Offline Manager** section downloads its own offline regions instead
-— water, roads and administrative boundaries extracted from the public Protomaps basemap dataset, drawn
-directly as map shapes rather than raster tiles. Frame the area you want, tap **Start Download**, and once
-it finishes turn on **Show on map** to draw it. The switch is off by default, so a download never covers up the
-live map unasked. With no network it also names the places and bodies of water in view. **Desktop** has no offline base map downloads, though the offline terrain described next
-does work there.
+Te **Google Play**, seksioni **Menaxheri jashtë linje** i fletës së shtresave shkarkon rajonet e veta jashtë linje — ujërat,
+rrugët dhe kufijtë administrativë të nxjerrë nga grupi publik i hartës bazë Protomaps, të vizatuar drejtpërdrejt si forma
+harte në vend të pllakave rastër. Përfshini zonën që doni, prekni **Fillo shkarkimin**, dhe kur të përfundojë ndizni **Shfaq
+në hartë** për ta vizatuar. Ndërrimi është fikur si parazgjedhje, kështu që një shkarkim kurrë nuk e mbulon hartën e
+drejtpërdrejtë pa leje. Pa rrjet, ai gjithashtu emëron vendet dhe trupat ujorë në pamje. **Kompjuteri** nuk ka shkarkime të hartës bazë jashtë linje, edhe pse terreni jashtë linje që përshkruhet më
+poshtë punon atje.
 
-### Offline terrain
+### Terreni jashtë linje
 
-Hillshade and elevation contours can be downloaded for offline use as well, so a downloaded area still
-shows why a link fails when there is no network. The terrain data comes from Mapterhorn and is credited on
-the map. On **Google Play**, each downloaded region in the **Offline Manager** list has a **Download Terrain**
-button. Terrain attaches to that region and shares its storage limit, and an area too large for terrain asks
-you to zoom in or pick a smaller region. Once the terrain is downloaded, the button gives way to **Hillshade**
-and **Contours** switches, both off until you turn them on. Hillshade draws at full strength to one zoom level past
-the deepest terrain downloaded for that spot, fades to half strength at two levels past and is gone at three; contours keep drawing.
-On **Google Play**, turning on **Hillshade** also offers **Shade Valleys**, off by default, which darkens valleys and
-gorges by how little sky they see, whichever way they face the light. On **FOSS** and **Desktop** builds, the layers sheet
-has an **Offline Terrain** section of its own: frame the area, tap **Start Download**, and the hillshade and
-contours draw automatically from then on, whenever the downloaded area is in view.
+Hijëzimi i reliefit dhe kurbat e lartësisë mund të shkarkohen edhe për përdorim jashtë linje, kështu që një zonë
+e shkarkuar ende tregon pse dështon një lidhje kur nuk ka rrjet. Të dhënat e terrenit vijnë nga Mapterhorn
+dhe jepen si burim në hartë. Te **Google Play**, çdo rajon i shkarkuar në listën **Menaxheri jashtë linje** ka një buton
+**Shkarko terrenin**. Terreni i lidhet atij rajoni dhe ndan kufirin e tij të hapësirës, dhe një zonë shumë e
+madhe për terrenin ju kërkon të zmadhoni ose të zgjidhni një rajon më të vogël. Pasi shkarkohet terreni, butoni zëvendësohet me
+ndërrues **Hijëzimi i reliefit** dhe **Kurbat**, të dy të fikur deri sa t'i ndizni. Hijëzimi vizatohet me forcë të plotë deri
+një nivel zmadhimi më larg se terreni më i thellë i shkarkuar për atë pikë, zbehet në gjysmë forcë dy nivele më larg dhe
+zhduket në tre; kurbat vazhdojnë të vizatohen. Te **Google Play**, ndezja e **Hijëzimit të reliefit** ofron edhe **Hijëzo luginat**, e fikur si
+parazgjedhje, që i errëson luginat dhe gjerat sipas sa pak qiell shohin, në cilëndo anë që drejtohen ndaj dritës. Te versionet **FOSS**
+dhe **Kompjuteri**, fleta e shtresave ka një seksion të vet **Terreni jashtë linje**: përfshini zonën, prekni **Fillo shkarkimin**, dhe hijëzimi
+dhe kurbat vizatohen automatikisht që nga atëherë, kurdo që zona e shkarkuar është në pamje.
 
-On **Google Play**, the **Offline Manager** section also has **Download Terrain Automatically**, on by default. Once you have opened the 3D map or the terrain table on a phone, it keeps terrain for your mesh's area, listed as **3D map area**, and grows it while the app is open. It downloads over mobile data too, so turn it off on a metered plan.
+### Kalimi jashtë linje
 
-### Going offline
+Një pilulë që thotë **Jashtë linje — po shfaq të dhëna të fshehura të hartës** shfaqet mbi hartë sa herë që pajisja nuk ka lidhje
+me rrjetin. Te versionet **Google Play**, nëse keni importuar një arkiv lokal `.mbtiles`, harta kalon automatikisht te ai
+në momentin që rrjeti bie — pa ndërrues për t'u kujtuar — dhe kthehet kur rilidheni, me kusht që
+në mes të mos keni zgjedhur vetë një hartë tjetër bazë. Te versionet **FOSS**, një zonë jashtë linje e shkarkuar
+vazhdon të vizatohet vetvetiu; pilula atje është vetëm informative. **Kompjuteri** shkarkon terren jashtë linje, por jo paketa hartash
+bazë, prandaj edhe pilula atje është vetëm informative.
 
-A pill reading **Offline — showing cached map data** appears over the map whenever the device has no network connection. On **Google Play**
-builds, if you've imported a local `.mbtiles` archive, the map switches to it automatically the moment the
-network drops — no toggle to remember — and switches back once you're reconnected, as long as you haven't
-picked a different base map yourself in between. On **FOSS** builds, a downloaded offline area keeps rendering on
-its own; the pill is purely informational there. **Desktop** downloads offline terrain but no base-map
-packs, so the pill is informational there too.
+## Tema të lidhura
 
-## Related Topics
+- [Nyjet](nodes) — shikoni dhe filtroni listën e nyjeve tuaja
+- [Matjet e nyjes](node-metrics) — cilësia e sinjalit dhe historiku i pozicionit për nyje individuale
+- [Zbulimi i mesh-it lokal](discovery) — traceroute dhe informacioni i fqinjëve për të kuptuar topologjinë e mesh-it
+- [Njësitë dhe gjuha](units-and-locale) — formatet e shfaqjes së distancës dhe koordinatave
 
-- [Nodes](nodes) — view and filter your node list
-- [Node Metrics](node-metrics) — signal quality and position history for individual nodes
-- [Local Mesh Discovery](discovery) — traceroute and neighbor info for understanding mesh topology
-- [Units & Locale](units-and-locale) — distance and coordinate display formats
+## Shtresa e përhapjes
+
+Cilësimet e shtresave të hartës kanë një seksion **Përhapja (parashikimi i motit)**: një shtresë me ngjyra tregon ku moti zgjat rrezen e brezit tuaj radio. Ka një zgjedhje llojesh, një rrëshqitës tejdukshmërie, një rrëshqitës orësh (një parashikim 24-orësh) dhe rifreskim automatik. Përshkrimi: [Veçoritë MT_SW](mt-sw-features). Të dhënat: Open-Meteo.com (CC BY 4.0). Parashikimi shkarkohet për **zona**: mund të shtoni disa (deri në 8), më të vogla, më të mëdha, më të detajuara ose më pak të detajuara (**Shto zonë për këtë pamje**, me zgjedhjen e detajit: normal, i detajuar, shumë i detajuar). Zonat mund të mbivendosen; aty ku ndodh kjo, ajo me rrjetën më të imët vizatohet sipër. Secila zonë mund të emërtohet (një fushë emri kur shtoni; ato pa emër quhen "Zona 1, 2…"), dhe kur janë disa, kontureve të tyre vizatohen në hartë. Secila zonë hiqet veç e veç me butonin e koshit të saj, dhe **Përditëso të gjitha zonat** i shkarkon të gjitha njëherësh, secila brenda kufijve të vet. Zonat ruhen në pajisje; rifreskimi automatik i përditëson të gjitha bashkë sapo parashikimi më i vjetër të jetë disa orë i vjetër.
