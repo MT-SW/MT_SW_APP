@@ -1,5 +1,7 @@
 # 6 | Versão v6 (2.8.6)
 ## new | Novas funcionalidades
+- **Os widgets da aplicação original estão de volta (Android, iPhone/iPad).** Estatísticas locais, Seguimento de nó, Telemetria.
+- Widgets: Mensagens, Traceroute, Mapa de nós (Android, iPhone/iPad). Ligar, Mapa: Centro de Controlo / Definições rápidas. Live Activity, MBTiles (iPhone/iPad).
 - **Encontrar o melhor local (MT_SW Planner).** Procura à volta do ponto o local com maior alcance (apenas o terreno). Melhor local próximo.
 - **Animações fluidas (todas as versões).** Definições → Aspeto: transições entre ecrãs, aparecimento de cartões e janelas, deslize das linhas das listas e das mensagens, percurso no mapa, anel no mapa à volta do nó que enviou a mensagem, desenho de gráficos (também em Saúde da rede), mudança suave de cores e números (qualidade do sinal, bateria) e expansão de secções. Cada tipo tem o seu próprio estilo a escolher e o seu próprio cursor de escala, de desligado a ×4 em pequenos passos. Nas transições o mapa apenas se desvanece, para que o deslizar seja fluido. Não testado no dispositivo.
 - Frequência de dados em “Dados, registos e diagnóstico”: leituras nos gráficos e gravação dos dados do próprio dispositivo a cada 1, 5, 15, 30 ou 60 minutos. Apenas para o dispositivo ao qual está ligado.
