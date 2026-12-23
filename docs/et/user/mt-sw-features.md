@@ -163,7 +163,7 @@ Kui SOS-nuppu all hoitakse, ilmub ekraani keskele suur pulseeriv nupp; valge joo
 
 ## Saada hiljem · Automaatne kordus
 
-Sõnum ootab selles seadmes ja läheb teele, kui raadio inimest taas kuuleb ja ta pole märgitud eemalolevaks (kanalis: kui kedagi kuuleb), või valitud ajal. Rakendus peab töötama ja olema raadioga ühendatud; muidu läheb hiljem. Tühistada saab sisestusvälja kohal. Varukoopiatesse ei lähe.
+Sõnum ootab selles seadmes ja läheb teele, kui raadio inimest taas kuuleb ja ta pole märgitud eemalolevaks (kanalis: ainult kindlal ajal), või valitud ajal. Rakendus peab töötama ja olema raadioga ühendatud; muidu läheb hiljem. Tühistada saab sisestusvälja kohal. Varukoopiatesse ei lähe.
 
 Pärast viga ootab rakendus võrgust 2 paketti ja saadab korra; pärast järgmisi ebaõnnestumisi ootab 5, 10 ja siis alati 15 paketti. Õnnestumine viib tagasi 2 juurde. Üks sõnum korraga, ainult viimase 24 tunni omad. Kui kadus vaid kinnitus, võib saaja selle kaks korda saada.
 

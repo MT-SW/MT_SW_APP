@@ -163,7 +163,7 @@ Terwijl je de SOS-knop ingedrukt houdt, verschijnt er een grote pulserende knop 
 
 ## Later verzenden · Automatisch opnieuw
 
-Het bericht wacht op dit apparaat en gaat uit zodra de radio die persoon weer hoort en die niet als afwezig staat (in een kanaal: zodra hij iemand hoort), of op het gekozen tijdstip. De app moet draaien en met de radio verbonden zijn; anders gaat het later uit. Annuleren kan boven het invoerveld. Het zit niet in back-ups.
+Het bericht wacht op dit apparaat en gaat uit zodra de radio die persoon weer hoort en die niet als afwezig staat (in een kanaal: alleen op een tijdstip), of op het gekozen tijdstip. De app moet draaien en met de radio verbonden zijn; anders gaat het later uit. Annuleren kan boven het invoerveld. Het zit niet in back-ups.
 
 Na een fout wacht de app op 2 pakketten uit het netwerk en verzendt één keer; na meer mislukkingen op 5, 10 en daarna altijd 15. Succes zet terug naar 2. Eén bericht tegelijk, alleen van de laatste 24 uur. Ging alleen de bevestiging verloren, dan kan het dubbel aankomen.
 

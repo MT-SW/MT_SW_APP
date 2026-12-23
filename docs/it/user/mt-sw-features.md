@@ -163,7 +163,7 @@ Mentre tieni premuto il pulsante SOS, compare al centro dello schermo un grande 
 
 ## Invia più tardi · Ritenta automaticamente
 
-Il messaggio aspetta su questo dispositivo e parte quando la radio risente la persona e non risulta assente (in un canale: quando sente qualcuno), oppure all'ora scelta. L'app deve essere in esecuzione e collegata alla radio; altrimenti parte più tardi. Si può annullare sopra il campo di testo. Non è nei backup.
+Il messaggio aspetta su questo dispositivo e parte quando la radio risente la persona e non risulta assente (in un canale: solo a un orario), oppure all'ora scelta. L'app deve essere in esecuzione e collegata alla radio; altrimenti parte più tardi. Si può annullare sopra il campo di testo. Non è nei backup.
 
 Dopo un errore l'app aspetta 2 pacchetti dalla rete e invia una volta; dopo altri fallimenti ne aspetta 5, 10 e poi sempre 15. Un successo riporta a 2. Un messaggio alla volta, solo delle ultime 24 ore. Se si è persa solo la conferma, il destinatario può riceverlo due volte.
 

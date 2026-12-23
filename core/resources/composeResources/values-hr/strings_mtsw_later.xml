@@ -7,7 +7,7 @@
     <string name="later_at_time">U određeno vrijeme</string>
     <string name="later_schedule">Zakaži slanje</string>
     <string name="auto_retry_title">Automatsko ponavljanje</string>
-    <string name="later_info">Poruka čeka na ovom uređaju i izlazi kad radio ponovno čuje osobu i ona nije označena kao odsutna (na kanalu: kad čuje bilo koga), ili u odabrano vrijeme. Aplikacija mora raditi i biti povezana s radiom; inače izlazi kasnije. Može se otkazati iznad polja za unos. Nije u sigurnosnim kopijama.</string>
+    <string name="later_info">Poruka čeka na ovom uređaju i izlazi kad radio ponovno čuje osobu i ona nije označena kao odsutna (na kanalu: samo u određeno vrijeme), ili u odabrano vrijeme. Aplikacija mora raditi i biti povezana s radiom; inače izlazi kasnije. Može se otkazati iznad polja za unos. Nije u sigurnosnim kopijama.</string>
     <string name="auto_retry_info">Nakon pogreške aplikacija čeka 2 paketa iz mreže i šalje jednom; nakon daljnjih neuspjeha čeka 5, 10, a zatim uvijek 15 paketa. Uspjeh vraća na 2. Jedna po jedna poruka, samo iz zadnja 24 sata. Ako se izgubila samo potvrda, primatelj je može dobiti dvaput.</string>
     <string name="auto_retry_turn_off">Isključi automatsko ponavljanje</string>
     <string name="auto_retry_turn_on">Uključi automatsko ponavljanje</string>

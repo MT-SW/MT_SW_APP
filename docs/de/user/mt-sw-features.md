@@ -163,7 +163,7 @@ Solange die SOS-Taste gehalten wird, erscheint in der Mitte des Bildschirms eine
 
 ## Später senden · Automatisch wiederholen
 
-Die Nachricht wartet auf diesem Gerät und geht hinaus, wenn das Funkgerät die Person wieder hört und sie nicht als abwesend gilt (im Kanal: wenn es irgendjemanden hört), oder zur gewählten Zeit. Die App muss laufen und mit dem Funkgerät verbunden sein; sonst geht sie später hinaus. Abbrechen lässt sie sich über dem Eingabefeld. Sie ist nicht in Sicherungen.
+Die Nachricht wartet auf diesem Gerät und geht hinaus, wenn das Funkgerät die Person wieder hört und sie nicht als abwesend gilt (im Kanal: nur zu einer Uhrzeit), oder zur gewählten Zeit. Die App muss laufen und mit dem Funkgerät verbunden sein; sonst geht sie später hinaus. Abbrechen lässt sie sich über dem Eingabefeld. Sie ist nicht in Sicherungen.
 
 Nach einem Fehler wartet die App auf 2 Pakete aus dem Netz und sendet einmal; nach weiteren Fehlschlägen auf 5, 10 und dann immer 15 Pakete. Ein Erfolg setzt auf 2 zurück. Eine Nachricht nach der anderen, nur aus den letzten 24 Stunden. Ging nur die Bestätigung verloren, kann sie doppelt ankommen.
 

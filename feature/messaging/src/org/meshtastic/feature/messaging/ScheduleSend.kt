@@ -56,7 +56,6 @@ import org.meshtastic.core.resources.auto_retry_info
 import org.meshtastic.core.resources.later_at_time
 import org.meshtastic.core.resources.later_available
 import org.meshtastic.core.resources.later_chip
-import org.meshtastic.core.resources.later_in_range
 import org.meshtastic.core.resources.later_info
 import org.meshtastic.core.resources.later_schedule
 import org.meshtastic.core.resources.later_title
@@ -94,7 +93,7 @@ internal fun ScheduleChip(visible: Boolean, onClick: () -> Unit) {
 }
 
 /**
- * The small window of "send later": when the person can be reached, or at a chosen day and hour. [onTime] gets epoch
+ * The small window of "send later": at a chosen day and hour and, in a direct chat, when the person can be reached. [onTime] gets epoch
  * seconds.
  */
 @OptIn(ExperimentalLayoutApi::class, ExperimentalMaterial3Api::class)
@@ -120,8 +119,11 @@ internal fun ScheduleSendWindow(
         compact = true,
         info = { InfoButton(Res.string.later_title, Res.string.later_info, Res.string.auto_retry_info) },
     ) {
-        Button(onClick = onWhenAvailable, modifier = Modifier.align(Alignment.CenterHorizontally)) {
-            Text(stringResource(if (directChat) Res.string.later_available else Res.string.later_in_range))
+        // A channel has no one person to wait for, so there only a time can be chosen.
+        if (directChat) {
+            Button(onClick = onWhenAvailable, modifier = Modifier.align(Alignment.CenterHorizontally)) {
+                Text(stringResource(Res.string.later_available))
+            }
         }
         Text(stringResource(Res.string.later_at_time), style = MaterialTheme.typography.titleSmall)
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {

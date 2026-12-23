@@ -163,7 +163,7 @@ Kol laikomas SOS mygtukas, ekrano viduryje atsiranda didelis pulsuojantis mygtuk
 
 ## Siųsti vėliau · Automatinis kartojimas
 
-Žinutė laukia šiame įrenginyje ir išeina, kai radijas vėl išgirsta žmogų ir jis nepažymėtas kaip nesantis (kanale: kai ką nors išgirsta), arba pasirinktu laiku. Programa turi veikti ir būti sujungta su radiju; kitaip išeis vėliau. Atšaukti galima virš įvesties lauko. Į atsargines kopijas nepatenka.
+Žinutė laukia šiame įrenginyje ir išeina, kai radijas vėl išgirsta žmogų ir jis nepažymėtas kaip nesantis (kanale: tik nurodytu laiku), arba pasirinktu laiku. Programa turi veikti ir būti sujungta su radiju; kitaip išeis vėliau. Atšaukti galima virš įvesties lauko. Į atsargines kopijas nepatenka.
 
 Po klaidos programa laukia 2 paketų iš tinklo ir išsiunčia vieną kartą; po kitų nesėkmių laukia 5, 10, o vėliau visada 15 paketų. Sėkmė grąžina į 2. Po vieną žinutę, tik paskutinių 24 valandų. Jei dingo tik patvirtinimas, gavėjas gali gauti du kartus.
 

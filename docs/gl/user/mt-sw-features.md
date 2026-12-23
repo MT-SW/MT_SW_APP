@@ -163,7 +163,7 @@ Mentres se mantén premido o botón SOS, aparece no centro da pantalla un botón
 
 ## Enviar máis tarde · Reintento automático
 
-A mensaxe agarda neste dispositivo e sae cando a radio volve oír a persoa e non figura como ausente (nunha canle: cando oe alguén), ou á hora escollida. A aplicación debe estar en marcha e conectada á radio; se non, sae máis tarde. Pódese cancelar enriba do campo de escritura. Non entra nas copias de seguridade.
+A mensaxe agarda neste dispositivo e sae cando a radio volve oír a persoa e non figura como ausente (nunha canle: só a unha hora), ou á hora escollida. A aplicación debe estar en marcha e conectada á radio; se non, sae máis tarde. Pódese cancelar enriba do campo de escritura. Non entra nas copias de seguridade.
 
 Tras un erro a aplicación agarda 2 paquetes da rede e envía unha vez; tras novos fallos agarda 5, 10 e desde entón sempre 15. Un envío correcto volve a 2. Unha mensaxe cada vez, só das últimas 24 horas. Se só se perdeu a confirmación, o destinatario pode recibila dúas veces.
 

@@ -7,7 +7,7 @@
     <string name="later_at_time">A una hora</string>
     <string name="later_schedule">Programar envío</string>
     <string name="auto_retry_title">Reintento automático</string>
-    <string name="later_info">El mensaje espera en este dispositivo y sale cuando la radio vuelve a oír a la persona y no figura como ausente (en un canal: cuando oye a alguien), o a la hora elegida. La app debe estar en marcha y conectada a la radio; si no, sale más tarde. Se puede cancelar encima del campo de escritura. No entra en las copias de seguridad.</string>
+    <string name="later_info">El mensaje espera en este dispositivo y sale cuando la radio vuelve a oír a la persona y no figura como ausente (en un canal: solo a una hora), o a la hora elegida. La app debe estar en marcha y conectada a la radio; si no, sale más tarde. Se puede cancelar encima del campo de escritura. No entra en las copias de seguridad.</string>
     <string name="auto_retry_info">Tras un error la app espera 2 paquetes de la red y envía una vez; tras nuevos fallos espera 5, 10 y desde entonces siempre 15. Un envío correcto vuelve a 2. Un mensaje cada vez, solo de las últimas 24 horas. Si solo se perdió la confirmación, el destinatario puede recibirlo dos veces.</string>
     <string name="auto_retry_turn_off">Desactivar reintento automático</string>
     <string name="auto_retry_turn_on">Activar reintento automático</string>

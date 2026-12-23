@@ -7,7 +7,7 @@
     <string name="later_at_time">時刻を指定</string>
     <string name="later_schedule">送信を予約</string>
     <string name="auto_retry_title">自動再送</string>
-    <string name="later_info">メッセージはこの端末で待ち、相手を再び受信し不在でないとき（チャンネルでは誰かを受信したとき）、または指定時刻に送られます。アプリが動作し無線機に接続している必要があり、そうでなければ後で送られます。入力欄の上で取り消せます。バックアップには含まれません。</string>
+    <string name="later_info">メッセージはこの端末で待ち、相手を再び受信し不在でないとき（チャンネルでは時刻指定のみ）、または指定時刻に送られます。アプリが動作し無線機に接続している必要があり、そうでなければ後で送られます。入力欄の上で取り消せます。バックアップには含まれません。</string>
     <string name="auto_retry_info">エラーの後、ネットワークのパケットを2個受信してから1回送ります。失敗が続くと5個、10個、以後は常に15個待ちます。成功すると2個に戻ります。1件ずつ、過去24時間分のみ。確認応答だけが失われた場合、相手に2回届くことがあります。</string>
     <string name="auto_retry_turn_off">自動再送をオフにする</string>
     <string name="auto_retry_turn_on">自動再送をオンにする</string>
