@@ -100,15 +100,27 @@ På et fysisk tastatur sender Enter meldingen og Shift+Enter starter en ny linje
 
 ### Administrere samtalelisten
 
-Fanen **Meldinger** lister samtalene dine. Hver rad viser det du trenger å vite med et blikk, og du kan handle på den direkte:
+Fanen **Meldinger** lister samtalene dine. Hver rad viser det du
+trenger å vite med et blikk, og du kan handle på den direkte:
 
-- **Usendte utkast overlever.** Skriv i en samtale og gå uten å sende, og teksten er der når du kommer tilbake. Raden viser den som `Utkast: …` i stedet for siste melding — et usendt utkast er det raden venter på *deg* for.
+- **Usendte utkast overlever.** Skriv i en samtale og gå uten å sende, og teksten er der når du kommer tilbake.
+  Raden viser den som `Utkast: …` i stedet for siste melding — et usendt utkast er det raden venter på *deg* for.
 - **Ulest-merke.** Et tall ligger på raden til du åpner samtalen.
-- **Sveip til høyre for å dempe** (sveip igjen for å slå på lyden) og **sveip til venstre for å slette**. Et sveip demper til du slår på lyden igjen. Sletting spør først; demping viser en melding med **Angre**. Disse dempingene er telefonens egne; en kanal dempet på radioen forblir dempet til du slår av **Demp på radioen** i [kanalredigeringen](#adding-a-channel).
-- **Trykk og hold for å velge** en eller flere samtaler, og bruk handlingslinjen til å **Fest**, **Merk som ulest**, dempe eller slette dem samlet. Dempeknappen på handlingslinjen åpner **Demp varsler**, der du velger **8 timer**, **1 uke** eller **Alltid**, eller **Slå på lyd**. Når alle valgte samtaler allerede er festet, blir **Fest** til **Løsne**. Festede samtaler har et festemerke og flyttes øverst i **sin egen seksjon**.
-- **(i)-ikonet øverst i listen** åpner en kort veiledning: hva trykk, trykk og hold og sveip gjør, hvordan du demper, og hva leveringsmerkene betyr.
-- **Dempetidene er like overalt:** 1 time, 24 timer, 2 dager, 1 uke, 2 uker, 1 måned eller alltid (private samtaler, kanaler og en enhet på en kanal). Eldre 8-timers demping virker til den utløper. Dempede meldinger lagres fortsatt; bare varsler og lyd er av.
-- **Listen er delt i Kanaler og Direktemeldinger**, hver med en sammenleggbar overskrift og hver sortert for seg — slik at en festet direktemelding stiger innen sin egen seksjon, ikke over kanalseksjonen.
+- **Sveip til høyre for å dempe** (sveip igjen for å slå på lyden) og **sveip til venstre for
+  å slette**. Et sveip demper til du slår på lyden igjen. Sletting spør først; demping viser
+  en melding med **Angre**. Disse dempingene er telefonens egne; en kanal dempet på radioen
+forblir dempet til du slår av **Demp på radioen** i [kanalredigeringen](#adding-a-channel).
+- **Trykk og hold for å velge** en eller flere samtaler, og bruk handlingslinjen til å **Fest**, **Merk som
+  ulest**, dempe eller slette dem samlet. Dempeknappen på handlingslinjen åpner **Demp varsler**, der du velger
+  **8 timer**, **1 uke** eller **Alltid**, eller **Slå på lyd**. Når alle valgte samtaler allerede er festet,
+blir **Fest** til **Løsne**. Festede samtaler har et festemerke og flyttes øverst i **sin egen seksjon**.
+- **(i)-ikonet øverst i listen** åpner en kort veiledning: hva trykk, trykk
+  og hold og sveip gjør, hvordan du demper, og hva leveringsmerkene betyr.
+- **Dempetidene er like overalt:** 1 time, 24 timer, 2 dager, 1 uke, 2 uker, 1 måned eller alltid (private samtaler, kanaler og en
+  enhet på en kanal). Eldre 8-timers demping virker til den utløper.
+Dempede meldinger lagres fortsatt; bare varsler og lyd er av.
+- **Listen er delt i Kanaler og Direktemeldinger**, hver med en sammenleggbar overskrift og hver sortert
+  for seg — slik at en festet direktemelding stiger innen sin egen seksjon, ikke over kanalseksjonen.
 
 ### Samtalebobler
 
@@ -223,11 +235,13 @@ Skriv `@` mens du skriver for å nevne en node — en velger foreslår passende 
 Reager på meldinger med emoji:
 - **Trykk og hold** en melding — eller dobbelttrykk den — for å vise en hurtigreaksjonslinje over boblen. Å åpne linjen sender ingenting.
 - Linjen leser fra venstre: **Flere meldingshandlinger** (tre prikker), **Flere reaksjoner** (legg til), deretter dine mest brukte emojier, den mest brukte rett ved siden av legg til-knappen.
-- Trykk på en emoji i linjen for å sende den; trykk **Flere reaksjoner** for å åpne hele velgeren, eller hvor som helst utenfor linjen for å lukke den uten å sende. En reaksjon er en ekte mesh-pakke, så den sendes bare når du velger en emoji.
+- Trykk på en emoji i linjen for å sende den; trykk **Flere reaksjoner** for å åpne hele velgeren, eller hvor som helst
+  utenfor linjen for å lukke den uten å sende. En reaksjon er en ekte mesh-pakke, så den sendes bare når du velger en emoji.
 - Reaksjoner vises under meldingsboblen
 - Flere brukere kan reagere på samme melding
 - Du kan reagere på dine egne meldinger eller andres
-- Trykk på en reaksjonsbrikke for å se hvem som reagerte. En mottatt reaksjon nevner noden som videresendte den, og leveringsdetaljene for din egen reaksjon nevner videresenderen på samme måte som for en sendt melding
+- Trykk på en reaksjonsbrikke for å se hvem som reagerte. En mottatt reaksjon nevner noden som videresendte
+  den, og leveringsdetaljene for din egen reaksjon nevner videresenderen på samme måte som for en sendt melding
 
 ![Emoji-reaksjonsmerker under en melding](../../assets/screenshots/messages_reaction.png)
 
@@ -247,7 +261,8 @@ eller **I går** for de to siste dagene, og selve datoen for eldre.
 ### Hopp til siste
 
 Å scrolle tilbake i en samtale viser en hopp-til-siste-knapp. Når meldinger kommer mens du er scrollet opp,
-viser den den siste avsenderen og legger til et antall andre uleste meldinger. Tallet er meldinger, ikke personer — fem uleste fra én person
+viser den den siste avsenderen og legger til et antall andre uleste
+meldinger. Tallet er meldinger, ikke personer — fem uleste fra én person
 vises som navnet hans eller hennes **+4**.
 
 ### Meldingshandlinger
@@ -255,9 +270,12 @@ vises som navnet hans eller hennes **+4**.
 Trykk og hold eller dobbelttrykk en melding for å åpne hurtigreaksjonslinjen, og trykk deretter **Flere meldingshandlinger**
 (overløpsikonet på linjen) for å åpne handlingsarket. Emoji-raden går over toppen av arket — der reaksjonene ligger. Under den vises
 **Signert · verifisert** på en melding hvis signatur noden din sjekket mot avsenderens nøkkel, og **Leveringsbevis**, **Leveringsbevis mislyktes**
-eller **Leveringsbevis ikke sjekket** vises når bekreftelsen for meldingen din hadde et leveringsbevis. Meldingens tidspunkt og leveringsstatus kommer etter det,
-og for en mottatt melding noden som videresendte den til deg, for eksempel **Videresendt av Ridge (0x5A)**. Ingen videresender vises for en melding
-som ble hørt direkte fra avsenderen, eller en som noden din fikk via MQTT. En melding som gikk over en MQTT-bro og deretter nådde noden din via LoRa,
+eller **Leveringsbevis ikke sjekket** vises når bekreftelsen for meldingen din
+hadde et leveringsbevis. Meldingens tidspunkt og leveringsstatus kommer etter det,
+og for en mottatt melding noden som videresendte den til deg, for eksempel
+**Videresendt av Ridge (0x5A)**. Ingen videresender vises for en melding
+som ble hørt direkte fra avsenderen, eller en som noden din fikk via MQTT.
+En melding som gikk over en MQTT-bro og deretter nådde noden din via LoRa,
 viser sin siste LoRa-videresender, hvis noden din kjører fastvare 2.7.5 eller nyere. Deretter disse handlingene:
 
 - **Svar** — siter meldingen i svaret ditt
@@ -269,8 +287,10 @@ viser sin siste LoRa-videresender, hvis noden din kjører fastvare 2.7.5 eller n
 
 ### Meldingsprioritet
 
-Appen sender alle meldinger du skriver med samme, standard prioritet — det finnes ingen nød- eller varselklasse å velge, og ingenting i appen løfter en direktemelding over en kanalkringkasting.
-Eventuell prioritering mellom dem skjer i fastvaren, ikke her. (Appen merker noen av sine egne interne pakker, for eksempel admin- og traceroute-pakker, som pålitelige eller bakgrunnstrafikk,
+Appen sender alle meldinger du skriver med samme, standard prioritet — det finnes ingen nød- eller
+varselklasse å velge, og ingenting i appen løfter en direktemelding over en kanalkringkasting.
+Eventuell prioritering mellom dem skjer i fastvaren, ikke her. (Appen merker noen av sine egne
+interne pakker, for eksempel admin- og traceroute-pakker, som pålitelige eller bakgrunnstrafikk,
 men det kan du ikke styre fra meldingsskriveren.)
 
 ### Meldingsgrenser

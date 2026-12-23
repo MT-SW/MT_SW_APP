@@ -166,7 +166,9 @@ Still inn posisjonsoppførselen under **Innstillinger → Enhetskonfigurasjon �
 
 ## Kartkilder
 
-Alle versjoner tilbyr en velger for bakgrunnskart fra kartverktøylinjen. **Google Play**-versjoner åpner med Googles egne karttyper; **FOSS** og **skrivebord** åpner med MapLibres vektorstiler. Lenger ned i velgeren for bakgrunnskart tilbyr alle tre de samme rasterbakgrunnskartene:
+Alle versjoner tilbyr en velger for bakgrunnskart fra kartverktøylinjen.
+**Google Play**-versjoner åpner med Googles egne karttyper; **FOSS**
+og **skrivebord** åpner med MapLibres vektorstiler. Lenger ned i velgeren for bakgrunnskart tilbyr alle tre de samme rasterbakgrunnskartene:
 
 | Bakgrunnskart | Merknader |
 | --- | --- |
@@ -182,11 +184,15 @@ Alle versjoner tilbyr en velger for bakgrunnskart fra kartverktøylinjen. **Goog
 Overlegg kan slås på over ethvert bakgrunnskart, fra lagarket:
 
 - **Værradar** — NOAA NEXRAD-refleksjon (dekning i USA)
-- **Skyggerelieff** — terrengrelieff fra en nettbasert flisekilde, bare på **FOSS** og **skrivebord**; Google Play tegner skyggerelieff fra nedlastet frakoblet terreng i stedet. Nyttig for å forstå hvorfor en forbindelse svikter, siden LoRa-rekkevidden begrenses av terrenget
+- **Skyggerelieff** — terrengrelieff fra en nettbasert flisekilde, bare
+  på **FOSS** og **skrivebord**; Google Play tegner skyggerelieff fra
+  nedlastet frakoblet terreng i stedet. Nyttig for å forstå hvorfor en forbindelse svikter, siden LoRa-rekkevidden begrenses av terrenget
 
 ### Legge til en egen flisekilde
 
-Ethvert XYZ-flisendepunkt kan legges til som bakgrunnskart, på alle versjoner og på skrivebord. Åpne **Administrer egne flisekilder** nederst i velgeren for bakgrunnskart, og lim inn en URL-mal med `{z}`, `{x}` og `{y}` — pluss `{s}` hvis leverandøren bruker roterende underdomener. For eksempel en nasjonal kartjeneste:
+Ethvert XYZ-flisendepunkt kan legges til som bakgrunnskart, på alle versjoner og på skrivebord. Åpne **Administrer egne flisekilder** nederst i velgeren for
+bakgrunnskart, og lim inn en URL-mal med `{z}`, `{x}` og `{y}` — pluss `{s}` hvis
+leverandøren bruker roterende underdomener. For eksempel en nasjonal kartjeneste:
 
 ```text
 https://wmts.geo.admin.ch/1.0.0/ch.swisstopo.pixelkarte-farbe/default/current/3857/{z}/{x}/{y}.jpeg
@@ -198,18 +204,43 @@ Fliser lagres i mellomlager på disken, så panorering laster ikke ned på nytt 
 
 På **Android** importerer den samme skjermen også et lokalt `.mbtiles`-arkiv for fullt frakoblet bruk.
 
-På **FOSS**-versjoner velger du først et vektorbakgrunnskart — Liberty, Positron eller Dark — siden en nedlasting er definert mot en vektorstil, og **Start nedlasting** forblir deaktivert over et rasterkart. Ramm inn området du vil ha på skjermen, og trykk deretter **Start nedlasting** i seksjonen **Hurtigbufferadministrator** i lagarket: det lager en pakke på pause som dekker det nåværende zoomnivået pluss to nivåer dypere. Trykk play på pakkens rad for å laste den ned. Mens den frakoblede databasen åpnes, viser seksjonen en fremdriftslinje. Hvis den ikke kan åpnes, står det **Frakoblede kart er ikke tilgjengelige på denne enheten** i seksjonen, og **Start nedlasting** forblir deaktivert. Hvis området ikke kan lagres, står det **Kunne ikke lagre dette området for frakoblet bruk** i seksjonen.
+På **FOSS**-versjoner velger du først et vektorbakgrunnskart — Liberty, Positron eller Dark — siden en
+nedlasting er definert mot en vektorstil, og **Start nedlasting** forblir deaktivert over et rasterkart.
+Ramm inn området du vil ha på skjermen, og trykk deretter **Start nedlasting** i seksjonen **Hurtigbufferadministrator** i lagarket: det lager en pakke på pause som dekker det nåværende zoomnivået
+pluss to nivåer dypere. Trykk play på pakkens rad for å laste den ned. Mens den frakoblede databasen
+åpnes, viser seksjonen en fremdriftslinje. Hvis den ikke kan åpnes, står det **Frakoblede kart er
+ikke tilgjengelige på denne enheten** i seksjonen, og **Start nedlasting** forblir deaktivert. Hvis
+området ikke kan lagres, står det **Kunne ikke lagre dette området for frakoblet bruk** i seksjonen.
 
-På **Google Play** laster seksjonen **Frakoblet-administrator** i lagarket i stedet ned sine egne frakoblede områder — vann, veier og administrative grenser hentet fra det offentlige Protomaps-grunnkartet, tegnet direkte som kartformer i stedet for rasterfliser. Ramm inn området du vil ha, trykk **Start nedlasting**, og når den er ferdig, slå på **Vis på kartet** for å tegne den. Bryteren er av som standard, så en nedlasting aldri dekker det levende kartet uten at du har bedt om det. Uten nett nevner den også stedene og vannene i synsfeltet. **Skrivebord** har ingen nedlasting av frakoblede bakgrunnskart, selv om det frakoblede terrenget beskrevet neste gang fungerer der.
+På **Google Play** laster seksjonen **Frakoblet-administrator** i lagarket i stedet ned
+sine egne frakoblede områder — vann, veier og administrative grenser hentet fra det
+offentlige Protomaps-grunnkartet, tegnet direkte som kartformer i stedet for rasterfliser. Ramm inn området du vil ha, trykk **Start nedlasting**, og når den er ferdig,
+slå på **Vis på kartet** for å tegne den. Bryteren er av som standard, så en nedlasting aldri dekker det levende kartet uten at du har bedt om det. Uten nett nevner den
+også stedene og vannene i synsfeltet. **Skrivebord** har ingen nedlasting av frakoblede
+bakgrunnskart, selv om det frakoblede terrenget beskrevet neste gang fungerer der.
 
 ### Frakoblet terreng
 
-Skyggerelieff og høydekurver kan også lastes ned for frakoblet bruk, slik at et nedlastet område fortsatt viser hvorfor en forbindelse svikter når det ikke finnes nett. Terrengdataene kommer fra Mapterhorn og krediteres på kartet. På **Google Play** har hver nedlastet region i listen **Frakoblet-administrator** en knapp **Last ned terreng**. Terrenget knyttes til regionen og deler dens lagringsgrense, og et område som er for stort for terreng ber deg zoome inn eller velge en mindre region. Når terrenget er lastet ned, erstattes knappen av bryterne **Skyggerelieff** og **Høydekurver**, begge av til du slår dem på. Skyggerelieff tegnes med full styrke til ett zoomnivå forbi det dypeste terrenget som er lastet ned for stedet, toner ut til halv styrke to nivåer forbi og er borte etter tre; høydekurver fortsetter å tegnes.
-På **Google Play** tilbyr **Skyggerelieff**, når den er på, også **Skyggelegg daler**, av som standard, som mørkelegger daler og kløfter etter hvor lite himmel de ser, uansett hvilken vei de vender mot lyset. På **FOSS** og **skrivebord** har lagarket en egen seksjon **Frakoblet terreng**: ramm inn området, trykk **Start nedlasting**, og skyggerelieff og høydekurver tegnes automatisk fra da av, når det nedlastede området er i synsfeltet.
+Skyggerelieff og høydekurver kan også lastes ned for frakoblet bruk, slik at et nedlastet område fortsatt
+viser hvorfor en forbindelse svikter når det ikke finnes nett. Terrengdataene kommer fra Mapterhorn og
+krediteres på kartet. På **Google Play** har hver nedlastet region i listen **Frakoblet-administrator**
+en knapp **Last ned terreng**. Terrenget knyttes til regionen og deler dens lagringsgrense, og et område
+som er for stort for terreng ber deg zoome inn eller velge en mindre region. Når terrenget er lastet ned, erstattes knappen av bryterne **Skyggerelieff** og **Høydekurver**, begge av til du slår dem på.
+Skyggerelieff tegnes med full styrke til ett zoomnivå forbi det dypeste terrenget som er lastet ned for
+stedet, toner ut til halv styrke to nivåer forbi og er borte etter tre; høydekurver fortsetter å tegnes.
+På **Google Play** tilbyr **Skyggerelieff**, når den er på, også **Skyggelegg daler**, av som standard, som
+mørkelegger daler og kløfter etter hvor lite himmel de ser, uansett hvilken vei de vender mot lyset. På **FOSS**
+og **skrivebord** har lagarket en egen seksjon **Frakoblet terreng**: ramm inn området, trykk **Start nedlasting**,
+og skyggerelieff og høydekurver tegnes automatisk fra da av, når det nedlastede området er i synsfeltet.
 
 ### Gå frakoblet
 
-En pille med teksten **Frakoblet — viser lagrede kartdata** vises over kartet når enheten ikke har nettforbindelse. På **Google Play**-versjoner, hvis du har importert et lokalt `.mbtiles`-arkiv, bytter kartet automatisk til det i det øyeblikket nettet forsvinner — ingen bryter å huske — og bytter tilbake når du er koblet til igjen, så lenge du ikke har valgt et annet bakgrunnskart selv i mellomtiden. På **FOSS**-versjoner fortsetter et nedlastet frakoblet område å tegnes av seg selv; pillen er der bare for informasjon. **Skrivebord** laster ned frakoblet terreng, men ingen pakker med bakgrunnskart, så pillen er også bare informativ der.
+En pille med teksten **Frakoblet — viser lagrede kartdata** vises over kartet når enheten ikke har nettforbindelse. På **Google Play**-versjoner, hvis du har
+importert et lokalt `.mbtiles`-arkiv, bytter kartet automatisk til det i det øyeblikket
+nettet forsvinner — ingen bryter å huske — og bytter tilbake når du er koblet
+til igjen, så lenge du ikke har valgt et annet bakgrunnskart selv i mellomtiden. På **FOSS**-versjoner fortsetter et nedlastet frakoblet område å tegnes av seg
+selv; pillen er der bare for informasjon. **Skrivebord** laster ned frakoblet
+terreng, men ingen pakker med bakgrunnskart, så pillen er også bare informativ der.
 
 ## Relaterte emner
 

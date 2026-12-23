@@ -55,25 +55,50 @@ Et rotemne som noden ville avvist, gjør feltet rødt og blokkerer **Lagre**: me
 ### Tilkoblingsstatus og testtilkobling
 
 Øverst på MQTT-innstillingsskjermen vises statusen til videreformidleren denne appen kjører:
-**Tilkoblet**, **Kobler til …**, **Kobler til på nytt …**, **Frakoblet**, eller **Inaktiv**. Den står på **Inaktiv** når appen ikke videreformidler, noe som inkluderer det vanlige tilfellet der noden når megleren over sitt eget Wi-Fi eller Ethernet. Nodens egen forbindelse til megleren vises ikke her.
+**Tilkoblet**, **Kobler til …**, **Kobler til på nytt …**, **Frakoblet**,
+eller **Inaktiv**. Den står på **Inaktiv** når appen ikke videreformidler, noe
+som inkluderer det vanlige tilfellet der noden når megleren over sitt eget
+Wi-Fi eller Ethernet. Nodens egen forbindelse til megleren vises ikke her.
 
-Når megleren godtar forbindelsen, men avviser et abonnement, nevner statusen de avviste emnene og megleren begrunnelse: *Tilkoblet, men megleren avviste alle emner* når ingenting ble godkjent, eller *Tilkoblet, men megleren avviste* etterfulgt av emnene når bare noen ble avvist. En tilgangsliste i megleren er vanligvis årsaken.
+Når megleren godtar forbindelsen, men avviser et abonnement, nevner statusen de
+avviste emnene og megleren begrunnelse: *Tilkoblet, men megleren avviste alle emner*
+når ingenting ble godkjent, eller *Tilkoblet, men megleren avviste* etterfulgt av
+emnene når bare noen ble avvist. En tilgangsliste i megleren er vanligvis årsaken.
 
-**Test tilkobling** sjekker megleren før du lagrer innstillingene i noden, og skiller mellom feiltypene: at vertsnavnet ikke kan slås opp, at TCP-forbindelsen nektes, at TLS mislykkes, at forsøket får tidsavbrudd, eller at megleren avviser legitimasjonen din med en begrunnelse.
+**Test tilkobling** sjekker megleren før du lagrer innstillingene i noden, og skiller mellom feiltypene: at vertsnavnet ikke kan slås opp,
+at TCP-forbindelsen nektes, at TLS mislykkes, at forsøket får tidsavbrudd,
+eller at megleren avviser legitimasjonen din med en begrunnelse.
 
-På skrivebord fungerer en megler hvis sertifikat kommer fra en privat sertifikatutsteder, når operativsystemet stoler på den utstederen. Start appen på nytt etter at du har lagt den til.
+På skrivebord fungerer en megler hvis sertifikat kommer fra en privat sertifikatutsteder, når
+operativsystemet stoler på den utstederen. Start appen på nytt etter at du har lagt den til.
 
-I nettappen kan nettleseren bare nå en megler via WebSocket. Med en vanlig megleradresse, også `mqtt.meshtastic.org`, stopper **Test tilkobling** og **Finn emner i nærheten** med meldingen «En nettleser når MQTT bare via WebSocket. Sett meglerens adresse til dens wss://-URL.», og det samme gjør statusen når **MQTT-klientproxy** får appen til å videreformidle; uten den står statusen på **Inaktiv**. Dette gjelder bare det appen selv kobler til; en node som når megleren via sitt eget Wi-Fi, påvirkes ikke.
+I nettappen kan nettleseren bare nå en megler via WebSocket. Med en vanlig megleradresse, også `mqtt.meshtastic.org`, stopper
+**Test tilkobling** og **Finn emner i nærheten** med meldingen
+«En nettleser når MQTT bare via WebSocket. Sett meglerens adresse
+til dens wss://-URL.», og det samme gjør statusen når **MQTT-klientproxy**
+får appen til å videreformidle; uten den står statusen
+på **Inaktiv**. Dette gjelder bare det appen selv kobler til; en node som når megleren via sitt eget Wi-Fi, påvirkes ikke.
 
 ### Finn emner i nærheten
 
-Regionsemnet (`msh/US`) bærer alle gatewayer i regionen. **Finn emner i nærheten**, under feltet for rotemne, lytter til megleren i ett minutt og lister de smalere rotene som er i bruk rundt deg, med antall noder hørt på hver.
+Regionsemnet (`msh/US`) bærer alle gatewayer i regionen.
+**Finn emner i nærheten**, under feltet for rotemne, lytter
+til megleren i ett minutt og lister de smalere rotene som er i bruk rundt deg, med antall noder hørt på hver.
 
-- **I nærheten** lister regionen, deretter landet når megleren viser at det er i bruk (`msh/EU_868/DE`), deretter din delstat eller provins og by, hentet fra nodens posisjon eller, hvis den mangler, fra posisjonen til telefonen eller datamaskinen du bruker. Stedsnavn kommer fra enhetens stedskoder der den finnes (Android), som kan slå dem opp på nettet; selve posisjonen når aldri megleren. Fellesskapsrøtter hvis navn ikke sier hvor de er (`msh/US/DMV`) kommer etter når de dekker området ditt, fra en katalog appen oppdaterer fra Meshtastic-API-et.
-- **Aktive emner** lister alle andre rotemner som er hørt. Røtter i din delstat eller by kommer først, deretter røtter i nabodelstater, og så resten.
-- **Eget emne** tar hvilken som helst rot noden godtar: opptil 31 byte (bokstaver som æ, ø og å teller to), ingen avsluttende skråstrek, ingen `+` eller `#`. Forslagene beholder bokstavene fra stedet ditt, så en rot som `msh/EU_868/NO/Østlandet` tilbys og lagres slik den er skrevet.
+- **I nærheten** lister regionen, deretter landet når megleren viser at det er i bruk (`msh/EU_868/DE`), deretter din delstat eller provins
+  og by, hentet fra nodens posisjon eller, hvis den mangler, fra posisjonen til telefonen eller datamaskinen du bruker. Stedsnavn kommer
+  fra enhetens stedskoder der den finnes (Android), som kan slå dem opp på nettet; selve posisjonen når aldri megleren. Fellesskapsrøtter
+hvis navn ikke sier hvor de er (`msh/US/DMV`) kommer etter når de dekker området ditt, fra en katalog appen oppdaterer fra Meshtastic-API-et.
+- **Aktive emner** lister alle andre rotemner som er hørt. Røtter i din
+  delstat eller by kommer først, deretter røtter i nabodelstater, og så resten.
+- **Eget emne** tar hvilken som helst rot noden godtar: opptil 31 byte
+  (bokstaver som æ, ø og å teller to), ingen avsluttende skråstrek, ingen
+  `+` eller `#`. Forslagene beholder bokstavene fra stedet ditt, så en
+rot som `msh/EU_868/NO/Østlandet` tilbys og lagres slik den er skrevet.
 
-Finneren abonnerer bare og publiserer ingenting. Når du velger et emne, fylles feltet for rotemne ut, og ingenting sendes til noden før du lagrer. Den krever at LoRa-regionen er satt. Uten posisjon, eller på skrivebord, lister den fortsatt regionen og alle rotene den hører.
+Finneren abonnerer bare og publiserer ingenting. Når du velger et emne,
+fylles feltet for rotemne ut, og ingenting sendes til noden før du
+lagrer. Den krever at LoRa-regionen er satt. Uten posisjon, eller på skrivebord, lister den fortsatt regionen og alle rotene den hører.
 
 ### MQTT-proxy i denne appen
 
