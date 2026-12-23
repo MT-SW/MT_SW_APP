@@ -802,7 +802,7 @@
     <string name="licensed_amateur_radio_text">Selle valiku sisselülitamine lülitab krüptimise välja ja ei ühildu vaikimisi mesh-võrguga.</string>
     <string name="licensed_mode_enable_confirm">Litsentsitud režiimi lubamine</string>
     <string name="licensed_mode_enable_title">Litsentsitud (ERAU) režiimi lubamine?</string>
-    <string name="licensed_mode_enable_warning">Litsentsitud režiim eemaldab kanali krüpteerimisvõtmed ja keelab administraatori kanali, seega saadetakse kogu liiklus tavalise tekstina, mida igaüks saab lugeda – ja see püsivara ei saa seda allkirjastada, seega ei saa teised sõlmed kontrollida, kas see pärineb sinult. See ei ühildu Meshtasticu vaikevõrguga ja vastutad endiselt oma amatöörraadio litsentsi nõuete ja kohalike eeskirjade täitmise eest.</string>
+    <string name="licensed_mode_enable_warning">Litsentsitud režiim eemaldab kanali krüpteerimisvõtmed ja keelab administraatori kanali, seega saadetakse kogu liiklus tavalise tekstina, mida igaüks saab lugeda – ja see püsivara ei saa seda allkirjastada, seega ei saa teised sõlmed kontrollida, kas see pärineb sinult. See ei ühildu mesh vaikevõrguga ja vastutad endiselt oma amatöörraadio litsentsi nõuete ja kohalike eeskirjade täitmise eest.</string>
     <!-- LIVE -->
     <string name="live_update_direct">Otsene</string>
     <string name="live_update_distance">%1$s kaugusel</string>
@@ -820,7 +820,7 @@
     <!-- LOCAL -->
     <string name="local_mbtiles_file">Kohalik MB-paani fail</string>
     <string name="local_network_permission">Kohaliku võrgu load</string>
-    <string name="local_network_permission_denied_hint">Meshtasticu jaoks on kohtvõrguühendus välja lülitatud. Kui see raadio on kohtvõrgus, siis ühendus katkeb seni, kuni lubad süsteemiseadetes kohtvõrguühenduse.</string>
+    <string name="local_network_permission_denied_hint">MT_SW jaoks on kohtvõrguühendus välja lülitatud. Kui see raadio on kohtvõrgus, siis ühendus katkeb seni, kuni lubad süsteemiseadetes kohtvõrguühenduse.</string>
     <string name="local_stats_bad">Paha %1$d</string>
     <string name="local_stats_battery">Aku: %1$d%</string>
     <string name="local_stats_diagnostics_prefix">Diagnostika: %1$s</string>
@@ -1539,7 +1539,7 @@
     <string name="skip">Jäta vahele</string>
     <string name="slot">Pesa</string>
     <string name="snr">SNR</string>
-    <string name="snr_definition">Signaali ja müra suhe (SNR) on mõõdik, mida kasutatakse soovitud signaali taseme ja taustamüra taseme vahelise suhte määramisel. Meshtastic ja teistes traadita süsteemides näitab kõrgem signaali ja müra suhe selgemat signaali, mis võib parandada andmeedastuse usaldusväärsust ja kvaliteeti.</string>
+    <string name="snr_definition">Signaali ja müra suhe (SNR) on mõõdik, mida kasutatakse soovitud signaali taseme ja taustamüra taseme vahelise suhte määramisel. mesh ja teistes traadita süsteemides näitab kõrgem signaali ja müra suhe selgemat signaali, mis võib parandada andmeedastuse usaldusväärsust ja kvaliteeti.</string>
     <string name="soil_moisture">Pinnase niiskus</string>
     <string name="soil_temperature">Pinnase temperatuur</string>
     <string name="speed">Kiirus</string>
@@ -1552,7 +1552,7 @@
     <string name="store_forward_config">Salvesta &amp; edasta sätted</string>
     <string name="success">Edukas</string>
     <string name="supported">Toetatud</string>
-    <string name="supported_by_community">Toetatud Meshtastic kommuuni poolt</string>
+    <string name="supported_by_community">Toetatud MT_SW kommuuni poolt</string>
     <string name="swipe_action_delete">Eemalda</string>
     <string name="swipe_action_mute">Vaigista</string>
     <string name="swipe_action_unmute">Eemalda vaigistus</string>
@@ -1562,7 +1562,7 @@
     <string name="tak_config">TAK-i sätted</string>
     <string name="tak_server">TAK server</string>
     <string name="tak_server_channel">TAK kärgvõrgu kanal</string>
-    <string name="tak_server_channel_desc">Väljuva TAK liikluse jaoks kasutatakse Meshtastic kanalit</string>
+    <string name="tak_server_channel_desc">Väljuva TAK liikluse jaoks kasutatakse mesh kanalit</string>
     <string name="tak_server_channel_option">%1$d: %2$s</string>
     <string name="tak_server_enabled">Kohaliku TAK-serveri lubamine</string>
     <string name="tak_server_enabled_desc">Käivitab kohaliku TLS serveri pordil 8089 ATAK ühenduste jaoks</string>

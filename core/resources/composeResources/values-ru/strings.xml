@@ -176,10 +176,10 @@
     <string name="bluetooth_permission_blocked_rationale">Доступ к ближайшим устройствам выключен, и Android больше не будет спрашивать. Включи его в настройках приложения чтобы сканировать и подключаться по Bluetooth.</string>
     <string name="bluetooth_permission_blocked_rationale_pre31">Разрешение на определение местоположения выключено, и Android больше не будет спрашивать. Включи его в настройках приложения, чтобы сканировать и подключаться через Bluetooth.</string>
     <string name="bluetooth_permission_browser">Каждый раз, когда ты подключаешься по Bluetooth или USB, твой браузер запрашивает, какое радио использовать, поэтому сейчас разрешить это невозможно. Bluetooth работает в Chrome, Edge и Opera.</string>
-    <string name="bluetooth_permission_denied_notice">Без доступа к устройствам поблизости Meshtastic не сможет найти или подключиться к твоей радиостанции по Bluetooth. Ты всё ещё можешь подключиться через Wi-Fi или USB.</string>
-    <string name="bluetooth_permission_denied_notice_pre31">Без разрешения на доступ к местоположению Android блокирует сканирование Bluetooth, поэтому Meshtastic не может найти твою радиостанцию. Ты всё ещё можешь подключиться через Wi-Fi или USB.</string>
-    <string name="bluetooth_permission_rationale">Meshtastic требует доступ к устройствам поблизости, чтобы найти ваше радио и подключиться к нему. Он используется только для общения с вашими устройствами и никогда — чтобы определить ваше местоположение. Без этого Bluetooth недоступен — Wi-Fi и USB всё равно работают.</string>
-    <string name="bluetooth_permission_rationale_pre31">Meshtastic нуждается в разрешении на доступ к местоположению, потому что эта версия Android рассматривает сканирование Bluetooth как функцию определения местоположения. Ваше положение никогда не считывается и не передается для этого. Без этого Bluetooth недоступен — Wi-Fi и USB всё ещё работают.</string>
+    <string name="bluetooth_permission_denied_notice">Без доступа к устройствам поблизости MT_SW не сможет найти или подключиться к твоей радиостанции по Bluetooth. Ты всё ещё можешь подключиться через Wi-Fi или USB.</string>
+    <string name="bluetooth_permission_denied_notice_pre31">Без разрешения на доступ к местоположению Android блокирует сканирование Bluetooth, поэтому MT_SW не может найти твою радиостанцию. Ты всё ещё можешь подключиться через Wi-Fi или USB.</string>
+    <string name="bluetooth_permission_rationale">MT_SW требует доступ к устройствам поблизости, чтобы найти ваше радио и подключиться к нему. Он используется только для общения с вашими устройствами и никогда — чтобы определить ваше местоположение. Без этого Bluetooth недоступен — Wi-Fi и USB всё равно работают.</string>
+    <string name="bluetooth_permission_rationale_pre31">MT_SW нуждается в разрешении на доступ к местоположению, потому что эта версия Android рассматривает сканирование Bluetooth как функцию определения местоположения. Ваше положение никогда не считывается и не передается для этого. Без этого Bluetooth недоступен — Wi-Fi и USB всё ещё работают.</string>
     <string name="bluetooth_scan_location_services_disabled">Службы определения местоположения отключены. Включите их, чтобы искать ближайшие устройства.</string>
     <string name="bluetooth_scan_missing_permission">Сканирование Bluetooth требует разрешения. Дайте разрешение на поиск устройств поблизости (или местоположения).</string>
     <string name="bluetooth_scan_start_failed">Невозможно запустить сканирование Bluetooth. Попробуй снова или включи/выключи Bluetooth, если проблема не исчезнет.</string>
@@ -192,7 +192,7 @@
     <string name="bonding_failed_permissions">Сопряжение не удалось. Дай соседнему устройству разрешения и попробуй снова.</string>
     <string name="bonding_failed_retry">Сопряжение не завершилось. Попробуй снова.</string>
     <string name="boot_reconnect_blocked_message">Разрешение на доступ к ближайшим устройствам выключено, поэтому к твоему радио нельзя подключиться через Bluetooth. Нажми, чтобы включить его снова.</string>
-    <string name="boot_reconnect_blocked_title">Meshtastic не может переподключиться</string>
+    <string name="boot_reconnect_blocked_title">MT_SW не может переподключиться</string>
     <string name="bottom_nav_settings">Настройки</string>
     <string name="busy_noise_floor">Busy floor</string>
     <plurals name="cache_limit_eviction_warning">
@@ -1082,7 +1082,7 @@
     <string name="licensed_amateur_radio_text">Включение этой опции отключает шифрование и несовместимо с mesh-сетью по умолчанию.</string>
     <string name="licensed_mode_enable_confirm">Включить лицензированный режим</string>
     <string name="licensed_mode_enable_title">Включить лицензированный (радиолюбительский) режим?</string>
-    <string name="licensed_mode_enable_warning">Лицензированный режим удаляет ключи шифрования каналов и отключает канал администратора, поэтому весь трафик передаётся в открытом виде, который может прочитать кто угодно, а эта прошивка не может его подписывать, поэтому другие ноды не смогут подтвердить, что сообщение исходит от тебя. Это несовместимо со стандартной сетью Meshtastic, и вы остаётесь ответственны за соблюдение требований вашей радиолюбительской лицензии и местных нормативов.</string>
+    <string name="licensed_mode_enable_warning">Лицензированный режим удаляет ключи шифрования каналов и отключает канал администратора, поэтому весь трафик передаётся в открытом виде, который может прочитать кто угодно, а эта прошивка не может его подписывать, поэтому другие ноды не смогут подтвердить, что сообщение исходит от тебя. Это несовместимо со стандартной сетью mesh, и вы остаётесь ответственны за соблюдение требований вашей радиолюбительской лицензии и местных нормативов.</string>
     <string name="lightning_distance">Расстояние до грозы</string>
     <string name="lightning_strikes_1h">Молнии (за 1 ч)</string>
     <!-- LIVE -->
@@ -1126,7 +1126,7 @@
     <string name="local_mbtiles_file">Локальный файл MBTiles</string>
     <string name="local_network_permission">Доступ к локальной сети</string>
     <string name="local_network_permission_blocked_rationale">Доступ к локальной сети выключен, и Android больше не будет спрашивать. Радио в вашей Wi-Fi сети не может быть найдено или доступно, пока вы не включите его в настройках приложения. Радио через публичный адрес или VPN не затронуто.</string>
-    <string name="local_network_permission_denied_hint">Доступ к локальной сети для Meshtastic выключен. Если это радиоустройство в твоей локальной сети, подключение не удастся, пока не разрешишь доступ к локальной сети в системных настройках.</string>
+    <string name="local_network_permission_denied_hint">Доступ к локальной сети для MT_SW выключен. Если это радиоустройство в твоей локальной сети, подключение не удастся, пока не разрешишь доступ к локальной сети в системных настройках.</string>
     <string name="local_network_permission_rationale">MT_SW_APP нужен доступ к локальной сети, чтобы находить устройства в вашей Wi-Fi сети и связываться с ними. Приложение ищет только в той сети, к которой вы уже подключены. Без этого доступа устройство в вашей Wi-Fi сети недоступно даже при вводе его адреса; устройство с публичным адресом или через VPN не затрагивается.</string>
     <string name="local_stats_bad">Плохие: %1$d</string>
     <string name="local_stats_battery">Батарея: %1$d</string>
@@ -1146,8 +1146,8 @@
     <string name="location_permission">Доступ к местоположению</string>
     <string name="location_permission_blocked_notice">Доступ к местоположению отключен, и Android больше не будет спрашивать. Включи его в настройках приложения, когда захочешь снова пользоваться картой и делиться местоположением.</string>
     <string name="location_permission_blocked_toast">Разрешение на определение местоположения выключено. Включи его в настройках приложения, чтобы поделиться своей позицией.</string>
-    <string name="location_permission_denied_notice">Без доступа к местоположению карта не покажет где ты находишься, и Meshtastic не сможет делиться твоей позицией в сети. Всё остальное будет работать, и ты сможешь включить это позже.</string>
-    <string name="location_permission_rationale">Meshtastic использует твоё местоположение, чтобы показать тебя на карте, измерять расстояние до нод и — только если ты включишь эту функцию — делиться своим местоположением с сетью. Отказ от этого ничего другого не ломает.</string>
+    <string name="location_permission_denied_notice">Без доступа к местоположению карта не покажет где ты находишься, и MT_SW не сможет делиться твоей позицией в сети. Всё остальное будет работать, и ты сможешь включить это позже.</string>
+    <string name="location_permission_rationale">MT_SW использует твоё местоположение, чтобы показать тебя на карте, измерять расстояние до нод и — только если ты включишь эту функцию — делиться своим местоположением с сетью. Отказ от этого ничего другого не ломает.</string>
     <string name="location_precise_blocked_toast">Точное местоположение отключено. Включи точное местоположение в настройках приложения, чтобы поделиться им.</string>
     <string name="location_precise_rationale">Распространение твоей позиции в сети требует точного расположения, поэтому другие ноды видят, где ты находишься вместо сплошной площади. Когда Android спрашивает, выбери точность. Карта и все остальное продолжают работать с приблизительным местоположением.</string>
     <string name="location_sharing">Поделиться местоположением</string>
@@ -2153,10 +2153,10 @@
     <string name="share_channels">Поделиться каналами</string>
     <string name="share_channels_add_hint">Добавление сохраняет свои настройки каналов и LoRa и добавляет твои.</string>
     <string name="share_channels_replace_hint">Замена перезаписывает каждый канал на их радиостанции твоими и применяет твои настройки LoRa.</string>
-    <string name="share_channels_subject">Каналы Meshtastic</string>
+    <string name="share_channels_subject">Каналы MT_SW</string>
     <string name="share_connected_node">Поделиться подключенной нодой</string>
     <string name="share_contact">Отправить контакт</string>
-    <string name="share_contact_subject">Контакт Meshtastic</string>
+    <string name="share_contact_subject">Контакт MT_SW</string>
     <string name="share_location">Поделиться геопозицией</string>
     <string name="share_location_description">Используй GPS твоего телефона для отправки координат на твою ноду вместо аппаратного GPS на самой ноде.</string>
     <string name="intro_share_location_description">Используй GPS твоего телефона для отправки координат на твою ноду вместо аппаратного GPS на самой ноде.</string>
@@ -2274,7 +2274,7 @@
     <string name="tak_server">Сервер TAK</string>
     <string name="tak_server_certs_notice">Сертификаты в пакете уникальны для данной установки. После переустановки приложения или их повторного создания экспортируй пакет еще раз и повторно импортируй его в ATAK.</string>
     <string name="tak_server_channel">Меш-канал TAK</string>
-    <string name="tak_server_channel_desc">Канал Meshtastic используется для исходящего трафика TAK</string>
+    <string name="tak_server_channel_desc">Канал mesh используется для исходящего трафика TAK</string>
     <string name="tak_server_channel_option">%1$d: %2$s</string>
     <string name="tak_server_client_rejected">Клиент TAK отклонён, потому что его сертификат не принадлежит этой установке. В ATAK удалите старое подключение к серверу MT_SW_APP, затем экспортируйте пакет данных заново и импортируйте его.</string>
     <string name="tak_server_enabled">Включить локальный сервер TAK</string>

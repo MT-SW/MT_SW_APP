@@ -145,10 +145,10 @@
     <string name="bluetooth_permission_blocked_notice_pre31">Oprávnění k poloze je vypnuté a Android se už nezeptá. Zapněte ho v nastavení aplikace pro vyhledávání Bluetooth zařízení, nebo se připojte přes Wi-Fi či USB.</string>
     <string name="bluetooth_permission_blocked_rationale">Přístup k zařízením v okolí je vypnutý a Android se už nezeptá. Zapněte ho v nastavení aplikace pro vyhledávání a připojení přes Bluetooth.</string>
     <string name="bluetooth_permission_blocked_rationale_pre31">Oprávnění k poloze je vypnuté a Android se už znovu nezeptá. Zapněte ho v nastavení aplikace, abyste mohli vyhledávat a připojovat zařízení přes Bluetooth.</string>
-    <string name="bluetooth_permission_denied_notice">Bez přístupu k zařízením v okolí nemůže Meshtastic vyhledat ani se připojit k vašemu rádiu přes Bluetooth. Přes Wi-Fi nebo USB se můžete připojit i nadále.</string>
-    <string name="bluetooth_permission_denied_notice_pre31">Bez oprávnění k poloze Android blokuje skenování Bluetooth, takže Meshtastic nemůže najít vaše rádio. Přes Wi-Fi nebo USB se můžete připojit i nadále.</string>
-    <string name="bluetooth_permission_rationale">Meshtastic potřebuje přístup k zařízením v okolí, aby našel vaše rádio a mohl se k němu připojit. Toto oprávnění slouží pouze ke komunikaci s vašimi vlastními zařízeními a nikdy se nepoužívá ke zjišťování vaší polohy. Bez tohoto oprávnění nebude Bluetooth dostupné – Wi-Fi a USB budou nadále fungovat.</string>
-    <string name="bluetooth_permission_rationale_pre31">Meshtastic potřebuje oprávnění k poloze, protože tato verze Androidu považuje skenování Bluetooth za funkci související s polohou. Vaše poloha se pro tento účel nikdy nezjišťuje ani nesdílí. Bez tohoto oprávnění nebude Bluetooth dostupné – Wi-Fi a USB budou nadále fungovat.</string>
+    <string name="bluetooth_permission_denied_notice">Bez přístupu k zařízením v okolí nemůže MT_SW vyhledat ani se připojit k vašemu rádiu přes Bluetooth. Přes Wi-Fi nebo USB se můžete připojit i nadále.</string>
+    <string name="bluetooth_permission_denied_notice_pre31">Bez oprávnění k poloze Android blokuje skenování Bluetooth, takže MT_SW nemůže najít vaše rádio. Přes Wi-Fi nebo USB se můžete připojit i nadále.</string>
+    <string name="bluetooth_permission_rationale">MT_SW potřebuje přístup k zařízením v okolí, aby našel vaše rádio a mohl se k němu připojit. Toto oprávnění slouží pouze ke komunikaci s vašimi vlastními zařízeními a nikdy se nepoužívá ke zjišťování vaší polohy. Bez tohoto oprávnění nebude Bluetooth dostupné – Wi-Fi a USB budou nadále fungovat.</string>
+    <string name="bluetooth_permission_rationale_pre31">MT_SW potřebuje oprávnění k poloze, protože tato verze Androidu považuje skenování Bluetooth za funkci související s polohou. Vaše poloha se pro tento účel nikdy nezjišťuje ani nesdílí. Bez tohoto oprávnění nebude Bluetooth dostupné – Wi-Fi a USB budou nadále fungovat.</string>
     <string name="bluetooth_scan_location_services_disabled">Služby určování polohy jsou vypnuté. Zapněte je pro vyhledávání blízkých zařízení.</string>
     <string name="bluetooth_scan_missing_permission">Vyhledávání zařízení přes Bluetooth vyžaduje oprávnění. Povolte oprávnění „Blízká zařízení“ (nebo „Poloha“), aby bylo možné vyhledávat zařízení.</string>
     <string name="bluetooth_scan_start_failed">Nepodařilo se spustit skenování přes Bluetooth. Zkuste to znovu nebo Bluetooth vypněte a znovu zapněte, pokud problém přetrvává.</string>
@@ -161,7 +161,7 @@
     <string name="bonding_failed_permissions">Párování se nezdařilo. Povolte oprávnění k přístupu k blízkým zařízením a zkuste to znovu.</string>
     <string name="bonding_failed_retry">Párování nebylo dokončeno. Zkuste zařízení spárovat znovu.</string>
     <string name="boot_reconnect_blocked_message">Přístup k zařízením v okolí je vypnutý, takže rádio není dostupné přes Bluetooth. Klepnutím ho znovu povolíte.</string>
-    <string name="boot_reconnect_blocked_title">Meshtastic se nemůže znovu připojit</string>
+    <string name="boot_reconnect_blocked_title">MT_SW se nemůže znovu připojit</string>
     <string name="bottom_nav_settings">Nastavení</string>
     <plurals name="cache_limit_eviction_warning">
         <item quantity="one">Pokud tuto hodnotu snížíte, trvale se smaže uložená historie pro %1$d zařízení.</item>
@@ -829,7 +829,7 @@
     <string name="licensed_amateur_radio_text">Zapnutím této volby se vypne šifrování a není kompatibilní s výchozí sítí MT_SW.</string>
     <string name="licensed_mode_enable_confirm">Povolit licencovaný režim</string>
     <string name="licensed_mode_enable_title">Povolit licencovaný režim (Ham)?</string>
-    <string name="licensed_mode_enable_warning">Licencovaný režim odstraní šifrovací klíče kanálů a deaktivuje administrátorský kanál, takže veškerý provoz bude odesílán v otevřeném textu, který může kdokoli číst. Tento firmware jej navíc nemůže podepisovat, takže ostatní uzly nemohou ověřit, že pochází od vás. Tento režim není kompatibilní s výchozí sítí Meshtastic a nadále odpovídáte za dodržování podmínek své radioamatérské licence a místních předpisů.</string>
+    <string name="licensed_mode_enable_warning">Licencovaný režim odstraní šifrovací klíče kanálů a deaktivuje administrátorský kanál, takže veškerý provoz bude odesílán v otevřeném textu, který může kdokoli číst. Tento firmware jej navíc nemůže podepisovat, takže ostatní uzly nemohou ověřit, že pochází od vás. Tento režim není kompatibilní s výchozí sítí mesh a nadále odpovídáte za dodržování podmínek své radioamatérské licence a místních předpisů.</string>
     <string name="lightning_distance">Vzdálenost bouřky</string>
     <string name="lightning_strikes_1h">Blesk (1h)</string>
     <!-- LIVE -->
@@ -859,7 +859,7 @@
     <!-- LOCAL -->
     <string name="local_network_permission">Oprávnění k místní síti</string>
     <string name="local_network_permission_blocked_rationale">Přístup k místní síti je vypnutý a Android se už nezeptá. Rádio v síti Wi-Fi nelze najít ani k němu přistupovat, dokud tento přístup nezapnete v nastavení aplikace. Rádio na veřejné adrese nebo přes VPN to neovlivní.</string>
-    <string name="local_network_permission_denied_hint">Přístup k místní síti je pro Meshtastic vypnutý. Pokud je toto rádio v místní síti, připojení se nezdaří, dokud v nastavení systému nepovolíte přístup k místní síti.</string>
+    <string name="local_network_permission_denied_hint">Přístup k místní síti je pro MT_SW vypnutý. Pokud je toto rádio v místní síti, připojení se nezdaří, dokud v nastavení systému nepovolíte přístup k místní síti.</string>
     <string name="local_stats_bad">Poškozené %1$d</string>
     <string name="local_stats_battery">Baterie: %1$d%</string>
     <string name="local_stats_diagnostics_prefix">Diagnostika: %1$s</string>
@@ -878,8 +878,8 @@
     <string name="location_permission">Oprávnění k poloze</string>
     <string name="location_permission_blocked_notice">Přístup k poloze je vypnutý a Android se už nezeptá. Kdykoli budete chtít znovu používat mapu a sdílení polohy, zapněte ho v nastavení aplikace.</string>
     <string name="location_permission_blocked_toast">Přístup k poloze je vypnutý. Zapněte ho v nastavení aplikace, chcete-li sdílet svou polohu.</string>
-    <string name="location_permission_denied_notice">Bez přístupu k poloze mapa nezobrazí vaši polohu a Meshtastic ji nebude moci sdílet v mesh síti. Vše ostatní bude fungovat dál a přístup můžete později zapnout.</string>
-    <string name="location_permission_rationale">Meshtastic používá vaši polohu pro zobrazení na mapě, měření vzdálenosti k uzlům a po zapnutí i pro její sdílení v mesh síti. Po zamítnutí oprávnění ostatní funkce fungují dál.</string>
+    <string name="location_permission_denied_notice">Bez přístupu k poloze mapa nezobrazí vaši polohu a MT_SW ji nebude moci sdílet v mesh síti. Vše ostatní bude fungovat dál a přístup můžete později zapnout.</string>
+    <string name="location_permission_rationale">MT_SW používá vaši polohu pro zobrazení na mapě, měření vzdálenosti k uzlům a po zapnutí i pro její sdílení v mesh síti. Po zamítnutí oprávnění ostatní funkce fungují dál.</string>
     <string name="location_sharing">Sdílení polohy</string>
     <!-- LOCKDOWN -->
     <string name="lockdown_backoff">Zkuste to znovu za %1$d sekund.</string>
@@ -1657,7 +1657,7 @@
     <string name="tak_config">Nastavení TAK</string>
     <string name="tak_server">TAK server</string>
     <string name="tak_server_channel">TAK mesh kanál</string>
-    <string name="tak_server_channel_desc">Kanál Meshtastic používaný pro odchozí provoz TAK</string>
+    <string name="tak_server_channel_desc">Kanál mesh používaný pro odchozí provoz TAK</string>
     <string name="tak_server_channel_option">%1$d: %2$s</string>
     <string name="tak_server_enabled">Povolit místní TAK server</string>
     <string name="tak_server_enabled_desc">Spustí místní TLS server na portu 8089 pro připojení k ATAK</string>

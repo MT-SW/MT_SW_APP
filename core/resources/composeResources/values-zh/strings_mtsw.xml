@@ -581,7 +581,7 @@
     <string name="availability_summary">在 %2$d 个时间段中有 %1$d 个被接收到（%3$d%）</string>
     <string name="availability_title">节点可用性</string>
     <string name="background_keepalive_permission">缺少“始终”位置权限。请在本应用的系统设置中允许（位置 → 始终）。</string>
-    <string name="background_keepalive_summary">默认关闭。iPhone 或 iPad 会暂停不在屏幕上的应用，从而切断与设备的 Wi-Fi/TCP 连接（包括通过 Tailscale），并停止收集数据。开启后，应用会借助系统的后台位置功能在后台保持运行，与原版 Meshtastic 苹果应用的方式相同。位置仅偶尔读取，目的只是保持应用运行，不会发送到任何地方。需要“始终”位置权限。会耗费更多电量，并且系统会显示位置箭头。</string>
+    <string name="background_keepalive_summary">默认关闭。iPhone 或 iPad 会暂停不在屏幕上的应用，从而切断与设备的 Wi-Fi/TCP 连接（包括通过 Tailscale），并停止收集数据。开启后，应用会借助系统的后台位置功能在后台保持运行，与原版 mesh 苹果应用的方式相同。位置仅偶尔读取，目的只是保持应用运行，不会发送到任何地方。需要“始终”位置权限。会耗费更多电量，并且系统会显示位置箭头。</string>
     <string name="background_keepalive_title">在后台保持运行</string>
     <string name="background_refresh_info">iPhone 或 iPad 会短暂唤醒应用，让它重新连接设备、接收数据并刷新小组件。时间由系统决定：可能每十几分钟一次，也可能几小时一次，因此这不是持续连接（持续连接请使用“在后台保持运行”）。如果您在应用切换器中划掉应用、在系统设置中关闭了“后台App刷新”或开启了低电量模式，此功能不起作用。</string>
     <string name="background_refresh_summary">系统会不时短暂唤醒应用。无需定位。</string>
@@ -606,13 +606,13 @@
     <string name="bluetooth_permission_blocked_rationale">“附近设备”访问已关闭，Android 不会再次询问。若要通过蓝牙搜索并连接，请在应用设置中开启。</string>
     <string name="bluetooth_permission_blocked_rationale_pre31">定位权限已关闭，Android 不会再次询问。若要通过蓝牙搜索并连接，请在应用设置中开启。</string>
     <string name="bluetooth_permission_browser">浏览器每次通过蓝牙或 USB 连接时都会询问使用哪个设备，因此现在无需允许任何内容。Chrome、Edge 和 Opera 支持蓝牙。</string>
-    <string name="bluetooth_permission_denied_notice">没有“附近设备”访问权限，Meshtastic 无法通过蓝牙找到或连接您的设备。您仍可以通过 Wi-Fi 或 USB 连接。</string>
-    <string name="bluetooth_permission_denied_notice_pre31">没有定位权限，Android 会阻止蓝牙扫描，因此 Meshtastic 无法找到您的设备。您仍可以通过 Wi-Fi 或 USB 连接。</string>
-    <string name="bluetooth_permission_rationale">Meshtastic 需要“附近设备”访问权限才能找到并连接您的设备。仅用于与您自己的设备通信，绝不用于判断您的位置。没有它，蓝牙不可用，Wi-Fi 和 USB 仍可用。</string>
-    <string name="bluetooth_permission_rationale_pre31">Meshtastic 需要定位权限，因为此版本 Android 将蓝牙扫描视为定位功能。此权限绝不会用于读取或分享您的位置。没有它，蓝牙不可用，Wi-Fi 和 USB 仍可用。</string>
+    <string name="bluetooth_permission_denied_notice">没有“附近设备”访问权限，MT_SW 无法通过蓝牙找到或连接您的设备。您仍可以通过 Wi-Fi 或 USB 连接。</string>
+    <string name="bluetooth_permission_denied_notice_pre31">没有定位权限，Android 会阻止蓝牙扫描，因此 MT_SW 无法找到您的设备。您仍可以通过 Wi-Fi 或 USB 连接。</string>
+    <string name="bluetooth_permission_rationale">MT_SW 需要“附近设备”访问权限才能找到并连接您的设备。仅用于与您自己的设备通信，绝不用于判断您的位置。没有它，蓝牙不可用，Wi-Fi 和 USB 仍可用。</string>
+    <string name="bluetooth_permission_rationale_pre31">MT_SW 需要定位权限，因为此版本 Android 将蓝牙扫描视为定位功能。此权限绝不会用于读取或分享您的位置。没有它，蓝牙不可用，Wi-Fi 和 USB 仍可用。</string>
     <string name="bluetooth_permission_ungated">MT_SW 通过蓝牙、USB 或网络连接您的电台，目前无需授权任何内容。</string>
     <string name="boot_reconnect_blocked_message">“附近设备”权限已关闭，因此无法通过蓝牙连接设备。点按即可重新开启。</string>
-    <string name="boot_reconnect_blocked_title">Meshtastic 无法重新连接</string>
+    <string name="boot_reconnect_blocked_title">MT_SW 无法重新连接</string>
     <string name="bridge_pairing_accept">配对</string>
     <string name="bridge_pairing_code">另一台设备请求配对。请确认它显示相同的代码：%1$s</string>
     <string name="bridge_pairing_no_code">另一台设备请求与此电脑配对。</string>
@@ -942,7 +942,7 @@
     <string name="console_cmd_traceroute_name">traceroute</string>
     <string name="console_cmd_traceroute_summary">追踪到节点的路由</string>
     <string name="console_cmd_traceroute_usage">traceroute &lt;node&gt;</string>
-    <string name="console_info_body">控制台：用于设备、连接和桥接的简单命令。输入命令后点击“发送”（或按 Enter）。输入时，字段下方会出现提示；点击即可补全命令或其参数。“之前”和“下一个”按钮可调回之前输入过的行。\n\n命令：\nhelp – 命令列表，或某个命令的说明（help &lt;command&gt;）\nclear – 清除屏幕\ndevices – 已保存的设备、其编号和状态\ndevice &lt;number&gt; – 将应用显示的内容切换到该设备（不断开任何连接）\ndisconnect [number] – 断开显示中的设备或指定编号的设备（设备仍保存在列表中，并在后台保持关闭，直到您在“连接”选项卡中再次连接它）\nremove &lt;number&gt; – 从已保存的列表中删除设备\nstatus – 连接状态、节点数量和多路复用器\nnodes [text] – 按名称、短名称或编号查找节点\nbridge [on|off] – 显示、开启或关闭所选设备的 TCP 桥接\nposition &lt;latitude&gt; &lt;longitude&gt; [altitude] – 为已连接设备设置固定位置（例如 position 50.87 20.63 260）\ninfo – 已连接的设备和节点数量\nsend [channel &lt;0-7&gt;] [to &lt;node&gt;] &lt;text&gt; – 发送消息（节点可用 !id、编号或短名称指定）\nreboot confirm, shutdown confirm, factory-reset confirm – 重启、关机或恢复已连接设备的出厂设置\nreset-nodes confirm [keep] – 清空节点列表（keep = 保留收藏）\nremove-node &lt;node&gt; – 从列表中删除节点\nfavorite &lt;node&gt; [on|off], ignored &lt;node&gt; [on|off] – 将节点标记为收藏或忽略\ntraceroute &lt;node&gt;, request-position &lt;node&gt;, telemetry &lt;node&gt; [type] – 请求节点提供路由、位置或遥测\nowner &lt;long name&gt;[; &lt;short&gt;] – 设置设备的名称\ntime – 设置设备的时间\nringtone [text] – 播放或设置铃声\ncanned &lt;text|text|…&gt; – 设置预设消息\ngpio read &lt;mask&gt; | gpio write &lt;mask&gt; &lt;value&gt; – 读取或写入 GPIO 引脚\nset &lt;name&gt; &lt;value&gt; […], get [name] – 按 Meshtastic 命令行中的名称更改或显示设备设置（例如 set lora.region EU_868、get lora）\nexport – 将所有设置和频道输出为可再次输入的命令\nchannels, channel-set &lt;0-7&gt; &lt;name|psk|uplink|downlink|enabled&gt; &lt;value&gt; – 显示或更改频道\nham &lt;call sign&gt; [long name] – 开启持照模式\nconnect &lt;address&gt; – 保存网络设备并在后台连接\nmessages [count] [node] – 最近的消息\nsignal &lt;node&gt;, battery [node], nearby [count] – 信号、电量和最近的节点\nloop &lt;seconds&gt; &lt;command&gt; – 重复执行命令（loop stop 可结束）\nsearch &lt;text&gt; – 搜索消息\nnotify &lt;node&gt; [on|off] – 开启或关闭某节点的通知\n\n命令可以不带波兰语字母输入。连接设备请在“连接”选项卡中进行。</string>
+    <string name="console_info_body">控制台：用于设备、连接和桥接的简单命令。输入命令后点击“发送”（或按 Enter）。输入时，字段下方会出现提示；点击即可补全命令或其参数。“之前”和“下一个”按钮可调回之前输入过的行。\n\n命令：\nhelp – 命令列表，或某个命令的说明（help &lt;command&gt;）\nclear – 清除屏幕\ndevices – 已保存的设备、其编号和状态\ndevice &lt;number&gt; – 将应用显示的内容切换到该设备（不断开任何连接）\ndisconnect [number] – 断开显示中的设备或指定编号的设备（设备仍保存在列表中，并在后台保持关闭，直到您在“连接”选项卡中再次连接它）\nremove &lt;number&gt; – 从已保存的列表中删除设备\nstatus – 连接状态、节点数量和多路复用器\nnodes [text] – 按名称、短名称或编号查找节点\nbridge [on|off] – 显示、开启或关闭所选设备的 TCP 桥接\nposition &lt;latitude&gt; &lt;longitude&gt; [altitude] – 为已连接设备设置固定位置（例如 position 50.87 20.63 260）\ninfo – 已连接的设备和节点数量\nsend [channel &lt;0-7&gt;] [to &lt;node&gt;] &lt;text&gt; – 发送消息（节点可用 !id、编号或短名称指定）\nreboot confirm, shutdown confirm, factory-reset confirm – 重启、关机或恢复已连接设备的出厂设置\nreset-nodes confirm [keep] – 清空节点列表（keep = 保留收藏）\nremove-node &lt;node&gt; – 从列表中删除节点\nfavorite &lt;node&gt; [on|off], ignored &lt;node&gt; [on|off] – 将节点标记为收藏或忽略\ntraceroute &lt;node&gt;, request-position &lt;node&gt;, telemetry &lt;node&gt; [type] – 请求节点提供路由、位置或遥测\nowner &lt;long name&gt;[; &lt;short&gt;] – 设置设备的名称\ntime – 设置设备的时间\nringtone [text] – 播放或设置铃声\ncanned &lt;text|text|…&gt; – 设置预设消息\ngpio read &lt;mask&gt; | gpio write &lt;mask&gt; &lt;value&gt; – 读取或写入 GPIO 引脚\nset &lt;name&gt; &lt;value&gt; […], get [name] – 按 mesh 命令行中的名称更改或显示设备设置（例如 set lora.region EU_868、get lora）\nexport – 将所有设置和频道输出为可再次输入的命令\nchannels, channel-set &lt;0-7&gt; &lt;name|psk|uplink|downlink|enabled&gt; &lt;value&gt; – 显示或更改频道\nham &lt;call sign&gt; [long name] – 开启持照模式\nconnect &lt;address&gt; – 保存网络设备并在后台连接\nmessages [count] [node] – 最近的消息\nsignal &lt;node&gt;, battery [node], nearby [count] – 信号、电量和最近的节点\nloop &lt;seconds&gt; &lt;command&gt; – 重复执行命令（loop stop 可结束）\nsearch &lt;text&gt; – 搜索消息\nnotify &lt;node&gt; [on|off] – 开启或关闭某节点的通知\n\n命令可以不带波兰语字母输入。连接设备请在“连接”选项卡中进行。</string>
     <string name="console_input">命令</string>
     <string name="console_intro">输入命令并按 Enter。“help”命令会显示全部命令。</string>
     <string name="console_next">下一个</string>
@@ -1876,7 +1876,7 @@
     <string name="licensed_amateur_radio_signed_text">启用此选项会关闭加密，并且与默认的 mesh 网络不兼容。根据签名策略，固件只对放得下签名的数据包签名，因此并非所有通信都带签名。签名的 NodeInfo 会把您的呼号与节点密钥关联起来，但不能证明您持有执照。签名可以证明消息由谁发送并发现改动。它不能让通信保密，也不能阻止通信被重放。</string>
     <string name="licensed_mode_enable_confirm">启用许可模式</string>
     <string name="licensed_mode_enable_title">启用许可（业余无线电）模式？</string>
-    <string name="licensed_mode_enable_warning">许可模式会移除信道加密密钥并禁用管理信道，因此所有流量都以明文发送，任何人都能读取；而且此固件无法对其签名，其他节点无法验证其来源是否为您。此模式与默认的 Meshtastic 网络不兼容，您仍需自行遵守业余无线电执照要求及当地法规。</string>
+    <string name="licensed_mode_enable_warning">许可模式会移除信道加密密钥并禁用管理信道，因此所有流量都以明文发送，任何人都能读取；而且此固件无法对其签名，其他节点无法验证其来源是否为您。此模式与默认的 mesh 网络不兼容，您仍需自行遵守业余无线电执照要求及当地法规。</string>
     <string name="licensed_mode_enable_warning_signed">执照模式会删除频道加密密钥并停用管理频道，因此所有通信都以任何人都能读取的明文发送。根据签名策略，固件只对放得下签名的数据包签名，其他节点可以验证这些数据包来自您。您的节点编号可能会改变一次，以匹配您的身份密钥，因此收藏、消息历史、远程管理和其他节点起初可能把它当作新节点。您仍需自行遵守业余无线电执照要求和当地法规。</string>
     <string name="lightning_distance">风暴距离</string>
     <string name="lightning_strikes_1h">雷电（1 小时）</string>
@@ -1930,7 +1930,7 @@
     <string name="loading_data">正在加载数据…</string>
     <string name="local_network_permission">本地网络权限</string>
     <string name="local_network_permission_blocked_rationale">本地网络访问已关闭，Android 不会再次询问。在应用设置中开启之前，无法找到或连接到您 Wi-Fi 上的设备。使用公网地址或通过 VPN 连接的设备不受影响。</string>
-    <string name="local_network_permission_denied_hint">本地网络访问已为 Meshtastic 关闭。如果此设备位于您的本地网络中，在系统设置中允许本地网络访问之前，连接将失败。</string>
+    <string name="local_network_permission_denied_hint">本地网络访问已为 MT_SW 关闭。如果此设备位于您的本地网络中，在系统设置中允许本地网络访问之前，连接将失败。</string>
     <string name="local_network_permission_rationale">MT_SW_APP 需要本地网络权限，才能在您的 Wi-Fi 上查找并连接设备。它只会搜索您当前已连接的网络。没有此权限，即使输入地址也无法连接 Wi-Fi 上的设备；使用公网地址或通过 VPN 的设备不受影响。</string>
     <string name="local_stats_basic_enabled">额外遥测</string>
     <string name="local_stats_basic_enabled_desc">数据包中包含：在线节点数与总节点数、流量（已发送、已接收、错误、重复、已转发、已丢弃）、信道负载和空中时间、运行时间以及噪声水平。</string>
@@ -1953,8 +1953,8 @@
     <string name="location_permission">位置权限</string>
     <string name="location_permission_blocked_notice">位置访问已关闭，Android 不会再次询问。需要恢复地图和位置共享时，请在应用设置中开启。</string>
     <string name="location_permission_blocked_toast">位置权限已关闭。请在应用设置中开启，以共享您的位置。</string>
-    <string name="location_permission_denied_notice">没有位置访问权限，地图将无法显示您的位置，Meshtastic 也无法向 mesh 网络共享您的位置。其他功能仍可正常使用，您可以之后再开启。</string>
-    <string name="location_permission_rationale">Meshtastic 使用您的位置在地图上标示您的位置、测量与节点的距离，并且——仅在您开启后——将您的位置共享到 mesh 网络。拒绝不会影响其他功能。</string>
+    <string name="location_permission_denied_notice">没有位置访问权限，地图将无法显示您的位置，MT_SW 也无法向 mesh 网络共享您的位置。其他功能仍可正常使用，您可以之后再开启。</string>
+    <string name="location_permission_rationale">MT_SW 使用您的位置在地图上标示您的位置、测量与节点的距离，并且——仅在您开启后——将您的位置共享到 mesh 网络。拒绝不会影响其他功能。</string>
     <string name="location_precise_blocked_toast">精确位置已关闭。请在应用设置中开启“使用精确位置”，以共享您的位置。</string>
     <string name="location_precise_rationale">向 mesh 网络共享位置需要精确位置，这样其他节点才能看到您的确切位置，而不是大致区域。Android 询问时，请选择“精确”。地图和其他功能在使用大致位置时仍可正常工作。</string>
     <string name="lockdown_enable_warning">启用锁定会在支持该功能的硬件上锁定调试端口（SWD）。之后关闭锁定会解密您的数据，但该端口仍保持锁定。要重新打开它，需要使用调试探针进行完整的芯片擦除，这会清除设备上的所有数据。</string>

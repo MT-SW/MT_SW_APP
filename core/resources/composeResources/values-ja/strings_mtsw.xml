@@ -612,8 +612,8 @@
     <string name="bluetooth_permission_browser">お使いのブラウザは、Bluetoothまたは USB で接続するたびに、どのデバイスを使うかを尋ねるため、今は許可するものはありません。Bluetoothは Chrome、Edge、Opera で動作します。</string>
     <string name="bluetooth_permission_denied_notice">近くのデバイスへのアクセスがないと、MT_SW_APP はBluetoothでデバイスを見つけたり接続したりできません。Wi-FiかUSBでは引き続き接続できます。</string>
     <string name="bluetooth_permission_denied_notice_pre31">位置情報の許可がないと、Androidが Bluetooth の検索をブロックするため、MT_SW_APP はデバイスを見つけられません。Wi-FiかUSBでは引き続き接続できます。</string>
-    <string name="bluetooth_permission_rationale">Meshtastic は、デバイスを見つけて接続するために「近くのデバイス」へのアクセスが必要です。これは自分のデバイスとの通信にのみ使われ、位置を特定するためには使われません。アクセスがないとBluetoothは使えませんが、Wi-FiとUSBは引き続き使えます。</string>
-    <string name="bluetooth_permission_rationale_pre31">このバージョンのAndroidでは Bluetooth の検索が位置情報の機能として扱われるため、Meshtastic は位置情報の許可が必要です。この目的で位置情報が読み取られたり共有されたりすることはありません。許可がないとBluetoothは使えませんが、Wi-FiとUSBは引き続き使えます。</string>
+    <string name="bluetooth_permission_rationale">MT_SW は、デバイスを見つけて接続するために「近くのデバイス」へのアクセスが必要です。これは自分のデバイスとの通信にのみ使われ、位置を特定するためには使われません。アクセスがないとBluetoothは使えませんが、Wi-FiとUSBは引き続き使えます。</string>
+    <string name="bluetooth_permission_rationale_pre31">このバージョンのAndroidでは Bluetooth の検索が位置情報の機能として扱われるため、MT_SW は位置情報の許可が必要です。この目的で位置情報が読み取られたり共有されたりすることはありません。許可がないとBluetoothは使えませんが、Wi-FiとUSBは引き続き使えます。</string>
     <string name="bluetooth_permission_ungated">MT_SW は Bluetooth、USB、またはネットワーク経由で無線機に接続します。現在、許可する必要はありません。</string>
     <plurals name="bluetooth_scan_too_frequent">
         <item quantity="one">Bluetooth の検索の上限に達しました。%1$d 秒後にもう一度お試しください。</item>

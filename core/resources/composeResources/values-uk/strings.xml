@@ -1108,7 +1108,7 @@
     <string name="settings_search_placeholder">Пошук налаштувань</string>
     <!-- SHARE -->
     <string name="share">Поділіться</string>
-    <string name="share_channels_subject">Канали Meshtastic</string>
+    <string name="share_channels_subject">Канали MT_SW</string>
     <string name="share_contact">Поділитися контактом</string>
     <string name="share_location">Поділитися місцезнаходженням</string>
     <string name="share_to">Поділитися з…</string>

@@ -135,10 +135,10 @@
     <string name="bluetooth_permission_blocked_notice_pre31">L'autorisation de localisation est désactivée et Android ne la demandera plus. Activez-la dans les paramètres de l'application vous rechercher des appareils Bluetooth ou bien connectez-vous via Wi-Fi ou USB.</string>
     <string name="bluetooth_permission_blocked_rationale">L'accès aux appareils à proximité est désactivé et Android ne le demandera plus. Activez-le dans les paramètres de l'application pour rechercher et vous connecter via Bluetooth.</string>
     <string name="bluetooth_permission_blocked_rationale_pre31">L'autorisation de localisation est désactivée et Android ne la demandera plus. Activez-la dans les paramètres de l'application pour rechercher et vous connecter via Bluetooth.</string>
-    <string name="bluetooth_permission_denied_notice">Sans accès aux appareils à proximité, Meshtastic ne peut pas trouver ou se connecter à votre radio via Bluetooth. Vous pouvez toujours vous connecter via Wi-Fi ou USB.</string>
-    <string name="bluetooth_permission_denied_notice_pre31">Sans autorisation de localisation, Android bloque la recherche Bluetooth, Meshtastic ne peut donc pas trouver votre radio. Vous pouvez toujours vous connecter via Wi-Fi ou USB.</string>
-    <string name="bluetooth_permission_rationale">Meshtastic a besoin de l'accès aux périphériques à proximité pour trouver votre radio et se connecter à celle-ci. Il est utilisé seulement pour parler à vos propres appareils, jamais pour vous localiser. Sans cela, le Bluetooth est indisponible — le Wi-Fi et l'USB fonctionnent toujours.</string>
-    <string name="bluetooth_permission_rationale_pre31">Meshtastic a besoin d'une autorisation de localisation car cette version d'Android traite la recherche Bluetooth comme une capacité de localisation. Votre position n'est jamais lue ou partagée pour cela. Sans elle, le Bluetooth n'est pas disponible — le Wi-Fi et l'USB fonctionnent toujours.</string>
+    <string name="bluetooth_permission_denied_notice">Sans accès aux appareils à proximité, MT_SW ne peut pas trouver ou se connecter à votre radio via Bluetooth. Vous pouvez toujours vous connecter via Wi-Fi ou USB.</string>
+    <string name="bluetooth_permission_denied_notice_pre31">Sans autorisation de localisation, Android bloque la recherche Bluetooth, MT_SW ne peut donc pas trouver votre radio. Vous pouvez toujours vous connecter via Wi-Fi ou USB.</string>
+    <string name="bluetooth_permission_rationale">MT_SW a besoin de l'accès aux périphériques à proximité pour trouver votre radio et se connecter à celle-ci. Il est utilisé seulement pour parler à vos propres appareils, jamais pour vous localiser. Sans cela, le Bluetooth est indisponible — le Wi-Fi et l'USB fonctionnent toujours.</string>
+    <string name="bluetooth_permission_rationale_pre31">MT_SW a besoin d'une autorisation de localisation car cette version d'Android traite la recherche Bluetooth comme une capacité de localisation. Votre position n'est jamais lue ou partagée pour cela. Sans elle, le Bluetooth n'est pas disponible — le Wi-Fi et l'USB fonctionnent toujours.</string>
     <string name="bluetooth_scan_location_services_disabled">Les services de localisation sont désactivés. Activez-les pour rechercher les appareils à proximité.</string>
     <string name="bluetooth_scan_missing_permission">L'analyse Bluetooth nécessite une autorisation. Autorisez les périphériques à proximité (ou la localisation) pour trouver des périphériques.</string>
     <string name="bluetooth_scan_start_failed">L'analyse Bluetooth n'a pas pu démarrer. Essayez à nouveau, ou activez/désactivez Bluetooth si le problème continue.</string>
@@ -149,7 +149,7 @@
     <string name="bonding_failed_permissions">L'appairage a échoué. Accorder les autorisations de l'appareil à proximité et essayer à nouveau.</string>
     <string name="bonding_failed_retry">L'appairage n'a pas abouti. Veuillez réessayer.</string>
     <string name="boot_reconnect_blocked_message">L'autorisation d'accès aux appareils à proximité est désactivée, votre radio ne peut donc pas être atteinte en Bluetooth. Appuyez pour l'allumer.</string>
-    <string name="boot_reconnect_blocked_title">Meshtastic ne peut pas se reconnecter</string>
+    <string name="boot_reconnect_blocked_title">MT_SW ne peut pas se reconnecter</string>
     <string name="bottom_nav_settings">Réglages</string>
     <plurals name="cache_limit_eviction_warning">
         <item quantity="one">Réduire ceci supprimera définitivement l'historique pour %1$d appareil.</item>

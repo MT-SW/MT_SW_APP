@@ -704,7 +704,7 @@
     <string name="back">Back</string>
     <!-- BACKGROUND -->
     <string name="background_keepalive_permission">The "Always" location permission is missing. Allow it in the system settings of this app (Location → Always).</string>
-    <string name="background_keepalive_summary">Off by default. An iPhone or iPad suspends an app that is not on the screen, which cuts the Wi-Fi/TCP link to the radio (also over Tailscale) and stops collecting data. When on, the app keeps running in the background with the system's background location, the same way the original Meshtastic app for Apple does. The position is read rarely and only to keep the app alive; it is not sent anywhere. Needs the "Always" location permission. Uses more battery, and the system shows the location arrow.</string>
+    <string name="background_keepalive_summary">Off by default. An iPhone or iPad suspends an app that is not on the screen, which cuts the Wi-Fi/TCP link to the radio (also over Tailscale) and stops collecting data. When on, the app keeps running in the background with the system's background location, the same way the original mesh app for Apple does. The position is read rarely and only to keep the app alive; it is not sent anywhere. Needs the "Always" location permission. Uses more battery, and the system shows the location arrow.</string>
     <string name="background_keepalive_title">Keep running in the background</string>
     <string name="background_refresh_info">The iPhone or iPad wakes the app for a short while so that it can reconnect to the device, take in data and refresh the widget. The system decides when: it may be every dozen minutes or once every few hours, so this is not a permanent connection (for that use "Keep running in the background"). It does not work after you swipe the app away in the app switcher, or when "Background App Refresh" is off in the system settings or Low Power Mode is on.</string>
     <string name="background_refresh_summary">The system wakes the app now and then for a short while. No location needed.</string>
@@ -747,10 +747,10 @@
     <string name="bluetooth_permission_blocked_rationale">Nearby devices access is off and Android will not ask again. Turn it on in app settings to scan and connect over Bluetooth.</string>
     <string name="bluetooth_permission_blocked_rationale_pre31">Location permission is off and Android will not ask again. Turn it on in app settings to scan and connect over Bluetooth.</string>
     <string name="bluetooth_permission_browser">Your browser asks which radio to use each time you connect over Bluetooth or USB, so there is nothing to allow now. Bluetooth works in Chrome, Edge and Opera.</string>
-    <string name="bluetooth_permission_denied_notice">Without Nearby devices access, Meshtastic cannot find or connect to your radio over Bluetooth. You can still connect over Wi-Fi or USB.</string>
-    <string name="bluetooth_permission_denied_notice_pre31">Without Location permission, Android blocks Bluetooth scanning, so Meshtastic cannot find your radio. You can still connect over Wi-Fi or USB.</string>
-    <string name="bluetooth_permission_rationale">Meshtastic needs Nearby devices access to find your radio and connect to it. It is used only to talk to your own devices, never to work out where you are. Without it, Bluetooth is unavailable — Wi-Fi and USB still work.</string>
-    <string name="bluetooth_permission_rationale_pre31">Meshtastic needs Location permission because this version of Android treats Bluetooth scanning as a location capability. Your position is never read or shared for this. Without it, Bluetooth is unavailable — Wi-Fi and USB still work.</string>
+    <string name="bluetooth_permission_denied_notice">Without Nearby devices access, MT_SW cannot find or connect to your radio over Bluetooth. You can still connect over Wi-Fi or USB.</string>
+    <string name="bluetooth_permission_denied_notice_pre31">Without Location permission, Android blocks Bluetooth scanning, so MT_SW cannot find your radio. You can still connect over Wi-Fi or USB.</string>
+    <string name="bluetooth_permission_rationale">MT_SW needs Nearby devices access to find your radio and connect to it. It is used only to talk to your own devices, never to work out where you are. Without it, Bluetooth is unavailable — Wi-Fi and USB still work.</string>
+    <string name="bluetooth_permission_rationale_pre31">MT_SW needs Location permission because this version of Android treats Bluetooth scanning as a location capability. Your position is never read or shared for this. Without it, Bluetooth is unavailable — Wi-Fi and USB still work.</string>
     <string name="bluetooth_permission_ungated">MT_SW connects to your radio over Bluetooth, USB or the network, and there is nothing to allow now.</string>
     <string name="bluetooth_scan_location_services_disabled">Location services are off. Turn them on to scan for nearby devices.</string>
     <string name="bluetooth_scan_missing_permission">Bluetooth scan needs permission. Grant the Nearby devices (or Location) permission to find devices.</string>
@@ -762,7 +762,7 @@
     <string name="bonding_failed_permissions">Pairing failed. Grant nearby device permissions and try again.</string>
     <string name="bonding_failed_retry">Pairing did not complete. Try pairing again.</string>
     <string name="boot_reconnect_blocked_message">Nearby devices permission is off, so your radio cannot be reached over Bluetooth. Tap to turn it back on.</string>
-    <string name="boot_reconnect_blocked_title">Meshtastic can't reconnect</string>
+    <string name="boot_reconnect_blocked_title">MT_SW can't reconnect</string>
     <string name="bottom_nav_settings">Settings</string>
     <!-- BRIDGE -->
     <string name="bridge_pairing_accept">Pair</string>
@@ -1210,7 +1210,7 @@
     <string name="console_cmd_traceroute_name">traceroute</string>
     <string name="console_cmd_traceroute_summary">Traces the route to a node</string>
     <string name="console_cmd_traceroute_usage">traceroute &lt;node&gt;</string>
-    <string name="console_info_body">Console: simple commands for the devices, the connections and the bridge. Type a command and tap Send (or press Enter). While you type, hints appear under the field; a tap completes the command or its argument. The buttons "Earlier" and "Next" bring back lines typed before.\n\nCommands:\nhelp – the list of commands, or the description of one (help &lt;command&gt;)\nclear – clears the screen\ndevices – the saved devices, their numbers and their state\ndevice &lt;number&gt; – switches what the app shows to that device (nothing is disconnected)\ndisconnect [number] – disconnects the shown device or the one with the given number (it stays saved and stays off, also in the background, until you connect it on the Connect tab)\nremove &lt;number&gt; – removes a device from the saved list\nstatus – the connection, the number of nodes and the Multiplexer\nnodes [text] – finds nodes by name, short name or number\nbridge [on|off] – shows, turns on or turns off the TCP bridge of the chosen device\nposition &lt;latitude&gt; &lt;longitude&gt; [altitude] – sets a fixed position on the connected device (e.g. position 50.87 20.63 260)\ninfo – the connected device and the number of nodes\nsend [channel &lt;0-7&gt;] [to &lt;node&gt;] &lt;text&gt; – sends a message (a node is given as !id, number or short name)\nreboot confirm, shutdown confirm, factory-reset confirm – restart, turn off or restore the factory settings of the connected device\nreset-nodes confirm [keep] – clears the list of nodes (keep = keeps the favourites)\nremove-node &lt;node&gt; – removes a node from the list\nfavorite &lt;node&gt; [on|off], ignored &lt;node&gt; [on|off] – marks a node as a favourite or ignored\ntraceroute &lt;node&gt;, request-position &lt;node&gt;, telemetry &lt;node&gt; [type] – ask a node for the route, the position or telemetry\nowner &lt;long name&gt;[; &lt;short&gt;] – sets the name of the device\ntime – sets the time of the device\nringtone [text] – plays or sets the ringtone\ncanned &lt;text|text|…&gt; – sets the canned messages\ngpio read &lt;mask&gt; | gpio write &lt;mask&gt; &lt;value&gt; – reads or writes the GPIO pins\nset &lt;name&gt; &lt;value&gt; […], get [name] – changes or shows settings of the device named like in the Meshtastic command line (e.g. set lora.region EU_868, get lora)\nexport – prints all settings and channels as commands to type again\nchannels, channel-set &lt;0-7&gt; &lt;name|psk|uplink|downlink|enabled&gt; &lt;value&gt; – shows or changes channels\nham &lt;call sign&gt; [long name] – turns on the licensed mode\nconnect &lt;address&gt; – saves a network device and connects it in the background\nmessages [count] [node] – the last messages\nsignal &lt;node&gt;, battery [node], nearby [count] – the signal, the battery and the nearest nodes\nloop &lt;seconds&gt; &lt;command&gt; – repeats a command (loop stop ends it)\nsearch &lt;text&gt; – searches the messages\nnotify &lt;node&gt; [on|off] – turns the notifications of a node on or off\n\nThe commands can be typed without Polish letters. Connecting a device is done on the Connect tab.</string>
+    <string name="console_info_body">Console: simple commands for the devices, the connections and the bridge. Type a command and tap Send (or press Enter). While you type, hints appear under the field; a tap completes the command or its argument. The buttons "Earlier" and "Next" bring back lines typed before.\n\nCommands:\nhelp – the list of commands, or the description of one (help &lt;command&gt;)\nclear – clears the screen\ndevices – the saved devices, their numbers and their state\ndevice &lt;number&gt; – switches what the app shows to that device (nothing is disconnected)\ndisconnect [number] – disconnects the shown device or the one with the given number (it stays saved and stays off, also in the background, until you connect it on the Connect tab)\nremove &lt;number&gt; – removes a device from the saved list\nstatus – the connection, the number of nodes and the Multiplexer\nnodes [text] – finds nodes by name, short name or number\nbridge [on|off] – shows, turns on or turns off the TCP bridge of the chosen device\nposition &lt;latitude&gt; &lt;longitude&gt; [altitude] – sets a fixed position on the connected device (e.g. position 50.87 20.63 260)\ninfo – the connected device and the number of nodes\nsend [channel &lt;0-7&gt;] [to &lt;node&gt;] &lt;text&gt; – sends a message (a node is given as !id, number or short name)\nreboot confirm, shutdown confirm, factory-reset confirm – restart, turn off or restore the factory settings of the connected device\nreset-nodes confirm [keep] – clears the list of nodes (keep = keeps the favourites)\nremove-node &lt;node&gt; – removes a node from the list\nfavorite &lt;node&gt; [on|off], ignored &lt;node&gt; [on|off] – marks a node as a favourite or ignored\ntraceroute &lt;node&gt;, request-position &lt;node&gt;, telemetry &lt;node&gt; [type] – ask a node for the route, the position or telemetry\nowner &lt;long name&gt;[; &lt;short&gt;] – sets the name of the device\ntime – sets the time of the device\nringtone [text] – plays or sets the ringtone\ncanned &lt;text|text|…&gt; – sets the canned messages\ngpio read &lt;mask&gt; | gpio write &lt;mask&gt; &lt;value&gt; – reads or writes the GPIO pins\nset &lt;name&gt; &lt;value&gt; […], get [name] – changes or shows settings of the device named like in the mesh command line (e.g. set lora.region EU_868, get lora)\nexport – prints all settings and channels as commands to type again\nchannels, channel-set &lt;0-7&gt; &lt;name|psk|uplink|downlink|enabled&gt; &lt;value&gt; – shows or changes channels\nham &lt;call sign&gt; [long name] – turns on the licensed mode\nconnect &lt;address&gt; – saves a network device and connects it in the background\nmessages [count] [node] – the last messages\nsignal &lt;node&gt;, battery [node], nearby [count] – the signal, the battery and the nearest nodes\nloop &lt;seconds&gt; &lt;command&gt; – repeats a command (loop stop ends it)\nsearch &lt;text&gt; – searches the messages\nnotify &lt;node&gt; [on|off] – turns the notifications of a node on or off\n\nThe commands can be typed without Polish letters. Connecting a device is done on the Connect tab.</string>
     <string name="console_input">Command</string>
     <string name="console_intro">Type a command and press Enter. The "help" command shows all of them.</string>
     <string name="console_next">Next</string>
@@ -2053,7 +2053,7 @@
     <string name="firmware_update_enabling_dfu">Enabling DFU mode...</string>
     <string name="firmware_update_erasing">Erasing...</string>
     <string name="firmware_update_error">Error: %1$s</string>
-    <string name="firmware_update_esp_full_bin_body">Updating over the air (OTA) from this app works on an ESP32 only after you have flashed the special full file (-full.bin) once. That file must be flashed from a web page (the original Meshtastic web flasher or another one); flashing it from this app will not work. WARNING: it erases all settings of the device, so first make a backup of the settings, then flash the file and restore the settings. After that, every next update over Wi-Fi works from this app. If you have already flashed the original firmware with the web flasher and used the erase option, you have this covered and can update right away. If you need a -full.bin for your device, ask the MT_SW team and say which hardware you have.</string>
+    <string name="firmware_update_esp_full_bin_body">Updating over the air (OTA) from this app works on an ESP32 only after you have flashed the special full file (-full.bin) once. That file must be flashed from a web page (the original mesh web flasher or another one); flashing it from this app will not work. WARNING: it erases all settings of the device, so first make a backup of the settings, then flash the file and restore the settings. After that, every next update over Wi-Fi works from this app. If you have already flashed the original firmware with the web flasher and used the erase option, you have this covered and can update right away. If you need a -full.bin for your device, ask the MT_SW team and say which hardware you have.</string>
     <string name="firmware_update_esp_full_bin_title">ESP32: first flash the full file (-full.bin)</string>
     <string name="firmware_update_extracting">Extracting firmware...</string>
     <string name="firmware_update_failed">Update failed</string>
@@ -2650,7 +2650,7 @@
     <string name="licensed_amateur_radio_text">Enabling this option disables encryption and is not compatible with the default mesh network.</string>
     <string name="licensed_mode_enable_confirm">Enable licensed mode</string>
     <string name="licensed_mode_enable_title">Enable licensed (Ham) mode?</string>
-    <string name="licensed_mode_enable_warning">Licensed mode removes channel encryption keys and disables the admin channel, so all traffic is sent as plaintext that anyone can read — and this firmware cannot sign it, so other nodes cannot verify it came from you. This is not compatible with the default Meshtastic network, and you remain responsible for meeting your amateur radio license requirements and local regulations.</string>
+    <string name="licensed_mode_enable_warning">Licensed mode removes channel encryption keys and disables the admin channel, so all traffic is sent as plaintext that anyone can read — and this firmware cannot sign it, so other nodes cannot verify it came from you. This is not compatible with the default mesh network, and you remain responsible for meeting your amateur radio license requirements and local regulations.</string>
     <string name="licensed_mode_enable_warning_signed">Licensed mode removes channel encryption keys and disables the admin channel, so all traffic is sent as plaintext that anyone can read. Depending on the signature policy, the firmware signs only packets that fit a signature, and other nodes can verify those came from you. Your node number may change once to match your identity key, so favorites, message history, remote admin, and other nodes may initially treat it as new; you remain responsible for meeting your amateur radio license requirements and local regulations.</string>
     <string name="lightning_distance">Storm Distance</string>
     <string name="lightning_strikes_1h">Lightning (1h)</string>
@@ -2722,7 +2722,7 @@
     <string name="local_mbtiles_file">Local MBTiles File</string>
     <string name="local_network_permission">Local network permission</string>
     <string name="local_network_permission_blocked_rationale">Local network access is off and Android will not ask again. A radio on your Wi-Fi cannot be found or reached until you turn it on in app settings. A radio on a public address or over a VPN is unaffected.</string>
-    <string name="local_network_permission_denied_hint">Local network access is turned off for Meshtastic. If this radio is on your local network, the connection will fail until you allow local network access in system settings.</string>
+    <string name="local_network_permission_denied_hint">Local network access is turned off for MT_SW. If this radio is on your local network, the connection will fail until you allow local network access in system settings.</string>
     <string name="local_network_permission_rationale">MT_SW_APP needs local network access to find and reach radios on your Wi-Fi. It only looks on the network you are already connected to. Without it, a radio on your Wi-Fi cannot be reached even by typing its address; a radio on a public address or over a VPN is unaffected.</string>
     <string name="local_stats_bad">Bad %1$d</string>
     <string name="local_stats_basic_enabled">Extra telemetry</string>
@@ -2760,8 +2760,8 @@
     <string name="location_permission">Location permission</string>
     <string name="location_permission_blocked_notice">Location access is turned off and Android will not ask again. Turn it on in app settings whenever you want the map and position sharing back.</string>
     <string name="location_permission_blocked_toast">Location permission is off. Turn it on in app settings to share your position.</string>
-    <string name="location_permission_denied_notice">Without location access, the map will not show where you are and Meshtastic cannot share your position with the mesh. Everything else keeps working, and you can turn it on later.</string>
-    <string name="location_permission_rationale">Meshtastic uses your location to place you on the map, measure distance to nodes, and — only if you turn it on — share your position with the mesh. Declining leaves everything else working.</string>
+    <string name="location_permission_denied_notice">Without location access, the map will not show where you are and MT_SW cannot share your position with the mesh. Everything else keeps working, and you can turn it on later.</string>
+    <string name="location_permission_rationale">MT_SW uses your location to place you on the map, measure distance to nodes, and — only if you turn it on — share your position with the mesh. Declining leaves everything else working.</string>
     <string name="location_precise_blocked_toast">Precise location is off. Turn on Use precise location in app settings to share your position.</string>
     <string name="location_precise_rationale">Sharing your position with the mesh needs precise location, so other nodes see where you are rather than a rough area. When Android asks, choose Precise. The map and everything else keep working with approximate location.</string>
     <string name="location_sharing">Location Sharing</string>
@@ -3821,7 +3821,7 @@
     <string name="open_settings">Open settings</string>
     <string name="open_source_description">MT_SW_APP is built with the following open source libraries. Tap any library to view its license.</string>
     <string name="open_source_libraries">Open Source Libraries</string>
-    <string name="open_source_libraries_intro">Meshtastic is built with the following open source libraries. Select any library to view its license.</string>
+    <string name="open_source_libraries_intro">MT_SW is built with the following open source libraries. Select any library to view its license.</string>
     <string name="open_wifi_settings">Open Wi-Fi settings</string>
     <string name="options">Options</string>
     <string name="orient_north">Orient north</string>
@@ -4604,10 +4604,10 @@
     <string name="share_channels">Share Channels</string>
     <string name="share_channels_add_hint">Add keeps their channels and LoRa settings and appends yours.</string>
     <string name="share_channels_replace_hint">Replace overwrites every channel on their radio with yours and applies your LoRa settings.</string>
-    <string name="share_channels_subject">Meshtastic channels</string>
+    <string name="share_channels_subject">MT_SW channels</string>
     <string name="share_connected_node">Share Connected Node</string>
     <string name="share_contact">Share Contact</string>
-    <string name="share_contact_subject">Meshtastic contact</string>
+    <string name="share_contact_subject">MT_SW contact</string>
     <string name="share_location">Share Location</string>
     <string name="share_location_description">Use your phone GPS to send locations to your node instead of using a hardware GPS on your node.</string>
     <string name="share_qr_subtext">Scan this code with another device's MT_SW_APP to add it there.</string>
@@ -4758,7 +4758,7 @@
     <string name="sniffer_warning_message">Sniffer forwards every packet the radio receives to the phone, not just the ones addressed to this device. Under heavy mesh traffic this can delay or drop some chat messages or telemetry, since they share the same queue to the phone.</string>
     <string name="sniffer_warning_title">Enable Sniffer mode?</string>
     <string name="snr">SNR</string>
-    <string name="snr_definition">Signal-to-Noise Ratio, a measure used in communications to quantify the level of a desired signal to the level of background noise. In Meshtastic and other wireless systems, a higher SNR indicates a clearer signal that can enhance the reliability and quality of data transmission.</string>
+    <string name="snr_definition">Signal-to-Noise Ratio, a measure used in communications to quantify the level of a desired signal to the level of background noise. In mesh and other wireless systems, a higher SNR indicates a clearer signal that can enhance the reliability and quality of data transmission.</string>
     <string name="soft_light_theme">Slightly grey white in light themes</string>
     <string name="soil_moisture">Soil Moist</string>
     <string name="soil_ph">Soil pH</string>
@@ -4909,7 +4909,7 @@
     <string name="support_project_summary">Voluntary donation to the developer for maintaining and developing the app</string>
     <string name="support_project_title">Support the project</string>
     <string name="supported">Supported</string>
-    <string name="supported_by_community">Supported by Meshtastic Community</string>
+    <string name="supported_by_community">Supported by MT_SW Community</string>
     <string name="supported_by_maker">Independent maker hardware</string>
     <string name="swipe_action_delete">Delete</string>
     <string name="swipe_action_mute">Mute</string>
@@ -4921,7 +4921,7 @@
     <string name="tak_server">TAK Server</string>
     <string name="tak_server_certs_notice">The certificates in the package are unique to this install. After reinstalling the app or regenerating them, export the package again and re-import it in ATAK.</string>
     <string name="tak_server_channel">TAK Mesh Channel</string>
-    <string name="tak_server_channel_desc">Meshtastic channel used for outgoing TAK traffic</string>
+    <string name="tak_server_channel_desc">mesh channel used for outgoing TAK traffic</string>
     <string name="tak_server_channel_option">%1$d: %2$s</string>
     <string name="tak_server_client_rejected">A TAK client was turned away because its certificate does not belong to this install. In ATAK, remove the old MT_SW_APP server connection, then export the data package again and import it.</string>
     <string name="tak_server_enabled">Enable Local TAK Server</string>

@@ -1070,7 +1070,7 @@
     <string name="skip">跳過</string>
     <string name="slot">時隙</string>
     <string name="snr">SNR</string>
-    <string name="snr_definition">信噪比（SNR），用於通訊中量化所需信號與背景噪音水平的指標。在 Meshtastic 及其他無線系統中，信噪比越高表示信號越清晰，可以提高數據傳輸的可靠性和品質。</string>
+    <string name="snr_definition">信噪比（SNR），用於通訊中量化所需信號與背景噪音水平的指標。在 mesh 及其他無線系統中，信噪比越高表示信號越清晰，可以提高數據傳輸的可靠性和品質。</string>
     <string name="soil_moisture">土壤濕度</string>
     <string name="soil_temperature">土壤溫度</string>
     <string name="speed">速度</string>
@@ -1081,7 +1081,7 @@
     <string name="store_forward_config">儲存 &amp; 轉發設定</string>
     <string name="success">成功</string>
     <string name="supported">已支援</string>
-    <string name="supported_by_community">由 Meshtastic 社群協作</string>
+    <string name="supported_by_community">由 MT_SW 社群協作</string>
     <string name="swipe_action_delete">刪除</string>
     <string name="swipe_action_mute">靜音</string>
     <string name="swipe_action_unmute">解除靜默</string>
