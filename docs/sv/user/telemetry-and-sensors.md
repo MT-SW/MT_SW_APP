@@ -1,9 +1,9 @@
 ---
-title: Telemetry & Sensors
+title: Telemetri & sensorer
 parent: Användarguide
 nav_order: 9
 last_updated: 2026-11-15
-description: Sensor data on the mesh — supported environment, air quality, and power sensors, plus configuration and viewing guides.
+description: Sensordata på meshnätet — stödda miljö-, luftkvalitets- och effektsensorer, samt guider för konfiguration och visning.
 aliases:
   - sensors
   - environment
@@ -11,147 +11,147 @@ aliases:
   - power-metrics
 ---
 
-# Telemetry & Sensors
+# Telemetri & sensorer
 
-MT_SW nodes can collect and share sensor data across the mesh network. Telemetry allows nodes equipped with sensors to broadcast environmental, power, and device health information, visible on the node detail screen and logged over time.
+Mesh-noder kan samla in och dela sensordata över meshnätet. Telemetri gör det möjligt för noder med sensorer att sända miljö-, effekt- och enhetshälsoinformation, som syns på nodens detaljskärm och loggas över tid.
 
-## Device Telemetry
+## Enhetstelemetri
 
-All MT_SW nodes report basic device telemetry:
+Alla mesh-noder rapporterar grundläggande enhetstelemetri:
 
-| Metric        | Beskrivning                                     | Typical Range                                                      |
-| ------------- | ----------------------------------------------- | ------------------------------------------------------------------ |
-| Battery Level | Charge percentage                               | 0–100%                                                             |
-| Spänning      | Battery voltage                                 | 3.0–4.2V (LiPo) |
-| ChUtil        | % of local airtime in use                       | 0–100%                                                             |
-| AirUtil       | % of the last hour this node spent transmitting | 0–100%                                                             |
-| Upptid        | Seconds since last boot                         | Varies                                                             |
+| Mätvärde | Beskrivning | Typiskt intervall |
+|--------|-------------|---------------|
+| Batterinivå | Laddningsprocent | 0–100 % |
+| Spänning | Batteriets spänning | 3,0–4,2 V (LiPo) |
+| ChUtil | % av den lokala lufttiden som används | 0–100 % |
+| AirUtil | % av den senaste timmen som noden har sänt | 0–100 % |
+| Drifttid | Sekunder sedan senaste start | Varierar |
 
-## Environment Sensors
+## Miljösensorer
 
-Supported environmental sensors:
+Stödda miljösensorer:
 
-### Temperature & Humidity
+### Temperatur & luftfuktighet
 
-| Sensor  | Temperatur | Luftfuktighet | Tryck | Anteckningar            |
-| ------- | ---------- | ------------- | ----- | ----------------------- |
-| BME280  | ✓          | ✓             | ✓     | Recommended all-in-one  |
-| BME680  | ✓          | ✓             | ✓     | Adds gas resistance/IAQ |
-| SHT31   | ✓          | ✓             | —     | High accuracy           |
-| MCP9808 | ✓          | —             | —     | Precision temperature   |
-| LPS22   | —          | —             | ✓     | Pressure only           |
+| Sensor | Temperatur | Luftfuktighet | Tryck | Anmärkning |
+|--------|-------------|----------|----------|-------|
+| BME280 | ✓ | ✓ | ✓ | Rekommenderas, allt i ett |
+| BME680 | ✓ | ✓ | ✓ | Lägger till gasmotstånd/IAQ |
+| SHT31 | ✓ | ✓ | — | Hög noggrannhet |
+| MCP9808 | ✓ | — | — | Precisionstemperatur |
+| LPS22 | — | — | ✓ | Endast tryck |
 
-### Air Quality
+### Luftkvalitet
 
-| Sensor   | Metric                                             | Anteckningar                                                                                                                                                                                                               |
-| -------- | -------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| BME680   | Gas Resistance / IAQ                               | Volatile organic compounds                                                                                                                                                                                                 |
-| PMSA003I | PM1.0, PM2.5, PM10 | See [Air Quality Metrics](#air-quality-metrics)                                                                                                                                                                            |
-| SEN55    | PM, VOC, NOx, Temp, Humidity                       | Multi-sensor. Its VOC and NOx indexes show as cards and chart series                                                                                                                                       |
-| SEN6x    | PM, CO₂, Temp, Humidity                            | Its status register is always exported; when it reports a fault (fan, RH&T, gas, CO₂, HCHO or PM), the fault names appear as a Sensor Status card and on each Air Quality log entry |
+| Sensor | Mätvärde | Anmärkning |
+|--------|--------|-------|
+| BME680 | Gasmotstånd / IAQ | Flyktiga organiska ämnen |
+| PMSA003I | PM1.0, PM2.5, PM10 | Se [Mätvärden för luftkvalitet](#air-quality-metrics) |
+| SEN55 | PM, VOC, NOx, temp, luftfuktighet | Flersensor. Dess index för VOC och NOx visas som kort och diagramserier |
+| SEN6x | PM, CO₂, temp, luftfuktighet | Dess statusregister exporteras alltid; när det rapporterar ett fel (fläkt, RH&T, gas, CO₂, HCHO eller PM) visas felnamnen som ett kort för Sensorstatus och på varje loggpost för luftkvalitet |
 
-### Soil
+### Mark
 
-| Metric             | Unit    | Anteckningar                                    |
-| ------------------ | ------- | ----------------------------------------------- |
-| Markens temperatur | °C / °F | Reported alongside soil moisture by soil probes |
-| Fukthalt i jord    | %       | Volumetric water content                        |
+| Mätvärde | Enhet | Anmärkning |
+|--------|------|-------|
+| Markens temperatur | °C / °F | Rapporteras tillsammans med markfuktighet av markprober |
+| Markfuktighet | % | Volymetrisk vatteninnehåll |
 
-Both appear as info cards on the node detail screen, next to the other environment readings.
+Båda visas som informationskort på nodens detaljskärm, bredvid de övriga miljövärdena.
 
-Soil probe and water-quality sonde chemistry (pH, conductivity, salinity, NPK, dissolved oxygen, ORP, turbidity, nitrate, ammonium, oxygen demand, solar irradiance) appears as a **Soil & Water** row of info cards on the node detail screen once a node reports any of it, and is included in the node database export. It has no chart or log screen, and the row has no request button.
+Kemiska värden från markprober och vattenkvalitetssonder (pH, konduktivitet, salthalt, NPK, löst syre, ORP, grumlighet, nitrat, ammonium, syrebehov, solinstrålning) visas som en rad **Mark & vatten** med informationskort på nodens detaljskärm så snart en nod rapporterar något av dem, och ingår i exporten av noddatabasen. Det finns ingen diagram- eller loggskärm för dem, och raden har ingen begärningsknapp.
 
-### Light & UV
+### Ljus & UV
 
-| Sensor   | Metric                                 |
-| -------- | -------------------------------------- |
-| OPT3001  | Ambient light (lux) |
-| VEML7700 | Ambient light (lux) |
-| LTR390   | UV index                               |
+| Sensor | Mätvärde |
+|--------|--------|
+| OPT3001 | Omgivande ljus (lux) |
+| VEML7700 | Omgivande ljus (lux) |
+| LTR390 | UV-index |
 
-### Weather and Other Readings
+### Väder och övriga avläsningar
 
-| Metric                                                 | Unit                 | Where it appears                                                                                                                                                                                                              |
-| ------------------------------------------------------ | -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Wind speed                                             | km/h or mph          | Card and chart. Sensors report meters per second; the app converts to match your unit setting, and the chart uses the same unit as the card                                                                   |
-| Wind direction, gust, and lull                         | degrees, km/h or mph | Listed with each reading on the Environment Metrics screen; not charted                                                                                                                                                       |
-| Rainfall, last hour and last 24 hours                  | mm or in             | Listed with each reading on the Environment Metrics screen; not charted                                                                                                                                                       |
-| Lightning, strikes in the last hour and storm distance | count, km or mi      | Card and listed with each reading on the Environment Metrics screen; not charted. From an AS3935 detector. Storm distance is always in km or mi, since the detector resolves whole kilometers |
-| Strålning                                              | µR/h                 | Card and chart                                                                                                                                                                                                                |
-| Vikt                                                   | kg or lb             | Card only — load cells, such as a beehive scale                                                                                                                                                                               |
-| Avstånd                                                | mm or in             | Card only — water level, from a distance sensor                                                                                                                                                                               |
-| Dew point                                              | °C or °F             | Card only — computed from temperature and humidity                                                                                                                                                                            |
-| 1-Wire temperature                                     | °C or °F             | Card and chart, up to eight DS18B20-style probes                                                                                                                                                                              |
-| ADC voltage                                            | V                    | Card and chart, up to eight raw analog channels                                                                                                                                                                               |
+| Mätvärde | Enhet | Var det visas |
+|--------|--------|------------------|
+| Vindhastighet | km/h eller mph | Kort och diagram. Sensorer rapporterar meter per sekund; appen omvandlar för att matcha din enhetsinställning, och diagrammet använder samma enhet som kortet |
+| Vindriktning, byar och lägsta vind | grader, km/h eller mph | Listas med varje avläsning på skärmen Miljömätvärden; ingen diagram |
+| Nederbörd, senaste timmen och senaste 24 timmarna | mm eller in | Listas med varje avläsning på skärmen Miljömätvärden; ingen diagram |
+| Blixtar, slag senaste timmen och åskavståndet | antal, km eller mi | Kort och listas med varje avläsning på skärmen Miljömätvärden; ingen diagram. Från en AS3935-detektor. Åskavståndet anges alltid i km eller mi, eftersom detektorn upplöser hela kilometer |
+| Strålning | µR/h | Kort och diagram |
+| Vikt | kg eller lb | Endast kort — lastceller, till exempel en bikupsvåg |
+| Avstånd | mm eller in | Endast kort — vattennivå, från en avståndssensor |
+| Daggpunkt | °C eller °F | Endast kort — beräknad från temperatur och luftfuktighet |
+| 1-Wire-temperatur | °C eller °F | Kort och diagram, upp till åtta DS18B20-liknande prober |
+| ADC-spänning | V | Kort och diagram, upp till åtta råa analoga kanaler |
 
-## Strömdata
+## Effektmätvärden
 
-Nodes with INA-series power sensors can report:
+Noder med INA-serien av effektsensorer kan rapportera:
 
-| Metric   | Beskrivning                     |
-| -------- | ------------------------------- |
-| Spänning | Per-channel voltage reading     |
-| Ström    | Per-channel current draw, in mA |
+| Mätvärde | Beskrivning |
+|--------|-------------|
+| Spänning | Spänningsavläsning per kanal |
+| Ström | Strömuttag per kanal, i mA |
 
-The node detail screen shows read-only cards for every channel that reported data, up to eight. Use the chart button on the **Power Metrics** row to open the chart screen, which lists a chip for every channel that reported data — up to eight — and charts the one you select. Rename a channel there, in the label field under the chips, to something like Solar or Battery. There is no separate wattage reading; the app charts voltage and current, and does not compute power from them.
+Nodens detaljskärm visar skrivskyddade kort för varje kanal som rapporterat data, upp till åtta. Använd diagramknappen på raden **Effektmätvärden** för att öppna diagramskärmen, som visar en bricka för varje kanal som rapporterat data — upp till åtta — och ritar diagram för den du väljer. Byt namn på en kanal där, i etikettfältet under brickorna, till något som Sol eller Batteri. Det finns ingen separat effektavläsning i watt; appen ritar spänning och ström, och beräknar inte effekt utifrån dem.
 
-Useful for monitoring solar charging or battery health on remote nodes.
+Användbart för att övervaka solladdning eller batteriets hälsa på avlägsna noder.
 
-## Configuring Telemetry
+## Konfigurera telemetri
 
-1. Navigate to **Settings → Module configuration → Telemetry**.
-2. Each metric group has its own enable toggle and its own interval:
+1. Gå till **Inställningar → Modulkonfiguration → Telemetri**.
+2. Varje mätvärdesgrupp har sin egen omkopplare för aktivering och sitt eget intervall:
+   - **Enhetsmätvärden** — batteri, spänning, drifttid, ChUtil och AirUtil. Dess omkopplare, **Sänd enhetsmätvärden**, visas bara på firmware 2.7.13 och senare. När den är av slutar noden sända dessa mätvärden till meshnätet men skickar dem fortfarande till den anslutna appen; på äldre firmware kan du ändra intervallet men inte stoppa sändningen
+   - **Miljömätvärden** — temperatur, luftfuktighet, tryck och de övriga sensoravläsningarna
+   - **Mätvärden för luftkvalitet** — partikel- och CO₂-avläsningar
+   - **Effektmätvärden** — spänning och ström per kanal
 
-   - **Device Metrics** — battery, voltage, uptime, ChUtil, and AirUtil. Its toggle, **Broadcast Device Metrics**, appears only on firmware 2.7.13 and later. Turned off, the node stops broadcasting these metrics to the mesh but still sends them to the connected app; on older firmware you can change the interval but not stop the broadcast
-   - **Environment Metrics** — temperature, humidity, pressure and the other sensor readings
-   - **Air Quality Metrics** — particulate and CO₂ readings
-   - **Power Metrics** — the per-channel voltage and current readings
+   Miljö har en extra omkopplare, **Visa på enhetens skärm**, för att visa sina värden på nodens egen
+   skärm, och **Visa Fahrenheit** för att visa dess temperaturer där i Fahrenheit. Effekt har
+   **Effektskärm** för samma syfte.
 
-   Environment has an extra toggle, **Show on device screen**, to show its readings on the node's own
-   screen, and **Display Fahrenheit** to show its temperatures there in Fahrenheit. Power has
-   **Power Screen** for the same purpose.
+### Välja ett intervall
 
-### Choosing an Interval
+Dessa är nominella värden, inte hårda scheman. I ett trängt mesh backar firmware automatiskt till längre intervall
+baserat på hur många noder som är online, så du behöver inte justera dem för hand efter meshets storlek.
+Förläng dem medvetet bara för att spara batteri.
 
-These are nominal values, not hard schedules. On a congested mesh the firmware automatically
-backs off to longer intervals based on how many nodes are online, so you do not need to
-hand-tune them for mesh size. Lengthen them deliberately only to save battery.
 
-## Air Quality Metrics
+## Mätvärden för luftkvalitet
 
-Nodes with particulate matter or CO₂ sensors report air quality data:
+Noder med partikel- eller CO₂-sensorer rapporterar data om luftkvalitet:
 
-| Metric                | Unit  | Beskrivning                                                        |
-| --------------------- | ----- | ------------------------------------------------------------------ |
-| PM1.0 | µg/m³ | Ultrafine particulate matter                                       |
-| PM2.5 | µg/m³ | Fine particulate matter                                            |
-| PM10                  | µg/m³ | Coarse particulate matter                                          |
-| VOC Index             | 1–500 | Volatile organic compounds, from a Sensirion SGP40, SGP41 or SEN5x |
-| NOx Index             | 1–500 | Nitrogen oxides, from a Sensirion SGP41 or SEN5x                   |
-| CO₂                   | ppm   | Carbon dioxide concentration                                       |
+| Mätvärde | Enhet | Beskrivning |
+|--------|------|-------------|
+| PM1.0 | µg/m³ | Ultrafina partiklar |
+| PM2.5 | µg/m³ | Fina partiklar |
+| PM10 | µg/m³ | Grova partiklar |
+| VOC-index | 1–500 | Flyktiga organiska ämnen, från en Sensirion SGP40, SGP41 eller SEN5x |
+| NOx-index | 1–500 | Kväveoxider, från en Sensirion SGP41 eller SEN5x |
+| CO₂ | ppm | Koldioxidkoncentration |
 
-CO₂ sensors such as the SCD4x also report their own temperature and humidity, which appear alongside the readings above. From PM2.5 history the app additionally derives an **EPA NowCast AQI** value.
+CO₂-sensorer som SCD4x rapporterar också sin egen temperatur och luftfuktighet, som visas bredvid avläsningarna ovan. Från historik för PM2.5 härleder appen dessutom ett värde för **EPA NowCast AQI**.
 
-The CO₂ reading is color-coded by severity (Good → Stuffy → Poor → Unsafe → Evacuate). See [Node Metrics — Air Quality](node-metrics#air-quality-metrics) for the exact ppm bands, colors, and AQI detail.
+CO₂-avläsningen färgkodas efter allvarlighetsgrad (Bra → Instängt → Dåligt → Osäkert → Utrymm). Se [Nodmätvärden — Luftkvalitet](node-metrics#air-quality-metrics) för de exakta ppm-intervallen, färgerna och AQI-detaljerna.
 
-Air quality data can be viewed as info cards on the node detail screen, charted over time, and exported to CSV.
+Luftkvalitetsdata kan visas som informationskort på nodens detaljskärm, ritas som diagram över tid och exporteras till CSV.
 
-## Viewing Telemetry
+## Visa telemetri
 
-1. Navigate to **Nodes** and select a node.
-2. The **Telemetry** section lists a row for each metric type — Device, Environment, Air Quality, Power, Host, PAX, and the rest — whether or not this node has reported it. A row fills in with readings, and grows a chart button, once that node has sent that kind of telemetry. An empty row means nothing has arrived, not that the sensor is missing. **Soil & Water** is the exception: its row appears only after the node reports soil or water readings.
-3. Use the chart button on a row to open that metric's history, where you can pick a time frame. The Device, Environment, Air Quality, Power, Signal Quality, and Position screens also export their readings as CSV.
+1. Gå till **Noder** och välj en nod.
+2. Avsnittet **Telemetri** listar en rad för varje mätvärdestyp — Enhet, Miljö, Luftkvalitet, Effekt, Värd, PAX och de övriga — oavsett om noden har rapporterat den eller inte. En rad fylls med avläsningar och får en diagramknapp när noden har skickat den sortens telemetri. En tom rad betyder att ingenting har kommit, inte att sensorn saknas. **Mark & vatten** är undantaget: dess rad visas först när noden rapporterar mark- eller vattenvärden.
+3. Använd diagramknappen på en rad för att öppna den mätvärdets historik, där du kan välja en tidsram. Skärmarna för Enhet, Miljö, Luftkvalitet, Effekt, Signalkvalitet och Position exporterar också sina avläsningar som CSV.
 
-![Node detail screen with the telemetry chart action menu open](../../assets/screenshots/node-metrics_telemetric_actions.png)
+![Nodens detaljskärm med menyn för telemetridiagram öppen](../../assets/screenshots/node-metrics_telemetric_actions.png)
 
 ## Felsökning
 
-- **No environment data showing?** The remote node needs a physical sensor connected (e.g., BME280 on I2C). Device telemetry (battery, uptime) is always available, but environment metrics require hardware.
-- **Stale readings?** Check the reporting interval — very long intervals (7200s+) mean data updates infrequently. Also verify the remote node is still online.
-- **Sensor conflict on I2C bus?** Some sensors share I2C addresses. If you have multiple sensors on the same bus, check for address collisions in the node's serial debug output.
+- **Ingen miljödata visas?** Fjärrnoden behöver en fysisk sensor ansluten (t.ex. BME280 på I2C). Enhetstelemetri (batteri, drifttid) finns alltid tillgänglig, men miljömätvärden kräver hårdvara.
+- **Gamla avläsningar?** Kontrollera rapporteringsintervallet — mycket långa intervall (7200 s+) betyder att data uppdateras sällan. Kontrollera också att fjärrnoden fortfarande är online.
+- **Sensorkonflikt på I2C-bussen?** Vissa sensorer delar I2C-adresser. Om du har flera sensorer på samma buss, kontrollera om adresserna krockar i nodens seriella felsökningsutdata.
 
-## Related Topics
+## Relaterade ämnen
 
-- [Node Metrics](node-metrics) — view telemetry data on the node detail screen
-- [Settings — Modules & Admin](settings-module-admin) — telemetry module configuration
-- [Units & Locale](units-and-locale) — temperature and pressure display units
+- [Nodmätvärden](node-metrics) — visa telemetridata på nodens detaljskärm
+- [Inställningar — Moduler & administration](settings-module-admin) — konfiguration av telemetrimodulen
+- [Enheter & språkinställning](units-and-locale) — visningsenheter för temperatur och tryck

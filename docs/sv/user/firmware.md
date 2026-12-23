@@ -1,9 +1,9 @@
 ---
-title: Firmware Updates
-parent: User Guide
+title: Uppdatering av firmware
+parent: Användarguide
 nav_order: 13
 last_updated: 2026-12-18
-description: Update your node's firmware over Bluetooth, Wi-Fi, or USB — OTA process, version channels, pre-flight checks, and recovery.
+description: Uppdatera nodens firmware över Bluetooth, Wi-Fi eller USB — OTA-process, versionskanaler, kontroller före uppdatering och återställning.
 aliases:
   - firmware
   - update
@@ -11,236 +11,297 @@ aliases:
   - flash
 ---
 
-# Firmware Updates
+# Uppdatering av firmware
 
-Keep your MT_SW node up to date with the latest firmware for new features, bug fixes, and security improvements.
+Håll din mesh-nod uppdaterad med den senaste firmware för nya funktioner, felrättningar och säkerhetsförbättringar.
 
-## Checking for Updates
+## Kontrollera uppdateringar
 
-1. Open **Settings** for the connected node and, under **Advanced**, tap **Firmware Update**. The entry appears only for OTA-capable nodes.
-2. The screen opens with a card for your radio: its picture and name, the firmware it runs, and how the selected release compares: **Up to date**, **Version X is available**, or **Version X is older than this firmware** when installing it would downgrade the radio. **Advanced** on the card shows the PlatformIO target and architecture, for support.
-3. Below the card, pick a release channel. The selected release's notes sit under the **Update** button.
+1. Öppna **Inställningar** för den anslutna noden och tryck under **Avancerat** på **Firmware-uppdatering**. Posten visas bara för noder som klarar OTA.
+2. Skärmen öppnas med ett kort för din radio: dess bild och namn, firmware den kör och hur den valda versionen jämförs: **Uppdaterad**, **Version X finns tillgänglig** eller **Version X är äldre än denna firmware** om installationen skulle göra radion äldre. **Avancerat** på kortet visar PlatformIO-målet och arkitekturen, för support.
+3. Under kortet väljer du en utgivningskanal. Den valda versionens anteckningar visas under knappen **Uppdatera**.
 
-![The radio card with an update available](../../assets/screenshots/firmware_radio_card.png)
+![Radiokortet med en tillgänglig uppdatering](../../assets/screenshots/firmware_radio_card.png)
 
-The app also tells you when the connected node is behind the latest stable release. The **Connect** tab shows a **Firmware update available** card naming the installed and the stable version, and a notification says the same once per node and release. Its button reads **Update** when the app can update the node over the current connection, and opens the Firmware Update screen with the stable release selected. It reads **Open MT_SW_APP Flasher** when the app can't.
+Appen säger också till när den anslutna noden ligger efter senaste stabila version. Fliken **Anslut** visar ett kort **Firmware-uppdatering tillgänglig** med den installerade och den stabila versionen, och en avisering säger samma sak en gång per nod och version. Knappen står på **Uppdatera** när appen kan uppdatera noden över den nuvarande anslutningen, och öppnar skärmen Firmware-uppdatering med den stabila versionen vald. Den står på **Öppna MT_SW_APP Flasher** när appen inte kan det.
 
-## Update Methods
+## Uppdateringsmetoder
 
-The Firmware Update screen picks the method from how the node is connected. Its **Update** button carries the method's icon: Bluetooth, Wi-Fi or USB.
+Skärmen Firmware-uppdatering väljer metod utifrån hur noden är ansluten. Knappen **Uppdatera** har metodens ikon: Bluetooth, Wi-Fi eller USB.
 
-| Anslutning | nRF52             | ESP32     | RP2040            |
-| ---------- | ----------------- | --------- | ----------------- |
-| Bluetooth  | BLE OTA           | BLE OTA   | —                 |
-| Nätverk    | —                 | Wi-Fi OTA | —                 |
-| USB        | USB filöverföring | —         | USB filöverföring |
+| Anslutning | nRF52 | ESP32 | RP2040 |
+|---|---|---|---|
+| Bluetooth | BLE OTA | BLE OTA | — |
+| Nätverk | — | Wi-Fi OTA | — |
+| USB | USB File Transfer | — | USB File Transfer |
 
-Where the table has no method, the screen says firmware updates are not supported over this connection. Connect another way, or use the [Web Flasher](https://flasher.meshtastic.org).
+Där tabellen saknar en metod säger skärmen att firmware-uppdateringar inte stöds över den här anslutningen. Anslut på annat sätt, eller använd [Web Flasher](https://flasher.meshtastic.org).
 
-### OTA (Over-The-Air) via Bluetooth
+### OTA (över luften) via Bluetooth
 
-The most common update method for Android users:
+Den vanligaste uppdateringsmetoden för Android-användare:
 
-> ⚠️ **Warning:** Interrupting a firmware update can leave the node unable to boot. Keep the phone nearby and both devices powered until the update completes.
+> ⚠️ **Varning:** Om en firmware-uppdatering avbryts kan noden sluta starta. Håll telefonen eller datorn nära och båda enheterna påslagna tills uppdateringen är klar.
 
-1. Ensure your node is connected via Bluetooth.
-2. Navigate to the Firmware Update screen.
-3. Pick **Stable**, **Alpha**, **Nightly** or **Local File**, then select the desired firmware version.
-4. Check the **Before you update** list above the button: the radio is charged or plugged in, this device stays close to it, and the app stays open until it finishes. Over Wi-Fi the second line reads "This device and the radio stay on the same network", over USB "The cable stays plugged in".
-5. Tap **Update**. The update starts right away. With **Erase device during update** on, **Erase and update?** asks first. For **Local File** the button reads **Select Local File** and opens the file picker.
-6. Wait for the update to complete. The screen names the step it is on: **Getting your radio ready**, **Sending firmware**, then **Restarting your radio**. While the app is talking to the radio, **Details** shows what it is doing at that moment.
+1. Se till att noden är ansluten via Bluetooth.
+2. Gå till skärmen Firmware-uppdatering.
+3. Välj **Stabil**, **Alpha**, **Nightly** eller **Lokal fil** och välj sedan önskad firmware-version.
+4. Kontrollera listan **Innan du uppdaterar, kontrollera att:** ovanför knappen: radion är laddad eller inkopplad, din telefon eller dator stannar nära den och appen är öppen tills den är klar. Över Wi-Fi lyder den andra raden ”din telefon eller dator och enheten är kvar på samma nätverk”, över USB ”kabeln är kvar inkopplad”.
+5. Tryck på **Uppdatera**. Uppdateringen startar direkt. Med **Radera enheten under uppdateringen** på frågar **Radera och uppdatera?** först. För **Lokal fil** står knappen på **Välj lokal fil** och öppnar filväljaren.
+6. Vänta tills uppdateringen är klar. Skärmen visar vilket steg den är på: **Gör radion redo**, **Skickar firmware**, sedan **Startar om radion**. Medan appen pratar med radion visar **Detaljer** vad den gör just då.
 
-![The checklist above the Update button](../../assets/screenshots/firmware_checklist.png)
+![Checklistan ovanför knappen Uppdatera](../../assets/screenshots/firmware_checklist.png)
 
-![Sending firmware, with the transfer's progress](../../assets/screenshots/firmware_sending.png)
+![Skickar firmware, med överföringens förlopp](../../assets/screenshots/firmware_sending.png)
 
-While the update downloads, processes, uploads or verifies, the screen stays on. During an update, including the bootloader review, the system back button or gesture and the arrow in the top bar ask **Stop update?** with **Stop** and **Keep going**. A node that is mid-update stays in update mode until you finish or recover it. You can also tap **Play Chirpy Hop** to play a short runner game: tap to jump, swipe down to crouch. The update's progress stays visible above the game, and back returns to the update screen. When the update finishes or fails, the game stops and offers **Back to update**. Your best score is kept on this device.
+Medan uppdateringen hämtar, bearbetar, laddar upp eller verifierar hålls skärmen vaken. Under en uppdatering, även vid granskningen av bootloadern, frågar systemets tillbaka-knapp eller gest och pilen i den övre listen **Avbryta uppdateringen?** med **Avbryt** och **Fortsätt**. En nod som är mitt i en uppdatering stannar i uppdateringsläge tills du avslutar eller återställer den. Du kan också trycka på **Spela Chirpy Hop** för att spela ett kort löpspel: tryck för att hoppa, svep nedåt för att ducka. Uppdateringens förlopp syns ovanför spelet, och tillbaka går till uppdateringsskärmen. När uppdateringen är klar eller misslyckas stannar spelet och erbjuder **Tillbaka till uppdateringen**. Ditt bästa resultat sparas på den här enheten.
 
-![Firmware checking for updates](../../assets/screenshots/firmware_checking.png)
+![Firmware söker efter uppdateringar](../../assets/screenshots/firmware_checking.png)
 
-Some boards ship with a bootloader that cannot take a Bluetooth update. For these, the screen shows a warning card before you start, with a hint for the board where one exists. **Don't show again for this device** hides it for that node. When a stock nRF bootloader limits how fast the upload can run, the screen says so during the upload, and again on the success screen, with a link to the MT_SW nRF52 Bootloader, which makes Bluetooth updates much faster.
+Vissa kretskort levereras med en bootloader som inte kan ta emot en Bluetooth-uppdatering. För dessa visar skärmen ett varningskort innan du startar, med ett tips för kretskortet där det finns. **Visa inte igen för den här enheten** döljer det för noden. När en original-nRF-bootloader begränsar hur snabbt överföringen kan gå säger skärmen det under uppladdningen, och igen på skärmen för lyckad uppdatering, med en länk till Meshtastic nRF52 Bootloader, som gör Bluetooth-uppdateringar mycket snabbare.
 
-#### Erase device during update
+#### Radera enheten under uppdateringen
 
-Where the app offers it, an **Erase device during update** switch appears above the update button. It is a per-update opt-in and is never remembered.
+Där appen erbjuder det visas en omkopplare **Radera enheten under uppdateringen** ovanför uppdateringsknappen. Det är ett val för just den uppdateringen och sparas aldrig.
 
-| Method          | What erasing does                                                                                                                      |
-| --------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| BLE / Wi-Fi OTA | Factory-resets the device once the update is verified. All settings and Bluetooth pairing are removed. |
-| USB             | Wipes the device's flash completely, then installs the selected firmware from scratch.                                 |
+| Metod | Vad raderingen gör |
+|---|---|
+| BLE / Wi-Fi OTA | Återställer enheten till fabriksinställningarna när uppdateringen är verifierad. Alla inställningar och Bluetooth-parningen tas bort. |
+| USB | Töms helt på enhetens flash och installerar sedan den valda firmware från början. |
 
-It is not offered for a local firmware file, during a recovery update, or over USB in the desktop app — the USB erase runs the Android-only maintenance sequence below. Over USB it is offered for nRF52 and RP2040 nodes only, and when the app can't erase one safely, the switch is shown disabled with the reason. Afterwards the device needs setting up — and pairing — again.
+Det erbjuds inte för en lokal firmware-fil eller vid en återställningsuppdatering; USB-raderingen kör underhållssekvensen nedan (Android och dator). Över USB erbjuds det bara för noder med nRF52 och RP2040, och när appen inte kan radera en säkert visas omkopplaren avstängd med skälet. Därefter behöver enheten konfigureras — och paras — igen.
 
-### OTA via Wi-Fi (network-connected ESP32)
+### Okänd hårdvara: välj typ
 
-When an ESP32 node is connected over the network rather than Bluetooth, the app offers **Wi-Fi OTA**, which pushes the same update over TCP:
+När appen inte kan avgöra vad hårdvaran är (ett hemmabyggt kretskort / PRIVATE_HW, eller en port eller enhet som valts utan anslutning) visar uppdateringsskärmen knapparna **ESP32**, **nRF52** och **RP2040**. Valet avgör vilket installationsprogram som används; sedan väljer du din egen fil. En typ som inte kan flashas över den nuvarande anslutningen är nedtonad. Alla versioner (kabel där systemet stöder det). Utan anslutning visas knapparna först efter att du valt **Inte i listan (DIY eller annat)** längst ner i modellistan. Frågan och det alternativet visas bara med den lokala filen, eftersom det inte finns något att hämta för ett sådant kretskort.
 
-1. Connect to the node over the network (see [Connections](connections)).
-2. Open the Firmware Update screen and pick a version.
-3. Tap **Update**. Keep the node and phone on the same network for the whole transfer.
+### ESP32 över Bluetooth utan anslutning till appen
 
-Wi-Fi OTA installs the ESP32 app image, a `.bin` file, rather than the `.uf2` a USB update uses. The app selects the right file from the release for you.
+En fungerande ESP32 som inte är ansluten till appen kan väljas i Bluetooth-enhetslistan (fliken ”Annan enhet”), anges med sin modell och flashas med en fil. Appen skickar då enheten OTA-läget-kommandot direkt och skriver filen över Bluetooth.
 
-### In-App USB Update
+Det fungerar bara om enheten redan har en OTA-partition (det beror på hur den installerades; appen kan inte ändra det). Utan den vägrar enheten och ingenting ändras. Det fungerar inte heller på en enhet där hanterat läge är påslaget. Om det inte finns någon OTA-partition, anslut enheten med kabel och gör en full installation i appen (fabriks- / fullfil, även din egen fullfil från vår distribution). En full installation raderar inställningar, kanaler och nycklar, så spara en säkerhetskopia av dina data först. Efteråt finns OTA-partitionen.
 
-When your nRF52 or RP2040 node is connected over **USB/serial** (rather than Bluetooth), the Firmware Update screen offers **USB File Transfer**. The app restarts the device into update mode, then shows **Update over USB** as numbered steps: the first, putting the radio in update mode, is already done, and **Choose drive** asks for the device's drive, then the app writes the `.uf2` file onto it. On desktop that step reads **Save firmware** and saves the file through a file picker. This option appears only on a USB/serial connection. It is not available over Bluetooth, and ESP32 nodes have no USB update path in the app.
+### OTA via Wi-Fi (ESP32 ansluten till nätverket)
 
-![Update over USB as numbered steps, as desktop shows them](../../assets/screenshots/firmware_usb_steps.png)
+När en ESP32-nod är ansluten via nätverket i stället för Bluetooth erbjuder appen **Wi-Fi OTA**, som skickar samma uppdatering över TCP:
 
-The web app runs the same update over Web Serial: it reboots the node into DFU mode and saves the `.uf2` through the browser's save dialog; pick the node's DFU drive there. Where the browser has no save dialog the file arrives as a download instead, and the update finishes only once you copy it to that drive. It is the only update the web app offers; Bluetooth updates and ESP32 nodes need the Android or desktop app, or the [Web Flasher](https://flasher.meshtastic.org). The release list downloads only on sites the firmware host allows, so a self-hosted copy of the web app updates from a local file.
+1. Anslut till noden över nätverket (se [Anslutningar](connections)).
+2. Öppna skärmen Firmware-uppdatering och välj en version.
+3. Tryck på **Uppdatera**. Håll noden och din telefon eller dator på samma nätverk under hela överföringen.
 
-A vendor nRF bootloader supplied as a `.zip` (e.g. RAK WisBlock RAK4631) can't be copied to the drive. Use the app's bootloader upgrade, or flash the `.zip` with a serial DFU tool such as `adafruit-nrfutil`. A bootloader supplied as an `update-....uf2` **can** be installed by copying it to the drive; that is how the app's own bootloader upgrade works. The app surfaces a hint when the serial-only route applies.
+Wi-Fi OTA installerar ESP32-appens avbild, en `.bin`-fil, i stället för den `.uf2` som en USB-uppdatering använder. Appen väljer rätt fil ur versionen åt dig.
 
-### Factory Erase and Bootloader Upgrade
+#### Första gången på en ESP32 med MT_SW-firmware: fullfilen (`-full.bin`)
 
-On a **USB/serial** connection, nRF52 and RP2040 devices can be wiped as part of an update — that is the **Erase device during update** opt-in described earlier on this page. nRF52 devices additionally offer **Upgrade bootloader** where an upgraded bootloader is published for the board; RP2040 devices run no Adafruit bootloader, so they never see it. The upgrade installs the [MT_SW nRF52 Bootloader](https://github.com/meshtastic/nRF52_Bootloader) release named on the card.
+Uppdatering över luften (OTA) från den här appen fungerar på en ESP32 först efter att du en gång flashat en särskild fullfil (`-full.bin`).
 
-Both are Android-only. They depend on Android's update-drive checks, so the desktop app does not show them — use the [Web Flasher](https://flasher.meshtastic.org) there instead.
+- Flasha den filen från en webbsida: den ursprungliga webbflasharen eller en annan. Att flasha den från den här appen fungerar inte.
+- **Varning:** filen raderar alla inställningar i enheten. Gör först en säkerhetskopia av inställningarna, flasha sedan filen och återställ inställningarna.
+- Därefter fungerar varje nästa uppdatering över Wi-Fi från den här appen.
+- Om du redan flashat den ursprungliga firmware med webbflasharen och använt raderingsalternativet är det redan ordnat och du kan uppdatera direkt.
+- Behöver du en `-full.bin` för din enhet, fråga MT_SW-teamet och berätta vilken hårdvara du har.
 
-Select a firmware version before either one: the app hides both until a release is chosen, because the firmware is reinstalled after the device is wiped or the new bootloader is written.
+Samma information visas på skärmen Firmware-uppdatering när du väljer **Lokal fil** för en ESP32.
 
-Both a USB erase and a bootloader upgrade write two files in turn, so you are asked to choose the device's update drive twice: once for the erase or bootloader image, then again for the firmware. Each pass shows its numbered steps. An erase starts as soon as you tap **Choose drive** and pick the drive; a bootloader upgrade first shows the installed and latest versions, and nothing is written until you tap **Install bootloader**. **Skip** reinstalls the firmware without it.
+### ESP32 över USB (Android och dator)
 
-The app reads `INFO_UF2.TXT` from the drive you select to confirm it really is the device's update drive and to identify the board before writing anything.
+**Val och verktyg:** ”Programuppdatering” eller ”Full installation”; avancerade inställningar finns bakom växeln.
 
-For a bootloader upgrade, the app also reads the installed bootloader version from `INFO_UF2.TXT` and shows it next to the latest release before writing anything. When the running firmware doesn't report its bootloader, the installed version appears only once the device has restarted into update mode. If the two match, the bootloader is left as it is: tap **Next** to reinstall the firmware. Otherwise choose **Install bootloader** to write it, or **Skip** to reinstall the firmware without changing it.
+**ESP32-verktyg (Android och dator).** Automatisk säkerhetskopia av inställningarna före flashning (kan stängas av), kontroll att filen passar partitionen, full minnessäkerhetskopia till en fil, chipinformation och en seriell monitor. Inte testat på en enhet. Säkerhetskopior innehåller enhetens nycklar, dela dem inte.
 
-![The installed and latest bootloader before anything is written](../../assets/screenshots/firmware_bootloader_review.png)
+**Fler USB-alternativ för ESP32.** Bakom ESP32-växeln: komprimerad uppladdning (på som standard), hastighet upp till 921600, färdiga adresser för extra filer och minnesradering med bekräftelse. Flashstorleken läses från chipet. Inte testat på en enhet.
 
-On nRF52 the app must already know which Bluetooth stack your device uses before it starts, because it can't read the bootloader until the device has rebooted. If it can't confirm the stack, it refuses to erase and points you at the [Web Flasher](https://flasher.meshtastic.org) instead. In the Web Flasher, choosing the wrong Bluetooth stack can leave the node recoverable only with a hardware programmer.
+**Ren installation från en version över USB.** Med full installation påslagen hämtar appen enhetens .factory.bin själv. Inte testat på en enhet.
 
-Once the drive is readable, how an nRF52 device is erased depends on its bootloader:
+Anslut enheten med kabel och anslut till den över USB. En vanlig programfil skriver bara programmet. Fabriks- och fullfiler kräver ”Full installation”. Avancerat läge tillåter en adress, fler filer, radering av flashminnet (endast full installation) och snabbare skrivning. iPhone/iPad tillåter inte detta.
 
-- **Newer bootloaders erase themselves.** A bootloader that advertises factory-erase support in `INFO_UF2.TXT` (OTAFIX 2.4 and later) takes a single, board-agnostic erase file. The bootloader wipes your settings, channels, keys and the stored node list itself, leaves the installed firmware in place, and comes back as an update drive a second or two later for the firmware file. There is no Bluetooth-stack choice to get wrong on this path.
-- **Older bootloaders need a Bluetooth-stack-specific erase.** On these the app writes a small erase program matched to your device's Bluetooth stack, then starts it over the serial port. If the drive reports a different stack than expected, the app refuses rather than guessing.
+### Uppdatering via USB i appen
 
-The app picks the path from what the drive reports; you don't choose it.
+När din nRF52- eller RP2040-nod är ansluten över **USB/seriell** (i stället för Bluetooth) erbjuder skärmen Firmware-uppdatering **USB File Transfer**. Appen startar om enheten i uppdateringsläge och visar sedan **Uppdatera över USB** som numrerade steg: det första, att sätta radion i uppdateringsläge, är redan gjort, och **Välj enhet** frågar efter enhetens enhet, sedan skriver appen `.uf2`-filen dit. På datorn heter det steget **Spara firmware** och filen sparas via en filväljare. Alternativet visas bara vid en USB/seriell anslutning. Det finns inte över Bluetooth, och ESP32-noder har ingen USB-uppdateringsväg i appen.
 
-### Bootloader version and upgrade over Bluetooth
+![Uppdatera över USB som numrerade steg, så som datorn visar dem](../../assets/screenshots/firmware_usb_steps.png)
 
-An nRF52 node on firmware that reports its bootloader version shows it while it runs. The device card on the firmware screen then shows a **Bootloader** row with the latest release beside it, on any connection. Every bootloader before 2.6.0 reports the same value, so those read **Bootloader: older than 2.6.0**. A node that reports no version shows no row. A node that reports the latest release isn't offered an upgrade.
+Webbappen kör samma uppdatering över Web Serial: den startar om noden i DFU-läge och sparar `.uf2` via webbläsarens spara-dialog; välj noderns DFU-enhet där. Där webbläsaren saknar spara-dialog kommer filen i stället som en nedladdning, och uppdateringen blir klar först när du kopierar den till enheten. Det är den enda uppdateringen webbappen erbjuder; Bluetooth-uppdateringar och ESP32-noder kräver Android- eller datorappen, eller [Web Flasher](https://flasher.meshtastic.org). Versionslistan hämtas bara från webbplatser som firmware-servern tillåter, så en egen kopia av webbappen uppdaterar från en lokal fil.
 
-The screen offers **Upgrade bootloader** over Bluetooth when all of these hold:
+En nRF-bootloader från leverantören som levereras som `.zip` (t.ex. RAK WisBlock RAK4631) kan inte kopieras till enheten. Använd appens uppgradering av bootloadern, eller flasha `.zip` med ett seriellt DFU-verktyg som `adafruit-nrfutil`. En bootloader som levereras som `update-....uf2` **kan** installeras genom att kopiera den till enheten; så fungerar appens egen uppgradering av bootloadern. Appen visar ett tips när det bara går via serieporten.
 
-- the node is connected over Bluetooth
-- it reports a bootloader older than the latest release
-- a firmware version is selected
+### Fabriksradering och uppgradering av bootloadern
 
-Unplug the USB cable before starting. With a cable attached, the new bootloader comes up as an update drive, not over Bluetooth, and the app cannot send the firmware.
+Över en **USB/seriell** anslutning kan nRF52- och RP2040-enheter raderas som en del av en uppdatering — det är valet **Radera enheten under uppdateringen** som beskrevs tidigare på den här sidan. nRF52-enheter erbjuder dessutom **Uppgradera bootloader** där en uppgraderad bootloader publicerats för kretskortet; RP2040-enheter kör ingen Adafruit-bootloader och ser därför aldrig det. Uppgraderingen installerar [Meshtastic nRF52 Bootloader](https://github.com/meshtastic/nRF52_Bootloader)-versionen som anges på kortet.
 
-The app sends the new bootloader over Bluetooth, then reinstalls the selected firmware, because writing the bootloader erases it. The whole upgrade takes about 10 minutes. Afterward the **Bootloader** row shows the latest release.
+Båda fungerar på Android och dator (på datorn väljer du enhetens mapp). iPhone/iPad har dem inte — använd [Web Flasher](https://flasher.meshtastic.org) på en dator.
 
-Before writing, the app verifies the download and reads the board name from the bootloader. If the package fails verification, nothing is written. Over Bluetooth the upgrade works only on a bootloader that uses Legacy DFU. On any other the update stops with nothing written and the app tries to return the node to its firmware. If it stays in update mode, see [Update Stuck](#update-stuck). If the bootloader names a different board or none, nothing is written and the node restarts into its firmware.
+Välj en firmware-version innan något av dem: appen döljer båda tills en version valts, eftersom firmware installeras om efter att enheten raderats eller den nya bootloadern skrivits.
 
-A node that doesn't come back over Bluetooth after the bootloader is written can be finished either way: install the firmware from its update drive over USB, or unplug it, reset it, and use **Resume firmware update** on the **Connect** tab.
+Både en USB-radering och en uppgradering av bootloadern skriver två filer i tur och ordning, så du ombeds välja enhetens uppdateringsenhet två gånger: en gång för radering- eller bootloaderavbilden, sedan igen för firmware. Varje omgång visar sina numrerade steg. En radering startar så snart du trycker på **Välj enhet** och väljer enheten; en uppgradering av bootloadern visar först den installerade och senaste versionen, och ingenting skrivs förrän du trycker på **Installera bootloader**. **Hoppa över** installerar om firmware utan den.
 
-### What the nRF52 bootloader does
+Appen läser `INFO_UF2.TXT` från enheten du väljer för att bekräfta att det verkligen är enhetens uppdateringsenhet och för att identifiera kretskortet innan något skrivs.
 
-Version 2.6.0 and later of the MT_SW nRF52 Bootloader does the following while the update drive is up.
+Vid en uppgradering av bootloadern läser appen också den installerade bootloaderversionen från `INFO_UF2.TXT` och visar den bredvid den senaste versionen innan något skrivs. När den körande firmware inte rapporterar sin bootloader visas den installerade versionen först när enheten startat om i uppdateringsläge. Om de två stämmer lämnas bootloadern orörd: tryck på **Nästa** för att installera om firmware. Annars väljer du **Installera bootloader** för att skriva den, eller **Hoppa över** för att installera om firmware utan att ändra den.
 
-- **Backup.** `CURRENT.UF2` on the drive is a copy of the installed firmware. Copy it off to back up, or back onto the drive to reinstall.
-- **Screen.** On a node with a screen, the title reads BOOTLOADER, ERASE, WRONG FILE or NO FIRMWARE, and a progress bar shows the copy.
-- **Fault report.** After a fault the bootloader records it once, and the app shows **Bootloader reported a fault:** with the `id`, `pc` and `info` values the first time it reads the drive during a USB update.
-- **Wrong file.** A firmware file the board cannot take is refused as WRONG FILE.
-- **Interrupted copy.** If the cable is pulled mid-copy, the node has no firmware. Plug it in again and copy the firmware once more.
-- **Idle.** After 6 minutes with no update activity, a node with firmware boots it. A node with no firmware keeps waiting.
-- **Single-button boards.** The T1000-E and the MeshTracker X1 have no reset button. Hold the button for about 3 seconds while the node powers on to enter update mode. Eject the drive from the computer to leave without copying a file. The app's USB update needs no button.
+![Den installerade och senaste bootloadern innan något skrivs](../../assets/screenshots/firmware_bootloader_review.png)
 
-### Other Flashing Options
+På nRF52 måste appen redan veta vilken Bluetooth-stack din enhet använder innan den startar, eftersom den inte kan läsa bootloadern förrän enheten startat om. Om den inte kan bekräfta stacken vägrar den att radera och hänvisar i stället till [Web Flasher](https://flasher.meshtastic.org). I Web Flasher kan fel Bluetooth-stack göra att noden bara går att återställa med en hårdvaruprogrammerare.
 
-For recovery or when neither OTA nor in-app USB is available:
+När enheten är läsbar beror hur en nRF52-enhet raderas på dess bootloader:
 
-- Use the [Meshtastic Web Flasher](https://flasher.meshtastic.org)
-- Or the [Meshtastic CLI tool](https://meshtastic.org/docs/getting-started/flashing-firmware) on desktop
+- **Nyare bootloaders raderar sig själva.** En bootloader som annonserar stöd för fabriksradering i `INFO_UF2.TXT` (OTAFIX 2.4 och senare) tar en enda, kortoberoende raderingsfil. Bootloadern tar bort dina inställningar, kanaler, nycklar och den sparade nodlistan själv, lämnar den installerade firmware kvar och kommer tillbaka som en uppdateringsenhet en eller två sekunder senare för firmware-filen. Det finns inget Bluetooth-stackval att få fel på den här vägen.
+- **Äldre bootloaders kräver en raderning anpassad till Bluetooth-stacken.** På dessa skriver appen ett litet raderingsprogram anpassat till enhetens Bluetooth-stack och startar det sedan över serieporten. Om enheten rapporterar en annan stack än väntat vägrar appen i stället för att gissa.
 
-## Version Channels
+Appen väljer väg utifrån vad enheten rapporterar; du väljer inte själv.
 
-| Kanal          | Beskrivning                                                                                                                                                                                       |
-| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Stabil version | Recommended for most users; tested releases                                                                                                                                                       |
-| Alfa           | Preview releases; may contain bugs                                                                                                                                                                |
-| Lokal fil      | Flash a firmware file you select yourself, instead of a downloaded release. The button reads **Select Local File**, and the app asks you to confirm the file name before flashing |
+Precis som över Bluetooth frågar **Uppgradera bootloader** vilken bootloader som ska installeras (se nedan) och vad som ska läggas tillbaka: **din egen .uf2-fil** eller den officiella versionen, som bara skrivs när du väljer den, efter en varning.
 
-## Pre-Update Checklist
+### Bootloaderversion och uppgradering över Bluetooth
 
-Before updating:
+En nRF52-nod med firmware som rapporterar sin bootloaderversion visar den medan den körs. Enhetskortet på firmware-skärmen visar då en rad **Bootloader** med den senaste versionen bredvid, över vilken anslutning som helst. Alla bootloaders före 2.6.0 rapporterar samma värde, så de visar **Bootloader: äldre än 2.6.0**. En nod som inte rapporterar någon version visar ingen rad.
 
-- [ ] Battery above 50%, recommended. The app itself refuses to start an update only when the node reports 10% or less
-- [ ] A stable connection over the method you're updating with: Bluetooth, Wi-Fi, or USB
-- [ ] Note your current settings (they may reset on major version changes)
-- [ ] Check the release notes for breaking changes
-- [ ] Update the MT_SW app itself, before or alongside firmware updates, to ensure compatibility
+Skärmen erbjuder **Uppgradera bootloader** över Bluetooth när alla dessa gäller:
 
-## Post-Update
+- noden är ansluten över Bluetooth
 
-After the firmware is written, the app verifies the update and waits for the device to come back online:
+Efter att du tryckt på knappen väljer du **vilken bootloader** som ska installeras:
 
-![Restarting your radio while the app waits for it to reconnect](../../assets/screenshots/firmware_verifying.png)
+- **Senaste version** (standard). Om enheten redan har den skrivs ingenting.
+- **Annan version**, även äldre, från versionslistan som hämtas från internet; hämtningen kontrolleras mot sin kontrollsumma.
+- **Egen bootloader-fil**: `.zip` över Bluetooth, `.uf2` över USB.
 
-Once the update succeeds:
+Det senast hämtade bootloader-paketet finns kvar i appen: samma kan installeras igen utan internet, och versionslistan från senaste hämtningen finns kvar. Den ursprungliga firmware hämtas fortfarande från internet.
 
-- The node reboots automatically
-- The Bluetooth connection re-establishes
-- Verify your settings are intact
-- Confirm the new version on the radio card at the top of the Firmware Update screen — it's also shown on the node's detail page and the Connections screen
+På uppdateringsskärmen behåller **Sparade bootloaders** paket för upp till 5 modeller (en version per modell) för platser utan internet. Ett sparat paket används automatiskt. När en nyare version kommer använder **Uppdatera** den för de sparade modellerna och hämtar den, **Ersätt** byter en modell mot en annan och **Ta bort** frigör en plats. Ta med din egen firmware-fil.
 
-![Firmware update success](../../assets/screenshots/firmware_success.png)
+När du sparar väljer du **modell och version**. När en nyare kommer frågar uppdateringsskärmen om den ska hämtas för alla sparade modeller, för en, eller inte nu. **Bootloader manuellt** (ett hemmabyggt nRF52-kretskort eller ett utan känd modell) låter dig välja modell och version, hämta en gång eller spara den, och installera den med din egen firmware-fil. Modellnamnet kontrolleras då inte: ett fel val kan göra enheten obrukbar.
+
+**nRF med kabel** (Android och dator): med en nRF52-enhet, ansluten eller vald från listan, erbjuder uppdateringsskärmen **Uppdatera bootloader** och **Radera** (bara radera, eller radera och installera firmware). Appen startar själv om enheten i uppdateringsläge (ansluten, eller vald från portlistan); om ingen enhet dyker upp, tryck två gånger på RESET. Välj sedan enheten. Över Bluetooth kan en bootloader också installeras på en enhet som valts utan anslutning (**Uppdatera bootloader**).
+
+**Radering av nRF52 över Bluetooth (alla versioner).** Knappen **Radera** fungerar också över Bluetooth, även på iPhone/iPad och utan internet: appen skickar sitt eget lilla program, som tar bort inställningar, kanaler, nycklar, nodlistan och parningar på en nRF52840, och installerar sedan firmware eller lämnar enheten i uppdateringsläge. Bootloadern rörs inte; externt minne raderas inte. Före all radering (även med kabel) frågar appen en gång till och du måste bocka i en ruta. Inte testat på en enhet.
+
+Uppdatering: en enhet som startar om under skrivning till enheten rapporteras inte längre som fel; ett tips att dra ur USB under en bootloaderuppdatering. Luftkvalitet: index för VOC och NOx.
+
+Upp till 5 officiella firmware-versioner kan sparas för fältbruk under växeln på uppdateringsskärmen; med kabel erbjuder appen att installera firmware efter bootloadern.
+
+Raderingsfiler sparas tillsammans med bootloaderna under växeln.
+
+Skärmen har en knapp **Uppdatera bootloader**; val av modell och version manuellt öppnas från dess fönster (direkt över Bluetooth). **Radera** är nedtonad när den inte kan användas.
+
+Över Bluetooth startar knappen **Uppdatera bootloader** enheten i uppdateringsläge av sig själv (alla versioner).
+
+Sparade bootloaders öppnas från **växeln** i uppdateringsskärmens övre lista, med vilken enhet som helst (även ESP32) eller utan.
+
+**Varning:** en fel, skadad eller äldre bootloader kan göra enheten permanent obrukbar. En annan version eller egen fil kräver ”Jag förstår risken”. Appen kan inte kontrollera att din egen fil passar kretskortet.
+
+Appen frågar också vad som ska installeras efter bootloadern: **din egen OTA-.zip-fil** eller den ursprungliga versionen. Den ursprungliga installeras först när du väljer den, efter en varning om att annan firmware (t.ex. MT_SW_FIRMWARE) skulle förlora vissa funktioner. När enheten kör en firmware nyare än de officiella erbjuds bara din egen fil.
+
+Dra ur USB-kabeln innan du startar. Med kabel inkopplad kommer den nya bootloadern upp som en uppdateringsenhet, inte över Bluetooth, och appen kan inte skicka firmware.
+
+Appen skickar den nya bootloadern över Bluetooth och installerar sedan din fil eller den ursprungliga versionen, eftersom skrivning av bootloadern raderar den. Hela uppgraderingen tar cirka 10 minuter. Därefter visar raden **Bootloader** den senaste versionen.
+
+Före skrivning verifierar appen hämtningen och läser kretskortets namn från bootloadern. Om paketet inte klarar verifieringen skrivs ingenting. Över Bluetooth fungerar uppgraderingen bara på en bootloader som använder Legacy DFU. På alla andra avbryts uppdateringen utan att något skrivs och appen försöker föra tillbaka noden till sin firmware. Om den står kvar i uppdateringsläge, se [Uppdateringen fastnade](#update-stuck). Om bootloadern anger ett annat kretskort eller inget, skrivs ingenting och noden startar om till sin firmware.
+
+En nod som inte kommer tillbaka över Bluetooth efter att bootloadern skrivits kan färdigställas på något av två sätt: installera firmware från dess uppdateringsenhet över USB, eller dra ur den, återställ den och använd **Återuppta firmware-uppdatering** på fliken **Anslut**.
+
+### Vad nRF52-bootloadern gör
+
+Version 2.6.0 och senare av Meshtastic nRF52 Bootloader gör följande medan uppdateringsenheten är uppe.
+
+- **Säkerhetskopia.** `CURRENT.UF2` på enheten är en kopia av den installerade firmware. Kopiera den från enheten för att göra en säkerhetskopia, eller tillbaka till enheten för att installera om.
+- **Skärm.** På en nod med skärm visar titeln BOOTLOADER, ERASE, WRONG FILE eller NO FIRMWARE, och en förloppsindikator visar kopieringen.
+- **Felrapport.** Efter ett fel registrerar bootloadern det en gång, och appen visar **Bootloader rapporterade ett fel:** med värdena `id`, `pc` och `info` första gången den läser enheten under en USB-uppdatering.
+- **Fel fil.** En firmware-fil som kortet inte kan ta emot avvisas som WRONG FILE.
+- **Avbruten kopiering.** Om kabeln dras ut mitt i kopieringen har noden ingen firmware. Sätt i den igen och kopiera firmware en gång till.
+- **Vilande.** Efter 6 minuter utan uppdateringsaktivitet startar en nod med firmware den. En nod utan firmware väntar vidare.
+- **Kretskort med en knapp.** T1000-E och MeshTracker X1 har ingen återställningsknapp. Håll knappen intryckt i cirka 3 sekunder medan noden startar för att gå in i uppdateringsläge. Mata ut enheten från datorn för att gå ur utan att kopiera en fil. Appens USB-uppdatering behöver ingen knapp.
+
+### Andra flashalternativ
+
+För återställning eller när varken OTA eller USB i appen är tillgängligt:
+- Använd [Meshtastic Web Flasher](https://flasher.meshtastic.org)
+- Eller [Meshtastic CLI-verktyget](https://meshtastic.org/docs/getting-started/flashing-firmware) på datorn
+
+## Versionskanaler
+
+| Kanal | Beskrivning |
+|---------|-------------|
+| Stabil | Rekommenderas för de flesta användare; testade versioner |
+| Alpha | Förhandsversioner; kan innehålla fel |
+| Lokal fil | Flasha en firmware-fil du väljer själv, i stället för en hämtad version. Knappen står på **Välj lokal fil**, och appen ber dig bekräfta filnamnet innan flashning |
+
+## Checklista före uppdatering
+
+Innan du uppdaterar:
+- [ ] Batteri över 50 %, rekommenderas. Appen vägrar själv starta en uppdatering bara när noden rapporterar 10 % eller mindre
+- [ ] En stabil anslutning över metoden du uppdaterar med: Bluetooth, Wi-Fi eller USB
+- [ ] Anteckna dina nuvarande inställningar (de kan återställas vid större versionsbyten)
+- [ ] Läs versionsanteckningarna för brytande ändringar
+- [ ] Uppdatera själva MT_SW-appen, före eller tillsammans med firmware-uppdateringar, för att säkerställa kompatibilitet
+
+## Efter uppdateringen
+
+Efter att firmware skrivits kontrollerar appen uppdateringen och väntar tills enheten kommer tillbaka online:
+
+![Startar om radion medan appen väntar på att den ska ansluta igen](../../assets/screenshots/firmware_verifying.png)
+
+När uppdateringen lyckats:
+- Noden startar om automatiskt
+- Bluetooth-anslutningen återupprättas
+- Kontrollera att dina inställningar är kvar
+- Bekräfta den nya versionen på radiokortet överst på skärmen Firmware-uppdatering — den visas också på nodens detaljsida och på skärmen Anslutningar
+
+![Firmware-uppdateringen lyckades](../../assets/screenshots/firmware_success.png)
 
 ## Felsökning
 
-### Update Stuck
+### Uppdateringen fastnade
 
-If the update appears frozen:
+Om uppdateringen verkar frusen:
+- Ge den en minut. Efter att avbilden skrivits väntar appen upp till **60 sekunder** på att noden ska komma tillbaka och rapportera sin nya version, så en paus i verifieringssteget är väntat.
+- Om den fortfarande är fast efter det, stäng av och på strömmen till noden.
+- Försök uppdatera igen.
 
-- Give it a minute. After writing the image the app waits up to **60 seconds** for the node to come back and report its new version, so a pause at the verify step is expected.
-- If it is still stuck after that, power-cycle the node.
-- Attempt the update again.
+Meddelandet **Verifieringen tog för lång tid. Enheten återanslöt inte i tid.** betyder att avbilden skrevs men att noden inte kom tillbaka inom det fönstret. **Försök igen** väntar på noden igen utan att skriva något, och **Klar** lämnar skärmen. Om noden fortfarande inte återvänder, stäng av och på strömmen, öppna sedan skärmen Firmware-uppdatering igen och kontrollera versionen på radiokortet innan du kör uppdateringen igen.
 
-The message **Verification timed out. Device did not reconnect in time.** means the image was written but the node did not come back within that window. **Try again** waits for the node again without writing anything, and **Done** leaves the screen. If the node still doesn't return, power-cycle it, then reopen the Firmware Update screen and check the version on the radio card before re-running the update.
+### Uppdateringen blev inte klar
 
-### The update didn't finish
+När en uppdatering stannar visar skärmen **Uppdateringen blev inte klar** med vad du ska göra härnäst. Där den enda förklaringen är ett tekniskt fel står det att uppdateringen stoppades innan den var klar, och **Detaljer** visar det felet. **Försök igen** kontrollerar noden igen; när en Bluetooth-uppdatering lämnat den väntande i uppdateringsläge erbjuder skärmen i stället återställningsuppdateringen.
 
-When an update stops, the screen reads **The update didn't finish** with what to do next. Where the only explanation is a technical error, it says the update stopped before it finished, and **Details** shows that error. **Try again** checks the node again; when a Bluetooth update left it waiting in update mode, the screen offers the recovery update instead.
+![Fel vid firmware-uppdatering](../../assets/screenshots/firmware_error.png)
 
-![Firmware update error](../../assets/screenshots/firmware_error.png)
+### Din radio gick inte in i uppdateringsläge
 
-### Your radio didn't go into update mode
+En nRF52-radio med en bootloader äldre än 2.6.0 startar ofta direkt tillbaka i sin firmware när en Bluetooth-uppdatering ber den vänta i uppdateringsläge. Skärmen säger det när alla dessa gäller: radion tog emot Bluetooth-uppdateringens omstartsbegäran, ingen skanning hittade den i uppdateringsläge efteråt, dess bootloader är äldre än 2.6.0 eller ej rapporterad, och appen har en nyare bootloader för det kretskortet. Uppdatera bootloadern över USB, försök sedan Bluetooth-uppdateringen igen: på Android, anslut radion till appen med kabel och tryck på **Uppgradera bootloader** under **Firmware-uppdateringar**; från en dator, följ [Uppdatera nRF52-bootloadern](https://meshtastic.org/docs/getting-started/flashing-firmware/nrf52/update-nrf52-bootloader/), guiden **Läs mer** öppnar. Om bootloadern redan är aktuell, glöm radion i telefonens Bluetooth-inställningar, para ihop den igen och försök på nytt: en gammal parning kan också hindra den från att gå in i uppdateringsläge.
 
-An nRF52 radio on a bootloader older than 2.6.0 often restarts straight back into its firmware when a Bluetooth update asks it to wait in update mode. The screen says so when all of these hold: the radio took the Bluetooth update's restart request, no scan then found it in update mode, its bootloader is older than 2.6.0 or unreported, and the app has a newer bootloader for that board. Update the bootloader over USB, then try the Bluetooth update again: on Android, connect the radio to the app with a cable and tap **Upgrade bootloader** on **Firmware Updates**; from a computer, follow [Update the nRF52 bootloader](https://meshtastic.org/docs/getting-started/flashing-firmware/nrf52/update-nrf52-bootloader/), the guide **Learn more** opens. If the bootloader is already current, forget the radio in the phone's Bluetooth settings, pair it again and retry: a stale pairing can also keep it from going into update mode.
+### Radion startar inte efter uppdateringen
 
-### Radio Won't Boot After Update
+En Bluetooth-uppdatering som stannar halvvägs kan lämna noden väntande i bootloaderläge. När appen är frånkopplad visar fliken **Anslut** då ett kort **Slutför uppdateringen** med noden namngiven. Tryck på **Återuppta firmware-uppdatering** och håll noden nära så att appen kan flasha den igen, eller avfärda kortet om uppdateringen inte kan slutföras från telefonen.
 
-A Bluetooth update that stops partway can leave the node waiting in bootloader mode. While the app is disconnected, the **Connect** tab then shows a **Finish updating** card naming the node. Tap **Resume firmware update** and keep the node nearby so the app can re-flash it, or dismiss the card if the update can't be finished from the phone.
+Om appen sa att Bluetooth-uppdateringen inte kunde slutföras, följ instruktionen den gav: anslut noden över USB och spara firmware på dess uppdateringsenhet. Ett seriellt DFU-verktyg som `adafruit-nrfutil` fungerar också från en dator. En original-nRF-bootloader kan inte pålitligt slutföra en avbruten uppdatering över luften.
 
-If the app told you the Bluetooth update could not be finished, follow the instruction it gave: connect the node over USB and save the firmware onto its update drive. A serial DFU tool such as `adafruit-nrfutil` also works from a computer. A stock nRF bootloader cannot reliably complete an interrupted over-the-air update.
+På Meshtastic nRF52 Bootloader 2.6.0 och senare kan en avbruten Bluetooth-uppdatering börja om, och var noden väntar beror på dess strömkälla:
 
-On the MT_SW nRF52 Bootloader 2.6.0 and later, a dropped Bluetooth update can start over, and where the node waits depends on its power:
+- På batteri väntar den på Bluetooth-uppdateringen, så **Återuppta firmware-uppdatering** kan nå den.
+- Inkopplad i en dator visar den NO FIRMWARE och kommer upp som sin uppdateringsenhet, inte över Bluetooth. Kopiera ditt kretskorts firmware `.uf2` till enheten, eller använd [Web Flasher](https://flasher.meshtastic.org). Dra ur den för att återuppta över Bluetooth. Appens USB-uppdatering kan inte startas här.
 
-- On battery, it waits for the Bluetooth update, so **Resume firmware update** can reach it.
-- Plugged into a computer, it shows NO FIRMWARE and comes up as its update drive, not over Bluetooth. Copy your board's firmware `.uf2` onto the drive, or use the [Web Flasher](https://flasher.meshtastic.org). Unplug it to resume over Bluetooth. The app's USB update cannot start here.
+Annars, om din nod inte startar:
+1. Försök ansluta via USB till en dator
+2. Använd webbflasharen i återställnings- / DFU-läge
+3. Flasha en känt fungerande firmware-version
+4. Kontrollera det ursprungliga projektets Discord för enhetsspecifika återställningssteg
 
-Otherwise, if your node fails to boot:
+### Kompatibilitetsvarningar
 
-1. Try connecting via USB to a computer
-2. Use the web flasher in recovery/DFU mode
-3. Flash a known-good firmware version
-4. Check the MT_SW Discord for device-specific recovery steps
+Vid anslutning jämför appen nodens firmware mot två gränsvärden och reagerar olika på varje:
 
-### Compatibility Warnings
+| Firmware-version | Vad du ser | Vad som händer |
+|---|---|---|
+| Under **2.3.15** | **Firmware-uppdatering krävs.** | Appen kopplar bort noden. Den arbetar inte mot firmware så gammal. |
+| **2.3.15** upp till, men inte inklusive, **2.5.14** | **Firmware-uppdatering krävs** | Noden förblir ansluten, men dialogen blockerar resten av appen tills firmware uppdaterats. Den anger de installerade, lägsta och senaste stabila versionerna. **Uppdatera firmware** öppnar skärmen Firmware-uppdatering; **Koppla från** kopplar bort noden. |
+| **2.5.14** eller nyare | Inget | — |
 
-On connecting, the app compares the node's firmware against two thresholds and reacts differently to each:
+En versionssträng som appen inte kan tolka ignoreras i stället för att behandlas som för gammal, så en tillfällig läsning kopplar aldrig bort en fungerande nod.
 
-| Firmware version                                                                                                | What you see                                  | What happens                                                                                                                                                                                                                                                                                         |
-| --------------------------------------------------------------------------------------------------------------- | --------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Below **2.3.15**                                                                | **Firmware update required.** | The app disconnects from the node. It does not operate against firmware this old.                                                                                                                                                                                    |
-| **2.3.15** up to, but not including, **2.5.14** | **Firmware update required**                  | The node stays connected, but the dialog blocks the rest of the app until the firmware is updated. It names the installed, minimum, and latest stable versions. **Update firmware** opens the Firmware Update screen; **Disconnect** drops the node. |
-| **2.5.14** or newer                                                             | Nothing                                       | —                                                                                                                                                                                                                                                                                                    |
+## Relaterade ämnen
 
-A version string the app cannot parse is ignored rather than treated as too old, so a transient read never disconnects a working node.
-
-## Related Topics
-
-- [Connections](connections) — reconnecting after a firmware update
-- [Flashing firmware guide](https://meshtastic.org/docs/getting-started/flashing-firmware) — full firmware flashing walkthrough on meshtastic.org
-- [Supported devices](https://meshtastic.org/docs/hardware/devices) — check firmware compatibility by device
-- [FAQ](https://meshtastic.org/docs/faq/) — common questions on meshtastic.org
+- [Anslutningar](connections) — återansluta efter en firmware-uppdatering
+- [Guide för flashning av firmware](https://meshtastic.org/docs/getting-started/flashing-firmware) — fullständig genomgång av firmware-flashning på meshtastic.org
+- [Stödda enheter](https://meshtastic.org/docs/hardware/devices) — kontrollera firmware-kompatibilitet per enhet
+- [FAQ](https://meshtastic.org/docs/faq/) — vanliga frågor på meshtastic.org

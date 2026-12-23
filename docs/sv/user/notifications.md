@@ -1,9 +1,9 @@
 ---
-title: Notifications
+title: Aviseringar
 parent: Användarguide
 nav_order: 18
 last_updated: 2026-12-22
-description: What each MT_SW notification is for, how to silence one kind without the others, and what you can do from a message notification or a watch.
+description: Vad varje MT_SW-avisering är till för, hur du tystar en sort utan de andra, och vad du kan göra från en meddelandeavisering eller en klocka.
 aliases:
   - notifications
   - notification-channels
@@ -11,68 +11,75 @@ aliases:
   - smartwatch
 ---
 
-# Notifications
+# Aviseringar
 
-MT_SW posts a notification when something on the mesh needs you while the app is out of sight: a message, a new node, a low battery, or a notice from your node. Each kind is its own Android notification category, so you can silence one and keep the rest.
+MT_SW visar en avisering när något i meshen behöver dig medan appen är utom synhåll: ett meddelande, en ny nod, låg batterinivå eller ett besked från din nod. Varje sort är en egen Android-aviseringskategori, så du kan tysta en och behålla resten.
 
-## Notification categories
+## Aviseringskategorier
 
-To see the categories, tap **App Notifications** in the **Information** section of **Settings**. It opens Android's notification settings for MT_SW, where the categories sit in three groups.
+För att se kategorierna, tryck på **Appaviseringar** i avsnittet **Information** under **Inställningar**. Det öppnar Androids aviseringsinställningar för MT_SW, där kategorierna finns i tre grupper.
 
-| Group       | Category                                                      | Posted for                                                                      | Tapping it opens                                          |
-| ----------- | ------------------------------------------------------------- | ------------------------------------------------------------------------------- | --------------------------------------------------------- |
-| Meddelanden | Aviseringar om direktmeddelanden                              | A message sent directly to you                                                  | The conversation                                          |
-| Meddelanden | Meddelandeaviseringar                                         | A message on one of your channels                                               | The channel                                               |
-| Meddelanden | Reaction notifications                                        | An emoji reaction to a message in one of your conversations                     | The conversation                                          |
-| Meddelanden | Waypoint-aviseringar                                          | A waypoint shared on the mesh, or a geofence crossing                           | The waypoint on the map                                   |
-| Meddelanden | Larmmeddelanden                                               | A critical alert from a node                                                    | The conversation                                          |
-| Meshnätverk | Ny nod avisering                                              | A node heard for the first time                                                 | The node's details, or the node list when several are new |
-| Meshnätverk | Mesh invitation notifications                                 | An invitation to join a nearby mesh                                             | Local Mesh Discovery                                      |
-| Meshnätverk | Meddelanden om lågt batteri (favoritnoder) | A favorite node's battery running low                                           | The node's details                                        |
-| Enhet       | Tjänsteaviseringar                                            | The connection to your node while the app runs in the background                | The app                                                   |
-| Enhet       | Avisering vid låg batterinivå                                 | Your node's battery running low                                                 | The node's details                                        |
-| Enhet       | Radio notifications                                           | Notices from your node, such as key verification requests and security warnings | The app                                                   |
-| Enhet       | Update and connection notifications                           | A firmware update for your node, or a problem reconnecting to it                | Firmware update, or Connections                           |
+På iPhone/iPad heter raden **Aviseringar (i iPhone-inställningarna)** och öppnar appsidan i iPhone-inställningarna. Där finns systemets aviseringsinställningar (ljud, banderoller, märke, låsskärm) och omkopplarna för vilka händelser som visar en avisering: direktmeddelande, nya noder, låg batterinivå, reaktioner, waypoints och ljudet när appen är öppen. En ändring i iPhone-inställningarna verkar direkt, och ändringar som appen gör själv (till exempel den automatiska avstängningen av aviseringar för nya noder vid ett evenemang) syns där.
 
-By default, direct messages, alerts and notices from your node pop up on screen, mesh invitations and the service notification arrive without a sound, and the rest make a sound. Android keeps whatever you change on a category, and the app cannot change it back.
+| Grupp | Kategori | Skapas för | Att trycka på öppnar |
+|---|---|---|---|
+| Meddelanden | Aviseringar för direktmeddelanden | Ett meddelande skickat direkt till dig | Konversationen |
+| Meddelanden | Aviseringar för sändningsmeddelanden | Ett meddelande på en av dina kanaler | Kanalen |
+| Meddelanden | Aviseringar för reaktioner | En emojireaktion på ett meddelande i en av dina konversationer | Konversationen |
+| Meddelanden | Waypoint-aviseringar | En waypoint delad på meshen, eller en geofence-passage | Waypointen på kartan |
+| Meddelanden | Larmaviseringar | Ett kritiskt larm från en nod | Konversationen |
+| Mesh | Aviseringar för nya noder | En nod hörd för första gången | Nodens detaljer, eller nodlistan när flera är nya |
+| Mesh | Nodövervakning | En nod tyst längre än vad som angetts för den i övervakningen | Nodens detaljer |
+| Mesh | Aviseringar om meshinbjudan | En inbjudan att ansluta till ett närliggande mesh | Lokal meshupptäckt |
+| Mesh | Aviseringar för låg batterinivå (favoritnoder) | En favoritnods batteri håller på att ta slut | Nodens detaljer |
+| Enhet | Tjänsteaviseringar | Anslutningen till din nod medan appen körs i bakgrunden | Appen |
+| Enhet | Aviseringar för låg batterinivå | Din nods batteri håller på att ta slut | Nodens detaljer |
+| Enhet | Radioaviseringar | Besked från din nod, till exempel förfrågningar om nyckelverifiering och säkerhetsvarningar | Appen |
+| Enhet | Uppdaterings- och anslutningsaviseringar | En firmwareuppdatering för din nod, eller ett problem vid återanslutning till den | Firmwareuppdatering, eller Anslutningar |
 
-Alert notifications play an alarm sound. To let them through Do Not Disturb as well, open the category and allow it to override Do Not Disturb, which is the step [Getting Started](onboarding#critical-alerts-permission) offers during setup.
+Som standard visas direktmeddelanden, larm och besked från din nod som popup på skärmen, meshinbjudningar och tjänsteaviseringen kommer utan ljud, och resten låter. Android behåller det du ändrar på en kategori, och appen kan inte ändra tillbaka det.
 
-New nodes share one notification, which counts them and lists the newest five. It alerts at most once every 15 minutes and updates without a sound in between.
+Larmaviseringar spelar upp ett alarmljud. För att de även ska släppas igenom Stör ej, öppna kategorin och tillåt den att åsidosätta Stör ej – steget som [Kom igång](onboarding#critical-alerts-permission) erbjuder under installationen.
 
-The service notification stays in the shade while MT_SW is connected in the background. It shows the connection state, and also shows progress while a firmware update or a preset scan runs. On Android 16 and newer you can turn it into a [Live Update](connections#live-update) that shows your mesh or one node in the status bar and in this notification, with a **Stop Live Update** action to end it.
+Nya noder delar en avisering, som räknar dem och listar de fem senaste. Den larmar högst en gång var 15:e minut och uppdateras utan ljud mellan dessa.
 
-On a TV the app disconnects from your node when you leave it, once any firmware update or preset scan has finished, and reconnects when you open it again.
+Tjänsteaviseringen stannar i skuggan medan MT_SW är ansluten i bakgrunden. Den visar anslutningsstatus, och visar även framsteg medan en firmwareuppdatering eller en förinställningsskanning körs. På Android 16 och nyare kan du göra den till en [adaptiv avisering](connections#adaptive-notifications) som visar din mesh eller en nod i statusfältet.
 
-> ℹ️ **Note:** The Desktop app has no notification categories. It switches notifications from its own settings instead, described in [Notification Preferences](desktop#notification-preferences).
+På en TV kopplar appen från din nod när du lämnar den, när eventuell firmwareuppdatering eller förinställningsskanning är klar, och återansluter när du öppnar den igen.
 
-## When a message notifies you
+> ℹ️ **Obs:** Skrivbordsappen har inga aviseringskategorier. Den slår av och på aviseringar från sina egna inställningar i stället, beskrivna i [Aviseringsinställningar](desktop#notification-preferences).
 
-One notification collects each conversation's recent messages. Whether a new message adds to it depends on where you are:
+## När ett meddelande aviserar dig
 
-- **Reading that conversation:** nothing is posted, since the message is already on screen.
-- **In the app, on another screen:** the notification updates without a sound.
-- **Anywhere else:** the notification updates and alerts you as its category is set to.
+En avisering samlar varje konversations senaste meddelanden. Om ett nytt meddelande läggs till i den beror på var du är:
 
-Muting a conversation or a channel stops its notifications, except for a message that mentions you. Muting a node stops its notifications even when it mentions you. How to mute is in [Messages & Channels](messages-and-channels). A critical alert still alerts you while you are reading its conversation, and only muting silences it. A channel muted on the radio is silenced on the phone too, except for a critical alert or a message that mentions you.
+- **Du läser den konversationen:** ingenting visas, eftersom meddelandet redan finns på skärmen.
+- **I appen, på en annan skärm:** aviseringen uppdateras utan ljud.
+- **Någon annanstans:** aviseringen uppdateras och larmar dig enligt inställningen för dess kategori.
 
-## Acting from a notification
+Att tysta en konversation eller kanal stoppar dess aviseringar, förutom ett meddelande som nämner dig. Att tysta en nod stoppar dess aviseringar även när den nämner dig. Hur du tystar finns i [Meddelanden och kanaler](messages-and-channels). Ett kritiskt larm larmar dig fortfarande medan du läser dess konversation, och endast tystnad hindrar det. En kanal som är tystad på radion tystas även i telefonen, utom för ett kritiskt larm eller ett meddelande som nämner dig.
 
-A message notification has three actions:
+## Agera från en avisering
 
-- **Reply** sends a message to that conversation without opening the app. The notification then updates to show your reply.
-- **Mark as read** clears the conversation's unread count and dismisses the notification.
-- **👍** reacts to the newest message with a thumbs-up.
+En meddelandeavisering har tre åtgärder:
 
-On Android 11 and newer, a message notification can also open as a floating bubble, described in [Conversation Bubbles](messages-and-channels#conversation-bubbles).
+- **Svara** skickar ett meddelande till den konversationen utan att öppna appen. Aviseringen uppdateras sedan för att visa ditt svar.
+- **Markera som läst** rensar konversationens antal olästa och avfärdar aviseringen.
+- **👍** reagerar på det senaste meddelandet med tumme upp.
 
-## On a watch
+På Android 11 och nyare kan en meddelandeavisering också öppnas som en flytande bubbla, beskriven i [Konversationsbubblor](messages-and-channels#conversation-bubbles).
 
-A Wear OS watch paired with your phone shows every MT_SW notification except the service notification, which Android keeps on the phone because it never goes away. A message notification keeps its actions on the watch, and **Reply** there can offer suggested replies. The watch's own notification settings decide whether MT_SW appears on it at all.
+## På en klocka
 
-## Related Topics
+En Wear OS-klocka som är kopplad till din telefon visar alla MT_SW-aviseringar utom tjänsteaviseringen, som Android behåller på telefonen eftersom den aldrig försvinner. En meddelandeavisering behåller sina åtgärder på klockan, och **Svara** där kan erbjuda föreslagna svar. Klockans egna aviseringsinställningar avgör om MT_SW alls visas på den.
 
-- [Messages & Channels](messages-and-channels) — muting conversations and nodes, bubbles, and message states
-- [Getting Started](onboarding) — the notification and critical alert steps of setup
-- [Firmware Updates](firmware) — the screen an update notification opens
-- [Local Mesh Discovery](discovery) — what a mesh invitation offers
+## Testaviseringar
+
+I Inställningar (dator och telefon) finns tre testknappar: "Testlarm (SOS)", "Test av besked från radion" och "Testavisering för ny nod". De visar direkt hur dessa aviseringar ser ut och om de över huvud taget kommer fram, utan att du behöver vänta på en verklig händelse. En sort som är avstängd i inställningarna kommer inte heller som test. Testet för nodövervakningen finns i nodens detaljer.
+
+## Relaterade ämnen
+
+- [Meddelanden och kanaler](messages-and-channels) – tysta konversationer och noder, bubblor och meddelandestatus
+- [Kom igång](onboarding) – steg för avisering och kritiska larm vid installationen
+- [Firmwareuppdateringar](firmware) – skärmen som en uppdateringsavisering öppnar
+- [Lokal meshupptäckt](discovery) – vad en meshinbjudan erbjuder

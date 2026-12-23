@@ -1,9 +1,9 @@
 ---
-title: Node Metrics
-parent: User Guide
+title: Nodmätvärden
+parent: Användarguide
 nav_order: 5
-last_updated: 2026-12-03
-description: Telemetry dashboards for each mesh node — device health, environment sensors, air quality, signal quality, power, traceroute, and position history.
+last_updated: 2026-11-20
+description: Telemetriinstrumentpaneler för varje mesh-nod — enhetens hälsa, miljösensorer, luftkvalitet, signalkvalitet, ström, traceroute och positionshistorik.
 aliases:
   - metrics
   - telemetry
@@ -11,203 +11,203 @@ aliases:
   - signal
 ---
 
-# Node Metrics
+# Nodmätvärden
 
-The node detail screen provides comprehensive telemetry and metrics for each node on your mesh.
+Nodens detaljskärm visar omfattande telemetri och mätvärden för varje nod i ditt mesh.
 
-## Viewing Metrics
+## Visa mätvärden
 
-1. Navigate to **Nodes**.
-2. Tap the node you want to inspect.
-3. Scroll to the **Telemetry** section and find the category you want — **Signal Quality**, **Device Metrics**, **Environment Metrics**, **Air-Quality Metrics**, **Power Metrics**, **Position**, and the rest.
-4. Tap the refresh button on a row to ask the node for a fresh reading. The chart button beside it opens that category's history, and appears once the node has reported that kind of telemetry.
+1. Gå till **Noder**.
+2. Tryck på noden du vill granska.
+3. Scrolla till avsnittet **Telemetri** och hitta kategorin du vill ha — **Signalkvalitet**, **Enhetsmätvärden**, **Miljömätvärden**, **Luftkvalitetsmätvärden**, **Strömmätvärden**, **Position** och resten.
+4. Tryck på uppdateringsknappen på en rad för att be noden om ett nytt värde. Diagramknappen bredvid öppnar historiken för den kategorin och visas när noden har rapporterat den typen av telemetri.
 
-![Node detail — local device](../../assets/screenshots/nodes_detail_local.png)
+![Nodens detaljskärm — lokal enhet](../../assets/screenshots/nodes_detail_local.png)
 
-The **Position** row expands to show location data for nodes that share GPS:
+Raden **Position** expanderar och visar platsdata för noder som delar GPS:
 
-![Position inline content](../../assets/screenshots/nodes_position.png)
+![Positionens infällda innehåll](../../assets/screenshots/nodes_position.png)
 
-> ℹ️ **Note:** Metrics are only available when they have been reported by the remote node. Metrics update at intervals configured on each node's telemetry settings.
+> ℹ️ **Obs:** Mätvärden finns bara när de har rapporterats av fjärrnoden. Mätvärden uppdateras med de intervall som varje nods telemetriinställningar anger.
 
-## Enhetens mätvärden
+## Enhetsmätvärden
 
-Basic operating information reported by each node:
+Grundläggande driftsinformation som rapporteras av varje nod:
 
-| Metric        | Beskrivning                                              |
-| ------------- | -------------------------------------------------------- |
-| Battery Level | Current battery percentage                               |
-| Spänning      | Battery voltage reading                                  |
-| ChUtil        | Percentage of local airtime in use                       |
-| AirUtil       | Percentage of the last hour this node spent transmitting |
-| Upptid        | Time since last reboot                                   |
+| Mätvärde | Beskrivning |
+|--------|-------------|
+| Batterinivå | Aktuell batteriprocent |
+| Spänning | Batteriets spänningsavläsning |
+| ChUtil | Procent av den lokala luftetiden som används |
+| AirUtil | Procent av den senaste timmen som noden sände |
+| Drifttid | Tid sedan senaste omstart |
 
-Device Metrics has no cards on the node detail screen. Use the chart button on its row to open the Device Metrics screen, where battery level, voltage, ChUtil, and AirUtil are plotted over time and every reading — uptime included — is listed with its timestamp underneath. Pick a time frame at the top of the screen, and use the save icon in the app bar to export the visible history as CSV.
+Enhetsmätvärden har inga kort på nodens detaljskärm. Använd diagramknappen på dess rad för att öppna skärmen Enhetsmätvärden, där batterinivå, spänning, ChUtil och AirUtil plottas över tid och varje avläsning — drifttiden inkluderad — listas med sin tidsstämpel under. Välj en tidsram överst på skärmen, och använd sparikonen i verktygsfältet för att exportera den synliga historiken som CSV.
 
-> 💡 **Tip:** Where a category does show cards — Environment, Air Quality, and Power — touch & hold a card to copy its value to the clipboard. On a chart screen, pinch to zoom the time axis.
+> 💡 **Tips:** Där en kategori visar kort — Miljö, Luftkvalitet och Ström — kan du trycka och hålla på ett kort för att kopiera dess värde till urklippet. På en diagramskärm kan du nypa för att zooma på tidsaxeln.
 
-## Miljövärden
+## Miljömätvärden
 
-Environmental sensor data (requires compatible hardware):
+Data från miljösensorer (kräver kompatibel maskinvara):
 
-| Metric                               | Sensor Examples       |
-| ------------------------------------ | --------------------- |
-| Temperatur                           | BME280, BME680, SHT31 |
-| Luftfuktighet                        | BME280, BME680, SHT31 |
-| Lufttryck                            | BME280, BMP280        |
-| Gasmotstånd                          | BME680                |
-| IAQ (Air Quality) | BME680                |
+| Mätvärde | Sensorexempel |
+|--------|-----------------|
+| Temperatur | BME280, BME680, SHT31 |
+| Luftfuktighet | BME280, BME680, SHT31 |
+| Lufttryck | BME280, BMP280 |
+| Gasmotstånd | BME680 |
+| IAQ (luftkvalitet) | BME680 |
 
-Environment metrics are charted over time, one chart per unit, stacked: temperature, humidity, pressure, and each other reading the node reports get their own chart with the unit on the Y axis. Humidity and soil moisture run from 0 to 100%. A unit with no data gets no chart.
+Miljömätvärden redovisas över tid i diagram, ett diagram per enhet, staplade: temperatur, luftfuktighet, tryck och varje annat värde som noden rapporterar får egna diagram med enheten på Y-axeln. Luftfuktighet och markfuktighet går från 0 till 100 %. En enhet utan data får inget diagram.
 
-The BME680 **IAQ (Indoor Air Quality)** index is a single 0–500+ value derived from gas resistance, shown against a seven-band scale. Each band has a color and a label:
+Indexet **IAQ (inomhusluftkvalitet)** från BME680 är ett enda värde på 0–500+ som härleds från gasmotståndet, och visas mot en skala med sju band. Varje band har en färg och en etikett:
 
-| IAQ        | Label               |
-| ---------- | ------------------- |
-| 0–50       | Excellent           |
-| 51–100     | Bra                 |
-| 101–150    | Lightly Polluted    |
-| 151–200    | Moderately Polluted |
-| 201–250    | Heavily Polluted    |
-| 251–350    | Severely Polluted   |
-| 351 and up | Extremely Polluted  |
+| IAQ | Etikett |
+|-----|-------|
+| 0–50 | Utmärkt |
+| 51–100 | Bra |
+| 101–150 | Lätt förorenad |
+| 151–200 | Måttligt förorenad |
+| 201–250 | Kraftigt förorenad |
+| 251–350 | Mycket förorenad |
+| 351 och uppåt | Extremt förorenad |
 
-On a node's detail screen the **IAQ** tile leads the environment readings. It shows the value with its band label, such as **120 (Lightly Polluted)**, in the band's color, with a gradient bar marking where the value falls on the scale. Tap it to open the legend.
+På en nods detaljskärm leder rutan **IAQ** miljöavläsningarna. Den visar värdet med sin bandetikett, till exempel **120 (Lätt förorenad)**, i bandets färg, med en gradientstapel som markerar var värdet ligger på skalan. Tryck på den för att öppna förklaringen.
 
-![IAQ legend listing the seven bands with their colors](../../assets/screenshots/node-metrics_iaq_scale.png)
+![IAQ-förklaring som listar de sju banden med deras färger](../../assets/screenshots/node-metrics_iaq_scale.png)
 
-> 💡 **Tip:** Environment metrics require a sensor connected to the remote node. Not all nodes report environmental data. See [Telemetry & Sensors](telemetry-and-sensors) for a full list of supported sensors.
+> 💡 **Tips:** Miljömätvärden kräver att en sensor är ansluten till fjärrnoden. Inte alla noder rapporterar miljödata. Se [Telemetri och sensorer](telemetry-and-sensors) för en fullständig lista över stödda sensorer.
 
-## Air Quality Metrics
+## Luftkvalitetsmätvärden
 
-Air Quality is a dedicated metrics view for nodes equipped with a particulate-matter, gas index or CO₂ sensor. It is **separate from the BME680 IAQ reading** listed under Environment Metrics — IAQ is a single gas-resistance-derived index, while the Air Quality view charts the particulate, VOC, NOx and CO₂ measurements.
+Luftkvalitet är en särskild mätvy för noder utrustade med en sensor för partiklar, gasindex eller CO₂. Den är **skild från BME680-avläsningen IAQ** som listas under Miljömätvärden — IAQ är ett enda index härlett från gasmotstånd, medan luftkvalitetsvyn visar partikel-, VOC-, NOx- och CO₂-mätningarna.
 
-The indexes come first, then CO₂, then the raw particulate readings: AQI, VOC Index, NOx Index, CO₂, PM2.5, PM1.0, PM10.
+Indexen kommer först, sedan CO₂, och sedan de råa partikelavläsningarna: AQI, VOC-index, NOx-index, CO₂, PM2,5, PM1,0, PM10.
 
-| Metric                | Unit      | Beskrivning                                                                                                                                                                                                                                                                                     |
-| --------------------- | --------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| AQI                   | EPA index | EPA **NowCast** AQI computed from the node's recent PM2.5 history, with a color-coded severity label and a gradient bar. Readings are averaged per clock hour, as EPA does, and the AQI shows while 2 of the last 3 clock hours have a reading. |
-| VOC Index             | 1–500     | Sensirion VOC index (SGP40, SGP41, SEN5x): **Normal** up to 100, **Moderate** up to 250, **High** up to 400, **Very High** above, with a gradient bar                                                                                                        |
-| NOx Index             | 1–500     | Sensirion NOx index (SGP41, SEN5x): **Normal** up to 20, **Moderate** up to 150, **High** up to 300, **Very High** above, with a gradient bar                                                                                                                |
-| CO₂                   | ppm       | Carbon dioxide concentration                                                                                                                                                                                                                                                                    |
-| PM2.5 | µg/m³     | Particulate matter up to 2.5 microns                                                                                                                                                                                                                                            |
-| PM1.0 | µg/m³     | Particulate matter up to 1.0 micron                                                                                                                                                                                                                                             |
-| PM10                  | µg/m³     | Particulate matter up to 10 microns                                                                                                                                                                                                                                                             |
-| CO₂ temperature       | °C / °F   | Temperature reported by the CO₂ sensor itself (e.g. SCD4x)                                                                                                                                                                                   |
-| CO₂ humidity          | %         | Relative humidity reported by the CO₂ sensor                                                                                                                                                                                                                                                    |
+| Mätvärde | Enhet | Beskrivning |
+|--------|------|-------------|
+| AQI | EPA-index | EPA:s **NowCast**-AQI beräknat från nodens senaste PM2,5-historik, med en färgkodad allvarlighetsetikett och en gradientstapel. Avläsningar medelvärdesbildas per klockslag, som EPA gör, och AQI visas medan 2 av de senaste 3 klocktimmarna har en avläsning. |
+| VOC-index | 1–500 | Sensirion VOC-index (SGP40, SGP41, SEN5x): **Normal** upp till 100, **Måttlig** upp till 250, **Hög** upp till 400, **Mycket hög** över det, med en gradientstapel |
+| NOx-index | 1–500 | Sensirion NOx-index (SGP41, SEN5x): **Normal** upp till 20, **Måttlig** upp till 150, **Hög** upp till 300, **Mycket hög** över det, med en gradientstapel |
+| CO₂ | ppm | Koldioxidkoncentration |
+| PM2,5 | µg/m³ | Partiklar upp till 2,5 mikrometer |
+| PM1,0 | µg/m³ | Partiklar upp till 1,0 mikrometer |
+| PM10 | µg/m³ | Partiklar upp till 10 mikrometer |
+| CO₂-temperatur | °C / °F | Temperatur som rapporteras av CO₂-sensorn själv (t.ex. SCD4x) |
+| CO₂-luftfuktighet | % | Relativ luftfuktighet som rapporteras av CO₂-sensorn |
 
-CO₂ readings are color-coded by severity so you can read air quality at a glance:
+CO₂-avläsningar är färgkodade efter allvarlighetsgrad så att du kan se luftkvaliteten på en blick:
 
-| Band     | CO₂ Range (ppm) | Color    |
-| -------- | ---------------------------------- | -------- |
-| Bra      | < 1000    | Grönt    |
-| Stuffy   | < 2000    | Amber    |
-| Poor     | < 5000    | Orange   |
-| Unsafe   | < 30000   | Rött     |
-| Evacuate | ≥ 30000                            | Dark red |
+| Band | CO₂-intervall (ppm) | Färg |
+|------|-----------------|-------|
+| Bra | < 1000 | Grön |
+| Instängt | < 2000 | Bärnsten |
+| Dålig | < 5000 | Orange |
+| Osäker | < 30000 | Röd |
+| Utrym | ≥ 30000 | Mörkröd |
 
-![Air quality readings with color-coded CO₂ severity](../../assets/screenshots/node-metrics_air_quality.png)
+![Luftkvalitetsavläsningar med färgkodad CO₂-allvarlighetsgrad](../../assets/screenshots/node-metrics_air_quality.png)
 
-The **Air-Quality Metrics** row is always listed on the node detail screen; its chart button appears once the node has reported air-quality telemetry. From the Air Quality view you can:
+Raden **Luftkvalitetsmätvärden** står alltid med på nodens detaljskärm; dess diagramknapp visas när noden har rapporterat luftkvalitetstelemetri. Från luftkvalitetsvyn kan du:
 
-- Select a **time frame** for the charts. Particulate readings share one axis scaled so zero readings stay visible, and CO₂ has its own axis on the right so it can't flatten them.
-- Filter with **metric chips** — only metrics that have data are shown. While the log has an AQI, the chart starts on the indexes and CO₂, and the particulate readings stay off the chart and out of the log entries that have an AQI. A chip you turn on or off stays that way the next time you open the view; the Environment chart's legend chips work the same way.
-- Tap the **AQI**, **VOC Index** or **NOx Index** tile on the node's detail screen to open its legend.
-- **Refresh / request** the latest air-quality telemetry.
-- **Export to CSV** for analysis in a spreadsheet.
+- Välja en **tidsram** för diagrammen. Partikelavläsningar delar en axel som skalas så att nollavläsningar förblir synliga, och CO₂ har en egen axel till höger så att den inte plattar ut dem.
+- Filtrera med **mätvärdesmarkeringar** — bara mätvärden med data visas. När loggen har ett AQI börjar diagrammet med indexen och CO₂, och partikelavläsningarna hålls utanför diagrammet och utanför loggposterna som har ett AQI. En markering du slår på eller av behålls nästa gång du öppnar vyn; diagrammets legendmarkeringar för Miljö fungerar likadant.
+- Trycka på rutan **AQI**, **VOC-index** eller **NOx-index** på nodens detaljskärm för att öppna dess förklaring.
+- **Uppdatera / begär** den senaste luftkvalitetstelemetrin.
+- **Exportera till CSV** för analys i ett kalkylblad.
 
-See [Telemetry & Sensors](telemetry-and-sensors) for supported air-quality hardware.
+Se [Telemetri och sensorer](telemetry-and-sensors) för stödd luftkvalitetsmaskinvara.
 
-## Signalkvalité
+## Signalkvalitet
 
-Radio signal quality information:
+Information om radiosignalkvalitet:
 
-| Metric      | Beskrivning                                                                    |
-| ----------- | ------------------------------------------------------------------------------ |
-| SNR         | Signal-to-Noise Ratio (higher is better)                    |
-| RSSI        | Received Signal Strength Indicator (closer to 0 is better)  |
-| Noise Floor | Local background RF noise in dBm (more negative is quieter) |
+| Mätvärde | Beskrivning |
+|--------|-------------|
+| SNR | Signal-brusförhållande (högre är bättre) |
+| RSSI | Mottagen signalstyrka (närmare 0 är bättre) |
+| Brusgolv | Lokalt bakgrundsbrus i dBm (mer negativt är tystare) |
 
-### Signal Quality Reference
+### Referens för signalkvalitet
 
-Signal quality is rated from **SNR relative to your radio's demodulation floor** (its modem preset's, or its spreading factor's on custom LoRa settings), not from fixed thresholds — a given SNR means different things on different presets (for example, −16 dB rates Good on Long Fast but None on Short Fast). When RSSI and a noise-floor reading are both available, the app also rates their difference against the same limit and uses the worse rating. Otherwise, RSSI is display-only. In the table, _limit_ is that SNR limit.
+Signalkvaliteten bedöms utifrån **SNR i förhållande till den aktiva LoRa-modempresetts demoduleringsgolv**, inte utifrån fasta gränser — ett givet SNR betyder olika saker på olika presets (till exempel rankas −16 dB som Bra på Long Fast men Ingen på Short Fast). När både RSSI och ett brusgolvsvärde finns jämför appen även deras skillnad mot presetgränsen och använder den sämre bedömningen. Annars är RSSI bara visning. I tabellen är *gränsen* presetens SNR-gräns.
 
-| Quality | Criteria                                                         |
-| ------- | ---------------------------------------------------------------- |
-| Bra     | SNR above the limit                                              |
-| Ok      | less than 5.5 dB below the limit                 |
-| Dålig   | 5.5 dB to 7.5 dB below the limit |
-| Ingen   | more than 7.5 dB below the limit                 |
+| Kvalitet | Kriterium |
+|---------|----------|
+| Bra | SNR över presetens gräns |
+| Godtagbar | mindre än 5,5 dB under gränsen |
+| Dålig | 5,5 dB till 7,5 dB under gränsen |
+| Ingen | mer än 7,5 dB under gränsen |
 
-See [Understanding the Signal Meter](signal-meter) for the full explanation.
+Se [Förstå signalmätaren](signal-meter) för hela förklaringen.
 
-Local Stats from your connected node are also shown in Signal Quality when available. These logs include noise floor, traffic counters, relay counters, online node counts, and uptime. The noise floor chart uses a dashed reference line at −85 dBm to help identify a busy RF environment.
+Lokal statistik från din anslutna nod visas också under Signalkvalitet när den finns. Dessa loggar innehåller brusgolv, trafikräknare, relämätare, antal noder online och drifttid. Brusgolvsdiagrammet använder en streckad referenslinje vid −85 dBm för att identifiera en upptagen RF-miljö.
 
-- **Request** — ask the connected node for a fresh Local Stats telemetry report
-- **Clear** — remove Local Stats logs for that node
-- **Save** — export the visible Local Stats history as CSV
+- **Begär** — be den anslutna noden om en färsk telemetrirapport med lokal statistik
+- **Rensa** — ta bort lokala statistikloggar för den noden
+- **Spara** — exportera den synliga historiken för lokal statistik som CSV
 
-## Strömdata
+## Strömmätvärden
 
-Power management telemetry (requires INA sensor or compatible hardware):
+Telemetri för strömhantering (kräver INA-sensor eller kompatibel maskinvara):
 
-| Metric   | Beskrivning                    |
-| -------- | ------------------------------ |
-| Spänning | Per-channel voltage reading    |
-| Ström    | Per-channel draw, in milliamps |
+| Mätvärde | Beskrivning |
+|--------|-------------|
+| Spänning | Spänningsavläsning per kanal |
+| Ström | Uttag per kanal, i milliampere |
 
-The node detail screen shows a card for every channel that reported data, up to eight, under the name you gave the channel or **Channel** _N_. A channel that reported only voltage or only current shows only that reading. The chart button on the **Power Metrics** row opens the chart screen. It lists a chip for every channel that reported data, up to eight, and charts the one you select. Use the label field under the chips to give a channel a name of your own, such as Solar or Battery. The app does not derive a wattage figure from voltage and current.
+Nodens detaljskärm visar ett kort för varje kanal som rapporterat data, upp till åtta, under det namn du gav kanalen eller **Kanal** *N*. En kanal som bara rapporterat spänning eller bara ström visar bara den avläsningen. Diagramknappen på raden **Strömmätvärden** öppnar diagramskärmen. Den listar en markering för varje kanal som rapporterat data, upp till åtta, och visar den du väljer. Använd etikettfältet under markeringarna för att ge en kanal ett eget namn, till exempel Sol eller Batteri. Appen räknar inte ut en effektsiffra från spänning och ström.
 
-## Traceroute (spåra rutt)
+## Traceroute
 
-Traceroute shows the path a message takes through the mesh:
+Traceroute visar vägen ett meddelande tar genom meshet:
 
-1. From the node detail screen's **Telemetry** section, tap the refresh button on the **Traceroute** row. You cannot traceroute your own node. The app sends at most one traceroute every 30 seconds, to any node, and **Trace Route** in the node list's touch & hold menu shares that cooldown.
-2. The app sends a traceroute request to the target node. The request reads **Waiting for response** in the history until it settles.
-3. Results show each hop with its SNR.
+1. Tryck på uppdateringsknappen på raden **Traceroute** i avsnittet **Telemetri** på nodens detaljskärm. Du kan inte spåra din egen nod. Appen skickar högst en traceroute var 10:e sekund, till vilken nod som helst, och **Traceroute** i nodlistans meny för långt tryck delar den nedkylningen.
+2. Appen skickar en traceroute-begäran till målnoden. Begäran visar **Väntar på svar** i historiken tills den avgörs.
+3. Resultaten visar varje hopp med sitt SNR.
 
-The ring on the traceroute button shows the seconds left until the next request is allowed, and the node list's **Trace Route** reads **Trace Route in** _N_ **s** over the same wait.
+Ringen på traceroute-knappen visar hur många sekunder som återstår tills nästa begäran är tillåten, och nodlistans **Traceroute** visar **Traceroute om** *N* **s** under samma väntetid.
 
-### Reading Traceroute Results
+### Läsa traceroute-resultat
 
-A traceroute is a round trip, so each saved result carries a hop count in each direction, **Forward Hops** and **Return Hops**, plus the **Round Trip** time in seconds. A result marked **Direct** reached the target with no relay in between. Tap a result to read the route traced toward the destination and the route traced back to you, with the SNR of every hop. That view offers **View on map**, which draws the same path with the route toward the destination solid and the route back to you dashed, as long as the start and destination nodes have both shared a position.
+En traceroute är en rundresa, så varje sparat resultat har ett antal hopp i varje riktning, **Hopp framåt** och **Hopp tillbaka**, plus **Rundresetid** i sekunder. Ett resultat markerat **Direkt** nådde målet utan något relä emellan. Tryck på ett resultat för att läsa vägen mot målet och vägen tillbaka till dig, med SNR för varje hopp. Den vyn erbjuder **Visa på karta**, som ritar samma väg med rutten mot målet heldragen och rutten tillbaka till dig streckad, så länge start- och målnoden har delat en position.
 
-A relay that didn't record itself in the route shows as **Unknown hop**, and a relay your node has no record of shows as its node ID, such as `!a1b2c3d4`. A hop whose node was last heard over MQTT is marked `(MQTT)`.
+Ett relä som inte registrerade sig själv i rutten visas som **Okänt hopp**, och ett relä din nod inte har någon post om visas med sitt nod-ID, till exempel `!a1b2c3d4`. Ett hopp vars nod senast hördes via MQTT markeras `(MQTT)`.
 
-The history also keeps traceroutes this app didn't request:
+Historiken behåller också traceroutes som den här appen inte begärde:
 
-- **Observed** marks a response from this node to a request made elsewhere, such as one started from your node's own screen. It has hop counts but no round-trip time, and its points on the chart are hollow rings.
-- **Traced by** _node_ marks a traceroute that node ran to yours. It shows the inbound route with the SNR of each hop, but no return route, no round-trip time, and no map, and it stays off the chart.
+- **Observerad** markerar ett svar från den här noden på en begäran som gjorts någon annanstans, till exempel en som startats från din nods egna skärm. Den har antal hopp men ingen rundresetid, och dess punkter i diagrammet är ihåliga ringar.
+- **Spårad av** *nod* markerar en traceroute som den noden kört till din. Den visar den inkommande vägen med SNR för varje hopp, men ingen returväg, ingen rundresetid och ingen karta, och den syns inte i diagrammet.
 
-A result marked **No Response** means the target didn't answer within two minutes, or the mesh reported that the request couldn't be delivered. The target may be out of range, asleep, or configured not to reply. Wait for the 30-second cooldown to clear and try again; if it keeps failing, send a direct message first to confirm the node is reachable at all.
+Ett resultat markerat **Inget svar** betyder att målet inte svarade inom två minuter, eller att meshet rapporterade att begäran inte kunde levereras. Målet kan vara utom räckhåll, sova eller vara konfigurerat att inte svara. Vänta ut nedkylningen på 10 sekunder och försök igen; om det fortsätter att misslyckas, skicka först ett direktmeddelande för att bekräfta att noden alls är nåbar.
 
-A result marked **Rate limited** means your node refused the request because it sends one traceroute every 30 seconds. Wait for the cooldown and try again.
+Ett resultat markerat **Begränsad frekvens** betyder att din nod vägrade begäran eftersom den skickar en traceroute var 10:e sekund. Vänta ut nedkylningen och försök igen.
 
-## Position Loggbok
+## Positionslogg
 
-The chart button on the **Position** row opens the node's position history: its track on a map, and a list of every position report with latitude, longitude, satellites in view, altitude, speed, heading, and timestamp. From the app bar you can:
+Diagramknappen på raden **Position** öppnar nodens positionshistorik: dess spår på en karta, och en lista över varje positionsrapport med latitud, longitud, satelliter i sikte, höjd, hastighet, kurs och tidsstämpel. Från verktygsfältet kan du:
 
-- **Export GPX** to save the track as a GPX file. Reports without a GPS fix are left out.
-- Save the list as CSV.
-- **Clear** the recorded track, after a confirmation. This can't be undone.
-- Ask a remote node for a fresh position.
+- **Exportera GPX** för att spara spåret som en GPX-fil. Rapporter utan GPS-fix utelämnas.
+- Spara listan som CSV.
+- **Rensa** det inspelade spåret, efter en bekräftelse. Det kan inte ångras.
+- Be en fjärrnod om en färsk position.
 
-## Granninformation
+## Grannhämtning
 
-Shows which nodes a given node can directly hear, useful for understanding mesh topology. The **Neighbor Info** row appears once that node's neighbor list has reached the app, or while the module is on for your connected node. Its log charts the neighbor count and mean SNR of each report, and lists each report and each request that got no answer. See [Local Mesh Discovery](discovery#neighbor-info) for turning the module on.
+Visar vilka noder en given nod direkt kan höra, användbart för att förstå meshets topologi. Raden **Grannhämtning** visas när nodens grannlista har nått appen, eller medan modulen är på för din anslutna nod. Dess logg visar antalet grannar och medel-SNR för varje rapport, och listar varje rapport och varje begäran som inte fick något svar. Se [Lokal meshupptäckt](discovery#neighbor-info) för hur du slår på modulen.
 
-## Begär värdens värden
+## Värdmätvärden
 
-Nodes that run MT_SW on a Linux host, such as a Raspberry Pi, report the host's own health — free memory, free disk space, one-, five-, and fifteen-minute load averages, and how long the host has been up. The **Host Metrics** row is always listed; its chart button appears once a node has reported them.
+Noder som kör MT_SW på en Linux-värd, till exempel en Raspberry Pi, rapporterar värdens egen hälsa — ledigt minne, ledigt diskutrymme, belastningsmedelvärden över en, fem och femton minuter samt hur länge värden varit igång. Raden **Värdmätvärden** står alltid med; dess diagramknapp visas när en nod har rapporterat dem.
 
-## PAX nyckeltal
+## PAX-mätvärden
 
-A node running the PAX counter module reports how many Wi-Fi and Bluetooth devices it saw nearby, as a crowd-size estimate, and charts the two counts alongside their total. The **PAX Metrics** row is always listed; its chart button appears once a node has reported them. The counts are of devices, not people.
+En nod som kör PAX-räknarmodulen rapporterar hur många Wi-Fi- och Bluetooth-enheter den såg i närheten, som en uppskattning av folkmängd, och visar de två antalen i diagram tillsammans med deras summa. Raden **PAX-mätvärden** står alltid med; dess diagramknapp visas när en nod har rapporterat dem. Antalen gäller enheter, inte personer.
 
-## Related Topics
+## Relaterade ämnen
 
-- [Nodes](nodes) — node list, filtering, and sorting
-- [Telemetry & Sensors](telemetry-and-sensors) — supported sensors and configuration
-- [Signal Meter](signal-meter) — how signal quality is calculated from SNR and RSSI
-- [Local Mesh Discovery](discovery) — traceroute details and neighbor info
-- [Units & Locale](units-and-locale) — temperature, distance, and speed display formats
+- [Noder](nodes) — nodlista, filtrering och sortering
+- [Telemetri och sensorer](telemetry-and-sensors) — stödda sensorer och konfiguration
+- [Signalmätaren](signal-meter) — hur signalkvalitet beräknas från SNR och RSSI
+- [Lokal meshupptäckt](discovery) — traceroute-detaljer och grannhämtning
+- [Enheter och språk](units-and-locale) — format för temperatur, avstånd och hastighet

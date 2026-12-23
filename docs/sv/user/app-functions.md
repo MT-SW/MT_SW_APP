@@ -1,9 +1,9 @@
 ---
-title: App Functions
+title: App-funktioner
 parent: Användarguide
 nav_order: 19
 last_updated: 2026-10-21
-description: Expose mesh capabilities to the Android system and on-device AI assistants such as Gemini, so they can run mesh workflows without opening the app.
+description: Exponera meshfunktioner för Android-systemet och AI-assistenter på enheten, som Gemini, så att de kan köra mesharbetsflöden utan att öppna appen.
 aliases:
   - app-functions
   - system-ai
@@ -11,52 +11,52 @@ aliases:
   - assistant
 ---
 
-# App Functions
+# App-funktioner
 
-App Functions expose MT_SW capabilities to the Android system and to on-device AI assistants (such as Gemini) through the Android App Functions API. With them enabled, an assistant can discover and trigger mesh workflows for you — for example sending a message or checking your mesh status — without you opening the app. App Functions are available on **Google-flavor Android builds only**.
+App-funktioner exponerar MT_SW-funktioner för Android-systemet och för AI-assistenter på enheten (som Gemini) via Androids App Functions-API. När de är aktiverade kan en assistent hitta och utlösa mesharbetsflöden åt dig – till exempel skicka ett meddelande eller kontrollera din meshstatus – utan att du öppnar appen. App-funktioner finns endast i **Android-versionerna för Google**.
 
-> ℹ️ **Note:** This is separate from the in-app **Chirpy** assistant. App Functions let the _system_ AI assistant act on your mesh; Chirpy is a conversational assistant inside the MT_SW app itself.
+> ℹ️ **Obs:** Detta är skilt från den inbyggda assistenten **Chirpy** i appen. App-funktioner låter *system*-AI:n agera på din mesh; Chirpy är en konversationsassistent inne i MT_SW-appen själv.
 
-## Enabling App Functions
+## Aktivera app-funktioner
 
-Control App Functions from **Settings → System AI**. The screen has:
+Styr app-funktionerna från **Inställningar → System-AI**. Skärmen har:
 
-- A **master toggle** labeled **"Allow AI access"**, with the subtitle _"Let system AI assistants (e.g. Gemini) discover and use mesh functions"_. When off, no functions are exposed to the system.
-- An **individual toggle for each function**, so you can expose only the capabilities you want.
+- En **huvudomkopplare** märkt **"Tillåt AI-åtkomst"**, med underrubriken *"Låt system-AI-assistenter (t.ex. Gemini) hitta och använda meshfunktioner"*. När den är av exponeras inga funktioner för systemet.
+- En **enskild omkopplare för varje funktion**, så att du bara kan exponera de funktioner du vill.
 
-> ⚠️ **Important:** App Functions ship switched on. On a Google-flavor build the master toggle and every individual function, **Send message** included, start enabled — so an assistant can read your mesh data and send messages to your mesh until you turn **Allow AI access** off.
+> ⚠️ **Viktigt:** App-funktioner är påslagna från start. I en version för Google är huvudomkopplaren och varje enskild funktion, **Skicka meddelande** inräknad, aktiverade från början – så en assistent kan läsa din meshdata och skicka meddelanden till din mesh tills du stänger av **Tillåt AI-åtkomst**.
 
-The functions are grouped into a **Write functions** section (functions that change something or send data to your mesh) and a **Read functions** section (functions that only return information).
+Funktionerna är grupperade i avsnittet **Skrivfunktioner** (funktioner som ändrar något eller skickar data till din mesh) och avsnittet **Läsfunktioner** (funktioner som bara returnerar information).
 
-![App Functions screen with master and per-function toggles](../../assets/screenshots/app-functions_settings.png)
+![App-funktionsskärmen med huvud- och enskilda omkopplare](../../assets/screenshots/app-functions_settings.png)
 
-The screenshot has **Send message** and **Get recent messages** switched off to illustrate per-function control; a fresh install shows every switch on.
+Skärmbilden har **Skicka meddelande** och **Hämta senaste meddelanden** avstängda för att illustrera styrning per funktion; en ny installation visar alla omkopplare på.
 
-### Write Functions
+### Skrivfunktioner
 
-| Function         | What it does                                                                                                                                                                                                                                |
-| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Send message** | Sends a text message to a contact (direct message) or to a channel. It refuses text over 228 bytes, and sends at most five messages a minute, so keep assistant-composed messages short. |
+| Funktion | Vad den gör |
+|----------|-------------|
+| **Skicka meddelande** | Skickar ett textmeddelande till en kontakt (direktmeddelande) eller till en kanal. Den vägrar text över 228 byte, och skickar högst fem meddelanden per minut, så håll meddelanden som assistenten skriver korta. |
 
-### Read Functions
+### Läsfunktioner
 
-| Function                | What it returns                                                                    |
-| ----------------------- | ---------------------------------------------------------------------------------- |
-| **Get mesh status**     | Whether you're connected to a node, and how many nodes are online. |
-| **Get node list**       | The list of nodes on your mesh.                                    |
-| **Get channel info**    | Information about your channels.                                   |
-| **Get device status**   | Status of your connected node.                                     |
-| **Get node details**    | Detailed information about a specific node.                        |
-| **Get mesh metrics**    | Telemetry and metrics from your mesh.                              |
-| **Get recent messages** | Recent messages from your conversations.                           |
-| **Get unread summary**  | A summary of unread messages.                                      |
+| Funktion | Vad den returnerar |
+|----------|--------------------|
+| **Hämta meshstatus** | Om du är ansluten till en nod, och hur många noder som är online. |
+| **Hämta nodlista** | Listan över noder i din mesh. |
+| **Hämta kanalinformation** | Information om dina kanaler. |
+| **Hämta enhetsstatus** | Status för din anslutna nod. |
+| **Hämta nodinformation** | Detaljerad information om en specifik nod. |
+| **Hämta meshmätvärden** | Telemetri och mätvärden från din mesh. |
+| **Hämta senaste meddelanden** | Senaste meddelandena från dina konversationer. |
+| **Hämta sammanfattning av olästa** | En sammanfattning av olästa meddelanden. |
 
-## Privacy
+## Integritet
 
-> 🔒 **Privacy:** The **Send message** function lets an assistant send messages to your mesh on your behalf, and the read functions expose node, message, and metric data to it. Because all of them start enabled, the choice you make here is what to turn off rather than what to turn on. Each function has its own toggle, and **Allow AI access** turns all of them off at once.
+> 🔒 **Integritet:** Funktionen **Skicka meddelande** låter en assistent skicka meddelanden till din mesh på ditt uppdrag, och läsfunktionerna exponerar nod-, meddelande- och mätdata för den. Eftersom alla startar påslagna är valet du gör här vad du ska stänga av snarare än vad du ska slå på. Varje funktion har sin egen omkopplare, och **Tillåt AI-åtkomst** stänger av alla samtidigt.
 
-## Related Topics
+## Relaterade ämnen
 
-- [Messages & Channels](messages-and-channels) — sending messages directly in the app
-- [Nodes](nodes) — the node list the read functions draw from
-- [Node Metrics](node-metrics) — the telemetry behind Get mesh metrics
+- [Meddelanden och kanaler](messages-and-channels) – skicka meddelanden direkt i appen
+- [Noder](nodes) – nodlistan som läsfunktionerna hämtar från
+- [Nodmätvärden](node-metrics) – telemetrin bakom Hämta meshmätvärden

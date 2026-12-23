@@ -1,117 +1,114 @@
 ---
-title: Kom igång
-parent: User Guide
+title: Komma igång
+parent: Användarguide
 nav_order: 1
 last_updated: 2026-12-18
-description: First-launch setup — permissions, onboarding flow, and next steps after connecting your node.
+description: Första start — behörigheter, introduktionsflödet och nästa steg efter att du anslutit din nod.
 aliases:
   - first-launch
   - setup
   - intro
 ---
 
-# Kom igång
+# Komma igång
 
-This page covers the first-launch flow of the MT_SW Android app, what each permission is for, and how to revisit them later.
+Den här sidan beskriver första startflödet i MT_SW Android-appen, vad varje behörighet används till och hur du kommer tillbaka till dem senare.
 
-## First Launch
+## Första start
 
-When you open the app for the first time, the app guides you through an introductory flow that configures essential permissions and settings. Complete each step in order or skip it — nothing here is a one-time offer. Every permission can be reviewed and granted later from the **Permissions** section of **Settings** inside the app.
+När du öppnar appen för första gången leder den dig genom ett introduktionsflöde som konfigurerar nödvändiga behörigheter och inställningar. Slutför varje steg i ordning eller hoppa över det — ingenting här är ett engångserbjudande. Varje behörighet kan granskas och beviljas senare under avsnittet **Behörigheter** i **Inställningar** inne i appen.
 
-### Welcome Screen
+### Välkomstskärmen
 
-The welcome screen introduces MT_SW with three feature rows:
+Välkomstskärmen presenterar MT_SW med tre funktionsrader:
 
-|                               |                                                                                                                  |
-| ----------------------------- | ---------------------------------------------------------------------------------------------------------------- |
-| **Stay Connected Anywhere**   | Kommunicera med din släkt och dina vänner utan online- och mobiltjänster.                        |
-| **Create Your Own Networks**  | Konfigurera enkelt privata nätverk för säker och tillförlitlig kommunikation i avlägsna områden. |
-| **Track and Share Locations** | Dela din plats i realtid och håll din grupp samordnad med integrerade GPS-funktioner.            |
+| | |
+|---|---|
+| **Var uppkopplad överallt** | Kommunicera utanför nätet med dina vänner och ditt community utan mobiltäckning. |
+| **Skapa egna nätverk** | Sätt enkelt upp privata mesh-nätverk för säker och pålitlig kommunikation i avlägsna områden. |
+| **Spåra och dela platser** | Dela din plats i realtid och håll din grupp samordnad med integrerade GPS-funktioner. |
 
-Tap **Get started** to proceed through the setup flow.
+Tryck på **Kom igång** för att gå vidare genom installationen.
 
-![Welcome screen](../../assets/screenshots/onboarding_welcome.png)
+![Välkomstskärmen](../../assets/screenshots/onboarding_welcome.png)
 
-## Permissions
+## Behörigheter
 
-The app requests several permissions during setup. Each one serves a specific purpose, and some are required for core functionality.
+Appen begär flera behörigheter under installationen. Varje har ett specifikt syfte, och vissa krävs för kärnfunktionaliteten.
 
-### Bluetooth Permission
+### Bluetooth-behörighet
 
-Bluetooth is the primary connection method between your phone and a MT_SW node. The **Bluetooth** screen shows what the permission buys you:
+Bluetooth är den främsta anslutningsmetoden mellan din telefon och en mesh-nod. Skärmen **Bluetooth** visar vad behörigheten ger dig:
+- **Upptäckt** — hitta och identifiera MT_SW-enheter nära dig.
+- **Konfiguration** — hantera enhetens inställningar och kanaler trådlöst.
 
-- **Discovery** — find and identify MT_SW devices near you.
-- **Configuration** — wirelessly manage your device settings and channels.
+På Android 12 och nyare frågar Android en gång, efter **Enheter i närheten**, och det beviljandet täcker både sökning och anslutning. Utan det får du använda USB eller TCP-anslutningar i stället. På maskinvara utan Bluetooth LE hoppar installationen över den här skärmen.
 
-On Android 12 and newer, Android asks once, for **Nearby devices**, and that one grant covers both scanning and connecting. Without it, you'll need to use USB or TCP connections instead. On hardware with no Bluetooth LE, setup skips this screen.
+### Platsbehörighet
 
-### Location Permission
+> ℹ️ **Obs:** Plats krävs inte för Bluetooth på Android 12 och nyare. **Android 11 och äldre** visar ett platssteg, på Bluetooth-skärmen, i stället för två — de versionerna behandlar en Bluetooth-sökning som en platsfunktion, så appen frågar efter Plats i stället för "Enheter i närheten". Att fråga två gånger skulle föra dig närmare det läge där Android slutar visa dialogen helt (ett andra nekande på Android 11; kryssrutan "Fråga inte igen" på Android 10 och äldre). På **Android 12 och nyare** är de två åtskilda: "Enheter i närheten" är deklarerad som `neverForLocation`, och om du nekar Plats påverkas inte din möjlighet att hitta eller ansluta till en nod.
 
-> ℹ️ **Note:** Location is not required for Bluetooth on Android 12 and newer. **Android 11 and older** show one location step, on the Bluetooth screen, rather than two — those releases treat a Bluetooth scan as a location capability, so the app asks for Location instead of "Nearby devices". Asking twice would push you toward the point where Android stops offering the dialog at all (a second denial on Android 11; the "Don't ask again" checkbox on Android 10 and older). On **Android 12 and newer** the two are separate: "Nearby devices" is declared `neverForLocation`, and declining Location does not stop you finding or connecting to a node.
+MT_SW använder också din plats för:
+- Att visa din position på mesh-kartan
+- Att räkna ut avstånd till andra noder
+- Att dela dina GPS-koordinater med andra mesh-medlemmar (om det är aktiverat)
 
-MT_SW also uses your location for:
+På Android 12 och nyare väljer du **Exakt** för att dela din position med meshet: en ungefärlig behörighet visar dig fortfarande på kartan, men positionsdelning kräver exakt plats.
 
-- Showing your position on the mesh map
-- Calculating distances to other nodes
-- Sharing your GPS coordinates with other mesh members (if enabled)
+Bevilja **"Medan appen används"**. Appen begär inte bakgrundsplats — `ACCESS_BACKGROUND_LOCATION` finns inte i dess manifest — så Android erbjuder inget "Alltid"-alternativ, och positionsuppdateringar sker medan appen är i förgrunden eller kör sin förgrundstjänst.
 
-On Android 12 and newer, choose **Precise** to share your position with the mesh: an approximate grant still shows you on the map, but position sharing needs precise location.
+Om du nekar fungerar resten av appen: på Android 12 och nyare påverkas inte Bluetooth, och bara kartpositionen och positionsdelningen är avstängda. På Android 11 och äldre slutar också Bluetooth-sökningen, eftersom det är den behörighet Android kopplar den till — och systemets **Platstjänster** måste också vara påslagna för att en sökning ska ge något resultat.
 
-Grant **"While using the app"**. The app does not request background location — `ACCESS_BACKGROUND_LOCATION` is not in its manifest — so Android will not offer an "Always" option, and position updates happen while the app is in the foreground or running its foreground service.
+### Aviseringsbehörighet
 
-Declining leaves the rest of the app working: on Android 12 and newer, Bluetooth is unaffected and only the map position and position sharing are disabled. On Android 11 and older, Bluetooth scanning also stops, because that is the permission Android gates it behind — and system **Location Services** must also be switched on for a scan to return anything.
+Aviseringar meddelar dig om:
+- Inkommande meddelanden från kanaler och direktmeddelanden
+- Nya noder som ansluter till meshet
+- Låg batterinivå på en fjärrnod
 
-### Notifications Permission
+Aviseringsinställningarna kan finjusteras senare i Androids systeminställningar — appen skapar en separat aviseringskanal per kategori (plus några interna, som bakgrundstjänsten), så du kan aktivera eller tysta dem var för sig.
 
-Notifications alert you to:
+### Behörighet för kritiska larm
 
-- Incoming messages from channels and direct messages
-- New nodes joining the mesh
-- Low battery on a remote node
+Kritiska larm är aviseringar med hög prioritet som bryter igenom Stör ej — för nödlarm i meshet och brådskande meddelanden.
 
-Notification preferences can be fine-tuned later in Android system settings — the app creates a separate notification channel per category (plus a few internal ones, like the background service), so you can enable or silence them individually.
+Det här steget är ingen körtidsbehörighet. Det finns ingen dialog med bevilja/neka: knappen öppnar Androids systeminställningar för appens kanal **Larmaviseringar**, där du själv slår på genombrottsbeteendet. Tryck på **Konfigurera kritiska larm** för att öppna sidan, eller **Hoppa över** för att gå vidare — du kan nå samma sida senare från Androids aviseringsinställningar för MT_SW. Det här steget visas bara om du beviljade aviseringar på föregående skärm — hoppar du över dem eller nekar dem slutar installationen där.
 
-### Critical Alerts Permission
+### Granska behörigheter senare
 
-Critical alerts are high-priority notifications that break through Do Not Disturb — for emergency mesh alerts and urgent messages.
+Avsnittet **Behörigheter** i **Inställningar** sammanfattar var varje körtidsbehörighet står. På Android 12 och nyare listar det fem: **Behörighet för enheter i närheten** (Bluetooth), **Platsbehörighet**, **Appaviseringar**, **Kamerabehörighet** (för att skanna QR-koder för kanaler, kontakter och anslutning) och **Behörighet för lokalt nätverk** (för att hitta och nå noder på ditt Wi-Fi-nätverk). På maskinvara utan Bluetooth LE utelämnas raden **Behörighet för enheter i närheten**. På Android 11 och äldre täcker en enda rad **Platsbehörighet** både Bluetooth och plats, så det blir fyra. De två sista begärs aldrig under installationen, bara när en funktion först behöver dem.
 
-This step is not a runtime permission prompt. There is no grant/deny dialog: the button opens the Android system settings page for the app's **Alert notifications** channel, where you turn the breakthrough behavior on yourself. Tap **Configure Critical Alerts** to open that page, or **Skip** to move on — you can reach the same page later from Android's notification settings for MT_SW. This step appears only if you granted notifications on the previous screen — skip or decline them and setup ends there.
+Avsnittet står på *Allt tillåtet* när varje behörighet är beviljad, *Inget kräver din uppmärksamhet* när vissa aldrig har efterfrågats, och anger ett antal när en är nekad — då expanderar det sig självt. Tryck på raden för att expandera eller fälla ihop den när som helst:
 
-### Reviewing permissions later
+| Tillstånd | Vad som händer när du trycker på raden |
+|---|---|
+| **Tillåten** | Öppnar systemsidan, så att du kan granska eller återkalla den |
+| **Inte frågad än** | Begär den |
+| **Nekad — tryck för att tillåta** | Förklarar vad behörigheten är till för och frågar igen om du går med |
+| **Blockerad — tryck för att öppna systeminställningar** | Android visar inte längre sin dialog, så detta öppnar sidan där du kan slå på den igen |
+| **Krävs inte på denna version av Android** | Inget — behörigheten finns inte på din enhet |
+| **Bara ungefärlig** | Visas på platsraden när positionsdelning är på och Android bara ger ungefärlig plats. Delning kräver exakt plats |
 
-The **Permissions** section of **Settings** summarizes where every runtime permission stands. On Android 12 and newer it lists five: **Nearby devices permission** (Bluetooth), **Location permission**, **App Notifications**, **Camera permission** (scanning channel, contact and connect-code QR codes) and **Local network permission** (finding and reaching nodes on your Wi-Fi network). On hardware with no Bluetooth LE the **Nearby devices permission** row is left out. On Android 11 and older a single **Location permission** row covers both Bluetooth and location, so there are four. The last two are never asked for during setup, only when a feature first needs them.
+Detta spelar störst roll för aviseringar. Om du nekar dem under installationen är den här raden vägen tillbaka: Android slutar visa dialogen när du har nekat bestämt (ett andra nekande), och då byter den här raden till **Blockerad** och skickar dig till systeminställningarna i stället. Aviseringsfrågan finns bara på Android 13 och nyare — på äldre versioner är aviseringar på som standard och hanteras i Androids egna inställningar.
 
-The section reads _All allowed_ when every permission is granted, _Nothing needs your attention_ when some have never been asked for, and names a count when one is denied — in which case it expands itself. Tap the row to expand or collapse it at any time:
+## Efter installationen
 
-| State                                        | What tapping the row does                                                                                                                           |
-| -------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Allowed**                                  | Opens the system page, so you can review or revoke it                                                                                               |
-| **Not asked yet**                            | Requests it                                                                                                                                         |
-| **Denied — select to allow**                 | Explains what the permission is for, then asks again if you agree                                                                                   |
-| **Blocked — select to open system settings** | Android will no longer show its dialog, so this opens the page where you can turn it back on                                                        |
-| **Not required on this version of Android**  | Nothing — the permission does not exist on your device                                                                                              |
-| **Approximate only**                         | Shown on the location row while position sharing is on and Android grants only approximate location. Sharing needs precise location |
+När du har beviljat behörigheter öppnar appen huvudgränssnittet. Din första åtgärd bör vara att ansluta till en mesh-nod — se [Anslutningar](connections) för detaljerade instruktioner. En nod som ännu inte har en LoRa-region öppnar en guidad installation första gången du ansluter den — se [Efter din första anslutning](connections#after-your-first-connection).
 
-This matters most for notifications. If you decline them during setup, this row is the way back: Android stops showing the dialog once you have declined firmly (a second denial), at which point this row switches to **Blocked** and sends you to the system settings page instead. The notification prompt exists only on Android 13 and newer — on older versions notifications are on by default and managed from Android's own settings.
+> 💡 **Tips:** Om du hoppade över några behörigheter under installationen, öppna avsnittet **Behörigheter** i **Inställningar** i appen. Varje körtidsbehörighet listas där med sitt aktuella tillstånd och en väg tillbaka — inklusive aviseringar, som systemet inte frågar om en andra gång av sig självt.
 
-## After Setup
+Funktionerna frågar också i sitt sammanhang. På fliken **Anslut** visar ett kort ovanför enhetslistan vad Bluetooth-behörigheten är till för och erbjuder **Ge behörighet**; när Android slutar fråga blir knappen **Öppna inställningar**.
 
-After you grant permissions, the app opens the main interface. Your first action should be connecting to a MT_SW node — see [Connections](connections) for detailed instructions. A node that has no LoRa region yet opens a guided setup the first time you connect it — see [After your first connection](connections#after-your-first-connection).
+## På Google TV
 
-> 💡 **Tip:** If you skipped any permissions during setup, open the **Permissions** section of **Settings** in the app. Every runtime permission is listed there with its current state and a way back to it — including notifications, which the system will not prompt for a second time on its own.
+Appen installeras på Google TV och fungerar med bara fjärrkontrollen. Installationen slutar efter Bluetooth-steget. Fokus visas som en ring, och nod- och kontaktlistorna öppnas på sin första rad. **Tillbaka** från ett skärminnehåll flyttar till den aktiva fliken, och ett andra **Tillbaka** går hem. På kartan startar **Välj** panorering med styrkorset, **Välj** igen zoomar in, att hålla den inne zoomar ut, och **Tillbaka** lämnar. Under **Kanaler** har varje kanal **Flytta upp**, **Flytta ner** och **Ta bort** bredvid sig.
 
-Features also ask in context. On the **Connect** tab, a card above the device list explains what the Bluetooth permission is for and offers **Grant permission**; once Android stops prompting, that button becomes **Open settings**.
+Ny i mesh-nätverk? [Komma igång-guiden](https://meshtastic.org/docs/getting-started) på meshtastic.org täcker val av maskinvara, första konfiguration av noden och ditt första mesh.
 
-## On Google TV
+## Relaterade ämnen
 
-The app installs on Google TV and works with only the remote. Setup ends after the Bluetooth step. Focus shows as a ring, and the node and contact lists open on their first row; **Back** from a screen's content moves to the active tab, and a second **Back** goes home. On the map, **Select** starts panning with the D-pad, **Select** again zooms in, holding it zooms out, and **Back** leaves. In **Channels**, each channel has **Move up**, **Move down** and **Delete** beside it.
-
-New to MT_SW? The [getting started guide](https://meshtastic.org/docs/getting-started) on meshtastic.org covers hardware selection, initial node configuration, and your first mesh setup.
-
-## Related Topics
-
-- [Connections](connections) — pair your first node
-- [Messages & Channels](messages-and-channels) — send your first message
-- [Nodes](nodes) — see who else is on your mesh
-- [Map & Waypoints](map-and-waypoints) — view node positions
-- [Settings — Radio & User](settings-radio-user) — configure your node and user profile
+- [Anslutningar](connections) — koppla din första nod
+- [Meddelanden och kanaler](messages-and-channels) — skicka ditt första meddelande
+- [Noder](nodes) — se vem mer som finns i ditt mesh
+- [Karta och vägpunkter](map-and-waypoints) — visa nodpositioner
+- [Inställningar — Radio och användare](settings-radio-user) — konfigurera din nod och användarprofil

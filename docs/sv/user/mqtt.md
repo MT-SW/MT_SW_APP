@@ -1,9 +1,9 @@
 ---
 title: MQTT
-parent: User Guide
+parent: Användarguide
 nav_order: 11
 last_updated: 2026-12-22
-description: Bridge your mesh to the internet — MQTT broker setup, encryption layers, and map reporting.
+description: Bygg en brygga från din mesh till internet – MQTT-mäklarinstallation, krypteringslager och kartrapportering.
 aliases:
   - mqtt
   - internet-bridge
@@ -12,181 +12,154 @@ aliases:
 
 # MQTT
 
-MQTT bridges your mesh network to the internet, enabling long-range communication beyond radio range.
+MQTT bygger en brygga från ditt meshnätverk till internet, vilket möjliggör kommunikation bortom radioräckvidden.
 
-## Overview
+## Översikt
 
-The MQTT module connects your node to an MQTT broker, allowing:
+MQTT-modulen kopplar din nod till en MQTT-mäklare, vilket gör det möjligt att:
+- Nå meddelanden till noder på olika fysiska meshnät via internet
+- Integrera med hemautomation och övervakningssystem
+- Publicera nodpositioner på den publika meshkartan
+- Bygga egna dataflöden för loggning och larm
 
-- Messages to reach nodes on different physical meshes via the internet
-- Integration with home automation and monitoring systems
-- Publishing node positions to the public MT_SW map
-- Custom data pipelines for logging and alerting
-
-## How It Works
+## Så fungerar det
 
 ```text
-[Your Node] → Radio → [Gateway Node with Wi-Fi] → MQTT Broker → [Remote Gateway] → Radio → [Remote Node]
+[Din nod] → Radio → [Gateway-nod med Wi-Fi] → MQTT-mäklare → [Fjärr-gateway] → Radio → [Fjärrnod]
 ```
 
-A gateway node with internet access (Wi-Fi or Ethernet) publishes mesh messages to an MQTT topic. Remote gateways subscribed to the same topic inject those messages into their local mesh.
+En gateway-nod med internetanslutning (Wi-Fi eller Ethernet) publicerar meshmeddelanden till ett MQTT-ämne. Fjärrgatewayer som prenumererar på samma ämne för in de meddelandena i sitt lokala mesh.
 
 ## Konfiguration
 
-### Enabling MQTT
+### Aktivera MQTT
 
-1. Navigate to **Settings → Module configuration → MQTT**.
-2. Turn on **MQTT Enabled**.
-3. Configure the broker connection:
+1. Gå till **Inställningar → Modulkonfiguration → MQTT**.
+2. Slå på **MQTT aktiverat**.
+3. Konfigurera anslutningen till mäklaren:
 
-| Setting                 | Beskrivning                                                                                                                                                 | Förvald                                                                                                |
-| ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
-| **Address**             | MQTT broker hostname. Empty means the public broker                                                                                         | mqtt.meshtastic.org                                                    |
-| **Username**            | Broker authentication                                                                                                                                       | meshdev                                                                                                |
-| **Password**            | Broker authentication                                                                                                                                       | large4cats                                                                                             |
-| **Encryption Enabled**  | Publish packets still encrypted with the channel key                                                                                                        | Aktiverad                                                                                              |
-| **JSON Output Enabled** | Shown only for a node on firmware older than 2.8, or while the setting is still on. See [Message Formats](#message-formats) | Disabled                                                                                               |
-| **TLS Enabled**         | Secure connection to broker                                                                                                                                 | Disabled                                                                                               |
-| **Root Topic**          | Base topic for messages. Letters in any script are accepted. An empty field uses the firmware default                       | `msh`, which the node rewrites to `msh/<REGION>` when you set a region while it uses the public broker |
-| **MQTT Client Proxy**   | Relay MQTT through the connected app                                                                                                                        | Disabled                                                                                               |
-| **Map Reporting**       | Report position to public map                                                                                                                               | Disabled                                                                                               |
+| Inställning | Beskrivning | Standard |
+|-------------|-------------|----------|
+| **Adress** | MQTT-mäklarens värdnamn. Tomt betyder den publika mäklaren | mqtt.meshtastic.org |
+| **Användarnamn** | Autentisering mot mäklaren | meshdev |
+| **Lösenord** | Autentisering mot mäklaren | large4cats |
+| **Kryptering aktiverad** | Publicerade paket är fortfarande krypterade med kanalnyckeln | Aktiverad |
+| **JSON-utdata aktiverad** | Visas endast för en nod med firmware äldre än 2.8, eller medan inställningen fortfarande är på. Se [Meddelandeformat](#message-formats) | Inaktiverad |
+| **TLS aktiverat** | Säker anslutning till mäklaren | Inaktiverad |
+| **Rotämne** | Basämne för meddelanden. Bokstäver i alla skriftsystem godtas. Ett tomt fält använder firmwarens standard | `msh`, som noden skriver om till `msh/<REGION>` när du anger en region medan den använder den publika mäklaren |
+| **MQTT-klientproxy** | Vidarebefordra MQTT via den anslutna appen | Inaktiverad |
+| **Kartrapportering** | Rapportera position till den publika kartan | Inaktiverad |
 
-A root the node would reject turns the field red and blocks **Save**: spaces or control characters, `+` or `#`, a trailing slash, two slashes in a row, or a last segment of `2`. The field takes at most 31 bytes (æ, ø and å count as two) and ignores typing past that.
+En rot som noden skulle avvisa gör fältet rött och blockerar **Spara**: mellanslag eller kontrolltecken, `+` eller `#`, ett avslutande snedstreck, två snedstreck i rad, eller ett sista segment `2`. Fältet tar högst 31 byte (æ, ø och å räknas som två) och ignorerar skrivning utöver det.
 
-### Connection Status and Test Connection
+### Anslutningsstatus och testa anslutningen
 
-The top of the MQTT settings screen shows the status of the relay this app runs:
-**Connected**, **Connecting…**, **Reconnecting…**, **Disconnected**, or **Inactive**. It reads
-**Inactive** whenever the app is not relaying, which includes the normal case of a node
-reaching the broker over its own Wi-Fi or Ethernet. The node's own connection to the broker is
-not reported here.
+Överst på MQTT-inställningsskärmen visas statusen för reläet som den här appen kör:
+**Ansluten**, **Ansluter…**, **Ansluter om…**, **Frånkopplad** eller **Inaktiv**. Den visar **Inaktiv** när appen inte vidarebefordrar, vilket inkluderar det normala fallet att en nod når mäklaren via sin egen Wi-Fi- eller Ethernet-anslutning. Nodens egen anslutning till mäklaren rapporteras inte här.
 
-When the broker accepts the connection but refuses a subscription, the status names the refused
-topics and the broker's reason: _Connected, but the broker refused every topic_ when nothing was
-granted, or _Connected, but the broker refused_ followed by the topics when only some were. A
-broker's access-control list is the usual cause.
+När mäklaren accepterar anslutningen men vägrar en prenumeration anger statusen de nekade ämnena och mäklarens skäl: *Ansluten, men mäklaren nekade alla ämnen* när inget beviljades, eller *Ansluten, men mäklaren nekade* följt av ämnena när bara vissa gjorde det. Mäklarens åtkomstlista är den vanliga orsaken.
 
-**Test connection** probes the broker before you commit the settings to the node, and
-distinguishes the failure modes: the hostname not resolving, the TCP connection being refused,
-TLS failing, the attempt timing out, or the broker rejecting your credentials with a reason.
+**Testa anslutningen** kontrollerar mäklaren innan du sparar inställningarna i noden, och skiljer mellan felfallen: värdnamnet löses inte upp, TCP-anslutningen nekas, TLS misslyckas, försöket får timeout, eller mäklaren avvisar dina uppgifter med ett skäl.
 
-On desktop, a broker whose certificate comes from a private certificate authority works once that
-authority is trusted by the operating system. Restart the app after adding the authority.
+På skrivbordet fungerar en mäklare vars certifikat kommer från en privat certifikatutfärdare när operativsystemet litar på den utfärdaren. Starta om appen efter att du lagt till utfärdaren.
 
-In the web app, the browser reaches a broker only over WebSocket. With a bare broker address,
-the default `mqtt.meshtastic.org` included, **Test connection** and **Find topics near you** stop
-with "A browser reaches MQTT only over WebSocket. Set the broker address to its wss:// URL.", and
-so does the status once **MQTT Client Proxy** has the app relay; without it the status stays
-**Inactive**. This covers only what the app itself connects to; a node reaching the broker over
-its own Wi-Fi is unaffected.
+I webbappen når webbläsaren en mäklare endast via WebSocket. Med en bar mäklaradress, även `mqtt.meshtastic.org`, stannar **Testa anslutningen** och **Hitta ämnen nära dig** med texten "En webbläsare når MQTT endast via WebSocket. Ange mäklaradressen som dess wss://-URL.", och det gör även statusen när **MQTT-klientproxy** har appen som relä; utan det står statusen kvar på **Inaktiv**. Detta gäller endast vad appen själv ansluter till; en nod som når mäklaren via sin egen Wi-Fi påverkas inte.
 
-### Find Topics Near You
+### Hitta ämnen nära dig
 
-The region topic (`msh/US`) carries every gateway in the region. **Find topics near you**, under
-the root topic field, listens to the broker for one minute and lists the narrower roots in use
-around you, with the number of nodes heard on each.
+Regionsämnet (`msh/US`) bär varje gateway i regionen. **Hitta ämnen nära dig**, under fältet för rotämnet, lyssnar på mäklaren i en minut och listar de smalare rötterna som används runt dig, med antalet noder som hörts på varje.
 
-- **Near you** lists the region, then the country when the broker shows it in use (`msh/EU_868/DE`),
-  then your state or province and city, named from the node's position or, failing that, the
-  location of the phone or computer you use. Place names come from that device's geocoder where it has
-  one (Android), which may look them up online; the location itself never reaches the broker. Community roots whose names don't say where they are (`msh/US/DMV`)
-  follow when they serve your area, from a directory the app refreshes from the Meshtastic API.
-- **Active topics** lists every other root heard. Roots under your state or city come first, then
-  roots in neighboring states, then the rest.
-- **Custom topic** takes any root the node accepts: up to 31 bytes (letters like æ, ø and å take
-  two), no trailing slash, no `+` or `#`. Suggestions keep your place's own letters, so
-  a root like `msh/EU_868/NO/Østlandet` is offered and saved as written.
+- **Nära dig** listar regionen, sedan landet när mäklaren visar att det används (`msh/EU_868/DE`), sedan din delstat eller provins och stad, namngivna utifrån nodens position eller, om den saknas, platsen för telefonen eller datorn du använder. Platsnamn kommer från den enhetens geokodare där den finns (Android), som kan slå upp dem online; platsen själv når aldrig mäklaren. Gemenskapsrötter vars namn inte säger var de ligger (`msh/US/DMV`) följer med när de betjänar ditt område, från en katalog som appen uppdaterar från Meshtastic API:t.
+- **Aktiva ämnen** listar alla andra rötter som hörts. Rötter under din delstat eller stad kommer först, sedan rötter i grannstater, sedan resten.
+- **Eget ämne** tar vilken rot som helst som noden accepterar: upp till 31 byte (bokstäver som æ, ø och å tar två), inget avslutande snedstreck, inget `+` eller `#`. Förslagen behåller din plats egna bokstäver, så en rot som `msh/EU_868/NO/Østlandet` erbjuds och sparas som den skrivs.
 
-The finder only subscribes and publishes nothing. Picking a topic fills in the root topic field,
-and nothing reaches the node until you save. It needs the LoRa region to be set. Without a
-location, or on desktop, it still lists the region and every root it hears.
+Sökaren prenumererar bara och publicerar ingenting. Att välja ett ämne fyller i fältet för rotämnet, och inget når noden förrän du sparar. Den kräver att LoRa-regionen är inställd. Utan plats, eller på skrivbordet, listar den ändå regionen och alla rötter den hör.
 
-### MQTT Proxy in This App
+### MQTT-proxy i den här appen
 
-If your node has no internet access of its own, it can use the app as its MQTT gateway. Turn on **MQTT Enabled** and **MQTT Client Proxy** in the module config. The app then relays MQTT traffic between the node and the broker over your phone's or computer's internet connection.
+Om din nod inte har någon egen internetanslutning kan den använda appen som sin MQTT-gateway. Slå på **MQTT aktiverat** och **MQTT-klientproxy** i modulkonfigurationen. Appen vidarebefordrar då MQTT-trafik mellan noden och mäklaren över din telefons eller datorns internetanslutning.
 
-The **MQTT proxy in this app** toggle at the top of the MQTT settings screen shows whether this relay is running and lets you cut it off (or restart it) immediately, without editing and re-saving the node's MQTT configuration. A root topic containing `+` or `#` stops the relay with **MQTT stopped: the root topic contains + or #. Remove it in MQTT settings.** Remove the character, save the MQTT settings, and turn the relay back on once the node reconnects.
+Omkopplaren **MQTT-proxy i den här appen** överst på MQTT-inställningsskärmen visar om reläet körs och låter dig stänga av det (eller starta om det) direkt, utan att redigera och spara om nodens MQTT-konfiguration. Ett rotämne som innehåller `+` eller `#` stoppar reläet med **MQTT stoppat: rotämnet innehåller + eller #. Ta bort det i MQTT-inställningarna.** Ta bort tecknet, spara MQTT-inställningarna och slå på reläet igen när noden har anslutit igen.
 
-### Default MT_SW Broker
+### Standardmäklare för allmänt bruk
 
-The community maintains a public broker at `mqtt.meshtastic.org`. This is intended for general use and testing.
+Gemenskapen underhåller en publik mäklare på `mqtt.meshtastic.org`. Den är avsedd för allmänt bruk och testning.
 
-When this app relays MQTT for the node, connections to that broker always use TLS on port 8883 even if **TLS Enabled** is off. That upgrade is the app's own, and the switch says so. A node that reaches the broker over its own Wi-Fi or Ethernet forces nothing: it uses **TLS Enabled** as stored, so turn it on yourself or the node connects in the clear on port 1883. For any other broker the toggle decides in both cases. A port written in the address, as in `broker.example.com:8884`, is kept; without one, TLS uses port 8883 and plain connections use 1883.
+När den här appen vidarebefordrar MQTT för noden använder anslutningar till den mäklaren alltid TLS på port 8883, även om **TLS aktiverat** är av. Den uppgraderingen är appens egen, och omkopplaren säger det. En nod som når mäklaren via sin egen Wi-Fi eller Ethernet tvingar ingenting: den använder **TLS aktiverat** som den är lagrad, så slå på den själv, annars ansluter noden okrypterat på port 1883. För alla andra mäklare avgör omkopplaren i båda fallen. En port som skrivs i adressen, som i `broker.example.com:8884`, behålls; utan en använder TLS port 8883 och vanliga anslutningar 1883.
 
-> 🔒 **Privacy:** Messages on the public broker are readable by anyone subscribed. Always use channel encryption for private communications.
+> 🔒 **Integritet:** Meddelanden på den publika mäklaren kan läsas av alla som prenumererar. Använd alltid kanalkryptering för privat kommunikation.
 
-### Private Broker
+### Privat mäklare
 
-For better privacy and control, you can run your own MQTT broker:
-
-- Mosquitto (lightweight, open-source)
+För bättre integritet och kontroll kan du köra din egen MQTT-mäklare:
+- Mosquitto (lättvikt, öppen källkod)
 - HiveMQ
 - EMQX
 
-Configure your node to point to your private broker with appropriate credentials.
+Konfigurera din nod så att den pekar på din privata mäklare med lämpliga uppgifter.
 
-## Map Reporting
+## Kartrapportering
 
-When **Map Reporting** is on, your node periodically publishes a map report to the broker. The report goes out unencrypted, whatever keys your channels use, and carries your node id, long and short name, approximate location, hardware model, role, firmware version, LoRa region, modem preset, and primary channel name.
+När **Kartrapportering** är på publicerar din nod regelbundet en kartrapport till mäklaren. Rapporten skickas okrypterad, oavsett vilka nycklar dina kanaler använder, och innehåller ditt nod-ID, långt och kort namn, ungefärlig plats, maskinvarumodell, roll, firmwareversion, LoRa-region, modempreset och namnet på den primära kanalen.
 
-Turning it on opens a consent card. Turn on **I agree.** and choose a **Map Publish Interval** of one hour or more — the screen will not save until you do. A slider, with no label of its own, sets the position precision from 12 to 15, and the app shows the resulting accuracy as a ± distance, so you can publish an approximate location rather than an exact one.
+När du slår på den öppnas ett samtyckeskort. Slå på **Jag godkänner.** och välj ett **Intervall för kartpublicering** på en timme eller mer – skärmen sparar inte förrän du gör det. Ett reglage, utan egen etikett, sätter positionsprecisionen från 12 till 15, och appen visar den resulterande noggrannheten som ett ± avstånd, så att du kan publicera en ungefärlig plats i stället för en exakt.
 
-Reports appear at [meshmap.net](https://meshmap.net) and similar community map services.
+Rapporterna visas på [meshmap.net](https://meshmap.net) och liknande gemenskapskarttjänster.
 
-> 🔒 **Privacy:** A map report is readable by anyone subscribed to the broker. Leave **Map Reporting** off if you do not want your approximate location published.
+> 🔒 **Integritet:** En kartrapport kan läsas av alla som prenumererar på mäklaren. Låt **Kartrapportering** vara av om du inte vill att din ungefärliga plats publiceras.
 
-## Uplink vs Downlink
+## Uplink kontra downlink
 
-| Direction    | Beskrivning                      |
-| ------------ | -------------------------------- |
-| **Uplink**   | Messages from mesh → MQTT broker |
-| **Downlink** | Messages from MQTT broker → mesh |
+| Riktning | Beskrivning |
+|----------|-------------|
+| **Uplink** | Meddelanden från mesh → MQTT-mäklare |
+| **Downlink** | Meddelanden från MQTT-mäklare → mesh |
 
-Uplink and downlink are per-channel settings, not MQTT module settings. Open **Settings → Channels**, tap the channel, and use **MQTT Uplink Enabled** and **MQTT Downlink Enabled**. Every channel you want bridged out needs uplink on, and every channel you want MQTT traffic injected into needs downlink on.
+Uplink och downlink är inställningar per kanal, inte inställningar för MQTT-modulen. Öppna **Inställningar → Kanaler**, tryck på kanalen och använd **MQTT-uplink aktiverad** och **MQTT-downlink aktiverad**. Varje kanal du vill bygga ut behöver uplink på, och varje kanal som du vill att MQTT-trafik ska injiceras i behöver downlink på.
 
-## Message Formats
+## Meddelandeformat
 
-Gateways publish packets as binary MT_SW protobufs on the `/2/e/` topic, which is what node-to-node mesh bridging uses.
+Gateways publicerar paket som binära mesh-protobufs på ämnet `/2/e/`, vilket är vad nod-till-nod-meshbryggning använder.
 
-Firmware 2.7 and older can also publish human-readable JSON on the `/2/json/` topic for consumers outside the mesh, such as dashboards and home automation, when `json_enabled` is on. Firmware 2.8 removed JSON support and ignores the field. The app shows **JSON Output Enabled** only for a node on older firmware, or while the setting is still on, and while it is on the app's own MQTT proxy also subscribes to the `/2/json/` topic and decodes those payloads.
+Firmware 2.7 och äldre kan också publicera läsbar JSON på ämnet `/2/json/` för konsumenter utanför meshen, till exempel instrumentpaneler och hemautomation, när `json_enabled` är på. Firmware 2.8 tog bort JSON-stödet och ignorerar fältet. Appen visar **JSON-utdata aktiverad** endast för en nod med äldre firmware, eller medan inställningen fortfarande är på, och medan den är på prenumererar appens egen MQTT-proxy även på ämnet `/2/json/` och avkodar dessa nyttolaster.
 
-## Encryption & Privacy
+## Kryptering och integritet
 
-Understanding the layered encryption model:
+Så här fungerar den skiktade krypteringsmodellen:
 
-1. **Channel encryption** happens on the mesh _before_ MQTT. If your channel has a PSK, the MQTT payload is already encrypted — the broker and any subscribers see only the ciphertext.
-2. **Encryption Enabled** (the module setting) decides which copy of the packet the gateway publishes — it is not an extra layer. Leave it on and the broker receives the packet still encrypted with your channel key. Turn it off and the gateway publishes the decrypted packet, so anyone subscribed to the topic reads your messages in the clear. Turn it off only when you own the broker and want plain payloads for a dashboard.
-3. **TLS** encrypts the TCP connection to the broker itself, preventing network-level eavesdropping.
+1. **Kanalkryptering** sker på meshen *före* MQTT. Om din kanal har en PSK är MQTT-nyttolasten redan krypterad – mäklaren och alla prenumeranter ser bara chiffertexten.
+2. **Kryptering aktiverad** (modulinställningen) avgör vilken kopia av paketet gatewayen publicerar – det är inget extra lager. Lämna den på och mäklaren får paketet fortfarande krypterat med din kanalnyckel. Stäng av den och gatewayen publicerar det dekrypterade paketet, så alla som prenumererar på ämnet läser dina meddelanden i klartext. Stäng bara av den om du äger mäklaren och vill ha oskyddade nyttolaster för en instrumentpanel.
+3. **TLS** krypterar TCP-anslutningen till mäklaren själv och förhindrar avlyssning på nätverksnivå.
 
-> 🔒 **Security:** The default public channel has a well-known key. Messages on the default channel sent via MQTT are effectively **unencrypted** — anyone can decode them. Always use a custom PSK for private communications.
+> 🔒 **Säkerhet:** Den publika standardkanalen har en välkänd nyckel. Meddelanden på standardkanalen som skickas via MQTT är i praktiken **okrypterade** – vem som helst kan avkoda dem. Använd alltid en egen PSK för privat kommunikation.
 
-## Best Practices
+## Bästa praxis
 
-- Use channel-level encryption (PSK) on channels that bridge to MQTT
-- Don't enable MQTT on a node with no internet access of its own unless **MQTT Client Proxy** is on (the node queues messages it can't send and wastes memory)
-- Use a private broker for sensitive deployments
-- Be mindful of airtime when downlinking messages from busy MQTT topics — every downlinked message consumes radio airtime on your local mesh
-- Consider enabling uplink-only if you only need to monitor your mesh remotely without injecting messages back
+- Använd kanalkryptering (PSK) på kanaler som bygger broar till MQTT
+- Aktivera inte MQTT på en nod utan egen internetanslutning om inte **MQTT-klientproxy** är på (noden köar meddelanden den inte kan skicka och slösar minne)
+- Använd en privat mäklare för känsliga installationer
+- Var medveten om sändningstiden när du nedlänkar meddelanden från upptagna MQTT-ämnen – varje nedlänkat meddelande förbrukar radiotid på ditt lokala mesh
+- Överväg att endast aktivera uplink om du bara vill övervaka ditt mesh på distans utan att injicera meddelanden tillbaka
 
 ## Felsökning
 
-### MQTT Not Connecting
+### MQTT ansluter inte
 
-- **Check Wi-Fi** — the gateway node must have an active internet connection (Wi-Fi or Ethernet). MQTT does not work over the LoRa radio link itself.
-- **Verify credentials** — with incorrect credentials, most brokers fail silently — double-check for trailing spaces.
-- **Firewall** — port 1883 (MQTT) or 8883 (MQTT over TLS) must be reachable. Some networks allow only web traffic (ports 80 and 443).
-- **DNS resolution** — if using a custom broker hostname, verify the node can resolve it. Try the broker's IP address directly.
+- **Kontrollera Wi-Fi** – gateway-noden måste ha en aktiv internetanslutning (Wi-Fi eller Ethernet). MQTT fungerar inte över själva LoRa-radiolänken.
+- **Kontrollera uppgifterna** – med felaktiga uppgifter misslyckas de flesta mäklare tyst – kontrollera efter mellanslag i slutet.
+- **Brandvägg** – port 1883 (MQTT) eller 8883 (MQTT över TLS) måste vara nåbara. Vissa nätverk tillåter endast webbtrafik (portarna 80 och 443).
+- **DNS-uppslagning** – om du använder ett eget mäklarvärdnamn, kontrollera att noden kan slå upp det. Prova mäklarens IP-adress direkt.
 
-### Messages Not Bridging
+### Meddelanden bryggas inte
 
-- **Check uplink/downlink settings** — if only uplink is enabled, messages flow from mesh to MQTT but not back. Enable downlink on the receiving gateway.
-- **Channel mismatch** — both gateways must share the same channel with the same PSK. A mismatch means messages are encrypted with different keys and appear as garbage.
-- **Topic mismatch** — both gateways must use exactly the same root topic. On the public broker, setting a region rewrites a default root to `msh/<REGION>` (for example `msh/US`), so gateways in different regions do not meet until you give both the same explicit root. Firmware 2.8.0 and older also rewrite a root starting with `msh` on a private broker.
-- **Ignore MQTT is on** — in a region with a duty-cycle limit, the node turns on **Ignore MQTT** (LoRa config, **Advanced**) when you set the region, and then drops every packet that reached it via MQTT. Turn it off on the receiving nodes, not only on the gateway.
-- **OK to MQTT is off** — on a public broker a gateway uplinks other nodes' packets only when the sending node has **OK to MQTT** (LoRa config, **Advanced**) on. Your own traffic bridges either way; your neighbors' does not until they opt in.
+- **Kontrollera uplink/downlink-inställningarna** – om endast uplink är på flödar meddelanden från mesh till MQTT men inte tillbaka. Slå på downlink på den mottagande gatewayen.
+- **Kanalen stämmer inte** – båda gatewayerna måste dela samma kanal med samma PSK. Ett avvikande värde betyder att meddelanden krypteras med olika nycklar och blir till skräp.
+- **Ämnet stämmer inte** – båda gatewayerna måste använda exakt samma rotämne. På den publika mäklaren skriver en inställd region om ett standardrotämne till `msh/<REGION>` (till exempel `msh/US`), så gatewayer i olika regioner möts inte förrän du ger båda samma explicita rot. Firmware 2.8.0 och äldre skriver också om en rot som börjar med `msh` på en privat mäklare.
+- **Ignorera MQTT är på** – i en region med en gräns för duty cycle slår noden på **Ignorera MQTT** (LoRa-konfiguration, **Avancerat**) när du anger regionen, och släpper sedan varje paket som nått den via MQTT. Stäng av det på de mottagande noderna, inte bara på gatewayen.
+- **OK till MQTT är av** – på en publik mäklare vidarebefordrar en gateway andra nodernas paket upp till MQTT endast när den avsändande noden har **OK till MQTT** (LoRa-konfiguration, **Avancerat**) på. Dina egna meddelanden bryggas i båda fallen; dina grannars gör det inte förrän de väljer det.
 
-## Related Topics
+## Relaterade ämnen
 
-- [Settings — Modules & Admin](settings-module-admin) — MQTT module configuration reference
-- [Messages & Channels](messages-and-channels) — channel encryption and PSK setup
-- [MQTT integration guide](https://meshtastic.org/docs/software/integrations/mqtt) — detailed MQTT documentation on meshtastic.org
+- [Inställningar – Moduler och admin](settings-module-admin) – referens för MQTT-modulkonfigurationen
+- [Meddelanden och kanaler](messages-and-channels) – kanalkryptering och PSK-konfiguration
+- [MQTT-integrationsguide](https://meshtastic.org/docs/software/integrations/mqtt) – detaljerad MQTT-dokumentation på meshtastic.org

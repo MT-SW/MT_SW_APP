@@ -1,411 +1,347 @@
 ---
-title: Settings — Modules & Admin
-parent: User Guide
+title: Inställningar — Moduler & administration
+parent: Användarguide
 nav_order: 8
-last_updated: 2026-11-25
-description: Configure optional feature modules (MQTT, telemetry, canned messages, TAK, and more) and perform device administration.
+last_updated: 2026-11-20
+description: Konfigurera valfria funktionsmoduler (MQTT, telemetri, förinställda meddelanden, TAK och mer) och utför administration av enheten.
 aliases:
   - modules
   - module-config
   - administration
 ---
 
-# Settings — Modules & Admin
+# Inställningar — Moduler & administration
 
-Configure optional feature modules and perform device administration. Modules extend MT_SW with specialized capabilities — each can be independently enabled or disabled.
+Konfigurera valfria funktionsmoduler och utför administration av enheten. Moduler utökar MT_SW med specialiserade funktioner — var och en kan slås på eller av oberoende av de andra.
 
-Enable only the modules you use. Disabling unused modules reduces airtime, saves battery, and simplifies your configuration. A module you expect can be missing for three reasons: your node's role doesn't enable it, your firmware is older than the release that added it, or the firmware build excludes it for this hardware.
+Aktivera bara de moduler du använder. Att stänga av oanvända moduler minskar lufttid, sparar batteri och gör konfigurationen enklare. En modul du förväntar dig kan saknas av tre skäl: din nods roll aktiverar den inte, din firmware är äldre än versionen som lade till den, eller firmware-bygget utesluter den för just den här hårdvaran.
 
-Module settings use a card-based layout with toggle switches, dropdowns, text fields, and sliders:
+Modulinställningar använder en kortbaserad layout med omkopplare, rullgardinsmenyer, textfält och skjutreglage:
 
-![A toggle setting in the on position](../../assets/screenshots/settings_switch.png)
+![En omkopplare i läget på](../../assets/screenshots/settings_switch.png)
 
-![A dropdown setting, expanded to show its list of options](../../assets/screenshots/settings_dropdown.png)
+![En rullgardinsinställning, utfälld så att listan med alternativ syns](../../assets/screenshots/settings_dropdown.png)
 
-![A text field setting with a value entered](../../assets/screenshots/settings_text_field.png)
+![Ett textfält med ett värde inskrivet](../../assets/screenshots/settings_text_field.png)
 
-![A module settings card with its title and grouped controls](../../assets/screenshots/settings_titled_card.png)
+![Ett modulkort med sin rubrik och grupperade reglage](../../assets/screenshots/settings_titled_card.png)
 
-## Modul konfiguration
+## Modulkonfiguration
 
-Every module lives under **Settings → Module configuration**.
+Varje modul finns under **Inställningar → Modulkonfiguration**.
 
-Saving a module screen restarts the node: the button reads **Save & restart**, and the node is unreachable for a few seconds afterwards. External Notification and Mesh Beacon are the exceptions: their button reads **Save**. External Notification may still restart the node for some changes, while a Mesh Beacon change applies without a restart.
+Att spara en modulskärm startar om noden: knappen står på **Spara & starta om**, och noden kan inte nås i några sekunder efteråt. Extern avisering och Mesh-fyr är undantagen: deras knapp står på **Spara**. Extern avisering kan fortfarande starta om noden vid vissa ändringar, medan en ändring av Mesh-fyren träder i kraft utan omstart.
 
-### MQTT module
+### MQTT-modul
 
-Bridges mesh messages to and from an MQTT broker for internet connectivity. This is how you extend your mesh beyond LoRa range or integrate with home automation systems.
+Kopplar mesh-meddelanden till och från en MQTT-broker för internetanslutning. Så utökar du din mesh bortom LoRa-räckvidd eller kopplar den till system för hemautomation.
 
-| Setting                                 | Beskrivning                                                                                                                                                                                                                                                                      | Förvald               |
-| --------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------- |
-| Adress                                  | MQTT broker address                                                                                                                                                                                                                                                              | `mqtt.meshtastic.org` |
-| Kryptering aktiverad                    | Publish packets still encrypted with the channel key                                                                                                                                                                                                                             | On                    |
-| JSON Output Enabled                     | Publish and consume MQTT messages as JSON. Shown only for a node on firmware older than 2.8, which removed JSON support, or while the setting is still on                                                                                        | Av                    |
-| Map Reporting                           | Publish position to the public map — see the map reporting card that follows                                                                                                                                                                                                     | Av                    |
-| Proxy till klient aktiverad             | Let the connected app carry the node's MQTT traffic, instead of the node reaching the broker itself                                                                                                                                                                              | Av                    |
-| MQTT är aktiverat                       | Turn the MQTT bridge on                                                                                                                                                                                                                                                          | Av                    |
-| MQTT proxy in this app                  | The app-side half of **MQTT Client Proxy**: whether this app acts as that relay. It shows whether the relay is running, and can be turned on only while **MQTT Enabled** and **MQTT Client Proxy** are both on. See [MQTT](mqtt) | —                     |
-| Lösenord                                | Authentication password                                                                                                                                                                                                                                                          | The public broker's   |
-| Rotämne (root topic) | Base MQTT topic path                                                                                                                                                                                                                                                             | `msh`                 |
-| TLS aktiverat                           | Use a secure connection                                                                                                                                                                                                                                                          | Av                    |
-| Användarnamn                            | Authentication username                                                                                                                                                                                                                                                          | The public broker's   |
-
-Turning **Map Reporting** on reveals a consent card headed _Consent to Share Unencrypted Node Data
-via MQTT_, with an **I agree.** switch under it. The rest of the card doesn't exist on screen
-until you agree:
+| Inställning | Beskrivning | Standard |
+|---------|-------------|---------|
+| Adress | MQTT-brokerns adress | `mqtt.meshtastic.org` |
+| Kryptering aktiverad | Publicerade paket är fortfarande krypterade med kanalnyckeln | På |
+| JSON-utdata aktiverad | Publicera och läs MQTT-meddelanden som JSON. Visas bara för en nod med firmware äldre än 2.8, som tog bort JSON-stödet, eller medan inställningen fortfarande är på | Av |
+| Kartrapportering | Publicera position på den publika kartan — se kortet för kartrapportering nedan | Av |
+| MQTT-klientproxy | Låt den anslutna appen bära nodens MQTT-trafik, i stället för att noden når brokern själv | Av |
+| MQTT aktiverat | Slå på MQTT-bryggan | Av |
+| MQTT-proxy i den här appen | Appens del av **MQTT-klientproxy**: om den här appen fungerar som den reläet. Den visar om reläet körs, och kan bara slås på när **MQTT aktiverat** och **MQTT-klientproxy** båda är på. Se [MQTT](mqtt) | — |
+| Lösenord | Lösenord för autentisering | Den publika brokerns |
+| Rotämne | Bas för MQTT-ämnesvägen | `msh` |
+| TLS aktiverat | Använd en säker anslutning | Av |
+| Användarnamn | Användarnamn för autentisering | Den publika brokerns |
 
-| Setting                        | Beskrivning                                                                                                                                                                              |
-| ------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Jag godkänner. | Explicit consent to transmit your node data, including an approximate position, unencrypted. Map reporting doesn't start without it                                      |
-| Map Publish Interval           | How often to report. A dropdown of fixed intervals from 1 hour to 72 hours — nothing shorter is offered                                                                  |
-| Precision slider               | The slider has no label of its own. It sets how coarsely your position is published, from 12 to 15; the line beneath reads _±_ the resulting distance, in your own units |
+När du slår på **Kartrapportering** visas ett samtyckeskort med rubriken *Samtycke till delning av okrypterad noddata
+via MQTT*, med en omkopplare **Jag godkänner.** under sig. Resten av kortet finns inte på skärmen
+förrän du godkänner:
 
-See [MQTT](mqtt) for a detailed usage guide including encryption, privacy, and broker setup.
+| Inställning | Beskrivning |
+|---------|-------------|
+| Jag godkänner. | Uttryckligt samtycke att skicka din nods data, inklusive en ungefärlig position, okrypterad. Kartrapporteringen startar inte utan det |
+| Kartpubliceringsintervall | Hur ofta rapportering sker. En rullgardinslista med fasta intervall från 1 timme till 72 timmar — kortare erbjuds inte |
+| Precisionsreglage | Reglaget har ingen egen etikett. Det styr hur grovt din position publiceras, från 12 till 15; raden under visar *±* det resulterande avståndet, i dina egna enheter |
 
-### Serial module
-
-Enables serial port communication for external device integrations (GPS modules, sensors, or custom hardware). When enabled, the node's serial port can send and receive protobuf or text data, allowing external microcontrollers or computers to interact with the mesh.
+Se [MQTT](mqtt) för en detaljerad användarguide med kryptering, integritet och brokerinstallation.
 
-| Setting                                                                                          | Beskrivning                                                                                                                                                                                                                         | Förvald |
-| ------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
-| Den seriella kommunikationens hastighet                                                          | Port speed, from **110 Baud** to **921600 Baud**                                                                                                                                                                                    | Förvald |
-| Eko aktiverad                                                                                    | Echo packets you send back over the serial port                                                                                                                                                                                     | Av      |
-| Seriellt läge                                                                                    | Which protocol the port speaks: **Default**, **Simple**, **Protobufs**, **Text Message**, **NMEA Positions**, or **CalTopo**, plus `WS85`, `VE_DIRECT`, `MS_CONFIG`, `LOG` and `LOGTEXT` under their firmware names | Förvald |
-| Åsidosätt konsolens serieport                                                                    | Take over the port the debug console normally uses                                                                                                                                                                                  | Av      |
-| Receive data (rxd) GPIO pin / Transmit data (txd) GPIO pin | GPIO pins for the serial connection                                                                                                                                                                                                 | 0       |
-| Seriell aktiverad                                                                                | Turn serial communication on                                                                                                                                                                                                        | Av      |
-| Timeout                                                                                          | How long to wait before treating received data as a complete packet. 0 uses 250 ms                                                                                                                                  | 0       |
+### Seriell modul
 
-### External Notification module
+Aktiverar seriell portkommunikation för externa enhetsanslutningar (GPS-moduler, sensorer eller egen hårdvara). När den är aktiverad kan nodens seriella port skicka och ta emot protobuf- eller textdata, så att externa mikrokontroller eller datorer kan samverka med mesh.
 
-Controls buzzer, LED, or vibration alerts on your node hardware. Useful for devices that need to physically signal when a message arrives — particularly helpful for unattended or outdoor installations.
-
-There are two independent triggers — an incoming **message**, and a received **bell** character —
-and each can drive the LED, the buzzer and the vibration motor separately, giving six toggles. The
-firmware turns the module on, and picks the outputs, on hardware that has a buzzer, vibration motor
-or notification LED; elsewhere everything starts off.
-
-| Setting                                                                                                              | Beskrivning                                                                                                                            |
-| -------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| Utmatnings-LED aktiv hög                                                                                             | Whether the LED pin is active high or low. Shown once **Output pin GPIO** is set                                       |
-| Alert when receiving a bell / Alert GPIO buzzer when receiving a bell / Alert GPIO vibra motor when receiving a bell | Which outputs fire on a received bell character                                                                                        |
-| Alert when receiving a message / Alert GPIO buzzer when receiving a message / Vibra Motor Alert                      | Which outputs fire on an incoming message                                                                                              |
-| Externa aviseringar aktiverad                                                                                        | Master toggle for the module                                                                                                           |
-| GPIO Output Duration                                                                                                 | How long a single alert lasts                                                                                                          |
-| Time-out för påminnelse                                                                                              | Keep repeating the alert for this long until it is acknowledged. **Unset** disables nagging                            |
-| Utmatning LED (GPIO)                                                                              | Pin the LED is wired to                                                                                                                |
-| Utmatning summer (GPIO)                                                                           | Pin the buzzer is wired to                                                                                                             |
-| Utmatning vibration (GPIO)                                                                        | Pin the vibration motor is wired to                                                                                                    |
-| Ringsignal                                                                                                           | The tone played on a PWM buzzer, in RTTTL. Can be imported from a file                                                 |
-| Använd I2S som summer                                                                                                | Send the alert through an I2S audio output instead                                                                                     |
-| Använd PWM-summern                                                                                                   | Drive the buzzer with PWM, which allows tones rather than a single pitch. Shown once **Output pin buzzer GPIO** is set |
+| Inställning | Beskrivning | Standard |
+|---------|-------------|---------|
+| Baud | Portens hastighet, från **110 Baud** till **921600 Baud** | Standard |
+| Eko | Skicka tillbaka paket du skickar över den seriella porten | Av |
+| Läge | Vilket protokoll porten talar: **Standard**, **Enkel**, **Protobufs**, **Textmeddelande**, **NMEA-positioner** eller **CalTopo**, samt `WS85`, `VE_DIRECT`, `MS_CONFIG`, `LOG` och `LOGTEXT` under sina firmware-namn | Standard |
+| Åsidosätt konsolens seriella port | Ta över den port som felsökningskonsolen normalt använder | Av |
+| GPIO-stift för mottagen data (rxd) / sänd data (txd) | GPIO-stift för den seriella anslutningen | 0 |
+| Seriell aktiverad | Slå på seriell kommunikation | Av |
+| Timeout | Hur länge man väntar innan mottagen data behandlas som ett komplett paket. 0 använder 250 ms | 0 |
 
-### Store & Forward module
+### Modul för extern avisering
 
-Buffers messages for nodes that were temporarily offline, then replays them when those nodes reconnect. Essential for meshes where nodes go in and out of range regularly — ensures messages aren't lost during brief disconnections. A server needs an ESP32 with PSRAM or a Linux `meshtasticd` node. A node in the Router or Router Late role acts as a server even with the server setting off.
+Styr summer-, LED- eller vibrationsvarningar på din nods hårdvara. Användbart för enheter som behöver signalera fysiskt när ett meddelande kommer — särskilt bra för obevakade eller utomhusinstallationer.
 
-| Setting                                                  | Beskrivning                                                                        | Förvald |
-| -------------------------------------------------------- | ---------------------------------------------------------------------------------- | ------- |
-| Maxstorlek för historik                                  | Most stored messages returned per request. 0 uses 25               | 0       |
-| Returfönstrets storlek för historik                      | How far back, in minutes, stored messages are returned. 0 uses 240 | 0       |
-| Antal poster                                             | Most messages to store. 0 uses three quarters of the free PSRAM    | 0       |
-| Pulsera                                                  | Periodically announce that this node is a store-and-forward server                 | Av      |
-| Server                                                   | Act as a store-and-forward server for the mesh                                     | Av      |
-| Lagra &amp; Vidarebefordra aktiverad | Turn store and forward on                                                          | Av      |
+Det finns två oberoende utlösare — ett inkommande **meddelande** och ett mottaget **klocktecken** — och var och en kan styra LED, summer och vibrationsmotor var för sig, vilket ger sex omkopplare. Firmware slår på modulen, och väljer utgångarna, på hårdvara som har summer, vibrationsmotor eller aviserings-LED; annars är allt avstängt från start.
 
-### Range Test module
+| Inställning | Beskrivning |
+|---------|-------------|
+| Aktiv | Om LED-stiftet är aktivt högt eller lågt. Visas när **Utgångsstift GPIO** är satt |
+| Varna vid mottaget klocktecken / GPIO-summer varnar vid mottaget klocktecken / GPIO-vibrationsmotor varnar vid mottaget klocktecken | Vilka utgångar som aktiveras vid ett mottaget klocktecken |
+| Varna vid mottaget meddelande / GPIO-summer varnar vid mottaget meddelande / Vibrationsvarning | Vilka utgångar som aktiveras vid ett inkommande meddelande |
+| Extern avisering aktiverad | Huvudomkopplare för modulen |
+| GPIO-utgångens varaktighet | Hur länge en enskild varning varar |
+| Påminnelsetimeout | Upprepa varningen under så lång tid tills den bekräftas. **Ej satt** stänger av upprepningen |
+| Utgångsstift GPIO | Stiftet som LED:n är kopplad till |
+| Utgångsstift summer GPIO | Stiftet som summern är kopplad till |
+| Utgångsstift vibration GPIO | Stiftet som vibrationsmotorn är kopplad till |
+| Ringsignal | Tonen som spelas på en PWM-summer, i RTTTL. Kan importeras från en fil |
+| Använd I2S som summer | Skicka varningen genom en I2S-ljudutgång i stället |
+| Använd PWM-summer | Driv summern med PWM, som tillåter toner i stället för en enda tonhöjd. Visas när **Utgångsstift summer GPIO** är satt |
 
-Automated range testing tool for evaluating link quality between nodes. When enabled, the node periodically transmits test messages with incrementing counters. A receiver node logs these messages, allowing you to walk or drive away and later analyze at what distance messages stopped arriving.
+### Modul för Store & Forward
 
-Range Test only works on a secured primary channel. As long as your primary channel still uses the
-default channel key, the interval and CSV controls stay disabled — you can still switch an
-already-enabled module off — and saving force-disables the module if the channel has reverted to
-public.
+Buffrar meddelanden för noder som tillfälligt varit offline, och spelar sedan upp dem när noderna ansluter igen. Oumbärligt för meshnät där noder regelbundet går in och ut ur räckvidd — säkerställer att meddelanden inte går förlorade vid korta avbrott. En server behöver en ESP32 med PSRAM eller en Linux-nod med `meshtasticd`. En nod i rollen Router eller Router Late fungerar som server även när serverinställningen är av.
 
-| Setting                                                                | Beskrivning                                                                                                         | Förvald     |
-| ---------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- | ----------- |
-| Räckvidstest aktiverat                                                 | Turn range testing on                                                                                               | Av          |
-| Spara .CSV i enheten (endast ESP32) | Log received test data as a CSV on the node's own filesystem. ESP32 nodes only                      | Av          |
-| Sender Interval                                                        | Time between test transmissions, chosen from a dropdown of fixed intervals. **Unset** stops sending | Ej inställd |
+| Inställning | Beskrivning | Standard |
+|---------|-------------|---------|
+| Max antal i historikåterhämtning | Flest lagrade meddelanden som returneras per förfrågan. 0 använder 25 | 0 |
+| Historikåterhämtningsfönster | Hur långt tillbaka, i minuter, lagrade meddelanden returneras. 0 använder 240 | 0 |
+| Antal poster | Flest meddelanden att lagra. 0 använder tre fjärdedelar av det lediga PSRAM-minnet | 0 |
+| Skicka hjärtslag | Annonsera med jämna mellanrum att den här noden är en store-and-forward-server | Av |
+| Server | Fungera som store-and-forward-server för meshnätet | Av |
+| Store and Forward aktiverat | Slå på store and forward | Av |
 
-### Telemetry module
+### Modul för räckviddstest
 
-Controls what telemetry data your node shares with the mesh. Telemetry includes device health (battery, uptime) and environmental sensor data (temperature, humidity, pressure).
+Automatiskt verktyg för att utvärdera länkkvaliteten mellan noder. När den är aktiverad sänder noden testmeddelanden med stegvis ökande räknare med jämna mellanrum. En mottagande nod loggar dessa meddelanden, så att du kan gå eller köra bort och senare analysera på vilket avstånd meddelanden slutade komma fram.
 
-Each of the four metric groups has its own enable toggle and its own interval, so you can report
-battery health often and sensors rarely. The intervals run from 30 minutes to 72 hours.
+Räckviddstestet fungerar bara på en säkrad primärkanal. Så länge din primärkanal fortfarande använder den standardkanalnyckel, är intervall- och CSV-reglagen avstängda — du kan ändå stänga av en redan aktiverad modul — och vid sparande stängs modulen av med kraft om kanalen har återgått till publik.
 
-| Setting                                      | Beskrivning                                                                                                                                                                                 | Förvald |
-| -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
-| Luftkvalitetsmätarmodul aktiverad            | Report particulate and CO₂ sensor data                                                                                                                                                      | Av      |
-| Uppdateringsintervall för luftkvalitet       | How often to report them                                                                                                                                                                    | —       |
-| Skicka enhetstelemetri                       | Send device metrics to the mesh. When it is off, they go only to connected clients. Only shown on firmware 2.7.13 and newer | Av      |
-| Uppdateringsintervall för enhetsdata         | How often to report battery, uptime and channel utilization                                                                                                                                 | —       |
-| Miljömätvärden använder Fahrenheit           | Use °F on the device's display. This is the node's screen only — the app follows your phone's locale, see [Units & Locale](units-and-locale)            | Av      |
-| Mätmodul för miljö aktiverad                 | Report the attached environment sensors                                                                                                                                                     | Av      |
-| Uppdateringsintervall för miljödata          | How often to report them                                                                                                                                                                    | —       |
-| Strömmätarmodul aktiverad                    | Report the per-channel voltage and current readings                                                                                                                                         | Av      |
-| Uppdateringsintervall för strömmätare        | How often to report them                                                                                                                                                                    | —       |
-| Visning av strömvärden på skärm är aktiverad | Also show power readings on the device's display                                                                                                                                            | Av      |
-| Show air quality on device screen            | Also show air quality readings on the device's display. Shown for firmware 2.7.18 and later                                                 | Av      |
-| Show environment on device screen            | Also show environment readings on the device's display                                                                                                                                      | Av      |
+| Inställning | Beskrivning | Standard |
+|---------|-------------|---------|
+| Räckviddstest aktiverat | Slå på räckviddstestet | Av |
+| Spara | Logga mottagen testdata som en CSV-fil på nodens eget filsystem. Endast ESP32-noder | Av |
+| Sändarintervall | Tid mellan testsändningarna, valt från en rullgardinslista med fasta intervall. **Ej satt** slutar sända | Ej satt |
 
-See [Telemetry & Sensors](telemetry-and-sensors) for supported sensors and configuration recommendations.
+### Modul för telemetri
 
-### Canned Message module
+Styr vilken telemetri din nod delar med meshnätet. Telemetri omfattar enhetens hälsa (batteri, drifttid) och data från miljösensorer (temperatur, luftfuktighet, tryck).
 
-Pre-configured messages accessible from the node's physical buttons (for nodes with rotary encoders, keypads, or similar input hardware). Define a list of quick-send messages that can be transmitted without a phone connected — ideal for field use.
+Var och en av de fyra mätvärdesgrupperna har sin egen omkopplare för aktivering och sitt eget intervall, så att du kan rapportera batterihälsa ofta och sensorer sällan. Intervallen går från 30 minuter till 72 timmar.
 
-| Setting                                                                      | Beskrivning                                                                                                                                        | Förvald |
-| ---------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
-| Clockwise Rotary Event / Counterclockwise Rotary Event / Encoder Press Event | Which key event each encoder action produces: **None**, **Up**, **Down**, **Left**, **Right**, **Select**, **Back**, or **Cancel** | Ingen   |
-| Meddelanden                                                                  | Newline-separated list of messages                                                                                                                 | Tom     |
-| Pin A / Pin B / Press Pin                                                    | The three pins the rotary encoder is wired to                                                                                                      | 0       |
-| Rotary Encoder                                                               | Use a rotary encoder as the input device                                                                                                           | Av      |
-| Skicka ljudavisering                                                         | Send a bell character alongside the message, so a receiving node's External Notification module can sound                                          | Av      |
-| Up/Down/Select Input                                                         | A separate, simpler input scheme using up/down/select buttons rather than an encoder                                                               | Av      |
+| Inställning | Beskrivning | Standard |
+|---------|-------------|---------|
+| Mätvärden för luftkvalitet aktiverade | Rapportera data från partikel- och CO₂-sensorer | Av |
+| Mätvärden för luftkvalitet — intervall | Hur ofta de rapporteras | — |
+| Sänd enhetens mätvärden | Skicka enhetens mätvärden till meshnätet. När den är av går de bara till anslutna klienter. Visas bara på firmware 2.7.13 och nyare | Av |
+| Intervall för enhetens mätvärden | Hur ofta batteri, drifttid och kanalutnyttjande rapporteras | — |
+| Visa Fahrenheit | Använd °F på enhetens display. Det gäller bara nodens skärm — appen följer telefonens språkinställning, se [Enheter & språkinställning](units-and-locale) | Av |
+| Mätvärden för miljö aktiverade | Rapportera de anslutna miljösensorerna | Av |
+| Mätvärden för miljö — intervall | Hur ofta de rapporteras | — |
+| Effektmätning aktiverad | Rapportera spänning och ström per kanal | Av |
+| Effektmätvärden — intervall | Hur ofta de rapporteras | — |
+| Effektskärm | Visa även effektvärden på enhetens display | Av |
+| Visa luftkvalitet på enhetens skärm | Visa även luftkvalitetsvärden på enhetens display. Visas för firmware 2.7.18 och nyare | Av |
+| Visa miljö på enhetens skärm | Visa även miljövärden på enhetens display | Av |
 
-Some boards with built-in encoders or keys come with the input settings filled in. Two older
-fields, **Canned message enabled** and **Allow input source**, appear only for a node on firmware
-older than 2.7, or while they still hold a value.
+Se [Telemetri & sensorer](telemetry-and-sensors) för stödda sensorer och konfigurationsrekommendationer.
 
-### Audio module
+### Modul för förinställda meddelanden
 
-Codec2 audio support for low-bandwidth voice communication over the mesh. This is an **experimental** feature that encodes voice into very small data packets using the Codec2 codec. It needs specific hardware, an I2S microphone and speaker, and the voice quality is low.
+Förkonfigurerade meddelanden som nås från nodens fysiska knappar (för noder med vridkodare, knappsatser eller liknande inmatningshårdvara). Definiera en lista med snabbmeddelanden som kan skickas utan en ansluten telefon — idealiskt i fält.
 
-| Setting                   | Beskrivning                                                                                                            | Förvald |
-| ------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ------- |
-| CODEC2 samplingshastighet | Codec2 bitrate, from **450 bps** to **3200 bps**. Lower rates use less bandwidth and give poorer audio | Förvald |
-| CODEC 2 aktiverat         | Turn the audio module on                                                                                               | Av      |
-| I2S Clock Pin             | GPIO pin for the I2S bit clock                                                                                         | 0       |
-| I2S Data In Pin           | GPIO pin for I2S data in                                                                                               | 0       |
-| I2S Data Out Pin          | GPIO pin for I2S data out                                                                                              | 0       |
-| I2S Word Select Pin       | GPIO pin for I2S word select                                                                                           | 0       |
-| PTT pin                   | GPIO pin for the push-to-talk button. 0 uses GPIO 39                                                   | 0       |
+| Inställning | Beskrivning | Standard |
+|---------|-------------|---------|
+| Händelse för medurs vridning / Händelse för moturs vridning / Händelse vid tryck på kodaren | Vilken knapphändelse varje kodarhandling ger: **Ingen**, **Upp**, **Ned**, **Vänster**, **Höger**, **Välj**, **Tillbaka** eller **Avbryt** | Ingen |
+| Meddelanden | Lista med meddelanden, ett per rad | Tom |
+| Stift A / Stift B / Tryckstift | De tre stift som vridkodaren är kopplad till | 0 |
+| Vridkodare | Använd en vridkodare som inmatningsenhet | Av |
+| Skicka klocktecken | Skicka ett klocktecken tillsammans med meddelandet, så att ett mottagande nods modul för extern avisering kan ljuda | Av |
+| Inmatning upp/ned/välj | Ett separat, enklare inmatningssätt med knapparna upp/ned/välj i stället för en kodare | Av |
 
-### Remote Hardware module
+Vissa kretskort med inbyggda kodare eller knappar levereras med inmatningsinställningarna ifyllda. Två äldre fält, **Förinställt meddelande aktiverat** och **Tillåt inmatningskälla**, visas bara för en nod med firmware äldre än 2.7, eller medan de fortfarande har ett värde.
 
-GPIO control over the mesh network. Allows a remote node to read or write GPIO pins on another node — useful for activating relays, reading switches, or controlling external hardware from a distance.
+### Ljudmodul
 
-> ⚠️ **Warning:** Turning on **Allow undefined pin access** gives remote nodes access to all GPIO pins, which could interfere with the node's own hardware. Turn it on only on dedicated GPIO nodes.
+Codec2-ljudstöd för röstkommunikation med låg bandbredd över meshnätet. Det här är en **experimentell** funktion som kodar röst till mycket små datapaket med Codec2-kodeken. Den kräver specifik hårdvara, en I2S-mikrofon och högtalare, och röstkvaliteten är låg.
 
-| Setting                    | Beskrivning                                                     | Förvald |
-| -------------------------- | --------------------------------------------------------------- | ------- |
-| Allow undefined pin access | Allow access to any GPIO pin (security risk) | Av      |
-| Tillgängliga pin           | Up to 4 GPIO pins this node exposes for remote read/write       | Ingen   |
-| Fjärrhårdvara aktiverad    | Turn remote GPIO access on                                      | Av      |
+| Inställning | Beskrivning | Standard |
+|---------|-------------|---------|
+| Bitrate | Codec2-bitrate, från **450 bps** till **3200 bps**. Lägre hastigheter använder mindre bandbredd och ger sämre ljud | Standard |
+| Codec2 aktiverat | Slå på ljudmodulen | Av |
+| I2S-klockstift | GPIO-stift för I2S-bitklockan | 0 |
+| I2S-dataingångsstift | GPIO-stift för I2S-data in | 0 |
+| I2S-datautgångsstift | GPIO-stift för I2S-data ut | 0 |
+| I2S-ordvalsstift | GPIO-stift för I2S-ordval | 0 |
+| PTT-stift | GPIO-stift för tryck-för-att-prata-knappen. 0 använder GPIO 39 | 0 |
 
-### Neighbor Info module
+### Modul för fjärrhårdvara
 
-Broadcasts information about directly heard neighbors, enabling mesh topology mapping. Each enabled node periodically shares a list of the other nodes it can hear and their signal quality.
+GPIO-styrning över meshnätet. Låter en fjärrnod läsa eller skriva GPIO-stift på en annan nod — användbart för att aktivera reläer, läsa brytare eller styra extern hårdvara på avstånd.
 
-| Setting                                | Beskrivning                                                                                                                                          | Förvald                                 |
-| -------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------- |
-| Grannskapsinformation aktiverat        | Turn neighbor broadcasting on                                                                                                                        | Av                                      |
-| Skicka över LoRa                       | Also broadcast neighbor info over LoRa, not just MQTT and the connected app. Unavailable on a channel using the default key and name | Av                                      |
-| Intervall för hämtning av GPS-position | How often to broadcast the neighbor list, in seconds. Minimum 4 hours                                                                | 0 (firmware default) |
+> ⚠️ **Varning:** Om du slår på **Tillåt odefinierad stiftåtkomst** får fjärrnoder åtkomst till alla GPIO-stift, vilket kan störa nodens egen hårdvara. Slå bara på det på dedicerade GPIO-noder.
 
-See [Local Mesh Discovery](discovery) for how to use neighbor data for mesh topology exploration.
+| Inställning | Beskrivning | Standard |
+|---------|-------------|---------|
+| Tillåt odefinierad stiftåtkomst | Tillåt åtkomst till vilket GPIO-stift som helst (säkerhetsrisk) | Av |
+| Tillgängliga stift | Upp till 4 GPIO-stift som noden exponerar för läsning/skrivning på distans | Inga |
+| Fjärrhårdvara aktiverad | Slå på fjärråtkomst till GPIO | Av |
 
-### Ambient Lighting module
+### Modul för grannInfo
 
-Controls onboard NeoPixel or other addressable RGB LEDs on supported hardware. Can be used for visual status indicators, notification lights, or decorative effects.
+Sänder information om direkt hörda grannar, vilket möjliggör kartläggning av meshens topologi. Varje aktiverad nod delar med jämna mellanrum en lista över de andra noder den kan höra och deras signalkvalitet.
 
-Pick the color with the swatch's **Preset colors** row or the **Red**, **Green** and **Blue** sliders.
-**Advanced** opens number fields for the same three values.
+| Inställning | Beskrivning | Standard |
+|---------|-------------|---------|
+| Grannsändning aktiverad | Slå på sändning av grannar | Av |
+| Sänd över LoRa | Sänd även grannInfo över LoRa, inte bara över MQTT och den anslutna appen. Ej tillgänglig på en kanal som använder standardnyckeln och standardnamnet | Av |
+| Uppdateringsintervall | Hur ofta grannlistan sänds, i sekunder. Minst 4 timmar | 0 (firmware-standard) |
 
-| Setting            | Beskrivning                               | Förvald                      |
-| ------------------ | ----------------------------------------- | ---------------------------- |
-| Ström              | LED drive current, 0 to 31                | 10                           |
-| LED-läge           | Turn the LED on or off                    | Av                           |
-| Red / Green / Blue | Individual color channel values, 0 to 255 | Derived from the node number |
+Se [Lokal mesh-upptäckt](discovery) för hur du använder grannedata för att utforska meshens topologi.
 
-### Detection Sensor module
+### Modul för omgivningsbelysning
 
-Turns your node into a motion or door sensor alert system. When a GPIO pin detects a state change (motion detected, door opened), the node broadcasts an alert message over the mesh.
+Styr inbyggda NeoPixel- eller andra adresserbara RGB-lysdioder på stödd hårdvara. Kan användas som visuella statusindikatorer, aviseringsljus eller dekorativa effekter.
 
-| Setting                                   | Beskrivning                                                                                                                                                       | Förvald                                                                              |
-| ----------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
-| Detektionssensor aktiverad                | Turn the detection sensor on. It also has to be on for nodes that receive its alerts or chart its log                                             | Av                                                                                   |
-| GPIO-pin att övervaka                     | GPIO pin connected to the sensor. 0 disables the module                                                                                           | 0                                                                                    |
-| Minimum time between detection broadcasts | Minimum time between alert broadcasts                                                                                                                             | 0, which the firmware treats as 1 hour (12 hours on Router roles) |
-| Visningsnamn                              | Custom name for this sensor, used in its messages                                                                                                                 | Tom                                                                                  |
-| Skicka ljudavisering                      | Include a bell character in alerts                                                                                                                                | Av                                                                                   |
-| State Broadcast Interval                  | How often to send the sensor's state whether or not anything was detected. **Unset** sends only on detection                                      | Ej inställd                                                                          |
-| Trigger Type                              | How the pin's state maps to a detection event: **High**, **Low**, **Rising Edge**, **Falling Edge**, **Either Edge High**, or **Either Edge Low** | Hög                                                                                  |
-| Use Internal Pull-up                      | Enable the pin's internal pull-up resistor                                                                                                                        | Av                                                                                   |
+Välj färg med färgrutans rad **Förinställda färger** eller reglagen **Röd**, **Grön** och **Blå**. **Avancerat** öppnar sifferfält för samma tre värden.
 
-### Paxcounter module
+| Inställning | Beskrivning | Standard |
+|---------|-------------|---------|
+| Ström | Lysdiodens drivström, 0 till 31 | 10 |
+| LED-läge | Slå lysdioden på eller av | Av |
+| Röd / Grön / Blå | Enskilda färgkanalers värden, 0 till 255 | Härledd från nodnumret |
 
-People counter using Wi-Fi and BLE probe requests. Counts nearby devices by passively listening for probe requests that phones and laptops emit when scanning for networks. Available only on ESP32 devices. Counts are approximate, since one person may carry several devices, so the module suits estimating foot traffic at trailheads or event venues.
+### Modul för detektionssensor
 
-| Setting                                 | Beskrivning                                                                                              | Förvald                                 |
-| --------------------------------------- | -------------------------------------------------------------------------------------------------------- | --------------------------------------- |
-| BLE Threshold (dBm)  | The same cut-off for BLE advertisements                                                                  | 0, which the firmware treats as −80 dBm |
-| PAX-räknare aktiverad                   | Turn people counting on. Wi-Fi and Bluetooth must both be off on the node for it to work | Av                                      |
-| Intervall för hämtning av GPS-position  | How often to report counts                                                                               | —                                       |
-| WiFi Threshold (dBm) | Ignore Wi-Fi probes weaker than this, so distant devices aren't counted                                  | 0, which the firmware treats as −80 dBm |
+Gör din nod till ett larmsystem för rörelse- eller dörrsensor. När ett GPIO-stift upptäcker en tillståndsändring (rörelse upptäckt, dörr öppnad) sänder noden ett larmmeddelande över meshnätet.
 
-### Status Message module
+| Inställning | Beskrivning | Standard |
+|---------|-------------|---------|
+| Detektionssensor aktiverad | Slå på detektionssensorn. Den måste också vara på för noder som tar emot dess larm eller ritar dess logg | Av |
+| GPIO-stift att övervaka | GPIO-stift kopplat till sensorn. 0 stänger av modulen | 0 |
+| Minsta tid mellan detektionssändningar | Minsta tid mellan larmsändningar | 0, som firmware tolkar som 1 timme (12 timmar för Router-roller) |
+| Namn | Eget namn för den här sensorn, används i dess meddelanden | Tomt |
+| Skicka klocktecken | Inkludera ett klocktecken i larmen | Av |
+| Intervall för tillståndssändning | Hur ofta sensorns tillstånd skickas, oavsett om något upptäcktes. **Ej satt** skickar bara vid upptäckt | Ej satt |
+| Utlösartyp | Hur stiftets tillstånd översätts till en detektionshändelse: **Hög**, **Låg**, **Stigande flank**, **Fallande flank**, **Båda flankerna hög** eller **Båda flankerna låg** | Hög |
+| Använd intern pull-up | Aktivera stiftets interna pull-up-motstånd | Av |
 
-The status message has no module screen. It is edited with the rest of the node's identity, on
-[Settings — Radio & User](settings-radio-user#user-profile).
+### Modul för Paxcounter
 
-### Mesh Beacon module
+Personräknare som använder Wi-Fi- och BLE-probförfrågningar. Räknar närliggande enheter genom att passivt lyssna på de probförfrågningar som telefoner och datorer skickar när de söker efter nätverk. Finns bara på ESP32-enheter. Räkningarna är ungefärliga, eftersom en person kan bära flera enheter, så modulen passar för att uppskatta fotgängartrafik vid vandringsleder eller evenemangsplatser.
 
-Broadcasts an invitation to your mesh, and receives invitations from others. The entry appears only
-on nodes running firmware 2.8.0 or newer. See [Local Mesh Discovery](discovery) for the full
-walkthrough.
+| Inställning | Beskrivning | Standard |
+|---------|-------------|---------|
+| BLE-tröskel (dBm) | Samma gräns för BLE-annonser | 0, som firmware tolkar som −80 dBm |
+| PAX-räknare aktiverad | Slå på personräkning. Wi-Fi och Bluetooth måste båda vara av på noden för att den ska fungera | Av |
+| Uppdateringsintervall | Hur ofta räkningarna rapporteras | — |
+| WiFi-tröskel (dBm) | Ignorera Wi-Fi-probförfrågningar som är svagare än detta, så att avlägsna enheter inte räknas | 0, som firmware tolkar som −80 dBm |
 
-### TAK module
+### Modul för statusmeddelande
 
-Team Awareness Kit integration for interoperability with ATAK and WinTAK. The entry is labeled
-**TAK (ATAK)**. Two things have to be true before it appears in the module list: the node runs
-firmware 2.8.0 or newer, and its **Device Role** on **Settings → Device configuration → Device** is
-set to **TAK** or **TAK Tracker**. See [TAK Integration](tak) for detailed setup and usage.
+Statusmeddelandet har ingen modulskärm. Det redigeras tillsammans med resten av nodens identitet, under [Inställningar — Radio & användare](settings-radio-user#user-profile).
+
+### Modul för Mesh-fyr
+
+Sänder en inbjudan till ditt meshnät och tar emot inbjudningar från andra. Posten visas bara på noder som kör firmware 2.8.0 eller nyare. Se [Lokal mesh-upptäckt](discovery) för hela genomgången.
+
+### Modul för TAK
+
+Integrering med Team Awareness Kit för samverkan med ATAK och WinTAK. Posten heter **TAK (ATAK)**. Två saker måste stämma innan den visas i modullistan: noden kör firmware 2.8.0 eller nyare, och dess **Enhetsroll** under **Inställningar → Enhetskonfiguration → Enhet** är satt till **TAK** eller **TAK-spårare**. Se [TAK-integrering](tak) för detaljerad konfiguration och användning.
 
 ## Administration
 
 ### Fjärradministration
 
-Remote administration changes another node's settings over the mesh. The target node must list your node's public key as one of its **Admin Key** entries, set on its **Settings → Security** screen.
+Fjärradministration ändrar en annan nods inställningar över meshnätet. Målnoden måste lista din nods publika nyckel som en av sina poster under **Administratörsnyckel**, som sätts på dess skärm **Inställningar → Säkerhet**.
 
-1. Tap the target node in the node list to open its detail screen.
-2. In the **Administration** card, tap **Remote Administration**. The app first establishes a session with the node, showing _Establishing remote session…_, then opens its **Settings**.
-3. Modify configuration.
-4. Tap **Save** or **Save & restart**. The changes are sent over the mesh.
+1. Tryck på målnoden i nodlistan för att öppna dess detaljskärm.
+2. Tryck under kortet **Administration** på **Fjärradministration**. Appen upprättar först en session med noden och visar *Upprättar fjärrsession…*, och öppnar sedan dess **Inställningar**.
+3. Ändra konfigurationen.
+4. Tryck på **Spara** eller **Spara & starta om**. Ändringarna skickas över meshnätet.
 
-#### Contacts and favorites on a remote node
+### Enhetsåtgärder
 
-A remote node's **Settings** has a **Contacts and favorites** row that edits that node's own node database, not your radio's. It lists the nodes your radio knows, with your own node first, then your favorites, then the most recently heard. Each has buttons for **Send contact & favorite**, **Unfavorite**, **Ignore**, **Unignore** and **Remove**. **Ignore** and **Remove** ask before sending. To send a node your radio doesn't know, paste its contact URL and use the same button there.
+**Inställningar → Administration** innehåller engångsåtgärder, var och en bakom en bekräftelsedialog:
 
-- **Send contact & favorite** gives the remote node that node's public key, so the two can exchange direct messages, and favorites it there. It is the only way to favorite a node on the remote node, because a favorite sent on its own does nothing for a node the remote node doesn't know.
-- On a **Client Base** remote node, **Send contact & favorite** sends the contact, waits for the remote node to confirm it, then sends the favorite. If the contact isn't confirmed, the favorite isn't sent. Favorites change what a Client Base rebroadcasts.
-- A node your radio has no trusted public key for stays in the list, but its **Send contact & favorite** button is disabled. It can still be unfavorited, ignored, unignored and removed.
-- **Ignore** makes the remote node drop that node's packets and delete what it stored from it. **Unignore** lifts the block.
-- **Remove** deletes the node from the remote node's database until it hears from it again.
-- The remote node can't report which favorites or contacts it already holds, so the list shows your radio's nodes, not its.
+| Åtgärd | Vad den gör |
+|---|---|
+| Ställ in tid | Skickar telefonens klocka till noden |
+| Starta om | Startar om noden |
+| Starta om i DFU-läge | Startar om en nRF52-nod i dess bootloader, där den stannar utanför meshnätet tills ny firmware flashas eller den återställs. Med bootloader 2.6.0 och senare startar den den installerade firmware efter 6 minuter utan uppdateringsaktivitet. Visas bara för nRF52-noder |
+| Stäng av | Stänger av noden |
+| Fabriksåterställning | Återställer alla inställningar till fabriksstandard |
+| Återställ noddatabasen | Rensar noddatabasen. Dialogen har en omkopplare **Behåll favoriter?** |
 
-Each button shows the result under the node: acknowledged, or no confirmation.
+> ⚠️ **Varning:** Fabriksåterställning raderar alla inställningar, kanaler och nycklar, och kan inte ångras. Innan du återställer, använd **Exportera konfiguration** för att spara nodens inställningar och **Säkerhetskopiera nycklar** på skärmen Säkerhet för att spara dess nycklar, så att du kan lägga tillbaka båda efteråt.
 
-### Device Actions
+### Säkerhetskopiering & återställning
 
-**Settings → Administration** holds one-shot actions, each behind a confirmation dialog:
+**Inställningar → Säkerhetskopiering & återställning** skriver hela konfigurationen för den anslutna noden till en fil med **Exportera konfiguration**, och läser in en sparad fil igen med **Importera konfiguration**. Trafikhanteringsinställningar exporteras men tillämpas inte vid import. Exportera före en fabriksåterställning, eller för att kopiera en nods inställningar till en annan. Avsnittet visas bara för din egen nod, inte över fjärradministration.
 
-| Action                               | What it does                                                                                                                                                                                                                                                                                                            |
-| ------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Ställ in tid                         | Sends your phone's clock to the node                                                                                                                                                                                                                                                                                    |
-| Starta om                            | Restarts the node                                                                                                                                                                                                                                                                                                       |
-| Reboot into DFU mode                 | Restarts an nRF52 node into its bootloader, where it stays off the mesh until new firmware is flashed or it is reset. On bootloader 2.6.0 and later it boots the installed firmware after 6 minutes with no update activity. Shown only for nRF52 nodes |
-| Stäng av                             | Powers the node down                                                                                                                                                                                                                                                                                                    |
-| Återställ till standardinställningar | Returns every setting to its factory default                                                                                                                                                                                                                                                                            |
-| Nollställ NodeDB                     | Clears the node database. This dialog carries a **Preserve Favorites?** switch                                                                                                                                                                                                                          |
+Samma avsnitt säkerhetskopierar appens egna data för en nod: dess meddelanden och noder så som de lagras i appen, inte nodens inställningar.
 
-> ⚠️ **Warning:** Factory reset erases all settings, channels, and keys, and cannot be undone. Before you reset, use **Export configuration** to save the node's settings and **Backup Keys** on the Security screen to save its keys, so you can put both back afterwards.
+- **Säkerhetskopiera appdata** sparar dessa data till en fil med namn efter noden och datumet.
+- **Återställ appdata** ersätter appens meddelanden och noder för den noden med en säkerhetskopia, efter en bekräftelse. Den accepterar bara en oskadad säkerhetskopia gjord av en app med samma databasversion. Återställningen träder i kraft när du startar om appen och ansluter till noden igen.
 
-### Säkerhetskopiering och återställning
+Båda kopplar först från noden, efter att ha frågat, och agerar på data för den nod som var ansluten. Utan ansluten nod agerar de på den senast anslutna noden. De förblir inaktiverade, med raden *Anslut till en radio först. Det finns inga appdata att säkerhetskopiera eller återställa än.*, tills appen har lagrat data för någon nod.
 
-**Settings → Backup & Restore** writes the connected node's whole configuration to a file with
-**Export configuration**, and reads a saved file back in with **Import configuration**.
-Traffic Management settings are exported but not applied on import. Export before a factory
-reset, or to copy one node's setup onto another. The section is shown for your
-own node only, not over remote admin.
+### Avancerat
 
-The same section backs up the app's own data for a node: its messages and nodes as stored in the
-app, not the node's settings.
-
-- **Back up app data** saves that data to a file named after the node and the date.
-- **Restore app data** replaces the app's messages and nodes for that node with a backup, after a
-  confirmation. It accepts only an undamaged backup made by an app with the same database version.
-  The restore takes effect after you restart the app and reconnect to that node.
-
-Both disconnect the node first, after asking, and act on the data of the node that was connected.
-With no node connected they act on the most recently connected node. They stay disabled, with
-the line _Connect to a radio first. There is no app data to back up or restore yet._, until the
-app has stored data for some node.
-
-### Advancerat
-
-**Settings → Advanced** collects the tools that read or rewrite local state, and is likewise shown
-for your own node only: **Firmware Update** on OTA-capable hardware, **Clean Node Database**,
-**TAK Server**, **Local Mesh Discovery**, and the **Debug Panel**.
+**Inställningar → Avancerat** samlar verktygen som läser eller skriver om lokalt tillstånd, och visas likaså bara för din egen nod: **Firmware-uppdatering** på OTA-kapabel hårdvara, **Rensa noddatabas**, **TAK-server**, **Lokal mesh-upptäckt** och **Felsökningspanelen**.
 
 #### Rensa noddatabas
 
-Prunes nodes from your node database — from the app's copy _and_ from the node's own, so this is
-not a display-only cleanup. The two filters combine rather than acting separately; the screen puts
-it as _Selections are additive_.
+Rensar noder från din noddatabas — från appens kopia *och* från nodens egen, så det här är inte bara en städning i visningen. De två filtren kombineras i stället för att verka var för sig; skärmen formulerar det som *Urvalen är additiva*.
 
-- **Clean up nodes last seen older than N days** — always applied. The slider runs from 7 days to
-  365 and starts at 30; with **Clean up only unknown nodes** turned on, its floor drops to 0.
-- **Clean up only unknown nodes** — narrows the same purge to nodes that never sent their user
-  info. The age limit still applies on top of it.
+- **Rensa noder som senast sågs för mer än N dagar sedan** — används alltid. Reglaget går från 7 dagar till 365 och startar på 30; med **Rensa bara okända noder** påslaget sjunker dess golv till 0.
+- **Rensa bara okända noder** — begränsar samma rensning till noder som aldrig skickat sin användarinformation. Åldersgränsen gäller fortfarande ovanpå det.
 
-The screen lists the nodes queued for deletion as you move the filters. **Clean Now** carries the
-purge out, after one more confirmation, and it can't be undone. Favorited nodes, ignored nodes,
-and nodes with a public key heard in the last seven days are never removed, whatever the filters
-say — that is why the queued list can be shorter than you expect.
+Skärmen listar noderna som köat för borttagning när du flyttar filtren. **Rensa nu** genomför rensningen, efter ytterligare en bekräftelse, och den kan inte ångras. Favoritnoder, ignorerade noder och noder med en publik nyckel som hörts under de senaste sju dagarna tas aldrig bort, oavsett filtren — därför kan kölistan vara kortare än du väntar dig.
 
-#### Felsökningspanel
+#### Felsökningspanelen
 
-Opens the **Packets** and **App logs** tabs for viewing, filtering, and exporting diagnostic output. See [Debug Logs](debug-logs) for the full walkthrough.
+Öppnar flikarna **Paket** och **Apploggar** för att visa, filtrera och exportera diagnostikutdata. Se [Felsökningsloggar](debug-logs) för hela genomgången.
 
-### App Settings
+### Appinställningar
 
-The **App** section of the **Settings** screen configures the app rather than the node, and
-appears only when your own node is selected. It holds, in order:
+Avsnittet **App** på skärmen **Inställningar** konfigurerar appen snarare än noden, och visas bara när din egen nod är vald. Det innehåller, i ordning:
 
-- **Allow analytics and crash reporting.** — opt in or out of diagnostics. Google Play build only.
-- **Provide phone location to mesh** — share this phone's position when the node has no GPS fix.
-  It needs precise location: with approximate location allowed, turning it on asks for precise.
-  While the phone lies still its GPS rests: after three fixes in a row in the same area, at the precision your node shares its position at, the app stops asking for location until the phone moves, and the node keeps broadcasting the last position. The GPS stays on when no channel shares a position, at full precision, on the Lost and Found role, or on a phone with no motion sensor.
-- **Compact encoding for Cyrillic** — how look-alike characters in names are handled.
-- **Language**, **Theme**, and **Units**. **Units** is metric, imperial, or follow the system, and
-  is the entry [Units & Locale](units-and-locale) sends you to.
-- **Show full message timestamps**.
-- **Device DB cache limit**, which sets how much history is kept.
-- **Export rangetest packets**, **Export all packets** and **Export node database**.
-- **Node Layout** — how much detail each row of the node list shows.
-- **Wi-Fi Provisioning for mPWRD-OS** — see [Connections](connections).
-- **Message Filter** — hides incoming messages that contain words you list. With no words
-  configured it does nothing.
-- **System AI** — appears only where app functions are available; see
-  [App Functions](app-functions).
+- **Tillåt analys och kraschrapportering.** — välj in eller ut för diagnostik. Endast Google Play-versionen.
+- **Ange telefonens plats till meshnätet** — dela telefonens position när noden saknar GPS-fix. Det kräver exakt plats: om ungefärlig plats är tillåten frågar appen efter exakt när du slår på det. Medan telefonen ligger still vilar dess GPS: efter tre fix i rad i samma område, med den precision som din nod delar sin position med, slutar appen fråga efter plats tills telefonen rör sig, och noden fortsätter sända den senaste positionen. GPS:en förblir på när ingen kanal delar en position, med full precision, på rollen Hittat och förlorat, eller på en telefon utan rörelsesensor.
+- **Kompakt kodning för kyrilliska** — hur likartade tecken i namn hanteras.
+- **Språk**, **Tema** och **Enheter**. Förutom ljust, mörkt och dynamiskt har **Tema** två **svartvita** teman (ljust: vit bakgrund och mörk text, mörkt: svart bakgrund och ljus text). I dem är hela appens inre i nyanser av grått, inklusive signal, diagram, nodfärger och kartan. Dialoger och menyer kan fortfarande visa några färger. **Enheter** är metriska, imperiska eller följer systemet, och är posten som [Enheter & språkinställning](units-and-locale) hänvisar till.
+- **Visa fullständiga tidsstämplar för meddelanden**.
+- **Gräns för enhetens DB-cache**, som styr hur mycket historik som sparas.
+- **Exportera räckviddstestpaket**, **Exportera alla paket** och **Exportera noddatabas**.
+- **Nodlayout** — hur mycket detalj varje rad i nodlistan visar.
+- **Wi-Fi-konfigurering för mPWRD-OS** — se [Anslutningar](connections).
+- **Meddelandefilter** — döljer inkommande meddelanden som innehåller ord du anger. Utan några ord konfigurerade gör det ingenting.
+- **Systemets AI** — visas bara där appfunktioner finns; se [Appfunktioner](app-functions).
 
-A **Permissions** section sits above **App**, so a user who skipped a permission during
-onboarding can get back to it. **Information** sits below it, with **Show Introduction**,
-**App Notifications**, **System Settings**, **About**, the app version, and **Chirpy Hop**,
-the runner game. **Help & Documentation** closes the screen.
+Ett avsnitt **Behörigheter** ligger ovanför **App**, så att en användare som hoppade över en behörighet under introduktionen kan komma tillbaka till den. **Information** ligger under det, med **Visa introduktionen**, **Appaviseringar**, **Systeminställningar**, **Om**, appversionen och **Chirpy Hop**, löpspelet. **Hjälp & dokumentation** avslutar skärmen.
 
 ### Om
 
-**Settings → About** carries the app's own identity rather than the node's, in three sections:
+**Inställningar → Om** visar appens egen identitet i stället för nodens, i tre avsnitt:
 
-- **What is MT_SW?** — a short description of the project.
-- **Apps** — opens with **Need Hardware?**, a rotating carousel of popular devices that links out
-  to where to buy one. It also lists the GitHub repository, the running app version, and
-  **Acknowledgements** (see the next section).
-- **Project information** — links to the website, to this documentation, and to the GNU GPL v3
-  license the app is released under.
+- **Vad är MT_SW?** — en kort beskrivning av projektet.
+- **Appar** — öppnas med **Behöver du hårdvara?**, en roterande karusell med populära enheter som länkar till var man kan köpa en. Den listar också GitHub-förrådet, den körande appversionen och **Erkännanden** (se nästa avsnitt).
+- **Projektinformation** — länkar till webbplatsen, till den här dokumentationen och till GNU GPL v3-licensen som appen släpps under.
 
-The footer states the copyright and that the app is free software with no warranty, which you
-may redistribute under the same license.
+Sidfoten anger upphovsrätten och att appen är fri programvara utan garanti, som du får vidaredistribuera under samma licens.
 
-### Bekräftelser
+### Erkännanden
 
-Reached from **About**, this lists every open-source library the app ships, with its license,
-generated at build time by AboutLibraries.
+Nås från **Om** och listar varje öppen källkodsbibliotek som appen levererar, med dess licens, genererad vid bygget av AboutLibraries.
 
-### Troubleshooting remote admin
+### Felsökning av fjärradministration
 
-- **"Could not reach node — try again or move closer."** The target may be out of range or offline, or it doesn't list your node's public key as an admin key. Check the **Admin Key** entries on the target node.
-- **"Connect to a radio to administer remote nodes."** Your own node isn't connected. Reconnect it from the [Connections](connections) screen.
-- **Changes not applying** — some settings require a reboot to take effect. Try the Reboot action after saving.
-- **"No confirmation from …"** on **Contacts and favorites.** The acknowledgement can be lost on a busy mesh even when the change applied. These changes are safe to send again.
-- **A node removed from a remote node still shows in an app connected to it.** The remote node's firmware doesn't tell its connected clients about the removal, so they keep showing the removed node.
+- **"Kunde inte nå noden — försök igen eller kom närmare."** Målet kan vara utom räckhåll eller offline, eller så listar det inte din nods publika nyckel som administratörsnyckel. Kontrollera posterna **Administratörsnyckel** på målnoden.
+- **"Anslut till en radio för att administrera fjärrnoder."** Din egen nod är inte ansluten. Anslut den igen från skärmen [Anslutningar](connections).
+- **Ändringar slår inte igenom** — vissa inställningar kräver en omstart för att gälla. Prova åtgärden Starta om efter att du sparat.
 
-## Related Topics
+## Relaterade ämnen
 
-- [Settings — Radio & User](settings-radio-user) — core node and user profile settings
-- [Module configuration reference](https://meshtastic.org/docs/configuration/module) — detailed module docs on meshtastic.org
-- [FAQ](https://meshtastic.org/docs/faq/) — common questions on meshtastic.org
+- [Inställningar — Radio & användare](settings-radio-user) — kärninställningar för nod och användarprofil
+- [Referens för modulkonfiguration](https://meshtastic.org/docs/configuration/module) — detaljerad modulinformation på meshtastic.org
+- [FAQ](https://meshtastic.org/docs/faq/) — vanliga frågor på meshtastic.org

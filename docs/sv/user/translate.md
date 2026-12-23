@@ -1,98 +1,98 @@
 ---
-title: Translate the App
+title: Översätt appen
 parent: User Guide
 nav_order: 17
 last_updated: 2026-10-21
-description: How the app and its documentation are translated via Crowdin, and guidelines for contributing translations.
+description: Hur appen och dess dokumentation översätts via Crowdin, och riktlinjer för att bidra med översättningar.
 aliases:
   - translate
   - crowdin
   - localization
 ---
 
-# Translate the App
+# Översätt appen
 
-The app and its in-app docs are translated on Crowdin — this page shows how to contribute. The app uses [Crowdin](https://crowdin.com/) to manage community translations for both the user interface and in-app documentation.
+Appen och dess dokumentation i appen översätts på Crowdin. Den här sidan visar hur du bidrar. Appen använder [Crowdin](https://crowdin.com/) för att hantera gemenskapens översättningar av både användargränssnittet och dokumentationen i appen.
 
-## What Gets Translated
+## Vad som översätts
 
-| Resource          | Source Location                                             | Anteckningar                                                                           |
-| ----------------- | ----------------------------------------------------------- | -------------------------------------------------------------------------------------- |
-| UI strings        | `core/resources/composeResources/values/strings.xml`        | Buttons, labels, messages, and all user-visible text                                   |
-| Setting names     | `core/resources/composeResources/values/schema_strings.xml` | Names and descriptions of the node's settings, generated from the MT_SW protobufs |
-| User Guide pages  | `docs/en/user/*.md`                                         | In-app documentation shown in Help & Documentation                 |
-| Fastlane metadata | `fastlane/metadata/android/en-US/`                          | Google Play listing title, description, and changelogs                                 |
+| Resurs | Källplats | Anmärkningar |
+|---|---|---|
+| Textsträngar i gränssnittet | `core/resources/composeResources/values/strings.xml` | Knappar, etiketter, meddelanden och all text som användaren ser |
+| Namn på inställningar | `core/resources/composeResources/values/schema_strings.xml` | Namn och beskrivningar av nodens inställningar, genererade från mesh-protobufarna |
+| Sidor i användarguiden | `docs/en/user/*.md` | Dokumentation i appen, visas under Hjälp och dokumentation |
+| Metadata för Fastlane | `fastlane/metadata/android/en-US/` | Titel, beskrivning och ändringslistor för Google Play-listan |
 
-> ℹ️ **Note:** Developer Guide pages are English-only. Code-focused documentation targeting contributors is not translated.
+> ℹ️ **Obs:** Sidorna i utvecklarguiden finns bara på engelska. Kodinriktad dokumentation för bidragsgivare översätts inte.
 
-## How to Contribute
+## Så bidrar du
 
-1. **Visit the Crowdin project.** Open the [MT_SW Android Crowdin project](https://crowdin.com/project/meshtastic-android) and sign in or create a free account.
-2. **Choose your language.** Select an existing language or request a new one by opening a [GitHub issue](https://github.com/meshtastic/Meshtastic-Android/issues/new).
-3. **Translate strings.** Crowdin shows the English source on the left and your translation on the right. Translate each string and save.
-4. **Review context.** Many strings include screenshots or context comments — check these to understand where the text appears in the app. A scheduled job pulls translations from Crowdin and opens a pull request; they ship once a maintainer merges it and a new build goes out.
+1. **Besök Crowdin-projektet.** Öppna [det ursprungliga appens Crowdin-projekt](https://crowdin.com/project/meshtastic-android) och logga in eller skapa ett gratis konto.
+2. **Välj ditt språk.** Välj ett befintligt språk eller begär ett nytt genom att öppna ett ärende i det ursprungliga projektet på [GitHub](https://github.com/meshtastic/Meshtastic-Android/issues/new). Översättningarna körs i det ursprungliga appens projekt. För sådant som gäller MT_SW själv, rapportera till oss: Inställningar → Rapportera fel eller idé.
+3. **Översätt textsträngarna.** Crowdin visar den engelska källtexten till vänster och din översättning till höger. Översätt varje sträng och spara.
+4. **Granska sammanhanget.** Många strängar har skärmbilder eller kommentarer om sammanhanget. Kontrollera dessa för att förstå var texten syns i appen. Ett schemalagt jobb hämtar översättningar från Crowdin och öppnar en pull request. De kommer ut när en underhållare har godkänt den och en ny version har släppts.
 
-> 💡 **Tip:** Keep translations short. UI strings often appear in buttons, chips, or narrow columns. If a translation is significantly longer than the English original, consider abbreviating where the meaning stays clear.
+> 💡 **Tips:** Håll översättningarna korta. Gränssnittstexter syns ofta i knappar, chips eller smala kolumner. Om en översättning är betydligt längre än den engelska originaltexten kan du förkorta den, så länge betydelsen är tydlig.
 
-## Adding a New Language
+## Lägga till ett nytt språk
 
-If your language is not listed on Crowdin:
+Om ditt språk inte finns på Crowdin:
 
-1. Open an issue on [GitHub](https://github.com/meshtastic/Meshtastic-Android/issues/new) requesting the new locale.
-2. A maintainer adds the language to the Crowdin project.
-3. Once added, you can begin translating. The app offers every language that has a strings folder, so the first sync that brings yours in adds it to the app.
+1. Öppna ett ärende i det ursprungliga projektet på [GitHub](https://github.com/meshtastic/Meshtastic-Android/issues/new) och begär den nya språkversionen.
+2. En underhållare lägger till språket i Crowdin-projektet.
+3. När språket har lagts till kan du börja översätta. Appen erbjuder alla språk som har en mapp med textsträngar, så den första synkroniseringen som tar med ditt språk lägger till det i appen.
 
-## How Translations Are Organized
+## Så är översättningarna ordnade
 
-The Android app uses **Compose Multiplatform resources** for all user-visible strings:
+Android-appen använder **Compose Multiplatform-resurser** för all text som användaren ser:
 
 ```text
 core/resources/composeResources/
-├── values/              ← English (default)
+├── values/              ← engelska (standard)
 │   └── strings.xml
-├── values-de/           ← German
+├── values-de/           ← tyska
 │   └── strings.xml
-├── values-fr/           ← French
+├── values-fr/           ← franska
 │   └── strings.xml
 └── ...
 ```
 
-In-app documentation follows a similar pattern under `docs/`:
+Dokumentationen i appen följer ett liknande mönster under `docs/`:
 
 ```text
 docs/
-├── en/user/             ← English source (default)
+├── en/user/             ← engelsk källtext (standard)
 │   ├── onboarding.md
 │   └── ...
-├── fr/user/             ← French
+├── fr/user/             ← franska
 │   ├── onboarding.md
 │   └── ...
-├── de/user/             ← German
+├── de/user/             ← tyska
 │   └── ...
 └── ...
 ```
 
-App strings and doc pages use the same locale names, so `values-de` and `docs/de` hold the same language. Most are a bare language code, which covers every region of that language. A few name a region or script where the language needs it: `pt-rBR` (Portuguese, Brazil), `zh-rTW` (Chinese, Traditional, where plain `zh` is Simplified), and `b+sr+Latn` for Serbian in Latin script, where plain `sr` is Cyrillic. Serbian Latin app strings are on hold for now; its doc pages are translated as usual. Norwegian Bokmål is `nb`.
+Textsträngarna i appen och sidorna i dokumentationen använder samma språkkoder, så `values-de` och `docs/de` innehåller samma språk. De flesta är en ren språkkod, som täcker alla regioner för språket. Några anger en region eller ett skriftsystem där språket kräver det: `pt-rBR` (portugisiska, Brasilien), `zh-rTW` (kinesiska, traditionell, där vanlig `zh` är förenklad) och `b+sr+Latn` för serbiska med latinsk skrift, där vanlig `sr` är kyrilliska. Serbisk latinsk text i appen är pausad just nu. Dess dokumentationssidor översätts som vanligt. Norsk bokmål är `nb`.
 
-The app follows your phone's language unless you pick one under **Language** in the app's settings.
+Appen följer telefonens språk om du inte väljer ett under **Språk** i appens inställningar.
 
-A page that came from Crowdin is labeled **Community translated** under its title in the app. If a page has no Crowdin translation for your language, the Google-flavor Android build machine-translates the English source on the fly and labels it **Auto-translated** instead; FOSS and desktop builds show the English page. Your Crowdin translation replaces the machine one as soon as it lands.
+En sida som kommer från Crowdin har etiketten **Översatt av gemenskapen** under sin titel i appen. Om en sida saknar Crowdin-översättning för ditt språk, översätter Google-versionen av Android-appen den engelska källtexten automatiskt när sidan öppnas, och etiketten blir **Automatiskt översatt**. FOSS- och skrivbordsversionerna visar den engelska sidan. Din Crowdin-översättning ersätter den maskinöversatta texten så snart den kommer ut.
 
-## Translation Guidelines
+## Riktlinjer för översättning
 
-- **Do not translate** technical terms like "LoRa", "MQTT", "BLE", "TAK", "SNR", or "RSSI" — these are universal.
-- **Keep placeholders intact.** Strings like `%1$s` or `%d` are filled in at runtime. Do not remove or reorder them unless the grammar of your language requires it.
-- **Match tone.** The app uses a friendly, direct voice. Avoid overly formal language.
-- **Test if possible.** Switch your phone's language and open the app to see how translations look in context.
+- **Översätt inte** tekniska termer som "LoRa", "MQTT", "BLE", "TAK", "SNR" eller "RSSI". De är allmänt använda.
+- **Behåll platshållarna.** Strängar som `%1$s` eller `%d` fylls i vid körning. Ta inte bort eller ändra ordningen på dem, om inte språkets grammatik kräver det.
+- **Håll tonen.** Appen använder en vänlig och rak ton. Undvik alltför formellt språk.
+- **Testa om det går.** Byt språk på telefonen och öppna appen för att se hur översättningarna ser ut i sitt sammanhang.
 
-## Questions?
+## Frågor?
 
-If you have questions about a specific string's context or need help getting started, open a discussion on the [MT_SW GitHub Discussions](https://github.com/orgs/meshtastic/discussions) page.
+Om du har frågor om sammanhanget för en viss sträng eller behöver hjälp att komma igång, öppna en diskussion på det ursprungliga projektets sida [GitHub Discussions](https://github.com/orgs/meshtastic/discussions).
 
-Thank you for helping expand the reach of MT_SW.
+Tack för att du hjälper till att sprida MT_SW längre.
 
-## Related Topics
+## Relaterade ämnen
 
-- [Units & Locale](units-and-locale) — how the app picks number, date, and unit formats for your region
-- [Help & Documentation](help-and-docs) — the in-app docs browser these pages are published to
-- [Onboarding](onboarding) — where a new user first meets the translated strings
+- [Enheter och språkinställningar](units-and-locale) — hur appen väljer format för tal, datum och enheter för din region
+- [Hjälp och dokumentation](help-and-docs) — dokumentationsläsaren i appen där dessa sidor publiceras
+- [Kom igång](onboarding) — där en ny användare först möter de översatta texterna
