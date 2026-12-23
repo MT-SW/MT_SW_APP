@@ -55,6 +55,7 @@ import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.LocalMinimumInteractiveComponentSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
@@ -1704,6 +1705,9 @@ private fun RowScope.DeviceModeLabel(icon: ImageVector, label: String) {
     Text(label, maxLines = 2, textAlign = TextAlign.Center, modifier = Modifier.weight(1f, fill = false))
 }
 
+private val HINT_BUTTON_HEIGHT = 32.dp
+private val HINT_BUTTON_PADDING = PaddingValues(horizontal = 12.dp, vertical = 4.dp)
+
 /** How to get MT_SW_FIRMWARE: a version picked from the list in this updater, or a file downloaded from GitHub. */
 @Composable
 private fun FirmwareDownloadHint(onPickFromList: (() -> Unit)?) {
@@ -1725,24 +1729,37 @@ private fun FirmwareDownloadHint(onPickFromList: (() -> Unit)?) {
                     modifier = Modifier.weight(1f),
                 )
             }
-            ButtonRow {
-                if (onPickFromList != null) {
-                    Button(
-                        onClick = {
-                            Logger.i { "Firmware update: MT_SW_FIRMWARE list opened from the hint" }
-                            onPickFromList()
-                        },
-                    ) {
-                        Text(stringResource(Res.string.firmware_update_get_pick))
+            // Low, compact buttons: the card is only a hint and must not take much of the screen.
+            CompositionLocalProvider(LocalMinimumInteractiveComponentSize provides HINT_BUTTON_HEIGHT) {
+                ButtonRow {
+                    if (onPickFromList != null) {
+                        Button(
+                            onClick = {
+                                Logger.i { "Firmware update: MT_SW_FIRMWARE list opened from the hint" }
+                                onPickFromList()
+                            },
+                            modifier = Modifier.height(HINT_BUTTON_HEIGHT),
+                            contentPadding = HINT_BUTTON_PADDING,
+                        ) {
+                            Text(
+                                stringResource(Res.string.firmware_update_get_pick),
+                                style = MaterialTheme.typography.labelMedium,
+                            )
+                        }
                     }
-                }
-                OutlinedButton(
-                    onClick = {
-                        Logger.i { "Firmware update: link to the MT_SW_FIRMWARE releases opened" }
-                        uriHandler.openUri(FIRMWARE_RELEASES_URL)
-                    },
-                ) {
-                    Text(stringResource(Res.string.firmware_update_get_download))
+                    OutlinedButton(
+                        onClick = {
+                            Logger.i { "Firmware update: link to the MT_SW_FIRMWARE releases opened" }
+                            uriHandler.openUri(FIRMWARE_RELEASES_URL)
+                        },
+                        modifier = Modifier.height(HINT_BUTTON_HEIGHT),
+                        contentPadding = HINT_BUTTON_PADDING,
+                    ) {
+                        Text(
+                            stringResource(Res.string.firmware_update_get_download),
+                            style = MaterialTheme.typography.labelMedium,
+                        )
+                    }
                 }
             }
         }
