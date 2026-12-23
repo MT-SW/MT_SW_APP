@@ -39,6 +39,7 @@ import org.meshtastic.core.common.log.InMemoryLogBuffer
 import org.meshtastic.core.common.util.CommonUri
 import org.meshtastic.core.database.WebDatabaseAccess
 import org.meshtastic.core.database.webDatabaseAccess
+import org.meshtastic.core.repository.SosAlarmSounds
 import org.meshtastic.core.navigation.NotificationDeepLinks
 import org.meshtastic.core.navigation.rememberMultiBackstack
 import org.meshtastic.core.resources.Res
@@ -65,6 +66,7 @@ import org.meshtastic.web.platform.NotificationClicks
 import org.meshtastic.web.platform.SetUpWebImages
 import org.meshtastic.web.platform.WebDiagnostics
 import org.meshtastic.web.platform.WebLogControl
+import org.meshtastic.web.platform.WebSosAlarmSound
 import org.meshtastic.web.platform.WebStoredLog
 import org.meshtastic.web.platform.cacheLoadedResources
 import org.meshtastic.web.platform.requestPersistentStorage
@@ -143,6 +145,7 @@ fun main() {
     // The console, the buffer the Debug screen views and exports, and the copy kept across reloads.
     WebStoredLog.start()
     AppLogControls.current = WebLogControl
+    SosAlarmSounds.current = WebSosAlarmSound
     Logger.setLogWriters(listOf(platformLogWriter(), InMemoryLogBuffer, WebStoredLog, WebDiagnostics))
     WebDiagnostics.start()
     Logger.i { "Meshtastic Web — Starting" }
