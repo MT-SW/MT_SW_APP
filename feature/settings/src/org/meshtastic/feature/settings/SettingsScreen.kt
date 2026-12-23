@@ -176,6 +176,7 @@ fun SettingsScreen(
                 if (searching) {
                     SettingsSearchResultsInline(onNavigate = onNavigate)
                 } else {
+                    TvInfoRow()
                     RadioConfigSection(
                         state = state,
                         isManaged = localConfig.security?.is_managed ?: false,
