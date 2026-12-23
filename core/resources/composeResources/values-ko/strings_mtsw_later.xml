@@ -8,7 +8,7 @@
     <string name="later_schedule">전송 예약</string>
     <string name="auto_retry_title">자동 재전송</string>
     <string name="later_info">메시지는 이 기기에서 기다렸다가 상대를 다시 듣고 자리 비움이 아닐 때(채널에서는 지정한 시각에만), 또는 정한 시각에 전송됩니다. 앱이 실행 중이고 무전기에 연결되어야 하며, 아니면 나중에 전송됩니다. 입력창 위에서 취소할 수 있습니다. 백업에는 포함되지 않습니다.</string>
-    <string name="auto_retry_info">오류 후에는 네트워크 패킷 2개를 받으면 한 번 보냅니다. 계속 실패하면 5개, 10개, 이후에는 항상 15개를 기다립니다. 성공하면 2개로 돌아갑니다. 한 번에 하나씩, 최근 24시간 메시지만. 확인 응답만 사라진 경우 상대가 두 번 받을 수 있습니다.</string>
+    <string name="auto_retry_info">오류 후에는 네트워크 패킷 2개를 받으면 한 번 보냅니다. 계속 실패하면 5개, 10개, 이후에는 항상 15개를 기다립니다. 성공하면 2개로 돌아갑니다. 한 번에 하나씩, 최근 24시간 메시지만. 확인 응답만 사라진 경우 상대가 두 번 받을 수 있습니다. 한 사람과의 대화에서만 동작하며 채널에서는 동작하지 않습니다.</string>
     <string name="auto_retry_turn_off">자동 재전송 끄기</string>
     <string name="auto_retry_turn_on">자동 재전송 켜기</string>
 </resources>

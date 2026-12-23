@@ -165,7 +165,7 @@ Lorsque le bouton SOS est maintenu enfoncé, un grand bouton pulsant apparaît a
 
 Le message attend sur cet appareil et part quand la radio réentend la personne et qu'elle n'est pas marquée absente (dans un canal : seulement à une heure), ou à l'heure choisie. L'application doit fonctionner et être connectée à la radio ; sinon il part plus tard. On peut l'annuler au-dessus du champ de saisie. Il n'est pas dans les sauvegardes.
 
-Après une erreur, l'application attend 2 paquets du réseau et envoie une fois ; après d'autres échecs elle en attend 5, 10 puis toujours 15. Une réussite revient à 2. Un message à la fois, des dernières 24 heures seulement. Si seule la confirmation s'est perdue, le destinataire peut le recevoir deux fois.
+Après une erreur, l'application attend 2 paquets du réseau et envoie une fois ; après d'autres échecs elle en attend 5, 10 puis toujours 15. Une réussite revient à 2. Un message à la fois, des dernières 24 heures seulement. Si seule la confirmation s'est perdue, le destinataire peut le recevoir deux fois. Seulement dans les conversations avec une personne, pas dans les canaux.
 
 ## Surveillance du nœud
 

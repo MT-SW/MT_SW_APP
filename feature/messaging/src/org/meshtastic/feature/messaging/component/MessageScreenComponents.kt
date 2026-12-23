@@ -468,6 +468,7 @@ fun MessageTopBar(
             )
         }
         MessageTopBarActions(
+            directChat = directChat,
             showQuickChat = showQuickChat,
             onToggleQuickChat = onToggleQuickChat,
             onNavigateToQuickChatOptions = onNavigateToQuickChatOptions,
@@ -511,6 +512,8 @@ private fun MessageTopBarActions(
     onToggleShowFiltered: () -> Unit,
     onNavigateToFilterSettings: () -> Unit,
     bulk: BulkActions?,
+    directChat: Boolean = true,
+    directChat: Boolean,
 ) {
     if (channelIndex == NodeAddress.PKC_CHANNEL_INDEX) {
         NodeKeyStatusIcon(hasPKC = true, mismatchKey = mismatchKey)
@@ -521,6 +524,7 @@ private fun MessageTopBarActions(
             Icon(imageVector = MeshtasticIcons.More, contentDescription = stringResource(Res.string.overflow_menu))
         }
         OverFlowMenu(
+            directChat = directChat,
             expanded = expanded,
             onDismiss = { expanded = false },
             showQuickChat = showQuickChat,
@@ -553,6 +557,7 @@ private fun OverFlowMenu(
     onToggleShowFiltered: () -> Unit,
     onNavigateToFilterSettings: () -> Unit,
     bulk: BulkActions?,
+    directChat: Boolean,
 ) {
     DropdownMenu(expanded = expanded, onDismissRequest = onDismiss) {
         if (bulk != null) BulkMenuGroup(bulk, onDismiss)
@@ -569,7 +574,8 @@ private fun OverFlowMenu(
             }
             FilterSettingsMenuItem(onDismiss, onNavigateToFilterSettings)
         }
-        AutoRetryMenuGroup(onDismiss)
+        // Channels are never retried, so the switch is not offered there.
+        if (directChat) AutoRetryMenuGroup(onDismiss)
     }
 }
 

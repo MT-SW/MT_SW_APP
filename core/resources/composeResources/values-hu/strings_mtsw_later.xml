@@ -8,7 +8,7 @@
     <string name="later_schedule">Küldés ütemezése</string>
     <string name="auto_retry_title">Automatikus újraküldés</string>
     <string name="later_info">Az üzenet ezen az eszközön vár, és akkor megy ki, amikor a rádió újra hallja az illetőt, és nincs távollévőnek jelölve (csatornán: csak adott időben), vagy a választott időben. Az alkalmazásnak futnia és a rádióhoz csatlakoznia kell; különben később megy ki. A beviteli mező felett törölhető. A biztonsági mentésekben nincs benne.</string>
-    <string name="auto_retry_info">Hiba után az alkalmazás 2 csomagot vár a hálózatból, és egyszer elküldi; további kudarcok után 5, 10, majd mindig 15 csomagot vár. A siker visszaáll 2-re. Egyszerre egy üzenet, csak az utolsó 24 órából. Ha csak a visszaigazolás veszett el, a címzett kétszer is megkaphatja.</string>
+    <string name="auto_retry_info">Hiba után az alkalmazás 2 csomagot vár a hálózatból, és egyszer elküldi; további kudarcok után 5, 10, majd mindig 15 csomagot vár. A siker visszaáll 2-re. Egyszerre egy üzenet, csak az utolsó 24 órából. Ha csak a visszaigazolás veszett el, a címzett kétszer is megkaphatja. Csak egy személlyel folytatott beszélgetésben, csatornákon nem.</string>
     <string name="auto_retry_turn_off">Automatikus újraküldés kikapcsolása</string>
     <string name="auto_retry_turn_on">Automatikus újraküldés bekapcsolása</string>
 </resources>
