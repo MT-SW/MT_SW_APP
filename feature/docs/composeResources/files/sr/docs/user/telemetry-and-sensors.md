@@ -1,0 +1,1 @@
+../../../../../../../docs/sr/user/telemetry-and-sensors.md

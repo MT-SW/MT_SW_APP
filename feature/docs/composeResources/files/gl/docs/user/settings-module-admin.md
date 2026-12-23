@@ -1,0 +1,1 @@
+../../../../../../../docs/gl/user/settings-module-admin.md

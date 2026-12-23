@@ -1,0 +1,1 @@
+../../../../../../../docs/hr/user/messages-and-channels.md
