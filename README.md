@@ -275,6 +275,8 @@ Natywny **Mesh Link Planer** (symulacja zasięgu radiowego, dostępny na Android
 ## Wersja w przeglądarce
 
 - Te same funkcje w przeglądarce; USB i Bluetooth działają w Chrome, Edge i Operze, tylko przez https albo na localhost.
+- Obejrzane kawałki mapy i terenu działają bez internetu (bez pobierania całego obszaru na zapas). Warstwy KML, KMZ i GeoJSON zostają po odświeżeniu strony.
+- Także w przeglądarce: syrena SOS, kilka zdjęć i zdjęcie z kamerki, odsłuch dzwonka, drukowanie etykiet, widok z kamery z nakładką sieci (telefon i tablet), aktualizacja urządzenia przez USB i Bluetooth, synchronizacja statystyk między radiami.
 - Dziennik: panel debugowania w aplikacji albo adres strony z dopiskiem `?log` (pobiera plik także wtedy, gdy aplikacja się nie uruchamia). Zostaje tylko w przeglądarce.
 - „Zgłoś błąd lub pomysł” (Funkcje MT_SW) pobiera plik z opisem i dziennikiem do dołączenia w grupie.
 - Symulacja łącza i panorama pobierają teren przez serwer strony, więc potrzebny jest `server.py` z tej samej wersji.
@@ -599,6 +601,8 @@ The native **Mesh Link Planner** (radio coverage simulation, available on Androi
 ## Browser version
 
 - The same features in a browser; USB and Bluetooth work in Chrome, Edge and Opera, only over https or on localhost.
+- Map and terrain already looked at work without internet (no downloading of a whole area ahead). KML, KMZ and GeoJSON layers stay after a reload.
+- Also in the browser: SOS siren, several photos and a photo from the camera, ringtone preview, label printing, camera view with the mesh overlay (phone and tablet), device update over USB and Bluetooth, statistics sync between radios.
 - Log: the debug panel in the app, or the page address with `?log` (saves a file even when the app does not start). It stays in the browser.
 - "Report a bug or idea" (MT_SW features) downloads one file with the note and the log, to attach in the group.
 - The link planner and the panorama fetch terrain through the page's server, so use the `server.py` of the same version.
