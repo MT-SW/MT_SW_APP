@@ -232,6 +232,7 @@ fun main(args: Array<String>) {
             installDesktopLogging(isDebug = DesktopBuildConfig.IS_DEBUG)
             RoomPoolTimeoutLog.install()
             Logger.i { "MT_SW_APP — Starting" }
+            DesktopUiWatchdog.start()
             createGraph<DesktopAppGraph>().also { AppGraphHolder.graph = it }
         }
         val accessors = remember {
