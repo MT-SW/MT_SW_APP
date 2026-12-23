@@ -91,6 +91,8 @@ class BackgroundLocationUseTest {
         override suspend fun samplesOnce(sessionId: Long): List<SignalSample> = emptyList()
 
         override suspend fun delete(sessionId: Long) = Unit
+
+        override suspend fun import(samples: List<SignalSample>): Boolean = false
     }
 
     private companion object {
