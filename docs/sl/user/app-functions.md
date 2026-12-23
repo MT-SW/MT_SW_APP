@@ -1,9 +1,9 @@
 ---
-title: App Functions
-parent: User Guide
+title: Funkcije aplikacije
+parent: Uporabniški priročnik
 nav_order: 19
 last_updated: 2026-10-21
-description: Expose mesh capabilities to the Android system and on-device AI assistants such as Gemini, so they can run mesh workflows without opening the app.
+description: Izpostavi zmožnosti mreže sistemu Android in pomočnikom umetne inteligence na napravi, kot je Gemini, da lahko poteke dela v mreži opravijo brez odpiranja aplikacije.
 aliases:
   - app-functions
   - system-ai
@@ -11,52 +11,52 @@ aliases:
   - assistant
 ---
 
-# App Functions
+# Funkcije aplikacije
 
-App Functions expose MT_SW capabilities to the Android system and to on-device AI assistants (such as Gemini) through the Android App Functions API. With them enabled, an assistant can discover and trigger mesh workflows for you — for example sending a message or checking your mesh status — without you opening the app. App Functions are available on **Google-flavor Android builds only**.
+Funkcije aplikacije izpostavijo zmožnosti MT_SW sistemu Android in pomočnikom umetne inteligence na napravi (na primer Gemini) prek vmesnika Android App Functions API. Ko so omogočene, lahko pomočnik za vas odkrije in sproži poteke dela v mreži, na primer pošiljanje sporočila ali preverjanje stanja mreže, brez da odprete aplikacijo. Funkcije aplikacije so na voljo **samo v Android gradnjah za Google**.
 
-> ℹ️ **Note:** This is separate from the in-app **Chirpy** assistant. App Functions let the _system_ AI assistant act on your mesh; Chirpy is a conversational assistant inside the MT_SW app itself.
+> ℹ️ **Opomba:** To je ločeno od pomočnika **Chirpy** v aplikaciji. Funkcije aplikacije omogočajo, da *sistemski* pomočnik umetne inteligence deluje z vašo mrežo; Chirpy je pogovorni pomočnik znotraj same aplikacije MT_SW.
 
-## Enabling App Functions
+## Vklop funkcij aplikacije
 
-Control App Functions from **Settings → System AI**. The screen has:
+Funkcije aplikacije upravljate v **Nastavitve → Sistemska umetna inteligenca**. Zaslon ima:
 
-- A **master toggle** labeled **"Allow AI access"**, with the subtitle _"Let system AI assistants (e.g. Gemini) discover and use mesh functions"_. When off, no functions are exposed to the system.
-- An **individual toggle for each function**, so you can expose only the capabilities you want.
+- **glavno stikalo** z oznako **»Dovoli dostop umetne inteligence«** in podnaslovom *»Naj sistemski pomočniki umetne inteligence (npr. Gemini) odkrijejo in uporabljajo funkcije mreže«*. Ko je izklopljeno, sistemu ni izpostavljena nobena funkcija;
+- **posamezno stikalo za vsako funkcijo**, tako da izpostavite samo tiste zmožnosti, ki jih želite.
 
-> ⚠️ **Important:** App Functions ship switched on. On a Google-flavor build the master toggle and every individual function, **Send message** included, start enabled — so an assistant can read your mesh data and send messages to your mesh until you turn **Allow AI access** off.
+> ⚠️ **Pomembno:** Funkcije aplikacije so ob namestitvi vklopljene. V gradnji za Google sta glavno stikalo in vsaka posamezna funkcija, vključno s **Pošlji sporočilo**, privzeto vklopljeni. To pomeni, da lahko pomočnik bere podatke vaše mreže in pošilja sporočila v vašo mrežo, dokler ne izklopite **Dovoli dostop umetne inteligence**.
 
-The functions are grouped into a **Write functions** section (functions that change something or send data to your mesh) and a **Read functions** section (functions that only return information).
+Funkcije so razvrščene v razdelek **Funkcije pisanja** (funkcije, ki kaj spremenijo ali pošljejo podatke v vašo mrežo) in razdelek **Funkcije branja** (funkcije, ki samo vrnejo podatke).
 
-![App Functions screen with master and per-function toggles](../../assets/screenshots/app-functions_settings.png)
+![Zaslon funkcij aplikacije z glavnim in posameznimi stikali](../../assets/screenshots/app-functions_settings.png)
 
-The screenshot has **Send message** and **Get recent messages** switched off to illustrate per-function control; a fresh install shows every switch on.
+Na posnetku zaslona sta stikali **Pošlji sporočilo** in **Pridobi nedavna sporočila** izklopljeni, da prikažemo nadzor po posameznih funkcijah; na novi namestitvi so vsa stikala vklopljena.
 
-### Write Functions
+### Funkcije pisanja
 
-| Function         | What it does                                                                                                                                                                                                                                |
-| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Send message** | Sends a text message to a contact (direct message) or to a channel. It refuses text over 228 bytes, and sends at most five messages a minute, so keep assistant-composed messages short. |
+| Funkcija | Kaj naredi |
+|----------|--------------|
+| **Pošlji sporočilo** | Pošlje besedilno sporočilo stiku (neposredno sporočilo) ali kanalu. Zavrne besedilo, daljše od 228 bajtov, in pošlje največ pet sporočil na minuto, zato naj bodo sporočila, ki jih sestavi pomočnik, kratka. |
 
-### Read Functions
+### Funkcije branja
 
-| Function                | What it returns                                                                    |
-| ----------------------- | ---------------------------------------------------------------------------------- |
-| **Get mesh status**     | Whether you're connected to a node, and how many nodes are online. |
-| **Get node list**       | The list of nodes on your mesh.                                    |
-| **Get channel info**    | Information about your channels.                                   |
-| **Get device status**   | Status of your connected node.                                     |
-| **Get node details**    | Detailed information about a specific node.                        |
-| **Get mesh metrics**    | Telemetry and metrics from your mesh.                              |
-| **Get recent messages** | Recent messages from your conversations.                           |
-| **Get unread summary**  | A summary of unread messages.                                      |
+| Funkcija | Kaj vrne |
+|----------|-----------------|
+| **Pridobi stanje mreže** | Ali ste povezani z vozliščem in koliko vozlišč je na spletu. |
+| **Pridobi seznam vozlišč** | Seznam vozlišč v vaši mreži. |
+| **Pridobi podatke o kanalih** | Podatke o vaših kanalih. |
+| **Pridobi stanje naprave** | Stanje povezanega vozlišča. |
+| **Pridobi podrobnosti vozlišča** | Podrobne podatke o določenem vozlišču. |
+| **Pridobi meritve mreže** | Telemetrijo in meritve iz vaše mreže. |
+| **Pridobi nedavna sporočila** | Nedavna sporočila iz vaših pogovorov. |
+| **Pridobi povzetek neprebranih** | Povzetek neprebranih sporočil. |
 
-## Privacy
+## Zasebnost
 
-> 🔒 **Privacy:** The **Send message** function lets an assistant send messages to your mesh on your behalf, and the read functions expose node, message, and metric data to it. Because all of them start enabled, the choice you make here is what to turn off rather than what to turn on. Each function has its own toggle, and **Allow AI access** turns all of them off at once.
+> 🔒 **Zasebnost:** Funkcija **Pošlji sporočilo** omogoča pomočniku, da v vaše ime pošilja sporočila v vašo mrežo, funkcije branja pa mu razkrijejo podatke o vozliščih, sporočilih in meritvah. Ker so vse privzeto vklopljene, je izbira, ki jo tukaj naredite, to, kaj izklopiti, ne pa kaj vklopiti. Vsaka funkcija ima svoje stikalo, **Dovoli dostop umetne inteligence** pa izklopi vse hkrati.
 
-## Related Topics
+## Povezane teme
 
-- [Messages & Channels](messages-and-channels) — sending messages directly in the app
-- [Nodes](nodes) — the node list the read functions draw from
-- [Node Metrics](node-metrics) — the telemetry behind Get mesh metrics
+- [Sporočila in kanali](messages-and-channels) — neposredno pošiljanje sporočil v aplikaciji
+- [Vozlišča](nodes) — seznam vozlišč, iz katerega berejo funkcije branja
+- [Meritve vozlišč](node-metrics) — telemetrija, na kateri temelji funkcija Pridobi meritve mreže

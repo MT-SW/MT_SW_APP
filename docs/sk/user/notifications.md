@@ -1,9 +1,9 @@
 ---
-title: Notifications
-parent: User Guide
+title: Upozornenia
+parent: Používateľská príručka
 nav_order: 18
 last_updated: 2026-12-22
-description: What each MT_SW notification is for, how to silence one kind without the others, and what you can do from a message notification or a watch.
+description: Na čo slúži každé upozornenie MT_SW, ako vypnúť jeden druh bez ostatných a čo môžete urobiť z upozornenia na správu alebo z hodiniek.
 aliases:
   - notifications
   - notification-channels
@@ -11,68 +11,75 @@ aliases:
   - smartwatch
 ---
 
-# Notifications
+# Upozornenia
 
-MT_SW posts a notification when something on the mesh needs you while the app is out of sight: a message, a new node, a low battery, or a notice from your node. Each kind is its own Android notification category, so you can silence one and keep the rest.
+MT_SW zobrazí upozornenie, keď si niečo v sieti vyžaduje vašu pozornosť, a aplikácia nie je na očiach: správu, nový uzol, nízku batériu alebo oznámenie z vášho uzla. Každý druh je samostatná kategória upozornení systému Android, takže môžete jeden vypnúť a ostatné nechať zapnuté.
 
-## Notification categories
+## Kategórie upozornení
 
-To see the categories, tap **App Notifications** in the **Information** section of **Settings**. It opens Android's notification settings for MT_SW, where the categories sit in three groups.
+Kategórie zobrazíte klepnutím na **Upozornenia aplikácie** v sekcii **Informácie** v **Nastaveniach**. Otvorí sa nastavenie upozornení systému Android pre MT_SW, kde sú kategórie rozdelené do troch skupín.
 
-| Group      | Category                                                        | Posted for                                                                      | Tapping it opens                                          |
-| ---------- | --------------------------------------------------------------- | ------------------------------------------------------------------------------- | --------------------------------------------------------- |
-| Správy     | Direct message notifications                                    | A message sent directly to you                                                  | The conversation                                          |
-| Správy     | Broadcast message notifications                                 | A message on one of your channels                                               | The channel                                               |
-| Správy     | Reaction notifications                                          | An emoji reaction to a message in one of your conversations                     | The conversation                                          |
-| Správy     | Waypoint notifications                                          | A waypoint shared on the mesh, or a geofence crossing                           | The waypoint on the map                                   |
-| Správy     | Notifikácie upozornení                                          | A critical alert from a node                                                    | The conversation                                          |
-| Mesh       | Notifikácie nových uzlov                                        | A node heard for the first time                                                 | The node's details, or the node list when several are new |
-| Mesh       | Mesh invitation notifications                                   | An invitation to join a nearby mesh                                             | Local Mesh Discovery                                      |
-| Mesh       | Upozornenia o slabej batérii (obľúbene uzle) | A favorite node's battery running low                                           | The node's details                                        |
-| Zariadenie | Notifikácie zo služby                                           | The connection to your node while the app runs in the background                | The app                                                   |
-| Zariadenie | Upozornenia o slabej batérii                                    | Your node's battery running low                                                 | The node's details                                        |
-| Zariadenie | Radio notifications                                             | Notices from your node, such as key verification requests and security warnings | The app                                                   |
-| Zariadenie | Update and connection notifications                             | A firmware update for your node, or a problem reconnecting to it                | Firmware update, or Connections                           |
+Na iPhone/iPad sa tento riadok volá **Upozornenia (v nastaveniach iPhone)** a otvorí stránku aplikácie v nastaveniach iPhonu. Sú tam systémové nastavenia upozornení (zvuk, bannery, odznak, uzamknutá obrazovka) a prepínače, ktoré udalosti zobrazia upozornenie: priama správa, nové uzly, nízka batéria, reakcie, body trasy a zvuk, keď je aplikácia otvorená. Zmena v nastaveniach iPhonu sa prejaví okamžite a zmeny, ktoré vykoná sama aplikácia (napríklad automatické vypnutie upozornení na nové uzly pri podujatí), sa zobrazia tam.
 
-By default, direct messages, alerts and notices from your node pop up on screen, mesh invitations and the service notification arrive without a sound, and the rest make a sound. Android keeps whatever you change on a category, and the app cannot change it back.
+| Skupina | Kategória | Zobrazí sa pri | Klepnutie otvorí |
+|---|---|---|---|
+| Správy | Upozornenia na priame správy | Správa poslaná priamo vám | Konverzáciu |
+| Správy | Upozornenia na všeobecné správy | Správa v jednom z vašich kanálov | Kanál |
+| Správy | Upozornenia na reakcie | Emoji reakcia na správu v jednej z vašich konverzácií | Konverzáciu |
+| Správy | Upozornenia na body trasy | Bod trasy zdieľaný v sieti alebo prechod geoohraničením | Bod trasy na mape |
+| Správy | Upozornenia na výstrahy | Kritická výstraha z uzla | Konverzáciu |
+| Sieť | Upozornenia na nové uzly | Uzol, ktorý je prvýkrát zachytený | Podrobnosti o uzle, alebo zoznam uzlov, ak je nových viac |
+| Sieť | Strážca uzla | Uzol je ticho dlhšie, ako je nastavené pre neho v strážcovi | Podrobnosti o uzle |
+| Sieť | Upozornenia na pozvánky do siete | Pozvánka na pripojenie k blízkej sieti | Miestne objavovanie siete |
+| Sieť | Upozornenia na nízku batériu (obľúbené uzly) | Batéria obľúbeného uzla je takmer vybitá | Podrobnosti o uzle |
+| Zariadenie | Servisné upozornenia | Spojenie s vaším uzlom, keď aplikácia beží na pozadí | Aplikáciu |
+| Zariadenie | Upozornenia na nízku batériu | Batéria vášho uzla je takmer vybitá | Podrobnosti o uzle |
+| Zariadenie | Upozornenia rádia | Oznámenia z vášho uzla, napríklad žiadosti o overenie kľúčov a bezpečnostné varovania | Aplikáciu |
+| Zariadenie | Upozornenia na aktualizáciu a spojenie | Aktualizácia firmvéru pre váš uzol, alebo problém pri opätovnom pripojení | Aktualizáciu firmvéru, alebo Pripojenia |
 
-Alert notifications play an alarm sound. To let them through Do Not Disturb as well, open the category and allow it to override Do Not Disturb, which is the step [Getting Started](onboarding#critical-alerts-permission) offers during setup.
+Predvolene sa priame správy, výstrahy a oznámenia z vášho uzla zobrazia na obrazovke, pozvánky do siete a servisné upozornenie prichádzajú bez zvuku a ostatné vydávajú zvuk. Systém Android si zapamätá, čo zmeníte pri kategórii, a aplikácia to nemôže vrátiť späť.
 
-New nodes share one notification, which counts them and lists the newest five. It alerts at most once every 15 minutes and updates without a sound in between.
+Upozornenia na výstrahy prehrávajú alarmový zvuk. Ak ich chcete prepustiť aj cez režim Nerušiť, otvorte kategóriu a povoľte jej obchádzať režim Nerušiť. Tento krok ponúka [Začíname](onboarding#critical-alerts-permission) pri prvom nastavení.
 
-The service notification stays in the shade while MT_SW is connected in the background. It shows the connection state, and also shows progress while a firmware update or a preset scan runs. On Android 16 and newer you can turn it into a [Live Update](connections#live-update) that shows your mesh or one node in the status bar and in this notification, with a **Stop Live Update** action to end it.
+Nové uzly zdieľajú jedno upozornenie, ktoré ich počíta a vypíše najnovších päť. Upozorní najviac raz za 15 minút a medzitým sa aktualizuje bez zvuku.
 
-On a TV the app disconnects from your node when you leave it, once any firmware update or preset scan has finished, and reconnects when you open it again.
+Servisné upozornenie zostáva v paneli oznámení, kým je MT_SW pripojený na pozadí. Zobrazuje stav pripojenia a tiež priebeh počas aktualizácie firmvéru alebo hľadania predvolieb. Na Androide 16 a novšom z neho môžete urobiť [prispôsobivé upozornenie](connections#adaptive-notifications), ktoré zobrazí vašu sieť alebo jeden uzol v stavovom riadku.
 
-> ℹ️ **Note:** The Desktop app has no notification categories. It switches notifications from its own settings instead, described in [Notification Preferences](desktop#notification-preferences).
+Na televízore sa aplikácia po opustení odpojí od vášho uzla, keď sa dokončí aktualizácia firmvéru alebo hľadanie predvolieb, a pri opätovnom otvorení sa znovu pripojí.
 
-## When a message notifies you
+> ℹ️ **Poznámka:** Aplikácia pre počítač nemá kategórie upozornení. Upozornenia zapína a vypína vo vlastnom nastavení, ktoré je opísané v [Predvoľby upozornení](desktop#notification-preferences).
 
-One notification collects each conversation's recent messages. Whether a new message adds to it depends on where you are:
+## Kedy vás správa upozorní
 
-- **Reading that conversation:** nothing is posted, since the message is already on screen.
-- **In the app, on another screen:** the notification updates without a sound.
-- **Anywhere else:** the notification updates and alerts you as its category is set to.
+Jedno upozornenie zbiera posledné správy každej konverzácie. To, či nová správa pridá do upozornenia, závisí od toho, kde sa nachádzate:
 
-Muting a conversation or a channel stops its notifications, except for a message that mentions you. Muting a node stops its notifications even when it mentions you. How to mute is in [Messages & Channels](messages-and-channels). A critical alert still alerts you while you are reading its conversation, and only muting silences it. A channel muted on the radio is silenced on the phone too, except for a critical alert or a message that mentions you.
+- **Čítate tú konverzáciu:** nič sa nezobrazí, pretože správa je už na obrazovke.
+- **V aplikácii, na inej obrazovke:** upozornenie sa aktualizuje bez zvuku.
+- **Kdekoľvek inde:** upozornenie sa aktualizuje a upozorní vás podľa nastavenia svojej kategórie.
 
-## Acting from a notification
+Stlmenie konverzácie alebo kanála zastaví jej upozornenia, okrem správy, ktorá vás spomína. Stlmenie uzla zastaví jeho upozornenia aj vtedy, keď vás spomenie. Ako stlmiť, je opísané v [Správy a kanály](messages-and-channels). Kritická výstraha vás upozorní aj vtedy, keď čítate jej konverzáciu, a vypnúť ju môže iba stlmenie. Kanál stlmený na rádiu je stlmený aj v telefóne, okrem kritickej výstrahy alebo správy, ktorá vás spomína.
 
-A message notification has three actions:
+## Práca z upozornenia
 
-- **Reply** sends a message to that conversation without opening the app. The notification then updates to show your reply.
-- **Mark as read** clears the conversation's unread count and dismisses the notification.
-- **👍** reacts to the newest message with a thumbs-up.
+Upozornenie na správu má tri akcie:
 
-On Android 11 and newer, a message notification can also open as a floating bubble, described in [Conversation Bubbles](messages-and-channels#conversation-bubbles).
+- **Odpovedať** odošle správu do tej konverzácie bez otvorenia aplikácie. Upozornenie sa potom aktualizuje a zobrazí vašu odpoveď.
+- **Označiť ako prečítané** zruší počet neprečítaných v konverzácii a upozornenie zatvorí.
+- **👍** dá najnovšej správe palec nahor.
 
-## On a watch
+Na Androide 11 a novšom sa upozornenie na správu môže otvoriť ako plávajúca **bublina**, ktorá je opísaná v [Bubliny konverzácií](messages-and-channels#conversation-bubbles).
 
-A Wear OS watch paired with your phone shows every MT_SW notification except the service notification, which Android keeps on the phone because it never goes away. A message notification keeps its actions on the watch, and **Reply** there can offer suggested replies. The watch's own notification settings decide whether MT_SW appears on it at all.
+## Na hodinkách
 
-## Related Topics
+Hodinky s Wear OS spárované s telefónom zobrazujú každé upozornenie MT_SW okrem servisného upozornenia, ktoré zostáva v telefóne, lebo nikdy nezmizne. Upozornenie na správu si na hodinkách zachová svoje akcie a **Odpovedať** tam môže ponúknuť navrhnuté odpovede. Nastavenia upozornení samotných hodiniek rozhodujú, či sa MT_SW na nich vôbec zobrazí.
 
-- [Messages & Channels](messages-and-channels) — muting conversations and nodes, bubbles, and message states
-- [Getting Started](onboarding) — the notification and critical alert steps of setup
-- [Firmware Updates](firmware) — the screen an update notification opens
-- [Local Mesh Discovery](discovery) — what a mesh invitation offers
+## Skúšobné upozornenia
+
+V Nastaveniach (na počítači aj v telefóne) sú tri skúšobné tlačidlá: „Skúšobný alarm (SOS)“, „Skúšobné oznámenie z rádia“ a „Skúšobné upozornenie na nový uzol“. Okamžite ukážu, ako tieto upozornenia vyzerajú a či vôbec prichádzajú, bez čakania na skutočnú udalosť. Druh, ktorý je v nastaveniach vypnutý, sa nezobrazí ani ako skúška. Skúšku strážcu uzla nájdete v podrobnostiach o uzle.
+
+## Súvisiace témy
+
+- [Správy a kanály](messages-and-channels) – stlmenie konverzácií a uzlov, bubliny a stavy správ
+- [Začíname](onboarding) – kroky nastavenia pre upozornenia a kritické výstrahy
+- [Aktualizácie firmvéru](firmware) – obrazovka, ktorú otvorí upozornenie na aktualizáciu
+- [Miestne objavovanie siete](discovery) – čo ponúka pozvánka do siete

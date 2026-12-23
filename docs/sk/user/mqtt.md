@@ -1,9 +1,9 @@
 ---
 title: MQTT
-parent: User Guide
+parent: Používateľská príručka
 nav_order: 11
 last_updated: 2026-12-22
-description: Bridge your mesh to the internet — MQTT broker setup, encryption layers, and map reporting.
+description: Prepojenie siete s internetom – nastavenie brokera MQTT, vrstvy šifrovania a hlásenie na mapu.
 aliases:
   - mqtt
   - internet-bridge
@@ -12,181 +12,154 @@ aliases:
 
 # MQTT
 
-MQTT bridges your mesh network to the internet, enabling long-range communication beyond radio range.
+MQTT prepája vašu mesh sieť s internetom a umožňuje komunikáciu aj za dosahom rádia.
 
-## Overview
+## Prehľad
 
-The MQTT module connects your node to an MQTT broker, allowing:
+Modul MQTT pripojí váš uzol k brokerovi MQTT, čo umožňuje:
+- dosiahnutie správ uzlov na rôznych fyzických sieťach cez internet;
+- prepojenie s domácou automatizáciou a monitorovacími systémami;
+- zverejňovanie polôh uzlov na verejnú mapu siete;
+- vlastné dátové kanály na zaznamenávanie a upozorňovanie.
 
-- Messages to reach nodes on different physical meshes via the internet
-- Integration with home automation and monitoring systems
-- Publishing node positions to the public MT_SW map
-- Custom data pipelines for logging and alerting
-
-## How It Works
+## Ako to funguje
 
 ```text
-[Your Node] → Radio → [Gateway Node with Wi-Fi] → MQTT Broker → [Remote Gateway] → Radio → [Remote Node]
+[Váš uzol] → Rádio → [Brána s Wi-Fi] → Broker MQTT → [Vzdialená brána] → Rádio → [Vzdialený uzol]
 ```
 
-A gateway node with internet access (Wi-Fi or Ethernet) publishes mesh messages to an MQTT topic. Remote gateways subscribed to the same topic inject those messages into their local mesh.
+Brána s prístupom na internet (Wi-Fi alebo Ethernet) zverejňuje správy siete do témy MQTT. Vzdialené brány prihlásené na tú istú tému vložia tie správy do svojej lokálnej siete.
 
-## Configuration
+## Nastavenie
 
-### Enabling MQTT
+### Zapnutie MQTT
 
-1. Navigate to **Settings → Module configuration → MQTT**.
-2. Turn on **MQTT Enabled**.
-3. Configure the broker connection:
+1. Otvorte **Nastavenia → Konfigurácia modulov → MQTT**.
+2. Zapnite **MQTT zapnuté**.
+3. Nastavte pripojenie k brokerovi:
 
-| Setting                 | Popis                                                                                                                                                       | Predvolené                                                                                             |
-| ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
-| **Address**             | MQTT broker hostname. Empty means the public broker                                                                                         | mqtt.meshtastic.org                                                    |
-| **Username**            | Broker authentication                                                                                                                                       | meshdev                                                                                                |
-| **Password**            | Broker authentication                                                                                                                                       | large4cats                                                                                             |
-| **Encryption Enabled**  | Publish packets still encrypted with the channel key                                                                                                        | Enabled                                                                                                |
-| **JSON Output Enabled** | Shown only for a node on firmware older than 2.8, or while the setting is still on. See [Message Formats](#message-formats) | Disabled                                                                                               |
-| **TLS Enabled**         | Secure connection to broker                                                                                                                                 | Disabled                                                                                               |
-| **Root Topic**          | Base topic for messages. Letters in any script are accepted. An empty field uses the firmware default                       | `msh`, which the node rewrites to `msh/<REGION>` when you set a region while it uses the public broker |
-| **MQTT Client Proxy**   | Relay MQTT through the connected app                                                                                                                        | Disabled                                                                                               |
-| **Map Reporting**       | Report position to public map                                                                                                                               | Disabled                                                                                               |
+| Nastavenie | Popis | Predvolené |
+|---------|-------------|---------|
+| **Adresa** | Názov počítača brokera MQTT. Prázdne znamená verejného brokera | mqtt.meshtastic.org |
+| **Používateľské meno** | Overenie u brokera | meshdev |
+| **Heslo** | Overenie u brokera | large4cats |
+| **Šifrovanie zapnuté** | Zverejnené pakety sú stále šifrované kľúčom kanála | Zapnuté |
+| **Výstup JSON zapnutý** | Zobrazí sa iba pre uzol s firmvérom staršim ako 2.8 alebo keď je nastavenie ešte zapnuté. Pozri [Formáty správ](#message-formats) | Vypnuté |
+| **TLS zapnuté** | Zabezpečené pripojenie k brokerovi | Vypnuté |
+| **Koreňová téma** | Základná téma správ. Písmená v ľubovoľnom písme sú povolené. Prázdne pole použije predvolenú hodnotu firmvéru | `msh`, ktorú uzol prepíše na `msh/<REGION>`, keď nastavíte región a používa verejného brokera |
+| **Proxy klienta MQTT** | Preposielanie MQTT cez pripojenú aplikáciu | Vypnuté |
+| **Hlásenie na mapu** | Hlásenie polohy na verejnú mapu | Vypnuté |
 
-A root the node would reject turns the field red and blocks **Save**: spaces or control characters, `+` or `#`, a trailing slash, two slashes in a row, or a last segment of `2`. The field takes at most 31 bytes (æ, ø and å count as two) and ignores typing past that.
+Koreňová téma, ktorú by uzol odmietol, označí pole červenou farbou a zablokuje **Uložiť**: medzery alebo riadiace znaky, `+` alebo `#`, koncová lomka, dve lomky za sebou alebo posledný úsek `2`. Pole prijme najviac 31 bajtov (æ, ø a å sa počítajú ako dva) a písanie nad túto hranicu ignoruje.
 
-### Connection Status and Test Connection
+### Stav pripojenia a skúška pripojenia
 
-The top of the MQTT settings screen shows the status of the relay this app runs:
-**Connected**, **Connecting…**, **Reconnecting…**, **Disconnected**, or **Inactive**. It reads
-**Inactive** whenever the app is not relaying, which includes the normal case of a node
-reaching the broker over its own Wi-Fi or Ethernet. The node's own connection to the broker is
-not reported here.
+Na vrchu obrazovky nastavení MQTT je stav relé, ktoré táto aplikácia prevádzkuje:
+**Pripojené**, **Pripája sa…**, **Znovu sa pripája…**, **Odpojené** alebo **Neaktívne**. Hodnota **Neaktívne** sa zobrazí vždy, keď aplikácia nepreposiela, čo je bežný prípad, keď sa uzol k brokerovi pripája cez vlastné Wi-Fi alebo Ethernet. Vlastné pripojenie uzla k brokerovi sa tu nezobrazuje.
 
-When the broker accepts the connection but refuses a subscription, the status names the refused
-topics and the broker's reason: _Connected, but the broker refused every topic_ when nothing was
-granted, or _Connected, but the broker refused_ followed by the topics when only some were. A
-broker's access-control list is the usual cause.
+Keď broker pripojenie prijme, ale odmietne odber, stav uvedie odmietnuté témy a dôvod brokera: *Pripojené, ale broker odmietol všetky témy*, keď nebolo povolené nič, alebo *Pripojené, ale broker odmietol* a za ním témy, keď bolo povolených len niektoré. Najčastejšou príčinou je zoznam prístupových práv brokera.
 
-**Test connection** probes the broker before you commit the settings to the node, and
-distinguishes the failure modes: the hostname not resolving, the TCP connection being refused,
-TLS failing, the attempt timing out, or the broker rejecting your credentials with a reason.
+**Skúška pripojenia** otestuje brokera pred uložením nastavení do uzla a rozlíši spôsoby zlyhania: názov počítača sa nedá preložiť, TCP spojenie je odmietnuté, TLS zlyhá, pokus vyprší alebo broker odmietne vaše prihlasovacie údaje s uvedením dôvodu.
 
-On desktop, a broker whose certificate comes from a private certificate authority works once that
-authority is trusted by the operating system. Restart the app after adding the authority.
+Na počítači funguje broker, ktorého certifikát pochádza od súkromnej certifikačnej autority, keď operačný systém tejto autorite dôveruje. Po pridaní autority aplikáciu reštartujte.
 
-In the web app, the browser reaches a broker only over WebSocket. With a bare broker address,
-the default `mqtt.meshtastic.org` included, **Test connection** and **Find topics near you** stop
-with "A browser reaches MQTT only over WebSocket. Set the broker address to its wss:// URL.", and
-so does the status once **MQTT Client Proxy** has the app relay; without it the status stays
-**Inactive**. This covers only what the app itself connects to; a node reaching the broker over
-its own Wi-Fi is unaffected.
+V webovej aplikácii prehliadač dosiahne brokera iba cez WebSocket. Pri holej adrese brokera, vrátane predvoleného `mqtt.meshtastic.org`, sa **Skúška pripojenia** a **Nájsť témy v mojom okolí** zastavia s hlásením: „Prehliadač dosiahne MQTT iba cez WebSocket. Nastavte adresu brokera na jeho URL wss://.“ Rovnako sa zastaví stav, keď **Proxy klienta MQTT** nechá aplikáciu preposielať. Bez neho zostáva stav **Neaktívne**. Týka sa to iba spojenia, ktoré samotná aplikácia vytvára; pripojenie uzla cez jeho vlastné Wi-Fi tým nie je dotknuté.
 
-### Find Topics Near You
+### Nájsť témy v mojom okolí
 
-The region topic (`msh/US`) carries every gateway in the region. **Find topics near you**, under
-the root topic field, listens to the broker for one minute and lists the narrower roots in use
-around you, with the number of nodes heard on each.
+Regionálna téma (`msh/US`) prenáša každú bránu v regióne. **Nájsť témy v mojom okolí** pod poľom koreňovej témy počúva brokera jednu minútu a vypíše užšie koreňové témy, ktoré sa používajú vo vašom okolí, spolu s počtom uzlov zachytených na každej z nich.
 
-- **Near you** lists the region, then the country when the broker shows it in use (`msh/EU_868/DE`),
-  then your state or province and city, named from the node's position or, failing that, the
-  location of the phone or computer you use. Place names come from that device's geocoder where it has
-  one (Android), which may look them up online; the location itself never reaches the broker. Community roots whose names don't say where they are (`msh/US/DMV`)
-  follow when they serve your area, from a directory the app refreshes from the Meshtastic API.
-- **Active topics** lists every other root heard. Roots under your state or city come first, then
-  roots in neighboring states, then the rest.
-- **Custom topic** takes any root the node accepts: up to 31 bytes (letters like æ, ø and å take
-  two), no trailing slash, no `+` or `#`. Suggestions keep your place's own letters, so
-  a root like `msh/EU_868/NO/Østlandet` is offered and saved as written.
+- **V okolí** vypíše región, potom krajinu, keď ju broker ukazuje ako používanú (`msh/EU_868/DE`), potom váš štát alebo provinciu a mesto, pomenované podľa polohy uzla alebo, ak sa nedá, podľa polohy telefónu alebo počítača, ktorý používate. Názvy miest pochádzajú z geokodéra daného zariadenia, ak ho má (Android), a ten môže vyhľadávať online; samotná poloha sa k brokerovi nikdy nedostane. Komunitné koreňové témy, z ktorých názvu nie je zrejmé, kde sa nachádzajú (`msh/US/DMV`), sa zobrazia, keď obsluhujú vašu oblasť, zo zoznamu, ktorý aplikácia obnovuje z API Meshtastic.
+- **Aktívne témy** vypíše každú ďalšiu zachytenú koreňovú tému. Koreňové témy vo vašom štáte alebo meste sú najprv, potom témy v susedných štátoch a potom ostatné.
+- **Vlastná téma** prijme ľubovoľný koreň, ktorý uzol akceptuje: až 31 bajtov (písmená ako æ, ø a å zaberajú dva), bez koncovej lomky, bez `+` alebo `#`. Návrhy si zachovajú písmená vášho miesta, takže koreň ako `msh/EU_868/NO/Østlandet` sa ponúkne a uloží presne tak, ako je napísaný.
 
-The finder only subscribes and publishes nothing. Picking a topic fills in the root topic field,
-and nothing reaches the node until you save. It needs the LoRa region to be set. Without a
-location, or on desktop, it still lists the region and every root it hears.
+Hľadač iba odoberá a nič nezverejňuje. Výber témy vyplní pole koreňovej témy a nič sa nedostane do uzla, kým neuložíte. Vyžaduje, aby bol nastavený región LoRa. Bez polohy alebo na počítači vypíše región a každý koreň, ktorý počuje.
 
-### MQTT Proxy in This App
+### Proxy MQTT v tejto aplikácii
 
-If your node has no internet access of its own, it can use the app as its MQTT gateway. Turn on **MQTT Enabled** and **MQTT Client Proxy** in the module config. The app then relays MQTT traffic between the node and the broker over your phone's or computer's internet connection.
+Ak váš uzol nemá vlastný prístup na internet, môže ako svoju bránu MQTT použiť aplikáciu. Zapnite **MQTT zapnuté** a **Proxy klienta MQTT** v konfigurácii modulu. Aplikácia potom preposiela premávku MQTT medzi uzlom a brokerom cez internetové pripojenie vášho telefónu alebo počítača.
 
-The **MQTT proxy in this app** toggle at the top of the MQTT settings screen shows whether this relay is running and lets you cut it off (or restart it) immediately, without editing and re-saving the node's MQTT configuration. A root topic containing `+` or `#` stops the relay with **MQTT stopped: the root topic contains + or #. Remove it in MQTT settings.** Remove the character, save the MQTT settings, and turn the relay back on once the node reconnects.
+Prepínač **Proxy MQTT v tejto aplikácii** na vrchu obrazovky nastavení MQTT ukazuje, či toto relé beží, a umožňuje ho okamžite vypnúť alebo znovu spustiť bez úprav a opätovného uloženia konfigurácie MQTT uzla. Koreňová téma obsahujúca `+` alebo `#` zastaví relé s hlásením **MQTT zastavené: koreňová téma obsahuje + alebo #. Odstráňte ju v nastaveniach MQTT.** Odstráňte znak, uložte nastavenia MQTT a relé znovu zapnite, keď sa uzol opäť pripojí.
 
-### Default MT_SW Broker
+### Verejný broker
 
-The community maintains a public broker at `mqtt.meshtastic.org`. This is intended for general use and testing.
+Komunita prevádzkuje verejného brokera na `mqtt.meshtastic.org`. Je určený na všeobecné používanie a skúšanie.
 
-When this app relays MQTT for the node, connections to that broker always use TLS on port 8883 even if **TLS Enabled** is off. That upgrade is the app's own, and the switch says so. A node that reaches the broker over its own Wi-Fi or Ethernet forces nothing: it uses **TLS Enabled** as stored, so turn it on yourself or the node connects in the clear on port 1883. For any other broker the toggle decides in both cases. A port written in the address, as in `broker.example.com:8884`, is kept; without one, TLS uses port 8883 and plain connections use 1883.
+Keď táto aplikácia preposiela MQTT pre uzol, pripojenia k tomuto brokerovi vždy používajú TLS na porte 8883, aj keď je **TLS zapnuté** vypnuté. Tento krok je vlastný krok aplikácie a prepínač to uvádza. Uzol, ktorý sa k brokerovi pripája cez vlastné Wi-Fi alebo Ethernet, nič nevynucuje: používa **TLS zapnuté** tak, ako je uložené, takže ho zapnite sami, inak sa uzol pripojí nešifrovane na porte 1883. Pri akomkoľvek inom brokerovi o všetkom rozhoduje prepínač v oboch prípadoch. Port zapísaný v adrese, ako v `broker.example.com:8884`, sa zachová; bez neho TLS používa port 8883 a nešifrované pripojenia 1883.
 
-> 🔒 **Privacy:** Messages on the public broker are readable by anyone subscribed. Always use channel encryption for private communications.
+> 🔒 **Súkromie:** Správy na verejnom brokerovi môže čítať ktokoľvek, kto sa prihlási na odber. Pri súkromnej komunikácii vždy používajte šifrovanie kanála.
 
-### Private Broker
+### Súkromný broker
 
-For better privacy and control, you can run your own MQTT broker:
-
-- Mosquitto (lightweight, open-source)
+Ak chcete väčšie súkromie a kontrolu, môžete prevádzkovať vlastného brokera MQTT:
+- Mosquitto (ľahký, s otvoreným zdrojovým kódom)
 - HiveMQ
 - EMQX
 
-Configure your node to point to your private broker with appropriate credentials.
+Nastavte uzol tak, aby smeroval na vášho súkromného brokera, s vhodnými prihlasovacími údajmi.
 
-## Map Reporting
+## Hlásenie na mapu
 
-When **Map Reporting** is on, your node periodically publishes a map report to the broker. The report goes out unencrypted, whatever keys your channels use, and carries your node id, long and short name, approximate location, hardware model, role, firmware version, LoRa region, modem preset, and primary channel name.
+Keď je **Hlásenie na mapu** zapnuté, váš uzol pravidelne zverejňuje hlásenie o mape na brokera. Hlásenie odchádza nešifrované bez ohľadu na kľúče vašich kanálov a obsahuje ID uzla, dlhý a krátky názov, približnú polohu, model hardvéru, rolu, verziu firmvéru, región LoRa, predvoľbu modemu a názov primárneho kanála.
 
-Turning it on opens a consent card. Turn on **I agree.** and choose a **Map Publish Interval** of one hour or more — the screen will not save until you do. A slider, with no label of its own, sets the position precision from 12 to 15, and the app shows the resulting accuracy as a ± distance, so you can publish an approximate location rather than an exact one.
+Zapnutie otvorí súhlasnú kartu. Zapnite **Súhlasím.** a zvoľte **Interval zverejnenia na mapu** aspoň jednu hodinu – obrazovka sa neuloží, kým to neurobíte. Posúvač bez vlastného popisu nastaví presnosť polohy od 12 do 15 a aplikácia zobrazí výslednú presnosť ako vzdialenosť ±, takže môžete zverejniť približnú polohu namiesto presnej.
 
-Reports appear at [meshmap.net](https://meshmap.net) and similar community map services.
+Hlásenia sa zobrazia na [meshmap.net](https://meshmap.net) a podobných komunitných mapových službách.
 
-> 🔒 **Privacy:** A map report is readable by anyone subscribed to the broker. Leave **Map Reporting** off if you do not want your approximate location published.
+> 🔒 **Súkromie:** Hlásenie na mapu môže čítať ktokoľvek, kto sa prihlási na odber brokera. Ak nechcete zverejňovať svoju približnú polohu, nechajte **Hlásenie na mapu** vypnuté.
 
-## Uplink vs Downlink
+## Odosielanie a príjem
 
-| Direction    | Popis                            |
-| ------------ | -------------------------------- |
-| **Uplink**   | Messages from mesh → MQTT broker |
-| **Downlink** | Messages from MQTT broker → mesh |
+| Smer | Popis |
+|-----------|-------------|
+| **Odosielanie** | Správy zo siete → broker MQTT |
+| **Príjem** | Správy z brokera MQTT → sieť |
 
-Uplink and downlink are per-channel settings, not MQTT module settings. Open **Settings → Channels**, tap the channel, and use **MQTT Uplink Enabled** and **MQTT Downlink Enabled**. Every channel you want bridged out needs uplink on, and every channel you want MQTT traffic injected into needs downlink on.
+Odosielanie a príjem sú nastavenia jednotlivých kanálov, nie nastavenia modulu MQTT. Otvorte **Nastavenia → Kanály**, klepnite na kanál a použite **MQTT odosielanie zapnuté** a **MQTT príjem zapnuté**. Každý kanál, ktorý chcete preniesť von, potrebuje zapnuté odosielanie, a každý kanál, do ktorého chcete vložiť správy MQTT, potrebuje zapnutý príjem.
 
-## Message Formats
+## Formáty správ
 
-Gateways publish packets as binary MT_SW protobufs on the `/2/e/` topic, which is what node-to-node mesh bridging uses.
+Brány zverejňujú pakety ako binárne protobufy siete na téme `/2/e/`, a práve to používa prepojenie uzlov v sieti.
 
-Firmware 2.7 and older can also publish human-readable JSON on the `/2/json/` topic for consumers outside the mesh, such as dashboards and home automation, when `json_enabled` is on. Firmware 2.8 removed JSON support and ignores the field. The app shows **JSON Output Enabled** only for a node on older firmware, or while the setting is still on, and while it is on the app's own MQTT proxy also subscribes to the `/2/json/` topic and decodes those payloads.
+Firmvér 2.7 a staršie môže tiež zverejňovať čitateľný JSON na téme `/2/json/` pre spotrebiteľov mimo siete, napríklad pre panely a domácu automatizáciu, keď je zapnuté `json_enabled`. Firmvér 2.8 podporu JSON odstránil a pole ignoruje. Aplikácia zobrazí **Výstup JSON zapnutý** iba pre uzol so starším firmvérom alebo keď je nastavenie ešte zapnuté; pri zapnutom nastavení sa proxy MQTT aplikácie prihlási aj na tému `/2/json/` a dekóduje tieto údaje.
 
-## Encryption & Privacy
+## Šifrovanie a súkromie
 
-Understanding the layered encryption model:
+Vrstvený model šifrovania:
 
-1. **Channel encryption** happens on the mesh _before_ MQTT. If your channel has a PSK, the MQTT payload is already encrypted — the broker and any subscribers see only the ciphertext.
-2. **Encryption Enabled** (the module setting) decides which copy of the packet the gateway publishes — it is not an extra layer. Leave it on and the broker receives the packet still encrypted with your channel key. Turn it off and the gateway publishes the decrypted packet, so anyone subscribed to the topic reads your messages in the clear. Turn it off only when you own the broker and want plain payloads for a dashboard.
-3. **TLS** encrypts the TCP connection to the broker itself, preventing network-level eavesdropping.
+1. **Šifrovanie kanála** prebieha v sieti *pred* MQTT. Ak má váš kanál PSK, užitočné dáta MQTT sú už zašifrované – broker a odberatelia vidia iba šifrový text.
+2. **Šifrovanie zapnuté** (nastavenie modulu) určuje, ktorú kópiu paketu brána zverejní – nie je to ďalšia vrstva. Ak je zapnuté, broker dostane paket stále zašifrovaný kľúčom vášho kanála. Ak ho vypnete, brána zverejní dešifrovaný paket a každý, kto odoberá tému, prečíta vaše správy nešifrovane. Vypínajte ho iba vtedy, keď vlastníte broker a chcete čisté dáta pre panel.
+3. **TLS** šifruje TCP spojenie k samotnému brokerovi a chráni pred odpočúvaním na úrovni siete.
 
-> 🔒 **Security:** The default public channel has a well-known key. Messages on the default channel sent via MQTT are effectively **unencrypted** — anyone can decode them. Always use a custom PSK for private communications.
+> 🔒 **Bezpečnosť:** Verejný kanál má známy kľúč. Správy na predvolenom kanáli odosielané cez MQTT sú prakticky **nešifrované** – ktokoľvek ich môže dekódovať. Pri súkromnej komunikácii vždy používajte vlastné PSK.
 
-## Best Practices
+## Osvedčené postupy
 
-- Use channel-level encryption (PSK) on channels that bridge to MQTT
-- Don't enable MQTT on a node with no internet access of its own unless **MQTT Client Proxy** is on (the node queues messages it can't send and wastes memory)
-- Use a private broker for sensitive deployments
-- Be mindful of airtime when downlinking messages from busy MQTT topics — every downlinked message consumes radio airtime on your local mesh
-- Consider enabling uplink-only if you only need to monitor your mesh remotely without injecting messages back
+- Používajte šifrovanie na úrovni kanála (PSK) na kanáloch, ktoré sa prepájajú s MQTT.
+- Nezapínajte MQTT na uzle bez vlastného prístupu na internet, pokiaľ nie je zapnutá **Proxy klienta MQTT** (uzol by inak držal správy, ktoré nemôže odoslať, a plytvalo pamäťou).
+- Na citlivé nasadenia používajte súkromného brokera.
+- Pri prenose správ z rušných tém MQTT dávajte pozor na vysielací čas – každá správa prijatá z brokera spotrebuje vysielací čas vašej lokálnej siete.
+- Zvážte zapnutie iba odosielania, ak chcete sieť len sledovať na diaľku bez vkladania správ späť.
 
-## Troubleshooting
+## Riešenie problémov
 
-### MQTT Not Connecting
+### MQTT sa nepripája
 
-- **Check Wi-Fi** — the gateway node must have an active internet connection (Wi-Fi or Ethernet). MQTT does not work over the LoRa radio link itself.
-- **Verify credentials** — with incorrect credentials, most brokers fail silently — double-check for trailing spaces.
-- **Firewall** — port 1883 (MQTT) or 8883 (MQTT over TLS) must be reachable. Some networks allow only web traffic (ports 80 and 443).
-- **DNS resolution** — if using a custom broker hostname, verify the node can resolve it. Try the broker's IP address directly.
+- **Skontrolujte Wi-Fi** – brána musí mať aktívne pripojenie na internet (Wi-Fi alebo Ethernet). MQTT nefunguje cez samotné rádiové spojenie LoRa.
+- **Overte prihlasovacie údaje** – pri nesprávnych údajoch väčšina brokerov zlyhá potichu. Skontrolujte, či nie sú na konci medzery.
+- **Firewall** – port 1883 (MQTT) alebo 8883 (MQTT cez TLS) musí byť dostupný. Niektoré siete povoľujú iba webovú premávku (porty 80 a 443).
+- **Preklad názvov** – ak používate vlastný názov brokera, overte, že uzol dokáže názov preložiť. Skúste IP adresu brokera priamo.
 
-### Messages Not Bridging
+### Správy sa neprenášajú
 
-- **Check uplink/downlink settings** — if only uplink is enabled, messages flow from mesh to MQTT but not back. Enable downlink on the receiving gateway.
-- **Channel mismatch** — both gateways must share the same channel with the same PSK. A mismatch means messages are encrypted with different keys and appear as garbage.
-- **Topic mismatch** — both gateways must use exactly the same root topic. On the public broker, setting a region rewrites a default root to `msh/<REGION>` (for example `msh/US`), so gateways in different regions do not meet until you give both the same explicit root. Firmware 2.8.0 and older also rewrite a root starting with `msh` on a private broker.
-- **Ignore MQTT is on** — in a region with a duty-cycle limit, the node turns on **Ignore MQTT** (LoRa config, **Advanced**) when you set the region, and then drops every packet that reached it via MQTT. Turn it off on the receiving nodes, not only on the gateway.
-- **OK to MQTT is off** — on a public broker a gateway uplinks other nodes' packets only when the sending node has **OK to MQTT** (LoRa config, **Advanced**) on. Your own traffic bridges either way; your neighbors' does not until they opt in.
+- **Skontrolujte nastavenia odosielania a príjmu** – ak je zapnuté iba odosielanie, správy idú zo siete na MQTT, ale nie späť. Zapnite príjem na prijímajúcej bráne.
+- **Nesúlad kanálov** – obe brány musia mať rovnaký kanál s rovnakým PSK. Nesúlad znamená, že správy sú zašifrované rôznymi kľúčmi a zobrazia sa ako nečitateľné znaky.
+- **Nesúlad tém** – obe brány musia používať presne rovnakú koreňovú tému. Na verejnom brokerovi nastavenie regiónu prepíše predvolenú koreňovú tému na `msh/<REGION>` (napríklad `msh/US`), takže brány v rôznych regiónoch sa nestretnú, kým obom nedáte rovnaký výslovný koreň. Firmvér 2.8.0 a staršie tiež prepíšu koreň začínajúci na `msh` na súkromnom brokerovi.
+- **Zapnuté Ignorovať MQTT** – v regióne s limitom vysielacieho cyklu uzol pri nastavení regiónu zapne **Ignorovať MQTT** (konfigurácia LoRa, **Rozšírené**) a potom zahodí každý paket, ktorý sa k nemu dostal cez MQTT. Vypnite ho na prijímajúcich uzloch, nielen na bráne.
+- **Vypnuté OK pre MQTT** – na verejnom brokerovi brána odosiela pakety iných uzlov na MQTT iba vtedy, keď má odosielajúci uzol zapnuté **OK pre MQTT** (konfigurácia LoRa, **Rozšírené**). Vaša vlastná premávka sa prenáša vždy; premávka vašich susedov nie, kým sa sami nerozhodnú zapnúť.
 
-## Related Topics
+## Súvisiace témy
 
-- [Settings — Modules & Admin](settings-module-admin) — MQTT module configuration reference
-- [Messages & Channels](messages-and-channels) — channel encryption and PSK setup
-- [MQTT integration guide](https://meshtastic.org/docs/software/integrations/mqtt) — detailed MQTT documentation on meshtastic.org
+- [Nastavenia – Moduly a správca](settings-module-admin) – referencia konfigurácie modulu MQTT
+- [Správy a kanály](messages-and-channels) – šifrovanie kanálov a nastavenie PSK
+- [Sprievodca integráciou MQTT](https://meshtastic.org/docs/software/integrations/mqtt) – podrobná dokumentácia MQTT na meshtastic.org

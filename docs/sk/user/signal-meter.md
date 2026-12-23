@@ -1,9 +1,9 @@
 ---
-title: How the MT_SW Signal Meter Works
-parent: User Guide
+title: Ako funguje signálový merač MT_SW
+parent: Používateľská príručka
 nav_order: 15
-last_updated: 2026-12-02
-description: How the signal meter rates quality from SNR relative to the LoRa modem preset — spread spectrum, presets, and what the bars really mean.
+last_updated: 2026-10-21
+description: Ako signálový merač hodnotí kvalitu podľa SNR vzhľadom na predvoľbu modemu LoRa — rozprestreté spektrum, predvoľby a čo stĺpce skutočne znamenajú.
 aliases:
   - signal
   - signal-meter
@@ -11,59 +11,61 @@ aliases:
   - rssi
 ---
 
-# How the MT_SW Signal Meter Works
+# Ako funguje signálový merač MT_SW
 
-The MT_SW signal meter — the bars or status color next to a node — is calculated differently from the bars on a cell phone or Wi-Fi router. This page explains what it measures and why the same reading can mean something different on another preset.
+Signálový merač — stĺpce alebo farba stavu vedľa uzla — sa počíta inak ako stĺpce na mobilnom telefóne alebo na Wi-Fi routeri. Táto stránka vysvetľuje, čo meria a prečo môže rovnaký údaj znamenať niečo iné na inej predvoľbe.
 
-## RSSI and SNR
+## RSSI a SNR
 
-Every time the LoRa radio receives a message, it reports two measurements:
+Pri každom prijatí správy rádiom LoRa hlási dve merania:
 
-- **RSSI (Received Signal Strength Indicator)** — the raw power hitting the antenna.
-- **SNR (Signal-to-Noise Ratio)** — how far the signal stands above the background noise.
+- **RSSI (Received Signal Strength Indicator)** — surový výkon signálu, ktorý dopadá na anténu.
+- **SNR (Signal-to-Noise Ratio)** — o koľko signál prevyšuje pozadie šumu.
 
-> 💡 **Tip:** Think of RSSI as how loud a friend is talking and SNR as how easily you can pick their voice out of the noise in the room. A friend shouting at a rock concert can be loud (high RSSI) yet unintelligible (bad SNR), while a whisper in a quiet library is faint (low RSSI) yet perfectly clear (great SNR).
+> 💡 **Tip:** RSSI si predstavte ako to, ako nahlas kamarát hovorí, a SNR ako to, ako ľahko z ruchu v miestnosti rozoznáte jeho hlas. Kamarát, ktorý kričí na rockovom koncerte, môže byť hlasný (vysoké RSSI), no nezrozumiteľný (zlé SNR), kým šepot v tichej knižnici je slabý (nízke RSSI), no úplne zreteľný (výborné SNR).
 
-## Decoding Below the Noise Floor
+## Dekódovanie pod úrovňou šumu
 
-Standard radios such as FM or Wi-Fi lose a signal to static once the background noise is louder than it (a negative SNR). LoRa's spread spectrum modulation lets the radio pull a signal out of the noise even when the noise is louder, so negative SNR values are common and expected in MT_SW — for example, −10 dB means the signal is 10 decibels weaker than the background noise.
+Štandardné rádiá, ako FM alebo Wi-Fi, stratia signál v šume, keď je pozadie hlasnejšie ako signál (záporné SNR). Modulácia rozprestretého spektra v LoRa umožňuje rádiu vytiahnuť signál z šumu aj vtedy, keď je šum hlasnejší, preto sú záporné hodnoty SNR na LoRa bežné a očakávané — napríklad −10 dB znamená, že signál je o 10 decibelov slabší ako pozadie šumu.
 
-Each modem preset has an SNR limit: the lowest SNR at which that preset can still decode a message. Slower presets tolerate a weaker, noisier signal (a more negative limit, longer range); faster presets need a stronger signal (a less negative limit, shorter range). The limit is set by the spreading factor alone, from −7.5 dB at SF7 to −20 dB at SF12. With custom LoRa settings (**Use modem preset** off), the limit is the one for the spreading factor you set.
+Každá predvoľba modemu má limit SNR: najnižšie SNR, pri ktorom ju ešte dokáže dekódovať správu. Pomalšie predvoľby znesú slabší a hlučnejší signál (záporný limit, väčší dosah); rýchlejšie predvoľby potrebujú silnejší signál (menej záporný limit, kratší dosah).
 
-## Rating Signal Quality
+## Hodnotenie kvality signálu
 
-The app rates signal quality (None, Bad, Fair, or Good) from SNR relative to your radio's SNR limit: its preset's, or its spreading factor's on custom LoRa settings. When RSSI and a noise-floor reading are both available, it also rates the difference between them against that limit and uses the worse rating. Otherwise, it uses SNR alone.
+Aplikácia hodnotí kvalitu signálu (žiadny, zlý, priemerný alebo dobrý) podľa SNR vzhľadom na limit SNR aktívnej predvoľby. Ak sú k dispozícii RSSI aj údaj o úrovni šumu, porovná aj rozdiel medzi nimi s týmto limitom a použije horšie hodnotenie. Inak použije len SNR.
 
-Because the rating is relative to the preset, the same SNR rates differently on different presets. An SNR of −16 dB rates Good on Long Fast (SNR limit −17.5 dB) but None on Short Fast (SNR limit −7.5 dB). Let `limit` be your radio's SNR limit:
+Pri ručnej konfigurácii LoRa (bez predvoľby) sa úroveň odvodí z jej faktora rozprestretia (SF), rovnako ako pri predvoľbe s rovnakým SF. Úzke a odľahčené pásma majú vlastné limity (úzke od −3/−7/−12 dB pri SF7, odľahčené od −5/−10/−15 dB pri SF9), ktoré sa pri každom vyššom SF znížia o 2,5 dB.
 
-| Level     | Bars | Criteria                                                       | Meaning                                                                                             |
-| --------- | ---- | -------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
-| Dobrý     | Full | SNR above `limit`                                              | Comfortably above the demodulation floor — a healthy connection.                    |
-| Primeraný | 3    | less than 5.5 dB below `limit`                 | Decodable, but approaching the floor.                                               |
-| Zlý       | 2    | 5.5 dB to 7.5 dB below `limit` | At the edge of what the preset can recover.                                         |
-| Žiadny    | 1    | more than 7.5 dB below `limit`                 | Far below the preset's floor; further packets from this node are likely to be lost. |
+Keďže hodnotenie je vzhľadom na predvoľbu, to isté SNR sa hodnotí inak na rôznych predvoľbách. SNR −16 dB je hodnotené ako dobré na Long Fast (limit SNR −17,5 dB), ale ako žiadne na Short Fast (limit SNR −7,5 dB). Nech `limit` je limit SNR aktívnej predvoľby:
 
-The icon never goes blank, so count the bars carefully: a single bar means None, not a weak but usable link, and Good is a solid wedge rather than a set of bars. A gray three-bar icon labeled Unknown is a different state again — the packet carried no SNR measurement at all, which is not the same as measuring one and finding it too weak.
+| Úroveň | Stĺpce | Kritérium | Význam |
+|-------|------|----------|---------|
+| Dobrý | Plné | SNR nad `limit` | Pohodlne nad úrovňou demodulácie — zdravé spojenie. |
+| Priemerný | 3 | menej ako 5,5 dB pod `limit` | Dá sa dekódovať, ale sa približuje k hranici. |
+| Zlý | 2 | 5,5 dB až 7,5 dB pod `limit` | Na hrane toho, čo predvoľba dokáže zachrániť. |
+| Žiadny | 1 | viac ako 7,5 dB pod `limit` | Ďaleko pod úrovňou predvoľby; ďalšie pakety z tohto uzla sa pravdepodobne stratia. |
 
-> ℹ️ **Note:** Traceroute and neighbor-info SNR colors use the same limit. RSSI text has separate strength colors: green above −115 dBm, yellow above −120 dBm, orange above −126 dBm, and red at or below −126 dBm.
+Ikona nikdy nezostane prázdna, preto stĺpce počítajte pozorne: jeden stĺpec znamená žiadny, nie slabé, ale použiteľné spojenie, a dobrý je plný klin, nie sada stĺpcov. Sivá ikona s tromi stĺpcami označená ako Neznáme je ešte iný stav — paket neniesol žiadne meranie SNR, čo nie je to isté ako namerať ho a zistiť, že je príliš slabé.
 
-## Diagnosing Local Interference
+> ℹ️ **Poznámka:** Farby SNR pri traceroute a informáciách o susedoch tiež používajú limity aktívnej predvoľby. Text RSSI má samostatné farby sily: zelená nad −115 dBm, žltá nad −120 dBm, oranžová nad −126 dBm a červená pri −126 dBm alebo menej.
 
-A great RSSI paired with a one- or two-bar rating (None or Bad) points to local interference, not distance. A cheap power supply, a noisy computer, or a nearby transmitter can create enough static to drown out an otherwise strong signal.
+## Diagnostika lokálneho rušenia
 
-## Where Signal Information Appears
+Veľmi dobré RSSI spojené s hodnotením jedného alebo dvoch stĺpcov (žiadny alebo zlý) ukazuje na lokálne rušenie, nie na vzdialenosť. Lacný napájací zdroj, hlučný počítač alebo blízky vysielač dokážu vytvoriť dostatok šumu, aby prehlušil inak silný signál.
 
-In the app, signal data appears in several places:
+## Kde sa zobrazujú údaje o signáli
 
-- **Node list** — a signal-bars icon, shown only for nodes your node heard directly over LoRa. A node reached through a relay shows its hop count instead, because the SNR your node measured describes the last hop, not the whole path
-- **Node detail** — SNR, RSSI, and the quality word in the **Details** card at the top of the screen
-- **Traceroute** — per-hop signal quality for each relay node
-- **Signal Quality** — historical SNR and RSSI data in the metrics charts
+V aplikácii sa údaje o signáli zobrazujú na viacerých miestach:
 
-![Node list entry showing a Good signal rating: 12.5 dB SNR, −42 dBm RSSI, and the green signal-strength icon](../../assets/screenshots/nodes_signal_info.png)
+- **Zoznam uzlov** — ikona signálových stĺpcov, zobrazená len pri uzloch, ktoré váš uzol počul priamo cez LoRa. Uzol dosiahnutý cez prenášač namiesto toho zobrazí počet skokov, lebo SNR, ktoré nameral váš uzol, opisuje posledný skok, nie celú cestu
+- **Detail uzla** — SNR, RSSI a slovo o kvalite v karte **Podrobnosti** na vrchu obrazovky
+- **Traceroute** — kvalita signálu pre každý skok pri každom prenášači
+- **Kvalita signálu** — historické údaje SNR a RSSI v grafoch metrík
 
-## Related Topics
+![Položka v zozname uzlov s hodnotením dobrého signálu: SNR 12,5 dB, RSSI −42 dBm a zelená ikona sily signálu](../../assets/screenshots/nodes_signal_info.png)
 
-- [Nodes](nodes) — where signal bars appear in the node list
-- [Node Metrics](node-metrics) — SNR/RSSI history and the per-node signal quality reference
-- [Settings — Radio & User](settings-radio-user) — modem presets and their SNR limits
+## Súvisiace témy
+
+- [Uzly](nodes) — kde sa signálové stĺpce zobrazujú v zozname uzlov
+- [Metriky uzla](node-metrics) — história SNR/RSSI a referencia kvality signálu pre každý uzol
+- [Nastavenia — Rádio a používateľ](settings-radio-user) — predvoľby modemu a ich limity SNR
