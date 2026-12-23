@@ -1196,6 +1196,7 @@ internal fun MessageInput(
     var followSend by remember { mutableStateOf(false) }
     var sentOver by remember { mutableStateOf<Long?>(null) }
     var fieldHeight by remember { mutableIntStateOf(0) }
+    var rowHeight by remember { mutableIntStateOf(0) }
     val send: () -> Unit = {
         sentOver = newestMessageId
         holding = true
@@ -1374,7 +1375,19 @@ internal fun MessageInput(
             exit = shrinkVertically(closing, shrinkTowards = Alignment.Top) + fadeOut(tween(closeMillis)),
         ) {
             Row(
-                modifier = Modifier.fillMaxWidth().heightIn(min = COMPOSER_ROW_MIN_HEIGHT),
+                // While held after sending, the row keeps the height it had: its icons fade away first, and without this
+                // it dropped by the difference to the smallest height in one frame.
+                modifier =
+                Modifier.fillMaxWidth()
+                    .heightIn(
+                        min =
+                        if (holding) {
+                            maxOf(COMPOSER_ROW_MIN_HEIGHT, with(LocalDensity.current) { rowHeight.toDp() })
+                        } else {
+                            COMPOSER_ROW_MIN_HEIGHT
+                        },
+                    )
+                    .onSizeChanged { if (!holding) rowHeight = it.height },
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 OutgoingTranslateAction(

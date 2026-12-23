@@ -39,6 +39,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.hapticfeedback.HapticFeedback
@@ -54,10 +55,12 @@ import androidx.paging.LoadState
 import androidx.paging.compose.LazyPagingItems
 import androidx.paging.compose.itemContentType
 import androidx.paging.compose.itemKey
+import co.touchlab.kermit.Logger
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.debounce
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.launch
 import org.meshtastic.core.common.util.isSameLocalDay
 import org.meshtastic.core.common.util.nowMillis
@@ -79,6 +82,7 @@ import org.meshtastic.feature.messaging.component.MessageStatusDialog
 import org.meshtastic.feature.messaging.component.ReactionDialog
 import org.meshtastic.feature.messaging.component.UnreadMessagesDivider
 import kotlin.math.abs
+import kotlin.time.TimeSource
 
 private const val HEX_RADIX = 16
 private const val RELAY_NODE_SUFFIX_MASK = 0xFF
@@ -325,6 +329,8 @@ private fun MessageListPagedContent(
         isBackEnabled = openReactionBarFor != null,
         onBackCompleted = { openReactionBarFor = null },
     )
+
+    LogArrivalFrames(listState, state.messages)
 
     Box(
         modifier =
@@ -757,3 +763,40 @@ private fun UpdateUnreadCountPaged(
             }
     }
 }
+
+/**
+ * For finding a hop in the arrival of a message: after a new one, or a change of the height of the list (the field
+ * below it), where the list and its lowest rows stand is logged frame by frame, only when it changes. Numbers only, in
+ * pixels, counted from the bottom: a row whose place gets smaller moved down.
+ */
+@Composable
+private fun LogArrivalFrames(listState: LazyListState, messages: LazyPagingItems<Message>) {
+    LaunchedEffect(listState, messages) {
+        var last = ""
+        snapshotFlow {
+            val newest = if (messages.itemCount > 0) messages.peek(0)?.uuid else null
+            newest to listState.layoutInfo.viewportSize.height
+        }
+            .distinctUntilChanged()
+            .collectLatest {
+                val start = TimeSource.Monotonic.markNow()
+                repeat(LOGGED_FRAMES) {
+                    withFrameNanos {}
+                    val info = listState.layoutInfo
+                    val rows =
+                        info.visibleItemsInfo.take(LOGGED_ROWS).joinToString { "${it.index}:${it.offset}+${it.size}" }
+                    val now =
+                        "lista ${info.viewportSize.height}, pierwszy ${listState.firstVisibleItemIndex}/" +
+                            "${listState.firstVisibleItemScrollOffset}, wiersze [$rows]"
+                    if (now != last) {
+                        last = now
+                        Logger.i { "Wiadomości: klatka ${start.elapsedNow().inWholeMilliseconds} ms, $now" }
+                    }
+                }
+            }
+    }
+}
+
+/** About two thirds of a second, and twice as long at the slower message animations. */
+private const val LOGGED_FRAMES = 60
+private const val LOGGED_ROWS = 4
