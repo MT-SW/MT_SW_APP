@@ -1,8 +1,7 @@
 {
-  "$comment": "MT_SW_APP (fork). Read guards for big files; hooks: post-edit checks, subagent audit, pre-bash guard (blocks git push, asks before force/reset --hard). Claude does not build or test: the owner clicks the Android Studio menu.",
+  "$comment": "MT_SW_APP (fork). Read guards for big files; hooks: post-edit checks, subagent audit, pre-bash guard (blocks git push, asks before force/reset --hard). Claude does not build or test: the owner clicks the Android Studio menu. Translation files are readable (owner decision 2026-12-23): read only the fragments you need.",
   "permissions": {
     "deny": [
-      "Read(**/composeResources/**/values-*/*.xml)",
       "Bash(git push*)",
       "Bash(git -C * push*)",
       "Bash(./kotlin*)",
