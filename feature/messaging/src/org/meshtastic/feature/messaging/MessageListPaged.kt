@@ -18,6 +18,12 @@
 
 package org.meshtastic.feature.messaging
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -30,6 +36,7 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.MutableState
+import androidx.compose.runtime.Stable
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -39,7 +46,6 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
-import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.hapticfeedback.HapticFeedback
@@ -58,6 +64,7 @@ import androidx.paging.compose.itemKey
 import co.touchlab.kermit.Logger
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.FlowPreview
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -69,12 +76,14 @@ import org.meshtastic.core.model.Message
 import org.meshtastic.core.model.Node
 import org.meshtastic.core.model.NodeAddress
 import org.meshtastic.core.model.Reaction
+import org.meshtastic.core.model.UiOptions
 import org.meshtastic.core.model.hasDisplayName
 import org.meshtastic.core.repository.isSenderMuted
 import org.meshtastic.core.ui.component.ProgressSpinner
 import org.meshtastic.core.ui.component.ScrollbarLazyColumn
 import org.meshtastic.core.ui.component.arriveIn
 import org.meshtastic.core.ui.component.motionItem
+import org.meshtastic.core.ui.component.rememberMotionScale
 import org.meshtastic.core.ui.component.smoothHeight
 import org.meshtastic.feature.messaging.component.DateSeparator
 import org.meshtastic.feature.messaging.component.MessageItem
@@ -82,7 +91,7 @@ import org.meshtastic.feature.messaging.component.MessageStatusDialog
 import org.meshtastic.feature.messaging.component.ReactionDialog
 import org.meshtastic.feature.messaging.component.UnreadMessagesDivider
 import kotlin.math.abs
-import kotlin.time.TimeSource
+import kotlin.math.roundToInt
 
 private const val HEX_RADIX = 16
 private const val RELAY_NODE_SUFFIX_MASK = 0xFF
@@ -296,25 +305,17 @@ private fun MessageListPagedContent(
     quickEmojis: List<String>,
     itemAnimations: Boolean,
 ) {
-    // Calculate unread divider position using snapshot to avoid side-effects and improve performance
-    // Optimized: Use full snapshot index to correctly match LazyColumn index range
-    val unreadDividerIndex by
-        remember(state.messages.itemCount, state.firstUnreadMessageUuid) {
-            derivedStateOf {
-                val uuid = state.firstUnreadMessageUuid ?: return@derivedStateOf null
-                state.messages.itemSnapshotList.indexOfFirst { it?.uuid == uuid }.takeIf { it != -1 }
-            }
-        }
-
     // Disable animations during scroll to prevent jank/stutter
     val listOpenedAt = remember { nowMillis }
     // Messages already let in (they must not grow again when scrolled back to), and how many are growing now.
     val arrived = remember { mutableSetOf<Long>() }
     var arriving by remember { mutableIntStateOf(0) }
     val enableAnimations by remember { derivedStateOf { !listState.isScrollInProgress } }
+    val firstUnread = state.firstUnreadMessageUuid.takeIf { state.hasUnreadMessages }
+    val divider = rememberNewMessagesDivider(firstUnread, arriving == 0)
 
     // Recomputes only when the loaded item count changes (a message arrives/loads) — same invalidation signal
-    // already used above for unreadDividerIndex.
+    // as a message arriving.
     val splitReassembly =
         remember(state.messages.itemCount) { buildSplitReassembly(state.messages.itemSnapshotList.filterNotNull()) }
 
@@ -329,8 +330,6 @@ private fun MessageListPagedContent(
         isBackEnabled = openReactionBarFor != null,
         onBackCompleted = { openReactionBarFor = null },
     )
-
-    LogArrivalFrames(listState, state.messages)
 
     Box(
         modifier =
@@ -405,24 +404,26 @@ private fun MessageListPagedContent(
                     message != null && visuallyNextMessage != null && isSameGroup(message, visuallyNextMessage)
 
                 if (message != null) {
-                    val isFirstUnread = state.hasUnreadMessages && unreadDividerIndex == index
+                    val isFirstUnread = message.uuid == (divider.messageId ?: firstUnread)
                     // A message that arrived after this list was opened rises in; the older ones stay as they are.
                     val isNewMessage =
                         message.receivedTime > (state.reveal?.startedAt ?: listOpenedAt) && message.uuid !in arrived
                     // While one grows, the others must follow it exactly, not with a movement of their own.
-                    val moves = enableAnimations && itemAnimations && arriving == 0 && !isNewMessage
+                    val moves =
+                        enableAnimations && itemAnimations && arriving == 0 && !divider.leaving && !isNewMessage
                     val baseModifier = if (moves) motionItem() else Modifier
                     // The message above changes its height when the next one of the same person lands (its time and
-                    // marks move down); that happens gradually too, not in one frame.
-                    val settling =
+                    // marks move down); that happens gradually too, not in one frame. Only the bubble is eased this
+                    // way: what stands above it in the same row moves on its own clock.
+                    val bubbleModifier =
                         if (enableAnimations && itemAnimations && !isNewMessage) {
                             // Held by the top edge: a line that leaves the bubble above must not drop its text.
-                            baseModifier.smoothHeight(anchorBottom = false, withArrival = true)
+                            Modifier.smoothHeight(anchorBottom = false, withArrival = true)
                         } else {
-                            baseModifier
+                            Modifier
                         }
                     val itemModifier =
-                        settling.arriveIn(isNewMessage, message.fromLocal, message.uuid) { running ->
+                        baseModifier.arriveIn(isNewMessage, message.fromLocal, message.uuid) { running ->
                             arriving += if (running) 1 else -1
                             if (!running) arrived += message.uuid
                         }
@@ -436,34 +437,21 @@ private fun MessageListPagedContent(
                             state.messages.loadState.append.endOfPaginationReached
                         }
 
-                    if (isFirstUnread || startsNewDay) {
-                        // Wrap in Column to prevent overlapping of divider and message item
-                        // Apply animation to the container Column once
-                        Column(modifier = itemModifier) {
-                            if (startsNewDay) DateSeparator(timestampMillis = message.displayTime)
-                            if (isFirstUnread) UnreadMessagesDivider()
-                            RenderPagedChatMessageRow(
-                                splitReassembly = splitReassembly,
-                                message = message,
-                                state = state,
-                                nodeMap = nodeMap,
-                                handlers = handlers,
-                                inSelectionMode = inSelectionMode,
-                                coroutineScope = coroutineScope,
-                                haptics = haptics,
-                                isDirectMessageConversation = isDirectMessageConversation,
-                                listState = listState,
-                                onShowStatusDialog = onShowStatusDialog,
-                                onShowReactions = onShowReactions,
-                                showUserName = !hasSamePrev,
-                                hasSamePrev = hasSamePrev,
-                                hasSameNext = hasSameNext,
-                                quickEmojis = quickEmojis,
-                                openReactionBarFor = openReactionBarFor,
-                                onOpenReactionBarChange = { openReactionBarFor = it },
-                            )
+                    Column(modifier = itemModifier) {
+                        if (startsNewDay) DateSeparator(timestampMillis = message.displayTime)
+                        if (isFirstUnread) {
+                            // Already there with a message that comes in, so they move as one; it leaves slowly, and
+                            // the messages close up only after it has faded.
+                            AnimatedVisibility(
+                                visible = divider.visible,
+                                enter = fadeIn(tween(divider.stepMillis)) + expandVertically(tween(divider.stepMillis)),
+                                exit =
+                                fadeOut(tween(divider.stepMillis)) +
+                                    shrinkVertically(tween(divider.stepMillis, delayMillis = divider.stepMillis)),
+                            ) {
+                                UnreadMessagesDivider()
+                            }
                         }
-                    } else {
                         RenderPagedChatMessageRow(
                             splitReassembly = splitReassembly,
                             message = message,
@@ -477,7 +465,7 @@ private fun MessageListPagedContent(
                             listState = listState,
                             onShowStatusDialog = onShowStatusDialog,
                             onShowReactions = onShowReactions,
-                            modifier = itemModifier,
+                            modifier = bubbleModifier,
                             showUserName = !hasSamePrev,
                             hasSamePrev = hasSamePrev,
                             hasSameNext = hasSameNext,
@@ -764,39 +752,48 @@ private fun UpdateUnreadCountPaged(
     }
 }
 
-/**
- * For finding a hop in the arrival of a message: after a new one, or a change of the height of the list (the field
- * below it), where the list and its lowest rows stand is logged frame by frame, only when it changes. Numbers only, in
- * pixels, counted from the bottom: a row whose place gets smaller moved down.
- */
-@Composable
-private fun LogArrivalFrames(listState: LazyListState, messages: LazyPagingItems<Message>) {
-    LaunchedEffect(listState, messages) {
-        var last = ""
-        snapshotFlow {
-            val newest = if (messages.itemCount > 0) messages.peek(0)?.uuid else null
-            newest to listState.layoutInfo.viewportSize.height
-        }
-            .distinctUntilChanged()
-            .collectLatest {
-                val start = TimeSource.Monotonic.markNow()
-                repeat(LOGGED_FRAMES) {
-                    withFrameNanos {}
-                    val info = listState.layoutInfo
-                    val rows =
-                        info.visibleItemsInfo.take(LOGGED_ROWS).joinToString { "${it.index}:${it.offset}+${it.size}" }
-                    val now =
-                        "lista ${info.viewportSize.height}, pierwszy ${listState.firstVisibleItemIndex}/" +
-                            "${listState.firstVisibleItemScrollOffset}, wiersze [$rows]"
-                    if (now != last) {
-                        last = now
-                        Logger.i { "Wiadomości: klatka ${start.elapsedNow().inWholeMilliseconds} ms, $now" }
-                    }
-                }
-            }
-    }
+/** Where the "new messages below" line stands. */
+@Stable
+private class NewMessagesDivider {
+    var messageId by mutableStateOf<Long?>(null)
+    var shown by mutableStateOf(true)
+    var stepMillis by mutableIntStateOf(0)
+
+    val visible: Boolean
+        get() = messageId == null || shown
+
+    val leaving: Boolean
+        get() = messageId != null && !shown
 }
 
-/** About a second at 60 frames a second: longer than a message takes to come in at the slower animations. */
-private const val LOGGED_FRAMES = 60
-private const val LOGGED_ROWS = 4
+/**
+ * The line appears with the first unread message and used to vanish the moment that message counted as read, about half
+ * a second later: too quick to read, and the list hopped by its height. Now it stays a while after the message has come
+ * in, then fades, then the room closes.
+ *
+ * [firstUnread] is null when everything is read; [still] is false while a message is coming in.
+ */
+@Composable
+private fun rememberNewMessagesDivider(firstUnread: Long?, still: Boolean): NewMessagesDivider {
+    val divider = remember { NewMessagesDivider() }
+    val scale = rememberMotionScale(UiOptions.PAGE_MOTION_SCALE)
+    divider.stepMillis = (DIVIDER_STEP_MS * scale).roundToInt()
+    LaunchedEffect(firstUnread, still) {
+        if (firstUnread != null) {
+            // While the line is on the screen it stays where it is, above the first of a batch.
+            if (divider.messageId == null || !divider.shown) divider.messageId = firstUnread
+            divider.shown = true
+        } else if (divider.messageId != null && still) {
+            delay(DIVIDER_LINGER_MS)
+            divider.shown = false
+            delay(2L * divider.stepMillis)
+            divider.messageId = null
+            divider.shown = true
+        }
+    }
+    return divider
+}
+
+/** How long the line stays after it has been read, and how long each step of its leaving takes at normal speed. */
+private const val DIVIDER_LINGER_MS = 2_500L
+private const val DIVIDER_STEP_MS = 450
