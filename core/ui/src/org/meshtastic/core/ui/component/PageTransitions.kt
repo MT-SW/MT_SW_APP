@@ -272,6 +272,7 @@ private fun softTransition(d: PageSpecs): ContentTransform = ContentTransform(
  * into [UiOptions.PAGE_MOTION_SCALES]: 0 = none, the durations and the distances grow with it). The map only fades.
  * [originalFade] is the theme's own crossfade, used for the original look at the normal speed.
  */
+@Suppress("LongParameterList")
 internal fun pageTransition(
     kind: NavMotionKind,
     touchesMap: Boolean,
@@ -327,7 +328,8 @@ internal fun pagePredictiveTransitionSpec(
         style,
         scaleIndex,
         originalFade,
-        leavesMap = tracker.touchesMap && !tracker.entersMap,
+        // Back undoes the last change: it leaves the map when that change was the way onto it.
+        leavesMap = tracker.entersMap,
     )
 }
 
