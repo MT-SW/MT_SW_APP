@@ -4,6 +4,7 @@
      A short file the assistant gets with EVERY answer. Update it with every change in the project. -->
 
 ## PL
+- Przyciski są domyślnie po prawej; dla leworęcznych: Funkcje MT_SW → Wygląd → „Przyciski po lewej (dla leworęcznych)”.
 - MT_SW to regionalny projekt sieci mesh LoRa (MT_SW) dla województwa świętokrzyskiego; strona: mt-sw.pl; organizacja MT-SW na GitHubie. Autorzy: Spontaniczne Majsterkowanie i cheaterenator.
 - Części projektu: aplikacja MT_SW_APP (ta aplikacja: Android i komputer, fork aplikacji MT_SW), firmware MT_SW_FIRMWARE (fork oficjalnego firmware), integracja MT_SW_INTEGRATION (Home Assistant). Protobufów nie rozwijamy: używamy oryginalnych.
 - Ustawienia sieci w województwie świętokrzyskim: oficjalny preset Narrow Fast, region EU_N_868, częstotliwość 869,44165 MHz. MT_SW nie ma własnego presetu ani regionu. Firmware MT_SW startuje domyślnie z presetem Narrow Fast, ale region trzeba wybrać.
@@ -36,6 +37,7 @@
 - Kopia ustawień urządzenia przed aktualizacją firmware (nazwy, konfiguracja, moduły, kanały, klucze): domyślnie włączona, z przyciskiem przywracania i opcją samoczynnego przywrócenia po wyczyszczeniu (domyślnie wyłączona).
 
 ## EN
+- Buttons are on the right by default; for the left-handed: MT_SW features → Look → "Buttons on the left (left-handed)".
 - Home screen widgets (Android and iPhone/iPad): MT_SW statistics, SOS, and from the original app local stats, node tracker and telemetry (for the last two you choose the node; on iPhone with "Edit Widget").
 - More widgets (Android, iPhone/iPad): messages, traceroute, node map; tiles in Android quick settings (SOS, connection, Messages, Map) and buttons in the iPhone Control Center (iOS 18); on iPhone a Live Activity of the connected radio and maps from MBTiles files (map → tile sources).
 - MT_SW is a regional LoRa mesh (MT_SW) project for the Świętokrzyskie region of Poland; site: mt-sw.pl; MT-SW organisation on GitHub. Authors: Spontaniczne Majsterkowanie and cheaterenator.

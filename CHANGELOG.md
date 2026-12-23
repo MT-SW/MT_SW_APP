@@ -24,6 +24,7 @@ Najważniejsze rzeczy każdej wersji, podzielone na rodzaje zmian (to samo pokaz
 
 ##### Nowe funkcje
 
+* **Przyciski po lewej dla leworęcznych (wszystkie wersje).** Funkcje MT_SW → Wygląd → „Przyciski po lewej”: przyciski w oknach i na kartach oraz pływające przyciski przechodzą na lewą stronę. Domyślnie są po prawej; ustawienie jest w kopii ustawień. Przyciski na mapie zostają na swoim miejscu.
 * **Widżety z oryginału wróciły (Android, iPhone/iPad).** Obok naszych są znowu Statystyki lokalne, Śledzenie węzła i Telemetria, z naszym logo. Na iPhonie/iPadzie są w prostszej postaci, a węzeł wybierasz przez „Edytuj widżet”.
 * **Więcej z wersji na iPhone’a (Android, iPhone/iPad).** Nowe widżety: Wiadomości, Trasa i Mapa węzłów; przyciski Wiadomości i Mapa w szybkich ustawieniach Androida oraz Wiadomości, Połącz i Mapa w Centrum sterowania iPhone’a (iOS 18). Na iPhonie doszły też Live Activity (stan połączonego radia na ekranie blokady) i własne mapy z plików MBTiles.
 * **Nowe wiadomości wsuwają się po kolei (wszystkie wersje).** W otwartej rozmowie czekają, aż aplikacja będzie na wierzchu, i wchodzą od dołu jedna po drugiej. Po przewinięciu w górę plakietka pokazuje, ile czeka; po stuknięciu wracasz do ostatniej przeczytanej i nowe wjeżdżają. Dawną strzałkę można przywrócić: Ustawienia → Wygląd → „Nowe wiadomości w rozmowie”.
@@ -131,6 +132,7 @@ Najważniejsze rzeczy każdej wersji, podzielone na rodzaje zmian (to samo pokaz
 
 ##### Poprawione błędy
 
+* **Przyciski nie nachodzą na siebie ani na tekst.** Każdy przycisk ma znowu odstęp wokół siebie, a kilka przycisków w jednym rzędzie przechodzi do następnej linii zamiast ściskać tekst. Stoją bliżej prawej krawędzi. W Tłumaczu języki wybiera się w polach wyboru, a „Zamień języki” i „Zapisz tłumaczenia” są mniejsze.
 * **Przeglądarka: USB i teksty po aktualizacji.** Chwilowy błąd odczytu z portu USB nie zrywa już połączenia (większy bufor portu). Po aktualizacji strony teksty są od razu z nowej wersji.
 * **Edycja kanału na małym ekranie.** Okno ustawień kanału przewija się (z paskiem po boku) i ustępuje klawiaturze, więc na małym ekranie albo przy dużym skalowaniu można dojść do dokładności lokalizacji i wpisać klucz.
 * **iPhone i iPad: aktualizacja ESP32 przez Bluetooth (OTA).** Aktualizacja urządzenia ESP32 po Bluetooth kończyła się błędem „potrzebny adres MAC”, bo system Apple podaje tylko własny identyfikator. Teraz aplikacja szuka urządzenia w trybie aktualizacji po usłudze OTA i wgrywa plik. Niesprawdzone na urządzeniu.
@@ -1257,6 +1259,7 @@ The main things of every version, split by kind of change (the "What's new in th
 
 ##### New features
 
+* **Buttons on the left for the left-handed (all versions).** MT_SW features → Look → "Buttons on the left": the buttons of windows and cards and the floating buttons move to the left. They are on the right by default; the setting is in the settings backup. The buttons on the map stay where they are.
 * **The widgets of the original app are back (Android, iPhone/iPad).** Local stats, node tracker and telemetry are available again next to ours, with our logo. On iPhone/iPad they are simpler, and you choose the node with "Edit Widget".
 * **More from the iPhone app (Android, iPhone/iPad).** New widgets: messages, traceroute and node map; Messages and Map tiles in Android quick settings, and Messages, Connect and Map buttons in the iPhone Control Center (iOS 18). iPhone also gets a Live Activity (the connected radio on the lock screen) and your own maps from MBTiles files.
 * **New messages slide in one by one (all versions).** In an open conversation they wait until the app is in front and then come in from the bottom one after another. After scrolling up a pill shows how many wait; a tap goes back to the last read one and the new ones slide in. The old arrow can be brought back: Settings → Look → “New messages in a conversation”.
@@ -1364,6 +1367,7 @@ The main things of every version, split by kind of change (the "What's new in th
 
 ##### Fixed bugs
 
+* **Buttons no longer overlap each other or the text.** Every button has room around it again, and several buttons in a row go to the next line instead of squeezing the text. They stand closer to the right edge. In the translator the languages are picked in choice fields, and "Swap languages" and "Save translations" are smaller.
 * **Browser: USB and texts after an update.** A passing read error on the USB port no longer ends the connection (larger port buffer). After the page is updated, the texts come from the new version at once.
 * **Channel editing on a small screen.** The channel settings window scrolls (with a side bar) and gives way to the keyboard, so on a small screen or with a large interface scale the position precision can be reached and the key typed in.
 * **iPhone and iPad: ESP32 update over Bluetooth (OTA).** Updating an ESP32 over Bluetooth failed with "needs the MAC address", because Apple systems give only their own identifier. The app now finds the device in update mode by its OTA service and sends the file. Not checked on a device.
