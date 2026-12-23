@@ -23,7 +23,10 @@ import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.tween
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
 import co.touchlab.kermit.Logger
@@ -33,6 +36,7 @@ import org.maplibre.compose.map.MapEvent
 import org.maplibre.compose.map.MapState
 import org.meshtastic.core.model.UiOptions
 import org.meshtastic.core.ui.component.rememberMotionScale
+import org.meshtastic.core.ui.component.rememberScreenSettled
 import kotlin.math.roundToInt
 
 /** A map that never reports a frame (no network, no engine) is shown anyway after this long. */
@@ -56,6 +60,8 @@ private const val HIDDEN_ALPHA = 0.01f
 internal fun Modifier.mapReveal(mapState: MapState): Modifier {
     val scale = rememberMotionScale(UiOptions.PAGE_MOTION_SCALE)
     val shown = remember(mapState) { Animatable(HIDDEN_ALPHA) }
+    val settled by rememberUpdatedState(rememberScreenSettled())
+    NativeMapFade(mapState) { shown.value }
     LaunchedEffect(mapState) {
         var idle = false
         val drawn =
@@ -66,7 +72,11 @@ internal fun Modifier.mapReveal(mapState: MapState): Modifier {
             idle = withTimeoutOrNull(TILES_GRACE_MS) { mapState.events.first { it is MapEvent.Idle } } != null
         }
         Logger.withTag("MapDrawn").d { "map emerging: first frame ${drawn != null}, tiles ready $idle" }
+        if (mapFadeWaitsForScreen) snapshotFlow { settled }.first { it }
         shown.animateTo(1f, tween((FADE_MS * scale).roundToInt(), easing = LinearEasing))
     }
-    return graphicsLayer { alpha = shown.value }
+    return graphicsLayer {
+        alpha = shown.value
+        compositingStrategy = mapFadeStrategy
+    }
 }
