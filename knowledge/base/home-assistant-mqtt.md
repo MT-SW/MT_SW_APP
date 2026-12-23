@@ -1,6 +1,6 @@
-# Home Assistant i Meshtastic przez MQTT
+# Home Assistant i MT_SW przez MQTT
 
-### Jak połączyć Meshtastic z Home Assistant (oficjalna metoda MQTT)?
+### Jak połączyć MT_SW z Home Assistant (oficjalna metoda MQTT)?
 Węzeł musi publikować do brokera MQTT z włączonym wyjściem JSON. Integracja nie działa z urządzeniami nRF52 (znany problem). W configuration.yaml dodaj include pliku MQTT i utwórz go w tym samym katalogu; w nim definiujesz encje sensorów z state_topic i value_template filtrującym numer węzła. Numery węzłów znajdziesz w MQTT Explorer lub przez meshtastic --info. Przed restartem zawsze uruchom sprawdzenie konfiguracji w Narzędziach deweloperskich.
 Słowa: Home Assistant, HA, MQTT, configuration.yaml, sensor, state_topic, value_template, nRF52, integracja
 Źródło: https://meshtastic.org/docs/software/integrations/mqtt/home-assistant/ (sprawdzono 2026-10)

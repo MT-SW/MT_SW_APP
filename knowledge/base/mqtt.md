@@ -11,7 +11,7 @@ Słowa: topic, temat, root topic, msh, protobuf, JSON, mosquitto_sub, ServiceEnv
 Źródło: https://meshtastic.org/docs/software/mqtt/ (sprawdzono 2026-10)
 
 ### Jak włączyć uplink i downlink MQTT?
-Uplink (publikowanie pakietów do MQTT) i downlink (pakiety z MQTT na sieć radiową) włącza się osobno dla każdego kanału. Przykład CLI dla kanału 0: meshtastic --ch-index 0 --ch-set uplink_enabled true. W węźle ustaw też adres brokera, login i hasło (mqtt.address, mqtt.username, mqtt.password); gdy wszystkie puste, węzeł łączy się z brokerem Meshtastic.
+Uplink (publikowanie pakietów do MQTT) i downlink (pakiety z MQTT na sieć radiową) włącza się osobno dla każdego kanału. Przykład CLI dla kanału 0: meshtastic --ch-index 0 --ch-set uplink_enabled true. W węźle ustaw też adres brokera, login i hasło (mqtt.address, mqtt.username, mqtt.password); gdy wszystkie puste, węzeł łączy się z brokerem MT_SW.
 Słowa: uplink_enabled, downlink_enabled, ch-set, mqtt.address, broker, login, hasło
 Źródło: https://meshtastic.org/docs/software/mqtt/ (sprawdzono 2026-10)
 
@@ -25,7 +25,7 @@ JSON nie jest obsługiwany na nRF52. Serializowane są m.in. porty: TEXT_MESSAGE
 Słowa: json, nRF52, pola, timestamp, encryption_enabled, szyfrowanie mqtt
 Źródło: https://meshtastic.org/docs/software/mqtt/ (sprawdzono 2026-10)
 
-### Jakie zasady ma publiczny serwer MQTT Meshtastic?
+### Jakie zasady ma publiczny serwer MQTT MT_SW?
 Polityka zero-hop: bezpośrednio podłączone węzły dostają ruch z serwera, ale nie rozchodzi się on dalej po lokalnej sieci. Przy domyślnym PSK priorytet mają tylko NodeInfo, TextMessageCompressed, TextMessage, Position, Telemetry, MapReport i Routing, a pozycje tylko mało precyzyjne (10–16 bitów). Ograniczenia działają po stronie serwera, bez aktualizacji firmware.
 Słowa: publiczny serwer, mqtt.meshtastic.org, zero hop, filtr, pozycja, domyślny klucz
 Źródło: https://meshtastic.org/docs/software/mqtt/ (sprawdzono 2026-10)

@@ -7,9 +7,9 @@ Repo: https://github.com/MT-SW/MT_SW_INTEGRATION
 PL — WERSJA POLSKA
 ===========================================
 
-## MT_SW — fork integracji Meshtastic dla Home Assistant
+## MT_SW — fork integracji MT_SW dla Home Assistant
 
-Fork oficjalnej integracji meshtastic/home-assistant, rozwijany dla sieci mesh Świętokrzyskie. Oprócz encji i usług znanych z oryginału ma własny panel w pasku bocznym Home Assistanta, działający jak aplikacja Meshtastic na telefonie (radio, wiadomości, węzły, mapa, sniffer i pełne ustawienia radia), obsługę funkcji firmware MT_SW oraz własny klient webowy MT_SW.
+Fork oficjalnej integracji meshtastic/home-assistant, rozwijany dla sieci mesh Świętokrzyskie. Oprócz encji i usług znanych z oryginału ma własny panel w pasku bocznym Home Assistanta, działający jak aplikacja MT_SW na telefonie (radio, wiadomości, węzły, mapa, sniffer i pełne ustawienia radia), obsługę funkcji firmware MT_SW oraz własny klient webowy MT_SW.
 
 ## Wesprzyj projekt
 
@@ -19,7 +19,7 @@ Wymagania i instalacja:
 - Home Assistant 2024.11.0 lub nowszy — integracja sama dobiera API rejestru urządzeń i jednostek, więc działa zarówno na starszych wersjach (np. w kontenerze Dockera na OpenMediaVault), jak i na najnowszych
 - Instalacja przez HACS jako własne repozytorium (Custom repositories, typ Integration), potem dodanie integracji w Ustawienia → Urządzenia i usługi
 - Połączenie z radiem: TCP (WiFi/Ethernet), USB (port szeregowy) lub Bluetooth
-- Domena integracji to nadal meshtastic, tak jak w oryginale, więc nie instaluj jej razem z oficjalną integracją Meshtastic
+- Domena integracji to nadal meshtastic, tak jak w oryginale, więc nie instaluj jej razem z oficjalną integracją
 - Panel w pasku bocznym jest widoczny tylko dla administratorów
 - Przy dodawaniu integracji, zaraz po połączeniu z radiem, wybierasz tryb pracy (opis niżej). Przy trybie „Tylko panel” kreator pomija wybór węzłów i encji powiadomień
 
@@ -64,7 +64,7 @@ Sniffer (Ustawienia → Inne → Sniffer):
 Encje i usługi (jak w oryginale, z poprawkami poniżej): czujniki telemetrii i statystyk, czujniki binarne (m.in. wyciszony, podpisany XEdDSA, słyszany na bieżącym LoRa), device_tracker, przyciski (restart, pobranie sąsiadów), encje tekstowe, powiadomienia (notify) dla kanałów i węzłów, wpisy w logbooku, wyzwalacze i akcje urządzeń oraz usługi send_text, send_direct_message, broadcast_channel_message, request_telemetry, request_position, request_traceroute i set_fixed_position.
 
 Opcjonalne, domyślnie wyłączone:
-- Klient webowy MT_SW (domyślnie port 4408) — zbudowany na najnowszej wersji oficjalnego klienta meshtastic/web (wrzesień 2026), w barwach MT_SW (logo, złoto #F5C839 i granat #2C2D3C), z pełnym polskim tłumaczeniem i tłumaczeniami w 22 językach. Nawigacja działa na adresach z `#`, więc odświeżenie strony nie gubi widoku, a bazę węzłów i wiadomości trzyma w przeglądarce. Łączy się z radiem przez integrację, więc nie zrywa połączenia Home Assistanta. Otwiera się z zakładki Radio w panelu; strona z instrukcją połączenia jest po polsku lub angielsku. Uwaga: protokół Meshtastic nie ma uwierzytelniania, więc każdy z dostępem do Home Assistanta może wtedy sterować bramką. Opis budowania i wszystkie nasze zmiany względem oryginału są w `meshtastic_web/MTSW_WEB_CLIENT.md` i `meshtastic_web/mtsw-web-client.patch`.
+- Klient webowy MT_SW (domyślnie port 4408) — zbudowany na najnowszej wersji oficjalnego klienta meshtastic/web (wrzesień 2026), w barwach MT_SW (logo, złoto #F5C839 i granat #2C2D3C), z pełnym polskim tłumaczeniem i tłumaczeniami w 22 językach. Nawigacja działa na adresach z `#`, więc odświeżenie strony nie gubi widoku, a bazę węzłów i wiadomości trzyma w przeglądarce. Łączy się z radiem przez integrację, więc nie zrywa połączenia Home Assistanta. Otwiera się z zakładki Radio w panelu; strona z instrukcją połączenia jest po polsku lub angielsku. Uwaga: protokół MT_SW nie ma uwierzytelniania, więc każdy z dostępem do Home Assistanta może wtedy sterować bramką. Opis budowania i wszystkie nasze zmiany względem oryginału są w `meshtastic_web/MTSW_WEB_CLIENT.md` i `meshtastic_web/mtsw-web-client.patch`.
 - Lokalne proxy TCP (domyślnie port 4403), które pozwala innym klientom współdzielić jedno połączenie z radiem. Radio zwykle obsługuje jednego klienta naraz, więc inne aplikacje łącz przez to proxy, a nie wprost z adresem radia
 
 Co naprawia względem oryginału:
@@ -133,7 +133,7 @@ Dodane funkcje:
 Licencja, nazwa i cudze treści:
 - Kod jest otwarty — możesz go używać, zmieniać i udostępniać dalej na zasadach licencji repozytorium (szczegóły w pliku LICENSE). Prosimy o dobre praktyki:
   - zmienioną lub cudzą wersję integracji nazwij inaczej i zaznacz, że nie pochodzi od nas;
-  - nie przedstawiaj swojego produktu, strony ani grupy jako oficjalnego projektu MT_SW, jeśli nim nie jest;
+  - nie przedstawiaj swojego produktu, strony ani grupy jako oficjalnego projektu naszego ani twórców oryginału, jeśli nim nie jest;
   - nasze teksty, zrzuty ekranu i dokumentację możesz cytować z podaniem autora i źródła;
   - jeśli chcesz napisać o projekcie lub sieci, odezwij się do nas wcześniej — pomożemy sprawdzić fakty; prosimy nie publikować prywatnych danych osób tworzących projekt
 - Nie odpowiadamy za informacje, artykuły, filmy, strony ani wypowiedzi osób i podmiotów trzecich, w tym za błędne, nieaktualne lub niezwiązane z nami fakty. Odcinamy się od stron, struktur, grup i osób, które piszą lub mówią o nas bez kontaktu z nami i bez udziału w naszej społeczności i sieci. Rzetelne informacje o projekcie są w naszych własnych kanałach i repozytoriach (GitHub MT-SW, mt-sw.pl)
@@ -141,7 +141,7 @@ Licencja, nazwa i cudze treści:
 - Projekt nie jest afiliowany ani wspierany przez Meshtastic LLC. Meshtastic® jest zarejestrowanym znakiem towarowym Meshtastic LLC. Z integracji korzystasz na własne ryzyko, bez żadnej gwarancji
 
 Podziękowania:
-- Meshtastic i Pascal Brogle (@broglep) za oficjalną integrację, na której oparty jest ten fork
+- MT_SW i Pascal Brogle (@broglep) za oficjalną integrację, na której oparty jest ten fork
 - Daring-Designs/meshtastic-ui-ha (MIT) — z tego projektu pochodzi zakładka Ustawienia; pozostałe zakładki panelu są własne
 
 
@@ -149,9 +149,9 @@ Podziękowania:
 EN — ENGLISH VERSION
 ===========================================
 
-## MT_SW — Meshtastic integration fork for Home Assistant
+## MT_SW — MT_SW integration fork for Home Assistant
 
-A fork of the official meshtastic/home-assistant integration, maintained for the Świętokrzyskie mesh network. On top of the entities and services from the original it has its own sidebar panel in Home Assistant that works like the Meshtastic app on your phone (radio, messages, nodes, map, sniffer and full radio settings), support for MT_SW firmware features and its own MT_SW web client.
+A fork of the official meshtastic/home-assistant integration, maintained for the Świętokrzyskie mesh network. On top of the entities and services from the original it has its own sidebar panel in Home Assistant that works like the MT_SW app on your phone (radio, messages, nodes, map, sniffer and full radio settings), support for MT_SW firmware features and its own MT_SW web client.
 
 ## Support the project
 
@@ -161,7 +161,7 @@ Requirements and installation:
 - Home Assistant 2024.11.0 or newer — the integration picks the right device-registry and unit APIs by itself, so it runs on older versions (e.g. in a Docker container on OpenMediaVault) as well as on the newest ones
 - Install through HACS as a custom repository (type Integration), then add the integration under Settings → Devices & services
 - Connection to the radio: TCP (WiFi/Ethernet), USB (serial port) or Bluetooth
-- The integration domain is still meshtastic, as in the original, so do not install it next to the official Meshtastic integration
+- The integration domain is still meshtastic, as in the original, so do not install it next to the original project integration
 - The sidebar panel is visible to administrators only
 - When adding the integration, right after connecting to the radio, you choose the mode (described below). With "Panel only" the wizard skips choosing nodes and notify entities
 
@@ -206,7 +206,7 @@ Sniffer (Settings → Other → Sniffer):
 Entities and services (as in the original, with the fixes below): telemetry and statistics sensors, binary sensors (e.g. muted, XEdDSA signed, heard on the current LoRa), device_tracker, buttons (reboot, request neighbors), text entities, notify entities for channels and nodes, logbook entries, device triggers and actions, and the services send_text, send_direct_message, broadcast_channel_message, request_telemetry, request_position, request_traceroute and set_fixed_position.
 
 Optional, disabled by default:
-- MT_SW web client (port 4408 by default) — built on the latest official meshtastic/web client (September 2026), in MT_SW colours (logo, gold #F5C839 and navy #2C2D3C), with a full Polish translation and translations in 22 languages. Navigation uses `#` addresses, so reloading the page keeps the view, and the node and message database is kept in the browser. It talks to the radio through the integration, so Home Assistant's own connection is not dropped. It opens from the Radio tab of the panel; the connection instructions page is in Polish or English. Note: the Meshtastic protocol has no authentication, so anyone with access to Home Assistant can then control the gateway. How it is built and all our changes relative to the original are in `meshtastic_web/MTSW_WEB_CLIENT.md` and `meshtastic_web/mtsw-web-client.patch`.
+- MT_SW web client (port 4408 by default) — built on the latest official meshtastic/web client (September 2026), in MT_SW colours (logo, gold #F5C839 and navy #2C2D3C), with a full Polish translation and translations in 22 languages. Navigation uses `#` addresses, so reloading the page keeps the view, and the node and message database is kept in the browser. It talks to the radio through the integration, so Home Assistant's own connection is not dropped. It opens from the Radio tab of the panel; the connection instructions page is in Polish or English. Note: the MT_SW protocol has no authentication, so anyone with access to Home Assistant can then control the gateway. How it is built and all our changes relative to the original are in `meshtastic_web/MTSW_WEB_CLIENT.md` and `meshtastic_web/mtsw-web-client.patch`.
 - Local TCP proxy (port 4403 by default) that lets other clients share the single connection to the radio. The radio usually serves one client at a time, so connect other apps through this proxy rather than straight to the radio's address
 
 Fixes over upstream:
@@ -275,7 +275,7 @@ Added features:
 Licence, name and third-party content:
 - The code is open — you may use, modify and redistribute it under the repository's licence (see the LICENSE file). We kindly ask for good practice:
   - please give a modified or third-party version of the integration a different name and state that it does not come from us;
-  - please do not present your product, website or group as an official MT_SW project if it is not;
+  - please do not present your product, website or group as an official project of ours or of the original authors if it is not;
   - you may quote our texts, screenshots and documentation, naming the author and source;
   - if you want to write about the project or the network, please contact us beforehand — we will help check the facts; please do not publish private data of the people behind the project
 - We are not responsible for information, articles, videos, websites or statements made by third parties, including incorrect, outdated or unrelated facts about us. We distance ourselves from websites, structures, groups and persons who write or speak about us without any contact with us and without taking part in our community and network. Reliable information about the project is in our own channels and repositories (GitHub MT-SW, mt-sw.pl)
@@ -283,5 +283,5 @@ Licence, name and third-party content:
 - This project is not affiliated with or endorsed by Meshtastic LLC. Meshtastic® is a registered trademark of Meshtastic LLC. You use the integration at your own risk, with no warranty
 
 Credits:
-- Meshtastic and Pascal Brogle (@broglep) for the official integration this fork is based on
+- MT_SW and Pascal Brogle (@broglep) for the official integration this fork is based on
 - Daring-Designs/meshtastic-ui-ha (MIT) — the Settings tab comes from that project; the other panel tabs are our own

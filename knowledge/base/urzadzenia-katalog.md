@@ -1,4 +1,4 @@
-# Katalog urządzeń Meshtastic: układy, radio, GPS (wg dokumentacji)
+# Katalog urządzeń MT_SW: układy, radio, GPS (wg dokumentacji)
 
 <!-- Dane z tabeli dokumentacji; dla szczegółów i aktualnych wersji sprawdź stronę urządzenia. Brak GPS w tabeli nie wyklucza modułu dodatkowego. -->
 
@@ -8,7 +8,7 @@ Słowa: RAK, WisMesh, Pocket, Tag, TAP, Repeater, 1W Booster, MQTT Gateway, RAK4
 Źródło: https://meshtastic.org/docs/hardware/devices/ (sprawdzono 2026-10)
 
 ### LILYGO: T-Deck, T-Beam, T-Echo, T-Watch i inne
-T-Deck, T-Deck Plus i T-Deck Pro: ESP32-S3, SX1262, ekran i klawiatura, samodzielne; GPS tylko w Plus i Pro. T-Lora Pager: ESP32-S3, LR1121, GPS, ekran i klawiatura. LoRa T3-S3: ESP32-S3, do wyboru SX1262, SX1276, SX1280 lub LR1121, bez GPS. T-Echo i T-Echo Plus: nRF52840, SX1262, GPS, ekran E-Ink, akumulator w obudowie. T-Beam S3-Core, SUPREME i 1W: ESP32-S3, GPS, koszyk na 18650. Mini ePaper S3: ESP32-S3, E-Ink, ogniwo 18350 (bez baterii w zestawie). T5 E-Paper S3 Pro: dotykowy E-Ink, V2 z GNSS. T-LoRa C6: ESP32-C6, antena na płytce, bez Bluetooth w Meshtastic. T-Watch S3 Plus: zegarek z GPS, S3 bez GPS.
+T-Deck, T-Deck Plus i T-Deck Pro: ESP32-S3, SX1262, ekran i klawiatura, samodzielne; GPS tylko w Plus i Pro. T-Lora Pager: ESP32-S3, LR1121, GPS, ekran i klawiatura. LoRa T3-S3: ESP32-S3, do wyboru SX1262, SX1276, SX1280 lub LR1121, bez GPS. T-Echo i T-Echo Plus: nRF52840, SX1262, GPS, ekran E-Ink, akumulator w obudowie. T-Beam S3-Core, SUPREME i 1W: ESP32-S3, GPS, koszyk na 18650. Mini ePaper S3: ESP32-S3, E-Ink, ogniwo 18350 (bez baterii w zestawie). T5 E-Paper S3 Pro: dotykowy E-Ink, V2 z GNSS. T-LoRa C6: ESP32-C6, antena na płytce, bez Bluetooth w MT_SW. T-Watch S3 Plus: zegarek z GPS, S3 bez GPS.
 Słowa: LILYGO, T-Deck, T-Beam, T-Echo, T-Watch, T3-S3, T-Lora Pager, E-Ink, LR1121, 18650
 Źródło: https://meshtastic.org/docs/hardware/devices/ (sprawdzono 2026-10)
 

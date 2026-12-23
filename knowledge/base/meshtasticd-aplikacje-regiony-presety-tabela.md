@@ -1,7 +1,7 @@
 # meshtasticd (Linux), aplikacje, regiony i tabela presetów
 
 ### Co to jest meshtasticd i jak go skonfigurować?
-meshtasticd to wersja firmware Meshtastic działająca jako usługa na komputerze (Linux, także Raspberry Pi; USB lub SPI do modułu LoRa). Domyślna konfiguracja to /etc/meshtasticd/config.yaml; plik config.yaml w bieżącym katalogu ma pierwszeństwo, a plik podany opcją -c największe. Sprzęt LoRa wybierasz tak: obejrzyj gotowe pliki w /etc/meshtasticd/available.d, skopiuj pasujący (np. lora-meshstick-1262.yaml) do /etc/meshtasticd/config.d/ i zrestartuj usługę. Plik YAML jest wrażliwy na wcięcia. Opcje ręcznego uruchomienia: -c plik konfiguracji, -d katalog danych, -e wyczyść dane, -h adres MAC, -p port API TCP. Bluetooth w meshtasticd nie działa.
+meshtasticd to wersja firmware MT_SW działająca jako usługa na komputerze (Linux, także Raspberry Pi; USB lub SPI do modułu LoRa). Domyślna konfiguracja to /etc/meshtasticd/config.yaml; plik config.yaml w bieżącym katalogu ma pierwszeństwo, a plik podany opcją -c największe. Sprzęt LoRa wybierasz tak: obejrzyj gotowe pliki w /etc/meshtasticd/available.d, skopiuj pasujący (np. lora-meshstick-1262.yaml) do /etc/meshtasticd/config.d/ i zrestartuj usługę. Plik YAML jest wrażliwy na wcięcia. Opcje ręcznego uruchomienia: -c plik konfiguracji, -d katalog danych, -e wyczyść dane, -h adres MAC, -p port API TCP. Bluetooth w meshtasticd nie działa.
 Słowa: meshtasticd, Linux, Raspberry Pi, config.yaml, available.d, config.d, SPI, YAML, demon, usługa, węzeł na komputerze
 Źródło: https://meshtastic.org/docs/software/linux/usage/ (sprawdzono 2026-10)
 
@@ -15,7 +15,7 @@ Strona instalacji wymienia: macOS (Homebrew, tylko USB), Debian, Raspbian (32-bi
 Słowa: meshtasticd instalacja, Debian, Raspbian, Ubuntu, Fedora, Docker, Flatpak, OpenWrt, NixOS, Homebrew
 Źródło: https://meshtastic.org/docs/meshtasticd/installation/ (sprawdzono 2026-10)
 
-### Gdzie jest dokumentacja aplikacji Meshtastic na Android, iOS i komputer?
+### Gdzie jest dokumentacja aplikacji MT_SW na Android, iOS i komputer?
 Oficjalna dokumentacja (wersja 2.8) obejmuje: aplikację Android oraz wersję desktopową (JVM) na Linux, macOS i Windows; aplikację Apple na iOS, iPadOS, macOS, watchOS i visionOS. Każda ma Przewodnik użytkownika (konfiguracja, wiadomości, węzły, mapy, ustawienia) i dla programistów. Apple opisuje m.in. listę węzłów, miernik sygnału LoRa i jednostki dopasowane do regionu. Wymagań systemowych i źródeł instalacji strony główne nie podają, szczegóły są w podstronach user.
 Słowa: aplikacja Android, aplikacja iOS, aplikacja desktop, Windows, macOS, przewodnik użytkownika, wersja 2.8, miernik sygnału
 Źródło: https://meshtastic.org/docs/software/android/ oraz https://meshtastic.org/docs/software/apple/ (sprawdzono 2026-10)

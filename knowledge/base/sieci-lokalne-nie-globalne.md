@@ -1,4 +1,4 @@
-# Dlaczego sieci LoRa (Meshtastic, MeshCore) są lokalne, a nie globalne
+# Dlaczego sieci LoRa (MT_SW, MeshCore) są lokalne, a nie globalne
 
 <!-- Treść opracowana własnymi słowami na podstawie artykułu użytkownika bikeman (SQ6B, Wrocław) z forum "Projekty LoRa MeshCore oraz Meshtastic dla każdego" (28.01.2026), bez komentarzy pod nim. To analiza i opinia autora, nie dokumentacja producenta. -->
 
@@ -23,7 +23,7 @@ Słowa: bariery, duty cycle, przepustowość, flooding, prawo radiowe, granica s
 Źródło: https://meshtastic.pop.pl/viewtopic.php?t=290 (sprawdzono 2026-10; opinia autora, opracowanie własnymi słowami)
 
 ### Czym jest burza rozgłoszeniowa i dlaczego psuje dużą sieć?
-Sieć mesh nie wie, gdzie jest odbiorca, więc pierwszy pakiet po prostu wysyła do wszystkich. Przykład autora: wiadomość prywatna z Gdańska do Zgorzelca. Węzeł podaje pakiet najbliższemu przekaźnikowi, ten powtarza go we wszystkie strony, następne robią to samo i fala (przy limicie 64 przeskoków, jaki założył autor) obejmuje cały kraj. Każdy przekaźnik, który ją odbiera, na chwilę blokuje eter dla innych. Nawet jeśli adresat jest dwa przeskoki dalej i trasa znajdzie się szybko, burza i tak rozlewa się szeroko. Odpowiednikiem TTL z Internetu jest tu limit przeskoków. Uwaga: w Meshtastic maksimum to 7 (domyślnie 3), więc 64 dotyczy założeń autora lub innego protokołu.
+Sieć mesh nie wie, gdzie jest odbiorca, więc pierwszy pakiet po prostu wysyła do wszystkich. Przykład autora: wiadomość prywatna z Gdańska do Zgorzelca. Węzeł podaje pakiet najbliższemu przekaźnikowi, ten powtarza go we wszystkie strony, następne robią to samo i fala (przy limicie 64 przeskoków, jaki założył autor) obejmuje cały kraj. Każdy przekaźnik, który ją odbiera, na chwilę blokuje eter dla innych. Nawet jeśli adresat jest dwa przeskoki dalej i trasa znajdzie się szybko, burza i tak rozlewa się szeroko. Odpowiednikiem TTL z Internetu jest tu limit przeskoków. Uwaga: w MT_SW maksimum to 7 (domyślnie 3), więc 64 dotyczy założeń autora lub innego protokołu.
 Słowa: burza rozgłoszeniowa, broadcast storm, zbieżność, 64 hop, TTL, limit przeskoków, flood, zator
 Źródło: https://meshtastic.pop.pl/viewtopic.php?t=290 (sprawdzono 2026-10; opinia autora, opracowanie własnymi słowami; liczba 64 niezgodna z limitem 7 w Meshtastic)
 

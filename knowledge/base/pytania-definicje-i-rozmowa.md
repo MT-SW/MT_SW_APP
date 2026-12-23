@@ -16,7 +16,7 @@ Słowa: zmienić nazwę węzła, długa nazwa, krótka nazwa, nazwa własna, use
 Źródło: Dokumentacja aplikacji: ustawienia radia, użytkownik (sprawdzono 2026-10)
 
 ### Jak wysłać logi twórcom?
-Logi zbierzesz w Panelu debugowania (Ustawienia → Zaawansowane → Panel debugowania). Ma zakładki: Pakiety, Dzienniki aplikacji i Logi urządzenia, a każda ma własny przycisk eksportu, który tworzy plik .txt. Wyeksportowany plik dołącz do zgłoszenia przez Ustawienia → Zgłoś błąd lub pomysł (nasz Discord, grupy i sieć mesh). Na GitHub zgłaszasz tylko błędy, które występują także w oryginalnej aplikacji Meshtastic.
+Logi zbierzesz w Panelu debugowania (Ustawienia → Zaawansowane → Panel debugowania). Ma zakładki: Pakiety, Dzienniki aplikacji i Logi urządzenia, a każda ma własny przycisk eksportu, który tworzy plik .txt. Wyeksportowany plik dołącz do zgłoszenia przez Ustawienia → Zgłoś błąd lub pomysł (nasz Discord, grupy i sieć mesh). Na GitHub zgłaszasz tylko błędy, które występują także w oryginalnej aplikacji.
 Słowa: logi, wysłać logi, eksport logów, panel debugowania, zgłoszenie błędu, dzienniki aplikacji, logi twórcom
 Źródło: Dokumentacja aplikacji: dzienniki debugowania (sprawdzono 2026-10)
 
@@ -99,13 +99,13 @@ Zdrowie sieci to zakładka w dolnej nawigacji, między Węzłami a Mapą. Pokazu
 Słowa: zdrowie sieci, Network Health, kondycja sieci, kolory ocen, ranking węzłów, podsumowanie sieci, zakładka zdrowie
 Źródło: Dokumentacja aplikacji: Zdrowie sieci (sprawdzono 2026-10)
 
-### Czym różni się MT_SW_APP od oryginalnej aplikacji Meshtastic?
-MT_SW_APP to aplikacja oparta na oryginalnej aplikacji Meshtastic: robi wszystko, co oryginał, i ma własne dodatki. Są to m.in. Zdrowie sieci, Mesh Link Planer, kalkulator anten, połączenia na mapie, zdalne sterowanie GPIO, diagnostyka na żądanie, Sniffer, dodatkowa telemetria (statystyki lokalne), panel debugowania z logami urządzenia, skalowanie aplikacji, motywy, wersja na komputer i opcjonalne funkcje AI: asystent, tłumacz i dyktowanie. Jest zgodna z główną siecią Meshtastic.
+### Czym różni się MT_SW_APP od oryginalnej aplikacji?
+MT_SW_APP to aplikacja oparta na oryginalnej aplikacji: robi wszystko, co oryginał, i ma własne dodatki. Są to m.in. Zdrowie sieci, Mesh Link Planer, kalkulator anten, połączenia na mapie, zdalne sterowanie GPIO, diagnostyka na żądanie, Sniffer, dodatkowa telemetria (statystyki lokalne), panel debugowania z logami urządzenia, skalowanie aplikacji, motywy, wersja na komputer i opcjonalne funkcje AI: asystent, tłumacz i dyktowanie. Jest zgodna z główną siecią MT_SW.
 Słowa: czym różni się aplikacja, różnice od oryginału, oryginalna aplikacja, MT_SW_APP, nowe funkcje, dodatki, fork
 Źródło: Dokumentacja aplikacji: Funkcje MT_SW (sprawdzono 2026-10)
 
-### Czy Meshtastic działa bez internetu?
-Tak. Meshtastic to sieć radiowa LoRa: węzły przekazują wiadomości między sobą drogą radiową i do tego nie potrzeba internetu ani sieci komórkowej. Internet jest potrzebny tylko do rzeczy dodatkowych, np. mostu MQTT albo pobrania aktualizacji. Telefon łączy się z węzłem przez Bluetooth, USB lub sieć lokalną.
+### Czy MT_SW działa bez internetu?
+Tak. MT_SW to sieć radiowa LoRa: węzły przekazują wiadomości między sobą drogą radiową i do tego nie potrzeba internetu ani sieci komórkowej. Internet jest potrzebny tylko do rzeczy dodatkowych, np. mostu MQTT albo pobrania aktualizacji. Telefon łączy się z węzłem przez Bluetooth, USB lub sieć lokalną.
 Słowa: bez internetu, offline, brak zasięgu GSM, działa bez sieci komórkowej, internet nie jest potrzebny, Meshtastic bez internetu
 Źródło: Baza wiedzy: podstawy Meshtastic (opracowanie własne, 2026-10)
 
@@ -115,7 +115,7 @@ Słowa: OLED, wyświetlacz, ekran, I2C, SDA, SCL, SSD1306, SH1106, podłączyć 
 Źródło: Baza wiedzy: budowa własnych węzłów (wiedza ogólna, opracowanie własne, 2026-10)
 
 ### Czy MQTT jest bezpieczne?
-MQTT w Meshtastic przesyła wiadomości przez internet do brokera, więc ruch przechodzi przez serwer, którego nie kontrolujesz. Dla bezpieczeństwa używaj szyfrowania TLS i własnego, zabezpieczonego hasłem brokera, a na kanałach współdzielonych przez MQTT nie wysyłaj nic poufnego. Publiczny broker społeczności jest przeznaczony do ogólnych zastosowań i testów; połączenie z nim jest szyfrowane TLS (port 8883).
+MQTT w MT_SW przesyła wiadomości przez internet do brokera, więc ruch przechodzi przez serwer, którego nie kontrolujesz. Dla bezpieczeństwa używaj szyfrowania TLS i własnego, zabezpieczonego hasłem brokera, a na kanałach współdzielonych przez MQTT nie wysyłaj nic poufnego. Publiczny broker społeczności jest przeznaczony do ogólnych zastosowań i testów; połączenie z nim jest szyfrowane TLS (port 8883).
 Słowa: MQTT, bezpieczeństwo MQTT, broker, TLS, publiczny broker, szyfrowanie MQTT, czy MQTT jest bezpieczne
 Źródło: Baza wiedzy: MQTT (sprawdzono 2026-10)
 
@@ -124,8 +124,8 @@ W aplikacji otwórz Ustawienia → Kopia zapasowa i przywracanie. Eksport konfig
 Słowa: kopia zapasowa, backup, eksport konfiguracji, import konfiguracji, przywrócić konfigurację, zapisać ustawienia do pliku
 Źródło: Dokumentacja aplikacji: kopia zapasowa i przywracanie (sprawdzono 2026-10)
 
-### Co to jest Meshtastic?
-Meshtastic to otwartoźródłowy projekt łączności radiowej bez internetu. Małe tanie radia LoRa (węzły) przekazują sobie wiadomości tekstowe i pozycje drogą radiową, tworząc sieć kratową (mesh), a telefon łączy się z węzłem przez Bluetooth, USB lub sieć lokalną i służy za klawiaturę oraz ekran. Projekt powstał na początku 2020 roku, a jego twórcą jest Kevin Hester. Zasięg jednego łącza to zwykle od kilkuset metrów w mieście do kilkudziesięciu kilometrów w otwartym terenie.
+### Co to jest MT_SW?
+MT_SW korzysta z otwartoźródłowego systemu łączności radiowej bez internetu. Małe tanie radia LoRa (węzły) przekazują sobie wiadomości tekstowe i pozycje drogą radiową, tworząc sieć kratową (mesh), a telefon łączy się z węzłem przez Bluetooth, USB lub sieć lokalną i służy za klawiaturę oraz ekran. Projekt powstał na początku 2020 roku, a jego twórcą jest Kevin Hester. Zasięg jednego łącza to zwykle od kilkuset metrów w mieście do kilkudziesięciu kilometrów w otwartym terenie.
 Słowa: Meshtastic, co to jest Meshtastic, czym jest Meshtastic, projekt, sieć mesh, LoRa, łączność bez internetu, węzły
 Źródło: Baza wiedzy: podstawy Meshtastic (opracowanie własne, 2026-10)
 
@@ -135,7 +135,7 @@ Słowa: sieć mesh, sieć kratowa, mesh, przeskoki, hop limit, przekazywanie pak
 Źródło: Baza wiedzy: podstawy Meshtastic (opracowanie własne, 2026-10)
 
 ### Co to jest LoRa?
-LoRa to technika radiowa dalekiego zasięgu i bardzo małego poboru prądu: sygnał jest rozpraszany w widmie, dzięki czemu odbiornik słyszy go nawet wtedy, gdy jest słabszy od szumu. Kosztem jest mała prędkość (od setek bitów do kilku kilobitów na sekundę), więc nadaje się do krótkich wiadomości i danych z czujników, a nie do zdjęć czy rozmów. Meshtastic używa LoRa w paśmie 868 MHz w Europie.
+LoRa to technika radiowa dalekiego zasięgu i bardzo małego poboru prądu: sygnał jest rozpraszany w widmie, dzięki czemu odbiornik słyszy go nawet wtedy, gdy jest słabszy od szumu. Kosztem jest mała prędkość (od setek bitów do kilku kilobitów na sekundę), więc nadaje się do krótkich wiadomości i danych z czujników, a nie do zdjęć czy rozmów. MT_SW używa LoRa w paśmie 868 MHz w Europie.
 Słowa: LoRa, co to jest LoRa, spreading factor, zasięg, małe prędkości, pasmo 868, modulacja LoRa
 Źródło: Baza wiedzy: parametry LoRa (opracowanie własne, 2026-10)
 

@@ -19,7 +19,7 @@ Słowa: porównanie, test zasięgu, range test, RSSI, SNR, ACK, pomiar
 Źródło: https://meshtastic.org/docs/hardware/antennas/antenna-testing/ (sprawdzono 2026-10)
 
 ### Jaką antenę wybrać do mojego pasma?
-Antena musi pasować do pasma urządzenia (np. 868 MHz w Polsce, 915 MHz w USA, 433 MHz). Lista społeczności dzieli popularne anteny na kompaktowe/ręczne, stacjonarne/przekaźnikowe i samochodowe. Nie jest to rekomendacja projektu Meshtastic: sprawdź własne potrzeby. W sieci świętokrzyskiej (869,44165 MHz) szukaj anten na 868 MHz.
+Antena musi pasować do pasma urządzenia (np. 868 MHz w Polsce, 915 MHz w USA, 433 MHz). Lista społeczności dzieli popularne anteny na kompaktowe/ręczne, stacjonarne/przekaźnikowe i samochodowe. Nie jest to rekomendacja projektu MT_SW: sprawdź własne potrzeby. W sieci świętokrzyskiej (869,44165 MHz) szukaj anten na 868 MHz.
 Słowa: wybór anteny, 868, 915, 433, pasmo, kompaktowa, stacjonarna, samochodowa, omni, zysk, dBi
 Źródło: https://meshtastic.org/docs/hardware/antennas/ (sprawdzono 2026-10)
 

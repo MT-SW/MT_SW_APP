@@ -6,7 +6,7 @@ Słowa: T-Beam, T-Beam Supreme, T-Beam 1W, 18650, NEO-M10S, L76K, ogniwo płaski
 Źródło: https://meshtastic.org/docs/hardware/devices/lilygo/tbeam/ (sprawdzono 2026-10)
 
 ### T-Beam: ostrzeżenia i tryb wgrywania
-Podłącz antenę przed wgraniem na Supreme i przed nadawaniem na 1W, bo inaczej możesz uszkodzić radio. Na S3-Core i Supreme fabrycznie jest SoftRF, więc Meshtastic trzeba wgrać. Czytnik microSD w Supreme nie jest zaimplementowany w Meshtastic. T-Beam 1W używa zarządzania AXP2101 i wymaga stabilnego zasilania stopnia RF; nie ładuje podłączonego pakietu 7,4 V. Tryb wgrywania: przycisk "1200bps reset" we flasherze albo ręcznie: przytrzymaj BOOT przy podłączaniu USB i puść po 2–3 sekundach.
+Podłącz antenę przed wgraniem na Supreme i przed nadawaniem na 1W, bo inaczej możesz uszkodzić radio. Na S3-Core i Supreme fabrycznie jest SoftRF, więc MT_SW trzeba wgrać. Czytnik microSD w Supreme nie jest zaimplementowany w MT_SW. T-Beam 1W używa zarządzania AXP2101 i wymaga stabilnego zasilania stopnia RF; nie ładuje podłączonego pakietu 7,4 V. Tryb wgrywania: przycisk "1200bps reset" we flasherze albo ręcznie: przytrzymaj BOOT przy podłączaniu USB i puść po 2–3 sekundach.
 Słowa: T-Beam antena, SoftRF, microSD, 1200bps, BOOT, tryb wgrywania, pakiet 7,4 V, zasilanie 1W, ostrzeżenie
 Źródło: https://meshtastic.org/docs/hardware/devices/lilygo/tbeam/ (sprawdzono 2026-10)
 
@@ -16,6 +16,6 @@ Słowa: T-Echo, T-Echo Plus, e-ink, nRF52840, L76K, BME280, UF2, 2400 mAh, firmw
 Źródło: https://meshtastic.org/docs/hardware/devices/lilygo/techo/ (sprawdzono 2026-10)
 
 ### Seeed T1000-E: bateria, IP65, przyciski i wgrywanie UF2
-Akumulator 700 mAh, ładowanie magnetycznym kablem USB, obudowa IP65, wbudowany buzzer. Wgrywanie: plik firmware-tracker-t1000-e-….uf2, wymagany bootloader Meshtastic OTAFIX w wersji 2.5 lub nowszej. Kroki: podłącz USB, przytrzymaj przycisk 3 s przy włączaniu, poczekaj na pojawienie się dysku USB i skopiuj plik .uf2; wysunięcie dysku bez pliku kończy tryb bootloadera bez wgrywania. Bootloader dostarczany przez Seeed nie reaguje na przycisk: zaktualizuj go wg przewodnika Seeed lub użyj meshtastic --enter-dfu przez USB. Przyciski: długie naciśnięcie 5 s wyłącza, podwójne wysyła pozycję, potrójne przełącza GPS na żądanie, poczwórne wycisza.
+Akumulator 700 mAh, ładowanie magnetycznym kablem USB, obudowa IP65, wbudowany buzzer. Wgrywanie: plik firmware-tracker-t1000-e-….uf2, wymagany bootloader MT_SW OTAFIX w wersji 2.5 lub nowszej. Kroki: podłącz USB, przytrzymaj przycisk 3 s przy włączaniu, poczekaj na pojawienie się dysku USB i skopiuj plik .uf2; wysunięcie dysku bez pliku kończy tryb bootloadera bez wgrywania. Bootloader dostarczany przez Seeed nie reaguje na przycisk: zaktualizuj go wg przewodnika Seeed lub użyj meshtastic --enter-dfu przez USB. Przyciski: długie naciśnięcie 5 s wyłącza, podwójne wysyła pozycję, potrójne przełącza GPS na żądanie, poczwórne wycisza.
 Słowa: T1000-E, UF2, OTAFIX, bootloader, enter-dfu, przyciski, IP65, 700 mAh, karta-tracker, wyciszenie
 Źródło: https://meshtastic.org/docs/hardware/devices/seeed-studio/sensecap/card-tracker/ (sprawdzono 2026-10)

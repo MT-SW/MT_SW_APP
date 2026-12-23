@@ -6,7 +6,7 @@ Słowa: USB-C, kabel danych, kabel do ładowania, USB PD, CC, E-Marker, rezystor
 Źródło: https://en.wikipedia.org/wiki/USB-C (sprawdzono 2026-10; ostatnie zdanie: odesłanie do wpisu Heltec)
 
 ### USB OTG: telefon jako host
-OTG (z 2001 r., dodatek do USB 2.0) pozwala urządzeniu przełączać się między rolą hosta a urządzenia podrzędnego; telefon z trybem hosta może czytać pendrive i łączyć się z klawiaturą, myszą czy aparatem. Rolę ustala pin ID w złączu (A-device zasila i startuje jako host, B-device pobiera zasilanie). Typowy kabel OTG ma wtyk micro-A i micro-B; USB-C to ułatwia. Wsparcie hosta zależy od modelu telefonu i trzeba je sprawdzić w specyfikacji. Host OTG zasila tylko urządzenia z listy docelowej, więc większe urządzenia mogą wymagać zasilanego huba. Połączenie telefonu z węzłem Meshtastic przez USB korzysta właśnie z tego trybu.
+OTG (z 2001 r., dodatek do USB 2.0) pozwala urządzeniu przełączać się między rolą hosta a urządzenia podrzędnego; telefon z trybem hosta może czytać pendrive i łączyć się z klawiaturą, myszą czy aparatem. Rolę ustala pin ID w złączu (A-device zasila i startuje jako host, B-device pobiera zasilanie). Typowy kabel OTG ma wtyk micro-A i micro-B; USB-C to ułatwia. Wsparcie hosta zależy od modelu telefonu i trzeba je sprawdzić w specyfikacji. Host OTG zasila tylko urządzenia z listy docelowej, więc większe urządzenia mogą wymagać zasilanego huba. Połączenie telefonu z węzłem MT_SW przez USB korzysta właśnie z tego trybu.
 Słowa: OTG, USB host, telefon, adapter OTG, USB Android, pin ID, kabel OTG, połączenie USB z węzłem, hub USB
 Źródło: https://en.wikipedia.org/wiki/USB_On-The-Go (sprawdzono 2026-10; ostatnie zdanie: wiedza ogólna)
 

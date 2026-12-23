@@ -6,7 +6,7 @@ Słowa: decybele, dB, dBm, dBi, dBd, +3 dB, logarytm, moc, wzmocnienie, strata, 
 Źródło: https://en.wikipedia.org/wiki/Decibel (sprawdzono 2026-10)
 
 ### Co to jest SWR i jaki jest zwrot mocy?
-SWR (współczynnik fali stojącej) mówi, jak dobrze obciążenie (antena) pasuje do impedancji linii; 1:1 oznacza brak fali odbitej. SWR = (1 + |Γ|) / (1 − |Γ|), gdzie |Γ| to stosunek napięcia odbitego do padającego. Wartości (SWR: odbita moc, tłumienie odbicia): 1,1:1 0,23 % 26,4 dB; 1,2:1 0,83 % 20,8 dB; 1,5:1 4 % 14 dB; 2:1 11,1 % 9,5 dB; 3:1 25 % 6 dB; 6:1 51 % 2,9 dB. Odbita moc to |Γ|² mocy padającej. Źródło nie podaje liczbowej granicy "dobrego" SWR, ale mówi, że bliskie 1:1 jest optymalne i bezpieczne dla nadajnika, a wysoki SWR szkodzi bardziej przy długich liniach i wyższych częstotliwościach. Dokumentacja Meshtastic podaje kryterium VSWR poniżej 2.
+SWR (współczynnik fali stojącej) mówi, jak dobrze obciążenie (antena) pasuje do impedancji linii; 1:1 oznacza brak fali odbitej. SWR = (1 + |Γ|) / (1 − |Γ|), gdzie |Γ| to stosunek napięcia odbitego do padającego. Wartości (SWR: odbita moc, tłumienie odbicia): 1,1:1 0,23 % 26,4 dB; 1,2:1 0,83 % 20,8 dB; 1,5:1 4 % 14 dB; 2:1 11,1 % 9,5 dB; 3:1 25 % 6 dB; 6:1 51 % 2,9 dB. Odbita moc to |Γ|² mocy padającej. Źródło nie podaje liczbowej granicy "dobrego" SWR, ale mówi, że bliskie 1:1 jest optymalne i bezpieczne dla nadajnika, a wysoki SWR szkodzi bardziej przy długich liniach i wyższych częstotliwościach. Dokumentacja MT_SW podaje kryterium VSWR poniżej 2.
 Słowa: SWR, VSWR, KFS, fala stojąca, odbita moc, return loss, tłumienie odbicia, impedancja, 50 omów, dopasowanie, współczynnik odbicia
 Źródło: https://en.wikipedia.org/wiki/Standing_wave_ratio (sprawdzono 2026-10; tabela wartości wyliczona w źródle)
 

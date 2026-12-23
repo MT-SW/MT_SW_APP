@@ -1,4 +1,4 @@
-# Moduły Meshtastic: szczegóły ustawień
+# Moduły MT_SW: szczegóły ustawień
 
 ### Store & Forward: jak odebrać wiadomości, które przegapiłem?
 Serwer S&F przechowuje wiadomości tekstowe i na prośbę odsyła te z zadanego okna czasu. Od firmware 2.4 po połączeniu aplikacji z serwerem historia pobiera się sama. Serwer musi być urządzeniem ESP32 z PSRAM (np. T-Beam, T3S3) i działać cały czas. Ustawienia: włącz moduł i nadaj rolę ROUTER albo is_server = true (od 2.4). Domyślnie zwraca do 25 wiadomości z ostatnich 240 minut; liczba rekordów 0 oznacza ok. 2/3 PSRAM (ok. 11 000 wiadomości). Heartbeat co 15 minut ogłasza obecność serwera; można go wyłączyć, jeśli historię pobiera się tylko przez aplikację. W Androidzie wyślij do serwera wiadomość prywatną "SF". Uwaga: duże żądania na chwilę zapychają sieć, możliwe są duplikaty, a na domyślnym kanale publicznym pobieranie historii przez LoRa nie działa.

@@ -1,6 +1,6 @@
 # Pierwsze kroki z węzłem, sterowniki w praktyce, szczelność i elektryczność statyczna
 
-### Od czego zacząć z nowym urządzeniem Meshtastic?
+### Od czego zacząć z nowym urządzeniem MT_SW?
 Najpierw sprawdź, jaki układ ma płytka: ESP32 (Wi-Fi i Bluetooth), nRF52 (tylko Bluetooth), RP2040/RP2350 albo STM32 (bez Wi-Fi i Bluetooth, wiele funkcji domyślnie wyłączonych). Nigdy nie włączaj radia bez podłączonej anteny, bo może się uszkodzić. Sprawdź, czy kabel przesyła dane (skopiuj plik na telefon i z powrotem). ESP32 zwykle potrzebuje sterowników, nRF52 i RP2040 zwykle nie (pokazują się jak pendrive). Potem wgraj firmware (np. flasher.meshtastic.org), połącz się aplikacją i koniecznie ustaw region; bez niego węzeł nie nadaje. Na końcu sprawdź preset: po ustawieniu regionu jest domyślny i może nie pasować do lokalnej sieci (w naszej sieci to Narrow Fast).
 Słowa: pierwsze kroki, nowe urządzenie, start, jak zacząć, ustaw region, antena, kabel, sterowniki, flasher, preset, konfiguracja początkowa
 Źródło: https://meshtastic.org/docs/getting-started/ i https://meshtastic.org/docs/getting-started/initial-config/ (sprawdzono 2026-10; preset naszej sieci wg ustaleń administratora)

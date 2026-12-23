@@ -11,6 +11,6 @@ Słowa: Wi-Fi 6, Wi-Fi 7, 802.11ax, 802.11ac, standard, zasięg wifi, ściany, z
 Źródło: https://en.wikipedia.org/wiki/Wi-Fi (sprawdzono 2026-10)
 
 ### Zabezpieczenia Wi-Fi: WEP, WPA2, WPA3
-WEP jest uznany za złamany. WPA to wczesny, dziś przestarzały następca. WPA2 używa AES i jest uważany za bezpieczny przy silnym haśle, choć w 2017 wykryto lukę KRACK, a WPS może omijać zabezpieczenie, więc go wyłącz. WPA3 ogłoszono w 2018 jako następcę z mocniejszą ochroną. W sieci otwartej pomaga VPN lub HTTPS. Węzły Meshtastic łączą się z Wi-Fi w 2,4 GHz (ESP32), więc przy konfiguracji sieci domowej pamiętaj o paśmie 2,4 GHz (to uwaga z ogólnej wiedzy o ESP32, nie ze źródła).
+WEP jest uznany za złamany. WPA to wczesny, dziś przestarzały następca. WPA2 używa AES i jest uważany za bezpieczny przy silnym haśle, choć w 2017 wykryto lukę KRACK, a WPS może omijać zabezpieczenie, więc go wyłącz. WPA3 ogłoszono w 2018 jako następcę z mocniejszą ochroną. W sieci otwartej pomaga VPN lub HTTPS. Węzły MT_SW łączą się z Wi-Fi w 2,4 GHz (ESP32), więc przy konfiguracji sieci domowej pamiętaj o paśmie 2,4 GHz (to uwaga z ogólnej wiedzy o ESP32, nie ze źródła).
 Słowa: WPA2, WPA3, WEP, KRACK, WPS, hasło wifi, VPN, otwarta sieć, bezpieczeństwo wifi
 Źródło: https://en.wikipedia.org/wiki/Wi-Fi (sprawdzono 2026-10)

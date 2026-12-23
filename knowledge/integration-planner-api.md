@@ -1,4 +1,4 @@
-# Meshtastic radio link planner - JS API
+# MT_SW radio link planner - JS API
 
 Port of the Kotlin Android planner calculation engine (ES modules, no dependencies, browser + Node 20+).
 Import everything from `./index.js`. Units: metres, dB, dBm, MHz, kHz, degrees (WGS84) unless stated otherwise.

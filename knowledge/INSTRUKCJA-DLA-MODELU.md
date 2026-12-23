@@ -6,7 +6,7 @@ Ten plik jest dla modelu, który ma dalej budować bazę wiedzy. Czytaj go w ca�
 Użytkownik (Cezary) chce, żeby w bazie było **naprawdę dużo informacji i danych**, tak by asystent offline odpowiadał sam i **nie musiał sięgać do internetu bez potrzeby**. Kompletność jest ważniejsza niż lekkość (rozmiar bazy nie jest problemem, nawet do ok. 100 MB tekstu). Pisz dużo, rzetelnie, w prostym polskim.
 
 ## Gdzie co leży (katalog `knowledge/`)
-- `base/` – temat główny: nasza sieć mesh, Meshtastic, urządzenia, anteny, LoRa, zasilanie, solary, firmware.
+- `base/` – temat główny: nasza sieć mesh, MT_SW, urządzenia, anteny, LoRa, zasilanie, solary, firmware.
 - `base/pokrewne/` – tematy bliskie: informatyka, elektronika, Wi-Fi, Bluetooth, krótkofalarstwo, sieć elektryczna, zakupy z zagranicy, alternatywne sieci (MeshCore, Reticulum, APRS, LoRaWAN) – tylko informacyjnie, bez promowania.
 - `base/offtop/` – tematy dalsze: zdrowie, pierwsza pomoc, turystyka, życie codzienne, dom, samochód, druk 3D, praca na wysokości, wiedza ogólna.
 - `README.md` – opis (nie wczytywany). Pliki `firmware.md`, `integration*.md` odświeża skrypt `scripts/update-knowledge.sh` z internetu – **nie edytuj ich ręcznie**.
@@ -33,11 +33,11 @@ Zasady:
 - Nowe pliki nazywaj małymi literami z myślnikami, na początku pliku daj nagłówek `# Tytuł` i komentarz HTML jak w `base/anteny.md`.
 
 ## Zasady dotyczące projektu MT_SW (obowiązkowe)
-- Zapytany o „nasz projekt” – odpowiadaj o MT_SW, nie o główny Meshtastic (ten tylko krótko, chyba że ktoś pyta wprost).
-- MT_SW **nie omija** głównej sieci Meshtastic: ma część własnych rozwiązań, ale pozostaje z nią zgodny.
+- Zapytany o „nasz projekt” – odpowiadaj o MT_SW, nie o oryginalny projekt (ten tylko krótko, chyba że ktoś pyta wprost).
+- MT_SW **nie omija** głównej sieci MT_SW: ma część własnych rozwiązań, ale pozostaje z nią zgodny.
 - MT_SW **nie ma własnego presetu** radiowego – używa oficjalnych. Dla Świętokrzyskiego: region EU_N_868 (patrz istniejące wpisy). Gdy pytają o zalecany preset, nie odpowiadaj „nasz”: zależy od terenu, liczby urządzeń i warunków (tabela presetów jest w bazie).
-- Hop limit: od Meshtastic 2.8.x zalecane **7** (limit jest dynamiczny). Stare „3 wystarczy” jest nieaktualne.
-- Błędy w naszej wersji zgłasza się **tylko własnymi kanałami** (lokalne grupy, Discord/WhatsApp/Signal, sama sieć mesh) – nie kieruj na GitHub. Błędy oryginalnego Meshtastic – na GitHub oryginału.
+- Hop limit: od MT_SW 2.8.x zalecane **7** (limit jest dynamiczny). Stare „3 wystarczy” jest nieaktualne.
+- Błędy w naszej wersji zgłasza się **tylko własnymi kanałami** (lokalne grupy, Discord/WhatsApp/Signal, sama sieć mesh) – nie kieruj na GitHub. Błędy oryginalnego MT_SW – na GitHub oryginału.
 - Firmware nazywaj **MT_SW_FIRMWARE vX**. Nigdy „FW+”.
 - Nie wspominaj o odblokowywaniu ukrytych funkcji. O szerokich kanałach i uwagach regionalnych pisz ogólnie, bez szczegółów.
 - Alternatywne sieci (MeshCore, Reticulum itd.) – tylko informacja, w `pokrewne/`.

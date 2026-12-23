@@ -1,6 +1,6 @@
 # Role urządzeń, wiadomości gotowe, powiadomienia zewnętrzne
 
-### Role urządzenia w Meshtastic: która do czego?
+### Role urządzenia w MT_SW: która do czego?
 CLIENT: zwykły węzeł z telefonem lub samodzielny, przekazuje pakiet dalej tylko wtedy, gdy nikt inny go nie przekazał. CLIENT_MUTE: bierze udział w sieci, ale nie przekazuje cudzych pakietów. CLIENT_HIDDEN: nadaje tylko w razie potrzeby (dyskrecja, oszczędność energii). CLIENT_BASE: osobista stacja bazowa, zawsze przekazuje pakiety od ulubionych węzłów i do nich. ROUTER: węzeł infrastrukturalny, przekazuje pakiet raz, widoczny na liście węzłów i w topologii. ROUTER_LATE: przekazuje po wszystkich innych, by pokryć lokalne skupiska. REPEATER: przekazuje raz z minimalnym narzutem, ukryty na liście, ale od firmware 2.7.11 uznany za przestarzały. TRACKER: priorytet dla pozycji GPS. SENSOR: priorytet dla telemetrii. LOST_AND_FOUND: regularnie wysyła swoją pozycję na kanale domyślnym, by łatwiej go odnaleźć. TAK i TAK_TRACKER: do współpracy z ATAK. Role ROUTER stawia się na dobrych, wysokich punktach, nie w domu przy telefonie.
 Słowa: role, CLIENT, ROUTER, REPEATER, CLIENT_MUTE, CLIENT_BASE, TRACKER, SENSOR, TAK, LOST_AND_FOUND, ROUTER_LATE, rola urządzenia
 Źródło: https://meshtastic.org/docs/configuration/radio/device/ (sprawdzono 2026-10)

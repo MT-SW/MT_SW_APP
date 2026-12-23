@@ -5,7 +5,7 @@ Błąd lub pomysł dotyczący aplikacji MT_SW (tej, której używasz) zgłoś pr
 Słowa: zgłosić błąd, zgłoszenie błędu, zgłoś pomysł, bug, błąd w aplikacji, propozycja, Discord, WhatsApp, Signal, grupa, gdzie zgłosić
 Źródło: Funkcje MT_SW: Zgłaszanie błędów i pomysłów
 
-### Gdzie zgłosić błąd oryginalnej aplikacji Meshtastic?
-Jeśli błąd występuje także w oryginalnej aplikacji Meshtastic (nie tylko w MT_SW), można go zgłosić w systemie zgłoszeń oryginalnego projektu na GitHubie (Meshtastic-Android). W razie wątpliwości, czy to błąd naszej wersji, czy oryginału, najpierw napisz do nas: sprawdzimy to i w razie potrzeby przekażemy dalej.
+### Gdzie zgłosić błąd oryginalnej aplikacji?
+Jeśli błąd występuje także w oryginalnej aplikacji (nie tylko w MT_SW), można go zgłosić w systemie zgłoszeń oryginalnego projektu na GitHubie (Meshtastic-Android). W razie wątpliwości, czy to błąd naszej wersji, czy oryginału, najpierw napisz do nas: sprawdzimy to i w razie potrzeby przekażemy dalej.
 Słowa: oryginalna aplikacja, GitHub, issues, Meshtastic-Android, błąd oryginału, zgłoszenie do twórców
 Źródło: https://github.com/meshtastic/Meshtastic-Android/issues (sprawdzono 2026-10)

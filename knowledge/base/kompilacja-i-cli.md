@@ -1,6 +1,6 @@
 # Kompilacja firmware i narzędzia wiersza poleceń
 
-### Jak zbudować firmware Meshtastic (VS Code + PlatformIO)?
+### Jak zbudować firmware MT_SW (VS Code + PlatformIO)?
 Potrzebne: Git, PlatformIO i Visual Studio Code. Polecenia: git clone https://github.com/meshtastic/firmware.git, cd firmware, git submodule update --init. Aktualizacja klona: git pull --recurse-submodules. Otwórz folder firmware w VS Code (pierwsze uruchomienie PlatformIO pobiera narzędzia i może trwać długo), w palecie poleceń (Ctrl+Shift+P) wybierz PlatformIO: Pick Project Environment (Twoje urządzenie), potem PlatformIO: Build i PlatformIO: Upload.
 Słowa: kompilacja, build, PlatformIO, VS Code, git clone, submodule, upload, pio, środowisko, wariant
 Źródło: https://meshtastic.org/docs/development/firmware/build/ (sprawdzono 2026-10)

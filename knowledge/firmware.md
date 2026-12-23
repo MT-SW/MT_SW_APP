@@ -16,9 +16,9 @@ Custom firmware fork for the **Świętokrzyskie (MT_SW)** LoRa mesh network, bas
 
 ### Czym jest ten fork
 
-To zmodyfikowana wersja oficjalnego firmware'u Meshtastic, dostosowana do potrzeb regionalnej sieci mesh MT_SW (Świętokrzyskie). Zmiany obejmują rozszerzoną telemetrię, poprawki prywatności w MQTT, dodatkowe komendy czatu, nowe warianty sprzętowe, diagnostykę radia oraz szereg poprawek stabilności.
+To zmodyfikowana wersja oficjalnego firmware'u MT_SW, dostosowana do potrzeb regionalnej sieci mesh MT_SW (Świętokrzyskie). Zmiany obejmują rozszerzoną telemetrię, poprawki prywatności w MQTT, dodatkowe komendy czatu, nowe warianty sprzętowe, diagnostykę radia oraz szereg poprawek stabilności.
 
-### Co zmienia ten fork względem oficjalnego Meshtastic
+### Co zmienia ten fork względem oficjalnego MT_SW
 
 #### 📊 Telemetria i statystyki
 - **Statystyki `local_stats` po sieci mesh** — wysyłane automatycznie zaraz po standardowej telemetrii urządzenia, z tym samym interwałem co ona (domyślnie ustawiane w `userPrefs.jsonc`, np. co 2 godziny + naturalna kompensacja zależna od ruchu na sieci). W oficjalnym firmware `local_stats` trafia tylko do telefonu, nie na mesh.
@@ -99,7 +99,7 @@ np. `pio run -e rak_killer_v2` albo `pio run -e ikoka_c6`. Pełna lista środowi
 Kod jest otwarty, na licencji GNU GPL v3 — możesz go używać, zmieniać i udostępniać dalej na jej zasadach. Prosimy o dobre praktyki:
 
 - zmienioną lub cudzą wersję programu nazwij inaczej i zaznacz, że nie pochodzi od nas;
-- nie przedstawiaj swojego produktu, strony ani grupy jako oficjalnego projektu MT_SW, jeśli nim nie jest;
+- nie przedstawiaj swojego produktu, strony ani grupy jako oficjalnego projektu naszego ani twórców oryginału, jeśli nim nie jest;
 - nasze teksty, zrzuty ekranu i dokumentację możesz cytować z podaniem autora i źródła;
 - jeśli chcesz napisać o projekcie lub sieci, odezwij się do nas wcześniej — pomożemy sprawdzić fakty; prosimy nie publikować prywatnych danych osób tworzących projekt.
 
@@ -113,9 +113,9 @@ Projekt nie jest afiliowany ani wspierany przez Meshtastic LLC. Meshtastic® jes
 
 ### About this fork
 
-This is a modified version of the official Meshtastic firmware, tailored for the Świętokrzyskie (MT_SW) regional mesh network. Changes include extended telemetry, MQTT privacy fixes, additional chat commands, new hardware variants, radio diagnostics, and several stability fixes.
+This is a modified version of the original project firmware, tailored for the Świętokrzyskie (MT_SW) regional mesh network. Changes include extended telemetry, MQTT privacy fixes, additional chat commands, new hardware variants, radio diagnostics, and several stability fixes.
 
-### What this fork changes vs. official Meshtastic
+### What this fork changes vs. original project
 
 #### 📊 Telemetry & stats
 - **`local_stats` broadcast over the mesh** — sent automatically right after standard device telemetry, on the same interval (e.g. every 2 hours as configured in `userPrefs.jsonc`, plus natural compensation depending on mesh traffic). In stock firmware, `local_stats` only goes to the phone, never over the mesh.
@@ -196,7 +196,7 @@ e.g. `pio run -e rak_killer_v2` or `pio run -e ikoka_c6`. Full list of environme
 The code is open, under the GNU GPL v3 — you may use, modify and redistribute it under its terms. We kindly ask for good practice:
 
 - please give a modified or third-party version a different name and state that it does not come from us;
-- please do not present your product, website or group as an official MT_SW project if it is not;
+- please do not present your product, website or group as an official project of ours or of the original authors if it is not;
 - you may quote our texts, screenshots and documentation, naming the author and source;
 - if you want to write about the project or the network, please contact us beforehand — we will help check the facts; please do not publish private data of the people behind the project.
 

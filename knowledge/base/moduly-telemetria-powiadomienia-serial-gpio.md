@@ -5,7 +5,7 @@ Interwał metryk środowiskowych i urządzenia to domyślnie 1800 s (30 min); ap
 Słowa: telemetria, environment, interwał 1800, metryki urządzenia, temperatura, wilgotność, czujnik, I2C, air quality, telemetry
 Źródło: https://meshtastic.org/docs/configuration/module/telemetry/ (sprawdzono 2026-10)
 
-### Jakie czujniki obsługuje telemetria Meshtastic?
+### Jakie czujniki obsługuje telemetria MT_SW?
 Środowisko (temperatura, wilgotność, ciśnienie): AHT10/AHT20, BMP085/180/280, BME280, BMP388/390, BME68x (także gaz), DPS310, SHTC3, SHT31, SHT4X, MCP9808, LPS22, PCT2075, DFROBOT_LARK (wiatr). Powietrze: PMSA003I, HM330X, SEN5X, SEN6X, SCD30, SCD4X (CO2), SFA30 (formaldehyd). Światło: OPT3001, VEML7700, TSL2591, TSL2561, BH1750, LTR390UV. Zasilanie: INA219, INA226, INA260, INA3221, MAX17048. Zdrowie: MAX30102, MLX90614, MLX90632. Inne: RCWL9620 (odległość ultradźwiękowa), DFROBOT_RAIN (deszczomierz), RadSens (promieniowanie), NAU7802, ADS1X15, AS3935 (burze; wymaga podpiętego pinu IRQ), DS18B20 przez DS2482. Nie każdy czujnik działa na każdej płytce, więc sprawdź obsługę dla swojego wariantu.
 Słowa: czujniki, BME280, INA219, SCD4X, CO2, deszczomierz, AS3935, burza, DS18B20, stacja pogodowa, I2C adres
 Źródło: https://meshtastic.org/docs/configuration/module/telemetry/ (sprawdzono 2026-10; ostatnie zdanie: ogólna ostrożność)

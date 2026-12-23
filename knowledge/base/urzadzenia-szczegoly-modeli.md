@@ -1,7 +1,7 @@
 # Szczegóły wybranych urządzeń: T-Beam, Heltec, RAK, SenseCAP Solar
 
 ### LILYGO T-Beam: warianty S3-Core, SUPREME i 1W
-Wszystkie warianty poza S3-Core mają z tyłu koszyk na 18650, który według dokumentacji pasuje tylko do ogniw płaskich, niechronionych (ogniwa z wypustką i chronione mają zwykle ponad 65 mm, często blisko 70 mm). S3-Core: ESP32-S3, SX1262 (433, 868 lub 915 MHz), GPS u-blox NEO-M10S lub Quectel L76K, USB-C i U.FL; fabrycznie ma SoftRF, więc trzeba wgrać Meshtastic; plik firmware-tbeam-s3-core. SUPREME: moduł S3-Core plus OLED 1,3", BME280, IMU QMI8658, magnetometr QMC6310, RTC PCF8563 i czytnik microSD (w Meshtastic nieobsługiwany). T-Beam 1W: ESP32-S3FN8 z 16 MB flash i 8 MB PSRAM, SX1262 ze wzmacniaczem 1 W (do 32 dBm), tylko 868 lub 915 MHz, GPS L76K, wentylator, AXP2101; wymaga stabilnego zasilania i nie ładuje zewnętrznego pakietu 7,4 V; przed nadawaniem podłącz antenę.
+Wszystkie warianty poza S3-Core mają z tyłu koszyk na 18650, który według dokumentacji pasuje tylko do ogniw płaskich, niechronionych (ogniwa z wypustką i chronione mają zwykle ponad 65 mm, często blisko 70 mm). S3-Core: ESP32-S3, SX1262 (433, 868 lub 915 MHz), GPS u-blox NEO-M10S lub Quectel L76K, USB-C i U.FL; fabrycznie ma SoftRF, więc trzeba wgrać MT_SW; plik firmware-tbeam-s3-core. SUPREME: moduł S3-Core plus OLED 1,3", BME280, IMU QMI8658, magnetometr QMC6310, RTC PCF8563 i czytnik microSD (w MT_SW nieobsługiwany). T-Beam 1W: ESP32-S3FN8 z 16 MB flash i 8 MB PSRAM, SX1262 ze wzmacniaczem 1 W (do 32 dBm), tylko 868 lub 915 MHz, GPS L76K, wentylator, AXP2101; wymaga stabilnego zasilania i nie ładuje zewnętrznego pakietu 7,4 V; przed nadawaniem podłącz antenę.
 Słowa: T-Beam, S3-Core, Supreme, 1W, 18650 płaskie, SoftRF, NEO-M10S, L76K, AXP2101, wentylator, pakiet 7,4 V
 Źródło: https://meshtastic.org/docs/hardware/devices/lilygo/tbeam/ (sprawdzono 2026-10)
 
@@ -26,6 +26,6 @@ Słowa: RAK19007, RAK5005-O, WisBlock, JST PHR-2, JST ZHR-2, solar 5 V, RAK12500
 Źródło: https://meshtastic.org/docs/hardware/devices/rak-wireless/wisblock/base-board/ i .../peripherals/ (sprawdzono 2026-10; poprawiono ładowanie: źródło podaje "350 mAh", co jest nieścisłością jednostki — prawdopodobnie 350 mA)
 
 ### SenseCAP Solar Node P1: dane i ograniczenia
-nRF52840, SX1262, BLE 5.0, 862–930 MHz, USB-C, złącze Grove, antena RP-SMA 2 dBi; w obudowie wbudowany panel 5 W i cztery miejsca na ogniwa 18650; zasięg do 8–9 km na otwartym terenie. Wersja P1 nie zawiera baterii (własne 18650), P1 Pro ma cztery ogniwa 3350 mAh i moduł GPS L76K. Wgrany jest firmware Meshtastic (plik seeed_solar_node .uf2). Strona nie podaje stopnia ochrony IP ani szczegółów regulatora, tylko że urządzenie jest przeznaczone na zewnątrz.
+nRF52840, SX1262, BLE 5.0, 862–930 MHz, USB-C, złącze Grove, antena RP-SMA 2 dBi; w obudowie wbudowany panel 5 W i cztery miejsca na ogniwa 18650; zasięg do 8–9 km na otwartym terenie. Wersja P1 nie zawiera baterii (własne 18650), P1 Pro ma cztery ogniwa 3350 mAh i moduł GPS L76K. Wgrany jest firmware MT_SW (plik seeed_solar_node .uf2). Strona nie podaje stopnia ochrony IP ani szczegółów regulatora, tylko że urządzenie jest przeznaczone na zewnątrz.
 Słowa: SenseCAP Solar Node, P1, P1 Pro, panel 5 W, 18650, RP-SMA, Seeed, solar, zewnątrz
 Źródło: https://meshtastic.org/docs/hardware/devices/seeed-studio/sensecap/solar-node/ (sprawdzono 2026-10)

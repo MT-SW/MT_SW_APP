@@ -7,6 +7,6 @@ Słowa: time on air, toa, czas nadawania, airtime, obliczenie, wzór, spreading 
 Źródło: https://www.mobilefish.com/download/lora/lora_part17.pdf (sprawdzono 2026-10; samouczek LoRa, przykład dla 10 bajtów i CR = 1)
 
 ### Kiedy włączyć LowDataRateOptimize przy LoRa?
-Flaga LowDataRateOptimize (DE) ma być włączona, gdy pasmo wynosi 125 kHz, a SF jest równy 11 lub wyższy. Nadajnik i odbiornik muszą mieć to samo ustawienie. Dla SF7 i SF8 flaga nie jest używana i DE = 0. Źródło opisuje to jako regułę dla pasma 125 kHz. Jak to wygląda w konkretnym firmware Meshtastic, sprawdź w jego ustawieniach LoRa, bo źródło o nich nie mówi.
+Flaga LowDataRateOptimize (DE) ma być włączona, gdy pasmo wynosi 125 kHz, a SF jest równy 11 lub wyższy. Nadajnik i odbiornik muszą mieć to samo ustawienie. Dla SF7 i SF8 flaga nie jest używana i DE = 0. Źródło opisuje to jako regułę dla pasma 125 kHz. Jak to wygląda w konkretnym firmware MT_SW, sprawdź w jego ustawieniach LoRa, bo źródło o nich nie mówi.
 Słowa: lowdatarateoptimize, ldro, low data rate, de, sf11, sf12, 125 kHz, optymalizacja, flaga, nadajnik odbiornik, ustawienia lora
 Źródło: https://www.mobilefish.com/download/lora/lora_part17.pdf (sprawdzono 2026-10; samouczek LoRa)

@@ -16,7 +16,7 @@ Słowa: panel słoneczny, monokrystaliczny, polikrystaliczny, sprawność, cień
 Źródło: https://en.wikipedia.org/wiki/Solar_cell (sprawdzono 2026-10)
 
 ### PWM: sterowanie wypełnieniem
-PWM (modulacja szerokości impulsu) to przełączanie zasilania szybciej, niż obciążenie zdąży zareagować; średnia moc zależy od wypełnienia (duty cycle). Przy wypełnieniu 50 % z zasilania 10 V średnio wychodzi ok. 5 V, przy 25 % ok. 2,5 V (przykład ilustracyjny). Typowe częstotliwości: ściemniacz lamp 100–120 Hz, silniki od kilku do kilkudziesięciu kHz, zasilacze impulsowe dziesiątki do setek kHz. Zbyt niska częstotliwość powoduje migotanie diod LED. PWM jest też stosowany w regulatorach ładowania paneli i do ściemniania diod (ambient lighting) oraz buzzerów PWM w Meshtastic.
+PWM (modulacja szerokości impulsu) to przełączanie zasilania szybciej, niż obciążenie zdąży zareagować; średnia moc zależy od wypełnienia (duty cycle). Przy wypełnieniu 50 % z zasilania 10 V średnio wychodzi ok. 5 V, przy 25 % ok. 2,5 V (przykład ilustracyjny). Typowe częstotliwości: ściemniacz lamp 100–120 Hz, silniki od kilku do kilkudziesięciu kHz, zasilacze impulsowe dziesiątki do setek kHz. Zbyt niska częstotliwość powoduje migotanie diod LED. PWM jest też stosowany w regulatorach ładowania paneli i do ściemniania diod (ambient lighting) oraz buzzerów PWM w MT_SW.
 Słowa: PWM, wypełnienie, duty cycle, ściemnianie LED, silnik, regulator ładowania, buzzer, częstotliwość przełączania
 Źródło: https://en.wikipedia.org/wiki/Pulse-width_modulation (sprawdzono 2026-10; przykłady liczbowe ilustracyjne)
 

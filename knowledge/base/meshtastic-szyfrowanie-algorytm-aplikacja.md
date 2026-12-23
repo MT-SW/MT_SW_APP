@@ -1,12 +1,12 @@
-# Meshtastic: szyfrowanie, algorytm sieci i obsługa aplikacji (dokumentacja 2.8)
+# MT_SW: szyfrowanie, algorytm sieci i obsługa aplikacji (dokumentacja 2.8)
 
 ### Jak szyfrowane są kanały i wiadomości prywatne?
 Każdy kanał ma własny wspólny klucz; kto go zna, czyta wszystko na kanale. Kanały używają AES-CTR (klucz 16 bajtów to AES-128, 32 bajty to AES-256). Domyślny klucz AQ== jest publiczny, więc na nim każdy może czytać. Od 2.8.1 kanał może używać AES-CCM (AEAD) z 12-bajtowym znacznikiem wykrywającym zmiany; muszą go włączyć wszystkie węzły kanału. Wiadomości prywatne: każdy węzeł ma parę kluczy X25519, wspólny klucz powstaje z prywatnego klucza nadawcy i publicznego odbiorcy, a treść szyfruje AES-256-CCM. Węzeł musi najpierw poznać klucz publiczny odbiorcy (z NodeInfo), zanim wyśle DM. Od 2.8 wiadomości rozgłoszeniowe są podpisywane XEdDSA (66 bajtów), chyba że są za duże.
 Słowa: szyfrowanie, AES-CTR, AES-128, AES-256, AQ==, AEAD, AES-CCM, X25519, klucz publiczny, DM, podpis, XEdDSA, 2.8.1
 Źródło: https://meshtastic.org/docs/overview/encryption/ (sprawdzono 2026-10)
 
-### Czego szyfrowanie Meshtastic nie chroni?
-Nagłówek pakietu nigdy nie jest szyfrowany, bo potrzebują go przekaźniki. Brak tzw. forward secrecy: nagrany ruch da się odszyfrować później, jeśli klucz wycieknie. X25519 nie jest odporny na komputery kwantowe. AES-CTR nie wykrywa modyfikacji (wykrywają ją kanały AES-CCM i podpisane broadcasty). Przy domyślnej polityce podpisów niepodpisane pakiety podające się za dowolny węzeł są przyjmowane; tryby BALANCED i STRICT odrzucają niepodpisane broadcasty od węzłów, o których wiadomo, że podpisują. Dokumentacja wprost mówi, że Meshtastic nie jest tak bezpieczny jak WPA3, TLS 1.3 czy Signal. Węzeł przekazuje odszyfrowane dane podłączonym klientom.
+### Czego szyfrowanie MT_SW nie chroni?
+Nagłówek pakietu nigdy nie jest szyfrowany, bo potrzebują go przekaźniki. Brak tzw. forward secrecy: nagrany ruch da się odszyfrować później, jeśli klucz wycieknie. X25519 nie jest odporny na komputery kwantowe. AES-CTR nie wykrywa modyfikacji (wykrywają ją kanały AES-CCM i podpisane broadcasty). Przy domyślnej polityce podpisów niepodpisane pakiety podające się za dowolny węzeł są przyjmowane; tryby BALANCED i STRICT odrzucają niepodpisane broadcasty od węzłów, o których wiadomo, że podpisują. Dokumentacja wprost mówi, że MT_SW nie jest tak bezpieczny jak WPA3, TLS 1.3 czy Signal. Węzeł przekazuje odszyfrowane dane podłączonym klientom.
 Słowa: bezpieczeństwo, nagłówek, forward secrecy, podszywanie, podpis pakietów, STRICT, BALANCED, kwantowe, Signal, ograniczenia szyfrowania
 Źródło: https://meshtastic.org/docs/overview/encryption/ (sprawdzono 2026-10)
 

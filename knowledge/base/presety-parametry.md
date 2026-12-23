@@ -16,6 +16,6 @@ Słowa: slot, częstotliwość, 869.525, 433.875, 906.875, pasmo, kanał, ERP, d
 Źródło: https://meshtastic.org/docs/overview/radio-settings/ (sprawdzono 2026-10)
 
 ### Gdzie wolno używać presetów Turbo, Lite, Narrow, Tiny?
-Turbo (500 kHz) nie jest legalne wszędzie: niedostępne w EU_868 i wszystkich regionach wąskopasmowych. Lite tylko w EU_866. Narrow w EU_N_868 oraz w pasmach amatorskich 70 cm i 1,25 m. Tiny w pasmach amatorskich 2 m. Limity mocy zwykle są zdejmowane programowo, gdy is_licensed ma wartość true (tylko dla licencjonowanych krótkofalowców). Meshtastic to nie LoRaWAN, Helium ani TTN.
+Turbo (500 kHz) nie jest legalne wszędzie: niedostępne w EU_868 i wszystkich regionach wąskopasmowych. Lite tylko w EU_866. Narrow w EU_N_868 oraz w pasmach amatorskich 70 cm i 1,25 m. Tiny w pasmach amatorskich 2 m. Limity mocy zwykle są zdejmowane programowo, gdy is_licensed ma wartość true (tylko dla licencjonowanych krótkofalowców). MT_SW to nie LoRaWAN, Helium ani TTN.
 Słowa: legalność, przepisy, turbo, licencja, is_licensed, krótkofalarski, LoRaWAN, TTN, Helium
 Źródło: https://meshtastic.org/docs/overview/radio-settings/ (sprawdzono 2026-10)

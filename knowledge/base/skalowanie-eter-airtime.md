@@ -2,7 +2,7 @@
 
 
 ### Dlaczego sieć mesh LoRa ma twardy limit wielkości?
-Eter jest wspólny i bardzo wąski: LoRa daje pojedyncze kilobity na sekundę. Każdy węzeł w zasięgu słyszy każdy pakiet, nawet gdy nie jest jego adresatem, a każde powtórzenie zajmuje kanał dla wszystkich naraz. Dokumentacja Meshtastic przyznaje, że transmisja radiowa narzuca twardy limit pojemności sieci, który kontrola ruchu tylko łagodzi, a nawet doskonały protokół routingu nie uniknie faktu, że wszyscy w zasięgu słyszą pakiet. Dlatego sieć LoRa jest siecią lokalną, a nie globalną.
+Eter jest wspólny i bardzo wąski: LoRa daje pojedyncze kilobity na sekundę. Każdy węzeł w zasięgu słyszy każdy pakiet, nawet gdy nie jest jego adresatem, a każde powtórzenie zajmuje kanał dla wszystkich naraz. Dokumentacja MT_SW przyznaje, że transmisja radiowa narzuca twardy limit pojemności sieci, który kontrola ruchu tylko łagodzi, a nawet doskonały protokół routingu nie uniknie faktu, że wszyscy w zasięgu słyszą pakiet. Dlatego sieć LoRa jest siecią lokalną, a nie globalną.
 Słowa: skalowalność, skala sieci, limit, pojemność, wspólny eter, dlaczego sieć nie może być duża, sieć lokalna, globalna, zapchanie, przepustowość
 Źródło: https://meshtastic.org/blog/why-meshtastic-uses-managed-flood-routing/ (sprawdzono 2026-10)
 
@@ -26,12 +26,12 @@ Od firmware 2.8.x hop limit jest automatycznie obniżany dla mniej ważnych paki
 Słowa: hop limit 3, KNOWN_ONLY, ignore_incoming, udp_enabled, ulubione, favorites, interwał pozycji, MeshCore, poprawa sieci, strojenie
 Źródło: https://wiki.mesh.szczecin.pl/routing-meshtastic-od-strony-firmware-0-lora-udp-role-i-strojenie/ oraz https://wehelp.com.pl/poradniki/meshtastic-lacznosc-awaryjna-jak-dziala/ (sprawdzono 2026-10)
 
-### Dlaczego Meshtastic używa zalewania zamiast tras?
-Brak odkrywania tras: węzeł może wysyłać zaraz po starcie, a utrzymywanie tras kosztowałoby czas antenowy na pakiety kontrolne. Adaptuje się do zmian topologii (ruchome węzły, pogoda, pora dnia). Większość pakietów to rozgłoszenia, więc mądrzejszy protokół niewiele by zyskał. Mało zasobów: brak tablic routingu oszczędza RAM, flash i procesor. Autorzy przyznają, że to rozwiązanie jest nieefektywne i niedoskonałe, a inne testowane protokoły nie pobiły go konsekwentnie w zastosowaniach Meshtastic. Przy kontrolowanym ruchu sieć może działać w siatkach powyżej 100 węzłów, bez gwarancji.
+### Dlaczego MT_SW używa zalewania zamiast tras?
+Brak odkrywania tras: węzeł może wysyłać zaraz po starcie, a utrzymywanie tras kosztowałoby czas antenowy na pakiety kontrolne. Adaptuje się do zmian topologii (ruchome węzły, pogoda, pora dnia). Większość pakietów to rozgłoszenia, więc mądrzejszy protokół niewiele by zyskał. Mało zasobów: brak tablic routingu oszczędza RAM, flash i procesor. Autorzy przyznają, że to rozwiązanie jest nieefektywne i niedoskonałe, a inne testowane protokoły nie pobiły go konsekwentnie w zastosowaniach MT_SW. Przy kontrolowanym ruchu sieć może działać w siatkach powyżej 100 węzłów, bez gwarancji.
 Słowa: managed flooding, zalewanie, routing tras, MeshCore, path discovery, dlaczego flood, ponad 100 węzłów, Meshtasticator
 Źródło: https://meshtastic.org/blog/why-meshtastic-uses-managed-flood-routing/ (sprawdzono 2026-10)
 
-### Jakie są różnice między Meshtastic a MeshCore w skali?
-Wg polskich stron krytycznych wobec Meshtastic (loramesh.pl, lora.waw.pl): MeshCore wyznacza i zapamiętuje trasy (path discovery) i ma lepiej skalować się w dużych, obciążonych sieciach, a Meshtastic ma wysyłać dużo zbędnych transmisji i gubić wiadomości w obciążonych sieciach. Strony nie podają liczb ani wyników testów. Sieci Meshtastic i MeshCore nie komunikują się ze sobą (wspólny jest tylko sprzęt). Ta ocena jest opinią autorów stron: traktuj z rezerwą.
+### Jakie są różnice między MT_SW a MeshCore w skali?
+Wg polskich stron krytycznych wobec MT_SW (loramesh.pl, lora.waw.pl): MeshCore wyznacza i zapamiętuje trasy (path discovery) i ma lepiej skalować się w dużych, obciążonych sieciach, a MT_SW ma wysyłać dużo zbędnych transmisji i gubić wiadomości w obciążonych sieciach. Strony nie podają liczb ani wyników testów. Sieci MT_SW i MeshCore nie komunikują się ze sobą (wspólny jest tylko sprzęt). Ta ocena jest opinią autorów stron: traktuj z rezerwą.
 Słowa: MeshCore, Reticulum, porównanie, Meshtastic vs MeshCore, skalowanie, path discovery, opinia
 Źródło: https://www.loramesh.pl/meshtastic-kontra-meshcore/ oraz https://lora.waw.pl/ (sprawdzono 2026-10; opinie bez pomiarów)

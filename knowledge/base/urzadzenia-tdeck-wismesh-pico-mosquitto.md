@@ -15,12 +15,12 @@ Dokumentacja podaje tylko krótkie opisy. Pocket V2: kompaktowy ręczny węzeł 
 Słowa: WisMesh, Pocket V2, Pocket Mini, TAP, Board ONE, 1W Booster, SKY66122, Repeater, solar, wodoodporny
 Źródło: https://meshtastic.org/docs/hardware/devices/rak-wireless/wismesh/ (sprawdzono 2026-10)
 
-### Raspberry Pi Pico w Meshtastic
-Płytki Pico (RP2040) i Pico 2 (RP2350) wymagają zewnętrznego modułu LoRa (SX1276 lub SX1262); GPS dokłada się przez UART. Pico i Pico 2 nie mają Wi-Fi ani Bluetooth. Pico W i Pico 2 W mają Wi-Fi 2,4 GHz, ale w Meshtastic bez serwera WWW i API HTTP; w Pico 2 W sprzęt Bluetooth jest, lecz Meshtastic go nie obsługuje. Linuksowe komputery Pi z nakładką LoRa to osobna sprawa (meshtasticd), nieopisana na tej stronie.
+### Raspberry Pi Pico w MT_SW
+Płytki Pico (RP2040) i Pico 2 (RP2350) wymagają zewnętrznego modułu LoRa (SX1276 lub SX1262); GPS dokłada się przez UART. Pico i Pico 2 nie mają Wi-Fi ani Bluetooth. Pico W i Pico 2 W mają Wi-Fi 2,4 GHz, ale w MT_SW bez serwera WWW i API HTTP; w Pico 2 W sprzęt Bluetooth jest, lecz MT_SW go nie obsługuje. Linuksowe komputery Pi z nakładką LoRa to osobna sprawa (meshtasticd), nieopisana na tej stronie.
 Słowa: Raspberry Pi Pico, Pico W, Pico 2, RP2040, RP2350, SX1276, SX1262, moduł LoRa zewnętrzny, bez Bluetooth
 Źródło: https://meshtastic.org/docs/hardware/devices/raspberrypi/ (sprawdzono 2026-10)
 
-### Jakie integracje oferuje Meshtastic?
+### Jakie integracje oferuje MT_SW?
 Oficjalna strona wymienia: MQTT (łączy sieci mesh przez internet oraz narzędzia takie jak Home Assistant, Node-RED i Adafruit IO), wtyczkę ATAK (przekazuje ruch Cursor on Target przez sieć mesh) oraz CalTopo/SARTopo (śledzenie węzłów na mapach). Boty i bramki APRS nie są tam opisane. Wsparcie do poszczególnych produktów zapewniają ich autorzy.
 Słowa: integracje, MQTT, Node-RED, Adafruit IO, ATAK, TAK, CalTopo, SARTopo, Home Assistant, mapy
 Źródło: https://meshtastic.org/docs/software/integrations/ (sprawdzono 2026-10)

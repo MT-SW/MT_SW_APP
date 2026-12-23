@@ -6,7 +6,7 @@ Ten katalog to **baza wiedzy offline wbudowanego asystenta** aplikacji MT_SW. As
 
 Układ:
 
-- `base/` — temat główny: nasza sieć, Meshtastic, urządzenia, anteny, LoRa, zasilanie i solary, firmware.
+- `base/` — temat główny: nasza sieć, MT_SW, urządzenia, anteny, LoRa, zasilanie i solary, firmware.
 - `base/pokrewne/` — tematy bliskie: informatyka, elektronika, Wi-Fi, Bluetooth, krótkofalarstwo, sieć elektryczna, zakupy z zagranicy oraz **alternatywne sieci** (MeshCore, Reticulum, APRS, LoRaWAN) podane wyłącznie informacyjnie.
 - `base/offtop/` — tematy dalsze: zdrowie, pierwsza pomoc, turystyka, życie codzienne, dom, samochód.
 
@@ -23,6 +23,6 @@ Przy budowaniu aplikacji pliki z `base/`, `base/pokrewne/` i `base/offtop/` są 
 
 This folder is the **offline knowledge base of the built-in assistant** in the MT_SW app. The assistant uses these files to answer questions about the network, radio, hardware and related topics without internet. It exists mainly to **help the assistant do its job**: it lets it answer factually with a source instead of guessing. It is not documentation to read cover to cover, but material the assistant searches for matching fragments and answers from in its own words.
 
-Layout: `base/` (main topic: our network and Meshtastic), `base/pokrewne/` (related: IT, electronics, Wi-Fi, ham radio, mains power, imports, and alternative networks such as MeshCore and Reticulum, given for information only), `base/offtop/` (further afield: health, first aid, hiking, daily life).
+Layout: `base/` (main topic: our network and MT_SW), `base/pokrewne/` (related: IT, electronics, Wi-Fi, ham radio, mains power, imports, and alternative networks such as MeshCore and Reticulum, given for information only), `base/offtop/` (further afield: health, first aid, hiking, daily life).
 
 Entry format: `### question`, text, a hidden `Słowa:` keyword line and `Źródło: URL (checked YYYY-MM)`, up to about 1750 characters, written in own words; gaps in the source are stated, and general-knowledge parts are marked.

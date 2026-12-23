@@ -13,7 +13,7 @@ Zmiany w źródłach są w pliku `mtsw-web-client.patch`:
   `@meshtastic/sdk` i pakiet z workspace), żeby dało się zbudować bez dostępu do JSR,
 - kolorystyka MT_SW (złoto #F5C839, granat #2C2D3C) dopisana na końcu `src/index.css`,
 - logo i ikony MT_SW w `public/`, nazwa „MT_SW” w tłumaczeniach, pełne
-  polskie tłumaczenie (`public/i18n/locales/pl-PL/`); tłumaczenia (`public/i18n/locales/`) nie są w pliku patcha — po aktualizacji wyjściowego klienta trzeba w nich ponownie podmienić „Meshtastic” na „MT_SW” w sześciu miejscach (`common`: `app.title`, `app.fullTitle`; `connections`: `page.title`; `ui`: `app.title`, `app.logo`, początek `footer.text`) i dotłumaczyć nowe klucze w `pl-PL`.
+  polskie tłumaczenie (`public/i18n/locales/pl-PL/`); tłumaczenia (`public/i18n/locales/`) nie są w pliku patcha — po aktualizacji wyjściowego klienta trzeba w nich ponownie podmienić „MT_SW” na „MT_SW” w sześciu miejscach (`common`: `app.title`, `app.fullTitle`; `connections`: `page.title`; `ui`: `app.title`, `app.logo`, początek `footer.text`) i dotłumaczyć nowe klucze w `pl-PL`.
 
 Mapa: w komponencie mapy styl `mapStyle` jest wpisany w kodzie (standardowa mapa OpenStreetMap,
 kafle `tile.openstreetmap.org`, bez klucza), a kafle są pobierane z `referrerPolicy: "origin"`
@@ -39,7 +39,7 @@ Source changes are in `mtsw-web-client.patch`:
   to `@meshtastic/sdk` and the workspace package), so it builds without JSR access,
 - MT_SW colours (gold #F5C839, navy #2C2D3C) appended to `src/index.css`,
 - MT_SW logo and icons in `public/`, "MT_SW" in the translations, and a full
-  Polish translation (`public/i18n/locales/pl-PL/`); translations (`public/i18n/locales/`) are not in the patch — after updating the upstream client, "Meshtastic" has to be replaced with "MT_SW" again in six places (`common`: `app.title`, `app.fullTitle`; `connections`: `page.title`; `ui`: `app.title`, `app.logo`, start of `footer.text`) and new `pl-PL` keys translated.
+  Polish translation (`public/i18n/locales/pl-PL/`); translations (`public/i18n/locales/`) are not in the patch — after updating the upstream client, "MT_SW" has to be replaced with "MT_SW" again in six places (`common`: `app.title`, `app.fullTitle`; `connections`: `page.title`; `ui`: `app.title`, `app.logo`, start of `footer.text`) and new `pl-PL` keys translated.
 
 Map: in the map component the `mapStyle` is inlined (standard OpenStreetMap map, tiles from
 `tile.openstreetmap.org`, no key) and tiles are fetched with `referrerPolicy: "origin"`

@@ -1,4 +1,4 @@
-# Ustawienia LoRa w Meshtastic: pole po polu
+# Ustawienia LoRa w MT_SW: pole po polu
 
 ### Co robi ustawienie Region i dlaczego bez niego węzeł milczy?
 Domyślnie region to UNSET i węzeł nie nadaje, dopóki go nie ustawisz. Region wyznacza pasmo, limity mocy i cykl pracy (duty cycle): dla EU_433 i EU_868 wynosi 10 %, dla EU_866 2,5 % (10 % dla ról ROUTER i ROUTER_LATE). Regiony amatorskie ITU wymagają licencji, szyfrowanie jest w nich niedozwolone i trzeba nadawać znak wywoławczy. Podany w oprogramowaniu limit mocy to sufit firmware, a nie krajowy przepis.

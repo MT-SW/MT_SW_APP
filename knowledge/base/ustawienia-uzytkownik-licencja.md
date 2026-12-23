@@ -10,12 +10,12 @@ Wymaga firmware 2.2.5+. Powstał dla diody RGB RAK14001 (sterownik NCP5623 po I2
 Słowa: ambient lighting, dioda RGB, RAK14001, NCP5623, led_state, kolor diody, podświetlenie
 Źródło: https://meshtastic.org/docs/configuration/module/ambient-lighting/ (sprawdzono 2026-10)
 
-### Jakie integracje i narzędzia oferuje Meshtastic?
-Integracje: CalTopo/SARTopo (śledzenie węzłów), wtyczka ATAK (przekazywanie ruchu Cursor on Target przez sieć), MQTT (łączenie sieci przez internet, Home Assistant, Node-RED, Adafruit IO). Oprogramowanie: aplikacje Android i Apple, klient WWW, Python CLI, mPWRD-OS, Meshtastic Site Planner (planowanie zasięgu) i Meshtasticator (symulator sieci). Wsparcia dla integracji szukaj u ich autorów.
+### Jakie integracje i narzędzia oferuje MT_SW?
+Integracje: CalTopo/SARTopo (śledzenie węzłów), wtyczka ATAK (przekazywanie ruchu Cursor on Target przez sieć), MQTT (łączenie sieci przez internet, Home Assistant, Node-RED, Adafruit IO). Oprogramowanie: aplikacje Android i Apple, klient WWW, Python CLI, mPWRD-OS, Meshtastic Site Planner (planowanie zasięgu) i MT_SWator (symulator sieci). Wsparcia dla integracji szukaj u ich autorów.
 Słowa: integracje, ATAK, CalTopo, Node-RED, Adafruit IO, Site Planner, Meshtasticator, symulator, mPWRD, narzędzia
 Źródło: https://meshtastic.org/docs/software/integrations/ (sprawdzono 2026-10)
 
-### Jaki jest status prawny i licencyjny projektu Meshtastic?
+### Jaki jest status prawny i licencyjny projektu MT_SW?
 Projekt jest "w większości" stabilny, rozwój trwa. Urządzenia nie są wytwarzane przez projekt ani badane przez regulatorów (UL, FCC); użycie należy traktować jako eksperymentalne. Całe zastosowanie komercyjne musi spełniać licencję GPLv3 i wytyczne znaku towarowego; Meshtastic jest zastrzeżonym znakiem towarowym Meshtastic LLC. Maintainerzy nie wiedzą, czy projekt używa opatentowanych algorytmów, i nie są prawnikami. To nie jest porada prawna.
 Słowa: GPLv3, licencja oprogramowania, znak towarowy, komercyjne użycie, patenty, regulator, status prawny
 Źródło: https://meshtastic.org/docs/legal/ (sprawdzono 2026-10)

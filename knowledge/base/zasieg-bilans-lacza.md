@@ -26,11 +26,11 @@ Słowa: Fresnel, strefa Fresnela, wysokość anteny, LOS, widoczność optyczna,
 Źródło: https://smartmakers.io/en/lorawan-range-part-1-the-most-important-factors-for-a-good-lorawan-signal-range/ (sprawdzono 2026-10)
 
 ### Jak spreading factor wpływa na szybkość i zasięg?
-LoRaWAN używa SF7–SF12. SF9 nadaje czterokrotnie wolniej niż SF7. Wyższy SF daje więcej energii na każdy zestaw danych, co zwiększa zasięg kosztem szybkości i czasu antenowego. Przykład źródła: SF12, SNR −20 dB, szerokość 125 kHz, współczynnik szumów 6 dB daje czułość −137 dBm. Meshtastic ma własne presety (np. Long Fast to SF11 przy 250 kHz).
+LoRaWAN używa SF7–SF12. SF9 nadaje czterokrotnie wolniej niż SF7. Wyższy SF daje więcej energii na każdy zestaw danych, co zwiększa zasięg kosztem szybkości i czasu antenowego. Przykład źródła: SF12, SNR −20 dB, szerokość 125 kHz, współczynnik szumów 6 dB daje czułość −137 dBm. MT_SW ma własne presety (np. Long Fast to SF11 przy 250 kHz).
 Słowa: spreading factor, SF, SF7, SF12, czułość, SNR -20, kompromis, zasięg a szybkość
 Źródło: https://smartmakers.io/en/lorawan-range-part-1-the-most-important-factors-for-a-good-lorawan-signal-range/ (sprawdzono 2026-10)
 
 ### Jaki jest limit mocy w pasmie 868 MHz w Europie?
-Według artykułu o bilansie łącza: EU868 zwykle 14 dBm ERP (ok. 16 dBm EIRP) na większości kanałów, w niektórych podpasmach do 27 dBm EIRP; dla porównania USA 915: 30 dBm przewodzone lub 36 dBm EIRP z anteną 6 dBi. Dla naszego zakresu 869,4–869,65 MHz fakty projektu MT_SW podają do 500 mW ERP (27 dBm) i 10 % czasu nadawania, zgodnie z dokumentacją Meshtastic dla EU_868 i EU_N_868. Układ SX1276 daje do +20 dBm przewodzone. Zasada ogólna (nie ze źródła powyżej): ERP uwzględnia zysk anteny, więc przy antenie o wyższym zysku moc nadajnika trzeba odpowiednio zmniejszyć.
+Według artykułu o bilansie łącza: EU868 zwykle 14 dBm ERP (ok. 16 dBm EIRP) na większości kanałów, w niektórych podpasmach do 27 dBm EIRP; dla porównania USA 915: 30 dBm przewodzone lub 36 dBm EIRP z anteną 6 dBi. Dla naszego zakresu 869,4–869,65 MHz fakty projektu MT_SW podają do 500 mW ERP (27 dBm) i 10 % czasu nadawania, zgodnie z dokumentacją MT_SW dla EU_868 i EU_N_868. Układ SX1276 daje do +20 dBm przewodzone. Zasada ogólna (nie ze źródła powyżej): ERP uwzględnia zysk anteny, więc przy antenie o wyższym zysku moc nadajnika trzeba odpowiednio zmniejszyć.
 Słowa: limit mocy, 14 dBm, 27 dBm, 500 mW, ERP, EIRP, przepisy, legalna moc, 10 procent, 869.4
 Źródło: https://hubble.com/community/guides/how-to-calculate-lorawan-link-budget/ oraz https://meshtastic.org/docs/configuration/radio/lora/ (sprawdzono 2026-10; akty prawne wymagają potwierdzenia w aktualnym rozporządzeniu)
