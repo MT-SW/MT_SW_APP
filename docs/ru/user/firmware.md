@@ -1,9 +1,9 @@
 ---
-title: Обновления прошивки
+title: Обновление прошивки
 parent: Руководство пользователя
 nav_order: 13
 last_updated: 2026-12-18
-description: Обновление встроенного ПО вашей ноды через Bluetooth, Wi-Fi или USB — процесс OTA, каналы обновления версий, предполетную проверку и восстановление.
+description: Обновите прошивку узла по Bluetooth, Wi-Fi или USB — процесс OTA, каналы версий, проверки перед обновлением и восстановление.
 aliases:
   - firmware
   - update
@@ -11,236 +11,297 @@ aliases:
   - flash
 ---
 
-# Обновления прошивки
+# Обновление прошивки
 
-Поддерживай свою ноду MT_SW с помощью последней версии встроенного ПО для получения новых функций, исправлений ошибок и улучшений безопасности.
+Держите свой узел mesh с последней прошивкой: в ней новые функции, исправления ошибок и улучшения безопасности.
 
 ## Проверка обновлений
 
-1. Открой **Настройки** для подключенной ноды и в разделе **Дополнительно** нажми **Обновление прошивки**. Этот пункт появляется только для нод, поддерживающих OTA.
-2. The screen opens with a card for your radio: its picture and name, the firmware it runs, and how the selected release compares: **Up to date**, **Version X is available**, or **Version X is older than this firmware** when installing it would downgrade the radio. **Advanced** on the card shows the PlatformIO target and architecture, for support.
-3. Below the card, pick a release channel. The selected release's notes sit under the **Update** button.
+1. Откройте **Настройки** подключённого узла и в разделе **Расширенные** нажмите **Обновление прошивки**. Этот пункт появляется только у узлов, которые поддерживают обновление по воздуху (OTA).
+2. Откроется экран с карточкой вашего радиомодуля: его изображение и название, установленная прошивка и то, как выбранный выпуск соотносится с ней: **Актуально**, **Доступна версия X** или **Версия X старее этой прошивки**, если установка понизит версию радиомодуля. **Расширенные** на карточке показывают цель PlatformIO и архитектуру — для поддержки.
+3. Ниже карточки выберите канал выпуска. Примечания к выбранному выпуску находятся под кнопкой **Обновить**.
 
-![The radio card with an update available](../../assets/screenshots/firmware_radio_card.png)
+![Карточка радиомодуля с доступным обновлением](../../assets/screenshots/firmware_radio_card.png)
 
-Приложение также сообщает, когда подключенная нода находится за последним стабильным выпуском. The **Connect** tab shows a **Firmware update available** card naming the installed and the stable version, and a notification says the same once per node and release. Its button reads **Update** when the app can update the node over the current connection, and opens the Firmware Update screen with the stable release selected. It reads **Open MT_SW_APP Flasher** when the app can't.
+Приложение также сообщает, если подключённый узел отстаёт от последнего стабильного выпуска. На вкладке **Подключение** появляется карточка **Доступно обновление прошивки** с установленной и стабильной версиями, а уведомление сообщает то же самое один раз для каждого узла и выпуска. Кнопка на ней называется **Обновить**, если приложение может обновить узел через текущее соединение, и открывает экран обновления прошивки с выбранным стабильным выпуском. Она называется **Открыть прошивальщик MT_SW**, если приложение этого не может.
 
-## Методы обновления
+## Способы обновления
 
-The Firmware Update screen picks the method from how the node is connected. Its **Update** button carries the method's icon: Bluetooth, Wi-Fi or USB.
+Экран обновления прошивки выбирает способ по тому, как подключён узел. На кнопке **Обновить** есть значок этого способа: Bluetooth, Wi-Fi или USB.
 
-| Соединения | nRF52                                   | ESP32                                   | RP2040                    |
-| ---------- | --------------------------------------- | --------------------------------------- | ------------------------- |
-| Bluetooth  | BLE OTA (по воздуху) | BLE OTA (по воздуху) | —                         |
-| Сеть       | —                                       | Wi-Fi OTA                               | —                         |
-| USB        | Передача файлов через USB               | —                                       | Передача файлов через USB |
+| Подключение | nRF52 | ESP32 | RP2040 |
+|---|---|---|---|
+| Bluetooth | BLE OTA | BLE OTA | — |
+| Сеть | — | Wi-Fi OTA | — |
+| USB | Передача файлов по USB | — | Передача файлов по USB |
 
-Where the table has no method, the screen says firmware updates are not supported over this connection. Connect another way, or use the [Web Flasher](https://flasher.meshtastic.org).
+Если в таблице для вашего случая нет способа, экран сообщит, что обновление прошивки по этому подключению не поддерживается. Подключитесь другим способом или используйте [веб-прошивальщик](https://flasher.meshtastic.org).
 
-### OTA (беспроводное обновление) через Bluetooth
+### OTA (по воздуху) через Bluetooth
 
-Наиболее распространённый способ обновления для пользователей Android:
+Самый распространённый способ обновления для пользователей Android:
 
-> ⚠️ **Warning:** Interrupting a firmware update can leave the node unable to boot. Держите телефон рядом и оба устройства включенными до завершения обновления.
+> ⚠️ **Внимание:** прерывание обновления прошивки может оставить узел неспособным к загрузке. Держите телефон или компьютер рядом и оба устройства включёнными, пока обновление не завершится.
 
-1. Ensure your node is connected via Bluetooth.
-2. Перейдите на экран "Обновление прошивки".
-3. Pick **Stable**, **Alpha**, **Nightly** or **Local File**, then select the desired firmware version.
-4. Check the **Before you update** list above the button: the radio is charged or plugged in, this device stays close to it, and the app stays open until it finishes. Over Wi-Fi the second line reads "This device and the radio stay on the same network", over USB "The cable stays plugged in".
-5. Нажмите **Обновить**. The update starts right away. With **Erase device during update** on, **Erase and update?** asks first. For **Local File** the button reads **Select Local File** and opens the file picker.
-6. Wait for the update to complete. The screen names the step it is on: **Getting your radio ready**, **Sending firmware**, then **Restarting your radio**. While the app is talking to the radio, **Details** shows what it is doing at that moment.
+1. Убедитесь, что узел подключён по Bluetooth.
+2. Откройте экран обновления прошивки.
+3. Выберите **Стабильная**, **Альфа**, **Ночная** или **Локальный файл**, затем нужную версию прошивки.
+4. Проверьте список **Перед обновлением убедитесь, что:** над кнопкой: радиомодуль заряжен или подключён к питанию, телефон или компьютер остаётся рядом с ним, приложение открыто до конца обновления. При обновлении через Wi-Fi вторая строка звучит так: «ваш телефон или компьютер и устройство находятся в одной сети», при USB — «кабель остаётся подключённым».
+5. Нажмите **Обновить**. Обновление начинается сразу. Если включён **Стереть устройство при обновлении**, сначала появится вопрос **Стереть и обновить?**. Для **Локальный файл** кнопка называется **Выбрать локальный файл** и открывает выбор файла.
+6. Дождитесь завершения обновления. Экран называет текущий шаг: **Подготовка радиомодуля**, **Отправка прошивки**, затем **Перезапуск радиомодуля**. Пока приложение общается с радиомодулем, **Подробности** показывают, что оно делает в этот момент.
 
-![The checklist above the Update button](../../assets/screenshots/firmware_checklist.png)
+![Список проверок над кнопкой «Обновить»](../../assets/screenshots/firmware_checklist.png)
 
-![Sending firmware, with the transfer's progress](../../assets/screenshots/firmware_sending.png)
+![Отправка прошивки с ходом передачи](../../assets/screenshots/firmware_sending.png)
 
-While the update downloads, processes, uploads or verifies, the screen stays on. During an update, including the bootloader review, the system back button or gesture and the arrow in the top bar ask **Stop update?** with **Stop** and **Keep going**. A node that is mid-update stays in update mode until you finish or recover it. You can also tap **Play Chirpy Hop** to play a short runner game: tap to jump, swipe down to crouch. The update's progress stays visible above the game, and back returns to the update screen. When the update finishes or fails, the game stops and offers **Back to update**. Your best score is kept on this device.
+Пока обновление загружается, обрабатывается, отправляется или проверяется, экран не гаснет. Во время обновления, в том числе при проверке загрузчика, системная кнопка «назад» или жест, а также стрелка в верхней панели спрашивают **Остановить обновление?** с кнопками **Остановить** и **Продолжить**. Узел, который обновляется, остаётся в режиме обновления, пока вы не завершите или не восстановите его. Также можно нажать **Запустить Chirpy Hop**, чтобы включить короткую игру-бегалку: нажмите, чтобы прыгнуть, проведите вниз, чтобы присесть. Ход обновления остаётся видимым над игрой, а «назад» возвращает на экран обновления. Когда обновление завершится или выдаст ошибку, игра останавливается и предлагает **Назад к обновлению**. Ваш лучший результат хранится на этом устройстве.
 
-![Проверка обновлений прошивки](../../assets/screenshots/firmware_checking.png)
+![Прошивка проверяет наличие обновлений](../../assets/screenshots/firmware_checking.png)
 
-Some boards ship with a bootloader that cannot take a Bluetooth update. For these, the screen shows a warning card before you start, with a hint for the board where one exists. **Don't show again for this device** hides it for that node. When a stock nRF bootloader limits how fast the upload can run, the screen says so during the upload, and again on the success screen, with a link to the MT_SW nRF52 Bootloader, which makes Bluetooth updates much faster.
+Некоторые платы поставляются с загрузчиком, который не умеет принимать обновление по Bluetooth. Для таких плат экран перед запуском показывает карточку предупреждения с подсказкой для платы, если она есть. Кнопка **Больше не показывать для этого устройства** скрывает её для этого узла. Если стандартный загрузчик nRF ограничивает скорость отправки, экран сообщит об этом во время отправки и снова на экране успеха, со ссылкой на загрузчик Meshtastic nRF52, который делает обновления по Bluetooth намного быстрее.
 
-#### Очистить устройство при обновлении
+#### Стереть устройство при обновлении
 
-Where the app offers it, an **Erase device during update** switch appears above the update button. It is a per-update opt-in and is never remembered.
+Там, где приложение это предлагает, над кнопкой обновления появляется переключатель **Стереть устройство при обновлении**. Это отдельное согласие для каждого обновления, и оно никогда не запоминается.
 
-| Метод           | Что делает стирание                                                                                                                                          |
-| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| BLE / Wi-Fi OTA | После подтверждения обновления устройство сбрасывается к заводским настройкам. Все настройки и Bluetooth-соединение удалены. |
-| USB             | Полностью стирает флэш-память устройства, а затем устанавливает выбранную прошивку с нуля.                                                   |
+| Способ | Что делает стирание |
+|---|---|
+| BLE / Wi-Fi OTA | Сбрасывает устройство к заводским настройкам после проверки обновления. Все настройки и сопряжение Bluetooth удаляются. |
+| USB | Полностью очищает флеш-память устройства, затем устанавливает выбранную прошивку с нуля. |
 
-It is not offered for a local firmware file, during a recovery update, or over USB in the desktop app — the USB erase runs the Android-only maintenance sequence below. Over USB it is offered for nRF52 and RP2040 nodes only, and when the app can't erase one safely, the switch is shown disabled with the reason. После этого устройство необходимо снова настроить и выполнить сопряжение.
+Оно не предлагается для локального файла прошивки и при восстановлении; стирание по USB выполняет последовательность обслуживания ниже (Android и компьютер). По USB оно предлагается только для узлов nRF52 и RP2040, а если приложение не может безопасно стереть узел, переключатель показан неактивным с указанием причины. После этого устройство нужно снова настроить и заново сопрячь.
 
-### OTA через Wi-Fi (подключенный к сети ESP32)
+### Неизвестное оборудование: выбор типа
 
-Когда нода ESP32 подключена по сети, а не по Bluetooth, приложение предлагает \*\* Wi-Fi OTA\*\*, которая отправляет то же обновление по протоколу TCP:
+Когда приложение не может определить, что за оборудование (самодельная плата / PRIVATE_HW или порт либо устройство выбрано без подключения), экран обновления показывает кнопки **ESP32**, **nRF52** и **RP2040**. Выбор определяет, какой установщик используется; затем вы выбираете свой файл. Тип, который нельзя прошить через текущее подключение, неактивен. Все версии (кабель там, где система это поддерживает). Без подключения кнопки появляются только после выбора **Нет в списке (самоделка или другое)** в конце списка моделей. Вопрос и этот пункт появляются только для локального файла, так как для такой платы нечего скачать.
 
-1. Подключиться к ноде по сети (см. [Подключения](connections)).
-2. Открой экран "Обновление прошивки" и выбери версию.
-3. Нажмите **Обновить**. Держи ноду и телефон в одной сети в течение всего процесса передачи данных.
+### ESP32 по Bluetooth без подключения к приложению
 
-Wi-Fi OTA installs the ESP32 app image, a `.bin` file, rather than the `.uf2` a USB update uses. The app selects the right file from the release for you.
+Рабочий ESP32, не подключённый к приложению, можно выбрать в списке устройств Bluetooth (вкладка «Другое устройство»), указать его модель и прошить файлом. Приложение затем отправляет устройству команду перехода в режим OTA напрямую и записывает файл по Bluetooth.
 
-### Обновление внутри приложения по USB
+Это работает, только если на устройстве уже есть раздел OTA (это зависит от того, как устройство было установлено; приложение изменить это не может). Без него устройство отказывается, и ничего не меняется. Также это не работает на устройстве с включённым управляемым режимом. Если раздела OTA нет, подключите устройство кабелем и выполните полную установку в приложении (заводской / полный файл, также ваш полный файл из нашей рассылки). Полная установка стирает настройки, каналы и ключи, поэтому сначала сохраните резервную копию данных. После неё раздел OTA появится.
 
-When your nRF52 or RP2040 node is connected over **USB/serial** (rather than Bluetooth), the Firmware Update screen offers **USB File Transfer**. The app restarts the device into update mode, then shows **Update over USB** as numbered steps: the first, putting the radio in update mode, is already done, and **Choose drive** asks for the device's drive, then the app writes the `.uf2` file onto it. On desktop that step reads **Save firmware** and saves the file through a file picker. This option appears only on a USB/serial connection. It is not available over Bluetooth, and ESP32 nodes have no USB update path in the app.
+### OTA через Wi-Fi (ESP32, подключённый по сети)
 
-![Update over USB as numbered steps, as desktop shows them](../../assets/screenshots/firmware_usb_steps.png)
+Когда узел ESP32 подключён по сети, а не по Bluetooth, приложение предлагает **Wi-Fi OTA**, которое передаёт то же обновление по TCP:
 
-The web app runs the same update over Web Serial: it reboots the node into DFU mode and saves the `.uf2` through the browser's save dialog; pick the node's DFU drive there. Where the browser has no save dialog the file arrives as a download instead, and the update finishes only once you copy it to that drive. It is the only update the web app offers; Bluetooth updates and ESP32 nodes need the Android or desktop app, or the [Web Flasher](https://flasher.meshtastic.org). The release list downloads only on sites the firmware host allows, so a self-hosted copy of the web app updates from a local file.
+1. Подключитесь к узлу по сети (см. [Подключения](connections)).
+2. Откройте экран обновления прошивки и выберите версию.
+3. Нажмите **Обновить**. Держите узел и свой телефон или компьютер в одной сети на протяжении всей передачи.
 
-A vendor nRF bootloader supplied as a `.zip` (e.g. RAK WisBlock RAK4631) can't be copied to the drive. Use the app's bootloader upgrade, or flash the `.zip` with a serial DFU tool such as `adafruit-nrfutil`. Загрузчик, поставляемый в виде `update-....uf2`, **можно** установить, скопировав его на диск; именно так работает обновление загрузчика из самого приложения. Приложение показывает подсказку, когда требуется использование последовательного способа.
+Wi-Fi OTA устанавливает образ приложения ESP32, файл `.bin`, а не `.uf2`, который используется при обновлении по USB. Приложение само выбирает нужный файл из выпуска.
 
-### Полное стирание и обновление загрузчика
+#### Первый раз на ESP32 с прошивкой MT_SW: полный файл (`-full.bin`)
 
-On a **USB/serial** connection, nRF52 and RP2040 devices can be wiped as part of an update — that is the **Erase device during update** opt-in described earlier on this page. nRF52 devices additionally offer **Upgrade bootloader** where an upgraded bootloader is published for the board; RP2040 devices run no Adafruit bootloader, so they never see it. The upgrade installs the [MT_SW nRF52 Bootloader](https://github.com/meshtastic/nRF52_Bootloader) release named on the card.
+Обновление по воздуху (OTA) из этого приложения работает на ESP32 только после того, как вы один раз прошили специальный полный файл (`-full.bin`).
 
-Both are Android-only. They depend on Android's update-drive checks, so the desktop app does not show them — use the [Web Flasher](https://flasher.meshtastic.org) there instead.
+- Прошивайте этот файл с веб-страницы: исходного веб-прошивальщика или другого. Прошивка через это приложение не сработает.
+- **Внимание:** файл стирает все настройки устройства. Сначала сделайте резервную копию настроек, затем прошейте файл, затем восстановите настройки.
+- После этого каждое следующее обновление по Wi-Fi работает из этого приложения.
+- Если вы уже прошили исходную прошивку веб-прошивальщиком и использовали опцию стирания, всё в порядке, и можно обновиться сразу.
+- Если вам нужен `-full.bin` для своего устройства, спросите команду MT_SW и сообщите, какое у вас оборудование.
 
-Select a firmware version before either one: the app hides both until a release is chosen, because the firmware is reinstalled after the device is wiped or the new bootloader is written.
+Та же информация показана на экране обновления прошивки, когда для ESP32 вы выбираете **Локальный файл**.
 
-Both a USB erase and a bootloader upgrade write two files in turn, so you are asked to choose the device's update drive twice: once for the erase or bootloader image, then again for the firmware. Each pass shows its numbered steps. An erase starts as soon as you tap **Choose drive** and pick the drive; a bootloader upgrade first shows the installed and latest versions, and nothing is written until you tap **Install bootloader**. **Skip** reinstalls the firmware without it.
+### ESP32 по USB (Android и компьютер)
 
-Приложение считывает `INFO_UF2.TXT` с выбранного тобою диска, чтобы убедиться, что это действительно диск обновления устройства, и определить плату до записи чего-либо.
+**Выбор и инструменты:** «Обновление ПО» или «Полная установка»; расширенные настройки скрыты за шестерёнкой.
 
-For a bootloader upgrade, the app also reads the installed bootloader version from `INFO_UF2.TXT` and shows it next to the latest release before writing anything. When the running firmware doesn't report its bootloader, the installed version appears only once the device has restarted into update mode. If the two match, the bootloader is left as it is: tap **Next** to reinstall the firmware. Otherwise choose **Install bootloader** to write it, or **Skip** to reinstall the firmware without changing it.
+**Инструменты ESP32 (Android и компьютер).** Автоматическая резервная копия настроек перед прошивкой (можно выключить), проверка, что файл помещается в раздел, полная резервная копия памяти в файл, сведения о чипе и монитор последовательного порта. На устройстве не проверялось. Резервные копии содержат ключи устройства, не передавайте их другим.
 
-![The installed and latest bootloader before anything is written](../../assets/screenshots/firmware_bootloader_review.png)
+**Дополнительные параметры USB для ESP32.** За шестерёнкой ESP32: сжатая отправка (включена по умолчанию), скорость до 921600, готовые адреса для дополнительных файлов и стирание памяти с подтверждением. Размер флеш-памяти считывается из чипа. На устройстве не проверялось.
 
-On nRF52 the app must already know which Bluetooth stack your device uses before it starts, because it can't read the bootloader until the device has rebooted. If it can't confirm the stack, it refuses to erase and points you at the [Web Flasher](https://flasher.meshtastic.org) instead. In the Web Flasher, choosing the wrong Bluetooth stack can leave the node recoverable only with a hardware programmer.
+**Чистая установка из выпуска по USB.** Когда включена полная установка, приложение само скачивает файл .factory.bin для устройства. На устройстве не проверялось.
 
-Once the drive is readable, how an nRF52 device is erased depends on its bootloader:
+Подключите устройство кабелем и подключитесь к нему по USB. Обычный файл приложения записывает только приложение. Заводские и полные файлы требуют «Полная установка». Расширенный режим позволяет задать адрес, дополнительные файлы, стереть флеш-память (только при полной установке) и писать быстрее. На iPhone/iPad это недоступно.
 
-- **Newer bootloaders erase themselves.** A bootloader that advertises factory-erase support in `INFO_UF2.TXT` (OTAFIX 2.4 and later) takes a single, board-agnostic erase file. The bootloader wipes your settings, channels, keys and the stored node list itself, leaves the installed firmware in place, and comes back as an update drive a second or two later for the firmware file. There is no Bluetooth-stack choice to get wrong on this path.
-- **Older bootloaders need a Bluetooth-stack-specific erase.** On these the app writes a small erase program matched to your device's Bluetooth stack, then starts it over the serial port. If the drive reports a different stack than expected, the app refuses rather than guessing.
+### Обновление по USB внутри приложения
 
-The app picks the path from what the drive reports; you don't choose it.
+Когда ваш узел nRF52 или RP2040 подключён по **USB/последовательному порту** (а не по Bluetooth), экран обновления прошивки предлагает **Передача файлов по USB**. Приложение перезапускает устройство в режим обновления, затем показывает **Обновление по USB** в виде пронумерованных шагов: первый, перевод радиомодуля в режим обновления, уже выполнен, а **Выбрать диск** запрашивает диск устройства, после чего приложение записывает на него файл `.uf2`. На компьютере этот шаг называется **Сохранить прошивку** и сохраняет файл через выбор файла. Этот вариант появляется только при подключении по USB/последовательному порту. По Bluetooth он недоступен, а у узлов ESP32 в приложении нет пути обновления по USB.
 
-### Bootloader version and upgrade over Bluetooth
+![Обновление по USB в виде пронумерованных шагов, как их показывает компьютер](../../assets/screenshots/firmware_usb_steps.png)
 
-An nRF52 node on firmware that reports its bootloader version shows it while it runs. The device card on the firmware screen then shows a **Bootloader** row with the latest release beside it, on any connection. Every bootloader before 2.6.0 reports the same value, so those read **Bootloader: older than 2.6.0**. A node that reports no version shows no row. A node that reports the latest release isn't offered an upgrade.
+Веб-приложение выполняет то же обновление через Web Serial: оно перезагружает узел в режим DFU и сохраняет `.uf2` через окно сохранения браузера; там выберите диск DFU узла. Если в браузере нет окна сохранения, файл приходит как загрузка, и обновление завершится только после копирования на этот диск. Это единственное обновление, которое предлагает веб-приложение; обновления по Bluetooth и узлы ESP32 требуют приложения для Android или компьютера либо [веб-прошивальщика](https://flasher.meshtastic.org). Список выпусков загружается только на сайтах, которые разрешает сервер прошивок, поэтому самостоятельно размещённая копия веб-приложения обновляется из локального файла.
 
-The screen offers **Upgrade bootloader** over Bluetooth when all of these hold:
+Вендорский загрузчик nRF, поставляемый как `.zip` (например, RAK WisBlock RAK4631), нельзя скопировать на диск. Используйте обновление загрузчика в приложении или прошейте `.zip` последовательным инструментом DFU, например `adafruit-nrfutil`. Загрузчик, поставляемый как `update-....uf2`, **можно** установить копированием на диск; именно так работает собственное обновление загрузчика приложения. Приложение показывает подсказку, когда применим путь только через последовательный порт.
 
-- the node is connected over Bluetooth
-- it reports a bootloader older than the latest release
-- a firmware version is selected
+### Заводское стирание и обновление загрузчика
 
-Unplug the USB cable before starting. With a cable attached, the new bootloader comes up as an update drive, not over Bluetooth, and the app cannot send the firmware.
+При подключении по **USB/последовательному порту** устройства nRF52 и RP2040 можно очистить как часть обновления — это то самое согласие **Стереть устройство при обновлении**, описанное выше на этой странице. Устройства nRF52 дополнительно предлагают **Обновить загрузчик**, если для платы опубликован обновлённый загрузчик; устройства RP2040 не используют загрузчик Adafruit, поэтому никогда его не видят. Обновление устанавливает выпуск [загрузчика Meshtastic nRF52](https://github.com/meshtastic/nRF52_Bootloader), указанный на карточке.
 
-The app sends the new bootloader over Bluetooth, then reinstalls the selected firmware, because writing the bootloader erases it. The whole upgrade takes about 10 minutes. Afterward the **Bootloader** row shows the latest release.
+Оба варианта работают на Android и компьютере (на компьютере вы выбираете папку диска устройства). На iPhone/iPad их нет — используйте [веб-прошивальщик](https://flasher.meshtastic.org) на компьютере.
 
-Before writing, the app verifies the download and reads the board name from the bootloader. If the package fails verification, nothing is written. Over Bluetooth the upgrade works only on a bootloader that uses Legacy DFU. On any other the update stops with nothing written and the app tries to return the node to its firmware. If it stays in update mode, see [Update Stuck](#update-stuck). If the bootloader names a different board or none, nothing is written and the node restarts into its firmware.
+Перед любым из них выберите версию прошивки: приложение скрывает оба, пока выпуск не выбран, потому что прошивка переустанавливается после очистки устройства или записи нового загрузчика.
 
-A node that doesn't come back over Bluetooth after the bootloader is written can be finished either way: install the firmware from its update drive over USB, or unplug it, reset it, and use **Resume firmware update** on the **Connect** tab.
+И стирание по USB, и обновление загрузчика записывают два файла по очереди, поэтому вас дважды просят выбрать диск обновления устройства: сначала для образа стирания или загрузчика, затем для прошивки. Каждый проход показывает свои пронумерованные шаги. Стирание начинается сразу после нажатия **Выбрать диск** и выбора диска; обновление загрузчика сначала показывает установленную и последнюю версии, и ничего не записывается, пока вы не нажмёте **Установить загрузчик**. **Пропустить** переустанавливает прошивку без него.
 
-### What the nRF52 bootloader does
+Приложение читает `INFO_UF2.TXT` с выбранного диска, чтобы убедиться, что это действительно диск обновления устройства, и определить плату до любой записи.
 
-Version 2.6.0 and later of the MT_SW nRF52 Bootloader does the following while the update drive is up.
+Для обновления загрузчика приложение также читает версию установленного загрузчика из `INFO_UF2.TXT` и показывает её рядом с последним выпуском до любой записи. Когда работающая прошивка не сообщает свой загрузчик, установленная версия появляется только после перезапуска устройства в режим обновления. Если обе версии совпадают, загрузчик не трогают: нажмите **Далее**, чтобы переустановить прошивку. В противном случае выберите **Установить загрузчик**, чтобы записать его, или **Пропустить**, чтобы переустановить прошивку без изменения.
 
-- **Backup.** `CURRENT.UF2` on the drive is a copy of the installed firmware. Copy it off to back up, or back onto the drive to reinstall.
-- **Screen.** On a node with a screen, the title reads BOOTLOADER, ERASE, WRONG FILE or NO FIRMWARE, and a progress bar shows the copy.
-- **Fault report.** After a fault the bootloader records it once, and the app shows **Bootloader reported a fault:** with the `id`, `pc` and `info` values the first time it reads the drive during a USB update.
-- **Wrong file.** A firmware file the board cannot take is refused as WRONG FILE.
-- **Interrupted copy.** If the cable is pulled mid-copy, the node has no firmware. Plug it in again and copy the firmware once more.
-- **Idle.** After 6 minutes with no update activity, a node with firmware boots it. A node with no firmware keeps waiting.
-- **Single-button boards.** The T1000-E and the MeshTracker X1 have no reset button. Hold the button for about 3 seconds while the node powers on to enter update mode. Eject the drive from the computer to leave without copying a file. The app's USB update needs no button.
+![Установленный и последний загрузчик до того, как что-либо записано](../../assets/screenshots/firmware_bootloader_review.png)
 
-### Другие способы прошивки
+На nRF52 приложение должно заранее знать, какой стек Bluetooth использует ваше устройство, прежде чем начнёт, потому что загрузчик нельзя прочитать, пока устройство не перезагрузилось. Если стек подтвердить не удаётся, приложение отказывается стирать и предлагает вместо этого [веб-прошивальщик](https://flasher.meshtastic.org). В веб-прошивальщике выбор неверного стека Bluetooth может оставить узел восстановимым только с аппаратным программатором.
 
-Для восстановления или когда ни OTA, ни внутри приложение USB недоступны:
+Когда диск становится читаемым, способ стирания устройства nRF52 зависит от его загрузчика:
 
-- Используйте [Meshtastic Web Flasher](https://flasher.meshtastic.org)
+- **Новые загрузчики стираются сами.** Загрузчик, который в `INFO_UF2.TXT` сообщает о поддержке заводского стирания (OTAFIX 2.4 и новее), принимает один файл стирания, не зависящий от платы. Загрузчик удаляет ваши настройки, каналы, ключи и сохранённый список узлов сам, оставляет установленную прошивку на месте и через секунду-две возвращается как диск обновления для файла прошивки. На этом пути нет выбора стека Bluetooth, который можно выбрать неверно.
+- **Старые загрузчики требуют стирания, привязанного к стеку Bluetooth.** В этом случае приложение записывает небольшую программу стирания, подобранную под стек Bluetooth вашего устройства, и запускает её через последовательный порт. Если диск сообщает стек, отличный от ожидаемого, приложение отказывается, а не угадывает.
+
+Путь приложение выбирает по тому, что сообщает диск; вы его не выбираете.
+
+Как и по Bluetooth, **Обновить загрузчик** спрашивает, какой загрузчик установить (см. ниже), и что вернуть обратно: **ваш файл .uf2** или официальный выпуск, который записывается только когда вы его выбираете, после предупреждения.
+
+### Версия загрузчика и обновление по Bluetooth
+
+Узел nRF52 на прошивке, которая сообщает версию своего загрузчика, показывает её во время работы. Карточка устройства на экране прошивки затем показывает строку **Загрузчик** с последним выпуском рядом, при любом подключении. Все загрузчики до 2.6.0 сообщают одно и то же значение, поэтому они отображаются как **Загрузчик: старше 2.6.0**. Узел, который не сообщает версию, строки не показывает.
+
+Экран предлагает **Обновить загрузчик** по Bluetooth, когда выполняются все условия:
+
+- узел подключён по Bluetooth
+
+После нажатия кнопки вы выбираете, **какой загрузчик** установить:
+
+- **Последняя версия** (по умолчанию). Если она уже есть на устройстве, ничего не записывается.
+- **Другая версия**, в том числе более старые, из списка выпусков, который читается из интернета; скачанный файл проверяется по контрольной сумме.
+- **Свой файл загрузчика**: `.zip` по Bluetooth, `.uf2` по USB.
+
+Последний скачанный пакет загрузчика остаётся в приложении: тот же пакет можно установить снова без интернета, а список версий из последней загрузки остаётся доступным. Исходная прошивка по-прежнему скачивается из интернета.
+
+На экране обновления **Сохранённые загрузчики** хранит пакеты для до 5 моделей (одна версия на модель) для мест без интернета. Сохранённый пакет используется автоматически. Когда выходит новая версия, **Обновить** скачивает её для сохранённых моделей, **Заменить** меняет модель на другую, а **Удалить** освобождает место. Используйте свой файл прошивки.
+
+При сохранении вы выбираете **модель и версию**. Когда выходит новая версия, экран обновления спрашивает, скачать ли её для всех сохранённых моделей, для одной или не сейчас. **Загрузчик вручную** (самодельная плата nRF52 или плата без известной модели) позволяет выбрать модель и версию, скачать один раз или сохранить и установить со своим файлом прошивки. Название модели в этом случае не проверяется: неверный выбор может испортить устройство.
+
+**nRF по кабелю** (Android и компьютер): для устройства nRF52, подключённого или выбранного из списка, экран обновления предлагает **Обновить загрузчик** и **Стереть** (только стереть или стереть и установить прошивку). Приложение само перезапускает устройство в режим обновления (подключённое или выбранное из списка портов); если диск не появился, дважды нажмите RESET. Затем выберите диск. По Bluetooth загрузчик можно установить и на устройство, выбранное без подключения (**Обновить загрузчик**).
+
+**Стирание nRF52 по Bluetooth (все версии).** Кнопка **Стереть** работает и по Bluetooth, в том числе на iPhone/iPad и без интернета: приложение отправляет свою небольшую программу, которая стирает настройки, каналы, ключи, список узлов и пары на nRF52840, затем устанавливает прошивку или оставляет устройство в режиме обновления. Загрузчик не трогается; внешняя память не стирается. Перед любым стиранием (в том числе по кабелю) приложение спрашивает повторно, и нужно отметить галочку. На устройстве не проверялось.
+
+Обновление: перезапуск устройства во время записи на диск больше не считается ошибкой; появляется подсказка отключить USB во время обновления загрузчика. Качество воздуха: индексы VOC и NOx.
+
+До 5 официальных выпусков прошивки можно сохранить для полевых условий под шестерёнкой на экране обновления; по кабелю приложение предлагает установить прошивку после загрузчика.
+
+Файлы стирания сохраняются вместе с загрузчиками под шестерёнкой.
+
+На экране одна кнопка **Обновить загрузчик**; выбор модели и версии вручную открывается из её окна (сразу по Bluetooth). **Стереть** неактивна, когда использовать её нельзя.
+
+По Bluetooth кнопка **Обновить загрузчик** сама перезапускает устройство в режим обновления (все версии).
+
+Сохранённые загрузчики открываются из **шестерёнки** в верхней панели экрана обновления, с любым устройством (в том числе ESP32) или без него.
+
+**Внимание:** неверный, повреждённый или более старый загрузчик может необратимо испортить устройство. Другая версия или свой файл требуют подтверждения «Я понимаю риск». Приложение не может проверить, что ваш файл подходит плате.
+
+Приложение также спрашивает, что установить после загрузчика: **ваш собственный файл OTA .zip** или исходный выпуск. Исходный устанавливается только когда вы его выбираете, после предупреждения, что другая прошивка (например, MT_SW_FIRMWARE) потеряет часть функций. Когда устройство работает на прошивке новее официальных, предлагается только ваш файл.
+
+Перед началом отключите USB-кабель. Если кабель подключён, новый загрузчик появляется как диск обновления, а не по Bluetooth, и приложение не может отправить прошивку.
+
+Приложение отправляет новый загрузчик по Bluetooth, затем устанавливает ваш файл или исходный выпуск, потому что запись загрузчика стирает его. Всё обновление занимает около 10 минут. После этого строка **Загрузчик** показывает последний выпуск.
+
+Перед записью приложение проверяет скачанный файл и читает название платы из загрузчика. Если пакет не проходит проверку, ничего не записывается. По Bluetooth обновление работает только с загрузчиком, который использует Legacy DFU. У любого другого обновление останавливается без записи, и приложение пытается вернуть узел к его прошивке. Если узел остаётся в режиме обновления, см. [Обновление зависло](#update-stuck). Если загрузчик называет другую плату или не называет никакой, ничего не записывается, и узел перезапускается с прошивкой.
+
+Узел, который не возвращается по Bluetooth после записи загрузчика, можно довести до конца двумя способами: установить прошивку с его диска обновления по USB или отключить, перезагрузить и использовать **Продолжить обновление прошивки** на вкладке **Подключение**.
+
+### Что делает загрузчик nRF52
+
+Версия 2.6.0 и новее загрузчика Meshtastic nRF52 делает следующее, пока диск обновления доступен.
+
+- **Резервная копия.** `CURRENT.UF2` на диске — это копия установленной прошивки. Скопируйте его, чтобы сделать резервную копию, или верните на диск, чтобы переустановить.
+- **Экран.** На узле с экраном заголовок читается как BOOTLOADER, ERASE, WRONG FILE или NO FIRMWARE, а индикатор хода показывает копирование.
+- **Отчёт о сбое.** После сбоя загрузчик записывает его один раз, и приложение при первом чтении диска во время обновления по USB показывает **Загрузчик сообщил о сбое:** со значениями `id`, `pc` и `info`.
+- **Неверный файл.** Файл прошивки, который плата не может принять, отклоняется с сообщением WRONG FILE.
+- **Прерванное копирование.** Если кабель вытащили во время копирования, в узле нет прошивки. Подключите его снова и скопируйте прошивку ещё раз.
+- **Простой.** После 6 минут без активности обновления узел с прошивкой загружает её. Узел без прошивки продолжает ждать.
+- **Платы с одной кнопкой.** У T1000-E и MeshTracker X1 нет кнопки сброса. Удерживайте кнопку около 3 секунд, пока узел включается, чтобы войти в режим обновления. Извлеките диск из компьютера, чтобы выйти без копирования файла. Обновление по USB в приложении кнопки не требует.
+
+### Другие варианты прошивки
+
+Для восстановления или когда недоступны ни OTA, ни USB в приложении:
+- Используйте [веб-прошивальщик Meshtastic](https://flasher.meshtastic.org)
 - Или инструмент командной строки [Meshtastic CLI](https://meshtastic.org/docs/getting-started/flashing-firmware) на компьютере
 
 ## Каналы версий
 
-| Канал          | Описание                                                                                                                                                                                          |
-| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Стабильная     | Рекомендуется для большинства пользователей; протестированные релизы                                                                                                                              |
-| Альфа          | Предварительные релизы; могут содержать ошибки                                                                                                                                                    |
-| Локальный файл | Flash a firmware file you select yourself, instead of a downloaded release. The button reads **Select Local File**, and the app asks you to confirm the file name before flashing |
+| Канал | Описание |
+|---------|-------------|
+| Стабильный | Рекомендуется большинству пользователей; проверенные выпуски |
+| Альфа | Предварительные выпуски; могут содержать ошибки |
+| Локальный файл | Прошивка файлом прошивки, который вы выбираете сами, вместо скачанного выпуска. Кнопка называется **Выбрать локальный файл**, а приложение просит подтвердить имя файла перед прошивкой |
 
-## Предполётная проверка
+## Чек-лист перед обновлением
 
 Перед обновлением:
-
-- [ ] Battery above 50%, recommended. The app itself refuses to start an update only when the node reports 10% or less
-- [ ] A stable connection over the method you're updating with: Bluetooth, Wi-Fi, or USB
-- [ ] Запишите свои текущие настройки (они могут сброситься при смене мажорной версии)
-- [ ] Проверьте примечания к релизу на наличие критических изменений
-- [ ] Update the MT_SW app itself, before or alongside firmware updates, to ensure compatibility
+- [ ] Заряд батареи выше 50% — рекомендуется. Приложение само отказывается запускать обновление, только когда узел сообщает 10% или меньше
+- [ ] Стабильное соединение тем способом, которым вы обновляетесь: Bluetooth, Wi-Fi или USB
+- [ ] Запишите текущие настройки (при смене крупных версий они могут сброситься)
+- [ ] Проверьте примечания к выпуску на наличие несовместимых изменений
+- [ ] Обновите само приложение MT_SW до или вместе с обновлением прошивки, чтобы обеспечить совместимость
 
 ## После обновления
 
-После записи прошивки приложение проверяет обновление и ждёт, пока устройство снова станет доступным:
+После записи прошивки приложение проверяет обновление и ждёт, пока устройство снова выйдет в сеть:
 
-![Restarting your radio while the app waits for it to reconnect](../../assets/screenshots/firmware_verifying.png)
+![Перезапуск радиомодуля: приложение ждёт его переподключения](../../assets/screenshots/firmware_verifying.png)
 
-После успешного обновления:
+Когда обновление прошло успешно:
+- Узел перезагружается автоматически
+- Соединение по Bluetooth восстанавливается
+- Проверьте, что настройки на месте
+- Убедитесь в новой версии на карточке радиомодуля вверху экрана обновления прошивки — она также показана на странице сведений об узле и на экране «Подключения»
 
-- The node reboots automatically
-- The Bluetooth connection re-establishes
-- Убедись, что твои настройки сохранились
-- Confirm the new version on the radio card at the top of the Firmware Update screen — it's also shown on the node's detail page and the Connections screen
-
-![Успешное обновление прошивки](../../assets/screenshots/firmware_success.png)
+![Обновление прошивки прошло успешно](../../assets/screenshots/firmware_success.png)
 
 ## Устранение неполадок
 
 ### Обновление зависло
 
-Если обновление кажется зависшим:
+Если обновление кажется замершим:
+- Подождите минуту. После записи образа приложение ждёт до **60 секунд**, пока узел вернётся и сообщит свою новую версию, поэтому пауза на этапе проверки ожидаема.
+- Если и после этого всё ещё зависло, выключите и снова включите узел.
+- Повторите обновление.
 
-- Give it a minute. After writing the image the app waits up to **60 seconds** for the node to come back and report its new version, so a pause at the verify step is expected.
-- If it is still stuck after that, power-cycle the node.
-- Attempt the update again.
+Сообщение **Истекло время проверки. Устройство не переподключилось вовремя.** означает, что образ записан, но узел не вернулся в этот промежуток времени. **Повторить** снова ждёт узел, ничего не записывая, а **Готово** закрывает экран. Если узел всё равно не возвращается, выключите и снова включите его, затем откройте экран обновления прошивки и проверьте версию на карточке радиомодуля, прежде чем запускать обновление заново.
 
-The message **Verification timed out. Device did not reconnect in time.** means the image was written but the node did not come back within that window. **Try again** waits for the node again without writing anything, and **Done** leaves the screen. If the node still doesn't return, power-cycle it, then reopen the Firmware Update screen and check the version on the radio card before re-running the update.
+### Обновление не завершилось
 
-### The update didn't finish
-
-When an update stops, the screen reads **The update didn't finish** with what to do next. Where the only explanation is a technical error, it says the update stopped before it finished, and **Details** shows that error. **Try again** checks the node again; when a Bluetooth update left it waiting in update mode, the screen offers the recovery update instead.
+Когда обновление останавливается, экран показывает **Обновление не завершилось** и что делать дальше. Если единственное объяснение — техническая ошибка, он сообщает, что обновление остановилось до завершения, а **Подробности** показывают эту ошибку. **Повторить** снова проверяет узел; когда обновление по Bluetooth оставило его ждать в режиме обновления, экран предлагает вместо этого восстановительное обновление.
 
 ![Ошибка обновления прошивки](../../assets/screenshots/firmware_error.png)
 
-### Your radio didn't go into update mode
+### Радиомодуль не перешёл в режим обновления
 
-An nRF52 radio on a bootloader older than 2.6.0 often restarts straight back into its firmware when a Bluetooth update asks it to wait in update mode. The screen says so when all of these hold: the radio took the Bluetooth update's restart request, no scan then found it in update mode, its bootloader is older than 2.6.0 or unreported, and the app has a newer bootloader for that board. Update the bootloader over USB, then try the Bluetooth update again: on Android, connect the radio to the app with a cable and tap **Upgrade bootloader** on **Firmware Updates**; from a computer, follow [Update the nRF52 bootloader](https://meshtastic.org/docs/getting-started/flashing-firmware/nrf52/update-nrf52-bootloader/), the guide **Learn more** opens. If the bootloader is already current, forget the radio in the phone's Bluetooth settings, pair it again and retry: a stale pairing can also keep it from going into update mode.
+Радиомодуль nRF52 с загрузчиком старше 2.6.0 часто сразу возвращается к своей прошивке, когда обновление по Bluetooth просит его подождать в режиме обновления. Экран сообщает об этом, когда выполняются все условия: радиомодуль принял запрос перезапуска от обновления по Bluetooth, ни одно сканирование не нашло его в режиме обновления, его загрузчик старше 2.6.0 или не сообщён, а у приложения есть более новый загрузчик для этой платы. Обновите загрузчик по USB, затем попробуйте обновление по Bluetooth снова: на Android подключите радиомодуль к приложению кабелем и нажмите **Обновить загрузчик** на экране **Обновление прошивки**; с компьютера следуйте инструкции [Обновление загрузчика nRF52](https://meshtastic.org/docs/getting-started/flashing-firmware/nrf52/update-nrf52-bootloader/), которую открывает ссылка **Подробнее**. Если загрузчик уже актуален, забудьте радиомодуль в настройках Bluetooth телефона, сопрягите его заново и повторите попытку: устаревшее сопряжение тоже может не дать ему перейти в режим обновления.
 
-### Radio Won't Boot After Update
+### Радиомодуль не загружается после обновления
 
-A Bluetooth update that stops partway can leave the node waiting in bootloader mode. While the app is disconnected, the **Connect** tab then shows a **Finish updating** card naming the node. Tap **Resume firmware update** and keep the node nearby so the app can re-flash it, or dismiss the card if the update can't be finished from the phone.
+Обновление по Bluetooth, которое остановилось на полпути, может оставить узел в ожидании в режиме загрузчика. Пока приложение отключено, вкладка **Подключение** показывает карточку **Завершите обновление** с названием узла. Нажмите **Продолжить обновление прошивки** и держите узел рядом, чтобы приложение могло прошить его заново, либо закройте карточку, если обновление нельзя завершить с телефона.
 
-If the app told you the Bluetooth update could not be finished, follow the instruction it gave: connect the node over USB and save the firmware onto its update drive. A serial DFU tool such as `adafruit-nrfutil` also works from a computer. A stock nRF bootloader cannot reliably complete an interrupted over-the-air update.
+Если приложение сообщило, что обновление по Bluetooth не удалось завершить, выполните указанную инструкцию: подключите узел по USB и сохраните прошивку на его диск обновления. Инструмент последовательного DFU, например `adafruit-nrfutil`, тоже работает с компьютера. Стандартный загрузчик nRF не может надёжно завершить прерванное обновление по воздуху.
 
-On the MT_SW nRF52 Bootloader 2.6.0 and later, a dropped Bluetooth update can start over, and where the node waits depends on its power:
+На загрузчике Meshtastic nRF52 2.6.0 и новее прерванное обновление по Bluetooth может начаться заново, и то, где будет ждать узел, зависит от его питания:
 
-- On battery, it waits for the Bluetooth update, so **Resume firmware update** can reach it.
-- Plugged into a computer, it shows NO FIRMWARE and comes up as its update drive, not over Bluetooth. Copy your board's firmware `.uf2` onto the drive, or use the [Web Flasher](https://flasher.meshtastic.org). Unplug it to resume over Bluetooth. The app's USB update cannot start here.
+- От батареи он ждёт обновления по Bluetooth, поэтому **Продолжить обновление прошивки** до него дотянется.
+- Подключённый к компьютеру, он показывает NO FIRMWARE и появляется как свой диск обновления, а не по Bluetooth. Скопируйте файл `.uf2` прошивки вашей платы на диск или используйте [веб-прошивальщик](https://flasher.meshtastic.org). Отключите его, чтобы продолжить по Bluetooth. Обновление по USB в приложении здесь запустить нельзя.
 
-Otherwise, if your node fails to boot:
-
+В остальных случаях, если узел не загружается:
 1. Попробуйте подключиться по USB к компьютеру
-2. Используйте Web Flasher в режиме восстановления/DFU
-3. Прошивайте заведомо рабочую версию прошивки
-4. Обратитесь к Discord-серверу MT_SW для получения инструкций по восстановлению, специфичных для твоего устройства
+2. Используйте веб-прошивальщик в режиме восстановления/DFU
+3. Прошейте заведомо рабочую версию прошивки
+4. Проверьте Discord исходного проекта на предмет инструкций по восстановлению для конкретного устройства
 
 ### Предупреждения о совместимости
 
-On connecting, the app compares the node's firmware against two thresholds and reacts differently to each:
+При подключении приложение сравнивает прошивку узла с двумя порогами и по-разному реагирует на каждый из них:
 
-| Версия прошивки                                                                                                 | What you see                                  | What happens                                                                                                                                                                                                                                                                                         |
-| --------------------------------------------------------------------------------------------------------------- | --------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Below **2.3.15**                                                                | **Firmware update required.** | The app disconnects from the node. It does not operate against firmware this old.                                                                                                                                                                                    |
-| **2.3.15** up to, but not including, **2.5.14** | **Firmware update required**                  | The node stays connected, but the dialog blocks the rest of the app until the firmware is updated. It names the installed, minimum, and latest stable versions. **Update firmware** opens the Firmware Update screen; **Disconnect** drops the node. |
-| **2.5.14** or newer                                                             | Nothing                                       | —                                                                                                                                                                                                                                                                                                    |
+| Версия прошивки | Что вы видите | Что происходит |
+|---|---|---|
+| Ниже **2.3.15** | **Требуется обновление прошивки.** | Приложение отключается от узла. Оно не работает с такой старой прошивкой. |
+| От **2.3.15** до **2.5.14** (не включая) | **Требуется обновление прошивки** | Узел остаётся подключённым, но окно блокирует остальную часть приложения, пока прошивка не обновлена. Оно называет установленную, минимальную и последнюю стабильную версии. **Обновить прошивку** открывает экран обновления прошивки; **Отключить** отсоединяет узел. |
+| **2.5.14** или новее | Ничего | — |
 
-A version string the app cannot parse is ignored rather than treated as too old, so a transient read never disconnects a working node.
+Строка версии, которую приложение не может разобрать, игнорируется, а не считается слишком старой, поэтому временное чтение никогда не отключает работающий узел.
 
 ## Связанные темы
 
-- [Подключения](connections) — восстановление соединения после обновления прошивки
-- [Руководство по прошивке](https://meshtastic.org/docs/getting-started/flashing-firmware)— полное пошаговое руководство по полной прошивке на meshtastic.org
-- [Поддерживаемые устройства](https://meshtastic.org/docs/hardware/devices) — проверьте совместимость прошивки с устройством
-- [FAQ](https://meshtastic.org/docs/faq/) — общие вопросы на meshtastic.org
+- [Подключения](connections) — переподключение после обновления прошивки
+- [Руководство по прошивке](https://meshtastic.org/docs/getting-started/flashing-firmware) — полное пошаговое руководство по прошивке на meshtastic.org
+- [Поддерживаемые устройства](https://meshtastic.org/docs/hardware/devices) — проверка совместимости прошивки по устройству
+- [FAQ](https://meshtastic.org/docs/faq/) — частые вопросы на meshtastic.org

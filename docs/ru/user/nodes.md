@@ -3,7 +3,7 @@ title: Ноды
 parent: Руководство пользователя
 nav_order: 4
 last_updated: 2026-12-22
-description: Просматривайте, фильтруйте и сортируйте ноды сети — просматривайте подробности, качество сигнала, роли и быстрые действия.
+description: Просмотр, фильтрация и сортировка нод mesh-сети — подробности, качество сигнала, роли и быстрые действия.
 aliases:
   - node-list
   - mesh-nodes
@@ -15,279 +15,322 @@ aliases:
 
 # Ноды
 
-На экране "Ноды" отображаются все ноды, видимые в сети.
+Экран «Ноды» показывает все ноды, которые видны в вашей mesh-сети.
 
 ## Список нод
 
-The node list shows every node your node has heard, including:
-
-- **Node name** — the node's long name, or the display name you gave it (see [Display names](#display-names))
+Список нод показывает все ноды, которые услышала ваша нода, в том числе:
+- **Название ноды** — полное имя ноды или отображаемое имя, которое вы ей дали (см. [Отображаемые имена](#display-names))
 - **Короткое имя** — 4-символьный идентификатор
-- **Signal quality** — SNR, RSSI, and a quality word, shown only for nodes your node heard directly. In the Complete layout a node reached through a relay shows its hop count here instead; a node heard only over MQTT shows neither
-- **Последнее услышанное** — время с последнего общения
-- **Расстояние** — предполагаемое расстояние (если позиции общие)
-- **Elevation** — altitude from the node's last position, shown only when that position carries one
-- **Батарея** — уровень заряда батареи удалённой ноды (если включена телеметрия)
+- **Качество сигнала** — SNR, RSSI и слово-оценка качества, показываются только для нод, которые ваша нода слышала напрямую. В полном макете нода, до которой сигнал дошёл через ретранслятор, вместо этого показывает здесь число переходов; нода, которую слышно только через MQTT, не показывает ни того, ни другого
+- **Последняя связь** — время с последнего обмена данными
+- **Расстояние** — примерное расстояние (если передаются координаты)
+- **Высота** — высота по последней позиции ноды, показывается только когда эта позиция её содержит
+- **Заряд** — уровень заряда удалённой ноды (если включена телеметрия)
 
-### Выбери, что покажет список
+### Что показывает список
 
-The list has two densities, set at **Settings → Node Layout**. **Complete** shows every field a node has reported and hides the ones it hasn't. **Compact** fits more nodes on screen and lets you pick the fields yourself — **Power**, **Last Heard Time**, **Relative Last Heard Time**, **Distance and Bearing**, **Hops Away**, **Signal (Direct Only)**, **Channel**, and **Device & Role**. The **Environment Metrics** toggle applies to both densities. A preview above the toggles shows the effect before you leave the screen.
+Список имеет два режима плотности, которые задаются в **Настройки → Вид списка нод**. **Полный** показывает все поля, которые сообщила нода, и скрывает те, которых она не передаёт. **Компактный** помещает на экран больше нод и позволяет выбрать поля самостоятельно — **Питание**, **Время последней связи**, **Относительное время последней связи**, **Расстояние и направление**, **Переходов до ноды**, **Сигнал (только прямой)**, **Канал** и **Устройство и роль**. Переключатель **Метрики окружения** действует в обоих режимах. Предварительный просмотр над переключателями показывает результат до выхода с экрана.
 
-### Node Status indicators
+### Дополнительные данные под нодой
 
-| Индикатор                                             | Значение                                                                            |
-| ----------------------------------------------------- | ----------------------------------------------------------------------------------- |
-| Green last-heard time                                 | Нода слышна за последние 2 часа                                                     |
-| Plain last-heard time                                 | Нода не отвечала больше 2 часов                                                     |
-| Orange last-heard time with a crossed-out signal icon | Not heard since your node's LoRa settings changed, so it can't be reached from here |
-| Struck-through name                                   | Node you have ignored                                                               |
-| ⭐ Избранный                                           | Node you marked as a favorite.                                      |
+Дополнительная строка под каждой нодой состоит из трёх частей, которые включаются в **Настройки → Вид списка нод**:
 
-There is no separate "away" tier, but the orange unreachable state takes precedence over the
-green one: a node can be online and still be unreachable on your current settings. Nodes known
-only over MQTT are never shown as unreachable. The orange state needs your node on firmware 2.8.1
-or newer, the first release that reports which nodes it has heard on its current LoRa settings.
+- **Метрики окружения** — напряжение и ток с датчика (из пакета телеметрии окружения или питания; напряжение рядом с процентом заряда не повторяется) сверху, а под ними все метеодатчики (температура, влажность, давление, ветер, осадки, освещённость, UV и другие). Строк столько, сколько нужно.
+- **Доп. статистика → Эфир** — с короткими подписями (без них, если включено «Только значки»). Ноде с числом переходов они показываются только значками, справа от строки «Переходы», без отдельной строки: загрузка канала и время в эфире (для нод, кроме вашей, так как ваша уже показана выше) и уровень шума (с поправкой LNA, если она задана).
+- **Доп. статистика → Пакеты** — отдельная строка у правого края: TX, RX, B (плохие), D (дубликаты) и Ретр. (ретранслированные).
+- **Доп. статистика → Железо** — отдельная строка у правого края: CPU, занятая память (RAM), flash и PSRAM, а также уровень сигнала Wi-Fi ноды.
 
-### Роли ноды
+Все три варианта статистики включены по умолчанию. Показываются только самые свежие данные из пакетов ноды, без истории и без измерений в реальном времени; если в последнем пакете значения не было, оно берётся из более раннего. Поля, которые нода не передаёт, скрываются.
 
-У нод можно настраивать разные роли, которые влияют на их поведение в сети:
+Отображение: **Страницы** (по одной странице за раз; страницы меняются сами, а свайп влево или вправо переключает их вручную и на время останавливает автоматическую смену) или **Все сразу**. Переключатель **Только значки (без подписей)** работает независимо от вида списка; кнопка (i) рядом с ним объясняет значки. Предварительный просмотр в настройках сразу отражает все переключатели.
 
-| Роль              | Описание                                                                                                                                                        |
-| ----------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Client            | Standard end-user node                                                                                                                                          |
-| Client Base       | Обрабатывает трафик избранных нод как приоритет Router Late; весь остальной трафик как Client                                                                   |
-| Client Mute       | Принимает, но не ретранслирует                                                                                                                                  |
-| Client Hidden     | Как Client Mute, плюс скрыт из списка нод                                                                                                                       |
-| Router            | Ставит в приоритет пересылку сообщений; не засыпает чтобы передавать их                                                                                         |
-| Router Late       | Инфраструктурная нода, которая ретранслирует один раз, но только после всех остальных режимов (обеспечивает дополнительное покрытие)         |
-| ~~Router Client~~ | ⚠️ **Устарело** (удалено в прошивке 2.3.15) — больше не выбирается; используй вместо этого Router или Client |
-| ~~Repeater~~      | ⚠️ **Устарело** (удалено в прошивке 2.7.11) — больше не выбирается; используй вместо этого Router            |
-| Tracker           | Оптимизировано для передачи данных о местоположении через регулярные промежутки времени                                                                         |
-| Sensor            | Оптимизировано для данных телеметрии                                                                                                                            |
-| Тактический       | Взаимодействует с системами TAK (отправляет/принимает CoT)                                                                                   |
-| TAK Tracker       | Только отчет о позиции TAK                                                                                                                                      |
-| Lost and Found    | Sends its position to the default channel as a text message at regular intervals, to help recover a lost node                                                   |
+### Индикаторы статуса нод
 
-### Choosing a role
+| Индикатор | Значение |
+|-------|---------|
+| Зелёное время последней связи | Нода услышана за последние 2 часа |
+| Обычное время последней связи | Нода не слышна больше 2 часов |
+| Оранжевое время последней связи с перечёркнутым значком сигнала | Нода не слышна с момента изменения LoRa-настроек вашей ноды, поэтому до неё нельзя дотянуться с этого устройства |
+| Зачёркнутое название | Нода, которую вы игнорируете |
+| ⭐ Избранное | Нода, которую вы отметили как избранную. |
 
-Большинству пользователей стоит оставить роль **Client** по умолчанию. Рассмотри другую роль, когда:
+Отдельного уровня «отошла» нет, но оранжевое состояние «недоступна» важнее зелёного: нода может быть в сети и при этом
+недоступна на ваших текущих настройках. Ноды, известные только через MQTT, никогда не показываются как недоступные. Оранжевое
+состояние требует, чтобы ваша нода работала на прошивке 2.8.1 или новее — первой версии, которая сообщает, какие ноды она
+слышала на своих текущих LoRa-настройках.
 
-- **Router** — У тебя есть узел в фиксированном, высоком месте с надежным источником питания (крыша, вершина холма). Router постоянно бодрствуют, чтобы пересылать сообщения для других, и они необходимы для расширения покрытия сети. Don't use Router on battery-powered handheld nodes.
-- **Router Late** — инфраструктурная нода, которая всегда пересылает пакеты только один раз, но только после того, как все другие режимы маршрутизации выполнили свои ходы. Обеспечивает дополнительное покрытие для локальных кластеров, не конкурируя с основными роутерами.
-- **Client Base** — обрабатывает трафик от/к вашим избранным нодам с приоритетом Router Late (обеспечивая этим сообщениям дополнительное ретранслирование), а всё остальное обрабатывает как обычный Client.
-- **Client Mute** — хочешь принимать трафик сети, но не участвовать в его ретрансляции. Useful for monitoring-only nodes or to reduce congestion in dense areas.
-- **Tracker** — An unattended node whose sole purpose is broadcasting its GPS position (e.g., a vehicle, pet, or asset). Спит между передачами для экономии батареи.
-- **Sensor** — An unattended node reporting environmental telemetry (temperature, humidity, air quality). Похожий профиль мощности на Tracker.
-- **TAK / TAK Tracker** — нужно только если работать с системами ATAK/WinTAK. Смотри [Интеграция TAK](tak) для подробностей.
+### Цвета заряда в списке
 
-> 💡 **Совет:** Сеть работает лучше, когда большинство нод **Client** или **Router**. Too many Client Mute nodes reduce mesh resilience; too many Routers in a dense area can cause congestion. Хорошее практическое правило: один роутер на 5–10 клиентов в вашей зоне.
+Уровень заряда в списке нод окрашен, чтобы состояние питания было видно сразу. Цвета такие же, как в остальном приложении:
 
-### Security indicators
+| Цвет | Уровень заряда | Значение |
+|-------|---------------|---------|
+| Золотой | 50% и выше (и внешнее питание) | Хорошо |
+| Красный | от 20% до 49% | Удовлетворительно: пора подумать о зарядке |
+| Фиолетовый | ниже 20% | Низкий: нода может скоро выпасть из сети |
 
-Each node carries one security icon beside its name in the node list. Tap it to read what it means, and choose **Show All Meanings** in that dialog for the full legend. The detail screen shows the same state in words, as a **Security** row that opens the same dialog.
+Нода на внешнем питании (адаптер, солнечная панель) показывается как полностью заряженная.
 
-| Значок                                                    | Значение                                                                                                                                                                                                                                                                                    | Shown for                                                                                         |
-| --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
-| Person with a shield check (green)     | **Verified contact** — you verified this node's key in person by exchanging contact QR codes, so its identity is confirmed. The strongest trust the list shows. Your own connected node carries it too                                                      | Any firmware version                                                                              |
-| Nodes icon with a shield check (green) | **Signed node** — this node signs its broadcasts with its identity key, so its identity is consistent over time, but you haven't verified it in person. On firmware 2.8 the icon appears from the version alone, before any signed broadcast has been heard | Firmware 2.8 or newer, and any node whose signed broadcast your node has verified |
-| 🔒 Closed lock (green)                 | **Public Key Encryption**: a public key is on file and matches, so direct messages to this node are encrypted, unless your own node is licensed                                                                                                                             | Firmware before 2.8, or no reported version                                       |
-| 🔓 Open lock (yellow)                  | **No public key**: no public key has been received for this node, so it can't be direct messaged unless your own node is licensed. Use **Request User Info** on the node detail page to ask for one                                                         | Firmware before 2.8, or no reported version                                       |
-| Crossed-out key (red)                  | **Public key mismatch** — a different key arrived for this node after one was stored. Investigate before trusting                                                                                                                                                           | Any firmware version                                                                              |
+### Здоровье сети и цвета
 
-Every node on firmware 2.8 or newer signs its broadcasts, so on that firmware the signed state is the baseline and the locks aren't shown.
+Экран **Здоровье сети** показывает, как дела у всех нод сразу. Вверху — кольцо с долей нод в хорошем состоянии, количество нод в каждом состоянии и сколько из них онлайн. У каждой вкладки (Питание, Сигнал, Эфир, Окружение, Ресурсы, Трафик, Соседи) есть значок в цвете худшей ноды на этой вкладке.
 
-Direct messages use public-key encryption, so your node needs the other node's public key before it can send one. It refuses the send rather than falling back to channel encryption. A licensed (Ham) node needs no key: it never encrypts, so its direct messages go out unencrypted, and only a licensed node accepts them. Keys arrive inside node info, which is why an open lock usually clears itself once that node is heard from properly.
+| Цвет | Значение |
+|-------|---------|
+| Золотой | Хорошо |
+| Красный | Удовлетворительно |
+| Фиолетовый | Плохо |
+| Белый (чёрный на светлой теме) | Очень плохо |
+| Серый | Нет данных для оценки |
 
-A mismatch never replaces the key you already hold. The app keeps the first key it recorded and refuses the new one, as the firmware does, so a stray or hostile node info can't silently break encrypted messaging to a contact. The node's detail page shows both keys, **Public Key on File** and **New Public Key**; touch & hold either one to copy it.
+Пределы на каждой вкладке:
 
-On firmware 2.8 the node number is derived from the public key, but a key that produces a chosen number is easy to generate, so a matching number proves nothing. When both keys produce the node number, the warning says so.
+- **Питание**: хорошо: 50% и выше или внешнее питание; удовлетворительно: 20–49%; плохо: 5–19%; очень плохо: ниже 5%.
+- **Сигнал**: цвет определяется SNR последнего прямого приёма: хорошо — от 0 дБ; удовлетворительно — от −7,5 до 0 дБ; плохо — от −15 до −7,5 дБ; очень плохо — ниже −15 дБ. Нода без SNR вообще (например, ваша собственная) оценивается по уровню шума: до −110 дБм хорошо, до −100 удовлетворительно, до −90 плохо, выше — очень плохо. Крупное число в списке — уровень шума, с поправкой LNA, если она задана.
+- **Эфир** (загрузка канала): хорошо: ниже 15%; удовлетворительно: 15–25%; плохо: 25–40%; очень плохо: 40% и больше.
+- **Соседи**: хорошо: 3 и больше; удовлетворительно: 2; плохо: 1; очень плохо: 0.
+- **Окружение, Ресурсы, Трафик**: цветовой оценки нет; карточка показывает, сколько нод передают данные.
 
-Compare both keys with the owner before trusting either. Only once the owner confirms the new key, for example after resetting a node on firmware older than 2.8, touch & hold the node while connected to your radio, choose **Remove**, and let the two nodes exchange keys again. Removing it any sooner means your node trusts whichever key it hears first, which may not be the owner's key.
+Кнопка **Только проблемные** оставляет только ноды с оценкой «плохо» или «очень плохо». Кнопка (i) в верхней панели напоминает об этих цветах и пределах для выбранной вкладки.
+
+Нажатие на ноду открывает её подробности. Там те же данные можно смотреть четырьмя способами: **Линия** (с цветными зонами), **Шкала**, **Столбцы** и **Тепловая карта**, а для заряда, SNR и загрузки канала ещё полоса **Время в каждом состоянии**. Значок **Сводка** в верхней панели открывает общую сводку по сети с графиками; её можно поделиться или сохранить как PDF, HTML-страницу, Markdown, текст или CSV.
+
+### Роли нод
+
+Ноды можно настроить с разными ролями, которые меняют их поведение в mesh-сети:
+
+| Роль | Описание |
+|------|-------------|
+| Client | Обычная конечная нода |
+| Client Base | Трафик избранных нод обрабатывает с приоритетом Router Late; весь остальной трафик — как у Client |
+| Client Mute | Принимает, но не ретранслирует |
+| Client Hidden | Как Client Mute, плюс скрывается из списка нод |
+| Router | Приоритет пересылки сообщений; не засыпает, чтобы ретранслировать |
+| Router Late | Инфраструктурная нода, которая ретранслирует один раз, но только после всех остальных режимов (дополнительное покрытие) |
+| ~~Router Client~~ | ⚠️ **Устарела** (удалена в прошивке 2.3.15) — больше не выбирается; используйте Router или Client |
+| ~~Repeater~~ | ⚠️ **Устарела** (удалена в прошивке 2.7.11) — больше не выбирается; используйте Router |
+| Tracker | Оптимизирована для передачи позиции через регулярные интервалы |
+| Sensor | Оптимизирована для передачи телеметрии |
+| TAK | Работает с системами TAK (отправляет и принимает CoT) |
+| TAK Tracker | Только передача позиции в TAK |
+| Lost and Found | Отправляет свою позицию в канал по умолчанию текстовым сообщением через регулярные интервалы, чтобы помочь найти потерянную ноду |
+
+### Выбор роли
+
+Большинству пользователей стоит оставить роль по умолчанию **Client**. Подумайте о другой роли, когда:
+
+- **Router** — у вас нода на постоянном месте на возвышении с надёжным питанием (крыша, холм). Router постоянно не спит, чтобы ретранслировать сообщения для других, и это важно для расширения покрытия mesh-сети. Не используйте Router на портативных нодах с батареей.
+- **Router Late** — инфраструктурная нода, которая всегда ретранслирует пакеты один раз, но только после того, как у всех остальных режимов маршрутизации была своя очередь. Даёт дополнительное покрытие для локальных групп, не конкурируя с основными роутерами.
+- **Client Base** — трафик от избранных нод и к ним обрабатывается с приоритетом Router Late (чтобы эти сообщения получали дополнительную ретрансляцию), а всё остальное работает как обычный Client.
+- **Client Mute** — вы хотите получать трафик mesh-сети, но не участвовать в ретрансляции. Полезно для нод только для наблюдения или чтобы снизить перегрузку в плотных местах.
+- **Tracker** — нода без присмотра, единственная задача которой — передавать GPS-позицию (например, машины, питомца или имущества). Спит между передачами, чтобы беречь батарею.
+- **Sensor** — нода без присмотра, которая передаёт данные окружения (температура, влажность, качество воздуха). Энергопрофиль похож на Tracker.
+- **TAK / TAK Tracker** — нужны только для работы с системами ATAK/WinTAK. См. [Интеграция с TAK](tak) для подробностей.
+
+> 💡 **Совет:** mesh-сеть работает лучше всего, когда большинство нод — **Client** или **Router**. Слишком много нод Client Mute снижает устойчивость сети; слишком много Router в плотном месте может вызвать перегрузку. Ориентир: один Router на 5–10 Client в вашем районе.
+
+### Индикаторы безопасности
+
+У каждой ноды в списке рядом с названием стоит один значок безопасности. Нажмите на него, чтобы прочитать, что он значит, а в этом окне выберите **Показать все значения** для полной расшифровки. На экране подробностей то же состояние описано словами, в строке **Безопасность**, которая открывает то же окно.
+
+| Значок | Значение | Показывается для |
+|------|-----------|-----------|
+| Человек со щитом с галочкой (зелёный) | **Проверенный контакт** — вы подтвердили ключ этой ноды лично, обменявшись QR-кодами контактов, поэтому её личность подтверждена. Самое высокое доверие в списке. Ваша подключённая нода тоже его имеет | Любая версия прошивки |
+| Значок нод со щитом с галочкой (зелёный) | **Подписанная нода** — нода подписывает свои передачи ключом личности, поэтому её личность стабильна во времени, но вы не проверяли её лично. На прошивке 2.8 значок появляется уже по версии, до того как услышана хоть одна подписанная передача | Прошивка 2.8 или новее, и любая нода, чью подписанную передачу ваша нода проверила |
+| 🔒 Закрытый замок (зелёный) | **Шифрование открытым ключом**: открытый ключ есть и совпадает, поэтому личные сообщения этой ноде шифруются, если только ваша нода не имеет лицензии | Прошивка до 2.8 или версия не указана |
+| 🔓 Открытый замок (жёлтый) | **Нет открытого ключа**: для этой ноды не получен открытый ключ, поэтому личное сообщение ей не отправить, если только ваша нода не имеет лицензии. Чтобы запросить ключ, нажмите **Запросить данные пользователя** на странице подробностей ноды | Прошивка до 2.8 или версия не указана |
+| Перечёркнутый ключ (красный) | **Несовпадение открытого ключа** — после сохранённого ключа для этой ноды пришёл другой. Разберитесь, прежде чем доверять | Любая версия прошивки |
+
+Каждая нода на прошивке 2.8 или новее подписывает свои передачи, поэтому на этой прошивке базовым состоянием считается подписанное, а замки не показываются.
+
+Личные сообщения используют шифрование открытым ключом, поэтому вашей ноде нужен открытый ключ другой ноды, прежде чем она сможет такое сообщение отправить. Она отказывает в отправке, а не переходит на шифрование канала. Лицензированная (Ham) нода не нуждается в ключе: она никогда не шифрует, поэтому её личные сообщения уходят без шифрования, и принимает их только лицензированная нода. Ключи приходят внутри информации о ноде, поэтому замок обычно исчезает сам, как только от этой ноды правильно получено сообщение.
+
+Несовпадение никогда не заменяет ключ, который у вас уже есть. Приложение сохраняет первый записанный ключ и отклоняет новый, как это делает прошивка, поэтому случайная или враждебная информация о ноде не сможет незаметно сломать шифрованную переписку с контактом. На странице подробностей ноды показаны оба ключа — **Сохранённый открытый ключ** и **Новый открытый ключ**; нажмите и удерживайте любой из них, чтобы скопировать.
+
+На прошивке 2.8 номер ноды выводится из открытого ключа, но ключ, который даёт выбранный номер, создать легко, поэтому совпадение номера ничего не доказывает. Когда оба ключа дают номер ноды, предупреждение об этом сообщает.
+
+Сверьте оба ключа с владельцем, прежде чем доверять любому из них. Только когда владелец подтвердит новый ключ, например после сброса ноды на прошивке старше 2.8, нажмите и удерживайте ноду при подключении к радио, выберите **Удалить** и дайте двум нодам снова обменяться ключами. Если удалить раньше, ваша нода будет доверять тому ключу, который услышала первым, а он может не быть ключом владельца.
 
 ## Быстрые действия
 
-Из списка нод ты можешь:
+Из списка нод можно:
+- **Нажать** на ноду, чтобы открыть её страницу подробностей
+- **Нажать и удерживать** для быстрых действий:
+  - **Сообщение**, чтобы открыть личное сообщение
+  - **Задать отображаемое имя**, чтобы дать ноде [локальное имя](#display-names)
+  - **Добавить в избранное** или **Убрать из избранного**
+  - **Выключить уведомления** или **Включить уведомления**, показывается только когда ваша нода сообщила прошивку 2.7.18 или новее
+  - **Трассировка маршрута**, которая показывает **Трассировка через** *N* **с** и остаётся недоступной 10 секунд после любого запроса трассировки
+  - **Открыть компас** — для ноды с позицией
+  - **Открыть вид mesh** — для ноды с позицией на телефоне, который поддерживает [AR-вид mesh](map-and-waypoints#ar-mesh-view)
+  - **Игнорировать** или **Убрать из игнорируемых**
+  - **Удалить**
 
-- **Нажмите** на ноду, чтобы увидеть её страницу с деталями
-- **Touch & hold** for quick actions:
-  - **Message**, to open a direct message
-  - **Set display name**, to give the node a [local name](#display-names)
-  - **Add to favorites** or **Remove from favorites**
-  - **Mute notifications** or **Unmute**, shown only once your own node has reported firmware 2.7.18 or newer
-  - **Trace Route**, which reads **Trace Route in** _N_ **s** and stays disabled for 30 seconds after any traceroute request
-  - **Open Compass**, for a node with a position
-  - **Open mesh view**, for a node with a position on a phone that supports the [AR mesh view](map-and-waypoints#ar-mesh-view)
-  - **Ignore** or **Remove from ignored**
-  - **Remove**
+Пока нода игнорируется, её действия «избранное», «сообщение», «трассировка маршрута» и «удалить» недоступны.
 
-While a node is ignored, its favorite, message, trace route, and remove actions are disabled.
+Нажмите и удерживайте **свою ноду** — откроется собственное меню только с этими действиями, каждое из которых показывается, только пока нода подключена:
 
-Touch & hold **your own node** instead and you get a menu of its own, with only these actions, each shown only while the node is connected:
+- **Обновить статус** открывает экран настроек пользователя с курсором в поле «Статус». Нужна прошивка 2.7.20 или новее с модулем статуса. Само поле описано в [Настройки — Радио и пользователь](settings-radio-user).
+- **Изменить имя** открывает [Настройки — Радио и пользователь](settings-radio-user), где меняется имя, которое нода передаёт всем.
+- **Поделиться контактом** открывает [окно контакта](#sharing-a-contact), на прошивке 2.6.8 или новее.
 
-- **Update status** opens the User settings screen with the cursor already in the Status Message field. It needs firmware 2.7.20 or newer with the Status Message module included. See [Settings — Radio & User](settings-radio-user) for the field itself.
-- **Edit name** opens [Settings - Radio & User](settings-radio-user), where you change the name your node broadcasts to everyone.
-- **Share Contact** opens the [contact dialog](#sharing-a-contact), on firmware 2.6.8 or newer.
+## Передача контакта
 
-## Sharing a contact
+На экране подробностей ноды нажмите **Поделиться контактом**, чтобы получить ссылку и QR-код этой ноды. В том же окне **Поделиться ссылкой** открывает системное меню «Поделиться» с QR-кодом в виде картинки, чтобы получатель мог отсканировать его с другого экрана (на компьютере **Сохранить QR-код** сохраняет код как PNG), **Записать на NFC-метку** сохраняет его на перезаписываемую NFC-метку, а **Копировать** помещает его в буфер обмена. Пока это окно открыто и перед вами, телефон также предлагает ту же ссылку любому NFC-считывателю, так что кто-то может получить контакт, приложив свой телефон к вашему, без всякой метки.
 
-On a node's detail screen, tap **Share Contact** to produce a link and a QR code for that node. From the same dialog, **Share link** opens the Android share sheet with the QR code attached as an image, so the person you send it to can scan it from another screen (on desktop, **Save QR code** saves the code as a PNG instead), **Write to NFC tag** saves it to a writable NFC tag, and **Copy** puts it on the clipboard. While that dialog is open and in front of you, the phone also offers the same link to any NFC reader, so someone can take the contact by tapping their phone against yours with no tag involved.
+Передача своего контакта таким способом отмечает его как проверенный лично, поэтому тот, кто его импортирует, увидит значок **Проверенный контакт**, а не значок подписи. Передача чужого контакта передаёт только то, что ваше приложение уже знает о нём.
 
-Sharing your own contact this way marks it as verified in person, so whoever imports it sees the **Verified contact** icon rather than the signed one. Relaying someone else's contact passes on only what your app had already recorded about them.
+### Печать именной таблички
 
-### Printing a name tag
+На Android-телефоне с Bluetooth кнопка **Печать этикетки** в том же окне печатает контакт как именную табличку на принтере этикеток Niimbot D110 с 12-мм вырубными этикетками или на Niimbot B1 с 50-мм вырубными этикетками. На табличке — QR-код контакта, короткое и полное имя и ID ноды. На D110 короткое имя, состоящее из одного эмодзи, стоит справа, как булавка, а полное имя становится крупной строкой.
 
-On an Android phone with Bluetooth, **Print label** in the same dialog prints the contact as a name tag on a Niimbot D110 label printer loaded with 12 mm die-cut labels, or on a Niimbot B1 loaded with 50 mm wide die-cut labels. The tag carries the contact's QR code, its short and long name, and its node ID. On a D110, a short name that is a single emoji sits on the right like a pin, and the long name becomes the big line.
+На листе печати показано, как будет выглядеть этикетка. Выберите **Длина этикетки**, чтобы подобрать её к рулону: 30 мм или 40 мм на D110, где 40-мм этикетка добавляет полосу заголовка, а 30 мм, 50 мм круглая или 80 мм — на B1. B1 печатает карточку с полосой заголовка сверху, имена и ID ноды слева, QR-код справа; 80-мм карточка такая же, но больше. Круглая этикетка имеет полосу сверху, короткое имя над QR-кодом, а полное имя и ID ноды под ним. Лист раскладывает этикетку под D110, пока не подключён B1, а дальше — под принтер, которым пользовались последним. Включите принтер, закройте приложение Niimbot, если оно открыто, и нажмите на принтер, когда он появится в **Принтер**, затем нажмите **Печать**. Приложение запоминает длину и принтер и снова подключается к этому принтеру, когда он включён и лист открыт. У принтера своё Bluetooth-соединение, поэтому ваша нода остаётся подключённой.
 
-The print sheet shows the label as it will print. Pick **Label length** to match the roll: 30 mm or 40 mm on a D110, where a 40 mm label adds a header band, and 30 mm, 50 mm round or 80 mm on a B1. A B1 prints a card with a header band across the top, the names and node ID on the left and the QR code on the right; the 80 mm card is the same one, larger. A round label has the band across its top, the short name over the QR code, and the long name and node ID under it. The sheet lays the label out for the D110 until a B1 has been connected, and from then on for the printer used last. Turn the printer on, close the Niimbot app if it is open, and tap the printer when it appears under **Printer**, then tap **Print**. The app remembers the length and the printer, and connects to that printer again the next time it is on and the sheet is open. The printer has its own Bluetooth connection, so your node stays connected.
+Слишком длинное полное имя, из-за которого QR-код станет слишком плотным для сканирования, сокращается только внутри кода, а не на этикетке. Имя, которое не помещается на этикетке, обрезается с многоточием (…). Когда принтер останавливается, лист сообщает причину, например открытую крышку или отсутствие этикеток.
 
-A long name that would make the QR code too dense to scan is shortened inside the code only, not on the label. A name too long to fit the label is cut with an ellipsis (…). When the printer stops, the sheet says why, such as an open cover or no labels.
+Чтобы добавить чужой контакт, используйте кнопку импорта в списке нод и выберите **Сканировать QR-код контакта**, **Сканировать контакт по NFC** или **Ввести ссылку на контакт**. Приложение попросит подтвердить **Импортировать контакт?** и предупредит, если такой контакт у вас уже есть.
 
-To add someone else's contact, use the import button on the node list and choose **Scan Shared Contact QR Code**, **Scan Shared Contact NFC**, or **Input Shared Contact URL**. The app asks you to confirm with **Import Shared Contact?**, and warns you when the contact is one you already have.
+## Отображаемые имена
 
-## Display names
+Любой ноде можно дать локальное отображаемое имя, которое заменяет её полное имя в списке нод, подробностях ноды, сообщениях, уведомлениях, на картах и в виджете трекера нод. Задайте его в меню по долгому нажатию на ноду (**Задать отображаемое имя**) или в карточке **Отображаемое имя** на подробностях ноды. Сохранение пустого имени его удаляет. Имена ограничены 36 байтами UTF-8, как и в приложении для Apple.
 
-You can give any node a local display name that replaces its long name in the node list, node details, messages, notifications, maps and the node tracker widget. Set it from the node's long-press menu (**Set display name**) or from the **Display name** card in node details. Saving an empty name clears it. Names are limited to 36 bytes of UTF-8, the same limit as the Apple app.
+Аватар всегда показывает переданное нодой короткое имя. Пока задано отображаемое имя, на подробностях ноды под именем в строке **Полное имя** показывается переданное нодой полное имя, чтобы настоящее имя оставалось видно.
 
-The avatar always shows the node's broadcast short name. While a display name is set, node details shows the node's broadcast long name in a **Long Name** row under the name, so the real name stays readable.
+Отображаемые имена хранятся только на этом устройстве. Они никогда не передаются по mesh-сети и не отдаются другому приложению, поэтому QR-коды, передача контактов, открытие позиции в картах и экспорт сообщений, базы нод и GPX используют настоящее имя ноды. Резервные копии приложения включают отображаемые имена, так же как заметки. Удаление ноды также удаляет её отображаемое имя.
 
-Display names are stored only on this device. They are never sent over the mesh or handed to another app, so QR codes, contact sharing, opening a position in a maps app, and the message, node database and GPX exports all use the node's real name. App backups do include display names, the same as notes. Removing a node also removes its display name.
+Для своей ноды тоже можно задать отображаемое имя — в карточке **Отображаемое имя**. Пункт **Изменить имя** в меню своей ноды работает иначе: он меняет имя, которое нода передаёт всем.
 
-Your own node can have a display name too, from its **Display name** card. The **Edit name** item in your own node's long-press menu does something different: it changes the name your node broadcasts to everyone.
+## Фильтрация и сортировка
 
-## Filtering & sorting
+### Поиск по тексту
 
-### Text search
+Введите текст в поле **Фильтр**, чтобы отфильтровать ноды по полному имени, короткому имени, ID ноды (в шестнадцатеричном или десятичном виде) или статусу. Список обновляется по мере ввода, а строка над полем показывает количество нод онлайн, показанных и всего.
 
-Type in the **Filter** field to filter nodes by long name, short name, node ID (in hex or decimal), or status message. The list updates as you type, and the line above the field counts the nodes online, shown, and in total.
+### Переключатели фильтров
 
-### Filter toggles
+Кнопка сортировки в конце строки поиска открывает меню: варианты сортировки под **Сортировать по** и переключатели фильтров под **Фильтровать по**.
 
-The sort button at the end of the search field opens a menu with the sort options under **Sort by** and these toggles under **Filter by**.
+| Фильтр | Описание |
+|--------|-------------|
+| **Скрывать офлайн-ноды** | Показывать только ноды, услышанные за последние 2 часа |
+| **Только прямые ноды** | Показывать только ноды, которые ваша нода слышала напрямую по LoRa, без ретранслятора между ними. Ноды, услышанные через MQTT, пропускаются |
+| **Включать неизвестные** | Показывать ноды, которые ещё не передали данные пользователя. **Включено по умолчанию**, чтобы нода, услышанная до прихода её данных, оставалась видимой; такие ноды помечены значком неполных данных и не могут получать личные сообщения, пока их данные не принесут открытый ключ, если только ваша нода не имеет лицензии, и тогда сообщение примет только лицензированная нода |
+| **Исключать инфраструктуру** | Скрывать ноды с ролью инфраструктуры (Router, Router Late, Client Base и устаревшие Repeater) и любую ноду, которой нельзя написать, независимо от роли |
+| **Исключать MQTT** | Скрывать ноды, услышанные только через интернет-мост MQTT |
+| **Скрывать нерасслышанные ноды** | Скрывать ноды, которые ваша нода не слышала с момента изменения её LoRa-настроек. По умолчанию выключено и работает только на прошивке 2.8.1 или новее |
+| **Только подписанные** | Показывать только ноды, чьи подписанные передачи ваша нода действительно слышала и проверила. Строже значка: нода на 2.8 показывается подписанной по версии прошивки ещё до прихода подписанной передачи, а контакт, проверенный лично на старой прошивке, не подписан вовсе |
+| **Только зашифрованные** | Показывать ноды, для которых есть открытый ключ, нужный для зашифрованного личного сообщения. Нода с несовпадением ключа исключается |
+| **Только игнорируемые ноды** | Заменить список нодами, которые вы игнорируете. Пока это включено, все остальные ноды скрыты, а вверху списка появляется полоса, чтобы вернуться назад |
 
-| Фильтр                       | Описание                                                                                                                                                                                                                                                                                                                                       |
-| ---------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Hide offline nodes**       | Показывать только ноды, услышанные за последние 2 часа                                                                                                                                                                                                                                                                                         |
-| **Only show direct nodes**   | Show only nodes your node heard directly over LoRa, with no relay in between. Nodes heard over MQTT are left out                                                                                                                                                                                                               |
-| **Включить неизвестные**     | Show nodes that haven't sent user info yet. **On by default**, so a node heard before its info arrives stays visible; these carry a badge marking them incomplete, and can't be direct messaged until their user info brings a public key, unless your own node is licensed, and then only a licensed node accepts the message |
-| **Исключить инфраструктуру** | Hide infrastructure-role nodes (Router, Router Late, Client Base, and legacy Repeater nodes) and any node that can't be messaged, whatever its role                                                                                                                                                                         |
-| **Исключить MQTT**           | Скрыть ноды, слышимые только через интернет-мост MQTT                                                                                                                                                                                                                                                                                          |
-| **Hide unheard nodes**       | Hide nodes your own node hasn't heard since its LoRa settings changed. Off by default, and it does nothing unless your node runs firmware 2.8.1 or newer                                                                                                                                       |
-| **Signed only**              | Show only nodes whose signed broadcasts your node has actually heard and verified. Stricter than the icon: a node on 2.8 shows as signed by its firmware version before any signed broadcast arrives, and a contact verified in person on older firmware isn't signed at all                   |
-| **Encrypted only**           | Show nodes with a matching public key on file, the key an encrypted direct message needs. A node with a key mismatch is excluded                                                                                                                                                                                               |
-| **Only show ignored Nodes**  | Replace the list with the nodes you have ignored. Every other node is hidden while this is on, and a banner appears at the top of the list to take you back                                                                                                                                                                    |
+### Ноды, не услышанные на текущих настройках
 
-### Nodes not heard on your current Settings
+Когда LoRa-настройки вашей ноды меняются — другой пресет, регион
+или частотный слот, — ноды, услышанные при старых настройках, остаются в списке,
+но до них больше нельзя достучаться. На прошивке 2.8.1 или новее приложение помечает их
+оранжевым временем последней связи и перечёркнутым значком сигнала и показывает вверху списка полосу:
+**N нод не слышно на текущих LoRa-настройках**. В счёт не входят ваши избранные, ваша собственная нода и ноды, услышанные только через MQTT.
 
-When your node's LoRa settings change — a different preset, region or frequency slot — nodes heard
-under the old settings are still in the list but can no longer be reached. On firmware 2.8.1 or
-newer, the app marks them with an orange last-heard time and a crossed-out signal icon, and shows a
-banner at the top of the list: **N nodes not heard on your current LoRa settings**. The count leaves
-out your favorites, your own node, and nodes heard only over MQTT.
+В полосе есть два действия:
 
-The banner offers two actions:
+- **Оставить** закрывает полосу и оставляет все ноды на месте. Приложение запоминает выбор для каждой ноды,
+  поэтому полоса возвращается только для нод, которые вы не оставили. Оставленная нода, которую ваша
+  нода снова услышала, забывается и учитывается снова после следующего изменения настроек.
+- **Удалить** запрашивает подтверждение, а затем удаляет все ноды, которые учитывала полоса.
 
-- **Keep** dismisses the banner and leaves every node in place. The app remembers the choice for
-  each of those nodes, so the banner returns only for nodes you haven't kept. A kept node that your
-  node hears again is forgotten, and is counted again after a later settings change.
-- **Remove** asks you to confirm, then deletes every node the banner counted.
+**Удалить** — массовое удаление без возможности отмены, поэтому используйте **Оставить**,
+если собираетесь вернуться к старым настройкам. Удалённые ноды снова появятся, если ваша нода их снова услышит.
 
-**Remove** is a bulk delete and there is no undo, so use **Keep** if you expect to switch back to
-the old settings. Removed nodes reappear if your node hears them again.
+Фильтр **Скрывать нерасслышанные ноды** делает то же скрытие, ничего не удаляя.
 
-The **Hide unheard nodes** filter does the same hiding without deleting anything.
+### Варианты сортировки
 
-### Sort options
+| Сортировка | Описание |
+|------|-------------|
+| **Последняя связь** | Сначала недавно услышанные ноды |
+| **А–Я** | По полному имени ноды |
+| **Расстояние** | Сначала ближайшие ноды (нужна передача позиции) |
+| **Переходов до ноды** | Сначала ноды с наименьшим числом ретрансляций |
+| **Канал** | Группировка по индексу канала |
+| **Через MQTT** | Группировка: через MQTT или услышанные самой нодой |
+| **Через избранное** (по умолчанию) | Сначала избранные ноды, затем остальные |
 
-| Сортировка                                    | Описание                                                              |
-| --------------------------------------------- | --------------------------------------------------------------------- |
-| **Last heard**                                | Сначала недавно слышимые ноды                                         |
-| **A-Z**                                       | Сортировать по полному имени ноды                                     |
-| **Расстояние**                                | Сначала ближайшие ноды (требуется обмен позициями) |
-| **Меньше хопов**                              | Сначала с наименьшим количеством ретрансляций                         |
-| **Канал**                                     | Группировать по индексу канала                                        |
-| **via MQTT**                                  | Grouped by MQTT vs. node-heard                        |
-| **via Favorite** (default) | Favorited nodes first, then the rest                                  |
+## Ноды по переходам
 
-## Nodes per hop
+Нажмите значок гистограммы переходов в верхней панели списка нод, чтобы открыть **Ноды по переходам** — столбчатую диаграмму того, сколько нод находится на каждом расстоянии по переходам (0 = напрямую, 1 = одна ретрансляция и так далее). Отфильтруйте диаграмму по периоду последней связи — **Все**, **1 час**, **8 часов** или **24 ч**, — чтобы сравнить последний час с более длинным периодом и оценить, насколько загружена и разветвлена ваша местная mesh-сеть.
 
-Tap the hop-histogram icon in the node list's app bar to open **Nodes per Hop**, a bar chart of how many nodes sit at each hop distance (0 = direct, 1 = one relay away, and so on). Filter the chart to a last-heard window — **All**, **1 Hour**, **8 Hours** or **24H** — to compare the last hour with a longer period and gauge how busy and spread out your local mesh is.
+## Подробности ноды
 
-## Node detail
+Нажатие на ноду открывает подробный вид. Полные сведения о метриках и телеметрии см. в [Метрики ноды](node-metrics).
 
-Нажатие на ноду открывает подробный вид с полной информацией. Смотри [Метрики ноды](node-metrics) для полной информации о метриках и телеметрии.
+Качество сигнала оценивается относительно вашего пресета модема. Один и тот же SNR может быть хорошим на пресете дальней связи и плохим на более быстром. Цвета SNR в трассировке маршрута и данных о соседях тоже используют этот пресет. Текст RSSI имеет собственные цвета силы сигнала; он влияет на оценку качества только тогда, когда доступно и значение уровня шума.
 
-Signal quality is rated against your radio's demodulation floor: its modem preset's, or its spreading factor's on custom LoRa settings. The same SNR can be good on a long-range preset and poor on a faster one. Traceroute and neighbor-info SNR colors use that floor too. RSSI text has its own strength colors; it affects the quality rating only when a noise-floor reading is also available.
+Карточка «Подробности» содержит короткое имя ноды, роль, статус, ID, время последней связи, число переходов, время работы, SNR и RSSI, транспорт, по которому её слышали в последний раз, состояние **Безопасность** и её открытый ключ:
 
-The Details card carries the node's short name, role, status message, IDs, last heard time, hops away, uptime, SNR and RSSI, the transport it was last heard over, its **Security** state, and its public key:
+![Раздел подробностей ноды](../../assets/screenshots/nodes_detail_section.png)
 
-![Раздел деталей ноды](../../assets/screenshots/nodes_detail_section.png)
+Встроенные индикаторы статуса показывают ключевые метрики одним взглядом:
 
-Встроенные индикаторы статуса показывают ключевые показатели с первого взгляда:
+| Индикатор | Снимок |
+|-----------|------------|
+| Качество сигнала | ![Сигнал](../../assets/screenshots/nodes_signal_info.png) |
+| Уровень заряда | ![Заряд](../../assets/screenshots/nodes_battery_info.png) |
+| Число переходов | ![Переходы](../../assets/screenshots/nodes_hops_info.png) |
+| Последняя связь | ![Последняя связь](../../assets/screenshots/nodes_last_heard.png) |
+| Расстояние | ![Расстояние](../../assets/screenshots/nodes_distance_info.png) |
 
-| Индикатор              | Снимок экрана                                                   |
-| ---------------------- | --------------------------------------------------------------- |
-| Качество сигнала       | ![Сигнал](../../assets/screenshots/nodes_signal_info.png)       |
-| Уровень заряда батареи | ![Батарея](../../assets/screenshots/nodes_battery_info.png)     |
-| Количество хопов       | ![Хопы](../../assets/screenshots/nodes_hops_info.png)           |
-| Последний раз слышен   | ![Last heard](../../assets/screenshots/nodes_last_heard.png)    |
-| Расстояние             | ![Расстояние](../../assets/screenshots/nodes_distance_info.png) |
+### Статус поддержки оборудования
 
-### Hardware support status
+Когда оборудование ноды распознано, экран подробностей называет устройство и отмечает статус его поддержки, взятый из реестра устройств исходного проекта, а не из приложения:
 
-When a node's hardware is recognized, the detail view names the device and marks its support status, taken from the MT_SW device registry rather than the app:
+| Отметка | Значение |
+| --- | --- |
+| Значок-розетка (зелёный) | **Поддерживается** — оборудование, которое исходный проект активно поддерживает |
+| Гаечный ключ (голубой) | **Оборудование независимых мейкеров** — собрано и протестировано независимым мейкером; показывается как отдельная ступень, независимо от того, повысил ли его проект |
+| Не проверено (красный) | **Поддерживается сообществом** — оборудование, которое проект активно не поддерживает, включая устаревшие платы |
 
-| Mark                                 | Значение                                                                                                                                        |
-| ------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| Rosette (green)   | **Supported** — hardware the MT_SW project actively supports                                                                               |
-| Wrench (sky blue) | **Independent maker hardware** — built and tested by an independent maker, shown as its own rung whether or not the project has promoted it yet |
-| Unverified (red)  | **Supported by the community** — hardware the project does not actively support, including legacy boards                                 |
+Подпись всегда идёт вместе с отметкой, поэтому статус никогда не передаётся только цветом.
 
-The label always accompanies the mark, so the status is never conveyed by color alone.
+### 3D-модель устройства
 
-### 3D device model
+Когда у веб-прошивальщика Meshtastic есть 3D-модель оборудования ноды, изображение устройства на экране подробностей получает значок 3D. Нажмите на него, чтобы открыть модель на весь экран, где перетаскивание её поворачивает. В сборках Google Play **Смотреть в вашем пространстве** размещает модель на реальной поверхности в натуральную величину через ARCore, а на Android 10 и новее кнопка затвора сохраняет вид в Pictures/MT_SW. Сборки FOSS и для компьютера показывают модель без AR-вида.
 
-When the Meshtastic web flasher has a 3D model of the node's hardware, the device picture on the detail screen carries a 3D badge. Tap it to open the model full screen, where a drag turns it. On Google Play builds, **View in your space** places the model on a real surface at real size through ARCore, and on Android 10 and later the shutter button saves the view to Pictures/MT_SW. FOSS and desktop builds show the model without the AR view.
+Кнопка с бананом (**Банан для масштаба**) ставит банан натуральной величины рядом с устройством — в просмотрщике модели и в AR-виде. Банан имеет высоту 185 мм (7,3 дюйма), поэтому видно, насколько велико устройство. При каждом открытии модели он выключен.
 
-The banana button (**Banana for scale**) stands a real-size banana beside the device, in the model viewer and in the AR view. The banana is 185 mm (7.3 in) tall, so it shows how big the device is. It is off each time you open the model.
+### Ссылки на устройство («Хочу такое»)
 
-On an Android XR headset, the Google Play build's **View in your space** stands the model in the room beside the app, at real size. The banana comes with it when it is on. Pinch and drag the model to move it.
+Когда оборудование ноды распознано, на экране подробностей показывается сворачиваемый раздел **«Хочу такое»** со ссылками, где устройство можно купить или узнать о нём подробнее: страница товара у производителя, варианты товара и объявления в региональных магазинах (например, AliExpress, Amazon и поддерживаемые розничные магазины), отфильтрованные по вашей стране. Каждая ссылка открывается через сервис перенаправления `msh.to`. Для устройств без подходящих ссылок раздел не показывается.
 
-On Android, the model of the node you are connected to shows that node's live screen on its display, in the model viewer, in the AR view and on an Android XR headset. It is the same picture as the [Mirror](debug-logs#mirror) tab, so it needs the same firmware.
+Полный каталог всех ссылок доступен в **Настройки → Ссылки на устройства**. Пункт скрыт, пока открыты настройки удалённой ноды.
 
-### Device links ("I want one")
+Некоторые из этих ссылок партнёрские. Оба места говорят об этом над ссылками: ссылки на товары могут быть партнёрскими, а покупки могут приносить Meshtastic комиссию.
 
-Когда оборудование ноды распознано, в детальном просмотре появляется сворачиваемый раздел **"Хочу такой"**, содержащий ссылки на места, где можно купить или узнать больше об этом устройстве: страницу продукта у производителя, варианты продукта и объявления на региональных торговых площадках (например, AliExpress, Amazon и у поддерживаемых продавцов), отфильтрованные по твоей стране. Каждая ссылка открывается через сервис перенаправления `msh.to`. Устройства без подходящих ссылок не показывают этот раздел.
+### Удалённая командная строка
 
-A full, browsable directory of every link is also available at **Settings → Device Links**. The item is hidden while you have Settings open for a remote node.
+**Открыть терминал** в карточке **Администрирование** ноды открывает командную строку на Linux-ноде с `meshtasticd` 2.8.2 или новее, которая передаётся через mesh-сеть. Нода принимает её только от ноды, чей открытый ключ есть в списке **Безопасность → Ключ администратора** — том же списке, что используется для удалённого администрирования. Командная строка выключена, пока оператор ноды её не включит, параметром `DMShell: true` в разделе `Security` файла `config.yaml`. Приложение сначала запускает административную сессию, если её нет, а заголовок карточки показывает, активна ли она. Строка может появиться у любой ноды `meshtasticd` до того, как приложение узнает версию её прошивки; более старая нода отклоняет командную строку при открытии. Терминал занимает всё окно. Если нода никогда не отвечает, экран сообщит об этом через минуту; нода с выключенной командной строкой не отвечает ничем.
 
-Some of these are affiliate links. Both places say so above the links: product links may be affiliate links, and purchases may earn Meshtastic a commission.
+Mesh-сеть передаёт несколько сотен байт в секунду, и терминал построен с учётом этого:
 
-### Remote shell
+- Когда нода вернула эхом первый символ строки, введённое отображается **подчёркнутым** на курсоре, пока нода не вернёт его эхом. В приглашении без эха, например при вводе пароля, введённое не показывается; в построчном режиме поле команды скрывает текст и не сохраняет его в истории.
+- В подзаголовке показано измеренное время туда и обратно. Когда нода перестаёт отвечать, строка вверху терминала показывает, как давно её слышали в последний раз.
+- Две строки дополнительных клавиш дают **ESC**, **TAB**, стрелки, **HOME**, **END**, **PGUP** и **PGDN**. **CTRL** и **ALT** «липкие»: нажмите один раз, чтобы применить к следующей клавише, дважды — чтобы зафиксировать, и третий раз — чтобы отпустить. **CTRL**, затем **c**, прерывает выполняющуюся команду. Ctrl и Alt аппаратной клавиатуры работают как обычно.
+- **Построчный режим** в меню **⋮** даёт поле команды: каждая команда уходит одной передачей, **↑** и **↓** вызывают прежние команды без запроса к ноде, а подсказки предлагают частые команды для хоста `meshtasticd`. Это самый экономный способ пользоваться командной строкой в загруженной mesh-сети.
+- Меню **⋮** также вставляет текст из буфера обмена и меняет размер текста.
 
-**Open terminal**, in the node's **Administration** card, opens a shell on a Linux node running `meshtasticd` 2.8.2 or later, carried over the mesh. The node accepts it only from a node whose public key is in its **Security → Admin key** list, the same list remote administration uses. The shell is off unless the node's operator turns it on, with `DMShell: true` under `Security` in its `config.yaml`. The app starts that admin session first if there isn't one, and the card's title shows whether it is active. The row can appear on any `meshtasticd` node before the app knows its firmware version; an older node refuses the shell when it opens. The terminal takes the whole window. If the node never answers, the screen says so after a minute; a node with the shell off answers nothing.
+Цвета, строки прогресса и `clear` отображаются так же, как в настольном терминале. Полноэкранные программы, например `vi` или `top`, перерисовывают весь экран при каждой клавише, что mesh-сеть не может передать, поэтому терминал вместо этого показывает уведомление.
 
-The mesh carries a few hundred bytes a second, and the terminal is built around that:
+## Когда ноды не появляются
 
-- Once the node has echoed the first character of a line, what you type appears **underlined** at the cursor until the node echoes it back. At a prompt that doesn't echo, such as a password, nothing you type is shown; in line mode the command box masks its text and keeps it out of history.
-- The subtitle shows the measured round trip. When the node stops answering, a line at the top of the terminal says how long ago it was last heard.
-- The two rows of extra keys give **ESC**, **TAB**, arrows, **HOME**, **END**, **PGUP** and **PGDN**. **CTRL** and **ALT** are sticky: tap once to apply to the next key, twice to lock, a third time to release. **CTRL** then **c** interrupts a running command. A hardware keyboard's Ctrl and Alt work as usual.
-- **Line mode**, in the **⋮** menu, gives you a command box: each command goes out in one transmission, **↑** and **↓** recall earlier commands without asking the node, and chips offer common commands for a `meshtasticd` host. It is the cheapest way to use the shell on a busy mesh.
-- The **⋮** menu also pastes from the clipboard and changes the text size.
+Список остаётся пустым, пока ваша нода не услышит другую ноду.
 
-Color, progress lines and `clear` display as they would in a desktop terminal. Full-screen programs such as `vi` or `top` redraw the whole screen for each key, which the mesh cannot carry, so the terminal shows a notice instead.
-
-## When no nodes appear
-
-The list stays empty until your node hears another node.
-
-- **No device connected** — the app isn't connected to a node. See [Connections](connections).
-- **Searching for nodes** — the node is connected and listening, but nothing has arrived yet. Check that its region and modem preset match the mesh around you, and leave **Include unknown** on so a node that hasn't yet sent its name still appears. See [Settings — Radio & User](settings-radio-user).
-- A node you expect is missing — check the filter toggles. **Only show direct nodes**, **Exclude MQTT**, and **Exclude infrastructure** each hide a whole category of node.
+- **Устройство не подключено** — приложение не подключено к ноде. См. [Соединения](connections).
+- **Поиск нод** — нода подключена и слушает, но ничего ещё не пришло. Проверьте, что её регион и пресет модема совпадают с mesh-сетью вокруг вас, и оставьте **Включать неизвестные** включённым, чтобы нода, которая ещё не передала имя, всё равно появлялась. См. [Настройки — Радио и пользователь](settings-radio-user).
+- Нужной ноды нет — проверьте переключатели фильтров. **Только прямые ноды**, **Исключать MQTT** и **Исключать инфраструктуру** каждый скрывает целую категорию нод.
 
 ## Связанные темы
 
-- [Метрики ноды](node-metrics) — подробные телеметрические панели для каждой ноды
-- [Сообщения и каналы](messages-and-channels) — отправь личное сообщение ноде
-- [Карта и путевые точки](map-and-waypoints) — просмот позиции нод на карте
-- [Local Mesh Discovery](discovery) — traceroute and neighbor info for topology exploration
-- [Индикатор сигнала](signal-meter) — пойми, что означают полоски сигнала
+- [Метрики ноды](node-metrics) — подробные панели телеметрии для каждой ноды
+- [Сообщения и каналы](messages-and-channels) — отправить личное сообщение ноде
+- [Карта и путевые точки](map-and-waypoints) — посмотреть позиции нод на карте
+- [Локальное обнаружение сети](discovery) — трассировка и данные о соседях для изучения топологии
+- [Измеритель сигнала](signal-meter) — что означают полоски сигнала

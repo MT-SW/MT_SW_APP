@@ -1,9 +1,9 @@
 ---
 title: Уведомления
-parent: Инструкция пользователя
+parent: Руководство пользователя
 nav_order: 18
 last_updated: 2026-12-22
-description: Для чего предназначено каждое уведомление MT_SW, как отключить одно из них не затрагивая других и что ты можешь сделать с помощью уведомления о сообщении или часов.
+description: За что отвечает каждое уведомление MT_SW, как отключить один вид, не трогая остальные, и что можно сделать из уведомления о сообщении или с часов.
 aliases:
   - notifications
   - notification-channels
@@ -13,66 +13,73 @@ aliases:
 
 # Уведомления
 
-MT_SW posts a notification when something on the mesh needs you while the app is out of sight: a message, a new node, a low battery, or a notice from your node. Each kind is its own Android notification category, so you can silence one and keep the rest.
+MT_SW показывает уведомление, когда что-то в mesh-сети требует вашего внимания, пока приложение не на виду: сообщение, новая нода, низкий заряд или извещение от вашей ноды. Каждый вид — отдельная категория уведомлений Android, поэтому можно отключить один и оставить остальные.
 
 ## Категории уведомлений
 
-To see the categories, tap **App Notifications** in the **Information** section of **Settings**. It opens Android's notification settings for MT_SW, where the categories sit in three groups.
+Чтобы увидеть категории, нажмите **Уведомления приложения** в разделе **Информация** в **Настройках**. Откроются настройки уведомлений Android для MT_SW, где категории расположены в трёх группах.
 
-| Группа     | Категория                                                               | Отправлено на                                                                   | Нажми для открытия                                        |
-| ---------- | ----------------------------------------------------------------------- | ------------------------------------------------------------------------------- | --------------------------------------------------------- |
-| Сообщения  | Уведомления о личных сообщениях                                         | Сообщение, отправленное напрямую                                                | Обсуждение                                                |
-| Сообщения  | Уведомления о сообщениях в общем чате                                   | Сообщение в одном из каналов                                                    | Канал                                                     |
-| Сообщения  | Уведомления о реакции                                                   | An emoji reaction to a message in one of your conversations                     | Обсуждение                                                |
-| Сообщения  | Уведомления о путевых точках                                            | A waypoint shared on the mesh, or a geofence crossing                           | The waypoint on the map                                   |
-| Сообщения  | Служебные уведомления                                                   | A critical alert from a node                                                    | Обсуждение                                                |
-| Меш        | Уведомления о новых нодах                                               | A node heard for the first time                                                 | The node's details, or the node list when several are new |
-| Меш        | Уведомления о приглашениях в сеть                                       | An invitation to join a nearby mesh                                             | Локальное обнаружение сети                                |
-| Меш        | Уведомления о низком заряде батареи (избранные ноды) | A favorite node's battery running low                                           | The node's details                                        |
-| Устройство | Служебные уведомления                                                   | The connection to your node while the app runs in the background                | Приложение                                                |
-| Устройство | Уведомление о низком уровне заряда                                      | Your node's battery running low                                                 | The node's details                                        |
-| Устройство | Уведомления радио                                                       | Notices from your node, such as key verification requests and security warnings | Приложение                                                |
-| Устройство | Update and connection notifications                                     | A firmware update for your node, or a problem reconnecting to it                | Обновление прошивки или Соединения                        |
+На iPhone/iPad эта строка называется **Уведомления (в настройках iPhone)** и открывает страницу приложения в настройках iPhone. Там есть системные настройки уведомлений (звук, баннеры, значок, экран блокировки) и переключатели, какие события показывают уведомление: личное сообщение, новые ноды, низкий заряд, реакции, путевые точки и звук при открытом приложении. Изменение в настройках iPhone действует сразу, а изменения, которые вносит само приложение (например, автоматическое выключение уведомлений о новых нодах на мероприятии), там тоже видны.
 
-By default, direct messages, alerts and notices from your node pop up on screen, mesh invitations and the service notification arrive without a sound, and the rest make a sound. Android keeps whatever you change on a category, and the app cannot change it back.
+| Группа | Категория | Когда показывается | Что открывает нажатие |
+|---|---|---|---|
+| Сообщения | Личные сообщения | Сообщение, отправленное лично вам | Переписку |
+| Сообщения | Уведомления о сообщениях канала | Сообщение в одном из ваших каналов | Канал |
+| Сообщения | Уведомления о реакциях | Эмодзи-реакция на сообщение в одной из ваших переписок | Переписку |
+| Сообщения | Уведомления о путевых точках | Путевая точка, переданная по mesh-сети, или пересечение геозоны | Путевую точку на карте |
+| Сообщения | Уведомления о тревогах | Критическая тревога от ноды | Переписку |
+| Mesh | Уведомления о новых нодах | Нода услышана впервые | Подробности ноды, или список нод, если новых несколько |
+| Mesh | Сторожевой таймер ноды | Нода молчит дольше срока, заданного для неё в сторожевом таймере | Подробности ноды |
+| Mesh | Уведомления о приглашениях в mesh | Приглашение присоединиться к соседней mesh-сети | Локальное обнаружение сети |
+| Mesh | Уведомления о низком заряде (избранные ноды) | Заряд избранной ноды на исходе | Подробности ноды |
+| Устройство | Служебные уведомления | Соединение с вашей нодой, пока приложение работает в фоне | Приложение |
+| Устройство | Уведомления о низком заряде | Заряд вашей ноды на исходе | Подробности ноды |
+| Устройство | Уведомления радио | Извещения от вашей ноды, например запросы проверки ключей и предупреждения безопасности | Приложение |
+| Устройство | Уведомления об обновлении и подключении | Обновление прошивки для вашей ноды или проблема с переподключением | Обновление прошивки или Соединения |
 
-Alert notifications play an alarm sound. To let them through Do Not Disturb as well, open the category and allow it to override Do Not Disturb, which is the step [Getting Started](onboarding#critical-alerts-permission) offers during setup.
+По умолчанию личные сообщения, тревоги и извещения от вашей ноды всплывают на экране, приглашения в mesh и служебное уведомление приходят без звука, остальные издают звук. Android сохраняет всё, что вы меняете в категории, и приложение не может вернуть это обратно.
 
-New nodes share one notification, which counts them and lists the newest five. It alerts at most once every 15 minutes and updates without a sound in between.
+Уведомления о тревогах проигрывают звук сигнализации. Чтобы пропускать их и в режиме «Не беспокоить», откройте категорию и разрешите ей обходить «Не беспокоить» — этот шаг предлагает [Начало работы](onboarding#critical-alerts-permission) при настройке.
 
-The service notification stays in the shade while MT_SW is connected in the background. It shows the connection state, and also shows progress while a firmware update or a preset scan runs. On Android 16 and newer you can turn it into a [Live Update](connections#live-update) that shows your mesh or one node in the status bar and in this notification, with a **Stop Live Update** action to end it.
+Уведомления о новых нодах объединяются в одно: оно считает их и перечисляет пять последних. Оно сигналит не чаще раза в 15 минут, а между этим обновляется без звука.
 
-On a TV the app disconnects from your node when you leave it, once any firmware update or preset scan has finished, and reconnects when you open it again.
+Служебное уведомление остаётся в шторке, пока MT_SW подключён в фоне. Оно показывает состояние соединения, а также прогресс во время обновления прошивки или сканирования пресетов. На Android 16 и новее его можно превратить в [адаптивное уведомление](connections#adaptive-notifications), которое показывает вашу mesh-сеть или одну ноду в строке состояния.
 
-> ℹ️ **Примечание:** В десктопном приложении нет категорий уведомлений. It switches notifications from its own settings instead, described in [Notification Preferences](desktop#notification-preferences).
+На телевизоре приложение отключается от вашей ноды, когда вы его покидаете, после завершения обновления прошивки или сканирования пресета, и переподключается, когда вы его снова открываете.
 
-## When a message notifies you
+> ℹ️ **Примечание:** в настольном приложении нет категорий уведомлений. Вместо этого оно переключает уведомления в собственных настройках, описанных в [Настройки уведомлений](desktop#notification-preferences).
 
-One notification collects each conversation's recent messages. Whether a new message adds to it depends on where you are:
+## Когда сообщение вызывает уведомление
 
-- **Reading that conversation:** nothing is posted, since the message is already on screen.
-- **In the app, on another screen:** the notification updates without a sound.
-- **Anywhere else:** the notification updates and alerts you as its category is set to.
+Одно уведомление собирает недавние сообщения каждой переписки. Добавляется ли новое сообщение к нему, зависит от того, где вы находитесь:
 
-Muting a conversation or a channel stops its notifications, except for a message that mentions you. Muting a node stops its notifications even when it mentions you. How to mute is in [Messages & Channels](messages-and-channels). A critical alert still alerts you while you are reading its conversation, and only muting silences it. A channel muted on the radio is silenced on the phone too, except for a critical alert or a message that mentions you.
+- **Читаете эту переписку:** ничего не показывается, так как сообщение уже на экране.
+- **В приложении, на другом экране:** уведомление обновляется без звука.
+- **В любом другом месте:** уведомление обновляется и сигналит, как настроена его категория.
 
-## Acting from a notification
+Отключение звука переписки или канала останавливает их уведомления, кроме сообщения, в котором упоминается вы. Отключение звука ноды останавливает её уведомления, даже когда она упоминает вас. Как отключить звук, описано в [Сообщения и каналы](messages-and-channels). Уведомление о критической тревоге всё равно сигналит, пока вы читаете её переписку, и только отключение звука его заглушает. Канал, отключённый на радио, заглушается и на телефоне, кроме критической тревоги и сообщения с упоминанием вас.
 
-A message notification has three actions:
+## Действия из уведомления
 
-- **Reply** sends a message to that conversation without opening the app. The notification then updates to show your reply.
-- **Mark as read** clears the conversation's unread count and dismisses the notification.
-- **👍** reacts to the newest message with a thumbs-up.
+У уведомления о сообщении есть три действия:
 
-On Android 11 and newer, a message notification can also open as a floating bubble, described in [Conversation Bubbles](messages-and-channels#conversation-bubbles).
+- **Ответить** отправляет сообщение в эту переписку, не открывая приложение. Затем уведомление обновляется и показывает ваш ответ.
+- **Отметить прочитанным** снимает счётчик непрочитанных переписки и убирает уведомление.
+- **👍** ставит реакцию-«палец вверх» на самое новое сообщение.
 
-## On a watch
+На Android 11 и новее уведомление о сообщении может открыться плавающим пузырём, описанным в [Пузыри переписок](messages-and-channels#conversation-bubbles).
 
-A Wear OS watch paired with your phone shows every MT_SW notification except the service notification, which Android keeps on the phone because it never goes away. A message notification keeps its actions on the watch, and **Reply** there can offer suggested replies. The watch's own notification settings decide whether MT_SW appears on it at all.
+## На часах
+
+Часы Wear OS, сопряжённые с телефоном, показывают все уведомления MT_SW, кроме служебного: Android оставляет его на телефоне, потому что оно никогда не исчезает. Уведомление о сообщении сохраняет свои действия на часах, а **Ответить** там может предлагать готовые ответы. Собственные настройки уведомлений часов решают, появляется ли MT_SW на них вообще.
+
+## Тестовые уведомления
+
+В настройках (на компьютере и телефоне) есть три тестовые кнопки: «Тестовая тревога (SOS)», «Тестовое извещение от радио» и «Тестовое уведомление о новой ноде». Они сразу показывают, как выглядят эти уведомления и приходят ли они вообще, без ожидания реального события. Вид уведомления, выключенный в настройках, как тест тоже не приходит. Тест сторожевого таймера ноды находится в подробностях ноды.
 
 ## Связанные темы
 
-- [Messages & Channels](messages-and-channels) — muting conversations and nodes, bubbles, and message states
-- [Getting Started](onboarding) — the notification and critical alert steps of setup
-- [Firmware Updates](firmware) — the screen an update notification opens
-- [Local Mesh Discovery](discovery) — what a mesh invitation offers
+- [Сообщения и каналы](messages-and-channels) — отключение звука переписок и нод, пузыри и состояния сообщений
+- [Начало работы](onboarding) — шаги уведомлений и критических тревог при настройке
+- [Обновления прошивки](firmware) — экран, который открывает уведомление об обновлении
+- [Локальное обнаружение сети](discovery) — что предлагает приглашение в mesh
