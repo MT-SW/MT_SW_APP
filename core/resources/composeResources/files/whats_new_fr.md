@@ -25,6 +25,7 @@
 - **Avertissement du mode transparent.** Lorsque l'appareil ne fait que transmettre les signaux bruts à un autre programme, l'application avertit, suspend l'envoi et permet de désactiver ce mode.
 - **Cadenas ouvert rouge dans la conversation.** Une réponse chiffrée avec la clé du canal reste dans la même conversation privée et est signalée.
 ## better | Améliorations
+- **Version navigateur :** les paquets sont enregistrés plus vite sur les ordinateurs lents ou chargés.
 - **Nouveau moteur de carte.** La carte utilise un moteur reconstruit sur tous les appareils ; son apparence et son utilisation ne changent pas.
 - Les modèles d’IA de la liste sont classés du plus petit au plus grand.
 - **Carte sombre avec le thème sombre.** Tant qu’on ne choisit pas de carte dans la liste, la carte est sombre avec le thème sombre ; « OpenStreetMap – Carte plus sombre » figure aussi dans la liste.

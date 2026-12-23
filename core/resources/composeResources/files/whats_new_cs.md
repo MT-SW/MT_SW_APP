@@ -25,6 +25,7 @@
 - **Varování o průhledném režimu.** Když zařízení jen předává surové signály jinému programu, aplikace upozorní, pozastaví odesílání a umožní tento režim vypnout.
 - **Červený otevřený zámek v konverzaci.** Odpověď zašifrovaná klíčem kanálu zůstane v téže soukromé konverzaci a je označena.
 ## better | Vylepšení
+- **Verze v prohlížeči:** pakety se na pomalých nebo vytížených počítačích ukládají rychleji.
 - **Nový mapový engine.** Mapa používá na všech zařízeních přepracovaný engine; vzhled i ovládání zůstávají stejné.
 - Modely AI v seznamu jsou seřazené od nejmenšího po největší.
 - **Tmavá mapa při tmavém motivu.** Dokud nevyberete mapu ze seznamu, je mapa při tmavém motivu tmavá; „OpenStreetMap – Tmavší mapa“ je v seznamu také.

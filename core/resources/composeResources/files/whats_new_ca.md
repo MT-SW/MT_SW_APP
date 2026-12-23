@@ -25,6 +25,7 @@
 - **Avís del mode transparent.** Quan el dispositiu només reenvia senyals crus a un altre programa, l'aplicació avisa, atura l'enviament i permet desactivar aquest mode.
 - **Cadenat vermell obert a la conversa.** Una resposta xifrada amb la clau del canal es manté a la mateixa conversa privada i està marcada.
 ## better | Millores
+- **Versió del navegador:** els paquets es desen més de pressa en ordinadors lents o ocupats.
 - **Nou motor de mapes.** El mapa fa servir un motor refet en tots els dispositius; l’aspecte i els controls no canvien.
 - Els models d’IA de la llista estan ordenats del més petit al més gran.
 - **Mapa fosc amb tema fosc.** Fins que no trieu un mapa de la llista, amb el tema fosc el mapa és fosc; «OpenStreetMap – Mapa més fosc» també és a la llista.

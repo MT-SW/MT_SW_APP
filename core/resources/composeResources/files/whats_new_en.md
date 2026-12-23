@@ -25,6 +25,7 @@
 - **Transparent mode warning.** When the device only passes raw frames to another program, the app warns, holds sending and can turn the mode off.
 - **Red open lock in a conversation.** A reply encrypted with a channel key stays in the same direct chat and is marked.
 ## better | Improvements
+- **Web version:** packets are saved faster on slow or busy computers.
 - **New map engine.** The map uses a rebuilt engine on all devices; its look and controls stay the same.
 - AI models in the list are ordered from the smallest to the biggest.
 - **Dark map in a dark theme.** Until you pick a map from the list, the map is dark in a dark theme; “OpenStreetMap – dark” is also on the list.

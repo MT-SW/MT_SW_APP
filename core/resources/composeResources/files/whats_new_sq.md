@@ -25,6 +25,7 @@
 - **Paralajmërim për modalitetin transparent.** Kur pajisja vetëm përcjell sinjale të papërpunuara te një program tjetër, aplikacioni paralajmëron, ndalon dërgimin dhe të lejon ta çaktivizosh këtë modalitet.
 - **Kyçi i kuq i hapur në bisedë.** Përgjigjja e enkriptuar me çelësin e kanalit mbetet në të njëjtën bisedë private dhe është e shënuar.
 ## better | Përmirësime
+- **Versioni në shfletues:** paketat ruhen më shpejt në kompjuterë të ngadaltë ose të zënë.
 - **Motor i ri i hartës.** Harta përdor një motor të rindërtuar në të gjitha pajisjet; pamja dhe përdorimi mbeten të njëjta.
 - Modelet e IA-së në listë janë renditur nga më i vogli te më i madhi.
 - **Hartë e errët me temë të errët.** Derisa të zgjidhni një hartë nga lista, me temë të errët harta është e errët; «OpenStreetMap – Hartë më e errët» është gjithashtu në listë.

@@ -25,6 +25,7 @@
 - **Waarschuwing transparante modus.** Wanneer het apparaat alleen ruwe frames doorgeeft aan een ander programma, waarschuwt de app, houdt ze het verzenden tegen en kan de modus worden uitgeschakeld.
 - **Rood open slotje in een gesprek.** Een antwoord dat met een kanaalsleutel is versleuteld, blijft in hetzelfde directe gesprek en is gemarkeerd.
 ## better | Verbeteringen
+- **Browserversie:** pakketten worden sneller opgeslagen op trage of drukke computers.
 - **Nieuwe kaartmotor.** De kaart gebruikt op alle apparaten een vernieuwde motor; uiterlijk en bediening blijven gelijk.
 - De AI-modellen in de lijst staan van klein naar groot.
 - **Donkere kaart bij donker thema.** Zolang je geen kaart uit de lijst kiest, is de kaart bij een donker thema donker; «OpenStreetMap – Donkerdere kaart» staat ook in de lijst.
