@@ -68,6 +68,10 @@ internal class NavMotionTracker {
     var touchesMap = false
         private set
 
+    /** True when the screen being left is the map and the one entered is not. */
+    var leavesMap = false
+        private set
+
     /** True when the screen being entered is the map and the one left is not. */
     var entersMap = false
         private set
@@ -89,6 +93,7 @@ internal class NavMotionTracker {
             }
         touchesMap = isMap(newTop) || isMap(oldTop)
         entersMap = isMap(newTop) && !isMap(oldTop)
+        leavesMap = isMap(oldTop) && !isMap(newTop)
         root = newRoot
         top = newTop
         size = stack.size
@@ -155,11 +160,13 @@ private fun fadeTransition(style: Int, specs: PageSpecs, originalFade: FiniteAni
     }
 
 /**
- * Onto the map: it starts dissolving in at once, over the old screen, which stays solid underneath (with both fading
- * the dark background showed through). Going back, the old screen lies on top and it is the one that fades.
+ * Onto the map and off it: only the screen on top changes its transparency, the one underneath stays solid (with both
+ * fading the dark background showed through, which looked like a jerk). Going forward the new screen lies on top and
+ * dissolves in; going back the old one lies on top and dissolves away. Onto the map it starts at once, off it after the
+ * moment the next screen needs to be built.
  */
-private fun mapEnterTransition(back: Boolean, d: PageSpecs): ContentTransform {
-    val fade = tween<Float>(d.ms(MAP_FADE_MS), easing = LinearEasing)
+private fun mapTransition(back: Boolean, d: PageSpecs, delayMillis: Int = 0): ContentTransform {
+    val fade = tween<Float>(d.ms(MAP_FADE_MS), delayMillis, easing = LinearEasing)
     return if (back) {
         ContentTransform(EnterTransition.None, fadeOut(fade))
     } else {
@@ -272,6 +279,7 @@ internal fun pageTransition(
     scaleIndex: Int,
     originalFade: FiniteAnimationSpec<Float>,
     entersMap: Boolean = false,
+    leavesMap: Boolean = false,
 ): ContentTransform {
     val scale = UiOptions.motionScale(UiOptions.PAGE_MOTION_SCALE, scaleIndex)
     val tab = kind == NavMotionKind.TAB
@@ -279,7 +287,8 @@ internal fun pageTransition(
     val specs = PageSpecs(scale, tab)
     return when {
         scale <= 0f -> ContentTransform(EnterTransition.None, ExitTransition.None)
-        entersMap -> mapEnterTransition(back, specs)
+        entersMap -> mapTransition(back, specs)
+        leavesMap -> mapTransition(back, specs, START_DELAY_MS)
         style == UiOptions.PAGE_MOTION_FADE || touchesMap -> fadeTransition(style, specs, originalFade)
         tab -> tabTransition(style, specs)
         style == UiOptions.PAGE_MOTION_SLIDE -> slideTransition(back, specs)
@@ -302,7 +311,7 @@ internal fun pageTransitionSpec(
             scaleIndex,
         )}"
     }
-    pageTransition(tracker.kind, tracker.touchesMap, style, scaleIndex, originalFade, tracker.entersMap)
+    pageTransition(tracker.kind, tracker.touchesMap, style, scaleIndex, originalFade, tracker.entersMap, tracker.leavesMap)
 }
 
 /** The same for the predictive back gesture (Android 14+): always a step back. */
@@ -312,7 +321,14 @@ internal fun pagePredictiveTransitionSpec(
     scaleIndex: Int,
     originalFade: FiniteAnimationSpec<Float>,
 ): AnimatedContentTransitionScope<Scene<NavKey>>.(Int) -> ContentTransform = {
-    pageTransition(NavMotionKind.POP, tracker.touchesMap, style, scaleIndex, originalFade)
+    pageTransition(
+        NavMotionKind.POP,
+        tracker.touchesMap,
+        style,
+        scaleIndex,
+        originalFade,
+        leavesMap = tracker.touchesMap && !tracker.entersMap,
+    )
 }
 
 /**
