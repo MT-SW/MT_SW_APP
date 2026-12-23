@@ -13,7 +13,15 @@ settings:
     version: 2.5.0
     # The release link spent about 34 of its 52 minutes in this one optimisation. It only removes redundant
     # file-initialiser calls; the rest of the release optimisation stays on.
-    freeCompilerArgs: ["-Xdisable-phases=RemoveRedundantCallsToStaticInitializersPhase"]
+    # MT_SW: release caches for the downloaded libraries (experimental in Kotlin since 2.4.20): the link no longer
+    # optimises them from scratch each time. Our own modules are not cached, so no old code can stay in the app.
+    # Cleared before a main release: menu iosCleanCache. Full paths, because the compiler runs in its own folder.
+    # Pamięć podręczna bibliotek z zewnątrz dla wydania; czyści ją pozycja iosCleanCache.
+    freeCompilerArgs:
+      - -Xdisable-phases=RemoveRedundantCallsToStaticInitializersPhase
+      - -Xbinary=enableReleaseBinaryCache=true
+      - -Xauto-cache-from=/Users/sm/Library/Caches/JetBrains/Kotlin/.m2.cache
+      - -Xauto-cache-dir=/Users/sm/Kodowanie/Repo/App/MT_SW_APP/build/ios-release-cache
   compose:
     enabled: true
     version: 1.13.0
