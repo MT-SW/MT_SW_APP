@@ -19,6 +19,7 @@
 package org.meshtastic.core.ble
 
 import co.touchlab.kermit.Logger
+import com.juul.kable.Filter
 import com.juul.kable.ExperimentalKableApi
 import com.juul.kable.Options
 import com.juul.kable.Peripheral
@@ -60,21 +61,20 @@ class WebBleScanner(private val loggingConfig: BleLoggingConfig) : BleScanner {
     override val addressIsHardware: Boolean = false
 
     override fun scan(timeout: Duration, serviceUuid: Uuid?, address: String?): Flow<BleDevice> = flow {
-        val peripheral = if (address != null) grantedPeripheral(address) else pick(serviceUuid)
+        val peripheral =
+            when {
+                address != null -> grantedPeripheral(address)
+                // Only the label printer looks without a service: it advertises none, so it is picked by its name.
+                serviceUuid == null -> pickLabelPrinter()
+                else -> pick(serviceUuid)
+            }
         if (peripheral != null) emit(peripheral.toBleDevice())
     }
 
-    private suspend fun pick(serviceUuid: Uuid?): Peripheral? {
-        // An unfiltered chooser would list every nearby BLE device and grant access to none of their services, and
+    private suspend fun pick(serviceUuid: Uuid): Peripheral? {
         // Kable dereferences navigator.bluetooth without a check, so a browser without it would throw.
-        if (serviceUuid == null || !hasWebBluetooth()) {
-            Logger.w {
-                if (serviceUuid == null) {
-                    "Web Bluetooth scan needs a service UUID filter; completing empty"
-                } else {
-                    "This browser has no Web Bluetooth; completing empty"
-                }
-            }
+        if (!hasWebBluetooth()) {
+            Logger.w { "This browser has no Web Bluetooth; completing empty" }
             return null
         }
         val options = Options {
@@ -96,6 +96,36 @@ class WebBleScanner(private val loggingConfig: BleLoggingConfig) : BleScanner {
                 ?.let(WebBluetoothGrants::remember)
         } catch (e: IllegalStateException) {
             // No Web Bluetooth here, or no user gesture / insecure context: Kable says which in the message.
+            Logger.w(e) { "Web Bluetooth device request refused" }
+            null
+        }
+    }
+
+    private suspend fun pickLabelPrinter(): Peripheral? {
+        if (!hasWebBluetooth()) {
+            Logger.w { "This browser has no Web Bluetooth; completing empty" }
+            return null
+        }
+        val options = Options {
+            filters {
+                match { name = Filter.Name.Prefix("D110") }
+                match { name = Filter.Name.Prefix("B1-") }
+                match { name = Filter.Name.Prefix("B1_") }
+            }
+            optionalServices = listOf(NIIMBOT_SERVICE)
+        }
+        var picked: String? = null
+        return try {
+            asException {
+                requestPeripheral(options) {
+                    meshtasticConfig(loggingConfig, identifier = null) { cause ->
+                        picked?.let { WebBluetoothGrants.recordObservationFailure(it, cause) }
+                    }
+                }
+            }
+                ?.also { picked = it.identifier }
+                ?.let(WebBluetoothGrants::remember)
+        } catch (e: IllegalStateException) {
             Logger.w(e) { "Web Bluetooth device request refused" }
             null
         }
@@ -137,6 +167,9 @@ class WebBleScanner(private val loggingConfig: BleLoggingConfig) : BleScanner {
 @OptIn(ExperimentalKableApi::class)
 private fun Peripheral.toBleDevice(): BleDevice =
     MeshtasticBleDevice(address = identifier, name = name, isBonded = false)
+
+// The print service of Niimbot printers: a browser opens only the services listed when the printer is picked.
+private val NIIMBOT_SERVICE = Uuid.parse("e7810a71-73ae-499d-8c15-faa9aef0c3f2")
 
 private val FIRMWARE_UPDATE_SERVICES =
     listOf(

@@ -18,6 +18,6 @@ package org.meshtastic.core.ui.label
 
 import androidx.compose.ui.text.font.FontFamily
 
-internal actual val platformLabelPrintSupported: Boolean = false
+internal actual val platformLabelPrintSupported: Boolean = true
 
 internal actual fun labelBandFont(): FontFamily = FontFamily.Default
